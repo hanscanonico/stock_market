@@ -10,8 +10,36 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 0) do
+ActiveRecord::Schema[8.0].define(version: 2025_08_15_182717) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
+  create_table "stock_values", force: :cascade do |t|
+    t.bigint "stock_id", null: false
+    t.date "date"
+    t.decimal "open", precision: 10, scale: 4
+    t.decimal "high", precision: 10, scale: 4
+    t.decimal "low", precision: 10, scale: 4
+    t.decimal "close", precision: 10, scale: 4
+    t.bigint "volume"
+    t.decimal "dividends", precision: 10, scale: 4
+    t.decimal "stock_splits", precision: 10, scale: 4
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["date"], name: "index_stock_values_on_date"
+    t.index ["stock_id", "date"], name: "index_stock_values_on_stock_id_and_date", unique: true
+    t.index ["stock_id"], name: "index_stock_values_on_stock_id"
+  end
+
+  create_table "stocks", force: :cascade do |t|
+    t.string "symbol"
+    t.string "name"
+    t.string "index"
+    t.text "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["symbol"], name: "index_stocks_on_symbol", unique: true
+  end
+
+  add_foreign_key "stock_values", "stocks"
 end

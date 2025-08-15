@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  stock: one
+  date: 2025-08-15
+  open: 9.99
+  high: 9.99
+  low: 9.99
+  close: 9.99
+  volume: 
+  dividends: 9.99
+  stock_splits: 9.99
+
+two:
+  stock: two
+  date: 2025-08-15
+  open: 9.99
+  high: 9.99
+  low: 9.99
+  close: 9.99
+  volume: 
+  dividends: 9.99
+  stock_splits: 9.99
