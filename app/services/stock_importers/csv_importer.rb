@@ -1,0 +1,113 @@
+require 'csv'
+
+module StockImporters
+  class CsvImporter < BaseImporter
+    attr_reader :file_path, :column_mapping
+
+    def initialize(file_path:, symbol:, name:, index: nil, description: nil, column_mapping: nil)
+      super(symbol: symbol, name: name, index: index, description: description)
+      @file_path = file_path
+      @column_mapping = column_mapping || default_column_mapping
+    end
+
+    def import
+      validate_file_exists
+      validate_headers
+      super
+    end
+
+    private
+
+    def process_data
+      puts "Starting CSV import from: #{@file_path}"
+      puts "Detected headers: #{headers.join(', ')}"
+
+      CSV.foreach(@file_path, headers: true) do |row|
+        attributes = build_attributes_from_row(row)
+        next unless attributes[:date]
+
+        create_stock_value(attributes)
+      end
+    end
+
+    def validate_file_exists
+      unless File.exist?(@file_path)
+        raise ArgumentError, "File not found: #{@file_path}"
+      end
+    end
+
+    def validate_headers
+      required_columns = ['date', 'open', 'high', 'low', 'close']
+      missing_columns = []
+
+      required_columns.each do |col|
+        unless headers.any? { |h| @column_mapping[h] == col }
+          missing_columns << col
+        end
+      end
+
+      if missing_columns.any?
+        raise ArgumentError, "Missing required columns: #{missing_columns.join(', ')}"
+      end
+    end
+
+    def headers
+      @headers ||= begin
+        first_line = File.readlines(@file_path).first.strip
+        CSV.parse_line(first_line)
+      end
+    end
+
+    def build_attributes_from_row(row)
+      attributes = {}
+
+      @headers.each do |header|
+        db_field = @column_mapping[header]
+        next unless db_field
+
+        value = row[header]
+        next if value.nil? || value.strip.empty?
+
+        case db_field
+        when 'date'
+          attributes[db_field] = parse_date(value)
+        when 'open', 'high', 'low', 'close', 'dividends', 'stock_splits'
+          attributes[db_field] = value.to_f
+        when 'volume'
+          attributes[db_field] = value.to_i
+        end
+      end
+
+      attributes
+    end
+
+    def default_column_mapping
+      {
+        'date' => 'date',
+        'Date' => 'date',
+        'DATE' => 'date',
+        'open' => 'open',
+        'Open' => 'open',
+        'OPEN' => 'open',
+        'high' => 'high',
+        'High' => 'high',
+        'HIGH' => 'high',
+        'low' => 'low',
+        'Low' => 'low',
+        'LOW' => 'low',
+        'close' => 'close',
+        'Close' => 'close',
+        'CLOSE' => 'close',
+        'volume' => 'volume',
+        'Volume' => 'volume',
+        'VOLUME' => 'volume',
+        'dividends' => 'dividends',
+        'Dividends' => 'dividends',
+        'DIVIDENDS' => 'dividends',
+        'stock_splits' => 'stock_splits',
+        'Stock Splits' => 'stock_splits',
+        'STOCK_SPLITS' => 'stock_splits'
+      }
+    end
+  end
+end

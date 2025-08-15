@@ -1,0 +1,63 @@
+# Stock Market Project - Cursor Rules
+
+## Environment Usage Guidelines
+
+### Terminal (zsh) - Use for:
+- Running rake tasks: `rails data:import_sp500`
+- File operations: `mkdir`, `touch`, `cat`, `ls`
+- Git operations: `git add`, `git commit`, `git push`
+- Database operations: `rails db:migrate`, `rails db:create`
+- Server management: `rails server`, `rails console`
+- Package management: `bundle install`, `npm install`
+
+### Rails Console - Use for:
+- Testing models: `Stock.first`, `StockValue.count`
+- Testing services: `StockImporters::Sp500Importer.new`
+- Data queries: `StockValue.where(date: Date.today)`
+- Interactive debugging and exploration
+- Testing business logic and methods
+
+## Project Structure
+
+### Models:
+- `Stock`: Represents a stock/index with symbol, name, index
+- `StockValue`: Daily OHLCV data with date, open, high, low, close, volume
+
+### Services:
+- `StockImporters::BaseImporter`: Base class for all importers
+- `StockImporters::CsvImporter`: Generic CSV data importer
+- `StockImporters::Sp500Importer`: S&P 500 specific importer
+
+### Data Import:
+- Use rake tasks for bulk imports: `rails data:import_sp500`
+- Use services directly in console for testing: `StockImporters::Sp500Importer.new.import`
+
+## Code Style
+- Use double quotes for strings in Ruby
+- Follow Rails conventions for naming
+- Use service objects for complex business logic
+- Keep models focused on data relationships and validations
+
+## Database
+- PostgreSQL with proper indexing on stock_id and date
+- Decimal precision for price fields (10,4)
+- Unique constraints to prevent duplicate data
+
+## Testing
+- Test services in Rails console first
+- Use sandbox mode for destructive operations
+- Validate data integrity after imports
+
+## Command Execution Guidelines
+
+### Always Use Fresh Terminal:
+- Each time you need to run a command, assume you're starting with a fresh terminal
+- Don't wait for or rely on existing terminal sessions
+- Use `run_terminal_cmd` tool for immediate command execution
+- Avoid waiting for Rails console or other interactive sessions to start
+
+### Command Execution Best Practices:
+- Use `rails runner` for one-off Ruby code execution
+- Use `rails console` only when explicitly needed for interactive testing
+- Prefer rake tasks for data operations: `rails data:import_sp500`
+- Use direct terminal commands for file operations and system tasks
