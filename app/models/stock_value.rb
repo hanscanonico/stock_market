@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class StockValue < ApplicationRecord
   belongs_to :stock
 
@@ -12,6 +14,7 @@ class StockValue < ApplicationRecord
 
   def daily_return
     return nil if open.zero?
+
     ((close - open) / open * 100).round(2)
   end
 

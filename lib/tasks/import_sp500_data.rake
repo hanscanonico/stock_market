@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 namespace :data do
   desc "Import S&P 500 data from CSV file"
   task import_sp500: :environment do
@@ -6,7 +8,7 @@ namespace :data do
   end
 
   desc "Import stock data from CSV file"
-  task :import_stock, [:csv_file, :symbol, :name, :index] => :environment do |task, args|
+  task :import_stock, %i[csv_file symbol name index] => :environment do |_task, args|
     unless args[:csv_file] && args[:symbol] && args[:name]
       puts "Usage: rails data:import_stock[filename.csv,symbol,name,index]"
       puts "Example: rails data:import_stock[sp500_data.csv,^GSPC,S&P 500,S&P 500]"
@@ -21,7 +23,7 @@ namespace :data do
       name: args[:name],
       index: args[:index]
     )
-    
+
     importer.import
   end
 end

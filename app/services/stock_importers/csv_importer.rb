@@ -1,4 +1,6 @@
-require 'csv'
+# frozen_string_literal: true
+
+require "csv"
 
 module StockImporters
   class CsvImporter < BaseImporter
@@ -31,24 +33,22 @@ module StockImporters
     end
 
     def validate_file_exists
-      unless File.exist?(@file_path)
-        raise ArgumentError, "File not found: #{@file_path}"
-      end
+      return if File.exist?(@file_path)
+
+      raise ArgumentError, "File not found: #{@file_path}"
     end
 
     def validate_headers
-      required_columns = ['date', 'open', 'high', 'low', 'close']
+      required_columns = %w[date open high low close]
       missing_columns = []
 
       required_columns.each do |col|
-        unless headers.any? { |h| @column_mapping[h] == col }
-          missing_columns << col
-        end
+        missing_columns << col unless headers.any? { |h| @column_mapping[h] == col }
       end
 
-      if missing_columns.any?
-        raise ArgumentError, "Missing required columns: #{missing_columns.join(', ')}"
-      end
+      return unless missing_columns.any?
+
+      raise ArgumentError, "Missing required columns: #{missing_columns.join(', ')}"
     end
 
     def headers
@@ -69,11 +69,11 @@ module StockImporters
         next if value.nil? || value.strip.empty?
 
         case db_field
-        when 'date'
+        when "date"
           attributes[db_field] = parse_date(value)
-        when 'open', 'high', 'low', 'close', 'dividends', 'stock_splits'
+        when "open", "high", "low", "close", "dividends", "stock_splits"
           attributes[db_field] = value.to_f
-        when 'volume'
+        when "volume"
           attributes[db_field] = value.to_i
         end
       end
@@ -83,30 +83,30 @@ module StockImporters
 
     def default_column_mapping
       {
-        'date' => 'date',
-        'Date' => 'date',
-        'DATE' => 'date',
-        'open' => 'open',
-        'Open' => 'open',
-        'OPEN' => 'open',
-        'high' => 'high',
-        'High' => 'high',
-        'HIGH' => 'high',
-        'low' => 'low',
-        'Low' => 'low',
-        'LOW' => 'low',
-        'close' => 'close',
-        'Close' => 'close',
-        'CLOSE' => 'close',
-        'volume' => 'volume',
-        'Volume' => 'volume',
-        'VOLUME' => 'volume',
-        'dividends' => 'dividends',
-        'Dividends' => 'dividends',
-        'DIVIDENDS' => 'dividends',
-        'stock_splits' => 'stock_splits',
-        'Stock Splits' => 'stock_splits',
-        'STOCK_SPLITS' => 'stock_splits'
+        "date" => "date",
+        "Date" => "date",
+        "DATE" => "date",
+        "open" => "open",
+        "Open" => "open",
+        "OPEN" => "open",
+        "high" => "high",
+        "High" => "high",
+        "HIGH" => "high",
+        "low" => "low",
+        "Low" => "low",
+        "LOW" => "low",
+        "close" => "close",
+        "Close" => "close",
+        "CLOSE" => "close",
+        "volume" => "volume",
+        "Volume" => "volume",
+        "VOLUME" => "volume",
+        "dividends" => "dividends",
+        "Dividends" => "dividends",
+        "DIVIDENDS" => "dividends",
+        "stock_splits" => "stock_splits",
+        "Stock Splits" => "stock_splits",
+        "STOCK_SPLITS" => "stock_splits"
       }
     end
   end
