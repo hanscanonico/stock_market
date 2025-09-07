@@ -1,0 +1,129 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h1><%= @stock.name %></h1>
+          <p class="text-muted">
+            <strong>Symbol:</strong> <%= @stock.symbol %> | 
+            <strong>Index:</strong> <%= @stock.index %> |
+            <strong>Data Points:</strong> <%= @stock_values.count %>
+          </p>
+        </div>
+        <%= link_to "← Back to Stocks", stocks_path, class: "btn btn-outline-secondary" %>
+      </div>
+      
+      <div class="card">
+        <div class="card-header">
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Price Chart</h5>
+            <div class="btn-group" role="group">
+              <button type="button" class="btn btn-sm btn-outline-primary" onclick="changeChartType('line')">Line</button>
+              <button type="button" class="btn btn-sm btn-outline-primary" onclick="changeChartType('bar')">Bar</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <canvas 
+            data-controller="stock-chart"
+            data-stock-chart-data-value="<%= @chart_data.to_json %>"
+            data-stock-chart-type-value="line"
+            data-stock-chart-options-value="<%= @chart_options.to_json %>"
+            width="800" 
+            height="400">
+          </canvas>
+        </div>
+      </div>
+      
+      <% if @stock_values.any? %>
+        <div class="row mt-4">
+          <div class="col-md-6">
+            <div class="card">
+              <div class="card-header">
+                <h6 class="mb-0">Latest Data</h6>
+              </div>
+              <div class="card-body">
+                <% latest = @stock_values.last %>
+                <div class="row">
+                  <div class="col-6">
+                    <strong>Date:</strong><br>
+                    <strong>Open:</strong><br>
+                    <strong>High:</strong><br>
+                    <strong>Low:</strong><br>
+                    <strong>Close:</strong><br>
+                    <strong>Volume:</strong>
+                  </div>
+                  <div class="col-6">
+                    <%= latest.date.strftime("%Y-%m-%d") %><br>
+                    $<%= sprintf("%.2f", latest.open) %><br>
+                    $<%= sprintf("%.2f", latest.high) %><br>
+                    $<%= sprintf("%.2f", latest.low) %><br>
+                    $<%= sprintf("%.2f", latest.close) %><br>
+                    <%= number_with_delimiter(latest.volume) %>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-6">
+            <div class="card">
+              <div class="card-header">
+                <h6 class="mb-0">Price Statistics</h6>
+              </div>
+              <div class="card-body">
+                <% if @stock_values.count > 1 %>
+                  <% first_price = @stock_values.first.close %>
+                  <% last_price = @stock_values.last.close %>
+                  <% price_change = last_price - first_price %>
+                  <% percent_change = (price_change / first_price * 100) %>
+                  
+                  <div class="row">
+                    <div class="col-6">
+                      <strong>First Price:</strong><br>
+                      <strong>Last Price:</strong><br>
+                      <strong>Change:</strong><br>
+                      <strong>% Change:</strong>
+                    </div>
+                    <div class="col-6">
+                      $<%= sprintf("%.2f", first_price) %><br>
+                      $<%= sprintf("%.2f", last_price) %><br>
+                      <span class="<%= price_change >= 0 ? 'text-success' : 'text-danger' %>">
+                        $<%= sprintf("%.2f", price_change) %>
+                      </span><br>
+                      <span class="<%= percent_change >= 0 ? 'text-success' : 'text-danger' %>">
+                        <%= sprintf("%.2f", percent_change) %>%
+                      </span>
+                    </div>
+                  </div>
+                <% else %>
+                  <p class="text-muted">Need at least 2 data points for statistics</p>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script>
+function changeChartType(type) {
+  const canvas = document.querySelector('[data-controller="stock-chart"]');
+  if (canvas) {
+    // Update the data attribute
+    canvas.setAttribute('data-stock-chart-type-value', type);
+    
+    // Get the Stimulus controller and update the chart
+    const application = window.Stimulus || window.Application;
+    if (application) {
+      const controller = application.getControllerForElementAndIdentifier(canvas, "stock-chart");
+      if (controller && controller.chart) {
+        controller.chart.config.type = type;
+        controller.chart.update();
+      }
+    }
+  }
+}
+</script>
