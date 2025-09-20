@@ -73,10 +73,12 @@ module StockImporters
         "%Y-%m-%d",
         "%Y-%m-%d %H:%M:%S",
         "%Y-%m-%d %H:%M:%S%z",
+        "%Y-%m-%d %H:%M:%S%:z",
         "%m/%d/%Y",
         "%d/%m/%Y",
         "%Y-%m-%dT%H:%M:%S",
-        "%Y-%m-%dT%H:%M:%S%z"
+        "%Y-%m-%dT%H:%M:%S%z",
+        "%Y-%m-%dT%H:%M:%S%:z"
       ]
 
       formats.each do |format|

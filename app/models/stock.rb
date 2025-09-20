@@ -6,5 +6,9 @@ class Stock < ApplicationRecord
   validates :symbol, presence: true, uniqueness: true
   validates :name, presence: true
 
-  scope :sp500, -> { where(index: "S&P 500") }
+  scope :by_index, ->(index_name) { where(index: index_name) }
+
+  def latest_stock_value
+    stock_values.latest.first
+  end
 end

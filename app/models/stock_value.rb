@@ -11,6 +11,7 @@ class StockValue < ApplicationRecord
 
   scope :recent, -> { order(date: :desc) }
   scope :by_date_range, ->(start_date, end_date) { where(date: start_date..end_date) }
+  scope :latest, -> { order(date: :desc).limit(1) }
 
   def daily_return
     return nil if open.zero?

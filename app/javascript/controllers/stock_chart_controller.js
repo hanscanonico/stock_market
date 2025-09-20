@@ -14,11 +14,6 @@ export default class extends Controller {
   createChart() {
     const ctx = this.element.getContext('2d')
     
-    // Debug logging
-    console.log('Chart data:', this.dataValue)
-    console.log('Chart options:', this.optionsValue)
-    console.log('Chart type:', this.typeValue)
-    
     this.chart = new window.Chart(ctx, {
       type: this.typeValue || 'line',
       data: this.dataValue,

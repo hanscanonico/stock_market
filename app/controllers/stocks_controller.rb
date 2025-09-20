@@ -9,7 +9,6 @@ class StocksController < ApplicationController
     @stock = Stock.find(params[:id])
     @stock_values = @stock.stock_values
                           .order(:date)
-                          .limit(100) # Limit to last 100 days for performance
     @chart_data = chart_data
     @chart_options = chart_options
     respond_to(&:html)

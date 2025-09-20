@@ -70,11 +70,11 @@ module StockImporters
 
         case db_field
         when "date"
-          attributes[db_field] = parse_date(value)
+          attributes[:date] = parse_date(value)
         when "open", "high", "low", "close", "dividends", "stock_splits"
-          attributes[db_field] = value.to_f
+          attributes[db_field.to_sym] = value.to_f
         when "volume"
-          attributes[db_field] = value.to_i
+          attributes[db_field.to_sym] = value.to_i
         end
       end
 
