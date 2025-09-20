@@ -43,16 +43,6 @@ namespace :data do
   end
 
   # Convenience tasks for common stocks
-  desc "Import S&P 500 data from CSV (convenience task)"
-  task import_sp500: :environment do
-    ENV["CSV_FILE"] = "sp500_data.csv"
-    ENV["SYMBOL"] = "^GSPC"
-    ENV["NAME"] = "S&P 500"
-    ENV["INDEX"] = "S&P 500"
-    ENV["DESCRIPTION"] = "S&P 500 Index - Market capitalization-weighted index of 500 large-cap stocks"
-    Rake::Task["data:import_stock"].invoke
-  end
-
   desc "Import Apple (AAPL) data from CSV (convenience task)"
   task import_aapl: :environment do
     ENV["CSV_FILE"] = "aapl_data.csv"
