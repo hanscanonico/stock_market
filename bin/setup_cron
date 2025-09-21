@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+
+# Setup Cron Job for Daily Stock Updates
+# This script helps you add the cron job to run daily at 9pm
+
+echo "🚀 Setting up daily stock update cron job..."
+
+# Get the current directory (project root)
+PROJECT_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+CRON_COMMAND="$PROJECT_ROOT/bin/daily_stock_update"
+
+echo "📁 Project root: $PROJECT_ROOT"
+echo "⏰ Cron command: $CRON_COMMAND"
+
+# Check if the cron job already exists
+if crontab -l 2>/dev/null | grep -q "daily_stock_update"; then
+    echo "⚠️  Cron job already exists!"
+    echo "Current cron jobs:"
+    crontab -l | grep daily_stock_update
+    echo ""
+    echo "To remove existing cron job, run:"
+    echo "crontab -e"
+    echo "Then delete the line with daily_stock_update"
+    exit 1
+fi
+
+# Add the cron job
+echo "📝 Adding cron job to run daily at 9pm..."
+(crontab -l 2>/dev/null; echo "0 21 * * * $CRON_COMMAND") | crontab -
+
+echo "✅ Cron job added successfully!"
+echo ""
+echo "📋 Current cron jobs:"
+crontab -l
+echo ""
+echo "🔍 To verify the cron job will work:"
+echo "  1. Test the script: $CRON_COMMAND"
+echo "  2. Check cron logs: tail -f /var/log/cron (Linux) or tail -f /var/log/system.log (macOS)"
+echo "  3. Monitor application logs: tail -f $PROJECT_ROOT/log/development.log"
+echo ""
+echo "🛑 To remove the cron job later:"
+echo "  crontab -e"
+echo "  (delete the line with daily_stock_update)"

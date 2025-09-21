@@ -32,6 +32,9 @@ gem "solid_cable"
 gem "solid_cache"
 gem "solid_queue"
 
+# Sidekiq for background job processing
+gem "sidekiq"
+
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 

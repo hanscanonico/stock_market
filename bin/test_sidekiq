@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+
+# Test Sidekiq Jobs Locally
+# This script helps you test the Sidekiq job system
+
+echo "🚀 Sidekiq Job Testing Script"
+echo "=============================="
+
+# Check if Redis is running
+echo "🔍 Checking Redis connection..."
+if redis-cli ping > /dev/null 2>&1; then
+    echo "✅ Redis is running"
+else
+    echo "❌ Redis is not running. Please start Redis first:"
+    echo "   brew services start redis  # macOS"
+    echo "   sudo systemctl start redis-server  # Linux"
+    exit 1
+fi
+
+echo ""
+echo "📋 Available test options:"
+echo "1. Test individual stock update job"
+echo "2. Test daily stock update job (synchronous)"
+echo "3. Test job queuing (requires Sidekiq worker)"
+echo "4. Start Sidekiq worker in background"
+echo "5. Test complete flow with queuing"
+echo ""
+
+read -p "Choose an option (1-5): " choice
+
+case $choice in
+    1)
+        echo "🧪 Testing individual stock update job..."
+        bundle exec rails runner "
+          stock = Stock.first
+          puts \"Updating #{stock.symbol}...\"
+          StockUpdateJob.perform_now(stock.id)
+          puts '✅ Individual job completed!'
+        "
+        ;;
+    2)
+        echo "🧪 Testing daily stock update job..."
+        bundle exec rails runner "
+          puts 'Running daily update job...'
+          DailyStockUpdateJob.perform_now
+          puts '✅ Daily job completed!'
+        "
+        ;;
+    3)
+        echo "🧪 Testing job queuing..."
+        echo "Make sure Sidekiq worker is running in another terminal:"
+        echo "  bundle exec sidekiq"
+        echo ""
+        read -p "Press Enter when Sidekiq worker is running..."
+        
+        bundle exec rails runner "
+          puts 'Queuing daily update job...'
+          DailyStockUpdateJob.perform_later
+          puts '✅ Job queued! Check Sidekiq worker for processing.'
+        "
+        ;;
+    4)
+        echo "🚀 Starting Sidekiq worker..."
+        echo "This will start Sidekiq in the background."
+        echo "To stop it, run: pkill sidekiq"
+        bundle exec sidekiq &
+        echo "✅ Sidekiq worker started in background (PID: $!)"
+        ;;
+    5)
+        echo "🧪 Testing complete flow..."
+        echo "Starting Sidekiq worker in background..."
+        bundle exec sidekiq > /dev/null 2>&1 &
+        SIDEKIQ_PID=$!
+        echo "Sidekiq worker started (PID: $SIDEKIQ_PID)"
+        
+        sleep 2  # Give Sidekiq time to start
+        
+        echo "Queuing daily update job..."
+        bundle exec rails runner "
+          DailyStockUpdateJob.perform_later
+          puts '✅ Daily job queued!'
+        "
+        
+        echo "Waiting for jobs to process..."
+        sleep 5
+        
+        echo "Stopping Sidekiq worker..."
+        kill $SIDEKIQ_PID 2>/dev/null
+        
+        echo "✅ Complete flow test finished!"
+        ;;
+    *)
+        echo "❌ Invalid option. Please choose 1-5."
+        exit 1
+        ;;
+esac
