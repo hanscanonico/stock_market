@@ -1,9 +1,13 @@
 # Basic RuboCop configuration for Rails projects
 
+plugins:
+  - rubocop-rails
+
 # Target Ruby version
 AllCops:
   TargetRubyVersion: 3.2
   NewCops: enable
+  SuggestExtensions: false
   Exclude:
     - 'db/**/*'
     - 'config/**/*'
@@ -118,3 +122,9 @@ Security/JSONLoad:
 # Bundler rules
 Bundler/OrderedGems:
   Enabled: true
+
+# Rails rules
+Rails/Output:
+  Exclude:
+    - 'lib/tasks/**/*'
+    - 'app/services/**/*'

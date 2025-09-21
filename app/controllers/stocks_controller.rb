@@ -34,41 +34,73 @@ class StocksController < ApplicationController
     {
       responsive: true,
       maintainAspectRatio: false,
-      interaction: {
-        intersect: false,
-        mode: "index"
-      },
-      scales: {
-        x: {
-          display: true,
-          title: {
-            display: true,
-            text: "Date"
-          }
-        },
-        y: {
-          display: true,
-          title: {
-            display: true,
-            text: "Price ($)"
-          },
-          beginAtZero: false
-        }
-      },
-      plugins: {
-        title: {
-          display: true,
-          text: "#{@stock.symbol} Stock Price Chart"
-        },
-        legend: {
-          display: true,
-          position: "top"
-        },
-        tooltip: {
-          mode: "index",
-          intersect: false
-        }
+      interaction: chart_interaction_options,
+      scales: chart_scales_options,
+      plugins: chart_plugins_options
+    }
+  end
+
+  def chart_interaction_options
+    {
+      intersect: false,
+      mode: "index"
+    }
+  end
+
+  def chart_scales_options
+    {
+      x: x_scale_options,
+      y: y_scale_options
+    }
+  end
+
+  def x_scale_options
+    {
+      display: true,
+      title: {
+        display: true,
+        text: "Date"
       }
+    }
+  end
+
+  def y_scale_options
+    {
+      display: true,
+      title: {
+        display: true,
+        text: "Price ($)"
+      },
+      beginAtZero: false
+    }
+  end
+
+  def chart_plugins_options
+    {
+      title: title_plugin_options,
+      legend: legend_plugin_options,
+      tooltip: tooltip_plugin_options
+    }
+  end
+
+  def title_plugin_options
+    {
+      display: true,
+      text: "#{@stock.symbol} Stock Price Chart"
+    }
+  end
+
+  def legend_plugin_options
+    {
+      display: true,
+      position: "top"
+    }
+  end
+
+  def tooltip_plugin_options
+    {
+      mode: "index",
+      intersect: false
     }
   end
 end
