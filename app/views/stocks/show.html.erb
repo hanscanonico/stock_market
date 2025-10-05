@@ -1,27 +1,27 @@
-<div>
-  <div>
-    <div>
+<div class="stock-detail">
+  <div class="stock-header">
+    <div class="stock-info">
       <h1><%= @stock.name %></h1>
-      <p>
+      <p class="stock-meta">
         <strong>Symbol:</strong> <%= @stock.symbol %> | 
         <strong>Index:</strong> <%= @stock.index %> |
         <strong>Data Points:</strong> <%= @stock_values.count %>
       </p>
     </div>
-    <%= link_to "← Back to Stocks", stocks_path %>
+    <%= link_to "← Back to Stocks", stocks_path, class: "back-btn" %>
   </div>
   
-  <div>
-    <div>
-      <div>
-        <h5>Price Chart</h5>
-        <div>
-          <button type="button" onclick="changeChartType('line')">Line</button>
-          <button type="button" onclick="changeChartType('bar')">Bar</button>
+  <div class="chart-container">
+    <div class="chart-header">
+      <div class="chart-title-section">
+        <h5 class="chart-title">Price Chart</h5>
+        <div class="chart-controls">
+          <button type="button" class="chart-btn active" onclick="changeChartType('line')">Line</button>
+          <button type="button" class="chart-btn" onclick="changeChartType('bar')">Bar</button>
         </div>
       </div>
     </div>
-    <div>
+    <div class="chart-body">
       <canvas 
         data-controller="stock-chart"
         data-stock-chart-data-value="<%= @chart_data.to_json %>"
@@ -34,15 +34,15 @@
   </div>
       
   <% if @stock_values.any? %>
-    <div>
-      <div>
-        <div>
-          <h6>Latest Data</h6>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-header">
+          <h6 class="stat-title">Latest Data</h6>
         </div>
-        <div>
+        <div class="stat-body">
           <% latest = @stock_values.last %>
-          <div>
-            <div>
+          <div class="stat-row">
+            <div class="stat-labels">
               <strong>Date:</strong><br>
               <strong>Open:</strong><br>
               <strong>High:</strong><br>
@@ -50,7 +50,7 @@
               <strong>Close:</strong><br>
               <strong>Volume:</strong>
             </div>
-            <div>
+            <div class="stat-values">
               <%= latest.date.strftime("%Y-%m-%d") %><br>
               $<%= sprintf("%.2f", latest.open) %><br>
               $<%= sprintf("%.2f", latest.high) %><br>
@@ -62,31 +62,31 @@
         </div>
       </div>
       
-      <div>
-        <div>
-          <h6>Price Statistics</h6>
+      <div class="stat-card">
+        <div class="stat-header">
+          <h6 class="stat-title">Price Statistics</h6>
         </div>
-        <div>
+        <div class="stat-body">
           <% if @stock_values.count > 1 %>
             <% first_price = @stock_values.first.close %>
             <% last_price = @stock_values.last.close %>
             <% price_change = last_price - first_price %>
             <% percent_change = (price_change / first_price * 100) %>
             
-            <div>
-              <div>
+            <div class="stat-row">
+              <div class="stat-labels">
                 <strong>First Price:</strong><br>
                 <strong>Last Price:</strong><br>
                 <strong>Change:</strong><br>
                 <strong>% Change:</strong>
               </div>
-              <div>
+              <div class="stat-values">
                 $<%= sprintf("%.2f", first_price) %><br>
                 $<%= sprintf("%.2f", last_price) %><br>
-                <span>
+                <span class="<%= price_change >= 0 ? 'positive' : 'negative' %>">
                   $<%= sprintf("%.2f", price_change) %>
                 </span><br>
-                <span>
+                <span class="<%= percent_change >= 0 ? 'positive' : 'negative' %>">
                   <%= sprintf("%.2f", percent_change) %>%
                 </span>
               </div>
@@ -106,6 +106,12 @@ function changeChartType(type) {
   if (canvas) {
     // Update the data attribute
     canvas.setAttribute('data-stock-chart-type-value', type);
+    
+    // Update button active states
+    document.querySelectorAll('.chart-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
     
     // Get the Stimulus controller and update the chart
     const application = window.Stimulus || window.Application;

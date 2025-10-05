@@ -1,26 +1,22 @@
-<div>
+<div class="stock-dashboard">
   <h1>Stock Market Dashboard</h1>
   
-  <div>
+  <div class="stocks-grid">
     <% @stocks.each do |stock| %>
-      <div>
-        <h3><%= stock.symbol %></h3>
-        <p>
-          <strong><%= stock.name %></strong><br>
-          <small><%= stock.index %></small>
+      <div class="stock-card">
+        <h3 class="stock-symbol"><%= stock.symbol %></h3>
+        <p class="stock-name"><%= stock.name %></p>
+        <p class="stock-index"><%= stock.index %></p>
+        <p class="stock-data-count">
+          <%= pluralize(stock.stock_values.count, 'data point') %>
         </p>
-        <p>
-          <small>
-            <%= pluralize(stock.stock_values.count, 'data point') %>
-          </small>
-        </p>
-        <%= link_to "View Chart", stock_path(stock) %>
+        <%= link_to "View Chart", stock_path(stock), class: "view-chart-btn" %>
       </div>
     <% end %>
   </div>
   
   <% if @stocks.empty? %>
-    <div>
+    <div class="empty-state">
       <h4>No stocks found</h4>
       <p>You need to import some stock data first.</p>
       <p>Run: <code>rails data:import_sp500</code> in your terminal</p>
