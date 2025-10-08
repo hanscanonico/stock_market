@@ -60,6 +60,31 @@ RSpec.describe StockValue, type: :model do
         expect(result).to include(new_value)
         expect(result).not_to include(old_value)
       end
+
+      context "when both dates are nil" do
+        it "returns all values" do
+          result = stock.stock_values.by_date_range(nil, nil)
+          expect(result).to include(old_value, new_value)
+        end
+      end
+
+      context "when start_date is nil" do
+        it "returns all values up to end_date" do
+          end_date = 2.days.ago
+          result = stock.stock_values.by_date_range(nil, end_date)
+          expect(result).not_to include(new_value)
+          expect(result).to include(old_value)
+        end
+      end
+
+      context "when end_date is nil" do
+        it "returns all values from start_date onwards" do
+          start_date = 2.days.ago
+          result = stock.stock_values.by_date_range(start_date, nil)
+          expect(result).to include(new_value)
+          expect(result).not_to include(old_value)
+        end
+      end
     end
   end
 

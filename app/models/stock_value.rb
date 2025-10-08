@@ -10,7 +10,13 @@ class StockValue < ApplicationRecord
   validates :date, uniqueness: { scope: :stock_id }
 
   scope :recent, -> { order(date: :desc) }
-  scope :by_date_range, ->(start_date, end_date) { where(date: start_date..end_date) }
+  scope :by_date_range, lambda { |start_date, end_date|
+    return all if start_date.nil? && end_date.nil?
+    return where(date: ..end_date) if start_date.nil?
+    return where(date: start_date..) if end_date.nil?
+
+    where(date: start_date..end_date)
+  }
   scope :latest, -> { order(date: :desc).limit(1) }
 
   def daily_return
