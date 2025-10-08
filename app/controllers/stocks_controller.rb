@@ -7,14 +7,15 @@ class StocksController < ApplicationController
 
   def show
     @stock = Stock.find(params[:id])
+    @start_date = parse_date(params[:start_date])
+    @end_date = parse_date(params[:end_date])
     @stock_values = @stock.stock_values
                           .order(:date)
+                          .by_date_range(@start_date, @end_date)
     @chart_data = chart_data
     @chart_options = chart_options
     respond_to(&:html)
   end
-
-  private
 
   def chart_data
     {
@@ -102,5 +103,15 @@ class StocksController < ApplicationController
       mode: "index",
       intersect: false
     }
+  end
+
+  private
+
+  def parse_date(date_string)
+    return nil if date_string.blank?
+
+    Date.parse(date_string)
+  rescue ArgumentError
+    nil
   end
 end

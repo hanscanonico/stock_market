@@ -10,6 +10,32 @@
     </div>
     <%= link_to "← Back to Stocks", stocks_path, class: "back-btn" %>
   </div>
+
+  <div class="date-filter-container">
+    <%= form_with url: stock_path(@stock), method: :get, class: "date-filter-form", data: { turbo: false } do |f| %>
+      <div class="filter-section">
+        <div class="date-inputs">
+          <div class="date-input-group">
+            <%= f.label :start_date, "Start Date:", class: "date-label" %>
+            <%= f.date_field :start_date, value: @start_date, class: "date-input" %>
+          </div>
+          <div class="date-input-group">
+            <%= f.label :end_date, "End Date:", class: "date-label" %>
+            <%= f.date_field :end_date, value: @end_date, class: "date-input" %>
+          </div>
+          <%= f.submit "Apply", class: "apply-btn" %>
+        </div>
+        <div class="quick-filters">
+          <span class="quick-filter-label">Quick Select:</span>
+          <%= link_to "1M", stock_path(@stock, start_date: 1.month.ago.to_date, end_date: Date.current), class: "quick-btn" %>
+          <%= link_to "3M", stock_path(@stock, start_date: 3.months.ago.to_date, end_date: Date.current), class: "quick-btn" %>
+          <%= link_to "6M", stock_path(@stock, start_date: 6.months.ago.to_date, end_date: Date.current), class: "quick-btn" %>
+          <%= link_to "1Y", stock_path(@stock, start_date: 1.year.ago.to_date, end_date: Date.current), class: "quick-btn" %>
+          <%= link_to "All", stock_path(@stock), class: "quick-btn" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
   
   <div class="chart-container">
     <div class="chart-header">
