@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # The test environment is used exclusively to run your application's
 # test suite. You never need to work with it otherwise. Remember that
 # your test database is "scratch space" for the test suite and is wiped
@@ -38,6 +40,13 @@ Rails.application.configure do
 
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "example.com" }
+
+  # Configure log rotation for test environment: keep 2 files of 5MB each
+  config.logger = ActiveSupport::Logger.new(
+    config.paths["log"].first,
+    2,                    # Keep 2 old log files
+    5 * 1024 * 1024       # Rotate when file reaches 5MB
+  )
 
   # Print deprecation notices to the stderr.
   config.active_support.deprecation = :stderr
