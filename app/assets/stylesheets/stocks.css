@@ -247,6 +247,16 @@
   color: white;
 }
 
+.chart-btn.reset-btn {
+  border-color: #95a5a6;
+  color: #95a5a6;
+}
+
+.chart-btn.reset-btn:hover {
+  background: #95a5a6;
+  color: white;
+}
+
 .chart-body {
   padding: 30px;
 }

@@ -1,18 +1,28 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
+  static targets = ["canvas"]
   static values = { 
     data: Object,
     type: String,
     options: Object
   }
 
-  connect() {
+  async connect() {
+    await this.loadZoomPlugin()
     this.createChart()
   }
 
+  async loadZoomPlugin() {
+    // Dynamically import and register the zoom plugin
+    const zoomPlugin = await import("chartjs-plugin-zoom")
+    if (window.Chart && zoomPlugin.default) {
+      window.Chart.register(zoomPlugin.default)
+    }
+  }
+
   createChart() {
-    const ctx = this.element.getContext('2d')
+    const ctx = this.canvasTarget.getContext('2d')
     
     this.chart = new window.Chart(ctx, {
       type: this.typeValue || 'line',
@@ -32,6 +42,12 @@ export default class extends Controller {
         }
       }
     })
+  }
+
+  resetZoom() {
+    if (this.chart) {
+      this.chart.resetZoom()
+    }
   }
 
   disconnect() {

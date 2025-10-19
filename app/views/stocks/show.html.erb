@@ -37,22 +37,24 @@
     <% end %>
   </div>
   
-  <div class="chart-container">
+  <div class="chart-container" 
+       data-controller="stock-chart"
+       data-stock-chart-data-value="<%= @chart_data.to_json %>"
+       data-stock-chart-type-value="line"
+       data-stock-chart-options-value="<%= @chart_options.to_json %>">
     <div class="chart-header">
       <div class="chart-title-section">
         <h5 class="chart-title">Price Chart</h5>
         <div class="chart-controls">
           <button type="button" class="chart-btn active" onclick="changeChartType('line')">Line</button>
           <button type="button" class="chart-btn" onclick="changeChartType('bar')">Bar</button>
+          <button type="button" class="chart-btn reset-btn" data-action="click->stock-chart#resetZoom">Reset Zoom</button>
         </div>
       </div>
     </div>
     <div class="chart-body">
       <canvas 
-        data-controller="stock-chart"
-        data-stock-chart-data-value="<%= @chart_data.to_json %>"
-        data-stock-chart-type-value="line"
-        data-stock-chart-options-value="<%= @chart_options.to_json %>"
+        data-stock-chart-target="canvas"
         width="800" 
         height="400">
       </canvas>

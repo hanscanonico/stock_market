@@ -80,7 +80,8 @@ class StocksController < ApplicationController
     {
       title: title_plugin_options,
       legend: legend_plugin_options,
-      tooltip: tooltip_plugin_options
+      tooltip: tooltip_plugin_options,
+      zoom: zoom_plugin_options
     }
   end
 
@@ -102,6 +103,28 @@ class StocksController < ApplicationController
     {
       mode: "index",
       intersect: false
+    }
+  end
+
+  def zoom_plugin_options
+    {
+      zoom: {
+        wheel: {
+          enabled: true,
+          speed: 0.1
+        },
+        pinch: {
+          enabled: true
+        },
+        mode: "x"
+      },
+      pan: {
+        enabled: true,
+        mode: "x"
+      },
+      limits: {
+        x: { min: "original", max: "original" }
+      }
     }
   end
 
