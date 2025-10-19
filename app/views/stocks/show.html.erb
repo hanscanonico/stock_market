@@ -31,6 +31,7 @@
           <%= link_to "3M", stock_path(@stock, start_date: 3.months.ago.to_date, end_date: Date.current), class: "quick-btn" %>
           <%= link_to "6M", stock_path(@stock, start_date: 6.months.ago.to_date, end_date: Date.current), class: "quick-btn" %>
           <%= link_to "1Y", stock_path(@stock, start_date: 1.year.ago.to_date, end_date: Date.current), class: "quick-btn" %>
+          <%= link_to "YTD", stock_path(@stock, start_date: Date.today.beginning_of_year, end_date: Date.current), class: "quick-btn" %>
           <%= link_to "All", stock_path(@stock), class: "quick-btn" %>
         </div>
       </div>
@@ -46,8 +47,8 @@
       <div class="chart-title-section">
         <h5 class="chart-title">Price Chart</h5>
         <div class="chart-controls">
-          <button type="button" class="chart-btn active" onclick="changeChartType('line')">Line</button>
-          <button type="button" class="chart-btn" onclick="changeChartType('bar')">Bar</button>
+          <button type="button" class="chart-btn active" data-action="click->stock-chart#changeType" data-chart-type="line">Line</button>
+          <button type="button" class="chart-btn" data-action="click->stock-chart#changeType" data-chart-type="bar">Bar</button>
           <button type="button" class="chart-btn reset-btn" data-action="click->stock-chart#resetZoom">Reset Zoom</button>
         </div>
       </div>
@@ -127,29 +128,3 @@
     </div>
   <% end %>
 </div>
-
-<script>
-function changeChartType(type) {
-  const canvas = document.querySelector('[data-controller="stock-chart"]');
-  if (canvas) {
-    // Update the data attribute
-    canvas.setAttribute('data-stock-chart-type-value', type);
-    
-    // Update button active states
-    document.querySelectorAll('.chart-btn').forEach(btn => {
-      btn.classList.remove('active');
-    });
-    event.target.classList.add('active');
-    
-    // Get the Stimulus controller and update the chart
-    const application = window.Stimulus || window.Application;
-    if (application) {
-      const controller = application.getControllerForElementAndIdentifier(canvas, "stock-chart");
-      if (controller && controller.chart) {
-        controller.chart.config.type = type;
-        controller.chart.update();
-      }
-    }
-  }
-}
-</script>

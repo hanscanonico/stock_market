@@ -44,6 +44,21 @@ export default class extends Controller {
     })
   }
 
+  changeType(event) {
+    const newType = event.currentTarget.dataset.chartType
+    this.typeValue = newType
+
+    this.element.querySelectorAll('.chart-btn').forEach(btn => {
+      btn.classList.remove('active')
+    })
+    event.currentTarget.classList.add('active')
+    
+    if (this.chart) {
+      this.chart.config.type = newType
+      this.chart.update()
+    }
+  }
+
   resetZoom() {
     if (this.chart) {
       this.chart.resetZoom()
