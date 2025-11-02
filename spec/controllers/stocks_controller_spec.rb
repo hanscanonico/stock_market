@@ -1,0 +1,240 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe StocksController, type: :controller do
+  describe "GET #index" do
+    it "returns http success" do
+      get :index
+      expect(response).to have_http_status(:success)
+    end
+
+    it "assigns all stocks ordered by symbol" do
+      stock1 = create(:stock, symbol: "B")
+      stock2 = create(:stock, symbol: "A")
+      stock3 = create(:stock, symbol: "C")
+
+      get :index
+
+      expect(assigns(:stocks)).to eq([stock2, stock1, stock3])
+    end
+  end
+
+  describe "GET #show" do
+    let(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
+    let!(:stock_value1) { create(:stock_value, stock: stock, date: 3.days.ago, close: 150.0) }
+    let!(:stock_value2) { create(:stock_value, stock: stock, date: 2.days.ago, close: 151.0) }
+    let!(:stock_value3) { create(:stock_value, stock: stock, date: 1.day.ago, close: 152.0) }
+
+    it "returns http success" do
+      get :show, params: { id: stock.id }
+      expect(response).to have_http_status(:success)
+    end
+
+    it "assigns the requested stock" do
+      get :show, params: { id: stock.id }
+      expect(assigns(:stock)).to eq(stock)
+    end
+
+    it "assigns stock values without date filter" do
+      get :show, params: { id: stock.id }
+      expect(assigns(:stock_values)).to contain_exactly(stock_value1, stock_value2, stock_value3)
+    end
+
+    it "filters stock values by date range" do
+      get :show, params: {
+        id: stock.id,
+        start_date: 2.days.ago.to_date.to_s,
+        end_date: Date.current.to_s
+      }
+
+      expect(assigns(:stock_values)).to contain_exactly(stock_value2, stock_value3)
+    end
+
+    it "assigns stocks for comparison dropdown excluding current stock" do
+      other_stock1 = create(:stock, symbol: "MSFT", name: "Microsoft")
+      other_stock2 = create(:stock, symbol: "GOOGL", name: "Google")
+
+      get :show, params: { id: stock.id }
+
+      expect(assigns(:stocks)).to contain_exactly(other_stock1, other_stock2)
+      expect(assigns(:stocks)).not_to include(stock)
+    end
+
+    it "orders comparison stocks by name" do
+      create(:stock, symbol: "ZZZ", name: "Z Company")
+      create(:stock, symbol: "AAA", name: "A Company")
+
+      get :show, params: { id: stock.id }
+
+      expect(assigns(:stocks).pluck(:name)).to eq(["A Company", "Z Company"])
+    end
+
+    context "without comparison stock" do
+      it "does not assign comparison stock" do
+        get :show, params: { id: stock.id }
+        expect(assigns(:comparison_stock)).to be_nil
+        expect(assigns(:comparison_stock_values)).to be_nil
+      end
+
+      it "generates chart data with single dataset" do
+        get :show, params: { id: stock.id }
+
+        chart_data = assigns(:chart_data)
+        expect(chart_data[:datasets].length).to eq(1)
+        expect(chart_data[:datasets].first[:label]).to eq("AAPL - Close Price")
+        expect(chart_data[:datasets].first[:data]).to eq([150.0, 151.0, 152.0])
+      end
+
+      it "sets chart title without comparison" do
+        get :show, params: { id: stock.id }
+
+        chart_options = assigns(:chart_options)
+        title = chart_options[:plugins][:title][:text]
+        expect(title).to eq("AAPL Stock Price Chart")
+      end
+    end
+
+    context "with comparison stock" do
+      let(:comparison_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corporation") }
+
+      before do
+        # Create comparison stock values
+        create(:stock_value, stock: comparison_stock, date: 3.days.ago, close: 300.0)
+        create(:stock_value, stock: comparison_stock, date: 2.days.ago, close: 301.0)
+        create(:stock_value, stock: comparison_stock, date: 1.day.ago, close: 302.0)
+      end
+
+      it "assigns comparison stock and values" do
+        get :show, params: { id: stock.id, compare_with: comparison_stock.id }
+
+        expect(assigns(:comparison_stock)).to eq(comparison_stock)
+        expect(assigns(:comparison_stock_values).count).to eq(3)
+        expect(assigns(:comparison_stock_values).pluck(:close)).to contain_exactly(300.0, 301.0, 302.0)
+      end
+
+      it "generates chart data with two datasets" do
+        get :show, params: { id: stock.id, compare_with: comparison_stock.id }
+
+        chart_data = assigns(:chart_data)
+        expect(chart_data[:datasets].length).to eq(2)
+
+        # Main stock dataset
+        main_dataset = chart_data[:datasets].first
+        expect(main_dataset[:label]).to eq("AAPL - Close Price")
+        expect(main_dataset[:borderColor]).to eq("rgb(75, 192, 192)")
+        expect(main_dataset[:data]).to eq([150.0, 151.0, 152.0])
+
+        # Comparison stock dataset
+        comparison_dataset = chart_data[:datasets].second
+        expect(comparison_dataset[:label]).to eq("MSFT - Close Price")
+        expect(comparison_dataset[:borderColor]).to eq("rgb(255, 99, 132)")
+        expect(comparison_dataset[:data]).to eq([300.0, 301.0, 302.0])
+      end
+
+      it "sets chart title with comparison" do
+        get :show, params: { id: stock.id, compare_with: comparison_stock.id }
+
+        chart_options = assigns(:chart_options)
+        title = chart_options[:plugins][:title][:text]
+        expect(title).to eq("AAPL Stock Price Chart vs MSFT")
+      end
+
+      it "aligns comparison data with main stock dates" do
+        # Clear existing values to avoid conflicts
+        comparison_stock.stock_values.destroy_all
+
+        # Create comparison stock with different dates
+        create(:stock_value, stock: comparison_stock, date: 4.days.ago, close: 299.0)
+        create(:stock_value, stock: comparison_stock, date: 2.days.ago, close: 301.0)
+        create(:stock_value, stock: comparison_stock, date: Date.current, close: 303.0)
+
+        get :show, params: { id: stock.id, compare_with: comparison_stock.id }
+
+        chart_data = assigns(:chart_data)
+        comparison_data = chart_data[:datasets].second[:data]
+
+        # Should use closest previous date when exact match not found
+        # Date 3 days ago: should use value from 4 days ago (299.0)
+        # Date 2 days ago: exact match (301.0)
+        # Date 1 day ago: should use value from 2 days ago (301.0)
+        expect(comparison_data).to eq([299.0, 301.0, 301.0])
+      end
+
+      it "handles missing comparison data gracefully" do
+        # Comparison stock has no data
+        comparison_stock_no_data = create(:stock, symbol: "EMPTY")
+
+        get :show, params: { id: stock.id, compare_with: comparison_stock_no_data.id }
+
+        chart_data = assigns(:chart_data)
+        expect(chart_data[:datasets].length).to eq(1) # Only main stock dataset
+      end
+
+      it "filters comparison stock values by date range" do
+        # Clear existing values to avoid conflicts
+        comparison_stock.stock_values.destroy_all
+
+        comparison_value_old = create(:stock_value, stock: comparison_stock, date: 5.days.ago, close: 298.0)
+        comparison_value_recent = create(:stock_value, stock: comparison_stock, date: 1.day.ago, close: 302.0)
+
+        get :show, params: {
+          id: stock.id,
+          compare_with: comparison_stock.id,
+          start_date: 2.days.ago.to_date.to_s,
+          end_date: Date.current.to_s
+        }
+
+        expect(assigns(:comparison_stock_values)).to contain_exactly(comparison_value_recent)
+        expect(assigns(:comparison_stock_values)).not_to include(comparison_value_old)
+      end
+
+      context "when comparison stock ID is invalid" do
+        it "handles gracefully" do
+          get :show, params: { id: stock.id, compare_with: 99_999 }
+
+          expect(assigns(:comparison_stock)).to be_nil
+          expect(assigns(:comparison_stock_values)).to be_nil
+        end
+      end
+    end
+
+    context "date parsing" do
+      it "parses valid start_date" do
+        get :show, params: {
+          id: stock.id,
+          start_date: "2025-01-01"
+        }
+
+        expect(assigns(:start_date)).to eq(Date.parse("2025-01-01"))
+      end
+
+      it "parses valid end_date" do
+        get :show, params: {
+          id: stock.id,
+          end_date: "2025-12-31"
+        }
+
+        expect(assigns(:end_date)).to eq(Date.parse("2025-12-31"))
+      end
+
+      it "handles invalid date gracefully" do
+        get :show, params: {
+          id: stock.id,
+          start_date: "invalid-date"
+        }
+
+        expect(assigns(:start_date)).to be_nil
+      end
+
+      it "handles blank date" do
+        get :show, params: {
+          id: stock.id,
+          start_date: ""
+        }
+
+        expect(assigns(:start_date)).to be_nil
+      end
+    end
+  end
+end

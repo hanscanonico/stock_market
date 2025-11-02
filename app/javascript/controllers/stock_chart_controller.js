@@ -44,6 +44,19 @@ export default class extends Controller {
     })
   }
 
+  updateChart() {
+    if (this.chart && this.dataValue) {
+      this.chart.data = this.dataValue
+      this.chart.update()
+    }
+  }
+
+  dataValueChanged() {
+    if (this.chart) {
+      this.updateChart()
+    }
+  }
+
   changeType(event) {
     const newType = event.currentTarget.dataset.chartType
     this.typeValue = newType

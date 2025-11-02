@@ -9,26 +9,51 @@ class StocksController < ApplicationController
     @stock = Stock.find(params[:id])
     @start_date = parse_date(params[:start_date])
     @end_date = parse_date(params[:end_date])
+    @compare_with_id = params[:compare_with]
+    @stocks = Stock.where.not(id: @stock.id).order(:name)
+
     @stock_values = @stock.stock_values
-                          .order(:date)
                           .by_date_range(@start_date, @end_date)
+
+    @comparison_stock = Stock.find_by(id: @compare_with_id) if @compare_with_id.present?
+    @comparison_stock_values = @comparison_stock&.stock_values
+                                                &.by_date_range(@start_date, @end_date)
+
     @chart_data = chart_data
     @chart_options = chart_options
     respond_to(&:html)
   end
 
   def chart_data
-    {
-      labels: @stock_values.map { |v| v.date.strftime("%Y-%m-%d") },
-      datasets: [{
-        label: "#{@stock.symbol} - Close Price",
-        data: @stock_values.map(&:close),
-        borderColor: "rgb(75, 192, 192)",
-        backgroundColor: "rgba(75, 192, 192, 0.2)",
+    # Build base labels from main stock
+    labels = @stock_values.map { |v| v.date.strftime("%Y-%m-%d") }
+
+    # Build datasets
+    datasets = [{
+      label: "#{@stock.symbol} - Close Price",
+      data: @stock_values.map(&:close),
+      borderColor: "rgb(75, 192, 192)",
+      backgroundColor: "rgba(75, 192, 192, 0.2)",
+      tension: 0.1,
+      fill: false
+    }]
+
+    # Add comparison stock if selected
+    if @comparison_stock && @comparison_stock_values.present?
+      # Align comparison data with main stock dates
+      comparison_data = align_comparison_data(@stock_values, @comparison_stock_values)
+
+      datasets << {
+        label: "#{@comparison_stock.symbol} - Close Price",
+        data: comparison_data,
+        borderColor: "rgb(255, 99, 132)",
+        backgroundColor: "rgba(255, 99, 132, 0.2)",
         tension: 0.1,
         fill: false
-      }]
-    }
+      }
+    end
+
+    { labels: labels, datasets: datasets }
   end
 
   def chart_options
@@ -86,9 +111,11 @@ class StocksController < ApplicationController
   end
 
   def title_plugin_options
+    title = "#{@stock.symbol} Stock Price Chart"
+    title += " vs #{@comparison_stock.symbol}" if @comparison_stock
     {
       display: true,
-      text: "#{@stock.symbol} Stock Price Chart"
+      text: title
     }
   end
 
@@ -136,5 +163,25 @@ class StocksController < ApplicationController
     Date.parse(date_string)
   rescue ArgumentError
     nil
+  end
+
+  def align_comparison_data(main_stock_values, comparison_stock_values)
+    # Create a hash for quick lookup of comparison values by date
+    comparison_by_date = comparison_stock_values.index_by(&:date)
+
+    # Map main stock dates to comparison stock prices, using closest available date
+    main_stock_values.map do |main_value|
+      date = main_value.date
+      comparison_value = comparison_by_date[date]
+
+      # If exact date match not found, find closest previous date
+      if comparison_value.nil?
+        comparison_value = comparison_stock_values
+                           .select { |cv| cv.date <= date }
+                           .max_by(&:date)
+      end
+
+      comparison_value&.close
+    end
   end
 end

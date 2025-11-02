@@ -47,6 +47,10 @@
   background: white;
 }
 
+.compare-select {
+  min-width: 150px;
+}
+
 .date-input:focus {
   outline: none;
   border-color: #3498db;
