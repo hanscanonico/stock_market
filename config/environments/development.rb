@@ -42,10 +42,10 @@ Rails.application.configure do
   # Set localhost to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "localhost", port: 3000 }
 
-  # Configure log rotation: keep 3 files of 10MB each
+  # Configure log rotation: keep 1 file of 10MB each
   config.logger = ActiveSupport::Logger.new(
     config.paths["log"].first,
-    3,                    # Keep 3 old log files
+    1,                    # Keep 1 old log file
     10 * 1024 * 1024      # Rotate when file reaches 10MB
   )
 
