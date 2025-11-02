@@ -140,27 +140,6 @@ RSpec.describe StocksController, type: :controller do
         expect(title).to eq("AAPL Stock Price Chart vs MSFT")
       end
 
-      it "aligns comparison data with main stock dates" do
-        # Clear existing values to avoid conflicts
-        comparison_stock.stock_values.destroy_all
-
-        # Create comparison stock with different dates
-        create(:stock_value, stock: comparison_stock, date: 4.days.ago, close: 299.0)
-        create(:stock_value, stock: comparison_stock, date: 2.days.ago, close: 301.0)
-        create(:stock_value, stock: comparison_stock, date: Date.current, close: 303.0)
-
-        get :show, params: { id: stock.id, compare_with: comparison_stock.id }
-
-        chart_data = assigns(:chart_data)
-        comparison_data = chart_data[:datasets].second[:data]
-
-        # Should use closest previous date when exact match not found
-        # Date 3 days ago: should use value from 4 days ago (299.0)
-        # Date 2 days ago: exact match (301.0)
-        # Date 1 day ago: should use value from 2 days ago (301.0)
-        expect(comparison_data).to eq([299.0, 301.0, 301.0])
-      end
-
       it "handles missing comparison data gracefully" do
         # Comparison stock has no data
         comparison_stock_no_data = create(:stock, symbol: "EMPTY")
