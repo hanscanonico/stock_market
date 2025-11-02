@@ -11,4 +11,8 @@ class Stock < ApplicationRecord
   def latest_stock_value
     stock_values.latest.first
   end
+
+  def processed_name
+    custom_name || name
+  end
 end

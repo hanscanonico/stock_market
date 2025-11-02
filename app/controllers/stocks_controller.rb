@@ -2,7 +2,7 @@
 
 class StocksController < ApplicationController
   def index
-    @stocks = Stock.includes(:stock_values).order(:symbol)
+    @stocks = Stock.order(:symbol)
   end
 
   def show

@@ -33,11 +33,13 @@ class StockUpdateService
     # Download all historical data
     output_file = download_full_data
 
-    # Import the data
-    import_csv_data(output_file)
-
-    # Clean up
-    FileUtils.rm_f(output_file)
+    begin
+      # Import the data
+      import_csv_data(output_file)
+    ensure
+      # Clean up - always runs, even if import fails
+      FileUtils.rm_f(output_file.to_s)
+    end
   end
 
   def run_incremental_import
@@ -46,11 +48,13 @@ class StockUpdateService
     # Download only new data
     output_file = download_incremental_data
 
-    # Import the data
-    import_csv_data(output_file)
-
-    # Clean up
-    FileUtils.rm_f(output_file)
+    begin
+      # Import the data
+      import_csv_data(output_file)
+    ensure
+      # Clean up - always runs, even if import fails
+      FileUtils.rm_f(output_file.to_s)
+    end
   end
 
   def download_full_data

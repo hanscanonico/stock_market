@@ -5,12 +5,10 @@ namespace :data do
   task import_bulk_stocks: :environment do
     category = ENV.fetch("CATEGORY", "all")
     dry_run = ENV.fetch("DRY_RUN", "false").downcase == "true"
-    delay = ENV.fetch("DELAY", "2").to_i # seconds between imports
 
     puts "=== Bulk Stock Import ==="
     puts "Category: #{category}"
     puts "Dry run: #{dry_run}"
-    puts "Delay between imports: #{delay}s"
     puts ""
 
     stocks_to_import = stocks_for_category(category)
@@ -42,7 +40,7 @@ namespace :data do
         puts "Continue? (y/N)"
         begin
           response = $stdin.gets.chomp.downcase
-          unless ["y", "yes"].include?(response)
+          unless %w[y yes Y].include?(response)
             puts "❌ Import cancelled"
             exit 0
           end
@@ -89,12 +87,6 @@ namespace :data do
 
       # Reset the task to allow re-invocation
       Rake::Task["data:import_stock"].reenable
-
-      # Add delay between imports to be respectful to data sources
-      if index < stocks_to_import.length - 1
-        puts "⏳ Waiting #{delay}s before next import..."
-        sleep(delay)
-      end
 
       puts ""
     end
@@ -243,7 +235,10 @@ namespace :data do
         description: "ConocoPhillips - Oil and gas" },
 
       # Major Market Indexes
-      { symbol: "^GSPC", name: "S&P 500", index: "S&P 500", category: "Index", description: "S&P 500 Index" },
+      { symbol: "^GSPC", name: "S&P 500", index: "S&P 500", category: "Index",
+        description: "S&P 500 Index (Price Return)" },
+      { symbol: "^SP500TR", name: "S&P 500 with dividends reinvested", index: "S&P 500", category: "Index",
+        description: "S&P 500 Total Return Index (with dividends reinvested)" },
       { symbol: "^DJI", name: "Dow Jones Industrial Average", index: "Dow Jones", category: "Index",
         description: "Dow Jones Industrial Average" },
       { symbol: "^IXIC", name: "NASDAQ Composite", index: "NASDAQ", category: "Index",
