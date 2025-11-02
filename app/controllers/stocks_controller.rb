@@ -41,9 +41,11 @@ class StocksController < ApplicationController
     # Add comparison stock if selected
     if @comparison_stock && @comparison_stock_values.present?
       # Align comparison data with main stock dates
+      comparison_data = align_comparison_data(@stock_values, @comparison_stock_values)
+
       datasets << {
         label: "#{@comparison_stock.symbol} - Close Price",
-        data: @comparison_stock_values.map(&:close),
+        data: comparison_data,
         borderColor: "rgb(255, 99, 132)",
         backgroundColor: "rgba(255, 99, 132, 0.2)",
         tension: 0.1,
@@ -161,5 +163,15 @@ class StocksController < ApplicationController
     Date.parse(date_string)
   rescue ArgumentError
     nil
+  end
+
+  def align_comparison_data(main_stock_values, comparison_stock_values)
+    comparison_by_date = comparison_stock_values.index_by(&:date)
+    main_stock_values.map do |main_value|
+      date = main_value.date
+      comparison_value = comparison_by_date[date]
+
+      comparison_value&.close
+    end
   end
 end
