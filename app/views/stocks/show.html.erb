@@ -133,5 +133,82 @@
         </div>
       </div>
     </div>
+
+    <% if @comparison_stock && @comparison_stock_values.present? && @stock_values.count > 1 && @comparison_stock_values.count > 1 %>
+      <div class="stat-card comparison-card">
+        <div class="stat-header">
+          <h6 class="stat-title">Comparison: <%= @stock.symbol %> vs <%= @comparison_stock.symbol %></h6>
+        </div>
+        <div class="stat-body">
+          <% 
+            main_first = @stock_values.first.close
+            main_last = @stock_values.last.close
+            main_change = main_last - main_first
+            main_percent = (main_change / main_first * 100)
+
+            comp_first = @comparison_stock_values.first.close
+            comp_last = @comparison_stock_values.last.close
+            comp_change = comp_last - comp_first
+            comp_percent = (comp_change / comp_first * 100)
+
+            performance_diff = main_percent - comp_percent
+            price_diff = main_last - comp_last
+          %>
+          
+          <div class="comparison-row">
+            <div class="comparison-item">
+              <div class="comparison-label"><strong><%= @stock.name %></strong></div>
+              <div class="comparison-value">
+                <span class="<%= main_percent >= 0 ? 'positive' : 'negative' %>">
+                  <%= sprintf("%+.2f", main_percent) %>%
+                </span>
+              </div>
+            </div>
+            <div class="comparison-item">
+              <div class="comparison-label"><strong><%= @comparison_stock.name %></strong></div>
+              <div class="comparison-value">
+                <span class="<%= comp_percent >= 0 ? 'positive' : 'negative' %>">
+                  <%= sprintf("%+.2f", comp_percent) %>%
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="comparison-divider"></div>
+
+          <div class="comparison-stats">
+            <div class="comparison-stat-item">
+              <div class="comparison-stat-label">Performance Difference:</div>
+              <div class="comparison-stat-value">
+                <span class="<%= performance_diff >= 0 ? 'positive' : 'negative' %>">
+                  <%= sprintf("%+.2f", performance_diff) %>%
+                </span>
+              </div>
+            </div>
+            <div class="comparison-stat-item">
+              <div class="comparison-stat-label">Current Price Difference:</div>
+              <div class="comparison-stat-value">
+                <span class="<%= price_diff >= 0 ? 'positive' : 'negative' %>">
+                  $<%= sprintf("%+.2f", price_diff) %>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <% if performance_diff.abs > 0.01 %>
+            <div class="comparison-winner">
+              <strong>
+                <% if performance_diff > 0 %>
+                  <%= @stock.name %> outperformed <%= @comparison_stock.name %> by <%= sprintf("%.2f", performance_diff.abs) %>%
+                <% else %>
+                  <%= @comparison_stock.name %> outperformed <%= @stock.name %> by <%= sprintf("%.2f", performance_diff.abs) %>%
+                <% end %>
+              </strong>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
   <% end %>
+  
 </div>

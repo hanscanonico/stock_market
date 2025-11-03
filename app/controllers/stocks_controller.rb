@@ -30,7 +30,7 @@ class StocksController < ApplicationController
 
     # Build datasets
     datasets = [{
-      label: "#{@stock.symbol} - Close Price",
+      label: @stock.name,
       data: @stock_values.map(&:close),
       borderColor: "rgb(75, 192, 192)",
       backgroundColor: "rgba(75, 192, 192, 0.2)",
@@ -44,7 +44,7 @@ class StocksController < ApplicationController
       comparison_data = align_comparison_data(@stock_values, @comparison_stock_values)
 
       datasets << {
-        label: "#{@comparison_stock.symbol} - Close Price",
+        label: @comparison_stock.name,
         data: comparison_data,
         borderColor: "rgb(255, 99, 132)",
         backgroundColor: "rgba(255, 99, 132, 0.2)",
