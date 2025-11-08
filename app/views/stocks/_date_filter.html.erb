@@ -1,0 +1,26 @@
+<%= form_with url: stock_path(@stock), method: :get, class: "date-filter-form", data: { turbo: false } do |f| %>
+  <div class="filter-section">
+    <div class="date-inputs">
+      <%= date_input_field form: f, field_name: :start_date, label_text: "Start Date:", value: @start_date %>
+      <%= date_input_field form: f, field_name: :end_date, label_text: "End Date:", value: @end_date %>
+      <div class="date-input-group">
+        <%= f.label :compare_with, "Compare with:", class: "date-label" %>
+        <%= f.select :compare_with, 
+            options_from_collection_for_select(@stocks, :id, :name, @compare_with_id),
+            { include_blank: "None" },
+            { class: "date-input compare-select" } %>
+      </div>
+      <%= f.submit "Apply", class: "apply-btn" %>
+    </div>
+    <div class="quick-filters">
+      <span class="quick-filter-label">Quick Select:</span>
+      <%= link_to "1M", stock_path(@stock, start_date: 1.month.ago.to_date, end_date: Date.current, compare_with: @compare_with_id), class: "quick-btn" %>
+      <%= link_to "3M", stock_path(@stock, start_date: 3.months.ago.to_date, end_date: Date.current, compare_with: @compare_with_id), class: "quick-btn" %>
+      <%= link_to "6M", stock_path(@stock, start_date: 6.months.ago.to_date, end_date: Date.current, compare_with: @compare_with_id), class: "quick-btn" %>
+      <%= link_to "1Y", stock_path(@stock, start_date: 1.year.ago.to_date, end_date: Date.current, compare_with: @compare_with_id), class: "quick-btn" %>
+      <%= link_to "YTD", stock_path(@stock, start_date: Date.today.beginning_of_year, end_date: Date.current, compare_with: @compare_with_id), class: "quick-btn" %>
+      <%= link_to "All", stock_path(@stock, compare_with: @compare_with_id), class: "quick-btn" %>
+    </div>
+  </div>
+<% end %>
+
