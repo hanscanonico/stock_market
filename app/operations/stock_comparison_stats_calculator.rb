@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-class StockComparisonCalculator
+class StockComparisonStatsCalculator
   def initialize(main_stock_values:, comparison_stock_values:)
     @main_stock_values = main_stock_values
     @comparison_stock_values = comparison_stock_values

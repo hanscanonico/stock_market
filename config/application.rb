@@ -18,8 +18,8 @@ module StockMarket
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w[assets tasks])
 
-    # Add calculators directory to autoload paths
-    config.autoload_paths << Rails.root.join("app/calculators")
+    # Add operations directory to autoload paths
+    config.autoload_paths << Rails.root.join("app/operations")
 
     # Configuration for the application, engines, and railties goes here.
     #

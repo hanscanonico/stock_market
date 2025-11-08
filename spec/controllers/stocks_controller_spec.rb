@@ -121,13 +121,13 @@ RSpec.describe StocksController, type: :controller do
 
         # Main stock dataset
         main_dataset = chart_data[:datasets].first
-        expect(main_dataset[:label]).to eq("Apple Inc.")
+        expect(main_dataset[:label]).to eq(stock.name)
         expect(main_dataset[:borderColor]).to eq("rgb(75, 192, 192)")
         expect(main_dataset[:data]).to eq([150.0, 151.0, 152.0])
 
         # Comparison stock dataset
         comparison_dataset = chart_data[:datasets].second
-        expect(comparison_dataset[:label]).to eq("Microsoft Corporation")
+        expect(comparison_dataset[:label]).to eq(comparison_stock.name)
         expect(comparison_dataset[:borderColor]).to eq("rgb(255, 99, 132)")
         expect(comparison_dataset[:data]).to eq([300.0, 301.0, 302.0])
       end

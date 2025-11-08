@@ -47,7 +47,7 @@ class StocksController < ApplicationController
     # Add comparison stock if selected
     if @comparison_stock && @comparison_stock_values.present?
       # Align comparison data with main stock dates
-      comparison_data = align_comparison_data(@stock_values, @comparison_stock_values)
+      comparison_data = StockComparisonDataAligner.call(@stock_values, @comparison_stock_values)
 
       datasets << {
         label: @comparison_stock.name,
@@ -171,18 +171,8 @@ class StocksController < ApplicationController
     nil
   end
 
-  def align_comparison_data(main_stock_values, comparison_stock_values)
-    comparison_by_date = comparison_stock_values.index_by(&:date)
-    main_stock_values.map do |main_value|
-      date = main_value.date
-      comparison_value = comparison_by_date[date]
-
-      comparison_value&.close
-    end
-  end
-
   def build_comparison_stats
-    StockComparisonCalculator.new(
+    StockComparisonStatsCalculator.new(
       main_stock_values: @stock_values,
       comparison_stock_values: @comparison_stock_values
     ).call
