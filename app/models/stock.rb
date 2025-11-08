@@ -7,6 +7,15 @@ class Stock < ApplicationRecord
   validates :name, presence: true
 
   scope :by_index, ->(index_name) { where(index: index_name) }
+  scope :search, ->(query) {
+    sanitized_query = "%#{query.downcase}%"
+    where(
+      "LOWER(symbol) LIKE ? OR LOWER(name) LIKE ? OR LOWER(index) LIKE ?",
+      sanitized_query,
+      sanitized_query,
+      sanitized_query
+    )
+  }
 
   def latest_stock_value
     stock_values.latest.first

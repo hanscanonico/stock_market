@@ -2,7 +2,12 @@
 
 class StocksController < ApplicationController
   def index
+    @search_query = params[:search]
     @stocks = Stock.order(:symbol)
+
+    return if @search_query.blank?
+
+    @stocks = @stocks.search(@search_query)
   end
 
   def show

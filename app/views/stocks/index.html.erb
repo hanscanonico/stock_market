@@ -1,6 +1,10 @@
 <div class="stock-dashboard">
   <h1>Stock Market Dashboard</h1>
   
+  <div class="search-container">
+    <%= render "search" %>
+  </div>
+  
   <div class="stocks-grid">
     <% @stocks.each do |stock| %>
       <div class="stock-card">
@@ -16,9 +20,15 @@
   
   <% if @stocks.empty? %>
     <div class="empty-state">
-      <h4>No stocks found</h4>
-      <p>You need to import some stock data first.</p>
-      <p>Run: <code>rails data:import_sp500</code> in your terminal</p>
+      <% if @search_query.present? %>
+        <h4>No stocks found</h4>
+        <p>No stocks match your search "<%= @search_query %>"</p>
+        <%= link_to "Show all stocks", stocks_path, class: "show-all-link" %>
+      <% else %>
+        <h4>No stocks found</h4>
+        <p>You need to import some stock data first.</p>
+        <p>Run: <code>rails data:import_sp500</code> in your terminal</p>
+      <% end %>
     </div>
   <% end %>
 </div>

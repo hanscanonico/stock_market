@@ -1,0 +1,21 @@
+<%= form_with url: stocks_path, method: :get, class: "search-form", data: { turbo: false } do |f| %>
+  <div class="search-input-group">
+    <%= f.text_field :search, 
+        value: @search_query, 
+        placeholder: "Search by symbol, name, or index...", 
+        class: "search-input",
+        autocomplete: "off" %>
+    <% if @search_query.present? %>
+      <%= link_to "Clear", stocks_path, class: "search-clear-btn" %>
+    <% end %>
+    <%= f.submit "Search", class: "search-submit-btn" %>
+  </div>
+<% end %>
+
+<% if @search_query.present? %>
+  <div class="search-results-header">
+    <p>Found <strong><%= @stocks.count %></strong> <%= pluralize(@stocks.count, 'stock') %> matching "<%= @search_query %>"</p>
+    <%= link_to "Show all stocks", stocks_path, class: "show-all-link" %>
+  </div>
+<% end %>
+
