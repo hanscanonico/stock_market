@@ -26,6 +26,7 @@ class StocksController < ApplicationController
 
     @chart_data = chart_data
     @chart_options = chart_options
+    @comparison_stats = comparison_stats if @comparison_stock && @comparison_stock_values.present?
     respond_to(&:html)
   end
 
@@ -178,5 +179,41 @@ class StocksController < ApplicationController
 
       comparison_value&.close
     end
+  end
+
+  def comparison_stats
+    return nil unless @stock_values.many? && @comparison_stock_values.many?
+
+    main_first = @stock_values.first.close
+    main_last = @stock_values.last.close
+    main_change = main_last - main_first
+    main_percent = (main_change / main_first * 100)
+
+    comp_first = @comparison_stock_values.first.close
+    comp_last = @comparison_stock_values.last.close
+    comp_change = comp_last - comp_first
+    comp_percent = (comp_change / comp_first * 100)
+
+    performance_diff = main_percent - comp_percent
+    price_diff = main_last - comp_last
+
+    {
+      main: {
+        first_price: main_first,
+        last_price: main_last,
+        change: main_change,
+        percent_change: main_percent
+      },
+      comparison: {
+        first_price: comp_first,
+        last_price: comp_last,
+        change: comp_change,
+        percent_change: comp_percent
+      },
+      difference: {
+        performance: performance_diff,
+        price: price_diff
+      }
+    }
   end
 end
