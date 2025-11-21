@@ -9,13 +9,17 @@ class StockComparisonStatsCalculator
   def call
     return nil unless valid?
 
-    aligned_data = align_data
-    return nil if aligned_data.empty?
+    first_date, last_date = find_common_date_range
+    return nil unless first_date && last_date
+
+    first_prices = prices_for_date(first_date)
+    last_prices = prices_for_date(last_date)
+    return nil unless first_prices && last_prices
 
     {
-      main: main_stats(aligned_data),
-      comparison: comparison_stats(aligned_data),
-      difference: difference_stats(aligned_data)
+      main: main_stats(first_prices[:main], last_prices[:main]),
+      comparison: comparison_stats(first_prices[:comparison], last_prices[:comparison]),
+      difference: difference_stats(first_prices, last_prices)
     }
   end
 
@@ -25,23 +29,32 @@ class StockComparisonStatsCalculator
     @main_stock_values.many? && @comparison_stock_values.many?
   end
 
-  def align_data
-    comparison_by_date = @comparison_stock_values.index_by(&:date)
-    @main_stock_values.filter_map do |main_value|
-      comparison_value = comparison_by_date[main_value.date]
-      next unless comparison_value
+  def find_common_date_range
+    main_dates = @main_stock_values.to_set(&:date)
+    comparison_dates = @comparison_stock_values.to_set(&:date)
+    common_dates = main_dates & comparison_dates
 
-      {
-        date: main_value.date,
-        main_close: main_value.close,
-        comparison_close: comparison_value.close
-      }
-    end
+    return [nil, nil] if common_dates.empty?
+
+    common_dates.minmax
   end
 
-  def main_stats(aligned_data)
-    first_price = aligned_data.first[:main_close]
-    last_price = aligned_data.last[:main_close]
+  def prices_for_date(date)
+    @main_by_date ||= @main_stock_values.index_by(&:date)
+    @comparison_by_date ||= @comparison_stock_values.index_by(&:date)
+
+    main_value = @main_by_date[date]
+    comparison_value = @comparison_by_date[date]
+
+    return nil unless main_value && comparison_value
+
+    {
+      main: main_value.close,
+      comparison: comparison_value.close
+    }
+  end
+
+  def main_stats(first_price, last_price)
     change = last_price - first_price
     percent_change = (change / first_price * 100)
 
@@ -53,9 +66,7 @@ class StockComparisonStatsCalculator
     }
   end
 
-  def comparison_stats(aligned_data)
-    first_price = aligned_data.first[:comparison_close]
-    last_price = aligned_data.last[:comparison_close]
+  def comparison_stats(first_price, last_price)
     change = last_price - first_price
     percent_change = (change / first_price * 100)
 
@@ -67,9 +78,9 @@ class StockComparisonStatsCalculator
     }
   end
 
-  def difference_stats(aligned_data)
-    main_stats_data = main_stats(aligned_data)
-    comparison_stats_data = comparison_stats(aligned_data)
+  def difference_stats(first_prices, last_prices)
+    main_stats_data = main_stats(first_prices[:main], last_prices[:main])
+    comparison_stats_data = comparison_stats(first_prices[:comparison], last_prices[:comparison])
 
     {
       performance: main_stats_data[:percent_change] - comparison_stats_data[:percent_change],
