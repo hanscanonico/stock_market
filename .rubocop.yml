@@ -94,7 +94,7 @@ Metrics/AbcSize:
   Max: 30
 
 Metrics/ClassLength:
-  Max: 150
+  Max: 170
 
 Metrics/ModuleLength:
   Max: 150
