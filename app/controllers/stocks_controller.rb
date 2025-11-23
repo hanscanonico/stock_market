@@ -31,32 +31,21 @@ class StocksController < ApplicationController
   end
 
   def chart_data
-    # Build base labels from main stock
-    labels = @stock_values.map { |v| v.date.strftime("%Y-%m-%d") }
-
-    # Build datasets
-    datasets = [{
-      label: @stock.name,
-      data: @stock_values.map(&:close),
-      borderColor: "rgb(75, 192, 192)",
-      backgroundColor: "rgba(75, 192, 192, 0.2)",
-      tension: 0.1,
-      fill: false
-    }]
-
-    # Add comparison stock if selected
+    # If comparing stocks, only show dates where both have values
     if @comparison_stock && @comparison_stock_values.present?
-      # Align comparison data with main stock dates
-      comparison_data = StockComparisonDataAligner.call(@stock_values, @comparison_stock_values)
-
-      datasets << {
-        label: @comparison_stock.name,
-        data: comparison_data,
-        borderColor: "rgb(255, 99, 132)",
-        backgroundColor: "rgba(255, 99, 132, 0.2)",
-        tension: 0.1,
-        fill: false
-      }
+      filtered_data = filter_to_common_dates
+      labels = filtered_data[:dates].map { |date| date.strftime("%Y-%m-%d") }
+      datasets = [
+        ChartDatasetBuilder.build(label: @stock.name, data: filtered_data[:main_prices], type: :main),
+        ChartDatasetBuilder.build(label: @comparison_stock.name, data: filtered_data[:comparison_prices],
+                                  type: :comparison)
+      ]
+    else
+      # No comparison - show all main stock data
+      labels = @stock_values.map { |v| v.date.strftime("%Y-%m-%d") }
+      datasets = [
+        ChartDatasetBuilder.build(label: @stock.name, data: @stock_values.map(&:close), type: :main)
+      ]
     end
 
     { labels: labels, datasets: datasets }
@@ -169,6 +158,21 @@ class StocksController < ApplicationController
     Date.parse(date_string)
   rescue ArgumentError
     nil
+  end
+
+  def filter_to_common_dates
+    main_by_date = @stock_values.index_by(&:date)
+    comparison_by_date = @comparison_stock_values.index_by(&:date)
+
+    # Find dates where both stocks have values
+    common_dates = main_by_date.keys & comparison_by_date.keys
+    common_dates = common_dates.sort
+
+    {
+      dates: common_dates,
+      main_prices: common_dates.map { |date| main_by_date[date].close },
+      comparison_prices: common_dates.map { |date| comparison_by_date[date].close }
+    }
   end
 
   def build_comparison_stats
