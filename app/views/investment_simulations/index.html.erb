@@ -1,8 +1,173 @@
 <div class="investment-simulation-page">
   <h1>Investment Simulation</h1>
-  
-  <div class="simulation-content">
-    <p>Investment simulation content will go here.</p>
+  <div class="simulation-form-card">
+    <h2>Simulate Your Investment</h2>
+    <%= form_with url: investment_simulations_path, method: :get, class: "simulation-form", data: { turbo: false } do |f| %>
+      <div class="form-row">
+        <div class="form-group">
+          <%= f.label :stock_id, "Select Stock/Index:", class: "form-label" %>
+          <%= f.select :stock_id, 
+              options_from_collection_for_select(@stocks, :id, :name, @stock_id),
+              { include_blank: "Choose a stock or index..." },
+              { class: "form-select", required: true } %>
+        </div>
+        <div class="form-group">
+          <%= f.label :comparison_stock_id, "Compare with (optional):", class: "form-label" %>
+          <%= f.select :comparison_stock_id, 
+              options_from_collection_for_select(@stocks.reject { |s| s.id.to_s == @stock_id.to_s }, :id, :name, @comparison_stock_id),
+              { include_blank: "None" },
+              { class: "form-select" } %>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <%= f.label :amount, "Investment Amount ($):", class: "form-label" %>
+          <%= f.number_field :amount, 
+              value: @amount,
+              min: 1, 
+              step: 0.01, 
+              class: "form-input",
+              placeholder: "e.g., 100",
+              required: true %>
+        </div>
+        <div class="form-group">
+          <%= f.label :frequency, "Frequency:", class: "form-label" %>
+          <%= f.select :frequency, ['Monthly', 'Yearly'],
+          {},
+          { class: "form-select"} %>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <%= date_input_field form: f, field_name: :start_date, label_text: "Start Date:", value: @start_date %>
+        </div>
+        <div class="form-group">
+          <%= date_input_field form: f, field_name: :end_date, label_text: "End Date (optional):", value: @end_date %>
+        </div>
+      </div>
+      <%= f.submit "Calculate", class: "simulate-btn" %>
+    <% end %>
   </div>
+  <% if @result %>
+    <div class="simulation-results-card">
+      <h2>Simulation Results</h2>
+      <div class="results-header">
+        <h3>
+          <%= @stock.name %> (<%= @stock.symbol %>)
+          <% if @comparison_stock && @result[:comparison] %>
+            vs <%= @comparison_stock.name %> (<%= @comparison_stock.symbol %>)
+          <% end %>
+        </h3>
+        <p class="simulation-period">
+          From <%= @result[:start_date].strftime("%B %Y") %> to <%= @result[:end_date].strftime("%B %Y") %>
+        </p>
+      </div>
+      <div class="results-grid">
+        <div class="result-card">
+          <div class="result-label">Total Invested</div>
+          <div class="result-value">$<%= number_with_delimiter(@result[:total_invested].round(2)) %></div>
+        </div>
+        <div class="result-card">
+          <div class="result-label">Final Value</div>
+          <div class="result-value">$<%= number_with_delimiter(@result[:final_value].round(2)) %></div>
+        </div>
+        <div class="result-card <%= @result[:gain_loss] >= 0 ? 'positive' : 'negative' %>">
+          <div class="result-label">Gain / Loss</div>
+          <div class="result-value">
+            <%= @result[:gain_loss] >= 0 ? '+' : '' %>$<%= number_with_delimiter(@result[:gain_loss].round(2)) %>
+          </div>
+        </div>
+        <div class="result-card <%= @result[:gain_loss_percent] >= 0 ? 'positive' : 'negative' %>">
+          <div class="result-label">Return</div>
+          <div class="result-value">
+            <%= @result[:gain_loss_percent] >= 0 ? '+' : '' %><%= sprintf("%.2f", @result[:gain_loss_percent]) %>%
+          </div>
+        </div>
+      </div>
+      <% if @comparison_stock && @result[:comparison] %>
+        <div class="comparison-section">
+          <h4 class="comparison-title">Comparison Stock Results</h4>
+          <div class="results-grid">
+            <div class="result-card">
+              <div class="result-label">Total Invested</div>
+              <div class="result-value">$<%= number_with_delimiter(@result[:comparison][:total_invested].round(2)) %></div>
+            </div>
+            <div class="result-card">
+              <div class="result-label">Final Value</div>
+              <div class="result-value">$<%= number_with_delimiter(@result[:comparison][:final_value].round(2)) %></div>
+            </div>
+            <div class="result-card <%= @result[:comparison][:gain_loss] >= 0 ? 'positive' : 'negative' %>">
+              <div class="result-label">Gain / Loss</div>
+              <div class="result-value">
+                <%= @result[:comparison][:gain_loss] >= 0 ? '+' : '' %>$<%= number_with_delimiter(@result[:comparison][:gain_loss].round(2)) %>
+              </div>
+            </div>
+            <div class="result-card <%= @result[:comparison][:gain_loss_percent] >= 0 ? 'positive' : 'negative' %>">
+              <div class="result-label">Return</div>
+              <div class="result-value">
+                <%= @result[:comparison][:gain_loss_percent] >= 0 ? '+' : '' %><%= sprintf("%.2f", @result[:comparison][:gain_loss_percent]) %>%
+              </div>
+            </div>
+          </div>
+          <div class="comparison-difference">
+            <h5>Performance Difference</h5>
+            <div class="difference-stats">
+              <div class="difference-item">
+                <span class="difference-label">Return Difference:</span>
+                <span class="difference-value <%= (@result[:gain_loss_percent] - @result[:comparison][:gain_loss_percent]) >= 0 ? 'positive' : 'negative' %>">
+                  <%= (@result[:gain_loss_percent] - @result[:comparison][:gain_loss_percent]) >= 0 ? '+' : '' %><%= sprintf("%.2f", @result[:gain_loss_percent] - @result[:comparison][:gain_loss_percent]) %>%
+                </span>
+              </div>
+              <div class="difference-item">
+                <span class="difference-label">Value Difference:</span>
+                <span class="difference-value <%= (@result[:final_value] - @result[:comparison][:final_value]) >= 0 ? 'positive' : 'negative' %>">
+                  <%= (@result[:final_value] - @result[:comparison][:final_value]) >= 0 ? '+' : '' %>$<%= number_with_delimiter((@result[:final_value] - @result[:comparison][:final_value]).round(2)) %>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+      <div class="results-details">
+        <div class="detail-row">
+          <span class="detail-label">Investment Frequency:</span>
+          <span class="detail-value"><%= @result[:frequency].capitalize %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Number of Investments:</span>
+          <span class="detail-value"><%= number_with_delimiter(@result[:investment_count]) %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Total Shares:</span>
+          <span class="detail-value"><%= number_with_delimiter(@result[:total_shares].round(4)) %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Average Purchase Price:</span>
+          <span class="detail-value">$<%= sprintf("%.2f", @result[:average_price]) %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Final Price:</span>
+          <span class="detail-value">$<%= sprintf("%.2f", @result[:final_price]) %></span>
+        </div>
+      </div>
+    </div>
+    <% if @chart_data && @chart_data[:labels].any? %>
+      <div class="simulation-chart-card">
+        <h2>Investment Growth Chart</h2>
+        <div class="chart-container" 
+             data-controller="stock-chart"
+             data-stock-chart-data-value="<%= @chart_data.to_json %>"
+             data-stock-chart-type-value="line"
+             data-stock-chart-options-value="<%= @chart_options.to_json %>">
+          <div class="chart-body">
+            <canvas 
+              data-stock-chart-target="canvas"
+              width="800" 
+              height="400">
+            </canvas>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
 </div>
-
