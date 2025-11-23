@@ -1,0 +1,31 @@
+/* Investment Simulation Page Styles */
+
+.investment-simulation-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.investment-simulation-page h1 {
+  color: #2c3e50;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.simulation-content {
+  background: white;
+  border: 1px solid #e1e8ed;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.simulation-content p {
+  color: #34495e;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
