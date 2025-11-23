@@ -9,6 +9,7 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
+@import "navbar.css";
 @import "stocks.css";
 @import "date_filter.css";
 @import "search.css";
