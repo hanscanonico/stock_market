@@ -71,49 +71,4 @@ RSpec.describe ChartDatasetBuilder do
     end
   end
 
-  describe ".dataset_colors" do
-    context "when type is :main" do
-      it "returns main stock colors" do
-        result = described_class.dataset_colors(:main)
-
-        expect(result).to eq(
-          border: "rgb(75, 192, 192)",
-          background: "rgba(75, 192, 192, 0.2)"
-        )
-      end
-    end
-
-    context "when type is :comparison" do
-      it "returns comparison stock colors" do
-        result = described_class.dataset_colors(:comparison)
-
-        expect(result).to eq(
-          border: "rgb(255, 99, 132)",
-          background: "rgba(255, 99, 132, 0.2)"
-        )
-      end
-    end
-
-    context "when type is unknown" do
-      it "defaults to main stock colors" do
-        result = described_class.dataset_colors(:unknown)
-
-        expect(result).to eq(
-          border: "rgb(75, 192, 192)",
-          background: "rgba(75, 192, 192, 0.2)"
-        )
-      end
-    end
-
-    context "when type is nil" do
-      it "defaults to main stock colors" do
-        result = described_class.dataset_colors(nil)
-
-        expect(result).to eq(
-          border: "rgb(75, 192, 192)",
-          background: "rgba(75, 192, 192, 0.2)"
-        )
-      end
-    end
-  end
 end

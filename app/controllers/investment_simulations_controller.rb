@@ -44,44 +44,12 @@ class InvestmentSimulationsController < ApplicationController
     title = "Investment Growth Over Time"
     title += " - #{@stock.name} vs #{@comparison_stock.name}" if @comparison_stock
 
-    {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: {
-        intersect: false,
-        mode: "index"
-      },
-      scales: {
-        x: {
-          display: true,
-          title: {
-            display: true,
-            text: "Date"
-          }
-        },
-        y: {
-          display: true,
-          title: {
-            display: true,
-            text: "Amount ($)"
-          },
-          beginAtZero: true
-        }
-      },
-      plugins: {
-        title: {
-          display: true,
-          text: title
-        },
-        legend: {
-          display: true,
-          position: "top"
-        },
-        tooltip: {
-          mode: "index",
-          intersect: false
-        }
-      }
-    }
+    ChartOptionsBuilder.build(
+      type: :investment_simulation,
+      title: title,
+      y_axis_label: "Amount ($)",
+      begin_at_zero: true,
+      enable_zoom: false
+    )
   end
 end

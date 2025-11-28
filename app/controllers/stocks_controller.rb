@@ -52,102 +52,16 @@ class StocksController < ApplicationController
   end
 
   def chart_options
-    {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: chart_interaction_options,
-      scales: chart_scales_options,
-      plugins: chart_plugins_options
-    }
-  end
-
-  def chart_interaction_options
-    {
-      intersect: false,
-      mode: "index"
-    }
-  end
-
-  def chart_scales_options
-    {
-      x: x_scale_options,
-      y: y_scale_options
-    }
-  end
-
-  def x_scale_options
-    {
-      display: true,
-      title: {
-        display: true,
-        text: "Date"
-      }
-    }
-  end
-
-  def y_scale_options
-    {
-      display: true,
-      title: {
-        display: true,
-        text: "Price ($)"
-      },
-      beginAtZero: false
-    }
-  end
-
-  def chart_plugins_options
-    {
-      title: title_plugin_options,
-      legend: legend_plugin_options,
-      tooltip: tooltip_plugin_options,
-      zoom: zoom_plugin_options
-    }
-  end
-
-  def title_plugin_options
     title = "#{@stock.symbol} Stock Price Chart"
     title += " vs #{@comparison_stock.symbol}" if @comparison_stock
-    {
-      display: true,
-      text: title
-    }
-  end
 
-  def legend_plugin_options
-    {
-      display: true,
-      position: "top"
-    }
-  end
-
-  def tooltip_plugin_options
-    {
-      mode: "index",
-      intersect: false
-    }
-  end
-
-  def zoom_plugin_options
-    {
-      zoom: {
-        wheel: {
-          enabled: true,
-          speed: 0.1
-        },
-        pinch: {
-          enabled: true
-        },
-        mode: "x"
-      },
-      pan: {
-        enabled: true,
-        mode: "x"
-      },
-      limits: {
-        x: { min: "original", max: "original" }
-      }
-    }
+    ChartOptionsBuilder.build(
+      type: :stock_price,
+      title: title,
+      y_axis_label: "Price ($)",
+      begin_at_zero: false,
+      enable_zoom: true
+    )
   end
 
   private
