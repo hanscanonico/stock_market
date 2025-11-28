@@ -3,10 +3,10 @@
 require "rails_helper"
 
 RSpec.describe ChartOptionsBuilder do
-  describe ".build" do
+  describe ".call" do
     context "when type is :stock_price" do
       it "builds chart options with stock price defaults" do
-        result = described_class.build(type: :stock_price)
+        result = described_class.call(type: :stock_price)
 
         expect(result).to be_a(Hash)
         expect(result[:responsive]).to be true
@@ -18,19 +18,19 @@ RSpec.describe ChartOptionsBuilder do
       end
 
       it "uses custom title when provided" do
-        result = described_class.build(type: :stock_price, title: "Custom Title")
+        result = described_class.call(type: :stock_price, title: "Custom Title")
 
         expect(result[:plugins][:title][:text]).to eq("Custom Title")
       end
 
       it "uses custom y_axis_label when provided" do
-        result = described_class.build(type: :stock_price, y_axis_label: "Custom Label")
+        result = described_class.call(type: :stock_price, y_axis_label: "Custom Label")
 
         expect(result[:scales][:y][:title][:text]).to eq("Custom Label")
       end
 
       it "disables zoom when enable_zoom is false" do
-        result = described_class.build(type: :stock_price, enable_zoom: false)
+        result = described_class.call(type: :stock_price, enable_zoom: false)
 
         expect(result[:plugins][:zoom]).to be_nil
       end
@@ -38,7 +38,7 @@ RSpec.describe ChartOptionsBuilder do
 
     context "when type is :investment_simulation" do
       it "builds chart options with investment simulation defaults" do
-        result = described_class.build(type: :investment_simulation)
+        result = described_class.call(type: :investment_simulation)
 
         expect(result).to be_a(Hash)
         expect(result[:responsive]).to be true
@@ -49,19 +49,19 @@ RSpec.describe ChartOptionsBuilder do
       end
 
       it "uses custom title when provided" do
-        result = described_class.build(type: :investment_simulation, title: "Custom Investment Title")
+        result = described_class.call(type: :investment_simulation, title: "Custom Investment Title")
 
         expect(result[:plugins][:title][:text]).to eq("Custom Investment Title")
       end
 
       it "enables zoom by default" do
-        result = described_class.build(type: :investment_simulation)
+        result = described_class.call(type: :investment_simulation)
 
         expect(result[:plugins][:zoom]).to be_present
       end
 
       it "enables zoom when explicitly requested" do
-        result = described_class.build(type: :investment_simulation, enable_zoom: true)
+        result = described_class.call(type: :investment_simulation, enable_zoom: true)
 
         expect(result[:plugins][:zoom]).to be_present
       end
@@ -69,7 +69,7 @@ RSpec.describe ChartOptionsBuilder do
 
     context "with zoom enabled" do
       it "includes zoom plugin options" do
-        result = described_class.build(type: :stock_price, enable_zoom: true)
+        result = described_class.call(type: :stock_price, enable_zoom: true)
 
         zoom_options = result[:plugins][:zoom]
         expect(zoom_options[:zoom][:wheel][:enabled]).to be true
@@ -84,7 +84,7 @@ RSpec.describe ChartOptionsBuilder do
 
     context "with scales configuration" do
       it "includes x-axis scale options" do
-        result = described_class.build(type: :stock_price)
+        result = described_class.call(type: :stock_price)
 
         expect(result[:scales][:x][:display]).to be true
         expect(result[:scales][:x][:title][:display]).to be true
@@ -92,8 +92,8 @@ RSpec.describe ChartOptionsBuilder do
       end
 
       it "respects begin_at_zero parameter" do
-        result_zero = described_class.build(type: :stock_price, begin_at_zero: true)
-        result_no_zero = described_class.build(type: :stock_price, begin_at_zero: false)
+        result_zero = described_class.call(type: :stock_price, begin_at_zero: true)
+        result_no_zero = described_class.call(type: :stock_price, begin_at_zero: false)
 
         expect(result_zero[:scales][:y][:beginAtZero]).to be true
         expect(result_no_zero[:scales][:y][:beginAtZero]).to be false
@@ -102,14 +102,14 @@ RSpec.describe ChartOptionsBuilder do
 
     context "with plugins configuration" do
       it "includes legend options" do
-        result = described_class.build(type: :stock_price)
+        result = described_class.call(type: :stock_price)
 
         expect(result[:plugins][:legend][:display]).to be true
         expect(result[:plugins][:legend][:position]).to eq("top")
       end
 
       it "includes tooltip options" do
-        result = described_class.build(type: :stock_price)
+        result = described_class.call(type: :stock_price)
 
         expect(result[:plugins][:tooltip][:mode]).to eq("index")
         expect(result[:plugins][:tooltip][:intersect]).to be false

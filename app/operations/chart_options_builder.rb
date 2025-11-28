@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class ChartOptionsBuilder
-  def self.build(type: :stock_price, title: nil, y_axis_label: nil, begin_at_zero: false, enable_zoom: true)
+  def self.call(type: :stock_price, title: nil, y_axis_label: nil, begin_at_zero: false, enable_zoom: true)
     new(
       type: type,
       title: title,

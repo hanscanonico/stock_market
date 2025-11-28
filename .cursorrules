@@ -1,63 +1,123 @@
-# Stock Market Project - Cursor Rules
+# ===============================================================
+# PROJECT CONTEXT (for Cursor awareness)
+# ===============================================================
 
-## Environment Usage Guidelines
+project_context:
+  description:
+    - This is a Rails app centered around downloading, parsing, and storing stock market data.
+    - Primary models: Stock (symbol, name, index), StockValue (daily OHLCV).
+    - Importer architecture: BaseImporter, CsvImporter, Sp500Importer.
+  workflows:
+    - Bulk imports use rake task: rails data:import_sp500
+    - Testing importers is done in Rails console.
+    - PostgreSQL is the primary DB, with indexing on stock_id and date.
 
-### Terminal (zsh) - Use for:
-- Running rake tasks: `rails data:import_sp500`
-- File operations: `mkdir`, `touch`, `cat`, `ls`
-- Git operations: `git add`, `git commit`, `git push`
-- Database operations: `rails db:migrate`, `rails db:create`
-- Server management: `rails server`, `rails console`
-- Package management: `bundle install`, `npm install`
+# ===============================================================
+# TERMINAL BEHAVIOR
+# ===============================================================
 
-### Rails Console - Use for:
-- Testing models: `Stock.first`, `StockValue.count`
-- Testing services: `StockImporters::Sp500Importer.new`
-- Data queries: `StockValue.where(date: Date.today)`
-- Interactive debugging and exploration
-- Testing business logic and methods
+assistant:
+  terminal:
+    enforce_fresh_terminal: true
 
-## Project Structure
+command_usage:
+  terminal:
+    - Use for rake tasks, migrations, creating files, running server.
+    - Use rails runner for one-off scripts.
+  console:
+    - Use for testing models, services, data queries, debugging.
 
-### Models:
-- `Stock`: Represents a stock/index with symbol, name, index
-- `StockValue`: Daily OHLCV data with date, open, high, low, close, volume
+# ===============================================================
+# RUBY ON RAILS — GENERAL RULES
+# ===============================================================
 
-### Services:
-- `StockImporters::BaseImporter`: Base class for all importers
-- `StockImporters::CsvImporter`: Generic CSV data importer
-- `StockImporters::Sp500Importer`: S&P 500 specific importer
+assistant:
+  general_guidelines:
+    - Follow Ruby on Rails conventions strictly.
+    - Never modify unrelated code when updating a file.
+    - Prefer minimal diffs unless refactor is explicitly requested.
+    - Follow the coding style already present in the project.
+    - Always include required imports/modules when generating new files.
 
-### Data Import:
-- Use rake tasks for bulk imports: `rails data:import_sp500`
-- Use services directly in console for testing: `StockImporters::Sp500Importer.new.import`
+# ===============================================================
+# RUBY STYLE
+# ===============================================================
 
-## Code Style
-- Use double quotes for strings in Ruby
-- Follow Rails conventions for naming
-- Use service objects for complex business logic
-- Keep models focused on data relationships and validations
+ruby_style:
+  - Follow RuboCop/StandardRB rules if config exists.
+  - snake_case for methods/files, CamelCase for classes.
+  - Keep methods short and readable.
+  - Prefer keyword arguments in service objects.
+  - Avoid unnecessary comments; write self-documenting code.
+  - Avoid conditional complexity — extract methods as needed.
 
-## Database
-- PostgreSQL with proper indexing on stock_id and date
-- Decimal precision for price fields (10,4)
-- Unique constraints to prevent duplicate data
+# ===============================================================
+# RAILS ARCHITECTURE
+# ===============================================================
 
-## Testing
-- Test services in Rails console first
-- Use sandbox mode for destructive operations
-- Validate data integrity after imports
+rails_architecture:
+  models:
+    - Keep models minimal: validations, associations, scopes.
+    - Extract business logic into service objects, concerns, or POROs.
+    - Prefer scopes over class methods when filtering collections.
+    - Use callbacks sparingly.
+    - Add DB-level uniqueness where needed.
 
-## Command Execution Guidelines
+  controllers:
+    - Must remain skinny.
+    - Never include business logic.
+    - Always use strong params.
 
-### Always Use Fresh Terminal:
-- Each time you need to run a command, assume you're starting with a fresh terminal
-- Don't wait for or rely on existing terminal sessions
-- Use `run_terminal_cmd` tool for immediate command execution
-- Avoid waiting for Rails console or other interactive sessions to start
+  services:
+    - All importers live under StockImporters namespace.
+    - Must have a single responsibility.
+    - Expose .call or #call as the public API.
 
-### Command Execution Best Practices:
-- Use `rails runner` for one-off Ruby code execution
-- Use `rails console` only when explicitly needed for interactive testing
-- Prefer rake tasks for data operations: `rails data:import_sp500`
-- Use direct terminal commands for file operations and system tasks
+  views:
+    - Minimal logic. Use helpers or partials.
+  helpers:
+    - Only formatting/presentation.
+  jobs:
+    - Idempotent by design.
+
+# ===============================================================
+# DATABASE & MIGRATIONS
+# ===============================================================
+
+database:
+  - Use foreign keys.
+  - Index stock_id and date.
+  - Never modify old migrations.
+  - Use reversible migrations unless impossible.
+
+# ===============================================================
+# RSpec TESTING RULES
+# ===============================================================
+
+rspec:
+  structure:
+    - Follow spec/ conventions.
+    - Use FactoryBot + Faker.
+    - Prefer subject and let.
+  good_practices:
+    - AAA: Arrange → Act → Assert.
+    - Keep tests short and focused.
+  services:
+    - Every importer needs dedicated specs.
+    - Test both success and failure paths.
+
+# ===============================================================
+# SECURITY
+# ===============================================================
+
+security:
+  - Never log sensitive info.
+  - Always sanitize inputs.
+  - Keep secrets in encrypted credentials.
+
+# ===============================================================
+# DEPENDENCIES
+# ===============================================================
+
+dependencies:
+  - Do not add new gems without explicit confirmation.
