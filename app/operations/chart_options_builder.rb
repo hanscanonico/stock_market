@@ -137,18 +137,20 @@ class ChartOptionsBuilder
     end
   end
 
-  private_class_method def dataset_colors(type)
-    case type
-    when :comparison
-      {
-        border: "rgb(255, 99, 132)",
-        background: "rgba(255, 99, 132, 0.2)"
-      }
-    else # :main or default
-      {
-        border: "rgb(75, 192, 192)",
-        background: "rgba(75, 192, 192, 0.2)"
-      }
+  class << self
+    def dataset_colors(type)
+      case type
+      when :comparison
+        {
+          border: "rgb(255, 99, 132)",
+          background: "rgba(255, 99, 132, 0.2)"
+        }
+      else # :main or default
+        {
+          border: "rgb(75, 192, 192)",
+          background: "rgba(75, 192, 192, 0.2)"
+        }
+      end
     end
   end
 end

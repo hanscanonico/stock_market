@@ -1,30 +1,35 @@
 # frozen_string_literal: true
 
 class InvestmentSimulationsController < ApplicationController
+  before_action :set_params, only: :index
   def index
     @stocks = Stock.all
-    @amount = index_params[:amount]&.to_f
-    @start_date = parse_date(index_params[:start_date])
-    @end_date = parse_date(index_params[:end_date])
-    @frequency = index_params[:frequency] ||= "monthly"
-    @stock_id = index_params[:stock_id]
-    @comparison_stock_id = index_params[:comparison_stock_id]
-
-    return unless valid_params?
 
     @stock = Stock.find_by(id: @stock_id)
     return unless @stock
 
     @comparison_stock = Stock.find_by(id: @comparison_stock_id) if @comparison_stock_id.present?
 
-    @result = InvestmentSimulationCalculator.new(
+    main_result = InvestmentSimulationCalculator.new(
       stock: @stock,
       amount: @amount,
       start_date: @start_date,
       end_date: @end_date,
-      frequency: @frequency,
-      comparison_stock: @comparison_stock
+      frequency: @frequency
     ).call
+
+    @result = if @comparison_stock && main_result
+                InvestmentSimulationComparison.new(
+                  main_result: main_result,
+                  comparison_stock: @comparison_stock,
+                  amount: @amount,
+                  start_date: @start_date,
+                  end_date: @end_date,
+                  frequency: @frequency
+                ).call
+              else
+                main_result
+              end
 
     @chart_data = @result&.dig(:chart_data)
     return unless @chart_data
@@ -33,6 +38,15 @@ class InvestmentSimulationsController < ApplicationController
   end
 
   private
+
+  def set_params
+    @amount = index_params[:amount]&.to_f
+    @start_date = parse_date(index_params[:start_date])
+    @end_date = parse_date(index_params[:end_date])
+    @frequency = index_params[:frequency] ||= "monthly"
+    @stock_id = index_params[:stock_id]
+    @comparison_stock_id = index_params[:comparison_stock_id]
+  end
 
   def index_params
     params.permit(:amount, :start_date, :end_date, :frequency, :stock_id, :comparison_stock_id)
