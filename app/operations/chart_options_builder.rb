@@ -137,7 +137,7 @@ class ChartOptionsBuilder
     end
   end
 
-  def self.dataset_colors(type)
+  private_class_method def dataset_colors(type)
     case type
     when :comparison
       {

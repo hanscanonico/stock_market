@@ -10,7 +10,7 @@ class InvestmentSimulationsController < ApplicationController
     @stock_id = index_params[:stock_id]
     @comparison_stock_id = index_params[:comparison_stock_id]
 
-    return unless @amount&.positive? && @start_date && @stock_id.present?
+    return unless valid_params?
 
     @stock = Stock.find_by(id: @stock_id)
     return unless @stock
@@ -29,16 +29,7 @@ class InvestmentSimulationsController < ApplicationController
     @chart_data = @result&.dig(:chart_data)
     return unless @chart_data
 
-    title = "Investment Growth Over Time"
-    title += " - #{@stock.name} vs #{@comparison_stock.name}" if @comparison_stock
-
-    @chart_options = ChartOptionsBuilder.call(
-      type: :investment_simulation,
-      title: title,
-      y_axis_label: "Amount ($)",
-      begin_at_zero: true,
-      enable_zoom: false
-    )
+    @chart_options = chart_options
   end
 
   private
@@ -53,5 +44,25 @@ class InvestmentSimulationsController < ApplicationController
     Date.parse(date_string)
   rescue ArgumentError
     nil
+  end
+
+  def valid_params?
+    @amount&.positive? && @start_date && @stock_id.present? && @frequency.present?
+  end
+
+  def chart_title
+    title = "Investment Growth Over Time"
+    title += " - #{@stock.name} vs #{@comparison_stock.name}" if @comparison_stock
+    title
+  end
+
+  def chart_options
+    ChartOptionsBuilder.call(
+      type: :investment_simulation,
+      title: chart_title,
+      y_axis_label: "Amount ($)",
+      begin_at_zero: true,
+      enable_zoom: false
+    )
   end
 end
