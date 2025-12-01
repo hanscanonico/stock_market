@@ -86,6 +86,77 @@ RSpec.describe StockValue, type: :model do
         end
       end
     end
+
+    describe ".by_date_range_ordered" do
+      let(:test_stock) { create(:stock) }
+      let!(:value1) { create(:stock_value, stock: test_stock, date: 3.days.ago) }
+      let!(:value2) { create(:stock_value, stock: test_stock, date: 2.days.ago) }
+      let!(:value3) { create(:stock_value, stock: test_stock, date: 1.day.ago) }
+      let!(:value4) { create(:stock_value, stock: test_stock, date: Date.current) }
+      let!(:value5) { create(:stock_value, stock: test_stock, date: 1.day.from_now) }
+
+      it "returns values within the specified date range ordered by date ascending" do
+        start_date = 2.days.ago
+        end_date = Date.current
+        result = test_stock.stock_values.by_date_range_ordered(start_date, end_date).to_a
+
+        expect(result).to include(value2, value3, value4)
+        expect(result).not_to include(value1, value5)
+        expect(result).to eq([value2, value3, value4])
+      end
+
+      it "orders results by date ascending" do
+        start_date = 3.days.ago
+        end_date = Date.current
+        result = test_stock.stock_values.by_date_range_ordered(start_date, end_date).to_a
+
+        expect(result.map(&:date)).to eq([value1.date, value2.date, value3.date, value4.date])
+      end
+
+      context "when both dates are nil" do
+        it "returns all values ordered by date ascending" do
+          result = test_stock.stock_values.by_date_range_ordered(nil, nil).to_a
+
+          expect(result).to include(value1, value2, value3, value4, value5)
+          expect(result.map(&:date)).to eq([value1.date, value2.date, value3.date, value4.date, value5.date])
+        end
+      end
+
+      context "when start_date is nil" do
+        it "returns all values up to end_date ordered by date ascending" do
+          end_date = 1.day.ago
+          result = test_stock.stock_values.by_date_range_ordered(nil, end_date).to_a
+
+          expect(result).to include(value1, value2, value3)
+          expect(result).not_to include(value4, value5)
+          expect(result.map(&:date)).to eq([value1.date, value2.date, value3.date])
+        end
+      end
+
+      context "when end_date is nil" do
+        it "returns all values from start_date onwards ordered by date ascending" do
+          start_date = 2.days.ago
+          result = test_stock.stock_values.by_date_range_ordered(start_date, nil).to_a
+
+          expect(result).to include(value2, value3, value4, value5)
+          expect(result).not_to include(value1)
+          expect(result.map(&:date)).to eq([value2.date, value3.date, value4.date, value5.date])
+        end
+      end
+
+      context "with multiple stocks" do
+        let(:other_stock) { create(:stock) }
+        let!(:other_value) { create(:stock_value, stock: other_stock, date: 2.days.ago) }
+
+        it "only returns values for the specified stock" do
+          start_date = 3.days.ago
+          end_date = Date.current
+          result = test_stock.stock_values.by_date_range_ordered(start_date, end_date).to_a
+
+          expect(result).not_to include(other_value)
+        end
+      end
+    end
   end
 
   describe "#daily_return" do

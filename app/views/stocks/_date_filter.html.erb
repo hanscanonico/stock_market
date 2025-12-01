@@ -18,6 +18,11 @@
       <%= link_to "3M", stock_path(@stock, start_date: 3.months.ago.to_date, end_date: Date.current, compare_with: @compare_with_id), class: "quick-btn" %>
       <%= link_to "6M", stock_path(@stock, start_date: 6.months.ago.to_date, end_date: Date.current, compare_with: @compare_with_id), class: "quick-btn" %>
       <%= link_to "1Y", stock_path(@stock, start_date: 1.year.ago.to_date, end_date: Date.current, compare_with: @compare_with_id), class: "quick-btn" %>
+      <%= link_to "2Y", stock_path(@stock, start_date: 2.years.ago.to_date, end_date: Date.current, compare_with: @compare_with_id), class: "quick-btn" %>
+      <%= link_to "5Y", stock_path(@stock, start_date: 5.years.ago.to_date, end_date: Date.current, compare_with: @compare_with_id), class: "quick-btn" %>
+      <%= link_to "10Y", stock_path(@stock, start_date: 10.years.ago.to_date, end_date: Date.current, compare_with: @compare_with_id), class: "quick-btn" %>
+      <%= link_to "20Y", stock_path(@stock, start_date: 20.years.ago.to_date, end_date: Date.current, compare_with: @compare_with_id), class: "quick-btn" %>
+      <%= link_to "30Y", stock_path(@stock, start_date: 30.years.ago.to_date, end_date: Date.current, compare_with: @compare_with_id), class: "quick-btn" %>
       <%= link_to "YTD", stock_path(@stock, start_date: Date.today.beginning_of_year, end_date: Date.current, compare_with: @compare_with_id), class: "quick-btn" %>
       <%= link_to "All", stock_path(@stock, compare_with: @compare_with_id), class: "quick-btn" %>
     </div>

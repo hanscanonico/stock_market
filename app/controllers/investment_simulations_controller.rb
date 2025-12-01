@@ -46,6 +46,16 @@ class InvestmentSimulationsController < ApplicationController
     @frequency = index_params[:frequency] ||= "monthly"
     @stock_id = index_params[:stock_id]
     @comparison_stock_id = index_params[:comparison_stock_id]
+    @quick_select_base_params = quick_select_base_params
+  end
+
+  def quick_select_base_params
+    {
+      stock_id: @stock_id,
+      comparison_stock_id: @comparison_stock_id,
+      amount: @amount,
+      frequency: @frequency
+    }.compact
   end
 
   def index_params

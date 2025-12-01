@@ -17,6 +17,9 @@ class StockValue < ApplicationRecord
 
     where(date: start_date..end_date)
   }
+  scope :by_date_range_ordered, lambda { |start_date, end_date|
+    by_date_range(start_date, end_date).order(date: :asc)
+  }
   scope :latest, -> { order(date: :desc).limit(1) }
 
   def daily_return

@@ -94,6 +94,45 @@
   box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
 }
 
+/* Quick Filters */
+.quick-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 15px;
+  border-top: 1px solid #e9ecef;
+  margin-top: 10px;
+}
+
+.quick-filter-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #6c757d;
+  margin-right: 5px;
+}
+
+.quick-btn {
+  padding: 8px 18px;
+  background: transparent;
+  color: #3498db;
+  text-decoration: none;
+  border: 2px solid #3498db;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.quick-btn:hover {
+  background: #3498db;
+  color: white;
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+}
+
 /* Results Card */
 .simulation-results-card {
   background: white;

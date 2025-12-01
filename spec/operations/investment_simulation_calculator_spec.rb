@@ -66,6 +66,28 @@ RSpec.describe InvestmentSimulationCalculator do
         expect(result[:final_value]).to eq((result[:total_shares] * result[:final_price]).round(2))
       end
 
+      it "uses price on end_date for final_price, not latest price" do
+        test_stock = create(:stock)
+        past_end_date = Date.new(2023, 6, 15)
+        past_price = 90.0
+        current_price = 120.0
+
+        create(:stock_value, stock: test_stock, date: past_end_date, close: past_price)
+        create(:stock_value, stock: test_stock, date: Date.new(2024, 1, 15), close: current_price)
+        create(:stock_value, stock: test_stock, date: Date.new(2023, 1, 15), close: 85.0)
+
+        result = described_class.new(
+          stock: test_stock,
+          amount: amount,
+          start_date: Date.new(2023, 1, 15),
+          end_date: past_end_date,
+          frequency: :monthly
+        ).call
+
+        expect(result[:final_price]).to eq(past_price)
+        expect(result[:final_price]).not_to eq(current_price)
+      end
+
       it "calculates gain/loss correctly" do
         result = described_class.new(
           stock: stock,
@@ -142,9 +164,9 @@ RSpec.describe InvestmentSimulationCalculator do
 
     context "with monthly frequency" do
       let(:test_start_date) { Date.new(2024, 11, 15) }
-      let!(:stock_value) { create(:stock_value, stock: stock, date: test_start_date.beginning_of_month, close: 100.0) }
+      let!(:stock_value) { create(:stock_value, stock: stock, date: test_start_date, close: 100.0) }
 
-      it "normalizes start_date to beginning of month" do
+      it "preserves exact start_date" do
         result = described_class.new(
           stock: stock,
           amount: amount,
@@ -153,15 +175,15 @@ RSpec.describe InvestmentSimulationCalculator do
           frequency: :monthly
         ).call
 
-        expect(result[:start_date]).to eq(test_start_date.beginning_of_month)
+        expect(result[:start_date]).to eq(test_start_date)
       end
     end
 
     context "with yearly frequency" do
       let(:test_start_date) { Date.new(2024, 6, 15) }
-      let!(:stock_value) { create(:stock_value, stock: stock, date: test_start_date.beginning_of_year, close: 100.0) }
+      let!(:stock_value) { create(:stock_value, stock: stock, date: test_start_date, close: 100.0) }
 
-      it "normalizes start_date to beginning of year" do
+      it "preserves exact start_date" do
         result = described_class.new(
           stock: stock,
           amount: amount,
@@ -170,7 +192,50 @@ RSpec.describe InvestmentSimulationCalculator do
           frequency: :yearly
         ).call
 
-        expect(result[:start_date]).to eq(test_start_date.beginning_of_year)
+        expect(result[:start_date]).to eq(test_start_date)
+      end
+    end
+
+    context "with edge case dates" do
+      let(:test_start_date) { Date.new(2024, 1, 31) }
+      let(:test_end_date) { Date.new(2024, 3, 31) }
+      let!(:stock_value1) { create(:stock_value, stock: stock, date: Date.new(2024, 1, 31), close: 100.0) }
+      let!(:stock_value2) { create(:stock_value, stock: stock, date: Date.new(2024, 2, 29), close: 110.0) }
+      let!(:stock_value3) { create(:stock_value, stock: stock, date: Date.new(2024, 3, 31), close: 120.0) }
+
+      it "correctly counts investments with exact dates, handling end-of-month edge cases" do
+        result = described_class.new(
+          stock: stock,
+          amount: amount,
+          start_date: test_start_date,
+          end_date: test_end_date,
+          frequency: :monthly
+        ).call
+
+        # Should count: Jan 31, Feb 29 (last day of Feb), Mar 31 = 3 investments
+        expect(result[:investment_count]).to eq(3)
+        expect(result[:total_invested]).to eq(amount * 3)
+      end
+    end
+
+    context "with leap year edge case" do
+      let(:test_start_date) { Date.new(2024, 2, 29) }
+      let(:test_end_date) { Date.new(2024, 4, 29) }
+      let!(:stock_value1) { create(:stock_value, stock: stock, date: Date.new(2024, 2, 29), close: 100.0) }
+      let!(:stock_value2) { create(:stock_value, stock: stock, date: Date.new(2024, 3, 29), close: 110.0) }
+      let!(:stock_value3) { create(:stock_value, stock: stock, date: Date.new(2024, 4, 29), close: 120.0) }
+
+      it "correctly handles leap year dates with exact dates" do
+        result = described_class.new(
+          stock: stock,
+          amount: amount,
+          start_date: test_start_date,
+          end_date: test_end_date,
+          frequency: :monthly
+        ).call
+
+        # Should count: Feb 29, Mar 29, Apr 29 = 3 investments
+        expect(result[:investment_count]).to eq(3)
       end
     end
   end

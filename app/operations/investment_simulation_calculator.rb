@@ -23,7 +23,7 @@ class InvestmentSimulationCalculator
       total_shares: total_shares,
       average_price: average_price,
       final_price: final_price,
-      start_date: normalized_start_date,
+      start_date: @start_date.to_date,
       end_date: @end_date,
       frequency: @frequency,
       investment_count: investment_count,
@@ -34,20 +34,11 @@ class InvestmentSimulationCalculator
   private
 
   def valid?
-    @stock.present? && @amount.positive? && normalized_start_date <= @end_date && stock_values_available?
+    @stock.present? && @amount.positive? && @start_date.to_date <= @end_date && stock_values_available?
   end
 
   def stock_values_available?
     @stock.stock_values.any?
-  end
-
-  def normalized_start_date
-    @normalized_start_date ||= begin
-      date = @start_date
-      date = date.beginning_of_month if monthly?
-      date = date.beginning_of_year if yearly?
-      date.to_date
-    end
   end
 
   def monthly?
@@ -65,11 +56,11 @@ class InvestmentSimulationCalculator
   def investment_count
     @investment_count ||= begin
       count = 0
-      current = normalized_start_date
+      current = @start_date.to_date
 
       while current <= @end_date
         count += 1
-        current = monthly? ? current.next_month : current.next_year
+        current = next_investment_date(current)
       end
 
       count
@@ -82,20 +73,21 @@ class InvestmentSimulationCalculator
 
   def calculate_total_shares
     shares = 0.0
-    current_date = normalized_start_date
+    current_date = @start_date.to_date
 
     while current_date <= @end_date
       price = price_for_date(current_date)
       shares += calculate_shares_for_price(price)
-      current_date = monthly? ? current_date.next_month : current_date.next_year
+      current_date = next_investment_date(current_date)
     end
 
     shares.round(6)
   end
 
   def price_for_date(date)
-    # Find the closest stock value on or before this date
-    stock_value = @stock.stock_values
+    # First try exact date match, then fall back to closest before
+    stock_value = @stock.stock_values.find_by(date: date) ||
+                  @stock.stock_values
                         .where(date: ..date)
                         .order(date: :desc)
                         .first
@@ -104,7 +96,7 @@ class InvestmentSimulationCalculator
   end
 
   def final_price
-    @final_price ||= @stock.stock_values.latest.first&.close || 0.0
+    @final_price ||= price_for_date(@end_date) || 0.0
   end
 
   def final_value
@@ -143,30 +135,48 @@ class InvestmentSimulationCalculator
 
   def load_stock_values_for_chart
     @stock.stock_values
-          .where(date: normalized_start_date..@end_date)
-          .order(date: :asc)
+          .by_date_range_ordered(@start_date.to_date, @end_date)
           .to_a
   end
 
   def build_investment_dates_map
     investment_dates_map = {}
-    current = normalized_start_date
+    current = @start_date.to_date
 
     while current <= @end_date
-      normalized = normalize_date_for_frequency(current)
-      investment_dates_map[normalized] = true
+      investment_dates_map[current] = true
       current = next_investment_date(current)
     end
 
     investment_dates_map
   end
 
-  def normalize_date_for_frequency(date)
-    monthly? ? date.beginning_of_month : date.beginning_of_year
+  def next_investment_date(date)
+    if monthly?
+      next_month_same_day(date)
+    else
+      next_year_same_day(date)
+    end
   end
 
-  def next_investment_date(date)
-    monthly? ? date.next_month : date.next_year
+  def next_month_same_day(date)
+    next_date = date.next_month
+    # If the day doesn't exist in next month (e.g., Jan 31 -> Feb 31), use last day of month
+    if next_date.day != date.day && date.day > 28
+      next_date.end_of_month
+    else
+      next_date
+    end
+  end
+
+  def next_year_same_day(date)
+    next_date = date.next_year
+    # Handle leap year edge case (Feb 29 -> Feb 28 in non-leap year)
+    if date.month == 2 && date.day == 29 && !Date.leap?(next_date.year)
+      Date.new(next_date.year, 2, 28)
+    else
+      next_date
+    end
   end
 
   def process_stock_values(stock_values, investment_dates_map)
@@ -178,10 +188,9 @@ class InvestmentSimulationCalculator
 
     stock_values.each do |stock_value|
       date = stock_value.date
-      normalized_date = normalize_date_for_frequency(date)
       labels << date.strftime("%Y-%m-%d")
 
-      if investment_dates_map[normalized_date]
+      if investment_dates_map[date]
         cumulative_invested_amount += @amount
         accumulated_shares += calculate_shares_for_price(stock_value.close)
       end
