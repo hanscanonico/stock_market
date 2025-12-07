@@ -12,11 +12,12 @@
       </div>
       <%= f.submit "Apply", class: "apply-btn" %>
     </div>
-    <div class="quick-filters">
+    <div class="quick-filters" data-controller="quick-select" data-quick-select-form-selector-value=".date-filter-form">
       <span class="quick-filter-label">Quick Select:</span>
       <%= quick_select_links(
         path_helper: :stock_path,
-        base_params: { id: @stock.id, compare_with: @compare_with_id }.compact
+        base_params: { id: @stock.id, compare_with: @compare_with_id }.compact,
+        use_js: true
       ) %>
     </div>
   </div>

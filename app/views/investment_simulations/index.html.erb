@@ -45,11 +45,12 @@
           <%= date_input_field form: f, field_name: :end_date, label_text: "End Date (optional):", value: @end_date %>
         </div>
       </div>
-      <div class="quick-filters">
+      <div class="quick-filters" data-controller="quick-select">
         <span class="quick-filter-label">Quick Select:</span>
         <%= quick_select_links(
           path_helper: :investment_simulations_path,
-          base_params: @quick_select_base_params
+          base_params: @quick_select_base_params,
+          use_js: true
         ) %>
       </div>
       <%= f.submit "Calculate", class: "simulate-btn" %>

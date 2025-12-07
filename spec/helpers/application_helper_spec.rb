@@ -82,6 +82,29 @@ RSpec.describe ApplicationHelper, type: :helper do
         expect(result).to include("All")
       end
     end
+
+    context "with use_js: true" do
+      it "adds data-quick-select-target attribute to links" do
+        result = helper.quick_select_links(
+          path_helper: :investment_simulations_path,
+          base_params: {},
+          use_js: true
+        )
+
+        expect(result).to include('data-quick-select-target="link"')
+      end
+    end
+
+    context "with use_js: false (default)" do
+      it "does not add data-quick-select-target attribute" do
+        result = helper.quick_select_links(
+          path_helper: :investment_simulations_path,
+          base_params: {}
+        )
+
+        expect(result).not_to include("data-quick-select-target")
+      end
+    end
   end
 
   describe "#date_input_field" do
