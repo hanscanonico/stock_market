@@ -1,0 +1,201 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe InvestmentSimulationsController, type: :controller do
+  describe "GET #index" do
+    it "returns http success" do
+      get :index
+      expect(response).to have_http_status(:success)
+    end
+
+    it "assigns all stocks" do
+      stock1 = create(:stock)
+      stock2 = create(:stock)
+
+      get :index
+
+      expect(assigns(:stocks)).to contain_exactly(stock1, stock2)
+    end
+
+    it "sets default frequency to monthly" do
+      get :index
+
+      expect(assigns(:frequency)).to eq("monthly")
+    end
+
+    it "sets quick_select_base_params" do
+      get :index
+
+      expect(assigns(:quick_select_base_params)).to be_a(Hash)
+    end
+
+    context "without stock_id" do
+      it "does not assign stock or result" do
+        get :index
+
+        expect(assigns(:stock)).to be_nil
+        expect(assigns(:result)).to be_nil
+      end
+    end
+
+    context "with valid parameters" do
+      let(:stock) { create(:stock) }
+
+      before do
+        create(:stock_value, stock: stock, date: 3.months.ago, close: 100.0)
+        create(:stock_value, stock: stock, date: 2.months.ago, close: 110.0)
+        create(:stock_value, stock: stock, date: 1.month.ago, close: 120.0)
+      end
+
+      it "assigns the requested stock" do
+        get :index, params: {
+          stock_id: stock.id,
+          amount: 100,
+          start_date: 3.months.ago.to_date.to_s
+        }
+
+        expect(assigns(:stock)).to eq(stock)
+      end
+
+      it "calculates simulation result" do
+        get :index, params: {
+          stock_id: stock.id,
+          amount: 100,
+          start_date: 3.months.ago.to_date.to_s
+        }
+
+        result = assigns(:result)
+        expect(result).to be_present
+        expect(result[:total_invested]).to be_positive
+        expect(result[:final_value]).to be_positive
+      end
+
+      it "assigns chart_data" do
+        get :index, params: {
+          stock_id: stock.id,
+          amount: 100,
+          start_date: 3.months.ago.to_date.to_s
+        }
+
+        expect(assigns(:chart_data)).to be_present
+        expect(assigns(:chart_data)[:labels]).to be_an(Array)
+        expect(assigns(:chart_data)[:datasets]).to be_an(Array)
+      end
+
+      it "assigns chart_options" do
+        get :index, params: {
+          stock_id: stock.id,
+          amount: 100,
+          start_date: 3.months.ago.to_date.to_s
+        }
+
+        expect(assigns(:chart_options)).to be_present
+        expect(assigns(:chart_options)[:plugins][:title][:text]).to include("Investment Growth")
+      end
+    end
+
+    context "with comparison stock" do
+      let(:main_stock) { create(:stock, name: "Main Stock") }
+      let(:comparison_stock) { create(:stock, name: "Comparison Stock") }
+
+      before do
+        create(:stock_value, stock: main_stock, date: 2.months.ago, close: 100.0)
+        create(:stock_value, stock: main_stock, date: 1.month.ago, close: 110.0)
+        create(:stock_value, stock: comparison_stock, date: 2.months.ago, close: 200.0)
+        create(:stock_value, stock: comparison_stock, date: 1.month.ago, close: 220.0)
+      end
+
+      it "assigns comparison stock" do
+        get :index, params: {
+          stock_id: main_stock.id,
+          comparison_stock_id: comparison_stock.id,
+          amount: 100,
+          start_date: 2.months.ago.to_date.to_s
+        }
+
+        expect(assigns(:comparison_stock)).to eq(comparison_stock)
+      end
+
+      it "includes comparison data in result" do
+        get :index, params: {
+          stock_id: main_stock.id,
+          comparison_stock_id: comparison_stock.id,
+          amount: 100,
+          start_date: 2.months.ago.to_date.to_s
+        }
+
+        result = assigns(:result)
+        expect(result[:comparison]).to be_present
+        expect(result[:comparison][:total_invested]).to be_positive
+      end
+
+      it "includes comparison in chart title" do
+        get :index, params: {
+          stock_id: main_stock.id,
+          comparison_stock_id: comparison_stock.id,
+          amount: 100,
+          start_date: 2.months.ago.to_date.to_s
+        }
+
+        chart_options = assigns(:chart_options)
+        title = chart_options[:plugins][:title][:text]
+        expect(title).to include("Main Stock")
+        expect(title).to include("Comparison Stock")
+      end
+    end
+
+    context "with frequency parameter" do
+      it "accepts monthly frequency" do
+        get :index, params: { frequency: "monthly" }
+
+        expect(assigns(:frequency)).to eq("monthly")
+      end
+
+      it "accepts yearly frequency" do
+        get :index, params: { frequency: "yearly" }
+
+        expect(assigns(:frequency)).to eq("yearly")
+      end
+    end
+
+    context "date parsing" do
+      it "parses valid start_date" do
+        get :index, params: { start_date: "2025-01-01" }
+
+        expect(assigns(:start_date)).to eq(Date.parse("2025-01-01"))
+      end
+
+      it "parses valid end_date" do
+        get :index, params: { end_date: "2025-12-31" }
+
+        expect(assigns(:end_date)).to eq(Date.parse("2025-12-31"))
+      end
+
+      it "handles invalid date gracefully" do
+        get :index, params: { start_date: "invalid-date" }
+
+        expect(assigns(:start_date)).to be_nil
+      end
+
+      it "handles blank date" do
+        get :index, params: { start_date: "" }
+
+        expect(assigns(:start_date)).to be_nil
+      end
+    end
+
+    context "with invalid stock_id" do
+      it "does not calculate result for non-existent stock" do
+        get :index, params: {
+          stock_id: 99_999,
+          amount: 100,
+          start_date: 1.month.ago.to_date.to_s
+        }
+
+        expect(assigns(:stock)).to be_nil
+        expect(assigns(:result)).to be_nil
+      end
+    end
+  end
+end

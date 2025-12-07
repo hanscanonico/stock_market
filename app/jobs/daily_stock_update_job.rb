@@ -6,22 +6,24 @@ class DailyStockUpdateJob < ApplicationJob
   def perform
     Rails.logger.info "🚀 Starting daily stock update for all stocks"
 
-    stocks = Stock.all
-    Rails.logger.info "📊 Found #{stocks.count} stocks to update"
+    total_count = Stock.count
+    Rails.logger.info "📊 Found #{total_count} stocks to update"
 
-    stocks.each_with_index do |stock, index|
-      Rails.logger.info "🔄 Updating stock #{index + 1}/#{stocks.count}: #{stock.symbol}"
+    updated_count = 0
+    Stock.find_each.with_index do |stock, index|
+      Rails.logger.info "🔄 Updating stock #{index + 1}/#{total_count}: #{stock.symbol}"
 
       begin
         StockUpdateService.new(stock).call
         Rails.logger.info "✅ Successfully updated #{stock.symbol}"
+        updated_count += 1
       rescue StandardError => e
         Rails.logger.error "❌ Failed to update #{stock.symbol}: #{e.message}"
         # Continue with next stock instead of failing the entire job
       end
     end
 
-    Rails.logger.info "✅ Daily stock update completed for #{stocks.count} stocks"
+    Rails.logger.info "✅ Daily stock update completed for #{updated_count}/#{total_count} stocks"
   rescue StandardError => e
     Rails.logger.error "❌ Failed to run daily stock updates: #{e.message}"
     raise e

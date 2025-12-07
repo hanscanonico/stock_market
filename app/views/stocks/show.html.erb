@@ -136,12 +136,7 @@
           <h6 class="stat-title">Price Statistics</h6>
         </div>
         <div class="stat-body">
-          <% if @stock_values.count > 1 %>
-            <% first_price = @stock_values.first.close %>
-            <% last_price = @stock_values.last.close %>
-            <% price_change = last_price - first_price %>
-            <% percent_change = (price_change / first_price * 100) %>
-            
+          <% if @price_stats %>
             <div class="stat-row">
               <div class="stat-labels">
                 <strong>First Price:</strong><br>
@@ -150,13 +145,13 @@
                 <strong>% Change:</strong>
               </div>
               <div class="stat-values">
-                $<%= sprintf("%.2f", first_price) %><br>
-                $<%= sprintf("%.2f", last_price) %><br>
-                <span class="<%= price_change >= 0 ? 'positive' : 'negative' %>">
-                  $<%= sprintf("%.2f", price_change) %>
+                $<%= sprintf("%.2f", @price_stats[:first_price]) %><br>
+                $<%= sprintf("%.2f", @price_stats[:last_price]) %><br>
+                <span class="<%= @price_stats[:price_change] >= 0 ? 'positive' : 'negative' %>">
+                  $<%= sprintf("%.2f", @price_stats[:price_change]) %>
                 </span><br>
-                <span class="<%= percent_change >= 0 ? 'positive' : 'negative' %>">
-                  <%= sprintf("%.2f", percent_change) %>%
+                <span class="<%= @price_stats[:percent_change] >= 0 ? 'positive' : 'negative' %>">
+                  <%= sprintf("%.2f", @price_stats[:percent_change]) %>%
                 </span>
               </div>
             </div>

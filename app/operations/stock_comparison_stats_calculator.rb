@@ -17,8 +17,8 @@ class StockComparisonStatsCalculator
     return nil unless first_prices && last_prices
 
     {
-      main: main_stats(first_prices[:main], last_prices[:main]),
-      comparison: comparison_stats(first_prices[:comparison], last_prices[:comparison]),
+      main: calculate_price_stats(first_prices[:main], last_prices[:main]),
+      comparison: calculate_price_stats(first_prices[:comparison], last_prices[:comparison]),
       difference: difference_stats(first_prices, last_prices)
     }
   end
@@ -64,14 +64,6 @@ class StockComparisonStatsCalculator
       change: change,
       percent_change: percent_change
     }
-  end
-
-  def main_stats(first_price, last_price)
-    calculate_price_stats(first_price, last_price)
-  end
-
-  def comparison_stats(first_price, last_price)
-    calculate_price_stats(first_price, last_price)
   end
 
   def difference_stats(first_prices, last_prices)

@@ -34,7 +34,11 @@ class InvestmentSimulationCalculator
   private
 
   def valid?
-    @stock.present? && @amount.positive? && @start_date.to_date <= @end_date && stock_values_available?
+    @stock.present? &&
+      @amount.positive? &&
+      @start_date.present? &&
+      @start_date.to_date <= @end_date &&
+      stock_values_available?
   end
 
   def stock_values_available?

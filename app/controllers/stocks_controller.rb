@@ -2,6 +2,7 @@
 
 class StocksController < ApplicationController
   include DateParsing
+
   def index
     @search_query = index_params[:search]
     @stocks = Stock.order(:symbol)
@@ -17,6 +18,7 @@ class StocksController < ApplicationController
     build_chart_data
     build_chart_options
     build_comparison_stats_if_needed
+    build_price_statistics
     respond_to(&:html)
   end
 
@@ -76,6 +78,22 @@ class StocksController < ApplicationController
     return unless @comparison_stock && @comparison_stock_values.present?
 
     @comparison_stats = build_comparison_stats
+  end
+
+  def build_price_statistics
+    return unless @stock_values.size > 1
+
+    first_price = @stock_values.first.close
+    last_price = @stock_values.last.close
+    price_change = last_price - first_price
+    percent_change = first_price.zero? ? 0 : (price_change / first_price * 100)
+
+    @price_stats = {
+      first_price: first_price,
+      last_price: last_price,
+      price_change: price_change,
+      percent_change: percent_change
+    }
   end
 
   def build_comparison_stats
