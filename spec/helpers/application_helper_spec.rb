@@ -83,27 +83,13 @@ RSpec.describe ApplicationHelper, type: :helper do
       end
     end
 
-    context "with use_js: true" do
-      it "adds data-quick-select-target attribute to links" do
-        result = helper.quick_select_links(
-          path_helper: :investment_simulations_path,
-          base_params: {},
-          use_js: true
-        )
+    it "adds data-quick-select-target attribute to links" do
+      result = helper.quick_select_links(
+        path_helper: :investment_simulations_path,
+        base_params: {}
+      )
 
-        expect(result).to include('data-quick-select-target="link"')
-      end
-    end
-
-    context "with use_js: false (default)" do
-      it "does not add data-quick-select-target attribute" do
-        result = helper.quick_select_links(
-          path_helper: :investment_simulations_path,
-          base_params: {}
-        )
-
-        expect(result).not_to include("data-quick-select-target")
-      end
+      expect(result).to include('data-quick-select-target="link"')
     end
   end
 

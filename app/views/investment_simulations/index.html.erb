@@ -49,8 +49,7 @@
         <span class="quick-filter-label">Quick Select:</span>
         <%= quick_select_links(
           path_helper: :investment_simulations_path,
-          base_params: @quick_select_base_params,
-          use_js: true
+          base_params: @quick_select_base_params
         ) %>
       </div>
       <%= f.submit "Calculate", class: "simulate-btn" %>

@@ -16,8 +16,7 @@
       <span class="quick-filter-label">Quick Select:</span>
       <%= quick_select_links(
         path_helper: :stock_path,
-        base_params: { id: @stock.id, compare_with: @compare_with_id }.compact,
-        use_js: true
+        base_params: { id: @stock.id, compare_with: @compare_with_id }.compact
       ) %>
     </div>
   </div>

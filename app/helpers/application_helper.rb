@@ -21,9 +21,8 @@ module ApplicationHelper
            field_value: value
   end
 
-  def quick_select_links(path_helper:, base_params: {}, use_js: false)
-    link_options = { class: "quick-btn" }
-    link_options[:data] = { quick_select_target: "link" } if use_js
+  def quick_select_links(path_helper:, base_params: {})
+    link_options = { class: "quick-btn", data: { quick_select_target: "link" } }
 
     links = QUICK_SELECT_OPTIONS.map do |option|
       params = base_params.merge(
