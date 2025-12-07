@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class InvestmentSimulationsController < ApplicationController
+  include DateParsing
+
   before_action :set_params, only: :index
   def index
     @stocks = Stock.all
@@ -60,18 +62,6 @@ class InvestmentSimulationsController < ApplicationController
 
   def index_params
     params.permit(:amount, :start_date, :end_date, :frequency, :stock_id, :comparison_stock_id)
-  end
-
-  def parse_date(date_string)
-    return nil if date_string.blank?
-
-    Date.parse(date_string)
-  rescue ArgumentError
-    nil
-  end
-
-  def valid_params?
-    @amount&.positive? && @start_date && @stock_id.present? && @frequency.present?
   end
 
   def chart_title

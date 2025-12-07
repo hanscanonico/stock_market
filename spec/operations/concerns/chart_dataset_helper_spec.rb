@@ -71,5 +71,40 @@ RSpec.describe ChartDatasetHelper do
         expect(result[:data]).to eq(data_with_nils)
       end
     end
+
+    context "with type parameter instead of border_color" do
+      it "uses main colors when type is :main" do
+        result = test_class.build_dataset(label: label, data: data, type: :main)
+
+        expect(result[:borderColor]).to eq("rgb(75, 192, 192)")
+        expect(result[:backgroundColor]).to eq("rgba(75, 192, 192, 0.2)")
+      end
+
+      it "uses comparison colors when type is :comparison" do
+        result = test_class.build_dataset(label: label, data: data, type: :comparison)
+
+        expect(result[:borderColor]).to eq("rgb(255, 99, 132)")
+        expect(result[:backgroundColor]).to eq("rgba(255, 99, 132, 0.2)")
+      end
+
+      it "defaults to main colors when neither border_color nor type provided" do
+        result = test_class.build_dataset(label: label, data: data)
+
+        expect(result[:borderColor]).to eq("rgb(75, 192, 192)")
+        expect(result[:backgroundColor]).to eq("rgba(75, 192, 192, 0.2)")
+      end
+
+      it "prefers border_color over type when both provided" do
+        result = test_class.build_dataset(
+          label: label,
+          data: data,
+          border_color: "rgb(100, 100, 100)",
+          type: :comparison
+        )
+
+        expect(result[:borderColor]).to eq("rgb(100, 100, 100)")
+        expect(result[:backgroundColor]).to eq("rgba(100, 100, 100, 0.2)")
+      end
+    end
   end
 end

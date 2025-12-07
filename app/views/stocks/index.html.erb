@@ -9,7 +9,7 @@
         <h3 class="stock-symbol"><%= stock.processed_name %></h3>
         <p class="stock-index"><%= stock.index %></p>
         <p class="stock-data-count">
-          <%= pluralize(stock.stock_values.count, 'data point') %>
+          <%= pluralize(stock.stock_values_count, 'data point') %>
         </p>
         <%= link_to "View Chart", stock_path(stock), class: "view-chart-btn" %>
       </div>

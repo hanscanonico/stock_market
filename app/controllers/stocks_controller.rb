@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class StocksController < ApplicationController
+  include DateParsing
   def index
     @search_query = index_params[:search]
     @stocks = Stock.order(:symbol)
@@ -27,14 +28,6 @@ class StocksController < ApplicationController
 
   def show_params
     params.permit(:id, :start_date, :end_date, :compare_with)
-  end
-
-  def parse_date(date_string)
-    return nil if date_string.blank?
-
-    Date.parse(date_string)
-  rescue ArgumentError
-    nil
   end
 
   def load_stock_data

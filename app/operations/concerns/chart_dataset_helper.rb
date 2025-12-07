@@ -1,20 +1,31 @@
 # frozen_string_literal: true
 
 module ChartDatasetHelper
-  def build_dataset(label:, data:, border_color:)
-    background_color = convert_to_background_color(border_color)
+  def build_dataset(label:, data:, border_color: nil, type: nil)
+    colors = resolve_colors(border_color, type)
 
     {
       label: label,
       data: data,
-      borderColor: border_color,
-      backgroundColor: background_color,
+      borderColor: colors[:border],
+      backgroundColor: colors[:background],
       tension: 0.1,
       fill: false
     }
   end
 
   private
+
+  def resolve_colors(border_color, type)
+    if border_color
+      {
+        border: border_color,
+        background: convert_to_background_color(border_color)
+      }
+    else
+      ChartOptionsBuilder.dataset_colors(type || :main)
+    end
+  end
 
   def convert_to_background_color(border_color)
     border_color.gsub("rgb", "rgba").gsub(")", ", 0.2)")

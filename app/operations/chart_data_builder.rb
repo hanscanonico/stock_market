@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class ChartDataBuilder
+  include ChartDatasetHelper
+
   def initialize(stock:, stock_values:, comparison_stock: nil, comparison_stock_values: nil)
     @stock = stock
     @stock_values = stock_values
@@ -36,18 +38,6 @@ class ChartDataBuilder
     ]
 
     { labels: labels, datasets: datasets }
-  end
-
-  def build_dataset(label:, data:, type: :main)
-    colors = ChartOptionsBuilder.dataset_colors(type)
-    {
-      label: label,
-      data: data,
-      borderColor: colors[:border],
-      backgroundColor: colors[:background],
-      tension: 0.1,
-      fill: false
-    }
   end
 
   def filter_to_common_dates

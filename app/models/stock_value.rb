@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class StockValue < ApplicationRecord
-  belongs_to :stock
+  belongs_to :stock, counter_cache: true
 
   validates :date, presence: true
   validates :open, :high, :low, :close, :volume, presence: true, numericality: { greater_than_or_equal_to: 0 }

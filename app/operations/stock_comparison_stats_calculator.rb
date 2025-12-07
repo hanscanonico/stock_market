@@ -54,9 +54,9 @@ class StockComparisonStatsCalculator
     }
   end
 
-  def main_stats(first_price, last_price)
+  def calculate_price_stats(first_price, last_price)
     change = last_price - first_price
-    percent_change = (change / first_price * 100)
+    percent_change = first_price.zero? ? Float::INFINITY : (change / first_price * 100)
 
     {
       first_price: first_price,
@@ -64,23 +64,19 @@ class StockComparisonStatsCalculator
       change: change,
       percent_change: percent_change
     }
+  end
+
+  def main_stats(first_price, last_price)
+    calculate_price_stats(first_price, last_price)
   end
 
   def comparison_stats(first_price, last_price)
-    change = last_price - first_price
-    percent_change = (change / first_price * 100)
-
-    {
-      first_price: first_price,
-      last_price: last_price,
-      change: change,
-      percent_change: percent_change
-    }
+    calculate_price_stats(first_price, last_price)
   end
 
   def difference_stats(first_prices, last_prices)
-    main_stats_data = main_stats(first_prices[:main], last_prices[:main])
-    comparison_stats_data = comparison_stats(first_prices[:comparison], last_prices[:comparison])
+    main_stats_data = calculate_price_stats(first_prices[:main], last_prices[:main])
+    comparison_stats_data = calculate_price_stats(first_prices[:comparison], last_prices[:comparison])
 
     {
       performance: main_stats_data[:percent_change] - comparison_stats_data[:percent_change],
