@@ -13,4 +13,3 @@ module DateParsing
     nil
   end
 end
-

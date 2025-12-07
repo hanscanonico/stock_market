@@ -3,10 +3,11 @@
 FactoryBot.define do
   factory :stock_value do
     association :stock
-    date { Faker::Date.between(from: 1.year.ago, to: Date.current) }
+    # Use sequence to ensure unique dates per factory creation
+    sequence(:date) { |n| Date.current - n.days }
     open { Faker::Number.decimal(l_digits: 3, r_digits: 2) }
     high { open + Faker::Number.decimal(l_digits: 1, r_digits: 2) }
-    low { open - Faker::Number.decimal(l_digits: 1, r_digits: 2) }
+    low { [open - Faker::Number.decimal(l_digits: 1, r_digits: 2), 0.01].max }
     close { Faker::Number.between(from: low, to: high) }
     volume { Faker::Number.between(from: 1000, to: 1_000_000) }
     dividends { 0.0 }

@@ -23,6 +23,38 @@ RSpec.describe Stock, type: :model do
         expect(Stock.by_index("S&P 500")).not_to include(nasdaq_stock)
       end
     end
+
+    describe ".search" do
+      let!(:apple_stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", index: "NASDAQ") }
+      let!(:microsoft_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.", index: "NASDAQ") }
+      let!(:sp500_index) { create(:stock, symbol: "^GSPC", name: "S&P 500", index: "S&P 500") }
+
+      it "searches by symbol (case insensitive)" do
+        expect(Stock.search("aapl")).to include(apple_stock)
+        expect(Stock.search("AAPL")).to include(apple_stock)
+        expect(Stock.search("aapl")).not_to include(microsoft_stock)
+      end
+
+      it "searches by name (case insensitive)" do
+        expect(Stock.search("apple")).to include(apple_stock)
+        expect(Stock.search("APPLE")).to include(apple_stock)
+        expect(Stock.search("microsoft")).to include(microsoft_stock)
+      end
+
+      it "searches by index (case insensitive)" do
+        expect(Stock.search("s&p")).to include(sp500_stock, sp500_index)
+        expect(Stock.search("nasdaq")).to include(apple_stock, microsoft_stock)
+      end
+
+      it "returns partial matches" do
+        expect(Stock.search("app")).to include(apple_stock)
+        expect(Stock.search("micro")).to include(microsoft_stock)
+      end
+
+      it "returns empty when no match" do
+        expect(Stock.search("xyz123")).to be_empty
+      end
+    end
   end
 
   describe "#latest_stock_value" do
@@ -40,6 +72,32 @@ RSpec.describe Stock, type: :model do
 
       it "returns the most recent stock value" do
         expect(stock.latest_stock_value).to eq(new_value)
+      end
+    end
+  end
+
+  describe "#processed_name" do
+    context "when custom_name is set" do
+      let(:stock) { create(:stock, name: "Apple Inc.", custom_name: "Apple") }
+
+      it "returns custom_name" do
+        expect(stock.processed_name).to eq("Apple")
+      end
+    end
+
+    context "when custom_name is nil" do
+      let(:stock) { create(:stock, name: "Apple Inc.", custom_name: nil) }
+
+      it "returns name" do
+        expect(stock.processed_name).to eq("Apple Inc.")
+      end
+    end
+
+    context "when custom_name is blank" do
+      let(:stock) { create(:stock, name: "Apple Inc.", custom_name: "") }
+
+      it "returns name" do
+        expect(stock.processed_name).to eq("Apple Inc.")
       end
     end
   end

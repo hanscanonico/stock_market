@@ -128,10 +128,21 @@ RSpec.describe InvestmentSimulationCalculator do
         expect(result).to be_nil
       end
 
-      it "returns nil when amount is zero or negative" do
+      it "returns nil when amount is zero" do
         result = described_class.new(
           stock: stock,
           amount: 0,
+          start_date: start_date,
+          end_date: end_date
+        ).call
+
+        expect(result).to be_nil
+      end
+
+      it "returns nil when amount is negative" do
+        result = described_class.new(
+          stock: stock,
+          amount: -100,
           start_date: start_date,
           end_date: end_date
         ).call
@@ -159,6 +170,59 @@ RSpec.describe InvestmentSimulationCalculator do
         ).call
 
         expect(result).to be_nil
+      end
+
+      it "returns nil when start_date is nil" do
+        result = described_class.new(
+          stock: stock,
+          amount: amount,
+          start_date: nil,
+          end_date: end_date
+        ).call
+
+        expect(result).to be_nil
+      end
+    end
+
+    context "with string date parameters" do
+      let!(:stock_value) { create(:stock_value, stock: stock, date: Date.new(2024, 6, 15), close: 100.0) }
+
+      it "parses string start_date correctly" do
+        result = described_class.new(
+          stock: stock,
+          amount: amount,
+          start_date: "2024-06-15",
+          end_date: Date.new(2024, 6, 15),
+          frequency: :monthly
+        ).call
+
+        expect(result).to be_present
+        expect(result[:start_date]).to eq(Date.new(2024, 6, 15))
+      end
+
+      it "parses string end_date correctly" do
+        result = described_class.new(
+          stock: stock,
+          amount: amount,
+          start_date: Date.new(2024, 6, 15),
+          end_date: "2024-06-15",
+          frequency: :monthly
+        ).call
+
+        expect(result).to be_present
+        expect(result[:end_date]).to eq(Date.new(2024, 6, 15))
+      end
+
+      it "handles both dates as strings" do
+        result = described_class.new(
+          stock: stock,
+          amount: amount,
+          start_date: "2024-06-15",
+          end_date: "2024-06-15",
+          frequency: :monthly
+        ).call
+
+        expect(result).to be_present
       end
     end
 

@@ -215,5 +215,46 @@ RSpec.describe StocksController, type: :controller do
         expect(assigns(:start_date)).to be_nil
       end
     end
+
+    context "price statistics" do
+      it "assigns price_stats when stock has multiple values" do
+        get :show, params: { id: stock.id }
+
+        price_stats = assigns(:price_stats)
+        expect(price_stats).to be_present
+        expect(price_stats[:first_price]).to eq(150.0)
+        expect(price_stats[:last_price]).to eq(152.0)
+        expect(price_stats[:price_change]).to eq(2.0)
+        expect(price_stats[:percent_change]).to be_within(0.01).of(1.33)
+      end
+
+      it "does not assign price_stats when stock has only one value" do
+        single_value_stock = create(:stock)
+        create(:stock_value, stock: single_value_stock, date: Date.current, close: 100.0)
+
+        get :show, params: { id: single_value_stock.id }
+
+        expect(assigns(:price_stats)).to be_nil
+      end
+
+      it "does not assign price_stats when stock has no values" do
+        empty_stock = create(:stock)
+
+        get :show, params: { id: empty_stock.id }
+
+        expect(assigns(:price_stats)).to be_nil
+      end
+
+      it "handles zero first price gracefully" do
+        zero_price_stock = create(:stock)
+        create(:stock_value, stock: zero_price_stock, date: 2.days.ago, close: 0.0)
+        create(:stock_value, stock: zero_price_stock, date: 1.day.ago, close: 100.0)
+
+        get :show, params: { id: zero_price_stock.id }
+
+        price_stats = assigns(:price_stats)
+        expect(price_stats[:percent_change]).to eq(0)
+      end
+    end
   end
 end

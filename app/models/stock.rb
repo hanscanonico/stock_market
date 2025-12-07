@@ -22,6 +22,6 @@ class Stock < ApplicationRecord
   end
 
   def processed_name
-    custom_name || name
+    custom_name.presence || name
   end
 end
