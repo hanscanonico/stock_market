@@ -34,5 +34,9 @@ RSpec.describe User, type: :model do
     it "includes validatable" do
       expect(User.devise_modules).to include(:validatable)
     end
+
+    it "includes confirmable" do
+      expect(User.devise_modules).to include(:confirmable)
+    end
   end
 end
