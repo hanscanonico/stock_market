@@ -1,0 +1,32 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <h1 class="auth-title">Set New Password</h1>
+    <p class="auth-subtitle">Choose a new password for your account</p>
+
+    <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put, class: "auth-form" }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+      <%= f.hidden_field :reset_password_token %>
+
+      <div class="form-group">
+        <%= f.label :password, "New password", class: "form-label" %>
+        <% if @minimum_password_length %>
+          <span class="form-hint">(<%= @minimum_password_length %> characters minimum)</span>
+        <% end %>
+        <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: "form-input", placeholder: "New password" %>
+      </div>
+
+      <div class="form-group">
+        <%= f.label :password_confirmation, "Confirm new password", class: "form-label" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-input", placeholder: "Confirm new password" %>
+      </div>
+
+      <div class="form-actions">
+        <%= f.submit "Change my password", class: "auth-btn" %>
+      </div>
+    <% end %>
+
+    <div class="auth-links">
+      <%= link_to "← Back to sign in", new_session_path(resource_name), class: "auth-link" %>
+    </div>
+  </div>
+</div>
