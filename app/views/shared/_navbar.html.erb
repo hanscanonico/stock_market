@@ -9,7 +9,14 @@
     <div class="navbar-menu">
       <div class="navbar-nav">
         <%= link_to "Stocks", stocks_path, class: "navbar-link #{'active' if request.path == stocks_path || request.path == root_path}" %>
-        <%= link_to "Investment Simulation", investment_simulations_path, class: "navbar-link #{'active' if request.path == investment_simulations_path}" %>
+        <% if simulation_limit_reached? %>
+          <%= link_to "Investment Simulation", "#", 
+              class: "navbar-link disabled", 
+              title: "Sign up for an account to continue using investment simulations.",
+              "aria-disabled": "true" %>
+        <% else %>
+          <%= link_to "Investment Simulation", investment_simulations_path, class: "navbar-link #{'active' if request.path == investment_simulations_path}" %>
+        <% end %>
       </div>
 
       <div class="navbar-auth">

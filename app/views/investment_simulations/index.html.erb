@@ -52,7 +52,25 @@
           base_params: @quick_select_base_params
         ) %>
       </div>
-      <%= f.submit "Calculate", class: "simulate-btn" %>
+
+      <% unless user_signed_in? %>
+        <div class="simulation-limit-notice <%= 'limit-reached' if simulation_limit_reached? %>">
+          <% if simulation_limit_reached? %>
+            <p>You've reached your daily limit of <%= Ability::DAILY_SIMULATION_LIMIT %> simulations.</p>
+            <p><%= link_to "Sign up", new_user_registration_path %> for an account to continue using investment simulations.</p>
+          <% else %>
+            <p><%= remaining_simulations %> simulations remaining today.</p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <% if simulation_limit_reached? %>
+        <div class="simulate-btn-wrapper" title="Sign up for an account to continue using investment simulations.">
+          <%= f.submit "Calculate", class: "simulate-btn", disabled: true %>
+        </div>
+      <% else %>
+        <%= f.submit "Calculate", class: "simulate-btn" %>
+      <% end %>
     <% end %>
   </div>
   <% if @result %>

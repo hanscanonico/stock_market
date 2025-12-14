@@ -98,6 +98,17 @@ body {
   border-radius: 2px 2px 0 0;
 }
 
+.navbar-link.disabled {
+  color: #bdc3c7;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.navbar-link.disabled:hover {
+  color: #bdc3c7;
+  background-color: transparent;
+}
+
 .navbar-auth {
   display: flex;
   align-items: center;

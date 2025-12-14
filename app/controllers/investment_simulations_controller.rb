@@ -4,6 +4,9 @@ class InvestmentSimulationsController < ApplicationController
   include DateParsing
 
   before_action :set_params, only: :index
+  before_action :set_rate_limit_status, only: :index
+  before_action :check_simulation_authorization, only: :index, if: :performing_simulation?
+
   def index
     @stocks = Stock.all
 
@@ -33,6 +36,8 @@ class InvestmentSimulationsController < ApplicationController
                 main_result
               end
 
+    increment_simulation_count if @result.present? && !user_signed_in?
+
     @chart_data = @result&.dig(:chart_data)
     return unless @chart_data
 
@@ -49,6 +54,24 @@ class InvestmentSimulationsController < ApplicationController
     @stock_id = index_params[:stock_id]
     @comparison_stock_id = index_params[:comparison_stock_id]
     @quick_select_base_params = quick_select_base_params
+  end
+
+  def set_rate_limit_status
+    @simulation_limit_reached = simulation_limit_reached?
+    @remaining_simulations = remaining_simulations
+  end
+
+  def check_simulation_authorization
+    ability = Ability.new(current_user, simulation_count: simulation_count)
+    return if ability.can?(:simulate, :investment)
+
+    redirect_to new_user_session_path,
+                alert: "You've reached your daily limit of #{Ability::DAILY_SIMULATION_LIMIT} simulations. " \
+                       "Please sign up for an account to continue."
+  end
+
+  def performing_simulation?
+    @stock_id.present? && @amount.present? && @start_date.present?
   end
 
   def quick_select_base_params

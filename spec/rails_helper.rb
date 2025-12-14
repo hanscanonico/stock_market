@@ -72,6 +72,16 @@ RSpec.configure do |config|
 
   # Include FactoryBot methods
   config.include FactoryBot::Syntax::Methods
+
+  # Include Devise test helpers for controller specs
+  config.include Devise::Test::ControllerHelpers, type: :controller
+
+  # Include Warden test helpers for feature specs
+  config.include Warden::Test::Helpers, type: :feature
+
+  config.after(type: :feature) do
+    Warden.test_reset!
+  end
 end
 
 # Shoulda Matchers configuration
