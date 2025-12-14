@@ -8,40 +8,15 @@ class InvestmentSimulationsController < ApplicationController
   before_action :check_simulation_authorization, only: :index, if: :performing_simulation?
 
   def index
-    @stocks = Stock.all
+    load_all_stocks
+    load_selected_stock
 
-    @stock = Stock.find_by(id: @stock_id)
     return unless @stock
 
-    @comparison_stock = Stock.find_by(id: @comparison_stock_id) if @comparison_stock_id.present?
-
-    main_result = InvestmentSimulationCalculator.new(
-      stock: @stock,
-      amount: @amount,
-      start_date: @start_date,
-      end_date: @end_date,
-      frequency: @frequency
-    ).call
-
-    @result = if @comparison_stock && main_result
-                InvestmentSimulationComparison.new(
-                  main_result: main_result,
-                  comparison_stock: @comparison_stock,
-                  amount: @amount,
-                  start_date: @start_date,
-                  end_date: @end_date,
-                  frequency: @frequency
-                ).call
-              else
-                main_result
-              end
-
-    increment_simulation_count if @result.present? && !user_signed_in?
-
-    @chart_data = @result&.dig(:chart_data)
-    return unless @chart_data
-
-    @chart_options = chart_options
+    load_selected_comparison_stock
+    run_simulation
+    handle_guest_tracking
+    prepare_chart_data
   end
 
   private
@@ -101,5 +76,51 @@ class InvestmentSimulationsController < ApplicationController
       begin_at_zero: true,
       enable_zoom: false
     )
+  end
+
+  def load_all_stocks
+    @stocks = Stock.all
+  end
+
+  def load_selected_stock
+    @stock = @stocks.find_by(id: @stock_id)
+  end
+
+  def load_selected_comparison_stock
+    @comparison_stock = @stocks.find_by(id: @comparison_stock_id) if @comparison_stock_id.present?
+  end
+
+  def run_simulation
+    main_result = InvestmentSimulationCalculator.new(
+      stock: @stock,
+      amount: @amount,
+      start_date: @start_date,
+      end_date: @end_date,
+      frequency: @frequency
+    ).call
+
+    @result = if @comparison_stock && main_result
+                InvestmentSimulationComparison.new(
+                  main_result: main_result,
+                  comparison_stock: @comparison_stock,
+                  amount: @amount,
+                  start_date: @start_date,
+                  end_date: @end_date,
+                  frequency: @frequency
+                ).call
+              else
+                main_result
+              end
+  end
+
+  def prepare_chart_data
+    @chart_data = @result&.dig(:chart_data)
+    return unless @chart_data
+
+    @chart_options = chart_options
+  end
+
+  def handle_guest_tracking
+    increment_simulation_count if @result.present? && !user_signed_in?
   end
 end
