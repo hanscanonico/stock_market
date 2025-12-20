@@ -15,12 +15,8 @@ module ApplicationHelper
 
   QUICK_SELECT_AMOUNTS = [100, 200, 500, 1000].freeze
 
-  def quick_select_amounts
-    QUICK_SELECT_AMOUNTS
-  end
-
   def amount_quick_select(current_amount: nil)
-    render "shared/amount_quick_select", current_amount: current_amount
+    render "shared/amount_quick_select", current_amount: current_amount, quick_select_amounts: QUICK_SELECT_AMOUNTS
   end
 
   def date_input_field(form:, field_name:, label_text:, value: nil)
