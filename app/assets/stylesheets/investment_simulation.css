@@ -184,6 +184,45 @@
   box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
 }
 
+/* Amount Quick Select */
+.amount-quick-select {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.amount-btn {
+  padding: 8px 18px;
+  background: transparent;
+  color: #3498db;
+  border: 2px solid #3498db;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.amount-btn:hover {
+  background: #3498db;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+}
+
+.amount-btn.active {
+  background: #3498db;
+  color: white;
+  border-color: #3498db;
+}
+
+.amount-btn.active:hover {
+  background: #2980b9;
+  border-color: #2980b9;
+}
+
 /* Results Card */
 .simulation-results-card {
   background: white;

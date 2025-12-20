@@ -130,4 +130,38 @@ RSpec.describe ApplicationHelper, type: :helper do
       expect(options.find { |o| o[:label] == "10Y" }[:period]).to eq(10.years)
     end
   end
+
+  describe "#quick_select_amounts" do
+    it "returns the QUICK_SELECT_AMOUNTS constant" do
+      expect(helper.quick_select_amounts).to eq(ApplicationHelper::QUICK_SELECT_AMOUNTS)
+    end
+
+    it "returns the correct preset amounts" do
+      expect(helper.quick_select_amounts).to eq([100, 200, 500, 1000])
+    end
+  end
+
+  describe "#amount_quick_select" do
+    it "renders the amount quick select partial" do
+      allow(helper).to receive(:render).and_return("<div>amount buttons</div>")
+
+      helper.amount_quick_select(current_amount: 100)
+
+      expect(helper).to have_received(:render).with(
+        "shared/amount_quick_select",
+        current_amount: 100
+      )
+    end
+
+    it "renders with nil current_amount" do
+      allow(helper).to receive(:render).and_return("<div>amount buttons</div>")
+
+      helper.amount_quick_select(current_amount: nil)
+
+      expect(helper).to have_received(:render).with(
+        "shared/amount_quick_select",
+        current_amount: nil
+      )
+    end
+  end
 end

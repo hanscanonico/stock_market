@@ -20,7 +20,7 @@
         </div>
       </div>
       <div class="form-row">
-        <div class="form-group">
+        <div class="form-group" data-controller="amount-select">
           <%= f.label :amount, "Investment Amount ($):", class: "form-label" %>
           <%= f.number_field :amount, 
               value: @amount,
@@ -28,7 +28,9 @@
               step: 0.01, 
               class: "form-input",
               placeholder: "e.g., 100",
-              required: true %>
+              required: true,
+              data: { amount_select_target: "input", action: "input->amount-select#handleInputChange" } %>
+          <%= amount_quick_select(current_amount: @amount) %>
         </div>
         <div class="form-group">
           <%= f.label :frequency, "Frequency:", class: "form-label" %>
@@ -52,7 +54,6 @@
           base_params: @quick_select_base_params
         ) %>
       </div>
-
       <% unless user_signed_in? %>
         <div class="simulation-limit-notice <%= 'limit-reached' if simulation_limit_reached? %>">
           <% if simulation_limit_reached? %>
@@ -63,7 +64,6 @@
           <% end %>
         </div>
       <% end %>
-
       <% if simulation_limit_reached? %>
         <div class="simulate-btn-wrapper" title="Sign up for an account to continue using investment simulations.">
           <%= f.submit "Calculate", class: "simulate-btn", disabled: true %>

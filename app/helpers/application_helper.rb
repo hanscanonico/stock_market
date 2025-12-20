@@ -13,6 +13,16 @@ module ApplicationHelper
     { label: "30Y", period: 30.years }
   ].freeze
 
+  QUICK_SELECT_AMOUNTS = [100, 200, 500, 1000].freeze
+
+  def quick_select_amounts
+    QUICK_SELECT_AMOUNTS
+  end
+
+  def amount_quick_select(current_amount: nil)
+    render "shared/amount_quick_select", current_amount: current_amount
+  end
+
   def date_input_field(form:, field_name:, label_text:, value: nil)
     render "shared/date_input",
            form: form,

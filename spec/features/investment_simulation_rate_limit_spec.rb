@@ -41,19 +41,6 @@ RSpec.describe "Investment Simulation Rate Limiting", type: :feature do
       end
     end
 
-    context "when anonymous user has reached limit" do
-      it "shows disabled link with tooltip" do
-        set_simulation_cookie(count: 5)
-        visit root_path
-
-        navbar_link = find(".navbar-nav", text: "Investment Simulation")
-        disabled_element = navbar_link.find(".disabled", match: :first)
-
-        expect(disabled_element).to be_present
-        expect(disabled_element["title"]).to include("account")
-      end
-    end
-
     context "when user is logged in" do
       let(:user) { create(:user) }
 

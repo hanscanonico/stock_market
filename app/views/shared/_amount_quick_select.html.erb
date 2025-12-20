@@ -1,0 +1,13 @@
+<div class="amount-quick-select">
+  <% quick_select_amounts.each do |amount| %>
+    <%= button_tag "$#{amount}", 
+        type: "button",
+        class: "amount-btn #{'active' if current_amount&.to_f == amount.to_f}",
+        data: { 
+          amount_select_target: "button",
+          amount: amount,
+          action: "click->amount-select#selectAmount"
+        } %>
+  <% end %>
+</div>
+
