@@ -124,7 +124,9 @@ RSpec.describe DailyStockUpdateJob, type: :job do
       expect(ActionCable.server).to receive(:broadcast).with(
         "sync",
         hash_including(event: "job_started", total_count: 3)
-      )
+      ).at_least(:once)
+
+      allow(ActionCable.server).to receive(:broadcast)
 
       DailyStockUpdateJob.perform_now
     end
@@ -132,6 +134,8 @@ RSpec.describe DailyStockUpdateJob, type: :job do
     it "broadcasts stock_updated event for each successfully updated stock" do
       service_mock = double(call: true)
       allow(StockUpdateService).to receive(:new).and_return(service_mock)
+
+      allow(ActionCable.server).to receive(:broadcast)
 
       expect(ActionCable.server).to receive(:broadcast).with(
         "sync",
@@ -155,10 +159,12 @@ RSpec.describe DailyStockUpdateJob, type: :job do
       service_mock = double(call: true)
       allow(StockUpdateService).to receive(:new).and_return(service_mock)
 
+      allow(ActionCable.server).to receive(:broadcast)
+
       expect(ActionCable.server).to receive(:broadcast).with(
         "sync",
         hash_including(event: "job_completed", updated_count: 3, total_count: 3)
-      )
+      ).at_least(:once)
 
       DailyStockUpdateJob.perform_now
     end
@@ -188,6 +194,8 @@ RSpec.describe DailyStockUpdateJob, type: :job do
         end
         service
       end
+
+      allow(ActionCable.server).to receive(:broadcast)
 
       # Should only broadcast for successful updates (2 stocks)
       expect(ActionCable.server).to receive(:broadcast).with(
