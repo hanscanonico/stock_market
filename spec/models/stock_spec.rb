@@ -24,6 +24,22 @@ RSpec.describe Stock, type: :model do
       end
     end
 
+    describe ".recently_synced" do
+      let!(:old_stock) { create(:stock, last_synced_at: 2.days.ago) }
+      let!(:recent_stock) { create(:stock, last_synced_at: 1.hour.ago) }
+      let!(:never_synced_stock) { create(:stock, last_synced_at: nil) }
+
+      it "orders stocks by last_synced_at descending (most recent first)" do
+        synced_stocks = Stock.recently_synced.where.not(last_synced_at: nil)
+        expect(synced_stocks.first).to eq(recent_stock)
+        expect(synced_stocks.second).to eq(old_stock)
+      end
+
+      it "includes stocks that have been synced" do
+        expect(Stock.recently_synced).to include(recent_stock, old_stock)
+      end
+    end
+
     describe ".search" do
       let!(:apple_stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", index: "NASDAQ") }
       let!(:microsoft_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.", index: "NASDAQ") }

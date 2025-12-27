@@ -19,6 +19,43 @@ RSpec.describe DailyStockUpdateJob, type: :job do
       expect(StockUpdateService).to have_received(:new).exactly(3).times
     end
 
+    it "sets last_synced_at timestamp after successful update" do
+      service_mock = double(call: true)
+      allow(StockUpdateService).to receive(:new).and_return(service_mock)
+
+      current_time = Time.current
+      allow(Time).to receive(:current).and_return(current_time)
+
+      DailyStockUpdateJob.perform_now
+
+      [stock1, stock2, stock3].each do |stock|
+        expect(stock.reload.last_synced_at).to be_within(1.second).of(current_time)
+      end
+    end
+
+    it "does not set last_synced_at if update fails" do
+      call_count = 0
+      allow(StockUpdateService).to receive(:new) do
+        call_count += 1
+        service = double
+        # First stock fails
+        if call_count == 1
+          allow(service).to receive(:call).and_raise(StandardError.new("Service failed"))
+        else
+          allow(service).to receive(:call).and_return(true)
+        end
+        service
+      end
+
+      DailyStockUpdateJob.perform_now
+
+      # First stock should not have last_synced_at set
+      expect(stock1.reload.last_synced_at).to be_nil
+      # Others should
+      expect(stock2.reload.last_synced_at).not_to be_nil
+      expect(stock3.reload.last_synced_at).not_to be_nil
+    end
+
     it "processes stocks in batches using find_each" do
       # Verify that find_each is being used (not all.each)
       expect(Stock).to receive(:find_each).and_call_original
@@ -76,6 +113,87 @@ RSpec.describe DailyStockUpdateJob, type: :job do
       expect(Rails.logger).to receive(:info).with(%r{completed for 3/3 stocks})
 
       allow(Rails.logger).to receive(:info) # Allow other info logs
+
+      DailyStockUpdateJob.perform_now
+    end
+
+    it "broadcasts job_started event via ActionCable" do
+      service_mock = double(call: true)
+      allow(StockUpdateService).to receive(:new).and_return(service_mock)
+
+      expect(ActionCable.server).to receive(:broadcast).with(
+        "sync",
+        hash_including(event: "job_started", total_count: 3)
+      )
+
+      DailyStockUpdateJob.perform_now
+    end
+
+    it "broadcasts stock_updated event for each successfully updated stock" do
+      service_mock = double(call: true)
+      allow(StockUpdateService).to receive(:new).and_return(service_mock)
+
+      expect(ActionCable.server).to receive(:broadcast).with(
+        "sync",
+        hash_including(event: "stock_updated", stock_id: stock1.id)
+      ).at_least(:once)
+
+      expect(ActionCable.server).to receive(:broadcast).with(
+        "sync",
+        hash_including(event: "stock_updated", stock_id: stock2.id)
+      ).at_least(:once)
+
+      expect(ActionCable.server).to receive(:broadcast).with(
+        "sync",
+        hash_including(event: "stock_updated", stock_id: stock3.id)
+      ).at_least(:once)
+
+      DailyStockUpdateJob.perform_now
+    end
+
+    it "broadcasts job_completed event when finished" do
+      service_mock = double(call: true)
+      allow(StockUpdateService).to receive(:new).and_return(service_mock)
+
+      expect(ActionCable.server).to receive(:broadcast).with(
+        "sync",
+        hash_including(event: "job_completed", updated_count: 3, total_count: 3)
+      )
+
+      DailyStockUpdateJob.perform_now
+    end
+
+    it "broadcasts job_failed event on error" do
+      allow(Stock).to receive(:count).and_raise(StandardError.new("Database error"))
+
+      expect(ActionCable.server).to receive(:broadcast).with(
+        "sync",
+        hash_including(event: "job_failed", error: "Database error")
+      )
+
+      expect do
+        DailyStockUpdateJob.perform_now
+      end.to raise_error(StandardError)
+    end
+
+    it "does not broadcast stock_updated for failed stocks" do
+      call_count = 0
+      allow(StockUpdateService).to receive(:new) do
+        call_count += 1
+        service = double
+        if call_count == 1
+          allow(service).to receive(:call).and_raise(StandardError.new("Service failed"))
+        else
+          allow(service).to receive(:call).and_return(true)
+        end
+        service
+      end
+
+      # Should only broadcast for successful updates (2 stocks)
+      expect(ActionCable.server).to receive(:broadcast).with(
+        "sync",
+        hash_including(event: "stock_updated")
+      ).exactly(2).times
 
       DailyStockUpdateJob.perform_now
     end

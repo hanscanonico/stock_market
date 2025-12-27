@@ -41,6 +41,9 @@ gem "solid_queue"
 # Sidekiq for background job processing
 gem "sidekiq"
 
+# Redis for ActionCable and Sidekiq
+gem "redis"
+
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 

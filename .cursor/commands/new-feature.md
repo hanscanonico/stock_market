@@ -22,7 +22,7 @@ Process (must follow in order):
 
 4) Execute
 - Only after approval, implement exactly the approved plan.
-- Keep changes minimal, follow Rails conventions, and match existing project style.
+- Keep changes minimal, follow Rails conventions, and match existing project style (use rubocop to enforce this)
 - Add/adjust tests (RSpec or Minitest based on the project).
 - Provide a short summary of what changed and how to verify.
 

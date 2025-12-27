@@ -4,6 +4,38 @@ require "rails_helper"
 require "cancan/matchers"
 
 RSpec.describe Ability, type: :model do
+  describe "admin permissions" do
+    context "when user is admin" do
+      let(:admin) { create(:user, role: "admin") }
+      let(:ability) { Ability.new(admin) }
+
+      it "can manage stocks" do
+        expect(ability).to be_able_to(:manage, Stock)
+      end
+
+      it "can access admin panel" do
+        expect(ability).to be_able_to(:access, :admin_panel)
+      end
+
+      it "can still simulate investments" do
+        expect(ability).to be_able_to(:simulate, :investment)
+      end
+    end
+
+    context "when user is regular user" do
+      let(:user) { create(:user, role: "user") }
+      let(:ability) { Ability.new(user) }
+
+      it "cannot manage stocks" do
+        expect(ability).not_to be_able_to(:manage, Stock)
+      end
+
+      it "cannot access admin panel" do
+        expect(ability).not_to be_able_to(:access, :admin_panel)
+      end
+    end
+  end
+
   describe "investment simulation permissions" do
     context "when user is logged in" do
       let(:user) { create(:user) }

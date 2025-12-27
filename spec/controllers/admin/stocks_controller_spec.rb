@@ -1,0 +1,173 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Admin::StocksController, type: :controller do
+  let(:stock) { create(:stock) }
+
+  describe "when user is not logged in" do
+    describe "GET #index" do
+      it "redirects to sign in" do
+        get :index
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+
+    describe "GET #edit" do
+      it "redirects to sign in" do
+        get :edit, params: { id: stock.id }
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+
+    describe "PATCH #update" do
+      it "redirects to sign in" do
+        patch :update, params: { id: stock.id, stock: { custom_name: "New Name" } }
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+  end
+
+  describe "when user is regular user (not admin)" do
+    let(:user) { create(:user, role: "user") }
+
+    before { sign_in user }
+
+    describe "GET #index" do
+      it "redirects to root with alert" do
+        get :index
+        expect(response).to redirect_to(root_path)
+        expect(flash[:alert]).to eq("You are not authorized to access this page.")
+      end
+    end
+
+    describe "GET #edit" do
+      it "redirects to root with alert" do
+        get :edit, params: { id: stock.id }
+        expect(response).to redirect_to(root_path)
+        expect(flash[:alert]).to eq("You are not authorized to access this page.")
+      end
+    end
+
+    describe "PATCH #update" do
+      it "redirects to root with alert" do
+        patch :update, params: { id: stock.id, stock: { custom_name: "New Name" } }
+        expect(response).to redirect_to(root_path)
+        expect(flash[:alert]).to eq("You are not authorized to access this page.")
+      end
+    end
+  end
+
+  describe "when user is admin" do
+    let(:admin) { create(:user, role: "admin") }
+
+    before { sign_in admin }
+
+    describe "GET #index" do
+      let!(:stocks) { create_list(:stock, 3) }
+
+      it "returns success" do
+        get :index
+        expect(response).to have_http_status(:success)
+      end
+
+      it "assigns all stocks ordered by symbol" do
+        get :index
+        expect(assigns(:stocks).map(&:symbol)).to eq(stocks.map(&:symbol).sort)
+      end
+    end
+
+    describe "GET #edit" do
+      it "returns success" do
+        get :edit, params: { id: stock.id }
+        expect(response).to have_http_status(:success)
+      end
+
+      it "assigns the requested stock" do
+        get :edit, params: { id: stock.id }
+        expect(assigns(:stock)).to eq(stock)
+      end
+    end
+
+    describe "PATCH #update" do
+      context "with valid parameters" do
+        let(:new_custom_name) { "My Custom Name" }
+
+        it "updates the stock custom name" do
+          expect {
+            patch :update, params: { id: stock.id, stock: { custom_name: new_custom_name } }
+          }.to change { stock.reload.custom_name }.to(new_custom_name)
+        end
+
+        it "redirects to admin stocks index" do
+          patch :update, params: { id: stock.id, stock: { custom_name: new_custom_name } }
+          expect(response).to redirect_to(admin_stocks_path)
+        end
+
+        it "sets a success notice" do
+          patch :update, params: { id: stock.id, stock: { custom_name: new_custom_name } }
+          expect(flash[:notice]).to eq("Stock custom name updated successfully.")
+        end
+
+        it "allows clearing custom name with empty string" do
+          stock.update(custom_name: "Old Name")
+          patch :update, params: { id: stock.id, stock: { custom_name: "" } }
+          expect(stock.reload.custom_name).to be_blank
+        end
+      end
+
+      context "when trying to update unauthorized attributes" do
+        it "does not update symbol" do
+          original_symbol = stock.symbol
+          patch :update, params: { id: stock.id, stock: { symbol: "HACK", custom_name: "Test" } }
+          expect(stock.reload.symbol).to eq(original_symbol)
+        end
+
+        it "does not update name" do
+          original_name = stock.name
+          patch :update, params: { id: stock.id, stock: { name: "Hacked Name", custom_name: "Test" } }
+          expect(stock.reload.name).to eq(original_name)
+        end
+      end
+    end
+
+    describe "POST #sync" do
+      it "queues DailyStockUpdateJob" do
+        expect {
+          post :sync
+        }.to have_enqueued_job(DailyStockUpdateJob)
+      end
+
+      it "returns JSON response with status" do
+        post :sync
+        expect(response).to have_http_status(:success)
+        json_response = JSON.parse(response.body)
+        expect(json_response["status"]).to eq("queued")
+        expect(json_response["message"]).to eq("Stock sync job has been queued")
+      end
+    end
+  end
+
+  describe "when user is not logged in" do
+    describe "POST #sync" do
+      it "redirects to sign in" do
+        post :sync
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+  end
+
+  describe "when user is regular user (not admin)" do
+    let(:user) { create(:user, role: "user") }
+
+    before { sign_in user }
+
+    describe "POST #sync" do
+      it "redirects to root with alert" do
+        post :sync
+        expect(response).to redirect_to(root_path)
+        expect(flash[:alert]).to eq("You are not authorized to access this page.")
+      end
+    end
+  end
+end

@@ -1,0 +1,72 @@
+<% content_for :title, "Admin Panel - Stocks" %>
+
+<div class="admin-panel" data-controller="sync-stocks" data-sync-stocks-sync-url-value="<%= sync_admin_stocks_path %>">
+  <div class="admin-header">
+    <div class="admin-header-content">
+      <div>
+        <h1>Admin Panel - Stock Management</h1>
+        <p>Update custom names and view sync status for all stocks</p>
+      </div>
+      <button
+        type="button"
+        class="btn-sync"
+        data-sync-stocks-target="button"
+        data-action="click->sync-stocks#sync"
+      >
+        Sync all stocks
+      </button>
+    </div>
+  </div>
+
+  <div class="admin-stocks-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Name</th>
+          <th>Custom Name</th>
+          <th>Index</th>
+          <th>Last Synced</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @stocks.each do |stock| %>
+          <tr data-stock-id="<%= stock.id %>">
+            <td class="stock-symbol"><strong><%= stock.symbol %></strong></td>
+            <td><%= stock.name %></td>
+            <td><%= stock.custom_name.presence || "-" %></td>
+            <td><%= stock.index %></td>
+            <td class="last-synced">
+              <% if stock.last_synced_at.present? %>
+                <span><%= time_ago_in_words(stock.last_synced_at) %> ago</span>
+              <% else %>
+                <span class="text-muted">Never</span>
+              <% end %>
+            </td>
+            <td>
+              <%= link_to "Edit", edit_admin_stock_path(stock), class: "btn-edit" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+
+    <% if @stocks.empty? %>
+      <div class="empty-state">
+        <h4>No stocks found</h4>
+        <p>Import stock data first: <code>rails data:import_sp500</code></p>
+      </div>
+    <% end %>
+  </div>
+
+  <div
+    class="toast toast-hidden"
+    data-controller="toast"
+    data-sync-stocks-target="toast"
+    data-toast-target="message"
+  >
+    <span data-toast-target="message"></span>
+  </div>
+</div>
+

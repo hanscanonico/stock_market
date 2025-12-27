@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_12_09_205750) do
+ActiveRecord::Schema[8.0].define(version: 2025_12_27_200024) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -40,6 +40,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_09_205750) do
     t.datetime "updated_at", null: false
     t.string "custom_name"
     t.integer "stock_values_count", default: 0, null: false
+    t.datetime "last_synced_at"
+    t.index ["last_synced_at"], name: "index_stocks_on_last_synced_at"
     t.index ["symbol"], name: "index_stocks_on_symbol", unique: true
   end
 
@@ -55,8 +57,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_12_09_205750) do
     t.datetime "confirmed_at"
     t.datetime "confirmation_sent_at"
     t.string "unconfirmed_email"
+    t.string "role", default: "user", null: false
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
+    t.index ["role"], name: "index_users_on_role"
   end
 
   add_foreign_key "stock_values", "stocks"

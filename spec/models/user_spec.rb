@@ -12,6 +12,38 @@ RSpec.describe User, type: :model do
 
       it { is_expected.to validate_uniqueness_of(:email).case_insensitive }
     end
+
+    it "validates role inclusion" do
+      user = build(:user, role: "user")
+      expect(user).to be_valid
+
+      user.role = "admin"
+      expect(user).to be_valid
+
+      expect { user.role = "invalid" }.to raise_error(ArgumentError)
+    end
+  end
+
+  describe "role enum" do
+    let(:user) { create(:user) }
+
+    it "defaults to user role" do
+      expect(user.role).to eq("user")
+      expect(user.user?).to be true
+      expect(user.admin?).to be false
+    end
+
+    it "can be set to admin" do
+      user.update(role: "admin")
+      expect(user.role).to eq("admin")
+      expect(user.admin?).to be true
+      expect(user.user?).to be false
+    end
+
+    it "provides role predicates" do
+      expect(user).to respond_to(:user?)
+      expect(user).to respond_to(:admin?)
+    end
   end
 
   describe "devise modules" do

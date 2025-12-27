@@ -4,8 +4,20 @@ Rails.application.routes.draw do
   devise_for :users
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
+  # Mount ActionCable for WebSocket connections
+  mount ActionCable.server => "/cable"
+
   resources :stocks, only: [:index, :show]
   resources :investment_simulations, only: [:index]
+
+  namespace :admin do
+    resources :stocks, only: [:index, :edit, :update] do
+      collection do
+        post :sync
+      end
+    end
+    root to: "stocks#index"
+  end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.

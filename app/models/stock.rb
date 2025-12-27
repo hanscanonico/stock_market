@@ -16,6 +16,7 @@ class Stock < ApplicationRecord
       sanitized_query
     )
   }
+  scope :recently_synced, -> { order(last_synced_at: :desc) }
 
   def latest_stock_value
     stock_values.latest.first

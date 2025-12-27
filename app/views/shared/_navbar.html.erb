@@ -9,6 +9,9 @@
       <div class="navbar-nav">
         <%= link_to "Stocks", stocks_path, class: "navbar-link #{'active' if request.path == stocks_path || request.path == root_path}" %>
         <%= link_to "Investment Simulation", investment_simulations_path, class: "navbar-link #{'active' if request.path == investment_simulations_path}" %>
+        <% if user_signed_in? && current_user.admin? %>
+          <%= link_to "Admin", admin_stocks_path, class: "navbar-link #{'active' if request.path.start_with?('/admin')}" %>
+        <% end %>
       </div>
       <div class="navbar-auth">
         <% if user_signed_in? %>
