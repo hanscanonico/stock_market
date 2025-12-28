@@ -6,7 +6,7 @@
       <div class="date-input-group">
         <%= f.label :compare_with, "Compare with:", class: "date-label" %>
         <%= f.select :compare_with, 
-            options_from_collection_for_select(@stocks, :id, :name, @compare_with_id),
+            options_from_collection_for_select(@stocks, :id, :processed_name, @compare_with_id),
             { include_blank: "None" },
             { class: "date-input compare-select" } %>
       </div>
@@ -21,4 +21,3 @@
     </div>
   </div>
 <% end %>
-

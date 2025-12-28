@@ -4,6 +4,13 @@ Goal: implement a new feature in this Rails codebase with high confidence and mi
 
 Process (must follow in order):
 
+0) Explore existing code and tests
+- Examine existing code related to the feature or domain (models, services, controllers, views).
+- Look for existing tests related to the same area.
+- Identify patterns, abstractions, helpers, shared examples, factories, and conventions.
+- Note existing behavior, assumptions, and constraints implied by the code and tests.
+- Do not write or change code at this stage.
+
 1) Clarify
 - Ask only the most important questions needed to implement correctly.
 - Keep questions concrete and specific (data model, UI behavior, permissions, edge cases, performance).

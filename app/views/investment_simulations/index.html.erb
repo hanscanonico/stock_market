@@ -7,14 +7,14 @@
         <div class="form-group">
           <%= f.label :stock_id, "Select Stock/Index:", class: "form-label" %>
           <%= f.select :stock_id, 
-              options_from_collection_for_select(@stocks, :id, :name, @stock_id),
+              options_from_collection_for_select(@stocks, :id, :processed_name, @stock_id),
               { include_blank: "Choose a stock or index..." },
               { class: "form-select", required: true } %>
         </div>
         <div class="form-group">
           <%= f.label :comparison_stock_id, "Compare with (optional):", class: "form-label" %>
           <%= f.select :comparison_stock_id, 
-              options_from_collection_for_select(@stocks.reject { |s| s.id.to_s == @stock_id.to_s }, :id, :name, @comparison_stock_id),
+              options_from_collection_for_select(@stocks.reject { |s| s.id.to_s == @stock_id.to_s }, :id, :processed_name, @comparison_stock_id),
               { include_blank: "None" },
               { class: "form-select" } %>
         </div>
