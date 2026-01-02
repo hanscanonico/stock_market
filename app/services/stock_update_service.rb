@@ -85,11 +85,13 @@ class StockUpdateService
     Rails.logger.info "📊 Importing data from #{file_path}"
 
     # Use your existing CSV importer with keyword arguments
+    # Category will be preserved from existing stock or auto-detected for new ones
     importer = StockImporters::CsvImporter.new(
       file_path: file_path,
       symbol: @stock.symbol,
       name: @stock.name,
-      description: @stock.description
+      description: @stock.description,
+      category: @stock.category
     )
     importer.import
   end

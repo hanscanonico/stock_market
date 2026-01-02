@@ -70,6 +70,7 @@ namespace :data do
         ENV["SYMBOL"] = stock[:symbol]
         ENV["NAME"] = stock[:name]
         ENV["DESCRIPTION"] = stock[:description]
+        ENV["CATEGORY"] = map_bulk_category_to_enum(stock[:category]) if stock[:category]
 
         # Clear any previous mode setting to let it auto-detect
         ENV.delete("MODE")
@@ -86,6 +87,7 @@ namespace :data do
 
       # Reset the task to allow re-invocation
       Rake::Task["data:import_stock"].reenable
+      ENV.delete("CATEGORY") # Clean up for next iteration
 
       puts ""
     end
@@ -119,6 +121,17 @@ namespace :data do
   end
 
   private
+
+  def map_bulk_category_to_enum(bulk_category)
+    case bulk_category
+    when "Index"
+      "index"
+    when "Cryptocurrency"
+      "crypto"
+    else
+      "stock" # Technology, Finance, Healthcare, Consumer, Energy all map to stock
+    end
+  end
 
   def stocks_for_category(category)
     all_stocks = all_famous_stocks

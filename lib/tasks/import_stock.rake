@@ -9,6 +9,7 @@ namespace :data do
     name = ENV.fetch("NAME", nil)
     csv_file = ENV.fetch("CSV_FILE", nil)
     description = ENV.fetch("DESCRIPTION", nil)
+    category = ENV.fetch("CATEGORY", nil)
     mode = ENV.fetch("MODE", "auto") # auto, full, incremental, csv
     dry_run = ENV.fetch("DRY_RUN", "false").downcase == "true"
 
@@ -48,12 +49,14 @@ namespace :data do
 
     # Show dry run preview
     if dry_run
+      detected_category = category || Stock.determine_category(symbol)
       puts "🔍 DRY RUN MODE - Preview only"
       puts "=" * 50
       puts "Stock Details:"
       puts "  Symbol: #{symbol}"
       puts "  Name: #{name}"
       puts "  Description: #{description}"
+      puts "  Category: #{detected_category} #{category ? '(manual)' : '(auto-detected)'}"
       puts "  Mode: #{mode}"
       puts "  CSV File: #{csv_file}" if csv_file
       puts ""
@@ -81,13 +84,13 @@ namespace :data do
     case mode
     when "full"
       puts "🆕 New stock - downloading all historical data..."
-      run_full_import(symbol, name, description)
+      run_full_import(symbol, name, description, category)
     when "incremental"
       puts "🔄 Running incremental import to get latest data..."
-      run_incremental_import(symbol, name, description)
+      run_incremental_import(symbol, name, description, category)
     when "csv"
       puts "📊 Importing from CSV file..."
-      run_csv_import(csv_file, symbol, name, description)
+      run_csv_import(csv_file, symbol, name, description, category)
     end
 
     puts "✅ Import completed successfully!"
@@ -116,6 +119,7 @@ namespace :data do
     puts ""
     puts "Optional parameters:"
     puts "  DESCRIPTION='Custom description' - Override description"
+    puts "  CATEGORY='stock|index|crypto|foreign_exchange|commodity|interest_rate|bond' - Override category (auto-detected if not provided)"
     puts "  DRY_RUN=true - Preview mode (no actual imports)"
     puts ""
     puts "Dry run examples:"
@@ -173,7 +177,7 @@ namespace :data do
     end
   end
 
-  def run_full_import(symbol, name, description)
+  def run_full_import(symbol, name, description, category = nil)
     # Generate filename
     output_file = "#{symbol.gsub(/[^a-zA-Z0-9]/, '_').downcase}_data.csv"
 
@@ -199,7 +203,8 @@ namespace :data do
       file_path: Rails.root.join(output_file),
       symbol: symbol,
       name: name,
-      description: description
+      description: description,
+      category: category
     )
 
     begin
@@ -211,7 +216,7 @@ namespace :data do
     end
   end
 
-  def run_incremental_import(symbol, name, description)
+  def run_incremental_import(symbol, name, description, category = nil)
     output_file = generate_incremental_filename(symbol)
 
     return unless download_incremental_data?(symbol, output_file)
@@ -219,7 +224,7 @@ namespace :data do
     incremental_csv = Rails.root.join(output_file)
     return unless file_exists?(incremental_csv, "Database is already up to date - no new data needed")
 
-    import_incremental_data(incremental_csv, symbol, name, description, output_file)
+    import_incremental_data(incremental_csv, symbol, name, description, category, output_file)
   end
 
   def generate_incremental_filename(symbol)
@@ -254,13 +259,14 @@ namespace :data do
     end
   end
 
-  def import_incremental_data(incremental_csv, symbol, name, description, output_file)
+  def import_incremental_data(incremental_csv, symbol, name, description, category, output_file)
     puts "📊 Importing new data to database..."
     importer = StockImporters::StockImporter.new(
       file_path: incremental_csv,
       symbol: symbol,
       name: name,
-      description: description
+      description: description,
+      category: category
     )
 
     begin
@@ -277,7 +283,7 @@ namespace :data do
     end
   end
 
-  def run_csv_import(csv_file, symbol, name, description)
+  def run_csv_import(csv_file, symbol, name, description, category = nil)
     file_path = Rails.root.join(csv_file)
 
     unless File.exist?(file_path)
@@ -291,7 +297,8 @@ namespace :data do
       file_path: file_path,
       symbol: symbol,
       name: name,
-      description: description
+      description: description,
+      category: category
     )
 
     begin
@@ -302,7 +309,6 @@ namespace :data do
       exit 1
     end
   end
-
 end
 
 # Convenience tasks for common stocks

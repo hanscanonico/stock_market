@@ -4,10 +4,11 @@ module StockImporters
   class BaseImporter
     attr_reader :stock, :import_stats
 
-    def initialize(symbol:, name:, description: nil)
+    def initialize(symbol:, name:, description: nil, category: nil)
       @symbol = symbol
       @name = name
       @description = description || "#{name} (#{symbol})"
+      @category = category || Stock.determine_category(symbol)
       @import_stats = { imported: 0, skipped: 0, errors: 0 }
     end
 
@@ -23,9 +24,10 @@ module StockImporters
       @stock = Stock.find_or_create_by(symbol: @symbol) do |s|
         s.name = @name
         s.description = @description
+        s.category = @category
       end
 
-      puts "Stock record: #{@stock.name} (#{@stock.symbol})"
+      puts "Stock record: #{@stock.name} (#{@stock.symbol}) [#{@stock.category}]"
     end
 
     def process_data

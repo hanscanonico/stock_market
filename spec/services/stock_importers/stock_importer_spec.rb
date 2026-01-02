@@ -52,11 +52,39 @@ RSpec.describe StockImporters::StockImporter do
       stock = Stock.last
       expect(stock.symbol).to eq("TEST")
       expect(stock.name).to eq("Test Company")
+      expect(stock.category).to eq("stock") # auto-detected
 
       stock_values = stock.stock_values.order(:date)
       expect(stock_values.count).to eq(2)
       expect(stock_values.first.date).to eq(Date.new(2025, 1, 15))
       expect(stock_values.first.close).to eq(102.0)
+    end
+
+    it "sets the correct category for index symbols" do
+      index_importer = described_class.new(
+        file_path: file_path,
+        symbol: "^GSPC",
+        name: "S&P 500"
+      )
+
+      expect { index_importer.import }.to change(Stock, :count).by(1)
+
+      stock = Stock.find_by(symbol: "^GSPC")
+      expect(stock.category).to eq("index")
+    end
+
+    it "allows explicit category override" do
+      custom_importer = described_class.new(
+        file_path: file_path,
+        symbol: "TEST",
+        name: "Test Company",
+        category: "crypto"
+      )
+
+      expect { custom_importer.import }.to change(Stock, :count).by(1)
+
+      stock = Stock.find_by(symbol: "TEST")
+      expect(stock.category).to eq("crypto")
     end
 
     it "skips duplicate stock values" do
