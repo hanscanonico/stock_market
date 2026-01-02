@@ -2,12 +2,10 @@
   <div class="search-container">
     <%= render "search" %>
   </div>
-  
   <div class="stocks-grid">
     <% @stocks.each do |stock| %>
       <div class="stock-card">
         <h3 class="stock-symbol"><%= stock.processed_name %></h3>
-        <p class="stock-index"><%= stock.index %></p>
         <p class="stock-data-count">
           <%= pluralize(stock.stock_values_count, 'data point') %>
         </p>
@@ -15,7 +13,6 @@
       </div>
     <% end %>
   </div>
-  
   <% if @stocks.empty? %>
     <div class="empty-state">
       <% if @search_query.present? %>

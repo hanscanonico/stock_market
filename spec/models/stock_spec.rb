@@ -14,16 +14,6 @@ RSpec.describe Stock, type: :model do
   end
 
   describe "scopes" do
-    let!(:sp500_stock) { create(:stock, index: "S&P 500") }
-    let!(:nasdaq_stock) { create(:stock, index: "NASDAQ") }
-
-    describe ".by_index" do
-      it "returns stocks for a specific index" do
-        expect(Stock.by_index("S&P 500")).to include(sp500_stock)
-        expect(Stock.by_index("S&P 500")).not_to include(nasdaq_stock)
-      end
-    end
-
     describe ".recently_synced" do
       let!(:old_stock) { create(:stock, last_synced_at: 2.days.ago) }
       let!(:recent_stock) { create(:stock, last_synced_at: 1.hour.ago) }
@@ -41,9 +31,8 @@ RSpec.describe Stock, type: :model do
     end
 
     describe ".search" do
-      let!(:apple_stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", index: "NASDAQ") }
-      let!(:microsoft_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.", index: "NASDAQ") }
-      let!(:sp500_index) { create(:stock, symbol: "^GSPC", name: "S&P 500", index: "S&P 500") }
+      let!(:apple_stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
+      let!(:microsoft_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.") }
 
       it "searches by symbol (case insensitive)" do
         expect(Stock.search("aapl")).to include(apple_stock)
@@ -55,11 +44,6 @@ RSpec.describe Stock, type: :model do
         expect(Stock.search("apple")).to include(apple_stock)
         expect(Stock.search("APPLE")).to include(apple_stock)
         expect(Stock.search("microsoft")).to include(microsoft_stock)
-      end
-
-      it "searches by index (case insensitive)" do
-        expect(Stock.search("s&p")).to include(sp500_stock, sp500_index)
-        expect(Stock.search("nasdaq")).to include(apple_stock, microsoft_stock)
       end
 
       it "returns partial matches" do

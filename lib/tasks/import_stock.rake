@@ -8,7 +8,6 @@ namespace :data do
     symbol = ENV.fetch("SYMBOL", nil)
     name = ENV.fetch("NAME", nil)
     csv_file = ENV.fetch("CSV_FILE", nil)
-    index = ENV.fetch("INDEX", nil)
     description = ENV.fetch("DESCRIPTION", nil)
     mode = ENV.fetch("MODE", "auto") # auto, full, incremental, csv
     dry_run = ENV.fetch("DRY_RUN", "false").downcase == "true"
@@ -45,8 +44,7 @@ namespace :data do
     end
 
     # Set defaults
-    index ||= determine_index(symbol)
-    description ||= "#{name} (#{symbol}) - #{index}"
+    description ||= "#{name} (#{symbol})"
 
     # Show dry run preview
     if dry_run
@@ -55,7 +53,6 @@ namespace :data do
       puts "Stock Details:"
       puts "  Symbol: #{symbol}"
       puts "  Name: #{name}"
-      puts "  Index: #{index}"
       puts "  Description: #{description}"
       puts "  Mode: #{mode}"
       puts "  CSV File: #{csv_file}" if csv_file
@@ -84,13 +81,13 @@ namespace :data do
     case mode
     when "full"
       puts "🆕 New stock - downloading all historical data..."
-      run_full_import(symbol, name, index, description)
+      run_full_import(symbol, name, description)
     when "incremental"
       puts "🔄 Running incremental import to get latest data..."
-      run_incremental_import(symbol, name, index, description)
+      run_incremental_import(symbol, name, description)
     when "csv"
       puts "📊 Importing from CSV file..."
-      run_csv_import(csv_file, symbol, name, index, description)
+      run_csv_import(csv_file, symbol, name, description)
     end
 
     puts "✅ Import completed successfully!"
@@ -118,7 +115,6 @@ namespace :data do
     puts "   SYMBOL=AAPL NAME='Apple Inc.' MODE=incremental rails data:import_stock"
     puts ""
     puts "Optional parameters:"
-    puts "  INDEX='NASDAQ' - Override index detection"
     puts "  DESCRIPTION='Custom description' - Override description"
     puts "  DRY_RUN=true - Preview mode (no actual imports)"
     puts ""
@@ -177,7 +173,7 @@ namespace :data do
     end
   end
 
-  def run_full_import(symbol, name, index, description)
+  def run_full_import(symbol, name, description)
     # Generate filename
     output_file = "#{symbol.gsub(/[^a-zA-Z0-9]/, '_').downcase}_data.csv"
 
@@ -203,7 +199,6 @@ namespace :data do
       file_path: Rails.root.join(output_file),
       symbol: symbol,
       name: name,
-      index: index,
       description: description
     )
 
@@ -216,7 +211,7 @@ namespace :data do
     end
   end
 
-  def run_incremental_import(symbol, name, index, description)
+  def run_incremental_import(symbol, name, description)
     output_file = generate_incremental_filename(symbol)
 
     return unless download_incremental_data?(symbol, output_file)
@@ -224,7 +219,7 @@ namespace :data do
     incremental_csv = Rails.root.join(output_file)
     return unless file_exists?(incremental_csv, "Database is already up to date - no new data needed")
 
-    import_incremental_data(incremental_csv, symbol, name, index, description, output_file)
+    import_incremental_data(incremental_csv, symbol, name, description, output_file)
   end
 
   def generate_incremental_filename(symbol)
@@ -259,13 +254,12 @@ namespace :data do
     end
   end
 
-  def import_incremental_data(incremental_csv, symbol, name, index, description, output_file)
+  def import_incremental_data(incremental_csv, symbol, name, description, output_file)
     puts "📊 Importing new data to database..."
     importer = StockImporters::StockImporter.new(
       file_path: incremental_csv,
       symbol: symbol,
       name: name,
-      index: index,
       description: description
     )
 
@@ -283,7 +277,7 @@ namespace :data do
     end
   end
 
-  def run_csv_import(csv_file, symbol, name, index, description)
+  def run_csv_import(csv_file, symbol, name, description)
     file_path = Rails.root.join(csv_file)
 
     unless File.exist?(file_path)
@@ -297,7 +291,6 @@ namespace :data do
       file_path: file_path,
       symbol: symbol,
       name: name,
-      index: index,
       description: description
     )
 
@@ -310,23 +303,6 @@ namespace :data do
     end
   end
 
-  def determine_index(symbol)
-    # Determine index based on symbol patterns
-    case symbol
-    when /^[A-Z]{1,4}$/
-      "NASDAQ" # Most single ticker symbols are NASDAQ/NYSE
-    when /^[A-Z]{1,4}\.PA$/
-      "Euronext Paris"
-    when /^[A-Z]{1,4}\.L$/
-      "London Stock Exchange"
-    when /^[A-Z]{1,4}\.T$/
-      "Tokyo Stock Exchange"
-    when /^\^/
-      "Index" # Market indices
-    else
-      "Stock Exchange"
-    end
-  end
 end
 
 # Convenience tasks for common stocks
@@ -335,7 +311,6 @@ namespace :data do
   task import_aapl: :environment do
     ENV["SYMBOL"] = "AAPL"
     ENV["NAME"] = "Apple Inc."
-    ENV["INDEX"] = "NASDAQ"
     ENV["DESCRIPTION"] = "Apple Inc. - Technology company"
     Rake::Task["data:import_stock"].invoke
   end
@@ -344,7 +319,6 @@ namespace :data do
   task import_msft: :environment do
     ENV["SYMBOL"] = "MSFT"
     ENV["NAME"] = "Microsoft Corporation"
-    ENV["INDEX"] = "NASDAQ"
     ENV["DESCRIPTION"] = "Microsoft Corporation - Technology company"
     Rake::Task["data:import_stock"].invoke
   end
@@ -353,7 +327,6 @@ namespace :data do
   task import_sp500: :environment do
     ENV["SYMBOL"] = "^GSPC"
     ENV["NAME"] = "S&P 500"
-    ENV["INDEX"] = "S&P 500"
     ENV["DESCRIPTION"] = "S&P 500 Index"
     Rake::Task["data:import_stock"].invoke
   end
@@ -362,7 +335,6 @@ namespace :data do
   task import_tsla: :environment do
     ENV["SYMBOL"] = "TSLA"
     ENV["NAME"] = "Tesla Inc."
-    ENV["INDEX"] = "NASDAQ"
     ENV["DESCRIPTION"] = "Tesla Inc. - Electric vehicle company"
     Rake::Task["data:import_stock"].invoke
   end

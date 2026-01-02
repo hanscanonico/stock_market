@@ -21,7 +21,7 @@ namespace :data do
 
     puts "📊 Found #{stocks_to_import.length} stocks to import:"
     stocks_to_import.each_with_index do |stock, index|
-      puts "  #{index + 1}. #{stock[:name]} (#{stock[:symbol]}) - #{stock[:index]}"
+      puts "  #{index + 1}. #{stock[:name]} (#{stock[:symbol]})"
     end
     puts ""
 
@@ -69,7 +69,6 @@ namespace :data do
         # Set environment variables for the unified import task
         ENV["SYMBOL"] = stock[:symbol]
         ENV["NAME"] = stock[:name]
-        ENV["INDEX"] = stock[:index]
         ENV["DESCRIPTION"] = stock[:description]
 
         # Clear any previous mode setting to let it auto-detect

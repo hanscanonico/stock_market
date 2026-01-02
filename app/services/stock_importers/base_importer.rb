@@ -4,11 +4,10 @@ module StockImporters
   class BaseImporter
     attr_reader :stock, :import_stats
 
-    def initialize(symbol:, name:, index: nil, description: nil)
+    def initialize(symbol:, name:, description: nil)
       @symbol = symbol
       @name = name
-      @index = index || "Unknown"
-      @description = description || "#{name} (#{symbol}) - #{@index}"
+      @description = description || "#{name} (#{symbol})"
       @import_stats = { imported: 0, skipped: 0, errors: 0 }
     end
 
@@ -23,7 +22,6 @@ module StockImporters
     def create_or_find_stock
       @stock = Stock.find_or_create_by(symbol: @symbol) do |s|
         s.name = @name
-        s.index = @index
         s.description = @description
       end
 

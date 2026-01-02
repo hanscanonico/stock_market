@@ -8,8 +8,7 @@ RSpec.describe StockImporters::StockImporter do
     described_class.new(
       file_path: file_path,
       symbol: "TEST",
-      name: "Test Company",
-      index: "NASDAQ"
+      name: "Test Company"
     )
   end
 
@@ -31,18 +30,16 @@ RSpec.describe StockImporters::StockImporter do
       expect(importer.file_path).to eq(file_path)
       expect(importer.instance_variable_get(:@symbol)).to eq("TEST")
       expect(importer.instance_variable_get(:@name)).to eq("Test Company")
-      expect(importer.instance_variable_get(:@index)).to eq("NASDAQ")
     end
 
     it "auto-generates description if not provided" do
       importer = described_class.new(
         file_path: file_path,
         symbol: "TEST",
-        name: "Test Company",
-        index: "NASDAQ"
+        name: "Test Company"
       )
 
-      expected_description = "Test Company (TEST) - NASDAQ"
+      expected_description = "Test Company (TEST)"
       expect(importer.instance_variable_get(:@description)).to eq(expected_description)
     end
   end
@@ -55,7 +52,6 @@ RSpec.describe StockImporters::StockImporter do
       stock = Stock.last
       expect(stock.symbol).to eq("TEST")
       expect(stock.name).to eq("Test Company")
-      expect(stock.index).to eq("NASDAQ")
 
       stock_values = stock.stock_values.order(:date)
       expect(stock_values.count).to eq(2)

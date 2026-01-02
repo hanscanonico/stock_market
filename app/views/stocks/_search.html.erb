@@ -2,7 +2,7 @@
   <div class="search-input-group">
     <%= f.text_field :search, 
         value: @search_query, 
-        placeholder: "Search by symbol, name, or index...", 
+        placeholder: "Search by symbol or name...", 
         class: "search-input",
         autocomplete: "off" %>
     <% if @search_query.present? %>

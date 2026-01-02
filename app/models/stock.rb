@@ -6,12 +6,10 @@ class Stock < ApplicationRecord
   validates :symbol, presence: true, uniqueness: true
   validates :name, presence: true
 
-  scope :by_index, ->(index_name) { where(index: index_name) }
   scope :search, lambda { |query|
     sanitized_query = "%#{query.downcase}%"
     where(
-      "LOWER(symbol) LIKE ? OR LOWER(name) LIKE ? OR LOWER(index) LIKE ?",
-      sanitized_query,
+      "LOWER(symbol) LIKE ? OR LOWER(name) LIKE ?",
       sanitized_query,
       sanitized_query
     )

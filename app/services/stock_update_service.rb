@@ -89,7 +89,6 @@ class StockUpdateService
       file_path: file_path,
       symbol: @stock.symbol,
       name: @stock.name,
-      index: @stock.index,
       description: @stock.description
     )
     importer.import

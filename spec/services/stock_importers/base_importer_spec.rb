@@ -9,7 +9,6 @@ RSpec.describe StockImporters::BaseImporter do
     it "sets the basic attributes" do
       expect(importer.instance_variable_get(:@symbol)).to eq("TEST")
       expect(importer.instance_variable_get(:@name)).to eq("Test Company")
-      expect(importer.instance_variable_get(:@index)).to eq("Unknown")
     end
 
     it "initializes import stats" do

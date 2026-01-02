@@ -5,10 +5,10 @@
     <%= form_with url: investment_simulations_path, method: :get, class: "simulation-form", data: { turbo: false } do |f| %>
       <div class="form-row">
         <div class="form-group">
-          <%= f.label :stock_id, "Select Stock/Index:", class: "form-label" %>
+          <%= f.label :stock_id, "Select Stock:", class: "form-label" %>
           <%= f.select :stock_id, 
               options_from_collection_for_select(@stocks, :id, :processed_name, @stock_id),
-              { include_blank: "Choose a stock or index..." },
+              { include_blank: "Choose a stock..." },
               { class: "form-select", required: true } %>
         </div>
         <div class="form-group">

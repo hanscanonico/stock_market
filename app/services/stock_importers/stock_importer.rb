@@ -2,9 +2,9 @@
 
 module StockImporters
   class StockImporter < CsvImporter
-    def initialize(file_path:, symbol:, name:, index: nil, description: nil)
+    def initialize(file_path:, symbol:, name:, description: nil)
       # Auto-generate description if not provided
-      description ||= "#{name} (#{symbol}) - #{index || 'Stock'}"
+      description ||= "#{name} (#{symbol})"
 
       super
     end

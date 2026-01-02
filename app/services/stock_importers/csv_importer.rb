@@ -6,8 +6,8 @@ module StockImporters
   class CsvImporter < BaseImporter
     attr_reader :file_path, :column_mapping
 
-    def initialize(file_path:, symbol:, name:, index: nil, description: nil, column_mapping: nil)
-      super(symbol: symbol, name: name, index: index, description: description)
+    def initialize(file_path:, symbol:, name:, description: nil, column_mapping: nil)
+      super(symbol: symbol, name: name, description: description)
       @file_path = file_path
       @column_mapping = column_mapping || default_column_mapping
     end
