@@ -1,0 +1,43 @@
+# frozen_string_literal: true
+
+module SymbolsNames
+  SYMBOLS_FOREIGN_EXCHANGE_NAMES = {
+    "EUR/USD" => "Euro vs US Dollar",
+    "USD/JPY" => "US Dollar vs Japanese Yen",
+    "GBP/USD" => "British Pound vs US Dollar",
+    "USD/CHF" => "US Dollar vs Swiss Franc",
+    "USD/CAD" => "US Dollar vs Canadian Dollar",
+    "USD/AUD" => "US Dollar vs Australian Dollar",
+    "USD/NZD" => "US Dollar vs New Zealand Dollar",
+    "EUR/GBP" => "Euro vs British Pound",
+    "EUR/JPY" => "Euro vs Japanese Yen",
+    "EUR/CHF" => "Euro vs Swiss Franc",
+    "EUR/CAD" => "Euro vs Canadian Dollar",
+    "EUR/AUD" => "Euro vs Australian Dollar",
+    "GBP/JPY" => "British Pound vs Japanese Yen",
+    "GBP/CHF" => "British Pound vs Swiss Franc",
+    "GBP/CAD" => "British Pound vs Canadian Dollar",
+    "GBP/AUD" => "British Pound vs Australian Dollar",
+    "AUD/JPY" => "Australian Dollar vs Japanese Yen",
+    "AUD/CAD" => "Australian Dollar vs Canadian Dollar",
+    "AUD/NZD" => "Australian Dollar vs New Zealand Dollar",
+    "NZD/JPY" => "New Zealand Dollar vs Japanese Yen",
+    "NZD/USD" => "New Zealand Dollar vs US Dollar",
+    "CAD/JPY" => "Canadian Dollar vs Japanese Yen",
+    "CHF/JPY" => "Swiss Franc vs Japanese Yen",
+    "USD/CNH" => "US Dollar vs Chinese Yuan",
+    "USD/HKD" => "US Dollar vs Hong Kong Dollar",
+    "USD/SGD" => "US Dollar vs Singapore Dollar",
+    "USD/INR" => "US Dollar vs Indian Rupee",
+    "USD/KRW" => "US Dollar vs South Korean Won",
+    "USD/MXN" => "US Dollar vs Mexican Peso",
+    "USD/BRL" => "US Dollar vs Brazilian Real",
+    "USD/ZAR" => "US Dollar vs South African Rand",
+    "USD/TRY" => "US Dollar vs Turkish Lira",
+    "USD/RUB" => "US Dollar vs Russian Ruble",
+    "EUR/PLN" => "Euro vs Polish Zloty",
+    "EUR/SEK" => "Euro vs Swedish Krona",
+    "EUR/NOK" => "Euro vs Norwegian Krone",
+    "EUR/DKK" => "Euro vs Danish Krone"
+  }.freeze
+end
