@@ -91,6 +91,23 @@ RSpec.describe Admin::StocksController, type: :controller do
         get :index, params: { category: "index" }
         expect(assigns(:symbols).all? { |s| s[:category] == "index" }).to be true
       end
+
+      it "respects items parameter for page size" do
+        get :index, params: { items: 50 }
+        expect(assigns(:pagy)).to be_present
+        expect(assigns(:pagy).limit).to eq(50)
+      end
+
+      it "limits items parameter to max_items" do
+        get :index, params: { items: 200 }
+        expect(assigns(:pagy).limit).to eq(100) # max_items is 100
+      end
+
+      it "preserves category filter with pagination" do
+        get :index, params: { category: "stock", page: 1 }
+        expect(assigns(:selected_category)).to eq("stock")
+        expect(assigns(:symbols).all? { |s| s[:category] == "stock" }).to be true
+      end
     end
 
     describe "GET #edit" do

@@ -20,6 +20,6 @@ module SymbolsNames
     "XAU-USD" => "Gold vs US Dollar",
     "XPD-USD" => "Palladium vs US Dollar",
     "XPT-USD" => "Platinum vs US Dollar",
-    "ZS" => "Soybeans",
+    "ZS" => "Soybeans"
   }.freeze
 end

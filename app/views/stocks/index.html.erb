@@ -28,7 +28,12 @@
   <% end %>
   <% if @pagy && @pagy.pages > 1 %>
     <div class="pagination-container">
-      <%== pagy_nav(@pagy) %>
+      <%== pagy_nav(@pagy, pagy_id: 'pagy-nav', params: { search: @search_query }) %>
+      <%= pagy_items_per_page_select(@pagy, item_name: 'stocks', extra_params: { search: @search_query }) %>
+    </div>
+  <% elsif @pagy %>
+    <div class="pagination-container">
+      <%= pagy_items_per_page_select(@pagy, item_name: 'stocks', extra_params: { search: @search_query }) %>
     </div>
   <% end %>
 </div>

@@ -52,4 +52,30 @@ module ApplicationHelper
 
     safe_join(links, " ")
   end
+
+  def pagy_items_per_page_select(pagy, item_name: "items", extra_params: {})
+    return "" unless pagy.vars[:limit_extra]
+
+    current_limit = pagy.limit
+    available_limits = pagy.vars[:limit_extra]
+    current_params = request.query_parameters.merge(extra_params).except(:page, :items)
+
+    form_with url: request.path, method: :get, local: true, class: "pagy-items-form", data: { turbo: false } do |f|
+      # Preserve all current params except page and items
+      current_params.each do |key, value|
+        f.hidden_field key, value: value
+      end
+
+      content_tag :span, class: "pagy limit-selector" do
+        concat f.label(:items, "Show #{item_name} per page:", class: "pagy-items-label")
+        concat f.select(:items,
+                        options_for_select(available_limits.map { |limit| [limit, limit] }, current_limit),
+                        {},
+                        {
+                          class: "pagy-items-select",
+                          onchange: "this.form.submit()"
+                        })
+      end
+    end
+  end
 end

@@ -47,6 +47,35 @@ RSpec.describe StocksController, type: :controller do
       expect(assigns(:pagy).page).to eq(2)
     end
 
+    it "respects items parameter for page size" do
+      create_list(:stock, 60)
+
+      get :index, params: { items: 50 }
+
+      expect(assigns(:stocks).count).to eq(50)
+      expect(assigns(:pagy).limit).to eq(50)
+      expect(assigns(:pagy).pages).to eq(2)
+    end
+
+    it "limits items parameter to max_items" do
+      create_list(:stock, 150)
+
+      get :index, params: { items: 200 }
+
+      expect(assigns(:stocks).count).to eq(100) # max_items is 100
+      expect(assigns(:pagy).limit).to eq(100)
+    end
+
+    it "preserves search query in pagination" do
+      create(:stock, symbol: "AAPL", name: "Apple")
+      29.times { |i| create(:stock, symbol: "TEST#{i}", name: "Test Stock #{i}") }
+
+      get :index, params: { search: "app", page: 1 }
+
+      expect(assigns(:search_query)).to eq("app")
+      expect(assigns(:stocks).count).to eq(1)
+    end
+
     it "filters by search query with pagination" do
       create(:stock, symbol: "AAPL", name: "Apple")
       create(:stock, symbol: "MSFT", name: "Microsoft")

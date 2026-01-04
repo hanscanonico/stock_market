@@ -7,6 +7,7 @@
 # Pagy DEFAULT Variables
 # See https://ddnexus.github.io/pagy/docs/api/pagy#variables
 Pagy::DEFAULT[:limit] = 25 # items per page
+Pagy::DEFAULT[:limit_max] = 100 # max items per page
 # Pagy::DEFAULT[:size]  = [1,4,4,1]                       # nav bar links
 # Pagy::DEFAULT[:page_param] = :page                      # page param name
 # Pagy::DEFAULT[:params] = {}                             # additional params
@@ -25,6 +26,12 @@ Pagy::DEFAULT[:limit] = 25 # items per page
 # Extras also provide label and button helpers for page, prev, next and special links
 # See https://ddnexus.github.io/pagy/docs/extras/navs
 # require 'pagy/extras/navs'
+
+# Limit extra: Allow the client to request a custom number of items per page
+# See https://ddnexus.github.io/pagy/docs/extras/limit
+require "pagy/extras/limit"
+Pagy::DEFAULT[:limit_param] = :items # param name for limit
+Pagy::DEFAULT[:limit_extra] = [25, 50, 100] # available page sizes
 
 # Backend Extras
 

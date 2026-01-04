@@ -27,10 +27,6 @@
     <% end %>
   </div>
 
-  <div class="admin-stats">
-    <p>Showing <%= @symbols.count %> symbols (Page <%= @pagy.page %> of <%= @pagy.pages %>)</p>
-  </div>
-
   <div class="admin-stocks-table">
     <table>
       <thead>
@@ -95,7 +91,12 @@
   <%# Pagination controls %>
   <% if @pagy.pages > 1 %>
     <div class="pagination">
-      <%== pagy_nav(@pagy, pagy_id: 'pagy-nav', link_extra: "class='btn-page'", page_param: :page, params: { category: @selected_category }) %>
+      <%== pagy_nav(@pagy, pagy_id: 'pagy-nav', link_extra: '', page_param: :page, params: { category: @selected_category }) %>
+      <%= pagy_items_per_page_select(@pagy, item_name: 'symbols', extra_params: { category: @selected_category }) %>
+    </div>
+  <% else %>
+    <div class="pagination">
+      <%= pagy_items_per_page_select(@pagy, item_name: 'symbols', extra_params: { category: @selected_category }) %>
     </div>
   <% end %>
 
