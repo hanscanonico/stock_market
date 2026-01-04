@@ -71,9 +71,24 @@ RSpec.describe Admin::StocksController, type: :controller do
         expect(response).to have_http_status(:success)
       end
 
-      it "assigns all stocks ordered by symbol" do
+      it "assigns all defined symbols from constants" do
         get :index
-        expect(assigns(:stocks).map(&:symbol)).to eq(stocks.map(&:symbol).sort)
+        expect(assigns(:symbols)).to be_an(Array)
+        expect(assigns(:symbols).first).to have_key(:symbol)
+        expect(assigns(:symbols).first).to have_key(:name)
+        expect(assigns(:symbols).first).to have_key(:category)
+        expect(assigns(:symbols).first).to have_key(:synced)
+      end
+
+      it "paginates results" do
+        get :index
+        expect(assigns(:pagination)).to be_present
+        expect(assigns(:pagination).page).to be_a(Integer)
+      end
+
+      it "filters by category when provided" do
+        get :index, params: { category: "index" }
+        expect(assigns(:symbols).all? { |s| s[:category] == "index" }).to be true
       end
     end
 
@@ -94,9 +109,9 @@ RSpec.describe Admin::StocksController, type: :controller do
         let(:new_custom_name) { "My Custom Name" }
 
         it "updates the stock custom name" do
-          expect {
+          expect do
             patch :update, params: { id: stock.id, stock: { custom_name: new_custom_name } }
-          }.to change { stock.reload.custom_name }.to(new_custom_name)
+          end.to change { stock.reload.custom_name }.to(new_custom_name)
         end
 
         it "redirects to admin stocks index" do
@@ -133,17 +148,40 @@ RSpec.describe Admin::StocksController, type: :controller do
 
     describe "POST #sync" do
       it "queues DailyStockUpdateJob" do
-        expect {
+        expect do
           post :sync
-        }.to have_enqueued_job(DailyStockUpdateJob)
+        end.to have_enqueued_job(DailyStockUpdateJob)
       end
 
       it "returns JSON response with status" do
         post :sync
         expect(response).to have_http_status(:success)
-        json_response = JSON.parse(response.body)
+        json_response = response.parsed_body
         expect(json_response["status"]).to eq("queued")
         expect(json_response["message"]).to eq("Stock sync job has been queued")
+      end
+    end
+
+    describe "POST #sync_single" do
+      it "queues SingleStockImportJob with correct parameters" do
+        expect do
+          post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }
+        end.to have_enqueued_job(SingleStockImportJob).with("AAPL", "Apple Inc.", "stock")
+      end
+
+      it "returns JSON response with status" do
+        post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }
+        expect(response).to have_http_status(:success)
+        json_response = response.parsed_body
+        expect(json_response["status"]).to eq("queued")
+        expect(json_response["message"]).to include("AAPL")
+      end
+
+      it "returns error when missing parameters" do
+        post :sync_single, params: { symbol: "AAPL" }
+        expect(response).to have_http_status(:bad_request)
+        json_response = response.parsed_body
+        expect(json_response["status"]).to eq("error")
       end
     end
   end
@@ -152,6 +190,13 @@ RSpec.describe Admin::StocksController, type: :controller do
     describe "POST #sync" do
       it "redirects to sign in" do
         post :sync
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+
+    describe "POST #sync_single" do
+      it "redirects to sign in" do
+        post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }
         expect(response).to redirect_to(new_user_session_path)
       end
     end
@@ -165,6 +210,14 @@ RSpec.describe Admin::StocksController, type: :controller do
     describe "POST #sync" do
       it "redirects to root with alert" do
         post :sync
+        expect(response).to redirect_to(root_path)
+        expect(flash[:alert]).to eq("You are not authorized to access this page.")
+      end
+    end
+
+    describe "POST #sync_single" do
+      it "redirects to root with alert" do
+        post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }
         expect(response).to redirect_to(root_path)
         expect(flash[:alert]).to eq("You are not authorized to access this page.")
       end

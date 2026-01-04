@@ -15,6 +15,7 @@ Process (must follow in order):
 - Ask only the most important questions needed to implement correctly.
 - Keep questions concrete and specific (data model, UI behavior, permissions, edge cases, performance).
 - If something is ambiguous, ask. Do not guess.
+- When the user answers a question, ask follow-up questions if needed.
 
 2) Plan
 - After questions, propose an implementation plan with clear steps.

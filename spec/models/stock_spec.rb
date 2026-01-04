@@ -183,4 +183,53 @@ RSpec.describe Stock, type: :model do
       expect(stock.category).to eq("stock")
     end
   end
+
+  describe ".all_defined_symbols" do
+    it "returns an array of symbol hashes" do
+      result = Stock.all_defined_symbols
+      expect(result).to be_an(Array)
+      expect(result).not_to be_empty
+    end
+
+    it "includes required keys for each symbol" do
+      result = Stock.all_defined_symbols
+      first_symbol = result.first
+
+      expect(first_symbol).to have_key(:symbol)
+      expect(first_symbol).to have_key(:name)
+      expect(first_symbol).to have_key(:category)
+    end
+
+    it "includes known stock symbols" do
+      result = Stock.all_defined_symbols
+      aapl = result.find { |s| s[:symbol] == "AAPL" }
+
+      expect(aapl).to be_present
+      expect(aapl[:name]).to eq("Apple Inc.")
+      expect(aapl[:category]).to eq("stock")
+    end
+
+    it "includes known index symbols" do
+      result = Stock.all_defined_symbols
+      sp500 = result.find { |s| s[:symbol] == "^GSPC" }
+
+      expect(sp500).to be_present
+      expect(sp500[:name]).to eq("S&P 500")
+      expect(sp500[:category]).to eq("index")
+    end
+
+    it "returns symbols sorted alphabetically" do
+      result = Stock.all_defined_symbols
+      symbols = result.pluck(:symbol)
+
+      expect(symbols).to eq(symbols.sort)
+    end
+
+    it "includes all categories" do
+      result = Stock.all_defined_symbols
+      categories = result.pluck(:category).uniq.sort
+
+      expect(categories).to include("stock", "index", "crypto", "foreign_exchange", "commodity", "interest_rate", "bond")
+    end
+  end
 end

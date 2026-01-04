@@ -43,6 +43,32 @@ class Stock < ApplicationRecord
     category_for_symbol(symbol)
   end
 
+  def self.all_defined_symbols # rubocop:disable Metrics/CyclomaticComplexity
+    result = []
+
+    all_symbols_by_category.each do |category, symbols|
+      symbols.each do |symbol|
+        name = case category
+               when :stock then SYMBOLS_STOCK_NAMES[symbol]
+               when :index then SYMBOLS_INDEX_NAMES[symbol]
+               when :foreign_exchange then SYMBOLS_FOREIGN_EXCHANGE_NAMES[symbol]
+               when :crypto then SYMBOLS_CRYPTO_NAMES[symbol]
+               when :commodity then SYMBOLS_COMMODITY_NAMES[symbol]
+               when :interest_rate then SYMBOLS_INTEREST_RATE_NAMES[symbol]
+               when :bond then SYMBOLS_BOND_NAMES[symbol]
+               end
+
+        result << {
+          symbol: symbol,
+          name: name,
+          category: category.to_s
+        }
+      end
+    end
+
+    result.sort_by { |s| s[:symbol] }
+  end
+
   private
 
   def set_default_category

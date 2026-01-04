@@ -14,6 +14,7 @@ Rails.application.routes.draw do
     resources :stocks, only: [:index, :edit, :update] do
       collection do
         post :sync
+        post :sync_single
       end
     end
     root to: "stocks#index"

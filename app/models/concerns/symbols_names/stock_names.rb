@@ -196,6 +196,7 @@ module SymbolsNames
     "ACA.PA" => "Crédit Agricole S.A.",
     "AI.PA" => "Air Liquide S.A.",
     "AIR.PA" => "Airbus SE",
+    "ATO.PA" => "Atos SE",
     "BN.PA" => "Danone S.A.",
     "BNP.PA" => "BNP Paribas S.A.",
     "CA.PA" => "Carrefour S.A.",

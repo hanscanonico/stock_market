@@ -1,10 +1,10 @@
-<% content_for :title, "Admin Panel - Stocks" %>
-<div class="admin-panel" data-controller="sync-stocks" data-sync-stocks-sync-url-value="<%= sync_admin_stocks_path %>">
+<% content_for :title, "Admin Panel - Symbols" %>
+<div class="admin-panel" data-controller="sync-stocks" data-sync-stocks-sync-url-value="<%= sync_admin_stocks_path %>" data-sync-stocks-sync-single-url-value="<%= sync_single_admin_stocks_path %>">
   <div class="admin-header">
     <div class="admin-header-content">
       <div>
-        <h1>Admin Panel - Stock Management</h1>
-        <p>Update custom names and view sync status for all stocks</p>
+        <h1>Admin Panel - Symbol Management</h1>
+        <p>Manage and sync all defined stock symbols, indexes, crypto, and more</p>
       </div>
       <button
         type="button"
@@ -12,48 +12,107 @@
         data-sync-stocks-target="button"
         data-action="click->sync-stocks#sync"
         >
-        Sync all stocks
+        Update All Synchronized Symbols
       </button>
     </div>
   </div>
+
+  <div class="admin-filters">
+    <%= form_with url: admin_stocks_path, method: :get, local: true do |f| %>
+      <label for="category">Filter by category:</label>
+      <%= f.select :category, 
+          options_for_select([["All Categories", "all"]] + @categories.map { |c| [c.titleize, c] }, @selected_category),
+          {},
+          { id: "category", onchange: "this.form.submit()" } %>
+    <% end %>
+  </div>
+
+  <div class="admin-stats">
+    <p>Showing <%= @symbols.count %> symbols (Page <%= @pagination.page %> of <%= @pagination.total_pages %>)</p>
+  </div>
+
   <div class="admin-stocks-table">
     <table>
       <thead>
         <tr>
           <th>Symbol</th>
           <th>Name</th>
-          <th>Custom Name</th>
+          <th>Category</th>
           <th>Last Synced</th>
+          <th>Values Count</th>
           <th>Actions</th>
         </tr>
       </thead>
       <tbody>
-        <% @stocks.each do |stock| %>
-          <tr data-stock-id="<%= stock.id %>">
-            <td class="stock-symbol"><strong><%= stock.symbol %></strong></td>
-            <td><%= stock.name %></td>
-            <td><%= stock.custom_name.presence || "-" %></td>
+        <% @symbols.each do |symbol_data| %>
+          <tr data-stock-symbol="<%= symbol_data[:symbol] %>" <%= "data-stock-id=\"#{symbol_data[:stock_id]}\"" if symbol_data[:stock_id] %>>
+            <td class="stock-symbol"><strong><%= symbol_data[:symbol] %></strong></td>
+            <td><%= symbol_data[:custom_name].presence || symbol_data[:name] %></td>
+            <td><span class="badge badge-<%= symbol_data[:category] %>"><%= symbol_data[:category].titleize %></span></td>
             <td class="last-synced">
-              <% if stock.last_synced_at.present? %>
-                <span><%= time_ago_in_words(stock.last_synced_at) %> ago</span>
+              <% if symbol_data[:synced] && symbol_data[:last_synced_at].present? %>
+                <span><%= time_ago_in_words(symbol_data[:last_synced_at]) %> ago</span>
               <% else %>
                 <span class="text-muted">Never</span>
               <% end %>
             </td>
+            <td class="values-count">
+              <% if symbol_data[:synced] %>
+                <span><%= number_with_delimiter(symbol_data[:stock_values_count]) %></span>
+              <% else %>
+                <span class="text-muted">-</span>
+              <% end %>
+            </td>
             <td>
-              <%= link_to "Edit", edit_admin_stock_path(stock), class: "btn-edit" %>
+              <% if symbol_data[:synced] %>
+                <%= link_to "Edit", edit_admin_stock_path(symbol_data[:stock_id]), class: "btn-edit" %>
+              <% else %>
+                <button
+                  type="button"
+                  class="btn-sync-single"
+                  data-action="click->sync-stocks#syncSingle"
+                  data-symbol="<%= symbol_data[:symbol] %>"
+                  data-name="<%= symbol_data[:name] %>"
+                  data-category="<%= symbol_data[:category] %>"
+                  data-sync-stocks-target="syncButton"
+                >
+                  Sync
+                </button>
+              <% end %>
             </td>
           </tr>
         <% end %>
       </tbody>
     </table>
-    <% if @stocks.empty? %>
+    <% if @symbols.empty? %>
       <div class="empty-state">
-        <h4>No stocks found</h4>
-        <p>Import stock data first: <code>rails data:import_sp500</code></p>
+        <h4>No symbols found</h4>
+        <p>Try adjusting your filters</p>
       </div>
     <% end %>
   </div>
+
+  <%# Pagination controls %>
+  <% if @pagination.total_pages > 1 %>
+    <div class="pagination">
+      <% if @pagination.prev_page %>
+        <%= link_to "← Previous", admin_stocks_path(page: @pagination.prev_page, category: @selected_category), class: "btn-page" %>
+      <% else %>
+        <span class="btn-page disabled">← Previous</span>
+      <% end %>
+
+      <span class="page-info">
+        Page <%= @pagination.page %> of <%= @pagination.total_pages %>
+      </span>
+
+      <% if @pagination.next_page %>
+        <%= link_to "Next →", admin_stocks_path(page: @pagination.next_page, category: @selected_category), class: "btn-page" %>
+      <% else %>
+        <span class="btn-page disabled">Next →</span>
+      <% end %>
+    </div>
+  <% end %>
+
   <div
     class="toast toast-hidden"
     data-controller="toast"
