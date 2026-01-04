@@ -16,10 +16,10 @@ module SymbolsNames
     "RB" => "RBOB Gasoline",
     "SB" => "Sugar",
     "WTI" => "West Texas Intermediate",
-    "XAG/USD" => "Silver vs US Dollar",
-    "XAU/USD" => "Gold vs US Dollar",
-    "XPD/USD" => "Palladium vs US Dollar",
-    "XPT/USD" => "Platinum vs US Dollar",
-    "ZS" => "Soybeans"
+    "XAG-USD" => "Silver vs US Dollar",
+    "XAU-USD" => "Gold vs US Dollar",
+    "XPD-USD" => "Palladium vs US Dollar",
+    "XPT-USD" => "Platinum vs US Dollar",
+    "ZS" => "Soybeans",
   }.freeze
 end
