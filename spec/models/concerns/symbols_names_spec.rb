@@ -26,28 +26,31 @@ RSpec.describe SymbolsNames do
       end
 
       it "returns 'crypto' for known crypto symbols" do
-        expect(dummy_class.category_for_symbol("BTC/USD")).to eq("crypto")
-        expect(dummy_class.category_for_symbol("ETH/USD")).to eq("crypto")
+        expect(dummy_class.category_for_symbol("BTC-USD")).to eq("crypto")
+        expect(dummy_class.category_for_symbol("ETH-USD")).to eq("crypto")
       end
 
       it "returns 'foreign_exchange' for known forex symbols" do
-        expect(dummy_class.category_for_symbol("EUR/USD")).to eq("foreign_exchange")
-        expect(dummy_class.category_for_symbol("GBP/USD")).to eq("foreign_exchange")
+        expect(dummy_class.category_for_symbol("EURUSD=X")).to eq("foreign_exchange")
+        expect(dummy_class.category_for_symbol("GBPUSD=X")).to eq("foreign_exchange")
       end
 
       it "returns 'commodity' for known commodity symbols" do
-        expect(dummy_class.category_for_symbol("XAU/USD")).to eq("commodity")
+        expect(dummy_class.category_for_symbol("XAU-USD")).to eq("commodity")
         expect(dummy_class.category_for_symbol("WTI")).to eq("commodity")
       end
 
       it "returns 'interest_rate' for known interest rate symbols" do
-        expect(dummy_class.category_for_symbol("US10Y")).to eq("interest_rate")
-        expect(dummy_class.category_for_symbol("US2Y")).to eq("interest_rate")
+        expect(dummy_class.category_for_symbol("^TNX")).to eq("interest_rate")
+        expect(dummy_class.category_for_symbol("^IRX")).to eq("interest_rate")
       end
 
       it "returns 'bond' for known bond symbols" do
-        expect(dummy_class.category_for_symbol("US10Y")).to eq("interest_rate")
-        expect(dummy_class.category_for_symbol("US30Y")).to eq("interest_rate")
+        # Note: Treasury yield symbols (^TNX, ^TYX, etc.) are categorized as 'interest_rate'
+        # since they represent yields/rates, not the bonds themselves, and interest_rate
+        # is checked before bond in the category_for_symbol method
+        expect(dummy_class.category_for_symbol("^TNX")).to eq("interest_rate")
+        expect(dummy_class.category_for_symbol("^TYX")).to eq("interest_rate")
       end
     end
 
@@ -99,7 +102,7 @@ RSpec.describe SymbolsNames do
       expect(result[:index]).to include("^GSPC", "^DJI")
 
       expect(result[:crypto]).to be_an(Array)
-      expect(result[:crypto]).to include("BTC/USD", "ETH/USD")
+      expect(result[:crypto]).to include("BTC-USD", "ETH-USD")
     end
   end
 
@@ -116,27 +119,27 @@ RSpec.describe SymbolsNames do
 
     it "defines SYMBOLS_CRYPTO_NAMES" do
       expect(SymbolsNames::SYMBOLS_CRYPTO_NAMES).to be_a(Hash)
-      expect(SymbolsNames::SYMBOLS_CRYPTO_NAMES["BTC/USD"]).to eq("Bitcoin vs US Dollar")
+      expect(SymbolsNames::SYMBOLS_CRYPTO_NAMES["BTC-USD"]).to eq("Bitcoin vs US Dollar")
     end
 
     it "defines SYMBOLS_FOREIGN_EXCHANGE_NAMES" do
       expect(SymbolsNames::SYMBOLS_FOREIGN_EXCHANGE_NAMES).to be_a(Hash)
-      expect(SymbolsNames::SYMBOLS_FOREIGN_EXCHANGE_NAMES["EUR/USD"]).to eq("Euro vs US Dollar")
+      expect(SymbolsNames::SYMBOLS_FOREIGN_EXCHANGE_NAMES["EURUSD=X"]).to eq("Euro vs US Dollar")
     end
 
     it "defines SYMBOLS_COMMODITY_NAMES" do
       expect(SymbolsNames::SYMBOLS_COMMODITY_NAMES).to be_a(Hash)
-      expect(SymbolsNames::SYMBOLS_COMMODITY_NAMES["XAU/USD"]).to eq("Gold vs US Dollar")
+      expect(SymbolsNames::SYMBOLS_COMMODITY_NAMES["XAU-USD"]).to eq("Gold vs US Dollar")
     end
 
     it "defines SYMBOLS_INTEREST_RATE_NAMES" do
       expect(SymbolsNames::SYMBOLS_INTEREST_RATE_NAMES).to be_a(Hash)
-      expect(SymbolsNames::SYMBOLS_INTEREST_RATE_NAMES["US10Y"]).to eq("US 10 Year Treasury")
+      expect(SymbolsNames::SYMBOLS_INTEREST_RATE_NAMES["^TNX"]).to eq("US 10 Year Treasury")
     end
 
     it "defines SYMBOLS_BOND_NAMES" do
       expect(SymbolsNames::SYMBOLS_BOND_NAMES).to be_a(Hash)
-      expect(SymbolsNames::SYMBOLS_BOND_NAMES["US10Y"]).to eq("US 10 Year Treasury Bond")
+      expect(SymbolsNames::SYMBOLS_BOND_NAMES["^TNX"]).to eq("US 10 Year Treasury Bond")
     end
   end
 end

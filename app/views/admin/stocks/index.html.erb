@@ -28,7 +28,7 @@
   </div>
 
   <div class="admin-stats">
-    <p>Showing <%= @symbols.count %> symbols (Page <%= @pagination.page %> of <%= @pagination.total_pages %>)</p>
+    <p>Showing <%= @symbols.count %> symbols (Page <%= @pagy.page %> of <%= @pagy.pages %>)</p>
   </div>
 
   <div class="admin-stocks-table">
@@ -93,23 +93,9 @@
   </div>
 
   <%# Pagination controls %>
-  <% if @pagination.total_pages > 1 %>
+  <% if @pagy.pages > 1 %>
     <div class="pagination">
-      <% if @pagination.prev_page %>
-        <%= link_to "← Previous", admin_stocks_path(page: @pagination.prev_page, category: @selected_category), class: "btn-page" %>
-      <% else %>
-        <span class="btn-page disabled">← Previous</span>
-      <% end %>
-
-      <span class="page-info">
-        Page <%= @pagination.page %> of <%= @pagination.total_pages %>
-      </span>
-
-      <% if @pagination.next_page %>
-        <%= link_to "Next →", admin_stocks_path(page: @pagination.next_page, category: @selected_category), class: "btn-page" %>
-      <% else %>
-        <span class="btn-page disabled">Next →</span>
-      <% end %>
+      <%== pagy_nav(@pagy, pagy_id: 'pagy-nav', link_extra: "class='btn-page'", page_param: :page, params: { category: @selected_category }) %>
     </div>
   <% end %>
 

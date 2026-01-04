@@ -144,13 +144,13 @@ RSpec.describe Stock, type: :model do
     end
 
     it "returns 'commodity' for known commodity symbols" do
-      expect(Stock.determine_category("XAU/USD")).to eq("commodity")
+      expect(Stock.determine_category("XAU-USD")).to eq("commodity")
       expect(Stock.determine_category("WTI")).to eq("commodity")
     end
 
     it "returns 'interest_rate' for known interest rate symbols" do
-      expect(Stock.determine_category("US10Y")).to eq("interest_rate")
-      expect(Stock.determine_category("US2Y")).to eq("interest_rate")
+      expect(Stock.determine_category("^TNX")).to eq("interest_rate")
+      expect(Stock.determine_category("^IRX")).to eq("interest_rate")
     end
 
     it "returns 'index' for symbols starting with ^" do

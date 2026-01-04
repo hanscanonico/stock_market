@@ -26,4 +26,9 @@
       <% end %>
     </div>
   <% end %>
+  <% if @pagy && @pagy.pages > 1 %>
+    <div class="pagination-container">
+      <%== pagy_nav(@pagy) %>
+    </div>
+  <% end %>
 </div>

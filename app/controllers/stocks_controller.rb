@@ -5,11 +5,11 @@ class StocksController < ApplicationController
 
   def index
     @search_query = index_params[:search]
-    @stocks = Stock.order(:symbol)
+    stocks = Stock.order(:symbol)
 
-    return if @search_query.blank?
+    stocks = stocks.search(@search_query) if @search_query.present?
 
-    @stocks = @stocks.search(@search_query)
+    @pagy, @stocks = pagy(stocks)
   end
 
   def show

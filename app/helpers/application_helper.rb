@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 module ApplicationHelper
+  include Pagy::Frontend
+
   QUICK_SELECT_OPTIONS = [
     { label: "1M", period: 1.month },
     { label: "3M", period: 3.months },

@@ -18,6 +18,45 @@ RSpec.describe StocksController, type: :controller do
 
       expect(assigns(:stocks)).to eq([stock2, stock1, stock3])
     end
+
+    it "assigns pagy object" do
+      create_list(:stock, 3)
+
+      get :index
+
+      expect(assigns(:pagy)).to be_a(Pagy)
+      expect(assigns(:pagy).count).to eq(3)
+    end
+
+    it "paginates results" do
+      create_list(:stock, 30)
+
+      get :index, params: { page: 1 }
+
+      expect(assigns(:stocks).count).to eq(25)
+      expect(assigns(:pagy).page).to eq(1)
+      expect(assigns(:pagy).pages).to eq(2)
+    end
+
+    it "respects page parameter" do
+      create_list(:stock, 30)
+
+      get :index, params: { page: 2 }
+
+      expect(assigns(:stocks).count).to eq(5)
+      expect(assigns(:pagy).page).to eq(2)
+    end
+
+    it "filters by search query with pagination" do
+      create(:stock, symbol: "AAPL", name: "Apple")
+      create(:stock, symbol: "MSFT", name: "Microsoft")
+      create(:stock, symbol: "GOOGL", name: "Google")
+
+      get :index, params: { search: "app" }
+
+      expect(assigns(:stocks).count).to eq(1)
+      expect(assigns(:stocks).first.symbol).to eq("AAPL")
+    end
   end
 
   describe "GET #show" do

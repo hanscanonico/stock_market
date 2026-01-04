@@ -82,8 +82,9 @@ RSpec.describe Admin::StocksController, type: :controller do
 
       it "paginates results" do
         get :index
-        expect(assigns(:pagination)).to be_present
-        expect(assigns(:pagination).page).to be_a(Integer)
+        expect(assigns(:pagy)).to be_present
+        expect(assigns(:pagy)).to be_a(Pagy)
+        expect(assigns(:pagy).page).to be_a(Integer)
       end
 
       it "filters by category when provided" do

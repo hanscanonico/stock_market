@@ -32,12 +32,8 @@ module Admin
         symbols = symbols.select { |s| s[:category] == params[:category] }
       end
 
-      # Pagination
-      page = params[:page].to_i
-      page = 1 if page < 1
-      pagination = paginate_array(symbols, page: page, per_page: 25)
-      @symbols = pagination.items
-      @pagination = pagination
+      # Pagination with pagy_array
+      @pagy, @symbols = pagy_array(symbols)
 
       # For the category filter dropdown
       @categories = Stock.categories.keys
