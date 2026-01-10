@@ -1,22 +1,9 @@
 /*
- * This is a manifest file that'll be compiled into application.css.
+ * Application-wide styles
  *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
+ * Component-specific styles are loaded separately via stylesheet_link_tag
+ * in app/views/layouts/application.html.erb
  */
-
-@import "navbar.css";
-@import "stocks.css";
-@import "date_filter.css";
-@import "search.css";
-@import "investment_simulation.css";
-@import "auth.css";
-@import "pagination.css";
-@import "admin.css";
 
 /* Flash messages */
 .flash-notice,
