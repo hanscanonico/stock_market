@@ -31,6 +31,10 @@
     background-color: #ef4444;
   }
   
+  .toast-info {
+    background-color: #3b82f6;
+  }
+  
   .toast span {
     display: block;
     font-size: 0.95rem;

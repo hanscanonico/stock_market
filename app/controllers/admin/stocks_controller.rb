@@ -51,16 +51,25 @@ module Admin
     end
 
     def sync
-      # Broadcast button loading state immediately
-      Turbo::StreamsChannel.broadcast_replace_to(
-        "stocks",
-        target: "bulk_sync_button",
-        partial: "admin/stocks/bulk_sync_button",
-        locals: { syncing: true }
-      )
-
       DailyStockUpdateJob.perform_later
-      render json: { status: "queued", message: "Stock sync job has been queued" }
+
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: [
+            turbo_stream.replace(
+              "bulk_sync_button",
+              partial: "admin/stocks/bulk_sync_button",
+              locals: { syncing: true }
+            ),
+            turbo_stream.append(
+              "toast_container",
+              partial: "shared/toast",
+              locals: { message: "Bulk sync started! Updating all stocks...", type: "info" }
+            )
+          ]
+        end
+        format.json { render json: { status: "queued", message: "Stock sync job has been queued" } }
+      end
     end
 
     def sync_single
@@ -69,21 +78,34 @@ module Admin
       category = params[:category]
 
       unless symbol && name && category
-        render json: { status: "error", message: "Missing required parameters" }, status: :bad_request
+        respond_to do |format|
+          format.turbo_stream { head :bad_request }
+          format.json { render json: { status: "error", message: "Missing required parameters" }, status: :bad_request }
+        end
         return
       end
 
-      # Broadcast button loading state immediately
-      symbol_data = { symbol: symbol, name: name, category: category, synced: false, loading: true }
-      Turbo::StreamsChannel.broadcast_replace_to(
-        "stocks",
-        target: "stock_row_#{symbol}_actions",
-        partial: "admin/stocks/stock_actions",
-        locals: { symbol_data: symbol_data }
-      )
-
       SingleStockImportJob.perform_later(symbol, name, category)
-      render json: { status: "queued", message: "Import job queued for #{symbol}" }
+
+      # Respond with loading state and toast
+      symbol_data = { symbol: symbol, name: name, category: category, synced: false, loading: true }
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: [
+            turbo_stream.replace(
+              "stock_row_#{symbol}_actions",
+              partial: "admin/stocks/stock_actions",
+              locals: { symbol_data: symbol_data }
+            ),
+            turbo_stream.append(
+              "toast_container",
+              partial: "shared/toast",
+              locals: { message: "Syncing #{symbol}...", type: "info" }
+            )
+          ]
+        end
+        format.json { render json: { status: "queued", message: "Import job queued for #{symbol}" } }
+      end
     end
 
     private

@@ -11,14 +11,16 @@
     <span>Syncing...</span>
   </button>
 <% else %>
-  <button
-    type="button"
-    class="btn-sync btn-sync-sm"
-    data-action="click->sync-stocks#syncSingle"
-    data-symbol="<%= symbol_data[:symbol] %>"
-    data-name="<%= symbol_data[:name] %>"
-    data-category="<%= symbol_data[:category] %>"
-  >
-    Sync
-  </button>
+  <%= button_to "Sync",
+      sync_single_admin_stocks_path,
+      method: :post,
+      params: {
+        symbol: symbol_data[:symbol],
+        name: symbol_data[:name],
+        category: symbol_data[:category]
+      },
+      class: "btn-sync btn-sync-sm",
+      data: {
+        turbo: true,
+      } %>
 <% end %>

@@ -1,15 +1,15 @@
 <% syncing ||= false %>
-<button
-  id="bulk_sync_button"
-  type="button"
-  class="btn-sync <%= 'syncing' if syncing %>"
-  data-action="click->sync-stocks#sync"
-  <%= 'disabled' if syncing %>
->
-  <% if syncing %>
-    <span class="spinner"></span>
-    <span>Syncing...</span>
-  <% else %>
-    Update All Synchronized Symbols
+<div id="bulk_sync_button">
+  <%= button_to sync_admin_stocks_path,
+        method: :post,
+        class: "btn-sync#{' syncing' if syncing}",
+        form: { data: { turbo: true } },
+        disabled: syncing do %>
+    <% if syncing %>
+      <span class="spinner"></span>
+      <span>Syncing...</span>
+    <% else %>
+      Update All Synchronized Symbols
+    <% end %>
   <% end %>
-</button>
+</div>

@@ -26,7 +26,7 @@ class SingleStockImportJob < ApplicationJob
       # Build symbol_data for rendering
       symbol_data = build_symbol_data(stock, symbol, name, category)
 
-      # Broadcast row update
+      # Broadcast row update (this will update the entire row including the actions)
       Turbo::StreamsChannel.broadcast_replace_to(
         "stocks",
         target: "stock_row_#{symbol}",

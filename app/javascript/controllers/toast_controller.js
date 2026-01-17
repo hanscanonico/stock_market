@@ -5,37 +5,35 @@ export default class extends Controller {
 
   connect() {
     console.log("Toast controller connected")
-    // Ensure toaster is hidden initially
-    this.element.classList.add("toast-hidden")
+    // Show the toast (it's being inserted fresh from Turbo Stream)
+    this.show()
   }
 
-  show(message, type = "success") {
-    console.log(`Toast show() called: ${type} - ${message}`)
+  show() {
+    console.log("Toast show() called")
     
-    if (this.hasMessageTarget) {
-      this.messageTarget.textContent = message
-    } else {
-      this.element.textContent = message
-    }
-
-    // Set type class
-    this.element.className = `toast toast-${type}`
+    // Make sure it's visible
     this.element.classList.remove("toast-hidden")
     
     console.log("Toast should be visible now")
 
-    // Auto-dismiss after 10 seconds
+    // Auto-dismiss after 5 seconds
     clearTimeout(this.timeoutId)
     this.timeoutId = setTimeout(() => {
       console.log("Auto-dismissing toast")
       this.hide()
-    }, 10000)
+    }, 5000)
   }
 
   hide() {
     console.log("Toast hide() called")
     this.element.classList.add("toast-hidden")
     clearTimeout(this.timeoutId)
+    
+    // Remove the toast element after animation completes
+    setTimeout(() => {
+      this.element.remove()
+    }, 300)
   }
 
   disconnect() {
