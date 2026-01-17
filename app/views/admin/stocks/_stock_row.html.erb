@@ -1,0 +1,22 @@
+<tr id="stock_row_<%= symbol_data[:symbol] %>" <%= "data-stock-id=\"#{symbol_data[:stock_id]}\"" if symbol_data[:stock_id] %> data-stock-symbol="<%= symbol_data[:symbol] %>">
+  <td class="stock-symbol"><strong><%= symbol_data[:symbol] %></strong></td>
+  <td><%= symbol_data[:custom_name].presence || symbol_data[:name] %></td>
+  <td><span class="badge badge-<%= symbol_data[:category] %>"><%= symbol_data[:category].titleize %></span></td>
+  <td class="last-synced">
+    <% if symbol_data[:synced] && symbol_data[:last_synced_at].present? %>
+      <span><%= time_ago_in_words(symbol_data[:last_synced_at]) %> ago</span>
+    <% else %>
+      <span class="text-muted">Never</span>
+    <% end %>
+  </td>
+  <td class="values-count">
+    <% if symbol_data[:synced] %>
+      <span><%= number_with_delimiter(symbol_data[:stock_values_count]) %></span>
+    <% else %>
+      <span class="text-muted">-</span>
+    <% end %>
+  </td>
+  <td id="stock_row_<%= symbol_data[:symbol] %>_actions">
+    <%= render "admin/stocks/stock_actions", symbol_data: symbol_data %>
+  </td>
+</tr>

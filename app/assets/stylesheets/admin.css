@@ -304,6 +304,19 @@
   }
 }
 
+/* Small variant for inline buttons */
+
+.btn-sync.btn-sync-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  border-radius: 4px;
+}
+
+.btn-sync.btn-sync-sm .spinner {
+  width: 14px;
+  height: 14px;
+}
+
 /* Toast Notification */
 
 .toast {

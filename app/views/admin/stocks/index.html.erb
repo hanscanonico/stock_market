@@ -1,4 +1,5 @@
 <% content_for :title, "Admin Panel - Symbols" %>
+<%= turbo_stream_from "stocks" %>
 <div class="admin-panel" data-controller="sync-stocks" data-sync-stocks-sync-url-value="<%= sync_admin_stocks_path %>" data-sync-stocks-sync-single-url-value="<%= sync_single_admin_stocks_path %>">
   <div class="admin-header">
     <div class="admin-header-content">
@@ -6,17 +7,9 @@
         <h1>Admin Panel - Symbol Management</h1>
         <p>Manage and sync all defined stock symbols, indexes, crypto, and more</p>
       </div>
-      <button
-        type="button"
-        class="btn-sync"
-        data-sync-stocks-target="button"
-        data-action="click->sync-stocks#sync"
-        >
-        Update All Synchronized Symbols
-      </button>
+      <%= render "bulk_sync_button", syncing: false %>
     </div>
   </div>
-
   <div class="admin-filters">
     <%= form_with url: admin_stocks_path, method: :get, local: true do |f| %>
       <label for="category">Filter by category:</label>
@@ -26,7 +19,6 @@
           { id: "category", onchange: "this.form.submit()" } %>
     <% end %>
   </div>
-
   <div class="admin-stocks-table">
     <table>
       <thead>
@@ -40,44 +32,7 @@
         </tr>
       </thead>
       <tbody>
-        <% @symbols.each do |symbol_data| %>
-          <tr data-stock-symbol="<%= symbol_data[:symbol] %>" <%= "data-stock-id=\"#{symbol_data[:stock_id]}\"" if symbol_data[:stock_id] %>>
-            <td class="stock-symbol"><strong><%= symbol_data[:symbol] %></strong></td>
-            <td><%= symbol_data[:custom_name].presence || symbol_data[:name] %></td>
-            <td><span class="badge badge-<%= symbol_data[:category] %>"><%= symbol_data[:category].titleize %></span></td>
-            <td class="last-synced">
-              <% if symbol_data[:synced] && symbol_data[:last_synced_at].present? %>
-                <span><%= time_ago_in_words(symbol_data[:last_synced_at]) %> ago</span>
-              <% else %>
-                <span class="text-muted">Never</span>
-              <% end %>
-            </td>
-            <td class="values-count">
-              <% if symbol_data[:synced] %>
-                <span><%= number_with_delimiter(symbol_data[:stock_values_count]) %></span>
-              <% else %>
-                <span class="text-muted">-</span>
-              <% end %>
-            </td>
-            <td>
-              <% if symbol_data[:synced] %>
-                <%= link_to "Edit", edit_admin_stock_path(symbol_data[:stock_id]), class: "btn-edit" %>
-              <% else %>
-                <button
-                  type="button"
-                  class="btn-sync-single"
-                  data-action="click->sync-stocks#syncSingle"
-                  data-symbol="<%= symbol_data[:symbol] %>"
-                  data-name="<%= symbol_data[:name] %>"
-                  data-category="<%= symbol_data[:category] %>"
-                  data-sync-stocks-target="syncButton"
-                >
-                  Sync
-                </button>
-              <% end %>
-            </td>
-          </tr>
-        <% end %>
+        <%= render partial: "stock_row", collection: @symbols, as: :symbol_data %>
       </tbody>
     </table>
     <% if @symbols.empty? %>
@@ -87,7 +42,6 @@
       </div>
     <% end %>
   </div>
-
   <%# Pagination controls %>
   <% if @pagy.pages > 1 %>
     <div class="pagination">
@@ -99,13 +53,5 @@
       <%= pagy_items_per_page_select(@pagy, item_name: 'symbols', extra_params: { category: @selected_category }) %>
     </div>
   <% end %>
-
-  <div
-    class="toast toast-hidden"
-    data-controller="toast"
-    data-sync-stocks-target="toast"
-    data-toast-target="message"
-  >
-    <span data-toast-target="message"></span>
-  </div>
+  <div id="toast_container" class="toast-container"></div>
 </div>

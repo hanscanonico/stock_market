@@ -1,0 +1,15 @@
+<% syncing ||= false %>
+<button
+  id="bulk_sync_button"
+  type="button"
+  class="btn-sync <%= 'syncing' if syncing %>"
+  data-action="click->sync-stocks#sync"
+  <%= 'disabled' if syncing %>
+>
+  <% if syncing %>
+    <span class="spinner"></span>
+    <span>Syncing...</span>
+  <% else %>
+    Update All Synchronized Symbols
+  <% end %>
+</button>

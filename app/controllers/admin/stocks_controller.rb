@@ -4,7 +4,7 @@ module Admin
   class StocksController < Admin::BaseController
     before_action :set_stock, only: [:edit, :update]
 
-    def index # rubocop:disable Metrics/AbcSize, Metrics/PerceivedComplexity
+    def index # rubocop:disable Metrics/AbcSize
       # Get all defined symbols from constants
       all_defined_symbols = Stock.all_defined_symbols
 
@@ -51,6 +51,14 @@ module Admin
     end
 
     def sync
+      # Broadcast button loading state immediately
+      Turbo::StreamsChannel.broadcast_replace_to(
+        "stocks",
+        target: "bulk_sync_button",
+        partial: "admin/stocks/bulk_sync_button",
+        locals: { syncing: true }
+      )
+
       DailyStockUpdateJob.perform_later
       render json: { status: "queued", message: "Stock sync job has been queued" }
     end
@@ -64,6 +72,15 @@ module Admin
         render json: { status: "error", message: "Missing required parameters" }, status: :bad_request
         return
       end
+
+      # Broadcast button loading state immediately
+      symbol_data = { symbol: symbol, name: name, category: category, synced: false, loading: true }
+      Turbo::StreamsChannel.broadcast_replace_to(
+        "stocks",
+        target: "stock_row_#{symbol}_actions",
+        partial: "admin/stocks/stock_actions",
+        locals: { symbol_data: symbol_data }
+      )
 
       SingleStockImportJob.perform_later(symbol, name, category)
       render json: { status: "queued", message: "Import job queued for #{symbol}" }

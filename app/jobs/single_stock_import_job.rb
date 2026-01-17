@@ -3,9 +3,8 @@
 class SingleStockImportJob < ApplicationJob
   queue_as :default
 
-  def perform(symbol, name, category) # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+  def perform(symbol, name, category) # rubocop:disable Metrics/MethodLength
     Rails.logger.info "🚀 Starting import for #{symbol} (#{name})"
-    ActionCable.server.broadcast("sync", { event: "job_started", symbol: symbol })
 
     stock = nil
     newly_created = false
@@ -24,20 +23,24 @@ class SingleStockImportJob < ApplicationJob
 
       Rails.logger.info "✅ Successfully imported #{symbol}"
 
-      # Broadcast success
-      ActionCable.server.broadcast("sync", {
-        event: "stock_updated",
-        stock_id: stock.id,
-        symbol: symbol,
-        last_synced_at: stock.last_synced_at.iso8601,
-        stock_values_count: stock.stock_values.count
-      })
+      # Build symbol_data for rendering
+      symbol_data = build_symbol_data(stock, symbol, name, category)
 
-      ActionCable.server.broadcast("sync", {
-        event: "job_completed",
-        symbol: symbol,
-        success: true
-      })
+      # Broadcast row update
+      Turbo::StreamsChannel.broadcast_replace_to(
+        "stocks",
+        target: "stock_row_#{symbol}",
+        partial: "admin/stocks/stock_row",
+        locals: { symbol_data: symbol_data }
+      )
+
+      # Broadcast success toast
+      Turbo::StreamsChannel.broadcast_append_to(
+        "stocks",
+        target: "toast_container",
+        partial: "shared/toast",
+        locals: { message: "Successfully imported #{symbol}!", type: "success" }
+      )
     rescue StandardError => e
       Rails.logger.error "❌ Failed to import #{symbol}: #{e.message}"
 
@@ -47,12 +50,39 @@ class SingleStockImportJob < ApplicationJob
         stock.destroy
       end
 
-      ActionCable.server.broadcast("sync", {
-        event: "job_failed",
-        symbol: symbol,
-        error: e.message
-      })
+      # Broadcast error toast
+      Turbo::StreamsChannel.broadcast_append_to(
+        "stocks",
+        target: "toast_container",
+        partial: "shared/toast",
+        locals: { message: "Failed to import #{symbol}: #{e.message}", type: "error" }
+      )
+
+      # Reset button to sync state
+      symbol_data = { symbol: symbol, name: name, category: category, synced: false }
+      Turbo::StreamsChannel.broadcast_replace_to(
+        "stocks",
+        target: "stock_row_#{symbol}_actions",
+        partial: "admin/stocks/stock_actions",
+        locals: { symbol_data: symbol_data }
+      )
+
       raise e
     end
+  end
+
+  private
+
+  def build_symbol_data(stock, symbol, name, category)
+    {
+      symbol: symbol,
+      name: name,
+      category: category,
+      synced: true,
+      last_synced_at: stock.last_synced_at,
+      stock_values_count: stock.stock_values.count,
+      stock_id: stock.id,
+      custom_name: stock.custom_name
+    }
   end
 end
