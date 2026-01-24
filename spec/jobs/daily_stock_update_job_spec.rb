@@ -117,72 +117,70 @@ RSpec.describe DailyStockUpdateJob, type: :job do
       DailyStockUpdateJob.perform_now
     end
 
-    it "broadcasts job_started event via ActionCable" do
+    it "broadcasts row update via Turbo Streams for each successfully updated stock" do
       service_mock = double(call: true)
       allow(StockUpdateService).to receive(:new).and_return(service_mock)
 
-      expect(ActionCable.server).to receive(:broadcast).with(
-        "sync",
-        hash_including(event: "job_started", total_count: 3)
+      expect(Turbo::StreamsChannel).to receive(:broadcast_replace_to).with(
+        "stocks",
+        hash_including(target: "stock_row_#{stock1.symbol}")
       ).at_least(:once)
 
-      allow(ActionCable.server).to receive(:broadcast)
+      expect(Turbo::StreamsChannel).to receive(:broadcast_replace_to).with(
+        "stocks",
+        hash_including(target: "stock_row_#{stock2.symbol}")
+      ).at_least(:once)
+
+      expect(Turbo::StreamsChannel).to receive(:broadcast_replace_to).with(
+        "stocks",
+        hash_including(target: "stock_row_#{stock3.symbol}")
+      ).at_least(:once)
+
+      # Allow other broadcasts (toast, button reset)
+      allow(Turbo::StreamsChannel).to receive(:broadcast_append_to)
+      allow(Turbo::StreamsChannel).to receive(:broadcast_replace_to)
 
       DailyStockUpdateJob.perform_now
     end
 
-    it "broadcasts stock_updated event for each successfully updated stock" do
+    it "broadcasts completion toast and button reset via Turbo Streams" do
       service_mock = double(call: true)
       allow(StockUpdateService).to receive(:new).and_return(service_mock)
 
-      allow(ActionCable.server).to receive(:broadcast)
+      allow(Turbo::StreamsChannel).to receive(:broadcast_replace_to)
 
-      expect(ActionCable.server).to receive(:broadcast).with(
-        "sync",
-        hash_including(event: "stock_updated", stock_id: stock1.id)
+      # Expect toast broadcast
+      expect(Turbo::StreamsChannel).to receive(:broadcast_append_to).with(
+        "stocks",
+        hash_including(target: "toast_container")
       ).at_least(:once)
 
-      expect(ActionCable.server).to receive(:broadcast).with(
-        "sync",
-        hash_including(event: "stock_updated", stock_id: stock2.id)
-      ).at_least(:once)
-
-      expect(ActionCable.server).to receive(:broadcast).with(
-        "sync",
-        hash_including(event: "stock_updated", stock_id: stock3.id)
-      ).at_least(:once)
-
-      DailyStockUpdateJob.perform_now
-    end
-
-    it "broadcasts job_completed event when finished" do
-      service_mock = double(call: true)
-      allow(StockUpdateService).to receive(:new).and_return(service_mock)
-
-      allow(ActionCable.server).to receive(:broadcast)
-
-      expect(ActionCable.server).to receive(:broadcast).with(
-        "sync",
-        hash_including(event: "job_completed", updated_count: 3, total_count: 3)
+      # Expect button reset
+      expect(Turbo::StreamsChannel).to receive(:broadcast_replace_to).with(
+        "stocks",
+        hash_including(target: "bulk_sync_button")
       ).at_least(:once)
 
       DailyStockUpdateJob.perform_now
     end
 
-    it "broadcasts job_failed event on error" do
+    it "broadcasts error toast on failure" do
       allow(Stock).to receive(:count).and_raise(StandardError.new("Database error"))
 
-      expect(ActionCable.server).to receive(:broadcast).with(
-        "sync",
-        hash_including(event: "job_failed", error: "Database error")
+      expect(Turbo::StreamsChannel).to receive(:broadcast_append_to).with(
+        "stocks",
+        hash_including(target: "toast_container")
       )
+
+      # Allow button reset
+      allow(Turbo::StreamsChannel).to receive(:broadcast_replace_to)
 
       expect do
         DailyStockUpdateJob.perform_now
       end.to raise_error(StandardError)
     end
 
-    it "does not broadcast stock_updated for failed stocks" do
+    it "does not broadcast row update for failed stocks" do
       call_count = 0
       allow(StockUpdateService).to receive(:new) do
         call_count += 1
@@ -195,12 +193,14 @@ RSpec.describe DailyStockUpdateJob, type: :job do
         service
       end
 
-      allow(ActionCable.server).to receive(:broadcast)
+      # Allow other broadcasts
+      allow(Turbo::StreamsChannel).to receive(:broadcast_append_to)
+      allow(Turbo::StreamsChannel).to receive(:broadcast_replace_to)
 
-      # Should only broadcast for successful updates (2 stocks)
-      expect(ActionCable.server).to receive(:broadcast).with(
-        "sync",
-        hash_including(event: "stock_updated")
+      # Should only broadcast row updates for successful updates (2 stocks)
+      expect(Turbo::StreamsChannel).to receive(:broadcast_replace_to).with(
+        "stocks",
+        hash_including(target: /stock_row_/)
       ).exactly(2).times
 
       DailyStockUpdateJob.perform_now

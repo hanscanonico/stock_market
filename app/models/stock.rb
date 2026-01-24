@@ -49,13 +49,13 @@ class Stock < ApplicationRecord
     all_symbols_by_category.each do |category, symbols|
       symbols.each do |symbol|
         name = case category
-               when :stock then SYMBOLS_STOCK_NAMES[symbol]
-               when :index then SYMBOLS_INDEX_NAMES[symbol]
-               when :foreign_exchange then SYMBOLS_FOREIGN_EXCHANGE_NAMES[symbol]
-               when :crypto then SYMBOLS_CRYPTO_NAMES[symbol]
-               when :commodity then SYMBOLS_COMMODITY_NAMES[symbol]
-               when :interest_rate then SYMBOLS_INTEREST_RATE_NAMES[symbol]
-               when :bond then SYMBOLS_BOND_NAMES[symbol]
+               when :stock then SymbolsNames::StockNames::NAMES[symbol]
+               when :index then SymbolsNames::IndexNames::NAMES[symbol]
+               when :foreign_exchange then SymbolsNames::ForeignExchangeNames::NAMES[symbol]
+               when :crypto then SymbolsNames::CryptoNames::NAMES[symbol]
+               when :commodity then SymbolsNames::CommodityNames::NAMES[symbol]
+               when :interest_rate then SymbolsNames::InterestRateNames::NAMES[symbol]
+               when :bond then SymbolsNames::BondNames::NAMES[symbol]
                end
 
         result << {

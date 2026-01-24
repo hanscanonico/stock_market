@@ -107,39 +107,39 @@ RSpec.describe SymbolsNames do
   end
 
   describe "constants" do
-    it "defines SYMBOLS_STOCK_NAMES" do
-      expect(SymbolsNames::SYMBOLS_STOCK_NAMES).to be_a(Hash)
-      expect(SymbolsNames::SYMBOLS_STOCK_NAMES["AAPL"]).to eq("Apple Inc.")
+    it "defines StockNames::NAMES" do
+      expect(SymbolsNames::StockNames::NAMES).to be_a(Hash)
+      expect(SymbolsNames::StockNames::NAMES["AAPL"]).to eq("Apple Inc.")
     end
 
-    it "defines SYMBOLS_INDEX_NAMES" do
-      expect(SymbolsNames::SYMBOLS_INDEX_NAMES).to be_a(Hash)
-      expect(SymbolsNames::SYMBOLS_INDEX_NAMES["^GSPC"]).to eq("S&P 500")
+    it "defines IndexNames::NAMES" do
+      expect(SymbolsNames::IndexNames::NAMES).to be_a(Hash)
+      expect(SymbolsNames::IndexNames::NAMES["^GSPC"]).to eq("S&P 500")
     end
 
-    it "defines SYMBOLS_CRYPTO_NAMES" do
-      expect(SymbolsNames::SYMBOLS_CRYPTO_NAMES).to be_a(Hash)
-      expect(SymbolsNames::SYMBOLS_CRYPTO_NAMES["BTC-USD"]).to eq("Bitcoin vs US Dollar")
+    it "defines CryptoNames::NAMES" do
+      expect(SymbolsNames::CryptoNames::NAMES).to be_a(Hash)
+      expect(SymbolsNames::CryptoNames::NAMES["BTC-USD"]).to eq("Bitcoin vs US Dollar")
     end
 
-    it "defines SYMBOLS_FOREIGN_EXCHANGE_NAMES" do
-      expect(SymbolsNames::SYMBOLS_FOREIGN_EXCHANGE_NAMES).to be_a(Hash)
-      expect(SymbolsNames::SYMBOLS_FOREIGN_EXCHANGE_NAMES["EURUSD=X"]).to eq("Euro vs US Dollar")
+    it "defines ForeignExchangeNames::NAMES" do
+      expect(SymbolsNames::ForeignExchangeNames::NAMES).to be_a(Hash)
+      expect(SymbolsNames::ForeignExchangeNames::NAMES["EURUSD=X"]).to eq("Euro vs US Dollar")
     end
 
-    it "defines SYMBOLS_COMMODITY_NAMES" do
-      expect(SymbolsNames::SYMBOLS_COMMODITY_NAMES).to be_a(Hash)
-      expect(SymbolsNames::SYMBOLS_COMMODITY_NAMES["XAU-USD"]).to eq("Gold vs US Dollar")
+    it "defines CommodityNames::NAMES" do
+      expect(SymbolsNames::CommodityNames::NAMES).to be_a(Hash)
+      expect(SymbolsNames::CommodityNames::NAMES["XAU-USD"]).to eq("Gold vs US Dollar")
     end
 
-    it "defines SYMBOLS_INTEREST_RATE_NAMES" do
-      expect(SymbolsNames::SYMBOLS_INTEREST_RATE_NAMES).to be_a(Hash)
-      expect(SymbolsNames::SYMBOLS_INTEREST_RATE_NAMES["^TNX"]).to eq("US 10 Year Treasury")
+    it "defines InterestRateNames::NAMES" do
+      expect(SymbolsNames::InterestRateNames::NAMES).to be_a(Hash)
+      expect(SymbolsNames::InterestRateNames::NAMES["^TNX"]).to eq("US 10 Year Treasury")
     end
 
-    it "defines SYMBOLS_BOND_NAMES" do
-      expect(SymbolsNames::SYMBOLS_BOND_NAMES).to be_a(Hash)
-      expect(SymbolsNames::SYMBOLS_BOND_NAMES["^TNX"]).to eq("US 10 Year Treasury Bond")
+    it "defines BondNames::NAMES" do
+      expect(SymbolsNames::BondNames::NAMES).to be_a(Hash)
+      expect(SymbolsNames::BondNames::NAMES["^TNX"]).to eq("US 10 Year Treasury Bond")
     end
   end
 end

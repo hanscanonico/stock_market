@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module SymbolsNames
-  SYMBOLS_STOCK_NAMES = {
+  module StockNames
+    NAMES = {
     "A" => "Agilent Technologies Inc.",
     "AAL" => "American Airlines Group Inc.",
     "AAP" => "Advance Auto Parts Inc.",
@@ -574,11 +575,12 @@ module SymbolsNames
     "XRAY" => "DENTSPLY SIRONA Inc.",
     "XYL" => "Xylem Inc.",
     "YUM" => "Yum! Brands Inc.",
-    "ZBH" => "Zimmer Biomet Holdings Inc.",
-    "ZBRA" => "Zebra Technologies Corporation",
-    "ZION" => "Zions Bancorporation National Association",
-    "ZM" => "Zoom Video Communications Inc.",
-    "ZS" => "Zscaler Inc.",
-    "ZTS" => "Zoetis Inc.",
-  }.freeze
+      "ZBH" => "Zimmer Biomet Holdings Inc.",
+      "ZBRA" => "Zebra Technologies Corporation",
+      "ZION" => "Zions Bancorporation National Association",
+      "ZM" => "Zoom Video Communications Inc.",
+      "ZS" => "Zscaler Inc.",
+      "ZTS" => "Zoetis Inc."
+    }.freeze
+  end
 end

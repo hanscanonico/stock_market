@@ -13,7 +13,8 @@ RSpec.describe SingleStockImportJob, type: :job do
     before do
       allow(StockUpdateService).to receive(:new).and_return(stock_update_service)
       allow(stock_update_service).to receive(:call)
-      allow(ActionCable.server).to receive(:broadcast)
+      allow(Turbo::StreamsChannel).to receive(:broadcast_replace_to)
+      allow(Turbo::StreamsChannel).to receive(:broadcast_append_to)
     end
 
     context "when stock does not exist" do
@@ -49,19 +50,20 @@ RSpec.describe SingleStockImportJob, type: :job do
       expect(stock_update_service).to have_received(:call)
     end
 
-    it "broadcasts job_started event" do
+    it "broadcasts row update via Turbo Streams" do
       described_class.perform_now(symbol, name, category)
-      expect(ActionCable.server).to have_received(:broadcast).with("sync", hash_including(event: "job_started", symbol: symbol))
+      expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
+        "stocks",
+        hash_including(target: "stock_row_#{symbol}")
+      )
     end
 
-    it "broadcasts stock_updated event" do
+    it "broadcasts success toast via Turbo Streams" do
       described_class.perform_now(symbol, name, category)
-      expect(ActionCable.server).to have_received(:broadcast).with("sync", hash_including(event: "stock_updated", symbol: symbol))
-    end
-
-    it "broadcasts job_completed event" do
-      described_class.perform_now(symbol, name, category)
-      expect(ActionCable.server).to have_received(:broadcast).with("sync", hash_including(event: "job_completed", symbol: symbol, success: true))
+      expect(Turbo::StreamsChannel).to have_received(:broadcast_append_to).with(
+        "stocks",
+        hash_including(target: "toast_container")
+      )
     end
 
     context "when an error occurs" do
@@ -69,12 +71,19 @@ RSpec.describe SingleStockImportJob, type: :job do
         allow(stock_update_service).to receive(:call).and_raise(StandardError, "Import failed")
       end
 
-      it "broadcasts job_failed event" do
+      it "broadcasts error toast and button reset via Turbo Streams" do
         expect do
           described_class.perform_now(symbol, name, category)
         end.to raise_error(StandardError)
 
-        expect(ActionCable.server).to have_received(:broadcast).with("sync", hash_including(event: "job_failed", symbol: symbol))
+        expect(Turbo::StreamsChannel).to have_received(:broadcast_append_to).with(
+          "stocks",
+          hash_including(target: "toast_container")
+        )
+        expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
+          "stocks",
+          hash_including(target: "stock_row_#{symbol}_actions")
+        )
       end
 
       it "logs the error" do

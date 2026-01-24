@@ -167,12 +167,12 @@ RSpec.describe Admin::StocksController, type: :controller do
     describe "POST #sync" do
       it "queues DailyStockUpdateJob" do
         expect do
-          post :sync
+          post :sync, format: :json
         end.to have_enqueued_job(DailyStockUpdateJob)
       end
 
       it "returns JSON response with status" do
-        post :sync
+        post :sync, format: :json
         expect(response).to have_http_status(:success)
         json_response = response.parsed_body
         expect(json_response["status"]).to eq("queued")
@@ -183,12 +183,12 @@ RSpec.describe Admin::StocksController, type: :controller do
     describe "POST #sync_single" do
       it "queues SingleStockImportJob with correct parameters" do
         expect do
-          post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }
+          post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }, format: :json
         end.to have_enqueued_job(SingleStockImportJob).with("AAPL", "Apple Inc.", "stock")
       end
 
       it "returns JSON response with status" do
-        post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }
+        post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }, format: :json
         expect(response).to have_http_status(:success)
         json_response = response.parsed_body
         expect(json_response["status"]).to eq("queued")
@@ -196,7 +196,7 @@ RSpec.describe Admin::StocksController, type: :controller do
       end
 
       it "returns error when missing parameters" do
-        post :sync_single, params: { symbol: "AAPL" }
+        post :sync_single, params: { symbol: "AAPL" }, format: :json
         expect(response).to have_http_status(:bad_request)
         json_response = response.parsed_body
         expect(json_response["status"]).to eq("error")
