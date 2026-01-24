@@ -10,103 +10,56 @@ RSpec.describe "Investment Amount Quick Select", type: :feature do
     create(:stock_value, stock: stock, date: 1.month.ago, close: 110.0)
   end
 
-  describe "amount quick select buttons rendering" do
-    it "displays all four amount buttons" do
+  describe "amount quick select rendering" do
+    it "displays all preset amount options plus custom" do
       visit investment_simulations_path
 
-      expect(page).to have_button("$100")
-      expect(page).to have_button("$200")
-      expect(page).to have_button("$500")
-      expect(page).to have_button("$1000")
+      expect(page).to have_content("$100")
+      expect(page).to have_content("$200")
+      expect(page).to have_content("$500")
+      expect(page).to have_content("$1000")
+      expect(page).to have_content("Custom:")
     end
 
-    it "renders buttons with correct data attributes" do
+    it "renders radio buttons for preset amounts" do
       visit investment_simulations_path
 
-      amount_buttons = all(".amount-btn")
-      expected_amounts = [100, 200, 500, 1000].map(&:to_s)
-      expect(amount_buttons.length).to eq(expected_amounts.length)
-
-      amounts = amount_buttons.pluck("data-amount")
-      expect(amounts).to contain_exactly(*expected_amounts)
+      amount_labels = all(".amount-btn")
+      # 4 presets + 1 custom
+      expect(amount_labels.length).to eq(5)
     end
 
-    it "renders buttons with correct Stimulus controller attributes" do
+    it "renders radio buttons with correct values" do
       visit investment_simulations_path
 
-      form_group = find(".form-group[data-controller='amount-select']")
-      expect(form_group).to be_present
+      expect(page).to have_field("amount", with: "100", type: "radio")
+      expect(page).to have_field("amount", with: "200", type: "radio")
+      expect(page).to have_field("amount", with: "500", type: "radio")
+      expect(page).to have_field("amount", with: "1000", type: "radio")
+      expect(page).to have_field("amount", with: "custom", type: "radio")
+    end
 
-      amount_buttons = all(".amount-btn")
-      amount_buttons.each do |button|
-        expect(button["data-amount-select-target"]).to eq("button")
-        expect(button["data-action"]).to include("click->amount-select#selectAmount")
+    it "shows no checked radio when no amount is provided" do
+      visit investment_simulations_path
+
+      all_radios = all("input[type='radio'][name='amount']")
+      all_radios.each do |radio|
+        expect(radio).not_to be_checked
       end
     end
 
-    it "renders input field with correct Stimulus attributes" do
-      visit investment_simulations_path
-
-      amount_input = find_field("Investment Amount ($)")
-      expect(amount_input["data-amount-select-target"]).to eq("input")
-      expect(amount_input["data-action"]).to include("input->amount-select#handleInputChange")
-    end
-
-    it "shows no active button when amount field is empty" do
-      visit investment_simulations_path
-
-      amount_input = find_field("Investment Amount ($)")
-      expect(amount_input.value).to be_blank
-
-      expect(page).not_to have_css(".amount-btn.active")
-    end
-
-    it "shows active button when amount matches preset value" do
+    it "shows checked radio when amount matches preset value" do
       visit investment_simulations_path(amount: 200)
 
-      amount_input = find_field("Investment Amount ($)")
-      expect(amount_input.value).to eq("200.0")
-
-      active_button = find(".amount-btn.active")
-      expect(active_button).to have_text("$200")
-      expect(active_button["data-amount"]).to eq("200")
+      radio = find("input[type='radio'][name='amount'][value='200']")
+      expect(radio).to be_checked
     end
 
-    it "shows active button for $100 when amount is 100" do
-      visit investment_simulations_path(amount: 100)
-
-      active_button = find(".amount-btn.active")
-      expect(active_button).to have_text("$100")
-    end
-
-    it "shows active button for $500 when amount is 500" do
-      visit investment_simulations_path(amount: 500)
-
-      active_button = find(".amount-btn.active")
-      expect(active_button).to have_text("$500")
-    end
-
-    it "shows active button for $1000 when amount is 1000" do
-      visit investment_simulations_path(amount: 1000)
-
-      active_button = find(".amount-btn.active")
-      expect(active_button).to have_text("$1000")
-    end
-
-    it "does not show active button for non-preset amounts" do
+    it "shows checked custom radio when amount does not match any preset" do
       visit investment_simulations_path(amount: 150)
 
-      expect(page).not_to have_css(".amount-btn.active")
-    end
-
-    it "preserves selected amount when navigating back with preset value" do
-      visit investment_simulations_path(amount: 200)
-
-      amount_input = find_field("Investment Amount ($)")
-      expect(amount_input.value).to eq("200.0")
-
-      active_button = find(".amount-btn.active")
-      expect(active_button).to have_text("$200")
+      custom_radio = find("input[type='radio'][name='amount'][value='custom']")
+      expect(custom_radio).to be_checked
     end
   end
 
@@ -130,32 +83,36 @@ RSpec.describe "Investment Amount Quick Select", type: :feature do
     end
   end
 
-  describe "button styling" do
-    it "applies correct CSS classes to buttons" do
-      visit investment_simulations_path
+  describe "form submission with custom amount" do
+    it "submits form successfully with custom amount" do
+      visit investment_simulations_path(
+        amount: "custom",
+        custom_amount: 250,
+        stock_id: stock.id,
+        start_date: 2.months.ago.to_date.to_s
+      )
 
-      amount_buttons = all(".amount-btn")
-      expect(amount_buttons.length).to eq(4)
-
-      amount_buttons.each do |button|
-        expect(button[:class]).to include("amount-btn")
-      end
+      expect(page).to have_content("Simulation Results")
     end
+  end
 
-    it "applies active class to matching button" do
-      visit investment_simulations_path(amount: 500)
-
-      active_button = find(".amount-btn.active")
-      expect(active_button[:class]).to include("active")
-      expect(active_button).to have_text("$500")
-    end
-
+  describe "container styling" do
     it "renders amount quick select container" do
       visit investment_simulations_path
 
       container = find(".amount-quick-select")
       expect(container).to be_present
-      expect(container.all(".amount-btn").length).to eq(4)
+    end
+
+    it "renders all amount options with correct class" do
+      visit investment_simulations_path
+
+      amount_labels = all(".amount-btn")
+      expect(amount_labels.length).to eq(5)
+
+      amount_labels.each do |label|
+        expect(label[:class]).to include("amount-btn")
+      end
     end
   end
 end

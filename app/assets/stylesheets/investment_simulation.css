@@ -190,9 +190,21 @@
   gap: 8px;
   margin-top: 8px;
   flex-wrap: wrap;
+  align-items: center;
+}
+
+/* Hide the radio button */
+.amount-btn input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
 }
 
 .amount-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 8px 18px;
   background: transparent;
   color: #3498db;
@@ -212,15 +224,43 @@
   box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
 }
 
-.amount-btn.active {
+/* Active state via :has() for checked radio */
+.amount-btn:has(input[type="radio"]:checked) {
   background: #3498db;
   color: white;
   border-color: #3498db;
 }
 
-.amount-btn.active:hover {
+.amount-btn:has(input[type="radio"]:checked):hover {
   background: #2980b9;
   border-color: #2980b9;
+}
+
+/* Custom amount input styling */
+.amount-custom-label {
+  padding: 4px 12px;
+}
+
+.custom-amount-input {
+  width: 100px;
+  padding: 6px 10px;
+  border: 1px solid #e1e8ed;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+.custom-amount-input:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.1);
+}
+
+/* When custom is selected, style the input differently */
+.amount-btn:has(input[type="radio"]:checked) .custom-amount-input {
+  border-color: white;
+  background: rgba(255, 255, 255, 0.9);
 }
 
 /* Results Card */

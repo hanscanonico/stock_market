@@ -20,16 +20,8 @@
         </div>
       </div>
       <div class="form-row">
-        <div class="form-group" data-controller="amount-select">
+        <div class="form-group">
           <%= f.label :amount, "Investment Amount ($):", class: "form-label" %>
-          <%= f.number_field :amount, 
-              value: @amount,
-              min: 1, 
-              step: 0.01, 
-              class: "form-input",
-              placeholder: "e.g., 100",
-              required: true,
-              data: { amount_select_target: "input", action: "input->amount-select#handleInputChange" } %>
           <%= amount_quick_select(current_amount: @amount) %>
         </div>
         <div class="form-group">

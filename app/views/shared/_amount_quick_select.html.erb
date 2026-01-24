@@ -1,12 +1,20 @@
+<% is_preset = quick_select_amounts.include?(current_amount&.to_i) %>
+<% is_custom = current_amount.present? && !is_preset %>
 <div class="amount-quick-select">
   <% quick_select_amounts.each do |amount| %>
-    <%= button_tag "$#{amount}", 
-        type: "button",
-        class: "amount-btn #{'active' if current_amount&.to_f == amount.to_f}",
-        data: { 
-          amount_select_target: "button",
-          amount: amount,
-          action: "click->amount-select#selectAmount"
-        } %>
+    <label class="amount-btn">
+      <input type="radio" name="amount" value="<%= amount %>" 
+             <%= 'checked' if current_amount&.to_f == amount.to_f %>>
+      <span>$<%= amount %></span>
+    </label>
   <% end %>
+  <label class="amount-btn amount-custom-label">
+    <input type="radio" name="amount" value="custom" id="amount_custom_radio"
+           <%= 'checked' if is_custom %>>
+    <span>Custom:</span>
+    <input type="number" name="custom_amount" 
+           value="<%= current_amount if is_custom %>"
+           min="1" step="0.01" class="custom-amount-input"
+           placeholder="Enter amount">
+  </label>
 </div>
