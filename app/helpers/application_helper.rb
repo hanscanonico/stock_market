@@ -30,14 +30,12 @@ module ApplicationHelper
   end
 
   def quick_select_links(path_helper:, base_params: {})
-    link_options = { class: "quick-btn", data: { action: "click->quick-select#select" } }
-
     links = QUICK_SELECT_OPTIONS.map do |option|
       params = base_params.merge(
         start_date: option[:period].ago.to_date,
         end_date: Date.current
       )
-      link_to option[:label], send(path_helper, params), link_options
+      link_to option[:label], send(path_helper, params), class: "quick-btn"
     end
 
     # Add YTD
@@ -45,10 +43,10 @@ module ApplicationHelper
       start_date: Date.current.beginning_of_year,
       end_date: Date.current
     )
-    links << link_to("YTD", send(path_helper, ytd_params), link_options)
+    links << link_to("YTD", send(path_helper, ytd_params), class: "quick-btn")
 
     # Add All
-    links << link_to("All", send(path_helper, base_params), link_options)
+    links << link_to("All", send(path_helper, base_params), class: "quick-btn")
 
     safe_join(links, " ")
   end

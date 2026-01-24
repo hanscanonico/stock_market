@@ -83,13 +83,13 @@ RSpec.describe ApplicationHelper, type: :helper do
       end
     end
 
-    it "adds data-quick-select-target attribute to links" do
+    it "adds quick-btn class to links" do
       result = helper.quick_select_links(
         path_helper: :investment_simulations_path,
         base_params: {}
       )
 
-      expect(result).to include('data-quick-select-target="link"')
+      expect(result).to include('class="quick-btn"')
     end
   end
 

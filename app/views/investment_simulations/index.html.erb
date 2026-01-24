@@ -2,7 +2,7 @@
   <h1>Investment Simulation</h1>
   <div class="simulation-form-card">
     <h2>Simulate Your Investment</h2>
-    <%= form_with url: investment_simulations_path, method: :get, class: "simulation-form", data: { turbo: false } do |f| %>
+    <%= form_with url: investment_simulations_path, method: :get, class: "simulation-form" do |f| %>
       <div class="form-row">
         <div class="form-group">
           <%= f.label :stock_id, "Select Stock:", class: "form-label" %>
@@ -39,7 +39,7 @@
           <%= date_input_field form: f, field_name: :end_date, label_text: "End Date (optional):", value: @end_date %>
         </div>
       </div>
-      <div class="quick-filters" data-controller="quick-select">
+      <div class="quick-filters">
         <span class="quick-filter-label">Quick Select:</span>
         <%= quick_select_links(
           path_helper: :investment_simulations_path,

@@ -1,4 +1,4 @@
-<%= form_with url: stock_path(@stock), method: :get, class: "date-filter-form", data: { turbo: false } do |f| %>
+<%= form_with url: stock_path(@stock), method: :get, class: "date-filter-form" do |f| %>
   <div class="filter-section">
     <div class="date-inputs">
       <%= date_input_field form: f, field_name: :start_date, label_text: "Start Date:", value: @start_date %>
@@ -12,7 +12,7 @@
       </div>
       <%= f.submit "Apply", class: "apply-btn" %>
     </div>
-    <div class="quick-filters" data-controller="quick-select" data-quick-select-form-selector-value=".date-filter-form">
+    <div class="quick-filters">
       <span class="quick-filter-label">Quick Select:</span>
       <%= quick_select_links(
         path_helper: :stock_path,
