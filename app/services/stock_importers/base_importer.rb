@@ -12,11 +12,20 @@ module StockImporters
       @import_stats = { imported: 0, skipped: 0, errors: 0 }
     end
 
-    def import
+    # Standardized API - .call class method
+    def self.call(...)
+      new(...).call
+    end
+
+    # Main entry point - standardized to use `call` instead of `import`
+    def call
       create_or_find_stock
       process_data
       log_results
     end
+
+    # Alias for backward compatibility
+    alias import call
 
     private
 
@@ -27,7 +36,7 @@ module StockImporters
         s.category = @category
       end
 
-      puts "Stock record: #{@stock.name} (#{@stock.symbol}) [#{@stock.category}]"
+      Rails.logger.info "Stock record: #{@stock.name} (#{@stock.symbol}) [#{@stock.category}]"
     end
 
     def process_data
@@ -49,21 +58,21 @@ module StockImporters
       @import_stats[:imported] += 1
 
       # Progress indicator
-      puts "Imported #{@import_stats[:imported]} records..." if (@import_stats[:imported] % 1000).zero?
+      Rails.logger.debug "Imported #{@import_stats[:imported]} records..." if (@import_stats[:imported] % 1000).zero?
 
       stock_value
     rescue StandardError => e
       @import_stats[:errors] += 1
-      puts "Error creating record: #{e.message}"
+      Rails.logger.error "Error creating record: #{e.message}"
       nil
     end
 
     def log_results
-      puts "Import completed!"
-      puts "Records imported: #{@import_stats[:imported]}"
-      puts "Records skipped (already existed): #{@import_stats[:skipped]}"
-      puts "Errors: #{@import_stats[:errors]}"
-      puts "Total records in database: #{@stock.stock_values.count}"
+      Rails.logger.info "Import completed!"
+      Rails.logger.info "Records imported: #{@import_stats[:imported]}"
+      Rails.logger.info "Records skipped (already existed): #{@import_stats[:skipped]}"
+      Rails.logger.info "Errors: #{@import_stats[:errors]}"
+      Rails.logger.info "Total records in database: #{@stock.stock_values.count}"
     end
 
     def parse_date(date_string)
@@ -90,7 +99,7 @@ module StockImporters
       begin
         Date.parse(date_string.strip)
       rescue ArgumentError
-        puts "Warning: Could not parse date: #{date_string}"
+        Rails.logger.warn "Warning: Could not parse date: #{date_string}"
         nil
       end
     end

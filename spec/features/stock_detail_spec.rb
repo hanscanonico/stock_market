@@ -1,0 +1,113 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Stock Detail View", type: :feature do
+  let(:stock) { create(:stock, name: "Apple Inc.", symbol: "AAPL") }
+  let!(:stock_value1) { create(:stock_value, stock: stock, date: 3.days.ago, open: 100.0, high: 105.0, low: 95.0, close: 102.0) }
+  let!(:stock_value2) { create(:stock_value, stock: stock, date: 2.days.ago, open: 102.0, high: 108.0, low: 100.0, close: 107.0) }
+  let!(:stock_value3) { create(:stock_value, stock: stock, date: 1.day.ago, open: 107.0, high: 115.0, low: 105.0, close: 112.0) }
+
+  describe "viewing stock details" do
+    it "displays stock name and symbol" do
+      visit stock_path(stock)
+
+      expect(page).to have_content("Apple Inc.")
+      expect(page).to have_content("AAPL")
+    end
+
+    it "displays data point count" do
+      visit stock_path(stock)
+
+      expect(page).to have_content("Data Points")
+      expect(page).to have_content("3")
+    end
+
+    it "has back to stocks link" do
+      visit stock_path(stock)
+
+      expect(page).to have_link("← Back to Stocks", href: stocks_path)
+    end
+
+    it "displays chart container" do
+      visit stock_path(stock)
+
+      expect(page).to have_css("[data-controller='stock-chart']")
+    end
+
+    it "displays latest data card" do
+      visit stock_path(stock)
+
+      expect(page).to have_content("Latest Data")
+      expect(page).to have_content("Open:")
+      expect(page).to have_content("High:")
+      expect(page).to have_content("Low:")
+      expect(page).to have_content("Close:")
+      expect(page).to have_content("Volume:")
+    end
+
+    it "displays price statistics card" do
+      visit stock_path(stock)
+
+      expect(page).to have_content("Price Statistics")
+      expect(page).to have_content("First Price:")
+      expect(page).to have_content("Last Price:")
+      expect(page).to have_content("Change:")
+      expect(page).to have_content("% Change:")
+    end
+  end
+
+  describe "date filtering" do
+    it "displays date filter form" do
+      visit stock_path(stock)
+
+      expect(page).to have_field("start_date")
+      expect(page).to have_field("end_date")
+      expect(page).to have_button("Apply")
+    end
+
+    it "displays quick select links" do
+      visit stock_path(stock)
+
+      expect(page).to have_content("Quick Select:")
+      expect(page).to have_link("1M")
+      expect(page).to have_link("3M")
+      expect(page).to have_link("YTD")
+      expect(page).to have_link("All")
+    end
+
+    it "filters data by date range" do
+      visit stock_path(stock, start_date: 2.days.ago.to_date, end_date: 1.day.ago.to_date)
+
+      expect(page).to have_content("2")
+    end
+  end
+
+  describe "stock comparison" do
+    let(:comparison_stock) { create(:stock, name: "Microsoft Corp.", symbol: "MSFT") }
+    let!(:comparison_value1) { create(:stock_value, stock: comparison_stock, date: 3.days.ago, open: 200.0, high: 210.0, low: 190.0, close: 205.0) }
+    let!(:comparison_value2) { create(:stock_value, stock: comparison_stock, date: 2.days.ago, open: 205.0, high: 220.0, low: 200.0, close: 215.0) }
+    let!(:comparison_value3) { create(:stock_value, stock: comparison_stock, date: 1.day.ago, open: 215.0, high: 230.0, low: 210.0, close: 225.0) }
+
+    it "displays comparison dropdown" do
+      visit stock_path(stock)
+
+      expect(page).to have_field("compare_with")
+    end
+
+    it "displays comparison stats when comparing stocks" do
+      visit stock_path(stock, compare_with: comparison_stock.id)
+
+      expect(page).to have_content("Comparison:")
+      expect(page).to have_content("AAPL")
+      expect(page).to have_content("MSFT")
+    end
+
+    it "displays performance difference" do
+      visit stock_path(stock, compare_with: comparison_stock.id)
+
+      expect(page).to have_content("Performance Difference:")
+      expect(page).to have_content("Current Price Difference:")
+    end
+  end
+end

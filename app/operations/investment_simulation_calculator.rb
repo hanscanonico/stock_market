@@ -88,15 +88,28 @@ class InvestmentSimulationCalculator
     shares.round(6)
   end
 
-  def price_for_date(date)
-    # First try exact date match, then fall back to closest before
-    stock_value = @stock.stock_values.find_by(date: date) ||
-                  @stock.stock_values
-                        .where(date: ..date)
-                        .order(date: :desc)
-                        .first
+  # Preload stock values to avoid N+1 queries
+  def stock_values_by_date
+    @stock_values_by_date ||= @stock.stock_values
+                                    .where(date: ..@end_date)
+                                    .order(date: :asc)
+                                    .index_by(&:date)
+  end
 
-    stock_value&.close
+  # Returns an array of all stock values sorted by date for fallback lookups
+  def stock_values_sorted
+    @stock_values_sorted ||= stock_values_by_date.values.sort_by(&:date)
+  end
+
+  def price_for_date(date)
+    # First try exact date match from preloaded data
+    if stock_values_by_date[date]
+      return stock_values_by_date[date].close
+    end
+
+    # Fall back to closest date before using binary search on sorted array
+    closest = stock_values_sorted.reverse.find { |sv| sv.date <= date }
+    closest&.close
   end
 
   def final_price

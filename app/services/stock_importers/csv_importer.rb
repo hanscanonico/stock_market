@@ -12,17 +12,20 @@ module StockImporters
       @column_mapping = column_mapping || default_column_mapping
     end
 
-    def import
+    def call
       validate_file_exists
       validate_headers
       super
     end
 
+    # Alias for backward compatibility
+    alias import call
+
     private
 
     def process_data
-      puts "Starting CSV import from: #{@file_path}"
-      puts "Detected headers: #{headers.join(', ')}"
+      Rails.logger.info "Starting CSV import from: #{@file_path}"
+      Rails.logger.info "Detected headers: #{headers.join(', ')}"
 
       CSV.foreach(@file_path, headers: true) do |row|
         attributes = build_attributes_from_row(row)
@@ -59,7 +62,11 @@ module StockImporters
     end
 
     def build_attributes_from_row(row)
-      attributes = {}
+      # Default values for optional fields
+      attributes = {
+        dividends: 0.0,
+        stock_splits: 0.0
+      }
 
       @headers.each do |header|
         db_field = @column_mapping[header]

@@ -14,6 +14,7 @@
     <%= render "date_filter" %>
   </div>
   
+  <%= turbo_frame_tag "stock_content" do %>
   <div class="chart-container" 
        data-controller="stock-chart"
        data-stock-chart-data-value="<%= @chart_data.to_json %>"
@@ -48,16 +49,16 @@
             <div class="comparison-item">
               <div class="comparison-label"><strong><%= @stock.name %></strong></div>
               <div class="comparison-value">
-                <span class="<%= @comparison_stats[:main][:percent_change] >= 0 ? 'positive' : 'negative' %>">
-                  <%= sprintf("%+.2f", @comparison_stats[:main][:percent_change]) %>%
+                <span class="<%= comparison_value_class(@comparison_stats[:main][:percent_change]) %>">
+                  <%= formatted_percent_change(@comparison_stats[:main][:percent_change]) %>%
                 </span>
               </div>
             </div>
             <div class="comparison-item">
               <div class="comparison-label"><strong><%= @comparison_stock.name %></strong></div>
               <div class="comparison-value">
-                <span class="<%= @comparison_stats[:comparison][:percent_change] >= 0 ? 'positive' : 'negative' %>">
-                  <%= sprintf("%+.2f", @comparison_stats[:comparison][:percent_change]) %>%
+                <span class="<%= comparison_value_class(@comparison_stats[:comparison][:percent_change]) %>">
+                  <%= formatted_percent_change(@comparison_stats[:comparison][:percent_change]) %>%
                 </span>
               </div>
             </div>
@@ -69,29 +70,25 @@
             <div class="comparison-stat-item">
               <div class="comparison-stat-label">Performance Difference:</div>
               <div class="comparison-stat-value">
-                <span class="<%= @comparison_stats[:difference][:performance] >= 0 ? 'positive' : 'negative' %>">
-                  <%= sprintf("%+.2f", @comparison_stats[:difference][:performance]) %>%
+                <span class="<%= comparison_value_class(@comparison_stats[:difference][:performance]) %>">
+                  <%= formatted_percent_change(@comparison_stats[:difference][:performance]) %>%
                 </span>
               </div>
             </div>
             <div class="comparison-stat-item">
               <div class="comparison-stat-label">Current Price Difference:</div>
               <div class="comparison-stat-value">
-                <span class="<%= @comparison_stats[:difference][:price] >= 0 ? 'positive' : 'negative' %>">
-                  $<%= sprintf("%+.2f", @comparison_stats[:difference][:price]) %>
+                <span class="<%= comparison_value_class(@comparison_stats[:difference][:price]) %>">
+                  <%= formatted_price_difference(@comparison_stats[:difference][:price]) %>
                 </span>
               </div>
             </div>
           </div>
 
-          <% if @comparison_stats[:difference][:performance].abs > 0.01 %>
+          <% if show_comparison_winner?(@comparison_stats) %>
             <div class="comparison-winner">
               <strong>
-                <% if @comparison_stats[:difference][:performance] > 0 %>
-                  <%= @stock.name %> outperformed <%= @comparison_stock.name %> by <%= sprintf("%.2f", @comparison_stats[:difference][:performance].abs) %>%
-                <% else %>
-                  <%= @comparison_stock.name %> outperformed <%= @stock.name %> by <%= sprintf("%.2f", @comparison_stats[:difference][:performance].abs) %>%
-                <% end %>
+                <%= comparison_winner_text(@stock, @comparison_stock, @comparison_stats[:difference][:performance]) %>
               </strong>
             </div>
           <% end %>
@@ -146,10 +143,10 @@
               <div class="stat-values">
                 $<%= sprintf("%.2f", @price_stats[:first_price]) %><br>
                 $<%= sprintf("%.2f", @price_stats[:last_price]) %><br>
-                <span class="<%= @price_stats[:price_change] >= 0 ? 'positive' : 'negative' %>">
+                <span class="<%= comparison_value_class(@price_stats[:price_change]) %>">
                   $<%= sprintf("%.2f", @price_stats[:price_change]) %>
                 </span><br>
-                <span class="<%= @price_stats[:percent_change] >= 0 ? 'positive' : 'negative' %>">
+                <span class="<%= comparison_value_class(@price_stats[:percent_change]) %>">
                   <%= sprintf("%.2f", @price_stats[:percent_change]) %>%
                 </span>
               </div>
@@ -163,5 +160,5 @@
 
 
   <% end %>
-  
+  <% end %>
 </div>

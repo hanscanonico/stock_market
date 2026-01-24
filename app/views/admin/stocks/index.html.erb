@@ -11,47 +11,49 @@
     </div>
   </div>
   <div class="admin-filters">
-    <%= form_with url: admin_stocks_path, method: :get, local: true do |f| %>
+    <%= form_with url: admin_stocks_path, method: :get, data: { turbo_frame: "admin_stocks_content" } do |f| %>
       <label for="category">Filter by category:</label>
       <%= f.select :category, 
           options_for_select([["All Categories", "all"]] + @categories.map { |c| [c.titleize, c] }, @selected_category),
           {},
-          { id: "category", onchange: "this.form.submit()" } %>
+          { id: "category", onchange: "this.form.requestSubmit()" } %>
     <% end %>
   </div>
-  <div class="admin-stocks-table">
-    <table>
-      <thead>
-        <tr>
-          <th>Symbol</th>
-          <th>Name</th>
-          <th>Category</th>
-          <th>Last Synced</th>
-          <th>Values Count</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody>
-        <%= render partial: "stock_row", collection: @symbols, as: :symbol_data %>
-      </tbody>
-    </table>
-    <% if @symbols.empty? %>
-      <div class="empty-state">
-        <h4>No symbols found</h4>
-        <p>Try adjusting your filters</p>
+  <%= turbo_frame_tag "admin_stocks_content" do %>
+    <div class="admin-stocks-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Symbol</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Last Synced</th>
+            <th>Values Count</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <%= render partial: "stock_row", collection: @symbols, as: :symbol_data %>
+        </tbody>
+      </table>
+      <% if @symbols.empty? %>
+        <div class="empty-state">
+          <h4>No symbols found</h4>
+          <p>Try adjusting your filters</p>
+        </div>
+      <% end %>
+    </div>
+    <%# Pagination controls %>
+    <% if @pagy.pages > 1 %>
+      <div class="pagination">
+        <%== pagy_nav(@pagy, pagy_id: 'pagy-nav', link_extra: '', page_param: :page, params: { category: @selected_category }) %>
+        <%= pagy_items_per_page_select(@pagy, item_name: 'symbols', extra_params: { category: @selected_category }, turbo_frame: "admin_stocks_content") %>
+      </div>
+    <% else %>
+      <div class="pagination">
+        <%= pagy_items_per_page_select(@pagy, item_name: 'symbols', extra_params: { category: @selected_category }, turbo_frame: "admin_stocks_content") %>
       </div>
     <% end %>
-  </div>
-  <%# Pagination controls %>
-  <% if @pagy.pages > 1 %>
-    <div class="pagination">
-      <%== pagy_nav(@pagy, pagy_id: 'pagy-nav', link_extra: '', page_param: :page, params: { category: @selected_category }) %>
-      <%= pagy_items_per_page_select(@pagy, item_name: 'symbols', extra_params: { category: @selected_category }) %>
-    </div>
-  <% else %>
-    <div class="pagination">
-      <%= pagy_items_per_page_select(@pagy, item_name: 'symbols', extra_params: { category: @selected_category }) %>
-    </div>
   <% end %>
   <div id="toast_container" class="toast-container"></div>
 </div>

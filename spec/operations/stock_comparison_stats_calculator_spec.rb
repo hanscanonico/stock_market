@@ -179,7 +179,7 @@ RSpec.describe StockComparisonStatsCalculator do
       context "when first price is zero" do
         let(:main_stock_values) do
           [
-            create(:stock_value, stock: main_stock, date: 10.days.ago, close: 0.0),
+            create(:stock_value, stock: main_stock, date: 10.days.ago, open: 0.0, high: 5.0, low: 0.0, close: 0.0),
             create(:stock_value, stock: main_stock, date: Date.current, close: 100.0)
           ]
         end

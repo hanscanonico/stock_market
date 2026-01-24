@@ -62,9 +62,12 @@ class StockUpdateService
 
     # Use virtual environment Python script
     python_path = Rails.root.join("venv/bin/python")
-    system("#{python_path} stock_data.py #{@stock.symbol} #{output_file}")
+    success = system("#{python_path} stock_data.py #{@stock.symbol} #{output_file}")
 
-    raise StandardError, "Failed to download data for #{@stock.symbol}" unless File.exist?(output_file)
+    unless success && File.exist?(output_file)
+      exit_status = $CHILD_STATUS&.exitstatus
+      raise StandardError, "Failed to download data for #{@stock.symbol} (exit code: #{exit_status})"
+    end
 
     output_file
   end
@@ -74,9 +77,12 @@ class StockUpdateService
 
     # Use virtual environment Python script (only symbol and output file)
     python_path = Rails.root.join("venv/bin/python")
-    system("#{python_path} stock_data_incremental.py #{@stock.symbol} #{output_file}")
+    success = system("#{python_path} stock_data_incremental.py #{@stock.symbol} #{output_file}")
 
-    raise StandardError, "Failed to download incremental data for #{@stock.symbol}" unless File.exist?(output_file)
+    unless success && File.exist?(output_file)
+      exit_status = $CHILD_STATUS&.exitstatus
+      raise StandardError, "Failed to download incremental data for #{@stock.symbol} (exit code: #{exit_status})"
+    end
 
     output_file
   end
@@ -86,13 +92,12 @@ class StockUpdateService
 
     # Use your existing CSV importer with keyword arguments
     # Category will be preserved from existing stock or auto-detected for new ones
-    importer = StockImporters::CsvImporter.new(
+    StockImporters::CsvImporter.call(
       file_path: file_path,
       symbol: @stock.symbol,
       name: @stock.name,
       description: @stock.description,
       category: @stock.category
     )
-    importer.import
   end
 end

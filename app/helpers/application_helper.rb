@@ -51,27 +51,30 @@ module ApplicationHelper
     safe_join(links, " ")
   end
 
-  def pagy_items_per_page_select(pagy, item_name: "items", extra_params: {})
+  def pagy_items_per_page_select(pagy, item_name: "items", extra_params: {}, turbo_frame: nil)
     return "" unless pagy.vars[:limit_extra]
 
     current_limit = pagy.limit
     available_limits = pagy.vars[:limit_extra]
     current_params = request.query_parameters.merge(extra_params).except(:page, :items)
 
-    form_with url: request.path, method: :get, local: true, class: "pagy-items-form", data: { turbo: false } do |f|
-      # Preserve all current params except page and items
-      current_params.each do |key, value|
+    form_data = {}
+    form_data[:turbo_frame] = turbo_frame if turbo_frame
+
+    form_with url: request.path, method: :get, class: "pagy-items-form", data: form_data do |f|
+      hidden_fields = current_params.map do |key, value|
         f.hidden_field key, value: value
       end
 
       content_tag :span, class: "pagy limit-selector" do
+        concat safe_join(hidden_fields)
         concat f.label(:items, "Show #{item_name} per page:", class: "pagy-items-label")
         concat f.select(:items,
                         options_for_select(available_limits.map { |limit| [limit, limit] }, current_limit),
                         {},
                         {
                           class: "pagy-items-select",
-                          onchange: "this.form.submit()"
+                          onchange: "this.form.requestSubmit()"
                         })
       end
     end

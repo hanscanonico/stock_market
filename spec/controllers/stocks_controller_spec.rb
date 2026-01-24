@@ -315,7 +315,7 @@ RSpec.describe StocksController, type: :controller do
 
       it "handles zero first price gracefully" do
         zero_price_stock = create(:stock)
-        create(:stock_value, stock: zero_price_stock, date: 2.days.ago, close: 0.0)
+        create(:stock_value, stock: zero_price_stock, date: 2.days.ago, open: 0.0, high: 5.0, low: 0.0, close: 0.0)
         create(:stock_value, stock: zero_price_stock, date: 1.day.ago, close: 100.0)
 
         get :show, params: { id: zero_price_stock.id }

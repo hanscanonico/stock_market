@@ -4,40 +4,12 @@ module Admin
   class StocksController < Admin::BaseController
     before_action :set_stock, only: [:edit, :update]
 
-    def index # rubocop:disable Metrics/AbcSize
-      # Get all defined symbols from constants
-      all_defined_symbols = Stock.all_defined_symbols
+    def index
+      builder = Admin::StocksIndexBuilder.new(category_filter: params[:category]).call
 
-      # Load all stocks from database
-      stocks_in_db = Stock.all.index_by(&:symbol)
-
-      # Build view objects combining constants and database data
-      symbols = all_defined_symbols.map do |symbol_data|
-        stock = stocks_in_db[symbol_data[:symbol]]
-
-        {
-          symbol: symbol_data[:symbol],
-          name: symbol_data[:name],
-          category: symbol_data[:category],
-          synced: stock.present?,
-          last_synced_at: stock&.last_synced_at,
-          stock_values_count: stock&.stock_values_count || 0,
-          stock_id: stock&.id,
-          custom_name: stock&.custom_name
-        }
-      end
-
-      # Apply category filter if present
-      if params[:category].present? && params[:category] != "all"
-        symbols = symbols.select { |s| s[:category] == params[:category] }
-      end
-
-      # Pagination with pagy_array
-      @pagy, @symbols = pagy_array(symbols)
-
-      # For the category filter dropdown
-      @categories = Stock.categories.keys
-      @selected_category = params[:category] || "all"
+      @pagy, @symbols = pagy_array(builder.symbols)
+      @categories = builder.categories
+      @selected_category = builder.selected_category
     end
 
     def edit; end

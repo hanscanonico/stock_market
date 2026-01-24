@@ -33,6 +33,50 @@ RSpec.describe StockValue, type: :model do
       expect(stock_value).not_to be_valid
       expect(stock_value.errors[:volume]).to include("must be greater than or equal to 0")
     end
+
+    describe "business rule validations" do
+      # Use StockValue.new directly to bypass factory callbacks that auto-correct values
+      it "validates high is greater than or equal to low" do
+        stock_value = StockValue.new(stock: create(:stock), date: 1.day.ago, high: 100.0, low: 110.0, open: 105.0, close: 105.0, volume: 1000)
+        expect(stock_value).not_to be_valid
+        expect(stock_value.errors[:high]).to include("must be greater than or equal to 110.0")
+      end
+
+      it "validates high is greater than or equal to open" do
+        stock_value = StockValue.new(stock: create(:stock), date: 1.day.ago, high: 100.0, low: 95.0, open: 110.0, close: 98.0, volume: 1000)
+        expect(stock_value).not_to be_valid
+        expect(stock_value.errors[:high]).to include("must be greater than or equal to 110.0")
+      end
+
+      it "validates high is greater than or equal to close" do
+        stock_value = StockValue.new(stock: create(:stock), date: 1.day.ago, high: 100.0, low: 95.0, open: 98.0, close: 110.0, volume: 1000)
+        expect(stock_value).not_to be_valid
+        expect(stock_value.errors[:high]).to include("must be greater than or equal to 110.0")
+      end
+
+      it "validates low is less than or equal to open" do
+        stock_value = StockValue.new(stock: create(:stock), date: 1.day.ago, high: 110.0, low: 105.0, open: 100.0, close: 105.0, volume: 1000)
+        expect(stock_value).not_to be_valid
+        expect(stock_value.errors[:low]).to include("must be less than or equal to 100.0")
+      end
+
+      it "validates low is less than or equal to close" do
+        stock_value = StockValue.new(stock: create(:stock), date: 1.day.ago, high: 110.0, low: 105.0, open: 106.0, close: 100.0, volume: 1000)
+        expect(stock_value).not_to be_valid
+        expect(stock_value.errors[:low]).to include("must be less than or equal to 100.0")
+      end
+
+      it "validates date is not in the future" do
+        stock_value = build(:stock_value, date: 1.day.from_now)
+        expect(stock_value).not_to be_valid
+        expect(stock_value.errors[:date]).to include("cannot be in the future")
+      end
+
+      it "allows valid OHLC values" do
+        stock_value = build(:stock_value, high: 110.0, low: 95.0, open: 100.0, close: 105.0)
+        expect(stock_value).to be_valid
+      end
+    end
   end
 
   describe "scopes" do
@@ -89,15 +133,15 @@ RSpec.describe StockValue, type: :model do
 
     describe ".by_date_range_ordered" do
       let(:test_stock) { create(:stock) }
-      let!(:value1) { create(:stock_value, stock: test_stock, date: 3.days.ago) }
-      let!(:value2) { create(:stock_value, stock: test_stock, date: 2.days.ago) }
-      let!(:value3) { create(:stock_value, stock: test_stock, date: 1.day.ago) }
-      let!(:value4) { create(:stock_value, stock: test_stock, date: Date.current) }
-      let!(:value5) { create(:stock_value, stock: test_stock, date: 1.day.from_now) }
+      let!(:value1) { create(:stock_value, stock: test_stock, date: 5.days.ago) }
+      let!(:value2) { create(:stock_value, stock: test_stock, date: 4.days.ago) }
+      let!(:value3) { create(:stock_value, stock: test_stock, date: 3.days.ago) }
+      let!(:value4) { create(:stock_value, stock: test_stock, date: 2.days.ago) }
+      let!(:value5) { create(:stock_value, stock: test_stock, date: 1.day.ago) }
 
       it "returns values within the specified date range ordered by date ascending" do
-        start_date = 2.days.ago
-        end_date = Date.current
+        start_date = 4.days.ago
+        end_date = 2.days.ago
         result = test_stock.stock_values.by_date_range_ordered(start_date, end_date).to_a
 
         expect(result).to include(value2, value3, value4)
@@ -106,8 +150,8 @@ RSpec.describe StockValue, type: :model do
       end
 
       it "orders results by date ascending" do
-        start_date = 3.days.ago
-        end_date = Date.current
+        start_date = 5.days.ago
+        end_date = 2.days.ago
         result = test_stock.stock_values.by_date_range_ordered(start_date, end_date).to_a
 
         expect(result.map(&:date)).to eq([value1.date, value2.date, value3.date, value4.date])
@@ -124,7 +168,7 @@ RSpec.describe StockValue, type: :model do
 
       context "when start_date is nil" do
         it "returns all values up to end_date ordered by date ascending" do
-          end_date = 1.day.ago
+          end_date = 3.days.ago
           result = test_stock.stock_values.by_date_range_ordered(nil, end_date).to_a
 
           expect(result).to include(value1, value2, value3)
@@ -135,7 +179,7 @@ RSpec.describe StockValue, type: :model do
 
       context "when end_date is nil" do
         it "returns all values from start_date onwards ordered by date ascending" do
-          start_date = 2.days.ago
+          start_date = 4.days.ago
           result = test_stock.stock_values.by_date_range_ordered(start_date, nil).to_a
 
           expect(result).to include(value2, value3, value4, value5)
@@ -146,11 +190,11 @@ RSpec.describe StockValue, type: :model do
 
       context "with multiple stocks" do
         let(:other_stock) { create(:stock) }
-        let!(:other_value) { create(:stock_value, stock: other_stock, date: 2.days.ago) }
+        let!(:other_value) { create(:stock_value, stock: other_stock, date: 4.days.ago) }
 
         it "only returns values for the specified stock" do
-          start_date = 3.days.ago
-          end_date = Date.current
+          start_date = 5.days.ago
+          end_date = 2.days.ago
           result = test_stock.stock_values.by_date_range_ordered(start_date, end_date).to_a
 
           expect(result).not_to include(other_value)

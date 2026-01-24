@@ -2,38 +2,40 @@
   <div class="search-container">
     <%= render "search" %>
   </div>
-  <div class="stocks-grid">
-    <% @stocks.each do |stock| %>
-      <div class="stock-card">
-        <h3 class="stock-symbol"><%= stock.processed_name %></h3>
-        <p class="stock-data-count">
-          <%= pluralize(stock.stock_values_count, 'data point') %>
-        </p>
-        <%= link_to "View Chart", stock_path(stock), class: "view-chart-btn" %>
-      </div>
-    <% end %>
-  </div>
-  <% if @stocks.empty? %>
-    <div class="empty-state">
-      <% if @search_query.present? %>
-        <h4>No stocks found</h4>
-        <p>No stocks match your search "<%= @search_query %>"</p>
-        <%= link_to "Show all stocks", stocks_path, class: "show-all-link" %>
-      <% else %>
-        <h4>No stocks found</h4>
-        <p>You need to import some stock data first.</p>
-        <p>Run: <code>rails data:import_sp500</code> in your terminal</p>
+  <%= turbo_frame_tag "stocks_content" do %>
+    <div class="stocks-grid">
+      <% @stocks.each do |stock| %>
+        <div class="stock-card">
+          <h3 class="stock-symbol"><%= stock.processed_name %></h3>
+          <p class="stock-data-count">
+            <%= pluralize(stock.stock_values_count, 'data point') %>
+          </p>
+          <%= link_to "View Chart", stock_path(stock), class: "view-chart-btn", data: { turbo_frame: "_top" } %>
+        </div>
       <% end %>
     </div>
-  <% end %>
-  <% if @pagy && @pagy.pages > 1 %>
-    <div class="pagination-container">
-      <%== pagy_nav(@pagy, pagy_id: 'pagy-nav', params: { search: @search_query }) %>
-      <%= pagy_items_per_page_select(@pagy, item_name: 'stocks', extra_params: { search: @search_query }) %>
-    </div>
-  <% elsif @pagy %>
-    <div class="pagination-container">
-      <%= pagy_items_per_page_select(@pagy, item_name: 'stocks', extra_params: { search: @search_query }) %>
-    </div>
+    <% if @stocks.empty? %>
+      <div class="empty-state">
+        <% if @search_query.present? %>
+          <h4>No stocks found</h4>
+          <p>No stocks match your search "<%= @search_query %>"</p>
+          <%= link_to "Show all stocks", stocks_path, class: "show-all-link" %>
+        <% else %>
+          <h4>No stocks found</h4>
+          <p>You need to import some stock data first.</p>
+          <p>Run: <code>rails data:import_sp500</code> in your terminal</p>
+        <% end %>
+      </div>
+    <% end %>
+    <% if @pagy && @pagy.pages > 1 %>
+      <div class="pagination-container">
+        <%== pagy_nav(@pagy, pagy_id: 'pagy-nav', params: { search: @search_query }) %>
+        <%= pagy_items_per_page_select(@pagy, item_name: 'stocks', extra_params: { search: @search_query }, turbo_frame: "stocks_content") %>
+      </div>
+    <% elsif @pagy %>
+      <div class="pagination-container">
+        <%= pagy_items_per_page_select(@pagy, item_name: 'stocks', extra_params: { search: @search_query }, turbo_frame: "stocks_content") %>
+      </div>
+    <% end %>
   <% end %>
 </div>

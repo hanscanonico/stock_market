@@ -2,7 +2,7 @@
   <h1>Investment Simulation</h1>
   <div class="simulation-form-card">
     <h2>Simulate Your Investment</h2>
-    <%= form_with url: investment_simulations_path, method: :get, class: "simulation-form" do |f| %>
+    <%= form_with url: investment_simulations_path, method: :get, class: "simulation-form", data: { turbo_frame: "simulation_results" } do |f| %>
       <div class="form-row">
         <div class="form-group">
           <%= f.label :stock_id, "Select Stock:", class: "form-label" %>
@@ -47,7 +47,7 @@
         ) %>
       </div>
       <% unless user_signed_in? %>
-        <div class="simulation-limit-notice <%= 'limit-reached' if simulation_limit_reached? %>">
+        <div class="<%= simulation_limit_notice_class(simulation_limit_reached?) %>">
           <% if simulation_limit_reached? %>
             <p>You've reached your daily limit of <%= Ability::DAILY_SIMULATION_LIMIT %> simulations.</p>
             <p><%= link_to "Sign up", new_user_registration_path %> for an account to continue using investment simulations.</p>
@@ -65,6 +65,7 @@
       <% end %>
     <% end %>
   </div>
+  <%= turbo_frame_tag "simulation_results" do %>
   <% if @result %>
     <div class="simulation-results-card">
       <h2>Simulation Results</h2>
@@ -88,16 +89,16 @@
           <div class="result-label">Final Value</div>
           <div class="result-value">$<%= number_with_delimiter(@result[:final_value].round(2)) %></div>
         </div>
-        <div class="result-card <%= @result[:gain_loss] >= 0 ? 'positive' : 'negative' %>">
+        <div class="result-card <%= simulation_value_class(@result[:gain_loss]) %>">
           <div class="result-label">Gain / Loss</div>
           <div class="result-value">
-            <%= @result[:gain_loss] >= 0 ? '+' : '' %>$<%= number_with_delimiter(@result[:gain_loss].round(2)) %>
+            <%= formatted_gain_loss(@result[:gain_loss]) %>
           </div>
         </div>
-        <div class="result-card <%= @result[:gain_loss_percent] >= 0 ? 'positive' : 'negative' %>">
+        <div class="result-card <%= simulation_value_class(@result[:gain_loss_percent]) %>">
           <div class="result-label">Return</div>
           <div class="result-value">
-            <%= @result[:gain_loss_percent] >= 0 ? '+' : '' %><%= sprintf("%.2f", @result[:gain_loss_percent]) %>%
+            <%= formatted_return_percent(@result[:gain_loss_percent]) %>
           </div>
         </div>
       </div>
@@ -113,16 +114,16 @@
               <div class="result-label">Final Value</div>
               <div class="result-value">$<%= number_with_delimiter(@result[:comparison][:final_value].round(2)) %></div>
             </div>
-            <div class="result-card <%= @result[:comparison][:gain_loss] >= 0 ? 'positive' : 'negative' %>">
+            <div class="result-card <%= simulation_value_class(@result[:comparison][:gain_loss]) %>">
               <div class="result-label">Gain / Loss</div>
               <div class="result-value">
-                <%= @result[:comparison][:gain_loss] >= 0 ? '+' : '' %>$<%= number_with_delimiter(@result[:comparison][:gain_loss].round(2)) %>
+                <%= formatted_gain_loss(@result[:comparison][:gain_loss]) %>
               </div>
             </div>
-            <div class="result-card <%= @result[:comparison][:gain_loss_percent] >= 0 ? 'positive' : 'negative' %>">
+            <div class="result-card <%= simulation_value_class(@result[:comparison][:gain_loss_percent]) %>">
               <div class="result-label">Return</div>
               <div class="result-value">
-                <%= @result[:comparison][:gain_loss_percent] >= 0 ? '+' : '' %><%= sprintf("%.2f", @result[:comparison][:gain_loss_percent]) %>%
+                <%= formatted_return_percent(@result[:comparison][:gain_loss_percent]) %>
               </div>
             </div>
           </div>
@@ -131,14 +132,14 @@
             <div class="difference-stats">
               <div class="difference-item">
                 <span class="difference-label">Return Difference:</span>
-                <span class="difference-value <%= (@result[:gain_loss_percent] - @result[:comparison][:gain_loss_percent]) >= 0 ? 'positive' : 'negative' %>">
-                  <%= (@result[:gain_loss_percent] - @result[:comparison][:gain_loss_percent]) >= 0 ? '+' : '' %><%= sprintf("%.2f", @result[:gain_loss_percent] - @result[:comparison][:gain_loss_percent]) %>%
+                <span class="difference-value <%= return_difference_class(@result, @result[:comparison]) %>">
+                  <%= formatted_return_difference(@result, @result[:comparison]) %>
                 </span>
               </div>
               <div class="difference-item">
                 <span class="difference-label">Value Difference:</span>
-                <span class="difference-value <%= (@result[:final_value] - @result[:comparison][:final_value]) >= 0 ? 'positive' : 'negative' %>">
-                  <%= (@result[:final_value] - @result[:comparison][:final_value]) >= 0 ? '+' : '' %>$<%= number_with_delimiter((@result[:final_value] - @result[:comparison][:final_value]).round(2)) %>
+                <span class="difference-value <%= value_difference_class(@result, @result[:comparison]) %>">
+                  <%= formatted_value_difference(@result, @result[:comparison]) %>
                 </span>
               </div>
             </div>
@@ -186,5 +187,6 @@
         </div>
       </div>
     <% end %>
+  <% end %>
   <% end %>
 </div>

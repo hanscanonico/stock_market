@@ -9,6 +9,14 @@ class StockValue < ApplicationRecord
 
   validates :date, uniqueness: { scope: :stock_id }
 
+  # Business rule validations
+  validates :high, comparison: { greater_than_or_equal_to: :low }, if: :prices_present?
+  validates :high, comparison: { greater_than_or_equal_to: :open }, if: :prices_present?
+  validates :high, comparison: { greater_than_or_equal_to: :close }, if: :prices_present?
+  validates :low, comparison: { less_than_or_equal_to: :open }, if: :prices_present?
+  validates :low, comparison: { less_than_or_equal_to: :close }, if: :prices_present?
+  validate :date_not_in_future
+
   scope :recent, -> { order(date: :desc) }
   scope :by_date_range, lambda { |start_date, end_date|
     return all if start_date.nil? && end_date.nil?
@@ -30,5 +38,17 @@ class StockValue < ApplicationRecord
 
   def price_change
     close - open
+  end
+
+  private
+
+  def prices_present?
+    high.present? && low.present? && open.present? && close.present?
+  end
+
+  def date_not_in_future
+    return unless date.present? && date > Date.current
+
+    errors.add(:date, "cannot be in the future")
   end
 end
