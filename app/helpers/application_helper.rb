@@ -30,7 +30,7 @@ module ApplicationHelper
   end
 
   def quick_select_links(path_helper:, base_params: {})
-    link_options = { class: "quick-btn", data: { quick_select_target: "link" } }
+    link_options = { class: "quick-btn", data: { action: "click->quick-select#select" } }
 
     links = QUICK_SELECT_OPTIONS.map do |option|
       params = base_params.merge(
