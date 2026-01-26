@@ -316,3 +316,11 @@
   width: 14px;
   height: 14px;
 }
+
+/* Stock Actions Container */
+
+.stock-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}

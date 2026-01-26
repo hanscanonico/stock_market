@@ -1,26 +1,40 @@
 <% loading = symbol_data[:loading] || false %>
-<% if symbol_data[:synced] %>
-  <%= link_to "Edit", edit_admin_stock_path(symbol_data[:stock_id]), class: "btn-edit" %>
-<% elsif loading %>
-  <button
-    type="button"
-    class="btn-sync btn-sync-sm syncing"
-    disabled
-  >
-    <span class="spinner"></span>
-    <span>Syncing...</span>
-  </button>
-<% else %>
-  <%= button_to "Sync",
-      sync_single_admin_stocks_path,
-      method: :post,
-      params: {
-        symbol: symbol_data[:symbol],
-        name: symbol_data[:name],
-        category: symbol_data[:category]
-      },
-      class: "btn-sync btn-sync-sm",
-      data: {
-        turbo: true,
-      } %>
-<% end %>
+<div class="stock-actions">
+  <% if symbol_data[:synced] %>
+    <%= link_to "Edit", edit_admin_stock_path(symbol_data[:stock_id]), class: "btn-edit" %>
+    <%= button_to "Sync",
+        sync_single_admin_stocks_path,
+        method: :post,
+        params: {
+          symbol: symbol_data[:symbol],
+          name: symbol_data[:name],
+          category: symbol_data[:category]
+        },
+        class: "btn-sync btn-sync-sm",
+        data: {
+          turbo: true,
+        } %>
+  <% elsif loading %>
+    <button
+      type="button"
+      class="btn-sync btn-sync-sm syncing"
+      disabled
+    >
+      <span class="spinner"></span>
+      <span>Syncing...</span>
+    </button>
+  <% else %>
+    <%= button_to "Sync",
+        sync_single_admin_stocks_path,
+        method: :post,
+        params: {
+          symbol: symbol_data[:symbol],
+          name: symbol_data[:name],
+          category: symbol_data[:category]
+        },
+        class: "btn-sync btn-sync-sm",
+        data: {
+          turbo: true,
+        } %>
+  <% end %>
+</div>
