@@ -138,32 +138,17 @@
   margin-bottom: var(--space-6);
 }
 
-.admin-form label {
-  display: block;
-  font-weight: var(--font-weight-semibold);
+/* Form styles now handled by unified 02-forms.css */
+
+/* Admin-specific form overrides */
+.admin-form .form-label {
   color: var(--color-gray-700);
-  margin-bottom: var(--space-2);
 }
 
-.admin-form .form-control {
-  width: 100%;
-  padding: var(--space-3);
-  border: var(--border-width-1) solid var(--color-gray-300);
-  border-radius: var(--radius-sm);
-  font-size: var(--font-size-base);
-  transition: border-color var(--transition-default);
-}
-
-.admin-form .form-control:focus {
-  outline: none;
+.admin-form .form-input:focus,
+.admin-form .form-select:focus {
   border-color: var(--color-info-500);
   box-shadow: 0 0 0 3px var(--color-info-50);
-}
-
-.admin-form .form-help {
-  margin-top: var(--space-2);
-  font-size: var(--font-size-sm);
-  color: var(--color-gray-500);
 }
 
 .admin-form .error-messages {
@@ -185,42 +170,11 @@
   padding-left: var(--space-6);
 }
 
+/* Button styles now handled by unified 01-buttons.css */
 .admin-form .form-actions {
   display: flex;
   gap: var(--space-4);
   margin-top: var(--space-8);
-}
-
-.admin-form .btn-primary {
-  padding: var(--space-3) var(--space-6);
-  background-color: var(--color-info-500);
-  color: var(--color-text-inverse);
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-medium);
-  cursor: pointer;
-  transition: background-color var(--transition-default);
-}
-
-.admin-form .btn-primary:hover {
-  background-color: var(--color-info-600);
-}
-
-.admin-form .btn-secondary {
-  padding: var(--space-3) var(--space-6);
-  background-color: var(--color-gray-200);
-  color: var(--color-gray-700);
-  text-decoration: none;
-  border-radius: var(--radius-sm);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-medium);
-  transition: background-color var(--transition-default);
-  display: inline-block;
-}
-
-.admin-form .btn-secondary:hover {
-  background-color: var(--color-gray-300);
 }
 
 /* Empty state */

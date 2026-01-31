@@ -32,12 +32,8 @@
         </div>
       </div>
       <div class="form-row">
-        <div class="form-group">
-          <%= date_input_field form: f, field_name: :start_date, label_text: "Start Date:", value: @start_date %>
-        </div>
-        <div class="form-group">
-          <%= date_input_field form: f, field_name: :end_date, label_text: "End Date (optional):", value: @end_date %>
-        </div>
+        <%= date_input_field form: f, field_name: :start_date, label_text: "Start Date:", value: @start_date %>
+        <%= date_input_field form: f, field_name: :end_date, label_text: "End Date (optional):", value: @end_date %>
       </div>
       <div class="quick-filters">
         <span class="quick-filter-label">Quick Select:</span>

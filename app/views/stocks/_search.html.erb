@@ -3,7 +3,7 @@
     <%= f.text_field :search,
         value: @search_query,
         placeholder: "Search by symbol or name...",
-        class: "search-input",
+        class: "form-input search-input",
         autocomplete: "off" %>
     <% if @search_query.present? %>
       <%= link_to "Clear", stocks_path, class: "btn btn-outline-secondary", data: { turbo_frame: "stocks_content" } %>

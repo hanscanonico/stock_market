@@ -43,70 +43,17 @@
   gap: var(--space-5);
 }
 
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
+/* Form styles now handled by unified 02-forms.css */
 
-.form-label {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-secondary);
-}
-
-.form-hint {
-  font-size: var(--font-size-xs);
-  color: var(--color-text-light);
-  font-weight: var(--font-weight-normal);
-}
-
-.form-input {
-  padding: var(--input-padding-y) var(--input-padding-x);
-  border: var(--input-border-width) solid var(--input-border-color);
-  border-radius: var(--input-border-radius);
-  font-size: var(--input-font-size);
-  transition: all var(--transition-slow);
-  outline: none;
-}
-
-.form-input:focus {
-  border-color: var(--input-border-color-focus);
-  box-shadow: 0 0 0 3px var(--color-primary-50);
-}
-
-.form-input::placeholder {
-  color: var(--color-text-disabled);
-}
-
-.form-group-checkbox {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.form-checkbox {
-  width: var(--space-5);
-  height: var(--space-5);
-  accent-color: var(--color-primary-500);
-}
-
-.form-checkbox-label {
-  font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
-  cursor: pointer;
-}
-
-.form-notice {
+/* Auth-specific form notice override */
+.auth-form .form-notice {
   background: var(--color-warning-100);
-  border: var(--border-width-1) solid var(--color-warning-500);
-  border-radius: var(--radius-default);
-  padding: var(--space-3) var(--space-4);
-  font-size: var(--font-size-sm);
+  border-color: var(--color-warning-500);
   color: var(--color-warning-800);
 }
 
-.form-actions {
+/* Auth-specific form actions spacing */
+.auth-form .form-actions {
   margin-top: var(--space-2);
 }
 

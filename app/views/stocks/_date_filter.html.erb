@@ -4,13 +4,13 @@
       <%= date_input_field form: f, field_name: :start_date, label_text: "Start Date:", value: @start_date %>
       <%= date_input_field form: f, field_name: :end_date, label_text: "End Date:", value: @end_date %>
       <div class="date-input-group">
-        <%= f.label :compare_with, "Compare with:", class: "date-label" %>
-        <%= f.select :compare_with, 
+        <%= f.label :compare_with, "Compare with:", class: "form-label" %>
+        <%= f.select :compare_with,
             options_from_collection_for_select(@stocks, :id, :processed_name, @compare_with_id),
             { include_blank: "None" },
-            { class: "date-input compare-select" } %>
+            { class: "form-select compare-select" } %>
       </div>
-      <%= f.submit "Apply", class: "apply-btn" %>
+      <%= f.submit "Apply", class: "btn btn-primary" %>
     </div>
     <div class="quick-filters">
       <span class="quick-filter-label">Quick Select:</span>

@@ -38,41 +38,19 @@
   gap: var(--space-5);
 }
 
-.form-group {
+/* Ensure form-row has proper gap in simulation form */
+.simulation-form .form-row {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  flex-wrap: wrap;
+  gap: var(--space-6);
 }
 
-.form-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-5);
+.simulation-form .form-row > .form-group {
+  flex: 1 1 45%;
+  min-width: 200px;
 }
 
-.form-label {
-  color: var(--color-text-secondary);
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-base);
-}
-
-.form-select,
-.form-input {
-  padding: var(--input-padding-y) var(--input-padding-x);
-  border: var(--border-width-1) solid var(--color-border-light);
-  border-radius: var(--input-border-radius);
-  font-size: var(--input-font-size);
-  font-family: inherit;
-  transition: all var(--transition-slow);
-  background: var(--input-bg);
-}
-
-.form-select:focus,
-.form-input:focus {
-  outline: none;
-  border-color: var(--color-primary-500);
-  box-shadow: 0 0 0 3px var(--color-primary-50);
-}
+/* Form styles now handled by unified 02-forms.css */
 
 /* Simulate button styles now handled by unified 01-buttons.css */
 

@@ -19,21 +19,10 @@
   align-items: center;
 }
 
+/* Input styles now handled by unified 02-forms.css */
+/* Search-specific override for flex layout */
 .search-input {
   flex: 1;
-  padding: var(--input-padding-y) var(--space-5);
-  border: var(--input-border-width) solid var(--color-border-default);
-  border-radius: var(--input-border-radius);
-  font-size: var(--input-font-size);
-  color: var(--color-gray-700);
-  transition: all var(--transition-slow);
-  background: var(--input-bg);
-}
-
-.search-input:focus {
-  outline: none;
-  border-color: var(--color-primary-500);
-  box-shadow: 0 0 0 3px var(--color-primary-50);
 }
 
 /* Button styles now handled by unified 01-buttons.css */

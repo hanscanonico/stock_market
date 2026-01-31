@@ -40,9 +40,9 @@
         </div>
       <% end %>
 
-      <div class="form-field">
-        <%= form.label :custom_name, "Custom Name" %>
-        <%= form.text_field :custom_name, placeholder: "Leave blank to use default name", class: "form-control" %>
+      <div class="form-group">
+        <%= form.label :custom_name, "Custom Name", class: "form-label" %>
+        <%= form.text_field :custom_name, placeholder: "Leave blank to use default name", class: "form-input" %>
         <p class="form-help">
           The custom name will be displayed instead of "<%= @stock.name %>" throughout the app.
           Leave blank to revert to the default name.
@@ -50,8 +50,8 @@
       </div>
 
       <div class="form-actions">
-        <%= form.submit "Update Stock", class: "btn-primary" %>
-        <%= link_to "Cancel", admin_stocks_path, class: "btn-secondary" %>
+        <%= form.submit "Update Stock", class: "btn btn-info" %>
+        <%= link_to "Cancel", admin_stocks_path, class: "btn btn-secondary" %>
       </div>
     <% end %>
   </div>
