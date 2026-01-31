@@ -74,28 +74,7 @@
   margin: var(--space-3) 0 var(--space-5) 0;
 }
 
-.view-chart-btn {
-  display: inline-block;
-  background: var(--gradient-primary);
-  color: var(--color-text-inverse);
-  text-decoration: none;
-  padding: var(--space-3) var(--space-6);
-  border-radius: var(--btn-border-radius);
-  font-weight: var(--btn-font-weight);
-  font-size: var(--font-size-sm);
-  transition: all var(--transition-slow);
-  border: none;
-  cursor: pointer;
-  text-align: center;
-}
-
-.view-chart-btn:hover {
-  background: var(--gradient-primary-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-primary);
-  color: var(--color-text-inverse);
-  text-decoration: none;
-}
+/* View chart button styles now handled by unified 01-buttons.css */
 
 /* Empty State */
 .empty-state {
@@ -161,27 +140,7 @@
   margin: 0;
 }
 
-.back-btn {
-  display: inline-block;
-  background: transparent;
-  color: var(--color-gray-600);
-  text-decoration: none;
-  padding: var(--space-3) var(--space-5);
-  border: var(--border-width-2) solid var(--color-gray-600);
-  border-radius: var(--radius-default);
-  font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-sm);
-  transition: all var(--transition-slow);
-  white-space: nowrap;
-}
-
-.back-btn:hover {
-  background: var(--color-gray-600);
-  color: var(--color-text-inverse);
-  text-decoration: none;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
-}
+/* Back button styles now handled by unified 01-buttons.css */
 
 /* Chart Container */
 .chart-container {
@@ -219,38 +178,7 @@
   gap: var(--space-2);
 }
 
-.chart-btn {
-  padding: var(--space-2) var(--space-4);
-  background: transparent;
-  color: var(--color-primary-500);
-  border: var(--border-width-2) solid var(--color-primary-500);
-  border-radius: var(--radius-default);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  cursor: pointer;
-  transition: all var(--transition-slow);
-}
-
-.chart-btn:hover {
-  background: var(--color-primary-500);
-  color: var(--color-text-inverse);
-  transform: translateY(-1px);
-}
-
-.chart-btn.active {
-  background: var(--color-primary-500);
-  color: var(--color-text-inverse);
-}
-
-.chart-btn.reset-btn {
-  border-color: var(--color-text-light);
-  color: var(--color-text-light);
-}
-
-.chart-btn.reset-btn:hover {
-  background: var(--color-text-light);
-  color: var(--color-text-inverse);
-}
+/* Chart button styles now handled by unified 01-buttons.css */
 
 .chart-body {
   padding: var(--space-8);

@@ -36,44 +36,7 @@
   box-shadow: 0 0 0 3px var(--color-primary-50);
 }
 
-.search-submit-btn {
-  padding: var(--space-3) var(--space-6);
-  background: var(--gradient-primary);
-  color: var(--color-text-inverse);
-  border: none;
-  border-radius: var(--btn-border-radius);
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-base);
-  cursor: pointer;
-  transition: all var(--transition-slow);
-  white-space: nowrap;
-}
-
-.search-submit-btn:hover {
-  background: var(--gradient-primary-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-primary);
-}
-
-.search-clear-btn {
-  padding: var(--space-3) var(--space-5);
-  background: transparent;
-  color: var(--color-gray-600);
-  text-decoration: none;
-  border: var(--border-width-2) solid var(--color-gray-600);
-  border-radius: var(--btn-border-radius);
-  font-weight: var(--font-weight-medium);
-  font-size: var(--font-size-sm);
-  transition: all var(--transition-slow);
-  white-space: nowrap;
-}
-
-.search-clear-btn:hover {
-  background: var(--color-gray-600);
-  color: var(--color-text-inverse);
-  text-decoration: none;
-  transform: translateY(-2px);
-}
+/* Button styles now handled by unified 01-buttons.css */
 
 .search-results-header {
   display: flex;
@@ -121,8 +84,7 @@
   }
 
   .search-input,
-  .search-submit-btn,
-  .search-clear-btn {
+  .search-input-group .btn {
     width: 100%;
   }
 

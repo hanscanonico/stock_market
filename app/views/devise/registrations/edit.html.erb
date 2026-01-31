@@ -44,7 +44,7 @@
       </div>
 
       <div class="form-actions">
-        <%= f.submit "Save changes", class: "auth-btn" %>
+        <%= f.submit "Save changes", class: "btn btn-primary btn-block" %>
       </div>
     <% end %>
 
@@ -53,9 +53,9 @@
     <div class="danger-zone">
       <h3 class="danger-title">Danger Zone</h3>
       <p class="danger-text">Once you delete your account, there is no going back.</p>
-      <%= button_to "Delete my account", registration_path(resource_name), 
-          method: :delete, 
-          class: "auth-btn auth-btn-danger",
+      <%= button_to "Delete my account", registration_path(resource_name),
+          method: :delete,
+          class: "btn btn-danger btn-block",
           data: { turbo_confirm: "Are you sure you want to delete your account? This action cannot be undone." } %>
     </div>
 

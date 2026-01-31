@@ -58,10 +58,10 @@
       <% end %>
       <% if simulation_limit_reached? %>
         <div class="simulate-btn-wrapper" title="Sign up for an account to continue using investment simulations.">
-          <%= f.submit "Calculate", class: "simulate-btn", disabled: true %>
+          <%= f.submit "Calculate", class: "btn btn-primary btn-lg", disabled: true %>
         </div>
       <% else %>
-        <%= f.submit "Calculate", class: "simulate-btn" %>
+        <%= f.submit "Calculate", class: "btn btn-primary btn-lg" %>
       <% end %>
     <% end %>
   </div>

@@ -17,10 +17,10 @@
         <% if user_signed_in? %>
           <span class="navbar-user"><%= current_user.email %></span>
           <%= link_to "Account", edit_user_registration_path, class: "navbar-link" %>
-          <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "navbar-btn navbar-btn-outline" %>
+          <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "btn btn-outline btn-sm" %>
         <% else %>
           <%= link_to "Sign in", new_user_session_path, class: "navbar-link" %>
-          <%= link_to "Sign up", new_user_registration_path, class: "navbar-btn" %>
+          <%= link_to "Sign up", new_user_registration_path, class: "btn btn-primary btn-sm" %>
         <% end %>
       </div>
     </div>

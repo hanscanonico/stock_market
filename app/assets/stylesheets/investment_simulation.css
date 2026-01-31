@@ -74,37 +74,12 @@
   box-shadow: 0 0 0 3px var(--color-primary-50);
 }
 
-.simulate-btn {
-  background: var(--gradient-primary);
-  color: var(--color-text-inverse);
-  border: none;
-  padding: var(--space-4) var(--space-8);
-  border-radius: var(--btn-border-radius);
-  font-weight: var(--font-weight-semibold);
-  font-size: var(--font-size-base);
-  cursor: pointer;
-  transition: all var(--transition-slow);
+/* Simulate button styles now handled by unified 01-buttons.css */
+
+/* Position adjustment for submit button in simulation form */
+.simulation-form .btn {
   align-self: flex-start;
   margin-top: var(--space-3);
-}
-
-.simulate-btn:hover {
-  background: var(--gradient-primary-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-primary);
-}
-
-.simulate-btn:disabled {
-  background: var(--color-text-disabled);
-  cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
-}
-
-.simulate-btn:disabled:hover {
-  background: var(--color-text-disabled);
-  transform: none;
-  box-shadow: none;
 }
 
 /* Simulation Limit Notice */

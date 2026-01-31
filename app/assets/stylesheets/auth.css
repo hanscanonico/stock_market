@@ -110,33 +110,7 @@
   margin-top: var(--space-2);
 }
 
-.auth-btn {
-  width: 100%;
-  padding: var(--space-4) var(--space-6);
-  background: var(--gradient-primary);
-  color: var(--color-text-inverse);
-  border: none;
-  border-radius: var(--btn-border-radius);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
-  cursor: pointer;
-  transition: all var(--transition-slow);
-}
-
-.auth-btn:hover {
-  background: var(--gradient-primary-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-primary);
-}
-
-.auth-btn-danger {
-  background: var(--gradient-danger);
-}
-
-.auth-btn-danger:hover {
-  background: var(--gradient-danger-hover);
-  box-shadow: var(--shadow-error);
-}
+/* Auth button styles now handled by unified 01-buttons.css */
 
 .auth-divider {
   border: none;
