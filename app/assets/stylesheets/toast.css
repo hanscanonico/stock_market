@@ -54,6 +54,6 @@
 
 .toast span {
   display: block;
-  font-size: 0.95rem;
+  font-size: var(--font-size-base);
   line-height: var(--line-height-normal);
 }

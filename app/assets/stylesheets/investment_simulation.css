@@ -53,7 +53,7 @@
 .form-label {
   color: var(--color-text-secondary);
   font-weight: var(--font-weight-semibold);
-  font-size: 0.95rem;
+  font-size: var(--font-size-base);
 }
 
 .form-select,
@@ -156,7 +156,7 @@
   color: var(--color-text-inverse);
   text-decoration: none;
   transform: translateY(-2px);
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+  box-shadow: var(--shadow-primary-sm);
 }
 
 /* Amount Quick Select */
@@ -196,7 +196,7 @@
   background: var(--color-primary-500);
   color: var(--color-text-inverse);
   transform: translateY(-2px);
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+  box-shadow: var(--shadow-primary-sm);
 }
 
 /* Active state via :has() for checked radio */
@@ -217,7 +217,7 @@
 }
 
 .custom-amount-input {
-  width: 100px;
+  width: var(--space-20);
   padding: var(--space-2) var(--space-3);
   border: var(--border-width-1) solid var(--color-border-light);
   border-radius: var(--radius-sm);
@@ -235,7 +235,8 @@
 /* When custom is selected, style the input differently */
 .amount-btn:has(input[type="radio"]:checked) .custom-amount-input {
   border-color: var(--color-text-inverse);
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--color-bg-primary);
+  opacity: 0.9;
 }
 
 /* Results Card */
@@ -270,7 +271,7 @@
 .simulation-period {
   color: var(--color-text-muted);
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--font-size-base);
 }
 
 .results-grid {
@@ -351,7 +352,7 @@
 .detail-label {
   color: var(--color-text-muted);
   font-weight: var(--font-weight-semibold);
-  font-size: 0.95rem;
+  font-size: var(--font-size-base);
 }
 
 .detail-value {
@@ -413,7 +414,7 @@
   }
 
   .chart-container {
-    height: 300px;
+    height: var(--space-24);
   }
 }
 
@@ -461,7 +462,7 @@
 .difference-label {
   color: var(--color-text-muted);
   font-weight: var(--font-weight-semibold);
-  font-size: 0.95rem;
+  font-size: var(--font-size-base);
 }
 
 .difference-value {

@@ -4,7 +4,7 @@
   background: var(--color-bg-primary);
   border: var(--border-width-1) solid var(--color-border-light);
   border-radius: var(--card-border-radius);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--shadow-soft);
   padding: var(--space-5);
   margin-bottom: var(--space-6);
 }
@@ -52,7 +52,7 @@
 .search-results-header p {
   margin: 0;
   color: var(--color-gray-700);
-  font-size: 0.95rem;
+  font-size: var(--font-size-base);
 }
 
 .search-results-header strong {

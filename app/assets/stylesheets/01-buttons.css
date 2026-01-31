@@ -221,7 +221,7 @@
 .btn-info:hover {
   background: var(--color-info-600);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+  box-shadow: var(--shadow-info);
 }
 
 .btn-info:active {

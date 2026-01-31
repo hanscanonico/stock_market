@@ -28,10 +28,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 40px;
-  height: 40px;
+  min-width: var(--space-10);
+  height: var(--space-10);
   padding: 0 var(--space-3);
-  font-size: 0.95rem;
+  font-size: var(--font-size-base);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
   border-radius: var(--radius-default);
@@ -65,7 +65,7 @@
   color: var(--color-text-inverse);
   border-color: var(--color-primary-600);
   font-weight: var(--font-weight-semibold);
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+  box-shadow: var(--shadow-primary-sm);
   cursor: default;
   pointer-events: none;
 }
@@ -128,12 +128,12 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%233498db' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 10px center;
-  min-width: 80px;
+  min-width: var(--space-16);
 }
 
 .pagy-items-select:hover {
   border-color: var(--color-primary-500);
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.2);
+  box-shadow: var(--shadow-primary-sm);
 }
 
 .pagy-items-select:focus {
@@ -155,7 +155,7 @@
 
 .admin-panel .pagy-items-select:hover {
   border-color: var(--color-info-500);
-  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.15);
+  box-shadow: var(--shadow-primary-focus);
 }
 
 .admin-panel .pagy-items-select:focus {
@@ -182,8 +182,8 @@
 .admin-panel .pagy-nav span,
 .admin-panel .pagy a,
 .admin-panel .pagy span {
-  min-width: 38px;
-  height: 38px;
+  min-width: var(--space-10);
+  height: var(--space-10);
   font-size: var(--font-size-sm);
   border-radius: var(--radius-default);
 }
@@ -202,7 +202,7 @@
   color: var(--color-text-inverse);
   border-color: var(--color-info-500);
   transform: translateY(-1px);
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  box-shadow: var(--shadow-info);
 }
 
 /* Admin current page */
@@ -213,7 +213,7 @@
   background: var(--color-info-500);
   color: var(--color-text-inverse);
   border-color: var(--color-info-600);
-  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.25);
+  box-shadow: var(--shadow-info-sm);
   cursor: default;
   pointer-events: none;
 }

@@ -35,7 +35,7 @@
   margin-top: var(--space-4);
   color: var(--color-info-500);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: var(--font-size-base);
 }
 
 .back-link:hover {
@@ -97,7 +97,7 @@
 /* Admin Form */
 
 .admin-form-container {
-  max-width: 800px;
+  max-width: 50rem;
   background: var(--color-bg-primary);
   border-radius: var(--radius-default);
   box-shadow: var(--shadow-sm);
@@ -120,7 +120,7 @@
 
 .stock-info dl {
   display: grid;
-  grid-template-columns: 150px 1fr;
+  grid-template-columns: var(--space-24) 1fr;
   gap: var(--space-3);
 }
 
