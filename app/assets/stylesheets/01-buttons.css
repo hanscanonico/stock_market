@@ -238,7 +238,6 @@
   padding: var(--space-2) var(--space-4);
   font-size: var(--font-size-sm);
   min-height: 36px;
-  border-radius: var(--radius-default);
 }
 
 /* Large Button */
@@ -556,7 +555,6 @@
   padding: var(--space-2) var(--space-4);
   font-size: var(--font-size-sm);
   min-height: 36px;
-  border-radius: var(--radius-default);
 }
 
 .btn-sync.btn-sync-sm .spinner {

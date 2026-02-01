@@ -1,7 +1,10 @@
 <% loading = symbol_data[:loading] || false %>
 <div class="stock-actions">
   <% if symbol_data[:synced] %>
-    <%= link_to "Edit", edit_admin_stock_path(symbol_data[:stock_id]), class: "btn btn-info btn-sm" %>
+    <%= button_to "Edit",
+        edit_admin_stock_path(symbol_data[:stock_id]),
+        method: :get,
+        class: "btn btn-info btn-sm" %>
     <%= button_to "Sync",
         sync_single_admin_stocks_path,
         method: :post,
