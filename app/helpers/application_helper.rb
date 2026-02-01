@@ -29,26 +29,41 @@ module ApplicationHelper
            field_value: value
   end
 
-  def quick_select_links(path_helper:, base_params: {})
-    links = QUICK_SELECT_OPTIONS.map do |option|
-      params = base_params.merge(
-        start_date: option[:period].ago.to_date,
-        end_date: Date.current
-      )
-      link_to option[:label], send(path_helper, params), class: "quick-btn"
+  def quick_select_buttons
+    today = Date.current.iso8601
+
+    buttons = QUICK_SELECT_OPTIONS.map do |option|
+      content_tag(:button, option[:label],
+                  type: "button",
+                  class: "quick-btn",
+                  data: {
+                    action: "quick-select#select",
+                    start_date: option[:period].ago.to_date.iso8601,
+                    end_date: today
+                  })
     end
 
     # Add YTD
-    ytd_params = base_params.merge(
-      start_date: Date.current.beginning_of_year,
-      end_date: Date.current
-    )
-    links << link_to("YTD", send(path_helper, ytd_params), class: "quick-btn")
+    buttons << content_tag(:button, "YTD",
+                           type: "button",
+                           class: "quick-btn",
+                           data: {
+                             action: "quick-select#select",
+                             start_date: Date.current.beginning_of_year.iso8601,
+                             end_date: today
+                           })
 
-    # Add All
-    links << link_to("All", send(path_helper, base_params), class: "quick-btn")
+    # Add All (empty dates)
+    buttons << content_tag(:button, "All",
+                           type: "button",
+                           class: "quick-btn",
+                           data: {
+                             action: "quick-select#select",
+                             start_date: "",
+                             end_date: ""
+                           })
 
-    safe_join(links, " ")
+    safe_join(buttons, " ")
   end
 
   def pagy_items_per_page_select(pagy, item_name: "items", extra_params: {}, turbo_frame: nil)

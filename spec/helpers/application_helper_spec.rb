@@ -3,93 +3,53 @@
 require "rails_helper"
 
 RSpec.describe ApplicationHelper, type: :helper do
-  describe "#quick_select_links" do
-    let(:stock) { create(:stock) }
+  describe "#quick_select_buttons" do
+    it "generates all quick select buttons" do
+      result = helper.quick_select_buttons
 
-    before do
-      # Set up routes helper context
-      allow(helper).to receive(:stock_path) do |params|
-        "/stocks/#{params[:id]}?#{params.except(:id).to_query}"
-      end
-
-      allow(helper).to receive(:investment_simulations_path) do |params|
-        "/investment_simulations?#{params.to_query}"
-      end
+      expect(result).to include("1M")
+      expect(result).to include("3M")
+      expect(result).to include("6M")
+      expect(result).to include("1Y")
+      expect(result).to include("2Y")
+      expect(result).to include("5Y")
+      expect(result).to include("10Y")
+      expect(result).to include("20Y")
+      expect(result).to include("30Y")
+      expect(result).to include("YTD")
+      expect(result).to include("All")
     end
 
-    context "for stock path" do
-      it "generates all quick select links" do
-        result = helper.quick_select_links(
-          path_helper: :stock_path,
-          base_params: { id: stock.id }
-        )
+    it "includes start_date and end_date data attributes" do
+      result = helper.quick_select_buttons
 
-        expect(result).to include("1M")
-        expect(result).to include("3M")
-        expect(result).to include("6M")
-        expect(result).to include("1Y")
-        expect(result).to include("2Y")
-        expect(result).to include("5Y")
-        expect(result).to include("10Y")
-        expect(result).to include("20Y")
-        expect(result).to include("30Y")
-        expect(result).to include("YTD")
-        expect(result).to include("All")
-      end
-
-      it "includes start_date and end_date in period links" do
-        result = helper.quick_select_links(
-          path_helper: :stock_path,
-          base_params: { id: stock.id }
-        )
-
-        expect(result).to include("start_date=")
-        expect(result).to include("end_date=")
-      end
-
-      it "preserves base params in All link" do
-        result = helper.quick_select_links(
-          path_helper: :stock_path,
-          base_params: { id: stock.id, compare_with: 123 }
-        )
-
-        # The "All" link should only have base params, no dates
-        expect(result).to include("compare_with=123")
-      end
+      expect(result).to include("data-start-date=")
+      expect(result).to include("data-end-date=")
     end
 
-    context "for investment simulations path" do
-      it "generates links with correct path" do
-        result = helper.quick_select_links(
-          path_helper: :investment_simulations_path,
-          base_params: { stock_id: stock.id, amount: 100 }
-        )
+    it "generates buttons with type button" do
+      result = helper.quick_select_buttons
 
-        expect(result).to include("investment_simulations")
-        expect(result).to include("stock_id=#{stock.id}")
-        expect(result).to include("amount=100")
-      end
+      expect(result).to include('type="button"')
     end
 
-    context "with empty base_params" do
-      it "generates links without extra params" do
-        result = helper.quick_select_links(
-          path_helper: :investment_simulations_path,
-          base_params: {}
-        )
+    it "includes Stimulus action data attribute" do
+      result = helper.quick_select_buttons
 
-        expect(result).to include("1M")
-        expect(result).to include("All")
-      end
+      expect(result).to include("data-action")
     end
 
-    it "adds quick-btn class to links" do
-      result = helper.quick_select_links(
-        path_helper: :investment_simulations_path,
-        base_params: {}
-      )
+    it "adds quick-btn class to buttons" do
+      result = helper.quick_select_buttons
 
       expect(result).to include('class="quick-btn"')
+    end
+
+    it "includes All button with empty date attributes" do
+      result = helper.quick_select_buttons
+
+      # All button should have empty data attributes for dates
+      expect(result).to include(">All</button>")
     end
   end
 

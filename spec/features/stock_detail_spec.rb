@@ -66,14 +66,14 @@ RSpec.describe "Stock Detail View", type: :feature do
       expect(page).to have_button("Apply")
     end
 
-    it "displays quick select links" do
+    it "displays quick select buttons" do
       visit stock_path(stock)
 
       expect(page).to have_content("Quick Select:")
-      expect(page).to have_link("1M")
-      expect(page).to have_link("3M")
-      expect(page).to have_link("YTD")
-      expect(page).to have_link("All")
+      expect(page).to have_button("1M")
+      expect(page).to have_button("3M")
+      expect(page).to have_button("YTD")
+      expect(page).to have_button("All")
     end
 
     it "filters data by date range" do
