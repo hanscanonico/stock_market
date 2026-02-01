@@ -1,5 +1,5 @@
 <% loading = symbol_data[:loading] || false %>
-<div class="stock-actions">
+<div id="stock_row_<%= symbol_data[:symbol] %>_actions" class="stock-actions">
   <% if symbol_data[:synced] %>
     <%= button_to "Edit",
         edit_admin_stock_path(symbol_data[:stock_id]),
@@ -18,13 +18,9 @@
           turbo: true,
         } %>
   <% elsif loading %>
-    <button
-      type="button"
-      class="btn btn-secondary btn-sm loading"
-      disabled
-    >
-      <span>Syncing...</span>
-    </button>
+    <div class="stock-actions-loader">
+      <span class="spinner"></span>
+    </div>
   <% else %>
     <%= button_to "Sync",
         sync_single_admin_stocks_path,
