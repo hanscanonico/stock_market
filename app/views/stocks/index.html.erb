@@ -10,7 +10,7 @@
           <p class="stock-data-count">
             <%= pluralize(stock.stock_values_count, 'data point') %>
           </p>
-          <%= button_to "View Chart", stock_path(stock), class: "btn btn-primary btn-sm", data: { turbo_frame: "_top" } %>
+          <%= button_to "View Chart", stock_path(stock), method: :get, class: "btn btn-primary btn-sm", data: { turbo_frame: "_top" } %>
         </div>
       <% end %>
     </div>
