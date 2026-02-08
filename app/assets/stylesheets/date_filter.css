@@ -90,6 +90,11 @@
   box-shadow: var(--shadow-primary-sm);
 }
 
+.quick-btn:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+}
+
 /* Responsive Design for Date Filter */
 @media (max-width: 768px) {
   .date-filter-container {

@@ -57,3 +57,9 @@
   font-size: var(--font-size-base);
   line-height: var(--line-height-normal);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}

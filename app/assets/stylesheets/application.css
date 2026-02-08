@@ -5,6 +5,12 @@
  * in app/views/layouts/application.html.erb
  */
 
+/* Body reset */
+body {
+  margin: 0;
+  padding: 0;
+}
+
 /* Flash messages */
 .flash-notice,
 .flash-alert {

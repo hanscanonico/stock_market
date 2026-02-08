@@ -119,6 +119,10 @@
   --color-border-dark: #d1d5db;
   --color-border-focus: var(--color-primary-500);
 
+  /* Icon Colors (URL-encoded for SVG data URIs) */
+  --icon-color-default: %236b7280;
+  --icon-color-focus: %233498db;
+
   /* ==========================================
    * GRADIENTS
    * ========================================== */

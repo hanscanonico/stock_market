@@ -10,12 +10,6 @@
   margin-bottom: var(--space-4);
 }
 
-.admin-header h1 {
-  font-size: var(--font-size-2xl);
-  color: var(--color-gray-800);
-  margin: 0;
-}
-
 /* Admin Tabs Navigation */
 
 .admin-tabs {
@@ -264,13 +258,7 @@
   border: var(--border-width-2) solid var(--color-gray-200);
   border-top-color: var(--color-primary-500);
   border-radius: var(--radius-full);
-  animation: spin 0.8s linear infinite;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+  animation: btn-spin 0.8s linear infinite;
 }
 
 /* Admin Toolbar (filters + actions) */
