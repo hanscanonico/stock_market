@@ -12,11 +12,13 @@
   </div>
   <div class="admin-filters">
     <%= form_with url: admin_stocks_path, method: :get, data: { turbo_frame: "admin_stocks_content" } do |f| %>
-      <label for="category">Filter by category:</label>
-      <%= f.select :category, 
-          options_for_select([["All Categories", "all"]] + @categories.map { |c| [c.titleize, c] }, @selected_category),
-          {},
-          { id: "category", onchange: "this.form.requestSubmit()" } %>
+      <div class="form-group">
+        <label for="category" class="form-label">Filter by category</label>
+        <%= f.select :category,
+            options_for_select([["All Categories", "all"]] + @categories.map { |c| [c.titleize, c] }, @selected_category),
+            {},
+            { id: "category", class: "form-select", onchange: "this.form.requestSubmit()" } %>
+      </div>
     <% end %>
   </div>
   <%= turbo_frame_tag "admin_stocks_content" do %>

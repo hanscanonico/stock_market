@@ -103,9 +103,8 @@ class InvestmentSimulationCalculator
 
   def price_for_date(date)
     # First try exact date match from preloaded data
-    if stock_values_by_date[date]
-      return stock_values_by_date[date].close
-    end
+
+    return stock_values_by_date[date].close if stock_values_by_date[date]
 
     # Fall back to closest date before using binary search on sorted array
     closest = stock_values_sorted.reverse.find { |sv| sv.date <= date }
