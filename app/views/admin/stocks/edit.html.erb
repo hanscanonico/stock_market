@@ -2,9 +2,10 @@
 
 <div class="admin-panel">
   <div class="admin-header">
-    <h1>Edit Stock: <%= @stock.symbol %></h1>
-    <%= link_to "← Back to Admin Panel", admin_stocks_path, class: "back-link" %>
+    <h1>Admin Panel</h1>
   </div>
+  <%= render "admin/shared/admin_tabs" %>
+  <%= link_to "← Back to Symbol List", admin_stocks_path, class: "back-link" %>
 
   <div class="admin-form-container">
     <div class="stock-info">

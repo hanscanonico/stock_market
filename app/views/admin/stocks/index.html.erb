@@ -2,24 +2,22 @@
 <%= turbo_stream_from "stocks" %>
 <div class="admin-panel">
   <div class="admin-header">
-    <div class="admin-header-content">
-      <div>
-        <h1>Admin Panel - Symbol Management</h1>
-        <p>Manage and sync all defined stock symbols, indexes, crypto, and more</p>
-      </div>
-      <%= render "bulk_sync_button", syncing: false %>
-    </div>
+    <h1>Admin Panel</h1>
   </div>
-  <div class="admin-filters">
-    <%= form_with url: admin_stocks_path, method: :get, data: { turbo_frame: "admin_stocks_content" } do |f| %>
-      <div class="form-group">
-        <label for="category" class="form-label">Filter by category</label>
-        <%= f.select :category,
-            options_for_select([["All Categories", "all"]] + @categories.map { |c| [c.titleize, c] }, @selected_category),
-            {},
-            { id: "category", class: "form-select", onchange: "this.form.requestSubmit()" } %>
-      </div>
-    <% end %>
+  <%= render "admin/shared/admin_tabs" %>
+  <div class="admin-toolbar">
+    <div class="admin-filters">
+      <%= form_with url: admin_stocks_path, method: :get, data: { turbo_frame: "admin_stocks_content" } do |f| %>
+        <div class="form-group">
+          <label for="category" class="form-label">Filter by category</label>
+          <%= f.select :category,
+              options_for_select([["All Categories", "all"]] + @categories.map { |c| [c.titleize, c] }, @selected_category),
+              {},
+              { id: "category", class: "form-select", onchange: "this.form.requestSubmit()" } %>
+        </div>
+      <% end %>
+    </div>
+    <%= render "bulk_sync_button", syncing: false %>
   </div>
   <%= turbo_frame_tag "admin_stocks_content" do %>
     <div class="admin-stocks-table">
