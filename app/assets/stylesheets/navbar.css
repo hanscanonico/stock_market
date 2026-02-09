@@ -11,18 +11,11 @@
 }
 
 .navbar-container {
-  max-width: var(--container-max-width);
-  margin: 0 auto;
-  padding: 0 var(--space-5);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   height: var(--navbar-height);
 }
 
 .navbar-brand {
-  display: flex;
-  align-items: center;
+  /* Layout handled by utility classes */
 }
 
 .navbar-logo {
@@ -50,15 +43,11 @@
 }
 
 .navbar-menu {
-  display: flex;
-  align-items: center;
-  gap: var(--space-8);
+  /* Layout handled by utility classes */
 }
 
 .navbar-nav {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
+  /* Layout handled by utility classes */
 }
 
 .navbar-link {
@@ -105,9 +94,7 @@
 }
 
 .navbar-auth {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
+  /* Layout handled by utility classes */
 }
 
 /* Navbar button styles now handled by unified 01-buttons.css */

@@ -1,6 +1,6 @@
 <%= form_with url: stock_path(@stock), method: :get, class: "date-filter-form", data: { turbo_frame: "stock_content", controller: "quick-select" } do |f| %>
-  <div class="filter-section">
-    <div class="date-inputs">
+  <div class="filter-section flex flex-col gap-5">
+    <div class="date-inputs flex items-end flex-wrap gap-6">
       <%= date_input_field form: f, field_name: :start_date, label_text: "Start Date:", value: @start_date %>
       <%= date_input_field form: f, field_name: :end_date, label_text: "End Date:", value: @end_date %>
       <div class="date-input-group">
@@ -12,7 +12,7 @@
       </div>
       <%= f.submit "Apply", class: "btn btn-primary" %>
     </div>
-    <div class="quick-filters">
+    <div class="quick-filters flex items-center flex-wrap gap-3">
       <span class="quick-filter-label">Quick Select:</span>
       <%= quick_select_buttons %>
     </div>

@@ -1,4 +1,4 @@
-<div class="stock-dashboard">
+<div class="stock-dashboard container">
   <div class="search-container">
     <%= render "search" %>
   </div>
@@ -15,7 +15,7 @@
       <% end %>
     </div>
     <% if @stocks.empty? %>
-      <div class="empty-state">
+      <div class="empty-state text-center">
         <% if @search_query.present? %>
           <h4>No stocks found</h4>
           <p>No stocks match your search "<%= @search_query %>"</p>

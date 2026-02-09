@@ -2,8 +2,6 @@
 
 /* Base Styles */
 .stock-dashboard {
-  max-width: var(--container-max-width);
-  margin: 0 auto;
   padding: var(--space-5);
   font-family: var(--font-family-sans);
 }
@@ -82,7 +80,6 @@
   border: var(--border-width-1) solid var(--color-border-default);
   border-radius: var(--card-border-radius);
   padding: var(--space-10);
-  text-align: center;
   margin-top: var(--space-10);
 }
 
@@ -110,19 +107,13 @@
 
 /* Stock Detail Page */
 .stock-detail {
-  max-width: var(--container-max-width);
-  margin: 0 auto;
   padding: var(--space-5);
   font-family: var(--font-family-sans);
 }
 
 .stock-header {
-  display: flex;
-  justify-content: space-between;
   align-items: flex-start;
   margin-bottom: var(--space-8);
-  flex-wrap: wrap;
-  gap: var(--space-5);
   padding-bottom: var(--space-5);
   border-bottom: var(--border-width-2) solid var(--color-bg-tertiary);
 }
@@ -159,11 +150,7 @@
 }
 
 .chart-title-section {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-4);
+  /* Layout handled by utility classes */
 }
 
 .chart-title {
@@ -223,9 +210,6 @@
 }
 
 .stat-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-5);
   align-items: start;
 }
 
@@ -247,9 +231,6 @@
 }
 
 .comparison-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-5);
   margin-bottom: var(--space-5);
 }
 
@@ -286,9 +267,6 @@
 }
 
 .comparison-stat-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   padding: var(--space-3);
   background: var(--color-bg-primary);
   border-radius: var(--radius-default);

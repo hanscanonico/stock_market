@@ -14,8 +14,6 @@
 }
 
 .search-input-group {
-  display: flex;
-  gap: var(--space-3);
   align-items: center;
 }
 
@@ -28,9 +26,6 @@
 /* Button styles now handled by unified 01-buttons.css */
 
 .search-results-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   padding: var(--space-4) var(--space-5);
   background: var(--gradient-bg-light);
   border: var(--border-width-1) solid var(--color-border-default);

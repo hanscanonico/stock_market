@@ -1,6 +1,6 @@
 <% content_for :title, "Edit Stock - #{@stock.symbol}" %>
 
-<div class="admin-panel">
+<div class="admin-panel container-wide">
   <div class="admin-header">
     <h1>Admin Panel</h1>
   </div>
@@ -50,7 +50,7 @@
         </p>
       </div>
 
-      <div class="form-actions">
+      <div class="form-actions flex gap-4">
         <%= form.button "Update Stock", class: "btn btn-info" %>
         <%= button_to "Cancel", admin_stocks_path, class: "btn btn-secondary" %>
       </div>

@@ -1,8 +1,6 @@
 /* Admin Panel Styles */
 
 .admin-panel {
-  max-width: var(--container-max-width-lg);
-  margin: 0 auto;
   padding: var(--space-8);
 }
 
@@ -199,8 +197,6 @@
 
 /* Button styles now handled by unified 01-buttons.css */
 .admin-form .form-actions {
-  display: flex;
-  gap: var(--space-4);
   margin-top: var(--space-8);
 }
 
@@ -208,7 +204,6 @@
 
 .admin-panel .empty-state {
   padding: var(--space-12) var(--space-8);
-  text-align: center;
   color: var(--color-gray-500);
 }
 
@@ -263,10 +258,6 @@
 
 /* Admin Toolbar (filters + actions) */
 .admin-toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
 

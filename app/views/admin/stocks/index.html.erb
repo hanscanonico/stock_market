@@ -1,11 +1,11 @@
 <% content_for :title, "Admin Panel - Symbols" %>
 <%= turbo_stream_from "stocks" %>
-<div class="admin-panel">
+<div class="admin-panel container-wide">
   <div class="admin-header">
     <h1>Admin Panel</h1>
   </div>
   <%= render "admin/shared/admin_tabs" %>
-  <div class="admin-toolbar">
+  <div class="admin-toolbar flex flex-between items-start gap-4">
     <div class="admin-filters">
       <%= form_with url: admin_stocks_path, method: :get, data: { turbo_frame: "admin_stocks_content" } do |f| %>
         <div class="form-group">
@@ -37,7 +37,7 @@
         </tbody>
       </table>
       <% if @symbols.empty? %>
-        <div class="empty-state">
+        <div class="empty-state text-center">
           <h4>No symbols found</h4>
           <p>Try adjusting your filters</p>
         </div>

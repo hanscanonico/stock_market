@@ -1,9 +1,9 @@
-<div class="investment-simulation-page">
+<div class="investment-simulation-page container">
   <h1>Investment Simulation</h1>
   <div class="simulation-form-card">
     <h2>Simulate Your Investment</h2>
     <%= form_with url: investment_simulations_path, method: :get, class: "simulation-form", data: { turbo_frame: "simulation_results", controller: "quick-select" } do |f| %>
-      <div class="form-row">
+      <div class="form-row flex flex-wrap gap-6">
         <div class="form-group">
           <%= f.label :stock_id, "Select Stock:", class: "form-label" %>
           <%= f.select :stock_id, 
@@ -19,7 +19,7 @@
               { class: "form-select" } %>
         </div>
       </div>
-      <div class="form-row">
+      <div class="form-row flex flex-wrap gap-6">
         <div class="form-group">
           <%= f.label :amount, "Investment Amount ($):", class: "form-label" %>
           <%= amount_quick_select(current_amount: @amount) %>
@@ -31,7 +31,7 @@
           { class: "form-select"} %>
         </div>
       </div>
-      <div class="form-row">
+      <div class="form-row flex flex-wrap gap-6">
         <%= date_input_field form: f, field_name: :start_date, label_text: "Start Date:", value: @start_date %>
         <%= date_input_field form: f, field_name: :end_date, label_text: "End Date (optional):", value: @end_date %>
       </div>
@@ -73,7 +73,7 @@
           From <%= @result[:start_date].strftime("%B %Y") %> to <%= @result[:end_date].strftime("%B %Y") %>
         </p>
       </div>
-      <div class="results-grid">
+      <div class="results-grid grid grid-auto gap-5">
         <div class="result-card">
           <div class="result-label">Total Invested</div>
           <div class="result-value">$<%= number_with_delimiter(@result[:total_invested].round(2)) %></div>
@@ -98,7 +98,7 @@
       <% if @comparison_stock && @result[:comparison] %>
         <div class="comparison-section">
           <h4 class="comparison-title">Comparison Stock Results</h4>
-          <div class="results-grid">
+          <div class="results-grid grid grid-auto gap-5">
             <div class="result-card">
               <div class="result-label">Total Invested</div>
               <div class="result-value">$<%= number_with_delimiter(@result[:comparison][:total_invested].round(2)) %></div>
@@ -122,14 +122,14 @@
           </div>
           <div class="comparison-difference">
             <h5>Performance Difference</h5>
-            <div class="difference-stats">
-              <div class="difference-item">
+            <div class="difference-stats flex flex-col gap-3">
+              <div class="difference-item flex flex-between items-center">
                 <span class="difference-label">Return Difference:</span>
                 <span class="difference-value <%= return_difference_class(@result, @result[:comparison]) %>">
                   <%= formatted_return_difference(@result, @result[:comparison]) %>
                 </span>
               </div>
-              <div class="difference-item">
+              <div class="difference-item flex flex-between items-center">
                 <span class="difference-label">Value Difference:</span>
                 <span class="difference-value <%= value_difference_class(@result, @result[:comparison]) %>">
                   <%= formatted_value_difference(@result, @result[:comparison]) %>
@@ -139,24 +139,24 @@
           </div>
         </div>
       <% end %>
-      <div class="results-details">
-        <div class="detail-row">
+      <div class="results-details flex flex-col gap-3">
+        <div class="detail-row flex flex-between items-center">
           <span class="detail-label">Investment Frequency:</span>
           <span class="detail-value"><%= @result[:frequency].capitalize %></span>
         </div>
-        <div class="detail-row">
+        <div class="detail-row flex flex-between items-center">
           <span class="detail-label">Number of Investments:</span>
           <span class="detail-value"><%= number_with_delimiter(@result[:investment_count]) %></span>
         </div>
-        <div class="detail-row">
+        <div class="detail-row flex flex-between items-center">
           <span class="detail-label">Total Shares:</span>
           <span class="detail-value"><%= number_with_delimiter(@result[:total_shares].round(4)) %></span>
         </div>
-        <div class="detail-row">
+        <div class="detail-row flex flex-between items-center">
           <span class="detail-label">Average Purchase Price:</span>
           <span class="detail-value">$<%= sprintf("%.2f", @result[:average_price]) %></span>
         </div>
-        <div class="detail-row">
+        <div class="detail-row flex flex-between items-center">
           <span class="detail-label">Final Price:</span>
           <span class="detail-value">$<%= sprintf("%.2f", @result[:final_price]) %></span>
         </div>

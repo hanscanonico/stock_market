@@ -1,5 +1,5 @@
 <%= form_with url: stocks_path, method: :get, class: "search-form", data: { turbo_frame: "stocks_content" } do |f| %>
-  <div class="search-input-group">
+  <div class="search-input-group flex flex-wrap gap-3">
     <%= f.text_field :search,
         value: @search_query,
         placeholder: "Search by symbol or name...",
@@ -13,7 +13,7 @@
 <% end %>
 
 <% if @search_query.present? %>
-  <div class="search-results-header">
+  <div class="search-results-header flex flex-between items-center flex-wrap gap-3">
     <p>Found <strong><%= @stocks.count %></strong> <%= pluralize(@stocks.count, 'stock') %> matching "<%= @search_query %>"</p>
     <%= link_to "Show all stocks", stocks_path, class: "show-all-link", data: { turbo_frame: "stocks_content" } %>
   </div>

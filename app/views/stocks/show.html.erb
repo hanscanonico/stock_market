@@ -1,5 +1,5 @@
-<div class="stock-detail">
-  <div class="stock-header">
+<div class="stock-detail container">
+  <div class="stock-header flex flex-between flex-wrap gap-5">
     <div class="stock-info">
       <h1><%= @stock.name %></h1>
       <p class="stock-meta">
@@ -21,7 +21,7 @@
        data-stock-chart-type-value="line"
        data-stock-chart-options-value="<%= @chart_options.to_json %>">
     <div class="chart-header">
-      <div class="chart-title-section">
+      <div class="chart-title-section flex flex-between items-center flex-wrap gap-4">
         <h5 class="chart-title">Price Chart</h5>
         <div class="btn-group-spaced">
           <button type="button" class="btn btn-outline btn-sm active" data-action="click->stock-chart#changeType" data-chart-type="line">Line</button>
@@ -45,7 +45,7 @@
           <h6 class="stat-title">Comparison: <%= @stock.symbol %> vs <%= @comparison_stock.symbol %></h6>
         </div>
         <div class="stat-body">
-          <div class="comparison-row">
+          <div class="comparison-row grid grid-2 gap-5">
             <div class="comparison-item">
               <div class="comparison-label"><strong><%= @stock.name %></strong></div>
               <div class="comparison-value">
@@ -67,7 +67,7 @@
           <div class="comparison-divider"></div>
 
           <div class="comparison-stats">
-            <div class="comparison-stat-item">
+            <div class="comparison-stat-item flex flex-between items-center">
               <div class="comparison-stat-label">Performance Difference:</div>
               <div class="comparison-stat-value">
                 <span class="<%= comparison_value_class(@comparison_stats[:difference][:performance]) %>">
@@ -75,7 +75,7 @@
                 </span>
               </div>
             </div>
-            <div class="comparison-stat-item">
+            <div class="comparison-stat-item flex flex-between items-center">
               <div class="comparison-stat-label">Current Price Difference:</div>
               <div class="comparison-stat-value">
                 <span class="<%= comparison_value_class(@comparison_stats[:difference][:price]) %>">
@@ -104,7 +104,7 @@
         </div>
         <div class="stat-body">
           <% latest = @stock_values.last %>
-          <div class="stat-row">
+          <div class="stat-row grid grid-2 gap-5">
             <div class="stat-labels">
               <strong>Date:</strong><br>
               <strong>Open:</strong><br>
@@ -133,7 +133,7 @@
         </div>
         <div class="stat-body">
           <% if @price_stats %>
-            <div class="stat-row">
+            <div class="stat-row grid grid-2 gap-5">
               <div class="stat-labels">
                 <strong>First Price:</strong><br>
                 <strong>Last Price:</strong><br>

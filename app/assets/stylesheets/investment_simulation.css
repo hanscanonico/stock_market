@@ -1,8 +1,6 @@
 /* Investment Simulation Page Styles */
 
 .investment-simulation-page {
-  max-width: var(--container-max-width);
-  margin: 0 auto;
   padding: var(--space-5);
   font-family: var(--font-family-sans);
 }
@@ -38,12 +36,7 @@
   gap: var(--space-5);
 }
 
-/* Ensure form-row has proper gap in simulation form */
-.simulation-form .form-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-6);
-}
+/* form-row layout handled by utility classes */
 
 .simulation-form .form-row > .form-group {
   flex: 1 1 45%;
@@ -216,9 +209,6 @@
 }
 
 .results-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: var(--space-5);
   margin-bottom: var(--space-6);
 }
 
@@ -273,15 +263,9 @@
   background: var(--color-bg-secondary);
   border-radius: var(--radius-default);
   padding: var(--space-5);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
 }
 
 .detail-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   padding: var(--space-2) 0;
   border-bottom: var(--border-width-1) solid var(--color-border-light);
 }
@@ -388,15 +372,10 @@
 }
 
 .difference-stats {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  /* Layout handled by utility classes */
 }
 
 .difference-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   padding: var(--space-2) 0;
 }
 
