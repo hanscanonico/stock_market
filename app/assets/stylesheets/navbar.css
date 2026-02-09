@@ -101,12 +101,8 @@
 
 .navbar-user {
   color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
   max-width: var(--space-24);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* Typography handled by utility classes: text-sm font-medium truncate */
 }
 
 /* Responsive Design */

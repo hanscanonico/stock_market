@@ -36,7 +36,7 @@
         <%= date_input_field form: f, field_name: :end_date, label_text: "End Date (optional):", value: @end_date %>
       </div>
       <div class="quick-filters">
-        <span class="quick-filter-label">Quick Select:</span>
+        <span class="quick-filter-label text-sm font-semibold">Quick Select:</span>
         <%= quick_select_buttons %>
       </div>
       <% unless user_signed_in? %>
@@ -141,24 +141,24 @@
       <% end %>
       <div class="results-details flex flex-col gap-3">
         <div class="detail-row flex flex-between items-center">
-          <span class="detail-label">Investment Frequency:</span>
-          <span class="detail-value"><%= @result[:frequency].capitalize %></span>
+          <span class="detail-label font-semibold">Investment Frequency:</span>
+          <span class="detail-value font-semibold"><%= @result[:frequency].capitalize %></span>
         </div>
         <div class="detail-row flex flex-between items-center">
-          <span class="detail-label">Number of Investments:</span>
-          <span class="detail-value"><%= number_with_delimiter(@result[:investment_count]) %></span>
+          <span class="detail-label font-semibold">Number of Investments:</span>
+          <span class="detail-value font-semibold"><%= number_with_delimiter(@result[:investment_count]) %></span>
         </div>
         <div class="detail-row flex flex-between items-center">
-          <span class="detail-label">Total Shares:</span>
-          <span class="detail-value"><%= number_with_delimiter(@result[:total_shares].round(4)) %></span>
+          <span class="detail-label font-semibold">Total Shares:</span>
+          <span class="detail-value font-semibold"><%= number_with_delimiter(@result[:total_shares].round(4)) %></span>
         </div>
         <div class="detail-row flex flex-between items-center">
-          <span class="detail-label">Average Purchase Price:</span>
-          <span class="detail-value">$<%= sprintf("%.2f", @result[:average_price]) %></span>
+          <span class="detail-label font-semibold">Average Purchase Price:</span>
+          <span class="detail-value font-semibold">$<%= sprintf("%.2f", @result[:average_price]) %></span>
         </div>
         <div class="detail-row flex flex-between items-center">
-          <span class="detail-label">Final Price:</span>
-          <span class="detail-value">$<%= sprintf("%.2f", @result[:final_price]) %></span>
+          <span class="detail-label font-semibold">Final Price:</span>
+          <span class="detail-value font-semibold">$<%= sprintf("%.2f", @result[:final_price]) %></span>
         </div>
       </div>
     </div>

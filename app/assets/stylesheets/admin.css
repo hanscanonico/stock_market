@@ -108,13 +108,12 @@
 
 .admin-stocks-table .stock-symbol {
   color: var(--color-info-800);
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-base);
+  /* Typography handled by utility classes: font-mono font-bold */
 }
 
 .admin-stocks-table .text-muted {
   color: var(--color-gray-400);
-  font-style: italic;
+  /* font-style: italic handled by .italic utility class */
 }
 
 /* Edit button styles now handled by unified 01-buttons.css */

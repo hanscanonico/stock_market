@@ -276,14 +276,14 @@
 
 .detail-label {
   color: var(--color-text-muted);
-  font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-base);
+  /* font-weight handled by .font-semibold utility class */
 }
 
 .detail-value {
   color: var(--color-text-primary);
-  font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-base);
+  /* font-weight handled by .font-semibold utility class */
 }
 
 /* Responsive Design */

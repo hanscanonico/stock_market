@@ -54,10 +54,9 @@
 }
 
 .quick-filter-label {
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
   color: var(--color-gray-600);
   margin-right: var(--space-2);
+  /* Typography handled by utility classes: text-sm font-semibold */
 }
 
 .quick-btn {
