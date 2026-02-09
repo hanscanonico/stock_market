@@ -11,23 +11,11 @@ body {
   padding: 0;
 }
 
-/* Flash messages */
-.flash-notice,
-.flash-alert {
-  padding: var(--space-3) var(--space-5);
+/* Flash message overrides - uses .alert from 04-components.css */
+body > .alert {
+  border-radius: 0;
   margin: 0;
-  text-align: center;
-  font-weight: var(--font-weight-medium);
-}
-
-.flash-notice {
-  background-color: var(--color-success-100);
-  color: var(--color-success-800);
-  border-bottom: var(--border-width-1) solid var(--color-success-200);
-}
-
-.flash-alert {
-  background-color: var(--color-error-50);
-  color: var(--color-error-800);
-  border-bottom: var(--border-width-1) solid var(--color-error-200);
+  border-left: none;
+  border-right: none;
+  border-top: none;
 }

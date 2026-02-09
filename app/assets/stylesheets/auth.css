@@ -59,11 +59,7 @@
 
 /* Auth button styles now handled by unified 01-buttons.css */
 
-.auth-divider {
-  border: none;
-  border-top: var(--border-width-1) solid var(--color-border-light);
-  margin: var(--space-6) 0;
-}
+/* .auth-divider replaced by .divider from 04-components.css */
 
 .auth-section-title {
   font-size: var(--font-size-lg);

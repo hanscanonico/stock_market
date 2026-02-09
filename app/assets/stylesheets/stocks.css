@@ -95,15 +95,7 @@
   font-size: var(--font-size-base);
 }
 
-.empty-state code {
-  background: var(--color-bg-secondary);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-family-mono);
-  font-size: var(--font-size-sm);
-  color: var(--color-code);
-  border: var(--border-width-1) solid var(--color-border-default);
-}
+/* .empty-state code styles handled by .code from 04-components.css */
 
 /* Stock Detail Page */
 .stock-detail {
@@ -253,11 +245,7 @@
   font-weight: var(--font-weight-bold);
 }
 
-.comparison-divider {
-  height: var(--border-width-1);
-  background: linear-gradient(90deg, transparent, var(--color-border-default), transparent);
-  margin: var(--space-5) 0;
-}
+/* .comparison-divider replaced by .divider .divider-gradient from 04-components.css */
 
 .comparison-stats {
   display: grid;

@@ -20,10 +20,10 @@
   <body>
     <%= render "shared/navbar" %>
     <% if notice.present? %>
-      <div class="flash-notice"><%= notice %></div>
+      <div class="alert alert-success text-center"><%= notice %></div>
     <% end %>
     <% if alert.present? %>
-      <div class="flash-alert"><%= alert %></div>
+      <div class="alert alert-error text-center"><%= alert %></div>
     <% end %>
     <%= yield %>
   </body>
