@@ -14,10 +14,6 @@
   height: var(--navbar-height);
 }
 
-.navbar-brand {
-  /* Layout handled by utility classes */
-}
-
 .navbar-logo {
   text-decoration: none;
   color: var(--color-text-primary);
@@ -40,14 +36,6 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-.navbar-menu {
-  /* Layout handled by utility classes */
-}
-
-.navbar-nav {
-  /* Layout handled by utility classes */
 }
 
 .navbar-link {
@@ -93,16 +81,9 @@
   background-color: transparent;
 }
 
-.navbar-auth {
-  /* Layout handled by utility classes */
-}
-
-/* Navbar button styles now handled by unified 01-buttons.css */
-
 .navbar-user {
   color: var(--color-text-muted);
   max-width: var(--space-24);
-  /* Typography handled by utility classes: text-sm font-medium truncate */
 }
 
 /* Responsive Design */

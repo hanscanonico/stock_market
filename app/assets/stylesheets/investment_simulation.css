@@ -36,18 +36,11 @@
   gap: var(--space-5);
 }
 
-/* form-row layout handled by utility classes */
-
 .simulation-form .form-row > .form-group {
   flex: 1 1 45%;
   min-width: 200px;
 }
 
-/* Form styles now handled by unified 02-forms.css */
-
-/* Simulate button styles now handled by unified 01-buttons.css */
-
-/* Position adjustment for submit button in simulation form */
 .simulation-form .btn {
   align-self: flex-start;
   margin-top: var(--space-3);
@@ -91,8 +84,6 @@
   color: var(--color-error-600);
 }
 
-/* Quick Filters - styles inherited from date_filter.css */
-
 /* Amount Quick Select */
 .amount-quick-select {
   display: flex;
@@ -102,7 +93,6 @@
   align-items: center;
 }
 
-/* Hide the radio button */
 .amount-btn input[type="radio"] {
   position: absolute;
   opacity: 0;
@@ -133,7 +123,6 @@
   box-shadow: var(--shadow-primary-sm);
 }
 
-/* Active state via :has() for checked radio */
 .amount-btn:has(input[type="radio"]:checked) {
   background: var(--color-primary-500);
   color: var(--color-text-inverse);
@@ -145,7 +134,6 @@
   border-color: var(--color-primary-600);
 }
 
-/* Custom amount input styling */
 .amount-custom-label {
   padding: var(--space-1) var(--space-3);
 }
@@ -166,7 +154,6 @@
   box-shadow: 0 0 0 2px var(--color-primary-50);
 }
 
-/* When custom is selected, style the input differently */
 .amount-btn:has(input[type="radio"]:checked) .custom-amount-input {
   border-color: var(--color-text-inverse);
   background: var(--color-bg-primary);
@@ -277,43 +264,11 @@
 .detail-label {
   color: var(--color-text-muted);
   font-size: var(--font-size-base);
-  /* font-weight handled by .font-semibold utility class */
 }
 
 .detail-value {
   color: var(--color-text-primary);
   font-size: var(--font-size-base);
-  /* font-weight handled by .font-semibold utility class */
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-  .investment-simulation-page {
-    padding: var(--space-4);
-  }
-
-  .simulation-form-card,
-  .simulation-results-card {
-    padding: var(--space-6);
-  }
-
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-
-  .results-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .result-value {
-    font-size: var(--font-size-2xl);
-  }
-}
-
-@media (max-width: 480px) {
-  .results-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Chart Card */
@@ -331,16 +286,6 @@
   margin-bottom: var(--space-6);
   font-size: var(--font-size-3xl);
   font-weight: var(--font-weight-semibold);
-}
-
-@media (max-width: 768px) {
-  .simulation-chart-card {
-    padding: var(--space-6);
-  }
-
-  .chart-container {
-    height: var(--space-24);
-  }
 }
 
 /* Comparison Section */
@@ -371,10 +316,6 @@
   font-weight: var(--font-weight-semibold);
 }
 
-.difference-stats {
-  /* Layout handled by utility classes */
-}
-
 .difference-item {
   padding: var(--space-2) 0;
 }
@@ -398,7 +339,37 @@
   color: var(--color-error-600);
 }
 
+/* Responsive */
 @media (max-width: 768px) {
+  .investment-simulation-page {
+    padding: var(--space-4);
+  }
+
+  .simulation-form-card,
+  .simulation-results-card {
+    padding: var(--space-6);
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .result-value {
+    font-size: var(--font-size-2xl);
+  }
+
+  .simulation-chart-card {
+    padding: var(--space-6);
+  }
+
+  .chart-container {
+    height: var(--space-24);
+  }
+
   .comparison-section {
     margin-top: var(--space-6);
     padding-top: var(--space-6);
@@ -408,5 +379,11 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-1);
+  }
+}
+
+@media (max-width: 480px) {
+  .results-grid {
+    grid-template-columns: 1fr;
   }
 }

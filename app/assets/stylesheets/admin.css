@@ -9,7 +9,6 @@
 }
 
 /* Admin Tabs Navigation */
-
 .admin-tabs {
   display: flex;
   gap: var(--space-1);
@@ -68,7 +67,6 @@
 }
 
 /* Admin Table */
-
 .admin-stocks-table {
   background: var(--color-bg-primary);
   border-radius: var(--radius-default);
@@ -108,18 +106,13 @@
 
 .admin-stocks-table .stock-symbol {
   color: var(--color-info-800);
-  /* Typography handled by utility classes: font-mono font-bold */
 }
 
 .admin-stocks-table .text-muted {
   color: var(--color-gray-400);
-  /* font-style: italic handled by .italic utility class */
 }
 
-/* Edit button styles now handled by unified 01-buttons.css */
-
 /* Admin Form */
-
 .admin-form-container {
   max-width: 50rem;
   background: var(--color-bg-primary);
@@ -162,9 +155,6 @@
   margin-bottom: var(--space-6);
 }
 
-/* Form styles now handled by unified 02-forms.css */
-
-/* Admin-specific form overrides */
 .admin-form .form-label {
   color: var(--color-gray-700);
 }
@@ -194,13 +184,11 @@
   padding-left: var(--space-6);
 }
 
-/* Button styles now handled by unified 01-buttons.css */
 .admin-form .form-actions {
   margin-top: var(--space-8);
 }
 
 /* Empty state */
-
 .admin-panel .empty-state {
   padding: var(--space-12) var(--space-8);
   color: var(--color-gray-500);
@@ -220,24 +208,19 @@
   font-size: var(--font-size-sm);
 }
 
-/* Sync button styles now handled by unified 01-buttons.css */
-
 /* Stock Actions Container */
-
 .stock-actions {
   display: flex;
   align-items: center;
   gap: var(--space-3);
 }
 
-/* Reset form styling from button_to helper */
 .stock-actions form {
   margin: 0;
   padding: 0;
   display: inline-flex;
 }
 
-/* Centered loader for syncing state */
 .stock-actions-loader {
   display: flex;
   justify-content: center;
@@ -246,9 +229,7 @@
   padding: var(--space-2) 0;
 }
 
-/* .spinner styles handled by 04-components.css */
-
-/* Admin Toolbar (filters + actions) */
+/* Admin Toolbar */
 .admin-toolbar {
   margin-bottom: var(--space-6);
 }

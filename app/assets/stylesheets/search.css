@@ -17,13 +17,9 @@
   align-items: center;
 }
 
-/* Input styles now handled by unified 02-forms.css */
-/* Search-specific override for flex layout */
 .search-input {
   flex: 1;
 }
-
-/* Button styles now handled by unified 01-buttons.css */
 
 .search-results-header {
   padding: var(--space-4) var(--space-5);
@@ -57,7 +53,7 @@
   text-decoration: underline;
 }
 
-/* Responsive Design for Search */
+/* Responsive */
 @media (max-width: 768px) {
   .search-container {
     padding: var(--space-4);

@@ -43,23 +43,15 @@
   gap: var(--space-5);
 }
 
-/* Form styles now handled by unified 02-forms.css */
-
-/* Auth-specific form notice override */
 .auth-form .form-notice {
   background: var(--color-warning-100);
   border-color: var(--color-warning-500);
   color: var(--color-warning-800);
 }
 
-/* Auth-specific form actions spacing */
 .auth-form .form-actions {
   margin-top: var(--space-2);
 }
-
-/* Auth button styles now handled by unified 01-buttons.css */
-
-/* .auth-divider replaced by .divider from 04-components.css */
 
 .auth-section-title {
   font-size: var(--font-size-lg);
