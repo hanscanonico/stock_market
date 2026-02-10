@@ -6,19 +6,19 @@ module StockComparisonHelper
   end
 
   def formatted_percent_change(value)
-    sprintf("%+.2f", value)
+    format("%+.2f", value)
   end
 
   def formatted_price_difference(value)
-    "$#{sprintf('%+.2f', value)}"
+    "$#{format('%+.2f', value)}"
   end
 
   def comparison_winner_text(stock, comparison_stock, performance_difference)
     return nil if performance_difference.abs <= 0.01
 
-    diff_abs = sprintf("%.2f", performance_difference.abs)
+    diff_abs = format("%.2f", performance_difference.abs)
 
-    if performance_difference > 0
+    if performance_difference.positive?
       "#{stock.name} outperformed #{comparison_stock.name} by #{diff_abs}%"
     else
       "#{comparison_stock.name} outperformed #{stock.name} by #{diff_abs}%"

@@ -151,10 +151,6 @@
   margin: 0;
 }
 
-.admin-form .form-field {
-  margin-bottom: var(--space-6);
-}
-
 .admin-form .form-label {
   color: var(--color-gray-700);
 }
@@ -250,4 +246,13 @@
 
 .admin-filters .form-select {
   width: 100%;
+}
+
+/* Stock Row Cells */
+.admin-stocks-table .last-synced {
+  white-space: nowrap;
+}
+
+.admin-stocks-table .values-count {
+  text-align: right;
 }

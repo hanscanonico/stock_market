@@ -46,6 +46,12 @@
   margin-top: var(--space-3);
 }
 
+.simulate-btn-wrapper {
+  align-self: flex-start;
+  margin-top: var(--space-3);
+  cursor: not-allowed;
+}
+
 /* Simulation Limit Notice */
 .simulation-limit-notice {
   background: var(--color-bg-secondary);

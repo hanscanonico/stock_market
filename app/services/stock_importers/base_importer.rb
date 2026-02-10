@@ -58,7 +58,11 @@ module StockImporters
       @import_stats[:imported] += 1
 
       # Progress indicator
-      Rails.logger.debug "Imported #{@import_stats[:imported]} records..." if (@import_stats[:imported] % 1000).zero?
+      if (@import_stats[:imported] % 1000).zero?
+        Rails.logger.debug do
+          "Imported #{@import_stats[:imported]} records..."
+        end
+      end
 
       stock_value
     rescue StandardError => e

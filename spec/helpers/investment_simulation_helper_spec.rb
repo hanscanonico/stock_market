@@ -51,7 +51,7 @@ RSpec.describe InvestmentSimulationHelper do
   end
 
   describe "#value_difference" do
-    let(:main_result) { { final_value: 10000.0 } }
+    let(:main_result) { { final_value: 10_000.0 } }
     let(:comparison_result) { { final_value: 8000.0 } }
 
     it "calculates value difference" do

@@ -20,7 +20,7 @@ RSpec.describe StockImporters::CsvImporter do
 
       let(:file_path) { create_temp_csv(csv_content) }
 
-      after { File.delete(file_path) if File.exist?(file_path) }
+      after { FileUtils.rm_f(file_path) }
 
       it "creates stock record" do
         importer = described_class.new(
@@ -95,7 +95,7 @@ RSpec.describe StockImporters::CsvImporter do
 
       let(:file_path) { create_temp_csv(csv_content) }
 
-      after { File.delete(file_path) if File.exist?(file_path) }
+      after { FileUtils.rm_f(file_path) }
 
       it "handles uppercase headers" do
         importer = described_class.new(
@@ -133,7 +133,7 @@ RSpec.describe StockImporters::CsvImporter do
 
       let(:file_path) { create_temp_csv(csv_content) }
 
-      after { File.delete(file_path) if File.exist?(file_path) }
+      after { FileUtils.rm_f(file_path) }
 
       it "uses custom column mapping" do
         importer = described_class.new(
@@ -161,7 +161,7 @@ RSpec.describe StockImporters::CsvImporter do
 
       let(:file_path) { create_temp_csv(csv_content) }
 
-      after { File.delete(file_path) if File.exist?(file_path) }
+      after { FileUtils.rm_f(file_path) }
 
       it "skips duplicate records" do
         # First import
@@ -197,7 +197,7 @@ RSpec.describe StockImporters::CsvImporter do
 
       let(:file_path) { create_temp_csv(csv_content) }
 
-      after { File.delete(file_path) if File.exist?(file_path) }
+      after { FileUtils.rm_f(file_path) }
 
       it "skips rows with invalid dates" do
         importer = described_class.new(
@@ -236,7 +236,7 @@ RSpec.describe StockImporters::CsvImporter do
 
       let(:file_path) { create_temp_csv(csv_content) }
 
-      after { File.delete(file_path) if File.exist?(file_path) }
+      after { FileUtils.rm_f(file_path) }
 
       it "raises ArgumentError for missing columns" do
         importer = described_class.new(
@@ -260,7 +260,7 @@ RSpec.describe StockImporters::CsvImporter do
 
       let(:file_path) { create_temp_csv(csv_content) }
 
-      after { File.delete(file_path) if File.exist?(file_path) }
+      after { FileUtils.rm_f(file_path) }
 
       it "imports dividends and stock splits" do
         importer = described_class.new(
@@ -290,7 +290,7 @@ RSpec.describe StockImporters::CsvImporter do
 
       let(:file_path) { create_temp_csv(csv_content) }
 
-      after { File.delete(file_path) if File.exist?(file_path) }
+      after { FileUtils.rm_f(file_path) }
 
       it "works as a class method" do
         described_class.call(
@@ -309,7 +309,7 @@ RSpec.describe StockImporters::CsvImporter do
   describe "#default_column_mapping" do
     let(:file_path) { create_temp_csv("Date,Open,High,Low,Close,Volume\n2024-01-01,100,105,95,100,1000") }
 
-    after { File.delete(file_path) if File.exist?(file_path) }
+    after { FileUtils.rm_f(file_path) }
 
     it "includes mappings for various casing styles" do
       importer = described_class.new(

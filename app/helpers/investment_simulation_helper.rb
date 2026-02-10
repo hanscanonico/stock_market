@@ -12,7 +12,7 @@ module InvestmentSimulationHelper
 
   def formatted_return_percent(value)
     sign = value >= 0 ? "+" : ""
-    "#{sign}#{sprintf('%.2f', value)}%"
+    "#{sign}#{format('%.2f', value)}%"
   end
 
   def return_difference(main_result, comparison_result)
