@@ -1,0 +1,66 @@
+<div class="simulation-results-card">
+  <h2>Simulation Results</h2>
+  <div class="results-header">
+    <h3>
+      <%= @stock.name %> (<%= @stock.symbol %>)
+      <% if @comparison_stock && @result[:comparison] %>
+        vs <%= @comparison_stock.name %> (<%= @comparison_stock.symbol %>)
+      <% end %>
+    </h3>
+    <p class="simulation-period">
+      From <%= @result[:start_date].strftime("%B %Y") %> to <%= @result[:end_date].strftime("%B %Y") %>
+    </p>
+  </div>
+  <%= render "result_cards", result: @result %>
+  <% if @comparison_stock && @result[:comparison] %>
+    <div class="comparison-section">
+      <h4 class="comparison-title">Comparison Stock Results</h4>
+      <%= render "result_cards", result: @result[:comparison] %>
+      <div class="comparison-difference">
+        <h5>Performance Difference</h5>
+        <div class="flex flex-col gap-3">
+          <div class="difference-item flex flex-between items-center">
+            <span class="difference-label">Return Difference:</span>
+            <span class="difference-value <%= return_difference_class(@result, @result[:comparison]) %>">
+              <%= formatted_return_difference(@result, @result[:comparison]) %>
+            </span>
+          </div>
+          <div class="difference-item flex flex-between items-center">
+            <span class="difference-label">Value Difference:</span>
+            <span class="difference-value <%= value_difference_class(@result, @result[:comparison]) %>">
+              <%= formatted_value_difference(@result, @result[:comparison]) %>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+  <div class="results-details flex flex-col gap-3">
+    <div class="detail-row flex flex-between items-center">
+      <span class="detail-label font-semibold">Investment Frequency:</span>
+      <span class="detail-value font-semibold"><%= @result[:frequency].capitalize %></span>
+    </div>
+    <div class="detail-row flex flex-between items-center">
+      <span class="detail-label font-semibold">Number of Investments:</span>
+      <span class="detail-value font-semibold"><%= number_with_delimiter(@result[:investment_count]) %></span>
+    </div>
+    <div class="detail-row flex flex-between items-center">
+      <span class="detail-label font-semibold">Total Shares:</span>
+      <span class="detail-value font-semibold"><%= number_with_delimiter(@result[:total_shares].round(4)) %></span>
+    </div>
+    <div class="detail-row flex flex-between items-center">
+      <span class="detail-label font-semibold">Average Purchase Price:</span>
+      <span class="detail-value font-semibold">$<%= sprintf("%.2f", @result[:average_price]) %></span>
+    </div>
+    <div class="detail-row flex flex-between items-center">
+      <span class="detail-label font-semibold">Final Price:</span>
+      <span class="detail-value font-semibold">$<%= sprintf("%.2f", @result[:final_price]) %></span>
+    </div>
+  </div>
+</div>
+<% if @chart_data && @chart_data[:labels].any? %>
+  <div class="simulation-chart-card">
+    <h2>Investment Growth Chart</h2>
+    <%= render "shared/chart", chart_data: @chart_data, chart_options: @chart_options %>
+  </div>
+<% end %>

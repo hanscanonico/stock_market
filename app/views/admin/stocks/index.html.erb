@@ -43,17 +43,7 @@
         </div>
       <% end %>
     </div>
-    <%# Pagination controls %>
-    <% if @pagy.pages > 1 %>
-      <div class="pagination">
-        <%== pagy_nav(@pagy, pagy_id: 'pagy-nav', link_extra: '', page_param: :page, params: { category: @selected_category }) %>
-        <%= pagy_items_per_page_select(@pagy, item_name: 'symbols', extra_params: { category: @selected_category }, turbo_frame: "admin_stocks_content") %>
-      </div>
-    <% else %>
-      <div class="pagination">
-        <%= pagy_items_per_page_select(@pagy, item_name: 'symbols', extra_params: { category: @selected_category }, turbo_frame: "admin_stocks_content") %>
-      </div>
-    <% end %>
+    <%= render "shared/pagination", pagy: @pagy, item_name: "symbols", extra_params: { category: @selected_category }, turbo_frame: "admin_stocks_content", container_class: "pagination" %>
   <% end %>
   <div id="toast_container" class="toast-container"></div>
 </div>

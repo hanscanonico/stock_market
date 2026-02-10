@@ -3,7 +3,7 @@
     <div class="stock-info">
       <h1><%= @stock.name %></h1>
       <p class="stock-meta">
-        <strong>Symbol:</strong> <%= @stock.symbol %> | 
+        <strong>Symbol:</strong> <%= @stock.symbol %> |
         <strong>Data Points:</strong> <%= @stock_values.count %>
       </p>
     </div>
@@ -13,152 +13,10 @@
   <div class="date-filter-container">
     <%= render "date_filter" %>
   </div>
-  
+
   <%= turbo_frame_tag "stock_content" do %>
-  <div class="chart-container" 
-       data-controller="stock-chart"
-       data-stock-chart-data-value="<%= @chart_data.to_json %>"
-       data-stock-chart-type-value="line"
-       data-stock-chart-options-value="<%= @chart_options.to_json %>">
-    <div class="chart-header">
-      <div class="chart-title-section flex flex-between items-center flex-wrap gap-4">
-        <h5 class="chart-title">Price Chart</h5>
-        <div class="btn-group-spaced">
-          <button type="button" class="btn btn-outline btn-sm active" data-action="click->stock-chart#changeType" data-chart-type="line">Line</button>
-          <button type="button" class="btn btn-outline btn-sm" data-action="click->stock-chart#changeType" data-chart-type="bar">Bar</button>
-          <button type="button" class="btn btn-outline-secondary btn-sm" data-action="click->stock-chart#resetZoom">Reset Zoom</button>
-        </div>
-      </div>
-    </div>
-    <div class="chart-body">
-      <canvas 
-        data-stock-chart-target="canvas"
-        width="800" 
-        height="400">
-      </canvas>
-    </div>
-  </div>
-
-      <% if @comparison_stock && @comparison_stock_values.present? && @comparison_stats %>
-      <div class="stat-card comparison-card">
-        <div class="stat-header">
-          <h6 class="stat-title">Comparison: <%= @stock.symbol %> vs <%= @comparison_stock.symbol %></h6>
-        </div>
-        <div class="stat-body">
-          <div class="comparison-row grid grid-2 gap-5">
-            <div class="comparison-item">
-              <div class="comparison-label"><strong><%= @stock.name %></strong></div>
-              <div class="comparison-value">
-                <span class="<%= comparison_value_class(@comparison_stats[:main][:percent_change]) %>">
-                  <%= formatted_percent_change(@comparison_stats[:main][:percent_change]) %>%
-                </span>
-              </div>
-            </div>
-            <div class="comparison-item">
-              <div class="comparison-label"><strong><%= @comparison_stock.name %></strong></div>
-              <div class="comparison-value">
-                <span class="<%= comparison_value_class(@comparison_stats[:comparison][:percent_change]) %>">
-                  <%= formatted_percent_change(@comparison_stats[:comparison][:percent_change]) %>%
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div class="divider divider-gradient"></div>
-
-          <div class="comparison-stats">
-            <div class="comparison-stat-item flex flex-between items-center">
-              <div class="comparison-stat-label">Performance Difference:</div>
-              <div class="comparison-stat-value">
-                <span class="<%= comparison_value_class(@comparison_stats[:difference][:performance]) %>">
-                  <%= formatted_percent_change(@comparison_stats[:difference][:performance]) %>%
-                </span>
-              </div>
-            </div>
-            <div class="comparison-stat-item flex flex-between items-center">
-              <div class="comparison-stat-label">Current Price Difference:</div>
-              <div class="comparison-stat-value">
-                <span class="<%= comparison_value_class(@comparison_stats[:difference][:price]) %>">
-                  <%= formatted_price_difference(@comparison_stats[:difference][:price]) %>
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <% if show_comparison_winner?(@comparison_stats) %>
-            <div class="comparison-winner">
-              <strong>
-                <%= comparison_winner_text(@stock, @comparison_stock, @comparison_stats[:difference][:performance]) %>
-              </strong>
-            </div>
-          <% end %>
-        </div>
-      </div>
-    <% end %>
-      
-  <% if @stock_values.any? %>
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-header">
-          <h6 class="stat-title">Latest Data</h6>
-        </div>
-        <div class="stat-body">
-          <% latest = @stock_values.last %>
-          <div class="stat-row grid grid-2 gap-5">
-            <div class="stat-labels">
-              <strong>Date:</strong><br>
-              <strong>Open:</strong><br>
-              <strong>High:</strong><br>
-              <strong>Low:</strong><br>
-              <strong>Close:</strong><br>
-              <strong>Volume:</strong>
-            </div>
-            <div class="stat-values">
-              <%= latest.date.strftime("%Y-%m-%d") %><br>
-              $<%= sprintf("%.2f", latest.open) %><br>
-              $<%= sprintf("%.2f", latest.high) %><br>
-              $<%= sprintf("%.2f", latest.low) %><br>
-              $<%= sprintf("%.2f", latest.close) %><br>
-              <%= number_with_delimiter(latest.volume) %>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      
-      
-      <div class="stat-card">
-        <div class="stat-header">
-          <h6 class="stat-title">Price Statistics</h6>
-        </div>
-        <div class="stat-body">
-          <% if @price_stats %>
-            <div class="stat-row grid grid-2 gap-5">
-              <div class="stat-labels">
-                <strong>First Price:</strong><br>
-                <strong>Last Price:</strong><br>
-                <strong>Change:</strong><br>
-                <strong>% Change:</strong>
-              </div>
-              <div class="stat-values">
-                $<%= sprintf("%.2f", @price_stats[:first_price]) %><br>
-                $<%= sprintf("%.2f", @price_stats[:last_price]) %><br>
-                <span class="<%= comparison_value_class(@price_stats[:price_change]) %>">
-                  $<%= sprintf("%.2f", @price_stats[:price_change]) %>
-                </span><br>
-                <span class="<%= comparison_value_class(@price_stats[:percent_change]) %>">
-                  <%= sprintf("%.2f", @price_stats[:percent_change]) %>%
-                </span>
-              </div>
-            </div>
-          <% else %>
-            <p>Need at least 2 data points for statistics</p>
-          <% end %>
-        </div>
-      </div>
-    </div>
-
-
-  <% end %>
+    <%= render "shared/chart", chart_data: @chart_data, chart_options: @chart_options, show_type_buttons: true, title: "Price Chart" %>
+    <%= render "comparison_card" %>
+    <%= render "stats_grid" %>
   <% end %>
 </div>

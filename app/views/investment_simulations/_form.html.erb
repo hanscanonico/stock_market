@@ -1,0 +1,58 @@
+<div class="simulation-form-card">
+  <h2>Simulate Your Investment</h2>
+  <%= form_with url: investment_simulations_path, method: :get, class: "simulation-form", data: { turbo_frame: "simulation_results", controller: "quick-select" } do |f| %>
+    <div class="form-row flex flex-wrap gap-6">
+      <div class="form-group">
+        <%= f.label :stock_id, "Select Stock:", class: "form-label" %>
+        <%= f.select :stock_id,
+            options_from_collection_for_select(@stocks, :id, :processed_name, @stock_id),
+            { include_blank: "Choose a stock..." },
+            { class: "form-select", required: true } %>
+      </div>
+      <div class="form-group">
+        <%= f.label :comparison_stock_id, "Compare with (optional):", class: "form-label" %>
+        <%= f.select :comparison_stock_id,
+            options_from_collection_for_select(@stocks.reject { |s| s.id.to_s == @stock_id.to_s }, :id, :processed_name, @comparison_stock_id),
+            { include_blank: "None" },
+            { class: "form-select" } %>
+      </div>
+    </div>
+    <div class="form-row flex flex-wrap gap-6">
+      <div class="form-group">
+        <%= f.label :amount, "Investment Amount ($):", class: "form-label" %>
+        <%= amount_quick_select(current_amount: @amount) %>
+      </div>
+      <div class="form-group">
+        <%= f.label :frequency, "Frequency:", class: "form-label" %>
+        <%= f.select :frequency, [['Monthly', 'monthly'], ['Yearly', 'yearly']],
+        {},
+        { class: "form-select"} %>
+      </div>
+    </div>
+    <div class="form-row flex flex-wrap gap-6">
+      <%= date_input_field form: f, field_name: :start_date, label_text: "Start Date:", value: @start_date %>
+      <%= date_input_field form: f, field_name: :end_date, label_text: "End Date (optional):", value: @end_date %>
+    </div>
+    <div class="quick-filters">
+      <span class="quick-filter-label text-sm font-semibold">Quick Select:</span>
+      <%= quick_select_buttons %>
+    </div>
+    <% unless user_signed_in? %>
+      <div class="<%= simulation_limit_notice_class(simulation_limit_reached?) %>">
+        <% if simulation_limit_reached? %>
+          <p>You've reached your daily limit of <%= Ability::DAILY_SIMULATION_LIMIT %> simulations.</p>
+          <p><%= link_to "Sign up", new_user_registration_path %> for an account to continue using investment simulations.</p>
+        <% else %>
+          <p><%= remaining_simulations %> simulations remaining today.</p>
+        <% end %>
+      </div>
+    <% end %>
+    <% if simulation_limit_reached? %>
+      <div class="simulate-btn-wrapper" title="Sign up for an account to continue using investment simulations.">
+        <%= f.submit "Calculate", class: "btn btn-primary btn-lg", disabled: true %>
+      </div>
+    <% else %>
+      <%= f.submit "Calculate", class: "btn btn-primary btn-lg" %>
+    <% end %>
+  <% end %>
+</div>

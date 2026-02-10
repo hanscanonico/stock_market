@@ -1,0 +1,25 @@
+<div class="chart-container"
+     data-controller="stock-chart"
+     data-stock-chart-data-value="<%= chart_data.to_json %>"
+     data-stock-chart-type-value="line"
+     data-stock-chart-options-value="<%= chart_options.to_json %>">
+  <% if local_assigns.fetch(:show_type_buttons, false) %>
+    <div class="chart-header">
+      <div class="chart-title-section flex flex-between items-center flex-wrap gap-4">
+        <h5 class="chart-title"><%= local_assigns.fetch(:title, "Price Chart") %></h5>
+        <div class="btn-group-spaced">
+          <button type="button" class="btn btn-outline btn-sm active" data-action="click->stock-chart#changeType" data-chart-type="line">Line</button>
+          <button type="button" class="btn btn-outline btn-sm" data-action="click->stock-chart#changeType" data-chart-type="bar">Bar</button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-action="click->stock-chart#resetZoom">Reset Zoom</button>
+        </div>
+      </div>
+    </div>
+  <% end %>
+  <div class="chart-body">
+    <canvas
+      data-stock-chart-target="canvas"
+      width="800"
+      height="400">
+    </canvas>
+  </div>
+</div>
