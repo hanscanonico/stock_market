@@ -9,8 +9,7 @@
       <%= button_to "Edit",
           edit_admin_stock_path(symbol_data[:stock_id]),
           method: :get,
-          class: "btn btn-info btn-sm",
-          data: { turbo_frame: "_top" } %>
+          class: "btn btn-info btn-sm" %>
     <% end %>
     <%= button_to "Sync",
         sync_single_admin_stocks_path,
@@ -20,9 +19,7 @@
           name: symbol_data[:name],
           category: symbol_data[:category]
         },
-        class: "btn btn-success btn-sm",
-        data: {
-          turbo: true,
-        } %>
+        class: "btn btn-success btn-sm"
+         %>
   <% end %>
 </div>

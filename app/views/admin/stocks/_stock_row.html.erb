@@ -1,6 +1,13 @@
 <tr id="stock_row_<%= symbol_data[:symbol] %>" <%= "data-stock-id=\"#{symbol_data[:stock_id]}\"" if symbol_data[:stock_id] %> data-stock-symbol="<%= symbol_data[:symbol] %>">
   <td class="stock-symbol font-mono font-bold"><%= symbol_data[:symbol] %></td>
-  <td><%= symbol_data[:custom_name].presence || symbol_data[:name] %></td>
+<td>
+  <% if symbol_data[:stock_id].present? %>
+    <%= link_to (symbol_data[:custom_name].presence || symbol_data[:name]),
+                stock_path(symbol_data[:stock_id]) %>
+  <% else %>
+    <%= symbol_data[:custom_name].presence || symbol_data[:name] %>
+  <% end %>
+  </td>
   <td><span class="badge badge-<%= symbol_data[:category] %>"><%= symbol_data[:category].titleize %></span></td>
   <td class="last-synced">
     <% if symbol_data[:synced] && symbol_data[:last_synced_at].present? %>

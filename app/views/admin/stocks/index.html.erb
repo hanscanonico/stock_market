@@ -19,7 +19,7 @@
     </div>
     <%= render "bulk_sync_button", syncing: false %>
   </div>
-  <%= turbo_frame_tag "admin_stocks_content" do %>
+  <%= turbo_frame_tag "admin_stocks_content", target: "_top" do %>
     <div class="admin-stocks-table">
       <table>
         <thead>
