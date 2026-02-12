@@ -5,9 +5,12 @@ class StocksController < ApplicationController
 
   def index
     @search_query = index_params[:search]
-    stocks = Stock.order(:symbol)
+    @selected_category = index_params[:category] || "all"
+    @categories = Stock.categories.keys.map(&:to_s)
 
+    stocks = Stock.includes(:latest_stock_value).order(:symbol)
     stocks = stocks.search(@search_query) if @search_query.present?
+    stocks = stocks.by_category(@selected_category) if @selected_category.present?
 
     @pagy, @stocks = pagy(stocks)
   end
@@ -20,7 +23,7 @@ class StocksController < ApplicationController
   private
 
   def index_params
-    params.permit(:search)
+    params.permit(:search, :category)
   end
 
   def show_params

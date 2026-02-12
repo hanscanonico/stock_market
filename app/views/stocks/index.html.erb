@@ -2,24 +2,42 @@
   <div class="search-container">
     <%= render "search" %>
   </div>
+
   <%= turbo_frame_tag "stocks_content" do %>
-    <div class="stocks-grid">
-      <% @stocks.each do |stock| %>
-        <div class="stock-card">
-          <h3 class="stock-symbol"><%= stock.processed_name %></h3>
-          <p class="stock-data-count">
-            <%= pluralize(stock.stock_values_count, 'data point') %>
-          </p>
-          <%= button_to "View Chart", stock_path(stock), method: :get, class: "btn btn-primary btn-sm", data: { turbo_frame: "_top" } %>
-        </div>
-      <% end %>
-    </div>
-    <% if @stocks.empty? %>
+    <%= render "category_pills" %>
+
+    <% if @stocks.any? %>
+      <div class="stocks-table-container">
+        <table class="stocks-table">
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Daily Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            <%= render partial: "stock_row", collection: @stocks, as: :stock %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
       <div class="empty-state text-center">
-        <% if @search_query.present? %>
+        <% if @search_query.present? || @selected_category != "all" %>
           <h4>No stocks found</h4>
-          <p>No stocks match your search "<%= @search_query %>"</p>
-          <%= link_to "Show all stocks", stocks_path, class: "show-all-link" %>
+          <p>
+            No stocks match
+            <% if @search_query.present? && @selected_category != "all" %>
+              your search "<%= @search_query %>" in <%= category_display_name(@selected_category) %>
+            <% elsif @search_query.present? %>
+              your search "<%= @search_query %>"
+            <% else %>
+              the <%= category_display_name(@selected_category) %> category
+            <% end %>
+          </p>
+          <%= link_to "Show all stocks", stocks_path, class: "show-all-link", data: { turbo_frame: "stocks_content" } %>
         <% else %>
           <h4>No stocks found</h4>
           <p>You need to import some stock data first.</p>
@@ -27,8 +45,9 @@
         <% end %>
       </div>
     <% end %>
+
     <% if @pagy %>
-      <%= render "shared/pagination", pagy: @pagy, item_name: "stocks", extra_params: { search: @search_query }, turbo_frame: "stocks_content" %>
+      <%= render "shared/pagination", pagy: @pagy, item_name: "stocks", extra_params: { search: @search_query, category: @selected_category }, turbo_frame: "stocks_content" %>
     <% end %>
   <% end %>
 </div>

@@ -14,61 +14,156 @@
   text-align: center;
 }
 
-/* Stock Grid */
-.stocks-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: var(--space-5);
-  margin-top: var(--space-5);
+/* Category Pills */
+.category-pills {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+  flex-wrap: wrap;
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
 }
 
-/* Stock Cards */
-.stock-card {
-  background: var(--color-bg-primary);
-  border: var(--border-width-1) solid var(--color-border-light);
-  border-radius: var(--card-border-radius);
-  padding: var(--card-padding);
-  box-shadow: var(--card-shadow);
-  transition: all var(--transition-slow);
-  position: relative;
-  overflow: hidden;
+.category-pill {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-secondary);
+  border: var(--border-width-1) solid var(--color-border-default);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  transition: all var(--transition-base);
 }
 
-.stock-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--card-accent-height);
-  background: var(--gradient-brand-horizontal);
-}
-
-.stock-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--card-shadow-hover);
-  border-color: var(--color-primary-500);
-}
-
-.stock-symbol {
-  font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-bold);
+.category-pill:hover {
+  background: var(--color-bg-tertiary);
+  border-color: var(--color-primary-400);
   color: var(--color-text-primary);
-  margin: 0 0 var(--space-2) 0;
+}
+
+.category-pill-active {
+  background: var(--color-primary-500);
+  border-color: var(--color-primary-500);
+  color: white;
+}
+
+.category-pill-active:hover {
+  background: var(--color-primary-600);
+  border-color: var(--color-primary-600);
+  color: white;
+}
+
+/* Stocks Table */
+.stocks-table-container {
+  overflow-x: auto;
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-default);
+  background: var(--color-bg-primary);
+}
+
+.stocks-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.stocks-table thead {
+  background: var(--table-header-bg);
+  border-bottom: var(--border-width-2) solid var(--color-border-default);
+}
+
+.stocks-table th {
+  padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
+  text-align: left;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  text-transform: uppercase;
   letter-spacing: var(--letter-spacing-wide);
 }
 
-.stock-name {
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-secondary);
-  margin: var(--space-2) 0;
-  font-size: var(--font-size-lg);
+.stocks-table tbody tr {
+  border-bottom: var(--border-width-1) solid var(--color-border-light);
+  transition: background-color var(--transition-base);
 }
 
-.stock-data-count {
-  color: var(--color-text-light);
+.stocks-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.stocks-table tbody tr:hover {
+  background: var(--table-hover-bg);
+}
+
+.stocks-table td {
+  padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
+  color: var(--color-text-primary);
+}
+
+.stock-table-symbol a {
+  color: var(--color-primary-500);
+  text-decoration: none;
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-family-mono);
   font-size: var(--font-size-sm);
-  margin: var(--space-3) 0 var(--space-5) 0;
+}
+
+.stock-table-symbol a:hover {
+  text-decoration: underline;
+  color: var(--color-primary-600);
+}
+
+.stock-table-name {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.stock-table-price {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.stock-table-change {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+}
+
+/* Category Badges */
+.badge-stock {
+  background: var(--color-primary-100);
+  color: var(--color-primary-700);
+}
+
+.badge-index {
+  background: var(--color-purple-100);
+  color: var(--color-purple-700);
+}
+
+.badge-crypto {
+  background: var(--color-orange-100);
+  color: var(--color-orange-700);
+}
+
+.badge-foreign_exchange {
+  background: var(--color-green-100);
+  color: var(--color-green-700);
+}
+
+.badge-commodity {
+  background: var(--color-yellow-100);
+  color: var(--color-yellow-700);
+}
+
+.badge-interest_rate {
+  background: var(--color-blue-100);
+  color: var(--color-blue-700);
+}
+
+.badge-bond {
+  background: var(--color-gray-100);
+  color: var(--color-gray-700);
 }
 
 /* Empty State */
@@ -279,9 +374,13 @@
     padding: var(--space-4);
   }
 
-  .stocks-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
+  .category-pills {
+    overflow-x: scroll;
+    scrollbar-width: thin;
+  }
+
+  .stocks-table-container {
+    overflow-x: scroll;
   }
 
   .stock-header {
@@ -330,8 +429,10 @@
     font-size: var(--font-size-3xl);
   }
 
-  .stock-card {
-    padding: var(--space-5);
+  .stocks-table th,
+  .stocks-table td {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--font-size-xs);
   }
 
   .chart-body {

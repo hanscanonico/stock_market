@@ -86,6 +86,64 @@ RSpec.describe StocksController, type: :controller do
       expect(assigns(:stocks).count).to eq(1)
       expect(assigns(:stocks).first.symbol).to eq("AAPL")
     end
+
+    it "assigns categories and selected_category" do
+      get :index
+
+      expect(assigns(:categories)).to be_an(Array)
+      expect(assigns(:categories)).to include("stock", "crypto", "index")
+      expect(assigns(:selected_category)).to eq("all")
+    end
+
+    it "filters by category" do
+      create(:stock, symbol: "AAPL", category: :stock)
+      stock2 = create(:stock, symbol: "BTC", category: :crypto)
+      create(:stock, symbol: "SPY", category: :index)
+
+      get :index, params: { category: "crypto" }
+
+      expect(assigns(:stocks)).to eq([stock2])
+      expect(assigns(:selected_category)).to eq("crypto")
+    end
+
+    it "returns all stocks when category is 'all'" do
+      create(:stock, symbol: "AAPL", category: :stock)
+      create(:stock, symbol: "BTC", category: :crypto)
+
+      get :index, params: { category: "all" }
+
+      expect(assigns(:stocks).count).to eq(2)
+      expect(assigns(:selected_category)).to eq("all")
+    end
+
+    it "returns all stocks when category is not provided" do
+      create(:stock, symbol: "AAPL", category: :stock)
+      create(:stock, symbol: "BTC", category: :crypto)
+
+      get :index
+
+      expect(assigns(:stocks).count).to eq(2)
+    end
+
+    it "combines search and category filtering" do
+      create(:stock, symbol: "AAPL", name: "Apple", category: :stock)
+      create(:stock, symbol: "APPL.X", name: "Apple Crypto Token", category: :crypto)
+      create(:stock, symbol: "MSFT", name: "Microsoft", category: :stock)
+
+      get :index, params: { search: "apple", category: "stock" }
+
+      expect(assigns(:stocks).count).to eq(1)
+      expect(assigns(:stocks).first.symbol).to eq("AAPL")
+    end
+
+    it "eager loads latest_stock_value association" do
+      stock = create(:stock)
+      create(:stock_value, stock: stock, date: Date.current)
+
+      get :index
+
+      expect(assigns(:stocks).first.association(:latest_stock_value)).to be_loaded
+    end
   end
 
   describe "GET #show" do

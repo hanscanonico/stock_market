@@ -1,0 +1,28 @@
+<tr class="stock-table-row">
+  <td class="stock-table-symbol">
+    <%= link_to stock.symbol, stock_path(stock), data: { turbo_frame: "_top" } %>
+  </td>
+  <td class="stock-table-name"><%= stock.processed_name %></td>
+  <td class="stock-table-category">
+    <span class="badge badge-<%= stock.category %>">
+      <%= category_display_name(stock.category) %>
+    </span>
+  </td>
+  <td class="stock-table-price">
+    <% if stock.latest_stock_value %>
+      <%= number_to_currency(stock.latest_stock_value.close, precision: 2) %>
+    <% else %>
+      <span class="text-muted">—</span>
+    <% end %>
+  </td>
+  <td class="stock-table-change">
+    <% if stock.latest_stock_value&.daily_return %>
+      <% change = stock.latest_stock_value.daily_return %>
+      <span class="<%= change >= 0 ? 'positive' : 'negative' %>">
+        <%= change >= 0 ? '+' : '' %><%= change %>%
+      </span>
+    <% else %>
+      <span class="text-muted">—</span>
+    <% end %>
+  </td>
+</tr>

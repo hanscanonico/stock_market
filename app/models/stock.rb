@@ -4,6 +4,7 @@ class Stock < ApplicationRecord
   include SymbolsNames
 
   has_many :stock_values, dependent: :destroy
+  has_one :latest_stock_value, -> { order(date: :desc) }, class_name: "StockValue", inverse_of: :stock, dependent: false
 
   enum :category, {
     stock: "stock",
@@ -30,10 +31,7 @@ class Stock < ApplicationRecord
     )
   }
   scope :recently_synced, -> { order(last_synced_at: :desc) }
-
-  def latest_stock_value
-    stock_values.latest.first
-  end
+  scope :by_category, ->(cat) { where(category: cat) if cat.present? && cat != "all" }
 
   def processed_name
     custom_name.presence || name
