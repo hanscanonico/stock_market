@@ -3,6 +3,8 @@
 class StockValue < ApplicationRecord
   belongs_to :stock, counter_cache: true
 
+  after_commit :update_stock_cache, on: [:create, :update]
+
   validates :date, presence: true
   validates :open, :high, :low, :close, :volume, presence: true, numericality: { greater_than_or_equal_to: 0 }
   validates :dividends, :stock_splits, numericality: { greater_than_or_equal_to: 0 }
@@ -41,6 +43,10 @@ class StockValue < ApplicationRecord
   end
 
   private
+
+  def update_stock_cache
+    StockCacheUpdater.call(stock)
+  end
 
   def prices_present?
     high.present? && low.present? && open.present? && close.present?

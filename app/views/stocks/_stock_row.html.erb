@@ -9,15 +9,15 @@
     </span>
   </td>
   <td class="stock-table-price">
-    <% if stock.latest_stock_value %>
-      <%= number_to_currency(stock.latest_stock_value.close, precision: 2) %>
+    <% if stock.current_price %>
+      <%= number_to_currency(stock.current_price, precision: 2) %>
     <% else %>
       <span class="text-muted">—</span>
     <% end %>
   </td>
   <td class="stock-table-change">
-    <% if stock.latest_stock_value&.daily_return %>
-      <% change = stock.latest_stock_value.daily_return %>
+    <% if stock.daily_change_percent %>
+      <% change = stock.daily_change_percent %>
       <span class="<%= change >= 0 ? 'positive' : 'negative' %>">
         <%= change >= 0 ? '+' : '' %><%= change %>%
       </span>

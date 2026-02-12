@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_01_02_200511) do
+ActiveRecord::Schema[8.0].define(version: 2026_02_12_212404) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -41,6 +41,12 @@ ActiveRecord::Schema[8.0].define(version: 2026_01_02_200511) do
     t.integer "stock_values_count", default: 0, null: false
     t.datetime "last_synced_at"
     t.string "category"
+    t.decimal "current_price", precision: 10, scale: 4
+    t.date "current_price_date"
+    t.decimal "daily_change_percent", precision: 10, scale: 2
+    t.index "lower((name)::text)", name: "index_stocks_on_lower_name"
+    t.index ["category"], name: "index_stocks_on_category"
+    t.index ["current_price_date"], name: "index_stocks_on_current_price_date"
     t.index ["last_synced_at"], name: "index_stocks_on_last_synced_at"
     t.index ["symbol"], name: "index_stocks_on_symbol", unique: true
   end

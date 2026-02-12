@@ -8,7 +8,7 @@ class StocksController < ApplicationController
     @selected_category = index_params[:category] || "all"
     @categories = Stock.categories.keys.map(&:to_s)
 
-    stocks = Stock.includes(:latest_stock_value).order(:symbol)
+    stocks = Stock.order(:symbol)
     stocks = stocks.search(@search_query) if @search_query.present?
     stocks = stocks.by_category(@selected_category) if @selected_category.present?
 
