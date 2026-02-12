@@ -26,6 +26,13 @@ RSpec.describe Admin::StocksController, type: :controller do
         expect(response).to redirect_to(new_user_session_path)
       end
     end
+
+    describe "DELETE #destroy" do
+      it "redirects to sign in" do
+        delete :destroy, params: { id: stock.id }
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
   end
 
   describe "when user is regular user (not admin)" do
@@ -52,6 +59,14 @@ RSpec.describe Admin::StocksController, type: :controller do
     describe "PATCH #update" do
       it "redirects to root with alert" do
         patch :update, params: { id: stock.id, stock: { custom_name: "New Name" } }
+        expect(response).to redirect_to(root_path)
+        expect(flash[:alert]).to eq("You are not authorized to access this page.")
+      end
+    end
+
+    describe "DELETE #destroy" do
+      it "redirects to root with alert" do
+        delete :destroy, params: { id: stock.id }
         expect(response).to redirect_to(root_path)
         expect(flash[:alert]).to eq("You are not authorized to access this page.")
       end
@@ -164,6 +179,60 @@ RSpec.describe Admin::StocksController, type: :controller do
       end
     end
 
+    describe "DELETE #destroy" do
+      context "when destruction is successful" do
+        it "deletes the stock" do
+          stock_to_delete = create(:stock)
+          expect do
+            delete :destroy, params: { id: stock_to_delete.id }
+          end.to change(Stock, :count).by(-1)
+        end
+
+        it "redirects to admin stocks index" do
+          delete :destroy, params: { id: stock.id }
+          expect(response).to redirect_to(admin_stocks_path)
+        end
+
+        it "sets a success notice" do
+          delete :destroy, params: { id: stock.id }
+          expect(flash[:notice]).to eq("Stock deleted successfully.")
+        end
+
+        it "deletes associated stock_values" do
+          stock_with_values = create(:stock)
+          create_list(:stock_value, 3, stock: stock_with_values)
+
+          expect do
+            delete :destroy, params: { id: stock_with_values.id }
+          end.to change(StockValue, :count).by(-3)
+        end
+      end
+
+      context "when destruction fails" do
+        let!(:stock_to_fail) { create(:stock) }
+
+        before do
+          allow(Stocks::DestroyService).to receive(:call).and_return(false)
+        end
+
+        it "does not delete the stock" do
+          expect do
+            delete :destroy, params: { id: stock_to_fail.id }
+          end.not_to change(Stock, :count)
+        end
+
+        it "redirects to admin stocks index" do
+          delete :destroy, params: { id: stock_to_fail.id }
+          expect(response).to redirect_to(admin_stocks_path)
+        end
+
+        it "sets an alert message" do
+          delete :destroy, params: { id: stock_to_fail.id }
+          expect(flash[:alert]).to eq("Failed to delete stock.")
+        end
+      end
+    end
+
     describe "POST #sync" do
       it "queues DailyStockUpdateJob" do
         expect do
@@ -218,6 +287,13 @@ RSpec.describe Admin::StocksController, type: :controller do
         expect(response).to redirect_to(new_user_session_path)
       end
     end
+
+    describe "DELETE #destroy" do
+      it "redirects to sign in" do
+        delete :destroy, params: { id: stock.id }
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
   end
 
   describe "when user is regular user (not admin)" do
@@ -236,6 +312,14 @@ RSpec.describe Admin::StocksController, type: :controller do
     describe "POST #sync_single" do
       it "redirects to root with alert" do
         post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }
+        expect(response).to redirect_to(root_path)
+        expect(flash[:alert]).to eq("You are not authorized to access this page.")
+      end
+    end
+
+    describe "DELETE #destroy" do
+      it "redirects to root with alert" do
+        delete :destroy, params: { id: stock.id }
         expect(response).to redirect_to(root_path)
         expect(flash[:alert]).to eq("You are not authorized to access this page.")
       end

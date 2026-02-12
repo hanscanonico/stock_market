@@ -2,7 +2,7 @@
 
 module Admin
   class StocksController < Admin::BaseController
-    before_action :set_stock, only: [:edit, :update]
+    before_action :set_stock, only: %i[edit update destroy]
 
     def index
       builder = Admin::StocksIndexBuilder.new(category_filter: params[:category]).call
@@ -19,6 +19,14 @@ module Admin
         redirect_to admin_stocks_path, notice: "Stock custom name updated successfully." # rubocop:disable Rails/I18nLocaleTexts
       else
         render :edit, status: :unprocessable_entity
+      end
+    end
+
+    def destroy
+      if Stocks::DestroyService.call(@stock)
+        redirect_to admin_stocks_path, notice: "Stock deleted successfully." # rubocop:disable Rails/I18nLocaleTexts
+      else
+        redirect_to admin_stocks_path, alert: "Failed to delete stock." # rubocop:disable Rails/I18nLocaleTexts
       end
     end
 

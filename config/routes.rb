@@ -11,7 +11,7 @@ Rails.application.routes.draw do
   resources :investment_simulations, only: [:index]
 
   namespace :admin do
-    resources :stocks, only: [:index, :edit, :update] do
+    resources :stocks, only: [:index, :edit, :update, :destroy] do
       collection do
         post :sync
         post :sync_single
