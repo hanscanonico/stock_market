@@ -1,0 +1,13 @@
+<div class="category-pills">
+  <%= link_to "All",
+      url_helper.call("all"),
+      class: "category-pill #{'category-pill-active' if selected_category == 'all'}",
+      data: { turbo_frame: turbo_frame } %>
+
+  <% categories.each do |category| %>
+    <%= link_to category_display_name(category),
+        url_helper.call(category),
+        class: "category-pill #{'category-pill-active' if selected_category == category}",
+        data: { turbo_frame: turbo_frame } %>
+  <% end %>
+</div>

@@ -6,17 +6,11 @@
   </div>
   <%= render "admin/shared/admin_tabs" %>
   <div class="admin-toolbar flex flex-between items-start gap-4">
-    <div class="admin-filters">
-      <%= form_with url: admin_stocks_path, method: :get, data: { turbo_frame: "admin_stocks_content" } do |f| %>
-        <div class="form-group">
-          <label for="category" class="form-label">Filter by category</label>
-          <%= f.select :category,
-              options_for_select([["All Categories", "all"]] + @categories.map { |c| [c.titleize, c] }, @selected_category),
-              {},
-              { id: "category", class: "form-select", onchange: "this.form.requestSubmit()" } %>
-        </div>
-      <% end %>
-    </div>
+    <%= render "shared/category_pills",
+        categories: @categories,
+        selected_category: @selected_category,
+        url_helper: ->(cat) { admin_stocks_path(category: cat) },
+        turbo_frame: "admin_stocks_content" %>
     <%= render "bulk_sync_button", syncing: false %>
   </div>
   <%= turbo_frame_tag "admin_stocks_content", target: "_top" do %>

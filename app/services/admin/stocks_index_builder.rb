@@ -46,7 +46,7 @@ module Admin
     end
 
     def load_categories
-      @categories = Stock.categories.keys
+      @categories = Stock.categories.keys.map(&:to_s)
       @selected_category = category_filter || "all"
     end
   end
