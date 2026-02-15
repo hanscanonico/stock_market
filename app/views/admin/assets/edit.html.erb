@@ -29,7 +29,7 @@
       </dl>
     </div>
 
-    <%= form_with(model: [:admin, @asset], local: true, class: "admin-form") do |form| %>
+    <%= form_with(model: @asset, url: admin_instrument_path(@asset), method: :patch, local: true, class: "admin-form") do |form| %>
       <% if @asset.errors.any? %>
         <div class="error-messages">
           <h4><%= pluralize(@asset.errors.count, "error") %> prohibited this asset from being saved:</h4>
