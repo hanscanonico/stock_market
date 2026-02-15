@@ -1,27 +1,27 @@
 # frozen_string_literal: true
 
 namespace :data do
-  desc "Import a comprehensive list of famous stocks and indexes"
-  task import_bulk_stocks: :environment do
+  desc "Import a comprehensive list of famous assets and indices"
+  task import_bulk_assets: :environment do
     category = ENV.fetch("CATEGORY", "all")
     dry_run = ENV.fetch("DRY_RUN", "false").downcase == "true"
 
-    puts "=== Bulk Stock Import ==="
+    puts "=== Bulk Asset Import ==="
     puts "Category: #{category}"
     puts "Dry run: #{dry_run}"
     puts ""
 
-    stocks_to_import = stocks_for_category(category)
+    assets_to_import = assets_for_category(category)
 
-    if stocks_to_import.empty?
-      puts "❌ No stocks found for category '#{category}'"
+    if assets_to_import.empty?
+      puts "❌ No assets found for category '#{category}'"
       show_available_categories
       exit 1
     end
 
-    puts "📊 Found #{stocks_to_import.length} stocks to import:"
-    stocks_to_import.each_with_index do |stock, index|
-      puts "  #{index + 1}. #{stock[:name]} (#{stock[:symbol]})"
+    puts "📊 Found #{assets_to_import.length} assets to import:"
+    assets_to_import.each_with_index do |asset, index|
+      puts "  #{index + 1}. #{asset[:name]} (#{asset[:symbol]})"
     end
     puts ""
 
@@ -32,8 +32,8 @@ namespace :data do
 
     # Confirm before proceeding
     unless ENV["FORCE"] == "true"
-      puts "⚠️  This will import #{stocks_to_import.length} stocks."
-      puts "To proceed without confirmation, use: FORCE=true rails data:import_bulk_stocks"
+      puts "⚠️  This will import #{assets_to_import.length} assets."
+      puts "To proceed without confirmation, use: FORCE=true rails data:import_bulk_assets"
 
       # Check if we're in an interactive environment
       if $stdin.tty? && $stdin.respond_to?(:gets)
@@ -62,31 +62,31 @@ namespace :data do
     successful_imports = []
     failed_imports = []
 
-    stocks_to_import.each_with_index do |stock, index|
-      puts "[#{index + 1}/#{stocks_to_import.length}] Importing #{stock[:name]} (#{stock[:symbol]})..."
+    assets_to_import.each_with_index do |asset, index|
+      puts "[#{index + 1}/#{assets_to_import.length}] Importing #{asset[:name]} (#{asset[:symbol]})..."
 
       begin
         # Set environment variables for the unified import task
-        ENV["SYMBOL"] = stock[:symbol]
-        ENV["NAME"] = stock[:name]
-        ENV["DESCRIPTION"] = stock[:description]
-        ENV["CATEGORY"] = map_bulk_category_to_enum(stock[:category]) if stock[:category]
+        ENV["SYMBOL"] = asset[:symbol]
+        ENV["NAME"] = asset[:name]
+        ENV["DESCRIPTION"] = asset[:description]
+        ENV["CATEGORY"] = map_bulk_category_to_enum(asset[:category]) if asset[:category]
 
         # Clear any previous mode setting to let it auto-detect
         ENV.delete("MODE")
 
         # Invoke the unified import task
-        Rake::Task["data:import_stock"].invoke
+        Rake::Task["data:import_asset"].invoke
 
         successful_imports << stock
-        puts "✅ Successfully imported #{stock[:name]}"
+        puts "✅ Successfully imported #{asset[:name]}"
       rescue StandardError => e
-        failed_imports << { stock: stock, error: e.message }
-        puts "❌ Failed to import #{stock[:name]}: #{e.message}"
+        failed_imports << { asset: stock, error: e.message }
+        puts "❌ Failed to import #{asset[:name]}: #{e.message}"
       end
 
       # Reset the task to allow re-invocation
-      Rake::Task["data:import_stock"].reenable
+      Rake::Task["data:import_asset"].reenable
       ENV.delete("CATEGORY") # Clean up for next iteration
 
       puts ""
@@ -98,13 +98,13 @@ namespace :data do
     puts "=" * 60
     puts "✅ Successful imports: #{successful_imports.length}"
     puts "❌ Failed imports: #{failed_imports.length}"
-    puts "📊 Total processed: #{stocks_to_import.length}"
+    puts "📊 Total processed: #{assets_to_import.length}"
     puts ""
 
     if successful_imports.any?
       puts "✅ Successfully imported:"
       successful_imports.each do |stock|
-        puts "  • #{stock[:name]} (#{stock[:symbol]})"
+        puts "  • #{asset[:name]} (#{asset[:symbol]})"
       end
       puts ""
     end
@@ -133,10 +133,10 @@ namespace :data do
     end
   end
 
-  def stocks_for_category(category)
-    all_stocks = all_famous_stocks
+  def assets_for_category(category)
+    all_assets = all_famous_assets
 
-    return all_stocks if category.downcase == "all"
+    return all_assets if category.downcase == "all"
 
     category_mapping = {
       "tech" => "Technology",
@@ -151,10 +151,10 @@ namespace :data do
     target_category = category_mapping[category.downcase]
     return [] unless target_category
 
-    all_stocks.select { |stock| stock[:category] == target_category }
+    all_assets.select { |stock| asset[:category] == target_category }
   end
 
-  def all_famous_stocks # rubocop:disable Metrics/MethodLength
+  def all_famous_assets # rubocop:disable Metrics/MethodLength
     [
       # Technology Giants
       { symbol: "AAPL", name: "Apple Inc.", index: "NASDAQ", category: "Technology",
@@ -280,7 +280,7 @@ namespace :data do
   def show_available_categories
     puts ""
     puts "Available categories:"
-    puts "  all        - All stocks and indexes (#{all_famous_stocks.length} total)"
+    puts "  all        - All assets and indices (#{all_famous_assets.length} total)"
     puts "  tech       - Technology companies"
     puts "  finance    - Financial services"
     puts "  healthcare - Healthcare and pharmaceuticals"
@@ -290,41 +290,41 @@ namespace :data do
     puts "  crypto     - Cryptocurrency-related stocks"
     puts ""
     puts "Usage examples:"
-    puts "  CATEGORY=tech rails data:import_bulk_stocks"
-    puts "  CATEGORY=indexes rails data:import_bulk_stocks"
-    puts "  CATEGORY=all rails data:import_bulk_stocks"
+    puts "  CATEGORY=tech rails data:import_bulk_assets"
+    puts "  CATEGORY=indexes rails data:import_bulk_assets"
+    puts "  CATEGORY=all rails data:import_bulk_assets"
   end
 end
 
 # Convenience tasks for specific categories
 namespace :data do
-  desc "Import all technology stocks (convenience task)"
-  task import_tech_stocks: :environment do
+  desc "Import all technology assets (convenience task)"
+  task import_tech_assets: :environment do
     ENV["CATEGORY"] = "tech"
-    Rake::Task["data:import_bulk_stocks"].invoke
+    Rake::Task["data:import_bulk_assets"].invoke
   end
 
-  desc "Import all market indexes (convenience task)"
+  desc "Import all market indices (convenience task)"
   task import_indexes: :environment do
     ENV["CATEGORY"] = "indexes"
-    Rake::Task["data:import_bulk_stocks"].invoke
+    Rake::Task["data:import_bulk_assets"].invoke
   end
 
-  desc "Import all finance stocks (convenience task)"
-  task import_finance_stocks: :environment do
+  desc "Import all finance assets (convenience task)"
+  task import_finance_assets: :environment do
     ENV["CATEGORY"] = "finance"
-    Rake::Task["data:import_bulk_stocks"].invoke
+    Rake::Task["data:import_bulk_assets"].invoke
   end
 
-  desc "Import all healthcare stocks (convenience task)"
-  task import_healthcare_stocks: :environment do
+  desc "Import all healthcare assets (convenience task)"
+  task import_healthcare_assets: :environment do
     ENV["CATEGORY"] = "healthcare"
-    Rake::Task["data:import_bulk_stocks"].invoke
+    Rake::Task["data:import_bulk_assets"].invoke
   end
 
-  desc "Import all consumer stocks (convenience task)"
-  task import_consumer_stocks: :environment do
+  desc "Import all consumer assets (convenience task)"
+  task import_consumer_assets: :environment do
     ENV["CATEGORY"] = "consumer"
-    Rake::Task["data:import_bulk_stocks"].invoke
+    Rake::Task["data:import_bulk_assets"].invoke
   end
 end

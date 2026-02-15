@@ -7,11 +7,11 @@ require "csv"
 # Test that rake tasks are properly loaded and available
 # This avoids downloading real data during tests
 RSpec.describe "Rake Task Loading" do
-  describe "data:import_stock task" do
+  describe "data:import_asset task" do
     it "can be loaded and accessed" do
-      task = Rake::Task["data:import_stock"]
+      task = Rake::Task["data:import_asset"]
       expect(task).to be_a(Rake::Task)
-      expect(task.name).to eq("data:import_stock")
+      expect(task.name).to eq("data:import_asset")
     end
   end
 
@@ -42,18 +42,18 @@ RSpec.describe "Rake Task Loading" do
   end
 
   describe "bulk import task" do
-    it "can load import_bulk_stocks task" do
-      task = Rake::Task["data:import_bulk_stocks"]
+    it "can load import_bulk_assets task" do
+      task = Rake::Task["data:import_bulk_assets"]
       expect(task).to be_a(Rake::Task)
-      expect(task.name).to eq("data:import_bulk_stocks")
+      expect(task.name).to eq("data:import_bulk_assets")
     end
 
     it "can load bulk convenience tasks" do
-      expect(Rake::Task["data:import_tech_stocks"]).to be_a(Rake::Task)
+      expect(Rake::Task["data:import_tech_assets"]).to be_a(Rake::Task)
       expect(Rake::Task["data:import_indexes"]).to be_a(Rake::Task)
-      expect(Rake::Task["data:import_finance_stocks"]).to be_a(Rake::Task)
-      expect(Rake::Task["data:import_healthcare_stocks"]).to be_a(Rake::Task)
-      expect(Rake::Task["data:import_consumer_stocks"]).to be_a(Rake::Task)
+      expect(Rake::Task["data:import_finance_assets"]).to be_a(Rake::Task)
+      expect(Rake::Task["data:import_healthcare_assets"]).to be_a(Rake::Task)
+      expect(Rake::Task["data:import_consumer_assets"]).to be_a(Rake::Task)
     end
   end
 end
@@ -127,15 +127,15 @@ RSpec.describe "DRY_RUN functionality" do
       # Run the task
       # Task exits early in dry run mode
       expect do
-        Rake::Task["data:import_stock"].invoke
+        Rake::Task["data:import_asset"].invoke
       end.to raise_error(SystemExit)
 
       # Reset task for next run
-      Rake::Task["data:import_stock"].reenable
+      Rake::Task["data:import_asset"].reenable
 
       # Verify no data was imported
       expect(Stock.count).to eq(initial_count)
-      expect(Stock.find_by(symbol: "TEST")).to be_nil
+      expect(Asset.find_by_symbol("TEST")).to be_nil
     end
 
     it "does not import data when DRY_RUN=true with CSV file" do
@@ -157,18 +157,18 @@ RSpec.describe "DRY_RUN functionality" do
       # Run the task
       # Task exits early in dry run mode
       expect do
-        Rake::Task["data:import_stock"].invoke
+        Rake::Task["data:import_asset"].invoke
       end.to raise_error(SystemExit)
 
       # Reset task for next run
-      Rake::Task["data:import_stock"].reenable
+      Rake::Task["data:import_asset"].reenable
 
       # Clean up test file
       FileUtils.rm_f(test_csv)
 
       # Verify no data was imported
       expect(Stock.count).to eq(initial_count)
-      expect(Stock.find_by(symbol: "TEST")).to be_nil
+      expect(Asset.find_by_symbol("TEST")).to be_nil
     end
 
     it "imports data when DRY_RUN=false (normal mode)" do
@@ -188,17 +188,17 @@ RSpec.describe "DRY_RUN functionality" do
       ENV["NAME"] = "Test Company"
 
       # Run the task (should not exit early)
-      Rake::Task["data:import_stock"].invoke
+      Rake::Task["data:import_asset"].invoke
 
       # Reset task for next run
-      Rake::Task["data:import_stock"].reenable
+      Rake::Task["data:import_asset"].reenable
 
       # Clean up test file
       FileUtils.rm_f(test_csv)
 
       # Verify data was imported
       expect(Stock.count).to eq(initial_count + 1)
-      expect(Stock.find_by(symbol: "TEST")).to be_present
+      expect(Asset.find_by_symbol("TEST")).to be_present
 
       # Clean up imported data
       Stock.where(symbol: "TEST").destroy_all

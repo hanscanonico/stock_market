@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 namespace :data do
-  desc "Import stock data - unified task for all import scenarios"
-  task import_stock: :environment do
+  desc "Import asset data - unified task for all import scenarios"
+  task import_asset: :environment do
     # Parse environment variables
     company_name = ENV.fetch("COMPANY", nil)
     symbol = ENV.fetch("SYMBOL", nil)
@@ -30,7 +30,7 @@ namespace :data do
       # Mode 2: CSV file import
       unless symbol && name
         puts "❌ CSV_FILE requires SYMBOL and NAME parameters"
-        puts "Usage: CSV_FILE=file.csv SYMBOL=symbol NAME='Stock Name' rails data:import_stock"
+        puts "Usage: CSV_FILE=file.csv SYMBOL=symbol NAME='Asset Name' rails data:import_asset"
         exit 1
       end
       mode = "csv"
@@ -49,10 +49,10 @@ namespace :data do
 
     # Show dry run preview
     if dry_run
-      detected_category = category || Stock.determine_category(symbol)
+      detected_category = category || Asset.determine_category(symbol)
       puts "🔍 DRY RUN MODE - Preview only"
       puts "=" * 50
-      puts "Stock Details:"
+      puts "Asset Details:"
       puts "  Symbol: #{symbol}"
       puts "  Name: #{name}"
       puts "  Description: #{description}"
@@ -83,7 +83,7 @@ namespace :data do
     # Execute import based on mode
     case mode
     when "full"
-      puts "🆕 New stock - downloading all historical data..."
+      puts "🆕 New asset - downloading all historical data..."
       run_full_import(symbol, name, description, category)
     when "incremental"
       puts "🔄 Running incremental import to get latest data..."
@@ -94,7 +94,7 @@ namespace :data do
     end
 
     puts "✅ Import completed successfully!"
-    puts "💡 For future updates, run: SYMBOL='#{symbol}' rails data:import_stock"
+    puts "💡 For future updates, run: SYMBOL='#{symbol}' rails data:import_asset"
   end
 
   private
@@ -103,30 +103,32 @@ namespace :data do
     puts "Usage options:"
     puts ""
     puts "1. Company name (auto-detect symbol and mode):"
-    puts "   COMPANY='Apple Inc.' rails data:import_stock"
+    puts "   COMPANY='Apple Inc.' rails data:import_asset"
     puts ""
     puts "2. Direct symbol import:"
-    puts "   SYMBOL=AAPL NAME='Apple Inc.' rails data:import_stock"
+    puts "   SYMBOL=AAPL NAME='Apple Inc.' rails data:import_asset"
     puts ""
     puts "3. CSV file import:"
-    puts "   CSV_FILE=aapl_data.csv SYMBOL=AAPL NAME='Apple Inc.' rails data:import_stock"
+    puts "   CSV_FILE=aapl_data.csv SYMBOL=AAPL NAME='Apple Inc.' rails data:import_asset"
     puts ""
     puts "4. Force full import:"
-    puts "   SYMBOL=AAPL NAME='Apple Inc.' MODE=full rails data:import_stock"
+    puts "   SYMBOL=AAPL NAME='Apple Inc.' MODE=full rails data:import_asset"
     puts ""
     puts "5. Force incremental import:"
-    puts "   SYMBOL=AAPL NAME='Apple Inc.' MODE=incremental rails data:import_stock"
+    puts "   SYMBOL=AAPL NAME='Apple Inc.' MODE=incremental rails data:import_asset"
     puts ""
     puts "Optional parameters:"
     puts "  DESCRIPTION='Custom description' - Override description"
-    puts "  CATEGORY='stock|index|crypto|foreign_exchange|commodity|interest_rate|bond' - Override category (auto-detected if not provided)"
+    puts "  CATEGORY='stock|index|crypto|foreign_exchange|commodity|interest_rate|bond'"
+    puts "    Override category (auto-detected if not provided)"
     puts "  DRY_RUN=true - Preview mode (no actual imports)"
     puts ""
     puts "Dry run examples:"
-    puts "  DRY_RUN=true COMPANY='Apple Inc.' rails data:import_stock"
-    puts "  DRY_RUN=true SYMBOL=AAPL NAME='Apple Inc.' rails data:import_stock"
+    puts "  DRY_RUN=true COMPANY='Apple Inc.' rails data:import_asset"
+    puts "  DRY_RUN=true SYMBOL=AAPL NAME='Apple Inc.' rails data:import_asset"
   end
 
+  # rubocop:disable Metrics/MethodLength
   def find_stock_symbol(company_name)
     # Common company mappings
     company_mappings = {
@@ -159,23 +161,28 @@ namespace :data do
     return company_mappings[company_name] if company_mappings[company_name]
 
     # If not found in mappings, try to find in existing database
-    existing_stock = Stock.find_by("name ILIKE ?", "%#{company_name}%")
-    return existing_stock.symbol if existing_stock
+    Asset.asset_classes.each do |klass|
+      existing_asset = klass.find_by("name ILIKE ?", "%#{company_name}%")
+      return existing_asset.symbol if existing_asset
+    end
 
     nil
   end
+  # rubocop:enable Metrics/MethodLength
 
+  # rubocop:disable Rails/DynamicFindBy
   def determine_import_mode(symbol)
-    existing_stock = Stock.find_by(symbol: symbol)
-    if existing_stock
-      puts "📊 Stock already exists in database with #{existing_stock.stock_values.count} records"
-      puts "📅 Latest date: #{existing_stock.latest_stock_value&.date&.strftime('%Y-%m-%d') || 'No data'}"
+    existing_asset = Asset.find_by_symbol(symbol)
+    if existing_asset
+      puts "📊 Asset already exists in database with #{existing_asset.asset_values.count} records"
+      puts "📅 Latest date: #{existing_asset.latest_asset_value&.date&.strftime('%Y-%m-%d') || 'No data'}"
       "incremental"
     else
-      puts "🆕 New stock detected"
+      puts "🆕 New asset detected"
       "full"
     end
   end
+  # rubocop:enable Rails/DynamicFindBy
 
   def run_full_import(symbol, name, description, category = nil)
     # Generate filename
@@ -183,7 +190,7 @@ namespace :data do
 
     # Download data
     puts "📥 Downloading data for #{symbol}..."
-    python_script = Rails.root.join("stock_data.py")
+    python_script = Rails.root.join("asset_data.py")
     venv_python = Rails.root.join("venv/bin/python")
 
     result = if File.exist?(venv_python)
@@ -233,7 +240,7 @@ namespace :data do
 
   def download_incremental_data?(symbol, output_file)
     puts "📥 Downloading latest data for #{symbol}..."
-    python_script = Rails.root.join("stock_data_incremental.py")
+    python_script = Rails.root.join("asset_data_incremental.py")
     venv_python = Rails.root.join("venv/bin/python")
 
     result = if File.exist?(venv_python)

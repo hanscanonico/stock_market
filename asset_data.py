@@ -3,9 +3,9 @@ import pandas as pd
 import sys
 from datetime import datetime
 
-def download_stock_data(symbol, output_file=None):
+def download_asset_data(symbol, output_file=None):
     """
-    Download stock data for a given symbol
+    Download asset data for a given symbol
     """
     if not output_file:
         # Generate filename from symbol
@@ -41,16 +41,16 @@ def download_stock_data(symbol, output_file=None):
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python stock_data.py <SYMBOL> [OUTPUT_FILE]")
-        print("Example: python stock_data.py AAPL aapl_data.csv")
-        print("Example: python stock_data.py ^GSPC sp500_data.csv")
-        print("Example: python stock_data.py MSFT")
+        print("Usage: python asset_data.py <SYMBOL> [OUTPUT_FILE]")
+        print("Example: python asset_data.py AAPL aapl_data.csv")
+        print("Example: python asset_data.py ^GSPC sp500_data.csv")
+        print("Example: python asset_data.py MSFT")
         sys.exit(1)
     
     symbol = sys.argv[1]
     output_file = sys.argv[2] if len(sys.argv) > 2 else None
     
-    success = download_stock_data(symbol, output_file)
+    success = download_asset_data(symbol, output_file)
     sys.exit(0 if success else 1)
 
 if __name__ == "__main__":

@@ -9,10 +9,10 @@ def get_latest_date_from_db(symbol):
     Get the latest date from the Rails database by running a Rails command
     """
     try:
-        # Run Rails command to get the latest stock value date
-        cmd = f'rails runner "puts Stock.find_by(symbol: \'{symbol}\')&.latest_stock_value&.date&.strftime(\'%Y-%m-%d\') || \'1970-01-01\'"'
+        # Run Rails command to get the latest asset value date
+        cmd = f'rails runner "puts Asset.find_by_symbol(\'{symbol}\')&.latest_asset_value&.date&.strftime(\'%Y-%m-%d\') || \'1970-01-01\'"'
         result = os.popen(cmd).read().strip()
-        
+
         if result:
             return datetime.strptime(result, '%Y-%m-%d')
         else:
@@ -23,9 +23,9 @@ def get_latest_date_from_db(symbol):
         # Fallback to 1970 if there's an error
         return datetime(1970, 1, 1)
 
-def fetch_stock_data(symbol, start_date=None):
+def fetch_asset_data(symbol, start_date=None):
     """
-    Fetch stock data from start_date to present
+    Fetch asset data from start_date to present
     """
     ticker = yf.Ticker(symbol)
     
@@ -43,9 +43,9 @@ def fetch_stock_data(symbol, start_date=None):
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python stock_data_incremental.py <SYMBOL> [OUTPUT_FILE]")
-        print("Example: python stock_data_incremental.py AAPL aapl_data.csv")
-        print("Example: python stock_data_incremental.py ^GSPC sp500_data.csv")
+        print("Usage: python asset_data_incremental.py <SYMBOL> [OUTPUT_FILE]")
+        print("Example: python asset_data_incremental.py AAPL aapl_data.csv")
+        print("Example: python asset_data_incremental.py ^GSPC sp500_data.csv")
         sys.exit(1)
     
     symbol = sys.argv[1]
@@ -71,7 +71,7 @@ def main():
         return
     
     # Fetch the data
-    data = fetch_stock_data(symbol, start_date)
+    data = fetch_asset_data(symbol, start_date)
     
     if data.empty:
         print("No new data available")
