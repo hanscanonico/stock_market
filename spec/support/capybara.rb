@@ -1,0 +1,41 @@
+# frozen_string_literal: true
+
+require "capybara/rspec"
+require "selenium/webdriver"
+
+# Configure Capybara to use Selenium with headless Chrome for JavaScript tests
+Capybara.register_driver :selenium_chrome_headless do |app|
+  options = Selenium::WebDriver::Chrome::Options.new
+  options.add_argument("--headless")
+  options.add_argument("--disable-gpu")
+  options.add_argument("--no-sandbox")
+  options.add_argument("--disable-dev-shm-usage")
+  options.add_argument("--window-size=1400,900")
+
+  Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
+end
+
+# Use headless Chrome for JavaScript tests
+Capybara.javascript_driver = :selenium_chrome_headless
+
+# Default to rack_test for non-JS tests
+Capybara.default_driver = :rack_test
+
+# Set server host and port
+Capybara.server_host = "localhost"
+Capybara.server_port = 3001
+
+RSpec.configure do |config|
+  config.before(:each, type: :feature) do |example|
+    Capybara.current_driver = if example.metadata[:js]
+                                Capybara.javascript_driver
+                              else
+                                Capybara.default_driver
+                              end
+  end
+
+  config.after(:each, type: :feature) do
+    Capybara.reset_sessions!
+    Capybara.use_default_driver
+  end
+end

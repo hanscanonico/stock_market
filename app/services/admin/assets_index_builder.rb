@@ -43,7 +43,7 @@ module Admin
       assets = {}
 
       Asset.asset_classes.each do |klass|
-        klass.all.each do |asset|
+        klass.find_each do |asset|
           assets[asset.symbol] = asset
         end
       end

@@ -37,6 +37,10 @@
   transition: all var(--transition-base);
 }
 
+button.category-pill {
+  cursor: pointer;
+}
+
 .category-pill:hover {
   background: var(--color-bg-tertiary);
   border-color: var(--color-primary-400);

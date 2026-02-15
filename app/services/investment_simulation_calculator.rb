@@ -45,7 +45,7 @@ class InvestmentSimulationCalculator
     return false unless @asset
 
     # Use count to avoid triggering abstract class table access
-    @asset.asset_values_count.to_i > 0
+    @asset.asset_values_count.to_i.positive?
   end
 
   def monthly?

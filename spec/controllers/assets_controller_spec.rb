@@ -10,13 +10,13 @@ RSpec.describe AssetsController, type: :controller do
     end
 
     it "assigns all stocks ordered by symbol" do
-      stock1 = create(:stock, symbol: "B")
-      stock2 = create(:stock, symbol: "A")
-      stock3 = create(:stock, symbol: "C")
+      create(:stock, symbol: "B")
+      create(:stock, symbol: "A")
+      create(:stock, symbol: "C")
 
       get :index
 
-      expect(assigns(:assets).map(&:symbol)).to eq(["A", "B", "C"])
+      expect(assigns(:assets).map(&:symbol)).to eq(%w[A B C])
     end
 
     it "assigns pagy object" do
@@ -97,7 +97,7 @@ RSpec.describe AssetsController, type: :controller do
 
     it "filters by category" do
       create(:stock, symbol: "AAPL")
-      stock2 = create(:crypto, symbol: "BTC")
+      create(:crypto, symbol: "BTC")
       create(:index, symbol: "SPY", name: "S&P 500")
 
       get :index, params: { category: "crypto" }
@@ -178,8 +178,8 @@ RSpec.describe AssetsController, type: :controller do
     end
 
     it "assigns stocks for comparison dropdown excluding current stock" do
-      other_stock1 = create(:stock, symbol: "MSFT", name: "Microsoft")
-      other_stock2 = create(:stock, symbol: "GOOGL", name: "Google")
+      create(:stock, symbol: "MSFT", name: "Microsoft")
+      create(:stock, symbol: "GOOGL", name: "Google")
 
       get :show, params: { symbol: stock.symbol }
 

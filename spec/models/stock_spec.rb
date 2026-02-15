@@ -13,7 +13,6 @@ RSpec.describe Stock, type: :model do
     it { is_expected.to validate_uniqueness_of(:symbol) }
   end
 
-
   describe "scopes" do
     describe ".recently_synced" do
       let!(:old_stock) { create(:stock, last_synced_at: 2.days.ago) }
@@ -102,5 +101,4 @@ RSpec.describe Stock, type: :model do
       end
     end
   end
-
 end

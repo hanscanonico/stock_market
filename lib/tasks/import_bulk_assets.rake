@@ -103,7 +103,7 @@ namespace :data do
 
     if successful_imports.any?
       puts "✅ Successfully imported:"
-      successful_imports.each do |stock|
+      successful_imports.each do |_stock|
         puts "  • #{asset[:name]} (#{asset[:symbol]})"
       end
       puts ""
@@ -151,7 +151,7 @@ namespace :data do
     target_category = category_mapping[category.downcase]
     return [] unless target_category
 
-    all_assets.select { |stock| asset[:category] == target_category }
+    all_assets.select { |_stock| asset[:category] == target_category }
   end
 
   def all_famous_assets # rubocop:disable Metrics/MethodLength

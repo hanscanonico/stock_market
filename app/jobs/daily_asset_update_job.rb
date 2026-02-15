@@ -11,7 +11,7 @@ class DailyAssetUpdateJob < ApplicationJob
 
     updated_count = 0
     Asset.asset_classes.each do |klass|
-      klass.find_each.with_index do |asset, index|
+      klass.find_each.with_index do |asset, _index|
         Rails.logger.info "🔄 Updating asset #{updated_count + 1}/#{total_count}: #{asset.symbol} (#{asset.class.name})"
 
         begin
@@ -80,7 +80,7 @@ class DailyAssetUpdateJob < ApplicationJob
   private
 
   def count_all_assets
-    Asset.asset_classes.sum { |klass| klass.count }
+    Asset.asset_classes.sum(&:count)
   end
 
   def build_symbol_data_for_asset(asset)

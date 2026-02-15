@@ -14,7 +14,7 @@ RSpec.describe "Stocks Index", type: :system do
 
       visit instruments_path
 
-      expect(page).to have_css(".stocks-table")
+      expect(page).to have_css(".assets-table")
       expect(page).to have_css("th", text: "Symbol")
       expect(page).to have_css("th", text: "Name")
       expect(page).to have_css("th", text: "Category")

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
- FactoryBot.define do
+FactoryBot.define do
   factory :index do
     sequence(:symbol) { |n| "IDX#{n}" }
     sequence(:name) { |n| "Index #{n}" }

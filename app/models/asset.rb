@@ -14,7 +14,7 @@ class Asset < ApplicationRecord
 
   validate :symbol_uniqueness_within_type
 
-  # Note: Scopes are defined in each subclass to avoid "no table" errors on abstract class
+  # NOTE: Scopes are defined in each subclass to avoid "no table" errors on abstract class
 
   def processed_name
     custom_name.presence || name
@@ -59,7 +59,7 @@ class Asset < ApplicationRecord
     end
 
     def find_by_symbol!(symbol)
-      find_by_symbol(symbol) || raise(ActiveRecord::RecordNotFound, "Couldn't find Asset with symbol=#{symbol}")
+      find_by_symbol(symbol) || raise(ActiveRecord::RecordNotFound, "Couldn't find Asset with symbol=#{symbol}") # rubocop:disable Rails/DynamicFindBy
     end
 
     def determine_category(symbol)

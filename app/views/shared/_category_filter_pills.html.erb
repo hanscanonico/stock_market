@@ -1,0 +1,19 @@
+<div class="category-pills">
+  <button type="button"
+          class="category-pill category-pill-active"
+          data-category="all"
+          data-asset-category-filter-target="pill"
+          data-action="click->asset-category-filter#filter">
+    All
+  </button>
+
+  <% AllAsset::CATEGORIES.each do |category| %>
+    <button type="button"
+            class="category-pill"
+            data-category="<%= category %>"
+            data-asset-category-filter-target="pill"
+            data-action="click->asset-category-filter#filter">
+      <%= category_display_name(category) %>
+    </button>
+  <% end %>
+</div>

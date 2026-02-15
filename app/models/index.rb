@@ -11,7 +11,6 @@ class Index < Asset
   }
   scope :recently_synced, -> { order(last_synced_at: :desc) }
 
-
   self.table_name = "indexes"
 
   def self.category_name
