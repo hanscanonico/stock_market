@@ -1,12 +1,12 @@
-/* Stock Market Dashboard Styles */
+/* Asset Dashboard Styles */
 
 /* Base Styles */
-.stock-dashboard {
+.asset-dashboard {
   padding: var(--space-5);
   font-family: var(--font-family-sans);
 }
 
-.stock-dashboard h1 {
+.asset-dashboard h1 {
   color: var(--color-text-primary);
   margin-bottom: var(--space-8);
   font-size: var(--font-size-4xl);
@@ -55,25 +55,25 @@
   color: white;
 }
 
-/* Stocks Table */
-.stocks-table-container {
+/* Assets Table */
+.assets-table-container {
   overflow-x: auto;
   border: var(--border-width-1) solid var(--color-border-default);
   border-radius: var(--radius-default);
   background: var(--color-bg-primary);
 }
 
-.stocks-table {
+.assets-table {
   width: 100%;
   border-collapse: collapse;
 }
 
-.stocks-table thead {
+.assets-table thead {
   background: var(--table-header-bg);
   border-bottom: var(--border-width-2) solid var(--color-border-default);
 }
 
-.stocks-table th {
+.assets-table th {
   padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
   text-align: left;
   font-weight: var(--font-weight-semibold);
@@ -83,25 +83,25 @@
   letter-spacing: var(--letter-spacing-wide);
 }
 
-.stocks-table tbody tr {
+.assets-table tbody tr {
   border-bottom: var(--border-width-1) solid var(--color-border-light);
   transition: background-color var(--transition-base);
 }
 
-.stocks-table tbody tr:last-child {
+.assets-table tbody tr:last-child {
   border-bottom: none;
 }
 
-.stocks-table tbody tr:hover {
+.assets-table tbody tr:hover {
   background: var(--table-hover-bg);
 }
 
-.stocks-table td {
+.assets-table td {
   padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
   color: var(--color-text-primary);
 }
 
-.stock-table-symbol a {
+.asset-table-symbol a {
   color: var(--color-primary-500);
   text-decoration: none;
   font-weight: var(--font-weight-semibold);
@@ -109,23 +109,23 @@
   font-size: var(--font-size-sm);
 }
 
-.stock-table-symbol a:hover {
+.asset-table-symbol a:hover {
   text-decoration: underline;
   color: var(--color-primary-600);
 }
 
-.stock-table-name {
+.asset-table-name {
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
 }
 
-.stock-table-price {
+.asset-table-price {
   font-family: var(--font-family-mono);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
 }
 
-.stock-table-change {
+.asset-table-change {
   font-family: var(--font-family-mono);
   font-size: var(--font-size-sm);
 }
@@ -187,27 +187,27 @@
   font-size: var(--font-size-base);
 }
 
-/* Stock Detail Page */
-.stock-detail {
+/* Asset Detail Page */
+.asset-detail {
   padding: var(--space-5);
   font-family: var(--font-family-sans);
 }
 
-.stock-header {
+.asset-header {
   align-items: flex-start;
   margin-bottom: var(--space-8);
   padding-bottom: var(--space-5);
   border-bottom: var(--border-width-2) solid var(--color-bg-tertiary);
 }
 
-.stock-info h1 {
+.asset-info h1 {
   color: var(--color-text-primary);
   margin: 0 0 var(--space-3) 0;
   font-size: var(--font-size-4xl);
   font-weight: var(--font-weight-semibold);
 }
 
-.stock-meta {
+.asset-meta {
   color: var(--color-text-muted);
   font-size: var(--font-size-base);
   margin: 0;
@@ -369,8 +369,8 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .stock-dashboard,
-  .stock-detail {
+  .asset-dashboard,
+  .asset-detail {
     padding: var(--space-4);
   }
 
@@ -379,11 +379,11 @@
     scrollbar-width: thin;
   }
 
-  .stocks-table-container {
+  .assets-table-container {
     overflow-x: scroll;
   }
 
-  .stock-header {
+  .asset-header {
     flex-direction: column;
     align-items: stretch;
   }
@@ -424,13 +424,13 @@
 }
 
 @media (max-width: 480px) {
-  .stock-dashboard h1,
-  .stock-info h1 {
+  .asset-dashboard h1,
+  .asset-info h1 {
     font-size: var(--font-size-3xl);
   }
 
-  .stocks-table th,
-  .stocks-table td {
+  .assets-table th,
+  .assets-table td {
     padding: var(--space-2) var(--space-3);
     font-size: var(--font-size-xs);
   }

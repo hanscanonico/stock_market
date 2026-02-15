@@ -54,7 +54,7 @@ end
 - Use `find_each` for large dataset iteration in specs
 
 ## Domain Notes
-- Stock data fetched via Python scripts (`venv/bin/python`)
+- Asset data fetched via Python scripts (`venv/bin/python`)
 - Asset categories: stock, index, crypto, forex, commodity, bond, interest_rate
 - Symbol mappings in `app/models/concerns/symbols_names/`
 
@@ -76,7 +76,7 @@ CSS files in `app/assets/stylesheets/` are numbered for explicit load order:
 | `03-layout.css` | Layout utilities (containers, grid, flex, spacing) |
 | `04-components.css` | Small reusable UI components (badges, alerts, spinners) |
 | `05-typography.css` | Typography utilities (font sizes, weights, text transforms) |
-| `*.css` | Component-specific styles (navbar, stocks, admin, etc.) |
+| `*.css` | Component-specific styles (navbar, assets, admin, etc.) |
 
 ### Utility Classes
 

@@ -1,4 +1,4 @@
-<div class="stock-dashboard container">
+<div class="asset-dashboard container">
   <div class="search-container">
     <%= render "search" %>
   </div>
@@ -11,8 +11,8 @@
         turbo_frame: "assets_content" %>
 
     <% if @assets.any? %>
-      <div class="stocks-table-container">
-        <table class="stocks-table">
+      <div class="assets-table-container">
+        <table class="assets-table">
           <thead>
             <tr>
               <th>Symbol</th>
