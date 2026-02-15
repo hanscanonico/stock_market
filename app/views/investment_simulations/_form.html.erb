@@ -3,16 +3,16 @@
   <%= form_with url: investment_simulations_path, method: :get, class: "simulation-form", data: { turbo_frame: "simulation_results", controller: "quick-select" } do |f| %>
     <div class="form-row flex flex-wrap gap-6">
       <div class="form-group">
-        <%= f.label :stock_id, "Select Stock:", class: "form-label" %>
-        <%= f.select :stock_id,
-            options_from_collection_for_select(@stocks, :id, :processed_name, @stock_id),
-            { include_blank: "Choose a stock..." },
+        <%= f.label :asset_symbol, "Select Asset:", class: "form-label" %>
+        <%= f.select :asset_symbol,
+            options_from_collection_for_select(@assets, :symbol, :processed_name, @asset_symbol),
+            { include_blank: "Choose an asset..." },
             { class: "form-select", required: true } %>
       </div>
       <div class="form-group">
-        <%= f.label :comparison_stock_id, "Compare with (optional):", class: "form-label" %>
-        <%= f.select :comparison_stock_id,
-            options_from_collection_for_select(@stocks.reject { |s| s.id.to_s == @stock_id.to_s }, :id, :processed_name, @comparison_stock_id),
+        <%= f.label :comparison_asset_symbol, "Compare with (optional):", class: "form-label" %>
+        <%= f.select :comparison_asset_symbol,
+            options_from_collection_for_select(@assets.reject { |a| a.symbol.to_s == @asset_symbol.to_s }, :symbol, :processed_name, @comparison_asset_symbol),
             { include_blank: "None" },
             { class: "form-select" } %>
       </div>

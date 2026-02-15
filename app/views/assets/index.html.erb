@@ -1,0 +1,56 @@
+<div class="stock-dashboard container">
+  <div class="search-container">
+    <%= render "search" %>
+  </div>
+
+  <%= turbo_frame_tag "assets_content" do %>
+    <%= render "shared/category_pills",
+        categories: @categories,
+        selected_category: @selected_category,
+        url_helper: ->(cat) { instruments_path(search: @search_query, category: cat) },
+        turbo_frame: "assets_content" %>
+
+    <% if @assets.any? %>
+      <div class="stocks-table-container">
+        <table class="stocks-table">
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Name</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Daily Change</th>
+            </tr>
+          </thead>
+          <tbody>
+            <%= render partial: "asset_row", collection: @assets, as: :asset %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="empty-state text-center">
+        <% if @search_query.present? || @selected_category != "all" %>
+          <h4>No assets found</h4>
+          <p>
+            No assets match
+            <% if @search_query.present? && @selected_category != "all" %>
+              your search "<%= @search_query %>" in <%= category_display_name(@selected_category) %>
+            <% elsif @search_query.present? %>
+              your search "<%= @search_query %>"
+            <% else %>
+              the <%= category_display_name(@selected_category) %> category
+            <% end %>
+          </p>
+          <%= link_to "Show all assets", instruments_path, class: "show-all-link", data: { turbo_frame: "assets_content" } %>
+        <% else %>
+          <h4>No assets found</h4>
+          <p>You need to import some asset data first.</p>
+        <% end %>
+      </div>
+    <% end %>
+
+    <% if @pagy %>
+      <%= render "shared/pagination", pagy: @pagy, item_name: "assets", extra_params: { search: @search_query, category: @selected_category }, turbo_frame: "assets_content" %>
+    <% end %>
+  <% end %>
+</div>

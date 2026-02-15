@@ -1,0 +1,229 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe AssetValue, type: :model do
+  describe "associations" do
+    it { is_expected.to belong_to(:asset) }
+  end
+
+  describe "validations" do
+    it { is_expected.to validate_presence_of(:date) }
+    it { is_expected.to validate_presence_of(:open) }
+    it { is_expected.to validate_presence_of(:high) }
+    it { is_expected.to validate_presence_of(:low) }
+    it { is_expected.to validate_presence_of(:close) }
+    it { is_expected.to validate_presence_of(:volume) }
+    it "validates uniqueness of date scoped to stock_id" do
+      stock = create(:stock)
+      create(:stock_value, asset: stock, date: Date.current)
+      duplicate_value = build(:stock_value, asset: stock, date: Date.current)
+      expect(duplicate_value).not_to be_valid
+      expect(duplicate_value.errors[:date]).to include("has already been taken")
+    end
+
+    it "validates numericality of price fields" do
+      stock_value = build(:stock_value, open: -1)
+      expect(stock_value).not_to be_valid
+      expect(stock_value.errors[:open]).to include("must be greater than or equal to 0")
+    end
+
+    it "validates numericality of volume" do
+      stock_value = build(:stock_value, volume: -1)
+      expect(stock_value).not_to be_valid
+      expect(stock_value.errors[:volume]).to include("must be greater than or equal to 0")
+    end
+
+    describe "business rule validations" do
+      # Use AssetValue.new directly to bypass factory callbacks that auto-correct values
+      it "validates high is greater than or equal to low" do
+        stock_value = AssetValue.new(asset: create(:stock), date: 1.day.ago, high: 100.0, low: 110.0, open: 105.0, close: 105.0, volume: 1000)
+        expect(stock_value).not_to be_valid
+        expect(stock_value.errors[:high]).to include("must be greater than or equal to 110.0")
+      end
+
+      it "validates high is greater than or equal to open" do
+        stock_value = AssetValue.new(asset: create(:stock), date: 1.day.ago, high: 100.0, low: 95.0, open: 110.0, close: 98.0, volume: 1000)
+        expect(stock_value).not_to be_valid
+        expect(stock_value.errors[:high]).to include("must be greater than or equal to 110.0")
+      end
+
+      it "validates high is greater than or equal to close" do
+        stock_value = AssetValue.new(asset: create(:stock), date: 1.day.ago, high: 100.0, low: 95.0, open: 98.0, close: 110.0, volume: 1000)
+        expect(stock_value).not_to be_valid
+        expect(stock_value.errors[:high]).to include("must be greater than or equal to 110.0")
+      end
+
+      it "validates low is less than or equal to open" do
+        stock_value = AssetValue.new(asset: create(:stock), date: 1.day.ago, high: 110.0, low: 105.0, open: 100.0, close: 105.0, volume: 1000)
+        expect(stock_value).not_to be_valid
+        expect(stock_value.errors[:low]).to include("must be less than or equal to 100.0")
+      end
+
+      it "validates low is less than or equal to close" do
+        stock_value = AssetValue.new(asset: create(:stock), date: 1.day.ago, high: 110.0, low: 105.0, open: 106.0, close: 100.0, volume: 1000)
+        expect(stock_value).not_to be_valid
+        expect(stock_value.errors[:low]).to include("must be less than or equal to 100.0")
+      end
+
+      it "validates date is not in the future" do
+        stock_value = build(:stock_value, date: 1.day.from_now)
+        expect(stock_value).not_to be_valid
+        expect(stock_value.errors[:date]).to include("cannot be in the future")
+      end
+
+      it "allows valid OHLC values" do
+        stock_value = build(:stock_value, high: 110.0, low: 95.0, open: 100.0, close: 105.0)
+        expect(stock_value).to be_valid
+      end
+    end
+  end
+
+  describe "scopes" do
+    let(:stock) { create(:stock) }
+    let!(:old_value) { create(:stock_value, asset: stock, date: 1.week.ago) }
+    let!(:new_value) { create(:stock_value, asset: stock, date: 1.day.ago) }
+
+    describe ".recent" do
+      it "orders by date descending" do
+        expect(stock.asset_values.recent).to eq([new_value, old_value])
+      end
+    end
+
+    describe ".latest" do
+      it "returns the most recent stock value" do
+        expect(stock.asset_values.latest.first).to eq(new_value)
+      end
+    end
+
+    describe ".by_date_range" do
+      it "returns values within the specified date range" do
+        start_date = 2.days.ago
+        end_date = Date.current
+        result = stock.asset_values.by_date_range(start_date, end_date)
+        expect(result).to include(new_value)
+        expect(result).not_to include(old_value)
+      end
+
+      context "when both dates are nil" do
+        it "returns all values" do
+          result = stock.asset_values.by_date_range(nil, nil)
+          expect(result).to include(old_value, new_value)
+        end
+      end
+
+      context "when start_date is nil" do
+        it "returns all values up to end_date" do
+          end_date = 2.days.ago
+          result = stock.asset_values.by_date_range(nil, end_date)
+          expect(result).not_to include(new_value)
+          expect(result).to include(old_value)
+        end
+      end
+
+      context "when end_date is nil" do
+        it "returns all values from start_date onwards" do
+          start_date = 2.days.ago
+          result = stock.asset_values.by_date_range(start_date, nil)
+          expect(result).to include(new_value)
+          expect(result).not_to include(old_value)
+        end
+      end
+    end
+
+    describe ".by_date_range_ordered" do
+      let(:test_stock) { create(:stock) }
+      let!(:value1) { create(:stock_value, asset: test_stock, date: 5.days.ago) }
+      let!(:value2) { create(:stock_value, asset: test_stock, date: 4.days.ago) }
+      let!(:value3) { create(:stock_value, asset: test_stock, date: 3.days.ago) }
+      let!(:value4) { create(:stock_value, asset: test_stock, date: 2.days.ago) }
+      let!(:value5) { create(:stock_value, asset: test_stock, date: 1.day.ago) }
+
+      it "returns values within the specified date range ordered by date ascending" do
+        start_date = 4.days.ago
+        end_date = 2.days.ago
+        result = test_stock.asset_values.by_date_range_ordered(start_date, end_date).to_a
+
+        expect(result).to include(value2, value3, value4)
+        expect(result).not_to include(value1, value5)
+        expect(result).to eq([value2, value3, value4])
+      end
+
+      it "orders results by date ascending" do
+        start_date = 5.days.ago
+        end_date = 2.days.ago
+        result = test_stock.asset_values.by_date_range_ordered(start_date, end_date).to_a
+
+        expect(result.map(&:date)).to eq([value1.date, value2.date, value3.date, value4.date])
+      end
+
+      context "when both dates are nil" do
+        it "returns all values ordered by date ascending" do
+          result = test_stock.asset_values.by_date_range_ordered(nil, nil).to_a
+
+          expect(result).to include(value1, value2, value3, value4, value5)
+          expect(result.map(&:date)).to eq([value1.date, value2.date, value3.date, value4.date, value5.date])
+        end
+      end
+
+      context "when start_date is nil" do
+        it "returns all values up to end_date ordered by date ascending" do
+          end_date = 3.days.ago
+          result = test_stock.asset_values.by_date_range_ordered(nil, end_date).to_a
+
+          expect(result).to include(value1, value2, value3)
+          expect(result).not_to include(value4, value5)
+          expect(result.map(&:date)).to eq([value1.date, value2.date, value3.date])
+        end
+      end
+
+      context "when end_date is nil" do
+        it "returns all values from start_date onwards ordered by date ascending" do
+          start_date = 4.days.ago
+          result = test_stock.asset_values.by_date_range_ordered(start_date, nil).to_a
+
+          expect(result).to include(value2, value3, value4, value5)
+          expect(result).not_to include(value1)
+          expect(result.map(&:date)).to eq([value2.date, value3.date, value4.date, value5.date])
+        end
+      end
+
+      context "with multiple stocks" do
+        let(:other_stock) { create(:stock) }
+        let!(:other_value) { create(:stock_value, asset: other_stock, date: 4.days.ago) }
+
+        it "only returns values for the specified stock" do
+          start_date = 5.days.ago
+          end_date = 2.days.ago
+          result = test_stock.asset_values.by_date_range_ordered(start_date, end_date).to_a
+
+          expect(result).not_to include(other_value)
+        end
+      end
+    end
+  end
+
+  describe "#daily_return" do
+    let(:stock_value) { build(:stock_value, open: 100.0, close: 105.0) }
+
+    it "calculates the daily return percentage" do
+      expect(stock_value.daily_return).to eq(5.0)
+    end
+
+    context "when open is zero" do
+      let(:stock_value) { build(:stock_value, open: 0, close: 105.0) }
+
+      it "returns nil" do
+        expect(stock_value.daily_return).to be_nil
+      end
+    end
+  end
+
+  describe "#price_change" do
+    let(:stock_value) { build(:stock_value, open: 100.0, close: 105.0) }
+
+    it "calculates the price change" do
+      expect(stock_value.price_change).to eq(5.0)
+    end
+  end
+end

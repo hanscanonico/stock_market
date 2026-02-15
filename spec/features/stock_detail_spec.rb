@@ -4,39 +4,39 @@ require "rails_helper"
 
 RSpec.describe "Stock Detail View", type: :feature do
   let(:stock) { create(:stock, name: "Apple Inc.", symbol: "AAPL") }
-  let!(:stock_value1) { create(:stock_value, stock: stock, date: 3.days.ago, open: 100.0, high: 105.0, low: 95.0, close: 102.0) }
-  let!(:stock_value2) { create(:stock_value, stock: stock, date: 2.days.ago, open: 102.0, high: 108.0, low: 100.0, close: 107.0) }
-  let!(:stock_value3) { create(:stock_value, stock: stock, date: 1.day.ago, open: 107.0, high: 115.0, low: 105.0, close: 112.0) }
+  let!(:stock_value1) { create(:stock_value, asset: stock, date: 3.days.ago, open: 100.0, high: 105.0, low: 95.0, close: 102.0) }
+  let!(:stock_value2) { create(:stock_value, asset: stock, date: 2.days.ago, open: 102.0, high: 108.0, low: 100.0, close: 107.0) }
+  let!(:stock_value3) { create(:stock_value, asset: stock, date: 1.day.ago, open: 107.0, high: 115.0, low: 105.0, close: 112.0) }
 
   describe "viewing stock details" do
     it "displays stock name and symbol" do
-      visit stock_path(stock)
+      visit instrument_path(stock)
 
       expect(page).to have_content("Apple Inc.")
       expect(page).to have_content("AAPL")
     end
 
     it "displays data point count" do
-      visit stock_path(stock)
+      visit instrument_path(stock)
 
       expect(page).to have_content("Data Points")
       expect(page).to have_content("3")
     end
 
     it "has back to stocks link" do
-      visit stock_path(stock)
+      visit instrument_path(stock)
 
-      expect(page).to have_link("← Back to Stocks", href: stocks_path)
+      expect(page).to have_link("← Back to Assets", href: instruments_path)
     end
 
     it "displays chart container" do
-      visit stock_path(stock)
+      visit instrument_path(stock)
 
       expect(page).to have_css("[data-controller='stock-chart']")
     end
 
     it "displays latest data card" do
-      visit stock_path(stock)
+      visit instrument_path(stock)
 
       expect(page).to have_content("Latest Data")
       expect(page).to have_content("Open:")
@@ -47,7 +47,7 @@ RSpec.describe "Stock Detail View", type: :feature do
     end
 
     it "displays price statistics card" do
-      visit stock_path(stock)
+      visit instrument_path(stock)
 
       expect(page).to have_content("Price Statistics")
       expect(page).to have_content("First Price:")
@@ -59,7 +59,7 @@ RSpec.describe "Stock Detail View", type: :feature do
 
   describe "date filtering" do
     it "displays date filter form" do
-      visit stock_path(stock)
+      visit instrument_path(stock)
 
       expect(page).to have_field("start_date")
       expect(page).to have_field("end_date")
@@ -67,7 +67,7 @@ RSpec.describe "Stock Detail View", type: :feature do
     end
 
     it "displays quick select buttons" do
-      visit stock_path(stock)
+      visit instrument_path(stock)
 
       expect(page).to have_content("Quick Select:")
       expect(page).to have_button("1M")
@@ -77,7 +77,7 @@ RSpec.describe "Stock Detail View", type: :feature do
     end
 
     it "filters data by date range" do
-      visit stock_path(stock, start_date: 2.days.ago.to_date, end_date: 1.day.ago.to_date)
+      visit instrument_path(stock, start_date: 2.days.ago.to_date, end_date: 1.day.ago.to_date)
 
       expect(page).to have_content("2")
     end
@@ -85,18 +85,18 @@ RSpec.describe "Stock Detail View", type: :feature do
 
   describe "stock comparison" do
     let(:comparison_stock) { create(:stock, name: "Microsoft Corp.", symbol: "MSFT") }
-    let!(:comparison_value1) { create(:stock_value, stock: comparison_stock, date: 3.days.ago, open: 200.0, high: 210.0, low: 190.0, close: 205.0) }
-    let!(:comparison_value2) { create(:stock_value, stock: comparison_stock, date: 2.days.ago, open: 205.0, high: 220.0, low: 200.0, close: 215.0) }
-    let!(:comparison_value3) { create(:stock_value, stock: comparison_stock, date: 1.day.ago, open: 215.0, high: 230.0, low: 210.0, close: 225.0) }
+    let!(:comparison_value1) { create(:stock_value, asset: comparison_stock, date: 3.days.ago, open: 200.0, high: 210.0, low: 190.0, close: 205.0) }
+    let!(:comparison_value2) { create(:stock_value, asset: comparison_stock, date: 2.days.ago, open: 205.0, high: 220.0, low: 200.0, close: 215.0) }
+    let!(:comparison_value3) { create(:stock_value, asset: comparison_stock, date: 1.day.ago, open: 215.0, high: 230.0, low: 210.0, close: 225.0) }
 
     it "displays comparison dropdown" do
-      visit stock_path(stock)
+      visit instrument_path(stock)
 
       expect(page).to have_field("compare_with")
     end
 
     it "displays comparison stats when comparing stocks" do
-      visit stock_path(stock, compare_with: comparison_stock.id)
+      visit instrument_path(stock, compare_with: comparison_stock.symbol)
 
       expect(page).to have_content("Comparison:")
       expect(page).to have_content("AAPL")
@@ -104,7 +104,7 @@ RSpec.describe "Stock Detail View", type: :feature do
     end
 
     it "displays performance difference" do
-      visit stock_path(stock, compare_with: comparison_stock.id)
+      visit instrument_path(stock, compare_with: comparison_stock.symbol)
 
       expect(page).to have_content("Performance Difference:")
       expect(page).to have_content("Current Price Difference:")

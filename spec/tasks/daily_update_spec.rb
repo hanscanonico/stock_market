@@ -8,22 +8,22 @@ RSpec.describe "data:daily_update rake task" do
   end
 
   describe "data:daily_update" do
-    it "triggers DailyStockUpdateJob" do
-      expect(DailyStockUpdateJob).to receive(:perform_later)
+    it "triggers DailyAssetUpdateJob" do
+      expect(DailyAssetUpdateJob).to receive(:perform_later)
 
       Rake::Task["data:daily_update"].invoke
     end
 
     it "outputs success message" do
-      allow(DailyStockUpdateJob).to receive(:perform_later)
+      allow(DailyAssetUpdateJob).to receive(:perform_later)
 
       expect do
         Rake::Task["data:daily_update"].invoke
-      end.to output(/Triggering daily stock update job/).to_stdout
+      end.to output(/Triggering daily asset update job/).to_stdout
     end
 
     it "handles job queuing errors" do
-      allow(DailyStockUpdateJob).to receive(:perform_later).and_raise(StandardError.new("Redis error"))
+      allow(DailyAssetUpdateJob).to receive(:perform_later).and_raise(StandardError.new("Redis error"))
 
       expect do
         Rake::Task["data:daily_update"].invoke

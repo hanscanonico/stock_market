@@ -8,12 +8,12 @@ class InvestmentSimulationsController < ApplicationController
   before_action :check_simulation_authorization, only: :index, if: :performing_simulation?
 
   def index
-    load_all_stocks
-    load_selected_stock
+    load_all_assets
+    load_selected_asset
 
-    return unless @stock
+    return unless @asset
 
-    load_selected_comparison_stock
+    load_selected_comparison_asset
     run_simulation
     handle_guest_tracking
     prepare_chart_data
@@ -26,8 +26,8 @@ class InvestmentSimulationsController < ApplicationController
     @start_date = parse_date(index_params[:start_date])
     @end_date = parse_date(index_params[:end_date])
     @frequency = index_params[:frequency] ||= "monthly"
-    @stock_id = index_params[:stock_id]
-    @comparison_stock_id = index_params[:comparison_stock_id]
+    @asset_symbol = index_params[:asset_symbol]
+    @comparison_asset_symbol = index_params[:comparison_asset_symbol]
     @quick_select_base_params = quick_select_base_params
   end
 
@@ -54,25 +54,25 @@ class InvestmentSimulationsController < ApplicationController
   end
 
   def performing_simulation?
-    @stock_id.present? && @amount.present? && @start_date.present?
+    @asset_symbol.present? && @amount.present? && @start_date.present?
   end
 
   def quick_select_base_params
     {
-      stock_id: @stock_id,
-      comparison_stock_id: @comparison_stock_id,
+      asset_symbol: @asset_symbol,
+      comparison_asset_symbol: @comparison_asset_symbol,
       amount: @amount,
       frequency: @frequency
     }.compact
   end
 
   def index_params
-    params.permit(:amount, :custom_amount, :start_date, :end_date, :frequency, :stock_id, :comparison_stock_id)
+    params.permit(:amount, :custom_amount, :start_date, :end_date, :frequency, :asset_symbol, :comparison_asset_symbol)
   end
 
   def chart_title
     title = "Investment Growth Over Time"
-    title += " - #{@stock.name} vs #{@comparison_stock.name}" if @comparison_stock
+    title += " - #{@asset.name} vs #{@comparison_asset.name}" if @comparison_asset
     title
   end
 
@@ -86,31 +86,31 @@ class InvestmentSimulationsController < ApplicationController
     )
   end
 
-  def load_all_stocks
-    @stocks = Stock.all
+  def load_all_assets
+    @assets = AllAsset.order(:name)
   end
 
-  def load_selected_stock
-    @stock = @stocks.find_by(id: @stock_id)
+  def load_selected_asset
+    @asset = Asset.find_by_symbol(@asset_symbol) if @asset_symbol.present?
   end
 
-  def load_selected_comparison_stock
-    @comparison_stock = @stocks.find_by(id: @comparison_stock_id) if @comparison_stock_id.present?
+  def load_selected_comparison_asset
+    @comparison_asset = Asset.find_by_symbol(@comparison_asset_symbol) if @comparison_asset_symbol.present?
   end
 
   def run_simulation
     main_result = InvestmentSimulationCalculator.new(
-      stock: @stock,
+      asset: @asset,
       amount: @amount,
       start_date: @start_date,
       end_date: @end_date,
       frequency: @frequency
     ).call
 
-    @result = if @comparison_stock && main_result
+    @result = if @comparison_asset && main_result
                 InvestmentSimulationComparison.new(
                   main_result: main_result,
-                  comparison_stock: @comparison_stock,
+                  comparison_asset: @comparison_asset,
                   amount: @amount,
                   start_date: @start_date,
                   end_date: @end_date,

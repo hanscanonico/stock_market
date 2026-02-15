@@ -6,8 +6,8 @@ RSpec.describe "Investment Amount Quick Select", type: :feature do
   let(:stock) { create(:stock, name: "Test Stock", symbol: "TST") }
 
   before do
-    create(:stock_value, stock: stock, date: 2.months.ago, close: 100.0)
-    create(:stock_value, stock: stock, date: 1.month.ago, close: 110.0)
+    create(:stock_value, asset: stock, date: 2.months.ago, close: 100.0)
+    create(:stock_value, asset: stock, date: 1.month.ago, close: 110.0)
   end
 
   describe "amount quick select rendering" do
@@ -65,19 +65,19 @@ RSpec.describe "Investment Amount Quick Select", type: :feature do
 
   describe "form submission with preset amounts" do
     it "submits form successfully with $100 amount" do
-      visit investment_simulations_path(amount: 100, stock_id: stock.id, start_date: 2.months.ago.to_date.to_s)
+      visit investment_simulations_path(amount: 100, asset_symbol: stock.symbol, start_date: 2.months.ago.to_date.to_s)
 
       expect(page).to have_content("Simulation Results")
     end
 
     it "submits form successfully with $500 amount" do
-      visit investment_simulations_path(amount: 500, stock_id: stock.id, start_date: 2.months.ago.to_date.to_s)
+      visit investment_simulations_path(amount: 500, asset_symbol: stock.symbol, start_date: 2.months.ago.to_date.to_s)
 
       expect(page).to have_content("Simulation Results")
     end
 
     it "submits form successfully with $1000 amount" do
-      visit investment_simulations_path(amount: 1000, stock_id: stock.id, start_date: 2.months.ago.to_date.to_s)
+      visit investment_simulations_path(amount: 1000, asset_symbol: stock.symbol, start_date: 2.months.ago.to_date.to_s)
 
       expect(page).to have_content("Simulation Results")
     end
@@ -88,7 +88,7 @@ RSpec.describe "Investment Amount Quick Select", type: :feature do
       visit investment_simulations_path(
         amount: "custom",
         custom_amount: 250,
-        stock_id: stock.id,
+        asset_symbol: stock.symbol,
         start_date: 2.months.ago.to_date.to_s
       )
 

@@ -1,0 +1,60 @@
+<% content_for :title, "Edit Asset - #{@asset.symbol}" %>
+
+<div class="admin-panel container-wide">
+  <div class="admin-header">
+    <h1>Admin Panel</h1>
+  </div>
+  <%= render "admin/shared/admin_tabs" %>
+  <%= link_to "← Back to Symbol List", admin_instruments_path, class: "back-link" %>
+
+  <div class="admin-form-container">
+    <div class="stock-info">
+      <h3>Asset Information</h3>
+      <dl>
+        <dt>Symbol:</dt>
+        <dd><strong><%= @asset.symbol %></strong></dd>
+        
+        <dt>Name:</dt>
+        <dd><%= @asset.name %></dd>
+        
+        <dt>Last Synced:</dt>
+        <dd>
+          <% if @asset.last_synced_at.present? %>
+            <%= @asset.last_synced_at.strftime("%B %d, %Y at %I:%M %p") %>
+            (<%= time_ago_in_words(@asset.last_synced_at) %> ago)
+          <% else %>
+            <span class="text-muted">Never synced</span>
+          <% end %>
+        </dd>
+      </dl>
+    </div>
+
+    <%= form_with(model: [:admin, @asset], local: true, class: "admin-form") do |form| %>
+      <% if @asset.errors.any? %>
+        <div class="error-messages">
+          <h4><%= pluralize(@asset.errors.count, "error") %> prohibited this asset from being saved:</h4>
+          <ul>
+            <% @asset.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="form-group">
+        <%= form.label :custom_name, "Custom Name", class: "form-label" %>
+        <%= form.text_field :custom_name, placeholder: "Leave blank to use default name", class: "form-input" %>
+        <p class="form-help">
+          The custom name will be displayed instead of "<%= @asset.name %>" throughout the app.
+          Leave blank to revert to the default name.
+        </p>
+      </div>
+
+      <div class="form-actions flex gap-4">
+        <%= form.button "Update Asset", class: "btn btn-info" %>
+        <%= button_to "Cancel", admin_instruments_path, class: "btn btn-secondary" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+

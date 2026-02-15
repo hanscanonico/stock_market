@@ -3,18 +3,18 @@
 class ChartDataBuilder
   include ChartDatasetHelper
 
-  def initialize(stock:, stock_values:, comparison_stock: nil, comparison_stock_values: nil)
-    @stock = stock
-    @stock_values = stock_values
-    @comparison_stock = comparison_stock
-    @comparison_stock_values = comparison_stock_values
+  def initialize(asset:, asset_values:, comparison_asset: nil, comparison_asset_values: nil)
+    @asset = asset
+    @asset_values = asset_values
+    @comparison_asset = comparison_asset
+    @comparison_asset_values = comparison_asset_values
   end
 
   def call
-    if @comparison_stock && @comparison_stock_values.present?
+    if @comparison_asset && @comparison_asset_values.present?
       build_comparison_chart_data
     else
-      build_single_stock_chart_data
+      build_single_asset_chart_data
     end
   end
 
@@ -24,25 +24,25 @@ class ChartDataBuilder
     filtered_data = filter_to_common_dates
     labels = filtered_data[:dates].map { |date| date.strftime("%Y-%m-%d") }
     datasets = [
-      build_dataset(label: @stock.name, data: filtered_data[:main_prices], type: :main),
-      build_dataset(label: @comparison_stock.name, data: filtered_data[:comparison_prices], type: :comparison)
+      build_dataset(label: @asset.name, data: filtered_data[:main_prices], type: :main),
+      build_dataset(label: @comparison_asset.name, data: filtered_data[:comparison_prices], type: :comparison)
     ]
 
     { labels: labels, datasets: datasets }
   end
 
-  def build_single_stock_chart_data
-    labels = @stock_values.map { |v| v.date.strftime("%Y-%m-%d") }
+  def build_single_asset_chart_data
+    labels = @asset_values.map { |v| v.date.strftime("%Y-%m-%d") }
     datasets = [
-      build_dataset(label: @stock.name, data: @stock_values.map(&:close), type: :main)
+      build_dataset(label: @asset.name, data: @asset_values.map(&:close), type: :main)
     ]
 
     { labels: labels, datasets: datasets }
   end
 
   def filter_to_common_dates
-    main_by_date = @stock_values.index_by(&:date)
-    comparison_by_date = @comparison_stock_values.index_by(&:date)
+    main_by_date = @asset_values.index_by(&:date)
+    comparison_by_date = @comparison_asset_values.index_by(&:date)
 
     common_dates = main_by_date.keys & comparison_by_date.keys
     common_dates = common_dates.sort

@@ -7,13 +7,13 @@
     </div>
     <div class="navbar-menu flex items-center gap-6">
       <div class="navbar-nav flex items-center gap-2">
-        <% stocks_active = request.path == stocks_path || request.path == root_path %>
-        <%= link_to "Stocks", stocks_path, class: "navbar-link #{'active' if stocks_active}", **( stocks_active ? { "aria-current": "page" } : {}) %>
+        <% assets_active = request.path == instruments_path || request.path == root_path %>
+        <%= link_to "Assets", instruments_path, class: "navbar-link #{'active' if assets_active}", **( assets_active ? { "aria-current": "page" } : {}) %>
         <% simulation_active = request.path == investment_simulations_path %>
         <%= link_to "Investment Simulation", investment_simulations_path, class: "navbar-link #{'active' if simulation_active}", **( simulation_active ? { "aria-current": "page" } : {}) %>
         <% if user_signed_in? && current_user.admin? %>
           <% admin_active = request.path.start_with?('/admin') %>
-          <%= link_to "Admin", admin_stocks_path, class: "navbar-link #{'active' if admin_active}", **( admin_active ? { "aria-current": "page" } : {}) %>
+          <%= link_to "Admin", admin_instruments_path, class: "navbar-link #{'active' if admin_active}", **( admin_active ? { "aria-current": "page" } : {}) %>
         <% end %>
       </div>
       <div class="navbar-auth flex items-center gap-3">

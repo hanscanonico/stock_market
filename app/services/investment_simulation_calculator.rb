@@ -3,8 +3,8 @@
 class InvestmentSimulationCalculator
   include ChartDatasetHelper
 
-  def initialize(stock:, amount:, start_date:, end_date: nil, frequency: :monthly)
-    @stock = stock
+  def initialize(asset:, amount:, start_date:, end_date: nil, frequency: :monthly)
+    @asset = asset
     @amount = amount.to_f
     @start_date = start_date.is_a?(String) ? Date.parse(start_date) : start_date
     @end_date = end_date || Date.current
@@ -34,15 +34,18 @@ class InvestmentSimulationCalculator
   private
 
   def valid?
-    @stock.present? &&
+    @asset.present? &&
       @amount.positive? &&
       @start_date.present? &&
       @start_date.to_date <= @end_date &&
-      stock_values_available?
+      asset_values_available?
   end
 
-  def stock_values_available?
-    @stock.stock_values.any?
+  def asset_values_available?
+    return false unless @asset
+
+    # Use count to avoid triggering abstract class table access
+    @asset.asset_values_count.to_i > 0
   end
 
   def monthly?
@@ -89,25 +92,25 @@ class InvestmentSimulationCalculator
   end
 
   # Preload stock values to avoid N+1 queries
-  def stock_values_by_date
-    @stock_values_by_date ||= @stock.stock_values
+  def asset_values_by_date
+    @asset_values_by_date ||= @asset.asset_values
                                     .where(date: ..@end_date)
                                     .order(date: :asc)
                                     .index_by(&:date)
   end
 
   # Returns an array of all stock values sorted by date for fallback lookups
-  def stock_values_sorted
-    @stock_values_sorted ||= stock_values_by_date.values.sort_by(&:date)
+  def asset_values_sorted
+    @asset_values_sorted ||= asset_values_by_date.values.sort_by(&:date)
   end
 
   def price_for_date(date)
     # First try exact date match from preloaded data
 
-    return stock_values_by_date[date].close if stock_values_by_date[date]
+    return asset_values_by_date[date].close if asset_values_by_date[date]
 
     # Fall back to closest date before using binary search on sorted array
-    closest = stock_values_sorted.reverse.find { |sv| sv.date <= date }
+    closest = asset_values_sorted.reverse.find { |sv| sv.date <= date }
     closest&.close
   end
 
@@ -140,17 +143,17 @@ class InvestmentSimulationCalculator
   end
 
   def calculate_chart_data
-    stock_values = load_stock_values_for_chart
-    return { labels: [], datasets: [] } if stock_values.empty?
+    asset_values = load_asset_values_for_chart
+    return { labels: [], datasets: [] } if asset_values.empty?
 
     investment_dates_map = build_investment_dates_map
-    chart_data = process_stock_values(stock_values, investment_dates_map)
+    chart_data = process_asset_values(asset_values, investment_dates_map)
 
     build_chart_structure(chart_data)
   end
 
-  def load_stock_values_for_chart
-    @stock.stock_values
+  def load_asset_values_for_chart
+    @asset.asset_values
           .by_date_range_ordered(@start_date.to_date, @end_date)
           .to_a
   end
@@ -195,14 +198,14 @@ class InvestmentSimulationCalculator
     end
   end
 
-  def process_stock_values(stock_values, investment_dates_map)
+  def process_asset_values(asset_values, investment_dates_map)
     labels = []
     cumulative_invested = []
     portfolio_values = []
     cumulative_invested_amount = 0.0
     accumulated_shares = 0.0
 
-    stock_values.each do |stock_value|
+    asset_values.each do |stock_value|
       date = stock_value.date
       labels << date.strftime("%Y-%m-%d")
 

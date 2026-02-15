@@ -1,0 +1,29 @@
+<tr id="asset_row_<%= symbol_data[:symbol] %>" <%= "data-asset-id=\"#{symbol_data[:asset_id]}\"" if symbol_data[:asset_id] %> data-asset-symbol="<%= symbol_data[:symbol] %>">
+  <td class="asset-symbol font-mono font-bold"><%= symbol_data[:symbol] %></td>
+<td>
+  <% if symbol_data[:asset_id].present? %>
+    <%= link_to (symbol_data[:custom_name].presence || symbol_data[:name]),
+                instrument_path(symbol: ERB::Util.url_encode(symbol_data[:symbol])) %>
+  <% else %>
+    <%= symbol_data[:custom_name].presence || symbol_data[:name] %>
+  <% end %>
+  </td>
+  <td><span class="badge badge-<%= symbol_data[:category] %>"><%= symbol_data[:category].titleize %></span></td>
+  <td class="last-synced">
+    <% if symbol_data[:synced] && symbol_data[:last_synced_at].present? %>
+      <span><%= time_ago_in_words(symbol_data[:last_synced_at]) %> ago</span>
+    <% else %>
+      <span class="text-muted italic">Never</span>
+    <% end %>
+  </td>
+  <td class="values-count">
+    <% if symbol_data[:synced] %>
+      <span><%= number_with_delimiter(symbol_data[:asset_values_count]) %></span>
+    <% else %>
+      <span class="text-muted italic">-</span>
+    <% end %>
+  </td>
+  <td>
+    <%= render "admin/assets/asset_actions", symbol_data: symbol_data %>
+  </td>
+</tr>

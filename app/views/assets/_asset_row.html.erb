@@ -1,0 +1,28 @@
+<tr class="stock-table-row">
+  <td class="stock-table-symbol">
+    <%= link_to asset.symbol, instrument_path(symbol: ERB::Util.url_encode(asset.symbol)), data: { turbo_frame: "_top" } %>
+  </td>
+  <td class="stock-table-name"><%= asset.processed_name %></td>
+  <td class="stock-table-category">
+    <span class="badge badge-<%= asset.category %>">
+      <%= category_display_name(asset.category) %>
+    </span>
+  </td>
+  <td class="stock-table-price">
+    <% if asset.current_price %>
+      <%= number_to_currency(asset.current_price, precision: 2) %>
+    <% else %>
+      <span class="text-muted">—</span>
+    <% end %>
+  </td>
+  <td class="stock-table-change">
+    <% if asset.daily_change_percent %>
+      <% change = asset.daily_change_percent %>
+      <span class="<%= change >= 0 ? 'positive' : 'negative' %>">
+        <%= change >= 0 ? '+' : '' %><%= change %>%
+      </span>
+    <% else %>
+      <span class="text-muted">—</span>
+    <% end %>
+  </td>
+</tr>

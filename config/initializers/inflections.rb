@@ -14,3 +14,8 @@
 # ActiveSupport::Inflector.inflections(:en) do |inflect|
 #   inflect.acronym "RESTful"
 # end
+
+# Custom inflections for asset models
+ActiveSupport::Inflector.inflections(:en) do |inflect|
+  inflect.irregular "index", "indexes"
+end

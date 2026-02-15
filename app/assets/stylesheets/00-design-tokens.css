@@ -273,8 +273,8 @@
    * LAYOUT
    * ========================================== */
 
-  --container-max-width: 1200px;
-  --container-max-width-lg: 1400px;
+  --container-max-width: 1300px;
+  --container-max-width-lg: 1600px;
   --navbar-height: 64px;
   --navbar-height-mobile: 56px;
 

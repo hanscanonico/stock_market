@@ -2,9 +2,9 @@
   <h2>Simulation Results</h2>
   <div class="results-header">
     <h3>
-      <%= @stock.name %> (<%= @stock.symbol %>)
+      <%= @asset.name %> (<%= @asset.symbol %>)
       <% if @comparison_stock && @result[:comparison] %>
-        vs <%= @comparison_stock.name %> (<%= @comparison_stock.symbol %>)
+        vs <%= @comparison_asset.name %> (<%= @comparison_asset.symbol %>)
       <% end %>
     </h3>
     <p class="simulation-period">

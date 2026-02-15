@@ -3,9 +3,9 @@
 class InvestmentSimulationComparison
   include ChartDatasetHelper
 
-  def initialize(main_result:, comparison_stock:, amount:, start_date:, end_date:, frequency:)
+  def initialize(main_result:, comparison_asset:, amount:, start_date:, end_date:, frequency:)
     @main_result = main_result
-    @comparison_stock = comparison_stock
+    @comparison_asset = comparison_asset
     @amount = amount
     @start_date = start_date
     @end_date = end_date
@@ -23,7 +23,7 @@ class InvestmentSimulationComparison
 
   def calculate_comparison
     comparison_calc = InvestmentSimulationCalculator.new(
-      stock: @comparison_stock,
+      asset: @comparison_asset,
       amount: @amount,
       start_date: @start_date,
       end_date: @end_date,
@@ -47,7 +47,7 @@ class InvestmentSimulationComparison
     comparison_by_date = build_comparison_data_map(comparison_chart_data[:labels], comparison_portfolio_values)
     aligned_comparison_data = align_comparison_data(main_data[:labels], comparison_by_date)
 
-    add_comparison_dataset(main_data, aligned_comparison_data, @comparison_stock.name)
+    add_comparison_dataset(main_data, aligned_comparison_data, @comparison_asset.name)
   end
 
   def valid_comparison_data?(comparison_chart_data)
@@ -69,11 +69,11 @@ class InvestmentSimulationComparison
     main_labels.map { |label| comparison_by_date[label] }
   end
 
-  def add_comparison_dataset(main_data, aligned_comparison_data, comparison_stock_name)
+  def add_comparison_dataset(main_data, aligned_comparison_data, comparison_asset_name)
     datasets = main_data[:datasets].dup
     comparison_colors = ChartOptionsBuilder.dataset_colors(:comparison)
     datasets << build_dataset(
-      label: "#{comparison_stock_name} Portfolio Value",
+      label: "#{comparison_asset_name} Portfolio Value",
       data: aligned_comparison_data,
       border_color: comparison_colors[:border]
     )

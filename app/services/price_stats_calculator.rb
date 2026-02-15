@@ -1,19 +1,19 @@
 # frozen_string_literal: true
 
 class PriceStatsCalculator
-  def self.call(stock_values)
-    new(stock_values).call
+  def self.call(asset_values)
+    new(asset_values).call
   end
 
-  def initialize(stock_values)
-    @stock_values = stock_values
+  def initialize(asset_values)
+    @asset_values = asset_values
   end
 
   def call
-    return nil unless @stock_values.size > 1
+    return nil unless @asset_values.size > 1
 
-    first_price = @stock_values.first.close
-    last_price = @stock_values.last.close
+    first_price = @asset_values.first.close
+    last_price = @asset_values.last.close
     price_change = last_price - first_price
     percent_change = first_price.zero? ? 0 : (price_change / first_price * 100)
 

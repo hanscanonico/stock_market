@@ -1,0 +1,56 @@
+<% if @comparison_asset && @comparison_asset_values.present? && @comparison_stats %>
+  <div class="stat-card comparison-card">
+    <div class="stat-header">
+      <h6 class="stat-title">Comparison: <%= @asset.symbol %> vs <%= @comparison_asset.symbol %></h6>
+    </div>
+    <div class="stat-body">
+      <div class="comparison-row grid grid-2 gap-5">
+        <div class="comparison-item">
+          <div class="comparison-label"><strong><%= @asset.name %></strong></div>
+          <div class="comparison-value">
+            <span class="<%= comparison_value_class(@comparison_stats[:main][:percent_change]) %>">
+              <%= formatted_percent_change(@comparison_stats[:main][:percent_change]) %>%
+            </span>
+          </div>
+        </div>
+        <div class="comparison-item">
+          <div class="comparison-label"><strong><%= @comparison_asset.name %></strong></div>
+          <div class="comparison-value">
+            <span class="<%= comparison_value_class(@comparison_stats[:comparison][:percent_change]) %>">
+              <%= formatted_percent_change(@comparison_stats[:comparison][:percent_change]) %>%
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider divider-gradient"></div>
+
+      <div class="comparison-stats">
+        <div class="comparison-stat-item flex flex-between items-center">
+          <div class="comparison-stat-label">Performance Difference:</div>
+          <div class="comparison-stat-value">
+            <span class="<%= comparison_value_class(@comparison_stats[:difference][:performance]) %>">
+              <%= formatted_percent_change(@comparison_stats[:difference][:performance]) %>%
+            </span>
+          </div>
+        </div>
+        <div class="comparison-stat-item flex flex-between items-center">
+          <div class="comparison-stat-label">Current Price Difference:</div>
+          <div class="comparison-stat-value">
+            <span class="<%= comparison_value_class(@comparison_stats[:difference][:price]) %>">
+              <%= formatted_price_difference(@comparison_stats[:difference][:price]) %>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <% if show_comparison_winner?(@comparison_stats) %>
+        <div class="comparison-winner">
+          <strong>
+            <%= comparison_winner_text(@asset, @comparison_asset, @comparison_stats[:difference][:performance]) %>
+          </strong>
+        </div>
+      <% end %>
+    </div>
+  </div>
+<% end %>

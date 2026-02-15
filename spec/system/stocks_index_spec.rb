@@ -9,10 +9,10 @@ RSpec.describe "Stocks Index", type: :system do
 
   describe "table layout" do
     it "displays stocks in a table with correct columns" do
-      stock = create(:stock, symbol: "AAPL", name: "Apple Inc.", category: :stock)
-      create(:stock_value, stock: stock, date: Date.current, open: 150.0, close: 155.0)
+      stock = create(:stock, symbol: "AAPL", name: "Apple Inc.")
+      create(:stock_value, asset: stock, date: Date.current, open: 150.0, close: 155.0)
 
-      visit stocks_path
+      visit instruments_path
 
       expect(page).to have_css(".stocks-table")
       expect(page).to have_css("th", text: "Symbol")
@@ -23,21 +23,21 @@ RSpec.describe "Stocks Index", type: :system do
     end
 
     it "displays stock data in table rows" do
-      stock = create(:stock, symbol: "AAPL", name: "Apple Inc.", category: :stock)
-      create(:stock_value, stock: stock, date: Date.current, open: 150.0, close: 155.0)
+      stock = create(:stock, symbol: "AAPL", name: "Apple Inc.")
+      create(:stock_value, asset: stock, date: Date.current, open: 150.0, close: 155.0)
 
-      visit stocks_path
+      visit instruments_path
 
-      expect(page).to have_link("AAPL", href: stock_path(stock))
+      expect(page).to have_link("AAPL", href: instrument_path(stock))
       expect(page).to have_text("Apple Inc.")
       expect(page).to have_css(".badge-stock", text: "Stocks")
     end
 
     it "displays price and daily change" do
       stock = create(:stock, symbol: "AAPL", name: "Apple Inc.")
-      create(:stock_value, stock: stock, date: Date.current, open: 150.0, close: 155.0)
+      create(:stock_value, asset: stock, date: Date.current, open: 150.0, close: 155.0)
 
-      visit stocks_path
+      visit instruments_path
 
       expect(page).to have_text("$155.00")
       expect(page).to have_css(".positive", text: "+3.33%")
@@ -45,9 +45,9 @@ RSpec.describe "Stocks Index", type: :system do
 
     it "displays negative daily change in red" do
       stock = create(:stock, symbol: "AAPL", name: "Apple Inc.")
-      create(:stock_value, stock: stock, date: Date.current, open: 150.0, close: 145.0)
+      create(:stock_value, asset: stock, date: Date.current, open: 150.0, close: 145.0)
 
-      visit stocks_path
+      visit instruments_path
 
       expect(page).to have_css(".negative", text: "-3.33%")
     end
@@ -55,7 +55,7 @@ RSpec.describe "Stocks Index", type: :system do
     it "displays placeholder when no stock values exist" do
       create(:stock, symbol: "AAPL", name: "Apple Inc.")
 
-      visit stocks_path
+      visit instruments_path
 
       within "tr", text: "AAPL" do
         expect(page).to have_css(".text-muted", text: "—", count: 2) # Price and change placeholders
@@ -65,10 +65,10 @@ RSpec.describe "Stocks Index", type: :system do
 
   describe "category pills" do
     it "displays all category pills" do
-      create(:stock, category: :stock)
-      create(:stock, category: :crypto)
+      create(:stock)
+      create(:stock)
 
-      visit stocks_path
+      visit instruments_path
 
       expect(page).to have_css(".category-pills")
       expect(page).to have_link("All")
@@ -77,7 +77,7 @@ RSpec.describe "Stocks Index", type: :system do
     end
 
     it "marks 'All' pill as active by default" do
-      visit stocks_path
+      visit instruments_path
 
       within(".category-pills") do
         expect(page).to have_css(".category-pill-active", text: "All")
@@ -85,10 +85,10 @@ RSpec.describe "Stocks Index", type: :system do
     end
 
     it "filters stocks by category when pill is clicked" do
-      create(:stock, symbol: "AAPL", category: :stock)
-      create(:stock, symbol: "BTC", category: :crypto)
+      create(:stock, symbol: "AAPL")
+      create(:crypto, symbol: "BTC")
 
-      visit stocks_path
+      visit instruments_path
       click_link "Crypto"
 
       expect(page).to have_text("BTC")
@@ -99,11 +99,11 @@ RSpec.describe "Stocks Index", type: :system do
 
   describe "search and category filtering" do
     it "combines search with category filter" do
-      create(:stock, symbol: "AAPL", name: "Apple", category: :stock)
-      create(:stock, symbol: "APPL.X", name: "Apple Token", category: :crypto)
-      create(:stock, symbol: "MSFT", name: "Microsoft", category: :stock)
+      create(:stock, symbol: "AAPL", name: "Apple")
+      create(:crypto, symbol: "APPL.X", name: "Apple Token")
+      create(:stock, symbol: "MSFT", name: "Microsoft")
 
-      visit stocks_path
+      visit instruments_path
 
       within(".category-pills") do
         click_link "Stocks"
@@ -118,9 +118,9 @@ RSpec.describe "Stocks Index", type: :system do
     end
 
     it "preserves category when searching" do
-      create(:stock, symbol: "BTC", name: "Bitcoin", category: :crypto)
+      create(:crypto, symbol: "BTC", name: "Bitcoin")
 
-      visit stocks_path
+      visit instruments_path
       click_link "Crypto"
 
       fill_in "search", with: "bitcoin"
@@ -131,10 +131,10 @@ RSpec.describe "Stocks Index", type: :system do
     end
 
     it "preserves search when changing category" do
-      create(:stock, symbol: "AAPL", name: "Apple", category: :stock)
-      create(:stock, symbol: "APPL.X", name: "Apple Token", category: :crypto)
+      create(:stock, symbol: "AAPL", name: "Apple")
+      create(:crypto, symbol: "APPL.X", name: "Apple Token")
 
-      visit stocks_path
+      visit instruments_path
 
       fill_in "search", with: "apple"
       click_button "Search"
@@ -151,32 +151,32 @@ RSpec.describe "Stocks Index", type: :system do
     it "displays empty state when no stocks match search" do
       create(:stock, symbol: "AAPL", name: "Apple")
 
-      visit stocks_path
+      visit instruments_path
 
       fill_in "search", with: "xyz123"
       click_button "Search"
 
       expect(page).to have_css(".empty-state")
-      expect(page).to have_text("No stocks found")
-      expect(page).to have_text('No stocks match your search "xyz123"')
-      expect(page).to have_link("Show all stocks")
+      expect(page).to have_text("No assets found")
+      expect(page).to have_text('No assets match your search "xyz123"')
+      expect(page).to have_link("Show all assets")
     end
 
     it "displays empty state when no stocks in category" do
-      create(:stock, symbol: "AAPL", category: :stock)
+      create(:stock, symbol: "AAPL")
 
-      visit stocks_path
+      visit instruments_path
       click_link "Crypto"
 
       expect(page).to have_css(".empty-state")
-      expect(page).to have_text("No stocks found")
-      expect(page).to have_text("No stocks match the Crypto category")
+      expect(page).to have_text("No assets found")
+      expect(page).to have_text("No assets match the Crypto category")
     end
 
     it "displays empty state for combined search and category with no matches" do
-      create(:stock, symbol: "AAPL", name: "Apple", category: :stock)
+      create(:stock, symbol: "AAPL", name: "Apple")
 
-      visit stocks_path
+      visit instruments_path
 
       within(".category-pills") do
         click_link "Stocks"
@@ -192,9 +192,9 @@ RSpec.describe "Stocks Index", type: :system do
 
   describe "pagination" do
     it "preserves search and category through pagination" do
-      30.times { |i| create(:stock, symbol: "TEST#{i}", name: "Test #{i}", category: :stock) }
+      30.times { |i| create(:stock, symbol: "TEST#{i}", name: "Test #{i}") }
 
-      visit stocks_path
+      visit instruments_path
 
       within(".category-pills") do
         click_link "Stocks"

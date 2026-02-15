@@ -7,17 +7,18 @@ Rails.application.routes.draw do
   # Mount ActionCable for WebSocket connections
   mount ActionCable.server => "/cable"
 
-  resources :stocks, only: [:index, :show]
+  # Use /instruments instead of /assets to avoid conflict with asset pipeline
+  resources :instruments, controller: 'assets', only: [:index, :show], param: :symbol, constraints: { symbol: /[^\/]+/ }
   resources :investment_simulations, only: [:index]
 
   namespace :admin do
-    resources :stocks, only: [:index, :edit, :update, :destroy] do
+    resources :instruments, controller: 'assets', only: [:index, :edit, :update, :destroy], param: :symbol, constraints: { symbol: /[^\/]+/ } do
       collection do
         post :sync
         post :sync_single
       end
     end
-    root to: "stocks#index"
+    root to: "assets#index"
   end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -29,5 +30,5 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  root "stocks#index"
+  root "assets#index"
 end

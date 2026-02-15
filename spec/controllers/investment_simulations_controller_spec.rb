@@ -15,7 +15,7 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
 
       get :index
 
-      expect(assigns(:stocks)).to contain_exactly(stock1, stock2)
+      expect(assigns(:assets).map(&:symbol)).to contain_exactly(stock1.symbol, stock2.symbol)
     end
 
     it "sets default frequency to monthly" do
@@ -34,7 +34,7 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
       it "does not assign stock or result" do
         get :index
 
-        expect(assigns(:stock)).to be_nil
+        expect(assigns(:asset)).to be_nil
         expect(assigns(:result)).to be_nil
       end
     end
@@ -43,24 +43,24 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
       let(:stock) { create(:stock) }
 
       before do
-        create(:stock_value, stock: stock, date: 3.months.ago, close: 100.0)
-        create(:stock_value, stock: stock, date: 2.months.ago, close: 110.0)
-        create(:stock_value, stock: stock, date: 1.month.ago, close: 120.0)
+        create(:stock_value, asset: stock, date: 3.months.ago, close: 100.0)
+        create(:stock_value, asset: stock, date: 2.months.ago, close: 110.0)
+        create(:stock_value, asset: stock, date: 1.month.ago, close: 120.0)
       end
 
       it "assigns the requested stock" do
         get :index, params: {
-          stock_id: stock.id,
+          asset_symbol: stock.symbol,
           amount: 100,
           start_date: 3.months.ago.to_date.to_s
         }
 
-        expect(assigns(:stock)).to eq(stock)
+        expect(assigns(:asset)).to eq(stock)
       end
 
       it "calculates simulation result" do
         get :index, params: {
-          stock_id: stock.id,
+          asset_symbol: stock.symbol,
           amount: 100,
           start_date: 3.months.ago.to_date.to_s
         }
@@ -73,7 +73,7 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
 
       it "assigns chart_data" do
         get :index, params: {
-          stock_id: stock.id,
+          asset_symbol: stock.symbol,
           amount: 100,
           start_date: 3.months.ago.to_date.to_s
         }
@@ -85,7 +85,7 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
 
       it "assigns chart_options" do
         get :index, params: {
-          stock_id: stock.id,
+          asset_symbol: stock.symbol,
           amount: 100,
           start_date: 3.months.ago.to_date.to_s
         }
@@ -100,27 +100,27 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
       let(:comparison_stock) { create(:stock, name: "Comparison Stock") }
 
       before do
-        create(:stock_value, stock: main_stock, date: 2.months.ago, close: 100.0)
-        create(:stock_value, stock: main_stock, date: 1.month.ago, close: 110.0)
-        create(:stock_value, stock: comparison_stock, date: 2.months.ago, close: 200.0)
-        create(:stock_value, stock: comparison_stock, date: 1.month.ago, close: 220.0)
+        create(:stock_value, asset: main_stock, date: 2.months.ago, close: 100.0)
+        create(:stock_value, asset: main_stock, date: 1.month.ago, close: 110.0)
+        create(:stock_value, asset: comparison_stock, date: 2.months.ago, close: 200.0)
+        create(:stock_value, asset: comparison_stock, date: 1.month.ago, close: 220.0)
       end
 
       it "assigns comparison stock" do
         get :index, params: {
-          stock_id: main_stock.id,
-          comparison_stock_id: comparison_stock.id,
+          asset_symbol: main_stock.symbol,
+          comparison_asset_symbol: comparison_stock.symbol,
           amount: 100,
           start_date: 2.months.ago.to_date.to_s
         }
 
-        expect(assigns(:comparison_stock)).to eq(comparison_stock)
+        expect(assigns(:comparison_asset)).to eq(comparison_stock)
       end
 
       it "includes comparison data in result" do
         get :index, params: {
-          stock_id: main_stock.id,
-          comparison_stock_id: comparison_stock.id,
+          asset_symbol: main_stock.symbol,
+          comparison_asset_symbol: comparison_stock.symbol,
           amount: 100,
           start_date: 2.months.ago.to_date.to_s
         }
@@ -132,8 +132,8 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
 
       it "includes comparison in chart title" do
         get :index, params: {
-          stock_id: main_stock.id,
-          comparison_stock_id: comparison_stock.id,
+          asset_symbol: main_stock.symbol,
+          comparison_asset_symbol: comparison_stock.symbol,
           amount: 100,
           start_date: 2.months.ago.to_date.to_s
         }
@@ -188,12 +188,12 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
     context "with invalid stock_id" do
       it "does not calculate result for non-existent stock" do
         get :index, params: {
-          stock_id: 99_999,
+          asset_symbol: "INVALID",
           amount: 100,
           start_date: 1.month.ago.to_date.to_s
         }
 
-        expect(assigns(:stock)).to be_nil
+        expect(assigns(:asset)).to be_nil
         expect(assigns(:result)).to be_nil
       end
     end
@@ -202,13 +202,13 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
       let(:stock) { create(:stock) }
 
       before do
-        create(:stock_value, stock: stock, date: 2.months.ago, close: 100.0)
-        create(:stock_value, stock: stock, date: 1.month.ago, close: 110.0)
+        create(:stock_value, asset: stock, date: 2.months.ago, close: 100.0)
+        create(:stock_value, asset: stock, date: 1.month.ago, close: 110.0)
       end
 
       it "increments simulation count cookie on simulation" do
         get :index, params: {
-          stock_id: stock.id,
+          asset_symbol: stock.symbol,
           amount: 100,
           start_date: 2.months.ago.to_date.to_s
         }
@@ -225,7 +225,7 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
         }.to_json
 
         get :index, params: {
-          stock_id: stock.id,
+          asset_symbol: stock.symbol,
           amount: 100,
           start_date: 2.months.ago.to_date.to_s
         }
@@ -241,7 +241,7 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
         }.to_json
 
         get :index, params: {
-          stock_id: stock.id,
+          asset_symbol: stock.symbol,
           amount: 100,
           start_date: 2.months.ago.to_date.to_s
         }
@@ -258,7 +258,7 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
         }.to_json
 
         get :index, params: {
-          stock_id: stock.id,
+          asset_symbol: stock.symbol,
           amount: 100,
           start_date: 2.months.ago.to_date.to_s
         }
@@ -313,8 +313,8 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
 
       before do
         sign_in user
-        create(:stock_value, stock: stock, date: 2.months.ago, close: 100.0)
-        create(:stock_value, stock: stock, date: 1.month.ago, close: 110.0)
+        create(:stock_value, asset: stock, date: 2.months.ago, close: 100.0)
+        create(:stock_value, asset: stock, date: 1.month.ago, close: 110.0)
       end
 
       it "allows access regardless of cookie count" do
@@ -324,7 +324,7 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
         }.to_json
 
         get :index, params: {
-          stock_id: stock.id,
+          asset_symbol: stock.symbol,
           amount: 100,
           start_date: 2.months.ago.to_date.to_s
         }
@@ -334,7 +334,7 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
 
       it "does not increment simulation count" do
         get :index, params: {
-          stock_id: stock.id,
+          asset_symbol: stock.symbol,
           amount: 100,
           start_date: 2.months.ago.to_date.to_s
         }

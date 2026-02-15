@@ -199,7 +199,7 @@ namespace :data do
 
     # Import data
     puts "📊 Importing data to database..."
-    importer = StockImporters::StockImporter.new(
+    importer = AssetImporters::AssetImporter.new(
       file_path: Rails.root.join(output_file),
       symbol: symbol,
       name: name,
@@ -261,7 +261,7 @@ namespace :data do
 
   def import_incremental_data(incremental_csv, symbol, name, description, category, output_file)
     puts "📊 Importing new data to database..."
-    importer = StockImporters::StockImporter.new(
+    importer = AssetImporters::AssetImporter.new(
       file_path: incremental_csv,
       symbol: symbol,
       name: name,
@@ -293,7 +293,7 @@ namespace :data do
 
     puts "📊 Importing #{name} (#{symbol}) from #{csv_file}..."
 
-    importer = StockImporters::StockImporter.new(
+    importer = AssetImporters::AssetImporter.new(
       file_path: file_path,
       symbol: symbol,
       name: name,

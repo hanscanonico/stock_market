@@ -12,7 +12,7 @@ RSpec.describe InvestmentSimulationComparison do
 
   let(:main_result) do
     InvestmentSimulationCalculator.new(
-      stock: main_stock,
+      asset: main_stock,
       amount: amount,
       start_date: start_date,
       end_date: end_date,
@@ -25,7 +25,7 @@ RSpec.describe InvestmentSimulationComparison do
       it "returns nil" do
         result = described_class.new(
           main_result: nil,
-          comparison_stock: comparison_stock,
+          comparison_asset: comparison_stock,
           amount: amount,
           start_date: start_date,
           end_date: end_date,
@@ -37,13 +37,13 @@ RSpec.describe InvestmentSimulationComparison do
     end
 
     context "when comparison calculation fails" do
-      let!(:main_stock_value) { create(:stock_value, stock: main_stock, date: start_date, close: 100.0) }
+      let!(:main_stock_value) { create(:stock_value, asset: main_stock, date: start_date, close: 100.0) }
 
       it "returns main_result unchanged" do
         # comparison_stock has no stock values, so calculation will fail
         result = described_class.new(
           main_result: main_result,
-          comparison_stock: comparison_stock,
+          comparison_asset: comparison_stock,
           amount: amount,
           start_date: start_date,
           end_date: end_date,
@@ -56,15 +56,15 @@ RSpec.describe InvestmentSimulationComparison do
     end
 
     context "when comparison calculation succeeds" do
-      let!(:main_stock_value1) { create(:stock_value, stock: main_stock, date: start_date, close: 100.0) }
-      let!(:main_stock_value2) { create(:stock_value, stock: main_stock, date: end_date, close: 120.0) }
-      let!(:comparison_stock_value1) { create(:stock_value, stock: comparison_stock, date: start_date, close: 200.0) }
-      let!(:comparison_stock_value2) { create(:stock_value, stock: comparison_stock, date: end_date, close: 240.0) }
+      let!(:main_stock_value1) { create(:stock_value, asset: main_stock, date: start_date, close: 100.0) }
+      let!(:main_stock_value2) { create(:stock_value, asset: main_stock, date: end_date, close: 120.0) }
+      let!(:comparison_stock_value1) { create(:stock_value, asset: comparison_stock, date: start_date, close: 200.0) }
+      let!(:comparison_stock_value2) { create(:stock_value, asset: comparison_stock, date: end_date, close: 240.0) }
 
       it "merges comparison result into main result" do
         result = described_class.new(
           main_result: main_result,
-          comparison_stock: comparison_stock,
+          comparison_asset: comparison_stock,
           amount: amount,
           start_date: start_date,
           end_date: end_date,
@@ -78,7 +78,7 @@ RSpec.describe InvestmentSimulationComparison do
       it "merges chart data with comparison dataset" do
         result = described_class.new(
           main_result: main_result,
-          comparison_stock: comparison_stock,
+          comparison_asset: comparison_stock,
           amount: amount,
           start_date: start_date,
           end_date: end_date,
@@ -95,7 +95,7 @@ RSpec.describe InvestmentSimulationComparison do
       it "preserves main result data" do
         result = described_class.new(
           main_result: main_result,
-          comparison_stock: comparison_stock,
+          comparison_asset: comparison_stock,
           amount: amount,
           start_date: start_date,
           end_date: end_date,
@@ -109,8 +109,8 @@ RSpec.describe InvestmentSimulationComparison do
     end
 
     context "when comparison chart data is invalid" do
-      let!(:main_stock_value) { create(:stock_value, stock: main_stock, date: start_date, close: 100.0) }
-      let!(:comparison_stock_value) { create(:stock_value, stock: comparison_stock, date: start_date, close: 200.0) }
+      let!(:main_stock_value) { create(:stock_value, asset: main_stock, date: start_date, close: 100.0) }
+      let!(:comparison_stock_value) { create(:stock_value, asset: comparison_stock, date: start_date, close: 200.0) }
 
       it "returns main chart data when comparison has no labels" do
         # Mock comparison result with empty chart data
@@ -119,7 +119,7 @@ RSpec.describe InvestmentSimulationComparison do
 
         result = described_class.new(
           main_result: main_result,
-          comparison_stock: comparison_stock,
+          comparison_asset: comparison_stock,
           amount: amount,
           start_date: start_date,
           end_date: end_date,
@@ -133,16 +133,16 @@ RSpec.describe InvestmentSimulationComparison do
     end
 
     context "when aligning comparison data" do
-      let!(:main_stock_value1) { create(:stock_value, stock: main_stock, date: start_date, close: 100.0) }
-      let!(:main_stock_value2) { create(:stock_value, stock: main_stock, date: start_date + 6.months, close: 110.0) }
-      let!(:main_stock_value3) { create(:stock_value, stock: main_stock, date: end_date, close: 120.0) }
-      let!(:comparison_stock_value1) { create(:stock_value, stock: comparison_stock, date: start_date, close: 200.0) }
-      let!(:comparison_stock_value2) { create(:stock_value, stock: comparison_stock, date: end_date, close: 240.0) }
+      let!(:main_stock_value1) { create(:stock_value, asset: main_stock, date: start_date, close: 100.0) }
+      let!(:main_stock_value2) { create(:stock_value, asset: main_stock, date: start_date + 6.months, close: 110.0) }
+      let!(:main_stock_value3) { create(:stock_value, asset: main_stock, date: end_date, close: 120.0) }
+      let!(:comparison_stock_value1) { create(:stock_value, asset: comparison_stock, date: start_date, close: 200.0) }
+      let!(:comparison_stock_value2) { create(:stock_value, asset: comparison_stock, date: end_date, close: 240.0) }
 
       it "aligns comparison data to main data dates" do
         result = described_class.new(
           main_result: main_result,
-          comparison_stock: comparison_stock,
+          comparison_asset: comparison_stock,
           amount: amount,
           start_date: start_date,
           end_date: end_date,

@@ -1,0 +1,105 @@
+# frozen_string_literal: true
+
+class Asset < ApplicationRecord
+  self.abstract_class = true
+
+  include SymbolsNames
+
+  has_many :asset_values, as: :asset, dependent: :destroy
+  has_one :latest_asset_value, -> { order(date: :desc) },
+          class_name: "AssetValue", as: :asset, inverse_of: :asset, dependent: false
+
+  validates :symbol, presence: true
+  validates :name, presence: true
+
+  validate :symbol_uniqueness_within_type
+
+  # Note: Scopes are defined in each subclass to avoid "no table" errors on abstract class
+
+  def processed_name
+    custom_name.presence || name
+  end
+
+  def category
+    self.class.category_name
+  end
+
+  def to_param
+    symbol
+  end
+
+  # Class methods
+  class << self
+    def category_name
+      raise NotImplementedError, "#{name} must implement .category_name"
+    end
+
+    def asset_classes
+      [Stock, Crypto, Index, ForeignExchange, Commodity, InterestRate, Bond]
+    end
+
+    def model_class_for_category(cat)
+      {
+        "stock" => Stock,
+        "crypto" => Crypto,
+        "index" => Index,
+        "foreign_exchange" => ForeignExchange,
+        "commodity" => Commodity,
+        "interest_rate" => InterestRate,
+        "bond" => Bond
+      }[cat.to_s]
+    end
+
+    def find_by_symbol(symbol)
+      asset_classes.each do |klass|
+        asset = klass.find_by(symbol: symbol)
+        return asset if asset
+      end
+      nil
+    end
+
+    def find_by_symbol!(symbol)
+      find_by_symbol(symbol) || raise(ActiveRecord::RecordNotFound, "Couldn't find Asset with symbol=#{symbol}")
+    end
+
+    def determine_category(symbol)
+      category_for_symbol(symbol)
+    end
+
+    def all_defined_symbols # rubocop:disable Metrics/CyclomaticComplexity
+      result = []
+
+      all_symbols_by_category.each do |category, symbols|
+        symbols.each do |symbol|
+          name = case category
+                 when :stock then SymbolsNames::StockNames::NAMES[symbol]
+                 when :index then SymbolsNames::IndexNames::NAMES[symbol]
+                 when :foreign_exchange then SymbolsNames::ForeignExchangeNames::NAMES[symbol]
+                 when :crypto then SymbolsNames::CryptoNames::NAMES[symbol]
+                 when :commodity then SymbolsNames::CommodityNames::NAMES[symbol]
+                 when :interest_rate then SymbolsNames::InterestRateNames::NAMES[symbol]
+                 when :bond then SymbolsNames::BondNames::NAMES[symbol]
+                 end
+
+          result << {
+            symbol: symbol,
+            name: name,
+            category: category.to_s
+          }
+        end
+      end
+
+      result.sort_by { |s| s[:symbol] }
+    end
+  end
+
+  private
+
+  def symbol_uniqueness_within_type
+    return if symbol.blank?
+    return if self.class.abstract_class? # Skip for abstract class
+
+    duplicate = self.class.where(symbol: symbol).where.not(id: id).exists?
+    errors.add(:symbol, "has already been taken") if duplicate
+  end
+end

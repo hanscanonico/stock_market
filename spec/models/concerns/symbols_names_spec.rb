@@ -119,7 +119,7 @@ RSpec.describe SymbolsNames do
 
     it "defines CryptoNames::NAMES" do
       expect(SymbolsNames::CryptoNames::NAMES).to be_a(Hash)
-      expect(SymbolsNames::CryptoNames::NAMES["BTC-USD"]).to eq("Bitcoin vs US Dollar")
+      expect(SymbolsNames::CryptoNames::NAMES["BTC-USD"]).to eq("Bitcoin")
     end
 
     it "defines ForeignExchangeNames::NAMES" do

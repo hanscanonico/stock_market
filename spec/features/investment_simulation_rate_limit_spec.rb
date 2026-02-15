@@ -8,8 +8,8 @@ RSpec.describe "Investment Simulation Rate Limiting", type: :feature do
   let(:stock) { create(:stock, name: "Test Stock", symbol: "TST") }
 
   before do
-    create(:stock_value, stock: stock, date: 2.months.ago, close: 100.0)
-    create(:stock_value, stock: stock, date: 1.month.ago, close: 110.0)
+    create(:stock_value, asset: stock, date: 2.months.ago, close: 100.0)
+    create(:stock_value, asset: stock, date: 1.month.ago, close: 110.0)
   end
 
   def set_simulation_cookie(count:, date: Date.current.to_s)
@@ -131,7 +131,7 @@ RSpec.describe "Investment Simulation Rate Limiting", type: :feature do
 
       it "redirects to sign in page with alert" do
         visit investment_simulations_path(
-          stock_id: stock.id,
+          asset_symbol: stock.symbol,
           amount: 100,
           start_date: 2.months.ago.to_date.to_s
         )
@@ -144,7 +144,7 @@ RSpec.describe "Investment Simulation Rate Limiting", type: :feature do
     context "when anonymous user performs simulation under limit" do
       it "increments the simulation count" do
         visit investment_simulations_path(
-          stock_id: stock.id,
+          asset_symbol: stock.symbol,
           amount: 100,
           start_date: 2.months.ago.to_date.to_s
         )

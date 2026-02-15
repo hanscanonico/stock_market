@@ -1,0 +1,22 @@
+<%= form_with url: instruments_path, method: :get, class: "search-form", data: { turbo_frame: "assets_content" } do |f| %>
+  <%= f.hidden_field :category, value: @selected_category %>
+  <div class="search-input-group flex flex-wrap gap-3">
+    <%= f.text_field :search,
+        value: @search_query,
+        placeholder: "Search by symbol or name...",
+        class: "form-input search-input",
+        autocomplete: "off" %>
+    <% if @search_query.present? %>
+      <%= link_to "Clear", instruments_path(category: @selected_category), class: "btn btn-outline-secondary", data: { turbo_frame: "assets_content" } %>
+    <% end %>
+    <%= f.submit "Search", class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+<% if @search_query.present? %>
+  <div class="search-results-header flex flex-between items-center flex-wrap gap-3">
+    <p>Found <strong><%= @assets.count %></strong> <%= pluralize(@assets.count, 'asset') %> matching "<%= @search_query %>"</p>
+    <%= link_to "Show all assets", instruments_path(category: @selected_category), class: "show-all-link", data: { turbo_frame: "assets_content" } %>
+  </div>
+<% end %>
+
