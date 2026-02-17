@@ -52,11 +52,20 @@ end
 - Use **FactoryBot** for test data
 - New features need corresponding System Specs
 - Use `find_each` for large dataset iteration in specs
+- Shared example groups live in `spec/support/shared_examples/` (auto-loaded)
+- Use factory `:stock_value` (not `:asset_value`) to create `AssetValue` records; associate via `asset:` param
 
 ## Domain Notes
 - Asset data fetched via Python scripts (`venv/bin/python`)
-- Asset categories: stock, index, crypto, forex, commodity, bond, interest_rate
+- Asset categories: `stock`, `index`, `crypto`, `foreign_exchange`, `commodity`, `bond`, `interest_rate`
 - Symbol mappings in `app/models/concerns/symbols_names/`
+
+## Asset Architecture
+- `Asset` (`app/models/asset.rb`) is an **abstract class** (`self.abstract_class = true`) — it cannot be instantiated directly and has no DB table of its own
+- 7 concrete subclasses, each with its **own table**: `Stock` → `stocks`, `Crypto` → `cryptos`, `Index` → `indexes`, `ForeignExchange` → `foreign_exchanges`, `Commodity` → `commodities`, `InterestRate` → `interest_rates`, `Bond` → `bonds`
+- **`schema.rb` is incomplete** — new asset tables are not reflected there; refer to `db/migrate/20260214150217_create_asset_tables.rb` for their schema
+- `AssetValue` belongs to asset via a polymorphic association (`asset_type` / `asset_id`)
+- Cross-table queries use `Asset.find_by_symbol` / `Asset.asset_classes` class methods (iterates all 7 tables)
 
 ## Important Notes
 - **Strong Parameters** strictly enforced - never use `permit!`
