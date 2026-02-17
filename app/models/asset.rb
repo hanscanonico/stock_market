@@ -59,7 +59,7 @@ class Asset < ApplicationRecord
     end
 
     def find_by_symbol!(symbol)
-      find_by_symbol(symbol) || raise(ActiveRecord::RecordNotFound, "Couldn't find Asset with symbol=#{symbol}") # rubocop:disable Rails/DynamicFindBy
+      find_by_symbol(symbol) || raise(ActiveRecord::RecordNotFound, "Couldn't find Asset with symbol=#{symbol}")
     end
 
     def determine_category(symbol)

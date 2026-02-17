@@ -8,21 +8,7 @@ module SymbolsNames
     def category_for_symbol(symbol)
       return "stock" if symbol.blank?
 
-      return "index" if IndexNames::NAMES.key?(symbol)
-      return "foreign_exchange" if ForeignExchangeNames::NAMES.key?(symbol)
-      return "crypto" if CryptoNames::NAMES.key?(symbol)
-      return "commodity" if CommodityNames::NAMES.key?(symbol)
-      return "interest_rate" if InterestRateNames::NAMES.key?(symbol)
-      return "bond" if BondNames::NAMES.key?(symbol)
-      return "stock" if StockNames::NAMES.key?(symbol)
-
-      # Fallback: detect by symbol pattern
-      return "index" if symbol.start_with?("^")
-      return "crypto" if symbol.include?("/") && symbol.match?(%r{(BTC|ETH|XRP|LTC|BCH|ADA|DOT|LINK|UNI|DOGE)/USD})
-      return "foreign_exchange" if symbol.include?("/") && symbol.match?(%r{[A-Z]{3}/[A-Z]{3}})
-      return "commodity" if symbol.match?(/^(XAU|XAG|XPT|XPD|WTI|BRENT)/)
-
-      "stock" # default
+      category_from_names_lookup(symbol) || category_from_symbol_pattern(symbol) || "stock"
     end
 
     def all_symbols_by_category
@@ -35,6 +21,35 @@ module SymbolsNames
         interest_rate: InterestRateNames::NAMES.keys,
         bond: BondNames::NAMES.keys
       }
+    end
+
+    private
+
+    def category_from_names_lookup(symbol)
+      return "index" if IndexNames::NAMES.key?(symbol)
+      return "foreign_exchange" if ForeignExchangeNames::NAMES.key?(symbol)
+      return "crypto" if CryptoNames::NAMES.key?(symbol)
+      return "commodity" if CommodityNames::NAMES.key?(symbol)
+      return "interest_rate" if InterestRateNames::NAMES.key?(symbol)
+      return "bond" if BondNames::NAMES.key?(symbol)
+
+      "stock" if StockNames::NAMES.key?(symbol)
+    end
+
+    def category_from_symbol_pattern(symbol)
+      return "index" if symbol.start_with?("^")
+      return "crypto" if crypto_symbol?(symbol)
+      return "foreign_exchange" if fx_symbol?(symbol)
+
+      "commodity" if symbol.match?(/^(XAU|XAG|XPT|XPD|WTI|BRENT)/)
+    end
+
+    def crypto_symbol?(symbol)
+      symbol.include?("/") && symbol.match?(%r{(BTC|ETH|XRP|LTC|BCH|ADA|DOT|LINK|UNI|DOGE)/USD})
+    end
+
+    def fx_symbol?(symbol)
+      symbol.include?("/") && symbol.match?(%r{[A-Z]{3}/[A-Z]{3}})
     end
   end
 end

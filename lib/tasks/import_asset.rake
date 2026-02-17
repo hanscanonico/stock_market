@@ -170,7 +170,6 @@ namespace :data do
   end
   # rubocop:enable Metrics/MethodLength
 
-  # rubocop:disable Rails/DynamicFindBy
   def determine_import_mode(symbol)
     existing_asset = Asset.find_by_symbol(symbol)
     if existing_asset
@@ -182,7 +181,6 @@ namespace :data do
       "full"
     end
   end
-  # rubocop:enable Rails/DynamicFindBy
 
   def run_full_import(symbol, name, description, category = nil)
     # Generate filename

@@ -32,15 +32,15 @@ RSpec.describe Asset, type: :model do
     let!(:crypto) { create(:crypto, symbol: "BTC") }
 
     it "finds a stock by symbol" do
-      expect(Asset.find_by_symbol("AAPL")).to eq(stock) # rubocop:disable Rails/DynamicFindBy
+      expect(Asset.find_by_symbol("AAPL")).to eq(stock)
     end
 
     it "finds a crypto by symbol" do
-      expect(Asset.find_by_symbol("BTC")).to eq(crypto) # rubocop:disable Rails/DynamicFindBy
+      expect(Asset.find_by_symbol("BTC")).to eq(crypto)
     end
 
     it "returns nil when symbol does not exist" do
-      expect(Asset.find_by_symbol("NOTEXIST")).to be_nil # rubocop:disable Rails/DynamicFindBy
+      expect(Asset.find_by_symbol("NOTEXIST")).to be_nil
     end
   end
 
@@ -48,11 +48,11 @@ RSpec.describe Asset, type: :model do
     let!(:stock) { create(:stock, symbol: "TSLA") }
 
     it "returns the asset when found" do
-      expect(Asset.find_by_symbol!("TSLA")).to eq(stock) # rubocop:disable Rails/DynamicFindBy
+      expect(Asset.find_by_symbol!("TSLA")).to eq(stock)
     end
 
     it "raises ActiveRecord::RecordNotFound when not found" do
-      expect { Asset.find_by_symbol!("NOTEXIST") }.to raise_error(ActiveRecord::RecordNotFound) # rubocop:disable Rails/DynamicFindBy
+      expect { Asset.find_by_symbol!("NOTEXIST") }.to raise_error(ActiveRecord::RecordNotFound)
     end
   end
 end

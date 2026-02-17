@@ -98,6 +98,8 @@ Metrics/ClassLength:
 
 Metrics/ModuleLength:
   Max: 150
+  Exclude:
+    - 'app/models/concerns/symbols_names/stock_names.rb'
 
 Metrics/ParameterLists:
   Max: 10
@@ -128,3 +130,12 @@ Rails/Output:
   Exclude:
     - 'lib/tasks/**/*'
     - 'app/services/**/*'
+
+Rails/DynamicFindBy:
+  AllowedMethods:
+    - find_by_symbol
+    - find_by_symbol!
+
+Metrics/CollectionLiteralLength:
+  Exclude:
+    - 'app/models/concerns/symbols_names/stock_names.rb'
