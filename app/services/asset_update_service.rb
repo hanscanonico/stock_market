@@ -62,7 +62,8 @@ class AssetUpdateService
 
     # Use virtual environment Python script
     python_path = Rails.root.join("venv/bin/python")
-    success = system("#{python_path} asset_data.py #{@asset.symbol} #{output_file}")
+    script_path = Rails.root.join("asset_data.py").to_s
+    success = system(python_path.to_s, script_path, @asset.symbol, output_file.to_s)
 
     unless success && File.exist?(output_file)
       exit_status = $CHILD_STATUS&.exitstatus
@@ -77,7 +78,8 @@ class AssetUpdateService
 
     # Use virtual environment Python script (only symbol and output file)
     python_path = Rails.root.join("venv/bin/python")
-    success = system("#{python_path} asset_data_incremental.py #{@asset.symbol} #{output_file}")
+    script_path = Rails.root.join("asset_data_incremental.py").to_s
+    success = system(python_path.to_s, script_path, @asset.symbol, output_file.to_s)
 
     unless success && File.exist?(output_file)
       exit_status = $CHILD_STATUS&.exitstatus
