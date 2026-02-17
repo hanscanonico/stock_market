@@ -1,6 +1,6 @@
 <tr class="asset-table-row">
   <td class="asset-table-symbol">
-    <%= link_to asset.symbol, instrument_path(symbol: ERB::Util.url_encode(asset.symbol)), data: { turbo_frame: "_top" } %>
+    <%= link_to asset.symbol, "/instruments/#{CGI.escape(asset.symbol)}", data: { turbo_frame: "_top" } %>
   </td>
   <td class="asset-table-name"><%= asset.processed_name %></td>
   <td class="asset-table-category">

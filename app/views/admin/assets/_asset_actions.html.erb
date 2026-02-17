@@ -7,7 +7,7 @@
   <% else %>
     <% if symbol_data[:synced] %>
       <%= button_to "Edit",
-          edit_admin_instrument_path(symbol: ERB::Util.url_encode(symbol_data[:symbol])),
+          "/admin/instruments/#{CGI.escape(symbol_data[:symbol])}/edit",
           method: :get,
           class: "btn btn-info btn-sm" %>
     <% end %>
