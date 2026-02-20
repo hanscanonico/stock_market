@@ -14,7 +14,6 @@ RSpec.describe "Rake Task Loading" do
       expect(task.name).to eq("data:import_asset")
     end
   end
-
 end
 
 # Test DRY_RUN functionality
