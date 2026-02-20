@@ -315,38 +315,3 @@ namespace :data do
     end
   end
 end
-
-# Convenience tasks for common stocks
-namespace :data do
-  desc "Import Apple (AAPL) data (convenience task)"
-  task import_aapl: :environment do
-    ENV["SYMBOL"] = "AAPL"
-    ENV["NAME"] = "Apple Inc."
-    ENV["DESCRIPTION"] = "Apple Inc. - Technology company"
-    Rake::Task["data:import_stock"].invoke
-  end
-
-  desc "Import Microsoft (MSFT) data (convenience task)"
-  task import_msft: :environment do
-    ENV["SYMBOL"] = "MSFT"
-    ENV["NAME"] = "Microsoft Corporation"
-    ENV["DESCRIPTION"] = "Microsoft Corporation - Technology company"
-    Rake::Task["data:import_stock"].invoke
-  end
-
-  desc "Import S&P 500 data (convenience task)"
-  task import_sp500: :environment do
-    ENV["SYMBOL"] = "^GSPC"
-    ENV["NAME"] = "S&P 500"
-    ENV["DESCRIPTION"] = "S&P 500 Index"
-    Rake::Task["data:import_stock"].invoke
-  end
-
-  desc "Import Tesla (TSLA) data (convenience task)"
-  task import_tsla: :environment do
-    ENV["SYMBOL"] = "TSLA"
-    ENV["NAME"] = "Tesla Inc."
-    ENV["DESCRIPTION"] = "Tesla Inc. - Electric vehicle company"
-    Rake::Task["data:import_stock"].invoke
-  end
-end

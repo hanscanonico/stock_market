@@ -15,47 +15,6 @@ RSpec.describe "Rake Task Loading" do
     end
   end
 
-  describe "convenience tasks" do
-    it "can load import_aapl task" do
-      task = Rake::Task["data:import_aapl"]
-      expect(task).to be_a(Rake::Task)
-      expect(task.name).to eq("data:import_aapl")
-    end
-
-    it "can load import_msft task" do
-      task = Rake::Task["data:import_msft"]
-      expect(task).to be_a(Rake::Task)
-      expect(task.name).to eq("data:import_msft")
-    end
-
-    it "can load import_sp500 task" do
-      task = Rake::Task["data:import_sp500"]
-      expect(task).to be_a(Rake::Task)
-      expect(task.name).to eq("data:import_sp500")
-    end
-
-    it "can load import_tsla task" do
-      task = Rake::Task["data:import_tsla"]
-      expect(task).to be_a(Rake::Task)
-      expect(task.name).to eq("data:import_tsla")
-    end
-  end
-
-  describe "bulk import task" do
-    it "can load import_bulk_assets task" do
-      task = Rake::Task["data:import_bulk_assets"]
-      expect(task).to be_a(Rake::Task)
-      expect(task.name).to eq("data:import_bulk_assets")
-    end
-
-    it "can load bulk convenience tasks" do
-      expect(Rake::Task["data:import_tech_assets"]).to be_a(Rake::Task)
-      expect(Rake::Task["data:import_indexes"]).to be_a(Rake::Task)
-      expect(Rake::Task["data:import_finance_assets"]).to be_a(Rake::Task)
-      expect(Rake::Task["data:import_healthcare_assets"]).to be_a(Rake::Task)
-      expect(Rake::Task["data:import_consumer_assets"]).to be_a(Rake::Task)
-    end
-  end
 end
 
 # Test DRY_RUN functionality
