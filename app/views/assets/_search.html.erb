@@ -3,20 +3,20 @@
   <div class="search-input-group flex flex-wrap gap-3">
     <%= f.text_field :search,
         value: @search_query,
-        placeholder: "Search by symbol or name...",
+        placeholder: t("assets.index.search.placeholder"),
         class: "form-input search-input",
         autocomplete: "off" %>
     <% if @search_query.present? %>
-      <%= link_to "Clear", instruments_path(category: @selected_category), class: "btn btn-outline-secondary", data: { turbo_frame: "assets_content" } %>
+      <%= link_to t("assets.index.search.clear"), instruments_path(category: @selected_category), class: "btn btn-outline-secondary", data: { turbo_frame: "assets_content" } %>
     <% end %>
-    <%= f.submit "Search", class: "btn btn-primary" %>
+    <%= f.submit t("assets.index.search.submit"), class: "btn btn-primary" %>
   </div>
 <% end %>
 
 <% if @search_query.present? %>
   <div class="search-results-header flex flex-between items-center flex-wrap gap-3">
-    <p>Found <strong><%= @assets.count %></strong> <%= pluralize(@assets.count, 'asset') %> matching "<%= @search_query %>"</p>
-    <%= link_to "Show all assets", instruments_path(category: @selected_category), class: "show-all-link", data: { turbo_frame: "assets_content" } %>
+    <p><%= t("assets.index.search.results", count: @assets.count, query: @search_query) %></p>
+    <%= link_to t("assets.index.search.show_all"), instruments_path(category: @selected_category), class: "show-all-link", data: { turbo_frame: "assets_content" } %>
   </div>
 <% end %>
 

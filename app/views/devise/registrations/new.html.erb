@@ -1,7 +1,7 @@
 <div class="auth-page">
   <div class="auth-card">
-    <h1 class="auth-title">Create an account</h1>
-    <p class="auth-subtitle">Join Stock Market today</p>
+    <h1 class="auth-title"><%= t("devise.registrations.new.title") %></h1>
+    <p class="auth-subtitle"><%= t("devise.registrations.new.subtitle") %></p>
 
     <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "auth-form" }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>
@@ -14,7 +14,7 @@
       <div class="form-group">
         <%= f.label :password, class: "form-label" %>
         <% if @minimum_password_length %>
-          <span class="form-hint">(<%= @minimum_password_length %> characters minimum)</span>
+          <span class="form-hint"><%= t("devise.registrations.new.password_hint", length: @minimum_password_length) %></span>
         <% end %>
         <%= f.password_field :password, autocomplete: "new-password", class: "form-input", placeholder: "Create a password" %>
       </div>
@@ -25,13 +25,13 @@
       </div>
 
       <div class="form-actions">
-        <%= f.submit "Sign up", class: "btn btn-primary btn-block" %>
+        <%= f.submit t("devise.registrations.new.sign_up_button"), class: "btn btn-primary btn-block" %>
       </div>
     <% end %>
 
     <div class="auth-links">
-      <span class="auth-text">Already have an account?</span>
-      <%= link_to "Sign in", new_session_path(resource_name), class: "auth-link" %>
+      <span class="auth-text"><%= t("devise.registrations.new.have_account") %></span>
+      <%= link_to t("devise.registrations.new.sign_in"), new_session_path(resource_name), class: "auth-link" %>
     </div>
   </div>
 </div>

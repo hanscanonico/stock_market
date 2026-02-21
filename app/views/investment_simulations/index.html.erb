@@ -1,5 +1,5 @@
 <div class="investment-simulation-page container">
-  <h1>Investment Simulation</h1>
+  <h1><%= t("investment_simulations.title") %></h1>
   <%= render "form" %>
   <%= turbo_frame_tag "simulation_results" do %>
     <% if @result %>

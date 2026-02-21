@@ -2,28 +2,34 @@
   <div class="navbar-container container flex items-center flex-between">
     <div class="navbar-brand flex items-center">
       <%= link_to root_path, class: "navbar-logo" do %>
-        <span class="navbar-logo-text">Stock Market</span>
+        <span class="navbar-logo-text"><%= t("nav.brand") %></span>
       <% end %>
     </div>
     <div class="navbar-menu flex items-center gap-6">
       <div class="navbar-nav flex items-center gap-2">
         <% assets_active = request.path == instruments_path || request.path == root_path %>
-        <%= link_to "Assets", instruments_path, class: "navbar-link #{'active' if assets_active}", **( assets_active ? { "aria-current": "page" } : {}) %>
+        <%= link_to t("nav.assets"), instruments_path, class: "navbar-link #{'active' if assets_active}", **( assets_active ? { "aria-current": "page" } : {}) %>
         <% simulation_active = request.path == investment_simulations_path %>
-        <%= link_to "Investment Simulation", investment_simulations_path, class: "navbar-link #{'active' if simulation_active}", **( simulation_active ? { "aria-current": "page" } : {}) %>
+        <%= link_to t("nav.investment_simulation"), investment_simulations_path, class: "navbar-link #{'active' if simulation_active}", **( simulation_active ? { "aria-current": "page" } : {}) %>
         <% if user_signed_in? && current_user.admin? %>
           <% admin_active = request.path.start_with?('/admin') %>
-          <%= link_to "Admin", admin_instruments_path, class: "navbar-link #{'active' if admin_active}", **( admin_active ? { "aria-current": "page" } : {}) %>
+          <%= link_to t("nav.admin"), admin_instruments_path, class: "navbar-link #{'active' if admin_active}", **( admin_active ? { "aria-current": "page" } : {}) %>
         <% end %>
+      </div>
+      <div class="navbar-locale flex items-center gap-1">
+        <%= button_to "EN", switch_locale_path(locale: :en), method: :post,
+            class: "btn btn-sm #{I18n.locale == :en ? 'btn-primary' : 'btn-outline'}" %>
+        <%= button_to "FR", switch_locale_path(locale: :fr), method: :post,
+            class: "btn btn-sm #{I18n.locale == :fr ? 'btn-primary' : 'btn-outline'}" %>
       </div>
       <div class="navbar-auth flex items-center gap-3">
         <% if user_signed_in? %>
           <span class="navbar-user text-sm font-medium truncate"><%= current_user.email %></span>
-          <%= link_to "Account", edit_user_registration_path, class: "navbar-link" %>
-          <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "btn btn-outline btn-sm" %>
+          <%= link_to t("nav.account"), edit_user_registration_path, class: "navbar-link" %>
+          <%= button_to t("nav.sign_out"), destroy_user_session_path, method: :delete, class: "btn btn-outline btn-sm" %>
         <% else %>
-          <%= link_to "Sign in", new_user_session_path, class: "navbar-link" %>
-          <%= link_to "Sign up", new_user_registration_path, class: "btn btn-primary btn-sm" %>
+          <%= link_to t("nav.sign_in"), new_user_session_path, class: "navbar-link" %>
+          <%= link_to t("nav.sign_up"), new_user_registration_path, class: "btn btn-primary btn-sm" %>
         <% end %>
       </div>
     </div>

@@ -6,12 +6,12 @@
     </div>
   <% else %>
     <% if symbol_data[:synced] %>
-      <%= button_to "Edit",
+      <%= button_to t("admin.assets.actions.edit"),
           "/admin/instruments/#{CGI.escape(symbol_data[:symbol])}/edit",
           method: :get,
           class: "btn btn-info btn-sm" %>
     <% end %>
-    <%= button_to "Sync",
+    <%= button_to t("admin.assets.actions.sync"),
         sync_single_admin_instruments_path,
         method: :post,
         params: {

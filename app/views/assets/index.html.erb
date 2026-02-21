@@ -15,11 +15,11 @@
         <table class="assets-table">
           <thead>
             <tr>
-              <th>Symbol</th>
-              <th>Name</th>
-              <th>Category</th>
-              <th>Price</th>
-              <th>Daily Change</th>
+              <th><%= t("assets.index.table.symbol") %></th>
+              <th><%= t("assets.index.table.name") %></th>
+              <th><%= t("assets.index.table.category") %></th>
+              <th><%= t("assets.index.table.price") %></th>
+              <th><%= t("assets.index.table.daily_change") %></th>
             </tr>
           </thead>
           <tbody>
@@ -30,27 +30,26 @@
     <% else %>
       <div class="empty-state text-center">
         <% if @search_query.present? || @selected_category != "all" %>
-          <h4>No assets found</h4>
+          <h4><%= t("assets.index.empty_state.no_results") %></h4>
           <p>
-            No assets match
             <% if @search_query.present? && @selected_category != "all" %>
-              your search "<%= @search_query %>" in <%= category_display_name(@selected_category) %>
+              <%= t("assets.index.empty_state.no_match_search_category", query: @search_query, category: category_display_name(@selected_category)) %>
             <% elsif @search_query.present? %>
-              your search "<%= @search_query %>"
+              <%= t("assets.index.empty_state.no_match_search", query: @search_query) %>
             <% else %>
-              the <%= category_display_name(@selected_category) %> category
+              <%= t("assets.index.empty_state.no_match_category", category: category_display_name(@selected_category)) %>
             <% end %>
           </p>
-          <%= link_to "Show all assets", instruments_path, class: "show-all-link", data: { turbo_frame: "assets_content" } %>
+          <%= link_to t("assets.index.empty_state.show_all"), instruments_path, class: "show-all-link", data: { turbo_frame: "assets_content" } %>
         <% else %>
-          <h4>No assets found</h4>
-          <p>You need to import some asset data first.</p>
+          <h4><%= t("assets.index.empty_state.no_results") %></h4>
+          <p><%= t("assets.index.empty_state.no_data") %></p>
         <% end %>
       </div>
     <% end %>
 
     <% if @pagy %>
-      <%= render "shared/pagination", pagy: @pagy, item_name: "assets", extra_params: { search: @search_query, category: @selected_category }, turbo_frame: "assets_content" %>
+      <%= render "shared/pagination", pagy: @pagy, item_name: t("nav.assets").downcase, extra_params: { search: @search_query, category: @selected_category }, turbo_frame: "assets_content" %>
     <% end %>
   <% end %>
 </div>

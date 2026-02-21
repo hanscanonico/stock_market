@@ -45,7 +45,7 @@ require "pagy/extras/array"
 
 # Support for I18n
 # See https://ddnexus.github.io/pagy/docs/api/frontend#i18n
-# require 'pagy/extras/i18n'
+require 'pagy/extras/i18n'
 
 # Enable additional frontend helpers
 # See https://ddnexus.github.io/pagy/docs/api/frontend

@@ -1,20 +1,20 @@
 <div class="results-grid grid grid-auto gap-5">
   <div class="result-card">
-    <div class="result-label">Total Invested</div>
+    <div class="result-label"><%= t("investment_simulations.results.cards.total_invested") %></div>
     <div class="result-value">$<%= number_with_delimiter(result[:total_invested].round(2)) %></div>
   </div>
   <div class="result-card">
-    <div class="result-label">Final Value</div>
+    <div class="result-label"><%= t("investment_simulations.results.cards.final_value") %></div>
     <div class="result-value">$<%= number_with_delimiter(result[:final_value].round(2)) %></div>
   </div>
   <div class="result-card <%= simulation_value_class(result[:gain_loss]) %>">
-    <div class="result-label">Gain / Loss</div>
+    <div class="result-label"><%= t("investment_simulations.results.cards.gain_loss") %></div>
     <div class="result-value">
       <%= formatted_gain_loss(result[:gain_loss]) %>
     </div>
   </div>
   <div class="result-card <%= simulation_value_class(result[:gain_loss_percent]) %>">
-    <div class="result-label">Return</div>
+    <div class="result-label"><%= t("investment_simulations.results.cards.return") %></div>
     <div class="result-value">
       <%= formatted_return_percent(result[:gain_loss_percent]) %>
     </div>

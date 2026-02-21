@@ -1,7 +1,7 @@
 <div class="auth-page">
   <div class="auth-card auth-card-wide">
-    <h1 class="auth-title">Account Settings</h1>
-    <p class="auth-subtitle">Manage your account details</p>
+    <h1 class="auth-title"><%= t("devise.registrations.edit.title") %></h1>
+    <p class="auth-subtitle"><%= t("devise.registrations.edit.subtitle") %></p>
 
     <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "auth-form" }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>
@@ -13,19 +13,19 @@
 
       <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
         <div class="form-notice">
-          Currently waiting confirmation for: <strong><%= resource.unconfirmed_email %></strong>
+          <%= t("devise.registrations.edit.pending_confirmation") %> <strong><%= resource.unconfirmed_email %></strong>
         </div>
       <% end %>
 
       <hr class="divider">
 
-      <h3 class="auth-section-title">Change Password</h3>
-      <p class="auth-section-subtitle">Leave blank if you don't want to change it</p>
+      <h3 class="auth-section-title"><%= t("devise.registrations.edit.change_password") %></h3>
+      <p class="auth-section-subtitle"><%= t("devise.registrations.edit.change_password_hint") %></p>
 
       <div class="form-group">
-        <%= f.label :password, "New password", class: "form-label" %>
+        <%= f.label :password, t("devise.registrations.edit.new_password"), class: "form-label" %>
         <% if @minimum_password_length %>
-          <span class="form-hint">(<%= @minimum_password_length %> characters minimum)</span>
+          <span class="form-hint"><%= t("devise.passwords.edit.password_hint", length: @minimum_password_length) %></span>
         <% end %>
         <%= f.password_field :password, autocomplete: "new-password", class: "form-input", placeholder: "New password" %>
       </div>
@@ -39,28 +39,28 @@
 
       <div class="form-group">
         <%= f.label :current_password, class: "form-label" %>
-        <span class="form-hint">(required to save changes)</span>
+        <span class="form-hint"><%= t("devise.registrations.edit.current_password_hint") %></span>
         <%= f.password_field :current_password, autocomplete: "current-password", class: "form-input", placeholder: "Your current password" %>
       </div>
 
       <div class="form-actions">
-        <%= f.submit "Save changes", class: "btn btn-primary btn-block" %>
+        <%= f.submit t("devise.registrations.edit.save_button"), class: "btn btn-primary btn-block" %>
       </div>
     <% end %>
 
     <hr class="divider">
 
     <div class="danger-zone">
-      <h3 class="danger-title">Danger Zone</h3>
-      <p class="danger-text">Once you delete your account, there is no going back.</p>
-      <%= button_to "Delete my account", registration_path(resource_name),
+      <h3 class="danger-title"><%= t("devise.registrations.edit.danger_zone") %></h3>
+      <p class="danger-text"><%= t("devise.registrations.edit.danger_text") %></p>
+      <%= button_to t("devise.registrations.edit.delete_button"), registration_path(resource_name),
           method: :delete,
           class: "btn btn-danger btn-block",
-          data: { turbo_confirm: "Are you sure you want to delete your account? This action cannot be undone." } %>
+          data: { turbo_confirm: t("devise.registrations.edit.confirm_delete") } %>
     </div>
 
     <div class="auth-links">
-      <%= link_to "← Back to home", root_path, class: "auth-link" %>
+      <%= link_to t("devise.registrations.edit.back"), root_path, class: "auth-link" %>
     </div>
   </div>
 </div>

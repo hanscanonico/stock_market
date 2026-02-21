@@ -6,9 +6,9 @@
         form: { data: { turbo: true } },
         disabled: syncing do %>
     <% if syncing %>
-      <span>Syncing...</span>
+      <span><%= t("admin.assets.index.sync_button.syncing") %></span>
     <% else %>
-      Update All Synchronized Symbols
+      <%= t("admin.assets.index.sync_button.sync_all") %>
     <% end %>
   <% end %>
 </div>

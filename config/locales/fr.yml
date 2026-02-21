@@ -1,0 +1,261 @@
+fr:
+  nav:
+    brand: "Stock Market"
+    assets: "Actifs"
+    investment_simulation: "Simulation d'investissement"
+    admin: "Admin"
+    account: "Mon compte"
+    sign_out: "Déconnexion"
+    sign_in: "Connexion"
+    sign_up: "Inscription"
+
+  categories:
+    stock: "Actions"
+    index: "Indices"
+    crypto: "Crypto"
+    foreign_exchange: "Forex"
+    commodity: "Matières premières"
+    interest_rate: "Taux"
+    bond: "Obligations"
+    all: "Tous"
+
+  assets:
+    index:
+      table:
+        symbol: "Symbole"
+        name: "Nom"
+        category: "Catégorie"
+        price: "Prix"
+        daily_change: "Variation journalière"
+      empty_state:
+        no_results: "Aucun actif trouvé"
+        no_match_search_category: "Aucun actif ne correspond à votre recherche \"%{query}\" dans %{category}"
+        no_match_search: "Aucun actif ne correspond à votre recherche \"%{query}\""
+        no_match_category: "Aucun actif dans la catégorie %{category}"
+        show_all: "Afficher tous les actifs"
+        no_data: "Vous devez d'abord importer des données d'actifs."
+      search:
+        placeholder: "Rechercher par symbole ou nom..."
+        clear: "Effacer"
+        submit: "Rechercher"
+        results:
+          one: "%{count} actif trouvé correspondant à \"%{query}\""
+          other: "%{count} actifs trouvés correspondant à \"%{query}\""
+        show_all: "Afficher tous les actifs"
+    show:
+      back: "← Retour aux actifs"
+      symbol_label: "Symbole :"
+      data_points: "Points de données :"
+      price_chart: "Graphique des prix"
+      stats:
+        latest_data: "Dernières données"
+        price_statistics: "Statistiques de prix"
+        date: "Date :"
+        open: "Ouverture :"
+        high: "Haut :"
+        low: "Bas :"
+        close: "Clôture :"
+        volume: "Volume :"
+        first_price: "Premier prix :"
+        last_price: "Dernier prix :"
+        change: "Variation :"
+        percent_change: "% Variation :"
+        need_data: "Il faut au moins 2 points de données pour les statistiques"
+      date_filter:
+        start_date: "Date de début :"
+        end_date: "Date de fin :"
+        compare_with: "Comparer avec :"
+        none: "Aucun"
+        apply: "Appliquer"
+        quick_select: "Sélection rapide :"
+      comparison:
+        title: "Comparaison : %{main} vs %{comparison}"
+        performance_difference: "Différence de performance :"
+        price_difference: "Différence de prix actuelle :"
+
+  investment_simulations:
+    title: "Simulation d'investissement"
+    form:
+      heading: "Simulez votre investissement"
+      select_asset: "Sélectionner un actif :"
+      choose_asset: "Choisir un actif..."
+      compare_with: "Comparer avec (optionnel) :"
+      none: "Aucun"
+      amount: "Montant d'investissement (€) :"
+      frequency: "Fréquence :"
+      monthly: "Mensuel"
+      yearly: "Annuel"
+      start_date: "Date de début :"
+      end_date: "Date de fin (optionnelle) :"
+      quick_select: "Sélection rapide :"
+      calculate: "Calculer"
+      limit_reached: "Vous avez atteint votre limite quotidienne de %{limit} simulations."
+      sign_up_link: "Inscrivez-vous"
+      sign_up_suffix: "pour continuer à utiliser les simulations d'investissement."
+      sign_up_prompt: "Inscrivez-vous pour continuer à utiliser les simulations d'investissement."
+      remaining:
+        zero: "Aucune simulation restante aujourd'hui."
+        one: "%{count} simulation restante aujourd'hui."
+        other: "%{count} simulations restantes aujourd'hui."
+    results:
+      heading: "Résultats de la simulation"
+      from_to: "Du %{start} au %{end}"
+      comparison_heading: "Résultats de l'actif de comparaison"
+      performance_difference: "Différence de performance"
+      return_difference: "Différence de rendement :"
+      value_difference: "Différence de valeur :"
+      frequency: "Fréquence d'investissement :"
+      investment_count: "Nombre d'investissements :"
+      total_shares: "Total des parts :"
+      average_price: "Prix d'achat moyen :"
+      final_price: "Prix final :"
+      chart_heading: "Graphique de croissance"
+      cards:
+        total_invested: "Total investi"
+        final_value: "Valeur finale"
+        gain_loss: "Gain / Perte"
+        return: "Rendement"
+
+  admin:
+    assets:
+      index:
+        title: "Panneau admin - Symboles"
+        heading: "Panneau admin"
+        table:
+          symbol: "Symbole"
+          name: "Nom"
+          category: "Catégorie"
+          last_synced: "Dernière sync"
+          values_count: "Nb valeurs"
+          actions: "Actions"
+        empty_state:
+          heading: "Aucun symbole trouvé"
+          message: "Essayez d'ajuster vos filtres"
+        sync_button:
+          syncing: "Synchronisation..."
+          sync_all: "Mettre à jour tous les symboles synchronisés"
+        never: "Jamais"
+      edit:
+        title: "Modifier l'actif - %{symbol}"
+        heading: "Panneau admin"
+        asset_information: "Informations sur l'actif"
+        symbol_label: "Symbole :"
+        name_label: "Nom :"
+        last_synced_label: "Dernière sync :"
+        never_synced: "Jamais synchronisé"
+        ago: "il y a"
+        custom_name_label: "Nom personnalisé"
+        custom_name_placeholder: "Laisser vide pour utiliser le nom par défaut"
+        custom_name_help: "Le nom personnalisé sera affiché à la place de \"%{name}\" dans l'application. Laisser vide pour revenir au nom par défaut."
+        update_button: "Mettre à jour"
+        cancel_button: "Annuler"
+        back: "← Retour à la liste"
+        errors:
+          one: "%{count} erreur a empêché la sauvegarde de cet actif :"
+          other: "%{count} erreurs ont empêché la sauvegarde de cet actif :"
+      actions:
+        edit: "Modifier"
+        sync: "Synchroniser"
+    shared:
+      tabs:
+        symbols: "Symboles"
+
+  shared:
+    pagination:
+      show_per_page: "Afficher %{item_name} par page :"
+    chart:
+      line: "Ligne"
+      bar: "Barres"
+      reset_zoom: "Réinitialiser le zoom"
+      price_chart: "Graphique des prix"
+    amount:
+      custom: "Personnalisé :"
+      enter_amount: "Saisir un montant"
+    quick_select:
+      ytd: "Depuis le 1er janv."
+      all: "Tout"
+      label: "Sélection rapide :"
+
+  flash:
+    admin:
+      not_authorized: "Vous n'êtes pas autorisé à accéder à cette page."
+      asset_updated: "Le nom personnalisé de l'actif a été mis à jour."
+      asset_deleted: "L'actif a été supprimé."
+      asset_delete_failed: "Échec de la suppression de l'actif."
+      bulk_sync_started: "Synchronisation globale démarrée ! Mise à jour de tous les actifs..."
+      sync_job_queued: "La tâche de synchronisation a été mise en file d'attente"
+      import_job_queued: "Tâche d'importation mise en file d'attente pour %{symbol}"
+      missing_params: "Paramètres requis manquants"
+      syncing_symbol: "Synchronisation de %{symbol}..."
+      import_failed: "Échec de l'importation de %{symbol} : %{error}"
+      import_success: "%{symbol} importé avec succès !"
+      sync_failed: "Échec de la synchronisation : %{error}"
+      sync_completed: "Synchronisation terminée ! %{updated} actifs mis à jour sur %{total}."
+      simulation_limit: "Vous avez atteint votre limite quotidienne de %{limit} simulations. Veuillez vous inscrire pour continuer."
+
+  devise:
+    sessions:
+      new:
+        title: "Connexion"
+        subtitle: "Bienvenue sur Stock Market"
+        sign_in_button: "Se connecter"
+        forgot_password: "Mot de passe oublié ?"
+        resend_confirmation: "Renvoyer la confirmation"
+        sign_up: "S'inscrire"
+    registrations:
+      new:
+        title: "Créer un compte"
+        subtitle: "Rejoignez Stock Market aujourd'hui"
+        sign_up_button: "S'inscrire"
+        have_account: "Vous avez déjà un compte ?"
+        sign_in: "Se connecter"
+        password_hint: "(%{length} caractères minimum)"
+      edit:
+        title: "Paramètres du compte"
+        subtitle: "Gérez les détails de votre compte"
+        change_password: "Changer le mot de passe"
+        change_password_hint: "Laisser vide si vous ne souhaitez pas le changer"
+        new_password: "Nouveau mot de passe"
+        confirm_new_password: "Confirmer le nouveau mot de passe"
+        current_password_hint: "(requis pour sauvegarder les modifications)"
+        save_button: "Sauvegarder"
+        back: "← Retour à l'accueil"
+        pending_confirmation: "En attente de confirmation pour :"
+        danger_zone: "Zone dangereuse"
+        danger_text: "La suppression de votre compte est irréversible."
+        confirm_delete: "Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible."
+        delete_button: "Supprimer mon compte"
+    passwords:
+      new:
+        title: "Réinitialiser le mot de passe"
+        subtitle: "Entrez votre email pour recevoir les instructions"
+        submit: "Envoyer les instructions"
+        back: "← Retour à la connexion"
+      edit:
+        title: "Nouveau mot de passe"
+        subtitle: "Choisissez un nouveau mot de passe"
+        new_password: "Nouveau mot de passe"
+        confirm_new_password: "Confirmer le nouveau mot de passe"
+        submit: "Changer mon mot de passe"
+        back: "← Retour à la connexion"
+        password_hint: "(%{length} caractères minimum)"
+    confirmations:
+      new:
+        title: "Renvoyer la confirmation"
+        subtitle: "Entrez votre email pour recevoir les instructions de confirmation"
+        submit: "Renvoyer les instructions de confirmation"
+        back: "← Retour à la connexion"
+    unlocks:
+      new:
+        title: "Renvoyer les instructions de déverrouillage"
+        subtitle: "Entrez votre email pour recevoir les instructions de déverrouillage"
+        submit: "Renvoyer les instructions de déverrouillage"
+        back: "← Retour à la connexion"
+
+  activerecord:
+    errors:
+      models:
+        asset_value:
+          attributes:
+            date:
+              future: "ne peut pas être dans le futur"

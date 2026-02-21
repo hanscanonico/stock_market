@@ -1,29 +1,29 @@
-<% content_for :title, "Edit Asset - #{@asset.symbol}" %>
+<% content_for :title, t("admin.assets.edit.title", symbol: @asset.symbol) %>
 
 <div class="admin-panel container-wide">
   <div class="admin-header">
-    <h1>Admin Panel</h1>
+    <h1><%= t("admin.assets.edit.heading") %></h1>
   </div>
   <%= render "admin/shared/admin_tabs" %>
-  <%= link_to "← Back to Symbol List", admin_instruments_path, class: "back-link" %>
+  <%= link_to t("admin.assets.edit.back"), admin_instruments_path, class: "back-link" %>
 
   <div class="admin-form-container">
     <div class="asset-info">
-      <h3>Asset Information</h3>
+      <h3><%= t("admin.assets.edit.asset_information") %></h3>
       <dl>
-        <dt>Symbol:</dt>
+        <dt><%= t("admin.assets.edit.symbol_label") %></dt>
         <dd><strong><%= @asset.symbol %></strong></dd>
-        
-        <dt>Name:</dt>
+
+        <dt><%= t("admin.assets.edit.name_label") %></dt>
         <dd><%= @asset.name %></dd>
-        
-        <dt>Last Synced:</dt>
+
+        <dt><%= t("admin.assets.edit.last_synced_label") %></dt>
         <dd>
           <% if @asset.last_synced_at.present? %>
             <%= @asset.last_synced_at.strftime("%B %d, %Y at %I:%M %p") %>
-            (<%= time_ago_in_words(@asset.last_synced_at) %> ago)
+            (<%= time_ago_in_words(@asset.last_synced_at) %> <%= t("admin.assets.edit.ago") %>)
           <% else %>
-            <span class="text-muted">Never synced</span>
+            <span class="text-muted"><%= t("admin.assets.edit.never_synced") %></span>
           <% end %>
         </dd>
       </dl>
@@ -32,7 +32,7 @@
     <%= form_with(model: @asset, url: admin_instrument_path(@asset), method: :patch, local: true, class: "admin-form") do |form| %>
       <% if @asset.errors.any? %>
         <div class="error-messages">
-          <h4><%= pluralize(@asset.errors.count, "error") %> prohibited this asset from being saved:</h4>
+          <h4><%= t("admin.assets.edit.errors", count: @asset.errors.count) %></h4>
           <ul>
             <% @asset.errors.full_messages.each do |message| %>
               <li><%= message %></li>
@@ -42,17 +42,16 @@
       <% end %>
 
       <div class="form-group">
-        <%= form.label :custom_name, "Custom Name", class: "form-label" %>
-        <%= form.text_field :custom_name, placeholder: "Leave blank to use default name", class: "form-input" %>
+        <%= form.label :custom_name, t("admin.assets.edit.custom_name_label"), class: "form-label" %>
+        <%= form.text_field :custom_name, placeholder: t("admin.assets.edit.custom_name_placeholder"), class: "form-input" %>
         <p class="form-help">
-          The custom name will be displayed instead of "<%= @asset.name %>" throughout the app.
-          Leave blank to revert to the default name.
+          <%= t("admin.assets.edit.custom_name_help", name: @asset.name) %>
         </p>
       </div>
 
       <div class="form-actions flex gap-4">
-        <%= form.button "Update Asset", class: "btn btn-info" %>
-        <%= button_to "Cancel", admin_instruments_path, class: "btn btn-secondary" %>
+        <%= form.button t("admin.assets.edit.update_button"), class: "btn btn-info" %>
+        <%= button_to t("admin.assets.edit.cancel_button"), admin_instruments_path, class: "btn btn-secondary" %>
       </div>
     <% end %>
   </div>

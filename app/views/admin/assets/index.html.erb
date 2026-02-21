@@ -1,8 +1,8 @@
-<% content_for :title, "Admin Panel - Symbols" %>
+<% content_for :title, t("admin.assets.index.title") %>
 <%= turbo_stream_from "assets" %>
 <div class="admin-panel container-wide">
   <div class="admin-header">
-    <h1>Admin Panel</h1>
+    <h1><%= t("admin.assets.index.heading") %></h1>
   </div>
   <%= render "admin/shared/admin_tabs" %>
   <div class="admin-toolbar flex flex-between items-start gap-4">
@@ -18,12 +18,12 @@
       <table>
         <thead>
           <tr>
-            <th>Symbol</th>
-            <th>Name</th>
-            <th>Category</th>
-            <th>Last Synced</th>
-            <th>Values Count</th>
-            <th>Actions</th>
+            <th><%= t("admin.assets.index.table.symbol") %></th>
+            <th><%= t("admin.assets.index.table.name") %></th>
+            <th><%= t("admin.assets.index.table.category") %></th>
+            <th><%= t("admin.assets.index.table.last_synced") %></th>
+            <th><%= t("admin.assets.index.table.values_count") %></th>
+            <th><%= t("admin.assets.index.table.actions") %></th>
           </tr>
         </thead>
         <tbody>
@@ -32,12 +32,12 @@
       </table>
       <% if @symbols.empty? %>
         <div class="empty-state text-center">
-          <h4>No symbols found</h4>
-          <p>Try adjusting your filters</p>
+          <h4><%= t("admin.assets.index.empty_state.heading") %></h4>
+          <p><%= t("admin.assets.index.empty_state.message") %></p>
         </div>
       <% end %>
     </div>
-    <%= render "shared/pagination", pagy: @pagy, item_name: "symbols", extra_params: { category: @selected_category }, turbo_frame: "admin_assets_content", container_class: "pagination" %>
+    <%= render "shared/pagination", pagy: @pagy, item_name: t("admin.shared.tabs.symbols").downcase, extra_params: { category: @selected_category }, turbo_frame: "admin_assets_content", container_class: "pagination" %>
   <% end %>
   <div id="toast_container" class="toast-container"></div>
 </div>

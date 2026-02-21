@@ -6,11 +6,11 @@
   <% if local_assigns.fetch(:show_type_buttons, false) %>
     <div class="chart-header">
       <div class="chart-title-section flex flex-between items-center flex-wrap gap-4">
-        <h5 class="chart-title"><%= local_assigns.fetch(:title, "Price Chart") %></h5>
+        <h5 class="chart-title"><%= local_assigns.fetch(:title, t("shared.chart.price_chart")) %></h5>
         <div class="btn-group-spaced">
-          <button type="button" class="btn btn-outline btn-sm active" data-action="click->stock-chart#changeType" data-chart-type="line">Line</button>
-          <button type="button" class="btn btn-outline btn-sm" data-action="click->stock-chart#changeType" data-chart-type="bar">Bar</button>
-          <button type="button" class="btn btn-outline-secondary btn-sm" data-action="click->stock-chart#resetZoom">Reset Zoom</button>
+          <button type="button" class="btn btn-outline btn-sm active" data-action="click->stock-chart#changeType" data-chart-type="line"><%= t("shared.chart.line") %></button>
+          <button type="button" class="btn btn-outline btn-sm" data-action="click->stock-chart#changeType" data-chart-type="bar"><%= t("shared.chart.bar") %></button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" data-action="click->stock-chart#resetZoom"><%= t("shared.chart.reset_zoom") %></button>
         </div>
       </div>
     </div>

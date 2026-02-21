@@ -44,7 +44,7 @@ module ApplicationHelper
     end
 
     # Add YTD
-    buttons << content_tag(:button, "YTD",
+    buttons << content_tag(:button, t("shared.quick_select.ytd"),
                            type: "button",
                            class: "quick-btn",
                            data: {
@@ -54,7 +54,7 @@ module ApplicationHelper
                            })
 
     # Add All (empty dates)
-    buttons << content_tag(:button, "All",
+    buttons << content_tag(:button, t("shared.quick_select.all"),
                            type: "button",
                            class: "quick-btn",
                            data: {
@@ -83,7 +83,7 @@ module ApplicationHelper
 
       content_tag :span, class: "pagy limit-selector" do
         concat safe_join(hidden_fields)
-        concat f.label(:items, "Show #{item_name} per page:", class: "pagy-items-label")
+        concat f.label(:items, t("shared.pagination.show_per_page", item_name: item_name), class: "pagy-items-label")
         concat f.select(:items,
                         options_for_select(available_limits.map { |limit| [limit, limit] }, current_limit),
                         {},

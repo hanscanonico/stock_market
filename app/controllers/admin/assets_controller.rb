@@ -16,7 +16,7 @@ module Admin
 
     def update
       if @asset.update(asset_params)
-        redirect_to admin_instruments_path, notice: "Asset custom name updated successfully." # rubocop:disable Rails/I18nLocaleTexts
+        redirect_to admin_instruments_path, notice: t("flash.admin.asset_updated")
       else
         render :edit, status: :unprocessable_entity
       end
@@ -24,14 +24,14 @@ module Admin
 
     def destroy
       if Assets::DestroyService.call(@asset)
-        redirect_to admin_instruments_path, notice: "Asset deleted successfully." # rubocop:disable Rails/I18nLocaleTexts
+        redirect_to admin_instruments_path, notice: t("flash.admin.asset_deleted")
       else
-        redirect_to admin_instruments_path, alert: "Failed to delete asset." # rubocop:disable Rails/I18nLocaleTexts
+        redirect_to admin_instruments_path, alert: t("flash.admin.asset_delete_failed")
       end
     end
 
     def sync
-      DailyAssetUpdateJob.perform_later
+      DailyAssetUpdateJob.perform_later(I18n.locale.to_s)
 
       respond_to do |format|
         format.turbo_stream do
@@ -44,15 +44,15 @@ module Admin
             turbo_stream.append(
               "toast_container",
               partial: "shared/toast",
-              locals: { message: "Bulk sync started! Updating all assets...", type: "info" }
+              locals: { message: t("flash.admin.bulk_sync_started"), type: "info" }
             )
           ]
         end
-        format.json { render json: { status: "queued", message: "Asset sync job has been queued" } }
+        format.json { render json: { status: "queued", message: t("flash.admin.sync_job_queued") } }
       end
     end
 
-    def sync_single
+    def sync_single # rubocop:disable Metrics/MethodLength
       symbol = params[:symbol]
       name = params[:name]
       category = params[:category]
@@ -60,12 +60,14 @@ module Admin
       unless symbol && name && category
         respond_to do |format|
           format.turbo_stream { head :bad_request }
-          format.json { render json: { status: "error", message: "Missing required parameters" }, status: :bad_request }
+          format.json do
+            render json: { status: "error", message: t("flash.admin.missing_params") }, status: :bad_request
+          end
         end
         return
       end
 
-      SingleAssetImportJob.perform_later(symbol, name, category)
+      SingleAssetImportJob.perform_later(symbol, name, category, I18n.locale.to_s)
 
       # Respond with loading state and toast
       symbol_data = { symbol: symbol, name: name, category: category, synced: false, loading: true }
@@ -80,11 +82,11 @@ module Admin
             turbo_stream.append(
               "toast_container",
               partial: "shared/toast",
-              locals: { message: "Syncing #{symbol}...", type: "info" }
+              locals: { message: t("flash.admin.syncing_symbol", symbol: symbol), type: "info" }
             )
           ]
         end
-        format.json { render json: { status: "queued", message: "Import job queued for #{symbol}" } }
+        format.json { render json: { status: "queued", message: t("flash.admin.import_job_queued", symbol: symbol) } }
       end
     end
 

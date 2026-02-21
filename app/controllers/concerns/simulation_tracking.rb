@@ -27,9 +27,9 @@ module SimulationTracking
 
   def simulation_limit_message
     if simulation_limit_reached?
-      "Sign up for an account to continue using investment simulations."
+      I18n.t("investment_simulations.form.sign_up_prompt")
     else
-      "#{remaining_simulations} simulations remaining today."
+      I18n.t("investment_simulations.form.remaining", count: remaining_simulations)
     end
   end
 

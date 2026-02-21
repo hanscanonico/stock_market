@@ -82,7 +82,7 @@ RSpec.describe "Investment Simulation Rate Limiting", type: :feature do
       it "shows disabled simulate button" do
         visit investment_simulations_path
 
-        submit_button = find("input[type='submit'], button[type='submit']", match: :first)
+        submit_button = find(".simulate-btn-wrapper input[type='submit']")
         expect(submit_button).to be_disabled
       end
 

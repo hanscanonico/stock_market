@@ -100,6 +100,6 @@ class Asset < ApplicationRecord
     return if self.class.abstract_class? # Skip for abstract class
 
     duplicate = self.class.where(symbol: symbol).where.not(id: id).exists?
-    errors.add(:symbol, "has already been taken") if duplicate
+    errors.add(:symbol, :taken) if duplicate
   end
 end

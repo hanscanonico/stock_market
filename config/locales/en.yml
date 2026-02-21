@@ -1,31 +1,260 @@
-# Files in the config/locales directory are used for internationalization and
-# are automatically loaded by Rails. If you want to use locales other than
-# English, add the necessary files in this directory.
-#
-# To use the locales, use `I18n.t`:
-#
-#     I18n.t "hello"
-#
-# In views, this is aliased to just `t`:
-#
-#     <%= t("hello") %>
-#
-# To use a different locale, set it with `I18n.locale`:
-#
-#     I18n.locale = :es
-#
-# This would use the information in config/locales/es.yml.
-#
-# To learn more about the API, please read the Rails Internationalization guide
-# at https://guides.rubyonrails.org/i18n.html.
-#
-# Be aware that YAML interprets the following case-insensitive strings as
-# booleans: `true`, `false`, `on`, `off`, `yes`, `no`. Therefore, these strings
-# must be quoted to be interpreted as strings. For example:
-#
-#     en:
-#       "yes": yup
-#       enabled: "ON"
-
 en:
-  hello: "Hello world"
+  nav:
+    brand: "Stock Market"
+    assets: "Assets"
+    investment_simulation: "Investment Simulation"
+    admin: "Admin"
+    account: "Account"
+    sign_out: "Sign out"
+    sign_in: "Sign in"
+    sign_up: "Sign up"
+
+  categories:
+    stock: "Stocks"
+    index: "Indices"
+    crypto: "Crypto"
+    foreign_exchange: "Forex"
+    commodity: "Commodities"
+    interest_rate: "Rates"
+    bond: "Bonds"
+    all: "All"
+
+  assets:
+    index:
+      table:
+        symbol: "Symbol"
+        name: "Name"
+        category: "Category"
+        price: "Price"
+        daily_change: "Daily Change"
+      empty_state:
+        no_results: "No assets found"
+        no_match_search_category: "No assets match your search \"%{query}\" in %{category}"
+        no_match_search: "No assets match your search \"%{query}\""
+        no_match_category: "No assets match the %{category} category"
+        show_all: "Show all assets"
+        no_data: "You need to import some asset data first."
+      search:
+        placeholder: "Search by symbol or name..."
+        clear: "Clear"
+        submit: "Search"
+        results:
+          one: "Found %{count} asset matching \"%{query}\""
+          other: "Found %{count} assets matching \"%{query}\""
+        show_all: "Show all assets"
+    show:
+      back: "← Back to Assets"
+      symbol_label: "Symbol:"
+      data_points: "Data Points:"
+      price_chart: "Price Chart"
+      stats:
+        latest_data: "Latest Data"
+        price_statistics: "Price Statistics"
+        date: "Date:"
+        open: "Open:"
+        high: "High:"
+        low: "Low:"
+        close: "Close:"
+        volume: "Volume:"
+        first_price: "First Price:"
+        last_price: "Last Price:"
+        change: "Change:"
+        percent_change: "% Change:"
+        need_data: "Need at least 2 data points for statistics"
+      date_filter:
+        start_date: "Start Date:"
+        end_date: "End Date:"
+        compare_with: "Compare with:"
+        none: "None"
+        apply: "Apply"
+        quick_select: "Quick Select:"
+      comparison:
+        title: "Comparison: %{main} vs %{comparison}"
+        performance_difference: "Performance Difference:"
+        price_difference: "Current Price Difference:"
+
+  investment_simulations:
+    title: "Investment Simulation"
+    form:
+      heading: "Simulate Your Investment"
+      select_asset: "Select Asset:"
+      choose_asset: "Choose an asset..."
+      compare_with: "Compare with (optional):"
+      none: "None"
+      amount: "Investment Amount ($):"
+      frequency: "Frequency:"
+      monthly: "Monthly"
+      yearly: "Yearly"
+      start_date: "Start Date:"
+      end_date: "End Date (optional):"
+      quick_select: "Quick Select:"
+      calculate: "Calculate"
+      limit_reached: "You've reached your daily limit of %{limit} simulations."
+      sign_up_link: "Sign up"
+      sign_up_suffix: "for an account to continue using investment simulations."
+      sign_up_prompt: "Sign up for an account to continue using investment simulations."
+      remaining:
+        one: "%{count} simulation remaining today."
+        other: "%{count} simulations remaining today."
+    results:
+      heading: "Simulation Results"
+      from_to: "From %{start} to %{end}"
+      comparison_heading: "Comparison Stock Results"
+      performance_difference: "Performance Difference"
+      return_difference: "Return Difference:"
+      value_difference: "Value Difference:"
+      frequency: "Investment Frequency:"
+      investment_count: "Number of Investments:"
+      total_shares: "Total Shares:"
+      average_price: "Average Purchase Price:"
+      final_price: "Final Price:"
+      chart_heading: "Investment Growth Chart"
+      cards:
+        total_invested: "Total Invested"
+        final_value: "Final Value"
+        gain_loss: "Gain / Loss"
+        return: "Return"
+
+  admin:
+    assets:
+      index:
+        title: "Admin Panel - Symbols"
+        heading: "Admin Panel"
+        table:
+          symbol: "Symbol"
+          name: "Name"
+          category: "Category"
+          last_synced: "Last Synced"
+          values_count: "Values Count"
+          actions: "Actions"
+        empty_state:
+          heading: "No symbols found"
+          message: "Try adjusting your filters"
+        sync_button:
+          syncing: "Syncing..."
+          sync_all: "Update All Synchronized Symbols"
+        never: "Never"
+      edit:
+        title: "Edit Asset - %{symbol}"
+        heading: "Admin Panel"
+        asset_information: "Asset Information"
+        symbol_label: "Symbol:"
+        name_label: "Name:"
+        last_synced_label: "Last Synced:"
+        never_synced: "Never synced"
+        ago: "ago"
+        custom_name_label: "Custom Name"
+        custom_name_placeholder: "Leave blank to use default name"
+        custom_name_help: "The custom name will be displayed instead of \"%{name}\" throughout the app. Leave blank to revert to the default name."
+        update_button: "Update Asset"
+        cancel_button: "Cancel"
+        back: "← Back to Symbol List"
+        errors:
+          one: "%{count} error prohibited this asset from being saved:"
+          other: "%{count} errors prohibited this asset from being saved:"
+      actions:
+        edit: "Edit"
+        sync: "Sync"
+    shared:
+      tabs:
+        symbols: "Symbols"
+
+  shared:
+    pagination:
+      show_per_page: "Show %{item_name} per page:"
+    chart:
+      line: "Line"
+      bar: "Bar"
+      reset_zoom: "Reset Zoom"
+      price_chart: "Price Chart"
+    amount:
+      custom: "Custom:"
+      enter_amount: "Enter amount"
+    quick_select:
+      ytd: "YTD"
+      all: "All"
+      label: "Quick Select:"
+
+  flash:
+    admin:
+      not_authorized: "You are not authorized to access this page."
+      asset_updated: "Asset custom name updated successfully."
+      asset_deleted: "Asset deleted successfully."
+      asset_delete_failed: "Failed to delete asset."
+      bulk_sync_started: "Bulk sync started! Updating all assets..."
+      sync_job_queued: "Asset sync job has been queued"
+      import_job_queued: "Import job queued for %{symbol}"
+      missing_params: "Missing required parameters"
+      syncing_symbol: "Syncing %{symbol}..."
+      import_failed: "Failed to import %{symbol}: %{error}"
+      import_success: "Successfully imported %{symbol}!"
+      sync_failed: "Sync failed: %{error}"
+      sync_completed: "Asset sync completed! Updated %{updated} of %{total} assets."
+      simulation_limit: "You've reached your daily limit of %{limit} simulations. Please sign up for an account to continue."
+
+  devise:
+    sessions:
+      new:
+        title: "Sign in"
+        subtitle: "Welcome back to Stock Market"
+        sign_in_button: "Sign in"
+        forgot_password: "Forgot your password?"
+        resend_confirmation: "Resend confirmation"
+        sign_up: "Sign up"
+    registrations:
+      new:
+        title: "Create an account"
+        subtitle: "Join Stock Market today"
+        sign_up_button: "Sign up"
+        have_account: "Already have an account?"
+        sign_in: "Sign in"
+        password_hint: "(%{length} characters minimum)"
+      edit:
+        title: "Account Settings"
+        subtitle: "Manage your account details"
+        change_password: "Change Password"
+        change_password_hint: "Leave blank if you don't want to change it"
+        new_password: "New password"
+        confirm_new_password: "Confirm new password"
+        current_password_hint: "(required to save changes)"
+        save_button: "Save changes"
+        back: "← Back to home"
+        pending_confirmation: "Currently waiting confirmation for:"
+        danger_zone: "Danger Zone"
+        danger_text: "Once you delete your account, there is no going back."
+        confirm_delete: "Are you sure you want to delete your account? This action cannot be undone."
+        delete_button: "Delete my account"
+    passwords:
+      new:
+        title: "Reset Password"
+        subtitle: "Enter your email to receive reset instructions"
+        submit: "Send reset instructions"
+        back: "← Back to sign in"
+      edit:
+        title: "Set New Password"
+        subtitle: "Choose a new password for your account"
+        new_password: "New password"
+        confirm_new_password: "Confirm new password"
+        submit: "Change my password"
+        back: "← Back to sign in"
+        password_hint: "(%{length} characters minimum)"
+    confirmations:
+      new:
+        title: "Resend Confirmation"
+        subtitle: "Enter your email to receive confirmation instructions"
+        submit: "Resend confirmation instructions"
+        back: "← Back to sign in"
+    unlocks:
+      new:
+        title: "Resend Unlock Instructions"
+        subtitle: "Enter your email to receive unlock instructions"
+        submit: "Resend unlock instructions"
+        back: "← Back to sign in"
+
+  activerecord:
+    errors:
+      models:
+        asset_value:
+          attributes:
+            date:
+              future: "cannot be in the future"

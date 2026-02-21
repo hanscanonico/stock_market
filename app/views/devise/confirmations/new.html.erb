@@ -1,7 +1,7 @@
 <div class="auth-page">
   <div class="auth-card">
-    <h1 class="auth-title">Resend Confirmation</h1>
-    <p class="auth-subtitle">Enter your email to receive confirmation instructions</p>
+    <h1 class="auth-title"><%= t("devise.confirmations.new.title") %></h1>
+    <p class="auth-subtitle"><%= t("devise.confirmations.new.subtitle") %></p>
 
     <%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post, class: "auth-form" }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>
@@ -12,12 +12,12 @@
       </div>
 
       <div class="form-actions">
-        <%= f.submit "Resend confirmation instructions", class: "btn btn-primary btn-block" %>
+        <%= f.submit t("devise.confirmations.new.submit"), class: "btn btn-primary btn-block" %>
       </div>
     <% end %>
 
     <div class="auth-links">
-      <%= link_to "← Back to sign in", new_session_path(resource_name), class: "auth-link" %>
+      <%= link_to t("devise.confirmations.new.back"), new_session_path(resource_name), class: "auth-link" %>
     </div>
   </div>
 </div>

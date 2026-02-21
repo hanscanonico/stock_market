@@ -2,18 +2,18 @@
   <div class="stats-grid">
     <div class="stat-card">
       <div class="stat-header">
-        <h6 class="stat-title">Latest Data</h6>
+        <h6 class="stat-title"><%= t("assets.show.stats.latest_data") %></h6>
       </div>
       <div class="stat-body">
         <% latest = @asset_values.last %>
         <div class="stat-row grid grid-2 gap-5">
           <div class="stat-labels">
-            <strong>Date:</strong><br>
-            <strong>Open:</strong><br>
-            <strong>High:</strong><br>
-            <strong>Low:</strong><br>
-            <strong>Close:</strong><br>
-            <strong>Volume:</strong>
+            <strong><%= t("assets.show.stats.date") %></strong><br>
+            <strong><%= t("assets.show.stats.open") %></strong><br>
+            <strong><%= t("assets.show.stats.high") %></strong><br>
+            <strong><%= t("assets.show.stats.low") %></strong><br>
+            <strong><%= t("assets.show.stats.close") %></strong><br>
+            <strong><%= t("assets.show.stats.volume") %></strong>
           </div>
           <div class="stat-values">
             <%= latest.date.strftime("%Y-%m-%d") %><br>
@@ -29,16 +29,16 @@
 
     <div class="stat-card">
       <div class="stat-header">
-        <h6 class="stat-title">Price Statistics</h6>
+        <h6 class="stat-title"><%= t("assets.show.stats.price_statistics") %></h6>
       </div>
       <div class="stat-body">
         <% if @price_stats %>
           <div class="stat-row grid grid-2 gap-5">
             <div class="stat-labels">
-              <strong>First Price:</strong><br>
-              <strong>Last Price:</strong><br>
-              <strong>Change:</strong><br>
-              <strong>% Change:</strong>
+              <strong><%= t("assets.show.stats.first_price") %></strong><br>
+              <strong><%= t("assets.show.stats.last_price") %></strong><br>
+              <strong><%= t("assets.show.stats.change") %></strong><br>
+              <strong><%= t("assets.show.stats.percent_change") %></strong>
             </div>
             <div class="stat-values">
               $<%= sprintf("%.2f", @price_stats[:first_price]) %><br>
@@ -52,7 +52,7 @@
             </div>
           </div>
         <% else %>
-          <p>Need at least 2 data points for statistics</p>
+          <p><%= t("assets.show.stats.need_data") %></p>
         <% end %>
       </div>
     </div>

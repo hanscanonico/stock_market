@@ -1,5 +1,5 @@
 <div class="category-pills">
-  <%= link_to "All",
+  <%= link_to t("categories.all"),
       url_helper.call("all"),
       class: "category-pill #{'category-pill-active' if selected_category == 'all'}",
       data: { turbo_frame: turbo_frame } %>

@@ -1,7 +1,7 @@
 <div class="auth-page">
   <div class="auth-card">
-    <h1 class="auth-title">Resend Unlock Instructions</h1>
-    <p class="auth-subtitle">Enter your email to receive unlock instructions</p>
+    <h1 class="auth-title"><%= t("devise.unlocks.new.title") %></h1>
+    <p class="auth-subtitle"><%= t("devise.unlocks.new.subtitle") %></p>
 
     <%= form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post, class: "auth-form" }) do |f| %>
       <%= render "devise/shared/error_messages", resource: resource %>
@@ -12,12 +12,12 @@
       </div>
 
       <div class="form-actions">
-        <%= f.submit "Resend unlock instructions", class: "btn btn-primary btn-block" %>
+        <%= f.submit t("devise.unlocks.new.submit"), class: "btn btn-primary btn-block" %>
       </div>
     <% end %>
 
     <div class="auth-links">
-      <%= link_to "← Back to sign in", new_session_path(resource_name), class: "auth-link" %>
+      <%= link_to t("devise.unlocks.new.back"), new_session_path(resource_name), class: "auth-link" %>
     </div>
   </div>
 </div>

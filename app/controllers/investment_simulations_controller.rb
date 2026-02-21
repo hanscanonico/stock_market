@@ -49,8 +49,7 @@ class InvestmentSimulationsController < ApplicationController
     return if ability.can?(:simulate, :investment)
 
     redirect_to new_user_session_path,
-                alert: "You've reached your daily limit of #{Ability::DAILY_SIMULATION_LIMIT} simulations. " \
-                       "Please sign up for an account to continue."
+                alert: I18n.t("flash.admin.simulation_limit", limit: Ability::DAILY_SIMULATION_LIMIT)
   end
 
   def performing_simulation?

@@ -55,6 +55,6 @@ class AssetValue < ApplicationRecord
   def date_not_in_future
     return unless date.present? && date > Date.current
 
-    errors.add(:date, "cannot be in the future")
+    errors.add(:date, :future)
   end
 end
