@@ -1,11 +1,11 @@
 <div class="results-grid grid grid-auto gap-5">
   <div class="result-card">
     <div class="result-label"><%= t("investment_simulations.results.cards.total_invested") %></div>
-    <div class="result-value">$<%= number_with_delimiter(result[:total_invested].round(2)) %></div>
+    <div class="result-value"><%= number_to_currency(result[:total_invested], unit: "$", precision: 2) %></div>
   </div>
   <div class="result-card">
     <div class="result-label"><%= t("investment_simulations.results.cards.final_value") %></div>
-    <div class="result-value">$<%= number_with_delimiter(result[:final_value].round(2)) %></div>
+    <div class="result-value"><%= number_to_currency(result[:final_value], unit: "$", precision: 2) %></div>
   </div>
   <div class="result-card <%= simulation_value_class(result[:gain_loss]) %>">
     <div class="result-label"><%= t("investment_simulations.results.cards.gain_loss") %></div>
