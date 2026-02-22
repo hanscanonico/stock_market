@@ -209,6 +209,8 @@ en:
         have_account: "Already have an account?"
         sign_in: "Sign in"
         password_hint: "(%{length} characters minimum)"
+        password_placeholder: "Create a password"
+        password_confirmation_placeholder: "Confirm your password"
       edit:
         title: "Account Settings"
         subtitle: "Manage your account details"

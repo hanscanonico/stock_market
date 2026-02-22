@@ -247,6 +247,8 @@ fr:
         have_account: "Vous avez déjà un compte ?"
         sign_in: "Se connecter"
         password_hint: "(%{length} caractères minimum)"
+        password_placeholder: "Créer un mot de passe"
+        password_confirmation_placeholder: "Confirmer votre mot de passe"
       edit:
         title: "Paramètres du compte"
         subtitle: "Gérez les détails de votre compte"
@@ -290,6 +292,10 @@ fr:
         back: "← Retour à la connexion"
 
   activerecord:
+    attributes:
+      user:
+        password: "Mot de passe"
+        password_confirmation: "Confirmation du mot de passe"
     errors:
       models:
         asset_value:
