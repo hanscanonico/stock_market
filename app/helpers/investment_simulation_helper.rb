@@ -7,7 +7,7 @@ module InvestmentSimulationHelper
 
   def formatted_gain_loss(value)
     sign = value >= 0 ? "+" : ""
-    "#{sign}$#{number_with_delimiter(value.round(2))}"
+    "#{sign}#{number_to_currency(value, unit: '$', precision: 2)}"
   end
 
   def formatted_return_percent(value)
