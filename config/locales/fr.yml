@@ -1,4 +1,41 @@
 fr:
+  datetime:
+    distance_in_words:
+      half_a_minute: "une demi-minute"
+      less_than_x_seconds:
+        one: "moins d'une seconde"
+        other: "moins de %{count} secondes"
+      x_seconds:
+        one: "1 seconde"
+        other: "%{count} secondes"
+      less_than_x_minutes:
+        one: "moins d'une minute"
+        other: "moins de %{count} minutes"
+      x_minutes:
+        one: "1 minute"
+        other: "%{count} minutes"
+      about_x_hours:
+        one: "environ 1 heure"
+        other: "environ %{count} heures"
+      x_days:
+        one: "1 jour"
+        other: "%{count} jours"
+      about_x_months:
+        one: "environ 1 mois"
+        other: "environ %{count} mois"
+      x_months:
+        one: "1 mois"
+        other: "%{count} mois"
+      about_x_years:
+        one: "environ 1 an"
+        other: "environ %{count} ans"
+      over_x_years:
+        one: "plus d'1 an"
+        other: "plus de %{count} ans"
+      almost_x_years:
+        one: "presque 1 an"
+        other: "presque %{count} ans"
+
   nav:
     brand: "Stock Market"
     assets: "Actifs"
@@ -143,7 +180,6 @@ fr:
         name_label: "Nom :"
         last_synced_label: "Dernière sync :"
         never_synced: "Jamais synchronisé"
-        ago: "il y a"
         custom_name_label: "Nom personnalisé"
         custom_name_placeholder: "Laisser vide pour utiliser le nom par défaut"
         custom_name_help: "Le nom personnalisé sera affiché à la place de \"%{name}\" dans l'application. Laisser vide pour revenir au nom par défaut."
@@ -161,6 +197,7 @@ fr:
         symbols: "Symboles"
 
   shared:
+    time_ago: "il y a %{time}"
     pagination:
       show_per_page: "Afficher %{item_name} par page :"
     chart:

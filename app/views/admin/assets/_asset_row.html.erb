@@ -11,7 +11,7 @@
   <td><span class="badge badge-<%= symbol_data[:category] %>"><%= category_display_name(symbol_data[:category]) %></span></td>
   <td class="last-synced">
     <% if symbol_data[:synced] && symbol_data[:last_synced_at].present? %>
-      <span><%= time_ago_in_words(symbol_data[:last_synced_at]) %> <%= t("admin.assets.edit.ago") %></span>
+      <span><%= t("shared.time_ago", time: time_ago_in_words(symbol_data[:last_synced_at])) %></span>
     <% else %>
       <span class="text-muted italic"><%= t("admin.assets.index.never") %></span>
     <% end %>

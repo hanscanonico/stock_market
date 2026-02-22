@@ -142,7 +142,6 @@ en:
         name_label: "Name:"
         last_synced_label: "Last Synced:"
         never_synced: "Never synced"
-        ago: "ago"
         custom_name_label: "Custom Name"
         custom_name_placeholder: "Leave blank to use default name"
         custom_name_help: "The custom name will be displayed instead of \"%{name}\" throughout the app. Leave blank to revert to the default name."
@@ -160,6 +159,7 @@ en:
         symbols: "Symbols"
 
   shared:
+    time_ago: "%{time} ago"
     pagination:
       show_per_page: "Show %{item_name} per page:"
     chart:
