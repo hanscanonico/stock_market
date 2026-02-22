@@ -52,10 +52,10 @@
     <% end %>
     <% if simulation_limit_reached? %>
       <div class="simulate-btn-wrapper" title="<%= t('investment_simulations.form.sign_up_prompt') %>">
-        <%= f.submit t("investment_simulations.form.calculate"), class: "btn btn-primary btn-lg", disabled: true %>
+        <%= f.button t("investment_simulations.form.calculate"), class: "btn btn-primary btn-lg", disabled: true %>
       </div>
     <% else %>
-      <%= f.submit t("investment_simulations.form.calculate"), class: "btn btn-primary btn-lg" %>
+      <%= f.button t("investment_simulations.form.calculate"), class: "btn btn-primary btn-lg", data: { turbo_submits_with: t("investment_simulations.form.calculating") } %>
     <% end %>
   <% end %>
 </div>

@@ -89,6 +89,7 @@ en:
       end_date: "End Date (optional):"
       quick_select: "Quick Select:"
       calculate: "Calculate"
+      calculating: "Calculating..."
       limit_reached: "You've reached your daily limit of %{limit} simulations."
       sign_up_link: "Sign up"
       sign_up_suffix: "for an account to continue using investment simulations."
