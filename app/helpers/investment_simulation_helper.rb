@@ -5,9 +5,9 @@ module InvestmentSimulationHelper
     value >= 0 ? "positive" : "negative"
   end
 
-  def formatted_gain_loss(value)
+  def formatted_gain_loss(value, currency = "USD")
     sign = value >= 0 ? "+" : ""
-    "#{sign}#{number_to_currency(value, unit: '$', precision: 2)}"
+    "#{sign}#{format_asset_price(value, currency)}"
   end
 
   def formatted_return_percent(value)
@@ -28,9 +28,9 @@ module InvestmentSimulationHelper
     formatted_return_percent(diff)
   end
 
-  def formatted_value_difference(main_result, comparison_result)
+  def formatted_value_difference(main_result, comparison_result, currency = "USD")
     diff = value_difference(main_result, comparison_result)
-    formatted_gain_loss(diff)
+    formatted_gain_loss(diff, currency)
   end
 
   def return_difference_class(main_result, comparison_result)

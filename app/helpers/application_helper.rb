@@ -3,6 +3,24 @@
 module ApplicationHelper
   include Pagy::Frontend
 
+  CURRENCY_UNITS = {
+    "USD" => "$", "EUR" => "€", "GBP" => "£", "JPY" => "¥",
+    "AUD" => "A$", "CAD" => "C$", "CHF" => "Fr", "HKD" => "HK$",
+    "KRW" => "₩", "INR" => "₹", "BRL" => "R$", "MXN" => "MX$",
+    "SEK" => "kr", "SGD" => "S$", "TWD" => "NT$", "NOK" => "kr",
+    "DKK" => "kr", "NZD" => "NZ$", "PLN" => "zł"
+  }.freeze
+
+  def currency_unit(currency_code)
+    CURRENCY_UNITS.fetch(currency_code.to_s.upcase, currency_code.to_s)
+  end
+
+  def format_asset_price(value, currency, precision: 2)
+    return "—" if value.nil?
+
+    number_to_currency(value, unit: currency_unit(currency), precision: precision)
+  end
+
   QUICK_SELECT_OPTIONS = [
     { label: "1M", period: 1.month },
     { label: "3M", period: 3.months },
@@ -17,8 +35,11 @@ module ApplicationHelper
 
   QUICK_SELECT_AMOUNTS = [100, 200, 500, 1000].freeze
 
-  def amount_quick_select(current_amount: nil)
-    render "shared/amount_quick_select", current_amount: current_amount, quick_select_amounts: QUICK_SELECT_AMOUNTS
+  def amount_quick_select(current_amount: nil, currency: "USD")
+    render "shared/amount_quick_select",
+           current_amount: current_amount,
+           quick_select_amounts: QUICK_SELECT_AMOUNTS,
+           currency: currency
   end
 
   def date_input_field(form:, field_name:, label_text:, value: nil)

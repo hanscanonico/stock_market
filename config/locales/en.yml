@@ -81,7 +81,7 @@ en:
       choose_asset: "Choose an asset..."
       compare_with: "Compare with (optional):"
       none: "None"
-      amount: "Investment Amount ($):"
+      amount: "Investment Amount:"
       frequency: "Frequency:"
       monthly: "Monthly"
       yearly: "Yearly"

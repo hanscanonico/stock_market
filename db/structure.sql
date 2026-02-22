@@ -1,4 +1,4 @@
-\restrict H0yF83xPFy8ekBctK6g9oU78dnTtcvIhvFmthIcNxahP4IgUejRh9BLDPTvdpPT
+\restrict Rd0yQYR3KU8wyPXPDJ8kteYXN82fMf75LPqibbovZlrW36VlWcYW2BkQ0kRRYU9
 
 -- Dumped from database version 14.19 (Homebrew)
 -- Dumped by pg_dump version 17.6 (Homebrew)
@@ -41,7 +41,8 @@ CREATE TABLE public.bonds (
     current_price_date date,
     daily_change_percent numeric(10,2),
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    currency character varying DEFAULT 'USD'::character varying NOT NULL
 );
 
 
@@ -61,7 +62,8 @@ CREATE TABLE public.commodities (
     current_price_date date,
     daily_change_percent numeric(10,2),
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    currency character varying DEFAULT 'USD'::character varying NOT NULL
 );
 
 
@@ -81,7 +83,8 @@ CREATE TABLE public.cryptos (
     current_price_date date,
     daily_change_percent numeric(10,2),
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    currency character varying DEFAULT 'USD'::character varying NOT NULL
 );
 
 
@@ -101,7 +104,10 @@ CREATE TABLE public.foreign_exchanges (
     current_price_date date,
     daily_change_percent numeric(10,2),
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    currency character varying DEFAULT 'USD'::character varying NOT NULL,
+    base_currency character varying,
+    quote_currency character varying
 );
 
 
@@ -121,7 +127,8 @@ CREATE TABLE public.indexes (
     current_price_date date,
     daily_change_percent numeric(10,2),
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    currency character varying DEFAULT 'USD'::character varying NOT NULL
 );
 
 
@@ -141,7 +148,8 @@ CREATE TABLE public.interest_rates (
     current_price_date date,
     daily_change_percent numeric(10,2),
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    currency character varying DEFAULT 'USD'::character varying NOT NULL
 );
 
 
@@ -161,7 +169,8 @@ CREATE TABLE public.stocks (
     last_synced_at timestamp(6) without time zone,
     current_price numeric(10,4),
     current_price_date date,
-    daily_change_percent numeric(10,2)
+    daily_change_percent numeric(10,2),
+    currency character varying DEFAULT 'USD'::character varying NOT NULL
 );
 
 
@@ -181,6 +190,7 @@ CREATE VIEW public.all_assets AS
     stocks.current_price,
     stocks.current_price_date,
     stocks.daily_change_percent,
+    stocks.currency,
     stocks.created_at,
     stocks.updated_at
    FROM public.stocks
@@ -196,6 +206,7 @@ UNION ALL
     cryptos.current_price,
     cryptos.current_price_date,
     cryptos.daily_change_percent,
+    cryptos.currency,
     cryptos.created_at,
     cryptos.updated_at
    FROM public.cryptos
@@ -211,6 +222,7 @@ UNION ALL
     indexes.current_price,
     indexes.current_price_date,
     indexes.daily_change_percent,
+    indexes.currency,
     indexes.created_at,
     indexes.updated_at
    FROM public.indexes
@@ -226,6 +238,7 @@ UNION ALL
     foreign_exchanges.current_price,
     foreign_exchanges.current_price_date,
     foreign_exchanges.daily_change_percent,
+    foreign_exchanges.currency,
     foreign_exchanges.created_at,
     foreign_exchanges.updated_at
    FROM public.foreign_exchanges
@@ -241,6 +254,7 @@ UNION ALL
     commodities.current_price,
     commodities.current_price_date,
     commodities.daily_change_percent,
+    commodities.currency,
     commodities.created_at,
     commodities.updated_at
    FROM public.commodities
@@ -256,6 +270,7 @@ UNION ALL
     interest_rates.current_price,
     interest_rates.current_price_date,
     interest_rates.daily_change_percent,
+    interest_rates.currency,
     interest_rates.created_at,
     interest_rates.updated_at
    FROM public.interest_rates
@@ -271,6 +286,7 @@ UNION ALL
     bonds.current_price,
     bonds.current_price_date,
     bonds.daily_change_percent,
+    bonds.currency,
     bonds.created_at,
     bonds.updated_at
    FROM public.bonds;
@@ -896,11 +912,13 @@ CREATE INDEX index_users_on_role ON public.users USING btree (role);
 -- PostgreSQL database dump complete
 --
 
-\unrestrict H0yF83xPFy8ekBctK6g9oU78dnTtcvIhvFmthIcNxahP4IgUejRh9BLDPTvdpPT
+\unrestrict Rd0yQYR3KU8wyPXPDJ8kteYXN82fMf75LPqibbovZlrW36VlWcYW2BkQ0kRRYU9
 
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260222000003'),
+('20260222000001'),
 ('20260214150430'),
 ('20260214150409'),
 ('20260214150340'),

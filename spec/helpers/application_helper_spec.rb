@@ -100,7 +100,8 @@ RSpec.describe ApplicationHelper, type: :helper do
       expect(helper).to have_received(:render).with(
         "shared/amount_quick_select",
         current_amount: 100,
-        quick_select_amounts: ApplicationHelper::QUICK_SELECT_AMOUNTS
+        quick_select_amounts: ApplicationHelper::QUICK_SELECT_AMOUNTS,
+        currency: "USD"
       )
     end
 
@@ -112,7 +113,8 @@ RSpec.describe ApplicationHelper, type: :helper do
       expect(helper).to have_received(:render).with(
         "shared/amount_quick_select",
         current_amount: nil,
-        quick_select_amounts: ApplicationHelper::QUICK_SELECT_AMOUNTS
+        quick_select_amounts: ApplicationHelper::QUICK_SELECT_AMOUNTS,
+        currency: "USD"
       )
     end
   end

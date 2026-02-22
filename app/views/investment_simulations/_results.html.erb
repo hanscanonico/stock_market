@@ -12,11 +12,11 @@
       <%= t("investment_simulations.results.from_to", start: @result[:start_date].strftime("%B %Y"), end: @result[:end_date].strftime("%B %Y")) %>
     </p>
   </div>
-  <%= render "result_cards", result: @result %>
+  <%= render "result_cards", result: @result, currency: @asset.currency %>
   <% if @comparison_stock && @result[:comparison] %>
     <div class="comparison-section">
       <h4 class="comparison-title"><%= t("investment_simulations.results.comparison_heading") %></h4>
-      <%= render "result_cards", result: @result[:comparison] %>
+      <%= render "result_cards", result: @result[:comparison], currency: @comparison_asset&.currency || "USD" %>
       <div class="comparison-difference">
         <h5><%= t("investment_simulations.results.performance_difference") %></h5>
         <div class="flex flex-col gap-3">
@@ -29,7 +29,7 @@
           <div class="difference-item flex flex-between items-center">
             <span class="difference-label"><%= t("investment_simulations.results.value_difference") %></span>
             <span class="difference-value <%= value_difference_class(@result, @result[:comparison]) %>">
-              <%= formatted_value_difference(@result, @result[:comparison]) %>
+              <%= formatted_value_difference(@result, @result[:comparison], @asset.currency) %>
             </span>
           </div>
         </div>
@@ -51,11 +51,11 @@
     </div>
     <div class="detail-row flex flex-between items-center">
       <span class="detail-label font-semibold"><%= t("investment_simulations.results.average_price") %></span>
-      <span class="detail-value font-semibold">$<%= sprintf("%.2f", @result[:average_price]) %></span>
+      <span class="detail-value font-semibold"><%= format_asset_price(@result[:average_price], @asset.currency) %></span>
     </div>
     <div class="detail-row flex flex-between items-center">
       <span class="detail-label font-semibold"><%= t("investment_simulations.results.final_price") %></span>
-      <span class="detail-value font-semibold">$<%= sprintf("%.2f", @result[:final_price]) %></span>
+      <span class="detail-value font-semibold"><%= format_asset_price(@result[:final_price], @asset.currency) %></span>
     </div>
   </div>
 </div>

@@ -23,7 +23,7 @@
     <div class="form-row flex flex-wrap gap-6">
       <div class="form-group">
         <%= f.label :amount, t("investment_simulations.form.amount"), class: "form-label" %>
-        <%= amount_quick_select(current_amount: @amount) %>
+        <%= amount_quick_select(current_amount: @amount, currency: @asset&.currency || "USD") %>
       </div>
       <div class="form-group">
         <%= f.label :frequency, t("investment_simulations.form.frequency"), class: "form-label" %>

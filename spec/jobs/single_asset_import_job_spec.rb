@@ -26,6 +26,21 @@ RSpec.describe SingleAssetImportJob, type: :job do
         new_stock = Stock.find_by(symbol: symbol)
         expect(new_stock.name).to eq(name)
       end
+
+      it "sets currency from NAMES constants" do
+        described_class.perform_now(symbol, name, category)
+
+        new_stock = Stock.find_by(symbol: symbol)
+        expect(new_stock.currency).to eq("USD")
+      end
+
+      it "sets base_currency and quote_currency for forex pairs" do
+        described_class.perform_now("EURUSD=X", "EUR/USD", "foreign_exchange")
+
+        fx = ForeignExchange.find_by(symbol: "EURUSD=X")
+        expect(fx.base_currency).to eq("EUR")
+        expect(fx.quote_currency).to eq("USD")
+      end
     end
 
     context "when stock already exists" do

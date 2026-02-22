@@ -1,11 +1,12 @@
 <% is_preset = quick_select_amounts.include?(current_amount&.to_i) %>
 <% is_custom = current_amount.present? && !is_preset %>
+<% currency ||= "USD" %>
 <div class="amount-quick-select">
   <% quick_select_amounts.each do |amount| %>
     <label class="amount-btn">
       <input type="radio" name="amount" value="<%= amount %>"
              <%= 'checked' if current_amount&.to_f == amount.to_f %>>
-      <span>$<%= amount %></span>
+      <span><%= currency_unit(currency) %><%= amount %></span>
     </label>
   <% end %>
   <label class="amount-btn amount-custom-label">

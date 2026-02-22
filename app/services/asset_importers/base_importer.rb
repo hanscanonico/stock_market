@@ -34,9 +34,20 @@ module AssetImporters
       @asset = model_class.find_or_create_by(symbol: @symbol) do |a|
         a.name = @name
         a.description = @description
+        assign_currency(a, model_class)
       end
 
       Rails.logger.info "Asset record: #{@asset.name} (#{@asset.symbol}) [#{@asset.category}]"
+    end
+
+    def assign_currency(asset, model_class)
+      currency_data = model_class.currency_for_symbol(@symbol)
+      if currency_data[:base_currency]
+        asset.base_currency = currency_data[:base_currency]
+        asset.quote_currency = currency_data[:quote_currency]
+      else
+        asset.currency = currency_data[:currency]
+      end
     end
 
     def process_data

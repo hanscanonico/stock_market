@@ -18,6 +18,7 @@ class SingleAssetImportJob < ApplicationJob
         asset = model_class.find_or_initialize_by(symbol: symbol)
         newly_created = asset.new_record?
         asset.name = name
+        assign_currency(asset, model_class, symbol) if newly_created
         asset.save!
 
         # Use AssetUpdateService to handle the import
@@ -76,6 +77,16 @@ class SingleAssetImportJob < ApplicationJob
   end
 
   private
+
+  def assign_currency(asset, model_class, symbol)
+    currency_data = model_class.currency_for_symbol(symbol)
+    if currency_data[:base_currency]
+      asset.base_currency = currency_data[:base_currency]
+      asset.quote_currency = currency_data[:quote_currency]
+    else
+      asset.currency = currency_data[:currency]
+    end
+  end
 
   def build_symbol_data(asset, symbol, name, category)
     {

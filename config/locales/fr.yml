@@ -118,7 +118,7 @@ fr:
       choose_asset: "Choisir un actif..."
       compare_with: "Comparer avec (optionnel) :"
       none: "Aucun"
-      amount: "Montant d'investissement (€) :"
+      amount: "Montant d'investissement :"
       frequency: "Fréquence :"
       monthly: "Mensuel"
       yearly: "Annuel"

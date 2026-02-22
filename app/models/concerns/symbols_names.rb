@@ -23,6 +23,17 @@ module SymbolsNames
       }
     end
 
+    def currency_for_symbol(symbol)
+      data = names_data_for_symbol(symbol)
+      return { currency: "USD" } if data.nil?
+
+      if data.key?(:base_currency)
+        { base_currency: data[:base_currency], quote_currency: data[:quote_currency] }
+      else
+        { currency: data.fetch(:currency, "USD") }
+      end
+    end
+
     private
 
     def category_from_names_lookup(symbol)
@@ -50,6 +61,16 @@ module SymbolsNames
 
     def fx_symbol?(symbol)
       symbol.include?("/") && symbol.match?(%r{[A-Z]{3}/[A-Z]{3}})
+    end
+
+    def names_data_for_symbol(symbol)
+      StockNames::NAMES[symbol] ||
+        IndexNames::NAMES[symbol] ||
+        ForeignExchangeNames::NAMES[symbol] ||
+        CryptoNames::NAMES[symbol] ||
+        CommodityNames::NAMES[symbol] ||
+        InterestRateNames::NAMES[symbol] ||
+        BondNames::NAMES[symbol]
     end
   end
 end

@@ -9,8 +9,8 @@ module AssetComparisonHelper
     format("%+.2f", value)
   end
 
-  def formatted_price_difference(value)
-    "$#{format('%+.2f', value)}"
+  def formatted_price_difference(value, currency = "USD")
+    "#{currency_unit(currency)}#{format('%+.2f', value)}"
   end
 
   def comparison_winner_text(stock, comparison_stock, performance_difference)

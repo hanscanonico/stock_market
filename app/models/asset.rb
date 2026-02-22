@@ -71,7 +71,7 @@ class Asset < ApplicationRecord
 
       all_symbols_by_category.each do |category, symbols|
         symbols.each do |symbol|
-          name = case category
+          data = case category
                  when :stock then SymbolsNames::StockNames::NAMES[symbol]
                  when :index then SymbolsNames::IndexNames::NAMES[symbol]
                  when :foreign_exchange then SymbolsNames::ForeignExchangeNames::NAMES[symbol]
@@ -83,7 +83,8 @@ class Asset < ApplicationRecord
 
           result << {
             symbol: symbol,
-            name: name,
+            name: data[:name],
+            currency: data[:currency] || data[:quote_currency],
             category: category.to_s
           }
         end

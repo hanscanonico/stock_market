@@ -31,6 +31,37 @@ RSpec.describe AssetImporters::BaseImporter do
       expect { importer.send(:create_or_find_asset) }.not_to change(Stock, :count)
       expect(importer.asset).to eq(existing_asset)
     end
+
+    it "sets currency from NAMES constants on new assets" do
+      aapl_importer = described_class.new(symbol: "AAPL", name: "Apple Inc.")
+      aapl_importer.send(:create_or_find_asset)
+
+      expect(aapl_importer.asset.currency).to eq("USD")
+    end
+
+    it "sets EUR currency for Paris-listed stocks" do
+      aca_importer = described_class.new(symbol: "ACA.PA", name: "Crédit Agricole")
+      aca_importer.send(:create_or_find_asset)
+
+      expect(aca_importer.asset.currency).to eq("EUR")
+    end
+
+    it "sets base_currency and quote_currency for forex pairs" do
+      fx_importer = described_class.new(symbol: "EURUSD=X", name: "EUR/USD")
+      fx_importer.send(:create_or_find_asset)
+
+      expect(fx_importer.asset.base_currency).to eq("EUR")
+      expect(fx_importer.asset.quote_currency).to eq("USD")
+    end
+
+    it "does not change currency on existing assets" do
+      existing_asset = create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "EUR")
+
+      aapl_importer = described_class.new(symbol: "AAPL", name: "Apple Inc.")
+      aapl_importer.send(:create_or_find_asset)
+
+      expect(existing_asset.reload.currency).to eq("EUR")
+    end
   end
 
   describe "#parse_date" do
