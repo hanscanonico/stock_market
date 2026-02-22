@@ -131,6 +131,7 @@ fr:
       sign_up_link: "Inscrivez-vous"
       sign_up_suffix: "pour continuer à utiliser les simulations d'investissement."
       sign_up_prompt: "Inscrivez-vous pour continuer à utiliser les simulations d'investissement."
+      sign_up_cta: "Inscription pour illimité →"
       remaining:
         zero: "Aucune simulation restante aujourd'hui."
         one: "%{count} simulation restante aujourd'hui."

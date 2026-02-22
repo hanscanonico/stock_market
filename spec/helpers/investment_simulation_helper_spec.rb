@@ -23,11 +23,11 @@ RSpec.describe InvestmentSimulationHelper do
     end
 
     it "formats negative loss without extra sign" do
-      expect(helper.formatted_gain_loss(-500.00)).to eq("$-500.0")
+      expect(helper.formatted_gain_loss(-500.00)).to eq("-$500.00")
     end
 
     it "formats zero with plus sign" do
-      expect(helper.formatted_gain_loss(0)).to eq("+$0")
+      expect(helper.formatted_gain_loss(0)).to eq("+$0.00")
     end
   end
 

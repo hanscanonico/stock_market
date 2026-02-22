@@ -46,7 +46,10 @@
           <p><%= t("investment_simulations.form.limit_reached", limit: Ability::DAILY_SIMULATION_LIMIT) %></p>
           <p><%= link_to t("investment_simulations.form.sign_up_link"), new_user_registration_path %> <%= t("investment_simulations.form.sign_up_suffix") %></p>
         <% else %>
-          <p><%= t("investment_simulations.form.remaining", count: remaining_simulations) %></p>
+          <p>
+            <%= t("investment_simulations.form.remaining", count: remaining_simulations) %>
+            <%= link_to t("investment_simulations.form.sign_up_cta"), new_user_registration_path %>
+          </p>
         <% end %>
       </div>
     <% end %>

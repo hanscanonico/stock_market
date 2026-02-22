@@ -94,6 +94,7 @@ en:
       sign_up_link: "Sign up"
       sign_up_suffix: "for an account to continue using investment simulations."
       sign_up_prompt: "Sign up for an account to continue using investment simulations."
+      sign_up_cta: "Sign up for unlimited →"
       remaining:
         one: "%{count} simulation remaining today."
         other: "%{count} simulations remaining today."
