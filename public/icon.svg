@@ -1,3 +1,25 @@
 <svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="256" cy="256" r="256" fill="red"/>
+  <rect width="512" height="512" rx="115" fill="#0f172a"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- Area fill under the line -->
+  <polygon
+    points="64,396 166,320 256,288 358,200 448,141 448,424 64,424"
+    fill="url(#g)"
+    opacity="0.2"/>
+  <!-- Trend line -->
+  <polyline
+    points="64,396 166,320 256,288 358,200 448,141"
+    fill="none"
+    stroke="#22c55e"
+    stroke-width="20"
+    stroke-linecap="round"
+    stroke-linejoin="round"/>
+  <!-- Dot at the tip -->
+  <circle cx="448" cy="141" r="22" fill="#22c55e"/>
+  <circle cx="448" cy="141" r="10" fill="#0f172a"/>
 </svg>
