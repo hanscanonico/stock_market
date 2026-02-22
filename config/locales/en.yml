@@ -1,6 +1,6 @@
 en:
   nav:
-    brand: "Stock Market"
+    brand: "VantageLedger"
     assets: "Assets"
     investment_simulation: "Investment Simulation"
     admin: "Admin"
@@ -196,7 +196,7 @@ en:
     sessions:
       new:
         title: "Sign in"
-        subtitle: "Welcome back to Stock Market"
+        subtitle: "Welcome back to VantageLedger"
         sign_in_button: "Sign in"
         forgot_password: "Forgot your password?"
         resend_confirmation: "Resend confirmation"
@@ -204,7 +204,7 @@ en:
     registrations:
       new:
         title: "Create an account"
-        subtitle: "Join Stock Market today"
+        subtitle: "Join VantageLedger today"
         sign_up_button: "Sign up"
         have_account: "Already have an account?"
         sign_in: "Sign in"

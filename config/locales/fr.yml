@@ -37,7 +37,7 @@ fr:
         other: "presque %{count} ans"
 
   nav:
-    brand: "Stock Market"
+    brand: "VantageLedger"
     assets: "Actifs"
     investment_simulation: "Simulation d'investissement"
     admin: "Admin"
@@ -234,7 +234,7 @@ fr:
     sessions:
       new:
         title: "Connexion"
-        subtitle: "Bienvenue sur Stock Market"
+        subtitle: "Bienvenue sur VantageLedger"
         sign_in_button: "Se connecter"
         forgot_password: "Mot de passe oublié ?"
         resend_confirmation: "Renvoyer la confirmation"
@@ -242,7 +242,7 @@ fr:
     registrations:
       new:
         title: "Créer un compte"
-        subtitle: "Rejoignez Stock Market aujourd'hui"
+        subtitle: "Rejoignez VantageLedger aujourd'hui"
         sign_up_button: "S'inscrire"
         have_account: "Vous avez déjà un compte ?"
         sign_in: "Se connecter"
