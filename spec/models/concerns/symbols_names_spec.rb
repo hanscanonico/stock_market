@@ -155,7 +155,7 @@ RSpec.describe SymbolsNames do
 
     it "defines CommodityNames::NAMES" do
       expect(SymbolsNames::CommodityNames::NAMES).to be_a(Hash)
-      expect(SymbolsNames::CommodityNames::NAMES["XAU-USD"]).to eq({ name: "Gold vs US Dollar", currency: "USD" })
+      expect(SymbolsNames::CommodityNames::NAMES["XAU-USD"]).to eq({ name: "Gold", currency: "USD" })
     end
 
     it "defines InterestRateNames::NAMES" do

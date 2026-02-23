@@ -17,10 +17,10 @@ module SymbolsNames
       "RB" => { name: "RBOB Gasoline", currency: "USD" },
       "SB" => { name: "Sugar", currency: "USD" },
       "WTI" => { name: "West Texas Intermediate", currency: "USD" },
-      "XAG-USD" => { name: "Silver vs US Dollar", currency: "USD" },
-      "XAU-USD" => { name: "Gold vs US Dollar", currency: "USD" },
-      "XPD-USD" => { name: "Palladium vs US Dollar", currency: "USD" },
-      "XPT-USD" => { name: "Platinum vs US Dollar", currency: "USD" },
+      "XAG-USD" => { name: "Silver", currency: "USD" },
+      "XAU-USD" => { name: "Gold", currency: "USD" },
+      "XPD-USD" => { name: "Palladium", currency: "USD" },
+      "XPT-USD" => { name: "Platinum", currency: "USD" },
       "ZS" => { name: "Soybeans", currency: "USD" }
     }.freeze
   end
