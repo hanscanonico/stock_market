@@ -13,10 +13,10 @@ class ApplicationController < ActionController::Base
 
   def switch_locale(&)
     locale = if user_signed_in?
-      session[:locale]&.to_sym || locale_from_browser
-    else
-      locale_from_browser
-    end
+               session[:locale]&.to_sym || locale_from_browser
+             else
+               locale_from_browser
+             end
     locale = I18n.default_locale unless I18n.available_locales.include?(locale)
     I18n.with_locale(locale, &)
   end
