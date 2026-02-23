@@ -80,7 +80,7 @@ def main():
     print(f"Fetched {len(data)} new records")
     print("Latest 5 rows:")
     print(data.tail())
-    
+
     # Save to CSV
     data.to_csv(output_file)
     print(f"Incremental data saved as {output_file}")

@@ -25,7 +25,7 @@ def download_asset_data(symbol, output_file=None):
         print(f"Downloaded {len(data)} records")
         print("Latest 5 rows:")
         print(data.tail())
-        
+
         # Save to CSV
         data.to_csv(output_file)
         print(f"Data saved as {output_file}")

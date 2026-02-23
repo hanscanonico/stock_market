@@ -13,10 +13,6 @@ class AssetValue < ApplicationRecord
 
   # Business rule validations
   validates :high, comparison: { greater_than_or_equal_to: :low }, if: :prices_present?
-  validates :high, comparison: { greater_than_or_equal_to: :open }, if: :prices_present?
-  validates :high, comparison: { greater_than_or_equal_to: :close }, if: :prices_present?
-  validates :low, comparison: { less_than_or_equal_to: :open }, if: :prices_present?
-  validates :low, comparison: { less_than_or_equal_to: :close }, if: :prices_present?
   validate :date_not_in_future
 
   scope :recent, -> { order(date: :desc) }

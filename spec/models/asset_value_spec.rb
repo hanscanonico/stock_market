@@ -42,30 +42,6 @@ RSpec.describe AssetValue, type: :model do
         expect(stock_value.errors[:high]).to include("must be greater than or equal to 110.0")
       end
 
-      it "validates high is greater than or equal to open" do
-        stock_value = AssetValue.new(asset: create(:stock), date: 1.day.ago, high: 100.0, low: 95.0, open: 110.0, close: 98.0, volume: 1000)
-        expect(stock_value).not_to be_valid
-        expect(stock_value.errors[:high]).to include("must be greater than or equal to 110.0")
-      end
-
-      it "validates high is greater than or equal to close" do
-        stock_value = AssetValue.new(asset: create(:stock), date: 1.day.ago, high: 100.0, low: 95.0, open: 98.0, close: 110.0, volume: 1000)
-        expect(stock_value).not_to be_valid
-        expect(stock_value.errors[:high]).to include("must be greater than or equal to 110.0")
-      end
-
-      it "validates low is less than or equal to open" do
-        stock_value = AssetValue.new(asset: create(:stock), date: 1.day.ago, high: 110.0, low: 105.0, open: 100.0, close: 105.0, volume: 1000)
-        expect(stock_value).not_to be_valid
-        expect(stock_value.errors[:low]).to include("must be less than or equal to 100.0")
-      end
-
-      it "validates low is less than or equal to close" do
-        stock_value = AssetValue.new(asset: create(:stock), date: 1.day.ago, high: 110.0, low: 105.0, open: 106.0, close: 100.0, volume: 1000)
-        expect(stock_value).not_to be_valid
-        expect(stock_value.errors[:low]).to include("must be less than or equal to 100.0")
-      end
-
       it "validates date is not in the future" do
         stock_value = build(:stock_value, date: 1.day.from_now)
         expect(stock_value).not_to be_valid
