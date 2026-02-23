@@ -50,6 +50,17 @@
 
     <hr class="divider">
 
+    <h3 class="auth-section-title"><%= t("account.locale.title") %></h3>
+
+    <div class="flex items-center gap-2">
+      <%= button_to "EN", switch_locale_path(locale: :en), method: :post,
+          class: "btn btn-sm #{I18n.locale == :en ? 'btn-primary' : 'btn-outline'}" %>
+      <%= button_to "FR", switch_locale_path(locale: :fr), method: :post,
+          class: "btn btn-sm #{I18n.locale == :fr ? 'btn-primary' : 'btn-outline'}" %>
+    </div>
+
+    <hr class="divider">
+
     <div class="danger-zone">
       <h3 class="danger-title"><%= t("devise.registrations.edit.danger_zone") %></h3>
       <p class="danger-text"><%= t("devise.registrations.edit.danger_text") %></p>

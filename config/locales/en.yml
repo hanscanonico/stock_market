@@ -1,4 +1,8 @@
 en:
+  account:
+    locale:
+      title: "Language"
+
   nav:
     brand: "VantageLedger"
     assets: "Assets"

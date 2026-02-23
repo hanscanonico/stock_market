@@ -16,13 +16,7 @@
           <%= link_to t("nav.admin"), admin_instruments_path, class: "navbar-link #{'active' if admin_active}", **( admin_active ? { "aria-current": "page" } : {}) %>
         <% end %>
       </div>
-      <div class="navbar-locale flex items-center gap-1">
-        <%= button_to "EN", switch_locale_path(locale: :en), method: :post,
-            class: "btn btn-sm #{I18n.locale == :en ? 'btn-primary' : 'btn-outline'}" %>
-        <%= button_to "FR", switch_locale_path(locale: :fr), method: :post,
-            class: "btn btn-sm #{I18n.locale == :fr ? 'btn-primary' : 'btn-outline'}" %>
-      </div>
-      <div class="navbar-auth flex items-center gap-3">
+<div class="navbar-auth flex items-center gap-3">
         <% if user_signed_in? %>
           <span class="navbar-user text-sm font-medium truncate"><%= current_user.email %></span>
           <%= link_to t("nav.account"), edit_user_registration_path, class: "navbar-link" %>
