@@ -43,7 +43,7 @@ class AssetsController < ApplicationController
   end
 
   def load_asset_data
-    @asset = Asset.find_by_symbol!(show_params[:symbol])
+    @asset = Asset.find_by_symbol!(CGI.unescape(show_params[:symbol].to_s))
     @start_date = parse_date(show_params[:start_date])
     @end_date = parse_date(show_params[:end_date])
     @assets = AllAsset.where.not(id: @asset.id).order(:name)
@@ -51,7 +51,7 @@ class AssetsController < ApplicationController
   end
 
   def load_comparison_data
-    @compare_with_symbol = show_params[:compare_with]
+    @compare_with_symbol = CGI.unescape(show_params[:compare_with].to_s)
     return if @compare_with_symbol.blank?
 
     @comparison_asset = Asset.find_by_symbol(@compare_with_symbol)

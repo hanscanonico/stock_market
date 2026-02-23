@@ -7,7 +7,7 @@
   <% else %>
     <% if symbol_data[:synced] %>
       <%= button_to t("admin.assets.actions.edit"),
-          "/admin/instruments/#{CGI.escape(symbol_data[:symbol])}/edit",
+          "/admin/instruments/#{symbol_data[:symbol]}/edit",
           method: :get,
           class: "btn btn-info btn-sm" %>
     <% end %>
