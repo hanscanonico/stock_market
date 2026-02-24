@@ -72,6 +72,7 @@ en:
         none: "None"
         apply: "Apply"
         quick_select: "Quick Select:"
+        display_currency: "Display in:"
       comparison:
         title: "Comparison: %{main} vs %{comparison}"
         performance_difference: "Performance Difference:"

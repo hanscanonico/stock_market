@@ -1,11 +1,11 @@
-<% if @asset_values.any? %>
+<% if @converted_asset_values.any? %>
   <div class="stats-grid">
     <div class="stat-card">
       <div class="stat-header">
         <h6 class="stat-title"><%= t("assets.show.stats.latest_data") %></h6>
       </div>
       <div class="stat-body">
-        <% latest = @asset_values.last %>
+        <% latest = @converted_asset_values.last %>
         <div class="stat-row grid grid-2 gap-5">
           <div class="stat-labels">
             <strong><%= t("assets.show.stats.date") %></strong><br>
@@ -17,10 +17,10 @@
           </div>
           <div class="stat-values">
             <%= latest.date.strftime("%Y-%m-%d") %><br>
-            <%= format_asset_price(latest.open, @asset.currency) %><br>
-            <%= format_asset_price(latest.high, @asset.currency) %><br>
-            <%= format_asset_price(latest.low, @asset.currency) %><br>
-            <%= format_asset_price(latest.close, @asset.currency) %><br>
+            <%= format_asset_price(latest.open, @display_currency) %><br>
+            <%= format_asset_price(latest.high, @display_currency) %><br>
+            <%= format_asset_price(latest.low, @display_currency) %><br>
+            <%= format_asset_price(latest.close, @display_currency) %><br>
             <%= number_with_delimiter(latest.volume) %>
           </div>
         </div>
@@ -41,10 +41,10 @@
               <strong><%= t("assets.show.stats.percent_change") %></strong>
             </div>
             <div class="stat-values">
-              <%= format_asset_price(@price_stats[:first_price], @asset.currency) %><br>
-              <%= format_asset_price(@price_stats[:last_price], @asset.currency) %><br>
+              <%= format_asset_price(@price_stats[:first_price], @display_currency) %><br>
+              <%= format_asset_price(@price_stats[:last_price], @display_currency) %><br>
               <span class="<%= comparison_value_class(@price_stats[:price_change]) %>">
-                <%= format_asset_price(@price_stats[:price_change], @asset.currency) %>
+                <%= format_asset_price(@price_stats[:price_change], @display_currency) %>
               </span><br>
               <span class="<%= comparison_value_class(@price_stats[:percent_change]) %>">
                 <%= sprintf("%.2f", @price_stats[:percent_change]) %>%

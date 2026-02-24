@@ -83,6 +83,40 @@ RSpec.describe "Stock Detail View", type: :feature do
     end
   end
 
+  describe "currency selector" do
+    context "when FX pairs are available for the asset's currency" do
+      let!(:fx_pair) do
+        create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD")
+      end
+
+      before do
+        create(:stock_value, asset: fx_pair, date: 3.days.ago.to_date, close: 1.1, open: 1.09, high: 1.11, low: 1.08)
+      end
+
+      it "displays the display currency selector" do
+        visit instrument_path(stock)
+        expect(page).to have_field("display_currency")
+      end
+
+      it "pre-selects the asset's native currency by default" do
+        visit instrument_path(stock)
+        expect(page).to have_select("display_currency", selected: "$ USD")
+      end
+
+      it "shows reachable currencies in the dropdown" do
+        visit instrument_path(stock)
+        expect(page).to have_select("display_currency", with_options: ["€ EUR"])
+      end
+    end
+
+    context "when no FX pairs are available" do
+      it "does not display the currency selector" do
+        visit instrument_path(stock)
+        expect(page).not_to have_field("display_currency")
+      end
+    end
+  end
+
   describe "stock comparison" do
     let(:comparison_stock) { create(:stock, name: "Microsoft Corp.", symbol: "MSFT") }
     let!(:comparison_value1) { create(:stock_value, asset: comparison_stock, date: 3.days.ago, open: 200.0, high: 210.0, low: 190.0, close: 205.0) }

@@ -27,12 +27,14 @@ class AssetsController < ApplicationController
   end
 
   def show_params
-    params.permit(:symbol, :start_date, :end_date, :compare_with)
+    params.permit(:symbol, :start_date, :end_date, :compare_with, :display_currency)
   end
 
   def load_data
     load_asset_data
     load_comparison_data
+    load_display_currency
+    convert_all_values
   end
 
   def build_data
@@ -58,21 +60,42 @@ class AssetsController < ApplicationController
     @comparison_asset_values = @comparison_asset&.asset_values&.by_date_range(@start_date, @end_date)
   end
 
+  def load_display_currency
+    requested = show_params[:display_currency].to_s.upcase
+    available = CurrencyConverter.available_target_currencies(@asset.currency)
+    @display_currency = available.include?(requested) ? requested : @asset.currency
+    @available_currencies = available
+  end
+
+  def convert_all_values
+    @converted_asset_values = CurrencyConverter.call(
+      asset_values: @asset_values, source_currency: @asset.currency,
+      target_currency: @display_currency, start_date: @start_date, end_date: @end_date
+    )
+    return unless @comparison_asset && @comparison_asset_values.present?
+
+    @converted_comparison_values = CurrencyConverter.call(
+      asset_values: @comparison_asset_values, source_currency: @comparison_asset.currency,
+      target_currency: @display_currency, start_date: @start_date, end_date: @end_date
+    )
+  end
+
   def build_chart_data
     @chart_data = ChartDataBuilder.new(
       asset: @asset,
-      asset_values: @asset_values,
+      asset_values: @converted_asset_values,
       comparison_asset: @comparison_asset,
-      comparison_asset_values: @comparison_asset_values
+      comparison_asset_values: @converted_comparison_values
     ).call
   end
 
   def build_chart_options
     title = build_chart_title
+    unit = ApplicationHelper::CURRENCY_UNITS.fetch(@display_currency, @display_currency)
     @chart_options = ChartOptionsBuilder.call(
       type: :stock_price,
       title: title,
-      y_axis_label: "Price ($)",
+      y_axis_label: "Price (#{unit})",
       begin_at_zero: false,
       enable_zoom: true
     )
@@ -85,17 +108,17 @@ class AssetsController < ApplicationController
   end
 
   def build_comparison_stats_if_needed
-    return unless @comparison_asset && @comparison_asset_values.present?
+    return unless @comparison_asset && @converted_comparison_values.present?
 
     @comparison_stats = AssetComparisonStatsCalculator.new(
-      main_asset_values: @asset_values,
-      comparison_asset_values: @comparison_asset_values
+      main_asset_values: @converted_asset_values,
+      comparison_asset_values: @converted_comparison_values
     ).call
   end
 
   def build_price_statistics
-    return unless @asset_values.size > 1
+    return unless @converted_asset_values.size > 1
 
-    @price_stats = PriceStatsCalculator.call(@asset_values)
+    @price_stats = PriceStatsCalculator.call(@converted_asset_values)
   end
 end

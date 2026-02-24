@@ -342,6 +342,58 @@ RSpec.describe AssetsController, type: :controller do
       end
     end
 
+    context "with display_currency param" do
+      let(:fx_pair) do
+        create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD")
+      end
+
+      before do
+        create(:stock_value, asset: fx_pair, date: 3.days.ago.to_date, close: 1.1, open: 1.09, high: 1.11, low: 1.08)
+        create(:stock_value, asset: fx_pair, date: 2.days.ago.to_date, close: 1.2, open: 1.19, high: 1.21, low: 1.18)
+        create(:stock_value, asset: fx_pair, date: 1.day.ago.to_date,  close: 1.0, open: 0.99, high: 1.01, low: 0.98)
+      end
+
+      it "defaults display_currency to the asset's native currency" do
+        get :show, params: { symbol: stock.symbol }
+        expect(assigns(:display_currency)).to eq(stock.currency)
+      end
+
+      it "sets display_currency from params when a valid FX pair exists" do
+        get :show, params: { symbol: stock.symbol, display_currency: "EUR" }
+        expect(assigns(:display_currency)).to eq("EUR")
+      end
+
+      it "falls back to native currency for an unknown display_currency" do
+        get :show, params: { symbol: stock.symbol, display_currency: "ZZZ" }
+        expect(assigns(:display_currency)).to eq(stock.currency)
+      end
+
+      it "assigns available_currencies including native and reachable currencies" do
+        get :show, params: { symbol: stock.symbol }
+        expect(assigns(:available_currencies)).to include(stock.currency, "EUR")
+      end
+
+      it "converts chart data prices to the selected currency" do
+        get :show, params: { symbol: stock.symbol, display_currency: "EUR" }
+        chart_data = assigns(:chart_data)
+        first_converted = chart_data[:datasets].first[:data].first
+        expect(first_converted).to be_within(0.01).of(150.0 / 1.1)
+      end
+
+      it "converts price_stats to the selected currency" do
+        get :show, params: { symbol: stock.symbol, display_currency: "EUR" }
+        price_stats = assigns(:price_stats)
+        expect(price_stats[:first_price]).to be_within(0.01).of(150.0 / 1.1)
+        expect(price_stats[:last_price]).to  be_within(0.01).of(152.0 / 1.0)
+      end
+
+      it "does not convert when display_currency equals native currency" do
+        get :show, params: { symbol: stock.symbol, display_currency: stock.currency }
+        chart_data = assigns(:chart_data)
+        expect(chart_data[:datasets].first[:data]).to eq([150.0, 151.0, 152.0])
+      end
+    end
+
     context "price statistics" do
       it "assigns price_stats when stock has multiple values" do
         get :show, params: { symbol: stock.symbol }

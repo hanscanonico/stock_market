@@ -10,6 +10,18 @@
             { include_blank: t("assets.show.date_filter.none") },
             { class: "form-select compare-select" } %>
       </div>
+      <% if @available_currencies.size > 1 %>
+        <div class="date-input-group">
+          <%= f.label :display_currency, t("assets.show.date_filter.display_currency"), class: "form-label" %>
+          <%= f.select :display_currency,
+              options_for_select(
+                @available_currencies.map { |c| ["#{ApplicationHelper::CURRENCY_UNITS.fetch(c, c)} #{c}", c] },
+                @display_currency
+              ),
+              {},
+              { class: "form-select" } %>
+        </div>
+      <% end %>
       <%= f.submit t("assets.show.date_filter.apply"), class: "btn btn-primary" %>
     </div>
     <div class="quick-filters flex items-center flex-wrap gap-3">

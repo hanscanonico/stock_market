@@ -109,6 +109,7 @@ fr:
         none: "Aucun"
         apply: "Appliquer"
         quick_select: "Sélection rapide :"
+        display_currency: "Afficher en :"
       comparison:
         title: "Comparaison : %{main} vs %{comparison}"
         performance_difference: "Différence de performance :"
