@@ -22,7 +22,7 @@ class SingleAssetImportJob < ApplicationJob
         asset.save!
 
         # Use AssetUpdateService to handle the import
-        AssetUpdateService.new(asset).call
+        AssetUpdateService.call(asset)
         asset.update_column(:last_synced_at, Time.current) # rubocop:disable Rails/SkipsModelValidations
 
         Rails.logger.info "✅ Successfully imported #{symbol}"

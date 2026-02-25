@@ -3,6 +3,10 @@
 class InvestmentSimulationComparison
   include ChartDatasetHelper
 
+  def self.call(main_result:, comparison_asset:, amount:, start_date:, end_date:, frequency:)
+    new(main_result:, comparison_asset:, amount:, start_date:, end_date:, frequency:).call
+  end
+
   def initialize(main_result:, comparison_asset:, amount:, start_date:, end_date:, frequency:)
     @main_result = main_result
     @comparison_asset = comparison_asset

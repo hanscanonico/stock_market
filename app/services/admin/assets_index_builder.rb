@@ -4,6 +4,10 @@ module Admin
   class AssetsIndexBuilder
     attr_reader :symbols, :categories, :selected_category
 
+    def self.call(category_filter: nil)
+      new(category_filter:).call
+    end
+
     def initialize(category_filter: nil)
       @category_filter = category_filter
     end

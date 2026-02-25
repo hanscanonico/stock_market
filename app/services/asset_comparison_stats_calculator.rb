@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 class AssetComparisonStatsCalculator
+  def self.call(main_asset_values:, comparison_asset_values:)
+    new(main_asset_values:, comparison_asset_values:).call
+  end
+
   def initialize(main_asset_values:, comparison_asset_values:)
     @main_asset_values = main_asset_values
     @comparison_asset_values = comparison_asset_values

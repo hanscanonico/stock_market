@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 class AssetUpdateService
+  def self.call(asset)
+    new(asset).call
+  end
+
   def initialize(asset)
     @asset = asset
   end

@@ -81,12 +81,12 @@ class AssetsController < ApplicationController
   end
 
   def build_chart_data
-    @chart_data = ChartDataBuilder.new(
+    @chart_data = ChartDataBuilder.call(
       asset: @asset,
       asset_values: @converted_asset_values,
       comparison_asset: @comparison_asset,
       comparison_asset_values: @converted_comparison_values
-    ).call
+    )
   end
 
   def build_chart_options
@@ -110,10 +110,10 @@ class AssetsController < ApplicationController
   def build_comparison_stats_if_needed
     return unless @comparison_asset && @converted_comparison_values.present?
 
-    @comparison_stats = AssetComparisonStatsCalculator.new(
+    @comparison_stats = AssetComparisonStatsCalculator.call(
       main_asset_values: @converted_asset_values,
       comparison_asset_values: @converted_comparison_values
-    ).call
+    )
   end
 
   def build_price_statistics

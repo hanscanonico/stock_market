@@ -3,6 +3,10 @@
 class InvestmentSimulationCalculator
   include ChartDatasetHelper
 
+  def self.call(asset:, amount:, start_date:, end_date: nil, frequency: :monthly)
+    new(asset:, amount:, start_date:, end_date:, frequency:).call
+  end
+
   def initialize(asset:, amount:, start_date:, end_date: nil, frequency: :monthly)
     @asset = asset
     @amount = amount.to_f

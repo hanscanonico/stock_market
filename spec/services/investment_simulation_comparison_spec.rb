@@ -11,13 +11,13 @@ RSpec.describe InvestmentSimulationComparison do
   let(:frequency) { :monthly }
 
   let(:main_result) do
-    InvestmentSimulationCalculator.new(
+    InvestmentSimulationCalculator.call(
       asset: main_stock,
       amount: amount,
       start_date: start_date,
       end_date: end_date,
       frequency: frequency
-    ).call
+    )
   end
 
   describe "#call" do

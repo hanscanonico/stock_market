@@ -3,6 +3,10 @@
 class ChartDataBuilder
   include ChartDatasetHelper
 
+  def self.call(asset:, asset_values:, comparison_asset: nil, comparison_asset_values: nil)
+    new(asset:, asset_values:, comparison_asset:, comparison_asset_values:).call
+  end
+
   def initialize(asset:, asset_values:, comparison_asset: nil, comparison_asset_values: nil)
     @asset = asset
     @asset_values = asset_values

@@ -16,7 +16,7 @@ class DailyAssetUpdateJob < ApplicationJob
           Rails.logger.info "🔄 Updating asset #{updated_count + 1}/#{total_count}: #{asset.symbol} (#{asset.class.name})" # rubocop:disable Layout/LineLength
 
           begin
-            AssetUpdateService.new(asset).call
+            AssetUpdateService.call(asset)
             asset.update_column(:last_synced_at, Time.current) # rubocop:disable Rails/SkipsModelValidations
             Rails.logger.info "✅ Successfully updated #{asset.symbol}"
             updated_count += 1

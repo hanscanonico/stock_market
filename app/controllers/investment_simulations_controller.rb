@@ -98,23 +98,23 @@ class InvestmentSimulationsController < ApplicationController
   end
 
   def run_simulation
-    main_result = InvestmentSimulationCalculator.new(
+    main_result = InvestmentSimulationCalculator.call(
       asset: @asset,
       amount: @amount,
       start_date: @start_date,
       end_date: @end_date,
       frequency: @frequency
-    ).call
+    )
 
     @result = if @comparison_asset && main_result
-                InvestmentSimulationComparison.new(
+                InvestmentSimulationComparison.call(
                   main_result: main_result,
                   comparison_asset: @comparison_asset,
                   amount: @amount,
                   start_date: @start_date,
                   end_date: @end_date,
                   frequency: @frequency
-                ).call
+                )
               else
                 main_result
               end
