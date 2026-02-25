@@ -1,11 +1,8 @@
 # frozen_string_literal: true
 
 class InvestmentSimulationCalculator
+  include Callable
   include ChartDatasetHelper
-
-  def self.call(asset:, amount:, start_date:, end_date: nil, frequency: :monthly)
-    new(asset:, amount:, start_date:, end_date:, frequency:).call
-  end
 
   def initialize(asset:, amount:, start_date:, end_date: nil, frequency: :monthly)
     @asset = asset

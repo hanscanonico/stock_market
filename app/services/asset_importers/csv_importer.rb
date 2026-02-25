@@ -4,8 +4,6 @@ require "csv"
 
 module AssetImporters
   class CsvImporter < BaseImporter
-    attr_reader :file_path, :column_mapping
-
     def initialize(file_path:, symbol:, name:, description: nil, category: nil, column_mapping: nil)
       super(symbol: symbol, name: name, description: description, category: category)
       @file_path = file_path
@@ -22,6 +20,8 @@ module AssetImporters
     alias import call
 
     private
+
+    attr_reader :file_path, :column_mapping
 
     def process_data
       Rails.logger.info "Starting CSV import from: #{@file_path}"

@@ -1,17 +1,9 @@
 # frozen_string_literal: true
 
 class ChartOptionsBuilder
-  def self.call(type: :stock_price, title: nil, y_axis_label: nil, begin_at_zero: false, enable_zoom: true)
-    new(
-      type: type,
-      title: title,
-      y_axis_label: y_axis_label,
-      begin_at_zero: begin_at_zero,
-      enable_zoom: enable_zoom
-    ).call
-  end
+  include Callable
 
-  def initialize(type:, title:, y_axis_label:, begin_at_zero:, enable_zoom:)
+  def initialize(type: :stock_price, title: nil, y_axis_label: nil, begin_at_zero: false, enable_zoom: true)
     @type = type
     @title = title
     @y_axis_label = y_axis_label || default_y_axis_label

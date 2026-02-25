@@ -2,9 +2,7 @@
 
 module Assets
   class DestroyService
-    def self.call(asset)
-      new(asset).call
-    end
+    include Callable
 
     def initialize(asset)
       @asset = asset

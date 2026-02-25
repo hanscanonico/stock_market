@@ -2,7 +2,7 @@
 
 module AssetImporters
   class BaseImporter
-    attr_reader :asset, :import_stats
+    include Callable
 
     def initialize(symbol:, name:, description: nil, category: nil)
       @symbol = symbol
@@ -12,22 +12,20 @@ module AssetImporters
       @import_stats = { imported: 0, skipped: 0, errors: 0 }
     end
 
-    # Standardized API - .call class method
-    def self.call(...)
-      new(...).call
-    end
-
     # Main entry point - standardized to use `call` instead of `import`
     def call
       create_or_find_asset
       process_data
       log_results
+      { asset: @asset, import_stats: @import_stats }
     end
 
     # Alias for backward compatibility
     alias import call
 
     private
+
+    attr_reader :asset, :import_stats
 
     def create_or_find_asset
       model_class = Asset.model_class_for_category(@category)

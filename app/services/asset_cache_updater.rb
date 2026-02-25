@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
 class AssetCacheUpdater
-  def self.call(asset)
-    new(asset).call
-  end
+  include Callable
 
   def initialize(asset)
     @asset = asset

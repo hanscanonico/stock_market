@@ -1,11 +1,9 @@
 # frozen_string_literal: true
 
 class CurrencyConverter
-  ConvertedValue = Struct.new(:date, :open, :high, :low, :close, :volume, keyword_init: true)
+  include Callable
 
-  def self.call(asset_values:, source_currency:, target_currency:, start_date:, end_date:)
-    new(asset_values:, source_currency:, target_currency:, start_date:, end_date:).call
-  end
+  ConvertedValue = Struct.new(:date, :open, :high, :low, :close, :volume, keyword_init: true)
 
   def initialize(asset_values:, source_currency:, target_currency:, start_date:, end_date:)
     @asset_values    = asset_values

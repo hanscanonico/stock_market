@@ -1,11 +1,8 @@
 # frozen_string_literal: true
 
 class ChartDataBuilder
+  include Callable
   include ChartDatasetHelper
-
-  def self.call(asset:, asset_values:, comparison_asset: nil, comparison_asset_values: nil)
-    new(asset:, asset_values:, comparison_asset:, comparison_asset_values:).call
-  end
 
   def initialize(asset:, asset_values:, comparison_asset: nil, comparison_asset_values: nil)
     @asset = asset

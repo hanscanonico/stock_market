@@ -25,22 +25,18 @@ RSpec.describe AssetImporters::AssetImporter do
     FileUtils.rm_f(file_path)
   end
 
-  describe "#initialize" do
-    it "sets the file path and attributes" do
-      expect(importer.file_path).to eq(file_path)
-      expect(importer.instance_variable_get(:@symbol)).to eq("TEST")
-      expect(importer.instance_variable_get(:@name)).to eq("Test Company")
+  describe ".call" do
+    it "creates an asset with the correct symbol and name" do
+      result = importer.call
+
+      expect(result[:asset].symbol).to eq("TEST")
+      expect(result[:asset].name).to eq("Test Company")
     end
 
     it "auto-generates description if not provided" do
-      importer = described_class.new(
-        file_path: file_path,
-        symbol: "TEST",
-        name: "Test Company"
-      )
+      result = importer.call
 
-      expected_description = "Test Company (TEST)"
-      expect(importer.instance_variable_get(:@description)).to eq(expected_description)
+      expect(result[:asset].description).to eq("Test Company (TEST)")
     end
   end
 
@@ -92,10 +88,11 @@ RSpec.describe AssetImporters::AssetImporter do
       importer.import
 
       # Import again - should skip duplicates
-      expect { importer.import }.not_to change(AssetValue, :count)
+      result = nil
+      expect { result = importer.import }.not_to change(AssetValue, :count)
 
       # Check that skipped count increased
-      expect(importer.import_stats[:skipped]).to eq(2)
+      expect(result[:import_stats][:skipped]).to eq(2)
     end
 
     it "handles invalid CSV data gracefully" do

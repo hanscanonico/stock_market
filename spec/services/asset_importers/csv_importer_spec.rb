@@ -76,11 +76,11 @@ RSpec.describe AssetImporters::CsvImporter do
           name: name,
           category: category
         )
-        importer.call
+        result = importer.call
 
-        expect(importer.import_stats[:imported]).to eq(2)
-        expect(importer.import_stats[:skipped]).to eq(0)
-        expect(importer.import_stats[:errors]).to eq(0)
+        expect(result[:import_stats][:imported]).to eq(2)
+        expect(result[:import_stats][:skipped]).to eq(0)
+        expect(result[:import_stats][:errors]).to eq(0)
       end
     end
 
@@ -180,10 +180,10 @@ RSpec.describe AssetImporters::CsvImporter do
           name: name,
           category: category
         )
-        importer2.call
+        result = importer2.call
 
-        expect(importer2.import_stats[:skipped]).to eq(1)
-        expect(importer2.import_stats[:imported]).to eq(0)
+        expect(result[:import_stats][:skipped]).to eq(1)
+        expect(result[:import_stats][:imported]).to eq(0)
       end
     end
 
@@ -306,6 +306,54 @@ RSpec.describe AssetImporters::CsvImporter do
     end
   end
 
+  describe "asset creation" do
+    let(:csv_content) do
+      <<~CSV
+        Date,Open,High,Low,Close,Volume
+        2024-01-01,100.0,110.0,90.0,105.0,1000000
+      CSV
+    end
+    let(:file_path) { create_temp_csv(csv_content) }
+
+    after { FileUtils.rm_f(file_path) }
+
+    it "finds existing asset instead of creating a new one" do
+      existing = create(:stock, symbol: symbol, name: name)
+
+      result = nil
+      expect { result = described_class.call(file_path: file_path, symbol: symbol, name: name, category: category) }
+        .not_to change(Stock, :count)
+      expect(result[:asset]).to eq(existing)
+    end
+
+    it "sets currency from symbol on new assets" do
+      result = described_class.call(file_path: file_path, symbol: "AAPL", name: "Apple Inc.", category: "stock")
+
+      expect(result[:asset].currency).to eq("USD")
+    end
+
+    it "sets EUR currency for Paris-listed stocks" do
+      result = described_class.call(file_path: file_path, symbol: "ACA.PA", name: "Crédit Agricole", category: "stock")
+
+      expect(result[:asset].currency).to eq("EUR")
+    end
+
+    it "sets base_currency and quote_currency for forex pairs" do
+      result = described_class.call(file_path: file_path, symbol: "EURUSD=X", name: "EUR/USD", category: "foreign_exchange")
+
+      expect(result[:asset].base_currency).to eq("EUR")
+      expect(result[:asset].quote_currency).to eq("USD")
+    end
+
+    it "does not overwrite currency on existing assets" do
+      existing = create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "EUR")
+
+      described_class.call(file_path: file_path, symbol: "AAPL", name: "Apple Inc.", category: "stock")
+
+      expect(existing.reload.currency).to eq("EUR")
+    end
+  end
+
   describe "#default_column_mapping" do
     let(:file_path) { create_temp_csv("Date,Open,High,Low,Close,Volume\n2024-01-01,100,105,95,100,1000") }
 
@@ -319,7 +367,7 @@ RSpec.describe AssetImporters::CsvImporter do
         category: category
       )
 
-      mapping = importer.column_mapping
+      mapping = importer.send(:column_mapping)
 
       # Check lowercase mappings
       expect(mapping["date"]).to eq("date")

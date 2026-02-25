@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
 class PriceStatsCalculator
-  def self.call(asset_values)
-    new(asset_values).call
-  end
+  include Callable
 
   def initialize(asset_values)
     @asset_values = asset_values
