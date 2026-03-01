@@ -35,7 +35,7 @@ class Asset < ApplicationRecord
     end
 
     def asset_classes
-      [Stock, Crypto, Index, ForeignExchange, Commodity, InterestRate, Bond]
+      [Stock, Crypto, Index, ForeignExchange, Commodity, InterestRate, Bond, Etf]
     end
 
     def model_class_for_category(cat)
@@ -46,7 +46,8 @@ class Asset < ApplicationRecord
         "foreign_exchange" => ForeignExchange,
         "commodity" => Commodity,
         "interest_rate" => InterestRate,
-        "bond" => Bond
+        "bond" => Bond,
+        "etf" => Etf
       }[cat.to_s]
     end
 
@@ -79,6 +80,7 @@ class Asset < ApplicationRecord
                  when :commodity then SymbolsNames::CommodityNames::NAMES[symbol]
                  when :interest_rate then SymbolsNames::InterestRateNames::NAMES[symbol]
                  when :bond then SymbolsNames::BondNames::NAMES[symbol]
+                 when :etf then SymbolsNames::EtfNames::NAMES[symbol]
                  end
 
           result << {

@@ -58,6 +58,7 @@ fr:
     commodity: "Matières premières"
     interest_rate: "Taux"
     bond: "Obligations"
+    etf: "ETFs"
     all: "Tous"
 
   assets:

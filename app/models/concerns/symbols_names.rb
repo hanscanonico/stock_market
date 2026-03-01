@@ -19,7 +19,8 @@ module SymbolsNames
         crypto: CryptoNames::NAMES.keys,
         commodity: CommodityNames::NAMES.keys,
         interest_rate: InterestRateNames::NAMES.keys,
-        bond: BondNames::NAMES.keys
+        bond: BondNames::NAMES.keys,
+        etf: EtfNames::NAMES.keys
       }
     end
 
@@ -37,14 +38,20 @@ module SymbolsNames
     private
 
     def category_from_names_lookup(symbol)
-      return "index" if IndexNames::NAMES.key?(symbol)
-      return "foreign_exchange" if ForeignExchangeNames::NAMES.key?(symbol)
-      return "crypto" if CryptoNames::NAMES.key?(symbol)
-      return "commodity" if CommodityNames::NAMES.key?(symbol)
-      return "interest_rate" if InterestRateNames::NAMES.key?(symbol)
-      return "bond" if BondNames::NAMES.key?(symbol)
+      names_lookup_table.find { |_cat, names| names.key?(symbol) }&.first
+    end
 
-      "stock" if StockNames::NAMES.key?(symbol)
+    def names_lookup_table
+      [
+        ["etf", EtfNames::NAMES],
+        ["index", IndexNames::NAMES],
+        ["foreign_exchange", ForeignExchangeNames::NAMES],
+        ["crypto", CryptoNames::NAMES],
+        ["commodity", CommodityNames::NAMES],
+        ["interest_rate", InterestRateNames::NAMES],
+        ["bond", BondNames::NAMES],
+        ["stock", StockNames::NAMES]
+      ]
     end
 
     def category_from_symbol_pattern(symbol)
@@ -64,7 +71,8 @@ module SymbolsNames
     end
 
     def names_data_for_symbol(symbol)
-      StockNames::NAMES[symbol] ||
+      EtfNames::NAMES[symbol] ||
+        StockNames::NAMES[symbol] ||
         IndexNames::NAMES[symbol] ||
         ForeignExchangeNames::NAMES[symbol] ||
         CryptoNames::NAMES[symbol] ||

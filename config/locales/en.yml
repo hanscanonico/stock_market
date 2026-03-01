@@ -21,6 +21,7 @@ en:
     commodity: "Commodities"
     interest_rate: "Rates"
     bond: "Bonds"
+    etf: "ETFs"
     all: "All"
 
   assets:

@@ -1,4 +1,4 @@
-\restrict Rd0yQYR3KU8wyPXPDJ8kteYXN82fMf75LPqibbovZlrW36VlWcYW2BkQ0kRRYU9
+\restrict GoselBgibsVrgYPyWMV1ghDxdWF39p2mKBqbVrAusjhfUhIzGfEAF9EaIcK1eg0
 
 -- Dumped from database version 14.19 (Homebrew)
 -- Dumped by pg_dump version 17.6 (Homebrew)
@@ -85,6 +85,27 @@ CREATE TABLE public.cryptos (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
     currency character varying DEFAULT 'USD'::character varying NOT NULL
+);
+
+
+--
+-- Name: etfs; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.etfs (
+    id bigint NOT NULL,
+    symbol character varying NOT NULL,
+    name character varying NOT NULL,
+    description text,
+    custom_name character varying,
+    asset_values_count integer DEFAULT 0 NOT NULL,
+    last_synced_at timestamp(6) without time zone,
+    current_price numeric(10,4),
+    current_price_date date,
+    daily_change_percent numeric(10,2),
+    currency character varying,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
 );
 
 
@@ -289,7 +310,23 @@ UNION ALL
     bonds.currency,
     bonds.created_at,
     bonds.updated_at
-   FROM public.bonds;
+   FROM public.bonds
+UNION ALL
+ SELECT etfs.id,
+    'Etf'::text AS asset_type,
+    etfs.symbol,
+    etfs.name,
+    etfs.custom_name,
+    etfs.description,
+    etfs.asset_values_count,
+    etfs.last_synced_at,
+    etfs.current_price,
+    etfs.current_price_date,
+    etfs.daily_change_percent,
+    etfs.currency,
+    etfs.created_at,
+    etfs.updated_at
+   FROM public.etfs;
 
 
 --
@@ -399,6 +436,25 @@ CREATE SEQUENCE public.cryptos_id_seq
 --
 
 ALTER SEQUENCE public.cryptos_id_seq OWNED BY public.cryptos.id;
+
+
+--
+-- Name: etfs_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.etfs_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: etfs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.etfs_id_seq OWNED BY public.etfs.id;
 
 
 --
@@ -555,6 +611,13 @@ ALTER TABLE ONLY public.cryptos ALTER COLUMN id SET DEFAULT nextval('public.cryp
 
 
 --
+-- Name: etfs id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.etfs ALTER COLUMN id SET DEFAULT nextval('public.etfs_id_seq'::regclass);
+
+
+--
 -- Name: foreign_exchanges id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -627,6 +690,14 @@ ALTER TABLE ONLY public.commodities
 
 ALTER TABLE ONLY public.cryptos
     ADD CONSTRAINT cryptos_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: etfs etfs_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.etfs
+    ADD CONSTRAINT etfs_pkey PRIMARY KEY (id);
 
 
 --
@@ -766,6 +837,34 @@ CREATE INDEX index_cryptos_on_lower_name ON public.cryptos USING btree (lower((n
 --
 
 CREATE UNIQUE INDEX index_cryptos_on_symbol ON public.cryptos USING btree (symbol);
+
+
+--
+-- Name: index_etfs_on_current_price_date; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_etfs_on_current_price_date ON public.etfs USING btree (current_price_date);
+
+
+--
+-- Name: index_etfs_on_last_synced_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_etfs_on_last_synced_at ON public.etfs USING btree (last_synced_at);
+
+
+--
+-- Name: index_etfs_on_lower_name; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_etfs_on_lower_name ON public.etfs USING btree (lower((name)::text));
+
+
+--
+-- Name: index_etfs_on_symbol; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_etfs_on_symbol ON public.etfs USING btree (symbol);
 
 
 --
@@ -912,11 +1011,12 @@ CREATE INDEX index_users_on_role ON public.users USING btree (role);
 -- PostgreSQL database dump complete
 --
 
-\unrestrict Rd0yQYR3KU8wyPXPDJ8kteYXN82fMf75LPqibbovZlrW36VlWcYW2BkQ0kRRYU9
+\unrestrict GoselBgibsVrgYPyWMV1ghDxdWF39p2mKBqbVrAusjhfUhIzGfEAF9EaIcK1eg0
 
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260226000001'),
 ('20260222000003'),
 ('20260222000001'),
 ('20260214150430'),

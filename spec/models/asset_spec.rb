@@ -12,6 +12,7 @@ RSpec.describe Asset, type: :model do
       expect(Asset.model_class_for_category("commodity")).to eq(Commodity)
       expect(Asset.model_class_for_category("interest_rate")).to eq(InterestRate)
       expect(Asset.model_class_for_category("bond")).to eq(Bond)
+      expect(Asset.model_class_for_category("etf")).to eq(Etf)
     end
 
     it "returns nil for unknown category" do
@@ -20,9 +21,9 @@ RSpec.describe Asset, type: :model do
   end
 
   describe ".asset_classes" do
-    it "returns all 7 asset classes" do
+    it "returns all 8 asset classes" do
       expect(Asset.asset_classes).to match_array(
-        [Stock, Crypto, Index, ForeignExchange, Commodity, InterestRate, Bond]
+        [Stock, Crypto, Index, ForeignExchange, Commodity, InterestRate, Bond, Etf]
       )
     end
   end

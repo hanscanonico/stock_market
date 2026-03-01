@@ -52,6 +52,12 @@ RSpec.describe SymbolsNames do
         expect(dummy_class.category_for_symbol("^TNX")).to eq("interest_rate")
         expect(dummy_class.category_for_symbol("^TYX")).to eq("interest_rate")
       end
+
+      it "returns 'etf' for known ETF symbols" do
+        expect(dummy_class.category_for_symbol("SPY")).to eq("etf")
+        expect(dummy_class.category_for_symbol("QQQ")).to eq("etf")
+        expect(dummy_class.category_for_symbol("IWDA.AS")).to eq("etf")
+      end
     end
 
     context "with pattern-based detection" do
@@ -112,7 +118,7 @@ RSpec.describe SymbolsNames do
 
       expect(result).to be_a(Hash)
       expect(result.keys).to contain_exactly(
-        :stock, :index, :foreign_exchange, :crypto, :commodity, :interest_rate, :bond
+        :stock, :index, :foreign_exchange, :crypto, :commodity, :interest_rate, :bond, :etf
       )
     end
 
@@ -166,6 +172,11 @@ RSpec.describe SymbolsNames do
     it "defines BondNames::NAMES" do
       expect(SymbolsNames::BondNames::NAMES).to be_a(Hash)
       expect(SymbolsNames::BondNames::NAMES["^TNX"]).to eq({ name: "US 10 Year Treasury Bond", currency: "USD" })
+    end
+
+    it "defines EtfNames::NAMES" do
+      expect(SymbolsNames::EtfNames::NAMES).to be_a(Hash)
+      expect(SymbolsNames::EtfNames::NAMES["SPY"]).to eq({ name: "SPDR S&P 500 ETF Trust", currency: "USD" })
     end
   end
 end

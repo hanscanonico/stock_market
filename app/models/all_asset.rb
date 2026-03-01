@@ -3,7 +3,7 @@
 class AllAsset < ApplicationRecord
   self.table_name = "all_assets"
 
-  CATEGORIES = %w[stock crypto index foreign_exchange commodity interest_rate bond].freeze
+  CATEGORIES = %w[stock crypto index foreign_exchange commodity interest_rate bond etf].freeze
 
   # This is a database VIEW, so it's read-only
   def readonly?

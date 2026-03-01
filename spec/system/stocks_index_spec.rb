@@ -74,6 +74,7 @@ RSpec.describe "Stocks Index", type: :system do
       expect(page).to have_link("All")
       expect(page).to have_link("Stocks")
       expect(page).to have_link("Crypto")
+      expect(page).to have_link("ETFs")
     end
 
     it "marks 'All' pill as active by default" do
