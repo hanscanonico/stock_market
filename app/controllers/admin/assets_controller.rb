@@ -38,9 +38,44 @@ module Admin
       toast_key = only_synced ? "flash.admin.bulk_update_synced_started" : "flash.admin.bulk_sync_started"
       toast_key += "_category" if category
       toast_message = category ? t(toast_key, category: t("categories.#{category}")) : t(toast_key)
-
       button_target = only_synced ? "bulk_update_synced_button" : "bulk_sync_button"
 
+      respond_with_sync(button_target, toast_message, category, only_synced)
+    end
+
+    def sync_single
+      symbol = params[:symbol]
+      name = params[:name]
+      category = params[:category]
+
+      unless symbol && name && category
+        respond_to do |format|
+          format.turbo_stream { head :bad_request }
+          format.json do
+            render json: { status: "error", message: t("flash.admin.missing_params") }, status: :bad_request
+          end
+        end
+        return
+      end
+
+      SingleAssetImportJob.perform_later(symbol, name, category, I18n.locale.to_s)
+
+      symbol_data = { symbol: symbol, name: name, category: category, synced: false, loading: true }
+      respond_with_sync_single(symbol, symbol_data)
+    end
+
+    private
+
+    def set_asset
+      @asset = Asset.find_by_symbol!(params[:symbol])
+    end
+
+    def asset_params
+      # Dynamically determine param key based on asset class
+      params.expect(@asset.class.model_name.param_key.to_sym => [:custom_name])
+    end
+
+    def respond_with_sync(button_target, toast_message, category, only_synced)
       respond_to do |format|
         format.turbo_stream do
           render turbo_stream: [
@@ -60,25 +95,7 @@ module Admin
       end
     end
 
-    def sync_single # rubocop:disable Metrics/MethodLength
-      symbol = params[:symbol]
-      name = params[:name]
-      category = params[:category]
-
-      unless symbol && name && category
-        respond_to do |format|
-          format.turbo_stream { head :bad_request }
-          format.json do
-            render json: { status: "error", message: t("flash.admin.missing_params") }, status: :bad_request
-          end
-        end
-        return
-      end
-
-      SingleAssetImportJob.perform_later(symbol, name, category, I18n.locale.to_s)
-
-      # Respond with loading state and toast
-      symbol_data = { symbol: symbol, name: name, category: category, synced: false, loading: true }
+    def respond_with_sync_single(symbol, symbol_data)
       respond_to do |format|
         format.turbo_stream do
           render turbo_stream: [
@@ -96,17 +113,6 @@ module Admin
         end
         format.json { render json: { status: "queued", message: t("flash.admin.import_job_queued", symbol: symbol) } }
       end
-    end
-
-    private
-
-    def set_asset
-      @asset = Asset.find_by_symbol!(params[:symbol])
-    end
-
-    def asset_params
-      # Dynamically determine param key based on asset class
-      params.expect(@asset.class.model_name.param_key.to_sym => [:custom_name])
     end
   end
 end
