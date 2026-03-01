@@ -61,7 +61,7 @@ RSpec.describe Assets::BulkSync, type: :service do
 
       before do
         allow(Asset).to receive(:all_defined_symbols).and_return(defined_symbols)
-        allow(Assets::AssetResolver).to receive(:call) do |symbol:, name:, _category:|
+        allow(Assets::AssetResolver).to receive(:call) do |symbol:, name:, **|
           asset = create(:stock, symbol: symbol, name: name)
           { asset: asset, newly_created: true }
         end
