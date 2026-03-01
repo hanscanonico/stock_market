@@ -34,13 +34,8 @@ module Admin
       category = params[:category].presence
       only_synced = params[:only_synced] == "true"
       DailyAssetUpdateJob.perform_later(I18n.locale.to_s, category, only_synced)
-
-      toast_key = only_synced ? "flash.admin.bulk_update_synced_started" : "flash.admin.bulk_sync_started"
-      toast_key += "_category" if category
-      toast_message = category ? t(toast_key, category: t("categories.#{category}")) : t(toast_key)
-      button_target = only_synced ? "bulk_update_synced_button" : "bulk_sync_button"
-
-      respond_with_sync(button_target, toast_message, category, only_synced)
+      respond_with_sync(sync_button_target(only_synced), sync_toast_message(category, only_synced),
+                        category, only_synced)
     end
 
     def sync_single
@@ -48,18 +43,9 @@ module Admin
       name = params[:name]
       category = params[:category]
 
-      unless symbol && name && category
-        respond_to do |format|
-          format.turbo_stream { head :bad_request }
-          format.json do
-            render json: { status: "error", message: t("flash.admin.missing_params") }, status: :bad_request
-          end
-        end
-        return
-      end
+      return respond_with_missing_params unless symbol && name && category
 
       SingleAssetImportJob.perform_later(symbol, name, category, I18n.locale.to_s)
-
       symbol_data = { symbol: symbol, name: name, category: category, synced: false, loading: true }
       respond_with_sync_single(symbol, symbol_data)
     end
@@ -73,6 +59,25 @@ module Admin
     def asset_params
       # Dynamically determine param key based on asset class
       params.expect(@asset.class.model_name.param_key.to_sym => [:custom_name])
+    end
+
+    def sync_button_target(only_synced)
+      only_synced ? "bulk_update_synced_button" : "bulk_sync_button"
+    end
+
+    def sync_toast_message(category, only_synced)
+      key = only_synced ? "flash.admin.bulk_update_synced_started" : "flash.admin.bulk_sync_started"
+      key += "_category" if category
+      category ? t(key, category: t("categories.#{category}")) : t(key)
+    end
+
+    def respond_with_missing_params
+      respond_to do |format|
+        format.turbo_stream { head :bad_request }
+        format.json do
+          render json: { status: "error", message: t("flash.admin.missing_params") }, status: :bad_request
+        end
+      end
     end
 
     def respond_with_sync(button_target, toast_message, category, only_synced)
