@@ -140,7 +140,10 @@ en:
           message: "Try adjusting your filters"
         sync_button:
           syncing: "Syncing..."
-          sync_all: "Update All Synchronized Symbols"
+          sync_all: "Sync All"
+          sync_all_category: "Sync all %{category}"
+          update_synced: "Update synced"
+          update_synced_category: "Update synced %{category}"
         never: "Never"
       edit:
         title: "Edit Asset - %{symbol}"
@@ -190,6 +193,10 @@ en:
       asset_deleted: "Asset deleted successfully."
       asset_delete_failed: "Failed to delete asset."
       bulk_sync_started: "Bulk sync started! Updating all assets..."
+      bulk_sync_started_category: "Sync of %{category} started!"
+      bulk_update_synced_started: "Update of synced assets started!"
+      bulk_update_synced_started_category: "Update of synced %{category} started!"
+      sync_completed_category: "Sync of %{category} completed! Updated %{updated} of %{total} assets."
       sync_job_queued: "Asset sync job has been queued"
       import_job_queued: "Import job queued for %{symbol}"
       missing_params: "Missing required parameters"

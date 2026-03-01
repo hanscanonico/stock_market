@@ -30,21 +30,29 @@ module Admin
       end
     end
 
-    def sync
-      DailyAssetUpdateJob.perform_later(I18n.locale.to_s)
+    def sync # rubocop:disable Metrics/MethodLength
+      category = params[:category].presence
+      only_synced = params[:only_synced] == "true"
+      DailyAssetUpdateJob.perform_later(I18n.locale.to_s, category, only_synced)
+
+      toast_key = only_synced ? "flash.admin.bulk_update_synced_started" : "flash.admin.bulk_sync_started"
+      toast_key += "_category" if category
+      toast_message = category ? t(toast_key, category: t("categories.#{category}")) : t(toast_key)
+
+      button_target = only_synced ? "bulk_update_synced_button" : "bulk_sync_button"
 
       respond_to do |format|
         format.turbo_stream do
           render turbo_stream: [
             turbo_stream.replace(
-              "bulk_sync_button",
+              button_target,
               partial: "admin/assets/bulk_sync_button",
-              locals: { syncing: true }
+              locals: { syncing: true, category: category, only_synced: only_synced }
             ),
             turbo_stream.append(
               "toast_container",
               partial: "shared/toast",
-              locals: { message: t("flash.admin.bulk_sync_started"), type: "info" }
+              locals: { message: toast_message, type: "info" }
             )
           ]
         end

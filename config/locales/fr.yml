@@ -178,7 +178,10 @@ fr:
           message: "Essayez d'ajuster vos filtres"
         sync_button:
           syncing: "Synchronisation..."
-          sync_all: "Mettre à jour tous les symboles synchronisés"
+          sync_all: "Tout synchroniser"
+          sync_all_category: "Synchroniser tous les %{category}"
+          update_synced: "Mettre à jour"
+          update_synced_category: "Mettre à jour les %{category}"
         never: "Jamais"
       edit:
         title: "Modifier l'actif - %{symbol}"
@@ -228,6 +231,10 @@ fr:
       asset_deleted: "L'actif a été supprimé."
       asset_delete_failed: "Échec de la suppression de l'actif."
       bulk_sync_started: "Synchronisation globale démarrée ! Mise à jour de tous les actifs..."
+      bulk_sync_started_category: "Synchronisation de %{category} démarrée !"
+      bulk_update_synced_started: "Mise à jour des actifs synchronisés démarrée !"
+      bulk_update_synced_started_category: "Mise à jour des %{category} synchronisés démarrée !"
+      sync_completed_category: "Synchronisation de %{category} terminée ! %{updated} actifs mis à jour sur %{total}."
       sync_job_queued: "La tâche de synchronisation a été mise en file d'attente"
       import_job_queued: "Tâche d'importation mise en file d'attente pour %{symbol}"
       missing_params: "Paramètres requis manquants"

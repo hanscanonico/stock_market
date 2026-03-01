@@ -1,12 +1,25 @@
 <% syncing ||= false %>
-<div id="bulk_sync_button">
+<% category ||= nil %>
+<% only_synced ||= false %>
+<% button_id = only_synced ? "bulk_update_synced_button" : "bulk_sync_button" %>
+<% button_class = only_synced ? "btn btn-primary" : "btn btn-success" %>
+<div id="<%= button_id %>">
   <%= button_to sync_admin_instruments_path,
         method: :post,
-        class: "btn btn-success#{' loading' if syncing}",
+        class: "#{button_class}#{' loading' if syncing}",
         form: { data: { turbo: true } },
+        params: { category: category, only_synced: only_synced },
         disabled: syncing do %>
     <% if syncing %>
       <span><%= t("admin.assets.index.sync_button.syncing") %></span>
+    <% elsif only_synced %>
+      <% if category.present? %>
+        <%= t("admin.assets.index.sync_button.update_synced_category", category: t("categories.#{category}")) %>
+      <% else %>
+        <%= t("admin.assets.index.sync_button.update_synced") %>
+      <% end %>
+    <% elsif category.present? %>
+      <%= t("admin.assets.index.sync_button.sync_all_category", category: t("categories.#{category}")) %>
     <% else %>
       <%= t("admin.assets.index.sync_button.sync_all") %>
     <% end %>
