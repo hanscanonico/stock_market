@@ -3,12 +3,15 @@
     <div class="date-inputs flex items-end flex-wrap gap-6">
       <%= date_input_field form: f, field_name: :start_date, label_text: t("assets.show.date_filter.start_date"), value: @start_date %>
       <%= date_input_field form: f, field_name: :end_date, label_text: t("assets.show.date_filter.end_date"), value: @end_date %>
-      <div class="date-input-group">
+      <div class="date-input-group"
+           data-controller="asset-category-filter"
+           data-asset-category-filter-assets-value="<%= @assets.map { |a| { symbol: a.symbol, name: a.processed_name, category: a.category } }.to_json %>">
         <%= f.label :compare_with, t("assets.show.date_filter.compare_with"), class: "form-label" %>
+        <%= render "shared/category_filter_pills" %>
         <%= f.select :compare_with,
             options_from_collection_for_select(@assets, :symbol, :processed_name, @compare_with_symbol),
             { include_blank: t("assets.show.date_filter.none") },
-            { class: "form-select compare-select" } %>
+            { class: "form-select compare-select", data: { asset_category_filter_target: "comparisonSelect" } } %>
       </div>
       <% if @available_currencies.size > 1 %>
         <div class="date-input-group">

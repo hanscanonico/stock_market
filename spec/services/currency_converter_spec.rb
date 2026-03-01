@@ -87,7 +87,7 @@ RSpec.describe CurrencyConverter do
         )
         expect(result.first.close).to be_within(0.01).of(100.0 * 150.0)
         expect(result.second.close).to be_within(0.01).of(110.0 * 152.0)
-        expect(result.last.close).to  be_within(0.01).of(120.0 * 148.0)
+        expect(result.last.close).to be_within(0.01).of(120.0 * 148.0)
       end
     end
 
