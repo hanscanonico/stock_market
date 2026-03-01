@@ -63,6 +63,10 @@ class Asset < ApplicationRecord
       find_by_symbol(symbol) || raise(ActiveRecord::RecordNotFound, "Couldn't find Asset with symbol=#{symbol}")
     end
 
+    def delete_all_assets
+      asset_classes.each(&:delete_all)
+    end
+
     def determine_category(symbol)
       category_for_symbol(symbol)
     end
