@@ -1,5 +1,5 @@
 <% if @comparison_asset && @comparison_asset_values.present? && @comparison_stats %>
-  <div class="stat-card comparison-card">
+  <div id="comparison_card" class="stat-card comparison-card" data-controller="scroll-into-view">
     <div class="stat-header">
       <h6 class="stat-title"><%= t("assets.show.comparison.title", main: @asset.symbol, comparison: @comparison_asset.symbol) %></h6>
     </div>
