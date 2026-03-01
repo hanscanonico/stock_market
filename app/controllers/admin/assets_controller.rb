@@ -30,7 +30,7 @@ module Admin
       end
     end
 
-    def sync # rubocop:disable Metrics/MethodLength
+    def sync
       category = params[:category].presence
       only_synced = params[:only_synced] == "true"
       DailyAssetUpdateJob.perform_later(I18n.locale.to_s, category, only_synced)
