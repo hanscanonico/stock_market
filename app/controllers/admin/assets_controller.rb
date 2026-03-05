@@ -5,11 +5,15 @@ module Admin
     before_action :set_asset, only: %i[edit update destroy]
 
     def index
-      builder = Admin::AssetsIndexBuilder.call(category_filter: params[:category])
+      builder = Admin::AssetsIndexBuilder.call(
+        category_filter: params[:category],
+        search_query: params[:search]
+      )
 
       @pagy, @symbols = pagy_array(builder.symbols)
       @categories = builder.categories
       @selected_category = builder.selected_category
+      @search_query = builder.search_query
     end
 
     def edit; end

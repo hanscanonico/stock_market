@@ -4,22 +4,25 @@ module Admin
   class AssetsIndexBuilder
     include Callable
 
-    Result = Data.define(:symbols, :categories, :selected_category)
+    Result = Data.define(:symbols, :categories, :selected_category, :search_query)
 
-    def initialize(category_filter: nil)
+    def initialize(category_filter: nil, search_query: nil)
       @category_filter = category_filter
+      @search_query = search_query
     end
 
     def call
       build_symbols_list
       apply_category_filter
+      apply_search_filter
       load_categories
-      Result.new(symbols: @symbols, categories: @categories, selected_category: @selected_category)
+      Result.new(symbols: @symbols, categories: @categories, selected_category: @selected_category,
+                 search_query: @search_query || "")
     end
 
     private
 
-    attr_reader :category_filter
+    attr_reader :category_filter, :search_query
 
     def build_symbols_list
       all_defined_symbols = Asset.all_defined_symbols
@@ -57,6 +60,13 @@ module Admin
       return unless category_filter.present? && category_filter != "all"
 
       @symbols = @symbols.select { |s| s[:category] == category_filter }
+    end
+
+    def apply_search_filter
+      return if search_query.blank?
+
+      q = search_query.downcase
+      @symbols = @symbols.select { |s| s[:symbol].downcase.include?(q) || s[:name].downcase.include?(q) }
     end
 
     def load_categories

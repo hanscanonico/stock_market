@@ -57,5 +57,33 @@ RSpec.describe Admin::AssetsIndexBuilder do
         expect(all_builder.symbols.count).to eq(no_filter_builder.symbols.count)
       end
     end
+
+    context "with search query" do
+      it "filters symbols matching the symbol (case-insensitive)" do
+        builder = described_class.new(search_query: "aapl").call
+        expect(builder.symbols.pluck(:symbol)).to include("AAPL")
+      end
+
+      it "filters symbols matching the name (case-insensitive)" do
+        builder = described_class.new(search_query: "apple").call
+        expect(builder.symbols.pluck(:symbol)).to include("AAPL")
+      end
+
+      it "returns empty list when no symbol or name matches" do
+        builder = described_class.new(search_query: "ZZZNOMATCH").call
+        expect(builder.symbols).to be_empty
+      end
+
+      it "exposes search_query on the result" do
+        builder = described_class.new(search_query: "aapl").call
+        expect(builder.search_query).to eq("aapl")
+      end
+
+      it "works combined with category filter" do
+        builder = described_class.new(search_query: "aapl", category_filter: "stock").call
+        expect(builder.symbols).to all(include(category: "stock"))
+        expect(builder.symbols.pluck(:symbol)).to include("AAPL")
+      end
+    end
   end
 end

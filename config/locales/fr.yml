@@ -173,6 +173,10 @@ fr:
           last_synced: "Dernière sync"
           values_count: "Nb valeurs"
           actions: "Actions"
+        search:
+          placeholder: "Rechercher par symbole ou nom..."
+          submit: "Rechercher"
+          clear: "Effacer"
         empty_state:
           heading: "Aucun symbole trouvé"
           message: "Essayez d'ajuster vos filtres"

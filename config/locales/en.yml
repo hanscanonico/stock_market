@@ -135,6 +135,10 @@ en:
           last_synced: "Last Synced"
           values_count: "Values Count"
           actions: "Actions"
+        search:
+          placeholder: "Search by symbol or name..."
+          submit: "Search"
+          clear: "Clear"
         empty_state:
           heading: "No symbols found"
           message: "Try adjusting your filters"

@@ -123,6 +123,26 @@ RSpec.describe Admin::AssetsController, type: :controller do
         expect(assigns(:selected_category)).to eq("stock")
         expect(assigns(:symbols).all? { |s| s[:category] == "stock" }).to be true
       end
+
+      it "filters by search query when provided" do
+        get :index, params: { search: "AAPL" }
+        expect(assigns(:symbols).all? { |s| s[:symbol].include?("AAPL") || s[:name].downcase.include?("aapl") }).to be true
+      end
+
+      it "assigns search_query from params" do
+        get :index, params: { search: "AAPL" }
+        expect(assigns(:search_query)).to eq("AAPL")
+      end
+
+      it "assigns empty search_query when not provided" do
+        get :index
+        expect(assigns(:search_query)).to eq("")
+      end
+
+      it "filters by both search query and category" do
+        get :index, params: { search: "AAPL", category: "stock" }
+        expect(assigns(:symbols).all? { |s| s[:category] == "stock" }).to be true
+      end
     end
 
     describe "GET #edit" do
