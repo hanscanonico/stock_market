@@ -3,6 +3,14 @@
 plugins:
   - rubocop-rails
 
+require:
+  - ./lib/rubocop/cop/rspec/no_when_in_it
+
+RSpec/NoWhenInIt:
+  Enabled: true
+  Include:
+    - "spec/**/*"
+
 # Target Ruby version
 AllCops:
   TargetRubyVersion: 3.2

@@ -13,6 +13,7 @@ module Admin
       @pagy, @symbols = pagy_array(builder.symbols)
       @categories = builder.categories
       @selected_category = builder.selected_category
+      @sync_category = builder.sync_category
       @search_query = builder.search_query
     end
 

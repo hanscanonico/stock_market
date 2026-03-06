@@ -4,7 +4,7 @@ module Admin
   class AssetsIndexBuilder
     include Callable
 
-    Result = Data.define(:symbols, :categories, :selected_category, :search_query)
+    Result = Data.define(:symbols, :categories, :selected_category, :sync_category, :search_query)
 
     def initialize(category_filter: nil, search_query: nil)
       @category_filter = category_filter
@@ -17,7 +17,7 @@ module Admin
       apply_search_filter
       load_categories
       Result.new(symbols: @symbols, categories: @categories, selected_category: @selected_category,
-                 search_query: @search_query || "")
+                 sync_category: @sync_category, search_query: @search_query || "")
     end
 
     private
@@ -72,6 +72,7 @@ module Admin
     def load_categories
       @categories = AllAsset::CATEGORIES
       @selected_category = category_filter || "all"
+      @sync_category = @categories.include?(category_filter) ? category_filter : nil
     end
   end
 end

@@ -27,6 +27,12 @@ RSpec.describe Admin::AssetsIndexBuilder do
         expect(builder.selected_category).to eq("all")
       end
 
+      it "sets sync_category to nil" do
+        builder = described_class.new.call
+
+        expect(builder.sync_category).to be_nil
+      end
+
       it "marks synced stocks correctly" do
         builder = described_class.new.call
 
@@ -42,6 +48,26 @@ RSpec.describe Admin::AssetsIndexBuilder do
 
         expect(builder.symbols).to all(include(category: "stock"))
         expect(builder.selected_category).to eq("stock")
+      end
+
+      it "sets sync_category to the valid category" do
+        builder = described_class.new(category_filter: "stock").call
+
+        expect(builder.sync_category).to eq("stock")
+      end
+
+      it "sets sync_category to nil for unknown category" do
+        builder = described_class.new(category_filter: "malicious").call
+
+        expect(builder.sync_category).to be_nil
+      end
+
+      context "when category filter is 'all'" do
+        it "sets sync_category to nil" do
+          builder = described_class.new(category_filter: "all").call
+
+          expect(builder.sync_category).to be_nil
+        end
       end
 
       it "returns empty list for non-matching category" do
@@ -69,9 +95,11 @@ RSpec.describe Admin::AssetsIndexBuilder do
         expect(builder.symbols.pluck(:symbol)).to include("AAPL")
       end
 
-      it "returns empty list when no symbol or name matches" do
-        builder = described_class.new(search_query: "ZZZNOMATCH").call
-        expect(builder.symbols).to be_empty
+      context "when no symbol or name matches" do
+        it "returns an empty list" do
+          builder = described_class.new(search_query: "ZZZNOMATCH").call
+          expect(builder.symbols).to be_empty
+        end
       end
 
       it "exposes search_query on the result" do

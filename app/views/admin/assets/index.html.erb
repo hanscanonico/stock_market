@@ -25,8 +25,8 @@
           url_helper: ->(cat) { admin_instruments_path(category: cat, search: @search_query) },
           turbo_frame: "admin_assets_content" %>
       <div class="flex gap-2">
-        <%= render "bulk_sync_button", syncing: false, category: @selected_category %>
-        <%= render "bulk_sync_button", syncing: false, category: @selected_category, only_synced: true %>
+        <%= render "bulk_sync_button", syncing: false, category: @sync_category %>
+        <%= render "bulk_sync_button", syncing: false, category: @sync_category, only_synced: true %>
       </div>
     </div>
     <div class="admin-stocks-table">

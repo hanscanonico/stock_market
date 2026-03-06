@@ -183,9 +183,9 @@ fr:
         sync_button:
           syncing: "Synchronisation..."
           sync_all: "Tout synchroniser"
-          sync_all_category: "Synchroniser tous les %{category}"
+          sync_all_category: "Synchroniser %{category}"
           update_synced: "Mettre à jour"
-          update_synced_category: "Mettre à jour les %{category}"
+          update_synced_category: "Mettre à jour %{category}"
         never: "Jamais"
       edit:
         title: "Modifier l'actif - %{symbol}"

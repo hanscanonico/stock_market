@@ -145,9 +145,9 @@ en:
         sync_button:
           syncing: "Syncing..."
           sync_all: "Sync All"
-          sync_all_category: "Sync all %{category}"
+          sync_all_category: "Sync %{category}"
           update_synced: "Update synced"
-          update_synced_category: "Update synced %{category}"
+          update_synced_category: "Update %{category}"
         never: "Never"
       edit:
         title: "Edit Asset - %{symbol}"
