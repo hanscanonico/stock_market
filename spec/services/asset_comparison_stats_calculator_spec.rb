@@ -299,10 +299,12 @@ RSpec.describe AssetComparisonStatsCalculator do
           )
         end
 
-        it "returns nil when there are no matching dates" do
-          result = calculator.call
+        context "when there are no matching dates" do
+          it "returns nil" do
+            result = calculator.call
 
-          expect(result).to be_nil
+            expect(result).to be_nil
+          end
         end
       end
     end

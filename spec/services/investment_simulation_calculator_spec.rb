@@ -117,70 +117,82 @@ RSpec.describe InvestmentSimulationCalculator do
     end
 
     context "with invalid parameters" do
-      it "returns nil when stock is missing" do
-        result = described_class.new(
-          asset: nil,
-          amount: amount,
-          start_date: start_date,
-          end_date: end_date
-        ).call
+      context "when stock is missing" do
+        it "returns nil" do
+          result = described_class.new(
+            asset: nil,
+            amount: amount,
+            start_date: start_date,
+            end_date: end_date
+          ).call
 
-        expect(result).to be_nil
+          expect(result).to be_nil
+        end
       end
 
-      it "returns nil when amount is zero" do
-        result = described_class.new(
-          asset: stock,
-          amount: 0,
-          start_date: start_date,
-          end_date: end_date
-        ).call
+      context "when amount is zero" do
+        it "returns nil" do
+          result = described_class.new(
+            asset: stock,
+            amount: 0,
+            start_date: start_date,
+            end_date: end_date
+          ).call
 
-        expect(result).to be_nil
+          expect(result).to be_nil
+        end
       end
 
-      it "returns nil when amount is negative" do
-        result = described_class.new(
-          asset: stock,
-          amount: -100,
-          start_date: start_date,
-          end_date: end_date
-        ).call
+      context "when amount is negative" do
+        it "returns nil" do
+          result = described_class.new(
+            asset: stock,
+            amount: -100,
+            start_date: start_date,
+            end_date: end_date
+          ).call
 
-        expect(result).to be_nil
+          expect(result).to be_nil
+        end
       end
 
-      it "returns nil when no stock values available" do
-        result = described_class.new(
-          asset: stock,
-          amount: amount,
-          start_date: start_date,
-          end_date: end_date
-        ).call
+      context "when no stock values available" do
+        it "returns nil" do
+          result = described_class.new(
+            asset: stock,
+            amount: amount,
+            start_date: start_date,
+            end_date: end_date
+          ).call
 
-        expect(result).to be_nil
+          expect(result).to be_nil
+        end
       end
 
-      it "returns nil when start_date is after end_date" do
-        result = described_class.new(
-          asset: stock,
-          amount: amount,
-          start_date: Date.current,
-          end_date: 1.year.ago
-        ).call
+      context "when start_date is after end_date" do
+        it "returns nil" do
+          result = described_class.new(
+            asset: stock,
+            amount: amount,
+            start_date: Date.current,
+            end_date: 1.year.ago
+          ).call
 
-        expect(result).to be_nil
+          expect(result).to be_nil
+        end
       end
 
-      it "returns nil when start_date is nil" do
-        result = described_class.new(
-          asset: stock,
-          amount: amount,
-          start_date: nil,
-          end_date: end_date
-        ).call
+      context "when start_date is nil" do
+        it "returns nil" do
+          result = described_class.new(
+            asset: stock,
+            amount: amount,
+            start_date: nil,
+            end_date: end_date
+          ).call
 
-        expect(result).to be_nil
+          expect(result).to be_nil
+        end
       end
     end
 

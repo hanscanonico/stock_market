@@ -39,27 +39,33 @@ RSpec.describe "Investment Amount Quick Select", type: :feature do
       expect(page).to have_field("amount", with: "custom", type: "radio")
     end
 
-    it "shows no checked radio when no amount is provided" do
-      visit investment_simulations_path
+    context "when no amount is provided" do
+      it "shows no checked radio" do
+        visit investment_simulations_path
 
-      all_radios = all("input[type='radio'][name='amount']")
-      all_radios.each do |radio|
-        expect(radio).not_to be_checked
+        all_radios = all("input[type='radio'][name='amount']")
+        all_radios.each do |radio|
+          expect(radio).not_to be_checked
+        end
       end
     end
 
-    it "shows checked radio when amount matches preset value" do
-      visit investment_simulations_path(amount: 200)
+    context "when amount matches preset value" do
+      it "shows checked radio" do
+        visit investment_simulations_path(amount: 200)
 
-      radio = find("input[type='radio'][name='amount'][value='200']")
-      expect(radio).to be_checked
+        radio = find("input[type='radio'][name='amount'][value='200']")
+        expect(radio).to be_checked
+      end
     end
 
-    it "shows checked custom radio when amount does not match any preset" do
-      visit investment_simulations_path(amount: 150)
+    context "when amount does not match any preset" do
+      it "shows checked custom radio" do
+        visit investment_simulations_path(amount: 150)
 
-      custom_radio = find("input[type='radio'][name='amount'][value='custom']")
-      expect(custom_radio).to be_checked
+        custom_radio = find("input[type='radio'][name='amount'][value='custom']")
+        expect(custom_radio).to be_checked
+      end
     end
   end
 

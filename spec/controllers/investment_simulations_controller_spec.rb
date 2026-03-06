@@ -234,65 +234,75 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
         expect(cookie_data["count"]).to eq(3)
       end
 
-      it "resets count when date changes" do
-        cookies[:investment_simulation_count] = {
-          count: 5,
-          date: Date.yesterday.to_s
-        }.to_json
+      context "when date changes" do
+        it "resets count" do
+          cookies[:investment_simulation_count] = {
+            count: 5,
+            date: Date.yesterday.to_s
+          }.to_json
 
-        get :index, params: {
-          asset_symbol: stock.symbol,
-          amount: 100,
-          start_date: 2.months.ago.to_date.to_s
-        }
+          get :index, params: {
+            asset_symbol: stock.symbol,
+            amount: 100,
+            start_date: 2.months.ago.to_date.to_s
+          }
 
-        cookie_data = JSON.parse(cookies[:investment_simulation_count])
-        expect(cookie_data["count"]).to eq(1)
-        expect(cookie_data["date"]).to eq(Date.current.to_s)
+          cookie_data = JSON.parse(cookies[:investment_simulation_count])
+          expect(cookie_data["count"]).to eq(1)
+          expect(cookie_data["date"]).to eq(Date.current.to_s)
+        end
       end
 
-      it "denies access when limit is reached" do
-        cookies[:investment_simulation_count] = {
-          count: 5,
-          date: Date.current.to_s
-        }.to_json
+      context "when limit is reached" do
+        it "denies access" do
+          cookies[:investment_simulation_count] = {
+            count: 5,
+            date: Date.current.to_s
+          }.to_json
 
-        get :index, params: {
-          asset_symbol: stock.symbol,
-          amount: 100,
-          start_date: 2.months.ago.to_date.to_s
-        }
+          get :index, params: {
+            asset_symbol: stock.symbol,
+            amount: 100,
+            start_date: 2.months.ago.to_date.to_s
+          }
 
-        expect(response).to redirect_to(new_user_session_path)
-        expect(flash[:alert]).to include("daily limit")
+          expect(response).to redirect_to(new_user_session_path)
+          expect(flash[:alert]).to include("daily limit")
+        end
       end
 
-      it "does not increment count when just viewing without simulation" do
-        get :index
+      context "when just viewing without simulation" do
+        it "does not increment count" do
+          get :index
 
-        expect(cookies[:investment_simulation_count]).to be_nil
+          expect(cookies[:investment_simulation_count]).to be_nil
+        end
       end
 
-      it "assigns simulation_limit_reached as false when under limit" do
-        cookies[:investment_simulation_count] = {
-          count: 3,
-          date: Date.current.to_s
-        }.to_json
+      context "when under limit" do
+        it "assigns simulation_limit_reached as false" do
+          cookies[:investment_simulation_count] = {
+            count: 3,
+            date: Date.current.to_s
+          }.to_json
 
-        get :index
+          get :index
 
-        expect(assigns(:simulation_limit_reached)).to eq(false)
+          expect(assigns(:simulation_limit_reached)).to eq(false)
+        end
       end
 
-      it "assigns simulation_limit_reached as true when at limit" do
-        cookies[:investment_simulation_count] = {
-          count: 5,
-          date: Date.current.to_s
-        }.to_json
+      context "when at limit" do
+        it "assigns simulation_limit_reached as true" do
+          cookies[:investment_simulation_count] = {
+            count: 5,
+            date: Date.current.to_s
+          }.to_json
 
-        get :index
+          get :index
 
-        expect(assigns(:simulation_limit_reached)).to eq(true)
+          expect(assigns(:simulation_limit_reached)).to eq(true)
+        end
       end
 
       it "assigns remaining_simulations count" do

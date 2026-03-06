@@ -102,9 +102,11 @@ RSpec.describe Admin::AssetsController, type: :controller do
         expect(assigns(:pagy).page).to be_a(Integer)
       end
 
-      it "filters by category when provided" do
-        get :index, params: { category: "index" }
-        expect(assigns(:symbols).all? { |s| s[:category] == "index" }).to be true
+      context "when provided" do
+        it "filters by category" do
+          get :index, params: { category: "index" }
+          expect(assigns(:symbols).all? { |s| s[:category] == "index" }).to be true
+        end
       end
 
       it "respects items parameter for page size" do
@@ -124,9 +126,11 @@ RSpec.describe Admin::AssetsController, type: :controller do
         expect(assigns(:symbols).all? { |s| s[:category] == "stock" }).to be true
       end
 
-      it "filters by search query when provided" do
-        get :index, params: { search: "AAPL" }
-        expect(assigns(:symbols).all? { |s| s[:symbol].include?("AAPL") || s[:name].downcase.include?("aapl") }).to be true
+      context "when provided" do
+        it "filters by search query" do
+          get :index, params: { search: "AAPL" }
+          expect(assigns(:symbols).all? { |s| s[:symbol].include?("AAPL") || s[:name].downcase.include?("aapl") }).to be true
+        end
       end
 
       it "assigns search_query from params" do
@@ -134,9 +138,11 @@ RSpec.describe Admin::AssetsController, type: :controller do
         expect(assigns(:search_query)).to eq("AAPL")
       end
 
-      it "assigns empty search_query when not provided" do
-        get :index
-        expect(assigns(:search_query)).to eq("")
+      context "when not provided" do
+        it "assigns empty search_query" do
+          get :index
+          expect(assigns(:search_query)).to eq("")
+        end
       end
 
       it "filters by both search query and category" do
@@ -284,11 +290,13 @@ RSpec.describe Admin::AssetsController, type: :controller do
         expect(json_response["message"]).to include("AAPL")
       end
 
-      it "returns error when missing parameters" do
-        post :sync_single, params: { symbol: "AAPL" }, format: :json
-        expect(response).to have_http_status(:bad_request)
-        json_response = response.parsed_body
-        expect(json_response["status"]).to eq("error")
+      context "when missing parameters" do
+        it "returns error" do
+          post :sync_single, params: { symbol: "AAPL" }, format: :json
+          expect(response).to have_http_status(:bad_request)
+          json_response = response.parsed_body
+          expect(json_response["status"]).to eq("error")
+        end
       end
     end
   end

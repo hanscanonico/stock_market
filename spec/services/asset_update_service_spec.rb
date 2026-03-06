@@ -50,13 +50,17 @@ RSpec.describe AssetUpdateService do
   end
 
   describe "#new_asset?" do
-    it "returns true when stock has no values" do
-      expect(service.send(:new_asset?)).to be true
+    context "when stock has no values" do
+      it "returns true" do
+        expect(service.send(:new_asset?)).to be true
+      end
     end
 
-    it "returns false when stock has values" do
-      create(:stock_value, asset: stock)
-      expect(service.send(:new_asset?)).to be false
+    context "when stock has values" do
+      it "returns false" do
+        create(:stock_value, asset: stock)
+        expect(service.send(:new_asset?)).to be false
+      end
     end
   end
 end

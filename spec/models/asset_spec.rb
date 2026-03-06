@@ -40,20 +40,26 @@ RSpec.describe Asset, type: :model do
       expect(Asset.find_by_symbol("BTC")).to eq(crypto)
     end
 
-    it "returns nil when symbol does not exist" do
-      expect(Asset.find_by_symbol("NOTEXIST")).to be_nil
+    context "when symbol does not exist" do
+      it "returns nil" do
+        expect(Asset.find_by_symbol("NOTEXIST")).to be_nil
+      end
     end
   end
 
   describe ".find_by_symbol!" do
     let!(:stock) { create(:stock, symbol: "TSLA") }
 
-    it "returns the asset when found" do
-      expect(Asset.find_by_symbol!("TSLA")).to eq(stock)
+    context "when found" do
+      it "returns the asset" do
+        expect(Asset.find_by_symbol!("TSLA")).to eq(stock)
+      end
     end
 
-    it "raises ActiveRecord::RecordNotFound when not found" do
-      expect { Asset.find_by_symbol!("NOTEXIST") }.to raise_error(ActiveRecord::RecordNotFound)
+    context "when not found" do
+      it "raises ActiveRecord::RecordNotFound" do
+        expect { Asset.find_by_symbol!("NOTEXIST") }.to raise_error(ActiveRecord::RecordNotFound)
+      end
     end
   end
 end

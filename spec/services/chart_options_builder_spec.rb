@@ -17,22 +17,28 @@ RSpec.describe ChartOptionsBuilder do
         expect(result[:plugins][:zoom]).to be_present
       end
 
-      it "uses custom title when provided" do
-        result = described_class.call(type: :stock_price, title: "Custom Title")
+      context "when provided" do
+        it "uses custom title" do
+          result = described_class.call(type: :stock_price, title: "Custom Title")
 
-        expect(result[:plugins][:title][:text]).to eq("Custom Title")
+          expect(result[:plugins][:title][:text]).to eq("Custom Title")
+        end
       end
 
-      it "uses custom y_axis_label when provided" do
-        result = described_class.call(type: :stock_price, y_axis_label: "Custom Label")
+      context "when provided" do
+        it "uses custom y_axis_label" do
+          result = described_class.call(type: :stock_price, y_axis_label: "Custom Label")
 
-        expect(result[:scales][:y][:title][:text]).to eq("Custom Label")
+          expect(result[:scales][:y][:title][:text]).to eq("Custom Label")
+        end
       end
 
-      it "disables zoom when enable_zoom is false" do
-        result = described_class.call(type: :stock_price, enable_zoom: false)
+      context "when enable_zoom is false" do
+        it "disables zoom" do
+          result = described_class.call(type: :stock_price, enable_zoom: false)
 
-        expect(result[:plugins][:zoom]).to be_nil
+          expect(result[:plugins][:zoom]).to be_nil
+        end
       end
     end
 
@@ -48,10 +54,12 @@ RSpec.describe ChartOptionsBuilder do
         expect(result[:plugins][:title][:text]).to eq("Investment Growth Over Time")
       end
 
-      it "uses custom title when provided" do
-        result = described_class.call(type: :investment_simulation, title: "Custom Investment Title")
+      context "when provided" do
+        it "uses custom title" do
+          result = described_class.call(type: :investment_simulation, title: "Custom Investment Title")
 
-        expect(result[:plugins][:title][:text]).to eq("Custom Investment Title")
+          expect(result[:plugins][:title][:text]).to eq("Custom Investment Title")
+        end
       end
 
       it "enables zoom by default" do
@@ -60,10 +68,12 @@ RSpec.describe ChartOptionsBuilder do
         expect(result[:plugins][:zoom]).to be_present
       end
 
-      it "enables zoom when explicitly requested" do
-        result = described_class.call(type: :investment_simulation, enable_zoom: true)
+      context "when explicitly requested" do
+        it "enables zoom" do
+          result = described_class.call(type: :investment_simulation, enable_zoom: true)
 
-        expect(result[:plugins][:zoom]).to be_present
+          expect(result[:plugins][:zoom]).to be_present
+        end
       end
     end
 

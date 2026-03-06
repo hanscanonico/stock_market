@@ -48,12 +48,14 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
         )
       end
 
-      it "broadcasts bulk_sync_button reset when only_synced is false" do
-        described_class.perform_now("en", category, only_synced)
-        expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
-          "assets",
-          hash_including(target: "bulk_sync_button")
-        )
+      context "when only_synced is false" do
+        it "broadcasts bulk_sync_button reset" do
+          described_class.perform_now("en", category, only_synced)
+          expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
+            "assets",
+            hash_including(target: "bulk_sync_button")
+          )
+        end
       end
 
       context "with only_synced: true" do

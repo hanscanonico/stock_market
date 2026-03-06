@@ -60,26 +60,34 @@ RSpec.describe InvestmentSimulationHelper do
   end
 
   describe "#return_difference_class" do
-    it "returns positive when main outperforms comparison" do
-      main = { gain_loss_percent: 20.0 }
-      comparison = { gain_loss_percent: 10.0 }
-      expect(helper.return_difference_class(main, comparison)).to eq("positive")
+    context "when main outperforms comparison" do
+      it "returns positive" do
+        main = { gain_loss_percent: 20.0 }
+        comparison = { gain_loss_percent: 10.0 }
+        expect(helper.return_difference_class(main, comparison)).to eq("positive")
+      end
     end
 
-    it "returns negative when comparison outperforms main" do
-      main = { gain_loss_percent: 5.0 }
-      comparison = { gain_loss_percent: 15.0 }
-      expect(helper.return_difference_class(main, comparison)).to eq("negative")
+    context "when comparison outperforms main" do
+      it "returns negative" do
+        main = { gain_loss_percent: 5.0 }
+        comparison = { gain_loss_percent: 15.0 }
+        expect(helper.return_difference_class(main, comparison)).to eq("negative")
+      end
     end
   end
 
   describe "#simulation_limit_notice_class" do
-    it "returns class with limit-reached when limit is reached" do
-      expect(helper.simulation_limit_notice_class(true)).to eq("simulation-limit-notice limit-reached")
+    context "when limit is reached" do
+      it "returns class with limit-reached" do
+        expect(helper.simulation_limit_notice_class(true)).to eq("simulation-limit-notice limit-reached")
+      end
     end
 
-    it "returns base class when limit is not reached" do
-      expect(helper.simulation_limit_notice_class(false)).to eq("simulation-limit-notice")
+    context "when limit is not reached" do
+      it "returns base class" do
+        expect(helper.simulation_limit_notice_class(false)).to eq("simulation-limit-notice")
+      end
     end
   end
 end

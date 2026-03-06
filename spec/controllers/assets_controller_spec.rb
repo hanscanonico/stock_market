@@ -106,23 +106,27 @@ RSpec.describe AssetsController, type: :controller do
       expect(assigns(:selected_category)).to eq("crypto")
     end
 
-    it "returns all stocks when category is 'all'" do
-      create(:stock, symbol: "AAPL")
-      create(:crypto, symbol: "BTC")
+    context "when category is 'all'" do
+      it "returns all stocks" do
+        create(:stock, symbol: "AAPL")
+        create(:crypto, symbol: "BTC")
 
-      get :index, params: { category: "all" }
+        get :index, params: { category: "all" }
 
-      expect(assigns(:assets).count).to eq(2)
-      expect(assigns(:selected_category)).to eq("all")
+        expect(assigns(:assets).count).to eq(2)
+        expect(assigns(:selected_category)).to eq("all")
+      end
     end
 
-    it "returns all stocks when category is not provided" do
-      create(:stock, symbol: "AAPL")
-      create(:crypto, symbol: "BTC")
+    context "when category is not provided" do
+      it "returns all stocks" do
+        create(:stock, symbol: "AAPL")
+        create(:crypto, symbol: "BTC")
 
-      get :index
+        get :index
 
-      expect(assigns(:assets).count).to eq(2)
+        expect(assigns(:assets).count).to eq(2)
+      end
     end
 
     it "combines search and category filtering" do
@@ -358,9 +362,11 @@ RSpec.describe AssetsController, type: :controller do
         expect(assigns(:display_currency)).to eq(stock.currency)
       end
 
-      it "sets display_currency from params when a valid FX pair exists" do
-        get :show, params: { symbol: stock.symbol, display_currency: "EUR" }
-        expect(assigns(:display_currency)).to eq("EUR")
+      context "when a valid FX pair exists" do
+        it "sets display_currency from params" do
+          get :show, params: { symbol: stock.symbol, display_currency: "EUR" }
+          expect(assigns(:display_currency)).to eq("EUR")
+        end
       end
 
       it "falls back to native currency for an unknown display_currency" do
@@ -387,40 +393,48 @@ RSpec.describe AssetsController, type: :controller do
         expect(price_stats[:last_price]).to  be_within(0.01).of(152.0 / 1.0)
       end
 
-      it "does not convert when display_currency equals native currency" do
-        get :show, params: { symbol: stock.symbol, display_currency: stock.currency }
-        chart_data = assigns(:chart_data)
-        expect(chart_data[:datasets].first[:data]).to eq([150.0, 151.0, 152.0])
+      context "when display_currency equals native currency" do
+        it "does not convert" do
+          get :show, params: { symbol: stock.symbol, display_currency: stock.currency }
+          chart_data = assigns(:chart_data)
+          expect(chart_data[:datasets].first[:data]).to eq([150.0, 151.0, 152.0])
+        end
       end
     end
 
     context "price statistics" do
-      it "assigns price_stats when stock has multiple values" do
-        get :show, params: { symbol: stock.symbol }
+      context "when stock has multiple values" do
+        it "assigns price_stats" do
+          get :show, params: { symbol: stock.symbol }
 
-        price_stats = assigns(:price_stats)
-        expect(price_stats).to be_present
-        expect(price_stats[:first_price]).to eq(150.0)
-        expect(price_stats[:last_price]).to eq(152.0)
-        expect(price_stats[:price_change]).to eq(2.0)
-        expect(price_stats[:percent_change]).to be_within(0.01).of(1.33)
+          price_stats = assigns(:price_stats)
+          expect(price_stats).to be_present
+          expect(price_stats[:first_price]).to eq(150.0)
+          expect(price_stats[:last_price]).to eq(152.0)
+          expect(price_stats[:price_change]).to eq(2.0)
+          expect(price_stats[:percent_change]).to be_within(0.01).of(1.33)
+        end
       end
 
-      it "does not assign price_stats when stock has only one value" do
-        single_value_stock = create(:stock)
-        create(:stock_value, asset: single_value_stock, date: Date.current, close: 100.0)
+      context "when stock has only one value" do
+        it "does not assign price_stats" do
+          single_value_stock = create(:stock)
+          create(:stock_value, asset: single_value_stock, date: Date.current, close: 100.0)
 
-        get :show, params: { symbol: single_value_stock.symbol }
+          get :show, params: { symbol: single_value_stock.symbol }
 
-        expect(assigns(:price_stats)).to be_nil
+          expect(assigns(:price_stats)).to be_nil
+        end
       end
 
-      it "does not assign price_stats when stock has no values" do
-        empty_stock = create(:stock)
+      context "when stock has no values" do
+        it "does not assign price_stats" do
+          empty_stock = create(:stock)
 
-        get :show, params: { symbol: empty_stock.symbol }
+          get :show, params: { symbol: empty_stock.symbol }
 
-        expect(assigns(:price_stats)).to be_nil
+          expect(assigns(:price_stats)).to be_nil
+        end
       end
 
       it "handles zero first price gracefully" do

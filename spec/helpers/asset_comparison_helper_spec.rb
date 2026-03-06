@@ -45,35 +45,47 @@ RSpec.describe AssetComparisonHelper do
     let(:stock) { build(:stock, name: "Apple Inc.") }
     let(:comparison_asset) { build(:stock, name: "Microsoft Corp.") }
 
-    it "returns winner text when main stock outperforms" do
-      result = helper.comparison_winner_text(stock, comparison_asset, 5.5)
-      expect(result).to eq("Apple Inc. outperformed Microsoft Corp. by 5.50%")
+    context "when main stock outperforms" do
+      it "returns winner text" do
+        result = helper.comparison_winner_text(stock, comparison_asset, 5.5)
+        expect(result).to eq("Apple Inc. outperformed Microsoft Corp. by 5.50%")
+      end
     end
 
-    it "returns winner text when comparison stock outperforms" do
-      result = helper.comparison_winner_text(stock, comparison_asset, -3.25)
-      expect(result).to eq("Microsoft Corp. outperformed Apple Inc. by 3.25%")
+    context "when comparison stock outperforms" do
+      it "returns winner text" do
+        result = helper.comparison_winner_text(stock, comparison_asset, -3.25)
+        expect(result).to eq("Microsoft Corp. outperformed Apple Inc. by 3.25%")
+      end
     end
 
-    it "returns nil when difference is negligible" do
-      result = helper.comparison_winner_text(stock, comparison_asset, 0.005)
-      expect(result).to be_nil
+    context "when difference is negligible" do
+      it "returns nil" do
+        result = helper.comparison_winner_text(stock, comparison_asset, 0.005)
+        expect(result).to be_nil
+      end
     end
   end
 
   describe "#show_comparison_winner?" do
-    it "returns true when performance difference is significant" do
-      stats = { difference: { performance: 0.5 } }
-      expect(helper.show_comparison_winner?(stats)).to be true
+    context "when performance difference is significant" do
+      it "returns true" do
+        stats = { difference: { performance: 0.5 } }
+        expect(helper.show_comparison_winner?(stats)).to be true
+      end
     end
 
-    it "returns false when performance difference is negligible" do
-      stats = { difference: { performance: 0.001 } }
-      expect(helper.show_comparison_winner?(stats)).to be false
+    context "when performance difference is negligible" do
+      it "returns false" do
+        stats = { difference: { performance: 0.001 } }
+        expect(helper.show_comparison_winner?(stats)).to be false
+      end
     end
 
-    it "returns false when stats is nil" do
-      expect(helper.show_comparison_winner?(nil)).to be false
+    context "when stats is nil" do
+      it "returns false" do
+        expect(helper.show_comparison_winner?(nil)).to be false
+      end
     end
   end
 end

@@ -129,12 +129,14 @@ RSpec.describe "Stock Detail View", type: :feature do
       expect(page).to have_field("compare_with")
     end
 
-    it "displays comparison stats when comparing stocks" do
-      visit instrument_path(stock, compare_with: comparison_stock.symbol)
+    context "when comparing stocks" do
+      it "displays comparison stats" do
+        visit instrument_path(stock, compare_with: comparison_stock.symbol)
 
-      expect(page).to have_content("Comparison:")
-      expect(page).to have_content("AAPL")
-      expect(page).to have_content("MSFT")
+        expect(page).to have_content("Comparison:")
+        expect(page).to have_content("AAPL")
+        expect(page).to have_content("MSFT")
+      end
     end
 
     it "displays performance difference" do

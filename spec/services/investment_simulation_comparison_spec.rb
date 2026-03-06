@@ -112,23 +112,25 @@ RSpec.describe InvestmentSimulationComparison do
       let!(:main_stock_value) { create(:stock_value, asset: main_stock, date: start_date, close: 100.0) }
       let!(:comparison_stock_value) { create(:stock_value, asset: comparison_stock, date: start_date, close: 200.0) }
 
-      it "returns main chart data when comparison has no labels" do
-        # Mock comparison result with empty chart data
-        comparison_result = main_result.dup
-        comparison_result[:chart_data] = { labels: [], datasets: [] }
+      context "when comparison has no labels" do
+        it "returns main chart data" do
+          # Mock comparison result with empty chart data
+          comparison_result = main_result.dup
+          comparison_result[:chart_data] = { labels: [], datasets: [] }
 
-        result = described_class.new(
-          main_result: main_result,
-          comparison_asset: comparison_stock,
-          amount: amount,
-          start_date: start_date,
-          end_date: end_date,
-          frequency: frequency
-        ).call
+          result = described_class.new(
+            main_result: main_result,
+            comparison_asset: comparison_stock,
+            amount: amount,
+            start_date: start_date,
+            end_date: end_date,
+            frequency: frequency
+          ).call
 
-        # Since comparison calculation will succeed but might have empty chart data,
-        # we need to check the actual behavior
-        expect(result[:chart_data]).to be_present
+          # Since comparison calculation will succeed but might have empty chart data,
+          # we need to check the actual behavior
+          expect(result[:chart_data]).to be_present
+        end
       end
     end
 

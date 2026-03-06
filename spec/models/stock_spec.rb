@@ -51,8 +51,10 @@ RSpec.describe Stock, type: :model do
         expect(Stock.search("micro")).to include(microsoft_stock)
       end
 
-      it "returns empty when no match" do
-        expect(Stock.search("xyz123")).to be_empty
+      context "when no match" do
+        it "returns empty" do
+          expect(Stock.search("xyz123")).to be_empty
+        end
       end
     end
   end

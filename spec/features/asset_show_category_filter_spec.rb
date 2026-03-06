@@ -53,89 +53,101 @@ RSpec.describe "Asset Show Category Filter", type: :feature, js: true do
   end
 
   describe "category filtering on comparison select" do
-    it "filters comparison select to show only stocks when Stocks pill is clicked" do
-      visit_stock_show
+    context "when Stocks pill is clicked" do
+      it "filters comparison select to show only stocks" do
+        visit_stock_show
 
-      click_button "Stocks"
-
-      comparison_select = find("select.compare-select")
-      options = comparison_select.all("option").map(&:text).compact_blank
-
-      expect(options).to include("Microsoft Corp.")
-      expect(options).not_to include("Bitcoin", "Ethereum", "S&P 500")
-    end
-
-    it "filters comparison select to show only crypto when Crypto pill is clicked" do
-      visit_stock_show
-
-      click_button "Crypto"
-
-      comparison_select = find("select.compare-select")
-      options = comparison_select.all("option").map(&:text).compact_blank
-
-      expect(options).to include("Bitcoin", "Ethereum")
-      expect(options).not_to include("Microsoft Corp.", "S&P 500")
-    end
-
-    it "restores full asset list when All pill is clicked after filtering" do
-      visit_stock_show
-
-      within(".category-pills") do
         click_button "Stocks"
+
+        comparison_select = find("select.compare-select")
+        options = comparison_select.all("option").map(&:text).compact_blank
+
+        expect(options).to include("Microsoft Corp.")
+        expect(options).not_to include("Bitcoin", "Ethereum", "S&P 500")
       end
+    end
 
-      within(".category-pills") do
-        click_button "All"
+    context "when Crypto pill is clicked" do
+      it "filters comparison select to show only crypto" do
+        visit_stock_show
+
+        click_button "Crypto"
+
+        comparison_select = find("select.compare-select")
+        options = comparison_select.all("option").map(&:text).compact_blank
+
+        expect(options).to include("Bitcoin", "Ethereum")
+        expect(options).not_to include("Microsoft Corp.", "S&P 500")
       end
+    end
 
-      comparison_select = find("select.compare-select")
-      options = comparison_select.all("option").map(&:text).compact_blank
+    context "when All pill is clicked after filtering" do
+      it "restores full asset list" do
+        visit_stock_show
 
-      expect(options).to include("Microsoft Corp.", "Bitcoin", "Ethereum", "S&P 500")
+        within(".category-pills") do
+          click_button "Stocks"
+        end
+
+        within(".category-pills") do
+          click_button "All"
+        end
+
+        comparison_select = find("select.compare-select")
+        options = comparison_select.all("option").map(&:text).compact_blank
+
+        expect(options).to include("Microsoft Corp.", "Bitcoin", "Ethereum", "S&P 500")
+      end
     end
   end
 
   describe "active pill state" do
-    it "updates active state when clicking different category pills" do
-      visit_stock_show
+    context "when clicking different category pills" do
+      it "updates active state" do
+        visit_stock_show
 
-      click_button "Stocks"
+        click_button "Stocks"
 
-      within(".category-pills") do
-        expect(page).to have_css("button.category-pill-active", text: "Stocks")
-        expect(page).not_to have_css("button.category-pill-active", text: "All")
-      end
+        within(".category-pills") do
+          expect(page).to have_css("button.category-pill-active", text: "Stocks")
+          expect(page).not_to have_css("button.category-pill-active", text: "All")
+        end
 
-      click_button "Crypto"
+        click_button "Crypto"
 
-      within(".category-pills") do
-        expect(page).to have_css("button.category-pill-active", text: "Crypto")
-        expect(page).not_to have_css("button.category-pill-active", text: "Stocks")
+        within(".category-pills") do
+          expect(page).to have_css("button.category-pill-active", text: "Crypto")
+          expect(page).not_to have_css("button.category-pill-active", text: "Stocks")
+        end
       end
     end
   end
 
   describe "selection preserved or reset when category changes" do
-    it "preserves comparison selection when selected asset belongs to the new category" do
-      visit_stock_show
+    context "when selected asset belongs to the new category" do
+      it "preserves comparison selection" do
+        visit_stock_show
 
-      select "Microsoft Corp.", from: "compare_with"
+        select "Microsoft Corp.", from: "compare_with"
 
-      click_button "Stocks"
+        click_button "Stocks"
 
-      comparison_select = find("select.compare-select")
-      expect(comparison_select.value).to eq("MSFT")
+        comparison_select = find("select.compare-select")
+        expect(comparison_select.value).to eq("MSFT")
+      end
     end
 
-    it "resets comparison selection when selected asset is filtered out" do
-      visit_stock_show
+    context "when selected asset is filtered out" do
+      it "resets comparison selection" do
+        visit_stock_show
 
-      select "Microsoft Corp.", from: "compare_with"
+        select "Microsoft Corp.", from: "compare_with"
 
-      click_button "Crypto"
+        click_button "Crypto"
 
-      comparison_select = find("select.compare-select")
-      expect(comparison_select.value).to eq("")
+        comparison_select = find("select.compare-select")
+        expect(comparison_select.value).to eq("")
+      end
     end
   end
 end

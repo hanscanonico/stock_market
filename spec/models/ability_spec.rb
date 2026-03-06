@@ -45,37 +45,49 @@ RSpec.describe Ability, type: :model do
         expect(ability).to be_able_to(:simulate, :investment)
       end
 
-      it "can simulate even when count is at limit" do
-        ability_at_limit = Ability.new(user, simulation_count: 5)
-        expect(ability_at_limit).to be_able_to(:simulate, :investment)
+      context "when count is at limit" do
+        it "can still simulate" do
+          ability_at_limit = Ability.new(user, simulation_count: 5)
+          expect(ability_at_limit).to be_able_to(:simulate, :investment)
+        end
       end
 
-      it "can simulate even when count exceeds limit" do
-        ability_over_limit = Ability.new(user, simulation_count: 10)
-        expect(ability_over_limit).to be_able_to(:simulate, :investment)
+      context "when count exceeds limit" do
+        it "can still simulate" do
+          ability_over_limit = Ability.new(user, simulation_count: 10)
+          expect(ability_over_limit).to be_able_to(:simulate, :investment)
+        end
       end
     end
 
     context "when user is anonymous (guest)" do
       let(:ability) { Ability.new(nil, simulation_count: 0) }
 
-      it "can simulate when count is 0" do
-        expect(ability).to be_able_to(:simulate, :investment)
+      context "when count is 0" do
+        it "can simulate" do
+          expect(ability).to be_able_to(:simulate, :investment)
+        end
       end
 
-      it "can simulate when count is less than 5" do
-        ability_under_limit = Ability.new(nil, simulation_count: 4)
-        expect(ability_under_limit).to be_able_to(:simulate, :investment)
+      context "when count is less than 5" do
+        it "can simulate" do
+          ability_under_limit = Ability.new(nil, simulation_count: 4)
+          expect(ability_under_limit).to be_able_to(:simulate, :investment)
+        end
       end
 
-      it "cannot simulate when count is 5" do
-        ability_at_limit = Ability.new(nil, simulation_count: 5)
-        expect(ability_at_limit).not_to be_able_to(:simulate, :investment)
+      context "when count is 5" do
+        it "cannot simulate" do
+          ability_at_limit = Ability.new(nil, simulation_count: 5)
+          expect(ability_at_limit).not_to be_able_to(:simulate, :investment)
+        end
       end
 
-      it "cannot simulate when count exceeds 5" do
-        ability_over_limit = Ability.new(nil, simulation_count: 10)
-        expect(ability_over_limit).not_to be_able_to(:simulate, :investment)
+      context "when count exceeds 5" do
+        it "cannot simulate" do
+          ability_over_limit = Ability.new(nil, simulation_count: 10)
+          expect(ability_over_limit).not_to be_able_to(:simulate, :investment)
+        end
       end
     end
 

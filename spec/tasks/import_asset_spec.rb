@@ -33,10 +33,12 @@ RSpec.describe "DRY_RUN functionality" do
       ENV.delete("DRY_RUN")
     end
 
-    it "defaults to false when DRY_RUN not set" do
-      ENV.delete("DRY_RUN")
-      dry_run = ENV.fetch("DRY_RUN", "false").downcase == "true"
-      expect(dry_run).to be false
+    context "when DRY_RUN not set" do
+      it "defaults to false" do
+        ENV.delete("DRY_RUN")
+        dry_run = ENV.fetch("DRY_RUN", "false").downcase == "true"
+        expect(dry_run).to be false
+      end
     end
 
     it "handles case insensitive DRY_RUN values" do
@@ -71,95 +73,101 @@ RSpec.describe "DRY_RUN functionality" do
       ENV.delete("CSV_FILE")
     end
 
-    it "does not import data when DRY_RUN=true with direct symbol" do
-      initial_count = Stock.count
+    context "when DRY_RUN=true with direct symbol" do
+      it "does not import data" do
+        initial_count = Stock.count
 
-      # Set up environment for dry run
-      ENV["DRY_RUN"] = "true"
-      ENV["SYMBOL"] = "TEST"
-      ENV["NAME"] = "Test Company"
+        # Set up environment for dry run
+        ENV["DRY_RUN"] = "true"
+        ENV["SYMBOL"] = "TEST"
+        ENV["NAME"] = "Test Company"
 
-      # Mock the system calls to prevent actual downloads
-      allow_any_instance_of(Object).to receive(:system).and_return(true)
+        # Mock the system calls to prevent actual downloads
+        allow_any_instance_of(Object).to receive(:system).and_return(true)
 
-      # Run the task
-      # Task exits early in dry run mode
-      expect do
-        Rake::Task["data:import_asset"].invoke
-      end.to raise_error(SystemExit)
+        # Run the task
+        # Task exits early in dry run mode
+        expect do
+          Rake::Task["data:import_asset"].invoke
+        end.to raise_error(SystemExit)
 
-      # Reset task for next run
-      Rake::Task["data:import_asset"].reenable
+        # Reset task for next run
+        Rake::Task["data:import_asset"].reenable
 
-      # Verify no data was imported
-      expect(Stock.count).to eq(initial_count)
-      expect(Asset.find_by_symbol("TEST")).to be_nil
+        # Verify no data was imported
+        expect(Stock.count).to eq(initial_count)
+        expect(Asset.find_by_symbol("TEST")).to be_nil
+      end
     end
 
-    it "does not import data when DRY_RUN=true with CSV file" do
-      initial_count = Stock.count
+    context "when DRY_RUN=true with CSV file" do
+      it "does not import data" do
+        initial_count = Stock.count
 
-      # Create a test CSV file
-      test_csv = Rails.root.join("test_dry_run.csv")
-      CSV.open(test_csv, "w") do |csv|
-        csv << ["Date", "Open", "High", "Low", "Close", "Volume", "Dividends", "Stock Splits"]
-        csv << %w[2024-01-01 100 110 95 105 1000 0 0]
+        # Create a test CSV file
+        test_csv = Rails.root.join("test_dry_run.csv")
+        CSV.open(test_csv, "w") do |csv|
+          csv << ["Date", "Open", "High", "Low", "Close", "Volume", "Dividends", "Stock Splits"]
+          csv << %w[2024-01-01 100 110 95 105 1000 0 0]
+        end
+
+        # Set up environment for dry run
+        ENV["DRY_RUN"] = "true"
+        ENV["CSV_FILE"] = "test_dry_run.csv"
+        ENV["SYMBOL"] = "TEST"
+        ENV["NAME"] = "Test Company"
+
+        # Run the task
+        # Task exits early in dry run mode
+        expect do
+          Rake::Task["data:import_asset"].invoke
+        end.to raise_error(SystemExit)
+
+        # Reset task for next run
+        Rake::Task["data:import_asset"].reenable
+
+        # Clean up test file
+        FileUtils.rm_f(test_csv)
+
+        # Verify no data was imported
+        expect(Stock.count).to eq(initial_count)
+        expect(Asset.find_by_symbol("TEST")).to be_nil
       end
-
-      # Set up environment for dry run
-      ENV["DRY_RUN"] = "true"
-      ENV["CSV_FILE"] = "test_dry_run.csv"
-      ENV["SYMBOL"] = "TEST"
-      ENV["NAME"] = "Test Company"
-
-      # Run the task
-      # Task exits early in dry run mode
-      expect do
-        Rake::Task["data:import_asset"].invoke
-      end.to raise_error(SystemExit)
-
-      # Reset task for next run
-      Rake::Task["data:import_asset"].reenable
-
-      # Clean up test file
-      FileUtils.rm_f(test_csv)
-
-      # Verify no data was imported
-      expect(Stock.count).to eq(initial_count)
-      expect(Asset.find_by_symbol("TEST")).to be_nil
     end
 
-    it "imports data when DRY_RUN=false (normal mode)" do
-      initial_count = Stock.count
+    context "when DRY_RUN=false (normal mode)" do
+      it "imports data" do
+        initial_count = Stock.count
 
-      # Create a test CSV file
-      test_csv = Rails.root.join("test_normal_import.csv")
-      CSV.open(test_csv, "w") do |csv|
-        csv << ["Date", "Open", "High", "Low", "Close", "Volume", "Dividends", "Stock Splits"]
-        csv << %w[2024-01-01 100 110 95 105 1000 0 0]
+        # Create a test CSV file
+        test_csv = Rails.root.join("test_normal_import.csv")
+        CSV.open(test_csv, "w") do |csv|
+          csv << ["Date", "Open", "High", "Low", "Close", "Volume", "Dividends", "Stock Splits"]
+          csv << %w[2024-01-01 100 110 95 105 1000 0 0]
+        end
+
+        # Set up environment for normal import
+        ENV["DRY_RUN"] = "false"
+        ENV["CSV_FILE"] = "test_normal_import.csv"
+        ENV["SYMBOL"] = "TEST"
+        ENV["NAME"] = "Test Company"
+
+        # Run the task (should not exit early)
+        Rake::Task["data:import_asset"].invoke
+
+        # Reset task for next run
+        Rake::Task["data:import_asset"].reenable
+
+        # Clean up test file
+        FileUtils.rm_f(test_csv)
+
+        # Verify data was imported
+        expect(Stock.count).to eq(initial_count + 1)
+        expect(Asset.find_by_symbol("TEST")).to be_present
+
+        # Clean up imported data
+        Stock.where(symbol: "TEST").destroy_all
       end
-
-      # Set up environment for normal import
-      ENV["DRY_RUN"] = "false"
-      ENV["CSV_FILE"] = "test_normal_import.csv"
-      ENV["SYMBOL"] = "TEST"
-      ENV["NAME"] = "Test Company"
-
-      # Run the task (should not exit early)
-      Rake::Task["data:import_asset"].invoke
-
-      # Reset task for next run
-      Rake::Task["data:import_asset"].reenable
-
-      # Clean up test file
-      FileUtils.rm_f(test_csv)
-
-      # Verify data was imported
-      expect(Stock.count).to eq(initial_count + 1)
-      expect(Asset.find_by_symbol("TEST")).to be_present
-
-      # Clean up imported data
-      Stock.where(symbol: "TEST").destroy_all
     end
   end
 end

@@ -49,8 +49,10 @@ RSpec.shared_examples "an asset subclass" do |factory_name, expected_category|
       expect(described_class.search("fin")).to include(asset)
     end
 
-    it "returns empty when no match" do
-      expect(described_class.search("zzznomatch")).to be_empty
+    context "when no match" do
+      it "returns empty" do
+        expect(described_class.search("zzznomatch")).to be_empty
+      end
     end
   end
 

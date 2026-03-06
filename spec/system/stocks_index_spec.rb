@@ -52,13 +52,15 @@ RSpec.describe "Stocks Index", type: :system do
       expect(page).to have_css(".negative", text: "-3.33%")
     end
 
-    it "displays placeholder when no stock values exist" do
-      create(:stock, symbol: "AAPL", name: "Apple Inc.")
+    context "when no stock values exist" do
+      it "displays placeholder" do
+        create(:stock, symbol: "AAPL", name: "Apple Inc.")
 
-      visit instruments_path
+        visit instruments_path
 
-      within "tr", text: "AAPL" do
-        expect(page).to have_css(".text-muted", text: "—", count: 2) # Price and change placeholders
+        within "tr", text: "AAPL" do
+          expect(page).to have_css(".text-muted", text: "—", count: 2) # Price and change placeholders
+        end
       end
     end
   end
@@ -85,16 +87,18 @@ RSpec.describe "Stocks Index", type: :system do
       end
     end
 
-    it "filters stocks by category when pill is clicked" do
-      create(:stock, symbol: "AAPL")
-      create(:crypto, symbol: "BTC")
+    context "when pill is clicked" do
+      it "filters stocks by category" do
+        create(:stock, symbol: "AAPL")
+        create(:crypto, symbol: "BTC")
 
-      visit instruments_path
-      click_link "Crypto"
+        visit instruments_path
+        click_link "Crypto"
 
-      expect(page).to have_text("BTC")
-      expect(page).not_to have_text("AAPL")
-      expect(page).to have_css(".category-pill-active", text: "Crypto")
+        expect(page).to have_text("BTC")
+        expect(page).not_to have_text("AAPL")
+        expect(page).to have_css(".category-pill-active", text: "Crypto")
+      end
     end
   end
 
@@ -118,60 +122,68 @@ RSpec.describe "Stocks Index", type: :system do
       expect(page).not_to have_text("MSFT")
     end
 
-    it "preserves category when searching" do
-      create(:crypto, symbol: "BTC", name: "Bitcoin")
+    context "when searching" do
+      it "preserves category" do
+        create(:crypto, symbol: "BTC", name: "Bitcoin")
 
-      visit instruments_path
-      click_link "Crypto"
+        visit instruments_path
+        click_link "Crypto"
 
-      fill_in "search", with: "bitcoin"
-      click_button "Search"
+        fill_in "search", with: "bitcoin"
+        click_button "Search"
 
-      expect(page).to have_css(".category-pill-active", text: "Crypto")
-      expect(page).to have_text("BTC")
+        expect(page).to have_css(".category-pill-active", text: "Crypto")
+        expect(page).to have_text("BTC")
+      end
     end
 
-    it "preserves search when changing category" do
-      create(:stock, symbol: "AAPL", name: "Apple")
-      create(:crypto, symbol: "APPL.X", name: "Apple Token")
+    context "when changing category" do
+      it "preserves search" do
+        create(:stock, symbol: "AAPL", name: "Apple")
+        create(:crypto, symbol: "APPL.X", name: "Apple Token")
 
-      visit instruments_path
+        visit instruments_path
 
-      fill_in "search", with: "apple"
-      click_button "Search"
+        fill_in "search", with: "apple"
+        click_button "Search"
 
-      click_link "Crypto"
+        click_link "Crypto"
 
-      expect(page).to have_field("search", with: "apple")
-      expect(page).to have_text("APPL.X")
-      expect(page).not_to have_text("AAPL")
+        expect(page).to have_field("search", with: "apple")
+        expect(page).to have_text("APPL.X")
+        expect(page).not_to have_text("AAPL")
+      end
     end
   end
 
   describe "empty state" do
-    it "displays empty state when no stocks match search" do
-      create(:stock, symbol: "AAPL", name: "Apple")
+    context "when no stocks match search" do
+      it "displays empty state" do
+        create(:stock, symbol: "AAPL", name: "Apple")
 
-      visit instruments_path
+        visit instruments_path
 
-      fill_in "search", with: "xyz123"
-      click_button "Search"
+        fill_in "search", with: "xyz123"
+        click_button "Search"
 
-      expect(page).to have_css(".empty-state")
-      expect(page).to have_text("No assets found")
-      expect(page).to have_text('No assets match your search "xyz123"')
-      expect(page).to have_link("Show all assets")
+        expect(page).to have_css(".empty-state")
+        expect(page).to have_text("No assets found")
+        expect(page).to have_text('No assets match your search "xyz123"')
+        expect(page).to have_link("Show all assets")
+      end
     end
 
-    it "displays empty state when no stocks in category" do
-      create(:stock, symbol: "AAPL")
+    context "when no stocks in category" do
+      it "displays empty state" do
+        create(:stock, symbol: "AAPL")
 
-      visit instruments_path
-      click_link "Crypto"
+        visit instruments_path
+        click_link "Crypto"
 
-      expect(page).to have_css(".empty-state")
-      expect(page).to have_text("No assets found")
-      expect(page).to have_text("No assets match the Crypto category")
+        expect(page).to have_css(".empty-state")
+        expect(page).to have_text("No assets found")
+        expect(page).to have_text("No assets match the Crypto category")
+      end
     end
 
     it "displays empty state for combined search and category with no matches" do

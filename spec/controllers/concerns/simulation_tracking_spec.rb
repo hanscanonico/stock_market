@@ -16,9 +16,11 @@ RSpec.describe SimulationTracking, type: :controller do
   end
 
   describe "#simulation_count" do
-    it "returns 0 when no cookie is set" do
-      get :index
-      expect(controller.simulation_count).to eq(0)
+    context "when no cookie is set" do
+      it "returns 0" do
+        get :index
+        expect(controller.simulation_count).to eq(0)
+      end
     end
 
     it "returns count from cookie" do
@@ -31,98 +33,118 @@ RSpec.describe SimulationTracking, type: :controller do
       expect(controller.simulation_count).to eq(3)
     end
 
-    it "returns 0 when cookie date is different from today" do
-      cookies[:investment_simulation_count] = {
-        count: 5,
-        date: Date.yesterday.to_s
-      }.to_json
+    context "when cookie date is different from today" do
+      it "returns 0" do
+        cookies[:investment_simulation_count] = {
+          count: 5,
+          date: Date.yesterday.to_s
+        }.to_json
 
-      get :index
-      expect(controller.simulation_count).to eq(0)
+        get :index
+        expect(controller.simulation_count).to eq(0)
+      end
     end
 
-    it "returns 0 when cookie is invalid JSON" do
-      cookies[:investment_simulation_count] = "invalid json"
+    context "when cookie is invalid JSON" do
+      it "returns 0" do
+        cookies[:investment_simulation_count] = "invalid json"
 
-      get :index
-      expect(controller.simulation_count).to eq(0)
+        get :index
+        expect(controller.simulation_count).to eq(0)
+      end
     end
   end
 
   describe "#simulation_limit_reached?" do
     context "when user is anonymous" do
-      it "returns false when count is below limit" do
-        cookies[:investment_simulation_count] = {
-          count: 3,
-          date: Date.current.to_s
-        }.to_json
+      context "when count is below limit" do
+        it "returns false" do
+          cookies[:investment_simulation_count] = {
+            count: 3,
+            date: Date.current.to_s
+          }.to_json
 
-        get :index
-        expect(controller.simulation_limit_reached?).to eq(false)
+          get :index
+          expect(controller.simulation_limit_reached?).to eq(false)
+        end
       end
 
-      it "returns true when count is at limit" do
-        cookies[:investment_simulation_count] = {
-          count: 5,
-          date: Date.current.to_s
-        }.to_json
+      context "when count is at limit" do
+        it "returns true" do
+          cookies[:investment_simulation_count] = {
+            count: 5,
+            date: Date.current.to_s
+          }.to_json
 
-        get :index
-        expect(controller.simulation_limit_reached?).to eq(true)
+          get :index
+          expect(controller.simulation_limit_reached?).to eq(true)
+        end
       end
 
-      it "returns true when count exceeds limit" do
-        cookies[:investment_simulation_count] = {
-          count: 10,
-          date: Date.current.to_s
-        }.to_json
+      context "when count exceeds limit" do
+        it "returns true" do
+          cookies[:investment_simulation_count] = {
+            count: 10,
+            date: Date.current.to_s
+          }.to_json
 
-        get :index
-        expect(controller.simulation_limit_reached?).to eq(true)
+          get :index
+          expect(controller.simulation_limit_reached?).to eq(true)
+        end
       end
 
-      it "returns false when count is 0" do
-        get :index
-        expect(controller.simulation_limit_reached?).to eq(false)
+      context "when count is 0" do
+        it "returns false" do
+          get :index
+          expect(controller.simulation_limit_reached?).to eq(false)
+        end
       end
     end
   end
 
   describe "#remaining_simulations" do
     context "when user is anonymous" do
-      it "returns remaining count when under limit" do
-        cookies[:investment_simulation_count] = {
-          count: 3,
-          date: Date.current.to_s
-        }.to_json
+      context "when under limit" do
+        it "returns remaining count" do
+          cookies[:investment_simulation_count] = {
+            count: 3,
+            date: Date.current.to_s
+          }.to_json
 
-        get :index
-        expect(controller.remaining_simulations).to eq(2)
+          get :index
+          expect(controller.remaining_simulations).to eq(2)
+        end
       end
 
-      it "returns 0 when at limit" do
-        cookies[:investment_simulation_count] = {
-          count: 5,
-          date: Date.current.to_s
-        }.to_json
+      context "when at limit" do
+        it "returns 0" do
+          cookies[:investment_simulation_count] = {
+            count: 5,
+            date: Date.current.to_s
+          }.to_json
 
-        get :index
-        expect(controller.remaining_simulations).to eq(0)
+          get :index
+          expect(controller.remaining_simulations).to eq(0)
+        end
       end
 
-      it "returns 0 when over limit" do
-        cookies[:investment_simulation_count] = {
-          count: 10,
-          date: Date.current.to_s
-        }.to_json
+      context "when over limit" do
+        it "returns 0" do
+          cookies[:investment_simulation_count] = {
+            count: 10,
+            date: Date.current.to_s
+          }.to_json
 
-        get :index
-        expect(controller.remaining_simulations).to eq(0)
+          get :index
+          expect(controller.remaining_simulations).to eq(0)
+        end
       end
 
-      it "returns 5 when count is 0" do
-        get :index
-        expect(controller.remaining_simulations).to eq(5)
+      context "when count is 0" do
+        it "returns 5" do
+          get :index
+          expect(controller.remaining_simulations).to eq(5)
+        end
       end
     end
   end
