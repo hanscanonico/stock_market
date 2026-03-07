@@ -62,7 +62,13 @@ class AssetsController < ApplicationController
 
   def load_display_currency
     requested = show_params[:display_currency].to_s.upcase
-    available = CurrencyConverter.available_target_currencies(@asset.currency)
+
+    available = if @comparison_asset
+                  CurrencyConverter.available_common_currencies(@asset.currency, @comparison_asset.currency)
+                else
+                  CurrencyConverter.available_target_currencies(@asset.currency)
+                end
+
     @display_currency = available.include?(requested) ? requested : @asset.currency
     @available_currencies = available
   end
@@ -91,11 +97,16 @@ class AssetsController < ApplicationController
 
   def build_chart_options
     title = build_chart_title
-    unit = ApplicationHelper::CURRENCY_UNITS.fetch(@display_currency, @display_currency)
+    y_axis_label = if @comparison_asset
+                     "Performance (%)"
+                   else
+                     unit = ApplicationHelper::CURRENCY_UNITS.fetch(@display_currency, @display_currency)
+                     "Price (#{unit})"
+                   end
     @chart_options = ChartOptionsBuilder.call(
       type: :stock_price,
       title: title,
-      y_axis_label: "Price (#{unit})",
+      y_axis_label: y_axis_label,
       begin_at_zero: false,
       enable_zoom: true
     )

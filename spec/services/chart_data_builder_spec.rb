@@ -54,7 +54,6 @@ RSpec.describe ChartDataBuilder do
       end
 
       it "only includes dates where both stocks have values" do
-        # Create stock values with different dates
         main_values = [
           create(:stock_value, asset: stock, date: 3.days.ago, close: 150.0),
           create(:stock_value, asset: stock, date: 2.days.ago, close: 151.0),
@@ -75,8 +74,88 @@ RSpec.describe ChartDataBuilder do
         expect(result[:labels].length).to eq(2)
         expect(result[:labels]).to eq([2.days.ago.to_date.strftime("%Y-%m-%d"),
                                        1.day.ago.to_date.strftime("%Y-%m-%d")])
-        expect(result[:datasets].first[:data]).to eq([151.0, 152.0])
-        expect(result[:datasets].second[:data]).to eq([301.0, 302.0])
+        # Normalized: first common date = 0%, second = % change from first
+        expect(result[:datasets].first[:data].first).to be_within(0.001).of(0.0)
+        expect(result[:datasets].first[:data].second).to be_within(0.001).of(((152.0 / 151.0) - 1) * 100)
+        expect(result[:datasets].second[:data].first).to be_within(0.001).of(0.0)
+        expect(result[:datasets].second[:data].second).to be_within(0.001).of(((302.0 / 301.0) - 1) * 100)
+      end
+
+      it "normalizes both datasets to 0% on the first common date" do
+        result = described_class.new(
+          asset: stock,
+          asset_values: asset_values,
+          comparison_asset: comparison_stock,
+          comparison_asset_values: comparison_stock_values
+        ).call
+
+        expect(result[:datasets].first[:data].first).to be_within(0.001).of(0.0)
+        expect(result[:datasets].second[:data].first).to be_within(0.001).of(0.0)
+      end
+
+      it "computes correct % change values" do
+        main_values = [
+          create(:stock_value, asset: stock, date: 3.days.ago, close: 100.0),
+          create(:stock_value, asset: stock, date: 2.days.ago, close: 110.0),
+          create(:stock_value, asset: stock, date: 1.day.ago, close: 120.0)
+        ]
+        comparison_values = [
+          create(:stock_value, asset: comparison_stock, date: 3.days.ago, close: 200.0),
+          create(:stock_value, asset: comparison_stock, date: 2.days.ago, close: 200.0),
+          create(:stock_value, asset: comparison_stock, date: 1.day.ago, close: 200.0)
+        ]
+
+        result = described_class.new(
+          asset: stock,
+          asset_values: main_values,
+          comparison_asset: comparison_stock,
+          comparison_asset_values: comparison_values
+        ).call
+
+        result[:datasets].first[:data].zip([0.0, 10.0, 20.0]).each do |actual, expected|
+          expect(actual).to be_within(0.001).of(expected)
+        end
+        expect(result[:datasets].second[:data]).to all(be_within(0.001).of(0.0))
+      end
+
+      context "with a zero first price" do
+        it "returns all nil values" do
+          # Bypass DB to test normalize_to_percent with zero — use a struct-like object
+          zero_value = Struct.new(:date, :close).new(3.days.ago.to_date, 0.0)
+          nonzero_value = Struct.new(:date, :close).new(2.days.ago.to_date, 10.0)
+          comparison_value1 = Struct.new(:date, :close).new(3.days.ago.to_date, 100.0)
+          comparison_value2 = Struct.new(:date, :close).new(2.days.ago.to_date, 110.0)
+
+          result = described_class.new(
+            asset: stock,
+            asset_values: [zero_value, nonzero_value],
+            comparison_asset: comparison_stock,
+            comparison_asset_values: [comparison_value1, comparison_value2]
+          ).call
+
+          expect(result[:datasets].first[:data]).to eq([nil, nil])
+        end
+      end
+
+      context "with only one common date" do
+        it "returns [0.0] for both datasets" do
+          main_values = [
+            create(:stock_value, asset: stock, date: 1.day.ago, close: 150.0)
+          ]
+          comparison_values = [
+            create(:stock_value, asset: comparison_stock, date: 1.day.ago, close: 300.0)
+          ]
+
+          result = described_class.new(
+            asset: stock,
+            asset_values: main_values,
+            comparison_asset: comparison_stock,
+            comparison_asset_values: comparison_values
+          ).call
+
+          expect(result[:datasets].first[:data]).to eq([0.0])
+          expect(result[:datasets].second[:data]).to eq([0.0])
+        end
       end
     end
 

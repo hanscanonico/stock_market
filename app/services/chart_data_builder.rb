@@ -24,9 +24,13 @@ class ChartDataBuilder
   def build_comparison_chart_data
     filtered_data = filter_to_common_dates
     labels = filtered_data[:dates].map { |date| date.strftime("%Y-%m-%d") }
+
+    main_pct       = normalize_to_percent(filtered_data[:main_prices])
+    comparison_pct = normalize_to_percent(filtered_data[:comparison_prices])
+
     datasets = [
-      build_dataset(label: @asset.name, data: filtered_data[:main_prices], type: :main),
-      build_dataset(label: @comparison_asset.name, data: filtered_data[:comparison_prices], type: :comparison)
+      build_dataset(label: @asset.name, data: main_pct, type: :main),
+      build_dataset(label: @comparison_asset.name, data: comparison_pct, type: :comparison)
     ]
 
     { labels: labels, datasets: datasets }
@@ -39,6 +43,13 @@ class ChartDataBuilder
     ]
 
     { labels: labels, datasets: datasets }
+  end
+
+  def normalize_to_percent(prices)
+    first_price = prices.first
+    return prices.map { nil } if first_price.nil? || first_price.zero?
+
+    prices.map { |price| ((price.to_f / first_price) - 1) * 100 }
   end
 
   def filter_to_common_dates

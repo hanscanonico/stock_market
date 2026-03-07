@@ -143,7 +143,7 @@ RSpec.describe "Stock Detail View", type: :feature do
       visit instrument_path(stock, compare_with: comparison_stock.symbol)
 
       expect(page).to have_content("Performance Difference:")
-      expect(page).to have_content("Current Price Difference:")
+      expect(page).not_to have_content("Current Price Difference:")
     end
   end
 end

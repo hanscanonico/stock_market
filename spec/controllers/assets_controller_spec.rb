@@ -253,13 +253,14 @@ RSpec.describe AssetsController, type: :controller do
         main_dataset = chart_data[:datasets].first
         expect(main_dataset[:label]).to eq(stock.name)
         expect(main_dataset[:borderColor]).to eq("rgb(75, 192, 192)")
-        expect(main_dataset[:data]).to eq([150.0, 151.0, 152.0])
+        # Normalized to % from first common date
+        expect(main_dataset[:data].first).to be_within(0.001).of(0.0)
 
         # Comparison stock dataset
         comparison_dataset = chart_data[:datasets].second
         expect(comparison_dataset[:label]).to eq(comparison_asset.name)
         expect(comparison_dataset[:borderColor]).to eq("rgb(255, 99, 132)")
-        expect(comparison_dataset[:data]).to eq([300.0, 301.0, 302.0])
+        expect(comparison_dataset[:data].first).to be_within(0.001).of(0.0)
       end
 
       it "sets chart title with comparison" do

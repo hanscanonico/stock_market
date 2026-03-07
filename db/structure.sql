@@ -1,4 +1,4 @@
-\restrict GoselBgibsVrgYPyWMV1ghDxdWF39p2mKBqbVrAusjhfUhIzGfEAF9EaIcK1eg0
+\restrict TdDCmqY8EAh8NQSSLFI9YpujdXJ5qcpKbVGeilULWidEqWNzHv2UWh7hA2gcfZf
 
 -- Dumped from database version 14.19 (Homebrew)
 -- Dumped by pg_dump version 17.6 (Homebrew)
@@ -868,6 +868,13 @@ CREATE UNIQUE INDEX index_etfs_on_symbol ON public.etfs USING btree (symbol);
 
 
 --
+-- Name: index_foreign_exchanges_on_base_currency; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_foreign_exchanges_on_base_currency ON public.foreign_exchanges USING btree (base_currency);
+
+
+--
 -- Name: index_foreign_exchanges_on_current_price_date; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -886,6 +893,13 @@ CREATE INDEX index_foreign_exchanges_on_last_synced_at ON public.foreign_exchang
 --
 
 CREATE INDEX index_foreign_exchanges_on_lower_name ON public.foreign_exchanges USING btree (lower((name)::text));
+
+
+--
+-- Name: index_foreign_exchanges_on_quote_currency; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_foreign_exchanges_on_quote_currency ON public.foreign_exchanges USING btree (quote_currency);
 
 
 --
@@ -1011,11 +1025,12 @@ CREATE INDEX index_users_on_role ON public.users USING btree (role);
 -- PostgreSQL database dump complete
 --
 
-\unrestrict GoselBgibsVrgYPyWMV1ghDxdWF39p2mKBqbVrAusjhfUhIzGfEAF9EaIcK1eg0
+\unrestrict TdDCmqY8EAh8NQSSLFI9YpujdXJ5qcpKbVGeilULWidEqWNzHv2UWh7hA2gcfZf
 
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260307000001'),
 ('20260226000001'),
 ('20260222000003'),
 ('20260222000001'),

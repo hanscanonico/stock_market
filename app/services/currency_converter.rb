@@ -28,6 +28,12 @@ class CurrencyConverter
     ([from_currency] + via_quote + via_base).uniq.compact.sort
   end
 
+  def self.available_common_currencies(currency_a, currency_b)
+    currencies_a = available_target_currencies(currency_a)
+    currencies_b = available_target_currencies(currency_b)
+    (currencies_a & currencies_b).sort
+  end
+
   private
 
   def convert_values(fx_rates)

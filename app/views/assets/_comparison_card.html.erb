@@ -34,14 +34,6 @@
             </span>
           </div>
         </div>
-        <div class="comparison-stat-item flex flex-between items-center">
-          <div class="comparison-stat-label"><%= t("assets.show.comparison.price_difference") %></div>
-          <div class="comparison-stat-value">
-            <span class="<%= comparison_value_class(@comparison_stats[:difference][:price]) %>">
-              <%= formatted_price_difference(@comparison_stats[:difference][:price], @display_currency) %>
-            </span>
-          </div>
-        </div>
       </div>
 
       <% if show_comparison_winner?(@comparison_stats) %>

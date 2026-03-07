@@ -130,6 +130,47 @@ RSpec.describe CurrencyConverter do
     end
   end
 
+  describe ".available_common_currencies" do
+    before do
+      create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
+      create(:foreign_exchange, base_currency: "GBP", quote_currency: "USD")
+      create(:foreign_exchange, base_currency: "USD", quote_currency: "JPY")
+    end
+
+    it "returns the sorted intersection of both assets' available currencies" do
+      # USD can reach: USD, EUR, GBP, JPY
+      # EUR can reach: EUR, USD (via EURUSD pair)
+      result = described_class.available_common_currencies("USD", "EUR")
+      expect(result).to eq(%w[EUR USD])
+    end
+
+    it "is symmetric (argument order doesn't matter)" do
+      result_ab = described_class.available_common_currencies("USD", "EUR")
+      result_ba = described_class.available_common_currencies("EUR", "USD")
+      expect(result_ab).to eq(result_ba)
+    end
+
+    context "with the same currency on both sides (USD+USD)" do
+      it "always includes the native currency" do
+        result = described_class.available_common_currencies("USD", "USD")
+        expect(result).to include("USD")
+      end
+
+      it "returns all shared currencies" do
+        result = described_class.available_common_currencies("USD", "USD")
+        expect(result).to include("USD", "EUR", "GBP", "JPY")
+      end
+    end
+
+    context "with no shared FX pairs between the two currencies" do
+      it "returns an empty array" do
+        create(:foreign_exchange, base_currency: "CHF", quote_currency: "NOK")
+        result = described_class.available_common_currencies("CHF", "EUR")
+        expect(result).to eq([])
+      end
+    end
+  end
+
   describe ".available_target_currencies" do
     before do
       create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
