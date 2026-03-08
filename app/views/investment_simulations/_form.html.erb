@@ -2,7 +2,7 @@
      data-controller="asset-category-filter"
      data-asset-category-filter-assets-value="<%= @assets.map { |a| { symbol: a.symbol, name: a.processed_name, category: a.category } }.to_json %>">
   <h2><%= t("investment_simulations.form.heading") %></h2>
-  <%= form_with url: investment_simulations_path, method: :get, class: "simulation-form", data: { turbo_frame: "simulation_results", controller: "quick-select" } do |f| %>
+  <%= form_with url: investment_simulations_path, method: :get, class: "simulation-form", data: { controller: "quick-select" } do |f| %>
     <%= render "shared/category_filter_pills" %>
     <div class="form-row flex flex-wrap gap-6">
       <div class="form-group">
@@ -51,6 +51,11 @@
             <%= link_to t("investment_simulations.form.sign_up_cta"), new_user_registration_path %>
           </p>
         <% end %>
+      </div>
+    <% end %>
+    <% if @simulation_error %>
+      <div class="alert alert-error mt-4">
+        <%= t("investment_simulations.errors.#{@simulation_error}") %>
       </div>
     <% end %>
     <% if simulation_limit_reached? %>

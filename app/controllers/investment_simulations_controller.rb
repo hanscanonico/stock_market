@@ -17,6 +17,7 @@ class InvestmentSimulationsController < ApplicationController
     run_simulation
     handle_guest_tracking
     prepare_chart_data
+    @simulation_error = simulation_error_reason if @result.nil?
   end
 
   private
@@ -129,5 +130,13 @@ class InvestmentSimulationsController < ApplicationController
 
   def handle_guest_tracking
     increment_simulation_count if @result.present? && !user_signed_in?
+  end
+
+  def simulation_error_reason
+    return :no_amount unless @amount.present? && @amount.positive?
+    return :no_start_date if @start_date.blank?
+    return :start_after_end if @start_date > (@end_date || Date.current)
+
+    :no_data
   end
 end
