@@ -78,6 +78,7 @@ export default class extends Controller {
     const filteredAssets = assets || this.getFilteredAssets()
     const currentValue = this.mainSelectTarget.value
     const select = this.mainSelectTarget
+    const blankText = select.querySelector('option[value=""]')?.text || ""
 
     // Clear existing options
     select.innerHTML = ""
@@ -85,7 +86,7 @@ export default class extends Controller {
     // Add blank option
     const blankOption = document.createElement("option")
     blankOption.value = ""
-    blankOption.text = "Choose an asset..."
+    blankOption.text = blankText
     select.appendChild(blankOption)
 
     // Add filtered asset options
@@ -112,6 +113,7 @@ export default class extends Controller {
     const currentValue = this.comparisonSelectTarget.value
     const mainValue = this.hasMainSelectTarget ? this.mainSelectTarget.value : null
     const select = this.comparisonSelectTarget
+    const blankText = select.querySelector('option[value=""]')?.text || ""
 
     // Clear existing options
     select.innerHTML = ""
@@ -119,7 +121,7 @@ export default class extends Controller {
     // Add blank option
     const blankOption = document.createElement("option")
     blankOption.value = ""
-    blankOption.text = "None"
+    blankOption.text = blankText
     select.appendChild(blankOption)
 
     // Add filtered asset options, excluding the main selection
