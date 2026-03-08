@@ -1,30 +1,29 @@
 <%= form_with url: instrument_path(symbol: ERB::Util.url_encode(@asset.symbol)), method: :get, class: "date-filter-form", data: { turbo_frame: "asset_content", controller: "quick-select" } do |f| %>
   <div class="filter-section flex flex-col gap-5">
-    <div class="date-inputs flex items-end flex-wrap gap-6">
+    <div class="date-inputs flex items-end flex-wrap gap-6"
+         data-controller="asset-category-filter"
+         data-asset-category-filter-assets-value="<%= @assets_for_filter %>"
+         data-asset-category-filter-native-currencies-label-value="<%= t("assets.show.date_filter.native_currencies") %>">
       <%= date_input_field form: f, field_name: :start_date, label_text: t("assets.show.date_filter.start_date"), value: @start_date %>
       <%= date_input_field form: f, field_name: :end_date, label_text: t("assets.show.date_filter.end_date"), value: @end_date %>
-      <div class="date-input-group"
-           data-controller="asset-category-filter"
-           data-asset-category-filter-assets-value="<%= @assets.map { |a| { symbol: a.symbol, name: a.processed_name, category: a.category } }.to_json %>">
+      <div class="date-input-group">
         <%= f.label :compare_with, t("assets.show.date_filter.compare_with"), class: "form-label" %>
         <%= render "shared/category_filter_pills" %>
         <%= f.select :compare_with,
             options_from_collection_for_select(@assets, :symbol, :processed_name, @compare_with_symbol),
             { include_blank: t("assets.show.date_filter.none") },
-            { class: "form-select compare-select", data: { asset_category_filter_target: "comparisonSelect" } } %>
+            { class: "form-select compare-select", data: { asset_category_filter_target: "comparisonSelect", action: "change->asset-category-filter#comparisonChanged" } } %>
       </div>
       <% if @available_currencies.size > 1 %>
         <div class="date-input-group">
           <%= f.label :display_currency, t("assets.show.date_filter.display_currency"), class: "form-label" %>
           <%= f.select :display_currency,
-              options_for_select(
-                @available_currencies.map { |c| ["#{ApplicationHelper::CURRENCY_UNITS.fetch(c, c)} #{c}", c] },
-                @display_currency
-              ),
+              options_for_select(@currency_options, @display_currency.to_s),
               {},
-              { class: "form-select" } %>
+              { class: "form-select", data: { asset_category_filter_target: "currencySelect" } } %>
         </div>
       <% end %>
+      <%= hidden_field_tag :comparison_mode, "1" if @comparison_asset %>
       <%= f.submit t("assets.show.date_filter.apply"), class: "btn btn-primary" %>
     </div>
     <div class="quick-filters flex items-center flex-wrap gap-3">

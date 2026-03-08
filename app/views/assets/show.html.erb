@@ -10,11 +10,10 @@
     <%= link_to t("assets.show.back"), instruments_path, class: "btn btn-outline-secondary" %>
   </div>
 
-  <div class="date-filter-container">
-    <%= render "date_filter" %>
-  </div>
-
   <%= turbo_frame_tag "asset_content" do %>
+    <div class="date-filter-container">
+      <%= render "asset_show_form" %>
+    </div>
     <%= render "shared/chart", chart_data: @chart_data, chart_options: @chart_options, show_type_buttons: true, title: t("assets.show.price_chart") %>
     <%= render "comparison_card" %>
     <%= render "stats_grid" %>

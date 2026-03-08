@@ -263,6 +263,11 @@ RSpec.describe AssetsController, type: :controller do
         expect(comparison_dataset[:data].first).to be_within(0.001).of(0.0)
       end
 
+      it "defaults display_currency to nil" do
+        get :show, params: { symbol: stock.symbol, compare_with: comparison_asset.symbol }
+        expect(assigns(:display_currency)).to be_nil
+      end
+
       it "sets chart title with comparison" do
         get :show, params: { symbol: stock.symbol, compare_with: comparison_asset.symbol }
 

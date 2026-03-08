@@ -74,6 +74,7 @@ en:
         apply: "Apply"
         quick_select: "Quick Select:"
         display_currency: "Display in:"
+        native_currencies: "— (native currencies)"
       comparison:
         title: "Comparison: %{main} vs %{comparison}"
         performance_difference: "Performance Difference:"

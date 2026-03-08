@@ -71,6 +71,13 @@ RSpec.describe "Asset Comparison", type: :system do
           expect(page).to have_text("USD")
         end
       end
+
+      it "shows the native currencies option selected by default" do
+        visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
+
+        expect(page).to have_select(:display_currency,
+                                    selected: I18n.t("assets.show.date_filter.native_currencies"))
+      end
     end
 
     context "when no comparison is active" do

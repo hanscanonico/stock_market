@@ -27,7 +27,7 @@ class AssetsController < ApplicationController
   end
 
   def show_params
-    params.permit(:symbol, :start_date, :end_date, :compare_with, :display_currency)
+    params.permit(:symbol, :start_date, :end_date, :compare_with, :display_currency, :comparison_mode)
   end
 
   def load_data
@@ -50,6 +50,7 @@ class AssetsController < ApplicationController
     @end_date = parse_date(show_params[:end_date])
     @assets = AllAsset.where.not(id: @asset.id).order(:name)
     @asset_values = @asset.asset_values.by_date_range(@start_date, @end_date)
+    @assets_for_filter = @assets.map { |a| { symbol: a.symbol, name: a.processed_name, category: a.category } }.to_json
   end
 
   def load_comparison_data
@@ -69,20 +70,31 @@ class AssetsController < ApplicationController
                   CurrencyConverter.available_target_currencies(@asset.currency)
                 end
 
-    @display_currency = available.include?(requested) ? requested : @asset.currency
+    @display_currency = if @comparison_asset
+                          comparison_was_active = show_params[:comparison_mode] == "1"
+                          available.include?(requested) && comparison_was_active ? requested : nil
+                        else
+                          available.include?(requested) ? requested : @asset.currency
+                        end
     @available_currencies = available
+    @currency_options = build_currency_options(available)
+  end
+
+  def build_currency_options(currencies)
+    options = currencies.map { |c| ["#{ApplicationHelper::CURRENCY_UNITS.fetch(c, c)} #{c}", c] }
+    @comparison_asset ? [[I18n.t("assets.show.date_filter.native_currencies"), ""], *options] : options
   end
 
   def convert_all_values
     @converted_asset_values = CurrencyConverter.call(
       asset_values: @asset_values, source_currency: @asset.currency,
-      target_currency: @display_currency, start_date: @start_date, end_date: @end_date
+      target_currency: @display_currency || @asset.currency, start_date: @start_date, end_date: @end_date
     )
     return unless @comparison_asset && @comparison_asset_values.present?
 
     @converted_comparison_values = CurrencyConverter.call(
       asset_values: @comparison_asset_values, source_currency: @comparison_asset.currency,
-      target_currency: @display_currency, start_date: @start_date, end_date: @end_date
+      target_currency: @display_currency || @comparison_asset.currency, start_date: @start_date, end_date: @end_date
     )
   end
 

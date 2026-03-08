@@ -1,10 +1,11 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["pill", "mainSelect", "comparisonSelect"]
+  static targets = ["pill", "mainSelect", "comparisonSelect", "currencySelect"]
   static values = {
     assets: Array,
-    currentCategory: { type: String, default: "all" }
+    currentCategory: { type: String, default: "all" },
+    nativeCurrenciesLabel: { type: String, default: "—" }
   }
 
   connect() {
@@ -35,6 +36,27 @@ export default class extends Controller {
   mainAssetChanged() {
     // When main asset changes, rebuild comparison select to exclude it
     this.rebuildComparisonSelect()
+  }
+
+  comparisonChanged() {
+    if (!this.hasCurrencySelectTarget) return
+
+    const hasComparison = this.comparisonSelectTarget.value !== ""
+    const select = this.currencySelectTarget
+    const blankOption = select.querySelector('option[value=""]')
+
+    if (hasComparison) {
+      if (!blankOption) {
+        const option = document.createElement("option")
+        option.value = ""
+        option.text = this.nativeCurrenciesLabelValue
+        select.insertBefore(option, select.firstChild)
+      }
+      select.value = ""
+    } else {
+      if (blankOption) blankOption.remove()
+      if (select.options.length > 0) select.selectedIndex = 0
+    }
   }
 
   filterAssets() {
