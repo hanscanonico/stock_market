@@ -1,4 +1,4 @@
-\restrict TdDCmqY8EAh8NQSSLFI9YpujdXJ5qcpKbVGeilULWidEqWNzHv2UWh7hA2gcfZf
+\restrict MulX3TFPWXICeFMkVfOgGxgyCXxFVQP3zUQ4FWhuEzPhPwWiYlgKdd34l9tUGoQ
 
 -- Dumped from database version 14.19 (Homebrew)
 -- Dumped by pg_dump version 17.6 (Homebrew)
@@ -559,7 +559,8 @@ CREATE TABLE public.users (
     confirmed_at timestamp(6) without time zone,
     confirmation_sent_at timestamp(6) without time zone,
     unconfirmed_email character varying,
-    role character varying DEFAULT 'user'::character varying NOT NULL
+    role character varying DEFAULT 'user'::character varying NOT NULL,
+    plan character varying DEFAULT 'free'::character varying NOT NULL
 );
 
 
@@ -1025,11 +1026,12 @@ CREATE INDEX index_users_on_role ON public.users USING btree (role);
 -- PostgreSQL database dump complete
 --
 
-\unrestrict TdDCmqY8EAh8NQSSLFI9YpujdXJ5qcpKbVGeilULWidEqWNzHv2UWh7hA2gcfZf
+\unrestrict MulX3TFPWXICeFMkVfOgGxgyCXxFVQP3zUQ4FWhuEzPhPwWiYlgKdd34l9tUGoQ
 
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260308000001'),
 ('20260307000001'),
 ('20260226000001'),
 ('20260222000003'),

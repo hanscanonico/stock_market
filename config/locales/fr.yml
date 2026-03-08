@@ -234,6 +234,15 @@ fr:
       all: "Tout"
       label: "Sélection rapide :"
 
+  gates:
+    badge_pro: "Pro"
+    upgrade_link: "Passer à Pro"
+    signup_link: "Créer un compte gratuit"
+    history_limited: "L'accès invité est limité à 1 an d'historique."
+    compare_chart: "Inscrivez-vous pour comparer des actifs."
+    select_currency: "La conversion de devise est une fonctionnalité Pro."
+    compare_simulation: "La comparaison d'actifs en simulation est une fonctionnalité Pro."
+
   flash:
     admin:
       not_authorized: "Vous n'êtes pas autorisé à accéder à cette page."

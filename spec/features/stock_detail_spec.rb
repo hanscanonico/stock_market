@@ -7,6 +7,8 @@ RSpec.describe "Stock Detail View", type: :feature do
   let!(:stock_value1) { create(:stock_value, asset: stock, date: 3.days.ago, open: 100.0, high: 105.0, low: 95.0, close: 102.0) }
   let!(:stock_value2) { create(:stock_value, asset: stock, date: 2.days.ago, open: 102.0, high: 108.0, low: 100.0, close: 107.0) }
   let!(:stock_value3) { create(:stock_value, asset: stock, date: 1.day.ago, open: 107.0, high: 115.0, low: 105.0, close: 112.0) }
+  let(:free_user) { create(:user, confirmed_at: Time.current) }
+  let(:pro_user) { create(:user, :pro, confirmed_at: Time.current) }
 
   describe "viewing stock details" do
     it "displays stock name and symbol" do
@@ -67,6 +69,7 @@ RSpec.describe "Stock Detail View", type: :feature do
     end
 
     it "displays quick select buttons" do
+      login_as(free_user, scope: :user)
       visit instrument_path(stock)
 
       expect(page).to have_content("Quick Select:")
@@ -90,6 +93,7 @@ RSpec.describe "Stock Detail View", type: :feature do
       end
 
       before do
+        login_as(pro_user, scope: :user)
         create(:stock_value, asset: fx_pair, date: 3.days.ago.to_date, close: 1.1, open: 1.09, high: 1.11, low: 1.08)
       end
 
@@ -122,6 +126,8 @@ RSpec.describe "Stock Detail View", type: :feature do
     let!(:comparison_value1) { create(:stock_value, asset: comparison_stock, date: 3.days.ago, open: 200.0, high: 210.0, low: 190.0, close: 205.0) }
     let!(:comparison_value2) { create(:stock_value, asset: comparison_stock, date: 2.days.ago, open: 205.0, high: 220.0, low: 200.0, close: 215.0) }
     let!(:comparison_value3) { create(:stock_value, asset: comparison_stock, date: 1.day.ago, open: 215.0, high: 230.0, low: 210.0, close: 225.0) }
+
+    before { login_as(free_user, scope: :user) }
 
     it "displays comparison dropdown" do
       visit instrument_path(stock)

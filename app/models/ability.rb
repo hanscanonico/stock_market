@@ -15,8 +15,23 @@ class Ability
       can :access, :admin_panel
     end
 
-    return unless user.present? || simulation_count < DAILY_SIMULATION_LIMIT
+    if user
+      grant_registered_abilities(user)
+    elsif simulation_count < DAILY_SIMULATION_LIMIT
+      can :simulate, :investment
+    end
+  end
 
+  private
+
+  def grant_registered_abilities(user)
+    can :view_full_history, :asset
+    can :compare_chart, :asset
     can :simulate, :investment
+
+    return unless user.pro?
+
+    can :select_currency, :asset
+    can :compare_simulation, :investment
   end
 end

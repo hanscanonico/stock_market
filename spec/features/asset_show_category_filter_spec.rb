@@ -9,9 +9,12 @@ RSpec.describe "Asset Show Category Filter", type: :feature, js: true do
   let!(:crypto2) { create(:crypto, symbol: "ETH", name: "Ethereum") }
   let!(:index1) { create(:index, symbol: "^GSPC", name: "S&P 500") }
 
+  let(:free_user) { create(:user, confirmed_at: Time.current) }
+
   before do
     create(:stock_value, asset: stock1, date: 2.months.ago, close: 150.0)
     create(:stock_value, asset: stock2, date: 2.months.ago, close: 300.0)
+    login_as(free_user, scope: :user)
   end
 
   def visit_stock_show

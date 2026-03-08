@@ -7,6 +7,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable, :confirmable
 
   enum :role, { user: "user", admin: "admin" }, default: "user"
+  enum :plan, { free: "free", pro: "pro" }, default: "free"
 
   validates :role, inclusion: { in: roles.keys }
 end

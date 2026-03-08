@@ -10,6 +10,7 @@ class InvestmentSimulationsController < ApplicationController
   def index
     load_all_assets
     load_selected_asset
+    gate_simulation_comparison
 
     return unless @asset
 
@@ -84,6 +85,13 @@ class InvestmentSimulationsController < ApplicationController
       begin_at_zero: true,
       enable_zoom: false
     )
+  end
+
+  def gate_simulation_comparison
+    return unless @comparison_asset_symbol.present? && cannot?(:compare_simulation, :investment)
+
+    @comparison_locked = true
+    @comparison_asset_symbol = nil
   end
 
   def load_all_assets

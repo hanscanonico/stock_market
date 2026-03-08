@@ -32,8 +32,11 @@ class AssetsController < ApplicationController
 
   def load_data
     load_asset_data
+    gate_history
+    gate_comparison
     load_comparison_data
     load_display_currency
+    gate_currency
     convert_all_values
   end
 
@@ -42,6 +45,30 @@ class AssetsController < ApplicationController
     build_chart_options
     build_comparison_stats_if_needed
     build_price_statistics
+  end
+
+  def gate_history
+    return if can?(:view_full_history, :asset)
+
+    min_start = 1.year.ago.to_date
+    @start_date = [@start_date, min_start].max if @start_date
+    @start_date ||= min_start
+    @history_limited = true
+  end
+
+  def gate_comparison
+    return unless params[:compare_with].present? && cannot?(:compare_chart, :asset)
+
+    @comparison_locked = true
+    params[:compare_with] = nil
+  end
+
+  def gate_currency
+    return if can?(:select_currency, :asset)
+
+    @available_currencies = []
+    @currency_options = []
+    params[:display_currency] = nil
   end
 
   def load_asset_data

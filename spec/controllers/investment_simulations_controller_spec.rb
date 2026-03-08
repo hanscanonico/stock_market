@@ -96,10 +96,12 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
     end
 
     context "with comparison stock" do
+      let(:pro_user) { create(:user, :pro) }
       let(:main_stock) { create(:stock, name: "Main Stock") }
       let(:comparison_stock) { create(:stock, name: "Comparison Stock") }
 
       before do
+        sign_in pro_user
         create(:stock_value, asset: main_stock, date: 2.months.ago, close: 100.0)
         create(:stock_value, asset: main_stock, date: 1.month.ago, close: 110.0)
         create(:stock_value, asset: comparison_stock, date: 2.months.ago, close: 200.0)

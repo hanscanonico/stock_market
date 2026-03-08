@@ -8,11 +8,15 @@
       <%= date_input_field form: f, field_name: :end_date, label_text: t("assets.show.date_filter.end_date"), value: @end_date %>
       <div class="date-input-group">
         <%= f.label :compare_with, t("assets.show.date_filter.compare_with"), class: "form-label" %>
-        <%= render "shared/category_filter_pills" %>
-        <%= f.select :compare_with,
-            options_from_collection_for_select(@assets, :symbol, :processed_name, @compare_with_symbol),
-            { include_blank: t("assets.show.date_filter.none") },
-            { class: "form-select compare-select", data: { asset_category_filter_target: "comparisonSelect", action: "change->asset-category-filter#comparisonChanged" } } %>
+        <% if can?(:compare_chart, :asset) %>
+          <%= render "shared/category_filter_pills" %>
+          <%= f.select :compare_with,
+              options_from_collection_for_select(@assets, :symbol, :processed_name, @compare_with_symbol),
+              { include_blank: t("assets.show.date_filter.none") },
+              { class: "form-select compare-select", data: { asset_category_filter_target: "comparisonSelect", action: "change->asset-category-filter#comparisonChanged" } } %>
+        <% else %>
+          <%= render "shared/gate_notice", type: :signup, message: t("gates.compare_chart") %>
+        <% end %>
       </div>
       <% if @available_currencies.size > 1 %>
         <div class="date-input-group">
@@ -22,13 +26,18 @@
               {},
               { class: "form-select", data: { asset_category_filter_target: "currencySelect" } } %>
         </div>
+      <% elsif user_signed_in? && cannot?(:select_currency, :asset) %>
+        <%= render "shared/gate_notice", type: :upgrade, message: t("gates.select_currency") %>
       <% end %>
       <%= hidden_field_tag :comparison_mode, "1" if @comparison_asset %>
       <%= f.submit t("assets.show.date_filter.apply"), class: "btn btn-primary" %>
     </div>
+    <% if @history_limited %>
+      <%= render "shared/gate_notice", type: :signup, message: t("gates.history_limited") %>
+    <% end %>
     <div class="quick-filters flex items-center flex-wrap gap-3">
       <span class="quick-filter-label text-sm font-semibold"><%= t("assets.show.date_filter.quick_select") %></span>
-      <%= quick_select_buttons %>
+      <%= quick_select_buttons(max_period: @history_limited ? 1.year : nil) %>
     </div>
   </div>
 <% end %>

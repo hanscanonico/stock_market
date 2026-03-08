@@ -36,6 +36,70 @@ RSpec.describe Ability, type: :model do
     end
   end
 
+  describe "plan-gated asset abilities" do
+    context "when user is a free (registered) user" do
+      let(:user) { create(:user) }
+      let(:ability) { Ability.new(user) }
+
+      it "can view full history" do
+        expect(ability).to be_able_to(:view_full_history, :asset)
+      end
+
+      it "can compare chart" do
+        expect(ability).to be_able_to(:compare_chart, :asset)
+      end
+
+      it "cannot select currency" do
+        expect(ability).not_to be_able_to(:select_currency, :asset)
+      end
+
+      it "cannot compare simulation" do
+        expect(ability).not_to be_able_to(:compare_simulation, :investment)
+      end
+    end
+
+    context "when user is a pro user" do
+      let(:user) { create(:user, :pro) }
+      let(:ability) { Ability.new(user) }
+
+      it "can view full history" do
+        expect(ability).to be_able_to(:view_full_history, :asset)
+      end
+
+      it "can compare chart" do
+        expect(ability).to be_able_to(:compare_chart, :asset)
+      end
+
+      it "can select currency" do
+        expect(ability).to be_able_to(:select_currency, :asset)
+      end
+
+      it "can compare simulation" do
+        expect(ability).to be_able_to(:compare_simulation, :investment)
+      end
+    end
+
+    context "when user is a guest" do
+      let(:ability) { Ability.new(nil) }
+
+      it "cannot view full history" do
+        expect(ability).not_to be_able_to(:view_full_history, :asset)
+      end
+
+      it "cannot compare chart" do
+        expect(ability).not_to be_able_to(:compare_chart, :asset)
+      end
+
+      it "cannot select currency" do
+        expect(ability).not_to be_able_to(:select_currency, :asset)
+      end
+
+      it "cannot compare simulation" do
+        expect(ability).not_to be_able_to(:compare_simulation, :investment)
+      end
+    end
+  end
+
   describe "investment simulation permissions" do
     context "when user is logged in" do
       let(:user) { create(:user) }

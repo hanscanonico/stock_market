@@ -50,40 +50,10 @@ module ApplicationHelper
            field_value: value
   end
 
-  def quick_select_buttons
-    today = Date.current.iso8601
-
-    buttons = QUICK_SELECT_OPTIONS.map do |option|
-      content_tag(:button, option[:label],
-                  type: "button",
-                  class: "quick-btn",
-                  data: {
-                    action: "quick-select#select",
-                    start_date: option[:period].ago.to_date.iso8601,
-                    end_date: today
-                  })
-    end
-
-    # Add YTD
-    buttons << content_tag(:button, t("shared.quick_select.ytd"),
-                           type: "button",
-                           class: "quick-btn",
-                           data: {
-                             action: "quick-select#select",
-                             start_date: Date.current.beginning_of_year.iso8601,
-                             end_date: today
-                           })
-
-    # Add All (empty dates)
-    buttons << content_tag(:button, t("shared.quick_select.all"),
-                           type: "button",
-                           class: "quick-btn",
-                           data: {
-                             action: "quick-select#select",
-                             start_date: "",
-                             end_date: ""
-                           })
-
+  def quick_select_buttons(max_period: nil)
+    buttons = period_buttons(max_period)
+    buttons << ytd_button
+    buttons << all_button unless max_period
     safe_join(buttons, " ")
   end
 
@@ -114,5 +84,40 @@ module ApplicationHelper
                         })
       end
     end
+  end
+
+  private
+
+  def period_buttons(max_period)
+    today = Date.current.iso8601
+    options = filtered_options(max_period)
+    options.map do |option|
+      quick_btn(option[:label],
+                start_date: option[:period].ago.to_date.iso8601,
+                end_date: today)
+    end
+  end
+
+  def filtered_options(max_period)
+    return QUICK_SELECT_OPTIONS unless max_period
+
+    QUICK_SELECT_OPTIONS.select { |o| o[:period] <= max_period }
+  end
+
+  def ytd_button
+    today = Date.current.iso8601
+    quick_btn(t("shared.quick_select.ytd"),
+              start_date: Date.current.beginning_of_year.iso8601,
+              end_date: today)
+  end
+
+  def all_button
+    quick_btn(t("shared.quick_select.all"), start_date: "", end_date: "")
+  end
+
+  def quick_btn(label, start_date:, end_date:)
+    content_tag(:button, label, type: "button", class: "quick-btn",
+                                data: { action: "quick-select#select",
+                                        start_date: start_date, end_date: end_date })
   end
 end

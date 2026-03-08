@@ -20,6 +20,10 @@ RSpec.describe "Asset Comparison", type: :system do
   end
 
   describe "comparison card" do
+    let(:free_user) { create(:user, confirmed_at: Time.current) }
+
+    before { login_as(free_user, scope: :user) }
+
     context "with an active comparison" do
       it "does NOT show the price difference row" do
         visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
@@ -49,6 +53,10 @@ RSpec.describe "Asset Comparison", type: :system do
   end
 
   describe "currency selector" do
+    let(:pro_user) { create(:user, :pro, confirmed_at: Time.current) }
+
+    before { login_as(pro_user, scope: :user) }
+
     context "when comparing two USD assets with no shared FX pairs" do
       it "hides the currency selector" do
         visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)

@@ -196,6 +196,15 @@ en:
       all: "All"
       label: "Quick Select:"
 
+  gates:
+    badge_pro: "Pro"
+    upgrade_link: "Upgrade to Pro"
+    signup_link: "Sign up for free"
+    history_limited: "Guest access is limited to 1 year of history."
+    compare_chart: "Sign up to compare assets."
+    select_currency: "Currency conversion is a Pro feature."
+    compare_simulation: "Comparing assets in simulations is a Pro feature."
+
   flash:
     admin:
       not_authorized: "You are not authorized to access this page."

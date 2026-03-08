@@ -155,6 +155,8 @@ RSpec.describe AssetsController, type: :controller do
     let!(:stock_value1) { create(:stock_value, asset: stock, date: 3.days.ago, close: 150.0) }
     let!(:stock_value2) { create(:stock_value, asset: stock, date: 2.days.ago, close: 151.0) }
     let!(:stock_value3) { create(:stock_value, asset: stock, date: 1.day.ago, close: 152.0) }
+    let(:free_user) { create(:user) }
+    let(:pro_user) { create(:user, :pro) }
 
     it "returns http success" do
       get :show, params: { symbol: stock.symbol }
@@ -229,6 +231,7 @@ RSpec.describe AssetsController, type: :controller do
       let(:comparison_asset) { create(:stock, symbol: "MSFT", name: "Microsoft Corporation") }
 
       before do
+        sign_in free_user
         # Create comparison stock values
         create(:stock_value, asset: comparison_asset, date: 3.days.ago, close: 300.0)
         create(:stock_value, asset: comparison_asset, date: 2.days.ago, close: 301.0)
@@ -315,6 +318,8 @@ RSpec.describe AssetsController, type: :controller do
     end
 
     context "date parsing" do
+      before { sign_in free_user }
+
       it "parses valid start_date" do
         get :show, params: {
           symbol: stock.symbol,
@@ -358,6 +363,7 @@ RSpec.describe AssetsController, type: :controller do
       end
 
       before do
+        sign_in pro_user
         create(:stock_value, asset: fx_pair, date: 3.days.ago.to_date, close: 1.1, open: 1.09, high: 1.11, low: 1.08)
         create(:stock_value, asset: fx_pair, date: 2.days.ago.to_date, close: 1.2, open: 1.19, high: 1.21, low: 1.18)
         create(:stock_value, asset: fx_pair, date: 1.day.ago.to_date,  close: 1.0, open: 0.99, high: 1.01, low: 0.98)

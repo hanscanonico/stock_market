@@ -9,10 +9,13 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
   let!(:crypto2) { create(:crypto, symbol: "ETH", name: "Ethereum") }
   let!(:index1) { create(:index, symbol: "^GSPC", name: "S&P 500") }
 
+  let(:pro_user) { create(:user, :pro, confirmed_at: Time.current) }
+
   before do
     # Create some stock values for valid simulations
     create(:stock_value, asset: stock1, date: 2.months.ago, close: 150.0)
     create(:stock_value, asset: stock2, date: 2.months.ago, close: 300.0)
+    login_as(pro_user, scope: :user)
   end
 
   describe "category pills rendering" do

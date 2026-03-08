@@ -14,10 +14,16 @@
       </div>
       <div class="form-group">
         <%= f.label :comparison_asset_symbol, t("investment_simulations.form.compare_with"), class: "form-label" %>
-        <%= f.select :comparison_asset_symbol,
-            options_from_collection_for_select(@assets.reject { |a| a.symbol.to_s == @asset_symbol.to_s }, :symbol, :processed_name, @comparison_asset_symbol),
-            { include_blank: t("investment_simulations.form.none") },
-            { class: "form-select", data: { asset_category_filter_target: "comparisonSelect" } } %>
+        <% if can?(:compare_simulation, :investment) %>
+          <%= f.select :comparison_asset_symbol,
+              options_from_collection_for_select(@assets.reject { |a| a.symbol.to_s == @asset_symbol.to_s }, :symbol, :processed_name, @comparison_asset_symbol),
+              { include_blank: t("investment_simulations.form.none") },
+              { class: "form-select", data: { asset_category_filter_target: "comparisonSelect" } } %>
+        <% elsif user_signed_in? %>
+          <%= render "shared/gate_notice", type: :upgrade, message: t("gates.compare_simulation") %>
+        <% else %>
+          <%= render "shared/gate_notice", type: :signup, message: t("gates.compare_simulation") %>
+        <% end %>
       </div>
     </div>
     <div class="form-row flex flex-wrap gap-6">
@@ -38,7 +44,7 @@
     </div>
     <div class="quick-filters">
       <span class="quick-filter-label text-sm font-semibold"><%= t("shared.quick_select.label") %></span>
-      <%= quick_select_buttons %>
+      <%= quick_select_buttons(max_period: user_signed_in? ? nil : 1.year) %>
     </div>
     <% unless user_signed_in? %>
       <div class="<%= simulation_limit_notice_class(simulation_limit_reached?) %>">
