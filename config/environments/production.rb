@@ -35,16 +35,9 @@ Rails.application.configure do
   # Skip http-to-https redirect for the default health check endpoint.
   # config.ssl_options = { redirect: { exclude: ->(request) { request.path == "/up" } } }
 
-  # Log to file with rotation, tagged with request id.
+  # Log to STDOUT with request id tagging.
   config.log_tags = [:request_id]
-  # Configure log rotation: keep 1 file of 10MB each
-  config.logger = ActiveSupport::TaggedLogging.logger(
-    ActiveSupport::Logger.new(
-      config.paths["log"].first,
-      1,                    # Keep 1 old log file
-      10 * 1024 * 1024      # Rotate when file reaches 10MB
-    )
-  )
+  config.logger = ActiveSupport::TaggedLogging.new(ActiveSupport::Logger.new($stdout))
 
   # Change to "debug" to log everything (including potentially personally-identifiable information!)
   config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "info")
