@@ -60,7 +60,7 @@ class AssetUpdateService
   end
 
   def download_full_data
-    output_file = Rails.root.join("#{@asset.symbol.gsub(/[^a-zA-Z0-9]/, '_').downcase}_data.csv")
+    output_file = Rails.root.join("tmp/#{@asset.symbol.gsub(/[^a-zA-Z0-9]/, '_').downcase}_data.csv")
 
     # Use virtual environment Python script
     python_path = Rails.root.join("venv/bin/python")
@@ -76,7 +76,7 @@ class AssetUpdateService
   end
 
   def download_incremental_data
-    output_file = Rails.root.join("#{@asset.symbol.gsub(/[^a-zA-Z0-9]/, '_').downcase}_data_incremental.csv")
+    output_file = Rails.root.join("tmp/#{@asset.symbol.gsub(/[^a-zA-Z0-9]/, '_').downcase}_data_incremental.csv")
 
     # Use virtual environment Python script (only symbol and output file)
     python_path = Rails.root.join("venv/bin/python")

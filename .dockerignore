@@ -46,6 +46,9 @@
 # Ignore development files
 /.devcontainer
 
+# Ignore Python virtual environment
+/venv
+
 # Ignore Docker-related files
 /.dockerignore
 /Dockerfile*

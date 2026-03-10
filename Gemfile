@@ -97,3 +97,5 @@ group :test do
 end
 
 gem "dockerfile-rails", ">= 1.7", group: :development
+
+gem "resend", "~> 1.0"
