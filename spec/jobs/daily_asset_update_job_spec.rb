@@ -3,6 +3,10 @@
 require "rails_helper"
 
 RSpec.describe DailyAssetUpdateJob, type: :job do
+  it "retries at most 2 times" do
+    expect(described_class.sidekiq_options_hash["retry"]).to eq(2)
+  end
+
   describe "#perform" do
     let(:category) { nil }
     let(:only_synced) { false }
