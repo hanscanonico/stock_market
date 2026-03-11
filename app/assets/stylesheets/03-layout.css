@@ -5,6 +5,20 @@
  * Uses design tokens from 00-design-tokens.css
  */
 
+html {
+  scroll-behavior: smooth;
+}
+
+.site-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site-main {
+  flex: 1;
+}
+
 /* ==========================================
  * CONTAINERS
  * ========================================== */

@@ -13,7 +13,7 @@
     <% if symbol_data[:synced] && symbol_data[:last_synced_at].present? %>
       <span><%= t("shared.time_ago", time: time_ago_in_words(symbol_data[:last_synced_at])) %></span>
     <% else %>
-      <span class="text-muted italic"><%= t("admin.assets.index.never") %></span>
+      <span class="last-synced-never"><%= t("admin.assets.index.never") %></span>
     <% end %>
   </td>
   <td class="values-count">

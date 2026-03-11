@@ -63,8 +63,9 @@ button.category-pill {
 .assets-table-container {
   overflow-x: auto;
   border: var(--border-width-1) solid var(--color-border-default);
-  border-radius: var(--radius-default);
+  border-radius: var(--card-border-radius);
   background: var(--color-bg-primary);
+  box-shadow: var(--shadow-soft);
 }
 
 .assets-table {
@@ -97,7 +98,8 @@ button.category-pill {
 }
 
 .assets-table tbody tr:hover {
-  background: var(--table-hover-bg);
+  background: var(--color-primary-50);
+  cursor: pointer;
 }
 
 .assets-table td {
@@ -200,8 +202,11 @@ button.category-pill {
 .asset-header {
   align-items: flex-start;
   margin-bottom: var(--space-8);
-  padding-bottom: var(--space-5);
-  border-bottom: var(--border-width-2) solid var(--color-bg-tertiary);
+  padding: var(--space-6);
+  background: var(--color-bg-primary);
+  border: var(--border-width-1) solid var(--color-border-light);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--shadow-soft);
 }
 
 .asset-info h1 {
@@ -268,6 +273,7 @@ button.category-pill {
 
 .stat-card:hover {
   transform: translateY(-2px);
+  box-shadow: var(--card-shadow-hover);
 }
 
 .stat-header {
@@ -371,6 +377,54 @@ button.category-pill {
   color: var(--color-success-600);
 }
 
+/* Hero Section */
+.hero {
+  background: linear-gradient(135deg, var(--color-primary-50), var(--color-secondary-50));
+  border-bottom: var(--border-width-1) solid var(--color-border-light);
+  padding: var(--space-16, 4rem) var(--space-4);
+  text-align: center;
+}
+
+.hero-headline {
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--space-4);
+}
+
+.hero-subtitle {
+  font-size: var(--font-size-xl);
+  color: var(--color-text-muted);
+  max-width: 600px;
+  margin: 0 auto var(--space-6);
+}
+
+/* Change badges - pill-shaped positive/negative indicators */
+.asset-table-change .positive {
+  background: var(--color-success-50);
+  color: var(--color-success-500);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+}
+
+.asset-table-change .negative {
+  background: var(--color-error-50);
+  color: var(--color-error-500);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+}
+
+/* Stat card accent bar */
+.stat-card {
+  border-top: var(--card-accent-height) solid var(--color-primary-500);
+}
+
+/* Comparison card accent */
+.comparison-card {
+  border-top: var(--card-accent-height) solid var(--color-secondary-500);
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .asset-dashboard,
@@ -427,7 +481,25 @@ button.category-pill {
   }
 }
 
+@media (max-width: 768px) {
+  .hero-headline {
+    font-size: var(--font-size-3xl);
+  }
+
+  .hero-subtitle {
+    font-size: var(--font-size-lg);
+  }
+}
+
 @media (max-width: 480px) {
+  .hero-headline {
+    font-size: var(--font-size-2xl);
+  }
+
+  .hero-subtitle {
+    font-size: var(--font-size-base);
+  }
+
   .asset-dashboard h1,
   .asset-info h1 {
     font-size: var(--font-size-3xl);

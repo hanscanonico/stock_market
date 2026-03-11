@@ -217,6 +217,16 @@ fr:
       tabs:
         symbols: "Symboles"
 
+  homepage:
+    hero:
+      headline: "Suivez vos investissements en temps réel"
+      subtitle: "Explorez les marchés financiers, analysez les tendances et simulez vos stratégies d'investissement."
+      cta: "Découvrir les actifs →"
+
+  footer:
+    tagline: "Votre compagnon pour les marchés financiers"
+    copyright: "© %{year} VantageLedger. Tous droits réservés."
+
   shared:
     time_ago: "il y a %{time}"
     pagination:

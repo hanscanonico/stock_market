@@ -179,6 +179,16 @@ en:
       tabs:
         symbols: "Symbols"
 
+  homepage:
+    hero:
+      headline: "Track Your Investments in Real Time"
+      subtitle: "Explore financial markets, analyze trends, and simulate your investment strategies."
+      cta: "Explore Assets →"
+
+  footer:
+    tagline: "Your companion for financial markets"
+    copyright: "© %{year} VantageLedger. All rights reserved."
+
   shared:
     time_ago: "%{time} ago"
     pagination:

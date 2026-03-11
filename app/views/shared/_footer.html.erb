@@ -1,0 +1,15 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner flex flex-between flex-wrap gap-4">
+      <div class="footer-brand">
+        <span class="footer-logo"><%= t("nav.brand") %></span>
+        <p class="footer-tagline"><%= t("footer.tagline") %></p>
+      </div>
+      <nav class="footer-nav flex gap-4 items-center">
+        <%= link_to t("nav.assets"), instruments_path, class: "footer-link" %>
+        <%= link_to t("nav.investment_simulation"), investment_simulations_path, class: "footer-link" %>
+      </nav>
+    </div>
+    <p class="footer-copyright"><%= t("footer.copyright", year: Date.current.year) %></p>
+  </div>
+</footer>

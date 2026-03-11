@@ -1,4 +1,14 @@
-<div class="asset-dashboard container">
+<% unless @search_query.present? || @selected_category != "all" %>
+  <section class="hero">
+    <div class="container text-center">
+      <h1 class="hero-headline"><%= t("homepage.hero.headline") %></h1>
+      <p class="hero-subtitle"><%= t("homepage.hero.subtitle") %></p>
+      <%= link_to t("homepage.hero.cta"), "#assets-table-anchor", class: "btn btn-primary btn-lg" %>
+    </div>
+  </section>
+<% end %>
+
+<div id="assets-table-anchor" class="asset-dashboard container">
   <div class="search-container">
     <%= render "search" %>
   </div>

@@ -1,0 +1,60 @@
+/* Footer Styles */
+
+.site-footer {
+  background: var(--color-gray-900);
+  color: var(--color-gray-300);
+  padding: var(--space-8) 0 var(--space-6);
+  margin-top: var(--space-8);
+}
+
+.footer-inner {
+  padding-bottom: var(--space-6);
+  border-bottom: var(--border-width-1) solid var(--color-gray-700);
+}
+
+.footer-logo {
+  display: block;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--space-2);
+}
+
+.footer-tagline {
+  color: var(--color-gray-400);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.footer-link {
+  color: var(--color-gray-400);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  transition: color var(--transition-base);
+}
+
+.footer-link:hover {
+  color: var(--color-gray-100);
+}
+
+.footer-copyright {
+  color: var(--color-gray-500);
+  font-size: var(--font-size-xs);
+  margin: var(--space-4) 0 0;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-copyright {
+    text-align: center;
+  }
+}
