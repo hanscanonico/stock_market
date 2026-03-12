@@ -44,8 +44,22 @@ end
 - Admin controllers inherit from `Admin::BaseController`
 
 ## Background Jobs
-- **Sidekiq** with Redis
+- **Sidekiq** with Redis (Upstash)
 - Jobs in `app/jobs/`
+- Import jobs use `sidekiq_options retry: 2`
+
+## Production (Fly.io)
+- **App**: `vantageledger` at `https://vantage-ledger.com`
+- **Deploy**: `fly deploy --app vantageledger`
+- **Logs**: `fly logs --app vantageledger`
+- **Console**: `fly ssh console -a vantageledger` then `bin/rails console`
+- **Machines**: `app` (1GB RAM), `sidekiq` (512MB RAM)
+- **Database**: Unmanaged Fly Postgres (`vantageledger-db`), single node
+- **Redis**: Upstash Redis (`vantageledger-redis`), billed per 100K commands
+- **Email**: Resend via SMTP, from `noreply@vantage-ledger.com`
+- **ActionCable**: Redis adapter in production
+- **Secrets**: `DATABASE_URL`, `REDIS_URL`, `RESEND_API_KEY`, `RAILS_MASTER_KEY`
+- CSV temp files written to `Rails.root.join("tmp/")` (not root — no write permission)
 
 ## Testing Rules
 - Use **RSpec** for all tests
