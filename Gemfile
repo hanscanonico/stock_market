@@ -99,3 +99,5 @@ end
 gem "dockerfile-rails", ">= 1.7", group: :development
 
 gem "resend", "~> 1.0"
+
+gem "sidekiq-cron", "~> 2.3"
