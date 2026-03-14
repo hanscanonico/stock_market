@@ -3,10 +3,6 @@
 require "rails_helper"
 
 RSpec.describe SingleAssetImportJob, type: :job do
-  it "retries at most 2 times" do
-    expect(described_class.sidekiq_options_hash["retry"]).to eq(2)
-  end
-
   describe "#perform" do
     let(:symbol) { "AAPL" }
     let(:name) { "Apple Inc." }

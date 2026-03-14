@@ -1,8 +1,0 @@
-daily_asset_update:
-  cron: "0 2 * * *"
-  class: "DailyAssetUpdateJob"
-  args:
-    - "fr"
-    - ~
-    - false
-  queue: default

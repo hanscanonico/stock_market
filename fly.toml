@@ -9,19 +9,22 @@ console_command = '/rails/bin/rails console'
 
 [build]
 
+[deploy]
+  release_command = "bin/rails db:migrate db:setup_solid"
+
 [env]
   PORT = '8080'
+  SOLID_QUEUE_IN_PUMA = '1'
 
 [processes]
   app = './bin/rails server'
-  sidekiq = 'bundle exec sidekiq'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = 'stop'
+  auto_stop_machines = 'off'
   auto_start_machines = true
-  min_machines_running = 0
+  min_machines_running = 1
   processes = ['app']
 
   [[http_service.checks]]
@@ -41,9 +44,3 @@ console_command = '/rails/bin/rails console'
   cpus = 1
   memory_mb = 1024
   processes = ['app']
-
-[[vm]]
-  memory = '1gb'
-  cpus = 1
-  memory_mb = 1024
-  processes = ['sidekiq']

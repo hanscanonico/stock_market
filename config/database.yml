@@ -9,8 +9,21 @@ default: &default
   port: <%= ENV.fetch("DATABASE_PORT") { 5432 } %>
 
 development:
-  <<: *default
-  database: stock_market_development
+  primary:
+    <<: *default
+    database: stock_market_development
+  cache:
+    <<: *default
+    database: stock_market_development_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *default
+    database: stock_market_development_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *default
+    database: stock_market_development_cable
+    migrations_paths: db/cable_migrate
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".

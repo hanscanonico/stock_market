@@ -2,7 +2,6 @@
 
 class SingleAssetImportJob < ApplicationJob
   queue_as :default
-  sidekiq_options retry: 2
 
   def perform(symbol, name, category, locale = I18n.default_locale)
     I18n.with_locale(locale) do

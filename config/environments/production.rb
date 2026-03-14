@@ -48,11 +48,11 @@ Rails.application.configure do
   # Don't log any deprecations.
   config.active_support.report_deprecations = false
 
-  # Use Redis for caching.
-  config.cache_store = :redis_cache_store, { url: ENV["REDIS_URL"] }
+  # Use Solid Cache for caching.
+  config.cache_store = :solid_cache_store
 
-  # Use Sidekiq for background jobs.
-  config.active_job.queue_adapter = :sidekiq
+  # Use Solid Queue for background jobs.
+  config.active_job.queue_adapter = :solid_queue
 
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.

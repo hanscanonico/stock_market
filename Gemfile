@@ -41,12 +41,6 @@ gem "solid_cable"
 gem "solid_cache"
 gem "solid_queue"
 
-# Sidekiq for background job processing
-gem "sidekiq"
-
-# Redis for ActionCable and Sidekiq
-gem "redis"
-
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
 
@@ -100,4 +94,3 @@ gem "dockerfile-rails", ">= 1.7", group: :development
 
 gem "resend", "~> 1.0"
 
-gem "sidekiq-cron", "~> 2.3"

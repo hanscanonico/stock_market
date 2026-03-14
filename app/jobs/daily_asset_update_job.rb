@@ -2,7 +2,6 @@
 
 class DailyAssetUpdateJob < ApplicationJob
   queue_as :default
-  sidekiq_options retry: 2
 
   def perform(locale = I18n.default_locale, category = nil, only_synced = false) # rubocop:disable Style/OptionalBooleanParameter
     I18n.with_locale(locale) do
