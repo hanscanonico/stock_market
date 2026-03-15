@@ -335,6 +335,11 @@ en:
         submit: "Resend unlock instructions"
         back: "← Back to sign in"
 
+  cookie_consent:
+    message: "We use cookies for analytics to improve your experience. No personal data is shared with third parties."
+    accept: "Accept"
+    decline: "Decline"
+
   activerecord:
     errors:
       models:

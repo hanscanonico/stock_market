@@ -373,6 +373,11 @@ fr:
         submit: "Renvoyer les instructions de déverrouillage"
         back: "← Retour à la connexion"
 
+  cookie_consent:
+    message: "Nous utilisons des cookies analytiques pour améliorer votre expérience. Aucune donnée personnelle n'est partagée avec des tiers."
+    accept: "Accepter"
+    decline: "Refuser"
+
   activerecord:
     attributes:
       user:
