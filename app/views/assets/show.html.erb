@@ -1,3 +1,25 @@
+<% set_seo(
+  title: t("seo.asset.title", name: @asset.name, symbol: @asset.symbol),
+  description: t("seo.asset.description", name: @asset.name, symbol: @asset.symbol),
+  canonical: instrument_url(@asset.symbol)
+) %>
+<%= json_ld({
+  "@context" => "https://schema.org",
+  "@type" => "FinancialProduct",
+  "name" => @asset.name,
+  "url" => instrument_url(@asset.symbol),
+  "description" => t("seo.asset.description", name: @asset.name, symbol: @asset.symbol)
+}) %>
+<%= json_ld({
+  "@context" => "https://schema.org",
+  "@type" => "BreadcrumbList",
+  "itemListElement" => [
+    { "@type" => "ListItem", "position" => 1, "name" => "Home", "item" => root_url },
+    { "@type" => "ListItem", "position" => 2, "name" => t("nav.assets"), "item" => instruments_url },
+    { "@type" => "ListItem", "position" => 3, "name" => "#{@asset.name} (#{@asset.symbol})" }
+  ]
+}) %>
+
 <div class="asset-detail container">
   <div class="asset-header flex flex-between flex-wrap gap-5">
     <div class="asset-info">

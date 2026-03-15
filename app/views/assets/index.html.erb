@@ -1,3 +1,9 @@
+<% if @search_query.present? || @selected_category != "all" %>
+  <% set_seo(title: t("seo.instruments.title"), description: t("seo.instruments.description"), canonical: instruments_url) %>
+<% else %>
+  <% set_seo(title: t("seo.homepage.title"), description: t("seo.homepage.description"), canonical: instruments_url) %>
+<% end %>
+
 <% unless @search_query.present? || @selected_category != "all" %>
   <section class="hero">
     <div class="container text-center">

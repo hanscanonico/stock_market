@@ -91,6 +91,13 @@ end
 - Pricing page: `GET /subscription/new`, Billing portal: `POST /subscription/portal`
 - Local testing: run `stripe listen --forward-to localhost:3000/stripe/webhooks` in a separate terminal
 
+## SEO
+- **Helper**: `SeoHelper` (`app/helpers/seo_helper.rb`) — `set_seo(title:, description:, canonical:, noindex:)` sets meta description, canonical, OG, and Twitter Card tags; `json_ld(data)` renders JSON-LD `<script>` blocks
+- **Per-page SEO**: call `set_seo` at the top of each public view; i18n keys under `seo:` in locale files
+- **Layout** (`application.html.erb`): fallback meta description + Organization/WebSite JSON-LD on every page
+- **Sitemap**: `GenerateSitemapJob` generates `public/sitemap.xml` from `AllAsset` — scheduled daily at 3 AM (after asset update)
+- **robots.txt**: `public/robots.txt` blocks `/admin/`, `/users/`, `/subscription`, `/stripe/`, `/cable`, `/up`
+
 ## Important Notes
 - **Strong Parameters** strictly enforced - never use `permit!`
 - **Frozen string literals** in all files

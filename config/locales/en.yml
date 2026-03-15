@@ -1,4 +1,19 @@
 en:
+  seo:
+    default_description: "Track stocks, crypto, forex, commodities and bonds. Simulate investment strategies with VantageLedger."
+    homepage:
+      title: "VantageLedger - Financial Markets Tracker"
+      description: "Track stocks, crypto, forex, commodities and bonds. Simulate investment strategies."
+    instruments:
+      title: "Financial Instruments"
+      description: "Browse stocks, crypto, indices, forex, commodities, bonds with live prices."
+    asset:
+      title: "%{name} (%{symbol}) - Price & Chart"
+      description: "%{name} (%{symbol}) price chart, historical data, and statistics."
+    investment_simulation:
+      title: "Investment Simulation"
+      description: "Simulate dollar-cost averaging on stocks, crypto, and more."
+
   account:
     locale:
       title: "Language"

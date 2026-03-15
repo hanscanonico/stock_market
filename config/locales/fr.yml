@@ -1,4 +1,19 @@
 fr:
+  seo:
+    default_description: "Suivez les actions, crypto, forex, matières premières et obligations. Simulez vos stratégies d'investissement avec VantageLedger."
+    homepage:
+      title: "VantageLedger - Suivi des marchés financiers"
+      description: "Suivez les actions, crypto, forex, matières premières et obligations. Simulez vos stratégies d'investissement."
+    instruments:
+      title: "Instruments financiers"
+      description: "Parcourez actions, crypto, indices, forex, matières premières et obligations avec les prix en direct."
+    asset:
+      title: "%{name} (%{symbol}) - Prix et graphique"
+      description: "%{name} (%{symbol}) graphique des prix, données historiques et statistiques."
+    investment_simulation:
+      title: "Simulation d'investissement"
+      description: "Simulez l'investissement programmé sur les actions, crypto et plus encore."
+
   account:
     locale:
       title: "Langue"

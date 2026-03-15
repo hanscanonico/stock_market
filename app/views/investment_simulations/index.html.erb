@@ -1,3 +1,9 @@
+<% set_seo(
+  title: t("seo.investment_simulation.title"),
+  description: t("seo.investment_simulation.description"),
+  canonical: investment_simulations_url
+) %>
+
 <div class="investment-simulation-page container">
   <h1><%= t("investment_simulations.title") %></h1>
   <%= turbo_frame_tag "simulation_results" do %>

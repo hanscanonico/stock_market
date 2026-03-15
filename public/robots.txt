@@ -1,1 +1,10 @@
-# See https://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /users/
+Disallow: /subscription
+Disallow: /stripe/
+Disallow: /cable
+Disallow: /up
+
+Sitemap: https://vantage-ledger.com/sitemap.xml
