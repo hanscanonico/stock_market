@@ -31,6 +31,14 @@ Rails.application.routes.draw do
 
   post "locale", to: "locale#update", as: :switch_locale
 
+  resource :subscription, only: [:new, :create], controller: "subscriptions" do
+    get  :success
+    get  :cancel
+    post :portal, on: :collection
+  end
+
+  post "stripe/webhooks", to: "stripe_webhooks#create", as: :stripe_webhooks
+
   # Defines the root path route ("/")
   root "assets#index"
 end

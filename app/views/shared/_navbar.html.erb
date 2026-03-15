@@ -19,6 +19,11 @@
 <div class="navbar-auth flex items-center gap-3">
         <% if user_signed_in? %>
           <span class="navbar-user text-sm font-medium truncate"><%= current_user.email %></span>
+          <% if current_user.pro? %>
+            <span class="badge badge-warning">Pro</span>
+          <% else %>
+            <%= link_to t("nav.upgrade"), new_subscription_path, class: "btn btn-primary btn-sm" %>
+          <% end %>
           <%= link_to t("nav.account"), edit_user_registration_path, class: "navbar-link" %>
           <%= button_to t("nav.sign_out"), destroy_user_session_path, method: :delete, class: "btn btn-outline btn-sm" %>
         <% else %>

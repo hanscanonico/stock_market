@@ -12,6 +12,25 @@ en:
     sign_out: "Sign out"
     sign_in: "Sign in"
     sign_up: "Sign up"
+    upgrade: "Upgrade to Pro"
+
+  subscriptions:
+    already_pro: "You are already subscribed to Pro."
+    new:
+      title: "Choose your plan"
+      subtitle: "Unlock Pro features with a simple monthly subscription."
+      current_plan: "Current plan"
+      subscribe: "Subscribe to Pro →"
+      free:
+        name: "Free"
+      pro:
+        name: "Pro"
+    success:
+      pending: "Your payment is being processed. Pro features will be available shortly."
+      confirmed: "Welcome to Pro! All features are now unlocked."
+      back: "Go to the app"
+    cancel:
+      message: "Checkout cancelled. You can upgrade anytime."
 
   categories:
     stock: "Stocks"
@@ -270,6 +289,10 @@ en:
         danger_text: "Once you delete your account, there is no going back."
         confirm_delete: "Are you sure you want to delete your account? This action cannot be undone."
         delete_button: "Delete my account"
+        subscription: "Subscription"
+        subscription_active: "You are on the Pro plan."
+        subscription_free: "You are on the Free plan."
+        manage_billing: "Manage billing"
     passwords:
       new:
         title: "Reset Password"

@@ -10,4 +10,16 @@ class User < ApplicationRecord
   enum :plan, { free: "free", pro: "pro" }, default: "free"
 
   validates :role, inclusion: { in: roles.keys }
+
+  def stripe_active?
+    subscription_status == "active"
+  end
+
+  def sync_plan_from_stripe!
+    update!(plan: stripe_active? ? :pro : :free)
+  end
+
+  def cancel_stripe_data!
+    update!(stripe_subscription_id: nil, subscription_status: "canceled", plan: :free)
+  end
 end

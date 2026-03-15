@@ -1,0 +1,12 @@
+<div class="container container-narrow my-8 text-center">
+  <% if @pending %>
+    <div class="alert alert-info mb-6">
+      <%= t("subscriptions.success.pending") %>
+    </div>
+  <% else %>
+    <div class="alert alert-success mb-6">
+      <%= t("subscriptions.success.confirmed") %>
+    </div>
+  <% end %>
+  <%= link_to t("subscriptions.success.back"), root_path, class: "btn btn-primary" %>
+</div>

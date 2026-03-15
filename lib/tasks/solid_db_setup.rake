@@ -28,6 +28,10 @@ namespace :db do
       end
     end
   ensure
-    ActiveRecord::Base.establish_connection(:primary) rescue nil
+    begin
+      ActiveRecord::Base.establish_connection(:primary)
+    rescue StandardError
+      nil
+    end
   end
 end

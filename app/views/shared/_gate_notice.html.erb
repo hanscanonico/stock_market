@@ -2,7 +2,7 @@
   <% if type == :upgrade %>
     <span class="badge badge-warning"><%= t("gates.badge_pro") %></span>
     <span class="text-muted text-sm">
-      <%= message %> <%= link_to t("gates.upgrade_link"), "#", class: "text-primary" %>
+      <%= message %> <%= link_to t("gates.upgrade_link"), new_subscription_path, class: "text-primary" %>
     </span>
   <% else %>
     <span class="text-muted text-sm">

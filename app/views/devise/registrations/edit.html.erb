@@ -50,6 +50,18 @@
 
     <hr class="divider">
 
+    <h3 class="auth-section-title"><%= t("devise.registrations.edit.subscription") %></h3>
+
+    <% if current_user.pro? %>
+      <p class="text-sm mb-3"><%= t("devise.registrations.edit.subscription_active") %></p>
+      <%= button_to t("devise.registrations.edit.manage_billing"), portal_subscription_path, method: :post, class: "btn btn-outline btn-sm" %>
+    <% else %>
+      <p class="text-sm mb-3"><%= t("devise.registrations.edit.subscription_free") %></p>
+      <%= link_to t("gates.upgrade_link"), new_subscription_path, class: "btn btn-primary btn-sm" %>
+    <% end %>
+
+    <hr class="divider">
+
     <h3 class="auth-section-title"><%= t("account.locale.title") %></h3>
 
     <div class="flex items-center gap-2">

@@ -14,5 +14,12 @@ FactoryBot.define do
     trait :pro do
       plan { "pro" }
     end
+
+    trait :with_stripe do
+      stripe_customer_id { "cus_#{SecureRandom.hex(8)}" }
+      stripe_subscription_id { "sub_#{SecureRandom.hex(8)}" }
+      subscription_status { "active" }
+      plan { "pro" }
+    end
   end
 end

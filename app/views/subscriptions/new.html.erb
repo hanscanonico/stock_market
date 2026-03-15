@@ -1,0 +1,39 @@
+<div class="pricing-page">
+  <div class="pricing-header">
+    <h1 class="pricing-title"><%= t("subscriptions.new.title") %></h1>
+    <p class="pricing-subtitle"><%= t("subscriptions.new.subtitle") %></p>
+  </div>
+
+  <div class="pricing-grid">
+    <%# Free plan %>
+    <div class="pricing-card">
+      <h2 class="pricing-plan-name"><%= t("subscriptions.new.free.name") %></h2>
+      <div class="pricing-price">$0<span>/month</span></div>
+      <ul class="pricing-features">
+        <li><span class="pricing-check">✓</span> Asset browsing</li>
+        <li><span class="pricing-check">✓</span> 1 year price history</li>
+        <li><span class="pricing-check">✓</span> Limited simulations</li>
+      </ul>
+      <% if current_user.free? %>
+        <p class="text-muted text-sm text-center"><%= t("subscriptions.new.current_plan") %></p>
+      <% end %>
+    </div>
+
+    <%# Pro plan %>
+    <div class="pricing-card pricing-card-pro">
+      <span class="badge badge-warning"><%= t("gates.badge_pro") %></span>
+      <h2 class="pricing-plan-name"><%= t("subscriptions.new.pro.name") %></h2>
+      <div class="pricing-price">$9<span>/month</span></div>
+      <ul class="pricing-features">
+        <li><span class="pricing-check">✓</span> Full price history</li>
+        <li><span class="pricing-check">✓</span> Currency conversion</li>
+        <li><span class="pricing-check">✓</span> Asset comparison</li>
+        <li><span class="pricing-check">✓</span> Unlimited simulations</li>
+      </ul>
+      <%= form_with url: subscription_path, method: :post, data: { turbo: false } do |f| %>
+        <%= f.hidden_field :interval, value: "monthly" %>
+        <%= f.submit t("subscriptions.new.subscribe"), class: "btn btn-primary btn-block" %>
+      <% end %>
+    </div>
+  </div>
+</div>
