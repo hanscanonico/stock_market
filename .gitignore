@@ -36,3 +36,5 @@
 # Ignore BMAD files
 /_bmad/
 /.claude/commands/bmad*
+
+/config/credentials/production.key
