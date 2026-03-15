@@ -44,20 +44,21 @@ end
 - Admin controllers inherit from `Admin::BaseController`
 
 ## Background Jobs
-- **Sidekiq** with Redis (Upstash)
+- **SolidQueue** (database-backed, runs inside Puma in production via `SOLID_QUEUE_IN_PUMA`)
 - Jobs in `app/jobs/`
-- Import jobs use `sidekiq_options retry: 2`
+- In development, jobs run inline via `:async` adapter — no separate process needed
 
 ## Production (Fly.io)
 - **App**: `vantageledger` at `https://vantage-ledger.com`
 - **Deploy**: `fly deploy --app vantageledger`
 - **Logs**: `fly logs --app vantageledger`
 - **Console**: `fly ssh console -a vantageledger` then `bin/rails console`
-- **Machines**: `app` (1GB RAM), `sidekiq` (512MB RAM)
+- **Machines**: `app` (1GB RAM)
 - **Database**: Unmanaged Fly Postgres (`vantageledger-db`), single node
 - **Redis**: Upstash Redis (`vantageledger-redis`), billed per 100K commands
 - **Email**: Resend via SMTP, from `noreply@vantage-ledger.com`
 - **ActionCable**: Redis adapter in production
+- **Credentials**: Separate per environment — `credentials.yml.enc` (dev) and `credentials/production.yml.enc` (prod), each with its own master key
 - **Secrets**: `DATABASE_URL`, `REDIS_URL`, `RESEND_API_KEY`, `RAILS_MASTER_KEY`
 - CSV temp files written to `Rails.root.join("tmp/")` (not root — no write permission)
 
@@ -80,6 +81,15 @@ end
 - **`schema.rb` is incomplete** — new asset tables are not reflected there; refer to `db/migrate/20260214150217_create_asset_tables.rb` for their schema
 - `AssetValue` belongs to asset via a polymorphic association (`asset_type` / `asset_id`)
 - Cross-table queries use `Asset.find_by_symbol` / `Asset.asset_classes` class methods (iterates all 7 tables)
+
+## Payments (Stripe)
+- **Stripe Checkout** for subscription payments (monthly)
+- User model: `plan` enum (`free`/`pro`), `stripe_customer_id`, `stripe_subscription_id`, `subscription_status`
+- Webhook endpoint: `POST /stripe/webhooks` → `StripeWebhooksController` (inherits `ActionController::Base`, skips CSRF, verifies Stripe signature)
+- Webhook events handled: `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`
+- Flow: webhook → `StripeWebhookJob` → `StripeSubscriptionHandler` service
+- Pricing page: `GET /subscription/new`, Billing portal: `POST /subscription/portal`
+- Local testing: run `stripe listen --forward-to localhost:3000/stripe/webhooks` in a separate terminal
 
 ## Important Notes
 - **Strong Parameters** strictly enforced - never use `permit!`
