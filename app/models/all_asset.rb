@@ -37,6 +37,8 @@ class AllAsset < ApplicationRecord
 
   # Resolve to the actual concrete model instance
   def to_asset
+    raise ArgumentError, "Invalid asset type: #{asset_type}" unless asset_type.in?(Asset.asset_classes.map(&:name))
+
     asset_type.constantize.find(id)
   end
 end

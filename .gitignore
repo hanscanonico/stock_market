@@ -38,3 +38,7 @@
 /.claude/commands/bmad*
 
 /config/credentials/production.key
+
+# Python
+__pycache__/
+*.pyc

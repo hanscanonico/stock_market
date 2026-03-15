@@ -121,5 +121,39 @@ RSpec.describe User, type: :model do
     it "includes confirmable" do
       expect(User.devise_modules).to include(:confirmable)
     end
+
+    it "includes lockable" do
+      expect(User.devise_modules).to include(:lockable)
+    end
+
+    it "includes timeoutable" do
+      expect(User.devise_modules).to include(:timeoutable)
+    end
+  end
+
+  describe "lockable" do
+    let(:user) { create(:user, password: "password123") }
+
+    it "reports as locked with locked_at set" do
+      user.update!(locked_at: Time.current, failed_attempts: 10)
+
+      expect(user.access_locked?).to be true
+    end
+
+    it "is not locked with zero failed attempts" do
+      expect(user.access_locked?).to be false
+    end
+
+    it "unlocks after lock period expires" do
+      user.update!(locked_at: 2.hours.ago, failed_attempts: 10)
+
+      expect(user.access_locked?).to be false
+    end
+
+    it "remains locked within lock period" do
+      user.update!(locked_at: 30.minutes.ago, failed_attempts: 10)
+
+      expect(user.access_locked?).to be true
+    end
   end
 end

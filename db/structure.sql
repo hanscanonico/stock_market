@@ -1,4 +1,4 @@
-\restrict j2U70GWzacyZHZWOrG2zbpnPXHfzbnClLGVHacz4U08TyHlCM6PmEczpFccsQWN
+\restrict gxYeF8Z2J2ots0hFfvI6ks2DEPBogvMQY7lNzEE6F6Gh688TvNfCCKecTzuglfQ
 
 -- Dumped from database version 14.19 (Homebrew)
 -- Dumped by pg_dump version 14.22 (Homebrew)
@@ -556,7 +556,10 @@ CREATE TABLE public.users (
     plan character varying DEFAULT 'free'::character varying NOT NULL,
     stripe_customer_id character varying,
     stripe_subscription_id character varying,
-    subscription_status character varying
+    subscription_status character varying,
+    failed_attempts integer DEFAULT 0 NOT NULL,
+    unlock_token character varying,
+    locked_at timestamp(6) without time zone
 );
 
 
@@ -1033,14 +1036,22 @@ CREATE UNIQUE INDEX index_users_on_stripe_subscription_id ON public.users USING 
 
 
 --
+-- Name: index_users_on_unlock_token; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_users_on_unlock_token ON public.users USING btree (unlock_token);
+
+
+--
 -- PostgreSQL database dump complete
 --
 
-\unrestrict j2U70GWzacyZHZWOrG2zbpnPXHfzbnClLGVHacz4U08TyHlCM6PmEczpFccsQWN
+\unrestrict gxYeF8Z2J2ots0hFfvI6ks2DEPBogvMQY7lNzEE6F6Gh688TvNfCCKecTzuglfQ
 
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260315000001'),
 ('20260314212032'),
 ('20260308000001'),
 ('20260307000001'),

@@ -1,17 +1,22 @@
 import yfinance as yf
 import pandas as pd
 from datetime import datetime, timedelta
-import os
+import subprocess
 import sys
 
 def get_latest_date_from_db(symbol):
     """
-    Get the latest date from the Rails database by running a Rails command
+    Get the latest date from the Rails database by running a Rails command.
+    Uses subprocess.run with argument array to avoid shell injection.
     """
     try:
         # Run Rails command to get the latest asset value date
-        cmd = f'rails runner "puts Asset.find_by_symbol(\'{symbol}\')&.latest_asset_value&.date&.strftime(\'%Y-%m-%d\') || \'1970-01-01\'"'
-        result = os.popen(cmd).read().strip()
+        # Security: use subprocess.run with shell=False to prevent command injection
+        runner_code = f"puts Asset.find_by_symbol('{symbol}')&.latest_asset_value&.date&.strftime('%Y-%m-%d') || '1970-01-01'"
+        result = subprocess.run(
+            ["rails", "runner", runner_code],
+            capture_output=True, text=True
+        ).stdout.strip()
 
         if result:
             return datetime.strptime(result, '%Y-%m-%d')

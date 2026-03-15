@@ -29,22 +29,27 @@ class StripeSubscriptionHandler
     user = User.find_by(id: session.client_reference_id)
     return unless user
 
-    user.update!(
-      stripe_customer_id: session.customer,
-      stripe_subscription_id: session.subscription,
-      subscription_status: "active"
-    )
-    user.sync_plan_from_stripe!
+    user.with_lock do
+      user.update!(
+        stripe_customer_id: session.customer,
+        stripe_subscription_id: session.subscription,
+        subscription_status: "active"
+      )
+      user.sync_plan_from_stripe!
+    end
   end
 
   def handle_subscription_updated
     subscription = @event.data.object
     user = User.find_by(stripe_subscription_id: subscription.id)
     return unless user
-    return if user.subscription_status == subscription.status
 
-    user.update!(subscription_status: subscription.status)
-    user.sync_plan_from_stripe!
+    user.with_lock do
+      return if user.subscription_status == subscription.status
+
+      user.update!(subscription_status: subscription.status)
+      user.sync_plan_from_stripe!
+    end
   end
 
   def handle_subscription_deleted
@@ -52,7 +57,9 @@ class StripeSubscriptionHandler
     user = User.find_by(stripe_subscription_id: subscription.id)
     return unless user
 
-    user.cancel_stripe_data!
+    user.with_lock do
+      user.cancel_stripe_data!
+    end
   end
 
   def handle_payment_failed
@@ -60,7 +67,9 @@ class StripeSubscriptionHandler
     user = User.find_by(stripe_customer_id: invoice.customer)
     return unless user
 
-    user.update!(subscription_status: "past_due")
-    user.sync_plan_from_stripe!
+    user.with_lock do
+      user.update!(subscription_status: "past_due")
+      user.sync_plan_from_stripe!
+    end
   end
 end

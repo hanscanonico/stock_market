@@ -1,4 +1,4 @@
-\restrict h8ax2L3TWYjP27fsfr57VLiotlmItBKMxdRcGprPQTdWqQdfyVkoGUOb2gCio7C
+\restrict 3xfMTaSaS7sfkqVvqBGE8ofhrUgqzxZ9Y5L0FmwrXI6ySvcrtFpnJT1vXMIyXvV
 
 -- Dumped from database version 14.19 (Homebrew)
 -- Dumped by pg_dump version 14.22 (Homebrew)
@@ -59,7 +59,7 @@ ALTER TABLE ONLY public.schema_migrations
 -- PostgreSQL database dump complete
 --
 
-\unrestrict h8ax2L3TWYjP27fsfr57VLiotlmItBKMxdRcGprPQTdWqQdfyVkoGUOb2gCio7C
+\unrestrict 3xfMTaSaS7sfkqVvqBGE8ofhrUgqzxZ9Y5L0FmwrXI6ySvcrtFpnJT1vXMIyXvV
 
 SET search_path TO "$user", public;
 

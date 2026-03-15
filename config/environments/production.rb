@@ -66,7 +66,7 @@ Rails.application.configure do
     port: 587,
     address: "smtp.resend.com",
     user_name: "resend",
-    password: ENV["RESEND_API_KEY"],
+    password: ENV.fetch("RESEND_API_KEY", nil),
     authentication: :plain
   }
 
@@ -81,11 +81,8 @@ Rails.application.configure do
   config.active_record.attributes_for_inspect = [:id]
 
   # Enable DNS rebinding protection and other `Host` header attacks.
-  # config.hosts = [
-  #   "example.com",     # Allow requests from example.com
-  #   /.*\.example\.com/ # Allow requests from subdomains like `www.example.com`
-  # ]
-  #
+  config.hosts = ["vantage-ledger.com", "www.vantage-ledger.com"]
+
   # Skip DNS rebinding protection for the default health check endpoint.
-  # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
+  config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
 end

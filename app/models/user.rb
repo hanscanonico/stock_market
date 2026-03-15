@@ -2,9 +2,10 @@
 
 class User < ApplicationRecord
   # Include default devise modules. Others available are:
-  # :lockable, :timeoutable, :trackable and :omniauthable
+  # :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
-         :recoverable, :rememberable, :validatable, :confirmable
+         :recoverable, :rememberable, :validatable, :confirmable,
+         :lockable, :timeoutable
 
   enum :role, { user: "user", admin: "admin" }, default: "user"
   enum :plan, { free: "free", pro: "pro" }, default: "free"
