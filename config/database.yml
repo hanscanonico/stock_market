@@ -29,8 +29,21 @@ development:
 # re-generated from your development database when you run "rake".
 # Do not set this db to the same as development or production.
 test:
-  <<: *default
-  database: stock_market_test
+  primary:
+    <<: *default
+    database: stock_market_test
+  cache:
+    <<: *default
+    database: stock_market_test_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *default
+    database: stock_market_test_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *default
+    database: stock_market_test_cable
+    migrations_paths: db/cable_migrate
 
 # Store production database in the storage/ directory, which by default
 # is mounted as a persistent Docker volume in config/deploy.yml.
