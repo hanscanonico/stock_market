@@ -211,6 +211,23 @@
   background: var(--color-primary-100);
 }
 
+/* Upgrade Button - Premium CTA (pill-shaped, amber gradient) */
+.btn-upgrade {
+  background: linear-gradient(135deg, var(--color-warning-500) 0%, var(--color-warning-600) 100%);
+  color: var(--color-text-inverse);
+  border-radius: 100px;
+  letter-spacing: 0.02em;
+  font-size: var(--font-size-sm);
+  padding: var(--space-2) var(--space-5);
+  min-height: 34px;
+}
+
+.btn-upgrade:hover {
+  background: linear-gradient(135deg, var(--color-warning-400) 0%, var(--color-warning-700) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-warning-600) 40%, transparent);
+}
+
 /* Info Button - Informational actions */
 .btn-info {
   background: var(--color-info-500);

@@ -22,7 +22,9 @@
           <% if current_user.pro? %>
             <span class="badge badge-warning">Pro</span>
           <% else %>
-            <%= link_to t("nav.upgrade"), new_subscription_path, class: "btn btn-primary btn-sm", data: { turbo_frame: "_top" } %>
+            <%= link_to new_subscription_path, class: "btn btn-upgrade", data: { turbo_frame: "_top" } do %>
+              ✦ <%= t("nav.upgrade") %>
+            <% end %>
           <% end %>
           <%= link_to t("nav.account"), edit_user_registration_path, class: "navbar-link" %>
           <%= button_to t("nav.sign_out"), destroy_user_session_path, method: :delete, class: "btn btn-outline btn-sm" %>
