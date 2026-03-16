@@ -1,8 +1,8 @@
 name: Dependabot auto-merge
 
 on:
-  pull_request:
-  check_suite:
+  workflow_run:
+    workflows: ["CI"]
     types: [completed]
 
 permissions:
@@ -12,30 +12,42 @@ permissions:
 jobs:
   auto-merge:
     runs-on: ubuntu-latest
-    if: github.actor == 'dependabot[bot]'
+    if: github.event.workflow_run.conclusion == 'success'
     steps:
-      - name: Check if major version bump
-        id: check
+      - name: Get PR number
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TITLE="${{ github.event.pull_request.title }}"
-          FROM_MAJOR=$(echo "$TITLE" | grep -oP 'from \K\d+')
-          TO_MAJOR=$(echo "$TITLE" | grep -oP 'to \K\d+')
-          if [ "$FROM_MAJOR" != "$TO_MAJOR" ]; then
-            echo "is_major=true" >> $GITHUB_OUTPUT
-          else
-            echo "is_major=false" >> $GITHUB_OUTPUT
+          PR_NUMBER=$(echo '${{ toJson(github.event.workflow_run.pull_requests) }}' | jq -r '.[0].number // empty')
+          echo "number=$PR_NUMBER" >> $GITHUB_OUTPUT
+
+      - name: Check if Dependabot PR and not major bump
+        id: check
+        if: steps.pr.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          PR_NUMBER=${{ steps.pr.outputs.number }}
+          AUTHOR=$(gh pr view $PR_NUMBER --repo ${{ github.repository }} --json author --jq '.author.login')
+          TITLE=$(gh pr view $PR_NUMBER --repo ${{ github.repository }} --json title --jq '.title')
+
+          if [ "$AUTHOR" != "dependabot[bot]" ]; then
+            echo "should_merge=false" >> $GITHUB_OUTPUT
+            exit 0
           fi
 
-      - name: Auto-approve patch and minor updates
-        if: steps.check.outputs.is_major == 'false'
-        run: gh pr review --approve "$PR_URL"
-        env:
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FROM_MAJOR=$(echo "$TITLE" | grep -oP 'from \K\d+')
+          TO_MAJOR=$(echo "$TITLE" | grep -oP 'to \K\d+')
 
-      - name: Enable auto-merge for patch and minor updates
-        if: steps.check.outputs.is_major == 'false'
-        run: gh pr merge --auto --squash "$PR_URL"
+          if [ "$FROM_MAJOR" != "$TO_MAJOR" ]; then
+            echo "should_merge=false" >> $GITHUB_OUTPUT
+          else
+            echo "should_merge=true" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Merge PR
+        if: steps.check.outputs.should_merge == 'true'
         env:
-          PR_URL: ${{ github.event.pull_request.html_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr merge ${{ steps.pr.outputs.number }} --squash --repo ${{ github.repository }}
