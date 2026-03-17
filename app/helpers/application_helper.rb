@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
 module ApplicationHelper
-  include Pagy::Frontend
-
   CURRENCY_UNITS = {
     "USD" => "$", "EUR" => "€", "GBP" => "£", "JPY" => "¥",
     "AUD" => "A$", "CAD" => "C$", "CHF" => "Fr", "HKD" => "HK$",
@@ -58,10 +56,10 @@ module ApplicationHelper
   end
 
   def pagy_items_per_page_select(pagy, item_name: "items", extra_params: {}, turbo_frame: nil)
-    return "" unless pagy.vars[:limit_extra]
+    return "" unless pagy.options[:available_limits]
 
     current_limit = pagy.limit
-    available_limits = pagy.vars[:limit_extra]
+    available_limits = pagy.options[:available_limits]
     current_params = request.query_parameters.merge(extra_params).except(:page, :items)
 
     form_data = {}
