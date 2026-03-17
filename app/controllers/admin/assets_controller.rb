@@ -10,7 +10,7 @@ module Admin
         search_query: params[:search]
       )
 
-      @pagy, @symbols = pagy_array(builder.symbols)
+      @pagy, @symbols = pagy(builder.symbols)
       @categories = builder.categories
       @selected_category = builder.selected_category
       @sync_category = builder.sync_category
