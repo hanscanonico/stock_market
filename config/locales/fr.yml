@@ -13,6 +13,28 @@ fr:
     investment_simulation:
       title: "Simulation d'investissement"
       description: "Simulez l'investissement programmé sur les actions, crypto et plus encore."
+    articles:
+      index:
+        title: "Articles sur la Finance et l'Investissement"
+        description: "Guides pratiques sur la bourse, les cryptomonnaies et la finance personnelle en France."
+      investir-en-bourse:
+        title: "Investir en Bourse : Guide pour Débutants"
+        description: "Tout savoir sur la bourse, le S&P 500, le CAC 40 et comment commencer à investir en actions."
+      guide-crypto-bitcoin:
+        title: "Comprendre les Cryptomonnaies : Bitcoin, Ethereum et Plus"
+        description: "Guide complet sur Bitcoin, Ethereum et les cryptomonnaies : fonctionnement, risques et opportunités."
+      communautes-finance-personnelle:
+        title: "r/vosfinances : Le Guide Complet du Wiki et de la Communauté"
+        description: "Tout sur r/vosfinances : le wiki, les conseils de la communauté et les meilleures ressources pour la finance personnelle en France."
+      strategie-dca-investissement-programme:
+        title: "Stratégie DCA : L'Investissement Programmé Expliqué et Simulé"
+        description: "Comprendre le Dollar-Cost Averaging (DCA) : comment ça marche, pourquoi ça surpasse le market timing, et simuler sa stratégie avec des données réelles."
+      performance-sp500-historique:
+        title: "S&P 500 : Performance Historique, Rendements et Données depuis 1950"
+        description: "Historique complet du S&P 500 : rendements annuels, crises, rendement moyen sur 10, 20 et 30 ans. Simulez un investissement programmé sur le S&P 500."
+      investir-100-euros-mois-bitcoin:
+        title: "Et si j'avais investi 100€/mois dans le Bitcoin ? Simulation DCA"
+        description: "Calculez ce que vous auriez gagné en investissant 100€ par mois dans le Bitcoin depuis 2015. Simulation DCA Bitcoin avec données réelles."
 
   account:
     locale:
@@ -59,6 +81,7 @@ fr:
     brand: "VantageLedger"
     assets: "Actifs"
     investment_simulation: "Simulation d'investissement"
+    articles: "Articles"
     admin: "Admin"
     account: "Mon compte"
     sign_out: "Déconnexion"

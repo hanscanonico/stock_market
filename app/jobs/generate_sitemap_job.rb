@@ -23,6 +23,10 @@ class GenerateSitemapJob < ApplicationJob
       add_url(builder, "#{SITE_URL}/", priority: "1.0", changefreq: "daily")
       add_url(builder, "#{SITE_URL}/instruments", priority: "0.8", changefreq: "daily")
       add_url(builder, "#{SITE_URL}/investment_simulations", priority: "0.7", changefreq: "weekly")
+      add_url(builder, "#{SITE_URL}/articles", priority: "0.8", changefreq: "monthly")
+      ArticlesController::ARTICLES.each do |article|
+        add_url(builder, "#{SITE_URL}/articles/#{article[:slug]}", priority: "0.7", changefreq: "monthly")
+      end
 
       symbols.each do |symbol|
         encoded_symbol = ERB::Util.url_encode(symbol)

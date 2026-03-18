@@ -13,6 +13,28 @@ en:
     investment_simulation:
       title: "Investment Simulation"
       description: "Simulate dollar-cost averaging on stocks, crypto, and more."
+    articles:
+      index:
+        title: "Finance and Investment Articles"
+        description: "Practical guides on stock markets, cryptocurrencies, and personal finance."
+      investir-en-bourse:
+        title: "Investing in the Stock Market: A Beginner's Guide"
+        description: "Everything you need to know about the stock market, S&P 500, CAC 40 and how to start investing."
+      guide-crypto-bitcoin:
+        title: "Understanding Cryptocurrencies: Bitcoin, Ethereum and More"
+        description: "Complete guide to Bitcoin, Ethereum and cryptocurrencies: how they work, risks and opportunities."
+      communautes-finance-personnelle:
+        title: "Best Personal Finance Communities in France"
+        description: "Discover r/vosfinances and the best resources for personal finance in France."
+      strategie-dca-investissement-programme:
+        title: "Dollar-Cost Averaging (DCA): The Strategy That Beats Market Timing"
+        description: "What is DCA, why it works, and how to simulate it on real assets. A complete guide to dollar-cost averaging with live backtesting."
+      performance-sp500-historique:
+        title: "S&P 500 Historical Performance: Returns and Data Since 1950"
+        description: "Complete S&P 500 history: annual returns, crashes, average return over 10, 20 and 30 years. Simulate a DCA investment on the S&P 500."
+      investir-100-euros-mois-bitcoin:
+        title: "What if I Had Invested $100/Month in Bitcoin? DCA Simulation"
+        description: "See what you would have earned investing $100 per month in Bitcoin since 2015. Real-data Bitcoin DCA simulation."
 
   account:
     locale:
@@ -22,6 +44,7 @@ en:
     brand: "VantageLedger"
     assets: "Assets"
     investment_simulation: "Investment Simulation"
+    articles: "Articles"
     admin: "Admin"
     account: "Account"
     sign_out: "Sign out"

@@ -1,0 +1,26 @@
+<% set_seo(
+  title: t("seo.articles.#{@article[:slug]}.title"),
+  description: t("seo.articles.#{@article[:slug]}.description"),
+  canonical: article_url(@article[:slug])
+) %>
+
+<% json_ld({
+  "@context" => "https://schema.org",
+  "@type" => "Article",
+  "headline" => t("seo.articles.#{@article[:slug]}.title"),
+  "description" => t("seo.articles.#{@article[:slug]}.description"),
+  "url" => article_url(@article[:slug]),
+  "publisher" => {
+    "@type" => "Organization",
+    "name" => "VantageLedger",
+    "url" => "https://vantage-ledger.com"
+  }
+}) %>
+
+<div class="container-narrow my-8">
+  <%= link_to "← Retour aux articles", articles_path, class: "text-secondary text-sm mb-6 inline-block" %>
+
+  <article class="article-content leading-relaxed">
+    <%= render "articles/#{I18n.locale}/#{@article[:slug]}" %>
+  </article>
+</div>
