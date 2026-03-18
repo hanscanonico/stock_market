@@ -6,7 +6,7 @@
     </span>
   <% else %>
     <span class="text-muted text-sm">
-      <%= message %> <%= link_to t("gates.signup_link"), new_user_registration_path, class: "text-primary" %>
+      <%= message %> <%= link_to t("gates.signup_link"), new_user_registration_path, class: "text-primary", data: { turbo_frame: "_top" } %>
     </span>
   <% end %>
 </div>
