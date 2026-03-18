@@ -327,6 +327,7 @@ fr:
         password_hint: "(%{length} caractères minimum)"
         password_placeholder: "Créer un mot de passe"
         password_confirmation_placeholder: "Confirmer votre mot de passe"
+        spam_notice: "Vérifiez votre dossier spam si vous ne recevez pas l'email de confirmation dans les prochaines minutes."
       edit:
         title: "Paramètres du compte"
         subtitle: "Gérez les détails de votre compte"

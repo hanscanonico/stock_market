@@ -39,7 +39,7 @@ fr:
       signed_up: "Bienvenue ! Votre inscription a été effectuée avec succès."
       signed_up_but_inactive: "Votre inscription a été effectuée avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé."
       signed_up_but_locked: "Votre inscription a été effectuée avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé."
-      signed_up_but_unconfirmed: "Un message contenant un lien de confirmation a été envoyé à votre adresse email. Veuillez suivre ce lien pour activer votre compte."
+      signed_up_but_unconfirmed: "Un message contenant un lien de confirmation a été envoyé à votre adresse email. Veuillez suivre ce lien pour activer votre compte. Si vous ne le voyez pas, vérifiez votre dossier spam."
       update_needs_confirmation: "Votre compte a été mis à jour avec succès, mais nous devons vérifier votre nouvelle adresse email. Veuillez consulter votre email et suivre le lien de confirmation."
       updated: "Votre compte a été mis à jour avec succès."
       updated_but_not_signed_in: "Votre compte a été mis à jour avec succès, mais comme votre mot de passe a été modifié, vous devez vous reconnecter."
