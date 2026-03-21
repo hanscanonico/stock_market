@@ -1,4 +1,6 @@
 <nav class="admin-tabs">
   <%= link_to t("admin.shared.tabs.symbols"), admin_instruments_path,
       class: "admin-tab #{'active' if controller_name == 'assets'}" %>
+  <%= link_to t("admin.shared.tabs.users"), admin_users_path,
+      class: "admin-tab #{'active' if controller_name == 'users'}" %>
 </nav>

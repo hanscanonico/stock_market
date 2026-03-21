@@ -262,3 +262,37 @@
 .admin-stocks-table .values-count {
   text-align: right;
 }
+
+/* Admin Users Stats */
+.admin-users-stats {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.admin-stat-card {
+  flex: 1;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-bg-primary);
+  border-radius: var(--card-border-radius);
+  box-shadow: var(--shadow-soft);
+  border-left: var(--border-width-4) solid var(--color-info-500);
+}
+
+.admin-stat-card .stat-value {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-gray-800);
+}
+
+.admin-stat-card .stat-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+/* Inline select in admin table */
+.admin-stocks-table .form-select-sm {
+  width: auto;
+  min-width: 8rem;
+}

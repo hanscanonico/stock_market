@@ -1,0 +1,44 @@
+<% content_for :title, t("admin.users.index.title") %>
+<div class="admin-panel container-wide">
+  <div class="admin-header">
+    <h1><%= t("admin.users.index.heading") %></h1>
+  </div>
+  <%= render "admin/shared/admin_tabs" %>
+  <div class="admin-users-stats">
+    <div class="admin-stat-card">
+      <div class="stat-value"><%= @total_users %></div>
+      <div class="stat-label"><%= t("admin.users.index.stats.total_users") %></div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="stat-value"><%= @pro_users %></div>
+      <div class="stat-label"><%= t("admin.users.index.stats.pro_users") %></div>
+    </div>
+    <div class="admin-stat-card">
+      <div class="stat-value"><%= @admin_users %></div>
+      <div class="stat-label"><%= t("admin.users.index.stats.admin_users") %></div>
+    </div>
+  </div>
+  <div class="admin-stocks-table">
+    <table>
+      <thead>
+        <tr>
+          <th><%= t("admin.users.index.table.email") %></th>
+          <th><%= t("admin.users.index.table.plan") %></th>
+          <th><%= t("admin.users.index.table.role") %></th>
+          <th><%= t("admin.users.index.table.confirmed") %></th>
+          <th><%= t("admin.users.index.table.created_at") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <%= render partial: "user_row", collection: @users, as: :user %>
+      </tbody>
+    </table>
+    <% if @users.empty? %>
+      <div class="empty-state text-center">
+        <p><%= t("admin.users.index.empty_state") %></p>
+      </div>
+    <% end %>
+  </div>
+  <%= render "shared/pagination", pagy: @pagy, item_name: t("admin.shared.tabs.users").downcase, extra_params: {}, turbo_frame: nil, container_class: "pagination" %>
+  <div id="toast_container" class="toast-container"></div>
+</div>

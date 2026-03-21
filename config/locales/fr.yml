@@ -270,9 +270,33 @@ fr:
       actions:
         edit: "Modifier"
         sync: "Synchroniser"
+    users:
+      index:
+        title: "Panneau admin - Utilisateurs"
+        heading: "Panneau admin"
+        table:
+          email: "Email"
+          plan: "Plan"
+          role: "Rôle"
+          confirmed: "Confirmé"
+          created_at: "Inscrit le"
+          confirmed_yes: "Oui"
+          confirmed_no: "Non"
+        stats:
+          total_users: "Utilisateurs total"
+          pro_users: "Utilisateurs Pro"
+          admin_users: "Administrateurs"
+        empty_state: "Aucun utilisateur trouvé"
+      plans:
+        free: "Gratuit"
+        pro: "Pro"
+      roles:
+        user: "Utilisateur"
+        admin: "Admin"
     shared:
       tabs:
         symbols: "Symboles"
+        users: "Utilisateurs"
 
   homepage:
     hero:
@@ -325,6 +349,8 @@ fr:
       import_job_queued: "Tâche d'importation mise en file d'attente pour %{symbol}"
       missing_params: "Paramètres requis manquants"
       syncing_symbol: "Synchronisation de %{symbol}..."
+      user_updated: "Utilisateur %{email} mis à jour."
+      user_update_failed: "Échec de la mise à jour."
       import_failed: "Échec de l'importation de %{symbol} : %{error}"
       import_success: "%{symbol} importé avec succès !"
       sync_failed: "Échec de la synchronisation : %{error}"

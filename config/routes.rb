@@ -19,6 +19,7 @@ Rails.application.routes.draw do
         post :sync_single
       end
     end
+    resources :users, only: [:index, :update]
     root to: "assets#index"
   end
 

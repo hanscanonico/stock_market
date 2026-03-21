@@ -232,9 +232,33 @@ en:
       actions:
         edit: "Edit"
         sync: "Sync"
+    users:
+      index:
+        title: "Admin Panel - Users"
+        heading: "Admin Panel"
+        table:
+          email: "Email"
+          plan: "Plan"
+          role: "Role"
+          confirmed: "Confirmed"
+          created_at: "Joined"
+          confirmed_yes: "Yes"
+          confirmed_no: "No"
+        stats:
+          total_users: "Total Users"
+          pro_users: "Pro Users"
+          admin_users: "Admins"
+        empty_state: "No users found"
+      plans:
+        free: "Free"
+        pro: "Pro"
+      roles:
+        user: "User"
+        admin: "Admin"
     shared:
       tabs:
         symbols: "Symbols"
+        users: "Users"
 
   homepage:
     hero:
@@ -287,6 +311,8 @@ en:
       import_job_queued: "Import job queued for %{symbol}"
       missing_params: "Missing required parameters"
       syncing_symbol: "Syncing %{symbol}..."
+      user_updated: "User %{email} updated."
+      user_update_failed: "Failed to update user."
       import_failed: "Failed to import %{symbol}: %{error}"
       import_success: "Successfully imported %{symbol}!"
       sync_failed: "Sync failed: %{error}"
