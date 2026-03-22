@@ -23,45 +23,45 @@ production:
       - "fr"
       - "crypto"
       - false
-    schedule: "0 2 * * *"
+    schedule: "30 2 * * *"
   daily_asset_update_index:
     class: DailyAssetUpdateJob
     args:
       - "fr"
       - "index"
       - false
-    schedule: "0 2 * * *"
+    schedule: "0 3 * * *"
   daily_asset_update_foreign_exchange:
     class: DailyAssetUpdateJob
     args:
       - "fr"
       - "foreign_exchange"
       - false
-    schedule: "0 2 * * *"
+    schedule: "30 3 * * *"
   daily_asset_update_commodity:
     class: DailyAssetUpdateJob
     args:
       - "fr"
       - "commodity"
       - false
-    schedule: "0 2 * * *"
+    schedule: "0 4 * * *"
   daily_asset_update_bond:
     class: DailyAssetUpdateJob
     args:
       - "fr"
       - "bond"
       - false
-    schedule: "0 2 * * *"
+    schedule: "30 4 * * *"
   daily_asset_update_interest_rate:
     class: DailyAssetUpdateJob
     args:
       - "fr"
       - "interest_rate"
       - false
-    schedule: "0 2 * * *"
+    schedule: "0 5 * * *"
   daily_sitemap:
     class: GenerateSitemapJob
-    schedule: "0 3 * * *"
+    schedule: "30 5 * * *"
   clear_solid_queue_finished_jobs:
     command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
     schedule: every hour at minute 12
