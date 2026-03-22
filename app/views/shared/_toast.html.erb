@@ -1,3 +1,5 @@
-<div class="toast toast-<%= type %>" role="alert" aria-live="polite">
+<div class="toast toast-<%= type %>" role="alert" aria-live="polite"
+     data-controller="toast">
   <span><%= message %></span>
+  <button class="toast-dismiss" data-action="toast#dismiss" aria-label="Dismiss">&times;</button>
 </div>
