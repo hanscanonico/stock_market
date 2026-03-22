@@ -1,0 +1,24 @@
+<% return unless user_signed_in? %>
+<% frame_id = watchlist_frame_id(asset) %>
+<% watching = local_assigns.fetch(:watching) { watched?(asset) } %>
+<% item_id  = local_assigns.fetch(:item_id)  { watchlist_item_id_for(asset) } %>
+
+<%= turbo_frame_tag frame_id do %>
+  <% if watching %>
+    <%= button_to watchlist_item_path(item_id),
+          method: :delete,
+          class: "watchlist-toggle active",
+          title: t("watchlist.remove"),
+          data: { turbo_frame: frame_id } do %>
+      ★
+    <% end %>
+  <% else %>
+    <%= button_to watchlist_items_path,
+          params: { symbol: asset.symbol },
+          class: "watchlist-toggle",
+          title: t("watchlist.add"),
+          data: { turbo_frame: frame_id } do %>
+      ☆
+    <% end %>
+  <% end %>
+<% end %>

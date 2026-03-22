@@ -2,6 +2,7 @@
 
 class AssetsController < ApplicationController
   include DateParsing
+  include WatchlistPreloading
 
   def index
     @search_query = index_params[:search]
@@ -13,11 +14,13 @@ class AssetsController < ApplicationController
     assets = assets.by_type(@selected_category) if @selected_category.present?
 
     @pagy, @assets = pagy(assets)
+    load_watched_items
   end
 
   def show
     load_data
     build_data
+    load_watched_items
   end
 
   private

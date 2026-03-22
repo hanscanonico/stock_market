@@ -6,5 +6,6 @@ Disallow: /subscription
 Disallow: /stripe/
 Disallow: /cable
 Disallow: /up
+Disallow: /watchlist
 
 Sitemap: https://vantage-ledger.com/sitemap.xml

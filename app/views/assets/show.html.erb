@@ -23,7 +23,7 @@
 <div class="asset-detail container">
   <div class="asset-header flex flex-between flex-wrap gap-5">
     <div class="asset-info">
-      <h1><%= @asset.name %></h1>
+      <h1><%= @asset.name %> <%= render "shared/watchlist_toggle", asset: @asset %></h1>
       <p class="asset-meta">
         <strong><%= t("assets.show.symbol_label") %></strong> <%= @asset.symbol %> |
         <strong><%= t("assets.show.data_points") %></strong> <%= @asset_values.count %>

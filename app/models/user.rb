@@ -12,6 +12,16 @@ class User < ApplicationRecord
 
   validates :role, inclusion: { in: roles.keys }
 
+  has_many :watchlist_items, dependent: :destroy
+
+  def watching?(asset)
+    watchlist_items.exists?(asset_type: asset.class.name, asset_id: asset.id)
+  end
+
+  def watchlist_item_for(asset)
+    watchlist_items.find_by(asset_type: asset.class.name, asset_id: asset.id)
+  end
+
   def stripe_active?
     subscription_status == "active"
   end

@@ -1,8 +1,3 @@
-\restrict 3xfMTaSaS7sfkqVvqBGE8ofhrUgqzxZ9Y5L0FmwrXI6ySvcrtFpnJT1vXMIyXvV
-
--- Dumped from database version 14.19 (Homebrew)
--- Dumped by pg_dump version 14.22 (Homebrew)
-
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
@@ -58,8 +53,6 @@ ALTER TABLE ONLY public.schema_migrations
 --
 -- PostgreSQL database dump complete
 --
-
-\unrestrict 3xfMTaSaS7sfkqVvqBGE8ofhrUgqzxZ9Y5L0FmwrXI6ySvcrtFpnJT1vXMIyXvV
 
 SET search_path TO "$user", public;
 

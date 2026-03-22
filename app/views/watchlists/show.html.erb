@@ -1,0 +1,63 @@
+<% set_seo(title: t("watchlist.title"), description: t("watchlist.title"), canonical: watchlist_url, noindex: true) %>
+
+<div class="asset-dashboard container">
+  <h1 class="mb-4"><%= t("watchlist.title") %></h1>
+
+  <% if @watchlist_items.any? %>
+    <div class="assets-table-container">
+      <table class="assets-table">
+        <thead>
+          <tr>
+            <th class="asset-table-watchlist-header"></th>
+            <th><%= t("assets.index.table.symbol") %></th>
+            <th><%= t("assets.index.table.name") %></th>
+            <th><%= t("assets.index.table.category") %></th>
+            <th><%= t("assets.index.table.price") %></th>
+            <th><%= t("assets.index.table.daily_change") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @watchlist_items.each do |item| %>
+            <% asset = item.asset %>
+            <tr class="asset-table-row">
+              <td class="asset-table-watchlist">
+                <%= render "shared/watchlist_toggle", asset: asset, watching: true, item_id: item.id %>
+              </td>
+              <td class="asset-table-symbol">
+                <%= link_to asset.symbol, "/instruments/#{asset.symbol}", data: { turbo_frame: "_top" } %>
+              </td>
+              <td class="asset-table-name"><%= asset.processed_name %></td>
+              <td class="asset-table-category">
+                <span class="badge badge-<%= asset.category %>">
+                  <%= category_display_name(asset.category) %>
+                </span>
+              </td>
+              <td class="asset-table-price">
+                <% if asset.current_price %>
+                  <%= format_asset_price(asset.current_price, asset.currency) %>
+                <% else %>
+                  <span class="text-muted">—</span>
+                <% end %>
+              </td>
+              <td class="asset-table-change">
+                <% if asset.daily_change_percent %>
+                  <% change = asset.daily_change_percent %>
+                  <span class="<%= change >= 0 ? 'positive' : 'negative' %>">
+                    <%= change >= 0 ? '+' : '' %><%= change %>%
+                  </span>
+                <% else %>
+                  <span class="text-muted">—</span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="empty-state text-center">
+      <p><%= t("watchlist.empty") %></p>
+      <%= link_to t("nav.assets"), instruments_path, class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</div>

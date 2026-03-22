@@ -1,8 +1,3 @@
-\restrict pbpTzxxZfs8RMzJW7Mtj0zk4fY61hssc9ciySmrL8lp3FX6TKKDRUEHx94wkUQK
-
--- Dumped from database version 14.19 (Homebrew)
--- Dumped by pg_dump version 14.22 (Homebrew)
-
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
@@ -133,8 +128,6 @@ CREATE UNIQUE INDEX index_solid_cable_messages_on_id ON public.solid_cable_messa
 --
 -- PostgreSQL database dump complete
 --
-
-\unrestrict pbpTzxxZfs8RMzJW7Mtj0zk4fY61hssc9ciySmrL8lp3FX6TKKDRUEHx94wkUQK
 
 SET search_path TO "$user", public;
 

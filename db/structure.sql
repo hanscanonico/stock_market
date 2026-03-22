@@ -1,8 +1,3 @@
-\restrict gxYeF8Z2J2ots0hFfvI6ks2DEPBogvMQY7lNzEE6F6Gh688TvNfCCKecTzuglfQ
-
--- Dumped from database version 14.19 (Homebrew)
--- Dumped by pg_dump version 14.22 (Homebrew)
-
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
@@ -583,6 +578,39 @@ ALTER SEQUENCE public.users_id_seq OWNED BY public.users.id;
 
 
 --
+-- Name: watchlist_items; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.watchlist_items (
+    id bigint NOT NULL,
+    user_id bigint NOT NULL,
+    asset_type character varying NOT NULL,
+    asset_id bigint NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: watchlist_items_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.watchlist_items_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: watchlist_items_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.watchlist_items_id_seq OWNED BY public.watchlist_items.id;
+
+
+--
 -- Name: asset_values id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -650,6 +678,13 @@ ALTER TABLE ONLY public.stocks ALTER COLUMN id SET DEFAULT nextval('public.stock
 --
 
 ALTER TABLE ONLY public.users ALTER COLUMN id SET DEFAULT nextval('public.users_id_seq'::regclass);
+
+
+--
+-- Name: watchlist_items id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.watchlist_items ALTER COLUMN id SET DEFAULT nextval('public.watchlist_items_id_seq'::regclass);
 
 
 --
@@ -746,6 +781,14 @@ ALTER TABLE ONLY public.stocks
 
 ALTER TABLE ONLY public.users
     ADD CONSTRAINT users_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: watchlist_items watchlist_items_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.watchlist_items
+    ADD CONSTRAINT watchlist_items_pkey PRIMARY KEY (id);
 
 
 --
@@ -1043,14 +1086,42 @@ CREATE UNIQUE INDEX index_users_on_unlock_token ON public.users USING btree (unl
 
 
 --
--- PostgreSQL database dump complete
+-- Name: index_watchlist_items_on_asset_type_and_asset_id; Type: INDEX; Schema: public; Owner: -
 --
 
-\unrestrict gxYeF8Z2J2ots0hFfvI6ks2DEPBogvMQY7lNzEE6F6Gh688TvNfCCKecTzuglfQ
+CREATE INDEX index_watchlist_items_on_asset_type_and_asset_id ON public.watchlist_items USING btree (asset_type, asset_id);
+
+
+--
+-- Name: index_watchlist_items_on_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_watchlist_items_on_user_id ON public.watchlist_items USING btree (user_id);
+
+
+--
+-- Name: index_watchlist_items_on_user_id_and_asset_type_and_asset_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_watchlist_items_on_user_id_and_asset_type_and_asset_id ON public.watchlist_items USING btree (user_id, asset_type, asset_id);
+
+
+--
+-- Name: watchlist_items fk_rails_077cf8f283; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.watchlist_items
+    ADD CONSTRAINT fk_rails_077cf8f283 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
+-- PostgreSQL database dump complete
+--
 
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260321230511'),
 ('20260315000001'),
 ('20260314212032'),
 ('20260308000001'),

@@ -131,6 +131,52 @@ RSpec.describe User, type: :model do
     end
   end
 
+  describe "watchlist" do
+    it { is_expected.to have_many(:watchlist_items).dependent(:destroy) }
+
+    describe "#watching?" do
+      context "with a watched asset" do
+        it "returns true" do
+          user = create(:user)
+          stock = create(:stock)
+          create(:watchlist_item, user: user, asset: stock)
+
+          expect(user.watching?(stock)).to be true
+        end
+      end
+
+      context "without a watched asset" do
+        it "returns false" do
+          user = create(:user)
+          stock = create(:stock)
+
+          expect(user.watching?(stock)).to be false
+        end
+      end
+    end
+
+    describe "#watchlist_item_for" do
+      context "with a watched asset" do
+        it "returns the watchlist item" do
+          user = create(:user)
+          stock = create(:stock)
+          item = create(:watchlist_item, user: user, asset: stock)
+
+          expect(user.watchlist_item_for(stock)).to eq(item)
+        end
+      end
+
+      context "without a watched asset" do
+        it "returns nil" do
+          user = create(:user)
+          stock = create(:stock)
+
+          expect(user.watchlist_item_for(stock)).to be_nil
+        end
+      end
+    end
+  end
+
   describe "lockable" do
     let(:user) { create(:user, password: "password123") }
 

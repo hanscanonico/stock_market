@@ -82,12 +82,19 @@ fr:
     assets: "Actifs"
     investment_simulation: "Simulation d'investissement"
     articles: "Articles"
+    watchlist: "Favoris"
     admin: "Admin"
     account: "Mon compte"
     sign_out: "Déconnexion"
     sign_in: "Connexion"
     sign_up: "Inscription"
     upgrade: "Passer à Pro"
+
+  watchlist:
+    title: "Mes favoris"
+    empty: "Votre liste est vide. Parcourez les actifs pour en ajouter."
+    add: "Ajouter aux favoris"
+    remove: "Retirer des favoris"
 
   subscriptions:
     already_pro: "Vous êtes déjà abonné à Pro."

@@ -28,6 +28,7 @@ class Ability
     can :view_full_history, :asset
     can :compare_chart, :asset
     can :simulate, :investment
+    can :manage, WatchlistItem, user_id: user.id
 
     return unless user.pro?
 

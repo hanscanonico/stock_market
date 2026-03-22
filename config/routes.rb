@@ -11,6 +11,8 @@ Rails.application.routes.draw do
   resources :instruments, controller: 'assets', only: [:index, :show], param: :symbol, constraints: { symbol: /[^\/]+/ }
   resources :investment_simulations, only: [:index]
   resources :articles, only: [:index, :show], param: :slug
+  resource :watchlist, only: [:show]
+  resources :watchlist_items, only: [:create, :destroy]
 
   namespace :admin do
     resources :instruments, controller: 'assets', only: [:index, :edit, :update, :destroy], param: :symbol, constraints: { symbol: /[^\/]+/ } do

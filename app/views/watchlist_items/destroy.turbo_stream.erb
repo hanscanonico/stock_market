@@ -1,0 +1,3 @@
+<%= turbo_stream.replace watchlist_frame_id(@asset) do %>
+  <%= render "shared/watchlist_toggle", asset: @asset, watching: false, item_id: nil %>
+<% end %>
