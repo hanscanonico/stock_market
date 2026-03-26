@@ -12,6 +12,6 @@ class Etf < Asset
   scope :recently_synced, -> { order(last_synced_at: :desc) }
 
   def self.category_name
-    "etf"
+    Asset::Category::ETF
   end
 end

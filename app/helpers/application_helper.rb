@@ -9,6 +9,12 @@ module ApplicationHelper
     "DKK" => "kr", "NZD" => "NZ$", "PLN" => "zł"
   }.freeze
 
+  def nav_link_to(label, path, active:, **)
+    classes = ["navbar-link", ("active" if active)].compact.join(" ")
+    aria = active ? { "aria-current": "page" } : {}
+    link_to(label, path, class: classes, **aria, **)
+  end
+
   def currency_unit(currency_code)
     CURRENCY_UNITS.fetch(currency_code.to_s.upcase, currency_code.to_s)
   end

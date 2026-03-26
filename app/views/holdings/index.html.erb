@@ -1,0 +1,67 @@
+<% set_seo(title: t("portfolio.title"), description: t("portfolio.title"), canonical: holdings_url, noindex: true) %>
+
+<div class="portfolio-page container">
+  <div class="portfolio-header flex flex-between items-center mb-5">
+    <h1><%= t("portfolio.title") %></h1>
+    <div class="portfolio-actions">
+      <%= link_to t("portfolio.actions.add"), new_holding_path, class: "btn btn-primary" %>
+    </div>
+  </div>
+
+  <% if @available_currencies.size > 1 %>
+    <div class="flex gap-2 mb-5">
+      <% @available_currencies.each do |currency| %>
+        <%= link_to currency, holdings_path(currency: currency),
+            class: ["btn btn-sm", currency == @selected_currency ? "btn-primary" : "btn-outline"] %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if @summary[:holdings_count] > 0 %>
+    <div class="portfolio-summary mb-6">
+      <%= render "portfolio_summary", summary: @summary, currency: @selected_currency %>
+    </div>
+
+    <% if @summary[:allocation_chart_data][:labels].any? %>
+      <div class="portfolio-allocation-section mb-6">
+        <%= render "allocation_chart",
+            chart_data: @summary[:allocation_chart_data],
+            chart_options: { plugins: { legend: { position: "right" } }, maintainAspectRatio: false } %>
+      </div>
+    <% end %>
+
+    <div class="assets-table-container">
+      <table class="assets-table">
+        <thead>
+          <tr>
+            <th><%= t("assets.index.table.symbol") %></th>
+            <th><%= t("assets.index.table.name") %></th>
+            <th><%= t("assets.index.table.category") %></th>
+            <th class="text-right"><%= t("portfolio.table.shares") %></th>
+            <th class="text-right"><%= t("portfolio.table.average_price") %></th>
+            <th class="text-right"><%= t("portfolio.table.cost_basis") %></th>
+            <th class="text-right"><%= t("portfolio.table.current_price") %></th>
+            <th class="text-right"><%= t("portfolio.table.current_value") %></th>
+            <th class="text-right"><%= t("portfolio.table.gain_loss") %></th>
+            <th class="text-right"><%= t("portfolio.table.return") %></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <%= render @holdings %>
+        </tbody>
+      </table>
+    </div>
+
+    <%= render "shared/pagination",
+        pagy: @pagy,
+        item_name: t("portfolio.table.holdings"),
+        extra_params: {},
+        turbo_frame: nil %>
+  <% else %>
+    <div class="empty-state text-center mt-8">
+      <p class="text-muted mb-4"><%= t("portfolio.empty") %></p>
+      <%= link_to t("portfolio.actions.add"), new_holding_path, class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</div>

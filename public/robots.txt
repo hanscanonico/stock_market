@@ -7,6 +7,7 @@ Disallow: /stripe/
 Disallow: /cable
 Disallow: /up
 Disallow: /watchlist
+Disallow: /holdings
 Disallow: /*?search=
 Disallow: /*?items=
 

@@ -29,6 +29,7 @@ class Ability
     can :compare_chart, :asset
     can :simulate, :investment
     can :manage, WatchlistItem, user_id: user.id
+    can :manage, Holding, user_id: user.id
 
     return unless user.pro?
 

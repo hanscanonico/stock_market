@@ -12,6 +12,6 @@ class ForeignExchange < Asset
   scope :recently_synced, -> { order(last_synced_at: :desc) }
 
   def self.category_name
-    "foreign_exchange"
+    Asset::Category::FOREIGN_EXCHANGE
   end
 end

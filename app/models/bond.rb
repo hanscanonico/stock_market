@@ -12,6 +12,6 @@ class Bond < Asset
   scope :recently_synced, -> { order(last_synced_at: :desc) }
 
   def self.category_name
-    "bond"
+    Asset::Category::BOND
   end
 end

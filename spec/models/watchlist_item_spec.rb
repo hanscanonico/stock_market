@@ -44,5 +44,4 @@ RSpec.describe WatchlistItem, type: :model do
       end
     end
   end
-
 end

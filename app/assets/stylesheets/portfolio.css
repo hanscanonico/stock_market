@@ -1,0 +1,32 @@
+/* Portfolio Page Styles */
+
+.portfolio-page {
+  padding-block: var(--space-5);
+}
+
+.portfolio-header h1 {
+  margin: 0;
+}
+
+.portfolio-summary {
+  margin-bottom: var(--space-6);
+}
+
+.portfolio-allocation {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.portfolio-allocation canvas {
+  max-height: 300px;
+}
+
+.portfolio-page .asset-table-name {
+  min-width: 160px;
+}
+
+.form-static {
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  padding: var(--space-2) 0;
+}

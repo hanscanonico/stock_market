@@ -1,0 +1,54 @@
+<div class="simulation-form-card"
+     <% unless editing %>
+     data-controller="asset-category-filter"
+     data-asset-category-filter-assets-value="<%= @assets.map { |a| { symbol: a.symbol, name: a.processed_name, category: a.category } }.to_json %>"
+     <% end %>>
+
+  <%= form_with model: holding, class: "simulation-form" do |f| %>
+
+    <% if holding.errors.any? %>
+      <div class="alert alert-error mb-4">
+        <ul class="m-0">
+          <% holding.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <% if editing %>
+      <div class="form-group mb-4">
+        <label class="form-label"><%= t("portfolio.form.asset") %></label>
+        <p class="form-static">
+          <%= holding.asset.processed_name %> (<%= holding.asset.symbol %>)
+        </p>
+      </div>
+    <% else %>
+      <%= render "shared/category_filter_pills" %>
+      <div class="form-group">
+        <%= f.label :symbol, t("portfolio.form.asset"), class: "form-label" %>
+        <%= f.select :symbol,
+            options_from_collection_for_select(@assets, :symbol, :processed_name, @preselected_asset&.symbol),
+            { include_blank: t("portfolio.form.choose_asset") },
+            { class: "form-select", required: true,
+              data: { asset_category_filter_target: "mainSelect", action: "asset-category-filter#mainAssetChanged" } } %>
+      </div>
+    <% end %>
+
+    <div class="form-row flex flex-wrap gap-6">
+      <div class="form-group">
+        <%= f.label :shares, t("portfolio.form.shares"), class: "form-label" %>
+        <%= f.number_field :shares, step: "any", min: "0", class: "form-input", required: true %>
+      </div>
+      <div class="form-group">
+        <%= f.label :average_price, t("portfolio.form.average_price"), class: "form-label" %>
+        <%= f.number_field :average_price, step: "any", min: "0", class: "form-input", required: true %>
+      </div>
+    </div>
+
+    <div class="flex gap-3 items-center">
+      <%= f.button t("portfolio.form.save"), class: "btn btn-primary" %>
+      <%= link_to t("portfolio.actions.cancel"), holdings_path, class: "btn btn-outline" %>
+    </div>
+  <% end %>
+</div>

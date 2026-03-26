@@ -12,6 +12,6 @@ class Stock < Asset
   scope :recently_synced, -> { order(last_synced_at: :desc) }
 
   def self.category_name
-    "stock"
+    Asset::Category::STOCK
   end
 end

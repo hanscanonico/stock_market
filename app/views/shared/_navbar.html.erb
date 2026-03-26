@@ -7,22 +7,18 @@
     </div>
     <div class="navbar-menu flex items-center gap-6">
       <div class="navbar-nav flex items-center gap-2">
-        <% assets_active = request.path == instruments_path || request.path == root_path %>
-        <%= link_to t("nav.assets"), instruments_path, class: "navbar-link #{'active' if assets_active}", **( assets_active ? { "aria-current": "page" } : {}) %>
-        <% simulation_active = request.path == investment_simulations_path %>
-        <%= link_to t("nav.investment_simulation"), investment_simulations_path, class: "navbar-link #{'active' if simulation_active}", **( simulation_active ? { "aria-current": "page" } : {}) %>
-        <% articles_active = request.path.start_with?(articles_path) %>
-        <%= link_to t("nav.articles"), articles_path, class: "navbar-link #{'active' if articles_active}", **( articles_active ? { "aria-current": "page" } : {}) %>
+        <%= nav_link_to t("nav.assets"), instruments_path, active: request.path == instruments_path || request.path == root_path %>
+        <%= nav_link_to t("nav.investment_simulation"), investment_simulations_path, active: request.path == investment_simulations_path %>
+        <%= nav_link_to t("nav.articles"), articles_path, active: request.path.start_with?(articles_path) %>
         <% if user_signed_in? %>
-          <% watchlist_active = request.path == watchlist_path %>
-          <%= link_to t("nav.watchlist"), watchlist_path, class: "navbar-link #{'active' if watchlist_active}", **( watchlist_active ? { "aria-current": "page" } : {}) %>
+          <%= nav_link_to t("nav.watchlist"), watchlist_path, active: request.path == watchlist_path %>
+          <%= nav_link_to t("nav.portfolio"), holdings_path, active: request.path.start_with?(holdings_path) %>
         <% end %>
         <% if user_signed_in? && current_user.admin? %>
-          <% admin_active = request.path.start_with?('/admin') %>
-          <%= link_to t("nav.admin"), admin_instruments_path, class: "navbar-link #{'active' if admin_active}", **( admin_active ? { "aria-current": "page" } : {}) %>
+          <%= nav_link_to t("nav.admin"), admin_instruments_path, active: request.path.start_with?("/admin") %>
         <% end %>
       </div>
-<div class="navbar-auth flex items-center gap-3">
+      <div class="navbar-auth flex items-center gap-3">
         <% if user_signed_in? %>
           <span class="navbar-user text-sm font-medium truncate"><%= current_user.email %></span>
           <% if current_user.pro? %>

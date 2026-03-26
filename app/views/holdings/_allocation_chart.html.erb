@@ -1,0 +1,12 @@
+<div class="portfolio-allocation">
+  <h2 class="mb-4"><%= t("portfolio.allocation.title") %></h2>
+  <div class="chart-container"
+       data-controller="stock-chart"
+       data-stock-chart-data-value="<%= chart_data.to_json %>"
+       data-stock-chart-type-value="doughnut"
+       data-stock-chart-options-value="<%= chart_options.to_json %>">
+    <div class="chart-body">
+      <canvas data-stock-chart-target="canvas" width="400" height="400"></canvas>
+    </div>
+  </div>
+</div>

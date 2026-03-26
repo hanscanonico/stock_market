@@ -269,6 +269,8 @@ html {
   .hidden-desktop { display: none; }
 }
 
+.nowrap { white-space: nowrap; }
+
 /* ==========================================
  * TEXT ALIGNMENT
  * ========================================== */

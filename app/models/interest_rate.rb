@@ -12,6 +12,6 @@ class InterestRate < Asset
   scope :recently_synced, -> { order(last_synced_at: :desc) }
 
   def self.category_name
-    "interest_rate"
+    Asset::Category::INTEREST_RATE
   end
 end

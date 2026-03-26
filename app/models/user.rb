@@ -13,6 +13,7 @@ class User < ApplicationRecord
   validates :role, inclusion: { in: roles.keys }
 
   has_many :watchlist_items, dependent: :destroy
+  has_many :holdings, dependent: :destroy
 
   def watching?(asset)
     watchlist_items.exists?(asset_type: asset.class.name, asset_id: asset.id)

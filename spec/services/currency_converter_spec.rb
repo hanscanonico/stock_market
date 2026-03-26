@@ -130,6 +130,50 @@ RSpec.describe CurrencyConverter do
     end
   end
 
+  describe ".spot_rate" do
+    context "when from and to are the same" do
+      it "returns 1.0" do
+        expect(described_class.spot_rate(from: "USD", to: "USD")).to eq(1.0)
+      end
+    end
+
+    context "with a direct pair (base=EUR, quote=USD)" do
+      before do
+        create(:stock_value, asset: fx_pair, date: Date.current, close: 1.08, open: 1.07, high: 1.09, low: 1.07)
+      end
+
+      it "returns the current price for EUR→USD" do
+        expect(described_class.spot_rate(from: "EUR", to: "USD")).to be_within(0.001).of(1.08)
+      end
+
+      it "returns the inverse for USD→EUR" do
+        expect(described_class.spot_rate(from: "USD", to: "EUR")).to be_within(0.001).of(1.0 / 1.08)
+      end
+    end
+
+    context "when no FX pair exists" do
+      it "falls back to 1.0" do
+        expect(described_class.spot_rate(from: "USD", to: "ZZZ")).to eq(1.0)
+      end
+    end
+  end
+
+  describe ".rates_to" do
+    before do
+      create(:stock_value, asset: fx_pair, date: Date.current, close: 1.08, open: 1.07, high: 1.09, low: 1.07)
+    end
+
+    it "returns a hash with 1.0 for the target currency" do
+      rates = described_class.rates_to("USD", %w[USD EUR])
+      expect(rates["USD"]).to eq(1.0)
+    end
+
+    it "returns the correct conversion rate for other currencies" do
+      rates = described_class.rates_to("USD", %w[USD EUR])
+      expect(rates["EUR"]).to be_within(0.001).of(1.08)
+    end
+  end
+
   describe ".available_common_currencies" do
     before do
       create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")

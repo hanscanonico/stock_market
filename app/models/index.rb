@@ -14,6 +14,6 @@ class Index < Asset
   self.table_name = "indexes"
 
   def self.category_name
-    "index"
+    Asset::Category::INDEX
   end
 end

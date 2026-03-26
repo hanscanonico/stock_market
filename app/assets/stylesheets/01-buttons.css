@@ -29,6 +29,11 @@
  * ========================================== */
 
 .btn {
+  /* Reset browser defaults for <button> elements */
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+
   /* Layout */
   display: inline-flex;
   align-items: center;

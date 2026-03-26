@@ -12,6 +12,6 @@ class Crypto < Asset
   scope :recently_synced, -> { order(last_synced_at: :desc) }
 
   def self.category_name
-    "crypto"
+    Asset::Category::CRYPTO
   end
 end

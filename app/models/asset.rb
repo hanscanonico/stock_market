@@ -3,6 +3,18 @@
 class Asset < ApplicationRecord
   self.abstract_class = true
 
+  module Category
+    STOCK          = "stock"
+    CRYPTO         = "crypto"
+    INDEX          = "index"
+    FOREIGN_EXCHANGE = "foreign_exchange"
+    COMMODITY      = "commodity"
+    INTEREST_RATE  = "interest_rate"
+    BOND           = "bond"
+    ETF            = "etf"
+    ALL = [STOCK, CRYPTO, INDEX, FOREIGN_EXCHANGE, COMMODITY, INTEREST_RATE, BOND, ETF].freeze
+  end
+
   include SymbolsNames
 
   has_many :asset_values, as: :asset, dependent: :destroy
@@ -38,17 +50,12 @@ class Asset < ApplicationRecord
       [Stock, Crypto, Index, ForeignExchange, Commodity, InterestRate, Bond, Etf]
     end
 
+    def categories
+      asset_classes.map(&:category_name)
+    end
+
     def model_class_for_category(cat)
-      {
-        "stock" => Stock,
-        "crypto" => Crypto,
-        "index" => Index,
-        "foreign_exchange" => ForeignExchange,
-        "commodity" => Commodity,
-        "interest_rate" => InterestRate,
-        "bond" => Bond,
-        "etf" => Etf
-      }[cat.to_s]
+      asset_classes.find { |klass| klass.category_name == cat.to_s }
     end
 
     def find_by_symbol(symbol)

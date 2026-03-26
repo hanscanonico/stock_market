@@ -46,6 +46,7 @@ en:
     investment_simulation: "Investment Simulation"
     articles: "Articles"
     watchlist: "Watchlist"
+    portfolio: "Portfolio"
     admin: "Admin"
     account: "Account"
     sign_out: "Sign out"
@@ -58,6 +59,48 @@ en:
     empty: "Your watchlist is empty. Browse assets to add some."
     add: "Add to watchlist"
     remove: "Remove from watchlist"
+
+  portfolio:
+    title: "My Portfolio"
+    empty: "No holdings yet. Add your first position to track your portfolio."
+    new:
+      title: "Add Holding"
+    edit:
+      title: "Edit Holding"
+    summary:
+      total_invested: "Total Invested"
+      current_value: "Current Value"
+      gain_loss: "Gain / Loss"
+      return: "Return"
+    allocation:
+      title: "Allocation by Category"
+    table:
+      shares: "Shares"
+      average_price: "Avg. Buy Price"
+      cost_basis: "Cost Basis"
+      current_price: "Current Price"
+      current_value: "Current Value"
+      gain_loss: "Gain / Loss"
+      return: "Return"
+      holdings: "holdings"
+    form:
+      asset: "Asset"
+      choose_asset: "Choose an asset..."
+      shares: "Shares"
+      average_price: "Average Buy Price"
+      save: "Save Holding"
+    actions:
+      add: "Add Holding"
+      edit: "Edit"
+      delete: "Delete"
+      cancel: "Back to Portfolio"
+      back: "← Back to Portfolio"
+      confirm_delete: "Are you sure you want to delete this holding?"
+      add_to_portfolio: "Add to Portfolio"
+    flash:
+      created: "Holding added successfully."
+      updated: "Holding updated successfully."
+      deleted: "Holding deleted."
 
   subscriptions:
     already_pro: "You are already subscribed to Pro."

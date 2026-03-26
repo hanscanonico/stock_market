@@ -22,6 +22,24 @@ class CurrencyConverter
     convert_values(fx_rates)
   end
 
+  def self.spot_rate(from:, to:)
+    return 1.0 if from == to
+
+    pair = ForeignExchange.find_by(base_currency: from, quote_currency: to)
+    return pair.current_price.to_f if pair&.current_price&.positive?
+
+    pair = ForeignExchange.find_by(base_currency: to, quote_currency: from)
+    return 1.0 / pair.current_price.to_f if pair&.current_price&.positive?
+
+    1.0
+  end
+
+  def self.rates_to(target_currency, from_currencies)
+    from_currencies.index_with do |currency|
+      spot_rate(from: currency, to: target_currency)
+    end
+  end
+
   def self.available_target_currencies(from_currency)
     via_quote = ForeignExchange.where(quote_currency: from_currency).pluck(:base_currency)
     via_base  = ForeignExchange.where(base_currency: from_currency).pluck(:quote_currency)

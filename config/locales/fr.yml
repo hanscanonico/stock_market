@@ -40,6 +40,12 @@ fr:
     locale:
       title: "Langue"
 
+  date:
+    formats:
+      short: "%d/%m/%Y"
+      long: "%d %B %Y"
+      default: "%d/%m/%Y"
+
   datetime:
     distance_in_words:
       half_a_minute: "une demi-minute"
@@ -80,9 +86,10 @@ fr:
   nav:
     brand: "VantageLedger"
     assets: "Actifs"
-    investment_simulation: "Simulation d'investissement"
+    investment_simulation: "Simulation"
     articles: "Articles"
     watchlist: "Favoris"
+    portfolio: "Portefeuille"
     admin: "Admin"
     account: "Mon compte"
     sign_out: "Déconnexion"
@@ -95,6 +102,48 @@ fr:
     empty: "Votre liste est vide. Parcourez les actifs pour en ajouter."
     add: "Ajouter aux favoris"
     remove: "Retirer des favoris"
+
+  portfolio:
+    title: "Mon portefeuille"
+    empty: "Aucune position pour l'instant. Ajoutez votre première position pour suivre votre portefeuille."
+    new:
+      title: "Ajouter une position"
+    edit:
+      title: "Modifier la position"
+    summary:
+      total_invested: "Total investi"
+      current_value: "Valeur actuelle"
+      gain_loss: "Gain / Perte"
+      return: "Rendement"
+    allocation:
+      title: "Répartition par catégorie"
+    table:
+      shares: "Parts"
+      average_price: "Prix moy. d'achat"
+      cost_basis: "Coût total"
+      current_price: "Prix actuel"
+      current_value: "Valeur actuelle"
+      gain_loss: "Gain / Perte"
+      return: "Rendement"
+      holdings: "positions"
+    form:
+      asset: "Actif"
+      choose_asset: "Choisir un actif..."
+      shares: "Nombre de parts"
+      average_price: "Prix moyen d'achat"
+      save: "Enregistrer"
+    actions:
+      add: "Ajouter une position"
+      edit: "Modifier"
+      delete: "Supprimer"
+      cancel: "Retour au portefeuille"
+      back: "← Retour au portefeuille"
+      confirm_delete: "Voulez-vous vraiment supprimer cette position ?"
+      add_to_portfolio: "Ajouter au portefeuille"
+    flash:
+      created: "Position ajoutée avec succès."
+      updated: "Position mise à jour."
+      deleted: "Position supprimée."
 
   subscriptions:
     already_pro: "Vous êtes déjà abonné à Pro."
