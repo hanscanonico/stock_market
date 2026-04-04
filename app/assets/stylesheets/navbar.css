@@ -87,6 +87,111 @@
   max-width: var(--space-24);
 }
 
+/* User Dropdown */
+
+.navbar-dropdown {
+  position: relative;
+}
+
+.navbar-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-default);
+  transition: all var(--transition-slow);
+}
+
+.navbar-dropdown-trigger:hover {
+  color: var(--color-primary-500);
+  background-color: var(--color-primary-50);
+}
+
+.navbar-dropdown-trigger[aria-expanded="true"] {
+  color: var(--color-primary-500);
+  background-color: var(--color-primary-50);
+}
+
+.navbar-dropdown-trigger[aria-expanded="true"] .navbar-dropdown-caret {
+  transform: rotate(180deg);
+}
+
+.navbar-dropdown-caret {
+  transition: transform var(--transition-slow);
+}
+
+.navbar-dropdown-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--space-1));
+  min-width: 220px;
+  background: var(--color-bg-primary);
+  border: var(--border-width-1) solid var(--color-border-light);
+  border-radius: var(--radius-default);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-modal);
+  padding: var(--space-2) 0;
+  overflow: hidden;
+}
+
+.navbar-dropdown-header {
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.navbar-dropdown-email {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 160px;
+}
+
+.navbar-dropdown-divider {
+  height: var(--border-width-1);
+  background: var(--color-border-light);
+  margin: var(--space-2) 0;
+}
+
+.navbar-dropdown-item {
+  display: block;
+  padding: var(--space-2) var(--space-4);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition: background-color var(--transition-slow), color var(--transition-slow);
+  white-space: nowrap;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+}
+
+.navbar-dropdown-item:hover {
+  background-color: var(--color-primary-50);
+  color: var(--color-primary-500);
+}
+
+.navbar-dropdown-item--danger {
+  color: var(--color-error-500);
+}
+
+.navbar-dropdown-item--danger:hover {
+  background-color: var(--color-error-50);
+  color: var(--color-error-600);
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .navbar-container {

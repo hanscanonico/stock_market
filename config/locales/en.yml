@@ -53,6 +53,7 @@ en:
     sign_in: "Sign in"
     sign_up: "Sign up"
     upgrade: "Upgrade to Pro"
+    profile: "User menu"
 
   watchlist:
     title: "My Watchlist"

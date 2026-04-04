@@ -14,22 +14,42 @@
           <%= nav_link_to t("nav.watchlist"), watchlist_path, active: request.path == watchlist_path %>
           <%= nav_link_to t("nav.portfolio"), holdings_path, active: request.path.start_with?(holdings_path) %>
         <% end %>
-        <% if user_signed_in? && current_user.admin? %>
-          <%= nav_link_to t("nav.admin"), admin_instruments_path, active: request.path.start_with?("/admin") %>
-        <% end %>
       </div>
       <div class="navbar-auth flex items-center gap-3">
         <% if user_signed_in? %>
-          <span class="navbar-user text-sm font-medium truncate"><%= current_user.email %></span>
-          <% if current_user.pro? %>
-            <span class="badge badge-warning">Pro</span>
-          <% else %>
-            <%= link_to new_subscription_path, class: "btn btn-upgrade", data: { turbo_frame: "_top" } do %>
-              ✦ <%= t("nav.upgrade") %>
-            <% end %>
-          <% end %>
-          <%= link_to t("nav.account"), edit_user_registration_path, class: "navbar-link" %>
-          <%= button_to t("nav.sign_out"), destroy_user_session_path, method: :delete, class: "btn btn-outline btn-sm" %>
+          <div class="navbar-dropdown" data-controller="dropdown">
+            <button class="navbar-dropdown-trigger" data-action="click->dropdown#toggle" aria-expanded="false" aria-label="<%= t('nav.profile') %>">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+              <svg class="navbar-dropdown-caret" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="navbar-dropdown-menu" data-dropdown-target="menu" hidden>
+              <div class="navbar-dropdown-header">
+                <span class="navbar-dropdown-email"><%= current_user.email %></span>
+                <% if current_user.pro? %>
+                  <span class="badge badge-warning">Pro</span>
+                <% end %>
+              </div>
+              <% unless current_user.pro? %>
+                <div class="px-4 pb-2">
+                  <%= link_to new_subscription_path, class: "btn btn-upgrade btn-sm", data: { turbo_frame: "_top" } do %>
+                    ✦ <%= t("nav.upgrade") %>
+                  <% end %>
+                </div>
+              <% end %>
+              <div class="navbar-dropdown-divider"></div>
+              <%= link_to t("nav.account"), edit_user_registration_path, class: "navbar-dropdown-item" %>
+              <% if current_user.admin? %>
+                <%= link_to t("nav.admin"), admin_instruments_path, class: "navbar-dropdown-item" %>
+              <% end %>
+              <div class="navbar-dropdown-divider"></div>
+              <%= button_to t("nav.sign_out"), destroy_user_session_path, method: :delete, class: "navbar-dropdown-item navbar-dropdown-item--danger" %>
+            </div>
+          </div>
         <% else %>
           <%= link_to t("nav.sign_in"), new_user_session_path, class: "navbar-link" %>
           <%= link_to t("nav.sign_up"), new_user_registration_path, class: "btn btn-primary btn-sm" %>
