@@ -95,6 +95,7 @@
 .form-select,
 .form-textarea {
   /* Layout */
+  box-sizing: border-box;
   width: 100%;
   padding: var(--input-padding-y) var(--input-padding-x);
 
