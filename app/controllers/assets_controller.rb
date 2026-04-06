@@ -15,6 +15,8 @@ class AssetsController < ApplicationController
 
     @pagy, @assets = pagy(assets)
     load_watched_items
+  rescue Pagy::OverflowError
+    redirect_to instruments_path, status: :moved_permanently
   end
 
   def show

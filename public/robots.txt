@@ -9,6 +9,8 @@ Disallow: /up
 Disallow: /watchlist
 Disallow: /holdings
 Disallow: /*?search=
+Disallow: /*&search=
 Disallow: /*?items=
+Disallow: /*&items=
 
 Sitemap: https://vantage-ledger.com/sitemap.xml

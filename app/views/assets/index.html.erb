@@ -1,9 +1,9 @@
 <% if @search_query.present? %>
-  <% set_seo(title: t("seo.instruments.title"), description: t("seo.instruments.description"), canonical: instruments_url, noindex: true) %>
+  <% set_seo(title: t("seo.instruments.title"), description: t("seo.instruments.description"), canonical: root_url, noindex: true) %>
 <% elsif @selected_category != "all" %>
-  <% set_seo(title: t("seo.instruments.title"), description: t("seo.instruments.description"), canonical: instruments_url) %>
+  <% set_seo(title: t("seo.instruments.title"), description: t("seo.instruments.description"), canonical: root_url) %>
 <% else %>
-  <% set_seo(title: t("seo.homepage.title"), description: t("seo.homepage.description"), canonical: instruments_url) %>
+  <% set_seo(title: t("seo.homepage.title"), description: t("seo.homepage.description"), canonical: root_url) %>
 <% end %>
 
 <% unless @search_query.present? || @selected_category != "all" %>
