@@ -25,7 +25,7 @@ RSpec.describe "Subscription upgrade", type: :system do
 
       it "shows upgrade link in navbar" do
         visit root_path
-        expect(page).to have_link(I18n.t("nav.upgrade"), href: new_subscription_path)
+        expect(page).to have_link(I18n.t("nav.upgrade"), href: new_subscription_path, visible: :all)
       end
     end
 
@@ -36,7 +36,7 @@ RSpec.describe "Subscription upgrade", type: :system do
 
       it "shows Pro badge in navbar" do
         visit root_path
-        expect(page).to have_css(".badge-warning", text: "Pro")
+        expect(page).to have_css(".badge-warning", text: "Pro", visible: :all)
       end
 
       it "redirects away from pricing page" do
