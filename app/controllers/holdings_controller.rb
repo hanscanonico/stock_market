@@ -19,14 +19,16 @@ class HoldingsController < ApplicationController
 
   def new
     @holding = Holding.new
-    @assets = AllAsset.order(:name)
+    load_assets
     preseleced_symbol = params[:symbol]
     @preselected_asset = AllAsset.find_by(symbol: preseleced_symbol) if preseleced_symbol.present?
   end
 
-  def edit
-    @assets = AllAsset.order(:name)
+  def asset_info
+    @asset = Asset.find_by_symbol(params[:symbol]) if params[:symbol].present?
   end
+
+  def edit; end
 
   def create
     asset = Asset.find_by_symbol(holding_params[:symbol])
@@ -34,7 +36,7 @@ class HoldingsController < ApplicationController
     unless asset
       @holding = Holding.new(holding_params.except(:symbol))
       @holding.errors.add(:base, :asset_not_found)
-      @assets = AllAsset.order(:name)
+      load_assets
       render :new, status: :unprocessable_entity and return
     end
 
@@ -49,7 +51,7 @@ class HoldingsController < ApplicationController
     if @holding.save
       redirect_to holdings_path, notice: t("portfolio.flash.created")
     else
-      @assets = AllAsset.order(:name)
+      load_assets
       render :new, status: :unprocessable_entity
     end
   end
@@ -58,7 +60,6 @@ class HoldingsController < ApplicationController
     if @holding.update(update_params)
       redirect_to holdings_path, notice: t("portfolio.flash.updated")
     else
-      @assets = AllAsset.order(:name)
       render :edit, status: :unprocessable_entity
     end
   end
@@ -73,6 +74,14 @@ class HoldingsController < ApplicationController
   def set_holding
     @holding = current_user.holdings.find(params[:id])
     authorize! :manage, @holding
+  end
+
+  def load_assets
+    assets = AllAsset.order(:name)
+    @assets = assets
+    @assets_json = assets.map { |a|
+      { symbol: a.symbol, name: a.processed_name, category: a.category }
+    }
   end
 
   def holding_params

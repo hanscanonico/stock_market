@@ -30,3 +30,24 @@
   color: var(--color-text-primary);
   padding: var(--space-2) 0;
 }
+
+.asset-info-panel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-default);
+  font-size: var(--font-size-sm);
+}
+
+.asset-info-label {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.asset-info-price {
+  color: var(--color-text-primary);
+  font-weight: 500;
+}

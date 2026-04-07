@@ -35,6 +35,36 @@ RSpec.describe HoldingsController, type: :controller do
     end
   end
 
+  describe "GET #asset_info" do
+    before { sign_in user }
+
+    it "returns http success with a valid symbol" do
+      get :asset_info, params: { symbol: stock.symbol }
+      expect(response).to have_http_status(:success)
+    end
+
+    it "assigns the asset" do
+      get :asset_info, params: { symbol: stock.symbol }
+      expect(assigns(:asset)).to eq(stock)
+    end
+
+    it "returns http success without a symbol" do
+      get :asset_info
+      expect(response).to have_http_status(:success)
+    end
+
+    it "assigns nil asset for unknown symbol" do
+      get :asset_info, params: { symbol: "UNKNOWN_XYZ" }
+      expect(assigns(:asset)).to be_nil
+    end
+
+    it "redirects unauthenticated requests" do
+      sign_out user
+      get :asset_info, params: { symbol: stock.symbol }
+      expect(response).to redirect_to(new_user_session_path)
+    end
+  end
+
   describe "GET #new" do
     before { sign_in user }
 

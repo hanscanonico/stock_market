@@ -1,16 +1,17 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["pill", "mainSelect", "comparisonSelect", "currencySelect"]
+  static targets = ["pill", "mainSelect", "comparisonSelect", "currencySelect", "assetInfo", "averagePrice"]
   static values = {
     assets: Array,
     currentCategory: { type: String, default: "all" },
-    nativeCurrenciesLabel: { type: String, default: "—" }
+    nativeCurrenciesLabel: { type: String, default: "—" },
+    assetInfoUrl: String
   }
 
   connect() {
-    // Initialize with "all" category on page load
     this.filterAssets()
+    this.loadAssetInfo()
   }
 
   filter(event) {
@@ -34,8 +35,27 @@ export default class extends Controller {
   }
 
   mainAssetChanged() {
-    // When main asset changes, rebuild comparison select to exclude it
     this.rebuildComparisonSelect()
+    this.loadAssetInfo()
+  }
+
+  loadAssetInfo() {
+    if (!this.hasAssetInfoTarget || !this.hasAssetInfoUrlValue) return
+
+    const symbol = this.hasMainSelectTarget ? this.mainSelectTarget.value : ""
+    if (symbol) {
+      this.assetInfoTarget.src = `${this.assetInfoUrlValue}?symbol=${encodeURIComponent(symbol)}`
+    } else {
+      this.assetInfoTarget.removeAttribute("src")
+      this.assetInfoTarget.innerHTML = ""
+    }
+  }
+
+  prefillAveragePrice() {
+    if (!this.hasAveragePriceTarget || this.averagePriceTarget.value) return
+
+    const price = this.assetInfoTarget.dataset.defaultPrice
+    if (price) this.averagePriceTarget.value = price
   }
 
   comparisonChanged() {

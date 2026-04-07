@@ -1,7 +1,8 @@
 <div class="simulation-form-card"
      <% unless editing %>
      data-controller="asset-category-filter"
-     data-asset-category-filter-assets-value="<%= @assets.map { |a| { symbol: a.symbol, name: a.processed_name, category: a.category } }.to_json %>"
+     data-asset-category-filter-assets-value="<%= @assets_json.to_json %>"
+     data-asset-category-filter-asset-info-url-value="<%= asset_info_holdings_path %>"
      <% end %>>
 
   <%= form_with model: holding, class: "simulation-form" do |f| %>
@@ -33,6 +34,11 @@
             { class: "form-select", required: true,
               data: { asset_category_filter_target: "mainSelect", action: "asset-category-filter#mainAssetChanged" } } %>
       </div>
+
+      <%= turbo_frame_tag "asset_info",
+          data: { asset_category_filter_target: "assetInfo",
+                  action: "turbo:frame-load->asset-category-filter#prefillAveragePrice" } do %>
+      <% end %>
     <% end %>
 
     <div class="form-row flex flex-wrap gap-6">
@@ -42,7 +48,8 @@
       </div>
       <div class="form-group">
         <%= f.label :average_price, t("portfolio.form.average_price"), class: "form-label" %>
-        <%= f.number_field :average_price, step: "any", min: "0", class: "form-input", required: true %>
+        <%= f.number_field :average_price, step: "any", min: "0", class: "form-input", required: true,
+            data: { asset_category_filter_target: "averagePrice" } %>
       </div>
     </div>
 

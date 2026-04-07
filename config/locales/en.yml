@@ -88,6 +88,7 @@ en:
       asset: "Asset"
       choose_asset: "Choose an asset..."
       shares: "Shares"
+      current_price_label: "Current price:"
       average_price: "Average Buy Price"
       save: "Save Holding"
     actions:

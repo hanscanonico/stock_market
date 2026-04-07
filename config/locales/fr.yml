@@ -131,6 +131,7 @@ fr:
       asset: "Actif"
       choose_asset: "Choisir un actif..."
       shares: "Nombre de parts"
+      current_price_label: "Prix actuel :"
       average_price: "Prix moyen d'achat"
       save: "Enregistrer"
     actions:

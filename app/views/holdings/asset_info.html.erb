@@ -1,0 +1,8 @@
+<%= turbo_frame_tag "asset_info", data: { default_price: @asset&.current_price&.to_f } do %>
+  <% if @asset&.current_price %>
+    <div class="asset-info-panel">
+      <span class="asset-info-label"><%= t("portfolio.form.current_price_label") %></span>
+      <span class="asset-info-price"><%= format_asset_price(@asset.current_price, @asset.currency) %></span>
+    </div>
+  <% end %>
+<% end %>
