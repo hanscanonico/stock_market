@@ -79,9 +79,9 @@ class HoldingsController < ApplicationController
   def load_assets
     assets = AllAsset.order(:name)
     @assets = assets
-    @assets_json = assets.map { |a|
+    @assets_json = assets.map do |a|
       { symbol: a.symbol, name: a.processed_name, category: a.category }
-    }
+    end
   end
 
   def holding_params
