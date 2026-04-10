@@ -5,66 +5,55 @@ class DailyAssetUpdateJob < ApplicationJob
 
   def perform(locale = I18n.default_locale, category = nil, only_synced = false) # rubocop:disable Style/OptionalBooleanParameter
     I18n.with_locale(locale) do
-      Rails.logger.info "🚀 Starting daily asset update"
+      items = collect_items(category, only_synced)
+      Rails.logger.info "🚀 Enqueueing #{items.size} asset update jobs (category: #{category || 'all'})"
 
-      result = Assets::BulkSync.call(category: category, only_synced: only_synced) do |item_result|
-        broadcast_row_result(item_result)
+      items.each do |item|
+        sym, name, cat = item_fields(item)
+        SingleAssetUpdateJob.perform_later(sym, name, cat, locale.to_s)
       end
 
-      Rails.logger.info "✅ Daily asset update completed for #{result[:updated_count]}/#{result[:total_count]} assets"
-      broadcast_completion(result[:updated_count], result[:total_count], category, only_synced)
+      Rails.logger.info "✅ Enqueued #{items.size} SingleAssetUpdateJob(s)"
+      broadcast_queued(items.size, category, only_synced)
     rescue StandardError => e
-      Rails.logger.error "❌ Failed to run daily asset updates: #{e.message}"
-      broadcast_failure(e, category, only_synced)
+      Rails.logger.error "❌ Failed to enqueue daily asset updates: #{e.message}"
       raise
     end
   end
 
   private
 
-  def broadcast_row_result(result)
-    if result[:asset]&.persisted?
-      Turbo::StreamsChannel.broadcast_replace_to(
-        "assets",
-        target: "asset_row_#{result[:symbol]}",
-        partial: "admin/assets/asset_row",
-        locals: { symbol_data: build_symbol_data(result[:asset]) }
-      )
+  def collect_items(category, only_synced)
+    if only_synced
+      classes = category.present? ? [Asset.model_class_for_category(category)] : Asset.asset_classes
+      classes.flat_map { |klass| klass.where.not(last_synced_at: nil).to_a }
     else
-      Turbo::StreamsChannel.broadcast_replace_to(
-        "assets",
-        target: "asset_row_#{result[:symbol]}",
-        partial: "admin/assets/asset_row",
-        locals: {
-          symbol_data: {
-            symbol: result[:symbol],
-            name: result[:name],
-            category: result[:category],
-            synced: false,
-            last_synced_at: nil,
-            asset_values_count: 0,
-            asset_id: nil,
-            custom_name: nil
-          }
-        }
-      )
+      symbols = Asset.all_defined_symbols
+      category.present? ? symbols.select { |s| s[:category] == category } : symbols
     end
   end
 
-  def broadcast_completion(updated_count, total_count, category, only_synced)
-    completion_message = if category.present?
-                           I18n.t("flash.admin.sync_completed_category",
-                                  category: I18n.t("categories.#{category}"),
-                                  updated: updated_count,
-                                  total: total_count)
-                         else
-                           I18n.t("flash.admin.sync_completed", updated: updated_count, total: total_count)
-                         end
+  def item_fields(item)
+    return [item[:symbol], item[:name], item[:category]] if item.is_a?(Hash)
+
+    [item.symbol, item.name, item.category]
+  end
+
+  def broadcast_queued(count, category, only_synced)
+    message = if category.present?
+                I18n.t("flash.admin.sync_queued_category",
+                       category: I18n.t("categories.#{category}"),
+                       count: count,
+                       default: "Queued #{count} #{category} asset updates")
+              else
+                I18n.t("flash.admin.sync_queued", count: count, default: "Queued #{count} asset updates")
+              end
+
     Turbo::StreamsChannel.broadcast_append_to(
       "assets",
       target: "toast_container",
       partial: "shared/toast",
-      locals: { message: completion_message, type: "success" }
+      locals: { message: message, type: "info" }
     )
 
     button_target = only_synced ? "bulk_update_synced_button" : "bulk_sync_button"
@@ -74,35 +63,5 @@ class DailyAssetUpdateJob < ApplicationJob
       partial: "admin/assets/bulk_sync_button",
       locals: { syncing: false, category: category, only_synced: only_synced }
     )
-  end
-
-  def broadcast_failure(error, category, only_synced)
-    Turbo::StreamsChannel.broadcast_append_to(
-      "assets",
-      target: "toast_container",
-      partial: "shared/toast",
-      locals: { message: I18n.t("flash.admin.sync_failed", error: error.message), type: "error" }
-    )
-
-    button_target = only_synced ? "bulk_update_synced_button" : "bulk_sync_button"
-    Turbo::StreamsChannel.broadcast_replace_to(
-      "assets",
-      target: button_target,
-      partial: "admin/assets/bulk_sync_button",
-      locals: { syncing: false, category: category, only_synced: only_synced }
-    )
-  end
-
-  def build_symbol_data(asset)
-    {
-      symbol: asset.symbol,
-      name: asset.name,
-      category: asset.category,
-      synced: true,
-      last_synced_at: asset.last_synced_at,
-      asset_values_count: asset.asset_values.count,
-      asset_id: asset.id,
-      custom_name: asset.custom_name
-    }
   end
 end

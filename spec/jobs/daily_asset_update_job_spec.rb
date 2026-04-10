@@ -6,10 +6,14 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
   describe "#perform" do
     let(:category) { nil }
     let(:only_synced) { false }
+    let(:symbol_data) do
+      [{ symbol: "AAPL", name: "Apple Inc.", category: "stock" }]
+    end
 
     before do
       allow(Turbo::StreamsChannel).to receive(:broadcast_replace_to)
       allow(Turbo::StreamsChannel).to receive(:broadcast_append_to)
+      allow(Asset).to receive(:all_defined_symbols).and_return(symbol_data)
     end
 
     it "queues the job correctly" do
@@ -18,29 +22,14 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
       end.to have_enqueued_job(described_class)
     end
 
-    context "when BulkSync succeeds" do
-      let(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
-
-      before do
-        allow(Assets::BulkSync).to receive(:call)
-          .and_yield({ asset: stock, symbol: "AAPL", name: "Apple Inc.", category: "stock", success: true, error: nil })
-          .and_return({ updated_count: 1, total_count: 1 })
+    context "when enqueuing succeeds" do
+      it "enqueues a SingleAssetUpdateJob per symbol" do
+        expect do
+          described_class.perform_now("en", category, only_synced)
+        end.to have_enqueued_job(SingleAssetUpdateJob).with("AAPL", "Apple Inc.", "stock", "en")
       end
 
-      it "delegates to Assets::BulkSync with correct arguments" do
-        described_class.perform_now("en", category, only_synced)
-        expect(Assets::BulkSync).to have_received(:call).with(category: nil, only_synced: false)
-      end
-
-      it "broadcasts a row update for each yielded item" do
-        described_class.perform_now("en", category, only_synced)
-        expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
-          "assets",
-          hash_including(target: "asset_row_AAPL")
-        )
-      end
-
-      it "broadcasts completion toast" do
+      it "broadcasts a queued toast" do
         described_class.perform_now("en", category, only_synced)
         expect(Turbo::StreamsChannel).to have_received(:broadcast_append_to).with(
           "assets",
@@ -60,11 +49,7 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
 
       context "with only_synced: true" do
         let(:only_synced) { true }
-
-        before do
-          allow(Assets::BulkSync).to receive(:call)
-            .and_return({ updated_count: 0, total_count: 0 })
-        end
+        let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", last_synced_at: 1.day.ago) }
 
         it "broadcasts bulk_update_synced_button reset" do
           described_class.perform_now("en", category, only_synced)
@@ -73,51 +58,48 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
             hash_including(target: "bulk_update_synced_button")
           )
         end
+
+        it "enqueues a SingleAssetUpdateJob for each synced asset" do
+          expect do
+            described_class.perform_now("en", category, only_synced)
+          end.to have_enqueued_job(SingleAssetUpdateJob).with("AAPL", "Apple Inc.", "stock", "en")
+        end
+      end
+
+      context "with a category filter" do
+        let(:category) { "stock" }
+
+        before do
+          allow(Asset).to receive(:all_defined_symbols).and_return(
+            [
+              { symbol: "AAPL", name: "Apple Inc.", category: "stock" },
+              { symbol: "BTC-USD", name: "Bitcoin", category: "crypto" }
+            ]
+          )
+        end
+
+        it "only enqueues a job for the matching category" do
+          expect do
+            described_class.perform_now("en", category, only_synced)
+          end.to have_enqueued_job(SingleAssetUpdateJob).with("AAPL", "Apple Inc.", "stock", "en")
+                                                        .exactly(1).times
+
+          expect do
+            described_class.perform_now("en", category, only_synced)
+          end.not_to have_enqueued_job(SingleAssetUpdateJob).with("BTC-USD", "Bitcoin", "crypto", "en")
+        end
       end
     end
 
-    context "when BulkSync yields a failed item (no persisted asset)" do
+    context "when an error occurs during enqueueing" do
       before do
-        allow(Assets::BulkSync).to receive(:call)
-          .and_yield({ asset: nil, symbol: "AAPL", name: "Apple Inc.", category: "stock", success: false,
-                       error: StandardError.new("Failed") })
-          .and_return({ updated_count: 0, total_count: 1 })
-      end
-
-      it "broadcasts the row with synced: false fallback data" do
-        described_class.perform_now("en", category, only_synced)
-        expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
-          "assets",
-          hash_including(target: "asset_row_AAPL")
-        )
-      end
-    end
-
-    context "when BulkSync raises a StandardError" do
-      before do
-        allow(Assets::BulkSync).to receive(:call).and_raise(StandardError, "Catastrophic failure")
-      end
-
-      it "broadcasts an error toast" do
-        expect { described_class.perform_now("en", category, only_synced) }.to raise_error(StandardError)
-        expect(Turbo::StreamsChannel).to have_received(:broadcast_append_to).with(
-          "assets",
-          hash_including(target: "toast_container")
-        )
-      end
-
-      it "broadcasts button reset on failure" do
-        expect { described_class.perform_now("en", category, only_synced) }.to raise_error(StandardError)
-        expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
-          "assets",
-          hash_including(target: "bulk_sync_button")
-        )
+        allow(Asset).to receive(:all_defined_symbols).and_raise(StandardError, "DB unavailable")
       end
 
       it "re-raises the error" do
         expect do
           described_class.perform_now("en", category, only_synced)
-        end.to raise_error(StandardError, "Catastrophic failure")
+        end.to raise_error(StandardError, "DB unavailable")
       end
     end
   end

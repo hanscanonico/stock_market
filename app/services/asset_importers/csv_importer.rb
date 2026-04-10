@@ -27,12 +27,41 @@ module AssetImporters
       Rails.logger.info "Starting CSV import from: #{@file_path}"
       Rails.logger.info "Detected headers: #{headers.join(', ')}"
 
+      rows = build_rows
+      return if rows.empty?
+
+      bulk_insert(rows)
+
+      # insert_all! bypasses callbacks and counter_cache — update both once
+      AssetCacheUpdater.call(@asset)
+      @asset.class.reset_counters(@asset.id, :asset_values)
+    end
+
+    def build_rows
+      rows = []
       CSV.foreach(@file_path, headers: true) do |row|
         attributes = build_attributes_from_row(row)
         next unless attributes[:date]
 
-        create_asset_value(attributes)
+        rows << attributes.merge(asset_type: @asset.class.name, asset_id: @asset.id)
       end
+      rows
+    end
+
+    def bulk_insert(rows)
+      # Pre-filter dates already in the DB so insert_all! needs no conflict handling.
+      # Avoids relying on schema cache for ON CONFLICT (schema.rb is intentionally incomplete).
+      existing_dates = @asset.asset_values.where(date: rows.pluck(:date)).pluck(:date).to_set
+      new_rows = rows.reject { |r| existing_dates.include?(r[:date]) }
+
+      if new_rows.any?
+        # rubocop:disable Rails/SkipsModelValidations
+        AssetValue.insert_all!(new_rows, record_timestamps: true)
+        # rubocop:enable Rails/SkipsModelValidations
+      end
+
+      @import_stats[:imported] = new_rows.size
+      @import_stats[:skipped] = existing_dates.size
     end
 
     def validate_file_exists

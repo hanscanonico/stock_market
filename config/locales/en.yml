@@ -369,6 +369,8 @@ en:
       import_success: "Successfully imported %{symbol}!"
       sync_failed: "Sync failed: %{error}"
       sync_completed: "Asset sync completed! Updated %{updated} of %{total} assets."
+      sync_queued: "Queued %{count} asset updates."
+      sync_queued_category: "Queued %{count} %{category} asset updates."
       simulation_limit: "You've reached your daily limit of %{limit} simulations. Please sign up for an account to continue."
 
   devise:

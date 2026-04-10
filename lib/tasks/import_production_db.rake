@@ -46,7 +46,7 @@ namespace :db do
       puts "→ Dropping and recreating local database..."
       ActiveRecord::Base.connection_handler.clear_all_connections!
       ActiveRecord::Base.establish_connection(adapter: "postgresql", database: "postgres", host: "localhost")
-      ActiveRecord::Base.connection.execute(<<~SQL)
+      ActiveRecord::Base.connection.execute(<<~SQL.squish)
         SELECT pg_terminate_backend(pid)
         FROM pg_stat_activity
         WHERE datname = 'stock_market_development' AND pid <> pg_backend_pid()

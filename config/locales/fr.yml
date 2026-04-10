@@ -413,6 +413,8 @@ fr:
       import_success: "%{symbol} importé avec succès !"
       sync_failed: "Échec de la synchronisation : %{error}"
       sync_completed: "Synchronisation terminée ! %{updated} actifs mis à jour sur %{total}."
+      sync_queued: "%{count} mises à jour d'actifs en attente."
+      sync_queued_category: "%{count} mises à jour de %{category} en attente."
       simulation_limit: "Vous avez atteint votre limite quotidienne de %{limit} simulations. Veuillez vous inscrire pour continuer."
 
   devise:

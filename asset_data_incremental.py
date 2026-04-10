@@ -48,19 +48,28 @@ def fetch_asset_data(symbol, start_date=None):
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python asset_data_incremental.py <SYMBOL> [OUTPUT_FILE]")
-        print("Example: python asset_data_incremental.py AAPL aapl_data.csv")
+        print("Usage: python asset_data_incremental.py <SYMBOL> [OUTPUT_FILE] [LATEST_DATE]")
+        print("Example: python asset_data_incremental.py AAPL aapl_data.csv 2024-01-15")
         print("Example: python asset_data_incremental.py ^GSPC sp500_data.csv")
         sys.exit(1)
-    
+
     symbol = sys.argv[1]
     output_file = sys.argv[2] if len(sys.argv) > 2 else f"{symbol.replace('^', '').replace('.', '_').lower()}_data.csv"
-    
+
     print(f"=== {symbol} Incremental Data Import ===")
-    
-    # Get the latest date from database
-    latest_date = get_latest_date_from_db(symbol)
-    print(f"Latest date in database: {latest_date.strftime('%Y-%m-%d')}")
+
+    # Accept latest date as a CLI argument to avoid spawning a `rails runner` subprocess.
+    # Falls back to querying the database when called standalone (e.g. from the command line).
+    if len(sys.argv) > 3:
+        try:
+            latest_date = datetime.strptime(sys.argv[3], '%Y-%m-%d')
+            print(f"Latest date from caller: {latest_date.strftime('%Y-%m-%d')}")
+        except ValueError:
+            latest_date = get_latest_date_from_db(symbol)
+            print(f"Latest date in database: {latest_date.strftime('%Y-%m-%d')}")
+    else:
+        latest_date = get_latest_date_from_db(symbol)
+        print(f"Latest date in database: {latest_date.strftime('%Y-%m-%d')}")
     
     # If we have recent data (within last 7 days), only fetch recent data
     if latest_date > datetime.now() - timedelta(days=7):
