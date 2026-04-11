@@ -22,7 +22,7 @@ gem "jbuilder"
 gem "pg"
 
 # Pagination [https://github.com/ddnexus/pagy]
-gem "pagy", "~> 43.4"
+gem "pagy", "~> 43.5"
 
 # Authentication
 gem "devise"
