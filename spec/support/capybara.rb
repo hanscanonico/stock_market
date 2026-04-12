@@ -36,6 +36,11 @@ RSpec.configure do |config|
                               end
   end
 
+  config.before(:each, type: :feature, js: true) do
+    visit "/"
+    page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+  end
+
   config.after(:each, type: :feature) do
     Capybara.reset_sessions!
     Capybara.use_default_driver
