@@ -1,5 +1,17 @@
 /* Cookie Consent Banner */
 
+.cookie-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: calc(var(--z-toast) - 1);
+  backdrop-filter: blur(2px);
+}
+
+.cookie-overlay[hidden] {
+  display: none;
+}
+
 .cookie-banner[hidden] {
   display: none;
 }

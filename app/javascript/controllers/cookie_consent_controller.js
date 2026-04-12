@@ -1,26 +1,24 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["banner"]
+  static targets = ["banner", "overlay"]
 
   connect() {
-    if (!this.hasConsent()) {
-      this.bannerTarget.removeAttribute("hidden")
-    } else if (this.hasConsent() === "accepted") {
+    if (this.hasConsent() === "accepted") {
       this.loadAnalytics()
+    } else {
+      this.bannerTarget.removeAttribute("hidden")
+      this.overlayTarget.removeAttribute("hidden")
     }
   }
 
   accept() {
     localStorage.setItem("cookie_consent", "accepted")
     this.bannerTarget.setAttribute("hidden", "")
+    this.overlayTarget.setAttribute("hidden", "")
     this.loadAnalytics()
   }
 
-  decline() {
-    localStorage.setItem("cookie_consent", "declined")
-    this.bannerTarget.setAttribute("hidden", "")
-  }
 
   hasConsent() {
     return localStorage.getItem("cookie_consent")
