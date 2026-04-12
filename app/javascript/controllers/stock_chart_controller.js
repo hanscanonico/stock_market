@@ -14,7 +14,8 @@ export default class extends Controller {
   }
 
   async loadZoomPlugin() {
-    // Dynamically import and register the zoom plugin
+    // Hammer.js must be loaded first — chartjs-plugin-zoom uses window.Hammer for pan support
+    await import("hammerjs")
     const zoomPlugin = await import("chartjs-plugin-zoom")
     if (window.Chart && zoomPlugin.default) {
       window.Chart.register(zoomPlugin.default)
@@ -68,6 +69,14 @@ export default class extends Controller {
     
     if (this.chart) {
       this.chart.config.type = newType
+      this.chart.update()
+    }
+  }
+
+  toggleSma(event) {
+    const index = parseInt(event.currentTarget.dataset.smaDatasetIndex)
+    if (this.chart && this.chart.data.datasets[index] !== undefined) {
+      this.chart.setDatasetVisibility(index, !this.chart.isDatasetVisible(index))
       this.chart.update()
     }
   }

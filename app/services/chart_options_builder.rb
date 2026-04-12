@@ -99,11 +99,15 @@ class ChartOptionsBuilder
         pinch: {
           enabled: true
         },
+        drag: {
+          enabled: false
+        },
         mode: "x"
       },
       pan: {
         enabled: true,
-        mode: "x"
+        mode: "x",
+        threshold: 5
       },
       limits: {
         x: { min: "original", max: "original" }
