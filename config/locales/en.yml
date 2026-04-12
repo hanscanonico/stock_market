@@ -450,8 +450,25 @@ en:
     decline: "Decline"
 
   activerecord:
+    attributes:
+      user:
+        password: "Password"
+        password_confirmation: "Password confirmation"
     errors:
       models:
+        user:
+          attributes:
+            email:
+              blank: "Email can't be blank"
+              taken: "This email is already taken"
+              invalid: "Email address is invalid"
+              not_found: "No account associated with this email"
+            password:
+              blank: "Password can't be blank"
+              too_short: "Password is too short (minimum %{count} characters)"
+              too_long: "Password is too long (maximum %{count} characters)"
+            password_confirmation:
+              confirmation: "Passwords don't match"
         asset_value:
           attributes:
             date:
