@@ -24,11 +24,21 @@ export default class extends Controller {
 
   createChart() {
     const ctx = this.canvasTarget.getContext('2d')
-    
+    const options = this.optionsValue || {}
+
+    // Hide SMA datasets from the chart legend when unchecked — the SMA controls already show color dots
+    if (options.plugins?.legend) {
+      options.plugins.legend.labels = options.plugins.legend.labels || {}
+      options.plugins.legend.labels.filter = (item) => {
+        if (item.text?.startsWith('SMA')) return !item.hidden
+        return true
+      }
+    }
+
     this.chart = new window.Chart(ctx, {
       type: this.typeValue || 'line',
       data: this.dataValue,
-      options: this.optionsValue || {
+      options: options || {
         responsive: true,
         plugins: {
           title: {

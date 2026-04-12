@@ -32,7 +32,7 @@ class AssetsController < ApplicationController
   end
 
   def show_params
-    params.permit(:symbol, :start_date, :end_date, :compare_with, :display_currency, :comparison_mode)
+    params.permit(:symbol, :start_date, :end_date, :compare_with, :display_currency, :comparison_mode, sma_periods: [])
   end
 
   def load_data
@@ -43,10 +43,12 @@ class AssetsController < ApplicationController
     load_display_currency
     gate_currency
     convert_all_values
+    gate_sma
   end
 
   def build_data
     build_chart_data
+    build_sma_data
     build_chart_options
     build_comparison_stats_if_needed
     build_price_statistics
@@ -74,6 +76,19 @@ class AssetsController < ApplicationController
     @available_currencies = []
     @currency_options = []
     params[:display_currency] = nil
+  end
+
+  def gate_sma
+    if can?(:select_sma_period, :asset)
+      @sma_periods = [20, 50, 100, 200]
+      @sma_access = :pro
+    elsif can?(:view_sma, :asset)
+      @sma_periods = [50]
+      @sma_access = :free
+    else
+      @sma_periods = []
+      @sma_access = :none
+    end
   end
 
   def load_asset_data
@@ -169,6 +184,16 @@ class AssetsController < ApplicationController
       main_asset_values: @converted_asset_values,
       comparison_asset_values: @converted_comparison_values
     )
+  end
+
+  def build_sma_data
+    return if @sma_periods.empty? || @comparison_asset.present?
+
+    sma_datasets = SmaDataBuilder.call(
+      asset_values: @converted_asset_values,
+      periods: @sma_periods
+    )
+    @chart_data[:datasets].concat(sma_datasets)
   end
 
   def build_price_statistics

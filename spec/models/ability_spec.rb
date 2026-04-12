@@ -56,6 +56,14 @@ RSpec.describe Ability, type: :model do
       it "cannot compare simulation" do
         expect(ability).not_to be_able_to(:compare_simulation, :investment)
       end
+
+      it "can view sma" do
+        expect(ability).to be_able_to(:view_sma, :asset)
+      end
+
+      it "cannot select sma period" do
+        expect(ability).not_to be_able_to(:select_sma_period, :asset)
+      end
     end
 
     context "when user is a pro user" do
@@ -77,6 +85,14 @@ RSpec.describe Ability, type: :model do
       it "can compare simulation" do
         expect(ability).to be_able_to(:compare_simulation, :investment)
       end
+
+      it "can view sma" do
+        expect(ability).to be_able_to(:view_sma, :asset)
+      end
+
+      it "can select sma period" do
+        expect(ability).to be_able_to(:select_sma_period, :asset)
+      end
     end
 
     context "when user is a guest" do
@@ -96,6 +112,14 @@ RSpec.describe Ability, type: :model do
 
       it "cannot compare simulation" do
         expect(ability).not_to be_able_to(:compare_simulation, :investment)
+      end
+
+      it "cannot view sma" do
+        expect(ability).not_to be_able_to(:view_sma, :asset)
+      end
+
+      it "cannot select sma period" do
+        expect(ability).not_to be_able_to(:select_sma_period, :asset)
       end
     end
   end

@@ -27,6 +27,7 @@ class Ability
   def grant_registered_abilities(user)
     can :view_full_history, :asset
     can :compare_chart, :asset
+    can :view_sma, :asset
     can :simulate, :investment
     can :manage, WatchlistItem, user_id: user.id
     can :manage, Holding, user_id: user.id
@@ -35,5 +36,6 @@ class Ability
 
     can :select_currency, :asset
     can :compare_simulation, :investment
+    can :select_sma_period, :asset
   end
 end

@@ -161,6 +161,9 @@ en:
       symbol_label: "Symbol:"
       data_points: "Data Points:"
       price_chart: "Price Chart"
+      sma:
+        title: "Moving Averages"
+        period_label: "SMA %{period}"
       stats:
         latest_data: "Latest Data"
         price_statistics: "Price Statistics"
@@ -347,6 +350,8 @@ en:
     compare_chart: "Sign up to compare assets."
     select_currency: "Currency conversion is a Pro feature."
     compare_simulation: "Comparing assets in simulations is a Pro feature."
+    sma_teaser: "Sign up to access technical analysis indicators like Moving Averages."
+    sma_upgrade: "Upgrade to Pro to choose any period and display multiple SMAs at once."
 
   flash:
     admin:

@@ -35,6 +35,9 @@
 
 # Ignore BMAD files
 /_bmad/
+
+# Ignore Playwright MCP output
+/.playwright-mcp/
 /.claude/commands/bmad*
 
 /config/credentials/production.key

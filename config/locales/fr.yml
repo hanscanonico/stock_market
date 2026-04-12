@@ -204,6 +204,9 @@ fr:
       symbol_label: "Symbole :"
       data_points: "Points de données :"
       price_chart: "Graphique des prix"
+      sma:
+        title: "Moyennes Mobiles"
+        period_label: "SMA %{period}"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -391,6 +394,8 @@ fr:
     compare_chart: "Inscrivez-vous pour comparer des actifs."
     select_currency: "La conversion de devise est une fonctionnalité Pro."
     compare_simulation: "La comparaison d'actifs en simulation est une fonctionnalité Pro."
+    sma_teaser: "Inscrivez-vous pour accéder aux indicateurs d'analyse technique comme les Moyennes Mobiles."
+    sma_upgrade: "Passez à Pro pour choisir n'importe quelle période et afficher plusieurs SMA simultanément."
 
   flash:
     admin:

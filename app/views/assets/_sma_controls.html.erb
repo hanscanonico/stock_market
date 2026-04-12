@@ -1,0 +1,33 @@
+<div class="sma-controls">
+  <h6 class="stat-title"><%= t("assets.show.sma.title") %></h6>
+  <% if @sma_access == :none %>
+    <%= render "shared/gate_notice", type: :signup, message: t("gates.sma_teaser") %>
+  <% elsif @sma_access == :free %>
+    <div class="sma-toggles flex items-center flex-wrap gap-3">
+      <label class="sma-toggle flex items-center gap-2">
+        <input type="checkbox"
+               data-action="change->stock-chart#toggleSma"
+               data-sma-dataset-index="<%= @chart_data[:datasets].index { |d| d[:label] == "SMA 50" } %>"
+               class="sma-checkbox">
+        <span class="sma-color-dot" style="background-color: rgb(153, 102, 255);"></span>
+        <span class="text-sm"><%= t("assets.show.sma.period_label", period: 50) %></span>
+      </label>
+    </div>
+    <%= render "shared/gate_notice", type: :upgrade, message: t("gates.sma_upgrade") %>
+  <% elsif @sma_access == :pro %>
+    <div class="sma-toggles flex items-center flex-wrap gap-3">
+      <% SmaDataBuilder::SMA_COLORS.each do |period, color| %>
+        <% dataset_index = @chart_data[:datasets].index { |d| d[:label] == "SMA #{period}" } %>
+        <% next if dataset_index.nil? %>
+        <label class="sma-toggle flex items-center gap-2">
+          <input type="checkbox"
+                 data-action="change->stock-chart#toggleSma"
+                 data-sma-dataset-index="<%= dataset_index %>"
+                 class="sma-checkbox">
+          <span class="sma-color-dot" style="background-color: <%= color %>;"></span>
+          <span class="text-sm"><%= t("assets.show.sma.period_label", period: period) %></span>
+        </label>
+      <% end %>
+    </div>
+  <% end %>
+</div>
