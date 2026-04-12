@@ -59,7 +59,7 @@ RSpec.describe SmaDataBuilder do
       it "assigns distinct labels to each dataset" do
         result = described_class.call(asset_values: asset_values, periods: [20, 50])
 
-        labels = result.map { |d| d[:label] }
+        labels = result.pluck(:label)
         expect(labels).to contain_exactly("SMA 20", "SMA 50")
       end
     end
