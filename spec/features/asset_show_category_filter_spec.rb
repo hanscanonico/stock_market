@@ -62,11 +62,11 @@ RSpec.describe "Asset Show Category Filter", type: :feature, js: true do
 
         click_button "Stocks"
 
-        comparison_select = find("select.compare-select")
-        options = comparison_select.all("option").map(&:text).compact_blank
-
-        expect(options).to include("Microsoft Corp.")
-        expect(options).not_to include("Bitcoin", "Ethereum", "S&P 500")
+        # Wait for Turbo Frame to update
+        expect(page).to have_selector("select.compare-select option", text: "Microsoft Corp.")
+        expect(page).not_to have_selector("select.compare-select option", text: "Bitcoin")
+        expect(page).not_to have_selector("select.compare-select option", text: "Ethereum")
+        expect(page).not_to have_selector("select.compare-select option", text: "S&P 500")
       end
     end
 
@@ -76,11 +76,11 @@ RSpec.describe "Asset Show Category Filter", type: :feature, js: true do
 
         click_button "Crypto"
 
-        comparison_select = find("select.compare-select")
-        options = comparison_select.all("option").map(&:text).compact_blank
-
-        expect(options).to include("Bitcoin", "Ethereum")
-        expect(options).not_to include("Microsoft Corp.", "S&P 500")
+        # Wait for Turbo Frame to update
+        expect(page).to have_selector("select.compare-select option", text: "Bitcoin")
+        expect(page).to have_selector("select.compare-select option", text: "Ethereum")
+        expect(page).not_to have_selector("select.compare-select option", text: "Microsoft Corp.")
+        expect(page).not_to have_selector("select.compare-select option", text: "S&P 500")
       end
     end
 
@@ -96,10 +96,11 @@ RSpec.describe "Asset Show Category Filter", type: :feature, js: true do
           click_button "All"
         end
 
-        comparison_select = find("select.compare-select")
-        options = comparison_select.all("option").map(&:text).compact_blank
-
-        expect(options).to include("Microsoft Corp.", "Bitcoin", "Ethereum", "S&P 500")
+        # Wait for Turbo Frame to update
+        expect(page).to have_selector("select.compare-select option", text: "Microsoft Corp.")
+        expect(page).to have_selector("select.compare-select option", text: "Bitcoin")
+        expect(page).to have_selector("select.compare-select option", text: "Ethereum")
+        expect(page).to have_selector("select.compare-select option", text: "S&P 500")
       end
     end
   end
@@ -135,6 +136,9 @@ RSpec.describe "Asset Show Category Filter", type: :feature, js: true do
 
         click_button "Stocks"
 
+        # Wait for Turbo Frame to update, then check value is preserved
+        expect(page).to have_selector("select.compare-select option", text: "Microsoft Corp.")
+        expect(page).not_to have_selector("select.compare-select option", text: "Bitcoin")
         comparison_select = find("select.compare-select")
         expect(comparison_select.value).to eq("MSFT")
       end
@@ -148,6 +152,9 @@ RSpec.describe "Asset Show Category Filter", type: :feature, js: true do
 
         click_button "Crypto"
 
+        # Wait for Turbo Frame to update (Bitcoin appears, Microsoft disappears)
+        expect(page).to have_selector("select.compare-select option", text: "Bitcoin")
+        expect(page).not_to have_selector("select.compare-select option", text: "Microsoft Corp.")
         comparison_select = find("select.compare-select")
         expect(comparison_select.value).to eq("")
       end

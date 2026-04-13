@@ -4,6 +4,16 @@ class AssetsController < ApplicationController
   include DateParsing
   include WatchlistPreloading
 
+  def asset_options
+    category = params[:category]
+    exclude_symbol = params[:exclude]
+    @filtered_assets = AllAsset.order(:name)
+    @filtered_assets = @filtered_assets.by_type(category) if category.present? && category != "all"
+    @filtered_assets = @filtered_assets.where.not(symbol: exclude_symbol) if exclude_symbol.present?
+    @selected_symbol = params[:comparison_selected]
+    render partial: "comparison_select", layout: false
+  end
+
   def index
     @search_query = index_params[:search]
     @selected_category = index_params[:category] || "all"
@@ -97,7 +107,6 @@ class AssetsController < ApplicationController
     @end_date = parse_date(show_params[:end_date])
     @assets = AllAsset.where.not(id: @asset.id).order(:name)
     @asset_values = @asset.asset_values.by_date_range(@start_date, @end_date)
-    @assets_for_filter = @assets.map { |a| { symbol: a.symbol, name: a.processed_name, category: a.category } }.to_json
   end
 
   def load_comparison_data

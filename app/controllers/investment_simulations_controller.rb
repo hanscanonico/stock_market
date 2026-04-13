@@ -7,6 +7,15 @@ class InvestmentSimulationsController < ApplicationController
   before_action :set_rate_limit_status, only: :index
   before_action :check_simulation_authorization, only: :index, if: :performing_simulation?
 
+  def asset_options
+    category = params[:category]
+    @assets = AllAsset.order(:name)
+    @assets = @assets.by_type(category) if category.present? && category != "all"
+    @asset_symbol = params[:selected]
+    @comparison_asset_symbol = params[:comparison_selected]
+    render partial: "asset_selects", layout: false
+  end
+
   def index
     load_all_assets
     load_selected_asset

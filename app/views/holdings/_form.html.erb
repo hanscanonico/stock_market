@@ -1,7 +1,7 @@
 <div class="simulation-form-card"
      <% unless editing %>
      data-controller="asset-category-filter"
-     data-asset-category-filter-assets-value="<%= @assets_json.to_json %>"
+     data-asset-category-filter-options-url-value="<%= asset_options_holdings_path %>"
      data-asset-category-filter-asset-info-url-value="<%= asset_info_holdings_path %>"
      <% end %>>
 
@@ -28,11 +28,14 @@
       <%= render "shared/category_filter_pills" %>
       <div class="form-group">
         <%= f.label :symbol, t("portfolio.form.asset"), class: "form-label" %>
-        <%= f.select :symbol,
-            options_from_collection_for_select(@assets, :symbol, :processed_name, @preselected_asset&.symbol),
-            { include_blank: t("portfolio.form.choose_asset") },
-            { class: "form-select", required: true,
-              data: { asset_category_filter_target: "mainSelect", action: "asset-category-filter#mainAssetChanged" } } %>
+        <%= turbo_frame_tag "holding_asset_select",
+            data: { asset_category_filter_target: "selectFrame" } do %>
+          <%= f.select :symbol,
+              options_from_collection_for_select(@assets, :symbol, :processed_name, @preselected_asset&.symbol),
+              { include_blank: t("portfolio.form.choose_asset") },
+              { class: "form-select", required: true,
+                data: { asset_category_filter_target: "mainSelect", action: "asset-category-filter#mainAssetChanged" } } %>
+        <% end %>
       </div>
 
       <%= turbo_frame_tag "asset_info",

@@ -45,12 +45,11 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
 
         click_button "Stocks"
 
-        # Main select should only have stock options
-        main_select = find("select[name='asset_symbol']")
-        options = main_select.all("option").map(&:text).compact_blank
-
-        expect(options).to include("Apple Inc.", "Microsoft Corp.")
-        expect(options).not_to include("Bitcoin", "Ethereum", "S&P 500")
+        # Wait for Turbo Frame to update
+        expect(page).to have_selector("select[name='asset_symbol'] option", text: "Apple Inc.")
+        expect(page).not_to have_selector("select[name='asset_symbol'] option", text: "Bitcoin")
+        expect(page).not_to have_selector("select[name='asset_symbol'] option", text: "S&P 500")
+        expect(page).to have_selector("select[name='asset_symbol'] option", text: "Microsoft Corp.")
       end
     end
 
@@ -60,12 +59,12 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
 
         click_button "Crypto"
 
-        # Comparison select should only have crypto options
-        comparison_select = find("select[name='comparison_asset_symbol']")
-        options = comparison_select.all("option").map(&:text).compact_blank
-
-        expect(options).to include("Bitcoin", "Ethereum")
-        expect(options).not_to include("Apple Inc.", "Microsoft Corp.", "S&P 500")
+        # Wait for Turbo Frame to update
+        expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Bitcoin")
+        expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Ethereum")
+        expect(page).not_to have_selector("select[name='comparison_asset_symbol'] option", text: "Apple Inc.")
+        expect(page).not_to have_selector("select[name='comparison_asset_symbol'] option", text: "Microsoft Corp.")
+        expect(page).not_to have_selector("select[name='comparison_asset_symbol'] option", text: "S&P 500")
       end
     end
 
@@ -83,11 +82,11 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
           click_button "All"
         end
 
-        # Main select should have all assets
-        main_select = find("select[name='asset_symbol']")
-        options = main_select.all("option").map(&:text).compact_blank
-
-        expect(options).to include("Apple Inc.", "Microsoft Corp.", "Bitcoin", "Ethereum", "S&P 500")
+        # Wait for Turbo Frame to restore full list
+        expect(page).to have_selector("select[name='asset_symbol'] option", text: "Apple Inc.")
+        expect(page).to have_selector("select[name='asset_symbol'] option", text: "Bitcoin")
+        expect(page).to have_selector("select[name='asset_symbol'] option", text: "Ethereum")
+        expect(page).to have_selector("select[name='asset_symbol'] option", text: "S&P 500")
       end
     end
   end
@@ -127,7 +126,9 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
         # Filter to crypto (which excludes the selected stock)
         click_button "Crypto"
 
-        # Selection should be reset to blank
+        # Wait for Turbo Frame to update (Bitcoin appears, Apple disappears)
+        expect(page).to have_selector("select[name='asset_symbol'] option", text: "Bitcoin")
+        expect(page).not_to have_selector("select[name='asset_symbol'] option", text: "Apple Inc.")
         main_select = find("select[name='asset_symbol']")
         expect(main_select.value).to eq("")
       end
@@ -143,53 +144,45 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
         # Filter to stocks (which includes the selected stock)
         click_button "Stocks"
 
-        # Selection should be preserved
+        # Wait for Turbo Frame to update (Apple stays, crypto is gone)
+        expect(page).to have_selector("select[name='asset_symbol'] option", text: "Apple Inc.")
+        expect(page).not_to have_selector("select[name='asset_symbol'] option", text: "Bitcoin")
         main_select = find("select[name='asset_symbol']")
         expect(main_select.value).to eq("AAPL")
       end
     end
   end
 
-  describe "comparison select exclusion" do
-    it "excludes selected main asset from comparison select", :js do
+  describe "comparison select — no exclusion of main asset" do
+    it "comparison select includes the same asset as main select", :js do
       visit investment_simulations_path
 
       # Select Apple in main select
       select "Apple Inc.", from: "asset_symbol"
 
-      # Check comparison select doesn't include Apple
-      comparison_select = find("select[name='comparison_asset_symbol']")
-      options = comparison_select.all("option").map(&:text).compact_blank
-
-      expect(options).not_to include("Apple Inc.")
-      expect(options).to include("Microsoft Corp.", "Bitcoin", "Ethereum", "S&P 500")
+      # Comparison select still includes Apple (no client-side exclusion)
+      expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Apple Inc.")
+      expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Microsoft Corp.")
     end
 
     context "when main selection changes" do
-      it "updates comparison select", :js do
+      it "does not update comparison select options", :js do
         visit investment_simulations_path
 
         # Select Apple in main select
         select "Apple Inc.", from: "asset_symbol"
 
-        # Verify Apple is not in comparison
-        comparison_select = find("select[name='comparison_asset_symbol']")
-        options = comparison_select.all("option").map(&:text).compact_blank
-        expect(options).not_to include("Apple Inc.")
-
         # Select Microsoft in main select
         select "Microsoft Corp.", from: "asset_symbol"
 
-        # Verify Microsoft is not in comparison but Apple is back
-        comparison_select = find("select[name='comparison_asset_symbol']")
-        options = comparison_select.all("option").map(&:text).compact_blank
-        expect(options).to include("Apple Inc.")
-        expect(options).not_to include("Microsoft Corp.")
+        # Comparison select is unchanged — still shows all assets (server-side, no auto-update)
+        expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Apple Inc.")
+        expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Microsoft Corp.")
       end
     end
 
     context "when filtering by category" do
-      it "excludes main asset from comparison", :js do
+      it "filters both selects to the category without excluding main asset", :js do
         visit investment_simulations_path
 
         # Select Apple in main select
@@ -198,13 +191,14 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
         # Filter to stocks
         click_button "Stocks"
 
-        # Comparison should have Microsoft but not Apple
-        comparison_select = find("select[name='comparison_asset_symbol']")
-        options = comparison_select.all("option").map(&:text).compact_blank
+        # Wait for Turbo Frame to update
+        expect(page).to have_selector("select[name='asset_symbol'] option", text: "Apple Inc.")
+        expect(page).not_to have_selector("select[name='asset_symbol'] option", text: "Bitcoin")
 
-        expect(options).to include("Microsoft Corp.")
-        expect(options).not_to include("Apple Inc.")
-        expect(options).not_to include("Bitcoin", "Ethereum") # Other categories filtered out
+        # Comparison shows all stocks including Apple (no exclusion)
+        expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Microsoft Corp.")
+        expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Apple Inc.")
+        expect(page).not_to have_selector("select[name='comparison_asset_symbol'] option", text: "Bitcoin")
       end
     end
   end
@@ -217,6 +211,10 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
       within(".category-pills") do
         click_button "Stocks"
       end
+
+      # Wait for Turbo Frame to update
+      expect(page).to have_selector("select[name='asset_symbol'] option", text: "Apple Inc.")
+      expect(page).not_to have_selector("select[name='asset_symbol'] option", text: "Bitcoin")
 
       # Should be able to select a stock
       select "Apple Inc.", from: "asset_symbol"

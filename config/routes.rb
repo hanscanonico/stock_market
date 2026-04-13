@@ -8,13 +8,24 @@ Rails.application.routes.draw do
   mount ActionCable.server => "/cable"
 
   # Use /instruments instead of /assets to avoid conflict with asset pipeline
-  resources :instruments, controller: 'assets', only: [:index, :show], param: :symbol, constraints: { symbol: /[^\/]+/ }
-  resources :investment_simulations, only: [:index]
+  resources :instruments, controller: 'assets', only: [:index, :show], param: :symbol, constraints: { symbol: /[^\/]+/ } do
+    collection do
+      get :asset_options
+    end
+  end
+  resources :investment_simulations, only: [:index] do
+    collection do
+      get :asset_options
+    end
+  end
   resources :articles, only: [:index, :show], param: :slug
   resource :watchlist, only: [:show]
   resources :watchlist_items, only: [:create, :destroy]
   resources :holdings, except: [:show] do
-    get :asset_info, on: :collection
+    collection do
+      get :asset_info
+      get :asset_options
+    end
   end
 
   namespace :admin do

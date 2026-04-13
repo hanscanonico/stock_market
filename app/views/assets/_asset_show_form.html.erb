@@ -1,7 +1,7 @@
 <%= form_with url: instrument_path(symbol: ERB::Util.url_encode(@asset.symbol)), method: :get, class: "date-filter-form", data: { turbo_frame: "asset_content", controller: "quick-select" } do |f| %>
   <div class="filter-section flex flex-col gap-5">
     <div data-controller="asset-category-filter"
-         data-asset-category-filter-assets-value="<%= @assets_for_filter %>"
+         data-asset-category-filter-options-url-value="<%= asset_options_instruments_path(exclude: @asset.symbol) %>"
          data-asset-category-filter-native-currencies-label-value="<%= t("assets.show.date_filter.native_currencies") %>">
       <% if can?(:compare_chart, :asset) %>
         <%= render "shared/category_filter_pills" %>
@@ -12,10 +12,13 @@
       <div class="date-input-group">
         <%= f.label :compare_with, t("assets.show.date_filter.compare_with"), class: "form-label" %>
         <% if can?(:compare_chart, :asset) %>
-          <%= f.select :compare_with,
-              options_from_collection_for_select(@assets, :symbol, :processed_name, @compare_with_symbol),
-              { include_blank: t("assets.show.date_filter.none") },
-              { class: "form-select compare-select", data: { asset_category_filter_target: "comparisonSelect", action: "change->asset-category-filter#comparisonChanged" } } %>
+          <%= turbo_frame_tag "asset_comparison_select",
+              data: { asset_category_filter_target: "selectFrame" } do %>
+            <%= f.select :compare_with,
+                options_from_collection_for_select(@assets, :symbol, :processed_name, @compare_with_symbol),
+                { include_blank: t("assets.show.date_filter.none") },
+                { class: "form-select compare-select", data: { asset_category_filter_target: "comparisonSelect", action: "change->asset-category-filter#comparisonChanged" } } %>
+          <% end %>
         <% else %>
           <%= render "shared/gate_notice", type: :signup, message: t("gates.compare_chart") %>
         <% end %>

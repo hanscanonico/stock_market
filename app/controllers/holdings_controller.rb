@@ -28,6 +28,14 @@ class HoldingsController < ApplicationController
     @asset = Asset.find_by_symbol(params[:symbol]) if params[:symbol].present?
   end
 
+  def asset_options
+    category = params[:category]
+    @filtered_assets = AllAsset.order(:name)
+    @filtered_assets = @filtered_assets.by_type(category) if category.present? && category != "all"
+    @selected_symbol = params[:selected]
+    render partial: "asset_main_select", layout: false
+  end
+
   def edit; end
 
   def create
@@ -77,11 +85,7 @@ class HoldingsController < ApplicationController
   end
 
   def load_assets
-    assets = AllAsset.order(:name)
-    @assets = assets
-    @assets_json = assets.map do |a|
-      { symbol: a.symbol, name: a.processed_name, category: a.category }
-    end
+    @assets = AllAsset.order(:name)
   end
 
   def holding_params
