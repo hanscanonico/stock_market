@@ -93,5 +93,5 @@ end
 gem "dockerfile-rails", ">= 1.7", group: :development
 
 gem "rack-attack"
-gem "resend", "~> 1.2"
+gem "resend", "~> 1.3"
 gem "stripe"
