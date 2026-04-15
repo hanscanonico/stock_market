@@ -34,6 +34,7 @@ class SubscriptionsController < ApplicationController
     )
     redirect_to session.url, allow_other_host: true
   rescue Stripe::StripeError => e
-    redirect_back fallback_location: edit_user_registration_path, alert: e.message
+    Rails.logger.error("[StripePortal] #{e.class}: #{e.message}")
+    redirect_to edit_user_registration_path, alert: e.message
   end
 end

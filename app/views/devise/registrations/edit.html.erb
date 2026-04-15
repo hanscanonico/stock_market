@@ -54,7 +54,7 @@
 
     <% if current_user.pro? %>
       <p class="text-sm mb-3"><%= t("devise.registrations.edit.subscription_active") %></p>
-      <%= button_to t("devise.registrations.edit.manage_billing"), portal_subscription_path, method: :post, class: "btn btn-outline btn-sm" %>
+      <%= button_to t("devise.registrations.edit.manage_billing"), portal_subscription_path, method: :post, class: "btn btn-outline btn-sm", data: { turbo: false } %>
     <% else %>
       <p class="text-sm mb-3"><%= t("devise.registrations.edit.subscription_free") %></p>
       <%= link_to t("gates.upgrade_link"), new_subscription_path, class: "btn btn-primary btn-sm" %>
