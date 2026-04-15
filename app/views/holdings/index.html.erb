@@ -3,9 +3,11 @@
 <div class="portfolio-page container">
   <div class="portfolio-header flex flex-between items-center mb-5">
     <h1><%= t("portfolio.title") %></h1>
-    <div class="portfolio-actions">
-      <%= link_to t("portfolio.actions.add"), new_holding_path, class: "btn btn-primary" %>
-    </div>
+    <% if @summary[:holdings_count] > 0 %>
+      <div class="portfolio-actions">
+        <%= link_to t("portfolio.actions.add"), new_holding_path, class: "btn btn-primary" %>
+      </div>
+    <% end %>
   </div>
 
   <%= turbo_frame_tag "holdings_content" do %>
@@ -62,7 +64,7 @@
     <% else %>
       <div class="empty-state text-center mt-8">
         <p class="text-muted mb-4"><%= t("portfolio.empty") %></p>
-        <%= link_to t("portfolio.actions.add"), new_holding_path, class: "btn btn-primary" %>
+        <%= link_to t("portfolio.actions.add"), new_holding_path, class: "btn btn-primary", data: { turbo_frame: "_top" } %>
       </div>
     <% end %>
   <% end %>
