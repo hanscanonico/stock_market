@@ -45,7 +45,7 @@ class HoldingsController < ApplicationController
       @holding = Holding.new(holding_params.except(:symbol))
       @holding.errors.add(:base, :asset_not_found)
       load_assets
-      render :new, status: :unprocessable_entity and return
+      render :new, status: :unprocessable_content and return
     end
 
     @holding = current_user.holdings.build(
@@ -60,7 +60,7 @@ class HoldingsController < ApplicationController
       redirect_to holdings_path, notice: t("portfolio.flash.created")
     else
       load_assets
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -68,7 +68,7 @@ class HoldingsController < ApplicationController
     if @holding.update(update_params)
       redirect_to holdings_path, notice: t("portfolio.flash.updated")
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 

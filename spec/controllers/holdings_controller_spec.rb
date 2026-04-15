@@ -118,14 +118,14 @@ RSpec.describe HoldingsController, type: :controller do
     context "with invalid asset symbol" do
       it "re-renders new with unprocessable status" do
         post :create, params: { holding: { symbol: "INVALID_SYMBOL_XYZ", shares: 10, average_price: 100 } }
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
 
     context "with invalid params" do
       it "re-renders new with unprocessable status" do
         post :create, params: { holding: { symbol: stock.symbol, shares: -1, average_price: 100 } }
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
     end
   end

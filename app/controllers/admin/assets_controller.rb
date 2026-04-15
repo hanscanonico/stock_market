@@ -23,7 +23,7 @@ module Admin
       if @asset.update(asset_params)
         redirect_to admin_instruments_path, notice: t("flash.admin.asset_updated")
       else
-        render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_content
       end
     end
 
