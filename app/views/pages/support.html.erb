@@ -1,0 +1,20 @@
+<% set_seo(
+  title: t("support.seo.title"),
+  description: t("support.seo.description"),
+  canonical: support_url
+) %>
+
+<div class="support-page">
+  <div class="support-card">
+    <div class="support-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      </svg>
+    </div>
+    <h1 class="support-title"><%= t("support.title") %></h1>
+    <p class="support-description"><%= t("support.description") %></p>
+    <div class="support-divider"></div>
+    <p class="support-cta-label"><%= t("support.cta") %></p>
+    <%= link_to "vantageledgerpro@gmail.com", "mailto:vantageledgerpro@gmail.com", class: "btn btn-primary support-email-btn" %>
+  </div>
+</div>

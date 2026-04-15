@@ -324,6 +324,15 @@ en:
   footer:
     tagline: "Your companion for financial markets"
     copyright: "© %{year} VantageLedger. All rights reserved."
+    support: "Support"
+
+  support:
+    title: "Need help?"
+    description: "If something isn't working or you have a question, we're here to help."
+    cta: "Send us an email at"
+    seo:
+      title: "Support - VantageLedger"
+      description: "Contact VantageLedger support for help with any issue or question."
 
   shared:
     time_ago: "%{time} ago"
