@@ -235,6 +235,8 @@ en:
       average_price: "Average Purchase Price:"
       final_price: "Final Price:"
       chart_heading: "Investment Growth Chart"
+      share: "Share"
+      share_copied: "Copied!"
       cards:
         total_invested: "Total Invested"
         final_value: "Final Value"

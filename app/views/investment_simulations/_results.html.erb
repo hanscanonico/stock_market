@@ -1,12 +1,21 @@
 <div class="simulation-results-card" data-controller="scroll-into-view">
   <h2><%= t("investment_simulations.results.heading") %></h2>
   <div class="results-header">
-    <h3>
-      <%= @asset.name %> (<%= @asset.symbol %>)
-      <% if @comparison_stock && @result[:comparison] %>
-        vs <%= @comparison_asset.name %> (<%= @comparison_asset.symbol %>)
-      <% end %>
-    </h3>
+    <div class="flex flex-between items-center flex-wrap gap-2">
+      <h3>
+        <%= @asset.name %> (<%= @asset.symbol %>)
+        <% if @comparison_stock && @result[:comparison] %>
+          vs <%= @comparison_asset.name %> (<%= @comparison_asset.symbol %>)
+        <% end %>
+      </h3>
+      <button type="button"
+              class="btn btn-secondary btn-sm"
+              data-controller="clipboard"
+              data-clipboard-copied-label="<%= t("investment_simulations.results.share_copied") %>"
+              data-action="click->clipboard#copy">
+        <%= t("investment_simulations.results.share") %>
+      </button>
+    </div>
     <p class="simulation-period">
       <%= t("investment_simulations.results.from_to", start: @result[:start_date].strftime("%B %Y"), end: @result[:end_date].strftime("%B %Y")) %>
     </p>

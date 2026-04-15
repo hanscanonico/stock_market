@@ -279,6 +279,8 @@ fr:
       average_price: "Prix d'achat moyen :"
       final_price: "Prix final :"
       chart_heading: "Graphique de croissance"
+      share: "Partager"
+      share_copied: "Copié !"
       cards:
         total_invested: "Total investi"
         final_value: "Valeur finale"
