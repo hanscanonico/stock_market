@@ -34,7 +34,7 @@
               options_from_collection_for_select(@assets, :symbol, :processed_name, @preselected_asset&.symbol),
               { include_blank: t("portfolio.form.choose_asset") },
               { class: "form-select", required: true,
-                data: { asset_category_filter_target: "mainSelect", action: "asset-category-filter#mainAssetChanged" } } %>
+                data: { controller: "tom-select", asset_category_filter_target: "mainSelect", action: "asset-category-filter#mainAssetChanged" } } %>
         <% end %>
       </div>
 

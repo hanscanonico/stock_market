@@ -1,0 +1,45 @@
+/* Tom Select overrides — map to project design tokens */
+
+.ts-wrapper {
+  --ts-color-bg: var(--color-bg-primary);
+  --ts-color-border: var(--color-border-default);
+  --ts-color-text: var(--color-text-primary);
+  --ts-radius: var(--radius-default);
+  width: 100%;
+}
+
+/* date_filter.css sets min-width: 150px on .date-inputs .form-select;
+   Tom Select copies classes to the wrapper, so we need equal specificity to override. */
+.date-inputs .ts-wrapper {
+  min-width: 320px;
+}
+
+.ts-wrapper .ts-control {
+  border-color: var(--color-border-default);
+  border-radius: var(--radius-default);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  box-shadow: none;
+}
+
+.ts-wrapper.focus .ts-control {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px var(--color-primary-100);
+}
+
+.ts-wrapper .ts-dropdown {
+  border-color: var(--color-border-default);
+  border-radius: var(--radius-default);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+}
+
+.ts-wrapper .ts-dropdown .option.active {
+  background-color: var(--color-primary-500);
+  color: var(--color-text-inverse);
+}
+
+.ts-wrapper .ts-dropdown .option:hover {
+  background-color: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}

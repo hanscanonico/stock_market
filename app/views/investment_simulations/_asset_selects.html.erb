@@ -9,6 +9,7 @@
           class: "form-select",
           required: true,
           data: {
+            controller: "tom-select",
             asset_category_filter_target: "mainSelect",
             action: "asset-category-filter#mainAssetChanged"
           } %>
@@ -20,7 +21,7 @@
             options_from_collection_for_select(@assets, :symbol, :processed_name, @comparison_asset_symbol),
             include_blank: t("investment_simulations.form.none"),
             class: "form-select",
-            data: { asset_category_filter_target: "comparisonSelect" } %>
+            data: { controller: "tom-select", asset_category_filter_target: "comparisonSelect" } %>
       <% elsif user_signed_in? %>
         <%= render "shared/gate_notice", type: :upgrade, message: t("gates.compare_simulation") %>
       <% else %>
