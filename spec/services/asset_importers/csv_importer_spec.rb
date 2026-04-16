@@ -250,6 +250,34 @@ RSpec.describe AssetImporters::CsvImporter do
       end
     end
 
+    context "with rows where all OHLC values are empty" do
+      let(:csv_content) do
+        <<~CSV
+          Date,Open,High,Low,Close,Volume,Dividends,Stock Splits
+          2024-01-01,100.0,105.0,95.0,102.0,1000000,0.0,0.0
+          2024-01-02,,,,, 2212100,0.0,0.0
+        CSV
+      end
+
+      let(:file_path) { create_temp_csv(csv_content) }
+
+      after { FileUtils.rm_f(file_path) }
+
+      it "skips the nil-OHLC row and only imports the valid one" do
+        importer = described_class.new(
+          file_path: file_path,
+          symbol: symbol,
+          name: name,
+          category: category
+        )
+        importer.call
+
+        stock = Stock.find_by(symbol: symbol)
+        expect(stock.asset_values.count).to eq(1)
+        expect(stock.asset_values.first.date).to eq(Date.new(2024, 1, 1))
+      end
+    end
+
     context "with dividends and stock splits" do
       let(:csv_content) do
         <<~CSV

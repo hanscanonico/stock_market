@@ -42,6 +42,7 @@ module AssetImporters
       CSV.foreach(@file_path, headers: true) do |row|
         attributes = build_attributes_from_row(row)
         next unless attributes[:date]
+        next if %i[open high low close].all? { |k| attributes[k].nil? }
 
         rows << attributes.merge(asset_type: @asset.class.name, asset_id: @asset.id)
       end
