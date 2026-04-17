@@ -4,6 +4,7 @@
       include_blank: t("assets.show.date_filter.none"),
       class: "form-select compare-select",
       data: {
+        controller: "tom-select",
         asset_category_filter_target: "comparisonSelect",
         action: "change->asset-category-filter#comparisonChanged"
       } %>
