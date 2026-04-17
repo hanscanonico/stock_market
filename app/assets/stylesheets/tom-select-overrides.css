@@ -8,7 +8,7 @@
   width: 100%;
 }
 
-/* date_filter.css sets min-width: 150px on .date-inputs .form-select;
+/* filters.css sets min-width: 150px on .date-inputs .form-select;
    Tom Select copies classes to the wrapper, so we need equal specificity to override. */
 .date-inputs .ts-wrapper {
   min-width: 320px;
