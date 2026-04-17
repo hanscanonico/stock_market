@@ -21,50 +21,41 @@ RSpec.describe "Investment Amount Quick Select", type: :feature do
       expect(page).to have_content("Custom:")
     end
 
-    it "renders radio buttons for preset amounts" do
+    it "renders 4 preset buttons and 1 custom input" do
       visit investment_simulations_path
 
-      amount_labels = all(".amount-btn")
-      # 4 presets + 1 custom
-      expect(amount_labels.length).to eq(5)
-    end
-
-    it "renders radio buttons with correct values" do
-      visit investment_simulations_path
-
-      expect(page).to have_field("amount", with: "100", type: "radio")
-      expect(page).to have_field("amount", with: "200", type: "radio")
-      expect(page).to have_field("amount", with: "500", type: "radio")
-      expect(page).to have_field("amount", with: "1000", type: "radio")
-      expect(page).to have_field("amount", with: "custom", type: "radio")
+      expect(all("button.amount-btn").length).to eq(4)
+      expect(page).to have_field("amount", type: "number")
     end
 
     context "when no amount is provided" do
-      it "shows no checked radio" do
+      it "shows no active preset button" do
         visit investment_simulations_path
 
-        all_radios = all("input[type='radio'][name='amount']")
-        all_radios.each do |radio|
-          expect(radio).not_to be_checked
+        all("button.amount-btn").each do |btn|
+          expect(btn[:class]).not_to include("active")
         end
       end
     end
 
     context "when amount matches preset value" do
-      it "shows checked radio" do
+      it "shows active class on matching preset button" do
         visit investment_simulations_path(amount: 200)
 
-        radio = find("input[type='radio'][name='amount'][value='200']")
-        expect(radio).to be_checked
+        active_buttons = all("button.amount-btn.active")
+        expect(active_buttons.length).to eq(1)
+        expect(active_buttons.first).to have_content("$200")
       end
     end
 
     context "when amount does not match any preset" do
-      it "shows checked custom radio" do
+      it "shows no active preset button and fills the number input" do
         visit investment_simulations_path(amount: 150)
 
-        custom_radio = find("input[type='radio'][name='amount'][value='custom']")
-        expect(custom_radio).to be_checked
+        all("button.amount-btn").each do |btn|
+          expect(btn[:class]).not_to include("active")
+        end
+        expect(find("input[name='amount'][type='number']").value).to eq("150.0")
       end
     end
   end
@@ -92,8 +83,7 @@ RSpec.describe "Investment Amount Quick Select", type: :feature do
   describe "form submission with custom amount" do
     it "submits form successfully with custom amount" do
       visit investment_simulations_path(
-        amount: "custom",
-        custom_amount: 250,
+        amount: 250,
         asset_symbol: stock.symbol,
         start_date: 2.months.ago.to_date.to_s
       )
@@ -110,14 +100,14 @@ RSpec.describe "Investment Amount Quick Select", type: :feature do
       expect(container).to be_present
     end
 
-    it "renders all amount options with correct class" do
+    it "renders all amount buttons with correct class" do
       visit investment_simulations_path
 
-      amount_labels = all(".amount-btn")
-      expect(amount_labels.length).to eq(5)
+      amount_buttons = all("button.amount-btn")
+      expect(amount_buttons.length).to eq(4)
 
-      amount_labels.each do |label|
-        expect(label[:class]).to include("amount-btn")
+      amount_buttons.each do |btn|
+        expect(btn[:class]).to include("amount-btn")
       end
     end
   end

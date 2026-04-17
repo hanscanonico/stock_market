@@ -1,21 +1,21 @@
 <% is_preset = quick_select_amounts.include?(current_amount&.to_i) %>
-<% is_custom = current_amount.present? && !is_preset %>
 <% currency ||= "USD" %>
-<div class="amount-quick-select">
+<div class="amount-quick-select" data-controller="amount-select">
   <% quick_select_amounts.each do |amount| %>
-    <label class="amount-btn">
-      <input type="radio" name="amount" value="<%= amount %>"
-             <%= 'checked' if current_amount&.to_f == amount.to_f %>>
-      <span><%= currency_unit(currency) %><%= amount %></span>
-    </label>
+    <button type="button"
+            class="amount-btn<%= ' active' if current_amount&.to_i == amount && is_preset %>"
+            data-action="click->amount-select#setPreset"
+            data-amount-select-value-param="<%= amount %>">
+      <%= currency_unit(currency) %><%= amount %>
+    </button>
   <% end %>
-  <label class="amount-btn amount-custom-label">
-    <input type="radio" name="amount" value="custom" id="amount_custom_radio"
-           <%= 'checked' if is_custom %>>
-    <span><%= t("shared.amount.custom") %></span>
-    <input type="number" name="custom_amount"
-           value="<%= current_amount if is_custom %>"
+  <div class="amount-custom-label">
+    <span class="amount-custom-text"><%= t("shared.amount.custom") %></span>
+    <input type="number" name="amount"
+           value="<%= current_amount %>"
+           data-amount-select-target="input"
+           data-action="input->amount-select#clearPresets"
            min="1" step="0.01" class="custom-amount-input"
            placeholder="<%= t("shared.amount.enter_amount") %>">
-  </label>
+  </div>
 </div>

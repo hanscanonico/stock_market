@@ -33,21 +33,13 @@ class InvestmentSimulationsController < ApplicationController
   private
 
   def set_params
-    @amount = resolve_amount
+    @amount = index_params[:amount].presence&.to_f
     @start_date = parse_date(index_params[:start_date])
     @end_date = parse_date(index_params[:end_date])
     @frequency = index_params[:frequency] ||= "monthly"
     @asset_symbol = index_params[:asset_symbol]
     @comparison_asset_symbol = index_params[:comparison_asset_symbol]
     @quick_select_base_params = quick_select_base_params
-  end
-
-  def resolve_amount
-    if index_params[:amount] == "custom"
-      index_params[:custom_amount]&.to_f
-    else
-      index_params[:amount]&.to_f
-    end
   end
 
   def set_rate_limit_status
@@ -77,7 +69,7 @@ class InvestmentSimulationsController < ApplicationController
   end
 
   def index_params
-    params.permit(:amount, :custom_amount, :start_date, :end_date, :frequency, :asset_symbol, :comparison_asset_symbol)
+    params.permit(:amount, :start_date, :end_date, :frequency, :asset_symbol, :comparison_asset_symbol)
   end
 
   def chart_title

@@ -8,7 +8,6 @@ export default class extends Controller {
     const startDate = button.dataset.startDate
     const endDate = button.dataset.endDate
 
-    // Find date inputs by name within the form
     const startDateInput = this.element.querySelector('input[name="start_date"]')
     const endDateInput = this.element.querySelector('input[name="end_date"]')
 
