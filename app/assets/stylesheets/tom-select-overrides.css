@@ -6,6 +6,10 @@
   --ts-color-text: var(--color-text-primary);
   --ts-radius: var(--radius-default);
   width: 100%;
+  border: none;
+  padding: 0;
+  background: none;
+  box-shadow: none;
 }
 
 /* filters.css sets min-width: 150px on .date-inputs .form-select;
@@ -15,16 +19,26 @@
 }
 
 .ts-wrapper .ts-control {
-  border-color: var(--color-border-default);
-  border-radius: var(--radius-default);
-  background-color: var(--color-bg-primary);
+  padding: var(--input-padding-y) var(--input-padding-x);
+  font-size: var(--input-font-size);
+  line-height: var(--line-height-normal);
   color: var(--color-text-primary);
+  background-color: var(--input-bg);
+  border: var(--input-border-width) solid var(--input-border-color);
+  border-radius: var(--input-border-radius);
   box-shadow: none;
+  transition:
+    border-color var(--transition-default),
+    box-shadow var(--transition-default);
+}
+
+.ts-wrapper:not(.focus) .ts-control:hover {
+  border-color: var(--color-border-dark);
 }
 
 .ts-wrapper.focus .ts-control {
-  border-color: var(--color-border-focus);
-  box-shadow: 0 0 0 3px var(--color-primary-100);
+  border-color: var(--input-border-color-focus);
+  box-shadow: 0 0 0 3px var(--color-primary-50);
 }
 
 .ts-wrapper .ts-dropdown {
