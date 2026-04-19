@@ -17,11 +17,16 @@ class AssetValue < ApplicationRecord
 
   scope :recent, -> { order(date: :desc) }
   scope :by_date_range, lambda { |start_date, end_date|
-    return all if start_date.nil? && end_date.nil?
-    return where(date: ..end_date) if start_date.nil?
-    return where(date: start_date..) if end_date.nil?
-
-    where(date: start_date..end_date)
+    scope = if start_date.nil? && end_date.nil?
+              all
+            elsif start_date.nil?
+              where(date: ..end_date)
+            elsif end_date.nil?
+              where(date: start_date..)
+            else
+              where(date: start_date..end_date)
+            end
+    scope.order(date: :asc)
   }
   scope :by_date_range_ordered, lambda { |start_date, end_date|
     by_date_range(start_date, end_date).order(date: :asc)
