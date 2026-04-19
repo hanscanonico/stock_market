@@ -497,7 +497,7 @@ RSpec.describe AssetsController, type: :controller do
 
       it "assigns datasets for all four SMA periods" do
         get :indicators, params: { symbol: stock.symbol }
-        labels = assigns(:sma_datasets).map { |d| d[:label] }
+        labels = assigns(:sma_datasets).pluck(:label)
         expect(labels).to contain_exactly("SMA 20", "SMA 50", "SMA 100", "SMA 200")
       end
     end
