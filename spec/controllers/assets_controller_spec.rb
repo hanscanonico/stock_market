@@ -461,4 +461,69 @@ RSpec.describe AssetsController, type: :controller do
       end
     end
   end
+
+  describe "GET #indicators" do
+    let(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
+    let(:free_user) { create(:user) }
+    let(:pro_user) { create(:user, :pro) }
+    let!(:stock_values) do
+      (1..200).map { |i| create(:stock_value, asset: stock, date: i.days.ago, close: 100.0 + i) }
+    end
+
+    it "returns http success" do
+      get :indicators, params: { symbol: stock.symbol }
+      expect(response).to have_http_status(:success)
+    end
+
+    context "as an unauthenticated user" do
+      it "assigns empty sma_datasets" do
+        get :indicators, params: { symbol: stock.symbol }
+        expect(assigns(:sma_datasets)).to be_empty
+      end
+    end
+
+    context "as a free user" do
+      before { sign_in free_user }
+
+      it "assigns a single SMA 50 dataset" do
+        get :indicators, params: { symbol: stock.symbol }
+        expect(assigns(:sma_datasets).length).to eq(1)
+        expect(assigns(:sma_datasets).first[:label]).to eq("SMA 50")
+      end
+    end
+
+    context "as a pro user" do
+      before { sign_in pro_user }
+
+      it "assigns datasets for all four SMA periods" do
+        get :indicators, params: { symbol: stock.symbol }
+        labels = assigns(:sma_datasets).map { |d| d[:label] }
+        expect(labels).to contain_exactly("SMA 20", "SMA 50", "SMA 100", "SMA 200")
+      end
+    end
+
+    context "when comparison stock is present" do
+      let(:other_stock) { create(:stock, symbol: "MSFT") }
+
+      before { sign_in pro_user }
+
+      it "assigns empty sma_datasets" do
+        get :indicators, params: { symbol: stock.symbol, compare_with: other_stock.symbol }
+        expect(assigns(:sma_datasets)).to be_empty
+      end
+    end
+
+    context "with date filtering" do
+      before { sign_in pro_user }
+
+      it "uses only values within the date range" do
+        get :indicators, params: {
+          symbol: stock.symbol,
+          start_date: 10.days.ago.to_date.to_s,
+          end_date: Date.current.to_s
+        }
+        expect(assigns(:asset_values).count).to eq(10)
+      end
+    end
+  end
 end

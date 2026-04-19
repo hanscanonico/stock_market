@@ -2,15 +2,18 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = ["canvas"]
-  static values = { 
+  static values = {
     data: Object,
     type: String,
     options: Object
   }
 
+  pendingDatasets = []
+
   async connect() {
     await this.loadZoomPlugin()
     this.createChart()
+    this.#flushPendingDatasets()
   }
 
   async loadZoomPlugin() {
@@ -38,34 +41,8 @@ export default class extends Controller {
     this.chart = new window.Chart(ctx, {
       type: this.typeValue || 'line',
       data: this.dataValue,
-      options: options || {
-        responsive: true,
-        plugins: {
-          title: {
-            display: true,
-            text: 'Chart Data'
-          }
-        },
-        scales: {
-          y: {
-            beginAtZero: true
-          }
-        }
-      }
+      options: options
     })
-  }
-
-  updateChart() {
-    if (this.chart && this.dataValue) {
-      this.chart.data = this.dataValue
-      this.chart.update()
-    }
-  }
-
-  dataValueChanged() {
-    if (this.chart) {
-      this.updateChart()
-    }
   }
 
   changeType(event) {
@@ -83,9 +60,26 @@ export default class extends Controller {
     }
   }
 
+  addDatasets(datasets) {
+    if (!this.chart) {
+      this.pendingDatasets.push(...datasets)
+      return
+    }
+    this.chart.data.datasets.push(...datasets)
+    this.chart.update()
+  }
+
+  #flushPendingDatasets() {
+    if (this.pendingDatasets.length === 0) return
+    this.addDatasets(this.pendingDatasets)
+    this.pendingDatasets = []
+  }
+
   toggleSma(event) {
-    const index = parseInt(event.currentTarget.dataset.smaDatasetIndex)
-    if (this.chart && this.chart.data.datasets[index] !== undefined) {
+    const label = event.currentTarget.dataset.smaLabel
+    if (!this.chart) return
+    const index = this.chart.data.datasets.findIndex(d => d.label === label)
+    if (index !== -1) {
       this.chart.setDatasetVisibility(index, !this.chart.isDatasetVisible(index))
       this.chart.update()
     }

@@ -35,6 +35,12 @@ class AssetsController < ApplicationController
     load_watched_items
   end
 
+  def indicators
+    load_data
+    build_sma_data
+    render partial: "indicators", layout: false
+  end
+
   private
 
   def index_params
@@ -58,7 +64,6 @@ class AssetsController < ApplicationController
 
   def build_data
     build_chart_data
-    build_sma_data
     build_chart_options
     build_comparison_stats_if_needed
     build_price_statistics
@@ -196,13 +201,13 @@ class AssetsController < ApplicationController
   end
 
   def build_sma_data
+    @sma_datasets = []
     return if @sma_periods.empty? || @comparison_asset.present?
 
-    sma_datasets = SmaDataBuilder.call(
+    @sma_datasets = SmaDataBuilder.call(
       asset_values: @converted_asset_values,
       periods: @sma_periods
     )
-    @chart_data[:datasets].concat(sma_datasets)
   end
 
   def build_price_statistics

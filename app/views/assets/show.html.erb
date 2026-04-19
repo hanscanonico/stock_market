@@ -42,7 +42,7 @@
     <div class="date-filter-container">
       <%= render "asset_show_form" %>
     </div>
-    <% sma_content = render("sma_controls") unless @comparison_asset.present? %>
+    <% sma_content = turbo_frame_tag("indicators", src: indicators_instrument_path(@asset.symbol, request.query_parameters), loading: "lazy") unless @comparison_asset.present? %>
     <%= render "shared/chart", chart_data: @chart_data, chart_options: @chart_options, show_type_buttons: true, title: t("assets.show.price_chart"), extra_controls: sma_content %>
     <%= render "comparison_card" %>
     <%= render "stats_grid" %>

@@ -1,0 +1,7 @@
+<%= turbo_frame_tag "indicators" do %>
+  <div data-controller="indicators"
+       data-indicators-stock-chart-outlet='[data-controller~="stock-chart"]'
+       data-indicators-datasets-value="<%= (@sma_datasets || []).to_json %>">
+    <%= render "sma_controls" %>
+  </div>
+<% end %>
