@@ -61,35 +61,23 @@ class InvestmentSimulationCalculator
     @total_invested ||= @amount * investment_count
   end
 
-  def investment_count
-    @investment_count ||= begin
-      count = 0
-      current = @start_date.to_date
+  def investment_dates
+    return to_enum(:investment_dates) unless block_given?
 
-      while current <= @end_date
-        count += 1
-        current = next_investment_date(current)
-      end
-
-      count
+    current = @start_date.to_date
+    loop do
+      yield current
+      current = next_investment_date(current)
+      break if current >= @end_date
     end
+  end
+
+  def investment_count
+    @investment_count ||= investment_dates.count
   end
 
   def total_shares
-    @total_shares ||= calculate_total_shares
-  end
-
-  def calculate_total_shares
-    shares = 0.0
-    current_date = @start_date.to_date
-
-    while current_date <= @end_date
-      price = price_for_date(current_date)
-      shares += calculate_shares_for_price(price)
-      current_date = next_investment_date(current_date)
-    end
-
-    shares.round(6)
+    @total_shares ||= investment_dates.sum { |date| calculate_shares_for_price(price_for_date(date)) }.round(6)
   end
 
   # Preload stock values to avoid N+1 queries
@@ -160,15 +148,7 @@ class InvestmentSimulationCalculator
   end
 
   def build_investment_dates_map
-    investment_dates_map = {}
-    current = @start_date.to_date
-
-    while current <= @end_date
-      investment_dates_map[current] = true
-      current = next_investment_date(current)
-    end
-
-    investment_dates_map
+    investment_dates.index_with(true)
   end
 
   def next_investment_date(date)
