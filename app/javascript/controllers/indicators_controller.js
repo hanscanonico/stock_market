@@ -5,6 +5,16 @@ export default class extends Controller {
   static outlets = ["stock-chart"]
 
   stockChartOutletConnected() {
+    this.#applyDatasets()
+  }
+
+  datasetsValueChanged() {
+    if (this.hasStockChartOutlet) {
+      this.#applyDatasets()
+    }
+  }
+
+  #applyDatasets() {
     if (this.datasetsValue.length > 0) {
       this.stockChartOutlet.addDatasets(this.datasetsValue)
     }

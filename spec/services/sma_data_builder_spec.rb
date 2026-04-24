@@ -71,5 +71,29 @@ RSpec.describe SmaDataBuilder do
         expect(result).to eq([])
       end
     end
+
+    context "with warmup_values" do
+      let(:warmup_values) do
+        (1..5).map { |i| create(:stock_value, asset: stock, date: (16 - i).days.ago, close: i * 5.0) }
+      end
+
+      it "data array length still matches asset_values length" do
+        result = described_class.call(asset_values: asset_values, periods: [3], warmup_values: warmup_values)
+
+        expect(result.first[:data].length).to eq(asset_values.length)
+      end
+
+      it "produces a non-nil first value given sufficient warmup for the period window" do
+        result = described_class.call(asset_values: asset_values, periods: [3], warmup_values: warmup_values)
+
+        expect(result.first[:data].first).not_to be_nil
+      end
+
+      it "produces nil first values without warmup for a period larger than the dataset" do
+        result = described_class.call(asset_values: asset_values, periods: [15], warmup_values: [])
+
+        expect(result.first[:data].first(4)).to all(be_nil)
+      end
+    end
   end
 end

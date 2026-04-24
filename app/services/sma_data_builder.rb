@@ -11,14 +11,15 @@ class SmaDataBuilder
     200 => "rgb(54, 162, 235)"
   }.freeze
 
-  def initialize(asset_values:, periods:)
+  def initialize(asset_values:, periods:, warmup_values: [])
     @asset_values = asset_values
+    @warmup_values = warmup_values
     @periods = periods
   end
 
   def call
     @periods.map do |period|
-      sma_data = SmaCalculator.call(asset_values: @asset_values, period: period)
+      sma_data = SmaCalculator.call(asset_values: @asset_values, period: period, warmup_values: @warmup_values)
       build_sma_dataset(period, sma_data)
     end
   end

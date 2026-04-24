@@ -200,13 +200,26 @@ class AssetsController < ApplicationController
     )
   end
 
+  def load_sma_warmup
+    @sma_warmup_values = []
+    return unless @start_date
+
+    @sma_warmup_values = @asset.asset_values
+                               .where(date: ...@start_date)
+                               .order(date: :desc)
+                               .limit(200)
+                               .reverse
+  end
+
   def build_sma_data
     @sma_datasets = []
     return if @sma_periods.empty? || @comparison_asset.present?
 
+    load_sma_warmup
     @sma_datasets = SmaDataBuilder.call(
       asset_values: @converted_asset_values,
-      periods: @sma_periods
+      periods: @sma_periods,
+      warmup_values: @sma_warmup_values
     )
   end
 

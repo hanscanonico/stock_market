@@ -12,6 +12,7 @@ export default class extends Controller {
 
   async connect() {
     await this.loadZoomPlugin()
+    if (!this.element.isConnected) return
     this.createChart()
     this.#flushPendingDatasets()
   }
@@ -65,7 +66,14 @@ export default class extends Controller {
       this.pendingDatasets.push(...datasets)
       return
     }
-    this.chart.data.datasets.push(...datasets)
+    datasets.forEach(dataset => {
+      const i = this.chart.data.datasets.findIndex(d => d.label === dataset.label)
+      if (i !== -1) {
+        this.chart.data.datasets[i] = dataset
+      } else {
+        this.chart.data.datasets.push(dataset)
+      }
+    })
     this.chart.update()
   }
 

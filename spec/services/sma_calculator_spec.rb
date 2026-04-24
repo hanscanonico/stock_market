@@ -63,5 +63,38 @@ RSpec.describe SmaCalculator do
         expect(result[2]).to be_within(0.001).of(250.25)
       end
     end
+
+    context "with warmup_values" do
+      it "produces a non-nil first value given sufficient warmup" do
+        warmup = build_values([10, 20, 30])
+        values  = build_values([40, 50])
+        result  = described_class.call(asset_values: values, period: 3, warmup_values: warmup)
+
+        expect(result).to eq([30.0, 40.0])
+      end
+
+      it "returns the same length as asset_values" do
+        warmup = build_values([1, 2, 3, 4, 5])
+        values  = build_values([6, 7, 8])
+        result  = described_class.call(asset_values: values, period: 3, warmup_values: warmup)
+
+        expect(result.length).to eq(values.length)
+      end
+
+      it "falls back to nil for insufficient warmup" do
+        warmup = build_values([10])
+        values  = build_values([20, 30])
+        result  = described_class.call(asset_values: values, period: 3, warmup_values: warmup)
+
+        expect(result.first).to be_nil
+        expect(result.last).to eq(20.0)
+      end
+
+      it "behaves identically to no warmup given an empty warmup array" do
+        values = build_values([10, 20, 30, 40])
+        expect(described_class.call(asset_values: values, period: 3, warmup_values: [])).to \
+          eq(described_class.call(asset_values: values, period: 3))
+      end
+    end
   end
 end

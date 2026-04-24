@@ -525,5 +525,33 @@ RSpec.describe AssetsController, type: :controller do
         expect(assigns(:asset_values).count).to eq(10)
       end
     end
+
+    context "with warmup data" do
+      before { sign_in pro_user }
+
+      it "produces a non-nil SMA value for the first visible data point given prior history" do
+        get :indicators, params: {
+          symbol: stock.symbol,
+          start_date: 20.days.ago.to_date.to_s,
+          end_date: Date.current.to_s
+        }
+        sma20 = assigns(:sma_datasets).find { |d| d[:label] == "SMA 20" }
+        expect(sma20[:data].first).not_to be_nil
+      end
+
+      it "does not include warmup dates in the visible asset_values" do
+        get :indicators, params: {
+          symbol: stock.symbol,
+          start_date: 20.days.ago.to_date.to_s,
+          end_date: Date.current.to_s
+        }
+        expect(assigns(:asset_values).count).to eq(20)
+      end
+
+      it "does not load warmup without a start_date" do
+        get :indicators, params: { symbol: stock.symbol }
+        expect(assigns(:sma_warmup_values)).to be_empty
+      end
+    end
   end
 end
