@@ -3,6 +3,7 @@
 class AssetsController < ApplicationController
   include DateParsing
   include WatchlistPreloading
+  include SmaLoading
 
   def asset_options
     category = params[:category]
@@ -91,19 +92,6 @@ class AssetsController < ApplicationController
     @available_currencies = []
     @currency_options = []
     params[:display_currency] = nil
-  end
-
-  def gate_sma
-    if can?(:select_sma_period, :asset)
-      @sma_periods = [20, 50, 100, 200]
-      @sma_access = :pro
-    elsif can?(:view_sma, :asset)
-      @sma_periods = [50]
-      @sma_access = :free
-    else
-      @sma_periods = []
-      @sma_access = :none
-    end
   end
 
   def load_asset_data
@@ -197,29 +185,6 @@ class AssetsController < ApplicationController
     @comparison_stats = AssetComparisonStatsCalculator.call(
       main_asset_values: @converted_asset_values,
       comparison_asset_values: @converted_comparison_values
-    )
-  end
-
-  def load_sma_warmup
-    @sma_warmup_values = []
-    return unless @start_date
-
-    @sma_warmup_values = @asset.asset_values
-                               .where(date: ...@start_date)
-                               .order(date: :desc)
-                               .limit(200)
-                               .reverse
-  end
-
-  def build_sma_data
-    @sma_datasets = []
-    return if @sma_periods.empty? || @comparison_asset.present?
-
-    load_sma_warmup
-    @sma_datasets = SmaDataBuilder.call(
-      asset_values: @converted_asset_values,
-      periods: @sma_periods,
-      warmup_values: @sma_warmup_values
     )
   end
 

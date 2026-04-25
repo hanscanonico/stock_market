@@ -553,5 +553,34 @@ RSpec.describe AssetsController, type: :controller do
         expect(assigns(:sma_warmup_values)).to be_empty
       end
     end
+
+    context "when display_currency differs from the asset's native currency" do
+      let(:fx_pair) do
+        create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD")
+      end
+
+      before do
+        sign_in pro_user
+        (1..210).each do |i|
+          create(:stock_value, asset: fx_pair, date: i.days.ago.to_date,
+                               close: 2.0, open: 2.0, high: 2.0, low: 2.0)
+        end
+      end
+
+      it "converts the warmup values so the rolling window stays in target currency" do
+        get :indicators, params: {
+          symbol: stock.symbol,
+          start_date: 20.days.ago.to_date.to_s,
+          end_date: Date.current.to_s,
+          display_currency: "EUR"
+        }
+        warmup = assigns(:sma_warmup_values)
+        expect(warmup).not_to be_empty
+        warmup.each do |v|
+          original = stock_values.find { |sv| sv.date == v.date }
+          expect(v.close).to be_within(0.01).of(original.close / 2.0)
+        end
+      end
+    end
   end
 end
