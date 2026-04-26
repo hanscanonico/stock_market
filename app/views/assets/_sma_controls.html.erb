@@ -15,7 +15,7 @@
         <% @sma_allowed_periods.each do |period| %>
           <label class="sma-toggle flex items-center gap-2">
             <%= check_box_tag "sma_periods[]", period, @sma_periods.include?(period) %>
-            <span class="sma-color-dot" style="background-color: <%= SmaDataBuilder::SMA_COLORS[period] %>;"></span>
+            <span class="sma-color-dot sma-color-dot--<%= period %>"></span>
             <span class="text-sm"><%= t("assets.show.sma.period_label", period: period) %></span>
           </label>
         <% end %>

@@ -283,6 +283,11 @@ button.category-pill {
   flex-shrink: 0;
 }
 
+.sma-color-dot--20  { background-color: var(--color-sma-20); }
+.sma-color-dot--50  { background-color: var(--color-sma-50); }
+.sma-color-dot--100 { background-color: var(--color-sma-100); }
+.sma-color-dot--200 { background-color: var(--color-sma-200); }
+
 /* Statistics Grid */
 .stats-grid {
   display: grid;

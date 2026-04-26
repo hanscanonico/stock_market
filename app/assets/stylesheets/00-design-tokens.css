@@ -123,6 +123,12 @@
   --icon-color-default: %236b7280;
   --icon-color-focus: %233498db;
 
+  /* Indicator Colors (Chart.js palette — shared by chart datasets and UI dots) */
+  --color-sma-20:  rgb(255, 165, 0);
+  --color-sma-50:  rgb(153, 102, 255);
+  --color-sma-100: rgb(255, 99, 132);
+  --color-sma-200: rgb(54, 162, 235);
+
   /* ==========================================
    * GRADIENTS
    * ========================================== */
