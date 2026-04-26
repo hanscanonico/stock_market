@@ -31,8 +31,7 @@ class SmaDataBuilder
     dataset = build_dataset(label: "SMA #{period}", data: data, border_color: color)
     dataset.merge(
       borderWidth: 1.5,
-      pointRadius: 0,
-      hidden: true
+      pointRadius: 0
     )
   end
 end

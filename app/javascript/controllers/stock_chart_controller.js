@@ -30,15 +30,6 @@ export default class extends Controller {
     const ctx = this.canvasTarget.getContext('2d')
     const options = this.optionsValue || {}
 
-    // Hide SMA datasets from the chart legend when unchecked — the SMA controls already show color dots
-    if (options.plugins?.legend) {
-      options.plugins.legend.labels = options.plugins.legend.labels || {}
-      options.plugins.legend.labels.filter = (item) => {
-        if (item.text?.startsWith('SMA')) return !item.hidden
-        return true
-      }
-    }
-
     this.chart = new window.Chart(ctx, {
       type: this.typeValue || 'line',
       data: this.dataValue,
@@ -83,14 +74,11 @@ export default class extends Controller {
     this.pendingDatasets = []
   }
 
-  toggleSma(event) {
-    const label = event.currentTarget.dataset.smaLabel
+  replaceSmaDatasets(datasets) {
     if (!this.chart) return
-    const index = this.chart.data.datasets.findIndex(d => d.label === label)
-    if (index !== -1) {
-      this.chart.setDatasetVisibility(index, !this.chart.isDatasetVisible(index))
-      this.chart.update()
-    }
+    this.chart.data.datasets = this.chart.data.datasets.filter(d => !d.label?.startsWith('SMA'))
+    datasets.forEach(d => this.chart.data.datasets.push(d))
+    this.chart.update()
   }
 
   resetZoom() {

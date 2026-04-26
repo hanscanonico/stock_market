@@ -2,30 +2,27 @@
   <h6 class="stat-title"><%= t("assets.show.sma.title") %></h6>
   <% if @sma_access == :none %>
     <%= render "shared/gate_notice", type: :signup, message: t("gates.sma_teaser") %>
-  <% elsif @sma_access == :free %>
-    <div class="sma-toggles flex items-center flex-wrap gap-3">
-      <label class="sma-toggle flex items-center gap-2">
-        <input type="checkbox"
-               data-action="change->stock-chart#toggleSma"
-               data-sma-label="SMA 50"
-               class="sma-checkbox">
-        <span class="sma-color-dot" style="background-color: rgb(153, 102, 255);"></span>
-        <span class="text-sm"><%= t("assets.show.sma.period_label", period: 50) %></span>
-      </label>
-    </div>
-    <%= render "shared/gate_notice", type: :upgrade, message: t("gates.sma_upgrade") %>
-  <% elsif @sma_access == :pro %>
-    <div class="sma-toggles flex items-center flex-wrap gap-3">
-      <% SmaDataBuilder::SMA_COLORS.each do |period, color| %>
-        <label class="sma-toggle flex items-center gap-2">
-          <input type="checkbox"
-                 data-action="change->stock-chart#toggleSma"
-                 data-sma-label="SMA <%= period %>"
-                 class="sma-checkbox">
-          <span class="sma-color-dot" style="background-color: <%= color %>;"></span>
-          <span class="text-sm"><%= t("assets.show.sma.period_label", period: period) %></span>
-        </label>
+  <% else %>
+    <%= form_with url: indicators_instrument_path(@asset.symbol),
+                  method: :get,
+                  data: { turbo_frame: "indicators", controller: "auto-submit", action: "change->auto-submit#change" } do %>
+      <%= hidden_field_tag :start_date, params[:start_date] if params[:start_date].present? %>
+      <%= hidden_field_tag :end_date, params[:end_date] if params[:end_date].present? %>
+      <%= hidden_field_tag :compare_with, params[:compare_with] if params[:compare_with].present? %>
+      <%= hidden_field_tag :display_currency, params[:display_currency] if params[:display_currency].present? %>
+      <%= hidden_field_tag :comparison_mode, params[:comparison_mode] if params[:comparison_mode].present? %>
+      <div class="sma-toggles flex items-center flex-wrap gap-3">
+        <% @sma_allowed_periods.each do |period| %>
+          <label class="sma-toggle flex items-center gap-2">
+            <%= check_box_tag "sma_periods[]", period, @sma_periods.include?(period) %>
+            <span class="sma-color-dot" style="background-color: <%= SmaDataBuilder::SMA_COLORS[period] %>;"></span>
+            <span class="text-sm"><%= t("assets.show.sma.period_label", period: period) %></span>
+          </label>
+        <% end %>
+      </div>
+      <% if @sma_access == :free %>
+        <%= render "shared/gate_notice", type: :upgrade, message: t("gates.sma_upgrade") %>
       <% end %>
-    </div>
+    <% end %>
   <% end %>
 </div>

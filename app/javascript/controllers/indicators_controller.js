@@ -15,8 +15,6 @@ export default class extends Controller {
   }
 
   #applyDatasets() {
-    if (this.datasetsValue.length > 0) {
-      this.stockChartOutlet.addDatasets(this.datasetsValue)
-    }
+    this.stockChartOutlet.replaceSmaDatasets(this.datasetsValue)
   }
 }

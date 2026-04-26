@@ -485,20 +485,41 @@ RSpec.describe AssetsController, type: :controller do
     context "as a free user" do
       before { sign_in free_user }
 
-      it "assigns a single SMA 50 dataset" do
-        get :indicators, params: { symbol: stock.symbol }
-        expect(assigns(:sma_datasets).length).to eq(1)
-        expect(assigns(:sma_datasets).first[:label]).to eq("SMA 50")
+      context "with period 50 requested" do
+        it "assigns a single SMA 50 dataset" do
+          get :indicators, params: { symbol: stock.symbol, sma_periods: [50] }
+          expect(assigns(:sma_datasets).length).to eq(1)
+          expect(assigns(:sma_datasets).first[:label]).to eq("SMA 50")
+        end
+      end
+
+      context "with no periods requested" do
+        it "assigns no datasets" do
+          get :indicators, params: { symbol: stock.symbol }
+          expect(assigns(:sma_datasets)).to be_empty
+        end
       end
     end
 
     context "as a pro user" do
       before { sign_in pro_user }
 
-      it "assigns datasets for all four SMA periods" do
-        get :indicators, params: { symbol: stock.symbol }
+      it "assigns datasets only for the requested periods" do
+        get :indicators, params: { symbol: stock.symbol, sma_periods: [20, 50, 100, 200] }
         labels = assigns(:sma_datasets).pluck(:label)
         expect(labels).to contain_exactly("SMA 20", "SMA 50", "SMA 100", "SMA 200")
+      end
+
+      context "with no periods requested" do
+        it "assigns no datasets" do
+          get :indicators, params: { symbol: stock.symbol }
+          expect(assigns(:sma_datasets)).to be_empty
+        end
+      end
+
+      it "assigns only requested subset of periods" do
+        get :indicators, params: { symbol: stock.symbol, sma_periods: [20] }
+        expect(assigns(:sma_datasets).pluck(:label)).to contain_exactly("SMA 20")
       end
     end
 
@@ -533,7 +554,8 @@ RSpec.describe AssetsController, type: :controller do
         get :indicators, params: {
           symbol: stock.symbol,
           start_date: 20.days.ago.to_date.to_s,
-          end_date: Date.current.to_s
+          end_date: Date.current.to_s,
+          sma_periods: [20]
         }
         sma20 = assigns(:sma_datasets).find { |d| d[:label] == "SMA 20" }
         expect(sma20[:data].first).not_to be_nil
@@ -572,7 +594,8 @@ RSpec.describe AssetsController, type: :controller do
           symbol: stock.symbol,
           start_date: 20.days.ago.to_date.to_s,
           end_date: Date.current.to_s,
-          display_currency: "EUR"
+          display_currency: "EUR",
+          sma_periods: [20]
         }
         warmup = assigns(:sma_warmup_values)
         expect(warmup).not_to be_empty

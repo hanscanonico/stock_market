@@ -24,10 +24,10 @@ RSpec.describe SmaDataBuilder do
         expect(result.first[:label]).to eq("SMA 50")
       end
 
-      it "sets hidden to true by default" do
+      it "does not set hidden on the dataset" do
         result = described_class.call(asset_values: asset_values, periods: [20])
 
-        expect(result.first[:hidden]).to be(true)
+        expect(result.first[:hidden]).to be_nil
       end
 
       it "sets pointRadius to 0" do
