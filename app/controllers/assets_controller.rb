@@ -39,6 +39,7 @@ class AssetsController < ApplicationController
   def indicators
     load_data
     build_sma_data
+    response.headers["X-Robots-Tag"] = "noindex"
     render partial: "indicators", layout: false
   end
 

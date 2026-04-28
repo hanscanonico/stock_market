@@ -12,5 +12,16 @@ Disallow: /*?search=
 Disallow: /*&search=
 Disallow: /*?items=
 Disallow: /*&items=
+Disallow: /instruments/*/indicators
+Disallow: /*?start_date=
+Disallow: /*&start_date=
+Disallow: /*?end_date=
+Disallow: /*&end_date=
+Disallow: /*?compare_with=
+Disallow: /*&compare_with=
+Disallow: /*?sma_periods
+Disallow: /*&sma_periods
+Disallow: /*?display_currency=
+Disallow: /*&display_currency=
 
 Sitemap: https://vantage-ledger.com/sitemap.xml
