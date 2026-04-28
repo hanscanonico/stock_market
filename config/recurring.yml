@@ -52,19 +52,26 @@ production:
       - "bond"
       - false
     schedule: "30 4 * * *"
+  daily_asset_update_etf:
+    class: DailyAssetUpdateJob
+    args:
+      - "fr"
+      - "etf"
+      - false
+    schedule: "0 5 * * *"
   daily_asset_update_interest_rate:
     class: DailyAssetUpdateJob
     args:
       - "fr"
       - "interest_rate"
       - false
-    schedule: "0 5 * * *"
+    schedule: "30 5 * * *"
   daily_sitemap:
     class: GenerateSitemapJob
-    schedule: "30 5 * * *"
+    schedule: "0 6 * * *"
   database_prewarm:
     class: DatabasePrewarmJob
-    schedule: "0 6 * * *"
+    schedule: "30 6 * * *"
   clear_solid_queue_finished_jobs:
     command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
     schedule: every hour at minute 12

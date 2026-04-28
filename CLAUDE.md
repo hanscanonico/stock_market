@@ -72,7 +72,7 @@ end
 
 ## Domain Notes
 - Asset data fetched via Python scripts (`venv/bin/python`)
-- Asset categories: `stock`, `index`, `crypto`, `foreign_exchange`, `commodity`, `bond`, `interest_rate`
+- Asset categories: `stock`, `index`, `crypto`, `foreign_exchange`, `commodity`, `bond`, `interest_rate`, `etf`
 - Symbol mappings in `app/models/concerns/symbols_names/`
 
 ## Asset Architecture
