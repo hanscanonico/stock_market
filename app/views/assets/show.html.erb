@@ -21,6 +21,10 @@
   ]
 }) %>
 
+<%= render "shared/seo_banner",
+    key: "asset_seo_banner_dismissed",
+    text: t("seo.asset_intro.#{@asset.category}", name: @asset.name, symbol: @asset.symbol) %>
+
 <div class="asset-detail container">
   <div class="asset-header flex flex-between flex-wrap gap-5">
     <div class="asset-info">

@@ -1,0 +1,17 @@
+<%#
+  Locals:
+    key:      String — localStorage key (required, must be unique per banner)
+    headline: String — optional, renders an <h1> (use only when no other h1 on the page)
+    text:     String — required, paragraph copy
+%>
+<section class="seo-banner" data-controller="dismissible" data-dismissible-key-value="<%= key %>">
+  <div class="container">
+    <div class="seo-banner-text">
+      <% if local_assigns[:headline].present? %>
+        <h1 class="seo-banner-headline"><%= headline %></h1>
+      <% end %>
+      <p class="seo-banner-subtitle"><%= text %></p>
+    </div>
+    <button class="seo-banner-dismiss" data-action="dismissible#dismiss" aria-label="<%= t('common.dismiss') %>">&#x2715;</button>
+  </div>
+</section>

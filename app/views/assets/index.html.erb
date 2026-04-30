@@ -7,15 +7,10 @@
 <% end %>
 
 <% unless @search_query.present? || @selected_category != "all" %>
-  <section class="hero" data-controller="dismissible" data-dismissible-key-value="hero_banner_dismissed">
-    <div class="container">
-      <div class="hero-text">
-        <h1 class="hero-headline"><%= t("homepage.hero.headline") %></h1>
-        <p class="hero-subtitle"><%= t("homepage.hero.subtitle") %></p>
-      </div>
-      <button class="hero-dismiss" data-action="dismissible#dismiss" aria-label="Fermer">&#x2715;</button>
-    </div>
-  </section>
+  <%= render "shared/seo_banner",
+      key: "hero_banner_dismissed",
+      headline: t("homepage.hero.headline"),
+      text: t("homepage.hero.subtitle") %>
 <% end %>
 
 <div id="assets-table-anchor" class="asset-dashboard container">

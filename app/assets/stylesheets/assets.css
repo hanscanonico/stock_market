@@ -411,27 +411,27 @@ button.category-pill {
   color: var(--color-success-600);
 }
 
-/* Hero Section */
-.hero {
+/* SEO Banner Section */
+.seo-banner {
   background: linear-gradient(135deg, var(--color-primary-50), var(--color-secondary-50));
   border-bottom: var(--border-width-1) solid var(--color-border-light);
   padding: var(--space-4) var(--space-4);
 }
 
-.hero .container {
+.seo-banner .container {
   display: flex;
   align-items: center;
   gap: var(--space-4);
 }
 
-.hero-text {
+.seo-banner-text {
   display: flex;
   align-items: baseline;
   gap: var(--space-3);
   flex-wrap: wrap;
 }
 
-.hero-headline {
+.seo-banner-headline {
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
@@ -439,13 +439,13 @@ button.category-pill {
   margin: 0;
 }
 
-.hero-subtitle {
+.seo-banner-subtitle {
   font-size: var(--font-size-sm);
   color: var(--color-text-muted);
   margin: 0;
 }
 
-.hero-dismiss {
+.seo-banner-dismiss {
   margin-left: auto;
   background: none;
   border: none;
@@ -457,7 +457,7 @@ button.category-pill {
   flex-shrink: 0;
 }
 
-.hero-dismiss:hover {
+.seo-banner-dismiss:hover {
   color: var(--color-text-primary);
 }
 
@@ -543,19 +543,19 @@ button.category-pill {
 }
 
 @media (max-width: 768px) {
-  .hero .container {
+  .seo-banner .container {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-3);
   }
 
-  .hero-subtitle {
+  .seo-banner-subtitle {
     display: none;
   }
 }
 
 @media (max-width: 480px) {
-  .hero-headline {
+  .seo-banner-headline {
     font-size: var(--font-size-base);
   }
 
