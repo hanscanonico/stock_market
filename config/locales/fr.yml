@@ -243,6 +243,8 @@ fr:
         quick_select: "Sélection rapide :"
         display_currency: "Afficher en :"
         native_currencies: "— (devises natives)"
+      share: "Partager"
+      share_copied: "Copié !"
       comparison:
         title: "Comparaison : %{main} vs %{comparison}"
         performance_difference: "Différence de performance :"

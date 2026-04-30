@@ -200,6 +200,8 @@ en:
         quick_select: "Quick Select:"
         display_currency: "Display in:"
         native_currencies: "— (native currencies)"
+      share: "Share"
+      share_copied: "Copied!"
       comparison:
         title: "Comparison: %{main} vs %{comparison}"
         performance_difference: "Performance Difference:"
