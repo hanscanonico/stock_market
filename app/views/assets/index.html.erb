@@ -7,11 +7,13 @@
 <% end %>
 
 <% unless @search_query.present? || @selected_category != "all" %>
-  <section class="hero">
-    <div class="container text-center">
-      <h1 class="hero-headline"><%= t("homepage.hero.headline") %></h1>
-      <p class="hero-subtitle"><%= t("homepage.hero.subtitle") %></p>
-      <%= link_to t("homepage.hero.cta"), "#assets-table-anchor", class: "btn btn-primary btn-lg" %>
+  <section class="hero" data-controller="dismissible" data-dismissible-key-value="hero_banner_dismissed">
+    <div class="container">
+      <div class="hero-text">
+        <h1 class="hero-headline"><%= t("homepage.hero.headline") %></h1>
+        <p class="hero-subtitle"><%= t("homepage.hero.subtitle") %></p>
+      </div>
+      <button class="hero-dismiss" data-action="dismissible#dismiss" aria-label="Fermer">&#x2715;</button>
     </div>
   </section>
 <% end %>

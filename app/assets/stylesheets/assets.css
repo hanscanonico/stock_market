@@ -415,23 +415,50 @@ button.category-pill {
 .hero {
   background: linear-gradient(135deg, var(--color-primary-50), var(--color-secondary-50));
   border-bottom: var(--border-width-1) solid var(--color-border-light);
-  padding: var(--space-16, 4rem) var(--space-4);
-  text-align: center;
+  padding: var(--space-4) var(--space-4);
+}
+
+.hero .container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.hero-text {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
 }
 
 .hero-headline {
-  font-size: var(--font-size-5xl);
+  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
   color: var(--color-text-primary);
   line-height: var(--line-height-tight);
-  margin-bottom: var(--space-4);
+  margin: 0;
 }
 
 .hero-subtitle {
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-sm);
   color: var(--color-text-muted);
-  max-width: 600px;
-  margin: 0 auto var(--space-6);
+  margin: 0;
+}
+
+.hero-dismiss {
+  margin-left: auto;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  padding: var(--space-1);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.hero-dismiss:hover {
+  color: var(--color-text-primary);
 }
 
 /* Change badges - pill-shaped positive/negative indicators */
@@ -516,21 +543,19 @@ button.category-pill {
 }
 
 @media (max-width: 768px) {
-  .hero-headline {
-    font-size: var(--font-size-3xl);
+  .hero .container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
   }
 
   .hero-subtitle {
-    font-size: var(--font-size-lg);
+    display: none;
   }
 }
 
 @media (max-width: 480px) {
   .hero-headline {
-    font-size: var(--font-size-2xl);
-  }
-
-  .hero-subtitle {
     font-size: var(--font-size-base);
   }
 
