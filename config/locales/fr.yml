@@ -218,8 +218,11 @@ fr:
       data_points: "Points de données :"
       price_chart: "Graphique des prix"
       sma:
-        title: "Moyennes Mobiles"
+        title: "Moyennes Mobiles (SMA)"
         period_label: "SMA %{period}"
+      ema:
+        title: "Moyennes Mobiles Exponentielles (EMA)"
+        period_label: "EMA %{period}"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -422,6 +425,8 @@ fr:
     compare_simulation: "La comparaison d'actifs en simulation est une fonctionnalité Pro."
     sma_teaser: "Inscrivez-vous pour accéder aux indicateurs d'analyse technique comme les Moyennes Mobiles."
     sma_upgrade: "Passez à Pro pour choisir n'importe quelle période et afficher plusieurs SMA simultanément."
+    ema_teaser: "Inscrivez-vous pour accéder aux indicateurs d'analyse technique comme les Moyennes Mobiles Exponentielles."
+    ema_upgrade: "Passez à Pro pour choisir n'importe quelle période et afficher plusieurs EMA simultanément."
 
   flash:
     admin:

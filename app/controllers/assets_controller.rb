@@ -4,6 +4,7 @@ class AssetsController < ApplicationController
   include DateParsing
   include WatchlistPreloading
   include SmaLoading
+  include EmaLoading
 
   def asset_options
     category = params[:category]
@@ -37,8 +38,9 @@ class AssetsController < ApplicationController
   end
 
   def indicators
-    load_data
+    load_indicator_data
     build_sma_data
+    build_ema_data
     response.headers["X-Robots-Tag"] = "noindex"
     render partial: "indicators", layout: false
   end
@@ -50,7 +52,8 @@ class AssetsController < ApplicationController
   end
 
   def show_params
-    params.permit(:symbol, :start_date, :end_date, :compare_with, :display_currency, :comparison_mode, sma_periods: [])
+    params.permit(:symbol, :start_date, :end_date, :compare_with, :display_currency, :comparison_mode, sma_periods: [],
+                                                                                                       ema_periods: [])
   end
 
   def load_data
@@ -62,6 +65,46 @@ class AssetsController < ApplicationController
     gate_currency
     convert_all_values
     gate_sma
+    gate_ema
+  end
+
+  def load_indicator_data
+    load_asset_data
+    gate_history
+    gate_comparison
+    load_comparison_marker
+    load_indicator_currency
+    convert_indicator_main_values
+    gate_sma
+    gate_ema
+  end
+
+  def load_comparison_marker
+    return if show_params[:compare_with].blank?
+
+    @comparison_asset = Asset.find_by_symbol(CGI.unescape(show_params[:compare_with].to_s))
+  end
+
+  def load_indicator_currency
+    requested = show_params[:display_currency].to_s.upcase
+    available = if @comparison_asset
+                  CurrencyConverter.available_common_currencies(@asset.currency, @comparison_asset.currency)
+                else
+                  CurrencyConverter.available_target_currencies(@asset.currency)
+                end
+    @display_currency = if @comparison_asset
+                          comparison_was_active = show_params[:comparison_mode] == "1"
+                          available.include?(requested) && comparison_was_active ? requested : nil
+                        else
+                          available.include?(requested) ? requested : @asset.currency
+                        end
+  end
+
+  def convert_indicator_main_values
+    @converted_asset_values = CurrencyConverter.call(
+      asset_values: @asset_values, source_currency: @asset.currency,
+      target_currency: @display_currency || @asset.currency, start_date: @start_date, end_date: @end_date
+    )
   end
 
   def build_data

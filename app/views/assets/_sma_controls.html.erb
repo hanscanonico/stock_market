@@ -11,6 +11,9 @@
       <%= hidden_field_tag :compare_with, params[:compare_with] if params[:compare_with].present? %>
       <%= hidden_field_tag :display_currency, params[:display_currency] if params[:display_currency].present? %>
       <%= hidden_field_tag :comparison_mode, params[:comparison_mode] if params[:comparison_mode].present? %>
+      <% (@ema_periods || []).each do |period| %>
+        <%= hidden_field_tag "ema_periods[]", period %>
+      <% end %>
       <div class="sma-toggles flex items-center flex-wrap gap-3">
         <% @sma_allowed_periods.each do |period| %>
           <label class="sma-toggle flex items-center gap-2">

@@ -74,11 +74,15 @@ export default class extends Controller {
     this.pendingDatasets = []
   }
 
-  replaceSmaDatasets(datasets) {
+  replaceIndicatorDatasets(prefix, datasets) {
     if (!this.chart) return
-    this.chart.data.datasets = this.chart.data.datasets.filter(d => !d.label?.startsWith('SMA'))
+    this.chart.data.datasets = this.chart.data.datasets.filter(d => !d.label?.startsWith(prefix))
     datasets.forEach(d => this.chart.data.datasets.push(d))
     this.chart.update()
+  }
+
+  replaceSmaDatasets(datasets) {
+    this.replaceIndicatorDatasets('SMA', datasets)
   }
 
   resetZoom() {

@@ -1,20 +1,27 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static values = { datasets: Array }
+  static values = { smaDatasets: Array, emaDatasets: Array }
   static outlets = ["stock-chart"]
 
   stockChartOutletConnected() {
-    this.#applyDatasets()
+    this.#applyAllDatasets()
   }
 
-  datasetsValueChanged() {
+  smaDatasetsValueChanged() {
     if (this.hasStockChartOutlet) {
-      this.#applyDatasets()
+      this.stockChartOutlet.replaceIndicatorDatasets('SMA', this.smaDatasetsValue)
     }
   }
 
-  #applyDatasets() {
-    this.stockChartOutlet.replaceSmaDatasets(this.datasetsValue)
+  emaDatasetsValueChanged() {
+    if (this.hasStockChartOutlet) {
+      this.stockChartOutlet.replaceIndicatorDatasets('EMA', this.emaDatasetsValue)
+    }
+  }
+
+  #applyAllDatasets() {
+    this.stockChartOutlet.replaceIndicatorDatasets('SMA', this.smaDatasetsValue)
+    this.stockChartOutlet.replaceIndicatorDatasets('EMA', this.emaDatasetsValue)
   }
 }
