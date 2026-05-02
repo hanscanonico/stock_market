@@ -3,8 +3,7 @@
 class AssetsController < ApplicationController
   include DateParsing
   include WatchlistPreloading
-  include SmaLoading
-  include EmaLoading
+  include IndicatorLoading
 
   def asset_options
     category = params[:category]
@@ -35,14 +34,17 @@ class AssetsController < ApplicationController
     load_data
     build_data
     load_watched_items
+    @indicator_configs = IndicatorConfig::REGISTRY.values
   end
 
-  def indicators
-    load_indicator_data
-    build_sma_data
-    build_ema_data
+  def indicator
+    config = IndicatorConfig::REGISTRY.fetch(params[:kind].to_sym) { raise ActiveRecord::RecordNotFound }
+    load_indicator_request_data
+    gate = gate_indicator(config)
+    @indicator = gate.merge(build_indicator_data(config, **gate))
     response.headers["X-Robots-Tag"] = "noindex"
-    render partial: "indicators", layout: false
+    locals = @indicator.except(:warmup_values).merge(config: config)
+    render partial: "indicator_controls", locals: locals, layout: false
   end
 
   private
@@ -52,8 +54,11 @@ class AssetsController < ApplicationController
   end
 
   def show_params
-    params.permit(:symbol, :start_date, :end_date, :compare_with, :display_currency, :comparison_mode, sma_periods: [],
-                                                                                                       ema_periods: [])
+    indicator_period_params = IndicatorConfig::REGISTRY.keys.each_with_object({}) do |kind, h|
+      h["#{kind}_periods"] = []
+    end
+    params.permit(:symbol, :start_date, :end_date, :compare_with, :display_currency, :comparison_mode,
+                  **indicator_period_params)
   end
 
   def load_data
@@ -64,19 +69,15 @@ class AssetsController < ApplicationController
     load_display_currency
     gate_currency
     convert_all_values
-    gate_sma
-    gate_ema
   end
 
-  def load_indicator_data
+  def load_indicator_request_data
     load_asset_data
     gate_history
     gate_comparison
     load_comparison_marker
     load_indicator_currency
     convert_indicator_main_values
-    gate_sma
-    gate_ema
   end
 
   def load_comparison_marker

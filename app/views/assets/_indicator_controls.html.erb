@@ -1,0 +1,34 @@
+<%= turbo_frame_tag "indicator_#{config.kind}" do %>
+  <div class="<%= config.kind %>-controls"
+       data-controller="indicator"
+       data-indicator-kind-value="<%= config.kind %>"
+       data-indicator-datasets-value="<%= datasets.to_json %>"
+       data-indicator-stock-chart-outlet='[data-controller~="stock-chart"]'>
+    <h6 class="stat-title"><%= t("#{config.i18n_namespace}.title") %></h6>
+    <% if access == :none %>
+      <%= render "shared/gate_notice", type: :signup, message: t(config.teaser_key) %>
+    <% else %>
+      <%= form_with url: indicator_instrument_path(@asset.symbol, kind: config.kind),
+                    method: :get,
+                    data: { turbo_frame: "indicator_#{config.kind}", controller: "auto-submit", action: "change->auto-submit#change" } do %>
+        <%= hidden_field_tag :start_date, params[:start_date] if params[:start_date].present? %>
+        <%= hidden_field_tag :end_date, params[:end_date] if params[:end_date].present? %>
+        <%= hidden_field_tag :compare_with, params[:compare_with] if params[:compare_with].present? %>
+        <%= hidden_field_tag :display_currency, params[:display_currency] if params[:display_currency].present? %>
+        <%= hidden_field_tag :comparison_mode, params[:comparison_mode] if params[:comparison_mode].present? %>
+        <div class="<%= config.kind %>-toggles flex items-center flex-wrap gap-3">
+          <% allowed_periods.each do |period| %>
+            <label class="<%= config.kind %>-toggle flex items-center gap-2">
+              <%= check_box_tag "#{config.kind}_periods[]", period, periods.include?(period) %>
+              <span class="<%= config.kind %>-color-dot <%= config.color_class_prefix %><%= period %>"></span>
+              <span class="text-sm"><%= t("#{config.i18n_namespace}.period_label", period: period) %></span>
+            </label>
+          <% end %>
+        </div>
+        <% if access == :free %>
+          <%= render "shared/gate_notice", type: :upgrade, message: t(config.upgrade_key) %>
+        <% end %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>

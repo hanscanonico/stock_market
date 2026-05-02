@@ -1,9 +1,5 @@
-<%= turbo_frame_tag "indicators" do %>
-  <div data-controller="indicators"
-       data-indicators-stock-chart-outlet='[data-controller~="stock-chart"]'
-       data-indicators-sma-datasets-value="<%= (@sma_datasets || []).to_json %>"
-       data-indicators-ema-datasets-value="<%= (@ema_datasets || []).to_json %>">
-    <%= render "sma_controls" %>
-    <%= render "ema_controls" %>
-  </div>
+<% @indicator_configs.each do |config| %>
+  <%= turbo_frame_tag "indicator_#{config.kind}",
+      src: indicator_instrument_path(@asset.symbol, kind: config.kind, **request.query_parameters) do %>
+  <% end %>
 <% end %>

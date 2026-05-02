@@ -1,0 +1,40 @@
+# frozen_string_literal: true
+
+IndicatorConfig = Struct.new(
+  :kind, :abbr, :builder,
+  :pro_periods, :free_periods,
+  :select_ability, :view_ability,
+  :i18n_namespace,
+  :color_class_prefix,
+  :teaser_key, :upgrade_key,
+  keyword_init: true
+)
+
+IndicatorConfig::REGISTRY = {
+  sma: IndicatorConfig.new(
+    kind: :sma,
+    abbr: "SMA",
+    builder: SmaDataBuilder,
+    pro_periods: [20, 50, 100, 200],
+    free_periods: [50],
+    select_ability: :select_sma_period,
+    view_ability: :view_sma,
+    i18n_namespace: "assets.show.sma",
+    color_class_prefix: "sma-color-dot--",
+    teaser_key: "gates.sma_teaser",
+    upgrade_key: "gates.sma_upgrade"
+  ),
+  ema: IndicatorConfig.new(
+    kind: :ema,
+    abbr: "EMA",
+    builder: EmaDataBuilder,
+    pro_periods: [20, 50, 100, 200],
+    free_periods: [50],
+    select_ability: :select_ema_period,
+    view_ability: :view_ema,
+    i18n_namespace: "assets.show.ema",
+    color_class_prefix: "ema-color-dot--",
+    teaser_key: "gates.ema_teaser",
+    upgrade_key: "gates.ema_upgrade"
+  )
+}.freeze

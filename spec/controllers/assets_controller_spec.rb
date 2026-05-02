@@ -462,7 +462,7 @@ RSpec.describe AssetsController, type: :controller do
     end
   end
 
-  describe "GET #indicators" do
+  describe "GET #indicator" do
     let(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
     let(:free_user) { create(:user) }
     let(:pro_user) { create(:user, :pro) }
@@ -471,14 +471,19 @@ RSpec.describe AssetsController, type: :controller do
     end
 
     it "returns http success" do
-      get :indicators, params: { symbol: stock.symbol }
+      get :indicator, params: { symbol: stock.symbol, kind: "sma" }
       expect(response).to have_http_status(:success)
     end
 
     context "as an unauthenticated user" do
-      it "assigns empty sma_datasets" do
-        get :indicators, params: { symbol: stock.symbol }
-        expect(assigns(:sma_datasets)).to be_empty
+      it "assigns empty datasets" do
+        get :indicator, params: { symbol: stock.symbol, kind: "sma" }
+        expect(assigns(:indicator)[:datasets]).to be_empty
+      end
+
+      it "returns http success" do
+        get :indicator, params: { symbol: stock.symbol, kind: "sma" }
+        expect(response).to have_http_status(:success)
       end
     end
 
@@ -487,16 +492,16 @@ RSpec.describe AssetsController, type: :controller do
 
       context "with period 50 requested" do
         it "assigns a single SMA 50 dataset" do
-          get :indicators, params: { symbol: stock.symbol, sma_periods: [50] }
-          expect(assigns(:sma_datasets).length).to eq(1)
-          expect(assigns(:sma_datasets).first[:label]).to eq("SMA 50")
+          get :indicator, params: { symbol: stock.symbol, kind: "sma", sma_periods: [50] }
+          expect(assigns(:indicator)[:datasets].length).to eq(1)
+          expect(assigns(:indicator)[:datasets].first[:label]).to eq("SMA 50")
         end
       end
 
       context "with no periods requested" do
         it "assigns no datasets" do
-          get :indicators, params: { symbol: stock.symbol }
-          expect(assigns(:sma_datasets)).to be_empty
+          get :indicator, params: { symbol: stock.symbol, kind: "sma" }
+          expect(assigns(:indicator)[:datasets]).to be_empty
         end
       end
     end
@@ -505,21 +510,26 @@ RSpec.describe AssetsController, type: :controller do
       before { sign_in pro_user }
 
       it "assigns datasets only for the requested periods" do
-        get :indicators, params: { symbol: stock.symbol, sma_periods: [20, 50, 100, 200] }
-        labels = assigns(:sma_datasets).pluck(:label)
+        get :indicator, params: { symbol: stock.symbol, kind: "sma", sma_periods: [20, 50, 100, 200] }
+        labels = assigns(:indicator)[:datasets].pluck(:label)
         expect(labels).to contain_exactly("SMA 20", "SMA 50", "SMA 100", "SMA 200")
       end
 
       context "with no periods requested" do
         it "assigns no datasets" do
-          get :indicators, params: { symbol: stock.symbol }
-          expect(assigns(:sma_datasets)).to be_empty
+          get :indicator, params: { symbol: stock.symbol, kind: "sma" }
+          expect(assigns(:indicator)[:datasets]).to be_empty
         end
       end
 
       it "assigns only requested subset of periods" do
-        get :indicators, params: { symbol: stock.symbol, sma_periods: [20] }
-        expect(assigns(:sma_datasets).pluck(:label)).to contain_exactly("SMA 20")
+        get :indicator, params: { symbol: stock.symbol, kind: "sma", sma_periods: [20] }
+        expect(assigns(:indicator)[:datasets].pluck(:label)).to contain_exactly("SMA 20")
+      end
+
+      it "handles ema kind independently" do
+        get :indicator, params: { symbol: stock.symbol, kind: "ema", ema_periods: [20] }
+        expect(assigns(:indicator)[:datasets].pluck(:label)).to contain_exactly("EMA 20")
       end
     end
 
@@ -528,9 +538,9 @@ RSpec.describe AssetsController, type: :controller do
 
       before { sign_in pro_user }
 
-      it "assigns empty sma_datasets" do
-        get :indicators, params: { symbol: stock.symbol, compare_with: other_stock.symbol }
-        expect(assigns(:sma_datasets)).to be_empty
+      it "assigns empty datasets" do
+        get :indicator, params: { symbol: stock.symbol, kind: "sma", compare_with: other_stock.symbol }
+        expect(assigns(:indicator)[:datasets]).to be_empty
       end
     end
 
@@ -538,8 +548,9 @@ RSpec.describe AssetsController, type: :controller do
       before { sign_in pro_user }
 
       it "uses only values within the date range" do
-        get :indicators, params: {
+        get :indicator, params: {
           symbol: stock.symbol,
+          kind: "sma",
           start_date: 10.days.ago.to_date.to_s,
           end_date: Date.current.to_s
         }
@@ -551,19 +562,21 @@ RSpec.describe AssetsController, type: :controller do
       before { sign_in pro_user }
 
       it "produces a non-nil SMA value for the first visible data point given prior history" do
-        get :indicators, params: {
+        get :indicator, params: {
           symbol: stock.symbol,
+          kind: "sma",
           start_date: 20.days.ago.to_date.to_s,
           end_date: Date.current.to_s,
           sma_periods: [20]
         }
-        sma20 = assigns(:sma_datasets).find { |d| d[:label] == "SMA 20" }
+        sma20 = assigns(:indicator)[:datasets].find { |d| d[:label] == "SMA 20" }
         expect(sma20[:data].first).not_to be_nil
       end
 
       it "does not include warmup dates in the visible asset_values" do
-        get :indicators, params: {
+        get :indicator, params: {
           symbol: stock.symbol,
+          kind: "sma",
           start_date: 20.days.ago.to_date.to_s,
           end_date: Date.current.to_s
         }
@@ -571,8 +584,8 @@ RSpec.describe AssetsController, type: :controller do
       end
 
       it "does not load warmup without a start_date" do
-        get :indicators, params: { symbol: stock.symbol }
-        expect(assigns(:sma_warmup_values)).to be_empty
+        get :indicator, params: { symbol: stock.symbol, kind: "sma" }
+        expect(assigns(:indicator)[:warmup_values]).to be_empty
       end
     end
 
@@ -590,14 +603,15 @@ RSpec.describe AssetsController, type: :controller do
       end
 
       it "converts the warmup values so the rolling window stays in target currency" do
-        get :indicators, params: {
+        get :indicator, params: {
           symbol: stock.symbol,
+          kind: "sma",
           start_date: 20.days.ago.to_date.to_s,
           end_date: Date.current.to_s,
           display_currency: "EUR",
           sma_periods: [20]
         }
-        warmup = assigns(:sma_warmup_values)
+        warmup = assigns(:indicator)[:warmup_values]
         expect(warmup).not_to be_empty
         warmup.each do |v|
           original = stock_values.find { |sv| sv.date == v.date }

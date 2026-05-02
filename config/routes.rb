@@ -11,7 +11,8 @@ Rails.application.routes.draw do
   resources :instruments, controller: "assets", only: [:index, :show], param: :symbol,
                           constraints: { symbol: %r{[^/]+} } do
     member do
-      get :indicators
+      get "indicators/:kind", to: "assets#indicator", as: :indicator,
+                              constraints: ->(req) { IndicatorConfig::REGISTRY.key?(req.params[:kind]&.to_sym) }
     end
     collection do
       get :asset_options
