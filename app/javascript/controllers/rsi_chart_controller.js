@@ -50,13 +50,20 @@ export default class extends Controller {
     this.element.hidden = false
   }
 
-  #getLabels() {
+  #stockChart() {
     const el = document.querySelector("[data-controller~='stock-chart']")
-    if (!el) return []
-    return this.application.getControllerForElementAndIdentifier(el, "stock-chart")?.chart?.data?.labels || []
+    if (!el) return null
+    return this.application.getControllerForElementAndIdentifier(el, "stock-chart")?.chart || null
+  }
+
+  #getLabels() {
+    return this.#stockChart()?.data?.labels || []
   }
 
   #createChart(labels, datasets) {
+    const stock = this.#stockChart()
+    const rightPad = stock?.chartArea ? Math.max(0, stock.width - stock.chartArea.right) : 4
+
     const ctx = this.canvasTarget.getContext("2d")
     this.chart = new window.Chart(ctx, {
       type: "line",
@@ -66,6 +73,7 @@ export default class extends Controller {
         maintainAspectRatio: false,
         animation: false,
         interaction: { mode: "index", intersect: false },
+        layout: { padding: { right: rightPad } },
         plugins: {
           legend: { display: false },
           tooltip: {
@@ -79,6 +87,10 @@ export default class extends Controller {
         scales: {
           x: { display: false },
           y: {
+            afterFit: (scale) => {
+              const stockChart = this.#stockChart()
+              if (stockChart?.chartArea?.left) scale.width = stockChart.chartArea.left
+            },
             min: 0,
             max: 100,
             ticks: {
