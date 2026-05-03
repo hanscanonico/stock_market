@@ -69,6 +69,8 @@ end
 - Use `find_each` for large dataset iteration in specs
 - Shared example groups live in `spec/support/shared_examples/` (auto-loaded)
 - Use factory `:stock_value` (not `:asset_value`) to create `AssetValue` records; associate via `asset:` param
+- Any new Stimulus controller must ship with a `js: true` system spec covering its user-visible behavior
+- Never use "when" in `it` descriptions — move the condition into a wrapping `context` block instead (RSpec/NoWhenInIt)
 
 ## Domain Notes
 - Asset data fetched via Python scripts (`venv/bin/python`)

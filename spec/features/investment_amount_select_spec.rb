@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Investment Amount Quick Select", type: :feature do
+RSpec.describe "Investment Amount Quick Select", type: :feature, js: true do
   let(:stock) { create(:stock, name: "Test Stock", symbol: "TST") }
 
   before do
