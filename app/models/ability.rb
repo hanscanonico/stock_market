@@ -29,6 +29,7 @@ class Ability
     can :compare_chart, :asset
     can :view_sma, :asset
     can :view_ema, :asset
+    can :view_rsi, :asset
     can :simulate, :investment
     can :manage, WatchlistItem, user_id: user.id
     can :manage, Holding, user_id: user.id
@@ -39,5 +40,6 @@ class Ability
     can :compare_simulation, :investment
     can :select_sma_period, :asset
     can :select_ema_period, :asset
+    can :select_rsi_period, :asset
   end
 end

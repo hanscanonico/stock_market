@@ -30,6 +30,15 @@ export default class extends Controller {
     const ctx = this.canvasTarget.getContext('2d')
     const options = this.optionsValue || {}
 
+    if (options.plugins?.zoom) {
+      const dispatch = (chart) => {
+        const { min, max } = chart.scales.x
+        window.dispatchEvent(new CustomEvent("price-chart:zoom", { detail: { min, max } }))
+      }
+      options.plugins.zoom.zoom = { ...options.plugins.zoom.zoom, onZoomComplete: ({ chart }) => dispatch(chart) }
+      options.plugins.zoom.pan = { ...options.plugins.zoom.pan, onPanComplete: ({ chart }) => dispatch(chart) }
+    }
+
     this.chart = new window.Chart(ctx, {
       type: this.typeValue || 'line',
       data: this.dataValue,
@@ -88,6 +97,7 @@ export default class extends Controller {
   resetZoom() {
     if (this.chart) {
       this.chart.resetZoom()
+      window.dispatchEvent(new CustomEvent("price-chart:zoom-reset"))
     }
   }
 

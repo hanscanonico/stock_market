@@ -36,5 +36,18 @@ IndicatorConfig::REGISTRY = {
     color_class_prefix: "ema-color-dot--",
     teaser_key: "gates.ema_teaser",
     upgrade_key: "gates.ema_upgrade"
+  ),
+  rsi: IndicatorConfig.new(
+    kind: :rsi,
+    abbr: "RSI",
+    builder: RsiDataBuilder,
+    pro_periods: [9, 14, 21, 25],
+    free_periods: [14],
+    select_ability: :select_rsi_period,
+    view_ability: :view_rsi,
+    i18n_namespace: "assets.show.rsi",
+    color_class_prefix: "rsi-color-dot--",
+    teaser_key: "gates.rsi_teaser",
+    upgrade_key: "gates.rsi_upgrade"
   )
 }.freeze

@@ -180,6 +180,9 @@ en:
       ema:
         title: "Exponential Moving Averages (EMA)"
         period_label: "EMA %{period}"
+      rsi:
+        title: "Relative Strength Index (RSI)"
+        period_label: "RSI %{period}"
       stats:
         latest_data: "Latest Data"
         price_statistics: "Price Statistics"
@@ -383,6 +386,8 @@ en:
     sma_upgrade: "Upgrade to Pro to choose any period and display multiple SMAs at once."
     ema_teaser: "Sign up to access technical analysis indicators like Exponential Moving Averages."
     ema_upgrade: "Upgrade to Pro to choose any period and display multiple EMAs at once."
+    rsi_teaser: "Sign up to access momentum indicators like RSI."
+    rsi_upgrade: "Upgrade to Pro to choose any RSI period and display multiple at once."
 
   flash:
     admin:

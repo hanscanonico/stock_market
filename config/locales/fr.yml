@@ -223,6 +223,9 @@ fr:
       ema:
         title: "Moyennes Mobiles Exponentielles (EMA)"
         period_label: "EMA %{period}"
+      rsi:
+        title: "Indice de Force Relative (RSI)"
+        period_label: "RSI %{period}"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -427,6 +430,8 @@ fr:
     sma_upgrade: "Passez à Pro pour choisir n'importe quelle période et afficher plusieurs SMA simultanément."
     ema_teaser: "Inscrivez-vous pour accéder aux indicateurs d'analyse technique comme les Moyennes Mobiles Exponentielles."
     ema_upgrade: "Passez à Pro pour choisir n'importe quelle période et afficher plusieurs EMA simultanément."
+    rsi_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme le RSI."
+    rsi_upgrade: "Passez à Pro pour choisir n'importe quelle période RSI et en afficher plusieurs simultanément."
 
   flash:
     admin:

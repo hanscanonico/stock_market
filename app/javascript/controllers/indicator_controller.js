@@ -9,12 +9,19 @@ export default class extends Controller {
   }
 
   datasetsValueChanged() {
-    if (this.hasStockChartOutlet) {
-      this.#applyDatasets()
-    }
+    this.#applyDatasets()
   }
 
   #applyDatasets() {
-    this.stockChartOutlet.replaceIndicatorDatasets(this.kindValue.toUpperCase(), this.datasetsValue)
+    if (this.kindValue === "rsi") {
+      this.dispatch("datasets-changed", {
+        detail: { datasets: this.datasetsValue },
+        target: document.body,
+        bubbles: true,
+        cancelable: false
+      })
+    } else if (this.hasStockChartOutlet) {
+      this.stockChartOutlet.replaceIndicatorDatasets(this.kindValue.toUpperCase(), this.datasetsValue)
+    }
   }
 }
