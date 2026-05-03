@@ -23,7 +23,7 @@ module IndicatorLoading
   def build_indicator_data(config, periods:, **)
     return { datasets: [], warmup_values: [] } if periods.empty? || @comparison_asset.present?
 
-    warmup = load_warmup(periods)
+    warmup = load_warmup(periods, extra: config.warmup_extra)
     warmup = convert_warmup(warmup)
     datasets = config.builder.call(
       asset_values: @converted_asset_values,
@@ -33,13 +33,13 @@ module IndicatorLoading
     { datasets: datasets, warmup_values: warmup }
   end
 
-  def load_warmup(periods)
+  def load_warmup(periods, extra: 0)
     return [] unless @start_date
 
     @asset.asset_values
           .where(date: ...@start_date)
           .order(date: :desc)
-          .limit(periods.max - 1)
+          .limit(periods.max - 1 + extra)
           .reverse
   end
 

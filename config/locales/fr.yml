@@ -226,6 +226,9 @@ fr:
       rsi:
         title: "Indice de Force Relative (RSI)"
         period_label: "RSI %{period}"
+      macd:
+        title: "MACD (12,26,9)"
+        period_label: "MACD (12,26,9)"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -432,6 +435,8 @@ fr:
     ema_upgrade: "Passez à Pro pour choisir n'importe quelle période et afficher plusieurs EMA simultanément."
     rsi_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme le RSI."
     rsi_upgrade: "Passez à Pro pour choisir n'importe quelle période RSI et en afficher plusieurs simultanément."
+    macd_teaser: "Inscrivez-vous pour accéder aux indicateurs de tendance comme le MACD."
+    macd_upgrade: "Passez à Pro pour débloquer le MACD et d'autres indicateurs avancés."
 
   flash:
     admin:

@@ -24,7 +24,13 @@
   </div>
   <div class="rsi-pane" hidden
        data-controller="rsi-chart">
+    <span class="pane-label">RSI</span>
     <canvas data-rsi-chart-target="canvas"></canvas>
+  </div>
+  <div class="macd-pane" hidden
+       data-controller="macd-chart">
+    <span class="pane-label">MACD (12,26,9)</span>
+    <canvas data-macd-chart-target="canvas"></canvas>
   </div>
   <%= local_assigns[:extra_controls] %>
 </div>

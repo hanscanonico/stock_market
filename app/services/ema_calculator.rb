@@ -10,8 +10,8 @@ class EmaCalculator
   end
 
   def call
-    warmup_closes = @warmup_values.map(&:close)
-    actual_closes = @asset_values.map(&:close)
+    warmup_closes = @warmup_values.map { |v| v.close.to_f }
+    actual_closes = @asset_values.map { |v| v.close.to_f }
     all_closes = warmup_closes + actual_closes
     offset = warmup_closes.length
 

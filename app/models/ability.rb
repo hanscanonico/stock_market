@@ -30,6 +30,7 @@ class Ability
     can :view_sma, :asset
     can :view_ema, :asset
     can :view_rsi, :asset
+    can :view_macd, :asset
     can :simulate, :investment
     can :manage, WatchlistItem, user_id: user.id
     can :manage, Holding, user_id: user.id
@@ -41,5 +42,6 @@ class Ability
     can :select_sma_period, :asset
     can :select_ema_period, :asset
     can :select_rsi_period, :asset
+    can :select_macd_period, :asset
   end
 end

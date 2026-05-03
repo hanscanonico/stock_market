@@ -13,8 +13,9 @@ export default class extends Controller {
   }
 
   #applyDatasets() {
-    if (this.kindValue === "rsi") {
-      this.dispatch("datasets-changed", {
+    const panedKinds = ["rsi", "macd"]
+    if (panedKinds.includes(this.kindValue)) {
+      this.dispatch(`${this.kindValue}-datasets-changed`, {
         detail: { datasets: this.datasetsValue },
         target: document.body,
         bubbles: true,

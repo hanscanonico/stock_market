@@ -139,6 +139,8 @@
   --color-rsi-21:  rgb(168, 85, 247);
   --color-rsi-25:  rgb(251, 146, 60);
 
+  --color-macd-26: rgb(59, 130, 246);
+
   /* ==========================================
    * GRADIENTS
    * ========================================== */
@@ -293,6 +295,7 @@
   --container-max-width-lg: 1600px;
   --navbar-height: 64px;
   --navbar-height-mobile: 56px;
+  --indicator-pane-height: 120px;
 
   /* ==========================================
    * COMPONENT TOKENS

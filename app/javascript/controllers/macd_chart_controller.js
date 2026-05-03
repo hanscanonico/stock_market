@@ -1,0 +1,123 @@
+import { Controller } from "@hotwired/stimulus"
+
+export default class extends Controller {
+  static targets = ["canvas"]
+
+  #zoomHandler = null
+  #resetHandler = null
+  #datasetsHandler = null
+
+  connect() {
+    this.#zoomHandler = this.#handlePriceChartZoom.bind(this)
+    this.#resetHandler = this.#handlePriceChartZoomReset.bind(this)
+    this.#datasetsHandler = this.#handleDatasetsChanged.bind(this)
+    window.addEventListener("price-chart:zoom", this.#zoomHandler)
+    window.addEventListener("price-chart:zoom-reset", this.#resetHandler)
+    document.body.addEventListener("indicator:macd-datasets-changed", this.#datasetsHandler)
+  }
+
+  disconnect() {
+    window.removeEventListener("price-chart:zoom", this.#zoomHandler)
+    window.removeEventListener("price-chart:zoom-reset", this.#resetHandler)
+    document.body.removeEventListener("indicator:macd-datasets-changed", this.#datasetsHandler)
+    if (this.chart) {
+      this.chart.destroy()
+      this.chart = null
+    }
+  }
+
+  #handleDatasetsChanged({ detail: { datasets } }) {
+    this.#replaceDatasets(datasets)
+  }
+
+  #replaceDatasets(datasets) {
+    if (datasets.length === 0) {
+      this.element.hidden = true
+      return
+    }
+
+    const labels = this.#getLabels()
+    const allDatasets = [this.#zeroRefDataset(labels.length), ...datasets]
+
+    if (!this.chart) {
+      this.#createChart(labels, allDatasets)
+    } else {
+      this.chart.data.labels = labels
+      this.chart.data.datasets = allDatasets
+      this.chart.update()
+    }
+
+    this.element.hidden = false
+  }
+
+  #getLabels() {
+    const el = document.querySelector("[data-controller~='stock-chart']")
+    if (!el) return []
+    return this.application.getControllerForElementAndIdentifier(el, "stock-chart")?.chart?.data?.labels || []
+  }
+
+  #createChart(labels, datasets) {
+    const ctx = this.canvasTarget.getContext("2d")
+    this.chart = new window.Chart(ctx, {
+      type: "bar",
+      data: { labels, datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            filter: (item) => !item.dataset.label.startsWith("_ref")
+          },
+          zoom: {
+            pan: { enabled: false },
+            zoom: { wheel: { enabled: false }, pinch: { enabled: false } }
+          }
+        },
+        scales: {
+          x: { display: false },
+          y: {
+            ticks: {
+              color: "rgba(0,0,0,0.5)",
+              font: { size: 10 }
+            },
+            grid: {
+              color: (context) => {
+                if (context.tick?.value === 0) return "rgba(100,100,100,0.4)"
+                return "rgba(0,0,0,0.05)"
+              }
+            }
+          }
+        }
+      }
+    })
+  }
+
+  #zeroRefDataset(length) {
+    return {
+      label: "_ref0",
+      type: "line",
+      data: Array(length).fill(0),
+      borderColor: "rgba(100,100,100,0.4)",
+      borderWidth: 1,
+      borderDash: [4, 4],
+      pointRadius: 0,
+      tension: 0,
+      fill: false
+    }
+  }
+
+  #handlePriceChartZoom({ detail: { min, max } }) {
+    if (this.chart?.zoomScale) {
+      this.chart.zoomScale("x", { min, max }, "none")
+    }
+  }
+
+  #handlePriceChartZoomReset() {
+    if (this.chart?.resetZoom) {
+      this.chart.resetZoom()
+    }
+  }
+}

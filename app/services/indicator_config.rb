@@ -7,8 +7,13 @@ IndicatorConfig = Struct.new(
   :i18n_namespace,
   :color_class_prefix,
   :teaser_key, :upgrade_key,
+  :warmup_extra,
   keyword_init: true
-)
+) do
+  def warmup_extra
+    self[:warmup_extra] || 0
+  end
+end
 
 IndicatorConfig::REGISTRY = {
   sma: IndicatorConfig.new(
@@ -49,5 +54,19 @@ IndicatorConfig::REGISTRY = {
     color_class_prefix: "rsi-color-dot--",
     teaser_key: "gates.rsi_teaser",
     upgrade_key: "gates.rsi_upgrade"
+  ),
+  macd: IndicatorConfig.new(
+    kind: :macd,
+    abbr: "MACD",
+    builder: MacdDataBuilder,
+    pro_periods: [26],
+    free_periods: [26],
+    select_ability: :select_macd_period,
+    view_ability: :view_macd,
+    i18n_namespace: "assets.show.macd",
+    color_class_prefix: "macd-color-dot--",
+    teaser_key: "gates.macd_teaser",
+    upgrade_key: "gates.macd_upgrade",
+    warmup_extra: 9
   )
 }.freeze

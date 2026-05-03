@@ -13,13 +13,13 @@ export default class extends Controller {
     this.#datasetsHandler = this.#handleDatasetsChanged.bind(this)
     window.addEventListener("price-chart:zoom", this.#zoomHandler)
     window.addEventListener("price-chart:zoom-reset", this.#resetHandler)
-    document.body.addEventListener("indicator:datasets-changed", this.#datasetsHandler)
+    document.body.addEventListener("indicator:rsi-datasets-changed", this.#datasetsHandler)
   }
 
   disconnect() {
     window.removeEventListener("price-chart:zoom", this.#zoomHandler)
     window.removeEventListener("price-chart:zoom-reset", this.#resetHandler)
-    document.body.removeEventListener("indicator:datasets-changed", this.#datasetsHandler)
+    document.body.removeEventListener("indicator:rsi-datasets-changed", this.#datasetsHandler)
     if (this.chart) {
       this.chart.destroy()
       this.chart = null

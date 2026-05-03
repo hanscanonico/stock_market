@@ -183,6 +183,9 @@ en:
       rsi:
         title: "Relative Strength Index (RSI)"
         period_label: "RSI %{period}"
+      macd:
+        title: "MACD (12,26,9)"
+        period_label: "MACD (12,26,9)"
       stats:
         latest_data: "Latest Data"
         price_statistics: "Price Statistics"
@@ -388,6 +391,8 @@ en:
     ema_upgrade: "Upgrade to Pro to choose any period and display multiple EMAs at once."
     rsi_teaser: "Sign up to access momentum indicators like RSI."
     rsi_upgrade: "Upgrade to Pro to choose any RSI period and display multiple at once."
+    macd_teaser: "Sign up to access trend-following indicators like MACD."
+    macd_upgrade: "Upgrade to Pro to unlock MACD and other advanced indicators."
 
   flash:
     admin:
