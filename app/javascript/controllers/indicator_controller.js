@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static values = { kind: String, datasets: Array }
+  static values = { kind: String, abbr: String, datasets: Array }
   static outlets = ["stock-chart"]
 
   stockChartOutletConnected() {
@@ -22,7 +22,7 @@ export default class extends Controller {
         cancelable: false
       })
     } else if (this.hasStockChartOutlet) {
-      this.stockChartOutlet.replaceIndicatorDatasets(this.kindValue.toUpperCase(), this.datasetsValue)
+      this.stockChartOutlet.replaceIndicatorDatasets(this.abbrValue, this.datasetsValue)
     }
   }
 }

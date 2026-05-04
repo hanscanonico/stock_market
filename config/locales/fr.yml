@@ -229,6 +229,9 @@ fr:
       macd:
         title: "MACD (12,26,9)"
         period_label: "MACD (12,26,9)"
+      bollinger_bands:
+        title: "Bandes de Bollinger"
+        period_label: "BB %{period}"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -437,6 +440,8 @@ fr:
     rsi_upgrade: "Passez à Pro pour choisir n'importe quelle période RSI et en afficher plusieurs simultanément."
     macd_teaser: "Inscrivez-vous pour accéder aux indicateurs de tendance comme le MACD."
     macd_upgrade: "Passez à Pro pour débloquer le MACD et d'autres indicateurs avancés."
+    bollinger_bands_teaser: "Inscrivez-vous pour accéder aux indicateurs de volatilité comme les Bandes de Bollinger."
+    bollinger_bands_upgrade: "Passez à Pro pour choisir n'importe quelle période et afficher plusieurs Bandes de Bollinger simultanément."
 
   flash:
     admin:

@@ -68,5 +68,18 @@ IndicatorConfig::REGISTRY = {
     teaser_key: "gates.macd_teaser",
     upgrade_key: "gates.macd_upgrade",
     warmup_extra: 9
+  ),
+  bollinger_bands: IndicatorConfig.new(
+    kind: :bollinger_bands,
+    abbr: "BB",
+    builder: BollingerBandsDataBuilder,
+    pro_periods: [10, 20, 50],
+    free_periods: [20],
+    select_ability: :select_bollinger_bands_period,
+    view_ability: :view_bollinger_bands,
+    i18n_namespace: "assets.show.bollinger_bands",
+    color_class_prefix: "bollinger_bands-color-dot--",
+    teaser_key: "gates.bollinger_bands_teaser",
+    upgrade_key: "gates.bollinger_bands_upgrade"
   )
 }.freeze
