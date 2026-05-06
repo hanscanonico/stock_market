@@ -23,7 +23,7 @@ module ChartDatasetHelper
         background: convert_to_background_color(border_color)
       }
     else
-      ChartOptionsBuilder.dataset_colors(type || :main)
+      ChartOptionsBuilderService.dataset_colors(type || :main)
     end
   end
 

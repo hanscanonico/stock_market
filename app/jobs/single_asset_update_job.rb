@@ -5,7 +5,7 @@ class SingleAssetUpdateJob < ApplicationJob
 
   def perform(symbol, name, category, locale = I18n.default_locale)
     I18n.with_locale(locale) do
-      asset = Assets::SingleSync.call(symbol: symbol, name: name, category: category)
+      asset = Assets::SingleSyncService.call(symbol: symbol, name: name, category: category)
       broadcast_row_success(asset)
     rescue StandardError => e
       Rails.logger.error "❌ SingleAssetUpdateJob failed for #{symbol}: #{e.message}"

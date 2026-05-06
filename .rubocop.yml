@@ -5,11 +5,17 @@ plugins:
 
 require:
   - ./lib/rubocop/cop/rspec/no_when_in_it
+  - ./lib/rubocop/cop/rails/service_class_suffix
 
 RSpec/NoWhenInIt:
   Enabled: true
   Include:
     - "spec/**/*"
+
+Rails/ServiceClassSuffix:
+  Enabled: true
+  Include:
+    - "app/services/**/*"
 
 # Target Ruby version
 AllCops:

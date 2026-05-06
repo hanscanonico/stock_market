@@ -17,12 +17,12 @@ RSpec.describe SingleAssetImportJob, type: :job do
       let(:asset) { create(:stock, symbol: symbol, name: name, last_synced_at: Time.current) }
 
       before do
-        allow(Assets::SingleSync).to receive(:call).and_return(asset)
+        allow(Assets::SingleSyncService).to receive(:call).and_return(asset)
       end
 
-      it "delegates to Assets::SingleSync with correct arguments" do
+      it "delegates to Assets::SingleSyncService with correct arguments" do
         described_class.perform_now(symbol, name, category)
-        expect(Assets::SingleSync).to have_received(:call).with(symbol: symbol, name: name, category: category)
+        expect(Assets::SingleSyncService).to have_received(:call).with(symbol: symbol, name: name, category: category)
       end
 
       it "broadcasts row update via Turbo Streams" do
@@ -44,7 +44,7 @@ RSpec.describe SingleAssetImportJob, type: :job do
 
     context "when SingleSync raises a StandardError" do
       before do
-        allow(Assets::SingleSync).to receive(:call).and_raise(StandardError, "Import failed")
+        allow(Assets::SingleSyncService).to receive(:call).and_raise(StandardError, "Import failed")
       end
 
       it "broadcasts error toast" do

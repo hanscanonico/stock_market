@@ -1,0 +1,68 @@
+# frozen_string_literal: true
+
+class ChartDataBuilderService
+  include Callable
+  include ChartDatasetHelper
+
+  def initialize(asset:, asset_values:, comparison_asset: nil, comparison_asset_values: nil)
+    @asset = asset
+    @asset_values = asset_values
+    @comparison_asset = comparison_asset
+    @comparison_asset_values = comparison_asset_values
+  end
+
+  def call
+    if @comparison_asset && @comparison_asset_values.present?
+      build_comparison_chart_data
+    else
+      build_single_asset_chart_data
+    end
+  end
+
+  private
+
+  def build_comparison_chart_data
+    filtered_data = filter_to_common_dates
+    labels = filtered_data[:dates].map { |date| date.strftime("%Y-%m-%d") }
+
+    main_pct       = normalize_to_percent(filtered_data[:main_prices])
+    comparison_pct = normalize_to_percent(filtered_data[:comparison_prices])
+
+    datasets = [
+      build_dataset(label: @asset.name, data: main_pct, type: :main),
+      build_dataset(label: @comparison_asset.name, data: comparison_pct, type: :comparison)
+    ]
+
+    { labels: labels, datasets: datasets }
+  end
+
+  def build_single_asset_chart_data
+    labels = @asset_values.map { |v| v.date.strftime("%Y-%m-%d") }
+    datasets = [
+      build_dataset(label: @asset.name, data: @asset_values.map(&:close), type: :main)
+    ]
+
+    { labels: labels, datasets: datasets }
+  end
+
+  def normalize_to_percent(prices)
+    first_price = prices.first
+    return prices.map { nil } if first_price.nil? || first_price.zero?
+
+    prices.map { |price| ((price.to_f / first_price) - 1) * 100 }
+  end
+
+  def filter_to_common_dates
+    main_by_date = @asset_values.index_by(&:date)
+    comparison_by_date = @comparison_asset_values.index_by(&:date)
+
+    common_dates = main_by_date.keys & comparison_by_date.keys
+    common_dates = common_dates.sort
+
+    {
+      dates: common_dates,
+      main_prices: common_dates.map { |date| main_by_date[date].close },
+      comparison_prices: common_dates.map { |date| comparison_by_date[date].close }
+    }
+  end
+end

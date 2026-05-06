@@ -46,7 +46,7 @@ class AssetValue < ApplicationRecord
   private
 
   def update_asset_cache
-    AssetCacheUpdater.call(asset)
+    AssetCacheUpdaterService.call(asset)
   end
 
   def prices_present?

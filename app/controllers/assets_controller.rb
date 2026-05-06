@@ -89,9 +89,9 @@ class AssetsController < ApplicationController
   def load_indicator_currency
     requested = show_params[:display_currency].to_s.upcase
     available = if @comparison_asset
-                  CurrencyConverter.available_common_currencies(@asset.currency, @comparison_asset.currency)
+                  CurrencyConverterService.available_common_currencies(@asset.currency, @comparison_asset.currency)
                 else
-                  CurrencyConverter.available_target_currencies(@asset.currency)
+                  CurrencyConverterService.available_target_currencies(@asset.currency)
                 end
     @display_currency = if @comparison_asset
                           comparison_was_active = show_params[:comparison_mode] == "1"
@@ -102,7 +102,7 @@ class AssetsController < ApplicationController
   end
 
   def convert_indicator_main_values
-    @converted_asset_values = CurrencyConverter.call(
+    @converted_asset_values = CurrencyConverterService.call(
       asset_values: @asset_values, source_currency: @asset.currency,
       target_currency: @display_currency || @asset.currency, start_date: @start_date, end_date: @end_date
     )
@@ -159,9 +159,9 @@ class AssetsController < ApplicationController
     requested = show_params[:display_currency].to_s.upcase
 
     available = if @comparison_asset
-                  CurrencyConverter.available_common_currencies(@asset.currency, @comparison_asset.currency)
+                  CurrencyConverterService.available_common_currencies(@asset.currency, @comparison_asset.currency)
                 else
-                  CurrencyConverter.available_target_currencies(@asset.currency)
+                  CurrencyConverterService.available_target_currencies(@asset.currency)
                 end
 
     @display_currency = if @comparison_asset
@@ -180,20 +180,20 @@ class AssetsController < ApplicationController
   end
 
   def convert_all_values
-    @converted_asset_values = CurrencyConverter.call(
+    @converted_asset_values = CurrencyConverterService.call(
       asset_values: @asset_values, source_currency: @asset.currency,
       target_currency: @display_currency || @asset.currency, start_date: @start_date, end_date: @end_date
     )
     return unless @comparison_asset && @comparison_asset_values.present?
 
-    @converted_comparison_values = CurrencyConverter.call(
+    @converted_comparison_values = CurrencyConverterService.call(
       asset_values: @comparison_asset_values, source_currency: @comparison_asset.currency,
       target_currency: @display_currency || @comparison_asset.currency, start_date: @start_date, end_date: @end_date
     )
   end
 
   def build_chart_data
-    @chart_data = ChartDataBuilder.call(
+    @chart_data = ChartDataBuilderService.call(
       asset: @asset,
       asset_values: @converted_asset_values,
       comparison_asset: @comparison_asset,
@@ -209,7 +209,7 @@ class AssetsController < ApplicationController
                      unit = ApplicationHelper::CURRENCY_UNITS.fetch(@display_currency, @display_currency)
                      "Price (#{unit})"
                    end
-    @chart_options = ChartOptionsBuilder.call(
+    @chart_options = ChartOptionsBuilderService.call(
       type: :stock_price,
       title: title,
       y_axis_label: y_axis_label,
@@ -227,7 +227,7 @@ class AssetsController < ApplicationController
   def build_comparison_stats_if_needed
     return unless @comparison_asset && @converted_comparison_values.present?
 
-    @comparison_stats = AssetComparisonStatsCalculator.call(
+    @comparison_stats = AssetComparisonStatsCalculatorService.call(
       main_asset_values: @converted_asset_values,
       comparison_asset_values: @converted_comparison_values
     )
@@ -236,6 +236,6 @@ class AssetsController < ApplicationController
   def build_price_statistics
     return unless @converted_asset_values.size > 1
 
-    @price_stats = PriceStatsCalculator.call(@converted_asset_values)
+    @price_stats = PriceStatsCalculatorService.call(@converted_asset_values)
   end
 end

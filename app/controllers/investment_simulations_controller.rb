@@ -79,7 +79,7 @@ class InvestmentSimulationsController < ApplicationController
   end
 
   def chart_options
-    ChartOptionsBuilder.call(
+    ChartOptionsBuilderService.call(
       type: :investment_simulation,
       title: chart_title,
       y_axis_label: "Amount ($)",
@@ -108,7 +108,7 @@ class InvestmentSimulationsController < ApplicationController
   end
 
   def run_simulation
-    main_result = InvestmentSimulationCalculator.call(
+    main_result = InvestmentSimulationCalculatorService.call(
       asset: @asset,
       amount: @amount,
       start_date: @start_date,
@@ -117,7 +117,7 @@ class InvestmentSimulationsController < ApplicationController
     )
 
     @result = if @comparison_asset && main_result
-                InvestmentSimulationComparison.call(
+                InvestmentSimulationComparisonService.call(
                   main_result: main_result,
                   comparison_asset: @comparison_asset,
                   amount: @amount,

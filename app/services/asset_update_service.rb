@@ -112,7 +112,7 @@ class AssetUpdateService
 
   def import_csv_data(file_path)
     Rails.logger.info "📊 Importing data from #{file_path}"
-    AssetImporters::CsvImporter.call(
+    AssetImporters::CsvImporterService.call(
       file_path: file_path,
       symbol: @asset.symbol,
       name: @asset.name,

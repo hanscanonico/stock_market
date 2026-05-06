@@ -8,7 +8,7 @@ namespace :assets do
     total_count = 0
     Asset.asset_classes.each do |asset_class|
       asset_class.find_each do |asset|
-        AssetCacheUpdater.call(asset)
+        AssetCacheUpdaterService.call(asset)
         print "."
         total_count += 1
       end

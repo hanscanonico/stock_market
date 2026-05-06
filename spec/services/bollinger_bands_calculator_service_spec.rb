@@ -1,0 +1,107 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe BollingerBandsCalculatorService do
+  describe ".call" do
+    def build_values(closes)
+      closes.map.with_index do |close, i|
+        instance_double("AssetValue", close: close, date: i.days.ago.to_date)
+      end
+    end
+
+    context "during warmup period" do
+      it "returns nil for the first period - 1 entries" do
+        values = build_values([10, 20, 30, 40])
+        result = described_class.call(asset_values: values, period: 3)
+
+        expect(result[0]).to be_nil
+        expect(result[1]).to be_nil
+      end
+    end
+
+    context "middle band equals SMA" do
+      it "computes middle band as the rolling average" do
+        values = build_values([10, 20, 30, 40])
+        result = described_class.call(asset_values: values, period: 3)
+
+        expect(result[2][:middle]).to be_within(0.001).of(20.0)
+        expect(result[3][:middle]).to be_within(0.001).of(30.0)
+      end
+    end
+
+    context "upper and lower bands" do
+      it "places upper band above and lower band below the middle" do
+        values = build_values([10, 20, 30, 40, 50])
+        result = described_class.call(asset_values: values, period: 3)
+
+        non_nil = result.compact
+        non_nil.each do |band|
+          expect(band[:upper]).to be > band[:middle]
+          expect(band[:lower]).to be < band[:middle]
+        end
+      end
+
+      it "offsets upper and lower by 2 standard deviations" do
+        values = build_values([10, 20, 30])
+        result = described_class.call(asset_values: values, period: 3)
+        band = result[2]
+
+        mean = 20.0
+        variance = (((10 - mean)**2) + ((20 - mean)**2) + ((30 - mean)**2)) / 3.0
+        stddev = Math.sqrt(variance)
+
+        expect(band[:upper]).to be_within(0.001).of(mean + (2 * stddev))
+        expect(band[:lower]).to be_within(0.001).of(mean - (2 * stddev))
+      end
+    end
+
+    context "with constant prices" do
+      it "produces zero-width bands (stddev = 0)" do
+        values = build_values([100, 100, 100])
+        result = described_class.call(asset_values: values, period: 3)
+        band = result[2]
+
+        expect(band[:upper]).to be_within(0.001).of(100.0)
+        expect(band[:middle]).to be_within(0.001).of(100.0)
+        expect(band[:lower]).to be_within(0.001).of(100.0)
+      end
+    end
+
+    context "with warmup_values" do
+      it "returns the same length as asset_values" do
+        warmup = build_values([10, 20, 30, 40, 50])
+        values = build_values([60, 70, 80])
+        result = described_class.call(asset_values: values, period: 3, warmup_values: warmup)
+
+        expect(result.length).to eq(values.length)
+      end
+
+      it "produces non-nil first value given sufficient warmup" do
+        warmup = build_values([10, 20, 30])
+        values = build_values([40, 50])
+        result = described_class.call(asset_values: values, period: 3, warmup_values: warmup)
+
+        expect(result.first).not_to be_nil
+        expect(result.first).to have_key(:middle)
+      end
+
+      it "falls back to nil for insufficient warmup" do
+        warmup = build_values([10])
+        values = build_values([20, 30])
+        result = described_class.call(asset_values: values, period: 3, warmup_values: warmup)
+
+        expect(result.first).to be_nil
+        expect(result.last).not_to be_nil
+      end
+    end
+
+    context "with empty input" do
+      it "returns an empty array" do
+        result = described_class.call(asset_values: [], period: 20)
+
+        expect(result).to eq([])
+      end
+    end
+  end
+end

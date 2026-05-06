@@ -24,7 +24,7 @@ IndicatorConfig::REGISTRY = {
   sma: IndicatorConfig.new(
     kind: :sma,
     abbr: "SMA",
-    builder: SmaDataBuilder,
+    builder: SmaDataBuilderService,
     pro_periods: [20, 50, 100, 200],
     free_periods: [50],
     select_ability: :select_sma_period,
@@ -37,7 +37,7 @@ IndicatorConfig::REGISTRY = {
   ema: IndicatorConfig.new(
     kind: :ema,
     abbr: "EMA",
-    builder: EmaDataBuilder,
+    builder: EmaDataBuilderService,
     pro_periods: [20, 50, 100, 200],
     free_periods: [50],
     select_ability: :select_ema_period,
@@ -50,7 +50,7 @@ IndicatorConfig::REGISTRY = {
   rsi: IndicatorConfig.new(
     kind: :rsi,
     abbr: "RSI",
-    builder: RsiDataBuilder,
+    builder: RsiDataBuilderService,
     pro_periods: [9, 14, 21, 25],
     free_periods: [14],
     select_ability: :select_rsi_period,
@@ -64,7 +64,7 @@ IndicatorConfig::REGISTRY = {
   macd: IndicatorConfig.new(
     kind: :macd,
     abbr: "MACD",
-    builder: MacdDataBuilder,
+    builder: MacdDataBuilderService,
     pro_periods: [26],
     free_periods: [26],
     select_ability: :select_macd_period,
@@ -79,7 +79,7 @@ IndicatorConfig::REGISTRY = {
   bollinger_bands: IndicatorConfig.new(
     kind: :bollinger_bands,
     abbr: "BB",
-    builder: BollingerBandsDataBuilder,
+    builder: BollingerBandsDataBuilderService,
     pro_periods: [10, 20, 50],
     free_periods: [20],
     select_ability: :select_bollinger_bands_period,
@@ -92,7 +92,7 @@ IndicatorConfig::REGISTRY = {
   stochastic: IndicatorConfig.new(
     kind: :stochastic,
     abbr: "Stoch",
-    builder: StochasticDataBuilder,
+    builder: StochasticDataBuilderService,
     pro_periods: [5, 9, 14, 21],
     free_periods: [14],
     select_ability: :select_stochastic_period,

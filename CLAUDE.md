@@ -37,6 +37,8 @@ class MyService
 end
 ```
 
+**Naming**: Every service class must end in `Service` (e.g. `EmaDataBuilderService`, `Assets::BulkSyncService`). Enforced by the custom `Rails/ServiceClassSuffix` RuboCop cop. Non-Callable files in `app/services/` (config/value objects, concerns) are exempt.
+
 ## Authentication & Authorization
 - **Devise** for authentication (with confirmable)
 - **CanCanCan** for authorization

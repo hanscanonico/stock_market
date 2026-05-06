@@ -12,6 +12,6 @@ class StripeWebhookJob < ApplicationJob
     event = Stripe::Event.construct_from(JSON.parse(event_json, symbolize_names: true))
     return unless HANDLED_EVENTS.include?(event.type)
 
-    StripeSubscriptionHandler.call(event)
+    StripeSubscriptionHandlerService.call(event)
   end
 end

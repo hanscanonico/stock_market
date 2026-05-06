@@ -5,7 +5,7 @@ module Admin
     before_action :set_asset, only: %i[edit update destroy]
 
     def index
-      builder = Admin::AssetsIndexBuilder.call(
+      builder = Admin::AssetsIndexBuilderService.call(
         category_filter: params[:category],
         search_query: params[:search]
       )
