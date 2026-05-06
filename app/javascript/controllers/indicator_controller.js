@@ -1,7 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static values = { kind: String, abbr: String, datasets: Array }
+  static values = { kind: String, abbr: String, paned: Boolean, datasets: Array }
   static outlets = ["stock-chart"]
 
   stockChartOutletConnected() {
@@ -13,8 +13,7 @@ export default class extends Controller {
   }
 
   #applyDatasets() {
-    const panedKinds = ["rsi", "macd"]
-    if (panedKinds.includes(this.kindValue)) {
+    if (this.panedValue) {
       this.dispatch(`${this.kindValue}-datasets-changed`, {
         detail: { datasets: this.datasetsValue },
         target: document.body,

@@ -420,6 +420,36 @@ button.category-pill {
 .bollinger_bands-color-dot--20 { background-color: var(--color-bb-20); }
 .bollinger_bands-color-dot--50 { background-color: var(--color-bb-50); }
 
+/* Stochastic Controls */
+.stochastic-controls {
+  background: var(--color-bg-primary);
+  border: var(--border-width-1) solid var(--color-border-light);
+  border-radius: var(--card-border-radius);
+  padding: var(--space-4) var(--space-5);
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.stochastic-toggle {
+  cursor: pointer;
+  user-select: none;
+}
+
+.stochastic-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stochastic-color-dot--5  { background-color: var(--color-stochastic-5); }
+.stochastic-color-dot--9  { background-color: var(--color-stochastic-9); }
+.stochastic-color-dot--14 { background-color: var(--color-stochastic-14); }
+.stochastic-color-dot--21 { background-color: var(--color-stochastic-21); }
+
 /* Indicator Sub-Panes */
 .pane-label {
   position: absolute;
@@ -452,6 +482,18 @@ button.category-pill {
 }
 
 .macd-pane canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.stochastic-pane {
+  position: relative;
+  border-top: var(--border-width-1) solid var(--color-border-light);
+  padding: var(--space-4) var(--space-8);
+  height: var(--indicator-pane-height);
+}
+
+.stochastic-pane canvas {
   width: 100% !important;
   height: 100% !important;
 }

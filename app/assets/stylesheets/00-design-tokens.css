@@ -145,6 +145,11 @@
   --color-bb-20: rgb(245, 158, 11);
   --color-bb-50: rgb(139, 92, 246);
 
+  --color-stochastic-5:  rgb(239, 68, 68);
+  --color-stochastic-9:  rgb(14, 165, 233);
+  --color-stochastic-14: rgb(168, 85, 247);
+  --color-stochastic-21: rgb(251, 146, 60);
+
   /* ==========================================
    * GRADIENTS
    * ========================================== */

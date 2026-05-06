@@ -232,6 +232,9 @@ fr:
       bollinger_bands:
         title: "Bandes de Bollinger"
         period_label: "BB %{period}"
+      stochastic:
+        title: "Oscillateur Stochastique (%K / %D)"
+        period_label: "Stoch %{period}"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -442,6 +445,8 @@ fr:
     macd_upgrade: "Passez à Pro pour débloquer le MACD et d'autres indicateurs avancés."
     bollinger_bands_teaser: "Inscrivez-vous pour accéder aux indicateurs de volatilité comme les Bandes de Bollinger."
     bollinger_bands_upgrade: "Passez à Pro pour choisir n'importe quelle période et afficher plusieurs Bandes de Bollinger simultanément."
+    stochastic_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme l'Oscillateur Stochastique."
+    stochastic_upgrade: "Passez à Pro pour choisir n'importe quelle période stochastique et en afficher plusieurs simultanément."
 
   flash:
     admin:

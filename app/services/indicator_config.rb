@@ -8,10 +8,15 @@ IndicatorConfig = Struct.new(
   :color_class_prefix,
   :teaser_key, :upgrade_key,
   :warmup_extra,
+  :paned,
   keyword_init: true
 ) do
   def warmup_extra
     self[:warmup_extra] || 0
+  end
+
+  def paned?
+    self[:paned] || false
   end
 end
 
@@ -53,7 +58,8 @@ IndicatorConfig::REGISTRY = {
     i18n_namespace: "assets.show.rsi",
     color_class_prefix: "rsi-color-dot--",
     teaser_key: "gates.rsi_teaser",
-    upgrade_key: "gates.rsi_upgrade"
+    upgrade_key: "gates.rsi_upgrade",
+    paned: true
   ),
   macd: IndicatorConfig.new(
     kind: :macd,
@@ -67,7 +73,8 @@ IndicatorConfig::REGISTRY = {
     color_class_prefix: "macd-color-dot--",
     teaser_key: "gates.macd_teaser",
     upgrade_key: "gates.macd_upgrade",
-    warmup_extra: 9
+    warmup_extra: 9,
+    paned: true
   ),
   bollinger_bands: IndicatorConfig.new(
     kind: :bollinger_bands,
@@ -81,5 +88,20 @@ IndicatorConfig::REGISTRY = {
     color_class_prefix: "bollinger_bands-color-dot--",
     teaser_key: "gates.bollinger_bands_teaser",
     upgrade_key: "gates.bollinger_bands_upgrade"
+  ),
+  stochastic: IndicatorConfig.new(
+    kind: :stochastic,
+    abbr: "Stoch",
+    builder: StochasticDataBuilder,
+    pro_periods: [5, 9, 14, 21],
+    free_periods: [14],
+    select_ability: :select_stochastic_period,
+    view_ability: :view_stochastic,
+    i18n_namespace: "assets.show.stochastic",
+    color_class_prefix: "stochastic-color-dot--",
+    teaser_key: "gates.stochastic_teaser",
+    upgrade_key: "gates.stochastic_upgrade",
+    warmup_extra: 4,
+    paned: true
   )
 }.freeze

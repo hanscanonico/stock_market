@@ -57,7 +57,7 @@ class AssetsController < ApplicationController
     indicator_period_params = IndicatorConfig::REGISTRY.keys.each_with_object({}) do |kind, h|
       h["#{kind}_periods"] = []
     end
-    params.permit(:symbol, :start_date, :end_date, :compare_with, :display_currency, :comparison_mode,
+    params.permit(:symbol, :kind, :start_date, :end_date, :compare_with, :display_currency, :comparison_mode,
                   **indicator_period_params)
   end
 

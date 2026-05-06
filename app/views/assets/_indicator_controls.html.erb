@@ -3,6 +3,7 @@
        data-controller="indicator"
        data-indicator-kind-value="<%= config.kind %>"
        data-indicator-abbr-value="<%= config.abbr %>"
+       data-indicator-paned-value="<%= config.paned? %>"
        data-indicator-datasets-value="<%= datasets.to_json %>"
        data-indicator-stock-chart-outlet='[data-controller~="stock-chart"]'>
     <h6 class="stat-title"><%= t("#{config.i18n_namespace}.title") %></h6>
