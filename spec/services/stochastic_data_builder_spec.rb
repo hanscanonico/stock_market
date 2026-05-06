@@ -62,7 +62,7 @@ RSpec.describe StochasticDataBuilder do
       end
 
       it "assigns distinct labels across all datasets" do
-        labels = result.map { |ds| ds[:label] }
+        labels = result.pluck(:label)
         expect(labels.uniq.length).to eq(8)
       end
     end
