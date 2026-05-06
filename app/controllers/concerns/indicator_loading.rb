@@ -49,7 +49,7 @@ module IndicatorLoading
     target = @display_currency || @asset.currency
     return warmup if target == @asset.currency
 
-    CurrencyConverterService.call(
+    Currencies::ConverterService.call(
       asset_values: warmup,
       source_currency: @asset.currency,
       target_currency: target,

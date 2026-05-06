@@ -17,7 +17,8 @@
 - **Pagination**: Use `Pagy` - `@pagy, @records = pagy(scope)`
 
 ## Code Organization
-- **Services** (`app/services/`): Business logic with `self.call` pattern
+- **Services** (`app/services/`): Business logic with `self.call` pattern, organized in domain namespaces (e.g. `Assets::`, `Charts::`, `Currencies::`, `Indicators::`, `Investments::`)
+- **Models** (`app/models/`): ActiveRecord models and plain Ruby domain objects (value objects, config structs)
 - **Concerns**: Model concerns in `app/models/concerns/`, service concerns in `app/services/concerns/`
 
 ### Service Pattern
@@ -37,7 +38,7 @@ class MyService
 end
 ```
 
-**Naming**: Every service class must end in `Service` (e.g. `EmaDataBuilderService`, `Assets::BulkSyncService`). Enforced by the custom `Rails/ServiceClassSuffix` RuboCop cop. Non-Callable files in `app/services/` (config/value objects, concerns) are exempt.
+**Naming**: Every service class must end in `Service` (e.g. `Assets::BulkSyncService`, `Indicators::EmaDataBuilderService`). Enforced by the custom `Rails/ServiceClassSuffix` RuboCop cop. Concerns in `app/services/concerns/` are exempt. Plain Ruby domain objects (value objects, config structs) belong in `app/models/`, not `app/services/`.
 
 ## Authentication & Authorization
 - **Devise** for authentication (with confirmable)

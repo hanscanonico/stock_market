@@ -11,7 +11,7 @@ RSpec.describe Assets::BulkSyncService, type: :service do
       let!(:synced_stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", last_synced_at: 1.day.ago) }
       let!(:unsynced_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.") }
 
-      before { allow(AssetUpdateService).to receive(:call) }
+      before { allow(Assets::UpdateService).to receive(:call) }
 
       it "only processes assets that have last_synced_at set" do
         described_class.call(category: nil, only_synced: true, &capture_block)
@@ -19,9 +19,9 @@ RSpec.describe Assets::BulkSyncService, type: :service do
         expect(yielded_results.pluck(:symbol)).not_to include("MSFT")
       end
 
-      it "calls AssetUpdateService for each synced asset" do
+      it "calls Assets::UpdateService for each synced asset" do
         described_class.call(category: nil, only_synced: true, &capture_block)
-        expect(AssetUpdateService).to have_received(:call).with(synced_stock)
+        expect(Assets::UpdateService).to have_received(:call).with(synced_stock)
       end
 
       it "updates last_synced_at on success" do
@@ -65,7 +65,7 @@ RSpec.describe Assets::BulkSyncService, type: :service do
           asset = create(:stock, symbol: symbol, name: name)
           { asset: asset, newly_created: true }
         end
-        allow(AssetUpdateService).to receive(:call)
+        allow(Assets::UpdateService).to receive(:call)
       end
 
       it "uses Asset.all_defined_symbols" do
@@ -73,9 +73,9 @@ RSpec.describe Assets::BulkSyncService, type: :service do
         expect(Asset).to have_received(:all_defined_symbols)
       end
 
-      it "calls AssetUpdateService for each item" do
+      it "calls Assets::UpdateService for each item" do
         described_class.call(category: nil, only_synced: false, &capture_block)
-        expect(AssetUpdateService).to have_received(:call).twice
+        expect(Assets::UpdateService).to have_received(:call).twice
       end
 
       it "updates last_synced_at on success" do
@@ -116,7 +116,7 @@ RSpec.describe Assets::BulkSyncService, type: :service do
       context "when an item fails" do
         before do
           @call_count = 0
-          allow(AssetUpdateService).to receive(:call) do
+          allow(Assets::UpdateService).to receive(:call) do
             @call_count += 1
             raise StandardError, "Update failed" if @call_count == 1
           end
@@ -162,7 +162,7 @@ RSpec.describe Assets::BulkSyncService, type: :service do
             asset = Stock.find_by(symbol: symbol) || create(:stock, symbol: symbol, name: "New")
             { asset: asset, newly_created: asset.symbol != "AAPL" }
           end
-          allow(AssetUpdateService).to receive(:call).and_raise(StandardError, "Failed")
+          allow(Assets::UpdateService).to receive(:call).and_raise(StandardError, "Failed")
         end
 
         it "does not destroy the existing asset" do

@@ -12,10 +12,11 @@ class HoldingsController < ApplicationController
       @selected_currency = @available_currencies.first
     end
 
-    rates = CurrencyConverterService.rates_to(@selected_currency, @available_currencies)
+    rates = Currencies::ConverterService.rates_to(@selected_currency, @available_currencies)
     @pagy, @holdings = pagy(current_user.holdings.includes(:asset))
-    @summary = PortfolioCalculatorService.call(holdings: all_holdings, display_currency: @selected_currency,
-                                               rates: rates)
+    @summary = Investments::PortfolioCalculatorService.call(
+      holdings: all_holdings, display_currency: @selected_currency, rates: rates
+    )
   end
 
   def new

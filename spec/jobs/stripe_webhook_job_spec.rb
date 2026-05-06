@@ -20,22 +20,22 @@ RSpec.describe StripeWebhookJob, type: :job do
   ]
 
   handled_events.each do |event_type|
-    it "calls StripeSubscriptionHandlerService for #{event_type}" do
+    it "calls Billing::SubscriptionHandlerService for #{event_type}" do
       event_json = JSON.generate({ id: "evt_test", type: event_type, data: { object: {} } })
-      allow(StripeSubscriptionHandlerService).to receive(:call)
+      allow(Billing::SubscriptionHandlerService).to receive(:call)
 
       described_class.new.perform(event_json)
 
-      expect(StripeSubscriptionHandlerService).to have_received(:call)
+      expect(Billing::SubscriptionHandlerService).to have_received(:call)
     end
   end
 
   it "does not call handler for unhandled events" do
     event_json = JSON.generate({ id: "evt_test", type: "payment_intent.created", data: { object: {} } })
-    allow(StripeSubscriptionHandlerService).to receive(:call)
+    allow(Billing::SubscriptionHandlerService).to receive(:call)
 
     described_class.new.perform(event_json)
 
-    expect(StripeSubscriptionHandlerService).not_to have_received(:call)
+    expect(Billing::SubscriptionHandlerService).not_to have_received(:call)
   end
 end

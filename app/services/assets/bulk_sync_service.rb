@@ -43,7 +43,7 @@ module Assets
       asset = nil
 
       asset, newly_created = resolve_asset(item)
-      AssetUpdateService.call(asset)
+      Assets::UpdateService.call(asset)
       asset.update_column(:last_synced_at, Time.current) # rubocop:disable Rails/SkipsModelValidations
       Rails.logger.info "✅ Successfully updated #{asset.symbol}"
       yield_result(asset: asset, symbol: asset.symbol, name: asset.name,

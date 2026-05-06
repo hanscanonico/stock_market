@@ -33,7 +33,7 @@ module AssetImporters
       bulk_insert(rows)
 
       # insert_all! bypasses callbacks and counter_cache — update both once
-      AssetCacheUpdaterService.call(@asset)
+      Assets::CacheUpdaterService.call(@asset)
       @asset.class.reset_counters(@asset.id, :asset_values)
     end
 

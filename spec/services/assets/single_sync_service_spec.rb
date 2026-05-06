@@ -13,7 +13,7 @@ RSpec.describe Assets::SingleSyncService, type: :service do
 
       before do
         allow(Assets::AssetResolverService).to receive(:call).and_return({ asset: asset, newly_created: false })
-        allow(AssetUpdateService).to receive(:call)
+        allow(Assets::UpdateService).to receive(:call)
       end
 
       it "returns the asset" do
@@ -21,9 +21,9 @@ RSpec.describe Assets::SingleSyncService, type: :service do
         expect(result).to eq(asset)
       end
 
-      it "calls AssetUpdateService with the asset" do
+      it "calls Assets::UpdateService with the asset" do
         described_class.call(symbol: symbol, name: name, category: category)
-        expect(AssetUpdateService).to have_received(:call).with(asset)
+        expect(Assets::UpdateService).to have_received(:call).with(asset)
       end
 
       it "updates last_synced_at" do
@@ -38,7 +38,7 @@ RSpec.describe Assets::SingleSyncService, type: :service do
           built_asset = create(:stock, symbol: symbol, name: name)
           { asset: built_asset, newly_created: true }
         end
-        allow(AssetUpdateService).to receive(:call).and_raise(StandardError, "Download failed")
+        allow(Assets::UpdateService).to receive(:call).and_raise(StandardError, "Download failed")
       end
 
       it "destroys the newly created record" do
@@ -61,7 +61,7 @@ RSpec.describe Assets::SingleSyncService, type: :service do
 
       before do
         allow(Assets::AssetResolverService).to receive(:call).and_return({ asset: existing_stock, newly_created: false })
-        allow(AssetUpdateService).to receive(:call).and_raise(StandardError, "Download failed")
+        allow(Assets::UpdateService).to receive(:call).and_raise(StandardError, "Download failed")
       end
 
       it "does not destroy the existing record" do
