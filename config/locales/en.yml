@@ -520,7 +520,7 @@ en:
               too_long: "Password is too long (maximum %{count} characters)"
             password_confirmation:
               confirmation: "Passwords don't match"
-        asset_value:
+        assets/value:
           attributes:
             date:
               future: "cannot be in the future"

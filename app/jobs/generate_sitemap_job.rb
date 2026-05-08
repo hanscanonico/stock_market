@@ -8,7 +8,7 @@ class GenerateSitemapJob < ApplicationJob
   SITE_URL = "https://vantage-ledger.com"
 
   def perform
-    symbols = AllAsset.pluck(:symbol)
+    symbols = Assets::All.pluck(:symbol)
     xml = build_sitemap(symbols)
     Rails.public_path.join("sitemap.xml").write(xml)
     Rails.logger.info("Sitemap generated with #{symbols.size} asset URLs")

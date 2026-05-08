@@ -5,17 +5,17 @@ class DatabasePrewarmJob < ApplicationJob
 
   def perform
     # Index page (ordered by symbol) + show/simulation dropdowns (ordered by name)
-    AllAsset.order(:symbol).load
-    AllAsset.order(:name).load
+    Assets::All.order(:symbol).load
+    Assets::All.order(:name).load
 
     # Index page category filter tabs
-    AllAsset::CATEGORIES.each { |category| AllAsset.by_type(category).load }
+    Assets::All::CATEGORIES.each { |category| Assets::All.by_type(category).load }
 
-    # Concrete asset tables (covers Asset.find_by_symbol!)
-    Asset.asset_classes.each { |klass| klass.all.load }
+    # Concrete asset tables (covers Assets::Base.find_by_symbol!)
+    Assets::Base.asset_classes.each { |klass| klass.all.load }
 
     # Guest default: 1 year of history (up from 30 days)
-    AssetValue.where(date: 1.year.ago.to_date..).load
+    Assets::Value.where(date: 1.year.ago.to_date..).load
 
     Rails.logger.info("[DatabasePrewarmJob] Pre-warm complete")
   end

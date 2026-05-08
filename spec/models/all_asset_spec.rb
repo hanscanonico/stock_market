@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe AllAsset, type: :model do
+RSpec.describe Assets::All, type: :model do
   describe "#to_asset" do
     it "resolves to the concrete asset for a valid type" do
       stock = create(:stock)

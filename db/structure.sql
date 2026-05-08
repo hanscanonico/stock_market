@@ -9,6 +9,13 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
+--
+-- Name: public; Type: SCHEMA; Schema: -; Owner: -
+--
+
+-- *not* creating schema, since initdb creates it
+
+
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
@@ -189,7 +196,7 @@ CREATE TABLE public.stocks (
 
 CREATE VIEW public.all_assets AS
  SELECT stocks.id,
-    'Stock'::text AS asset_type,
+    'Assets::Stock'::text AS asset_type,
     stocks.symbol,
     stocks.name,
     stocks.custom_name,
@@ -205,7 +212,7 @@ CREATE VIEW public.all_assets AS
    FROM public.stocks
 UNION ALL
  SELECT cryptos.id,
-    'Crypto'::text AS asset_type,
+    'Assets::Crypto'::text AS asset_type,
     cryptos.symbol,
     cryptos.name,
     cryptos.custom_name,
@@ -221,7 +228,7 @@ UNION ALL
    FROM public.cryptos
 UNION ALL
  SELECT indexes.id,
-    'Index'::text AS asset_type,
+    'Assets::Index'::text AS asset_type,
     indexes.symbol,
     indexes.name,
     indexes.custom_name,
@@ -237,7 +244,7 @@ UNION ALL
    FROM public.indexes
 UNION ALL
  SELECT foreign_exchanges.id,
-    'ForeignExchange'::text AS asset_type,
+    'Assets::ForeignExchange'::text AS asset_type,
     foreign_exchanges.symbol,
     foreign_exchanges.name,
     foreign_exchanges.custom_name,
@@ -253,7 +260,7 @@ UNION ALL
    FROM public.foreign_exchanges
 UNION ALL
  SELECT commodities.id,
-    'Commodity'::text AS asset_type,
+    'Assets::Commodity'::text AS asset_type,
     commodities.symbol,
     commodities.name,
     commodities.custom_name,
@@ -269,7 +276,7 @@ UNION ALL
    FROM public.commodities
 UNION ALL
  SELECT interest_rates.id,
-    'InterestRate'::text AS asset_type,
+    'Assets::InterestRate'::text AS asset_type,
     interest_rates.symbol,
     interest_rates.name,
     interest_rates.custom_name,
@@ -285,7 +292,7 @@ UNION ALL
    FROM public.interest_rates
 UNION ALL
  SELECT bonds.id,
-    'Bond'::text AS asset_type,
+    'Assets::Bond'::text AS asset_type,
     bonds.symbol,
     bonds.name,
     bonds.custom_name,
@@ -301,7 +308,7 @@ UNION ALL
    FROM public.bonds
 UNION ALL
  SELECT etfs.id,
-    'Etf'::text AS asset_type,
+    'Assets::Etf'::text AS asset_type,
     etfs.symbol,
     etfs.name,
     etfs.custom_name,
@@ -1201,6 +1208,7 @@ ALTER TABLE ONLY public.holdings
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260508204224'),
 ('20260322000001'),
 ('20260321230511'),
 ('20260315000001'),
@@ -1226,6 +1234,5 @@ INSERT INTO "schema_migrations" (version) VALUES
 ('20251207161830'),
 ('20251101175903'),
 ('20250815182717'),
-('20250815182714'),
-('1');
+('20250815182714');
 

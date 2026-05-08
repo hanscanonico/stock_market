@@ -11,7 +11,7 @@ module Assets
     end
 
     def call
-      model_class = Asset.model_class_for_category(@category)
+      model_class = Assets::Base.model_class_for_category(@category)
       asset = model_class.find_or_initialize_by(symbol: @symbol)
       newly_created = asset.new_record?
 

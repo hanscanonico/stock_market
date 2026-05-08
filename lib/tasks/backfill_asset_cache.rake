@@ -6,7 +6,7 @@ namespace :assets do
     puts "Backfilling cached price fields for all assets..."
 
     total_count = 0
-    Asset.asset_classes.each do |asset_class|
+    Assets::Base.asset_classes.each do |asset_class|
       asset_class.find_each do |asset|
         Assets::CacheUpdaterService.call(asset)
         print "."

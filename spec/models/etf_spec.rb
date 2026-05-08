@@ -2,6 +2,6 @@
 
 require "rails_helper"
 
-RSpec.describe Etf, type: :model do
+RSpec.describe Assets::Etf, type: :model do
   it_behaves_like "an asset subclass", :etf, "etf"
 end

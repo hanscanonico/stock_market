@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 FactoryBot.define do
-  factory :stock do
+  factory :stock, class: "Assets::Stock" do
     sequence(:symbol) { |n| "SYM#{n}" }
     sequence(:name) { |n| "Company #{n}" }
     description { "#{name} (#{symbol})" }

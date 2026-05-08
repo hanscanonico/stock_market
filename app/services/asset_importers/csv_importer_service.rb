@@ -57,7 +57,7 @@ module AssetImporters
 
       if new_rows.any?
         # rubocop:disable Rails/SkipsModelValidations
-        AssetValue.insert_all!(new_rows, record_timestamps: true)
+        Assets::Value.insert_all!(new_rows, record_timestamps: true)
         # rubocop:enable Rails/SkipsModelValidations
       end
 

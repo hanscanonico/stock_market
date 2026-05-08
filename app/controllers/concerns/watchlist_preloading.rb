@@ -32,7 +32,7 @@ module WatchlistPreloading
   end
 
   def asset_watch_key(asset)
-    type = asset.is_a?(AllAsset) ? asset.asset_type : asset.class.name
+    type = asset.is_a?(Assets::All) ? asset.asset_type : asset.class.name
     "#{type}_#{asset.id}"
   end
 end

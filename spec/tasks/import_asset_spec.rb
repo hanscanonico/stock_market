@@ -57,7 +57,7 @@ RSpec.describe "DRY_RUN functionality" do
   describe "DRY_RUN prevents data import" do
     before do
       # Clean up any existing test data
-      Stock.where(symbol: "TEST").destroy_all
+      Assets::Stock.where(symbol: "TEST").destroy_all
       # Clear environment variables
       ENV.delete("DRY_RUN")
       ENV.delete("SYMBOL")
@@ -75,7 +75,7 @@ RSpec.describe "DRY_RUN functionality" do
 
     context "when DRY_RUN=true with direct symbol" do
       it "does not import data" do
-        initial_count = Stock.count
+        initial_count = Assets::Stock.count
 
         # Set up environment for dry run
         ENV["DRY_RUN"] = "true"
@@ -95,14 +95,14 @@ RSpec.describe "DRY_RUN functionality" do
         Rake::Task["data:import_asset"].reenable
 
         # Verify no data was imported
-        expect(Stock.count).to eq(initial_count)
-        expect(Asset.find_by_symbol("TEST")).to be_nil
+        expect(Assets::Stock.count).to eq(initial_count)
+        expect(Assets::Base.find_by_symbol("TEST")).to be_nil
       end
     end
 
     context "when DRY_RUN=true with CSV file" do
       it "does not import data" do
-        initial_count = Stock.count
+        initial_count = Assets::Stock.count
 
         # Create a test CSV file
         test_csv = Rails.root.join("test_dry_run.csv")
@@ -130,14 +130,14 @@ RSpec.describe "DRY_RUN functionality" do
         FileUtils.rm_f(test_csv)
 
         # Verify no data was imported
-        expect(Stock.count).to eq(initial_count)
-        expect(Asset.find_by_symbol("TEST")).to be_nil
+        expect(Assets::Stock.count).to eq(initial_count)
+        expect(Assets::Base.find_by_symbol("TEST")).to be_nil
       end
     end
 
     context "when DRY_RUN=false (normal mode)" do
       it "imports data" do
-        initial_count = Stock.count
+        initial_count = Assets::Stock.count
 
         # Create a test CSV file
         test_csv = Rails.root.join("test_normal_import.csv")
@@ -162,11 +162,11 @@ RSpec.describe "DRY_RUN functionality" do
         FileUtils.rm_f(test_csv)
 
         # Verify data was imported
-        expect(Stock.count).to eq(initial_count + 1)
-        expect(Asset.find_by_symbol("TEST")).to be_present
+        expect(Assets::Stock.count).to eq(initial_count + 1)
+        expect(Assets::Base.find_by_symbol("TEST")).to be_present
 
         # Clean up imported data
-        Stock.where(symbol: "TEST").destroy_all
+        Assets::Stock.where(symbol: "TEST").destroy_all
       end
     end
   end

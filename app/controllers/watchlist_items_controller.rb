@@ -4,7 +4,7 @@ class WatchlistItemsController < ApplicationController
   before_action :authenticate_user!
 
   def create
-    asset = Asset.find_by_symbol!(params[:symbol])
+    asset = Assets::Base.find_by_symbol!(params[:symbol])
     @watchlist_item = current_user.watchlist_items.create!(
       asset_type: asset.class.name,
       asset_id: asset.id

@@ -22,7 +22,7 @@ RSpec.describe Admin::AssetsController, type: :controller do
 
     describe "PATCH #update" do
       it "redirects to sign in" do
-        patch :update, params: { symbol: stock.symbol, stock: { custom_name: "New Name" } }
+        patch :update, params: { symbol: stock.symbol, assets_stock: { custom_name: "New Name" } }
         expect(response).to redirect_to(new_user_session_path)
       end
     end
@@ -58,7 +58,7 @@ RSpec.describe Admin::AssetsController, type: :controller do
 
     describe "PATCH #update" do
       it "redirects to root with alert" do
-        patch :update, params: { symbol: stock.symbol, stock: { custom_name: "New Name" } }
+        patch :update, params: { symbol: stock.symbol, assets_stock: { custom_name: "New Name" } }
         expect(response).to redirect_to(root_path)
         expect(flash[:alert]).to eq("You are not authorized to access this page.")
       end
@@ -169,23 +169,23 @@ RSpec.describe Admin::AssetsController, type: :controller do
 
         it "updates the stock custom name" do
           expect do
-            patch :update, params: { symbol: stock.symbol, stock: { custom_name: new_custom_name } }
+            patch :update, params: { symbol: stock.symbol, assets_stock: { custom_name: new_custom_name } }
           end.to change { stock.reload.custom_name }.to(new_custom_name)
         end
 
         it "redirects to admin stocks index" do
-          patch :update, params: { symbol: stock.symbol, stock: { custom_name: new_custom_name } }
+          patch :update, params: { symbol: stock.symbol, assets_stock: { custom_name: new_custom_name } }
           expect(response).to redirect_to(admin_instruments_path)
         end
 
         it "sets a success notice" do
-          patch :update, params: { symbol: stock.symbol, stock: { custom_name: new_custom_name } }
+          patch :update, params: { symbol: stock.symbol, assets_stock: { custom_name: new_custom_name } }
           expect(flash[:notice]).to eq("Asset custom name updated successfully.")
         end
 
         it "allows clearing custom name with empty string" do
           stock.update(custom_name: "Old Name")
-          patch :update, params: { symbol: stock.symbol, stock: { custom_name: "" } }
+          patch :update, params: { symbol: stock.symbol, assets_stock: { custom_name: "" } }
           expect(stock.reload.custom_name).to be_blank
         end
       end
@@ -193,13 +193,13 @@ RSpec.describe Admin::AssetsController, type: :controller do
       context "when trying to update unauthorized attributes" do
         it "does not update symbol" do
           original_symbol = stock.symbol
-          patch :update, params: { symbol: stock.symbol, stock: { symbol: "HACK", custom_name: "Test" } }
+          patch :update, params: { symbol: stock.symbol, assets_stock: { symbol: "HACK", custom_name: "Test" } }
           expect(stock.reload.symbol).to eq(original_symbol)
         end
 
         it "does not update name" do
           original_name = stock.name
-          patch :update, params: { symbol: stock.symbol, stock: { name: "Hacked Name", custom_name: "Test" } }
+          patch :update, params: { symbol: stock.symbol, assets_stock: { name: "Hacked Name", custom_name: "Test" } }
           expect(stock.reload.name).to eq(original_name)
         end
       end
@@ -211,7 +211,7 @@ RSpec.describe Admin::AssetsController, type: :controller do
           stock_to_delete = create(:stock)
           expect do
             delete :destroy, params: { symbol: stock_to_delete.symbol }
-          end.to change(Stock, :count).by(-1)
+          end.to change(Assets::Stock, :count).by(-1)
         end
 
         it "redirects to admin stocks index" do
@@ -230,7 +230,7 @@ RSpec.describe Admin::AssetsController, type: :controller do
 
           expect do
             delete :destroy, params: { symbol: stock_with_values.symbol }
-          end.to change(AssetValue, :count).by(-3)
+          end.to change(Assets::Value, :count).by(-3)
         end
       end
 
@@ -244,7 +244,7 @@ RSpec.describe Admin::AssetsController, type: :controller do
         it "does not delete the stock" do
           expect do
             delete :destroy, params: { symbol: stock_to_fail.symbol }
-          end.not_to change(Stock, :count)
+          end.not_to change(Assets::Stock, :count)
         end
 
         it "redirects to admin stocks index" do

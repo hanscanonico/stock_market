@@ -8,7 +8,7 @@ module AssetImporters
       @symbol = symbol
       @name = name
       @description = description || "#{name} (#{symbol})"
-      @category = category || Asset.determine_category(symbol)
+      @category = category || Assets::Base.determine_category(symbol)
       @import_stats = { imported: 0, skipped: 0, errors: 0 }
     end
 
@@ -28,7 +28,7 @@ module AssetImporters
     attr_reader :asset, :import_stats
 
     def create_or_find_asset
-      model_class = Asset.model_class_for_category(@category)
+      model_class = Assets::Base.model_class_for_category(@category)
       @asset = model_class.find_or_create_by(symbol: @symbol) do |a|
         a.name = @name
         a.description = @description

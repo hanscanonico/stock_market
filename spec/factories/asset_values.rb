@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 FactoryBot.define do
-  factory :stock_value, class: "AssetValue" do
+  factory :stock_value, class: "Assets::Value" do
     association :asset, factory: :stock
     # Use sequence to ensure unique dates per factory creation
     sequence(:date) { |n| Date.current - n.days }

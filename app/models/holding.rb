@@ -4,7 +4,7 @@ class Holding < ApplicationRecord
   belongs_to :user
   belongs_to :asset, polymorphic: true
 
-  validates :asset_type, inclusion: { in: -> { Asset.asset_classes.map(&:name) } }
+  validates :asset_type, inclusion: { in: -> { Assets::Base.asset_classes.map(&:name) } }
   validates :shares, numericality: { greater_than: 0 }
   validates :average_price, numericality: { greater_than_or_equal_to: 0 }
   validates :asset_id, uniqueness: { scope: %i[user_id asset_type] }

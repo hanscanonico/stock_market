@@ -58,7 +58,7 @@ module Admin
     private
 
     def set_asset
-      @asset = Asset.find_by_symbol!(params[:symbol])
+      @asset = Assets::Base.find_by_symbol!(params[:symbol])
     end
 
     def asset_params

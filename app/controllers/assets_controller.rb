@@ -8,7 +8,7 @@ class AssetsController < ApplicationController
   def asset_options
     category = params[:category]
     exclude_symbol = params[:exclude]
-    @filtered_assets = AllAsset.order(:name)
+    @filtered_assets = Assets::All.order(:name)
     @filtered_assets = @filtered_assets.by_type(category) if category.present? && category != "all"
     @filtered_assets = @filtered_assets.where.not(symbol: exclude_symbol) if exclude_symbol.present?
     @selected_symbol = params[:comparison_selected]
@@ -18,9 +18,9 @@ class AssetsController < ApplicationController
   def index
     @search_query = index_params[:search]
     @selected_category = index_params[:category] || "all"
-    @categories = AllAsset::CATEGORIES
+    @categories = Assets::All::CATEGORIES
 
-    assets = AllAsset.order(:symbol)
+    assets = Assets::All.order(:symbol)
     assets = assets.search(@search_query) if @search_query.present?
     assets = assets.by_type(@selected_category) if @selected_category.present?
 
@@ -83,7 +83,7 @@ class AssetsController < ApplicationController
   def load_comparison_marker
     return if show_params[:compare_with].blank?
 
-    @comparison_asset = Asset.find_by_symbol(CGI.unescape(show_params[:compare_with].to_s))
+    @comparison_asset = Assets::Base.find_by_symbol(CGI.unescape(show_params[:compare_with].to_s))
   end
 
   def load_indicator_currency
@@ -140,10 +140,10 @@ class AssetsController < ApplicationController
   end
 
   def load_asset_data
-    @asset = Asset.find_by_symbol!(CGI.unescape(show_params[:symbol].to_s))
+    @asset = Assets::Base.find_by_symbol!(CGI.unescape(show_params[:symbol].to_s))
     @start_date = parse_date(show_params[:start_date])
     @end_date = parse_date(show_params[:end_date])
-    @assets = AllAsset.where.not(id: @asset.id).order(:name)
+    @assets = Assets::All.where.not(id: @asset.id).order(:name)
     @asset_values = @asset.asset_values.by_date_range(@start_date, @end_date)
   end
 
@@ -151,7 +151,7 @@ class AssetsController < ApplicationController
     @compare_with_symbol = CGI.unescape(show_params[:compare_with].to_s)
     return if @compare_with_symbol.blank?
 
-    @comparison_asset = Asset.find_by_symbol(@compare_with_symbol)
+    @comparison_asset = Assets::Base.find_by_symbol(@compare_with_symbol)
     @comparison_asset_values = @comparison_asset&.asset_values&.by_date_range(@start_date, @end_date)
   end
 

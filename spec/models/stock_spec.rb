@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Stock, type: :model do
+RSpec.describe Assets::Stock, type: :model do
   describe "associations" do
     it { is_expected.to have_many(:asset_values).dependent(:destroy) }
   end
@@ -20,13 +20,13 @@ RSpec.describe Stock, type: :model do
       let!(:never_synced_stock) { create(:stock, last_synced_at: nil) }
 
       it "orders stocks by last_synced_at descending (most recent first)" do
-        synced_stocks = Stock.recently_synced.where.not(last_synced_at: nil)
+        synced_stocks = Assets::Stock.recently_synced.where.not(last_synced_at: nil)
         expect(synced_stocks.first).to eq(recent_stock)
         expect(synced_stocks.second).to eq(old_stock)
       end
 
       it "includes stocks that have been synced" do
-        expect(Stock.recently_synced).to include(recent_stock, old_stock)
+        expect(Assets::Stock.recently_synced).to include(recent_stock, old_stock)
       end
     end
 
@@ -35,25 +35,25 @@ RSpec.describe Stock, type: :model do
       let!(:microsoft_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.") }
 
       it "searches by symbol (case insensitive)" do
-        expect(Stock.search("aapl")).to include(apple_stock)
-        expect(Stock.search("AAPL")).to include(apple_stock)
-        expect(Stock.search("aapl")).not_to include(microsoft_stock)
+        expect(Assets::Stock.search("aapl")).to include(apple_stock)
+        expect(Assets::Stock.search("AAPL")).to include(apple_stock)
+        expect(Assets::Stock.search("aapl")).not_to include(microsoft_stock)
       end
 
       it "searches by name (case insensitive)" do
-        expect(Stock.search("apple")).to include(apple_stock)
-        expect(Stock.search("APPLE")).to include(apple_stock)
-        expect(Stock.search("microsoft")).to include(microsoft_stock)
+        expect(Assets::Stock.search("apple")).to include(apple_stock)
+        expect(Assets::Stock.search("APPLE")).to include(apple_stock)
+        expect(Assets::Stock.search("microsoft")).to include(microsoft_stock)
       end
 
       it "returns partial matches" do
-        expect(Stock.search("app")).to include(apple_stock)
-        expect(Stock.search("micro")).to include(microsoft_stock)
+        expect(Assets::Stock.search("app")).to include(apple_stock)
+        expect(Assets::Stock.search("micro")).to include(microsoft_stock)
       end
 
       context "when no match" do
         it "returns empty" do
-          expect(Stock.search("xyz123")).to be_empty
+          expect(Assets::Stock.search("xyz123")).to be_empty
         end
       end
     end

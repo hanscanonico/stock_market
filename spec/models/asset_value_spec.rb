@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe AssetValue, type: :model do
+RSpec.describe Assets::Value, type: :model do
   describe "associations" do
     it { is_expected.to belong_to(:asset) }
   end
@@ -37,7 +37,7 @@ RSpec.describe AssetValue, type: :model do
     describe "business rule validations" do
       # Use AssetValue.new directly to bypass factory callbacks that auto-correct values
       it "validates high is greater than or equal to low" do
-        stock_value = AssetValue.new(asset: create(:stock), date: 1.day.ago, high: 100.0, low: 110.0, open: 105.0, close: 105.0, volume: 1000)
+        stock_value = Assets::Value.new(asset: create(:stock), date: 1.day.ago, high: 100.0, low: 110.0, open: 105.0, close: 105.0, volume: 1000)
         expect(stock_value).not_to be_valid
         expect(stock_value.errors[:high]).to include("must be greater than or equal to 110.0")
       end

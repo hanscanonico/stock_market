@@ -12,13 +12,13 @@ RSpec.describe Assets::DestroyService do
       it "destroys the stock" do
         expect do
           described_class.call(stock)
-        end.to change(Stock, :count).by(-1)
+        end.to change(Assets::Stock, :count).by(-1)
       end
 
       it "destroys associated stock_values through dependent: :destroy" do
         expect do
           described_class.call(stock)
-        end.to change(AssetValue, :count).by(-3)
+        end.to change(Assets::Value, :count).by(-3)
       end
 
       it "returns true on success" do
@@ -33,7 +33,7 @@ RSpec.describe Assets::DestroyService do
       it "destroys the stock" do
         expect do
           described_class.call(stock_without_values)
-        end.to change(Stock, :count).by(-1)
+        end.to change(Assets::Stock, :count).by(-1)
       end
 
       it "returns true on success" do
@@ -56,7 +56,7 @@ RSpec.describe Assets::DestroyService do
       it "does not destroy the stock" do
         expect do
           described_class.call(stock)
-        end.not_to change(Stock, :count)
+        end.not_to change(Assets::Stock, :count)
       end
     end
   end

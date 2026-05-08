@@ -26,10 +26,10 @@ module Currencies
     def self.spot_rate(from:, to:)
       return 1.0 if from == to
 
-      pair = ForeignExchange.find_by(base_currency: from, quote_currency: to)
+      pair = Assets::ForeignExchange.find_by(base_currency: from, quote_currency: to)
       return pair.current_price.to_f if pair&.current_price&.positive?
 
-      pair = ForeignExchange.find_by(base_currency: to, quote_currency: from)
+      pair = Assets::ForeignExchange.find_by(base_currency: to, quote_currency: from)
       return 1.0 / pair.current_price.to_f if pair&.current_price&.positive?
 
       1.0
@@ -42,8 +42,8 @@ module Currencies
     end
 
     def self.available_target_currencies(from_currency)
-      via_quote = ForeignExchange.where(quote_currency: from_currency).pluck(:base_currency)
-      via_base  = ForeignExchange.where(base_currency: from_currency).pluck(:quote_currency)
+      via_quote = Assets::ForeignExchange.where(quote_currency: from_currency).pluck(:base_currency)
+      via_base  = Assets::ForeignExchange.where(base_currency: from_currency).pluck(:quote_currency)
       ([from_currency] + via_quote + via_base).uniq.compact.sort
     end
 
@@ -83,10 +83,10 @@ module Currencies
     # USDJPY=X: base=USD, quote=JPY → rate = JPY per 1 USD
     #   USD→JPY: price * rate → invert=false
     def find_fx_pair
-      pair = ForeignExchange.find_by(base_currency: @target_currency, quote_currency: @source_currency)
+      pair = Assets::ForeignExchange.find_by(base_currency: @target_currency, quote_currency: @source_currency)
       return [pair, true] if pair
 
-      pair = ForeignExchange.find_by(base_currency: @source_currency, quote_currency: @target_currency)
+      pair = Assets::ForeignExchange.find_by(base_currency: @source_currency, quote_currency: @target_currency)
       return [pair, false] if pair
 
       nil

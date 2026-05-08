@@ -9,7 +9,7 @@ class Ability
     simulation_count = options.fetch(:simulation_count, 0).to_i
 
     if user&.admin?
-      Asset.asset_classes.each do |klass|
+      Assets::Base.asset_classes.each do |klass|
         can :manage, klass
       end
       can :access, :admin_panel

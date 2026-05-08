@@ -12,14 +12,14 @@ module CategoryColors
   GRAY   = "#95a5a6"
 
   CHART_COLORS = {
-    Asset::Category::STOCK => BLUE,
-    Asset::Category::CRYPTO => ORANGE,
-    Asset::Category::INDEX => GREEN,
-    Asset::Category::FOREIGN_EXCHANGE => PURPLE,
-    Asset::Category::COMMODITY => AMBER,
-    Asset::Category::INTEREST_RATE => TEAL,
-    Asset::Category::BOND => RED,
-    Asset::Category::ETF => SLATE
+    Assets::Base::Category::STOCK => BLUE,
+    Assets::Base::Category::CRYPTO => ORANGE,
+    Assets::Base::Category::INDEX => GREEN,
+    Assets::Base::Category::FOREIGN_EXCHANGE => PURPLE,
+    Assets::Base::Category::COMMODITY => AMBER,
+    Assets::Base::Category::INTEREST_RATE => TEAL,
+    Assets::Base::Category::BOND => RED,
+    Assets::Base::Category::ETF => SLATE
   }.freeze
 
   FALLBACK_COLOR = GRAY

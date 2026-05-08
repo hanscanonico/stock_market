@@ -30,10 +30,10 @@ module Assets
 
     def collect_items
       if @only_synced
-        classes = @category.present? ? [Asset.model_class_for_category(@category)] : Asset.asset_classes
+        classes = @category.present? ? [Assets::Base.model_class_for_category(@category)] : Assets::Base.asset_classes
         classes.flat_map { |klass| klass.where.not(last_synced_at: nil).to_a }
       else
-        symbols = Asset.all_defined_symbols
+        symbols = Assets::Base.all_defined_symbols
         @category.present? ? symbols.select { |s| s[:category] == @category } : symbols
       end
     end

@@ -42,10 +42,10 @@ RSpec.describe AssetImporters::AssetImporterService do
 
   describe "#import" do
     it "creates a stock and imports stock values" do
-      expect { importer.import }.to change(Stock, :count).by(1)
-                                                         .and change(AssetValue, :count).by(2)
+      expect { importer.import }.to change(Assets::Stock, :count).by(1)
+                                                                 .and change(Assets::Value, :count).by(2)
 
-      stock = Stock.last
+      stock = Assets::Stock.last
       expect(stock.symbol).to eq("TEST")
       expect(stock.name).to eq("Test Company")
       # expect(stock.category).to eq("stock") # auto-detected
@@ -63,9 +63,9 @@ RSpec.describe AssetImporters::AssetImporterService do
         name: "S&P 500"
       )
 
-      expect { index_importer.import }.to change(Index, :count).by(1)
+      expect { index_importer.import }.to change(Assets::Index, :count).by(1)
 
-      index = Index.find_by(symbol: "^GSPC")
+      index = Assets::Index.find_by(symbol: "^GSPC")
       expect(index).to be_present
     end
 
@@ -77,9 +77,9 @@ RSpec.describe AssetImporters::AssetImporterService do
         category: "crypto"
       )
 
-      expect { custom_importer.import }.to change(Crypto, :count).by(1)
+      expect { custom_importer.import }.to change(Assets::Crypto, :count).by(1)
 
-      crypto = Crypto.find_by(symbol: "TEST")
+      crypto = Assets::Crypto.find_by(symbol: "TEST")
       expect(crypto).to be_present
     end
 
@@ -89,7 +89,7 @@ RSpec.describe AssetImporters::AssetImporterService do
 
       # Import again - should skip duplicates
       result = nil
-      expect { result = importer.import }.not_to change(AssetValue, :count)
+      expect { result = importer.import }.not_to change(Assets::Value, :count)
 
       # Check that skipped count increased
       expect(result[:import_stats][:skipped]).to eq(2)
@@ -102,8 +102,8 @@ RSpec.describe AssetImporters::AssetImporterService do
         csv << ["invalid-date", "100.0", "105.0", "95.0", "102.0", "1000000", "0.0", "0.0"]
       end
 
-      expect { importer.import }.to change(Stock, :count).by(1)
-                                                         .and change(AssetValue, :count).by(0)
+      expect { importer.import }.to change(Assets::Stock, :count).by(1)
+                                                                 .and change(Assets::Value, :count).by(0)
     end
   end
 

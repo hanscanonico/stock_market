@@ -25,7 +25,7 @@ module Admin
     attr_reader :category_filter, :search_query
 
     def build_symbols_list
-      all_defined_symbols = Asset.all_defined_symbols
+      all_defined_symbols = Assets::Base.all_defined_symbols
       assets_in_db = load_all_assets_from_db
 
       @symbols = all_defined_symbols.map do |symbol_data|
@@ -47,7 +47,7 @@ module Admin
     def load_all_assets_from_db
       assets = {}
 
-      Asset.asset_classes.each do |klass|
+      Assets::Base.asset_classes.each do |klass|
         klass.find_each do |asset|
           assets[asset.symbol] = asset
         end
@@ -70,7 +70,7 @@ module Admin
     end
 
     def load_categories
-      @categories = AllAsset::CATEGORIES
+      @categories = Assets::All::CATEGORIES
       @selected_category = category_filter || "all"
       @sync_category = @categories.include?(category_filter) ? category_filter : nil
     end

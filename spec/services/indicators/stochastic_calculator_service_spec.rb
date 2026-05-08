@@ -8,8 +8,8 @@ RSpec.describe Indicators::StochasticCalculatorService do
       closes.each_with_index.map do |close, i|
         high = highs ? highs[i] : close + 1
         low  = lows  ? lows[i]  : close - 1
-        instance_double("AssetValue", close: close, high: high, low: low,
-                                      date: (closes.size - i).days.ago.to_date)
+        instance_double("Assets::Value", close: close, high: high, low: low,
+                                         date: (closes.size - i).days.ago.to_date)
       end
     end
 
