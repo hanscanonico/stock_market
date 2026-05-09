@@ -23,10 +23,18 @@ class NamespaceAssetTypes < ActiveRecord::Migration[8.0]
     old_values = OLD_TO_NEW.keys.map { |v| "'#{v}'" }.join(", ")
 
     TABLES.each do |table|
-      execute <<-SQL.squish
-        UPDATE #{table} SET asset_type = CASE asset_type #{case_sql} END
-        WHERE asset_type IN (#{old_values})
-      SQL
+      loop do
+        result = execute <<-SQL.squish
+          WITH batch AS (
+            SELECT id FROM #{table}
+            WHERE asset_type IN (#{old_values})
+            LIMIT 5000
+          )
+          UPDATE #{table} SET asset_type = CASE asset_type #{case_sql} END
+          FROM batch WHERE #{table}.id = batch.id
+        SQL
+        break if result.cmd_tuples == 0
+      end
     end
 
     execute "DROP VIEW IF EXISTS all_assets"
@@ -90,10 +98,18 @@ class NamespaceAssetTypes < ActiveRecord::Migration[8.0]
     new_values = OLD_TO_NEW.values.map { |v| "'#{v}'" }.join(", ")
 
     TABLES.each do |table|
-      execute <<-SQL.squish
-        UPDATE #{table} SET asset_type = CASE asset_type #{case_sql} END
-        WHERE asset_type IN (#{new_values})
-      SQL
+      loop do
+        result = execute <<-SQL.squish
+          WITH batch AS (
+            SELECT id FROM #{table}
+            WHERE asset_type IN (#{new_values})
+            LIMIT 5000
+          )
+          UPDATE #{table} SET asset_type = CASE asset_type #{case_sql} END
+          FROM batch WHERE #{table}.id = batch.id
+        SQL
+        break if result.cmd_tuples == 0
+      end
     end
 
     execute "DROP VIEW IF EXISTS all_assets"
