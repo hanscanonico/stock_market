@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class NamespaceAssetTypes < ActiveRecord::Migration[8.0]
+  disable_ddl_transaction!
+
   TABLES = %w[asset_values holdings watchlist_items].freeze
 
   OLD_TO_NEW = {
@@ -15,6 +17,8 @@ class NamespaceAssetTypes < ActiveRecord::Migration[8.0]
   }.freeze
 
   def up
+    execute "SET SESSION default_transaction_read_only = off"
+
     case_sql = OLD_TO_NEW.map { |old, new_name| "WHEN '#{old}' THEN '#{new_name}'" }.join(" ")
     old_values = OLD_TO_NEW.keys.map { |v| "'#{v}'" }.join(", ")
 
@@ -80,6 +84,8 @@ class NamespaceAssetTypes < ActiveRecord::Migration[8.0]
   end
 
   def down
+    execute "SET SESSION default_transaction_read_only = off"
+
     case_sql = OLD_TO_NEW.map { |old, new_name| "WHEN '#{new_name}' THEN '#{old}'" }.join(" ")
     new_values = OLD_TO_NEW.values.map { |v| "'#{v}'" }.join(", ")
 
