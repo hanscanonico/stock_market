@@ -15,13 +15,14 @@ class NamespaceAssetTypes < ActiveRecord::Migration[8.0]
   }.freeze
 
   def up
+    case_sql = OLD_TO_NEW.map { |old, new_name| "WHEN '#{old}' THEN '#{new_name}'" }.join(" ")
+    old_values = OLD_TO_NEW.keys.map { |v| "'#{v}'" }.join(", ")
+
     TABLES.each do |table|
-      OLD_TO_NEW.each do |old_name, new_name|
-        execute <<-SQL.squish
-          UPDATE #{table} SET asset_type = '#{new_name}'
-          WHERE asset_type = '#{old_name}'
-        SQL
-      end
+      execute <<-SQL.squish
+        UPDATE #{table} SET asset_type = CASE asset_type #{case_sql} END
+        WHERE asset_type IN (#{old_values})
+      SQL
     end
 
     execute "DROP VIEW IF EXISTS all_assets"
@@ -79,13 +80,14 @@ class NamespaceAssetTypes < ActiveRecord::Migration[8.0]
   end
 
   def down
+    case_sql = OLD_TO_NEW.map { |old, new_name| "WHEN '#{new_name}' THEN '#{old}'" }.join(" ")
+    new_values = OLD_TO_NEW.values.map { |v| "'#{v}'" }.join(", ")
+
     TABLES.each do |table|
-      OLD_TO_NEW.each do |old_name, new_name|
-        execute <<-SQL.squish
-          UPDATE #{table} SET asset_type = '#{old_name}'
-          WHERE asset_type = '#{new_name}'
-        SQL
-      end
+      execute <<-SQL.squish
+        UPDATE #{table} SET asset_type = CASE asset_type #{case_sql} END
+        WHERE asset_type IN (#{new_values})
+      SQL
     end
 
     execute "DROP VIEW IF EXISTS all_assets"

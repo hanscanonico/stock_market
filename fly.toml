@@ -11,6 +11,7 @@ console_command = '/rails/bin/rails console'
 
 [deploy]
   release_command = "bin/rails db:migrate db:setup_solid"
+  release_command_timeout = "600s"
 
 [env]
   PORT = '8080'
