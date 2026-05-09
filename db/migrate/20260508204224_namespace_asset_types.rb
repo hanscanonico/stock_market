@@ -28,7 +28,7 @@ class NamespaceAssetTypes < ActiveRecord::Migration[8.0]
           WITH batch AS (
             SELECT id FROM #{table}
             WHERE asset_type IN (#{old_values})
-            LIMIT 5000
+            LIMIT 50000
           )
           UPDATE #{table} SET asset_type = CASE asset_type #{case_sql} END
           FROM batch WHERE #{table}.id = batch.id
@@ -103,7 +103,7 @@ class NamespaceAssetTypes < ActiveRecord::Migration[8.0]
           WITH batch AS (
             SELECT id FROM #{table}
             WHERE asset_type IN (#{new_values})
-            LIMIT 5000
+            LIMIT 50000
           )
           UPDATE #{table} SET asset_type = CASE asset_type #{case_sql} END
           FROM batch WHERE #{table}.id = batch.id
