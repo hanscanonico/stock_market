@@ -1,4 +1,5 @@
 <% content_for :title, t("admin.assets.index.title") %>
+<%= turbo_stream_from "assets" %>
 <div class="admin-panel container-wide">
   <div class="admin-header">
     <h1><%= t("admin.assets.index.heading") %></h1>
