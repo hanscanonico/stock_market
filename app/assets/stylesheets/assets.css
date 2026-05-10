@@ -450,6 +450,54 @@ button.category-pill {
 .stochastic-color-dot--14 { background-color: var(--color-stochastic-14); }
 .stochastic-color-dot--21 { background-color: var(--color-stochastic-21); }
 
+/* ATR Controls */
+.atr-controls {
+  background: var(--color-bg-primary);
+  border: var(--border-width-1) solid var(--color-border-light);
+  border-radius: var(--card-border-radius);
+  padding: var(--space-4) var(--space-5);
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.atr-toggle {
+  cursor: pointer;
+  user-select: none;
+}
+
+.atr-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.atr-color-dot--7  { background-color: var(--color-atr-7); }
+.atr-color-dot--14 { background-color: var(--color-atr-14); }
+.atr-color-dot--21 { background-color: var(--color-atr-21); }
+.atr-color-dot--28 { background-color: var(--color-atr-28); }
+
+/* Indicator Groups */
+.indicator-group {
+  border: var(--border-width-1) solid var(--color-border-light);
+  border-radius: var(--card-border-radius);
+  background: var(--color-bg-secondary);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.indicator-group-header {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-3);
+}
+
 /* Indicator Sub-Panes */
 .pane-label {
   position: absolute;
@@ -494,6 +542,18 @@ button.category-pill {
 }
 
 .stochastic-pane canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.atr-pane {
+  position: relative;
+  border-top: var(--border-width-1) solid var(--color-border-light);
+  padding: var(--space-4) var(--space-8);
+  height: var(--indicator-pane-height);
+}
+
+.atr-pane canvas {
   width: 100% !important;
   height: 100% !important;
 }

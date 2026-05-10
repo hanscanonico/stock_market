@@ -1,5 +1,16 @@
-<% @indicator_configs.each do |config| %>
+<% @ungrouped_configs.each do |config| %>
   <%= turbo_frame_tag "indicator_#{config.kind}",
       src: indicator_instrument_path(@asset.symbol, kind: config.kind, **request.query_parameters) do %>
   <% end %>
+<% end %>
+
+<% @grouped_configs.each do |group, configs| %>
+  <section class="indicator-group">
+    <p class="indicator-group-header"><%= t("indicator_groups.#{group}") %></p>
+    <% configs.each do |config| %>
+      <%= turbo_frame_tag "indicator_#{config.kind}",
+          src: indicator_instrument_path(@asset.symbol, kind: config.kind, **request.query_parameters) do %>
+      <% end %>
+    <% end %>
+  </section>
 <% end %>

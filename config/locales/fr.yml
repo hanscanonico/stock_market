@@ -235,6 +235,9 @@ fr:
       stochastic:
         title: "Oscillateur Stochastique (%K / %D)"
         period_label: "Stoch %{period}"
+      atr:
+        title: "Plage Vraie Moyenne (ATR)"
+        period_label: "ATR %{period}"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -447,6 +450,11 @@ fr:
     bollinger_bands_upgrade: "Passez à Pro pour choisir n'importe quelle période et afficher plusieurs Bandes de Bollinger simultanément."
     stochastic_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme l'Oscillateur Stochastique."
     stochastic_upgrade: "Passez à Pro pour choisir n'importe quelle période stochastique et en afficher plusieurs simultanément."
+    atr_teaser: "Inscrivez-vous pour accéder aux indicateurs de volatilité comme l'Average True Range."
+    atr_upgrade: "Passez à Pro pour choisir n'importe quelle période ATR et en afficher plusieurs simultanément."
+
+  indicator_groups:
+    volatility: "Volatilité"
 
   flash:
     admin:

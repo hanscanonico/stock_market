@@ -192,6 +192,9 @@ en:
       stochastic:
         title: "Stochastic Oscillator (%K / %D)"
         period_label: "Stoch %{period}"
+      atr:
+        title: "Average True Range (ATR)"
+        period_label: "ATR %{period}"
       stats:
         latest_data: "Latest Data"
         price_statistics: "Price Statistics"
@@ -403,6 +406,11 @@ en:
     bollinger_bands_upgrade: "Upgrade to Pro to choose any Bollinger Bands period and display multiple at once."
     stochastic_teaser: "Sign up to access momentum indicators like the Stochastic Oscillator."
     stochastic_upgrade: "Upgrade to Pro to choose any Stochastic period and display multiple at once."
+    atr_teaser: "Sign up to access volatility indicators like Average True Range."
+    atr_upgrade: "Upgrade to Pro to choose any ATR period and display multiple at once."
+
+  indicator_groups:
+    volatility: "Volatility"
 
   flash:
     admin:

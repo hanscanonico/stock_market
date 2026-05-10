@@ -9,6 +9,7 @@ IndicatorConfig = Struct.new(
   :teaser_key, :upgrade_key,
   :warmup_extra,
   :paned,
+  :group,
   keyword_init: true
 ) do
   def warmup_extra
@@ -87,7 +88,8 @@ IndicatorConfig::REGISTRY = {
     i18n_namespace: "assets.show.bollinger_bands",
     color_class_prefix: "bollinger_bands-color-dot--",
     teaser_key: "gates.bollinger_bands_teaser",
-    upgrade_key: "gates.bollinger_bands_upgrade"
+    upgrade_key: "gates.bollinger_bands_upgrade",
+    group: :volatility
   ),
   stochastic: IndicatorConfig.new(
     kind: :stochastic,
@@ -103,5 +105,21 @@ IndicatorConfig::REGISTRY = {
     upgrade_key: "gates.stochastic_upgrade",
     warmup_extra: 4,
     paned: true
+  ),
+  atr: IndicatorConfig.new(
+    kind: :atr,
+    abbr: "ATR",
+    builder: Indicators::AtrDataBuilderService,
+    pro_periods: [7, 14, 21, 28],
+    free_periods: [14],
+    select_ability: :select_atr_period,
+    view_ability: :view_atr,
+    i18n_namespace: "assets.show.atr",
+    color_class_prefix: "atr-color-dot--",
+    teaser_key: "gates.atr_teaser",
+    upgrade_key: "gates.atr_upgrade",
+    warmup_extra: 28,
+    paned: true,
+    group: :volatility
   )
 }.freeze
