@@ -17,6 +17,7 @@ class DailyAssetUpdateJob < ApplicationJob
       broadcast_queued(items.size, category, only_synced)
     rescue StandardError => e
       Rails.logger.error "❌ Failed to enqueue daily asset updates: #{e.message}"
+      broadcast_reset_button(category, only_synced)
       raise
     end
   end
@@ -56,6 +57,10 @@ class DailyAssetUpdateJob < ApplicationJob
       locals: { message: message, type: "info" }
     )
 
+    broadcast_reset_button(category, only_synced)
+  end
+
+  def broadcast_reset_button(category, only_synced)
     button_target = only_synced ? "bulk_update_synced_button" : "bulk_sync_button"
     Turbo::StreamsChannel.broadcast_replace_to(
       "assets",

@@ -101,6 +101,30 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
           described_class.perform_now("en", category, only_synced)
         end.to raise_error(StandardError, "DB unavailable")
       end
+
+      it "resets the bulk_sync_button so it is not stuck disabled" do
+        expect { described_class.perform_now("en", category, only_synced) }.to raise_error(StandardError)
+        expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
+          "assets",
+          hash_including(target: "bulk_sync_button")
+        )
+      end
+
+      context "with only_synced: true" do
+        let(:only_synced) { true }
+
+        before do
+          allow(Assets::Base).to receive(:asset_classes).and_raise(StandardError, "DB unavailable")
+        end
+
+        it "resets the bulk_update_synced_button so it is not stuck disabled" do
+          expect { described_class.perform_now("en", category, only_synced) }.to raise_error(StandardError)
+          expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
+            "assets",
+            hash_including(target: "bulk_update_synced_button")
+          )
+        end
+      end
     end
   end
 end

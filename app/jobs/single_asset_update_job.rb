@@ -9,7 +9,7 @@ class SingleAssetUpdateJob < ApplicationJob
       broadcast_row_success(asset)
     rescue StandardError => e
       Rails.logger.error "❌ SingleAssetUpdateJob failed for #{symbol}: #{e.message}"
-      broadcast_row_failure(symbol, name, category)
+      broadcast_row_failure(symbol, name, category, e)
       raise
     end
   end
@@ -36,23 +36,37 @@ class SingleAssetUpdateJob < ApplicationJob
     )
   end
 
-  def broadcast_row_failure(symbol, name, category)
+  def broadcast_row_failure(symbol, name, category, error)
+    existing = Assets::Base.find_by_symbol(symbol)
+
+    symbol_data = if existing
+                    {
+                      symbol: existing.symbol,
+                      name: existing.custom_name.presence || existing.name,
+                      category: existing.category,
+                      synced: true,
+                      last_synced_at: existing.last_synced_at,
+                      asset_values_count: existing.asset_values_count,
+                      asset_id: existing.id,
+                      custom_name: existing.custom_name
+                    }
+                  else
+                    { symbol: symbol, name: name, category: category, synced: false,
+                      last_synced_at: nil, asset_values_count: 0, asset_id: nil, custom_name: nil }
+                  end
+
     Turbo::StreamsChannel.broadcast_replace_to(
       "assets",
       target: "asset_row_#{symbol}",
       partial: "admin/assets/asset_row",
-      locals: {
-        symbol_data: {
-          symbol: symbol,
-          name: name,
-          category: category,
-          synced: false,
-          last_synced_at: nil,
-          asset_values_count: 0,
-          asset_id: nil,
-          custom_name: nil
-        }
-      }
+      locals: { symbol_data: symbol_data }
+    )
+
+    Turbo::StreamsChannel.broadcast_append_to(
+      "assets",
+      target: "toast_container",
+      partial: "shared/toast",
+      locals: { message: I18n.t("flash.admin.import_failed", symbol: symbol, error: error.message), type: "error" }
     )
   end
 end
