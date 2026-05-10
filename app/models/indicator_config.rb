@@ -21,6 +21,17 @@ IndicatorConfig = Struct.new(
   end
 end
 
+class << IndicatorConfig
+  def ungrouped_configs
+    IndicatorConfig::REGISTRY.values.select { |c| c.group.nil? }
+  end
+
+  def grouped_configs
+    # group_by preserves Ruby hash insertion order, so rendered section order matches REGISTRY key order.
+    IndicatorConfig::REGISTRY.values.reject { |c| c.group.nil? }.group_by(&:group)
+  end
+end
+
 IndicatorConfig::REGISTRY = {
   sma: IndicatorConfig.new(
     kind: :sma,
@@ -33,7 +44,8 @@ IndicatorConfig::REGISTRY = {
     i18n_namespace: "assets.show.sma",
     color_class_prefix: "sma-color-dot--",
     teaser_key: "gates.sma_teaser",
-    upgrade_key: "gates.sma_upgrade"
+    upgrade_key: "gates.sma_upgrade",
+    group: :trend
   ),
   ema: IndicatorConfig.new(
     kind: :ema,
@@ -46,7 +58,8 @@ IndicatorConfig::REGISTRY = {
     i18n_namespace: "assets.show.ema",
     color_class_prefix: "ema-color-dot--",
     teaser_key: "gates.ema_teaser",
-    upgrade_key: "gates.ema_upgrade"
+    upgrade_key: "gates.ema_upgrade",
+    group: :trend
   ),
   rsi: IndicatorConfig.new(
     kind: :rsi,
@@ -60,7 +73,8 @@ IndicatorConfig::REGISTRY = {
     color_class_prefix: "rsi-color-dot--",
     teaser_key: "gates.rsi_teaser",
     upgrade_key: "gates.rsi_upgrade",
-    paned: true
+    paned: true,
+    group: :momentum
   ),
   macd: IndicatorConfig.new(
     kind: :macd,
@@ -75,7 +89,8 @@ IndicatorConfig::REGISTRY = {
     teaser_key: "gates.macd_teaser",
     upgrade_key: "gates.macd_upgrade",
     warmup_extra: 9,
-    paned: true
+    paned: true,
+    group: :momentum
   ),
   bollinger_bands: IndicatorConfig.new(
     kind: :bollinger_bands,
@@ -104,7 +119,8 @@ IndicatorConfig::REGISTRY = {
     teaser_key: "gates.stochastic_teaser",
     upgrade_key: "gates.stochastic_upgrade",
     warmup_extra: 4,
-    paned: true
+    paned: true,
+    group: :momentum
   ),
   atr: IndicatorConfig.new(
     kind: :atr,

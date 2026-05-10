@@ -410,6 +410,8 @@ en:
     atr_upgrade: "Upgrade to Pro to choose any ATR period and display multiple at once."
 
   indicator_groups:
+    trend: "Trend"
+    momentum: "Momentum"
     volatility: "Volatility"
 
   flash:

@@ -34,9 +34,8 @@ class AssetsController < ApplicationController
     load_data
     build_data
     load_watched_items
-    all_configs = IndicatorConfig::REGISTRY.values
-    @ungrouped_configs, grouped = all_configs.partition { |c| c.group.nil? }
-    @grouped_configs = grouped.group_by(&:group)
+    @ungrouped_configs = IndicatorConfig.ungrouped_configs
+    @grouped_configs   = IndicatorConfig.grouped_configs
   end
 
   def indicator
