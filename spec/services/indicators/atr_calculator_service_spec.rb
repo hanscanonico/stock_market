@@ -54,15 +54,17 @@ RSpec.describe Indicators::AtrCalculatorService do
     end
 
     context "known-vector test" do
-      it "returns ATR equal to true range for a single period when high-low is constant" do
-        closes = Array.new(10, 100.0)
-        highs  = Array.new(10, 105.0)
-        lows   = Array.new(10, 95.0)
-        values = build_values(closes, highs: highs, lows: lows)
+      context "when high-low is constant" do
+        it "returns ATR equal to true range for a single period" do
+          closes = Array.new(10, 100.0)
+          highs  = Array.new(10, 105.0)
+          lows   = Array.new(10, 95.0)
+          values = build_values(closes, highs: highs, lows: lows)
 
-        result = described_class.call(asset_values: values, period: 5)
+          result = described_class.call(asset_values: values, period: 5)
 
-        result[:value].compact.each { |v| expect(v).to be_within(0.001).of(10.0) }
+          result[:value].compact.each { |v| expect(v).to be_within(0.001).of(10.0) }
+        end
       end
 
       it "matches hand-computed Wilder RMA for a known sequence" do

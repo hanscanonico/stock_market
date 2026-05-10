@@ -205,12 +205,8 @@ class AssetsController < ApplicationController
 
   def build_chart_options
     title = build_chart_title
-    y_axis_label = if @comparison_asset
-                     "Performance (%)"
-                   else
-                     unit = ApplicationHelper::CURRENCY_UNITS.fetch(@display_currency, @display_currency)
-                     "Price (#{unit})"
-                   end
+    unit = ApplicationHelper::CURRENCY_UNITS.fetch(@display_currency, @display_currency)
+    y_axis_label = @comparison_asset ? "Performance (%)" : "Price (#{unit})"
     @chart_options = Charts::OptionsBuilderService.call(
       type: :stock_price,
       title: title,
