@@ -18,8 +18,8 @@ RSpec.describe IndicatorConfig do
       expect(grouped.keys).to eq(%i[trend momentum volatility])
     end
 
-    it "puts SMA and EMA in the trend group" do
-      expect(grouped[:trend].map(&:kind)).to contain_exactly(:sma, :ema)
+    it "puts SMA, EMA, and ADX in the trend group" do
+      expect(grouped[:trend].map(&:kind)).to contain_exactly(:sma, :ema, :adx)
     end
 
     it "puts RSI, MACD, and Stochastic in the momentum group" do
@@ -33,7 +33,7 @@ RSpec.describe IndicatorConfig do
 
   describe "REGISTRY group assignments" do
     {
-      sma: :trend, ema: :trend,
+      sma: :trend, ema: :trend, adx: :trend,
       rsi: :momentum, macd: :momentum, stochastic: :momentum,
       bollinger_bands: :volatility, atr: :volatility
     }.each do |kind, expected_group|

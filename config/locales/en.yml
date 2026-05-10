@@ -195,6 +195,9 @@ en:
       atr:
         title: "Average True Range (ATR)"
         period_label: "ATR %{period}"
+      adx:
+        title: "Average Directional Index (ADX)"
+        period_label: "ADX %{period}"
       stats:
         latest_data: "Latest Data"
         price_statistics: "Price Statistics"
@@ -408,6 +411,8 @@ en:
     stochastic_upgrade: "Upgrade to Pro to choose any Stochastic period and display multiple at once."
     atr_teaser: "Sign up to access volatility indicators like Average True Range."
     atr_upgrade: "Upgrade to Pro to choose any ATR period and display multiple at once."
+    adx_teaser: "Sign up to access trend indicators like the Average Directional Index."
+    adx_upgrade: "Upgrade to Pro to choose any ADX period and display multiple at once."
 
   indicator_groups:
     trend: "Trend"

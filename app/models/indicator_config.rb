@@ -137,5 +137,21 @@ IndicatorConfig::REGISTRY = {
     warmup_extra: 28,
     paned: true,
     group: :volatility
+  ),
+  adx: IndicatorConfig.new(
+    kind: :adx,
+    abbr: "ADX",
+    builder: Indicators::AdxDataBuilderService,
+    pro_periods: [14, 21, 28],
+    free_periods: [14],
+    select_ability: :select_adx_period,
+    view_ability: :view_adx,
+    i18n_namespace: "assets.show.adx",
+    color_class_prefix: "adx-color-dot--",
+    teaser_key: "gates.adx_teaser",
+    upgrade_key: "gates.adx_upgrade",
+    warmup_extra: 56,
+    paned: true,
+    group: :trend
   )
 }.freeze

@@ -34,6 +34,7 @@ class Ability
     can :view_bollinger_bands, :asset
     can :view_stochastic, :asset
     can :view_atr, :asset
+    can :view_adx, :asset
     can :simulate, :investment
     can :manage, WatchlistItem, user_id: user.id
     can :manage, Holding, user_id: user.id
@@ -49,5 +50,6 @@ class Ability
     can :select_bollinger_bands_period, :asset
     can :select_stochastic_period, :asset
     can :select_atr_period, :asset
+    can :select_adx_period, :asset
   end
 end

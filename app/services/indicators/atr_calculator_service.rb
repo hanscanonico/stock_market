@@ -3,6 +3,7 @@
 module Indicators
   class AtrCalculatorService
     include Callable
+    include WilderSmoothing
 
     def initialize(asset_values:, period:, warmup_values: [])
       @asset_values = asset_values
@@ -33,7 +34,7 @@ module Indicators
 
     def compute_atr(data)
       true_ranges = compute_tr(data)
-      wilder_rma(true_ranges)
+      wilder_rma(true_ranges, @period)
     end
 
     def compute_tr(data)
@@ -49,19 +50,6 @@ module Indicators
                           (bar[:low]  - prev_close).abs
                         ].max
                       end
-        end
-      end
-    end
-
-    def wilder_rma(true_ranges)
-      Array.new(true_ranges.size).tap do |result|
-        seed_index = @period - 1
-        next if seed_index >= true_ranges.size
-
-        result[seed_index] = true_ranges[0..seed_index].sum / @period.to_f
-
-        ((seed_index + 1)...true_ranges.size).each do |i|
-          result[i] = ((result[i - 1] * (@period - 1)) + true_ranges[i]) / @period.to_f
         end
       end
     end

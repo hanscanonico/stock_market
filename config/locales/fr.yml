@@ -238,6 +238,9 @@ fr:
       atr:
         title: "Plage Vraie Moyenne (ATR)"
         period_label: "ATR %{period}"
+      adx:
+        title: "Indice Directionnel Moyen (ADX)"
+        period_label: "ADX %{period}"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -452,6 +455,8 @@ fr:
     stochastic_upgrade: "Passez à Pro pour choisir n'importe quelle période stochastique et en afficher plusieurs simultanément."
     atr_teaser: "Inscrivez-vous pour accéder aux indicateurs de volatilité comme l'Average True Range."
     atr_upgrade: "Passez à Pro pour choisir n'importe quelle période ATR et en afficher plusieurs simultanément."
+    adx_teaser: "Inscrivez-vous pour accéder aux indicateurs de tendance comme l'Average Directional Index."
+    adx_upgrade: "Passez à Pro pour choisir n'importe quelle période ADX et en afficher plusieurs simultanément."
 
   indicator_groups:
     trend: "Tendance"
