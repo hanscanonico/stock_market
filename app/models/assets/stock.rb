@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 module Assets
-  class Stock < Base
-    def self.category_name
-      Base::Category::STOCK
-    end
+  class Stock < ApplicationRecord
+    include Assetable
+
+    def self.category_name = "stock"
   end
 end

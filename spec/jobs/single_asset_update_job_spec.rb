@@ -83,7 +83,7 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
 
       context "when the asset does not exist in the database" do
         before do
-          allow(Assets::Base).to receive(:find_by_symbol).with(symbol).and_return(nil)
+          allow(Asset).to receive(:find_by_symbol).with(symbol).and_return(nil)
         end
 
         it "broadcasts the row as unsynced" do

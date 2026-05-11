@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 module Assets
-  class Crypto < Base
-    def self.category_name
-      Base::Category::CRYPTO
-    end
+  class Crypto < ApplicationRecord
+    include Assetable
+
+    def self.category_name = "crypto"
   end
 end

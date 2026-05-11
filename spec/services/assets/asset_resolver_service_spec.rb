@@ -8,7 +8,7 @@ RSpec.describe Assets::AssetResolverService, type: :service do
       it "creates a new asset" do
         expect do
           described_class.call(symbol: "AAPL", name: "Apple Inc.", category: "stock")
-        end.to change(Assets::Stock, :count).by(1)
+        end.to change(Asset, :count).by(1)
       end
 
       it "returns newly_created: true" do
@@ -16,9 +16,9 @@ RSpec.describe Assets::AssetResolverService, type: :service do
         expect(result[:newly_created]).to be true
       end
 
-      it "returns a persisted asset with the given symbol and name" do
+      it "returns a persisted Asset with the given symbol and name" do
         result = described_class.call(symbol: "AAPL", name: "Apple Inc.", category: "stock")
-        expect(result[:asset]).to be_a(Assets::Stock)
+        expect(result[:asset]).to be_a(Asset)
         expect(result[:asset]).to be_persisted
         expect(result[:asset].symbol).to eq("AAPL")
         expect(result[:asset].name).to eq("Apple Inc.")
@@ -31,8 +31,9 @@ RSpec.describe Assets::AssetResolverService, type: :service do
 
       it "assigns base_currency and quote_currency for forex pairs" do
         result = described_class.call(symbol: "EURUSD=X", name: "EUR/USD", category: "foreign_exchange")
-        expect(result[:asset].base_currency).to eq("EUR")
-        expect(result[:asset].quote_currency).to eq("USD")
+        fx = result[:asset].assetable
+        expect(fx.base_currency).to eq("EUR")
+        expect(fx.quote_currency).to eq("USD")
       end
     end
 
@@ -42,7 +43,7 @@ RSpec.describe Assets::AssetResolverService, type: :service do
       it "does not create a new asset" do
         expect do
           described_class.call(symbol: "AAPL", name: "New Name", category: "stock")
-        end.not_to change(Assets::Stock, :count)
+        end.not_to change(Asset, :count)
       end
 
       it "returns newly_created: false" do

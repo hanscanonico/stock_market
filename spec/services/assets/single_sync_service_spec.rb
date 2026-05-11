@@ -69,8 +69,8 @@ RSpec.describe Assets::SingleSyncService, type: :service do
           described_class.call(symbol: symbol, name: name, category: category)
         rescue StandardError
           nil
-        end.not_to change(Assets::Stock, :count)
-        expect(Assets::Stock.exists?(id: existing_stock.id)).to be true
+        end.not_to change(Asset, :count)
+        expect(Asset.exists?(id: existing_stock.id)).to be true
       end
 
       it "re-raises the error" do

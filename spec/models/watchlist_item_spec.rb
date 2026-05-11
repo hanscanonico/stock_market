@@ -9,19 +9,6 @@ RSpec.describe WatchlistItem, type: :model do
   end
 
   describe "validations" do
-    describe "asset_type inclusion" do
-      it "is valid with a known asset type" do
-        stock = create(:stock)
-        item = build(:watchlist_item, asset: stock)
-        expect(item).to be_valid
-      end
-
-      it "enforces asset_type via an inclusion validator" do
-        validators = WatchlistItem.validators.map(&:class)
-        expect(validators).to include(ActiveModel::Validations::InclusionValidator)
-      end
-    end
-
     describe "uniqueness" do
       it "prevents duplicate watchlist entries for the same user and asset" do
         user = create(:user)

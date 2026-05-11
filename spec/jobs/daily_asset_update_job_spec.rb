@@ -13,7 +13,7 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
     before do
       allow(Turbo::StreamsChannel).to receive(:broadcast_replace_to)
       allow(Turbo::StreamsChannel).to receive(:broadcast_append_to)
-      allow(Assets::Base).to receive(:all_defined_symbols).and_return(symbol_data)
+      allow(Asset).to receive(:all_defined_symbols).and_return(symbol_data)
     end
 
     it "queues the job correctly" do
@@ -70,7 +70,7 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
         let(:category) { "stock" }
 
         before do
-          allow(Assets::Base).to receive(:all_defined_symbols).and_return(
+          allow(Asset).to receive(:all_defined_symbols).and_return(
             [
               { symbol: "AAPL", name: "Apple Inc.", category: "stock" },
               { symbol: "BTC-USD", name: "Bitcoin", category: "crypto" }
@@ -93,7 +93,7 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
 
     context "when an error occurs during enqueueing" do
       before do
-        allow(Assets::Base).to receive(:all_defined_symbols).and_raise(StandardError, "DB unavailable")
+        allow(Asset).to receive(:all_defined_symbols).and_raise(StandardError, "DB unavailable")
       end
 
       it "re-raises the error" do
@@ -114,7 +114,7 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
         let(:only_synced) { true }
 
         before do
-          allow(Assets::Base).to receive(:asset_classes).and_raise(StandardError, "DB unavailable")
+          allow(Asset).to receive(:where).and_raise(StandardError, "DB unavailable")
         end
 
         it "resets the bulk_update_synced_button so it is not stuck disabled" do

@@ -5,14 +5,11 @@ class DatabasePrewarmJob < ApplicationJob
 
   def perform
     # Index page (ordered by symbol) + show/simulation dropdowns (ordered by name)
-    Assets::All.order(:symbol).load
-    Assets::All.order(:name).load
+    Asset.order(:symbol).load
+    Asset.order(:name).load
 
     # Index page category filter tabs
-    Assets::All::CATEGORIES.each { |category| Assets::All.by_type(category).load }
-
-    # Concrete asset tables (covers Assets::Base.find_by_symbol!)
-    Assets::Base.asset_classes.each { |klass| klass.all.load }
+    Asset::CATEGORIES.each { |category| Asset.by_type(category).load }
 
     # Guest default: 1 year of history (up from 30 days)
     Assets::Value.where(date: 1.year.ago.to_date..).load

@@ -9,8 +9,8 @@ RSpec.describe Ability, type: :model do
       let(:admin) { create(:user, role: "admin") }
       let(:ability) { Ability.new(admin) }
 
-      it "can manage stocks" do
-        expect(ability).to be_able_to(:manage, Assets::Stock)
+      it "can manage assets" do
+        expect(ability).to be_able_to(:manage, Asset)
       end
 
       it "can access admin panel" do
@@ -26,8 +26,8 @@ RSpec.describe Ability, type: :model do
       let(:user) { create(:user, role: "user") }
       let(:ability) { Ability.new(user) }
 
-      it "cannot manage stocks" do
-        expect(ability).not_to be_able_to(:manage, Assets::Stock)
+      it "cannot manage assets" do
+        expect(ability).not_to be_able_to(:manage, Asset)
       end
 
       it "cannot access admin panel" do

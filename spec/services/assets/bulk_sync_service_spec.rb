@@ -60,7 +60,7 @@ RSpec.describe Assets::BulkSyncService, type: :service do
       end
 
       before do
-        allow(Assets::Base).to receive(:all_defined_symbols).and_return(defined_symbols)
+        allow(Asset).to receive(:all_defined_symbols).and_return(defined_symbols)
         allow(Assets::AssetResolverService).to receive(:call) do |symbol:, name:, **|
           asset = create(:stock, symbol: symbol, name: name)
           { asset: asset, newly_created: true }
@@ -68,9 +68,9 @@ RSpec.describe Assets::BulkSyncService, type: :service do
         allow(Assets::UpdateService).to receive(:call)
       end
 
-      it "uses Assets::Base.all_defined_symbols" do
+      it "uses Asset.all_defined_symbols" do
         described_class.call(category: nil, only_synced: false, &capture_block)
-        expect(Assets::Base).to have_received(:all_defined_symbols)
+        expect(Asset).to have_received(:all_defined_symbols)
       end
 
       it "calls Assets::UpdateService for each item" do
@@ -159,7 +159,7 @@ RSpec.describe Assets::BulkSyncService, type: :service do
 
         before do
           allow(Assets::AssetResolverService).to receive(:call) do |symbol:, **|
-            asset = Stock.find_by(symbol: symbol) || create(:stock, symbol: symbol, name: "New")
+            asset = Asset.find_by(symbol: symbol) || create(:stock, symbol: symbol, name: "New")
             { asset: asset, newly_created: asset.symbol != "AAPL" }
           end
           allow(Assets::UpdateService).to receive(:call).and_raise(StandardError, "Failed")
@@ -168,8 +168,8 @@ RSpec.describe Assets::BulkSyncService, type: :service do
         it "does not destroy the existing asset" do
           expect do
             described_class.call(category: nil, only_synced: false, &capture_block)
-          end.not_to change(Assets::Stock, :count)
-          expect(Assets::Stock.exists?(id: existing.id)).to be true
+          end.not_to change(Asset, :count)
+          expect(Asset.exists?(id: existing.id)).to be true
         end
       end
     end

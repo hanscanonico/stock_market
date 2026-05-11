@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 module Assets
-  class Bond < Base
-    def self.category_name
-      Base::Category::BOND
-    end
+  class Bond < ApplicationRecord
+    include Assetable
+
+    def self.category_name = "bond"
   end
 end

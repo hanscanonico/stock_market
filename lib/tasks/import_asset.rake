@@ -49,7 +49,7 @@ namespace :data do
 
     # Show dry run preview
     if dry_run
-      detected_category = category || Assets::Base.determine_category(symbol)
+      detected_category = category || Asset.determine_category(symbol)
       puts "🔍 DRY RUN MODE - Preview only"
       puts "=" * 50
       puts "Asset Details:"
@@ -161,7 +161,7 @@ namespace :data do
     return company_mappings[company_name] if company_mappings[company_name]
 
     # If not found in mappings, try to find in existing database
-    Assets::Base.asset_classes.each do |klass|
+    Asset.asset_classes.each do |klass|
       existing_asset = klass.find_by("name ILIKE ?", "%#{company_name}%")
       return existing_asset.symbol if existing_asset
     end
@@ -171,7 +171,7 @@ namespace :data do
   # rubocop:enable Metrics/MethodLength
 
   def determine_import_mode(symbol)
-    existing_asset = Assets::Base.find_by_symbol(symbol)
+    existing_asset = Asset.find_by_symbol(symbol)
     if existing_asset
       puts "📊 Asset already exists in database with #{existing_asset.asset_values.count} records"
       puts "📅 Latest date: #{existing_asset.latest_asset_value&.date&.strftime('%Y-%m-%d') || 'No data'}"

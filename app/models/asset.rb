@@ -1,0 +1,92 @@
+# frozen_string_literal: true
+
+class Asset < ApplicationRecord
+  include SymbolsNames
+  include Assets::Searchable
+
+  CATEGORIES = %w[stock crypto index foreign_exchange commodity interest_rate bond etf].freeze
+
+  NAMES_MODULES = {
+    stock: SymbolsNames::StockNames,
+    index: SymbolsNames::IndexNames,
+    foreign_exchange: SymbolsNames::ForeignExchangeNames,
+    crypto: SymbolsNames::CryptoNames,
+    commodity: SymbolsNames::CommodityNames,
+    interest_rate: SymbolsNames::InterestRateNames,
+    bond: SymbolsNames::BondNames,
+    etf: SymbolsNames::EtfNames
+  }.freeze
+
+  delegated_type :assetable,
+                 types: %w[Assets::Stock Assets::Crypto Assets::Index Assets::ForeignExchange
+                           Assets::Commodity Assets::InterestRate Assets::Bond Assets::Etf],
+                 dependent: :destroy
+
+  has_many :asset_values, class_name: "Assets::Value", dependent: :destroy
+  has_one :latest_asset_value, -> { order(date: :desc) },
+          class_name: "Assets::Value", dependent: false, inverse_of: :asset
+
+  validates :symbol, presence: true, uniqueness: true
+  validates :name, presence: true
+
+  scope :by_type, ->(t) { where(assetable_type: "Assets::#{t.to_s.classify}") }
+  scope :recently_synced, -> { order(last_synced_at: :desc) }
+
+  def category
+    assetable_type.demodulize.underscore
+  end
+
+  def processed_name
+    custom_name.presence || name
+  end
+
+  def to_param
+    symbol
+  end
+
+  class << self
+    def find_by_symbol(sym)
+      find_by(symbol: sym)
+    end
+
+    def find_by_symbol!(sym)
+      find_by!(symbol: sym)
+    end
+
+    def asset_classes
+      [Assets::Stock, Assets::Crypto, Assets::Index, Assets::ForeignExchange,
+       Assets::Commodity, Assets::InterestRate, Assets::Bond, Assets::Etf]
+    end
+
+    def categories
+      CATEGORIES
+    end
+
+    def model_class_for_category(cat)
+      asset_classes.find { |klass| klass.category_name == cat.to_s }
+    end
+
+    def determine_category(symbol)
+      category_for_symbol(symbol)
+    end
+
+    def all_defined_symbols
+      result = []
+
+      all_symbols_by_category.each do |category, symbols|
+        names_module = NAMES_MODULES.fetch(category)
+        symbols.each do |symbol|
+          data = names_module::NAMES[symbol]
+          result << {
+            symbol: symbol,
+            name: data[:name],
+            currency: data[:currency] || data[:quote_currency],
+            category: category.to_s
+          }
+        end
+      end
+
+      result.sort_by { |s| s[:symbol] }
+    end
+  end
+end

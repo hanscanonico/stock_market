@@ -37,7 +37,7 @@ class SingleAssetUpdateJob < ApplicationJob
   end
 
   def broadcast_row_failure(symbol, name, category, error)
-    existing = Assets::Base.find_by_symbol(symbol)
+    existing = Asset.find_by_symbol(symbol)
 
     symbol_data = if existing
                     {

@@ -42,15 +42,14 @@ RSpec.describe AssetImporters::AssetImporterService do
 
   describe "#import" do
     it "creates a stock and imports stock values" do
-      expect { importer.import }.to change(Assets::Stock, :count).by(1)
-                                                                 .and change(Assets::Value, :count).by(2)
+      expect { importer.import }.to change(Asset, :count).by(1)
+                                                         .and change(Assets::Value, :count).by(2)
 
-      stock = Assets::Stock.last
-      expect(stock.symbol).to eq("TEST")
-      expect(stock.name).to eq("Test Company")
-      # expect(stock.category).to eq("stock") # auto-detected
+      asset = Asset.find_by_symbol("TEST")
+      expect(asset.symbol).to eq("TEST")
+      expect(asset.name).to eq("Test Company")
 
-      stock_values = stock.asset_values.order(:date)
+      stock_values = asset.asset_values.order(:date)
       expect(stock_values.count).to eq(2)
       expect(stock_values.first.date).to eq(Date.new(2025, 1, 15))
       expect(stock_values.first.close).to eq(102.0)
@@ -63,10 +62,11 @@ RSpec.describe AssetImporters::AssetImporterService do
         name: "S&P 500"
       )
 
-      expect { index_importer.import }.to change(Assets::Index, :count).by(1)
+      expect { index_importer.import }.to change(Asset, :count).by(1)
 
-      index = Assets::Index.find_by(symbol: "^GSPC")
-      expect(index).to be_present
+      asset = Asset.find_by_symbol("^GSPC")
+      expect(asset).to be_present
+      expect(asset.category).to eq("index")
     end
 
     it "allows explicit category override" do
@@ -77,10 +77,11 @@ RSpec.describe AssetImporters::AssetImporterService do
         category: "crypto"
       )
 
-      expect { custom_importer.import }.to change(Assets::Crypto, :count).by(1)
+      expect { custom_importer.import }.to change(Asset, :count).by(1)
 
-      crypto = Assets::Crypto.find_by(symbol: "TEST")
-      expect(crypto).to be_present
+      asset = Asset.find_by_symbol("TEST")
+      expect(asset).to be_present
+      expect(asset.category).to eq("crypto")
     end
 
     it "skips duplicate stock values" do
@@ -102,8 +103,8 @@ RSpec.describe AssetImporters::AssetImporterService do
         csv << ["invalid-date", "100.0", "105.0", "95.0", "102.0", "1000000", "0.0", "0.0"]
       end
 
-      expect { importer.import }.to change(Assets::Stock, :count).by(1)
-                                                                 .and change(Assets::Value, :count).by(0)
+      expect { importer.import }.to change(Asset, :count).by(1)
+                                                         .and change(Assets::Value, :count).by(0)
     end
   end
 

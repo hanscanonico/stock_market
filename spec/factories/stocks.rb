@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 FactoryBot.define do
-  factory :stock, class: "Assets::Stock" do
+  factory :stock, class: "Asset" do
     sequence(:symbol) { |n| "SYM#{n}" }
-    sequence(:name) { |n| "Company #{n}" }
+    sequence(:name)   { |n| "Company #{n}" }
     description { "#{name} (#{symbol})" }
+    currency { "USD" }
+    assetable { association :assets_stock }
 
     trait :sp500 do
       symbol { "^GSPC" }

@@ -21,310 +21,6 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
--- Name: bonds; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.bonds (
-    id bigint NOT NULL,
-    symbol character varying NOT NULL,
-    name character varying NOT NULL,
-    description text,
-    custom_name character varying,
-    asset_values_count integer DEFAULT 0 NOT NULL,
-    last_synced_at timestamp(6) without time zone,
-    current_price numeric(10,4),
-    current_price_date date,
-    daily_change_percent numeric(10,2),
-    created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL,
-    currency character varying DEFAULT 'USD'::character varying NOT NULL
-);
-
-
---
--- Name: commodities; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.commodities (
-    id bigint NOT NULL,
-    symbol character varying NOT NULL,
-    name character varying NOT NULL,
-    description text,
-    custom_name character varying,
-    asset_values_count integer DEFAULT 0 NOT NULL,
-    last_synced_at timestamp(6) without time zone,
-    current_price numeric(10,4),
-    current_price_date date,
-    daily_change_percent numeric(10,2),
-    created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL,
-    currency character varying DEFAULT 'USD'::character varying NOT NULL
-);
-
-
---
--- Name: cryptos; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.cryptos (
-    id bigint NOT NULL,
-    symbol character varying NOT NULL,
-    name character varying NOT NULL,
-    description text,
-    custom_name character varying,
-    asset_values_count integer DEFAULT 0 NOT NULL,
-    last_synced_at timestamp(6) without time zone,
-    current_price numeric(10,4),
-    current_price_date date,
-    daily_change_percent numeric(10,2),
-    created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL,
-    currency character varying DEFAULT 'USD'::character varying NOT NULL
-);
-
-
---
--- Name: etfs; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.etfs (
-    id bigint NOT NULL,
-    symbol character varying NOT NULL,
-    name character varying NOT NULL,
-    description text,
-    custom_name character varying,
-    asset_values_count integer DEFAULT 0 NOT NULL,
-    last_synced_at timestamp(6) without time zone,
-    current_price numeric(10,4),
-    current_price_date date,
-    daily_change_percent numeric(10,2),
-    currency character varying,
-    created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
-);
-
-
---
--- Name: foreign_exchanges; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.foreign_exchanges (
-    id bigint NOT NULL,
-    symbol character varying NOT NULL,
-    name character varying NOT NULL,
-    description text,
-    custom_name character varying,
-    asset_values_count integer DEFAULT 0 NOT NULL,
-    last_synced_at timestamp(6) without time zone,
-    current_price numeric(10,4),
-    current_price_date date,
-    daily_change_percent numeric(10,2),
-    created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL,
-    currency character varying DEFAULT 'USD'::character varying NOT NULL,
-    base_currency character varying,
-    quote_currency character varying
-);
-
-
---
--- Name: indexes; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.indexes (
-    id bigint NOT NULL,
-    symbol character varying NOT NULL,
-    name character varying NOT NULL,
-    description text,
-    custom_name character varying,
-    asset_values_count integer DEFAULT 0 NOT NULL,
-    last_synced_at timestamp(6) without time zone,
-    current_price numeric(10,4),
-    current_price_date date,
-    daily_change_percent numeric(10,2),
-    created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL,
-    currency character varying DEFAULT 'USD'::character varying NOT NULL
-);
-
-
---
--- Name: interest_rates; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.interest_rates (
-    id bigint NOT NULL,
-    symbol character varying NOT NULL,
-    name character varying NOT NULL,
-    description text,
-    custom_name character varying,
-    asset_values_count integer DEFAULT 0 NOT NULL,
-    last_synced_at timestamp(6) without time zone,
-    current_price numeric(10,4),
-    current_price_date date,
-    daily_change_percent numeric(10,2),
-    created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL,
-    currency character varying DEFAULT 'USD'::character varying NOT NULL
-);
-
-
---
--- Name: stocks; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.stocks (
-    id bigint NOT NULL,
-    symbol character varying,
-    name character varying,
-    description text,
-    created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL,
-    custom_name character varying,
-    asset_values_count integer DEFAULT 0 NOT NULL,
-    last_synced_at timestamp(6) without time zone,
-    current_price numeric(10,4),
-    current_price_date date,
-    daily_change_percent numeric(10,2),
-    currency character varying DEFAULT 'USD'::character varying NOT NULL
-);
-
-
---
--- Name: all_assets; Type: VIEW; Schema: public; Owner: -
---
-
-CREATE VIEW public.all_assets AS
- SELECT stocks.id,
-    'Assets::Stock'::text AS asset_type,
-    stocks.symbol,
-    stocks.name,
-    stocks.custom_name,
-    stocks.description,
-    stocks.asset_values_count,
-    stocks.last_synced_at,
-    stocks.current_price,
-    stocks.current_price_date,
-    stocks.daily_change_percent,
-    stocks.currency,
-    stocks.created_at,
-    stocks.updated_at
-   FROM public.stocks
-UNION ALL
- SELECT cryptos.id,
-    'Assets::Crypto'::text AS asset_type,
-    cryptos.symbol,
-    cryptos.name,
-    cryptos.custom_name,
-    cryptos.description,
-    cryptos.asset_values_count,
-    cryptos.last_synced_at,
-    cryptos.current_price,
-    cryptos.current_price_date,
-    cryptos.daily_change_percent,
-    cryptos.currency,
-    cryptos.created_at,
-    cryptos.updated_at
-   FROM public.cryptos
-UNION ALL
- SELECT indexes.id,
-    'Assets::Index'::text AS asset_type,
-    indexes.symbol,
-    indexes.name,
-    indexes.custom_name,
-    indexes.description,
-    indexes.asset_values_count,
-    indexes.last_synced_at,
-    indexes.current_price,
-    indexes.current_price_date,
-    indexes.daily_change_percent,
-    indexes.currency,
-    indexes.created_at,
-    indexes.updated_at
-   FROM public.indexes
-UNION ALL
- SELECT foreign_exchanges.id,
-    'Assets::ForeignExchange'::text AS asset_type,
-    foreign_exchanges.symbol,
-    foreign_exchanges.name,
-    foreign_exchanges.custom_name,
-    foreign_exchanges.description,
-    foreign_exchanges.asset_values_count,
-    foreign_exchanges.last_synced_at,
-    foreign_exchanges.current_price,
-    foreign_exchanges.current_price_date,
-    foreign_exchanges.daily_change_percent,
-    foreign_exchanges.currency,
-    foreign_exchanges.created_at,
-    foreign_exchanges.updated_at
-   FROM public.foreign_exchanges
-UNION ALL
- SELECT commodities.id,
-    'Assets::Commodity'::text AS asset_type,
-    commodities.symbol,
-    commodities.name,
-    commodities.custom_name,
-    commodities.description,
-    commodities.asset_values_count,
-    commodities.last_synced_at,
-    commodities.current_price,
-    commodities.current_price_date,
-    commodities.daily_change_percent,
-    commodities.currency,
-    commodities.created_at,
-    commodities.updated_at
-   FROM public.commodities
-UNION ALL
- SELECT interest_rates.id,
-    'Assets::InterestRate'::text AS asset_type,
-    interest_rates.symbol,
-    interest_rates.name,
-    interest_rates.custom_name,
-    interest_rates.description,
-    interest_rates.asset_values_count,
-    interest_rates.last_synced_at,
-    interest_rates.current_price,
-    interest_rates.current_price_date,
-    interest_rates.daily_change_percent,
-    interest_rates.currency,
-    interest_rates.created_at,
-    interest_rates.updated_at
-   FROM public.interest_rates
-UNION ALL
- SELECT bonds.id,
-    'Assets::Bond'::text AS asset_type,
-    bonds.symbol,
-    bonds.name,
-    bonds.custom_name,
-    bonds.description,
-    bonds.asset_values_count,
-    bonds.last_synced_at,
-    bonds.current_price,
-    bonds.current_price_date,
-    bonds.daily_change_percent,
-    bonds.currency,
-    bonds.created_at,
-    bonds.updated_at
-   FROM public.bonds
-UNION ALL
- SELECT etfs.id,
-    'Assets::Etf'::text AS asset_type,
-    etfs.symbol,
-    etfs.name,
-    etfs.custom_name,
-    etfs.description,
-    etfs.asset_values_count,
-    etfs.last_synced_at,
-    etfs.current_price,
-    etfs.current_price_date,
-    etfs.daily_change_percent,
-    etfs.currency,
-    etfs.created_at,
-    etfs.updated_at
-   FROM public.etfs;
-
-
---
 -- Name: ar_internal_metadata; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -352,7 +48,6 @@ CREATE TABLE public.asset_values (
     stock_splits numeric(10,4),
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
-    asset_type character varying NOT NULL,
     asset_id bigint NOT NULL
 );
 
@@ -377,6 +72,59 @@ ALTER SEQUENCE public.asset_values_id_seq OWNED BY public.asset_values.id;
 
 
 --
+-- Name: assets; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.assets (
+    id bigint NOT NULL,
+    assetable_type character varying NOT NULL,
+    assetable_id bigint NOT NULL,
+    symbol character varying NOT NULL,
+    name character varying NOT NULL,
+    description text,
+    custom_name character varying,
+    currency character varying,
+    asset_values_count integer DEFAULT 0 NOT NULL,
+    last_synced_at timestamp(6) without time zone,
+    current_price numeric(10,4),
+    current_price_date date,
+    daily_change_percent numeric(10,2),
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: assets_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.assets_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: assets_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.assets_id_seq OWNED BY public.assets.id;
+
+
+--
+-- Name: bonds; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.bonds (
+    id bigint NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
 -- Name: bonds_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
@@ -393,6 +141,17 @@ CREATE SEQUENCE public.bonds_id_seq
 --
 
 ALTER SEQUENCE public.bonds_id_seq OWNED BY public.bonds.id;
+
+
+--
+-- Name: commodities; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.commodities (
+    id bigint NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
 
 
 --
@@ -415,6 +174,17 @@ ALTER SEQUENCE public.commodities_id_seq OWNED BY public.commodities.id;
 
 
 --
+-- Name: cryptos; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.cryptos (
+    id bigint NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
 -- Name: cryptos_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
@@ -434,6 +204,17 @@ ALTER SEQUENCE public.cryptos_id_seq OWNED BY public.cryptos.id;
 
 
 --
+-- Name: etfs; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.etfs (
+    id bigint NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
 -- Name: etfs_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
@@ -450,6 +231,19 @@ CREATE SEQUENCE public.etfs_id_seq
 --
 
 ALTER SEQUENCE public.etfs_id_seq OWNED BY public.etfs.id;
+
+
+--
+-- Name: foreign_exchanges; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.foreign_exchanges (
+    id bigint NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    base_currency character varying,
+    quote_currency character varying
+);
 
 
 --
@@ -478,13 +272,12 @@ ALTER SEQUENCE public.foreign_exchanges_id_seq OWNED BY public.foreign_exchanges
 CREATE TABLE public.holdings (
     id bigint NOT NULL,
     user_id bigint NOT NULL,
-    asset_type character varying NOT NULL,
-    asset_id bigint NOT NULL,
     shares numeric(18,8) NOT NULL,
     average_price numeric(14,4) NOT NULL,
     currency character varying DEFAULT 'USD'::character varying NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    asset_id bigint NOT NULL
 );
 
 
@@ -508,6 +301,17 @@ ALTER SEQUENCE public.holdings_id_seq OWNED BY public.holdings.id;
 
 
 --
+-- Name: indexes; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.indexes (
+    id bigint NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
 -- Name: indexes_id_seq; Type: SEQUENCE; Schema: public; Owner: -
 --
 
@@ -524,6 +328,17 @@ CREATE SEQUENCE public.indexes_id_seq
 --
 
 ALTER SEQUENCE public.indexes_id_seq OWNED BY public.indexes.id;
+
+
+--
+-- Name: interest_rates; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.interest_rates (
+    id bigint NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
 
 
 --
@@ -551,6 +366,17 @@ ALTER SEQUENCE public.interest_rates_id_seq OWNED BY public.interest_rates.id;
 
 CREATE TABLE public.schema_migrations (
     version character varying NOT NULL
+);
+
+
+--
+-- Name: stocks; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.stocks (
+    id bigint NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
 );
 
 
@@ -627,10 +453,9 @@ ALTER SEQUENCE public.users_id_seq OWNED BY public.users.id;
 CREATE TABLE public.watchlist_items (
     id bigint NOT NULL,
     user_id bigint NOT NULL,
-    asset_type character varying NOT NULL,
-    asset_id bigint NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    asset_id bigint NOT NULL
 );
 
 
@@ -658,6 +483,13 @@ ALTER SEQUENCE public.watchlist_items_id_seq OWNED BY public.watchlist_items.id;
 --
 
 ALTER TABLE ONLY public.asset_values ALTER COLUMN id SET DEFAULT nextval('public.asset_values_id_seq'::regclass);
+
+
+--
+-- Name: assets id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.assets ALTER COLUMN id SET DEFAULT nextval('public.assets_id_seq'::regclass);
 
 
 --
@@ -751,6 +583,14 @@ ALTER TABLE ONLY public.ar_internal_metadata
 
 ALTER TABLE ONLY public.asset_values
     ADD CONSTRAINT asset_values_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: assets assets_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.assets
+    ADD CONSTRAINT assets_pkey PRIMARY KEY (id);
 
 
 --
@@ -850,122 +690,52 @@ ALTER TABLE ONLY public.watchlist_items
 
 
 --
--- Name: index_asset_values_on_asset_type_and_asset_id; Type: INDEX; Schema: public; Owner: -
+-- Name: index_asset_values_on_asset_id; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX index_asset_values_on_asset_type_and_asset_id ON public.asset_values USING btree (asset_type, asset_id);
-
-
---
--- Name: index_bonds_on_current_price_date; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_bonds_on_current_price_date ON public.bonds USING btree (current_price_date);
+CREATE INDEX index_asset_values_on_asset_id ON public.asset_values USING btree (asset_id);
 
 
 --
--- Name: index_bonds_on_last_synced_at; Type: INDEX; Schema: public; Owner: -
+-- Name: index_asset_values_on_asset_id_and_date; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX index_bonds_on_last_synced_at ON public.bonds USING btree (last_synced_at);
-
-
---
--- Name: index_bonds_on_lower_name; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_bonds_on_lower_name ON public.bonds USING btree (lower((name)::text));
+CREATE UNIQUE INDEX index_asset_values_on_asset_id_and_date ON public.asset_values USING btree (asset_id, date);
 
 
 --
--- Name: index_bonds_on_symbol; Type: INDEX; Schema: public; Owner: -
+-- Name: index_assets_on_assetable; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE UNIQUE INDEX index_bonds_on_symbol ON public.bonds USING btree (symbol);
-
-
---
--- Name: index_commodities_on_current_price_date; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_commodities_on_current_price_date ON public.commodities USING btree (current_price_date);
+CREATE UNIQUE INDEX index_assets_on_assetable ON public.assets USING btree (assetable_type, assetable_id);
 
 
 --
--- Name: index_commodities_on_last_synced_at; Type: INDEX; Schema: public; Owner: -
+-- Name: index_assets_on_current_price_date; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX index_commodities_on_last_synced_at ON public.commodities USING btree (last_synced_at);
-
-
---
--- Name: index_commodities_on_lower_name; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_commodities_on_lower_name ON public.commodities USING btree (lower((name)::text));
+CREATE INDEX index_assets_on_current_price_date ON public.assets USING btree (current_price_date);
 
 
 --
--- Name: index_commodities_on_symbol; Type: INDEX; Schema: public; Owner: -
+-- Name: index_assets_on_last_synced_at; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE UNIQUE INDEX index_commodities_on_symbol ON public.commodities USING btree (symbol);
-
-
---
--- Name: index_cryptos_on_current_price_date; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_cryptos_on_current_price_date ON public.cryptos USING btree (current_price_date);
+CREATE INDEX index_assets_on_last_synced_at ON public.assets USING btree (last_synced_at);
 
 
 --
--- Name: index_cryptos_on_last_synced_at; Type: INDEX; Schema: public; Owner: -
+-- Name: index_assets_on_lower_name; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX index_cryptos_on_last_synced_at ON public.cryptos USING btree (last_synced_at);
-
-
---
--- Name: index_cryptos_on_lower_name; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_cryptos_on_lower_name ON public.cryptos USING btree (lower((name)::text));
+CREATE INDEX index_assets_on_lower_name ON public.assets USING btree (lower((name)::text));
 
 
 --
--- Name: index_cryptos_on_symbol; Type: INDEX; Schema: public; Owner: -
+-- Name: index_assets_on_symbol; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE UNIQUE INDEX index_cryptos_on_symbol ON public.cryptos USING btree (symbol);
-
-
---
--- Name: index_etfs_on_current_price_date; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_etfs_on_current_price_date ON public.etfs USING btree (current_price_date);
-
-
---
--- Name: index_etfs_on_last_synced_at; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_etfs_on_last_synced_at ON public.etfs USING btree (last_synced_at);
-
-
---
--- Name: index_etfs_on_lower_name; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_etfs_on_lower_name ON public.etfs USING btree (lower((name)::text));
-
-
---
--- Name: index_etfs_on_symbol; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE UNIQUE INDEX index_etfs_on_symbol ON public.etfs USING btree (symbol);
+CREATE UNIQUE INDEX index_assets_on_symbol ON public.assets USING btree (symbol);
 
 
 --
@@ -976,27 +746,6 @@ CREATE INDEX index_foreign_exchanges_on_base_currency ON public.foreign_exchange
 
 
 --
--- Name: index_foreign_exchanges_on_current_price_date; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_foreign_exchanges_on_current_price_date ON public.foreign_exchanges USING btree (current_price_date);
-
-
---
--- Name: index_foreign_exchanges_on_last_synced_at; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_foreign_exchanges_on_last_synced_at ON public.foreign_exchanges USING btree (last_synced_at);
-
-
---
--- Name: index_foreign_exchanges_on_lower_name; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_foreign_exchanges_on_lower_name ON public.foreign_exchanges USING btree (lower((name)::text));
-
-
---
 -- Name: index_foreign_exchanges_on_quote_currency; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1004,17 +753,10 @@ CREATE INDEX index_foreign_exchanges_on_quote_currency ON public.foreign_exchang
 
 
 --
--- Name: index_foreign_exchanges_on_symbol; Type: INDEX; Schema: public; Owner: -
+-- Name: index_holdings_on_asset_id; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE UNIQUE INDEX index_foreign_exchanges_on_symbol ON public.foreign_exchanges USING btree (symbol);
-
-
---
--- Name: index_holdings_on_asset_type_and_asset_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_holdings_on_asset_type_and_asset_id ON public.holdings USING btree (asset_type, asset_id);
+CREATE INDEX index_holdings_on_asset_id ON public.holdings USING btree (asset_id);
 
 
 --
@@ -1025,101 +767,10 @@ CREATE INDEX index_holdings_on_user_id ON public.holdings USING btree (user_id);
 
 
 --
--- Name: index_holdings_on_user_id_and_asset_type_and_asset_id; Type: INDEX; Schema: public; Owner: -
+-- Name: index_holdings_on_user_id_and_asset_id; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE UNIQUE INDEX index_holdings_on_user_id_and_asset_type_and_asset_id ON public.holdings USING btree (user_id, asset_type, asset_id);
-
-
---
--- Name: index_indexes_on_current_price_date; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_indexes_on_current_price_date ON public.indexes USING btree (current_price_date);
-
-
---
--- Name: index_indexes_on_last_synced_at; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_indexes_on_last_synced_at ON public.indexes USING btree (last_synced_at);
-
-
---
--- Name: index_indexes_on_lower_name; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_indexes_on_lower_name ON public.indexes USING btree (lower((name)::text));
-
-
---
--- Name: index_indexes_on_symbol; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE UNIQUE INDEX index_indexes_on_symbol ON public.indexes USING btree (symbol);
-
-
---
--- Name: index_interest_rates_on_current_price_date; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_interest_rates_on_current_price_date ON public.interest_rates USING btree (current_price_date);
-
-
---
--- Name: index_interest_rates_on_last_synced_at; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_interest_rates_on_last_synced_at ON public.interest_rates USING btree (last_synced_at);
-
-
---
--- Name: index_interest_rates_on_lower_name; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_interest_rates_on_lower_name ON public.interest_rates USING btree (lower((name)::text));
-
-
---
--- Name: index_interest_rates_on_symbol; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE UNIQUE INDEX index_interest_rates_on_symbol ON public.interest_rates USING btree (symbol);
-
-
---
--- Name: index_stock_values_on_asset_and_date; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE UNIQUE INDEX index_stock_values_on_asset_and_date ON public.asset_values USING btree (asset_type, asset_id, date);
-
-
---
--- Name: index_stocks_on_current_price_date; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_stocks_on_current_price_date ON public.stocks USING btree (current_price_date);
-
-
---
--- Name: index_stocks_on_last_synced_at; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_stocks_on_last_synced_at ON public.stocks USING btree (last_synced_at);
-
-
---
--- Name: index_stocks_on_lower_name; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_stocks_on_lower_name ON public.stocks USING btree (lower((name)::text));
-
-
---
--- Name: index_stocks_on_symbol; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE UNIQUE INDEX index_stocks_on_symbol ON public.stocks USING btree (symbol);
+CREATE UNIQUE INDEX index_holdings_on_user_id_and_asset_id ON public.holdings USING btree (user_id, asset_id);
 
 
 --
@@ -1165,10 +816,10 @@ CREATE UNIQUE INDEX index_users_on_unlock_token ON public.users USING btree (unl
 
 
 --
--- Name: index_watchlist_items_on_asset_type_and_asset_id; Type: INDEX; Schema: public; Owner: -
+-- Name: index_watchlist_items_on_asset_id; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE INDEX index_watchlist_items_on_asset_type_and_asset_id ON public.watchlist_items USING btree (asset_type, asset_id);
+CREATE INDEX index_watchlist_items_on_asset_id ON public.watchlist_items USING btree (asset_id);
 
 
 --
@@ -1179,10 +830,10 @@ CREATE INDEX index_watchlist_items_on_user_id ON public.watchlist_items USING bt
 
 
 --
--- Name: index_watchlist_items_on_user_id_and_asset_type_and_asset_id; Type: INDEX; Schema: public; Owner: -
+-- Name: index_watchlist_items_on_user_id_and_asset_id; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE UNIQUE INDEX index_watchlist_items_on_user_id_and_asset_type_and_asset_id ON public.watchlist_items USING btree (user_id, asset_type, asset_id);
+CREATE UNIQUE INDEX index_watchlist_items_on_user_id_and_asset_id ON public.watchlist_items USING btree (user_id, asset_id);
 
 
 --
@@ -1191,6 +842,30 @@ CREATE UNIQUE INDEX index_watchlist_items_on_user_id_and_asset_type_and_asset_id
 
 ALTER TABLE ONLY public.watchlist_items
     ADD CONSTRAINT fk_rails_077cf8f283 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
+-- Name: holdings fk_rails_24b029f138; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.holdings
+    ADD CONSTRAINT fk_rails_24b029f138 FOREIGN KEY (asset_id) REFERENCES public.assets(id);
+
+
+--
+-- Name: asset_values fk_rails_3046c0b554; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_values
+    ADD CONSTRAINT fk_rails_3046c0b554 FOREIGN KEY (asset_id) REFERENCES public.assets(id);
+
+
+--
+-- Name: watchlist_items fk_rails_4ca66e42c4; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.watchlist_items
+    ADD CONSTRAINT fk_rails_4ca66e42c4 FOREIGN KEY (asset_id) REFERENCES public.assets(id);
 
 
 --
@@ -1208,6 +883,13 @@ ALTER TABLE ONLY public.holdings
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260510000007'),
+('20260510000006'),
+('20260510000005'),
+('20260510000004'),
+('20260510000003'),
+('20260510000002'),
+('20260510000001'),
 ('20260508204224'),
 ('20260322000001'),
 ('20260321230511'),

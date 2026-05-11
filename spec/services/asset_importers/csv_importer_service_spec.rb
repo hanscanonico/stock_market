@@ -31,7 +31,7 @@ RSpec.describe AssetImporters::CsvImporterService do
         )
         importer.call
 
-        stock = Assets::Stock.find_by(symbol: symbol)
+        stock = Asset.find_by(symbol: symbol)
         expect(stock).to be_present
         expect(stock.name).to eq(name)
       end
@@ -45,7 +45,7 @@ RSpec.describe AssetImporters::CsvImporterService do
         )
         importer.call
 
-        stock = Assets::Stock.find_by(symbol: symbol)
+        stock = Asset.find_by(symbol: symbol)
         expect(stock.asset_values.count).to eq(2)
       end
 
@@ -58,7 +58,7 @@ RSpec.describe AssetImporters::CsvImporterService do
         )
         importer.call
 
-        stock = Assets::Stock.find_by(symbol: symbol)
+        stock = Asset.find_by(symbol: symbol)
         first_value = stock.asset_values.order(:date).first
 
         expect(first_value.date).to eq(Date.new(2024, 1, 1))
@@ -106,7 +106,7 @@ RSpec.describe AssetImporters::CsvImporterService do
         )
         importer.call
 
-        stock = Assets::Stock.find_by(symbol: symbol)
+        stock = Asset.find_by(symbol: symbol)
         expect(stock.asset_values.count).to eq(1)
       end
     end
@@ -145,7 +145,7 @@ RSpec.describe AssetImporters::CsvImporterService do
         )
         importer.call
 
-        stock = Assets::Stock.find_by(symbol: symbol)
+        stock = Asset.find_by(symbol: symbol)
         expect(stock.asset_values.count).to eq(1)
       end
     end
@@ -208,7 +208,7 @@ RSpec.describe AssetImporters::CsvImporterService do
         )
         importer.call
 
-        stock = Assets::Stock.find_by(symbol: symbol)
+        stock = Asset.find_by(symbol: symbol)
         expect(stock.asset_values.count).to eq(0)
       end
     end
@@ -272,7 +272,7 @@ RSpec.describe AssetImporters::CsvImporterService do
         )
         importer.call
 
-        stock = Assets::Stock.find_by(symbol: symbol)
+        stock = Asset.find_by(symbol: symbol)
         expect(stock.asset_values.count).to eq(1)
         expect(stock.asset_values.first.date).to eq(Date.new(2024, 1, 1))
       end
@@ -299,7 +299,7 @@ RSpec.describe AssetImporters::CsvImporterService do
         )
         importer.call
 
-        stock = Assets::Stock.find_by(symbol: symbol)
+        stock = Asset.find_by(symbol: symbol)
         value = stock.asset_values.first
 
         expect(value.dividends).to eq(0.5)
@@ -328,7 +328,7 @@ RSpec.describe AssetImporters::CsvImporterService do
           category: category
         )
 
-        stock = Assets::Stock.find_by(symbol: symbol)
+        stock = Asset.find_by(symbol: symbol)
         expect(stock.asset_values.count).to eq(1)
       end
     end
@@ -350,7 +350,7 @@ RSpec.describe AssetImporters::CsvImporterService do
 
       result = nil
       expect { result = described_class.call(file_path: file_path, symbol: symbol, name: name, category: category) }
-        .not_to change(Assets::Stock, :count)
+        .not_to change(Asset, :count)
       expect(result[:asset]).to eq(existing)
     end
 
@@ -369,8 +369,9 @@ RSpec.describe AssetImporters::CsvImporterService do
     it "sets base_currency and quote_currency for forex pairs" do
       result = described_class.call(file_path: file_path, symbol: "EURUSD=X", name: "EUR/USD", category: "foreign_exchange")
 
-      expect(result[:asset].base_currency).to eq("EUR")
-      expect(result[:asset].quote_currency).to eq("USD")
+      fx = result[:asset].assetable
+      expect(fx.base_currency).to eq("EUR")
+      expect(fx.quote_currency).to eq("USD")
     end
 
     it "does not overwrite currency on existing assets" do

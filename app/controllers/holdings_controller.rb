@@ -23,16 +23,16 @@ class HoldingsController < ApplicationController
     @holding = Holding.new
     load_assets
     preseleced_symbol = params[:symbol]
-    @preselected_asset = Assets::All.find_by(symbol: preseleced_symbol) if preseleced_symbol.present?
+    @preselected_asset = Asset.find_by(symbol: preseleced_symbol) if preseleced_symbol.present?
   end
 
   def asset_info
-    @asset = Assets::Base.find_by_symbol(params[:symbol]) if params[:symbol].present?
+    @asset = Asset.find_by_symbol(params[:symbol]) if params[:symbol].present?
   end
 
   def asset_options
     category = params[:category]
-    @filtered_assets = Assets::All.order(:name)
+    @filtered_assets = Asset.order(:name)
     @filtered_assets = @filtered_assets.by_type(category) if category.present? && category != "all"
     @selected_symbol = params[:selected]
     render partial: "asset_main_select", layout: false
@@ -41,7 +41,7 @@ class HoldingsController < ApplicationController
   def edit; end
 
   def create
-    asset = Assets::Base.find_by_symbol(holding_params[:symbol])
+    asset = Asset.find_by_symbol(holding_params[:symbol])
 
     unless asset
       @holding = Holding.new(holding_params.except(:symbol))
@@ -52,7 +52,6 @@ class HoldingsController < ApplicationController
 
     @holding = current_user.holdings.build(
       holding_params.except(:symbol).merge(
-        asset_type: asset.class.name,
         asset_id: asset.id,
         currency: asset.currency
       )
@@ -87,7 +86,7 @@ class HoldingsController < ApplicationController
   end
 
   def load_assets
-    @assets = Assets::All.order(:name)
+    @assets = Asset.order(:name)
   end
 
   def holding_params

@@ -4,7 +4,7 @@ module Assets
   class Value < ApplicationRecord
     self.table_name = "asset_values"
 
-    belongs_to :asset, polymorphic: true, counter_cache: :asset_values_count
+    belongs_to :asset, counter_cache: :asset_values_count
 
     after_commit :update_asset_cache, on: [:create, :update]
 
@@ -12,7 +12,7 @@ module Assets
     validates :open, :high, :low, :close, :volume, presence: true, numericality: { greater_than_or_equal_to: 0 }
     validates :dividends, :stock_splits, numericality: { greater_than_or_equal_to: 0 }
 
-    validates :date, uniqueness: { scope: [:asset_type, :asset_id] }
+    validates :date, uniqueness: { scope: :asset_id }
 
     # Business rule validations
     validates :high, comparison: { greater_than_or_equal_to: :low }, if: :prices_present?

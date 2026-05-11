@@ -9,7 +9,7 @@ class InvestmentSimulationsController < ApplicationController
 
   def asset_options
     category = params[:category]
-    @assets = Assets::All.order(:name)
+    @assets = Asset.order(:name)
     @assets = @assets.by_type(category) if category.present? && category != "all"
     @asset_symbol = params[:selected]
     @comparison_asset_symbol = params[:comparison_selected]
@@ -96,15 +96,15 @@ class InvestmentSimulationsController < ApplicationController
   end
 
   def load_all_assets
-    @assets = Assets::All.order(:name)
+    @assets = Asset.order(:name)
   end
 
   def load_selected_asset
-    @asset = Assets::Base.find_by_symbol(@asset_symbol) if @asset_symbol.present?
+    @asset = Asset.find_by_symbol(@asset_symbol) if @asset_symbol.present?
   end
 
   def load_selected_comparison_asset
-    @comparison_asset = Assets::Base.find_by_symbol(@comparison_asset_symbol) if @comparison_asset_symbol.present?
+    @comparison_asset = Asset.find_by_symbol(@comparison_asset_symbol) if @comparison_asset_symbol.present?
   end
 
   def run_simulation

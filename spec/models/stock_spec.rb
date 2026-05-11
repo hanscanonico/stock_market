@@ -4,56 +4,56 @@ require "rails_helper"
 
 RSpec.describe Assets::Stock, type: :model do
   describe "associations" do
-    it { is_expected.to have_many(:asset_values).dependent(:destroy) }
+    it "has one asset as assetable" do
+      stock = create(:assets_stock)
+      asset = create(:asset, assetable: stock)
+      expect(stock.asset).to eq(asset)
+    end
   end
 
-  describe "validations" do
-    it { is_expected.to validate_presence_of(:symbol) }
-    it { is_expected.to validate_presence_of(:name) }
-    it { is_expected.to validate_uniqueness_of(:symbol) }
+  describe ".category_name" do
+    it "returns 'stock'" do
+      expect(Assets::Stock.category_name).to eq("stock")
+    end
   end
+end
 
+RSpec.describe "Stock asset (via Asset model)", type: :model do
   describe "scopes" do
     describe ".recently_synced" do
       let!(:old_stock) { create(:stock, last_synced_at: 2.days.ago) }
       let!(:recent_stock) { create(:stock, last_synced_at: 1.hour.ago) }
-      let!(:never_synced_stock) { create(:stock, last_synced_at: nil) }
+      let!(:never_synced) { create(:stock, last_synced_at: nil) }
 
-      it "orders stocks by last_synced_at descending (most recent first)" do
-        synced_stocks = Assets::Stock.recently_synced.where.not(last_synced_at: nil)
-        expect(synced_stocks.first).to eq(recent_stock)
-        expect(synced_stocks.second).to eq(old_stock)
-      end
-
-      it "includes stocks that have been synced" do
-        expect(Assets::Stock.recently_synced).to include(recent_stock, old_stock)
+      it "orders by last_synced_at descending" do
+        synced = Asset.recently_synced.where.not(last_synced_at: nil)
+        expect(synced.first).to eq(recent_stock)
+        expect(synced.second).to eq(old_stock)
       end
     end
 
     describe ".search" do
-      let!(:apple_stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
+      let!(:apple_stock)     { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
       let!(:microsoft_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.") }
 
       it "searches by symbol (case insensitive)" do
-        expect(Assets::Stock.search("aapl")).to include(apple_stock)
-        expect(Assets::Stock.search("AAPL")).to include(apple_stock)
-        expect(Assets::Stock.search("aapl")).not_to include(microsoft_stock)
+        expect(Asset.search("aapl")).to include(apple_stock)
+        expect(Asset.search("aapl")).not_to include(microsoft_stock)
       end
 
       it "searches by name (case insensitive)" do
-        expect(Assets::Stock.search("apple")).to include(apple_stock)
-        expect(Assets::Stock.search("APPLE")).to include(apple_stock)
-        expect(Assets::Stock.search("microsoft")).to include(microsoft_stock)
+        expect(Asset.search("apple")).to include(apple_stock)
+        expect(Asset.search("microsoft")).to include(microsoft_stock)
       end
 
       it "returns partial matches" do
-        expect(Assets::Stock.search("app")).to include(apple_stock)
-        expect(Assets::Stock.search("micro")).to include(microsoft_stock)
+        expect(Asset.search("app")).to include(apple_stock)
+        expect(Asset.search("micro")).to include(microsoft_stock)
       end
 
       context "when no match" do
         it "returns empty" do
-          expect(Assets::Stock.search("xyz123")).to be_empty
+          expect(Asset.search("xyz123")).to be_empty
         end
       end
     end
@@ -102,5 +102,11 @@ RSpec.describe Assets::Stock, type: :model do
         expect(stock.processed_name).to eq("Apple Inc.")
       end
     end
+  end
+
+  describe "validations" do
+    it { expect(build(:stock)).to validate_presence_of(:symbol) }
+    it { expect(build(:stock)).to validate_presence_of(:name) }
+    it { expect(build(:stock)).to validate_uniqueness_of(:symbol) }
   end
 end

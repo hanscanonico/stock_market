@@ -3,56 +3,9 @@
 RSpec.shared_examples "an asset subclass" do |factory_name, expected_category|
   subject { build(factory_name) }
 
-  describe "associations" do
-    it { is_expected.to have_many(:asset_values).dependent(:destroy) }
-  end
-
-  describe "validations" do
-    it { is_expected.to validate_presence_of(:symbol) }
-    it { is_expected.to validate_presence_of(:name) }
-    it { is_expected.to validate_uniqueness_of(:symbol) }
-  end
-
   describe ".category_name" do
     it "returns the correct category string" do
       expect(described_class.category_name).to eq(expected_category)
-    end
-  end
-
-  describe ".recently_synced" do
-    let!(:old)    { create(factory_name, last_synced_at: 2.days.ago) }
-    let!(:recent) { create(factory_name, last_synced_at: 1.hour.ago) }
-
-    it "orders by last_synced_at descending" do
-      result = described_class.recently_synced.where.not(last_synced_at: nil)
-      expect(result.first).to eq(recent)
-      expect(result.second).to eq(old)
-    end
-  end
-
-  describe ".search" do
-    let!(:asset) { create(factory_name, symbol: "FIND", name: "Findable Asset") }
-    let!(:other) { create(factory_name, symbol: "OTHER", name: "Other Asset") }
-
-    it "matches by symbol (case insensitive)" do
-      expect(described_class.search("find")).to include(asset)
-      expect(described_class.search("FIND")).to include(asset)
-      expect(described_class.search("find")).not_to include(other)
-    end
-
-    it "matches by name (case insensitive)" do
-      expect(described_class.search("findable")).to include(asset)
-      expect(described_class.search("FINDABLE")).to include(asset)
-    end
-
-    it "returns partial matches" do
-      expect(described_class.search("fin")).to include(asset)
-    end
-
-    context "when no match" do
-      it "returns empty" do
-        expect(described_class.search("zzznomatch")).to be_empty
-      end
     end
   end
 
@@ -61,6 +14,45 @@ RSpec.shared_examples "an asset subclass" do |factory_name, expected_category|
 
     it "returns the category string" do
       expect(asset.category).to eq(expected_category)
+    end
+  end
+
+  describe "Asset scopes (filtered by type)" do
+    describe ".recently_synced" do
+      let!(:old)    { create(factory_name, last_synced_at: 2.days.ago) }
+      let!(:recent) { create(factory_name, last_synced_at: 1.hour.ago) }
+
+      it "orders by last_synced_at descending" do
+        result = Asset.by_type(expected_category).recently_synced.where.not(last_synced_at: nil)
+        expect(result.first).to eq(recent)
+        expect(result.second).to eq(old)
+      end
+    end
+
+    describe ".search" do
+      let!(:asset) { create(factory_name, symbol: "FIND", name: "Findable Asset") }
+      let!(:other) { create(factory_name, symbol: "OTHER", name: "Other Asset") }
+
+      it "matches by symbol (case insensitive)" do
+        expect(Asset.search("find")).to include(asset)
+        expect(Asset.search("FIND")).to include(asset)
+        expect(Asset.search("find")).not_to include(other)
+      end
+
+      it "matches by name (case insensitive)" do
+        expect(Asset.search("findable")).to include(asset)
+        expect(Asset.search("FINDABLE")).to include(asset)
+      end
+
+      it "returns partial matches" do
+        expect(Asset.search("fin")).to include(asset)
+      end
+
+      context "when no match" do
+        it "returns empty" do
+          expect(Asset.search("zzznomatch")).to be_empty
+        end
+      end
     end
   end
 

@@ -58,12 +58,11 @@ module Admin
     private
 
     def set_asset
-      @asset = Assets::Base.find_by_symbol!(params[:symbol])
+      @asset = Asset.find_by_symbol!(params[:symbol])
     end
 
     def asset_params
-      # Dynamically determine param key based on asset class
-      params.expect(@asset.class.model_name.param_key.to_sym => [:custom_name])
+      params.expect(asset: [:custom_name])
     end
 
     def sync_button_target(only_synced)

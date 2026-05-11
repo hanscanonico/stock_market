@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
 module Assets
-  class Index < Base
+  class Index < ApplicationRecord
+    include Assetable
+
     self.table_name = "indexes"
 
-    def self.category_name
-      Base::Category::INDEX
-    end
+    def self.category_name = "index"
   end
 end

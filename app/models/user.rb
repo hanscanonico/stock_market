@@ -16,11 +16,11 @@ class User < ApplicationRecord
   has_many :holdings, dependent: :destroy
 
   def watching?(asset)
-    watchlist_items.exists?(asset_type: asset.class.name, asset_id: asset.id)
+    watchlist_items.exists?(asset_id: asset_record_id(asset))
   end
 
   def watchlist_item_for(asset)
-    watchlist_items.find_by(asset_type: asset.class.name, asset_id: asset.id)
+    watchlist_items.find_by(asset_id: asset_record_id(asset))
   end
 
   def stripe_active?
@@ -34,4 +34,6 @@ class User < ApplicationRecord
   def cancel_stripe_data!
     update!(stripe_subscription_id: nil, subscription_status: "canceled", plan: :free)
   end
+
+  include AssetIdentity
 end

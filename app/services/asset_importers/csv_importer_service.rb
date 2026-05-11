@@ -34,7 +34,7 @@ module AssetImporters
 
       # insert_all! bypasses callbacks and counter_cache — update both once
       Assets::CacheUpdaterService.call(@asset)
-      @asset.class.reset_counters(@asset.id, :asset_values)
+      Asset.reset_counters(@asset.id, :asset_values)
     end
 
     def build_rows
@@ -44,7 +44,7 @@ module AssetImporters
         next unless attributes[:date]
         next if %i[open high low close].all? { |k| attributes[k].nil? }
 
-        rows << attributes.merge(asset_type: @asset.class.name, asset_id: @asset.id)
+        rows << attributes.merge(asset_id: @asset.id)
       end
       rows
     end

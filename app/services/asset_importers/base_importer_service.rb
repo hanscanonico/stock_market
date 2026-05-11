@@ -8,7 +8,7 @@ module AssetImporters
       @symbol = symbol
       @name = name
       @description = description || "#{name} (#{symbol})"
-      @category = category || Assets::Base.determine_category(symbol)
+      @category = category || Asset.determine_category(symbol)
       @import_stats = { imported: 0, skipped: 0, errors: 0 }
     end
 
@@ -28,21 +28,26 @@ module AssetImporters
     attr_reader :asset, :import_stats
 
     def create_or_find_asset
-      model_class = Assets::Base.model_class_for_category(@category)
-      @asset = model_class.find_or_create_by(symbol: @symbol) do |a|
-        a.name = @name
-        a.description = @description
-        assign_currency(a, model_class)
+      @asset = Asset.find_or_initialize_by(symbol: @symbol)
+      if @asset.new_record?
+        model_class = Asset.model_class_for_category(@category)
+        assetable = model_class.new
+        @asset.assetable = assetable
+        @asset.name = @name
+        @asset.description = @description
+        assign_currency(@asset, assetable, model_class)
+        @asset.save!
       end
 
       Rails.logger.info "Asset record: #{@asset.name} (#{@asset.symbol}) [#{@asset.category}]"
     end
 
-    def assign_currency(asset, model_class)
-      currency_data = model_class.currency_for_symbol(@symbol)
+    def assign_currency(asset, assetable, _model_class)
+      currency_data = Asset.currency_for_symbol(@symbol)
       if currency_data[:base_currency]
-        asset.base_currency = currency_data[:base_currency]
-        asset.quote_currency = currency_data[:quote_currency]
+        assetable.base_currency = currency_data[:base_currency]
+        assetable.quote_currency = currency_data[:quote_currency]
+        asset.currency = currency_data[:quote_currency]
       else
         asset.currency = currency_data[:currency]
       end

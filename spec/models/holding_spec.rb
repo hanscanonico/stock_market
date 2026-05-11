@@ -14,11 +14,6 @@ RSpec.describe Holding, type: :model do
       expect(holding).to be_valid
     end
 
-    it "validates asset_type inclusion" do
-      validators = Holding.validators.map(&:class)
-      expect(validators).to include(ActiveModel::Validations::InclusionValidator)
-    end
-
     it "requires shares > 0" do
       holding = build(:holding, shares: 0)
       expect(holding).not_to be_valid

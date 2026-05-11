@@ -81,11 +81,13 @@ end
 - Symbol mappings in `app/models/concerns/symbols_names/`
 
 ## Asset Architecture
-- `Asset` (`app/models/asset.rb`) is an **abstract class** (`self.abstract_class = true`) — it cannot be instantiated directly and has no DB table of its own
-- 7 concrete subclasses, each with its **own table**: `Stock` → `stocks`, `Crypto` → `cryptos`, `Index` → `indexes`, `ForeignExchange` → `foreign_exchanges`, `Commodity` → `commodities`, `InterestRate` → `interest_rates`, `Bond` → `bonds`
-- **`schema.rb` is incomplete** — new asset tables are not reflected there; refer to `db/migrate/20260214150217_create_asset_tables.rb` for their schema
-- `AssetValue` belongs to asset via a polymorphic association (`asset_type` / `asset_id`)
-- Cross-table queries use `Asset.find_by_symbol` / `Asset.asset_classes` class methods (iterates all 7 tables)
+- Uses Rails **`delegated_type`** pattern: `Asset` is the shared record (single `assets` table), each type (`Assets::Stock`, `Assets::Crypto`, etc.) has its own slim table with only type-specific columns
+- `Asset` (`app/models/asset.rb`) holds all shared columns: `symbol`, `name`, `description`, `currency`, `current_price`, `last_synced_at`, etc.
+- 8 assetable types: `Assets::Stock` → `stocks`, `Assets::Crypto` → `cryptos`, `Assets::Index` → `indexes`, `Assets::ForeignExchange` → `foreign_exchanges`, `Assets::Commodity` → `commodities`, `Assets::InterestRate` → `interest_rates`, `Assets::Bond` → `bonds`, `Assets::Etf` → `etfs`
+- `AssetValue`, `Holding`, `WatchlistItem` all have a plain `belongs_to :asset` (no polymorphism)
+- Per-type models include the `Assetable` concern which delegates all shared column access to `asset`
+- `Asset::CATEGORIES` is the canonical list; use `Asset.find_by_symbol`, `Asset.by_type(category)`, `Asset.all_defined_symbols`
+- `ForeignExchange` retains `base_currency` / `quote_currency` on its own table; all other type tables have only `id` + timestamps
 
 ## Payments (Stripe)
 - **Stripe Checkout** for subscription payments (monthly)
@@ -100,7 +102,7 @@ end
 - **Helper**: `SeoHelper` (`app/helpers/seo_helper.rb`) — `set_seo(title:, description:, canonical:, noindex:)` sets meta description, canonical, OG, and Twitter Card tags; `json_ld(data)` renders JSON-LD `<script>` blocks
 - **Per-page SEO**: call `set_seo` at the top of each public view; i18n keys under `seo:` in locale files
 - **Layout** (`application.html.erb`): fallback meta description + Organization/WebSite JSON-LD on every page
-- **Sitemap**: `GenerateSitemapJob` generates `public/sitemap.xml` from `AllAsset` — scheduled daily at 3 AM (after asset update)
+- **Sitemap**: `GenerateSitemapJob` generates `public/sitemap.xml` from `Asset` — scheduled daily at 3 AM (after asset update)
 - **robots.txt**: `public/robots.txt` blocks `/admin/`, `/users/`, `/subscription`, `/stripe/`, `/cable`, `/up`
 
 ## Hotwire Architecture

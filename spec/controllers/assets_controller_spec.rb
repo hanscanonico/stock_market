@@ -146,7 +146,7 @@ RSpec.describe AssetsController, type: :controller do
 
       get :index
 
-      expect(assigns(:assets).first.respond_to?(:asset_type)).to be true
+      expect(assigns(:assets).first.respond_to?(:assetable_type)).to be true
     end
   end
 
