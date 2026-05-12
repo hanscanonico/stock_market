@@ -161,6 +161,18 @@
   --color-di-plus: rgb(34, 197, 94);
   --color-di-minus: rgb(239, 68, 68);
 
+  --color-cci-14: rgb(239, 68, 68);
+  --color-cci-20: rgb(14, 165, 233);
+  --color-cci-50: rgb(168, 85, 247);
+
+  --color-obv: rgb(16, 185, 129);
+
+  --color-mfi-9: rgb(239, 68, 68);
+  --color-mfi-14: rgb(14, 165, 233);
+  --color-mfi-21: rgb(168, 85, 247);
+
+  --color-parabolic_sar: rgb(255, 159, 64);
+
   /* ==========================================
    * GRADIENTS
    * ========================================== */

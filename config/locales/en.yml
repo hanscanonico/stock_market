@@ -198,6 +198,23 @@ en:
       adx:
         title: "Average Directional Index (ADX)"
         period_label: "ADX %{period}"
+      parabolic_sar:
+        title: "Parabolic SAR"
+        param_step: "Step"
+        param_max: "Max"
+      ichimoku:
+        title: "Ichimoku Cloud"
+        param_tenkan: "Tenkan"
+        param_kijun: "Kijun"
+        param_senkou_b: "Senkou B"
+      cci:
+        title: "Commodity Channel Index (CCI)"
+        period_label: "CCI %{period}"
+      obv:
+        title: "On-Balance Volume (OBV)"
+      mfi:
+        title: "Money Flow Index (MFI)"
+        period_label: "MFI %{period}"
       stats:
         latest_data: "Latest Data"
         price_statistics: "Price Statistics"
@@ -413,11 +430,25 @@ en:
     atr_upgrade: "Upgrade to Pro to choose any ATR period and display multiple at once."
     adx_teaser: "Sign up to access trend indicators like the Average Directional Index."
     adx_upgrade: "Upgrade to Pro to choose any ADX period and display multiple at once."
+    parabolic_sar_teaser: "Sign up to access trend indicators like Parabolic SAR."
+    parabolic_sar_upgrade: "Upgrade to Pro to unlock advanced trend indicators."
+    ichimoku_teaser: "Sign up to access trend indicators like the Ichimoku Cloud."
+    ichimoku_upgrade: "Upgrade to Pro to unlock advanced trend indicators."
+    cci_teaser: "Sign up to access momentum indicators like the Commodity Channel Index."
+    cci_upgrade: "Upgrade to Pro to choose any CCI period and display multiple at once."
+    obv_teaser: "Sign up to access volume indicators like On-Balance Volume."
+    obv_upgrade: "Upgrade to Pro to unlock advanced volume indicators."
+    mfi_teaser: "Sign up to access volume indicators like the Money Flow Index."
+    mfi_upgrade: "Upgrade to Pro to choose any MFI period and display multiple at once."
+
+  indicators:
+    show_on_chart: "Show on chart"
 
   indicator_groups:
     trend: "Trend"
     momentum: "Momentum"
     volatility: "Volatility"
+    volume: "Volume"
 
   flash:
     admin:

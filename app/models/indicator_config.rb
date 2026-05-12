@@ -10,14 +10,24 @@ IndicatorConfig = Struct.new(
   :warmup_extra,
   :paned,
   :group,
+  :params,
   keyword_init: true
 ) do
-  def warmup_extra
-    self[:warmup_extra] || 0
+  def warmup_extra(resolved_params = {})
+    raw = self[:warmup_extra] || 0
+    raw.respond_to?(:call) ? raw.call(resolved_params) : raw
   end
 
   def paned?
     self[:paned] || false
+  end
+
+  def params
+    self[:params] || {}
+  end
+
+  def period_free?
+    self[:pro_periods].nil?
   end
 end
 
@@ -27,7 +37,6 @@ class << IndicatorConfig
   end
 
   def grouped_configs
-    # group_by preserves Ruby hash insertion order, so rendered section order matches REGISTRY key order.
     IndicatorConfig::REGISTRY.values.reject { |c| c.group.nil? }.group_by(&:group)
   end
 end
@@ -153,5 +162,80 @@ IndicatorConfig::REGISTRY = {
     warmup_extra: 56,
     paned: true,
     group: :trend
+  ),
+  parabolic_sar: IndicatorConfig.new(
+    kind: :parabolic_sar,
+    abbr: "PSAR",
+    builder: Indicators::ParabolicSarDataBuilderService,
+    pro_periods: nil,
+    free_periods: nil,
+    view_ability: :view_parabolic_sar,
+    i18n_namespace: "assets.show.parabolic_sar",
+    color_class_prefix: "parabolic_sar-color-dot--",
+    teaser_key: "gates.parabolic_sar_teaser",
+    upgrade_key: "gates.parabolic_sar_upgrade",
+    paned: false,
+    group: :trend,
+    params: { step: 0.02, max: 0.2 }
+  ),
+  ichimoku: IndicatorConfig.new(
+    kind: :ichimoku,
+    abbr: "Ichimoku",
+    builder: Indicators::IchimokuDataBuilderService,
+    pro_periods: nil,
+    free_periods: nil,
+    view_ability: :view_ichimoku,
+    i18n_namespace: "assets.show.ichimoku",
+    color_class_prefix: "ichimoku-color-dot--",
+    teaser_key: "gates.ichimoku_teaser",
+    upgrade_key: "gates.ichimoku_upgrade",
+    paned: false,
+    group: :trend,
+    params: { tenkan: 9, kijun: 26, senkou_b: 52 },
+    warmup_extra: ->(p) { p.fetch(:senkou_b, 52).to_i + p.fetch(:kijun, 26).to_i - 1 }
+  ),
+  cci: IndicatorConfig.new(
+    kind: :cci,
+    abbr: "CCI",
+    builder: Indicators::CciDataBuilderService,
+    pro_periods: [14, 20, 50],
+    free_periods: [20],
+    select_ability: :select_cci_period,
+    view_ability: :view_cci,
+    i18n_namespace: "assets.show.cci",
+    color_class_prefix: "cci-color-dot--",
+    teaser_key: "gates.cci_teaser",
+    upgrade_key: "gates.cci_upgrade",
+    paned: true,
+    group: :momentum
+  ),
+  obv: IndicatorConfig.new(
+    kind: :obv,
+    abbr: "OBV",
+    builder: Indicators::ObvDataBuilderService,
+    pro_periods: nil,
+    free_periods: nil,
+    view_ability: :view_obv,
+    i18n_namespace: "assets.show.obv",
+    color_class_prefix: "obv-color-dot--",
+    teaser_key: "gates.obv_teaser",
+    upgrade_key: "gates.obv_upgrade",
+    paned: true,
+    group: :volume
+  ),
+  mfi: IndicatorConfig.new(
+    kind: :mfi,
+    abbr: "MFI",
+    builder: Indicators::MfiDataBuilderService,
+    pro_periods: [9, 14, 21],
+    free_periods: [14],
+    select_ability: :select_mfi_period,
+    view_ability: :view_mfi,
+    i18n_namespace: "assets.show.mfi",
+    color_class_prefix: "mfi-color-dot--",
+    teaser_key: "gates.mfi_teaser",
+    upgrade_key: "gates.mfi_upgrade",
+    paned: true,
+    group: :volume
   )
 }.freeze

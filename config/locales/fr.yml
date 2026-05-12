@@ -241,6 +241,23 @@ fr:
       adx:
         title: "Indice Directionnel Moyen (ADX)"
         period_label: "ADX %{period}"
+      parabolic_sar:
+        title: "SAR Parabolique"
+        param_step: "Pas"
+        param_max: "Max"
+      ichimoku:
+        title: "Nuage Ichimoku"
+        param_tenkan: "Tenkan"
+        param_kijun: "Kijun"
+        param_senkou_b: "Senkou B"
+      cci:
+        title: "Indice de Canal de Commodity (CCI)"
+        period_label: "CCI %{period}"
+      obv:
+        title: "Volume On-Balance (OBV)"
+      mfi:
+        title: "Indice de Flux Monétaire (MFI)"
+        period_label: "MFI %{period}"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -457,11 +474,25 @@ fr:
     atr_upgrade: "Passez à Pro pour choisir n'importe quelle période ATR et en afficher plusieurs simultanément."
     adx_teaser: "Inscrivez-vous pour accéder aux indicateurs de tendance comme l'Average Directional Index."
     adx_upgrade: "Passez à Pro pour choisir n'importe quelle période ADX et en afficher plusieurs simultanément."
+    parabolic_sar_teaser: "Inscrivez-vous pour accéder aux indicateurs de tendance comme le SAR Parabolique."
+    parabolic_sar_upgrade: "Passez à Pro pour débloquer les indicateurs de tendance avancés."
+    ichimoku_teaser: "Inscrivez-vous pour accéder aux indicateurs de tendance comme le Nuage Ichimoku."
+    ichimoku_upgrade: "Passez à Pro pour débloquer les indicateurs de tendance avancés."
+    cci_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme l'Indice de Canal de Commodity."
+    cci_upgrade: "Passez à Pro pour choisir n'importe quelle période CCI et en afficher plusieurs simultanément."
+    obv_teaser: "Inscrivez-vous pour accéder aux indicateurs de volume comme le Volume On-Balance."
+    obv_upgrade: "Passez à Pro pour débloquer les indicateurs de volume avancés."
+    mfi_teaser: "Inscrivez-vous pour accéder aux indicateurs de volume comme l'Indice de Flux Monétaire."
+    mfi_upgrade: "Passez à Pro pour choisir n'importe quelle période MFI et en afficher plusieurs simultanément."
+
+  indicators:
+    show_on_chart: "Afficher sur le graphique"
 
   indicator_groups:
     trend: "Tendance"
     momentum: "Momentum"
     volatility: "Volatilité"
+    volume: "Volume"
 
   flash:
     admin:

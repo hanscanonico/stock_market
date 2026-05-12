@@ -55,11 +55,16 @@ class AssetsController < ApplicationController
   end
 
   def show_params
-    indicator_period_params = IndicatorConfig::REGISTRY.keys.each_with_object({}) do |kind, h|
-      h["#{kind}_periods"] = []
-    end
+    enabled = IndicatorConfig::REGISTRY.values.select(&:period_free?).map { |c| "#{c.kind}_enabled" }
     params.permit(:symbol, :kind, :start_date, :end_date, :compare_with, :display_currency, :comparison_mode,
-                  **indicator_period_params)
+                  *enabled, **indicator_field_permits)
+  end
+
+  def indicator_field_permits
+    IndicatorConfig::REGISTRY.keys.to_h { |kind| ["#{kind}_periods", []] }.merge(
+      IndicatorConfig::REGISTRY.values.select { |c| c.params.any? }
+                               .to_h { |c| ["#{c.kind}_params", c.params.keys.map(&:to_s)] }
+    )
   end
 
   def load_data

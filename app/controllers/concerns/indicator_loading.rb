@@ -6,6 +6,8 @@ module IndicatorLoading
   private
 
   def gate_indicator(config)
+    return gate_parameterless_indicator(config) if config.period_free?
+
     if can?(config.select_ability, :asset)
       allowed_periods = config.pro_periods
       access = :pro
@@ -17,29 +19,61 @@ module IndicatorLoading
       access = :none
     end
     requested = Array(show_params["#{config.kind}_periods"]).map(&:to_i).select(&:positive?)
-    { access: access, allowed_periods: allowed_periods, periods: allowed_periods & requested }
+    { access: access, allowed_periods: allowed_periods, periods: allowed_periods & requested,
+      period_free: false, resolved_params: {} }
   end
 
-  def build_indicator_data(config, periods:, **)
-    return { datasets: [], warmup_values: [] } if periods.empty? || @comparison_asset.present?
+  def gate_parameterless_indicator(config)
+    base = { allowed_periods: nil, period_free: true }
+    return base.merge(access: :none, periods: [], resolved_params: {}) unless can?(config.view_ability, :asset)
 
-    warmup = load_warmup(periods, extra: config.warmup_extra)
+    unless show_params["#{config.kind}_enabled"] == "1"
+      return base.merge(access: :free, periods: [],
+                        resolved_params: {})
+    end
+
+    resolved_params = resolve_indicator_params(config)
+    base.merge(access: :free, periods: nil, resolved_params: resolved_params)
+  end
+
+  def resolve_indicator_params(config)
+    return {} if config.params.empty?
+
+    submitted = show_params["#{config.kind}_params"].to_h
+    config.params.each_with_object({}) do |(key, default), out|
+      val = submitted[key.to_s]
+      out[key] = if val.present?
+                   default.is_a?(Integer) ? val.to_i : val.to_f
+                 else
+                   default
+                 end
+    end
+  end
+
+  def build_indicator_data(config, periods:, resolved_params: {}, **)
+    return { datasets: [], warmup_values: [] } if periods&.empty? || @comparison_asset.present?
+
+    warmup = load_warmup(periods, extra: config.warmup_extra(resolved_params))
     warmup = convert_warmup(warmup)
-    datasets = config.builder.call(
-      asset_values: @converted_asset_values,
-      periods: periods,
-      warmup_values: warmup
-    )
+
+    builder_args = { asset_values: @converted_asset_values, warmup_values: warmup }
+    builder_args[:periods] = periods unless periods.nil?
+    builder_args[:params] = resolved_params if resolved_params.any?
+
+    datasets = config.builder.call(**builder_args)
     { datasets: datasets, warmup_values: warmup }
   end
 
   def load_warmup(periods, extra: 0)
     return [] unless @start_date
 
+    limit = periods.nil? ? extra : (periods.max - 1 + extra)
+    return [] if limit <= 0
+
     @asset.asset_values
           .where(date: ...@start_date)
           .order(date: :desc)
-          .limit(periods.max - 1 + extra)
+          .limit(limit)
           .reverse
   end
 

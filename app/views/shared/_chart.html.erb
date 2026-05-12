@@ -47,5 +47,20 @@
     <span class="pane-label">ADX</span>
     <canvas data-adx-chart-target="canvas"></canvas>
   </div>
+  <div class="cci-pane" hidden
+       data-controller="cci-chart">
+    <span class="pane-label">CCI</span>
+    <canvas data-cci-chart-target="canvas"></canvas>
+  </div>
+  <div class="obv-pane" hidden
+       data-controller="obv-chart">
+    <span class="pane-label">OBV</span>
+    <canvas data-obv-chart-target="canvas"></canvas>
+  </div>
+  <div class="mfi-pane" hidden
+       data-controller="mfi-chart">
+    <span class="pane-label">MFI</span>
+    <canvas data-mfi-chart-target="canvas"></canvas>
+  </div>
   <%= local_assigns[:extra_controls] %>
 </div>

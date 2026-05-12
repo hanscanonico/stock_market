@@ -23,6 +23,17 @@ class Ability
   private
 
   def grant_registered_abilities(user)
+    grant_view_abilities
+    can :simulate, :investment
+    can :manage, WatchlistItem, user_id: user.id
+    can :manage, Holding, user_id: user.id
+
+    return unless user.pro?
+
+    grant_pro_abilities
+  end
+
+  def grant_view_abilities
     can :view_full_history, :asset
     can :compare_chart, :asset
     can :view_sma, :asset
@@ -33,12 +44,14 @@ class Ability
     can :view_stochastic, :asset
     can :view_atr, :asset
     can :view_adx, :asset
-    can :simulate, :investment
-    can :manage, WatchlistItem, user_id: user.id
-    can :manage, Holding, user_id: user.id
+    can :view_parabolic_sar, :asset
+    can :view_ichimoku, :asset
+    can :view_cci, :asset
+    can :view_obv, :asset
+    can :view_mfi, :asset
+  end
 
-    return unless user.pro?
-
+  def grant_pro_abilities
     can :select_currency, :asset
     can :compare_simulation, :investment
     can :select_sma_period, :asset
@@ -49,5 +62,7 @@ class Ability
     can :select_stochastic_period, :asset
     can :select_atr_period, :asset
     can :select_adx_period, :asset
+    can :select_mfi_period, :asset
+    can :select_cci_period, :asset
   end
 end
