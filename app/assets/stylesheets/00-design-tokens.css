@@ -173,6 +173,23 @@
 
   --color-parabolic_sar: rgb(255, 159, 64);
 
+  --color-williams_r-9: rgb(239, 68, 68);
+  --color-williams_r-14: rgb(14, 165, 233);
+  --color-williams_r-21: rgb(168, 85, 247);
+  --color-williams_r-28: rgb(251, 146, 60);
+
+  --color-vwap: rgb(34, 197, 94);
+
+  --color-keltner_channels: rgb(251, 191, 36);
+
+  --color-aroon-14: rgb(239, 68, 68);
+  --color-aroon-25: rgb(14, 165, 233);
+  --color-aroon-50: rgb(168, 85, 247);
+
+  --color-stochastic_rsi-9: rgb(239, 68, 68);
+  --color-stochastic_rsi-14: rgb(14, 165, 233);
+  --color-stochastic_rsi-21: rgb(168, 85, 247);
+
   /* ==========================================
    * GRADIENTS
    * ========================================== */

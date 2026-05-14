@@ -49,6 +49,11 @@ class Ability
     can :view_cci, :asset
     can :view_obv, :asset
     can :view_mfi, :asset
+    can :view_williams_r, :asset
+    can :view_vwap, :asset
+    can :view_keltner_channels, :asset
+    can :view_aroon, :asset
+    can :view_stochastic_rsi, :asset
   end
 
   def grant_pro_abilities
@@ -64,5 +69,8 @@ class Ability
     can :select_adx_period, :asset
     can :select_mfi_period, :asset
     can :select_cci_period, :asset
+    can :select_williams_r_period, :asset
+    can :select_aroon_period, :asset
+    can :select_stochastic_rsi_period, :asset
   end
 end

@@ -215,6 +215,22 @@ en:
       mfi:
         title: "Money Flow Index (MFI)"
         period_label: "MFI %{period}"
+      williams_r:
+        title: "Williams %R"
+        period_label: "Williams %%R %{period}"
+      vwap:
+        title: "Volume Weighted Average Price (VWAP)"
+      keltner_channels:
+        title: "Keltner Channels"
+        param_ema_period: "EMA Period"
+        param_atr_period: "ATR Period"
+        param_multiplier: "Multiplier"
+      aroon:
+        title: "Aroon"
+        period_label: "Aroon %{period}"
+      stochastic_rsi:
+        title: "Stochastic RSI"
+        period_label: "StochRSI %{period}"
       stats:
         latest_data: "Latest Data"
         price_statistics: "Price Statistics"
@@ -440,6 +456,16 @@ en:
     obv_upgrade: "Upgrade to Pro to unlock advanced volume indicators."
     mfi_teaser: "Sign up to access volume indicators like the Money Flow Index."
     mfi_upgrade: "Upgrade to Pro to choose any MFI period and display multiple at once."
+    williams_r_teaser: "Sign up to access momentum indicators like Williams %R."
+    williams_r_upgrade: "Upgrade to Pro to choose any Williams %R period and display multiple at once."
+    vwap_teaser: "Sign up to access volume indicators like VWAP."
+    vwap_upgrade: "Upgrade to Pro to unlock advanced volume indicators."
+    keltner_channels_teaser: "Sign up to access volatility indicators like Keltner Channels."
+    keltner_channels_upgrade: "Upgrade to Pro to unlock advanced volatility indicators."
+    aroon_teaser: "Sign up to access trend indicators like the Aroon Oscillator."
+    aroon_upgrade: "Upgrade to Pro to choose any Aroon period and display multiple at once."
+    stochastic_rsi_teaser: "Sign up to access momentum indicators like the Stochastic RSI."
+    stochastic_rsi_upgrade: "Upgrade to Pro to choose any Stochastic RSI period and display multiple at once."
 
   indicators:
     show_on_chart: "Show on chart"

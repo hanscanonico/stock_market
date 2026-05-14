@@ -258,6 +258,22 @@ fr:
       mfi:
         title: "Indice de Flux Monétaire (MFI)"
         period_label: "MFI %{period}"
+      williams_r:
+        title: "Williams %R"
+        period_label: "Williams %%R %{period}"
+      vwap:
+        title: "Prix Moyen Pondéré par le Volume (VWAP)"
+      keltner_channels:
+        title: "Canaux de Keltner"
+        param_ema_period: "Période EMA"
+        param_atr_period: "Période ATR"
+        param_multiplier: "Multiplicateur"
+      aroon:
+        title: "Aroon"
+        period_label: "Aroon %{period}"
+      stochastic_rsi:
+        title: "RSI Stochastique"
+        period_label: "StochRSI %{period}"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -484,6 +500,16 @@ fr:
     obv_upgrade: "Passez à Pro pour débloquer les indicateurs de volume avancés."
     mfi_teaser: "Inscrivez-vous pour accéder aux indicateurs de volume comme l'Indice de Flux Monétaire."
     mfi_upgrade: "Passez à Pro pour choisir n'importe quelle période MFI et en afficher plusieurs simultanément."
+    williams_r_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme le Williams %R."
+    williams_r_upgrade: "Passez à Pro pour choisir n'importe quelle période Williams %R et en afficher plusieurs simultanément."
+    vwap_teaser: "Inscrivez-vous pour accéder aux indicateurs de volume comme le VWAP."
+    vwap_upgrade: "Passez à Pro pour débloquer les indicateurs de volume avancés."
+    keltner_channels_teaser: "Inscrivez-vous pour accéder aux indicateurs de volatilité comme les Canaux de Keltner."
+    keltner_channels_upgrade: "Passez à Pro pour débloquer les indicateurs de volatilité avancés."
+    aroon_teaser: "Inscrivez-vous pour accéder aux indicateurs de tendance comme l'Oscillateur Aroon."
+    aroon_upgrade: "Passez à Pro pour choisir n'importe quelle période Aroon et en afficher plusieurs simultanément."
+    stochastic_rsi_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme le RSI Stochastique."
+    stochastic_rsi_upgrade: "Passez à Pro pour choisir n'importe quelle période RSI Stochastique et en afficher plusieurs simultanément."
 
   indicators:
     show_on_chart: "Afficher sur le graphique"

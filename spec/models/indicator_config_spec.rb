@@ -18,29 +18,30 @@ RSpec.describe IndicatorConfig do
       expect(grouped.keys).to eq(%i[trend momentum volatility volume])
     end
 
-    it "puts SMA, EMA, ADX, PSAR, and Ichimoku in the trend group" do
-      expect(grouped[:trend].map(&:kind)).to contain_exactly(:sma, :ema, :adx, :parabolic_sar, :ichimoku)
+    it "puts SMA, EMA, ADX, PSAR, Ichimoku, and Aroon in the trend group" do
+      expect(grouped[:trend].map(&:kind)).to contain_exactly(:sma, :ema, :adx, :parabolic_sar, :ichimoku, :aroon)
     end
 
-    it "puts RSI, MACD, Stochastic, and CCI in the momentum group" do
-      expect(grouped[:momentum].map(&:kind)).to contain_exactly(:rsi, :macd, :stochastic, :cci)
+    it "puts RSI, MACD, Stochastic, CCI, Williams %R, and Stochastic RSI in the momentum group" do
+      expect(grouped[:momentum].map(&:kind)).to contain_exactly(:rsi, :macd, :stochastic, :cci, :williams_r, :stochastic_rsi)
     end
 
-    it "puts Bollinger Bands and ATR in the volatility group" do
-      expect(grouped[:volatility].map(&:kind)).to contain_exactly(:bollinger_bands, :atr)
+    it "puts Bollinger Bands, ATR, and Keltner Channels in the volatility group" do
+      expect(grouped[:volatility].map(&:kind)).to contain_exactly(:bollinger_bands, :atr, :keltner_channels)
     end
 
-    it "puts OBV and MFI in the volume group" do
-      expect(grouped[:volume].map(&:kind)).to contain_exactly(:obv, :mfi)
+    it "puts OBV, MFI, and VWAP in the volume group" do
+      expect(grouped[:volume].map(&:kind)).to contain_exactly(:obv, :mfi, :vwap)
     end
   end
 
   describe "REGISTRY group assignments" do
     {
-      sma: :trend, ema: :trend, adx: :trend, parabolic_sar: :trend, ichimoku: :trend,
+      sma: :trend, ema: :trend, adx: :trend, parabolic_sar: :trend, ichimoku: :trend, aroon: :trend,
       rsi: :momentum, macd: :momentum, stochastic: :momentum, cci: :momentum,
-      bollinger_bands: :volatility, atr: :volatility,
-      obv: :volume, mfi: :volume
+      williams_r: :momentum, stochastic_rsi: :momentum,
+      bollinger_bands: :volatility, atr: :volatility, keltner_channels: :volatility,
+      obv: :volume, mfi: :volume, vwap: :volume
     }.each do |kind, expected_group|
       it "assigns #{kind} to the #{expected_group} group" do
         expect(IndicatorConfig::REGISTRY[kind].group).to eq(expected_group)
