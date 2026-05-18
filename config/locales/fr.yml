@@ -274,6 +274,21 @@ fr:
       stochastic_rsi:
         title: "RSI Stochastique"
         period_label: "StochRSI %{period}"
+      supertrend:
+        title: "Supertrend"
+        param_atr_period: "Période ATR"
+        param_multiplier: "Multiplicateur"
+      donchian_channels:
+        title: "Canaux Donchian"
+        period_label: "DC %{period}"
+      cmf:
+        title: "Flux Monétaire Chaikin (CMF)"
+        period_label: "CMF %{period}"
+      roc:
+        title: "Taux de Variation (ROC)"
+        period_label: "ROC %{period}"
+      awesome_oscillator:
+        title: "Awesome Oscillator (AO)"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -510,6 +525,16 @@ fr:
     aroon_upgrade: "Passez à Pro pour choisir n'importe quelle période Aroon et en afficher plusieurs simultanément."
     stochastic_rsi_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme le RSI Stochastique."
     stochastic_rsi_upgrade: "Passez à Pro pour choisir n'importe quelle période RSI Stochastique et en afficher plusieurs simultanément."
+    supertrend_teaser: "Inscrivez-vous pour accéder aux indicateurs de tendance comme le Supertrend."
+    supertrend_upgrade: "Passez à Pro pour débloquer les indicateurs de tendance avancés."
+    donchian_channels_teaser: "Inscrivez-vous pour accéder aux indicateurs de volatilité comme les Canaux Donchian."
+    donchian_channels_upgrade: "Passez à Pro pour choisir n'importe quelle période Donchian et en afficher plusieurs simultanément."
+    cmf_teaser: "Inscrivez-vous pour accéder aux indicateurs de volume comme le Flux Monétaire Chaikin."
+    cmf_upgrade: "Passez à Pro pour choisir n'importe quelle période CMF et en afficher plusieurs simultanément."
+    roc_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme le Taux de Variation."
+    roc_upgrade: "Passez à Pro pour choisir n'importe quelle période ROC et en afficher plusieurs simultanément."
+    awesome_oscillator_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme l'Awesome Oscillator."
+    awesome_oscillator_upgrade: "Passez à Pro pour débloquer les indicateurs de momentum avancés."
 
   indicators:
     show_on_chart: "Afficher sur le graphique"

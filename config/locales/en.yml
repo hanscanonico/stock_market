@@ -231,6 +231,21 @@ en:
       stochastic_rsi:
         title: "Stochastic RSI"
         period_label: "StochRSI %{period}"
+      supertrend:
+        title: "Supertrend"
+        param_atr_period: "ATR Period"
+        param_multiplier: "Multiplier"
+      donchian_channels:
+        title: "Donchian Channels"
+        period_label: "DC %{period}"
+      cmf:
+        title: "Chaikin Money Flow (CMF)"
+        period_label: "CMF %{period}"
+      roc:
+        title: "Rate of Change (ROC)"
+        period_label: "ROC %{period}"
+      awesome_oscillator:
+        title: "Awesome Oscillator (AO)"
       stats:
         latest_data: "Latest Data"
         price_statistics: "Price Statistics"
@@ -466,6 +481,16 @@ en:
     aroon_upgrade: "Upgrade to Pro to choose any Aroon period and display multiple at once."
     stochastic_rsi_teaser: "Sign up to access momentum indicators like the Stochastic RSI."
     stochastic_rsi_upgrade: "Upgrade to Pro to choose any Stochastic RSI period and display multiple at once."
+    supertrend_teaser: "Sign up to access trend indicators like the Supertrend."
+    supertrend_upgrade: "Upgrade to Pro to unlock advanced trend indicators."
+    donchian_channels_teaser: "Sign up to access volatility indicators like Donchian Channels."
+    donchian_channels_upgrade: "Upgrade to Pro to choose any Donchian Channel period and display multiple at once."
+    cmf_teaser: "Sign up to access volume indicators like Chaikin Money Flow."
+    cmf_upgrade: "Upgrade to Pro to choose any CMF period and display multiple at once."
+    roc_teaser: "Sign up to access momentum indicators like the Rate of Change."
+    roc_upgrade: "Upgrade to Pro to choose any ROC period and display multiple at once."
+    awesome_oscillator_teaser: "Sign up to access momentum indicators like the Awesome Oscillator."
+    awesome_oscillator_upgrade: "Upgrade to Pro to unlock advanced momentum indicators."
 
   indicators:
     show_on_chart: "Show on chart"

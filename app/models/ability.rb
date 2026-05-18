@@ -54,6 +54,11 @@ class Ability
     can :view_keltner_channels, :asset
     can :view_aroon, :asset
     can :view_stochastic_rsi, :asset
+    can :view_supertrend, :asset
+    can :view_donchian_channels, :asset
+    can :view_cmf, :asset
+    can :view_roc, :asset
+    can :view_awesome_oscillator, :asset
   end
 
   def grant_pro_abilities
@@ -72,5 +77,8 @@ class Ability
     can :select_williams_r_period, :asset
     can :select_aroon_period, :asset
     can :select_stochastic_rsi_period, :asset
+    can :select_donchian_channels_period, :asset
+    can :select_cmf_period, :asset
+    can :select_roc_period, :asset
   end
 end

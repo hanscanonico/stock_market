@@ -190,6 +190,18 @@
   --color-stochastic_rsi-14: rgb(14, 165, 233);
   --color-stochastic_rsi-21: rgb(168, 85, 247);
 
+  --color-donchian_channels-10: rgb(239, 68, 68);
+  --color-donchian_channels-20: rgb(14, 165, 233);
+  --color-donchian_channels-55: rgb(168, 85, 247);
+
+  --color-cmf-10: rgb(239, 68, 68);
+  --color-cmf-20: rgb(14, 165, 233);
+  --color-cmf-21: rgb(168, 85, 247);
+
+  --color-roc-9:  rgb(239, 68, 68);
+  --color-roc-14: rgb(14, 165, 233);
+  --color-roc-25: rgb(168, 85, 247);
+
   /* ==========================================
    * GRADIENTS
    * ========================================== */

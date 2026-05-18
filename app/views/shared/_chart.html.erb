@@ -22,60 +22,75 @@
       height="400">
     </canvas>
   </div>
-  <div class="rsi-pane" hidden
+  <div class="indicator-pane rsi-pane" hidden
        data-controller="rsi-chart">
     <span class="pane-label">RSI</span>
     <canvas data-rsi-chart-target="canvas"></canvas>
   </div>
-  <div class="macd-pane" hidden
+  <div class="indicator-pane macd-pane" hidden
        data-controller="macd-chart">
     <span class="pane-label">MACD (12,26,9)</span>
     <canvas data-macd-chart-target="canvas"></canvas>
   </div>
-  <div class="stochastic-pane" hidden
+  <div class="indicator-pane stochastic-pane" hidden
        data-controller="stochastic-chart">
     <span class="pane-label">Stochastic</span>
     <canvas data-stochastic-chart-target="canvas"></canvas>
   </div>
-  <div class="atr-pane" hidden
+  <div class="indicator-pane atr-pane" hidden
        data-controller="atr-chart">
     <span class="pane-label">ATR</span>
     <canvas data-atr-chart-target="canvas"></canvas>
   </div>
-  <div class="adx-pane" hidden
+  <div class="indicator-pane adx-pane" hidden
        data-controller="adx-chart">
     <span class="pane-label">ADX</span>
     <canvas data-adx-chart-target="canvas"></canvas>
   </div>
-  <div class="cci-pane" hidden
+  <div class="indicator-pane cci-pane" hidden
        data-controller="cci-chart">
     <span class="pane-label">CCI</span>
     <canvas data-cci-chart-target="canvas"></canvas>
   </div>
-  <div class="obv-pane" hidden
+  <div class="indicator-pane obv-pane" hidden
        data-controller="obv-chart">
     <span class="pane-label">OBV</span>
     <canvas data-obv-chart-target="canvas"></canvas>
   </div>
-  <div class="mfi-pane" hidden
+  <div class="indicator-pane mfi-pane" hidden
        data-controller="mfi-chart">
     <span class="pane-label">MFI</span>
     <canvas data-mfi-chart-target="canvas"></canvas>
   </div>
-  <div class="williams-r-pane" hidden
+  <div class="indicator-pane williams-r-pane" hidden
        data-controller="williams-r-chart">
     <span class="pane-label">Williams %R</span>
     <canvas data-williams-r-chart-target="canvas"></canvas>
   </div>
-  <div class="aroon-pane" hidden
+  <div class="indicator-pane aroon-pane" hidden
        data-controller="aroon-chart">
     <span class="pane-label">Aroon</span>
     <canvas data-aroon-chart-target="canvas"></canvas>
   </div>
-  <div class="stochastic-rsi-pane" hidden
+  <div class="indicator-pane stochastic-rsi-pane" hidden
        data-controller="stochastic-rsi-chart">
     <span class="pane-label">Stochastic RSI</span>
     <canvas data-stochastic-rsi-chart-target="canvas"></canvas>
+  </div>
+  <div class="indicator-pane cmf-pane" hidden
+       data-controller="cmf-chart">
+    <span class="pane-label">CMF</span>
+    <canvas data-cmf-chart-target="canvas"></canvas>
+  </div>
+  <div class="indicator-pane roc-pane" hidden
+       data-controller="roc-chart">
+    <span class="pane-label">ROC</span>
+    <canvas data-roc-chart-target="canvas"></canvas>
+  </div>
+  <div class="indicator-pane awesome-oscillator-pane" hidden
+       data-controller="awesome-oscillator-chart">
+    <span class="pane-label">AO</span>
+    <canvas data-awesome-oscillator-chart-target="canvas"></canvas>
   </div>
   <%= local_assigns[:extra_controls] %>
 </div>

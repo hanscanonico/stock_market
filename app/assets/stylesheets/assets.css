@@ -459,6 +459,79 @@ button.category-pill {
 .mfi-color-dot--14 { background-color: var(--color-mfi-14); }
 .mfi-color-dot--21 { background-color: var(--color-mfi-21); }
 
+.williams_r-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.williams_r-color-dot--9  { background-color: var(--color-williams_r-9); }
+.williams_r-color-dot--14 { background-color: var(--color-williams_r-14); }
+.williams_r-color-dot--21 { background-color: var(--color-williams_r-21); }
+.williams_r-color-dot--28 { background-color: var(--color-williams_r-28); }
+
+.aroon-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.aroon-color-dot--14 { background-color: var(--color-aroon-14); }
+.aroon-color-dot--25 { background-color: var(--color-aroon-25); }
+.aroon-color-dot--50 { background-color: var(--color-aroon-50); }
+
+.stochastic_rsi-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stochastic_rsi-color-dot--9  { background-color: var(--color-stochastic_rsi-9); }
+.stochastic_rsi-color-dot--14 { background-color: var(--color-stochastic_rsi-14); }
+.stochastic_rsi-color-dot--21 { background-color: var(--color-stochastic_rsi-21); }
+
+.donchian_channels-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.donchian_channels-color-dot--10 { background-color: var(--color-donchian_channels-10); }
+.donchian_channels-color-dot--20 { background-color: var(--color-donchian_channels-20); }
+.donchian_channels-color-dot--55 { background-color: var(--color-donchian_channels-55); }
+
+.cmf-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cmf-color-dot--10 { background-color: var(--color-cmf-10); }
+.cmf-color-dot--20 { background-color: var(--color-cmf-20); }
+.cmf-color-dot--21 { background-color: var(--color-cmf-21); }
+
+.roc-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.roc-color-dot--9  { background-color: var(--color-roc-9); }
+.roc-color-dot--14 { background-color: var(--color-roc-14); }
+.roc-color-dot--25 { background-color: var(--color-roc-25); }
+
 .indicator-param-input {
   width: 5rem;
   padding: var(--space-1) var(--space-2);
@@ -499,62 +572,14 @@ button.category-pill {
   z-index: 1;
 }
 
-.rsi-pane {
+.indicator-pane {
   position: relative;
   border-top: var(--border-width-1) solid var(--color-border-light);
   padding: var(--space-4) var(--space-8);
   height: var(--indicator-pane-height);
 }
 
-.rsi-pane canvas {
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.macd-pane {
-  position: relative;
-  border-top: var(--border-width-1) solid var(--color-border-light);
-  padding: var(--space-4) var(--space-8);
-  height: var(--indicator-pane-height);
-}
-
-.macd-pane canvas {
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.stochastic-pane {
-  position: relative;
-  border-top: var(--border-width-1) solid var(--color-border-light);
-  padding: var(--space-4) var(--space-8);
-  height: var(--indicator-pane-height);
-}
-
-.stochastic-pane canvas {
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.atr-pane {
-  position: relative;
-  border-top: var(--border-width-1) solid var(--color-border-light);
-  padding: var(--space-4) var(--space-8);
-  height: var(--indicator-pane-height);
-}
-
-.atr-pane canvas {
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.adx-pane {
-  position: relative;
-  border-top: var(--border-width-1) solid var(--color-border-light);
-  padding: var(--space-4) var(--space-8);
-  height: var(--indicator-pane-height);
-}
-
-.adx-pane canvas {
+.indicator-pane canvas {
   width: 100% !important;
   height: 100% !important;
 }
