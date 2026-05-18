@@ -289,6 +289,21 @@ fr:
         period_label: "ROC %{period}"
       awesome_oscillator:
         title: "Awesome Oscillator (AO)"
+      wma:
+        title: "Moyenne Mobile Pondérée (WMA)"
+        period_label: "WMA %{period}"
+      hma:
+        title: "Moyenne Mobile Hull (HMA)"
+        period_label: "HMA %{period}"
+      dema:
+        title: "MM Exponentielle Double (DEMA)"
+        period_label: "DEMA %{period}"
+      tema:
+        title: "MM Exponentielle Triple (TEMA)"
+        period_label: "TEMA %{period}"
+      trix:
+        title: "EMA Triple Lissée (TRIX)"
+        period_label: "TRIX %{period}"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -535,6 +550,16 @@ fr:
     roc_upgrade: "Passez à Pro pour choisir n'importe quelle période ROC et en afficher plusieurs simultanément."
     awesome_oscillator_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme l'Awesome Oscillator."
     awesome_oscillator_upgrade: "Passez à Pro pour débloquer les indicateurs de momentum avancés."
+    wma_teaser: "Inscrivez-vous pour accéder aux indicateurs de moyenne mobile comme la WMA."
+    wma_upgrade: "Passez à Pro pour choisir n'importe quelle période WMA et en afficher plusieurs simultanément."
+    hma_teaser: "Inscrivez-vous pour accéder aux indicateurs de moyenne mobile comme la HMA."
+    hma_upgrade: "Passez à Pro pour choisir n'importe quelle période HMA et en afficher plusieurs simultanément."
+    dema_teaser: "Inscrivez-vous pour accéder aux indicateurs de moyenne mobile comme la DEMA."
+    dema_upgrade: "Passez à Pro pour choisir n'importe quelle période DEMA et en afficher plusieurs simultanément."
+    tema_teaser: "Inscrivez-vous pour accéder aux indicateurs de moyenne mobile comme la TEMA."
+    tema_upgrade: "Passez à Pro pour choisir n'importe quelle période TEMA et en afficher plusieurs simultanément."
+    trix_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme le TRIX."
+    trix_upgrade: "Passez à Pro pour choisir n'importe quelle période TRIX et en afficher plusieurs simultanément."
 
   indicators:
     show_on_chart: "Afficher sur le graphique"
@@ -544,6 +569,7 @@ fr:
     momentum: "Momentum"
     volatility: "Volatilité"
     volume: "Volume"
+    moving_average: "Moyennes Mobiles"
 
   flash:
     admin:

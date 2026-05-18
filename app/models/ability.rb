@@ -59,6 +59,11 @@ class Ability
     can :view_cmf, :asset
     can :view_roc, :asset
     can :view_awesome_oscillator, :asset
+    can :view_wma, :asset
+    can :view_hma, :asset
+    can :view_dema, :asset
+    can :view_tema, :asset
+    can :view_trix, :asset
   end
 
   def grant_pro_abilities
@@ -80,5 +85,10 @@ class Ability
     can :select_donchian_channels_period, :asset
     can :select_cmf_period, :asset
     can :select_roc_period, :asset
+    can :select_wma_period, :asset
+    can :select_hma_period, :asset
+    can :select_dema_period, :asset
+    can :select_tema_period, :asset
+    can :select_trix_period, :asset
   end
 end

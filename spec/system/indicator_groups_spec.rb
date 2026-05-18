@@ -11,7 +11,7 @@ RSpec.describe "Indicator groups on the asset show page", type: :system do
                          close: 150.0, open: 149.0, high: 151.0, low: 148.0)
   end
 
-  it "renders four group sections in Trend → Momentum → Volatility → Volume order" do
+  it "renders five group sections in Trend → Momentum → Volatility → Volume → Moving Averages order" do
     visit instrument_path(symbol: stock.symbol)
 
     headers = page.all(".indicator-group .indicator-group-header").map(&:text)
@@ -19,7 +19,8 @@ RSpec.describe "Indicator groups on the asset show page", type: :system do
       I18n.t("indicator_groups.trend"),
       I18n.t("indicator_groups.momentum"),
       I18n.t("indicator_groups.volatility"),
-      I18n.t("indicator_groups.volume")
+      I18n.t("indicator_groups.volume"),
+      I18n.t("indicator_groups.moving_average")
     ])
   end
 

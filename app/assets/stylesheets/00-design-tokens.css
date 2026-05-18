@@ -202,6 +202,30 @@
   --color-roc-14: rgb(14, 165, 233);
   --color-roc-25: rgb(168, 85, 247);
 
+  --color-wma-20: rgb(139, 92, 246);
+  --color-wma-50: rgb(6, 182, 212);
+  --color-wma-100: rgb(249, 115, 22);
+  --color-wma-200: rgb(16, 185, 129);
+
+  --color-hma-20: rgb(236, 72, 153);
+  --color-hma-50: rgb(20, 184, 166);
+  --color-hma-100: rgb(250, 204, 21);
+  --color-hma-200: rgb(99, 102, 241);
+
+  --color-dema-20: rgb(239, 68, 68);
+  --color-dema-50: rgb(234, 88, 12);
+  --color-dema-100: rgb(34, 197, 94);
+  --color-dema-200: rgb(14, 165, 233);
+
+  --color-tema-20: rgb(168, 85, 247);
+  --color-tema-50: rgb(52, 211, 153);
+  --color-tema-100: rgb(251, 130, 44);
+  --color-tema-200: rgb(244, 63, 94);
+
+  --color-trix-9: rgb(251, 130, 44);
+  --color-trix-14: rgb(108, 117, 230);
+  --color-trix-25: rgb(52, 211, 153);
+
   /* ==========================================
    * GRADIENTS
    * ========================================== */

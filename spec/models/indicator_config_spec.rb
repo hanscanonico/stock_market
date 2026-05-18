@@ -14,24 +14,34 @@ RSpec.describe IndicatorConfig do
   describe ".grouped_configs" do
     subject(:grouped) { IndicatorConfig.grouped_configs }
 
-    it "returns exactly four groups" do
-      expect(grouped.keys).to eq(%i[trend momentum volatility volume])
+    it "returns exactly five groups in the expected order" do
+      expect(grouped.keys).to eq(%i[trend momentum volatility volume moving_average])
     end
 
-    it "puts SMA, EMA, ADX, PSAR, Ichimoku, and Aroon in the trend group" do
-      expect(grouped[:trend].map(&:kind)).to contain_exactly(:sma, :ema, :adx, :parabolic_sar, :ichimoku, :aroon)
+    it "puts SMA, EMA, ADX, PSAR, Ichimoku, Aroon, and Supertrend in the trend group" do
+      expect(grouped[:trend].map(&:kind)).to contain_exactly(
+        :sma, :ema, :adx, :parabolic_sar, :ichimoku, :aroon, :supertrend
+      )
     end
 
-    it "puts RSI, MACD, Stochastic, CCI, Williams %R, and Stochastic RSI in the momentum group" do
-      expect(grouped[:momentum].map(&:kind)).to contain_exactly(:rsi, :macd, :stochastic, :cci, :williams_r, :stochastic_rsi)
+    it "puts RSI, MACD, Stochastic, CCI, Williams %R, StochRSI, ROC, AO, and TRIX in the momentum group" do
+      expect(grouped[:momentum].map(&:kind)).to contain_exactly(
+        :rsi, :macd, :stochastic, :cci, :williams_r, :stochastic_rsi, :roc, :awesome_oscillator, :trix
+      )
     end
 
-    it "puts Bollinger Bands, ATR, and Keltner Channels in the volatility group" do
-      expect(grouped[:volatility].map(&:kind)).to contain_exactly(:bollinger_bands, :atr, :keltner_channels)
+    it "puts Bollinger Bands, ATR, Keltner Channels, and Donchian Channels in the volatility group" do
+      expect(grouped[:volatility].map(&:kind)).to contain_exactly(
+        :bollinger_bands, :atr, :keltner_channels, :donchian_channels
+      )
     end
 
-    it "puts OBV, MFI, and VWAP in the volume group" do
-      expect(grouped[:volume].map(&:kind)).to contain_exactly(:obv, :mfi, :vwap)
+    it "puts OBV, MFI, VWAP, and CMF in the volume group" do
+      expect(grouped[:volume].map(&:kind)).to contain_exactly(:obv, :mfi, :vwap, :cmf)
+    end
+
+    it "puts WMA, HMA, DEMA, and TEMA in the moving_average group" do
+      expect(grouped[:moving_average].map(&:kind)).to contain_exactly(:wma, :hma, :dema, :tema)
     end
   end
 

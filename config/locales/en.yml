@@ -246,6 +246,21 @@ en:
         period_label: "ROC %{period}"
       awesome_oscillator:
         title: "Awesome Oscillator (AO)"
+      wma:
+        title: "Weighted Moving Average (WMA)"
+        period_label: "WMA %{period}"
+      hma:
+        title: "Hull Moving Average (HMA)"
+        period_label: "HMA %{period}"
+      dema:
+        title: "Double Exponential MA (DEMA)"
+        period_label: "DEMA %{period}"
+      tema:
+        title: "Triple Exponential MA (TEMA)"
+        period_label: "TEMA %{period}"
+      trix:
+        title: "Triple Smoothed EMA (TRIX)"
+        period_label: "TRIX %{period}"
       stats:
         latest_data: "Latest Data"
         price_statistics: "Price Statistics"
@@ -491,6 +506,16 @@ en:
     roc_upgrade: "Upgrade to Pro to choose any ROC period and display multiple at once."
     awesome_oscillator_teaser: "Sign up to access momentum indicators like the Awesome Oscillator."
     awesome_oscillator_upgrade: "Upgrade to Pro to unlock advanced momentum indicators."
+    wma_teaser: "Sign up to access moving average indicators like the Weighted Moving Average."
+    wma_upgrade: "Upgrade to Pro to choose any WMA period and display multiple at once."
+    hma_teaser: "Sign up to access moving average indicators like the Hull Moving Average."
+    hma_upgrade: "Upgrade to Pro to choose any HMA period and display multiple at once."
+    dema_teaser: "Sign up to access moving average indicators like the Double Exponential MA."
+    dema_upgrade: "Upgrade to Pro to choose any DEMA period and display multiple at once."
+    tema_teaser: "Sign up to access moving average indicators like the Triple Exponential MA."
+    tema_upgrade: "Upgrade to Pro to choose any TEMA period and display multiple at once."
+    trix_teaser: "Sign up to access momentum indicators like TRIX."
+    trix_upgrade: "Upgrade to Pro to choose any TRIX period and display multiple at once."
 
   indicators:
     show_on_chart: "Show on chart"
@@ -500,6 +525,7 @@ en:
     momentum: "Momentum"
     volatility: "Volatility"
     volume: "Volume"
+    moving_average: "Moving Averages"
 
   flash:
     admin:
