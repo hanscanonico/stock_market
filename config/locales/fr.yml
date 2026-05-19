@@ -317,6 +317,18 @@ fr:
       fisher_transform:
         title: "Transformée de Fisher"
         period_label: "Fisher %{period}"
+      adl:
+        title: "Ligne d'Accumulation/Distribution (ADL)"
+      force_index:
+        title: "Indice de Force"
+        period_label: "FI %{period}"
+      mass_index:
+        title: "Indice de Masse"
+      vortex:
+        title: "Indicateur Vortex (VI+/VI−)"
+        period_label: "Vortex %{period}"
+      klinger:
+        title: "Oscillateur de Volume Klinger (KVO)"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -583,6 +595,16 @@ fr:
     ultimate_oscillator_upgrade: "Passez à Pro pour débloquer des indicateurs de momentum avancés."
     fisher_transform_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme la Transformée de Fisher."
     fisher_transform_upgrade: "Passez à Pro pour choisir n'importe quelle période et en afficher plusieurs simultanément."
+    adl_teaser: "Inscrivez-vous pour accéder aux indicateurs de volume comme la Ligne d'Accumulation/Distribution."
+    adl_upgrade: "Passez à Pro pour débloquer des indicateurs de volume avancés."
+    force_index_teaser: "Inscrivez-vous pour accéder aux indicateurs de volume comme l'Indice de Force."
+    force_index_upgrade: "Passez à Pro pour choisir n'importe quelle période et en afficher plusieurs simultanément."
+    mass_index_teaser: "Inscrivez-vous pour accéder aux indicateurs de tendance comme l'Indice de Masse."
+    mass_index_upgrade: "Passez à Pro pour débloquer des indicateurs de retournement de tendance avancés."
+    vortex_teaser: "Inscrivez-vous pour accéder aux indicateurs de tendance comme l'Indicateur Vortex."
+    vortex_upgrade: "Passez à Pro pour choisir n'importe quelle période Vortex et en afficher plusieurs simultanément."
+    klinger_teaser: "Inscrivez-vous pour accéder aux indicateurs de volume comme l'Oscillateur de Volume Klinger."
+    klinger_upgrade: "Passez à Pro pour débloquer des oscillateurs de volume avancés."
 
   indicators:
     show_on_chart: "Afficher sur le graphique"

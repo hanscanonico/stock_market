@@ -240,6 +240,21 @@
   --color-fisher_transform-10: rgb(14, 165, 233);
   --color-fisher_transform-14: rgb(168, 85, 247);
 
+  --color-adl: rgb(52, 211, 153);
+
+  --color-force_index-9: rgb(239, 68, 68);
+  --color-force_index-13: rgb(14, 165, 233);
+  --color-force_index-21: rgb(168, 85, 247);
+
+  --color-mass_index: rgb(249, 115, 22);
+
+  --color-vortex-14: rgb(59, 130, 246);
+  --color-vortex-21: rgb(99, 102, 241);
+  --color-vortex-28: rgb(139, 92, 246);
+
+  --color-klinger: rgb(59, 130, 246);
+  --color-klinger-signal: rgb(234, 88, 12);
+
   /* ==========================================
    * GRADIENTS
    * ========================================== */

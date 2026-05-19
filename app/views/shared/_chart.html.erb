@@ -122,5 +122,30 @@
     <span class="pane-label">Fisher Transform</span>
     <canvas data-fisher-transform-chart-target="canvas"></canvas>
   </div>
+  <div class="indicator-pane adl-pane" hidden
+       data-controller="adl-chart">
+    <span class="pane-label">ADL</span>
+    <canvas data-adl-chart-target="canvas"></canvas>
+  </div>
+  <div class="indicator-pane force-index-pane" hidden
+       data-controller="force-index-chart">
+    <span class="pane-label">Force Index</span>
+    <canvas data-force-index-chart-target="canvas"></canvas>
+  </div>
+  <div class="indicator-pane mass-index-pane" hidden
+       data-controller="mass-index-chart">
+    <span class="pane-label">Mass Index</span>
+    <canvas data-mass-index-chart-target="canvas"></canvas>
+  </div>
+  <div class="indicator-pane vortex-pane" hidden
+       data-controller="vortex-chart">
+    <span class="pane-label">Vortex (VI+/VI−)</span>
+    <canvas data-vortex-chart-target="canvas"></canvas>
+  </div>
+  <div class="indicator-pane klinger-pane" hidden
+       data-controller="klinger-chart">
+    <span class="pane-label">Klinger KVO</span>
+    <canvas data-klinger-chart-target="canvas"></canvas>
+  </div>
   <%= local_assigns[:extra_controls] %>
 </div>

@@ -18,9 +18,9 @@ RSpec.describe IndicatorConfig do
       expect(grouped.keys).to eq(%i[trend momentum volatility volume moving_average])
     end
 
-    it "puts SMA, EMA, ADX, PSAR, Ichimoku, Aroon, and Supertrend in the trend group" do
+    it "puts SMA, EMA, ADX, PSAR, Ichimoku, Aroon, Supertrend, Mass Index, and Vortex in the trend group" do
       expect(grouped[:trend].map(&:kind)).to contain_exactly(
-        :sma, :ema, :adx, :parabolic_sar, :ichimoku, :aroon, :supertrend
+        :sma, :ema, :adx, :parabolic_sar, :ichimoku, :aroon, :supertrend, :mass_index, :vortex
       )
     end
 
@@ -37,8 +37,8 @@ RSpec.describe IndicatorConfig do
       )
     end
 
-    it "puts OBV, MFI, VWAP, and CMF in the volume group" do
-      expect(grouped[:volume].map(&:kind)).to contain_exactly(:obv, :mfi, :vwap, :cmf)
+    it "puts OBV, MFI, VWAP, CMF, ADL, Force Index, and Klinger in the volume group" do
+      expect(grouped[:volume].map(&:kind)).to contain_exactly(:obv, :mfi, :vwap, :cmf, :adl, :force_index, :klinger)
     end
 
     it "puts WMA, HMA, DEMA, and TEMA in the moving_average group" do
