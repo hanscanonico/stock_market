@@ -261,6 +261,19 @@ en:
       trix:
         title: "Triple Smoothed EMA (TRIX)"
         period_label: "TRIX %{period}"
+      ppo:
+        title: "Percentage Price Oscillator (PPO)"
+        period_label: "PPO (12,26,9)"
+      dpo:
+        title: "Detrended Price Oscillator (DPO)"
+        period_label: "DPO %{period}"
+      tsi:
+        title: "True Strength Index (TSI)"
+      ultimate_oscillator:
+        title: "Ultimate Oscillator (UO)"
+      fisher_transform:
+        title: "Fisher Transform"
+        period_label: "Fisher %{period}"
       stats:
         latest_data: "Latest Data"
         price_statistics: "Price Statistics"
@@ -516,6 +529,16 @@ en:
     tema_upgrade: "Upgrade to Pro to choose any TEMA period and display multiple at once."
     trix_teaser: "Sign up to access momentum indicators like TRIX."
     trix_upgrade: "Upgrade to Pro to choose any TRIX period and display multiple at once."
+    ppo_teaser: "Sign up to access momentum indicators like the Percentage Price Oscillator."
+    ppo_upgrade: "Upgrade to Pro to unlock advanced momentum indicators."
+    dpo_teaser: "Sign up to access momentum indicators like the Detrended Price Oscillator."
+    dpo_upgrade: "Upgrade to Pro to choose any DPO period and display multiple at once."
+    tsi_teaser: "Sign up to access momentum indicators like the True Strength Index."
+    tsi_upgrade: "Upgrade to Pro to unlock advanced momentum indicators."
+    ultimate_oscillator_teaser: "Sign up to access momentum indicators like the Ultimate Oscillator."
+    ultimate_oscillator_upgrade: "Upgrade to Pro to unlock advanced momentum indicators."
+    fisher_transform_teaser: "Sign up to access momentum indicators like the Fisher Transform."
+    fisher_transform_upgrade: "Upgrade to Pro to choose any Fisher Transform period and display multiple at once."
 
   indicators:
     show_on_chart: "Show on chart"

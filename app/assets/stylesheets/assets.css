@@ -596,6 +596,58 @@ button.category-pill {
 .trix-color-dot--14 { background-color: var(--color-trix-14); }
 .trix-color-dot--25 { background-color: var(--color-trix-25); }
 
+.ppo-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ppo-color-dot--26 { background-color: var(--color-ppo-26); }
+
+.dpo-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dpo-color-dot--10 { background-color: var(--color-dpo-10); }
+.dpo-color-dot--20 { background-color: var(--color-dpo-20); }
+.dpo-color-dot--50 { background-color: var(--color-dpo-50); }
+
+.tsi-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--color-tsi);
+}
+
+.ultimate_oscillator-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--color-ultimate_oscillator);
+}
+
+.fisher_transform-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.fisher_transform-color-dot--9  { background-color: var(--color-fisher_transform-9); }
+.fisher_transform-color-dot--10 { background-color: var(--color-fisher_transform-10); }
+.fisher_transform-color-dot--14 { background-color: var(--color-fisher_transform-14); }
+
 .indicator-param-input {
   width: 5rem;
   padding: var(--space-1) var(--space-2);

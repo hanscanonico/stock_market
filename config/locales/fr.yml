@@ -304,6 +304,19 @@ fr:
       trix:
         title: "EMA Triple Lissée (TRIX)"
         period_label: "TRIX %{period}"
+      ppo:
+        title: "Oscillateur de Prix en Pourcentage (PPO)"
+        period_label: "PPO (12,26,9)"
+      dpo:
+        title: "Oscillateur de Prix Détendancié (DPO)"
+        period_label: "DPO %{period}"
+      tsi:
+        title: "Indice de Force Vraie (TSI)"
+      ultimate_oscillator:
+        title: "Ultimate Oscillator (UO)"
+      fisher_transform:
+        title: "Transformée de Fisher"
+        period_label: "Fisher %{period}"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -560,6 +573,16 @@ fr:
     tema_upgrade: "Passez à Pro pour choisir n'importe quelle période TEMA et en afficher plusieurs simultanément."
     trix_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme le TRIX."
     trix_upgrade: "Passez à Pro pour choisir n'importe quelle période TRIX et en afficher plusieurs simultanément."
+    ppo_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme l'Oscillateur de Prix en Pourcentage."
+    ppo_upgrade: "Passez à Pro pour débloquer des indicateurs de momentum avancés."
+    dpo_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme l'Oscillateur de Prix Détendancié."
+    dpo_upgrade: "Passez à Pro pour choisir n'importe quelle période DPO et en afficher plusieurs simultanément."
+    tsi_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme l'Indice de Force Vraie."
+    tsi_upgrade: "Passez à Pro pour débloquer des indicateurs de momentum avancés."
+    ultimate_oscillator_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme l'Ultimate Oscillator."
+    ultimate_oscillator_upgrade: "Passez à Pro pour débloquer des indicateurs de momentum avancés."
+    fisher_transform_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme la Transformée de Fisher."
+    fisher_transform_upgrade: "Passez à Pro pour choisir n'importe quelle période et en afficher plusieurs simultanément."
 
   indicators:
     show_on_chart: "Afficher sur le graphique"

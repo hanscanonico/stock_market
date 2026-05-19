@@ -97,5 +97,30 @@
     <span class="pane-label">TRIX</span>
     <canvas data-trix-chart-target="canvas"></canvas>
   </div>
+  <div class="indicator-pane tsi-pane" hidden
+       data-controller="tsi-chart">
+    <span class="pane-label">TSI</span>
+    <canvas data-tsi-chart-target="canvas"></canvas>
+  </div>
+  <div class="indicator-pane ultimate-oscillator-pane" hidden
+       data-controller="ultimate-oscillator-chart">
+    <span class="pane-label">UO</span>
+    <canvas data-ultimate-oscillator-chart-target="canvas"></canvas>
+  </div>
+  <div class="indicator-pane dpo-pane" hidden
+       data-controller="dpo-chart">
+    <span class="pane-label">DPO</span>
+    <canvas data-dpo-chart-target="canvas"></canvas>
+  </div>
+  <div class="indicator-pane ppo-pane" hidden
+       data-controller="ppo-chart">
+    <span class="pane-label">PPO (12,26,9)</span>
+    <canvas data-ppo-chart-target="canvas"></canvas>
+  </div>
+  <div class="indicator-pane fisher-transform-pane" hidden
+       data-controller="fisher-transform-chart">
+    <span class="pane-label">Fisher Transform</span>
+    <canvas data-fisher-transform-chart-target="canvas"></canvas>
+  </div>
   <%= local_assigns[:extra_controls] %>
 </div>

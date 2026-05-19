@@ -24,9 +24,10 @@ RSpec.describe IndicatorConfig do
       )
     end
 
-    it "puts RSI, MACD, Stochastic, CCI, Williams %R, StochRSI, ROC, AO, and TRIX in the momentum group" do
+    it "puts momentum oscillators in the momentum group" do
       expect(grouped[:momentum].map(&:kind)).to contain_exactly(
-        :rsi, :macd, :stochastic, :cci, :williams_r, :stochastic_rsi, :roc, :awesome_oscillator, :trix
+        :rsi, :macd, :stochastic, :cci, :williams_r, :stochastic_rsi, :roc, :awesome_oscillator, :trix,
+        :ppo, :dpo, :tsi, :ultimate_oscillator, :fisher_transform
       )
     end
 

@@ -226,6 +226,20 @@
   --color-trix-14: rgb(108, 117, 230);
   --color-trix-25: rgb(52, 211, 153);
 
+  --color-ppo-26: rgb(59, 130, 246);
+
+  --color-dpo-10: rgb(239, 68, 68);
+  --color-dpo-20: rgb(14, 165, 233);
+  --color-dpo-50: rgb(168, 85, 247);
+
+  --color-tsi: rgb(59, 130, 246);
+
+  --color-ultimate_oscillator: rgb(168, 85, 247);
+
+  --color-fisher_transform-9: rgb(239, 68, 68);
+  --color-fisher_transform-10: rgb(14, 165, 233);
+  --color-fisher_transform-14: rgb(168, 85, 247);
+
   /* ==========================================
    * GRADIENTS
    * ========================================== */

@@ -36,59 +36,16 @@ class Ability
   def grant_view_abilities
     can :view_full_history, :asset
     can :compare_chart, :asset
-    can :view_sma, :asset
-    can :view_ema, :asset
-    can :view_rsi, :asset
-    can :view_macd, :asset
-    can :view_bollinger_bands, :asset
-    can :view_stochastic, :asset
-    can :view_atr, :asset
-    can :view_adx, :asset
-    can :view_parabolic_sar, :asset
-    can :view_ichimoku, :asset
-    can :view_cci, :asset
-    can :view_obv, :asset
-    can :view_mfi, :asset
-    can :view_williams_r, :asset
-    can :view_vwap, :asset
-    can :view_keltner_channels, :asset
-    can :view_aroon, :asset
-    can :view_stochastic_rsi, :asset
-    can :view_supertrend, :asset
-    can :view_donchian_channels, :asset
-    can :view_cmf, :asset
-    can :view_roc, :asset
-    can :view_awesome_oscillator, :asset
-    can :view_wma, :asset
-    can :view_hma, :asset
-    can :view_dema, :asset
-    can :view_tema, :asset
-    can :view_trix, :asset
+    IndicatorConfig::REGISTRY.each_value do |config|
+      can config.view_ability, :asset
+    end
   end
 
   def grant_pro_abilities
     can :select_currency, :asset
     can :compare_simulation, :investment
-    can :select_sma_period, :asset
-    can :select_ema_period, :asset
-    can :select_rsi_period, :asset
-    can :select_macd_period, :asset
-    can :select_bollinger_bands_period, :asset
-    can :select_stochastic_period, :asset
-    can :select_atr_period, :asset
-    can :select_adx_period, :asset
-    can :select_mfi_period, :asset
-    can :select_cci_period, :asset
-    can :select_williams_r_period, :asset
-    can :select_aroon_period, :asset
-    can :select_stochastic_rsi_period, :asset
-    can :select_donchian_channels_period, :asset
-    can :select_cmf_period, :asset
-    can :select_roc_period, :asset
-    can :select_wma_period, :asset
-    can :select_hma_period, :asset
-    can :select_dema_period, :asset
-    can :select_tema_period, :asset
-    can :select_trix_period, :asset
+    IndicatorConfig::REGISTRY.each_value do |config|
+      can config.select_ability, :asset if config.select_ability
+    end
   end
 end
