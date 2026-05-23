@@ -286,6 +286,19 @@ en:
         period_label: "Vortex %{period}"
       klinger:
         title: "Klinger Volume Oscillator (KVO)"
+      standard_deviation:
+        title: "Standard Deviation"
+        period_label: "StdDev %{period}"
+      chaikin_volatility:
+        title: "Chaikin Volatility"
+        param_period: "Period"
+        param_smooth: "Smooth"
+      coppock_curve:
+        title: "Coppock Curve"
+      heikin_ashi:
+        title: "Heikin-Ashi"
+      pivot_points:
+        title: "Pivot Points (Classic)"
       stats:
         latest_data: "Latest Data"
         price_statistics: "Price Statistics"
@@ -561,6 +574,16 @@ en:
     vortex_upgrade: "Upgrade to Pro to choose any Vortex period and display multiple at once."
     klinger_teaser: "Sign up to access volume indicators like the Klinger Volume Oscillator."
     klinger_upgrade: "Upgrade to Pro to unlock advanced volume oscillators."
+    standard_deviation_teaser: "Sign up to access volatility indicators like Standard Deviation."
+    standard_deviation_upgrade: "Upgrade to Pro to choose any Standard Deviation period and display multiple at once."
+    chaikin_volatility_teaser: "Sign up to access volatility indicators like Chaikin Volatility."
+    chaikin_volatility_upgrade: "Upgrade to Pro to unlock advanced volatility indicators."
+    coppock_curve_teaser: "Sign up to access momentum indicators like the Coppock Curve."
+    coppock_curve_upgrade: "Upgrade to Pro to unlock advanced momentum indicators."
+    heikin_ashi_teaser: "Sign up to access Heikin-Ashi smoothed price charts."
+    heikin_ashi_upgrade: "Upgrade to Pro to unlock advanced chart types."
+    pivot_points_teaser: "Sign up to access pivot point levels on your charts."
+    pivot_points_upgrade: "Upgrade to Pro to unlock advanced price levels."
 
   indicators:
     show_on_chart: "Show on chart"
@@ -571,6 +594,8 @@ en:
     volatility: "Volatility"
     volume: "Volume"
     moving_average: "Moving Averages"
+    price_representation: "Price Representation"
+    levels: "Levels"
 
   flash:
     admin:

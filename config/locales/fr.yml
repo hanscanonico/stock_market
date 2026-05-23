@@ -329,6 +329,19 @@ fr:
         period_label: "Vortex %{period}"
       klinger:
         title: "Oscillateur de Volume Klinger (KVO)"
+      standard_deviation:
+        title: "Écart-Type"
+        period_label: "ÉcartType %{period}"
+      chaikin_volatility:
+        title: "Volatilité Chaikin"
+        param_period: "Période"
+        param_smooth: "Lissage"
+      coppock_curve:
+        title: "Courbe de Coppock"
+      heikin_ashi:
+        title: "Heikin-Ashi"
+      pivot_points:
+        title: "Points Pivots (Classique)"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -605,6 +618,16 @@ fr:
     vortex_upgrade: "Passez à Pro pour choisir n'importe quelle période Vortex et en afficher plusieurs simultanément."
     klinger_teaser: "Inscrivez-vous pour accéder aux indicateurs de volume comme l'Oscillateur de Volume Klinger."
     klinger_upgrade: "Passez à Pro pour débloquer des oscillateurs de volume avancés."
+    standard_deviation_teaser: "Inscrivez-vous pour accéder aux indicateurs de volatilité comme l'Écart-Type."
+    standard_deviation_upgrade: "Passez à Pro pour choisir n'importe quelle période d'Écart-Type et en afficher plusieurs."
+    chaikin_volatility_teaser: "Inscrivez-vous pour accéder aux indicateurs de volatilité comme la Volatilité Chaikin."
+    chaikin_volatility_upgrade: "Passez à Pro pour débloquer des indicateurs de volatilité avancés."
+    coppock_curve_teaser: "Inscrivez-vous pour accéder aux indicateurs de momentum comme la Courbe de Coppock."
+    coppock_curve_upgrade: "Passez à Pro pour débloquer des indicateurs de momentum avancés."
+    heikin_ashi_teaser: "Inscrivez-vous pour accéder aux graphiques Heikin-Ashi."
+    heikin_ashi_upgrade: "Passez à Pro pour débloquer des types de graphiques avancés."
+    pivot_points_teaser: "Inscrivez-vous pour accéder aux niveaux de points pivots."
+    pivot_points_upgrade: "Passez à Pro pour débloquer des niveaux de prix avancés."
 
   indicators:
     show_on_chart: "Afficher sur le graphique"
@@ -615,6 +638,8 @@ fr:
     volatility: "Volatilité"
     volume: "Volume"
     moving_average: "Moyennes Mobiles"
+    price_representation: "Représentation des Prix"
+    levels: "Niveaux"
 
   flash:
     admin:

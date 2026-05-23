@@ -14,8 +14,8 @@ RSpec.describe IndicatorConfig do
   describe ".grouped_configs" do
     subject(:grouped) { IndicatorConfig.grouped_configs }
 
-    it "returns exactly five groups in the expected order" do
-      expect(grouped.keys).to eq(%i[trend momentum volatility volume moving_average])
+    it "returns exactly seven groups in the expected order" do
+      expect(grouped.keys).to eq(%i[trend momentum volatility volume moving_average price_representation levels])
     end
 
     it "puts SMA, EMA, ADX, PSAR, Ichimoku, Aroon, Supertrend, Mass Index, and Vortex in the trend group" do
@@ -27,13 +27,13 @@ RSpec.describe IndicatorConfig do
     it "puts momentum oscillators in the momentum group" do
       expect(grouped[:momentum].map(&:kind)).to contain_exactly(
         :rsi, :macd, :stochastic, :cci, :williams_r, :stochastic_rsi, :roc, :awesome_oscillator, :trix,
-        :ppo, :dpo, :tsi, :ultimate_oscillator, :fisher_transform
+        :ppo, :dpo, :tsi, :ultimate_oscillator, :fisher_transform, :coppock_curve
       )
     end
 
-    it "puts Bollinger Bands, ATR, Keltner Channels, and Donchian Channels in the volatility group" do
+    it "puts Bollinger Bands, ATR, Keltner Channels, Donchian Channels, Standard Deviation, and Chaikin Volatility in the volatility group" do
       expect(grouped[:volatility].map(&:kind)).to contain_exactly(
-        :bollinger_bands, :atr, :keltner_channels, :donchian_channels
+        :bollinger_bands, :atr, :keltner_channels, :donchian_channels, :standard_deviation, :chaikin_volatility
       )
     end
 
@@ -43,6 +43,14 @@ RSpec.describe IndicatorConfig do
 
     it "puts WMA, HMA, DEMA, and TEMA in the moving_average group" do
       expect(grouped[:moving_average].map(&:kind)).to contain_exactly(:wma, :hma, :dema, :tema)
+    end
+
+    it "puts Heikin-Ashi in the price_representation group" do
+      expect(grouped[:price_representation].map(&:kind)).to contain_exactly(:heikin_ashi)
+    end
+
+    it "puts Pivot Points in the levels group" do
+      expect(grouped[:levels].map(&:kind)).to contain_exactly(:pivot_points)
     end
   end
 

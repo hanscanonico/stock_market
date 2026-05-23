@@ -255,6 +255,24 @@
   --color-klinger: rgb(59, 130, 246);
   --color-klinger-signal: rgb(234, 88, 12);
 
+  --color-standard_deviation-10: rgb(239, 68, 68);
+  --color-standard_deviation-20: rgb(14, 165, 233);
+  --color-standard_deviation-50: rgb(168, 85, 247);
+
+  --color-chaikin_volatility: rgb(249, 115, 22);
+
+  --color-coppock_curve: rgb(20, 184, 166);
+
+  --color-heikin_ashi: rgb(59, 130, 246);
+
+  --color-pivot_points-p: rgb(107, 114, 128);
+  --color-pivot_points-r1: rgb(34, 197, 94);
+  --color-pivot_points-r2: rgb(16, 185, 129);
+  --color-pivot_points-r3: rgb(20, 184, 166);
+  --color-pivot_points-s1: rgb(239, 68, 68);
+  --color-pivot_points-s2: rgb(220, 38, 38);
+  --color-pivot_points-s3: rgb(185, 28, 28);
+
   /* ==========================================
    * GRADIENTS
    * ========================================== */

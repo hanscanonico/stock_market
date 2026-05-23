@@ -147,5 +147,20 @@
     <span class="pane-label">Klinger KVO</span>
     <canvas data-klinger-chart-target="canvas"></canvas>
   </div>
+  <div class="indicator-pane standard-deviation-pane" hidden
+       data-controller="standard-deviation-chart">
+    <span class="pane-label">Std Dev</span>
+    <canvas data-standard-deviation-chart-target="canvas"></canvas>
+  </div>
+  <div class="indicator-pane chaikin-volatility-pane" hidden
+       data-controller="chaikin-volatility-chart">
+    <span class="pane-label">Chaikin Volatility</span>
+    <canvas data-chaikin-volatility-chart-target="canvas"></canvas>
+  </div>
+  <div class="indicator-pane coppock-curve-pane" hidden
+       data-controller="coppock-curve-chart">
+    <span class="pane-label">Coppock Curve</span>
+    <canvas data-coppock-curve-chart-target="canvas"></canvas>
+  </div>
   <%= local_assigns[:extra_controls] %>
 </div>

@@ -28,6 +28,15 @@ Capybara.server_host = "localhost"
 Capybara.server_port = 3001
 
 RSpec.configure do |config|
+  config.before(:suite) do
+    Rails.application.routes.finalize!
+    Warden.test_mode!
+  end
+
+  config.after(:each, type: :system) do
+    Capybara.reset_sessions!
+  end
+
   config.before(:each, type: :feature) do |example|
     Capybara.current_driver = if example.metadata[:js]
                                 Capybara.javascript_driver

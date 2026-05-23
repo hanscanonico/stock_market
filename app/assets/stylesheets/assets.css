@@ -699,6 +699,54 @@ button.category-pill {
   background-color: var(--color-klinger);
 }
 
+.standard_deviation-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.standard_deviation-color-dot--10 { background-color: var(--color-standard_deviation-10); }
+.standard_deviation-color-dot--20 { background-color: var(--color-standard_deviation-20); }
+.standard_deviation-color-dot--50 { background-color: var(--color-standard_deviation-50); }
+
+.chaikin_volatility-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--color-chaikin_volatility);
+}
+
+.coppock_curve-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--color-coppock_curve);
+}
+
+.heikin_ashi-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--color-heikin_ashi);
+}
+
+.pivot_points-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--color-pivot_points-p);
+}
+
 .indicator-param-input {
   width: 5rem;
   padding: var(--space-1) var(--space-2);
