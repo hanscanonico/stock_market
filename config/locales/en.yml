@@ -299,6 +299,20 @@ en:
         title: "Heikin-Ashi"
       pivot_points:
         title: "Pivot Points (Classic)"
+      kama:
+        title: "Kaufman Adaptive Moving Average (KAMA)"
+        period_label: "KAMA %{period}"
+      chande_momentum_oscillator:
+        title: "Chande Momentum Oscillator (CMO)"
+        period_label: "CMO %{period}"
+      choppiness_index:
+        title: "Choppiness Index (CHOP)"
+        period_label: "CHOP %{period}"
+      chaikin_oscillator:
+        title: "Chaikin Oscillator"
+      elder_ray:
+        title: "Elder Ray Index"
+        period_label: "Elder Ray %{period}"
       stats:
         latest_data: "Latest Data"
         price_statistics: "Price Statistics"
@@ -584,6 +598,16 @@ en:
     heikin_ashi_upgrade: "Upgrade to Pro to unlock advanced chart types."
     pivot_points_teaser: "Sign up to access pivot point levels on your charts."
     pivot_points_upgrade: "Upgrade to Pro to unlock advanced price levels."
+    kama_teaser: "Sign up to access the Kaufman Adaptive Moving Average."
+    kama_upgrade: "Upgrade to Pro to unlock all KAMA periods."
+    chande_momentum_oscillator_teaser: "Sign up to access the Chande Momentum Oscillator."
+    chande_momentum_oscillator_upgrade: "Upgrade to Pro to unlock all CMO periods."
+    choppiness_index_teaser: "Sign up to access the Choppiness Index."
+    choppiness_index_upgrade: "Upgrade to Pro to unlock all Choppiness Index periods."
+    chaikin_oscillator_teaser: "Sign up to access the Chaikin Oscillator."
+    chaikin_oscillator_upgrade: "Upgrade to Pro to unlock the Chaikin Oscillator."
+    elder_ray_teaser: "Sign up to access the Elder Ray Index."
+    elder_ray_upgrade: "Upgrade to Pro to unlock all Elder Ray periods."
 
   indicators:
     show_on_chart: "Show on chart"

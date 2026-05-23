@@ -747,6 +747,63 @@ button.category-pill {
   background-color: var(--color-pivot_points-p);
 }
 
+.kama-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.kama-color-dot--10 { background-color: var(--color-kama-10); }
+.kama-color-dot--20 { background-color: var(--color-kama-20); }
+.kama-color-dot--30 { background-color: var(--color-kama-30); }
+
+.chande_momentum_oscillator-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.chande_momentum_oscillator-color-dot--9  { background-color: var(--color-chande_momentum_oscillator-9); }
+.chande_momentum_oscillator-color-dot--14 { background-color: var(--color-chande_momentum_oscillator-14); }
+.chande_momentum_oscillator-color-dot--20 { background-color: var(--color-chande_momentum_oscillator-20); }
+
+.choppiness_index-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.choppiness_index-color-dot--14 { background-color: var(--color-choppiness_index-14); }
+.choppiness_index-color-dot--20 { background-color: var(--color-choppiness_index-20); }
+.choppiness_index-color-dot--50 { background-color: var(--color-choppiness_index-50); }
+
+.chaikin_oscillator-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--color-chaikin_oscillator);
+}
+
+.elder_ray-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.elder_ray-color-dot--9  { background-color: var(--color-elder_ray-9); }
+.elder_ray-color-dot--13 { background-color: var(--color-elder_ray-13); }
+.elder_ray-color-dot--21 { background-color: var(--color-elder_ray-21); }
+
 .indicator-param-input {
   width: 5rem;
   padding: var(--space-1) var(--space-2);

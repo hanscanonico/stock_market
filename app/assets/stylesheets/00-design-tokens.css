@@ -273,6 +273,24 @@
   --color-pivot_points-s2: rgb(220, 38, 38);
   --color-pivot_points-s3: rgb(185, 28, 28);
 
+  --color-kama-10: rgb(253, 186, 116);
+  --color-kama-20: rgb(251, 146, 60);
+  --color-kama-30: rgb(234, 88, 12);
+
+  --color-chande_momentum_oscillator-9: rgb(250, 204, 21);
+  --color-chande_momentum_oscillator-14: rgb(234, 179, 8);
+  --color-chande_momentum_oscillator-20: rgb(161, 98, 7);
+
+  --color-choppiness_index-14: rgb(167, 139, 250);
+  --color-choppiness_index-20: rgb(139, 92, 246);
+  --color-choppiness_index-50: rgb(109, 40, 217);
+
+  --color-chaikin_oscillator: rgb(20, 184, 166);
+
+  --color-elder_ray-9: rgb(59, 130, 246);
+  --color-elder_ray-13: rgb(99, 102, 241);
+  --color-elder_ray-21: rgb(139, 92, 246);
+
   /* ==========================================
    * GRADIENTS
    * ========================================== */

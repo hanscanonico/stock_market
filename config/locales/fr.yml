@@ -342,6 +342,20 @@ fr:
         title: "Heikin-Ashi"
       pivot_points:
         title: "Points Pivots (Classique)"
+      kama:
+        title: "Moyenne Mobile Adaptative de Kaufman (KAMA)"
+        period_label: "KAMA %{period}"
+      chande_momentum_oscillator:
+        title: "Oscillateur de Momentum de Chande (CMO)"
+        period_label: "CMO %{period}"
+      choppiness_index:
+        title: "Indice de Choppiness (CHOP)"
+        period_label: "CHOP %{period}"
+      chaikin_oscillator:
+        title: "Oscillateur de Chaikin"
+      elder_ray:
+        title: "Indice Elder Ray"
+        period_label: "Elder Ray %{period}"
       stats:
         latest_data: "Dernières données"
         price_statistics: "Statistiques de prix"
@@ -628,6 +642,16 @@ fr:
     heikin_ashi_upgrade: "Passez à Pro pour débloquer des types de graphiques avancés."
     pivot_points_teaser: "Inscrivez-vous pour accéder aux niveaux de points pivots."
     pivot_points_upgrade: "Passez à Pro pour débloquer des niveaux de prix avancés."
+    kama_teaser: "Inscrivez-vous pour accéder à la Moyenne Mobile Adaptative de Kaufman."
+    kama_upgrade: "Passez à Pro pour débloquer toutes les périodes KAMA."
+    chande_momentum_oscillator_teaser: "Inscrivez-vous pour accéder à l'Oscillateur de Momentum de Chande."
+    chande_momentum_oscillator_upgrade: "Passez à Pro pour débloquer toutes les périodes CMO."
+    choppiness_index_teaser: "Inscrivez-vous pour accéder à l'Indice de Choppiness."
+    choppiness_index_upgrade: "Passez à Pro pour débloquer toutes les périodes de l'Indice de Choppiness."
+    chaikin_oscillator_teaser: "Inscrivez-vous pour accéder à l'Oscillateur de Chaikin."
+    chaikin_oscillator_upgrade: "Passez à Pro pour débloquer l'Oscillateur de Chaikin."
+    elder_ray_teaser: "Inscrivez-vous pour accéder à l'Indice Elder Ray."
+    elder_ray_upgrade: "Passez à Pro pour débloquer toutes les périodes Elder Ray."
 
   indicators:
     show_on_chart: "Afficher sur le graphique"
