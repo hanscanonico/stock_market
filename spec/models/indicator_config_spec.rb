@@ -27,22 +27,26 @@ RSpec.describe IndicatorConfig do
     it "puts momentum oscillators in the momentum group" do
       expect(grouped[:momentum].map(&:kind)).to contain_exactly(
         :rsi, :macd, :stochastic, :cci, :williams_r, :stochastic_rsi, :roc, :awesome_oscillator, :trix,
-        :ppo, :dpo, :tsi, :ultimate_oscillator, :fisher_transform, :coppock_curve
+        :ppo, :dpo, :tsi, :ultimate_oscillator, :fisher_transform, :coppock_curve,
+        :chande_momentum_oscillator, :elder_ray
       )
     end
 
-    it "puts Bollinger Bands, ATR, Keltner Channels, Donchian Channels, Standard Deviation, and Chaikin Volatility in the volatility group" do
+    it "puts Bollinger Bands, ATR, Keltner Channels, Donchian Channels, Standard Deviation, Chaikin Volatility, and Choppiness Index in the volatility group" do
       expect(grouped[:volatility].map(&:kind)).to contain_exactly(
-        :bollinger_bands, :atr, :keltner_channels, :donchian_channels, :standard_deviation, :chaikin_volatility
+        :bollinger_bands, :atr, :keltner_channels, :donchian_channels, :standard_deviation, :chaikin_volatility,
+        :choppiness_index
       )
     end
 
-    it "puts OBV, MFI, VWAP, CMF, ADL, Force Index, and Klinger in the volume group" do
-      expect(grouped[:volume].map(&:kind)).to contain_exactly(:obv, :mfi, :vwap, :cmf, :adl, :force_index, :klinger)
+    it "puts OBV, MFI, VWAP, CMF, ADL, Force Index, Klinger, and Chaikin Oscillator in the volume group" do
+      expect(grouped[:volume].map(&:kind)).to contain_exactly(
+        :obv, :mfi, :vwap, :cmf, :adl, :force_index, :klinger, :chaikin_oscillator
+      )
     end
 
-    it "puts WMA, HMA, DEMA, and TEMA in the moving_average group" do
-      expect(grouped[:moving_average].map(&:kind)).to contain_exactly(:wma, :hma, :dema, :tema)
+    it "puts WMA, HMA, DEMA, TEMA, and KAMA in the moving_average group" do
+      expect(grouped[:moving_average].map(&:kind)).to contain_exactly(:wma, :hma, :dema, :tema, :kama)
     end
 
     it "puts Heikin-Ashi in the price_representation group" do
