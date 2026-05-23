@@ -10,8 +10,8 @@ RSpec.describe Indicators::ChaikinOscillatorCalculatorService do
       end
     end
 
-    def uniform_values(n, high: 110, low: 90, close: 100, volume: 1000)
-      build_values(Array.new(n, high), Array.new(n, low), Array.new(n, close), Array.new(n, volume))
+    def uniform_values(num, high: 110, low: 90, close: 100, volume: 1000)
+      build_values(Array.new(num, high), Array.new(num, low), Array.new(num, close), Array.new(num, volume))
     end
 
     context "with insufficient data" do

@@ -35,7 +35,7 @@ RSpec.describe Indicators::ChandeMomentumOscillatorCalculatorService do
       end
 
       it "returns values in the -100..100 range" do
-        closes = Array.new(30) { |i| 100 + ((i % 5) - 2) * 3 }
+        closes = Array.new(30) { |i| 100 + (((i % 5) - 2) * 3) }
         values = build_values(closes)
         result = described_class.call(asset_values: values, period: 14)
 

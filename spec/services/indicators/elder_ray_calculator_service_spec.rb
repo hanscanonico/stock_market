@@ -10,11 +10,11 @@ RSpec.describe Indicators::ElderRayCalculatorService do
       end
     end
 
-    def trending_values(n)
+    def trending_values(num)
       build_values(
-        Array.new(n) { |i| 100 + i + 1 },
-        Array.new(n) { |i| 100 + i - 1 },
-        Array.new(n) { |i| 100 + i.to_f }
+        Array.new(num) { |i| 100 + i + 1 },
+        Array.new(num) { |i| 100 + i - 1 },
+        Array.new(num) { |i| 100 + i.to_f }
       )
     end
 
