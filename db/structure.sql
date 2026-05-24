@@ -400,6 +400,39 @@ ALTER SEQUENCE public.stocks_id_seq OWNED BY public.stocks.id;
 
 
 --
+-- Name: user_chart_preferences; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.user_chart_preferences (
+    id bigint NOT NULL,
+    user_id bigint NOT NULL,
+    asset_id bigint,
+    enabled_indicators jsonb DEFAULT '[]'::jsonb NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: user_chart_preferences_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.user_chart_preferences_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: user_chart_preferences_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.user_chart_preferences_id_seq OWNED BY public.user_chart_preferences.id;
+
+
+--
 -- Name: users; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -556,6 +589,13 @@ ALTER TABLE ONLY public.stocks ALTER COLUMN id SET DEFAULT nextval('public.stock
 
 
 --
+-- Name: user_chart_preferences id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.user_chart_preferences ALTER COLUMN id SET DEFAULT nextval('public.user_chart_preferences_id_seq'::regclass);
+
+
+--
 -- Name: users id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -674,6 +714,14 @@ ALTER TABLE ONLY public.stocks
 
 
 --
+-- Name: user_chart_preferences user_chart_preferences_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.user_chart_preferences
+    ADD CONSTRAINT user_chart_preferences_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -774,6 +822,27 @@ CREATE UNIQUE INDEX index_holdings_on_user_id_and_asset_id ON public.holdings US
 
 
 --
+-- Name: index_user_chart_preferences_on_asset_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_user_chart_preferences_on_asset_id ON public.user_chart_preferences USING btree (asset_id);
+
+
+--
+-- Name: index_user_chart_preferences_on_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_user_chart_preferences_on_user_id ON public.user_chart_preferences USING btree (user_id);
+
+
+--
+-- Name: index_user_chart_preferences_on_user_id_and_asset_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_user_chart_preferences_on_user_id_and_asset_id ON public.user_chart_preferences USING btree (user_id, asset_id);
+
+
+--
 -- Name: index_users_on_email; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -869,11 +938,27 @@ ALTER TABLE ONLY public.watchlist_items
 
 
 --
+-- Name: user_chart_preferences fk_rails_5ebe82fd50; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.user_chart_preferences
+    ADD CONSTRAINT fk_rails_5ebe82fd50 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
 -- Name: holdings fk_rails_b5f25ff569; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.holdings
     ADD CONSTRAINT fk_rails_b5f25ff569 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
+-- Name: user_chart_preferences fk_rails_e04cbd6a99; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.user_chart_preferences
+    ADD CONSTRAINT fk_rails_e04cbd6a99 FOREIGN KEY (asset_id) REFERENCES public.assets(id);
 
 
 --
@@ -883,6 +968,7 @@ ALTER TABLE ONLY public.holdings
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260524000001'),
 ('20260510000007'),
 ('20260510000006'),
 ('20260510000005'),

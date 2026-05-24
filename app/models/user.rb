@@ -14,6 +14,13 @@ class User < ApplicationRecord
 
   has_many :watchlist_items, dependent: :destroy
   has_many :holdings, dependent: :destroy
+  has_many :chart_preferences, class_name: "UserChartPreference", dependent: :destroy
+
+  def chart_preference_for(asset)
+    chart_preferences.where(asset_id: [asset.id, nil])
+                     .order(Arel.sql("asset_id NULLS LAST"))
+                     .first
+  end
 
   def watching?(asset)
     watchlist_items.exists?(asset_id: asset_record_id(asset))

@@ -219,142 +219,190 @@ fr:
       price_chart: "Graphique des prix"
       sma:
         title: "Moyennes Mobiles (SMA)"
+        summary: "Moyenne des prix de clôture sur une période pour identifier la tendance."
         period_label: "SMA %{period}"
       ema:
         title: "Moyennes Mobiles Exponentielles (EMA)"
+        summary: "Comme la SMA mais pondère davantage les prix récents."
         period_label: "EMA %{period}"
       rsi:
         title: "Indice de Force Relative (RSI)"
+        summary: "Oscillateur de momentum mesurant les conditions de surachat/survente (0–100)."
         period_label: "RSI %{period}"
       macd:
         title: "MACD (12,26,9)"
+        summary: "Indicateur de momentum tendanciel issu de deux MME."
         period_label: "MACD (12,26,9)"
       bollinger_bands:
         title: "Bandes de Bollinger"
+        summary: "Bandes de volatilité placées au-dessus et en dessous d'une moyenne mobile."
         period_label: "BB %{period}"
       stochastic:
         title: "Oscillateur Stochastique (%K / %D)"
+        summary: "Compare le prix de clôture à la plage de prix sur une période."
         period_label: "Stoch %{period}"
       atr:
         title: "Plage Vraie Moyenne (ATR)"
+        summary: "Mesure la volatilité du marché en moyennant les vraies plages de prix."
         period_label: "ATR %{period}"
       adx:
         title: "Indice Directionnel Moyen (ADX)"
+        summary: "Mesure la force d'une tendance quelle que soit sa direction."
         period_label: "ADX %{period}"
       parabolic_sar:
         title: "SAR Parabolique"
+        summary: "Points stop-et-retournement pour la direction et les retournements de tendance."
         param_step: "Pas"
         param_max: "Max"
       ichimoku:
         title: "Nuage Ichimoku"
+        summary: "Indicateur tout-en-un pour le support, la résistance et le momentum."
         param_tenkan: "Tenkan"
         param_kijun: "Kijun"
         param_senkou_b: "Senkou B"
       cci:
         title: "Indice de Canal de Commodity (CCI)"
+        summary: "Identifie les tendances cycliques et les niveaux de surachat/survente."
         period_label: "CCI %{period}"
       obv:
         title: "Volume On-Balance (OBV)"
+        summary: "Utilise le flux de volume pour prédire la direction des prix."
       mfi:
         title: "Indice de Flux Monétaire (MFI)"
+        summary: "RSI pondéré par le volume mesurant la pression achat/vente."
         period_label: "MFI %{period}"
       williams_r:
         title: "Williams %R"
+        summary: "Oscillateur de momentum montrant le prix de clôture par rapport à la plage haut-bas."
         period_label: "Williams %%R %{period}"
       vwap:
         title: "Prix Moyen Pondéré par le Volume (VWAP)"
+        summary: "Prix moyen pondéré par le volume ; utilisé comme référence de juste valeur."
       keltner_channels:
         title: "Canaux de Keltner"
+        summary: "Enveloppe basée sur la volatilité autour d'une MME avec largeur ATR."
         param_ema_period: "Période EMA"
         param_atr_period: "Période ATR"
         param_multiplier: "Multiplicateur"
       aroon:
         title: "Aroon"
+        summary: "Indique la direction et la force de la tendance via le timing des hauts/bas récents."
         period_label: "Aroon %{period}"
       stochastic_rsi:
         title: "RSI Stochastique"
+        summary: "Applique la formule stochastique aux valeurs RSI pour plus de sensibilité."
         period_label: "StochRSI %{period}"
       supertrend:
         title: "Supertrend"
+        summary: "Superposition de suivi de tendance basée sur l'ATR qui se retourne sur les inversions."
         param_atr_period: "Période ATR"
         param_multiplier: "Multiplicateur"
       donchian_channels:
         title: "Canaux Donchian"
+        summary: "Bandes haute/basse du plus haut et plus bas sur une période."
         period_label: "DC %{period}"
       cmf:
         title: "Flux Monétaire Chaikin (CMF)"
+        summary: "Mesure la pression achat/vente par le volume et la position du prix de clôture."
         period_label: "CMF %{period}"
       roc:
         title: "Taux de Variation (ROC)"
+        summary: "Variation en pourcentage du prix sur un nombre de périodes défini."
         period_label: "ROC %{period}"
       awesome_oscillator:
         title: "Awesome Oscillator (AO)"
+        summary: "Différence des moyennes mobiles simples sur 5 et 34 périodes des points médians."
       wma:
         title: "Moyenne Mobile Pondérée (WMA)"
+        summary: "Moyenne mobile accordant un poids linéaire plus grand aux prix récents."
         period_label: "WMA %{period}"
       hma:
         title: "Moyenne Mobile Hull (HMA)"
+        summary: "Moyenne mobile à réaction rapide qui réduit presque entièrement le décalage."
         period_label: "HMA %{period}"
       dema:
         title: "MM Exponentielle Double (DEMA)"
+        summary: "MME d'une MME pour réduire le décalage par rapport à une MME standard."
         period_label: "DEMA %{period}"
       tema:
         title: "MM Exponentielle Triple (TEMA)"
+        summary: "Triple lissage de la MME pour une réduction supplémentaire du décalage."
         period_label: "TEMA %{period}"
       trix:
         title: "EMA Triple Lissée (TRIX)"
+        summary: "Oscillateur montrant le taux de variation en % d'une MME triple."
         period_label: "TRIX %{period}"
       ppo:
         title: "Oscillateur de Prix en Pourcentage (PPO)"
+        summary: "MACD en pourcentage, comparable entre différents actifs."
         period_label: "PPO (12,26,9)"
       dpo:
         title: "Oscillateur de Prix Détendancié (DPO)"
+        summary: "Supprime la tendance du prix pour isoler les cycles à court terme."
         period_label: "DPO %{period}"
       tsi:
         title: "Indice de Force Vraie (TSI)"
+        summary: "Oscillateur de momentum doublement lissé basé sur les variations de prix."
       ultimate_oscillator:
         title: "Ultimate Oscillator (UO)"
+        summary: "Combine trois périodes pour réduire les faux signaux."
       fisher_transform:
         title: "Transformée de Fisher"
+        summary: "Convertit les prix en distribution normale gaussienne pour identifier les retournements."
         period_label: "Fisher %{period}"
       adl:
         title: "Ligne d'Accumulation/Distribution (ADL)"
+        summary: "Indicateur cumulatif de volume suivant les flux monétaires entrants et sortants."
       force_index:
         title: "Indice de Force"
+        summary: "Combine la variation de prix, la direction et le volume pour mesurer la force."
         period_label: "FI %{period}"
       mass_index:
         title: "Indice de Masse"
+        summary: "Détecte les retournements de tendance en mesurant l'expansion de la plage haut-bas."
       vortex:
         title: "Indicateur Vortex (VI+/VI−)"
+        summary: "Deux oscillateurs identifiant le début de nouvelles tendances via la vraie plage."
         period_label: "Vortex %{period}"
       klinger:
         title: "Oscillateur de Volume Klinger (KVO)"
+        summary: "Combine volume et prix pour anticiper les tendances à long terme."
       standard_deviation:
         title: "Écart-Type"
+        summary: "Mesure statistique de la dispersion du prix par rapport à sa moyenne."
         period_label: "ÉcartType %{period}"
       chaikin_volatility:
         title: "Volatilité Chaikin"
+        summary: "Mesure la volatilité en comparant l'écart entre le haut et le bas."
         param_period: "Période"
         param_smooth: "Lissage"
       coppock_curve:
         title: "Courbe de Coppock"
+        summary: "Signal d'achat mensuel à long terme utilisant le taux de variation pondéré."
       heikin_ashi:
         title: "Heikin-Ashi"
+        summary: "Bougies lissées qui filtrent le bruit et mettent en évidence les tendances."
       pivot_points:
         title: "Points Pivots (Classique)"
+        summary: "Niveaux clés de support et résistance dérivés de l'OHLC de la période précédente."
       kama:
         title: "Moyenne Mobile Adaptative de Kaufman (KAMA)"
+        summary: "S'adapte au bruit de marché — rapide en tendance, lente en consolidation."
         period_label: "KAMA %{period}"
       chande_momentum_oscillator:
         title: "Oscillateur de Momentum de Chande (CMO)"
+        summary: "Oscillateur de momentum mesurant le rapport des mouvements haussiers sur les mouvements totaux."
         period_label: "CMO %{period}"
       choppiness_index:
         title: "Indice de Choppiness (CHOP)"
+        summary: "Mesure si le marché est en tendance ou se déplace latéralement."
         period_label: "CHOP %{period}"
       chaikin_oscillator:
         title: "Oscillateur de Chaikin"
+        summary: "MACD appliqué à la Ligne d'Accumulation/Distribution."
       elder_ray:
         title: "Indice Elder Ray"
+        summary: "Puissance haussière et baissière relative à une MME pour la force du marché."
         period_label: "Elder Ray %{period}"
       stats:
         latest_data: "Dernières données"
@@ -664,6 +712,18 @@ fr:
     moving_average: "Moyennes Mobiles"
     price_representation: "Représentation des Prix"
     levels: "Niveaux"
+
+  indicator_picker:
+    title: "Ajouter un indicateur"
+    add_indicator: "Ajouter un indicateur"
+    sign_in_to_add: "Connectez-vous pour ajouter des indicateurs"
+    search_placeholder: "Rechercher des indicateurs..."
+    add: "Ajouter"
+    remove: "Supprimer"
+    edit_params: "Modifier les paramètres"
+    drag_to_reorder: "Glisser pour réordonner"
+    close: "Fermer"
+    pro_only: "Pro"
 
   flash:
     admin:

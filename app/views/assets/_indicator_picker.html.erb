@@ -1,0 +1,54 @@
+<div class="indicator-picker-wrapper"
+     data-controller="indicator-picker"
+     data-indicator-picker-symbol-value="<%= @asset.symbol %>">
+  <% if user_signed_in? %>
+    <button type="button" class="btn btn-outline btn-sm indicator-picker-btn"
+            data-action="click->indicator-picker#open">
+      + <%= t("indicator_picker.add_indicator") %>
+    </button>
+
+    <dialog class="indicator-picker-dialog"
+            data-indicator-picker-target="dialog"
+            data-action="click->indicator-picker#backdropClose">
+      <div class="indicator-picker-panel" data-action="click->indicator-picker#stopPropagation">
+        <div class="indicator-picker-header">
+          <h3 class="indicator-picker-title"><%= t("indicator_picker.title") %></h3>
+          <button type="button" class="indicator-picker-close" data-action="click->indicator-picker#close" aria-label="<%= t("indicator_picker.close") %>">✕</button>
+        </div>
+
+        <div class="indicator-picker-search">
+          <label for="indicator-picker-search-input" class="visually-hidden"><%= t("indicator_picker.search_placeholder") %></label>
+          <input id="indicator-picker-search-input"
+                 type="search"
+                 class="indicator-picker-search-input"
+                 placeholder="<%= t("indicator_picker.search_placeholder") %>"
+                 data-indicator-picker-target="search"
+                 data-action="input->indicator-picker#filter">
+        </div>
+
+        <div class="indicator-picker-list" data-indicator-picker-target="list">
+          <% IndicatorConfig.grouped_configs.each do |group, configs| %>
+            <div class="indicator-picker-group" data-indicator-picker-target="group">
+              <p class="indicator-picker-group-label"><%= t("indicator_groups.#{group}") %></p>
+              <% configs.each do |config| %>
+                <%= render "indicator_picker_row", config: config %>
+              <% end %>
+            </div>
+          <% end %>
+
+          <% if IndicatorConfig.ungrouped_configs.any? %>
+            <div class="indicator-picker-group" data-indicator-picker-target="group">
+              <% IndicatorConfig.ungrouped_configs.each do |config| %>
+                <%= render "indicator_picker_row", config: config %>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </dialog>
+  <% else %>
+    <a href="<%= new_user_registration_path %>" class="btn btn-outline btn-sm indicator-picker-btn">
+      + <%= t("indicator_picker.sign_in_to_add") %>
+    </a>
+  <% end %>
+</div>

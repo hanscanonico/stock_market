@@ -1,0 +1,3 @@
+<%= turbo_stream.append "indicator-active-panes" do %>
+  <%= turbo_frame_tag "indicator_#{@config.kind}", src: @frame_src %>
+<% end %>

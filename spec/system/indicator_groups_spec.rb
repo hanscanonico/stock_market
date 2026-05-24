@@ -2,63 +2,58 @@
 
 require "rails_helper"
 
-RSpec.describe "Indicator groups on the asset show page", type: :system do
+RSpec.describe "Indicator groups in the picker", type: :system do
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
+  let(:user) { create(:user) }
 
   before do
     driven_by(:rack_test)
     create(:stock_value, asset: stock, date: 1.day.ago.to_date,
                          close: 150.0, open: 149.0, high: 151.0, low: 148.0)
+    login_as(user, scope: :user)
   end
 
-  it "renders seven group sections in the expected order" do
+  it "renders seven group labels in the picker" do
     visit instrument_path(symbol: stock.symbol)
 
-    headers = page.all(".indicator-group .indicator-group-header").map(&:text)
-    expect(headers).to eq([
-      I18n.t("indicator_groups.trend"),
-      I18n.t("indicator_groups.momentum"),
-      I18n.t("indicator_groups.volatility"),
-      I18n.t("indicator_groups.volume"),
-      I18n.t("indicator_groups.moving_average"),
-      I18n.t("indicator_groups.price_representation"),
-      I18n.t("indicator_groups.levels")
-    ])
+    expected = %i[trend momentum volatility volume moving_average price_representation levels]
+               .map { |g| I18n.t("indicator_groups.#{g}") }
+
+    headers = page.all(".indicator-picker-group-label").map(&:text)
+    expect(headers).to eq(expected)
   end
 
-  it "places SMA and EMA inside the Trend section" do
+  it "places SMA and EMA rows inside the Trend group" do
     visit instrument_path(symbol: stock.symbol)
 
-    within(:xpath, "//section[.//p[normalize-space()='#{I18n.t('indicator_groups.trend')}']]") do
-      expect(page).to have_css("turbo-frame#indicator_sma")
-      expect(page).to have_css("turbo-frame#indicator_ema")
+    trend_label = I18n.t("indicator_groups.trend")
+    trend_group = page.find(".indicator-picker-group-label", text: trend_label).ancestor(".indicator-picker-group")
+    within(trend_group) do
+      expect(page).to have_css("[data-abbr='sma']")
+      expect(page).to have_css("[data-abbr='ema']")
     end
   end
 
-  it "places RSI, MACD, and Stochastic inside the Momentum section" do
+  it "places RSI, MACD, and Stochastic inside the Momentum group" do
     visit instrument_path(symbol: stock.symbol)
 
-    within(:xpath, "//section[.//p[normalize-space()='#{I18n.t('indicator_groups.momentum')}']]") do
-      expect(page).to have_css("turbo-frame#indicator_rsi")
-      expect(page).to have_css("turbo-frame#indicator_macd")
-      expect(page).to have_css("turbo-frame#indicator_stochastic")
+    momentum_label = I18n.t("indicator_groups.momentum")
+    momentum_group = page.find(".indicator-picker-group-label", text: momentum_label).ancestor(".indicator-picker-group")
+    within(momentum_group) do
+      expect(page).to have_css("[data-abbr='rsi']")
+      expect(page).to have_css("[data-abbr='macd']")
+      expect(page).to have_css("[data-abbr='stoch']")
     end
   end
 
-  it "places Bollinger Bands and ATR inside the Volatility section" do
+  it "places Bollinger Bands and ATR inside the Volatility group" do
     visit instrument_path(symbol: stock.symbol)
 
-    within(:xpath, "//section[.//p[normalize-space()='#{I18n.t('indicator_groups.volatility')}']]") do
-      expect(page).to have_css("turbo-frame#indicator_bollinger_bands")
-      expect(page).to have_css("turbo-frame#indicator_atr")
-    end
-  end
-
-  it "leaves no indicator outside a group section" do
-    visit instrument_path(symbol: stock.symbol)
-
-    %w[sma ema rsi macd stochastic bollinger_bands atr].each do |kind|
-      expect(page).to have_css(".indicator-group turbo-frame#indicator_#{kind}")
+    vol_label = I18n.t("indicator_groups.volatility")
+    vol_group = page.find(".indicator-picker-group-label", text: vol_label).ancestor(".indicator-picker-group")
+    within(vol_group) do
+      expect(page).to have_css("[data-abbr='bb']")
+      expect(page).to have_css("[data-abbr='atr']")
     end
   end
 end

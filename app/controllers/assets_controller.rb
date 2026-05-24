@@ -4,6 +4,7 @@ class AssetsController < ApplicationController
   include DateParsing
   include WatchlistPreloading
   include IndicatorLoading
+  include ChartPreferenceLoading
 
   def asset_options
     category = params[:category]
@@ -34,8 +35,7 @@ class AssetsController < ApplicationController
     load_data
     build_data
     load_watched_items
-    @ungrouped_configs = IndicatorConfig.ungrouped_configs
-    @grouped_configs   = IndicatorConfig.grouped_configs
+    @active_indicator_entries = build_active_indicator_entries
   end
 
   def indicator

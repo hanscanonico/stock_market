@@ -1,16 +1,18 @@
-<% @ungrouped_configs.each do |config| %>
-  <%= turbo_frame_tag "indicator_#{config.kind}",
-      src: indicator_instrument_path(@asset.symbol, kind: config.kind, **request.query_parameters) do %>
-  <% end %>
-<% end %>
-
-<% @grouped_configs.each do |group, configs| %>
-  <section class="indicator-group">
-    <p class="indicator-group-header"><%= t("indicator_groups.#{group}") %></p>
-    <% configs.each do |config| %>
-      <%= turbo_frame_tag "indicator_#{config.kind}",
-          src: indicator_instrument_path(@asset.symbol, kind: config.kind, **request.query_parameters) do %>
-      <% end %>
+<div id="indicator-active-panes" class="indicator-active-panes"
+     data-controller="pane-sort"
+     data-pane-sort-reorder-url-value="<%= chart_preference_reorder_instrument_path(@asset.symbol) %>">
+  <% @active_indicator_entries.each do |entry| %>
+    <% config = entry[:config] %>
+    <% src_params = indicator_src_params(config, entry[:saved_params]) %>
+    <%= turbo_frame_tag "indicator_#{config.kind}",
+        src: indicator_instrument_path(@asset.symbol, kind: config.kind,
+          start_date: params[:start_date],
+          end_date: params[:end_date],
+          display_currency: params[:display_currency],
+          comparison_mode: params[:comparison_mode],
+          **src_params) do %>
     <% end %>
-  </section>
-<% end %>
+  <% end %>
+</div>
+
+<%= render "indicator_picker" unless @comparison_asset.present? %>

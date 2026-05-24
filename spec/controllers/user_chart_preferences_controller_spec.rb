@@ -1,0 +1,143 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe UserChartPreferencesController, type: :controller do
+  let(:user) { create(:user) }
+  let(:stock) { create(:stock, symbol: "AAPL") }
+
+  describe "POST #add_indicator" do
+    context "when anonymous" do
+      it "returns unauthorized" do
+        post :add_indicator, params: { symbol: stock.symbol, kind: "rsi" }, format: :turbo_stream
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+
+    context "when signed in" do
+      before { sign_in user }
+
+      it "appends a new entry to enabled_indicators" do
+        post :add_indicator, params: { symbol: stock.symbol, kind: "rsi" }, format: :turbo_stream
+        pref = user.chart_preferences.find_by(asset_id: stock.id)
+        expect(pref).not_to be_nil
+        expect(pref.enabled_indicators.pluck("kind")).to include("rsi")
+      end
+
+      it "is idempotent — adding the same indicator twice keeps only one entry" do
+        post :add_indicator, params: { symbol: stock.symbol, kind: "rsi" }, format: :turbo_stream
+        post :add_indicator, params: { symbol: stock.symbol, kind: "rsi" }, format: :turbo_stream
+        pref = user.chart_preferences.find_by(asset_id: stock.id)
+        expect(pref.enabled_indicators.count { |e| e["kind"] == "rsi" }).to eq(1)
+      end
+
+      it "rejects an unknown indicator kind" do
+        post :add_indicator, params: { symbol: stock.symbol, kind: "fake_indicator" }, format: :turbo_stream
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
+
+      it "returns turbo_stream format" do
+        post :add_indicator, params: { symbol: stock.symbol, kind: "sma" }, format: :turbo_stream
+        expect(response).to have_http_status(:ok)
+        expect(response.media_type).to eq("text/vnd.turbo-stream.html")
+      end
+    end
+  end
+
+  describe "DELETE #remove_indicator" do
+    context "when anonymous" do
+      it "returns unauthorized" do
+        delete :remove_indicator, params: { symbol: stock.symbol, kind: "rsi" }, format: :turbo_stream
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+
+    context "when signed in" do
+      before do
+        sign_in user
+        pref = user.chart_preferences.create!(asset_id: stock.id, enabled_indicators: [
+          { "kind" => "rsi", "position" => 0, "params" => { "periods" => [14] } }
+        ])
+        @pref = pref
+      end
+
+      it "removes the entry from enabled_indicators" do
+        delete :remove_indicator, params: { symbol: stock.symbol, kind: "rsi" }, format: :turbo_stream
+        @pref.reload
+        expect(@pref.enabled_indicators.pluck("kind")).not_to include("rsi")
+      end
+
+      it "returns turbo_stream" do
+        delete :remove_indicator, params: { symbol: stock.symbol, kind: "rsi" }, format: :turbo_stream
+        expect(response).to have_http_status(:ok)
+      end
+    end
+  end
+
+  describe "PATCH #update_params" do
+    context "when signed in as a free user" do
+      before do
+        sign_in user
+        user.chart_preferences.create!(asset_id: stock.id, enabled_indicators: [
+          { "kind" => "sma", "position" => 0, "params" => { "periods" => [50] } }
+        ])
+      end
+
+      it "filters out pro-only periods" do
+        patch :update_params, params: { symbol: stock.symbol, kind: "sma", periods: [20, 50] }
+        sma_entry = user.chart_preferences.find_by(asset_id: stock.id)
+                        .enabled_indicators.find { |e| e["kind"] == "sma" }
+        expect(sma_entry["params"]["periods"]).to contain_exactly(50)
+      end
+
+      it "returns ok" do
+        patch :update_params, params: { symbol: stock.symbol, kind: "sma", periods: [50] }
+        expect(response).to have_http_status(:ok)
+      end
+    end
+
+    context "when signed in as a pro user" do
+      let(:pro_user) { create(:user, plan: :pro) }
+
+      before do
+        sign_in pro_user
+        pro_user.chart_preferences.create!(asset_id: stock.id, enabled_indicators: [
+          { "kind" => "sma", "position" => 0, "params" => { "periods" => [50] } }
+        ])
+      end
+
+      it "persists all authorized periods" do
+        patch :update_params, params: { symbol: stock.symbol, kind: "sma", periods: [20, 50] }
+        sma_entry = pro_user.chart_preferences.find_by(asset_id: stock.id)
+                            .enabled_indicators.find { |e| e["kind"] == "sma" }
+        expect(sma_entry["params"]["periods"]).to contain_exactly(20, 50)
+      end
+    end
+  end
+
+  describe "PATCH #reorder" do
+    context "when signed in" do
+      before do
+        sign_in user
+        user.chart_preferences.create!(asset_id: stock.id, enabled_indicators: [
+          { "kind" => "rsi", "position" => 0, "params" => {} },
+          { "kind" => "macd", "position" => 1, "params" => {} }
+        ])
+      end
+
+      it "updates positions according to submitted order" do
+        patch :reorder, params: { symbol: stock.symbol, positions: %w[macd rsi] }
+        pref = user.chart_preferences.find_by(asset_id: stock.id)
+        macd = pref.enabled_indicators.find { |e| e["kind"] == "macd" }
+        rsi  = pref.enabled_indicators.find { |e| e["kind"] == "rsi" }
+        expect(macd["position"]).to eq(0)
+        expect(rsi["position"]).to eq(1)
+      end
+
+      it "returns ok" do
+        patch :reorder, params: { symbol: stock.symbol, positions: %w[rsi macd] }
+        expect(response).to have_http_status(:ok)
+      end
+    end
+  end
+end
