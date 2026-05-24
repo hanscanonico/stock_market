@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 class SubscriptionsController < ApplicationController
+  # Broader than User::GRACE_STATUSES: blocks a second checkout even for
+  # unpaid/incomplete subs, not just the grace-period statuses that preserve Pro access.
+  LIVE_STATUSES = %w[active trialing past_due unpaid incomplete].freeze
+
   before_action :authenticate_user!
 
   def new
@@ -8,6 +12,11 @@ class SubscriptionsController < ApplicationController
   end
 
   def create
+    if existing_live_subscription?
+      return redirect_to edit_user_registration_path,
+                         alert: t("subscriptions.already_subscribed")
+    end
+
     session = Stripe::Checkout::Session.create(
       mode: "subscription",
       customer: current_user.stripe_customer_id.presence,
@@ -36,5 +45,17 @@ class SubscriptionsController < ApplicationController
   rescue Stripe::StripeError => e
     Rails.logger.error("[StripePortal] #{e.class}: #{e.message}")
     redirect_to edit_user_registration_path, alert: e.message
+  end
+
+  private
+
+  def existing_live_subscription?
+    return false if current_user.stripe_customer_id.blank?
+
+    Stripe::Subscription.list(
+      customer: current_user.stripe_customer_id,
+      status: "all",
+      limit: 10
+    ).data.any? { |s| LIVE_STATUSES.include?(s.status) }
   end
 end

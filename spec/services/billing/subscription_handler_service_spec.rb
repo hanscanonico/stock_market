@@ -45,7 +45,7 @@ RSpec.describe Billing::SubscriptionHandlerService do
   describe "customer.subscription.updated" do
     let(:user) { create(:user, :with_stripe) }
 
-    it "updates subscription_status and syncs plan" do
+    it "updates subscription_status and keeps plan as pro for grace statuses" do
       event = build_event("customer.subscription.updated", {
         id: user.stripe_subscription_id,
         status: "past_due"
@@ -55,7 +55,7 @@ RSpec.describe Billing::SubscriptionHandlerService do
 
       user.reload
       expect(user.subscription_status).to eq("past_due")
-      expect(user.plan).to eq("free")
+      expect(user.plan).to eq("pro")
     end
 
     it "is idempotent for unchanged status" do
@@ -101,14 +101,14 @@ RSpec.describe Billing::SubscriptionHandlerService do
   describe "invoice.payment_failed" do
     let(:user) { create(:user, :with_stripe) }
 
-    it "sets subscription_status to past_due and demotes plan" do
+    it "sets subscription_status to past_due and keeps plan as pro" do
       event = build_event("invoice.payment_failed", { customer: user.stripe_customer_id })
 
       described_class.call(event)
 
       user.reload
       expect(user.subscription_status).to eq("past_due")
-      expect(user.plan).to eq("free")
+      expect(user.plan).to eq("pro")
     end
 
     context "with missing user" do

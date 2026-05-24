@@ -10,6 +10,9 @@ class User < ApplicationRecord
   enum :role, { user: "user", admin: "admin" }, default: "user"
   enum :plan, { free: "free", pro: "pro" }, default: "free"
 
+  # Statuses that preserve Pro entitlement during Stripe's normal dunning window.
+  GRACE_STATUSES = %w[active trialing past_due].freeze
+
   validates :role, inclusion: { in: roles.keys }
 
   has_many :watchlist_items, dependent: :destroy
@@ -31,7 +34,7 @@ class User < ApplicationRecord
   end
 
   def stripe_active?
-    subscription_status == "active"
+    GRACE_STATUSES.include?(subscription_status)
   end
 
   def sync_plan_from_stripe!

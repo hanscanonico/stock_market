@@ -76,6 +76,9 @@ RSpec.configure do |config|
   # Include Devise test helpers for controller specs
   config.include Devise::Test::ControllerHelpers, type: :controller
 
+  # Include Devise test helpers for request specs
+  config.include Devise::Test::IntegrationHelpers, type: :request
+
   # Include Warden test helpers for feature and system specs
   config.include Warden::Test::Helpers, type: :feature
   config.include Warden::Test::Helpers, type: :system

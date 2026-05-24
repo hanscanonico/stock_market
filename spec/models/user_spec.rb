@@ -48,16 +48,22 @@ RSpec.describe User, type: :model do
 
   describe "stripe methods" do
     describe "#stripe_active?" do
-      context "with active subscription_status" do
-        it "returns true" do
-          user = build(:user, subscription_status: "active")
-          expect(user.stripe_active?).to be true
+      %w[active trialing past_due].each do |status|
+        context "with #{status} subscription_status" do
+          it "returns true" do
+            user = build(:user, subscription_status: status)
+            expect(user.stripe_active?).to be true
+          end
         end
       end
 
-      it "returns false for other statuses" do
-        user = build(:user, subscription_status: "past_due")
-        expect(user.stripe_active?).to be false
+      %w[canceled unpaid incomplete incomplete_expired paused].each do |status|
+        context "with #{status} subscription_status" do
+          it "returns false" do
+            user = build(:user, subscription_status: status)
+            expect(user.stripe_active?).to be false
+          end
+        end
       end
 
       context "with nil subscription_status" do
@@ -69,17 +75,19 @@ RSpec.describe User, type: :model do
     end
 
     describe "#sync_plan_from_stripe!" do
-      context "with active stripe subscription" do
-        it "sets plan to pro" do
-          user = create(:user, subscription_status: "active")
-          user.sync_plan_from_stripe!
-          expect(user.reload.plan).to eq("pro")
+      %w[active trialing past_due].each do |status|
+        context "with #{status} subscription_status" do
+          it "keeps plan as pro" do
+            user = create(:user, subscription_status: status)
+            user.sync_plan_from_stripe!
+            expect(user.reload.plan).to eq("pro")
+          end
         end
       end
 
-      context "without active stripe subscription" do
+      context "with canceled subscription_status" do
         it "sets plan to free" do
-          user = create(:user, :pro, subscription_status: "past_due")
+          user = create(:user, :pro, subscription_status: "canceled")
           user.sync_plan_from_stripe!
           expect(user.reload.plan).to eq("free")
         end

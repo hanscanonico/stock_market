@@ -119,6 +119,7 @@ en:
 
   subscriptions:
     already_pro: "You are already subscribed to Pro."
+    already_subscribed: "You already have an active subscription. Manage it from the billing portal."
     new:
       title: "Choose your plan"
       subtitle: "Unlock Pro features with a simple monthly subscription."
