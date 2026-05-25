@@ -32,7 +32,8 @@ module Currencies
       pair = Assets::ForeignExchange.find_by(base_currency: to, quote_currency: from)
       return 1.0 / pair.current_price.to_f if pair&.current_price&.positive?
 
-      1.0
+      Rails.logger.warn("Currencies::ConverterService.spot_rate: no FX rate for #{from}->#{to}")
+      nil
     end
 
     def self.rates_to(target_currency, from_currencies)
@@ -56,14 +57,27 @@ module Currencies
     private
 
     def convert_values(fx_rates)
-      @asset_values.map do |v|
-        factor = forward_fill_rate(fx_rates, v.date) || 1.0
+      dropped = 0
+      result = @asset_values.filter_map do |v|
+        factor = forward_fill_rate(fx_rates, v.date)
+        if factor.nil?
+          dropped += 1
+          next
+        end
         ConvertedValue.new(
           date: v.date, open: (v.open * factor).round(4),
           high: (v.high * factor).round(4), low: (v.low * factor).round(4),
           close: (v.close * factor).round(4), volume: v.volume
         )
       end
+      if dropped.positive?
+        Rails.logger.warn(
+          "Currencies::ConverterService: dropped #{dropped} rows for " \
+          "#{@source_currency}->#{@target_currency} (no FX data within forward-fill window); " \
+          "converted series starts at #{result.first&.date}"
+        )
+      end
+      result
     end
 
     def load_fx_rates

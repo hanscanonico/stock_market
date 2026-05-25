@@ -33,7 +33,7 @@ RSpec.describe UserChartPreferencesController, type: :controller do
 
       it "rejects an unknown indicator kind" do
         post :add_indicator, params: { symbol: stock.symbol, kind: "fake_indicator" }, format: :turbo_stream
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
       end
 
       it "returns turbo_stream format" do

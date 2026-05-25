@@ -113,6 +113,25 @@ RSpec.describe Investments::PortfolioCalculatorService do
       end
     end
 
+    context "when a holding's currency has no FX pair (nil rate)" do
+      let(:stock) { create(:stock) }
+      let(:holding) { create(:holding, asset: stock, shares: 10, average_price: 80, currency: "RUB") }
+
+      before { stock.update!(current_price: 100) }
+
+      it "uses 1.0 as the exchange rate" do
+        allow(Rails.logger).to receive(:warn)
+        rates = { "RUB" => nil }
+        result = Investments::PortfolioCalculatorService.call(
+          holdings: [holding],
+          display_currency: "USD",
+          rates: rates
+        )
+        expect(result[:total_invested]).to be_within(0.01).of(800)
+        expect(result[:current_value]).to be_within(0.01).of(1000)
+      end
+    end
+
     context "when a holding has no current price" do
       let(:stock) { create(:stock) }
 

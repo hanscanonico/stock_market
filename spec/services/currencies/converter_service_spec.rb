@@ -128,6 +128,36 @@ RSpec.describe Currencies::ConverterService do
         expect(result).to eq(asset_values.to_a)
       end
     end
+
+    context "when no FX rate is available for some asset dates (older than the FX series)" do
+      before do
+        # sv1 (3 days ago) and sv2 (2 days ago) are defined in the outer let! blocks.
+        # forward_fill_rate only walks backward, so an FX row at 1.day.ago is in the
+        # future for those two dates — unreachable — and both rows must be dropped.
+        create(:stock_value, asset: fx_pair, date: 1.day.ago.to_date, close: 1.1, open: 1.09, high: 1.11, low: 1.08)
+      end
+
+      it "drops rows without FX coverage and returns only the covered row" do
+        allow(Rails.logger).to receive(:warn)
+        result = described_class.call(
+          asset_values: asset_values, source_currency: "USD", target_currency: "EUR",
+          start_date: 3.days.ago.to_date, end_date: Date.current
+        )
+        expect(result.size).to eq(1)
+        expect(result.first.date).to eq(1.day.ago.to_date)
+      end
+
+      it "logs a warning with dropped count and first converted date" do
+        allow(Rails.logger).to receive(:warn)
+        described_class.call(
+          asset_values: asset_values, source_currency: "USD", target_currency: "EUR",
+          start_date: 3.days.ago.to_date, end_date: Date.current
+        )
+        expect(Rails.logger).to have_received(:warn).with(
+          /dropped 2 rows.*starts at #{1.day.ago.to_date}/
+        )
+      end
+    end
   end
 
   describe ".spot_rate" do
@@ -152,8 +182,10 @@ RSpec.describe Currencies::ConverterService do
     end
 
     context "when no FX pair exists" do
-      it "falls back to 1.0" do
-        expect(described_class.spot_rate(from: "USD", to: "ZZZ")).to eq(1.0)
+      it "returns nil and logs a warning" do
+        allow(Rails.logger).to receive(:warn)
+        expect(described_class.spot_rate(from: "USD", to: "ZZZ")).to be_nil
+        expect(Rails.logger).to have_received(:warn).with(/no FX rate for USD->ZZZ/)
       end
     end
   end
@@ -171,6 +203,14 @@ RSpec.describe Currencies::ConverterService do
     it "returns the correct conversion rate for other currencies" do
       rates = described_class.rates_to("USD", %w[USD EUR])
       expect(rates["EUR"]).to be_within(0.001).of(1.08)
+    end
+
+    context "when one currency has no FX pair" do
+      it "returns nil for the unresolvable currency" do
+        allow(Rails.logger).to receive(:warn)
+        rates = described_class.rates_to("USD", %w[USD ZZZ])
+        expect(rates["ZZZ"]).to be_nil
+      end
     end
   end
 
