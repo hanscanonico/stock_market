@@ -11,9 +11,9 @@
   </div>
 
   <%= turbo_frame_tag "holdings_content" do %>
-    <% if @available_currencies.size > 1 %>
+    <% if @selectable_currencies.size > 1 %>
       <div class="flex gap-2 mb-5">
-        <% @available_currencies.each do |currency| %>
+        <% @selectable_currencies.each do |currency| %>
           <%= link_to currency, holdings_path(currency: currency),
               class: ["btn btn-sm", currency == @selected_currency ? "btn-primary" : "btn-outline"] %>
         <% end %>

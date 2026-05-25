@@ -90,7 +90,11 @@ RSpec.describe "Plan-gated asset features", type: :system do
     before { login_as(pro_user, scope: :user) }
 
     it "shows the currency selector with FX pairs available" do
-      create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
+      eur_pair = create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
+      [3, 2, 1].each do |n|
+        create(:stock_value, asset: eur_pair, date: n.days.ago.to_date,
+                             close: 1.1, open: 1.1, high: 1.11, low: 1.09)
+      end
 
       visit instrument_path(symbol: stock.symbol)
 

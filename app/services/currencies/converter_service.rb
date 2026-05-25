@@ -4,6 +4,8 @@ module Currencies
   class ConverterService
     include Callable
 
+    FORWARD_FILL_WINDOW = 14
+
     ConvertedValue = Struct.new(:date, :open, :high, :low, :close, :volume, keyword_init: true)
 
     def initialize(asset_values:, source_currency:, target_currency:, start_date:, end_date:)
@@ -42,18 +44,6 @@ module Currencies
       end
     end
 
-    def self.available_target_currencies(from_currency)
-      via_quote = Assets::ForeignExchange.where(quote_currency: from_currency).pluck(:base_currency)
-      via_base  = Assets::ForeignExchange.where(base_currency: from_currency).pluck(:quote_currency)
-      ([from_currency] + via_quote + via_base).uniq.compact.sort
-    end
-
-    def self.available_common_currencies(currency_a, currency_b)
-      currencies_a = available_target_currencies(currency_a)
-      currencies_b = available_target_currencies(currency_b)
-      (currencies_a & currencies_b).sort
-    end
-
     private
 
     def convert_values(fx_rates)
@@ -84,7 +74,7 @@ module Currencies
       pair, invert = find_fx_pair
       return {} unless pair
 
-      fetch_start = @start_date ? @start_date - 14 : nil
+      fetch_start = @start_date ? @start_date - FORWARD_FILL_WINDOW : nil
       pair.asset_values.by_date_range_ordered(fetch_start, @end_date)
           .each_with_object({}) do |v, h|
             rate = v.close.to_f
@@ -109,7 +99,7 @@ module Currencies
     def forward_fill_rate(rates, date)
       return rates[date] if rates.key?(date)
 
-      1.upto(14) { |i| return rates[date - i] if rates.key?(date - i) }
+      1.upto(FORWARD_FILL_WINDOW) { |i| return rates[date - i] if rates.key?(date - i) }
       nil
     end
   end

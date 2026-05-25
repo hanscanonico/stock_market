@@ -94,11 +94,12 @@ class AssetsController < ApplicationController
 
   def load_indicator_currency
     requested = show_params[:display_currency].to_s.upcase
-    available = if @comparison_asset
-                  Currencies::ConverterService.available_common_currencies(@asset.currency, @comparison_asset.currency)
-                else
-                  Currencies::ConverterService.available_target_currencies(@asset.currency)
-                end
+    sources = [{ currency: @asset.currency, asset_values: @asset_values }]
+    if @comparison_asset
+      comparison_values = @comparison_asset.asset_values.by_date_range(@start_date, @end_date)
+      sources << { currency: @comparison_asset.currency, asset_values: comparison_values }
+    end
+    available = Currencies::AvailableTargetsService.with_coverage(sources: sources)
     @display_currency = if @comparison_asset
                           comparison_was_active = show_params[:comparison_mode] == "1"
                           available.include?(requested) && comparison_was_active ? requested : nil
@@ -164,11 +165,9 @@ class AssetsController < ApplicationController
   def load_display_currency
     requested = show_params[:display_currency].to_s.upcase
 
-    available = if @comparison_asset
-                  Currencies::ConverterService.available_common_currencies(@asset.currency, @comparison_asset.currency)
-                else
-                  Currencies::ConverterService.available_target_currencies(@asset.currency)
-                end
+    sources = [{ currency: @asset.currency, asset_values: @asset_values }]
+    sources << { currency: @comparison_asset.currency, asset_values: @comparison_asset_values } if @comparison_asset
+    available = Currencies::AvailableTargetsService.with_coverage(sources: sources)
 
     @display_currency = if @comparison_asset
                           comparison_was_active = show_params[:comparison_mode] == "1"

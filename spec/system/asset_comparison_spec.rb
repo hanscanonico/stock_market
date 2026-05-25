@@ -67,7 +67,11 @@ RSpec.describe "Asset Comparison", type: :system do
 
     context "when comparing two USD assets that share EUR as a common FX pair" do
       before do
-        create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
+        eur_pair = create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
+        [3, 2, 1].each do |n|
+          create(:stock_value, asset: eur_pair, date: n.days.ago.to_date,
+                               close: 1.1, open: 1.1, high: 1.11, low: 1.09)
+        end
       end
 
       it "shows the currency selector with common currencies only" do
@@ -90,8 +94,14 @@ RSpec.describe "Asset Comparison", type: :system do
 
     context "when no comparison is active" do
       it "shows full currency selector for the main asset" do
-        create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
-        create(:foreign_exchange, base_currency: "USD", quote_currency: "JPY")
+        eur_pair = create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
+        jpy_pair = create(:foreign_exchange, base_currency: "USD", quote_currency: "JPY")
+        [3, 2, 1].each do |n|
+          create(:stock_value, asset: eur_pair, date: n.days.ago.to_date,
+                               close: 1.1, open: 1.1, high: 1.11, low: 1.09)
+          create(:stock_value, asset: jpy_pair, date: n.days.ago.to_date,
+                               close: 150.0, open: 150.0, high: 151.0, low: 149.0)
+        end
 
         visit instrument_path(symbol: stock.symbol)
 

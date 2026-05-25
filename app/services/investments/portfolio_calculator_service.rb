@@ -50,7 +50,7 @@ module Investments
     end
 
     def rate_for(currency)
-      @rates[currency] || 1.0
+      @rates.fetch(currency)
     end
 
     def allocation_chart_data

@@ -6,13 +6,15 @@ class HoldingsController < ApplicationController
 
   def index
     all_holdings = current_user.holdings.includes(:asset).load
-    @available_currencies = all_holdings.map(&:currency).uniq.sort
+    @held_currencies = all_holdings.map(&:currency).uniq.sort
+    @selectable_currencies = Currencies::AvailableTargetsService.spot(currencies: @held_currencies)
+
     @selected_currency = params[:currency].presence&.upcase
-    if @selected_currency.nil? || @available_currencies.exclude?(@selected_currency)
-      @selected_currency = @available_currencies.first
+    if @selected_currency.nil? || @selectable_currencies.exclude?(@selected_currency)
+      @selected_currency = @selectable_currencies.first || @held_currencies.first
     end
 
-    rates = Currencies::ConverterService.rates_to(@selected_currency, @available_currencies)
+    rates = Currencies::ConverterService.rates_to(@selected_currency, @held_currencies)
     @pagy, @holdings = pagy(current_user.holdings.includes(:asset))
     @summary = Investments::PortfolioCalculatorService.call(
       holdings: all_holdings, display_currency: @selected_currency, rates: rates

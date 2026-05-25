@@ -40,7 +40,11 @@ RSpec.describe Investments::PortfolioCalculatorService do
         h
       end
 
-      subject(:result) { Investments::PortfolioCalculatorService.call(holdings: [holding1, holding2]) }
+      subject(:result) do
+        Investments::PortfolioCalculatorService.call(
+          holdings: [holding1, holding2], rates: { "USD" => 1.0 }
+        )
+      end
 
       it "calculates total_invested correctly" do
         expect(result[:total_invested]).to eq(1500) # 10*100 + 5*100
@@ -113,22 +117,21 @@ RSpec.describe Investments::PortfolioCalculatorService do
       end
     end
 
-    context "when a holding's currency has no FX pair (nil rate)" do
+    context "when a holding's currency is absent from the rates hash" do
       let(:stock) { create(:stock) }
-      let(:holding) { create(:holding, asset: stock, shares: 10, average_price: 80, currency: "RUB") }
 
-      before { stock.update!(current_price: 100) }
+      before { allow(stock).to receive(:current_price).and_return(100) }
 
-      it "uses 1.0 as the exchange rate" do
-        allow(Rails.logger).to receive(:warn)
-        rates = { "RUB" => nil }
-        result = Investments::PortfolioCalculatorService.call(
-          holdings: [holding],
-          display_currency: "USD",
-          rates: rates
-        )
-        expect(result[:total_invested]).to be_within(0.01).of(800)
-        expect(result[:current_value]).to be_within(0.01).of(1000)
+      let(:holding) do
+        h = build(:holding, asset: stock, currency: "EUR")
+        allow(h).to receive(:asset).and_return(stock)
+        h
+      end
+
+      it "raises KeyError — controller guarantees all held currencies are present" do
+        expect do
+          Investments::PortfolioCalculatorService.call(holdings: [holding], rates: {})
+        end.to raise_error(KeyError)
       end
     end
 
@@ -147,7 +150,7 @@ RSpec.describe Investments::PortfolioCalculatorService do
       end
 
       it "falls back to total_cost for current_value" do
-        result = Investments::PortfolioCalculatorService.call(holdings: [holding])
+        result = Investments::PortfolioCalculatorService.call(holdings: [holding], rates: { "USD" => 1.0 })
         expect(result[:current_value]).to eq(1000)
         expect(result[:gain_loss]).to eq(0)
       end
