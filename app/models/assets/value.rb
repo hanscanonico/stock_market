@@ -36,6 +36,20 @@ module Assets
     }
     scope :latest, -> { order(date: :desc).limit(1) }
 
+    def self.price_stats(values)
+      return nil unless values.size > 1
+
+      first_price = values.first.close
+      last_price  = values.last.close
+      change      = last_price - first_price
+      {
+        first_price: first_price,
+        last_price: last_price,
+        price_change: change,
+        percent_change: first_price.zero? ? 0 : (change / first_price * 100)
+      }
+    end
+
     def daily_return
       return nil if open.zero?
 
@@ -49,7 +63,7 @@ module Assets
     private
 
     def update_asset_cache
-      Assets::CacheUpdaterService.call(asset)
+      asset.refresh_price_cache!
     end
 
     def prices_present?

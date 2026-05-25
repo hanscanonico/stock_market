@@ -238,6 +238,6 @@ class AssetsController < ApplicationController
   def build_price_statistics
     return unless @converted_asset_values.size > 1
 
-    @price_stats = Assets::PriceStatsService.call(@converted_asset_values)
+    @price_stats = Assets::Value.price_stats(@converted_asset_values)
   end
 end

@@ -28,7 +28,7 @@ module Admin
     end
 
     def destroy
-      if Assets::DestroyService.call(@asset)
+      if @asset.destroy
         redirect_to admin_instruments_path, notice: t("flash.admin.asset_deleted")
       else
         redirect_to admin_instruments_path, alert: t("flash.admin.asset_delete_failed")

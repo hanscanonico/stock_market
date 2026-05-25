@@ -238,7 +238,8 @@ RSpec.describe Admin::AssetsController, type: :controller do
         let!(:stock_to_fail) { create(:stock) }
 
         before do
-          allow(Assets::DestroyService).to receive(:call).and_return(false)
+          allow(Asset).to receive(:find_by_symbol!).and_return(stock_to_fail)
+          allow(stock_to_fail).to receive(:destroy).and_return(false)
         end
 
         it "does not delete the stock" do

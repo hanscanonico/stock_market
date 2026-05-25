@@ -40,6 +40,15 @@ class Asset < ApplicationRecord
     custom_name.presence || name
   end
 
+  def refresh_price_cache!
+    latest = asset_values.order(date: :desc).first
+    update(
+      current_price: latest&.close,
+      current_price_date: latest&.date,
+      daily_change_percent: latest&.daily_return
+    )
+  end
+
   def to_param
     symbol
   end

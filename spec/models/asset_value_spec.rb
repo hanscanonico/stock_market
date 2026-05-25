@@ -179,6 +179,70 @@ RSpec.describe Assets::Value, type: :model do
     end
   end
 
+  describe ".price_stats" do
+    let(:stock) { create(:stock) }
+
+    context "with sufficient values" do
+      let!(:first_value) { create(:stock_value, asset: stock, date: 2.days.ago, close: 100.0) }
+      let!(:last_value)  { create(:stock_value, asset: stock, date: 1.day.ago, close: 110.0) }
+
+      it "returns correct stats hash" do
+        result = described_class.price_stats(stock.asset_values.order(:date))
+        expect(result).to eq({ first_price: 100.0, last_price: 110.0, price_change: 10.0, percent_change: 10.0 })
+      end
+    end
+
+    context "with negative price change" do
+      let!(:first_value) { create(:stock_value, asset: stock, date: 2.days.ago, close: 100.0) }
+      let!(:last_value)  { create(:stock_value, asset: stock, date: 1.day.ago, close: 90.0) }
+
+      it "returns negative change values" do
+        result = described_class.price_stats(stock.asset_values.order(:date))
+        expect(result[:price_change]).to eq(-10.0)
+        expect(result[:percent_change]).to eq(-10.0)
+      end
+    end
+
+    context "with zero first price" do
+      let!(:first_value) { create(:stock_value, asset: stock, date: 2.days.ago, open: 0.0, high: 5.0, low: 0.0, close: 0.0) }
+      let!(:last_value)  { create(:stock_value, asset: stock, date: 1.day.ago, close: 100.0) }
+
+      it "returns zero percent_change to avoid division by zero" do
+        result = described_class.price_stats(stock.asset_values.order(:date))
+        expect(result[:percent_change]).to eq(0)
+      end
+    end
+
+    context "with only one value" do
+      let!(:single_value) { create(:stock_value, asset: stock, date: 1.day.ago, close: 100.0) }
+
+      it "returns nil" do
+        expect(described_class.price_stats(stock.asset_values)).to be_nil
+      end
+    end
+
+    context "with empty array" do
+      it "returns nil" do
+        expect(described_class.price_stats([])).to be_nil
+      end
+    end
+
+    context "with ConvertedValue structs (duck-typed)" do
+      let(:converted_value_class) { Currencies::ConverterService::ConvertedValue }
+      let(:values) do
+        [
+          converted_value_class.new(date: 2.days.ago, open: 100.0, high: 110.0, low: 95.0, close: 100.0, volume: 1000),
+          converted_value_class.new(date: 1.day.ago,  open: 100.0, high: 115.0, low: 98.0, close: 120.0, volume: 1000)
+        ]
+      end
+
+      it "returns correct stats for duck-typed values" do
+        result = described_class.price_stats(values)
+        expect(result).to eq({ first_price: 100.0, last_price: 120.0, price_change: 20.0, percent_change: 20.0 })
+      end
+    end
+  end
+
   describe "#daily_return" do
     let(:stock_value) { build(:stock_value, open: 100.0, close: 105.0) }
 

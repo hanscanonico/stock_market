@@ -70,6 +70,46 @@ RSpec.describe Asset, type: :model do
     end
   end
 
+  describe "#refresh_price_cache!" do
+    let(:stock) { create(:stock) }
+
+    context "when asset has no values" do
+      it "sets current_price to nil" do
+        stock.refresh_price_cache!
+        expect(stock.reload.current_price).to be_nil
+      end
+
+      it "sets current_price_date to nil" do
+        stock.refresh_price_cache!
+        expect(stock.reload.current_price_date).to be_nil
+      end
+
+      it "sets daily_change_percent to nil" do
+        stock.refresh_price_cache!
+        expect(stock.reload.daily_change_percent).to be_nil
+      end
+    end
+
+    context "when asset has values" do
+      let!(:older_value) { create(:stock_value, asset: stock, date: 2.days.ago, open: 90.0, close: 95.0) }
+      let!(:latest_value) { create(:stock_value, asset: stock, date: 1.day.ago, open: 100.0, close: 110.0) }
+
+      before { stock.refresh_price_cache! }
+
+      it "sets current_price to the latest close" do
+        expect(stock.reload.current_price).to eq(latest_value.close)
+      end
+
+      it "sets current_price_date to the latest date" do
+        expect(stock.reload.current_price_date).to eq(latest_value.date)
+      end
+
+      it "sets daily_change_percent to the latest daily_return" do
+        expect(stock.reload.daily_change_percent).to eq(latest_value.daily_return)
+      end
+    end
+  end
+
   describe "#category" do
     it "returns the category derived from assetable_type" do
       {
