@@ -21,8 +21,10 @@ module Assets
       { label: "5Y",  anchor: ->(today) { today - 1826 } }
     ].freeze
 
-    def initialize(asset:, today: Date.current)
+    def initialize(asset:, source_currency: nil, target_currency: nil, today: Date.current)
       @asset = asset
+      @source_currency = source_currency || asset.currency
+      @target_currency = target_currency || @source_currency
       @today = today
     end
 
@@ -37,7 +39,18 @@ module Assets
     private
 
     def ordered_history
-      @ordered_history ||= @asset.asset_values.order(date: :asc).pluck(:date, :close)
+      @ordered_history ||= if @source_currency == @target_currency
+                             @asset.asset_values.order(date: :asc).pluck(:date, :close)
+                           else
+                             converted = Currencies::ConverterService.call(
+                               asset_values: @asset.asset_values.order(date: :asc),
+                               source_currency: @source_currency,
+                               target_currency: @target_currency,
+                               start_date: nil,
+                               end_date: @today
+                             )
+                             converted.map { |v| [v.date, v.close] }
+                           end
     end
 
     def build_cell(window, history, latest)

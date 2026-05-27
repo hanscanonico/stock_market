@@ -80,24 +80,23 @@
     </p>
   </div>
 
-  <% if @returns_strip.present? %>
-    <div class="returns-strip" style="--cols: <%= @returns_strip.size %>;">
-      <% @returns_strip.each do |cell| %>
-        <div class="returns-cell">
-          <div class="returns-label"><%= cell[:label] %></div>
-          <% if cell[:available] %>
-            <div class="returns-value <%= cell[:value] >= 0 ? 'pos' : 'neg' %>">
-              <%= cell[:value] >= 0 ? '+' : '' %><%= format('%.2f', cell[:value]) %>%
-            </div>
-          <% else %>
-            <div class="returns-value returns-value-unavailable">—</div>
-          <% end %>
-        </div>
-      <% end %>
-    </div>
-  <% end %>
-
   <%= turbo_frame_tag "asset_content", data: { turbo_action: "advance" } do %>
+    <% if @returns_strip.present? %>
+      <div class="returns-strip" style="--cols: <%= @returns_strip.size %>;">
+        <% @returns_strip.each do |cell| %>
+          <div class="returns-cell">
+            <div class="returns-label"><%= cell[:label] %></div>
+            <% if cell[:available] %>
+              <div class="returns-value <%= cell[:value] >= 0 ? 'pos' : 'neg' %>">
+                <%= cell[:value] >= 0 ? '+' : '' %><%= format('%.2f', cell[:value]) %>%
+              </div>
+            <% else %>
+              <div class="returns-value returns-value-unavailable">—</div>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
     <div class="date-filter-container">
       <%= render "asset_show_form" %>
     </div>

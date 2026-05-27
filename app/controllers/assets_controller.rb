@@ -120,7 +120,9 @@ class AssetsController < ApplicationController
     build_chart_options
     build_comparison_stats_if_needed
     build_price_statistics
-    @returns_strip = Assets::ReturnsStripService.call(asset: @asset)
+    target_currency = @display_currency || @asset.currency
+    @returns_strip = Assets::ReturnsStripService.call(asset: @asset, source_currency: @asset.currency,
+                                                      target_currency: target_currency)
   end
 
   def gate_history
@@ -210,7 +212,7 @@ class AssetsController < ApplicationController
   end
 
   def build_chart_options
-    title = build_chart_title
+    title = "#{@asset.symbol} Price Chart#{" vs #{@comparison_asset.symbol}" if @comparison_asset}"
     unit = ApplicationHelper::CURRENCY_UNITS.fetch(@display_currency, @display_currency)
     y_axis_label = @comparison_asset ? "Performance (%)" : "Price (#{unit})"
     @chart_options = Charts::OptionsBuilderService.call(
@@ -220,10 +222,6 @@ class AssetsController < ApplicationController
       begin_at_zero: false,
       enable_zoom: true
     )
-  end
-
-  def build_chart_title
-    "#{@asset.symbol} Price Chart#{" vs #{@comparison_asset.symbol}" if @comparison_asset}"
   end
 
   def build_comparison_stats_if_needed
