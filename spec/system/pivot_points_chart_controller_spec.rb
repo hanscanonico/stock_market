@@ -16,20 +16,21 @@ RSpec.describe "Pivot Points indicator control", type: :system do
     login_as(user, scope: :user)
   end
 
-  context "with Pivot Points disabled" do
-    it "renders the indicator control with an unchecked checkbox" do
+  context "with Pivot Points not yet enabled" do
+    it "renders the indicator pane without a checkbox" do
       visit indicator_instrument_path(symbol: stock.symbol, kind: :pivot_points)
 
-      expect(page).to have_field("pivot_points_enabled", checked: false)
+      expect(page).to have_selector(".pivot_points-controls")
+      expect(page).not_to have_selector("input[name='pivot_points_enabled'][type='checkbox']")
     end
   end
 
   context "with Pivot Points enabled" do
-    it "renders the indicator control with a checked checkbox" do
+    it "renders the indicator pane" do
       visit indicator_instrument_path(symbol: stock.symbol, kind: :pivot_points,
                                       pivot_points_enabled: "1")
 
-      expect(page).to have_field("pivot_points_enabled", checked: true)
+      expect(page).to have_selector(".pivot_points-controls")
     end
   end
 end

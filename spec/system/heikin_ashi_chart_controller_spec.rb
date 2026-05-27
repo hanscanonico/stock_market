@@ -16,20 +16,21 @@ RSpec.describe "Heikin-Ashi indicator control", type: :system do
     login_as(user, scope: :user)
   end
 
-  context "with Heikin-Ashi disabled" do
-    it "renders the indicator control with an unchecked checkbox" do
+  context "with Heikin-Ashi not yet enabled" do
+    it "renders the indicator pane without a checkbox" do
       visit indicator_instrument_path(symbol: stock.symbol, kind: :heikin_ashi)
 
-      expect(page).to have_field("heikin_ashi_enabled", checked: false)
+      expect(page).to have_selector(".heikin_ashi-controls")
+      expect(page).not_to have_selector("input[name='heikin_ashi_enabled'][type='checkbox']")
     end
   end
 
   context "with Heikin-Ashi enabled" do
-    it "renders the indicator control with a checked checkbox" do
+    it "renders the indicator pane" do
       visit indicator_instrument_path(symbol: stock.symbol, kind: :heikin_ashi,
                                       heikin_ashi_enabled: "1")
 
-      expect(page).to have_field("heikin_ashi_enabled", checked: true)
+      expect(page).to have_selector(".heikin_ashi-controls")
     end
   end
 end

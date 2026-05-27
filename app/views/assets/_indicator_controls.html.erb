@@ -32,7 +32,7 @@
         <% if allowed_periods.present? %>
           <div class="<%= config.kind %>-toggles flex items-center flex-wrap gap-3">
             <% allowed_periods.each do |period| %>
-              <label class="<%= config.kind %>-toggle flex items-center gap-2">
+              <label class="<%= config.kind %>-toggle indicator-chip">
                 <%= check_box_tag "#{config.kind}_periods[]", period, periods.include?(period) %>
                 <span class="<%= config.kind %>-color-dot <%= config.color_class_prefix %><%= period %>"></span>
                 <span class="text-sm"><%= t("#{config.i18n_namespace}.period_label", period: period) %></span>
@@ -43,21 +43,20 @@
             <%= render "shared/gate_notice", type: :upgrade, message: t(config.upgrade_key) %>
           <% end %>
         <% elsif period_free %>
-          <div class="<%= config.kind %>-toggles flex items-center flex-wrap gap-3">
-            <label class="<%= config.kind %>-toggle flex items-center gap-2">
-              <%= check_box_tag "#{config.kind}_enabled", "1", periods.nil? %>
-              <span class="text-sm"><%= t("indicators.show_on_chart") %></span>
-            </label>
-            <% config.params.each do |key, default| %>
-              <label class="flex items-center gap-2">
-                <span class="text-sm font-medium"><%= t("#{config.i18n_namespace}.param_#{key}") %></span>
-                <%= number_field_tag "#{config.kind}_params[#{key}]",
-                      resolved_params.fetch(key, default),
-                      step: "any",
-                      class: "indicator-param-input" %>
-              </label>
-            <% end %>
-          </div>
+          <%= hidden_field_tag "#{config.kind}_enabled", "1" %>
+          <% if config.params.any? %>
+            <div class="<%= config.kind %>-toggles flex items-center flex-wrap gap-3">
+              <% config.params.each do |key, default| %>
+                <label class="flex items-center gap-2">
+                  <span class="text-sm font-medium"><%= t("#{config.i18n_namespace}.param_#{key}") %></span>
+                  <%= number_field_tag "#{config.kind}_params[#{key}]",
+                        resolved_params.fetch(key, default),
+                        step: "any",
+                        class: "indicator-param-input" %>
+                </label>
+              <% end %>
+            </div>
+          <% end %>
         <% end %>
       <% end %>
     <% end %>

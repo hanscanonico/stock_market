@@ -492,6 +492,33 @@ button.category-pill {
   gap: var(--space-3);
 }
 
+.indicator-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 120ms, border-color 120ms, opacity 120ms;
+}
+
+.indicator-chip input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.indicator-chip:hover { background: var(--paper-warm); }
+
+.indicator-chip:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.indicator-chip:not(:has(:checked)) { opacity: 0.55; }
+
 .sma-toggles {
   display: flex;
   flex-wrap: wrap;

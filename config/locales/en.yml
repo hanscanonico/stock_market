@@ -663,9 +663,6 @@ en:
     elder_ray_teaser: "Sign up to access the Elder Ray Index."
     elder_ray_upgrade: "Upgrade to Pro to unlock all Elder Ray periods."
 
-  indicators:
-    show_on_chart: "Show on chart"
-
   indicator_groups:
     trend: "Trend"
     momentum: "Momentum"

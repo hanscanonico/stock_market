@@ -706,9 +706,6 @@ fr:
     elder_ray_teaser: "Inscrivez-vous pour accéder à l'Indice Elder Ray."
     elder_ray_upgrade: "Passez à Pro pour débloquer toutes les périodes Elder Ray."
 
-  indicators:
-    show_on_chart: "Afficher sur le graphique"
-
   indicator_groups:
     trend: "Tendance"
     momentum: "Momentum"
