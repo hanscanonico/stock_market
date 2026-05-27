@@ -3,7 +3,7 @@
     <%= render "shared/watchlist_toggle", asset: asset %>
   </td>
   <td class="asset-table-symbol">
-    <%= link_to asset.symbol, "/instruments/#{asset.symbol}", data: { turbo_frame: "_top" } %>
+    <%= link_to asset.symbol, instrument_path(asset.symbol), class: "row-link", data: { turbo_frame: "_top" } %>
   </td>
   <td class="asset-table-name"><%= asset.processed_name %></td>
   <td class="asset-table-category">
