@@ -41,18 +41,11 @@ module Charts
       labels = @asset_values.map { |v| v.date.strftime("%Y-%m-%d") }
       prices = @asset_values.map(&:close)
 
-      border_color = trend_color(prices)
       datasets = [
-        build_dataset(label: @asset.name, data: prices, border_color: border_color)
+        build_dataset(label: @asset.name, data: prices, border_color: Charts::OptionsBuilderService::SLATE)
       ]
 
       { labels: labels, datasets: datasets }
-    end
-
-    def trend_color(prices)
-      return nil unless prices.size >= 2 && prices.first && prices.last
-
-      Charts::OptionsBuilderService.trend_colors(prices.last >= prices.first)[:border]
     end
 
     def normalize_to_percent(prices)
