@@ -6,16 +6,17 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-10) var(--space-5);
-  background: var(--gradient-bg-light);
+  background: var(--paper);
 }
 
 .auth-card {
-  background: var(--color-bg-primary);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-card);
+  background: var(--paper-soft);
+  border: var(--border-width-1) solid var(--line-strong);
+  border-radius: var(--radius-md);
+  box-shadow: none;
   padding: var(--space-10);
   width: 100%;
-  max-width: 26.25rem;
+  max-width: 27.5rem;
 }
 
 .auth-card-wide {
@@ -23,18 +24,23 @@
 }
 
 .auth-title {
+  font-family: var(--font-display);
   font-size: var(--font-size-3xl);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-primary);
-  margin: 0 0 var(--space-2) 0;
-  text-align: center;
+  font-weight: var(--font-weight-normal);
+  letter-spacing: var(--letter-spacing-display);
+  color: var(--ink);
+  margin: 0 0 var(--space-1) 0;
+  text-align: left;
+  line-height: var(--line-height-tight);
 }
 
 .auth-subtitle {
-  font-size: var(--font-size-base);
-  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--font-size-sm);
+  color: var(--ink-muted);
   margin: 0 0 var(--space-8) 0;
-  text-align: center;
+  text-align: left;
 }
 
 .auth-form {
@@ -44,9 +50,9 @@
 }
 
 .auth-form .form-notice {
-  background: var(--color-warning-100);
-  border-color: var(--color-warning-500);
-  color: var(--color-warning-800);
+  background: var(--premium-tint);
+  border-color: var(--premium);
+  color: var(--premium-strong);
 }
 
 .auth-form .form-actions {
@@ -56,28 +62,28 @@
 .auth-section-title {
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-text-primary);
+  color: var(--ink);
   margin: 0 0 var(--space-1) 0;
 }
 
 .auth-section-subtitle {
   font-size: var(--font-size-sm);
-  color: var(--color-text-light);
+  color: var(--ink-faint);
   margin: 0 0 var(--space-4) 0;
 }
 
 .auth-links {
   margin-top: var(--space-6);
-  text-align: center;
+  text-align: left;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--space-2);
   flex-wrap: wrap;
 }
 
 .auth-link {
-  color: var(--color-primary-500);
+  color: var(--accent);
   text-decoration: none;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
@@ -85,23 +91,23 @@
 }
 
 .auth-link:hover {
-  color: var(--color-primary-600);
+  color: var(--accent-hover);
   text-decoration: underline;
 }
 
 .auth-text {
-  color: var(--color-text-muted);
+  color: var(--ink-muted);
   font-size: var(--font-size-sm);
 }
 
 .auth-separator {
-  color: var(--color-text-disabled);
+  color: var(--ink-disabled);
 }
 
 /* Error Messages */
 .auth-errors {
-  background: var(--color-error-50);
-  border: var(--border-width-1) solid var(--color-error-200);
+  background: var(--negative-tint);
+  border: var(--border-width-1) solid var(--negative-tint);
   border-radius: var(--radius-default);
   padding: var(--space-4);
   margin-bottom: var(--space-2);
@@ -110,7 +116,7 @@
 .auth-errors-title {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-error-800);
+  color: var(--negative-strong);
   margin-bottom: var(--space-2);
 }
 
@@ -118,7 +124,7 @@
   margin: 0;
   padding-left: var(--space-5);
   font-size: var(--font-size-sm);
-  color: var(--color-error-800);
+  color: var(--negative-strong);
 }
 
 .auth-errors-list li {
@@ -127,8 +133,8 @@
 
 /* Danger Zone */
 .danger-zone {
-  background: var(--color-error-50);
-  border: var(--border-width-1) solid var(--color-error-200);
+  background: var(--negative-tint);
+  border: var(--border-width-1) solid var(--negative-tint);
   border-radius: var(--radius-default);
   padding: var(--space-5);
   text-align: center;
@@ -137,13 +143,13 @@
 .danger-title {
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-error-600);
+  color: var(--negative-strong);
   margin: 0 0 var(--space-2) 0;
 }
 
 .danger-text {
   font-size: var(--font-size-sm);
-  color: var(--color-error-800);
+  color: var(--negative-strong);
   margin: 0 0 var(--space-4) 0;
 }
 

@@ -6,50 +6,61 @@
  */
 
 /* ==========================================
- * BADGES
+ * BADGES — monochrome chip with leading taxonomy dot
  * ========================================== */
 
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: var(--space-1) var(--space-3);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
+  padding: 3px var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-wider);
   text-transform: uppercase;
-  letter-spacing: var(--letter-spacing-wide);
-  border-radius: var(--radius-full);
+  border: var(--border-width-1) solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  background: var(--paper);
+  color: var(--ink);
   white-space: nowrap;
 }
 
-.badge-primary {
-  background-color: var(--color-primary-100);
-  color: var(--color-primary-700);
+.badge::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  margin-right: 6px;
+  background: var(--ink-faint);
+  flex-shrink: 0;
 }
 
-.badge-secondary {
-  background-color: var(--color-gray-100);
-  color: var(--color-gray-700);
-}
+.badge-primary::before   { background: var(--accent); }
+.badge-secondary::before { background: var(--ink-faint); }
+.badge-success::before   { background: var(--positive); }
+.badge-error::before     { background: var(--negative); }
+.badge-warning::before   { background: var(--premium); }
+.badge-info::before      { background: var(--info); }
 
-.badge-success {
-  background-color: var(--color-success-100);
-  color: var(--color-success-700);
+/* Pro badge — solid ink, no leading dot */
+.badge-pro {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  font-weight: var(--font-weight-semibold);
 }
+.badge-pro::before { display: none; }
 
-.badge-error {
-  background-color: var(--color-error-100);
-  color: var(--color-error-700);
-}
-
-.badge-warning {
-  background-color: var(--color-warning-100);
-  color: var(--color-warning-700);
-}
-
-.badge-info {
-  background-color: var(--color-info-100);
-  color: var(--color-info-700);
-}
+/* Category dots (matches Asset::CATEGORIES) */
+.badge-stock::before            { background: var(--positive); }
+.badge-index::before            { background: var(--category-index); }
+.badge-crypto::before           { background: var(--premium); }
+.badge-foreign_exchange::before { background: var(--info); }
+.badge-commodity::before        { background: var(--category-commodity); }
+.badge-interest_rate::before    { background: var(--ink-muted); }
+.badge-bond::before             { background: var(--ink-faint); }
+.badge-etf::before              { background: var(--accent-hover); }
 
 /* ==========================================
  * ALERTS
@@ -63,27 +74,27 @@
 }
 
 .alert-success {
-  background-color: var(--color-success-50);
-  border-color: var(--color-success-200);
-  color: var(--color-success-800);
+  background-color: var(--positive-tint);
+  border-color: var(--emerald-200);
+  color: var(--emerald-800);
 }
 
 .alert-error {
-  background-color: var(--color-error-50);
-  border-color: var(--color-error-200);
-  color: var(--color-error-800);
+  background-color: var(--negative-tint);
+  border-color: var(--negative-tint);
+  color: var(--negative-strong);
 }
 
 .alert-warning {
-  background-color: var(--color-warning-50);
-  border-color: var(--color-warning-200);
-  color: var(--color-warning-800);
+  background-color: var(--premium-tint);
+  border-color: var(--premium-tint);
+  color: var(--premium-strong);
 }
 
 .alert-info {
-  background-color: var(--color-info-50);
-  border-color: var(--color-info-200);
-  color: var(--color-info-800);
+  background-color: var(--info-bg);
+  border-color: var(--info-tint);
+  color: var(--info-strong);
 }
 
 /* ==========================================
@@ -92,17 +103,17 @@
 
 .divider {
   height: var(--border-width-1);
-  background-color: var(--color-border-default);
+  background-color: var(--line-strong);
   border: none;
   margin: var(--space-6) 0;
 }
 
 .divider-light {
-  background-color: var(--color-border-light);
+  background-color: var(--line);
 }
 
 .divider-gradient {
-  background: linear-gradient(90deg, transparent, var(--color-border-default), transparent);
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
 }
 
 /* ==========================================
@@ -110,13 +121,13 @@
  * ========================================== */
 
 .code {
-  background: var(--color-bg-secondary);
+  background: var(--paper);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
-  font-family: var(--font-family-mono);
+  font-family: var(--font-mono);
   font-size: var(--font-size-sm);
-  color: var(--color-code);
-  border: var(--border-width-1) solid var(--color-border-default);
+  color: var(--accent);
+  border: var(--border-width-1) solid var(--line-strong);
 }
 
 /* ==========================================
@@ -131,7 +142,7 @@
   width: var(--space-5);
   height: var(--space-5);
   border: var(--border-width-2) solid var(--color-gray-200);
-  border-top-color: var(--color-primary-500);
+  border-top-color: var(--accent);
   border-radius: var(--radius-full);
   animation: spin 0.8s linear infinite;
 }
@@ -160,13 +171,13 @@
 
 .progress-bar {
   height: 100%;
-  background: var(--gradient-primary);
+  background: var(--ink);
   border-radius: var(--radius-full);
   transition: width var(--transition-slow);
 }
 
 .progress-bar-success {
-  background: var(--gradient-secondary);
+  background: var(--accent);
 }
 
 /* ==========================================
@@ -185,7 +196,7 @@
   transform: translateX(-50%) translateY(-4px);
   padding: var(--space-2) var(--space-3);
   background-color: var(--color-gray-800);
-  color: var(--color-text-inverse);
+  color: var(--paper);
   font-size: var(--font-size-sm);
   border-radius: var(--radius-sm);
   white-space: nowrap;
@@ -214,5 +225,5 @@
   border: 1px solid var(--color-gray-200);
   border-radius: var(--radius-default);
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--ink-muted);
 }

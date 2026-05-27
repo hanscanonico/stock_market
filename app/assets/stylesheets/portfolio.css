@@ -27,7 +27,7 @@
 
 .form-static {
   font-size: var(--font-size-base);
-  color: var(--color-text-primary);
+  color: var(--ink);
   padding: var(--space-2) 0;
 }
 
@@ -37,17 +37,17 @@
   gap: var(--space-3);
   margin-top: var(--space-2);
   padding: var(--space-2) var(--space-3);
-  background: var(--color-bg-secondary);
+  background: var(--paper);
   border-radius: var(--radius-default);
   font-size: var(--font-size-sm);
 }
 
 .asset-info-label {
   font-weight: 600;
-  color: var(--color-text-secondary);
+  color: var(--ink-secondary);
 }
 
 .asset-info-price {
-  color: var(--color-text-primary);
+  color: var(--ink);
   font-weight: 500;
 }

@@ -385,6 +385,7 @@ en:
         quick_select: "Quick Select:"
         display_currency: "Display in:"
         native_currencies: "— (native currencies)"
+      delta_meta_today: "past 24 hours"
       share: "Share"
       share_copied: "Copied!"
       comparison:
@@ -522,6 +523,10 @@ en:
       headline: "Track Your Investments in Real Time"
       subtitle: "Explore financial markets, analyze trends, and simulate your investment strategies."
       cta: "Explore Assets →"
+
+  masthead:
+    volume_label: "Vol."
+    issue_label: "No."
 
   footer:
     tagline: "Your companion for financial markets"

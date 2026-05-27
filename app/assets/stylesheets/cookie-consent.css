@@ -24,7 +24,7 @@
   width: calc(100% - var(--space-8));
   max-width: 860px;
   background-color: var(--color-gray-900);
-  color: var(--color-text-inverse);
+  color: var(--paper);
   padding: var(--space-5) var(--space-6);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-xl);
@@ -48,7 +48,7 @@
 }
 
 .cookie-banner .btn-outline {
-  color: var(--color-text-inverse);
+  color: var(--paper);
   border-color: var(--color-gray-500);
 }
 

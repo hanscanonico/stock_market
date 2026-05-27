@@ -4,6 +4,17 @@ module Charts
   class OptionsBuilderService
     include Callable
 
+    # Canonical chart palette. Single source for both client-side (Stimulus)
+    # and server-side (DataBuilderService) consumers. Slate is the second-series
+    # color for comparisons — terracotta would read as "loss" in a finance UI.
+    EMERALD         = "rgb(14, 92, 58)"
+    EMERALD_FILL    = "rgba(14, 92, 58, 0.18)"
+    TERRACOTTA      = "rgb(169, 50, 38)"
+    TERRACOTTA_FILL = "rgba(169, 50, 38, 0.18)"
+    SLATE           = "rgb(44, 82, 130)"
+    SLATE_FILL      = "rgba(44, 82, 130, 0.18)"
+    FILL_OPACITY    = 0.18
+
     def initialize(type: :stock_price, title: nil, y_axis_label: nil, begin_at_zero: false, enable_zoom: true)
       @type = type
       @title = title
@@ -138,15 +149,17 @@ module Charts
       def dataset_colors(type)
         case type
         when :comparison
-          {
-            border: "rgb(255, 99, 132)",
-            background: "rgba(255, 99, 132, 0.2)"
-          }
+          { border: SLATE,   background: SLATE_FILL }
         else # :main or default
-          {
-            border: "rgb(75, 192, 192)",
-            background: "rgba(75, 192, 192, 0.2)"
-          }
+          { border: EMERALD, background: EMERALD_FILL }
+        end
+      end
+
+      def trend_colors(positive)
+        if positive
+          { border: EMERALD,    background: EMERALD_FILL }
+        else
+          { border: TERRACOTTA, background: TERRACOTTA_FILL }
         end
       end
     end

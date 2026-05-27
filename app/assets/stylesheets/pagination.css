@@ -42,18 +42,18 @@
 /* Regular page links */
 .pagy-nav a,
 .pagy a {
-  background: var(--color-bg-primary);
-  color: var(--color-primary-500);
-  border-color: var(--color-border-light);
+  background: var(--paper-soft);
+  color: var(--accent);
+  border-color: var(--line);
 }
 
 .pagy-nav a:hover,
 .pagy a:hover {
-  background: var(--color-primary-500);
-  color: var(--color-text-inverse);
-  border-color: var(--color-primary-500);
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-primary);
+  box-shadow: var(--shadow-md);
 }
 
 /* Current page */
@@ -61,11 +61,11 @@
 .pagy-nav span.current,
 .pagy a.current,
 .pagy span.current {
-  background: var(--gradient-primary);
-  color: var(--color-text-inverse);
-  border-color: var(--color-primary-600);
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--accent-hover);
   font-weight: var(--font-weight-semibold);
-  box-shadow: var(--shadow-primary-sm);
+  box-shadow: var(--shadow-sm);
   cursor: default;
   pointer-events: none;
 }
@@ -76,7 +76,7 @@
 .pagy span.disabled,
 .pagy span.gap {
   background: transparent;
-  color: var(--color-text-light);
+  color: var(--ink-faint);
   border-color: transparent;
   cursor: default;
 }
@@ -105,7 +105,7 @@
   align-items: center;
   gap: var(--space-3);
   font-size: var(--font-size-sm);
-  color: var(--color-text-primary);
+  color: var(--ink);
 }
 
 .pagy-items-label {
@@ -116,10 +116,10 @@
 
 .pagy-items-select {
   padding: var(--space-2) var(--space-8) var(--space-2) var(--space-3);
-  border: var(--border-width-2) solid var(--color-border-light);
+  border: var(--border-width-2) solid var(--line);
   border-radius: var(--radius-default);
-  background: var(--color-bg-primary);
-  color: var(--color-text-primary);
+  background: var(--paper-soft);
+  color: var(--ink);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   cursor: pointer;
@@ -132,14 +132,14 @@
 }
 
 .pagy-items-select:hover {
-  border-color: var(--color-primary-500);
-  box-shadow: var(--shadow-primary-sm);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
 }
 
 .pagy-items-select:focus {
   outline: none;
-  border-color: var(--color-primary-500);
-  box-shadow: 0 0 0 3px var(--color-primary-50);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 /* Admin-specific limit selector */
@@ -154,13 +154,13 @@
 }
 
 .admin-panel .pagy-items-select:hover {
-  border-color: var(--color-info-500);
-  box-shadow: var(--shadow-primary-focus);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-none);
 }
 
 .admin-panel .pagy-items-select:focus {
-  border-color: var(--color-info-500);
-  box-shadow: 0 0 0 3px var(--color-info-50);
+  border-color: var(--ink);
+  box-shadow: none;
 }
 
 /* Admin-specific pagination styles */
@@ -191,18 +191,18 @@
 /* Admin page links */
 .admin-panel .pagy-nav a,
 .admin-panel .pagy a {
-  background: var(--color-bg-primary);
-  color: var(--color-info-500);
+  background: var(--paper-soft);
+  color: var(--info);
   border-color: var(--color-gray-200);
 }
 
 .admin-panel .pagy-nav a:hover,
 .admin-panel .pagy a:hover {
-  background: var(--color-info-500);
-  color: var(--color-text-inverse);
-  border-color: var(--color-info-500);
+  background: var(--info);
+  color: var(--paper);
+  border-color: var(--info);
   transform: translateY(-1px);
-  box-shadow: var(--shadow-info);
+  box-shadow: var(--shadow-md);
 }
 
 /* Admin current page */
@@ -210,10 +210,10 @@
 .admin-panel .pagy-nav span.current,
 .admin-panel .pagy a.current,
 .admin-panel .pagy span.current {
-  background: var(--color-info-500);
-  color: var(--color-text-inverse);
-  border-color: var(--color-info-600);
-  box-shadow: var(--shadow-info-sm);
+  background: var(--info);
+  color: var(--paper);
+  border-color: var(--info-strong);
+  box-shadow: var(--shadow-sm);
   cursor: default;
   pointer-events: none;
 }

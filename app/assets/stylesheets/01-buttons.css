@@ -1,27 +1,8 @@
 /*
- * Unified Button Component System
- * ================================
- * A consistent button system with variants, sizes, and states.
- *
- * Usage:
- *   <button class="btn btn-primary">Primary</button>
- *   <button class="btn btn-secondary">Secondary</button>
- *   <button class="btn btn-outline">Outline</button>
- *   <button class="btn btn-success">Success</button>
- *   <button class="btn btn-danger">Danger</button>
- *   <button class="btn btn-ghost">Ghost</button>
- *
- * Sizes:
- *   <button class="btn btn-primary btn-sm">Small</button>
- *   <button class="btn btn-primary btn-lg">Large</button>
- *
- * Full Width:
- *   <button class="btn btn-primary btn-block">Full Width</button>
- *
- * With Icon:
- *   <button class="btn btn-primary btn-icon">
- *     <span class="btn-icon-left">←</span> Back
- *   </button>
+ * Unified Button Component System — Editorial
+ * ===========================================
+ * Calm solid backgrounds. Ink primary. Emerald accent. 1px borders.
+ * No transform lift, no gradient, no glow.
  */
 
 /* ==========================================
@@ -29,55 +10,42 @@
  * ========================================== */
 
 .btn {
-  /* Reset browser defaults for <button> elements */
   box-sizing: border-box;
   -webkit-appearance: none;
   appearance: none;
 
-  /* Layout */
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
 
-  /* Sizing - Default */
   padding: var(--space-3) var(--space-5);
-  min-height: 44px;
+  min-height: 40px;
 
-  /* Typography */
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-tight);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
 
-  /* Appearance */
-  border: var(--border-width-2) solid transparent;
+  border: var(--border-width-1) solid transparent;
   border-radius: var(--btn-border-radius);
   cursor: pointer;
 
-  /* Transitions */
   transition:
     background-color var(--transition-default),
     border-color var(--transition-default),
-    color var(--transition-default),
-    box-shadow var(--transition-default),
-    transform var(--transition-default);
+    color var(--transition-default);
 
-  /* Prevent text selection */
   user-select: none;
   -webkit-user-select: none;
 }
 
-/* Remove default button styles */
-.btn:focus {
-  outline: none;
-}
-
+.btn:focus { outline: none; }
 .btn:focus-visible {
-  outline: 2px solid var(--color-primary-500);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -85,230 +53,142 @@
  * BUTTON VARIANTS
  * ========================================== */
 
-/* Primary Button - Main CTA */
+/* Primary — ink */
 .btn-primary {
-  background: var(--gradient-primary);
-  color: var(--color-text-inverse);
-  border-color: transparent;
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
 }
+.btn-primary:hover  { background: var(--ink-secondary); border-color: var(--ink-secondary); }
+.btn-primary:active { background: var(--ink-pressed); }
 
-.btn-primary:hover {
-  background: var(--gradient-primary-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-primary);
+/* Accent — emerald (used for CTAs that need brand emphasis) */
+.btn-accent {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
 }
+.btn-accent:hover  { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-accent:active { background: var(--emerald-700); }
 
-.btn-primary:active {
-  transform: translateY(0);
-  box-shadow: none;
-}
-
-/* Secondary Button - Less prominent actions */
+/* Secondary — quiet sans, no border */
 .btn-secondary {
-  background: var(--color-gray-200);
-  color: var(--color-gray-700);
+  background: transparent;
+  color: var(--ink-muted);
   border-color: transparent;
 }
+.btn-secondary:hover  { background: var(--paper-warm); color: var(--ink); }
+.btn-secondary:active { background: var(--paper-sunken); }
 
-.btn-secondary:hover {
-  background: var(--color-gray-300);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-}
-
-.btn-secondary:active {
-  transform: translateY(0);
-  background: var(--color-gray-400);
-}
-
-/* Outline Button - Bordered style */
+/* Outline — hairline border, ink fill on hover */
 .btn-outline {
   background: transparent;
-  color: var(--color-primary-500);
-  border-color: var(--color-primary-500);
+  color: var(--ink);
+  border-color: var(--line-strong);
 }
+.btn-outline:hover  { background: var(--paper-warm); border-color: var(--ink); }
+.btn-outline:active { background: var(--paper-sunken); }
+.btn-outline.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-.btn-outline:hover {
-  background: var(--color-primary-500);
-  color: var(--color-text-inverse);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-primary);
-}
-
-.btn-outline:active {
-  transform: translateY(0);
-  background: var(--color-primary-600);
-}
-
-/* Active state for toggle buttons */
-.btn-outline.active {
-  background: var(--color-primary-500);
-  color: var(--color-text-inverse);
-}
-
-/* Outline Secondary - Gray bordered */
+/* Outline Secondary — muted ink */
 .btn-outline-secondary {
   background: transparent;
-  color: var(--color-gray-600);
-  border-color: var(--color-gray-600);
+  color: var(--ink-muted);
+  border-color: var(--line-strong);
 }
+.btn-outline-secondary:hover  { background: var(--paper-warm); color: var(--ink); border-color: var(--ink); }
+.btn-outline-secondary:active { background: var(--paper-sunken); }
 
-.btn-outline-secondary:hover {
-  background: var(--color-gray-600);
-  color: var(--color-text-inverse);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-}
-
-.btn-outline-secondary:active {
-  transform: translateY(0);
-  background: var(--color-gray-700);
-}
-
-/* Success Button - Positive actions */
+/* Success — emerald (positive change is the brand) */
 .btn-success {
-  background: var(--color-success-500);
-  color: var(--color-text-inverse);
-  border-color: transparent;
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
 }
+.btn-success:hover  { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-success:active { background: var(--emerald-700); }
 
-.btn-success:hover {
-  background: var(--color-success-600);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-success);
-}
-
-.btn-success:active {
-  transform: translateY(0);
-  background: var(--color-success-700);
-}
-
-/* Danger Button - Destructive actions */
+/* Danger — terracotta */
 .btn-danger {
-  background: var(--gradient-danger);
-  color: var(--color-text-inverse);
-  border-color: transparent;
+  background: var(--negative);
+  color: var(--paper);
+  border-color: var(--negative);
 }
+.btn-danger:hover  { background: var(--negative-strong); border-color: var(--negative-strong); }
+.btn-danger:active { background: var(--negative-pressed); }
 
-.btn-danger:hover {
-  background: var(--gradient-danger-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-error);
-}
-
-.btn-danger:active {
-  transform: translateY(0);
-}
-
-/* Ghost Button - Minimal style */
+/* Ghost — bare */
 .btn-ghost {
   background: transparent;
-  color: var(--color-primary-500);
+  color: var(--ink);
   border-color: transparent;
 }
+.btn-ghost:hover  { background: var(--paper-warm); }
+.btn-ghost:active { background: var(--paper-sunken); }
 
-.btn-ghost:hover {
-  background: var(--color-primary-50);
-  color: var(--color-primary-600);
-}
-
-.btn-ghost:active {
-  background: var(--color-primary-100);
-}
-
-/* Upgrade Button - Premium CTA (pill-shaped, amber gradient) */
+/* Upgrade — premium brass pill */
 .btn-upgrade {
-  background: linear-gradient(135deg, var(--color-warning-500) 0%, var(--color-warning-600) 100%);
-  color: var(--color-text-inverse);
+  background: var(--premium);
+  color: var(--paper);
+  border-color: var(--premium);
   border-radius: 100px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
   padding: var(--space-2) var(--space-5);
-  min-height: 34px;
+  min-height: 32px;
 }
-
-.btn-upgrade:hover {
-  background: linear-gradient(135deg, var(--color-warning-400) 0%, var(--color-warning-700) 100%);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-warning-600) 40%, transparent);
-}
-
-/* Info Button - Informational actions */
-.btn-info {
-  background: var(--color-info-500);
-  color: var(--color-text-inverse);
-  border-color: transparent;
-}
-
-.btn-info:hover {
-  background: var(--color-info-600);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-info);
-}
-
-.btn-info:active {
-  transform: translateY(0);
-  background: var(--color-info-700);
-}
+.btn-upgrade:hover  { background: var(--premium-strong); border-color: var(--premium-strong); }
+.btn-upgrade:active { background: var(--premium-pressed); }
 
 /* ==========================================
  * BUTTON SIZES
  * ========================================== */
 
-/* Small Button */
 .btn-sm {
   padding: var(--space-2) var(--space-4);
   font-size: var(--font-size-sm);
-  min-height: 36px;
+  min-height: 32px;
 }
 
-/* Large Button */
 .btn-lg {
-  padding: var(--space-4) var(--space-8);
-  font-size: var(--font-size-lg);
-  min-height: 52px;
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--font-size-base);
+  min-height: 48px;
 }
 
 /* ==========================================
  * BUTTON MODIFIERS
  * ========================================== */
 
-/* Full Width Button */
-.btn-block {
-  width: 100%;
-}
+.btn-block { width: 100%; }
 
-/* Icon Button (square) */
 .btn-icon {
   padding: var(--space-3);
-  min-width: 44px;
+  min-width: 40px;
 }
 
 .btn-icon.btn-sm {
   padding: var(--space-2);
-  min-width: 36px;
+  min-width: 32px;
 }
 
 .btn-icon.btn-lg {
   padding: var(--space-4);
-  min-width: 52px;
+  min-width: 48px;
 }
 
 /* ==========================================
- * BUTTON STATES
+ * STATES
  * ========================================== */
 
-/* Disabled State */
 .btn:disabled,
 .btn.disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
   pointer-events: none;
-  transform: none !important;
-  box-shadow: none !important;
 }
 
-/* Loading State */
 .btn.loading {
   position: relative;
   color: transparent;
@@ -318,33 +198,30 @@
 .btn.loading::after {
   content: '';
   position: absolute;
-  width: 16px;
-  height: 16px;
-  border: 2px solid currentColor;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid currentColor;
   border-right-color: transparent;
   border-radius: var(--radius-full);
   animation: btn-spin 0.6s linear infinite;
 }
 
 .btn-primary.loading::after,
+.btn-accent.loading::after,
 .btn-success.loading::after,
 .btn-danger.loading::after,
-.btn-info.loading::after {
-  border-color: rgba(255, 255, 255, 0.3);
+.btn-upgrade.loading::after {
+  border-color: rgba(242, 239, 232, 0.35);
   border-right-color: transparent;
-  border-top-color: white;
+  border-top-color: var(--paper);
 }
 
 @keyframes btn-spin {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn.loading::after {
-    animation: none;
-  }
+  .btn.loading::after { animation: none; }
 }
 
 /* ==========================================
@@ -356,9 +233,7 @@
   gap: 0;
 }
 
-.btn-group .btn {
-  border-radius: 0;
-}
+.btn-group .btn { border-radius: 0; }
 
 .btn-group .btn:first-child {
   border-radius: var(--btn-border-radius) 0 0 var(--btn-border-radius);
@@ -368,26 +243,17 @@
   border-radius: 0 var(--btn-border-radius) var(--btn-border-radius) 0;
 }
 
-.btn-group .btn:not(:last-child) {
-  border-right-width: 0;
-}
+.btn-group .btn:not(:last-child) { border-right-width: 0; }
+.btn-group .btn:not(:first-child):not(:last-child) { border-radius: 0; }
 
-.btn-group .btn:not(:first-child):not(:last-child) {
-  border-radius: 0;
-}
-
-/* Button Group - Spaced variant */
 .btn-group-spaced {
   display: inline-flex;
   gap: var(--space-2);
 }
-
-.btn-group-spaced .btn {
-  border-radius: var(--btn-border-radius);
-}
+.btn-group-spaced .btn { border-radius: var(--btn-border-radius); }
 
 /* ==========================================
- * RESPONSIVE ADJUSTMENTS
+ * RESPONSIVE
  * ========================================== */
 
 @media (max-width: 768px) {
@@ -399,13 +265,12 @@
 
   .btn-sm {
     padding: var(--space-2) var(--space-3);
-    min-height: 32px;
+    min-height: 30px;
   }
 
   .btn-lg {
-    padding: var(--space-3) var(--space-6);
+    padding: var(--space-3) var(--space-5);
     font-size: var(--font-size-base);
-    min-height: 48px;
+    min-height: 44px;
   }
 }
-

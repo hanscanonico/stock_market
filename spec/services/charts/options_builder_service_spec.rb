@@ -133,8 +133,8 @@ RSpec.describe Charts::OptionsBuilderService do
         result = described_class.dataset_colors(:main)
 
         expect(result).to eq(
-          border: "rgb(75, 192, 192)",
-          background: "rgba(75, 192, 192, 0.2)"
+          border: "rgb(14, 92, 58)",
+          background: "rgba(14, 92, 58, 0.18)"
         )
       end
     end
@@ -144,8 +144,8 @@ RSpec.describe Charts::OptionsBuilderService do
         result = described_class.dataset_colors(:comparison)
 
         expect(result).to eq(
-          border: "rgb(255, 99, 132)",
-          background: "rgba(255, 99, 132, 0.2)"
+          border: "rgb(44, 82, 130)",
+          background: "rgba(44, 82, 130, 0.18)"
         )
       end
     end
@@ -155,8 +155,8 @@ RSpec.describe Charts::OptionsBuilderService do
         result = described_class.dataset_colors(:unknown)
 
         expect(result).to eq(
-          border: "rgb(75, 192, 192)",
-          background: "rgba(75, 192, 192, 0.2)"
+          border: "rgb(14, 92, 58)",
+          background: "rgba(14, 92, 58, 0.18)"
         )
       end
     end
@@ -166,8 +166,8 @@ RSpec.describe Charts::OptionsBuilderService do
         result = described_class.dataset_colors(nil)
 
         expect(result).to eq(
-          border: "rgb(75, 192, 192)",
-          background: "rgba(75, 192, 192, 0.2)"
+          border: "rgb(14, 92, 58)",
+          background: "rgba(14, 92, 58, 0.18)"
         )
       end
     end

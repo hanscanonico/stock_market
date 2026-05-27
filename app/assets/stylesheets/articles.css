@@ -1,7 +1,7 @@
 /* Articles index: card grid */
 .article-card {
-  background: var(--color-bg-primary);
-  border: 1px solid var(--color-border-default);
+  background: var(--paper-soft);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
   display: flex;
@@ -13,18 +13,18 @@
 
 .article-card:hover {
   box-shadow: var(--shadow-md);
-  border-color: var(--color-border-dark);
+  border-color: var(--ink-faint);
 }
 
 .article-card-title {
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
-  color: var(--color-text-primary);
+  color: var(--ink);
   line-height: var(--line-height-snug);
 }
 
 .article-card-description {
-  color: var(--color-text-muted);
+  color: var(--ink-muted);
   font-size: var(--font-size-sm);
   line-height: var(--line-height-relaxed);
   flex: 1;
@@ -33,7 +33,7 @@
 .article-card-link {
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  color: var(--color-primary-500);
+  color: var(--accent);
   text-decoration: none;
   align-self: flex-start;
 }
@@ -50,13 +50,13 @@
 .article-content p {
   margin-bottom: var(--space-4);
   line-height: var(--leading-relaxed);
-  color: var(--color-text-primary);
+  color: var(--ink);
 }
 
 .article-content h2 {
   font-size: var(--text-xl);
   font-weight: var(--font-semibold);
-  color: var(--color-text-primary);
+  color: var(--ink);
   margin-top: var(--space-8);
   margin-bottom: var(--space-3);
 }
@@ -64,7 +64,7 @@
 .article-content h3 {
   font-size: var(--text-lg);
   font-weight: var(--font-medium);
-  color: var(--color-text-primary);
+  color: var(--ink);
   margin-top: var(--space-6);
   margin-bottom: var(--space-2);
 }
@@ -81,15 +81,15 @@
 }
 
 .article-content blockquote {
-  border-left: 4px solid var(--color-primary-500);
+  border-left: 4px solid var(--accent);
   padding-left: var(--space-4);
   margin: var(--space-6) 0;
-  color: var(--color-text-secondary);
+  color: var(--ink-secondary);
   font-style: italic;
 }
 
 .article-content a {
-  color: var(--color-primary);
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -99,5 +99,5 @@
 
 .article-content strong {
   font-weight: var(--font-semibold);
-  color: var(--color-text-primary);
+  color: var(--ink);
 }

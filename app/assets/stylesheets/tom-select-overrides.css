@@ -1,9 +1,9 @@
 /* Tom Select overrides — map to project design tokens */
 
 .ts-wrapper {
-  --ts-color-bg: var(--color-bg-primary);
-  --ts-color-border: var(--color-border-default);
-  --ts-color-text: var(--color-text-primary);
+  --ts-color-bg: var(--paper-soft);
+  --ts-color-border: var(--line-strong);
+  --ts-color-text: var(--ink);
   --ts-radius: var(--radius-default);
   width: 100%;
   border: none;
@@ -22,7 +22,7 @@
   padding: var(--input-padding-y) var(--input-padding-x);
   font-size: var(--input-font-size);
   line-height: var(--line-height-normal);
-  color: var(--color-text-primary);
+  color: var(--ink);
   background-color: var(--input-bg);
   border: var(--input-border-width) solid var(--input-border-color);
   border-radius: var(--input-border-radius);
@@ -33,27 +33,27 @@
 }
 
 .ts-wrapper:not(.focus) .ts-control:hover {
-  border-color: var(--color-border-dark);
+  border-color: var(--ink-faint);
 }
 
 .ts-wrapper.focus .ts-control {
   border-color: var(--input-border-color-focus);
-  box-shadow: 0 0 0 3px var(--color-primary-50);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .ts-wrapper .ts-dropdown {
-  border-color: var(--color-border-default);
+  border-color: var(--line-strong);
   border-radius: var(--radius-default);
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
+  background-color: var(--paper-soft);
+  color: var(--ink);
 }
 
 .ts-wrapper .ts-dropdown .option.active {
-  background-color: var(--color-primary-500);
-  color: var(--color-text-inverse);
+  background-color: var(--accent);
+  color: var(--paper);
 }
 
 .ts-wrapper .ts-dropdown .option:hover {
-  background-color: var(--color-bg-hover);
-  color: var(--color-text-primary);
+  background-color: var(--paper-warm);
+  color: var(--ink);
 }

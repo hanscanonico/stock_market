@@ -18,16 +18,13 @@ module ChartDatasetHelper
 
   def resolve_colors(border_color, type)
     if border_color
-      {
-        border: border_color,
-        background: convert_to_background_color(border_color)
-      }
+      { border: border_color, background: convert_to_background_color(border_color) }
     else
       Charts::OptionsBuilderService.dataset_colors(type || :main)
     end
   end
 
   def convert_to_background_color(border_color)
-    border_color.gsub("rgb", "rgba").gsub(")", ", 0.2)")
+    border_color.sub("rgb(", "rgba(").sub(")", ", #{Charts::OptionsBuilderService::FILL_OPACITY})")
   end
 end

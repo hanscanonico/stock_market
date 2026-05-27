@@ -116,5 +116,76 @@
  * FONT FAMILY
  * ========================================== */
 
-.font-sans { font-family: var(--font-family-sans); }
-.font-mono { font-family: var(--font-family-mono); }
+.font-sans    { font-family: var(--font-sans); }
+.font-mono    { font-family: var(--font-mono); }
+.font-display { font-family: var(--font-display); }
+
+/* ==========================================
+ * EDITORIAL BASE TYPOGRAPHY
+ * ========================================== */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: var(--line-height-normal);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display headlines — serif, light weight, tight tracking */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: var(--line-height-tight);
+  color: var(--ink);
+  margin: 0 0 var(--space-4);
+}
+h1 { font-size: var(--font-size-5xl); }
+h2 { font-size: var(--font-size-4xl); }
+h3 { font-size: var(--font-size-3xl); }
+
+/* h4–h6 are UI titles — sans, semibold */
+h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
+  color: var(--ink);
+  margin: 0 0 var(--space-3);
+}
+h4 { font-size: var(--font-size-xl); }
+h5 { font-size: var(--font-size-lg); }
+h6 {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wider);
+  color: var(--ink-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Italic accent inside display headlines — emerald serif italic */
+h1 em, h2 em, h3 em,
+.headline-accent {
+  color: var(--accent);
+  font-style: italic;
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-normal);
+}
+
+p { margin: 0 0 var(--space-4); }
+small { font-size: var(--font-size-sm); color: var(--ink-muted); }
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition-default);
+}
+a:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

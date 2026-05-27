@@ -427,6 +427,7 @@ fr:
         quick_select: "Sélection rapide :"
         display_currency: "Afficher en :"
         native_currencies: "— (devises natives)"
+      delta_meta_today: "dernières 24 heures"
       share: "Partager"
       share_copied: "Copié !"
       comparison:
@@ -565,6 +566,10 @@ fr:
       headline: "Suivez vos investissements en temps réel"
       subtitle: "Explorez les marchés financiers, analysez les tendances et simulez vos stratégies d'investissement."
       cta: "Découvrir les actifs →"
+
+  masthead:
+    volume_label: "Vol."
+    issue_label: "N°"
 
   footer:
     tagline: "Votre compagnon pour les marchés financiers"

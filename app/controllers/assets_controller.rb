@@ -120,6 +120,7 @@ class AssetsController < ApplicationController
     build_chart_options
     build_comparison_stats_if_needed
     build_price_statistics
+    @returns_strip = Assets::ReturnsStripService.call(asset: @asset)
   end
 
   def gate_history
@@ -152,6 +153,8 @@ class AssetsController < ApplicationController
     @end_date = parse_date(show_params[:end_date])
     @assets = Asset.where.not(id: @asset.id).order(:name)
     @asset_values = @asset.asset_values.by_date_range(@start_date, @end_date)
+    @asset_daily_change = @asset.daily_change_percent
+    @asset_change_positive = @asset_daily_change && @asset_daily_change >= 0
   end
 
   def load_comparison_data
@@ -220,9 +223,7 @@ class AssetsController < ApplicationController
   end
 
   def build_chart_title
-    title = "#{@asset.symbol} Price Chart"
-    title += " vs #{@comparison_asset.symbol}" if @comparison_asset
-    title
+    "#{@asset.symbol} Price Chart#{" vs #{@comparison_asset.symbol}" if @comparison_asset}"
   end
 
   def build_comparison_stats_if_needed

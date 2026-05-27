@@ -32,8 +32,8 @@
 }
 
 .admin-tab.active {
-  color: var(--color-info-600);
-  border-bottom-color: var(--color-info-500);
+  color: var(--accent-hover);
+  border-bottom-color: var(--accent);
 }
 
 .admin-header-content {
@@ -57,7 +57,7 @@
 .back-link {
   display: inline-block;
   margin-bottom: var(--space-6);
-  color: var(--color-info-500);
+  color: var(--accent);
   text-decoration: none;
   font-size: var(--font-size-base);
 }
@@ -68,7 +68,7 @@
 
 /* Admin Table */
 .admin-stocks-table {
-  background: var(--color-bg-primary);
+  background: var(--paper-soft);
   border-radius: var(--card-border-radius);
   box-shadow: var(--shadow-soft);
   overflow: hidden;
@@ -101,11 +101,11 @@
 }
 
 .admin-stocks-table tbody tr:hover {
-  background-color: var(--color-primary-50);
+  background-color: var(--accent-soft);
 }
 
 .admin-stocks-table .stock-symbol {
-  color: var(--color-info-800);
+  color: var(--accent-hover);
 }
 
 .admin-stocks-table .text-muted {
@@ -115,10 +115,10 @@
 /* Admin Form */
 .admin-form-container {
   max-width: 50rem;
-  background: var(--color-bg-primary);
+  background: var(--paper-soft);
   border-radius: var(--radius-default);
   box-shadow: var(--shadow-sm);
-  border: var(--border-width-1) solid var(--color-border-light);
+  border: var(--border-width-1) solid var(--line);
   padding: var(--space-8);
 }
 
@@ -127,7 +127,7 @@
   padding: var(--space-6);
   background-color: var(--color-gray-50);
   border-radius: var(--radius-default);
-  border-left: var(--border-width-4) solid var(--color-info-500);
+  border-left: var(--border-width-3) solid var(--accent);
 }
 
 .asset-info h3 {
@@ -158,17 +158,17 @@
 
 .admin-form .form-input:focus,
 .admin-form .form-select:focus {
-  border-color: var(--color-info-500);
-  box-shadow: 0 0 0 3px var(--color-info-50);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .admin-form .error-messages {
   padding: var(--space-4);
   margin-bottom: var(--space-6);
-  background-color: var(--color-error-50);
-  border: var(--border-width-1) solid var(--color-error-200);
+  background-color: var(--negative-tint);
+  border: var(--border-width-1) solid var(--negative-tint);
   border-radius: var(--radius-sm);
-  color: var(--color-error-900);
+  color: var(--negative-strong);
 }
 
 .admin-form .error-messages h4 {
@@ -201,7 +201,7 @@
   background-color: var(--color-gray-100);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
-  font-family: var(--font-family-mono);
+  font-family: var(--font-mono);
   font-size: var(--font-size-sm);
 }
 
@@ -255,7 +255,7 @@
 }
 
 .last-synced-never {
-  color: var(--color-warning-600);
+  color: var(--premium-strong);
   font-style: italic;
 }
 
@@ -273,10 +273,10 @@
 .admin-stat-card {
   flex: 1;
   padding: var(--space-4) var(--space-5);
-  background: var(--color-bg-primary);
+  background: var(--paper-soft);
   border-radius: var(--card-border-radius);
   box-shadow: var(--shadow-soft);
-  border-left: var(--border-width-4) solid var(--color-info-500);
+  border-left: var(--border-width-3) solid var(--accent);
 }
 
 .admin-stat-card .stat-value {
@@ -287,7 +287,7 @@
 
 .admin-stat-card .stat-label {
   font-size: var(--font-size-sm);
-  color: var(--color-text-muted);
+  color: var(--ink-muted);
   margin-top: var(--space-1);
 }
 

@@ -225,6 +225,14 @@ RSpec.describe AssetsController, type: :controller do
         title = chart_options[:plugins][:title][:text]
         expect(title).to eq("AAPL Price Chart")
       end
+
+      it "assigns the returns strip" do
+        get :show, params: { symbol: stock.symbol }
+
+        returns = assigns(:returns_strip)
+        expect(returns).to be_an(Array)
+        expect(returns.first).to include(:label, :value, :available)
+      end
     end
 
     context "with comparison stock" do
@@ -255,14 +263,14 @@ RSpec.describe AssetsController, type: :controller do
         # Main stock dataset
         main_dataset = chart_data[:datasets].first
         expect(main_dataset[:label]).to eq(stock.name)
-        expect(main_dataset[:borderColor]).to eq("rgb(75, 192, 192)")
+        expect(main_dataset[:borderColor]).to eq("rgb(14, 92, 58)")
         # Normalized to % from first common date
         expect(main_dataset[:data].first).to be_within(0.001).of(0.0)
 
         # Comparison stock dataset
         comparison_dataset = chart_data[:datasets].second
         expect(comparison_dataset[:label]).to eq(comparison_asset.name)
-        expect(comparison_dataset[:borderColor]).to eq("rgb(255, 99, 132)")
+        expect(comparison_dataset[:borderColor]).to eq("rgb(44, 82, 130)")
         expect(comparison_dataset[:data].first).to be_within(0.001).of(0.0)
       end
 

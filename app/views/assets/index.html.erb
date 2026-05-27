@@ -6,6 +6,8 @@
   <% set_seo(title: t("seo.homepage.title"), description: t("seo.homepage.description"), canonical: root_url) %>
 <% end %>
 
+<%= render "shared/masthead", market: t("homepage.market_status", default: nil) %>
+
 <% unless @search_query.present? || @selected_category != "all" %>
   <%= render "shared/seo_banner",
       key: "hero_banner_dismissed",

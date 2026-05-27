@@ -1,8 +1,8 @@
 /* Search Component Styles */
 
 .search-container {
-  background: var(--color-bg-primary);
-  border: var(--border-width-1) solid var(--color-border-light);
+  background: var(--paper-soft);
+  border: var(--border-width-1) solid var(--line);
   border-radius: var(--card-border-radius);
   box-shadow: var(--shadow-soft);
   padding: var(--space-5);
@@ -23,8 +23,8 @@
 
 .search-results-header {
   padding: var(--space-4) var(--space-5);
-  background: var(--gradient-bg-light);
-  border: var(--border-width-1) solid var(--color-border-default);
+  background: var(--paper);
+  border: var(--border-width-1) solid var(--line-strong);
   border-radius: var(--radius-default);
   margin-bottom: var(--space-5);
 }
@@ -36,12 +36,12 @@
 }
 
 .search-results-header strong {
-  color: var(--color-text-primary);
+  color: var(--ink);
   font-weight: var(--font-weight-semibold);
 }
 
 .show-all-link {
-  color: var(--color-primary-500);
+  color: var(--accent);
   text-decoration: none;
   font-weight: var(--font-weight-medium);
   font-size: var(--font-size-sm);
@@ -49,7 +49,7 @@
 }
 
 .show-all-link:hover {
-  color: var(--color-primary-600);
+  color: var(--accent-hover);
   text-decoration: underline;
 }
 

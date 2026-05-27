@@ -21,20 +21,21 @@
   ]
 }) %>
 
+<%= render "shared/masthead" %>
+
 <%= render "shared/seo_banner",
     key: "asset_seo_banner_dismissed",
     text: t("seo.asset_intro.#{@asset.category}", name: @asset.name, symbol: @asset.symbol) %>
 
+
+
 <div class="asset-detail container">
-  <div class="asset-header flex flex-between flex-wrap gap-5">
-    <div class="asset-info">
-      <h1><%= @asset.name %> <%= render "shared/watchlist_toggle", asset: @asset %></h1>
-      <p class="asset-meta">
-        <strong><%= t("assets.show.symbol_label") %></strong> <%= @asset.symbol %> |
-        <strong><%= t("assets.show.data_points") %></strong> <%= @asset_values.count %>
-      </p>
-    </div>
-    <div class="flex gap-3 items-center">
+
+  <%# Breadcrumb + actions %>
+  <div class="asset-topbar">
+    <%= link_to t("assets.show.back"), instruments_path, class: "asset-breadcrumb" %>
+    <div class="asset-topbar-actions">
+      <%= render "shared/watchlist_toggle", asset: @asset %>
       <button type="button" class="btn btn-outline btn-sm"
               data-controller="clipboard"
               data-clipboard-copied-label="<%= t('assets.show.share_copied') %>"
@@ -42,11 +43,59 @@
         <%= t("assets.show.share") %>
       </button>
       <% if user_signed_in? %>
-        <%= link_to t("portfolio.actions.add_to_portfolio"), new_holding_path(symbol: @asset.symbol), class: "btn btn-outline btn-sm", data: { turbo_frame: "_top" } %>
+        <%= link_to t("portfolio.actions.add_to_portfolio"), new_holding_path(symbol: @asset.symbol), class: "btn btn-primary btn-sm", data: { turbo_frame: "_top" } %>
       <% end %>
-      <%= link_to t("assets.show.back"), instruments_path, class: "btn btn-outline-secondary" %>
     </div>
   </div>
+
+  <%# Price hero %>
+  <div class="asset-hero">
+    <div class="asset-tags">
+      <span class="asset-tag-sym"><%= @asset.symbol %></span>
+      <span class="asset-tag-dot"></span>
+      <span class="asset-tag-cat"><%= category_display_name(@asset.category) %></span>
+      <% if @asset.currency.present? %>
+        <span class="asset-tag-dot"></span>
+        <span class="asset-tag-exchange"><%= @asset.currency %></span>
+      <% end %>
+    </div>
+
+    <h1 class="asset-name"><%= @asset.processed_name %></h1>
+
+    <% if @asset.current_price %>
+      <div class="asset-price"><%= format_asset_price(@asset.current_price, @asset.currency) %></div>
+    <% end %>
+
+    <% if @asset_daily_change %>
+      <div class="asset-delta <%= @asset_change_positive ? 'is-positive' : 'is-negative' %>">
+        <span class="asset-delta-pill">
+          <%= @asset_change_positive ? '▲' : '▼' %> <%= @asset_change_positive ? '+' : '' %><%= @asset_daily_change %>%
+        </span>
+        <span class="asset-delta-meta"><%= t("assets.show.delta_meta_today") %></span>
+      </div>
+    <% end %>
+
+    <p class="asset-hero-caption">
+      <%= t("assets.show.data_points") %> <%= @asset_values.count %>
+    </p>
+  </div>
+
+  <% if @returns_strip.present? %>
+    <div class="returns-strip" style="--cols: <%= @returns_strip.size %>;">
+      <% @returns_strip.each do |cell| %>
+        <div class="returns-cell">
+          <div class="returns-label"><%= cell[:label] %></div>
+          <% if cell[:available] %>
+            <div class="returns-value <%= cell[:value] >= 0 ? 'pos' : 'neg' %>">
+              <%= cell[:value] >= 0 ? '+' : '' %><%= format('%.2f', cell[:value]) %>%
+            </div>
+          <% else %>
+            <div class="returns-value returns-value-unavailable">—</div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
 
   <%= turbo_frame_tag "asset_content", data: { turbo_action: "advance" } do %>
     <div class="date-filter-container">

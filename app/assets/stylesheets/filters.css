@@ -1,8 +1,8 @@
 /* Date Filter Component */
 
 .date-filter-container {
-  background: var(--color-bg-primary);
-  border: var(--border-width-1) solid var(--color-border-light);
+  background: var(--paper-soft);
+  border: var(--border-width-1) solid var(--line);
   border-radius: var(--card-border-radius);
   box-shadow: var(--shadow-soft);
   margin-bottom: var(--space-6);
@@ -38,7 +38,7 @@
 
 .quick-filters {
   padding-top: var(--space-4);
-  border-top: var(--border-width-1) solid var(--color-bg-tertiary);
+  border-top: var(--border-width-1) solid var(--paper-sunken);
 }
 
 .quick-filter-label {
@@ -49,9 +49,9 @@
 .quick-btn {
   padding: var(--space-2) var(--space-4);
   background: transparent;
-  color: var(--color-primary-500);
+  color: var(--accent);
   text-decoration: none;
-  border: var(--border-width-2) solid var(--color-primary-500);
+  border: var(--border-width-2) solid var(--accent);
   border-radius: var(--radius-default);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
@@ -60,15 +60,15 @@
 }
 
 .quick-btn:hover {
-  background: var(--color-primary-500);
-  color: var(--color-text-inverse);
+  background: var(--accent);
+  color: var(--paper);
   text-decoration: none;
   transform: translateY(-2px);
-  box-shadow: var(--shadow-primary-sm);
+  box-shadow: var(--shadow-sm);
 }
 
 .quick-btn:focus-visible {
-  outline: 2px solid var(--color-primary-500);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 

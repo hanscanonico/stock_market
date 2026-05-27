@@ -2,11 +2,11 @@
 
 .investment-simulation-page {
   padding: var(--space-5);
-  font-family: var(--font-family-sans);
+  font-family: var(--font-sans);
 }
 
 .investment-simulation-page h1 {
-  color: var(--color-text-primary);
+  color: var(--ink);
   margin-bottom: var(--space-8);
   font-size: var(--font-size-4xl);
   font-weight: var(--font-weight-semibold);
@@ -15,8 +15,8 @@
 
 /* Form Card */
 .simulation-form-card {
-  background: var(--color-bg-primary);
-  border: var(--border-width-1) solid var(--color-border-light);
+  background: var(--paper-soft);
+  border: var(--border-width-1) solid var(--line);
   border-radius: var(--card-border-radius);
   padding: var(--space-8);
   box-shadow: var(--card-shadow);
@@ -24,7 +24,7 @@
 }
 
 .simulation-form-card h2 {
-  color: var(--color-text-primary);
+  color: var(--ink);
   margin-bottom: var(--space-6);
   font-size: var(--font-size-3xl);
   font-weight: var(--font-weight-semibold);
@@ -54,8 +54,8 @@
 
 /* Simulation Limit Notice */
 .simulation-limit-notice {
-  background: var(--color-bg-secondary);
-  border: var(--border-width-1) solid var(--color-border-light);
+  background: var(--paper);
+  border: var(--border-width-1) solid var(--line);
   border-radius: var(--radius-default);
   padding: var(--space-3) var(--space-4);
   margin-top: var(--space-3);
@@ -63,7 +63,7 @@
 
 .simulation-limit-notice p {
   margin: 0;
-  color: var(--color-text-muted);
+  color: var(--ink-muted);
   font-size: var(--font-size-sm);
 }
 
@@ -72,7 +72,7 @@
 }
 
 .simulation-limit-notice a {
-  color: var(--color-primary-500);
+  color: var(--accent);
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
 }
@@ -82,12 +82,12 @@
 }
 
 .simulation-limit-notice.limit-reached {
-  background: var(--gradient-bg-error);
-  border-color: var(--color-error-500);
+  background: var(--negative-tint);
+  border-color: var(--negative);
 }
 
 .simulation-limit-notice.limit-reached p {
-  color: var(--color-error-600);
+  color: var(--negative-strong);
 }
 
 /* Amount Quick Select */
@@ -105,8 +105,8 @@
   gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
   background: transparent;
-  color: var(--color-primary-500);
-  border: var(--border-width-2) solid var(--color-primary-500);
+  color: var(--accent);
+  border: var(--border-width-2) solid var(--accent);
   border-radius: var(--radius-default);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
@@ -116,21 +116,21 @@
 }
 
 .amount-btn:hover {
-  background: var(--color-primary-500);
-  color: var(--color-text-inverse);
+  background: var(--accent);
+  color: var(--paper);
   transform: translateY(-2px);
-  box-shadow: var(--shadow-primary-sm);
+  box-shadow: var(--shadow-sm);
 }
 
 .amount-btn.active {
-  background: var(--color-primary-500);
-  color: var(--color-text-inverse);
-  border-color: var(--color-primary-500);
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
 }
 
 .amount-btn.active:hover {
-  background: var(--color-primary-600);
-  border-color: var(--color-primary-600);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .amount-custom-label {
@@ -142,7 +142,7 @@
 .custom-amount-input {
   width: var(--space-20);
   padding: var(--space-2) var(--space-3);
-  border: var(--border-width-1) solid var(--color-border-light);
+  border: var(--border-width-1) solid var(--line);
   border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
   font-family: inherit;
@@ -151,22 +151,22 @@
 
 .custom-amount-input:focus {
   outline: none;
-  border-color: var(--color-primary-500);
-  box-shadow: 0 0 0 2px var(--color-primary-50);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
 }
 
 
 /* Results Card */
 .simulation-results-card {
-  background: var(--color-bg-primary);
-  border: var(--border-width-1) solid var(--color-border-light);
+  background: var(--paper-soft);
+  border: var(--border-width-1) solid var(--line);
   border-radius: var(--card-border-radius);
   padding: var(--space-8);
   box-shadow: var(--card-shadow);
 }
 
 .simulation-results-card h2 {
-  color: var(--color-text-primary);
+  color: var(--ink);
   margin-bottom: var(--space-6);
   font-size: var(--font-size-3xl);
   font-weight: var(--font-weight-semibold);
@@ -175,18 +175,18 @@
 .results-header {
   margin-bottom: var(--space-6);
   padding-bottom: var(--space-4);
-  border-bottom: var(--border-width-2) solid var(--color-border-light);
+  border-bottom: var(--border-width-2) solid var(--line);
 }
 
 .results-header h3 {
-  color: var(--color-text-primary);
+  color: var(--ink);
   margin: 0 0 var(--space-2) 0;
   font-size: var(--font-size-2xl);
   font-weight: var(--font-weight-bold);
 }
 
 .simulation-period {
-  color: var(--color-text-muted);
+  color: var(--ink-muted);
   margin: 0;
   font-size: var(--font-size-base);
 }
@@ -196,8 +196,8 @@
 }
 
 .result-card {
-  background: var(--gradient-bg-light);
-  border: var(--border-width-1) solid var(--color-border-light);
+  background: var(--paper);
+  border: var(--border-width-1) solid var(--line);
   border-radius: var(--radius-default);
   padding: var(--space-5);
   text-align: center;
@@ -210,17 +210,17 @@
 }
 
 .result-card.positive {
-  border-color: var(--color-secondary-500);
-  background: var(--gradient-bg-success);
+  border-color: var(--accent);
+  background: var(--positive-tint);
 }
 
 .result-card.negative {
-  border-color: var(--color-error-500);
-  background: var(--gradient-bg-error);
+  border-color: var(--negative);
+  background: var(--negative-tint);
 }
 
 .result-label {
-  color: var(--color-text-muted);
+  color: var(--ink-muted);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   margin-bottom: var(--space-2);
@@ -229,28 +229,28 @@
 }
 
 .result-value {
-  color: var(--color-text-primary);
+  color: var(--ink);
   font-size: var(--font-size-3xl);
   font-weight: var(--font-weight-bold);
 }
 
 .result-card.positive .result-value {
-  color: var(--color-success-600);
+  color: var(--positive-strong);
 }
 
 .result-card.negative .result-value {
-  color: var(--color-error-600);
+  color: var(--negative-strong);
 }
 
 .results-details {
-  background: var(--color-bg-secondary);
+  background: var(--paper);
   border-radius: var(--radius-default);
   padding: var(--space-5);
 }
 
 .detail-row {
   padding: var(--space-2) 0;
-  border-bottom: var(--border-width-1) solid var(--color-border-light);
+  border-bottom: var(--border-width-1) solid var(--line);
 }
 
 .detail-row:last-child {
@@ -258,19 +258,19 @@
 }
 
 .detail-label {
-  color: var(--color-text-muted);
+  color: var(--ink-muted);
   font-size: var(--font-size-base);
 }
 
 .detail-value {
-  color: var(--color-text-primary);
+  color: var(--ink);
   font-size: var(--font-size-base);
 }
 
 /* Chart Card */
 .simulation-chart-card {
-  background: var(--color-bg-primary);
-  border: var(--border-width-1) solid var(--color-border-light);
+  background: var(--paper-soft);
+  border: var(--border-width-1) solid var(--line);
   border-radius: var(--card-border-radius);
   padding: var(--space-8);
   box-shadow: var(--card-shadow);
@@ -278,7 +278,7 @@
 }
 
 .simulation-chart-card h2 {
-  color: var(--color-text-primary);
+  color: var(--ink);
   margin-bottom: var(--space-6);
   font-size: var(--font-size-3xl);
   font-weight: var(--font-weight-semibold);
@@ -288,11 +288,11 @@
 .comparison-section {
   margin-top: var(--space-8);
   padding-top: var(--space-8);
-  border-top: var(--border-width-2) solid var(--color-border-light);
+  border-top: var(--border-width-2) solid var(--line);
 }
 
 .comparison-title {
-  color: var(--color-text-primary);
+  color: var(--ink);
   margin-bottom: var(--space-5);
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-semibold);
@@ -301,12 +301,12 @@
 .comparison-difference {
   margin-top: var(--space-6);
   padding: var(--space-5);
-  background: var(--color-bg-secondary);
+  background: var(--paper);
   border-radius: var(--radius-default);
 }
 
 .comparison-difference h5 {
-  color: var(--color-text-primary);
+  color: var(--ink);
   margin: 0 0 var(--space-4) 0;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
@@ -317,7 +317,7 @@
 }
 
 .difference-label {
-  color: var(--color-text-muted);
+  color: var(--ink-muted);
   font-weight: var(--font-weight-semibold);
   font-size: var(--font-size-base);
 }
@@ -328,11 +328,11 @@
 }
 
 .difference-value.positive {
-  color: var(--color-success-600);
+  color: var(--positive-strong);
 }
 
 .difference-value.negative {
-  color: var(--color-error-600);
+  color: var(--negative-strong);
 }
 
 /* Responsive */
