@@ -87,6 +87,7 @@ class UserChartPreferencesController < ApplicationController
       start_date: params[:start_date],
       end_date: params[:end_date],
       display_currency: params[:display_currency],
+      comparison_mode: params[:comparison_mode],
       **helpers.indicator_src_params(config, saved_params)
     )
   end

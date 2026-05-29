@@ -41,6 +41,18 @@ RSpec.describe UserChartPreferencesController, type: :controller do
         expect(response).to have_http_status(:ok)
         expect(response.media_type).to eq("text/vnd.turbo-stream.html")
       end
+
+      it "builds @frame_src with the forwarded chart context params" do
+        post :add_indicator,
+             params: { symbol: stock.symbol, kind: "sma",
+                       display_currency: "EUR", start_date: "2024-01-01",
+                       end_date: "2024-12-31", comparison_mode: "1" },
+             format: :turbo_stream
+        expect(assigns(:frame_src)).to include("display_currency=EUR")
+        expect(assigns(:frame_src)).to include("start_date=2024-01-01")
+        expect(assigns(:frame_src)).to include("end_date=2024-12-31")
+        expect(assigns(:frame_src)).to include("comparison_mode=1")
+      end
     end
   end
 
