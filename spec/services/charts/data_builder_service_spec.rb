@@ -26,6 +26,30 @@ RSpec.describe Charts::DataBuilderService do
         expect(result[:datasets].first[:label]).to eq("Apple Inc.")
         expect(result[:datasets].first[:data]).to eq([150.0, 151.0, 152.0])
       end
+
+      context "with an upward trend" do
+        it "colors the line emerald" do
+          result = described_class.new(asset: stock, asset_values: asset_values).call
+
+          expect(result[:datasets].first[:borderColor]).to eq(Charts::OptionsBuilderService::EMERALD)
+        end
+      end
+
+      context "with a downward trend" do
+        let(:asset_values) do
+          [
+            create(:stock_value, asset: stock, date: 3.days.ago, close: 152.0),
+            create(:stock_value, asset: stock, date: 2.days.ago, close: 151.0),
+            create(:stock_value, asset: stock, date: 1.day.ago, close: 150.0)
+          ]
+        end
+
+        it "colors the line terracotta" do
+          result = described_class.new(asset: stock, asset_values: asset_values).call
+
+          expect(result[:datasets].first[:borderColor]).to eq(Charts::OptionsBuilderService::TERRACOTTA)
+        end
+      end
     end
 
     context "with comparison stock" do

@@ -60,12 +60,12 @@ RSpec.describe "Asset Show Charts", type: :feature, js: true do
     end
 
     it "quick-select button updates the date inputs" do
-      start_input = find("input[name='start_date']", visible: :all)
-      original_value = start_input.value
+      form = find("form.date-filter-form")
+      original_value = form.find("input[name='start_date']").value
 
       first("button[data-action~='quick-select#select']").click
 
-      new_value = find("input[name='start_date']", visible: :all).value
+      new_value = find("form.date-filter-form").find("input[name='start_date']").value
       expect(new_value).not_to eq(original_value)
     end
   end
