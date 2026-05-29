@@ -154,6 +154,14 @@ module Charts
           { border: EMERALD, background: EMERALD_FILL }
         end
       end
+
+      def trend_colors(positive)
+        if positive
+          { border: EMERALD,    background: EMERALD_FILL }
+        else
+          { border: TERRACOTTA, background: TERRACOTTA_FILL }
+        end
+      end
     end
   end
 end
