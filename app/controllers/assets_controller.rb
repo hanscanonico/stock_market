@@ -93,19 +93,16 @@ class AssetsController < ApplicationController
   end
 
   def load_indicator_currency
-    requested = show_params[:display_currency].to_s.upcase
-    sources = [{ currency: @asset.currency, asset_values: @asset_values }]
-    if @comparison_asset
-      comparison_values = @comparison_asset.asset_values.by_date_range(@start_date, @end_date)
-      sources << { currency: @comparison_asset.currency, asset_values: comparison_values }
-    end
-    available = Currencies::AvailableTargetsService.with_coverage(sources: sources)
-    @display_currency = if @comparison_asset
-                          comparison_was_active = show_params[:comparison_mode] == "1"
-                          available.include?(requested) && comparison_was_active ? requested : nil
-                        else
-                          available.include?(requested) ? requested : @asset.currency
-                        end
+    comparison_values = @comparison_asset&.asset_values&.by_date_range(@start_date, @end_date)
+    result = Currencies::DisplayCurrencyResolverService.call(
+      requested: show_params[:display_currency].to_s.upcase,
+      asset: @asset,
+      asset_values: @asset_values,
+      comparison_asset: @comparison_asset,
+      comparison_values: comparison_values,
+      comparison_mode: show_params[:comparison_mode] == "1"
+    )
+    @display_currency = result.display_currency
   end
 
   def convert_indicator_main_values
@@ -168,20 +165,17 @@ class AssetsController < ApplicationController
   end
 
   def load_display_currency
-    requested = show_params[:display_currency].to_s.upcase
-
-    sources = [{ currency: @asset.currency, asset_values: @asset_values }]
-    sources << { currency: @comparison_asset.currency, asset_values: @comparison_asset_values } if @comparison_asset
-    available = Currencies::AvailableTargetsService.with_coverage(sources: sources)
-
-    @display_currency = if @comparison_asset
-                          comparison_was_active = show_params[:comparison_mode] == "1"
-                          available.include?(requested) && comparison_was_active ? requested : nil
-                        else
-                          available.include?(requested) ? requested : @asset.currency
-                        end
-    @available_currencies = available
-    @currency_options = build_currency_options(available)
+    result = Currencies::DisplayCurrencyResolverService.call(
+      requested: show_params[:display_currency].to_s.upcase,
+      asset: @asset,
+      asset_values: @asset_values,
+      comparison_asset: @comparison_asset,
+      comparison_values: @comparison_asset_values,
+      comparison_mode: show_params[:comparison_mode] == "1"
+    )
+    @display_currency = result.display_currency
+    @available_currencies = result.available_currencies
+    @currency_options = build_currency_options(result.available_currencies)
   end
 
   def build_currency_options(currencies)
