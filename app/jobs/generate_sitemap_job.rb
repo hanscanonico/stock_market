@@ -3,6 +3,8 @@
 require "builder"
 
 class GenerateSitemapJob < ApplicationJob
+  include UrlPathEncoding
+
   queue_as :default
 
   SITE_URL = "https://vantage-ledger.com"
@@ -29,8 +31,8 @@ class GenerateSitemapJob < ApplicationJob
       end
 
       symbols.each do |symbol|
-        encoded_symbol = ERB::Util.url_encode(symbol)
-        add_url(builder, "#{SITE_URL}/instruments/#{encoded_symbol}", priority: "0.6", changefreq: "weekly")
+        url = "#{SITE_URL}/instruments/#{encode_path_segment(symbol)}"
+        add_url(builder, url, priority: "0.6", changefreq: "weekly")
       end
     end
     builder.target!

@@ -591,19 +591,22 @@ RSpec.describe AssetsController, type: :controller do
   end
 
   describe "redirect_encoded_symbol" do
-    let(:stock) { create(:stock, symbol: "CL=F") }
+    # = is a valid pchar sub-delimiter (RFC 3986) and should NOT be encoded in canonical URLs.
+    let(:fx_stock) { create(:stock, symbol: "CL=F") }
+    # ^ is not a valid pchar character and MUST be encoded as %5E in canonical URLs.
+    let(:index_stock) { create(:stock, symbol: "^GSPC") }
 
-    context "with a percent-encoded symbol in the path" do
-      it "redirects 301 to the decoded path" do
-        request.env["REQUEST_URI"] = "/instruments/CL%3DF"
-        get :show, params: { symbol: stock.symbol }
+    context "with = encoded as %3D in the path" do
+      it "redirects 301 to the canonical unencoded path" do
+        request.env["PATH_INFO"] = "/instruments/CL%3DF"
+        get :show, params: { symbol: fx_stock.symbol }
         expect(response).to redirect_to("/instruments/CL=F")
         expect(response).to have_http_status(:moved_permanently)
       end
 
       it "preserves query string on redirect" do
-        request.env["REQUEST_URI"] = "/instruments/CL%3DF?start_date=2024-01-01&compare_with=AAPL"
-        get :show, params: { symbol: stock.symbol, start_date: "2024-01-01", compare_with: "AAPL" }
+        request.env["PATH_INFO"] = "/instruments/CL%3DF"
+        get :show, params: { symbol: fx_stock.symbol, start_date: "2024-01-01", compare_with: "AAPL" }
         expect(response).to have_http_status(:moved_permanently)
         location = URI.parse(response.location)
         expect(location.path).to eq("/instruments/CL=F")
@@ -611,30 +614,29 @@ RSpec.describe AssetsController, type: :controller do
       end
     end
 
-    context "with an already-decoded symbol in the path" do
+    context "with ^ encoded as %5E in the path" do
+      it "does not redirect (canonical form already uses %5E)" do
+        # encode_path_segment('^GSPC') = '%5EGSPC', which matches the injected PATH_INFO,
+        # so parts[2] == canonical_symbol → no redirect. Routing has already decoded
+        # %5E to ^ in params[:symbol] before this before_action runs.
+        request.env["PATH_INFO"] = "/instruments/%5EGSPC"
+        get :show, params: { symbol: index_stock.symbol }
+        expect(response).to have_http_status(:success)
+      end
+    end
+    context "with an already-canonical path" do
       it "does not redirect" do
-        request.env["REQUEST_URI"] = "/instruments/CL=F"
-        get :show, params: { symbol: stock.symbol }
+        get :show, params: { symbol: fx_stock.symbol }
         expect(response).to have_http_status(:success)
       end
     end
 
     context "on the indicator action with a percent-encoded symbol" do
-      it "redirects 301 to the decoded path" do
-        request.env["REQUEST_URI"] = "/instruments/CL%3DF/indicators/sma"
-        get :indicator, params: { symbol: stock.symbol, kind: "sma" }
+      it "redirects 301 to the canonical path" do
+        request.env["PATH_INFO"] = "/instruments/CL%3DF/indicators/sma"
+        get :indicator, params: { symbol: fx_stock.symbol, kind: "sma" }
         expect(response).to redirect_to("/instruments/CL=F/indicators/sma")
         expect(response).to have_http_status(:moved_permanently)
-      end
-    end
-
-    context "with a literal + in the path (not percent-encoded)" do
-      it "does not treat + as a space and does not redirect" do
-        # Rack::Utils.unescape_path treats + as a literal char; CGI.unescape would decode it
-        # to a space, producing a different path and causing a redirect loop.
-        request.env["REQUEST_URI"] = "/instruments/CL+extra"
-        get :show, params: { symbol: stock.symbol }
-        expect(response).not_to have_http_status(:moved_permanently)
       end
     end
   end

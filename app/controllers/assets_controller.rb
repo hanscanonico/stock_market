@@ -4,6 +4,7 @@ class AssetsController < ApplicationController
   include WatchlistPreloading
   include IndicatorLoading
   include ChartPreferenceLoading
+  include UrlPathEncoding
 
   before_action :redirect_encoded_symbol, only: %i[show indicator]
 
@@ -52,19 +53,24 @@ class AssetsController < ApplicationController
 
   private
 
-  # REQUEST_URI is the raw pre-decoded path+query from the server; request.path is
-  # already Rack-decoded, so we need REQUEST_URI to detect percent-encoding.
+  # Redirect any percent-encoded symbol URL to its canonical form, e.g.
+  # /instruments/CL%3DF → /instruments/CL=F (= is a valid pchar sub-delimiter).
+  # We compare only the symbol segment (position 2 in /instruments/SYMBOL/...)
+  # so the same before_action covers show and nested paths like indicators.
+  #
+  # Puma sets PATH_INFO to the raw (not decoded) request URI, so request.path
+  # preserves percent-encoding and the comparison is meaningful in production.
   def redirect_encoded_symbol
-    raw_path = (request.env["REQUEST_URI"] || request.path).split("?").first
-    # Use unescape_path (not CGI.unescape) so + is treated as a literal character
-    # rather than a space, avoiding a redirect loop for paths containing +.
-    decoded = Rack::Utils.unescape_path(raw_path)
-    return if decoded == raw_path
-    # Guard against malformed input that decodes to a protocol-relative URL
-    # (e.g. %2F%2Fevil.com -> //evil.com), which would cause an UnsafeRedirectError.
-    return unless decoded.start_with?("/instruments/")
+    canonical_symbol = encode_path_segment(params[:symbol])
+    parts = request.path.split("/", 4) # ["", "instruments", SYMBOL, "rest"] or shorter
+    return if parts[2] == canonical_symbol
 
-    target = request.query_string.present? ? "#{decoded}?#{request.query_string}" : decoded
+    # Rebuild path from segments to avoid String#sub regex-metacharacter hazards
+    # (e.g. a raw_symbol like %5EGSPC contains no metacharacters, but building from
+    # parts is unconditionally safe).
+    parts[2] = canonical_symbol
+    corrected_path = parts.join("/")
+    target = request.query_string.present? ? "#{corrected_path}?#{request.query_string}" : corrected_path
     redirect_to target, status: :moved_permanently
   end
 
