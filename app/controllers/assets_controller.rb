@@ -5,6 +5,8 @@ class AssetsController < ApplicationController
   include IndicatorLoading
   include ChartPreferenceLoading
 
+  before_action :redirect_encoded_symbol, only: %i[show indicator]
+
   def asset_options
     category = params[:category]
     exclude_symbol = params[:exclude]
@@ -49,6 +51,22 @@ class AssetsController < ApplicationController
   end
 
   private
+
+  # REQUEST_URI is the raw pre-decoded path+query from the server; request.path is
+  # already Rack-decoded, so we need REQUEST_URI to detect percent-encoding.
+  def redirect_encoded_symbol
+    raw_path = (request.env["REQUEST_URI"] || request.path).split("?").first
+    # Use unescape_path (not CGI.unescape) so + is treated as a literal character
+    # rather than a space, avoiding a redirect loop for paths containing +.
+    decoded = Rack::Utils.unescape_path(raw_path)
+    return if decoded == raw_path
+    # Guard against malformed input that decodes to a protocol-relative URL
+    # (e.g. %2F%2Fevil.com -> //evil.com), which would cause an UnsafeRedirectError.
+    return unless decoded.start_with?("/instruments/")
+
+    target = request.query_string.present? ? "#{decoded}?#{request.query_string}" : decoded
+    redirect_to target, status: :moved_permanently
+  end
 
   def index_params
     params.permit(:search, :category)

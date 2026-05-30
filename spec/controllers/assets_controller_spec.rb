@@ -589,4 +589,53 @@ RSpec.describe AssetsController, type: :controller do
       end
     end
   end
+
+  describe "redirect_encoded_symbol" do
+    let(:stock) { create(:stock, symbol: "CL=F") }
+
+    context "with a percent-encoded symbol in the path" do
+      it "redirects 301 to the decoded path" do
+        request.env["REQUEST_URI"] = "/instruments/CL%3DF"
+        get :show, params: { symbol: stock.symbol }
+        expect(response).to redirect_to("/instruments/CL=F")
+        expect(response).to have_http_status(:moved_permanently)
+      end
+
+      it "preserves query string on redirect" do
+        request.env["REQUEST_URI"] = "/instruments/CL%3DF?start_date=2024-01-01&compare_with=AAPL"
+        get :show, params: { symbol: stock.symbol, start_date: "2024-01-01", compare_with: "AAPL" }
+        expect(response).to have_http_status(:moved_permanently)
+        location = URI.parse(response.location)
+        expect(location.path).to eq("/instruments/CL=F")
+        expect(Rack::Utils.parse_query(location.query)).to eq("start_date" => "2024-01-01", "compare_with" => "AAPL")
+      end
+    end
+
+    context "with an already-decoded symbol in the path" do
+      it "does not redirect" do
+        request.env["REQUEST_URI"] = "/instruments/CL=F"
+        get :show, params: { symbol: stock.symbol }
+        expect(response).to have_http_status(:success)
+      end
+    end
+
+    context "on the indicator action with a percent-encoded symbol" do
+      it "redirects 301 to the decoded path" do
+        request.env["REQUEST_URI"] = "/instruments/CL%3DF/indicators/sma"
+        get :indicator, params: { symbol: stock.symbol, kind: "sma" }
+        expect(response).to redirect_to("/instruments/CL=F/indicators/sma")
+        expect(response).to have_http_status(:moved_permanently)
+      end
+    end
+
+    context "with a literal + in the path (not percent-encoded)" do
+      it "does not treat + as a space and does not redirect" do
+        # Rack::Utils.unescape_path treats + as a literal char; CGI.unescape would decode it
+        # to a space, producing a different path and causing a redirect loop.
+        request.env["REQUEST_URI"] = "/instruments/CL+extra"
+        get :show, params: { symbol: stock.symbol }
+        expect(response).not_to have_http_status(:moved_permanently)
+      end
+    end
+  end
 end
