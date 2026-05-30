@@ -33,7 +33,7 @@ RSpec.describe Indicators::EmaDataBuilderService do
       it "sets the correct color for the period" do
         result = described_class.call(asset_values: asset_values, periods: [20])
 
-        expect(result.first[:borderColor]).to eq(Indicators::EmaDataBuilderService::EMA_COLORS[20])
+        expect(result.first[:borderColor]).to eq(Indicators::EmaDataBuilderService::COLORS[20])
       end
 
       it "returns data array matching input length" do
