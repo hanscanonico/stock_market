@@ -1,14 +1,14 @@
-<% seo_description = t("seo.asset.description", name: @asset.name, symbol: @asset.symbol) %>
+<% seo_description = t("seo.asset.description", name: @show.asset.name, symbol: @show.asset.symbol) %>
 <% set_seo(
-  title: t("seo.asset.title", name: @asset.name, symbol: @asset.symbol),
+  title: t("seo.asset.title", name: @show.asset.name, symbol: @show.asset.symbol),
   description: seo_description,
-  canonical: instrument_url(@asset.symbol)
+  canonical: instrument_url(@show.asset.symbol)
 ) %>
 <%= json_ld({
   "@context" => "https://schema.org",
   "@type" => "FinancialProduct",
-  "name" => @asset.name,
-  "url" => instrument_url(@asset.symbol),
+  "name" => @show.asset.name,
+  "url" => instrument_url(@show.asset.symbol),
   "description" => seo_description
 }) %>
 <%= json_ld({
@@ -17,7 +17,7 @@
   "itemListElement" => [
     { "@type" => "ListItem", "position" => 1, "name" => "Home", "item" => root_url },
     { "@type" => "ListItem", "position" => 2, "name" => t("nav.assets"), "item" => instruments_url },
-    { "@type" => "ListItem", "position" => 3, "name" => "#{@asset.name} (#{@asset.symbol})" }
+    { "@type" => "ListItem", "position" => 3, "name" => "#{@show.asset.name} (#{@show.asset.symbol})" }
   ]
 }) %>
 
@@ -25,7 +25,7 @@
 
 <%= render "shared/seo_banner",
     key: "asset_seo_banner_dismissed",
-    text: t("seo.asset_intro.#{@asset.category}", name: @asset.name, symbol: @asset.symbol) %>
+    text: t("seo.asset_intro.#{@show.asset.category}", name: @show.asset.name, symbol: @show.asset.symbol) %>
 
 
 
@@ -35,7 +35,7 @@
   <div class="asset-topbar">
     <%= link_to t("assets.show.back"), instruments_path, class: "asset-breadcrumb" %>
     <div class="asset-topbar-actions">
-      <%= render "shared/watchlist_toggle", asset: @asset %>
+      <%= render "shared/watchlist_toggle", asset: @show.asset %>
       <button type="button" class="btn btn-outline btn-sm"
               data-controller="clipboard"
               data-clipboard-copied-label="<%= t('assets.show.share_copied') %>"
@@ -43,7 +43,7 @@
         <%= t("assets.show.share") %>
       </button>
       <% if user_signed_in? %>
-        <%= link_to t("portfolio.actions.add_to_portfolio"), new_holding_path(symbol: @asset.symbol), class: "btn btn-primary btn-sm", data: { turbo_frame: "_top" } %>
+        <%= link_to t("portfolio.actions.add_to_portfolio"), new_holding_path(symbol: @show.asset.symbol), class: "btn btn-primary btn-sm", data: { turbo_frame: "_top" } %>
       <% end %>
     </div>
   </div>
@@ -51,39 +51,39 @@
   <%# Price hero %>
   <div class="asset-hero">
     <div class="asset-tags">
-      <span class="asset-tag-sym"><%= @asset.symbol %></span>
+      <span class="asset-tag-sym"><%= @show.asset.symbol %></span>
       <span class="asset-tag-dot"></span>
-      <span class="asset-tag-cat"><%= category_display_name(@asset.category) %></span>
-      <% if @asset.currency.present? %>
+      <span class="asset-tag-cat"><%= category_display_name(@show.asset.category) %></span>
+      <% if @show.asset.currency.present? %>
         <span class="asset-tag-dot"></span>
-        <span class="asset-tag-exchange"><%= @asset.currency %></span>
+        <span class="asset-tag-exchange"><%= @show.asset.currency %></span>
       <% end %>
     </div>
 
-    <h1 class="asset-name"><%= @asset.processed_name %></h1>
+    <h1 class="asset-name"><%= @show.asset.processed_name %></h1>
 
-    <% if @asset.current_price %>
-      <div class="asset-price"><%= format_asset_price(@asset.current_price, @asset.currency) %></div>
+    <% if @show.asset.current_price %>
+      <div class="asset-price"><%= format_asset_price(@show.asset.current_price, @show.asset.currency) %></div>
     <% end %>
 
-    <% if @asset_daily_change %>
-      <div class="asset-delta <%= @asset_change_positive ? 'is-positive' : 'is-negative' %>">
+    <% if @show.asset_daily_change %>
+      <div class="asset-delta <%= @show.asset_change_positive ? 'is-positive' : 'is-negative' %>">
         <span class="asset-delta-pill">
-          <%= @asset_change_positive ? '▲' : '▼' %> <%= @asset_change_positive ? '+' : '' %><%= @asset_daily_change %>%
+          <%= @show.asset_change_positive ? '▲' : '▼' %> <%= @show.asset_change_positive ? '+' : '' %><%= @show.asset_daily_change %>%
         </span>
         <span class="asset-delta-meta"><%= t("assets.show.delta_meta_today") %></span>
       </div>
     <% end %>
 
     <p class="asset-hero-caption">
-      <%= t("assets.show.data_points") %> <%= @asset_values.count %>
+      <%= t("assets.show.data_points") %> <%= @show.asset_values.count %>
     </p>
   </div>
 
   <%= turbo_frame_tag "asset_content", data: { turbo_action: "advance" } do %>
-    <% if @returns_strip.present? %>
-      <div class="returns-strip" style="--cols: <%= @returns_strip.size %>;">
-        <% @returns_strip.each do |cell| %>
+    <% if @show.returns_strip.present? %>
+      <div class="returns-strip" style="--cols: <%= @show.returns_strip.size %>;">
+        <% @show.returns_strip.each do |cell| %>
           <div class="returns-cell">
             <div class="returns-label"><%= cell[:label] %></div>
             <% if cell[:available] %>
@@ -100,8 +100,8 @@
     <div class="date-filter-container">
       <%= render "asset_show_form" %>
     </div>
-    <% sma_content = render("indicators") unless @comparison_asset.present? %>
-    <%= render "shared/chart", chart_data: @chart_data, chart_options: @chart_options, show_type_buttons: true, title: t("assets.show.price_chart"), extra_controls: sma_content, pane_chrome: user_signed_in? %>
+    <% sma_content = render("indicators") unless @show.comparison_asset.present? %>
+    <%= render "shared/chart", chart_data: @show.chart_data, chart_options: @show.chart_options, show_type_buttons: true, title: t("assets.show.price_chart"), extra_controls: sma_content, pane_chrome: user_signed_in? %>
     <%= render "comparison_card" %>
     <%= render "stats_grid" %>
   <% end %>

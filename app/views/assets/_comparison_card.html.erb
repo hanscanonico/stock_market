@@ -1,23 +1,23 @@
-<% if @comparison_asset && @comparison_asset_values.present? && @comparison_stats %>
+<% if @show.comparison_asset && @show.comparison_asset_values.present? && @show.comparison_stats %>
   <div id="comparison_card" class="stat-card comparison-card" data-controller="scroll-into-view">
     <div class="stat-header">
-      <h6 class="stat-title"><%= t("assets.show.comparison.title", main: @asset.symbol, comparison: @comparison_asset.symbol) %></h6>
+      <h6 class="stat-title"><%= t("assets.show.comparison.title", main: @show.asset.symbol, comparison: @show.comparison_asset.symbol) %></h6>
     </div>
     <div class="stat-body">
       <div class="comparison-row grid grid-2 gap-5">
         <div class="comparison-item">
-          <div class="comparison-label"><strong><%= @asset.name %></strong></div>
+          <div class="comparison-label"><strong><%= @show.asset.name %></strong></div>
           <div class="comparison-value">
-            <span class="<%= comparison_value_class(@comparison_stats[:main][:percent_change]) %>">
-              <%= formatted_percent_change(@comparison_stats[:main][:percent_change]) %>%
+            <span class="<%= comparison_value_class(@show.comparison_stats[:main][:percent_change]) %>">
+              <%= formatted_percent_change(@show.comparison_stats[:main][:percent_change]) %>%
             </span>
           </div>
         </div>
         <div class="comparison-item">
-          <div class="comparison-label"><strong><%= @comparison_asset.name %></strong></div>
+          <div class="comparison-label"><strong><%= @show.comparison_asset.name %></strong></div>
           <div class="comparison-value">
-            <span class="<%= comparison_value_class(@comparison_stats[:comparison][:percent_change]) %>">
-              <%= formatted_percent_change(@comparison_stats[:comparison][:percent_change]) %>%
+            <span class="<%= comparison_value_class(@show.comparison_stats[:comparison][:percent_change]) %>">
+              <%= formatted_percent_change(@show.comparison_stats[:comparison][:percent_change]) %>%
             </span>
           </div>
         </div>
@@ -29,17 +29,17 @@
         <div class="comparison-stat-item flex flex-between items-center">
           <div class="comparison-stat-label"><%= t("assets.show.comparison.performance_difference") %></div>
           <div class="comparison-stat-value">
-            <span class="<%= comparison_value_class(@comparison_stats[:difference][:performance]) %>">
-              <%= formatted_percent_change(@comparison_stats[:difference][:performance]) %>%
+            <span class="<%= comparison_value_class(@show.comparison_stats[:difference][:performance]) %>">
+              <%= formatted_percent_change(@show.comparison_stats[:difference][:performance]) %>%
             </span>
           </div>
         </div>
       </div>
 
-      <% if show_comparison_winner?(@comparison_stats) %>
+      <% if show_comparison_winner?(@show.comparison_stats) %>
         <div class="comparison-winner">
           <strong>
-            <%= comparison_winner_text(@asset, @comparison_asset, @comparison_stats[:difference][:performance]) %>
+            <%= comparison_winner_text(@show.asset, @show.comparison_asset, @show.comparison_stats[:difference][:performance]) %>
           </strong>
         </div>
       <% end %>

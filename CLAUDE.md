@@ -18,6 +18,7 @@
 
 ## Code Organization
 - **Services** (`app/services/`): Business logic with `self.call` pattern, organized in domain namespaces (e.g. `Assets::`, `Charts::`, `Currencies::`, `Indicators::`, `Investments::`)
+- **Presenters** (`app/presenters/`): Read-side view models that assemble everything a single controller action's view needs (see Presenter Pattern below)
 - **Models** (`app/models/`): ActiveRecord models and plain Ruby domain objects (value objects, config structs)
 - **Concerns**: Model concerns in `app/models/concerns/`, service concerns in `app/services/concerns/`
 
@@ -39,6 +40,31 @@ end
 ```
 
 **Naming**: Every service class must end in `Service` (e.g. `Assets::BulkSyncService`, `Indicators::EmaDataBuilderService`). Enforced by the custom `Rails/ServiceClassSuffix` RuboCop cop. Concerns in `app/services/concerns/` are exempt. Plain Ruby domain objects (value objects, config structs) belong in `app/models/`, not `app/services/`.
+
+### Presenter Pattern
+Use a **presenter** (view model) when a controller action needs to assemble a lot of read-side data for its view — params + current user's abilities in, a single object the view reads from out. Presenters orchestrate services and queries but **perform no writes or side effects**; that distinction is what separates them from services.
+
+- Location: `app/presenters/`, in domain namespaces (e.g. `app/presenters/assets/show_page.rb` → `Assets::ShowPage`)
+- Entry point: `self.build(...)` returning a presenter instance the view reads via methods/attributes
+- The controller assigns one ivar (`@show = Assets::ShowPage.build(...)`) and the view reads `@show.x` — avoid fanning many ivars out of the presenter
+- Do **not** suffix with `Service` and do **not** place in `app/services/`; presenters are read-side view models, not business-logic services
+- Authorization gating that only shapes what the view displays (e.g. clamping history range, hiding currency options for non-pro users) belongs in the presenter, fed by the passed-in `Ability`
+
+```ruby
+class Assets::ShowPage
+  def self.build(params:, ability:)
+    new(params: params, ability: ability)
+  end
+
+  def initialize(params:, ability:)
+    @params = params
+    @ability = ability
+  end
+
+  # expose computed/assembled values as methods the view reads
+  def chart_data = @chart_data ||= Charts::DataBuilderService.call(...)
+end
+```
 
 ## Authentication & Authorization
 - **Devise** for authentication (with confirmable)

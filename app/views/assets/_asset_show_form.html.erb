@@ -1,21 +1,21 @@
-<%= form_with url: instrument_path(symbol: ERB::Util.url_encode(@asset.symbol)), method: :get, class: "date-filter-form", data: { turbo_frame: "asset_content", controller: "quick-select" } do |f| %>
+<%= form_with url: instrument_path(symbol: ERB::Util.url_encode(@show.asset.symbol)), method: :get, class: "date-filter-form", data: { turbo_frame: "asset_content", controller: "quick-select" } do |f| %>
   <div class="filter-section flex flex-col gap-5">
     <div data-controller="asset-category-filter"
-         data-asset-category-filter-options-url-value="<%= asset_options_instruments_path(exclude: @asset.symbol) %>"
+         data-asset-category-filter-options-url-value="<%= asset_options_instruments_path(exclude: @show.asset.symbol) %>"
          data-asset-category-filter-native-currencies-label-value="<%= t("assets.show.date_filter.native_currencies") %>">
       <% if can?(:compare_chart, :asset) %>
         <%= render "shared/category_filter_pills" %>
       <% end %>
       <div class="date-inputs flex items-end flex-wrap gap-6">
-      <%= date_input_field form: f, field_name: :start_date, label_text: t("assets.show.date_filter.start_date"), value: @start_date %>
-      <%= date_input_field form: f, field_name: :end_date, label_text: t("assets.show.date_filter.end_date"), value: @end_date %>
+      <%= date_input_field form: f, field_name: :start_date, label_text: t("assets.show.date_filter.start_date"), value: @show.start_date %>
+      <%= date_input_field form: f, field_name: :end_date, label_text: t("assets.show.date_filter.end_date"), value: @show.end_date %>
       <div class="date-input-group">
         <%= f.label :compare_with, t("assets.show.date_filter.compare_with"), class: "form-label" %>
         <% if can?(:compare_chart, :asset) %>
           <%= turbo_frame_tag "asset_comparison_select",
               data: { asset_category_filter_target: "selectFrame" } do %>
             <%= f.select :compare_with,
-                options_from_collection_for_select(@assets, :symbol, :processed_name, @compare_with_symbol),
+                options_from_collection_for_select(@show.assets, :symbol, :processed_name, @show.compare_with_symbol),
                 { include_blank: t("assets.show.date_filter.none") },
                 { class: "form-select compare-select", data: { controller: "tom-select", asset_category_filter_target: "comparisonSelect", action: "change->asset-category-filter#comparisonChanged" } } %>
           <% end %>
@@ -23,27 +23,27 @@
           <%= render "shared/gate_notice", type: :signup, message: t("gates.compare_chart") %>
         <% end %>
       </div>
-      <% if @available_currencies.size > 1 %>
+      <% if @show.available_currencies.size > 1 %>
         <div class="date-input-group">
           <%= f.label :display_currency, t("assets.show.date_filter.display_currency"), class: "form-label" %>
           <%= f.select :display_currency,
-              options_for_select(@currency_options, @display_currency.to_s),
+              options_for_select(@show.currency_options, @show.display_currency.to_s),
               {},
               { class: "form-select", data: { asset_category_filter_target: "currencySelect" } } %>
         </div>
       <% elsif user_signed_in? && cannot?(:select_currency, :asset) %>
         <%= render "shared/gate_notice", type: :upgrade, message: t("gates.select_currency") %>
       <% end %>
-      <%= hidden_field_tag :comparison_mode, "1" if @comparison_asset %>
+      <%= hidden_field_tag :comparison_mode, "1" if @show.comparison_asset %>
       <%= f.submit t("assets.show.date_filter.apply"), class: "btn btn-primary" %>
       </div>
     </div>
-    <% if @history_limited %>
+    <% if @show.history_limited %>
       <%= render "shared/gate_notice", type: :signup, message: t("gates.history_limited") %>
     <% end %>
     <div class="quick-filters flex items-center flex-wrap gap-3">
       <span class="quick-filter-label text-sm font-semibold"><%= t("assets.show.date_filter.quick_select") %></span>
-      <%= quick_select_buttons(max_period: @history_limited ? 1.year : nil) %>
+      <%= quick_select_buttons(max_period: @show.history_limited ? 1.year : nil) %>
     </div>
   </div>
 <% end %>
