@@ -1,0 +1,10 @@
+<%= t("indicator_alert_mailer.triggered.greeting", name: @user.email) %>
+
+<%= t("indicator_alert_mailer.triggered.intro", count: @triggered_alerts.size) %>
+
+<% @triggered_alerts.each do |entry| %>
+<% alert = entry[:alert] %>
+- <%= alert.asset.symbol %> (<%= alert.asset.processed_name %>): <%= alert_condition_summary(alert) %> — <%= t("indicator_alert_mailer.triggered.value_label") %> <%= entry[:value]&.round(4) %>
+<% end %>
+
+<%= t("indicator_alert_mailer.triggered.manage_link") %>: <%= indicator_alerts_url %>

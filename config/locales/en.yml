@@ -48,6 +48,7 @@ en:
 
   common:
     dismiss: "Dismiss"
+    cancel: "Cancel"
 
   account:
     locale:
@@ -60,6 +61,7 @@ en:
     articles: "Articles"
     watchlist: "Watchlist"
     portfolio: "Portfolio"
+    alerts: "Alerts"
     admin: "Admin"
     account: "Account"
     sign_out: "Sign out"
@@ -775,6 +777,102 @@ en:
         submit: "Resend unlock instructions"
         back: "← Back to sign in"
 
+  alerts:
+    index:
+      title: "My Alerts"
+      description: "Manage your indicator alerts."
+      new_alert: "New Alert"
+      empty: "No alerts yet. Browse an asset and add your first alert."
+    new:
+      title: "New Alert"
+    form:
+      asset: "Asset"
+      asset_placeholder: "Asset ID"
+      indicator: "Indicator"
+      select_indicator: "Select an indicator"
+      period: "Period"
+      select_period: "Select a period"
+      metric: "Metric"
+      select_metric: "Select a metric"
+      comparator: "Condition"
+      select_comparator: "Select a condition"
+      right_operand: "Alert when value is"
+      fixed_value: "Fixed value"
+      another_series: "Another series"
+      threshold_value: "Threshold"
+      threshold_placeholder: "e.g. 70"
+      compare_indicator: "Compare indicator"
+      repeat: "Repeat (fire again after cooldown)"
+      cooldown_hours: "Cooldown (hours)"
+      save: "Save Alert"
+      no_asset_selected: "No asset selected. Browse an asset first and click \"Add Alert\"."
+      choose_asset: "Choose an asset"
+    comparators:
+      crosses_above: "crosses above"
+      crosses_below: "crosses below"
+      is_above: "is above"
+      is_below: "is below"
+    series:
+      price: "Price (close)"
+    status:
+      active: "Active"
+      paused: "Paused"
+    actions:
+      add_alert: "Add Alert"
+      upgrade_for_alerts: "Upgrade for Alerts"
+      pause: "Pause"
+      resume: "Resume"
+      delete: "Delete"
+      confirm_delete: "Delete this alert?"
+    flash:
+      created: "Alert created."
+      deleted: "Alert deleted."
+    last_triggered: "triggered %{time} ago"
+    metrics:
+      value: "Value"
+      macd_line: "MACD line"
+      macd_signal: "Signal"
+      macd_histogram: "Histogram"
+      bb_middle: "Middle band"
+      bb_upper: "Upper band"
+      bb_lower: "Lower band"
+      stoch_k: "%K"
+      stoch_d: "%D"
+
+  indicator_alert_mailer:
+    triggered:
+      subject:
+        one: "1 indicator alert triggered"
+        other: "%{count} indicator alerts triggered"
+      greeting: "Hello %{name},"
+      intro:
+        one: "1 of your indicator alerts has been triggered:"
+        other: "%{count} of your indicator alerts have been triggered:"
+      col_asset: "Asset"
+      col_condition: "Condition"
+      col_value: "Value"
+      value_label: "Value:"
+      manage_link: "Manage alerts"
+
+  activerecord:
+    errors:
+      models:
+        indicator_alert:
+          attributes:
+            indicator_kind:
+              not_alertable: "is not an alertable indicator"
+            output:
+              blank: "can't be blank"
+              invalid: "is not a valid metric for this indicator"
+            compare_kind:
+              not_alertable: "is not an alertable indicator"
+            compare_output:
+              invalid: "is not a valid metric for this indicator"
+            base:
+              ambiguous_right_branch: "must have either a threshold or a comparison series, not both"
+              missing_right_branch: "must have either a threshold or a comparison series"
+              alert_quota_exceeded: "free plan allows only %{limit} active alert(s). Upgrade to Pro for unlimited alerts."
+
   cookie_consent:
     message: "We use cookies for analytics to improve your experience. No personal data is shared with third parties."
     accept: "Accept"
@@ -785,6 +883,14 @@ en:
       user:
         password: "Password"
         password_confirmation: "Password confirmation"
+      indicator_alert:
+        indicator_kind: "Indicator"
+        output: "Metric"
+        comparator: "Condition"
+        threshold: "Threshold"
+        compare_kind: "Comparison indicator"
+        compare_output: "Comparison metric"
+        cooldown_hours: "Cooldown"
     errors:
       models:
         user:

@@ -30,6 +30,15 @@ Rails.application.routes.draw do
     end
   end
   resources :articles, only: [:index, :show], param: :slug
+  resources :indicator_alerts, only: %i[index new create destroy] do
+    collection do
+      get :asset_options
+    end
+    member do
+      patch :toggle
+    end
+  end
+
   resource :watchlist, only: [:show]
   resources :watchlist_items, only: [:create, :destroy]
   resources :holdings, except: [:show] do

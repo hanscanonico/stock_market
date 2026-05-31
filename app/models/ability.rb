@@ -4,6 +4,7 @@ class Ability
   include CanCan::Ability
 
   DAILY_SIMULATION_LIMIT = 5
+  FREE_ALERT_LIMIT = IndicatorAlert::FREE_ALERT_LIMIT
 
   def initialize(user, options = {})
     simulation_count = options.fetch(:simulation_count, 0).to_i
@@ -27,6 +28,9 @@ class Ability
     can :simulate, :investment
     can :manage, WatchlistItem, user_id: user.id
     can :manage, Holding, user_id: user.id
+    can :manage, IndicatorAlert, user_id: user.id
+
+    can :create_indicator_alert, :asset if user.pro? || user.indicator_alerts.active.count < FREE_ALERT_LIMIT
 
     return unless user.pro?
 

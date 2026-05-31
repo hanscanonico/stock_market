@@ -1,0 +1,144 @@
+<%= form_with model: indicator_alert, data: {
+      controller: "indicator-alert",
+      indicator_alert_saved_period_value: indicator_alert.period,
+      indicator_alert_saved_output_value: indicator_alert.output,
+      indicator_alert_saved_compare_period_value: indicator_alert.compare_period,
+      indicator_alert_saved_compare_output_value: indicator_alert.compare_output
+    } do |f| %>
+  <% if indicator_alert.errors.any? %>
+    <div class="alert alert-error mb-4">
+      <ul>
+        <% indicator_alert.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%# Asset picker — category pills + TomSelect %>
+  <div class="mb-4"
+       data-controller="asset-category-filter"
+       data-asset-category-filter-options-url-value="<%= asset_options_indicator_alerts_path %>">
+    <%= f.label :asset_id, t("alerts.form.asset"), class: "form-label" %>
+    <%= render "shared/category_filter_pills" %>
+    <%= turbo_frame_tag "indicator_alert_asset_select",
+        src: asset_options_indicator_alerts_path(selected: indicator_alert.asset_id),
+        data: { asset_category_filter_target: "selectFrame" } do %>
+      <div class="spinner"></div>
+    <% end %>
+  </div>
+
+  <%# Indicator kind %>
+  <div class="mb-4">
+    <%= f.label :indicator_kind, t("alerts.form.indicator"), class: "form-label" %>
+    <%= f.select :indicator_kind,
+                 alert_indicator_options(alertable_configs),
+                 { include_blank: t("alerts.form.select_indicator") },
+                 class: "form-select",
+                 data: { action: "change->indicator-alert#kindChanged",
+                         indicator_alert_target: "kindSelect" } %>
+  </div>
+
+  <%# Period — shown when indicator has selectable periods %>
+  <div class="mb-4" data-indicator-alert-target="periodField" hidden>
+    <%= f.label :period, t("alerts.form.period"), class: "form-label" %>
+    <%= f.select :period, [],
+                 { include_blank: t("alerts.form.select_period") },
+                 class: "form-select",
+                 data: { indicator_alert_target: "periodSelect" } %>
+  </div>
+
+  <%# Output (metric) — always present; hidden div for single-output indicators, visible for multi-output %>
+  <div class="mb-4" data-indicator-alert-target="outputField" hidden>
+    <%= f.label :output, t("alerts.form.metric"), class: "form-label" %>
+    <%= f.select :output, [],
+                 { include_blank: t("alerts.form.select_metric") },
+                 class: "form-select",
+                 data: { indicator_alert_target: "outputSelect" } %>
+  </div>
+
+  <%# Comparator %>
+  <div class="mb-4">
+    <%= f.label :comparator, t("alerts.form.comparator"), class: "form-label" %>
+    <%= f.select :comparator,
+                 IndicatorAlert::COMPARATORS.map { |c| [t("alerts.comparators.#{c}"), c] },
+                 { include_blank: t("alerts.form.select_comparator") },
+                 class: "form-select" %>
+  </div>
+
+  <%# Right side — toggle between threshold and series %>
+  <div class="mb-4">
+    <label class="form-label"><%= t("alerts.form.right_operand") %></label>
+    <div class="flex gap-3 mb-3">
+      <label class="flex items-center gap-2">
+        <input type="radio" name="right_operand_type" value="threshold"
+               data-action="change->indicator-alert#rightTypeChanged"
+               data-indicator-alert-target="rightTypeRadio" checked>
+        <%= t("alerts.form.fixed_value") %>
+      </label>
+      <label class="flex items-center gap-2">
+        <input type="radio" name="right_operand_type" value="series"
+               data-action="change->indicator-alert#rightTypeChanged"
+               data-indicator-alert-target="rightTypeRadio">
+        <%= t("alerts.form.another_series") %>
+      </label>
+    </div>
+
+    <%# Threshold input %>
+    <div data-indicator-alert-target="thresholdField">
+      <%= f.label :threshold, t("alerts.form.threshold_value"), class: "form-label visually-hidden" %>
+      <%= f.number_field :threshold, step: "any", class: "form-input",
+                         placeholder: t("alerts.form.threshold_placeholder") %>
+    </div>
+
+    <%# Series comparison fields %>
+    <div data-indicator-alert-target="seriesField" hidden>
+      <div class="mb-3">
+        <%= f.label :compare_kind, t("alerts.form.compare_indicator"), class: "form-label" %>
+        <%= f.select :compare_kind,
+                     alert_indicator_options(alertable_configs, include_price: true),
+                     { include_blank: t("alerts.form.select_indicator") },
+                     class: "form-select",
+                     data: { action: "change->indicator-alert#compareKindChanged",
+                             indicator_alert_target: "compareKindSelect" } %>
+      </div>
+      <div class="mb-3" data-indicator-alert-target="comparePeriodField" hidden>
+        <%= f.label :compare_period, t("alerts.form.period"), class: "form-label" %>
+        <%= f.select :compare_period, [],
+                     { include_blank: t("alerts.form.select_period") },
+                     class: "form-select",
+                     data: { indicator_alert_target: "comparePeriodSelect" } %>
+      </div>
+      <div class="mb-3" data-indicator-alert-target="compareOutputField" hidden>
+        <%= f.label :compare_output, t("alerts.form.metric"), class: "form-label" %>
+        <%= f.select :compare_output, [],
+                     { include_blank: t("alerts.form.select_metric") },
+                     class: "form-select",
+                     data: { indicator_alert_target: "compareOutputSelect" } %>
+      </div>
+    </div>
+  </div>
+
+  <%# Options %>
+  <div class="mb-4">
+    <label class="flex items-center gap-2">
+      <%= f.check_box :repeat, class: "form-checkbox" %>
+      <%= t("alerts.form.repeat") %>
+    </label>
+  </div>
+
+  <div class="mb-6">
+    <%= f.label :cooldown_hours, t("alerts.form.cooldown_hours"), class: "form-label" %>
+    <%= f.number_field :cooldown_hours, min: 1, max: 720, class: "form-input", style: "width: 120px;" %>
+  </div>
+
+  <%# Registry JSON for Stimulus %>
+  <div data-indicator-alert-target="registry"
+       data-registry="<%= alert_registry_json(alertable_configs) %>"
+       hidden></div>
+
+  <div class="flex gap-3">
+    <%= f.submit t("alerts.form.save"), class: "btn btn-primary" %>
+    <%= link_to t("common.cancel"), indicator_alerts_path, class: "btn btn-outline" %>
+  </div>
+<% end %>

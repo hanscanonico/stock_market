@@ -331,6 +331,52 @@ ALTER SEQUENCE public.indexes_id_seq OWNED BY public.indexes.id;
 
 
 --
+-- Name: indicator_alerts; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.indicator_alerts (
+    id bigint NOT NULL,
+    user_id bigint NOT NULL,
+    asset_id bigint NOT NULL,
+    indicator_kind character varying NOT NULL,
+    period integer,
+    params jsonb DEFAULT '{}'::jsonb,
+    output character varying NOT NULL,
+    comparator character varying NOT NULL,
+    threshold numeric(20,8),
+    compare_kind character varying,
+    compare_period integer,
+    compare_output character varying,
+    active boolean DEFAULT true NOT NULL,
+    repeat boolean DEFAULT true NOT NULL,
+    last_triggered_at timestamp(6) without time zone,
+    last_value numeric(20,8),
+    cooldown_hours integer DEFAULT 24 NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: indicator_alerts_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.indicator_alerts_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: indicator_alerts_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.indicator_alerts_id_seq OWNED BY public.indicator_alerts.id;
+
+
+--
 -- Name: interest_rates; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -575,6 +621,13 @@ ALTER TABLE ONLY public.indexes ALTER COLUMN id SET DEFAULT nextval('public.inde
 
 
 --
+-- Name: indicator_alerts id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.indicator_alerts ALTER COLUMN id SET DEFAULT nextval('public.indicator_alerts_id_seq'::regclass);
+
+
+--
 -- Name: interest_rates id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -687,6 +740,14 @@ ALTER TABLE ONLY public.holdings
 
 ALTER TABLE ONLY public.indexes
     ADD CONSTRAINT indexes_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: indicator_alerts indicator_alerts_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.indicator_alerts
+    ADD CONSTRAINT indicator_alerts_pkey PRIMARY KEY (id);
 
 
 --
@@ -822,6 +883,34 @@ CREATE UNIQUE INDEX index_holdings_on_user_id_and_asset_id ON public.holdings US
 
 
 --
+-- Name: index_indicator_alerts_on_asset_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_indicator_alerts_on_asset_id ON public.indicator_alerts USING btree (asset_id);
+
+
+--
+-- Name: index_indicator_alerts_on_asset_id_and_active; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_indicator_alerts_on_asset_id_and_active ON public.indicator_alerts USING btree (asset_id, active);
+
+
+--
+-- Name: index_indicator_alerts_on_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_indicator_alerts_on_user_id ON public.indicator_alerts USING btree (user_id);
+
+
+--
+-- Name: index_indicator_alerts_on_user_id_and_active; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_indicator_alerts_on_user_id_and_active ON public.indicator_alerts USING btree (user_id, active);
+
+
+--
 -- Name: index_user_chart_preferences_on_asset_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -946,11 +1035,27 @@ ALTER TABLE ONLY public.user_chart_preferences
 
 
 --
+-- Name: indicator_alerts fk_rails_7c9ea5b3f1; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.indicator_alerts
+    ADD CONSTRAINT fk_rails_7c9ea5b3f1 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
 -- Name: holdings fk_rails_b5f25ff569; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.holdings
     ADD CONSTRAINT fk_rails_b5f25ff569 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
+-- Name: indicator_alerts fk_rails_cbfc4c057b; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.indicator_alerts
+    ADD CONSTRAINT fk_rails_cbfc4c057b FOREIGN KEY (asset_id) REFERENCES public.assets(id);
 
 
 --
@@ -968,6 +1073,7 @@ ALTER TABLE ONLY public.user_chart_preferences
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260530204827'),
 ('20260524000001'),
 ('20260510000007'),
 ('20260510000006'),

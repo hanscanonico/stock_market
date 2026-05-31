@@ -71,7 +71,10 @@ class AssetsController < ApplicationController
     parts[2] = canonical_symbol
     corrected_path = parts.join("/")
     target = request.query_string.present? ? "#{corrected_path}?#{request.query_string}" : corrected_path
-    redirect_to target, status: :moved_permanently
+    # allow_other_host: true bypasses Rails' URI.parse validation, which normalises %5E→^
+    # then fails on the unencoded ^. Safe here: target is always built from request.path
+    # parts and encode_path_segment, so it can never be a cross-host URL.
+    redirect_to target, status: :moved_permanently, allow_other_host: true
   end
 
   def index_params

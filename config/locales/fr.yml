@@ -48,6 +48,7 @@ fr:
 
   common:
     dismiss: "Fermer"
+    cancel: "Annuler"
 
   account:
     locale:
@@ -103,6 +104,7 @@ fr:
     articles: "Articles"
     watchlist: "Favoris"
     portfolio: "Portefeuille"
+    alerts: "Alertes"
     admin: "Admin"
     account: "Mon compte"
     sign_out: "Déconnexion"
@@ -818,6 +820,83 @@ fr:
         submit: "Renvoyer les instructions de déverrouillage"
         back: "← Retour à la connexion"
 
+  alerts:
+    index:
+      title: "Mes alertes"
+      description: "Gérez vos alertes d'indicateurs."
+      new_alert: "Nouvelle alerte"
+      empty: "Aucune alerte. Parcourez un actif pour créer votre première alerte."
+    new:
+      title: "Nouvelle alerte"
+    form:
+      asset: "Actif"
+      asset_placeholder: "ID de l'actif"
+      indicator: "Indicateur"
+      select_indicator: "Choisir un indicateur"
+      period: "Période"
+      select_period: "Choisir une période"
+      metric: "Métrique"
+      select_metric: "Choisir une métrique"
+      comparator: "Condition"
+      select_comparator: "Choisir une condition"
+      right_operand: "Alerter quand la valeur"
+      fixed_value: "Valeur fixe"
+      another_series: "Autre série"
+      threshold_value: "Seuil"
+      threshold_placeholder: "ex. 70"
+      compare_indicator: "Indicateur de comparaison"
+      repeat: "Répéter (redéclencher après le délai)"
+      cooldown_hours: "Délai de répétition (heures)"
+      save: "Enregistrer l'alerte"
+      no_asset_selected: "Aucun actif sélectionné. Parcourez un actif et cliquez sur \"Ajouter une alerte\"."
+      choose_asset: "Choisir un actif"
+    comparators:
+      crosses_above: "croise à la hausse"
+      crosses_below: "croise à la baisse"
+      is_above: "est au-dessus de"
+      is_below: "est en-dessous de"
+    series:
+      price: "Prix (clôture)"
+    status:
+      active: "Active"
+      paused: "En pause"
+    actions:
+      add_alert: "Ajouter une alerte"
+      upgrade_for_alerts: "Passer à Pro pour les alertes"
+      pause: "Mettre en pause"
+      resume: "Réactiver"
+      delete: "Supprimer"
+      confirm_delete: "Supprimer cette alerte ?"
+    flash:
+      created: "Alerte créée."
+      deleted: "Alerte supprimée."
+    last_triggered: "déclenchée il y a %{time}"
+    metrics:
+      value: "Valeur"
+      macd_line: "Ligne MACD"
+      macd_signal: "Signal"
+      macd_histogram: "Histogramme"
+      bb_middle: "Bande médiane"
+      bb_upper: "Bande supérieure"
+      bb_lower: "Bande inférieure"
+      stoch_k: "%K"
+      stoch_d: "%D"
+
+  indicator_alert_mailer:
+    triggered:
+      subject:
+        one: "1 alerte d'indicateur déclenchée"
+        other: "%{count} alertes d'indicateurs déclenchées"
+      greeting: "Bonjour %{name},"
+      intro:
+        one: "1 de vos alertes d'indicateur a été déclenchée :"
+        other: "%{count} de vos alertes d'indicateurs ont été déclenchées :"
+      col_asset: "Actif"
+      col_condition: "Condition"
+      col_value: "Valeur"
+      value_label: "Valeur :"
+      manage_link: "Gérer les alertes"
+
   cookie_consent:
     message: "Nous utilisons des cookies analytiques pour améliorer votre expérience. Aucune donnée personnelle n'est partagée avec des tiers."
     accept: "Accepter"
@@ -828,6 +907,14 @@ fr:
       user:
         password: "Mot de passe"
         password_confirmation: "Confirmation du mot de passe"
+      indicator_alert:
+        indicator_kind: "Indicateur"
+        output: "Métrique"
+        comparator: "Condition"
+        threshold: "Seuil"
+        compare_kind: "Indicateur de comparaison"
+        compare_output: "Métrique de comparaison"
+        cooldown_hours: "Délai de répétition"
     errors:
       models:
         user:
@@ -847,3 +934,18 @@ fr:
           attributes:
             date:
               future: "ne peut pas être dans le futur"
+        indicator_alert:
+          attributes:
+            indicator_kind:
+              not_alertable: "n'est pas un indicateur avec des alertes disponibles"
+            output:
+              blank: "doit être remplie"
+              invalid: "n'est pas une métrique valide pour cet indicateur"
+            compare_kind:
+              not_alertable: "n'est pas un indicateur avec des alertes disponibles"
+            compare_output:
+              invalid: "n'est pas une métrique valide pour cet indicateur"
+            base:
+              ambiguous_right_branch: "doit avoir soit un seuil soit une série de comparaison, pas les deux"
+              missing_right_branch: "doit avoir soit un seuil soit une série de comparaison"
+              alert_quota_exceeded: "le plan gratuit autorise seulement %{limit} alerte(s) active(s). Passez à Pro pour des alertes illimitées."

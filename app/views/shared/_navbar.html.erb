@@ -13,6 +13,7 @@
         <% if user_signed_in? %>
           <%= nav_link_to t("nav.watchlist"), watchlist_path, active: request.path == watchlist_path %>
           <%= nav_link_to t("nav.portfolio"), holdings_path, active: request.path.start_with?(holdings_path) %>
+          <%= nav_link_to t("nav.alerts"), indicator_alerts_path, active: request.path.start_with?(indicator_alerts_path) %>
         <% end %>
       </div>
       <div class="navbar-auth flex items-center gap-3">

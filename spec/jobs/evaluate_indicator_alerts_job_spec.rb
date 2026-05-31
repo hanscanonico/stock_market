@@ -1,0 +1,109 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe EvaluateIndicatorAlertsJob, type: :job do
+  let(:user) { create(:user, :pro) }
+  let(:asset) { create(:stock) }
+
+  # 30 steadily-rising bars — RSI(14) will be > 50 for the final data points
+  def create_values(asset, count: 30)
+    count.times do |i|
+      create(:stock_value, asset: asset,
+                           date: (count - i).days.ago.to_date,
+                           close: 50.0 + i,
+                           open: 49.5 + i,
+                           high: 51.0 + i,
+                           low: 49.0 + i)
+    end
+  end
+
+  # An RSI(14) is_above 0 alert — always triggers on a rising series
+  def triggering_alert(**overrides)
+    create(:indicator_alert, user: user, asset: asset,
+                             indicator_kind: "rsi", period: 14, output: "value",
+                             comparator: "is_above", threshold: 0.0,
+                             **overrides)
+  end
+
+  describe "cooldown gating" do
+    it "skips an alert still within its cooldown window" do
+      create_values(asset)
+      alert = triggering_alert(last_triggered_at: 1.hour.ago, cooldown_hours: 24)
+
+      expect { described_class.perform_now }
+        .not_to(change { alert.reload.last_triggered_at })
+    end
+
+    it "evaluates an alert whose cooldown has expired" do
+      create_values(asset)
+      alert = triggering_alert(last_triggered_at: 25.hours.ago, cooldown_hours: 24)
+
+      described_class.perform_now
+
+      expect(alert.reload.last_triggered_at).to be > 1.minute.ago
+    end
+  end
+
+  describe "one-shot deactivation" do
+    it "deactivates a repeat:false alert after it triggers" do
+      create_values(asset)
+      alert = triggering_alert(repeat: false)
+
+      described_class.perform_now
+
+      expect(alert.reload.active).to be false
+    end
+
+    it "keeps a repeat:true alert active after it triggers" do
+      create_values(asset)
+      alert = triggering_alert
+
+      described_class.perform_now
+
+      expect(alert.reload.active).to be true
+    end
+  end
+
+  describe "digest email grouping" do
+    it "sends one email per triggering user, not one per alert" do
+      create_values(asset)
+      triggering_alert
+      triggering_alert(repeat: false)
+
+      expect { described_class.perform_now }
+        .to have_enqueued_mail(IndicatorAlertMailer, :triggered).exactly(:once)
+    end
+
+    context "no alerts trigger" do
+      it "sends no email" do
+        create_values(asset)
+        # RSI is never > 200
+        create(:indicator_alert, user: user, asset: asset,
+                                 indicator_kind: "rsi", period: 14, output: "value",
+                                 comparator: "is_above", threshold: 200.0)
+
+        expect { described_class.perform_now }
+          .not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+      end
+    end
+  end
+
+  describe "per-alert error isolation" do
+    it "continues processing remaining alerts after one raises" do
+      create_values(asset)
+      bad_alert  = triggering_alert
+      good_alert = triggering_alert
+
+      allow(Indicators::AlertEvaluatorService)
+        .to receive(:call).and_call_original
+
+      allow(Indicators::AlertEvaluatorService)
+        .to receive(:call).with(hash_including(alert: bad_alert))
+        .and_raise(StandardError, "simulated failure")
+
+      expect { described_class.perform_now }.not_to raise_error
+      expect(good_alert.reload.last_triggered_at).to be_present
+    end
+  end
+end

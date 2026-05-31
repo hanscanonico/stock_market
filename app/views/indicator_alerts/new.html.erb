@@ -1,0 +1,8 @@
+<% set_seo(title: t("alerts.new.title"), description: t("alerts.index.description"), noindex: true) %>
+
+<div class="container-narrow mt-6">
+  <h1 class="text-2xl font-semibold mb-4"><%= t("alerts.new.title") %></h1>
+  <div id="indicator_alert_form">
+    <%= render "form", indicator_alert: @indicator_alert, alertable_configs: @alertable_configs %>
+  </div>
+</div>

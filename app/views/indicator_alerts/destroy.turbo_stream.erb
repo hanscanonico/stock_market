@@ -1,0 +1,6 @@
+<%= turbo_stream.remove @indicator_alert %>
+<% if current_user.indicator_alerts.none? %>
+  <%= turbo_stream.replace "indicator_alerts" do %>
+    <p class="text-muted"><%= t("alerts.index.empty") %></p>
+  <% end %>
+<% end %>

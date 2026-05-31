@@ -11,6 +11,8 @@ IndicatorConfig = Struct.new(
   :paned,
   :group,
   :params,
+  :calculator,
+  :alert_metrics,
   keyword_init: true
 ) do
   def warmup_extra(resolved_params = {})
@@ -46,6 +48,8 @@ IndicatorConfig::REGISTRY = {
     kind: :sma,
     abbr: "SMA",
     builder: Indicators::SmaDataBuilderService,
+    calculator: Indicators::SmaCalculatorService,
+    alert_metrics: { "value" => "alerts.metrics.value" },
     pro_periods: [20, 50, 100, 200],
     free_periods: [50],
     select_ability: :select_sma_period,
@@ -60,6 +64,8 @@ IndicatorConfig::REGISTRY = {
     kind: :ema,
     abbr: "EMA",
     builder: Indicators::EmaDataBuilderService,
+    calculator: Indicators::EmaCalculatorService,
+    alert_metrics: { "value" => "alerts.metrics.value" },
     pro_periods: [20, 50, 100, 200],
     free_periods: [50],
     select_ability: :select_ema_period,
@@ -74,6 +80,8 @@ IndicatorConfig::REGISTRY = {
     kind: :rsi,
     abbr: "RSI",
     builder: Indicators::RsiDataBuilderService,
+    calculator: Indicators::RsiCalculatorService,
+    alert_metrics: { "value" => "alerts.metrics.value" },
     pro_periods: [9, 14, 21, 25],
     free_periods: [14],
     select_ability: :select_rsi_period,
@@ -89,6 +97,12 @@ IndicatorConfig::REGISTRY = {
     kind: :macd,
     abbr: "MACD",
     builder: Indicators::MacdDataBuilderService,
+    calculator: Indicators::MacdCalculatorService,
+    alert_metrics: {
+      "macd" => "alerts.metrics.macd_line",
+      "signal" => "alerts.metrics.macd_signal",
+      "histogram" => "alerts.metrics.macd_histogram"
+    },
     pro_periods: [26],
     free_periods: [26],
     select_ability: :select_macd_period,
@@ -105,6 +119,12 @@ IndicatorConfig::REGISTRY = {
     kind: :bollinger_bands,
     abbr: "BB",
     builder: Indicators::BollingerBandsDataBuilderService,
+    calculator: Indicators::BollingerBandsCalculatorService,
+    alert_metrics: {
+      "middle" => "alerts.metrics.bb_middle",
+      "upper" => "alerts.metrics.bb_upper",
+      "lower" => "alerts.metrics.bb_lower"
+    },
     pro_periods: [10, 20, 50],
     free_periods: [20],
     select_ability: :select_bollinger_bands_period,
@@ -119,6 +139,11 @@ IndicatorConfig::REGISTRY = {
     kind: :stochastic,
     abbr: "Stoch",
     builder: Indicators::StochasticDataBuilderService,
+    calculator: Indicators::StochasticCalculatorService,
+    alert_metrics: {
+      "k" => "alerts.metrics.stoch_k",
+      "d" => "alerts.metrics.stoch_d"
+    },
     pro_periods: [5, 9, 14, 21],
     free_periods: [14],
     select_ability: :select_stochastic_period,
