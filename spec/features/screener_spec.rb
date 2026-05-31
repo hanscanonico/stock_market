@@ -49,7 +49,7 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
 
     it "has no severe JS console errors" do
       logs = page.driver.browser.logs.get(:browser)
-      severe = logs.select { |l| l.level == "SEVERE" && !l.message.include?("nonce-") }
+      severe = logs.select { |l| l.level == "SEVERE" && l.message.exclude?("nonce-") }
       expect(severe).to be_empty
     end
   end
