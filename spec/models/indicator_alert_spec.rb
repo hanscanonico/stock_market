@@ -70,7 +70,7 @@ RSpec.describe IndicatorAlert, type: :model do
       create(:indicator_alert, user: user, asset: asset)
       alert = build(:indicator_alert, user: user, asset: asset)
       expect(alert).not_to be_valid
-      expect(alert.errors[:base].to_s).to include("quota")
+      expect(alert.errors[:base].to_s).to include("free plan")
     end
 
     it "allows unlimited alerts for pro user" do

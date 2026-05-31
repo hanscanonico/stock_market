@@ -1,0 +1,59 @@
+<% if screener.criteria.errors.any? %>
+  <div class="alert alert-error">
+    <ul>
+      <% screener.criteria.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% elsif results.any? %>
+  <div class="screener-results mt-6">
+    <h2 class="text-lg font-semibold mb-3">
+      <%= t("screener.results.title") %>
+      <span class="badge badge-info ml-2"><%= pagy.count %></span>
+    </h2>
+
+    <div class="assets-table-container">
+      <table class="assets-table">
+        <thead>
+          <tr>
+            <th><%= sort_header_link(t("screener.results.table.symbol"), "symbol", screener) %></th>
+            <th><%= sort_header_link(t("screener.results.table.name"), "name", screener) %></th>
+            <th><%= t("screener.results.table.category") %></th>
+            <th><%= sort_header_link(t("screener.results.table.value"), "value", screener) %></th>
+            <th><%= sort_header_link(t("screener.results.table.price"), "current_price", screener) %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% results.each do |match| %>
+            <tr class="asset-table-row">
+              <td class="asset-table-symbol">
+                <%= link_to match[:asset].symbol, instrument_path(symbol: match[:asset].symbol),
+                    class: "row-link",
+                    data: { turbo_frame: "_top" } %>
+              </td>
+              <td><%= match[:asset].name %></td>
+              <td>
+                <span class="badge"><%= category_display_name(match[:asset].category) %></span>
+              </td>
+              <td class="font-mono text-sm"><%= match[:value]&.round(4) %></td>
+              <td class="font-mono text-sm"><%= match[:asset].current_price&.round(2) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <% if pagy %>
+      <%= render "shared/pagination",
+          pagy: pagy,
+          item_name: t("screener.results.items"),
+          extra_params: {},
+          turbo_frame: "screener_results" %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty-state text-center mt-6">
+    <p class="text-muted"><%= t("screener.results.empty") %></p>
+  </div>
+<% end %>

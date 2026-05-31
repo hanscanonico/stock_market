@@ -30,6 +30,7 @@ Rails.application.routes.draw do
     end
   end
   resources :articles, only: [:index, :show], param: :slug
+  resources :screeners, only: [:index]
   resources :indicator_alerts, only: %i[index new create destroy] do
     collection do
       get :asset_options

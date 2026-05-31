@@ -48,6 +48,7 @@ class Ability
   def grant_pro_abilities
     can :select_currency, :asset
     can :compare_simulation, :investment
+    can :use_screener, :asset
     IndicatorConfig::REGISTRY.each_value do |config|
       can config.select_ability, :asset if config.select_ability
     end

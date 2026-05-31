@@ -45,6 +45,9 @@ en:
       investir-100-euros-mois-bitcoin:
         title: "What if I Had Invested $100/Month in Bitcoin? DCA Simulation"
         description: "See what you would have earned investing $100 per month in Bitcoin since 2015. Real-data Bitcoin DCA simulation."
+    screener:
+      title: "Asset Screener — VantageLedger"
+      description: "Scan all assets for indicator conditions."
 
   common:
     dismiss: "Dismiss"
@@ -62,6 +65,7 @@ en:
     watchlist: "Watchlist"
     portfolio: "Portfolio"
     alerts: "Alerts"
+    screener: "Screener"
     admin: "Admin"
     account: "Account"
     sign_out: "Sign out"
@@ -560,12 +564,38 @@ en:
       all: "All"
       label: "Quick Select:"
 
+  screener:
+    title: "Asset Screener"
+    subtitle: "Scan all assets for indicator conditions."
+    teaser: "The screener scans every asset in the universe for your chosen indicator condition. Upgrade to Pro to unlock it."
+    form:
+      category: "Category"
+      sort: "Sort by"
+      sort_options:
+        symbol: "Symbol"
+        name: "Name"
+        current_price: "Price"
+        value: "Indicator Value"
+      scan: "Scan"
+    results:
+      title: "Matches"
+      items: "matches"
+      table:
+        symbol: "Symbol"
+        name: "Name"
+        category: "Category"
+        value: "Value"
+        price: "Price"
+      empty: "No assets matched the criteria."
+      invalid: "Please fix the form errors before scanning."
+
   gates:
     badge_pro: "Pro"
     upgrade_link: "Upgrade to Pro"
     signup_link: "Sign up for free"
     history_limited: "Guest access is limited to 1 year of history."
     compare_chart: "Sign up to compare assets."
+    screener: "The Asset Screener is a Pro feature."
     select_currency: "Currency conversion is a Pro feature."
     compare_simulation: "Comparing assets in simulations is a Pro feature."
     sma_teaser: "Sign up to access technical analysis indicators like Moving Averages."
@@ -854,10 +884,10 @@ en:
       value_label: "Value:"
       manage_link: "Manage alerts"
 
-  activerecord:
+  activemodel:
     errors:
       models:
-        indicator_alert:
+        screener_criteria:
           attributes:
             indicator_kind:
               not_alertable: "is not an alertable indicator"
@@ -871,7 +901,14 @@ en:
             base:
               ambiguous_right_branch: "must have either a threshold or a comparison series, not both"
               missing_right_branch: "must have either a threshold or a comparison series"
-              alert_quota_exceeded: "free plan allows only %{limit} active alert(s). Upgrade to Pro for unlimited alerts."
+    attributes:
+      screener_criteria:
+        indicator_kind: "Indicator"
+        output: "Metric"
+        comparator: "Condition"
+        threshold: "Threshold"
+        compare_kind: "Comparison indicator"
+        compare_output: "Comparison metric"
 
   cookie_consent:
     message: "We use cookies for analytics to improve your experience. No personal data is shared with third parties."
@@ -893,6 +930,21 @@ en:
         cooldown_hours: "Cooldown"
     errors:
       models:
+        indicator_alert:
+          attributes:
+            indicator_kind:
+              not_alertable: "is not an alertable indicator"
+            output:
+              blank: "can't be blank"
+              invalid: "is not a valid metric for this indicator"
+            compare_kind:
+              not_alertable: "is not an alertable indicator"
+            compare_output:
+              invalid: "is not a valid metric for this indicator"
+            base:
+              ambiguous_right_branch: "must have either a threshold or a comparison series, not both"
+              missing_right_branch: "must have either a threshold or a comparison series"
+              alert_quota_exceeded: "free plan allows only %{limit} active alert(s). Upgrade to Pro for unlimited alerts."
         user:
           attributes:
             email:

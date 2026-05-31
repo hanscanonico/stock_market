@@ -45,6 +45,9 @@ fr:
       investir-100-euros-mois-bitcoin:
         title: "Et si j'avais investi 100€/mois dans le Bitcoin ? Simulation DCA"
         description: "Calculez ce que vous auriez gagné en investissant 100€ par mois dans le Bitcoin depuis 2015. Simulation DCA Bitcoin avec données réelles."
+    screener:
+      title: "Screener d'actifs — VantageLedger"
+      description: "Scannez tous les actifs selon des conditions d'indicateurs."
 
   common:
     dismiss: "Fermer"
@@ -105,6 +108,7 @@ fr:
     watchlist: "Favoris"
     portfolio: "Portefeuille"
     alerts: "Alertes"
+    screener: "Screener"
     admin: "Admin"
     account: "Mon compte"
     sign_out: "Déconnexion"
@@ -611,6 +615,7 @@ fr:
     compare_chart: "Inscrivez-vous pour comparer des actifs."
     select_currency: "La conversion de devise est une fonctionnalité Pro."
     compare_simulation: "La comparaison d'actifs en simulation est une fonctionnalité Pro."
+    screener: "Le Screener d'actifs est une fonctionnalité Pro."
     sma_teaser: "Inscrivez-vous pour accéder aux indicateurs d'analyse technique comme les Moyennes Mobiles."
     sma_upgrade: "Passez à Pro pour choisir n'importe quelle période et afficher plusieurs SMA simultanément."
     ema_teaser: "Inscrivez-vous pour accéder aux indicateurs d'analyse technique comme les Moyennes Mobiles Exponentielles."
@@ -820,6 +825,31 @@ fr:
         submit: "Renvoyer les instructions de déverrouillage"
         back: "← Retour à la connexion"
 
+  screener:
+    title: "Screener d'actifs"
+    subtitle: "Scannez tous les actifs selon des conditions d'indicateurs."
+    teaser: "Le screener analyse chaque actif de l'univers pour votre condition d'indicateur. Passez à Pro pour y accéder."
+    form:
+      category: "Catégorie"
+      sort: "Trier par"
+      sort_options:
+        symbol: "Symbole"
+        name: "Nom"
+        current_price: "Prix"
+        value: "Valeur indicateur"
+      scan: "Scanner"
+    results:
+      title: "Résultats"
+      items: "résultats"
+      table:
+        symbol: "Symbole"
+        name: "Nom"
+        category: "Catégorie"
+        value: "Valeur"
+        price: "Prix"
+      empty: "Aucun actif ne correspond aux critères."
+      invalid: "Veuillez corriger les erreurs du formulaire avant de lancer le scan."
+
   alerts:
     index:
       title: "Mes alertes"
@@ -949,3 +979,29 @@ fr:
               ambiguous_right_branch: "doit avoir soit un seuil soit une série de comparaison, pas les deux"
               missing_right_branch: "doit avoir soit un seuil soit une série de comparaison"
               alert_quota_exceeded: "le plan gratuit autorise seulement %{limit} alerte(s) active(s). Passez à Pro pour des alertes illimitées."
+
+  activemodel:
+    errors:
+      models:
+        screener_criteria:
+          attributes:
+            indicator_kind:
+              not_alertable: "n'est pas un indicateur avec des alertes disponibles"
+            output:
+              blank: "doit être remplie"
+              invalid: "n'est pas une métrique valide pour cet indicateur"
+            compare_kind:
+              not_alertable: "n'est pas un indicateur avec des alertes disponibles"
+            compare_output:
+              invalid: "n'est pas une métrique valide pour cet indicateur"
+            base:
+              ambiguous_right_branch: "doit avoir soit un seuil soit une série de comparaison, pas les deux"
+              missing_right_branch: "doit avoir soit un seuil soit une série de comparaison"
+    attributes:
+      screener_criteria:
+        indicator_kind: "Indicateur"
+        output: "Métrique"
+        comparator: "Condition"
+        threshold: "Seuil"
+        compare_kind: "Indicateur de comparaison"
+        compare_output: "Métrique de comparaison"

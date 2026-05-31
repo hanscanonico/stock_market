@@ -18,6 +18,7 @@ export default class extends Controller {
 
   connect() {
     this.#syncKind()
+    this.#syncCompareKind()
     this.#syncRightType()
     // Re-sync after any turbo frame inside the form finishes loading
     // (the asset picker frame load can trigger a controller reconnect)
@@ -30,6 +31,7 @@ export default class extends Controller {
 
   #onFrameLoad = () => {
     this.#syncKind()
+    this.#syncCompareKind()
     this.#syncRightType()
   }
 
