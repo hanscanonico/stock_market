@@ -95,3 +95,6 @@ gem "dockerfile-rails", ">= 1.7", group: :development
 gem "rack-attack"
 gem "resend", "~> 1.3"
 gem "stripe"
+
+gem "sentry-rails"
+gem "sentry-ruby"

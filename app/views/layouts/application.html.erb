@@ -11,6 +11,11 @@
     <% end %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
+    <% if ENV["SENTRY_DSN"].present? %>
+      <meta name="sentry-dsn" content="<%= ENV["SENTRY_DSN"] %>">
+      <meta name="sentry-environment" content="<%= Rails.env %>">
+      <meta name="sentry-release" content="<%= ENV["GIT_COMMIT_SHA"] %>">
+    <% end %>
     <%= yield :head %>
     <%= json_ld({ "@context" => "https://schema.org", "@type" => "Organization", "name" => "VantageLedger", "url" => "https://vantage-ledger.com" }) %>
     <%= json_ld({ "@context" => "https://schema.org", "@type" => "WebSite", "name" => "VantageLedger", "url" => "https://vantage-ledger.com", "potentialAction" => { "@type" => "SearchAction", "target" => "https://vantage-ledger.com/instruments?search={q}", "query-input" => "required name=q" } }) %>

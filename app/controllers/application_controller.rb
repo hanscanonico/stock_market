@@ -8,9 +8,16 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern
 
   before_action :redirect_www
+  before_action :set_sentry_user
   around_action :switch_locale
 
   private
+
+  def set_sentry_user
+    return unless Sentry.initialized?
+
+    Sentry.set_user(id: current_user.id, plan: current_user.plan) if user_signed_in?
+  end
 
   def redirect_www
     return unless Rails.env.production? && request.host == "www.vantage-ledger.com"
