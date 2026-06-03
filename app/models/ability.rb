@@ -4,6 +4,7 @@ class Ability
   include CanCan::Ability
 
   DAILY_SIMULATION_LIMIT = 5
+  FREE_SCREENER_DAILY_LIMIT = 5
   FREE_ALERT_LIMIT = IndicatorAlert::FREE_ALERT_LIMIT
 
   def initialize(user, options = {})
@@ -26,6 +27,7 @@ class Ability
   def grant_registered_abilities(user)
     grant_view_abilities
     can :simulate, :investment
+    can :use_screener, :asset
     can :manage, WatchlistItem, user_id: user.id
     can :manage, Holding, user_id: user.id
     can :manage, IndicatorAlert, user_id: user.id
@@ -48,7 +50,6 @@ class Ability
   def grant_pro_abilities
     can :select_currency, :asset
     can :compare_simulation, :investment
-    can :use_screener, :asset
     IndicatorConfig::REGISTRY.each_value do |config|
       can config.select_ability, :asset if config.select_ability
     end

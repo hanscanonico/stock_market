@@ -45,8 +45,7 @@
     <%= f.label :comparator, t("alerts.form.comparator"), class: "form-label" %>
     <%= f.select :comparator,
                  IndicatorAlert::COMPARATORS.map { |c| [t("alerts.comparators.#{c}"), c] },
-                 { include_blank: t("alerts.form.select_comparator"),
-                   selected: screener.criteria.comparator },
+                 { selected: screener.criteria.comparator.presence || IndicatorAlert::COMPARATORS.first },
                  class: "form-select" %>
   </div>
 
@@ -131,5 +130,5 @@
        data-registry="<%= alert_registry_json(screener.alertable_configs) %>"
        hidden></div>
 
-  <%= f.submit t("screener.form.scan"), class: "btn btn-primary" %>
+  <%= f.submit t("screener.form.scan"), class: "btn btn-primary", disabled: screener_scans_remaining == 0 %>
 <% end %>

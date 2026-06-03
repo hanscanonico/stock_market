@@ -616,6 +616,8 @@ fr:
     select_currency: "La conversion de devise est une fonctionnalité Pro."
     compare_simulation: "La comparaison d'actifs en simulation est une fonctionnalité Pro."
     screener: "Le Screener d'actifs est une fonctionnalité Pro."
+    screener_signup: "Créez un compte gratuit pour utiliser le Screener d'actifs."
+    screener_limit: "Vous avez utilisé vos 5 scans gratuits pour aujourd'hui."
     sma_teaser: "Inscrivez-vous pour accéder aux indicateurs d'analyse technique comme les Moyennes Mobiles."
     sma_upgrade: "Passez à Pro pour choisir n'importe quelle période et afficher plusieurs SMA simultanément."
     ema_teaser: "Inscrivez-vous pour accéder aux indicateurs d'analyse technique comme les Moyennes Mobiles Exponentielles."
@@ -828,7 +830,10 @@ fr:
   screener:
     title: "Screener d'actifs"
     subtitle: "Scannez tous les actifs selon des conditions d'indicateurs."
-    teaser: "Le screener analyse chaque actif de l'univers pour votre condition d'indicateur. Passez à Pro pour y accéder."
+    teaser: "Scannez chaque actif de l'univers selon votre condition d'indicateur."
+    scans_remaining:
+      one: "%{count} scan gratuit restant aujourd'hui"
+      other: "%{count} scans gratuits restants aujourd'hui"
     form:
       category: "Catégorie"
       sort: "Trier par"
@@ -990,6 +995,9 @@ fr:
             output:
               blank: "doit être remplie"
               invalid: "n'est pas une métrique valide pour cet indicateur"
+            comparator:
+              blank: "doit être remplie"
+              inclusion: "n'est pas une condition valide"
             compare_kind:
               not_alertable: "n'est pas un indicateur avec des alertes disponibles"
             compare_output:

@@ -65,3 +65,9 @@ Combine indicators into entry/exit rules, test on historical data, show win-rate
 - Results page: equity curve chart, trade list, summary stats
 - Gate on Pro plan
 - Stretch: save strategies, compare across assets
+
+## 5. BET AGENTS
+- 1 day
+- 1 week
+- 1 month
+- 1 year

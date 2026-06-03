@@ -8,9 +8,15 @@ RSpec.describe "Screeners", type: :request do
 
   describe "GET /screeners" do
     context "when not signed in" do
-      it "redirects to sign in" do
+      it "returns 200 and shows the signup gate" do
         get screeners_path
-        expect(response).to redirect_to(new_user_session_path)
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include(I18n.t("gates.screener_signup"))
+      end
+
+      it "does not show the screener form" do
+        get screeners_path
+        expect(response.body).not_to include('name="indicator_kind"')
       end
     end
 
@@ -22,14 +28,75 @@ RSpec.describe "Screeners", type: :request do
         expect(response).to have_http_status(:ok)
       end
 
-      it "shows the gate notice" do
+      it "shows the screener form" do
         get screeners_path
-        expect(response.body).to include(I18n.t("gates.screener"))
+        expect(response.body).to include('name="indicator_kind"')
       end
 
-      it "does not show the form" do
+      it "shows the remaining scans counter" do
         get screeners_path
-        expect(response.body).not_to include('name="indicator_kind"')
+        expect(response.body).to include(I18n.t("screener.scans_remaining", count: 5))
+      end
+
+      context "with valid screener params" do
+        let!(:stock) { create(:stock) }
+
+        before do
+          20.times do |i|
+            create(:stock_value, asset: stock, date: (25 - i).days.ago, close: 100.0 + (i * 2.0))
+          end
+        end
+
+        it "returns 200 with results" do
+          get screeners_path, params: {
+            indicator_kind: "rsi",
+            period: 14,
+            output: "value",
+            comparator: "is_above",
+            threshold: "1"
+          }
+          expect(response).to have_http_status(:ok)
+        end
+      end
+
+      context "when the daily limit is reached" do
+        before do
+          5.times { create(:screener_usage, user: free_user, scan_date: Date.current) }
+        end
+
+        it "shows the upgrade gate for a new scan" do
+          get screeners_path, params: {
+            indicator_kind: "rsi",
+            period: 14,
+            output: "value",
+            comparator: "is_above",
+            threshold: "1"
+          }
+          expect(CGI.unescapeHTML(response.body)).to include(I18n.t("gates.screener_limit"))
+        end
+
+        it "still returns results for an already-recorded fingerprint" do
+          stock = create(:stock)
+          20.times do |i|
+            create(:stock_value, asset: stock, date: (25 - i).days.ago, close: 100.0 + (i * 2.0))
+          end
+
+          params = {
+            indicator_kind: "rsi",
+            period: 14,
+            output: "value",
+            comparator: "is_above",
+            threshold: "1",
+            category: "all"
+          }
+          fingerprint = Digest::SHA256.hexdigest(
+            ["rsi", 14, {}, "value", "is_above", BigDecimal("1"), nil, nil, nil, "all"].to_json
+          )
+          create(:screener_usage, user: free_user, scan_date: Date.current, fingerprint:)
+
+          get screeners_path, params: params
+          expect(response.body).not_to include(I18n.t("gates.screener_limit"))
+        end
       end
     end
 
@@ -44,6 +111,11 @@ RSpec.describe "Screeners", type: :request do
       it "shows the screener form" do
         get screeners_path
         expect(response.body).to include('name="indicator_kind"')
+      end
+
+      it "does not show a remaining scans counter" do
+        get screeners_path
+        expect(response.body).not_to include("free scan")
       end
 
       context "with valid screener params" do

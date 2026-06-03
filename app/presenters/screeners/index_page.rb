@@ -13,8 +13,8 @@ module Screeners
       @ability = ability
     end
 
-    def locked?
-      @ability.cannot?(:use_screener, :asset)
+    def accessible?
+      @ability.can?(:use_screener, :asset)
     end
 
     def submitted?
@@ -46,11 +46,19 @@ module Screeners
       @matches ||= compute_matches
     end
 
+    def scan_fingerprint
+      @scan_fingerprint ||= Digest::SHA256.hexdigest(
+        [criteria.indicator_kind, criteria.period, criteria.params,
+         criteria.output, criteria.comparator, criteria.threshold,
+         criteria.compare_kind, criteria.compare_period, criteria.compare_output,
+         selected_category].to_json
+      )
+    end
+
     private
 
     def compute_matches
-      # criteria.valid? must be called here — it populates criteria.errors that views read
-      return [] unless submitted? && !locked? && criteria.valid?
+      return [] unless submitted? && accessible? && criteria.valid?
 
       sort_matches(cached_raw_matches)
     end
@@ -62,13 +70,7 @@ module Screeners
     end
 
     def scan_cache_key
-      fingerprint = Digest::SHA256.hexdigest(
-        [criteria.indicator_kind, criteria.period, criteria.params,
-         criteria.output, criteria.comparator, criteria.threshold,
-         criteria.compare_kind, criteria.compare_period, criteria.compare_output,
-         selected_category].to_json
-      )
-      "screener/scan/#{fingerprint}"
+      "screener/scan/#{scan_fingerprint}"
     end
 
     def build_asset_scope

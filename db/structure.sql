@@ -416,6 +416,39 @@ CREATE TABLE public.schema_migrations (
 
 
 --
+-- Name: screener_usages; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.screener_usages (
+    id bigint NOT NULL,
+    user_id bigint NOT NULL,
+    scan_date date NOT NULL,
+    fingerprint character varying NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: screener_usages_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.screener_usages_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: screener_usages_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.screener_usages_id_seq OWNED BY public.screener_usages.id;
+
+
+--
 -- Name: stocks; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -635,6 +668,13 @@ ALTER TABLE ONLY public.interest_rates ALTER COLUMN id SET DEFAULT nextval('publ
 
 
 --
+-- Name: screener_usages id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.screener_usages ALTER COLUMN id SET DEFAULT nextval('public.screener_usages_id_seq'::regclass);
+
+
+--
 -- Name: stocks id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -764,6 +804,14 @@ ALTER TABLE ONLY public.interest_rates
 
 ALTER TABLE ONLY public.schema_migrations
     ADD CONSTRAINT schema_migrations_pkey PRIMARY KEY (version);
+
+
+--
+-- Name: screener_usages screener_usages_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.screener_usages
+    ADD CONSTRAINT screener_usages_pkey PRIMARY KEY (id);
 
 
 --
@@ -911,6 +959,20 @@ CREATE INDEX index_indicator_alerts_on_user_id_and_active ON public.indicator_al
 
 
 --
+-- Name: index_screener_usages_on_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_screener_usages_on_user_id ON public.screener_usages USING btree (user_id);
+
+
+--
+-- Name: index_screener_usages_on_user_id_and_scan_date_and_fingerprint; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_screener_usages_on_user_id_and_scan_date_and_fingerprint ON public.screener_usages USING btree (user_id, scan_date, fingerprint);
+
+
+--
 -- Name: index_user_chart_preferences_on_asset_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1019,6 +1081,14 @@ ALTER TABLE ONLY public.asset_values
 
 
 --
+-- Name: screener_usages fk_rails_48fdb09c11; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.screener_usages
+    ADD CONSTRAINT fk_rails_48fdb09c11 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
 -- Name: watchlist_items fk_rails_4ca66e42c4; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1073,6 +1143,7 @@ ALTER TABLE ONLY public.user_chart_preferences
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260601181415'),
 ('20260530204827'),
 ('20260524000001'),
 ('20260510000007'),

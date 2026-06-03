@@ -1,11 +1,19 @@
 # frozen_string_literal: true
 
 class ScreenersController < ApplicationController
-  before_action :authenticate_user!
+  include ScreenerTracking
 
   def index
     @screener = Screeners::IndexPage.build(params: screener_params, ability: current_ability)
-    @pagy, @results = pagy(@screener.matches) if @screener.submitted? && !@screener.locked?
+
+    return unless @screener.submitted? && @screener.accessible?
+
+    if @screener.criteria.valid? && !screener_scan_allowed?(@screener.scan_fingerprint)
+      @scan_limit_reached = true
+    else
+      @pagy, @results = pagy(@screener.matches)
+      record_screener_scan(@screener.scan_fingerprint) if @screener.criteria.valid?
+    end
   end
 
   private
