@@ -78,6 +78,27 @@ RSpec.describe "Indicator Alerts", type: :system, js: true do
     end
   end
 
+  describe "guest visitor" do
+    before do
+      Capybara.reset_sessions!
+      visit indicator_alerts_path
+    end
+
+    it "sees the Alerts nav link" do
+      within ".navbar-nav" do
+        expect(page).to have_link(I18n.t("nav.alerts"))
+      end
+    end
+
+    it "shows the signup CTA" do
+      expect(page).to have_content(I18n.t("gates.alerts_signup"))
+    end
+
+    it "does not show the New Alert button" do
+      expect(page).not_to have_link(I18n.t("alerts.index.new_alert"))
+    end
+  end
+
   describe "free quota enforcement" do
     before { create(:indicator_alert, user: user, asset: stock) }
 

@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 class HoldingsController < ApplicationController
-  before_action :authenticate_user!
+  before_action :authenticate_user!, except: %i[index]
   before_action :set_holding, only: %i[edit update destroy]
 
   def index
+    return unless user_signed_in?
+
     all_holdings = current_user.holdings.includes(:asset).load
     @held_currencies = all_holdings.map(&:currency).uniq.sort
     @selectable_currencies = Currencies::AvailableTargetsService.spot(currencies: @held_currencies)

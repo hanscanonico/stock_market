@@ -45,6 +45,12 @@ en:
       investir-100-euros-mois-bitcoin:
         title: "What if I Had Invested $100/Month in Bitcoin? DCA Simulation"
         description: "See what you would have earned investing $100 per month in Bitcoin since 2015. Real-data Bitcoin DCA simulation."
+    portfolio:
+      title: "Portfolio Tracker — VantageLedger"
+      description: "Track your stock, crypto, and ETF holdings in one place. Monitor gains, losses, and portfolio allocation."
+    alerts:
+      title: "Indicator Alerts — VantageLedger"
+      description: "Set automated alerts on technical indicators like RSI, MACD, and moving averages. Get notified when your conditions are met."
     screener:
       title: "Asset Screener — VantageLedger"
       description: "Scan all assets for indicator conditions."
@@ -83,6 +89,9 @@ en:
   portfolio:
     title: "My Portfolio"
     empty: "No holdings yet. Add your first position to track your portfolio."
+    guest:
+      heading: "Portfolio Tracker"
+      intro: "Track all your stock, crypto, ETF, and other asset holdings in one place. Monitor your gains, losses, cost basis, and portfolio allocation across currencies."
     new:
       title: "Add Holding"
     edit:
@@ -599,6 +608,8 @@ en:
     history_limited: "Guest access is limited to 1 year of history."
     compare_chart: "Sign up to compare assets."
     screener: "The Asset Screener is a Pro feature."
+    portfolio_signup: "Create a free account to track your portfolio."
+    alerts_signup: "Create a free account to set up indicator alerts."
     screener_signup: "Create a free account to use the Asset Screener."
     screener_limit: "You've used your 5 free scans for today."
     select_currency: "Currency conversion is a Pro feature."
@@ -813,6 +824,9 @@ en:
         back: "← Back to sign in"
 
   alerts:
+    guest:
+      heading: "Indicator Alerts"
+      intro: "Get notified by email when technical indicators hit your target conditions. Set alerts on RSI, MACD, moving averages, Bollinger Bands, and more — across stocks, crypto, ETFs, and other assets."
     index:
       title: "My Alerts"
       description: "Manage your indicator alerts."

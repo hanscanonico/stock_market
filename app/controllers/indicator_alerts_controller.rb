@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 class IndicatorAlertsController < ApplicationController
-  before_action :authenticate_user!
+  before_action :authenticate_user!, except: %i[index]
   before_action :set_alert, only: %i[destroy toggle]
 
   def index
+    return unless user_signed_in?
+
     @pagy, @indicator_alerts = pagy(
       current_user.indicator_alerts.includes(:asset).order(created_at: :desc)
     )

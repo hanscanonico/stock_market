@@ -11,14 +11,26 @@ RSpec.describe "Portfolio", type: :system do
   let(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
 
   describe "guest user" do
-    it "does not see portfolio link in navbar" do
+    it "sees the Portfolio nav link" do
       visit root_path
-      expect(page).not_to have_link(I18n.t("nav.portfolio"))
+      within ".navbar-nav" do
+        expect(page).to have_link(I18n.t("nav.portfolio"))
+      end
     end
 
-    it "is redirected to sign-in page for /holdings" do
+    it "shows the signup CTA on /holdings" do
       visit holdings_path
-      expect(page).to have_current_path(new_user_session_path)
+      expect(page).to have_content(I18n.t("gates.portfolio_signup"))
+    end
+
+    it "does not show the holdings table" do
+      visit holdings_path
+      expect(page).not_to have_selector("table.assets-table")
+    end
+
+    it "does not show the Add button" do
+      visit holdings_path
+      expect(page).not_to have_link(I18n.t("portfolio.actions.add"))
     end
   end
 

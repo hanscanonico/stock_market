@@ -45,6 +45,12 @@ fr:
       investir-100-euros-mois-bitcoin:
         title: "Et si j'avais investi 100€/mois dans le Bitcoin ? Simulation DCA"
         description: "Calculez ce que vous auriez gagné en investissant 100€ par mois dans le Bitcoin depuis 2015. Simulation DCA Bitcoin avec données réelles."
+    portfolio:
+      title: "Suivi de Portefeuille — VantageLedger"
+      description: "Suivez vos actions, crypto et ETF en un seul endroit. Surveillez vos gains, pertes et allocation de portefeuille."
+    alerts:
+      title: "Alertes sur Indicateurs — VantageLedger"
+      description: "Configurez des alertes automatiques sur des indicateurs techniques comme le RSI, le MACD et les moyennes mobiles."
     screener:
       title: "Screener d'actifs — VantageLedger"
       description: "Scannez tous les actifs selon des conditions d'indicateurs."
@@ -126,6 +132,9 @@ fr:
   portfolio:
     title: "Mon portefeuille"
     empty: "Aucune position pour l'instant. Ajoutez votre première position pour suivre votre portefeuille."
+    guest:
+      heading: "Suivi de Portefeuille"
+      intro: "Suivez l'ensemble de vos positions en actions, crypto, ETF et autres actifs en un seul endroit. Surveillez vos gains, pertes, prix de revient et allocation par catégorie."
     new:
       title: "Ajouter une position"
     edit:
@@ -616,6 +625,8 @@ fr:
     select_currency: "La conversion de devise est une fonctionnalité Pro."
     compare_simulation: "La comparaison d'actifs en simulation est une fonctionnalité Pro."
     screener: "Le Screener d'actifs est une fonctionnalité Pro."
+    portfolio_signup: "Créez un compte gratuit pour suivre votre portefeuille."
+    alerts_signup: "Créez un compte gratuit pour configurer des alertes sur indicateurs."
     screener_signup: "Créez un compte gratuit pour utiliser le Screener d'actifs."
     screener_limit: "Vous avez utilisé vos 5 scans gratuits pour aujourd'hui."
     sma_teaser: "Inscrivez-vous pour accéder aux indicateurs d'analyse technique comme les Moyennes Mobiles."
@@ -856,6 +867,9 @@ fr:
       invalid: "Veuillez corriger les erreurs du formulaire avant de lancer le scan."
 
   alerts:
+    guest:
+      heading: "Alertes sur Indicateurs"
+      intro: "Recevez des notifications par e-mail lorsque des indicateurs techniques atteignent vos conditions cibles. Configurez des alertes sur le RSI, le MACD, les moyennes mobiles, les Bandes de Bollinger et bien plus encore."
     index:
       title: "Mes alertes"
       description: "Gérez vos alertes d'indicateurs."
