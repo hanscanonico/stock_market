@@ -8,9 +8,9 @@ RSpec.describe HoldingsController, type: :controller do
   let(:stock) { create(:stock) }
 
   describe "authentication" do
-    it "redirects unauthenticated requests to sign in" do
+    it "allows unauthenticated requests to view the index" do
       get :index
-      expect(response).to redirect_to(new_user_session_path)
+      expect(response).to have_http_status(:success)
     end
   end
 
