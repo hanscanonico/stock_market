@@ -15,10 +15,12 @@ RSpec.describe Arena::AgentPage do
   end
 
   describe "#current_value" do
-    it "returns nil when the agent has no open round" do
-      agent = create(:arena_agent)
-      page = described_class.build(slug: agent.slug)
-      expect(page.current_value).to be_nil
+    context "with no open round" do
+      it "returns nil" do
+        agent = create(:arena_agent)
+        page = described_class.build(slug: agent.slug)
+        expect(page.current_value).to be_nil
+      end
     end
 
     context "with no asset values in the database" do
@@ -43,10 +45,12 @@ RSpec.describe Arena::AgentPage do
   end
 
   describe "#positions" do
-    it "returns an empty array when the agent has no open round" do
-      agent = create(:arena_agent)
-      page = described_class.build(slug: agent.slug)
-      expect(page.positions).to eq([])
+    context "with no open round" do
+      it "returns an empty array" do
+        agent = create(:arena_agent)
+        page = described_class.build(slug: agent.slug)
+        expect(page.positions).to eq([])
+      end
     end
 
     context "with no asset values in the database" do
@@ -77,17 +81,19 @@ RSpec.describe Arena::AgentPage do
       expect(row[:position]).to eq(position)
     end
 
-    it "sets unrealized_pnl to nil when the asset has no price data" do
-      agent = create(:arena_agent)
-      # Another asset gives @latest a non-nil date, but NOPX has no values.
-      other = create(:stock, symbol: "ANCHOR", currency: "USD")
-      create(:stock_value, asset: other, date: Date.current, base_price: 10)
-      stock = create(:stock, symbol: "NOPX", currency: "USD")
-      round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
-      create(:arena_position, round: round, asset: stock, shares: 5, entry_price: 50)
+    context "with no price data for the asset" do
+      it "sets unrealized_pnl to nil" do
+        agent = create(:arena_agent)
+        # Another asset gives @latest a non-nil date, but NOPX has no values.
+        other = create(:stock, symbol: "ANCHOR", currency: "USD")
+        create(:stock_value, asset: other, date: Date.current, base_price: 10)
+        stock = create(:stock, symbol: "NOPX", currency: "USD")
+        round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
+        create(:arena_position, round: round, asset: stock, shares: 5, entry_price: 50)
 
-      rows = described_class.build(slug: agent.slug).positions
-      expect(rows.first[:unrealized_pnl]).to be_nil
+        rows = described_class.build(slug: agent.slug).positions
+        expect(rows.first[:unrealized_pnl]).to be_nil
+      end
     end
   end
 end
