@@ -19,6 +19,7 @@
           <th><%= t("arena.table.rank") %></th>
           <th><%= t("arena.table.agent") %></th>
           <th><%= t("arena.table.return") %></th>
+          <th><%= t("arena.table.portfolio_value") %></th>
           <th><%= t("arena.table.wins") %></th>
           <th><%= t("arena.table.avg_return") %></th>
           <th><%= t("arena.table.fees") %></th>
@@ -29,10 +30,11 @@
         <% leaderboard.rows.each do |row| %>
           <tr class="asset-table-row">
             <td class="font-mono"><%= row[:rank] %></td>
-            <td class="font-semibold"><%= row[:agent].name %></td>
+            <td class="font-semibold"><%= link_to row[:agent].name, alpha_arena_agent_path(row[:agent].slug), data: { turbo_frame: "_top" } %></td>
             <td class="font-mono text-sm <%= arena_return_class(row[:current_return]) %>">
               <%= row[:current_return] ? number_to_percentage(row[:current_return], precision: 2) : "—" %>
             </td>
+            <td class="font-mono text-sm"><%= row[:current_value] ? number_to_currency(row[:current_value]) : "—" %></td>
             <td class="font-mono text-sm"><%= row[:wins] %></td>
             <td class="font-mono text-sm">
               <%= row[:avg_return] ? number_to_percentage(row[:avg_return], precision: 2) : "—" %>

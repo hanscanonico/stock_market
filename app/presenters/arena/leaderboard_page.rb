@@ -40,10 +40,12 @@ module Arena
 
     def row_for(agent)
       round = agent.current_round
+      value = portfolio_value(round)
       {
         agent: agent,
         label: Arena::StrategyRegistry.label_for(agent.strategy_key),
-        current_return: current_return(round),
+        current_value: value,
+        current_return: return_pct(round, value),
         wins: agent.wins,
         avg_return: agent.average_return&.to_f&.round(2),
         fees_paid: round&.fees_paid,
@@ -51,10 +53,15 @@ module Arena
       }
     end
 
-    def current_return(round)
-      return nil if round.nil? || round.starting_cash.to_d.zero? || latest_date.nil?
+    def portfolio_value(round)
+      return nil if round.nil? || latest_date.nil?
 
-      value = Arena::ValuationService.call(round: round, on: latest_date)
+      Arena::ValuationService.call(round: round, on: latest_date)
+    end
+
+    def return_pct(round, value)
+      return nil if value.nil? || round.starting_cash.to_d.zero?
+
       ((value - round.starting_cash) / round.starting_cash * 100).to_f.round(2)
     end
 

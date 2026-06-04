@@ -1,0 +1,38 @@
+# frozen_string_literal: true
+
+module Arena
+  # Read-side view model for an individual agent's detail page. Exposes the
+  # agent's current open round, total portfolio value, and a per-position breakdown
+  # with current prices and unrealized P&L.
+  class AgentPage
+    def self.build(slug:)
+      agent = Arena::Agent.active.find_by!(slug: slug)
+      new(agent: agent)
+    end
+
+    def initialize(agent:)
+      @agent  = agent
+      @round  = agent.current_round
+      @latest = Assets::Value.maximum(:date)
+    end
+
+    attr_reader :agent, :round
+
+    def current_value
+      return nil unless @round && @latest
+
+      @current_value ||= Arena::ValuationService.call(round: @round, on: @latest)
+    end
+
+    def positions
+      return [] unless @round && @latest
+
+      @positions ||= @round.positions.status_open.includes(:asset).map do |pos|
+        close = Assets::Value.where(asset_id: pos.asset_id, date: ..@latest)
+                             .order(date: :desc).first&.close
+        pnl = close ? (close - pos.entry_price) * pos.shares : nil
+        { position: pos, asset: pos.asset, current_price: close, unrealized_pnl: pnl }
+      end
+    end
+  end
+end

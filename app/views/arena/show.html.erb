@@ -1,0 +1,76 @@
+<% set_seo(title: "#{@agent_page.agent.name} — Alpha Arena | VantageLedger", description: t("seo.alpha_arena.description"), canonical: alpha_arena_agent_path(@agent_page.agent.slug), noindex: false) %>
+
+<div class="container mt-6">
+  <div class="mb-4">
+    <%= link_to t("arena.agent.back"), alpha_arena_path, class: "text-sm text-muted" %>
+  </div>
+
+  <div class="flex flex-between mb-6">
+    <div>
+      <h1 class="text-2xl font-bold"><%= @agent_page.agent.name %></h1>
+      <span class="badge badge-info mt-1"><%= t("arena.horizons.#{@agent_page.agent.horizon}") %></span>
+    </div>
+  </div>
+
+  <% if @agent_page.round %>
+    <div class="grid grid-4 gap-4 mb-6">
+      <div class="card p-4">
+        <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.agent.started") %></div>
+        <div class="font-mono font-semibold"><%= l(@agent_page.round.started_on, format: :short) %></div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.agent.ends") %></div>
+        <div class="font-mono font-semibold"><%= l(@agent_page.round.ends_on, format: :short) %></div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.agent.portfolio_value") %></div>
+        <div class="font-mono font-semibold">
+          <%= @agent_page.current_value ? number_to_currency(@agent_page.current_value) : "—" %>
+        </div>
+      </div>
+      <div class="card p-4">
+        <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.agent.cash_balance") %></div>
+        <div class="font-mono font-semibold"><%= number_to_currency(@agent_page.round.cash_balance) %></div>
+      </div>
+    </div>
+
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.agent.positions") %></h2>
+
+    <% if @agent_page.positions.empty? %>
+      <p class="text-muted"><%= t("arena.agent.no_positions") %></p>
+    <% else %>
+      <div class="assets-table-container">
+        <table class="assets-table">
+          <thead>
+            <tr>
+              <th><%= t("assets.index.table.symbol") %></th>
+              <th><%= t("assets.index.table.name") %></th>
+              <th class="text-right"><%= t("arena.agent.entry_price") %></th>
+              <th class="text-right"><%= t("arena.agent.current_price") %></th>
+              <th class="text-right"><%= t("arena.agent.unrealized_pnl") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @agent_page.positions.each do |row| %>
+              <tr class="asset-table-row">
+                <td class="font-mono font-semibold">
+                  <%= link_to row[:asset].symbol, instrument_path(symbol: row[:asset].symbol) %>
+                </td>
+                <td class="text-sm"><%= row[:asset].name %></td>
+                <td class="font-mono text-sm text-right"><%= number_to_currency(row[:position].entry_price) %></td>
+                <td class="font-mono text-sm text-right">
+                  <%= row[:current_price] ? number_to_currency(row[:current_price]) : "—" %>
+                </td>
+                <td class="font-mono text-sm text-right <%= arena_return_class(row[:unrealized_pnl]&.to_f) %>">
+                  <%= row[:unrealized_pnl] ? number_to_currency(row[:unrealized_pnl]) : "—" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+  <% else %>
+    <p class="text-muted"><%= t("arena.empty") %></p>
+  <% end %>
+</div>
