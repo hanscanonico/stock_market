@@ -1,0 +1,39 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Arena::LeaderboardPage do
+  describe "#selected_horizon" do
+    it "defaults to the day horizon" do
+      expect(described_class.build(params: {}).selected_horizon).to eq("day")
+    end
+
+    it "falls back to the day horizon for an invalid value" do
+      expect(described_class.build(params: { horizon: "decade" }).selected_horizon).to eq("day")
+    end
+  end
+
+  describe "#rows" do
+    it "ranks agents of the selected horizon by live unrealized return" do
+      winner = create(:arena_agent, horizon: "day", name: "Winner")
+      loser  = create(:arena_agent, horizon: "day", name: "Loser")
+      create(:arena_agent, horizon: "week", name: "Weekly")
+
+      up = create(:stock, symbol: "UP", currency: "USD")
+      create(:stock_value, asset: up, date: Date.current, base_price: 110)
+      down = create(:stock, symbol: "DOWN", currency: "USD")
+      create(:stock_value, asset: down, date: Date.current, base_price: 90)
+
+      win_round = create(:arena_round, agent: winner, cash_balance: 0, starting_cash: 100_000)
+      create(:arena_position, round: win_round, asset: up, shares: 1000)    # 110_000 → +10%
+      lose_round = create(:arena_round, agent: loser, cash_balance: 0, starting_cash: 100_000)
+      create(:arena_position, round: lose_round, asset: down, shares: 1000) # 90_000 → -10%
+
+      page = described_class.build(params: { horizon: "day" })
+
+      expect(page.rows.pluck(:agent)).to eq([winner, loser])
+      expect(page.rows.first[:rank]).to eq(1)
+      expect(page.rows.first[:current_return]).to eq(10.0)
+    end
+  end
+end

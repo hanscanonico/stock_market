@@ -1,0 +1,42 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Arena::DailyJob do
+  def stock_with_history(symbol, closes, start_date)
+    asset = create(:stock, symbol: symbol)
+    closes.each_with_index do |close, i|
+      create(:stock_value, asset: asset, date: start_date + i.days, base_price: close)
+    end
+    asset
+  end
+
+  let(:day1) { Date.current - 1 }
+
+  it "opens a round and allocates on the first run" do
+    3.times { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }
+    agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 2 })
+
+    described_class.perform_now
+
+    round = agent.reload.current_round
+    expect(round.started_on).to eq(day1)
+    expect(round.positions.status_open.count).to eq(2)
+  end
+
+  context "when the day advances" do
+    it "settles the previous round and opens a fresh one" do
+      assets = Array.new(3) { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }
+      agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 2 })
+      described_class.perform_now # opens the day1 round
+
+      assets.each { |asset| create(:stock_value, asset: asset, date: Date.current, base_price: 130) }
+      described_class.perform_now # settles day1, opens today's round
+
+      settled = agent.rounds.where(status: "settled")
+      expect(settled.count).to eq(1)
+      expect(settled.first.rank).to eq(1)
+      expect(agent.current_round.started_on).to eq(Date.current)
+    end
+  end
+end

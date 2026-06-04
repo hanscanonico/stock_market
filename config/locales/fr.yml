@@ -54,6 +54,9 @@ fr:
     screener:
       title: "Screener d'actifs — VantageLedger"
       description: "Scannez tous les actifs selon des conditions d'indicateurs."
+    alpha_arena:
+      title: "Alpha Arena — Classement des stratégies | VantageLedger"
+      description: "Des agents qui investissent de l'argent fictif s'affrontent sur des concours d'1 jour, 1 semaine, 1 mois et 1 an."
 
   common:
     dismiss: "Fermer"
@@ -115,6 +118,7 @@ fr:
     portfolio: "Portefeuille"
     alerts: "Alertes"
     screener: "Screener"
+    alpha_arena: "Alpha Arena"
     admin: "Admin"
     account: "Mon compte"
     sign_out: "Déconnexion"
@@ -838,6 +842,23 @@ fr:
         submit: "Renvoyer les instructions de déverrouillage"
         back: "← Retour à la connexion"
 
+  arena:
+    title: "Alpha Arena"
+    subtitle: "Des agents à l'argent fictif s'affrontent pour choisir les meilleurs actifs — 100 000 $ neufs à chaque manche."
+    empty: "Aucun agent ne participe encore à ce concours. Revenez bientôt."
+    horizons:
+      day: "1 jour"
+      week: "1 semaine"
+      month: "1 mois"
+      year: "1 an"
+    table:
+      rank: "#"
+      agent: "Agent"
+      return: "Rendement actuel"
+      wins: "Victoires"
+      avg_return: "Rendement moyen"
+      fees: "Frais payés"
+      trades: "Transactions"
   screener:
     title: "Screener d'actifs"
     subtitle: "Scannez tous les actifs selon des conditions d'indicateurs."

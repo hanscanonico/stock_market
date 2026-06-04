@@ -75,6 +75,9 @@ production:
   evaluate_indicator_alerts:
     class: EvaluateIndicatorAlertsJob
     schedule: "0 7 * * *"
+  alpha_arena_daily:
+    class: Arena::DailyJob
+    schedule: "0 6 * * *"
   clear_solid_queue_finished_jobs:
     command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
     schedule: every hour at minute 12

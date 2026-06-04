@@ -33,6 +33,157 @@ CREATE TABLE public.ar_internal_metadata (
 
 
 --
+-- Name: arena_agents; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.arena_agents (
+    id bigint NOT NULL,
+    name character varying NOT NULL,
+    slug character varying NOT NULL,
+    strategy_key character varying NOT NULL,
+    horizon character varying NOT NULL,
+    config jsonb DEFAULT '{}'::jsonb NOT NULL,
+    user_id bigint,
+    active boolean DEFAULT true NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: arena_agents_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.arena_agents_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: arena_agents_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.arena_agents_id_seq OWNED BY public.arena_agents.id;
+
+
+--
+-- Name: arena_positions; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.arena_positions (
+    id bigint NOT NULL,
+    arena_round_id bigint NOT NULL,
+    asset_id bigint NOT NULL,
+    shares numeric(18,8) NOT NULL,
+    entry_price numeric(14,4) NOT NULL,
+    entry_date date NOT NULL,
+    exit_price numeric(14,4),
+    exit_date date,
+    weight numeric(6,4),
+    status character varying DEFAULT 'open'::character varying NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: arena_positions_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.arena_positions_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: arena_positions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.arena_positions_id_seq OWNED BY public.arena_positions.id;
+
+
+--
+-- Name: arena_rounds; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.arena_rounds (
+    id bigint NOT NULL,
+    arena_agent_id bigint NOT NULL,
+    horizon character varying NOT NULL,
+    started_on date NOT NULL,
+    ends_on date NOT NULL,
+    starting_cash numeric(18,2) DEFAULT 100000.0 NOT NULL,
+    cash_balance numeric(18,2),
+    final_value numeric(18,2),
+    return_pct numeric(9,4),
+    fees_paid numeric(18,2) DEFAULT 0.0 NOT NULL,
+    trades_count integer DEFAULT 0 NOT NULL,
+    rank integer,
+    status character varying DEFAULT 'open'::character varying NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: arena_rounds_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.arena_rounds_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: arena_rounds_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.arena_rounds_id_seq OWNED BY public.arena_rounds.id;
+
+
+--
+-- Name: arena_snapshots; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.arena_snapshots (
+    id bigint NOT NULL,
+    arena_round_id bigint NOT NULL,
+    date date NOT NULL,
+    total_value numeric(18,2) NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: arena_snapshots_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.arena_snapshots_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: arena_snapshots_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.arena_snapshots_id_seq OWNED BY public.arena_snapshots.id;
+
+
+--
 -- Name: asset_values; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -591,6 +742,34 @@ ALTER SEQUENCE public.watchlist_items_id_seq OWNED BY public.watchlist_items.id;
 
 
 --
+-- Name: arena_agents id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_agents ALTER COLUMN id SET DEFAULT nextval('public.arena_agents_id_seq'::regclass);
+
+
+--
+-- Name: arena_positions id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_positions ALTER COLUMN id SET DEFAULT nextval('public.arena_positions_id_seq'::regclass);
+
+
+--
+-- Name: arena_rounds id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_rounds ALTER COLUMN id SET DEFAULT nextval('public.arena_rounds_id_seq'::regclass);
+
+
+--
+-- Name: arena_snapshots id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_snapshots ALTER COLUMN id SET DEFAULT nextval('public.arena_snapshots_id_seq'::regclass);
+
+
+--
 -- Name: asset_values id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -708,6 +887,38 @@ ALTER TABLE ONLY public.watchlist_items ALTER COLUMN id SET DEFAULT nextval('pub
 
 ALTER TABLE ONLY public.ar_internal_metadata
     ADD CONSTRAINT ar_internal_metadata_pkey PRIMARY KEY (key);
+
+
+--
+-- Name: arena_agents arena_agents_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_agents
+    ADD CONSTRAINT arena_agents_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: arena_positions arena_positions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_positions
+    ADD CONSTRAINT arena_positions_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: arena_rounds arena_rounds_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_rounds
+    ADD CONSTRAINT arena_rounds_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: arena_snapshots arena_snapshots_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_snapshots
+    ADD CONSTRAINT arena_snapshots_pkey PRIMARY KEY (id);
 
 
 --
@@ -844,6 +1055,76 @@ ALTER TABLE ONLY public.users
 
 ALTER TABLE ONLY public.watchlist_items
     ADD CONSTRAINT watchlist_items_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: index_arena_agents_on_horizon_and_active; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_agents_on_horizon_and_active ON public.arena_agents USING btree (horizon, active);
+
+
+--
+-- Name: index_arena_agents_on_slug; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_arena_agents_on_slug ON public.arena_agents USING btree (slug);
+
+
+--
+-- Name: index_arena_agents_on_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_agents_on_user_id ON public.arena_agents USING btree (user_id);
+
+
+--
+-- Name: index_arena_positions_on_arena_round_id_and_status; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_positions_on_arena_round_id_and_status ON public.arena_positions USING btree (arena_round_id, status);
+
+
+--
+-- Name: index_arena_positions_on_asset_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_positions_on_asset_id ON public.arena_positions USING btree (asset_id);
+
+
+--
+-- Name: index_arena_rounds_on_arena_agent_id_and_started_on; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_rounds_on_arena_agent_id_and_started_on ON public.arena_rounds USING btree (arena_agent_id, started_on);
+
+
+--
+-- Name: index_arena_rounds_on_horizon_and_started_on_and_return_pct; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_rounds_on_horizon_and_started_on_and_return_pct ON public.arena_rounds USING btree (horizon, started_on, return_pct);
+
+
+--
+-- Name: index_arena_rounds_on_horizon_and_status_and_ends_on; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_rounds_on_horizon_and_status_and_ends_on ON public.arena_rounds USING btree (horizon, status, ends_on);
+
+
+--
+-- Name: index_arena_rounds_one_open_per_agent; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_arena_rounds_one_open_per_agent ON public.arena_rounds USING btree (arena_agent_id) WHERE ((status)::text = 'open'::text);
+
+
+--
+-- Name: index_arena_snapshots_on_arena_round_id_and_date; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_arena_snapshots_on_arena_round_id_and_date ON public.arena_snapshots USING btree (arena_round_id, date);
 
 
 --
@@ -1065,6 +1346,14 @@ ALTER TABLE ONLY public.watchlist_items
 
 
 --
+-- Name: arena_agents fk_rails_0fccb092b4; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_agents
+    ADD CONSTRAINT fk_rails_0fccb092b4 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
 -- Name: holdings fk_rails_24b029f138; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1097,11 +1386,43 @@ ALTER TABLE ONLY public.watchlist_items
 
 
 --
+-- Name: arena_rounds fk_rails_4d10d7688b; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_rounds
+    ADD CONSTRAINT fk_rails_4d10d7688b FOREIGN KEY (arena_agent_id) REFERENCES public.arena_agents(id);
+
+
+--
+-- Name: arena_positions fk_rails_5a984efe78; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_positions
+    ADD CONSTRAINT fk_rails_5a984efe78 FOREIGN KEY (asset_id) REFERENCES public.assets(id);
+
+
+--
 -- Name: user_chart_preferences fk_rails_5ebe82fd50; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.user_chart_preferences
     ADD CONSTRAINT fk_rails_5ebe82fd50 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
+-- Name: arena_snapshots fk_rails_64ac153d44; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_snapshots
+    ADD CONSTRAINT fk_rails_64ac153d44 FOREIGN KEY (arena_round_id) REFERENCES public.arena_rounds(id);
+
+
+--
+-- Name: arena_positions fk_rails_76100eedb9; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_positions
+    ADD CONSTRAINT fk_rails_76100eedb9 FOREIGN KEY (arena_round_id) REFERENCES public.arena_rounds(id);
 
 
 --
@@ -1143,6 +1464,10 @@ ALTER TABLE ONLY public.user_chart_preferences
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260603000004'),
+('20260603000003'),
+('20260603000002'),
+('20260603000001'),
 ('20260601181415'),
 ('20260530204827'),
 ('20260524000001'),

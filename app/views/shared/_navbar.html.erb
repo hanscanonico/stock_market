@@ -13,6 +13,7 @@
         <%= nav_link_to t("nav.portfolio"), holdings_path, active: request.path.start_with?(holdings_path) %>
         <%= nav_link_to t("nav.alerts"), indicator_alerts_path, active: request.path.start_with?(indicator_alerts_path) %>
         <%= nav_link_to t("nav.screener"), screeners_path, active: request.path.start_with?(screeners_path) %>
+        <%= nav_link_to t("nav.alpha_arena"), alpha_arena_path, active: request.path.start_with?(alpha_arena_path) %>
         <% if user_signed_in? %>
           <%= nav_link_to t("nav.watchlist"), watchlist_path, active: request.path == watchlist_path %>
         <% end %>

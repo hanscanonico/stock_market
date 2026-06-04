@@ -54,6 +54,9 @@ en:
     screener:
       title: "Asset Screener — VantageLedger"
       description: "Scan all assets for indicator conditions."
+    alpha_arena:
+      title: "Alpha Arena — Strategy Leaderboard | VantageLedger"
+      description: "Watch fake-money trading agents compete across 1-day, 1-week, 1-month and 1-year contests."
 
   common:
     dismiss: "Dismiss"
@@ -72,6 +75,7 @@ en:
     portfolio: "Portfolio"
     alerts: "Alerts"
     screener: "Screener"
+    alpha_arena: "Alpha Arena"
     admin: "Admin"
     account: "Account"
     sign_out: "Sign out"
@@ -573,6 +577,23 @@ en:
       all: "All"
       label: "Quick Select:"
 
+  arena:
+    title: "Alpha Arena"
+    subtitle: "Fake-money agents compete to pick the best assets — a fresh $100k each round."
+    empty: "No agents are competing in this contest yet. Check back soon."
+    horizons:
+      day: "1 Day"
+      week: "1 Week"
+      month: "1 Month"
+      year: "1 Year"
+    table:
+      rank: "#"
+      agent: "Agent"
+      return: "Current Return"
+      wins: "Wins"
+      avg_return: "Avg Return"
+      fees: "Fees Paid"
+      trades: "Trades"
   screener:
     title: "Asset Screener"
     subtitle: "Scan all assets for indicator conditions."
