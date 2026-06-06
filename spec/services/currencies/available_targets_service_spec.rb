@@ -223,6 +223,30 @@ RSpec.describe Currencies::AvailableTargetsService do
       expect(result).to include("USD")
     end
 
+    context "N+1 queries" do
+      before do
+        [5, 3, 1].each do |n|
+          fx_value(asset: eur_fx, date: n.days.ago.to_date)
+          fx_value(asset: gbp_fx, date: n.days.ago.to_date, close: 1.27)
+        end
+      end
+
+      it "does not fire a separate SELECT assets.* query per FX pair during coverage checks" do
+        reverse_lookups = []
+        subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, payload|
+          if payload[:sql].match?(/SELECT "assets"\.\* FROM "assets" WHERE "assets"\."assetable_id"/)
+            reverse_lookups << payload[:sql]
+          end
+        end
+        begin
+          described_class.with_coverage(sources: [{ currency: "USD", asset_values: asset_values }])
+        ensure
+          ActiveSupport::Notifications.unsubscribe(subscriber)
+        end
+        expect(reverse_lookups).to be_empty
+      end
+    end
+
     it "returns a sorted array" do
       fx_value(asset: eur_fx, date: 5.days.ago.to_date)
       fx_value(asset: eur_fx, date: 1.day.ago.to_date)

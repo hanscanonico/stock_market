@@ -160,6 +160,59 @@ RSpec.describe Currencies::ConverterService do
     end
   end
 
+  describe "N+1 queries" do
+    def assert_no_asset_reverse_lookups(&block)
+      reverse_lookups = []
+      subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, payload|
+        if payload[:sql].match?(/SELECT "assets"\.\* FROM "assets" WHERE "assets"\."assetable_id"/)
+          reverse_lookups << payload[:sql]
+        end
+      end
+      begin
+        block.call
+      ensure
+        ActiveSupport::Notifications.unsubscribe(subscriber)
+      end
+      expect(reverse_lookups).to be_empty
+    end
+
+    context "with an inverse FX pair (USD→EUR)" do
+      before do
+        create(:stock_value, asset: fx_pair, date: 3.days.ago.to_date, close: 1.1, open: 1.09, high: 1.11, low: 1.08)
+        create(:stock_value, asset: fx_pair, date: 2.days.ago.to_date, close: 1.2, open: 1.19, high: 1.21, low: 1.18)
+        create(:stock_value, asset: fx_pair, date: 1.day.ago.to_date,  close: 1.0, open: 0.99, high: 1.01, low: 0.98)
+      end
+
+      it "does not fire a separate SELECT assets.* query to load the FX pair's asset" do
+        assert_no_asset_reverse_lookups do
+          described_class.call(
+            asset_values: asset_values, source_currency: "USD", target_currency: "EUR",
+            start_date: 3.days.ago.to_date, end_date: Date.current
+          )
+        end
+      end
+    end
+
+    context "with a direct FX pair (USD→JPY)" do
+      let(:jpy_pair) { create(:foreign_exchange, symbol: "USDJPY=X", base_currency: "USD", quote_currency: "JPY") }
+
+      before do
+        create(:stock_value, asset: jpy_pair, date: 3.days.ago.to_date, close: 150.0, open: 149.0, high: 151.0, low: 148.0)
+        create(:stock_value, asset: jpy_pair, date: 2.days.ago.to_date, close: 152.0, open: 151.0, high: 153.0, low: 150.0)
+        create(:stock_value, asset: jpy_pair, date: 1.day.ago.to_date,  close: 148.0, open: 147.0, high: 149.0, low: 146.0)
+      end
+
+      it "does not fire a separate SELECT assets.* query to load the FX pair's asset" do
+        assert_no_asset_reverse_lookups do
+          described_class.call(
+            asset_values: asset_values, source_currency: "USD", target_currency: "JPY",
+            start_date: 3.days.ago.to_date, end_date: Date.current
+          )
+        end
+      end
+    end
+  end
+
   describe ".spot_rate" do
     context "when from and to are the same" do
       it "returns 1.0" do

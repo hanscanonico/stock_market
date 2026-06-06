@@ -87,10 +87,12 @@ module Currencies
     # USDJPY=X: base=USD, quote=JPY → rate = JPY per 1 USD
     #   USD→JPY: price * rate → invert=false
     def find_fx_pair
-      pair = Assets::ForeignExchange.find_by(base_currency: @target_currency, quote_currency: @source_currency)
+      pair = Assets::ForeignExchange.eager_load(:asset).find_by(base_currency: @target_currency,
+                                                                quote_currency: @source_currency)
       return [pair, true] if pair
 
-      pair = Assets::ForeignExchange.find_by(base_currency: @source_currency, quote_currency: @target_currency)
+      pair = Assets::ForeignExchange.eager_load(:asset).find_by(base_currency: @source_currency,
+                                                                quote_currency: @target_currency)
       return [pair, false] if pair
 
       nil

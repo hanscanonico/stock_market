@@ -53,8 +53,8 @@ module Currencies
     end
 
     def self.find_fx_pair(from, to)
-      Assets::ForeignExchange.find_by(base_currency: to, quote_currency: from) ||
-        Assets::ForeignExchange.find_by(base_currency: from, quote_currency: to)
+      Assets::ForeignExchange.eager_load(:asset).find_by(base_currency: to, quote_currency: from) ||
+        Assets::ForeignExchange.eager_load(:asset).find_by(base_currency: from, quote_currency: to)
     end
 
     def self.reduce_sources(sources, &)
