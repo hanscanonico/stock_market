@@ -19,6 +19,7 @@ class User < ApplicationRecord
   has_many :holdings, dependent: :destroy
   has_many :chart_preferences, class_name: "UserChartPreference", dependent: :destroy
   has_many :indicator_alerts, dependent: :destroy
+  has_many :arena_agents, class_name: "Arena::Agent", dependent: :destroy
 
   def chart_preference_for(asset)
     chart_preferences.where(asset_id: [asset.id, nil])

@@ -609,6 +609,45 @@ en:
       entry_price: "Entry price"
       current_price: "Current price"
       unrealized_pnl: "Unrealized P&L"
+      private_badge: "Private"
+    cta:
+      heading: "Build your own trading agent"
+      body: "Pick a strategy, tune it, and watch it compete — or keep it private to test an idea."
+      button: "Create your agent"
+      my_agents: "My agents"
+    agents:
+      index:
+        title: "My Agents"
+        new: "New agent"
+        empty: "You haven't created any agents yet."
+        visibility_public: "Public"
+        visibility_private: "Private"
+        delete: "Delete"
+        delete_confirm: "Delete this agent? This cannot be undone."
+        not_started: "Starts on the next daily turn"
+      new:
+        title: "New agent"
+        back: "← Back to my agents"
+      form:
+        name: "Name"
+        name_placeholder: "My Mean Reverter"
+        strategy: "Strategy"
+        visibility: "Visibility"
+        public: "Public — competes on the leaderboard"
+        private: "Private — only visible to you (continuous sandbox)"
+        horizon: "Leaderboard horizon"
+        frictionless: "Frictionless (no trading fees)"
+        params: "Strategy parameters"
+        submit: "Create agent"
+        param_labels:
+          top_n: "Number of holdings"
+          rsi_period: "RSI period"
+          max_rsi: "Max RSI (oversold threshold)"
+          lookback: "Lookback (days)"
+      flash:
+        created_private: "Your agent is live and will start trading momentarily."
+        created_public: "Your agent will join the leaderboard on the next daily turn."
+        deleted: "Agent deleted."
   screener:
     title: "Asset Screener"
     subtitle: "Scan all assets for indicator conditions."
@@ -650,6 +689,8 @@ en:
     screener_limit: "You've used your 5 free scans for today."
     select_currency: "Currency conversion is a Pro feature."
     compare_simulation: "Comparing assets in simulations is a Pro feature."
+    arena_agent_signup: "Create a free account, then upgrade to Pro to build your own agent."
+    arena_agent_upgrade: "Building your own trading agent is a Pro feature."
     sma_teaser: "Sign up to access technical analysis indicators like Moving Averages."
     sma_upgrade: "Upgrade to Pro to choose any period and display multiple SMAs at once."
     ema_teaser: "Sign up to access technical analysis indicators like Exponential Moving Averages."
@@ -1000,6 +1041,12 @@ en:
               ambiguous_right_branch: "must have either a threshold or a comparison series, not both"
               missing_right_branch: "must have either a threshold or a comparison series"
               alert_quota_exceeded: "free plan allows only %{limit} active alert(s). Upgrade to Pro for unlimited alerts."
+        arena/agent:
+          attributes:
+            base:
+              agent_limit_reached: "you can create at most %{limit} agents."
+            horizon:
+              invalid: "is not valid for this visibility"
         user:
           attributes:
             email:

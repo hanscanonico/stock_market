@@ -31,6 +31,9 @@ Rails.application.routes.draw do
   end
   resources :articles, only: [:index, :show], param: :slug
   resources :screeners, only: [:index]
+  namespace :arena, path: "alpha-arena" do
+    resources :agents, only: %i[index new create destroy]
+  end
   get "alpha-arena",       to: "arena#index", as: :alpha_arena
   get "alpha-arena/:slug", to: "arena#show",  as: :alpha_arena_agent
   resources :indicator_alerts, only: %i[index new create destroy] do

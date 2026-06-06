@@ -1,10 +1,30 @@
 <% set_seo(title: t("seo.alpha_arena.title"), description: t("seo.alpha_arena.description"), canonical: alpha_arena_path, noindex: false) %>
 
 <div class="container mt-6">
-  <div class="mb-6">
-    <h1 class="text-2xl font-bold"><%= t("arena.title") %></h1>
-    <p class="text-muted text-sm mt-1"><%= t("arena.subtitle") %></p>
+  <div class="flex flex-between flex-wrap gap-4 mb-6">
+    <div>
+      <h1 class="text-2xl font-bold"><%= t("arena.title") %></h1>
+      <p class="text-muted text-sm mt-1"><%= t("arena.subtitle") %></p>
+    </div>
+    <div class="flex gap-2 items-center">
+      <% if can?(:create, Arena::Agent) %>
+        <% if user_signed_in? %>
+          <%= link_to t("arena.cta.my_agents"), arena_agents_path, class: "btn btn-secondary btn-sm" %>
+        <% end %>
+        <%= link_to t("arena.cta.button"), new_arena_agent_path, class: "btn btn-primary btn-sm" %>
+      <% elsif user_signed_in? %>
+        <%= link_to t("arena.cta.my_agents"), arena_agents_path, class: "btn btn-secondary btn-sm" %>
+      <% end %>
+    </div>
   </div>
+
+  <% unless can?(:create, Arena::Agent) %>
+    <div class="mb-6">
+      <%= render "shared/gate_notice",
+                 type: user_signed_in? ? :upgrade : :signup,
+                 message: t(user_signed_in? ? "gates.arena_agent_upgrade" : "gates.arena_agent_signup") %>
+    </div>
+  <% end %>
 
   <%= turbo_frame_tag "arena_leaderboard" do %>
     <%= render "leaderboard", leaderboard: @leaderboard %>

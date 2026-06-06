@@ -8,5 +8,21 @@ FactoryBot.define do
     horizon { "day" }
     config { {} }
     active { true }
+    public { true }
+
+    trait :owned do
+      association :user
+    end
+
+    # A user's private sandbox agent: continuous, never settles, owner-only.
+    trait :private_agent do
+      association :user
+      public { false }
+      horizon { "continuous" }
+    end
+
+    trait :public_agent do
+      public { true }
+    end
   end
 end

@@ -39,4 +39,22 @@ RSpec.describe Arena::DailyJob do
       expect(agent.current_round.started_on).to eq(Date.current)
     end
   end
+
+  context "with a continuous (private) agent" do
+    it "opens exactly one round that never settles across runs" do
+      assets = Array.new(3) { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }
+      agent = create(:arena_agent, :private_agent, strategy_key: "momentum_5d", config: { "top_n" => 2 })
+
+      described_class.perform_now # opens the rolling round on day1
+      first_round = agent.reload.current_round
+
+      assets.each { |asset| create(:stock_value, asset: asset, date: Date.current, base_price: 130) }
+      described_class.perform_now # rebalances, never settles
+
+      expect(agent.rounds.count).to eq(1)
+      expect(agent.rounds.where(status: "settled")).to be_empty
+      expect(agent.current_round).to eq(first_round)
+      expect(first_round.reload.ends_on).to be_nil
+    end
+  end
 end

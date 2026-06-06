@@ -24,6 +24,7 @@ module Arena
         agent.horizon = horizon
         agent.config = {}
         agent.active = true
+        agent.public = true
       end
     end
   end

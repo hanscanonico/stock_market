@@ -37,4 +37,54 @@ RSpec.describe Arena::Agent do
       end
     end
   end
+
+  describe "slug generation" do
+    it "derives a unique slug from the name" do
+      user = create(:user)
+      a = user.arena_agents.create!(name: "My Bot", strategy_key: "momentum_5d", horizon: "continuous")
+      b = user.arena_agents.create!(name: "My Bot", strategy_key: "momentum_5d", horizon: "continuous")
+
+      expect(a.slug).to eq("my-bot")
+      expect(b.slug).to eq("my-bot-2")
+    end
+
+    it "avoids reserved route slugs" do
+      agent = create(:user).arena_agents.create!(name: "agents", strategy_key: "momentum_5d", horizon: "continuous")
+      expect(agent.slug).to eq("agents-agent")
+    end
+  end
+
+  describe "visibility / horizon validation" do
+    it "requires a competitive horizon for a public agent" do
+      agent = build(:arena_agent, :owned, public: true, horizon: "continuous")
+      expect(agent).to be_invalid
+    end
+
+    it "requires continuous for a private agent" do
+      agent = build(:arena_agent, :owned, public: false, horizon: "day")
+      expect(agent).to be_invalid
+    end
+
+    it "accepts a private continuous agent" do
+      expect(build(:arena_agent, :private_agent)).to be_valid
+    end
+  end
+
+  describe "per-user agent limit" do
+    it "blocks creating more than AGENT_LIMIT agents" do
+      user = create(:user)
+      create_list(:arena_agent, Arena::Agent::AGENT_LIMIT, :private_agent, user: user)
+
+      extra = build(:arena_agent, :private_agent, user: user)
+
+      expect(extra).to be_invalid
+      expect(extra.errors[:base].join).to include("at most")
+    end
+  end
+
+  describe "#strategy_key inclusion" do
+    it "rejects an unknown strategy" do
+      expect(build(:arena_agent, strategy_key: "nope")).to be_invalid
+    end
+  end
 end

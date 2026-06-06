@@ -1,0 +1,11 @@
+<% set_seo(title: t("arena.agents.new.title"), description: t("arena.subtitle"), noindex: true) %>
+
+<div class="container-narrow mt-6">
+  <div class="mb-4">
+    <%= link_to t("arena.agents.new.back"), arena_agents_path, class: "text-sm text-muted" %>
+  </div>
+
+  <h1 class="text-2xl font-bold mb-6"><%= t("arena.agents.new.title") %></h1>
+
+  <%= render "arena/agents/form", form: @form %>
+</div>

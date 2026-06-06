@@ -1,0 +1,37 @@
+<% set_seo(title: t("arena.agents.index.title"), description: t("arena.subtitle"), noindex: true) %>
+
+<div class="container mt-6">
+  <div class="flex flex-between items-center mb-6">
+    <h1 class="text-2xl font-bold"><%= t("arena.agents.index.title") %></h1>
+    <% if can?(:create, Arena::Agent) %>
+      <%= link_to t("arena.agents.index.new"), new_arena_agent_path, class: "btn btn-primary btn-sm" %>
+    <% end %>
+  </div>
+
+  <% unless can?(:create, Arena::Agent) %>
+    <div class="mb-6">
+      <%= render "shared/gate_notice", type: :upgrade, message: t("gates.arena_agent_upgrade") %>
+    </div>
+  <% end %>
+
+  <% if @page.rows.empty? %>
+    <p class="text-muted"><%= t("arena.agents.index.empty") %></p>
+  <% else %>
+    <div class="assets-table-container">
+      <table class="assets-table">
+        <thead>
+          <tr>
+            <th><%= t("arena.table.agent") %></th>
+            <th><%= t("arena.agents.index.visibility_public") %>/<%= t("arena.agents.index.visibility_private") %></th>
+            <th class="text-right"><%= t("arena.table.return") %></th>
+            <th class="text-right"><%= t("arena.table.portfolio_value") %></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <%= render partial: "arena/agents/agent_row", collection: @page.rows, as: :row %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>

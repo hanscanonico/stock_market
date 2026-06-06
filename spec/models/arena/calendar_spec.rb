@@ -34,6 +34,23 @@ RSpec.describe Arena::Calendar do
     it "raises for an unknown horizon" do
       expect { described_class.window_for(:fortnight, date) }.to raise_error(ArgumentError, /unknown horizon/)
     end
+
+    it "returns an open-ended window for :continuous" do
+      expect(described_class.window_for(:continuous, date)).to eq(started_on: date, ends_on: nil)
+    end
+  end
+
+  describe "continuous horizon" do
+    let(:started) { Date.new(2026, 6, 1) }
+
+    it "never ends" do
+      expect(described_class.period_ended?(:continuous, started, started + 365)).to be false
+    end
+
+    it "rebalances daily after the open day" do
+      expect(described_class.rebalance_due?(:continuous, started, started)).to be false
+      expect(described_class.rebalance_due?(:continuous, started, started + 1)).to be true
+    end
   end
 
   describe ".period_ended?" do

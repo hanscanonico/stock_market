@@ -48,6 +48,7 @@ class Ability
   end
 
   def grant_pro_abilities
+    can :create, Arena::Agent
     can :select_currency, :asset
     can :compare_simulation, :investment
     IndicatorConfig::REGISTRY.each_value do |config|

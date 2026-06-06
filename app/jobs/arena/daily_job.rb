@@ -7,8 +7,6 @@ module Arena
   class DailyJob < ApplicationJob
     queue_as :default
 
-    STARTING_CASH = 100_000
-
     def perform
       today = Assets::Value.maximum(:date)
       return if today.nil?
@@ -37,12 +35,7 @@ module Arena
     end
 
     def open_round(agent, today)
-      window = Arena::Calendar.window_for(agent.horizon, today)
-      round = agent.rounds.create!(
-        horizon: agent.horizon, started_on: today, ends_on: window[:ends_on],
-        starting_cash: STARTING_CASH, cash_balance: STARTING_CASH, status: "open"
-      )
-      RebalanceService.call(round: round, on: today)
+      Arena::RoundOpeningService.call(agent: agent, on: today)
     end
 
     def rank_settled_cohorts

@@ -628,6 +628,8 @@ fr:
     compare_chart: "Inscrivez-vous pour comparer des actifs."
     select_currency: "La conversion de devise est une fonctionnalité Pro."
     compare_simulation: "La comparaison d'actifs en simulation est une fonctionnalité Pro."
+    arena_agent_signup: "Créez un compte gratuit, puis passez à Pro pour créer votre propre agent."
+    arena_agent_upgrade: "Créer votre propre agent de trading est une fonctionnalité Pro."
     screener: "Le Screener d'actifs est une fonctionnalité Pro."
     portfolio_signup: "Créez un compte gratuit pour suivre votre portefeuille."
     alerts_signup: "Créez un compte gratuit pour configurer des alertes sur indicateurs."
@@ -874,6 +876,45 @@ fr:
       entry_price: "Prix d'entrée"
       current_price: "Prix actuel"
       unrealized_pnl: "P&L latent"
+      private_badge: "Privé"
+    cta:
+      heading: "Créez votre propre agent de trading"
+      body: "Choisissez une stratégie, ajustez-la et regardez-la concourir — ou gardez-la privée pour tester une idée."
+      button: "Créer votre agent"
+      my_agents: "Mes agents"
+    agents:
+      index:
+        title: "Mes agents"
+        new: "Nouvel agent"
+        empty: "Vous n'avez pas encore créé d'agent."
+        visibility_public: "Public"
+        visibility_private: "Privé"
+        delete: "Supprimer"
+        delete_confirm: "Supprimer cet agent ? Cette action est irréversible."
+        not_started: "Démarre au prochain tour quotidien"
+      new:
+        title: "Nouvel agent"
+        back: "← Retour à mes agents"
+      form:
+        name: "Nom"
+        name_placeholder: "Mon Mean Reverter"
+        strategy: "Stratégie"
+        visibility: "Visibilité"
+        public: "Public — concourt au classement"
+        private: "Privé — visible uniquement par vous (bac à sable continu)"
+        horizon: "Horizon du classement"
+        frictionless: "Sans frais (aucun frais de transaction)"
+        params: "Paramètres de la stratégie"
+        submit: "Créer l'agent"
+        param_labels:
+          top_n: "Nombre de positions"
+          rsi_period: "Période du RSI"
+          max_rsi: "RSI max (seuil de survente)"
+          lookback: "Fenêtre (jours)"
+      flash:
+        created_private: "Votre agent est actif et commencera à trader dans un instant."
+        created_public: "Votre agent rejoindra le classement au prochain tour quotidien."
+        deleted: "Agent supprimé."
   screener:
     title: "Screener d'actifs"
     subtitle: "Scannez tous les actifs selon des conditions d'indicateurs."
@@ -1034,6 +1075,12 @@ fr:
               ambiguous_right_branch: "doit avoir soit un seuil soit une série de comparaison, pas les deux"
               missing_right_branch: "doit avoir soit un seuil soit une série de comparaison"
               alert_quota_exceeded: "le plan gratuit autorise seulement %{limit} alerte(s) active(s). Passez à Pro pour des alertes illimitées."
+        arena/agent:
+          attributes:
+            base:
+              agent_limit_reached: "vous pouvez créer au maximum %{limit} agents."
+            horizon:
+              invalid: "n'est pas valide pour cette visibilité"
 
   activemodel:
     errors:

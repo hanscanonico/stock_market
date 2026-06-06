@@ -31,7 +31,7 @@ module Arena
     private
 
     def build_rows
-      agents = Arena::Agent.active.where(horizon: selected_horizon)
+      agents = Arena::Agent.active.listed.where(horizon: selected_horizon)
       agents
         .map { |agent| row_for(agent) }
         .sort_by { |row| -(row[:current_return] || -Float::INFINITY) }

@@ -7,7 +7,7 @@ class ArenaController < ApplicationController
   end
 
   def show
-    @agent_page = Arena::AgentPage.build(slug: params[:slug])
+    @agent_page = Arena::AgentPage.build(slug: params[:slug], viewer: current_user)
   rescue ActiveRecord::RecordNotFound
     redirect_to alpha_arena_path
   end

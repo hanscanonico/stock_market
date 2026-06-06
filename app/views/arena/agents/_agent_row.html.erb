@@ -1,0 +1,28 @@
+<tr class="asset-table-row" id="<%= dom_id(row[:agent]) %>">
+  <td class="font-semibold">
+    <%= link_to row[:agent].name, alpha_arena_agent_path(row[:agent].slug) %>
+    <span class="text-muted text-sm">— <%= row[:label] %></span>
+  </td>
+  <td>
+    <% if row[:agent].public? %>
+      <span class="badge badge-info"><%= t("arena.agents.index.visibility_public") %></span>
+    <% else %>
+      <span class="badge badge-warning"><%= t("arena.agents.index.visibility_private") %></span>
+    <% end %>
+  </td>
+  <td class="font-mono text-sm text-right <%= arena_return_class(row[:current_return]) %>">
+    <% if row[:current_return] %>
+      <%= number_to_percentage(row[:current_return], precision: 2) %>
+    <% else %>
+      <span class="text-muted"><%= t("arena.agents.index.not_started") %></span>
+    <% end %>
+  </td>
+  <td class="font-mono text-sm text-right">
+    <%= row[:current_value] ? number_to_currency(row[:current_value]) : "—" %>
+  </td>
+  <td class="text-right">
+    <%= button_to t("arena.agents.index.delete"), arena_agent_path(row[:agent]),
+                  method: :delete, class: "btn btn-danger btn-sm",
+                  data: { turbo_confirm: t("arena.agents.index.delete_confirm") } %>
+  </td>
+</tr>

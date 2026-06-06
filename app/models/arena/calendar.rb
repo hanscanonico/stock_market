@@ -10,6 +10,7 @@ module Arena
 
     def window_for(horizon, date)
       case horizon.to_s
+      when "continuous" then { started_on: date, ends_on: nil } # rolling, never settles
       when "day"   then { started_on: date, ends_on: date }
       when "week"  then { started_on: date.beginning_of_week, ends_on: date.end_of_week }
       when "month" then { started_on: date.beginning_of_month, ends_on: date.end_of_month }
@@ -21,6 +22,7 @@ module Arena
     # Has the window of a round opened on +started_on+ ended by +today+?
     def period_ended?(horizon, started_on, today)
       case horizon.to_s
+      when "continuous" then false # never settles
       when "day"   then today > started_on
       when "week"  then today.beginning_of_week > started_on.beginning_of_week
       when "month" then today.beginning_of_month > started_on.beginning_of_month
@@ -35,7 +37,7 @@ module Arena
       return false if today == started_on
 
       case horizon.to_s
-      when "week"  then true                                  # daily
+      when "continuous", "week" then true                     # daily
       when "month" then ((today - started_on).to_i % 7).zero? # weekly
       when "year"  then today.day == 1                        # monthly
       else false                                              # day: one pick per round

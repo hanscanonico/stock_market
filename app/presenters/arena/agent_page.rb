@@ -5,8 +5,11 @@ module Arena
   # agent's current open round, total portfolio value, and a per-position breakdown
   # with current prices and unrealized P&L.
   class AgentPage
-    def self.build(slug:)
-      agent = Arena::Agent.active.find_by!(slug: slug)
+    # Public agents are visible to everyone; private agents only to their owner.
+    def self.build(slug:, viewer: nil)
+      agent = Arena::Agent.active
+                          .where("arena_agents.public = TRUE OR arena_agents.user_id = ?", viewer&.id)
+                          .find_by!(slug: slug)
       new(agent: agent)
     end
 

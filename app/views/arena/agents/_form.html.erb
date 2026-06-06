@@ -1,0 +1,86 @@
+<% if form.agent.errors.any? %>
+  <div class="alert alert-error mb-4">
+    <ul class="m-0">
+      <% form.agent.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with url: arena_agents_path, method: :post,
+              data: { controller: "arena-agent-form" } do |f| %>
+
+  <%# Name %>
+  <div class="mb-4">
+    <%= f.label :name, t("arena.agents.form.name"), class: "form-label" %>
+    <%= f.text_field :name, value: form.agent.name, class: "form-input",
+                     placeholder: t("arena.agents.form.name_placeholder"), required: true %>
+  </div>
+
+  <%# Strategy %>
+  <div class="mb-4">
+    <%= f.label :strategy_key, t("arena.agents.form.strategy"), class: "form-label" %>
+    <%= f.select :strategy_key, form.strategy_options,
+                 { selected: form.selected_strategy_key }, class: "form-select",
+                 data: { action: "change->arena-agent-form#strategyChanged",
+                         arena_agent_form_target: "strategySelect" } %>
+  </div>
+
+  <%# Strategy parameters — one group per strategy, toggled client-side %>
+  <fieldset class="mb-4">
+    <legend class="form-label"><%= t("arena.agents.form.params") %></legend>
+    <% form.strategies_with_params.each do |strategy_key, _label, params| %>
+      <div data-arena-agent-form-target="paramGroup" data-strategy="<%= strategy_key %>"
+           <%= "hidden" unless strategy_key == form.selected_strategy_key %>>
+        <% params.each do |param| %>
+          <div class="mb-3">
+            <%= label_tag "config_#{strategy_key}_#{param[:key]}",
+                          t("arena.agents.form.param_labels.#{param[:key]}", default: param[:key].to_s.humanize),
+                          class: "form-label" %>
+            <%= number_field_tag "config[#{param[:key]}]", param[:value],
+                                 id: "config_#{strategy_key}_#{param[:key]}",
+                                 in: param[:min]..param[:max], step: 1, class: "form-input",
+                                 disabled: strategy_key != form.selected_strategy_key,
+                                 data: { arena_agent_form_target: "paramInput" } %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </fieldset>
+
+  <%# Frictionless %>
+  <div class="mb-4">
+    <label class="flex items-center gap-2">
+      <%= check_box_tag "frictionless", "1", form.frictionless_selected? %>
+      <%= t("arena.agents.form.frictionless") %>
+    </label>
+  </div>
+
+  <%# Visibility %>
+  <div class="mb-4">
+    <span class="form-label"><%= t("arena.agents.form.visibility") %></span>
+    <label class="flex items-center gap-2 mb-2">
+      <%= radio_button_tag "public", "0", !form.public_selected?,
+                           data: { action: "change->arena-agent-form#visibilityChanged",
+                                   arena_agent_form_target: "visibilityRadio" } %>
+      <%= t("arena.agents.form.private") %>
+    </label>
+    <label class="flex items-center gap-2">
+      <%= radio_button_tag "public", "1", form.public_selected?,
+                           data: { action: "change->arena-agent-form#visibilityChanged",
+                                   arena_agent_form_target: "visibilityRadio" } %>
+      <%= t("arena.agents.form.public") %>
+    </label>
+  </div>
+
+  <%# Horizon (only relevant for public agents) %>
+  <div class="mb-6" data-arena-agent-form-target="horizonField" <%= "hidden" unless form.public_selected? %>>
+    <%= f.label :horizon, t("arena.agents.form.horizon"), class: "form-label" %>
+    <%= f.select :horizon, form.horizon_options,
+                 { selected: form.agent.horizon }, class: "form-select",
+                 data: { arena_agent_form_target: "horizonSelect" } %>
+  </div>
+
+  <%= f.submit t("arena.agents.form.submit"), class: "btn btn-primary" %>
+<% end %>

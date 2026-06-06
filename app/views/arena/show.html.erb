@@ -1,4 +1,4 @@
-<% set_seo(title: "#{@agent_page.agent.name} — Alpha Arena | VantageLedger", description: t("seo.alpha_arena.description"), canonical: alpha_arena_agent_path(@agent_page.agent.slug), noindex: false) %>
+<% set_seo(title: "#{@agent_page.agent.name} — Alpha Arena | VantageLedger", description: t("seo.alpha_arena.description"), canonical: alpha_arena_agent_path(@agent_page.agent.slug), noindex: !@agent_page.agent.public?) %>
 
 <div class="container mt-6">
   <div class="mb-4">
@@ -8,7 +8,11 @@
   <div class="flex flex-between mb-6">
     <div>
       <h1 class="text-2xl font-bold"><%= @agent_page.agent.name %></h1>
-      <span class="badge badge-info mt-1"><%= t("arena.horizons.#{@agent_page.agent.horizon}") %></span>
+      <% if @agent_page.agent.continuous? %>
+        <span class="badge badge-warning mt-1"><%= t("arena.agent.private_badge") %></span>
+      <% else %>
+        <span class="badge badge-info mt-1"><%= t("arena.horizons.#{@agent_page.agent.horizon}") %></span>
+      <% end %>
     </div>
   </div>
 
@@ -20,7 +24,7 @@
       </div>
       <div class="card p-4">
         <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.agent.ends") %></div>
-        <div class="font-mono font-semibold"><%= l(@agent_page.round.ends_on, format: :short) %></div>
+        <div class="font-mono font-semibold"><%= @agent_page.round.ends_on ? l(@agent_page.round.ends_on, format: :short) : "—" %></div>
       </div>
       <div class="card p-4">
         <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.agent.portfolio_value") %></div>

@@ -14,7 +14,8 @@ module Arena
 
     enum :status, STATUSES.index_with { |s| s }, prefix: true
 
-    validates :horizon, :started_on, :ends_on, :starting_cash, :status, presence: true
+    validates :horizon, :started_on, :starting_cash, :status, presence: true
+    validates :ends_on, presence: true, unless: -> { horizon == Arena::Agent::CONTINUOUS }
 
     # Mark-to-market settlement: return is net of fees (already charged on trades).
     def settle!(final_value:)

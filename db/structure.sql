@@ -46,7 +46,8 @@ CREATE TABLE public.arena_agents (
     user_id bigint,
     active boolean DEFAULT true NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    public boolean DEFAULT false NOT NULL
 );
 
 
@@ -117,7 +118,7 @@ CREATE TABLE public.arena_rounds (
     arena_agent_id bigint NOT NULL,
     horizon character varying NOT NULL,
     started_on date NOT NULL,
-    ends_on date NOT NULL,
+    ends_on date,
     starting_cash numeric(18,2) DEFAULT 100000.0 NOT NULL,
     cash_balance numeric(18,2),
     final_value numeric(18,2),
@@ -1065,6 +1066,13 @@ CREATE INDEX index_arena_agents_on_horizon_and_active ON public.arena_agents USI
 
 
 --
+-- Name: index_arena_agents_on_public_and_horizon; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_agents_on_public_and_horizon ON public.arena_agents USING btree (public, horizon);
+
+
+--
 -- Name: index_arena_agents_on_slug; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1464,6 +1472,7 @@ ALTER TABLE ONLY public.user_chart_preferences
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260606000001'),
 ('20260603000004'),
 ('20260603000003'),
 ('20260603000002'),
