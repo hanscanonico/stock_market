@@ -56,7 +56,12 @@ module Arena
     def portfolio_value(round)
       return nil if round.nil? || latest_date.nil?
 
-      Arena::ValuationService.call(round: round, on: latest_date)
+      # Reuse the daily snapshot written by Arena::DailyJob instead of marking
+      # the whole basket to market live (a per-position N+1 on assets_values).
+      # Fall back to a live valuation only for a round opened today, which has
+      # no snapshot yet.
+      snapshot = round.snapshots.where(date: ..latest_date).order(date: :desc).first
+      snapshot&.total_value || Arena::ValuationService.call(round: round, on: latest_date)
     end
 
     def return_pct(round, value)

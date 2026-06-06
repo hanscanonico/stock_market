@@ -35,5 +35,19 @@ RSpec.describe Arena::LeaderboardPage do
       expect(page.rows.first[:rank]).to eq(1)
       expect(page.rows.first[:current_return]).to eq(10.0)
     end
+
+    it "reads the daily snapshot instead of valuing the basket live" do
+      create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current) # sets latest_date
+      agent = create(:arena_agent, horizon: "day", name: "Snapshotted")
+      round = create(:arena_round, agent: agent, starting_cash: 100_000)
+      create(:arena_snapshot, round: round, date: Date.current, total_value: 123_000)
+
+      expect(Arena::ValuationService).not_to receive(:call)
+
+      row = described_class.build(params: { horizon: "day" }).rows.first
+
+      expect(row[:current_value]).to eq(123_000)
+      expect(row[:current_return]).to eq(23.0)
+    end
   end
 end

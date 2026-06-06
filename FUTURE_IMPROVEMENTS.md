@@ -66,8 +66,6 @@ Combine indicators into entry/exit rules, test on historical data, show win-rate
 - Gate on Pro plan
 - Stretch: save strategies, compare across assets
 
-## 5. BET AGENTS
-- 1 day
-- 1 week
-- 1 month
-- 1 year
+## 5. Simulation Page use agents
+
+## 6. 
