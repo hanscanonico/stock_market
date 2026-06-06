@@ -67,9 +67,7 @@ module Arena
     end
 
     def fees_for(asset)
-      return FeeSchedule::FRICTIONLESS if @agent.config["frictionless"]
-
-      FeeSchedule.for(asset.category)
+      @agent.fee_schedule_for(asset.category)
     end
 
     def price_on(asset)

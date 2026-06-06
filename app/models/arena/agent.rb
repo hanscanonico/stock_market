@@ -34,6 +34,12 @@ module Arena
       rounds.where(status: "settled").average(:return_pct)
     end
 
+    def fee_schedule_for(category)
+      return Arena::FeeSchedule::FRICTIONLESS if config["frictionless"]
+
+      Arena::FeeSchedule.for(category)
+    end
+
     def to_param
       slug
     end

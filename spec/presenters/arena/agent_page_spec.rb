@@ -64,7 +64,7 @@ RSpec.describe Arena::AgentPage do
       end
     end
 
-    it "returns position rows with asset, current price, and unrealized P&L" do
+    it "returns position rows with asset, current price, unrealized P&L, shares, and entry fee" do
       agent = create(:arena_agent)
       stock = create(:stock, symbol: "PNL", currency: "USD")
       create(:stock_value, asset: stock, date: Date.current, base_price: 120)
@@ -79,6 +79,27 @@ RSpec.describe Arena::AgentPage do
       expect(row[:current_price]).to eq(120)
       expect(row[:unrealized_pnl]).to eq((120 - 100) * 10) # 200
       expect(row[:position]).to eq(position)
+      expect(row[:shares]).to eq(position.shares)
+
+      # stock: 0 commission, 5bps slippage — entry_fee = 10 * 100 * 0.0005 = 0.5
+      expected_fee = Arena::FeeSchedule.entry_fee(
+        shares: position.shares, close: position.entry_price,
+        fees: Arena::FeeSchedule.for("stock")
+      )
+      expect(row[:entry_fee]).to eq(expected_fee)
+    end
+
+    context "with a frictionless agent" do
+      it "sets entry_fee to zero" do
+        agent = create(:arena_agent, config: { "frictionless" => true })
+        stock = create(:stock, symbol: "FREE", currency: "USD")
+        create(:stock_value, asset: stock, date: Date.current, base_price: 50)
+        round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
+        create(:arena_position, round: round, asset: stock, shares: 5, entry_price: 50)
+
+        row = described_class.build(slug: agent.slug).positions.first
+        expect(row[:entry_fee]).to eq(0)
+      end
     end
 
     context "with no price data for the asset" do

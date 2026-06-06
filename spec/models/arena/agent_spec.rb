@@ -23,4 +23,18 @@ RSpec.describe Arena::Agent do
       expect(agent.average_return).to eq(5)
     end
   end
+
+  describe "#fee_schedule_for" do
+    it "returns the category schedule for a normal agent" do
+      agent = create(:arena_agent)
+      expect(agent.fee_schedule_for("stock")).to eq(Arena::FeeSchedule.for("stock"))
+    end
+
+    context "with a frictionless agent" do
+      it "returns FRICTIONLESS regardless of category" do
+        agent = create(:arena_agent, config: { "frictionless" => true })
+        expect(agent.fee_schedule_for("crypto")).to eq(Arena::FeeSchedule::FRICTIONLESS)
+      end
+    end
+  end
 end

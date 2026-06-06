@@ -130,6 +130,10 @@ button.category-pill {
   color: var(--ink-muted);
 }
 
+.assets-table th.text-right {
+  text-align: right;
+}
+
 .assets-table tbody tr {
   border-bottom: var(--border-width-1) solid var(--line);
   transition: background-color var(--transition-default);

@@ -869,6 +869,8 @@ fr:
       portfolio_value: "Valeur du portefeuille"
       positions: "Positions ouvertes"
       no_positions: "Aucune position ouverte."
+      quantity: "Quantité"
+      fees: "Frais"
       entry_price: "Prix d'entrée"
       current_price: "Prix actuel"
       unrealized_pnl: "P&L latent"

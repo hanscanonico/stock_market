@@ -18,6 +18,9 @@ RSpec.describe "Arena agent detail page", type: :feature do
     expect(page).to have_content("Momentum Rider")
     expect(page).to have_content("FEAT")
     expect(page).to have_content("Feature Corp")
+    expect(page).to have_content(I18n.t("arena.agent.quantity"))
+    expect(page).to have_content(I18n.t("arena.agent.fees"))
+    expect(page).to have_css("td.font-mono", text: "10")
   end
 
   it "links back to the leaderboard" do

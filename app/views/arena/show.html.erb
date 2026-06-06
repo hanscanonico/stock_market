@@ -45,7 +45,9 @@
             <tr>
               <th><%= t("assets.index.table.symbol") %></th>
               <th><%= t("assets.index.table.name") %></th>
+              <th class="text-right"><%= t("arena.agent.quantity") %></th>
               <th class="text-right"><%= t("arena.agent.entry_price") %></th>
+              <th class="text-right"><%= t("arena.agent.fees") %></th>
               <th class="text-right"><%= t("arena.agent.current_price") %></th>
               <th class="text-right"><%= t("arena.agent.unrealized_pnl") %></th>
             </tr>
@@ -57,7 +59,9 @@
                   <%= link_to row[:asset].symbol, instrument_path(symbol: row[:asset].symbol) %>
                 </td>
                 <td class="text-sm"><%= row[:asset].name %></td>
+                <td class="font-mono text-sm text-right"><%= number_with_precision(row[:shares], precision: 4, strip_insignificant_zeros: true) %></td>
                 <td class="font-mono text-sm text-right"><%= number_to_currency(row[:position].entry_price) %></td>
+                <td class="font-mono text-sm text-right"><%= number_to_currency(row[:entry_fee]) %></td>
                 <td class="font-mono text-sm text-right">
                   <%= row[:current_price] ? number_to_currency(row[:current_price]) : "—" %>
                 </td>

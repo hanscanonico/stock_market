@@ -31,7 +31,10 @@ module Arena
         close = Assets::Value.where(asset_id: pos.asset_id, date: ..@latest)
                              .order(date: :desc).first&.close
         pnl = close ? (close - pos.entry_price) * pos.shares : nil
-        { position: pos, asset: pos.asset, current_price: close, unrealized_pnl: pnl }
+        fee = Arena::FeeSchedule.entry_fee(shares: pos.shares, close: pos.entry_price,
+                                           fees: @agent.fee_schedule_for(pos.asset.category))
+        { position: pos, asset: pos.asset, shares: pos.shares,
+          entry_fee: fee, current_price: close, unrealized_pnl: pnl }
       end
     end
   end
