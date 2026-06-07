@@ -47,13 +47,6 @@ Rails.application.routes.draw do
 
   resource :watchlist, only: [:show]
   resources :watchlist_items, only: [:create, :destroy]
-  resources :holdings, except: [:show] do
-    collection do
-      get :asset_info
-      get :asset_options
-    end
-  end
-
   namespace :admin do
     resources :instruments, controller: "assets", only: %i[index edit update destroy], param: :symbol,
                             constraints: { symbol: %r{[^/]+} } do

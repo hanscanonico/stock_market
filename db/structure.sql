@@ -418,41 +418,6 @@ ALTER SEQUENCE public.foreign_exchanges_id_seq OWNED BY public.foreign_exchanges
 
 
 --
--- Name: holdings; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.holdings (
-    id bigint NOT NULL,
-    user_id bigint NOT NULL,
-    shares numeric(18,8) NOT NULL,
-    average_price numeric(14,4) NOT NULL,
-    currency character varying DEFAULT 'USD'::character varying NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL,
-    asset_id bigint NOT NULL
-);
-
-
---
--- Name: holdings_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.holdings_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: holdings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.holdings_id_seq OWNED BY public.holdings.id;
-
-
---
 -- Name: indexes; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -820,13 +785,6 @@ ALTER TABLE ONLY public.foreign_exchanges ALTER COLUMN id SET DEFAULT nextval('p
 
 
 --
--- Name: holdings id; Type: DEFAULT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.holdings ALTER COLUMN id SET DEFAULT nextval('public.holdings_id_seq'::regclass);
-
-
---
 -- Name: indexes id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -976,14 +934,6 @@ ALTER TABLE ONLY public.etfs
 
 ALTER TABLE ONLY public.foreign_exchanges
     ADD CONSTRAINT foreign_exchanges_pkey PRIMARY KEY (id);
-
-
---
--- Name: holdings holdings_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.holdings
-    ADD CONSTRAINT holdings_pkey PRIMARY KEY (id);
 
 
 --
@@ -1199,27 +1149,6 @@ CREATE INDEX index_foreign_exchanges_on_quote_currency ON public.foreign_exchang
 
 
 --
--- Name: index_holdings_on_asset_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_holdings_on_asset_id ON public.holdings USING btree (asset_id);
-
-
---
--- Name: index_holdings_on_user_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_holdings_on_user_id ON public.holdings USING btree (user_id);
-
-
---
--- Name: index_holdings_on_user_id_and_asset_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE UNIQUE INDEX index_holdings_on_user_id_and_asset_id ON public.holdings USING btree (user_id, asset_id);
-
-
---
 -- Name: index_indicator_alerts_on_asset_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1362,14 +1291,6 @@ ALTER TABLE ONLY public.arena_agents
 
 
 --
--- Name: holdings fk_rails_24b029f138; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.holdings
-    ADD CONSTRAINT fk_rails_24b029f138 FOREIGN KEY (asset_id) REFERENCES public.assets(id);
-
-
---
 -- Name: asset_values fk_rails_3046c0b554; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1442,14 +1363,6 @@ ALTER TABLE ONLY public.indicator_alerts
 
 
 --
--- Name: holdings fk_rails_b5f25ff569; Type: FK CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.holdings
-    ADD CONSTRAINT fk_rails_b5f25ff569 FOREIGN KEY (user_id) REFERENCES public.users(id);
-
-
---
 -- Name: indicator_alerts fk_rails_cbfc4c057b; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1472,6 +1385,7 @@ ALTER TABLE ONLY public.user_chart_preferences
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260607091845'),
 ('20260606000001'),
 ('20260603000004'),
 ('20260603000003'),

@@ -48,7 +48,6 @@
         <% else %>
           <%= link_to t("alerts.actions.upgrade_for_alerts"), new_subscription_path, class: "btn btn-outline btn-sm" %>
         <% end %>
-        <%= link_to t("portfolio.actions.add_to_portfolio"), new_holding_path(symbol: @show.asset.symbol), class: "btn btn-primary btn-sm", data: { turbo_frame: "_top" } %>
       <% end %>
     </div>
   </div>

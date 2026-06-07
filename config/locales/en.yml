@@ -45,9 +45,6 @@ en:
       investir-100-euros-mois-bitcoin:
         title: "What if I Had Invested $100/Month in Bitcoin? DCA Simulation"
         description: "See what you would have earned investing $100 per month in Bitcoin since 2015. Real-data Bitcoin DCA simulation."
-    portfolio:
-      title: "Portfolio Tracker — VantageLedger"
-      description: "Track your stock, crypto, and ETF holdings in one place. Monitor gains, losses, and portfolio allocation."
     alerts:
       title: "Indicator Alerts — VantageLedger"
       description: "Set automated alerts on technical indicators like RSI, MACD, and moving averages. Get notified when your conditions are met."
@@ -72,7 +69,6 @@ en:
     investment_simulation: "Investment Simulation"
     articles: "Articles"
     watchlist: "Watchlist"
-    portfolio: "Portfolio"
     alerts: "Alerts"
     screener: "Screener"
     alpha_arena: "Alpha Arena"
@@ -89,52 +85,6 @@ en:
     empty: "Your watchlist is empty. Browse assets to add some."
     add: "Add to watchlist"
     remove: "Remove from watchlist"
-
-  portfolio:
-    title: "My Portfolio"
-    empty: "No holdings yet. Add your first position to track your portfolio."
-    guest:
-      heading: "Portfolio Tracker"
-      intro: "Track all your stock, crypto, ETF, and other asset holdings in one place. Monitor your gains, losses, cost basis, and portfolio allocation across currencies."
-    new:
-      title: "Add Holding"
-    edit:
-      title: "Edit Holding"
-    summary:
-      total_invested: "Total Invested"
-      current_value: "Current Value"
-      gain_loss: "Gain / Loss"
-      return: "Return"
-    allocation:
-      title: "Allocation by Category"
-    table:
-      shares: "Shares"
-      average_price: "Avg. Buy Price"
-      cost_basis: "Cost Basis"
-      current_price: "Current Price"
-      current_value: "Current Value"
-      gain_loss: "Gain / Loss"
-      return: "Return"
-      holdings: "holdings"
-    form:
-      asset: "Asset"
-      choose_asset: "Choose an asset..."
-      shares: "Shares"
-      current_price_label: "Current price:"
-      average_price: "Average Buy Price"
-      save: "Save Holding"
-    actions:
-      add: "Add Holding"
-      edit: "Edit"
-      delete: "Delete"
-      cancel: "Back to Portfolio"
-      back: "← Back to Portfolio"
-      confirm_delete: "Are you sure you want to delete this holding?"
-      add_to_portfolio: "Add to Portfolio"
-    flash:
-      created: "Holding added successfully."
-      updated: "Holding updated successfully."
-      deleted: "Holding deleted."
 
   subscriptions:
     already_pro: "You are already subscribed to Pro."
@@ -683,7 +633,6 @@ en:
     history_limited: "Guest access is limited to 1 year of history."
     compare_chart: "Sign up to compare assets."
     screener: "The Asset Screener is a Pro feature."
-    portfolio_signup: "Create a free account to track your portfolio."
     alerts_signup: "Create a free account to set up indicator alerts."
     screener_signup: "Create a free account to use the Asset Screener."
     screener_limit: "You've used your 5 free scans for today."

@@ -45,9 +45,6 @@ fr:
       investir-100-euros-mois-bitcoin:
         title: "Et si j'avais investi 100€/mois dans le Bitcoin ? Simulation DCA"
         description: "Calculez ce que vous auriez gagné en investissant 100€ par mois dans le Bitcoin depuis 2015. Simulation DCA Bitcoin avec données réelles."
-    portfolio:
-      title: "Suivi de Portefeuille — VantageLedger"
-      description: "Suivez vos actions, crypto et ETF en un seul endroit. Surveillez vos gains, pertes et allocation de portefeuille."
     alerts:
       title: "Alertes sur Indicateurs — VantageLedger"
       description: "Configurez des alertes automatiques sur des indicateurs techniques comme le RSI, le MACD et les moyennes mobiles."
@@ -115,7 +112,6 @@ fr:
     investment_simulation: "Simulation"
     articles: "Articles"
     watchlist: "Favoris"
-    portfolio: "Portefeuille"
     alerts: "Alertes"
     screener: "Screener"
     alpha_arena: "Alpha Arena"
@@ -133,51 +129,6 @@ fr:
     add: "Ajouter aux favoris"
     remove: "Retirer des favoris"
 
-  portfolio:
-    title: "Mon portefeuille"
-    empty: "Aucune position pour l'instant. Ajoutez votre première position pour suivre votre portefeuille."
-    guest:
-      heading: "Suivi de Portefeuille"
-      intro: "Suivez l'ensemble de vos positions en actions, crypto, ETF et autres actifs en un seul endroit. Surveillez vos gains, pertes, prix de revient et allocation par catégorie."
-    new:
-      title: "Ajouter une position"
-    edit:
-      title: "Modifier la position"
-    summary:
-      total_invested: "Total investi"
-      current_value: "Valeur actuelle"
-      gain_loss: "Gain / Perte"
-      return: "Rendement"
-    allocation:
-      title: "Répartition par catégorie"
-    table:
-      shares: "Parts"
-      average_price: "Prix moy. d'achat"
-      cost_basis: "Coût total"
-      current_price: "Prix actuel"
-      current_value: "Valeur actuelle"
-      gain_loss: "Gain / Perte"
-      return: "Rendement"
-      holdings: "positions"
-    form:
-      asset: "Actif"
-      choose_asset: "Choisir un actif..."
-      shares: "Nombre de parts"
-      current_price_label: "Prix actuel :"
-      average_price: "Prix moyen d'achat"
-      save: "Enregistrer"
-    actions:
-      add: "Ajouter une position"
-      edit: "Modifier"
-      delete: "Supprimer"
-      cancel: "Retour au portefeuille"
-      back: "← Retour au portefeuille"
-      confirm_delete: "Voulez-vous vraiment supprimer cette position ?"
-      add_to_portfolio: "Ajouter au portefeuille"
-    flash:
-      created: "Position ajoutée avec succès."
-      updated: "Position mise à jour."
-      deleted: "Position supprimée."
 
   subscriptions:
     already_pro: "Vous êtes déjà abonné à Pro."
@@ -631,7 +582,6 @@ fr:
     arena_agent_signup: "Créez un compte gratuit, puis passez à Pro pour créer votre propre agent."
     arena_agent_upgrade: "Créer votre propre agent de trading est une fonctionnalité Pro."
     screener: "Le Screener d'actifs est une fonctionnalité Pro."
-    portfolio_signup: "Créez un compte gratuit pour suivre votre portefeuille."
     alerts_signup: "Créez un compte gratuit pour configurer des alertes sur indicateurs."
     screener_signup: "Créez un compte gratuit pour utiliser le Screener d'actifs."
     screener_limit: "Vous avez utilisé vos 5 scans gratuits pour aujourd'hui."
