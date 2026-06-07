@@ -29,7 +29,7 @@ module SymbolsNames
       "USDBRL=X" => { name: "US Dollar vs Brazilian Real", base_currency: "USD", quote_currency: "BRL" },
       "USDCAD=X" => { name: "US Dollar vs Canadian Dollar", base_currency: "USD", quote_currency: "CAD" },
       "USDCHF=X" => { name: "US Dollar vs Swiss Franc", base_currency: "USD", quote_currency: "CHF" },
-      "USDCNH=X" => { name: "US Dollar vs Chinese Yuan", base_currency: "USD", quote_currency: "CNH" },
+      "USDCNY=X" => { name: "US Dollar vs Chinese Yuan", base_currency: "USD", quote_currency: "CNY" },
       "USDHKD=X" => { name: "US Dollar vs Hong Kong Dollar", base_currency: "USD", quote_currency: "HKD" },
       "USDINR=X" => { name: "US Dollar vs Indian Rupee", base_currency: "USD", quote_currency: "INR" },
       "USDJPY=X" => { name: "US Dollar vs Japanese Yen", base_currency: "USD", quote_currency: "JPY" },
