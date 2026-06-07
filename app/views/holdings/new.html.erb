@@ -1,9 +1,0 @@
-<% set_seo(title: t("portfolio.new.title"), description: t("portfolio.title"), canonical: new_holding_url, noindex: true) %>
-
-<div class="portfolio-page container">
-  <div class="mb-5">
-    <%= link_to t("portfolio.actions.back"), holdings_path, class: "navbar-link" %>
-  </div>
-  <h1 class="mb-6"><%= t("portfolio.new.title") %></h1>
-  <%= render "form", holding: @holding, editing: false %>
-</div>

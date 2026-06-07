@@ -29,7 +29,6 @@ class Ability
     can :simulate, :investment
     can :use_screener, :asset
     can :manage, WatchlistItem, user_id: user.id
-    can :manage, Holding, user_id: user.id
     can :manage, IndicatorAlert, user_id: user.id
 
     can :create_indicator_alert, :asset if user.pro? || user.indicator_alerts.active.count < FREE_ALERT_LIMIT
