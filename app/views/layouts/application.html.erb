@@ -16,6 +16,13 @@
       <meta name="sentry-environment" content="<%= Rails.env %>">
       <meta name="sentry-release" content="<%= ENV["GIT_COMMIT_SHA"] %>">
     <% end %>
+    <% if ENV["POSTHOG_KEY"].present? %>
+      <meta name="posthog-key" content="<%= ENV["POSTHOG_KEY"] %>">
+      <meta name="posthog-host" content="<%= ENV.fetch("POSTHOG_HOST", "https://us.i.posthog.com") %>">
+      <% if user_signed_in? %>
+        <meta name="posthog-user-id" content="<%= current_user.id %>">
+      <% end %>
+    <% end %>
     <%= yield :head %>
     <%= json_ld({ "@context" => "https://schema.org", "@type" => "Organization", "name" => "VantageLedger", "url" => "https://vantage-ledger.com" }) %>
     <%= json_ld({ "@context" => "https://schema.org", "@type" => "WebSite", "name" => "VantageLedger", "url" => "https://vantage-ledger.com", "potentialAction" => { "@type" => "SearchAction", "target" => "https://vantage-ledger.com/instruments?search={q}", "query-input" => "required name=q" } }) %>

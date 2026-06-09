@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import posthog from "posthog-js"
 
 export default class extends Controller {
   static targets = ["banner", "overlay"]
@@ -6,6 +7,7 @@ export default class extends Controller {
   connect() {
     if (this.hasConsent() === "accepted") {
       this.loadAnalytics()
+      this.loadPostHog()
     } else {
       this.bannerTarget.removeAttribute("hidden")
       this.overlayTarget.removeAttribute("hidden")
@@ -17,6 +19,7 @@ export default class extends Controller {
     this.bannerTarget.setAttribute("hidden", "")
     this.overlayTarget.setAttribute("hidden", "")
     this.loadAnalytics()
+    this.loadPostHog()
   }
 
 
@@ -39,5 +42,27 @@ export default class extends Controller {
     function gtag() { window.dataLayer.push(arguments) }
     gtag("js", new Date())
     gtag("config", measurementId)
+  }
+
+  loadPostHog() {
+    if (window.__posthogLoaded) return
+
+    const key = document.querySelector('meta[name="posthog-key"]')?.content
+    const host = document.querySelector('meta[name="posthog-host"]')?.content
+    if (!key) return
+
+    posthog.init(key, {
+      api_host: host,
+      person_profiles: "identified_only",
+      session_recording: {
+        maskAllInputs: true,
+        maskTextSelector: "*"
+      }
+    })
+
+    const userId = document.querySelector('meta[name="posthog-user-id"]')?.content
+    if (userId) posthog.identify(userId)
+
+    window.__posthogLoaded = true
   }
 }

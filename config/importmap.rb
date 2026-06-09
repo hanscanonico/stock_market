@@ -14,3 +14,4 @@ pin "chart.js", to: "https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.
 pin "hammerjs", to: "https://cdn.jsdelivr.net/npm/hammerjs@2.0.8/hammer.min.js"
 pin "chartjs-plugin-zoom", to: "https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"
 pin "@sentry/browser", to: "https://cdn.jsdelivr.net/npm/@sentry/browser@8.55.2/+esm"
+pin "posthog-js", to: "https://cdn.jsdelivr.net/npm/posthog-js@1/+esm"
