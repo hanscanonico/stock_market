@@ -18,16 +18,18 @@ RSpec.describe "ADX indicator gating", type: :system do
   end
 
   context "as a guest" do
-    it "shows the ADX sign-up teaser" do
+    it "shows all ADX period checkboxes" do
       visit_adx_indicator
 
-      expect(page).to have_text(I18n.t("gates.adx_teaser"))
+      [14, 21, 28].each do |period|
+        expect(page).to have_field("adx_periods[]", with: period.to_s)
+      end
     end
 
-    it "does not show any ADX period checkboxes" do
+    it "does not show the sign-up teaser" do
       visit_adx_indicator
 
-      expect(page).not_to have_field("adx_periods[]")
+      expect(page).not_to have_text(I18n.t("gates.adx_teaser"))
     end
   end
 
@@ -36,19 +38,18 @@ RSpec.describe "ADX indicator gating", type: :system do
 
     before { login_as(free_user, scope: :user) }
 
-    it "shows only the ADX 14 period checkbox" do
+    it "shows all ADX period checkboxes" do
       visit_adx_indicator
 
-      expect(page).to have_field("adx_periods[]", with: "14")
-      expect(page).not_to have_field("adx_periods[]", with: "21")
-      expect(page).not_to have_field("adx_periods[]", with: "28")
+      [14, 21, 28].each do |period|
+        expect(page).to have_field("adx_periods[]", with: period.to_s)
+      end
     end
 
-    it "shows an upgrade prompt" do
+    it "does not show an upgrade prompt" do
       visit_adx_indicator
 
-      expect(page).to have_text(I18n.t("gates.adx_upgrade"))
-      expect(page).to have_link(I18n.t("gates.upgrade_link"))
+      expect(page).not_to have_text(I18n.t("gates.adx_upgrade"))
     end
   end
 

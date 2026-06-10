@@ -18,16 +18,18 @@ RSpec.describe "MFI indicator gating", type: :system do
   end
 
   context "as a guest" do
-    it "shows the MFI sign-up teaser" do
+    it "shows all MFI period checkboxes" do
       visit_mfi_indicator
 
-      expect(page).to have_text(I18n.t("gates.mfi_teaser"))
+      [9, 14, 21].each do |period|
+        expect(page).to have_field("mfi_periods[]", with: period.to_s)
+      end
     end
 
-    it "does not show any MFI period checkboxes" do
+    it "does not show the sign-up teaser" do
       visit_mfi_indicator
 
-      expect(page).not_to have_field("mfi_periods[]")
+      expect(page).not_to have_text(I18n.t("gates.mfi_teaser"))
     end
   end
 
@@ -36,18 +38,18 @@ RSpec.describe "MFI indicator gating", type: :system do
 
     before { login_as(free_user, scope: :user) }
 
-    it "shows only the MFI 14 period checkbox" do
+    it "shows all MFI period checkboxes" do
       visit_mfi_indicator
 
-      expect(page).to have_field("mfi_periods[]", with: "14")
-      expect(page).not_to have_field("mfi_periods[]", with: "9")
-      expect(page).not_to have_field("mfi_periods[]", with: "21")
+      [9, 14, 21].each do |period|
+        expect(page).to have_field("mfi_periods[]", with: period.to_s)
+      end
     end
 
-    it "shows an upgrade prompt" do
+    it "does not show an upgrade prompt" do
       visit_mfi_indicator
 
-      expect(page).to have_text(I18n.t("gates.mfi_upgrade"))
+      expect(page).not_to have_text(I18n.t("gates.mfi_upgrade"))
     end
   end
 

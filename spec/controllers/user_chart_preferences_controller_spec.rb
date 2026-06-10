@@ -95,11 +95,11 @@ RSpec.describe UserChartPreferencesController, type: :controller do
         ])
       end
 
-      it "filters out pro-only periods" do
+      it "persists all authorized periods" do
         patch :update_params, params: { symbol: stock.symbol, kind: "sma", periods: [20, 50] }
         sma_entry = user.chart_preferences.find_by(asset_id: stock.id)
                         .enabled_indicators.find { |e| e["kind"] == "sma" }
-        expect(sma_entry["params"]["periods"]).to contain_exactly(50)
+        expect(sma_entry["params"]["periods"]).to contain_exactly(20, 50)
       end
 
       it "returns ok" do

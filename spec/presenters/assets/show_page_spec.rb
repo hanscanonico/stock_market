@@ -95,21 +95,13 @@ RSpec.describe Assets::ShowPage do
   end
 
   describe "gate_history" do
-    context "as a guest (no ability to view full history)" do
-      context "with no start_date param" do
-        it "forces start_date to 1 year ago" do
-          expect(build(ability: guest_ability).start_date).to eq(1.year.ago.to_date)
-        end
+    context "as a guest (can view full history)" do
+      it "does not gate the start_date" do
+        expect(build(start_date: 5.years.ago.to_date.to_s, ability: guest_ability).start_date).to eq(5.years.ago.to_date)
       end
 
-      context "with a start_date earlier than 1 year ago" do
-        it "clamps start_date to 1 year ago" do
-          expect(build(start_date: 3.years.ago.to_date.to_s, ability: guest_ability).start_date).to eq(1.year.ago.to_date)
-        end
-      end
-
-      it "sets history_limited" do
-        expect(build(ability: guest_ability).history_limited).to be true
+      it "does not set history_limited" do
+        expect(build(ability: guest_ability).history_limited).to be_nil
       end
     end
 
@@ -132,10 +124,9 @@ RSpec.describe Assets::ShowPage do
       create(:stock_value, asset: other, date: 1.day.ago,  close: 301.0)
     end
 
-    context "as a guest (cannot compare)" do
-      it "skips comparison data" do
-        presenter = build(compare_with: other.symbol, ability: guest_ability)
-        expect(presenter.comparison_asset).to be_nil
+    context "as a guest (can compare)" do
+      it "loads the comparison asset" do
+        expect(build(compare_with: other.symbol, ability: guest_ability).comparison_asset).to eq(other)
       end
     end
 
@@ -173,19 +164,13 @@ RSpec.describe Assets::ShowPage do
       end
     end
 
-    context "as a free user (cannot select currency)" do
-      it "clears display_currency" do
-        expect(build(display_currency: "EUR", ability: free_ability).display_currency).to be_nil
+    context "as a free user (can select currency)" do
+      it "uses the requested display_currency" do
+        expect(build(display_currency: "EUR", ability: free_ability).display_currency).to eq("EUR")
       end
 
-      it "clears available_currencies" do
-        expect(build(ability: free_ability).available_currencies).to eq([])
-      end
-
-      it "converts values in native currency despite a display_currency param" do
-        presenter = build(display_currency: "EUR", ability: free_ability)
-        native_prices = [value1.close, value2.close, value3.close]
-        expect(presenter.converted_asset_values.map(&:close)).to eq(native_prices)
+      it "populates available_currencies" do
+        expect(build(ability: free_ability).available_currencies).to include("USD", "EUR")
       end
     end
 

@@ -18,10 +18,24 @@ RSpec.describe "Ichimoku indicator gating", type: :system do
   end
 
   context "as a guest" do
-    it "shows the Ichimoku sign-up teaser" do
+    it "shows the Ichimoku title" do
       visit_ichimoku_indicator
 
-      expect(page).to have_text(I18n.t("gates.ichimoku_teaser"))
+      expect(page).to have_text(I18n.t("assets.show.ichimoku.title"))
+    end
+
+    it "does not show the sign-up teaser" do
+      visit_ichimoku_indicator
+
+      expect(page).not_to have_text(I18n.t("gates.ichimoku_teaser"))
+    end
+
+    it "shows param inputs for tenkan, kijun, and senkou_b" do
+      visit_ichimoku_indicator
+
+      expect(page).to have_field("ichimoku_params[tenkan]")
+      expect(page).to have_field("ichimoku_params[kijun]")
+      expect(page).to have_field("ichimoku_params[senkou_b]")
     end
   end
 

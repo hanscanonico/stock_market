@@ -10,6 +10,8 @@ class Ability
   def initialize(user, options = {})
     simulation_count = options.fetch(:simulation_count, 0).to_i
 
+    grant_asset_chart_abilities
+
     if user&.admin?
       can :manage, Asset
       can :access, :admin_panel
@@ -24,8 +26,17 @@ class Ability
 
   private
 
+  def grant_asset_chart_abilities
+    can :view_full_history, :asset
+    can :compare_chart, :asset
+    can :select_currency, :asset
+    IndicatorConfig::REGISTRY.each_value do |config|
+      can config.view_ability, :asset
+      can config.select_ability, :asset if config.select_ability
+    end
+  end
+
   def grant_registered_abilities(user)
-    grant_view_abilities
     can :simulate, :investment
     can :use_screener, :asset
     can :manage, WatchlistItem, user_id: user.id
@@ -38,20 +49,8 @@ class Ability
     grant_pro_abilities
   end
 
-  def grant_view_abilities
-    can :view_full_history, :asset
-    can :compare_chart, :asset
-    IndicatorConfig::REGISTRY.each_value do |config|
-      can config.view_ability, :asset
-    end
-  end
-
   def grant_pro_abilities
     can :create, Arena::Agent
-    can :select_currency, :asset
     can :compare_simulation, :investment
-    IndicatorConfig::REGISTRY.each_value do |config|
-      can config.select_ability, :asset if config.select_ability
-    end
   end
 end

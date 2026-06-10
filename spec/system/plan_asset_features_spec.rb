@@ -15,35 +15,39 @@ RSpec.describe "Plan-gated asset features", type: :system do
   end
 
   context "as a guest" do
-    it "caps history quick-select buttons to 1Y" do
+    it "shows full history quick-select buttons" do
       visit instrument_path(symbol: stock.symbol)
 
       expect(page).to have_button("1Y")
-      expect(page).not_to have_button("2Y")
-      expect(page).not_to have_button("5Y")
-      expect(page).not_to have_button("10Y")
+      expect(page).to have_button("2Y")
+      expect(page).to have_button("5Y")
+      expect(page).to have_button("All")
     end
 
-    it "shows a sign-up notice for limited history" do
+    it "does not show the history-limited notice" do
       visit instrument_path(symbol: stock.symbol)
 
-      expect(page).to have_text(I18n.t("gates.history_limited"))
-      expect(page).to have_link(I18n.t("gates.signup_link"), href: new_user_registration_path)
+      expect(page).not_to have_text(I18n.t("gates.history_limited"))
     end
 
-    it "hides the comparison selector and shows a sign-up prompt" do
+    it "shows the comparison selector" do
       visit instrument_path(symbol: stock.symbol)
 
-      expect(page).not_to have_select(:compare_with)
-      expect(page).to have_text(I18n.t("gates.compare_chart"))
+      expect(page).to have_select(:compare_with)
     end
 
-    it "does not show the currency selector" do
-      create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
+    context "with FX pairs available" do
+      it "shows the currency selector" do
+        fx_pair = create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
+        [3, 2, 1].each do |n|
+          create(:stock_value, asset: fx_pair, date: n.days.ago.to_date,
+                               close: 1.1, open: 1.1, high: 1.11, low: 1.09)
+        end
 
-      visit instrument_path(symbol: stock.symbol)
+        visit instrument_path(symbol: stock.symbol)
 
-      expect(page).not_to have_select(:display_currency)
+        expect(page).to have_select(:display_currency)
+      end
     end
   end
 
@@ -73,14 +77,16 @@ RSpec.describe "Plan-gated asset features", type: :system do
       expect(page).to have_select(:compare_with)
     end
 
-    it "shows an upgrade prompt instead of the currency selector" do
-      create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
+    it "shows the currency selector" do
+      fx_pair = create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
+      [3, 2, 1].each do |n|
+        create(:stock_value, asset: fx_pair, date: n.days.ago.to_date,
+                             close: 1.1, open: 1.1, high: 1.11, low: 1.09)
+      end
 
       visit instrument_path(symbol: stock.symbol)
 
-      expect(page).not_to have_select(:display_currency)
-      expect(page).to have_text(I18n.t("gates.select_currency"))
-      expect(page).to have_link(I18n.t("gates.upgrade_link"))
+      expect(page).to have_select(:display_currency)
     end
   end
 

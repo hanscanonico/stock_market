@@ -41,9 +41,9 @@ RSpec.describe Assets::IndicatorDataLoader do
 
   describe "gate_history" do
     context "as a guest" do
-      it "forces start_date to 1 year ago" do
-        result = load(ability: guest_ability)
-        expect(result.start_date).to eq(1.year.ago.to_date)
+      it "does not gate the start_date" do
+        result = load(start_date: 3.years.ago.to_date.to_s, ability: guest_ability)
+        expect(result.start_date).to eq(3.years.ago.to_date)
       end
     end
 
@@ -59,9 +59,9 @@ RSpec.describe Assets::IndicatorDataLoader do
     let(:other) { create(:stock, symbol: "MSFT") }
 
     context "as a guest" do
-      it "does not load comparison_asset" do
+      it "loads comparison_asset" do
         result = load(compare_with: other.symbol, ability: guest_ability)
-        expect(result.comparison_asset).to be_nil
+        expect(result.comparison_asset).to eq(other)
       end
     end
 
@@ -85,17 +85,18 @@ RSpec.describe Assets::IndicatorDataLoader do
       end
     end
 
-    context "as a free user (cannot select currency)" do
-      it "clears display_currency regardless of params" do
+    context "as a free user (can select currency)" do
+      it "uses the requested display_currency" do
         result = load(display_currency: "EUR", ability: free_ability)
-        expect(result.display_currency).to be_nil
+        expect(result.display_currency).to eq("EUR")
       end
 
-      it "converts in native currency regardless of requested display_currency" do
+      it "converts values to the requested currency" do
         result = load(display_currency: "EUR", ability: free_ability)
-        native_prices = values.map(&:close).sort
-        converted_prices = result.converted_asset_values.map(&:close).sort
-        expect(converted_prices).to eq(native_prices)
+        result.converted_asset_values.each do |v|
+          original = values.find { |sv| sv.date == v.date }
+          expect(v.close).to be_within(0.01).of(original.close / 2.0)
+        end
       end
     end
 

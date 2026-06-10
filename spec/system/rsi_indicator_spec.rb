@@ -18,16 +18,18 @@ RSpec.describe "RSI indicator gating", type: :system do
   end
 
   context "as a guest" do
-    it "shows the RSI sign-up teaser" do
+    it "shows all RSI period checkboxes" do
       visit_rsi_indicator
 
-      expect(page).to have_text(I18n.t("gates.rsi_teaser"))
+      [9, 14, 21, 25].each do |period|
+        expect(page).to have_field("rsi_periods[]", with: period.to_s)
+      end
     end
 
-    it "does not show any RSI period checkboxes" do
+    it "does not show the sign-up teaser" do
       visit_rsi_indicator
 
-      expect(page).not_to have_field("rsi_periods[]")
+      expect(page).not_to have_text(I18n.t("gates.rsi_teaser"))
     end
   end
 
@@ -36,20 +38,18 @@ RSpec.describe "RSI indicator gating", type: :system do
 
     before { login_as(free_user, scope: :user) }
 
-    it "shows only the RSI 14 period checkbox" do
+    it "shows all RSI period checkboxes" do
       visit_rsi_indicator
 
-      expect(page).to have_field("rsi_periods[]", with: "14")
-      expect(page).not_to have_field("rsi_periods[]", with: "9")
-      expect(page).not_to have_field("rsi_periods[]", with: "21")
-      expect(page).not_to have_field("rsi_periods[]", with: "25")
+      [9, 14, 21, 25].each do |period|
+        expect(page).to have_field("rsi_periods[]", with: period.to_s)
+      end
     end
 
-    it "shows an upgrade prompt" do
+    it "does not show an upgrade prompt" do
       visit_rsi_indicator
 
-      expect(page).to have_text(I18n.t("gates.rsi_upgrade"))
-      expect(page).to have_link(I18n.t("gates.upgrade_link"))
+      expect(page).not_to have_text(I18n.t("gates.rsi_upgrade"))
     end
   end
 

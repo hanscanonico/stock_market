@@ -49,8 +49,8 @@ RSpec.describe Ability, type: :model do
         expect(ability).to be_able_to(:compare_chart, :asset)
       end
 
-      it "cannot select currency" do
-        expect(ability).not_to be_able_to(:select_currency, :asset)
+      it "can select currency" do
+        expect(ability).to be_able_to(:select_currency, :asset)
       end
 
       it "cannot compare simulation" do
@@ -61,8 +61,8 @@ RSpec.describe Ability, type: :model do
         expect(ability).to be_able_to(:view_sma, :asset)
       end
 
-      it "cannot select sma period" do
-        expect(ability).not_to be_able_to(:select_sma_period, :asset)
+      it "can select sma period" do
+        expect(ability).to be_able_to(:select_sma_period, :asset)
       end
     end
 
@@ -98,28 +98,28 @@ RSpec.describe Ability, type: :model do
     context "when user is a guest" do
       let(:ability) { Ability.new(nil) }
 
-      it "cannot view full history" do
-        expect(ability).not_to be_able_to(:view_full_history, :asset)
+      it "can view full history" do
+        expect(ability).to be_able_to(:view_full_history, :asset)
       end
 
-      it "cannot compare chart" do
-        expect(ability).not_to be_able_to(:compare_chart, :asset)
+      it "can compare chart" do
+        expect(ability).to be_able_to(:compare_chart, :asset)
       end
 
-      it "cannot select currency" do
-        expect(ability).not_to be_able_to(:select_currency, :asset)
+      it "can select currency" do
+        expect(ability).to be_able_to(:select_currency, :asset)
       end
 
       it "cannot compare simulation" do
         expect(ability).not_to be_able_to(:compare_simulation, :investment)
       end
 
-      it "cannot view sma" do
-        expect(ability).not_to be_able_to(:view_sma, :asset)
+      it "can view sma" do
+        expect(ability).to be_able_to(:view_sma, :asset)
       end
 
-      it "cannot select sma period" do
-        expect(ability).not_to be_able_to(:select_sma_period, :asset)
+      it "can select sma period" do
+        expect(ability).to be_able_to(:select_sma_period, :asset)
       end
     end
   end

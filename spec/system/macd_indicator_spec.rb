@@ -18,16 +18,16 @@ RSpec.describe "MACD indicator gating", type: :system do
   end
 
   context "as a guest" do
-    it "shows the MACD sign-up teaser" do
+    it "shows the MACD period checkbox" do
       visit_macd_indicator
 
-      expect(page).to have_text(I18n.t("gates.macd_teaser"))
+      expect(page).to have_field("macd_periods[]", with: "26")
     end
 
-    it "does not show any MACD period checkboxes" do
+    it "does not show the sign-up teaser" do
       visit_macd_indicator
 
-      expect(page).not_to have_field("macd_periods[]")
+      expect(page).not_to have_text(I18n.t("gates.macd_teaser"))
     end
   end
 
@@ -42,11 +42,10 @@ RSpec.describe "MACD indicator gating", type: :system do
       expect(page).to have_field("macd_periods[]", with: "26")
     end
 
-    it "shows an upgrade prompt" do
+    it "does not show an upgrade prompt" do
       visit_macd_indicator
 
-      expect(page).to have_text(I18n.t("gates.macd_upgrade"))
-      expect(page).to have_link(I18n.t("gates.upgrade_link"))
+      expect(page).not_to have_text(I18n.t("gates.macd_upgrade"))
     end
   end
 

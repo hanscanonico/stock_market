@@ -18,10 +18,16 @@ RSpec.describe "OBV indicator gating", type: :system do
   end
 
   context "as a guest" do
-    it "shows the OBV sign-up teaser" do
+    it "shows the OBV title" do
       visit_obv_indicator
 
-      expect(page).to have_text(I18n.t("gates.obv_teaser"))
+      expect(page).to have_text(I18n.t("assets.show.obv.title"))
+    end
+
+    it "does not show the sign-up teaser" do
+      visit_obv_indicator
+
+      expect(page).not_to have_text(I18n.t("gates.obv_teaser"))
     end
   end
 

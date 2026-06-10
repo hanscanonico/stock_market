@@ -17,16 +17,18 @@ RSpec.describe "Bollinger Bands indicator gating", type: :system do
   end
 
   context "as a guest" do
-    it "shows the Bollinger Bands sign-up teaser" do
+    it "shows all BB period checkboxes" do
       visit_bb_indicator
 
-      expect(page).to have_text(I18n.t("gates.bollinger_bands_teaser"))
+      [10, 20, 50].each do |period|
+        expect(page).to have_field("bollinger_bands_periods[]", with: period.to_s)
+      end
     end
 
-    it "does not show any Bollinger Bands period checkboxes" do
+    it "does not show the sign-up teaser" do
       visit_bb_indicator
 
-      expect(page).not_to have_field("bollinger_bands_periods[]")
+      expect(page).not_to have_text(I18n.t("gates.bollinger_bands_teaser"))
     end
   end
 
@@ -35,19 +37,18 @@ RSpec.describe "Bollinger Bands indicator gating", type: :system do
 
     before { login_as(free_user, scope: :user) }
 
-    it "shows only the BB 20 period checkbox" do
+    it "shows all BB period checkboxes" do
       visit_bb_indicator
 
-      expect(page).to have_field("bollinger_bands_periods[]", with: "20")
-      expect(page).not_to have_field("bollinger_bands_periods[]", with: "10")
-      expect(page).not_to have_field("bollinger_bands_periods[]", with: "50")
+      [10, 20, 50].each do |period|
+        expect(page).to have_field("bollinger_bands_periods[]", with: period.to_s)
+      end
     end
 
-    it "shows an upgrade prompt" do
+    it "does not show an upgrade prompt" do
       visit_bb_indicator
 
-      expect(page).to have_text(I18n.t("gates.bollinger_bands_upgrade"))
-      expect(page).to have_link(I18n.t("gates.upgrade_link"))
+      expect(page).not_to have_text(I18n.t("gates.bollinger_bands_upgrade"))
     end
   end
 

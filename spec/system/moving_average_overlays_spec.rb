@@ -19,16 +19,18 @@ RSpec.describe "Moving average overlay indicators (WMA, HMA, DEMA, TEMA)", type:
       let(:indicator_path) { indicator_instrument_path(symbol: stock.symbol, kind: kind) }
 
       context "as a guest" do
-        it "shows the sign-up teaser" do
+        it "shows all period checkboxes" do
           visit indicator_path
 
-          expect(page).to have_text(I18n.t("gates.#{kind}_teaser"))
+          [20, 50, 100, 200].each do |period|
+            expect(page).to have_field("#{kind}_periods[]", with: period.to_s)
+          end
         end
 
-        it "does not show period checkboxes" do
+        it "does not show the sign-up teaser" do
           visit indicator_path
 
-          expect(page).not_to have_field("#{kind}_periods[]")
+          expect(page).not_to have_text(I18n.t("gates.#{kind}_teaser"))
         end
       end
 
@@ -37,20 +39,18 @@ RSpec.describe "Moving average overlay indicators (WMA, HMA, DEMA, TEMA)", type:
 
         before { login_as(free_user, scope: :user) }
 
-        it "shows only the free period (50)" do
+        it "shows all period checkboxes" do
           visit indicator_path
 
-          expect(page).to have_field("#{kind}_periods[]", with: "50")
-          [20, 100, 200].each do |p|
-            expect(page).not_to have_field("#{kind}_periods[]", with: p.to_s)
+          [20, 50, 100, 200].each do |period|
+            expect(page).to have_field("#{kind}_periods[]", with: period.to_s)
           end
         end
 
-        it "shows an upgrade prompt" do
+        it "does not show an upgrade prompt" do
           visit indicator_path
 
-          expect(page).to have_text(I18n.t("gates.#{kind}_upgrade"))
-          expect(page).to have_link(I18n.t("gates.upgrade_link"))
+          expect(page).not_to have_text(I18n.t("gates.#{kind}_upgrade"))
         end
       end
 

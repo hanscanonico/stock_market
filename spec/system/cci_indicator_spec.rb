@@ -18,16 +18,18 @@ RSpec.describe "CCI indicator gating", type: :system do
   end
 
   context "as a guest" do
-    it "shows the CCI sign-up teaser" do
+    it "shows all CCI period checkboxes" do
       visit_cci_indicator
 
-      expect(page).to have_text(I18n.t("gates.cci_teaser"))
+      [14, 20, 50].each do |period|
+        expect(page).to have_field("cci_periods[]", with: period.to_s)
+      end
     end
 
-    it "does not show any CCI period checkboxes" do
+    it "does not show the sign-up teaser" do
       visit_cci_indicator
 
-      expect(page).not_to have_field("cci_periods[]")
+      expect(page).not_to have_text(I18n.t("gates.cci_teaser"))
     end
   end
 
@@ -36,18 +38,18 @@ RSpec.describe "CCI indicator gating", type: :system do
 
     before { login_as(free_user, scope: :user) }
 
-    it "shows only the CCI 20 period checkbox" do
+    it "shows all CCI period checkboxes" do
       visit_cci_indicator
 
-      expect(page).to have_field("cci_periods[]", with: "20")
-      expect(page).not_to have_field("cci_periods[]", with: "14")
-      expect(page).not_to have_field("cci_periods[]", with: "50")
+      [14, 20, 50].each do |period|
+        expect(page).to have_field("cci_periods[]", with: period.to_s)
+      end
     end
 
-    it "shows an upgrade prompt" do
+    it "does not show an upgrade prompt" do
       visit_cci_indicator
 
-      expect(page).to have_text(I18n.t("gates.cci_upgrade"))
+      expect(page).not_to have_text(I18n.t("gates.cci_upgrade"))
     end
   end
 
