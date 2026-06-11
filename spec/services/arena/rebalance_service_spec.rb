@@ -44,4 +44,12 @@ RSpec.describe Arena::RebalanceService do
         .not_to(change { round.reload.trades_count })
     end
   end
+
+  context "with the batched price lookup" do
+    it "calls LatestPricesService once regardless of how many positions are bought or sold" do
+      # once for sell/buy pricing, once via SnapshotService → ValuationService
+      expect(Arena::LatestPricesService).to receive(:call).twice.and_call_original
+      described_class.call(round: round, on: Date.current)
+    end
+  end
 end

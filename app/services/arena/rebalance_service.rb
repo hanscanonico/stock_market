@@ -20,6 +20,9 @@ module Arena
       open_positions = @round.positions.status_open.includes(:asset).to_a
       held_ids = open_positions.map(&:asset_id)
 
+      all_ids = (held_ids + target_ids).uniq
+      @prices = LatestPricesService.call(asset_ids: all_ids, on: @on)
+
       sell(open_positions.reject { |position| target_ids.include?(position.asset_id) })
       buy(target.reject { |asset| held_ids.include?(asset.id) })
 
@@ -71,7 +74,7 @@ module Arena
     end
 
     def price_on(asset)
-      Assets::Value.where(asset_id: asset.id, date: ..@on).order(date: :desc).first&.close
+      @prices[asset.id]
     end
   end
 end

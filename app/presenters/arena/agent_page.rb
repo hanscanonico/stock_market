@@ -30,14 +30,17 @@ module Arena
     def positions
       return [] unless @round && @latest
 
-      @positions ||= @round.positions.status_open.includes(:asset).map do |pos|
-        close = Assets::Value.where(asset_id: pos.asset_id, date: ..@latest)
-                             .order(date: :desc).first&.close
-        pnl = close ? (close - pos.entry_price) * pos.shares : nil
-        fee = Arena::FeeSchedule.entry_fee(shares: pos.shares, close: pos.entry_price,
-                                           fees: @agent.fee_schedule_for(pos.asset.category))
-        { position: pos, asset: pos.asset, shares: pos.shares,
-          entry_fee: fee, current_price: close, unrealized_pnl: pnl }
+      @positions ||= begin
+        open = @round.positions.status_open.includes(:asset).to_a
+        prices = Arena::LatestPricesService.call(asset_ids: open.map(&:asset_id), on: @latest)
+        open.map do |pos|
+          close = prices[pos.asset_id]
+          pnl = close ? (close - pos.entry_price) * pos.shares : nil
+          fee = Arena::FeeSchedule.entry_fee(shares: pos.shares, close: pos.entry_price,
+                                             fees: @agent.fee_schedule_for(pos.asset.category))
+          { position: pos, asset: pos.asset, shares: pos.shares,
+            entry_fee: fee, current_price: close, unrealized_pnl: pnl }
+        end
       end
     end
   end
