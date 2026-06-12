@@ -1,31 +1,19 @@
 import yfinance as yf
 import pandas as pd
 from datetime import datetime, timedelta
-import subprocess
 import sys
 
-def get_latest_date_from_db(symbol):
+def parse_latest_date(date_str):
     """
-    Get the latest date from the Rails database by running a Rails command.
-    Uses subprocess.run with argument array to avoid shell injection.
+    Parse the latest date passed by the caller (YYYY-MM-DD).
+    Returns 1970-01-01 when absent or unparseable, which triggers a full fetch.
     """
+    if not date_str:
+        return datetime(1970, 1, 1)
     try:
-        # Run Rails command to get the latest asset value date
-        # Security: use subprocess.run with shell=False to prevent command injection
-        runner_code = f"puts Asset.find_by_symbol('{symbol}')&.latest_asset_value&.date&.strftime('%Y-%m-%d') || '1970-01-01'"
-        result = subprocess.run(
-            ["rails", "runner", runner_code],
-            capture_output=True, text=True
-        ).stdout.strip()
-
-        if result:
-            return datetime.strptime(result, '%Y-%m-%d')
-        else:
-            # If no data exists, start from 1970
-            return datetime(1970, 1, 1)
-    except Exception as e:
-        print(f"Error getting latest date from DB: {e}")
-        # Fallback to 1970 if there's an error
+        return datetime.strptime(date_str, '%Y-%m-%d')
+    except ValueError:
+        print(f"Invalid date '{date_str}', fetching full history")
         return datetime(1970, 1, 1)
 
 def fetch_asset_data(symbol, start_date=None):
@@ -58,18 +46,10 @@ def main():
 
     print(f"=== {symbol} Incremental Data Import ===")
 
-    # Accept latest date as a CLI argument to avoid spawning a `rails runner` subprocess.
-    # Falls back to querying the database when called standalone (e.g. from the command line).
-    if len(sys.argv) > 3:
-        try:
-            latest_date = datetime.strptime(sys.argv[3], '%Y-%m-%d')
-            print(f"Latest date from caller: {latest_date.strftime('%Y-%m-%d')}")
-        except ValueError:
-            latest_date = get_latest_date_from_db(symbol)
-            print(f"Latest date in database: {latest_date.strftime('%Y-%m-%d')}")
-    else:
-        latest_date = get_latest_date_from_db(symbol)
-        print(f"Latest date in database: {latest_date.strftime('%Y-%m-%d')}")
+    # The caller (Assets::UpdateService) passes the latest date already in the
+    # database; without it the script fetches the full history.
+    latest_date = parse_latest_date(sys.argv[3] if len(sys.argv) > 3 else None)
+    print(f"Latest date from caller: {latest_date.strftime('%Y-%m-%d')}")
     
     # If we have recent data (within last 7 days), only fetch recent data
     if latest_date > datetime.now() - timedelta(days=7):

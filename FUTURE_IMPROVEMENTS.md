@@ -67,5 +67,3 @@ Combine indicators into entry/exit rules, test on historical data, show win-rate
 - Stretch: save strategies, compare across assets
 
 ## 5. Simulation Page use agents
-
-## 6. 

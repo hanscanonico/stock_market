@@ -82,12 +82,9 @@ namespace :data do
 
     # Execute import based on mode
     case mode
-    when "full"
-      puts "🆕 New asset - downloading all historical data..."
-      run_full_import(symbol, name, description, category)
-    when "incremental"
-      puts "🔄 Running incremental import to get latest data..."
-      run_incremental_import(symbol, name, description, category)
+    when "full", "incremental"
+      puts(mode == "full" ? "🆕 New asset - downloading all historical data..." : "🔄 Fetching latest data...")
+      run_sync_import(symbol, name, description, category)
     when "csv"
       puts "📊 Importing from CSV file..."
       run_csv_import(csv_file, symbol, name, description, category)
@@ -182,110 +179,14 @@ namespace :data do
     end
   end
 
-  def run_full_import(symbol, name, description, category = nil)
-    # Generate filename
-    output_file = "#{symbol.gsub(/[^a-zA-Z0-9]/, '_').downcase}_data.csv"
-
-    # Download data
-    puts "📥 Downloading data for #{symbol}..."
-    python_script = Rails.root.join("asset_data.py")
-    venv_python = Rails.root.join("venv/bin/python")
-
-    result = if File.exist?(venv_python)
-               system("#{venv_python} #{python_script} #{symbol} #{output_file}")
-             else
-               system("python #{python_script} #{symbol} #{output_file}")
-             end
-
-    unless result
-      puts "❌ Failed to download data for #{symbol}"
-      exit 1
-    end
-
-    # Import data
-    puts "📊 Importing data to database..."
-    importer = AssetImporters::AssetImporterService.new(
-      file_path: Rails.root.join(output_file),
-      symbol: symbol,
-      name: name,
-      description: description,
-      category: category
-    )
-
-    begin
-      importer.import
-      puts "✅ Full import completed!"
-    rescue StandardError => e
-      puts "❌ Error during import: #{e.message}"
-      exit 1
-    end
-  end
-
-  def run_incremental_import(symbol, name, description, category = nil)
-    output_file = generate_incremental_filename(symbol)
-
-    return unless download_incremental_data?(symbol, output_file)
-
-    incremental_csv = Rails.root.join(output_file)
-    return unless file_exists?(incremental_csv, "Database is already up to date - no new data needed")
-
-    import_incremental_data(incremental_csv, symbol, name, description, category, output_file)
-  end
-
-  def generate_incremental_filename(symbol)
-    "#{symbol.gsub(/[^a-zA-Z0-9]/, '_').downcase}_data_incremental.csv"
-  end
-
-  def download_incremental_data?(symbol, output_file)
-    puts "📥 Downloading latest data for #{symbol}..."
-    python_script = Rails.root.join("asset_data_incremental.py")
-    venv_python = Rails.root.join("venv/bin/python")
-
-    result = if File.exist?(venv_python)
-               system("#{venv_python} #{python_script} #{symbol} #{output_file}")
-             else
-               system("python #{python_script} #{symbol} #{output_file}")
-             end
-
-    unless result
-      puts "❌ Failed to download incremental data for #{symbol}"
-      exit 1
-    end
-
-    true
-  end
-
-  def file_exists?(file_path, message)
-    if File.exist?(file_path)
-      true
-    else
-      puts "✅ #{message}"
-      false
-    end
-  end
-
-  def import_incremental_data(incremental_csv, symbol, name, description, category, output_file)
-    puts "📊 Importing new data to database..."
-    importer = AssetImporters::AssetImporterService.new(
-      file_path: incremental_csv,
-      symbol: symbol,
-      name: name,
-      description: description,
-      category: category
-    )
-
-    begin
-      importer.import
-      puts "✅ Incremental import completed!"
-
-      # Clean up the incremental CSV file
-      File.delete(incremental_csv)
-      puts "🧹 Cleaned up temporary file"
-    rescue StandardError => e
-      puts "❌ Error during import: #{e.message}"
-      puts "📁 Incremental data file preserved for debugging: #{output_file}"
-      exit 1
-    end
+  def run_sync_import(symbol, name, description, category = nil)
+    category ||= Asset.determine_category(symbol)
+    asset = Assets::SingleSyncService.call(symbol: symbol, name: name, category: category)
+    asset.update!(description: description) if description.present? && asset.description.blank?
+    puts "✅ Import completed!"
+  rescue StandardError => e
+    puts "❌ Error during import: #{e.message}"
+    exit 1
   end
 
   def run_csv_import(csv_file, symbol, name, description, category = nil)
