@@ -8,12 +8,18 @@ module Currencies
     def self.with_coverage(sources:)
       reduce_sources(sources) do |source|
         asset_dates = source[:asset_values].map(&:date)
-        candidates_for(source[:currency]).select do |target|
+        pairs_by_target = fx_pairs_for(source[:currency])
+        targets = ([source[:currency]] + pairs_by_target.keys).compact.uniq.sort
+        next targets if asset_dates.empty?
+
+        window = ConverterService::FORWARD_FILL_WINDOW
+        fx_dates_by_asset_id = fx_dates_for(pairs_by_target.values, asset_dates.min - window, asset_dates.max)
+        targets.select do |target|
           target == source[:currency] ||
-            fully_covers?(
-              from: source[:currency], to: target,
+            covers?(
               asset_dates: asset_dates,
-              window: ConverterService::FORWARD_FILL_WINDOW
+              fx_dates: fx_dates_by_asset_id[pairs_by_target[target].asset.id] || [],
+              window: window
             )
         end
       end
@@ -35,26 +41,35 @@ module Currencies
       ([currency] + via_quote + via_base).uniq.compact.sort
     end
 
-    def self.fully_covers?(from:, to:, asset_dates:, window:)
-      return true if asset_dates.empty?
+    # One query for every FX pair touching the currency, keyed by the other
+    # currency of the pair. Pairs quoted in the source currency win over
+    # pairs based in it, matching ConverterService#find_fx_pair preference.
+    def self.fx_pairs_for(currency)
+      pairs = Assets::ForeignExchange
+              .eager_load(:asset)
+              .where(base_currency: currency)
+              .or(Assets::ForeignExchange.eager_load(:asset).where(quote_currency: currency))
+      by_target = {}
+      pairs.each do |pair|
+        by_target[pair.base_currency] = pair if pair.quote_currency == currency
+        by_target[pair.quote_currency] ||= pair if pair.base_currency == currency
+      end
+      by_target.except(currency)
+    end
 
-      pair = find_fx_pair(from, to)
-      return false unless pair
+    def self.fx_dates_for(pairs, min_date, max_date)
+      Assets::Value.where(asset_id: pairs.map { |p| p.asset.id }, date: min_date..max_date)
+                   .order(:date)
+                   .pluck(:asset_id, :date)
+                   .each_with_object({}) { |(asset_id, date), h| (h[asset_id] ||= []) << date }
+    end
 
-      min_date = asset_dates.min - window
-      max_date = asset_dates.max
-      fx_dates = pair.asset_values.where(date: min_date..max_date).pluck(:date).sort
-
+    def self.covers?(asset_dates:, fx_dates:, window:)
       asset_dates.all? do |asset_date|
         lower = asset_date - window
         found = fx_dates.bsearch { |d| d >= lower }
         found && found <= asset_date
       end
-    end
-
-    def self.find_fx_pair(from, to)
-      Assets::ForeignExchange.eager_load(:asset).find_by(base_currency: to, quote_currency: from) ||
-        Assets::ForeignExchange.eager_load(:asset).find_by(base_currency: from, quote_currency: to)
     end
 
     def self.reduce_sources(sources, &)
@@ -64,6 +79,6 @@ module Currencies
       sets.reduce { |intersection, set| intersection & set }.sort
     end
 
-    private_class_method :candidates_for, :fully_covers?, :find_fx_pair, :reduce_sources
+    private_class_method :candidates_for, :fx_pairs_for, :fx_dates_for, :covers?, :reduce_sources
   end
 end
