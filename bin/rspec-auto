@@ -4,19 +4,12 @@ set -euo pipefail
 spec_files=()
 no_spec=()
 
-while IFS= read -r line; do
-  # Extract status (first 2 chars) and path
-  status="${line:0:2}"
-  path="${line:3}"
-
-  # Handle renames: "R  old -> new" or "R old -> new"
-  if [[ "$path" == *" -> "* ]]; then
-    path="${path##* -> }"
-  fi
-
-  # Skip deleted files
-  if [[ "$status" == "D " || "$status" == " D" || "$status" == "DD" ]]; then
-    continue
+while IFS=$'\t' read -r status old new; do
+  # For renames (R100, R075, etc.) the new path is in $new; otherwise it's in $old
+  if [[ "$status" == R* ]]; then
+    path="$new"
+  else
+    path="$old"
   fi
 
   # Already a spec file
@@ -50,7 +43,7 @@ while IFS= read -r line; do
   fi
 
   # Everything else (CSS, ERB, JS, config, etc.) — skip silently
-done < <(git status --porcelain)
+done < <(git diff --cached --name-status --diff-filter=ACMR)
 
 # Dedupe
 if [[ ${#spec_files[@]} -gt 0 ]]; then
