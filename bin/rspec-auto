@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+spec_files=()
+no_spec=()
+
+while IFS= read -r line; do
+  # Extract status (first 2 chars) and path
+  status="${line:0:2}"
+  path="${line:3}"
+
+  # Handle renames: "R  old -> new" or "R old -> new"
+  if [[ "$path" == *" -> "* ]]; then
+    path="${path##* -> }"
+  fi
+
+  # Skip deleted files
+  if [[ "$status" == "D " || "$status" == " D" || "$status" == "DD" ]]; then
+    continue
+  fi
+
+  # Already a spec file
+  if [[ "$path" =~ ^spec/.*_spec\.rb$ ]] && [[ -f "$path" ]]; then
+    spec_files+=("$path")
+    continue
+  fi
+
+  # Map app/ source to spec/
+  if [[ "$path" =~ ^app/(.+)\.rb$ ]]; then
+    inner="${BASH_REMATCH[1]}"
+    candidate="spec/${inner}_spec.rb"
+    if [[ -f "$candidate" ]]; then
+      spec_files+=("$candidate")
+    else
+      no_spec+=("$path")
+    fi
+    continue
+  fi
+
+  # Map lib/ source to spec/lib/
+  if [[ "$path" =~ ^lib/(.+)\.rb$ ]]; then
+    inner="${BASH_REMATCH[1]}"
+    candidate="spec/lib/${inner}_spec.rb"
+    if [[ -f "$candidate" ]]; then
+      spec_files+=("$candidate")
+    else
+      no_spec+=("$path")
+    fi
+    continue
+  fi
+
+  # Everything else (CSS, ERB, JS, config, etc.) — skip silently
+done < <(git status --porcelain)
+
+# Dedupe
+if [[ ${#spec_files[@]} -gt 0 ]]; then
+  mapfile -t spec_files < <(printf '%s\n' "${spec_files[@]}" | sort -u)
+fi
+
+# Report files with no matching spec
+if [[ ${#no_spec[@]} -gt 0 ]]; then
+  echo "--- No matching spec for:" >&2
+  for f in "${no_spec[@]}"; do
+    echo "  $f" >&2
+  done
+  echo "---" >&2
+fi
+
+if [[ ${#spec_files[@]} -eq 0 ]]; then
+  echo "No matching specs for current changes."
+  exit 0
+fi
+
+echo "Running specs: ${spec_files[*]}"
+exec bundle exec rspec "${spec_files[@]}" "$@"
