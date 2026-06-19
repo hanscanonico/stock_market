@@ -1,10 +1,13 @@
 # frozen_string_literal: true
 
 module Arena
-  # Moves a round's basket toward the strategy's top-N picks: sell positions that
-  # dropped out, buy new entrants with available cash (equal-weight), all
-  # fee-adjusted. Naturally idempotent per (round, date) — re-running with the
-  # same data leaves membership unchanged, so no trades occur.
+  # Moves a round's basket toward the strategy's top-N picks with hysteresis: a
+  # held position is sold only once it slips beyond the horizon's tolerance band
+  # (top_n + band), and freed slots are refilled with the best non-held picks, all
+  # fee-adjusted. This is the agent's cost-aware decision — it trades only when a
+  # signal change is decisive enough to justify the churn, not on a calendar.
+  # Naturally idempotent per (round, date): re-running with the same data leaves
+  # the sticky membership unchanged, so no trades occur.
   class RebalanceService
     include Callable
 
@@ -15,21 +18,38 @@ module Arena
     end
 
     def call
-      target = ScoringService.call(agent: @agent, as_of: @on).pluck(:asset)
-      target_ids = target.map(&:id)
-      open_positions = @round.positions.status_open.includes(:asset).to_a
-      held_ids = open_positions.map(&:asset_id)
+      to_sell, to_buy = plan
 
-      all_ids = (held_ids + target_ids).uniq
-      @prices = LatestPricesService.call(asset_ids: all_ids, on: @on)
-
-      sell(open_positions.reject { |position| target_ids.include?(position.asset_id) })
-      buy(target.reject { |asset| held_ids.include?(asset.id) })
+      @prices = LatestPricesService.call(asset_ids: (to_sell.map(&:asset_id) + to_buy.map(&:id)).uniq, on: @on)
+      sell(to_sell)
+      buy(to_buy)
 
       SnapshotService.call(round: @round, on: @on)
     end
 
     private
+
+    # The cost-aware decision: which holdings to sell and which picks to buy.
+    def plan
+      top_n = @agent.strategy.top_n
+      ranked = ScoringService.call(agent: @agent, as_of: @on, depth: top_n + hysteresis_band).pluck(:asset)
+      target_ids = ranked.first(top_n).map(&:id) # the ideal book
+      tolerated_ids = ranked.map(&:id)           # top_n + band: keep if already held
+
+      open_positions = @round.positions.status_open.includes(:asset).to_a
+
+      # Sell only holdings that have fallen outside the tolerance band, then refill
+      # the freed slots with the best non-held targets, keeping the book at top_n.
+      to_sell = open_positions.reject { |position| tolerated_ids.include?(position.asset_id) }
+      kept_ids = open_positions.map(&:asset_id) - to_sell.map(&:asset_id)
+      to_buy_ids = (target_ids - kept_ids).first([top_n - kept_ids.size, 0].max)
+
+      [to_sell, ranked.select { |asset| to_buy_ids.include?(asset.id) }]
+    end
+
+    def hysteresis_band
+      Arena::Calendar.hysteresis_band(@agent.horizon)
+    end
 
     def sell(positions)
       positions.each do |position|
@@ -49,7 +69,9 @@ module Arena
       return if cash <= 0
 
       per = cash / assets.size
-      weight = (1.0 / [assets.size, 1].max).round(4)
+      # Equal-weight across the whole top_n book, not just this run's buys — an
+      # incremental refill is still one slot of a top_n-name book, not 100%.
+      weight = (1.0 / @agent.strategy.top_n).round(4)
       assets.each do |asset|
         close = price_on(asset)
         next if close.nil? || close.to_d.zero?

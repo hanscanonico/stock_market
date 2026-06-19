@@ -43,11 +43,20 @@ while IFS=$'\t' read -r status old new; do
   fi
 
   # Everything else (CSS, ERB, JS, config, etc.) — skip silently
-done < <(git diff --cached --name-status --diff-filter=ACMR)
+done < <(
+  # Staged and unstaged changes to tracked files (vs HEAD)
+  git diff HEAD --name-status --diff-filter=ACMR
+  # Untracked files (not yet added) — emit with an "A" status, tab-separated
+  git ls-files --others --exclude-standard | sed 's/^/A\t/'
+)
 
-# Dedupe
+# Dedupe (portable; avoids mapfile, which is absent in bash 3.2)
 if [[ ${#spec_files[@]} -gt 0 ]]; then
-  mapfile -t spec_files < <(printf '%s\n' "${spec_files[@]}" | sort -u)
+  deduped=()
+  while IFS= read -r line; do
+    deduped+=("$line")
+  done < <(printf '%s\n' "${spec_files[@]}" | sort -u)
+  spec_files=("${deduped[@]}")
 fi
 
 # Report files with no matching spec

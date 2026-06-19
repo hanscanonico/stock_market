@@ -52,4 +52,69 @@ RSpec.describe Arena::RebalanceService do
       described_class.call(round: round, on: Date.current)
     end
   end
+
+  # With a non-zero hysteresis band (year horizon → band 5, top_n 5 → tolerance
+  # top 10) a held position is only sold once it slips past the tolerated rank.
+  context "with hysteresis (year horizon, sticky membership)" do
+    # R1 (highest) .. R12 (lowest) by momentum, all ranked above the S0..S5 fixtures.
+    let(:ranked) do
+      (1..12).map { |i| stock_with_final_close("R#{i}", 200 - ((i - 1) * 5)) }
+    end
+    let(:agent) { create(:arena_agent, strategy_key: "momentum_5d", horizon: "year", config: { "top_n" => 5 }) }
+    let(:round) do
+      create(:arena_round, agent: agent, horizon: "year", cash_balance: 100_000, starting_cash: 100_000)
+    end
+
+    def hold(asset)
+      create(:arena_position, round: round, asset: asset, shares: 100, entry_price: 50)
+    end
+
+    before { ranked } # materialize the universe
+
+    it "keeps holdings that slipped only within the band, trading nothing" do
+      [3, 4, 5, 6, 7].each { |rank| hold(ranked[rank - 1]) } # ranks 3..7, all tolerated
+
+      expect { described_class.call(round: round, on: Date.current) }
+        .not_to(change { round.reload.trades_count }.from(0))
+
+      held = round.positions.status_open.map { |p| p.asset.symbol }
+      expect(held).to match_array(%w[R3 R4 R5 R6 R7]) # R1/R2 not chased
+    end
+
+    it "sells a holding that fell beyond the band and refills the slot with the best non-held pick" do
+      [3, 4, 5, 6].each { |rank| hold(ranked[rank - 1]) } # ranks 3..6, tolerated
+      stale = hold(ranked[10]) # rank 11, beyond the top-10 tolerance
+
+      described_class.call(round: round, on: Date.current)
+      round.reload
+
+      expect(stale.reload).to be_status_closed
+      expect(round.trades_count).to eq(2) # one sell + one buy
+      held = round.positions.status_open.map { |p| p.asset.symbol }
+      expect(held).to match_array(%w[R1 R3 R4 R5 R6]) # R1 fills the freed slot
+    end
+  end
+
+  # Pins the month band (3): top_n 5 → tolerance top 8. Rank 8 is kept, rank 9 sold.
+  context "with the month horizon band boundary" do
+    let(:ranked) do
+      (1..12).map { |i| stock_with_final_close("R#{i}", 200 - ((i - 1) * 5)) }
+    end
+    let(:agent) { create(:arena_agent, strategy_key: "momentum_5d", horizon: "month", config: { "top_n" => 5 }) }
+    let(:round) do
+      create(:arena_round, agent: agent, horizon: "month", cash_balance: 100_000, starting_cash: 100_000)
+    end
+
+    before { ranked }
+
+    it "keeps a holding at rank top_n + 3 but sells one at rank top_n + 4" do
+      [5, 6, 7, 8, 9].each { |rank| create(:arena_position, round: round, asset: ranked[rank - 1], shares: 100) }
+
+      described_class.call(round: round, on: Date.current)
+
+      held = round.reload.positions.status_open.map { |p| p.asset.symbol }
+      expect(held).to include("R8")     # rank 8 = top_n + 3, within band
+      expect(held).not_to include("R9") # rank 9 = top_n + 4, beyond band → sold
+    end
+  end
 end

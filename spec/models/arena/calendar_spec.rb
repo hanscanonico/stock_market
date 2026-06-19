@@ -111,7 +111,7 @@ RSpec.describe Arena::Calendar do
       end
     end
 
-    context "with :week horizon (daily rebalance)" do
+    context "with :week horizon (daily evaluation)" do
       let(:started) { Date.new(2026, 6, 8) } # Monday
 
       it "is false on the open day itself" do
@@ -127,48 +127,50 @@ RSpec.describe Arena::Calendar do
       end
     end
 
-    context "with :month horizon (weekly rebalance every 7 days)" do
+    context "with :month horizon (daily evaluation)" do
       let(:started) { Date.new(2026, 6, 1) }
 
       it "is false on the open day" do
         expect(described_class.rebalance_due?(:month, started, started)).to be false
       end
 
-      it "is true on day 7" do
-        expect(described_class.rebalance_due?(:month, started, started + 7)).to be true
-      end
-
-      it "is false on day 6" do
-        expect(described_class.rebalance_due?(:month, started, started + 6)).to be false
-      end
-
-      it "is true on day 14" do
-        expect(described_class.rebalance_due?(:month, started, started + 14)).to be true
+      it "is true every subsequent day" do
+        (1..30).each do |offset|
+          expect(described_class.rebalance_due?(:month, started, started + offset)).to(
+            be(true), "expected true for day +#{offset}"
+          )
+        end
       end
     end
 
-    context "with :year horizon (monthly rebalance on the 1st)" do
+    context "with :year horizon (daily evaluation)" do
       let(:started) { Date.new(2026, 1, 1) }
 
       it "is false on the open day" do
         expect(described_class.rebalance_due?(:year, started, started)).to be false
       end
 
-      it "is true on Feb 1" do
+      it "is true on the day after open and mid-month days, not only the 1st" do
+        expect(described_class.rebalance_due?(:year, started, Date.new(2026, 1, 2))).to be true
+        expect(described_class.rebalance_due?(:year, started, Date.new(2026, 1, 15))).to be true
         expect(described_class.rebalance_due?(:year, started, Date.new(2026, 2, 1))).to be true
       end
+    end
+  end
 
-      it "is false on Jan 15" do
-        expect(described_class.rebalance_due?(:year, started, Date.new(2026, 1, 15))).to be false
-      end
+  describe ".hysteresis_band" do
+    it "is 0 for week and continuous (trade on any top_n change)" do
+      expect(described_class.hysteresis_band(:week)).to eq(0)
+      expect(described_class.hysteresis_band(:continuous)).to eq(0)
+    end
 
-      it "is true on each subsequent 1st of month" do
-        (3..12).each do |month|
-          expect(described_class.rebalance_due?(:year, started, Date.new(2026, month, 1))).to(
-            be(true), "expected true for month #{month}"
-          )
-        end
-      end
+    it "widens with horizon length" do
+      expect(described_class.hysteresis_band(:month)).to eq(3)
+      expect(described_class.hysteresis_band(:year)).to eq(5)
+    end
+
+    it "defaults to 0 for an unknown horizon" do
+      expect(described_class.hysteresis_band(:fortnight)).to eq(0)
     end
   end
 end

@@ -31,17 +31,25 @@ module Arena
       end
     end
 
-    # Is a (non-initial) rebalance due on +today+ for a round opened on +started_on+?
-    # Cadence is proportional to the horizon; the initial allocation happens at open.
+    # Should the book be re-evaluated on +today+ for a round opened on +started_on+?
+    # Every horizon evaluates daily after the open (except :day, whose round settles
+    # the next day before any in-round rebalance applies). The actual trade/no-trade
+    # decision lives in RebalanceService via the horizon-scaled hysteresis band below.
     def rebalance_due?(horizon, started_on, today)
       return false if today == started_on
 
-      case horizon.to_s
-      when "continuous", "week" then true                     # daily
-      when "month" then ((today - started_on).to_i % 7).zero? # weekly
-      when "year"  then today.day == 1                        # monthly
-      else false                                              # day: one pick per round
-      end
+      horizon.to_s != "day"
+    end
+
+    # Extra ranks beyond top_n a held position may slip to before it is sold. A
+    # wider band makes the agent more reluctant to trade, so churn (and fees) scale
+    # down with horizon length rather than by an arbitrary calendar cadence. Tunable.
+    # ":day" is intentionally absent — its round never rebalances, so the band is
+    # never consulted and the fetch default (0) is moot.
+    HYSTERESIS_BANDS = { "week" => 0, "month" => 3, "year" => 5, "continuous" => 0 }.freeze
+
+    def hysteresis_band(horizon)
+      HYSTERESIS_BANDS.fetch(horizon.to_s, 0)
     end
   end
 end
