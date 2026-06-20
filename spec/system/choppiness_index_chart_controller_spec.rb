@@ -32,7 +32,7 @@ RSpec.describe "Choppiness Index chart controller", type: :system, js: true do
     before { visit instrument_path(symbol: stock.symbol, choppiness_index_periods: [14]) }
 
     it "makes the Choppiness Index pane visible after datasets are dispatched" do
-      expect(page).to have_css(".choppiness-index-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".choppiness-index-pane:not([hidden])")
     end
 
     it "renders a canvas inside the Choppiness Index pane" do

@@ -31,7 +31,7 @@ RSpec.describe "Fisher Transform chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, fisher_transform_periods: [10]) }
 
     it "makes the Fisher Transform pane visible after datasets are dispatched" do
-      expect(page).to have_css(".fisher-transform-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".fisher-transform-pane:not([hidden])")
     end
 
     it "renders a canvas inside the Fisher Transform pane" do

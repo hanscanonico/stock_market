@@ -32,7 +32,7 @@ RSpec.describe "CMF chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, cmf_periods: [20]) }
 
     it "makes the CMF pane visible after datasets are dispatched" do
-      expect(page).to have_css(".cmf-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".cmf-pane:not([hidden])")
     end
 
     it "renders a canvas inside the CMF pane" do

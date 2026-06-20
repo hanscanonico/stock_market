@@ -20,6 +20,11 @@ end
 # Use headless Chrome for JavaScript tests
 Capybara.javascript_driver = :selenium_chrome_headless
 
+# Give async (JS-driven) assertions enough time to settle without per-call
+# `wait:` overrides scattered through the specs. Chart panes render after a
+# round-trip + Chartkick draw, so 5s is the suite-wide ceiling.
+Capybara.default_max_wait_time = 5
+
 # Default to rack_test for non-JS tests
 Capybara.default_driver = :rack_test
 

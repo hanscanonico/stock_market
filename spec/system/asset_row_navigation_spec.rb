@@ -19,7 +19,7 @@ RSpec.describe "Asset row navigation", type: :system do
     it "navigates to the asset detail page", js: true do
       row = find("tr.asset-table-row", text: "AAPL")
       row.find("a.row-link").click
-      expect(page).to have_current_path("/instruments/AAPL", wait: 5)
+      expect(page).to have_current_path("/instruments/AAPL")
     end
   end
 
@@ -27,7 +27,7 @@ RSpec.describe "Asset row navigation", type: :system do
     it "does not navigate away", js: true do
       row = find("tr.asset-table-row", text: "AAPL")
       row.find("td.asset-table-watchlist").click
-      expect(row).to have_css(".watchlist-toggle.active", wait: 3)
+      expect(row).to have_css(".watchlist-toggle.active")
       expect(page).to have_current_path("/instruments")
     end
   end

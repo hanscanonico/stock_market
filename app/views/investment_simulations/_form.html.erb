@@ -4,11 +4,14 @@
   <h2><%= t("investment_simulations.form.heading") %></h2>
   <%= form_with url: investment_simulations_path, method: :get, class: "simulation-form", data: { controller: "quick-select" } do |f| %>
     <%= render "shared/category_filter_pills" %>
-    <%= render "asset_selects" %>
+    <%= render "asset_selects",
+        assets: @sim.assets,
+        asset_symbol: @sim.asset_symbol,
+        comparison_asset_symbol: @sim.comparison_asset_symbol %>
     <div class="form-row flex flex-wrap gap-6">
       <div class="form-group">
         <%= f.label :amount, t("investment_simulations.form.amount"), class: "form-label" %>
-        <%= amount_quick_select(current_amount: @amount, currency: @asset&.currency || "USD") %>
+        <%= amount_quick_select(current_amount: @sim.amount, currency: @sim.asset&.currency || "USD") %>
       </div>
       <div class="form-group">
         <%= f.label :frequency, t("investment_simulations.form.frequency"), class: "form-label" %>
@@ -18,8 +21,8 @@
       </div>
     </div>
     <div class="form-row flex flex-wrap gap-6">
-      <%= date_input_field form: f, field_name: :start_date, label_text: t("investment_simulations.form.start_date"), value: @start_date %>
-      <%= date_input_field form: f, field_name: :end_date, label_text: t("investment_simulations.form.end_date"), value: @end_date %>
+      <%= date_input_field form: f, field_name: :start_date, label_text: t("investment_simulations.form.start_date"), value: @sim.start_date %>
+      <%= date_input_field form: f, field_name: :end_date, label_text: t("investment_simulations.form.end_date"), value: @sim.end_date %>
     </div>
     <div class="quick-filters">
       <span class="quick-filter-label text-sm font-semibold"><%= t("shared.quick_select.label") %></span>
@@ -38,9 +41,9 @@
         <% end %>
       </div>
     <% end %>
-    <% if @simulation_error %>
+    <% if @sim.simulation_error %>
       <div class="alert alert-error mt-4">
-        <%= t("investment_simulations.errors.#{@simulation_error}") %>
+        <%= t("investment_simulations.errors.#{@sim.simulation_error}") %>
       </div>
     <% end %>
     <% if simulation_limit_reached? %>

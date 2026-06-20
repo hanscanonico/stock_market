@@ -31,7 +31,7 @@ RSpec.describe "Vortex chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, vortex_periods: [14]) }
 
     it "makes the Vortex pane visible after datasets are dispatched" do
-      expect(page).to have_css(".vortex-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".vortex-pane:not([hidden])")
     end
 
     it "renders a canvas inside the Vortex pane" do

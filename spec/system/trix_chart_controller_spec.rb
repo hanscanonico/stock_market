@@ -31,7 +31,7 @@ RSpec.describe "TRIX chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, trix_periods: [14]) }
 
     it "makes the TRIX pane visible after datasets are dispatched" do
-      expect(page).to have_css(".trix-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".trix-pane:not([hidden])")
     end
 
     it "renders a canvas inside the TRIX pane" do

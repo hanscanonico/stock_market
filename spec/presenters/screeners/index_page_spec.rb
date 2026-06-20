@@ -1,0 +1,90 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Screeners::IndexPage do
+  let(:pro_ability) { Ability.new(create(:user, :pro)) }
+
+  def build_page(ability: pro_ability, **params)
+    described_class.build(params: ActionController::Parameters.new(params), ability: ability)
+  end
+
+  describe "#submitted?" do
+    it "is true once an indicator_kind is chosen" do
+      expect(build_page(indicator_kind: "rsi").submitted?).to be true
+      expect(build_page.submitted?).to be false
+    end
+  end
+
+  describe "#accessible?" do
+    it "mirrors the ability's use_screener permission" do
+      expect(build_page(ability: pro_ability).accessible?).to be true
+
+      denied = instance_double(Ability)
+      allow(denied).to receive(:can?).with(:use_screener, :asset).and_return(false)
+      expect(build_page(ability: denied).accessible?).to be false
+    end
+  end
+
+  describe "#selected_category" do
+    it "defaults to all and rejects unknown categories" do
+      expect(build_page.selected_category).to eq("all")
+      expect(build_page(category: "stock").selected_category).to eq("stock")
+      expect(build_page(category: "bogus").selected_category).to eq("all")
+    end
+  end
+
+  describe "#sort" do
+    it "defaults to symbol and rejects unknown sorts" do
+      expect(build_page.sort).to eq("symbol")
+      expect(build_page(sort: "value").sort).to eq("value")
+      expect(build_page(sort: "bogus").sort).to eq("symbol")
+    end
+  end
+
+  describe "#criteria" do
+    it "builds a ScreenerCriteria from the params" do
+      criteria = build_page(indicator_kind: "rsi", period: "14", output: "value",
+                            comparator: "crosses_above", threshold: "70").criteria
+
+      expect(criteria).to be_a(ScreenerCriteria)
+      expect(criteria).to be_valid
+    end
+  end
+
+  describe "#matches" do
+    it "returns [] for an unsubmitted form" do
+      expect(build_page.matches).to eq([])
+    end
+
+    it "returns [] for an ability that denies screener access" do
+      denied = instance_double(Ability)
+      allow(denied).to receive(:can?).with(:use_screener, :asset).and_return(false)
+      page = build_page(ability: denied, indicator_kind: "rsi", output: "value",
+                        comparator: "crosses_above", threshold: "70")
+      expect(page.matches).to eq([])
+    end
+
+    it "sorts the scan results by the requested key" do
+      apple = create(:stock, symbol: "AAA", name: "Apple", current_price: 50)
+      zeta = create(:stock, symbol: "ZZZ", name: "Zeta", current_price: 10)
+      allow(Indicators::ScreenerScanService).to receive(:call).and_return(
+        [{ asset: apple, value: 2 }, { asset: zeta, value: 1 }]
+      )
+
+      page = build_page(indicator_kind: "rsi", output: "value",
+                        comparator: "crosses_above", threshold: "70", sort: "current_price")
+
+      expect(page.matches.pluck(:asset)).to eq([zeta, apple])
+    end
+  end
+
+  describe "#scan_fingerprint" do
+    it "is stable for identical criteria and differs for changed criteria" do
+      base = { indicator_kind: "rsi", output: "value", comparator: "crosses_above", threshold: "70" }
+
+      expect(build_page(**base).scan_fingerprint).to eq(build_page(**base).scan_fingerprint)
+      expect(build_page(**base).scan_fingerprint).not_to eq(build_page(**base, threshold: "30").scan_fingerprint)
+    end
+  end
+end

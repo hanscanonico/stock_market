@@ -31,7 +31,7 @@ RSpec.describe "ATR chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, atr_periods: [14]) }
 
     it "makes the ATR pane visible after datasets are dispatched" do
-      expect(page).to have_css(".atr-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".atr-pane:not([hidden])")
     end
 
     it "renders a canvas inside the ATR pane" do

@@ -17,6 +17,7 @@ class DailyAssetUpdateJob < ApplicationJob
       broadcast_queued(items.size, category, only_synced)
     rescue StandardError => e
       Rails.logger.error "❌ Failed to enqueue daily asset updates: #{e.message}"
+      Sentry.capture_exception(e, extra: { category: category, only_synced: only_synced }) if Sentry.initialized?
       broadcast_reset_button(category, only_synced)
       raise
     end

@@ -4,7 +4,7 @@
     <div class="form-group">
       <%= label_tag "asset_symbol", t("investment_simulations.form.select_asset"), class: "form-label" %>
       <%= select_tag "asset_symbol",
-          options_from_collection_for_select(@assets, :symbol, :processed_name, @asset_symbol),
+          options_from_collection_for_select(assets, :symbol, :processed_name, asset_symbol),
           include_blank: t("investment_simulations.form.choose_asset"),
           class: "form-select",
           required: true,
@@ -18,7 +18,7 @@
       <%= label_tag "comparison_asset_symbol", t("investment_simulations.form.compare_with"), class: "form-label" %>
       <% if can?(:compare_simulation, :investment) %>
         <%= select_tag "comparison_asset_symbol",
-            options_from_collection_for_select(@assets, :symbol, :processed_name, @comparison_asset_symbol),
+            options_from_collection_for_select(assets, :symbol, :processed_name, comparison_asset_symbol),
             include_blank: t("investment_simulations.form.none"),
             class: "form-select",
             data: { controller: "tom-select", asset_category_filter_target: "comparisonSelect" } %>

@@ -1,7 +1,9 @@
 # frozen_string_literal: true
 
-# Use Rails cache for rack-attack (defaults to Rails.cache)
-Rack::Attack.cache.store = ActiveSupport::Cache::MemoryStore.new
+# Back rack-attack with Rails.cache (solid_cache in production) so throttle
+# counters are shared across all Puma workers/processes. An in-process
+# MemoryStore would give each worker its own counters, multiplying the limits.
+Rack::Attack.cache.store = Rails.cache
 
 module Rack
   class Attack

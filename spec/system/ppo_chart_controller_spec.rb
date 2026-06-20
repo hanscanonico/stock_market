@@ -31,7 +31,7 @@ RSpec.describe "PPO chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, ppo_periods: [26]) }
 
     it "makes the PPO pane visible after datasets are dispatched" do
-      expect(page).to have_css(".ppo-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".ppo-pane:not([hidden])")
     end
 
     it "renders a canvas inside the PPO pane" do

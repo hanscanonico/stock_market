@@ -31,7 +31,7 @@ RSpec.describe "Aroon chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, aroon_periods: [25]) }
 
     it "makes the Aroon pane visible after datasets are dispatched" do
-      expect(page).to have_css(".aroon-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".aroon-pane:not([hidden])")
     end
 
     it "renders a canvas inside the Aroon pane" do

@@ -31,7 +31,7 @@ RSpec.describe "TSI chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, tsi_enabled: "1") }
 
     it "makes the TSI pane visible after datasets are dispatched" do
-      expect(page).to have_css(".tsi-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".tsi-pane:not([hidden])")
     end
 
     it "renders a canvas inside the TSI pane" do

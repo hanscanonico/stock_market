@@ -32,7 +32,7 @@ RSpec.describe "Elder Ray chart controller", type: :system, js: true do
     before { visit instrument_path(symbol: stock.symbol, elder_ray_periods: [13]) }
 
     it "makes the Elder Ray pane visible after datasets are dispatched" do
-      expect(page).to have_css(".elder-ray-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".elder-ray-pane:not([hidden])")
     end
 
     it "renders a canvas inside the Elder Ray pane" do

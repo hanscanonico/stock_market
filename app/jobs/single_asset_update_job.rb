@@ -9,6 +9,7 @@ class SingleAssetUpdateJob < ApplicationJob
       broadcast_row_success(asset)
     rescue StandardError => e
       Rails.logger.error "❌ SingleAssetUpdateJob failed for #{symbol}: #{e.message}"
+      Sentry.capture_exception(e, extra: { symbol: symbol, category: category }) if Sentry.initialized?
       broadcast_row_failure(symbol, name, category, e)
       raise
     end

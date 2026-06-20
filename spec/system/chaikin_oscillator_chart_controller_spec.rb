@@ -32,7 +32,7 @@ RSpec.describe "Chaikin Oscillator chart controller", type: :system, js: true do
     before { visit instrument_path(symbol: stock.symbol, chaikin_oscillator_enabled: "1") }
 
     it "makes the Chaikin Oscillator pane visible after datasets are dispatched" do
-      expect(page).to have_css(".chaikin-oscillator-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".chaikin-oscillator-pane:not([hidden])")
     end
 
     it "renders a canvas inside the Chaikin Oscillator pane" do

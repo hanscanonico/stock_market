@@ -31,7 +31,7 @@ RSpec.describe "ADX chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, adx_periods: [14]) }
 
     it "makes the ADX pane visible after datasets are dispatched" do
-      expect(page).to have_css(".adx-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".adx-pane:not([hidden])")
     end
 
     it "renders a canvas inside the ADX pane" do

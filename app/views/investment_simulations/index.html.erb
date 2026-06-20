@@ -12,7 +12,7 @@
   <h1><%= t("investment_simulations.title") %></h1>
   <%= turbo_frame_tag "simulation_results", data: { turbo_action: "advance" } do %>
     <%= render "form" %>
-    <% if @result %>
+    <% if @sim.result %>
       <%= render "results" %>
     <% end %>
   <% end %>

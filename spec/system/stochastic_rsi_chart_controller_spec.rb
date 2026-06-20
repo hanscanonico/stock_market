@@ -31,7 +31,7 @@ RSpec.describe "Stochastic RSI chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, stochastic_rsi_periods: [14]) }
 
     it "makes the Stochastic RSI pane visible after datasets are dispatched" do
-      expect(page).to have_css(".stochastic-rsi-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".stochastic-rsi-pane:not([hidden])")
     end
 
     it "renders a canvas inside the Stochastic RSI pane" do

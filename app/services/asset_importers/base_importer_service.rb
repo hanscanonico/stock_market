@@ -79,9 +79,12 @@ module AssetImporters
       end
 
       asset_value
-    rescue StandardError => e
+    rescue ActiveRecord::ActiveRecordError => e
+      # Per-row failures must not abort the whole import; tally and continue,
+      # but report so persistent data issues surface in Sentry.
       @import_stats[:errors] += 1
       Rails.logger.error "Error creating record: #{e.message}"
+      Sentry.capture_exception(e, extra: { symbol: @symbol, date: date }) if Sentry.initialized?
       nil
     end
 

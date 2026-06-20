@@ -3,6 +3,16 @@
 module SymbolsNames
   extend ActiveSupport::Concern
 
+  # Loads a category's symbol→metadata table from config/symbols/<category>.yml.
+  # Outer keys stay strings (the symbols, e.g. "AAPL", "^TNX"); inner attribute
+  # keys are symbolized so callers can read data[:name], data[:currency], etc.
+  def self.load_names(category)
+    path = Rails.root.join("config/symbols/#{category}.yml")
+    YAML.load_file(path)
+        .transform_values { |attrs| attrs.transform_keys(&:to_sym).freeze }
+        .freeze
+  end
+
   # Class methods for category determination
   module ClassMethods
     def category_for_symbol(symbol)

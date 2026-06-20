@@ -31,7 +31,7 @@ RSpec.describe "Williams %R chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, williams_r_periods: [14]) }
 
     it "makes the Williams %R pane visible after datasets are dispatched" do
-      expect(page).to have_css(".williams-r-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".williams-r-pane:not([hidden])")
     end
 
     it "renders a canvas inside the Williams %R pane" do

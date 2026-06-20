@@ -1,0 +1,109 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Investments::SimulationPage do
+  let(:pro_ability) { Ability.new(create(:user, :pro)) }
+  let(:free_ability) { Ability.new(create(:user)) }
+
+  def build_page(ability: pro_ability, **params)
+    described_class.build(params: ActionController::Parameters.new(params), ability: ability)
+  end
+
+  describe "parsed inputs" do
+    it "coerces amount to a float and defaults frequency to monthly" do
+      page = build_page(amount: "150.5")
+
+      expect(page.amount).to eq(150.5)
+      expect(page.frequency).to eq("monthly")
+    end
+
+    it "passes through a provided frequency" do
+      expect(build_page(frequency: "yearly").frequency).to eq("yearly")
+    end
+
+    it "parses valid dates and returns nil for blank or invalid ones" do
+      expect(build_page(start_date: "2025-01-01").start_date).to eq(Date.new(2025, 1, 1))
+      expect(build_page(end_date: "2025-12-31").end_date).to eq(Date.new(2025, 12, 31))
+      expect(build_page(start_date: "not-a-date").start_date).to be_nil
+      expect(build_page(start_date: "").start_date).to be_nil
+    end
+  end
+
+  describe "#performing_simulation?" do
+    it "is true only for a present symbol, amount, and start_date together" do
+      expect(build_page(asset_symbol: "AAPL", amount: "100", start_date: "2025-01-01").performing_simulation?).to be true
+      expect(build_page(asset_symbol: "AAPL", amount: "100").performing_simulation?).to be false
+      expect(build_page.performing_simulation?).to be false
+    end
+  end
+
+  describe "comparison gating" do
+    it "exposes the comparison symbol for an ability that can compare" do
+      page = build_page(ability: pro_ability, comparison_asset_symbol: "MSFT")
+      expect(page.comparison_asset_symbol).to eq("MSFT")
+    end
+
+    it "drops the comparison symbol for an ability that cannot compare" do
+      page = build_page(ability: free_ability, comparison_asset_symbol: "MSFT")
+      expect(page.comparison_asset_symbol).to be_nil
+    end
+  end
+
+  describe "#simulation_error" do
+    let(:stock) { create(:stock, symbol: "ERR") }
+
+    it "is nil for a page with no asset selected" do
+      expect(build_page(amount: "100").simulation_error).to be_nil
+    end
+
+    it "is :no_amount for a missing or non-positive amount" do
+      expect(build_page(asset_symbol: stock.symbol, start_date: "2025-01-01").simulation_error).to eq(:no_amount)
+      expect(build_page(asset_symbol: stock.symbol, amount: "0", start_date: "2025-01-01").simulation_error)
+        .to eq(:no_amount)
+    end
+
+    it "is :no_start_date for a missing start date" do
+      expect(build_page(asset_symbol: stock.symbol, amount: "100").simulation_error).to eq(:no_start_date)
+    end
+
+    it "is :start_after_end for a start date after the end date" do
+      page = build_page(asset_symbol: stock.symbol, amount: "100",
+                        start_date: 1.month.from_now.to_date.to_s, end_date: 1.month.ago.to_date.to_s)
+      expect(page.simulation_error).to eq(:start_after_end)
+    end
+
+    it "is :no_data for an asset with no price history in the range" do
+      page = build_page(asset_symbol: stock.symbol, amount: "100", start_date: 1.month.ago.to_date.to_s)
+      expect(page.simulation_error).to eq(:no_data)
+    end
+  end
+
+  describe "a successful simulation" do
+    let(:stock) { create(:stock, symbol: "WIN") }
+
+    subject(:page) do
+      build_page(asset_symbol: stock.symbol, amount: "100", start_date: 2.months.ago.to_date.to_s)
+    end
+
+    before do
+      create(:stock_value, asset: stock, date: 2.months.ago, close: 100.0)
+      create(:stock_value, asset: stock, date: 1.month.ago, close: 110.0)
+    end
+
+    it "computes a result, chart data, and chart options with no error" do
+      expect(page.result).to be_present
+      expect(page.simulation_error).to be_nil
+      expect(page.chart_data[:labels]).to be_an(Array)
+      expect(page.chart_options[:plugins][:title][:text]).to include("Investment Growth")
+    end
+
+    it "runs the simulation only once across repeated reads (memoized)" do
+      allow(Investments::SimulationCalculatorService).to receive(:call).and_call_original
+
+      3.times { page.result }
+
+      expect(Investments::SimulationCalculatorService).to have_received(:call).once
+    end
+  end
+end

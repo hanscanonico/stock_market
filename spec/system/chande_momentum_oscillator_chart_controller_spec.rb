@@ -32,7 +32,7 @@ RSpec.describe "Chande Momentum Oscillator chart controller", type: :system, js:
     before { visit instrument_path(symbol: stock.symbol, chande_momentum_oscillator_periods: [14]) }
 
     it "makes the CMO pane visible after datasets are dispatched" do
-      expect(page).to have_css(".chande-momentum-oscillator-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".chande-momentum-oscillator-pane:not([hidden])")
     end
 
     it "renders a canvas inside the CMO pane" do

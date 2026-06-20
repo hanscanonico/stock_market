@@ -1,0 +1,47 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Arena::MyAgentsPage do
+  let(:user) { create(:user) }
+
+  describe "#agents" do
+    it "returns the user's agents newest first" do
+      older = create(:arena_agent, :owned, user: user, created_at: 2.days.ago)
+      newer = create(:arena_agent, :owned, user: user, created_at: 1.hour.ago)
+      create(:arena_agent) # someone else's
+
+      expect(described_class.build(user: user).agents).to eq([newer, older])
+    end
+  end
+
+  describe "#rows" do
+    context "with no current round" do
+      it "reports nil value and return" do
+        agent = create(:arena_agent, :owned, user: user)
+
+        row = described_class.build(user: user).rows.first
+
+        expect(row[:agent]).to eq(agent)
+        expect(row[:current_value]).to be_nil
+        expect(row[:current_return]).to be_nil
+      end
+    end
+
+    context "with an open round holding a position" do
+      it "computes the live value and return percentage" do
+        agent = create(:arena_agent, :owned, user: user, strategy_key: "momentum_5d")
+        stock = create(:stock, symbol: "MYA", currency: "USD")
+        create(:stock_value, asset: stock, date: Date.current, base_price: 200)
+        round = create(:arena_round, agent: agent, cash_balance: 5_000, starting_cash: 100_000)
+        create(:arena_position, round: round, asset: stock, shares: 10)
+
+        row = described_class.build(user: user).rows.first
+
+        expect(row[:label]).to eq("Momentum Rider")
+        expect(row[:current_value]).to eq(7_000) # 10 * 200 + 5_000
+        expect(row[:current_return]).to eq(-93.0) # (7_000 - 100_000) / 100_000 * 100
+      end
+    end
+  end
+end

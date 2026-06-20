@@ -18,10 +18,10 @@ RSpec.describe "Indicator Alerts", type: :system, js: true do
       visit new_indicator_alert_path(asset_id: stock.id)
 
       # Asset turbo frame loads asynchronously
-      expect(page).to have_css("select[name='indicator_alert[asset_id]']", wait: 5)
+      expect(page).to have_css("select[name='indicator_alert[asset_id]']")
 
       select "EMA", from: "indicator_alert[indicator_kind]"
-      expect(page).to have_select("indicator_alert[period]", wait: 3)
+      expect(page).to have_select("indicator_alert[period]")
       select "50", from: "indicator_alert[period]"
 
       select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
@@ -38,10 +38,10 @@ RSpec.describe "Indicator Alerts", type: :system, js: true do
     it "shows the metric picker and creates the alert" do
       visit new_indicator_alert_path(asset_id: stock.id)
 
-      expect(page).to have_css("select[name='indicator_alert[asset_id]']", wait: 5)
+      expect(page).to have_css("select[name='indicator_alert[asset_id]']")
 
       select "MACD", from: "indicator_alert[indicator_kind]"
-      expect(page).to have_select("indicator_alert[output]", wait: 3)
+      expect(page).to have_select("indicator_alert[output]")
 
       select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
       fill_in "indicator_alert[threshold]", with: "0"
@@ -105,10 +105,10 @@ RSpec.describe "Indicator Alerts", type: :system, js: true do
     it "blocks a second active alert for a free user" do
       visit new_indicator_alert_path(asset_id: stock.id)
 
-      expect(page).to have_css("select[name='indicator_alert[asset_id]']", wait: 5)
+      expect(page).to have_css("select[name='indicator_alert[asset_id]']")
 
       select "EMA", from: "indicator_alert[indicator_kind]"
-      expect(page).to have_select("indicator_alert[period]", wait: 3)
+      expect(page).to have_select("indicator_alert[period]")
       select "50", from: "indicator_alert[period]"
       select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
       fill_in "indicator_alert[threshold]", with: "200"

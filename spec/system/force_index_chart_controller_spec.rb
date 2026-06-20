@@ -32,7 +32,7 @@ RSpec.describe "Force Index chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, force_index_periods: [13]) }
 
     it "makes the Force Index pane visible after datasets are dispatched" do
-      expect(page).to have_css(".force-index-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".force-index-pane:not([hidden])")
     end
 
     it "renders a canvas inside the Force Index pane" do

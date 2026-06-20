@@ -1,0 +1,245 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Investments::SimulationCalculatorService do
+  let(:stock) { create(:stock) }
+  let(:amount) { 100.0 }
+  let(:start_date) { 1.year.ago.to_date }
+  let(:end_date) { Date.current }
+
+  describe "#call" do
+    context "with monthly frequency" do
+      let(:test_start_date) { Date.new(2024, 11, 15) }
+      let!(:stock_value) { create(:stock_value, asset: stock, date: test_start_date, open: 100.0, high: 105.0, low: 95.0, close: 100.0) }
+
+      it "preserves exact start_date" do
+        result = described_class.new(
+          asset: stock,
+          amount: amount,
+          start_date: test_start_date,
+          end_date: end_date,
+          frequency: :monthly
+        ).call
+
+        expect(result[:start_date]).to eq(test_start_date)
+      end
+    end
+
+    context "with yearly frequency" do
+      let(:test_start_date) { Date.new(2024, 6, 15) }
+      let!(:stock_value) { create(:stock_value, asset: stock, date: test_start_date, open: 100.0, high: 105.0, low: 95.0, close: 100.0) }
+
+      it "preserves exact start_date" do
+        result = described_class.new(
+          asset: stock,
+          amount: amount,
+          start_date: test_start_date,
+          end_date: end_date,
+          frequency: :yearly
+        ).call
+
+        expect(result[:start_date]).to eq(test_start_date)
+      end
+
+      it "counts one investment per year, not counting end_date as an investment" do
+        yearly_stock = create(:stock)
+        create(:stock_value, asset: yearly_stock, date: Date.new(2022, 1, 15), open: 100.0, high: 105.0, low: 95.0, close: 100.0)
+        create(:stock_value, asset: yearly_stock, date: Date.new(2023, 1, 15), open: 110.0, high: 115.0, low: 105.0, close: 110.0)
+        create(:stock_value, asset: yearly_stock, date: Date.new(2024, 1, 15), open: 120.0, high: 125.0, low: 115.0, close: 120.0)
+
+        result = described_class.new(
+          asset: yearly_stock,
+          amount: amount,
+          start_date: Date.new(2022, 1, 15),
+          end_date: Date.new(2024, 1, 15),
+          frequency: :yearly
+        ).call
+
+        # end_date is exactly 2 years after start — end_date is the valuation date, not an investment date
+        expect(result[:investment_count]).to eq(2)
+        expect(result[:total_invested]).to eq(amount * 2)
+      end
+
+      it "counts 3 investments with end_date beyond the 2-year mark" do
+        yearly_stock = create(:stock)
+        create(:stock_value, asset: yearly_stock, date: Date.new(2022, 1, 15), open: 100.0, high: 105.0, low: 95.0, close: 100.0)
+        create(:stock_value, asset: yearly_stock, date: Date.new(2023, 1, 15), open: 110.0, high: 115.0, low: 105.0, close: 110.0)
+        create(:stock_value, asset: yearly_stock, date: Date.new(2024, 1, 15), open: 120.0, high: 125.0, low: 115.0, close: 120.0)
+
+        result = described_class.new(
+          asset: yearly_stock,
+          amount: amount,
+          start_date: Date.new(2022, 1, 15),
+          end_date: Date.new(2024, 6, 1),
+          frequency: :yearly
+        ).call
+
+        expect(result[:investment_count]).to eq(3)
+        expect(result[:total_invested]).to eq(amount * 3)
+      end
+    end
+
+    context "with leap year and yearly frequency" do
+      it "advances Feb 29 to Feb 28 in a non-leap year, not counting end_date as investment" do
+        leap_stock = create(:stock)
+        create(:stock_value, asset: leap_stock, date: Date.new(2024, 2, 29), open: 100.0, high: 105.0, low: 95.0, close: 100.0)
+        create(:stock_value, asset: leap_stock, date: Date.new(2025, 2, 28), open: 110.0, high: 115.0, low: 105.0, close: 110.0)
+
+        result = described_class.new(
+          asset: leap_stock,
+          amount: amount,
+          start_date: Date.new(2024, 2, 29),
+          end_date: Date.new(2025, 2, 28),
+          frequency: :yearly
+        ).call
+
+        # end_date equals the next investment date — only 1 investment on start_date
+        expect(result[:investment_count]).to eq(1)
+        expect(result[:total_invested]).to eq(amount)
+      end
+    end
+
+    context "with edge case dates" do
+      let(:test_start_date) { Date.new(2024, 1, 31) }
+      let(:test_end_date) { Date.new(2024, 3, 31) }
+      let!(:stock_value1) { create(:stock_value, asset: stock, date: Date.new(2024, 1, 31), open: 100.0, high: 105.0, low: 95.0, close: 100.0) }
+      let!(:stock_value2) { create(:stock_value, asset: stock, date: Date.new(2024, 2, 29), open: 110.0, high: 115.0, low: 105.0, close: 110.0) }
+      let!(:stock_value3) { create(:stock_value, asset: stock, date: Date.new(2024, 3, 31), open: 120.0, high: 125.0, low: 115.0, close: 120.0) }
+
+      it "correctly counts investments with exact dates, handling end-of-month edge cases" do
+        result = described_class.new(
+          asset: stock,
+          amount: amount,
+          start_date: test_start_date,
+          end_date: test_end_date,
+          frequency: :monthly
+        ).call
+
+        # Should count: Jan 31, Feb 29 (last day of Feb), Mar 31 = 3 investments
+        expect(result[:investment_count]).to eq(3)
+        expect(result[:total_invested]).to eq(amount * 3)
+      end
+    end
+
+    context "when no price exists on the exact investment date" do
+      it "falls back to the closest prior date price" do
+        fallback_stock = create(:stock)
+        prior_price = 80.0
+        create(:stock_value, asset: fallback_stock, date: Date.new(2024, 1, 10), open: 80.0, high: 85.0, low: 75.0, close: prior_price)
+
+        result = described_class.new(
+          asset: fallback_stock,
+          amount: amount,
+          start_date: Date.new(2024, 1, 15),
+          end_date: Date.new(2024, 1, 15),
+          frequency: :monthly
+        ).call
+
+        expect(result[:final_price]).to eq(prior_price)
+        expect(result[:investment_count]).to eq(1)
+      end
+    end
+
+    context "investment_count with quick-select periods" do
+      it "counts 1 investment for a 1-month period with monthly frequency" do
+        s = create(:stock)
+        create(:stock_value, asset: s, date: Date.new(2026, 3, 20), close: 100.0, open: 100.0, high: 105.0, low: 95.0)
+
+        result = described_class.new(
+          asset: s,
+          amount: amount,
+          start_date: Date.new(2026, 3, 20),
+          end_date: Date.new(2026, 4, 20),
+          frequency: :monthly
+        ).call
+
+        expect(result[:investment_count]).to eq(1)
+        expect(result[:total_invested]).to eq(amount)
+      end
+
+      it "counts 12 investments for a 1-year period with monthly frequency" do
+        s = create(:stock)
+        create(:stock_value, asset: s, date: Date.new(2025, 4, 20), close: 100.0, open: 100.0, high: 105.0, low: 95.0)
+
+        result = described_class.new(
+          asset: s,
+          amount: amount,
+          start_date: Date.new(2025, 4, 20),
+          end_date: Date.new(2026, 4, 20),
+          frequency: :monthly
+        ).call
+
+        expect(result[:investment_count]).to eq(12)
+        expect(result[:total_invested]).to eq(amount * 12)
+      end
+
+      it "counts 1 investment for a 1-year period with yearly frequency" do
+        s = create(:stock)
+        create(:stock_value, asset: s, date: Date.new(2025, 4, 20), close: 100.0, open: 100.0, high: 105.0, low: 95.0)
+
+        result = described_class.new(
+          asset: s,
+          amount: amount,
+          start_date: Date.new(2025, 4, 20),
+          end_date: Date.new(2026, 4, 20),
+          frequency: :yearly
+        ).call
+
+        expect(result[:investment_count]).to eq(1)
+        expect(result[:total_invested]).to eq(amount)
+      end
+    end
+
+    context "with string frequency parameter" do
+      let!(:stock_value) { create(:stock_value, asset: stock, date: start_date, open: 100.0, high: 105.0, low: 95.0, close: 100.0) }
+
+      it "accepts 'monthly' as a string and coerces it to a symbol" do
+        result = described_class.new(
+          asset: stock,
+          amount: amount,
+          start_date: start_date,
+          end_date: start_date,
+          frequency: "monthly"
+        ).call
+
+        expect(result).to be_present
+        expect(result[:frequency]).to eq(:monthly)
+      end
+
+      it "accepts 'yearly' as a string and coerces it to a symbol" do
+        result = described_class.new(
+          asset: stock,
+          amount: amount,
+          start_date: start_date,
+          end_date: start_date,
+          frequency: "yearly"
+        ).call
+
+        expect(result).to be_present
+        expect(result[:frequency]).to eq(:yearly)
+      end
+    end
+
+    context "with leap year edge case" do
+      let(:test_start_date) { Date.new(2024, 2, 29) }
+      let(:test_end_date) { Date.new(2024, 4, 29) }
+      let!(:stock_value1) { create(:stock_value, asset: stock, date: Date.new(2024, 2, 29), open: 100.0, high: 105.0, low: 95.0, close: 100.0) }
+      let!(:stock_value2) { create(:stock_value, asset: stock, date: Date.new(2024, 3, 29), open: 110.0, high: 115.0, low: 105.0, close: 110.0) }
+      let!(:stock_value3) { create(:stock_value, asset: stock, date: Date.new(2024, 4, 29), open: 120.0, high: 125.0, low: 115.0, close: 120.0) }
+
+      it "correctly handles leap year dates, not counting end_date as investment" do
+        result = described_class.new(
+          asset: stock,
+          amount: amount,
+          start_date: test_start_date,
+          end_date: test_end_date,
+          frequency: :monthly
+        ).call
+
+        # end_date (Apr 29) equals the next investment date after Mar 29 — only 2 investments
+        expect(result[:investment_count]).to eq(2)
+      end
+    end
+  end
+end

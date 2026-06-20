@@ -48,3 +48,6 @@ __pycache__/
 
 # schema.rb is not the source of truth when schema_format = :sql
 /db/schema.rb
+
+# SimpleCov test coverage reports
+/coverage

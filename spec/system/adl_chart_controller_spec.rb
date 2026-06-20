@@ -32,7 +32,7 @@ RSpec.describe "ADL chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, adl_enabled: "1") }
 
     it "makes the ADL pane visible after datasets are dispatched" do
-      expect(page).to have_css(".adl-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".adl-pane:not([hidden])")
     end
 
     it "renders a canvas inside the ADL pane" do

@@ -4,12 +4,18 @@ require "rails_helper"
 
 RSpec.describe "Rack::Attack throttling", type: :request do
   before do
+    # The app backs rack-attack with Rails.cache, which is a null_store in the
+    # test environment (and so can't track counters). Swap in a real in-memory
+    # store for the duration of these throttle assertions.
+    @original_store = Rack::Attack.cache.store
+    Rack::Attack.cache.store = ActiveSupport::Cache::MemoryStore.new
     Rack::Attack.enabled = true
     Rack::Attack.reset!
   end
 
   after do
     Rack::Attack.reset!
+    Rack::Attack.cache.store = @original_store
   end
 
   describe "login throttle" do

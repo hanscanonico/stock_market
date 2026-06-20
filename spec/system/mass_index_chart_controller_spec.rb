@@ -31,7 +31,7 @@ RSpec.describe "Mass Index chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, mass_index_enabled: "1") }
 
     it "makes the Mass Index pane visible after datasets are dispatched" do
-      expect(page).to have_css(".mass-index-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".mass-index-pane:not([hidden])")
     end
 
     it "renders a canvas inside the Mass Index pane" do

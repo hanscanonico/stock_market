@@ -49,7 +49,7 @@ RSpec.describe "Indicator picker", type: :system do
       within(".indicator-picker-dialog") do
         find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add"))
       end
-      expect(page).to have_css(".rsi-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".rsi-pane:not([hidden])")
     end
 
     it "persists the added indicator across reloads" do
@@ -58,10 +58,10 @@ RSpec.describe "Indicator picker", type: :system do
       within(".indicator-picker-dialog") do
         find("[data-name='#{I18n.t('assets.show.rsi.title').downcase}']").click_button(I18n.t("indicator_picker.add"))
       end
-      expect(page).to have_css(".rsi-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".rsi-pane:not([hidden])")
 
       visit instrument_path(stock.symbol)
-      expect(page).to have_css(".rsi-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".rsi-pane:not([hidden])")
     end
 
     it "removes an indicator via the pane X button" do
@@ -70,11 +70,11 @@ RSpec.describe "Indicator picker", type: :system do
         enabled_indicators: [{ "kind" => "rsi", "position" => 0, "params" => { "periods" => [14] } }]
       )
       visit instrument_path(stock.symbol)
-      expect(page).to have_css(".rsi-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".rsi-pane:not([hidden])")
 
       find(".rsi-pane").hover
       find(".rsi-pane .pane-remove-btn").click
-      expect(page).not_to have_css(".rsi-pane:not([hidden])", wait: 5)
+      expect(page).not_to have_css(".rsi-pane:not([hidden])")
     end
 
     it "uses different preferences per asset" do
@@ -88,7 +88,7 @@ RSpec.describe "Indicator picker", type: :system do
       )
 
       visit instrument_path(stock.symbol)
-      expect(page).to have_css(".rsi-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".rsi-pane:not([hidden])")
 
       visit instrument_path(stock2.symbol)
       expect(page).not_to have_css(".rsi-pane:not([hidden])")

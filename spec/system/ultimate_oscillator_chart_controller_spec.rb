@@ -31,7 +31,7 @@ RSpec.describe "Ultimate Oscillator chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, ultimate_oscillator_enabled: "1") }
 
     it "makes the UO pane visible after datasets are dispatched" do
-      expect(page).to have_css(".ultimate-oscillator-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".ultimate-oscillator-pane:not([hidden])")
     end
 
     it "renders a canvas inside the UO pane" do

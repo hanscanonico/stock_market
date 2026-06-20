@@ -71,9 +71,9 @@
     <% end %>
 
     <% if @show.asset_daily_change %>
-      <div class="asset-delta <%= @show.asset_change_positive ? 'is-positive' : 'is-negative' %>">
+      <div class="asset-delta <%= @show.delta_css_class %>">
         <span class="asset-delta-pill">
-          <%= @show.asset_change_positive ? '▲' : '▼' %> <%= @show.asset_change_positive ? '+' : '' %><%= @show.asset_daily_change %>%
+          <%= @show.delta_arrow %> <%= @show.delta_sign %><%= @show.asset_daily_change %>%
         </span>
         <span class="asset-delta-meta"><%= t("assets.show.delta_meta_today") %></span>
       </div>
@@ -91,8 +91,8 @@
           <div class="returns-cell">
             <div class="returns-label"><%= cell[:label] %></div>
             <% if cell[:available] %>
-              <div class="returns-value <%= cell[:value] >= 0 ? 'pos' : 'neg' %>">
-                <%= cell[:value] >= 0 ? '+' : '' %><%= format('%.2f', cell[:value]) %>%
+              <div class="returns-value <%= @show.returns_cell_css_class(cell[:value]) %>">
+                <%= @show.formatted_return(cell[:value]) %>
               </div>
             <% else %>
               <div class="returns-value returns-value-unavailable">—</div>

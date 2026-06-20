@@ -31,7 +31,7 @@ RSpec.describe "CCI chart controller", type: :system do
     before { visit instrument_path(symbol: stock.symbol, cci_periods: [20]) }
 
     it "makes the CCI pane visible after datasets are dispatched" do
-      expect(page).to have_css(".cci-pane:not([hidden])", wait: 5)
+      expect(page).to have_css(".cci-pane:not([hidden])")
     end
 
     it "renders a canvas inside the CCI pane" do

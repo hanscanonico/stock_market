@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "timeout"
-
 module Assets
   class UpdateService
     include Callable
@@ -24,7 +22,10 @@ module Assets
 
       Rails.logger.info "✅ Asset update completed for #{@asset.symbol}"
     rescue StandardError => e
+      # Deliberately broad: this is the sync boundary and the caller decides
+      # whether to retry. Report to Sentry (not just the log) before re-raising.
       Rails.logger.error "❌ Failed to update asset #{@asset.symbol}: #{e.message}"
+      Sentry.capture_exception(e, extra: { symbol: @asset.symbol }) if Sentry.initialized?
       raise e
     end
 
@@ -58,26 +59,32 @@ module Assets
 
     def download_full_data
       output_file = build_output_path("data")
-      python_path = Rails.root.join("venv/bin/python")
       script_path = Rails.root.join("asset_data.py").to_s
 
-      spawn_with_timeout(FULL_IMPORT_TIMEOUT, python_path.to_s, script_path, @asset.symbol, output_file.to_s)
+      PythonScriptRunnerService.call(
+        timeout: FULL_IMPORT_TIMEOUT,
+        command: [python_path, script_path, @asset.symbol, output_file.to_s]
+      )
 
-      raise StandardError, "Failed to download full data for #{@asset.symbol}" unless File.exist?(output_file)
+      unless File.exist?(output_file)
+        raise PythonScriptRunnerService::Error,
+              "Failed to download full data for #{@asset.symbol}"
+      end
 
       output_file
     end
 
     def download_incremental_data
       output_file = build_output_path("data_incremental")
-      python_path = Rails.root.join("venv/bin/python")
       script_path = Rails.root.join("asset_data_incremental.py").to_s
 
       # Pass the latest date from Ruby — avoids a costly `rails runner` call inside Python
       latest_date = @asset.asset_values.maximum(:date)&.strftime("%Y-%m-%d") || "1970-01-01"
 
-      spawn_with_timeout(INCREMENTAL_TIMEOUT, python_path.to_s, script_path, @asset.symbol, output_file.to_s,
-                         latest_date)
+      PythonScriptRunnerService.call(
+        timeout: INCREMENTAL_TIMEOUT,
+        command: [python_path, script_path, @asset.symbol, output_file.to_s, latest_date]
+      )
 
       # Python exits 0 with no file when data is already up to date
       return nil unless File.exist?(output_file)
@@ -85,26 +92,8 @@ module Assets
       output_file
     end
 
-    # Spawns a subprocess and waits up to +seconds+ for it to finish.
-    # Sends SIGTERM to the child and raises on timeout.
-    def spawn_with_timeout(seconds, *cmd)
-      pid = Process.spawn(*cmd)
-      begin
-        Timeout.timeout(seconds) { Process.wait(pid) }
-      rescue Timeout::Error
-        begin
-          Process.kill("TERM", pid)
-          Process.wait(pid)
-        rescue Errno::ESRCH
-          # process already gone
-        end
-        raise StandardError, "Timeout after #{seconds}s running: #{cmd.join(' ')}"
-      end
-
-      exit_status = $CHILD_STATUS&.exitstatus
-      return if exit_status&.zero?
-
-      raise StandardError, "Process exited with code #{exit_status}: #{cmd.join(' ')}"
+    def python_path
+      Rails.root.join("venv/bin/python").to_s
     end
 
     def build_output_path(suffix)
