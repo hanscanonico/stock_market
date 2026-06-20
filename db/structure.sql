@@ -185,6 +185,44 @@ ALTER SEQUENCE public.arena_snapshots_id_seq OWNED BY public.arena_snapshots.id;
 
 
 --
+-- Name: arena_trades; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.arena_trades (
+    id bigint NOT NULL,
+    arena_round_id bigint NOT NULL,
+    asset_id bigint NOT NULL,
+    side character varying NOT NULL,
+    shares numeric(18,8) NOT NULL,
+    price numeric(14,4) NOT NULL,
+    fee numeric(18,2) NOT NULL,
+    cash_delta numeric(18,2) NOT NULL,
+    executed_on date NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: arena_trades_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.arena_trades_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: arena_trades_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.arena_trades_id_seq OWNED BY public.arena_trades.id;
+
+
+--
 -- Name: asset_values; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -736,6 +774,13 @@ ALTER TABLE ONLY public.arena_snapshots ALTER COLUMN id SET DEFAULT nextval('pub
 
 
 --
+-- Name: arena_trades id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_trades ALTER COLUMN id SET DEFAULT nextval('public.arena_trades_id_seq'::regclass);
+
+
+--
 -- Name: asset_values id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -878,6 +923,14 @@ ALTER TABLE ONLY public.arena_rounds
 
 ALTER TABLE ONLY public.arena_snapshots
     ADD CONSTRAINT arena_snapshots_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: arena_trades arena_trades_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_trades
+    ADD CONSTRAINT arena_trades_pkey PRIMARY KEY (id);
 
 
 --
@@ -1083,6 +1136,20 @@ CREATE UNIQUE INDEX index_arena_rounds_one_open_per_agent ON public.arena_rounds
 --
 
 CREATE UNIQUE INDEX index_arena_snapshots_on_arena_round_id_and_date ON public.arena_snapshots USING btree (arena_round_id, date);
+
+
+--
+-- Name: index_arena_trades_on_arena_round_id_and_executed_on; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_trades_on_arena_round_id_and_executed_on ON public.arena_trades USING btree (arena_round_id, executed_on);
+
+
+--
+-- Name: index_arena_trades_on_asset_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_trades_on_asset_id ON public.arena_trades USING btree (asset_id);
 
 
 --
@@ -1347,6 +1414,14 @@ ALTER TABLE ONLY public.arena_snapshots
 
 
 --
+-- Name: arena_trades fk_rails_7372339ec7; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_trades
+    ADD CONSTRAINT fk_rails_7372339ec7 FOREIGN KEY (arena_round_id) REFERENCES public.arena_rounds(id);
+
+
+--
 -- Name: arena_positions fk_rails_76100eedb9; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1379,12 +1454,21 @@ ALTER TABLE ONLY public.user_chart_preferences
 
 
 --
+-- Name: arena_trades fk_rails_f744737b71; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_trades
+    ADD CONSTRAINT fk_rails_f744737b71 FOREIGN KEY (asset_id) REFERENCES public.assets(id);
+
+
+--
 -- PostgreSQL database dump complete
 --
 
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260620000001'),
 ('20260607091845'),
 ('20260606000001'),
 ('20260603000004'),

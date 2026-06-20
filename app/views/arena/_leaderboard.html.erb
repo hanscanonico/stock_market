@@ -40,7 +40,9 @@
               <%= row[:avg_return] ? number_to_percentage(row[:avg_return], precision: 2) : "—" %>
             </td>
             <td class="font-mono text-sm"><%= row[:fees_paid] ? number_to_currency(row[:fees_paid]) : "—" %></td>
-            <td class="font-mono text-sm"><%= row[:trades_count] || "—" %></td>
+            <td class="font-mono text-sm">
+              <%= link_to row[:trades_count] || "—", alpha_arena_agent_path(row[:agent].slug, anchor: "transactions"), data: { turbo_frame: "_top" } %>
+            </td>
           </tr>
         <% end %>
       </tbody>

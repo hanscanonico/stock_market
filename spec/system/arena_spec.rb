@@ -24,6 +24,32 @@ RSpec.describe "Alpha Arena", type: :system do
     expect(page).to have_content("Mean Reverter (Day)")
   end
 
+  it "shows a detailed transaction history on the agent page" do
+    agent = create(:arena_agent, horizon: "day", name: "Ledger Agent", slug: "ledger-agent")
+    stock = create(:stock, symbol: "ZZZ", currency: "USD")
+    create(:stock_value, asset: stock, date: Date.current, base_price: 100)
+    round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
+    create(:arena_trade, round: round, asset: stock, side: "buy", shares: 50, price: 100,
+                         cash_delta: -5000, executed_on: Date.current)
+
+    visit alpha_arena_agent_path(agent.slug)
+
+    expect(page).to have_content(I18n.t("arena.agent.transactions"))
+    within("#transactions") do
+      expect(page).to have_content("ZZZ")
+      expect(page).to have_content(I18n.t("arena.agent.buy"))
+    end
+  end
+
+  it "links the leaderboard trades count to the agent's transaction history" do
+    agent = create(:arena_agent, horizon: "day", name: "Counted Agent", slug: "counted-agent")
+    create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000, trades_count: 3)
+
+    visit alpha_arena_path
+
+    expect(page).to have_link("3", href: alpha_arena_agent_path(agent.slug, anchor: "transactions"))
+  end
+
   it "switches horizon via the tabs" do
     create(:arena_agent, horizon: "day", name: "Day Agent")
 

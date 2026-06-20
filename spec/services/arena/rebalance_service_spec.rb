@@ -29,6 +29,30 @@ RSpec.describe Arena::RebalanceService do
     expect(round.cash_balance).to be_within(1).of(0)
   end
 
+  it "logs one buy trade per opened position with a negative cash impact" do
+    described_class.call(round: round, on: Date.current)
+    round.reload
+
+    expect(round.trades.count).to eq(round.trades_count)
+    buys = round.trades.side_buy
+    expect(buys.count).to eq(5)
+    expect(buys.map(&:executed_on).uniq).to eq([Date.current])
+    expect(buys).to all(have_attributes(cash_delta: a_value < 0, fee: a_value > 0))
+  end
+
+  context "when a holding is closed" do
+    it "logs a sell trade with positive proceeds" do
+      described_class.call(round: round, on: Date.current)
+      newcomer = stock_with_final_close("S6", 300) # strongest momentum → displaces a holding
+      described_class.call(round: round, on: Date.current)
+
+      sell = round.trades.side_sell.last
+      expect(sell).to be_present
+      expect(sell.cash_delta).to be_positive
+      expect(round.trades.side_buy.where(asset: newcomer)).to exist
+    end
+  end
+
   it "excludes the weakest performer from the basket" do
     described_class.call(round: round, on: Date.current)
     weakest = Asset.find_by(symbol: "S5") # final close 110 — lowest momentum

@@ -58,7 +58,8 @@ module Arena
 
         result = FeeSchedule.sell(shares: position.shares, close: close, fees: fees_for(position.asset))
         position.update!(status: "closed", exit_price: close, exit_date: @on)
-        record_trade(cash_delta: result.proceeds, fee: result.fee)
+        record_trade(asset: position.asset, side: "sell", shares: position.shares, price: close,
+                     cash_delta: result.proceeds, fee: result.fee)
       end
     end
 
@@ -79,11 +80,14 @@ module Arena
         result = FeeSchedule.buy(cash: per, close: close, fees: fees_for(asset))
         @round.positions.create!(asset: asset, shares: result.shares, entry_price: close,
                                  entry_date: @on, weight: weight, status: "open")
-        record_trade(cash_delta: -result.cost, fee: result.fee)
+        record_trade(asset: asset, side: "buy", shares: result.shares, price: close,
+                     cash_delta: -result.cost, fee: result.fee)
       end
     end
 
-    def record_trade(cash_delta:, fee:)
+    def record_trade(asset:, side:, shares:, price:, cash_delta:, fee:)
+      @round.trades.create!(asset: asset, side: side, shares: shares, price: price,
+                            cash_delta: cash_delta, fee: fee, executed_on: @on)
       @round.update!(
         cash_balance: (@round.cash_balance || 0) + cash_delta,
         fees_paid: @round.fees_paid + fee,

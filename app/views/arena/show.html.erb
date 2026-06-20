@@ -78,6 +78,51 @@
         </table>
       </div>
     <% end %>
+
+    <section id="transactions">
+      <h2 class="text-lg font-semibold mb-3 mt-6"><%= t("arena.agent.transactions") %></h2>
+
+      <% if @agent_page.transactions.empty? %>
+        <p class="text-muted"><%= t("arena.agent.no_transactions") %></p>
+      <% else %>
+        <div class="assets-table-container">
+          <table class="assets-table">
+            <thead>
+              <tr>
+                <th><%= t("arena.agent.date") %></th>
+                <th><%= t("arena.agent.side") %></th>
+                <th><%= t("assets.index.table.symbol") %></th>
+                <th class="text-right"><%= t("arena.agent.quantity") %></th>
+                <th class="text-right"><%= t("arena.agent.price") %></th>
+                <th class="text-right"><%= t("arena.agent.fees") %></th>
+                <th class="text-right"><%= t("arena.agent.cash_impact") %></th>
+              </tr>
+            </thead>
+            <tbody>
+              <% @agent_page.transactions.each do |trade| %>
+                <tr class="asset-table-row">
+                  <td class="font-mono text-sm"><%= l(trade.executed_on, format: :short) %></td>
+                  <td>
+                    <span class="badge <%= trade.side_buy? ? "badge-success" : "badge-error" %>">
+                      <%= t("arena.agent.#{trade.side}") %>
+                    </span>
+                  </td>
+                  <td class="font-mono font-semibold">
+                    <%= link_to trade.asset.symbol, instrument_path(symbol: trade.asset.symbol) %>
+                  </td>
+                  <td class="font-mono text-sm text-right"><%= number_with_precision(trade.shares, precision: 4, strip_insignificant_zeros: true) %></td>
+                  <td class="font-mono text-sm text-right"><%= number_to_currency(trade.price) %></td>
+                  <td class="font-mono text-sm text-right"><%= number_to_currency(trade.fee) %></td>
+                  <td class="font-mono text-sm text-right <%= arena_return_class(trade.cash_delta.to_f) %>">
+                    <%= number_to_currency(trade.cash_delta) %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% end %>
+    </section>
   <% else %>
     <p class="text-muted"><%= t("arena.empty") %></p>
   <% end %>

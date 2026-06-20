@@ -117,4 +117,23 @@ RSpec.describe Arena::AgentPage do
       end
     end
   end
+
+  describe "#transactions" do
+    context "with no open round" do
+      it "returns an empty array" do
+        agent = create(:arena_agent)
+        page = described_class.build(slug: agent.slug)
+        expect(page.transactions).to eq([])
+      end
+    end
+
+    it "returns the round's trades newest first" do
+      agent = create(:arena_agent)
+      round = create(:arena_round, agent: agent)
+      older = create(:arena_trade, round: round, executed_on: Date.current - 2)
+      newer = create(:arena_trade, round: round, executed_on: Date.current)
+
+      expect(described_class.build(slug: agent.slug).transactions).to eq([newer, older])
+    end
+  end
 end

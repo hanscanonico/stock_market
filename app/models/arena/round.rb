@@ -9,6 +9,8 @@ module Arena
     belongs_to :agent, class_name: "Arena::Agent", foreign_key: :arena_agent_id, inverse_of: :rounds
     has_many :positions, class_name: "Arena::Position", foreign_key: :arena_round_id,
                          inverse_of: :round, dependent: :destroy
+    has_many :trades, class_name: "Arena::Trade", foreign_key: :arena_round_id,
+                      inverse_of: :round, dependent: :destroy
     has_many :snapshots, class_name: "Arena::Snapshot", foreign_key: :arena_round_id,
                          inverse_of: :round, dependent: :destroy
 

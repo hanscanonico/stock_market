@@ -43,5 +43,12 @@ module Arena
         end
       end
     end
+
+    # Every executed trade in the current round, newest first.
+    def transactions
+      return [] unless @round
+
+      @transactions ||= @round.trades.includes(:asset).order(executed_on: :desc, id: :desc).to_a
+    end
   end
 end
