@@ -115,4 +115,53 @@ RSpec.describe Assets::IndicatorDataLoader do
       end
     end
   end
+
+  describe "currency-conversion caching" do
+    let(:fx_pair) do
+      create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD")
+    end
+
+    # Test env uses a :null_store; swap in a real store so the cache engages.
+    let(:memory_cache) { ActiveSupport::Cache::MemoryStore.new }
+
+    before do
+      fx_pair
+      (1..5).each do |i|
+        create(:stock_value, asset: fx_pair, date: i.days.ago.to_date,
+                             close: 2.0, open: 2.0, high: 2.0, low: 2.0)
+      end
+      allow(Rails).to receive(:cache).and_return(memory_cache)
+      stock.update!(last_synced_at: Time.current)
+      allow(Currencies::ConverterService).to receive(:call).and_call_original
+    end
+
+    it "converts once across identical loads and replays the cached series" do
+      first = load(display_currency: "EUR", ability: pro_ability).converted_asset_values
+      second = load(display_currency: "EUR", ability: pro_ability).converted_asset_values
+
+      expect(Currencies::ConverterService).to have_received(:call).once
+      expect(second).to eq(first)
+    end
+
+    context "after the asset is re-synced" do
+      it "recomputes the conversion" do
+        load(display_currency: "EUR", ability: pro_ability)
+        stock.update!(last_synced_at: 1.hour.from_now)
+        load(display_currency: "EUR", ability: pro_ability)
+
+        expect(Currencies::ConverterService).to have_received(:call).twice
+      end
+    end
+
+    context "when the asset has never been synced" do
+      before { stock.update!(last_synced_at: nil) }
+
+      it "bypasses the cache and recomputes every load" do
+        load(display_currency: "EUR", ability: pro_ability)
+        load(display_currency: "EUR", ability: pro_ability)
+
+        expect(Currencies::ConverterService).to have_received(:call).twice
+      end
+    end
+  end
 end

@@ -53,6 +53,15 @@ class Asset < ApplicationRecord
     symbol
   end
 
+  # Freshness fingerprint for read-path caches (see CachedRead). Returns nil for
+  # assets that have never been synced — they carry no reliable invalidation
+  # signal, so callers skip caching rather than store data keyed on a constant.
+  def cache_fingerprint
+    return if last_synced_at.blank?
+
+    "#{id}-#{last_synced_at.to_i}"
+  end
+
   class << self
     def find_by_symbol(sym)
       find_by(symbol: sym)

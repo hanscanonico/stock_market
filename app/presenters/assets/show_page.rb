@@ -3,6 +3,7 @@
 module Assets
   class ShowPage
     include Assets::PipelineSteps
+    include CachedRead
 
     def self.build(params:, ability:)
       new(params: params, ability: ability)
@@ -100,16 +101,29 @@ module Assets
     end
 
     def convert_all_values
-      @converted_asset_values = Currencies::ConverterService.call(
-        asset_values: @asset_values, source_currency: @asset.currency,
-        target_currency: @display_currency || @asset.currency, start_date: @start_date, end_date: @end_date
-      )
+      @converted_asset_values = convert_values(@asset, @asset_values)
       return unless @comparison_asset && @comparison_asset_values.present?
 
-      @converted_comparison_values = Currencies::ConverterService.call(
-        asset_values: @comparison_asset_values, source_currency: @comparison_asset.currency,
-        target_currency: @display_currency || @comparison_asset.currency, start_date: @start_date, end_date: @end_date
-      )
+      @converted_comparison_values = convert_values(@comparison_asset, @comparison_asset_values)
+    end
+
+    # FX conversion is a per-row loop over the visible series; cache its output
+    # keyed on the asset's freshness + currency pair + date range. Same-currency
+    # is a no-op (ConverterService returns the input), so we skip it outright to
+    # avoid storing raw ActiveRecord objects. ConverterService also hands back its
+    # raw input when no FX data is available; we detect that by object identity
+    # and skip the write so a degenerate, unconverted series is never cached.
+    def convert_values(asset, asset_values)
+      target = @display_currency || asset.currency
+      return asset_values if target == asset.currency
+
+      cache_read("currency/converted", asset.cache_fingerprint, asset.currency, target, @start_date, @end_date,
+                 skip_store_if: ->(result) { result.equal?(asset_values) }) do
+        Currencies::ConverterService.call(
+          asset_values: asset_values, source_currency: asset.currency,
+          target_currency: target, start_date: @start_date, end_date: @end_date
+        )
+      end
     end
 
     def build_chart_data

@@ -123,4 +123,22 @@ RSpec.describe Asset, type: :model do
       end
     end
   end
+
+  describe "#cache_fingerprint" do
+    let(:asset) { create(:asset) }
+
+    it "returns nil for an asset that has never been synced" do
+      asset.update!(last_synced_at: nil)
+      expect(asset.cache_fingerprint).to be_nil
+    end
+
+    it "embeds the id and sync time so it changes after a re-sync" do
+      asset.update!(last_synced_at: Time.zone.at(1_000))
+      before = asset.cache_fingerprint
+      asset.update!(last_synced_at: Time.zone.at(2_000))
+
+      expect(before).to eq("#{asset.id}-1000")
+      expect(asset.cache_fingerprint).to eq("#{asset.id}-2000")
+    end
+  end
 end

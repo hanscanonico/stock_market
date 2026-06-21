@@ -2,6 +2,7 @@
 
 module IndicatorLoading
   extend ActiveSupport::Concern
+  include CachedRead
 
   private
 
@@ -56,11 +57,19 @@ module IndicatorLoading
     warmup = load_warmup(periods, extra: config.warmup_extra(resolved_params))
     warmup = convert_warmup(warmup)
 
-    builder_args = { asset_values: @converted_asset_values, warmup_values: warmup }
-    builder_args[:periods] = periods unless periods.nil?
-    builder_args[:params] = resolved_params if resolved_params.any?
+    # The indicator math (config.builder) is the expensive part and is fully
+    # determined by the converted series + warmup, which in turn derive from the
+    # discriminators below. warmup_values is recomputed each time (cheap query)
+    # since callers read it directly; only the datasets are cached.
+    datasets = cache_read("indicator/datasets", @asset.cache_fingerprint, config.kind,
+                          @start_date, @end_date, @display_currency || @asset.currency,
+                          Array(periods).sort, resolved_params) do
+      builder_args = { asset_values: @converted_asset_values, warmup_values: warmup }
+      builder_args[:periods] = periods unless periods.nil?
+      builder_args[:params] = resolved_params if resolved_params.any?
+      config.builder.call(**builder_args)
+    end
 
-    datasets = config.builder.call(**builder_args)
     { datasets: datasets, warmup_values: warmup }
   end
 

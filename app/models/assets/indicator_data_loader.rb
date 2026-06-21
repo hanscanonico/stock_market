@@ -3,6 +3,7 @@
 module Assets
   class IndicatorDataLoader
     include Assets::PipelineSteps
+    include CachedRead
 
     Result = Struct.new(
       :asset, :asset_values,
@@ -55,10 +56,24 @@ module Assets
     end
 
     def convert_main_values
-      @converted_asset_values = Currencies::ConverterService.call(
-        asset_values: @asset_values, source_currency: @asset.currency,
-        target_currency: @display_currency || @asset.currency, start_date: @start_date, end_date: @end_date
-      )
+      target = @display_currency || @asset.currency
+      @converted_asset_values =
+        if target == @asset.currency
+          @asset_values
+        else
+          # ConverterService returns its raw AR input when no FX data exists; skip
+          # caching that (by object identity) so we never persist an unconverted
+          # series — or raw ActiveRecord — for a full TTL. Shares the
+          # "currency/converted" key space with Assets::ShowPage#convert_values.
+          cache_read("currency/converted", @asset.cache_fingerprint, @asset.currency, target,
+                     @start_date, @end_date,
+                     skip_store_if: ->(result) { result.equal?(@asset_values) }) do
+            Currencies::ConverterService.call(
+              asset_values: @asset_values, source_currency: @asset.currency,
+              target_currency: target, start_date: @start_date, end_date: @end_date
+            )
+          end
+        end
     end
 
     def build_result
