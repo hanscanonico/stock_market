@@ -4,6 +4,13 @@
 # flagging metrics/complexity offenses in templates.
 EnableDefaultLinters: true
 
+# In CI, Bundler installs gems into vendor/bundle, so --lint-all would otherwise
+# pick up ERB templates shipped inside gems. Restrict linting to our own views.
+exclude:
+  - "vendor/**/*"
+  - "node_modules/**/*"
+  - "tmp/**/*"
+
 linters:
   # Opinionated HTML-accessibility linter that wants `autocomplete` on every
   # input — disabled so it doesn't force rendered-HTML behavior changes. This
