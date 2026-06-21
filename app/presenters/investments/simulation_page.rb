@@ -42,10 +42,7 @@ module Investments
       @params[:asset_symbol]
     end
 
-    # nil once the comparison is gated away for non-pro users.
     def comparison_asset_symbol
-      return nil if comparison_locked?
-
       @params[:comparison_asset_symbol].presence
     end
 
@@ -111,13 +108,6 @@ module Investments
     end
 
     private
-
-    def comparison_locked?
-      return @comparison_locked if defined?(@comparison_locked)
-
-      @comparison_locked = @params[:comparison_asset_symbol].present? &&
-                           @ability.cannot?(:compare_simulation, :investment)
-    end
 
     def run_simulation
       main_result = Investments::SimulationCalculatorService.call(

@@ -11,6 +11,7 @@ class Ability
     simulation_count = options.fetch(:simulation_count, 0).to_i
 
     grant_asset_chart_abilities
+    can :compare_simulation, :investment
 
     if user&.admin?
       can :manage, Asset
@@ -51,6 +52,5 @@ class Ability
 
   def grant_pro_abilities
     can :create, Arena::Agent
-    can :compare_simulation, :investment
   end
 end

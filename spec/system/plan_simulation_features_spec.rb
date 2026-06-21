@@ -9,12 +9,10 @@ RSpec.describe "Plan-gated simulation features", type: :system do
   let!(:comparison_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.", currency: "USD") }
 
   context "as a guest" do
-    it "replaces the comparison selector with a sign-up prompt" do
+    it "shows the comparison asset selector" do
       visit investment_simulations_path
 
-      expect(page).not_to have_select(:comparison_asset_symbol)
-      expect(page).to have_text(I18n.t("gates.compare_simulation"))
-      expect(page).to have_link(I18n.t("gates.signup_link"), href: new_user_registration_path)
+      expect(page).to have_select(:comparison_asset_symbol)
     end
 
     it "caps history quick-select buttons to 1Y" do
@@ -31,12 +29,10 @@ RSpec.describe "Plan-gated simulation features", type: :system do
 
     before { login_as(free_user, scope: :user) }
 
-    it "replaces the comparison selector with an upgrade prompt" do
+    it "shows the comparison asset selector" do
       visit investment_simulations_path
 
-      expect(page).not_to have_select(:comparison_asset_symbol)
-      expect(page).to have_text(I18n.t("gates.compare_simulation"))
-      expect(page).to have_link(I18n.t("gates.upgrade_link"))
+      expect(page).to have_select(:comparison_asset_symbol)
     end
 
     it "shows full history quick-select buttons" do

@@ -53,8 +53,8 @@ RSpec.describe Ability, type: :model do
         expect(ability).to be_able_to(:select_currency, :asset)
       end
 
-      it "cannot compare simulation" do
-        expect(ability).not_to be_able_to(:compare_simulation, :investment)
+      it "can compare simulation" do
+        expect(ability).to be_able_to(:compare_simulation, :investment)
       end
 
       it "can view sma" do
@@ -110,8 +110,8 @@ RSpec.describe Ability, type: :model do
         expect(ability).to be_able_to(:select_currency, :asset)
       end
 
-      it "cannot compare simulation" do
-        expect(ability).not_to be_able_to(:compare_simulation, :investment)
+      it "can compare simulation" do
+        expect(ability).to be_able_to(:compare_simulation, :investment)
       end
 
       it "can view sma" do

@@ -38,15 +38,15 @@ RSpec.describe Investments::SimulationPage do
     end
   end
 
-  describe "comparison gating" do
-    it "exposes the comparison symbol for an ability that can compare" do
+  describe "#comparison_asset_symbol" do
+    it "exposes the comparison symbol for a pro user" do
       page = build_page(ability: pro_ability, comparison_asset_symbol: "MSFT")
       expect(page.comparison_asset_symbol).to eq("MSFT")
     end
 
-    it "drops the comparison symbol for an ability that cannot compare" do
+    it "exposes the comparison symbol for a free user" do
       page = build_page(ability: free_ability, comparison_asset_symbol: "MSFT")
-      expect(page.comparison_asset_symbol).to be_nil
+      expect(page.comparison_asset_symbol).to eq("MSFT")
     end
   end
 
