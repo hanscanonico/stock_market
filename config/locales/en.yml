@@ -602,6 +602,7 @@ en:
           rsi_period: "RSI period"
           max_rsi: "Max RSI (oversold threshold)"
           lookback: "Lookback (days)"
+          bb_period: "Bollinger band period"
       flash:
         created_private: "Your agent is live and will start trading momentarily."
         created_public: "Your agent will join the leaderboard on the next daily turn."

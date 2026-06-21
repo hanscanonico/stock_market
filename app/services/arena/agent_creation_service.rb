@@ -68,9 +68,12 @@ module Arena
     def config
       return {} unless Arena::StrategyRegistry.keys.include?(strategy_key)
 
-      schema = Arena::StrategyRegistry.fetch(strategy_key).params
-      built = clamp_params(schema, @params[:config] || {})
+      entry = Arena::StrategyRegistry.fetch(strategy_key)
+      built = clamp_params(entry.params, @params[:config] || {})
       built["frictionless"] = ActiveModel::Type::Boolean.new.cast(@params[:frictionless])
+      # universe_category is a fixed strategy property, not user-tunable — stamp it
+      # so UniverseService narrows the universe for niche strategies (e.g. goldbug).
+      built["universe_category"] = entry.universe_category if entry.universe_category
       built
     end
 

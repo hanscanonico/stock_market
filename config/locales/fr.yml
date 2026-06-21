@@ -868,6 +868,7 @@ fr:
           rsi_period: "Période du RSI"
           max_rsi: "RSI max (seuil de survente)"
           lookback: "Fenêtre (jours)"
+          bb_period: "Période des bandes de Bollinger"
       flash:
         created_private: "Votre agent est actif et commencera à trader dans un instant."
         created_public: "Votre agent rejoindra le classement au prochain tour quotidien."
