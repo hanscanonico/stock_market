@@ -13,11 +13,11 @@
         <%= f.label :compare_with, t("assets.show.date_filter.compare_with"), class: "form-label" %>
         <% if can?(:compare_chart, :asset) %>
           <%= turbo_frame_tag "asset_comparison_select",
-              data: { asset_category_filter_target: "selectFrame" } do %>
+                              data: { asset_category_filter_target: "selectFrame" } do %>
             <%= f.select :compare_with,
-                options_from_collection_for_select(@show.assets, :symbol, :processed_name, @show.compare_with_symbol),
-                { include_blank: t("assets.show.date_filter.none") },
-                { class: "form-select compare-select", data: { controller: "tom-select", asset_category_filter_target: "comparisonSelect", action: "change->asset-category-filter#comparisonChanged" } } %>
+                         options_from_collection_for_select(@show.assets, :symbol, :processed_name, @show.compare_with_symbol),
+                         { include_blank: t("assets.show.date_filter.none") },
+                         { class: "form-select compare-select", data: { controller: "tom-select", asset_category_filter_target: "comparisonSelect", action: "change->asset-category-filter#comparisonChanged" } } %>
           <% end %>
         <% else %>
           <%= render "shared/gate_notice", type: :signup, message: t("gates.compare_chart") %>
@@ -27,9 +27,9 @@
         <div class="date-input-group">
           <%= f.label :display_currency, t("assets.show.date_filter.display_currency"), class: "form-label" %>
           <%= f.select :display_currency,
-              options_for_select(@show.currency_options, @show.display_currency.to_s),
-              {},
-              { class: "form-select", data: { asset_category_filter_target: "currencySelect" } } %>
+                       options_for_select(@show.currency_options, @show.display_currency.to_s),
+                       {},
+                       { class: "form-select", data: { asset_category_filter_target: "currencySelect" } } %>
         </div>
       <% elsif user_signed_in? && cannot?(:select_currency, :asset) %>
         <%= render "shared/gate_notice", type: :upgrade, message: t("gates.select_currency") %>

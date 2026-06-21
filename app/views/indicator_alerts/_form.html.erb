@@ -22,8 +22,8 @@
     <%= f.label :asset_id, t("alerts.form.asset"), class: "form-label" %>
     <%= render "shared/category_filter_pills" %>
     <%= turbo_frame_tag "indicator_alert_asset_select",
-        src: asset_options_indicator_alerts_path(selected: indicator_alert.asset_id),
-        data: { asset_category_filter_target: "selectFrame" } do %>
+                        src: asset_options_indicator_alerts_path(selected: indicator_alert.asset_id),
+                        data: { asset_category_filter_target: "selectFrame" } do %>
       <div class="spinner"></div>
     <% end %>
   </div>

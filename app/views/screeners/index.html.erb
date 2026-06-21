@@ -22,7 +22,7 @@
           <% if @scan_limit_reached %>
             <%= render "shared/gate_notice", type: :upgrade, message: t("gates.screener_limit") %>
           <% else %>
-            <%= render "results", results: (@results || []), pagy: @pagy, screener: @screener %>
+            <%= render "results", results: @results || [], pagy: @pagy, screener: @screener %>
           <% end %>
         <% end %>
       <% end %>

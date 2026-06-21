@@ -3,7 +3,7 @@
 <div class="amount-quick-select" data-controller="amount-select">
   <% quick_select_amounts.each do |amount| %>
     <button type="button"
-            class="amount-btn<%= ' active' if current_amount&.to_i == amount && is_preset %>"
+            class="amount-btn<%= " active" if current_amount&.to_i == amount && is_preset %>"
             data-action="click->amount-select#setPreset"
             data-amount-select-value-param="<%= amount %>">
       <%= currency_unit(currency) %><%= amount %>

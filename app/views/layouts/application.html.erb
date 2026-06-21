@@ -5,19 +5,19 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="google-site-verification" content="CA5OcYxuK7DzUGJ1Mvnc756bRJlwBiu7dkHWhSREGNk" />
+    <meta name="google-site-verification" content="CA5OcYxuK7DzUGJ1Mvnc756bRJlwBiu7dkHWhSREGNk">
     <% unless content_for?(:head) %>
-      <meta name="description" content="<%= t('seo.default_description') %>">
+      <meta name="description" content="<%= t("seo.default_description") %>">
     <% end %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <% if ENV["SENTRY_DSN"].present? %>
-      <meta name="sentry-dsn" content="<%= ENV["SENTRY_DSN"] %>">
+      <meta name="sentry-dsn" content="<%= ENV.fetch("SENTRY_DSN", nil) %>">
       <meta name="sentry-environment" content="<%= Rails.env %>">
-      <meta name="sentry-release" content="<%= ENV["GIT_COMMIT_SHA"] %>">
+      <meta name="sentry-release" content="<%= ENV.fetch("GIT_COMMIT_SHA", nil) %>">
     <% end %>
     <% if ENV["POSTHOG_KEY"].present? %>
-      <meta name="posthog-key" content="<%= ENV["POSTHOG_KEY"] %>">
+      <meta name="posthog-key" content="<%= ENV.fetch("POSTHOG_KEY", nil) %>">
       <meta name="posthog-host" content="<%= ENV.fetch("POSTHOG_HOST", "https://us.i.posthog.com") %>">
       <% if user_signed_in? %>
         <meta name="posthog-user-id" content="<%= current_user.id %>">

@@ -10,9 +10,9 @@
 
 <% unless @search_query.present? || @selected_category != "all" %>
   <%= render "shared/seo_banner",
-      key: "hero_banner_dismissed",
-      headline: t("homepage.hero.headline"),
-      text: t("homepage.hero.subtitle") %>
+             key: "hero_banner_dismissed",
+             headline: t("homepage.hero.headline"),
+             text: t("homepage.hero.subtitle") %>
 <% end %>
 
 <div id="assets-table-anchor" class="asset-dashboard container">
@@ -22,10 +22,10 @@
 
   <%= turbo_frame_tag "assets_content" do %>
     <%= render "shared/category_pills",
-        categories: @categories,
-        selected_category: @selected_category,
-        url_helper: ->(cat) { instruments_path(search: @search_query, category: cat) },
-        turbo_frame: "assets_content" %>
+               categories: @categories,
+               selected_category: @selected_category,
+               url_helper: ->(cat) { instruments_path(search: @search_query, category: cat) },
+               turbo_frame: "assets_content" %>
 
     <% if @assets.any? %>
       <div class="assets-table-container">

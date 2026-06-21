@@ -29,8 +29,8 @@
             <tr class="asset-table-row">
               <td class="asset-table-symbol">
                 <%= link_to match[:asset].symbol, instrument_path(symbol: match[:asset].symbol),
-                    class: "row-link",
-                    data: { turbo_frame: "_top" } %>
+                            class: "row-link",
+                            data: { turbo_frame: "_top" } %>
               </td>
               <td><%= match[:asset].name %></td>
               <td>
@@ -46,10 +46,10 @@
 
     <% if pagy %>
       <%= render "shared/pagination",
-          pagy: pagy,
-          item_name: t("screener.results.items"),
-          extra_params: {},
-          turbo_frame: "screener_results" %>
+                 pagy: pagy,
+                 item_name: t("screener.results.items"),
+                 extra_params: {},
+                 turbo_frame: "screener_results" %>
     <% end %>
   </div>
 <% else %>

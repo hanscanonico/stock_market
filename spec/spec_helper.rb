@@ -14,6 +14,13 @@ unless ENV["COVERAGE"] == "false"
     add_group "Services", "app/services"
     add_group "Presenters", "app/presenters"
     add_group "Jobs", "app/jobs"
+
+    # Enforce a coverage floor only on full-suite runs (CI). Local/partial runs
+    # (pre-commit, bin/rspec-auto, the claude-quality-check Stop hook, single
+    # files) cover only a subset and would always trip the threshold. The floor
+    # is a ratchet against regressions, set a few points below the current
+    # baseline (line ~93%, branch ~82%) — raise it as coverage improves.
+    minimum_coverage line: 90, branch: 78 if ENV["CI"]
   end
 end
 

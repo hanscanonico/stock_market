@@ -1,0 +1,37 @@
+---
+# Lint ERB templates. The Rubocop linter runs RuboCop on the Ruby inside
+# <% %> tags, operationalizing the project's "no logic in views" rule by
+# flagging metrics/complexity offenses in templates.
+EnableDefaultLinters: true
+
+linters:
+  # Opinionated HTML-accessibility linter that wants `autocomplete` on every
+  # input — disabled so it doesn't force rendered-HTML behavior changes. This
+  # config is about code quality (logic in views), not form UX.
+  RequireInputAutocomplete:
+    enabled: false
+
+  Rubocop:
+    enabled: true
+    rubocop_config:
+      inherit_from:
+        - .rubocop.yml
+      # `x == 0` -> `x.zero?` is unsafe in views where x may be nil
+      # (nil == 0 is false; nil.zero? raises). Keep explicit comparisons.
+      Style/NumericPredicate:
+        Enabled: false
+      # Cops that don't make sense for the Ruby fragments extracted from ERB.
+      Layout/InitialIndentation:
+        Enabled: false
+      Layout/TrailingEmptyLines:
+        Enabled: false
+      Layout/TrailingWhitespace:
+        Enabled: false
+      Layout/LineLength:
+        Enabled: false
+      Naming/FileName:
+        Enabled: false
+      Style/FrozenStringLiteralComment:
+        Enabled: false
+      Lint/UselessAssignment:
+        Enabled: false

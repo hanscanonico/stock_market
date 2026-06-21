@@ -4,11 +4,11 @@
 <% button_class = only_synced ? "btn btn-primary" : "btn btn-success" %>
 <div id="<%= button_id %>">
   <%= button_to sync_admin_instruments_path,
-        method: :post,
-        class: "#{button_class}#{' loading' if syncing}",
-        form: { data: { turbo: true } },
-        params: { category: category, only_synced: only_synced },
-        disabled: syncing do %>
+                method: :post,
+                class: "#{button_class}#{' loading' if syncing}",
+                form: { data: { turbo: true } },
+                params: { category: category, only_synced: only_synced },
+                disabled: syncing do %>
     <% if syncing %>
       <span><%= t("admin.assets.index.sync_button.syncing") %></span>
     <% elsif only_synced %>

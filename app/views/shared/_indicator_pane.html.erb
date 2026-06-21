@@ -6,12 +6,12 @@
       <span class="pane-name pane-label"><%= t("#{config.i18n_namespace}.title") %></span>
       <div class="pane-chrome-actions">
         <%= button_to "✕",
-            chart_preference_remove_indicator_instrument_path(@asset.symbol, kind: config.kind),
-            method: :delete,
-            class: "pane-chrome-btn pane-remove-btn",
-            form: { data: { turbo_stream: "" } },
-            title: t("indicator_picker.remove"),
-            aria: { label: t("indicator_picker.remove") } %>
+                      chart_preference_remove_indicator_instrument_path(@asset.symbol, kind: config.kind),
+                      method: :delete,
+                      class: "pane-chrome-btn pane-remove-btn",
+                      form: { data: { turbo_stream: "" } },
+                      title: t("indicator_picker.remove"),
+                      aria: { label: t("indicator_picker.remove") } %>
         <span class="pane-drag-handle"
               draggable="true"
               aria-label="<%= t("indicator_picker.drag_to_reorder") %>"

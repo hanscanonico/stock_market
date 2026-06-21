@@ -18,7 +18,7 @@
       <%= f.hidden_field :end_date, value: params[:end_date] %>
       <%= f.hidden_field :comparison_mode, value: params[:comparison_mode] %>
       <%= f.button t("indicator_picker.add"), class: "btn btn-sm btn-primary indicator-picker-add-btn",
-                   data: { "indicator-picker-target": "addBtn", "kind": config.kind } %>
+                                              data: { "indicator-picker-target": "addBtn", kind: config.kind } %>
     <% end %>
   <% end %>
 </div>

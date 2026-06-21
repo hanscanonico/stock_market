@@ -47,7 +47,7 @@
                 <%= format_asset_price(@show.price_stats[:price_change], @show.display_currency) %>
               </span><br>
               <span class="<%= comparison_value_class(@show.price_stats[:percent_change]) %>">
-                <%= sprintf("%.2f", @show.price_stats[:percent_change]) %>%
+                <%= format("%.2f", @show.price_stats[:percent_change]) %>%
               </span>
             </div>
           </div>

@@ -67,6 +67,9 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 
+  # Lint ERB templates (runs RuboCop on Ruby inside <% %>) [https://github.com/Shopify/erb_lint]
+  gem "erb_lint", require: false
+
   # RSpec for testing
   gem "csv"
   gem "factory_bot_rails"
@@ -80,6 +83,9 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+
+  # Language server: diagnostics, go-to-definition, etc. [https://github.com/Shopify/ruby-lsp]
+  gem "ruby-lsp", require: false
 
   # Preview emails in browser instead of sending
   gem "letter_opener"

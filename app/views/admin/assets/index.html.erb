@@ -7,23 +7,23 @@
   <%= render "admin/shared/admin_tabs" %>
   <%= turbo_frame_tag "admin_assets_content", target: "_top" do %>
     <%= form_with url: admin_instruments_path, method: :get, class: "search-form",
-        data: { turbo_frame: "admin_assets_content" } do |f| %>
+                  data: { turbo_frame: "admin_assets_content" } do |f| %>
       <%= f.hidden_field :category, value: @selected_category %>
       <div class="search-input-group flex flex-wrap gap-3">
         <%= f.text_field :search,
-            value: @search_query,
-            placeholder: t("admin.assets.index.search.placeholder"),
-            class: "form-input search-input",
-            autocomplete: "off" %>
+                         value: @search_query,
+                         placeholder: t("admin.assets.index.search.placeholder"),
+                         class: "form-input search-input",
+                         autocomplete: "off" %>
 <%= f.submit t("admin.assets.index.search.submit"), class: "btn btn-primary" %>
       </div>
     <% end %>
     <div class="admin-toolbar flex flex-between items-start gap-4 mt-4">
       <%= render "shared/category_pills",
-          categories: @categories,
-          selected_category: @selected_category,
-          url_helper: ->(cat) { admin_instruments_path(category: cat, search: @search_query) },
-          turbo_frame: "admin_assets_content" %>
+                 categories: @categories,
+                 selected_category: @selected_category,
+                 url_helper: ->(cat) { admin_instruments_path(category: cat, search: @search_query) },
+                 turbo_frame: "admin_assets_content" %>
       <div class="flex gap-2">
         <%= render "bulk_sync_button", syncing: false, category: @sync_category %>
         <%= render "bulk_sync_button", syncing: false, category: @sync_category, only_synced: true %>

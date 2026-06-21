@@ -2,10 +2,10 @@
   <%= f.hidden_field :category, value: @selected_category %>
   <div class="search-input-group flex flex-wrap gap-3">
     <%= f.text_field :search,
-        value: @search_query,
-        placeholder: t("assets.index.search.placeholder"),
-        class: "form-input search-input",
-        autocomplete: "off" %>
+                     value: @search_query,
+                     placeholder: t("assets.index.search.placeholder"),
+                     class: "form-input search-input",
+                     autocomplete: "off" %>
     <% if @search_query.present? %>
       <%= link_to t("assets.index.search.clear"), instruments_path(category: @selected_category), class: "btn btn-outline-secondary", data: { turbo_frame: "assets_content" } %>
     <% end %>
@@ -19,4 +19,3 @@
     <%= link_to t("assets.index.search.show_all"), instruments_path(category: @selected_category), class: "show-all-link", data: { turbo_frame: "assets_content" } %>
   </div>
 <% end %>
-

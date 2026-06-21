@@ -76,8 +76,8 @@
   <div data-indicator-alert-target="thresholdField" <%= "hidden" if right_operand_type == "series" %>>
     <%= f.label :threshold, t("alerts.form.threshold_value"), class: "form-label visually-hidden" %>
     <%= f.number_field :threshold, step: "any", class: "form-input",
-                       value: selected[:threshold],
-                       placeholder: t("alerts.form.threshold_placeholder") %>
+                                   value: selected[:threshold],
+                                   placeholder: t("alerts.form.threshold_placeholder") %>
   </div>
 
   <%# Series comparison fields %>

@@ -51,3 +51,6 @@ __pycache__/
 
 # SimpleCov test coverage reports
 /coverage
+
+# Ruby LSP local index cache
+/.ruby-lsp/

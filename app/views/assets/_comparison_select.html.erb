@@ -1,11 +1,11 @@
 <%= turbo_frame_tag "asset_comparison_select" do %>
   <%= select_tag "compare_with",
-      options_from_collection_for_select(@filtered_assets, :symbol, :processed_name, @selected_symbol),
-      include_blank: t("assets.show.date_filter.none"),
-      class: "form-select compare-select",
-      data: {
-        controller: "tom-select",
-        asset_category_filter_target: "comparisonSelect",
-        action: "change->asset-category-filter#comparisonChanged"
-      } %>
+                 options_from_collection_for_select(@filtered_assets, :symbol, :processed_name, @selected_symbol),
+                 include_blank: t("assets.show.date_filter.none"),
+                 class: "form-select compare-select",
+                 data: {
+                   controller: "tom-select",
+                   asset_category_filter_target: "comparisonSelect",
+                   action: "change->asset-category-filter#comparisonChanged"
+                 } %>
 <% end %>

@@ -7,19 +7,18 @@
   <% else %>
     <% if symbol_data[:synced] %>
       <%= button_to t("admin.assets.actions.edit"),
-          "/admin/instruments/#{symbol_data[:symbol]}/edit",
-          method: :get,
-          class: "btn btn-outline btn-sm" %>
+                    "/admin/instruments/#{symbol_data[:symbol]}/edit",
+                    method: :get,
+                    class: "btn btn-outline btn-sm" %>
     <% end %>
     <%= button_to t("admin.assets.actions.sync"),
-        sync_single_admin_instruments_path,
-        method: :post,
-        params: {
-          symbol: symbol_data[:symbol],
-          name: symbol_data[:name],
-          category: symbol_data[:category]
-        },
-        class: "btn btn-success btn-sm"
-         %>
+                  sync_single_admin_instruments_path,
+                  method: :post,
+                  params: {
+                    symbol: symbol_data[:symbol],
+                    name: symbol_data[:name],
+                    category: symbol_data[:category]
+                  },
+                  class: "btn btn-success btn-sm" %>
   <% end %>
 </div>

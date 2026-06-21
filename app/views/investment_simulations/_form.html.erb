@@ -5,9 +5,9 @@
   <%= form_with url: investment_simulations_path, method: :get, class: "simulation-form", data: { controller: "quick-select" } do |f| %>
     <%= render "shared/category_filter_pills" %>
     <%= render "asset_selects",
-        assets: @sim.assets,
-        asset_symbol: @sim.asset_symbol,
-        comparison_asset_symbol: @sim.comparison_asset_symbol %>
+               assets: @sim.assets,
+               asset_symbol: @sim.asset_symbol,
+               comparison_asset_symbol: @sim.comparison_asset_symbol %>
     <div class="form-row flex flex-wrap gap-6">
       <div class="form-group">
         <%= f.label :amount, t("investment_simulations.form.amount"), class: "form-label" %>
@@ -16,8 +16,8 @@
       <div class="form-group">
         <%= f.label :frequency, t("investment_simulations.form.frequency"), class: "form-label" %>
         <%= f.select :frequency, [[t("investment_simulations.form.monthly"), "monthly"], [t("investment_simulations.form.yearly"), "yearly"]],
-        {},
-        { class: "form-select"} %>
+                     {},
+                     { class: "form-select" } %>
       </div>
     </div>
     <div class="form-row flex flex-wrap gap-6">
@@ -47,7 +47,7 @@
       </div>
     <% end %>
     <% if simulation_limit_reached? %>
-      <div class="simulate-btn-wrapper" title="<%= t('investment_simulations.form.sign_up_prompt') %>">
+      <div class="simulate-btn-wrapper" title="<%= t("investment_simulations.form.sign_up_prompt") %>">
         <%= f.button t("investment_simulations.form.calculate"), class: "btn btn-primary btn-lg", disabled: true %>
       </div>
     <% else %>

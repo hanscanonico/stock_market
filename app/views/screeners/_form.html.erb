@@ -1,14 +1,14 @@
 <% right_operand_type = screener.criteria.compare_kind.present? ? "series" : "threshold" %>
 
 <%= form_with url: screeners_path, method: :get,
-    data: {
-      controller: "indicator-alert",
-      turbo_frame: "screener_results",
-      indicator_alert_saved_period_value: screener.criteria.period,
-      indicator_alert_saved_output_value: screener.criteria.output,
-      indicator_alert_saved_compare_period_value: screener.criteria.compare_period,
-      indicator_alert_saved_compare_output_value: screener.criteria.compare_output
-    } do |f| %>
+              data: {
+                controller: "indicator-alert",
+                turbo_frame: "screener_results",
+                indicator_alert_saved_period_value: screener.criteria.period,
+                indicator_alert_saved_output_value: screener.criteria.output,
+                indicator_alert_saved_compare_period_value: screener.criteria.compare_period,
+                indicator_alert_saved_compare_output_value: screener.criteria.compare_output
+              } do |f| %>
 
   <%= render "shared/indicator_criteria_fields",
              f: f,
@@ -25,8 +25,8 @@
   <div class="mb-4">
     <%= f.label :category, t("screener.form.category"), class: "form-label" %>
     <%= f.select :category,
-                 [["#{t("categories.all")}", "all"]] +
-                   screener.categories.map { |c| [category_display_name(c), c] },
+                 [[t("categories.all").to_s, "all"]] +
+                 screener.categories.map { |c| [category_display_name(c), c] },
                  { selected: screener.selected_category },
                  class: "form-select" %>
   </div>
