@@ -1468,6 +1468,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260625000001'),
 ('20260620000001'),
 ('20260607091845'),
 ('20260606000001'),

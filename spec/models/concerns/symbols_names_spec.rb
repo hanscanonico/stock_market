@@ -36,7 +36,7 @@ RSpec.describe SymbolsNames do
       end
 
       it "returns 'commodity' for known commodity symbols" do
-        expect(dummy_class.category_for_symbol("XAU-USD")).to eq("commodity")
+        expect(dummy_class.category_for_symbol("GC=F")).to eq("commodity")
         expect(dummy_class.category_for_symbol("WTI")).to eq("commodity")
       end
 
@@ -161,7 +161,7 @@ RSpec.describe SymbolsNames do
 
     it "defines CommodityNames::NAMES" do
       expect(SymbolsNames::CommodityNames::NAMES).to be_a(Hash)
-      expect(SymbolsNames::CommodityNames::NAMES["XAU-USD"]).to eq({ name: "Gold", currency: "USD" })
+      expect(SymbolsNames::CommodityNames::NAMES["GC=F"]).to eq({ name: "Gold", currency: "USD" })
     end
 
     it "defines InterestRateNames::NAMES" do

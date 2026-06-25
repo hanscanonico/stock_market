@@ -8,10 +8,10 @@ ADA-USD:
 ALGO-USD:
   name: Algorand
   currency: USD
-APT-USD:
+APT21794-USD:
   name: Aptos
   currency: USD
-ARB-USD:
+ARB11841-USD:
   name: Arbitrum
   currency: USD
 ATOM-USD:
@@ -26,7 +26,7 @@ BCH-USD:
 BTC-USD:
   name: Bitcoin
   currency: USD
-COMP-USD:
+COMP5692-USD:
   name: Compound
   currency: USD
 CRV-USD:
@@ -86,7 +86,7 @@ SNX-USD:
 SOL-USD:
   name: Solana
   currency: USD
-SUI-USD:
+SUI20947-USD:
   name: Sui
   currency: USD
 SUSHI-USD:
@@ -95,7 +95,7 @@ SUSHI-USD:
 TIA-USD:
   name: Celestia
   currency: USD
-UNI-USD:
+UNI7083-USD:
   name: Uniswap
   currency: USD
 XRP-USD:

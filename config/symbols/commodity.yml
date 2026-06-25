@@ -41,16 +41,16 @@ SB:
 WTI:
   name: West Texas Intermediate
   currency: USD
-XAG-USD:
+SI=F:
   name: Silver
   currency: USD
-XAU-USD:
+GC=F:
   name: Gold
   currency: USD
-XPD-USD:
+PA=F:
   name: Palladium
   currency: USD
-XPT-USD:
+PL=F:
   name: Platinum
   currency: USD
 ZS:
