@@ -791,9 +791,6 @@ INVH:
 IP:
   name: International Paper Company
   currency: USD
-IPG:
-  name: The Interpublic Group of Companies Inc.
-  currency: USD
 IQV:
   name: IQVIA Holdings Inc.
   currency: USD
@@ -835,9 +832,6 @@ JNJ:
   currency: USD
 JPM:
   name: JPMorgan Chase & Co.
-  currency: USD
-K:
-  name: Kellogg Company
   currency: USD
 KDP:
   name: Keurig Dr Pepper Inc.
