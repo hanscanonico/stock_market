@@ -104,7 +104,7 @@ end
 ## Domain Notes
 - Asset data fetched via Python scripts (`venv/bin/python`)
 - Asset categories: `stock`, `index`, `crypto`, `foreign_exchange`, `commodity`, `bond`, `interest_rate`, `etf`
-- Symbol mappings in `app/models/concerns/symbols_names/`
+- Symbol data lives in `config/symbols/<category>.yml`, loaded at boot via the thin loader modules in `app/models/concerns/symbols_names/` (e.g. `SymbolsNames::StockNames`)
 
 ## Asset Architecture
 - Uses Rails **`delegated_type`** pattern: `Asset` is the shared record (single `assets` table), each type (`Assets::Stock`, `Assets::Crypto`, etc.) has its own slim table with only type-specific columns
@@ -243,7 +243,7 @@ CSS files in `app/assets/stylesheets/` are numbered for explicit load order:
 | File | Purpose |
 |------|---------|
 | `00-design-tokens.css` | CSS custom properties (colors, spacing, typography, shadows) |
-| `01-reset.css` | Browser reset and base element styles |
+| `01-buttons.css` | Button styles (base reset lives in `application.css`) |
 | `02-forms.css` | Form elements (inputs, selects, buttons, labels) |
 | `03-layout.css` | Layout utilities (containers, grid, flex, spacing) |
 | `04-components.css` | Small reusable UI components (badges, alerts, spinners) |
