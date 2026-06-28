@@ -234,6 +234,7 @@ Complex features often combine tools:
 - **Strong Parameters** strictly enforced - never use `permit!`
 - **Frozen string literals** in all files
 - Prefer native Ruby over adding gems
+- When making technical decisions, do not give much weight to development cost — prioritize the right long-term solution
 
 ## CSS Architecture
 
