@@ -83,28 +83,26 @@
   </div>
 
   <%= turbo_frame_tag "asset_content", data: { turbo_action: "advance" } do %>
-    <% if @show.returns_strip.present? %>
-      <div class="returns-strip" style="--cols: <%= @show.returns_strip.size %>;">
-        <% @show.returns_strip.each do |cell| %>
-          <div class="returns-cell">
-            <div class="returns-label"><%= cell[:label] %></div>
-            <% if cell[:available] %>
-              <div class="returns-value <%= @show.returns_cell_css_class(cell[:value]) %>">
-                <%= @show.formatted_return(cell[:value]) %>
-              </div>
-            <% else %>
-              <div class="returns-value returns-value-unavailable">—</div>
-            <% end %>
+    <div class="asset-blocks"
+         data-controller="block-sort"
+         data-block-sort-reorder-url-value="<%= layout_preference_reorder_path %>">
+      <% @block_order.each do |key| %>
+        <% next unless @show.block_visible?(key) %>
+        <div class="asset-block" data-block-key="<%= key %>">
+          <% if user_signed_in? %>
+            <span class="asset-block-handle"
+                  draggable="true"
+                  aria-label="<%= t("assets.show.reorder_block") %>"
+                  data-action="dragstart->block-sort#dragstart dragend->block-sort#dragend"
+                  data-block-sort-target="handle"
+                  data-key="<%= key %>">⠿</span>
+          <% end %>
+          <div class="asset-block-body"
+               data-action="dragover->block-sort#dragover drop->block-sort#drop">
+            <%= render "assets/blocks/#{key}" %>
           </div>
-        <% end %>
-      </div>
-    <% end %>
-    <div class="date-filter-container">
-      <%= render "asset_show_form" %>
+        </div>
+      <% end %>
     </div>
-    <% sma_content = render("indicators") if @show.comparison_asset.blank? %>
-    <%= render "shared/chart", chart_data: @show.chart_data, chart_options: @show.chart_options, show_type_buttons: true, title: t("assets.show.price_chart"), extra_controls: sma_content, pane_chrome: user_signed_in? %>
-    <%= render "comparison_card" %>
-    <%= render "stats_grid" %>
   <% end %>
 </div>

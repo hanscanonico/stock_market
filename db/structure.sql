@@ -667,6 +667,38 @@ ALTER SEQUENCE public.user_chart_preferences_id_seq OWNED BY public.user_chart_p
 
 
 --
+-- Name: user_layout_preferences; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.user_layout_preferences (
+    id bigint NOT NULL,
+    user_id bigint NOT NULL,
+    block_order character varying[] DEFAULT '{}'::character varying[] NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: user_layout_preferences_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.user_layout_preferences_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: user_layout_preferences_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.user_layout_preferences_id_seq OWNED BY public.user_layout_preferences.id;
+
+
+--
 -- Name: users; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -872,6 +904,13 @@ ALTER TABLE ONLY public.user_chart_preferences ALTER COLUMN id SET DEFAULT nextv
 
 
 --
+-- Name: user_layout_preferences id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.user_layout_preferences ALTER COLUMN id SET DEFAULT nextval('public.user_layout_preferences_id_seq'::regclass);
+
+
+--
 -- Name: users id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1043,6 +1082,14 @@ ALTER TABLE ONLY public.stocks
 
 ALTER TABLE ONLY public.user_chart_preferences
     ADD CONSTRAINT user_chart_preferences_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: user_layout_preferences user_layout_preferences_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.user_layout_preferences
+    ADD CONSTRAINT user_layout_preferences_pkey PRIMARY KEY (id);
 
 
 --
@@ -1279,6 +1326,13 @@ CREATE UNIQUE INDEX index_user_chart_preferences_on_user_id_and_asset_id ON publ
 
 
 --
+-- Name: index_user_layout_preferences_on_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_user_layout_preferences_on_user_id ON public.user_layout_preferences USING btree (user_id);
+
+
+--
 -- Name: index_users_on_email; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1438,6 +1492,14 @@ ALTER TABLE ONLY public.indicator_alerts
 
 
 --
+-- Name: user_layout_preferences fk_rails_924bf8bca6; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.user_layout_preferences
+    ADD CONSTRAINT fk_rails_924bf8bca6 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
 -- Name: indicator_alerts fk_rails_cbfc4c057b; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1468,6 +1530,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260629000001'),
 ('20260625000001'),
 ('20260620000001'),
 ('20260607091845'),

@@ -4,6 +4,7 @@ class AssetsController < ApplicationController
   include WatchlistPreloading
   include IndicatorLoading
   include ChartPreferenceLoading
+  include LayoutPreferenceLoading
   include UrlPathEncoding
 
   before_action :redirect_encoded_symbol, only: %i[show indicator]
@@ -38,6 +39,7 @@ class AssetsController < ApplicationController
     @asset = @show.asset # needed by ChartPreferenceLoading
     load_watched_items
     @active_indicator_entries = build_active_indicator_entries
+    @block_order = build_block_order
   end
 
   def indicator

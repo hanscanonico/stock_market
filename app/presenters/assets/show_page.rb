@@ -39,6 +39,16 @@ module Assets
       asset_change_positive ? "+" : ""
     end
 
+    # Whether a reorderable block has anything to show. Lets the view skip empty
+    # draggable wrappers (e.g. no returns data, or no active comparison).
+    def block_visible?(key)
+      case key.to_s
+      when "returns" then returns_strip.present?
+      when "comparison" then comparison_asset.present?
+      else true
+      end
+    end
+
     # --- Returns-strip cell presentation ---
 
     def returns_cell_css_class(value)
