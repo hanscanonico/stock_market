@@ -44,7 +44,7 @@ module Assets
     def block_visible?(key)
       case key.to_s
       when "returns" then returns_strip.present?
-      when "comparison" then comparison_asset.present?
+      when "comparison" then comparison_asset.present? && comparison_asset_values.present? && comparison_stats.present?
       else true
       end
     end
