@@ -54,3 +54,9 @@ __pycache__/
 
 # Ruby LSP local index cache
 /.ruby-lsp/
+
+# Lavish artifacts & agent skill tooling
+/.lavish/
+/.agents/
+/.claude/skills/
+/skills-lock.json
