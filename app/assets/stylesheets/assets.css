@@ -1101,6 +1101,35 @@ button.category-pill {
   z-index: 1;
 }
 
+/* Reorderable asset-show blocks */
+.asset-block {
+  position: relative;
+}
+
+.asset-block-handle {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 1;
+  cursor: grab;
+  color: var(--ink-muted);
+  font-size: var(--font-size-base);
+  padding: var(--space-1);
+  line-height: 1;
+  user-select: none;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.asset-block:hover .asset-block-handle,
+.asset-block:focus-within .asset-block-handle {
+  opacity: 1;
+}
+
+.asset-block-handle:active {
+  cursor: grabbing;
+}
+
 .indicator-pane {
   position: relative;
   border-top: var(--border-width-1) solid var(--line);

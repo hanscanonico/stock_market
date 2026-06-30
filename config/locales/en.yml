@@ -144,6 +144,7 @@ en:
       symbol_label: "Symbol:"
       data_points: "Data Points:"
       price_chart: "Price Chart"
+      reorder_block: "Drag to reorder"
       sma:
         title: "Moving Averages (SMA)"
         summary: "Average closing prices over a period to identify trend direction."

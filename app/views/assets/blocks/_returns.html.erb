@@ -1,0 +1,14 @@
+<div class="returns-strip" style="--cols: <%= @show.returns_strip.size %>;">
+  <% @show.returns_strip.each do |cell| %>
+    <div class="returns-cell">
+      <div class="returns-label"><%= cell[:label] %></div>
+      <% if cell[:available] %>
+        <div class="returns-value <%= @show.returns_cell_css_class(cell[:value]) %>">
+          <%= @show.formatted_return(cell[:value]) %>
+        </div>
+      <% else %>
+        <div class="returns-value returns-value-unavailable">—</div>
+      <% end %>
+    </div>
+  <% end %>
+</div>

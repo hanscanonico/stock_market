@@ -13,12 +13,14 @@ Rails.application.routes.draw do
     member do
       get "indicators/:kind", to: "assets#indicator", as: :indicator,
                               constraints: ->(req) { IndicatorConfig::REGISTRY.key?(req.params[:kind]&.to_sym) }
-      post   "chart_preference/indicators",       to: "user_chart_preferences#add_indicator",    as: :chart_preference_add_indicator
+      post   "chart_preference/indicators",       to: "user_chart_preferences#add_indicator",
+                                                  as: :chart_preference_add_indicator
       patch  "chart_preference/indicators/:kind", to: "user_chart_preferences#update_params",    as: :chart_preference_update_params,
                                                   constraints: ->(req) { IndicatorConfig::REGISTRY.key?(req.params[:kind]&.to_sym) }
       delete "chart_preference/indicators/:kind", to: "user_chart_preferences#remove_indicator", as: :chart_preference_remove_indicator,
                                                   constraints: ->(req) { IndicatorConfig::REGISTRY.key?(req.params[:kind]&.to_sym) }
-      patch  "chart_preference/reorder",          to: "user_chart_preferences#reorder",          as: :chart_preference_reorder
+      patch  "chart_preference/reorder",          to: "user_chart_preferences#reorder",
+                                                  as: :chart_preference_reorder
     end
     collection do
       get :asset_options
@@ -47,6 +49,9 @@ Rails.application.routes.draw do
 
   resource :watchlist, only: [:show]
   resources :watchlist_items, only: [:create, :destroy]
+
+  # Global per-user order of the reorderable blocks on the asset show view.
+  patch "layout_preference/reorder", to: "user_layout_preferences#reorder", as: :layout_preference_reorder
   namespace :admin do
     resources :instruments, controller: "assets", only: %i[index edit update destroy], param: :symbol,
                             constraints: { symbol: %r{[^/]+} } do

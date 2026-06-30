@@ -19,6 +19,13 @@ class User < ApplicationRecord
   has_many :chart_preferences, class_name: "UserChartPreference", dependent: :destroy
   has_many :indicator_alerts, dependent: :destroy
   has_many :arena_agents, class_name: "Arena::Agent", dependent: :destroy
+  has_one :layout_preference, class_name: "UserLayoutPreference", dependent: :destroy
+
+  # The user's reorderable asset-block order, reconciled with the canonical
+  # default. Falls back to the default order when no preference is saved yet.
+  def ordered_block_keys
+    layout_preference&.ordered_keys || UserLayoutPreference::DEFAULT_BLOCK_ORDER
+  end
 
   def chart_preference_for(asset)
     chart_preferences.where(asset_id: [asset.id, nil])

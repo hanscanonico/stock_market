@@ -187,6 +187,7 @@ fr:
       symbol_label: "Symbole :"
       data_points: "Points de données :"
       price_chart: "Graphique des prix"
+      reorder_block: "Glisser pour réordonner"
       sma:
         title: "Moyennes Mobiles (SMA)"
         summary: "Moyenne des prix de clôture sur une période pour identifier la tendance."
