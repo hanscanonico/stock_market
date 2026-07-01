@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Runs the full RSpec suite across multiple worker processes via parallel_tests.
+# First-time (or after a schema change) setup: bin/rspec-parallel --setup
+if [[ "${1:-}" == "--setup" ]]; then
+  exec bundle exec parallel_test -e "bin/rails db:test:prepare" --type rspec
+fi
+
+exec bundle exec parallel_rspec --runtime-log tmp/parallel_runtime_rspec.log spec/ "$@"

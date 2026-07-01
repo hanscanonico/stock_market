@@ -78,6 +78,9 @@ group :development, :test do
   gem "rspec-rails"
   gem "shoulda-matchers"
   gem "simplecov", require: false
+
+  # Run the test suite across multiple processes [https://github.com/grosser/parallel_tests]
+  gem "parallel_tests"
 end
 
 group :development do

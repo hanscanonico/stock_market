@@ -28,9 +28,10 @@ Capybara.default_max_wait_time = 5
 # Default to rack_test for non-JS tests
 Capybara.default_driver = :rack_test
 
-# Set server host and port
+# Set server host and port. Offset by TEST_ENV_NUMBER so parallel_tests workers
+# (each booting their own headless Chrome) don't collide on the same port.
 Capybara.server_host = "localhost"
-Capybara.server_port = 3001
+Capybara.server_port = 3001 + ENV.fetch("TEST_ENV_NUMBER", "0").to_i
 
 RSpec.configure do |config|
   config.before(:suite) do

@@ -1,0 +1,18 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Merges the per-shard coverage results produced by the sharded CI `test` matrix
+# (see .github/workflows/ci.yml) into one combined result and enforces the coverage
+# floor against it. Expects each shard's `.resultset.json` downloaded under
+# coverage-shards/<artifact-name>/.resultset.json.
+
+require "simplecov"
+require_relative "../spec/support/simplecov_profile"
+
+result_files = Dir["coverage-shards/*/.resultset.json"]
+abort "No shard coverage results found under coverage-shards/" if result_files.empty?
+
+SimpleCov.collate(result_files, "rails") do
+  instance_eval(&SIMPLECOV_PROFILE)
+  minimum_coverage line: 90, branch: 78
+end

@@ -4,23 +4,22 @@
 # running with COVERAGE=false (e.g. for faster single-file runs).
 unless ENV["COVERAGE"] == "false"
   require "simplecov"
+  require_relative "support/simplecov_profile"
 
   SimpleCov.start "rails" do
-    enable_coverage :branch
-    add_filter "/spec/"
-    add_filter "/config/"
-    add_filter "/vendor/"
+    instance_eval(&SIMPLECOV_PROFILE)
 
-    add_group "Services", "app/services"
-    add_group "Presenters", "app/presenters"
-    add_group "Jobs", "app/jobs"
-
-    # Enforce a coverage floor only on full-suite runs (CI). Local/partial runs
-    # (pre-commit, bin/rspec-auto, the claude-quality-check Stop hook, single
-    # files) cover only a subset and would always trip the threshold. The floor
-    # is a ratchet against regressions, set a few points below the current
-    # baseline (line ~93%, branch ~82%) — raise it as coverage improves.
-    minimum_coverage line: 90, branch: 78 if ENV["CI"]
+    # Enforce a coverage floor only on full-suite, non-sharded runs. Local/partial
+    # runs (pre-commit, bin/rspec-auto, the claude-quality-check Stop hook, single
+    # files) cover only a subset and would always trip the threshold. CI shards the
+    # suite across a job matrix (see .github/workflows/ci.yml), so each shard only
+    # sees a slice of the code too — PARALLEL_TEST_GROUPS (set automatically by
+    # parallel_tests) marks a sharded run and skips the floor here; the dedicated
+    # `coverage` CI job enforces it once, after collating every shard's results via
+    # bin/coverage-collate. The floor is a ratchet against regressions, set a few
+    # points below the current baseline (line ~93%, branch ~82%) — raise it as
+    # coverage improves.
+    minimum_coverage line: 90, branch: 78 if ENV["CI"] && !ENV["PARALLEL_TEST_GROUPS"]
   end
 end
 

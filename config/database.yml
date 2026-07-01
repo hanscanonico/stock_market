@@ -31,18 +31,18 @@ development:
 test:
   primary:
     <<: *default
-    database: stock_market_test
+    database: stock_market_test<%= ENV['TEST_ENV_NUMBER'] %>
   cache:
     <<: *default
-    database: stock_market_test_cache
+    database: stock_market_test_cache<%= ENV['TEST_ENV_NUMBER'] %>
     migrations_paths: db/cache_migrate
   queue:
     <<: *default
-    database: stock_market_test_queue
+    database: stock_market_test_queue<%= ENV['TEST_ENV_NUMBER'] %>
     migrations_paths: db/queue_migrate
   cable:
     <<: *default
-    database: stock_market_test_cable
+    database: stock_market_test_cable<%= ENV['TEST_ENV_NUMBER'] %>
     migrations_paths: db/cable_migrate
 
 # Store production database in the storage/ directory, which by default

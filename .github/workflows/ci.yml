@@ -58,6 +58,13 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # parallel_tests' `--only-group` is 1-indexed; node 1 maps to the
+        # unsuffixed TEST_ENV_NUMBER ('') and nodes 2-4 to '2'-'4' (see the
+        # TEST_ENV_NUMBER step below). Keep this in sync with `-n 4` below.
+        ci_node: [1, 2, 3, 4]
     services:
       postgres:
         image: postgres:17
@@ -87,13 +94,20 @@ jobs:
           DATABASE_PASSWORD: postgres
           DATABASE_HOST: localhost
           # REDIS_URL: redis://localhost:6379/0
-        run: bin/rails db:test:prepare && bundle exec rspec
+        run: |
+          if [ "${{ matrix.ci_node }}" = "1" ]; then
+            export TEST_ENV_NUMBER=""
+          else
+            export TEST_ENV_NUMBER="${{ matrix.ci_node }}"
+          fi
+          bin/rails db:test:prepare
+          bundle exec parallel_test -n 4 --only-group ${{ matrix.ci_node }} --type rspec
 
       - name: Keep screenshots from failed system tests
         uses: actions/upload-artifact@v7
         if: failure()
         with:
-          name: screenshots
+          name: screenshots-${{ matrix.ci_node }}
           path: ${{ github.workspace }}/tmp/screenshots
           if-no-files-found: ignore
 
@@ -101,6 +115,28 @@ jobs:
         uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: coverage
+          name: coverage-${{ matrix.ci_node }}
           path: ${{ github.workspace }}/coverage
           if-no-files-found: ignore
+
+  coverage:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Download per-shard coverage results
+        uses: actions/download-artifact@v7
+        with:
+          pattern: coverage-*
+          path: coverage-shards
+
+      - name: Collate coverage and enforce the floor
+        run: bin/coverage-collate
