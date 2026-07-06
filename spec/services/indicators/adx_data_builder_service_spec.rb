@@ -3,12 +3,12 @@
 require "rails_helper"
 
 RSpec.describe Indicators::AdxDataBuilderService do
-  let(:stock) { create(:stock) }
+  let(:stock) { build_stubbed(:stock) }
   let(:asset_values) do
     (1..60).map do |i|
-      create(:stock_value, asset: stock, date: (61 - i).days.ago,
-                           close: 100.0 + i, open: 99.0 + i,
-                           high: 103.0 + i, low: 97.0 + i)
+      build_stubbed(:stock_value, asset: stock, date: (61 - i).days.ago,
+                                  close: 100.0 + i, open: 99.0 + i,
+                                  high: 103.0 + i, low: 97.0 + i)
     end
   end
 
@@ -103,9 +103,9 @@ RSpec.describe Indicators::AdxDataBuilderService do
     context "with warmup_values" do
       let(:warmup_values) do
         (1..56).map do |i|
-          create(:stock_value, asset: stock, date: (117 - i).days.ago,
-                               close: 50.0 + i, open: 49.0 + i,
-                               high: 53.0 + i, low: 47.0 + i)
+          build_stubbed(:stock_value, asset: stock, date: (117 - i).days.ago,
+                                      close: 50.0 + i, open: 49.0 + i,
+                                      high: 53.0 + i, low: 47.0 + i)
         end
       end
 

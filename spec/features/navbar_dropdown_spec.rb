@@ -9,15 +9,7 @@ RSpec.describe "Navbar Dropdown", type: :feature, js: true do
 
   describe "opening the menu" do
     context "after clicking the trigger" do
-      it "shows the dropdown menu" do
-        visit root_path
-
-        find(".navbar-dropdown-trigger").click
-
-        expect(page).to have_css(".navbar-dropdown-menu:not([hidden])")
-      end
-
-      it "sets aria-expanded to true" do
+      it "shows the menu and sets aria-expanded to true", :aggregate_failures do
         visit root_path
 
         trigger = find(".navbar-dropdown-trigger")
@@ -25,6 +17,7 @@ RSpec.describe "Navbar Dropdown", type: :feature, js: true do
 
         trigger.click
 
+        expect(page).to have_css(".navbar-dropdown-menu:not([hidden])")
         expect(trigger["aria-expanded"]).to eq("true")
       end
     end
@@ -37,40 +30,28 @@ RSpec.describe "Navbar Dropdown", type: :feature, js: true do
       find(".navbar-dropdown-menu:not([hidden])") # wait for menu to open before running examples
     end
 
-    context "after clicking the trigger again" do
-      it "closes the menu" do
-        find(".navbar-dropdown-trigger").click
-        expect(page).to have_css(".navbar-dropdown-menu[hidden]", visible: :hidden)
-      end
-    end
+    it "closes via retrigger click, outside click, or Escape", :aggregate_failures do
+      find(".navbar-dropdown-trigger").click
+      expect(page).to have_css(".navbar-dropdown-menu[hidden]", visible: :hidden)
 
-    context "after clicking outside" do
-      it "closes the menu" do
-        find("body").click
-        expect(page).to have_css(".navbar-dropdown-menu[hidden]", visible: :hidden)
-      end
-    end
+      find(".navbar-dropdown-trigger").click
+      find(".navbar-dropdown-menu:not([hidden])")
+      find("body").click
+      expect(page).to have_css(".navbar-dropdown-menu[hidden]", visible: :hidden)
 
-    context "after pressing Escape" do
-      it "closes the menu" do
-        find("body").send_keys(:escape)
-        expect(page).to have_css(".navbar-dropdown-menu[hidden]", visible: :hidden)
-      end
+      find(".navbar-dropdown-trigger").click
+      find(".navbar-dropdown-menu:not([hidden])")
+      find("body").send_keys(:escape)
+      expect(page).to have_css(".navbar-dropdown-menu[hidden]", visible: :hidden)
     end
   end
 
   describe "menu content" do
-    it "shows the user email in the dropdown header" do
+    it "shows the user email, account link, and sign out button", :aggregate_failures do
       visit root_path
       find(".navbar-dropdown-trigger").click
 
       expect(page).to have_css(".navbar-dropdown-email", text: user.email)
-    end
-
-    it "shows account and sign out links" do
-      visit root_path
-      find(".navbar-dropdown-trigger").click
-
       expect(page).to have_link(I18n.t("nav.account"))
       expect(page).to have_button(I18n.t("nav.sign_out"))
     end

@@ -8,7 +8,10 @@ RSpec.describe AssetsController, type: :controller do
     let(:free_user) { create(:user) }
     let(:pro_user) { create(:user, :pro) }
     let!(:stock_values) do
-      (1..200).map { |i| create(:stock_value, asset: stock, date: i.days.ago, close: 100.0 + i) }
+      seed_asset_values(stock, (1..200).map { |i| i.days.ago.to_date }) do |_date, index|
+        i = index + 1
+        { open: 100.0, close: 100.0 + i, low: 95.0, high: 105.0 + i }
+      end
     end
 
     it "returns http success" do
@@ -137,9 +140,8 @@ RSpec.describe AssetsController, type: :controller do
 
       before do
         sign_in pro_user
-        (1..210).each do |i|
-          create(:stock_value, asset: fx_pair, date: i.days.ago.to_date,
-                               close: 2.0, open: 2.0, high: 2.0, low: 2.0)
+        seed_asset_values(fx_pair, (1..210).map { |i| i.days.ago.to_date }) do |_date, _index|
+          { close: 2.0, open: 2.0, high: 2.0, low: 2.0 }
         end
       end
 

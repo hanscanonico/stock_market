@@ -10,13 +10,13 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
 
   before do
     # Give stock_a a strong uptrend so RSI > 50
-    20.times do |i|
-      create(:stock_value, asset: stock_a, date: (25 - i).days.ago, close: 100.0 + (i * 3.0))
+    seed_asset_values(stock_a, (0..19).map { |i| (25 - i).days.ago.to_date }) do |_date, i|
+      { close: 100.0 + (i * 3.0) }
     end
 
     # Give stock_b a downtrend so RSI < 50
-    20.times do |i|
-      create(:stock_value, asset: stock_b, date: (25 - i).days.ago, close: 200.0 - (i * 3.0))
+    seed_asset_values(stock_b, (0..19).map { |i| (25 - i).days.ago.to_date }) do |_date, i|
+      { close: 200.0 - (i * 3.0) }
     end
   end
 
@@ -26,12 +26,9 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
       visit screeners_path
     end
 
-    it "shows the screener form" do
+    it "shows the screener form without a free scan counter", :aggregate_failures do
       expect(page).to have_selector("select[name='indicator_kind']")
       expect(page).to have_button(I18n.t("screener.form.scan"))
-    end
-
-    it "does not show a free scan counter" do
       expect(page).not_to have_content("free scan")
     end
 
@@ -43,14 +40,9 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
         click_button I18n.t("screener.form.scan")
       end
 
-      it "shows results in the turbo frame" do
+      it "shows results only for assets above the threshold", :aggregate_failures do
         within "#screener_results" do
           expect(page).to have_content(stock_a.symbol)
-        end
-      end
-
-      it "does not show assets below the threshold" do
-        within "#screener_results" do
           expect(page).not_to have_content(stock_b.symbol)
         end
       end
@@ -69,12 +61,9 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
       visit screeners_path
     end
 
-    it "shows the screener form" do
+    it "shows the screener form with the remaining scans counter", :aggregate_failures do
       expect(page).to have_selector("select[name='indicator_kind']")
       expect(page).to have_button(I18n.t("screener.form.scan"))
-    end
-
-    it "shows the remaining scans counter" do
       expect(page).to have_content(I18n.t("screener.scans_remaining", count: 5))
     end
 
@@ -84,11 +73,8 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
         visit screeners_path
       end
 
-      it "disables the scan button" do
+      it "disables the scan button and shows zero scans remaining", :aggregate_failures do
         expect(page).to have_button(I18n.t("screener.form.scan"), disabled: true)
-      end
-
-      it "shows zero scans remaining" do
         expect(page).to have_content(I18n.t("screener.scans_remaining", count: 0))
       end
     end
@@ -97,11 +83,8 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
   describe "guest visitor" do
     before { visit screeners_path }
 
-    it "shows the signup CTA" do
+    it "shows the signup CTA instead of the screener form", :aggregate_failures do
       expect(page).to have_content(I18n.t("gates.screener_signup"))
-    end
-
-    it "does not show the screener form" do
       expect(page).not_to have_selector("select[name='indicator_kind']")
     end
   end

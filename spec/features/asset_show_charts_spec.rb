@@ -8,58 +8,35 @@ RSpec.describe "Asset Show Charts", type: :feature, js: true do
 
   before do
     dates = (24.months.ago.to_date..Time.zone.today).select { |d| d.wday.between?(1, 5) }.last(60)
-    dates.each_with_index { |d, i| create(:stock_value, asset: stock, date: d, close: 150.0 + (i % 10)) }
+    seed_asset_values(stock, dates) { |_date, i| { close: 150.0 + (i % 10) } }
     login_as(user, scope: :user)
     visit instrument_path(symbol: stock.symbol)
   end
 
-  describe "chart canvas rendering" do
-    it "renders the main price chart canvas" do
-      expect(page).to have_css("[data-controller~='stock-chart'] canvas[data-stock-chart-target='canvas']")
-    end
+  it "renders the price chart, type toggles, hidden panes, and quick-select controls", :aggregate_failures do
+    expect(page).to have_css("[data-controller~='stock-chart'] canvas[data-stock-chart-target='canvas']")
+    container = find("[data-controller~='stock-chart']")
+    expect(container["data-stock-chart-data-value"]).to be_present
 
-    it "renders the chart container with chart data" do
-      container = find("[data-controller~='stock-chart']")
-      expect(container["data-stock-chart-data-value"]).to be_present
-    end
+    expect(page).to have_button(I18n.t("shared.chart.line"))
+    expect(page).to have_button(I18n.t("shared.chart.bar"))
+    expect(page).to have_button(I18n.t("shared.chart.reset_zoom"))
+
+    expect(page).to have_css(".macd-pane[hidden]", visible: :hidden)
+    expect(page).to have_css(".rsi-pane[hidden]", visible: :hidden)
+
+    expect(page).to have_css(".quick-filters")
+    expect(page).to have_css("button[data-action~='quick-select#select']")
   end
 
-  describe "chart type buttons" do
-    it "shows line and bar type toggle buttons" do
-      expect(page).to have_button(I18n.t("shared.chart.line"))
-      expect(page).to have_button(I18n.t("shared.chart.bar"))
-    end
-
-    it "shows reset zoom button" do
-      expect(page).to have_button(I18n.t("shared.chart.reset_zoom"))
-    end
-
-    context "after clicking the bar button" do
-      it "marks the bar button as active" do
-        click_button I18n.t("shared.chart.bar")
-        bar_btn = find("button[data-chart-type='bar']")
-        expect(bar_btn[:class]).to include("active")
-      end
-    end
+  it "marks the bar button as active after clicking it" do
+    click_button I18n.t("shared.chart.bar")
+    bar_btn = find("button[data-chart-type='bar']")
+    expect(bar_btn[:class]).to include("active")
   end
 
-  describe "MACD and RSI panes" do
-    it "renders hidden MACD pane by default" do
-      expect(page).to have_css(".macd-pane[hidden]", visible: :hidden)
-    end
-
-    it "renders hidden RSI pane by default" do
-      expect(page).to have_css(".rsi-pane[hidden]", visible: :hidden)
-    end
-  end
-
-  describe "quick-select date range buttons" do
-    it "renders quick-select buttons" do
-      expect(page).to have_css(".quick-filters")
-      expect(page).to have_css("button[data-action~='quick-select#select']")
-    end
-
-    it "quick-select button updates the date inputs" do
+  context "when a quick-select button is clicked" do
+    it "updates the date inputs" do
       form = find("form.date-filter-form")
       original_value = form.find("input[name='start_date']").value
 

@@ -7,7 +7,9 @@ RSpec.describe AssetsController, type: :controller do
     let(:pro_user) { create(:user, :pro) }
     let(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
     let!(:stock_values) do
-      (1..200).map { |i| create(:stock_value, asset: stock, date: i.days.ago, close: 100.0 + i) }
+      seed_asset_values(stock, (1..200).map { |i| i.days.ago.to_date }) do |_date, index|
+        { close: 100.0 + index + 1 }
+      end
     end
 
     # Test env uses a :null_store; swap in a real store so the cache engages.

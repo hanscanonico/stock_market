@@ -8,9 +8,9 @@ RSpec.describe "Moving average overlay indicators (WMA, HMA, DEMA, TEMA)", type:
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
 
   before do
-    (1..30).each do |n|
-      create(:stock_value, asset: stock, date: n.days.ago.to_date,
-                           close: 150.0 + n, open: 149.0 + n, high: 151.0 + n, low: 148.0 + n)
+    seed_asset_values(stock, (1..30).map { |n| n.days.ago.to_date }) do |_date, index|
+      n = index + 1
+      { close: 150.0 + n, open: 149.0 + n, high: 151.0 + n, low: 148.0 + n }
     end
   end
 

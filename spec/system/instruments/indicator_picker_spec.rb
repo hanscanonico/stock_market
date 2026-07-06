@@ -15,14 +15,10 @@ RSpec.describe "Indicator picker", type: :system do
   context "as an anonymous user" do
     before { driven_by(:rack_test) }
 
-    it "shows the price chart only with no indicator panes visible" do
+    it "shows the price chart with no indicator panes, and a sign-in link", :aggregate_failures do
       visit instrument_path(stock.symbol)
       expect(page).to have_css(".chart-body canvas")
       expect(page).not_to have_css(".indicator-pane:not([hidden])")
-    end
-
-    it "shows a sign-in link instead of the add indicator button" do
-      visit instrument_path(stock.symbol)
       expect(page).to have_link(I18n.t("indicator_picker.sign_in_to_add"))
     end
   end
@@ -38,13 +34,10 @@ RSpec.describe "Indicator picker", type: :system do
       page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
     end
 
-    it "shows the add indicator button" do
+    it "shows the add indicator button, then adds RSI from the picker", :aggregate_failures do
       visit instrument_path(stock.symbol)
       expect(page).to have_button(I18n.t("indicator_picker.add_indicator"))
-    end
 
-    it "adds RSI from picker and the pane appears" do
-      visit instrument_path(stock.symbol)
       click_button I18n.t("indicator_picker.add_indicator")
       within(".indicator-picker-dialog") do
         find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add"))

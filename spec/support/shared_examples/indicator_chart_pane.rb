@@ -15,50 +15,20 @@ RSpec.shared_examples "an indicator chart pane" do |pane:, enable_param:, enable
 
   before do
     dates = (weeks_ago.weeks.ago.to_date..Time.zone.today).select { |d| d.wday.between?(1, 5) }.last(count)
-    now = Time.current
-    rows = dates.each_with_index.map do |d, i|
-      {
-        asset_id: stock.id,
-        date: d,
-        close: 150.0 + (i % 10),
-        open: 149.0,
-        high: 155.0 + (i % high_mod),
-        low: 145.0 + (i % low_mod),
-        volume: 1_000_000,
-        dividends: 0.0,
-        stock_splits: 0.0,
-        created_at: now,
-        updated_at: now
-      }
+    seed_asset_values(stock, dates) do |_date, i|
+      { close: 150.0 + (i % 10), open: 149.0, high: 155.0 + (i % high_mod), low: 145.0 + (i % low_mod) }
     end
-    # rubocop:disable Rails/SkipsModelValidations
-    Assets::Value.insert_all(rows)
-    # rubocop:enable Rails/SkipsModelValidations
-    Asset.reset_counters(stock.id, :asset_values)
-    stock.refresh_price_cache!
 
     login_as(user, scope: :user)
-    visit "/"
+  end
+
+  it "hides the pane until the indicator is enabled, then renders its canvas", :aggregate_failures do
+    visit instrument_path(symbol: stock.symbol)
     page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
-  end
+    expect(page).to have_css(".#{pane_class}-pane[hidden]", visible: :hidden)
 
-  context "with the indicator disabled" do
-    before { visit instrument_path(symbol: stock.symbol) }
-
-    it "renders the pane hidden" do
-      expect(page).to have_css(".#{pane_class}-pane[hidden]", visible: :hidden)
-    end
-  end
-
-  context "with the indicator enabled" do
-    before { visit instrument_path(:symbol => stock.symbol, enable_param => enable_value) }
-
-    it "makes the pane visible after datasets are dispatched" do
-      expect(page).to have_css(".#{pane_class}-pane:not([hidden])")
-    end
-
-    it "renders a canvas inside the pane" do
-      expect(page).to have_css(".#{pane_class}-pane canvas[data-#{pane_class}-chart-target='canvas']", visible: :all)
-    end
+    visit instrument_path(:symbol => stock.symbol, enable_param => enable_value)
+    expect(page).to have_css(".#{pane_class}-pane:not([hidden])")
+    expect(page).to have_css(".#{pane_class}-pane canvas[data-#{pane_class}-chart-target='canvas']", visible: :all)
   end
 end

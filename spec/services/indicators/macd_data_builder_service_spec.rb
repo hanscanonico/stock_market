@@ -3,10 +3,10 @@
 require "rails_helper"
 
 RSpec.describe Indicators::MacdDataBuilderService do
-  let(:stock) { create(:stock) }
+  let(:stock) { build_stubbed(:stock) }
   let(:asset_values) do
     (1..60).map do |i|
-      create(:stock_value, asset: stock, date: (61 - i).days.ago, close: 100.0 + (i * 0.4))
+      build_stubbed(:stock_value, asset: stock, date: (61 - i).days.ago, close: 100.0 + (i * 0.4))
     end
   end
 
@@ -53,7 +53,7 @@ RSpec.describe Indicators::MacdDataBuilderService do
 
     context "with warmup_values" do
       let(:warmup_values) do
-        (1..34).map { |i| create(:stock_value, asset: stock, date: (95 - i).days.ago, close: 85.0 + i) }
+        (1..34).map { |i| build_stubbed(:stock_value, asset: stock, date: (95 - i).days.ago, close: 85.0 + i) }
       end
 
       it "data array length still matches asset_values length" do

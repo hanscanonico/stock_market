@@ -150,6 +150,11 @@ Rails/DynamicFindBy:
     - find_by_symbol
     - find_by_symbol!
 
+# Bulk seeding helpers intentionally bypass validations for speed
+Rails/SkipsModelValidations:
+  Exclude:
+    - 'spec/**/*'
+
 Metrics/CollectionLiteralLength:
   Exclude:
     - 'app/models/concerns/symbols_names/stock_names.rb'

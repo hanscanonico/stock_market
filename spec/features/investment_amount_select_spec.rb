@@ -11,7 +11,7 @@ RSpec.describe "Investment Amount Quick Select", type: :feature, js: true do
   end
 
   describe "amount quick select rendering" do
-    it "displays all preset amount options plus custom" do
+    it "renders presets, custom input, and container with no amount active by default", :aggregate_failures do
       visit investment_simulations_path
 
       expect(page).to have_content("$100")
@@ -19,22 +19,15 @@ RSpec.describe "Investment Amount Quick Select", type: :feature, js: true do
       expect(page).to have_content("$500")
       expect(page).to have_content("$1000")
       expect(page).to have_content("Custom:")
-    end
 
-    it "renders 4 preset buttons and 1 custom input" do
-      visit investment_simulations_path
-
-      expect(all("button.amount-btn").length).to eq(4)
+      expect(page).to have_css("button.amount-btn", count: 4)
       expect(page).to have_field("amount", type: "number")
-    end
 
-    context "when no amount is provided" do
-      it "shows no active preset button" do
-        visit investment_simulations_path
+      container = find(".amount-quick-select")
+      expect(container).to be_present
 
-        all("button.amount-btn").each do |btn|
-          expect(btn[:class]).not_to include("active")
-        end
+      all("button.amount-btn").each do |btn|
+        expect(btn[:class]).not_to include("active")
       end
     end
 
@@ -42,9 +35,9 @@ RSpec.describe "Investment Amount Quick Select", type: :feature, js: true do
       it "shows active class on matching preset button" do
         visit investment_simulations_path(amount: 200)
 
-        active_buttons = all("button.amount-btn.active")
-        expect(active_buttons.length).to eq(1)
-        expect(active_buttons.first).to have_content("$200")
+        expect(page).to have_css("button.amount-btn.active", count: 1)
+        active_button = find("button.amount-btn.active")
+        expect(active_button).to have_content("$200")
       end
     end
 
@@ -89,26 +82,6 @@ RSpec.describe "Investment Amount Quick Select", type: :feature, js: true do
       )
 
       expect(page).to have_content("Simulation Results")
-    end
-  end
-
-  describe "container styling" do
-    it "renders amount quick select container" do
-      visit investment_simulations_path
-
-      container = find(".amount-quick-select")
-      expect(container).to be_present
-    end
-
-    it "renders all amount buttons with correct class" do
-      visit investment_simulations_path
-
-      amount_buttons = all("button.amount-btn")
-      expect(amount_buttons.length).to eq(4)
-
-      amount_buttons.each do |btn|
-        expect(btn[:class]).to include("amount-btn")
-      end
     end
   end
 end

@@ -18,11 +18,11 @@ RSpec.describe Assets::ReturnsStripService do
         # Closes at 100 on 2023-01-01 ramping linearly to 200 on 2026-05-26.
         first_date = Date.new(2023, 1, 1)
         days = (today - first_date).to_i
-        (0..days).each do |offset|
-          date = first_date + offset
+        dates = (0..days).map { |offset| first_date + offset }
+        seed_asset_values(asset, dates) do |date, _i|
+          offset = (date - first_date).to_i
           close = 100.0 + (offset.to_f * 100.0 / days)
-          create(:stock_value, asset: asset, date: date, close: close,
-                               open: close, high: close, low: close, volume: 1)
+          { close: close, open: close, high: close, low: close, volume: 1 }
         end
       end
 
@@ -55,15 +55,17 @@ RSpec.describe Assets::ReturnsStripService do
       before do
         first_date = Date.new(2025, 1, 1)
         days = (today - first_date).to_i
-        (0..days).each do |offset|
-          date = first_date + offset
-          close = 100.0
-          create(:stock_value, asset: asset, date: date, close: close,
-                               open: close, high: close, low: close, volume: 1)
-          # EURUSD rises from 1.0 to 1.2: EUR strengthens, so USD-priced asset loses value in EUR
+        dates = (0..days).map { |offset| first_date + offset }
+
+        seed_asset_values(asset, dates) do |_date, _i|
+          { close: 100.0, open: 100.0, high: 100.0, low: 100.0, volume: 1 }
+        end
+
+        # EURUSD rises from 1.0 to 1.2: EUR strengthens, so USD-priced asset loses value in EUR
+        seed_asset_values(fx_pair, dates) do |date, _i|
+          offset = (date - first_date).to_i
           fx_close = 1.0 + (offset.to_f * 0.2 / days)
-          create(:stock_value, asset: fx_pair, date: date, close: fx_close,
-                               open: fx_close, high: fx_close, low: fx_close, volume: 0)
+          { close: fx_close, open: fx_close, high: fx_close, low: fx_close, volume: 0 }
         end
       end
 

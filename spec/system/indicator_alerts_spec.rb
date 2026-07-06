@@ -56,24 +56,18 @@ RSpec.describe "Indicator Alerts", type: :system, js: true do
   describe "alert index actions" do
     let!(:alert) { create(:indicator_alert, user: user, asset: stock) }
 
-    it "toggles an alert between active and paused" do
+    it "toggles an alert paused, then deletes it", :aggregate_failures do
       visit indicator_alerts_path
 
       # badge-success = active, badge-info = paused
       expect(page).to have_css(".badge-success")
 
       click_button I18n.t("alerts.actions.pause")
-
       expect(page).to have_css(".badge-info")
-    end
-
-    it "deletes an alert" do
-      visit indicator_alerts_path
 
       accept_confirm do
         click_button I18n.t("alerts.actions.delete")
       end
-
       expect(page).to have_text(I18n.t("alerts.index.empty"))
     end
   end
@@ -84,17 +78,11 @@ RSpec.describe "Indicator Alerts", type: :system, js: true do
       visit indicator_alerts_path
     end
 
-    it "sees the Alerts nav link" do
+    it "sees the signup CTA and Alerts nav link but no New Alert button", :aggregate_failures do
       within ".navbar-nav" do
         expect(page).to have_link(I18n.t("nav.alerts"))
       end
-    end
-
-    it "shows the signup CTA" do
       expect(page).to have_content(I18n.t("gates.alerts_signup"))
-    end
-
-    it "does not show the New Alert button" do
       expect(page).not_to have_link(I18n.t("alerts.index.new_alert"))
     end
   end
