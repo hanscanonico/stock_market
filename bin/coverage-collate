@@ -6,6 +6,7 @@
 # floor against it. Expects each shard's `.resultset.json` downloaded under
 # coverage-shards/<artifact-name>/.resultset.json.
 
+require "bundler/setup"
 require "simplecov"
 require_relative "../spec/support/simplecov_profile"
 
