@@ -115,6 +115,9 @@ jobs:
         with:
           name: coverage-${{ matrix.ci_node }}
           path: ${{ github.workspace }}/coverage
+          # The collate job needs .resultset.json, which the hidden-file
+          # default would silently drop from the artifact.
+          include-hidden-files: true
           if-no-files-found: ignore
 
   coverage:
