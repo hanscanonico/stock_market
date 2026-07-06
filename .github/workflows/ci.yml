@@ -61,9 +61,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # parallel_tests' `--only-group` is 1-indexed; node 1 maps to the
-        # unsuffixed TEST_ENV_NUMBER ('') and nodes 2-4 to '2'-'4' (see the
-        # TEST_ENV_NUMBER step below). Keep this in sync with `-n 4` below.
+        # parallel_tests' `--only-group` is 1-indexed. Keep this in sync
+        # with `-n 4` below.
         ci_node: [1, 2, 3, 4]
     services:
       postgres:
@@ -94,12 +93,11 @@ jobs:
           DATABASE_PASSWORD: postgres
           DATABASE_HOST: localhost
           # REDIS_URL: redis://localhost:6379/0
+        # Each matrix job has its own isolated Postgres service, and
+        # `--only-group` spawns a single worker that parallel_tests always
+        # assigns TEST_ENV_NUMBER='' — so every node uses the unsuffixed
+        # test database.
         run: |
-          if [ "${{ matrix.ci_node }}" = "1" ]; then
-            export TEST_ENV_NUMBER=""
-          else
-            export TEST_ENV_NUMBER="${{ matrix.ci_node }}"
-          fi
           bin/rails db:test:prepare
           bundle exec parallel_test -n 4 --only-group ${{ matrix.ci_node }} --type rspec
 
