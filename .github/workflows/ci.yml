@@ -134,7 +134,7 @@ jobs:
           bundler-cache: true
 
       - name: Download per-shard coverage results
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           pattern: coverage-*
           path: coverage-shards
