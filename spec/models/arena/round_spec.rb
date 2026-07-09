@@ -29,6 +29,24 @@ RSpec.describe Arena::Round do
 
       expect(round.return_pct).to eq(0)
     end
+
+    it "clamps an astronomically large positive return instead of raising" do
+      round = create(:arena_round, starting_cash: 100_000)
+
+      round.settle!(final_value: BigDecimal("159_000_000_000"))
+
+      expect(round.return_pct).to eq(Arena::Round::RETURN_PCT_LIMIT)
+      expect(round).to be_status_settled
+    end
+
+    it "clamps an astronomically large negative return instead of raising" do
+      round = create(:arena_round, starting_cash: 100_000)
+
+      round.settle!(final_value: BigDecimal("-159_000_000_000"))
+
+      expect(round.return_pct).to eq(-Arena::Round::RETURN_PCT_LIMIT)
+      expect(round).to be_status_settled
+    end
   end
 
   context "with an open round already present" do

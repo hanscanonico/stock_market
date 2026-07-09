@@ -3,8 +3,8 @@
 require "rails_helper"
 
 RSpec.describe Arena::RebalanceService do
-  def stock_with_final_close(symbol, final_close)
-    asset = create(:stock, symbol: symbol)
+  def stock_with_final_close(symbol, final_close, currency: "USD")
+    asset = create(:stock, symbol: symbol, currency: currency)
     closes = [100, 100, 100, 100, 100, final_close]
     closes.each_with_index do |close, i|
       create(:stock_value, asset: asset, date: Date.current - (closes.size - 1 - i).days, base_price: close)
@@ -70,10 +70,118 @@ RSpec.describe Arena::RebalanceService do
   end
 
   context "with the batched price lookup" do
-    it "calls LatestPricesService once regardless of how many positions are bought or sold" do
-      # once for sell/buy pricing, once via SnapshotService → ValuationService
-      expect(Arena::LatestPricesService).to receive(:call).twice.and_call_original
+    it "calls ExecutionPricesService once for trading and LatestPricesService once via snapshot valuation" do
+      expect(Arena::ExecutionPricesService).to receive(:call).once.and_call_original
+      expect(Arena::LatestPricesService).to receive(:call).once.and_call_original
       described_class.call(round: round, on: Date.current)
+    end
+  end
+
+  context "with a pick denominated in a foreign currency" do
+    let(:eur_rate) { 1.1 }
+    let(:agent) { create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 1 }) }
+    let(:round) { create(:arena_round, agent: agent, cash_balance: 100_000, starting_cash: 100_000) }
+
+    before do
+      create(:asset, symbol: "EURUSD=X", currency: "USD", current_price: eur_rate,
+                     assetable: build(:assets_foreign_exchange, base_currency: "EUR", quote_currency: "USD"))
+    end
+
+    it "buys shares from the USD-converted price while keeping the native entry_price" do
+      eur_asset = stock_with_final_close("EURTOP", 500, currency: "EUR") # by far the strongest momentum
+
+      described_class.call(round: round, on: Date.current)
+      round.reload
+
+      position = round.positions.status_open.sole
+      trade = round.trades.side_buy.sole
+      expect(position.asset).to eq(eur_asset)
+      expect(position.entry_price).to eq(500) # native EUR close, not converted
+      expect(trade.price).to eq(500)
+
+      usd_close = 500 * eur_rate
+      expect(position.shares).to be_within(1).of(100_000 / usd_close)
+      expect(trade.cash_delta).to be_within(1).of(-100_000)
+    end
+
+    it "converts sell proceeds from a held foreign position using the spot rate" do
+      eur_asset = stock_with_final_close("EURHELD", 90, currency: "EUR") # weak, will be displaced
+      holding = create(:arena_position, round: round, asset: eur_asset, shares: 10, entry_price: 80)
+      stock_with_final_close("USDTOP", 500) # by far the strongest momentum, displaces the EUR holding
+
+      described_class.call(round: round, on: Date.current)
+      holding.reload
+
+      expect(holding).to be_status_closed
+      expect(holding.exit_price).to eq(90) # native EUR close, not converted
+
+      sell_trade = round.trades.side_sell.find_by(asset: eur_asset)
+      usd_close = 90 * eur_rate
+      slippage = Arena::FeeSchedule.for("stock").slippage_bps / Arena::FeeSchedule::BPS
+      expected_proceeds = 10 * usd_close * (1 - slippage)
+      expect(sell_trade.cash_delta).to be_within(0.1).of(expected_proceeds)
+    end
+  end
+
+  context "with no FX rate available for a pick's currency" do
+    let(:agent) { create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 1 }) }
+    let(:round) { create(:arena_round, agent: agent, cash_balance: 100_000, starting_cash: 100_000) }
+
+    it "skips the buy, leaves cash unchanged, and reports to Sentry" do
+      exotic = stock_with_final_close("EXOTICTOP", 500, currency: "XYZ") # top pick, no XYZ->USD rate exists
+      allow(Sentry).to receive(:initialized?).and_return(true)
+      expect(Sentry).to receive(:capture_message).with(
+        "Arena::RebalanceService skipped trade",
+        hash_including(level: :warning, extra: hash_including(reason: "missing_fx_rate", symbol: "EXOTICTOP"))
+      )
+
+      expect { described_class.call(round: round, on: Date.current) }
+        .not_to(change { round.reload.cash_balance })
+      expect(round.positions.status_open.where(asset: exotic)).not_to exist
+      expect(round.trades_count).to eq(0)
+    end
+  end
+
+  context "with a stale-priced held position" do
+    it "skips the sell, leaving the position open" do
+      described_class.call(round: round, on: Date.current) # seeds the round with initial positions
+
+      stale_asset = create(:stock, symbol: "STALEHOLD")
+      create(:stock_value, asset: stale_asset, date: Date.current - 20, base_price: 50)
+      stale_position = create(:arena_position, round: round, asset: stale_asset, shares: 10, entry_price: 50)
+
+      allow(Sentry).to receive(:initialized?).and_return(true)
+      allow(Sentry).to receive(:capture_message)
+
+      described_class.call(round: round, on: Date.current)
+      stale_position.reload
+
+      expect(stale_position).to be_status_open
+      expect(Sentry).to have_received(:capture_message).with(
+        "Arena::RebalanceService skipped trade",
+        hash_including(extra: hash_including(reason: "stale_price", symbol: "STALEHOLD"))
+      )
+    end
+  end
+
+  context "with an implausible day-over-day price move" do
+    it "skips the buy, reports to Sentry, and still buys the other picks" do
+      corrupt = create(:stock, symbol: "CORRUPT")
+      [100, 100, 100, 100, 100, 1600].each_with_index do |close, i|
+        create(:stock_value, asset: corrupt, date: Date.current - (5 - i).days, base_price: close)
+      end
+
+      allow(Sentry).to receive(:initialized?).and_return(true)
+      expect(Sentry).to receive(:capture_message).with(
+        "Arena::RebalanceService skipped trade",
+        hash_including(level: :warning, extra: hash_including(reason: "implausible_move", symbol: "CORRUPT"))
+      )
+
+      described_class.call(round: round, on: Date.current)
+      round.reload
+
+      expect(round.positions.status_open.where(asset: corrupt)).not_to exist
+      expect(round.positions.status_open.count).to eq(4) # the 4 next-strongest picks fill the other slots
     end
   end
 

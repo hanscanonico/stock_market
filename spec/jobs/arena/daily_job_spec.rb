@@ -57,4 +57,31 @@ RSpec.describe Arena::DailyJob do
       expect(first_round.reload.ends_on).to be_nil
     end
   end
+
+  context "when an agent's turn raises" do
+    it "reports the exception to Sentry with context and still processes other agents" do
+      3.times { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }
+      failing_agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 2 })
+      healthy_agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 2 })
+
+      # already_supported_by_sentry_integration? is sentry-rails' own ActiveJob wrapper check
+      # (invoked by perform_now before our job body runs); it calls into the real Sentry client,
+      # which isn't actually configured in test — stub it out so only our app-level Sentry calls below are exercised.
+      allow_any_instance_of(described_class).to receive(:already_supported_by_sentry_integration?).and_return(true)
+      allow(Sentry).to receive(:initialized?).and_return(true)
+      expect(Sentry).to receive(:capture_exception).with(
+        instance_of(RuntimeError),
+        hash_including(extra: hash_including(agent_id: failing_agent.id, agent_slug: failing_agent.slug,
+                                             horizon: "day"))
+      )
+      allow(Arena::RoundOpeningService).to receive(:call).and_call_original
+      allow(Arena::RoundOpeningService).to receive(:call).with(agent: failing_agent, on: anything)
+                                                         .and_raise(RuntimeError, "boom")
+
+      described_class.perform_now
+
+      expect(failing_agent.reload.current_round).to be_nil
+      expect(healthy_agent.reload.current_round).to be_present
+    end
+  end
 end

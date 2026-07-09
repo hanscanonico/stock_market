@@ -122,7 +122,7 @@ CREATE TABLE public.arena_rounds (
     starting_cash numeric(18,2) DEFAULT 100000.0 NOT NULL,
     cash_balance numeric(18,2),
     final_value numeric(18,2),
-    return_pct numeric(9,4),
+    return_pct numeric(12,4),
     fees_paid numeric(18,2) DEFAULT 0.0 NOT NULL,
     trades_count integer DEFAULT 0 NOT NULL,
     rank integer,
@@ -1530,6 +1530,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260709000001'),
 ('20260629000001'),
 ('20260625000001'),
 ('20260620000001'),

@@ -8,8 +8,18 @@ module Arena
   # signal change is decisive enough to justify the churn, not on a calendar.
   # Naturally idempotent per (round, date): re-running with the same data leaves
   # the sticky membership unchanged, so no trades occur.
+  #
+  # Every buy/sell passes a guard chain (missing price -> freshness -> day-over-day
+  # sanity -> FX rate) before it executes; a failing guard skips just that asset
+  # (logged + reported to Sentry) and the round continues. Execution is
+  # FX-correct: shares/fees are computed in USD, but Position#entry_price/
+  # exit_price and Trade#price stay in the asset's native currency (see
+  # Arena::Trade) — only cash_delta/fee are USD.
   class RebalanceService
     include Callable
+
+    MAX_DAILY_MOVE_RATIO = 10
+    MIN_DAILY_MOVE_RATIO = 1 / MAX_DAILY_MOVE_RATIO.to_r
 
     def initialize(round:, on:)
       @round = round
@@ -20,7 +30,10 @@ module Arena
     def call
       to_sell, to_buy = plan
 
-      @prices = LatestPricesService.call(asset_ids: (to_sell.map(&:asset_id) + to_buy.map(&:id)).uniq, on: @on)
+      assets = (to_sell.map(&:asset) + to_buy).uniq(&:id)
+      @prices = ExecutionPricesService.call(asset_ids: assets.map(&:id), on: @on)
+      @rates = Currencies::ConverterService.rates_to("USD", assets.map { |asset| currency_of(asset) }.uniq)
+
       sell(to_sell)
       buy(to_buy)
 
@@ -53,12 +66,14 @@ module Arena
 
     def sell(positions)
       positions.each do |position|
-        close = price_on(position.asset)
-        next if close.nil?
+        priced = priced_asset(position.asset, side: "sell")
+        next if priced.nil?
 
-        result = FeeSchedule.sell(shares: position.shares, close: close, fees: fees_for(position.asset))
-        position.update!(status: "closed", exit_price: close, exit_date: @on)
-        record_trade(asset: position.asset, side: "sell", shares: position.shares, price: close,
+        point, rate = priced
+        usd_close = point.close.to_d * rate
+        result = FeeSchedule.sell(shares: position.shares, close: usd_close, fees: fees_for(position.asset))
+        position.update!(status: "closed", exit_price: point.close, exit_date: @on)
+        record_trade(asset: position.asset, side: "sell", shares: position.shares, price: point.close,
                      cash_delta: result.proceeds, fee: result.fee)
       end
     end
@@ -74,15 +89,65 @@ module Arena
       # incremental refill is still one slot of a top_n-name book, not 100%.
       weight = (1.0 / @agent.strategy.top_n).round(4)
       assets.each do |asset|
-        close = price_on(asset)
-        next if close.nil? || close.to_d.zero?
+        priced = priced_asset(asset, side: "buy")
+        next if priced.nil?
 
-        result = FeeSchedule.buy(cash: per, close: close, fees: fees_for(asset))
-        @round.positions.create!(asset: asset, shares: result.shares, entry_price: close,
+        point, rate = priced
+        usd_close = point.close.to_d * rate
+        result = FeeSchedule.buy(cash: per, close: usd_close, fees: fees_for(asset))
+        @round.positions.create!(asset: asset, shares: result.shares, entry_price: point.close,
                                  entry_date: @on, weight: weight, status: "open")
-        record_trade(asset: asset, side: "buy", shares: result.shares, price: close,
+        record_trade(asset: asset, side: "buy", shares: result.shares, price: point.close,
                      cash_delta: -result.cost, fee: result.fee)
       end
+    end
+
+    # The guard chain: missing price -> freshness -> day-over-day sanity -> FX
+    # rate. Returns [PricePoint, fx_rate] on success, or nil (after logging +
+    # reporting) if any guard fails — the caller skips the asset via `next`.
+    def priced_asset(asset, side:)
+      point = @prices[asset.id]
+      return skip(asset: asset, side: side, reason: "missing_price", point: point) if missing_price?(point)
+      return skip(asset: asset, side: side, reason: "stale_price", point: point) if stale?(point)
+      return skip(asset: asset, side: side, reason: "implausible_move", point: point) if implausible_move?(point)
+
+      rate = @rates[currency_of(asset)]
+      return skip(asset: asset, side: side, reason: "missing_fx_rate", point: point) if rate.nil?
+
+      [point, rate.to_d]
+    end
+
+    def missing_price?(point)
+      point.nil? || point.close.nil? || point.close.to_d.zero?
+    end
+
+    def stale?(point)
+      point.date < @on - UniverseService::MAX_STALENESS_DAYS
+    end
+
+    def implausible_move?(point)
+      return false if point.prev_close.blank? || point.prev_close.to_d <= 0
+
+      ratio = point.close.to_d / point.prev_close.to_d
+      !ratio.between?(MIN_DAILY_MOVE_RATIO, MAX_DAILY_MOVE_RATIO)
+    end
+
+    def skip(asset:, side:, reason:, point:)
+      Rails.logger.warn(
+        "Arena::RebalanceService skipped #{side} for #{asset.symbol} " \
+        "(round=#{@round.id}, reason=#{reason})"
+      )
+      if Sentry.initialized?
+        Sentry.capture_message(
+          "Arena::RebalanceService skipped trade",
+          level: :warning,
+          extra: {
+            round_id: @round.id, agent_slug: @agent.slug, symbol: asset.symbol, side: side, reason: reason,
+            close: point&.close, prev_close: point&.prev_close, price_date: point&.date, on: @on
+          }
+        )
+      end
+      nil
     end
 
     def record_trade(asset:, side:, shares:, price:, cash_delta:, fee:)
@@ -99,8 +164,8 @@ module Arena
       @agent.fee_schedule_for(asset.category)
     end
 
-    def price_on(asset)
-      @prices[asset.id]
+    def currency_of(asset)
+      asset.currency.presence || "USD"
     end
   end
 end

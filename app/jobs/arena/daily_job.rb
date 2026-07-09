@@ -32,6 +32,10 @@ module Arena
       end
     rescue StandardError => e
       Rails.logger.error("Arena::DailyJob agent=#{agent.id} (#{agent.slug}) failed: #{e.message}")
+      if Sentry.initialized?
+        Sentry.capture_exception(e, extra: { agent_id: agent.id, agent_slug: agent.slug, horizon: agent.horizon,
+                                             date: today.to_s })
+      end
     end
 
     def open_round(agent, today)
