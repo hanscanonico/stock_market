@@ -63,23 +63,9 @@ module Assets
       { label: window[:label], value: change, available: true }
     end
 
-    # Binary search the (date, close) tuples for the latest close on or before target.
-    # Returns nil when target precedes the first known date.
     def close_on_or_before(history, target)
-      lo = 0
-      hi = history.size - 1
-      best = nil
-      while lo <= hi
-        mid = (lo + hi) / 2
-        date, close = history[mid]
-        if date <= target
-          best = close
-          lo = mid + 1
-        else
-          hi = mid - 1
-        end
-      end
-      best
+      index = history.bsearch_index { |(date, _close)| date > target } || history.size
+      history[index - 1].last unless index.zero?
     end
   end
 end

@@ -22,22 +22,25 @@ module CachedRead
   # +fingerprint+, and any +discriminators+ that affect the output. When
   # +fingerprint+ is blank the block runs uncached, so we never store data that
   # lacks a reliable invalidation signal.
-  #
-  # Pass +skip_store_if+ a predicate to avoid persisting degenerate results: when
-  # it returns true for the computed value, the value is returned but never
-  # written (e.g. a converter that hands back its raw input when no FX data
-  # exists — we don't want to cache the unconverted series for a full TTL).
   def cache_read(namespace, fingerprint, *discriminators, expires_in: DEFAULT_TTL, skip_store_if: nil, &block)
     return block.call if fingerprint.blank?
 
     key = cache_read_key(namespace, fingerprint, discriminators)
     return Rails.cache.fetch(key, expires_in: expires_in, &block) if skip_store_if.nil?
 
+    fetch_unless_degenerate(key, skip_store_if, expires_in: expires_in, &block)
+  end
+
+  # Like Rails.cache.fetch, but a computed value the predicate flags as
+  # degenerate is returned without being stored (e.g. a converter handing back
+  # its raw input when no FX data exists — caching it would pin the unconverted
+  # series for a full TTL).
+  def fetch_unless_degenerate(key, degenerate, expires_in:, &block)
     cached = Rails.cache.read(key)
     return cached unless cached.nil?
 
     block.call.tap do |value|
-      Rails.cache.write(key, value, expires_in: expires_in) unless skip_store_if.call(value)
+      Rails.cache.write(key, value, expires_in: expires_in) unless degenerate.call(value)
     end
   end
 
