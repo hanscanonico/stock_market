@@ -5,6 +5,7 @@ class ScreenerCriteria
   include ActiveModel::Attributes
   include ActiveModel::Validations::Callbacks
   include Indicators::AlertConditionValidations
+  include Indicators::AlertCondition
 
   attribute :indicator_kind
   attribute :period, :integer
