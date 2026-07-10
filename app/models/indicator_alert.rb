@@ -4,7 +4,7 @@ class IndicatorAlert < ApplicationRecord
   include Indicators::AlertConditionValidations
   include Indicators::AlertCondition
 
-  COMPARATORS = %w[crosses_above crosses_below is_above is_below].freeze
+  COMPARATORS = Indicators::Comparator.names.freeze
   FREE_ALERT_LIMIT = 1
 
   belongs_to :user
