@@ -22,7 +22,8 @@ module Arena
       ranked = Assets::Value
                .select("asset_id, date, close, " \
                        "ROW_NUMBER() OVER (PARTITION BY asset_id ORDER BY date DESC) AS rn")
-               .where(asset_id: @asset_ids, date: ..@on)
+               .where(asset_id: @asset_ids)
+               .on_or_before(@on)
 
       rows = Assets::Value.unscoped
                           .select("ranked.asset_id AS asset_id, ranked.date AS date, ranked.close AS close")

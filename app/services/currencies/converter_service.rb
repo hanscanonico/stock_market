@@ -28,11 +28,12 @@ module Currencies
     def self.spot_rate(from:, to:)
       return 1.0 if from == to
 
-      pair = Assets::ForeignExchange.find_by(base_currency: from, quote_currency: to)
-      return pair.current_price.to_f if pair&.current_price&.positive?
+      Assets::ForeignExchange.pairs_between(from: from, to: to).each do |pair, inverted|
+        next unless pair.current_price&.positive?
 
-      pair = Assets::ForeignExchange.find_by(base_currency: to, quote_currency: from)
-      return 1.0 / pair.current_price.to_f if pair&.current_price&.positive?
+        rate = pair.current_price.to_f
+        return inverted ? 1.0 / rate : rate
+      end
 
       Rails.logger.warn("Currencies::ConverterService.spot_rate: no FX rate for #{from}->#{to}")
       nil
@@ -71,31 +72,15 @@ module Currencies
     end
 
     def load_fx_rates
-      pair, invert = find_fx_pair
+      pair, invert = Assets::ForeignExchange.pair_between(from: @source_currency, to: @target_currency)
       return {} unless pair
 
       fetch_start = @start_date ? @start_date - FORWARD_FILL_WINDOW : nil
-      pair.asset_values.by_date_range_ordered(fetch_start, @end_date)
+      pair.asset_values.by_date_range(fetch_start, @end_date)
           .each_with_object({}) do |v, h|
             rate = v.close.to_f
             h[v.date] = invert ? (1.0 / rate) : rate unless rate.zero?
           end
-    end
-
-    # EURUSD=X: base=EUR, quote=USD → rate = USD per 1 EUR
-    #   USD→EUR: price / rate → invert=true
-    # USDJPY=X: base=USD, quote=JPY → rate = JPY per 1 USD
-    #   USD→JPY: price * rate → invert=false
-    def find_fx_pair
-      pair = Assets::ForeignExchange.eager_load(:asset).find_by(base_currency: @target_currency,
-                                                                quote_currency: @source_currency)
-      return [pair, true] if pair
-
-      pair = Assets::ForeignExchange.eager_load(:asset).find_by(base_currency: @source_currency,
-                                                                quote_currency: @target_currency)
-      return [pair, false] if pair
-
-      nil
     end
 
     def forward_fill_rate(rates, date)

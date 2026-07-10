@@ -10,7 +10,7 @@ RSpec.describe Currencies::ConverterService do
   let!(:sv2) { create(:stock_value, asset: stock, date: 2.days.ago.to_date, open: 108.0, high: 112.0, low: 107.0, close: 110.0) }
   let!(:sv3) { create(:stock_value, asset: stock, date: 1.day.ago.to_date,  open: 118.0, high: 122.0, low: 117.0, close: 120.0) }
 
-  let(:asset_values) { stock.asset_values.by_date_range_ordered(3.days.ago.to_date, Date.current) }
+  let(:asset_values) { stock.asset_values.by_date_range(3.days.ago.to_date, Date.current) }
 
   describe ".call" do
     context "when source and target currencies are the same" do
@@ -231,6 +231,26 @@ RSpec.describe Currencies::ConverterService do
 
       it "returns the inverse for USD→EUR" do
         expect(described_class.spot_rate(from: "USD", to: "EUR")).to be_within(0.001).of(1.0 / 1.08)
+      end
+    end
+
+    context "with both pair directions stored" do
+      let(:usd_eur) { create(:foreign_exchange, symbol: "USDEUR=X", base_currency: "USD", quote_currency: "EUR") }
+
+      before do
+        create(:stock_value, asset: fx_pair, date: Date.current, close: 1.08, open: 1.07, high: 1.09, low: 1.07)
+        create(:stock_value, asset: usd_eur, date: Date.current, close: 0.5, open: 0.5, high: 0.5, low: 0.5)
+      end
+
+      it "prefers the pair quoted in the source currency" do
+        expect(described_class.spot_rate(from: "EUR", to: "USD")).to be_within(0.001).of(1.0 / 0.5)
+      end
+
+      it "falls back to the other pair if the preferred one has no price" do
+        usd_eur.asset_values.delete_all
+        usd_eur.update!(current_price: nil)
+
+        expect(described_class.spot_rate(from: "EUR", to: "USD")).to be_within(0.001).of(1.08)
       end
     end
 

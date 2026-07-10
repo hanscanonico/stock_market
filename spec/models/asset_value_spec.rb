@@ -72,42 +72,21 @@ RSpec.describe Assets::Value, type: :model do
       end
     end
 
-    describe ".by_date_range" do
-      it "returns values within the specified date range" do
-        start_date = 2.days.ago
-        end_date = Date.current
-        result = stock.asset_values.by_date_range(start_date, end_date)
-        expect(result).to include(new_value)
-        expect(result).not_to include(old_value)
-      end
-
-      context "when both dates are nil" do
-        it "returns all values" do
-          result = stock.asset_values.by_date_range(nil, nil)
-          expect(result).to include(old_value, new_value)
-        end
-      end
-
-      context "when start_date is nil" do
-        it "returns all values up to end_date" do
-          end_date = 2.days.ago
-          result = stock.asset_values.by_date_range(nil, end_date)
-          expect(result).not_to include(new_value)
-          expect(result).to include(old_value)
-        end
-      end
-
-      context "when end_date is nil" do
-        it "returns all values from start_date onwards" do
-          start_date = 2.days.ago
-          result = stock.asset_values.by_date_range(start_date, nil)
-          expect(result).to include(new_value)
-          expect(result).not_to include(old_value)
-        end
+    describe ".chronological" do
+      it "orders by date ascending" do
+        expect(stock.asset_values.chronological).to eq([old_value, new_value])
       end
     end
 
-    describe ".by_date_range_ordered" do
+    describe ".on_or_before" do
+      it "returns values dated on or before the given date" do
+        result = stock.asset_values.on_or_before(2.days.ago.to_date)
+        expect(result).to include(old_value)
+        expect(result).not_to include(new_value)
+      end
+    end
+
+    describe ".by_date_range" do
       let(:test_stock) { create(:stock) }
       let!(:value1) { create(:stock_value, asset: test_stock, date: 5.days.ago) }
       let!(:value2) { create(:stock_value, asset: test_stock, date: 4.days.ago) }
@@ -118,7 +97,7 @@ RSpec.describe Assets::Value, type: :model do
       it "returns values within the specified date range ordered by date ascending" do
         start_date = 4.days.ago
         end_date = 2.days.ago
-        result = test_stock.asset_values.by_date_range_ordered(start_date, end_date).to_a
+        result = test_stock.asset_values.by_date_range(start_date, end_date).to_a
 
         expect(result).to include(value2, value3, value4)
         expect(result).not_to include(value1, value5)
@@ -128,14 +107,14 @@ RSpec.describe Assets::Value, type: :model do
       it "orders results by date ascending" do
         start_date = 5.days.ago
         end_date = 2.days.ago
-        result = test_stock.asset_values.by_date_range_ordered(start_date, end_date).to_a
+        result = test_stock.asset_values.by_date_range(start_date, end_date).to_a
 
         expect(result.map(&:date)).to eq([value1.date, value2.date, value3.date, value4.date])
       end
 
       context "when both dates are nil" do
         it "returns all values ordered by date ascending" do
-          result = test_stock.asset_values.by_date_range_ordered(nil, nil).to_a
+          result = test_stock.asset_values.by_date_range(nil, nil).to_a
 
           expect(result).to include(value1, value2, value3, value4, value5)
           expect(result.map(&:date)).to eq([value1.date, value2.date, value3.date, value4.date, value5.date])
@@ -145,7 +124,7 @@ RSpec.describe Assets::Value, type: :model do
       context "when start_date is nil" do
         it "returns all values up to end_date ordered by date ascending" do
           end_date = 3.days.ago
-          result = test_stock.asset_values.by_date_range_ordered(nil, end_date).to_a
+          result = test_stock.asset_values.by_date_range(nil, end_date).to_a
 
           expect(result).to include(value1, value2, value3)
           expect(result).not_to include(value4, value5)
@@ -156,7 +135,7 @@ RSpec.describe Assets::Value, type: :model do
       context "when end_date is nil" do
         it "returns all values from start_date onwards ordered by date ascending" do
           start_date = 4.days.ago
-          result = test_stock.asset_values.by_date_range_ordered(start_date, nil).to_a
+          result = test_stock.asset_values.by_date_range(start_date, nil).to_a
 
           expect(result).to include(value2, value3, value4, value5)
           expect(result).not_to include(value1)
@@ -171,7 +150,7 @@ RSpec.describe Assets::Value, type: :model do
         it "only returns values for the specified stock" do
           start_date = 5.days.ago
           end_date = 2.days.ago
-          result = test_stock.asset_values.by_date_range_ordered(start_date, end_date).to_a
+          result = test_stock.asset_values.by_date_range(start_date, end_date).to_a
 
           expect(result).not_to include(other_value)
         end

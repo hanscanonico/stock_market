@@ -84,8 +84,8 @@ module Investments
     # Preload stock values to avoid N+1 queries
     def asset_values_by_date
       @asset_values_by_date ||= @asset.asset_values
-                                      .where(date: ..@end_date)
-                                      .order(date: :asc)
+                                      .on_or_before(@end_date)
+                                      .chronological
                                       .index_by(&:date)
     end
 
@@ -144,7 +144,7 @@ module Investments
 
     def load_asset_values_for_chart
       @asset.asset_values
-            .by_date_range_ordered(@start_date.to_date, @end_date)
+            .by_date_range(@start_date.to_date, @end_date)
             .to_a
     end
 

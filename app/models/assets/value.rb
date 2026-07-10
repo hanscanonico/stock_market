@@ -19,20 +19,13 @@ module Assets
     validate :date_not_in_future
 
     scope :recent, -> { order(date: :desc) }
+    scope :chronological, -> { order(date: :asc) }
+    scope :on_or_before, ->(date) { where(date: ..date) }
     scope :by_date_range, lambda { |start_date, end_date|
-      scope = if start_date.nil? && end_date.nil?
-                all
-              elsif start_date.nil?
-                where(date: ..end_date)
-              elsif end_date.nil?
-                where(date: start_date..)
-              else
-                where(date: start_date..end_date)
-              end
-      scope.order(date: :asc)
-    }
-    scope :by_date_range_ordered, lambda { |start_date, end_date|
-      by_date_range(start_date, end_date).order(date: :asc)
+      scope = all
+      scope = scope.where(date: start_date..) if start_date
+      scope = scope.on_or_before(end_date) if end_date
+      scope.chronological
     }
     scope :latest, -> { order(date: :desc).limit(1) }
 

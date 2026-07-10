@@ -47,7 +47,7 @@ module Indicators
     def load_values(asset_id)
       Assets::Value
         .where(asset_id: asset_id)
-        .order(date: :asc)
+        .chronological
         .last(rows_needed)
     end
   end

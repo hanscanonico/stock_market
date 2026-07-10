@@ -17,7 +17,8 @@ module Arena
 
       Assets::Value
         .select("DISTINCT ON (asset_id) asset_id, close")
-        .where(asset_id: @asset_ids, date: ..@on)
+        .where(asset_id: @asset_ids)
+        .on_or_before(@on)
         .order(:asset_id, date: :desc)
         .each_with_object({}) { |row, h| h[row.asset_id] = row.close }
     end

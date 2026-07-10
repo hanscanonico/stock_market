@@ -17,7 +17,7 @@ module Arena
 
     def call
       @assets.index_with do |asset|
-        Assets::Value.where(asset_id: asset.id, date: ..@as_of).order(date: :asc).last(@rows)
+        asset.asset_values.on_or_before(@as_of).chronological.last(@rows)
       end
     end
   end
