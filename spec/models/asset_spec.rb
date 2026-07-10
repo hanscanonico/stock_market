@@ -124,6 +124,17 @@ RSpec.describe Asset, type: :model do
     end
   end
 
+  describe "#currency_or_usd" do
+    it "returns the asset's own currency" do
+      expect(build(:asset, currency: "EUR").currency_or_usd).to eq("EUR")
+    end
+
+    it "falls back to USD for a blank currency" do
+      expect(build(:asset, currency: nil).currency_or_usd).to eq("USD")
+      expect(build(:asset, currency: "").currency_or_usd).to eq("USD")
+    end
+  end
+
   describe "#cache_fingerprint" do
     let(:asset) { create(:asset) }
 

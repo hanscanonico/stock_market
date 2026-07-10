@@ -20,11 +20,33 @@ module Arena
     validates :horizon, :started_on, :starting_cash, :status, presence: true
     validates :ends_on, presence: true, unless: -> { horizon == Arena::Agent::CONTINUOUS }
 
+    # Ranks the settled rounds of one shared-calendar cohort (same horizon +
+    # window) by return, writing rank 1..N.
+    def self.rank_cohort!(horizon:, started_on:)
+      where(horizon: horizon, started_on: started_on, status: "settled")
+        .order(return_pct: :desc)
+        .each_with_index { |round, index| round.update_column(:rank, index + 1) } # rubocop:disable Rails/SkipsModelValidations
+    end
+
     # Mark-to-market settlement: return is net of fees (already charged on trades).
     def settle!(final_value:)
       pct = starting_cash.to_d.zero? ? 0 : ((final_value - starting_cash) / starting_cash * 100)
       update!(final_value: final_value, return_pct: pct.to_d.clamp(-RETURN_PCT_LIMIT, RETURN_PCT_LIMIT),
               status: "settled")
+    end
+
+    # Every executed trade must adjust cash, fees, and the trade count together;
+    # this is the only sanctioned way to book one.
+    def record_trade!(asset:, side:, shares:, price:, cash_delta:, fee:, executed_on:)
+      transaction do
+        trades.create!(asset: asset, side: side, shares: shares, price: price,
+                       cash_delta: cash_delta, fee: fee, executed_on: executed_on)
+        update!(
+          cash_balance: (cash_balance || 0) + cash_delta,
+          fees_paid: fees_paid + fee,
+          trades_count: trades_count + 1
+        )
+      end
     end
   end
 end

@@ -8,7 +8,7 @@ module Currencies
     def self.with_coverage(sources:)
       reduce_sources(sources) do |source|
         asset_dates = source[:asset_values].map(&:date)
-        pairs_by_target = fx_pairs_for(source[:currency])
+        pairs_by_target = Assets::ForeignExchange.pairs_by_counterpart(source[:currency])
         targets = ([source[:currency]] + pairs_by_target.keys).compact.uniq.sort
         next targets if asset_dates.empty?
 
@@ -29,32 +29,10 @@ module Currencies
     # Returns a sorted Array<String> where a spot rate exists from ALL source currencies.
     def self.spot(currencies:)
       reduce_sources(currencies) do |currency|
-        candidates_for(currency).select do |target|
+        Assets::ForeignExchange.counterpart_currencies(currency).select do |target|
           target == currency || ConverterService.spot_rate(from: currency, to: target).present?
         end
       end
-    end
-
-    def self.candidates_for(currency)
-      via_quote = Assets::ForeignExchange.where(quote_currency: currency).pluck(:base_currency)
-      via_base  = Assets::ForeignExchange.where(base_currency: currency).pluck(:quote_currency)
-      ([currency] + via_quote + via_base).uniq.compact.sort
-    end
-
-    # One query for every FX pair touching the currency, keyed by the other
-    # currency of the pair. Pairs quoted in the source currency win over
-    # pairs based in it, matching ConverterService#find_fx_pair preference.
-    def self.fx_pairs_for(currency)
-      pairs = Assets::ForeignExchange
-              .eager_load(:asset)
-              .where(base_currency: currency)
-              .or(Assets::ForeignExchange.eager_load(:asset).where(quote_currency: currency))
-      by_target = {}
-      pairs.each do |pair|
-        by_target[pair.base_currency] = pair if pair.quote_currency == currency
-        by_target[pair.quote_currency] ||= pair if pair.base_currency == currency
-      end
-      by_target.except(currency)
     end
 
     def self.fx_dates_for(pairs, min_date, max_date)
@@ -79,6 +57,6 @@ module Currencies
       sets.reduce { |intersection, set| intersection & set }.sort
     end
 
-    private_class_method :candidates_for, :fx_pairs_for, :fx_dates_for, :covers?, :reduce_sources
+    private_class_method :fx_dates_for, :covers?, :reduce_sources
   end
 end

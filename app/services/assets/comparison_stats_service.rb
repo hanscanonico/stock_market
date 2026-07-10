@@ -58,14 +58,13 @@ module Assets
     end
 
     def calculate_price_stats(first_price, last_price)
-      change = last_price - first_price
-      percent_change = first_price.zero? ? Float::INFINITY : (change / first_price * 100)
+      price_change = PriceChange.new(first_price: first_price, last_price: last_price)
 
       {
         first_price: first_price,
         last_price: last_price,
-        change: change,
-        percent_change: percent_change
+        change: price_change.change,
+        percent_change: price_change.percent_change
       }
     end
 

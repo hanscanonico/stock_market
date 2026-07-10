@@ -24,7 +24,7 @@
   <% if @sim.comparison_asset && @sim.result[:comparison] %>
     <div class="comparison-section">
       <h4 class="comparison-title"><%= t("investment_simulations.results.comparison_heading") %></h4>
-      <%= render "result_cards", result: @sim.result[:comparison], currency: @sim.comparison_asset&.currency || "USD" %>
+      <%= render "result_cards", result: @sim.result[:comparison], currency: @sim.comparison_asset.currency_or_usd %>
       <div class="comparison-difference">
         <h5><%= t("investment_simulations.results.performance_difference") %></h5>
         <div class="flex flex-col gap-3">

@@ -27,7 +27,7 @@ module Arena
       close = prices[position.asset_id]
       return 0.to_d if close.nil?
 
-      currency = currency_of(position.asset)
+      currency = position.asset.currency_or_usd
       rate = rates[currency]
       if rate.nil?
         Rails.logger.warn(
@@ -41,14 +41,10 @@ module Arena
     end
 
     def rates_for(positions)
-      currencies = positions.map { |position| currency_of(position.asset) }.uniq
+      currencies = positions.map { |position| position.asset.currency_or_usd }.uniq
       return {} if currencies.empty?
 
       Currencies::ConverterService.rates_to("USD", currencies)
-    end
-
-    def currency_of(asset)
-      asset.currency.presence || "USD"
     end
   end
 end

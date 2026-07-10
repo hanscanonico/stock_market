@@ -198,7 +198,7 @@ RSpec.describe Assets::ComparisonStatsService do
           )
 
           result = calculator.call
-          expect(result[:main][:percent_change]).to be_infinite
+          expect(result[:main][:percent_change]).to eq(0)
         end
       end
 

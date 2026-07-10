@@ -32,7 +32,7 @@ module Arena
 
       assets = (to_sell.map(&:asset) + to_buy).uniq(&:id)
       @prices = ExecutionPricesService.call(asset_ids: assets.map(&:id), on: @on)
-      @rates = Currencies::ConverterService.rates_to("USD", assets.map { |asset| currency_of(asset) }.uniq)
+      @rates = Currencies::ConverterService.rates_to("USD", assets.map(&:currency_or_usd).uniq)
 
       sell(to_sell)
       buy(to_buy)
@@ -111,7 +111,7 @@ module Arena
       return skip(asset: asset, side: side, reason: "stale_price", point: point) if stale?(point)
       return skip(asset: asset, side: side, reason: "implausible_move", point: point) if implausible_move?(point)
 
-      rate = @rates[currency_of(asset)]
+      rate = @rates[asset.currency_or_usd]
       return skip(asset: asset, side: side, reason: "missing_fx_rate", point: point) if rate.nil?
 
       [point, rate.to_d]
@@ -151,21 +151,12 @@ module Arena
     end
 
     def record_trade(asset:, side:, shares:, price:, cash_delta:, fee:)
-      @round.trades.create!(asset: asset, side: side, shares: shares, price: price,
-                            cash_delta: cash_delta, fee: fee, executed_on: @on)
-      @round.update!(
-        cash_balance: (@round.cash_balance || 0) + cash_delta,
-        fees_paid: @round.fees_paid + fee,
-        trades_count: @round.trades_count + 1
-      )
+      @round.record_trade!(asset: asset, side: side, shares: shares, price: price,
+                           cash_delta: cash_delta, fee: fee, executed_on: @on)
     end
 
     def fees_for(asset)
       @agent.fee_schedule_for(asset.category)
-    end
-
-    def currency_of(asset)
-      asset.currency.presence || "USD"
     end
   end
 end

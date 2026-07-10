@@ -39,14 +39,12 @@ module Assets
     def self.price_stats(values)
       return nil unless values.size > 1
 
-      first_price = values.first.close
-      last_price  = values.last.close
-      change      = last_price - first_price
+      change = PriceChange.new(first_price: values.first.close, last_price: values.last.close)
       {
-        first_price: first_price,
-        last_price: last_price,
-        price_change: change,
-        percent_change: first_price.zero? ? 0 : (change / first_price * 100)
+        first_price: change.first_price,
+        last_price: change.last_price,
+        price_change: change.change,
+        percent_change: change.percent_change
       }
     end
 

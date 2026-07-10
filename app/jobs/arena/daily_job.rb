@@ -45,7 +45,7 @@ module Arena
     def rank_settled_cohorts
       Arena::Round.where(status: "settled", rank: nil)
                   .distinct.pluck(:horizon, :started_on)
-                  .each { |horizon, started_on| RankingService.call(horizon: horizon, started_on: started_on) }
+                  .each { |horizon, started_on| Arena::Round.rank_cohort!(horizon: horizon, started_on: started_on) }
     end
   end
 end

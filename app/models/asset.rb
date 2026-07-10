@@ -40,6 +40,11 @@ class Asset < ApplicationRecord
     custom_name.presence || name
   end
 
+  # Effective trading currency; assets without an explicit currency are USD.
+  def currency_or_usd
+    currency.presence || "USD"
+  end
+
   def refresh_price_cache!
     latest = asset_values.order(date: :desc).first
     update(

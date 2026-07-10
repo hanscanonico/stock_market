@@ -18,13 +18,14 @@ module Indicators
       curr_r = last_value(right)
       return { triggered: false, value: nil } if curr_l.nil? || curr_r.nil?
 
-      if crosses_comparator?
+      if @alert.crosses?
         prev_l = prev_value(left)
         prev_r = prev_value(right)
         return { triggered: false, value: nil } if prev_l.nil? || prev_r.nil?
       end
 
-      triggered = condition_met?(@alert.comparator, prev_l, curr_l, prev_r, curr_r)
+      triggered = @alert.condition_met?(curr_left: curr_l, curr_right: curr_r,
+                                        prev_left: prev_l, prev_right: prev_r)
       { triggered: triggered, value: curr_l }
     end
 
@@ -62,25 +63,6 @@ module Indicators
     def prev_value(series)
       non_nil = series.compact
       non_nil[-2]
-    end
-
-    def crosses_comparator?
-      @alert.comparator.start_with?("crosses_")
-    end
-
-    def condition_met?(comparator, prev_l, curr_l, prev_r, curr_r)
-      case comparator
-      when "crosses_above"
-        (prev_l - prev_r) <= 0 && (curr_l - curr_r).positive?
-      when "crosses_below"
-        (prev_l - prev_r) >= 0 && (curr_l - curr_r).negative?
-      when "is_above"
-        curr_l > curr_r
-      when "is_below"
-        curr_l < curr_r
-      else
-        false
-      end
     end
   end
 end

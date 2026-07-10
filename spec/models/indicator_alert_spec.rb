@@ -80,4 +80,49 @@ RSpec.describe IndicatorAlert, type: :model do
       expect(alert).to be_valid
     end
   end
+
+  describe "#crosses?" do
+    it "is true for crossing comparators" do
+      expect(described_class.new(comparator: "crosses_above")).to be_crosses
+      expect(described_class.new(comparator: "crosses_below")).to be_crosses
+    end
+
+    it "is false for level comparators" do
+      expect(described_class.new(comparator: "is_above")).not_to be_crosses
+      expect(described_class.new(comparator: "is_below")).not_to be_crosses
+    end
+  end
+
+  describe "#condition_met?" do
+    context "with crosses_above" do
+      let(:alert) { described_class.new(comparator: "crosses_above") }
+
+      it "triggers once the left series moves from at-or-below to above" do
+        expect(alert.condition_met?(prev_left: 68, curr_left: 72, prev_right: 70, curr_right: 70)).to be(true)
+      end
+
+      it "does not trigger while the left series stays above" do
+        expect(alert.condition_met?(prev_left: 71, curr_left: 72, prev_right: 70, curr_right: 70)).to be(false)
+      end
+    end
+
+    context "with crosses_below" do
+      let(:alert) { described_class.new(comparator: "crosses_below") }
+
+      it "triggers once the left series moves from at-or-above to below" do
+        expect(alert.condition_met?(prev_left: 31, curr_left: 29, prev_right: 30, curr_right: 30)).to be(true)
+      end
+
+      it "does not trigger while the left series stays below" do
+        expect(alert.condition_met?(prev_left: 29, curr_left: 28, prev_right: 30, curr_right: 30)).to be(false)
+      end
+    end
+
+    context "with level comparators" do
+      it "compares only the current values" do
+        expect(described_class.new(comparator: "is_above").condition_met?(curr_left: 71, curr_right: 70)).to be(true)
+        expect(described_class.new(comparator: "is_below").condition_met?(curr_left: 71, curr_right: 70)).to be(false)
+      end
+    end
+  end
 end
