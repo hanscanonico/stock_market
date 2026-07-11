@@ -80,8 +80,8 @@ module IndicatorLoading
     return [] if limit <= 0
 
     @asset.asset_values
-          .where(date: ...@start_date)
-          .order(date: :desc)
+          .before(@start_date)
+          .recent
           .limit(limit)
           .reverse
   end

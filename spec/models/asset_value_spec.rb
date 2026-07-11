@@ -86,6 +86,22 @@ RSpec.describe Assets::Value, type: :model do
       end
     end
 
+    describe ".before" do
+      it "returns only values strictly before the given date" do
+        result = stock.asset_values.before(new_value.date)
+        expect(result).to include(old_value)
+        expect(result).not_to include(new_value)
+      end
+    end
+
+    describe ".trailing" do
+      it "returns the final count rows in chronological order" do
+        middle_value = create(:stock_value, asset: stock, date: 3.days.ago)
+        result = stock.asset_values.trailing(2)
+        expect(result).to eq([middle_value, new_value])
+      end
+    end
+
     describe ".by_date_range" do
       let(:test_stock) { create(:stock) }
       let!(:value1) { create(:stock_value, asset: test_stock, date: 5.days.ago) }

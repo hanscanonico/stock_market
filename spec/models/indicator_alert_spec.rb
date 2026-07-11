@@ -81,6 +81,43 @@ RSpec.describe IndicatorAlert, type: :model do
     end
   end
 
+  describe "#in_cooldown?" do
+    it "is false with no prior trigger" do
+      expect(described_class.new(cooldown_hours: 24)).not_to be_in_cooldown
+    end
+
+    it "is true within the cooldown window" do
+      alert = described_class.new(cooldown_hours: 24, last_triggered_at: 1.hour.ago)
+      expect(alert).to be_in_cooldown
+    end
+
+    it "is false once the cooldown has expired" do
+      alert = described_class.new(cooldown_hours: 24, last_triggered_at: 25.hours.ago)
+      expect(alert).not_to be_in_cooldown
+    end
+  end
+
+  describe "#record_trigger!" do
+    it "stamps the trigger time and value" do
+      alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
+      alert.record_trigger!(72.5)
+      expect(alert.last_triggered_at).to be_within(5.seconds).of(Time.current)
+      expect(alert.last_value).to eq(72.5)
+    end
+
+    it "keeps a repeating alert active" do
+      alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
+      alert.record_trigger!(72.5)
+      expect(alert.reload).to be_active
+    end
+
+    it "deactivates a one-shot alert" do
+      alert = create(:indicator_alert, user: user, asset: asset, repeat: false)
+      alert.record_trigger!(72.5)
+      expect(alert.reload).not_to be_active
+    end
+  end
+
   describe "#crosses?" do
     it "is true for crossing comparators" do
       expect(described_class.new(comparator: "crosses_above")).to be_crosses

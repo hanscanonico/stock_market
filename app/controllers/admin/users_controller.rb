@@ -5,10 +5,10 @@ module Admin
     before_action :set_user, only: [:update]
 
     def index
-      @pagy, @users = pagy(User.where.not(id: current_user.id).order(created_at: :desc))
+      @pagy, @users = pagy(User.excluding(current_user).order(created_at: :desc))
       @total_users = User.count
-      @pro_users = User.where(plan: :pro).count
-      @admin_users = User.where(role: :admin).count
+      @pro_users = User.pro.count
+      @admin_users = User.admin.count
     end
 
     def update
@@ -22,7 +22,7 @@ module Admin
     private
 
     def set_user
-      @user = User.where.not(id: current_user.id).find(params[:id])
+      @user = User.excluding(current_user).find(params[:id])
     end
 
     def user_params

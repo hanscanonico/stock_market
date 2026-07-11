@@ -45,10 +45,7 @@ module Indicators
     end
 
     def load_values(asset_id)
-      Assets::Value
-        .where(asset_id: asset_id)
-        .chronological
-        .last(rows_needed)
+      Assets::Value.where(asset_id: asset_id).trailing(rows_needed)
     end
   end
 end

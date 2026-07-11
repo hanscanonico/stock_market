@@ -21,6 +21,7 @@ module Assets
     scope :recent, -> { order(date: :desc) }
     scope :chronological, -> { order(date: :asc) }
     scope :on_or_before, ->(date) { where(date: ..date) }
+    scope :before, ->(date) { where(date: ...date) }
     scope :by_date_range, lambda { |start_date, end_date|
       scope = all
       scope = scope.where(date: start_date..) if start_date
@@ -28,6 +29,13 @@ module Assets
       scope.chronological
     }
     scope :latest, -> { order(date: :desc).limit(1) }
+
+    # The final +count+ rows in chronological order — the recent window
+    # indicator math consumes. Returns an Array (.last(n) on an asc-ordered
+    # relation executes the query).
+    def self.trailing(count)
+      chronological.last(count)
+    end
 
     def self.price_stats(values)
       return nil unless values.size > 1

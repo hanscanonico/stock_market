@@ -21,6 +21,18 @@ class IndicatorAlert < ApplicationRecord
 
   validates :cooldown_hours, numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: 720 }
 
+  def in_cooldown?
+    return false unless last_triggered_at
+
+    last_triggered_at > cooldown_hours.hours.ago
+  end
+
+  # Bookkeeping when the alert fires; one-shot alerts (repeat: false)
+  # deactivate themselves.
+  def record_trigger!(value)
+    update!(last_triggered_at: Time.current, last_value: value, active: repeat)
+  end
+
   private
 
   def below_alert_quota

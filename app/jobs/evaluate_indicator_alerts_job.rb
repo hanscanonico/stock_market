@@ -26,7 +26,7 @@ class EvaluateIndicatorAlertsJob < ApplicationJob
   private
 
   def evaluate_alert(alert, asset_values, triggers_by_user)
-    return if within_cooldown?(alert)
+    return if alert.in_cooldown?
 
     result = Indicators::AlertEvaluatorService.call(
       alert: alert,
@@ -35,11 +35,7 @@ class EvaluateIndicatorAlertsJob < ApplicationJob
     )
     return unless result[:triggered]
 
-    alert.update!(
-      last_triggered_at: Time.current,
-      last_value: result[:value],
-      active: alert.repeat
-    )
+    alert.record_trigger!(result[:value])
     triggers_by_user[alert.user_id] << { alert: alert, value: result[:value] }
   rescue StandardError => e
     Rails.logger.error("IndicatorAlert##{alert.id} evaluation failed: #{e.message}")
@@ -50,17 +46,6 @@ class EvaluateIndicatorAlertsJob < ApplicationJob
   end
 
   def load_values(asset_id)
-    # .last(n) on an asc-ordered relation returns the final n rows, still in asc order
-    Assets::Value
-      .where(asset_id: asset_id)
-      .order(date: :asc)
-      .last(ROWS_PER_ASSET)
-  end
-
-  def within_cooldown?(alert)
-    return false unless alert.last_triggered_at
-
-    hours_since = (Time.current - alert.last_triggered_at) / 3600.0
-    hours_since < alert.cooldown_hours
+    Assets::Value.where(asset_id: asset_id).trailing(ROWS_PER_ASSET)
   end
 end
