@@ -250,6 +250,78 @@ RSpec.describe AssetImporters::CsvImporterService do
       end
     end
 
+    context "with rows that fail validation" do
+      let(:csv_content) do
+        <<~CSV
+          Date,Open,High,Low,Close,Volume,Dividends,Stock Splits
+          2024-01-01,100.0,105.0,95.0,102.0,1000000,0.0,0.0
+          2024-01-02,N/A,108.0,100.0,107.0,1200000,0.0,0.0
+          2024-01-03,102.0,108.0,100.0,-107.0,1200000,0.0,0.0
+          2024-01-04,102.0,99.0,100.0,101.0,1200000,0.0,0.0
+          2090-01-01,102.0,108.0,100.0,107.0,1200000,0.0,0.0
+        CSV
+      end
+
+      let(:file_path) { create_temp_csv(csv_content) }
+
+      after { FileUtils.rm_f(file_path) }
+
+      it "rejects invalid rows and imports only the valid one" do
+        result = described_class.call(
+          file_path: file_path,
+          symbol: symbol,
+          name: name,
+          category: category
+        )
+
+        stock = Asset.find_by(symbol: symbol)
+        expect(stock.asset_values.pluck(:date)).to eq([Date.new(2024, 1, 1)])
+        expect(result[:import_stats][:imported]).to eq(1)
+        expect(result[:import_stats][:errors]).to eq(4)
+      end
+
+      it "does not coerce non-numeric prices to zero" do
+        described_class.call(
+          file_path: file_path,
+          symbol: symbol,
+          name: name,
+          category: category
+        )
+
+        stock = Asset.find_by(symbol: symbol)
+        expect(stock.asset_values.where(open: 0)).to be_empty
+      end
+    end
+
+    context "with duplicate dates within the same file" do
+      let(:csv_content) do
+        <<~CSV
+          Date,Open,High,Low,Close,Volume
+          2024-01-01,100.0,110.0,90.0,105.0,1000000
+          2024-01-01,101.0,111.0,91.0,106.0,1100000
+        CSV
+      end
+
+      let(:file_path) { create_temp_csv(csv_content) }
+
+      after { FileUtils.rm_f(file_path) }
+
+      it "imports the first occurrence and counts the rest as skipped" do
+        result = described_class.call(
+          file_path: file_path,
+          symbol: symbol,
+          name: name,
+          category: category
+        )
+
+        stock = Asset.find_by(symbol: symbol)
+        expect(stock.asset_values.count).to eq(1)
+        expect(stock.asset_values.first.close).to eq(105.0)
+        expect(result[:import_stats][:imported]).to eq(1)
+        expect(result[:import_stats][:skipped]).to eq(1)
+      end
+    end
+
     context "with rows where all OHLC values are empty" do
       let(:csv_content) do
         <<~CSV

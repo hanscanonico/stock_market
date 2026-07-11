@@ -89,6 +89,24 @@ RSpec.describe EvaluateIndicatorAlertsJob, type: :job do
     end
   end
 
+  describe "concurrent execution" do
+    it "does not queue a notification for an alert another run claimed after load" do
+      create_values(asset)
+      alert = triggering_alert
+      # Stale copy simulates this run having loaded the alert before the
+      # concurrent run below records its trigger.
+      stale = IndicatorAlert.find(alert.id)
+      alert.claim_trigger!(70.0)
+
+      triggers_by_user = Hash.new { |h, k| h[k] = [] }
+      asset_values = Assets::Value.where(asset_id: asset.id).trailing(500)
+      described_class.new.send(:evaluate_alert, stale, asset_values, triggers_by_user)
+
+      expect(triggers_by_user).to be_empty
+      expect(alert.reload.last_value).to eq(70.0)
+    end
+  end
+
   describe "per-alert error isolation" do
     it "continues processing remaining alerts after one raises" do
       create_values(asset)

@@ -26,6 +26,8 @@ class EvaluateIndicatorAlertsJob < ApplicationJob
   private
 
   def evaluate_alert(alert, asset_values, triggers_by_user)
+    # Cheap pre-check on the data loaded at job start; claim_trigger! below
+    # re-checks under a row lock so overlapping runs can't double-notify.
     return if alert.in_cooldown?
 
     result = Indicators::AlertEvaluatorService.call(
@@ -34,8 +36,8 @@ class EvaluateIndicatorAlertsJob < ApplicationJob
       warmup_values: []
     )
     return unless result[:triggered]
+    return unless alert.claim_trigger!(result[:value])
 
-    alert.record_trigger!(result[:value])
     triggers_by_user[alert.user_id] << { alert: alert, value: result[:value] }
   rescue StandardError => e
     Rails.logger.error("IndicatorAlert##{alert.id} evaluation failed: #{e.message}")

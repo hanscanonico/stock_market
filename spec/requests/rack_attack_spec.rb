@@ -37,4 +37,24 @@ RSpec.describe "Rack::Attack throttling", type: :request do
       expect(response.status).to eq(429)
     end
   end
+
+  describe "simulation throttle" do
+    let(:simulation_params) { { asset_symbol: "AAPL", amount: "100", start_date: "2024-01-01" } }
+
+    it "returns 429 after exceeding IP-based limit" do
+      11.times do
+        get "/investment_simulations", params: simulation_params
+      end
+
+      expect(response.status).to eq(429)
+    end
+
+    it "does not throttle plain page views without simulation params" do
+      11.times do
+        get "/investment_simulations"
+      end
+
+      expect(response.status).to eq(200)
+    end
+  end
 end

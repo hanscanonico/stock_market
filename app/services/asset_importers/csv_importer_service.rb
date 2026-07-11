@@ -4,6 +4,9 @@ require "csv"
 
 module AssetImporters
   class CsvImporterService < BaseImporterService
+    PRICE_FIELDS = %i[open high low close].freeze
+    NUMERIC_FIELDS = %i[open high low close volume dividends stock_splits].freeze
+
     def initialize(file_path:, symbol:, name:, description: nil, category: nil, column_mapping: nil)
       super(symbol: symbol, name: name, description: description, category: category)
       @file_path = file_path
@@ -39,14 +42,45 @@ module AssetImporters
 
     def build_rows
       rows = []
+      seen_dates = Set.new
+
       CSV.foreach(@file_path, headers: true) do |row|
         attributes = build_attributes_from_row(row)
-        next unless attributes[:date]
-        next if %i[open high low close].all? { |k| attributes[k].nil? }
+        next if placeholder_row?(attributes)
 
-        rows << attributes.merge(asset_id: @asset.id)
+        if (error = row_error(attributes))
+          @import_stats[:errors] += 1
+          Rails.logger.warn "Rejected CSV row (#{error}): #{row.to_h}"
+          next
+        end
+
+        if seen_dates.add?(attributes[:date])
+          rows << attributes.merge(asset_id: @asset.id)
+        else
+          @import_stats[:skipped] += 1
+        end
       end
+
       rows
+    end
+
+    # Providers pad exports with price-less rows (holidays, halted sessions);
+    # they carry no data worth reporting as an error.
+    def placeholder_row?(attributes)
+      PRICE_FIELDS.all? { |field| attributes[field].nil? }
+    end
+
+    # Mirrors the Assets::Value validations that insert_all! bypasses.
+    def row_error(attributes)
+      return "invalid or missing date" unless attributes[:date].is_a?(Date)
+      return "date in the future" if attributes[:date] > Date.current
+
+      values = attributes.values_at(*NUMERIC_FIELDS)
+      return "missing or non-numeric value" if values.any?(&:nil?)
+      return "negative value" if values.any?(&:negative?)
+      return "high below low" if attributes[:high] < attributes[:low]
+
+      nil
     end
 
     def bulk_insert(rows)
@@ -62,7 +96,7 @@ module AssetImporters
       end
 
       @import_stats[:imported] = new_rows.size
-      @import_stats[:skipped] = existing_dates.size
+      @import_stats[:skipped] += existing_dates.size
     end
 
     def validate_file_exists
@@ -109,9 +143,11 @@ module AssetImporters
         when "date"
           attributes[:date] = parse_date(value)
         when "open", "high", "low", "close", "dividends", "stock_splits"
-          attributes[db_field.to_sym] = value.to_f
+          # Float() (not to_f) so provider garbage like "N/A" surfaces as a
+          # rejected row instead of silently becoming a 0.0 price.
+          attributes[db_field.to_sym] = Float(value, exception: false)
         when "volume"
-          attributes[db_field.to_sym] = value.to_i
+          attributes[db_field.to_sym] = Float(value, exception: false)&.round
         end
       end
 

@@ -22,9 +22,15 @@ module Rack
       req.ip if req.path == "/users/password" && req.post?
     end
 
-    # Throttle simulation endpoint by IP
+    # Throttle simulation runs by IP. The index action performs the expensive
+    # simulation via GET when these query params are present (mirrors
+    # Investments::SimulationPage#performing_simulation?). The cookie-based
+    # daily limit is client-controlled, so this is the server-side backstop.
     throttle("simulations/ip", limit: 10, period: 1.minute) do |req|
-      req.ip if req.path.start_with?("/simulation") && req.post?
+      if req.path == "/investment_simulations" && req.get? &&
+         req.params.values_at("asset_symbol", "amount", "start_date").all?(&:present?)
+        req.ip
+      end
     end
 
     # Return 429 with a Retry-After header

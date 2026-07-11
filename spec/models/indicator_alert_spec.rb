@@ -97,24 +97,44 @@ RSpec.describe IndicatorAlert, type: :model do
     end
   end
 
-  describe "#record_trigger!" do
-    it "stamps the trigger time and value" do
+  describe "#claim_trigger!" do
+    it "stamps the trigger time and value and returns true" do
       alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
-      alert.record_trigger!(72.5)
+      expect(alert.claim_trigger!(72.5)).to be(true)
       expect(alert.last_triggered_at).to be_within(5.seconds).of(Time.current)
       expect(alert.last_value).to eq(72.5)
     end
 
     it "keeps a repeating alert active" do
       alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
-      alert.record_trigger!(72.5)
+      alert.claim_trigger!(72.5)
       expect(alert.reload).to be_active
     end
 
     it "deactivates a one-shot alert" do
       alert = create(:indicator_alert, user: user, asset: asset, repeat: false)
-      alert.record_trigger!(72.5)
+      alert.claim_trigger!(72.5)
       expect(alert.reload).not_to be_active
+    end
+
+    context "when a concurrent run already claimed the alert" do
+      it "returns false from a stale instance and keeps the winning claim's data" do
+        alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
+        stale = described_class.find(alert.id)
+        alert.claim_trigger!(72.5)
+
+        expect(stale.claim_trigger!(99.0)).to be(false)
+        expect(alert.reload.last_value).to eq(72.5)
+      end
+
+      it "does not re-fire a one-shot alert the concurrent run deactivated" do
+        alert = create(:indicator_alert, user: user, asset: asset, repeat: false)
+        stale = described_class.find(alert.id)
+        alert.claim_trigger!(72.5)
+
+        expect(stale.claim_trigger!(99.0)).to be(false)
+        expect(alert.reload).not_to be_active
+      end
     end
   end
 
