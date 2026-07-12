@@ -61,6 +61,7 @@ Rails.application.routes.draw do
       end
     end
     resources :users, only: [:index, :update]
+    resources :sync_runs, only: %i[index show]
     root to: "assets#index"
   end
 

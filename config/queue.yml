@@ -1,12 +1,30 @@
+# Job lanes (see app/jobs and docs/adr/0001-market-data-freshness.md):
+#
+#   critical       Stripe webhooks, Arena settlement/opening — money + time-sensitive.
+#   notifications  Retryable user-facing delivery (indicator alert emails).
+#   imports        Slow external Python market-data I/O (up to 300s per asset).
+#   maintenance    Housekeeping (sitemap, prewarm, queue cleanup).
+#   default        Safety net for anything not explicitly routed.
+#
+# The lanes are split across two worker pools on purpose: a bulk import fan-out
+# (hundreds of jobs, each holding a thread for minutes) must never starve the
+# critical lane. The critical/notifications pool keeps a dedicated thread that
+# imports can never occupy; the imports pool is bounded so it can't consume the
+# whole box. Each pool is its own forked process with its own DB connection pool,
+# so thread counts here don't add pressure to Puma's primary pool.
 default: &default
   dispatchers:
     - polling_interval: 1
       batch_size: 500
   workers:
-    - queues: "*"
-      threads: 3
+    - queues: "critical,notifications"
+      threads: 1
       processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
       polling_interval: 0.1
+    - queues: "imports,maintenance,default"
+      threads: <%= ENV.fetch("IMPORT_CONCURRENCY", 2) %>
+      processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
+      polling_interval: 0.5
 
 development:
   dispatchers:

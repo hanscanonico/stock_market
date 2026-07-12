@@ -1,0 +1,69 @@
+<% content_for :title, t("admin.sync_runs.show.title", id: @run.id) %>
+<div class="admin-panel container-wide">
+  <div class="admin-header">
+    <h1><%= t("admin.sync_runs.show.heading") %></h1>
+  </div>
+  <%= render "admin/shared/admin_tabs" %>
+
+  <div class="mt-4">
+    <%= link_to t("admin.sync_runs.show.back"), admin_sync_runs_path, class: "text-sm" %>
+  </div>
+
+  <section class="card mt-4">
+    <div class="flex flex-wrap gap-6">
+      <div>
+        <div class="text-xs text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.table.status") %></div>
+        <span class="badge <%= sync_run_status_badge_class(@run) %>"><%= @run.status %></span>
+      </div>
+      <div>
+        <div class="text-xs text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.table.source") %></div>
+        <%= sync_run_source_label(@run) %>
+      </div>
+      <div>
+        <div class="text-xs text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.table.scope") %></div>
+        <%= sync_run_scope_label(@run) %>
+      </div>
+      <div>
+        <div class="text-xs text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.table.progress") %></div>
+        <%= @run.reported_count %> / <%= @run.total_count %>
+      </div>
+      <div>
+        <div class="text-xs text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.table.failures") %></div>
+        <span class="<%= "text-error" if @run.failed_count.positive? %>"><%= @run.failed_count %></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-6">
+    <h2 class="text-xl font-semibold mb-3"><%= t("admin.sync_runs.show.attempts_heading") %></h2>
+    <% if @attempts.any? %>
+      <div class="admin-stocks-table">
+        <table>
+          <thead>
+            <tr>
+              <th><%= t("admin.sync_runs.show.table.symbol") %></th>
+              <th><%= t("admin.sync_runs.show.table.status") %></th>
+              <th><%= t("admin.sync_runs.show.table.attempts") %></th>
+              <th><%= t("admin.sync_runs.show.table.data_through") %></th>
+              <th><%= t("admin.sync_runs.show.table.error") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @attempts.each do |attempt| %>
+              <tr>
+                <td><%= attempt.symbol %></td>
+                <td><span class="badge <%= sync_attempt_status_badge_class(attempt) %>"><%= attempt.status %></span></td>
+                <td><%= attempt.attempt_number %></td>
+                <td><%= attempt.data_through %></td>
+                <td class="text-error truncate"><%= [attempt.error_class, attempt.error_message].compact.join(": ") %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <%= render "shared/pagination", pagy: @pagy, item_name: t("admin.sync_runs.show.attempts_heading").downcase, container_class: "pagination", extra_params: {}, turbo_frame: nil %>
+    <% else %>
+      <p class="text-muted"><%= t("admin.sync_runs.show.empty") %></p>
+    <% end %>
+  </section>
+</div>

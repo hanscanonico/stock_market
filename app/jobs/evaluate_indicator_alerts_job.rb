@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class EvaluateIndicatorAlertsJob < ApplicationJob
-  queue_as :default
+  queue_as :notifications
 
   ROWS_PER_ASSET = 500
 

@@ -39,6 +39,78 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
         described_class.perform_now(symbol, name, category)
         expect(Turbo::StreamsChannel).not_to have_received(:broadcast_append_to)
       end
+
+      it "records a succeeded attempt against its run and completes it" do
+        run = create(:asset_sync_run, total_count: 1)
+        described_class.perform_now(symbol, name, category, "en", run_id: run.id)
+        attempt = AssetSyncAttempt.last
+        expect(attempt).to be_status_succeeded
+        expect(attempt.symbol).to eq(symbol)
+        expect(run.reload).to be_status_completed
+      end
+
+      it "emits an asset-data-updated outbox event" do
+        expect { described_class.perform_now(symbol, name, category) }
+          .to change { OutboxEvent.where(event_type: OutboxEvent::ASSET_DATA_UPDATED).count }.by(1)
+      end
+    end
+
+    context "when a transient import error occurs" do
+      before do
+        allow(Assets::SingleSyncService)
+          .to receive(:call).and_raise(Assets::PythonScriptRunnerService::Error.new("network blip"))
+      end
+
+      it "reschedules a retry instead of failing" do
+        expect do
+          described_class.perform_now(symbol, name, category)
+        end.to have_enqueued_job(described_class)
+      end
+
+      it "does not surface a failure to the operator on an intermediate attempt" do
+        described_class.perform_now(symbol, name, category)
+        expect(Turbo::StreamsChannel).not_to have_received(:broadcast_append_to)
+      end
+
+      it "surfaces the failure to the operator once retries are exhausted" do
+        job = described_class.new(symbol, name, category)
+        allow(job).to receive(:final_import_attempt?).and_return(true)
+        job.perform_now
+        expect(Turbo::StreamsChannel).to have_received(:broadcast_append_to).with(
+          "assets", hash_including(target: "toast_container")
+        )
+      end
+
+      it "records a failed attempt against its run once retries are exhausted" do
+        run = create(:asset_sync_run, total_count: 1)
+        job = described_class.new(symbol, name, category, "en", run_id: run.id)
+        allow(job).to receive(:final_import_attempt?).and_return(true)
+        job.perform_now
+        attempt = AssetSyncAttempt.last
+        expect(attempt).to be_status_failed
+        expect(attempt.error_class).to eq("Assets::PythonScriptRunnerService::Error")
+        expect(run.reload.failed_count).to eq(1)
+      end
+    end
+
+    describe "#final_import_attempt?" do
+      let(:job) { described_class.new(symbol, name, category) }
+      let(:transient) { Assets::PythonScriptRunnerService::Error.new("blip") }
+
+      it "is false for a retryable error before the last attempt" do
+        job.executions = 1
+        expect(job.send(:final_import_attempt?, transient)).to be(false)
+      end
+
+      it "is true for a retryable error on the last attempt" do
+        job.executions = AssetSyncJob::MAX_IMPORT_ATTEMPTS
+        expect(job.send(:final_import_attempt?, transient)).to be(true)
+      end
+
+      it "is true for a non-retryable error on the first attempt" do
+        job.executions = 1
+        expect(job.send(:final_import_attempt?, StandardError.new("bad symbol"))).to be(true)
+      end
     end
 
     context "when the sync fails" do

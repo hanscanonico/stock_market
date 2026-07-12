@@ -531,6 +531,56 @@ fr:
       tabs:
         symbols: "Symboles"
         users: "Utilisateurs"
+        sync_runs: "Synchronisations"
+    sync_runs:
+      index:
+        title: "Panneau Admin - Synchronisations"
+        heading: "Panneau Admin"
+        summary:
+          stalled: "Exécutions bloquées"
+          recent_failures: "Échecs récents"
+          stale_assets: "Actifs périmés"
+          stale_hint: "non synchronisés depuis plus de 25h"
+        projection:
+          heading: "Projections d'indicateurs"
+          snapshots: "Instantanés"
+          through: "Jusqu'au %{date}"
+          through_none: "Aucun instantané pour l'instant"
+          outbox_pending: "File d'attente outbox"
+        runs:
+          heading: "Synchronisations récentes"
+          empty: "Aucune synchronisation enregistrée pour l'instant."
+        table:
+          started: "Démarrée"
+          source: "Source"
+          scope: "Portée"
+          status: "Statut"
+          progress: "Progression"
+          failures: "Échecs"
+        failures:
+          heading: "Échecs récents"
+          empty: "Aucun échec récent."
+        stale:
+          heading: "Actifs périmés (%{count})"
+          empty: "Tous les actifs suivis sont à jour."
+          never: "Jamais"
+        all_categories: "Toutes les catégories"
+        only_synced: "synchronisés uniquement"
+        source_labels:
+          schedule: "Planifiée"
+          admin: "Admin"
+      show:
+        title: "Synchronisation n°%{id}"
+        heading: "Panneau Admin"
+        back: "← Retour aux synchronisations"
+        attempts_heading: "Résultats par actif"
+        table:
+          symbol: "Symbole"
+          status: "Statut"
+          attempts: "Tentatives"
+          data_through: "Données jusqu'au"
+          error: "Erreur"
+        empty: "Aucun résultat enregistré pour cette exécution."
 
   homepage:
     hero:

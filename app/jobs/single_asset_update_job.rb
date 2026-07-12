@@ -1,16 +1,25 @@
 # frozen_string_literal: true
 
 class SingleAssetUpdateJob < ApplicationJob
-  queue_as :default
+  include AssetSyncJob
 
-  def perform(symbol, name, category, locale = I18n.default_locale)
+  queue_as :imports
+
+  def perform(symbol, name, category, locale = I18n.default_locale, run_id: nil)
     I18n.with_locale(locale) do
       asset = Assets::SingleSyncService.call(symbol: symbol, name: name, category: category)
       broadcast_row_success(asset)
+      record_sync_success(asset, run_id: run_id)
+      emit_data_updated_event(asset)
     rescue StandardError => e
-      Rails.logger.error "❌ SingleAssetUpdateJob failed for #{symbol}: #{e.message}"
+      Rails.logger.error "❌ SingleAssetUpdateJob failed for #{symbol} (attempt #{executions}): #{e.message}"
+      # Let a retryable transient bubble up silently so retry_on reschedules it;
+      # only surface the failure to the operator once retries are exhausted.
+      raise unless final_import_attempt?(e)
+
       Sentry.capture_exception(e, extra: { symbol: symbol, category: category }) if Sentry.initialized?
       broadcast_row_failure(symbol, name, category, e)
+      record_sync_failure(symbol, category, e, run_id: run_id)
       raise
     end
   end

@@ -5,7 +5,7 @@ require "builder"
 class GenerateSitemapJob < ApplicationJob
   include UrlPathEncoding
 
-  queue_as :default
+  queue_as :maintenance
 
   SITE_URL = "https://vantage-ledger.com"
 

@@ -7,7 +7,7 @@ module Arena
   # an open round or if there is no market data yet (the daily job is the
   # fallback in that case).
   class OpenAgentRoundJob < ApplicationJob
-    queue_as :default
+    queue_as :critical
 
     def perform(agent)
       return if agent.current_round

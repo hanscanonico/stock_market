@@ -1,0 +1,50 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Outbox::ProcessEventsJob, type: :job do
+  let(:asset) { create(:stock) }
+
+  it "projects snapshots for an asset-data-updated event and marks it processed" do
+    event = create(:outbox_event, asset: asset)
+    allow(Indicators::SnapshotProjectionService).to receive(:call)
+
+    described_class.perform_now
+
+    expect(Indicators::SnapshotProjectionService).to have_received(:call).with(asset: asset)
+    expect(event.reload.processed_at).to be_present
+  end
+
+  it "skips already-processed events" do
+    create(:outbox_event, :processed, asset: asset)
+    allow(Indicators::SnapshotProjectionService).to receive(:call)
+
+    described_class.perform_now
+
+    expect(Indicators::SnapshotProjectionService).not_to have_received(:call)
+  end
+
+  it "isolates a failing event so the rest still drain" do
+    bad = create(:outbox_event, asset: asset)
+    good = create(:outbox_event, asset: create(:stock))
+    allow(Indicators::SnapshotProjectionService).to receive(:call) do |asset:|
+      raise "boom" if asset.id == bad.aggregate_id
+
+      nil
+    end
+
+    described_class.perform_now
+
+    expect(bad.reload.processed_at).to be_nil
+    expect(good.reload.processed_at).to be_present
+  end
+
+  it "re-enqueues itself while a full batch remains" do
+    stub_const("Outbox::ProcessEventsJob::BATCH_SIZE", 1)
+    create(:outbox_event, asset: asset)
+    create(:outbox_event, asset: create(:stock))
+    allow(Indicators::SnapshotProjectionService).to receive(:call)
+
+    expect { described_class.perform_now }.to have_enqueued_job(described_class)
+  end
+end

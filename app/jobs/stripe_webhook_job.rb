@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class StripeWebhookJob < ApplicationJob
+  queue_as :critical
+
   HANDLED_EVENTS = %w[
     checkout.session.completed
     customer.subscription.updated

@@ -11,7 +11,7 @@ module Arena
   # round, and that's expected, not an alert. Continuous rounds have ends_on: nil
   # and are excluded by the range predicate (they never settle).
   class HealthCheckJob < ApplicationJob
-    queue_as :default
+    queue_as :maintenance
 
     def perform
       today = Assets::Value.maximum(:date)

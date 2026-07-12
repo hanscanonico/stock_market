@@ -1,0 +1,62 @@
+# 0002 — Indicator snapshots as a derived projection
+
+- Status: Accepted
+- Date: 2026-07-11
+
+## Context
+
+Indicator alerts and the cross-asset screener compute indicators across each
+asset's price history at request/job time. The daily alert job recomputes every
+alert's series independently, so two users with the same indicator on the same
+asset pay for it twice, every day. This repeats work as the asset set and user
+count grow.
+
+The immutable OHLCV rows are the source of truth; indicator values are a pure
+function of them. That makes indicator values a natural **derived projection** —
+replaceable, rebuildable, and safe to cache — provided the projection is kept
+coherent with the underlying rows.
+
+## Decision
+
+- **Transactional outbox** (`outbox_events`): a successful asset sync writes an
+  `asset_data_updated` event. The event is durable and replayable, so a
+  downstream projection is never lost to a crash between the data change and the
+  reaction. `Outbox::ProcessEventsJob` drains the outbox on a schedule (and
+  re-enqueues itself while a full batch remains), rebuilding snapshots per asset.
+- **`indicator_snapshots`**: one row per (asset, date, indicator spec), where the
+  spec is the (kind, period, params, output) tuple identified by a stable
+  `spec_key` (see `Indicators::IndicatorSpec`). `spec_key` sidesteps nullable
+  periods in the uniqueness key.
+- **Spec set comes from persisted alerts only.** Screener criteria are ad-hoc
+  and transient — there is nothing durable to project for them — so only the
+  distinct specs referenced by active `IndicatorAlert`s (subject and compare
+  series) are projected.
+- **Correct by construction.** `Indicators::SnapshotProjectionService` computes
+  each value through the same `SeriesResolverService` the on-demand path uses,
+  over the same trailing window the alert job loads (500 rows). A snapshot
+  therefore equals what the evaluator would compute today; a spec asserts this.
+
+## Staging: persist first, cut the read path over later
+
+This ADR deliberately ships the **write side** — the outbox, the projection, and
+verified snapshots — but does **not** yet route the alert/screener read path
+through snapshots. Cutting a Pro-facing, cross-condition-capable evaluator over
+to a cache is the "expand" step, and it should follow measurement, not precede
+it. The projection runs nightly and on every sync, and its coverage (snapshot
+count, latest date, outbox backlog) is visible on the `/admin/sync_runs`
+dashboard.
+
+**Trigger to cut over:** when the daily alert job's indicator computation is a
+measured hot spot (job runtime dominated by `SeriesResolverService`, or alert
+volume per asset makes duplicate computation material). At that point, read the
+last two snapshots per spec (latest + previous, covering both threshold and
+crossing comparators) with a fall-back to on-demand computation whenever a
+snapshot is missing or its date lags the asset's latest OHLCV row.
+
+## Consequences
+
+- The foundation and its correctness guarantee exist now; the read cutover is a
+  bounded, low-risk follow-up backed by the by-construction equality spec.
+- Snapshots are strictly additive today: no change to alert/screener behavior,
+  so no regression risk to a working, well-tested subsystem.
+- Backfill for existing alerts: `rake indicators:backfill_snapshots`.

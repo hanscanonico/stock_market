@@ -13,8 +13,12 @@ module Arena
 
     def call
       final_value = ValuationService.call(round: @round, on: @settle_on)
-      @round.settle!(final_value: final_value)
-      SnapshotService.call(round: @round, on: @settle_on)
+      # Settlement and its closing snapshot commit together under the round lock,
+      # so a crash can't leave a settled round without its final equity point.
+      @round.with_lock do
+        @round.settle!(final_value: final_value)
+        SnapshotService.call(round: @round, on: @settle_on)
+      end
       @round
     end
   end

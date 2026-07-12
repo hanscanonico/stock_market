@@ -38,7 +38,7 @@ module Admin
     def sync
       category = params[:category].presence
       only_synced = params[:only_synced] == "true"
-      DailyAssetUpdateJob.perform_later(I18n.locale.to_s, category, only_synced)
+      DailyAssetUpdateJob.perform_later(I18n.locale.to_s, category, only_synced, source: "admin")
       respond_with_sync(sync_button_target(only_synced), sync_toast_message(category, only_synced),
                         category, only_synced)
     end

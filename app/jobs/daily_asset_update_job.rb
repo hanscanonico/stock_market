@@ -1,16 +1,18 @@
 # frozen_string_literal: true
 
 class DailyAssetUpdateJob < ApplicationJob
-  queue_as :default
+  queue_as :imports
 
-  def perform(locale = I18n.default_locale, category = nil, only_synced = false) # rubocop:disable Style/OptionalBooleanParameter
+  def perform(locale = I18n.default_locale, category = nil, only_synced = false, source: "schedule") # rubocop:disable Style/OptionalBooleanParameter
     I18n.with_locale(locale) do
       items = collect_items(category, only_synced)
-      Rails.logger.info "🚀 Enqueueing #{items.size} asset update jobs (category: #{category || 'all'})"
+      run = AssetSyncRun.start!(source: source, category: category, only_synced: only_synced,
+                                total_count: items.size)
+      Rails.logger.info "🚀 Enqueueing #{items.size} asset update jobs (category: #{category || 'all'}, run: #{run.id})"
 
       items.each do |item|
         sym, name, cat = item_fields(item)
-        SingleAssetUpdateJob.perform_later(sym, name, cat, locale.to_s)
+        SingleAssetUpdateJob.perform_later(sym, name, cat, locale.to_s, run_id: run.id)
       end
 
       Rails.logger.info "✅ Enqueued #{items.size} SingleAssetUpdateJob(s)"

@@ -1,0 +1,120 @@
+<% content_for :title, t("admin.sync_runs.index.title") %>
+<div class="admin-panel container-wide">
+  <div class="admin-header">
+    <h1><%= t("admin.sync_runs.index.heading") %></h1>
+  </div>
+  <%= render "admin/shared/admin_tabs" %>
+
+  <section class="grid grid-3 gap-4 mt-4">
+    <div class="card">
+      <div class="text-sm text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.summary.stalled") %></div>
+      <div class="text-3xl font-bold <%= "text-warning" if @page.stalled_runs.any? %>"><%= @page.stalled_runs.size %></div>
+    </div>
+    <div class="card">
+      <div class="text-sm text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.summary.recent_failures") %></div>
+      <div class="text-3xl font-bold <%= "text-error" if @page.recent_failures.any? %>"><%= @page.recent_failures.size %></div>
+    </div>
+    <div class="card">
+      <div class="text-sm text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.summary.stale_assets") %></div>
+      <div class="text-3xl font-bold <%= "text-warning" if @page.stale_asset_count.positive? %>"><%= @page.stale_asset_count %></div>
+      <div class="text-xs text-muted"><%= t("admin.sync_runs.index.summary.stale_hint") %></div>
+    </div>
+  </section>
+
+  <section class="card mt-4">
+    <div class="text-sm text-muted uppercase tracking-wide mb-2"><%= t("admin.sync_runs.index.projection.heading") %></div>
+    <div class="flex flex-wrap gap-6">
+      <div>
+        <div class="text-2xl font-bold"><%= number_with_delimiter(@page.snapshot_count) %></div>
+        <div class="text-xs text-muted"><%= t("admin.sync_runs.index.projection.snapshots") %></div>
+      </div>
+      <div>
+        <div class="text-2xl font-bold">
+          <% if @page.snapshot_latest_date %>
+            <%= t("admin.sync_runs.index.projection.through", date: @page.snapshot_latest_date) %>
+          <% else %>
+            <%= t("admin.sync_runs.index.projection.through_none") %>
+          <% end %>
+        </div>
+      </div>
+      <div>
+        <div class="text-2xl font-bold <%= "text-warning" if @page.unprocessed_outbox_count.positive? %>"><%= @page.unprocessed_outbox_count %></div>
+        <div class="text-xs text-muted"><%= t("admin.sync_runs.index.projection.outbox_pending") %></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-6">
+    <h2 class="text-xl font-semibold mb-3"><%= t("admin.sync_runs.index.runs.heading") %></h2>
+    <% if @runs.any? %>
+      <div class="admin-stocks-table">
+        <table>
+          <thead>
+            <tr>
+              <th><%= t("admin.sync_runs.index.table.started") %></th>
+              <th><%= t("admin.sync_runs.index.table.source") %></th>
+              <th><%= t("admin.sync_runs.index.table.scope") %></th>
+              <th><%= t("admin.sync_runs.index.table.status") %></th>
+              <th><%= t("admin.sync_runs.index.table.progress") %></th>
+              <th><%= t("admin.sync_runs.index.table.failures") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @runs.each do |run| %>
+              <tr>
+                <td><%= link_to t("shared.time_ago", time: time_ago_in_words(run.created_at)), admin_sync_run_path(run) %></td>
+                <td><%= sync_run_source_label(run) %></td>
+                <td><%= sync_run_scope_label(run) %></td>
+                <td><span class="badge <%= sync_run_status_badge_class(run) %>"><%= run.status %></span></td>
+                <td><%= run.reported_count %> / <%= run.total_count %></td>
+                <td class="<%= "text-error" if run.failed_count.positive? %>"><%= run.failed_count %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <%= render "shared/pagination", pagy: @pagy, item_name: t("admin.shared.tabs.sync_runs").downcase, container_class: "pagination", extra_params: {}, turbo_frame: nil %>
+    <% else %>
+      <p class="text-muted"><%= t("admin.sync_runs.index.runs.empty") %></p>
+    <% end %>
+  </section>
+
+  <section class="grid grid-2 gap-6 mt-6">
+    <div>
+      <h2 class="text-xl font-semibold mb-3"><%= t("admin.sync_runs.index.failures.heading") %></h2>
+      <% if @page.recent_failures.any? %>
+        <ul class="flex flex-col gap-2">
+          <% @page.recent_failures.each do |attempt| %>
+            <li class="card">
+              <div class="flex flex-between gap-2">
+                <span class="font-semibold"><%= attempt.symbol %></span>
+                <span class="text-xs text-muted"><%= t("shared.time_ago", time: time_ago_in_words(attempt.created_at)) %></span>
+              </div>
+              <div class="text-sm text-error truncate"><%= attempt.error_class %>: <%= attempt.error_message %></div>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-muted"><%= t("admin.sync_runs.index.failures.empty") %></p>
+      <% end %>
+    </div>
+
+    <div>
+      <h2 class="text-xl font-semibold mb-3"><%= t("admin.sync_runs.index.stale.heading", count: @page.stale_asset_count) %></h2>
+      <% if @page.stale_assets.any? %>
+        <ul class="flex flex-col gap-2">
+          <% @page.stale_assets.each do |asset| %>
+            <li class="card flex flex-between gap-2">
+              <span class="font-semibold"><%= asset.symbol %></span>
+              <span class="text-xs text-muted">
+                <%= asset.last_synced_at ? t("shared.time_ago", time: time_ago_in_words(asset.last_synced_at)) : t("admin.sync_runs.index.stale.never") %>
+              </span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-muted"><%= t("admin.sync_runs.index.stale.empty") %></p>
+      <% end %>
+    </div>
+  </section>
+</div>

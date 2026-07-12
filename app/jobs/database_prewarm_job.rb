@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class DatabasePrewarmJob < ApplicationJob
-  queue_as :default
+  queue_as :maintenance
 
   def perform
     # Index page (ordered by symbol) + show/simulation dropdowns (ordered by name)

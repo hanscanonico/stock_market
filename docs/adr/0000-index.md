@@ -1,0 +1,11 @@
+# Architecture Decision Records
+
+Short, dated records of load-bearing decisions about how VantageLedger's
+important workflows stay durable, correct, and operable. The form is
+deliberately lightweight: context, the decision, and its consequences.
+
+| ADR | Title | Status |
+|-----|-------|--------|
+| [0001](0001-market-data-freshness.md) | Market-data sync: lanes, retries, and durable runs | Accepted |
+| [0002](0002-indicator-projection.md) | Indicator snapshots as a derived projection | Accepted |
+| [0003](0003-arena-execution-settlement.md) | Arena execution and settlement semantics | Accepted |
