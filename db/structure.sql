@@ -9,13 +9,6 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
---
--- Name: public; Type: SCHEMA; Schema: -; Owner: -
---
-
--- *not* creating schema, since initdb creates it
-
-
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
@@ -220,6 +213,83 @@ CREATE SEQUENCE public.arena_trades_id_seq
 --
 
 ALTER SEQUENCE public.arena_trades_id_seq OWNED BY public.arena_trades.id;
+
+
+--
+-- Name: asset_sync_attempts; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.asset_sync_attempts (
+    id bigint NOT NULL,
+    asset_sync_run_id bigint,
+    asset_id bigint,
+    symbol character varying NOT NULL,
+    category character varying,
+    status character varying NOT NULL,
+    attempt_number integer DEFAULT 1 NOT NULL,
+    data_through date,
+    error_class character varying,
+    error_message text,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: asset_sync_attempts_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.asset_sync_attempts_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: asset_sync_attempts_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.asset_sync_attempts_id_seq OWNED BY public.asset_sync_attempts.id;
+
+
+--
+-- Name: asset_sync_runs; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.asset_sync_runs (
+    id bigint NOT NULL,
+    source character varying DEFAULT 'schedule'::character varying NOT NULL,
+    category character varying,
+    only_synced boolean DEFAULT false NOT NULL,
+    status character varying DEFAULT 'running'::character varying NOT NULL,
+    total_count integer DEFAULT 0 NOT NULL,
+    succeeded_count integer DEFAULT 0 NOT NULL,
+    failed_count integer DEFAULT 0 NOT NULL,
+    finished_at timestamp(6) without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: asset_sync_runs_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.asset_sync_runs_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: asset_sync_runs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.asset_sync_runs_id_seq OWNED BY public.asset_sync_runs.id;
 
 
 --
@@ -532,6 +602,44 @@ ALTER SEQUENCE public.indicator_alerts_id_seq OWNED BY public.indicator_alerts.i
 
 
 --
+-- Name: indicator_snapshots; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.indicator_snapshots (
+    id bigint NOT NULL,
+    asset_id bigint NOT NULL,
+    date date NOT NULL,
+    kind character varying NOT NULL,
+    period integer,
+    params_digest character varying DEFAULT ''::character varying NOT NULL,
+    output character varying NOT NULL,
+    spec_key character varying NOT NULL,
+    value numeric(20,8),
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: indicator_snapshots_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.indicator_snapshots_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: indicator_snapshots_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.indicator_snapshots_id_seq OWNED BY public.indicator_snapshots.id;
+
+
+--
 -- Name: interest_rates; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -559,6 +667,41 @@ CREATE SEQUENCE public.interest_rates_id_seq
 --
 
 ALTER SEQUENCE public.interest_rates_id_seq OWNED BY public.interest_rates.id;
+
+
+--
+-- Name: outbox_events; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.outbox_events (
+    id bigint NOT NULL,
+    event_type character varying NOT NULL,
+    aggregate_type character varying NOT NULL,
+    aggregate_id bigint NOT NULL,
+    payload jsonb DEFAULT '{}'::jsonb NOT NULL,
+    processed_at timestamp(6) without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: outbox_events_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.outbox_events_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: outbox_events_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.outbox_events_id_seq OWNED BY public.outbox_events.id;
 
 
 --
@@ -813,6 +956,20 @@ ALTER TABLE ONLY public.arena_trades ALTER COLUMN id SET DEFAULT nextval('public
 
 
 --
+-- Name: asset_sync_attempts id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_sync_attempts ALTER COLUMN id SET DEFAULT nextval('public.asset_sync_attempts_id_seq'::regclass);
+
+
+--
+-- Name: asset_sync_runs id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_sync_runs ALTER COLUMN id SET DEFAULT nextval('public.asset_sync_runs_id_seq'::regclass);
+
+
+--
 -- Name: asset_values id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -876,10 +1033,24 @@ ALTER TABLE ONLY public.indicator_alerts ALTER COLUMN id SET DEFAULT nextval('pu
 
 
 --
+-- Name: indicator_snapshots id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.indicator_snapshots ALTER COLUMN id SET DEFAULT nextval('public.indicator_snapshots_id_seq'::regclass);
+
+
+--
 -- Name: interest_rates id; Type: DEFAULT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.interest_rates ALTER COLUMN id SET DEFAULT nextval('public.interest_rates_id_seq'::regclass);
+
+
+--
+-- Name: outbox_events id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.outbox_events ALTER COLUMN id SET DEFAULT nextval('public.outbox_events_id_seq'::regclass);
 
 
 --
@@ -973,6 +1144,22 @@ ALTER TABLE ONLY public.arena_trades
 
 
 --
+-- Name: asset_sync_attempts asset_sync_attempts_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_sync_attempts
+    ADD CONSTRAINT asset_sync_attempts_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: asset_sync_runs asset_sync_runs_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_sync_runs
+    ADD CONSTRAINT asset_sync_runs_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: asset_values asset_values_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1045,11 +1232,27 @@ ALTER TABLE ONLY public.indicator_alerts
 
 
 --
+-- Name: indicator_snapshots indicator_snapshots_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.indicator_snapshots
+    ADD CONSTRAINT indicator_snapshots_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: interest_rates interest_rates_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.interest_rates
     ADD CONSTRAINT interest_rates_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: outbox_events outbox_events_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.outbox_events
+    ADD CONSTRAINT outbox_events_pkey PRIMARY KEY (id);
 
 
 --
@@ -1186,6 +1389,13 @@ CREATE UNIQUE INDEX index_arena_snapshots_on_arena_round_id_and_date ON public.a
 
 
 --
+-- Name: index_arena_trades_idempotency; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_arena_trades_idempotency ON public.arena_trades USING btree (arena_round_id, asset_id, side, executed_on);
+
+
+--
 -- Name: index_arena_trades_on_arena_round_id_and_executed_on; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1197,6 +1407,48 @@ CREATE INDEX index_arena_trades_on_arena_round_id_and_executed_on ON public.aren
 --
 
 CREATE INDEX index_arena_trades_on_asset_id ON public.arena_trades USING btree (asset_id);
+
+
+--
+-- Name: index_asset_sync_attempts_on_asset_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_asset_sync_attempts_on_asset_id ON public.asset_sync_attempts USING btree (asset_id);
+
+
+--
+-- Name: index_asset_sync_attempts_on_asset_sync_run_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_asset_sync_attempts_on_asset_sync_run_id ON public.asset_sync_attempts USING btree (asset_sync_run_id);
+
+
+--
+-- Name: index_asset_sync_attempts_on_asset_sync_run_id_and_status; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_asset_sync_attempts_on_asset_sync_run_id_and_status ON public.asset_sync_attempts USING btree (asset_sync_run_id, status);
+
+
+--
+-- Name: index_asset_sync_attempts_on_created_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_asset_sync_attempts_on_created_at ON public.asset_sync_attempts USING btree (created_at);
+
+
+--
+-- Name: index_asset_sync_attempts_on_symbol; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_asset_sync_attempts_on_symbol ON public.asset_sync_attempts USING btree (symbol);
+
+
+--
+-- Name: index_asset_sync_runs_on_created_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_asset_sync_runs_on_created_at ON public.asset_sync_runs USING btree (created_at);
 
 
 --
@@ -1288,6 +1540,41 @@ CREATE INDEX index_indicator_alerts_on_user_id ON public.indicator_alerts USING 
 --
 
 CREATE INDEX index_indicator_alerts_on_user_id_and_active ON public.indicator_alerts USING btree (user_id, active);
+
+
+--
+-- Name: index_indicator_snapshots_on_asset_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_indicator_snapshots_on_asset_id ON public.indicator_snapshots USING btree (asset_id);
+
+
+--
+-- Name: index_indicator_snapshots_on_asset_id_and_spec_key_and_date; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_indicator_snapshots_on_asset_id_and_spec_key_and_date ON public.indicator_snapshots USING btree (asset_id, spec_key, date);
+
+
+--
+-- Name: index_indicator_snapshots_uniqueness; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_indicator_snapshots_uniqueness ON public.indicator_snapshots USING btree (asset_id, date, spec_key);
+
+
+--
+-- Name: index_outbox_events_on_aggregate_type_and_aggregate_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_outbox_events_on_aggregate_type_and_aggregate_id ON public.outbox_events USING btree (aggregate_type, aggregate_id);
+
+
+--
+-- Name: index_outbox_events_unprocessed; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_outbox_events_unprocessed ON public.outbox_events USING btree (created_at) WHERE (processed_at IS NULL);
 
 
 --
@@ -1412,6 +1699,22 @@ ALTER TABLE ONLY public.arena_agents
 
 
 --
+-- Name: asset_sync_attempts fk_rails_1b02ad65f2; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_sync_attempts
+    ADD CONSTRAINT fk_rails_1b02ad65f2 FOREIGN KEY (asset_id) REFERENCES public.assets(id);
+
+
+--
+-- Name: indicator_snapshots fk_rails_2f4aa3dcac; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.indicator_snapshots
+    ADD CONSTRAINT fk_rails_2f4aa3dcac FOREIGN KEY (asset_id) REFERENCES public.assets(id);
+
+
+--
 -- Name: asset_values fk_rails_3046c0b554; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1441,6 +1744,14 @@ ALTER TABLE ONLY public.watchlist_items
 
 ALTER TABLE ONLY public.arena_rounds
     ADD CONSTRAINT fk_rails_4d10d7688b FOREIGN KEY (arena_agent_id) REFERENCES public.arena_agents(id);
+
+
+--
+-- Name: asset_sync_attempts fk_rails_51327c7b91; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_sync_attempts
+    ADD CONSTRAINT fk_rails_51327c7b91 FOREIGN KEY (asset_sync_run_id) REFERENCES public.asset_sync_runs(id);
 
 
 --
@@ -1530,6 +1841,9 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260711000003'),
+('20260711000002'),
+('20260711000001'),
 ('20260709000001'),
 ('20260629000001'),
 ('20260625000001'),

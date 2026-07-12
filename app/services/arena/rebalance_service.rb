@@ -28,16 +28,26 @@ module Arena
     end
 
     def call
-      to_sell, to_buy = plan
+      # One atomic, locked unit of work. The round row lock serializes any
+      # concurrent rebalance of the same round, and the surrounding transaction
+      # makes the whole basket move — every position close, its cash-crediting
+      # trade, each refill buy, and the snapshot — commit together or not at all.
+      # This closes the partial-apply window where a position was marked closed
+      # but its trade (and the cash it returns) was lost to a mid-rebalance
+      # failure. Every service called here reads from the local DB, so no
+      # external I/O is held under the lock.
+      @round.with_lock do
+        to_sell, to_buy = plan
 
-      assets = (to_sell.map(&:asset) + to_buy).uniq(&:id)
-      @prices = ExecutionPricesService.call(asset_ids: assets.map(&:id), on: @on)
-      @rates = Currencies::ConverterService.rates_to("USD", assets.map(&:currency_or_usd).uniq)
+        assets = (to_sell.map(&:asset) + to_buy).uniq(&:id)
+        @prices = ExecutionPricesService.call(asset_ids: assets.map(&:id), on: @on)
+        @rates = Currencies::ConverterService.rates_to("USD", assets.map(&:currency_or_usd).uniq)
 
-      sell(to_sell)
-      buy(to_buy)
+        sell(to_sell)
+        buy(to_buy)
 
-      SnapshotService.call(round: @round, on: @on)
+        SnapshotService.call(round: @round, on: @on)
+      end
     end
 
     private

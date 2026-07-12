@@ -69,6 +69,28 @@ RSpec.describe Arena::RebalanceService do
     end
   end
 
+  context "with a failure booking a trade mid-rebalance" do
+    it "rolls back the position close so no partial state is committed" do
+      described_class.call(round: round, on: Date.current) # opens the initial 5-name book
+      round.reload
+      stock_with_final_close("S6", 300) # strongest momentum → forces a sell + a buy
+
+      open_before = round.positions.status_open.order(:id).pluck(:id)
+      cash_before = round.cash_balance
+      trades_before = round.trades.count
+
+      allow(round).to receive(:record_trade!).and_raise(StandardError, "boom")
+
+      expect { described_class.call(round: round, on: Date.current) }.to raise_error(StandardError, "boom")
+
+      round.reload
+      expect(round.positions.status_open.order(:id).pluck(:id)).to eq(open_before)
+      expect(round.positions.where(status: "closed")).to be_empty
+      expect(round.cash_balance).to eq(cash_before)
+      expect(round.trades.count).to eq(trades_before)
+    end
+  end
+
   context "with the batched price lookup" do
     it "calls ExecutionPricesService once for trading and LatestPricesService once via snapshot valuation" do
       expect(Arena::ExecutionPricesService).to receive(:call).once.and_call_original

@@ -487,6 +487,56 @@ en:
       tabs:
         symbols: "Symbols"
         users: "Users"
+        sync_runs: "Sync Runs"
+    sync_runs:
+      index:
+        title: "Admin Panel - Sync Runs"
+        heading: "Admin Panel"
+        summary:
+          stalled: "Stalled runs"
+          recent_failures: "Recent failures"
+          stale_assets: "Stale assets"
+          stale_hint: "not synced in over 25h"
+        projection:
+          heading: "Indicator projections"
+          snapshots: "Snapshots"
+          through: "Through %{date}"
+          through_none: "No snapshots yet"
+          outbox_pending: "Outbox pending"
+        runs:
+          heading: "Recent sync runs"
+          empty: "No sync runs recorded yet."
+        table:
+          started: "Started"
+          source: "Source"
+          scope: "Scope"
+          status: "Status"
+          progress: "Progress"
+          failures: "Failures"
+        failures:
+          heading: "Recent failures"
+          empty: "No recent failures."
+        stale:
+          heading: "Stale assets (%{count})"
+          empty: "All tracked assets are fresh."
+          never: "Never"
+        all_categories: "All categories"
+        only_synced: "synced only"
+        source_labels:
+          schedule: "Schedule"
+          admin: "Admin"
+      show:
+        title: "Sync Run #%{id}"
+        heading: "Admin Panel"
+        back: "← Back to Sync Runs"
+        attempts_heading: "Asset outcomes"
+        table:
+          symbol: "Symbol"
+          status: "Status"
+          attempts: "Attempts"
+          data_through: "Data through"
+          error: "Error"
+        empty: "No outcomes recorded for this run yet."
 
   homepage:
     hero:

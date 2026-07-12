@@ -1,12 +1,36 @@
+# Job lanes (see app/jobs and docs/adr/0001-market-data-freshness.md):
+#
+#   critical       Stripe webhooks, per-agent Arena round opening — money + time-sensitive.
+#   notifications  Retryable user-facing delivery (indicator alert emails).
+#   arena          Heavy daily Arena orchestration (scoring + row-locked rebalance + settlement across all agents).
+#   imports        Slow external Python market-data I/O (up to 300s per asset).
+#   maintenance    Housekeeping (sitemap, prewarm, queue cleanup).
+#   default        Safety net for anything not explicitly routed.
+#
+# The lanes are split across two worker pools on purpose, sized for the 1GB box.
+# Pool 1 is dedicated to the critical lane alone (Stripe webhooks + money-critical
+# Arena round opening) so it always has a responsive thread. Pool 2 is a single
+# bulk pool serving every other lane — notifications, imports, maintenance,
+# default, and the heavy daily Arena orchestration. The bulk jobs (indicator
+# alert evaluation loading ~500 rows per asset, the per-asset import fan-out each
+# holding a thread for minutes, and the row-locked rebalance/settlement Arena run)
+# may share threads with each other but can never occupy the critical thread, so
+# they cannot delay time-sensitive money/settlement work. Keeping this at two
+# forked processes (each with its own DB connection pool) bounds memory and
+# Postgres connections on the single unmanaged node.
 default: &default
   dispatchers:
     - polling_interval: 1
       batch_size: 500
   workers:
-    - queues: "*"
-      threads: 3
+    - queues: "critical"
+      threads: 1
       processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
       polling_interval: 0.1
+    - queues: "notifications,imports,maintenance,default,arena"
+      threads: <%= ENV.fetch("IMPORT_CONCURRENCY", 2) %>
+      processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
+      polling_interval: 0.5
 
 development:
   dispatchers:

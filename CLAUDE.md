@@ -20,7 +20,7 @@
 - **Services** (`app/services/`): Business logic with `self.call` pattern, organized in domain namespaces (e.g. `Assets::`, `Charts::`, `Currencies::`, `Indicators::`, `Investments::`)
 - **Presenters** (`app/presenters/`): Read-side view models that assemble everything a single controller action's view needs (see Presenter Pattern below)
 - **Models** (`app/models/`): ActiveRecord models and plain Ruby domain objects (value objects, config structs)
-- **Concerns**: Model concerns in `app/models/concerns/`, service concerns in `app/services/concerns/`
+- **Concerns**: Model concerns in `app/models/concerns/`, service concerns in `app/services/concerns/`, job concerns in `app/jobs/concerns/`
 
 ### Service Pattern
 ```ruby
@@ -75,6 +75,7 @@ end
 ## Background Jobs
 - **SolidQueue** (database-backed, runs inside Puma in production via `SOLID_QUEUE_IN_PUMA`)
 - Jobs in `app/jobs/`
+- **Named lanes** (`config/queue.yml`): route every job with `queue_as` — `critical` (money/time-sensitive: Stripe webhooks, Arena round opening), `notifications` (user-facing email), `arena` (heavy daily orchestration), `imports` (slow Python market-data I/O), `maintenance` (housekeeping), or `default`. A dedicated worker pool serves `critical` alone; a bulk pool serves the rest, so the import fan-out and notifications can never delay critical work (see `docs/adr/0001-market-data-freshness.md`)
 - In development, jobs run inline via `:async` adapter — no separate process needed
 
 ## Production (Fly.io)

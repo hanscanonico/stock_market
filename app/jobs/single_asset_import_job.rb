@@ -1,14 +1,23 @@
 # frozen_string_literal: true
 
 class SingleAssetImportJob < ApplicationJob
-  queue_as :default
+  include AssetSyncJob
+
+  queue_as :imports
 
   def perform(symbol, name, category, locale = I18n.default_locale)
     I18n.with_locale(locale) do
       asset = Assets::SingleSyncService.call(symbol: symbol, name: name, category: category)
       broadcast_success(asset)
+      record_sync_success(asset)
+      emit_data_updated_event(asset)
     rescue StandardError => e
+      # Retryable transients bubble up silently for retry_on; surface to the
+      # operator only once retries are exhausted.
+      raise unless final_import_attempt?(e)
+
       broadcast_failure(symbol, name, category, e)
+      record_sync_failure(symbol, category, e)
       raise
     end
   end
