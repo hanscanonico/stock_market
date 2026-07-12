@@ -23,7 +23,7 @@ module Admin
       end
 
       def stale_assets
-        @stale_assets ||= stale_scope.order(last_synced_at: :asc).limit(STALE_ASSETS_LIMIT).to_a
+        @stale_assets ||= stale_scope.order(Arel.sql("last_synced_at ASC NULLS FIRST")).limit(STALE_ASSETS_LIMIT).to_a
       end
 
       def stale_asset_count

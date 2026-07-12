@@ -11,16 +11,16 @@ module Outbox
     BATCH_SIZE = 200
 
     def perform
-      processed = 0
+      attempted = 0
       OutboxEvent.unprocessed.limit(BATCH_SIZE).each do |event|
+        attempted += 1
         handle(event)
-        processed += 1
       rescue StandardError => e
         Rails.logger.error("Outbox::ProcessEventsJob event=#{event.id} failed: #{e.message}")
         Sentry.capture_exception(e, extra: { event_id: event.id }) if Sentry.initialized?
       end
 
-      self.class.perform_later if processed >= BATCH_SIZE
+      self.class.perform_later if attempted >= BATCH_SIZE
     end
 
     private
