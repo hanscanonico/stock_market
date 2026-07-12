@@ -27,10 +27,13 @@ module Indicators
       date = @on || @asset.asset_values.maximum(:date)
       return 0 if date.nil?
 
+      specs = distinct_specs
+      return 0 if specs.empty?
+
       rows = Assets::Value.where(asset_id: @asset.id).trailing(WINDOW)
       return 0 if rows.size < 2
 
-      distinct_specs.count { |spec| project(spec, rows, date) }
+      specs.count { |spec| project(spec, rows, date) }
     end
 
     private

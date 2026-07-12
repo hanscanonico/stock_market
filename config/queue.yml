@@ -6,18 +6,24 @@
 #   maintenance    Housekeeping (sitemap, prewarm, queue cleanup).
 #   default        Safety net for anything not explicitly routed.
 #
-# The lanes are split across two worker pools on purpose: a bulk import fan-out
+# The lanes are split across three worker pools on purpose. A bulk import fan-out
 # (hundreds of jobs, each holding a thread for minutes) must never starve the
-# critical lane. The critical/notifications pool keeps a dedicated thread that
-# imports can never occupy; the imports pool is bounded so it can't consume the
-# whole box. Each pool is its own forked process with its own DB connection pool,
-# so thread counts here don't add pressure to Puma's primary pool.
+# critical lane, and a heavy notifications job (indicator alert evaluation loads
+# ~500 rows per asset) must not delay it either. The critical pool therefore gets
+# its own dedicated worker that neither imports nor notifications can ever occupy;
+# notifications runs in its own pool; the imports pool is bounded so it can't
+# consume the whole box. Each pool is its own forked process with its own DB
+# connection pool, so thread counts here don't add pressure to Puma's primary pool.
 default: &default
   dispatchers:
     - polling_interval: 1
       batch_size: 500
   workers:
-    - queues: "critical,notifications"
+    - queues: "critical"
+      threads: 1
+      processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
+      polling_interval: 0.1
+    - queues: "notifications"
       threads: 1
       processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
       polling_interval: 0.1
