@@ -6,15 +6,16 @@ Directions identified but not yet scheduled. Each section captures what it unloc
 
 ## 1. Indicator Caching (Structural Enabler)
 
-**Status:** Not started  
+**Status:** Write side shipped — read cutover deferred (see `docs/adr/0002-indicator-projection.md`)  
 **Effort:** Low-Med  
 
 Indicators are recomputed on every page load with no caching. Fine for a single chart; a bottleneck the moment you run them across many assets (screener, alerts, backtest). This is a prerequisite for all multi-asset features below.
 
-**What to do:**
-- Cache computed indicator series (e.g. in Redis or a DB table keyed by `asset_id + indicator_kind + params + last_synced_at`)
-- Invalidate on `last_synced_at` change
-- Reuses: existing calculator classes, `AssetValue` history
+The **write side is now built**: `indicator_snapshots` (one row per asset/date/indicator spec) is projected from an `outbox_events` feed on every sync and nightly, computed through the same `SeriesResolverService` the live path uses, and backfilled via `rake indicators:backfill_snapshots`. Only specs referenced by active `IndicatorAlert`s are projected. The alert/screener read path is **intentionally not cut over yet** — that "expand" step is deferred until measured as a hot spot.
+
+**What remains:**
+- Route the alert/screener read path through `indicator_snapshots`, falling back to on-demand computation when a snapshot is missing or lags the asset's latest OHLCV row
+- Reuses: existing calculator classes, `AssetValue` history, the shipped projection pipeline
 
 ---
 
