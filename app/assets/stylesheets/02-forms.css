@@ -302,8 +302,8 @@
 
 .form-notice-success {
   background: var(--positive-tint);
-  border: var(--border-width-1) solid var(--emerald-200);
-  color: var(--emerald-800);
+  border: var(--border-width-1) solid var(--positive-border);
+  color: var(--positive-text);
 }
 
 /* ==========================================

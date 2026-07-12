@@ -2,7 +2,7 @@
 
 module Indicators
   class TemaDataBuilderService < PeriodBuilderBaseService
-    # Keep in sync with --color-tema-* tokens in 00-design-tokens.css
+    # Keep in sync with --color-tema-* tokens in app-tokens.css
     COLORS = {
       20 => "rgb(168, 85, 247)",
       50 => "rgb(52, 211, 153)",

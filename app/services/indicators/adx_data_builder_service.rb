@@ -5,7 +5,7 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    # Keep in sync with --color-adx-* tokens in 00-design-tokens.css
+    # Keep in sync with --color-adx-* tokens in app-tokens.css
     ADX_COLORS = {
       14 => "rgb(59, 130, 246)",
       21 => "rgb(99, 102, 241)",

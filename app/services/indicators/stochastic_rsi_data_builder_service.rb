@@ -5,7 +5,7 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    # Keep in sync with --color-stochastic_rsi-* tokens in 00-design-tokens.css
+    # Keep in sync with --color-stochastic_rsi-* tokens in app-tokens.css
     STOCHASTIC_RSI_COLORS = {
       9 => "rgb(239, 68, 68)",
       14 => "rgb(14, 165, 233)",

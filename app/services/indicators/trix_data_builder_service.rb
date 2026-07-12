@@ -2,7 +2,7 @@
 
 module Indicators
   class TrixDataBuilderService < PeriodBuilderBaseService
-    # Keep in sync with --color-trix-* tokens in 00-design-tokens.css
+    # Keep in sync with --color-trix-* tokens in app-tokens.css
     COLORS = {
       9 => "rgb(251, 130, 44)",
       14 => "rgb(108, 117, 230)",

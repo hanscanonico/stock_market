@@ -2,7 +2,7 @@
 
 module Indicators
   class DemaDataBuilderService < PeriodBuilderBaseService
-    # Keep in sync with --color-dema-* tokens in 00-design-tokens.css
+    # Keep in sync with --color-dema-* tokens in app-tokens.css
     COLORS = {
       20 => "rgb(239, 68, 68)",
       50 => "rgb(234, 88, 12)",

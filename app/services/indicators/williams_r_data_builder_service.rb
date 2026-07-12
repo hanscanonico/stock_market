@@ -2,7 +2,7 @@
 
 module Indicators
   class WilliamsRDataBuilderService < PeriodBuilderBaseService
-    # Keep in sync with --color-williams_r-* tokens in 00-design-tokens.css
+    # Keep in sync with --color-williams_r-* tokens in app-tokens.css
     COLORS = {
       9 => "rgb(239, 68, 68)",
       14 => "rgb(14, 165, 233)",

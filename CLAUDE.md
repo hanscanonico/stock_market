@@ -240,16 +240,21 @@ Complex features often combine tools:
 ## CSS Architecture
 
 ### File Structure (Load Order)
-CSS files in `app/assets/stylesheets/` are numbered for explicit load order:
+CSS files in `app/assets/stylesheets/` are numbered for explicit load order.
+The numbered core (`00`–`05`) is the shared design system, **vendored from
+`~/Projets/design_system`** — improve it here, then port the change back to
+that repo (and vice versa). App-specific styles are never vendored.
 
 | File | Purpose |
 |------|---------|
-| `00-design-tokens.css` | CSS custom properties (colors, spacing, typography, shadows) |
+| `00-tokens-brand.css` | Brand layer: colors, font stacks, wordmark — swap this file to rebrand |
+| `00-tokens-structural.css` | Structural layer: type scale, spacing, radii, shadows, motion, component tokens |
 | `01-buttons.css` | Button styles (base reset lives in `application.css`) |
 | `02-forms.css` | Form elements (inputs, selects, buttons, labels) |
 | `03-layout.css` | Layout utilities (containers, grid, flex, spacing) |
 | `04-components.css` | Small reusable UI components (badges, alerts, spinners) |
 | `05-typography.css` | Typography utilities (font sizes, weights, text transforms) |
+| `app-tokens.css` | App-specific tokens: category colors, chart indicator palette (not vendored) |
 | `*.css` | Component-specific styles (navbar, assets, admin, etc.) |
 
 ### Utility Classes
@@ -295,7 +300,7 @@ CSS files in `app/assets/stylesheets/` are numbered for explicit load order:
 - Domain-specific styling (stock charts, admin tables)
 
 ### Design Tokens
-Always use CSS custom properties from `00-design-tokens.css`:
+Always use CSS custom properties from the token files (`00-tokens-brand.css`, `00-tokens-structural.css`, `app-tokens.css`):
 ```css
 /* Good */
 color: var(--color-text-primary);

@@ -2,7 +2,7 @@
 
 module Indicators
   class WmaDataBuilderService < PeriodBuilderBaseService
-    # Keep in sync with --color-wma-* tokens in 00-design-tokens.css
+    # Keep in sync with --color-wma-* tokens in app-tokens.css
     COLORS = {
       20 => "rgb(139, 92, 246)",
       50 => "rgb(6, 182, 212)",

@@ -2,7 +2,7 @@
 
 module Indicators
   class ChandeMomentumOscillatorDataBuilderService < PeriodBuilderBaseService
-    # Keep in sync with --color-chande_momentum_oscillator-* tokens in 00-design-tokens.css
+    # Keep in sync with --color-chande_momentum_oscillator-* tokens in app-tokens.css
     COLORS = {
       9 => "rgb(250, 204, 21)",
       14 => "rgb(234, 179, 8)",

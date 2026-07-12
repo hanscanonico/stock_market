@@ -2,7 +2,7 @@
 
 module Indicators
   class CciDataBuilderService < PeriodBuilderBaseService
-    # Keep in sync with --color-cci-* tokens in 00-design-tokens.css
+    # Keep in sync with --color-cci-* tokens in app-tokens.css
     COLORS = {
       14 => "rgb(239, 68, 68)",
       20 => "rgb(14, 165, 233)",

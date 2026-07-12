@@ -2,7 +2,7 @@
 
 module Indicators
   class AtrDataBuilderService < PeriodBuilderBaseService
-    # Keep in sync with --color-atr-* tokens in 00-design-tokens.css
+    # Keep in sync with --color-atr-* tokens in app-tokens.css
     COLORS = {
       7 => "rgb(16, 185, 129)",
       14 => "rgb(234, 88, 12)",

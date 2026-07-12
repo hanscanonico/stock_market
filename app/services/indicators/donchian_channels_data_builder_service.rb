@@ -5,7 +5,7 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    # Keep in sync with --color-donchian_channels-* tokens in 00-design-tokens.css
+    # Keep in sync with --color-donchian_channels-* tokens in app-tokens.css
     DC_COLORS = {
       10 => "rgb(239, 68, 68)",
       20 => "rgb(14, 165, 233)",

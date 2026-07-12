@@ -5,7 +5,7 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    # Keep in sync with --color-pivot_points-* tokens in 00-design-tokens.css
+    # Keep in sync with --color-pivot_points-* tokens in app-tokens.css
     LEVEL_COLORS = {
       p: "rgb(107, 114, 128)",
       r1: "rgb(34, 197, 94)",

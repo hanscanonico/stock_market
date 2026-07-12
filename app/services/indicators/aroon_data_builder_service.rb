@@ -5,7 +5,7 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    # Keep in sync with --color-aroon-* tokens in 00-design-tokens.css
+    # Keep in sync with --color-aroon-* tokens in app-tokens.css
     AROON_COLORS = {
       14 => "rgb(239, 68, 68)",
       25 => "rgb(14, 165, 233)",

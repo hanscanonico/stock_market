@@ -69,7 +69,7 @@
   border-color: var(--accent);
 }
 .btn-accent:hover  { background: var(--accent-hover); border-color: var(--accent-hover); }
-.btn-accent:active { background: var(--emerald-700); }
+.btn-accent:active { background: var(--accent-pressed); }
 
 /* Secondary — quiet sans, no border */
 .btn-secondary {
@@ -106,7 +106,7 @@
   border-color: var(--accent);
 }
 .btn-success:hover  { background: var(--accent-hover); border-color: var(--accent-hover); }
-.btn-success:active { background: var(--emerald-700); }
+.btn-success:active { background: var(--accent-pressed); }
 
 /* Danger — terracotta */
 .btn-danger {

@@ -2,7 +2,7 @@
 
 module Indicators
   class HmaDataBuilderService < PeriodBuilderBaseService
-    # Keep in sync with --color-hma-* tokens in 00-design-tokens.css
+    # Keep in sync with --color-hma-* tokens in app-tokens.css
     COLORS = {
       20 => "rgb(236, 72, 153)",
       50 => "rgb(20, 184, 166)",

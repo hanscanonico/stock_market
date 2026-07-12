@@ -52,16 +52,6 @@
 }
 .badge-pro::before { display: none; }
 
-/* Category dots (matches Asset::CATEGORIES) */
-.badge-stock::before            { background: var(--positive); }
-.badge-index::before            { background: var(--category-index); }
-.badge-crypto::before           { background: var(--premium); }
-.badge-foreign_exchange::before { background: var(--info); }
-.badge-commodity::before        { background: var(--category-commodity); }
-.badge-interest_rate::before    { background: var(--ink-muted); }
-.badge-bond::before             { background: var(--ink-faint); }
-.badge-etf::before              { background: var(--accent-hover); }
-
 /* ==========================================
  * ALERTS
  * ========================================== */
@@ -75,8 +65,8 @@
 
 .alert-success {
   background-color: var(--positive-tint);
-  border-color: var(--emerald-200);
-  color: var(--emerald-800);
+  border-color: var(--positive-border);
+  color: var(--positive-text);
 }
 
 .alert-error {

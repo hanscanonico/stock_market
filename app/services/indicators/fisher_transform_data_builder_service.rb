@@ -2,7 +2,7 @@
 
 module Indicators
   class FisherTransformDataBuilderService < PeriodBuilderBaseService
-    # Keep in sync with --color-fisher_transform-* tokens in 00-design-tokens.css
+    # Keep in sync with --color-fisher_transform-* tokens in app-tokens.css
     COLORS = {
       9 => "rgb(239, 68, 68)",
       10 => "rgb(14, 165, 233)",

@@ -1679,3 +1679,17 @@ button.category-pill {
     padding: var(--space-5);
   }
 }
+
+/* ==========================================
+ * CATEGORY BADGE DOTS — taxonomy markers on the design system's .badge
+ * (matches Asset::CATEGORIES)
+ * ========================================== */
+
+.badge-stock::before            { background: var(--positive); }
+.badge-index::before            { background: var(--category-index); }
+.badge-crypto::before           { background: var(--premium); }
+.badge-foreign_exchange::before { background: var(--info); }
+.badge-commodity::before        { background: var(--category-commodity); }
+.badge-interest_rate::before    { background: var(--ink-muted); }
+.badge-bond::before             { background: var(--ink-faint); }
+.badge-etf::before              { background: var(--accent-hover); }
