@@ -47,4 +47,12 @@ RSpec.describe Outbox::ProcessEventsJob, type: :job do
 
     expect { described_class.perform_now }.to have_enqueued_job(described_class)
   end
+
+  it "does not re-enqueue when a full batch makes zero progress" do
+    stub_const("Outbox::ProcessEventsJob::BATCH_SIZE", 1)
+    create(:outbox_event, asset: asset)
+    allow(Indicators::SnapshotProjectionService).to receive(:call).and_raise("boom")
+
+    expect { described_class.perform_now }.not_to have_enqueued_job(described_class)
+  end
 end
