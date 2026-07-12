@@ -24,7 +24,12 @@ class IndicatorSnapshot < ApplicationRecord
         params_digest: spec.params_digest, output: spec.output, spec_key: spec.spec_key,
         value: value, created_at: Time.current, updated_at: Time.current
       },
-      unique_by: :index_indicator_snapshots_uniqueness
+      unique_by: :index_indicator_snapshots_uniqueness,
+      on_duplicate: Arel.sql(
+        "kind = excluded.kind, period = excluded.period, " \
+        "params_digest = excluded.params_digest, output = excluded.output, " \
+        "value = excluded.value, updated_at = excluded.updated_at"
+      )
     )
   end
 end

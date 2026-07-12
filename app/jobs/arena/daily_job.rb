@@ -5,7 +5,7 @@ module Arena
   # agent: open a round if it has none, settle + reopen when its window has
   # ended, otherwise rebalance-if-due and snapshot. Then rank settled cohorts.
   class DailyJob < ApplicationJob
-    queue_as :critical
+    queue_as :arena
 
     def perform
       today = Assets::Value.maximum(:date)

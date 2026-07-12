@@ -7,7 +7,8 @@ require "rails_helper"
 # delivery, so each job's queue is asserted explicitly here.
 RSpec.describe "Job queue routing" do
   {
-    "critical" => [StripeWebhookJob, Arena::DailyJob, Arena::OpenAgentRoundJob],
+    "critical" => [StripeWebhookJob, Arena::OpenAgentRoundJob],
+    "arena" => [Arena::DailyJob],
     "imports" => [DailyAssetUpdateJob, SingleAssetUpdateJob, SingleAssetImportJob],
     "notifications" => [EvaluateIndicatorAlertsJob],
     "maintenance" => [GenerateSitemapJob, DatabasePrewarmJob, Arena::HealthCheckJob, Outbox::ProcessEventsJob]

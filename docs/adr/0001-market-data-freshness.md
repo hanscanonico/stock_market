@@ -22,12 +22,13 @@ beyond `assets.last_synced_at`. Three consequences followed:
 ## Decision
 
 - **Named job lanes** (`config/queue.yml`): `critical`, `notifications`,
-  `imports`, `maintenance`, plus a `default` safety net. Three worker pools: a
-  dedicated `critical` pool that neither imports nor notifications can ever
-  occupy, a separate `notifications` pool, and a bounded
-  `imports,maintenance,default` pool. Each pool is its own forked process with its
-  own DB connection pool, so lane thread counts don't pressure Puma's primary
-  pool.
+  `arena`, `imports`, `maintenance`, plus a `default` safety net. Three worker
+  pools: a dedicated `critical` pool that neither imports, notifications, nor the
+  heavy daily Arena orchestration can ever occupy, a separate `notifications`
+  pool, and a bounded `imports,maintenance,default,arena` pool. The heavy daily
+  Arena run rides the last pool so it cannot monopolize the single critical
+  thread. Each pool is its own forked process with its own DB connection pool, so
+  lane thread counts don't pressure Puma's primary pool.
 - **Retries for transient imports** (`AssetSyncJob` concern): retry
   `PythonScriptRunnerService::Error` with backoff, up to 3 attempts, surfacing a
   failure to the operator only once retries are exhausted.

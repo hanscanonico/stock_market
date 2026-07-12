@@ -1,7 +1,8 @@
 # Job lanes (see app/jobs and docs/adr/0001-market-data-freshness.md):
 #
-#   critical       Stripe webhooks, Arena settlement/opening — money + time-sensitive.
+#   critical       Stripe webhooks, per-agent Arena round opening — money + time-sensitive.
 #   notifications  Retryable user-facing delivery (indicator alert emails).
+#   arena          Heavy daily Arena orchestration (scoring + row-locked rebalance + settlement across all agents).
 #   imports        Slow external Python market-data I/O (up to 300s per asset).
 #   maintenance    Housekeeping (sitemap, prewarm, queue cleanup).
 #   default        Safety net for anything not explicitly routed.
@@ -9,11 +10,15 @@
 # The lanes are split across three worker pools on purpose. A bulk import fan-out
 # (hundreds of jobs, each holding a thread for minutes) must never starve the
 # critical lane, and a heavy notifications job (indicator alert evaluation loads
-# ~500 rows per asset) must not delay it either. The critical pool therefore gets
-# its own dedicated worker that neither imports nor notifications can ever occupy;
-# notifications runs in its own pool; the imports pool is bounded so it can't
-# consume the whole box. Each pool is its own forked process with its own DB
-# connection pool, so thread counts here don't add pressure to Puma's primary pool.
+# ~500 rows per asset) must not delay it either. The heavy daily Arena run
+# (scoring + row-locked rebalance + settlement across every agent) is likewise
+# kept off the single critical thread so it cannot monopolize it — it rides the
+# non-critical imports/maintenance pool. The critical pool therefore gets its own
+# dedicated worker that neither imports, notifications, nor the arena orchestrator
+# can ever occupy; notifications runs in its own pool; the imports pool is bounded
+# so it can't consume the whole box. Each pool is its own forked process with its
+# own DB connection pool, so thread counts here don't add pressure to Puma's
+# primary pool.
 default: &default
   dispatchers:
     - polling_interval: 1
@@ -27,7 +32,7 @@ default: &default
       threads: 1
       processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
       polling_interval: 0.1
-    - queues: "imports,maintenance,default"
+    - queues: "imports,maintenance,default,arena"
       threads: <%= ENV.fetch("IMPORT_CONCURRENCY", 2) %>
       processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
       polling_interval: 0.5

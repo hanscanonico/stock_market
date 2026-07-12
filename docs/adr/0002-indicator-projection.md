@@ -53,6 +53,24 @@ last two snapshots per spec (latest + previous, covering both threshold and
 crossing comparators) with a fall-back to on-demand computation whenever a
 snapshot is missing or its date lags the asset's latest OHLCV row.
 
+## Emission is best-effort after commit, not same-transaction
+
+The `asset_data_updated` event is written **after** the asset-sync transaction
+commits, not inside it. A crash in the gap between the sync commit and the
+outbox insert therefore drops that one event, and the affected asset's snapshot
+stays stale until it is re-projected. This is a deliberate tradeoff, not an
+atomic transactional-outbox guarantee: the emission happens outside the sync
+service's own transaction so a projection concern never widens or aborts a
+market-data write.
+
+Correctness does not depend on every emission landing. The projection is a
+rebuildable derived fact, and three independent paths converge it back to the
+truth: the nightly re-projection reprocesses every asset, `Outbox::ProcessEventsJob`
+drains any events that were written, and `rake indicators:backfill_snapshots`
+rebuilds from scratch on demand. A lost event costs at most one day of staleness
+for one asset, self-healing on the next run — acceptable for a cache that is
+never a source of truth.
+
 ## Consequences
 
 - The foundation and its correctness guarantee exist now; the read cutover is a

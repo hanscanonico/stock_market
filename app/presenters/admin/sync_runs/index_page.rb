@@ -47,7 +47,7 @@ module Admin
       private
 
       def stale_scope
-        Asset.where(last_synced_at: ...STALE_THRESHOLD.ago)
+        Asset.where(last_synced_at: ...STALE_THRESHOLD.ago).or(Asset.where(last_synced_at: nil))
       end
     end
   end
