@@ -23,8 +23,8 @@ namespace :db do
     begin
       # 1. Fetch production DATABASE_URL to extract credentials
       puts "\n→ Fetching production credentials..."
-      db_url = `fly ssh console -a vantageledger -C "printenv DATABASE_URL"`.strip
-      abort("Failed to fetch DATABASE_URL from production") if db_url.empty?
+      db_url = Maintenance::FetchProductionDatabaseUrlService.call
+      abort("Failed to fetch DATABASE_URL from production") if db_url.blank?
       uri = URI.parse(db_url)
       prod_db_name = uri.path.delete_prefix("/")
 
