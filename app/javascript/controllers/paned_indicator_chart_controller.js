@@ -89,6 +89,13 @@ export default class extends Controller {
   }
 
   #createChart(labels, datasets) {
+    // Same guard as stock_chart_controller: if Chart.js never loaded, leave the
+    // pane empty-but-silent instead of throwing "window.Chart is not a constructor".
+    if (typeof window.Chart === "undefined") {
+      console.warn("paned-indicator-chart: Chart.js failed to load; indicator pane unavailable")
+      return
+    }
+
     const stock = this.#stockChart()
     const rightPad = stock?.chartArea ? Math.max(0, stock.width - stock.chartArea.right) : 4
     const { type = "line", yMin, yMax } = this.#config
