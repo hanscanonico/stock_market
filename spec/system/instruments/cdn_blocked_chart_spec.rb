@@ -35,7 +35,9 @@ RSpec.describe "Instrument page front-end dependencies", type: :system, js: true
   after do
     browser = page.driver.browser
     browser.execute_cdp("Network.setBlockedURLs", urls: [])
-    browser.execute_cdp("Page.removeScriptToEvaluateOnNewDocument", identifier: @console_script_id) if @console_script_id
+    if @console_script_id
+      browser.execute_cdp("Page.removeScriptToEvaluateOnNewDocument", identifier: @console_script_id)
+    end
     browser.execute_cdp("Network.disable")
   end
 
@@ -96,8 +98,6 @@ RSpec.describe "Instrument page front-end dependencies", type: :system, js: true
         performance.getEntriesByType("resource")
           .filter((r) => r.name.includes("cdn.jsdelivr.net") && r.responseStatus === 200).length
       JS
-
-      screenshot("cdn-blocked-chart")
     end
   end
 
@@ -143,13 +143,5 @@ RSpec.describe "Instrument page front-end dependencies", type: :system, js: true
 
   def browser_log_messages
     page.evaluate_script("window.__consoleLog || []")
-  end
-
-  # "Blank chart" is a visual symptom, so leave a picture of the rendered chart
-  # behind in tmp/ for anyone re-checking this regression by hand.
-  def screenshot(label)
-    page.execute_script('document.querySelector(".chart-body").scrollIntoView({ block: "center" })')
-    sleep 0.5
-    page.save_screenshot(Rails.root.join("tmp", "#{label}.png"))
   end
 end
