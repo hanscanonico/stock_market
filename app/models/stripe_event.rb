@@ -1,9 +1,12 @@
 # frozen_string_literal: true
 
-# Inbox ledger of Stripe webhook deliveries: one row per event Stripe sent us
-# that we have already applied.
+# Inbox ledger of Stripe webhook deliveries: one row per event we have seen and
+# resolved. Not an applied-events log — resolving an event can mean no-oping on
+# it, because the claim runs before the type dispatch (so an unhandled type is
+# ledgered) and before the `stripe_event_at` watermark check (so an event
+# refused as stale is ledgered too).
 class StripeEvent < ApplicationRecord
-  # Claims an event for processing, returning nil when it has been applied
+  # Claims an event for processing, returning nil when it has been resolved
   # before so at-least-once delivery collapses into exactly-once handling.
   #
   # Must run inside the transaction that applies the event: the claim and the

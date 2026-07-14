@@ -14,7 +14,11 @@ module Billing
   #     about, never through the customer, which outlives the subscription.
   #
   # The ledger claim and the state change share one transaction, so a handler
-  # that raises leaves the event unclaimed and redeliverable.
+  # that raises leaves no half-applied state: the claim rolls back with it and a
+  # later attempt reprocesses the event cleanly. That later attempt can only come
+  # from StripeWebhookJob's retry policy — Stripe itself will not redeliver,
+  # since StripeWebhooksController acks the delivery as soon as the job is
+  # enqueued.
   class SubscriptionHandlerService
     def self.call(event)
       new(event).call
