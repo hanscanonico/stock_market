@@ -10,3 +10,12 @@ updates:
   schedule:
     interval: daily
   open-pull-requests-limit: 20
+# package.json is a version manifest for the self-hosted JS in vendor/javascript/
+# (nothing is npm-installed). Dependabot bumps the pins here; vendor-sync.yml then
+# re-downloads the matching files onto the PR. See bin/vendor_js.
+- package-ecosystem: npm
+  directory: "/"
+  schedule:
+    interval: weekly
+  versioning-strategy: increase
+  open-pull-requests-limit: 5

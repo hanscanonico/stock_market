@@ -1,0 +1,44 @@
+name: Vendor sync
+
+# Dependabot only bumps package.json, a version manifest for the self-hosted JS
+# in vendor/javascript/ (nothing is npm-installed). This workflow materialises
+# the bump: it re-downloads the vendored files at the new pinned versions and
+# pushes them onto the same PR so the drift check in CI can go green.
+on:
+  pull_request:
+    paths:
+    - package.json
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    # Only Dependabot's manifest bumps need re-vendoring; a human editing
+    # package.json runs bin/vendor_js sync locally.
+    if: github.actor == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        ref: ${{ github.head_ref }}
+        # A push made with the default GITHUB_TOKEN does not trigger further
+        # workflows, so CI would never re-run on the synced commit and
+        # auto-merge would never fire. Push with a PAT stored as a *Dependabot*
+        # secret (Dependabot-triggered runs cannot read Actions secrets).
+        token: ${{ secrets.VENDOR_SYNC_TOKEN }}
+    - uses: ruby/setup-ruby@v1
+      with:
+        ruby-version: .ruby-version
+    - name: Re-vendor pinned versions
+      run: ruby bin/vendor_js sync
+    - name: Commit and push if anything changed
+      run: |
+        if git diff --quiet; then
+          echo "Vendored files already match the manifest."
+          exit 0
+        fi
+        git config user.name "vendor-sync[bot]"
+        git config user.email "vendor-sync-bot@users.noreply.github.com"
+        git commit -am "Re-vendor JS to match package.json bump"
+        git push

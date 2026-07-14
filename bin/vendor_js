@@ -1,0 +1,110 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Keeps the self-hosted front-end libraries in vendor/javascript/ (and
+# tom-select's stylesheet) in lockstep with the versions pinned in package.json,
+# the manifest Dependabot bumps. The chart stack needs the UMD/global builds
+# (window.Chart, window.Hammer, and a plugin that self-registers against Chart),
+# so never re-pin these with `bin/importmap pin --download` - that fetches ESM
+# builds from JSPM and silently breaks the chart.
+#
+#   bin/vendor_js sync    # download every pinned version into place
+#   bin/vendor_js check   # exit 1 if any vendored file differs from its pin
+
+require "json"
+require "open-uri"
+require "openssl"
+require "net/http"
+
+ROOT = File.expand_path("..", __dir__)
+
+# package => { local path => dist path on cdn.jsdelivr.net }
+SOURCES = {
+  "chart.js" => {
+    "vendor/javascript/chart.js.js" => "dist/chart.umd.js"
+  },
+  "chartjs-plugin-zoom" => {
+    "vendor/javascript/chartjs-plugin-zoom.js" => "dist/chartjs-plugin-zoom.min.js"
+  },
+  "hammerjs" => {
+    "vendor/javascript/hammerjs.js" => "hammer.min.js"
+  },
+  "tom-select" => {
+    "vendor/javascript/tom-select.js" => "dist/esm/tom-select.complete.js",
+    "app/assets/stylesheets/tom-select.min.css" => "dist/css/tom-select.min.css"
+  }
+}.freeze
+
+mode = ARGV.first
+abort "usage: bin/vendor_js sync|check" unless %w[sync check].include?(mode)
+
+pinned = JSON.parse(File.read(File.join(ROOT, "package.json"))).fetch("dependencies")
+missing_sources = SOURCES.keys - pinned.keys
+abort "bin/vendor_js: SOURCES has no package.json entry for #{missing_sources.join(', ')}" unless missing_sources.empty?
+
+importmap_path = File.join(ROOT, "config/importmap.rb")
+importmap = File.read(importmap_path)
+drift = []
+
+MAX_ATTEMPTS = 3
+TRANSIENT_ERRORS = [
+  SocketError, Net::OpenTimeout, Net::ReadTimeout, EOFError, OpenSSL::SSL::SSLError,
+  Errno::ECONNRESET, Errno::ECONNREFUSED, Errno::EPIPE
+].freeze
+
+def fetch(url)
+  attempts = 0
+  begin
+    attempts += 1
+    URI.parse(url).open(open_timeout: 10, read_timeout: 10, &:read).force_encoding(Encoding::BINARY)
+  rescue OpenURI::HTTPError => e
+    status = e.io.status.first.to_i
+    abort "bin/vendor_js: failed to download #{url} (#{e.message})" unless status == 429 || status >= 500
+
+    abort_after_retries(url, e, attempts) if attempts >= MAX_ATTEMPTS
+    sleep(attempts)
+    retry
+  rescue *TRANSIENT_ERRORS => e
+    abort_after_retries(url, e, attempts) if attempts >= MAX_ATTEMPTS
+
+    sleep(attempts)
+    retry
+  end
+end
+
+def abort_after_retries(url, error, attempts)
+  abort "bin/vendor_js: failed to download #{url} after #{attempts} attempts (#{error.message})"
+end
+
+pinned.each do |package, version|
+  SOURCES.fetch(package) { abort "bin/vendor_js: no vendored files mapped for #{package}" }.each do |local, dist|
+    url = "https://cdn.jsdelivr.net/npm/#{package}@#{version}/#{dist}"
+    remote = fetch(url)
+    file = File.join(ROOT, local)
+    next if File.exist?(file) && File.binread(file) == remote
+
+    drift << "#{local} does not match #{package}@#{version}"
+    File.binwrite(file, remote) if mode == "sync"
+  end
+
+  next unless mode == "sync"
+
+  # Keep the `# @version` comment (what `bin/importmap outdated`/`audit` read) in
+  # step with the manifest.
+  pin_pattern = /^(pin "#{Regexp.escape(package)}").*? # @[\w.-]+$/
+  unless importmap.match?(pin_pattern)
+    abort "bin/vendor_js: no '# @version' pin comment found for #{package} in config/importmap.rb"
+  end
+
+  importmap = importmap.sub(pin_pattern, "\\1 # @#{version}")
+end
+
+File.write(importmap_path, importmap) if mode == "sync"
+
+if mode == "check"
+  abort "Vendored files out of sync with package.json:\n  #{drift.join("\n  ")}" unless drift.empty?
+
+  puts "Vendored files match package.json."
+else
+  puts drift.empty? ? "Already in sync." : "Re-vendored:\n  #{drift.join("\n  ")}"
+end

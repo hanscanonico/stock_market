@@ -38,6 +38,14 @@ jobs:
       - name: Scan for security vulnerabilities in JavaScript dependencies
         run: bin/importmap audit
 
+      # Keystone of the vendored-JS update flow: fails on any head where
+      # vendor/javascript/ does not match package.json, so a Dependabot
+      # manifest-only bump can never be auto-merged before vendor-sync.yml has
+      # re-downloaded the files. Also catches a human editing the manifest
+      # without running bin/vendor_js sync.
+      - name: Vendored JS matches package.json
+        run: ruby bin/vendor_js check
+
   lint:
     runs-on: ubuntu-latest
     steps:
