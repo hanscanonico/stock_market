@@ -3,10 +3,12 @@
 
 # Keeps the self-hosted front-end libraries in vendor/javascript/ (and
 # tom-select's stylesheet) in lockstep with the versions pinned in package.json,
-# the manifest Dependabot bumps. The chart stack needs the UMD/global builds
-# (window.Chart, window.Hammer, and a plugin that self-registers against Chart),
-# so never re-pin these with `bin/importmap pin --download` - that fetches ESM
-# builds from JSPM and silently breaks the chart.
+# the manifest Dependabot bumps. Every library here is vendored as its
+# UMD/global build (window.Chart, window.Hammer, window.TomSelect, and a plugin
+# that self-registers against Chart), because those are the only builds that
+# bundle their own dependencies instead of fetching them at runtime. Never
+# re-pin these with `bin/importmap pin --download` - that fetches ESM builds
+# from JSPM and silently breaks the chart.
 #
 #   bin/vendor_js sync    # download every pinned version into place
 #   bin/vendor_js check   # exit 1 if any vendored file differs from its pin
@@ -29,8 +31,12 @@ SOURCES = {
   "hammerjs" => {
     "vendor/javascript/hammerjs.js" => "hammer.min.js"
   },
+  # dist/esm/ is unbundled: its entry only re-exports ./tom-select.js and
+  # ./plugins/*, and jsdelivr's bundled "+esm" build externalises @orchidjs/*
+  # back to CDN URLs. Both reach the network at runtime, which is the exact
+  # failure this vendoring exists to prevent, so take the self-contained UMD.
   "tom-select" => {
-    "vendor/javascript/tom-select.js" => "dist/esm/tom-select.complete.js",
+    "vendor/javascript/tom-select.js" => "dist/js/tom-select.complete.js",
     "app/assets/stylesheets/tom-select.min.css" => "dist/css/tom-select.min.css"
   }
 }.freeze
