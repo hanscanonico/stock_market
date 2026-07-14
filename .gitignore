@@ -42,6 +42,10 @@
 
 /config/credentials/production.key
 
+# package.json is a version manifest for the self-hosted JS in vendor/javascript/
+# (see bin/vendor_js); nothing is ever installed, so there must be no node_modules.
+/node_modules/
+
 # Python
 __pycache__/
 *.pyc
