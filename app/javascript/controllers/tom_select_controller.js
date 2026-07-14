@@ -1,9 +1,10 @@
 import { Controller } from "@hotwired/stimulus"
-import TomSelect from "tom-select"
+// The UMD bundle self-registers window.TomSelect and exports no default.
+import "tom-select"
 
 export default class extends Controller {
   connect() {
-    this.tomSelect = new TomSelect(this.element, {
+    this.tomSelect = new window.TomSelect(this.element, {
       create: false,
       allowEmptyOption: true,
       maxOptions: null
