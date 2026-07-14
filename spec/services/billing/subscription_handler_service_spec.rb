@@ -252,7 +252,7 @@ RSpec.describe Billing::SubscriptionHandlerService do
     end
 
     context "with a handler that raises" do
-      it "leaves the event redeliverable" do
+      it "rolls the ledger claim back with the transaction" do
         event = build_event("customer.subscription.deleted", { id: user.stripe_subscription_id })
         allow(User).to receive(:find_by).and_raise(ActiveRecord::StatementInvalid)
 

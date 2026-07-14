@@ -5,7 +5,8 @@ class CreateStripeEvents < ActiveRecord::Migration[8.1]
     # Inbox ledger for Stripe webhook deliveries. Stripe guarantees at-least-once
     # delivery, so a row here is what collapses a redelivery into a no-op. The
     # claim is written in the same transaction as the state change it authorizes,
-    # so a handler that raises rolls the claim back and the event stays redeliverable.
+    # so a handler that raises leaves no half-applied state and any later attempt
+    # re-claims and re-applies cleanly.
     create_table :stripe_events do |t|
       t.string :stripe_event_id, null: false
       t.string :event_type, null: false

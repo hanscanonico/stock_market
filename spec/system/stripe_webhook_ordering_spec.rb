@@ -29,8 +29,9 @@ RSpec.describe "Stripe webhook ordering", type: :system do
 
   def post_webhook(event)
     payload = event.to_json
+    timestamp = Time.current
     header = Stripe::Webhook::Signature.generate_header(
-      Time.current, Stripe::Webhook::Signature.compute_signature(Time.current, payload, webhook_secret)
+      timestamp, Stripe::Webhook::Signature.compute_signature(timestamp, payload, webhook_secret)
     )
     uri = URI("http://#{Capybara.server_host}:#{Capybara.server_port}/stripe/webhooks")
     Net::HTTP.post(uri, payload, "Content-Type" => "application/json", "Stripe-Signature" => header)
