@@ -19,7 +19,6 @@ module AssetImporters
       super
     end
 
-    # Alias for backward compatibility
     alias import call
 
     private
@@ -126,7 +125,6 @@ module AssetImporters
     end
 
     def build_attributes_from_row(row)
-      # Default values for optional fields
       attributes = {
         dividends: 0.0,
         stock_splits: 0.0

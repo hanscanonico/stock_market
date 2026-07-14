@@ -12,7 +12,6 @@ module AssetImporters
       @import_stats = { imported: 0, skipped: 0, errors: 0 }
     end
 
-    # Main entry point - standardized to use `call` instead of `import`
     def call
       create_or_find_asset
       process_data
@@ -20,7 +19,6 @@ module AssetImporters
       { asset: @asset, import_stats: @import_stats }
     end
 
-    # Alias for backward compatibility
     alias import call
 
     private
@@ -60,18 +58,15 @@ module AssetImporters
     def create_asset_value(attributes)
       date = attributes[:date]
 
-      # Check for existing record
       existing_record = @asset.asset_values.find_by(date: date)
       if existing_record
         @import_stats[:skipped] += 1
         return nil
       end
 
-      # Create new record
       asset_value = @asset.asset_values.create!(attributes)
       @import_stats[:imported] += 1
 
-      # Progress indicator
       if (@import_stats[:imported] % 1000).zero?
         Rails.logger.debug do
           "Imported #{@import_stats[:imported]} records..."

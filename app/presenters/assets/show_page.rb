@@ -25,8 +25,6 @@ module Assets
       build!
     end
 
-    # --- Daily delta presentation (keeps arrow/sign ternaries out of the view) ---
-
     def delta_css_class
       asset_change_positive ? "is-positive" : "is-negative"
     end
@@ -49,14 +47,10 @@ module Assets
       end
     end
 
-    # --- Returns-strip cell presentation ---
-
     def returns_cell_css_class(value)
       value >= 0 ? "pos" : "neg"
     end
 
-    # "%+.2f" forces a leading "+" on non-negative values; negatives already
-    # carry their own "-", matching the previous `value >= 0 ? '+' : ''` logic.
     def formatted_return(value)
       format("%+.2f%%", value)
     end

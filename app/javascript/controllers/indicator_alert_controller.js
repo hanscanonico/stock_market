@@ -36,7 +36,6 @@ export default class extends Controller {
   }
 
   kindChanged() {
-    // Clear saved values when the user picks a different indicator
     this.savedPeriodValue = ""
     this.savedOutputValue = ""
     this.#syncKind()
@@ -96,7 +95,6 @@ export default class extends Controller {
   // stays hidden but the select still submits its value (hidden div ≠ disabled).
   #populateOutputs(config, select, field, savedValue = "") {
     const outputs = config?.outputs || []
-    // Show the picker only when the user has a real choice (>1 output)
     field.hidden = outputs.length <= 1
 
     select.replaceChildren()

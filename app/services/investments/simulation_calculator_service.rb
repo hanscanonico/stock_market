@@ -46,7 +46,8 @@ module Investments
     def asset_values_available?
       return false unless @asset
 
-      # Use count to avoid triggering abstract class table access
+      # Read the counter cache rather than the association: Assets::Value is
+      # abstract and querying it directly hits no table.
       @asset.asset_values_count.to_i.positive?
     end
 
@@ -81,7 +82,6 @@ module Investments
       @total_shares ||= investment_dates.sum { |date| calculate_shares_for_price(price_for_date(date)) }.round(6)
     end
 
-    # Preload stock values to avoid N+1 queries
     def asset_values_by_date
       @asset_values_by_date ||= @asset.asset_values
                                       .on_or_before(@end_date)
@@ -89,17 +89,14 @@ module Investments
                                       .index_by(&:date)
     end
 
-    # Returns an array of all stock values sorted by date for fallback lookups
     def asset_values_sorted
       @asset_values_sorted ||= asset_values_by_date.values.sort_by(&:date)
     end
 
     def price_for_date(date)
-      # First try exact date match from preloaded data
-
       return asset_values_by_date[date].close if asset_values_by_date[date]
 
-      # Fall back to closest date before using binary search on sorted array
+      # Non-trading days (weekends/holidays) fall back to the last close before them.
       closest = asset_values_sorted.reverse.find { |sv| sv.date <= date }
       closest&.close
     end

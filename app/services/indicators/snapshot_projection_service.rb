@@ -22,7 +22,6 @@ module Indicators
       @on = on
     end
 
-    # Returns the number of snapshots written.
     def call
       date = @on || @asset.asset_values.maximum(:date)
       return 0 if date.nil?
@@ -44,8 +43,6 @@ module Indicators
                     .compact.uniq
     end
 
-    # Returns the upsert result (truthy) when a snapshot was written, or nil when
-    # the spec produced no value — so the caller can count writes.
     def project(spec, rows, date)
       value = latest_value(spec, rows)
       return if value.nil?

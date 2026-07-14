@@ -16,8 +16,6 @@ module Investments
       @ability = ability
     end
 
-    # --- Parsed inputs ---
-
     def amount
       @amount ||= @params[:amount].presence&.to_f
     end
@@ -59,8 +57,6 @@ module Investments
       asset_symbol.present? && amount.present? && start_date.present?
     end
 
-    # --- Loaded records ---
-
     def assets
       @assets ||= Asset.order(:name)
     end
@@ -76,8 +72,6 @@ module Investments
 
       @comparison_asset = comparison_asset_symbol.present? ? Asset.find_by_symbol(comparison_asset_symbol) : nil
     end
-
-    # --- Simulation + chart ---
 
     def result
       return @result if defined?(@result)

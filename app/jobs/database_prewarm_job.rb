@@ -4,14 +4,11 @@ class DatabasePrewarmJob < ApplicationJob
   queue_as :maintenance
 
   def perform
-    # Index page (ordered by symbol) + show/simulation dropdowns (ordered by name)
+    # Orderings/ranges below mirror what the index page, the show/simulation
+    # dropdowns, the category tabs, and the guest history default actually query.
     Asset.order(:symbol).load
     Asset.order(:name).load
-
-    # Index page category filter tabs
     Asset::CATEGORIES.each { |category| Asset.by_type(category).load }
-
-    # Guest default: 1 year of history (up from 30 days)
     Assets::Value.where(date: 1.year.ago.to_date..).load
 
     Rails.logger.info("[DatabasePrewarmJob] Pre-warm complete")

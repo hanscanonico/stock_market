@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
 class User < ApplicationRecord
-  # Include default devise modules. Others available are:
-  # :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable, :confirmable,
          :lockable, :timeoutable
@@ -21,8 +19,6 @@ class User < ApplicationRecord
   has_many :arena_agents, class_name: "Arena::Agent", dependent: :destroy
   has_one :layout_preference, class_name: "UserLayoutPreference", dependent: :destroy
 
-  # The user's reorderable asset-block order, reconciled with the canonical
-  # default. Falls back to the default order when no preference is saved yet.
   def ordered_block_keys
     layout_preference&.ordered_keys || UserLayoutPreference::DEFAULT_BLOCK_ORDER
   end

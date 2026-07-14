@@ -1,5 +1,3 @@
-// frozen_string_literal: true
-
 import { Controller } from "@hotwired/stimulus"
 import TomSelect from "tom-select"
 

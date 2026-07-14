@@ -231,6 +231,24 @@ Complex features often combine tools:
 - **Live notifications**: ActionCable broadcast → `turbo_stream.append` to notification list
 - **Inline edit**: Turbo Frame wrapping both display and form views
 
+## Comments
+Comments are a last resort, not a default. The codebase should read cleanly without them: prefer a better name, a smaller method, or an extracted object over a comment that explains a mess.
+
+**Write a comment only when it carries information the code cannot:**
+- A non-obvious constraint or invariant (`must exceed FULL_IMPORT_TIMEOUT or the semaphore expires mid-import`)
+- A cross-file coupling the reader would otherwise miss (`keep in sync with --color-rsi-* in app-tokens.css`)
+- A deliberate choice that looks like a bug (`population variance (÷N), not sample — standard for Bollinger Bands`)
+- A domain fact with no home in the code (a formula's source, a provider quirk)
+
+**Never write a comment that:**
+- Restates the next line (`# Create new record` above `Model.create!`)
+- Labels an obvious step (`# Progress indicator`, `# Default values`)
+- Divides a file into sections (`# --- Parsed inputs ---`) — that's a signal the class does too much
+- Talks to the reviewer or narrates history (`# Alias for backward compatibility`, `# matching the previous ternary`, `# standardized to use call`) — that belongs in the commit message or PR, not the file
+- Documents a self-evident signature (`# Returns the number of snapshots written` above `def call` returning a count)
+
+Class-level docs are welcome where they explain *why the object exists* and how it fits the system — not where they paraphrase the class name. Keep them to a few lines.
+
 ## Important Notes
 - **Strong Parameters** strictly enforced - never use `permit!`
 - **Frozen string literals** in all files

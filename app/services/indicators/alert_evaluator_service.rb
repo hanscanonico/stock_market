@@ -33,7 +33,6 @@ module Indicators
 
     def right_series
       if @alert.threshold.present?
-        # constant series aligned to asset_values length
         Array.new(@asset_values.size, @alert.threshold.to_f)
       else
         resolve_series(
