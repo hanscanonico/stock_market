@@ -38,4 +38,51 @@ RSpec.describe StripeWebhookJob, type: :job do
 
     expect(Billing::SubscriptionHandlerService).not_to have_received(:call)
   end
+
+  describe "retry policy" do
+    let(:event_json) do
+      JSON.generate({ id: "evt_test", type: "customer.subscription.updated", data: { object: {} } })
+    end
+
+    around do |example|
+      previous_adapter = ActiveJob::Base.queue_adapter
+      ActiveJob::Base.queue_adapter = :test
+      example.run
+      ActiveJob::Base.queue_adapter = previous_adapter
+    end
+
+    described_class::RETRYABLE_INFRASTRUCTURE_ERRORS.each do |error_class|
+      it "retries #{error_class} instead of dropping the event" do
+        allow(Billing::SubscriptionHandlerService).to receive(:call).and_raise(error_class)
+
+        expect { described_class.perform_now(event_json) }.not_to raise_error
+        expect(described_class).to have_been_enqueued
+      end
+    end
+
+    it "does not retry a validation error" do
+      allow(Billing::SubscriptionHandlerService).to receive(:call).and_raise(ActiveRecord::RecordInvalid)
+
+      expect { described_class.perform_now(event_json) }.to raise_error(ActiveRecord::RecordInvalid)
+      expect(described_class).not_to have_been_enqueued
+    end
+
+    it "does not retry an arbitrary SQL error" do
+      allow(Billing::SubscriptionHandlerService).to receive(:call).and_raise(ActiveRecord::StatementInvalid)
+
+      expect { described_class.perform_now(event_json) }.to raise_error(ActiveRecord::StatementInvalid)
+      expect(described_class).not_to have_been_enqueued
+    end
+
+    it "gives up after the configured number of attempts" do
+      allow(Billing::SubscriptionHandlerService).to receive(:call).and_raise(ActiveRecord::ConnectionFailed)
+
+      job = described_class.new(event_json)
+      retry_key = described_class::RETRYABLE_INFRASTRUCTURE_ERRORS.to_s
+      job.exception_executions = { retry_key => described_class::MAX_ATTEMPTS - 1 }
+
+      expect { job.perform_now }.to raise_error(ActiveRecord::ConnectionFailed)
+      expect(described_class).not_to have_been_enqueued
+    end
+  end
 end

@@ -777,6 +777,39 @@ ALTER SEQUENCE public.stocks_id_seq OWNED BY public.stocks.id;
 
 
 --
+-- Name: stripe_events; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.stripe_events (
+    id bigint NOT NULL,
+    stripe_event_id character varying NOT NULL,
+    event_type character varying NOT NULL,
+    event_created_at timestamp(6) without time zone NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: stripe_events_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.stripe_events_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: stripe_events_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.stripe_events_id_seq OWNED BY public.stripe_events.id;
+
+
+--
 -- Name: user_chart_preferences; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -865,7 +898,8 @@ CREATE TABLE public.users (
     subscription_status character varying,
     failed_attempts integer DEFAULT 0 NOT NULL,
     unlock_token character varying,
-    locked_at timestamp(6) without time zone
+    locked_at timestamp(6) without time zone,
+    stripe_event_at timestamp(6) without time zone
 );
 
 
@@ -1065,6 +1099,13 @@ ALTER TABLE ONLY public.screener_usages ALTER COLUMN id SET DEFAULT nextval('pub
 --
 
 ALTER TABLE ONLY public.stocks ALTER COLUMN id SET DEFAULT nextval('public.stocks_id_seq'::regclass);
+
+
+--
+-- Name: stripe_events id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.stripe_events ALTER COLUMN id SET DEFAULT nextval('public.stripe_events_id_seq'::regclass);
 
 
 --
@@ -1277,6 +1318,14 @@ ALTER TABLE ONLY public.screener_usages
 
 ALTER TABLE ONLY public.stocks
     ADD CONSTRAINT stocks_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: stripe_events stripe_events_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.stripe_events
+    ADD CONSTRAINT stripe_events_pkey PRIMARY KEY (id);
 
 
 --
@@ -1592,6 +1641,13 @@ CREATE UNIQUE INDEX index_screener_usages_on_user_id_and_scan_date_and_fingerpri
 
 
 --
+-- Name: index_stripe_events_on_stripe_event_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_stripe_events_on_stripe_event_id ON public.stripe_events USING btree (stripe_event_id);
+
+
+--
 -- Name: index_user_chart_preferences_on_asset_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1841,6 +1897,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260714000001'),
 ('20260711000003'),
 ('20260711000002'),
 ('20260711000001'),
