@@ -37,28 +37,50 @@ mode = ARGV.first
 abort "usage: bin/vendor_js sync|check" unless %w[sync check].include?(mode)
 
 pinned = JSON.parse(File.read(File.join(ROOT, "package.json"))).fetch("dependencies")
+missing_sources = SOURCES.keys - pinned.keys
+abort "bin/vendor_js: SOURCES has no package.json entry for #{missing_sources.join(', ')}" unless missing_sources.empty?
+
 importmap_path = File.join(ROOT, "config/importmap.rb")
+importmap = File.read(importmap_path)
 drift = []
+
+MAX_ATTEMPTS = 3
+
+def fetch(url)
+  attempts = 0
+  begin
+    attempts += 1
+    URI.parse(url).open(open_timeout: 10, read_timeout: 10, &:read).force_encoding(Encoding::BINARY)
+  rescue OpenURI::HTTPError, SocketError, Net::OpenTimeout, Net::ReadTimeout => e
+    retry if attempts < MAX_ATTEMPTS
+    abort "bin/vendor_js: failed to download #{url} after #{MAX_ATTEMPTS} attempts (#{e.message})"
+  end
+end
 
 pinned.each do |package, version|
   SOURCES.fetch(package) { abort "bin/vendor_js: no vendored files mapped for #{package}" }.each do |local, dist|
     url = "https://cdn.jsdelivr.net/npm/#{package}@#{version}/#{dist}"
-    remote = URI.parse(url).open(&:read)
+    remote = fetch(url)
     file = File.join(ROOT, local)
-    next if File.exist?(file) && File.read(file) == remote
+    next if File.exist?(file) && File.binread(file) == remote
 
     drift << "#{local} does not match #{package}@#{version}"
-    File.write(file, remote) if mode == "sync"
+    File.binwrite(file, remote) if mode == "sync"
   end
 
   next unless mode == "sync"
 
   # Keep the `# @version` comment (what `bin/importmap outdated`/`audit` read) in
   # step with the manifest.
-  importmap = File.read(importmap_path)
-  updated = importmap.sub(/^(pin "#{Regexp.escape(package)}").*? # @[\w.-]+$/, "\\1 # @#{version}")
-  File.write(importmap_path, updated) unless updated == importmap
+  pin_pattern = /^(pin "#{Regexp.escape(package)}").*? # @[\w.-]+$/
+  unless importmap.match?(pin_pattern)
+    abort "bin/vendor_js: no '# @version' pin comment found for #{package} in config/importmap.rb"
+  end
+
+  importmap = importmap.sub(pin_pattern, "\\1 # @#{version}")
 end
+
+File.write(importmap_path, importmap) if mode == "sync"
 
 if mode == "check"
   abort "Vendored files out of sync with package.json:\n  #{drift.join("\n  ")}" unless drift.empty?

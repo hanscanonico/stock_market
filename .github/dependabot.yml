@@ -19,15 +19,3 @@ updates:
     interval: weekly
   versioning-strategy: increase
   open-pull-requests-limit: 5
-  groups:
-    # chart.js, its zoom plugin, and hammerjs are one compatibility unit. Group
-    # only minor/patch: the auto-merge title guard can't parse a group's PR
-    # title, so majors must arrive as individual PRs to stay gated.
-    chartjs:
-      patterns:
-      - "chart.js"
-      - "chartjs-plugin-zoom"
-      - "hammerjs"
-      update-types:
-      - "minor"
-      - "patch"
