@@ -32,11 +32,19 @@ commit had already gone red.
   event id with `ON CONFLICT DO NOTHING` (chosen over an `exists?` check so two
   racing deliveries resolve in Postgres rather than both passing the check). The
   claim runs **inside the transaction that applies the event**, so a handler that
-  raises rolls the claim back with it and leaves the event redeliverable.
+  raises rolls the claim back with it: a failed attempt leaves no half-applied
+  state, and any later attempt re-claims and re-applies cleanly.
 - **A per-user watermark refuses superseded events.** `stripe_event_at` records
   the newest applied event's timestamp; a strictly older event is ignored. Only
   *strictly* older — Stripe timestamps are second-granular, so two events in the
   same second must keep their delivery order.
+- **Retry is ActiveJob's job, and only for infrastructure.** Stripe never
+  redelivers: `StripeWebhooksController` acks with `head :ok` as soon as the job
+  is enqueued, so `StripeWebhookJob` — not the HTTP request — is the durable
+  boundary. It retries `RETRYABLE_INFRASTRUCTURE_ERRORS` only. An application
+  error such as `RecordInvalid` is a bug and must stay visible in failed
+  executions rather than be retried into silence. ADR-0001 records why
+  `ApplicationJob` alone (`ActiveRecord::Deadlocked`) was not enough.
 - **Deploy is gated on CI for the same commit.** The deploy job moved into
   `ci.yml` behind `needs: [scan_ruby, scan_js, lint, test, coverage]` and an
   `if` guard for push-to-`master`. `needs` was chosen over a `workflow_run`
@@ -65,5 +73,9 @@ entitlement *through the customer* was.
   `invoice.parent.subscription_details.subscription`: Stripe's Basil API version
   (2025-03-31) moved the pointer, and this app does not pin `api_version`, so the
   account's dashboard default decides the shape.
+- `stripe_events` grows without bound: there is no retention or pruning yet.
+  Deliberately deferred — the table only needs rows recent enough to cover
+  Stripe's retry window, and volume is low while `HANDLED_EVENTS` stays at four.
+  Worth a periodic cleanup before that changes.
 - Deploys now wait ~3–4 minutes for the test matrix instead of racing it. An
   accepted tradeoff.
