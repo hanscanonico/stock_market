@@ -20,6 +20,7 @@ export default class extends Controller {
 
   #chart = null
   #chartJsLoad = null
+  #latestRequest = 0
   #zoomHandler = null
   #resetHandler = null
   #datasetsHandler = null
@@ -75,13 +76,20 @@ export default class extends Controller {
     return true
   }
 
+  // The empty branch hides synchronously while the rest awaits Chart.js, so a
+  // later event can otherwise be overtaken by an earlier one still mid-fetch.
+  // Every invocation claims a sequence number and bails once superseded, leaving
+  // the pane reflecting the most recent event.
   async #handleDatasetsChanged({ detail: { datasets } }) {
+    const request = ++this.#latestRequest
+
     if (datasets.length === 0) {
       this.element.hidden = true
       return
     }
     if (!(await this.#chartJsLoad)) return
     if (!this.element.isConnected) return
+    if (request !== this.#latestRequest) return
 
     this.#replaceDatasets(datasets)
   }
@@ -115,9 +123,6 @@ export default class extends Controller {
   }
 
   #createChart(labels, datasets) {
-    // Chart.js throws "Canvas is already in use" if a live chart still owns it.
-    if (this.#chart) this.#chart.destroy()
-
     const stock = this.#stockChart()
     const rightPad = stock?.chartArea ? Math.max(0, stock.width - stock.chartArea.right) : 4
     const { type = "line", yMin, yMax } = this.#config
