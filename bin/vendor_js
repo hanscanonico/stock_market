@@ -13,6 +13,8 @@
 
 require "json"
 require "open-uri"
+require "openssl"
+require "net/http"
 
 ROOT = File.expand_path("..", __dir__)
 
@@ -45,16 +47,33 @@ importmap = File.read(importmap_path)
 drift = []
 
 MAX_ATTEMPTS = 3
+TRANSIENT_ERRORS = [
+  SocketError, Net::OpenTimeout, Net::ReadTimeout, EOFError, OpenSSL::SSL::SSLError,
+  Errno::ECONNRESET, Errno::ECONNREFUSED, Errno::EPIPE
+].freeze
 
 def fetch(url)
   attempts = 0
   begin
     attempts += 1
     URI.parse(url).open(open_timeout: 10, read_timeout: 10, &:read).force_encoding(Encoding::BINARY)
-  rescue OpenURI::HTTPError, SocketError, Net::OpenTimeout, Net::ReadTimeout => e
-    retry if attempts < MAX_ATTEMPTS
-    abort "bin/vendor_js: failed to download #{url} after #{MAX_ATTEMPTS} attempts (#{e.message})"
+  rescue OpenURI::HTTPError => e
+    status = e.io.status.first.to_i
+    abort "bin/vendor_js: failed to download #{url} (#{e.message})" unless status == 429 || status >= 500
+
+    abort_after_retries(url, e, attempts) if attempts >= MAX_ATTEMPTS
+    sleep(attempts)
+    retry
+  rescue *TRANSIENT_ERRORS => e
+    abort_after_retries(url, e, attempts) if attempts >= MAX_ATTEMPTS
+
+    sleep(attempts)
+    retry
   end
+end
+
+def abort_after_retries(url, error, attempts)
+  abort "bin/vendor_js: failed to download #{url} after #{attempts} attempts (#{error.message})"
 end
 
 pinned.each do |package, version|
