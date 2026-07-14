@@ -15,6 +15,6 @@ pin_all_from "app/javascript/controllers", under: "controllers"
 pin "tom-select" # @2.3.1
 pin "chart.js" # @4.5.1
 pin "hammerjs" # @2.0.8
-pin "chartjs-plugin-zoom" # @2.0.1
+pin "chartjs-plugin-zoom" # @2.2.0
 pin "@sentry/browser", to: "https://cdn.jsdelivr.net/npm/@sentry/browser@8.55.2/+esm"
 pin "posthog-js", to: "https://cdn.jsdelivr.net/npm/posthog-js@1/+esm"
