@@ -54,11 +54,11 @@ export default class extends Controller {
     return `indicator:${kind}-datasets-changed`
   }
 
-  #handleDatasetsChanged({ detail: { datasets } }) {
-    this.#replaceDatasets(datasets)
+  async #handleDatasetsChanged({ detail: { datasets } }) {
+    await this.#replaceDatasets(datasets)
   }
 
-  #replaceDatasets(datasets) {
+  async #replaceDatasets(datasets) {
     if (datasets.length === 0) {
       this.element.hidden = true
       return
@@ -68,7 +68,7 @@ export default class extends Controller {
     const allDatasets = [...this.#referenceDatasets(labels.length), ...datasets]
 
     if (!this.#chart) {
-      this.#createChart(labels, allDatasets)
+      if (!(await this.#createChart(labels, allDatasets))) return
     } else {
       this.#chart.data.labels = labels
       this.#chart.data.datasets = allDatasets
@@ -88,12 +88,22 @@ export default class extends Controller {
     return this.#stockChart()?.data?.labels || []
   }
 
-  #createChart(labels, datasets) {
-    // Same guard as stock_chart_controller: if Chart.js never loaded, leave the
-    // pane empty-but-silent instead of throwing "window.Chart is not a constructor".
+  // Returns false when Chart.js is unavailable, so the caller keeps the pane
+  // hidden rather than revealing an empty box.
+  async #createChart(labels, datasets) {
+    // Same guard as stock_chart_controller: await the import rather than assuming
+    // something else already loaded it, otherwise a slow/failed fetch would reach
+    // `new window.Chart(...)` and throw "window.Chart is not a constructor".
+    try {
+      await import("chart.js")
+    } catch {
+      console.warn("paned-indicator-chart: Chart.js failed to load; indicator pane unavailable")
+      return false
+    }
+    if (!this.element.isConnected) return false
     if (typeof window.Chart === "undefined") {
       console.warn("paned-indicator-chart: Chart.js failed to load; indicator pane unavailable")
-      return
+      return false
     }
 
     const stock = this.#stockChart()
@@ -135,6 +145,8 @@ export default class extends Controller {
         }
       }
     })
+
+    return true
   }
 
   // Chart.js requires literal color values; CSS custom properties are not supported here
