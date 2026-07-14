@@ -5,8 +5,7 @@ import "controllers"
 const dsn = document.querySelector('meta[name="sentry-dsn"]')?.content
 const env = document.querySelector('meta[name="sentry-environment"]')?.content
 if (dsn && env === "production") {
-  // Sentry still loads from a CDN: import it dynamically so a blocked/throttled
-  // fetch cannot abort this module graph and take Turbo/Stimulus down with it.
+  // Dynamic import so a blocked CDN fetch can't abort the module graph (Turbo/Stimulus).
   import("@sentry/browser")
     .then((Sentry) => {
       Sentry.init({

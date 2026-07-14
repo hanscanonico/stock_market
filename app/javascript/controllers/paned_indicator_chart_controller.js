@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { loadChartJs } from "chart_js_loader"
 
 // Base class for paned indicator charts rendered below the main stock chart
 // (shared/_indicator_pane.html.erb). Each indicator subclasses this under the
@@ -32,8 +33,7 @@ export default class extends Controller {
     window.addEventListener("price-chart:zoom", this.#zoomHandler)
     window.addEventListener("price-chart:zoom-reset", this.#resetHandler)
     document.body.addEventListener(this.#datasetsEventName, this.#datasetsHandler)
-    // Listeners must be attached before awaiting Chart.js: indicator_controller
-    // dispatches on its own connect, and those events would otherwise be missed.
+    // Attach listeners before awaiting Chart.js — indicator_controller dispatches on its own connect.
     this.#chartJsLoad = this.#loadChartJs()
   }
 
@@ -59,27 +59,17 @@ export default class extends Controller {
     return `indicator:${kind}-datasets-changed`
   }
 
-  // Resolves once Chart.js is usable, or false when it never loaded. Awaited by
-  // the datasets handler rather than probed, so an event arriving mid-fetch is
-  // served instead of dropped.
+  // Awaited (not probed) by the datasets handler so an event arriving mid-fetch isn't dropped.
   async #loadChartJs() {
-    try {
-      await import("chart.js")
-    } catch {
+    const loaded = await loadChartJs()
+    if (!loaded) {
       console.warn("paned-indicator-chart: Chart.js failed to load; indicator pane unavailable")
-      return false
     }
-    if (typeof window.Chart === "undefined") {
-      console.warn("paned-indicator-chart: Chart.js failed to load; indicator pane unavailable")
-      return false
-    }
-    return true
+    return loaded
   }
 
-  // The empty branch hides synchronously while the rest awaits Chart.js, so a
-  // later event can otherwise be overtaken by an earlier one still mid-fetch.
-  // Every invocation claims a sequence number and bails once superseded, leaving
-  // the pane reflecting the most recent event.
+  // Each invocation claims a sequence number and bails once superseded, so an event
+  // still awaiting Chart.js can't overtake a later one and leave the pane stale.
   async #handleDatasetsChanged({ detail: { datasets } }) {
     const request = ++this.#latestRequest
 
@@ -94,9 +84,8 @@ export default class extends Controller {
     this.#replaceDatasets(datasets)
   }
 
-  // Synchronous from here down: indicator_controller dispatches twice on load
-  // (datasetsValueChanged, then stockChartOutletConnected), and an await between
-  // the `!this.#chart` check and construction would let both build on one canvas.
+  // Synchronous from here: indicator_controller dispatches twice on load, and an
+  // await before the `!this.#chart` check would let both build on one canvas.
   #replaceDatasets(datasets) {
     const labels = this.#getLabels()
     const allDatasets = [...this.#referenceDatasets(labels.length), ...datasets]
