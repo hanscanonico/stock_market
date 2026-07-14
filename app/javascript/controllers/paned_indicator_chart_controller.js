@@ -19,6 +19,8 @@ export default class extends Controller {
   static chartConfig = {}
 
   #chart = null
+  #chartJsLoad = null
+  #latestRequest = 0
   #zoomHandler = null
   #resetHandler = null
   #datasetsHandler = null
@@ -30,6 +32,9 @@ export default class extends Controller {
     window.addEventListener("price-chart:zoom", this.#zoomHandler)
     window.addEventListener("price-chart:zoom-reset", this.#resetHandler)
     document.body.addEventListener(this.#datasetsEventName, this.#datasetsHandler)
+    // Listeners must be attached before awaiting Chart.js: indicator_controller
+    // dispatches on its own connect, and those events would otherwise be missed.
+    this.#chartJsLoad = this.#loadChartJs()
   }
 
   disconnect() {
@@ -54,16 +59,45 @@ export default class extends Controller {
     return `indicator:${kind}-datasets-changed`
   }
 
-  #handleDatasetsChanged({ detail: { datasets } }) {
-    this.#replaceDatasets(datasets)
+  // Resolves once Chart.js is usable, or false when it never loaded. Awaited by
+  // the datasets handler rather than probed, so an event arriving mid-fetch is
+  // served instead of dropped.
+  async #loadChartJs() {
+    try {
+      await import("chart.js")
+    } catch {
+      console.warn("paned-indicator-chart: Chart.js failed to load; indicator pane unavailable")
+      return false
+    }
+    if (typeof window.Chart === "undefined") {
+      console.warn("paned-indicator-chart: Chart.js failed to load; indicator pane unavailable")
+      return false
+    }
+    return true
   }
 
-  #replaceDatasets(datasets) {
+  // The empty branch hides synchronously while the rest awaits Chart.js, so a
+  // later event can otherwise be overtaken by an earlier one still mid-fetch.
+  // Every invocation claims a sequence number and bails once superseded, leaving
+  // the pane reflecting the most recent event.
+  async #handleDatasetsChanged({ detail: { datasets } }) {
+    const request = ++this.#latestRequest
+
     if (datasets.length === 0) {
       this.element.hidden = true
       return
     }
+    if (!(await this.#chartJsLoad)) return
+    if (!this.element.isConnected) return
+    if (request !== this.#latestRequest) return
 
+    this.#replaceDatasets(datasets)
+  }
+
+  // Synchronous from here down: indicator_controller dispatches twice on load
+  // (datasetsValueChanged, then stockChartOutletConnected), and an await between
+  // the `!this.#chart` check and construction would let both build on one canvas.
+  #replaceDatasets(datasets) {
     const labels = this.#getLabels()
     const allDatasets = [...this.#referenceDatasets(labels.length), ...datasets]
 

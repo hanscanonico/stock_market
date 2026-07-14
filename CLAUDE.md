@@ -255,6 +255,7 @@ that repo (and vice versa). App-specific styles are never vendored.
 | `04-components.css` | Small reusable UI components (badges, alerts, spinners) |
 | `05-typography.css` | Typography utilities (font sizes, weights, text transforms) |
 | `app-tokens.css` | App-specific tokens: category colors, chart indicator palette (not vendored) |
+| `tom-select.min.css` | Upstream Tom Select stylesheet, self-hosted instead of CDN-loaded — never edit; restyle via `tom-select-overrides.css` |
 | `*.css` | Component-specific styles (navbar, assets, admin, etc.) |
 
 ### Utility Classes
