@@ -19,6 +19,7 @@ export default class extends Controller {
   static chartConfig = {}
 
   #chart = null
+  #chartJsLoad = null
   #zoomHandler = null
   #resetHandler = null
   #datasetsHandler = null
@@ -30,6 +31,9 @@ export default class extends Controller {
     window.addEventListener("price-chart:zoom", this.#zoomHandler)
     window.addEventListener("price-chart:zoom-reset", this.#resetHandler)
     document.body.addEventListener(this.#datasetsEventName, this.#datasetsHandler)
+    // Listeners must be attached before awaiting Chart.js: indicator_controller
+    // dispatches on its own connect, and those events would otherwise be missed.
+    this.#chartJsLoad = this.#loadChartJs()
   }
 
   disconnect() {
@@ -54,21 +58,43 @@ export default class extends Controller {
     return `indicator:${kind}-datasets-changed`
   }
 
-  async #handleDatasetsChanged({ detail: { datasets } }) {
-    await this.#replaceDatasets(datasets)
+  // Resolves once Chart.js is usable, or false when it never loaded. Awaited by
+  // the datasets handler rather than probed, so an event arriving mid-fetch is
+  // served instead of dropped.
+  async #loadChartJs() {
+    try {
+      await import("chart.js")
+    } catch {
+      console.warn("paned-indicator-chart: Chart.js failed to load; indicator pane unavailable")
+      return false
+    }
+    if (typeof window.Chart === "undefined") {
+      console.warn("paned-indicator-chart: Chart.js failed to load; indicator pane unavailable")
+      return false
+    }
+    return true
   }
 
-  async #replaceDatasets(datasets) {
+  async #handleDatasetsChanged({ detail: { datasets } }) {
     if (datasets.length === 0) {
       this.element.hidden = true
       return
     }
+    if (!(await this.#chartJsLoad)) return
+    if (!this.element.isConnected) return
 
+    this.#replaceDatasets(datasets)
+  }
+
+  // Synchronous from here down: indicator_controller dispatches twice on load
+  // (datasetsValueChanged, then stockChartOutletConnected), and an await between
+  // the `!this.#chart` check and construction would let both build on one canvas.
+  #replaceDatasets(datasets) {
     const labels = this.#getLabels()
     const allDatasets = [...this.#referenceDatasets(labels.length), ...datasets]
 
     if (!this.#chart) {
-      if (!(await this.#createChart(labels, allDatasets))) return
+      this.#createChart(labels, allDatasets)
     } else {
       this.#chart.data.labels = labels
       this.#chart.data.datasets = allDatasets
@@ -88,23 +114,9 @@ export default class extends Controller {
     return this.#stockChart()?.data?.labels || []
   }
 
-  // Returns false when Chart.js is unavailable, so the caller keeps the pane
-  // hidden rather than revealing an empty box.
-  async #createChart(labels, datasets) {
-    // Same guard as stock_chart_controller: await the import rather than assuming
-    // something else already loaded it, otherwise a slow/failed fetch would reach
-    // `new window.Chart(...)` and throw "window.Chart is not a constructor".
-    try {
-      await import("chart.js")
-    } catch {
-      console.warn("paned-indicator-chart: Chart.js failed to load; indicator pane unavailable")
-      return false
-    }
-    if (!this.element.isConnected) return false
-    if (typeof window.Chart === "undefined") {
-      console.warn("paned-indicator-chart: Chart.js failed to load; indicator pane unavailable")
-      return false
-    }
+  #createChart(labels, datasets) {
+    // Chart.js throws "Canvas is already in use" if a live chart still owns it.
+    if (this.#chart) this.#chart.destroy()
 
     const stock = this.#stockChart()
     const rightPad = stock?.chartArea ? Math.max(0, stock.width - stock.chartArea.right) : 4
@@ -145,8 +157,6 @@ export default class extends Controller {
         }
       }
     })
-
-    return true
   }
 
   // Chart.js requires literal color values; CSS custom properties are not supported here
