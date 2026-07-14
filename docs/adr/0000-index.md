@@ -9,3 +9,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0001](0001-market-data-freshness.md) | Market-data sync: lanes, retries, and durable runs | Accepted |
 | [0002](0002-indicator-projection.md) | Indicator snapshots as a derived projection | Accepted |
 | [0003](0003-arena-execution-settlement.md) | Arena execution and settlement semantics | Accepted |
+| [0004](0004-stripe-webhook-ordering.md) | Stripe webhook ordering and deploy gating | Accepted |

@@ -122,7 +122,7 @@ end
 - Webhook endpoint: `POST /stripe/webhooks` → `StripeWebhooksController` (inherits `ActionController::Base`, skips CSRF, verifies Stripe signature)
 - Webhook events handled: `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`
 - Flow: webhook → `StripeWebhookJob` (lane `critical`) → `Billing::SubscriptionHandlerService`
-- Deliveries are at-least-once and unordered. The `stripe_events` inbox ledger collapses redeliveries, the per-user `stripe_event_at` watermark refuses events older than the newest applied one, and subscription events resolve their user through `stripe_subscription_id` — never `stripe_customer_id`, which is deliberately retained past cancellation. Read the class doc on `Billing::SubscriptionHandlerService` before touching a handler
+- Deliveries are at-least-once and unordered. The `stripe_events` inbox ledger collapses redeliveries, the per-user `stripe_event_at` watermark refuses events older than the newest applied one, and subscription events resolve their user through `stripe_subscription_id` — never `stripe_customer_id`, which is deliberately retained past cancellation. Read the class doc on `Billing::SubscriptionHandlerService` before touching a handler (rationale in `docs/adr/0004-stripe-webhook-ordering.md`)
 - Pricing page: `GET /subscription/new`, Billing portal: `POST /subscription/portal`
 - Local testing: run `stripe listen --forward-to localhost:3000/stripe/webhooks` in a separate terminal
 
