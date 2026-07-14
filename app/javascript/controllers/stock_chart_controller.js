@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { loadChartJs } from "chart_js_loader"
 
 export default class extends Controller {
   static targets = ["canvas"]
@@ -13,17 +14,11 @@ export default class extends Controller {
   async connect() {
     // Load Chart.js here so a failed fetch degrades to a warning instead of
     // throwing "window.Chart is not a constructor" on a blank canvas.
-    try {
-      await import("chart.js")
-    } catch {
+    if (!(await loadChartJs())) {
       console.warn("stock-chart: Chart.js failed to load; price chart unavailable")
       return
     }
     if (!this.element.isConnected) return
-    if (typeof window.Chart === "undefined") {
-      console.warn("stock-chart: Chart.js failed to load; price chart unavailable")
-      return
-    }
     // Zoom is optional — its failure must not blank the chart.
     try {
       await this.loadZoomPlugin()

@@ -1,5 +1,4 @@
 import { Controller } from "@hotwired/stimulus"
-import posthog from "posthog-js"
 
 export default class extends Controller {
   static targets = ["banner", "overlay"]
@@ -44,12 +43,26 @@ export default class extends Controller {
     gtag("config", measurementId)
   }
 
-  loadPostHog() {
+  // Dynamic import so a blocked CDN fetch can't stop this controller from
+  // registering — the consent banner must still work without posthog.
+  async #loadPosthog() {
+    try {
+      return (await import("posthog-js")).default
+    } catch {
+      console.warn("cookie-consent: posthog failed to load; analytics disabled")
+      return null
+    }
+  }
+
+  async loadPostHog() {
     if (window.__posthogLoaded) return
 
     const key = document.querySelector('meta[name="posthog-key"]')?.content
     const host = document.querySelector('meta[name="posthog-host"]')?.content
     if (!key) return
+
+    const posthog = await this.#loadPosthog()
+    if (!posthog) return
 
     posthog.init(key, {
       api_host: host,

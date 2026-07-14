@@ -84,12 +84,32 @@ RSpec.describe "Instrument page front-end dependencies", type: :system, js: true
 
       # tom-select swaps the <select> for .ts-wrapper only if its module loaded.
       expect(page).to have_css(".ts-wrapper", wait: 10)
+    end
+  end
 
-      # Assert nothing actually loaded from the CDN.
-      expect(page.evaluate_script(<<~JS)).to eq(0)
-        performance.getEntriesByType("resource")
-          .filter((r) => r.name.includes("cdn.jsdelivr.net") && r.responseStatus === 200).length
+  context "with cdn.jsdelivr.net reachable" do
+    it "still sources chart.js and tom-select from the asset pipeline", :aggregate_failures do
+      visit instrument_path(symbol: ERB::Util.url_encode(index.symbol))
+
+      expect(page).to have_css(".ts-wrapper", wait: 10)
+      expect(wait_for_painted_pixels(".chart-body canvas")).to be > 1000
+
+      sources = page.evaluate_script(<<~JS)
+        ["chart.js", "tom-select"].reduce((acc, lib) => {
+          const scripts = performance.getEntriesByType("resource")
+            .filter((r) => r.name.includes(lib) && r.name.endsWith(".js"))
+          acc[lib] = {
+            self_hosted: scripts.filter((r) => r.name.includes("/assets/")).length,
+            cdn: scripts.filter((r) => r.name.includes("cdn.jsdelivr.net")).length
+          }
+          return acc
+        }, {})
       JS
+
+      expect(sources["chart.js"]["self_hosted"]).to be_positive
+      expect(sources["chart.js"]["cdn"]).to eq(0)
+      expect(sources["tom-select"]["self_hosted"]).to be_positive
+      expect(sources["tom-select"]["cdn"]).to eq(0)
     end
   end
 

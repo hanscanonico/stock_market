@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { loadChartJs } from "chart_js_loader"
 
 // Base class for paned indicator charts rendered below the main stock chart
 // (shared/_indicator_pane.html.erb). Each indicator subclasses this under the
@@ -60,17 +61,11 @@ export default class extends Controller {
 
   // Awaited (not probed) by the datasets handler so an event arriving mid-fetch isn't dropped.
   async #loadChartJs() {
-    try {
-      await import("chart.js")
-    } catch {
+    const loaded = await loadChartJs()
+    if (!loaded) {
       console.warn("paned-indicator-chart: Chart.js failed to load; indicator pane unavailable")
-      return false
     }
-    if (typeof window.Chart === "undefined") {
-      console.warn("paned-indicator-chart: Chart.js failed to load; indicator pane unavailable")
-      return false
-    }
-    return true
+    return loaded
   }
 
   // Each invocation claims a sequence number and bails once superseded, so an event
