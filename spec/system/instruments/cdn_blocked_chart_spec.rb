@@ -2,11 +2,9 @@
 
 require "rails_helper"
 
-# Reproduces the reported mainland-China failure: cdn.jsdelivr.net lost its ICP
-# license and is throttled/blocked there, so every request to it fails. The
-# instrument page must still render its price chart and symbol dropdown from
-# self-hosted assets, and must degrade gracefully rather than blank the canvas
-# if Chart.js is unavailable for any other reason.
+# The mainland-China failure: cdn.jsdelivr.net is blocked there, so the instrument
+# page must render its chart and dropdown from self-hosted assets — and degrade to
+# a warning rather than a blank canvas if Chart.js is unavailable.
 RSpec.describe "Instrument page front-end dependencies", type: :system, js: true do
   let!(:index) do
     create(:index, symbol: "^TWII", name: "TSEC weighted index", currency: "TWD")
@@ -29,9 +27,8 @@ RSpec.describe "Instrument page front-end dependencies", type: :system, js: true
     page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
   end
 
-  # Selenium reuses one browser across examples, so blocked URLs and injected
-  # scripts outlive this spec unless they are explicitly cleared — leaving them
-  # set would blank the chart for every later chart spec in the same run.
+  # Selenium reuses one browser across examples — clear blocked URLs and injected
+  # scripts here or they leak into every later chart spec.
   after do
     browser = page.driver.browser
     browser.execute_cdp("Network.setBlockedURLs", urls: [])
@@ -45,9 +42,7 @@ RSpec.describe "Instrument page front-end dependencies", type: :system, js: true
     page.driver.browser.execute_cdp("Network.setBlockedURLs", urls: patterns)
   end
 
-  # Counts non-transparent pixels the chart actually painted. A canvas element
-  # can be present and correctly sized while being completely blank, which is
-  # exactly what the reported bug looked like.
+  # Counts painted pixels: a canvas can be present and sized yet blank — the bug.
   def painted_pixels(selector)
     page.evaluate_script(<<~JS)
       (() => {
@@ -84,16 +79,13 @@ RSpec.describe "Instrument page front-end dependencies", type: :system, js: true
 
       expect(page).to have_css(".chart-body canvas", wait: 10)
 
-      # Chart.js resolves from vendor/javascript, so the global must exist and
-      # the canvas must have real pixels on it.
       expect(page.evaluate_script("typeof window.Chart")).to eq("function")
       expect(wait_for_painted_pixels(".chart-body canvas")).to be > 1000
 
-      # tom-select is self-hosted too: it replaces the plain <select> with its
-      # own wrapper, which only happens if the module loaded.
+      # tom-select swaps the <select> for .ts-wrapper only if its module loaded.
       expect(page).to have_css(".ts-wrapper", wait: 10)
 
-      # Nothing from the CDN was actually reachable during this run.
+      # Assert nothing actually loaded from the CDN.
       expect(page.evaluate_script(<<~JS)).to eq(0)
         performance.getEntriesByType("resource")
           .filter((r) => r.name.includes("cdn.jsdelivr.net") && r.responseStatus === 200).length
@@ -110,21 +102,18 @@ RSpec.describe "Instrument page front-end dependencies", type: :system, js: true
     it "warns and leaves the rest of the page working instead of throwing", :aggregate_failures do
       visit instrument_path(symbol: ERB::Util.url_encode(index.symbol))
 
-      # The rest of the page still boots — Stimulus is not taken down with the
-      # chart.
+      # The rest of the page still boots — Stimulus is not taken down with the chart.
       expect(page).to have_css(".ts-wrapper", wait: 10)
 
-      # The guard reports the missing dependency instead of letting the failed
-      # import surface as an uncaught TypeError from createChart/the zoom plugin.
+      # The guard warns instead of throwing an uncaught TypeError from createChart.
       messages = browser_log_messages
       expect(messages).to include(a_string_matching(/stock-chart: Chart.js failed to load/))
       expect(messages).not_to include(a_string_matching(/TypeError|is not a constructor/))
     end
   end
 
-  # Chrome's `logs.get(:browser)` needs a driver-wide logging capability, so hook
-  # the console in-page instead: this runs before any app script on every
-  # document, capturing warnings and uncaught errors for later assertion.
+  # Hook the console in-page (before any app script) rather than via a driver-wide
+  # logging capability, which selenium_chrome_headless doesn't expose here.
   def capture_console
     result = page.driver.browser.execute_cdp(
       "Page.addScriptToEvaluateOnNewDocument",

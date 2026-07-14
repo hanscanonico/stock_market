@@ -11,9 +11,8 @@ export default class extends Controller {
   pendingDatasets = []
 
   async connect() {
-    // Await Chart.js explicitly rather than assuming application.js has finished
-    // loading it: a slow/failed fetch would otherwise reach createChart() and throw
-    // "window.Chart is not a constructor", leaving a blank chart area.
+    // Load Chart.js here so a failed fetch degrades to a warning instead of
+    // throwing "window.Chart is not a constructor" on a blank canvas.
     try {
       await import("chart.js")
     } catch {
@@ -25,7 +24,7 @@ export default class extends Controller {
       console.warn("stock-chart: Chart.js failed to load; price chart unavailable")
       return
     }
-    // Zoom/pan is optional chrome — a failure here must not blank the price chart.
+    // Zoom is optional — its failure must not blank the chart.
     try {
       await this.loadZoomPlugin()
     } catch {
@@ -37,9 +36,9 @@ export default class extends Controller {
   }
 
   async loadZoomPlugin() {
-    // Hammer.js must be loaded first — chartjs-plugin-zoom uses window.Hammer for pan support.
+    // hammerjs must load first — chartjs-plugin-zoom needs window.Hammer for pan.
     await import("hammerjs")
-    // The UMD bundle self-registers against the global Chart on import; no explicit register needed.
+    // The zoom UMD self-registers against the global Chart on import.
     await import("chartjs-plugin-zoom")
   }
 

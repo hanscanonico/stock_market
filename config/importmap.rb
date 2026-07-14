@@ -9,10 +9,8 @@ pin "@hotwired/stimulus-loading", to: "stimulus-loading.js"
 pin "@rails/actioncable", to: "actioncable.esm.js"
 pin_all_from "app/javascript/controllers", under: "controllers"
 
-# These libraries are self-hosted (vendor/javascript) rather than loaded from a
-# CDN: cdn.jsdelivr.net is throttled/unreachable in mainland China (ICP license
-# revoked Dec 2021), which left visitors there with a blank price chart and a
-# broken symbol-search dropdown.
+# Self-hosted (vendor/javascript): cdn.jsdelivr.net is throttled/unreachable in
+# mainland China, which blanked the chart and symbol search for visitors there.
 pin "tom-select" # @2.3.1
 pin "chart.js" # @4.4.0
 pin "hammerjs" # @2.0.8
