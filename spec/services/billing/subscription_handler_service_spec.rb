@@ -3,10 +3,11 @@
 require "rails_helper"
 
 RSpec.describe Billing::SubscriptionHandlerService do
-  def build_event(type, object_attrs)
+  def build_event(type, object_attrs, id: "evt_#{SecureRandom.hex(6)}", created: Time.current)
     Stripe::Event.construct_from(
-      id: "evt_test",
+      id: id,
       type: type,
+      created: created.to_i,
       data: { object: object_attrs }
     )
   end
@@ -58,14 +59,31 @@ RSpec.describe Billing::SubscriptionHandlerService do
       expect(user.plan).to eq("pro")
     end
 
-    it "is idempotent for unchanged status" do
+    it "downgrades to free once the status leaves the grace window" do
       event = build_event("customer.subscription.updated", {
         id: user.stripe_subscription_id,
-        status: "active"
+        status: "unpaid"
       })
 
-      expect(user).not_to receive(:sync_plan_from_stripe!)
       described_class.call(event)
+
+      user.reload
+      expect(user.subscription_status).to eq("unpaid")
+      expect(user.plan).to eq("free")
+    end
+
+    context "with unchanged status" do
+      it "does not re-sync the plan" do
+        event = build_event("customer.subscription.updated", {
+          id: user.stripe_subscription_id,
+          status: "active"
+        })
+        allow(User).to receive(:find_by)
+          .with(stripe_subscription_id: user.stripe_subscription_id).and_return(user)
+
+        expect(user).not_to receive(:sync_plan_from_stripe!)
+        described_class.call(event)
+      end
     end
 
     context "with missing user" do
@@ -102,7 +120,10 @@ RSpec.describe Billing::SubscriptionHandlerService do
     let(:user) { create(:user, :with_stripe) }
 
     it "sets subscription_status to past_due and keeps plan as pro" do
-      event = build_event("invoice.payment_failed", { customer: user.stripe_customer_id })
+      event = build_event("invoice.payment_failed", {
+        customer: user.stripe_customer_id,
+        subscription: user.stripe_subscription_id
+      })
 
       described_class.call(event)
 
@@ -111,10 +132,132 @@ RSpec.describe Billing::SubscriptionHandlerService do
       expect(user.plan).to eq("pro")
     end
 
+    context "with a Basil-shaped invoice" do
+      it "reads the subscription from invoice.parent" do
+        event = build_event("invoice.payment_failed", {
+          customer: user.stripe_customer_id,
+          parent: { subscription_details: { subscription: user.stripe_subscription_id } }
+        })
+
+        described_class.call(event)
+
+        expect(user.reload.subscription_status).to eq("past_due")
+      end
+    end
+
+    context "with a one-off invoice carrying no subscription" do
+      it "leaves subscription state alone" do
+        event = build_event("invoice.payment_failed", { customer: user.stripe_customer_id })
+
+        described_class.call(event)
+
+        user.reload
+        expect(user.subscription_status).to eq("active")
+        expect(user.plan).to eq("pro")
+      end
+    end
+
+    context "with an invoice for a subscription the user no longer holds" do
+      it "does nothing" do
+        event = build_event("invoice.payment_failed", {
+          customer: user.stripe_customer_id,
+          subscription: "sub_someone_else"
+        })
+
+        described_class.call(event)
+
+        expect(user.reload.subscription_status).to eq("active")
+      end
+    end
+
     context "with missing user" do
       it "does nothing" do
-        event = build_event("invoice.payment_failed", { customer: "cus_unknown" })
+        event = build_event("invoice.payment_failed", { customer: "cus_unknown", subscription: "sub_unknown" })
         expect { described_class.call(event) }.not_to raise_error
+      end
+    end
+  end
+
+  describe "an event type with no handler" do
+    let(:user) { create(:user, :with_stripe) }
+
+    it "leaves subscription state alone" do
+      event = build_event("customer.subscription.paused", { id: user.stripe_subscription_id })
+
+      described_class.call(event)
+
+      user.reload
+      expect(user.subscription_status).to eq("active")
+      expect(user.plan).to eq("pro")
+    end
+  end
+
+  describe "out-of-order delivery" do
+    let(:user) { create(:user, :with_stripe) }
+
+    context "with a stale payment failure landing after cancellation" do
+      it "does not restore pro" do
+        subscription_id = user.stripe_subscription_id
+        cancellation = build_event(
+          "customer.subscription.deleted", { id: subscription_id }, created: 2.minutes.ago
+        )
+        stale_failure = build_event(
+          "invoice.payment_failed",
+          { customer: user.stripe_customer_id, subscription: subscription_id },
+          created: 5.minutes.ago
+        )
+
+        described_class.call(cancellation)
+        described_class.call(stale_failure)
+
+        user.reload
+        expect(user.subscription_status).to eq("canceled")
+        expect(user.plan).to eq("free")
+      end
+    end
+
+    it "refuses a subscription update older than the last applied event" do
+      current = build_event(
+        "customer.subscription.updated",
+        { id: user.stripe_subscription_id, status: "unpaid" },
+        created: 1.minute.ago
+      )
+      stale = build_event(
+        "customer.subscription.updated",
+        { id: user.stripe_subscription_id, status: "active" },
+        created: 10.minutes.ago
+      )
+
+      described_class.call(current)
+      described_class.call(stale)
+
+      user.reload
+      expect(user.subscription_status).to eq("unpaid")
+      expect(user.plan).to eq("free")
+    end
+  end
+
+  describe "redelivery" do
+    let(:user) { create(:user, :with_stripe) }
+
+    it "applies a repeated event id only once" do
+      event = build_event(
+        "customer.subscription.deleted", { id: user.stripe_subscription_id }, id: "evt_repeat"
+      )
+
+      described_class.call(event)
+      expect { described_class.call(event) }.not_to change(StripeEvent, :count)
+
+      expect(user.reload.subscription_status).to eq("canceled")
+    end
+
+    context "with a handler that raises" do
+      it "leaves the event redeliverable" do
+        event = build_event("customer.subscription.deleted", { id: user.stripe_subscription_id })
+        allow(User).to receive(:find_by).and_raise(ActiveRecord::StatementInvalid)
+
+        expect { described_class.call(event) }.to raise_error(ActiveRecord::StatementInvalid)
+        expect(StripeEvent.count).to eq(0)
       end
     end
   end
