@@ -13,7 +13,6 @@ module SymbolsNames
         .freeze
   end
 
-  # Class methods for category determination
   module ClassMethods
     def category_for_symbol(symbol)
       return "stock" if symbol.blank?

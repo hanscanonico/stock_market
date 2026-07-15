@@ -2,23 +2,18 @@
 
 module Billing
   # Applies Stripe subscription webhooks to the local entitlement state.
-  #
-  # Stripe delivers at-least-once and in no guaranteed order, so nothing here
-  # trusts an event to be new or unique. Three rules keep local state from
-  # regressing to a superseded one:
+  # Deliveries are at-least-once and unordered, so three rules keep local state
+  # from regressing (rationale: docs/adr/0004-stripe-webhook-ordering.md):
   #
   #   * the StripeEvent ledger collapses redeliveries of the same event id;
   #   * the per-user `stripe_event_at` watermark refuses events older than the
   #     newest one already applied;
-  #   * every handler resolves its user through the subscription the event is
-  #     about, never through the customer, which outlives the subscription.
+  #   * handlers resolve their user through the subscription, never the
+  #     customer, which outlives the subscription.
   #
-  # The ledger claim and the state change share one transaction, so a handler
-  # that raises leaves no half-applied state: the claim rolls back with it and a
-  # later attempt reprocesses the event cleanly. That later attempt can only come
-  # from StripeWebhookJob's retry policy — Stripe itself will not redeliver,
-  # since StripeWebhooksController acks the delivery as soon as the job is
-  # enqueued.
+  # The ledger claim and the state change share one transaction: a handler that
+  # raises rolls the claim back, and StripeWebhookJob's retry reprocesses the
+  # event cleanly (Stripe never redelivers — the controller acks on enqueue).
   class SubscriptionHandlerService
     def self.call(event)
       new(event).call
@@ -92,17 +87,14 @@ module Billing
       end
     end
 
-    # The user a subscription event is about. A blank id must never reach
-    # `find_by`, which would match an arbitrary user whose subscription id is
-    # NULL — that is every canceled account.
+    # A blank id must never reach `find_by`, which would match an arbitrary user
+    # whose subscription id is NULL — that is every canceled account.
     def user_for_subscription(subscription_id)
       return if subscription_id.blank?
 
       User.find_by(stripe_subscription_id: subscription_id)
     end
 
-    # Runs a transition under the user's row lock unless a newer Stripe event has
-    # already been applied, then advances the watermark.
     def apply_to(user)
       user.with_lock do
         next if superseded?(user)

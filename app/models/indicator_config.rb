@@ -2,8 +2,7 @@
 
 # Value object describing a single technical indicator. The full set of ~48
 # definitions lives as data in config/indicators.yml and is loaded into
-# IndicatorConfig::REGISTRY at boot. The lookup API (REGISTRY[:sma],
-# REGISTRY.values, .grouped_configs, …) is unchanged.
+# IndicatorConfig::REGISTRY at boot.
 IndicatorConfig = Struct.new(
   :kind, :abbr, :builder,
   :pro_periods, :free_periods,

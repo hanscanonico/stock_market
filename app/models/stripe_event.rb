@@ -18,7 +18,7 @@ class StripeEvent < ApplicationRecord
   def self.claim(event)
     now = Time.current
 
-    insert_all( # rubocop:disable Rails/SkipsModelValidations
+    insert_all(
       [{
         stripe_event_id: event.id,
         event_type: event.type,

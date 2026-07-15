@@ -27,18 +27,15 @@ module AssetSyncJob
 
   private
 
-  # True when ActiveJob will not retry this job again — the error is not
-  # retryable, or we're on the last configured attempt. Callers use it to escalate
-  # (Sentry + operator toast) only once, instead of on every intermediate retry.
+  # Callers escalate (Sentry + operator toast) only when ActiveJob will not retry
+  # again, instead of on every intermediate attempt.
   def final_import_attempt?(error)
     RETRYABLE_IMPORT_ERRORS.none? { |klass| error.is_a?(klass) } || executions >= MAX_IMPORT_ATTEMPTS
   end
 
-  # Record the terminal outcome of one asset sync into the durable ledger. Called
-  # once per asset (on success or on the final failure), so the parent run's
-  # tallies stay exact. Telemetry must never break the sync itself, so any error
-  # here is reported and swallowed rather than propagated (which would trigger a
-  # pointless re-import).
+  # Called once per asset (on success or the final failure) so the parent run's
+  # tallies stay exact. Telemetry must never break the sync itself — errors here
+  # are reported and swallowed, not propagated into a pointless re-import.
   def record_sync_success(asset, run_id: nil)
     AssetSyncAttempt.create!(
       asset_sync_run_id: run_id, asset: asset, symbol: asset.symbol, category: asset.category,
@@ -65,10 +62,8 @@ module AssetSyncJob
     Sentry.capture_exception(error, extra: { symbol: symbol }) if Sentry.initialized?
   end
 
-  # Announce that this asset's data changed so the derived-projection pipeline
-  # (indicator snapshots) can rebuild. Written to the durable outbox rather than
-  # enqueued directly so the signal survives even if the projection consumer is
-  # down. Best-effort: a failure here never fails the sync.
+  # An outbox write rather than a direct enqueue, so the indicator-snapshot
+  # rebuild signal survives a down consumer. Best-effort: never fails the sync.
   def emit_data_updated_event(asset)
     OutboxEvent.record_asset_data_updated!(asset)
   rescue StandardError => e

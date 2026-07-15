@@ -43,7 +43,6 @@ Layout/LineLength:
 Layout/IndentationWidth:
   Width: 2
 
-# Fixed: Updated all the renamed cops
 Layout/FirstHashElementIndentation:
   EnforcedStyle: consistent
 
@@ -150,8 +149,15 @@ Rails/DynamicFindBy:
     - find_by_symbol
     - find_by_symbol!
 
-# Bulk seeding helpers intentionally bypass validations for speed
+# Raw-write methods are deliberate where used: ledger claims and projection
+# upserts race-resolve in Postgres, and cache/rank column writes have no
+# validations to skip. Each call site documents its own rationale.
 Rails/SkipsModelValidations:
+  AllowedMethods:
+    - insert_all
+    - insert_all!
+    - upsert
+    - update_column
   Exclude:
     - 'spec/**/*'
 

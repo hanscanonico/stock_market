@@ -14,7 +14,6 @@ module Assets
 
     validates :date, uniqueness: { scope: :asset_id }
 
-    # Business rule validations
     validates :high, comparison: { greater_than_or_equal_to: :low }, if: :prices_present?
     validate :date_not_in_future
 

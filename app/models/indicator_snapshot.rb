@@ -15,7 +15,7 @@ class IndicatorSnapshot < ApplicationRecord
   # Upserts rather than creates: snapshots are a rebuildable projection with no
   # invariants beyond presence, so re-running one must overwrite in place.
   def self.record!(asset_id:, date:, spec:, value:)
-    upsert( # rubocop:disable Rails/SkipsModelValidations
+    upsert(
       {
         asset_id: asset_id, date: date, kind: spec.kind, period: spec.period,
         params_digest: spec.params_digest, output: spec.output, spec_key: spec.spec_key,

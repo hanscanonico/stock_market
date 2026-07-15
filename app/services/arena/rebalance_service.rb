@@ -3,18 +3,15 @@
 module Arena
   # Moves a round's basket toward the strategy's top-N picks with hysteresis: a
   # held position is sold only once it slips beyond the horizon's tolerance band
-  # (top_n + band), and freed slots are refilled with the best non-held picks, all
-  # fee-adjusted. This is the agent's cost-aware decision — it trades only when a
-  # signal change is decisive enough to justify the churn, not on a calendar.
-  # Naturally idempotent per (round, date): re-running with the same data leaves
-  # the sticky membership unchanged, so no trades occur.
+  # (top_n + band), and freed slots are refilled with the best non-held picks —
+  # the agent trades only when a signal change justifies the churn, not on a
+  # calendar. Idempotent per (round, date): same data, no trades. A failing
+  # price/FX guard skips just that asset (logged + Sentry) and the round
+  # continues.
   #
-  # Every buy/sell passes a guard chain (missing price -> freshness -> day-over-day
-  # sanity -> FX rate) before it executes; a failing guard skips just that asset
-  # (logged + reported to Sentry) and the round continues. Execution is
-  # FX-correct: shares/fees are computed in USD, but Position#entry_price/
-  # exit_price and Trade#price stay in the asset's native currency (see
-  # Arena::Trade) — only cash_delta/fee are USD.
+  # Execution is FX-correct: shares, fees, and cash_delta are USD, but
+  # Position#entry_price/exit_price and Trade#price stay in the asset's native
+  # currency (see Arena::Trade).
   class RebalanceService
     include Callable
 
@@ -28,14 +25,11 @@ module Arena
     end
 
     def call
-      # One atomic, locked unit of work. The round row lock serializes any
-      # concurrent rebalance of the same round, and the surrounding transaction
-      # makes the whole basket move — every position close, its cash-crediting
-      # trade, each refill buy, and the snapshot — commit together or not at all.
-      # This closes the partial-apply window where a position was marked closed
-      # but its trade (and the cash it returns) was lost to a mid-rebalance
-      # failure. Every service called here reads from the local DB, so no
-      # external I/O is held under the lock.
+      # The row lock serializes concurrent rebalances of the same round; the
+      # transaction commits every position close, trade, refill buy, and snapshot
+      # together, so a mid-rebalance failure can't mark a position closed but lose
+      # its cash-crediting trade. Everything here reads the local DB — no external
+      # I/O is held under the lock.
       @round.with_lock do
         to_sell, to_buy = plan
 
@@ -52,7 +46,6 @@ module Arena
 
     private
 
-    # The cost-aware decision: which holdings to sell and which picks to buy.
     def plan
       top_n = @agent.strategy.top_n
       ranked = ScoringService.call(agent: @agent, as_of: @on, depth: top_n + hysteresis_band).pluck(:asset)
@@ -61,8 +54,6 @@ module Arena
 
       open_positions = @round.positions.status_open.includes(:asset).to_a
 
-      # Sell only holdings that have fallen outside the tolerance band, then refill
-      # the freed slots with the best non-held targets, keeping the book at top_n.
       to_sell = open_positions.reject { |position| tolerated_ids.include?(position.asset_id) }
       kept_ids = open_positions.map(&:asset_id) - to_sell.map(&:asset_id)
       to_buy_ids = (target_ids - kept_ids).first([top_n - kept_ids.size, 0].max)
@@ -112,9 +103,6 @@ module Arena
       end
     end
 
-    # The guard chain: missing price -> freshness -> day-over-day sanity -> FX
-    # rate. Returns [PricePoint, fx_rate] on success, or nil (after logging +
-    # reporting) if any guard fails — the caller skips the asset via `next`.
     def priced_asset(asset, side:)
       point = @prices[asset.id]
       return skip(asset: asset, side: side, reason: "missing_price", point: point) if missing_price?(point)

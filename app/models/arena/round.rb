@@ -25,7 +25,7 @@ module Arena
     def self.rank_cohort!(horizon:, started_on:)
       where(horizon: horizon, started_on: started_on, status: "settled")
         .order(return_pct: :desc)
-        .each_with_index { |round, index| round.update_column(:rank, index + 1) } # rubocop:disable Rails/SkipsModelValidations
+        .each_with_index { |round, index| round.update_column(:rank, index + 1) }
     end
 
     # Mark-to-market settlement: return is net of fees (already charged on trades).

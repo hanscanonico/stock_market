@@ -43,7 +43,7 @@ module Arena
 
     # Extra ranks beyond top_n a held position may slip to before it is sold. A
     # wider band makes the agent more reluctant to trade, so churn (and fees) scale
-    # down with horizon length rather than by an arbitrary calendar cadence. Tunable.
+    # down with horizon length rather than by an arbitrary calendar cadence.
     # ":day" is intentionally absent — its round never rebalances, so the band is
     # never consulted and the fetch default (0) is moot.
     HYSTERESIS_BANDS = { "week" => 0, "month" => 3, "year" => 5, "continuous" => 0 }.freeze

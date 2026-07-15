@@ -88,11 +88,7 @@ module AssetImporters
       existing_dates = @asset.asset_values.where(date: rows.pluck(:date)).pluck(:date).to_set
       new_rows = rows.reject { |r| existing_dates.include?(r[:date]) }
 
-      if new_rows.any?
-        # rubocop:disable Rails/SkipsModelValidations
-        Assets::Value.insert_all!(new_rows, record_timestamps: true)
-        # rubocop:enable Rails/SkipsModelValidations
-      end
+      Assets::Value.insert_all!(new_rows, record_timestamps: true) if new_rows.any?
 
       @import_stats[:imported] = new_rows.size
       @import_stats[:skipped] += existing_dates.size

@@ -18,10 +18,8 @@ module CachedRead
 
   private
 
-  # Cache the block's result under a key built from +namespace+, the asset
-  # +fingerprint+, and any +discriminators+ that affect the output. When
-  # +fingerprint+ is blank the block runs uncached, so we never store data that
-  # lacks a reliable invalidation signal.
+  # A blank +fingerprint+ runs the block uncached: we never store data that lacks
+  # a reliable invalidation signal.
   def cache_read(namespace, fingerprint, *discriminators, expires_in: DEFAULT_TTL, skip_store_if: nil, &block)
     return block.call if fingerprint.blank?
 

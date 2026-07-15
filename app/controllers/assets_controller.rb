@@ -67,15 +67,13 @@ class AssetsController < ApplicationController
     parts = request.path.split("/", 4) # ["", "instruments", SYMBOL, "rest"] or shorter
     return if parts[2] == canonical_symbol
 
-    # Rebuild path from segments to avoid String#sub regex-metacharacter hazards
-    # (e.g. a raw_symbol like %5EGSPC contains no metacharacters, but building from
-    # parts is unconditionally safe).
+    # Rebuilt from segments, not String#sub — a symbol may contain regex metacharacters.
     parts[2] = canonical_symbol
     corrected_path = parts.join("/")
     target = request.query_string.present? ? "#{corrected_path}?#{request.query_string}" : corrected_path
-    # allow_other_host: true bypasses Rails' URI.parse validation, which normalises %5E→^
-    # then fails on the unencoded ^. Safe here: target is always built from request.path
-    # parts and encode_path_segment, so it can never be a cross-host URL.
+    # allow_other_host bypasses Rails' redirect URI validation, which normalises
+    # %5E→^ and then rejects it. Not an open redirect: target is built only from
+    # request.path segments and encode_path_segment.
     redirect_to target, status: :moved_permanently, allow_other_host: true
   end
 

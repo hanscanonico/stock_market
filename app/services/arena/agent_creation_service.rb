@@ -77,7 +77,6 @@ module Arena
       built
     end
 
-    # Keep only known param keys, coerce to integers, and clamp to [min, max].
     def clamp_params(schema, submitted)
       schema.each_with_object({}) do |(key, bounds), acc|
         raw = submitted[key.to_s] || submitted[key]

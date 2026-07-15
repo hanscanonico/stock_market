@@ -21,7 +21,7 @@ module Assets
       newly_created = result[:newly_created]
 
       Assets::UpdateService.call(asset)
-      asset.update_column(:last_synced_at, Time.current) # rubocop:disable Rails/SkipsModelValidations
+      asset.update_column(:last_synced_at, Time.current)
       Rails.logger.info "✅ Successfully imported #{@symbol}"
 
       asset

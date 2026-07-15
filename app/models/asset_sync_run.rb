@@ -1,11 +1,10 @@
 # frozen_string_literal: true
 
 # Durable record of one bulk market-data sync — a scheduled DailyAssetUpdateJob
-# fan-out or an admin-triggered bulk sync. It answers the operational question the
-# old fire-and-forget flow could not: "did last night's sync finish, and how many
-# assets failed?" Each enqueued SingleAssetUpdateJob folds its terminal outcome
-# back in via #record_outcome!, and the run flips to completed once every asset
-# has reported.
+# fan-out or an admin-triggered bulk sync — answering "did last night's sync
+# finish, and how many assets failed?" Each enqueued SingleAssetUpdateJob folds
+# its terminal outcome back in via #record_outcome!, and the run flips to
+# completed once every asset has reported.
 class AssetSyncRun < ApplicationRecord
   STATUSES = %w[running completed].freeze
   SOURCES = %w[schedule admin].freeze
@@ -33,9 +32,8 @@ class AssetSyncRun < ApplicationRecord
     )
   end
 
-  # Atomically fold one asset's terminal outcome into the tallies and complete the
-  # run once every enqueued asset has reported. Serialized per row so concurrent
-  # SingleAssetUpdateJobs can't lose an increment or double-complete the run.
+  # Serialized per row so concurrent SingleAssetUpdateJobs can't lose an
+  # increment or double-complete the run.
   def record_outcome!(succeeded:)
     with_lock do
       increment(succeeded ? :succeeded_count : :failed_count)
