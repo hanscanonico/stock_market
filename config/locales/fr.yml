@@ -744,7 +744,6 @@ fr:
   indicator_picker:
     title: "Ajouter un indicateur"
     add_indicator: "Ajouter un indicateur"
-    sign_in_to_add: "Connectez-vous pour ajouter des indicateurs"
     search_placeholder: "Rechercher des indicateurs..."
     add: "Ajouter"
     remove: "Supprimer"

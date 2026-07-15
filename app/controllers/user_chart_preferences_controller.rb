@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class UserChartPreferencesController < ApplicationController
-  before_action :authenticate_user!
+  before_action :authenticate_user!, only: %i[update_params reorder]
   before_action :load_asset
   before_action :load_or_create_preference
   before_action :load_config, only: %i[update_params remove_indicator]
@@ -63,7 +63,11 @@ class UserChartPreferencesController < ApplicationController
   end
 
   def load_or_create_preference
-    @preference = current_user.chart_preferences.find_or_initialize_by(asset_id: @asset.id)
+    @preference = if current_user
+                    current_user.chart_preferences.find_or_initialize_by(asset_id: @asset.id)
+                  else
+                    NullChartPreference.new
+                  end
     @preference.enabled_indicators ||= []
   end
 

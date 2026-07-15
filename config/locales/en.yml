@@ -808,7 +808,6 @@ en:
   indicator_picker:
     title: "Add Indicator"
     add_indicator: "Add Indicator"
-    sign_in_to_add: "Sign in to add indicators"
     search_placeholder: "Search indicators..."
     add: "Add"
     remove: "Remove"

@@ -12,12 +12,14 @@
                       form: { data: { turbo_stream: "" } },
                       title: t("indicator_picker.remove"),
                       aria: { label: t("indicator_picker.remove") } %>
-        <span class="pane-drag-handle"
-              draggable="true"
-              aria-label="<%= t("indicator_picker.drag_to_reorder") %>"
-              data-action="dragstart->pane-sort#dragstart dragover->pane-sort#dragover drop->pane-sort#drop dragend->pane-sort#dragend"
-              data-pane-sort-target="handle"
-              data-kind="<%= config.kind %>">⠿</span>
+        <% if user_signed_in? %>
+          <span class="pane-drag-handle"
+                draggable="true"
+                aria-label="<%= t("indicator_picker.drag_to_reorder") %>"
+                data-action="dragstart->pane-sort#dragstart dragover->pane-sort#dragover drop->pane-sort#drop dragend->pane-sort#dragend"
+                data-pane-sort-target="handle"
+                data-kind="<%= config.kind %>">⠿</span>
+        <% end %>
       </div>
     </div>
   <% else %>

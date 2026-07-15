@@ -8,9 +8,15 @@ RSpec.describe UserChartPreferencesController, type: :controller do
 
   describe "POST #add_indicator" do
     context "when anonymous" do
-      it "returns unauthorized" do
+      it "returns the turbo_stream that adds the indicator" do
         post :add_indicator, params: { symbol: stock.symbol, kind: "rsi" }, format: :turbo_stream
-        expect(response).to redirect_to(new_user_session_path)
+        expect(response).to have_http_status(:ok)
+        expect(response.media_type).to eq("text/vnd.turbo-stream.html")
+      end
+
+      it "persists nothing" do
+        post :add_indicator, params: { symbol: stock.symbol, kind: "rsi" }, format: :turbo_stream
+        expect(UserChartPreference.count).to eq(0)
       end
     end
 
@@ -58,9 +64,10 @@ RSpec.describe UserChartPreferencesController, type: :controller do
 
   describe "DELETE #remove_indicator" do
     context "when anonymous" do
-      it "returns unauthorized" do
+      it "returns the turbo_stream that removes the indicator" do
         delete :remove_indicator, params: { symbol: stock.symbol, kind: "rsi" }, format: :turbo_stream
-        expect(response).to redirect_to(new_user_session_path)
+        expect(response).to have_http_status(:ok)
+        expect(response.media_type).to eq("text/vnd.turbo-stream.html")
       end
     end
 
@@ -128,6 +135,13 @@ RSpec.describe UserChartPreferencesController, type: :controller do
   end
 
   describe "PATCH #reorder" do
+    context "when anonymous" do
+      it "returns unauthorized" do
+        patch :reorder, params: { symbol: stock.symbol, positions: %w[rsi macd] }
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+
     context "when signed in" do
       before do
         sign_in user
