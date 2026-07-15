@@ -11,7 +11,7 @@
   <% else %>
     <%= form_with url: chart_preference_add_indicator_instrument_path(@asset.symbol),
                   method: :post,
-                  data: { turbo_stream: "" } do |f| %>
+                  data: { turbo_stream: "", action: "turbo:submit-end->indicator-picker#submitEnd" } do |f| %>
       <%= f.hidden_field :kind, value: config.kind %>
       <%= f.hidden_field :display_currency, value: params[:display_currency] %>
       <%= f.hidden_field :start_date, value: params[:start_date] %>

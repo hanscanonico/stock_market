@@ -39,6 +39,19 @@ RSpec.describe "Indicator picker", type: :system do
       expect(page).to have_css(".rsi-pane:not([hidden])")
     end
 
+    it "closes the picker dialog after a successful add", :aggregate_failures do
+      visit instrument_path(stock.symbol)
+      click_button I18n.t("indicator_picker.add_indicator")
+      expect(page).to have_css(".indicator-picker-dialog[open]")
+
+      within(".indicator-picker-dialog") do
+        find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add"))
+      end
+
+      expect(page).to have_css(".rsi-pane:not([hidden])")
+      expect(page).not_to have_css(".indicator-picker-dialog[open]")
+    end
+
     it "does not keep the added indicator across reloads", :aggregate_failures do
       visit instrument_path(stock.symbol)
       click_button I18n.t("indicator_picker.add_indicator")
