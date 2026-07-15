@@ -7,11 +7,11 @@
 # path here — a plain constant assignment there trips eager loading.
 SIMPLECOV_PROFILE = proc do
   enable_coverage :branch
-  add_filter "/spec/"
-  add_filter "/config/"
-  add_filter "/vendor/"
+  skip "/spec/"
+  skip "/config/"
+  skip "/vendor/"
 
-  add_group "Services", "app/services"
-  add_group "Presenters", "app/presenters"
-  add_group "Jobs", "app/jobs"
+  group "Services", "app/services"
+  group "Presenters", "app/presenters"
+  group "Jobs", "app/jobs"
 end
