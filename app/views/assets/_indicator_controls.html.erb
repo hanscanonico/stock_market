@@ -8,15 +8,13 @@
        data-indicator-stock-chart-outlet='[data-controller~="stock-chart"]'>
     <div class="indicator-controls-header">
       <h6 class="stat-title"><%= t("#{config.i18n_namespace}.title") %></h6>
-      <% if user_signed_in? %>
-        <%= button_to "✕",
-                      chart_preference_remove_indicator_instrument_path(@asset.symbol, kind: config.kind),
-                      method: :delete,
-                      class: "indicator-controls-remove-btn",
-                      form: { data: { turbo_stream: "" } },
-                      title: t("indicator_picker.remove"),
-                      aria: { label: t("indicator_picker.remove") } %>
-      <% end %>
+      <%= button_to "✕",
+                    chart_preference_remove_indicator_instrument_path(@asset.symbol, kind: config.kind),
+                    method: :delete,
+                    class: "indicator-controls-remove-btn",
+                    form: { data: { turbo_stream: "" } },
+                    title: t("indicator_picker.remove"),
+                    aria: { label: t("indicator_picker.remove") } %>
     </div>
     <% if access == :none %>
       <%= render "shared/gate_notice", type: :signup, message: t(config.teaser_key) %>

@@ -3,7 +3,7 @@
 ## Commands
 - Setup: `bin/setup`
 - Run App: `bin/dev`
-- Tests: `bundle exec rspec`
+- Tests: `bundle exec rspec` (or `bin/rspec` — bare `rspec` activates the wrong json gem and fails to boot)
 - Single spec: `bundle exec rspec spec/path/to_spec.rb:42`
 - Linting: `bundle exec rubocop -A`
 - Security scan: `bundle exec brakeman`
@@ -251,6 +251,7 @@ Comments are a last resort, not a default. The codebase should read cleanly with
 Class-level docs are welcome where they explain *why the object exists* and how it fits the system — not where they paraphrase the class name. Keep them to a few lines.
 
 ## Important Notes
+- **Never silence RuboCop** with `# rubocop:disable` — an offense means the code needs changing, not the cop. Restructure until it passes cleanly (e.g. a method flagged by `Naming/PredicateMethod` for returning a boolean should stop returning one if no caller reads it). If a cop is genuinely wrong for this codebase, turn it off in `.rubocop.yml` with a rationale rather than scattering inline disables.
 - **Strong Parameters** strictly enforced - never use `permit!`
 - **Frozen string literals** in all files
 - Prefer native Ruby over adding gems

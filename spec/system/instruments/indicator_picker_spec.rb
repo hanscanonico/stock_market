@@ -15,11 +15,54 @@ RSpec.describe "Indicator picker", type: :system do
   context "as an anonymous user" do
     before { driven_by(:rack_test) }
 
-    it "shows the price chart with no indicator panes, and a sign-in link", :aggregate_failures do
+    it "shows the price chart with no indicator panes, and the add indicator button", :aggregate_failures do
       visit instrument_path(stock.symbol)
       expect(page).to have_css(".chart-body canvas")
       expect(page).not_to have_css(".indicator-pane:not([hidden])")
-      expect(page).to have_link(I18n.t("indicator_picker.sign_in_to_add"))
+      expect(page).to have_button(I18n.t("indicator_picker.add_indicator"))
+    end
+  end
+
+  context "as an anonymous user with JS", js: true do
+    before do
+      driven_by(:selenium_chrome_headless)
+      visit "/"
+      page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+    end
+
+    it "adds RSI from the picker" do
+      visit instrument_path(stock.symbol)
+      click_button I18n.t("indicator_picker.add_indicator")
+      within(".indicator-picker-dialog") do
+        find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add"))
+      end
+      expect(page).to have_css(".rsi-pane:not([hidden])")
+    end
+
+    it "closes the picker dialog after a successful add", :aggregate_failures do
+      visit instrument_path(stock.symbol)
+      click_button I18n.t("indicator_picker.add_indicator")
+      expect(page).to have_css(".indicator-picker-dialog[open]")
+
+      within(".indicator-picker-dialog") do
+        find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add"))
+      end
+
+      expect(page).to have_css(".rsi-pane:not([hidden])")
+      expect(page).not_to have_css(".indicator-picker-dialog[open]")
+    end
+
+    it "does not keep the added indicator across reloads", :aggregate_failures do
+      visit instrument_path(stock.symbol)
+      click_button I18n.t("indicator_picker.add_indicator")
+      within(".indicator-picker-dialog") do
+        find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add"))
+      end
+      expect(page).to have_css(".rsi-pane:not([hidden])")
+
+      visit instrument_path(stock.symbol)
+      expect(page).not_to have_css(".rsi-pane:not([hidden])")
+      expect(UserChartPreference.count).to eq(0)
     end
   end
 
