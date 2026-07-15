@@ -8,11 +8,14 @@
     <%# Free plan %>
     <div class="pricing-card">
       <h2 class="pricing-plan-name"><%= t("subscriptions.new.free.name") %></h2>
-      <div class="pricing-price">$0<span>/month</span></div>
+      <div class="pricing-price">$0<span><%= t("subscriptions.new.per_month") %></span></div>
       <ul class="pricing-features">
-        <li><span class="pricing-check">✓</span> Asset browsing</li>
-        <li><span class="pricing-check">✓</span> 1 year price history</li>
-        <li><span class="pricing-check">✓</span> Limited simulations</li>
+        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.instruments") %></li>
+        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.indicators") %></li>
+        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.simulations") %></li>
+        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.watchlist") %></li>
+        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.alerts", count: @free_alert_limit) %></li>
+        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.screener", count: @free_screener_limit) %></li>
       </ul>
       <% if current_user.free? %>
         <p class="text-muted text-sm text-center"><%= t("subscriptions.new.current_plan") %></p>
@@ -23,14 +26,14 @@
     <div class="pricing-card pricing-card-pro">
       <span class="badge badge-warning"><%= t("gates.badge_pro") %></span>
       <h2 class="pricing-plan-name"><%= t("subscriptions.new.pro.name") %></h2>
-      <div class="pricing-price">$9<span>/month</span></div>
+      <div class="pricing-price">$9<span><%= t("subscriptions.new.per_month") %></span></div>
+      <p class="text-muted text-sm"><%= t("subscriptions.new.pro.tagline") %></p>
       <ul class="pricing-features">
-        <li><span class="pricing-check">✓</span> Full price history</li>
-        <li><span class="pricing-check">✓</span> Currency conversion</li>
-        <li><span class="pricing-check">✓</span> Unlimited simulations</li>
+        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.alerts") %></li>
+        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.screener") %></li>
+        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.arena") %></li>
       </ul>
       <%= form_with url: subscription_path, method: :post, data: { turbo: false } do |f| %>
-        <%= f.hidden_field :interval, value: "monthly" %>
         <%= f.submit t("subscriptions.new.subscribe"), class: "btn btn-primary btn-block" %>
       <% end %>
     </div>

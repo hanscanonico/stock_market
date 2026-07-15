@@ -132,15 +132,33 @@ fr:
 
   subscriptions:
     already_pro: "Vous êtes déjà abonné à Pro."
+    already_subscribed: "Vous avez déjà un abonnement actif. Gérez-le depuis le portail de facturation."
     new:
       title: "Choisissez votre plan"
       subtitle: "Débloquez les fonctionnalités Pro avec un simple abonnement mensuel."
       current_plan: "Plan actuel"
       subscribe: "S'abonner à Pro →"
+      per_month: "/mois"
       free:
         name: "Gratuit"
+        features:
+          instruments: "Historique complet des prix sur plus de 2 300 instruments"
+          indicators: "Plus de 40 indicateurs techniques"
+          simulations: "Simulations d'investissement illimitées"
+          watchlist: "Liste de suivi personnelle"
+          alerts:
+            one: "%{count} alerte d'indicateur active"
+            other: "%{count} alertes d'indicateur actives"
+          screener:
+            one: "%{count} scan gratuit du Screener par jour"
+            other: "%{count} scans gratuits du Screener par jour"
       pro:
         name: "Pro"
+        tagline: "Tout le plan Gratuit, plus :"
+        features:
+          alerts: "Alertes d'indicateurs illimitées"
+          screener: "Scans du Screener illimités"
+          arena: "Créez vos propres agents de trading dans l'Alpha Arena"
     success:
       pending: "Votre paiement est en cours de traitement. Les fonctionnalités Pro seront disponibles sous peu."
       confirmed: "Bienvenue dans Pro ! Toutes les fonctionnalités sont maintenant débloquées."

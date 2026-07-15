@@ -18,6 +18,20 @@ RSpec.describe "Subscription upgrade", type: :system do
         expect(page).to have_content(I18n.t("subscriptions.new.pro.name"))
       end
 
+      it "lists the free plan limits" do
+        visit new_subscription_path
+        expect(page).to have_content(I18n.t("subscriptions.new.free.features.alerts", count: IndicatorAlert::FREE_ALERT_LIMIT))
+        expect(page).to have_content(I18n.t("subscriptions.new.free.features.screener", count: Ability::FREE_SCREENER_DAILY_LIMIT))
+      end
+
+      it "lists the gated Pro features" do
+        visit new_subscription_path
+        expect(page).to have_content(I18n.t("subscriptions.new.pro.tagline"))
+        expect(page).to have_content(I18n.t("subscriptions.new.pro.features.alerts"))
+        expect(page).to have_content(I18n.t("subscriptions.new.pro.features.screener"))
+        expect(page).to have_content(I18n.t("subscriptions.new.pro.features.arena"))
+      end
+
       it "shows the subscribe button" do
         visit new_subscription_path
         expect(page).to have_button(I18n.t("subscriptions.new.subscribe"))

@@ -8,7 +8,10 @@ class SubscriptionsController < ApplicationController
   before_action :authenticate_user!
 
   def new
-    redirect_to root_path, alert: t("subscriptions.already_pro") if current_user.pro?
+    return redirect_to root_path, alert: t("subscriptions.already_pro") if current_user.pro?
+
+    @free_alert_limit = IndicatorAlert::FREE_ALERT_LIMIT
+    @free_screener_limit = Ability::FREE_SCREENER_DAILY_LIMIT
   end
 
   def create

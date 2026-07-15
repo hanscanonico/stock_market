@@ -94,10 +94,27 @@ en:
       subtitle: "Unlock Pro features with a simple monthly subscription."
       current_plan: "Current plan"
       subscribe: "Subscribe to Pro →"
+      per_month: "/month"
       free:
         name: "Free"
+        features:
+          instruments: "Full price history on 2,300+ instruments"
+          indicators: "40+ technical chart indicators"
+          simulations: "Unlimited investment simulations"
+          watchlist: "Personal watchlist"
+          alerts:
+            one: "%{count} active indicator alert"
+            other: "%{count} active indicator alerts"
+          screener:
+            one: "%{count} free screener scan per day"
+            other: "%{count} free screener scans per day"
       pro:
         name: "Pro"
+        tagline: "Everything in Free, plus:"
+        features:
+          alerts: "Unlimited indicator alerts"
+          screener: "Unlimited screener scans"
+          arena: "Build your own Alpha Arena trading agents"
     success:
       pending: "Your payment is being processed. Pro features will be available shortly."
       confirmed: "Welcome to Pro! All features are now unlocked."
