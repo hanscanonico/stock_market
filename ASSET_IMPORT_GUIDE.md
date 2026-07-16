@@ -82,14 +82,13 @@ CSV_FILE=msft_data.csv SYMBOL=MSFT NAME='Microsoft Corporation' INDEX='NASDAQ' r
 CSV_FILE=googl_data.csv SYMBOL=GOOGL NAME='Alphabet Inc.' INDEX='NASDAQ' rails data:import_asset
 ```
 
-### Set Up Daily Incremental Imports
+### Daily Incremental Imports (Production)
 
-Create a cron job or scheduled task:
+Daily updates are already scheduled — no crontab needed. SolidQueue runs the recurring schedule defined in `config/recurring.yml`: one `DailyAssetUpdateJob` per asset category, staggered overnight (stocks at 02:00, then crypto, indexes, forex, commodities, bonds, ETFs, and interest rates through 05:30).
+
+To update a single asset manually outside that schedule:
 ```bash
-# Add to crontab for daily imports at 6 PM
-0 18 * * * cd /path/to/stock_market && rails data:import_sp500_incremental
-0 18 * * * cd /path/to/stock_market && rails data:import_aapl_incremental
-0 18 * * * cd /path/to/stock_market && rails data:import_msft_incremental
+SYMBOL=AAPL rails data:import_asset   # auto-detects incremental mode for existing assets
 ```
 
 ## 📊 Data Structure
