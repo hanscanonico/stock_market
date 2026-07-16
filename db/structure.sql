@@ -9,6 +9,13 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
+--
+-- Name: public; Type: SCHEMA; Schema: -; Owner: -
+--
+
+-- *not* creating schema, since initdb creates it
+
+
 SET default_tablespace = '';
 
 SET default_table_access_method = heap;
@@ -705,6 +712,86 @@ ALTER SEQUENCE public.outbox_events_id_seq OWNED BY public.outbox_events.id;
 
 
 --
+-- Name: saved_screener_matches; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.saved_screener_matches (
+    id bigint NOT NULL,
+    saved_screener_id bigint NOT NULL,
+    asset_id bigint NOT NULL,
+    first_matched_on date NOT NULL,
+    last_matched_on date NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: saved_screener_matches_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.saved_screener_matches_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: saved_screener_matches_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.saved_screener_matches_id_seq OWNED BY public.saved_screener_matches.id;
+
+
+--
+-- Name: saved_screeners; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.saved_screeners (
+    id bigint NOT NULL,
+    user_id bigint NOT NULL,
+    name character varying NOT NULL,
+    category character varying DEFAULT 'all'::character varying NOT NULL,
+    indicator_kind character varying NOT NULL,
+    period integer,
+    params jsonb DEFAULT '{}'::jsonb NOT NULL,
+    output character varying NOT NULL,
+    comparator character varying NOT NULL,
+    threshold numeric(20,8),
+    compare_kind character varying,
+    compare_period integer,
+    compare_output character varying,
+    notify boolean DEFAULT true NOT NULL,
+    active boolean DEFAULT true NOT NULL,
+    last_run_at timestamp(6) without time zone,
+    last_match_count integer,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: saved_screeners_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.saved_screeners_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: saved_screeners_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.saved_screeners_id_seq OWNED BY public.saved_screeners.id;
+
+
+--
 -- Name: schema_migrations; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1088,6 +1175,20 @@ ALTER TABLE ONLY public.outbox_events ALTER COLUMN id SET DEFAULT nextval('publi
 
 
 --
+-- Name: saved_screener_matches id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.saved_screener_matches ALTER COLUMN id SET DEFAULT nextval('public.saved_screener_matches_id_seq'::regclass);
+
+
+--
+-- Name: saved_screeners id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.saved_screeners ALTER COLUMN id SET DEFAULT nextval('public.saved_screeners_id_seq'::regclass);
+
+
+--
 -- Name: screener_usages id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1294,6 +1395,22 @@ ALTER TABLE ONLY public.interest_rates
 
 ALTER TABLE ONLY public.outbox_events
     ADD CONSTRAINT outbox_events_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: saved_screener_matches saved_screener_matches_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.saved_screener_matches
+    ADD CONSTRAINT saved_screener_matches_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: saved_screeners saved_screeners_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.saved_screeners
+    ADD CONSTRAINT saved_screeners_pkey PRIMARY KEY (id);
 
 
 --
@@ -1627,6 +1744,34 @@ CREATE INDEX index_outbox_events_unprocessed ON public.outbox_events USING btree
 
 
 --
+-- Name: index_saved_screener_matches_on_asset_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_saved_screener_matches_on_asset_id ON public.saved_screener_matches USING btree (asset_id);
+
+
+--
+-- Name: index_saved_screener_matches_on_saved_screener_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_saved_screener_matches_on_saved_screener_id ON public.saved_screener_matches USING btree (saved_screener_id);
+
+
+--
+-- Name: index_saved_screener_matches_on_saved_screener_id_and_asset_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_saved_screener_matches_on_saved_screener_id_and_asset_id ON public.saved_screener_matches USING btree (saved_screener_id, asset_id);
+
+
+--
+-- Name: index_saved_screeners_on_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_saved_screeners_on_user_id ON public.saved_screeners USING btree (user_id);
+
+
+--
 -- Name: index_screener_usages_on_user_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -1851,6 +1996,14 @@ ALTER TABLE ONLY public.arena_positions
 
 
 --
+-- Name: saved_screener_matches fk_rails_7ae8cfdd87; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.saved_screener_matches
+    ADD CONSTRAINT fk_rails_7ae8cfdd87 FOREIGN KEY (asset_id) REFERENCES public.assets(id);
+
+
+--
 -- Name: indicator_alerts fk_rails_7c9ea5b3f1; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -1867,11 +2020,27 @@ ALTER TABLE ONLY public.user_layout_preferences
 
 
 --
+-- Name: saved_screeners fk_rails_c34d4f809a; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.saved_screeners
+    ADD CONSTRAINT fk_rails_c34d4f809a FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
 -- Name: indicator_alerts fk_rails_cbfc4c057b; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
 ALTER TABLE ONLY public.indicator_alerts
     ADD CONSTRAINT fk_rails_cbfc4c057b FOREIGN KEY (asset_id) REFERENCES public.assets(id);
+
+
+--
+-- Name: saved_screener_matches fk_rails_dcf721a802; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.saved_screener_matches
+    ADD CONSTRAINT fk_rails_dcf721a802 FOREIGN KEY (saved_screener_id) REFERENCES public.saved_screeners(id);
 
 
 --
@@ -1897,6 +2066,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20260716000001'),
 ('20260714000001'),
 ('20260711000003'),
 ('20260711000002'),

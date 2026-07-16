@@ -1,0 +1,21 @@
+<div class="screener-save mt-4">
+  <% if can? :create_saved_screener, :asset %>
+    <%= form_with url: saved_screeners_path, method: :post, class: "flex items-center gap-2 flex-wrap",
+                  data: { turbo_frame: "_top",
+                          controller: "analytics",
+                          action: "submit->analytics#track",
+                          analytics_event_value: "saved_screener_created" } do |f| %>
+      <%= saved_screener_prefill_fields(screener) %>
+      <%= text_field_tag "saved_screener[name]", nil, placeholder: t("saved_screeners.form.name_placeholder"),
+                                                      required: true, maxlength: 80, class: "form-input" %>
+      <%= f.submit t("saved_screeners.form.save"), class: "btn btn-primary btn-sm" %>
+    <% end %>
+    <% unless current_user.pro? %>
+      <p class="text-xs text-muted mt-1"><%= t("saved_screeners.form.free_hint") %></p>
+    <% end %>
+  <% elsif current_user.pro? %>
+    <p class="text-sm text-muted"><%= t("saved_screeners.form.quota_reached", limit: SavedScreener::PRO_LIMIT) %></p>
+  <% else %>
+    <%= render "shared/gate_notice", type: :upgrade, message: t("gates.saved_screener_limit") %>
+  <% end %>
+</div>

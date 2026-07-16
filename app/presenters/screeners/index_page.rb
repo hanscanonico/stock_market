@@ -47,12 +47,7 @@ module Screeners
     end
 
     def scan_fingerprint
-      @scan_fingerprint ||= Digest::SHA256.hexdigest(
-        [criteria.indicator_kind, criteria.period, criteria.params,
-         criteria.output, criteria.comparator, criteria.threshold,
-         criteria.compare_kind, criteria.compare_period, criteria.compare_output,
-         selected_category].to_json
-      )
+      @scan_fingerprint ||= Screeners::Fingerprint.for(condition: criteria, category: selected_category)
     end
 
     private

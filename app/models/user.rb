@@ -16,6 +16,7 @@ class User < ApplicationRecord
   has_many :watchlist_items, dependent: :destroy
   has_many :chart_preferences, class_name: "UserChartPreference", dependent: :destroy
   has_many :indicator_alerts, dependent: :destroy
+  has_many :saved_screeners, dependent: :destroy
   has_many :arena_agents, class_name: "Arena::Agent", dependent: :destroy
   has_one :layout_preference, class_name: "UserLayoutPreference", dependent: :destroy
 

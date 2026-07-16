@@ -33,6 +33,7 @@ Rails.application.routes.draw do
   end
   resources :articles, only: [:index, :show], param: :slug
   resources :screeners, only: [:index]
+  resources :saved_screeners, only: %i[index create update destroy]
   namespace :arena, path: "alpha-arena" do
     resources :agents, only: %i[index new create destroy]
   end

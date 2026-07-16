@@ -72,6 +72,9 @@ production:
   database_prewarm:
     class: DatabasePrewarmJob
     schedule: "30 6 * * *"
+  evaluate_saved_screeners:
+    class: EvaluateSavedScreenersJob
+    schedule: "45 6 * * *"
   evaluate_indicator_alerts:
     class: EvaluateIndicatorAlertsJob
     schedule: "0 7 * * *"

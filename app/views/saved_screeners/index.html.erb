@@ -1,0 +1,23 @@
+<% set_seo(title: t("saved_screeners.index.title"), description: t("seo.saved_screeners.description"), canonical: saved_screeners_url, noindex: true) %>
+
+<div class="container mt-6">
+  <div class="flex flex-between items-center mb-4">
+    <h1 class="text-2xl font-semibold"><%= t("saved_screeners.index.title") %></h1>
+    <%= link_to t("saved_screeners.index.new_screen"), screeners_path, class: "btn btn-primary btn-sm" %>
+  </div>
+
+  <% unless current_user.pro? %>
+    <div class="mb-4">
+      <%= render "shared/gate_notice", type: :upgrade, message: t("gates.saved_screener_notify") %>
+    </div>
+  <% end %>
+
+  <% if @saved_screeners.empty? %>
+    <p class="text-muted"><%= t("saved_screeners.index.empty") %></p>
+  <% else %>
+    <div id="saved_screeners">
+      <%= render @saved_screeners %>
+    </div>
+    <%== pagy_nav(@pagy) if @pagy.pages > 1 %>
+  <% end %>
+</div>
