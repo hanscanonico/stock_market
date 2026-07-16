@@ -1,9 +1,14 @@
 <% set_seo(title: t("seo.screener.title"), description: t("seo.screener.description"), canonical: screeners_path, noindex: false) %>
 
 <div class="container mt-6">
-  <div class="mb-6">
-    <h1 class="text-2xl font-bold"><%= t("screener.title") %></h1>
-    <p class="text-muted text-sm mt-1"><%= t("screener.subtitle") %></p>
+  <div class="mb-6 flex flex-between items-center flex-wrap gap-2">
+    <div>
+      <h1 class="text-2xl font-bold"><%= t("screener.title") %></h1>
+      <p class="text-muted text-sm mt-1"><%= t("screener.subtitle") %></p>
+    </div>
+    <% if user_signed_in? %>
+      <%= link_to t("saved_screeners.index.title"), saved_screeners_path, class: "btn btn-outline btn-sm" %>
+    <% end %>
   </div>
 
   <% if @screener.accessible? %>

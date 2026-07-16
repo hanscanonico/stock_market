@@ -1,0 +1,31 @@
+<h2><%= t("saved_screener_mailer.new_matches.greeting", name: @user.email) %></h2>
+<p><%= t("saved_screener_mailer.new_matches.intro") %></p>
+
+<% @results.each do |entry| %>
+  <% screener = entry[:screener] %>
+  <h3 style="margin-top: 24px; margin-bottom: 4px;"><%= t("saved_screener_mailer.new_matches.section_title", name: screener.name, count: entry[:matches].size) %></h3>
+  <p style="margin-top: 0; color: #5A5752; font-size: 14px;"><%= alert_condition_summary(screener) %></p>
+
+  <table style="border-collapse: collapse; width: 100%;">
+    <thead>
+      <tr>
+        <th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;"><%= t("saved_screener_mailer.new_matches.col_asset") %></th>
+        <th style="text-align: right; padding: 8px; border-bottom: 1px solid #ddd;"><%= t("saved_screener_mailer.new_matches.col_value") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% entry[:matches].each do |match| %>
+        <tr>
+          <td style="padding: 8px; border-bottom: 1px solid #eee;">
+            <%= link_to "#{match[:asset].symbol} — #{match[:asset].processed_name}", instrument_url(symbol: match[:asset].symbol) %>
+          </td>
+          <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: right;"><%= match[:value]&.round(4) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+
+<p style="margin-top: 24px;">
+  <%= link_to t("saved_screener_mailer.new_matches.manage_link"), saved_screeners_url %>
+</p>

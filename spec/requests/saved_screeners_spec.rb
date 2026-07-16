@@ -1,0 +1,113 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "SavedScreeners", type: :request do
+  let(:free_user) { create(:user) }
+  let(:pro_user)  { create(:user, :pro) }
+
+  let(:valid_params) do
+    { saved_screener: { name: "Oversold large caps", category: "stock",
+                        indicator_kind: "rsi", period: 14, output: "value",
+                        comparator: "is_below", threshold: "30" } }
+  end
+
+  describe "GET /saved_screeners" do
+    it "redirects guests to sign in" do
+      get saved_screeners_path
+      expect(response).to redirect_to(new_user_session_path)
+    end
+
+    it "lists the current user's screens only" do
+      mine = create(:saved_screener, user: pro_user, name: "Mine")
+      create(:saved_screener, name: "Someone else's")
+      sign_in pro_user
+
+      get saved_screeners_path
+      expect(response.body).to include(mine.name)
+      expect(response.body).not_to include("Someone else")
+    end
+  end
+
+  describe "POST /saved_screeners" do
+    context "with a pro user" do
+      before { sign_in pro_user }
+
+      it "creates the screen with the nightly email enabled" do
+        expect { post saved_screeners_path, params: valid_params }
+          .to change(SavedScreener, :count).by(1)
+
+        screener = SavedScreener.last
+        expect(screener.notify).to be true
+        expect(response).to redirect_to(saved_screeners_path)
+      end
+    end
+
+    context "with a free user" do
+      before { sign_in free_user }
+
+      it "creates the screen with the nightly email clamped off" do
+        post saved_screeners_path, params: valid_params
+
+        expect(SavedScreener.last.notify).to be false
+      end
+
+      it "rejects a second screen over the free quota" do
+        create(:saved_screener, user: free_user)
+
+        expect { post saved_screeners_path, params: valid_params }
+          .not_to change(SavedScreener, :count)
+      end
+    end
+
+    context "with invalid params" do
+      before { sign_in pro_user }
+
+      it "does not create and redirects back with an alert" do
+        invalid = { saved_screener: valid_params[:saved_screener].merge(name: "") }
+
+        expect { post saved_screeners_path, params: invalid }
+          .not_to change(SavedScreener, :count)
+        expect(response).to have_http_status(:redirect)
+      end
+    end
+  end
+
+  describe "PATCH /saved_screeners/:id" do
+    it "keeps notify off for a free user" do
+      screener = create(:saved_screener, user: free_user)
+      sign_in free_user
+
+      patch saved_screener_path(screener), params: { saved_screener: { notify: true } }
+      expect(screener.reload.notify).to be false
+    end
+
+    it "toggles active state" do
+      screener = create(:saved_screener, user: pro_user)
+      sign_in pro_user
+
+      patch saved_screener_path(screener), params: { saved_screener: { active: false } }
+      expect(screener.reload.active).to be false
+    end
+
+    it "404s on another user's screen" do
+      screener = create(:saved_screener, user: free_user)
+      sign_in pro_user
+
+      patch saved_screener_path(screener), params: { saved_screener: { active: false } }
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
+  describe "DELETE /saved_screeners/:id" do
+    it "deletes the screen and its matches" do
+      screener = create(:saved_screener, user: pro_user)
+      create(:saved_screener_match, saved_screener: screener)
+      sign_in pro_user
+
+      expect { delete saved_screener_path(screener) }
+        .to change(SavedScreener, :count).by(-1)
+        .and change(SavedScreenerMatch, :count).by(-1)
+    end
+  end
+end

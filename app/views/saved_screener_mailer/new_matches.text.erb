@@ -1,0 +1,13 @@
+<%= t("saved_screener_mailer.new_matches.greeting", name: @user.email) %>
+
+<%= t("saved_screener_mailer.new_matches.intro") %>
+
+<% @results.each do |entry| %>
+<% screener = entry[:screener] %>
+<%= t("saved_screener_mailer.new_matches.section_title", name: screener.name, count: entry[:matches].size) %> (<%= alert_condition_summary(screener) %>)
+<% entry[:matches].each do |match| %>
+- <%= match[:asset].symbol %> (<%= match[:asset].processed_name %>): <%= match[:value]&.round(4) %> — <%= instrument_url(symbol: match[:asset].symbol) %>
+<% end %>
+<% end %>
+
+<%= t("saved_screener_mailer.new_matches.manage_link") %>: <%= saved_screeners_url %>

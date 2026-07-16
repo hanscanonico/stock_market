@@ -1,0 +1,50 @@
+<div id="<%= dom_id(saved_screener) %>" class="alert-row">
+  <div class="alert-row-left">
+    <span class="font-semibold"><%= saved_screener.name %></span>
+    <% if saved_screener.notify? %>
+      <span class="badge badge-warning"><%= t("saved_screeners.daily_email_badge") %></span>
+    <% end %>
+    <span class="badge"><%= category_display_name(saved_screener.category) %></span>
+    <span class="alert-condition text-sm"><%= alert_condition_summary(saved_screener) %></span>
+    <% if saved_screener.last_run_at %>
+      <span class="text-xs text-muted">
+        <%= t("saved_screeners.last_run", time: time_ago_in_words(saved_screener.last_run_at), count: saved_screener.last_match_count.to_i) %>
+      </span>
+    <% end %>
+  </div>
+
+  <div class="alert-row-right flex items-center gap-3">
+    <% if current_user.pro? %>
+      <%= button_to saved_screener_path(saved_screener), method: :patch,
+                                                         params: { saved_screener: { notify: !saved_screener.notify } },
+                                                         class: "btn btn-outline btn-sm", data: { turbo_stream: "" } do %>
+        <%= saved_screener.notify? ? t("saved_screeners.actions.disable_email") : t("saved_screeners.actions.enable_email") %>
+      <% end %>
+    <% else %>
+      <%= link_to t("saved_screeners.notify_pro_gate"), new_subscription_path,
+                  class: "text-accent text-sm",
+                  data: { turbo_frame: "_top",
+                          controller: "analytics",
+                          action: "analytics#track",
+                          analytics_event_value: "saved_screener_notify_gate_clicked" } %>
+    <% end %>
+
+    <span class="badge <%= saved_screener.active? ? "badge-success" : "badge-info" %>">
+      <%= saved_screener.active? ? t("saved_screeners.status.active") : t("saved_screeners.status.paused") %>
+    </span>
+
+    <%= button_to saved_screener_path(saved_screener), method: :patch,
+                                                       params: { saved_screener: { active: !saved_screener.active } },
+                                                       class: "btn btn-outline btn-sm", data: { turbo_stream: "" } do %>
+      <%= saved_screener.active? ? t("saved_screeners.actions.pause") : t("saved_screeners.actions.resume") %>
+    <% end %>
+
+    <%= link_to t("saved_screeners.actions.run_now"), screeners_path(saved_screener_run_params(saved_screener)),
+                class: "btn btn-outline btn-sm", data: { turbo_frame: "_top" } %>
+
+    <%= button_to saved_screener_path(saved_screener), method: :delete, class: "btn btn-outline btn-sm btn-danger",
+                                                       data: { turbo_confirm: t("saved_screeners.actions.confirm_delete"), turbo_stream: "" } do %>
+      <%= t("saved_screeners.actions.delete") %>
+    <% end %>
+  </div>
+</div>

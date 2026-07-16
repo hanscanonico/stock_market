@@ -42,8 +42,11 @@ class Ability
     can :use_screener, :asset
     can :manage, WatchlistItem, user_id: user.id
     can :manage, IndicatorAlert, user_id: user.id
+    can :manage, SavedScreener, user_id: user.id
 
     can :create_indicator_alert, :asset if user.pro? || user.indicator_alerts.active.count < FREE_ALERT_LIMIT
+    can :create_saved_screener, :asset if user.saved_screeners.count < saved_screener_limit(user)
+    can :notify_saved_screener, :asset if user.pro?
 
     return unless user.pro?
 
@@ -52,5 +55,9 @@ class Ability
 
   def grant_pro_abilities
     can :create, Arena::Agent
+  end
+
+  def saved_screener_limit(user)
+    user.pro? ? SavedScreener::PRO_LIMIT : SavedScreener::FREE_LIMIT
   end
 end

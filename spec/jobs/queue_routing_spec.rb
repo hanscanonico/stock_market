@@ -11,7 +11,8 @@ RSpec.describe "Job queue routing" do
     "arena" => [Arena::DailyJob],
     "imports" => [DailyAssetUpdateJob, SingleAssetUpdateJob, SingleAssetImportJob],
     "notifications" => [EvaluateIndicatorAlertsJob],
-    "maintenance" => [GenerateSitemapJob, DatabasePrewarmJob, Arena::HealthCheckJob, Outbox::ProcessEventsJob]
+    "maintenance" => [GenerateSitemapJob, DatabasePrewarmJob, Arena::HealthCheckJob, Outbox::ProcessEventsJob,
+                      EvaluateSavedScreenersJob]
   }.each do |queue, jobs|
     jobs.each do |job|
       it "routes #{job} to the #{queue} lane" do

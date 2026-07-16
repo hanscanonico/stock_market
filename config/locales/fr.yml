@@ -51,6 +51,8 @@ fr:
     screener:
       title: "Screener d'actifs — VantageLedger"
       description: "Scannez tous les actifs selon des conditions d'indicateurs."
+    saved_screeners:
+      description: "Gérez vos screens sauvegardés et vos emails quotidiens de nouveaux résultats."
     alpha_arena:
       title: "Alpha Arena — Classement des stratégies | VantageLedger"
       description: "Des agents qui investissent de l'argent fictif s'affrontent sur des concours d'1 jour, 1 semaine, 1 mois et 1 an."
@@ -152,12 +154,16 @@ fr:
           screener:
             one: "%{count} scan gratuit du Screener par jour"
             other: "%{count} scans gratuits du Screener par jour"
+          saved_screeners:
+            one: "%{count} screen sauvegardé"
+            other: "%{count} screens sauvegardés"
       pro:
         name: "Pro"
         tagline: "Tout le plan Gratuit, plus :"
         features:
           alerts: "Alertes d'indicateurs illimitées"
           screener: "Scans du Screener illimités"
+          saved_screeners: "%{count} screens sauvegardés avec email quotidien des nouveaux résultats"
           arena: "Créez vos propres agents de trading dans l'Alpha Arena"
     success:
       pending: "Votre paiement est en cours de traitement. Les fonctionnalités Pro seront disponibles sous peu."
@@ -653,6 +659,8 @@ fr:
     alerts_signup: "Créez un compte gratuit pour configurer des alertes sur indicateurs."
     screener_signup: "Créez un compte gratuit pour utiliser le Screener d'actifs."
     screener_limit: "Vous avez utilisé vos 5 scans gratuits pour aujourd'hui."
+    saved_screener_limit: "Vous avez sauvegardé votre screen gratuit."
+    saved_screener_notify: "L'email quotidien des nouveaux résultats est une fonctionnalité Pro."
     sma_teaser: "Inscrivez-vous pour accéder aux indicateurs d'analyse technique comme les Moyennes Mobiles."
     sma_upgrade: "Passez à Pro pour choisir n'importe quelle période et afficher plusieurs SMA simultanément."
     ema_teaser: "Inscrivez-vous pour accéder aux indicateurs d'analyse technique comme les Moyennes Mobiles Exponentielles."
@@ -969,6 +977,34 @@ fr:
       empty: "Aucun actif ne correspond aux critères."
       invalid: "Veuillez corriger les erreurs du formulaire avant de lancer le scan."
 
+  saved_screeners:
+    index:
+      title: "Screens sauvegardés"
+      new_screen: "Nouveau screen"
+      empty: "Vous n'avez encore sauvegardé aucun screen. Configurez-en un dans le Screener puis sauvegardez-le."
+    form:
+      name_placeholder: "Nommez ce screen"
+      save: "Sauvegarder ce screen"
+      free_hint: "Les screens sauvegardés sont relancés chaque nuit. Passez à Pro pour recevoir les nouveaux résultats par email."
+      quota_reached: "Vous avez atteint la limite de %{limit} screens sauvegardés. Supprimez-en un pour en sauvegarder un autre."
+    daily_email_badge: "Email quotidien"
+    notify_pro_gate: "Recevoir les nouveaux résultats par email — Pro"
+    last_run: "dernier scan il y a %{time} · %{count} résultats"
+    status:
+      active: "Actif"
+      paused: "En pause"
+    actions:
+      enable_email: "Activer l'email quotidien"
+      disable_email: "Désactiver l'email quotidien"
+      pause: "Mettre en pause"
+      resume: "Réactiver"
+      run_now: "Lancer maintenant"
+      delete: "Supprimer"
+      confirm_delete: "Supprimer ce screen sauvegardé ?"
+    flash:
+      created: "Screen sauvegardé. Il sera relancé chaque nuit."
+      deleted: "Screen sauvegardé supprimé."
+
   alerts:
     guest:
       heading: "Alertes sur Indicateurs"
@@ -1049,6 +1085,20 @@ fr:
       value_label: "Valeur :"
       manage_link: "Gérer les alertes"
 
+  saved_screener_mailer:
+    new_matches:
+      subject:
+        one: "1 nouveau résultat sur vos screens sauvegardés"
+        other: "%{count} nouveaux résultats sur vos screens sauvegardés"
+      greeting: "Bonjour %{name},"
+      intro: "Le scan de cette nuit a trouvé de nouveaux résultats sur vos screens sauvegardés :"
+      section_title:
+        one: "%{count} nouveau résultat sur « %{name} »"
+        other: "%{count} nouveaux résultats sur « %{name} »"
+      col_asset: "Actif"
+      col_value: "Valeur"
+      manage_link: "Gérer les screens sauvegardés"
+
   cookie_consent:
     message: "Nous utilisons des cookies analytiques pour améliorer votre expérience. Aucune donnée personnelle n'est partagée avec des tiers."
     accept: "Accepter"
@@ -1067,6 +1117,15 @@ fr:
         compare_kind: "Indicateur de comparaison"
         compare_output: "Métrique de comparaison"
         cooldown_hours: "Délai de répétition"
+      saved_screener:
+        name: "Nom"
+        category: "Catégorie"
+        indicator_kind: "Indicateur"
+        output: "Métrique"
+        comparator: "Condition"
+        threshold: "Seuil"
+        compare_kind: "Indicateur de comparaison"
+        compare_output: "Métrique de comparaison"
     errors:
       models:
         user:
@@ -1101,6 +1160,21 @@ fr:
               ambiguous_right_branch: "doit avoir soit un seuil soit une série de comparaison, pas les deux"
               missing_right_branch: "doit avoir soit un seuil soit une série de comparaison"
               alert_quota_exceeded: "le plan gratuit autorise seulement %{limit} alerte(s) active(s). Passez à Pro pour des alertes illimitées."
+        saved_screener:
+          attributes:
+            indicator_kind:
+              not_alertable: "n'est pas un indicateur avec des alertes disponibles"
+            output:
+              blank: "doit être remplie"
+              invalid: "n'est pas une métrique valide pour cet indicateur"
+            compare_kind:
+              not_alertable: "n'est pas un indicateur avec des alertes disponibles"
+            compare_output:
+              invalid: "n'est pas une métrique valide pour cet indicateur"
+            base:
+              ambiguous_right_branch: "doit avoir soit un seuil soit une série de comparaison, pas les deux"
+              missing_right_branch: "doit avoir soit un seuil soit une série de comparaison"
+              saved_screener_quota_exceeded: "votre plan autorise au maximum %{limit} screen(s) sauvegardé(s). Passez à Pro pour en sauvegarder davantage."
         arena/agent:
           attributes:
             base:

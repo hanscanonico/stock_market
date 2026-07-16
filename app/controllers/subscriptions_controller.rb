@@ -12,6 +12,8 @@ class SubscriptionsController < ApplicationController
 
     @free_alert_limit = IndicatorAlert::FREE_ALERT_LIMIT
     @free_screener_limit = Ability::FREE_SCREENER_DAILY_LIMIT
+    @free_saved_screener_limit = SavedScreener::FREE_LIMIT
+    @pro_saved_screener_limit = SavedScreener::PRO_LIMIT
   end
 
   def create
