@@ -21,18 +21,9 @@ The **write side is now built**: `indicator_snapshots` (one row per asset/date/i
 
 ## 2. Cross-Asset Screener
 
-**Status:** Not started  
-**Effort:** Med-High  
-**Reuses:** Calculators, Pagy, CanCanCan gating  
+**Status:** Shipped — interactive screener at `/screeners` (all plans), plus saved screens with nightly new-match emails (`SavedScreener`, `EvaluateSavedScreenersJob`; email is Pro-only)
 
-"Show every stock where MACD just crossed up." Applies the full indicator breadth across the whole asset universe. Classic Pro power-feature.
-
-**What to do:**
-- Screener form: pick indicator + condition + threshold
-- Background or on-demand job computes the condition across all assets (depends on indicator caching)
-- Results page with Pagy pagination, sortable columns
-- Gate on Pro plan
-- Stretch: save/name screener presets per user
+The screener read path still computes indicators on demand; the `indicator_snapshots` cutover is tracked in section 1.
 
 ---
 
