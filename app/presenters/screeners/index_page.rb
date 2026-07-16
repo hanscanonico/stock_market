@@ -60,18 +60,13 @@ module Screeners
 
     def cached_raw_matches
       Rails.cache.fetch(scan_cache_key, expires_in: 5.minutes) do
-        Indicators::ScreenerScanService.call(criteria: criteria, asset_scope: build_asset_scope)
+        Indicators::ScreenerScanService.call(criteria: criteria,
+                                             asset_scope: Screeners::AssetScope.for(selected_category))
       end
     end
 
     def scan_cache_key
       "screener/scan/#{scan_fingerprint}"
-    end
-
-    def build_asset_scope
-      scope = Asset.where(asset_values_count: 2..)
-      scope = scope.by_type(selected_category) unless selected_category == "all"
-      scope
     end
 
     def sort_matches(raw)

@@ -20,7 +20,7 @@ class SavedScreenersController < ApplicationController
   end
 
   def update
-    @saved_screener.update!(toggle_params)
+    @saved_screener.update_columns(toggle_attributes) if toggle_attributes.any?
 
     respond_to do |format|
       format.turbo_stream
@@ -56,5 +56,18 @@ class SavedScreenersController < ApplicationController
 
   def toggle_params
     params.expect(saved_screener: %i[active notify])
+  end
+
+  # Toggling active/notify is bookkeeping and must never be blocked by
+  # condition validations (e.g. an indicator later removed from the registry),
+  # so the flags are written with update_columns after casting and clamping.
+  def toggle_attributes
+    @toggle_attributes ||= begin
+      attrs = toggle_params.to_h.to_h do |key, value|
+        [key.to_sym, SavedScreener.type_for_attribute(key).cast(value)]
+      end
+      attrs[:notify] = false if attrs[:notify] && !current_user.pro?
+      attrs
+    end
   end
 end

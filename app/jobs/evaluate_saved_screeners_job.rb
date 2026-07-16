@@ -31,17 +31,12 @@ class EvaluateSavedScreenersJob < ApplicationJob
   end
 
   def scan(screener)
-    Indicators::ScreenerScanService.call(criteria: screener, asset_scope: asset_scope_for(screener))
+    Indicators::ScreenerScanService.call(criteria: screener,
+                                         asset_scope: Screeners::AssetScope.for(screener.category))
   rescue StandardError => e
     Rails.logger.error("EvaluateSavedScreenersJob: scan failed for SavedScreener##{screener.id}: #{e.message}")
     Sentry.capture_exception(e, extra: { saved_screener_id: screener.id }) if Sentry.initialized?
     nil
-  end
-
-  def asset_scope_for(screener)
-    scope = Asset.where(asset_values_count: 2..)
-    scope = scope.by_type(screener.category) unless screener.category == "all"
-    scope
   end
 
   def record_run(screener, results, new_matches_by_user)
