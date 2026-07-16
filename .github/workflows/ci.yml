@@ -46,6 +46,13 @@ jobs:
       - name: Vendored JS matches package.json
         run: ruby bin/vendor_js check
 
+      # Same drift protection for the design-system core CSS: fails when the
+      # numbered stylesheets diverge from the design_system commit pinned in
+      # bin/vendor_css, so edits land in that repo first and arrive here via
+      # a pin bump + `bin/vendor_css sync`.
+      - name: Vendored CSS matches pinned design_system commit
+        run: ruby bin/vendor_css check
+
   lint:
     runs-on: ubuntu-latest
     steps:

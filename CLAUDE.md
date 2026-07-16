@@ -261,9 +261,14 @@ Class-level docs are welcome where they explain *why the object exists* and how 
 
 ### File Structure (Load Order)
 CSS files in `app/assets/stylesheets/` are numbered for explicit load order.
-The numbered core (`00`–`05`) is the shared design system, **vendored from
-`~/Projets/rails_template`** — improve it here, then port the change back to
-that repo (and vice versa). App-specific styles are never vendored.
+The structural core (`00-tokens-structural` through `05-typography`) is the
+shared design system, **vendored from
+[hanscanonico/design_system](https://github.com/hanscanonico/design_system)**
+at the commit pinned in `bin/vendor_css`. The flow is one-directional: never
+edit these six files here — make the change in the design_system repo, then
+bump the pin and run `bin/vendor_css sync` (CI fails on drift via
+`bin/vendor_css check`). `00-tokens-brand.css` is the app-owned brand layer
+and is deliberately not synced; app-specific styles are never vendored.
 
 | File | Purpose |
 |------|---------|

@@ -1,0 +1,82 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Keeps the design-system core (the numbered CSS files in
+# app/assets/stylesheets/) in lockstep with the commit of
+# https://github.com/hanscanonico/design_system pinned below. The flow is
+# one-directional: change the design system in that repo first, then bump PIN
+# and run sync. 00-tokens-brand.css is the per-app brand layer and
+# app-tokens.css holds app-specific tokens — neither is synced.
+#
+#   bin/vendor_css sync    # download the pinned files into place
+#   bin/vendor_css check   # exit 1 if any vendored file differs from its pin
+
+require "open-uri"
+require "openssl"
+require "net/http"
+
+ROOT = File.expand_path("..", __dir__)
+
+REPO = "hanscanonico/design_system"
+PIN = "f4babaf6958c75b4201f19a0cc9847b555145ba9"
+
+FILES = %w[
+  00-tokens-structural.css
+  01-buttons.css
+  02-forms.css
+  03-layout.css
+  04-components.css
+  05-typography.css
+].freeze
+
+mode = ARGV.first
+abort "usage: bin/vendor_css sync|check" unless %w[sync check].include?(mode)
+
+MAX_ATTEMPTS = 3
+TRANSIENT_ERRORS = [
+  SocketError, Net::OpenTimeout, Net::ReadTimeout, EOFError, OpenSSL::SSL::SSLError,
+  Errno::ECONNRESET, Errno::ECONNREFUSED, Errno::EPIPE
+].freeze
+
+def fetch(url)
+  attempts = 0
+  begin
+    attempts += 1
+    URI.parse(url).open(open_timeout: 10, read_timeout: 10, &:read).force_encoding(Encoding::BINARY)
+  rescue OpenURI::HTTPError => e
+    status = e.io.status.first.to_i
+    abort "bin/vendor_css: failed to download #{url} (#{e.message})" unless status == 429 || status >= 500
+
+    abort_after_retries(url, e, attempts) if attempts >= MAX_ATTEMPTS
+    sleep(attempts)
+    retry
+  rescue *TRANSIENT_ERRORS => e
+    abort_after_retries(url, e, attempts) if attempts >= MAX_ATTEMPTS
+
+    sleep(attempts)
+    retry
+  end
+end
+
+def abort_after_retries(url, error, attempts)
+  abort "bin/vendor_css: failed to download #{url} after #{attempts} attempts (#{error.message})"
+end
+
+drift = []
+
+FILES.each do |name|
+  remote = fetch("https://raw.githubusercontent.com/#{REPO}/#{PIN}/css/#{name}")
+  file = File.join(ROOT, "app/assets/stylesheets", name)
+  next if File.exist?(file) && File.binread(file) == remote
+
+  drift << "app/assets/stylesheets/#{name} does not match #{REPO}@#{PIN[0, 7]}"
+  File.binwrite(file, remote) if mode == "sync"
+end
+
+if mode == "check"
+  abort "Vendored CSS out of sync with the pinned design_system commit:\n  #{drift.join("\n  ")}" unless drift.empty?
+
+  puts "Vendored CSS matches #{REPO}@#{PIN[0, 7]}."
+else
+  puts drift.empty? ? "Already in sync." : "Re-vendored:\n  #{drift.join("\n  ")}"
+end
