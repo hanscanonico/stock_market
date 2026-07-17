@@ -717,6 +717,8 @@ en:
     form:
       name_placeholder: "Name this screen"
       save: "Save this screen"
+      rename: "Rename"
+      saved_hint: "This screen is saved and runs nightly. Rename or delete it here."
       free_hint: "Saved screens run nightly. Upgrade to Pro to get new matches by email."
       quota_reached: "You've reached the limit of %{limit} saved screens. Delete one to save another."
     daily_email_badge: "Daily email"
@@ -735,6 +737,7 @@ en:
       confirm_delete: "Delete this saved screen?"
     flash:
       created: "Screen saved. It will run nightly."
+      renamed: "Saved screen renamed."
       deleted: "Saved screen deleted."
 
   gates:

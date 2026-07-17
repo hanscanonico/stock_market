@@ -262,7 +262,7 @@ Class-level docs are welcome where they explain *why the object exists* and how 
 ### File Structure (Load Order)
 CSS files in `app/assets/stylesheets/` are numbered for explicit load order.
 The numbered core (`00`–`05`) is the shared design system, **vendored from
-`~/Projets/design_system`** — improve it here, then port the change back to
+`~/Projets/rails_template`** — improve it here, then port the change back to
 that repo (and vice versa). App-specific styles are never vendored.
 
 | File | Purpose |

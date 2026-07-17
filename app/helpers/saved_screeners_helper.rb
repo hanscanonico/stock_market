@@ -3,6 +3,7 @@
 module SavedScreenersHelper
   def saved_screener_run_params(saved_screener)
     {
+      saved_screener_id: saved_screener.id,
       indicator_kind: saved_screener.indicator_kind,
       period: saved_screener.period,
       output: saved_screener.output,

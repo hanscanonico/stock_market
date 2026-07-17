@@ -26,6 +26,23 @@ RSpec.describe Screeners::IndexPage do
     end
   end
 
+  describe "#saved_screener" do
+    it "resolves the id for its owner and stays nil for anyone else" do
+      owner = create(:user, :pro)
+      saved = create(:saved_screener, user: owner)
+      params = ActionController::Parameters.new(saved_screener_id: saved.id)
+
+      mine = described_class.build(params: params, ability: Ability.new(owner), user: owner)
+      expect(mine.saved_screener).to eq(saved)
+
+      someone_else = described_class.build(params: params, ability: pro_ability, user: create(:user))
+      expect(someone_else.saved_screener).to be_nil
+
+      guest = described_class.build(params: params, ability: pro_ability)
+      expect(guest.saved_screener).to be_nil
+    end
+  end
+
   describe "#selected_category" do
     it "defaults to all and rejects unknown categories" do
       expect(build_page.selected_category).to eq("all")

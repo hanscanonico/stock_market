@@ -58,6 +58,32 @@ RSpec.describe "Saved Screeners", type: :system, js: true do
     end
   end
 
+  describe "running a saved screen" do
+    let!(:screener) do
+      create(:saved_screener, user: user, name: "Oversold watch",
+                              comparator: "is_above", threshold: 1)
+    end
+
+    it "offers rename and delete instead of the create form", :aggregate_failures do
+      visit saved_screeners_path
+      click_link I18n.t("saved_screeners.actions.run_now")
+
+      expect(page).to have_text(I18n.t("screener.results.title"))
+      expect(page).to have_no_field("saved_screener[name]", placeholder: I18n.t("saved_screeners.form.name_placeholder"))
+
+      fill_in "saved_screener[name]", with: "Momentum watch"
+      click_button I18n.t("saved_screeners.form.rename")
+      expect(page).to have_text(I18n.t("saved_screeners.flash.renamed"))
+      expect(screener.reload.name).to eq("Momentum watch")
+
+      accept_confirm do
+        click_button I18n.t("saved_screeners.actions.delete")
+      end
+      expect(page).to have_text(I18n.t("saved_screeners.flash.deleted"))
+      expect(page).to have_field("saved_screener[name]", placeholder: I18n.t("saved_screeners.form.name_placeholder"))
+    end
+  end
+
   describe "free user at the saved-screen quota" do
     let(:user) { create(:user) }
     let!(:screener) { create(:saved_screener, user: user, name: "My only screen") }

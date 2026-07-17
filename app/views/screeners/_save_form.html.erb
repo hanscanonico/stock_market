@@ -1,5 +1,19 @@
 <div class="screener-save mt-4">
-  <% if can? :create_saved_screener, :asset %>
+  <% if screener.saved_screener %>
+    <div class="flex items-center gap-2 flex-wrap">
+      <%= form_with model: screener.saved_screener, class: "flex items-center gap-2 flex-wrap",
+                    data: { turbo_frame: "_top" } do |f| %>
+        <%= f.text_field :name, required: true, maxlength: 80, class: "form-input" %>
+        <%= f.submit t("saved_screeners.form.rename"), class: "btn btn-primary btn-sm" %>
+      <% end %>
+      <%= button_to t("saved_screeners.actions.delete"),
+                    saved_screener_path(screener.saved_screener, origin: "screener"),
+                    method: :delete, class: "btn btn-outline btn-sm btn-danger",
+                    form: { data: { turbo_frame: "_top" } },
+                    data: { turbo_confirm: t("saved_screeners.actions.confirm_delete") } %>
+    </div>
+    <p class="text-xs text-muted mt-1"><%= t("saved_screeners.form.saved_hint") %></p>
+  <% elsif can? :create_saved_screener, :asset %>
     <%= form_with url: saved_screeners_path, method: :post, class: "flex items-center gap-2 flex-wrap",
                   data: { turbo_frame: "_top",
                           controller: "analytics",

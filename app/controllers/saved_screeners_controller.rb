@@ -20,6 +20,8 @@ class SavedScreenersController < ApplicationController
   end
 
   def update
+    return rename if params[:saved_screener].key?(:name)
+
     @saved_screener.update_columns(toggle_attributes) if toggle_attributes.any?
 
     respond_to do |format|
@@ -31,6 +33,11 @@ class SavedScreenersController < ApplicationController
   def destroy
     @saved_screener.destroy!
 
+    if params[:origin] == "screener"
+      redirect_back fallback_location: saved_screeners_path, notice: t("saved_screeners.flash.deleted")
+      return
+    end
+
     respond_to do |format|
       format.turbo_stream
       format.html { redirect_to saved_screeners_path, notice: t("saved_screeners.flash.deleted") }
@@ -38,6 +45,19 @@ class SavedScreenersController < ApplicationController
   end
 
   private
+
+  def rename
+    if @saved_screener.update(rename_params)
+      redirect_back fallback_location: saved_screeners_path, notice: t("saved_screeners.flash.renamed")
+    else
+      redirect_back fallback_location: saved_screeners_path,
+                    alert: @saved_screener.errors.full_messages.to_sentence
+    end
+  end
+
+  def rename_params
+    params.expect(saved_screener: [:name])
+  end
 
   def set_saved_screener
     @saved_screener = current_user.saved_screeners.find(params[:id])

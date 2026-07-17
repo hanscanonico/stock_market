@@ -138,6 +138,32 @@ RSpec.describe "Screeners", type: :request do
           expect(response).to have_http_status(:ok)
         end
       end
+
+      context "with a saved_screener_id" do
+        let(:run_params) do
+          { indicator_kind: "rsi", period: 14, output: "value",
+            comparator: "is_above", threshold: "1" }
+        end
+
+        it "shows rename and delete controls instead of the create form" do
+          saved = create(:saved_screener, user: pro_user, name: "My screen")
+
+          get screeners_path, params: run_params.merge(saved_screener_id: saved.id)
+
+          expect(response.body).to include(%(value="My screen"))
+          expect(response.body).to include(I18n.t("saved_screeners.form.rename"))
+          expect(response.body).not_to include(I18n.t("saved_screeners.form.name_placeholder"))
+        end
+
+        it "falls back to the create form for another user's screen" do
+          saved = create(:saved_screener, user: free_user)
+
+          get screeners_path, params: run_params.merge(saved_screener_id: saved.id)
+
+          expect(response.body).to include(I18n.t("saved_screeners.form.name_placeholder"))
+          expect(response.body).not_to include(I18n.t("saved_screeners.form.rename"))
+        end
+      end
     end
   end
 end

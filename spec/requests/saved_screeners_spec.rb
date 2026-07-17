@@ -97,6 +97,24 @@ RSpec.describe "SavedScreeners", type: :request do
       patch saved_screener_path(screener), params: { saved_screener: { active: false } }
       expect(response).to have_http_status(:not_found)
     end
+
+    it "renames the screen" do
+      screener = create(:saved_screener, user: pro_user, name: "Old name")
+      sign_in pro_user
+
+      patch saved_screener_path(screener), params: { saved_screener: { name: "New name" } }
+      expect(screener.reload.name).to eq("New name")
+      expect(response).to redirect_to(saved_screeners_path)
+    end
+
+    it "rejects a blank rename and keeps the old name" do
+      screener = create(:saved_screener, user: pro_user, name: "Old name")
+      sign_in pro_user
+
+      patch saved_screener_path(screener), params: { saved_screener: { name: "" } }
+      expect(screener.reload.name).to eq("Old name")
+      expect(flash[:alert]).to be_present
+    end
   end
 
   describe "DELETE /saved_screeners/:id" do
@@ -108,6 +126,15 @@ RSpec.describe "SavedScreeners", type: :request do
       expect { delete saved_screener_path(screener) }
         .to change(SavedScreener, :count).by(-1)
         .and change(SavedScreenerMatch, :count).by(-1)
+    end
+
+    it "redirects back to the referer with origin screener" do
+      screener = create(:saved_screener, user: pro_user)
+      sign_in pro_user
+
+      delete saved_screener_path(screener, origin: "screener"),
+             headers: { "HTTP_REFERER" => screeners_url(indicator_kind: "rsi") }
+      expect(response).to redirect_to(screeners_url(indicator_kind: "rsi"))
     end
   end
 end

@@ -4,13 +4,24 @@ module Screeners
   class IndexPage
     SORT_OPTIONS = %w[symbol name current_price value].freeze
 
-    def self.build(params:, ability:)
-      new(params: params, ability: ability)
+    def self.build(params:, ability:, user: nil)
+      new(params: params, ability: ability, user: user)
     end
 
-    def initialize(params:, ability:)
+    def initialize(params:, ability:, user: nil)
       @params  = params
       @ability = ability
+      @user    = user
+    end
+
+    def saved_screener
+      return if @user.nil? || @params[:saved_screener_id].blank?
+
+      if defined?(@saved_screener)
+        @saved_screener
+      else
+        @saved_screener = @user.saved_screeners.find_by(id: @params[:saved_screener_id])
+      end
     end
 
     def accessible?

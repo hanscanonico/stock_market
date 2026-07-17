@@ -4,7 +4,7 @@ class ScreenersController < ApplicationController
   include ScreenerTracking
 
   def index
-    @screener = Screeners::IndexPage.build(params: screener_params, ability: current_ability)
+    @screener = Screeners::IndexPage.build(params: screener_params, ability: current_ability, user: current_user)
 
     return unless @screener.submitted? && @screener.accessible?
 
@@ -21,6 +21,6 @@ class ScreenersController < ApplicationController
   def screener_params
     params.permit(:category, :sort, :indicator_kind, :period, :output,
                   :comparator, :threshold, :compare_kind, :compare_period,
-                  :compare_output, params: {})
+                  :compare_output, :saved_screener_id, params: {})
   end
 end

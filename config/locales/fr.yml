@@ -985,6 +985,8 @@ fr:
     form:
       name_placeholder: "Nommez ce screen"
       save: "Sauvegarder ce screen"
+      rename: "Renommer"
+      saved_hint: "Ce screen est sauvegardé et relancé chaque nuit. Renommez-le ou supprimez-le ici."
       free_hint: "Les screens sauvegardés sont relancés chaque nuit. Passez à Pro pour recevoir les nouveaux résultats par email."
       quota_reached: "Vous avez atteint la limite de %{limit} screens sauvegardés. Supprimez-en un pour en sauvegarder un autre."
     daily_email_badge: "Email quotidien"
@@ -1003,6 +1005,7 @@ fr:
       confirm_delete: "Supprimer ce screen sauvegardé ?"
     flash:
       created: "Screen sauvegardé. Il sera relancé chaque nuit."
+      renamed: "Screen sauvegardé renommé."
       deleted: "Screen sauvegardé supprimé."
 
   alerts:
