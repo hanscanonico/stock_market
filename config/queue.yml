@@ -1,7 +1,8 @@
 # Job lanes (see app/jobs and docs/adr/0001-market-data-freshness.md):
 #
 #   critical       Stripe webhooks, per-agent Arena round opening — money + time-sensitive.
-#   notifications  Retryable user-facing delivery (indicator alert emails).
+#   notifications  Retryable user-facing delivery: every ActionMailer deliver_later
+#                  (Devise, indicator alerts, saved screener matches).
 #   arena          Heavy daily Arena orchestration (scoring + row-locked rebalance + settlement across all agents).
 #   imports        Slow external Python market-data I/O (up to 300s per asset).
 #   maintenance    Housekeeping (sitemap, prewarm, queue cleanup).

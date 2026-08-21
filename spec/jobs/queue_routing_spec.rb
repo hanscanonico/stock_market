@@ -20,4 +20,11 @@ RSpec.describe "Job queue routing" do
       end
     end
   end
+
+  it "routes mailer deliveries to the notifications lane" do
+    user = create(:user)
+
+    expect { IndicatorAlertMailer.triggered(user, []).deliver_later }
+      .to have_enqueued_mail(IndicatorAlertMailer, :triggered).with(user, []).on_queue("notifications")
+  end
 end

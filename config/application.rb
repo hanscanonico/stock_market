@@ -32,6 +32,8 @@ module StockMarket
     config.i18n.default_locale = :en
     config.i18n.available_locales = [:en, :fr]
 
+    config.action_mailer.deliver_later_queue_name = :notifications
+
     config.solid_queue.connects_to = { database: { writing: :queue, reading: :queue } }
   end
 end
