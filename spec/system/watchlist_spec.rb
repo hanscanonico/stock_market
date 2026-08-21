@@ -60,6 +60,20 @@ RSpec.describe "Watchlist", type: :system do
           visit watchlist_path
           expect(page).to have_css(".watchlist-toggle.active")
         end
+
+        it "links the symbol through the shared asset row" do
+          visit watchlist_path
+          expect(page).to have_css("a.row-link[href='#{instrument_path(stock.symbol)}']", text: "AAPL")
+        end
+
+        context "with a rising asset" do
+          let(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", daily_change_percent: 2.5) }
+
+          it "shows the upward direction glyph" do
+            visit watchlist_path
+            expect(page).to have_css(".asset-table-change .positive", text: "▲")
+          end
+        end
       end
     end
 
