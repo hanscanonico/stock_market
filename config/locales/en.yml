@@ -88,6 +88,12 @@ en:
     add: "Add to watchlist"
     remove: "Remove from watchlist"
 
+  articles:
+    index:
+      read_more: "Read article →"
+    show:
+      back: "← Back to articles"
+
   subscriptions:
     already_pro: "You are already subscribed to Pro."
     already_subscribed: "You already have an active subscription. Manage it from the billing portal."

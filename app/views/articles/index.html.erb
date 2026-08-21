@@ -9,11 +9,11 @@
   <p class="text-secondary mb-8"><%= t("seo.articles.index.description") %></p>
 
   <div class="grid grid-3">
-    <% ArticlesController::ARTICLES.each do |article| %>
+    <% @articles.each do |article| %>
       <div class="article-card">
         <h2 class="article-card-title"><%= t("seo.articles.#{article[:slug]}.title") %></h2>
         <p class="article-card-description"><%= t("seo.articles.#{article[:slug]}.description") %></p>
-        <%= link_to "Lire l'article →", article_path(article[:slug]), class: "article-card-link" %>
+        <%= link_to t("articles.index.read_more"), article_path(article[:slug]), class: "article-card-link" %>
       </div>
     <% end %>
   </div>
