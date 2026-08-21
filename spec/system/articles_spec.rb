@@ -24,7 +24,7 @@ RSpec.describe "Articles", type: :system do
 
     it "has links to individual articles" do
       visit articles_path
-      expect(page).to have_link(href: article_path("investir-en-bourse"))
+      expect(page).to have_link(I18n.t("articles.index.read_more"), href: article_path("investir-en-bourse"))
       expect(page).to have_link(href: article_path("guide-crypto-bitcoin"))
       expect(page).to have_link(href: article_path("communautes-finance-personnelle"))
     end
