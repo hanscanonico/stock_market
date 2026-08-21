@@ -35,6 +35,42 @@ RSpec.describe Asset, type: :model do
     end
   end
 
+  describe ".in_category" do
+    let!(:stock) { create(:stock, symbol: "AAPL") }
+    let!(:crypto) { create(:crypto, symbol: "BTC") }
+
+    it "filters to the given category" do
+      expect(Asset.in_category("crypto")).to contain_exactly(crypto)
+    end
+
+    context "with a nil category" do
+      it "returns every asset" do
+        expect(Asset.in_category(nil)).to contain_exactly(stock, crypto)
+      end
+    end
+
+    context "with the \"all\" sentinel" do
+      it "returns every asset" do
+        expect(Asset.in_category("all")).to contain_exactly(stock, crypto)
+      end
+    end
+  end
+
+  describe ".excluding_symbol" do
+    let!(:stock) { create(:stock, symbol: "AAPL") }
+    let!(:crypto) { create(:crypto, symbol: "BTC") }
+
+    it "excludes the given symbol" do
+      expect(Asset.excluding_symbol("AAPL")).to contain_exactly(crypto)
+    end
+
+    context "with a nil symbol" do
+      it "returns every asset" do
+        expect(Asset.excluding_symbol(nil)).to contain_exactly(stock, crypto)
+      end
+    end
+  end
+
   describe ".find_by_symbol" do
     let!(:stock) { create(:stock, symbol: "AAPL") }
     let!(:crypto) { create(:crypto, symbol: "BTC") }

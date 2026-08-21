@@ -30,6 +30,8 @@ class Asset < ApplicationRecord
   validates :name, presence: true
 
   scope :by_type, ->(t) { where(assetable_type: "Assets::#{t.to_s.classify}") }
+  scope :in_category, ->(category) { category.present? && category.to_s != "all" ? by_type(category) : all }
+  scope :excluding_symbol, ->(symbol) { symbol.present? ? where.not(symbol: symbol) : all }
   scope :recently_synced, -> { order(last_synced_at: :desc) }
 
   def category
