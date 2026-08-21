@@ -19,5 +19,15 @@ RSpec.describe DatabasePrewarmJob do
 
       described_class.perform_now
     end
+
+    it "does not instantiate AssetValue records" do
+      stock = create(:stock, symbol: "PRE", currency: "USD")
+      create(:stock_value, asset: stock, date: Date.current)
+
+      expect(Assets::Value).not_to receive(:instantiate)
+      expect(ActiveRecord::Base.connection).to receive(:select_all).at_least(:once).and_call_original
+
+      described_class.perform_now
+    end
   end
 end

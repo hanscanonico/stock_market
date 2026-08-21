@@ -11,8 +11,11 @@ RSpec.describe GenerateSitemapJob, type: :job do
       create(:stock, symbol: "MSFT", name: "Microsoft Corp.")
     end
 
+    let(:tmp_path) { Rails.public_path.join("sitemap.xml.tmp") }
+
     after do
       sitemap_path.delete if sitemap_path.exist?
+      FileUtils.rm_f(tmp_path)
     end
 
     it "queues the job correctly" do
@@ -51,6 +54,16 @@ RSpec.describe GenerateSitemapJob, type: :job do
       expect(xml).to include('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')
       expect(xml).to include("<urlset")
       expect(xml).to include("</urlset>")
+    end
+
+    it "does not leave a partial sitemap if building fails" do
+      sitemap_path.write("<urlset>previous</urlset>")
+      allow_any_instance_of(described_class).to receive(:build_sitemap).and_raise("boom")
+
+      expect { described_class.perform_now }.to raise_error("boom")
+
+      expect(sitemap_path.read).to eq("<urlset>previous</urlset>")
+      expect(tmp_path).not_to exist
     end
 
     it "URL-encodes symbols with special characters" do
