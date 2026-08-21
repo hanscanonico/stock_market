@@ -42,6 +42,7 @@ class IndicatorAlertsController < ApplicationController
 
   def destroy
     @indicator_alert.destroy!
+    @remaining = current_user.indicator_alerts.exists?
 
     respond_to do |format|
       format.turbo_stream

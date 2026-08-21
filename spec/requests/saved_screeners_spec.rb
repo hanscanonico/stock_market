@@ -128,6 +128,25 @@ RSpec.describe "SavedScreeners", type: :request do
         .and change(SavedScreenerMatch, :count).by(-1)
     end
 
+    it "replaces the list with the empty message once the last screen is gone" do
+      screener = create(:saved_screener, user: pro_user)
+      sign_in pro_user
+
+      delete saved_screener_path(screener), as: :turbo_stream
+
+      expect(response.body).to include(ERB::Util.html_escape(I18n.t("saved_screeners.index.empty")))
+    end
+
+    it "keeps the list intact while other screens remain" do
+      screener = create(:saved_screener, user: pro_user)
+      create(:saved_screener, user: pro_user)
+      sign_in pro_user
+
+      delete saved_screener_path(screener), as: :turbo_stream
+
+      expect(response.body).not_to include(ERB::Util.html_escape(I18n.t("saved_screeners.index.empty")))
+    end
+
     it "redirects back to the referer with origin screener" do
       screener = create(:saved_screener, user: pro_user)
       sign_in pro_user

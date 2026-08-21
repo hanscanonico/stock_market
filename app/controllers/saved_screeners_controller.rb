@@ -32,6 +32,7 @@ class SavedScreenersController < ApplicationController
 
   def destroy
     @saved_screener.destroy!
+    @remaining = current_user.saved_screeners.exists?
 
     if params[:origin] == "screener"
       redirect_back fallback_location: saved_screeners_path, notice: t("saved_screeners.flash.deleted")
