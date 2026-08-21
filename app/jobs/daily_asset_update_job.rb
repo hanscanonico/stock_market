@@ -3,7 +3,7 @@
 class DailyAssetUpdateJob < ApplicationJob
   queue_as :imports
 
-  def perform(locale = I18n.default_locale, category = nil, only_synced = false, source: "schedule") # rubocop:disable Style/OptionalBooleanParameter
+  def perform(locale: I18n.default_locale.to_s, category: nil, only_synced: false, source: "schedule")
     I18n.with_locale(locale) do
       items = collect_items(category, only_synced)
       run = AssetSyncRun.start!(source: source, category: category, only_synced: only_synced,

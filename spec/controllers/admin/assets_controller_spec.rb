@@ -261,10 +261,18 @@ RSpec.describe Admin::AssetsController, type: :controller do
     end
 
     describe "POST #sync" do
-      it "queues DailyAssetUpdateJob" do
+      it "queues DailyAssetUpdateJob with keyword arguments" do
+        expect do
+          post :sync, params: { category: "stock", only_synced: "true" }, format: :json
+        end.to have_enqueued_job(DailyAssetUpdateJob)
+          .with(locale: I18n.locale.to_s, category: "stock", only_synced: true, source: "admin")
+      end
+
+      it "queues DailyAssetUpdateJob for every asset without a category filter" do
         expect do
           post :sync, format: :json
         end.to have_enqueued_job(DailyAssetUpdateJob)
+          .with(locale: I18n.locale.to_s, category: nil, only_synced: false, source: "admin")
       end
 
       it "returns JSON response with status" do

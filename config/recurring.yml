@@ -13,58 +13,58 @@ production:
   daily_asset_update_stock:
     class: DailyAssetUpdateJob
     args:
-      - "fr"
-      - "stock"
-      - false
+      - locale: "fr"
+        category: "stock"
+        only_synced: false
     schedule: "0 2 * * *"
   daily_asset_update_crypto:
     class: DailyAssetUpdateJob
     args:
-      - "fr"
-      - "crypto"
-      - false
+      - locale: "fr"
+        category: "crypto"
+        only_synced: false
     schedule: "30 2 * * *"
   daily_asset_update_index:
     class: DailyAssetUpdateJob
     args:
-      - "fr"
-      - "index"
-      - false
+      - locale: "fr"
+        category: "index"
+        only_synced: false
     schedule: "0 3 * * *"
   daily_asset_update_foreign_exchange:
     class: DailyAssetUpdateJob
     args:
-      - "fr"
-      - "foreign_exchange"
-      - false
+      - locale: "fr"
+        category: "foreign_exchange"
+        only_synced: false
     schedule: "30 3 * * *"
   daily_asset_update_commodity:
     class: DailyAssetUpdateJob
     args:
-      - "fr"
-      - "commodity"
-      - false
+      - locale: "fr"
+        category: "commodity"
+        only_synced: false
     schedule: "0 4 * * *"
   daily_asset_update_bond:
     class: DailyAssetUpdateJob
     args:
-      - "fr"
-      - "bond"
-      - false
+      - locale: "fr"
+        category: "bond"
+        only_synced: false
     schedule: "30 4 * * *"
   daily_asset_update_etf:
     class: DailyAssetUpdateJob
     args:
-      - "fr"
-      - "etf"
-      - false
+      - locale: "fr"
+        category: "etf"
+        only_synced: false
     schedule: "0 5 * * *"
   daily_asset_update_interest_rate:
     class: DailyAssetUpdateJob
     args:
-      - "fr"
-      - "interest_rate"
-      - false
+      - locale: "fr"
+        category: "interest_rate"
+        only_synced: false
     schedule: "30 5 * * *"
   daily_sitemap:
     class: GenerateSitemapJob

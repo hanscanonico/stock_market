@@ -25,12 +25,12 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
     context "when enqueuing succeeds" do
       it "enqueues a SingleAssetUpdateJob per symbol" do
         expect do
-          described_class.perform_now("en", category, only_synced)
+          described_class.perform_now(locale: "en", category: category, only_synced: only_synced)
         end.to have_enqueued_job(SingleAssetUpdateJob).with("AAPL", "Apple Inc.", "stock", "en", run_id: kind_of(Integer))
       end
 
       it "opens an AssetSyncRun sized to the batch" do
-        expect { described_class.perform_now("en", category, only_synced) }
+        expect { described_class.perform_now(locale: "en", category: category, only_synced: only_synced) }
           .to change(AssetSyncRun, :count).by(1)
         run = AssetSyncRun.last
         expect(run.total_count).to eq(symbol_data.size)
@@ -39,13 +39,13 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
 
       context "when told so" do
         it "records an admin-sourced run" do
-          described_class.perform_now("en", category, only_synced, source: "admin")
+          described_class.perform_now(locale: "en", category: category, only_synced: only_synced, source: "admin")
           expect(AssetSyncRun.last.source).to eq("admin")
         end
       end
 
       it "broadcasts a queued toast" do
-        described_class.perform_now("en", category, only_synced)
+        described_class.perform_now(locale: "en", category: category, only_synced: only_synced)
         expect(Turbo::StreamsChannel).to have_received(:broadcast_append_to).with(
           "assets",
           hash_including(target: "toast_container")
@@ -54,7 +54,7 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
 
       context "when only_synced is false" do
         it "broadcasts bulk_sync_button reset" do
-          described_class.perform_now("en", category, only_synced)
+          described_class.perform_now(locale: "en", category: category, only_synced: only_synced)
           expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
             "assets",
             hash_including(target: "bulk_sync_button")
@@ -67,7 +67,7 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
         let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", last_synced_at: 1.day.ago) }
 
         it "broadcasts bulk_update_synced_button reset" do
-          described_class.perform_now("en", category, only_synced)
+          described_class.perform_now(locale: "en", category: category, only_synced: only_synced)
           expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
             "assets",
             hash_including(target: "bulk_update_synced_button")
@@ -76,7 +76,7 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
 
         it "enqueues a SingleAssetUpdateJob for each synced asset" do
           expect do
-            described_class.perform_now("en", category, only_synced)
+            described_class.perform_now(locale: "en", category: category, only_synced: only_synced)
           end.to have_enqueued_job(SingleAssetUpdateJob).with("AAPL", "Apple Inc.", "stock", "en", run_id: kind_of(Integer))
         end
       end
@@ -95,12 +95,12 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
 
         it "only enqueues a job for the matching category" do
           expect do
-            described_class.perform_now("en", category, only_synced)
+            described_class.perform_now(locale: "en", category: category, only_synced: only_synced)
           end.to have_enqueued_job(SingleAssetUpdateJob).with("AAPL", "Apple Inc.", "stock", "en", run_id: kind_of(Integer))
                                                         .exactly(1).times
 
           expect do
-            described_class.perform_now("en", category, only_synced)
+            described_class.perform_now(locale: "en", category: category, only_synced: only_synced)
           end.not_to have_enqueued_job(SingleAssetUpdateJob)
             .with("BTC-USD", "Bitcoin", "crypto", "en", run_id: kind_of(Integer))
         end
@@ -114,12 +114,12 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
 
       it "re-raises the error" do
         expect do
-          described_class.perform_now("en", category, only_synced)
+          described_class.perform_now(locale: "en", category: category, only_synced: only_synced)
         end.to raise_error(StandardError, "DB unavailable")
       end
 
       it "resets the bulk_sync_button so it is not stuck disabled" do
-        expect { described_class.perform_now("en", category, only_synced) }.to raise_error(StandardError)
+        expect { described_class.perform_now(locale: "en", category: category, only_synced: only_synced) }.to raise_error(StandardError)
         expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
           "assets",
           hash_including(target: "bulk_sync_button")
@@ -134,7 +134,7 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
         end
 
         it "resets the bulk_update_synced_button so it is not stuck disabled" do
-          expect { described_class.perform_now("en", category, only_synced) }.to raise_error(StandardError)
+          expect { described_class.perform_now(locale: "en", category: category, only_synced: only_synced) }.to raise_error(StandardError)
           expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
             "assets",
             hash_including(target: "bulk_update_synced_button")
