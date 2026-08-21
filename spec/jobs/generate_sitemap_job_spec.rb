@@ -5,13 +5,12 @@ require "rails_helper"
 RSpec.describe GenerateSitemapJob, type: :job do
   describe "#perform" do
     let(:sitemap_path) { Rails.public_path.join("sitemap.xml") }
+    let(:tmp_path) { Rails.public_path.join("sitemap.xml.tmp") }
 
     before do
       create(:stock, symbol: "AAPL", name: "Apple Inc.")
       create(:stock, symbol: "MSFT", name: "Microsoft Corp.")
     end
-
-    let(:tmp_path) { Rails.public_path.join("sitemap.xml.tmp") }
 
     after do
       sitemap_path.delete if sitemap_path.exist?
@@ -56,11 +55,11 @@ RSpec.describe GenerateSitemapJob, type: :job do
       expect(xml).to include("</urlset>")
     end
 
-    it "does not leave a partial sitemap if building fails" do
+    it "leaves the previous sitemap intact if publishing crashes" do
       sitemap_path.write("<urlset>previous</urlset>")
-      allow_any_instance_of(described_class).to receive(:build_sitemap).and_raise("boom")
+      allow(File).to receive(:rename).and_raise(Errno::EIO)
 
-      expect { described_class.perform_now }.to raise_error("boom")
+      expect { described_class.perform_now }.to raise_error(Errno::EIO)
 
       expect(sitemap_path.read).to eq("<urlset>previous</urlset>")
       expect(tmp_path).not_to exist

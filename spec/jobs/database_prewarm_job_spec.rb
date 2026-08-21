@@ -20,14 +20,34 @@ RSpec.describe DatabasePrewarmJob do
       described_class.perform_now
     end
 
-    it "does not instantiate AssetValue records" do
+    it "scans recent asset values without selecting whole rows" do
       stock = create(:stock, symbol: "PRE", currency: "USD")
       create(:stock_value, asset: stock, date: Date.current)
 
-      expect(Assets::Value).not_to receive(:instantiate)
-      expect(ActiveRecord::Base.connection).to receive(:select_all).at_least(:once).and_call_original
+      queries = capture_queries { described_class.perform_now }
 
-      described_class.perform_now
+      value_queries = queries.grep(/asset_values/)
+      expect(value_queries).not_to be_empty
+      expect(value_queries).to all(match(/count\(\*\), sum\(close\)/))
+    end
+
+    it "scans assets without selecting whole rows" do
+      create(:stock, symbol: "PRE", currency: "USD")
+
+      queries = capture_queries { described_class.perform_now }
+
+      expect(queries.grep(/SELECT "assets"\.\* FROM "assets"/)).to be_empty
+    end
+
+    def capture_queries
+      queries = []
+      subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, payload|
+        queries << payload[:sql]
+      end
+      yield
+      queries
+    ensure
+      ActiveSupport::Notifications.unsubscribe(subscriber)
     end
   end
 end
