@@ -23,6 +23,17 @@ RSpec.describe "Locale", type: :system do
       visit root_path
       expect(page).to have_text(I18n.t("nav.assets", locale: :en))
     end
+
+    it "marks the document language as English by default" do
+      visit root_path
+      expect(page).to have_css('html[lang="en"]', visible: :all)
+    end
+
+    it "marks the document language as French for French browsers" do
+      page.driver.header("Accept-Language", "fr-FR,fr;q=0.9")
+      visit root_path
+      expect(page).to have_css('html[lang="fr"]', visible: :all)
+    end
   end
 
   describe "signed-in user" do
