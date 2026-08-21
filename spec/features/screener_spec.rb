@@ -55,6 +55,30 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
     end
   end
 
+  describe "non-USD asset in the results" do
+    let!(:stock_eur) { create(:stock, currency: "EUR") }
+
+    before do
+      seed_asset_values(stock_eur, (0..19).map { |i| (25 - i).days.ago.to_date }) do |_date, i|
+        { close: 100.0 + (i * 3.0) }
+      end
+      stock_eur.update!(current_price: 123.456)
+
+      login_as(pro_user, scope: :user)
+      visit screeners_path
+      select "RSI", from: "indicator_kind"
+      select "is above", from: "comparator"
+      fill_in "threshold", with: "1"
+      click_button I18n.t("screener.form.scan")
+    end
+
+    it "shows the price formatted in the asset currency" do
+      within "#screener_results" do
+        expect(page).to have_content("€123.46")
+      end
+    end
+  end
+
   describe "free user" do
     before do
       login_as(free_user, scope: :user)

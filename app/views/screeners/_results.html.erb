@@ -34,12 +34,12 @@
                             class: "row-link",
                             data: { turbo_frame: "_top" } %>
               </td>
-              <td><%= match[:asset].name %></td>
+              <td><%= match[:asset].processed_name %></td>
               <td>
-                <span class="badge"><%= category_display_name(match[:asset].category) %></span>
+                <span class="badge badge-<%= match[:asset].category %>"><%= category_display_name(match[:asset].category) %></span>
               </td>
               <td class="font-mono text-sm"><%= match[:value]&.round(4) %></td>
-              <td class="font-mono text-sm"><%= match[:asset].current_price&.round(2) %></td>
+              <td class="font-mono text-sm"><%= format_asset_price(match[:asset].current_price, match[:asset].currency) %></td>
             </tr>
           <% end %>
         </tbody>
