@@ -36,9 +36,10 @@ RSpec.describe "Articles", type: :request do
       expect(response).to have_http_status(:not_found)
     end
 
-    it "renders the 404 page for an unknown slug" do
+    it "renders the static 404 page for an unknown slug" do
       get article_path("unknown-article")
-      expect(response.body).to include("404")
+      expect(response.body).to include("404 Not found")
+      expect(response.body).to include("The page you were looking for doesn’t exist")
     end
 
     it "includes the article content" do
