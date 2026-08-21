@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
-# rubocop:disable Rails/ApplicationController
 class StripeWebhooksController < ActionController::Base
-  # rubocop:enable Rails/ApplicationController
   skip_before_action :verify_authenticity_token
 
   def create

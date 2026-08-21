@@ -145,6 +145,13 @@ Rails/Output:
     - 'lib/tasks/**/*'
     - 'app/services/**/*'
 
+# Stripe posts unauthenticated, session-less requests; the webhook endpoint
+# inherits ActionController::Base so it carries none of ApplicationController's
+# Devise/CanCanCan/CSRF stack.
+Rails/ApplicationController:
+  Exclude:
+    - 'app/controllers/stripe_webhooks_controller.rb'
+
 Rails/DynamicFindBy:
   AllowedMethods:
     - find_by_symbol

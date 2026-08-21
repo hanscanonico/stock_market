@@ -1,11 +1,12 @@
 # frozen_string_literal: true
 
 module Indicators
+  # VWAP resets at the start of each visible window, so warmup values from before
+  # that window are accepted (every indicator builder passes them) and discarded.
   class VwapCalculatorService
     include Callable
 
-    # warmup_values is intentionally unused — VWAP resets at the start of each visible window
-    def initialize(asset_values:, warmup_values: []) # rubocop:disable Lint/UnusedMethodArgument
+    def initialize(asset_values:, **)
       @asset_values = asset_values
     end
 

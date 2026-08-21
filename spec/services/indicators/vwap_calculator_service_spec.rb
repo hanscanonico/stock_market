@@ -45,6 +45,16 @@ RSpec.describe Indicators::VwapCalculatorService do
       end
     end
 
+    context "with warmup values" do
+      it "ignores warmup values" do
+        warmup = build_values([50.0], [40.0], [45.0], [1000.0])
+        values = build_values([10.0, 12.0], [8.0, 10.0], [9.0, 11.0], [100.0, 200.0])
+
+        expect(described_class.call(asset_values: values, warmup_values: warmup))
+          .to eq(described_class.call(asset_values: values))
+      end
+    end
+
     context "edge cases" do
       it "returns nil for bars with zero volume" do
         values = build_values([10.0], [8.0], [9.0], [0.0])
