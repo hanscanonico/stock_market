@@ -23,6 +23,7 @@ RSpec.describe "Flash messages", type: :system do
     fill_in "user_password", with: "wrong-password"
     click_button I18n.t("devise.sessions.new.sign_in_button")
 
-    expect(page).to have_css('.alert-error[role="alert"]')
+    expect(page).to have_css('.alert-error[role="alert"]',
+                             text: I18n.t("devise.failure.invalid", authentication_keys: "email"))
   end
 end
