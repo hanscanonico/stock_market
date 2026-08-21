@@ -39,6 +39,15 @@ RSpec.describe SeoHelper, type: :helper do
       end
     end
 
+    context "with a relative canonical path" do
+      it "promotes the canonical URL to an absolute one" do
+        helper.set_seo(title: "My Page", description: "A description", canonical: "/screeners")
+
+        head = helper.content_for(:head)
+        expect(head).to include('href="https://vantage-ledger.com/screeners"')
+      end
+    end
+
     it "renders Open Graph tags" do
       helper.set_seo(title: "My Page", description: "A description")
 

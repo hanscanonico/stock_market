@@ -91,4 +91,39 @@ RSpec.describe "SEO Meta Tags", type: :system do
       expect(page).to have_css('link[rel="canonical"]', visible: :all)
     end
   end
+
+  describe "screener page" do
+    it "renders an absolute canonical link" do
+      visit screeners_path
+
+      canonical = page.find('link[rel="canonical"]', visible: :all)[:href]
+      expect(canonical).to start_with("http")
+    end
+  end
+
+  describe "alpha arena page" do
+    it "renders an absolute canonical link" do
+      visit alpha_arena_path
+
+      canonical = page.find('link[rel="canonical"]', visible: :all)[:href]
+      expect(canonical).to start_with("http")
+    end
+  end
+
+  describe "alpha arena agent page" do
+    let(:agent) { create(:arena_agent, name: "Momentum Agent", slug: "momentum-agent") }
+
+    it "renders an absolute canonical link" do
+      visit alpha_arena_agent_path(agent.slug)
+
+      canonical = page.find('link[rel="canonical"]', visible: :all)[:href]
+      expect(canonical).to start_with("http")
+    end
+
+    it "renders the site name once in the title" do
+      visit alpha_arena_agent_path(agent.slug)
+
+      expect(page.title.scan("| VantageLedger").size).to eq(1)
+    end
+  end
 end

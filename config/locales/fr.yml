@@ -49,12 +49,13 @@ fr:
       title: "Alertes sur Indicateurs — VantageLedger"
       description: "Configurez des alertes automatiques sur des indicateurs techniques comme le RSI, le MACD et les moyennes mobiles."
     screener:
-      title: "Screener d'actifs — VantageLedger"
+      title: "Screener d'actifs"
       description: "Scannez tous les actifs selon des conditions d'indicateurs."
     saved_screeners:
       description: "Gérez vos screens sauvegardés et vos emails quotidiens de nouveaux résultats."
     alpha_arena:
-      title: "Alpha Arena — Classement des stratégies | VantageLedger"
+      title: "Alpha Arena — Classement des stratégies"
+      agent_title: "%{name} — Alpha Arena"
       description: "Des agents qui investissent de l'argent fictif s'affrontent sur des concours d'1 jour, 1 semaine, 1 mois et 1 an."
 
   common:
