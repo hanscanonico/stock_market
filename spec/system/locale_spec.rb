@@ -22,6 +22,7 @@ RSpec.describe "Locale", type: :system do
       page.driver.header("Accept-Language", "fr-FR,fr;q=0.9")
       visit new_user_session_path
       expect(find_field("user[email]")["placeholder"]).to eq(I18n.t("devise.shared.placeholders.email", locale: :fr))
+      expect(find_field("user[password]")["placeholder"]).to eq(I18n.t("devise.shared.placeholders.password", locale: :fr))
     end
 
     it "falls back to English for unsupported language" do
