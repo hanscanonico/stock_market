@@ -46,7 +46,7 @@ fr:
         title: "Et si j'avais investi 100€/mois dans le Bitcoin ? Simulation DCA"
         description: "Calculez ce que vous auriez gagné en investissant 100€ par mois dans le Bitcoin depuis 2015. Simulation DCA Bitcoin avec données réelles."
     alerts:
-      title: "Alertes sur Indicateurs — VantageLedger"
+      title: "Alertes sur Indicateurs"
       description: "Configurez des alertes automatiques sur des indicateurs techniques comme le RSI, le MACD et les moyennes mobiles."
     screener:
       title: "Screener d'actifs"

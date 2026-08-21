@@ -97,7 +97,21 @@ RSpec.describe "SEO Meta Tags", type: :system do
       visit screeners_path
 
       canonical = page.find('link[rel="canonical"]', visible: :all)[:href]
-      expect(canonical).to start_with("http")
+      expect(canonical).to match(%r{\Ahttps?://[^/]+/screeners\z})
+    end
+
+    it "renders the site name once in the title" do
+      visit screeners_path
+
+      expect(page.title.scan("VantageLedger").size).to eq(1)
+    end
+  end
+
+  describe "indicator alerts page" do
+    it "renders the site name once in the title" do
+      visit indicator_alerts_path
+
+      expect(page.title.scan("VantageLedger").size).to eq(1)
     end
   end
 
@@ -106,7 +120,13 @@ RSpec.describe "SEO Meta Tags", type: :system do
       visit alpha_arena_path
 
       canonical = page.find('link[rel="canonical"]', visible: :all)[:href]
-      expect(canonical).to start_with("http")
+      expect(canonical).to match(%r{\Ahttps?://[^/]+/alpha-arena\z})
+    end
+
+    it "renders the site name once in the title" do
+      visit alpha_arena_path
+
+      expect(page.title.scan("VantageLedger").size).to eq(1)
     end
   end
 
@@ -117,13 +137,13 @@ RSpec.describe "SEO Meta Tags", type: :system do
       visit alpha_arena_agent_path(agent.slug)
 
       canonical = page.find('link[rel="canonical"]', visible: :all)[:href]
-      expect(canonical).to start_with("http")
+      expect(canonical).to match(%r{\Ahttps?://[^/]+/alpha-arena/momentum-agent\z})
     end
 
     it "renders the site name once in the title" do
       visit alpha_arena_agent_path(agent.slug)
 
-      expect(page.title.scan("| VantageLedger").size).to eq(1)
+      expect(page.title.scan("VantageLedger").size).to eq(1)
     end
   end
 end

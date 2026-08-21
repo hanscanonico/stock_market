@@ -46,7 +46,7 @@ en:
         title: "What if I Had Invested $100/Month in Bitcoin? DCA Simulation"
         description: "See what you would have earned investing $100 per month in Bitcoin since 2015. Real-data Bitcoin DCA simulation."
     alerts:
-      title: "Indicator Alerts — VantageLedger"
+      title: "Indicator Alerts"
       description: "Set automated alerts on technical indicators like RSI, MACD, and moving averages. Get notified when your conditions are met."
     screener:
       title: "Asset Screener"
