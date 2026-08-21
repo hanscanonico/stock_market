@@ -6,9 +6,7 @@ class InvestmentSimulationsController < ApplicationController
   before_action :check_simulation_authorization, only: :index, if: -> { @sim.performing_simulation? }
 
   def asset_options
-    category = params[:category]
-    assets = Asset.order(:name)
-    assets = assets.by_type(category) if category.present? && category != "all"
+    assets = Asset.order(:name).in_category(params[:category])
 
     render partial: "asset_selects", layout: false, locals: {
       assets: assets,
