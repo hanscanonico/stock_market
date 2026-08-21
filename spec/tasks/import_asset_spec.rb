@@ -157,15 +157,9 @@ end
 # Test the core logic that would be used by the rake tasks
 RSpec.describe "Import Company Logic" do
   describe "Stock symbol detection" do
-    it "can detect Apple Inc. symbol" do
-      # Test the symbol mapping logic
-      company_mappings = {
-        "Apple Inc." => "AAPL",
-        "Microsoft Corporation" => "MSFT",
-        "Tesla Inc." => "TSLA"
-      }
-
-      expect(company_mappings["Apple Inc."]).to eq("AAPL")
+    it "maps known company names to their symbol" do
+      expect(find_stock_symbol("Apple Inc.")).to eq("AAPL")
+      expect(find_stock_symbol("Capgemini")).to eq("CAP.PA")
     end
   end
 
