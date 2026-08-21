@@ -56,7 +56,7 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
   end
 
   describe "non-USD asset in the results" do
-    let!(:stock_eur) { create(:stock, currency: "EUR") }
+    let!(:stock_eur) { create(:stock, currency: "EUR", name: "Original EUR Co", custom_name: "Renamed EUR Co") }
 
     before do
       seed_asset_values(stock_eur, (0..19).map { |i| (25 - i).days.ago.to_date }) do |_date, i|
@@ -75,6 +75,14 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
     it "shows the price formatted in the asset currency" do
       within "#screener_results" do
         expect(page).to have_content("€123.46")
+      end
+    end
+
+    it "shows the display name and a category-coloured badge", :aggregate_failures do
+      within "#screener_results" do
+        expect(page).to have_content("Renamed EUR Co")
+        expect(page).to have_no_content("Original EUR Co")
+        expect(page).to have_css("td .badge.badge-stock")
       end
     end
   end
