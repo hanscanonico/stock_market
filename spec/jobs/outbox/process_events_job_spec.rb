@@ -24,6 +24,22 @@ RSpec.describe Outbox::ProcessEventsJob, type: :job do
     expect(Indicators::SnapshotProjectionService).not_to have_received(:call)
   end
 
+  it "declares a single concurrency key so overlapping drains serialize" do
+    expect(described_class.concurrency_limit).to eq(1)
+    expect(described_class.new.concurrency_key).to eq("#{described_class.name}/outbox_drain")
+  end
+
+  it "skips an event another drain processed between the batch read and the lock" do
+    event = create(:outbox_event, asset: asset)
+    allow(OutboxEvent).to receive(:unprocessed).and_return(OutboxEvent.where(id: event.id))
+    allow(Indicators::SnapshotProjectionService).to receive(:call)
+    OutboxEvent.where(id: event.id).update_all(processed_at: 1.minute.ago)
+
+    described_class.perform_now
+
+    expect(Indicators::SnapshotProjectionService).not_to have_received(:call)
+  end
+
   it "isolates a failing event so the rest still drain" do
     bad = create(:outbox_event, asset: asset)
     good = create(:outbox_event, asset: create(:stock))
