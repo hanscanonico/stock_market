@@ -27,12 +27,12 @@
         <% if @minimum_password_length %>
           <span class="form-hint"><%= t("devise.passwords.edit.password_hint", length: @minimum_password_length) %></span>
         <% end %>
-        <%= f.password_field :password, autocomplete: "new-password", class: "form-input", placeholder: "New password" %>
+        <%= f.password_field :password, autocomplete: "new-password", class: "form-input", placeholder: t("devise.shared.placeholders.new_password") %>
       </div>
 
       <div class="form-group">
         <%= f.label :password_confirmation, class: "form-label" %>
-        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-input", placeholder: "Confirm new password" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-input", placeholder: t("devise.shared.placeholders.confirm_new_password") %>
       </div>
 
       <hr class="divider">
@@ -40,7 +40,7 @@
       <div class="form-group">
         <%= f.label :current_password, class: "form-label" %>
         <span class="form-hint"><%= t("devise.registrations.edit.current_password_hint") %></span>
-        <%= f.password_field :current_password, autocomplete: "current-password", class: "form-input", placeholder: "Your current password" %>
+        <%= f.password_field :current_password, autocomplete: "current-password", class: "form-input", placeholder: t("devise.shared.placeholders.current_password") %>
       </div>
 
       <div class="form-actions">

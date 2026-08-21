@@ -12,12 +12,12 @@
         <% if @minimum_password_length %>
           <span class="form-hint"><%= t("devise.passwords.edit.password_hint", length: @minimum_password_length) %></span>
         <% end %>
-        <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: "form-input", placeholder: "New password" %>
+        <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: "form-input", placeholder: t("devise.shared.placeholders.new_password") %>
       </div>
 
       <div class="form-group">
         <%= f.label :password_confirmation, t("devise.passwords.edit.confirm_new_password"), class: "form-label" %>
-        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-input", placeholder: "Confirm new password" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-input", placeholder: t("devise.shared.placeholders.confirm_new_password") %>
       </div>
 
       <div class="form-actions">

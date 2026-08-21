@@ -868,6 +868,13 @@ fr:
         subtitle: "Entrez votre email pour recevoir les instructions de déverrouillage"
         submit: "Renvoyer les instructions de déverrouillage"
         back: "← Retour à la connexion"
+    shared:
+      placeholders:
+        email: "vous@exemple.com"
+        password: "Votre mot de passe"
+        new_password: "Nouveau mot de passe"
+        confirm_new_password: "Confirmez le nouveau mot de passe"
+        current_password: "Votre mot de passe actuel"
 
   arena:
     title: "Alpha Arena"

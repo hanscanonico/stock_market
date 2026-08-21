@@ -962,6 +962,13 @@ en:
         subtitle: "Enter your email to receive unlock instructions"
         submit: "Resend unlock instructions"
         back: "← Back to sign in"
+    shared:
+      placeholders:
+        email: "you@example.com"
+        password: "Your password"
+        new_password: "New password"
+        confirm_new_password: "Confirm new password"
+        current_password: "Your current password"
 
   alerts:
     guest:
