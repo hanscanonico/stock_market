@@ -23,9 +23,10 @@ module Assets
       Rails.logger.info "✅ Asset update completed for #{@asset.symbol}"
     rescue StandardError => e
       # Deliberately broad: this is the sync boundary and the caller decides
-      # whether to retry. Report to Sentry (not just the log) before re-raising.
+      # whether to retry. The owning job reports to Sentry once retries are
+      # exhausted, so log and re-raise without escalating an attempt that may
+      # still succeed.
       Rails.logger.error "❌ Failed to update asset #{@asset.symbol}: #{e.message}"
-      Sentry.capture_exception(e, extra: { symbol: @asset.symbol }) if Sentry.initialized?
       raise e
     end
 

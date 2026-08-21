@@ -17,7 +17,7 @@ class SingleAssetUpdateJob < ApplicationJob
       # only surface the failure to the operator once retries are exhausted.
       raise unless final_import_attempt?(e)
 
-      Sentry.capture_exception(e, extra: { symbol: symbol, category: category }) if Sentry.initialized?
+      report_final_failure(symbol, category, e)
       broadcast_row_failure(symbol, name, category, e)
       record_sync_failure(symbol, category, e, run_id: run_id)
       raise

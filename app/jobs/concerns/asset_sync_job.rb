@@ -33,6 +33,12 @@ module AssetSyncJob
     RETRYABLE_IMPORT_ERRORS.none? { |klass| error.is_a?(klass) } || executions >= MAX_IMPORT_ATTEMPTS
   end
 
+  def report_final_failure(symbol, category, error)
+    return unless Sentry.initialized?
+
+    Sentry.capture_exception(error, extra: { symbol: symbol, category: category, attempt: executions })
+  end
+
   # Called once per asset (on success or the final failure) so the parent run's
   # tallies stay exact. Telemetry must never break the sync itself — errors here
   # are reported and swallowed, not propagated into a pointless re-import.
