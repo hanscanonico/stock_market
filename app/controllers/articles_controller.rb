@@ -38,6 +38,6 @@ class ArticlesController < ApplicationController
 
   def show
     @article = ARTICLES.find { |a| a[:slug] == params[:slug] }
-    head :not_found unless @article
+    raise ActiveRecord::RecordNotFound unless @article
   end
 end
