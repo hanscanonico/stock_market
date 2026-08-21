@@ -50,6 +50,21 @@ RSpec.describe Arena::LeaderboardPage do
       expect(row[:current_return]).to eq(23.0)
     end
 
+    it "counts wins and averages settled returns per agent" do
+      create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current)
+      champion = create(:arena_agent, horizon: "day", name: "Champion")
+      rookie   = create(:arena_agent, horizon: "day", name: "Rookie")
+      create(:arena_round, :settled, agent: champion, rank: 1, return_pct: 8.0)
+      create(:arena_round, :settled, agent: champion, rank: 1, return_pct: 4.0)
+      create(:arena_round, :settled, agent: champion, rank: 3, return_pct: 0.0)
+      create(:arena_round, :settled, agent: rookie, rank: 2, return_pct: -2.0)
+
+      rows = described_class.build(params: { horizon: "day" }).rows.index_by { |row| row[:agent] }
+
+      expect(rows[champion]).to include(wins: 2, avg_return: 4.0)
+      expect(rows[rookie]).to include(wins: 0, avg_return: -2.0)
+    end
+
     it "issues a constant number of queries regardless of agent count" do
       create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current)
 
