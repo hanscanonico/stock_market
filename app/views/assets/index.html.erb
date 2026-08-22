@@ -30,16 +30,7 @@
     <% if @assets.any? %>
       <div class="assets-table-container">
         <table class="assets-table">
-          <thead>
-            <tr>
-              <th class="asset-table-watchlist-header"></th>
-              <th><%= t("assets.index.table.symbol") %></th>
-              <th><%= t("assets.index.table.name") %></th>
-              <th><%= t("assets.index.table.category") %></th>
-              <th><%= t("assets.index.table.price") %></th>
-              <th><%= t("assets.index.table.daily_change") %></th>
-            </tr>
-          </thead>
+          <%= render "assets/asset_table_header" %>
           <tbody>
             <%= render partial: "asset_row", collection: @assets, as: :asset %>
           </tbody>

@@ -1,6 +1,6 @@
 <tr class="asset-table-row">
   <td class="asset-table-watchlist">
-    <%= render "shared/watchlist_toggle", asset: asset %>
+    <%= render "shared/watchlist_toggle", asset: asset, **local_assigns.slice(:watching, :item_id) %>
   </td>
   <td class="asset-table-symbol">
     <%= link_to asset.symbol, instrument_path(asset.symbol), class: "row-link", data: { turbo_frame: "_top" } %>
