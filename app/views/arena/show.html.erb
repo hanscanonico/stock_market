@@ -62,7 +62,7 @@
                 <td class="font-mono font-semibold">
                   <%= link_to row[:asset].symbol, instrument_path(symbol: row[:asset].symbol) %>
                 </td>
-                <td class="text-sm"><%= row[:asset].name %></td>
+                <td class="text-sm"><%= row[:asset].processed_name %></td>
                 <td class="font-mono text-sm text-right"><%= number_with_precision(row[:shares], precision: 4, strip_insignificant_zeros: true) %></td>
                 <td class="font-mono text-sm text-right"><%= number_to_currency(row[:position].entry_price) %></td>
                 <td class="font-mono text-sm text-right"><%= number_to_currency(row[:entry_fee]) %></td>

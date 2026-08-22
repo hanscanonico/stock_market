@@ -41,6 +41,21 @@ RSpec.describe "Alpha Arena", type: :system do
     end
   end
 
+  it "shows the asset's display name in the positions table" do
+    agent = create(:arena_agent, horizon: "day", name: "Position Agent", slug: "position-agent")
+    stock = create(:stock, symbol: "PPP", currency: "USD", name: "Raw Name Inc.", custom_name: "Curated Name Inc.")
+    create(:stock_value, asset: stock, date: Date.current, base_price: 100)
+    round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
+    create(:arena_position, round: round, asset: stock, shares: 10)
+
+    visit alpha_arena_agent_path(agent.slug)
+
+    aggregate_failures do
+      expect(page).to have_content("Curated Name Inc.")
+      expect(page).to have_no_content("Raw Name Inc.")
+    end
+  end
+
   it "links the leaderboard trades count to the agent's transaction history" do
     agent = create(:arena_agent, horizon: "day", name: "Counted Agent", slug: "counted-agent")
     create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000, trades_count: 3)
