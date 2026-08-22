@@ -34,6 +34,24 @@ RSpec.describe Assets::ShowPage do
       expect(build.asset_values).to contain_exactly(value1, value2, value3)
     end
 
+    it "exposes data_points_count" do
+      expect(build.data_points_count).to eq(3)
+    end
+
+    it "exposes data_points_count without issuing a count query" do
+      presenter = build
+      counts = []
+      subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, payload|
+        counts << payload[:sql] if payload[:sql].match?(/SELECT COUNT\(\*\) FROM "asset_values"/)
+      end
+      begin
+        presenter.data_points_count
+      ensure
+        ActiveSupport::Notifications.unsubscribe(subscriber)
+      end
+      expect(counts).to be_empty
+    end
+
     it "exposes assets excluding the current stock" do
       other = create(:stock, symbol: "MSFT")
       presenter = build

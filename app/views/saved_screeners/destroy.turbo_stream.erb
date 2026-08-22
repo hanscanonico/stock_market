@@ -1,5 +1,5 @@
 <%= turbo_stream.remove @saved_screener %>
-<% if current_user.saved_screeners.none? %>
+<% unless @remaining %>
   <%= turbo_stream.replace "saved_screeners" do %>
     <p class="text-muted"><%= t("saved_screeners.index.empty") %></p>
   <% end %>

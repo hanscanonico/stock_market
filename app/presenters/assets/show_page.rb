@@ -25,6 +25,10 @@ module Assets
       build!
     end
 
+    def data_points_count
+      asset_values.size
+    end
+
     def delta_css_class
       asset_change_positive ? "is-positive" : "is-negative"
     end

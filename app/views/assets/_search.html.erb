@@ -15,7 +15,7 @@
 
 <% if @search_query.present? %>
   <div class="search-results-header flex flex-between items-center flex-wrap gap-3">
-    <p><%= t("assets.index.search.results", count: @assets.count, query: @search_query) %></p>
+    <p><%= t("assets.index.search.results", count: @pagy.count, query: @search_query) %></p>
     <%= link_to t("assets.index.search.show_all"), instruments_path(category: @selected_category), class: "show-all-link", data: { turbo_frame: "assets_content" } %>
   </div>
 <% end %>
