@@ -10,11 +10,7 @@ class AssetsController < ApplicationController
   before_action :redirect_encoded_symbol, only: %i[show indicator]
 
   def asset_options
-    category = params[:category]
-    exclude_symbol = params[:exclude]
-    @filtered_assets = Asset.order(:name)
-    @filtered_assets = @filtered_assets.by_type(category) if category.present? && category != "all"
-    @filtered_assets = @filtered_assets.where.not(symbol: exclude_symbol) if exclude_symbol.present?
+    @filtered_assets = Asset.order(:name).in_category(params[:category]).excluding_symbol(params[:exclude])
     @selected_symbol = params[:comparison_selected]
     render partial: "comparison_select", layout: false
   end
@@ -26,7 +22,7 @@ class AssetsController < ApplicationController
 
     assets = Asset.order(:symbol)
     assets = assets.search(@search_query) if @search_query.present?
-    assets = assets.by_type(@selected_category) if @selected_category.present? && @selected_category != "all"
+    assets = assets.in_category(@selected_category)
 
     @pagy, @assets = pagy(assets)
     load_watched_items
