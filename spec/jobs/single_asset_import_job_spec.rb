@@ -69,5 +69,36 @@ RSpec.describe SingleAssetImportJob, type: :job do
         end.to raise_error(StandardError, "Import failed")
       end
     end
+
+    describe "Sentry reporting" do
+      let(:job) { described_class.new(symbol, name, category) }
+
+      before do
+        # sentry-rails wraps perform_now in its ActiveJob integration, which calls into a real
+        # client that isn't configured in test — stub it so only our app-level capture runs.
+        allow(job).to receive(:already_supported_by_sentry_integration?).and_return(true)
+        allow(Sentry).to receive(:initialized?).and_return(true)
+        allow(Sentry).to receive(:capture_exception)
+        allow(Assets::SingleSyncService)
+          .to receive(:call).and_raise(Assets::PythonScriptRunnerService::Error.new("network blip"))
+      end
+
+      context "on an intermediate retryable attempt" do
+        it "does not report to Sentry" do
+          job.executions = 1
+          job.perform_now
+          expect(Sentry).not_to have_received(:capture_exception)
+        end
+      end
+
+      context "on the final attempt" do
+        it "reports to Sentry exactly once" do
+          job.executions = AssetSyncJob::MAX_IMPORT_ATTEMPTS
+          job.perform_now
+          expect(Sentry).to have_received(:capture_exception)
+            .with(instance_of(Assets::PythonScriptRunnerService::Error), extra: hash_including(symbol: symbol)).once
+        end
+      end
+    end
   end
 end

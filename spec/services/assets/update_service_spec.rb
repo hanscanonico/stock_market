@@ -47,6 +47,15 @@ RSpec.describe Assets::UpdateService do
         service.call
       end.to raise_error(StandardError, "Import failed")
     end
+
+    it "leaves Sentry reporting to the owning job" do
+      allow(service).to receive(:run_full_import).and_raise(StandardError.new("Import failed"))
+      allow(Sentry).to receive(:initialized?).and_return(true)
+
+      expect(Sentry).not_to receive(:capture_exception)
+
+      expect { service.call }.to raise_error(StandardError, "Import failed")
+    end
   end
 
   describe "#new_asset?" do
