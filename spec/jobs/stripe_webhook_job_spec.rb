@@ -48,6 +48,7 @@ RSpec.describe StripeWebhookJob, type: :job do
       previous_adapter = ActiveJob::Base.queue_adapter
       ActiveJob::Base.queue_adapter = :test
       example.run
+    ensure
       ActiveJob::Base.queue_adapter = previous_adapter
     end
 

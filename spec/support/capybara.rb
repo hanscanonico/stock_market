@@ -56,6 +56,13 @@ RSpec.configure do |config|
     page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
   end
 
+  # The browser log buffer is shared by every example using the same session and
+  # only drains when read, so an example asserting on console output would
+  # otherwise inherit the errors logged by whichever example ran before it.
+  config.before(:each, type: :feature, js: true) do
+    page.driver.browser.logs.get(:browser)
+  end
+
   config.after(:each, type: :feature) do
     Capybara.reset_sessions!
     Capybara.use_default_driver
