@@ -46,15 +46,16 @@ en:
         title: "What if I Had Invested $100/Month in Bitcoin? DCA Simulation"
         description: "See what you would have earned investing $100 per month in Bitcoin since 2015. Real-data Bitcoin DCA simulation."
     alerts:
-      title: "Indicator Alerts — VantageLedger"
+      title: "Indicator Alerts"
       description: "Set automated alerts on technical indicators like RSI, MACD, and moving averages. Get notified when your conditions are met."
     screener:
-      title: "Asset Screener — VantageLedger"
+      title: "Asset Screener"
       description: "Scan all assets for indicator conditions."
     saved_screeners:
       description: "Manage your saved screens and daily new-match emails."
     alpha_arena:
-      title: "Alpha Arena — Strategy Leaderboard | VantageLedger"
+      title: "Alpha Arena — Strategy Leaderboard"
+      agent_title: "%{name} — Alpha Arena"
       description: "Watch fake-money trading agents compete across 1-day, 1-week, 1-month and 1-year contests."
 
   common:

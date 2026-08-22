@@ -9,7 +9,7 @@ module SeoHelper
     full_title = "#{title} | #{SITE_NAME}"
     content_for(:title, full_title)
 
-    canonical_url = canonical || request.original_url.split("?").first
+    canonical_url = absolute_canonical(canonical)
 
     content_for(:head) do
       tags = seo_meta_tags(full_title, description, canonical_url)
@@ -24,6 +24,12 @@ module SeoHelper
   end
 
   private
+
+  def absolute_canonical(canonical)
+    return request.original_url.split("?").first if canonical.blank?
+
+    URI.join(SITE_URL, canonical).to_s
+  end
 
   def seo_meta_tags(full_title, description, canonical_url)
     og_image_url = "#{SITE_URL}#{DEFAULT_OG_IMAGE}"
