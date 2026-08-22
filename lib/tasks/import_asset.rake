@@ -1,5 +1,31 @@
 # frozen_string_literal: true
 
+COMPANY_SYMBOLS = {
+  "Apple Inc." => "AAPL",
+  "Apple" => "AAPL",
+  "Microsoft Corporation" => "MSFT",
+  "Microsoft" => "MSFT",
+  "Tesla Inc." => "TSLA",
+  "Tesla" => "TSLA",
+  "Amazon.com Inc." => "AMZN",
+  "Amazon" => "AMZN",
+  "Alphabet Inc." => "GOOGL",
+  "Google" => "GOOGL",
+  "Meta Platforms Inc." => "META",
+  "Facebook" => "META",
+  "Meta" => "META",
+  "Netflix Inc." => "NFLX",
+  "Netflix" => "NFLX",
+  "NVIDIA Corporation" => "NVDA",
+  "NVIDIA" => "NVDA",
+  "Capgemini SE" => "CAP.PA",
+  "Capgemini" => "CAP.PA",
+  "S&P 500" => "^GSPC",
+  "SP500" => "^GSPC",
+  "Dow Jones" => "^DJI",
+  "NASDAQ" => "^IXIC"
+}.freeze
+
 namespace :data do
   desc "Import asset data - unified task for all import scenarios"
   task import_asset: :environment do
@@ -125,39 +151,9 @@ namespace :data do
     puts "  DRY_RUN=true SYMBOL=AAPL NAME='Apple Inc.' rails data:import_asset"
   end
 
-  # rubocop:disable Metrics/MethodLength
   def find_stock_symbol(company_name)
-    # Common company mappings
-    company_mappings = {
-      "Apple Inc." => "AAPL",
-      "Apple" => "AAPL",
-      "Microsoft Corporation" => "MSFT",
-      "Microsoft" => "MSFT",
-      "Tesla Inc." => "TSLA",
-      "Tesla" => "TSLA",
-      "Amazon.com Inc." => "AMZN",
-      "Amazon" => "AMZN",
-      "Alphabet Inc." => "GOOGL",
-      "Google" => "GOOGL",
-      "Meta Platforms Inc." => "META",
-      "Facebook" => "META",
-      "Meta" => "META",
-      "Netflix Inc." => "NFLX",
-      "Netflix" => "NFLX",
-      "NVIDIA Corporation" => "NVDA",
-      "NVIDIA" => "NVDA",
-      "Capgemini SE" => "CAP.PA",
-      "Capgemini" => "CAP.PA",
-      "S&P 500" => "^GSPC",
-      "SP500" => "^GSPC",
-      "Dow Jones" => "^DJI",
-      "NASDAQ" => "^IXIC"
-    }
+    return COMPANY_SYMBOLS[company_name] if COMPANY_SYMBOLS[company_name]
 
-    # Return mapped symbol if found
-    return company_mappings[company_name] if company_mappings[company_name]
-
-    # If not found in mappings, try to find in existing database
     Asset.asset_classes.each do |klass|
       existing_asset = klass.find_by("name ILIKE ?", "%#{company_name}%")
       return existing_asset.symbol if existing_asset
@@ -165,7 +161,6 @@ namespace :data do
 
     nil
   end
-  # rubocop:enable Metrics/MethodLength
 
   def determine_import_mode(symbol)
     existing_asset = Asset.find_by_symbol(symbol)
