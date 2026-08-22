@@ -5,6 +5,7 @@ require "rails_helper"
 RSpec.describe GenerateSitemapJob, type: :job do
   describe "#perform" do
     let(:sitemap_path) { Rails.public_path.join("sitemap.xml") }
+    let(:tmp_path) { Rails.public_path.join("sitemap.xml.tmp") }
 
     before do
       create(:stock, symbol: "AAPL", name: "Apple Inc.")
@@ -13,6 +14,7 @@ RSpec.describe GenerateSitemapJob, type: :job do
 
     after do
       sitemap_path.delete if sitemap_path.exist?
+      FileUtils.rm_f(tmp_path)
     end
 
     it "queues the job correctly" do
@@ -51,6 +53,16 @@ RSpec.describe GenerateSitemapJob, type: :job do
       expect(xml).to include('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"')
       expect(xml).to include("<urlset")
       expect(xml).to include("</urlset>")
+    end
+
+    it "leaves the previous sitemap intact if publishing crashes" do
+      sitemap_path.write("<urlset>previous</urlset>")
+      allow(File).to receive(:rename).and_raise(Errno::EIO)
+
+      expect { described_class.perform_now }.to raise_error(Errno::EIO)
+
+      expect(sitemap_path.read).to eq("<urlset>previous</urlset>")
+      expect(tmp_path).not_to exist
     end
 
     it "URL-encodes symbols with special characters" do

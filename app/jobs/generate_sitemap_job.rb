@@ -11,8 +11,14 @@ class GenerateSitemapJob < ApplicationJob
 
   def perform
     symbols = Asset.pluck(:symbol)
-    xml = build_sitemap(symbols)
-    Rails.public_path.join("sitemap.xml").write(xml)
+    tmp_path = Rails.public_path.join("sitemap.xml.tmp")
+    begin
+      tmp_path.write(build_sitemap(symbols))
+      # Same filesystem, so the rename is atomic: crawlers never see a partial file.
+      File.rename(tmp_path, Rails.public_path.join("sitemap.xml"))
+    ensure
+      FileUtils.rm_f(tmp_path)
+    end
     Rails.logger.info("Sitemap generated with #{symbols.size} asset URLs")
   end
 
