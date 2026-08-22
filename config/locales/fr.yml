@@ -132,6 +132,12 @@ fr:
     remove: "Retirer des favoris"
 
 
+  articles:
+    index:
+      read_more: "Lire l'article →"
+    show:
+      back: "← Retour aux articles"
+
   subscriptions:
     already_pro: "Vous êtes déjà abonné à Pro."
     already_subscribed: "Vous avez déjà un abonnement actif. Gérez-le depuis le portail de facturation."

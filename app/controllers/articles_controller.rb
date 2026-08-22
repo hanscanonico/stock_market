@@ -34,7 +34,9 @@ class ArticlesController < ApplicationController
     }
   ].freeze
 
-  def index; end
+  def index
+    @articles = ARTICLES
+  end
 
   def show
     @article = ARTICLES.find { |a| a[:slug] == params[:slug] }
