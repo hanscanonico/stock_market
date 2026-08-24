@@ -103,7 +103,7 @@ end
 gem "dockerfile-rails", ">= 1.7", group: :development
 
 gem "rack-attack"
-gem "resend", "~> 1.7"
+gem "resend", "~> 1.9"
 gem "stripe"
 
 gem "sentry-rails"
