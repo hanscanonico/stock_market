@@ -28,7 +28,7 @@ default: &default
       threads: 1
       processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
       polling_interval: 0.1
-    - queues: "notifications,imports,maintenance,default,arena"
+    - queues: [notifications, imports, maintenance, default, arena]
       threads: <%= ENV.fetch("IMPORT_CONCURRENCY", 2) %>
       processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
       polling_interval: 0.5
