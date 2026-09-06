@@ -1,0 +1,24 @@
+#!/bin/bash -e
+# Deploy the latest master to this machine (self-hosted Docker Compose stack).
+# Usage: bin/deploy [--no-pull]
+cd "$(dirname "$0")/.."
+
+if [ "${1:-}" != "--no-pull" ]; then
+  git pull --ff-only
+fi
+
+docker compose build app
+# Mirror the old Fly release command.
+docker compose run --rm app bin/rails db:migrate db:setup_solid
+docker compose up -d
+
+echo "Waiting for app to become healthy..."
+for i in $(seq 1 30); do
+  if curl -fsS http://127.0.0.1:8080/up >/dev/null 2>&1; then
+    echo "Deployed and healthy."
+    exit 0
+  fi
+  sleep 2
+done
+echo "App did not become healthy within 60s — check: docker compose logs app" >&2
+exit 1

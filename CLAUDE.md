@@ -78,18 +78,16 @@ end
 - **Named lanes** (`config/queue.yml`): route every job with `queue_as` — `critical` (money/time-sensitive: Stripe webhooks, Arena round opening), `notifications` (user-facing email), `arena` (heavy daily orchestration), `imports` (slow Python market-data I/O), `maintenance` (housekeeping), or `default`. A dedicated worker pool serves `critical` alone; a bulk pool serves the rest, so the import fan-out and notifications can never delay critical work (see `docs/adr/0001-market-data-freshness.md`)
 - In development, jobs run inline via `:async` adapter — no separate process needed
 
-## Production (Fly.io)
-- **App**: `vantageledger` at `https://vantage-ledger.com`
-- **Deploy**: `fly deploy --app vantageledger`
-- **Logs**: `fly logs --app vantageledger`
-- **Console**: `fly ssh console -a vantageledger` then `bin/rails console`
-- **Machines**: `app` (1GB RAM)
-- **Database**: Unmanaged Fly Postgres (`vantageledger-db`), single node
-- **Redis**: Upstash Redis (`vantageledger-redis`), billed per 100K commands
+## Production (self-hosted, Docker Compose)
+- **App**: `https://vantage-ledger.com`, served from a home mini PC via Cloudflare Tunnel (no open ports; `cloudflared` runs in the compose stack)
+- **Stack**: `docker-compose.yml` at repo root — `app` (existing Dockerfile, Puma on 8080 with `SOLID_QUEUE_IN_PUMA=1`), `db` (postgres:17, four databases: primary + `_cache`/`_queue`/`_cable`, created by `deploy/initdb/create_databases.sql`), `cloudflared`
+- **Deploy**: `bin/deploy` on the host (git pull, build, `db:migrate db:setup_solid`, restart, health-check `/up`)
+- **Logs**: `docker compose logs -f app`
+- **Console**: `docker compose exec app bin/rails console`
+- **Secrets**: in the gitignored `.env` (see `.env.example`) — `POSTGRES_PASSWORD`, `RAILS_MASTER_KEY`, `RESEND_API_KEY`, `CLOUDFLARE_TUNNEL_TOKEN`, optional `SENTRY_DSN`/`POSTHOG_*`. No Redis anywhere — cache/queue/cable are all Solid* on Postgres
+- **Backups**: `bin/backup_db` nightly (systemd timer) → `~/backups/`, 14-day rotation
 - **Email**: Resend via SMTP, from `noreply@vantage-ledger.com`
-- **ActionCable**: Redis adapter in production
 - **Credentials**: Separate per environment — `credentials.yml.enc` (dev) and `credentials/production.yml.enc` (prod), each with its own master key
-- **Secrets**: `DATABASE_URL`, `REDIS_URL`, `RESEND_API_KEY`, `RAILS_MASTER_KEY`
 - CSV temp files written to `Rails.root.join("tmp/")` (not root — no write permission)
 
 ## Testing Rules

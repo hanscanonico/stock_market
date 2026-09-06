@@ -1,0 +1,9 @@
+[Unit]
+Description=Nightly VantageLedger Postgres backup
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+User=mini-pc
+ExecStart=/home/mini-pc/Documents/stock_market/bin/backup_db

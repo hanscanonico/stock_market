@@ -1,0 +1,10 @@
+#!/bin/bash -e
+# Nightly Postgres backup with 14-day rotation. Run from cron/systemd timer.
+cd "$(dirname "$0")/.."
+BACKUP_DIR="${BACKUP_DIR:-$HOME/backups}"
+mkdir -p "$BACKUP_DIR"
+STAMP=$(date +%Y-%m-%d_%H%M)
+docker compose exec -T db pg_dump -U vantageledger --format=custom vantageledger \
+  > "$BACKUP_DIR/vantageledger_$STAMP.dump"
+find "$BACKUP_DIR" -name 'vantageledger_*.dump' -mtime +14 -delete
+echo "Backup written: $BACKUP_DIR/vantageledger_$STAMP.dump ($(du -h "$BACKUP_DIR/vantageledger_$STAMP.dump" | cut -f1))"
