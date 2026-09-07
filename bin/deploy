@@ -1,10 +1,26 @@
 #!/bin/bash -e
 # Deploy the latest master to this machine (self-hosted Docker Compose stack).
 # Usage: bin/deploy [--no-pull]
+# DEPLOY_REF pins the commit to deploy (CI passes the SHA it just tested);
+# defaults to origin/master. Must be a fast-forward of the current checkout.
+# GITHUB_TOKEN, when set (CI passes its job token), authenticates the fetch:
+# the host's own credential comes from `gh`, whose keyring is only unlocked
+# while someone is logged into the desktop, so the runner service can't rely on it.
 cd "$(dirname "$0")/.."
 
+fetch_origin() {
+  if [ -n "${GITHUB_TOKEN:-}" ]; then
+    git -c credential.helper= \
+        -c 'credential.helper=!f() { echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f' \
+        fetch origin
+  else
+    git fetch origin
+  fi
+}
+
 if [ "${1:-}" != "--no-pull" ]; then
-  git pull --ff-only
+  fetch_origin
+  git merge --ff-only "${DEPLOY_REF:-origin/master}"
 fi
 
 docker compose build app

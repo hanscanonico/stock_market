@@ -150,3 +150,22 @@ jobs:
       - name: Collate coverage and enforce the floor
         run: bin/coverage-collate
 
+  # Deploy lives in this workflow rather than its own so `needs` can gate it on
+  # the checks above passing for this exact commit. It runs on the production
+  # mini PC itself through a self-hosted runner (installed by bin/setup_runner),
+  # so bin/deploy acts on the live checkout exactly as a manual deploy does.
+  deploy:
+    name: Deploy app
+    runs-on: [self-hosted, vantage-prod]
+    needs: [scan_ruby, scan_js, lint, test, coverage]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    concurrency: deploy-group
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Deploy the tested commit on the host
+        run: /home/mini-pc/Documents/stock_market/bin/deploy
+        env:
+          DEPLOY_REF: ${{ github.sha }}
+          GITHUB_TOKEN: ${{ github.token }}
