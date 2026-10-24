@@ -33,6 +33,10 @@ module Assets
       @about_text = asset.description_for(I18n.locale)&.body
     end
 
+    def about_paragraphs
+      about_text.to_s.split(/\n\s*\n/).map(&:strip).compact_blank
+    end
+
     def seo_description
       return about_text.squish.truncate(SEO_DESCRIPTION_LENGTH, separator: " ") if about_text
 

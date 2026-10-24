@@ -4,7 +4,9 @@ module AssetDescriptions
   # Submits one Message Batch request per (asset, locale) pair still lacking a
   # description, recording an AssetDescriptionBatch per batch created. Results
   # arrive asynchronously (up to 24h); AssetDescriptions::ImportBatchesService
-  # stores them. Returns the AssetDescriptionBatch records created.
+  # stores them. Pairs already requested in a not-yet-imported batch count as
+  # covered, so rerunning before an import does not pay for them twice.
+  # Returns the AssetDescriptionBatch records created.
   class SubmitBatchesService
     include AnthropicClient
 
@@ -53,21 +55,25 @@ module AssetDescriptions
         anthropic_batch_id: batch.id,
         status: batch.processing_status.to_s,
         request_count: slice.size,
+        custom_ids: slice.pluck(:custom_id),
         submitted_at: Time.current
       )
     end
 
     def requests
       pending = assets.flat_map do |asset|
-        @locales.filter_map { |locale| request_for(asset, locale) unless existing.include?([asset.id, locale]) }
+        @locales.filter_map do |locale|
+          custom_id = custom_id_for(asset.id, locale)
+          request_for(asset, locale, custom_id) unless covered.include?(custom_id)
+        end
       end
       @limit ? pending.first(@limit) : pending
     end
 
-    def request_for(asset, locale)
+    def request_for(asset, locale, custom_id)
       prompt = Prompt.new(asset: asset, locale: locale)
       {
-        custom_id: "asset-#{asset.id}-#{locale}",
+        custom_id: custom_id,
         params: {
           model: MODEL,
           max_tokens: MAX_TOKENS,
@@ -85,12 +91,21 @@ module AssetDescriptions
       scope.where(assetable_type: @categories.map { |category| "Assets::#{category.classify}" })
     end
 
-    def existing
-      @existing ||= if @only_missing
-                      AssetDescription.where(locale: @locales).pluck(:asset_id, :locale).to_set
-                    else
-                      Set.new
-                    end
+    def covered
+      @covered ||= @only_missing ? (described_custom_ids + pending_custom_ids).to_set : Set.new
+    end
+
+    def described_custom_ids
+      AssetDescription.where(locale: @locales).pluck(:asset_id, :locale)
+                      .map { |asset_id, locale| custom_id_for(asset_id, locale) }
+    end
+
+    def pending_custom_ids
+      AssetDescriptionBatch.unimported.pluck(:custom_ids).flatten
+    end
+
+    def custom_id_for(asset_id, locale)
+      "asset-#{asset_id}-#{locale}"
     end
   end
 end

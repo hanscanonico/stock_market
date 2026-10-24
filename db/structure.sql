@@ -231,6 +231,7 @@ CREATE TABLE public.asset_description_batches (
     anthropic_batch_id character varying NOT NULL,
     status character varying,
     request_count integer,
+    custom_ids character varying[] DEFAULT '{}'::character varying[] NOT NULL,
     succeeded_count integer DEFAULT 0 NOT NULL,
     failed_count integer DEFAULT 0 NOT NULL,
     submitted_at timestamp(6) without time zone,

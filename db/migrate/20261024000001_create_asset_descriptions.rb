@@ -17,6 +17,7 @@ class CreateAssetDescriptions < ActiveRecord::Migration[8.1]
       t.string :anthropic_batch_id, null: false
       t.string :status
       t.integer :request_count
+      t.string :custom_ids, array: true, null: false, default: []
       t.integer :succeeded_count, null: false, default: 0
       t.integer :failed_count, null: false, default: 0
       t.datetime :submitted_at

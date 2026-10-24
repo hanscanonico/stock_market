@@ -10,7 +10,7 @@ FactoryBot.define do
   end
 
   factory :asset_description_batch do
-    sequence(:anthropic_batch_id) { |n| "msgbatch_#{n}" }
+    sequence(:anthropic_batch_id) { |n| "msgbatch_factory_#{n}" }
     status { "in_progress" }
     request_count { 2 }
     submitted_at { Time.current }

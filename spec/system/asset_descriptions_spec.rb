@@ -52,6 +52,22 @@ RSpec.describe "Asset AI descriptions", type: :system do
     end
   end
 
+  context "with markup in the description" do
+    before do
+      create(:asset_description, asset: stock, locale: "en",
+                                 body: %(<script>alert("x")</script><a href="https://evil.example">Click</a>))
+    end
+
+    it "renders it as plain text" do
+      visit instrument_path(stock.symbol)
+
+      within(".asset-about") do
+        expect(page).to have_no_css("script, a", visible: :all)
+        expect(page).to have_text(%(<script>alert("x")</script><a href="https://evil.example">Click</a>))
+      end
+    end
+  end
+
   context "without a description" do
     it "omits the About section" do
       visit instrument_path(stock.symbol)

@@ -92,6 +92,34 @@ RSpec.describe AssetDescriptions::SubmitBatchesService do
     end
   end
 
+  it "records the custom_ids each batch carries" do
+    batches = described_class.call(client: client, categories: ["stock"])
+
+    expect(batches.sole.custom_ids).to contain_exactly("asset-#{stock.id}-en", "asset-#{stock.id}-fr")
+  end
+
+  context "with pairs awaiting import in an earlier batch" do
+    before { create(:asset_description_batch, custom_ids: ["asset-#{stock.id}-en", "asset-#{crypto.id}-fr"]) }
+
+    it "skips them" do
+      described_class.call(client: client)
+
+      expect(submitted_custom_ids).to contain_exactly("asset-#{stock.id}-fr", "asset-#{crypto.id}-en")
+    end
+  end
+
+  context "with pairs from an already imported batch that failed" do
+    before do
+      create(:asset_description_batch, custom_ids: ["asset-#{stock.id}-en"], imported_at: Time.current)
+    end
+
+    it "submits them again" do
+      described_class.call(client: client)
+
+      expect(submitted_custom_ids).to include("asset-#{stock.id}-en")
+    end
+  end
+
   context "with nothing left to describe" do
     before do
       [stock, crypto].product(%w[en fr]).each { |asset, locale| create(:asset_description, asset:, locale:) }

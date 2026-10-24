@@ -207,6 +207,7 @@ RSpec.describe Assets::ShowPage do
     context "without a description" do
       it "has no about text" do
         expect(build.about_text).to be_nil
+        expect(build.about_paragraphs).to be_empty
       end
 
       it "falls back to the generic SEO description" do
@@ -226,6 +227,10 @@ RSpec.describe Assets::ShowPage do
       it "exposes the description of the current locale" do
         expect(build.about_text).to eq(english_body)
         I18n.with_locale(:fr) { expect(build.about_text).to eq("Apple conçoit des appareils.") }
+      end
+
+      it "splits it into paragraphs on blank lines" do
+        expect(build.about_paragraphs).to eq([english_body.split("\n\n").first.strip, "Its price follows demand."])
       end
 
       it "uses a word-boundary excerpt of it as the SEO description" do
