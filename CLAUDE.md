@@ -120,9 +120,14 @@ end
 - Webhook endpoint: `POST /stripe/webhooks` → `StripeWebhooksController` (inherits `ActionController::Base`, skips CSRF, verifies Stripe signature)
 - Webhook events handled: `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`
 - Flow: webhook → `StripeWebhookJob` (lane `critical`) → `Billing::SubscriptionHandlerService`
-- Deliveries are at-least-once and unordered. The `stripe_events` inbox ledger collapses redeliveries, the per-user `stripe_event_at` watermark refuses events older than the newest applied one, and subscription events resolve their user through `stripe_subscription_id` — never `stripe_customer_id`, which is deliberately retained past cancellation. Read the class doc on `Billing::SubscriptionHandlerService` before touching a handler (rationale in `docs/adr/0004-stripe-webhook-ordering.md`)
+- Deliveries are at-least-once and unordered. The `stripe_events` inbox ledger collapses redeliveries, the per-user `stripe_event_at` watermark refuses events older than the newest applied one, and subscription events resolve their user through `stripe_subscription_id` — never `stripe_customer_id`, which is deliberately retained past cancellation. Read `docs/adr/0004-stripe-webhook-ordering.md` before touching a handler in `Billing::SubscriptionHandlerService`
 - Pricing page: `GET /subscription/new`, Billing portal: `POST /subscription/portal`
 - Local testing: run `stripe listen --forward-to localhost:3000/stripe/webhooks` in a separate terminal
+
+## AI Asset Descriptions
+- `AssetDescription`: one AI-written summary per asset and locale, shown as the asset page "About" section and SEO description; unrelated to `assets.description`
+- `bin/rails asset_descriptions:submit` (`CATEGORY=`, `LOCALES=`, `LIMIT=`, `ALL=1`) → Message Batches API; `asset_descriptions:import` (rerunnable) stores ended batches; `asset_descriptions:status`
+- Needs `ANTHROPIC_API_KEY` in `.env`; specs inject a stubbed `client:` and never hit the API
 
 ## SEO
 - **Helper**: `SeoHelper` (`app/helpers/seo_helper.rb`) — `set_seo(title:, description:, canonical:, noindex:)` sets meta description, canonical, OG, and Twitter Card tags; `json_ld(data)` renders JSON-LD `<script>` blocks
@@ -231,22 +236,15 @@ Complex features often combine tools:
 - **Inline edit**: Turbo Frame wrapping both display and form views
 
 ## Comments
-Comments are a last resort, not a default. The codebase should read cleanly without them: prefer a better name, a smaller method, or an extracted object over a comment that explains a mess.
+**Hard rule: the default is no comment.** A comment block is at most 2 lines, enforced for Ruby by `Style/CommentBlockLength` (no exclusions, no todo file); the same rule applies by review to JS, CSS and ERB. Prefer a better name, a smaller method or an extracted constant. No class or method docs that paraphrase the name or signature; long rationale belongs in an ADR (`docs/adr/`), pointed to in one line.
 
-**Write a comment only when it carries information the code cannot:**
+**Comment only what the code cannot say:**
 - A non-obvious constraint or invariant (`must exceed FULL_IMPORT_TIMEOUT or the semaphore expires mid-import`)
-- A cross-file coupling the reader would otherwise miss (`keep in sync with --color-rsi-* in app-tokens.css`)
+- A cross-file coupling (`keep in sync with --color-rsi-* in app-tokens.css`)
 - A deliberate choice that looks like a bug (`population variance (÷N), not sample — standard for Bollinger Bands`)
 - A domain fact with no home in the code (a formula's source, a provider quirk)
 
-**Never write a comment that:**
-- Restates the next line (`# Create new record` above `Model.create!`)
-- Labels an obvious step (`# Progress indicator`, `# Default values`)
-- Divides a file into sections (`# --- Parsed inputs ---`) — that's a signal the class does too much
-- Talks to the reviewer or narrates history (`# Alias for backward compatibility`, `# matching the previous ternary`, `# standardized to use call`) — that belongs in the commit message or PR, not the file
-- Documents a self-evident signature (`# Returns the number of snapshots written` above `def call` returning a count)
-
-Class-level docs are welcome where they explain *why the object exists* and how it fits the system — not where they paraphrase the class name. Keep them to a few lines.
+**Never:** restate the next line, label a step or section, divide a file with banners, narrate history or talk to the reviewer (that belongs in the commit or PR), or document a self-evident return value.
 
 ## Important Notes
 - **Never silence RuboCop** with `# rubocop:disable` — an offense means the code needs changing, not the cop. Restructure until it passes cleanly (e.g. a method flagged by `Naming/PredicateMethod` for returning a boolean should stop returning one if no caller reads it). If a cop is genuinely wrong for this codebase, turn it off in `.rubocop.yml` with a rationale rather than scattering inline disables.
@@ -331,3 +329,17 @@ color: #333;
 padding: 16px;
 border-radius: 8px;
 ```
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in Linear, team Stock Market (`STO-<n>`), through the Linear MCP. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` at the root (created lazily) plus `docs/adr/`. See `docs/agents/domain.md`.

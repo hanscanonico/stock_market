@@ -1,14 +1,8 @@
 # frozen_string_literal: true
 
 module Maintenance
-  # Scrubs production-specific user data after a production database import
-  # (see lib/tasks/import_production_db.rake). Live Stripe identifiers must
-  # never reach the real Stripe account from development, and real password
-  # hashes, emails, and Devise tokens must not live on a dev machine.
-  #
-  # Plans are kept as-is so pro users stay pro for local testing. Admin
-  # accounts keep their email so the developer can log in as themselves.
-  # Returns the number of sanitized users.
+  # Live Stripe ids must never reach Stripe from development. Plans are kept for local testing, and admin
+  # emails so the developer can log in as themselves.
   class SanitizeImportedUsersService
     DEV_PASSWORD = "password"
 

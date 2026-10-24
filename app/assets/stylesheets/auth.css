@@ -1,5 +1,3 @@
-/* Authentication Pages Styles */
-
 .auth-page {
   min-height: calc(100vh - var(--navbar-height));
   display: flex;
@@ -104,7 +102,6 @@
   color: var(--ink-disabled);
 }
 
-/* Error Messages */
 .auth-errors {
   background: var(--negative-tint);
   border: var(--border-width-1) solid var(--negative-tint);
@@ -131,7 +128,6 @@
   margin-bottom: var(--space-1);
 }
 
-/* Danger Zone */
 .danger-zone {
   background: var(--negative-tint);
   border: var(--border-width-1) solid var(--negative-tint);
@@ -153,7 +149,6 @@
   margin: 0 0 var(--space-4) 0;
 }
 
-/* Responsive */
 @media (max-width: 480px) {
   .auth-page {
     padding: var(--space-5) var(--space-4);

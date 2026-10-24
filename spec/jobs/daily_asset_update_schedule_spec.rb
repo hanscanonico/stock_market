@@ -2,11 +2,8 @@
 
 require "rails_helper"
 
-# The nightly sync is only ever triggered from config/recurring.yml, so a wrong
-# argument shape there fails silently in production. SolidQueue deep-symbolizes
-# the parsed file and passes a trailing hash as keyword arguments
-# (SolidQueue::RecurringTask#arguments_with_kwargs), which is why each entry
-# carries a single hash matching DailyAssetUpdateJob#perform.
+# A wrong argument shape in config/recurring.yml fails silently in production. SolidQueue passes a trailing
+# hash as kwargs (RecurringTask#arguments_with_kwargs), so each entry is one hash matching #perform.
 RSpec.describe "Daily asset update schedule", type: :job do
   let(:schedule) do
     ActiveSupport::ConfigurationFile.parse(Rails.root.join("config/recurring.yml"))

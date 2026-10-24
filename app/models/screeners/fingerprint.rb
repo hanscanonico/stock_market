@@ -1,10 +1,8 @@
 # frozen_string_literal: true
 
 module Screeners
-  # Canonical identity of a screener scan: same condition + category ⇒ same
-  # fingerprint. Shared by the results cache (Screeners::IndexPage) and the
-  # nightly saved-screener run, which groups identical screens across users
-  # so each distinct scan is computed once.
+  # Shared by the Screeners::IndexPage results cache and the nightly run, which groups identical
+  # screens across users.
   module Fingerprint
     def self.for(condition:, category:)
       Digest::SHA256.hexdigest(

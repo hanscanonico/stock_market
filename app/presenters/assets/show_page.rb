@@ -5,6 +5,8 @@ module Assets
     include Assets::PipelineSteps
     include CachedRead
 
+    SEO_DESCRIPTION_LENGTH = 155
+
     def self.build(params:, ability:)
       new(params: params, ability: ability)
     end
@@ -23,6 +25,22 @@ module Assets
       @params = params
       @ability = ability
       build!
+    end
+
+    def about_text
+      return @about_text if defined?(@about_text)
+
+      @about_text = asset.description_for(I18n.locale)&.body
+    end
+
+    def about_paragraphs
+      about_text.to_s.split(/\n\s*\n/).map(&:strip).compact_blank
+    end
+
+    def seo_description
+      return about_text.squish.truncate(SEO_DESCRIPTION_LENGTH, separator: " ") if about_text
+
+      I18n.t("seo.asset.description", name: asset.name, symbol: asset.symbol)
     end
 
     def data_points_count
@@ -115,12 +133,8 @@ module Assets
       @converted_comparison_values = convert_values(@comparison_asset, @comparison_asset_values)
     end
 
-    # FX conversion is a per-row loop over the visible series; cache its output
-    # keyed on the asset's freshness + currency pair + date range. Same-currency
-    # is a no-op (ConverterService returns the input), so we skip it outright to
-    # avoid storing raw ActiveRecord objects. ConverterService also hands back its
-    # raw input when no FX data is available; we detect that by object identity
-    # and skip the write so a degenerate, unconverted series is never cached.
+    # Never cache ConverterService's raw input (returned without FX data). Keep the key in sync with
+    # Assets::IndicatorDataLoader.
     def convert_values(asset, asset_values)
       target = @display_currency || asset.currency
       return asset_values if target == asset.currency

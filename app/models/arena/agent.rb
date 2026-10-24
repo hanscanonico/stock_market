@@ -1,10 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # A house or user-created competitor in Alpha Arena. House agents are public and
-  # compete on the leaderboard within a fixed horizon. User agents may be public
-  # (same as house) or private — a personal sandbox that runs in "continuous" mode:
-  # one rolling round that rebalances daily and never settles.
+  # Private user agents run in "continuous" mode: one rolling round that rebalances daily and never settles.
   class Agent < ApplicationRecord
     HORIZONS = %w[day week month year].freeze # competitive (leaderboard) horizons
     CONTINUOUS = "continuous"                        # private sandbox mode (no settlement)
@@ -30,7 +27,6 @@ module Arena
 
     RESERVED_SLUGS = %w[agents new edit].freeze
 
-    # Strategy value object resolved from strategy_key + config.
     def strategy
       @strategy ||= Arena::StrategyRegistry.build(self)
     end

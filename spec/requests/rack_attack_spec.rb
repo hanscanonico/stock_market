@@ -6,16 +6,12 @@ RSpec.describe "Rack::Attack throttling", type: :request do
   include ActiveSupport::Testing::TimeHelpers
 
   before do
-    # The app backs rack-attack with Rails.cache, which is a null_store in the
-    # test environment (and so can't track counters). Swap in a real in-memory
-    # store for the duration of these throttle assertions.
+    # Rails.cache is a null_store in test and cannot count requests.
     @original_store = Rack::Attack.cache.store
     Rack::Attack.cache.store = ActiveSupport::Cache::MemoryStore.new
     Rack::Attack.enabled = true
     Rack::Attack.reset!
-    # Rack::Attack buckets counters by Time.now.to_i / period. Freeze time so
-    # a period boundary can't roll over mid-example and split the requests
-    # across two counter windows, which would let the last request through.
+    # Counters bucket by Time.now.to_i / period; a boundary rolling over mid-example would split the windows.
     freeze_time
   end
 

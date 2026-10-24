@@ -25,6 +25,7 @@ class Asset < ApplicationRecord
   has_many :asset_values, class_name: "Assets::Value", dependent: :destroy
   has_one :latest_asset_value, -> { order(date: :desc) },
           class_name: "Assets::Value", dependent: false, inverse_of: :asset
+  has_many :asset_descriptions, dependent: :destroy
 
   validates :symbol, presence: true, uniqueness: true
   validates :name, presence: true
@@ -47,6 +48,10 @@ class Asset < ApplicationRecord
     currency.presence || "USD"
   end
 
+  def description_for(locale)
+    asset_descriptions.find_by(locale: locale.to_s)
+  end
+
   def refresh_price_cache!
     latest = asset_values.order(date: :desc).first
     update(
@@ -60,9 +65,7 @@ class Asset < ApplicationRecord
     symbol
   end
 
-  # Freshness fingerprint for read-path caches (see CachedRead). Returns nil for
-  # assets that have never been synced — they carry no reliable invalidation
-  # signal, so callers skip caching rather than store data keyed on a constant.
+  # Nil for never-synced assets: with no invalidation signal, callers skip caching (see CachedRead).
   def cache_fingerprint
     return if last_synced_at.blank?
 

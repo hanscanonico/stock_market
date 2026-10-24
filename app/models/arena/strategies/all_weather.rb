@@ -2,9 +2,7 @@
 
 module Arena
   module Strategies
-    # Defensive diversifier (Ray Dalio flavored): favor the calmest names by
-    # holding those with the lowest recent daily-return volatility, aiming for a
-    # book that holds up across regimes rather than chasing the hottest move.
+    # Ray Dalio flavored: holds the names with the lowest recent daily-return volatility.
     class AllWeather < Base
       def score(values_by_asset, _as_of)
         lookback = @config.fetch(:lookback, 30)

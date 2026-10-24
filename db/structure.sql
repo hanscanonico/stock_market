@@ -223,6 +223,79 @@ ALTER SEQUENCE public.arena_trades_id_seq OWNED BY public.arena_trades.id;
 
 
 --
+-- Name: asset_description_batches; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.asset_description_batches (
+    id bigint NOT NULL,
+    anthropic_batch_id character varying NOT NULL,
+    status character varying,
+    request_count integer,
+    custom_ids character varying[] DEFAULT '{}'::character varying[] NOT NULL,
+    succeeded_count integer DEFAULT 0 NOT NULL,
+    failed_count integer DEFAULT 0 NOT NULL,
+    submitted_at timestamp(6) without time zone,
+    imported_at timestamp(6) without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: asset_description_batches_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.asset_description_batches_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: asset_description_batches_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.asset_description_batches_id_seq OWNED BY public.asset_description_batches.id;
+
+
+--
+-- Name: asset_descriptions; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.asset_descriptions (
+    id bigint NOT NULL,
+    asset_id bigint NOT NULL,
+    locale character varying NOT NULL,
+    body text NOT NULL,
+    model character varying,
+    generated_at timestamp(6) without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: asset_descriptions_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.asset_descriptions_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: asset_descriptions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.asset_descriptions_id_seq OWNED BY public.asset_descriptions.id;
+
+
+--
 -- Name: asset_sync_attempts; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1077,6 +1150,20 @@ ALTER TABLE ONLY public.arena_trades ALTER COLUMN id SET DEFAULT nextval('public
 
 
 --
+-- Name: asset_description_batches id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_description_batches ALTER COLUMN id SET DEFAULT nextval('public.asset_description_batches_id_seq'::regclass);
+
+
+--
+-- Name: asset_descriptions id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_descriptions ALTER COLUMN id SET DEFAULT nextval('public.asset_descriptions_id_seq'::regclass);
+
+
+--
 -- Name: asset_sync_attempts id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1283,6 +1370,22 @@ ALTER TABLE ONLY public.arena_snapshots
 
 ALTER TABLE ONLY public.arena_trades
     ADD CONSTRAINT arena_trades_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: asset_description_batches asset_description_batches_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_description_batches
+    ADD CONSTRAINT asset_description_batches_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: asset_descriptions asset_descriptions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_descriptions
+    ADD CONSTRAINT asset_descriptions_pkey PRIMARY KEY (id);
 
 
 --
@@ -1573,6 +1676,20 @@ CREATE INDEX index_arena_trades_on_arena_round_id_and_executed_on ON public.aren
 --
 
 CREATE INDEX index_arena_trades_on_asset_id ON public.arena_trades USING btree (asset_id);
+
+
+--
+-- Name: index_asset_description_batches_on_anthropic_batch_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_asset_description_batches_on_anthropic_batch_id ON public.asset_description_batches USING btree (anthropic_batch_id);
+
+
+--
+-- Name: index_asset_descriptions_on_asset_id_and_locale; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_asset_descriptions_on_asset_id_and_locale ON public.asset_descriptions USING btree (asset_id, locale);
 
 
 --
@@ -1908,6 +2025,14 @@ ALTER TABLE ONLY public.asset_sync_attempts
 
 
 --
+-- Name: asset_descriptions fk_rails_20100a1dca; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_descriptions
+    ADD CONSTRAINT fk_rails_20100a1dca FOREIGN KEY (asset_id) REFERENCES public.assets(id);
+
+
+--
 -- Name: indicator_snapshots fk_rails_2f4aa3dcac; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2066,6 +2191,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261024000001'),
 ('20260716000001'),
 ('20260714000001'),
 ('20260711000003'),

@@ -171,6 +171,9 @@ en:
         show_all: "Show all assets"
     show:
       back: "← Back to Assets"
+      about:
+        title: "About %{name}"
+        disclaimer: "AI-generated summary. May contain inaccuracies. Not investment advice."
       symbol_label: "Symbol:"
       data_points: "Data Points:"
       price_chart: "Price Chart"

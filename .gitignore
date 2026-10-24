@@ -62,5 +62,7 @@ __pycache__/
 # Lavish artifacts & agent skill tooling
 /.lavish/
 /.agents/
-/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/improve/
+/.claude/worktrees/
 /skills-lock.json

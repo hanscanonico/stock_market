@@ -1,7 +1,6 @@
-<% seo_description = t("seo.asset.description", name: @show.asset.name, symbol: @show.asset.symbol) %>
 <% set_seo(
      title: t("seo.asset.title", name: @show.asset.name, symbol: @show.asset.symbol),
-     description: seo_description,
+     description: @show.seo_description,
      canonical: instrument_url(@show.asset.symbol)
    ) %>
 <%= json_ld({
@@ -9,7 +8,7 @@
       "@type" => "FinancialProduct",
       "name" => @show.asset.name,
       "url" => instrument_url(@show.asset.symbol),
-      "description" => seo_description
+      "description" => @show.seo_description
     }) %>
 <%= json_ld({
       "@context" => "https://schema.org",
@@ -104,5 +103,17 @@
         </div>
       <% end %>
     </div>
+  <% end %>
+
+  <% if @show.about_paragraphs.any? %>
+    <section class="asset-about" aria-labelledby="asset-about-title">
+      <h2 id="asset-about-title" class="asset-about-title"><%= t("assets.show.about.title", name: @show.asset.processed_name) %></h2>
+      <div class="asset-about-body">
+        <% @show.about_paragraphs.each do |paragraph| %>
+          <p><%= paragraph %></p>
+        <% end %>
+      </div>
+      <p class="asset-about-disclaimer"><%= t("assets.show.about.disclaimer") %></p>
+    </section>
   <% end %>
 </div>

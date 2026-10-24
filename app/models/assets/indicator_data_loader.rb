@@ -61,10 +61,8 @@ module Assets
         if target == @asset.currency
           @asset_values
         else
-          # ConverterService returns its raw AR input when no FX data exists; skip
-          # caching that (by object identity) so we never persist an unconverted
-          # series — or raw ActiveRecord — for a full TTL. Shares the
-          # "currency/converted" key space with Assets::ShowPage#convert_values.
+          # Without FX data ConverterService returns its raw input; never cache that for a full TTL.
+          # Keep the key in sync with Assets::ShowPage#convert_values.
           cache_read("currency/converted", @asset.cache_fingerprint, @asset.currency, target,
                      @start_date, @end_date,
                      skip_store_if: ->(result) { result.equal?(@asset_values) }) do

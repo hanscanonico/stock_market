@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # Daily orchestrator (runs after the asset price refresh). For each active
-  # agent: open a round if it has none, settle + reopen when its window has
-  # ended, otherwise rebalance-if-due and snapshot. Then rank settled cohorts.
+  # Runs after the asset price refresh (docs/adr/0003-arena-execution-settlement.md).
   class DailyJob < ApplicationJob
     queue_as :arena
 

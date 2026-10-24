@@ -22,7 +22,7 @@ gem "jbuilder"
 gem "pg"
 
 # Pagination [https://github.com/ddnexus/pagy]
-gem "pagy", "~> 43.6"
+gem "pagy", "~> 43.8"
 
 # Authentication
 gem "devise"
@@ -103,8 +103,10 @@ end
 gem "dockerfile-rails", ">= 1.7", group: :development
 
 gem "rack-attack"
-gem "resend", "~> 1.17"
+gem "resend", "~> 1.18"
 gem "stripe"
 
 gem "sentry-rails"
 gem "sentry-ruby"
+
+gem "anthropic"
