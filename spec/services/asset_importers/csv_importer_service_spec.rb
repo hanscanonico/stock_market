@@ -164,7 +164,6 @@ RSpec.describe AssetImporters::CsvImporterService do
       after { FileUtils.rm_f(file_path) }
 
       it "skips duplicate records" do
-        # First import
         importer = described_class.new(
           file_path: file_path,
           symbol: symbol,
@@ -173,7 +172,6 @@ RSpec.describe AssetImporters::CsvImporterService do
         )
         importer.call
 
-        # Second import of same data
         importer2 = described_class.new(
           file_path: file_path,
           symbol: symbol,
@@ -470,15 +468,12 @@ RSpec.describe AssetImporters::CsvImporterService do
 
       mapping = importer.send(:column_mapping)
 
-      # Check lowercase mappings
       expect(mapping["date"]).to eq("date")
       expect(mapping["open"]).to eq("open")
 
-      # Check capitalized mappings
       expect(mapping["Date"]).to eq("date")
       expect(mapping["Open"]).to eq("open")
 
-      # Check uppercase mappings
       expect(mapping["DATE"]).to eq("date")
       expect(mapping["OPEN"]).to eq("open")
     end

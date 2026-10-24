@@ -77,6 +77,19 @@ RSpec.describe RuboCop::Cop::Style::CommentBlockLength do
     RUBY
   end
 
+  it "does not count hash lines inside heredocs or strings" do
+    expect_no_offenses(<<~RUBY)
+      sql = <<~SQL
+        # one
+        # two
+        # three
+      SQL
+      text = "# a
+      # b
+      # c"
+    RUBY
+  end
+
   it "flags =begin/=end blocks" do
     expect_offense(<<~RUBY)
       =begin

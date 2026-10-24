@@ -3,10 +3,8 @@
 FactoryBot.define do
   factory :stock_value, class: "Assets::Value" do
     association :asset, factory: :stock
-    # Use sequence to ensure unique dates per factory creation
     sequence(:date) { |n| Date.current - n.days }
 
-    # after(:build) widens low/high to encompass explicitly given open/close so OHLC validations always pass.
     transient do
       base_price { 100.0 }
     end
@@ -19,17 +17,13 @@ FactoryBot.define do
     dividends { 0.0 }
     stock_splits { 0.0 }
 
-    # Ensure OHLC values are always valid after build
+    # Widens low/high around an explicitly given open/close so OHLC validations always pass.
     after(:build) do |asset_value, _evaluator|
-      # If close or open were explicitly set but low/high weren't adjusted,
-      # we need to ensure low <= min(open, close) and high >= max(open, close)
       min_price = [asset_value.open, asset_value.close].compact.min || 100.0
       max_price = [asset_value.open, asset_value.close].compact.max || 100.0
 
-      # Adjust low to be at most the minimum of open/close
       asset_value.low = [asset_value.low, min_price].min if asset_value.low && asset_value.low > min_price
 
-      # Adjust high to be at least the maximum of open/close
       asset_value.high = [asset_value.high, max_price].max if asset_value.high && asset_value.high < max_price
     end
 

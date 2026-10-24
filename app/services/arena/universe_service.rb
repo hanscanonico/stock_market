@@ -6,8 +6,8 @@ module Arena
   class UniverseService
     include Callable
 
-    TRADEABLE_CATEGORIES = (Asset::CATEGORIES - %w[interest_rate]).freeze
-    MAX_STALENESS_DAYS = 7
+    TRADEABLE_CATEGORIES = (Asset::CATEGORIES - %w[interest_rate]).freeze # a yield, not a holding
+    MAX_STALENESS_DAYS = 7 # keeps delisted assets with ancient closes untradeable
 
     def initialize(agent:, as_of:)
       @agent = agent

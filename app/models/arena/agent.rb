@@ -27,7 +27,6 @@ module Arena
 
     RESERVED_SLUGS = %w[agents new edit].freeze
 
-    # Strategy value object resolved from strategy_key + config.
     def strategy
       @strategy ||= Arena::StrategyRegistry.build(self)
     end

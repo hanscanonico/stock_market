@@ -25,12 +25,6 @@ Style/CommentBlockLength:
     - "app/**/*"
     - "lib/**/*"
     - "spec/**/*"
-  Exclude:
-    - "config/**/*"
-    - "db/**/*"
-    - "bin/**/*"
-    - "vendor/**/*"
-    - "venv/**/*"
 
 # Target Ruby version
 AllCops:

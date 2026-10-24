@@ -3,7 +3,6 @@
 require "rails_helper"
 
 RSpec.describe SymbolsNames do
-  # Create a dummy class to test the concern
   let(:dummy_class) do
     Class.new do
       include SymbolsNames

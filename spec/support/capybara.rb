@@ -3,7 +3,6 @@
 require "capybara/rspec"
 require "selenium/webdriver"
 
-# Configure Capybara to use Selenium with headless Chrome for JavaScript tests
 Capybara.register_driver :selenium_chrome_headless do |app|
   options = Selenium::WebDriver::Chrome::Options.new
   options.add_argument("--headless")
@@ -17,17 +16,14 @@ Capybara.register_driver :selenium_chrome_headless do |app|
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
 end
 
-# Use headless Chrome for JavaScript tests
 Capybara.javascript_driver = :selenium_chrome_headless
 
 # Chart panes render after a round-trip plus a Chartkick draw; 5s avoids per-call `wait:` overrides.
 Capybara.default_max_wait_time = 5
 
-# Default to rack_test for non-JS tests
 Capybara.default_driver = :rack_test
 
-# Set server host and port. Offset by TEST_ENV_NUMBER so parallel_tests workers
-# (each booting their own headless Chrome) don't collide on the same port.
+# Offset by TEST_ENV_NUMBER so parallel_tests workers don't collide on one port.
 Capybara.server_host = "localhost"
 Capybara.server_port = 3001 + ENV.fetch("TEST_ENV_NUMBER", "0").to_i
 
