@@ -1,11 +1,8 @@
 # frozen_string_literal: true
 
 module Indicators
-  # Identity of a single computable indicator series: its kind, period, params,
-  # and which output column to read. Two alerts (or an alert's left and compare
-  # sides) that reference the same tuple share one spec, so the projection
-  # computes their value once. spec_key is the stable identity used as the
-  # snapshot's uniqueness key.
+  # Alerts referencing the same series share one spec, so the projection computes it once; spec_key
+  # is the snapshot uniqueness key.
   class IndicatorSpec
     attr_reader :kind, :period, :params, :output
 

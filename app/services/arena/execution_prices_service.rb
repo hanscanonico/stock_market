@@ -1,11 +1,8 @@
 # frozen_string_literal: true
 
 module Arena
-  # The last two closes on or before +on+ for each asset_id, in one query via a
-  # ROW_NUMBER() window over the unique (asset_id, date) index. Callers need
-  # both the execution price and the prior close to run a day-over-day sanity
-  # check before trading (see RebalanceService). Single-row assets get
-  # prev_close: nil. Returns a Hash { asset_id (Integer) => PricePoint }.
+  # The prior close feeds RebalanceService's day-over-day sanity check; single-row assets get
+  # prev_close: nil.
   class ExecutionPricesService
     include Callable
 

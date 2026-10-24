@@ -1,11 +1,8 @@
 # frozen_string_literal: true
 
 module Arena
-  # Opens (and allocates) an agent's first round off the request path. Used to
-  # start private agents immediately on creation without blocking the web
-  # request on a full universe scan. Idempotent: skips if the agent already has
-  # an open round or if there is no market data yet (the daily job is the
-  # fallback in that case).
+  # Keeps the full universe scan off the request path. Without market data yet, Arena::DailyJob
+  # opens the round instead.
   class OpenAgentRoundJob < ApplicationJob
     queue_as :critical
 

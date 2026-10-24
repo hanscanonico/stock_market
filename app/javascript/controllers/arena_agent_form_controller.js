@@ -1,8 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Shows the param inputs for the selected strategy (and disables the rest so
-// they don't submit), and reveals the leaderboard-horizon select only when the
-// agent is public. Pure show/hide — no DOM construction.
+// Hidden strategy inputs are disabled too, so they don't submit.
 export default class extends Controller {
   static targets = [
     "strategySelect", "paramGroup", "visibilityRadio", "horizonField", "horizonSelect"

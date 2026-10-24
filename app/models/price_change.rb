@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
-# Change between two prices of one series — the single home for percent-change
-# math. A zero starting price yields 0% (not infinity) so display code never
-# has to guard against unformattable values.
+# A zero starting price yields 0%, not infinity, so display code never formats an infinite value.
 class PriceChange
   attr_reader :first_price, :last_price
 

@@ -47,10 +47,8 @@ RSpec.describe Indicators::RsiCalculatorService do
 
     context "known-vector test (RSI 3 on small series)" do
       it "matches hand-computed Wilder RSI for a 7-value series" do
-        # closes: 10, 12, 11, 13, 15, 14, 16
-        # diffs:     +2, -1, +2, +2, -1, +2
-        # seed (first 3 diffs): gains=[2,0,2] avg=4/3, losses=[0,1,0] avg=1/3
-        # RSI at index 3 = 100 - 100/(1+4/1) = 80.0
+        # diffs +2 -1 +2 +2 -1 +2; seed over 3 diffs: avg gain 4/3, avg loss 1/3
+        # RSI at index 3 = 100 - 100/(1 + 4) = 80.0
         values = build_values([10, 12, 11, 13, 15, 14, 16])
         result = described_class.call(asset_values: values, period: 3)
 

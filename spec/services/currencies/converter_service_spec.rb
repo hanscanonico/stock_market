@@ -131,9 +131,7 @@ RSpec.describe Currencies::ConverterService do
 
     context "when no FX rate is available for some asset dates (older than the FX series)" do
       before do
-        # sv1 (3 days ago) and sv2 (2 days ago) are defined in the outer let! blocks.
-        # forward_fill_rate only walks backward, so an FX row at 1.day.ago is in the
-        # future for those two dates — unreachable — and both rows must be dropped.
+        # forward_fill_rate only walks backward, so this rate is unreachable from sv1/sv2 (3 and 2 days ago).
         create(:stock_value, asset: fx_pair, date: 1.day.ago.to_date, close: 1.1, open: 1.09, high: 1.11, low: 1.08)
       end
 

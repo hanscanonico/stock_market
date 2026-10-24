@@ -2,10 +2,8 @@
 
 module Arena
   module Strategies
-    # The "stay invested" benchmark (Mr. Market): no timing, no edge — just hold a
-    # broad equal-weight basket of the most heavily traded names as a size proxy.
-    # Ranking by latest volume is deterministic and keeps the book fully invested,
-    # giving the leaderboard a passive baseline to beat.
+    # Passive benchmark: latest volume stands in for size, giving a deterministic, fully invested book
+    # for the leaderboard to beat.
     class MarketBaseline < Base
       def score(values_by_asset, _as_of)
         scored = values_by_asset.filter_map do |asset, values|

@@ -2,9 +2,7 @@
 
 module Currencies
   class AvailableTargetsService
-    # For the asset chart. Each source is { currency:, asset_values: } where
-    # asset_values is the AssetValue relation/array covering the chart range.
-    # Returns a sorted Array<String> of currencies that fully cover ALL sources.
+    # Each source is { currency:, asset_values: } over the chart range; a target must cover all of them.
     def self.with_coverage(sources:)
       reduce_sources(sources) do |source|
         asset_dates = source[:asset_values].map(&:date)

@@ -9,9 +9,7 @@ class UserLayoutPreference < ApplicationRecord
 
   validate :block_order_format
 
-  # Reconcile the saved order with the canonical default: keep the saved order
-  # for keys that still exist, append any new canonical keys at the end, and drop
-  # unknown keys. Keeps old rows valid as the block set evolves over time.
+  # Keeps old rows valid as the block set evolves: unknown keys drop, new ones append.
   def ordered_keys
     saved = Array(block_order).select { |k| DEFAULT_BLOCK_ORDER.include?(k) }.uniq
     saved + (DEFAULT_BLOCK_ORDER - saved)

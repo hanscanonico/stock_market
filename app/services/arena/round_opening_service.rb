@@ -1,9 +1,6 @@
 # frozen_string_literal: true
 
 module Arena
-  # Opens a fresh round for an agent on a given date and runs the initial
-  # allocation. Shared by Arena::DailyJob (daily orchestration) and agent
-  # creation (private agents start immediately). Returns the new round.
   class RoundOpeningService
     include Callable
 

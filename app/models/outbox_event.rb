@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
-# Transactional-outbox row. Producers write one of these in the same transaction
-# as the state change it describes; a consumer (Outbox::ProcessEventsJob) later
-# reacts and stamps processed_at. Durable and replayable: the signal survives a
-# crash between the state change and any downstream reaction.
+# Written in the same transaction as the state change it describes; Outbox::ProcessEventsJob reacts later.
+# See docs/adr/0002-indicator-projection.md.
 class OutboxEvent < ApplicationRecord
   ASSET_DATA_UPDATED = "asset_data_updated"
 

@@ -1,16 +1,11 @@
 # frozen_string_literal: true
 
 module Assets
-  # Compute 7 percent-change windows (1D…5Y) for the price-hero returns strip.
-  #
-  # One ordered query loads the close history; anchor closes are picked in-memory
-  # via binary search so no per-window round-trip.
+  # One ordered query; anchor closes are found by in-memory binary search, not per-window queries.
   class ReturnsStripService
     include Callable
 
-    # 1D is intentionally absent — the price hero's change pill is the
-    # canonical "since prior close" signal; the strip starts at 1W so the
-    # two surfaces don't compete or disagree.
+    # No 1D: the price hero's change pill is the canonical "since prior close" figure.
     WINDOWS = [
       { label: "1W",  anchor: ->(today) { today - 7 } },
       { label: "1M",  anchor: ->(today) { today - 30 } },

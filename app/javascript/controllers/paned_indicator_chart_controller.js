@@ -1,20 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 import { loadChartJs } from "chart_js_loader"
 
-// Base class for paned indicator charts rendered below the main stock chart
-// (shared/_indicator_pane.html.erb). Each indicator subclasses this under the
-// "<kind dasherized>-chart" identifier and customizes via `static chartConfig`:
-//
-//   type        — Chart.js chart type, "line" (default) or "bar"
-//   yMin / yMax — fixed y-axis bounds (omit to autoscale)
-//   yTickValues — only these y-axis values get tick labels; omit to autoscale
-//                 ticks (capped at 4 unless zeroLine is set)
-//   band        — { upper, lower } dashed reference lines (red upper, green
-//                 lower) with matching grid-line highlights
-//   zeroLine    — dashed gray reference line at 0 with grid-line highlight
-//
-// The pane listens for "indicator:<kind>-datasets-changed" dispatched by
-// indicator_controller.js and follows the price chart's zoom events.
+// Subclassed per indicator as "<kind dasherized>-chart" with `static chartConfig` (type, yMin, yMax,
+// yTickValues, band, zeroLine); fed by indicator_controller.js datasets events.
 export default class extends Controller {
   static targets = ["canvas"]
   static chartConfig = {}
@@ -51,9 +39,8 @@ export default class extends Controller {
     return this.constructor.chartConfig
   }
 
-  // "stochastic-rsi-chart" → "indicator:stochastic_rsi-datasets-changed":
-  // event kinds use underscores (see indicator_controller.js / config.kind)
-  // while identifiers are dasherized
+  // "stochastic-rsi-chart" → "indicator:stochastic_rsi-datasets-changed": event kinds keep
+  // config.kind's underscores while identifiers are dasherized.
   get #datasetsEventName() {
     const kind = this.identifier.replace(/-chart$/, "").replace(/-/g, "_")
     return `indicator:${kind}-datasets-changed`

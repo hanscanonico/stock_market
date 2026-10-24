@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
-# Shared contract for the ~30 indicator chart panes on the instrument page: hidden
-# when the indicator isn't enabled, visible with a canvas once it is. See
-# spec/system/indicator_chart_panes_spec.rb for the data table driving this.
+# Driven by the table in spec/system/indicator_chart_panes_spec.rb.
 RSpec.shared_examples "an indicator chart pane" do |pane:, enable_param:, enable_value:,
                                                       weeks_ago: 25, count: 60,
                                                       high_mod: 10, low_mod: 10|

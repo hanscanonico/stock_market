@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
-# Stands in for a UserChartPreference when a guest adds or removes an indicator.
-# The picker still mutates the chart for the current page, but there is no user
-# to persist the choice to, so writes are dropped rather than saved.
+# Guest stand-in for UserChartPreference: the picker still changes the current page, writes are dropped.
 class NullChartPreference
   attr_accessor :enabled_indicators
 

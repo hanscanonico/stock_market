@@ -27,10 +27,8 @@ class IndicatorAlert < ApplicationRecord
     last_triggered_at > cooldown_hours.hours.ago
   end
 
-  # Atomically claims this firing: locks the row, re-checks state against
-  # fresh data, then records the trigger. Returns false when a concurrent
-  # run already claimed (or deactivated) the alert, so callers only notify
-  # once. One-shot alerts (repeat: false) deactivate themselves.
+  # Re-checks state under the row lock; false means a concurrent run already claimed or deactivated
+  # the alert, so callers notify only once.
   def claim_trigger!(value)
     with_lock do
       if active? && !in_cooldown?

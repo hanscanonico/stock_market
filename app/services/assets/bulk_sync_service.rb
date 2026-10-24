@@ -55,9 +55,7 @@ module Assets
       false
     end
 
-    # A single asset's failure must not abort the whole batch, so the rescue in
-    # #process_item stays broad — but every failure is reported to Sentry here
-    # instead of being swallowed into the log only.
+    # #process_item rescues broadly so one asset cannot abort the batch; report every failure.
     def handle_failure(item, asset, newly_created, error)
       sym, name_val, category_val = item_fields(item)
       Rails.logger.error "❌ Failed to update #{sym}: #{error.message}"

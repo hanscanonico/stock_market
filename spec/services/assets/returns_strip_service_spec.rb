@@ -47,9 +47,7 @@ RSpec.describe Assets::ReturnsStripService do
     end
 
     context "when target_currency differs from source_currency" do
-      # EURUSD pair (base=EUR, quote=USD): rate = USD per 1 EUR.
-      # ConverterService uses invert=true for this pair when converting USD→EUR (close / rate).
-      # Rising EURUSD (EUR strengthens) means fewer EUR per USD → EUR-converted closes fall.
+      # EURUSD is USD per EUR, so USD→EUR divides by the rate: a rising EURUSD makes converted closes fall.
       let(:fx_pair) { create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD") }
 
       before do
@@ -85,9 +83,7 @@ RSpec.describe Assets::ReturnsStripService do
           native_1y = native_cells.find { |c| c[:label] == "1Y" }
           eur_1y = eur_cells.find { |c| c[:label] == "1Y" }
 
-          # Native USD closes are flat (100), so native 1Y return is 0%.
-          # EURUSD rises from 1.0→1.2; 1Y anchor factor ≈ 1/1.057, latest factor = 1/1.2
-          # → EUR-converted closes fall → ~−11.9% return.
+          # Flat native closes; EURUSD 1Y anchor ≈ 1.057, latest 1.2 → 1.057/1.2 - 1 ≈ −11.9%.
           expect(native_1y[:value]).to be_within(0.5).of(0.0)
           expect(eur_1y[:value]).to be_within(1.0).of(-11.9)
         end

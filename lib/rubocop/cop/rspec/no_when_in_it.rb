@@ -3,17 +3,6 @@
 module RuboCop
   module Cop
     module RSpec
-      # Enforces that `it` descriptions do not contain the word "when".
-      # Use a `context` block for conditional descriptions instead.
-      #
-      # @example
-      #   # bad
-      #   it "returns nil when category is all" do ...
-      #
-      #   # good
-      #   context "when category is all" do
-      #     it "returns nil" do ...
-      #   end
       class NoWhenInIt < Base
         extend AutoCorrector
 

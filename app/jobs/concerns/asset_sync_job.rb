@@ -1,15 +1,7 @@
 # frozen_string_literal: true
 
-# Shared reliability policy for the jobs that pull market data through the Python
-# import scripts (SingleAssetUpdateJob, SingleAssetImportJob). Two guarantees:
-#
-#   * Transient provider/network failures — PythonScriptRunnerService::Error
-#     covers both non-zero exits and timeouts — are retried with backoff instead
-#     of skipping the asset until the next day's cron.
-#   * Only one sync runs per asset at a time, shared across the scheduled update
-#     and the manual admin import, so a fan-out and an ad-hoc retry can't
-#     double-import the same symbol. Enforced by SolidQueue in production; a no-op
-#     under the test/async adapters.
+# Retries Python import failures with backoff and allows one sync per asset across scheduled and admin
+# imports (SolidQueue-enforced; a no-op under test/async). See docs/adr/0001-market-data-freshness.md.
 module AssetSyncJob
   extend ActiveSupport::Concern
 
@@ -39,9 +31,8 @@ module AssetSyncJob
     Sentry.capture_exception(error, extra: { symbol: symbol, category: category, attempt: executions })
   end
 
-  # Called once per asset (on success or the final failure) so the parent run's
-  # tallies stay exact. Telemetry must never break the sync itself — errors here
-  # are reported and swallowed, not propagated into a pointless re-import.
+  # Once per asset (success or final failure) so run tallies stay exact. Errors are reported and
+  # swallowed: telemetry must never trigger a re-import.
   def record_sync_success(asset, run_id: nil)
     AssetSyncAttempt.create!(
       asset_sync_run_id: run_id, asset: asset, symbol: asset.symbol, category: asset.category,
