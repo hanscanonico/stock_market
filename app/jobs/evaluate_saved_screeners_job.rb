@@ -1,10 +1,7 @@
 # frozen_string_literal: true
 
-# Nightly re-run of every active saved screener after the market-data sync.
-# Identical screens are grouped by scan fingerprint so ten users saving the
-# same condition cost one scan. Each screener's diff + snapshot upsert +
-# last_run_at stamp commit in one transaction, so a retried run skips
-# screeners already stamped today and nobody is emailed twice.
+# Identical screens share one scan by fingerprint. Diff, snapshot and last_run_at commit together,
+# so a retry skips screeners already stamped today and nobody is emailed twice.
 class EvaluateSavedScreenersJob < ApplicationJob
   queue_as :maintenance
 

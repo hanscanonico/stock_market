@@ -4,10 +4,8 @@ class DatabasePrewarmJob < ApplicationJob
   queue_as :maintenance
 
   def perform
-    # Orderings/ranges below mirror what the index page, the show/simulation
-    # dropdowns, the category tabs, and the guest history default actually query.
-    # Everything is aggregated or plucked so the scans warm Postgres' buffer cache
-    # without materialising ~200k ActiveRecord objects on a 1GB machine.
+    # Mirrors the index, dropdown, category-tab and guest-history queries; plucks so the buffer cache warms
+    # without materialising ~200k records on a 1GB machine.
     asset_count = Asset.order(:symbol).pluck(:id).size
     Asset.order(:name).pluck(:id)
     Asset::CATEGORIES.each { |category| Asset.by_type(category).pluck(:id) }

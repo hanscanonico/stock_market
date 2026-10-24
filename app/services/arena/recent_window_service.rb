@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # Loads the recent price window (ascending) ending at/before +as_of+ for each
-  # asset, sized to cover the heaviest indicator's warmup. One bounded query per
-  # asset, mirroring EvaluateIndicatorAlertsJob's Assets::Value.trailing loading.
+  # Sized for the heaviest indicator's warmup; mirrors EvaluateIndicatorAlertsJob's trailing loading.
   class RecentWindowService
     include Callable
 

@@ -1,10 +1,8 @@
 # frozen_string_literal: true
 
 module Screeners
-  # Canonical asset universe of a screener scan: assets with enough history
-  # to compute indicators, optionally narrowed to a category. Shared by the
-  # interactive screener (Screeners::IndexPage) and the nightly saved-screener
-  # run so the same fingerprint always describes the same scan.
+  # Shared by Screeners::IndexPage and the nightly saved-screener run so one fingerprint always
+  # describes one scan.
   module AssetScope
     def self.for(category)
       scope = Asset.where(asset_values_count: 2..)

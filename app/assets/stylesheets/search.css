@@ -1,5 +1,3 @@
-/* Search Component Styles */
-
 .search-container {
   background: var(--paper-soft);
   border: var(--border-width-1) solid var(--line);
@@ -53,7 +51,6 @@
   text-decoration: underline;
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .search-container {
     padding: var(--space-4);

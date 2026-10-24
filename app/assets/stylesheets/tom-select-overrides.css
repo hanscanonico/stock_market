@@ -1,5 +1,3 @@
-/* Tom Select overrides — map to project design tokens */
-
 .ts-wrapper {
   --ts-color-bg: var(--paper-soft);
   --ts-color-border: var(--line-strong);

@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # USD-normalized total value of a round's basket on a given date. Prices are
-  # the last available close <= +on+ (so weekends/holidays reuse the prior
-  # close); currencies are converted at spot via the existing FX converter.
+  # USD-normalized; non-trading days reuse the last close on or before +on+.
   class ValuationService
     include Callable
 

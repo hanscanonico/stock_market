@@ -3,10 +3,8 @@
 class UserLayoutPreferencesController < ApplicationController
   before_action :authenticate_user!
 
-  # The client only submits the blocks it currently renders, so blocks hidden by
-  # Assets::ShowPage#block_visible? are absent. The submitted order is merged back
-  # into the saved order so hidden keys keep their relative position instead of
-  # being dropped and re-appended at the end.
+  # The client omits blocks hidden by Assets::ShowPage#block_visible?; merging into the saved order
+  # keeps their relative position instead of re-appending them.
   def reorder
     incoming = Array(params[:positions]).map(&:to_s)
                                         .select { |k| UserLayoutPreference::DEFAULT_BLOCK_ORDER.include?(k) }

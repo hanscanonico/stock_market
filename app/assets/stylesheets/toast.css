@@ -1,18 +1,14 @@
-/* Toast Notification - CSS Only */
-
 @keyframes toast-auto-dismiss {
   0% {
     transform: translateX(0);
     opacity: 1;
     pointer-events: auto;
   }
-  /* Stay visible for most of the duration */
   90% {
     transform: translateX(0);
     opacity: 1;
     pointer-events: auto;
   }
-  /* Fade out */
   100% {
     transform: translateX(calc(100% + 2rem));
     opacity: 0;

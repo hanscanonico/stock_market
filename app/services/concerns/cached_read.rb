@@ -1,18 +1,9 @@
 # frozen_string_literal: true
 
-# Read-through caching for expensive, deterministic read paths whose inputs only
-# change when an asset is re-synced (daily). Keys embed a freshness fingerprint
-# (Asset#cache_fingerprint) so entries self-invalidate when the underlying data
-# changes — no manual busting. A version prefix lets us bust everything at once,
-# and a TTL backstops any freshness drift (e.g. an FX series updating without the
-# main asset's fingerprint moving).
-#
-# Bump CACHE_VERSION whenever a cached value's *meaning* changes — not only when
-# its shape changes. Logic fixes that alter computed numbers (e.g. correcting an
-# indicator formula) leave the shape intact but make every cached entry wrong, so
-# they must bump the version too; otherwise stale results are served until the TTL
-# expires.
+# Keys embed Asset#cache_fingerprint so entries self-invalidate; the TTL backstops drift such as an FX
+# series moving without the asset's fingerprint.
 module CachedRead
+  # Bump when a cached value's meaning changes, not only its shape (e.g. a corrected indicator formula).
   CACHE_VERSION = "v1"
   DEFAULT_TTL = 25.hours
 
@@ -29,10 +20,7 @@ module CachedRead
     fetch_unless_degenerate(key, skip_store_if, expires_in: expires_in, &block)
   end
 
-  # Like Rails.cache.fetch, but a computed value the predicate flags as
-  # degenerate is returned without being stored (e.g. a converter handing back
-  # its raw input when no FX data exists — caching it would pin the unconverted
-  # series for a full TTL).
+  # Like Rails.cache.fetch, but a value the predicate flags as degenerate is returned unstored.
   def fetch_unless_degenerate(key, degenerate, expires_in:, &block)
     cached = Rails.cache.read(key)
     return cached unless cached.nil?

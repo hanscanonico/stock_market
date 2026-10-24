@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # Pro users manage their own Alpha Arena agents here. The index ("My Agents")
-  # is visible to any signed-in user (free users see an upsell); creating is
-  # gated to Pro via CanCanCan.
+  # Any signed-in user sees the index (free users get an upsell); creation is Pro-only.
   class AgentsController < ApplicationController
     before_action :authenticate_user!
     before_action :require_agent_creation, only: %i[new create]

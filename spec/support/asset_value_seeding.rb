@@ -1,16 +1,7 @@
 # frozen_string_literal: true
 
-# Bulk-inserts Assets::Value rows for specs that need many days of history.
-# A FactoryBot `create` loop pays a full model instantiation + validation +
-# INSERT per row; `insert_all` does one INSERT for the whole batch, then we
-# fix up the counter cache and price cache that the model's callbacks would
-# otherwise maintain.
-# The block may override any OHLCV attribute; `date` and `asset_id` come from
-# the arguments and cannot be overridden. High/low are clamped to encompass
-# open/close (as the factory's after(:build) hook would), so a block that sets
-# only `close` still yields consistent OHLC rows.
-#
-# Returns the asset's values ordered by date ascending.
+# One insert_all instead of a FactoryBot loop, then fixes the counter and price caches callbacks would keep.
+# The block may override OHLCV (not date/asset_id); high/low are clamped around open/close like the factory.
 module AssetValueSeeding
   def seed_asset_values(asset, dates)
     now = Time.current

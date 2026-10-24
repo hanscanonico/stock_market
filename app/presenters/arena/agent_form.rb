@@ -1,10 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # Read-side view model for the new-agent form. Exposes the strategy options,
-  # one rendered input group per strategy (the Stimulus controller toggles them
-  # by the data-strategy attribute), the competitive horizon options, and any
-  # prior values/errors carried over from a failed submission. No writes.
+  # One input group per strategy; the Stimulus controller toggles them by data-strategy.
   class AgentForm
     def self.build(agent: nil, params: {})
       new(agent: agent, params: params)

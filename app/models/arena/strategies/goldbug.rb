@@ -2,9 +2,7 @@
 
 module Arena
   module Strategies
-    # Flight-to-real-assets bull: rides momentum, but only within commodities
-    # (universe narrowed via the agent's +universe_category+ config). Same
-    # trailing-return ranking as Momentum5d, applied to a hard-asset sleeve.
+    # Momentum5d over commodities only; the universe comes from its StrategyRegistry entry.
     class Goldbug < Momentum5d
     end
   end

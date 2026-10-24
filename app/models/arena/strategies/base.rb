@@ -2,9 +2,8 @@
 
 module Arena
   module Strategies
-    # Base for house strategies. A strategy is a pure value object: given
-    # +{ asset => [ascending Assets::Value] }+ and an as-of date it returns a
-    # best-first ranking +[{ asset:, score: }]+. The engine applies +top_n+.
+    # Pure: { asset => ascending Assets::Value rows } and an as-of date in, a best-first
+    # [{ asset:, score: }] ranking out. The engine applies top_n.
     class Base
       def initialize(config:)
         @config = config

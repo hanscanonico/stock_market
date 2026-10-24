@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
-# Value object describing a single technical indicator. The full set of ~48
-# definitions lives as data in config/indicators.yml and is loaded into
-# IndicatorConfig::REGISTRY at boot.
+# Definitions live in config/indicators.yml, loaded into IndicatorConfig::REGISTRY at boot.
 IndicatorConfig = Struct.new(
   :kind, :abbr, :builder,
   :pro_periods, :free_periods,
