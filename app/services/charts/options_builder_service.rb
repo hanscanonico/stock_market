@@ -4,9 +4,7 @@ module Charts
   class OptionsBuilderService
     include Callable
 
-    # Canonical chart palette. Single source for both client-side (Stimulus)
-    # and server-side (DataBuilderService) consumers. Slate is the second-series
-    # color for comparisons — terracotta would read as "loss" in a finance UI.
+    # Shared by Stimulus and DataBuilderService. Comparisons use slate: terracotta would read as "loss".
     EMERALD         = "rgb(14, 92, 58)"
     EMERALD_FILL    = "rgba(14, 92, 58, 0.18)"
     TERRACOTTA      = "rgb(169, 50, 38)"

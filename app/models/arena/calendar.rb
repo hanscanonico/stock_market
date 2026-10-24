@@ -1,10 +1,8 @@
 # frozen_string_literal: true
 
 module Arena
-  # Shared contest calendar: every agent in a horizon uses identical round
-  # windows (1d = trading day, 1w = ISO week, 1m = calendar month, 1y = year).
-  # Trading-day gaps (weekends/holidays) are absorbed at valuation time by
-  # falling back to the last available close, so windows are defined by calendar.
+  # Windows are calendar-based (ISO week, calendar month, year); non-trading days are absorbed at
+  # valuation time by falling back to the last available close.
   module Calendar
     module_function
 
@@ -31,21 +29,16 @@ module Arena
       end
     end
 
-    # Should the book be re-evaluated on +today+ for a round opened on +started_on+?
-    # Every horizon evaluates daily after the open (except :day, whose round settles
-    # the next day before any in-round rebalance applies). The actual trade/no-trade
-    # decision lives in RebalanceService via the horizon-scaled hysteresis band below.
+    # :day never rebalances (it settles first); whether to actually trade is RebalanceService's call,
+    # via the hysteresis band.
     def rebalance_due?(horizon, started_on, today)
       return false if today == started_on
 
       horizon.to_s != "day"
     end
 
-    # Extra ranks beyond top_n a held position may slip to before it is sold. A
-    # wider band makes the agent more reluctant to trade, so churn (and fees) scale
-    # down with horizon length rather than by an arbitrary calendar cadence.
-    # ":day" is intentionally absent — its round never rebalances, so the band is
-    # never consulted and the fetch default (0) is moot.
+    # Ranks beyond top_n a holding may slip before it is sold, so churn and fees shrink with horizon length.
+    # "day" is absent on purpose: its round never rebalances.
     HYSTERESIS_BANDS = { "week" => 0, "month" => 3, "year" => 5, "continuous" => 0 }.freeze
 
     def hysteresis_band(horizon)

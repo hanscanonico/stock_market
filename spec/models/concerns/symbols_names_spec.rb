@@ -46,9 +46,7 @@ RSpec.describe SymbolsNames do
       end
 
       it "returns 'bond' for known bond symbols" do
-        # NOTE: Treasury yield symbols (^TNX, ^TYX, etc.) are categorized as 'interest_rate'
-        # since they represent yields/rates, not the bonds themselves, and interest_rate
-        # is checked before bond in the category_for_symbol method
+        # Treasury yields are rates, not bonds; category_for_symbol checks interest_rate before bond.
         expect(dummy_class.category_for_symbol("^TNX")).to eq("interest_rate")
         expect(dummy_class.category_for_symbol("^TYX")).to eq("interest_rate")
       end

@@ -490,9 +490,7 @@ RSpec.describe AssetImporters::CsvImporterService do
     file = Tempfile.new(["stock_data", ".csv"])
     file.write(content)
     file.close
-    # Hold a reference for the life of the example — Tempfile unlinks its
-    # backing file when garbage collected, and nothing else keeps it alive
-    # once this method returns just the path string.
+    # Tempfile unlinks its file when garbage collected; only the path escapes this method.
     (@temp_files ||= []) << file
     file.path
   end

@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
-# Applies one Stripe webhook delivery. This job — not the HTTP request — is the
-# durable boundary: StripeWebhooksController acks with `head :ok` as soon as the
-# job is enqueued, so Stripe will never redeliver. Any retry has to come from
-# here.
+# The durable boundary: the controller acks once this is enqueued, so Stripe never redelivers and any
+# retry must come from here.
 class StripeWebhookJob < ApplicationJob
   queue_as :critical
 
@@ -14,11 +12,8 @@ class StripeWebhookJob < ApplicationJob
     invoice.payment_failed
   ].freeze
 
-  # Infrastructure failures only, never application errors: a RecordInvalid or a
-  # real SQL error is a bug and must stay visible in failed executions rather
-  # than being retried into silence. Safe to retry because the ledger claim rolls
-  # back with the transaction, so the next attempt re-claims and re-applies.
-  # ActiveRecord::Deadlocked is already covered by ApplicationJob.
+  # Infrastructure only: application errors are bugs and must stay visible. Safe because the ledger claim
+  # rolls back with the transaction. Deadlocked is already retried by ApplicationJob.
   RETRYABLE_INFRASTRUCTURE_ERRORS = [
     ActiveRecord::ConnectionNotEstablished,
     ActiveRecord::ConnectionFailed,

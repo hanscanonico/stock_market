@@ -1,8 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Drag-and-drop reordering of the top-level asset-show blocks. Near-clone of
-// pane_sort_controller, scoped to .asset-block[data-block-key]. Reorders the DOM
-// instantly, then persists the new order asynchronously.
+// Near-clone of pane_sort_controller, scoped to .asset-block[data-block-key].
 export default class extends Controller {
   static targets = ["handle"]
   static values = { reorderUrl: String }

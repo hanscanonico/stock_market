@@ -2,9 +2,7 @@
 
 module Admin
   module SyncRuns
-    # Read-side assembly for the sync-runs dashboard summary strip: stalled runs,
-    # the latest failures, and how many assets have drifted past the freshness
-    # threshold. The paginated run list itself is built in the controller.
+    # Summary strip only; the paginated run list is built in the controller.
     class IndexPage
       STALE_THRESHOLD = 25.hours
       RECENT_FAILURES_LIMIT = 15

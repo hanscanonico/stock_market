@@ -6,11 +6,7 @@ FactoryBot.define do
     # Use sequence to ensure unique dates per factory creation
     sequence(:date) { |n| Date.current - n.days }
 
-    # Generate OHLC values that always satisfy validation rules:
-    # high >= low, high >= open, high >= close, low <= open, low <= close
-    #
-    # When close is explicitly provided, we adjust low and high to encompass it.
-    # This uses after(:build) to ensure validations pass regardless of how the factory is called.
+    # after(:build) widens low/high to encompass explicitly given open/close so OHLC validations always pass.
     transient do
       base_price { 100.0 }
     end

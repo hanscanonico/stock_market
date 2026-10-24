@@ -2,10 +2,8 @@
 
 require "rails_helper"
 
-# Guards the job-lane taxonomy documented in config/queue.yml. A slow import must
-# never share a lane with time-sensitive money/settlement work or user-facing
-# delivery, so each job's queue is asserted explicitly here, and every lane must
-# be picked up by a production worker exactly as Solid Queue resolves the config.
+# Guards the lane taxonomy in config/queue.yml (docs/adr/0001-market-data-freshness.md): every job's lane,
+# and every lane served by a production worker as Solid Queue resolves the config.
 RSpec.describe "Job queue routing" do
   lanes = {
     "critical" => [StripeWebhookJob, Arena::OpenAgentRoundJob],

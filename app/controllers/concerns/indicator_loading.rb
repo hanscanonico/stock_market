@@ -57,10 +57,8 @@ module IndicatorLoading
     warmup = load_warmup(periods, extra: config.warmup_extra(resolved_params))
     warmup = convert_warmup(warmup)
 
-    # The indicator math (config.builder) is the expensive part and is fully
-    # determined by the converted series + warmup, which in turn derive from the
-    # discriminators below. warmup_values is recomputed each time (cheap query)
-    # since callers read it directly; only the datasets are cached.
+    # The key must cover everything the converted series and warmup derive from; warmup_values stays
+    # uncached (cheap, and callers read it directly).
     datasets = cache_read("indicator/datasets", @asset.cache_fingerprint, config.kind,
                           @start_date, @end_date, @display_currency || @asset.currency,
                           Array(periods).sort, resolved_params) do

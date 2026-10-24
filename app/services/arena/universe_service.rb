@@ -1,16 +1,8 @@
 # frozen_string_literal: true
 
 module Arena
-  # The tradeable asset universe for an agent: all categories except
-  # interest_rate (a yield, not a holding), optionally narrowed to a single
-  # category via the agent's config (e.g. goldbug → commodity). Requires at
-  # least 2 price rows so indicators/returns are computable, and a price no
-  # staler than MAX_STALENESS_DAYS as of the given date so dead/delisted
-  # assets with decade-old closes aren't tradeable.
-  #
-  # current_price_date is a cache column maintained by Assets::Value's
-  # after_commit callback (see Asset#refresh_price_cache!); a future bulk
-  # write path (e.g. insert_all) would bypass it and silently stale this filter.
+  # current_price_date is maintained by an Assets::Value after_commit (Asset#refresh_price_cache!);
+  # a bulk write path such as insert_all would bypass it and silently stale this filter.
   class UniverseService
     include Callable
 

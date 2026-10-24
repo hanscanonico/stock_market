@@ -1,9 +1,6 @@
 # frozen_string_literal: true
 
 module Arena
-  # Returns the most-recent close price on or before `on` for each asset_id in
-  # one query via DISTINCT ON, avoiding N+1 in callers that loop over positions.
-  # Returns a Hash { asset_id (Integer) => close (BigDecimal) }.
   class LatestPricesService
     include Callable
 
