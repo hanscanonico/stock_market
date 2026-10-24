@@ -1,11 +1,5 @@
-/*
- * Application-wide styles
- *
- * Component-specific styles are loaded separately via stylesheet_link_tag
- * in app/views/layouts/application.html.erb
- */
+/* Component styles load separately via stylesheet_link_tag in layouts/application.html.erb. */
 
-/* Body reset */
 body {
   margin: 0;
   padding: 0;

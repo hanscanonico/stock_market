@@ -3,18 +3,6 @@
 module RuboCop
   module Cop
     module Rails
-      # Enforces that service classes which include Callable end in `Service`.
-      #
-      # @example
-      #   # bad
-      #   class EmaCalculator
-      #     include Callable
-      #   end
-      #
-      #   # good
-      #   class EmaCalculatorService
-      #     include Callable
-      #   end
       class ServiceClassSuffix < Base
         MSG = "Service class including Callable must end in `Service`."
 

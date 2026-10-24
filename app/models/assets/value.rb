@@ -29,9 +29,7 @@ module Assets
     }
     scope :latest, -> { order(date: :desc).limit(1) }
 
-    # The final +count+ rows in chronological order — the recent window
-    # indicator math consumes. Returns an Array (.last(n) on an asc-ordered
-    # relation executes the query).
+    # Returns an Array: .last(n) on an ordered relation executes the query.
     def self.trailing(count)
       chronological.last(count)
     end

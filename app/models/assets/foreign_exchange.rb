@@ -14,24 +14,13 @@ module Assets
       ([currency] + via_quote + via_base).uniq.compact.sort
     end
 
-    # The stored pair covering a conversion +from+ one currency +to+ another.
-    # Returns [pair, inverted]; callers multiply prices by the pair's rate when
-    # inverted is false, divide when true. Nil when no pair links the two.
-    #
-    # EURUSD=X: base=EUR, quote=USD → rate = USD per 1 EUR
-    #   USD→EUR: price / rate → inverted
-    # USDJPY=X: base=USD, quote=JPY → rate = JPY per 1 USD
-    #   USD→JPY: price * rate → not inverted
-    #
-    # When both directions are stored, the pair quoted in +from+ wins,
-    # matching .pairs_by_counterpart preference.
+    # [pair, inverted]: divide by the rate when inverted (USD→EUR via EURUSD), else multiply (USD→JPY
+    # via USDJPY). The pair quoted in +from+ wins, matching .pairs_by_counterpart.
     def self.pair_between(from:, to:)
       pairs_between(from: from, to: to).first
     end
 
-    # Every stored [pair, inverted] covering the conversion, in .pair_between
-    # preference order, so callers can fall back when the preferred pair is
-    # unusable (e.g. stale price).
+    # All candidates in preference order, so callers can fall back when one is unusable (e.g. stale).
     def self.pairs_between(from:, to:)
       candidates = []
 
@@ -44,9 +33,7 @@ module Assets
       candidates
     end
 
-    # One record for every FX pair touching +currency+, keyed by the pair's
-    # other currency. Pairs quoted in +currency+ win over pairs based in it,
-    # matching .pair_between preference.
+    # Pairs quoted in +currency+ win over pairs based in it, matching .pair_between.
     def self.pairs_by_counterpart(currency)
       pairs = eager_load(:asset).where(base_currency: currency)
                                 .or(eager_load(:asset).where(quote_currency: currency))

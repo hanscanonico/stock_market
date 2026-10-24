@@ -1,9 +1,6 @@
 # frozen_string_literal: true
 
 module Arena
-  # Read-side view model for an individual agent's detail page. Exposes the
-  # agent's current open round, total portfolio value, and a per-position breakdown
-  # with current prices and unrealized P&L.
   class AgentPage
     # Public agents are visible to everyone; private agents only to their owner.
     def self.build(slug:, viewer: nil)

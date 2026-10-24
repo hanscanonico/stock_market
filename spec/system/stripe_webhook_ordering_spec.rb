@@ -3,10 +3,8 @@
 require "rails_helper"
 require "net/http"
 
-# Regression cover for F-01: a delayed `invoice.payment_failed` must not hand a
-# canceled account its Pro entitlement back. Drives the real HTTP endpoint with
-# genuinely signed payloads rather than calling the handler, so the signature
-# check, the job, the ledger and the watermark all take part.
+# A delayed `invoice.payment_failed` must not restore Pro to a canceled account (docs/adr/0004). Signed
+# payloads go through the real endpoint so the signature check, job, ledger and watermark all take part.
 RSpec.describe "Stripe webhook ordering", type: :system do
   let(:webhook_secret) { "whsec_#{SecureRandom.hex(16)}" }
   let(:user) { create(:user, :with_stripe) }
@@ -86,10 +84,8 @@ RSpec.describe "Stripe webhook ordering", type: :system do
       expect(post_webhook(subscription_deleted_event(at: 2.minutes.ago)).code).to eq("200")
       expect(user.reload).to have_attributes(plan: "free", subscription_status: "canceled")
 
-      # The payment failure Stripe generated BEFORE the cancellation now arrives
-      # late. It names the subscription the user no longer holds and carries the
-      # retained customer id — the exact shape that used to write back `past_due`
-      # (a grace status) and restore Pro.
+      # Generated before the cancellation, arriving late with the retained customer id: the shape that
+      # used to write back `past_due` and restore Pro.
       expect(post_webhook(payment_failed_event(subscription_id: canceled_subscription_id, at: 5.minutes.ago)).code)
         .to eq("200")
 

@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # Read-side view model for a user's own agents ("My Agents"). Lists each agent
-  # with its strategy label, visibility, and current round's live value/return.
-  # No competitive cohort grouping — private agents run continuously. No writes.
+  # No cohort grouping: private agents run continuously.
   class MyAgentsPage
     def self.build(user:)
       new(user: user)

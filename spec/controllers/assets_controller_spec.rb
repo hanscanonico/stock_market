@@ -176,9 +176,7 @@ RSpec.describe AssetsController, type: :controller do
 
     context "with ^ encoded as %5E in the path" do
       it "does not redirect (canonical form already uses %5E)" do
-        # encode_path_segment('^GSPC') = '%5EGSPC', which matches the injected PATH_INFO,
-        # so parts[2] == canonical_symbol → no redirect. Routing has already decoded
-        # %5E to ^ in params[:symbol] before this before_action runs.
+        # Routing decodes %5E to ^ in params[:symbol]; the encoded PATH_INFO equals the canonical segment.
         request.env["PATH_INFO"] = "/instruments/%5EGSPC"
         get :show, params: { symbol: index_stock.symbol }
         expect(response).to have_http_status(:success)

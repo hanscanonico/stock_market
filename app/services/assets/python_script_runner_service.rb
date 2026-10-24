@@ -3,14 +3,7 @@
 require "timeout"
 
 module Assets
-  # Runs one of the Python data scripts as a subprocess with a hard timeout,
-  # draining and capturing stderr so a failure carries the script's own error
-  # message. Shared by both full and incremental asset syncs.
-  #
-  #   Assets::PythonScriptRunnerService.call(
-  #     timeout: 120,
-  #     command: [python_path, script_path, symbol, output_file]
-  #   )
+  # stderr is drained while the script runs so a failure carries the script's own message.
   class PythonScriptRunnerService
     include Callable
 

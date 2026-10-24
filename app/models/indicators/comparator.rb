@@ -1,10 +1,8 @@
 # frozen_string_literal: true
 
 module Indicators
-  # Value object for an alert/screener comparator: its persisted name, whether
-  # it needs the previous values of both series (crossing), and the check
-  # itself. Adding a comparator is one `register` call; the name flows into
-  # IndicatorAlert::COMPARATORS (enum, validations, form selects) from here.
+  # Adding a comparator is one `register` call; its name flows into IndicatorAlert::COMPARATORS
+  # (enum, validations, form selects).
   class Comparator
     attr_reader :name
 

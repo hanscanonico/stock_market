@@ -3,9 +3,7 @@
 module SymbolsNames
   extend ActiveSupport::Concern
 
-  # Loads a category's symbol→metadata table from config/symbols/<category>.yml.
-  # Outer keys stay strings (the symbols, e.g. "AAPL", "^TNX"); inner attribute
-  # keys are symbolized so callers can read data[:name], data[:currency], etc.
+  # Outer keys stay strings (the symbols); inner attribute keys are symbolized.
   def self.load_names(category)
     path = Rails.root.join("config/symbols/#{category}.yml")
     YAML.load_file(path)

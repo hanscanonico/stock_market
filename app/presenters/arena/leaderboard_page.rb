@@ -1,9 +1,6 @@
 # frozen_string_literal: true
 
 module Arena
-  # Read-side view model for the Alpha Arena leaderboard. Ranks the agents of one
-  # horizon by their current round's live unrealized return; exposes all-time
-  # wins / average return / fees as secondary columns. No writes.
   class LeaderboardPage
     HORIZONS = Arena::Agent::HORIZONS
 
@@ -77,10 +74,7 @@ module Arena
     def portfolio_value(round)
       return nil if round.nil? || latest_date.nil?
 
-      # Reuse the daily snapshot written by Arena::DailyJob instead of marking
-      # the whole basket to market live (a per-position N+1 on assets_values).
-      # Fall back to a live valuation only for a round opened today, which has
-      # no snapshot yet.
+      # Arena::DailyJob's snapshot avoids a per-position N+1; only a round opened today lacks one.
       snapshot = @latest_snapshots[round.id]
       snapshot&.total_value || Arena::ValuationService.call(round: round, on: latest_date)
     end

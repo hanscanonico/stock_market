@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # Ranks an agent's universe as of a date and returns its top-N picks. +depth+
-  # overrides how many best-first picks to return (defaults to the strategy's
-  # top_n) so callers can also see the tolerance zone just beyond top_n.
+  # +depth+ beyond top_n lets callers see the hysteresis tolerance zone.
   class ScoringService
     include Callable
 

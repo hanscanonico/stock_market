@@ -2,9 +2,8 @@
 
 require "rails_helper"
 
-# The mainland-China failure: cdn.jsdelivr.net is blocked there, so the instrument
-# page must render its chart and dropdown from self-hosted assets — and degrade to
-# a warning rather than a blank canvas if Chart.js is unavailable.
+# cdn.jsdelivr.net is blocked in mainland China: assets must be self-hosted, and a missing
+# Chart.js must degrade to a warning rather than a blank canvas.
 RSpec.describe "Instrument page front-end dependencies", type: :system, js: true do
   let!(:index) do
     create(:index, symbol: "^TWII", name: "TSEC weighted index", currency: "TWD")

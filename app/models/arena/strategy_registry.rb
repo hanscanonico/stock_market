@@ -3,11 +3,8 @@
 module Arena
   # Maps a strategy_key + an agent's config to a configured strategy instance.
   module StrategyRegistry
-    # +params+ is the schema of user-tunable numeric knobs: { key => { min:, max:, default: } }.
-    # It is the single source of truth for both the creation form and config validation.
-    # +universe_category+ (optional) narrows the tradeable universe to one Asset
-    # category (e.g. goldbug → "commodity"); it is a fixed property of the strategy,
-    # not user-tunable, and is stamped into the agent's config at creation.
+    # +params+ ({ key => { min:, max:, default: } }) drives both the creation form and config validation.
+    # +universe_category+ is fixed per strategy, not user-tunable, and stamped into the config at creation.
     Entry = Struct.new(:key, :klass, :defaults, :label, :params, :universe_category, keyword_init: true)
 
     REGISTRY = {
