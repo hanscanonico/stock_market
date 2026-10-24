@@ -329,3 +329,17 @@ color: #333;
 padding: 16px;
 border-radius: 8px;
 ```
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in Linear, team Stock Market (`STO-<n>`), through the Linear MCP. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` at the root (created lazily) plus `docs/adr/`. See `docs/agents/domain.md`.

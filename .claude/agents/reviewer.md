@@ -16,7 +16,8 @@ Review the actual diff: `git -C <worktree> diff origin/master...HEAD` (fetch fir
 2. Nothing in the repo's CLAUDE.md violated — `Service` suffix, presenters not services
    for read-side data, no logic in views, Hotwire hierarchy (no Stimulus where a frame
    does), no innerHTML templating, design tokens not raw values, strong params, no
-   `rubocop:disable`, no "when" in `it`, comments only where code cannot say it.
+   `rubocop:disable`, no "when" in `it`. Excess or narrative comments in any language are
+   a defect: delete them or compress to at most 2 lines before approving.
 3. Tests genuinely pin the behaviour. When feasible, prove it: revert the production
    change, watch the new tests fail, restore. A test that passes on both sides of the
    change is decoration. New features need System Specs; new Stimulus controllers need a

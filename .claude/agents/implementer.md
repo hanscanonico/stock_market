@@ -28,7 +28,8 @@ presenters for read-side view models, no logic in views, Hotwire hierarchy befor
 Stimulus, design tokens in CSS, frozen string literals, strong params, never
 `rubocop:disable`, no "when" in `it` descriptions, System Specs for new features, a
 `js: true` system spec for any new Stimulus controller. Match surrounding style.
-Implement the task and nothing more.
+Write no comment unless it states something the code cannot; a comment block is at most
+2 lines, in any language. Implement the task and nothing more.
 
 Gate, in your worktree: `bundle exec rubocop` on changed files, `bundle exec erb_lint`
 on changed views, `bundle exec rspec` for every spec file touching the changed code (the
