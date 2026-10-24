@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
-# A per-locale prose summary of an asset, generated in bulk through the
-# Anthropic Message Batches API (see AssetDescriptions::SubmitBatchesService).
-# Separate from the provider-supplied `assets.description` column.
+# Unrelated to the provider-supplied `assets.description` column.
 class AssetDescription < ApplicationRecord
   belongs_to :asset
 

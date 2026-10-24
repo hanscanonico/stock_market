@@ -1,18 +1,11 @@
 # frozen_string_literal: true
 
 module AssetDescriptions
-  # Submits one Message Batch request per (asset, locale) pair still lacking a
-  # description, recording an AssetDescriptionBatch per batch created. Results
-  # arrive asynchronously (up to 24h); AssetDescriptions::ImportBatchesService
-  # stores them. Pairs already requested in a not-yet-imported batch count as
-  # covered, so rerunning before an import does not pay for them twice.
-  # Returns the AssetDescriptionBatch records created.
   class SubmitBatchesService
     include AnthropicClient
 
     MODEL = "claude-opus-5-5"
     MAX_TOKENS = 4000
-    # API ceiling on requests per Message Batch.
     MAX_REQUESTS_PER_BATCH = 100_000
     DEFAULT_LOCALES = %w[en fr].freeze
 

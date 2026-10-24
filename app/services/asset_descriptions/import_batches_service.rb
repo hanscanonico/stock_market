@@ -1,11 +1,6 @@
 # frozen_string_literal: true
 
 module AssetDescriptions
-  # Stores the results of every submitted, not-yet-imported Message Batch that
-  # has ended. Batches still processing are left for a later run, so this is
-  # safe to rerun at any time. Results stream back in arbitrary order and are
-  # matched to their asset and locale through the request's custom_id.
-  # Returns the AssetDescriptionBatch records imported by this run.
   class ImportBatchesService
     include AnthropicClient
 

@@ -1,9 +1,6 @@
 # frozen_string_literal: true
 
 module AssetDescriptions
-  # The instructions sent to the model for one asset in one locale. The system
-  # prompt is identical for every request so it stays prompt-cache friendly;
-  # everything asset-specific goes in the user message.
   class Prompt
     SYSTEM = <<~PROMPT.squish
       You write short reference descriptions of financial instruments for a public market-data website.

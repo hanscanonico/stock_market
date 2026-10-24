@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
-# Builds the Anthropic SDK client for services that talk to the API. The SDK
-# itself does not fail on a missing key until the first request, so we check
-# up front to give rake tasks a clear error before any work is done.
+# The SDK only fails on a missing key at the first request, so check up front.
 module AnthropicClient
   class MissingApiKeyError < StandardError; end
 

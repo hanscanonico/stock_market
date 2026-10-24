@@ -1694,7 +1694,6 @@ button.category-pill {
 .badge-bond::before             { background: var(--ink-faint); }
 .badge-etf::before              { background: var(--accent-hover); }
 
-/* "About" section — AI-generated asset description */
 .asset-about {
   margin: var(--space-8) 0 var(--space-6);
   padding-top: var(--space-6);
