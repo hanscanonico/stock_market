@@ -1,10 +1,6 @@
 # frozen_string_literal: true
 
-# One terminal outcome of syncing a single asset — success or a failure that
-# survived all retries. attempt_number records how many tries it took, so a value
-# above 1 marks an asset that only recovered after retrying. data_through carries
-# the freshness signal (the latest data date pulled) on success; error_class /
-# error_message carry the "why" on failure.
+# Terminal outcome only (success, or failure after all retries); attempt_number > 1 marks a recovery.
 class AssetSyncAttempt < ApplicationRecord
   STATUSES = %w[succeeded failed].freeze
 

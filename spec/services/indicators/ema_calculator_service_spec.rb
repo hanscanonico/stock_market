@@ -12,11 +12,8 @@ RSpec.describe Indicators::EmaCalculatorService do
 
     context "basic correctness" do
       it "seeds with SMA then applies iterative formula" do
-        # period=3, closes=[1,2,3,4,5]
-        # seed at index 2: (1+2+3)/3 = 2.0
-        # k = 2/(3+1) = 0.5
-        # index 3: 4*0.5 + 2.0*0.5 = 3.0
-        # index 4: 5*0.5 + 3.0*0.5 = 4.0
+        # SMA seed at index 2 = 2.0, k = 2/(3+1) = 0.5
+        # index 3: 4*0.5 + 2.0*0.5 = 3.0; index 4: 5*0.5 + 3.0*0.5 = 4.0
         values = build_values([1, 2, 3, 4, 5])
         result = described_class.call(asset_values: values, period: 3)
 

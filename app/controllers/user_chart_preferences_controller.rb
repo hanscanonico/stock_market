@@ -1,10 +1,8 @@
 # frozen_string_literal: true
 
 class UserChartPreferencesController < ApplicationController
-  # Guests may add and remove indicators — those only mutate the chart for the
-  # current page. Reordering and param changes take effect solely through a
-  # saved preference, so they stay signed-in only; the pane drag handle in
-  # shared/_indicator_pane is hidden for guests to match.
+  # Reorder and param changes only persist through a saved preference, so they are signed-in only;
+  # keep in sync with the guest-hidden drag handle in shared/_indicator_pane.
   before_action :authenticate_user!, only: %i[update_params reorder]
   before_action :load_asset
   before_action :load_or_create_preference

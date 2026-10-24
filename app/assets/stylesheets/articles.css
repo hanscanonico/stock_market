@@ -1,4 +1,3 @@
-/* Articles index: card grid */
 .article-card {
   background: var(--paper-soft);
   border: 1px solid var(--line-strong);
@@ -42,7 +41,6 @@
   text-decoration: underline;
 }
 
-/* Article show: prose content */
 .article-content {
   max-width: 68ch;
 }

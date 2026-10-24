@@ -2,12 +2,8 @@
 
 require "rails_helper"
 
-# Drives the shared "an indicator chart pane" contract (see
-# spec/support/shared_examples/indicator_chart_pane.rb) across every indicator that
-# renders as a hidden/visible chart pane on the instrument page. Replaces the 30
-# near-identical *_chart_controller_spec.rb files that each copy-pasted this contract
-# for a single indicator. heikin_ashi, pivot_points and standard_deviation use a
-# different (rack_test, checkbox-based) contract and stay in their own spec files.
+# heikin_ashi, pivot_points and standard_deviation use a rack_test, checkbox-based contract
+# and keep their own spec files.
 panes = [
   { pane: "adl", label: "ADL", enable_param: :adl_enabled, enable_value: "1" },
   { pane: "adx", label: "ADX", enable_param: :adx_periods, enable_value: [14] },

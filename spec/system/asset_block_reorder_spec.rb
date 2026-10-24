@@ -19,9 +19,7 @@ RSpec.describe "Asset block reorder", type: :system do
     visit instrument_path(symbol: stock.symbol)
   end
 
-  # Native HTML5 drag-and-drop is not reliably triggered by Selenium's drag_to,
-  # so dispatch the same drag events the Stimulus controller listens for, sharing
-  # a single DataTransfer across them.
+  # Selenium's drag_to does not reliably fire HTML5 drag-and-drop; dispatch the events directly.
   def drag_block(from:, to:)
     page.execute_script(<<~JS, from, to)
       const [fromKey, toKey] = arguments;

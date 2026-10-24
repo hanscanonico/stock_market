@@ -4,11 +4,8 @@ require "bigdecimal"
 require "bigdecimal/util"
 
 module Arena
-  # Per-category trading cost charged on every executed buy/sell — the turnover
-  # penalty that makes the contest meaningful. Two components, in basis points
-  # (1 bp = 0.01%): an explicit commission and an implicit spread/slippage
-  # (since daily bars have no bid/ask, buys execute a hair above the close and
-  # sells a hair below).
+  # Basis points. Daily bars have no bid/ask, so slippage models the spread: buys fill a hair above the
+  # close, sells a hair below.
   module FeeSchedule
     Fees = Struct.new(:commission_bps, :slippage_bps, keyword_init: true)
     Buy  = Struct.new(:shares, :cost, :fee, keyword_init: true)

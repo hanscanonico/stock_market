@@ -35,9 +35,8 @@ class SavedScreener < ApplicationRecord
 
   private
 
-  # The nightly email is Pro-only; a free user's save must still succeed, so
-  # the flag is clamped instead of rejected. Downgraded Pro users keep
-  # notify: true rows — the nightly job re-checks the plan at send time.
+  # Clamped, not rejected, so a free user's save still succeeds. Downgraded users keep notify: true;
+  # the nightly job re-checks the plan at send time.
   def clamp_notify_for_free_plan
     self.notify = false if notify? && user && !user.pro?
   end

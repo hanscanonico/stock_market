@@ -64,9 +64,8 @@ RSpec.describe Arena::DailyJob do
       failing_agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 2 })
       healthy_agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 2 })
 
-      # already_supported_by_sentry_integration? is sentry-rails' own ActiveJob wrapper check
-      # (invoked by perform_now before our job body runs); it calls into the real Sentry client,
-      # which isn't actually configured in test — stub it out so only our app-level Sentry calls below are exercised.
+      # sentry-rails' own ActiveJob wrapper calls the unconfigured real client; stub it so only the
+      # app-level Sentry calls below are exercised.
       allow_any_instance_of(described_class).to receive(:already_supported_by_sentry_integration?).and_return(true)
       allow(Sentry).to receive(:initialized?).and_return(true)
       expect(Sentry).to receive(:capture_exception).with(

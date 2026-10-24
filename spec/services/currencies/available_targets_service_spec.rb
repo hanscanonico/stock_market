@@ -41,9 +41,7 @@ RSpec.describe Currencies::AvailableTargetsService do
 
       it "returns only currencies reachable from all sources" do
         result = described_class.spot(currencies: %w[EUR GBP])
-        # EUR can reach: EUR, USD (via EURUSD)
-        # GBP can reach: GBP, USD (via GBPUSD)
-        # Intersection: USD (EUR and GBP aren't mutually reachable without a direct pair)
+        # EUR reaches {EUR, USD}, GBP reaches {GBP, USD}; no EURGBP pair, so only USD is shared.
         expect(result).to eq(["USD"])
       end
     end

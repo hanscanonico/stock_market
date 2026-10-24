@@ -1,19 +1,8 @@
 # frozen_string_literal: true
 
 module Billing
-  # Applies Stripe subscription webhooks to the local entitlement state.
-  # Deliveries are at-least-once and unordered, so three rules keep local state
-  # from regressing (rationale: docs/adr/0004-stripe-webhook-ordering.md):
-  #
-  #   * the StripeEvent ledger collapses redeliveries of the same event id;
-  #   * the per-user `stripe_event_at` watermark refuses events older than the
-  #     newest one already applied;
-  #   * handlers resolve their user through the subscription, never the
-  #     customer, which outlives the subscription.
-  #
-  # The ledger claim and the state change share one transaction: a handler that
-  # raises rolls the claim back, and StripeWebhookJob's retry reprocesses the
-  # event cleanly (Stripe never redelivers — the controller acks on enqueue).
+  # Ledger, watermark and user lookup by subscription (never customer) keep unordered redeliveries from
+  # regressing entitlement. Read docs/adr/0004-stripe-webhook-ordering.md before touching a handler.
   class SubscriptionHandlerService
     def self.call(event)
       new(event).call
@@ -114,11 +103,8 @@ module Billing
       @event_time ||= Time.zone.at(@event.created)
     end
 
-    # Stripe's Basil API version (2025-03-31) moved the invoice's subscription
-    # pointer from `invoice.subscription` to
-    # `invoice.parent.subscription_details.subscription`. The account's default
-    # API version decides which shape arrives here, so accept either. Nil is a
-    # meaningful answer: a one-off invoice has no subscription to act on.
+    # Stripe's Basil API (2025-03-31) moved the pointer under `parent`, and the account default decides
+    # the shape. Nil is meaningful: a one-off invoice has no subscription.
     def invoice_subscription_id(invoice)
       direct = stripe_id(invoice[:subscription])
       return direct if direct
