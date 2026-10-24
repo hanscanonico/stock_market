@@ -147,7 +147,7 @@ module Charts
       def dataset_colors(type)
         case type
         when :comparison
-          { border: SLATE,   background: SLATE_FILL }
+          { border: SLATE, background: SLATE_FILL }
         else # :main or default
           { border: EMERALD, background: EMERALD_FILL }
         end
@@ -155,7 +155,7 @@ module Charts
 
       def trend_colors(positive)
         if positive
-          { border: EMERALD,    background: EMERALD_FILL }
+          { border: EMERALD, background: EMERALD_FILL }
         else
           { border: TERRACOTTA, background: TERRACOTTA_FILL }
         end

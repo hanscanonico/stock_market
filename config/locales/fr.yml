@@ -215,6 +215,9 @@ fr:
         show_all: "Afficher tous les actifs"
     show:
       back: "← Retour aux actifs"
+      about:
+        title: "À propos de %{name}"
+        disclaimer: "Résumé généré par IA. Peut contenir des inexactitudes. Ne constitue pas un conseil en investissement."
       symbol_label: "Symbole :"
       data_points: "Points de données :"
       price_chart: "Graphique des prix"

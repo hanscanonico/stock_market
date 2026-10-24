@@ -25,6 +25,7 @@ class Asset < ApplicationRecord
   has_many :asset_values, class_name: "Assets::Value", dependent: :destroy
   has_one :latest_asset_value, -> { order(date: :desc) },
           class_name: "Assets::Value", dependent: false, inverse_of: :asset
+  has_many :asset_descriptions, dependent: :destroy
 
   validates :symbol, presence: true, uniqueness: true
   validates :name, presence: true
@@ -45,6 +46,10 @@ class Asset < ApplicationRecord
   # Effective trading currency; assets without an explicit currency are USD.
   def currency_or_usd
     currency.presence || "USD"
+  end
+
+  def description_for(locale)
+    asset_descriptions.find_by(locale: locale.to_s)
   end
 
   def refresh_price_cache!
