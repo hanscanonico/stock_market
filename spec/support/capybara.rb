@@ -3,7 +3,6 @@
 require "capybara/rspec"
 require "selenium/webdriver"
 
-# Configure Capybara to use Selenium with headless Chrome for JavaScript tests
 Capybara.register_driver :selenium_chrome_headless do |app|
   options = Selenium::WebDriver::Chrome::Options.new
   options.add_argument("--headless")
@@ -17,19 +16,14 @@ Capybara.register_driver :selenium_chrome_headless do |app|
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
 end
 
-# Use headless Chrome for JavaScript tests
 Capybara.javascript_driver = :selenium_chrome_headless
 
-# Give async (JS-driven) assertions enough time to settle without per-call
-# `wait:` overrides scattered through the specs. Chart panes render after a
-# round-trip + Chartkick draw, so 5s is the suite-wide ceiling.
+# Chart panes render after a round-trip plus a Chartkick draw; 5s avoids per-call `wait:` overrides.
 Capybara.default_max_wait_time = 5
 
-# Default to rack_test for non-JS tests
 Capybara.default_driver = :rack_test
 
-# Set server host and port. Offset by TEST_ENV_NUMBER so parallel_tests workers
-# (each booting their own headless Chrome) don't collide on the same port.
+# Offset by TEST_ENV_NUMBER so parallel_tests workers don't collide on one port.
 Capybara.server_host = "localhost"
 Capybara.server_port = 3001 + ENV.fetch("TEST_ENV_NUMBER", "0").to_i
 
@@ -56,9 +50,8 @@ RSpec.configure do |config|
     page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
   end
 
-  # The browser log buffer is shared by every example using the same session and
-  # only drains when read, so an example asserting on console output would
-  # otherwise inherit the errors logged by whichever example ran before it.
+  # The browser log buffer is per session and only drains when read; drain it so examples
+  # never inherit the previous example's console errors.
   config.before(:each, type: :feature, js: true) do
     page.driver.browser.logs.get(:browser)
   end

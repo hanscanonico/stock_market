@@ -3,10 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Cookie Consent", type: :feature, js: true do
-  # The capybara.rb before hook visits "/" and only then sets localStorage
-  # cookie_consent to 'accepted', so that first page already rendered with
-  # the banner controller reading no consent. A fresh visit is needed for
-  # any assertion that depends on consent already being set at load time.
+  # capybara.rb sets consent only after its first visit to "/", so that page rendered without it;
+  # re-visit before asserting on consent present at load time.
   def clear_cookie_consent
     page.execute_script("localStorage.removeItem('cookie_consent')")
     visit current_path

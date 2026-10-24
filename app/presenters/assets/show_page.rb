@@ -133,12 +133,8 @@ module Assets
       @converted_comparison_values = convert_values(@comparison_asset, @comparison_asset_values)
     end
 
-    # FX conversion is a per-row loop over the visible series; cache its output
-    # keyed on the asset's freshness + currency pair + date range. Same-currency
-    # is a no-op (ConverterService returns the input), so we skip it outright to
-    # avoid storing raw ActiveRecord objects. ConverterService also hands back its
-    # raw input when no FX data is available; we detect that by object identity
-    # and skip the write so a degenerate, unconverted series is never cached.
+    # Never cache ConverterService's raw input (returned without FX data). Keep the key in sync with
+    # Assets::IndicatorDataLoader.
     def convert_values(asset, asset_values)
       target = @display_currency || asset.currency
       return asset_values if target == asset.currency

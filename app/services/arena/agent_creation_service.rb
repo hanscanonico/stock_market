@@ -1,10 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # Builds and persists a user-created agent from form params: validates the
-  # strategy, clamps its tunable params to the registry's bounds, derives the
-  # horizon from the chosen visibility, and applies the frictionless toggle.
-  # Returns the (saved or invalid) Arena::Agent so the controller can branch.
+  # Returns the agent saved or invalid, so the controller can branch on it.
   class AgentCreationService
     include Callable
 
@@ -17,9 +14,7 @@ module Arena
       agent = build_agent
       persist(agent)
 
-      # Private (continuous) agents are a sandbox — kick off their first round
-      # immediately (off the request path; a full universe scan is too heavy to
-      # run inline). Public agents join their cohort on the next DailyJob turn.
+      # Public agents join their cohort on the next Arena::DailyJob turn.
       Arena::OpenAgentRoundJob.perform_later(agent) if agent.persisted? && agent.continuous?
       agent
     end
@@ -37,9 +32,8 @@ module Arena
       )
     end
 
-    # Persist, retrying the rare slug race where two identical names committed
-    # concurrently both pass the uniqueness check and one INSERT then loses.
-    # Clearing the slug lets the before_validation hook pick the next free one.
+    # Retries the slug race (two identical names both passing the uniqueness check); clearing the slug
+    # lets before_validation pick the next free one.
     def persist(agent)
       attempts = 0
       begin

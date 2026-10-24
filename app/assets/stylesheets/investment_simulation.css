@@ -1,5 +1,3 @@
-/* Investment Simulation Page Styles */
-
 .investment-simulation-page {
   padding: var(--space-5);
   font-family: var(--font-sans);
@@ -13,7 +11,6 @@
   text-align: center;
 }
 
-/* Form Card */
 .simulation-form-card {
   background: var(--paper-soft);
   border: var(--border-width-1) solid var(--line);
@@ -52,7 +49,6 @@
   cursor: not-allowed;
 }
 
-/* Simulation Limit Notice */
 .simulation-limit-notice {
   background: var(--paper);
   border: var(--border-width-1) solid var(--line);
@@ -90,7 +86,6 @@
   color: var(--negative-strong);
 }
 
-/* Amount Quick Select */
 .amount-quick-select {
   display: flex;
   gap: var(--space-2);
@@ -155,8 +150,6 @@
   box-shadow: 0 0 0 2px var(--accent-soft);
 }
 
-
-/* Results Card */
 .simulation-results-card {
   background: var(--paper-soft);
   border: var(--border-width-1) solid var(--line);
@@ -267,7 +260,6 @@
   font-size: var(--font-size-base);
 }
 
-/* Chart Card */
 .simulation-chart-card {
   background: var(--paper-soft);
   border: var(--border-width-1) solid var(--line);
@@ -284,7 +276,6 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* Comparison Section */
 .comparison-section {
   margin-top: var(--space-8);
   padding-top: var(--space-8);
@@ -335,7 +326,6 @@
   color: var(--negative-strong);
 }
 
-/* Responsive */
 @media (max-width: 768px) {
   .investment-simulation-page {
     padding: var(--space-4);

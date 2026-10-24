@@ -1,10 +1,7 @@
 # frozen_string_literal: true
 
-# Durable record of one bulk market-data sync — a scheduled DailyAssetUpdateJob
-# fan-out or an admin-triggered bulk sync — answering "did last night's sync
-# finish, and how many assets failed?" Each enqueued SingleAssetUpdateJob folds
-# its terminal outcome back in via #record_outcome!, and the run flips to
-# completed once every asset has reported.
+# One bulk sync (scheduled or admin). Each SingleAssetUpdateJob reports via #record_outcome!; the run
+# completes once every asset has reported. See docs/adr/0001-market-data-freshness.md.
 class AssetSyncRun < ApplicationRecord
   STATUSES = %w[running completed].freeze
   SOURCES = %w[schedule admin].freeze

@@ -1,23 +1,13 @@
-/*
- * VantageLedger — App Tokens
- * ==========================
- * App-specific tokens layered on top of the shared design system:
- * asset-category taxonomy colors, the chart indicator palette, and
- * numeric type aliases. Not part of the vendored design-system core.
- */
+/* App-specific tokens layered on the design system; not part of the vendored core. */
 
 :root {
   /* Category-dot palette — non-brand colors used only as taxonomy markers in badges. */
   --category-index:     #5B21B6;
   --category-commodity: #9C7A29;
 
-  /* Layout */
   --indicator-pane-height: 120px;
 
-  /* ==========================================
-   * INDICATOR COLORS — chart datasets
-   * These are functional (40+ technical indicators), not brand.
-   * ========================================== */
+  /* Indicator chart colors — functional, not brand. */
   --color-sma-20:  rgb(255, 165, 0);
   --color-sma-50:  rgb(153, 102, 255);
   --color-sma-100: rgb(255, 99, 132);

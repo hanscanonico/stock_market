@@ -1,15 +1,8 @@
 # frozen_string_literal: true
 
 module Indicators
-  # Rebuilds the derived indicator snapshots for one asset. For every distinct
-  # indicator spec referenced by that asset's active alerts (both the subject and
-  # any compare series), it computes the latest value and upserts a snapshot.
-  #
-  # Correct by construction: the value comes from the same SeriesResolverService
-  # the on-demand alert path uses, over the same trailing window the alert job
-  # loads (WINDOW), so a snapshot equals what the evaluator would compute today.
-  # Only alerts drive the spec set — screener criteria are ad-hoc and transient,
-  # so there is nothing durable to project for them.
+  # Same resolver and WINDOW as the alert job, so a snapshot equals what the evaluator computes today.
+  # Only alerts drive the spec set; see docs/adr/0002-indicator-projection.md.
   class SnapshotProjectionService
     include Callable
 

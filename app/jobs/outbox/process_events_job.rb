@@ -1,13 +1,8 @@
 # frozen_string_literal: true
 
 module Outbox
-  # Drains the transactional outbox: for each unprocessed event it runs the
-  # matching reaction and stamps the event processed. Runs on a schedule and
-  # re-enqueues itself while a full batch remains, so an overnight sync's backlog
-  # clears promptly. One event's failure is isolated so the rest still drain.
-  #
-  # Only one drain runs at a time — the schedule and the self-reenqueue would
-  # otherwise read the same oldest rows and project the same asset twice.
+  # One drain at a time: the schedule and the self-reenqueue would otherwise read the same oldest rows
+  # and project an asset twice. See docs/adr/0002-indicator-projection.md.
   class ProcessEventsJob < ApplicationJob
     queue_as :maintenance
 

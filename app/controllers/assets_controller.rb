@@ -51,13 +51,8 @@ class AssetsController < ApplicationController
 
   private
 
-  # Redirect any percent-encoded symbol URL to its canonical form, e.g.
-  # /instruments/CL%3DF → /instruments/CL=F (= is a valid pchar sub-delimiter).
-  # We compare only the symbol segment (position 2 in /instruments/SYMBOL/...)
-  # so the same before_action covers show and nested paths like indicators.
-  #
-  # Puma sets PATH_INFO to the raw (not decoded) request URI, so request.path
-  # preserves percent-encoding and the comparison is meaningful in production.
+  # /instruments/CL%3DF → /instruments/CL=F. Puma leaves PATH_INFO percent-encoded, so request.path
+  # still shows the raw symbol segment (also for nested paths like indicators).
   def redirect_encoded_symbol
     canonical_symbol = encode_path_segment(params[:symbol])
     parts = request.path.split("/", 4) # ["", "instruments", SYMBOL, "rest"] or shorter
@@ -67,9 +62,8 @@ class AssetsController < ApplicationController
     parts[2] = canonical_symbol
     corrected_path = parts.join("/")
     target = request.query_string.present? ? "#{corrected_path}?#{request.query_string}" : corrected_path
-    # allow_other_host bypasses Rails' redirect URI validation, which normalises
-    # %5E→^ and then rejects it. Not an open redirect: target is built only from
-    # request.path segments and encode_path_segment.
+    # Rails' redirect validation normalises %5E→^ then rejects it. Not an open redirect: the target is
+    # built only from request.path segments.
     redirect_to target, status: :moved_permanently, allow_other_host: true
   end
 

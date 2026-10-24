@@ -6,6 +6,7 @@ plugins:
 require:
   - ./lib/rubocop/cop/rspec/no_when_in_it
   - ./lib/rubocop/cop/rails/service_class_suffix
+  - ./lib/rubocop/cop/style/comment_block_length
 
 RSpec/NoWhenInIt:
   Enabled: true
@@ -16,6 +17,14 @@ Rails/ServiceClassSuffix:
   Enabled: true
   Include:
     - "app/services/**/*"
+
+Style/CommentBlockLength:
+  Enabled: true
+  Max: 2
+  Include:
+    - "app/**/*"
+    - "lib/**/*"
+    - "spec/**/*"
 
 # Target Ruby version
 AllCops:

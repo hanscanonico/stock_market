@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
-# Persisted value of one indicator series for an asset on a date — a derived
-# projection of the immutable OHLCV rows, rebuilt by Indicators::SnapshotProjectionService,
-# never a source of truth. Keyed by spec_key (see Indicators::IndicatorSpec) so a
-# nullable period doesn't break uniqueness.
+# Derived projection, never a source of truth (docs/adr/0002-indicator-projection.md). Keyed by
+# spec_key so a nullable period doesn't break uniqueness.
 class IndicatorSnapshot < ApplicationRecord
   belongs_to :asset
 

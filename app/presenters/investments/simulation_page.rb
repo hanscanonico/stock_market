@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
 module Investments
-  # Read-side view model for InvestmentSimulationsController#index. Assembles the
-  # selected asset(s), runs the simulation, and builds the chart — performing no
-  # writes. Rate limiting and guest-tracking side effects stay in the controller.
+  # Rate limiting and guest tracking are side effects and stay in the controller.
   class SimulationPage
     DEFAULT_FREQUENCY = "monthly"
 

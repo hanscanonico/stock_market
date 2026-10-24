@@ -1,17 +1,8 @@
 # frozen_string_literal: true
 
 module Arena
-  # Moves a round's basket toward the strategy's top-N picks with hysteresis: a
-  # held position is sold only once it slips beyond the horizon's tolerance band
-  # (top_n + band), and freed slots are refilled with the best non-held picks —
-  # the agent trades only when a signal change justifies the churn, not on a
-  # calendar. Idempotent per (round, date): same data, no trades. A failing
-  # price/FX guard skips just that asset (logged + Sentry) and the round
-  # continues.
-  #
-  # Execution is FX-correct: shares, fees, and cash_delta are USD, but
-  # Position#entry_price/exit_price and Trade#price stay in the asset's native
-  # currency (see Arena::Trade).
+  # Sells only past top_n + the horizon's hysteresis band. Shares, fees and cash_delta are USD;
+  # entry/exit and trade prices stay in the asset's native currency.
   class RebalanceService
     include Callable
 
@@ -25,11 +16,8 @@ module Arena
     end
 
     def call
-      # The row lock serializes concurrent rebalances of the same round; the
-      # transaction commits every position close, trade, refill buy, and snapshot
-      # together, so a mid-rebalance failure can't mark a position closed but lose
-      # its cash-crediting trade. Everything here reads the local DB — no external
-      # I/O is held under the lock.
+      # One locked transaction for closes, trades, buys and snapshot; no external I/O under the lock.
+      # See docs/adr/0003-arena-execution-settlement.md.
       @round.with_lock do
         to_sell, to_buy = plan
 

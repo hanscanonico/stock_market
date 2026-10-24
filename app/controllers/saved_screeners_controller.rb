@@ -80,9 +80,8 @@ class SavedScreenersController < ApplicationController
     params.expect(saved_screener: %i[active notify])
   end
 
-  # Toggling active/notify is bookkeeping and must never be blocked by
-  # condition validations (e.g. an indicator later removed from the registry),
-  # so the flags are written with update_columns after casting and clamping.
+  # update_columns: a toggle must not be blocked by condition validations (e.g. an indicator
+  # since removed from the registry).
   def toggle_attributes
     @toggle_attributes ||= begin
       attrs = toggle_params.to_h.to_h do |key, value|
