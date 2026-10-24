@@ -5,6 +5,8 @@ module Assets
     include Assets::PipelineSteps
     include CachedRead
 
+    SEO_DESCRIPTION_LENGTH = 155
+
     def self.build(params:, ability:)
       new(params: params, ability: ability)
     end
@@ -23,6 +25,18 @@ module Assets
       @params = params
       @ability = ability
       build!
+    end
+
+    def about_text
+      return @about_text if defined?(@about_text)
+
+      @about_text = asset.description_for(I18n.locale)&.body
+    end
+
+    def seo_description
+      return about_text.squish.truncate(SEO_DESCRIPTION_LENGTH, separator: " ") if about_text
+
+      I18n.t("seo.asset.description", name: asset.name, symbol: asset.symbol)
     end
 
     def data_points_count

@@ -108,3 +108,5 @@ gem "stripe"
 
 gem "sentry-rails"
 gem "sentry-ruby"
+
+gem "anthropic"

@@ -202,4 +202,41 @@ RSpec.describe Assets::ShowPage do
       end
     end
   end
+
+  describe "AI description" do
+    context "without a description" do
+      it "has no about text" do
+        expect(build.about_text).to be_nil
+      end
+
+      it "falls back to the generic SEO description" do
+        expect(build.seo_description)
+          .to eq(I18n.t("seo.asset.description", name: "Apple Inc.", symbol: "AAPL"))
+      end
+    end
+
+    context "with descriptions in several locales" do
+      let(:english_body) { "#{'Apple designs consumer electronics and software. ' * 5}\n\nIts price follows demand." }
+
+      before do
+        create(:asset_description, asset: stock, locale: "en", body: english_body)
+        create(:asset_description, asset: stock, locale: "fr", body: "Apple conçoit des appareils.")
+      end
+
+      it "exposes the description of the current locale" do
+        expect(build.about_text).to eq(english_body)
+        I18n.with_locale(:fr) { expect(build.about_text).to eq("Apple conçoit des appareils.") }
+      end
+
+      it "uses a word-boundary excerpt of it as the SEO description" do
+        seo = build.seo_description
+
+        expect(seo.length).to be <= described_class::SEO_DESCRIPTION_LENGTH
+        expect(seo).to start_with("Apple designs consumer electronics")
+        expect(seo).to end_with("...")
+        expect(seo).not_to include("\n")
+        expect(english_body.squish).to include(seo.delete_suffix("..."))
+      end
+    end
+  end
 end

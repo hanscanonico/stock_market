@@ -124,6 +124,14 @@ end
 - Pricing page: `GET /subscription/new`, Billing portal: `POST /subscription/portal`
 - Local testing: run `stripe listen --forward-to localhost:3000/stripe/webhooks` in a separate terminal
 
+## AI Asset Descriptions
+- `AssetDescription` stores one AI-written summary per asset and locale (`en`/`fr`), shown as the "About" section on the asset page and used as its SEO meta description; `assets.description` is unrelated provider data
+- Generated once in bulk through the Anthropic Message Batches API (official `anthropic` gem, `ANTHROPIC_API_KEY` in `.env`), paid from the owner's promotional API credit (expires 2026-11-24)
+- `bin/rails asset_descriptions:submit` (ENV `CATEGORY=stock,crypto`, `LOCALES=en,fr`, `LIMIT=10`, `ALL=1` to regenerate) → `AssetDescriptions::SubmitBatchesService`, one `AssetDescriptionBatch` row per batch
+- Batches take up to 24h; `bin/rails asset_descriptions:import` (idempotent, rerunnable) stores ended batches via `AssetDescriptions::ImportBatchesService`; `asset_descriptions:status` lists batches and counts
+- In production: `docker compose exec app bin/rails asset_descriptions:submit`
+- Specs stub the client (injected `client:`); never hit the real API from tests
+
 ## SEO
 - **Helper**: `SeoHelper` (`app/helpers/seo_helper.rb`) — `set_seo(title:, description:, canonical:, noindex:)` sets meta description, canonical, OG, and Twitter Card tags; `json_ld(data)` renders JSON-LD `<script>` blocks
 - **Per-page SEO**: call `set_seo` at the top of each public view; i18n keys under `seo:` in locale files
