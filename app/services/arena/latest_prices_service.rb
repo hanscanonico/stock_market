@@ -20,7 +20,7 @@ module Arena
         .where(asset_id: @asset_ids)
         .on_or_before(@on)
         .order(:asset_id, date: :desc)
-        .each_with_object({}) { |row, h| h[row.asset_id] = row.close }
+        .to_h { |row| [row.asset_id, row.close] }
     end
   end
 end
