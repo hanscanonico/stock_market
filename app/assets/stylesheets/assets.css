@@ -1693,3 +1693,29 @@ button.category-pill {
 .badge-interest_rate::before    { background: var(--ink-muted); }
 .badge-bond::before             { background: var(--ink-faint); }
 .badge-etf::before              { background: var(--accent-hover); }
+
+.asset-about {
+  margin: var(--space-8) 0 var(--space-6);
+  padding-top: var(--space-6);
+  border-top: var(--border-width-1) solid var(--line);
+}
+
+.asset-about-title {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--font-size-xl);
+  color: var(--ink);
+}
+
+.asset-about-body p {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+  color: var(--ink-secondary);
+}
+
+.asset-about-disclaimer {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--ink-faint);
+}

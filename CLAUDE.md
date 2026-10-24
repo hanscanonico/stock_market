@@ -124,6 +124,11 @@ end
 - Pricing page: `GET /subscription/new`, Billing portal: `POST /subscription/portal`
 - Local testing: run `stripe listen --forward-to localhost:3000/stripe/webhooks` in a separate terminal
 
+## AI Asset Descriptions
+- `AssetDescription`: one AI-written summary per asset and locale, shown as the asset page "About" section and SEO description; unrelated to `assets.description`
+- `bin/rails asset_descriptions:submit` (`CATEGORY=`, `LOCALES=`, `LIMIT=`, `ALL=1`) → Message Batches API; `asset_descriptions:import` (rerunnable) stores ended batches; `asset_descriptions:status`
+- Needs `ANTHROPIC_API_KEY` in `.env`; specs inject a stubbed `client:` and never hit the API
+
 ## SEO
 - **Helper**: `SeoHelper` (`app/helpers/seo_helper.rb`) — `set_seo(title:, description:, canonical:, noindex:)` sets meta description, canonical, OG, and Twitter Card tags; `json_ld(data)` renders JSON-LD `<script>` blocks
 - **Per-page SEO**: call `set_seo` at the top of each public view; i18n keys under `seo:` in locale files
