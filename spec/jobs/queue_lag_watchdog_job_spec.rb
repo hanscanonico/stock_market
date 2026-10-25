@@ -30,14 +30,14 @@ RSpec.describe QueueLagWatchdogJob do
 
   it "alerts once, listing every lagging queue" do
     enqueue("notifications", waiting: 90.minutes)
-    enqueue("maintenance", waiting: 2.hours)
-    enqueue("maintenance", waiting: 70.minutes)
+    enqueue("critical", waiting: 2.hours)
+    enqueue("critical", waiting: 70.minutes)
     enqueue("default", waiting: 10.minutes)
 
     described_class.perform_now
 
-    message = "QueueLagWatchdogJob: ready jobs stopped draining on maintenance, notifications"
-    ages = { "maintenance" => "2 hours", "notifications" => "1 hour and 30 minutes" }
+    message = "QueueLagWatchdogJob: ready jobs stopped draining on critical, notifications"
+    ages = { "critical" => "2 hours", "notifications" => "1 hour and 30 minutes" }
     expect(Sentry).to have_received(:capture_message).once.with(message, level: :error, extra: ages)
   end
 
@@ -45,6 +45,15 @@ RSpec.describe QueueLagWatchdogJob do
     it "ignores a ready job still within its threshold" do
       enqueue("default", waiting: 50.minutes)
       enqueue("imports", waiting: 3.hours)
+
+      described_class.perform_now
+
+      expect(Sentry).not_to have_received(:capture_message)
+    end
+
+    it "ignores a maintenance job queued behind the nightly import fan-out" do
+      enqueue("imports", waiting: 2.hours)
+      enqueue("maintenance", waiting: 2.hours - 12.minutes)
 
       described_class.perform_now
 
@@ -68,6 +77,17 @@ RSpec.describe QueueLagWatchdogJob do
       described_class.perform_now
 
       expect(Sentry).not_to have_received(:capture_message)
+    end
+  end
+
+  describe "production bulk worker" do
+    it "gives every lane it drains after imports the fan-out allowance" do
+      workers = YAML.safe_load(ERB.new(Rails.root.join("config/queue.yml").read).result, aliases: true)
+                    .fetch("production").fetch("workers")
+      bulk_queues = Array(workers.find { |worker| Array(worker["queues"]).include?("imports") }.fetch("queues"))
+      behind_imports = bulk_queues.drop_while { |queue| queue != "imports" }
+
+      expect(described_class::THRESHOLDS.values_at(*behind_imports)).to all(eq(4.hours))
     end
   end
 

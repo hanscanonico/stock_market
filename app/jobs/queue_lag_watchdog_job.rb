@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-# Alerts when a lane stops draining (July–Sept 2026: the bulk lanes sat unserved for 8 weeks, unnoticed).
 # Runs on critical, whose dedicated pool survives a dead bulk pool.
 class QueueLagWatchdogJob < ApplicationJob
   include HealthAlerting
@@ -8,15 +7,17 @@ class QueueLagWatchdogJob < ApplicationJob
   queue_as :critical
 
   DEFAULT_THRESHOLD = 1.hour
-  # The nightly fan-out queues ~770 imports from 02:00 behind two bulk threads; it must drain inside this.
-  THRESHOLDS = { "imports" => 4.hours }.freeze
+  # The nightly fan-out queues ~770 imports from 02:00 on two bulk threads, and Solid Queue claims a worker's
+  # queues in listed order, so every lane after imports in config/queue.yml waits for it to drain too.
+  FAN_OUT_THRESHOLD = 4.hours
+  THRESHOLDS = %w[imports maintenance default arena].index_with(FAN_OUT_THRESHOLD).freeze
 
   def perform
     lagging = oldest_ready_ages.select { |queue, age| age > THRESHOLDS.fetch(queue, DEFAULT_THRESHOLD) }.sort.to_h
     return if lagging.empty?
 
     alert("ready jobs stopped draining on #{lagging.keys.join(', ')}",
-          extra: lagging.transform_values { |age| in_minutes(age) })
+          extra: lagging.transform_values { |age| to_the_minute(age) })
   end
 
   private
@@ -26,7 +27,7 @@ class QueueLagWatchdogJob < ApplicationJob
     SolidQueue::ReadyExecution.group(:queue_name).minimum(:created_at).transform_values { |at| now - at }
   end
 
-  def in_minutes(age)
+  def to_the_minute(age)
     ActiveSupport::Duration.build(age.to_i / 60 * 60).inspect
   end
 end
