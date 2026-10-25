@@ -1,0 +1,32 @@
+#!/bin/bash
+# SessionStart hook: makes a Claude Code cloud session able to run RuboCop and specs like CI does.
+# The sandbox ships Postgres 16 and Ruby 3.3.6; neither 17 nor 3.3.4 is reachable through its proxy.
+set -euo pipefail
+
+[ "${CLAUDE_CODE_REMOTE:-}" = "true" ] || exit 0
+
+cd "${CLAUDE_PROJECT_DIR:-$(dirname "$0")/..}"
+
+# Gems install into rbenv's Ruby, while /usr/local/bin/bundle belongs to a second copy that cannot find their executables.
+ruby_bin="$(rbenv root)/versions/$(rbenv versions --bare | grep '^3\.3\.' | sort -V | tail -1)/bin"
+session_env="export PATH=\"$ruby_bin:\$PATH\" BUNDLE_SILENCE_ROOT_WARNING=1"
+session_env+=" DATABASE_USERNAME=postgres DATABASE_PASSWORD=postgres DATABASE_HOST=localhost"
+eval "$session_env"
+if [ -n "${CLAUDE_ENV_FILE:-}" ]; then
+  echo "$session_env" >> "$CLAUDE_ENV_FILE"
+fi
+
+if ! dpkg -s libpq-dev libyaml-dev > /dev/null 2>&1; then
+  apt-get update -qq
+  apt-get install -y -qq --no-install-recommends libpq-dev libyaml-dev > /dev/null
+fi
+
+read -r pg_version pg_cluster < <(pg_lsclusters --no-header | awk 'NR == 1 { print $1, $2 }')
+pg_ctlcluster "$pg_version" "$pg_cluster" start 2> /dev/null || true
+until pg_isready -q -h localhost; do sleep 1; done
+su postgres -c "psql -qc \"ALTER USER postgres PASSWORD 'postgres'\""
+
+bundle install --jobs 4 --quiet
+RAILS_ENV="test" bin/rails db:test:prepare
+
+echo "[cloud_setup] Postgres $pg_version up, gems installed, test databases prepared" >&2
