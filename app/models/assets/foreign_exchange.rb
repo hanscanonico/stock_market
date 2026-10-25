@@ -6,8 +6,6 @@ module Assets
 
     def self.category_name = "foreign_exchange"
 
-    # Every currency reachable from +currency+ through a stored FX pair,
-    # plus the currency itself, sorted.
     def self.counterpart_currencies(currency)
       via_quote = where(quote_currency: currency).pluck(:base_currency)
       via_base  = where(base_currency: currency).pluck(:quote_currency)

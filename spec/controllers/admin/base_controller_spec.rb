@@ -3,7 +3,6 @@
 require "rails_helper"
 
 RSpec.describe Admin::BaseController, type: :controller do
-  # Create a test controller to test the base controller behavior
   controller(Admin::BaseController) do
     def index
       render plain: "admin content"

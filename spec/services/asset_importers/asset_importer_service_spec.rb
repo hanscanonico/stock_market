@@ -13,7 +13,6 @@ RSpec.describe AssetImporters::AssetImporterService do
   end
 
   before do
-    # Create a sample CSV file for testing
     CSV.open(file_path, "w", headers: true) do |csv|
       csv << ["Date", "Open", "High", "Low", "Close", "Volume", "Dividends", "Stock Splits"]
       csv << ["2025-01-15", "100.0", "105.0", "95.0", "102.0", "1000000", "0.0", "0.0"]
@@ -85,19 +84,15 @@ RSpec.describe AssetImporters::AssetImporterService do
     end
 
     it "skips duplicate stock values" do
-      # Import once
       importer.import
 
-      # Import again - should skip duplicates
       result = nil
       expect { result = importer.import }.not_to change(Assets::Value, :count)
 
-      # Check that skipped count increased
       expect(result[:import_stats][:skipped]).to eq(2)
     end
 
     it "handles invalid CSV data gracefully" do
-      # Create CSV with invalid data
       CSV.open(file_path, "w", headers: true) do |csv|
         csv << ["Date", "Open", "High", "Low", "Close", "Volume", "Dividends", "Stock Splits"]
         csv << ["invalid-date", "100.0", "105.0", "95.0", "102.0", "1000000", "0.0", "0.0"]
@@ -114,7 +109,6 @@ RSpec.describe AssetImporters::AssetImporterService do
     let(:values) { ["2025-01-15", "100.0", "105.0", "95.0", "102.0", "1000000", "0.0", "0.0"] }
 
     before do
-      # Set the headers instance variable directly
       importer.instance_variable_set(:@headers, headers)
     end
 

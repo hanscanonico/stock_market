@@ -4,8 +4,6 @@ require "rails_helper"
 require "rake"
 require "csv"
 
-# Test that rake tasks are properly loaded and available
-# This avoids downloading real data during tests
 RSpec.describe "Rake Task Loading" do
   describe "data:import_asset task" do
     it "can be loaded and accessed" do
@@ -16,7 +14,6 @@ RSpec.describe "Rake Task Loading" do
   end
 end
 
-# Test DRY_RUN functionality
 RSpec.describe "DRY_RUN functionality" do
   describe "DRY_RUN parameter parsing" do
     it "correctly parses DRY_RUN=true" do
@@ -56,9 +53,7 @@ RSpec.describe "DRY_RUN functionality" do
 
   describe "DRY_RUN prevents data import" do
     before do
-      # Clean up any existing test data
       Asset.find_by_symbol("TEST")&.destroy
-      # Clear environment variables
       ENV.delete("DRY_RUN")
       ENV.delete("SYMBOL")
       ENV.delete("NAME")
@@ -66,7 +61,6 @@ RSpec.describe "DRY_RUN functionality" do
     end
 
     after do
-      # Clean up environment variables
       ENV.delete("DRY_RUN")
       ENV.delete("SYMBOL")
       ENV.delete("NAME")
@@ -154,7 +148,6 @@ RSpec.describe "DRY_RUN functionality" do
   end
 end
 
-# Test the core logic that would be used by the rake tasks
 RSpec.describe "Import Company Logic" do
   describe "Stock symbol detection" do
     it "maps known company names to their symbol" do
@@ -165,7 +158,6 @@ RSpec.describe "Import Company Logic" do
 
   describe "Index determination" do
     it "determines correct index based on symbol" do
-      # Test the index determination logic
       index_rules = {
         /^[A-Z]{1,4}$/ => "NASDAQ",
         /^[A-Z]{1,4}\.PA$/ => "Euronext Paris",

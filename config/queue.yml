@@ -1,25 +1,5 @@
-# Job lanes (see app/jobs and docs/adr/0001-market-data-freshness.md):
-#
-#   critical       Stripe webhooks, per-agent Arena round opening — money + time-sensitive —
-#                  and the queue-lag watchdog, which must outlive a dead bulk pool.
-#   notifications  Retryable user-facing delivery: every ActionMailer deliver_later
-#                  (Devise, indicator alerts, saved screener matches).
-#   arena          Heavy daily Arena orchestration (scoring + row-locked rebalance + settlement across all agents).
-#   imports        Slow external Python market-data I/O (up to 300s per asset).
-#   maintenance    Housekeeping (sitemap, prewarm, queue cleanup).
-#   default        Safety net for anything not explicitly routed.
-#
-# The lanes are split across two worker pools on purpose, sized for the 1GB box.
-# Pool 1 is dedicated to the critical lane alone (Stripe webhooks + money-critical
-# Arena round opening) so it always has a responsive thread. Pool 2 is a single
-# bulk pool serving every other lane — notifications, imports, maintenance,
-# default, and the heavy daily Arena orchestration. The bulk jobs (indicator
-# alert evaluation loading ~500 rows per asset, the per-asset import fan-out each
-# holding a thread for minutes, and the row-locked rebalance/settlement Arena run)
-# may share threads with each other but can never occupy the critical thread, so
-# they cannot delay time-sensitive money/settlement work. Keeping this at two
-# forked processes (each with its own DB connection pool) bounds memory and
-# Postgres connections on the single unmanaged node.
+# Pool 1 serves critical alone so bulk lanes can never hold its thread; two processes bound memory
+# and Postgres connections. Lanes: docs/adr/0001-market-data-freshness.md.
 default: &default
   dispatchers:
     - polling_interval: 1

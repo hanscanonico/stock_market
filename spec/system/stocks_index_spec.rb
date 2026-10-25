@@ -216,7 +216,6 @@ RSpec.describe "Stocks Index", type: :system do
       fill_in "search", with: "test"
       click_button "Search"
 
-      # Click to page 2
       click_link "2"
 
       expect(page).to have_field("search", with: "test")

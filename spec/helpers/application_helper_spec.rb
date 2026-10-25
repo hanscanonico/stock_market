@@ -48,7 +48,6 @@ RSpec.describe ApplicationHelper, type: :helper do
     it "includes All button with empty date attributes" do
       result = helper.quick_select_buttons
 
-      # All button should have empty data attributes for dates
       expect(result).to include(">All</button>")
     end
   end

@@ -12,7 +12,6 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
   let(:pro_user) { create(:user, :pro, confirmed_at: Time.current) }
 
   before do
-    # Create some stock values for valid simulations
     create(:stock_value, asset: stock1, date: 2.months.ago, close: 150.0)
     create(:stock_value, asset: stock2, date: 2.months.ago, close: 300.0)
     login_as(pro_user, scope: :user)
@@ -65,7 +64,6 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
       it "updates active state", :js do
         visit investment_simulations_path
 
-        # Click Stocks pill
         click_button "Stocks"
 
         within(".category-pills") do
@@ -73,7 +71,6 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
           expect(page).not_to have_css("button.category-pill-active", text: "All")
         end
 
-        # Click Crypto pill
         click_button "Crypto"
 
         within(".category-pills") do
@@ -127,7 +124,6 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
     it "allows selecting a filtered stock from the main dropdown", :js do
       visit investment_simulations_path
 
-      # Filter to stocks
       within(".category-pills") do
         click_button "Stocks"
       end
@@ -136,7 +132,6 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
       expect(page).to have_selector("select[name='asset_symbol'] option", text: "Apple Inc.")
       expect(page).not_to have_selector("select[name='asset_symbol'] option", text: "Bitcoin")
 
-      # Should be able to select a stock
       select "Apple Inc.", from: "asset_symbol"
       main_select = find("select[name='asset_symbol']")
       expect(main_select.value).to eq("AAPL")
