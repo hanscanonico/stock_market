@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Read-only SQL against production as the read_only role (deploy/initdb/create_read_only_role.sql).
+set -euo pipefail
+
+usage() {
+  echo "usage: bin/prod_sql [-d queue|cache|cable] [SQL]   (SQL is read from stdin when omitted)" >&2
+  exit 64
+}
+
+database=vantageledger
+while getopts "d:h" opt; do
+  case "$opt" in
+    d)
+      case "$OPTARG" in
+        queue | cache | cable) database="vantageledger_$OPTARG" ;;
+        *) usage ;;
+      esac
+      ;;
+    *) usage ;;
+  esac
+done
+shift $((OPTIND - 1))
+[[ $# -le 1 ]] || usage
+
+sql="${1:-$(cat)}"
+ssh -o ConnectTimeout=10 "${PROD_SSH:-mini-pc@192.168.1.37}" \
+  "cd ~/Documents/stock_market && docker compose exec -T db psql -X -v ON_ERROR_STOP=1 -P pager=off -U read_only -d $database" \
+  <<<"$sql"

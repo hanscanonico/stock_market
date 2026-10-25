@@ -84,6 +84,7 @@ end
 - **Deploy**: automatic — the CI `deploy` job runs `bin/deploy` on the mini PC after every green push to master, through a self-hosted GitHub Actions runner (`~/actions-runner`, label `vantage-prod`, systemd service `actions.runner.hanscanonico-stock_market.mini-pc`, installed with `bin/setup_runner`). `bin/deploy` does git fetch (authenticated with the job token via `GITHUB_TOKEN`, since the host's `gh` credential lives in a keyring that is locked without a desktop session) + fast-forward to `DEPLOY_REF`, build, `db:migrate db:setup_solid`, restart, health-check `/up`; run it by hand on the host as a manual fallback
 - **Logs**: `docker compose logs -f app`
 - **Console**: `docker compose exec app bin/rails console`
+- **Read-only SQL** (from a dev machine): `bin/prod_sql "SELECT ..."`, `-d queue|cache|cable` for the Solid* databases, or SQL on stdin. Runs as the `read_only` role (`pg_read_all_data`, read-only transactions, 30s statement timeout), so it cannot write
 - **Secrets**: in the gitignored `.env` (see `.env.example`) — `POSTGRES_PASSWORD`, `RAILS_MASTER_KEY`, `RESEND_API_KEY`, `CLOUDFLARE_TUNNEL_TOKEN`, optional `SENTRY_DSN`/`POSTHOG_*`. No Redis anywhere — cache/queue/cable are all Solid* on Postgres
 - **Backups**: `bin/backup_db` nightly (systemd timer) → `~/backups/`, 14-day rotation
 - **Email**: Resend via SMTP, from `noreply@vantage-ledger.com`
