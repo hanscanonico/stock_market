@@ -83,6 +83,17 @@ RSpec.describe "Subscription upgrade", type: :system do
           I18n.t("devise.registrations.edit.subscription_ends", date: I18n.l(Date.new(2026, 11, 25), format: :long))
         )
       end
+
+      context "with a French browser" do
+        before { page.driver.header("Accept-Language", "fr-FR,fr;q=0.9") }
+
+        it "spells the end date in French" do
+          visit edit_user_registration_path
+          expect(page).to have_content(
+            I18n.t("devise.registrations.edit.subscription_ends", date: "25 novembre 2026", locale: :fr)
+          )
+        end
+      end
     end
 
     context "when signed in as free user on account page" do

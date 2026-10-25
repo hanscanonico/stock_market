@@ -69,8 +69,9 @@ fr:
   date:
     formats:
       short: "%d/%m/%Y"
-      long: "%d %B %Y"
+      long: "%-d %B %Y"
       default: "%d/%m/%Y"
+    month_names: [~, janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
 
   datetime:
     distance_in_words:
