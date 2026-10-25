@@ -7,9 +7,9 @@ class QueueLagWatchdogJob < ApplicationJob
   queue_as :critical
 
   DEFAULT_THRESHOLD = 1.hour
-  # The nightly fan-out queues ~770 imports from 02:00 on two bulk threads, and Solid Queue claims a worker's
-  # queues in listed order, so every lane after imports in config/queue.yml waits for it to drain too.
-  FAN_OUT_THRESHOLD = 4.hours
+  # The nightly fan-out (~770 imports from 02:00) drained within 7 minutes all October 2026. Solid Queue claims
+  # a worker's queues in listed order, so every lane after imports in config/queue.yml waits on it too.
+  FAN_OUT_THRESHOLD = 2.hours
   THRESHOLDS = %w[imports maintenance default arena].index_with(FAN_OUT_THRESHOLD).freeze
 
   def perform

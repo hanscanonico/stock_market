@@ -19,13 +19,13 @@ RSpec.describe QueueLagWatchdogJob do
   end
 
   it "alerts on a ready imports job waiting past the imports threshold" do
-    enqueue("imports", waiting: 4.hours + 10.minutes)
+    enqueue("imports", waiting: 2.hours + 10.minutes)
 
     described_class.perform_now
 
     expect(Sentry).to have_received(:capture_message)
       .with("QueueLagWatchdogJob: ready jobs stopped draining on imports",
-            level: :error, extra: { "imports" => "4 hours and 10 minutes" })
+            level: :error, extra: { "imports" => "2 hours and 10 minutes" })
   end
 
   it "alerts once, listing every lagging queue" do
@@ -43,8 +43,8 @@ RSpec.describe QueueLagWatchdogJob do
 
   context "without lag" do
     it "ignores a ready job still within its threshold" do
-      enqueue("default", waiting: 50.minutes)
-      enqueue("imports", waiting: 3.hours)
+      enqueue("notifications", waiting: 50.minutes)
+      enqueue("imports", waiting: 100.minutes)
 
       described_class.perform_now
 
@@ -52,8 +52,8 @@ RSpec.describe QueueLagWatchdogJob do
     end
 
     it "ignores a maintenance job queued behind the nightly import fan-out" do
-      enqueue("imports", waiting: 2.hours)
-      enqueue("maintenance", waiting: 2.hours - 12.minutes)
+      enqueue("imports", waiting: 100.minutes)
+      enqueue("maintenance", waiting: 88.minutes)
 
       described_class.perform_now
 
@@ -87,7 +87,7 @@ RSpec.describe QueueLagWatchdogJob do
       bulk_queues = Array(workers.find { |worker| Array(worker["queues"]).include?("imports") }.fetch("queues"))
       behind_imports = bulk_queues.drop_while { |queue| queue != "imports" }
 
-      expect(described_class::THRESHOLDS.values_at(*behind_imports)).to all(eq(4.hours))
+      expect(described_class::THRESHOLDS.values_at(*behind_imports)).to all(eq(2.hours))
     end
   end
 
