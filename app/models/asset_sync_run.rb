@@ -16,6 +16,8 @@ class AssetSyncRun < ApplicationRecord
             numericality: { only_integer: true, greater_than_or_equal_to: 0 }
 
   scope :recent, -> { order(created_at: :desc) }
+  scope :scheduled, -> { where(source: "schedule") }
+  scope :completed_since, ->(time) { status_completed.where(finished_at: time..) }
   # A run that never reported all its outcomes — the signature of lost/crashed
   # jobs, surfaced on the freshness dashboard instead of sitting invisible.
   scope :stalled, -> { status_running.where(created_at: ...STALE_AFTER.ago) }
@@ -48,6 +50,10 @@ class AssetSyncRun < ApplicationRecord
 
   def pending_count
     [total_count - reported_count, 0].max
+  end
+
+  def failure_share
+    total_count.zero? ? 0.0 : failed_count.fdiv(total_count)
   end
 
   def stalled?
