@@ -7,9 +7,13 @@ set -euo pipefail
 
 cd "${CLAUDE_PROJECT_DIR:-$(dirname "$0")/..}"
 
-export DATABASE_USERNAME=postgres DATABASE_PASSWORD=postgres DATABASE_HOST=localhost
+# Gems install into rbenv's Ruby, while /usr/local/bin/bundle belongs to a second copy that cannot find their executables.
+ruby_bin="$(rbenv root)/versions/$(rbenv versions --bare | grep '^3\.3\.' | sort -V | tail -1)/bin"
+session_env="export PATH=\"$ruby_bin:\$PATH\" BUNDLE_SILENCE_ROOT_WARNING=1"
+session_env+=" DATABASE_USERNAME=postgres DATABASE_PASSWORD=postgres DATABASE_HOST=localhost"
+eval "$session_env"
 if [ -n "${CLAUDE_ENV_FILE:-}" ]; then
-  echo "export DATABASE_USERNAME=postgres DATABASE_PASSWORD=postgres DATABASE_HOST=localhost" >> "$CLAUDE_ENV_FILE"
+  echo "$session_env" >> "$CLAUDE_ENV_FILE"
 fi
 
 if ! dpkg -s libpq-dev libyaml-dev > /dev/null 2>&1; then
