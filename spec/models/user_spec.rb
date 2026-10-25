@@ -102,6 +102,25 @@ RSpec.describe User, type: :model do
         expect(user.subscription_status).to eq("canceled")
         expect(user.plan).to eq("free")
       end
+
+      it "clears the scheduled cancellation date" do
+        user = create(:user, :with_stripe, subscription_cancel_at: 1.day.from_now)
+        user.cancel_stripe_data!
+        expect(user.reload.subscription_cancel_at).to be_nil
+      end
+    end
+
+    describe "#pro_ends_on" do
+      it "is the date of the scheduled cancellation" do
+        user = build(:user, subscription_cancel_at: Time.zone.local(2026, 11, 25, 12, 48))
+        expect(user.pro_ends_on).to eq(Date.new(2026, 11, 25))
+      end
+
+      context "without a scheduled cancellation" do
+        it "is nil" do
+          expect(build(:user).pro_ends_on).to be_nil
+        end
+      end
     end
   end
 

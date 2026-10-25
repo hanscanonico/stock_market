@@ -47,7 +47,11 @@ class User < ApplicationRecord
   end
 
   def cancel_stripe_data!
-    update!(stripe_subscription_id: nil, subscription_status: "canceled", plan: :free)
+    update!(stripe_subscription_id: nil, subscription_status: "canceled", subscription_cancel_at: nil, plan: :free)
+  end
+
+  def pro_ends_on
+    subscription_cancel_at&.to_date
   end
 
   include AssetIdentity

@@ -63,6 +63,26 @@ RSpec.describe "Subscription upgrade", type: :system do
         expect(page).to have_content(I18n.t("devise.registrations.edit.subscription_active"))
         expect(page).to have_button(I18n.t("devise.registrations.edit.manage_billing"))
       end
+
+      it "does not announce an end date" do
+        visit edit_user_registration_path
+        sentence_before_date = I18n.t("devise.registrations.edit.subscription_ends", date: "|").split("|").first
+        expect(page).to have_no_content(sentence_before_date.strip)
+      end
+    end
+
+    context "when signed in as a pro user who canceled for the end of the period" do
+      let(:user) { create(:user, :with_stripe, subscription_cancel_at: Time.zone.local(2026, 11, 25, 12, 48)) }
+
+      before { login_as(user, scope: :user) }
+
+      it "shows the Pro end date on the account page" do
+        visit edit_user_registration_path
+        expect(page).to have_content(I18n.t("devise.registrations.edit.subscription_active"))
+        expect(page).to have_content(
+          I18n.t("devise.registrations.edit.subscription_ends", date: I18n.l(Date.new(2026, 11, 25), format: :long))
+        )
+      end
     end
 
     context "when signed in as free user on account page" do

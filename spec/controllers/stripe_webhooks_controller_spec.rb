@@ -4,7 +4,10 @@ require "rails_helper"
 
 RSpec.describe StripeWebhooksController, type: :controller do
   describe "POST #create" do
-    let(:payload) { '{"id":"evt_test","type":"checkout.session.completed","data":{"object":{}}}' }
+    let(:livemode) { false }
+    let(:payload) do
+      { id: "evt_test", type: "checkout.session.completed", livemode: livemode, data: { object: {} } }.to_json
+    end
     let(:secret) { "whsec_test" }
 
     context "with valid signature" do
@@ -22,6 +25,39 @@ RSpec.describe StripeWebhooksController, type: :controller do
       it "enqueues StripeWebhookJob" do
         post :create, body: payload
         expect(StripeWebhookJob).to have_received(:perform_later)
+      end
+
+      context "with a live-mode event and a test API key" do
+        let(:livemode) { true }
+
+        before { allow(Stripe).to receive(:api_key).and_return("sk_test_123") }
+
+        it "acknowledges it without enqueuing" do
+          post :create, body: payload
+          expect(response).to have_http_status(:ok)
+          expect(StripeWebhookJob).not_to have_received(:perform_later)
+        end
+      end
+
+      context "with a test-mode event and a live API key" do
+        before { allow(Stripe).to receive(:api_key).and_return("sk_live_123") }
+
+        it "acknowledges it without enqueuing" do
+          post :create, body: payload
+          expect(response).to have_http_status(:ok)
+          expect(StripeWebhookJob).not_to have_received(:perform_later)
+        end
+      end
+
+      context "with a live-mode event and a live restricted key" do
+        let(:livemode) { true }
+
+        before { allow(Stripe).to receive(:api_key).and_return("rk_live_123") }
+
+        it "enqueues StripeWebhookJob" do
+          post :create, body: payload
+          expect(StripeWebhookJob).to have_received(:perform_later)
+        end
       end
     end
 

@@ -38,6 +38,7 @@ RSpec.describe "Stripe webhook ordering", type: :system do
   def subscription_deleted_event(at:)
     {
       id: "evt_deleted_#{SecureRandom.hex(4)}", type: "customer.subscription.deleted", created: at.to_i,
+      livemode: false,
       data: { object: { id: user.stripe_subscription_id, customer: user.stripe_customer_id, status: "canceled" } }
     }
   end
@@ -45,6 +46,7 @@ RSpec.describe "Stripe webhook ordering", type: :system do
   def payment_failed_event(subscription_id:, at:)
     {
       id: "evt_failed_#{SecureRandom.hex(4)}", type: "invoice.payment_failed", created: at.to_i,
+      livemode: false,
       data: { object: { id: "in_#{SecureRandom.hex(4)}", customer: user.stripe_customer_id,
                         subscription: subscription_id } }
     }

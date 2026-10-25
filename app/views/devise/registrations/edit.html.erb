@@ -54,6 +54,9 @@
 
     <% if current_user.pro? %>
       <p class="text-sm mb-3"><%= t("devise.registrations.edit.subscription_active") %></p>
+      <% if current_user.pro_ends_on %>
+        <p class="text-sm text-warning mb-3"><%= t("devise.registrations.edit.subscription_ends", date: l(current_user.pro_ends_on, format: :long)) %></p>
+      <% end %>
       <%= button_to t("devise.registrations.edit.manage_billing"), portal_subscription_path, method: :post, class: "btn btn-outline btn-sm", data: { turbo: false } %>
     <% else %>
       <p class="text-sm mb-3"><%= t("devise.registrations.edit.subscription_free") %></p>

@@ -24,15 +24,16 @@ class SubscriptionsController < ApplicationController
 
     session = Stripe::Checkout::Session.create(
       mode: "subscription",
-      customer: current_user.stripe_customer_id.presence,
       client_reference_id: current_user.id.to_s,
       line_items: [{ price: Rails.application.credentials.stripe&.dig(:price_id_monthly), quantity: 1 }],
       success_url: success_subscription_url,
-      cancel_url: cancel_subscription_url
+      cancel_url: cancel_subscription_url,
+      **checkout_customer
     )
     redirect_to session.url, allow_other_host: true
   rescue Stripe::StripeError => e
-    redirect_back fallback_location: new_subscription_path, alert: e.message
+    report_stripe_error(e)
+    redirect_back fallback_location: new_subscription_path, alert: t("subscriptions.checkout_failed")
   end
 
   def success
@@ -48,11 +49,25 @@ class SubscriptionsController < ApplicationController
     )
     redirect_to session.url, allow_other_host: true
   rescue Stripe::StripeError => e
-    Rails.logger.error("[StripePortal] #{e.class}: #{e.message}")
-    redirect_to edit_user_registration_path, alert: e.message
+    report_stripe_error(e)
+    redirect_to edit_user_registration_path, alert: t("subscriptions.portal_failed")
   end
 
   private
+
+  # Stripe rejects customer and customer_email together.
+  def checkout_customer
+    if current_user.stripe_customer_id.present?
+      { customer: current_user.stripe_customer_id }
+    else
+      { customer_email: current_user.email }
+    end
+  end
+
+  def report_stripe_error(error)
+    Rails.logger.error("[Stripe] #{action_name}: #{error.class}: #{error.message}")
+    Sentry.capture_exception(error, extra: { user_id: current_user.id })
+  end
 
   def existing_live_subscription?
     return false if current_user.stripe_customer_id.blank?

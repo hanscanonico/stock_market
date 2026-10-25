@@ -31,6 +31,22 @@ RSpec.describe Billing::SubscriptionHandlerService do
       expect(user.plan).to eq("pro")
     end
 
+    context "with a cancellation date left from a previous subscription" do
+      let(:user) { create(:user, subscription_cancel_at: 1.week.ago) }
+
+      it "clears it" do
+        event = build_event("checkout.session.completed", {
+          client_reference_id: user.id.to_s,
+          customer: "cus_123",
+          subscription: "sub_456"
+        })
+
+        described_class.call(event)
+
+        expect(user.reload.subscription_cancel_at).to be_nil
+      end
+    end
+
     context "with missing user" do
       it "does nothing" do
         event = build_event("checkout.session.completed", {
@@ -83,6 +99,40 @@ RSpec.describe Billing::SubscriptionHandlerService do
 
         expect(user).not_to receive(:sync_plan_from_stripe!)
         described_class.call(event)
+      end
+    end
+
+    context "with a cancellation scheduled for the end of the period" do
+      let(:period_end) { Time.zone.local(2026, 11, 25, 12, 48, 16) }
+
+      it "records the end date and keeps the user on Pro until then" do
+        event = build_event("customer.subscription.updated", {
+          id: user.stripe_subscription_id,
+          status: "active",
+          cancel_at: period_end.to_i
+        })
+
+        described_class.call(event)
+
+        user.reload
+        expect(user.subscription_cancel_at).to eq(period_end)
+        expect(user.plan).to eq("pro")
+      end
+    end
+
+    context "with the scheduled cancellation withdrawn" do
+      let(:user) { create(:user, :with_stripe, subscription_cancel_at: 1.month.from_now) }
+
+      it "clears the end date" do
+        event = build_event("customer.subscription.updated", {
+          id: user.stripe_subscription_id,
+          status: "active",
+          cancel_at: nil
+        })
+
+        described_class.call(event)
+
+        expect(user.reload.subscription_cancel_at).to be_nil
       end
     end
 

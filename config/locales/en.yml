@@ -98,6 +98,8 @@ en:
   subscriptions:
     already_pro: "You are already subscribed to Pro."
     already_subscribed: "You already have an active subscription. Manage it from the billing portal."
+    checkout_failed: "We couldn't start the checkout. Please try again in a moment."
+    portal_failed: "We couldn't open the billing portal. Please try again in a moment."
     new:
       title: "Choose your plan"
       subtitle: "Unlock Pro features with a simple monthly subscription."
@@ -944,6 +946,7 @@ en:
         delete_button: "Delete my account"
         subscription: "Subscription"
         subscription_active: "You are on the Pro plan."
+        subscription_ends: "Your subscription is canceled. Pro stays active until %{date}."
         subscription_free: "You are on the Free plan."
         manage_billing: "Manage billing"
     passwords:
