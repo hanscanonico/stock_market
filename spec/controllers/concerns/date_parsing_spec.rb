@@ -2,11 +2,9 @@
 
 require "rails_helper"
 
-# Test class to include the concern
 class TestDateParsingController < ApplicationController
   include DateParsing
 
-  # Expose the private method for testing
   def test_parse_date(date_string)
     parse_date(date_string)
   end

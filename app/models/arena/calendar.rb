@@ -17,7 +17,6 @@ module Arena
       end
     end
 
-    # Has the window of a round opened on +started_on+ ended by +today+?
     def period_ended?(horizon, started_on, today)
       case horizon.to_s
       when "continuous" then false # never settles

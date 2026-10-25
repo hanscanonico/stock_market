@@ -114,7 +114,6 @@ RSpec.describe Investments::SimulationComparisonService do
 
       context "when comparison has no labels" do
         it "returns main chart data" do
-          # Mock comparison result with empty chart data
           comparison_result = main_result.dup
           comparison_result[:chart_data] = { labels: [], datasets: [] }
 
@@ -127,8 +126,6 @@ RSpec.describe Investments::SimulationComparisonService do
             frequency: frequency
           ).call
 
-          # Since comparison calculation will succeed but might have empty chart data,
-          # we need to check the actual behavior
           expect(result[:chart_data]).to be_present
         end
       end
