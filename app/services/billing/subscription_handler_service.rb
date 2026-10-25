@@ -38,7 +38,8 @@ module Billing
         user.update!(
           stripe_customer_id: stripe_id(session.customer),
           stripe_subscription_id: stripe_id(session.subscription),
-          subscription_status: "active"
+          subscription_status: "active",
+          subscription_cancel_at: nil
         )
         user.sync_plan_from_stripe!
       end
@@ -50,10 +51,9 @@ module Billing
       return unless user
 
       apply_to(user) do
-        next if user.subscription_status == subscription.status
-
-        user.update!(subscription_status: subscription.status)
-        user.sync_plan_from_stripe!
+        status_changed = user.subscription_status != subscription.status
+        user.update!(subscription_status: subscription.status, subscription_cancel_at: cancel_at(subscription))
+        user.sync_plan_from_stripe! if status_changed
       end
     end
 
@@ -101,6 +101,12 @@ module Billing
 
     def event_time
       @event_time ||= Time.zone.at(@event.created)
+    end
+
+    # Stripe fills cancel_at for portal cancellations and for cancel_at_period_end alike.
+    def cancel_at(subscription)
+      timestamp = subscription[:cancel_at]
+      Time.zone.at(timestamp) if timestamp
     end
 
     # Stripe's Basil API (2025-03-31) moved the pointer under `parent`, and the account default decides

@@ -69,8 +69,9 @@ fr:
   date:
     formats:
       short: "%d/%m/%Y"
-      long: "%d %B %Y"
+      long: "%-d %B %Y"
       default: "%d/%m/%Y"
+    month_names: [~, janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
 
   datetime:
     distance_in_words:
@@ -142,6 +143,8 @@ fr:
   subscriptions:
     already_pro: "Vous êtes déjà abonné à Pro."
     already_subscribed: "Vous avez déjà un abonnement actif. Gérez-le depuis le portail de facturation."
+    checkout_failed: "Impossible de démarrer le paiement. Veuillez réessayer dans un instant."
+    portal_failed: "Impossible d'ouvrir le portail de facturation. Veuillez réessayer dans un instant."
     new:
       title: "Choisissez votre plan"
       subtitle: "Débloquez les fonctionnalités Pro avec un simple abonnement mensuel."
@@ -850,6 +853,7 @@ fr:
         delete_button: "Supprimer mon compte"
         subscription: "Abonnement"
         subscription_active: "Vous êtes sur le plan Pro."
+        subscription_ends: "Votre abonnement est annulé. Pro reste actif jusqu'au %{date}."
         subscription_free: "Vous êtes sur le plan Gratuit."
         manage_billing: "Gérer la facturation"
     passwords:
