@@ -75,7 +75,7 @@ end
 ## Background Jobs
 - **SolidQueue** (database-backed, runs inside Puma in production via `SOLID_QUEUE_IN_PUMA`)
 - Jobs in `app/jobs/`
-- **Named lanes** (`config/queue.yml`): route every job with `queue_as` — `critical` (money/time-sensitive: Stripe webhooks, Arena round opening), `notifications` (user-facing email), `arena` (heavy daily orchestration), `imports` (slow Python market-data I/O), `maintenance` (housekeeping), or `default`. A dedicated worker pool serves `critical` alone; a bulk pool serves the rest, so the import fan-out and notifications can never delay critical work (see `docs/adr/0001-market-data-freshness.md`)
+- **Named lanes** (`config/queue.yml`): route every job with `queue_as` — `critical` (money/time-sensitive: Stripe webhooks, Arena round opening, plus the `QueueLagWatchdogJob` that alerts when another lane stops draining), `notifications` (user-facing email), `arena` (heavy daily orchestration), `imports` (slow Python market-data I/O), `maintenance` (housekeeping), or `default`. A dedicated worker pool serves `critical` alone; a bulk pool serves the rest, so the import fan-out and notifications can never delay critical work (see `docs/adr/0001-market-data-freshness.md`)
 - In development, jobs run inline via `:async` adapter — no separate process needed
 
 ## Production (self-hosted, Docker Compose)
