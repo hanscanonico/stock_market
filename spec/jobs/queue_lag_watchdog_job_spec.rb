@@ -1,0 +1,94 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe QueueLagWatchdogJob do
+  include ActiveSupport::Testing::TimeHelpers
+
+  def enqueue(queue, waiting:, **attributes)
+    travel_to(waiting.ago) do
+      SolidQueue::Job.create!(queue_name: queue, class_name: "SingleAssetUpdateJob", **attributes)
+    end
+  end
+
+  before do
+    # sentry-rails' ActiveJob wrapper would call the unconfigured Sentry client once initialized? is stubbed.
+    allow_any_instance_of(described_class).to receive(:already_supported_by_sentry_integration?).and_return(true)
+    allow(Sentry).to receive(:initialized?).and_return(true)
+    allow(Sentry).to receive(:capture_message)
+  end
+
+  it "alerts on a ready imports job waiting past the imports threshold" do
+    enqueue("imports", waiting: 4.hours + 10.minutes)
+
+    described_class.perform_now
+
+    expect(Sentry).to have_received(:capture_message)
+      .with("QueueLagWatchdogJob: ready jobs stopped draining on imports",
+            level: :error, extra: { "imports" => "4 hours and 10 minutes" })
+  end
+
+  it "alerts once, listing every lagging queue" do
+    enqueue("notifications", waiting: 90.minutes)
+    enqueue("maintenance", waiting: 2.hours)
+    enqueue("maintenance", waiting: 70.minutes)
+    enqueue("default", waiting: 10.minutes)
+
+    described_class.perform_now
+
+    message = "QueueLagWatchdogJob: ready jobs stopped draining on maintenance, notifications"
+    ages = { "maintenance" => "2 hours", "notifications" => "1 hour and 30 minutes" }
+    expect(Sentry).to have_received(:capture_message).once.with(message, level: :error, extra: ages)
+  end
+
+  context "without lag" do
+    it "ignores a ready job still within its threshold" do
+      enqueue("default", waiting: 50.minutes)
+      enqueue("imports", waiting: 3.hours)
+
+      described_class.perform_now
+
+      expect(Sentry).not_to have_received(:capture_message)
+    end
+
+    it "ignores an old job scheduled for later" do
+      enqueue("imports", waiting: 6.hours, scheduled_at: 7.hours.from_now)
+      expect(SolidQueue::ScheduledExecution.count).to eq(1)
+
+      described_class.perform_now
+
+      expect(Sentry).not_to have_received(:capture_message)
+    end
+
+    it "ignores an old job blocked by a concurrency limit" do
+      SolidQueue::Semaphore.create!(key: "asset_sync/AAPL", value: 0, expires_at: 1.day.from_now)
+      enqueue("imports", waiting: 6.hours, concurrency_key: "asset_sync/AAPL")
+      expect(SolidQueue::BlockedExecution.count).to eq(1)
+
+      described_class.perform_now
+
+      expect(Sentry).not_to have_received(:capture_message)
+    end
+  end
+
+  describe "production schedule" do
+    let(:task) do
+      key, options = ActiveSupport::ConfigurationFile.parse(Rails.root.join("config/recurring.yml"))
+                                                     .fetch("production")
+                                                     .find { |_key, entry| entry["class"] == described_class.name }
+      SolidQueue::RecurringTask.from_configuration(key, **options.symbolize_keys)
+    end
+
+    it "runs every 15 minutes" do
+      start = Time.utc(2026, 10, 25, 10, 0)
+
+      expect(task).to be_valid
+      expect(task.next_time_after(start)).to eq(start + 15.minutes)
+      expect(task.next_time_after(start + 15.minutes)).to eq(start + 30.minutes)
+    end
+
+    it "runs on the critical lane" do
+      expect(task.queue_name || described_class.new.queue_name).to eq("critical")
+    end
+  end
+end
