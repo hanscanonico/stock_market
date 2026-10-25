@@ -54,5 +54,8 @@ beyond `assets.last_synced_at`. Three consequences followed:
 - A lane no worker serves is caught by `QueueLagWatchdogJob` (critical lane,
   every 15 minutes), which alerts when a ready job waits past its lane threshold
   (added after the July–September 2026 bulk-lane outage went unnoticed).
+- `MarketDataFreshnessCheckJob` (maintenance lane, hourly) alerts on stalled
+  runs, categories with no completed scheduled run in 26 hours, and scheduled
+  runs that completed with more than 20% of their assets failed.
 - Cost: one extra forked worker process (~one Rails process of RAM) on the 1GB
   machine, tunable via `JOB_CONCURRENCY` / `IMPORT_CONCURRENCY`.

@@ -79,6 +79,9 @@ production:
   queue_lag_watchdog:
     class: QueueLagWatchdogJob
     schedule: every 15 minutes
+  market_data_freshness_check:
+    class: MarketDataFreshnessCheckJob
+    schedule: every hour at minute 40
   clear_solid_queue_finished_jobs:
     command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
     queue: maintenance
