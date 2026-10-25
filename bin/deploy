@@ -24,7 +24,6 @@ if [ "${1:-}" != "--no-pull" ]; then
 fi
 
 docker compose build app
-# Mirror the old Fly release command.
 docker compose run --rm app bin/rails db:migrate db:setup_solid
 docker compose up -d
 
