@@ -1,16 +1,16 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
+  # See LocalizedPath.url_options; this covers url_helpers used outside controllers and mailers.
+  default_url_options path_params: { locale: nil }
+
   devise_for :users
 
   mount ActionCable.server => "/cable"
 
   # Use /instruments instead of /assets to avoid conflict with asset pipeline
-  resources :instruments, controller: "assets", only: [:index, :show], param: :symbol,
-                          constraints: { symbol: %r{[^/]+} } do
+  resources :instruments, controller: "assets", only: [], param: :symbol, constraints: { symbol: %r{[^/]+} } do
     member do
-      get "indicators/:kind", to: "assets#indicator", as: :indicator,
-                              constraints: ->(req) { IndicatorConfig::REGISTRY.key?(req.params[:kind]&.to_sym) }
       post   "chart_preference/indicators",       to: "user_chart_preferences#add_indicator",
                                                   as: :chart_preference_add_indicator
       patch  "chart_preference/indicators/:kind", to: "user_chart_preferences#update_params",    as: :chart_preference_update_params,
@@ -35,8 +35,19 @@ Rails.application.routes.draw do
   namespace :arena, path: "alpha-arena" do
     resources :agents, only: %i[index new create destroy]
   end
-  get "alpha-arena",       to: "arena#index", as: :alpha_arena
-  get "alpha-arena/:slug", to: "arena#show",  as: :alpha_arena_agent
+
+  # Public pages get a French twin under /fr. "en" is the unprefixed default, so /en is not a route.
+  scope "(:locale)", locale: /fr/ do
+    resources :instruments, controller: "assets", only: %i[index show], param: :symbol,
+                            constraints: { symbol: %r{[^/]+} } do
+      get "indicators/:kind", to: "assets#indicator", as: :indicator, on: :member,
+                              constraints: ->(req) { IndicatorConfig::REGISTRY.key?(req.params[:kind]&.to_sym) }
+    end
+    get "alpha-arena",       to: "arena#index", as: :alpha_arena
+    get "alpha-arena/:slug", to: "arena#show",  as: :alpha_arena_agent
+    get "subscription/new",  to: "subscriptions#new", as: :new_subscription
+    root "assets#index"
+  end
   resources :indicator_alerts, only: %i[index new create destroy] do
     collection do
       get :asset_options
@@ -68,7 +79,7 @@ Rails.application.routes.draw do
 
   post "locale", to: "locale#update", as: :switch_locale
 
-  resource :subscription, only: [:new, :create], controller: "subscriptions" do
+  resource :subscription, only: [:create], controller: "subscriptions" do
     get  :success
     get  :cancel
     post :portal, on: :collection
@@ -77,6 +88,4 @@ Rails.application.routes.draw do
   post "stripe/webhooks", to: "stripe_webhooks#create", as: :stripe_webhooks
 
   get "support", to: "pages#support", as: :support
-
-  root "assets#index"
 end

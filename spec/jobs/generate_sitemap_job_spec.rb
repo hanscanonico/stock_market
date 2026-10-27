@@ -46,6 +46,24 @@ RSpec.describe GenerateSitemapJob, type: :job do
       expect(xml).to include("https://vantage-ledger.com/instruments/MSFT")
     end
 
+    it "lists the French twin of each localized page with hreflang alternates" do
+      described_class.perform_now
+
+      doc = Nokogiri::XML(sitemap_path.read)
+      ns = { "s" => "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml" => "http://www.w3.org/1999/xhtml" }
+      alternates = lambda do |loc|
+        doc.xpath("//s:url[s:loc='#{loc}']/xhtml:link[@rel='alternate']", ns).to_h { |l| [l["hreflang"], l["href"]] }
+      end
+      cluster = { "en" => "https://vantage-ledger.com/instruments/AAPL",
+                  "fr" => "https://vantage-ledger.com/fr/instruments/AAPL",
+                  "x-default" => "https://vantage-ledger.com/instruments/AAPL" }
+
+      expect(alternates.call("https://vantage-ledger.com/instruments/AAPL")).to eq(cluster)
+      expect(alternates.call("https://vantage-ledger.com/fr/instruments/AAPL")).to eq(cluster)
+      expect(alternates.call("https://vantage-ledger.com/fr")).to include("en" => "https://vantage-ledger.com/")
+      expect(doc.xpath("//s:url[s:loc='https://vantage-ledger.com/articles']/xhtml:link", ns)).to be_empty
+    end
+
     it "generates valid XML with urlset root" do
       described_class.perform_now
 

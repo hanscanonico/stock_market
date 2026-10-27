@@ -175,6 +175,7 @@ en:
       back: "← Back to Assets"
       about:
         title: "About %{name}"
+        title_elided: "About %{name}"
         disclaimer: "AI-generated summary. May contain inaccuracies. Not investment advice."
       symbol_label: "Symbol:"
       data_points: "Data Points:"
@@ -587,6 +588,7 @@ en:
     tagline: "Your companion for financial markets"
     copyright: "© %{year} VantageLedger. All rights reserved."
     support: "Support"
+    alternate_locale: "Version française"
 
   support:
     title: "Need help?"

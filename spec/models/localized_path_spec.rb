@@ -1,0 +1,28 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe LocalizedPath do
+  describe ".for" do
+    it "prefixes French paths" do
+      expect(described_class.for("/instruments/CL%3DF", :fr)).to eq("/fr/instruments/CL%3DF")
+    end
+
+    it "maps the English root to /fr" do
+      expect(described_class.for("/", :fr)).to eq("/fr")
+    end
+
+    it "strips the prefix for English" do
+      expect(described_class.for("/fr/alpha-arena", :en)).to eq("/alpha-arena")
+      expect(described_class.for("/fr", :en)).to eq("/")
+    end
+
+    it "leaves an already French path unchanged" do
+      expect(described_class.for("/fr/instruments", :fr)).to eq("/fr/instruments")
+    end
+
+    it "does not mistake a path merely starting with fr for a prefix" do
+      expect(described_class.for("/fresh", :en)).to eq("/fresh")
+    end
+  end
+end
