@@ -6,15 +6,10 @@ RSpec.describe Maintenance::RetentionJob do
   include ActiveSupport::Testing::TimeHelpers
 
   describe "stripe_events" do
-    def ledger_row(resolved_at, event_created_at: resolved_at)
-      StripeEvent.create!(stripe_event_id: "evt_#{SecureRandom.hex(6)}", event_type: "invoice.payment_failed",
-                          event_created_at: event_created_at, created_at: resolved_at)
-    end
-
     before { freeze_time }
 
     it "keeps a row resolved just inside 90 days" do
-      row = ledger_row(90.days.ago + 1.second)
+      row = create(:stripe_event, created_at: 90.days.ago + 1.second)
 
       described_class.perform_now
 
@@ -22,7 +17,7 @@ RSpec.describe Maintenance::RetentionJob do
     end
 
     it "deletes a row resolved just outside 90 days" do
-      row = ledger_row(90.days.ago - 1.second)
+      row = create(:stripe_event, created_at: 90.days.ago - 1.second)
 
       described_class.perform_now
 
@@ -31,7 +26,7 @@ RSpec.describe Maintenance::RetentionJob do
 
     context "with an old event first delivered recently" do
       it "keeps the row until it has aged out itself" do
-        row = ledger_row(1.day.ago, event_created_at: 1.year.ago)
+        row = create(:stripe_event, created_at: 1.day.ago, event_created_at: 1.year.ago)
 
         described_class.perform_now
 
