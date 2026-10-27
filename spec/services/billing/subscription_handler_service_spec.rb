@@ -301,6 +301,24 @@ RSpec.describe Billing::SubscriptionHandlerService do
       expect(user.reload.subscription_status).to eq("canceled")
     end
 
+    context "with the ledger row pruned by the retention sweep" do
+      include ActiveSupport::Testing::TimeHelpers
+
+      it "still refuses the old event through the user's newer watermark" do
+        old_event = build_event(
+          "customer.subscription.updated", { id: user.stripe_subscription_id, status: "active" },
+          created: 100.days.ago
+        )
+        travel_to(100.days.ago) { described_class.call(old_event) }
+        described_class.call(build_event("customer.subscription.updated",
+                                         { id: user.stripe_subscription_id, status: "unpaid" }))
+        Maintenance::RetentionJob.perform_now
+
+        expect(StripeEvent.exists?(stripe_event_id: old_event.id)).to be(false)
+        expect { described_class.call(old_event) }.not_to(change { user.reload.attributes })
+      end
+    end
+
     context "with a handler that raises" do
       it "rolls the ledger claim back with the transaction" do
         event = build_event("customer.subscription.deleted", { id: user.stripe_subscription_id })
