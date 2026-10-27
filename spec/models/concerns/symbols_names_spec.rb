@@ -133,6 +133,23 @@ RSpec.describe SymbolsNames do
     end
   end
 
+  describe "USD conversion coverage" do
+    let(:asset_currencies) do
+      Asset::NAMES_MODULES.values.flat_map { |mod| mod::NAMES.values.filter_map { |data| data[:currency] } }.uniq
+    end
+    let(:currencies_with_usd_pair) do
+      SymbolsNames::ForeignExchangeNames::NAMES.values.filter_map do |pair|
+        currencies = pair.values_at(:base_currency, :quote_currency)
+        (currencies - ["USD"]).first if currencies.include?("USD")
+      end
+    end
+
+    # Currencies::ConverterService.spot_rate only reads direct pairs; Arena skips any asset it cannot price in USD.
+    it "declares a direct USD pair for every asset currency" do
+      expect(asset_currencies - ["USD"] - currencies_with_usd_pair).to be_empty
+    end
+  end
+
   describe "constants" do
     it "defines StockNames::NAMES" do
       expect(SymbolsNames::StockNames::NAMES).to be_a(Hash)

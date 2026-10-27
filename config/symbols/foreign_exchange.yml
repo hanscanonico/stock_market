@@ -135,6 +135,10 @@ USDRUB=X:
   name: US Dollar vs Russian Ruble
   base_currency: USD
   quote_currency: RUB
+USDSEK=X:
+  name: US Dollar vs Swedish Krona
+  base_currency: USD
+  quote_currency: SEK
 USDSGD=X:
   name: US Dollar vs Singapore Dollar
   base_currency: USD
@@ -143,6 +147,10 @@ USDTRY=X:
   name: US Dollar vs Turkish Lira
   base_currency: USD
   quote_currency: TRY
+USDTWD=X:
+  name: US Dollar vs New Taiwan Dollar
+  base_currency: USD
+  quote_currency: TWD
 USDZAR=X:
   name: US Dollar vs South African Rand
   base_currency: USD
