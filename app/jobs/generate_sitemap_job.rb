@@ -38,16 +38,15 @@ class GenerateSitemapJob < ApplicationJob
       end
 
       symbols.each do |symbol|
-        add_localized_urls(builder, "/instruments/#{encode_path_segment(symbol)}", priority: "0.6",
-                                                                                   changefreq: "weekly")
+        path = "/instruments/#{encode_path_segment(symbol)}"
+        add_localized_urls(builder, path, priority: "0.6", changefreq: "weekly")
       end
     end
     builder.target!
   end
 
   def add_localized_urls(builder, path, priority:, changefreq:)
-    alternates = I18n.available_locales.to_h { |locale| [locale.to_s, "#{SITE_URL}#{LocalizedPath.for(path, locale)}"] }
-    alternates["x-default"] = alternates.fetch(I18n.default_locale.to_s)
+    alternates = LocalizedPath.alternates(path, SITE_URL)
     I18n.available_locales.each do |locale|
       add_url(builder, alternates.fetch(locale.to_s), priority:, changefreq:, alternates:)
     end

@@ -97,6 +97,20 @@ RSpec.describe "Localized French URLs", type: :request do
     end
   end
 
+  describe "a locale query parameter" do
+    it "cannot switch an English URL to French" do
+      get "/alpha-arena?locale=fr"
+
+      expect(html.at_css("html")["lang"]).to eq("en")
+    end
+
+    it "ignores an unsupported locale" do
+      get "/alpha-arena?locale=de"
+
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
   describe "other localized public pages" do
     it "serves the French home page" do
       get "/fr"

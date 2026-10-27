@@ -32,9 +32,8 @@ class ApplicationController < ActionController::Base
     I18n.with_locale(request_locale, &)
   end
 
-  # Public pages carry their language in the URL so crawlers can index each one; no prefix means English.
   def request_locale
-    return params[:locale]&.to_sym || I18n.default_locale if helpers.localized_route?
+    return request.path_parameters[:locale]&.to_sym || I18n.default_locale if LocalizedPath.route?(request)
 
     locale = (session[:locale]&.to_sym if user_signed_in?) || locale_from_browser
     I18n.available_locales.include?(locale) ? locale : I18n.default_locale

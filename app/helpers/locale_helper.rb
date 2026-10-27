@@ -4,7 +4,7 @@ module LocaleHelper
   OG_LOCALES = { en: "en_US", fr: "fr_FR" }.freeze
 
   def localized_route?
-    request.route_uri_pattern.to_s.include?(":locale)")
+    LocalizedPath.route?(request)
   end
 
   def alternate_locale

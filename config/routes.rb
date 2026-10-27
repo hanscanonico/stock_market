@@ -36,7 +36,7 @@ Rails.application.routes.draw do
     resources :agents, only: %i[index new create destroy]
   end
 
-  # Public pages get a French twin under /fr. "en" is the unprefixed default, so /en is not a route.
+  # English stays unprefixed, so /en is deliberately not a route.
   scope "(:locale)", locale: /fr/ do
     resources :instruments, controller: "assets", only: %i[index show], param: :symbol,
                             constraints: { symbol: %r{[^/]+} } do

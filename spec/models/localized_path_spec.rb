@@ -25,4 +25,14 @@ RSpec.describe LocalizedPath do
       expect(described_class.for("/fresh", :en)).to eq("/fresh")
     end
   end
+
+  describe ".alternates" do
+    it "maps each locale and x-default to an absolute URL" do
+      expect(described_class.alternates("/fr/instruments/AAPL", "https://vantage-ledger.com")).to eq(
+        "en" => "https://vantage-ledger.com/instruments/AAPL",
+        "fr" => "https://vantage-ledger.com/fr/instruments/AAPL",
+        "x-default" => "https://vantage-ledger.com/instruments/AAPL"
+      )
+    end
+  end
 end

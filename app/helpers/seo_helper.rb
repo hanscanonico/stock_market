@@ -35,11 +35,9 @@ module SeoHelper
   end
 
   def locale_alternate_tags(canonical_url)
-    path = URI(canonical_url).path
-    hrefs = I18n.available_locales.index_with { |locale| URI.join(canonical_url, LocalizedPath.for(path, locale)).to_s }
+    alternates = LocalizedPath.alternates(URI(canonical_url).path, canonical_url)
     [
-      *hrefs.map { |locale, href| tag.link(rel: "alternate", hreflang: locale, href: href) },
-      tag.link(rel: "alternate", hreflang: "x-default", href: hrefs.fetch(I18n.default_locale)),
+      *alternates.map { |hreflang, href| tag.link(rel: "alternate", hreflang: hreflang, href: href) },
       tag.meta(property: "og:locale:alternate", content: OG_LOCALES.fetch(alternate_locale))
     ]
   end
