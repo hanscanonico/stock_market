@@ -57,7 +57,7 @@ DAX:
   name: NYSE Composite
   currency: USD
 "^OMXSPI":
-  name: OMX Stockholm 30
+  name: OMX Stockholm All-Share
   currency: SEK
 "^RUT":
   name: Russell 2000
