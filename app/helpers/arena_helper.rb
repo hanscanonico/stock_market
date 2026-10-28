@@ -6,4 +6,8 @@ module ArenaHelper
 
     value.negative? ? "text-error" : "text-success"
   end
+
+  def arena_decision_badge_class(decision)
+    decision.status_succeeded? ? "badge-success" : "badge-error"
+  end
 end

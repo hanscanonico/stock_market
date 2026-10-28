@@ -15,7 +15,7 @@ module Arena
     attr_reader :agent
 
     def strategy_options
-      Arena::StrategyRegistry::REGISTRY.map { |key, entry| [entry.label, key.to_s] }
+      Arena::StrategyRegistry.user_selectable.map { |key, entry| [entry.label, key.to_s] }
     end
 
     def horizon_options
@@ -42,7 +42,7 @@ module Arena
 
     # [[strategy_key, label, [param,...]], ...] for rendering one input group per strategy.
     def strategies_with_params
-      Arena::StrategyRegistry::REGISTRY.map do |key, entry|
+      Arena::StrategyRegistry.user_selectable.map do |key, entry|
         [key.to_s, entry.label, params_for(key.to_s)]
       end
     end

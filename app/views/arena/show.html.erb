@@ -126,4 +126,8 @@
   <% else %>
     <p class="text-muted"><%= t("arena.empty") %></p>
   <% end %>
+
+  <% if @agent_page.decision_log? %>
+    <%= render "decision_log", agent_page: @agent_page %>
+  <% end %>
 </div>

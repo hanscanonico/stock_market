@@ -5,8 +5,9 @@ module Arena
     # Pure: { asset => ascending Assets::Value rows } and an as-of date in, a best-first
     # [{ asset:, score: }] ranking out. The engine applies top_n.
     class Base
-      def initialize(config:)
+      def initialize(config:, agent: nil)
         @config = config
+        @agent = agent
       end
 
       def top_n

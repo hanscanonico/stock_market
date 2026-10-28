@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module Arena
-  # Runs after the asset price refresh (docs/adr/0003-arena-execution-settlement.md).
+  # Runs after the asset price refresh (docs/adr/0003-arena-execution-settlement.md). Claude agents decide first,
+  # outside any round lock (docs/adr/0005-claude-arena-decisions.md).
   class DailyJob < ApplicationJob
     queue_as :arena
 
@@ -9,11 +10,20 @@ module Arena
       today = Assets::Value.maximum(:date)
       return if today.nil?
 
+      request_claude_decisions(today)
       Arena::Agent.active.find_each { |agent| advance(agent, today) }
       rank_settled_cohorts
     end
 
     private
+
+    def request_claude_decisions(today)
+      Arena::Agent.active.where(strategy_key: Arena::StrategyRegistry.claude_keys).find_each do |agent|
+        Arena::ClaudeDecisionService.call(agent: agent, as_of: today) if agent.trades_on?(today)
+      rescue StandardError => e
+        report(e, agent, today)
+      end
+    end
 
     def advance(agent, today)
       round = agent.current_round
@@ -29,11 +39,15 @@ module Arena
         SnapshotService.call(round: round, on: today)
       end
     rescue StandardError => e
-      Rails.logger.error("Arena::DailyJob agent=#{agent.id} (#{agent.slug}) failed: #{e.message}")
-      if Sentry.initialized?
-        Sentry.capture_exception(e, extra: { agent_id: agent.id, agent_slug: agent.slug, horizon: agent.horizon,
-                                             date: today.to_s })
-      end
+      report(e, agent, today)
+    end
+
+    def report(error, agent, today)
+      Rails.logger.error("Arena::DailyJob agent=#{agent.id} (#{agent.slug}) failed: #{error.message}")
+      return unless Sentry.initialized?
+
+      Sentry.capture_exception(error, extra: { agent_id: agent.id, agent_slug: agent.slug, horizon: agent.horizon,
+                                               date: today.to_s })
     end
 
     def open_round(agent, today)

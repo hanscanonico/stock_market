@@ -11,6 +11,8 @@ module Arena
     belongs_to :user, optional: true
     has_many :rounds, class_name: "Arena::Round", foreign_key: :arena_agent_id,
                       inverse_of: :agent, dependent: :destroy
+    has_many :decisions, class_name: "Arena::Decision", foreign_key: :arena_agent_id,
+                         inverse_of: :agent, dependent: :delete_all
 
     enum :horizon, ALL_HORIZONS.index_with { |h| h }, prefix: true
 
@@ -21,6 +23,7 @@ module Arena
     validates :slug, uniqueness: true
     validates :strategy_key, inclusion: { in: Arena::StrategyRegistry.keys }
     validate :horizon_matches_visibility
+    validate :strategy_selectable_by_user, if: :user_id?
     validate :within_agent_limit, on: :create, if: :user_id?
 
     before_validation :assign_slug, on: :create, if: -> { slug.blank? && name.present? }
@@ -37,6 +40,15 @@ module Arena
 
     def current_round
       rounds.find_by(status: "open")
+    end
+
+    def opens_round_on?(date)
+      round = current_round
+      round.nil? || Arena::Calendar.period_ended?(horizon, round.started_on, date)
+    end
+
+    def trades_on?(date)
+      opens_round_on?(date) || Arena::Calendar.rebalance_due?(horizon, current_round.started_on, date)
     end
 
     def wins
@@ -84,6 +96,13 @@ module Arena
                 horizon == CONTINUOUS
               end
       errors.add(:horizon, :invalid) unless valid
+    end
+
+    def strategy_selectable_by_user
+      return unless Arena::StrategyRegistry.keys.include?(strategy_key)
+      return unless Arena::StrategyRegistry.fetch(strategy_key).house_only
+
+      errors.add(:strategy_key, :inclusion)
     end
 
     def within_agent_limit

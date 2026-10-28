@@ -10,7 +10,7 @@ module Arena
         scored = values_by_asset.filter_map do |asset, values|
           next if values.size < lookback + 1
 
-          vol = volatility(values.last(lookback + 1).map(&:close))
+          vol = self.class.volatility(values.last(lookback + 1).map(&:close))
           next if vol.nil?
 
           { asset: asset, score: -vol } # lowest volatility = best
@@ -18,10 +18,8 @@ module Arena
         scored.sort_by { |pick| -pick[:score] }
       end
 
-      private
-
-      # Standard deviation of daily returns over the window, or nil if not computable.
-      def volatility(closes)
+      # Population standard deviation of daily returns over the window, or nil if not computable.
+      def self.volatility(closes)
         returns = closes.each_cons(2).map { |prev, curr| prev.zero? ? 0 : (curr - prev) / prev }
         return if returns.empty?
 

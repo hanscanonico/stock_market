@@ -5,7 +5,8 @@ module Arena
   module StrategyRegistry
     # +params+ ({ key => { min:, max:, default: } }) drives both the creation form and config validation.
     # +universe_category+ is fixed per strategy, not user-tunable, and stamped into the config at creation.
-    Entry = Struct.new(:key, :klass, :defaults, :label, :params, :universe_category, keyword_init: true)
+    Entry = Struct.new(:key, :klass, :defaults, :label, :params, :universe_category, :house_only,
+                       keyword_init: true)
 
     REGISTRY = {
       oversold_rsi: Entry.new(
@@ -80,11 +81,35 @@ module Arena
           top_n: { min: 1, max: 10, default: 5 },
           lookback: { min: 5, max: 90, default: 30 }
         }
+      ),
+      claude_haiku: Entry.new(
+        key: :claude_haiku, klass: Arena::Strategies::ClaudeHaiku,
+        defaults: { top_n: 5, model: "claude-haiku-5-5" }, label: "Claude Haiku",
+        params: {}, house_only: true
+      ),
+      claude_sonnet: Entry.new(
+        key: :claude_sonnet, klass: Arena::Strategies::ClaudeSonnet,
+        defaults: { top_n: 5, model: "claude-sonnet-5-5" }, label: "Claude Sonnet",
+        params: {}, house_only: true
+      ),
+      claude_opus: Entry.new(
+        key: :claude_opus, klass: Arena::Strategies::ClaudeOpus,
+        defaults: { top_n: 5, model: "claude-opus-5-5" }, label: "Claude Opus",
+        params: {}, house_only: true
       )
     }.freeze
 
     def self.keys
       REGISTRY.keys.map(&:to_s)
+    end
+
+    # house_only entries spend the owner's API budget.
+    def self.user_selectable
+      REGISTRY.reject { |_key, entry| entry.house_only }
+    end
+
+    def self.claude_keys
+      REGISTRY.select { |_key, entry| entry.klass <= Arena::Strategies::Claude }.keys.map(&:to_s)
     end
 
     def self.fetch(key)
@@ -93,7 +118,7 @@ module Arena
 
     def self.build(agent)
       entry = fetch(agent.strategy_key)
-      entry.klass.new(config: entry.defaults.merge(agent.config.symbolize_keys))
+      entry.klass.new(config: entry.defaults.merge(agent.config.symbolize_keys), agent: agent)
     end
 
     def self.label_for(key)

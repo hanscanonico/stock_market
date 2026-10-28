@@ -83,4 +83,59 @@ RSpec.describe Arena::DailyJob do
       expect(healthy_agent.reload.current_round).to be_present
     end
   end
+
+  describe "Claude decision pre-pass" do
+    before do
+      3.times { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }
+      allow(Arena::ClaudeDecisionService).to receive(:call)
+    end
+
+    it "requests a decision for each Claude agent that opens a round today, before it trades" do
+      claude = create(:arena_agent, strategy_key: "claude_sonnet", horizon: "day")
+      create(:arena_agent, strategy_key: "momentum_5d", horizon: "day")
+      calls = []
+      allow(Arena::ClaudeDecisionService).to receive(:call) { |agent:, as_of:| calls << [:decide, agent, as_of] }
+      allow(Arena::RoundOpeningService).to receive(:call).and_wrap_original do |original, agent:, on:|
+        calls << [:open, agent, on]
+        original.call(agent: agent, on: on)
+      end
+
+      described_class.perform_now
+
+      expect(calls.select { |call| call.second == claude }).to eq([[:decide, claude, day1], [:open, claude, day1]])
+      expect(calls.count { |call| call.first == :decide }).to eq(1)
+    end
+
+    it "skips a Claude agent whose round neither opens nor rebalances today" do
+      claude = create(:arena_agent, strategy_key: "claude_opus", horizon: "week")
+      create(:arena_round, agent: claude, started_on: day1, ends_on: day1.end_of_week)
+
+      described_class.perform_now
+
+      expect(Arena::ClaudeDecisionService).not_to have_received(:call)
+    end
+
+    it "requests a decision for a Claude agent due to rebalance" do
+      claude = create(:arena_agent, strategy_key: "claude_opus", horizon: "year")
+      create(:arena_round, agent: claude, started_on: day1 - 1, ends_on: (day1 - 1).end_of_year)
+
+      described_class.perform_now
+
+      expect(Arena::ClaudeDecisionService).to have_received(:call).with(agent: claude, as_of: day1)
+    end
+
+    context "when one agent's request raises" do
+      it "still requests the others and runs every agent's turn" do
+        failing = create(:arena_agent, strategy_key: "claude_haiku", horizon: "day")
+        healthy = create(:arena_agent, strategy_key: "claude_opus", horizon: "day")
+        allow(Arena::ClaudeDecisionService).to receive(:call).with(agent: failing, as_of: day1)
+                                                             .and_raise(RuntimeError, "boom")
+
+        described_class.perform_now
+
+        expect(Arena::ClaudeDecisionService).to have_received(:call).with(agent: healthy, as_of: day1)
+        expect([failing.reload.current_round, healthy.reload.current_round]).to all(be_present)
+      end
+    end
+  end
 end
