@@ -107,7 +107,7 @@
 
   <% if @show.about_paragraphs.any? %>
     <section class="asset-about" aria-labelledby="asset-about-title">
-      <h2 id="asset-about-title" class="asset-about-title"><%= t("assets.show.about.title", name: @show.asset.processed_name) %></h2>
+      <h2 id="asset-about-title" class="asset-about-title"><%= @show.about_title %></h2>
       <div class="asset-about-body">
         <% @show.about_paragraphs.each do |paragraph| %>
           <p><%= paragraph %></p>

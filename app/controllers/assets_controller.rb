@@ -55,12 +55,12 @@ class AssetsController < ApplicationController
   # still shows the raw symbol segment (also for nested paths like indicators).
   def redirect_encoded_symbol
     canonical_symbol = encode_path_segment(params[:symbol])
-    parts = request.path.split("/", 4) # ["", "instruments", SYMBOL, "rest"] or shorter
+    parts = LocalizedPath.for(request.path, :en).split("/", 4) # ["", "instruments", SYMBOL, "rest"] or shorter
     return if parts[2] == canonical_symbol
 
     # Rebuilt from segments, not String#sub — a symbol may contain regex metacharacters.
     parts[2] = canonical_symbol
-    corrected_path = parts.join("/")
+    corrected_path = LocalizedPath.for(parts.join("/"), I18n.locale)
     target = request.query_string.present? ? "#{corrected_path}?#{request.query_string}" : corrected_path
     # Rails' redirect validation normalises %5E→^ then rejects it. Not an open redirect: the target is
     # built only from request.path segments.

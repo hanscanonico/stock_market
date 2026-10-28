@@ -10,6 +10,10 @@ class ApplicationController < ActionController::Base
   before_action :set_sentry_user
   around_action :switch_locale
 
+  def default_url_options
+    LocalizedPath.url_options
+  end
+
   private
 
   def set_sentry_user
@@ -25,13 +29,14 @@ class ApplicationController < ActionController::Base
   end
 
   def switch_locale(&)
-    locale = if user_signed_in?
-               session[:locale]&.to_sym || locale_from_browser
-             else
-               locale_from_browser
-             end
-    locale = I18n.default_locale unless I18n.available_locales.include?(locale)
-    I18n.with_locale(locale, &)
+    I18n.with_locale(request_locale, &)
+  end
+
+  def request_locale
+    return request.path_parameters[:locale]&.to_sym || I18n.default_locale if LocalizedPath.route?(request)
+
+    locale = (session[:locale]&.to_sym if user_signed_in?) || locale_from_browser
+    I18n.available_locales.include?(locale) ? locale : I18n.default_locale
   end
 
   def locale_from_browser

@@ -3,6 +3,7 @@ Allow: /
 Disallow: /admin/
 Disallow: /users/
 Disallow: /subscription
+Disallow: /fr/subscription
 Disallow: /stripe/
 Disallow: /cable
 Disallow: /up
@@ -12,6 +13,7 @@ Disallow: /*&search=
 Disallow: /*?items=
 Disallow: /*&items=
 Disallow: /instruments/*/indicators
+Disallow: /fr/instruments/*/indicators
 Disallow: /*?start_date=
 Disallow: /*&start_date=
 Disallow: /*?end_date=

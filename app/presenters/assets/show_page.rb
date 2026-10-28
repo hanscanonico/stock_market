@@ -6,6 +6,7 @@ module Assets
     include CachedRead
 
     SEO_DESCRIPTION_LENGTH = 155
+    ELIDING_INITIAL = /\A[aeiouhàâäéèêëîïôöùûü]/i # French "de" → "d'" before a vowel or mute h
 
     def self.build(params:, ability:)
       new(params: params, ability: ability)
@@ -31,6 +32,12 @@ module Assets
       return @about_text if defined?(@about_text)
 
       @about_text = asset.description_for(I18n.locale)&.body
+    end
+
+    def about_title
+      name = asset.processed_name
+      key = name.match?(ELIDING_INITIAL) ? "assets.show.about.title_elided" : "assets.show.about.title"
+      I18n.t(key, name: name)
     end
 
     def about_paragraphs

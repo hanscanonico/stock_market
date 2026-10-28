@@ -6,6 +6,7 @@ RSpec.describe SeoHelper, type: :helper do
   describe "#set_seo" do
     before do
       allow(helper.request).to receive(:original_url).and_return("https://vantage-ledger.com/instruments?page=2")
+      allow(helper.request).to receive(:route_uri_pattern).and_return("/screeners(.:format)")
     end
 
     it "sets the page title with site name suffix" do
@@ -68,6 +69,44 @@ RSpec.describe SeoHelper, type: :helper do
       expect(head).to include('name="twitter:title"')
       expect(head).to include('name="twitter:description"')
       expect(head).to include('name="twitter:image"')
+    end
+
+    it "declares the Open Graph locale" do
+      helper.set_seo(title: "My Page", description: "A description")
+
+      expect(helper.content_for(:head)).to include('<meta property="og:locale" content="en_US">')
+    end
+
+    it "renders no hreflang alternates on a page without a French twin" do
+      helper.set_seo(title: "My Page", description: "A description")
+
+      expect(helper.content_for(:head)).not_to include("hreflang")
+    end
+
+    context "on a localized route" do
+      before { allow(helper.request).to receive(:route_uri_pattern).and_return("/(:locale)(.:format)") }
+
+      it "derives the hreflang cluster from the canonical" do
+        helper.set_seo(title: "Home", description: "A description", canonical: "https://vantage-ledger.com/")
+
+        head = helper.content_for(:head)
+        expect(head).to include('<link rel="alternate" hreflang="en" href="https://vantage-ledger.com/">')
+        expect(head).to include('<link rel="alternate" hreflang="fr" href="https://vantage-ledger.com/fr">')
+        expect(head).to include('<link rel="alternate" hreflang="x-default" href="https://vantage-ledger.com/">')
+        expect(head).to include('<meta property="og:locale:alternate" content="fr_FR">')
+      end
+
+      it "renders French alternates from a French canonical" do
+        I18n.with_locale(:fr) do
+          helper.set_seo(title: "Accueil", description: "Une description", canonical: "https://vantage-ledger.com/fr/alpha-arena")
+        end
+
+        head = helper.content_for(:head)
+        expect(head).to include('<link rel="alternate" hreflang="en" href="https://vantage-ledger.com/alpha-arena">')
+        expect(head).to include('<link rel="alternate" hreflang="fr" href="https://vantage-ledger.com/fr/alpha-arena">')
+        expect(head).to include('<meta property="og:locale" content="fr_FR">')
+        expect(head).to include('<meta property="og:locale:alternate" content="en_US">')
+      end
     end
 
     it "does not render noindex by default" do

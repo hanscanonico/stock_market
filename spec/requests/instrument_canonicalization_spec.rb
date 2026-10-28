@@ -26,6 +26,19 @@ RSpec.describe "Instrument URL canonicalization", type: :request do
     end
   end
 
+  context "with a French locale prefix" do
+    it "redirects to the canonical French path" do
+      get "/fr/instruments/CL%3DF/indicators/rsi"
+      expect(response).to have_http_status(:moved_permanently)
+      expect(response.location).to end_with("/fr/instruments/CL=F/indicators/rsi")
+    end
+
+    it "does not redirect the canonical French path" do
+      get "/fr/instruments/CL=F"
+      expect(response).to have_http_status(:success)
+    end
+  end
+
   context "with ^ encoded as %5E" do
     it "does not redirect (canonical form already uses %5E)" do
       get "/instruments/%5EGSPC"

@@ -36,18 +36,31 @@ RSpec.describe "Asset AI descriptions", type: :system do
                                visible: :all)
     end
 
-    context "with a French browser" do
+    it "shows the French description on the French URL" do
+      visit instrument_path(stock.symbol, locale: :fr)
+
+      within(".asset-about") do
+        expect(page).to have_css("h2", text: "À propos d'Apple Inc.")
+        expect(page).to have_text("Apple conçoit des téléphones et des ordinateurs.")
+        expect(page).to have_text(I18n.t("assets.show.about.disclaimer", locale: :fr))
+        expect(page).to have_no_text("Apple designs phones")
+      end
+    end
+
+    context "with a French browser on the English URL" do
       before { page.driver.header("Accept-Language", "fr-FR,fr;q=0.9") }
 
-      it "shows the French description" do
+      it "stays in English and offers the French version" do
         visit instrument_path(stock.symbol)
 
-        within(".asset-about") do
-          expect(page).to have_css("h2", text: "À propos de Apple Inc.")
-          expect(page).to have_text("Apple conçoit des téléphones et des ordinateurs.")
-          expect(page).to have_text(I18n.t("assets.show.about.disclaimer", locale: :fr))
-          expect(page).to have_no_text("Apple designs phones")
-        end
+        expect(page).to have_css(".asset-about h2", text: "About Apple Inc.")
+        click_link "Version française"
+
+        expect(page).to have_current_path("/fr/instruments/AAPL")
+        expect(page).to have_css(".asset-about h2", text: "À propos d'Apple Inc.")
+        click_link "English version"
+
+        expect(page).to have_current_path("/instruments/AAPL")
       end
     end
   end

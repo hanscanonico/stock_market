@@ -14,8 +14,24 @@ RSpec.describe "Locale", type: :system do
 
     it "uses browser Accept-Language header" do
       page.driver.header("Accept-Language", "fr-FR,fr;q=0.9")
-      visit root_path
+      visit screeners_path
       expect(page).to have_text(I18n.t("nav.assets", locale: :fr))
+    end
+
+    it "keeps an unprefixed public page in English for French browsers" do
+      page.driver.header("Accept-Language", "fr-FR,fr;q=0.9")
+      visit root_path
+      expect(page).to have_current_path("/")
+      expect(page).to have_text(I18n.t("nav.assets", locale: :en))
+      expect(page).to have_link("Version française", href: "/fr")
+    end
+
+    it "switches a public page to French through its URL" do
+      visit root_path
+      click_link "Version française"
+      expect(page).to have_current_path("/fr")
+      expect(page).to have_css('html[lang="fr"]', visible: :all)
+      expect(page).to have_link("English version", href: "/")
     end
 
     it "translates form placeholders on the sign-in page" do
@@ -38,7 +54,7 @@ RSpec.describe "Locale", type: :system do
 
     it "marks the document language as French for French browsers" do
       page.driver.header("Accept-Language", "fr-FR,fr;q=0.9")
-      visit root_path
+      visit screeners_path
       expect(page).to have_css('html[lang="fr"]', visible: :all)
     end
   end
@@ -67,8 +83,16 @@ RSpec.describe "Locale", type: :system do
     it "persists locale across pages after switching" do
       visit edit_user_registration_path
       click_button "FR"
-      visit root_path
+      visit screeners_path
       expect(page).to have_text(I18n.t("nav.assets", locale: :fr))
+    end
+
+    it "links public pages to their French URLs after switching" do
+      visit edit_user_registration_path
+      click_button "FR"
+      visit screeners_path
+      click_link I18n.t("nav.assets", locale: :fr), match: :first
+      expect(page).to have_current_path(%r{\A/fr(/|\z)})
     end
   end
 end
