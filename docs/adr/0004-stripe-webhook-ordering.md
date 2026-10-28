@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-07-14
+- Amended: 2026-10-27 (`stripe_events` retention)
 
 ## Context
 
@@ -73,9 +74,16 @@ entitlement *through the customer* was.
   `invoice.parent.subscription_details.subscription`: Stripe's Basil API version
   (2025-03-31) moved the pointer, and this app does not pin `api_version`, so the
   account's dashboard default decides the shape.
-- `stripe_events` grows without bound: there is no retention or pruning yet.
-  Deliberately deferred — the table only needs rows recent enough to cover
-  Stripe's retry window, and volume is low while `HANDLED_EVENTS` stays at four.
-  Worth a periodic cleanup before that changes.
+- `Maintenance::RetentionJob` deletes `stripe_events` rows 90 days after they
+  were resolved. The ledger only has to outlive redeliveries: Stripe stops
+  retrying a webhook after about 3 days and keeps events resendable for only 30.
+  Rows age by `created_at` (when the claim landed), not `event_created_at`: an
+  old event first delivered late, for example resent from the dashboard, keeps
+  its row for the full 90 days instead of being pruned by the next sweep. A
+  replay that still arrives after its row is gone is claimed afresh, and the
+  watermark refuses it if it is strictly older than the user's newest applied
+  event. One that is not would be applied again; that rewrites the same values
+  unless a later event landed in the same second, or the event resolved no user
+  the first time. Both need a replay Stripe can no longer send.
 - Deploys now wait ~3–4 minutes for the test matrix instead of racing it. An
   accepted tradeoff.
