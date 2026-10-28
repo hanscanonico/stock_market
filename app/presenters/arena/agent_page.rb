@@ -2,18 +2,23 @@
 
 module Arena
   class AgentPage
-    # Public agents are visible to everyone; private agents only to their owner.
-    def self.build(slug:, viewer: nil)
+    DECISIONS_PER_PAGE = 10
+    FIRST_PAGE = ->(scope) { [nil, scope.limit(DECISIONS_PER_PAGE).to_a] }
+
+    # Public agents are visible to everyone; private agents only to their owner. +paginate+ is the controller's
+    # pagy, returning [pagy, records].
+    def self.build(slug:, viewer: nil, paginate: FIRST_PAGE)
       agent = Arena::Agent.active
                           .where("arena_agents.public = TRUE OR arena_agents.user_id = ?", viewer&.id)
                           .find_by!(slug: slug)
-      new(agent: agent)
+      new(agent: agent, paginate: paginate)
     end
 
-    def initialize(agent:)
+    def initialize(agent:, paginate: FIRST_PAGE)
       @agent  = agent
       @round  = agent.current_round
       @latest = Assets::Value.maximum(:date)
+      @paginate = paginate
     end
 
     attr_reader :agent, :round
@@ -46,6 +51,24 @@ module Arena
       return [] unless @round
 
       @transactions ||= @round.trades.includes(:asset).order(executed_on: :desc, id: :desc).to_a
+    end
+
+    def decision_log?
+      @agent.strategy.is_a?(Arena::Strategies::Claude)
+    end
+
+    def decisions
+      paginated_decisions.last
+    end
+
+    def decisions_pagy
+      paginated_decisions.first
+    end
+
+    private
+
+    def paginated_decisions
+      @paginated_decisions ||= decision_log? ? @paginate.call(@agent.decisions.newest_first) : [nil, []]
     end
   end
 end

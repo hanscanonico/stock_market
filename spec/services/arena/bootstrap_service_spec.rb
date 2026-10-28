@@ -30,6 +30,15 @@ RSpec.describe Arena::BootstrapService do
     expect(crypto_degen.config).to eq("universe_category" => "crypto")
   end
 
+  it "creates the Claude house agents on every horizon with the model in their name" do
+    described_class.call
+
+    claude = Arena::Agent.where(strategy_key: %w[claude_haiku claude_sonnet claude_opus])
+    expect(claude.count).to eq(12)
+    expect(claude.pluck(:name)).to include("Claude Haiku (Day)", "Claude Sonnet (Week)", "Claude Opus (Year)")
+    expect(claude.find_by(slug: "claude-opus-month").strategy.model).to eq("claude-opus-5-5")
+  end
+
   it "leaves config empty for strategies without a universe restriction" do
     described_class.call
 

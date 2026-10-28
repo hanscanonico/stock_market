@@ -84,4 +84,56 @@ RSpec.describe "Alpha Arena", type: :system do
 
     expect(page).to have_content(I18n.t("arena.empty"))
   end
+
+  describe "Claude decision log" do
+    let(:agent) { create(:arena_agent, strategy_key: "claude_opus", horizon: "week", name: "Claude Opus (Week)") }
+    let(:stock) { create(:stock, symbol: "NVDA", currency: "USD") }
+
+    it "shows each decision's picks with reasons, rationale and model, newest first" do
+      create(:arena_decision, agent: agent, as_of: Date.current - 1, rationale: "Older call.",
+                              picks: [{ "symbol" => "NVDA", "asset_id" => stock.id, "reason" => "Old reason." }])
+      create(:arena_decision, agent: agent, as_of: Date.current, rationale: "Chasing semiconductor strength.",
+                              picks: [{ "symbol" => "NVDA", "asset_id" => stock.id, "reason" => "Leads its peers." }])
+
+      visit alpha_arena_agent_path(agent.slug)
+
+      within("#decision-log") do
+        expect(page).to have_content(I18n.t("arena.agent.decisions.title"))
+        expect(page).to have_link("NVDA", href: instrument_path(symbol: "NVDA"))
+        expect(page).to have_content("Leads its peers.")
+        expect(page).to have_content("claude-opus-5-5")
+        expect(page.text.index("Chasing semiconductor strength.")).to be < page.text.index("Older call.")
+      end
+    end
+
+    it "explains a failed decision" do
+      create(:arena_decision, :failed, agent: agent, as_of: Date.current)
+
+      visit alpha_arena_agent_path(agent.slug)
+
+      within("#decision-log") do
+        expect(page).to have_content(I18n.t("arena.agent.decisions.status.failed"))
+        expect(page).to have_content(I18n.t("arena.agent.decisions.failed_note"))
+        expect(page).to have_no_content("overloaded")
+      end
+    end
+
+    it "paginates older decisions" do
+      12.times { |n| create(:arena_decision, agent: agent, as_of: Date.current - n, rationale: "Call #{n}.") }
+
+      visit alpha_arena_agent_path(agent.slug)
+
+      expect(page).to have_content("Call 0.")
+      expect(page).to have_no_content("Call 11.")
+    end
+
+    it "is absent from a rule-based agent's page" do
+      rules = create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", slug: "momentum-week")
+
+      visit alpha_arena_agent_path(rules.slug)
+
+      expect(page).to have_no_css("#decision-log")
+      expect(page).to have_no_content(I18n.t("arena.agent.decisions.title"))
+    end
+  end
 end

@@ -4,11 +4,18 @@ require "rails_helper"
 
 RSpec.describe Arena::AgentForm do
   describe "#strategy_options" do
-    it "returns [label, key] pairs for every registered strategy" do
+    it "returns [label, key] pairs for every user-selectable strategy" do
       options = described_class.build.strategy_options
 
       expect(options).to include(["Mean Reverter", "oversold_rsi"], ["Momentum Rider", "momentum_5d"])
-      expect(options.map(&:last)).to match_array(Arena::StrategyRegistry.keys)
+      expect(options.map(&:last)).to match_array(Arena::StrategyRegistry.keys - Arena::StrategyRegistry.claude_keys)
+    end
+
+    it "offers no house-only Claude strategy" do
+      form = described_class.build
+
+      expect(form.strategy_options.map(&:last)).not_to include("claude_haiku", "claude_sonnet", "claude_opus")
+      expect(form.strategies_with_params.map(&:first)).not_to include("claude_opus")
     end
   end
 

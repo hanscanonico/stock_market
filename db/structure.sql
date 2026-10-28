@@ -71,6 +71,47 @@ ALTER SEQUENCE public.arena_agents_id_seq OWNED BY public.arena_agents.id;
 
 
 --
+-- Name: arena_decisions; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.arena_decisions (
+    id bigint NOT NULL,
+    arena_agent_id bigint NOT NULL,
+    as_of date NOT NULL,
+    model character varying NOT NULL,
+    status character varying NOT NULL,
+    picks jsonb DEFAULT '[]'::jsonb NOT NULL,
+    rationale text,
+    dropped_symbols jsonb DEFAULT '[]'::jsonb NOT NULL,
+    input_payload jsonb DEFAULT '{}'::jsonb NOT NULL,
+    input_tokens integer,
+    output_tokens integer,
+    error_message text,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: arena_decisions_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.arena_decisions_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: arena_decisions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.arena_decisions_id_seq OWNED BY public.arena_decisions.id;
+
+
+--
 -- Name: arena_positions; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1123,6 +1164,13 @@ ALTER TABLE ONLY public.arena_agents ALTER COLUMN id SET DEFAULT nextval('public
 
 
 --
+-- Name: arena_decisions id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_decisions ALTER COLUMN id SET DEFAULT nextval('public.arena_decisions_id_seq'::regclass);
+
+
+--
 -- Name: arena_positions id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1339,6 +1387,14 @@ ALTER TABLE ONLY public.ar_internal_metadata
 
 ALTER TABLE ONLY public.arena_agents
     ADD CONSTRAINT arena_agents_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: arena_decisions arena_decisions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_decisions
+    ADD CONSTRAINT arena_decisions_pkey PRIMARY KEY (id);
 
 
 --
@@ -1607,6 +1663,13 @@ CREATE UNIQUE INDEX index_arena_agents_on_slug ON public.arena_agents USING btre
 --
 
 CREATE INDEX index_arena_agents_on_user_id ON public.arena_agents USING btree (user_id);
+
+
+--
+-- Name: index_arena_decisions_on_arena_agent_id_and_as_of; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_arena_decisions_on_arena_agent_id_and_as_of ON public.arena_decisions USING btree (arena_agent_id, as_of);
 
 
 --
@@ -2098,6 +2161,14 @@ ALTER TABLE ONLY public.user_chart_preferences
 
 
 --
+-- Name: arena_decisions fk_rails_633d75a4ae; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_decisions
+    ADD CONSTRAINT fk_rails_633d75a4ae FOREIGN KEY (arena_agent_id) REFERENCES public.arena_agents(id);
+
+
+--
 -- Name: arena_snapshots fk_rails_64ac153d44; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2192,6 +2263,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261028000001'),
 ('20261025000001'),
 ('20261024000001'),
 ('20260716000001'),

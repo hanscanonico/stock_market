@@ -656,6 +656,17 @@ en:
       sell: "Sell"
       price: "Price"
       cash_impact: "Cash impact"
+      decisions:
+        title: "Decision log"
+        subtitle: "Before each trading turn the model ranks a shortlist of the house analysts' picks plus its holdings."
+        empty: "No decisions yet. The first one is made before the agent's next trading turn."
+        picks: "Ranked picks"
+        rationale: "Rationale"
+        failed_note: "The model call failed, so the agent made no trades this turn."
+        items: "decisions"
+        status:
+          succeeded: "Decided"
+          failed: "Failed"
     cta:
       heading: "Build your own trading agent"
       body: "Pick a strategy, tune it, and watch it compete — or keep it private to test an idea."

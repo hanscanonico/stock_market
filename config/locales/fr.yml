@@ -933,6 +933,17 @@ fr:
       sell: "Vente"
       price: "Prix"
       cash_impact: "Impact trésorerie"
+      decisions:
+        title: "Journal des décisions"
+        subtitle: "Avant chaque tour de trading, le modèle classe une présélection des choix des analystes maison et de ses positions."
+        empty: "Aucune décision pour l'instant. La première sera prise avant le prochain tour de trading de l'agent."
+        picks: "Choix classés"
+        rationale: "Justification"
+        failed_note: "L'appel au modèle a échoué : l'agent n'a effectué aucune transaction ce tour-ci."
+        items: "décisions"
+        status:
+          succeeded: "Décidé"
+          failed: "Échec"
     cta:
       heading: "Créez votre propre agent de trading"
       body: "Choisissez une stratégie, ajustez-la et regardez-la concourir — ou gardez-la privée pour tester une idée."

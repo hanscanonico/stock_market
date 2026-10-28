@@ -28,6 +28,16 @@ RSpec.describe Arena::AgentCreationService do
     expect(agent.horizon).to eq("week")
   end
 
+  it "refuses a house-only Claude strategy" do
+    agent = described_class.call(
+      user: user,
+      params: { name: "Free Opus", strategy_key: "claude_opus", public: "1", horizon: "week" }
+    )
+
+    expect(agent).not_to be_persisted
+    expect(agent.errors[:strategy_key]).to be_present
+  end
+
   it "clamps params to the registry bounds and drops unknown keys" do
     agent = described_class.call(
       user: user,
