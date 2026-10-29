@@ -36,7 +36,7 @@ module Arena
         open = @round.positions.status_open.includes(:asset).to_a
         prices = Arena::LatestPricesService.call(asset_ids: open.map(&:asset_id), on: @latest)
         rates = Currencies::ConverterService.rates_to("USD", open.map { |pos| pos.asset.currency_or_usd }.uniq)
-        fees = buy_fees
+        fees = buy_fees(open.map(&:asset_id))
         open.map do |pos|
           close = prices[pos.asset_id]
           { position: pos, asset: pos.asset, shares: pos.shares,
@@ -67,8 +67,10 @@ module Arena
 
     private
 
-    def buy_fees
-      @round.trades.side_buy.order(:id).to_h { |trade| [[trade.asset_id, trade.executed_on], trade.fee] }
+    def buy_fees(asset_ids)
+      @round.trades.side_buy.where(asset_id: asset_ids).to_h do |trade|
+        [[trade.asset_id, trade.executed_on], trade.fee]
+      end
     end
 
     def unrealized_usd_pnl(position, close, rate)
