@@ -122,6 +122,22 @@ RSpec.describe Arena::AgentPage do
       end
     end
 
+    context "with no FX rate for the position's currency" do
+      it "leaves the P&L unknown and logs the missing rate like the valuation does" do
+        agent = create(:arena_agent)
+        stock = create(:stock, symbol: "EXOT", currency: "XYZ")
+        create(:stock_value, asset: stock, date: Date.current, base_price: 50)
+        round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
+        create(:arena_position, round: round, asset: stock, shares: 5, entry_price: 50, entry_usd_price: 10)
+
+        allow(Rails.logger).to receive(:warn)
+        row = described_class.build(slug: agent.slug).positions.first
+
+        expect(row[:unrealized_pnl]).to be_nil
+        expect(Rails.logger).to have_received(:warn).with(/no FX rate for XYZ->USD.*asset=EXOT/)
+      end
+    end
+
     context "with no buy trade for the position" do
       it "leaves the entry fee unknown rather than estimating it" do
         agent = create(:arena_agent)

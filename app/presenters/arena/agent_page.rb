@@ -35,13 +35,13 @@ module Arena
       @positions ||= begin
         open = @round.positions.status_open.includes(:asset).to_a
         prices = Arena::LatestPricesService.call(asset_ids: open.map(&:asset_id), on: @latest)
-        rates = Currencies::ConverterService.rates_to("USD", open.map { |pos| pos.asset.currency_or_usd }.uniq)
+        rates = Arena::ValuationService.usd_rates(open)
         fees = buy_fees(open.map(&:asset_id))
         open.map do |pos|
           close = prices[pos.asset_id]
           { position: pos, asset: pos.asset, shares: pos.shares,
             entry_fee: fees[[pos.asset_id, pos.entry_date]], current_price: close,
-            unrealized_pnl: unrealized_usd_pnl(pos, close, rates[pos.asset.currency_or_usd]) }
+            unrealized_pnl: unrealized_usd_pnl(pos, close, rates) }
         end
       end
     end
@@ -73,10 +73,11 @@ module Arena
       end
     end
 
-    def unrealized_usd_pnl(position, close, rate)
-      return nil if close.nil? || rate.nil? || position.entry_usd_price.nil?
+    def unrealized_usd_pnl(position, close, rates)
+      return nil if position.entry_usd_price.nil?
 
-      position.shares * ((close * rate.to_d) - position.entry_usd_price)
+      usd_close = Arena::ValuationService.usd_close(position, close: close, rates: rates)
+      usd_close && (position.shares * (usd_close - position.entry_usd_price))
     end
 
     def paginated_decisions
