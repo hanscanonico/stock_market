@@ -69,7 +69,9 @@ RSpec.describe Arena::AgentPage do
       stock = create(:stock, symbol: "PNL", currency: "USD")
       create(:stock_value, asset: stock, date: Date.current, base_price: 120)
       round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
-      position = create(:arena_position, round: round, asset: stock, shares: 10, entry_price: 100)
+      position = create(:arena_position, round: round, asset: stock, shares: 10, entry_price: 100,
+                                         entry_usd_price: 100)
+      create(:arena_trade, round: round, asset: stock, shares: 10, price: 100, fee: 0.5, cash_delta: -1000.5)
 
       rows = described_class.build(slug: agent.slug).positions
 
@@ -77,28 +79,59 @@ RSpec.describe Arena::AgentPage do
       row = rows.first
       expect(row[:asset]).to eq(stock)
       expect(row[:current_price]).to eq(120)
-      expect(row[:unrealized_pnl]).to eq((120 - 100) * 10) # 200
+      expect(row[:unrealized_pnl]).to eq(200)
       expect(row[:position]).to eq(position)
       expect(row[:shares]).to eq(position.shares)
-
-      # stock: 0 commission, 5bps slippage — entry_fee = 10 * 100 * 0.0005 = 0.5
-      expected_fee = Arena::FeeSchedule.entry_fee(
-        shares: position.shares, close: position.entry_price,
-        fees: Arena::FeeSchedule.for("stock")
-      )
-      expect(row[:entry_fee]).to eq(expected_fee)
+      expect(row[:entry_fee]).to eq(0.5)
     end
 
-    context "with a frictionless agent" do
-      it "sets entry_fee to zero" do
-        agent = create(:arena_agent, config: { "frictionless" => true })
-        stock = create(:stock, symbol: "FREE", currency: "USD")
-        create(:stock_value, asset: stock, date: Date.current, base_price: 50)
+    context "with a EUR position" do
+      it "reports the buy trade's USD fee and a USD P&L at the current EUR rate" do
+        agent = create(:arena_agent)
+        stock = create(:stock, symbol: "AIR.PA", currency: "EUR")
+        create(:stock_value, asset: stock, date: Date.current, base_price: 120)
+        create(:asset, symbol: "EURUSD=X", currency: "USD", current_price: 1.2,
+                       assetable: build(:assets_foreign_exchange, base_currency: "EUR", quote_currency: "USD"))
         round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
-        create(:arena_position, round: round, asset: stock, shares: 5, entry_price: 50)
+        create(:arena_position, round: round, asset: stock, shares: 10, entry_price: 100, entry_usd_price: 110)
+        create(:arena_trade, round: round, asset: stock, shares: 10, price: 100, fee: 0.55, cash_delta: -1100.55)
 
         row = described_class.build(slug: agent.slug).positions.first
-        expect(row[:entry_fee]).to eq(0)
+
+        expect(row[:current_price]).to eq(120)
+        expect(row[:entry_fee]).to eq(0.55)
+        expect(row[:unrealized_pnl]).to eq(340) # 10 × 120 EUR × 1.2 − 10 × 110 USD
+      end
+    end
+
+    context "with a CNY-quoted FX position" do
+      it "values the position in USD, so a flat USD price yields a P&L near zero" do
+        agent = create(:arena_agent)
+        pair = create(:asset, symbol: "USDCNY=X", currency: "CNY", current_price: 7,
+                              assetable: build(:assets_foreign_exchange, base_currency: "USD", quote_currency: "CNY"))
+        create(:stock_value, asset: pair, date: Date.current, base_price: 7)
+        round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
+        create(:arena_position, round: round, asset: pair, shares: 19_980.02, entry_price: 6.8, entry_usd_price: 1)
+        create(:arena_trade, round: round, asset: pair, shares: 19_980.02, price: 6.8, fee: 19.98,
+                             cash_delta: -20_000)
+
+        row = described_class.build(slug: agent.slug).positions.first
+
+        expect(row[:entry_fee]).to eq(19.98)
+        expect(row[:unrealized_pnl]).to be_within(0.01).of(0)
+      end
+    end
+
+    context "with no buy trade for the position" do
+      it "leaves the entry fee unknown rather than estimating it" do
+        agent = create(:arena_agent)
+        stock = create(:stock, symbol: "ORPH", currency: "USD")
+        create(:stock_value, asset: stock, date: Date.current, base_price: 50)
+        round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
+        create(:arena_position, round: round, asset: stock, shares: 5, entry_price: 50, entry_usd_price: 50)
+
+        row = described_class.build(slug: agent.slug).positions.first
+        expect(row[:entry_fee]).to be_nil
       end
     end
 

@@ -127,7 +127,8 @@ CREATE TABLE public.arena_positions (
     weight numeric(6,4),
     status character varying DEFAULT 'open'::character varying NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    entry_usd_price numeric(20,10)
 );
 
 
@@ -2263,6 +2264,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261029000001'),
 ('20261028000001'),
 ('20261025000001'),
 ('20261024000001'),

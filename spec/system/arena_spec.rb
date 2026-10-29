@@ -56,6 +56,32 @@ RSpec.describe "Alpha Arena", type: :system do
     end
   end
 
+  it "shows prices in the asset's currency and fees and P&L in USD on the agent page" do
+    agent = create(:arena_agent, horizon: "year", name: "All Weather", slug: "all-weather-test")
+    pair = create(:asset, symbol: "USDCNY=X", currency: "CNY", current_price: 6.67,
+                          assetable: build(:assets_foreign_exchange, base_currency: "USD", quote_currency: "CNY"))
+    create(:stock_value, asset: pair, date: Date.current, base_price: 6.67)
+    round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
+    create(:arena_position, round: round, asset: pair, shares: 19_980.02, entry_price: 6.8, entry_usd_price: 1)
+    create(:arena_trade, round: round, asset: pair, shares: 19_980.02, price: 6.8, fee: 19.98, cash_delta: -20_000)
+
+    visit alpha_arena_agent_path(agent.slug)
+
+    row = find("tr", text: "USDCNY=X", match: :first)
+    aggregate_failures do
+      expect(row).to have_content("CN¥6.80")
+      expect(row).to have_content("CN¥6.67")
+      expect(row).to have_content("$19.98")
+      expect(row).to have_content("$0.00")
+      expect(row).to have_no_content("$6.80")
+      within("#transactions") do
+        expect(page).to have_content("CN¥6.80")
+        expect(page).to have_content("$19.98")
+        expect(page).to have_no_content("$6.80")
+      end
+    end
+  end
+
   it "links the leaderboard trades count to the agent's transaction history" do
     agent = create(:arena_agent, horizon: "day", name: "Counted Agent", slug: "counted-agent")
     create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000, trades_count: 3)

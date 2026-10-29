@@ -85,7 +85,7 @@ module Arena
         usd_close = point.close.to_d * rate
         result = FeeSchedule.buy(cash: per, close: usd_close, fees: fees_for(asset))
         @round.positions.create!(asset: asset, shares: result.shares, entry_price: point.close,
-                                 entry_date: @on, weight: weight, status: "open")
+                                 entry_usd_price: usd_close, entry_date: @on, weight: weight, status: "open")
         record_trade(asset: asset, side: "buy", shares: result.shares, price: point.close,
                      cash_delta: -result.cost, fee: result.fee)
       end

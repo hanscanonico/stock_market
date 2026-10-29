@@ -35,13 +35,13 @@ module Arena
       @positions ||= begin
         open = @round.positions.status_open.includes(:asset).to_a
         prices = Arena::LatestPricesService.call(asset_ids: open.map(&:asset_id), on: @latest)
+        rates = Currencies::ConverterService.rates_to("USD", open.map { |pos| pos.asset.currency_or_usd }.uniq)
+        fees = buy_fees
         open.map do |pos|
           close = prices[pos.asset_id]
-          pnl = close ? (close - pos.entry_price) * pos.shares : nil
-          fee = Arena::FeeSchedule.entry_fee(shares: pos.shares, close: pos.entry_price,
-                                             fees: @agent.fee_schedule_for(pos.asset.category))
           { position: pos, asset: pos.asset, shares: pos.shares,
-            entry_fee: fee, current_price: close, unrealized_pnl: pnl }
+            entry_fee: fees[[pos.asset_id, pos.entry_date]], current_price: close,
+            unrealized_pnl: unrealized_usd_pnl(pos, close, rates[pos.asset.currency_or_usd]) }
         end
       end
     end
@@ -66,6 +66,16 @@ module Arena
     end
 
     private
+
+    def buy_fees
+      @round.trades.side_buy.order(:id).to_h { |trade| [[trade.asset_id, trade.executed_on], trade.fee] }
+    end
+
+    def unrealized_usd_pnl(position, close, rate)
+      return nil if close.nil? || rate.nil? || position.entry_usd_price.nil?
+
+      position.shares * ((close * rate.to_d) - position.entry_usd_price)
+    end
 
     def paginated_decisions
       @paginated_decisions ||= decision_log? ? @paginate.call(@agent.decisions.newest_first) : [nil, []]

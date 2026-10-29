@@ -37,12 +37,6 @@ module Arena
       Buy.new(shares: shares, cost: cash, fee: cash - (shares * close.to_d))
     end
 
-    # Fee paid to open a position of +shares+ at +close+ (commission + slippage).
-    def self.entry_fee(shares:, close:, fees:)
-      gross = shares.to_d * close.to_d
-      (gross * (1 + (fees.slippage_bps / BPS)) * (1 + (fees.commission_bps / BPS))) - gross
-    end
-
     # Cash proceeds from selling +shares+ at +close+, net of commission + slippage.
     def self.sell(shares:, close:, fees:)
       shares = shares.to_d
