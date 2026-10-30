@@ -6,7 +6,7 @@ module ApplicationHelper
     "AUD" => "A$", "CAD" => "C$", "CHF" => "Fr", "HKD" => "HK$",
     "KRW" => "₩", "INR" => "₹", "BRL" => "R$", "MXN" => "MX$",
     "SEK" => "kr", "SGD" => "S$", "TWD" => "NT$", "NOK" => "kr",
-    "DKK" => "kr", "NZD" => "NZ$", "PLN" => "zł"
+    "DKK" => "kr", "NZD" => "NZ$", "PLN" => "zł", "CNY" => "CN¥"
   }.freeze
 
   def nav_link_to(label, path, active:, **)

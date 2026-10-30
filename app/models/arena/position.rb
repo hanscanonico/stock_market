@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Arena
-  # A holding within a round. entry_price/exit_price are in the asset's native
-  # currency; USD normalization happens at valuation time.
+  # entry_price/exit_price are in the asset's native currency; entry_usd_price is what the ledger paid per
+  # share in USD, net of fee. Current USD value is computed at valuation time.
   class Position < ApplicationRecord
     STATUSES = %w[open closed].freeze
 

@@ -6,6 +6,7 @@ FactoryBot.define do
     association :asset, factory: :stock
     shares { 100 }
     entry_price { 50 }
+    entry_usd_price { entry_price }
     entry_date { Date.current }
     weight { 0.2 }
     status { "open" }

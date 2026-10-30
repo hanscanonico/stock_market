@@ -126,6 +126,17 @@ RSpec.describe Arena::RebalanceService do
       expect(trade.cash_delta).to be_within(1).of(-100_000)
     end
 
+    it "records the USD entry price the ledger paid, matching the buy trade's cost net of fee" do
+      stock_with_final_close("EURTOP", 500, currency: "EUR")
+
+      described_class.call(round: round, on: Date.current)
+
+      position = round.positions.status_open.sole
+      trade = round.trades.side_buy.sole
+      expect(position.entry_usd_price).to eq(550) # 500 EUR × 1.1
+      expect((position.shares * position.entry_usd_price) + trade.fee).to be_within(0.01).of(trade.cash_delta.abs)
+    end
+
     it "converts sell proceeds from a held foreign position using the spot rate" do
       eur_asset = stock_with_final_close("EURHELD", 90, currency: "EUR") # weak, will be displaced
       holding = create(:arena_position, round: round, asset: eur_asset, shares: 10, entry_price: 80)

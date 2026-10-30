@@ -64,10 +64,10 @@
                 </td>
                 <td class="text-sm"><%= row[:asset].processed_name %></td>
                 <td class="font-mono text-sm text-right"><%= number_with_precision(row[:shares], precision: 4, strip_insignificant_zeros: true) %></td>
-                <td class="font-mono text-sm text-right"><%= number_to_currency(row[:position].entry_price) %></td>
-                <td class="font-mono text-sm text-right"><%= number_to_currency(row[:entry_fee]) %></td>
+                <td class="font-mono text-sm text-right"><%= format_asset_price(row[:position].entry_price, row[:asset].currency_or_usd) %></td>
+                <td class="font-mono text-sm text-right"><%= row[:entry_fee] ? number_to_currency(row[:entry_fee]) : "—" %></td>
                 <td class="font-mono text-sm text-right">
-                  <%= row[:current_price] ? number_to_currency(row[:current_price]) : "—" %>
+                  <%= format_asset_price(row[:current_price], row[:asset].currency_or_usd) %>
                 </td>
                 <td class="font-mono text-sm text-right <%= arena_return_class(row[:unrealized_pnl]&.to_f) %>">
                   <%= row[:unrealized_pnl] ? number_to_currency(row[:unrealized_pnl]) : "—" %>
@@ -111,7 +111,7 @@
                     <%= link_to trade.asset.symbol, instrument_path(symbol: trade.asset.symbol) %>
                   </td>
                   <td class="font-mono text-sm text-right"><%= number_with_precision(trade.shares, precision: 4, strip_insignificant_zeros: true) %></td>
-                  <td class="font-mono text-sm text-right"><%= number_to_currency(trade.price) %></td>
+                  <td class="font-mono text-sm text-right"><%= format_asset_price(trade.price, trade.asset.currency_or_usd) %></td>
                   <td class="font-mono text-sm text-right"><%= number_to_currency(trade.fee) %></td>
                   <td class="font-mono text-sm text-right <%= arena_return_class(trade.cash_delta.to_f) %>">
                     <%= number_to_currency(trade.cash_delta) %>
