@@ -178,8 +178,10 @@ namespace :data do
     category ||= Asset.determine_category(symbol)
     asset = Assets::SingleSyncService.call(symbol: symbol, name: name, category: category)
     asset.update!(description: description) if description.present? && asset.description.blank?
+    Assets::RecordSyncSuccessService.call(asset)
     puts "✅ Import completed!"
   rescue StandardError => e
+    Assets::RecordSyncFailureService.call(symbol, category, e)
     puts "❌ Error during import: #{e.message}"
     exit 1
   end
@@ -187,13 +189,9 @@ namespace :data do
   def run_csv_import(csv_file, symbol, name, description, category = nil)
     file_path = Rails.root.join(csv_file)
 
-    unless File.exist?(file_path)
-      puts "❌ CSV file not found at #{file_path}"
-      exit 1
-    end
-
     puts "📊 Importing #{name} (#{symbol}) from #{csv_file}..."
 
+    category ||= Asset.determine_category(symbol)
     importer = AssetImporters::AssetImporterService.new(
       file_path: file_path,
       symbol: symbol,
@@ -203,9 +201,16 @@ namespace :data do
     )
 
     begin
-      importer.import
+      result = importer.import
+      stats = result[:import_stats]
+      raise ArgumentError, "No usable rows in #{csv_file}" if (stats[:imported] + stats[:skipped]).zero?
+
+      asset = result[:asset]
+      asset.update_column(:last_synced_at, Time.current)
+      Assets::RecordSyncSuccessService.call(asset)
       puts "✅ CSV import completed!"
     rescue StandardError => e
+      Assets::RecordSyncFailureService.call(symbol, category, e)
       puts "❌ Error during import: #{e.message}"
       exit 1
     end

@@ -141,8 +141,148 @@ RSpec.describe "DRY_RUN functionality" do
 
         expect(Asset.count).to eq(initial_count + 1)
         expect(Asset.find_by_symbol("TEST")).to be_present
+      end
+    end
+  end
+end
 
-        Asset.find_by_symbol("TEST")&.destroy
+RSpec.describe "data:import_asset sync outcome" do
+  let(:symbol) { "STO18" }
+  let(:asset) { Asset.find_by_symbol(symbol) }
+  let(:attempt) { AssetSyncAttempt.find_by!(symbol: symbol) }
+
+  before do
+    ENV["SYMBOL"] = symbol
+    ENV["NAME"] = "Outcome Test"
+    Rake::Task["data:import_asset"].reenable
+  end
+
+  # Rake re-raises a stored SystemExit on the next invoke until reenabled, which aborts RSpec silently.
+  after do
+    Rake::Task["data:import_asset"].reenable
+    ENV.delete("SYMBOL")
+    ENV.delete("NAME")
+  end
+
+  def run_import
+    Rake::Task["data:import_asset"].invoke
+  end
+
+  def data_updated_events
+    OutboxEvent.unprocessed.where(event_type: OutboxEvent::ASSET_DATA_UPDATED, aggregate_id: asset.id)
+  end
+
+  def expect_recorded_success
+    expect(attempt).to be_status_succeeded
+    expect(attempt.asset).to eq(asset)
+    expect(asset.last_synced_at).to be_within(1.minute).of(Time.current)
+    expect(data_updated_events.count).to eq(1)
+  end
+
+  def expect_recorded_failure(error_class, message)
+    expect { run_import }.to raise_error(SystemExit) { |exit| expect(exit.status).to eq(1) }
+
+    expect(attempt).to be_status_failed
+    expect(attempt.error_class).to eq(error_class)
+    expect(attempt.error_message).to include(message)
+    expect(attempt.category).to eq(Asset.determine_category(symbol))
+  end
+
+  describe "sync path" do
+    context "with a successful sync" do
+      before { allow(Assets::UpdateService).to receive(:call) }
+
+      it "records a succeeded attempt, stamps last_synced_at and emits one data-updated event" do
+        run_import
+
+        expect_recorded_success
+      end
+    end
+
+    context "with a failing sync" do
+      before do
+        allow(Assets::UpdateService)
+          .to receive(:call).and_raise(Assets::PythonScriptRunnerService::Error.new("yahoo is down"))
+      end
+
+      it "records a failed attempt with its error and exits 1" do
+        expect_recorded_failure("Assets::PythonScriptRunnerService::Error", "yahoo is down")
+      end
+    end
+  end
+
+  describe "CSV path" do
+    let(:csv_dir) { Dir.mktmpdir }
+    let(:csv_path) { File.join(csv_dir, "outcome.csv") }
+
+    before { ENV["CSV_FILE"] = csv_path }
+
+    after do
+      ENV.delete("CSV_FILE")
+      FileUtils.rm_rf(csv_dir)
+    end
+
+    context "with a valid file" do
+      before do
+        CSV.open(csv_path, "w") do |csv|
+          csv << %w[Date Open High Low Close Volume]
+          csv << %w[2024-01-02 100 110 95 105 1000]
+        end
+      end
+
+      it "records a succeeded attempt, stamps last_synced_at and emits one data-updated event" do
+        run_import
+
+        expect_recorded_success
+      end
+    end
+
+    context "with rows that are all already imported" do
+      before do
+        CSV.open(csv_path, "w") do |csv|
+          csv << %w[Date Open High Low Close Volume]
+          csv << %w[2024-01-02 100 110 95 105 1000]
+        end
+        run_import
+        AssetSyncAttempt.delete_all
+        OutboxEvent.delete_all
+        Rake::Task["data:import_asset"].reenable
+      end
+
+      it "still counts as a success" do
+        run_import
+
+        expect_recorded_success
+      end
+    end
+
+    context "with a file missing required columns" do
+      before { CSV.open(csv_path, "w") { |csv| csv << %w[Date Open] } }
+
+      it "records a failed attempt with its error and exits 1" do
+        expect_recorded_failure("ArgumentError", "Missing required columns")
+      end
+    end
+
+    context "with a file that does not exist" do
+      it "records a failed attempt with its error and exits 1" do
+        expect_recorded_failure("ArgumentError", "File not found")
+      end
+    end
+
+    context "with a file holding no usable rows" do
+      before do
+        CSV.open(csv_path, "w") do |csv|
+          csv << %w[Date Open High Low Close Volume]
+          csv << %w[not-a-date 100 110 95 105 1000]
+        end
+      end
+
+      it "records a failed attempt, leaves last_synced_at empty and emits no event" do
+        expect_recorded_failure("ArgumentError", "No usable rows")
+
+        expect(asset.last_synced_at).to be_nil
+        expect(data_updated_events).to be_empty
       end
     end
   end

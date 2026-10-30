@@ -31,39 +31,11 @@ module AssetSyncJob
     Sentry.capture_exception(error, extra: { symbol: symbol, category: category, attempt: executions })
   end
 
-  # Once per asset (success or final failure) so run tallies stay exact. Errors are reported and
-  # swallowed: telemetry must never trigger a re-import.
   def record_sync_success(asset, run_id: nil)
-    AssetSyncAttempt.create!(
-      asset_sync_run_id: run_id, asset: asset, symbol: asset.symbol, category: asset.category,
-      status: "succeeded", attempt_number: executions, data_through: asset.asset_values.maximum(:date)
-    )
-    AssetSyncRun.find(run_id).record_outcome!(succeeded: true) if run_id
-  rescue StandardError => e
-    report_telemetry_error(asset&.symbol, e)
+    Assets::RecordSyncSuccessService.call(asset, attempt_number: executions, run_id: run_id)
   end
 
   def record_sync_failure(symbol, category, error, run_id: nil)
-    AssetSyncAttempt.create!(
-      asset_sync_run_id: run_id, asset: Asset.find_by_symbol(symbol), symbol: symbol, category: category,
-      status: "failed", attempt_number: executions,
-      error_class: error.class.name, error_message: error.message.to_s.truncate(1000)
-    )
-    AssetSyncRun.find(run_id).record_outcome!(succeeded: false) if run_id
-  rescue StandardError => e
-    report_telemetry_error(symbol, e)
-  end
-
-  def report_telemetry_error(symbol, error)
-    Rails.logger.error("AssetSyncAttempt recording failed for #{symbol}: #{error.message}")
-    Sentry.capture_exception(error, extra: { symbol: symbol }) if Sentry.initialized?
-  end
-
-  # An outbox write rather than a direct enqueue, so the indicator-snapshot
-  # rebuild signal survives a down consumer. Best-effort: never fails the sync.
-  def emit_data_updated_event(asset)
-    OutboxEvent.record_asset_data_updated!(asset)
-  rescue StandardError => e
-    report_telemetry_error(asset&.symbol, e)
+    Assets::RecordSyncFailureService.call(symbol, category, error, attempt_number: executions, run_id: run_id)
   end
 end
