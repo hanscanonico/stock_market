@@ -2,6 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-07-11
+- Amended: 2026-10-31 (`outbox_events` retention)
 
 ## Context
 
@@ -23,6 +24,9 @@ coherent with the underlying rows.
   downstream projection is never lost to a crash between the data change and the
   reaction. `Outbox::ProcessEventsJob` drains the outbox on a schedule (and
   re-enqueues itself while a full batch remains), rebuilding snapshots per asset.
+  `Maintenance::RetentionJob` deletes events 30 days after they are processed,
+  so a replay can reach back 30 days at most. Unprocessed events are never
+  deleted.
 - **`indicator_snapshots`**: one row per (asset, date, indicator spec), where the
   spec is the (kind, period, params, output) tuple identified by a stable
   `spec_key` (see `Indicators::IndicatorSpec`). `spec_key` sidesteps nullable

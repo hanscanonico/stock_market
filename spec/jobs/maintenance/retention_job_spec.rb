@@ -35,6 +35,133 @@ RSpec.describe Maintenance::RetentionJob do
     end
   end
 
+  describe "outbox_events" do
+    before { freeze_time }
+
+    it "keeps an event processed just inside 30 days" do
+      row = create(:outbox_event, processed_at: 30.days.ago + 1.second)
+
+      described_class.perform_now
+
+      expect(OutboxEvent.exists?(row.id)).to be(true)
+    end
+
+    it "deletes an event processed just outside 30 days" do
+      row = create(:outbox_event, processed_at: 30.days.ago - 1.second)
+
+      described_class.perform_now
+
+      expect(OutboxEvent.exists?(row.id)).to be(false)
+    end
+
+    it "keeps an old unprocessed event" do
+      row = create(:outbox_event, created_at: 1.year.ago, processed_at: nil)
+
+      described_class.perform_now
+
+      expect(OutboxEvent.exists?(row.id)).to be(true)
+    end
+  end
+
+  describe "asset_sync_runs and their attempts" do
+    before { freeze_time }
+
+    it "keeps a completed run created just inside 90 days, with its attempts" do
+      run = create(:asset_sync_run, :completed, created_at: 90.days.ago + 1.second)
+      attempt = create(:asset_sync_attempt, run:)
+
+      described_class.perform_now
+
+      expect([AssetSyncRun.exists?(run.id), AssetSyncAttempt.exists?(attempt.id)]).to eq([true, true])
+    end
+
+    it "deletes a completed run created just outside 90 days, with its attempts" do
+      run = create(:asset_sync_run, :completed, created_at: 90.days.ago - 1.second)
+      attempt = create(:asset_sync_attempt, run:)
+
+      described_class.perform_now
+
+      expect([AssetSyncRun.exists?(run.id), AssetSyncAttempt.exists?(attempt.id)]).to eq([false, false])
+    end
+
+    it "keeps an old run that is still running, with its attempts" do
+      run = create(:asset_sync_run, status: "running", created_at: 1.year.ago)
+      attempt = create(:asset_sync_attempt, run:, created_at: 1.year.ago)
+
+      described_class.perform_now
+
+      expect([AssetSyncRun.exists?(run.id), AssetSyncAttempt.exists?(attempt.id)]).to eq([true, true])
+    end
+
+    it "ages a kept run's attempts with the run, not by their own date" do
+      run = create(:asset_sync_run, :completed, created_at: 1.day.ago)
+      attempt = create(:asset_sync_attempt, run:, created_at: 1.year.ago)
+
+      described_class.perform_now
+
+      expect(AssetSyncAttempt.exists?(attempt.id)).to be(true)
+    end
+  end
+
+  describe "asset_sync_attempts with no run" do
+    before { freeze_time }
+
+    it "keeps an attempt created just inside 90 days" do
+      attempt = create(:asset_sync_attempt, run: nil, created_at: 90.days.ago + 1.second)
+
+      described_class.perform_now
+
+      expect(AssetSyncAttempt.exists?(attempt.id)).to be(true)
+    end
+
+    it "deletes an attempt created just outside 90 days" do
+      attempt = create(:asset_sync_attempt, run: nil, created_at: 90.days.ago - 1.second)
+
+      described_class.perform_now
+
+      expect(AssetSyncAttempt.exists?(attempt.id)).to be(false)
+    end
+  end
+
+  describe "screener_usages" do
+    before { freeze_time }
+
+    it "keeps a usage scanned exactly 7 days ago" do
+      row = create(:screener_usage, scan_date: 7.days.ago.to_date)
+
+      described_class.perform_now
+
+      expect(ScreenerUsage.exists?(row.id)).to be(true)
+    end
+
+    it "deletes a usage scanned 8 days ago" do
+      row = create(:screener_usage, scan_date: 8.days.ago.to_date)
+
+      described_class.perform_now
+
+      expect(ScreenerUsage.exists?(row.id)).to be(false)
+    end
+  end
+
+  describe "logging" do
+    before { allow(Rails.logger).to receive(:info) }
+
+    it "reports the deleted row count for every table" do
+      create(:outbox_event, processed_at: 31.days.ago)
+      create(:outbox_event, processed_at: 32.days.ago)
+      run = create(:asset_sync_run, :completed, created_at: 91.days.ago)
+      create_list(:asset_sync_attempt, 3, run:)
+      create(:screener_usage, scan_date: 8.days.ago.to_date)
+
+      described_class.perform_now
+
+      expect(Rails.logger).to have_received(:info).with(
+        "Retention sweep deleted stripe_events=0 outbox_events=2 asset_sync_attempts=3 " \
+        "asset_sync_runs=1 screener_usages=1"
+      )
+    end
+  end
+
   describe "production schedule" do
     let(:task) do
       key, options = ActiveSupport::ConfigurationFile.parse(Rails.root.join("config/recurring.yml"))
