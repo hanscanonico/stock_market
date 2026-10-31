@@ -13,7 +13,8 @@ module Indicators
     end
 
     def call
-      data    = UltimateOscillatorCalculatorService.call(asset_values: @asset_values, warmup_values: @warmup_values)
+      data    = UltimateOscillatorCalculatorService.call(asset_values: @asset_values,
+                                                         warmup_values: @warmup_values).fetch(:value)
       dataset = build_dataset(label: "UO (7,14,28)", data: data, border_color: UO_COLOR)
       [dataset.merge(borderWidth: 1.5, pointRadius: 0, pane: "ultimate_oscillator")]
     end

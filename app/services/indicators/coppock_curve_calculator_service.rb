@@ -14,6 +14,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       offset     = @warmup_values.length
       closes     = all_values.map { |v| v.close.to_f }
@@ -27,8 +33,6 @@ module Indicators
         idx >= min_valid ? wma_all[idx] : nil
       end
     end
-
-    private
 
     def build_combined_roc(closes)
       long_roc  = compute_roc(closes, ROC1_PERIOD)

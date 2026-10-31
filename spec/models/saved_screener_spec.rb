@@ -30,8 +30,8 @@ RSpec.describe SavedScreener do
       end
     end
 
-    it "rejects a non-alertable indicator kind" do
-      screener = build(:saved_screener, indicator_kind: "atr")
+    it "rejects an indicator kind outside the registry" do
+      screener = build(:saved_screener, indicator_kind: "not_an_indicator")
       expect(screener).not_to be_valid
       expect(screener.errors[:indicator_kind]).to be_present
     end

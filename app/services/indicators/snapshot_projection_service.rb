@@ -1,14 +1,10 @@
 # frozen_string_literal: true
 
 module Indicators
-  # Same resolver and WINDOW as the alert job, so a snapshot equals what the evaluator computes today.
+  # Same resolver and FULL_WINDOW as the alert job, so a snapshot equals what the evaluator computes today.
   # Only alerts drive the spec set; see docs/adr/0002-indicator-projection.md.
   class SnapshotProjectionService
     include Callable
-
-    # Matches EvaluateIndicatorAlertsJob::ROWS_PER_ASSET so the projection sees
-    # the same history depth as the consumer (cumulative indicators depend on it).
-    WINDOW = 500
 
     def initialize(asset:, on: nil)
       @asset = asset
@@ -22,7 +18,7 @@ module Indicators
       specs = distinct_specs
       return 0 if specs.empty?
 
-      rows = Assets::Value.where(asset_id: @asset.id).trailing(WINDOW)
+      rows = Assets::Value.where(asset_id: @asset.id).trailing(IndicatorConfig::FULL_WINDOW)
       return 0 if rows.size < 2
 
       specs.count { |spec| project(spec, rows, date) }
@@ -44,11 +40,10 @@ module Indicators
     end
 
     def latest_value(spec, rows)
-      series = SeriesResolverService.call(
+      SeriesResolverService.call(
         asset_values: rows, kind: spec.kind, period: spec.period,
         params: spec.params, output: spec.output
-      )
-      Array(series).compact.last
+      ).compact.last
     rescue StandardError => e
       Rails.logger.error("SnapshotProjectionService #{@asset.symbol} #{spec.spec_key}: #{e.message}")
       Sentry.capture_exception(e, extra: { symbol: @asset.symbol, spec: spec.spec_key }) if Sentry.initialized?

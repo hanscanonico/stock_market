@@ -13,7 +13,7 @@ RSpec.describe Indicators::MassIndexCalculatorService do
     context "with fewer bars than required" do
       it "returns nils" do
         values = build_values(Array.new(10) { { high: 110, low: 100 } })
-        result = described_class.call(asset_values: values)
+        result = described_class.call(asset_values: values).fetch(:value)
 
         expect(result).to all(be_nil)
       end
@@ -24,14 +24,14 @@ RSpec.describe Indicators::MassIndexCalculatorService do
 
       it "returns the correct number of values" do
         values = build_values(bars)
-        result = described_class.call(asset_values: values)
+        result = described_class.call(asset_values: values).fetch(:value)
 
         expect(result.length).to eq(50)
       end
 
       it "produces valid values near the end of the series" do
         values = build_values(bars)
-        result = described_class.call(asset_values: values)
+        result = described_class.call(asset_values: values).fetch(:value)
 
         expect(result.last).to be_a(Float)
         expect(result.last).to be_positive
@@ -39,7 +39,7 @@ RSpec.describe Indicators::MassIndexCalculatorService do
 
       it "produces values in a reasonable range" do
         values = build_values(bars)
-        result = described_class.call(asset_values: values)
+        result = described_class.call(asset_values: values).fetch(:value)
 
         expect(result.compact.last).to be_between(0, 100)
       end
@@ -50,7 +50,7 @@ RSpec.describe Indicators::MassIndexCalculatorService do
         warmup = build_values(Array.new(43) { { high: 110, low: 100 } })
         values = build_values(Array.new(5) { { high: 112, low: 101 } })
 
-        result = described_class.call(asset_values: values, warmup_values: warmup)
+        result = described_class.call(asset_values: values, warmup_values: warmup).fetch(:value)
 
         expect(result.length).to eq(5)
       end

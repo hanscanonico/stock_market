@@ -17,6 +17,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       return Array.new(@asset_values.size) if all_values.size < 2
 
@@ -24,8 +30,6 @@ module Indicators
       offset = @warmup_values.length
       sar_all[offset..]
     end
-
-    private
 
     def compute_psar(values)
       highs = values.map { |v| v.high.to_f }

@@ -27,9 +27,9 @@ module Indicators
         )
         color = DC_COLORS.fetch(period, "rgb(128, 128, 128)")
         [
-          build_dc_dataset("DC Upper #{period}",  color, bands.map { |b| b&.dig(:upper) },  dashed: true),
-          build_dc_dataset("DC Middle #{period}", color, bands.map { |b| b&.dig(:middle) }, dashed: false),
-          build_dc_dataset("DC Lower #{period}",  color, bands.map { |b| b&.dig(:lower) },  dashed: true)
+          build_dc_dataset("DC Upper #{period}",  color, bands[:upper],  dashed: true),
+          build_dc_dataset("DC Middle #{period}", color, bands[:middle], dashed: false),
+          build_dc_dataset("DC Lower #{period}",  color, bands[:lower],  dashed: true)
         ]
       end
     end

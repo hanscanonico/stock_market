@@ -46,32 +46,6 @@ RSpec.describe Indicators::PeriodBuilderBaseService do
     end
   end
 
-  describe "data_key extraction" do
-    let(:subclass_with_data_key) do
-      Class.new(described_class) do
-        def calculator_class = Indicators::AtrCalculatorService
-        def colors           = { 14 => "rgb(1, 2, 3)" }
-        def label_prefix     = "TEST"
-        def pane             = "test"
-        def data_key         = :value
-      end
-    end
-
-    let(:asset_values) do
-      (1..20).map do |i|
-        create(:stock_value, asset: stock, date: (21 - i).days.ago,
-                             close: 100.0 + i, high: 105.0 + i, low: 95.0 + i)
-      end
-    end
-
-    it "extracts the keyed value from a hash-returning calculator" do
-      result = subclass_with_data_key.call(asset_values: asset_values, periods: [14])
-
-      expect(result.length).to eq(1)
-      expect(result.first[:data].length).to eq(asset_values.length)
-    end
-  end
-
   describe "pane inclusion" do
     context "with pane defined" do
       let(:paned_subclass) do

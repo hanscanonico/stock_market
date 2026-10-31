@@ -16,8 +16,10 @@ module Indicators
     end
 
     def call
-      fast = EmaCalculatorService.call(asset_values: @asset_values, period: FAST, warmup_values: @warmup_values)
-      slow = EmaCalculatorService.call(asset_values: @asset_values, period: SLOW, warmup_values: @warmup_values)
+      fast = EmaCalculatorService.call(asset_values: @asset_values, period: FAST,
+                                       warmup_values: @warmup_values).fetch(:value)
+      slow = EmaCalculatorService.call(asset_values: @asset_values, period: SLOW,
+                                       warmup_values: @warmup_values).fetch(:value)
 
       macd      = fast.zip(slow).map { |f, s| f && s ? f - s : nil }
       signal    = compute_signal(macd)
@@ -36,7 +38,7 @@ module Indicators
       return Array.new(macd.size) if non_nil_macd.size < SIGNAL
 
       macd_structs   = non_nil_macd.map { |v| MacdValue.new(v) }
-      signal_values  = EmaCalculatorService.call(asset_values: macd_structs, period: SIGNAL)
+      signal_values  = EmaCalculatorService.call(asset_values: macd_structs, period: SIGNAL).fetch(:value)
 
       Array.new(non_nil_start) + signal_values
     end

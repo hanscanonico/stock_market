@@ -11,6 +11,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       offset     = @warmup_values.length
 
@@ -19,8 +25,6 @@ module Indicators
       chop_all = compute_choppiness(all_values)
       @asset_values.size.times.map { |i| chop_all[i + offset] }
     end
-
-    private
 
     def compute_choppiness(values)
       chop = Array.new(values.size)

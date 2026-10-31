@@ -11,6 +11,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       offset     = @warmup_values.length
       return Array.new(@asset_values.size) if all_values.size < @period
@@ -19,8 +25,6 @@ module Indicators
       std_all = compute_std(closes)
       @asset_values.size.times.map { |i| std_all[i + offset] }
     end
-
-    private
 
     def compute_std(closes)
       closes.each_with_index.map do |_, i|

@@ -18,14 +18,14 @@ RSpec.describe Indicators::PivotPointsCalculatorService do
         values = build_values([{ h: 110, l: 90, c: 100 }])
         result = described_class.call(asset_values: values)
 
-        expect(result).to all(be_nil)
+        expect(result.values.flatten).to all(be_nil)
       end
 
       it "returns nil for the first bar with no warmup (guards against -1 index)" do
         values = build_values([{ h: 110, l: 90, c: 100 }, { h: 115, l: 95, c: 105 }])
         result = described_class.call(asset_values: values, warmup_values: [])
 
-        expect(result.first).to be_nil
+        expect(result[:p].first).to be_nil
       end
     end
 
@@ -42,7 +42,7 @@ RSpec.describe Indicators::PivotPointsCalculatorService do
       it "returns the same length as asset_values" do
         result = described_class.call(asset_values: values)
 
-        expect(result.length).to eq(3)
+        expect(result.values.map(&:length)).to all(eq(3))
       end
 
       context "with warmup provided" do
@@ -50,7 +50,7 @@ RSpec.describe Indicators::PivotPointsCalculatorService do
           warmup = build_values([{ h: 100, l: 80, c: 90 }])
           result = described_class.call(asset_values: values, warmup_values: warmup)
 
-          expect(result.first).not_to be_nil
+          expect(result[:p].first).not_to be_nil
         end
       end
     end
@@ -63,7 +63,7 @@ RSpec.describe Indicators::PivotPointsCalculatorService do
         result = described_class.call(asset_values: values, warmup_values: warmup)
 
         expected_p = (120 + 80 + 100) / 3.0
-        expect(result.first[:p]).to be_within(0.001).of(expected_p)
+        expect(result[:p].first).to be_within(0.001).of(expected_p)
       end
 
       it "computes R1 as 2P - L" do
@@ -74,7 +74,7 @@ RSpec.describe Indicators::PivotPointsCalculatorService do
 
         p = (120 + 80 + 100) / 3.0
         expected_r1 = (2 * p) - 80
-        expect(result.first[:r1]).to be_within(0.001).of(expected_r1)
+        expect(result[:r1].first).to be_within(0.001).of(expected_r1)
       end
 
       it "ensures R1 > P > S1" do
@@ -82,8 +82,8 @@ RSpec.describe Indicators::PivotPointsCalculatorService do
         values = build_values([{ h: 110, l: 90, c: 105 }])
         result = described_class.call(asset_values: values, warmup_values: warmup)
 
-        expect(result.first[:r1]).to be > result.first[:p]
-        expect(result.first[:p]).to be > result.first[:s1]
+        expect(result[:r1].first).to be > result[:p].first
+        expect(result[:p].first).to be > result[:s1].first
       end
     end
   end

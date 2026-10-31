@@ -3,6 +3,9 @@
 module Indicators
   class DonchianChannelsCalculatorService
     include Callable
+    include NamedSeries
+
+    OUTPUTS = %i[upper middle lower].freeze
 
     def initialize(asset_values:, period:, warmup_values: [])
       @asset_values = asset_values
@@ -11,6 +14,12 @@ module Indicators
     end
 
     def call
+      series_from_rows(band_rows, OUTPUTS)
+    end
+
+    private
+
+    def band_rows
       all_data = ohlc(@warmup_values) + ohlc(@asset_values)
       offset   = @warmup_values.length
       return nil_result if all_data.size < @period
@@ -25,8 +34,6 @@ module Indicators
         { upper: high, middle: (high + low) / 2.0, lower: low }
       end
     end
-
-    private
 
     def nil_result
       Array.new(@asset_values.size)

@@ -20,7 +20,7 @@ RSpec.describe "Indicator Alerts", type: :system, js: true do
       # Asset turbo frame loads asynchronously
       expect(page).to have_css("select[name='indicator_alert[asset_id]']")
 
-      select "EMA", from: "indicator_alert[indicator_kind]"
+      select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
       expect(page).to have_select("indicator_alert[period]")
       select "50", from: "indicator_alert[period]"
 
@@ -40,7 +40,7 @@ RSpec.describe "Indicator Alerts", type: :system, js: true do
 
       expect(page).to have_css("select[name='indicator_alert[asset_id]']")
 
-      select "MACD", from: "indicator_alert[indicator_kind]"
+      select I18n.t("assets.show.macd.title"), from: "indicator_alert[indicator_kind]"
       expect(page).to have_select("indicator_alert[output]")
 
       select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
@@ -50,6 +50,56 @@ RSpec.describe "Indicator Alerts", type: :system, js: true do
 
       expect(page).to have_current_path(indicator_alerts_path)
       expect(page).to have_text("MACD")
+    end
+  end
+
+  describe "the indicator picker" do
+    it "groups all 48 indicators under their categories, by full name", :aggregate_failures do
+      visit new_indicator_alert_path(asset_id: stock.id)
+
+      expect(page).to have_css("select[name='indicator_alert[asset_id]']")
+      expect(page).to have_css("select[name='indicator_alert[indicator_kind]'] optgroup[label='#{I18n.t('indicator_groups.volume')}']")
+      expect(page).to have_css("select[name='indicator_alert[indicator_kind]'] option[value]:not([value=''])", count: 48)
+      expect(page).to have_select("indicator_alert[indicator_kind]", with_options: [I18n.t("assets.show.klinger.title")])
+    end
+
+    it "lists Price first in the comparison picker only" do
+      visit new_indicator_alert_path(asset_id: stock.id)
+
+      expect(page).to have_css("select[name='indicator_alert[asset_id]']")
+      choose I18n.t("alerts.form.another_series")
+
+      compare_options = all("select[name='indicator_alert[compare_kind]'] option[value]:not([value=''])", visible: :all)
+      expect(compare_options.first[:value]).to eq("price")
+      expect(page).to have_no_css("select[name='indicator_alert[indicator_kind]'] option[value='price']", visible: :all)
+    end
+
+    it "creates an alert on an indicator that was not reachable before" do
+      visit new_indicator_alert_path(asset_id: stock.id)
+
+      expect(page).to have_css("select[name='indicator_alert[asset_id]']")
+
+      select I18n.t("assets.show.adx.title"), from: "indicator_alert[indicator_kind]"
+      select "14", from: "indicator_alert[period]"
+      select I18n.t("alerts.metrics.plus_di"), from: "indicator_alert[output]"
+      select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
+      fill_in "indicator_alert[threshold]", with: "25"
+
+      click_button I18n.t("alerts.form.save")
+
+      expect(page).to have_current_path(indicator_alerts_path)
+      expect(page).to have_text("ADX (14) #{I18n.t('alerts.metrics.plus_di')}")
+    end
+
+    it "does not offer the lagging Chikou line" do
+      visit new_indicator_alert_path(asset_id: stock.id)
+
+      expect(page).to have_css("select[name='indicator_alert[asset_id]']")
+
+      select I18n.t("assets.show.ichimoku.title"), from: "indicator_alert[indicator_kind]"
+
+      expect(page).to have_select("indicator_alert[output]", with_options: [I18n.t("alerts.metrics.tenkan")])
+      expect(page).to have_no_select("indicator_alert[output]", with_options: [I18n.t("alerts.metrics.chikou")])
     end
   end
 
@@ -95,7 +145,7 @@ RSpec.describe "Indicator Alerts", type: :system, js: true do
 
       expect(page).to have_css("select[name='indicator_alert[asset_id]']")
 
-      select "EMA", from: "indicator_alert[indicator_kind]"
+      select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
       expect(page).to have_select("indicator_alert[period]")
       select "50", from: "indicator_alert[period]"
       select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"

@@ -19,7 +19,7 @@ module Indicators
 
       return nil_result if all_values.size < (@period * 2) + SMOOTH_K + SMOOTH_D - 2
 
-      rsi_all   = RsiCalculatorService.call(asset_values: all_values, period: @period, warmup_values: [])
+      rsi_all   = RsiCalculatorService.call(asset_values: all_values, period: @period, warmup_values: []).fetch(:value)
       k_raw     = compute_raw_k(rsi_all)
       k_slow    = sma(k_raw, SMOOTH_K)
       d_line    = sma(k_slow, SMOOTH_D)

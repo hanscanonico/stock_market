@@ -4,8 +4,6 @@ module Indicators
   class ScreenerScanService
     include Callable
 
-    BUFFER = 5
-
     def initialize(criteria:, asset_scope:)
       @criteria    = criteria
       @asset_scope = asset_scope
@@ -35,13 +33,17 @@ module Indicators
     private
 
     def rows_needed
-      @rows_needed ||= begin
-        config = IndicatorConfig::REGISTRY[@criteria.indicator_kind.to_sym]
-        period = @criteria.period.to_i
-        compare_period = @criteria.compare_period.to_i
-        base = [period, compare_period].max
-        base + config.warmup_extra(@criteria.params || {}) + BUFFER
-      end
+      @rows_needed ||= [
+        series_rows(@criteria.indicator_kind, @criteria.period, @criteria.params),
+        series_rows(@criteria.compare_kind, @criteria.compare_period, {})
+      ].max
+    end
+
+    def series_rows(kind, period, params)
+      config = IndicatorConfig::REGISTRY[kind&.to_sym]
+      return IndicatorConfig::ROW_BUFFER unless config
+
+      config.rows_needed(period: period, params: params)
     end
 
     def load_values(asset_id)

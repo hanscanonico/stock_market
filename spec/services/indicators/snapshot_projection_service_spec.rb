@@ -21,22 +21,22 @@ RSpec.describe Indicators::SnapshotProjectionService do
   context "with an active threshold alert" do
     before do
       seed_history
-      create(:indicator_alert, asset: asset, indicator_kind: "sma", period: 5, output: "value",
+      create(:indicator_alert, asset: asset, indicator_kind: "sma", period: 20, output: "value",
                                comparator: "is_above", threshold: 50)
     end
 
     it "projects one snapshot for the referenced spec" do
       expect { described_class.call(asset: asset) }.to change(IndicatorSnapshot, :count).by(1)
       snapshot = IndicatorSnapshot.last
-      expect(snapshot.spec_key).to eq("sma|5||value")
+      expect(snapshot.spec_key).to eq("sma|20||value")
       expect(snapshot.date).to eq(asset.asset_values.maximum(:date))
     end
 
     it "stores exactly what the on-demand resolver would compute (correct by construction)" do
       described_class.call(asset: asset)
-      rows = Assets::Value.where(asset_id: asset.id).trailing(described_class::WINDOW)
+      rows = Assets::Value.where(asset_id: asset.id).trailing(IndicatorConfig::FULL_WINDOW)
       expected = Indicators::SeriesResolverService.call(
-        asset_values: rows, kind: "sma", period: 5, params: {}, output: "value"
+        asset_values: rows, kind: "sma", period: 20, params: {}, output: "value"
       ).compact.last
       expect(IndicatorSnapshot.last.value).to be_within(1e-6).of(expected)
     end
@@ -50,20 +50,20 @@ RSpec.describe Indicators::SnapshotProjectionService do
   context "with an indicator-vs-indicator alert" do
     before do
       seed_history
-      create(:indicator_alert, :series_comparison, asset: asset, indicator_kind: "sma", period: 5, output: "value")
+      create(:indicator_alert, :series_comparison, asset: asset, indicator_kind: "sma", period: 20, output: "value")
     end
 
     it "projects both the subject and the compare spec" do
       expect { described_class.call(asset: asset) }.to change(IndicatorSnapshot, :count).by(2)
-      expect(IndicatorSnapshot.pluck(:spec_key)).to contain_exactly("sma|5||value", "sma|50||value")
+      expect(IndicatorSnapshot.pluck(:spec_key)).to contain_exactly("sma|20||value", "sma|50||value")
     end
   end
 
   context "with the same spec referenced by two alerts" do
     before do
       seed_history
-      create(:indicator_alert, asset: asset, indicator_kind: "sma", period: 5, output: "value", comparator: "is_above", threshold: 10)
-      create(:indicator_alert, asset: asset, indicator_kind: "sma", period: 5, output: "value", comparator: "is_below", threshold: 999, user: create(:user))
+      create(:indicator_alert, asset: asset, indicator_kind: "sma", period: 20, output: "value", comparator: "is_above", threshold: 10)
+      create(:indicator_alert, asset: asset, indicator_kind: "sma", period: 20, output: "value", comparator: "is_below", threshold: 999, user: create(:user))
     end
 
     it "computes the shared spec once" do
@@ -74,7 +74,7 @@ RSpec.describe Indicators::SnapshotProjectionService do
   context "without enough history" do
     it "writes nothing" do
       create(:stock_value, asset: asset, date: Date.current, base_price: 100)
-      create(:indicator_alert, asset: asset, indicator_kind: "sma", period: 5, output: "value")
+      create(:indicator_alert, asset: asset, indicator_kind: "sma", period: 20, output: "value")
       expect { described_class.call(asset: asset) }.not_to change(IndicatorSnapshot, :count)
     end
   end

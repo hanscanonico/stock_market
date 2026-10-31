@@ -13,7 +13,7 @@ module Indicators
     end
 
     def call
-      data    = VwapCalculatorService.call(asset_values: @asset_values, warmup_values: @warmup_values)
+      data    = VwapCalculatorService.call(asset_values: @asset_values, warmup_values: @warmup_values).fetch(:value)
       dataset = build_dataset(label: "VWAP", data: data, border_color: VWAP_COLOR)
       [dataset.merge(borderWidth: 1.5, pointRadius: 0)]
     end

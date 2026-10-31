@@ -13,7 +13,7 @@ module Indicators
     end
 
     def call
-      data    = AdlCalculatorService.call(asset_values: @asset_values, warmup_values: @warmup_values)
+      data    = AdlCalculatorService.call(asset_values: @asset_values, warmup_values: @warmup_values).fetch(:value)
       dataset = build_dataset(label: "ADL", data: data, border_color: ADL_COLOR)
       [dataset.merge(borderWidth: 1.5, pointRadius: 0, pane: "adl")]
     end

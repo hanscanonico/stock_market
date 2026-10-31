@@ -4,6 +4,10 @@ require "rails_helper"
 
 RSpec.describe Indicators::BollingerBandsCalculatorService do
   describe ".call" do
+    def rows(result)
+      result.values.transpose.map { |row| result.keys.zip(row).to_h }
+    end
+
     def build_values(closes)
       closes.map.with_index do |close, i|
         instance_double("Assets::Value", close: close, date: i.days.ago.to_date)
@@ -15,8 +19,8 @@ RSpec.describe Indicators::BollingerBandsCalculatorService do
         values = build_values([10, 20, 30, 40])
         result = described_class.call(asset_values: values, period: 3)
 
-        expect(result[0]).to be_nil
-        expect(result[1]).to be_nil
+        expect(result[:middle][0]).to be_nil
+        expect(result[:middle][1]).to be_nil
       end
     end
 
@@ -25,8 +29,8 @@ RSpec.describe Indicators::BollingerBandsCalculatorService do
         values = build_values([10, 20, 30, 40])
         result = described_class.call(asset_values: values, period: 3)
 
-        expect(result[2][:middle]).to be_within(0.001).of(20.0)
-        expect(result[3][:middle]).to be_within(0.001).of(30.0)
+        expect(result[:middle][2]).to be_within(0.001).of(20.0)
+        expect(result[:middle][3]).to be_within(0.001).of(30.0)
       end
     end
 
@@ -35,8 +39,7 @@ RSpec.describe Indicators::BollingerBandsCalculatorService do
         values = build_values([10, 20, 30, 40, 50])
         result = described_class.call(asset_values: values, period: 3)
 
-        non_nil = result.compact
-        non_nil.each do |band|
+        rows(result).reject { |band| band[:upper].nil? }.each do |band|
           expect(band[:upper]).to be > band[:middle]
           expect(band[:lower]).to be < band[:middle]
         end
@@ -45,7 +48,7 @@ RSpec.describe Indicators::BollingerBandsCalculatorService do
       it "offsets upper and lower by 2 standard deviations" do
         values = build_values([10, 20, 30])
         result = described_class.call(asset_values: values, period: 3)
-        band = result[2]
+        band = rows(result)[2]
 
         mean = 20.0
         variance = (((10 - mean)**2) + ((20 - mean)**2) + ((30 - mean)**2)) / 3.0
@@ -60,7 +63,7 @@ RSpec.describe Indicators::BollingerBandsCalculatorService do
       it "produces zero-width bands (stddev = 0)" do
         values = build_values([100, 100, 100])
         result = described_class.call(asset_values: values, period: 3)
-        band = result[2]
+        band = rows(result)[2]
 
         expect(band[:upper]).to be_within(0.001).of(100.0)
         expect(band[:middle]).to be_within(0.001).of(100.0)
@@ -74,7 +77,7 @@ RSpec.describe Indicators::BollingerBandsCalculatorService do
         values = build_values([60, 70, 80])
         result = described_class.call(asset_values: values, period: 3, warmup_values: warmup)
 
-        expect(result.length).to eq(values.length)
+        expect(result.values.map(&:length)).to all(eq(values.length))
       end
 
       it "produces non-nil first value given sufficient warmup" do
@@ -82,8 +85,7 @@ RSpec.describe Indicators::BollingerBandsCalculatorService do
         values = build_values([40, 50])
         result = described_class.call(asset_values: values, period: 3, warmup_values: warmup)
 
-        expect(result.first).not_to be_nil
-        expect(result.first).to have_key(:middle)
+        expect(result[:middle].first).not_to be_nil
       end
 
       it "falls back to nil for insufficient warmup" do
@@ -91,16 +93,16 @@ RSpec.describe Indicators::BollingerBandsCalculatorService do
         values = build_values([20, 30])
         result = described_class.call(asset_values: values, period: 3, warmup_values: warmup)
 
-        expect(result.first).to be_nil
-        expect(result.last).not_to be_nil
+        expect(result[:middle].first).to be_nil
+        expect(result[:middle].last).not_to be_nil
       end
     end
 
     context "with empty input" do
-      it "returns an empty array" do
+      it "returns empty series" do
         result = described_class.call(asset_values: [], period: 20)
 
-        expect(result).to eq([])
+        expect(result.values).to all(eq([]))
       end
     end
   end

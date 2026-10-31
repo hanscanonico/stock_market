@@ -14,6 +14,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       offset = @warmup_values.length
       return Array.new(@asset_values.size) if all_values.size < @atr_period
@@ -22,8 +28,6 @@ module Indicators
       st_all  = compute_supertrend(all_values, atr_all)
       st_all[offset..]
     end
-
-    private
 
     def compute_supertrend(values, atr_all)
       result = Array.new(values.size)

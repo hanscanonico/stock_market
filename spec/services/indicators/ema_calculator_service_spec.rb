@@ -15,7 +15,7 @@ RSpec.describe Indicators::EmaCalculatorService do
         # SMA seed at index 2 = 2.0, k = 2/(3+1) = 0.5
         # index 3: 4*0.5 + 2.0*0.5 = 3.0; index 4: 5*0.5 + 3.0*0.5 = 4.0
         values = build_values([1, 2, 3, 4, 5])
-        result = described_class.call(asset_values: values, period: 3)
+        result = described_class.call(asset_values: values, period: 3).fetch(:value)
 
         expect(result[0]).to be_nil
         expect(result[1]).to be_nil
@@ -26,7 +26,7 @@ RSpec.describe Indicators::EmaCalculatorService do
 
       it "returns nil for the first period - 1 entries" do
         values = build_values([10, 20, 30, 40])
-        result = described_class.call(asset_values: values, period: 3)
+        result = described_class.call(asset_values: values, period: 3).fetch(:value)
 
         expect(result[0]).to be_nil
         expect(result[1]).to be_nil
@@ -35,7 +35,7 @@ RSpec.describe Indicators::EmaCalculatorService do
 
       it "output length matches asset_values length" do
         values = build_values([10, 20, 30, 40, 50])
-        result = described_class.call(asset_values: values, period: 3)
+        result = described_class.call(asset_values: values, period: 3).fetch(:value)
 
         expect(result.length).to eq(5)
       end
@@ -44,7 +44,7 @@ RSpec.describe Indicators::EmaCalculatorService do
     context "with period of 1" do
       it "returns the original close values" do
         values = build_values([10, 20, 30])
-        result = described_class.call(asset_values: values, period: 1)
+        result = described_class.call(asset_values: values, period: 1).fetch(:value)
 
         expect(result).to eq([10.0, 20.0, 30.0])
       end
@@ -53,7 +53,7 @@ RSpec.describe Indicators::EmaCalculatorService do
     context "when period is greater than data length" do
       it "returns all nils" do
         values = build_values([10, 20])
-        result = described_class.call(asset_values: values, period: 5)
+        result = described_class.call(asset_values: values, period: 5).fetch(:value)
 
         expect(result).to eq([nil, nil])
       end
@@ -61,7 +61,7 @@ RSpec.describe Indicators::EmaCalculatorService do
 
     context "with empty input" do
       it "returns an empty array" do
-        result = described_class.call(asset_values: [], period: 20)
+        result = described_class.call(asset_values: [], period: 20).fetch(:value)
 
         expect(result).to eq([])
       end
@@ -71,7 +71,7 @@ RSpec.describe Indicators::EmaCalculatorService do
       it "produces a non-nil first value given sufficient warmup" do
         warmup = build_values([10, 20, 30])
         values  = build_values([40, 50])
-        result  = described_class.call(asset_values: values, period: 3, warmup_values: warmup)
+        result  = described_class.call(asset_values: values, period: 3, warmup_values: warmup).fetch(:value)
 
         expect(result.length).to eq(2)
         expect(result.first).not_to be_nil
@@ -80,7 +80,7 @@ RSpec.describe Indicators::EmaCalculatorService do
       it "returns the same length as asset_values" do
         warmup = build_values([1, 2, 3, 4, 5])
         values  = build_values([6, 7, 8])
-        result  = described_class.call(asset_values: values, period: 3, warmup_values: warmup)
+        result  = described_class.call(asset_values: values, period: 3, warmup_values: warmup).fetch(:value)
 
         expect(result.length).to eq(values.length)
       end
@@ -88,7 +88,7 @@ RSpec.describe Indicators::EmaCalculatorService do
       it "falls back to nil without sufficient warmup" do
         warmup = build_values([10])
         values  = build_values([20, 30])
-        result  = described_class.call(asset_values: values, period: 3, warmup_values: warmup)
+        result  = described_class.call(asset_values: values, period: 3, warmup_values: warmup).fetch(:value)
 
         expect(result.first).to be_nil
         expect(result.last).not_to be_nil
@@ -96,8 +96,8 @@ RSpec.describe Indicators::EmaCalculatorService do
 
       it "behaves identically to no warmup given an empty warmup array" do
         values = build_values([10, 20, 30, 40])
-        expect(described_class.call(asset_values: values, period: 3, warmup_values: [])).to \
-          eq(described_class.call(asset_values: values, period: 3))
+        expect(described_class.call(asset_values: values, period: 3, warmup_values: []).fetch(:value)).to \
+          eq(described_class.call(asset_values: values, period: 3).fetch(:value))
       end
     end
   end

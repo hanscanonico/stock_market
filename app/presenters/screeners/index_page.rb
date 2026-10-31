@@ -33,7 +33,7 @@ module Screeners
     end
 
     def alertable_configs
-      IndicatorConfig::REGISTRY.values.select { |c| c.alert_metrics.present? }
+      IndicatorConfig::REGISTRY.values
     end
 
     def categories

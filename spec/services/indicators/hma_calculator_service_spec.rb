@@ -13,21 +13,21 @@ RSpec.describe Indicators::HmaCalculatorService do
     context "basic correctness" do
       it "returns nil for early entries that cannot be computed" do
         values = build_values((1..10).to_a)
-        result = described_class.call(asset_values: values, period: 4)
+        result = described_class.call(asset_values: values, period: 4).fetch(:value)
 
         expect(result.first).to be_nil
       end
 
       it "output length matches asset_values length" do
         values = build_values((1..20).to_a)
-        result = described_class.call(asset_values: values, period: 4)
+        result = described_class.call(asset_values: values, period: 4).fetch(:value)
 
         expect(result.length).to eq(20)
       end
 
       it "produces non-nil values once sufficient data is available" do
         values = build_values((1..20).to_a)
-        result = described_class.call(asset_values: values, period: 4)
+        result = described_class.call(asset_values: values, period: 4).fetch(:value)
 
         expect(result.compact).not_to be_empty
       end
@@ -36,8 +36,8 @@ RSpec.describe Indicators::HmaCalculatorService do
         closes = (1..30).map(&:to_f)
         values = build_values(closes)
 
-        hma_result = described_class.call(asset_values: values, period: 10)
-        wma_result = Indicators::WmaCalculatorService.call(asset_values: values, period: 10)
+        hma_result = described_class.call(asset_values: values, period: 10).fetch(:value)
+        wma_result = Indicators::WmaCalculatorService.call(asset_values: values, period: 10).fetch(:value)
 
         expect(hma_result.compact.last).to be > wma_result.compact.last
       end
@@ -45,7 +45,7 @@ RSpec.describe Indicators::HmaCalculatorService do
 
     context "with empty input" do
       it "returns an empty array" do
-        result = described_class.call(asset_values: [], period: 9)
+        result = described_class.call(asset_values: [], period: 9).fetch(:value)
 
         expect(result).to eq([])
       end
@@ -55,7 +55,7 @@ RSpec.describe Indicators::HmaCalculatorService do
       it "returns the same length as asset_values" do
         warmup = build_values((1..20).to_a)
         values = build_values((21..30).to_a)
-        result = described_class.call(asset_values: values, period: 9, warmup_values: warmup)
+        result = described_class.call(asset_values: values, period: 9, warmup_values: warmup).fetch(:value)
 
         expect(result.length).to eq(values.length)
       end

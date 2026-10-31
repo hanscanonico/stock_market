@@ -89,7 +89,7 @@ RSpec.describe Screeners::IndexPage do
         [{ asset: apple, value: 2 }, { asset: zeta, value: 1 }]
       )
 
-      page = build_page(indicator_kind: "rsi", output: "value",
+      page = build_page(indicator_kind: "rsi", period: "14", output: "value",
                         comparator: "crosses_above", threshold: "70", sort: "current_price")
 
       expect(page.matches.pluck(:asset)).to eq([zeta, apple])

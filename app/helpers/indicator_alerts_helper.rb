@@ -20,29 +20,22 @@ module IndicatorAlertsHelper
 
     parts = [config.abbr]
     parts << "(#{period})" if period.present?
-    if config.alert_metrics&.key?(output.to_s) && config.alert_metrics.size > 1
-      parts << t(config.alert_metrics[output.to_s])
-    end
+    parts << t(config.outputs[output.to_s]) if config.outputs.key?(output.to_s) && config.outputs.size > 1
     parts.join(" ")
   end
 
   def alert_indicator_options(alertable_configs, include_price: false)
-    options = alertable_configs.map { |c| [c.abbr, c.kind.to_s] }
-    options.unshift([t("alerts.series.price"), "price"]) if include_price
-    options
+    groups = alertable_configs.group_by(&:group).map do |group, configs|
+      [t("indicator_groups.#{group}"), configs.map { |c| [t("#{c.i18n_namespace}.title"), c.kind.to_s] }]
+    end
+    groups.unshift([t("alerts.series.price"), [[t("alerts.series.price"), "price"]]]) if include_price
+    groups
   end
 
   def alert_registry_json(alertable_configs)
-    registry = {}
-    alertable_configs.each do |config|
-      calc_params = config.calculator.instance_method(:initialize).parameters.map(&:last)
-      periods = if calc_params.include?(:period)
-                  (config.pro_periods || config.free_periods || []).uniq.sort
-                else
-                  []
-                end
-      outputs = config.alert_metrics.map { |key, i18n_key| [t(i18n_key), key] }
-      registry[config.kind.to_s] = { periods: periods, outputs: outputs }
+    registry = alertable_configs.to_h do |config|
+      outputs = config.alert_outputs.map { |key, i18n_key| [t(i18n_key), key] }
+      [config.kind.to_s, { periods: config.selectable_periods, outputs: outputs }]
     end
     registry.to_json
   end

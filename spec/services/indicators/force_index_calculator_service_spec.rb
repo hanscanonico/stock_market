@@ -13,7 +13,7 @@ RSpec.describe Indicators::ForceIndexCalculatorService do
     context "with insufficient data (single bar)" do
       it "returns an array of nils" do
         values = build_values([{ close: 100, volume: 1000 }])
-        result = described_class.call(asset_values: values, period: 13)
+        result = described_class.call(asset_values: values, period: 13).fetch(:value)
 
         expect(result).to all(be_nil)
       end
@@ -24,7 +24,7 @@ RSpec.describe Indicators::ForceIndexCalculatorService do
         data = 20.times.map { |i| { close: 100.0 + i, volume: 1_000_000 } }
         values = build_values(data)
 
-        result = described_class.call(asset_values: values, period: 13)
+        result = described_class.call(asset_values: values, period: 13).fetch(:value)
 
         expect(result.compact).not_to be_empty
       end
@@ -36,7 +36,7 @@ RSpec.describe Indicators::ForceIndexCalculatorService do
           data = Array.new(15) { |i| { close: 100.0 + i, volume: 1_000_000 } }
           values = build_values(data)
 
-          result = described_class.call(asset_values: values, period: 13)
+          result = described_class.call(asset_values: values, period: 13).fetch(:value)
 
           expect(result.compact.last).to be_positive
         end
@@ -47,7 +47,7 @@ RSpec.describe Indicators::ForceIndexCalculatorService do
           data = Array.new(15) { |i| { close: 200.0 - i, volume: 1_000_000 } }
           values = build_values(data)
 
-          result = described_class.call(asset_values: values, period: 13)
+          result = described_class.call(asset_values: values, period: 13).fetch(:value)
 
           expect(result.compact.last).to be_negative
         end
@@ -59,7 +59,7 @@ RSpec.describe Indicators::ForceIndexCalculatorService do
         warmup = build_values(Array.new(13) { { close: 100.0, volume: 500_000 } })
         values = build_values([{ close: 105.0, volume: 1_000_000 }, { close: 110.0, volume: 1_000_000 }])
 
-        result = described_class.call(asset_values: values, period: 13, warmup_values: warmup)
+        result = described_class.call(asset_values: values, period: 13, warmup_values: warmup).fetch(:value)
 
         expect(result.length).to eq(2)
       end

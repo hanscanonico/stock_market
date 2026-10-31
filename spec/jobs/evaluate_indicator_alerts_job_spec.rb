@@ -99,7 +99,7 @@ RSpec.describe EvaluateIndicatorAlertsJob, type: :job do
       alert.claim_trigger!(70.0)
 
       triggers_by_user = Hash.new { |h, k| h[k] = [] }
-      asset_values = Assets::Value.where(asset_id: asset.id).trailing(500)
+      asset_values = Assets::Value.where(asset_id: asset.id).trailing(IndicatorConfig::FULL_WINDOW)
       described_class.new.send(:evaluate_alert, stale, asset_values, triggers_by_user)
 
       expect(triggers_by_user).to be_empty

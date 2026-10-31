@@ -11,6 +11,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_data = ohlc(@warmup_values) + ohlc(@asset_values)
       offset = @warmup_values.length
 
@@ -18,8 +24,6 @@ module Indicators
 
       @asset_values.size.times.map { |i| williams_r_at(all_data, i + offset) }
     end
-
-    private
 
     def williams_r_at(all_data, full_i)
       return nil if full_i < @period - 1

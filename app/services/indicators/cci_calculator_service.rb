@@ -13,6 +13,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       offset = @warmup_values.length
 
@@ -21,8 +27,6 @@ module Indicators
       cci_all = compute_cci(all_values)
       @asset_values.size.times.map { |i| cci_all[i + offset] }
     end
-
-    private
 
     def compute_cci(values)
       tp  = values.map { |v| (v.high.to_f + v.low.to_f + v.close.to_f) / 3.0 }

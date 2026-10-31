@@ -11,6 +11,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       warmup_closes = @warmup_values.map { |v| v.close.to_f }
       actual_closes = @asset_values.map { |v| v.close.to_f }
       all_closes = warmup_closes + actual_closes
@@ -26,8 +32,6 @@ module Indicators
       hma_all = compute_wma_on_series(diff, sqrt_period)
       actual_closes.size.times.map { |i| hma_all[i + offset] }
     end
-
-    private
 
     def build_diff_series(wma_half, wma_full)
       wma_half.each_index.map do |i|

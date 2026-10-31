@@ -31,8 +31,8 @@ RSpec.describe ScreenerCriteria do
       expect(criteria).to be_valid
     end
 
-    context "with a non-alertable indicator kind" do
-      before { criteria.indicator_kind = "atr" }
+    context "with an indicator kind outside the registry" do
+      before { criteria.indicator_kind = "not_an_indicator" }
 
       it "is invalid" do
         expect(criteria).not_to be_valid
@@ -73,10 +73,10 @@ RSpec.describe ScreenerCriteria do
       end
     end
 
-    context "with a non-alertable compare_kind" do
+    context "with a compare_kind outside the registry" do
       before do
         criteria.threshold = nil
-        criteria.compare_kind = "atr"
+        criteria.compare_kind = "not_an_indicator"
       end
 
       it "is invalid" do

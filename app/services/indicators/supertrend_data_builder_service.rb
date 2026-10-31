@@ -18,7 +18,7 @@ module Indicators
         asset_values: @asset_values,
         warmup_values: @warmup_values,
         params: @params
-      )
+      ).fetch(:value)
       dataset = build_dataset(label: "ST", data: data, border_color: SUPERTREND_COLOR)
       [dataset.merge(borderWidth: 2, pointRadius: 0)]
     end

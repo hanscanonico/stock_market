@@ -13,6 +13,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       offset     = @warmup_values.length
       return Array.new(@asset_values.size) if all_values.size < SLOW_PERIOD
@@ -20,8 +26,6 @@ module Indicators
       ao_all = compute_ao(all_values)
       @asset_values.size.times.map { |i| ao_all[i + offset] }
     end
-
-    private
 
     def compute_ao(values)
       medians = values.map { |v| (v.high.to_f + v.low.to_f) / 2.0 }

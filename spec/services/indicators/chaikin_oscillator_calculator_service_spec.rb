@@ -17,7 +17,7 @@ RSpec.describe Indicators::ChaikinOscillatorCalculatorService do
     context "with insufficient data" do
       it "returns all nils for fewer than 10 bars" do
         values = uniform_values(5)
-        result = described_class.call(asset_values: values)
+        result = described_class.call(asset_values: values).fetch(:value)
 
         expect(result).to all(be_nil)
       end
@@ -26,21 +26,21 @@ RSpec.describe Indicators::ChaikinOscillatorCalculatorService do
     context "basic correctness" do
       it "returns the same length as asset_values" do
         values = uniform_values(20)
-        result = described_class.call(asset_values: values)
+        result = described_class.call(asset_values: values).fetch(:value)
 
         expect(result.length).to eq(20)
       end
 
       it "returns non-nil values after the slow EMA period" do
         values = uniform_values(20)
-        result = described_class.call(asset_values: values)
+        result = described_class.call(asset_values: values).fetch(:value)
 
         expect(result.compact).not_to be_empty
       end
 
       it "returns 0.0 for perfectly neutral (midpoint close) bars" do
         values = uniform_values(20, high: 110, low: 90, close: 100, volume: 1000)
-        result = described_class.call(asset_values: values)
+        result = described_class.call(asset_values: values).fetch(:value)
 
         result.compact.each { |v| expect(v).to be_within(0.01).of(0.0) }
       end
@@ -50,7 +50,7 @@ RSpec.describe Indicators::ChaikinOscillatorCalculatorService do
       it "returns the same length as asset_values" do
         warmup = uniform_values(10)
         values = uniform_values(15)
-        result = described_class.call(asset_values: values, warmup_values: warmup)
+        result = described_class.call(asset_values: values, warmup_values: warmup).fetch(:value)
 
         expect(result.length).to eq(15)
       end

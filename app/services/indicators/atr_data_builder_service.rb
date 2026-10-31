@@ -16,6 +16,5 @@ module Indicators
     def colors           = COLORS
     def label_prefix     = "ATR"
     def pane             = "atr"
-    def data_key         = :value
   end
 end

@@ -49,7 +49,8 @@ class IndicatorAlertsController < ApplicationController
   end
 
   def toggle
-    @indicator_alert.update!(active: !@indicator_alert.active)
+    # update_columns: a toggle must not be blocked by condition validations (e.g. a removed period).
+    @indicator_alert.update_columns(active: !@indicator_alert.active, updated_at: Time.current)
 
     respond_to do |format|
       format.turbo_stream
@@ -64,7 +65,7 @@ class IndicatorAlertsController < ApplicationController
   end
 
   def alertable_configs
-    IndicatorConfig::REGISTRY.values.select { |c| c.alert_metrics.present? }
+    IndicatorConfig::REGISTRY.values
   end
 
   def indicator_alert_params

@@ -11,6 +11,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       offset     = @warmup_values.length
       return Array.new(@asset_values.size) if all_values.size <= @period
@@ -19,8 +25,6 @@ module Indicators
       roc_all = compute_roc(closes)
       @asset_values.size.times.map { |i| roc_all[i + offset] }
     end
-
-    private
 
     def compute_roc(closes)
       roc = Array.new(closes.size)

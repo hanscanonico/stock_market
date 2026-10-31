@@ -9,8 +9,10 @@ module Indicators
 
       validate :indicator_kind_is_alertable
       validate :output_valid_for_kind
+      validate :period_valid_for_kind
       validate :compare_kind_is_alertable
       validate :compare_output_valid_for_kind
+      validate :compare_period_valid_for_kind
       validate :exactly_one_right_branch
     end
 
@@ -20,40 +22,55 @@ module Indicators
       return if output.present?
 
       config = IndicatorConfig::REGISTRY[indicator_kind&.to_sym]
-      return unless config&.alert_metrics&.size == 1
+      return unless config&.alert_outputs&.size == 1
 
-      self.output = config.alert_metrics.keys.first
+      self.output = config.alert_outputs.keys.first
     end
 
     def indicator_kind_is_alertable
-      config = IndicatorConfig::REGISTRY[indicator_kind&.to_sym]
-      return if config&.alert_metrics.present?
+      return if IndicatorConfig::REGISTRY.key?(indicator_kind&.to_sym)
 
       errors.add(:indicator_kind, :not_alertable)
     end
 
     def output_valid_for_kind
       config = IndicatorConfig::REGISTRY[indicator_kind&.to_sym]
-      return unless config&.alert_metrics
+      return unless config
 
-      errors.add(:output, :invalid) unless config.alert_metrics.key?(output)
+      errors.add(:output, :invalid) unless config.alert_outputs.key?(output)
+    end
+
+    def period_valid_for_kind
+      config = IndicatorConfig::REGISTRY[indicator_kind&.to_sym]
+      return unless config&.takes_period?
+
+      errors.add(:period, :invalid) unless config.selectable_periods.include?(period)
     end
 
     def compare_kind_is_alertable
       return if compare_kind.blank?
       return if compare_kind == "price"
+      return if IndicatorConfig::REGISTRY.key?(compare_kind.to_sym)
 
-      config = IndicatorConfig::REGISTRY[compare_kind.to_sym]
-      errors.add(:compare_kind, :not_alertable) if config&.alert_metrics.blank?
+      errors.add(:compare_kind, :not_alertable)
     end
 
     def compare_output_valid_for_kind
       return unless compare_kind.present? && compare_kind != "price"
 
       config = IndicatorConfig::REGISTRY[compare_kind.to_sym]
-      return unless config&.alert_metrics
+      return unless config
 
-      errors.add(:compare_output, :invalid) unless config.alert_metrics.key?(compare_output.to_s)
+      errors.add(:compare_output, :invalid) unless config.alert_outputs.key?(compare_output.to_s)
+    end
+
+    def compare_period_valid_for_kind
+      return if compare_kind.blank?
+
+      config = IndicatorConfig::REGISTRY[compare_kind.to_sym]
+      return unless config&.takes_period?
+
+      errors.add(:compare_period, :invalid) unless config.selectable_periods.include?(compare_period)
     end
 
     def exactly_one_right_branch

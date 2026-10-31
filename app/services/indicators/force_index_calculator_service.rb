@@ -11,6 +11,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       return Array.new(@asset_values.size) if all_values.size < 2
 
@@ -20,8 +26,6 @@ module Indicators
       offset = @warmup_values.length
       fi_ema[offset..]
     end
-
-    private
 
     def compute_raw(values)
       Array.new(values.size, 0.0).tap do |fi|

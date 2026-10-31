@@ -3,6 +3,9 @@
 module Indicators
   class HeikinAshiCalculatorService
     include Callable
+    include NamedSeries
+
+    OUTPUTS = %i[ha_open ha_high ha_low ha_close].freeze
 
     def initialize(asset_values:, warmup_values: [])
       @asset_values  = asset_values
@@ -10,6 +13,12 @@ module Indicators
     end
 
     def call
+      series_from_rows(ha_rows, OUTPUTS)
+    end
+
+    private
+
+    def ha_rows
       all_values = @warmup_values + @asset_values
       return Array.new(@asset_values.size) if all_values.empty?
 
@@ -17,8 +26,6 @@ module Indicators
       offset    = @warmup_values.length
       ha_series[offset..]
     end
-
-    private
 
     def compute_ha(values)
       ha = Array.new(values.size)

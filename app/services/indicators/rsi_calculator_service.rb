@@ -11,6 +11,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       warmup_closes = @warmup_values.map(&:close)
       actual_closes = @asset_values.map(&:close)
       all_closes = warmup_closes + actual_closes
@@ -21,8 +27,6 @@ module Indicators
       rsi_all = compute_rsi_series(all_closes)
       actual_closes.each_with_index.map { |_, i| rsi_all[i + offset] }
     end
-
-    private
 
     def compute_rsi_series(closes)
       rsi = Array.new(closes.size)

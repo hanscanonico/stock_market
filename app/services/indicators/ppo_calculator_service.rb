@@ -16,8 +16,10 @@ module Indicators
     end
 
     def call
-      fast = EmaCalculatorService.call(asset_values: @asset_values, period: FAST, warmup_values: @warmup_values)
-      slow = EmaCalculatorService.call(asset_values: @asset_values, period: SLOW, warmup_values: @warmup_values)
+      fast = EmaCalculatorService.call(asset_values: @asset_values, period: FAST,
+                                       warmup_values: @warmup_values).fetch(:value)
+      slow = EmaCalculatorService.call(asset_values: @asset_values, period: SLOW,
+                                       warmup_values: @warmup_values).fetch(:value)
 
       ppo       = fast.zip(slow).map { |f, s| f && s && !s.zero? ? 100.0 * (f - s) / s : nil }
       signal    = compute_signal(ppo)
@@ -36,7 +38,7 @@ module Indicators
       return Array.new(ppo.size) if non_nil_ppo.size < SIGNAL
 
       ppo_structs   = non_nil_ppo.map { |v| PpoValue.new(v) }
-      signal_values = EmaCalculatorService.call(asset_values: ppo_structs, period: SIGNAL)
+      signal_values = EmaCalculatorService.call(asset_values: ppo_structs, period: SIGNAL).fetch(:value)
 
       Array.new(non_nil_start) + signal_values
     end

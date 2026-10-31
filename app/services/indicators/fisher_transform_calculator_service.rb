@@ -13,6 +13,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       offset     = @warmup_values.length
       return Array.new(@asset_values.size) if all_values.size < @period
@@ -21,8 +27,6 @@ module Indicators
       fisher_all = compute_fisher(hl2_series)
       @asset_values.size.times.map { |i| fisher_all[i + offset] }
     end
-
-    private
 
     def compute_fisher(hl2)
       fisher = Array.new(hl2.size)

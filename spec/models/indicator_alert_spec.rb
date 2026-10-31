@@ -23,8 +23,8 @@ RSpec.describe IndicatorAlert, type: :model do
   end
 
   describe "indicator_kind validation" do
-    it "rejects non-alertable kinds" do
-      alert = described_class.new(valid_attrs.merge(indicator_kind: "adx"))
+    it "rejects kinds outside the registry" do
+      alert = described_class.new(valid_attrs.merge(indicator_kind: "not_an_indicator"))
       expect(alert).not_to be_valid
       expect(alert.errors[:indicator_kind]).to be_present
     end
@@ -115,6 +115,23 @@ RSpec.describe IndicatorAlert, type: :model do
       alert = create(:indicator_alert, user: user, asset: asset, repeat: false)
       alert.claim_trigger!(72.5)
       expect(alert.reload).not_to be_active
+    end
+
+    it "still claims an alert whose stored condition no longer validates" do
+      alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
+      alert.update_columns(indicator_kind: "sma", period: 5)
+
+      expect(alert.reload.claim_trigger!(72.5)).to be(true)
+      expect(alert.reload.last_value).to eq(72.5)
+    end
+
+    it "advances updated_at" do
+      alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
+      alert.update_columns(updated_at: 1.day.ago)
+
+      alert.claim_trigger!(72.5)
+
+      expect(alert.reload.updated_at).to be_within(5.seconds).of(Time.current)
     end
 
     context "when a concurrent run already claimed the alert" do
