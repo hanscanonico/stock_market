@@ -10,7 +10,6 @@ class SingleAssetImportJob < ApplicationJob
       asset = Assets::SingleSyncService.call(symbol: symbol, name: name, category: category)
       broadcast_success(asset)
       record_sync_success(asset)
-      emit_data_updated_event(asset)
     rescue StandardError => e
       # Retryable transients bubble up silently for retry_on; surface to the
       # operator only once retries are exhausted.

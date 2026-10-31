@@ -10,7 +10,6 @@ class SingleAssetUpdateJob < ApplicationJob
       asset = Assets::SingleSyncService.call(symbol: symbol, name: name, category: category)
       broadcast_row_success(asset)
       record_sync_success(asset, run_id: run_id)
-      emit_data_updated_event(asset)
     rescue StandardError => e
       Rails.logger.error "❌ SingleAssetUpdateJob failed for #{symbol} (attempt #{executions}): #{e.message}"
       # Let a retryable transient bubble up silently so retry_on reschedules it;
