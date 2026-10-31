@@ -33,8 +33,85 @@ RSpec.describe "Indicator registry contract" do
 
   periods_for = ->(config) { config.takes_period? ? config.selectable_periods : [nil] }
 
+  pane_problems = lambda do |settings|
+    band, ticks = settings.values_at("band", "yTickValues")
+    y_min, y_max = settings.values_at("yMin", "yMax")
+    valid_bounds = [y_min, y_max].compact.all?(Numeric)
+    valid_band = band.is_a?(Hash) && band.keys.sort == %w[lower upper] && band.values.all?(Numeric)
+    valid_ticks = ticks.is_a?(Array) && ticks.any? && ticks.all?(Numeric) && ticks == ticks.uniq.sort
+    outside_range = ->(value) { valid_bounds && ((y_min && value < y_min) || (y_max && value > y_max)) }
+
+    {
+      "unknown setting" => (settings.keys - %w[type yMin yMax yTickValues band zeroLine]).any?,
+      "type must be line or bar" => settings.key?("type") && %w[line bar].exclude?(settings["type"]),
+      "zeroLine must be true when set" => settings.key?("zeroLine") && settings["zeroLine"] != true,
+      "zeroLine must sit inside the y range" => settings["zeroLine"] == true && outside_range.call(0),
+      "yMin and yMax must be numeric" => !valid_bounds,
+      "yMin must be below yMax" => valid_bounds && y_min && y_max && y_min >= y_max,
+      "yTickValues must be an ascending list of numbers" => settings.key?("yTickValues") && !valid_ticks,
+      "yTickValues must sit inside the y range" => valid_ticks && ticks.any?(&outside_range),
+      "band must have only a numeric upper and lower" => settings.key?("band") && !valid_band,
+      "band upper must exceed lower" => valid_band && band["upper"] <= band["lower"],
+      "band must sit inside the y range" => valid_band && band.values.any?(&outside_range),
+      "band edges must be listed in yTickValues" => valid_band && valid_ticks && (band.values - ticks).any?
+    }.select { |_problem, broken| broken }.keys
+  end
+
   it "covers all 48 indicators" do
     expect(IndicatorConfig::REGISTRY.size).to eq(48)
+  end
+
+  it "gives pane settings only to paned indicators" do
+    expect(IndicatorConfig::REGISTRY.values.reject(&:paned?).select { |c| c.pane.any? }).to be_empty
+  end
+
+  describe "the pane settings check" do
+    [
+      {},
+      { "type" => "bar", "zeroLine" => true },
+      { "band" => { "upper" => -20, "lower" => -80 }, "yMin" => -100, "yMax" => 0,
+        "yTickValues" => [-100, -80, -50, -20, 0] },
+      { "band" => { "upper" => 100, "lower" => -100 }, "yTickValues" => [-200, -100, 0, 100, 200] }
+    ].each do |settings|
+      it "accepts #{settings}" do
+        expect(pane_problems.call(settings)).to be_empty
+      end
+    end
+
+    {
+      "an unknown setting" => [{ "y_min" => 0 }, "unknown setting"],
+      "an unknown chart type" => [{ "type" => "pie" }, "type must be line or bar"],
+      "a zero line set to false" => [{ "zeroLine" => false }, "zeroLine must be true when set"],
+      "a zero line outside the y range" => [{ "zeroLine" => true, "yMin" => 10, "yMax" => 100 },
+                                            "zeroLine must sit inside the y range"],
+      "a non-numeric bound" => [{ "yMin" => "0" }, "yMin and yMax must be numeric"],
+      "an inverted y range" => [{ "yMin" => 100, "yMax" => 0 }, "yMin must be below yMax"],
+      "ticks that are not a list" => [{ "yTickValues" => 50 }, "yTickValues must be an ascending list of numbers"],
+      "an empty tick list" => [{ "yTickValues" => [] }, "yTickValues must be an ascending list of numbers"],
+      "unordered ticks" => [{ "yTickValues" => [50, 0, 100] }, "yTickValues must be an ascending list of numbers"],
+      "ticks outside the y range" => [{ "yMin" => 0, "yMax" => 100, "yTickValues" => [0, 150] },
+                                      "yTickValues must sit inside the y range"],
+      "a band with a missing edge" => [{ "band" => { "upper" => 70 } },
+                                       "band must have only a numeric upper and lower"],
+      "a band with an extra key" => [{ "band" => { "upper" => 70, "lower" => 30, "middle" => 50 } },
+                                     "band must have only a numeric upper and lower"],
+      "an inverted band" => [{ "band" => { "upper" => 30, "lower" => 70 } }, "band upper must exceed lower"],
+      "a band outside the y range" => [{ "band" => { "upper" => 120, "lower" => 30 }, "yMin" => 0, "yMax" => 100 },
+                                       "band must sit inside the y range"],
+      "band edges missing from the ticks" => [{ "band" => { "upper" => 70, "lower" => 30 },
+                                                "yTickValues" => [0, 50, 100] },
+                                              "band edges must be listed in yTickValues"]
+    }.each do |description, (settings, problem)|
+      it "rejects #{description}" do
+        expect(pane_problems.call(settings)).to include(problem)
+      end
+    end
+  end
+
+  IndicatorConfig::REGISTRY.values.select(&:paned?).each do |config|
+    it "declares valid pane settings for #{config.kind}" do
+      expect(pane_problems.call(config.pane)).to be_empty
+    end
   end
 
   IndicatorConfig::REGISTRY.each_value do |config|

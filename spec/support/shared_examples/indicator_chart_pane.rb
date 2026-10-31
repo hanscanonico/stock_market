@@ -27,6 +27,6 @@ RSpec.shared_examples "an indicator chart pane" do |pane:, enable_param:, enable
 
     visit instrument_path(:symbol => stock.symbol, enable_param => enable_value)
     expect(page).to have_css(".#{pane_class}-pane:not([hidden])")
-    expect(page).to have_css(".#{pane_class}-pane canvas[data-#{pane_class}-chart-target='canvas']", visible: :all)
+    expect(page).to have_css(".#{pane_class}-pane canvas[data-paned-indicator-chart-target='canvas']", visible: :all)
   end
 end

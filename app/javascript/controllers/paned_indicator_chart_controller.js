@@ -1,11 +1,10 @@
 import { Controller } from "@hotwired/stimulus"
 import { loadChartJs } from "chart_js_loader"
 
-// Subclassed per indicator as "<kind dasherized>-chart" with `static chartConfig` (type, yMin, yMax,
-// yTickValues, band, zeroLine); fed by indicator_controller.js datasets events.
+// Settings come from the indicator's `pane` entry in config/indicators.yml; fed by indicator_controller.js events.
 export default class extends Controller {
   static targets = ["canvas"]
-  static chartConfig = {}
+  static values = { kind: String, settings: Object }
 
   #chart = null
   #chartJsLoad = null
@@ -35,15 +34,8 @@ export default class extends Controller {
     }
   }
 
-  get #config() {
-    return this.constructor.chartConfig
-  }
-
-  // "stochastic-rsi-chart" → "indicator:stochastic_rsi-datasets-changed": event kinds keep
-  // config.kind's underscores while identifiers are dasherized.
   get #datasetsEventName() {
-    const kind = this.identifier.replace(/-chart$/, "").replace(/-/g, "_")
-    return `indicator:${kind}-datasets-changed`
+    return `indicator:${this.kindValue}-datasets-changed`
   }
 
   // Awaited (not probed) by the datasets handler so an event arriving mid-fetch isn't dropped.
@@ -101,7 +93,7 @@ export default class extends Controller {
   #createChart(labels, datasets) {
     const stock = this.#stockChart()
     const rightPad = stock?.chartArea ? Math.max(0, stock.width - stock.chartArea.right) : 4
-    const { type = "line", yMin, yMax } = this.#config
+    const { type = "line", yMin, yMax } = this.settingsValue
 
     const ctx = this.canvasTarget.getContext("2d")
     this.#chart = new window.Chart(ctx, {
@@ -143,7 +135,7 @@ export default class extends Controller {
   // Chart.js requires literal color values; CSS custom properties are not supported here
   #tickOptions() {
     const base = { color: "rgba(0,0,0,0.5)", font: { size: 10 } }
-    const { yTickValues, zeroLine } = this.#config
+    const { yTickValues, zeroLine } = this.settingsValue
     if (yTickValues) {
       return { ...base, callback: (val) => yTickValues.includes(val) ? val : null }
     }
@@ -152,7 +144,7 @@ export default class extends Controller {
   }
 
   #gridColor() {
-    const { band, zeroLine } = this.#config
+    const { band, zeroLine } = this.settingsValue
     if (band) {
       return (context) => {
         const val = context.tick?.value
@@ -167,7 +159,7 @@ export default class extends Controller {
   }
 
   #referenceDatasets(length) {
-    const { band, zeroLine } = this.#config
+    const { band, zeroLine } = this.settingsValue
     const lines = []
     if (band) {
       lines.push(

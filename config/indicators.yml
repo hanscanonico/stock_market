@@ -61,6 +61,18 @@ rsi:
   upgrade_key: gates.rsi_upgrade
   warmup_periods: 8
   paned: true
+  pane:
+    band:
+      upper: 70
+      lower: 30
+    yMin: 0
+    yMax: 100
+    yTickValues:
+    - 0
+    - 30
+    - 50
+    - 70
+    - 100
   group: momentum
 macd:
   abbr: MACD
@@ -83,6 +95,9 @@ macd:
   upgrade_key: gates.macd_upgrade
   warmup_extra: 120
   paned: true
+  pane:
+    type: bar
+    zeroLine: true
   group: momentum
 bollinger_bands:
   abbr: BB
@@ -127,6 +142,18 @@ stochastic:
   upgrade_key: gates.stochastic_upgrade
   warmup_extra: 4
   paned: true
+  pane:
+    band:
+      upper: 80
+      lower: 20
+    yMin: 0
+    yMax: 100
+    yTickValues:
+    - 0
+    - 20
+    - 50
+    - 80
+    - 100
   group: momentum
 atr:
   abbr: ATR
@@ -232,6 +259,16 @@ cci:
   teaser_key: gates.cci_teaser
   upgrade_key: gates.cci_upgrade
   paned: true
+  pane:
+    band:
+      upper: 100
+      lower: -100
+    yTickValues:
+    - -200
+    - -100
+    - 0
+    - 100
+    - 200
   group: momentum
 obv:
   abbr: OBV
@@ -266,6 +303,18 @@ mfi:
   teaser_key: gates.mfi_teaser
   upgrade_key: gates.mfi_upgrade
   paned: true
+  pane:
+    band:
+      upper: 80
+      lower: 20
+    yMin: 0
+    yMax: 100
+    yTickValues:
+    - 0
+    - 20
+    - 50
+    - 80
+    - 100
   group: volume
 williams_r:
   abbr: "%R"
@@ -287,6 +336,18 @@ williams_r:
   teaser_key: gates.williams_r_teaser
   upgrade_key: gates.williams_r_upgrade
   paned: true
+  pane:
+    band:
+      upper: -20
+      lower: -80
+    yMin: -100
+    yMax: 0
+    yTickValues:
+    - -100
+    - -80
+    - -50
+    - -20
+    - 0
   group: momentum
 vwap:
   abbr: VWAP
@@ -341,6 +402,18 @@ aroon:
   teaser_key: gates.aroon_teaser
   upgrade_key: gates.aroon_upgrade
   paned: true
+  pane:
+    band:
+      upper: 75
+      lower: 25
+    yMin: 0
+    yMax: 100
+    yTickValues:
+    - 0
+    - 25
+    - 50
+    - 75
+    - 100
   group: trend
 stochastic_rsi:
   abbr: StochRSI
@@ -363,6 +436,18 @@ stochastic_rsi:
   upgrade_key: gates.stochastic_rsi_upgrade
   warmup_periods: 8
   paned: true
+  pane:
+    band:
+      upper: 80
+      lower: 20
+    yMin: 0
+    yMax: 100
+    yTickValues:
+    - 0
+    - 20
+    - 50
+    - 80
+    - 100
   group: momentum
 supertrend:
   abbr: ST
@@ -421,6 +506,16 @@ cmf:
   teaser_key: gates.cmf_teaser
   upgrade_key: gates.cmf_upgrade
   paned: true
+  pane:
+    zeroLine: true
+    yMin: -1
+    yMax: 1
+    yTickValues:
+    - -1
+    - -0.5
+    - 0
+    - 0.5
+    - 1
   group: volume
 roc:
   abbr: ROC
@@ -441,6 +536,8 @@ roc:
   teaser_key: gates.roc_teaser
   upgrade_key: gates.roc_upgrade
   paned: true
+  pane:
+    zeroLine: true
   group: momentum
 awesome_oscillator:
   abbr: AO
@@ -455,6 +552,9 @@ awesome_oscillator:
   upgrade_key: gates.awesome_oscillator_upgrade
   warmup_extra: 33
   paned: true
+  pane:
+    type: bar
+    zeroLine: true
   group: momentum
 wma:
   abbr: WMA
@@ -559,6 +659,8 @@ trix:
   upgrade_key: gates.trix_upgrade
   warmup_periods: 5
   paned: true
+  pane:
+    zeroLine: true
   group: momentum
 ppo:
   abbr: PPO
@@ -581,6 +683,9 @@ ppo:
   upgrade_key: gates.ppo_upgrade
   warmup_extra: 120
   paned: true
+  pane:
+    type: bar
+    zeroLine: true
   group: momentum
 dpo:
   abbr: DPO
@@ -602,6 +707,8 @@ dpo:
   upgrade_key: gates.dpo_upgrade
   warmup_extra: 26
   paned: true
+  pane:
+    zeroLine: true
   group: momentum
 tsi:
   abbr: TSI
@@ -616,6 +723,8 @@ tsi:
   upgrade_key: gates.tsi_upgrade
   warmup_extra: 200
   paned: true
+  pane:
+    zeroLine: true
   group: momentum
 ultimate_oscillator:
   abbr: UO
@@ -630,6 +739,18 @@ ultimate_oscillator:
   upgrade_key: gates.ultimate_oscillator_upgrade
   warmup_extra: 28
   paned: true
+  pane:
+    band:
+      upper: 70
+      lower: 30
+    yMin: 0
+    yMax: 100
+    yTickValues:
+    - 0
+    - 30
+    - 50
+    - 70
+    - 100
   group: momentum
 fisher_transform:
   abbr: Fisher
@@ -651,6 +772,8 @@ fisher_transform:
   upgrade_key: gates.fisher_transform_upgrade
   warmup_extra: 20
   paned: true
+  pane:
+    zeroLine: true
   group: momentum
 adl:
   abbr: ADL
@@ -771,6 +894,8 @@ chaikin_volatility:
   upgrade_key: gates.chaikin_volatility_upgrade
   warmup_extra: 40
   paned: true
+  pane:
+    zeroLine: true
   group: volatility
   params:
     period: 10
@@ -788,6 +913,8 @@ coppock_curve:
   upgrade_key: gates.coppock_curve_upgrade
   warmup_extra: 23
   paned: true
+  pane:
+    zeroLine: true
   group: momentum
 heikin_ashi:
   abbr: HA

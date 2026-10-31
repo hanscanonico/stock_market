@@ -58,4 +58,6 @@ all of them except Klinger, where `^XAX` stays about 10% off at any row count tr
 - Charts use the same warmup, so they load more history and their earliest values move closer to the
   correct ones.
 - Chart builders still name their own calculator. Moving them behind the definition is STO-25.
+- Pane chart settings also live in the entry, under `pane`. Their keys stay camelCase (`yMin`, `zeroLine`)
+  because they reach the one pane controller verbatim as a Stimulus value, with no translation layer.
 - Alerts and the screener have no parameter fields, so parameterised indicators use their defaults.

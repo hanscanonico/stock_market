@@ -10,6 +10,7 @@ IndicatorConfig = Struct.new(
   :teaser_key, :upgrade_key,
   :warmup_extra,
   :paned,
+  :pane,
   :group,
   :params,
   :calculator,
@@ -27,6 +28,10 @@ IndicatorConfig = Struct.new(
 
   def paned?
     self[:paned] || false
+  end
+
+  def pane
+    self[:pane] || {}
   end
 
   def params
@@ -134,6 +139,7 @@ class << IndicatorConfig
       upgrade_key: attrs["upgrade_key"],
       warmup_extra: WARMUP_LAMBDAS[kind] || attrs["warmup_extra"],
       paned: attrs["paned"],
+      pane: attrs["pane"],
       group: attrs["group"]&.to_sym,
       params: attrs["params"]&.transform_keys(&:to_sym)
     )
