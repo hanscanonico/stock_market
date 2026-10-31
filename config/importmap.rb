@@ -13,7 +13,7 @@ pin_all_from "app/javascript/controllers", under: "controllers"
 # Self-hosted (vendor/javascript): cdn.jsdelivr.net is throttled/unreachable in
 # mainland China, which blanked the chart and symbol search for visitors there.
 pin "tom-select" # @2.6.2
-pin "chart.js" # @4.5.1
+pin "chart.js" # @4.6.1
 pin "hammerjs" # @2.0.8
 pin "chartjs-plugin-zoom" # @2.2.0
 pin "@sentry/browser", to: "https://cdn.jsdelivr.net/npm/@sentry/browser@8.55.2/+esm"
