@@ -33,7 +33,7 @@ coherent with the underlying rows.
   series) are projected.
 - **Correct by construction.** `Indicators::SnapshotProjectionService` computes
   each value through the same `SeriesResolverService` the on-demand path uses,
-  over the same trailing window the alert job loads (500 rows). A snapshot
+  over the same trailing window the alert job loads (`IndicatorConfig::FULL_WINDOW`). A snapshot
   therefore equals what the evaluator would compute today; a spec asserts this.
 
 ## Staging: persist first, cut the read path over later

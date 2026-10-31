@@ -11,3 +11,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0003](0003-arena-execution-settlement.md) | Arena execution and settlement semantics | Accepted |
 | [0004](0004-stripe-webhook-ordering.md) | Stripe webhook ordering and deploy gating | Accepted |
 | [0005](0005-claude-arena-decisions.md) | Claude arena agents decide before the engine runs | Accepted |
+| [0006](0006-indicator-definitions.md) | One indicator definition with named outputs | Accepted |
