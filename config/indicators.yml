@@ -3,7 +3,7 @@ sma:
   abbr: SMA
   builder: Indicators::SmaDataBuilderService
   calculator: Indicators::SmaCalculatorService
-  alert_metrics:
+  outputs:
     value: alerts.metrics.value
   pro_periods:
   - 20
@@ -23,7 +23,7 @@ ema:
   abbr: EMA
   builder: Indicators::EmaDataBuilderService
   calculator: Indicators::EmaCalculatorService
-  alert_metrics:
+  outputs:
     value: alerts.metrics.value
   pro_periods:
   - 20
@@ -38,12 +38,13 @@ ema:
   color_class_prefix: ema-color-dot--
   teaser_key: gates.ema_teaser
   upgrade_key: gates.ema_upgrade
+  warmup_extra: 120
   group: trend
 rsi:
   abbr: RSI
   builder: Indicators::RsiDataBuilderService
   calculator: Indicators::RsiCalculatorService
-  alert_metrics:
+  outputs:
     value: alerts.metrics.value
   pro_periods:
   - 9
@@ -58,16 +59,18 @@ rsi:
   color_class_prefix: rsi-color-dot--
   teaser_key: gates.rsi_teaser
   upgrade_key: gates.rsi_upgrade
+  warmup_extra: 90
   paned: true
   group: momentum
 macd:
   abbr: MACD
   builder: Indicators::MacdDataBuilderService
   calculator: Indicators::MacdCalculatorService
-  alert_metrics:
+  outputs:
     macd: alerts.metrics.macd_line
-    signal: alerts.metrics.macd_signal
-    histogram: alerts.metrics.macd_histogram
+    signal: alerts.metrics.signal
+    histogram: alerts.metrics.histogram
+  fixed_period: true
   pro_periods:
   - 26
   free_periods:
@@ -78,17 +81,17 @@ macd:
   color_class_prefix: macd-color-dot--
   teaser_key: gates.macd_teaser
   upgrade_key: gates.macd_upgrade
-  warmup_extra: 9
+  warmup_extra: 120
   paned: true
   group: momentum
 bollinger_bands:
   abbr: BB
   builder: Indicators::BollingerBandsDataBuilderService
   calculator: Indicators::BollingerBandsCalculatorService
-  alert_metrics:
-    middle: alerts.metrics.bb_middle
-    upper: alerts.metrics.bb_upper
-    lower: alerts.metrics.bb_lower
+  outputs:
+    middle: alerts.metrics.band_middle
+    upper: alerts.metrics.band_upper
+    lower: alerts.metrics.band_lower
   pro_periods:
   - 10
   - 20
@@ -106,7 +109,7 @@ stochastic:
   abbr: Stoch
   builder: Indicators::StochasticDataBuilderService
   calculator: Indicators::StochasticCalculatorService
-  alert_metrics:
+  outputs:
     k: alerts.metrics.stoch_k
     d: alerts.metrics.stoch_d
   pro_periods:
@@ -128,6 +131,9 @@ stochastic:
 atr:
   abbr: ATR
   builder: Indicators::AtrDataBuilderService
+  calculator: Indicators::AtrCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 7
   - 14
@@ -141,12 +147,17 @@ atr:
   color_class_prefix: atr-color-dot--
   teaser_key: gates.atr_teaser
   upgrade_key: gates.atr_upgrade
-  warmup_extra: 28
+  warmup_extra: 60
   paned: true
   group: volatility
 adx:
   abbr: ADX
   builder: Indicators::AdxDataBuilderService
+  calculator: Indicators::AdxCalculatorService
+  outputs:
+    adx: alerts.metrics.adx_line
+    plus_di: alerts.metrics.plus_di
+    minus_di: alerts.metrics.minus_di
   pro_periods:
   - 14
   - 21
@@ -159,17 +170,21 @@ adx:
   color_class_prefix: adx-color-dot--
   teaser_key: gates.adx_teaser
   upgrade_key: gates.adx_upgrade
-  warmup_extra: 56
+  warmup_extra: 200
   paned: true
   group: trend
 parabolic_sar:
   abbr: PSAR
   builder: Indicators::ParabolicSarDataBuilderService
+  calculator: Indicators::ParabolicSarCalculatorService
+  outputs:
+    value: alerts.metrics.value
   view_ability: view_parabolic_sar
   i18n_namespace: assets.show.parabolic_sar
   color_class_prefix: parabolic_sar-color-dot--
   teaser_key: gates.parabolic_sar_teaser
   upgrade_key: gates.parabolic_sar_upgrade
+  warmup_extra: 40
   paned: false
   group: trend
   params:
@@ -178,6 +193,15 @@ parabolic_sar:
 ichimoku:
   abbr: Ichimoku
   builder: Indicators::IchimokuDataBuilderService
+  calculator: Indicators::IchimokuCalculatorService
+  outputs:
+    tenkan: alerts.metrics.tenkan
+    kijun: alerts.metrics.kijun
+    senkou_a: alerts.metrics.senkou_a
+    senkou_b: alerts.metrics.senkou_b
+    chikou: alerts.metrics.chikou
+  lagging_outputs:
+  - chikou
   view_ability: view_ichimoku
   i18n_namespace: assets.show.ichimoku
   color_class_prefix: ichimoku-color-dot--
@@ -192,6 +216,9 @@ ichimoku:
 cci:
   abbr: CCI
   builder: Indicators::CciDataBuilderService
+  calculator: Indicators::CciCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 14
   - 20
@@ -209,6 +236,10 @@ cci:
 obv:
   abbr: OBV
   builder: Indicators::ObvDataBuilderService
+  calculator: Indicators::ObvCalculatorService
+  outputs:
+    value: alerts.metrics.value
+  full_window: true
   view_ability: view_obv
   i18n_namespace: assets.show.obv
   color_class_prefix: obv-color-dot--
@@ -219,6 +250,9 @@ obv:
 mfi:
   abbr: MFI
   builder: Indicators::MfiDataBuilderService
+  calculator: Indicators::MfiCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 9
   - 14
@@ -236,6 +270,9 @@ mfi:
 williams_r:
   abbr: "%R"
   builder: Indicators::WilliamsRDataBuilderService
+  calculator: Indicators::WilliamsRCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 9
   - 14
@@ -254,6 +291,10 @@ williams_r:
 vwap:
   abbr: VWAP
   builder: Indicators::VwapDataBuilderService
+  calculator: Indicators::VwapCalculatorService
+  outputs:
+    value: alerts.metrics.value
+  full_window: true
   view_ability: view_vwap
   i18n_namespace: assets.show.vwap
   color_class_prefix: vwap-color-dot--
@@ -264,6 +305,11 @@ vwap:
 keltner_channels:
   abbr: KC
   builder: Indicators::KeltnerChannelsDataBuilderService
+  calculator: Indicators::KeltnerChannelsCalculatorService
+  outputs:
+    middle: alerts.metrics.band_middle
+    upper: alerts.metrics.band_upper
+    lower: alerts.metrics.band_lower
   view_ability: view_keltner_channels
   i18n_namespace: assets.show.keltner_channels
   color_class_prefix: keltner_channels-color-dot--
@@ -278,6 +324,10 @@ keltner_channels:
 aroon:
   abbr: Aroon
   builder: Indicators::AroonDataBuilderService
+  calculator: Indicators::AroonCalculatorService
+  outputs:
+    up: alerts.metrics.aroon_up
+    down: alerts.metrics.aroon_down
   pro_periods:
   - 14
   - 25
@@ -295,6 +345,10 @@ aroon:
 stochastic_rsi:
   abbr: StochRSI
   builder: Indicators::StochasticRsiDataBuilderService
+  calculator: Indicators::StochasticRsiCalculatorService
+  outputs:
+    k: alerts.metrics.stoch_k
+    d: alerts.metrics.stoch_d
   pro_periods:
   - 9
   - 14
@@ -307,12 +361,15 @@ stochastic_rsi:
   color_class_prefix: stochastic_rsi-color-dot--
   teaser_key: gates.stochastic_rsi_teaser
   upgrade_key: gates.stochastic_rsi_upgrade
-  warmup_extra: 25
+  warmup_extra: 115
   paned: true
   group: momentum
 supertrend:
   abbr: ST
   builder: Indicators::SupertrendDataBuilderService
+  calculator: Indicators::SupertrendCalculatorService
+  outputs:
+    value: alerts.metrics.value
   view_ability: view_supertrend
   i18n_namespace: assets.show.supertrend
   color_class_prefix: supertrend-color-dot--
@@ -326,6 +383,11 @@ supertrend:
 donchian_channels:
   abbr: DC
   builder: Indicators::DonchianChannelsDataBuilderService
+  calculator: Indicators::DonchianChannelsCalculatorService
+  outputs:
+    upper: alerts.metrics.band_upper
+    middle: alerts.metrics.band_middle
+    lower: alerts.metrics.band_lower
   pro_periods:
   - 10
   - 20
@@ -343,6 +405,9 @@ donchian_channels:
 cmf:
   abbr: CMF
   builder: Indicators::CmfDataBuilderService
+  calculator: Indicators::CmfCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 10
   - 20
@@ -360,6 +425,9 @@ cmf:
 roc:
   abbr: ROC
   builder: Indicators::RocDataBuilderService
+  calculator: Indicators::RocCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 9
   - 14
@@ -377,6 +445,9 @@ roc:
 awesome_oscillator:
   abbr: AO
   builder: Indicators::AwesomeOscillatorDataBuilderService
+  calculator: Indicators::AwesomeOscillatorCalculatorService
+  outputs:
+    value: alerts.metrics.value
   view_ability: view_awesome_oscillator
   i18n_namespace: assets.show.awesome_oscillator
   color_class_prefix: awesome_oscillator-color-dot--
@@ -388,6 +459,9 @@ awesome_oscillator:
 wma:
   abbr: WMA
   builder: Indicators::WmaDataBuilderService
+  calculator: Indicators::WmaCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 20
   - 50
@@ -405,6 +479,9 @@ wma:
 hma:
   abbr: HMA
   builder: Indicators::HmaDataBuilderService
+  calculator: Indicators::HmaCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 20
   - 50
@@ -423,6 +500,9 @@ hma:
 dema:
   abbr: DEMA
   builder: Indicators::DemaDataBuilderService
+  calculator: Indicators::DemaCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 20
   - 50
@@ -436,11 +516,14 @@ dema:
   color_class_prefix: dema-color-dot--
   teaser_key: gates.dema_teaser
   upgrade_key: gates.dema_upgrade
-  warmup_extra: 200
+  warmup_extra: 300
   group: moving_average
 tema:
   abbr: TEMA
   builder: Indicators::TemaDataBuilderService
+  calculator: Indicators::TemaCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 20
   - 50
@@ -454,11 +537,14 @@ tema:
   color_class_prefix: tema-color-dot--
   teaser_key: gates.tema_teaser
   upgrade_key: gates.tema_upgrade
-  warmup_extra: 400
+  warmup_extra: 430
   group: moving_average
 trix:
   abbr: TRIX
   builder: Indicators::TrixDataBuilderService
+  calculator: Indicators::TrixCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 9
   - 14
@@ -471,12 +557,18 @@ trix:
   color_class_prefix: trix-color-dot--
   teaser_key: gates.trix_teaser
   upgrade_key: gates.trix_upgrade
-  warmup_extra: 50
+  warmup_extra: 125
   paned: true
   group: momentum
 ppo:
   abbr: PPO
   builder: Indicators::PpoDataBuilderService
+  calculator: Indicators::PpoCalculatorService
+  outputs:
+    ppo: alerts.metrics.ppo_line
+    signal: alerts.metrics.signal
+    histogram: alerts.metrics.histogram
+  fixed_period: true
   pro_periods:
   - 26
   free_periods:
@@ -487,12 +579,15 @@ ppo:
   color_class_prefix: ppo-color-dot--
   teaser_key: gates.ppo_teaser
   upgrade_key: gates.ppo_upgrade
-  warmup_extra: 9
+  warmup_extra: 120
   paned: true
   group: momentum
 dpo:
   abbr: DPO
   builder: Indicators::DpoDataBuilderService
+  calculator: Indicators::DpoCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 10
   - 20
@@ -511,17 +606,23 @@ dpo:
 tsi:
   abbr: TSI
   builder: Indicators::TsiDataBuilderService
+  calculator: Indicators::TsiCalculatorService
+  outputs:
+    value: alerts.metrics.value
   view_ability: view_tsi
   i18n_namespace: assets.show.tsi
   color_class_prefix: tsi-color-dot--
   teaser_key: gates.tsi_teaser
   upgrade_key: gates.tsi_upgrade
-  warmup_extra: 39
+  warmup_extra: 120
   paned: true
   group: momentum
 ultimate_oscillator:
   abbr: UO
   builder: Indicators::UltimateOscillatorDataBuilderService
+  calculator: Indicators::UltimateOscillatorCalculatorService
+  outputs:
+    value: alerts.metrics.value
   view_ability: view_ultimate_oscillator
   i18n_namespace: assets.show.ultimate_oscillator
   color_class_prefix: ultimate_oscillator-color-dot--
@@ -533,6 +634,9 @@ ultimate_oscillator:
 fisher_transform:
   abbr: Fisher
   builder: Indicators::FisherTransformDataBuilderService
+  calculator: Indicators::FisherTransformCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 9
   - 10
@@ -545,12 +649,16 @@ fisher_transform:
   color_class_prefix: fisher_transform-color-dot--
   teaser_key: gates.fisher_transform_teaser
   upgrade_key: gates.fisher_transform_upgrade
-  warmup_extra: 14
+  warmup_extra: 20
   paned: true
   group: momentum
 adl:
   abbr: ADL
   builder: Indicators::AdlDataBuilderService
+  calculator: Indicators::AdlCalculatorService
+  outputs:
+    value: alerts.metrics.value
+  full_window: true
   view_ability: view_adl
   i18n_namespace: assets.show.adl
   color_class_prefix: adl-color-dot
@@ -561,6 +669,9 @@ adl:
 force_index:
   abbr: FI
   builder: Indicators::ForceIndexDataBuilderService
+  calculator: Indicators::ForceIndexCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 9
   - 13
@@ -573,12 +684,15 @@ force_index:
   color_class_prefix: force_index-color-dot--
   teaser_key: gates.force_index_teaser
   upgrade_key: gates.force_index_upgrade
-  warmup_extra: 26
+  warmup_extra: 55
   paned: true
   group: volume
 mass_index:
   abbr: MI
   builder: Indicators::MassIndexDataBuilderService
+  calculator: Indicators::MassIndexCalculatorService
+  outputs:
+    value: alerts.metrics.value
   view_ability: view_mass_index
   i18n_namespace: assets.show.mass_index
   color_class_prefix: mass_index-color-dot
@@ -590,6 +704,10 @@ mass_index:
 vortex:
   abbr: Vortex
   builder: Indicators::VortexDataBuilderService
+  calculator: Indicators::VortexCalculatorService
+  outputs:
+    vi_plus: alerts.metrics.vi_plus
+    vi_minus: alerts.metrics.vi_minus
   pro_periods:
   - 14
   - 21
@@ -608,17 +726,24 @@ vortex:
 klinger:
   abbr: KVO
   builder: Indicators::KlingerDataBuilderService
+  calculator: Indicators::KlingerCalculatorService
+  outputs:
+    ko: alerts.metrics.klinger_oscillator
+    signal: alerts.metrics.signal
   view_ability: view_klinger
   i18n_namespace: assets.show.klinger
   color_class_prefix: klinger-color-dot
   teaser_key: gates.klinger_teaser
   upgrade_key: gates.klinger_upgrade
-  warmup_extra: 68
+  warmup_extra: 280
   paned: true
   group: volume
 standard_deviation:
   abbr: StdDev
   builder: Indicators::StandardDeviationDataBuilderService
+  calculator: Indicators::StandardDeviationCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 10
   - 20
@@ -636,12 +761,15 @@ standard_deviation:
 chaikin_volatility:
   abbr: ChaikinVol
   builder: Indicators::ChaikinVolatilityDataBuilderService
+  calculator: Indicators::ChaikinVolatilityCalculatorService
+  outputs:
+    value: alerts.metrics.value
   view_ability: view_chaikin_volatility
   i18n_namespace: assets.show.chaikin_volatility
   color_class_prefix: chaikin_volatility-color-dot
   teaser_key: gates.chaikin_volatility_teaser
   upgrade_key: gates.chaikin_volatility_upgrade
-  warmup_extra: 20
+  warmup_extra: 40
   paned: true
   group: volatility
   params:
@@ -650,6 +778,9 @@ chaikin_volatility:
 coppock_curve:
   abbr: Coppock
   builder: Indicators::CoppockCurveDataBuilderService
+  calculator: Indicators::CoppockCurveCalculatorService
+  outputs:
+    value: alerts.metrics.value
   view_ability: view_coppock_curve
   i18n_namespace: assets.show.coppock_curve
   color_class_prefix: coppock_curve-color-dot
@@ -661,6 +792,12 @@ coppock_curve:
 heikin_ashi:
   abbr: HA
   builder: Indicators::HeikinAshiDataBuilderService
+  calculator: Indicators::HeikinAshiCalculatorService
+  outputs:
+    ha_open: alerts.metrics.ha_open
+    ha_high: alerts.metrics.ha_high
+    ha_low: alerts.metrics.ha_low
+    ha_close: alerts.metrics.ha_close
   view_ability: view_heikin_ashi
   i18n_namespace: assets.show.heikin_ashi
   color_class_prefix: heikin_ashi-color-dot
@@ -672,6 +809,15 @@ heikin_ashi:
 pivot_points:
   abbr: PP
   builder: Indicators::PivotPointsDataBuilderService
+  calculator: Indicators::PivotPointsCalculatorService
+  outputs:
+    p: alerts.metrics.pivot
+    r1: alerts.metrics.r1
+    s1: alerts.metrics.s1
+    r2: alerts.metrics.r2
+    s2: alerts.metrics.s2
+    r3: alerts.metrics.r3
+    s3: alerts.metrics.s3
   view_ability: view_pivot_points
   i18n_namespace: assets.show.pivot_points
   color_class_prefix: pivot_points-color-dot
@@ -683,6 +829,9 @@ pivot_points:
 kama:
   abbr: KAMA
   builder: Indicators::KamaDataBuilderService
+  calculator: Indicators::KamaCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 10
   - 20
@@ -695,10 +844,14 @@ kama:
   color_class_prefix: kama-color-dot--
   teaser_key: gates.kama_teaser
   upgrade_key: gates.kama_upgrade
+  warmup_extra: 80
   group: moving_average
 chande_momentum_oscillator:
   abbr: CMO
   builder: Indicators::ChandeMomentumOscillatorDataBuilderService
+  calculator: Indicators::ChandeMomentumOscillatorCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 9
   - 14
@@ -716,6 +869,9 @@ chande_momentum_oscillator:
 choppiness_index:
   abbr: CHOP
   builder: Indicators::ChoppinessIndexDataBuilderService
+  calculator: Indicators::ChoppinessIndexCalculatorService
+  outputs:
+    value: alerts.metrics.value
   pro_periods:
   - 14
   - 20
@@ -733,17 +889,24 @@ choppiness_index:
 chaikin_oscillator:
   abbr: ChaikinOsc
   builder: Indicators::ChaikinOscillatorDataBuilderService
+  calculator: Indicators::ChaikinOscillatorCalculatorService
+  outputs:
+    value: alerts.metrics.value
   view_ability: view_chaikin_oscillator
   i18n_namespace: assets.show.chaikin_oscillator
   color_class_prefix: chaikin_oscillator-color-dot
   teaser_key: gates.chaikin_oscillator_teaser
   upgrade_key: gates.chaikin_oscillator_upgrade
-  warmup_extra: 10
+  warmup_extra: 45
   paned: true
   group: volume
 elder_ray:
   abbr: Elder Ray
   builder: Indicators::ElderRayDataBuilderService
+  calculator: Indicators::ElderRayCalculatorService
+  outputs:
+    bull_power: alerts.metrics.bull_power
+    bear_power: alerts.metrics.bear_power
   pro_periods:
   - 9
   - 13
@@ -756,6 +919,6 @@ elder_ray:
   color_class_prefix: elder_ray-color-dot--
   teaser_key: gates.elder_ray_teaser
   upgrade_key: gates.elder_ray_upgrade
-  warmup_extra: 26
+  warmup_extra: 45
   paned: true
   group: momentum

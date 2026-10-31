@@ -21,11 +21,20 @@ RSpec.describe Indicators::AlertConditionValidations do
   end
 
   describe "indicator_kind_is_alertable" do
-    it "rejects an indicator with no alert metrics" do
-      alert = build(:indicator_alert, indicator_kind: "atr", output: "value")
+    it "rejects an indicator outside the registry" do
+      alert = build(:indicator_alert, indicator_kind: "not_an_indicator", output: "value")
 
       expect(alert).to be_invalid
       expect(alert.errors).to be_added(:indicator_kind, :not_alertable)
+    end
+
+    it "accepts every indicator in the registry" do
+      IndicatorConfig::REGISTRY.each_value do |config|
+        alert = build(:indicator_alert, indicator_kind: config.kind.to_s, period: config.selectable_periods.first,
+                                        output: config.alert_outputs.keys.first)
+
+        expect(alert).to be_valid, "#{config.kind}: #{alert.errors.full_messages.to_sentence}"
+      end
     end
   end
 
@@ -35,6 +44,35 @@ RSpec.describe Indicators::AlertConditionValidations do
 
       expect(alert).to be_invalid
       expect(alert.errors).to be_added(:output, :invalid)
+    end
+
+    it "rejects a lagging output, which the forms never offer" do
+      alert = build(:indicator_alert, indicator_kind: "ichimoku", period: nil, output: "chikou")
+
+      expect(alert).to be_invalid
+      expect(alert.errors).to be_added(:output, :invalid)
+    end
+  end
+
+  describe "period_valid_for_kind" do
+    it "rejects a missing period on an indicator that takes one" do
+      alert = build(:indicator_alert, indicator_kind: "sma", period: nil, output: "value")
+
+      expect(alert).to be_invalid
+      expect(alert.errors).to be_added(:period, :invalid)
+    end
+
+    it "rejects a period the indicator does not declare" do
+      alert = build(:indicator_alert, indicator_kind: "sma", period: 5, output: "value")
+
+      expect(alert).to be_invalid
+      expect(alert.errors).to be_added(:period, :invalid)
+    end
+
+    it "ignores the period of an indicator with a fixed period" do
+      alert = build(:indicator_alert, :macd, period: nil)
+
+      expect(alert).to be_valid
     end
   end
 
@@ -55,11 +93,19 @@ RSpec.describe Indicators::AlertConditionValidations do
   end
 
   describe "compare series validations" do
-    it "rejects a non-alertable compare indicator" do
-      alert = build(:indicator_alert, :series_comparison, compare_kind: "atr")
+    it "rejects a compare indicator outside the registry" do
+      alert = build(:indicator_alert, :series_comparison, compare_kind: "not_an_indicator")
 
       expect(alert).to be_invalid
       expect(alert.errors).to be_added(:compare_kind, :not_alertable)
+    end
+
+    it "rejects a missing compare period on an indicator that takes one" do
+      alert = build(:indicator_alert, :series_comparison, compare_kind: "sma", compare_period: nil,
+                                                          compare_output: "value")
+
+      expect(alert).to be_invalid
+      expect(alert.errors).to be_added(:compare_period, :invalid)
     end
 
     it "rejects a compare_output that is not a metric of the compare indicator" do

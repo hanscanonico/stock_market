@@ -3,8 +3,6 @@
 class EvaluateIndicatorAlertsJob < ApplicationJob
   queue_as :notifications
 
-  ROWS_PER_ASSET = 500
-
   def perform
     triggers_by_user = Hash.new { |h, k| h[k] = [] }
 
@@ -48,6 +46,6 @@ class EvaluateIndicatorAlertsJob < ApplicationJob
   end
 
   def load_values(asset_id)
-    Assets::Value.where(asset_id: asset_id).trailing(ROWS_PER_ASSET)
+    Assets::Value.where(asset_id: asset_id).trailing(IndicatorConfig::FULL_WINDOW)
   end
 end

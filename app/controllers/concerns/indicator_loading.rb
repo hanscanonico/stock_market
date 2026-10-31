@@ -33,22 +33,8 @@ module IndicatorLoading
                         resolved_params: {})
     end
 
-    resolved_params = resolve_indicator_params(config)
+    resolved_params = config.resolve_params(show_params["#{config.kind}_params"])
     base.merge(access: :free, periods: nil, resolved_params: resolved_params)
-  end
-
-  def resolve_indicator_params(config)
-    return {} if config.params.empty?
-
-    submitted = show_params["#{config.kind}_params"].to_h
-    config.params.each_with_object({}) do |(key, default), out|
-      val = submitted[key.to_s]
-      out[key] = if val.present?
-                   default.is_a?(Integer) ? val.to_i : val.to_f
-                 else
-                   default
-                 end
-    end
   end
 
   def build_indicator_data(config, periods:, resolved_params: {}, **)

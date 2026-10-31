@@ -56,5 +56,41 @@ RSpec.describe Indicators::ScreenerScanService do
     it "returns an array" do
       expect(results).to be_an(Array)
     end
+
+    context "with a compare series that needs more history than the subject" do
+      let(:criteria) do
+        ScreenerCriteria.new(indicator_kind: "sma", period: 20, output: "value", comparator: "is_above",
+                             compare_kind: "sma", compare_period: 200, compare_output: "value")
+      end
+      let!(:long_history) { create(:stock) }
+
+      before do
+        210.times { |i| create(:stock_value, asset: long_history, date: (220 - i).days.ago, close: 100.0 + i) }
+      end
+
+      it "loads enough rows for both sides" do
+        results = described_class.call(criteria: criteria, asset_scope: Asset.where(id: long_history.id))
+
+        expect(results.map { |r| r[:asset].id }).to eq([long_history.id])
+      end
+    end
+
+    context "with an indicator that declares a full window" do
+      let(:criteria) do
+        ScreenerCriteria.new(indicator_kind: "obv", output: "value", comparator: "is_above", threshold: 0)
+      end
+      let!(:rose_then_fell) { create(:stock) }
+
+      before do
+        30.times { |i| create(:stock_value, asset: rose_then_fell, date: (40 - i).days.ago, close: 100.0 + i, volume: 1_000) }
+        6.times { |i| create(:stock_value, asset: rose_then_fell, date: (10 - i).days.ago, close: 120.0 - i, volume: 1_000) }
+      end
+
+      it "sees the volume accumulated before the latest bars" do
+        results = described_class.call(criteria: criteria, asset_scope: Asset.where(id: rose_then_fell.id))
+
+        expect(results.map { |r| r[:asset].id }).to eq([rose_then_fell.id])
+      end
+    end
   end
 end

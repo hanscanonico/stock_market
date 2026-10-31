@@ -23,8 +23,8 @@ RSpec.describe IndicatorAlert, type: :model do
   end
 
   describe "indicator_kind validation" do
-    it "rejects non-alertable kinds" do
-      alert = described_class.new(valid_attrs.merge(indicator_kind: "adx"))
+    it "rejects kinds outside the registry" do
+      alert = described_class.new(valid_attrs.merge(indicator_kind: "not_an_indicator"))
       expect(alert).not_to be_valid
       expect(alert.errors[:indicator_kind]).to be_present
     end

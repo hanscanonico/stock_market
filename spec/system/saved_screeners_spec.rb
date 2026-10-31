@@ -20,7 +20,7 @@ RSpec.describe "Saved Screeners", type: :system, js: true do
     it "creates the screen and lists it with the daily-email badge" do
       visit screeners_path
 
-      select "RSI", from: "indicator_kind"
+      select I18n.t("assets.show.rsi.title"), from: "indicator_kind"
       expect(page).to have_select("period")
       select "14", from: "period"
       select I18n.t("alerts.comparators.is_above"), from: "comparator"

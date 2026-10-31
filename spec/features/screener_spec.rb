@@ -34,7 +34,7 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
 
     describe "running a scan" do
       before do
-        select "RSI", from: "indicator_kind"
+        select I18n.t("assets.show.rsi.title"), from: "indicator_kind"
         select "is above", from: "comparator"
         fill_in "threshold", with: "1"
         click_button I18n.t("screener.form.scan")
@@ -66,7 +66,7 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
 
       login_as(pro_user, scope: :user)
       visit screeners_path
-      select "RSI", from: "indicator_kind"
+      select I18n.t("assets.show.rsi.title"), from: "indicator_kind"
       select "is above", from: "comparator"
       fill_in "threshold", with: "1"
       click_button I18n.t("screener.form.scan")

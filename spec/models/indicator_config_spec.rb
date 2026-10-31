@@ -107,4 +107,82 @@ RSpec.describe IndicatorConfig do
       expect(IndicatorConfig::REGISTRY[:mfi].period_free?).to be false
     end
   end
+
+  describe "#takes_period?" do
+    it "is true for an indicator with selectable periods" do
+      expect(IndicatorConfig::REGISTRY[:sma].takes_period?).to be true
+    end
+
+    it "is false for an indicator with no periods" do
+      expect(IndicatorConfig::REGISTRY[:obv].takes_period?).to be false
+    end
+
+    it "is false where the listed period is only a chart placeholder" do
+      expect(IndicatorConfig::REGISTRY[:macd].takes_period?).to be false
+      expect(IndicatorConfig::REGISTRY[:macd].selectable_periods).to eq([])
+    end
+  end
+
+  describe "#resolve_params" do
+    subject(:ichimoku) { IndicatorConfig::REGISTRY[:ichimoku] }
+
+    it "falls back to the declared defaults" do
+      expect(ichimoku.resolve_params).to eq({ tenkan: 9, kijun: 26, senkou_b: 52 })
+    end
+
+    it "casts string-keyed values to the declared types" do
+      expect(ichimoku.resolve_params({ "tenkan" => "7" })).to include(tenkan: 7)
+      expect(IndicatorConfig::REGISTRY[:parabolic_sar].resolve_params({ "step" => "0.05" })).to include(step: 0.05)
+    end
+
+    it "drops undeclared keys" do
+      expect(ichimoku.resolve_params({ "smuggled" => "1" })).not_to have_key(:smuggled)
+    end
+
+    it "is empty for an indicator without params" do
+      expect(IndicatorConfig::REGISTRY[:sma].resolve_params({ "period" => "5" })).to eq({})
+    end
+  end
+
+  describe "#rows_needed" do
+    it "adds the period, warmup and buffer" do
+      config = IndicatorConfig::REGISTRY[:rsi]
+
+      expect(config.rows_needed(period: 14)).to eq(14 + config.warmup_extra + IndicatorConfig::ROW_BUFFER)
+    end
+
+    it "ignores a period the indicator does not take" do
+      config = IndicatorConfig::REGISTRY[:macd]
+
+      expect(config.rows_needed(period: 500)).to eq(config.rows_needed)
+    end
+
+    it "uses the full window for an indicator that never settles" do
+      expect(IndicatorConfig::REGISTRY[:obv].rows_needed).to eq(IndicatorConfig::FULL_WINDOW)
+    end
+
+    it "derives warmup from the resolved params" do
+      config = IndicatorConfig::REGISTRY[:supertrend]
+
+      expect(config.rows_needed(params: { "atr_period" => "20" })).to be > config.rows_needed
+    end
+
+    it "never exceeds the full window" do
+      config = IndicatorConfig::REGISTRY[:ichimoku]
+
+      expect(config.rows_needed(params: { "senkou_b" => "100000" })).to eq(IndicatorConfig::FULL_WINDOW)
+    end
+  end
+
+  describe "#alert_outputs" do
+    it "leaves out lagging outputs" do
+      outputs = IndicatorConfig::REGISTRY[:ichimoku].alert_outputs
+
+      expect(outputs.keys).to contain_exactly("tenkan", "kijun", "senkou_a", "senkou_b")
+    end
+
+    it "keeps every output of an indicator with none lagging" do
+      expect(IndicatorConfig::REGISTRY[:macd].alert_outputs.keys).to contain_exactly("macd", "signal", "histogram")
+    end
+  end
 end

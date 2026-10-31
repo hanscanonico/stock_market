@@ -4,49 +4,40 @@ require "rails_helper"
 
 RSpec.describe Indicators::SeriesResolverService do
   let(:make_val) { ->(c) { double("AssetValue", close: c, high: c + 1, low: c - 1) } }
+  let(:values) { (1..40).map { |i| make_val.call(100.0 + i) } }
 
-  describe "price kind" do
-    it "returns the close values" do
-      values = [make_val.call(100.0), make_val.call(110.0), make_val.call(120.0)]
-      result = described_class.call(asset_values: values, kind: "price", output: "value")
-      expect(result).to eq([100.0, 110.0, 120.0])
-    end
+  it "returns the close values for the price kind" do
+    expect(described_class.call(asset_values: values.first(3), kind: "price")).to eq([101.0, 102.0, 103.0])
   end
 
-  describe "single-output array calculator (RSI)" do
-    it "returns a numeric array" do
-      values = (1..30).map { |i| make_val.call(i * 5.0) }
-      result = described_class.call(asset_values: values, kind: "rsi", period: 14, output: "value")
-      expect(result).to be_a(Array)
-      expect(result.size).to eq(30)
-    end
+  it "resolves a single-series indicator by its value output" do
+    expect(described_class.call(asset_values: values.first(3), kind: "sma", period: 2).compact).to eq([101.5, 102.5])
   end
 
-  describe "multi-output hash calculator (MACD)" do
-    it "extracts the specified output key" do
-      values = (1..60).map { |i| make_val.call(50.0 + (i * 0.5)) }
-      result = described_class.call(asset_values: values, kind: "macd", output: "macd")
-      expect(result).to be_a(Array)
-      expect(result.size).to eq(60)
-    end
+  it "resolves one output of a multi-output indicator by name" do
+    expect(described_class.call(asset_values: values, kind: "bollinger_bands", period: 20, output: "middle").last)
+      .to eq(130.5)
   end
 
-  describe "array-of-hashes calculator (Bollinger Bands)" do
-    it "extracts the specified hash key from each element" do
-      values = (1..30).map { |i| make_val.call(100.0 + i) }
-      result = described_class.call(asset_values: values, kind: "bollinger_bands", period: 20, output: "middle")
-      expect(result).to be_a(Array)
-      expect(result.size).to eq(30)
-      non_nil = result.compact
-      expect(non_nil).to all(be_a(Numeric))
-    end
+  it "resolves an output that is only reachable through the definition" do
+    series = described_class.call(asset_values: values, kind: "donchian_channels", period: 20, output: "upper")
+
+    expect(series.last).to eq(141.0)
   end
 
-  describe "unknown or non-alertable indicator" do
-    it "raises ArgumentError" do
-      expect do
-        described_class.call(asset_values: [], kind: "adx", output: "value")
-      end.to raise_error(ArgumentError, /non-alertable/)
-    end
+  it "applies declared params submitted with string keys" do
+    fast = described_class.call(asset_values: values, kind: "keltner_channels", params: { "ema_period" => "5" },
+                                output: "middle")
+    default = described_class.call(asset_values: values, kind: "keltner_channels", output: "middle")
+
+    expect(fast.last).not_to eq(default.last)
+  end
+
+  it "raises for an unknown indicator" do
+    expect { described_class.call(asset_values: [], kind: "nope") }.to raise_error(ArgumentError, /Unknown indicator/)
+  end
+
+  it "raises for an undeclared output" do
+    expect { described_class.call(asset_values: values, kind: "macd", output: "nope") }.to raise_error(KeyError)
   end
 end
