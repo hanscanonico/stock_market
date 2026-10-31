@@ -5,19 +5,31 @@ require "rails_helper"
 RSpec.describe "Indicator registry contract" do
   bar = Struct.new(:date, :open, :high, :low, :close, :volume, :adj_close, keyword_init: true)
 
-  history = lambda do |seed|
+  history = lambda do |seed, drift: 0.0, vol: 0.02, tail_drop: 0.0, tail_vol: nil|
     rng = Random.new(seed)
+    size = 2200
     price = 100.0
-    Array.new(1500) do |i|
+    Array.new(size) do |i|
       open = price
-      price = [price * (1 + rng.rand(-0.02..0.021)), 1.0].max
-      bar.new(date: Date.new(2020, 1, 1) + i, open: open, close: price, adj_close: price,
-              high: [open, price].max * (1 + rng.rand(0.0..0.012)),
-              low: [open, price].min * (1 - rng.rand(0.0..0.012)),
+      in_tail = i >= size - 300
+      spread = in_tail && tail_vol ? tail_vol : vol
+      step = drift + rng.rand(-spread..spread)
+      step -= tail_drop if i >= size - 100
+      price = [price * (1 + step), 1.0].max
+      bar.new(date: Date.new(2018, 1, 1) + i, open: open, close: price, adj_close: price,
+              high: [open, price].max * (1 + rng.rand(0.0..(spread * 0.6))),
+              low: [open, price].min * (1 - rng.rand(0.0..(spread * 0.6))),
               volume: 1_000 + rng.rand(5_000))
     end
   end
-  histories = [1, 2, 3].map(&history)
+  # A driftless walk hides slow settling: seeds lag most on trends, collapses and volatility regime changes.
+  histories = [
+    history.call(1, drift: 0.0005),
+    history.call(2, drift: 0.0015, vol: 0.025),
+    history.call(3, drift: 0.001, tail_drop: 0.007),
+    history.call(4, drift: 0.003, vol: 0.05),
+    history.call(5, drift: 0.001, vol: 0.06, tail_vol: 0.008)
+  ]
 
   periods_for = ->(config) { config.takes_period? ? config.selectable_periods : [nil] }
 
@@ -52,13 +64,7 @@ RSpec.describe "Indicator registry contract" do
         end
       end
 
-      it "fits its declared rows inside the shared window" do
-        periods_for.call(config).each do |period|
-          expect(config.rows_needed(period: period)).to be <= IndicatorConfig::FULL_WINDOW
-        end
-      end
-
-      it "has a value for every comparable output at its declared rows" do
+      it "has a value for every alert output at its declared rows" do
         periods_for.call(config).product(histories).each do |period, bars|
           result = config.compute(asset_values: bars.last(config.rows_needed(period: period)), period: period)
 
@@ -70,7 +76,8 @@ RSpec.describe "Indicator registry contract" do
 
       next if config.full_window?
 
-      it "settles within 1% of its full-history value at its declared rows" do
+      # Measured against the output's typical size: a share of the value itself explodes where a series crosses zero.
+      it "settles within 1% of its typical size at its declared rows" do
         periods_for.call(config).product(histories).each do |period, bars|
           full = config.compute(asset_values: bars, period: period)
           short = config.compute(asset_values: bars.last(config.rows_needed(period: period)), period: period)

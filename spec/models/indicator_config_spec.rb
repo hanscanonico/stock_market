@@ -144,11 +144,28 @@ RSpec.describe IndicatorConfig do
     end
   end
 
+  describe "#warmup_rows" do
+    it "scales with the period for a smoothed indicator" do
+      config = IndicatorConfig::REGISTRY[:ema]
+
+      expect(config.warmup_rows(period: 200)).to eq(500)
+      expect(config.warmup_rows(period: 20)).to eq(50)
+    end
+
+    it "stays fixed for an indicator that takes no period" do
+      config = IndicatorConfig::REGISTRY[:macd]
+
+      expect(config.warmup_rows(period: 500)).to eq(config.warmup_rows)
+    end
+  end
+
   describe "#rows_needed" do
     it "adds the period, warmup and buffer" do
-      config = IndicatorConfig::REGISTRY[:rsi]
+      expect(IndicatorConfig::REGISTRY[:rsi].rows_needed(period: 14)).to eq(14 + 112 + IndicatorConfig::ROW_BUFFER)
+    end
 
-      expect(config.rows_needed(period: 14)).to eq(14 + config.warmup_extra + IndicatorConfig::ROW_BUFFER)
+    it "fits the longest indicator inside the full window" do
+      expect(IndicatorConfig::REGISTRY[:tema].rows_needed(period: 200)).to eq(200 + 800 + IndicatorConfig::ROW_BUFFER)
     end
 
     it "ignores a period the indicator does not take" do

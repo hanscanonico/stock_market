@@ -29,21 +29,33 @@ could disagree with the chart beside it or never match.
   the split this removes. `lagging_outputs` (Ichimoku's Chikou) stay on the chart but out of the
   forms: the last value of a line plotted 26 bars back is simply today's close, so "Chikou above
   Kijun" would not mean what it says.
-- **Warmup is a tested promise.** At `rows_needed`, every comparable output must have a value within
-  1% of its full-history value. OBV, ADL and VWAP accumulate from wherever the window starts and
-  never settle, so `full_window` makes them load `FULL_WINDOW`, the window the alert job and
-  snapshots also use. It is 650 rows because TEMA(200) cannot produce a value in fewer than about 600.
+- **Warmup is a tested promise.** At `rows_needed`, every alert output must have a value within 1% of
+  its full-history value, measured against the output's typical size because a share of the value
+  itself explodes where a series crosses zero. Smoothed indicators settle over a multiple of their
+  period, so they declare `warmup_periods`; `warmup_extra` covers fixed lookbacks.
+- **`FULL_WINDOW` is 1010 rows**, the window the alert job and snapshots load. TEMA(200) needs 1005 to
+  settle. OBV, ADL and VWAP accumulate from wherever the window starts and never settle, so
+  `full_window` makes them load it too, matching what an alert on them computes.
 
-`spec/models/indicator_registry_contract_spec.rb` enforces all of this over the whole registry.
+`spec/models/indicator_registry_contract_spec.rb` enforces all of this over the whole registry. Its
+fixtures include trends, collapses and volatility regime changes: a driftless random walk passed
+warmups that left 30% of real assets more than 1% off on EMA(200).
+
+## Evidence
+
+Warmups were tuned on 80 real assets with at least 2000 rows of history, comparing each indicator's
+largest period at `rows_needed` against the asset's whole history. Every indicator is within 1% on
+all of them except Klinger, where `^XAX` stays about 10% off at any row count tried up to 2000.
 
 ## Consequences
 
 - A new indicator is reachable everywhere once its entry exists, and the contract spec rejects it
   until its outputs, labels and warmup are right.
-- Higher warmup means more rows per scan. On 758 assets and 5.9M local rows a scan takes about 2.5s
-  for RSI(14) and about 10s for TEMA(200) or OBV. Scans stay synchronous and cached for 5 minutes;
-  move them to a job if production timings become a problem.
-- Charts share `warmup_extra`, so they load more history and their earliest values move closer to
-  the correct ones.
+- Higher warmup means more rows per scan. On 758 assets and 5.9M local rows a scan takes about 3s for
+  RSI(14) and about 14s for TEMA(200), OBV, ADL or VWAP, against about 4s for SMA(200), which is
+  unchanged. Scans stay synchronous and cached for 5 minutes; move them to a job if production timings
+  become a problem.
+- Charts use the same warmup, so they load more history and their earliest values move closer to the
+  correct ones.
 - Chart builders still name their own calculator. Moving them behind the definition is STO-25.
 - Alerts and the screener have no parameter fields, so parameterised indicators use their defaults.

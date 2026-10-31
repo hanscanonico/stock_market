@@ -63,6 +63,17 @@ RSpec.describe "Indicator Alerts", type: :system, js: true do
       expect(page).to have_select("indicator_alert[indicator_kind]", with_options: [I18n.t("assets.show.klinger.title")])
     end
 
+    it "lists Price first in the comparison picker only" do
+      visit new_indicator_alert_path(asset_id: stock.id)
+
+      expect(page).to have_css("select[name='indicator_alert[asset_id]']")
+      choose I18n.t("alerts.form.another_series")
+
+      compare_options = all("select[name='indicator_alert[compare_kind]'] option[value]:not([value=''])", visible: :all)
+      expect(compare_options.first[:value]).to eq("price")
+      expect(page).to have_no_css("select[name='indicator_alert[indicator_kind]'] option[value='price']", visible: :all)
+    end
+
     it "creates an alert on an indicator that was not reachable before" do
       visit new_indicator_alert_path(asset_id: stock.id)
 

@@ -117,6 +117,23 @@ RSpec.describe IndicatorAlert, type: :model do
       expect(alert.reload).not_to be_active
     end
 
+    it "still claims an alert whose stored condition no longer validates" do
+      alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
+      alert.update_columns(indicator_kind: "sma", period: 5)
+
+      expect(alert.reload.claim_trigger!(72.5)).to be(true)
+      expect(alert.reload.last_value).to eq(72.5)
+    end
+
+    it "advances updated_at" do
+      alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
+      alert.update_columns(updated_at: 1.day.ago)
+
+      alert.claim_trigger!(72.5)
+
+      expect(alert.reload.updated_at).to be_within(5.seconds).of(Time.current)
+    end
+
     context "when a concurrent run already claimed the alert" do
       it "returns false from a stale instance and keeps the winning claim's data" do
         alert = create(:indicator_alert, user: user, asset: asset, repeat: true)

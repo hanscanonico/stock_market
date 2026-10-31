@@ -38,7 +38,7 @@ ema:
   color_class_prefix: ema-color-dot--
   teaser_key: gates.ema_teaser
   upgrade_key: gates.ema_upgrade
-  warmup_extra: 120
+  warmup_periods: 2.5
   group: trend
 rsi:
   abbr: RSI
@@ -59,7 +59,7 @@ rsi:
   color_class_prefix: rsi-color-dot--
   teaser_key: gates.rsi_teaser
   upgrade_key: gates.rsi_upgrade
-  warmup_extra: 90
+  warmup_periods: 8
   paned: true
   group: momentum
 macd:
@@ -147,7 +147,7 @@ atr:
   color_class_prefix: atr-color-dot--
   teaser_key: gates.atr_teaser
   upgrade_key: gates.atr_upgrade
-  warmup_extra: 60
+  warmup_periods: 5
   paned: true
   group: volatility
 adx:
@@ -170,7 +170,7 @@ adx:
   color_class_prefix: adx-color-dot--
   teaser_key: gates.adx_teaser
   upgrade_key: gates.adx_upgrade
-  warmup_extra: 200
+  warmup_periods: 7
   paned: true
   group: trend
 parabolic_sar:
@@ -361,7 +361,7 @@ stochastic_rsi:
   color_class_prefix: stochastic_rsi-color-dot--
   teaser_key: gates.stochastic_rsi_teaser
   upgrade_key: gates.stochastic_rsi_upgrade
-  warmup_extra: 115
+  warmup_periods: 8
   paned: true
   group: momentum
 supertrend:
@@ -516,7 +516,7 @@ dema:
   color_class_prefix: dema-color-dot--
   teaser_key: gates.dema_teaser
   upgrade_key: gates.dema_upgrade
-  warmup_extra: 300
+  warmup_periods: 3
   group: moving_average
 tema:
   abbr: TEMA
@@ -537,7 +537,7 @@ tema:
   color_class_prefix: tema-color-dot--
   teaser_key: gates.tema_teaser
   upgrade_key: gates.tema_upgrade
-  warmup_extra: 430
+  warmup_periods: 4
   group: moving_average
 trix:
   abbr: TRIX
@@ -557,7 +557,7 @@ trix:
   color_class_prefix: trix-color-dot--
   teaser_key: gates.trix_teaser
   upgrade_key: gates.trix_upgrade
-  warmup_extra: 125
+  warmup_periods: 5
   paned: true
   group: momentum
 ppo:
@@ -614,7 +614,7 @@ tsi:
   color_class_prefix: tsi-color-dot--
   teaser_key: gates.tsi_teaser
   upgrade_key: gates.tsi_upgrade
-  warmup_extra: 120
+  warmup_extra: 200
   paned: true
   group: momentum
 ultimate_oscillator:
@@ -684,7 +684,7 @@ force_index:
   color_class_prefix: force_index-color-dot--
   teaser_key: gates.force_index_teaser
   upgrade_key: gates.force_index_upgrade
-  warmup_extra: 55
+  warmup_periods: 3
   paned: true
   group: volume
 mass_index:
@@ -698,7 +698,7 @@ mass_index:
   color_class_prefix: mass_index-color-dot
   teaser_key: gates.mass_index_teaser
   upgrade_key: gates.mass_index_upgrade
-  warmup_extra: 43
+  warmup_extra: 60
   paned: true
   group: trend
 vortex:
@@ -844,7 +844,7 @@ kama:
   color_class_prefix: kama-color-dot--
   teaser_key: gates.kama_teaser
   upgrade_key: gates.kama_upgrade
-  warmup_extra: 80
+  warmup_periods: 5
   group: moving_average
 chande_momentum_oscillator:
   abbr: CMO
@@ -919,6 +919,6 @@ elder_ray:
   color_class_prefix: elder_ray-color-dot--
   teaser_key: gates.elder_ray_teaser
   upgrade_key: gates.elder_ray_upgrade
-  warmup_extra: 45
+  warmup_periods: 3
   paned: true
   group: momentum

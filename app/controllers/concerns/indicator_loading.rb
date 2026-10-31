@@ -40,7 +40,7 @@ module IndicatorLoading
   def build_indicator_data(config, periods:, resolved_params: {}, **)
     return { datasets: [], warmup_values: [] } if periods&.empty? || @comparison_asset.present?
 
-    warmup = load_warmup(periods, extra: config.warmup_extra(resolved_params))
+    warmup = load_warmup(periods, extra: config.warmup_rows(period: periods&.max, params: resolved_params))
     warmup = convert_warmup(warmup)
 
     # The key must cover everything the converted series and warmup derive from; warmup_values stays

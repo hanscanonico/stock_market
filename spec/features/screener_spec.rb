@@ -53,6 +53,24 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
         expect(severe).to be_empty
       end
     end
+
+    describe "scanning on an indicator that was not reachable before" do
+      before do
+        select I18n.t("assets.show.donchian_channels.title"), from: "indicator_kind"
+        select "10", from: "period"
+        select I18n.t("alerts.metrics.band_upper"), from: "output"
+        select I18n.t("alerts.comparators.is_below"), from: "comparator"
+        fill_in "threshold", with: "165"
+        click_button I18n.t("screener.form.scan")
+      end
+
+      it "matches by the chosen output", :aggregate_failures do
+        within "#screener_results" do
+          expect(page).to have_content(stock_a.symbol)
+          expect(page).not_to have_content(stock_b.symbol)
+        end
+      end
+    end
   end
 
   describe "non-USD asset in the results" do

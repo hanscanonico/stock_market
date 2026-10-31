@@ -32,7 +32,9 @@ class IndicatorAlert < ApplicationRecord
   def claim_trigger!(value)
     with_lock do
       if active? && !in_cooldown?
-        update!(last_triggered_at: Time.current, last_value: value, active: repeat)
+        now = Time.current
+        # update_columns: firing must not be blocked by condition validations (e.g. a removed period).
+        update_columns(last_triggered_at: now, last_value: value, active: repeat, updated_at: now)
         true
       else
         false
