@@ -14,14 +14,54 @@ RSpec.describe Assets::PythonScriptRunnerService do
     context "when the process exits non-zero" do
       it "raises with the exit code" do
         expect do
-          described_class.call(timeout: 5, command: ["sh", "-c", "exit 3"])
-        end.to raise_error(described_class::Error, /exited with code 3/)
+          described_class.call(timeout: 5, command: ["sh", "-c", "exit 4"])
+        end.to raise_error(described_class::Error, /exited with code 4/)
       end
 
       it "includes captured stderr in the error message" do
         expect do
           described_class.call(timeout: 5, command: ["sh", "-c", "echo boom >&2; exit 1"])
         end.to raise_error(described_class::Error, /boom/)
+      end
+    end
+
+    context "when warnings precede the reason on stderr" do
+      let(:noisy_failure) { "head -c 2000 /dev/zero | tr '\\0' x >&2; echo >&2; echo 'Yahoo 503' >&2; exit 1" }
+
+      it "keeps the reason within the 1000 characters an attempt row stores" do
+        expect { described_class.call(timeout: 5, command: ["sh", "-c", noisy_failure]) }
+          .to raise_error(described_class::Error) { |error|
+            expect(error.message.truncate(1000)).to end_with("Yahoo 503")
+          }
+      end
+
+      it "keeps the lines ahead of the reason that fit" do
+        multi_line = "echo 'File asset_data.py, line 3' >&2; echo 'ImportError: yfinance' >&2; exit 1"
+        expect { described_class.call(timeout: 5, command: ["sh", "-c", multi_line]) }
+          .to raise_error(described_class::Error, /— File asset_data\.py, line 3\nImportError: yfinance\z/)
+      end
+    end
+
+    context "when the process exits with the no-data code" do
+      let(:noisy_no_data) { "echo 'HTTP Error 404:' >&2; echo 'No data found for symbol: NOPE' >&2; exit 3" }
+
+      it "raises a NoDataError carrying the script's reason alone" do
+        expect do
+          described_class.call(timeout: 5, command: ["sh", "-c", noisy_no_data])
+        end.to raise_error(described_class::NoDataError, "No data found for symbol: NOPE")
+      end
+
+      it "agrees with the exit code asset_data.py uses" do
+        script = Rails.root.join("asset_data.py").read
+        expect(script).to match(/^NO_DATA_EXIT_CODE = #{described_class::NO_DATA_EXIT_CODE}\b/)
+      end
+
+      context "when the script gave no reason" do
+        it "falls back to the exit code" do
+          expect do
+            described_class.call(timeout: 5, command: ["sh", "-c", "exit 3"])
+          end.to raise_error(described_class::NoDataError, /exited with code 3/)
+        end
       end
     end
 

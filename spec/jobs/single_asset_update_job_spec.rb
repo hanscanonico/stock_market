@@ -93,6 +93,69 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
       end
     end
 
+    describe "the script's exit outcome" do
+      include ActiveJob::TestHelper
+
+      let(:run) { create(:asset_sync_run, total_count: 1) }
+      let(:script) { ["sh", "-c", "exit 1"] }
+      let(:script_timeout) { 5 }
+
+      before do
+        allow(Assets::SingleSyncService).to receive(:call) do
+          Assets::PythonScriptRunnerService.call(timeout: script_timeout, command: script)
+        end
+      end
+
+      def perform_with_retries
+        perform_enqueued_jobs { described_class.perform_later(symbol, name, category, "en", run_id: run.id) }
+      rescue Minitest::UnexpectedError => e
+        raise e.error
+      end
+
+      context "when the script reports no data" do
+        let(:script) { ["sh", "-c", "echo 'No data found for symbol: AAPL' >&2; exit 3"] }
+
+        it "runs only once" do
+          perform_with_retries
+          expect(Assets::SingleSyncService).to have_received(:call).once
+        end
+
+        it "records one failed attempt that gives the reason" do
+          perform_with_retries
+          expect(AssetSyncAttempt.sole).to have_attributes(
+            status: "failed", attempt_number: 1, asset_sync_run_id: run.id,
+            error_class: "Assets::PythonScriptRunnerService::NoDataError",
+            error_message: "No data found for symbol: AAPL"
+          )
+        end
+
+        it "folds the failure into its run" do
+          perform_with_retries
+          expect(run.reload).to have_attributes(failed_count: 1, status: "completed")
+        end
+
+        it "tells the operator why" do
+          perform_with_retries
+          expect(Turbo::StreamsChannel).to have_received(:broadcast_append_to).with(
+            "assets", hash_including(target: "toast_container")
+          )
+        end
+      end
+
+      context "when the script exits with any other non-zero code" do
+        let(:script) { ["sh", "-c", "exit 1"] }
+
+        it_behaves_like "a transient failure"
+      end
+
+      context "when the script times out" do
+        let(:script) { ["sleep", "30"] }
+        let(:script_timeout) { 0.1 }
+
+        it_behaves_like "a transient failure"
+      end
+    end
+
     describe "Sentry reporting" do
       let(:job) { described_class.new(symbol, name, category) }
 
@@ -120,6 +183,18 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
           job.perform_now
           expect(Sentry).to have_received(:capture_exception)
             .with(instance_of(Assets::PythonScriptRunnerService::Error), extra: hash_including(symbol: symbol)).once
+        end
+      end
+
+      context "when the script reports no data" do
+        before do
+          allow(Assets::SingleSyncService)
+            .to receive(:call).and_raise(Assets::PythonScriptRunnerService::NoDataError.new("no data"))
+        end
+
+        it "does not report to Sentry" do
+          job.perform_now
+          expect(Sentry).not_to have_received(:capture_exception)
         end
       end
     end

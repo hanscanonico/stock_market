@@ -13,7 +13,7 @@ def parse_latest_date(date_str):
     try:
         return datetime.strptime(date_str, '%Y-%m-%d')
     except ValueError:
-        print(f"Invalid date '{date_str}', fetching full history")
+        print(f"Invalid date '{date_str}', fetching full history", file=sys.stderr)
         return datetime(1970, 1, 1)
 
 def fetch_asset_data(symbol, start_date=None):
@@ -36,9 +36,9 @@ def fetch_asset_data(symbol, start_date=None):
 
 def main():
     if len(sys.argv) < 2:
-        print("Usage: python asset_data_incremental.py <SYMBOL> [OUTPUT_FILE] [LATEST_DATE]")
-        print("Example: python asset_data_incremental.py AAPL aapl_data.csv 2024-01-15")
-        print("Example: python asset_data_incremental.py ^GSPC sp500_data.csv")
+        print("Usage: python asset_data_incremental.py <SYMBOL> [OUTPUT_FILE] [LATEST_DATE]", file=sys.stderr)
+        print("Example: python asset_data_incremental.py AAPL aapl_data.csv 2024-01-15", file=sys.stderr)
+        print("Example: python asset_data_incremental.py ^GSPC sp500_data.csv", file=sys.stderr)
         sys.exit(1)
 
     symbol = sys.argv[1]

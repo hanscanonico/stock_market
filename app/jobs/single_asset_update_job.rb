@@ -19,7 +19,7 @@ class SingleAssetUpdateJob < ApplicationJob
       report_final_failure(symbol, category, e)
       broadcast_row_failure(symbol, name, category, e)
       record_sync_failure(symbol, category, e, run_id: run_id)
-      raise
+      raise unless no_data?(e)
     end
   end
 

@@ -33,7 +33,9 @@ beyond `assets.last_synced_at`. Three consequences followed:
   the single unmanaged node.
 - **Retries for transient imports** (`AssetSyncJob` concern): retry
   `PythonScriptRunnerService::Error` with backoff, up to 3 attempts, surfacing a
-  failure to the operator only once retries are exhausted.
+  failure to the operator only once retries are exhausted. "No data" (`NoDataError`,
+  exit code 3 from `asset_data.py`, only when Yahoo says so or a control symbol proves it
+  healthy) is final, not transient: one failed attempt, no retry, no Sentry event.
 - **Per-asset concurrency guard**: SolidQueue `limits_concurrency` keyed by
   symbol, shared across the scheduled update and the manual import, so the same
   asset is never imported twice at once. Duration exceeds the 300s full-import

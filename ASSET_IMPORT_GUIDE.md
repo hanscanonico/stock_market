@@ -46,6 +46,8 @@ venv/bin/python asset_data_incremental.py <SYMBOL> [OUTPUT_FILE] [LATEST_DATE]
 
 `asset_data_incremental.py` fetches from `LATEST_DATE` (YYYY-MM-DD) to today; without it, the full history. `Assets::UpdateService` passes that date from the database and deletes the temp CSV after importing.
 
+`asset_data.py` exits 3 when Yahoo says it has no data for the symbol, or a control symbol shows Yahoo is healthy while the symbol has no timezone (final, not retried). Any other non-zero exit is treated as transient and retried. Reasons go to stderr.
+
 ## Data Structure
 
 `Asset` is the shared record (delegated_type — see "Asset Architecture" in `CLAUDE.md`): `symbol`, `name`, `description`, `currency`, `current_price`, `last_synced_at`, etc. Each `Assets::Value` row (`asset_values` table, reached via `asset.asset_values`) holds one trading day: `date`, `open`, `high`, `low`, `close`, `volume`, `dividends`, `stock_splits`.
