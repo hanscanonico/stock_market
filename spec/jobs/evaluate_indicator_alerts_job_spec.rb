@@ -124,4 +124,66 @@ RSpec.describe EvaluateIndicatorAlertsJob, type: :job do
       expect(good_alert.reload.last_triggered_at).to be_present
     end
   end
+
+  describe "Sentry reporting" do
+    before do
+      # sentry-rails' ActiveJob wrapper would call the unconfigured Sentry client once initialized? is stubbed.
+      # It also wraps the mail job deliver_later enqueues; RSpec can't stub it on ActiveJob::Base (prepended module).
+      [described_class, ActionMailer::MailDeliveryJob].each do |job_class|
+        allow_any_instance_of(job_class).to receive(:already_supported_by_sentry_integration?).and_return(true)
+      end
+      allow(Sentry).to receive(:initialized?).and_return(true)
+      allow(Sentry).to receive(:capture_exception)
+      create_values(asset)
+    end
+
+    context "one alert's evaluation raises" do
+      let(:other_user) { create(:user, :pro) }
+      let!(:bad_alert) { triggering_alert }
+      let!(:good_alert) { triggering_alert(user: other_user) }
+      let(:failure) { StandardError.new("simulated failure") }
+
+      before do
+        allow(Indicators::AlertEvaluatorService).to receive(:call).and_call_original
+        allow(Indicators::AlertEvaluatorService).to receive(:call).with(hash_including(alert: bad_alert))
+                                                                  .and_raise(failure)
+      end
+
+      it "reports the exception with the alert and asset ids" do
+        described_class.perform_now
+
+        expect(Sentry).to have_received(:capture_exception).once.with(
+          failure, extra: { indicator_alert_id: bad_alert.id, asset_id: asset.id }
+        )
+      end
+
+      it "still logs the failure" do
+        allow(Rails.logger).to receive(:error)
+
+        described_class.perform_now
+
+        expect(Rails.logger).to have_received(:error)
+          .with("IndicatorAlert##{bad_alert.id} evaluation failed: simulated failure")
+      end
+
+      it "still evaluates the other alert and emails its owner" do
+        expect { described_class.perform_now }
+          .to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+          .with(other_user, [{ alert: good_alert, value: kind_of(Numeric) }])
+
+        expect(good_alert.reload.last_triggered_at).to be_present
+      end
+    end
+
+    context "every alert evaluates cleanly" do
+      it "reports nothing and emails the alert's owner" do
+        triggering_alert
+
+        expect { described_class.perform_now }
+          .to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+
+        expect(Sentry).not_to have_received(:capture_exception)
+      end
+    end
+  end
 end

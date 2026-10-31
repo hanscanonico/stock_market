@@ -39,6 +39,9 @@ class EvaluateIndicatorAlertsJob < ApplicationJob
     triggers_by_user[alert.user_id] << { alert: alert, value: result[:value] }
   rescue StandardError => e
     Rails.logger.error("IndicatorAlert##{alert.id} evaluation failed: #{e.message}")
+    return unless Sentry.initialized?
+
+    Sentry.capture_exception(e, extra: { indicator_alert_id: alert.id, asset_id: alert.asset_id })
   end
 
   def active_alerts_by_asset
