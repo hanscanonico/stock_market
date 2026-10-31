@@ -3,8 +3,10 @@
 module Indicators
   class BollingerBandsCalculatorService
     include Callable
+    include NamedSeries
 
     MULTIPLIER = 2
+    OUTPUTS = %i[middle upper lower].freeze
 
     def initialize(asset_values:, period:, warmup_values: [])
       @asset_values = asset_values
@@ -13,6 +15,12 @@ module Indicators
     end
 
     def call
+      series_from_rows(band_rows, OUTPUTS)
+    end
+
+    private
+
+    def band_rows
       warmup_closes = @warmup_values.map(&:close)
       actual_closes = @asset_values.map(&:close)
       all_closes = warmup_closes + actual_closes

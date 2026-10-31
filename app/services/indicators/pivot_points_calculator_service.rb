@@ -3,6 +3,9 @@
 module Indicators
   class PivotPointsCalculatorService
     include Callable
+    include NamedSeries
+
+    OUTPUTS = %i[p r1 s1 r2 s2 r3 s3].freeze
 
     def initialize(asset_values:, warmup_values: [])
       @asset_values  = asset_values
@@ -10,6 +13,12 @@ module Indicators
     end
 
     def call
+      series_from_rows(pivot_rows, OUTPUTS)
+    end
+
+    private
+
+    def pivot_rows
       all_values = @warmup_values + @asset_values
       return Array.new(@asset_values.size) if all_values.size < 2
 
@@ -22,8 +31,6 @@ module Indicators
         compute_pivots(prev)
       end
     end
-
-    private
 
     def compute_pivots(bar)
       h = bar.high.to_f

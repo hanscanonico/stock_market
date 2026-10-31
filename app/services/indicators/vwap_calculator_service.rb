@@ -11,6 +11,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       return [] if @asset_values.empty?
 
       cum_tpv = 0.0

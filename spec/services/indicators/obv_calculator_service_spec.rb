@@ -12,14 +12,14 @@ RSpec.describe Indicators::ObvCalculatorService do
 
     context "with empty input" do
       it "returns an empty array" do
-        expect(described_class.call(asset_values: [])).to eq([])
+        expect(described_class.call(asset_values: []).fetch(:value)).to eq([])
       end
     end
 
     context "with a single bar" do
       it "returns a zero OBV" do
         values = build_values([{ close: 100, volume: 1000 }])
-        result = described_class.call(asset_values: values)
+        result = described_class.call(asset_values: values).fetch(:value)
 
         expect(result).to eq([0.0])
       end
@@ -31,7 +31,7 @@ RSpec.describe Indicators::ObvCalculatorService do
           { close: 100, volume: 1000 },
           { close: 102, volume: 500 }
         ])
-        result = described_class.call(asset_values: values)
+        result = described_class.call(asset_values: values).fetch(:value)
 
         expect(result[1]).to eq(500.0)
       end
@@ -41,7 +41,7 @@ RSpec.describe Indicators::ObvCalculatorService do
           { close: 100, volume: 1000 },
           { close: 98, volume: 400 }
         ])
-        result = described_class.call(asset_values: values)
+        result = described_class.call(asset_values: values).fetch(:value)
 
         expect(result[1]).to eq(-400.0)
       end
@@ -51,7 +51,7 @@ RSpec.describe Indicators::ObvCalculatorService do
           { close: 100, volume: 1000 },
           { close: 100, volume: 300 }
         ])
-        result = described_class.call(asset_values: values)
+        result = described_class.call(asset_values: values).fetch(:value)
 
         expect(result[1]).to eq(0.0)
       end
@@ -65,7 +65,7 @@ RSpec.describe Indicators::ObvCalculatorService do
           { close: 101, volume: 200 },
           { close: 103, volume: 300 }
         ])
-        result = described_class.call(asset_values: values)
+        result = described_class.call(asset_values: values).fetch(:value)
 
         expect(result[0]).to eq(0.0)
         expect(result[1]).to eq(500.0)
@@ -79,7 +79,7 @@ RSpec.describe Indicators::ObvCalculatorService do
         warmup = build_values([{ close: 90, volume: 100 }, { close: 95, volume: 200 }])
         values = build_values([{ close: 100, volume: 1000 }, { close: 102, volume: 500 }])
 
-        result = described_class.call(asset_values: values, warmup_values: warmup)
+        result = described_class.call(asset_values: values, warmup_values: warmup).fetch(:value)
 
         expect(result.length).to eq(2)
       end
@@ -88,7 +88,7 @@ RSpec.describe Indicators::ObvCalculatorService do
         warmup = build_values([{ close: 90, volume: 100 }, { close: 95, volume: 200 }])
         values = build_values([{ close: 100, volume: 1000 }])
 
-        result = described_class.call(asset_values: values, warmup_values: warmup)
+        result = described_class.call(asset_values: values, warmup_values: warmup).fetch(:value)
 
         expect(result[0]).to be > 0
       end

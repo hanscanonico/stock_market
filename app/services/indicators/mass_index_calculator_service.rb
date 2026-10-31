@@ -14,6 +14,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       return Array.new(@asset_values.size) if all_values.size < MIN_BARS
 
@@ -22,8 +28,6 @@ module Indicators
       offset = @warmup_values.length
       mi[offset..]
     end
-
-    private
 
     def compute_ema_ratio(all_values)
       hl_ranges    = all_values.map { |v| v.high.to_f - v.low.to_f }

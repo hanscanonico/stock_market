@@ -15,6 +15,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       return Array.new(@asset_values.size) if all_values.size < LONG + SHORT + 1
 
@@ -22,8 +28,6 @@ module Indicators
       offset  = @warmup_values.length
       @asset_values.size.times.map { |i| tsi_all[i + offset] }
     end
-
-    private
 
     def compute_tsi_series(all_values)
       closes           = all_values.map { |v| v.close.to_f }
@@ -48,7 +52,7 @@ module Indicators
       return Array.new(series.size) if first_idx.nil?
 
       structs = series[first_idx..].map { |v| TsiValue.new(v || 0.0) }
-      first   = EmaCalculatorService.call(asset_values: structs, period: LONG)
+      first   = EmaCalculatorService.call(asset_values: structs, period: LONG).fetch(:value)
       first_structs = first.map { |v| TsiValue.new(v) }
       second = ema_with_nils(first_structs, SHORT)
 
@@ -61,7 +65,7 @@ module Indicators
       return Array.new(values.size) if start.nil? || values.size - start < period
 
       tail   = values[start..].map { |v| TsiValue.new(v) }
-      result = EmaCalculatorService.call(asset_values: tail, period: period)
+      result = EmaCalculatorService.call(asset_values: tail, period: period).fetch(:value)
       Array.new(start) + result
     end
   end

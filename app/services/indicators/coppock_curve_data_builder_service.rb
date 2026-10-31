@@ -17,7 +17,7 @@ module Indicators
       data = CoppockCurveCalculatorService.call(
         asset_values: @asset_values,
         warmup_values: @warmup_values
-      )
+      ).fetch(:value)
       dataset = build_dataset(label: "Coppock", data: data, border_color: CC_COLOR)
       [dataset.merge(borderWidth: 1.5, pointRadius: 0, pane: "coppock_curve")]
     end

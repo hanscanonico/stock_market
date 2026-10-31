@@ -20,13 +20,13 @@ RSpec.describe Indicators::CciCalculatorService do
     context "with insufficient data" do
       it "returns all nils for fewer bars than period" do
         values = build_values(Array.new(3) { uniform_bar(100) })
-        result = described_class.call(asset_values: values, period: 20)
+        result = described_class.call(asset_values: values, period: 20).fetch(:value)
 
         expect(result).to all(be_nil)
       end
 
       it "returns an empty array for empty input" do
-        result = described_class.call(asset_values: [], period: 20)
+        result = described_class.call(asset_values: [], period: 20).fetch(:value)
 
         expect(result).to eq([])
       end
@@ -39,19 +39,19 @@ RSpec.describe Indicators::CciCalculatorService do
       end
 
       it "returns nil before period bars are available" do
-        result = described_class.call(asset_values: values, period: 20)
+        result = described_class.call(asset_values: values, period: 20).fetch(:value)
 
         expect(result.first(19)).to all(be_nil)
       end
 
       it "returns non-nil values after period bars" do
-        result = described_class.call(asset_values: values, period: 20)
+        result = described_class.call(asset_values: values, period: 20).fetch(:value)
 
         expect(result.last).not_to be_nil
       end
 
       it "does not raise an error" do
-        expect { described_class.call(asset_values: values, period: 20) }.not_to raise_error
+        expect { described_class.call(asset_values: values, period: 20).fetch(:value) }.not_to raise_error
       end
     end
 
@@ -59,7 +59,7 @@ RSpec.describe Indicators::CciCalculatorService do
       context "with mean deviation of zero (all prices identical)" do
         it "returns no non-nil values" do
           values = build_values(Array.new(25) { uniform_bar(100.0) })
-          result = described_class.call(asset_values: values, period: 20)
+          result = described_class.call(asset_values: values, period: 20).fetch(:value)
 
           expect(result.compact).to be_empty
         end
@@ -70,7 +70,7 @@ RSpec.describe Indicators::CciCalculatorService do
       it "returns a high positive value for a strongly rising market" do
         closes = (1..30).map { |i| 100.0 + (i * 2) }
         values = build_values(closes.map { |c| uniform_bar(c) })
-        result = described_class.call(asset_values: values, period: 20)
+        result = described_class.call(asset_values: values, period: 20).fetch(:value)
 
         expect(result.compact.last).to be > 50
       end
@@ -78,7 +78,7 @@ RSpec.describe Indicators::CciCalculatorService do
       it "returns a negative value for a strongly falling market" do
         closes = (1..30).map { |i| 200.0 - (i * 2) }
         values = build_values(closes.map { |c| uniform_bar(c) })
-        result = described_class.call(asset_values: values, period: 20)
+        result = described_class.call(asset_values: values, period: 20).fetch(:value)
 
         expect(result.compact.last).to be < -50
       end
@@ -89,7 +89,7 @@ RSpec.describe Indicators::CciCalculatorService do
         warmup = build_values(Array.new(20) { uniform_bar(100.0) })
         values = build_values(Array.new(5) { uniform_bar(105.0) })
 
-        result = described_class.call(asset_values: values, period: 20, warmup_values: warmup)
+        result = described_class.call(asset_values: values, period: 20, warmup_values: warmup).fetch(:value)
 
         expect(result.length).to eq(5)
       end

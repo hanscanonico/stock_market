@@ -3,6 +3,9 @@
 module Indicators
   class KeltnerChannelsCalculatorService
     include Callable
+    include NamedSeries
+
+    OUTPUTS = %i[middle upper lower].freeze
 
     def initialize(asset_values:, warmup_values: [], params: {})
       @asset_values = asset_values
@@ -13,10 +16,17 @@ module Indicators
     end
 
     def call
+      series_from_rows(band_rows, OUTPUTS)
+    end
+
+    private
+
+    def band_rows
       all_values = @warmup_values + @asset_values
       offset     = @warmup_values.length
 
-      ema_all = EmaCalculatorService.call(asset_values: all_values, period: @ema_period, warmup_values: [])
+      ema_all = EmaCalculatorService.call(asset_values: all_values, period: @ema_period,
+                                          warmup_values: []).fetch(:value)
       atr_res = AtrCalculatorService.call(asset_values: all_values, period: @atr_period, warmup_values: [])
       atr_all = atr_res[:value]
 

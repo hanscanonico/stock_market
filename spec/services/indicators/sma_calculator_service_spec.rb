@@ -13,7 +13,7 @@ RSpec.describe Indicators::SmaCalculatorService do
     context "basic correctness" do
       it "returns nil for the first period - 1 entries, then rolling averages" do
         values = build_values([10, 20, 30, 40])
-        result = described_class.call(asset_values: values, period: 3)
+        result = described_class.call(asset_values: values, period: 3).fetch(:value)
 
         expect(result).to eq([nil, nil, 20.0, 30.0])
       end
@@ -22,7 +22,7 @@ RSpec.describe Indicators::SmaCalculatorService do
     context "with period of 1" do
       it "returns the original close values" do
         values = build_values([10, 20, 30])
-        result = described_class.call(asset_values: values, period: 1)
+        result = described_class.call(asset_values: values, period: 1).fetch(:value)
 
         expect(result).to eq([10.0, 20.0, 30.0])
       end
@@ -31,7 +31,7 @@ RSpec.describe Indicators::SmaCalculatorService do
     context "when period equals data length" do
       it "returns a single average value preceded by nils" do
         values = build_values([10, 20, 30])
-        result = described_class.call(asset_values: values, period: 3)
+        result = described_class.call(asset_values: values, period: 3).fetch(:value)
 
         expect(result).to eq([nil, nil, 20.0])
       end
@@ -40,7 +40,7 @@ RSpec.describe Indicators::SmaCalculatorService do
     context "when period is greater than data length" do
       it "returns all nils" do
         values = build_values([10, 20])
-        result = described_class.call(asset_values: values, period: 5)
+        result = described_class.call(asset_values: values, period: 5).fetch(:value)
 
         expect(result).to eq([nil, nil])
       end
@@ -48,7 +48,7 @@ RSpec.describe Indicators::SmaCalculatorService do
 
     context "with empty input" do
       it "returns an empty array" do
-        result = described_class.call(asset_values: [], period: 20)
+        result = described_class.call(asset_values: [], period: 20).fetch(:value)
 
         expect(result).to eq([])
       end
@@ -57,7 +57,7 @@ RSpec.describe Indicators::SmaCalculatorService do
     context "with decimal close prices" do
       it "calculates the average correctly" do
         values = build_values([100.5, 200.5, 300.0])
-        result = described_class.call(asset_values: values, period: 2)
+        result = described_class.call(asset_values: values, period: 2).fetch(:value)
 
         expect(result[1]).to be_within(0.001).of(150.5)
         expect(result[2]).to be_within(0.001).of(250.25)
@@ -68,7 +68,7 @@ RSpec.describe Indicators::SmaCalculatorService do
       it "produces a non-nil first value given sufficient warmup" do
         warmup = build_values([10, 20, 30])
         values  = build_values([40, 50])
-        result  = described_class.call(asset_values: values, period: 3, warmup_values: warmup)
+        result  = described_class.call(asset_values: values, period: 3, warmup_values: warmup).fetch(:value)
 
         expect(result).to eq([30.0, 40.0])
       end
@@ -76,7 +76,7 @@ RSpec.describe Indicators::SmaCalculatorService do
       it "returns the same length as asset_values" do
         warmup = build_values([1, 2, 3, 4, 5])
         values  = build_values([6, 7, 8])
-        result  = described_class.call(asset_values: values, period: 3, warmup_values: warmup)
+        result  = described_class.call(asset_values: values, period: 3, warmup_values: warmup).fetch(:value)
 
         expect(result.length).to eq(values.length)
       end
@@ -84,7 +84,7 @@ RSpec.describe Indicators::SmaCalculatorService do
       it "falls back to nil for insufficient warmup" do
         warmup = build_values([10])
         values  = build_values([20, 30])
-        result  = described_class.call(asset_values: values, period: 3, warmup_values: warmup)
+        result  = described_class.call(asset_values: values, period: 3, warmup_values: warmup).fetch(:value)
 
         expect(result.first).to be_nil
         expect(result.last).to eq(20.0)
@@ -92,8 +92,8 @@ RSpec.describe Indicators::SmaCalculatorService do
 
       it "behaves identically to no warmup given an empty warmup array" do
         values = build_values([10, 20, 30, 40])
-        expect(described_class.call(asset_values: values, period: 3, warmup_values: [])).to \
-          eq(described_class.call(asset_values: values, period: 3))
+        expect(described_class.call(asset_values: values, period: 3, warmup_values: []).fetch(:value)).to \
+          eq(described_class.call(asset_values: values, period: 3).fetch(:value))
       end
     end
   end

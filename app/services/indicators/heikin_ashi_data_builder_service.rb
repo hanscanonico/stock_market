@@ -18,8 +18,7 @@ module Indicators
         asset_values: @asset_values,
         warmup_values: @warmup_values
       )
-      closes  = ha_series.map { |v| v&.dig(:ha_close) }
-      dataset = build_dataset(label: "HA Close", data: closes, border_color: HA_COLOR)
+      dataset = build_dataset(label: "HA Close", data: ha_series[:ha_close], border_color: HA_COLOR)
       [dataset.merge(borderWidth: 1.5, pointRadius: 0)]
     end
   end

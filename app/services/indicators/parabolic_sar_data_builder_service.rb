@@ -18,7 +18,7 @@ module Indicators
         asset_values: @asset_values,
         warmup_values: @warmup_values,
         params: @params
-      )
+      ).fetch(:value)
       dataset = build_dataset(label: "PSAR", data: data, border_color: PSAR_COLOR)
       [dataset.merge(
         borderWidth: 0,

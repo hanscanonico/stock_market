@@ -20,14 +20,10 @@ module Indicators
         params: @params
       )
 
-      upper_data  = bands.map { |b| b&.dig(:upper) }
-      middle_data = bands.map { |b| b&.dig(:middle) }
-      lower_data  = bands.map { |b| b&.dig(:lower) }
-
       [
-        build_kc_dataset("KC Upper", upper_data, dashed: true),
-        build_kc_dataset("KC Middle", middle_data, dashed: false),
-        build_kc_dataset("KC Lower", lower_data, dashed: true)
+        build_kc_dataset("KC Upper", bands[:upper], dashed: true),
+        build_kc_dataset("KC Middle", bands[:middle], dashed: false),
+        build_kc_dataset("KC Lower", bands[:lower], dashed: true)
       ]
     end
 

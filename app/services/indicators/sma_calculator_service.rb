@@ -11,6 +11,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       warmup_closes = @warmup_values.map(&:close)
       actual_closes = @asset_values.map(&:close)
       all_closes = warmup_closes + actual_closes

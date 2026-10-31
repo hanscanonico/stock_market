@@ -11,6 +11,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       warmup_closes = @warmup_values.map { |v| v.close.to_f }
       actual_closes = @asset_values.map { |v| v.close.to_f }
       all_closes    = warmup_closes + actual_closes
@@ -22,8 +28,6 @@ module Indicators
       cmo_all = compute_cmo(all_closes)
       actual_closes.size.times.map { |i| cmo_all[i + offset] }
     end
-
-    private
 
     def compute_cmo(closes)
       cmo = Array.new(closes.size)

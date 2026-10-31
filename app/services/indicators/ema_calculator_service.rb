@@ -11,6 +11,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       warmup_closes = @warmup_values.map { |v| v.close.to_f }
       actual_closes = @asset_values.map { |v| v.close.to_f }
       all_closes = warmup_closes + actual_closes
@@ -21,8 +27,6 @@ module Indicators
       ema_all = compute_ema_series(all_closes)
       actual_closes.each_with_index.map { |_, i| ema_all[i + offset] }
     end
-
-    private
 
     def compute_ema_series(closes)
       k = 2.0 / (@period + 1)

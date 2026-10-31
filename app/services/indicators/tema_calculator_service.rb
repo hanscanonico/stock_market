@@ -11,6 +11,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       warmup_closes = @warmup_values.map { |v| v.close.to_f }
       actual_closes = @asset_values.map { |v| v.close.to_f }
       all_closes = warmup_closes + actual_closes
@@ -24,8 +30,6 @@ module Indicators
 
       actual_closes.size.times.map { |idx| combine(ema1, ema2, ema3, idx + offset) }
     end
-
-    private
 
     def combine(ema1, ema2, ema3, idx)
       e1 = ema1[idx]

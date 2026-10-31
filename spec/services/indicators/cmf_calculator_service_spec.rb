@@ -21,7 +21,7 @@ RSpec.describe Indicators::CmfCalculatorService do
     context "with insufficient data" do
       it "returns all nils for fewer bars than period" do
         values = build_values(Array.new(5) { uniform_bar(100) })
-        result = described_class.call(asset_values: values, period: 20)
+        result = described_class.call(asset_values: values, period: 20).fetch(:value)
 
         expect(result).to all(be_nil)
       end
@@ -31,21 +31,21 @@ RSpec.describe Indicators::CmfCalculatorService do
       it "returns values in the -1..1 range" do
         closes = (1..25).map { |i| 100.0 + (i % 5) }
         values = build_values(closes.map { |c| uniform_bar(c) })
-        result = described_class.call(asset_values: values, period: 20)
+        result = described_class.call(asset_values: values, period: 20).fetch(:value)
 
         result.compact.each { |v| expect(v).to be_between(-1.0, 1.0) }
       end
 
       it "returns nil before period bars are available" do
         values = build_values(Array.new(25) { uniform_bar(100) })
-        result = described_class.call(asset_values: values, period: 20)
+        result = described_class.call(asset_values: values, period: 20).fetch(:value)
 
         expect(result.first(19)).to all(be_nil)
       end
 
       it "returns the same length as asset_values" do
         values = build_values(Array.new(25) { uniform_bar(100) })
-        result = described_class.call(asset_values: values, period: 20)
+        result = described_class.call(asset_values: values, period: 20).fetch(:value)
 
         expect(result.length).to eq(25)
       end
@@ -56,7 +56,7 @@ RSpec.describe Indicators::CmfCalculatorService do
         it "returns close to 1.0" do
           data   = Array.new(25) { { high: 102.0, low: 98.0, close: 102.0, volume: 1000 } }
           values = build_values(data)
-          result = described_class.call(asset_values: values, period: 20)
+          result = described_class.call(asset_values: values, period: 20).fetch(:value)
 
           expect(result.compact.last).to be_within(0.01).of(1.0)
         end
@@ -66,7 +66,7 @@ RSpec.describe Indicators::CmfCalculatorService do
         it "returns close to -1.0" do
           data   = Array.new(25) { { high: 102.0, low: 98.0, close: 98.0, volume: 1000 } }
           values = build_values(data)
-          result = described_class.call(asset_values: values, period: 20)
+          result = described_class.call(asset_values: values, period: 20).fetch(:value)
 
           expect(result.compact.last).to be_within(0.01).of(-1.0)
         end
@@ -77,7 +77,7 @@ RSpec.describe Indicators::CmfCalculatorService do
       it "returns the same length as asset_values" do
         warmup = build_values(Array.new(20) { uniform_bar(100) })
         values = build_values(Array.new(5) { uniform_bar(102) })
-        result = described_class.call(asset_values: values, period: 20, warmup_values: warmup)
+        result = described_class.call(asset_values: values, period: 20, warmup_values: warmup).fetch(:value)
 
         expect(result.length).to eq(5)
       end

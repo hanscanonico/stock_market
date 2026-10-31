@@ -11,6 +11,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       offset = @warmup_values.length
 
@@ -19,8 +25,6 @@ module Indicators
       mfi_all = compute_mfi(all_values)
       @asset_values.size.times.map { |idx| mfi_all[idx + offset] }
     end
-
-    private
 
     def compute_mfi(values)
       tp  = values.map { |v| (v.high.to_f + v.low.to_f + v.close.to_f) / 3.0 }

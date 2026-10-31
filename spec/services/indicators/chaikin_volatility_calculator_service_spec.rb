@@ -18,7 +18,7 @@ RSpec.describe Indicators::ChaikinVolatilityCalculatorService do
       it "returns all nils" do
         values = build_values(flat_bars(5))
         result = described_class.call(asset_values: values, warmup_values: [],
-                                      params: { period: 10, smooth: 10 })
+                                      params: { period: 10, smooth: 10 }).fetch(:value)
 
         expect(result).to all(be_nil)
       end
@@ -28,7 +28,7 @@ RSpec.describe Indicators::ChaikinVolatilityCalculatorService do
       it "returns the same length as asset_values" do
         values = build_values(flat_bars(30))
         result = described_class.call(asset_values: values, warmup_values: [],
-                                      params: { period: 10, smooth: 10 })
+                                      params: { period: 10, smooth: 10 }).fetch(:value)
 
         expect(result.length).to eq(30)
       end
@@ -36,7 +36,7 @@ RSpec.describe Indicators::ChaikinVolatilityCalculatorService do
       it "returns nil before enough bars are available" do
         values = build_values(flat_bars(30))
         result = described_class.call(asset_values: values, warmup_values: [],
-                                      params: { period: 10, smooth: 10 })
+                                      params: { period: 10, smooth: 10 }).fetch(:value)
 
         expect(result.first(19)).to all(be_nil)
       end
@@ -46,7 +46,7 @@ RSpec.describe Indicators::ChaikinVolatilityCalculatorService do
       it "returns zero for a constant HL range" do
         values = build_values(flat_bars(30, high: 110.0, low: 90.0))
         result = described_class.call(asset_values: values, warmup_values: [],
-                                      params: { period: 10, smooth: 10 })
+                                      params: { period: 10, smooth: 10 }).fetch(:value)
 
         expect(result.compact).to all(be_within(0.0001).of(0.0))
       end
@@ -57,7 +57,7 @@ RSpec.describe Indicators::ChaikinVolatilityCalculatorService do
         warmup = build_values(flat_bars(20))
         values = build_values(flat_bars(5))
         result = described_class.call(asset_values: values, warmup_values: warmup,
-                                      params: { period: 10, smooth: 10 })
+                                      params: { period: 10, smooth: 10 }).fetch(:value)
 
         expect(result.length).to eq(5)
       end

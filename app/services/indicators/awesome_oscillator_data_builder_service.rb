@@ -17,7 +17,7 @@ module Indicators
       data = AwesomeOscillatorCalculatorService.call(
         asset_values: @asset_values,
         warmup_values: @warmup_values
-      )
+      ).fetch(:value)
       [
         {
           label: "AO",

@@ -13,6 +13,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       offset     = @warmup_values.length
 
@@ -30,8 +36,6 @@ module Indicators
 
       @asset_values.size.times.map { |i| osc_all[i + offset] }
     end
-
-    private
 
     def compute_adl(values)
       cumulative = 0.0

@@ -30,14 +30,10 @@ module Indicators
     def build_band_datasets(period, bands)
       color = BB_COLORS.fetch(period)
 
-      upper_data  = bands.map { |b| b&.dig(:upper) }
-      middle_data = bands.map { |b| b&.dig(:middle) }
-      lower_data  = bands.map { |b| b&.dig(:lower) }
-
       [
-        build_bb_dataset("BB Upper #{period}", upper_data, color, dashed: true),
-        build_bb_dataset("BB Middle #{period}", middle_data, color, dashed: false),
-        build_bb_dataset("BB Lower #{period}", lower_data, color, dashed: true)
+        build_bb_dataset("BB Upper #{period}", bands[:upper], color, dashed: true),
+        build_bb_dataset("BB Middle #{period}", bands[:middle], color, dashed: false),
+        build_bb_dataset("BB Lower #{period}", bands[:lower], color, dashed: true)
       ]
     end
 

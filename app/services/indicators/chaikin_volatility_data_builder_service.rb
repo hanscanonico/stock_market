@@ -19,7 +19,7 @@ module Indicators
         asset_values: @asset_values,
         warmup_values: @warmup_values,
         params: @params
-      )
+      ).fetch(:value)
       dataset = build_dataset(label: "ChaikinVol", data: data, border_color: CV_COLOR)
       [dataset.merge(borderWidth: 1.5, pointRadius: 0, pane: "chaikin_volatility")]
     end

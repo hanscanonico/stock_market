@@ -10,6 +10,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       return [] if all_values.empty?
 
@@ -17,8 +23,6 @@ module Indicators
       offset = @warmup_values.length
       adl_series[offset..]
     end
-
-    private
 
     def compute_adl(values)
       cumulative = 0.0

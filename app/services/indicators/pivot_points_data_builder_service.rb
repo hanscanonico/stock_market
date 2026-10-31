@@ -31,8 +31,7 @@ module Indicators
       )
 
       LEVEL_COLORS.map do |level, color|
-        data    = pivots.map { |v| v&.dig(level) }
-        dataset = build_dataset(label: LEVEL_LABELS[level], data: data, border_color: color)
+        dataset = build_dataset(label: LEVEL_LABELS[level], data: pivots[level], border_color: color)
         dataset.merge(borderWidth: 1, pointRadius: 0, borderDash: level == :p ? [] : [3, 3])
       end
     end

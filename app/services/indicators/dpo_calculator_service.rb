@@ -11,6 +11,12 @@ module Indicators
     end
 
     def call
+      { value: value_series }
+    end
+
+    private
+
+    def value_series
       all_values = @warmup_values + @asset_values
       offset     = @warmup_values.length
       shift      = (@period / 2) + 1
@@ -21,8 +27,6 @@ module Indicators
       dpo_all = compute_dpo(closes, shift)
       @asset_values.size.times.map { |i| dpo_all[i + offset] }
     end
-
-    private
 
     def compute_dpo(closes, shift)
       dpo = Array.new(closes.size)
