@@ -7,7 +7,7 @@ module Maintenance
     # Small batches keep each DELETE's locks short on the 1GB host.
     BATCH_SIZE = 1_000
 
-    SYNC_RUN_PERIOD = 90.days
+    SYNC_RUN_RETENTION = 90.days
     EXPIRED_SYNC_RUNS = ->(cutoff) { AssetSyncRun.status_completed.where(created_at: ...cutoff) }
 
     Policy = Data.define(:period, :expired)
@@ -20,23 +20,25 @@ module Maintenance
         OutboxEvent.where(processed_at: ...cutoff)
       }),
       # Must run before asset_sync_runs: the foreign key has no cascade.
-      "asset_sync_attempts" => Policy.new(period: SYNC_RUN_PERIOD, expired: lambda { |cutoff|
+      "asset_sync_attempts" => Policy.new(period: SYNC_RUN_RETENTION, expired: lambda { |cutoff|
         AssetSyncAttempt.where(run: EXPIRED_SYNC_RUNS.call(cutoff))
                         .or(AssetSyncAttempt.where(run: nil, created_at: ...cutoff))
       }),
-      "asset_sync_runs" => Policy.new(period: SYNC_RUN_PERIOD, expired: EXPIRED_SYNC_RUNS),
+      "asset_sync_runs" => Policy.new(period: SYNC_RUN_RETENTION, expired: EXPIRED_SYNC_RUNS),
       "screener_usages" => Policy.new(period: 7.days, expired: ->(cutoff) { ScreenerUsage.where(scan_date: ...cutoff) })
     }.freeze
 
     def perform
-      deleted = POLICIES.transform_values { |policy| prune(policy) }
+      # One clock per sweep, or a run expiring between two policies keeps its attempts and fails the FK.
+      now = Time.current
+      deleted = POLICIES.transform_values { |policy| prune(policy, now) }
       Rails.logger.info("Retention sweep deleted #{deleted.map { |table, count| "#{table}=#{count}" }.join(' ')}")
     end
 
     private
 
-    def prune(policy)
-      policy.expired.call(policy.period.ago).in_batches(of: BATCH_SIZE).delete_all
+    def prune(policy, now)
+      policy.expired.call(policy.period.before(now)).in_batches(of: BATCH_SIZE).delete_all
     end
   end
 end

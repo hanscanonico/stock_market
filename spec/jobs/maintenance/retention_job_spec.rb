@@ -93,6 +93,19 @@ RSpec.describe Maintenance::RetentionJob do
       expect([AssetSyncRun.exists?(run.id), AssetSyncAttempt.exists?(attempt.id)]).to eq([true, true])
     end
 
+    it "survives a run crossing the 90-day line while the sweep is running" do
+      run = create(:asset_sync_run, :completed, created_at: 90.days.ago + 1.second)
+      attempt = create(:asset_sync_attempt, run:)
+      allow(AssetSyncAttempt).to receive(:where).and_wrap_original do |original, *args, **options|
+        travel 5.seconds
+        original.call(*args, **options)
+      end
+
+      described_class.perform_now
+
+      expect([AssetSyncRun.exists?(run.id), AssetSyncAttempt.exists?(attempt.id)]).to eq([true, true])
+    end
+
     it "ages a kept run's attempts with the run, not by their own date" do
       run = create(:asset_sync_run, :completed, created_at: 1.day.ago)
       attempt = create(:asset_sync_attempt, run:, created_at: 1.year.ago)
