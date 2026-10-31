@@ -3,7 +3,7 @@
   "private": true,
   "description": "Version manifest only - nothing is npm-installed. bin/vendor_js downloads these exact versions into vendor/javascript/ (and tom-select's stylesheet into app/assets/stylesheets/). Dependabot bumps this file; .github/workflows/vendor-sync.yml re-vendors to match.",
   "dependencies": {
-    "chart.js": "4.5.1",
+    "chart.js": "4.6.1",
     "chartjs-plugin-zoom": "2.2.0",
     "hammerjs": "2.0.8",
     "tom-select": "2.6.2"
