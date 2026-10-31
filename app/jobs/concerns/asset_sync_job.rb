@@ -25,8 +25,13 @@ module AssetSyncJob
     RETRYABLE_IMPORT_ERRORS.none? { |klass| error.is_a?(klass) } || executions >= MAX_IMPORT_ATTEMPTS
   end
 
+  # Final on the first attempt, and a data problem rather than a bug (ADR 0001).
+  def no_data?(error)
+    error.is_a?(Assets::PythonScriptRunnerService::NoDataError)
+  end
+
   def report_final_failure(symbol, category, error)
-    return unless Sentry.initialized?
+    return if no_data?(error) || !Sentry.initialized?
 
     Sentry.capture_exception(error, extra: { symbol: symbol, category: category, attempt: executions })
   end

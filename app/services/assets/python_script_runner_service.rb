@@ -7,10 +7,15 @@ module Assets
   class PythonScriptRunnerService
     include Callable
 
-    # Raised when the subprocess exits non-zero or exceeds its timeout.
+    # Raised when the subprocess fails to start, exits non-zero (except NO_DATA_EXIT_CODE) or exceeds its timeout.
     class Error < StandardError; end
+    # Deliberately not an Error: AssetSyncJob retries Error, and retrying can't conjure data for this symbol.
+    class NoDataError < StandardError; end
 
     KILL_GRACE = 5
+    NO_DATA_EXIT_CODE = 3 # keep in sync with asset_data.py
+    # The reason comes last, and attempt rows keep only their first 1000 characters.
+    STDERR_TAIL = 500
 
     def initialize(timeout:, command:)
       @timeout = timeout
@@ -27,6 +32,8 @@ module Assets
       status = wait_for(pid, reader, err_read)
 
       return if status&.exitstatus&.zero?
+
+      raise NoDataError, no_data_message(status, stderr) if status&.exitstatus == NO_DATA_EXIT_CODE
 
       raise Error, failure_message(status, stderr)
     end
@@ -85,9 +92,14 @@ module Assets
       false
     end
 
+    # The script's reason is its last line; yfinance logs its own noise to stderr ahead of it.
+    def no_data_message(status, stderr)
+      stderr.strip.lines.last || failure_message(status, stderr)
+    end
+
     def failure_message(status, stderr)
       message = "Process exited with code #{status&.exitstatus} running: #{display_command}"
-      message += " — #{stderr.strip}" if stderr.strip.present?
+      message += " — #{stderr.strip.last(STDERR_TAIL)}" if stderr.strip.present?
       message
     end
 
