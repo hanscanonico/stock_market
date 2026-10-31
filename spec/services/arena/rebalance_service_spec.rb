@@ -3,13 +3,16 @@
 require "rails_helper"
 
 RSpec.describe Arena::RebalanceService do
-  def stock_with_final_close(symbol, final_close, currency: "USD")
-    asset = create(:stock, symbol: symbol, currency: currency)
+  def with_final_close(asset, final_close)
     closes = [100, 100, 100, 100, 100, final_close]
     closes.each_with_index do |close, i|
       create(:stock_value, asset: asset, date: Date.current - (closes.size - 1 - i).days, base_price: close)
     end
     asset
+  end
+
+  def stock_with_final_close(symbol, final_close, currency: "USD")
+    with_final_close(create(:stock, symbol: symbol, currency: currency), final_close)
   end
 
   let(:agent) { create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 5 }) }
@@ -96,6 +99,21 @@ RSpec.describe Arena::RebalanceService do
       expect(Arena::ExecutionPricesService).to receive(:call).once.and_call_original
       expect(Arena::LatestPricesService).to receive(:call).once.and_call_original
       described_class.call(round: round, on: Date.current)
+    end
+  end
+
+  context "with a held FX pair" do
+    let(:round) { create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000) }
+    let(:pair) { with_final_close(create(:foreign_exchange, symbol: "EURJPY=X", quote_currency: "JPY"), 300) }
+    let!(:position) do
+      create(:arena_position, round: round, asset: pair, shares: 200, entry_price: 100, entry_usd_price: 100)
+    end
+
+    it "sells it at the next rebalance, crediting the proceeds net of FX slippage" do
+      described_class.call(round: round, on: Date.current)
+
+      expect(position.reload).to have_attributes(status: "closed", exit_price: 300, exit_date: Date.current)
+      expect(round.trades.side_sell.sole).to have_attributes(asset: pair, cash_delta: 59_940)
     end
   end
 

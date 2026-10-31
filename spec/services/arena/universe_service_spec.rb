@@ -29,6 +29,14 @@ RSpec.describe Arena::UniverseService do
     expect(described_class.call(agent: agent, as_of: today)).not_to include(single)
   end
 
+  it "excludes a fresh FX pair" do
+    pair = create(:foreign_exchange, symbol: "EURJPY=X", quote_currency: "JPY")
+    create(:stock_value, asset: pair, date: today - 1)
+    create(:stock_value, asset: pair, date: today)
+
+    expect(described_class.call(agent: agent, as_of: today)).not_to include(pair)
+  end
+
   context "with a category-narrowed agent (e.g. goldbug-style config)" do
     it "still applies the freshness filter within the narrowed category" do
       narrowed_agent = create(:arena_agent, config: { "universe_category" => "commodity" })
