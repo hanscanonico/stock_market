@@ -1,12 +1,16 @@
+import argparse
+import sys
+
 import yfinance as yf
 from yfinance.exceptions import YFPricesMissingError, YFTzMissingError
-import pandas as pd
-import sys
-from datetime import datetime
 
-NO_DATA_EXIT_CODE = 3  # keep in sync with Assets::PythonScriptRunnerService
+NO_DATA_EXIT_CODE = 3  # keep in sync with PriceSources::PythonScriptRunnerService
+FAILURE_EXIT_CODE = 1
 CONTROL_SYMBOL = "^GSPC"
 YAHOO_NO_DATA_REASON = "No data found"
+UNEXPLAINED_PRICES_TEXT = "no price data found"
+YAHOO_EXPLAINED_TEXT = "Yahoo "
+
 
 def yahoo_is_healthy():
     try:
@@ -17,43 +21,46 @@ def yahoo_is_healthy():
         print(f"{CONTROL_SYMBOL} failed too: {e}", file=sys.stderr)
         return False
 
-def no_data_is_proven(error):
-    # yfinance raises this for a Yahoo 5xx too and hides the response, so only a healthy control proves it.
-    if isinstance(error, YFTzMissingError):
-        return yahoo_is_healthy()
-    return isinstance(error, YFPricesMissingError) and YAHOO_NO_DATA_REASON in str(error)
 
-def download_asset_data(symbol, output_file=None):
+def is_unexplained(error):
+    if isinstance(error, YFTzMissingError):
+        return True
+    message = str(error)
+    return (
+        isinstance(error, YFPricesMissingError)
+        and UNEXPLAINED_PRICES_TEXT in message
+        and YAHOO_EXPLAINED_TEXT not in message
+    )
+
+
+# The classification table and its evidence are in docs/adr/0001-market-data-freshness.md.
+def no_data_is_proven(error):
+    if isinstance(error, YFPricesMissingError) and YAHOO_NO_DATA_REASON in str(error):
+        return True
+    return is_unexplained(error) and yahoo_is_healthy()
+
+
+def fetch_history(symbol, since):
+    ticker = yf.Ticker(symbol)
+    # Without raise_errors yfinance also returns an empty frame for an outage, which isn't "no data".
+    if since:
+        return ticker.history(start=since, raise_errors=True)
+    return ticker.history(period="max", raise_errors=True)
+
+
+def download_asset_data(symbol, output_file, since=None):
     """
     Returns the process exit code
     """
-    if not output_file:
-        # Generate filename from symbol
-        clean_symbol = symbol.replace('^', '').replace('.', '_').lower()
-        output_file = f"{clean_symbol}_data.csv"
-    
-    print(f"Downloading data for {symbol}...")
-    
     try:
-        ticker = yf.Ticker(symbol)
-        # Without raise_errors yfinance also returns an empty frame for an outage, which isn't "no data".
-        data = ticker.history(period="max", raise_errors=True)
+        data = fetch_history(symbol, since)
 
         if data.empty:
             print(f"Error downloading data for {symbol}: empty response", file=sys.stderr)
-            return 1
+            return FAILURE_EXIT_CODE
 
-        print(f"Downloaded {len(data)} records")
-        print("Latest 5 rows:")
-        print(data.tail())
-
-        # Save to CSV
         data.to_csv(output_file)
-        print(f"Data saved as {output_file}")
-        
-        # Show date range
-        print(f"Date range: {data.index.min().strftime('%Y-%m-%d')} to {data.index.max().strftime('%Y-%m-%d')}")
-        
+        print(f"Saved {len(data)} rows for {symbol} to {output_file}")
         return 0
 
     except Exception as e:
@@ -62,20 +69,18 @@ def download_asset_data(symbol, output_file=None):
             return NO_DATA_EXIT_CODE
 
         print(f"Error downloading data for {symbol}: {e}", file=sys.stderr)
-        return 1
+        return FAILURE_EXIT_CODE
+
 
 def main():
-    if len(sys.argv) < 2:
-        print("Usage: python asset_data.py <SYMBOL> [OUTPUT_FILE]", file=sys.stderr)
-        print("Example: python asset_data.py AAPL aapl_data.csv", file=sys.stderr)
-        print("Example: python asset_data.py ^GSPC sp500_data.csv", file=sys.stderr)
-        print("Example: python asset_data.py MSFT", file=sys.stderr)
-        sys.exit(1)
-    
-    symbol = sys.argv[1]
-    output_file = sys.argv[2] if len(sys.argv) > 2 else None
-    
-    sys.exit(download_asset_data(symbol, output_file))
+    parser = argparse.ArgumentParser(description="Download a symbol's daily prices from Yahoo to a CSV file")
+    parser.add_argument("symbol")
+    parser.add_argument("output_file")
+    parser.add_argument("--since", help="first date to fetch (YYYY-MM-DD); the full history without it")
+    args = parser.parse_args()
+
+    sys.exit(download_asset_data(args.symbol, args.output_file, args.since))
+
 
 if __name__ == "__main__":
     main()

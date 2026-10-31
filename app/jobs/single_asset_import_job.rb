@@ -7,7 +7,7 @@ class SingleAssetImportJob < ApplicationJob
 
   def perform(symbol, name, category, locale = I18n.default_locale)
     I18n.with_locale(locale) do
-      asset = Assets::SingleSyncService.call(symbol: symbol, name: name, category: category)
+      asset = Assets::SyncService.call(symbol: symbol, name: name, category: category)
       broadcast_success(asset)
       record_sync_success(asset)
     rescue StandardError => e

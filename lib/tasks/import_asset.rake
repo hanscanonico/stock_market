@@ -110,7 +110,7 @@ namespace :data do
     case mode
     when "full", "incremental"
       puts(mode == "full" ? "🆕 New asset - downloading all historical data..." : "🔄 Fetching latest data...")
-      run_sync_import(symbol, name, description, category)
+      sync_asset(symbol, name, description, category)
     when "csv"
       puts "📊 Importing from CSV file..."
       run_csv_import(csv_file, symbol, name, description, category)
@@ -174,45 +174,21 @@ namespace :data do
     end
   end
 
-  def run_sync_import(symbol, name, description, category = nil)
+  def run_csv_import(csv_file, symbol, name, description, category = nil)
+    puts "📊 Importing #{name} (#{symbol}) from #{csv_file}..."
+    sync_asset(symbol, name, description, category,
+               price_source: PriceSources::CsvFileService.new(Rails.root.join(csv_file)))
+  end
+
+  def sync_asset(symbol, name, description, category, price_source: Assets::SyncService.price_source)
     category ||= Asset.determine_category(symbol)
-    asset = Assets::SingleSyncService.call(symbol: symbol, name: name, category: category)
-    asset.update!(description: description) if description.present? && asset.description.blank?
+    asset = Assets::SyncService.call(symbol: symbol, name: name, category: category, description: description,
+                                     price_source: price_source)
     Assets::RecordSyncSuccessService.call(asset)
     puts "✅ Import completed!"
   rescue StandardError => e
     Assets::RecordSyncFailureService.call(symbol, category, e)
     puts "❌ Error during import: #{e.message}"
     exit 1
-  end
-
-  def run_csv_import(csv_file, symbol, name, description, category = nil)
-    file_path = Rails.root.join(csv_file)
-
-    puts "📊 Importing #{name} (#{symbol}) from #{csv_file}..."
-
-    category ||= Asset.determine_category(symbol)
-    importer = AssetImporters::AssetImporterService.new(
-      file_path: file_path,
-      symbol: symbol,
-      name: name,
-      description: description,
-      category: category
-    )
-
-    begin
-      result = importer.import
-      stats = result[:import_stats]
-      raise ArgumentError, "No usable rows in #{csv_file}" if (stats[:imported] + stats[:skipped]).zero?
-
-      asset = result[:asset]
-      asset.update_column(:last_synced_at, Time.current)
-      Assets::RecordSyncSuccessService.call(asset)
-      puts "✅ CSV import completed!"
-    rescue StandardError => e
-      Assets::RecordSyncFailureService.call(symbol, category, e)
-      puts "❌ Error during import: #{e.message}"
-      exit 1
-    end
   end
 end

@@ -12,7 +12,7 @@ FactoryBot.define do
     trait :failed do
       status { "failed" }
       data_through { nil }
-      error_class { "Assets::PythonScriptRunnerService::Error" }
+      error_class { "PriceSources::FetchError" }
       error_message { "Timeout after 300s" }
     end
   end

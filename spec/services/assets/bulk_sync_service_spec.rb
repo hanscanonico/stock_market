@@ -11,7 +11,7 @@ RSpec.describe Assets::BulkSyncService, type: :service do
       let!(:synced_stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", last_synced_at: 1.day.ago) }
       let!(:unsynced_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.") }
 
-      before { allow(Assets::UpdateService).to receive(:call) }
+      before { price_source.add_rows("AAPL", [price_row(Date.new(2024, 1, 2))]) }
 
       it "only processes assets that have last_synced_at set" do
         described_class.call(category: nil, only_synced: true, &capture_block)
@@ -19,9 +19,9 @@ RSpec.describe Assets::BulkSyncService, type: :service do
         expect(yielded_results.pluck(:symbol)).not_to include("MSFT")
       end
 
-      it "calls Assets::UpdateService for each synced asset" do
+      it "fetches prices for each synced asset" do
         described_class.call(category: nil, only_synced: true, &capture_block)
-        expect(Assets::UpdateService).to have_received(:call).with(synced_stock)
+        expect(price_source.requests.pluck(:symbol)).to eq(["AAPL"])
       end
 
       it "updates last_synced_at on success" do
@@ -41,7 +41,7 @@ RSpec.describe Assets::BulkSyncService, type: :service do
       end
 
       context "with a category filter" do
-        let!(:crypto) { create(:crypto, symbol: "BTC-USD", name: "Bitcoin", last_synced_at: 1.day.ago) }
+        before { create(:crypto, symbol: "BTC-USD", name: "Bitcoin", last_synced_at: 1.day.ago) }
 
         it "only processes assets of that category" do
           described_class.call(category: "stock", only_synced: true, &capture_block)
@@ -61,11 +61,7 @@ RSpec.describe Assets::BulkSyncService, type: :service do
 
       before do
         allow(Asset).to receive(:all_defined_symbols).and_return(defined_symbols)
-        allow(Assets::AssetResolverService).to receive(:call) do |symbol:, name:, **|
-          asset = create(:stock, symbol: symbol, name: name)
-          { asset: asset, newly_created: true }
-        end
-        allow(Assets::UpdateService).to receive(:call)
+        defined_symbols.each { |item| price_source.add_rows(item[:symbol], [price_row(Date.new(2024, 1, 2))]) }
       end
 
       it "uses Asset.all_defined_symbols" do
@@ -73,9 +69,9 @@ RSpec.describe Assets::BulkSyncService, type: :service do
         expect(Asset).to have_received(:all_defined_symbols)
       end
 
-      it "calls Assets::UpdateService for each item" do
+      it "fetches prices for each item" do
         described_class.call(category: nil, only_synced: false, &capture_block)
-        expect(Assets::UpdateService).to have_received(:call).twice
+        expect(price_source.requests.size).to eq(2)
       end
 
       it "updates last_synced_at on success" do
@@ -114,13 +110,7 @@ RSpec.describe Assets::BulkSyncService, type: :service do
       end
 
       context "when an item fails" do
-        before do
-          @call_count = 0
-          allow(Assets::UpdateService).to receive(:call) do
-            @call_count += 1
-            raise StandardError, "Update failed" if @call_count == 1
-          end
-        end
+        before { price_source.fail_with("AAPL", StandardError.new("Update failed")) }
 
         it "continues processing remaining items after one failure" do
           expect { described_class.call(category: nil, only_synced: false, &capture_block) }.not_to raise_error
@@ -147,7 +137,6 @@ RSpec.describe Assets::BulkSyncService, type: :service do
         end
 
         it "destroys the newly created asset on failure" do
-          # 2 created, first one destroyed on failure → net +1
           expect do
             described_class.call(category: nil, only_synced: false, &capture_block)
           end.to change(Assets::Stock, :count).by(1)
@@ -157,18 +146,10 @@ RSpec.describe Assets::BulkSyncService, type: :service do
       context "when an existing asset fails" do
         let!(:existing) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
 
-        before do
-          allow(Assets::AssetResolverService).to receive(:call) do |symbol:, **|
-            asset = Asset.find_by(symbol: symbol) || create(:stock, symbol: symbol, name: "New")
-            { asset: asset, newly_created: asset.symbol != "AAPL" }
-          end
-          allow(Assets::UpdateService).to receive(:call).and_raise(StandardError, "Failed")
-        end
+        before { price_source.fail_with("AAPL", StandardError.new("Failed")) }
 
         it "does not destroy the existing asset" do
-          expect do
-            described_class.call(category: nil, only_synced: false, &capture_block)
-          end.not_to change(Asset, :count)
+          described_class.call(category: nil, only_synced: false, &capture_block)
           expect(Asset.exists?(id: existing.id)).to be true
         end
       end

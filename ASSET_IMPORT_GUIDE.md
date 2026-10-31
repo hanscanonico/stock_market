@@ -1,6 +1,6 @@
 # Asset Import Guide
 
-Market data comes from Yahoo Finance via the Python scripts `asset_data.py` (full history) and `asset_data_incremental.py` (new rows since the latest date in the database). Both are normally invoked for you — by the nightly jobs or by the `data:import_asset` rake task — through the project virtualenv (`venv/bin/python`).
+Market data comes from Yahoo Finance via the Python script `asset_data.py`. It is normally invoked for you — by the nightly jobs or by the `data:import_asset` rake task — through the project virtualenv (`venv/bin/python`).
 
 ## Scheduled Updates (Production)
 
@@ -37,16 +37,15 @@ DRY_RUN=true SYMBOL=AAPL NAME='Apple Inc.' rails data:import_asset
 | `DESCRIPTION` | Override the auto-generated description |
 | `DRY_RUN` | `true` prints the planned actions without importing |
 
-## Python Scripts (rarely run directly)
+## Python Script (rarely run directly)
 
 ```bash
-venv/bin/python asset_data.py <SYMBOL> [OUTPUT_FILE]
-venv/bin/python asset_data_incremental.py <SYMBOL> [OUTPUT_FILE] [LATEST_DATE]
+venv/bin/python asset_data.py <SYMBOL> <OUTPUT_FILE> [--since YYYY-MM-DD]
 ```
 
-`asset_data_incremental.py` fetches from `LATEST_DATE` (YYYY-MM-DD) to today; without it, the full history. `Assets::UpdateService` passes that date from the database and deletes the temp CSV after importing.
+Without `--since` it fetches the full history. `PriceSources::YahooService` passes the date `Assets::SyncService` chose and deletes the temp CSV after reading it.
 
-`asset_data.py` exits 3 when Yahoo says it has no data for the symbol, or a control symbol shows Yahoo is healthy while the symbol has no timezone (final, not retried). Any other non-zero exit is treated as transient and retried. Reasons go to stderr.
+It exits 3 when it can prove the symbol has no data (final, not retried; see ADR-0001 for what counts as proof). Any other non-zero exit is transient and retried. Reasons go to stderr.
 
 ## Data Structure
 

@@ -190,7 +190,7 @@ RSpec.describe "data:import_asset sync outcome" do
 
   describe "sync path" do
     context "with a successful sync" do
-      before { allow(Assets::UpdateService).to receive(:call) }
+      before { price_source.add_rows(symbol, [price_row(Date.new(2024, 1, 2))]) }
 
       it "records a succeeded attempt, stamps last_synced_at and emits one data-updated event" do
         run_import
@@ -200,13 +200,10 @@ RSpec.describe "data:import_asset sync outcome" do
     end
 
     context "with a failing sync" do
-      before do
-        allow(Assets::UpdateService)
-          .to receive(:call).and_raise(Assets::PythonScriptRunnerService::Error.new("yahoo is down"))
-      end
+      before { price_source.fail_with(symbol, PriceSources::FetchError.new("yahoo is down")) }
 
       it "records a failed attempt with its error and exits 1" do
-        expect_recorded_failure("Assets::PythonScriptRunnerService::Error", "yahoo is down")
+        expect_recorded_failure("PriceSources::FetchError", "yahoo is down")
       end
     end
   end
@@ -278,11 +275,11 @@ RSpec.describe "data:import_asset sync outcome" do
         end
       end
 
-      it "records a failed attempt, leaves last_synced_at empty and emits no event" do
-        expect_recorded_failure("ArgumentError", "No usable rows")
+      it "records a failed attempt, rolls the new asset back and emits no event" do
+        expect_recorded_failure("PriceSources::NoDataError", "no usable rows among 1")
 
-        expect(asset.last_synced_at).to be_nil
-        expect(data_updated_events).to be_empty
+        expect(asset).to be_nil
+        expect(OutboxEvent.where(event_type: OutboxEvent::ASSET_DATA_UPDATED)).to be_empty
       end
     end
   end

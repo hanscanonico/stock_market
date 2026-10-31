@@ -14,17 +14,12 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
     end
 
     context "when the sync succeeds" do
-      let(:asset) do
-        create(:stock, symbol: symbol, name: name, last_synced_at: Time.current, asset_values_count: 100)
-      end
+      before { price_source.add_rows(symbol, [price_row(Date.new(2024, 1, 2))]) }
 
-      before do
-        allow(Assets::SingleSyncService).to receive(:call).and_return(asset)
-      end
-
-      it "delegates to Assets::SingleSyncService with correct arguments" do
+      it "fetches the symbol's prices and stores them" do
         described_class.perform_now(symbol, name, category)
-        expect(Assets::SingleSyncService).to have_received(:call).with(symbol: symbol, name: name, category: category)
+        expect(price_source.requests.pluck(:symbol)).to eq([symbol])
+        expect(Asset.find_by!(symbol: symbol).asset_values_count).to eq(1)
       end
 
       it "broadcasts the updated row" do
@@ -57,8 +52,7 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
 
     context "when a transient import error occurs" do
       before do
-        allow(Assets::SingleSyncService)
-          .to receive(:call).and_raise(Assets::PythonScriptRunnerService::Error.new("network blip"))
+        price_source.fail_with(symbol, PriceSources::FetchError.new("network blip"))
       end
 
       it "reschedules a retry instead of failing" do
@@ -74,7 +68,7 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
 
       it "surfaces the failure to the operator once retries are exhausted" do
         job = described_class.new(symbol, name, category)
-        allow(job).to receive(:final_import_attempt?).and_return(true)
+        job.executions = AssetSyncJob::MAX_IMPORT_ATTEMPTS
         job.perform_now
         expect(Turbo::StreamsChannel).to have_received(:broadcast_append_to).with(
           "assets", hash_including(target: "toast_container")
@@ -84,27 +78,19 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
       it "records a failed attempt against its run once retries are exhausted" do
         run = create(:asset_sync_run, total_count: 1)
         job = described_class.new(symbol, name, category, "en", run_id: run.id)
-        allow(job).to receive(:final_import_attempt?).and_return(true)
+        job.executions = AssetSyncJob::MAX_IMPORT_ATTEMPTS
         job.perform_now
         attempt = AssetSyncAttempt.last
         expect(attempt).to be_status_failed
-        expect(attempt.error_class).to eq("Assets::PythonScriptRunnerService::Error")
+        expect(attempt.error_class).to eq("PriceSources::FetchError")
         expect(run.reload.failed_count).to eq(1)
       end
     end
 
-    describe "the script's exit outcome" do
+    describe "a fetch's outcome" do
       include ActiveJob::TestHelper
 
       let(:run) { create(:asset_sync_run, total_count: 1) }
-      let(:script) { ["sh", "-c", "exit 1"] }
-      let(:script_timeout) { 5 }
-
-      before do
-        allow(Assets::SingleSyncService).to receive(:call) do
-          Assets::PythonScriptRunnerService.call(timeout: script_timeout, command: script)
-        end
-      end
 
       def perform_with_retries
         perform_enqueued_jobs { described_class.perform_later(symbol, name, category, "en", run_id: run.id) }
@@ -112,19 +98,17 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
         raise e.error
       end
 
-      context "when the script reports no data" do
-        let(:script) { ["sh", "-c", "echo 'No data found for symbol: AAPL' >&2; exit 3"] }
-
+      context "when the source has no data for the symbol" do
         it "runs only once" do
           perform_with_retries
-          expect(Assets::SingleSyncService).to have_received(:call).once
+          expect(price_source.requests.size).to eq(1)
         end
 
         it "records one failed attempt that gives the reason" do
           perform_with_retries
           expect(AssetSyncAttempt.sole).to have_attributes(
             status: "failed", attempt_number: 1, asset_sync_run_id: run.id,
-            error_class: "Assets::PythonScriptRunnerService::NoDataError",
+            error_class: "PriceSources::NoDataError",
             error_message: "No data found for symbol: AAPL"
           )
         end
@@ -140,17 +124,64 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
             "assets", hash_including(target: "toast_container")
           )
         end
+
+        it "emits no asset-data-updated event" do
+          perform_with_retries
+          expect(OutboxEvent.where(event_type: OutboxEvent::ASSET_DATA_UPDATED)).to be_empty
+        end
+
+        context "with an asset we already sync" do
+          let(:synced_at) { Time.zone.local(2026, 1, 2, 3, 4, 5) }
+          let!(:existing) { create(:stock, symbol: symbol, name: name, last_synced_at: synced_at) }
+
+          it "leaves last_synced_at alone, so the asset shows as stale" do
+            perform_with_retries
+            expect(existing.reload.last_synced_at).to eq(synced_at)
+          end
+        end
       end
 
-      context "when the script exits with any other non-zero code" do
-        let(:script) { ["sh", "-c", "exit 1"] }
+      context "when the fetch fails transiently" do
+        before { price_source.fail_with(symbol, PriceSources::FetchError.new("connection refused")) }
 
-        it_behaves_like "a transient failure"
+        context "with a new asset, which fetches its full history" do
+          it_behaves_like "a transient failure"
+
+          it "asks for the full history" do
+            expect { perform_with_retries }.to raise_error(PriceSources::FetchError)
+            expect(price_source.requests.pluck(:since)).to all(be_nil)
+          end
+        end
+
+        context "with an asset that has prices, which fetches incrementally" do
+          let!(:existing) { create(:stock, symbol: symbol, name: name, last_synced_at: 1.day.ago) }
+
+          before do
+            create(:stock_value, asset: existing, date: Date.current - 1)
+            Asset.reset_counters(existing.id, :asset_values)
+          end
+
+          it_behaves_like "a transient failure"
+
+          it "asks for an incremental window" do
+            expect { perform_with_retries }.to raise_error(PriceSources::FetchError)
+            expect(price_source.requests.pluck(:since)).to all(be_a(Date))
+          end
+        end
       end
 
-      context "when the script times out" do
-        let(:script) { ["sleep", "30"] }
-        let(:script_timeout) { 0.1 }
+      context "when every row the source returns is unusable" do
+        before { price_source.add_rows(symbol, [price_row(nil)]) }
+
+        it "records a final failure, never a success" do
+          perform_with_retries
+          expect(AssetSyncAttempt.sole).to have_attributes(status: "failed", error_class: "PriceSources::NoDataError")
+          expect(price_source.requests.size).to eq(1)
+        end
+      end
+
+      context "when the source returns an empty result" do
+        before { price_source.add_rows(symbol, []) }
 
         it_behaves_like "a transient failure"
       end
@@ -165,8 +196,7 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
         allow(job).to receive(:already_supported_by_sentry_integration?).and_return(true)
         allow(Sentry).to receive(:initialized?).and_return(true)
         allow(Sentry).to receive(:capture_exception)
-        allow(Assets::SingleSyncService)
-          .to receive(:call).and_raise(Assets::PythonScriptRunnerService::Error.new("network blip"))
+        price_source.fail_with(symbol, PriceSources::FetchError.new("network blip"))
       end
 
       context "on an intermediate retryable attempt" do
@@ -182,15 +212,12 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
           job.executions = AssetSyncJob::MAX_IMPORT_ATTEMPTS
           job.perform_now
           expect(Sentry).to have_received(:capture_exception)
-            .with(instance_of(Assets::PythonScriptRunnerService::Error), extra: hash_including(symbol: symbol)).once
+            .with(instance_of(PriceSources::FetchError), extra: hash_including(symbol: symbol)).once
         end
       end
 
-      context "when the script reports no data" do
-        before do
-          allow(Assets::SingleSyncService)
-            .to receive(:call).and_raise(Assets::PythonScriptRunnerService::NoDataError.new("no data"))
-        end
+      context "when the source has no data" do
+        before { price_source.fail_with(symbol, PriceSources::NoDataError.new("no data")) }
 
         it "does not report to Sentry" do
           job.perform_now
@@ -199,32 +226,10 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
       end
     end
 
-    describe "#final_import_attempt?" do
-      let(:job) { described_class.new(symbol, name, category) }
-      let(:transient) { Assets::PythonScriptRunnerService::Error.new("blip") }
-
-      it "is false for a retryable error before the last attempt" do
-        job.executions = 1
-        expect(job.send(:final_import_attempt?, transient)).to be(false)
-      end
-
-      it "is true for a retryable error on the last attempt" do
-        job.executions = AssetSyncJob::MAX_IMPORT_ATTEMPTS
-        expect(job.send(:final_import_attempt?, transient)).to be(true)
-      end
-
-      it "is true for a non-retryable error on the first attempt" do
-        job.executions = 1
-        expect(job.send(:final_import_attempt?, StandardError.new("bad symbol"))).to be(true)
-      end
-    end
-
     context "when the sync fails" do
       let(:error) { StandardError.new("Network timeout") }
 
-      before do
-        allow(Assets::SingleSyncService).to receive(:call).and_raise(error)
-      end
+      before { price_source.fail_with(symbol, error) }
 
       it "re-raises the error" do
         expect do
@@ -260,10 +265,6 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
       end
 
       context "when the asset does not exist in the database" do
-        before do
-          allow(Asset).to receive(:find_by_symbol).with(symbol).and_return(nil)
-        end
-
         it "broadcasts the row as unsynced" do
           expect { described_class.perform_now(symbol, name, category) }.to raise_error(StandardError)
           expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(

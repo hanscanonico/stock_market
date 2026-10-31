@@ -3,7 +3,7 @@
 require "rails_helper"
 require "timeout"
 
-RSpec.describe Assets::PythonScriptRunnerService do
+RSpec.describe PriceSources::PythonScriptRunnerService do
   describe ".call" do
     context "when the process exits zero" do
       it "returns nil" do
@@ -15,13 +15,13 @@ RSpec.describe Assets::PythonScriptRunnerService do
       it "raises with the exit code" do
         expect do
           described_class.call(timeout: 5, command: ["sh", "-c", "exit 4"])
-        end.to raise_error(described_class::Error, /exited with code 4/)
+        end.to raise_error(PriceSources::FetchError, /exited with code 4/)
       end
 
       it "includes captured stderr in the error message" do
         expect do
           described_class.call(timeout: 5, command: ["sh", "-c", "echo boom >&2; exit 1"])
-        end.to raise_error(described_class::Error, /boom/)
+        end.to raise_error(PriceSources::FetchError, /boom/)
       end
     end
 
@@ -30,7 +30,7 @@ RSpec.describe Assets::PythonScriptRunnerService do
 
       it "keeps the reason within the 1000 characters an attempt row stores" do
         expect { described_class.call(timeout: 5, command: ["sh", "-c", noisy_failure]) }
-          .to raise_error(described_class::Error) { |error|
+          .to raise_error(PriceSources::FetchError) { |error|
             expect(error.message.truncate(1000)).to end_with("Yahoo 503")
           }
       end
@@ -38,7 +38,7 @@ RSpec.describe Assets::PythonScriptRunnerService do
       it "keeps the lines ahead of the reason that fit" do
         multi_line = "echo 'File asset_data.py, line 3' >&2; echo 'ImportError: yfinance' >&2; exit 1"
         expect { described_class.call(timeout: 5, command: ["sh", "-c", multi_line]) }
-          .to raise_error(described_class::Error, /— File asset_data\.py, line 3\nImportError: yfinance\z/)
+          .to raise_error(PriceSources::FetchError, /— File asset_data\.py, line 3\nImportError: yfinance\z/)
       end
     end
 
@@ -48,7 +48,7 @@ RSpec.describe Assets::PythonScriptRunnerService do
       it "raises a NoDataError carrying the script's reason alone" do
         expect do
           described_class.call(timeout: 5, command: ["sh", "-c", noisy_no_data])
-        end.to raise_error(described_class::NoDataError, "No data found for symbol: NOPE")
+        end.to raise_error(PriceSources::NoDataError, "No data found for symbol: NOPE")
       end
 
       it "agrees with the exit code asset_data.py uses" do
@@ -60,7 +60,7 @@ RSpec.describe Assets::PythonScriptRunnerService do
         it "falls back to the exit code" do
           expect do
             described_class.call(timeout: 5, command: ["sh", "-c", "exit 3"])
-          end.to raise_error(described_class::NoDataError, /exited with code 3/)
+          end.to raise_error(PriceSources::NoDataError, /exited with code 3/)
         end
       end
     end
@@ -69,7 +69,7 @@ RSpec.describe Assets::PythonScriptRunnerService do
       it "raises a timeout error without hanging" do
         expect do
           described_class.call(timeout: 1, command: ["sleep", "30"])
-        end.to raise_error(described_class::Error, /Timeout after 1s/)
+        end.to raise_error(PriceSources::FetchError, /Timeout after 1s/)
       end
     end
 
@@ -82,7 +82,7 @@ RSpec.describe Assets::PythonScriptRunnerService do
         Timeout.timeout(10) do
           expect do
             described_class.call(timeout: 1, command: deaf_to_term)
-          end.to raise_error(described_class::Error, /Timeout after 1s \(killed with SIGKILL\)/)
+          end.to raise_error(PriceSources::FetchError, /Timeout after 1s \(killed with SIGKILL\)/)
         end
       end
     end
@@ -95,13 +95,13 @@ RSpec.describe Assets::PythonScriptRunnerService do
       it "raises a start failure" do
         expect do
           described_class.call(timeout: 5, command: ["/nonexistent/python"])
-        end.to raise_error(described_class::Error, /Failed to start/)
+        end.to raise_error(PriceSources::FetchError, /Failed to start/)
       end
 
       it "closes both ends of the stderr pipe" do
         expect do
           described_class.call(timeout: 5, command: ["/nonexistent/python"])
-        end.to raise_error(described_class::Error)
+        end.to raise_error(PriceSources::FetchError)
 
         expect(pipe.map(&:closed?)).to all(be(true))
       end
