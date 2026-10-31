@@ -5,9 +5,9 @@
 module AssetSyncJob
   extend ActiveSupport::Concern
 
-  RETRYABLE_IMPORT_ERRORS = [Assets::PythonScriptRunnerService::Error].freeze
+  RETRYABLE_IMPORT_ERRORS = [PriceSources::FetchError].freeze
   MAX_IMPORT_ATTEMPTS = 3
-  # Must exceed Assets::UpdateService::FULL_IMPORT_TIMEOUT (300s) so the per-asset
+  # Must exceed PriceSources::YahooService::FULL_HISTORY_TIMEOUT (300s) so the per-asset
   # semaphore never expires while a slow full import is still running.
   CONCURRENCY_DURATION = 10.minutes
 
@@ -27,7 +27,7 @@ module AssetSyncJob
 
   # Final on the first attempt, and a data problem rather than a bug (ADR 0001).
   def no_data?(error)
-    error.is_a?(Assets::PythonScriptRunnerService::NoDataError)
+    error.is_a?(PriceSources::NoDataError)
   end
 
   def report_final_failure(symbol, category, error)

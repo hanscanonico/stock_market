@@ -2,15 +2,10 @@
 
 require "timeout"
 
-module Assets
+module PriceSources
   # stderr is drained while the script runs so a failure carries the script's own message.
   class PythonScriptRunnerService
     include Callable
-
-    # Raised when the subprocess fails to start, exits non-zero (except NO_DATA_EXIT_CODE) or exceeds its timeout.
-    class Error < StandardError; end
-    # Deliberately not an Error: AssetSyncJob retries Error, and retrying can't conjure data for this symbol.
-    class NoDataError < StandardError; end
 
     KILL_GRACE = 5
     NO_DATA_EXIT_CODE = 3 # keep in sync with asset_data.py
@@ -35,7 +30,7 @@ module Assets
 
       raise NoDataError, no_data_message(status, stderr) if status&.exitstatus == NO_DATA_EXIT_CODE
 
-      raise Error, failure_message(status, stderr)
+      raise FetchError, failure_message(status, stderr)
     end
 
     private
@@ -46,7 +41,7 @@ module Assets
         pid = Process.spawn(*@command, err: err_write)
       rescue SystemCallError => e
         err_read.close
-        raise Error, "Failed to start: #{e.message}"
+        raise FetchError, "Failed to start: #{e.message}"
       ensure
         err_write.close
       end
@@ -59,7 +54,7 @@ module Assets
       status
     rescue Timeout::Error
       signal = terminate(pid)
-      raise Error, "Timeout after #{@timeout}s (killed with SIG#{signal}) running: #{display_command}"
+      raise FetchError, "Timeout after #{@timeout}s (killed with SIG#{signal}) running: #{display_command}"
     ensure
       reader.join
       err_read.close

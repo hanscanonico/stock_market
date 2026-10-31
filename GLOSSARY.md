@@ -8,3 +8,9 @@
 - **Alert output**: an output offered in alerts and the screener, meaning every output except the lagging ones (`alert_outputs`).
 - **Warmup**: the extra history an indicator needs before its latest value settles, declared as `warmup_periods` (a multiple of its period) and `warmup_extra` (a fixed number of rows).
 - **Full window**: the fixed history (`IndicatorConfig::FULL_WINDOW`) the alert job and snapshots load, and that indicators which never settle also use in the screener.
+
+## Market data
+
+- **Price source**: anything that answers `fetch(symbol:, since:)` with price rows (`PriceSources::`). Yahoo in production, a CSV file for rake imports, in memory in specs.
+- **No data**: a source's final answer that it has no prices for a symbol (`PriceSources::NoDataError`). Never inferred from an empty result, which is a fetch failure. Rows that come back but are all unusable do count. See ADR-0001.
+- **Fetch failure**: a transient failure to reach a source (`PriceSources::FetchError`), retried by the sync jobs.

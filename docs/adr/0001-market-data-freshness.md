@@ -32,10 +32,11 @@ beyond `assets.last_synced_at`. Three consequences followed:
   (each with its own DB connection pool) bounds memory and Postgres connections on
   the single unmanaged node.
 - **Retries for transient imports** (`AssetSyncJob` concern): retry
-  `PythonScriptRunnerService::Error` with backoff, up to 3 attempts, surfacing a
-  failure to the operator only once retries are exhausted. "No data" (`NoDataError`,
-  exit code 3 from `asset_data.py`, only when Yahoo says so or a control symbol proves it
-  healthy) is final, not transient: one failed attempt, no retry, no Sentry event.
+  `PriceSources::FetchError` with backoff, up to 3 attempts, surfacing a failure to
+  the operator only once retries are exhausted. `PriceSources::NoDataError` is final,
+  not transient: one failed attempt with the reason, no retry, no Sentry event, and
+  no fresh `last_synced_at`, so the asset shows as stale. It still counts toward the
+  run's `failed_count`, so the 20% freshness alert catches a mass misclassification.
 - **Per-asset concurrency guard**: SolidQueue `limits_concurrency` keyed by
   symbol, shared across the scheduled update and the manual import, so the same
   asset is never imported twice at once. Duration exceeds the 300s full-import
@@ -45,6 +46,26 @@ beyond `assets.last_synced_at`. Three consequences followed:
   (success, or failure with error class/message and attempt count) back in, and
   the run completes when all assets report. Freshness surfaced on an admin
   dashboard at `/admin/sync_runs`, including runs that stalled (never reported).
+
+### Telling "no data" from an outage
+
+An empty result proves nothing: by default yfinance turns an outage into an empty
+frame. `asset_data.py` asks it to raise and exits 3 (no data) only on proof, checked
+on 0.2.65 and 1.7.0 because the Dockerfile leaves yfinance unpinned:
+
+| yfinance raises | Seen on | Outcome |
+|---|---|---|
+| `YFPricesMissingError`, Yahoo said "No data found" | dead symbol, timezone cached | no data |
+| `YFPricesMissingError`, no Yahoo text | symbol known, no prices in the window | no data if `^GSPC` is healthy, else retry |
+| `YFTzMissingError` | dead symbol; also a Yahoo 5xx on 1.7.0 | no data if `^GSPC` is healthy, else retry |
+| `YFPricesMissingError`, other Yahoo text or status | Yahoo 5xx | retry |
+| any other exception, or an empty frame | outage, rate limit | retry |
+
+`Assets::SyncService` applies the same rule to any source: no rows at all is a fetch
+failure, while rows that all fail validation are no data.
+
+Known gap: a failure that hits only this symbol while `^GSPC` is healthy reads as no
+data for that run, and heals on the next sync.
 
 ## Consequences
 
