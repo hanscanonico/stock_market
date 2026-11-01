@@ -106,11 +106,33 @@ RSpec.describe "Admin::Users", type: :request do
         expect(stats.css(".stat-value").map { |node| node.text.strip }).to eq(%w[3 1 2])
       end
 
+      it "falls back to a redirect with a flash for a non-Turbo request" do
+        delete admin_user_path(target)
+
+        expect(response).to redirect_to(admin_users_path)
+        expect(flash[:notice]).to eq(I18n.t("flash.admin.user_deleted", email: "throwaway@example.com"))
+        expect(User.exists?(target.id)).to be(false)
+      end
+
       it "refuses to delete the signed-in admin" do
         delete admin_user_path(admin), as: :turbo_stream
 
         expect(response).to have_http_status(:not_found)
         expect(User.exists?(admin.id)).to be(true)
+      end
+
+      context "with a live subscription and a non-Turbo request" do
+        before { target.update!(stripe_subscription_id: "sub_live", subscription_status: "active", plan: "pro") }
+
+        it "redirects with the reason as an alert" do
+          delete admin_user_path(target)
+
+          expect(response).to redirect_to(admin_users_path)
+          expect(flash[:alert]).to eq(
+            I18n.t("flash.admin.user_delete_subscription_active", email: "throwaway@example.com")
+          )
+          expect(User.exists?(target.id)).to be(true)
+        end
       end
 
       context "with a canceled subscription" do

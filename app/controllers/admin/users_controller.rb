@@ -18,27 +18,45 @@ module Admin
     end
 
     def destroy
-      return render_error_toast("flash.admin.user_delete_subscription_active") if @user.stripe_active?
+      return respond_with_deletion_error("flash.admin.user_delete_subscription_active") if @user.stripe_active?
+      return respond_with_deletion_error("flash.admin.user_delete_failed") unless destroy_user
 
-      @user.destroy!
-      render turbo_stream: [
-        turbo_stream.remove("user_row_#{@user.id}"),
-        turbo_stream.replace("admin_users_stats", partial: "admin/users/stats", locals: { stats: user_stats }),
-        toast(t("flash.admin.user_deleted", email: @user.email), "success")
-      ]
-    rescue ActiveRecord::RecordNotDestroyed, ActiveRecord::InvalidForeignKey => e
-      Rails.error.report(e, handled: true)
-      render_error_toast("flash.admin.user_delete_failed")
+      respond_with_deletion
     end
 
     private
 
-    def user_stats
-      { total: User.count, pro: User.pro.count, admin: User.admin.count }
+    def destroy_user
+      @user.destroy!
+    rescue ActiveRecord::ActiveRecordError => e
+      Rails.error.report(e, handled: true)
+      false
     end
 
-    def render_error_toast(key)
-      render turbo_stream: toast(t(key, email: @user.email), "error")
+    def respond_with_deletion
+      message = t("flash.admin.user_deleted", email: @user.email)
+      respond_to do |format|
+        format.turbo_stream do
+          render turbo_stream: [
+            turbo_stream.remove("user_row_#{@user.id}"),
+            turbo_stream.replace("admin_users_stats", partial: "admin/users/stats", locals: { stats: user_stats }),
+            toast(message, "success")
+          ]
+        end
+        format.html { redirect_to admin_users_path, notice: message }
+      end
+    end
+
+    def respond_with_deletion_error(key)
+      message = t(key, email: @user.email)
+      respond_to do |format|
+        format.turbo_stream { render turbo_stream: toast(message, "error") }
+        format.html { redirect_to admin_users_path, alert: message }
+      end
+    end
+
+    def user_stats
+      { total: User.count, pro: User.pro.count, admin: User.admin.count }
     end
 
     def toast(message, type)
@@ -63,25 +81,13 @@ module Admin
 
     def turbo_stream_success
       [
-        turbo_stream.replace(
-          "user_row_#{@user.id}",
-          partial: "admin/users/user_row",
-          locals: { user: @user }
-        ),
-        turbo_stream.append(
-          "toast_container",
-          partial: "shared/toast",
-          locals: { message: t("flash.admin.user_updated", email: @user.email), type: "success" }
-        )
+        turbo_stream.replace("user_row_#{@user.id}", partial: "admin/users/user_row", locals: { user: @user }),
+        toast(t("flash.admin.user_updated", email: @user.email), "success")
       ]
     end
 
     def turbo_stream_failure
-      turbo_stream.append(
-        "toast_container",
-        partial: "shared/toast",
-        locals: { message: t("flash.admin.user_update_failed"), type: "error" }
-      )
+      toast(t("flash.admin.user_update_failed"), "error")
     end
   end
 end
