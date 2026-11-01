@@ -12,7 +12,7 @@ module Assets
       new(params: params, ability: ability)
     end
 
-    attr_reader :asset, :assets, :asset_values,
+    attr_reader :asset, :asset_values,
                 :asset_daily_change, :asset_change_positive,
                 :start_date, :end_date,
                 :compare_with_symbol, :comparison_asset, :comparison_asset_values,
@@ -27,6 +27,8 @@ module Assets
       @ability = ability
       build!
     end
+
+    def comparison_choices = [comparison_asset].compact
 
     def about_text
       return @about_text if defined?(@about_text)

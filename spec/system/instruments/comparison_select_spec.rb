@@ -1,0 +1,111 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Instrument comparison select", type: :system, js: true do
+  let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
+  let!(:microsoft) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.") }
+  let!(:bitcoin) { create(:crypto, symbol: "BTC", name: "Bitcoin") }
+
+  before do
+    driven_by(:selenium_chrome_headless)
+    visit "/"
+    page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+
+    [stock, microsoft].each do |asset|
+      [3, 2, 1].each { |days| create(:stock_value, asset: asset, date: days.days.ago.to_date, close: 100.0 + days) }
+    end
+  end
+
+  # Selenium reuses one browser across examples, so blocked URLs would leak into later specs.
+  after { page.driver.browser.execute_cdp("Network.setBlockedURLs", urls: []) }
+
+  def options_requests
+    page.evaluate_script(<<~JS)
+      performance.getEntriesByType("resource").filter((r) => r.name.includes("asset_options")).length
+    JS
+  end
+
+  def open_select = find(".ts-control").click
+  def type_in_select(text) = find("#compare_with-ts-control").send_keys(text)
+
+  it "fetches the options once, on focus, and searches them", :aggregate_failures do
+    visit instrument_path(symbol: stock.symbol)
+
+    expect(page).to have_css(".ts-wrapper")
+    expect(options_requests).to eq(0)
+
+    open_select
+    expect(page).to have_css(".ts-dropdown .option", text: "Microsoft Corp.")
+    expect(page).to have_css(".ts-dropdown .option", text: "Bitcoin")
+
+    type_in_select("bitc")
+    expect(page).to have_css(".ts-dropdown .option", text: "Bitcoin")
+    expect(page).to have_no_css(".ts-dropdown .option", text: "Microsoft Corp.")
+
+    type_in_select("zzz")
+    expect(page).to have_css(".ts-dropdown .no-results")
+
+    expect(options_requests).to eq(1)
+  end
+
+  it "compares against the option picked from the loaded list", :aggregate_failures do
+    visit instrument_path(symbol: stock.symbol)
+
+    open_select
+    find(".ts-dropdown .option", text: "Microsoft Corp.").click
+    click_button "Apply"
+
+    expect(page).to have_content("COMPARISON: AAPL VS MSFT")
+    expect(page).to have_css(".ts-control .item", text: "Microsoft Corp.")
+  end
+
+  it "keeps the active comparison selected once the list has loaded", :aggregate_failures do
+    visit instrument_path(symbol: stock.symbol, compare_with: microsoft.symbol)
+
+    expect(page).to have_css(".ts-control .item", text: "Microsoft Corp.")
+
+    open_select
+    expect(page).to have_css(".ts-dropdown .option", text: "Bitcoin")
+    expect(page).to have_css(".ts-control .item", text: "Microsoft Corp.")
+  end
+
+  it "fetches the list again on the next focus after a failed load", :aggregate_failures do
+    visit instrument_path(symbol: stock.symbol)
+    page.driver.browser.execute_cdp("Network.enable")
+    page.driver.browser.execute_cdp("Network.setBlockedURLs", urls: ["*asset_options*"])
+
+    open_select
+    expect(page).to have_no_css(".ts-wrapper.loading")
+    expect(page).to have_no_css(".ts-dropdown .option", text: "Bitcoin")
+
+    page.driver.browser.execute_cdp("Network.setBlockedURLs", urls: [])
+    find("h1").click
+    open_select
+
+    expect(page).to have_css(".ts-dropdown .option", text: "Bitcoin")
+  end
+
+  it "fetches the options on keyboard focus" do
+    visit instrument_path(symbol: stock.symbol)
+    expect(page).to have_css(".ts-wrapper")
+
+    page.execute_script("document.getElementById('compare_with-ts-control').focus()")
+
+    expect(page).to have_css(".ts-dropdown .option", text: "Bitcoin")
+  end
+
+  it "narrows an opened list with the category pills", :aggregate_failures do
+    visit instrument_path(symbol: stock.symbol)
+
+    open_select
+    expect(page).to have_css(".ts-dropdown .option", text: "Microsoft Corp.")
+    find("h1").click
+
+    click_button "Crypto"
+    expect(page).to have_css("select.compare-select option", text: "Bitcoin", visible: :all)
+    open_select
+    expect(page).to have_css(".ts-dropdown .option", text: "Bitcoin")
+    expect(page).to have_no_css(".ts-dropdown .option", text: "Microsoft Corp.")
+  end
+end

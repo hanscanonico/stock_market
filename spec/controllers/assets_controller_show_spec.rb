@@ -36,25 +36,6 @@ RSpec.describe AssetsController, type: :controller do
       expect(assigns(:show).asset_values).to contain_exactly(stock_value2, stock_value3)
     end
 
-    it "assigns stocks for comparison dropdown excluding current stock" do
-      create(:stock, symbol: "MSFT", name: "Microsoft")
-      create(:stock, symbol: "GOOGL", name: "Google")
-
-      get :show, params: { symbol: stock.symbol }
-
-      expect(assigns(:show).assets.map(&:symbol)).to contain_exactly("MSFT", "GOOGL")
-      expect(assigns(:show).assets.map(&:symbol)).not_to include(stock.symbol)
-    end
-
-    it "orders comparison stocks by name" do
-      create(:stock, symbol: "ZZZ", name: "Z Company")
-      create(:stock, symbol: "AAA", name: "A Company")
-
-      get :show, params: { symbol: stock.symbol }
-
-      expect(assigns(:show).assets.pluck(:name)).to eq(["A Company", "Z Company"])
-    end
-
     context "without comparison stock" do
       it "does not assign comparison stock" do
         get :show, params: { symbol: stock.symbol }

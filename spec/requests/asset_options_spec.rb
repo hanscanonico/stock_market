@@ -28,6 +28,45 @@ RSpec.describe "Asset options selects", type: :request do
     end
   end
 
+  describe "GET /instruments/asset_options.json" do
+    before { create(:stock, symbol: "ZZZ", name: "Aardvark Ltd", custom_name: "Zebra Holdings") }
+
+    it "returns value and text pairs in name order, without the excluded symbol" do
+      get asset_options_instruments_path(format: :json, exclude: "AAPL")
+
+      expect(response.parsed_body).to eq(
+        [{ "value" => "ZZZ", "text" => "Zebra Holdings" }, { "value" => "BTC", "text" => "Bitcoin" }]
+      )
+    end
+  end
+
+  describe "the comparison select on GET /instruments/:symbol" do
+    let!(:msft) { create(:stock, symbol: "MSFT", name: "Microsoft") }
+
+    it "leaves the other assets out of the initial HTML", :aggregate_failures do
+      get instrument_path(symbol: stock.symbol)
+
+      expect(response.body).not_to include("Bitcoin")
+      expect(response.body).not_to include("Microsoft")
+    end
+
+    it "points the select at the JSON options, excluding the page's own asset" do
+      get instrument_path(symbol: stock.symbol)
+
+      select = Capybara.string(response.body).find("select#compare_with")
+      expect(select["data-tom-select-options-url-value"])
+        .to eq(asset_options_instruments_path(format: :json, exclude: stock.symbol))
+    end
+
+    it "keeps only the active comparison in the initial HTML", :aggregate_failures do
+      get instrument_path(symbol: stock.symbol, compare_with: msft.symbol)
+
+      select = Capybara.string(response.body).find("select#compare_with")
+      expect(select.find("option[selected]").text).to eq("Microsoft")
+      expect(response.body).not_to include("Bitcoin")
+    end
+  end
+
   describe "GET /indicator_alerts/asset_options" do
     before { sign_in create(:user) }
 
