@@ -22,6 +22,7 @@ class IndicatorAlertsController < ApplicationController
     @indicator_alert = current_user.indicator_alerts.build(indicator_alert_params)
 
     if @indicator_alert.save
+      Funnel::ActivateService.call(user: current_user, via: "indicator_alert")
       redirect_to indicator_alerts_path, notice: t("alerts.flash.created")
     else
       @alertable_configs = alertable_configs

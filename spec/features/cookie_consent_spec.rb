@@ -37,6 +37,7 @@ RSpec.describe "Cookie Consent", type: :feature, js: true do
 
       consent = page.evaluate_script("localStorage.getItem('cookie_consent')")
       expect(consent).to eq("accepted")
+      expect(page.evaluate_script("document.cookie")).to include("cookie_consent=accepted")
 
       visit root_path
       expect(page).to have_css(".cookie-banner[hidden]", visible: :hidden)

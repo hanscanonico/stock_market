@@ -6,6 +6,7 @@ class WatchlistItemsController < ApplicationController
   def create
     @asset = Asset.find_by_symbol!(params[:symbol])
     @watchlist_item = current_user.watchlist_items.create!(asset: @asset)
+    Funnel::ActivateService.call(user: current_user, via: "watchlist_item")
 
     respond_to do |format|
       format.turbo_stream

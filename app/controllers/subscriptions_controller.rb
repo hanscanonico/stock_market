@@ -10,6 +10,7 @@ class SubscriptionsController < ApplicationController
   def new
     return redirect_to root_path, alert: t("subscriptions.already_pro") if current_user.pro?
 
+    track_paywall_view
     @free_alert_limit = IndicatorAlert::FREE_ALERT_LIMIT
     @free_screener_limit = Ability::FREE_SCREENER_DAILY_LIMIT
     @free_saved_screener_limit = SavedScreener::FREE_LIMIT
@@ -30,6 +31,7 @@ class SubscriptionsController < ApplicationController
       cancel_url: cancel_subscription_url,
       **checkout_customer
     )
+    Funnel::TrackService.call(user: current_user, event: :checkout_started)
     redirect_to session.url, allow_other_host: true
   rescue Stripe::StripeError => e
     report_stripe_error(e)
@@ -54,6 +56,13 @@ class SubscriptionsController < ApplicationController
   end
 
   private
+
+  # Backstop for a link not built with paywall_link_to: a hover alone must not count as a view.
+  def track_paywall_view
+    return if request.headers["X-Sec-Purpose"] == "prefetch"
+
+    Funnel::TrackService.call(user: current_user, event: :paywall_viewed)
+  end
 
   # Stripe rejects customer and customer_email together.
   def checkout_customer

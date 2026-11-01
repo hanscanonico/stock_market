@@ -38,7 +38,7 @@
               </div>
               <% unless current_user.pro? %>
                 <div class="px-4 pb-2">
-                  <%= link_to new_subscription_path, class: "btn btn-upgrade btn-sm", data: { turbo_frame: "_top" } do %>
+                  <%= paywall_link_to class: "btn btn-upgrade btn-sm", data: { turbo_frame: "_top" } do %>
                     ✦ <%= t("nav.upgrade") %>
                   <% end %>
                 </div>

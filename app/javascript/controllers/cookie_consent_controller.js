@@ -5,6 +5,7 @@ export default class extends Controller {
 
   connect() {
     if (this.hasConsent() === "accepted") {
+      this.#shareConsentWithServer()
       this.loadAnalytics()
       this.loadPostHog()
     } else {
@@ -17,6 +18,7 @@ export default class extends Controller {
     localStorage.setItem("cookie_consent", "accepted")
     this.bannerTarget.setAttribute("hidden", "")
     this.overlayTarget.setAttribute("hidden", "")
+    this.#shareConsentWithServer()
     this.loadAnalytics()
     this.loadPostHog()
   }
@@ -43,6 +45,12 @@ export default class extends Controller {
     gtag("config", measurementId)
   }
 
+  // localStorage never reaches the server. Keep in sync with AnalyticsConsent.
+  #shareConsentWithServer() {
+    const secure = location.protocol === "https:" ? "; secure" : ""
+    document.cookie = `cookie_consent=accepted; path=/; max-age=31536000; samesite=lax${secure}`
+  }
+
   // Dynamic import so a blocked CDN fetch can't stop this controller from
   // registering — the consent banner must still work without posthog.
   async #loadPosthog() {
@@ -55,7 +63,8 @@ export default class extends Controller {
   }
 
   async loadPostHog() {
-    if (window.__posthogLoaded) return
+    // Signing in is a Turbo visit, not a page load, so a loaded PostHog still has to learn who this is.
+    if (window.__posthogLoaded) return this.#identify(await this.#loadPosthog())
 
     const key = document.querySelector('meta[name="posthog-key"]')?.content
     const host = document.querySelector('meta[name="posthog-host"]')?.content
@@ -73,9 +82,13 @@ export default class extends Controller {
       }
     })
 
-    const userId = document.querySelector('meta[name="posthog-user-id"]')?.content
-    if (userId) posthog.identify(userId)
+    this.#identify(posthog)
 
     window.__posthogLoaded = true
+  }
+
+  #identify(posthog) {
+    const userId = document.querySelector('meta[name="posthog-user-id"]')?.content
+    if (userId) posthog?.identify(userId)
   }
 }

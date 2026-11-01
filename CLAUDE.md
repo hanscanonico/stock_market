@@ -131,6 +131,10 @@ end
 - `bin/rails asset_descriptions:submit` (`CATEGORY=`, `LOCALES=`, `LIMIT=`, `ALL=1`) → Message Batches API; `asset_descriptions:import` (rerunnable) stores ended batches; `asset_descriptions:status`
 - Needs `ANTHROPIC_API_KEY` in `.env`; specs inject a stubbed `client:` and never hit the API
 
+## Funnel analytics
+- Funnel events go through `Funnel::TrackService`, never straight to PostHog: it holds the list of events and the consent gate. Read `docs/adr/0008-funnel-events.md` before adding one
+- Link to the pricing page with `paywall_link_to`; a plain `link_to` loses paywall views to Turbo's hover prefetch
+
 ## SEO
 - **Helper**: `SeoHelper` (`app/helpers/seo_helper.rb`) — `set_seo(title:, description:, canonical:, noindex:)` sets meta description, canonical, OG, and Twitter Card tags; `json_ld(data)` renders JSON-LD `<script>` blocks
 - **Per-page SEO**: call `set_seo` at the top of each public view; i18n keys under `seo:` in locale files
