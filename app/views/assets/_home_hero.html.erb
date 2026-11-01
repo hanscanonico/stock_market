@@ -1,0 +1,26 @@
+<section class="home-hero">
+  <div class="container home-hero-inner">
+    <div>
+      <h1 class="home-hero-headline"><%= t("homepage.hero.headline") %></h1>
+      <p class="home-hero-subtitle"><%= t("homepage.hero.subtitle") %></p>
+      <%= link_to t("homepage.hero.cta"), new_user_registration_path, class: "btn btn-accent mt-6" %>
+    </div>
+    <div>
+      <p class="home-hero-no-account"><%= t("homepage.hero.no_account") %></p>
+      <ul class="home-hero-entries">
+        <li>
+          <%= link_to alpha_arena_path, class: "home-hero-entry" do %>
+            <span class="home-hero-entry-name"><%= t("nav.alpha_arena") %></span>
+            <span class="home-hero-entry-text"><%= t("homepage.hero.leaderboard") %></span>
+          <% end %>
+        </li>
+        <li>
+          <%= link_to investment_simulations_path, class: "home-hero-entry" do %>
+            <span class="home-hero-entry-name"><%= t("nav.investment_simulation") %></span>
+            <span class="home-hero-entry-text"><%= t("homepage.hero.simulation") %></span>
+          <% end %>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

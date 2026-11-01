@@ -16,8 +16,8 @@ RSpec.describe "Data freshness claims", type: :request do
     before { create(:stock, symbol: "AAPL", name: "Apple") }
 
     {
-      "/" => /Daily Market Data/,
-      "/fr" => /données de marché quotidiennes/,
+      "/" => /daily closing prices/,
+      "/fr" => /cours de clôture quotidiens/,
       "/instruments/AAPL" => /end-of-day price/,
       "/fr/instruments/AAPL" => /cours de clôture/
     }.each do |path, honest_wording|

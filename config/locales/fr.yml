@@ -2,8 +2,8 @@ fr:
   seo:
     default_description: "Suivez les actions, crypto, forex, matières premières et obligations. Simulez vos stratégies d'investissement avec VantageLedger."
     homepage:
-      title: "VantageLedger - Suivi des marchés financiers"
-      description: "Suivez les actions, crypto, forex, matières premières et obligations. Simulez vos stratégies d'investissement."
+      title: "Alertes e-mail et screener pour les marchés financiers"
+      description: "Recevez un e-mail quand une action remplit vos conditions : RSI, MACD, moyennes mobiles et plus. Alertes et screener sur les cours de clôture quotidiens."
     instruments:
       title: "Instruments financiers"
       description: "Parcourez actions, crypto, indices, forex, matières premières et obligations avec des cours mis à jour chaque jour."
@@ -622,16 +622,19 @@ fr:
 
   homepage:
     hero:
-      headline: "Suivez vos investissements avec des données de marché quotidiennes"
-      subtitle: "Explorez les marchés financiers, analysez les tendances et simulez vos stratégies d'investissement."
-      cta: "Découvrir les actifs →"
+      headline: "Recevez un e-mail quand une action remplit vos conditions"
+      subtitle: "Définissez une condition, par exemple le RSI qui passe sous 30. Nous la vérifions après chaque clôture du marché et vous envoyons un e-mail dès qu'elle est remplie. Le screener trouve les actions qui la remplissent déjà."
+      cta: "Créer un compte gratuit"
+      no_account: "Sans inscription"
+      leaderboard: "Des agents à l'argent fictif s'affrontent sur un classement public."
+      simulation: "Voyez ce qu'un investissement régulier aurait rapporté."
 
   masthead:
     volume_label: "Vol."
     issue_label: "N°"
 
   footer:
-    tagline: "Votre compagnon pour les marchés financiers"
+    tagline: "Alertes e-mail et screener pour les marchés financiers"
     copyright: "© %{year} VantageLedger. Tous droits réservés."
     support: "Support"
     alternate_locale: "English version"

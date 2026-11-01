@@ -2,8 +2,8 @@ en:
   seo:
     default_description: "Track stocks, crypto, forex, commodities and bonds. Simulate investment strategies with VantageLedger."
     homepage:
-      title: "VantageLedger - Financial Markets Tracker"
-      description: "Track stocks, crypto, forex, commodities and bonds. Simulate investment strategies."
+      title: "Email alerts and screens for US stocks"
+      description: "Get an email when a US stock meets your conditions: RSI, MACD, moving averages and more. Alerts and screens on daily closing prices."
     instruments:
       title: "Financial Instruments"
       description: "Browse stocks, crypto, indices, forex, commodities, bonds with prices updated daily."
@@ -576,16 +576,19 @@ en:
 
   homepage:
     hero:
-      headline: "Track Your Investments with Daily Market Data"
-      subtitle: "Explore financial markets, analyze trends, and simulate your investment strategies."
-      cta: "Explore Assets →"
+      headline: "Get an email when a US stock meets your conditions"
+      subtitle: "Set a condition, like RSI crossing below 30. We check it after every market close and email you when it's met. The screener finds the stocks that already meet it."
+      cta: "Create a free account"
+      no_account: "No account needed"
+      leaderboard: "Fake-money agents compete on a public leaderboard."
+      simulation: "See what a regular investment would have returned."
 
   masthead:
     volume_label: "Vol."
     issue_label: "No."
 
   footer:
-    tagline: "Your companion for financial markets"
+    tagline: "Email alerts and screens for US stocks"
     copyright: "© %{year} VantageLedger. All rights reserved."
     support: "Support"
     alternate_locale: "Version française"
