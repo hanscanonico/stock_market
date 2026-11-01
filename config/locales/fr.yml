@@ -6,7 +6,7 @@ fr:
       description: "Suivez les actions, crypto, forex, matières premières et obligations. Simulez vos stratégies d'investissement."
     instruments:
       title: "Instruments financiers"
-      description: "Parcourez actions, crypto, indices, forex, matières premières et obligations avec les prix en direct."
+      description: "Parcourez actions, crypto, indices, forex, matières premières et obligations avec des cours mis à jour chaque jour."
     asset:
       title: "%{name} (%{symbol}) - Prix et graphique"
       description: "%{name} (%{symbol}) graphique des prix, données historiques et statistiques."
@@ -14,14 +14,14 @@ fr:
       title: "Simulation d'investissement"
       description: "Simulez l'investissement programmé sur les actions, crypto et plus encore."
     asset_intro:
-      stock: "%{name} (%{symbol}) — cours en temps réel, graphique historique et statistiques clés pour cette action."
-      crypto: "%{name} (%{symbol}) — prix en direct, graphique historique et données de performance pour cette cryptomonnaie."
+      stock: "%{name} (%{symbol}) — cours de clôture, graphique historique et statistiques clés pour cette action."
+      crypto: "%{name} (%{symbol}) — cours quotidien, graphique historique et données de performance pour cette cryptomonnaie."
       index: "%{name} (%{symbol}) — suivez cet indice boursier avec l'historique des cours et les graphiques de performance."
-      foreign_exchange: "%{name} (%{symbol}) — taux de change en direct, graphique historique et statistiques pour cette paire de devises."
-      commodity: "%{name} (%{symbol}) — prix actuel, graphique historique et données de marché pour cette matière première."
+      foreign_exchange: "%{name} (%{symbol}) — taux de change quotidien, graphique historique et statistiques pour cette paire de devises."
+      commodity: "%{name} (%{symbol}) — cours quotidien, graphique historique et données de marché pour cette matière première."
       bond: "%{name} (%{symbol}) — rendement, historique et graphique de performance pour cette obligation."
-      interest_rate: "%{name} (%{symbol}) — taux actuel, historique et graphique d'évolution pour ce taux d'intérêt."
-      etf: "%{name} (%{symbol}) — cours en direct, performance historique et données pour cet ETF."
+      interest_rate: "%{name} (%{symbol}) — taux mis à jour chaque jour, historique et graphique d'évolution pour ce taux d'intérêt."
+      etf: "%{name} (%{symbol}) — cours de clôture, performance historique et données pour cet ETF."
     simulation_intro: "Simulez une stratégie d'investissement programmé (DCA) sur n'importe quel actif. Saisissez votre montant mensuel et la période souhaitée pour visualiser la croissance potentielle sur la base de données historiques réelles."
     articles:
       index:
@@ -622,7 +622,7 @@ fr:
 
   homepage:
     hero:
-      headline: "Suivez vos investissements en temps réel"
+      headline: "Suivez vos investissements avec des données de marché quotidiennes"
       subtitle: "Explorez les marchés financiers, analysez les tendances et simulez vos stratégies d'investissement."
       cta: "Découvrir les actifs →"
 
