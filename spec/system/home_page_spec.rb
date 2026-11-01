@@ -83,7 +83,7 @@ RSpec.describe "Home page", type: :system do
         visit "/fr"
 
         within(".home-hero") do
-          expect(page).to have_css("h1", text: /actions? américaines?/)
+          expect(page).to have_css("h1", text: /une action remplit/)
           expect(page).not_to have_text(/temps réel/i)
         end
       end
@@ -126,9 +126,9 @@ RSpec.describe "Home page", type: :system do
     it "repeats in French" do
       visit "/fr"
 
-      expect(page).to have_title("Alertes e-mail et screener pour les actions américaines | VantageLedger", exact: true)
-      expect(page).to have_css("meta[name='description'][content*='action américaine']", visible: :all)
-      within(".site-footer") { expect(page).to have_text("actions américaines") }
+      expect(page).to have_title("Alertes e-mail et screener pour les marchés financiers | VantageLedger", exact: true)
+      expect(page).to have_css("meta[name='description'][content*='une action remplit']", visible: :all)
+      within(".site-footer") { expect(page).to have_text("marchés financiers") }
     end
   end
 end
