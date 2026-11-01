@@ -62,7 +62,8 @@ export default class extends Controller {
     if (!key) return
 
     const posthog = await this.#loadPosthog()
-    if (!posthog) return
+    // A Turbo visit during the import reconnects this controller, so a second call gets here too.
+    if (!posthog || window.__posthogLoaded) return
 
     posthog.init(key, {
       api_host: host,
@@ -76,6 +77,19 @@ export default class extends Controller {
     const userId = document.querySelector('meta[name="posthog-user-id"]')?.content
     if (userId) posthog.identify(userId)
 
+    this.#captureTurboVisits(posthog)
+
     window.__posthogLoaded = true
+  }
+
+  #captureTurboVisits(posthog) {
+    // A stale-asset reload still fires turbo:load, on the old URL; init records the reloaded page.
+    let reloading = false
+    document.addEventListener("turbo:reload", () => { reloading = true })
+
+    // init records the landing page, whose own turbo:load can fire later, with empty timing.
+    document.addEventListener("turbo:load", (event) => {
+      if (event.detail.timing.visitStart && !reloading) posthog.capture("$pageview")
+    })
   }
 }
