@@ -1,0 +1,107 @@
+.home-hero {
+  background: var(--paper-soft);
+  border-bottom: var(--border-width-3) double var(--ink);
+  padding: var(--space-10) 0;
+}
+
+.home-hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+}
+
+.home-hero-headline {
+  margin: 0;
+  max-width: 26ch;
+  font-family: var(--font-display);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-normal);
+  letter-spacing: var(--letter-spacing-display);
+  line-height: var(--line-height-tight);
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.home-hero-subtitle {
+  margin: var(--space-4) 0 0;
+  max-width: 62ch;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+  color: var(--ink-muted);
+  text-wrap: balance;
+}
+
+.home-hero-no-account {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--ink-muted);
+}
+
+.home-hero-entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--border-width-1) solid var(--ink);
+}
+
+.home-hero-entries li {
+  border-bottom: var(--border-width-1) solid var(--line);
+}
+
+.home-hero-entry {
+  display: block;
+  padding: var(--space-3) 0;
+  text-decoration: none;
+}
+
+.home-hero-entry:focus-visible {
+  outline: var(--border-width-2) solid var(--accent);
+  outline-offset: var(--border-width-2);
+}
+
+.home-hero-entry-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  color: var(--ink);
+}
+
+.home-hero-entry:hover .home-hero-entry-name {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.home-hero-entry-text {
+  display: block;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  color: var(--ink-muted);
+  text-wrap: balance;
+}
+
+@media (max-width: 1024px) {
+  .home-hero-inner {
+    gap: var(--space-8);
+  }
+
+  .home-hero-headline {
+    font-size: var(--font-size-4xl);
+  }
+}
+
+@media (max-width: 768px) {
+  .home-hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .home-hero {
+    padding: var(--space-8) 0;
+  }
+
+  .home-hero-headline {
+    font-size: var(--font-size-3xl);
+  }
+}

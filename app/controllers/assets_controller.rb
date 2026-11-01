@@ -19,6 +19,7 @@ class AssetsController < ApplicationController
     @search_query = index_params[:search]
     @selected_category = index_params[:category] || "all"
     @categories = Asset::CATEGORIES
+    @show_home_hero = guest_on_unfiltered_home?
 
     assets = Asset.order(:symbol)
     assets = assets.search(@search_query) if @search_query.present?
@@ -50,6 +51,10 @@ class AssetsController < ApplicationController
   end
 
   private
+
+  def guest_on_unfiltered_home?
+    !user_signed_in? && helpers.current_page?(root_path) && @search_query.blank? && @selected_category == "all"
+  end
 
   # /instruments/CL%3DF → /instruments/CL=F. Puma leaves PATH_INFO percent-encoded, so request.path
   # still shows the raw symbol segment (also for nested paths like indicators).
