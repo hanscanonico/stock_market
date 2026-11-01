@@ -73,7 +73,9 @@ RSpec.describe Arena::ClaudeDecisionService do
 
       lead_row = decision.input_payload["candidates"].find { |row| row["symbol"] == "LEAD" }
       expect(lead_row).to include("last_close" => 130.0, "last_close_date" => as_of.iso8601)
-      expect(decision.input_payload.to_json).not_to include("777.77", (as_of + 1).iso8601)
+      expect(decision.input_payload.to_json).not_to include("777.77")
+      # Market data only: portfolio's round_ends_on is as_of + 1 on the last day before a round ends.
+      expect(decision.input_payload["candidates"].to_json).not_to include((as_of + 1).iso8601)
     end
 
     it "shortlists the house analysts' top picks, flagged by analyst" do
