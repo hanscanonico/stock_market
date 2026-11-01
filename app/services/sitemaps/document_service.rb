@@ -21,34 +21,62 @@ module Sitemaps
       builder.instruct!(:xml, version: "1.0", encoding: "UTF-8")
       builder.urlset(xmlns: "http://www.sitemaps.org/schemas/sitemap/0.9",
                      "xmlns:xhtml": "http://www.w3.org/1999/xhtml") do
-        add_localized_urls(builder, "/", priority: "1.0", changefreq: "daily")
-        add_localized_urls(builder, "/instruments", priority: "0.8", changefreq: "daily")
+        add_localized_urls(builder, "/", priority: "1.0", changefreq: "daily",
+                                         lastmod: newest_bar_dates.values.compact.max)
         add_url(builder, "#{SITE_URL}/investment_simulations", priority: "0.7", changefreq: "weekly")
-        add_url(builder, "#{SITE_URL}/articles", priority: "0.8", changefreq: "monthly")
-        ArticlesController::ARTICLES.each do |article|
-          add_url(builder, "#{SITE_URL}/articles/#{article[:slug]}", priority: "0.7", changefreq: "monthly")
-        end
-
-        Asset.pluck(:symbol).each do |symbol|
-          path = "/instruments/#{UrlPathEncoding.encode_path_segment(symbol)}"
-          add_localized_urls(builder, path, priority: "0.6", changefreq: "weekly")
-        end
+        add_url(builder, "#{SITE_URL}/screeners", priority: "0.7", changefreq: "weekly")
+        add_arena(builder)
+        add_articles(builder)
+        add_instruments(builder)
       end
       builder.target!
     end
 
-    def add_localized_urls(builder, path, priority:, changefreq:)
-      alternates = LocalizedPath.alternates(path, SITE_URL)
-      I18n.available_locales.each do |locale|
-        add_url(builder, alternates.fetch(locale.to_s), priority:, changefreq:, alternates:)
+    def add_arena(builder)
+      agents = Arena::Agent.active.listed.pluck(:id, :slug)
+      change_dates = Arena::Snapshot.last_change_dates(agents.map(&:first))
+
+      add_localized_urls(builder, "/alpha-arena", priority: "0.8", changefreq: "daily",
+                                                  lastmod: change_dates.values.max)
+      agents.each do |id, slug|
+        add_localized_urls(builder, "/alpha-arena/#{slug}", priority: "0.6", changefreq: "daily",
+                                                            lastmod: change_dates[id])
       end
     end
 
-    def add_url(builder, loc, priority:, changefreq:, alternates: {})
+    def add_articles(builder)
+      articles = ArticlesController::ARTICLES
+      add_localized_urls(builder, "/articles", priority: "0.8", changefreq: "monthly",
+                                               lastmod: articles.pluck(:updated_on).max)
+      articles.each do |article|
+        add_localized_urls(builder, "/articles/#{article[:slug]}", priority: "0.7", changefreq: "monthly",
+                                                                   lastmod: article[:updated_on])
+      end
+    end
+
+    def add_instruments(builder)
+      newest_bar_dates.each do |symbol, date|
+        path = "/instruments/#{UrlPathEncoding.encode_path_segment(symbol)}"
+        add_localized_urls(builder, path, priority: "0.6", changefreq: "weekly", lastmod: date)
+      end
+    end
+
+    def newest_bar_dates
+      @newest_bar_dates ||= Asset.newest_bar_dates_by_symbol
+    end
+
+    def add_localized_urls(builder, path, priority:, changefreq:, lastmod: nil)
+      alternates = LocalizedPath.alternates(path, SITE_URL)
+      I18n.available_locales.each do |locale|
+        add_url(builder, alternates.fetch(locale.to_s), priority:, changefreq:, lastmod:, alternates:)
+      end
+    end
+
+    def add_url(builder, loc, priority:, changefreq:, lastmod: nil, alternates: {})
       builder.url do
         builder.loc(loc)
         alternates.each { |hreflang, href| builder.tag!("xhtml:link", rel: "alternate", hreflang:, href:) }
-        builder.lastmod(Date.current.iso8601)
+        builder.lastmod(lastmod.iso8601) if lastmod
         builder.changefreq(changefreq)
         builder.priority(priority)
       end

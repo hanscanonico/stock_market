@@ -73,6 +73,12 @@ class Asset < ApplicationRecord
   end
 
   class << self
+    # One index probe per asset; last_synced_at is no substitute, it moves on days that bring no new bar.
+    def newest_bar_dates_by_symbol
+      newest_bar_date = "(SELECT date FROM asset_values WHERE asset_id = assets.id ORDER BY date DESC LIMIT 1)"
+      pluck(:symbol, Arel.sql(newest_bar_date)).to_h
+    end
+
     def find_by_symbol(sym)
       find_by(symbol: sym)
     end

@@ -128,6 +128,54 @@ RSpec.describe "Localized French URLs", type: :request do
     end
   end
 
+  describe "GET /fr/articles" do
+    before { get "/fr/articles" }
+
+    it "renders the index in French and links its articles under /fr" do
+      expect(response).to have_http_status(:ok)
+      expect(html.at_css("html")["lang"]).to eq("fr")
+      expect(html.css("a[href]").pluck("href")).to include("/fr/articles/investir-en-bourse")
+    end
+
+    it "points the canonical at itself and cross-links the English version" do
+      expect(head_href('link[rel="canonical"]')).to eq("https://vantage-ledger.com/fr/articles")
+      expect(head_href('link[rel="alternate"][hreflang="en"]')).to eq("https://vantage-ledger.com/articles")
+      expect(head_href('link[rel="alternate"][hreflang="x-default"]')).to eq("https://vantage-ledger.com/articles")
+    end
+  end
+
+  describe "GET /fr/articles/:slug" do
+    before { get "/fr/articles/investir-en-bourse" }
+
+    it "renders the French text with a back link that stays in French" do
+      expect(response).to have_http_status(:ok)
+      expect(html.at_css("html")["lang"]).to eq("fr")
+      expect(html.css('a[href="/fr/articles"]').map(&:text)).to include("← Retour aux articles")
+    end
+
+    it "points the canonical at itself and cross-links the English version" do
+      expect(head_href('link[rel="canonical"]')).to eq("https://vantage-ledger.com/fr/articles/investir-en-bourse")
+      expect(head_href('link[rel="alternate"][hreflang="en"]')).to eq("https://vantage-ledger.com/articles/investir-en-bourse")
+    end
+
+    it "uses the French URL in the Article JSON-LD" do
+      article = html.css('script[type="application/ld+json"]').map { |s| JSON.parse(s.text) }
+                    .find { |data| data["@type"] == "Article" }
+      expect(article).to include("url" => "https://vantage-ledger.com/fr/articles/investir-en-bourse", "inLanguage" => "fr")
+    end
+  end
+
+  describe "GET /articles/:slug" do
+    context "with a French browser" do
+      before { get "/articles/investir-en-bourse", headers: { "Accept-Language" => "fr-FR,fr;q=0.9" } }
+
+      it "stays on the English text and offers the French version" do
+        expect(html.at_css("html")["lang"]).to eq("en")
+        expect(html.at_css('a[hreflang="fr"]')["href"]).to eq("/fr/articles/investir-en-bourse")
+      end
+    end
+  end
+
   describe "routes outside the public set" do
     it "do not accept a /fr prefix", :aggregate_failures do
       %w[/fr/watchlist /fr/admin /fr/users/sign_in /fr/screeners /fr/up]

@@ -90,7 +90,7 @@ New files in `app/models/arena/strategies/` (subclass `Base`, implement `score(v
 
 ## Phase 10 — Growth loops (effort M)
 
-- **SEO**: `set_seo` + light `json_ld` on show/hall-of-fame/compare; dynamic-text OG (agent name, return, rank). Add `/alpha-arena`, hall-of-fame, and each `active.listed` agent slug to `Sitemaps::DocumentService` (mirror the symbols loop).
+- **SEO**: `set_seo` + light `json_ld` on show/hall-of-fame/compare; dynamic-text OG (agent name, return, rank). Add hall-of-fame to `Sitemaps::DocumentService`.
 - **Follow + weekly digest**: migration `arena_agent_follows` (user_id, arena_agent_id, unique composite index); model `Arena::AgentFollow`; `Arena::FollowsController` create/destroy (plain form POST); follow button on agent page. `ArenaDigestMailer` + `Arena::WeeklyDigestJob` modeled on the indicator-alert mailer pattern; schedule Monday 08:00 in `config/recurring.yml`.
 - **Auto-tweet**: light `lib/tasks/arena.rake` → `arena:weekly_winner_summary` printing the winner blurb for the existing tweet-vantage flow. No Twitter API.
 

@@ -29,7 +29,6 @@ Rails.application.routes.draw do
       get :asset_options
     end
   end
-  resources :articles, only: [:index, :show], param: :slug
   resources :screeners, only: [:index]
   resources :saved_screeners, only: %i[index create update destroy]
   namespace :arena, path: "alpha-arena" do
@@ -43,6 +42,7 @@ Rails.application.routes.draw do
       get "indicators/:kind", to: "assets#indicator", as: :indicator, on: :member,
                               constraints: ->(req) { IndicatorConfig::REGISTRY.key?(req.params[:kind]&.to_sym) }
     end
+    resources :articles, only: %i[index show], param: :slug
     get "alpha-arena",       to: "arena#index", as: :alpha_arena
     get "alpha-arena/:slug", to: "arena#show",  as: :alpha_arena_agent
     get "subscription/new",  to: "subscriptions#new", as: :new_subscription
