@@ -135,7 +135,7 @@ end
 - **Helper**: `SeoHelper` (`app/helpers/seo_helper.rb`) — `set_seo(title:, description:, canonical:, noindex:)` sets meta description, canonical, OG, and Twitter Card tags; `json_ld(data)` renders JSON-LD `<script>` blocks
 - **Per-page SEO**: call `set_seo` at the top of each public view; i18n keys under `seo:` in locale files
 - **Layout** (`application.html.erb`): fallback meta description + Organization/WebSite JSON-LD on every page
-- **Sitemap**: `GET /sitemap.xml` → `SitemapsController` → `Sitemaps::DocumentService`, built from `Asset` on a cache miss and held in `Rails.cache` for a day. Never write it under `public/`: deploys replace the container, and a file there would shadow the route
+- **Sitemap**: `GET /sitemap.xml` → `SitemapsController` → `Sitemaps::DocumentService`, built on a cache miss and held in `Rails.cache` for a day. `lastmod` is only ever a real change date (newest price bar, Arena snapshot, article `updated_on`) and is omitted where none exists. Never write it under `public/`: deploys replace the container, and a file there would shadow the route
 - **robots.txt**: `public/robots.txt` blocks `/admin/`, `/users/`, `/subscription`, `/stripe/`, `/cable`, `/up`
 
 ## Hotwire Architecture

@@ -5,36 +5,185 @@ require "rails_helper"
 RSpec.describe Sitemaps::DocumentService do
   subject(:xml) { described_class.call }
 
+  let(:site) { "https://vantage-ledger.com" }
+  let(:ns) { { "s" => "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml" => "http://www.w3.org/1999/xhtml" } }
+  let(:doc) { Nokogiri::XML(xml) }
+  let(:locs) { doc.xpath("//s:loc", ns).map(&:text) }
+
   before do
     create(:stock, symbol: "AAPL", name: "Apple Inc.")
     create(:stock, symbol: "MSFT", name: "Microsoft Corp.")
   end
 
+  def alternates(loc)
+    doc.xpath("//s:url[s:loc='#{loc}']/xhtml:link[@rel='alternate']", ns).to_h { |l| [l["hreflang"], l["href"]] }
+  end
+
   it "includes static pages" do
-    expect(xml).to include("https://vantage-ledger.com/")
-    expect(xml).to include("https://vantage-ledger.com/instruments")
-    expect(xml).to include("https://vantage-ledger.com/investment_simulations")
+    expect(locs).to include("#{site}/", "#{site}/investment_simulations")
+  end
+
+  it "leaves out the instruments index, which is the home page under another URL" do
+    expect(locs).not_to include("#{site}/instruments", "#{site}/fr/instruments")
   end
 
   it "includes asset URLs" do
-    expect(xml).to include("https://vantage-ledger.com/instruments/AAPL")
-    expect(xml).to include("https://vantage-ledger.com/instruments/MSFT")
+    expect(locs).to include("#{site}/instruments/AAPL", "#{site}/instruments/MSFT")
+  end
+
+  it "lists the Alpha Arena leaderboard in both languages" do
+    expect(alternates("#{site}/alpha-arena")).to include("fr" => "#{site}/fr/alpha-arena")
+    expect(alternates("#{site}/fr/alpha-arena")).to include("en" => "#{site}/alpha-arena")
+  end
+
+  it "lists the pages of public, active agents in both languages" do
+    create(:arena_agent, slug: "momentum-day")
+
+    expect(alternates("#{site}/alpha-arena/momentum-day")).to include("fr" => "#{site}/fr/alpha-arena/momentum-day")
+    expect(locs).to include("#{site}/fr/alpha-arena/momentum-day")
+  end
+
+  it "leaves out private and retired agents, whose pages redirect anonymous visitors away" do
+    create(:arena_agent, :private_agent, slug: "my-sandbox")
+    create(:arena_agent, slug: "retired-agent", active: false)
+
+    expect(xml).not_to include("my-sandbox", "retired-agent")
+  end
+
+  it "lists the screener, which has no French URL yet" do
+    expect(locs).to include("#{site}/screeners")
+    expect(locs).not_to include("#{site}/fr/screeners")
+  end
+
+  it "lists every article and the articles index in both languages" do
+    slugs = ArticlesController::ARTICLES.pluck(:slug)
+
+    expect(slugs).to include("investir-en-bourse")
+    ["/articles", *slugs.map { |slug| "/articles/#{slug}" }].each do |path|
+      cluster = { "en" => "#{site}#{path}", "fr" => "#{site}/fr#{path}", "x-default" => "#{site}#{path}" }
+
+      expect(alternates("#{site}#{path}")).to eq(cluster)
+      expect(alternates("#{site}/fr#{path}")).to eq(cluster)
+    end
   end
 
   it "lists the French twin of each localized page with hreflang alternates" do
-    doc = Nokogiri::XML(xml)
-    ns = { "s" => "http://www.sitemaps.org/schemas/sitemap/0.9", "xhtml" => "http://www.w3.org/1999/xhtml" }
-    alternates = lambda do |loc|
-      doc.xpath("//s:url[s:loc='#{loc}']/xhtml:link[@rel='alternate']", ns).to_h { |l| [l["hreflang"], l["href"]] }
-    end
-    cluster = { "en" => "https://vantage-ledger.com/instruments/AAPL",
-                "fr" => "https://vantage-ledger.com/fr/instruments/AAPL",
-                "x-default" => "https://vantage-ledger.com/instruments/AAPL" }
+    cluster = { "en" => "#{site}/instruments/AAPL",
+                "fr" => "#{site}/fr/instruments/AAPL",
+                "x-default" => "#{site}/instruments/AAPL" }
 
-    expect(alternates.call("https://vantage-ledger.com/instruments/AAPL")).to eq(cluster)
-    expect(alternates.call("https://vantage-ledger.com/fr/instruments/AAPL")).to eq(cluster)
-    expect(alternates.call("https://vantage-ledger.com/fr")).to include("en" => "https://vantage-ledger.com/")
-    expect(doc.xpath("//s:url[s:loc='https://vantage-ledger.com/articles']/xhtml:link", ns)).to be_empty
+    expect(alternates("#{site}/instruments/AAPL")).to eq(cluster)
+    expect(alternates("#{site}/fr/instruments/AAPL")).to eq(cluster)
+    expect(alternates("#{site}/fr")).to include("en" => "#{site}/")
+    expect(alternates("#{site}/screeners")).to be_empty
+  end
+
+  describe "lastmod" do
+    include ActiveSupport::Testing::TimeHelpers
+
+    def lastmod(loc)
+      doc.at_xpath("//s:url[s:loc='#{loc}']/s:lastmod", ns)&.text
+    end
+
+    around { |example| travel_to(Date.new(2026, 11, 1)) { example.run } }
+
+    context "with price history" do
+      before do
+        create(:stock_value, asset: Asset.find_by!(symbol: "AAPL"), date: Date.new(2026, 10, 29))
+        create(:stock_value, asset: Asset.find_by!(symbol: "AAPL"), date: Date.new(2026, 10, 30))
+        create(:stock_value, asset: Asset.find_by!(symbol: "MSFT"), date: Date.new(2026, 8, 24))
+      end
+
+      it "dates an instrument by its newest price bar rather than its last sync" do
+        Asset.find_by!(symbol: "AAPL").update!(last_synced_at: Time.current)
+
+        expect(lastmod("#{site}/instruments/AAPL")).to eq("2026-10-30")
+        expect(lastmod("#{site}/fr/instruments/AAPL")).to eq("2026-10-30")
+        expect(lastmod("#{site}/instruments/MSFT")).to eq("2026-08-24")
+      end
+
+      it "dates the home page by the newest price bar of any instrument" do
+        expect(lastmod("#{site}/")).to eq("2026-10-30")
+        expect(lastmod("#{site}/fr")).to eq("2026-10-30")
+      end
+    end
+
+    it "omits the date of an instrument with no price bars" do
+      expect(locs).to include("#{site}/instruments/AAPL")
+      expect(lastmod("#{site}/instruments/AAPL")).to be_nil
+    end
+
+    context "with no price bars anywhere" do
+      it "omits the date of the home page" do
+        expect(lastmod("#{site}/")).to be_nil
+      end
+    end
+
+    context "with Arena snapshots" do
+      let(:active) { create(:arena_agent, slug: "active-agent") }
+      let(:idle) { create(:arena_agent, slug: "idle-agent") }
+
+      before do
+        create(:arena_snapshot, round: create(:arena_round, agent: active), date: Date.new(2026, 10, 31))
+        create(:arena_snapshot, round: create(:arena_round, agent: idle), date: Date.new(2026, 10, 2))
+        create(:arena_agent, slug: "new-agent")
+        create(:arena_snapshot, round: create(:arena_round, agent: create(:arena_agent, :private_agent)),
+                                date: Date.new(2026, 11, 1))
+      end
+
+      it "dates an agent page by its newest changed snapshot" do
+        expect(lastmod("#{site}/alpha-arena/active-agent")).to eq("2026-10-31")
+        expect(lastmod("#{site}/fr/alpha-arena/idle-agent")).to eq("2026-10-02")
+      end
+
+      it "ignores snapshots that repeat the previous value, as they do on a closed market" do
+        round = create(:arena_round, agent: create(:arena_agent, slug: "stock-agent"))
+        create(:arena_snapshot, round:, date: Date.new(2026, 10, 29), total_value: 100_000)
+        create(:arena_snapshot, round:, date: Date.new(2026, 10, 30), total_value: 101_000)
+        create(:arena_snapshot, round:, date: Date.new(2026, 10, 31), total_value: 101_000)
+        create(:arena_snapshot, round:, date: Date.new(2026, 11, 1), total_value: 101_000)
+
+        expect(lastmod("#{site}/alpha-arena/stock-agent")).to eq("2026-10-30")
+      end
+
+      it "counts the first snapshot of a new round as a change, even at the same value" do
+        agent = create(:arena_agent, slug: "new-round-agent")
+        create(:arena_snapshot, round: create(:arena_round, :settled, agent:), date: Date.new(2026, 10, 9))
+        create(:arena_snapshot, round: create(:arena_round, agent:), date: Date.new(2026, 10, 12))
+
+        expect(lastmod("#{site}/alpha-arena/new-round-agent")).to eq("2026-10-12")
+      end
+
+      it "omits the date of an agent with no snapshot" do
+        expect(locs).to include("#{site}/alpha-arena/new-agent")
+        expect(lastmod("#{site}/alpha-arena/new-agent")).to be_nil
+      end
+
+      it "dates the leaderboard by the newest change of a listed agent" do
+        expect(lastmod("#{site}/alpha-arena")).to eq("2026-10-31")
+      end
+    end
+
+    context "with articles edited on different days" do
+      before do
+        stub_const("ArticlesController::ARTICLES", [{ slug: "older", updated_on: Date.new(2026, 3, 18) },
+                                                    { slug: "newer", updated_on: Date.new(2026, 5, 2) }])
+      end
+
+      it "dates each article by its last edit" do
+        expect(lastmod("#{site}/articles/older")).to eq("2026-03-18")
+        expect(lastmod("#{site}/fr/articles/newer")).to eq("2026-05-02")
+      end
+
+      it "dates the articles index by its newest article" do
+        expect(lastmod("#{site}/articles")).to eq("2026-05-02")
+      end
+    end
+
+    it "omits the date of pages with no recorded change history" do
+      expect(lastmod("#{site}/investment_simulations")).to be_nil
+      expect(lastmod("#{site}/screeners")).to be_nil
+    end
   end
 
   it "generates valid XML with urlset root" do

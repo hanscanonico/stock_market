@@ -49,13 +49,10 @@ RSpec.describe "Articles", type: :system do
       expect(page).to have_link(I18n.t("articles.show.back"), href: articles_path)
     end
 
-    context "with a French browser" do
-      it "renders the back link in French" do
-        page.driver.header("Accept-Language", "fr-FR,fr;q=0.9")
-        visit article_path("investir-en-bourse")
+    it "renders the French article with a back link to the French index" do
+      visit "/fr/articles/investir-en-bourse"
 
-        expect(page).to have_link("← Retour aux articles", href: articles_path)
-      end
+      expect(page).to have_link("← Retour aux articles", href: "/fr/articles")
     end
   end
 end
