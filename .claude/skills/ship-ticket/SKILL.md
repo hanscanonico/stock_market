@@ -70,11 +70,11 @@ Done when the latest verdict is approve.
 
 ## 8. Babysit CI
 
-Poll in the foreground with a 600000 ms Bash timeout, and repeat the call until the state starts with `completed`. CI takes 2 to 4 minutes.
+Run this poll and repeat it until the state starts with `completed`. CI takes 2 to 4 minutes. Each call stays under the 120-second Bash default, because a command moved to the background leaves the session idle and an idle VM pauses.
 
 ```sh
 sha=$(git rev-parse HEAD)
-for i in $(seq 1 55); do
+for i in $(seq 1 9); do
   state=$(gh api "repos/hanscanonico/stock_market/actions/runs?head_sha=$sha&event=pull_request" \
     --jq '[.workflow_runs[] | select(.name == "CI")][0] | "\(.status) \(.conclusion) \(.id)"')
   case "$state" in "completed "*) break ;; esac
