@@ -3,7 +3,7 @@
 <% elsif @selected_category != "all" %>
   <% set_seo(title: t("seo.instruments.title"), description: t("seo.instruments.description"), canonical: root_url) %>
 <% else %>
-  <% set_seo(title: t("seo.homepage.title"), description: t("seo.homepage.description"), canonical: root_url) %>
+  <% set_seo(title: t("seo.homepage.title"), description: t("seo.homepage.description"), canonical: @listing_canonical) %>
 <% end %>
 
 <%= render "shared/masthead", market: t("homepage.market_status", default: nil) %>
