@@ -6,7 +6,7 @@ en:
       description: "Get an email when a US stock meets your conditions: RSI, MACD, moving averages and more. Alerts and screens on daily closing prices."
     instruments:
       title: "Financial Instruments"
-      description: "Browse stocks, crypto, indices, forex, commodities, bonds with live prices."
+      description: "Browse stocks, crypto, indices, forex, commodities, bonds with prices updated daily."
     asset:
       title: "%{name} (%{symbol}) - Price & Chart"
       description: "%{name} (%{symbol}) price chart, historical data, and statistics."
@@ -14,14 +14,14 @@ en:
       title: "Investment Simulation"
       description: "Simulate dollar-cost averaging on stocks, crypto, and more."
     asset_intro:
-      stock: "%{name} (%{symbol}) — real-time price, historical chart, and key statistics for this stock."
-      crypto: "%{name} (%{symbol}) — live price, historical chart, and performance data for this cryptocurrency."
+      stock: "%{name} (%{symbol}) — end-of-day price, historical chart, and key statistics for this stock."
+      crypto: "%{name} (%{symbol}) — daily price, historical chart, and performance data for this cryptocurrency."
       index: "%{name} (%{symbol}) — track this market index with historical data and performance charts."
-      foreign_exchange: "%{name} (%{symbol}) — live exchange rate, historical chart, and statistics for this currency pair."
-      commodity: "%{name} (%{symbol}) — current price, historical chart, and market data for this commodity."
+      foreign_exchange: "%{name} (%{symbol}) — daily exchange rate, historical chart, and statistics for this currency pair."
+      commodity: "%{name} (%{symbol}) — daily price, historical chart, and market data for this commodity."
       bond: "%{name} (%{symbol}) — yield, historical data, and performance chart for this bond."
-      interest_rate: "%{name} (%{symbol}) — current rate, historical trend, and chart for this interest rate."
-      etf: "%{name} (%{symbol}) — live price, historical performance, and data for this ETF."
+      interest_rate: "%{name} (%{symbol}) — rate updated daily, historical trend, and chart for this interest rate."
+      etf: "%{name} (%{symbol}) — end-of-day price, historical performance, and data for this ETF."
     simulation_intro: "Simulate a dollar-cost averaging (DCA) strategy on any asset. Enter your monthly amount and period to see projected growth based on real historical data."
     articles:
       index:
