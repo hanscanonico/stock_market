@@ -70,7 +70,7 @@ Rails.application.routes.draw do
         post :sync_single
       end
     end
-    resources :users, only: [:index, :update]
+    resources :users, only: %i[index update destroy]
     resources :sync_runs, only: %i[index show]
     root to: "assets#index"
   end

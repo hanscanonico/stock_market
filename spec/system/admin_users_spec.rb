@@ -1,0 +1,64 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Admin users", type: :system, js: true do
+  let(:admin) { create(:user, role: "admin") }
+
+  before do
+    login_as(admin, scope: :user)
+    visit root_path
+    page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+  end
+
+  it "deletes a user after a confirmation naming their email, without reloading the page" do
+    create(:user, email: "keeper@example.com")
+    doomed = create(:user, email: "doomed@example.com")
+    visit admin_users_path
+    page.execute_script("window.unreloaded = true")
+
+    within("#admin_users_stats") { expect(page).to have_css(".stat-value", text: "3") }
+
+    message = accept_confirm do
+      within("#user_row_#{doomed.id}") { click_button I18n.t("admin.users.index.table.delete") }
+    end
+
+    expect(message).to include("doomed@example.com")
+    expect(page).to have_css(".toast-success", text: I18n.t("flash.admin.user_deleted", email: "doomed@example.com"))
+    expect(page).to have_no_css("#user_row_#{doomed.id}")
+    expect(page).to have_css("tr", text: "keeper@example.com")
+    within("#admin_users_stats") { expect(page).to have_css(".stat-value", text: "2") }
+    expect(page.evaluate_script("window.unreloaded")).to be(true)
+  end
+
+  context "with a user on a live subscription" do
+    it "keeps the row and explains why" do
+      subscriber = create(:user, :with_stripe, email: "payer@example.com")
+      visit admin_users_path
+
+      accept_confirm do
+        within("#user_row_#{subscriber.id}") { click_button I18n.t("admin.users.index.table.delete") }
+      end
+
+      expect(page).to have_css(
+        ".toast-error",
+        text: I18n.t("flash.admin.user_delete_subscription_active", email: "payer@example.com")
+      )
+      expect(page).to have_css("#user_row_#{subscriber.id}")
+    end
+  end
+
+  context "with the user declining the confirmation" do
+    it "keeps the user" do
+      survivor = create(:user, email: "survivor@example.com")
+      visit admin_users_path
+
+      dismiss_confirm do
+        within("#user_row_#{survivor.id}") { click_button I18n.t("admin.users.index.table.delete") }
+      end
+
+      expect(page).to have_css("#user_row_#{survivor.id}")
+      expect(User.exists?(survivor.id)).to be(true)
+    end
+  end
+end

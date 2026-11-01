@@ -2,13 +2,11 @@
 
 module Admin
   class UsersController < Admin::BaseController
-    before_action :set_user, only: [:update]
+    before_action :set_user, only: [:update, :destroy]
 
     def index
       @pagy, @users = pagy(User.excluding(current_user).order(created_at: :desc))
-      @total_users = User.count
-      @pro_users = User.pro.count
-      @admin_users = User.admin.count
+      @stats = user_stats
     end
 
     def update
@@ -19,7 +17,33 @@ module Admin
       end
     end
 
+    def destroy
+      return render_error_toast("flash.admin.user_delete_subscription_active") if @user.stripe_active?
+
+      @user.destroy!
+      render turbo_stream: [
+        turbo_stream.remove("user_row_#{@user.id}"),
+        turbo_stream.replace("admin_users_stats", partial: "admin/users/stats", locals: { stats: user_stats }),
+        toast(t("flash.admin.user_deleted", email: @user.email), "success")
+      ]
+    rescue ActiveRecord::RecordNotDestroyed, ActiveRecord::InvalidForeignKey => e
+      Rails.error.report(e, handled: true)
+      render_error_toast("flash.admin.user_delete_failed")
+    end
+
     private
+
+    def user_stats
+      { total: User.count, pro: User.pro.count, admin: User.admin.count }
+    end
+
+    def render_error_toast(key)
+      render turbo_stream: toast(t(key, email: @user.email), "error")
+    end
+
+    def toast(message, type)
+      turbo_stream.append("toast_container", partial: "shared/toast", locals: { message:, type: })
+    end
 
     def set_user
       @user = User.excluding(current_user).find(params[:id])

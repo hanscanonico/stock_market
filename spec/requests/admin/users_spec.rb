@@ -1,0 +1,147 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Admin::Users", type: :request do
+  let(:admin) { create(:user, role: "admin") }
+  let!(:target) { create(:user, email: "throwaway@example.com") }
+
+  describe "DELETE /admin/users/:id" do
+    context "with an admin signed in" do
+      before { sign_in admin }
+
+      it "deletes the user and removes their row" do
+        delete admin_user_path(target), as: :turbo_stream
+
+        expect(User.exists?(target.id)).to be(false)
+        expect(response.body).to include(%(action="remove" target="user_row_#{target.id}"))
+        expect(response.body).to include(I18n.t("flash.admin.user_deleted", email: "throwaway@example.com"))
+      end
+
+      it "deletes the user's screener usage, watchlist, alerts, screeners, preferences and agents" do
+        create(:screener_usage, user: target)
+        create(:watchlist_item, user: target)
+        create(:indicator_alert, user: target)
+        create(:saved_screener, user: target)
+        create(:user_chart_preference, user: target)
+        UserLayoutPreference.create!(user: target, block_order: UserLayoutPreference::DEFAULT_BLOCK_ORDER)
+        create(:arena_round, agent: create(:arena_agent, :private_agent, user: target))
+
+        delete admin_user_path(target), as: :turbo_stream
+
+        expect(User.exists?(target.id)).to be(false)
+        [ScreenerUsage, WatchlistItem, IndicatorAlert, SavedScreener, UserChartPreference,
+         UserLayoutPreference, Arena::Agent].each do |model|
+          expect(model.where(user_id: target.id)).to be_empty, "#{model} rows survived"
+        end
+        expect(Arena::Round.count).to eq(0)
+      end
+
+      %w[active trialing past_due].each do |status|
+        context "with a #{status} subscription" do
+          before { target.update!(stripe_subscription_id: "sub_live", subscription_status: status, plan: "pro") }
+
+          it "keeps the user and their row, and explains why" do
+            delete admin_user_path(target), as: :turbo_stream
+
+            expect(User.exists?(target.id)).to be(true)
+            expect(response.body).not_to include(%(action="remove"))
+            expect(response.body).to include("toast-error")
+            expect(response.body).to include(
+              I18n.t("flash.admin.user_delete_subscription_active", email: "throwaway@example.com")
+            )
+          end
+        end
+      end
+
+      context "with a row the database still ties to the user" do
+        before do
+          ActiveRecord::Base.connection.execute(<<~SQL.squish)
+            CREATE TABLE orphan_refs (user_id bigint NOT NULL REFERENCES users(id));
+            INSERT INTO orphan_refs (user_id) VALUES (#{target.id});
+          SQL
+        end
+
+        it "keeps the user and their row, and shows an error toast" do
+          create(:watchlist_item, user: target)
+
+          delete admin_user_path(target), as: :turbo_stream
+
+          expect(response).to have_http_status(:ok)
+          expect(User.exists?(target.id)).to be(true)
+          expect(target.watchlist_items.count).to eq(1)
+          expect(response.body).not_to include(%(action="remove"))
+          expect(response.body).to include("toast-error")
+          expect(response.body).to include(I18n.t("flash.admin.user_delete_failed", email: "throwaway@example.com"))
+        end
+      end
+
+      it "leaves the Arena leaderboard and a rival's past rounds rendering" do
+        rival = create(:arena_agent, name: "House Rival", slug: "house-rival")
+        mine = create(:arena_agent, :owned, user: target, name: "Deleted Contender")
+        create(:arena_round, :settled, agent: mine, started_on: 2.days.ago, ends_on: 2.days.ago, rank: 1)
+        create(:arena_round, :settled, agent: rival, started_on: 2.days.ago, ends_on: 2.days.ago, rank: 2)
+        create(:arena_round, agent: rival)
+
+        delete admin_user_path(target), as: :turbo_stream
+        get alpha_arena_path
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("House Rival")
+        expect(response.body).not_to include("Deleted Contender")
+
+        get alpha_arena_agent_path("house-rival")
+
+        expect(response).to have_http_status(:ok)
+      end
+
+      it "refreshes the Total, Pro and Admin counts" do
+        create(:user, :pro)
+        create(:user, role: "admin")
+        target.update!(plan: "pro")
+
+        delete admin_user_path(target), as: :turbo_stream
+
+        stats = Nokogiri::HTML(response.body).at_css('turbo-stream[action="replace"][target="admin_users_stats"] template')
+        expect(stats.css(".stat-value").map { |node| node.text.strip }).to eq(%w[3 1 2])
+      end
+
+      it "refuses to delete the signed-in admin" do
+        delete admin_user_path(admin), as: :turbo_stream
+
+        expect(response).to have_http_status(:not_found)
+        expect(User.exists?(admin.id)).to be(true)
+      end
+
+      context "with a canceled subscription" do
+        before { target.update!(stripe_subscription_id: nil, subscription_status: "canceled") }
+
+        it "deletes the user" do
+          delete admin_user_path(target), as: :turbo_stream
+
+          expect(User.exists?(target.id)).to be(false)
+        end
+      end
+    end
+
+    context "with a non-admin signed in" do
+      before { sign_in create(:user) }
+
+      it "redirects without deleting anyone" do
+        delete admin_user_path(target), as: :turbo_stream
+
+        expect(response).to redirect_to(root_path)
+        expect(User.exists?(target.id)).to be(true)
+      end
+    end
+
+    context "with nobody signed in" do
+      it "keeps the user" do
+        delete admin_user_path(target), as: :turbo_stream
+
+        expect(response).to redirect_to(new_user_session_path)
+        expect(User.exists?(target.id)).to be(true)
+      end
+    end
+  end
+end
