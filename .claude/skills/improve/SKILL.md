@@ -6,7 +6,7 @@ description: Orchestrate repo improvements through Opus subagents — scout task
 # /improve — delegated improvement pipeline
 
 The session model (often Fable) is the ORCHESTRATOR: it never implements. Coding, review,
-research and QA go to Opus subagents at medium effort. Main-loop work is only: choosing
+research and QA go to Opus subagents. Main-loop work is only: choosing
 tasks, launching workflows, reading structured verdicts, merging, cleanup, and summaries.
 
 ## Loop
@@ -24,7 +24,7 @@ tasks, launching workflows, reading structured verdicts, merging, cleanup, and s
 3. **Batch.** `Workflow({ name: 'improve', args: { tasks: [{slug, task, reviewNote}...] } })`
    — 4–6 tasks per batch. Each task becomes one PR by an `implementer` agent,
    adversarially reviewed in the same worktree by a `reviewer` agent (both in
-   `.claude/agents/`, Opus at medium effort). Each worktree gets its own test DB through
+   `.claude/agents/`, on Opus). Each worktree gets its own test DB through
    `TEST_ENV_NUMBER`, so batches run in parallel safely.
 4. **Merge.** Read verdicts from the workflow journal. **Merge only if the user has
    authorized merging** (e.g. "merge it yourself"); otherwise leave PRs open. Merge

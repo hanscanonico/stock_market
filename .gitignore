@@ -64,5 +64,6 @@ __pycache__/
 /.agents/
 /.claude/skills/*
 !/.claude/skills/improve/
+!/.claude/skills/ship-ticket/
 /.claude/worktrees/
 /skills-lock.json
