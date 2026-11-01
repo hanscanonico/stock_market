@@ -9,6 +9,7 @@ export default class extends Controller {
       this.loadAnalytics()
       this.loadPostHog()
     } else {
+      this.#clearConsentForServer()
       this.bannerTarget.removeAttribute("hidden")
       this.overlayTarget.removeAttribute("hidden")
     }
@@ -49,6 +50,10 @@ export default class extends Controller {
   #shareConsentWithServer() {
     const secure = location.protocol === "https:" ? "; secure" : ""
     document.cookie = `cookie_consent=accepted; path=/; max-age=31536000; samesite=lax${secure}`
+  }
+
+  #clearConsentForServer() {
+    document.cookie = "cookie_consent=; path=/; max-age=0; samesite=lax"
   }
 
   // Dynamic import so a blocked CDN fetch can't stop this controller from

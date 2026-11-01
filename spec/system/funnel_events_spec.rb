@@ -3,7 +3,7 @@
 require "rails_helper"
 require "net/http"
 
-# The events a test signup sends, in order, up to the point each leaves for PostHog.
+# Stops at Funnel::CaptureService; capture_service_spec covers what goes over the wire.
 RSpec.describe "Funnel events", type: :system, js: true do
   fake_posthog = <<~JS
     window.__posthogIdentified = []

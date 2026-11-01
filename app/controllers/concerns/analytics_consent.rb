@@ -21,6 +21,7 @@ module AnalyticsConsent
   def record_analytics_consent(user)
     return if !analytics_accepted? || user.analytics_consented_at?
 
+    # update_column: recording consent must not depend on the rest of the record being valid.
     user.update_column(:analytics_consented_at, Time.current)
   end
 

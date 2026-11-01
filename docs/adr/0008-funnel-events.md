@@ -19,17 +19,19 @@ Consent, however, lived only in the browser's `localStorage`, which the server c
 
 - **All six events go through `Funnel::TrackService`.** It refuses names outside its list, so
   a typo cannot start a new event in PostHog. `FunnelEventJob` delivers them over PostHog's
-  capture API, using `Net::HTTP` rather than a gem.
+  capture API, using `Net::HTTP` rather than a gem. `subscription_started` marks the start
+  only, so renewals are not reported and its `revenue` understates revenue after month one.
 - **Consent is mirrored, then stored.** `cookie_consent_controller.js` copies the browser's
-  answer into a `cookie_consent` cookie. `AnalyticsConsent` stamps
-  `users.analytics_consented_at` the first time a request from that user carries it. An event
-  is sent only if the stamp is set, which is what lets a webhook honour the consent.
+  answer into a `cookie_consent` cookie, and removes it once `localStorage` no longer says yes.
+  `AnalyticsConsent` stamps `users.analytics_consented_at` the first time a request from that
+  user carries it. An event is sent only if the stamp is set, which is what lets a webhook
+  honour the consent.
 - **Events fire after commit, with a fixed timestamp and uuid.** A rollback sends nothing,
   including a Stripe event that will be retried. A retried delivery keeps its uuid, and a job
   that runs late keeps its place in the funnel. PostHog's `distinct_id` is the user's id, the
   same one the browser passes to `identify`.
-- **Analytics never breaks the action it decorates.** A failure to enqueue is reported to
-  Sentry and the request carries on.
+- **Analytics never breaks the action it decorates.** A failure to enqueue or to claim the
+  activation is reported to Sentry and the request carries on.
 - **Activation fires once**, guarded by `users.activated_at` and a row lock. The migration
   backfilled that column, so existing users do not report an activation that happened long ago.
 - **A paywall view is counted by the server, so links opt out of Turbo's hover prefetch.** A
@@ -41,7 +43,10 @@ Consent, however, lived only in the browser's `localStorage`, which the server c
 
 - Anonymous visitors are not in the funnel. It starts at signup; pageviews cover what comes
   before.
-- An event is lost if consent arrives after it. That is the point of the gate.
+- An event is lost if consent arrives after it. That is the point of the gate. Activation is
+  still stamped, so a user who consents later never reports it.
+- Consent belongs to the browser, as it always has, while the stamp belongs to the user. On a
+  shared browser, one person's acceptance also stamps the next account to sign in there.
 - **Consent can only be granted today, because the banner has no refusal.** When STO-53 adds
   refuse and withdraw, it must set the cookie to another value and clear
   `analytics_consented_at`, or server-side events will outlive the withdrawal.
