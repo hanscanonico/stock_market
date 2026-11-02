@@ -3,6 +3,10 @@
 require "rails_helper"
 
 RSpec.describe Arena::LeaderboardPage do
+  def page_for(user)
+    described_class.build(params: {}, viewer: user, ability: Ability.new(user))
+  end
+
   describe "#selected_horizon" do
     it "defaults to the day horizon" do
       expect(described_class.build(params: {}).selected_horizon).to eq("day")
@@ -14,10 +18,6 @@ RSpec.describe Arena::LeaderboardPage do
   end
 
   describe "#show_my_agents?" do
-    def page_for(user)
-      described_class.build(params: {}, viewer: user, ability: Ability.new(user))
-    end
-
     it "hides the link from guests" do
       expect(page_for(nil).show_my_agents?).to be(false)
     end
@@ -40,15 +40,11 @@ RSpec.describe Arena::LeaderboardPage do
 
   describe "#can_create_agent?" do
     it "is false for a free user" do
-      user = create(:user)
-
-      expect(described_class.build(params: {}, viewer: user, ability: Ability.new(user)).can_create_agent?).to be(false)
+      expect(page_for(create(:user)).can_create_agent?).to be(false)
     end
 
     it "is true for a pro user" do
-      user = create(:user, :pro)
-
-      expect(described_class.build(params: {}, viewer: user, ability: Ability.new(user)).can_create_agent?).to be(true)
+      expect(page_for(create(:user, :pro)).can_create_agent?).to be(true)
     end
   end
 

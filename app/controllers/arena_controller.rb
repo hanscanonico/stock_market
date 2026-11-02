@@ -3,8 +3,9 @@
 # Alpha Arena — public, read-only competition leaderboard and agent detail.
 class ArenaController < ApplicationController
   def index
-    @leaderboard = Arena::LeaderboardPage.build(params: params.permit(:horizon), viewer: current_user,
-                                                ability: current_ability)
+    @leaderboard = Arena::LeaderboardPage.build(
+      params: params.permit(:horizon), viewer: current_user, ability: current_ability
+    )
   end
 
   def show
