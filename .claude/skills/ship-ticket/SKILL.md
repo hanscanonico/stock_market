@@ -94,7 +94,7 @@ Done when the CI run for `HEAD` is `completed success` and `behind_by` is 0.
 
 ## 9. Merge
 
-Write what and why, a few lines, to `/tmp/merge_message.txt`. Then run this as its own Bash call in exactly this form, because the routine's permission rule matches it:
+Write what and why, a few lines, to `/tmp/merge_message.txt`. Then run this as its own Bash call in exactly this form, which is what the routine's merge permission covers:
 
 ```sh
 gh api -X PUT repos/hanscanonico/stock_market/pulls/<n>/merge -f merge_method=squash -f sha=<HEAD> -f commit_title='<PR title> (#<n>)' -F commit_message=@/tmp/merge_message.txt --jq .sha
