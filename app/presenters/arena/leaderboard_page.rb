@@ -4,12 +4,24 @@ module Arena
   class LeaderboardPage
     HORIZONS = Arena::Agent::HORIZONS
 
-    def self.build(params:)
-      new(params: params)
+    def self.build(params:, viewer: nil, ability: Ability.new(viewer))
+      new(params: params, viewer: viewer, ability: ability)
     end
 
-    def initialize(params:)
+    def initialize(params:, viewer:, ability:)
       @params = params
+      @viewer = viewer
+      @ability = ability
+    end
+
+    def can_create_agent?
+      @ability.can?(:create, Arena::Agent)
+    end
+
+    def show_my_agents?
+      return false unless @viewer
+
+      can_create_agent? || @viewer.arena_agents.exists?
     end
 
     def horizons

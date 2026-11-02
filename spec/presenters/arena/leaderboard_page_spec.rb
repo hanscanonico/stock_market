@@ -13,6 +13,45 @@ RSpec.describe Arena::LeaderboardPage do
     end
   end
 
+  describe "#show_my_agents?" do
+    def page_for(user)
+      described_class.build(params: {}, viewer: user, ability: Ability.new(user))
+    end
+
+    it "hides the link from guests" do
+      expect(page_for(nil).show_my_agents?).to be(false)
+    end
+
+    it "hides the link from a free user without agents" do
+      expect(page_for(create(:user)).show_my_agents?).to be(false)
+    end
+
+    it "shows the link to a free user who still owns an agent" do
+      owner = create(:user)
+      create(:arena_agent, user: owner)
+
+      expect(page_for(owner).show_my_agents?).to be(true)
+    end
+
+    it "shows the link to a pro user" do
+      expect(page_for(create(:user, :pro)).show_my_agents?).to be(true)
+    end
+  end
+
+  describe "#can_create_agent?" do
+    it "is false for a free user" do
+      user = create(:user)
+
+      expect(described_class.build(params: {}, viewer: user, ability: Ability.new(user)).can_create_agent?).to be(false)
+    end
+
+    it "is true for a pro user" do
+      user = create(:user, :pro)
+
+      expect(described_class.build(params: {}, viewer: user, ability: Ability.new(user)).can_create_agent?).to be(true)
+    end
+  end
+
   describe "#rows" do
     it "ranks agents of the selected horizon by live unrealized return" do
       winner = create(:arena_agent, horizon: "day", name: "Winner")
