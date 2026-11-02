@@ -4,20 +4,7 @@
     <h1><%= t("admin.users.index.heading") %></h1>
   </div>
   <%= render "admin/shared/admin_tabs" %>
-  <div class="admin-users-stats">
-    <div class="admin-stat-card">
-      <div class="stat-value"><%= @total_users %></div>
-      <div class="stat-label"><%= t("admin.users.index.stats.total_users") %></div>
-    </div>
-    <div class="admin-stat-card">
-      <div class="stat-value"><%= @pro_users %></div>
-      <div class="stat-label"><%= t("admin.users.index.stats.pro_users") %></div>
-    </div>
-    <div class="admin-stat-card">
-      <div class="stat-value"><%= @admin_users %></div>
-      <div class="stat-label"><%= t("admin.users.index.stats.admin_users") %></div>
-    </div>
-  </div>
+  <%= render "stats", stats: @stats %>
   <div class="admin-stocks-table">
     <table>
       <thead>
@@ -27,6 +14,7 @@
           <th><%= t("admin.users.index.table.role") %></th>
           <th><%= t("admin.users.index.table.confirmed") %></th>
           <th><%= t("admin.users.index.table.created_at") %></th>
+          <th><%= t("admin.users.index.table.actions") %></th>
         </tr>
       </thead>
       <tbody>
