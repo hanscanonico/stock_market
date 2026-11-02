@@ -7,21 +7,24 @@ RSpec.describe "Alpha Arena — user agents", type: :system do
   let(:free) { create(:user) }
 
   describe "the create entry point" do
-    it "shows a sign-up prompt to guests" do
+    it "keeps the Pro prompt off the leaderboard for guests" do
       driven_by(:rack_test)
       visit alpha_arena_path
 
-      expect(page).to have_text(I18n.t("gates.arena_agent_signup"))
+      expect(page).to have_no_link(I18n.t("gates.upgrade_link"))
+      expect(page).to have_no_css(".gate-notice")
       expect(page).to have_no_link(I18n.t("arena.cta.button"))
     end
 
-    it "shows an upgrade prompt to free users" do
+    it "keeps the Pro prompt off the leaderboard for free users" do
       driven_by(:rack_test)
       login_as(free, scope: :user)
       visit alpha_arena_path
 
-      expect(page).to have_text(I18n.t("gates.arena_agent_upgrade"))
+      expect(page).to have_no_link(I18n.t("gates.upgrade_link"))
+      expect(page).to have_no_css(".gate-notice")
       expect(page).to have_no_link(I18n.t("arena.cta.button"))
+      expect(page).to have_link(I18n.t("arena.cta.my_agents"), href: arena_agents_path)
     end
 
     it "shows the create button to pro users" do

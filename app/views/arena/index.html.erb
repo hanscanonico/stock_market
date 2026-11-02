@@ -18,14 +18,6 @@
     </div>
   </div>
 
-  <% unless can?(:create, Arena::Agent) %>
-    <div class="mb-6">
-      <%= render "shared/gate_notice",
-                 type: user_signed_in? ? :upgrade : :signup,
-                 message: t(user_signed_in? ? "gates.arena_agent_upgrade" : "gates.arena_agent_signup") %>
-    </div>
-  <% end %>
-
   <%= turbo_frame_tag "arena_leaderboard" do %>
     <%= render "leaderboard", leaderboard: @leaderboard %>
   <% end %>
