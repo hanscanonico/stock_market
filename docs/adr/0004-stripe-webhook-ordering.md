@@ -47,7 +47,7 @@ commit had already gone red.
   executions rather than be retried into silence. ADR-0001 records why
   `ApplicationJob` alone (`ActiveRecord::Deadlocked`) was not enough.
 - **Deploy is gated on CI for the same commit.** The deploy job moved into
-  `ci.yml` behind `needs: [scan_ruby, scan_js, lint, test, coverage]` and an
+  `ci.yml` behind `needs: [checks, test, coverage]` and an
   `if` guard for push-to-`master`. `needs` was chosen over a `workflow_run`
   trigger because it is inherently tied to the same commit SHA, avoiding
   `workflow_run`'s default-branch-checkout gotcha.
