@@ -17,6 +17,8 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      RUBOCOP_CACHE_ROOT: tmp/lint-cache
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -28,13 +30,23 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
+      # Both linters key each result on the file's content. erb_lint's key omits
+      # RuboCop's version, config and custom cops, so this key covers them.
+      - name: Restore lint caches
+        id: lint-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: tmp/lint-cache
+          key: lint-${{ hashFiles('.ruby-version', 'Gemfile.lock', '.rubocop.yml', '.erb_lint.yml', 'lib/rubocop/**') }}-${{ github.sha }}
+          restore-keys: lint-${{ hashFiles('.ruby-version', 'Gemfile.lock', '.rubocop.yml', '.erb_lint.yml', 'lib/rubocop/**') }}-
+
       - name: Lint code for consistent style
         run: bin/rubocop -f github
 
       # The checks below still run after an earlier one fails, so a push reports every failure at once.
       - name: Lint ERB templates
         if: ${{ !cancelled() && steps.ruby.outcome == 'success' }}
-        run: bin/erb_lint --lint-all
+        run: bin/erb_lint --lint-all --cache --cache-dir tmp/lint-cache/erb_lint
 
       - name: Scan for common Rails security vulnerabilities using static analysis
         if: ${{ !cancelled() && steps.ruby.outcome == 'success' }}
@@ -52,6 +64,13 @@ jobs:
       - name: Vendored JS matches package.json
         if: ${{ !cancelled() && steps.ruby.outcome == 'success' }}
         run: ruby bin/vendor_js check
+
+      - name: Save lint caches
+        if: ${{ !cancelled() && steps.ruby.outcome == 'success' && steps.lint-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v6
+        with:
+          path: tmp/lint-cache
+          key: ${{ steps.lint-cache.outputs.cache-primary-key }}
 
   test:
     runs-on: ubuntu-latest
