@@ -72,9 +72,7 @@ RSpec.describe Admin::UsersController, type: :controller do
         create(:user, plan: :pro)
         create(:user, plan: :free)
         get :index
-        expect(assigns(:pro_users)).to eq(2)
-        expect(assigns(:total_users)).to eq(User.count)
-        expect(assigns(:admin_users)).to eq(User.where(role: :admin).count)
+        expect(assigns(:stats)).to eq(total: 4, pro: 2, admin: 1)
       end
 
       it "returns users ordered newest first" do

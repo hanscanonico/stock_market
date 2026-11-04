@@ -17,6 +17,12 @@ class ApplicationController < ActionController::Base
 
   private
 
+  # client_limit makes Pagy write items= into every pager link, and robots.txt blocks items=.
+  def pagy(*, **options)
+    options[:client_limit] = nil unless params.key?(Pagy::OPTIONS[:limit_key])
+    super
+  end
+
   def set_sentry_user
     return unless Sentry.initialized?
 

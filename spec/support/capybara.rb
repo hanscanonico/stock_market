@@ -12,7 +12,7 @@ Capybara.register_driver :selenium_chrome_headless do |app|
   options.add_argument("--window-size=1400,900")
   options.add_argument("--lang=en")
   options.add_preference("intl.accept_languages", "en-US,en")
-  # After a real password submit, Chrome's save and leak prompts swallow all later input to the page.
+  # After a form sign-in, Chrome's save and leak prompts swallow later input, even the next example's first click.
   options.add_preference("credentials_enable_service", false)
   options.add_preference("profile.password_manager_enabled", false)
   options.add_preference("profile.password_manager_leak_detection", false)

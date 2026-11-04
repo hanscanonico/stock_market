@@ -92,7 +92,8 @@ RSpec.describe "Asset Show Category Filter", type: :feature, js: true do
     it "preserves the selection within the new category, resets it once filtered out", :aggregate_failures do
       visit_stock_show
 
-      select "Microsoft Corp.", from: "compare_with"
+      find(".ts-control").click
+      find(".ts-dropdown .option", text: "Microsoft Corp.").click
 
       click_button "Stocks"
       expect(page).to have_selector("select.compare-select option", text: "Microsoft Corp.")

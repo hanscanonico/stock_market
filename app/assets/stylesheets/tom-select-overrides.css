@@ -55,3 +55,14 @@
   background-color: var(--paper-warm);
   color: var(--ink);
 }
+
+/* Tom Select's .spinner would stack its ring on the design system's. */
+.ts-wrapper .ts-dropdown .spinner {
+  width: var(--space-5);
+  height: var(--space-5);
+  margin: var(--space-2) var(--space-3);
+}
+
+.ts-wrapper .ts-dropdown .spinner::after {
+  display: none;
+}

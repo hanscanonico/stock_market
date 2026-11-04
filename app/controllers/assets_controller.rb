@@ -12,7 +12,11 @@ class AssetsController < ApplicationController
   def asset_options
     @filtered_assets = Asset.order(:name).in_category(params[:category]).excluding_symbol(params[:exclude])
     @selected_symbol = params[:comparison_selected]
-    render partial: "comparison_select", layout: false
+
+    respond_to do |format|
+      format.html { render partial: "comparison_select", layout: false }
+      format.json { render json: @filtered_assets.map { |asset| { value: asset.symbol, text: asset.processed_name } } }
+    end
   end
 
   def index
@@ -25,10 +29,11 @@ class AssetsController < ApplicationController
     assets = assets.search(@search_query) if @search_query.present?
     assets = assets.in_category(@selected_category)
 
-    @pagy, @assets = pagy(assets)
+    @pagy, @assets = pagy(assets, raise_range_error: true)
+    @listing_canonical = root_url(page: (@pagy.page if @pagy.page > 1))
     load_watched_items
-  rescue Pagy::OverflowError
-    redirect_to instruments_path, status: :moved_permanently
+  rescue Pagy::RangeError
+    redirect_to instruments_path(index_params)
   end
 
   def show

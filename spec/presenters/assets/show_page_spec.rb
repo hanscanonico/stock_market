@@ -52,11 +52,16 @@ RSpec.describe Assets::ShowPage do
       expect(counts).to be_empty
     end
 
-    it "exposes assets excluding the current stock" do
+    it "offers no comparison choices without an active comparison" do
+      create(:stock, symbol: "MSFT")
+
+      expect(build.comparison_choices).to be_empty
+    end
+
+    it "offers only the active comparison as a choice" do
       other = create(:stock, symbol: "MSFT")
-      presenter = build
-      expect(presenter.assets).to include(other)
-      expect(presenter.assets).not_to include(stock)
+
+      expect(build(compare_with: other.symbol).comparison_choices).to eq([other])
     end
 
     context "with multiple values" do

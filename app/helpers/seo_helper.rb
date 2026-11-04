@@ -35,9 +35,11 @@ module SeoHelper
   end
 
   def locale_alternate_tags(canonical_url)
-    alternates = LocalizedPath.alternates(URI(canonical_url).path, canonical_url)
+    uri = URI(canonical_url)
+    query = "?#{uri.query}" if uri.query
+    alternates = LocalizedPath.alternates(uri.path, canonical_url)
     [
-      *alternates.map { |hreflang, href| tag.link(rel: "alternate", hreflang: hreflang, href: href) },
+      *alternates.map { |hreflang, href| tag.link(rel: "alternate", hreflang: hreflang, href: "#{href}#{query}") },
       tag.meta(property: "og:locale:alternate", content: OG_LOCALES.fetch(alternate_locale))
     ]
   end

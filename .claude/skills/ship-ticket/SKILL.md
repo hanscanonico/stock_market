@@ -22,13 +22,13 @@ Steps 3 to 6 are `/mattpocock-skills:implement`. Plugins do not load in cloud se
 
 ## 1. Pick
 
-`list_issues` with team `Stock Market` and label `ready-for-schedule-task`. Keep status types `backlog` and `unstarted`. Walk them by priority (Urgent, High, Medium, Low, None), then oldest. The ticket is the first whose `get_issue` (`includeRelations: true`) shows every `blockedBy` issue completed.
+`list_issues` with team `Stock Market` and label `ready-for-schedule-task`. The label alone queues a ticket, so drop only status types `completed`, `canceled` and `duplicate`. Walk them by priority (Urgent, High, Medium, Low, None), then oldest. The ticket is the first whose `get_issue` (`includeRelations: true`) shows every `blockedBy` issue completed.
 
 No ticket: end the run with the message `queue empty`, with no email and no other write.
 
 ## 2. Claim
 
-As the first write, `save_issue` with `state: "In Progress"` and `removeLabels: ["ready-for-schedule-task"]`. Note the previous state for a hand-back. The label is a one-shot token: a crashed or failed run stays stopped, and a person re-adding the label is the retry.
+As the first write, `save_issue` with `state: "In Progress"` and `removeLabels: ["ready-for-schedule-task", "ready-for-human", "needs-info"]`. Note the previous state for a hand-back. The label is a one-shot token: a crashed or failed run stays stopped, and a person re-adding the label is the retry.
 
 ## 3. Read
 
@@ -39,6 +39,8 @@ Done when you can state the acceptance bar in one sentence and one reading of th
 ## 4. Implement
 
 `git fetch origin master && git switch -c <gitBranchName> origin/master`. Linear links the PR through that branch name.
+
+A retry finds that branch already on origin. Fetch it, check it out tracking origin, and finish only what the last hand-back comment lists. If `gh api "repos/hanscanonico/stock_market/pulls?head=hanscanonico:<gitBranchName>&state=open" --jq '.[0].number'` finds its PR, continue from there at step 7.
 
 Work test-first per [upstream/tdd/tdd.md](upstream/tdd/tdd.md), choosing the seams yourself. Run single spec files as you go.
 
@@ -62,7 +64,7 @@ gh api -X POST repos/hanscanonico/stock_market/pulls -f title='<commit subject>'
 
 ## 7. Adversarial review
 
-`Agent` with `subagent_type: "reviewer"`. Give it the current directory as the worktree, the branch, the PR URL, no `TEST_ENV_NUMBER`, and the ticket's text and comments in full. Its verdict gates the merge, and it may push commits, so `git pull` afterwards.
+`Agent` with `subagent_type: "reviewer"` and `run_in_background: false`. It edits files to prove the specs fail, so the working tree is its own until it returns. Give it the current directory as the worktree, the branch, the PR URL, no `TEST_ENV_NUMBER`, and the ticket's text and comments in full. Its verdict gates the merge, and it may push commits, so `git pull` afterwards.
 
 Reject: fix its reasons, push, and run it once more. A second reject: hand back as `ready-for-human`.
 
@@ -92,8 +94,10 @@ Done when the CI run for `HEAD` is `completed success` and `behind_by` is 0.
 
 ## 9. Merge
 
+Write what and why, a few lines, to `/tmp/merge_message.txt`. Then run this as its own Bash call in exactly this form, which is what the routine's merge permission covers:
+
 ```sh
-gh api -X PUT repos/hanscanonico/stock_market/pulls/<n>/merge -f merge_method=squash -f sha=<HEAD> -f commit_title='<PR title> (#<n>)' -f commit_message='<what and why, a few lines>' --jq .sha
+gh api -X PUT repos/hanscanonico/stock_market/pulls/<n>/merge -f merge_method=squash -f sha=<HEAD> -f commit_title='<PR title> (#<n>)' -F commit_message=@/tmp/merge_message.txt --jq .sha
 ```
 
 The returned SHA is the merge commit. HTTP 405 or 409 mean the base or head moved: back to step 8. Any other refusal, a permission denial included, is a hand-back as `ready-for-human` that quotes the refusal. This call is the only way this run changes master.
