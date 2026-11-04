@@ -49,7 +49,13 @@ RSpec.describe Articles::DrawdownsService do
     end
 
     it "never measures a decline across the hole or from the first bar after it" do
-      expect(described_class.call(symbol: "^TEST", since: "2019-01-01", threshold: 10).episodes).to be_empty
+      expect(described_class.call(symbol: "^TEST", since: "2019-01-01", threshold: 10)).to be_nil
+    end
+  end
+
+  context "without a decline as deep as the threshold" do
+    it "returns nil so no empty table renders" do
+      expect(described_class.call(symbol: "^TEST", since: "2020-01-01", threshold: 60)).to be_nil
     end
   end
 end

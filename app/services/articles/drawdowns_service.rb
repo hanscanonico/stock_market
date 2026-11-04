@@ -37,6 +37,8 @@ module Articles
         known_peaks(episodes(segment, ongoing: index == segments.size - 1), segment)
       end
       deep = found.select { |episode| episode.depth <= -@threshold }
+      return if deep.empty?
+
       Result.new(as_of: closes.last.first, series: series_for(asset), threshold: @threshold, episodes: deep)
     end
 

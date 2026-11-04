@@ -34,7 +34,7 @@ module Articles
       low, high = asset.asset_values.where(date: date.years_ago(1)..date)
                        .pick(Arel.sql("MIN(close)"), Arel.sql("MAX(close)"))
       Row.new(series: series_for(asset), date: date, close: close,
-              year_ago: close_on_or_before(asset, date.years_ago(1))&.last, low: low.to_f, high: high.to_f)
+              year_ago: close_near(asset, date.years_ago(1))&.last, low: low.to_f, high: high.to_f)
     end
   end
 end
