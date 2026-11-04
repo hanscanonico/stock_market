@@ -76,10 +76,6 @@ jobs:
       DATABASE_USERNAME: postgres
       DATABASE_PASSWORD: postgres
       DATABASE_HOST: localhost
-      # Lets the restored cache serve files whose mtime the checkout reset. Only
-      # entries written with it set carry the digest it compares.
-      BOOTSNAP_REVALIDATE: "1"
-      RUBY_YJIT_ENABLE: "1"
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -89,19 +85,6 @@ jobs:
         with:
           ruby-version: .ruby-version
           bundler-cache: true
-
-      - name: Show runner size
-        run: |
-          nproc && free -m
-          ruby -e 'p(yjit: defined?(RubyVM::YJIT) && RubyVM::YJIT.enabled?)'
-
-      - name: Restore bootsnap cache
-        id: bootsnap
-        uses: actions/cache/restore@v6
-        with:
-          path: tmp/cache/bootsnap
-          key: bootsnap-${{ runner.os }}-${{ hashFiles('.ruby-version') }}-${{ github.sha }}
-          restore-keys: bootsnap-${{ runner.os }}-${{ hashFiles('.ruby-version') }}-
 
       - name: Restore spec runtimes
         uses: actions/cache/restore@v6
@@ -116,6 +99,35 @@ jobs:
       - name: Prepare database
         run: bin/rails db:test:prepare
 
+      - name: Diagnose browser startup
+        if: matrix.ci_node == 1
+        run: |
+          which chromedriver google-chrome || true
+          chromedriver --version || true
+          google-chrome --version
+          echo "CHROMEWEBDRIVER=$CHROMEWEBDRIVER"
+          bundle exec ruby -e '
+            require "selenium-webdriver"
+            clock = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
+            2.times do |i|
+              t = clock.call
+              opts = Selenium::WebDriver::Chrome::Options.new(args: %w[--headless --disable-gpu --no-sandbox --disable-dev-shm-usage])
+              d = Selenium::WebDriver.for(:chrome, options: opts)
+              t1 = clock.call
+              d.navigate.to("data:text/html,<p>hi</p>")
+              t2 = clock.call
+              d.quit
+              puts format("chrome #%d: launch %.2fs, first nav %.2fs", i, t1 - t, t2 - t1)
+            end
+          '
+          bin/rails runner '
+            clock = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
+            app = Rack::MockRequest.new(Rails.application)
+            2.times { |i| t = clock.call; r = app.get("/"); puts format("GET / #%d: %d in %.2fs", i, r.status, clock.call - t) }
+          '
+          COVERAGE=false bundle exec rspec spec/system/asset_block_reorder_spec.rb --profile 3 2>&1 | grep -v PAGY | tail -8
+          COVERAGE=false bundle exec rspec spec/system/asset_block_reorder_spec.rb spec/system/stripe_webhook_ordering_spec.rb --order defined --profile 5 2>&1 | grep -v PAGY | tail -12
+
       # Each matrix job has its own isolated Postgres service, and
       # `--only-group` spawns a single worker that parallel_tests always
       # assigns TEST_ENV_NUMBER='' — so every node uses the unsuffixed
@@ -127,13 +139,6 @@ jobs:
             group_by=(--group-by runtime --runtime-log tmp/ci/rspec_runtimes.log --allowed-missing 100)
           fi
           bundle exec parallel_test -n 4 --only-group ${{ matrix.ci_node }} "${group_by[@]}" --type rspec
-
-      - name: Save bootsnap cache
-        if: matrix.ci_node == 1 && steps.bootsnap.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v6
-        with:
-          path: tmp/cache/bootsnap
-          key: ${{ steps.bootsnap.outputs.cache-primary-key }}
 
       - name: Keep screenshots from failed system tests
         uses: actions/upload-artifact@v7
