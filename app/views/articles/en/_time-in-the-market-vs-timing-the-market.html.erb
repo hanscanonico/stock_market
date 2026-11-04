@@ -1,0 +1,124 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>A handful of sessions drive a large share of long-run stock returns: from 1996 to 2025, missing the S&amp;P 500's 10 best days cut its annualized price return from about 8.4% to about 5.5%.</li>
+    <li>The best days are not spread evenly. In that window, 6 of the 10 best sessions came within five trading days of one of the 20 worst, although fewer than 2% of the other sessions sit that close to one.</li>
+    <li>All 10 best days followed a close of the VIX above 30, a level the fear gauge reached on only about 9% of sessions over the same period.</li>
+    <li>Missing the worst days would have helped even more than missing the best days hurt, but the two arrive in the same weeks, so no one can reliably avoid one without the other.</li>
+    <li>Market timing requires being right twice, when to get out and when to get back in; staying invested only requires not selling.</li>
+  </ul>
+</div>
+
+<p>"Time in the market beats timing the market" is one of the oldest lines in investing, and the data behind it is striking: a few exceptional sessions account for a large part of what the stock market has returned. An investor who sat out only the best handful of days over two decades would have ended up with a fraction of the buy-and-hold result.</p>
+
+<p>The usual version of this argument stops there, and it is incomplete. Below you will find the live numbers, our own count of how tightly the best days cluster around the worst ones, and the symmetric point most articles leave out.</p>
+
+<h2>What happens if you miss the best days in the stock market?</h2>
+
+<p>The table below takes $10,000 invested in the S&amp;P 500 price index (<%= link_to_instrument "^GSPC", "^GSPC" %>) over the last 20 years and shows the result of staying invested every day, then of missing the 5, 10, 20 or 30 best sessions. The assumption is that on a missed day the money sits in cash earning nothing, and dividends are excluded, so real-world figures with dividends would be higher across the board.</p>
+
+<%= article_missed_best_days "^GSPC", years: 20 %>
+
+<p>Twenty years contain roughly 5,000 trading sessions. Missing 10 of them, about 0.2%, takes away a large share of the gain. The same holds over longer windows: in our fixed test from January 1996 to December 2025, $10,000 grew to about $111,000 with every day included, but to about $49,500 if you missed the 10 best sessions.</p>
+
+<h2>Why do the best days come right after the worst days?</h2>
+
+<p>The best days are not calm days in a rising market. They are violent rebounds inside crises, often within days of the worst sessions. To measure this, we took the S&amp;P 500's daily closes from January 2, 1996 to December 31, 2025 (7,550 sessions), ranked every daily change, and counted how many of the best sessions fell within a given number of trading days of one of the 20 worst.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <caption>Best S&amp;P 500 sessions close to one of the 20 worst, January 1996 to December 2025</caption>
+    <thead>
+      <tr><th scope="col">Distance from one of the 20 worst sessions</th><th scope="col">10 best sessions</th><th scope="col">20 best sessions</th><th scope="col">All other sessions</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Within 5 trading days</th><td>6 of 10</td><td>11 of 20</td><td>1.7%</td></tr>
+      <tr><th scope="row">Within 10 trading days</th><td>7 of 10</td><td>13 of 20</td><td>2.9%</td></tr>
+      <tr><th scope="row">Within 21 trading days (about a month)</th><td>8 of 10</td><td>15 of 20</td><td>5.4%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>If the best days were scattered at random, fewer than one of the top 20 would be expected within five sessions of a worst day. Eleven were. Some examples from the data:</p>
+
+<ul>
+  <li><strong>October 2008:</strong> the index fell 7.6% on October 9, then rose 11.6% on October 13, the best session of the 30 years, two trading days later.</li>
+  <li><strong>March 2020:</strong> a 9.5% drop on March 12 was followed by a 9.3% gain on March 13, and then by a 12.0% loss on March 16, the worst session of the period.</li>
+  <li><strong>April 2025:</strong> a 6.0% fall on April 4 was followed three sessions later, on April 9, by a 9.5% gain.</li>
+</ul>
+
+<p>Nine of the 10 best days came after a close 20% or more below the index's record high, in other words inside a bear market. The tenth, April 9, 2025, started about 19% below the record. For the background of those episodes, see <%= link_to_article "stock-market-crashes-history" %>.</p>
+
+<h3>The VIX connection</h3>
+
+<p>The <%= link_to_instrument "^VIX", "VIX" %>, the index of expected S&amp;P 500 volatility derived from option prices, makes the pattern visible. Over the same 30 years its median close was about 18.5, and it closed above 30 on only about 9% of sessions. Yet every one of the 10 best days, and 19 of the 20 best, came the session after a VIX close above 30. The highest closes in the data, around 80 to 83, came in October and November 2008 and on March 16, 2020.</p>
+
+<p>Extreme moves in both directions are a feature of high-volatility regimes. Big rebounds happen when prices have just collapsed, positions are being forced out and any good news triggers a scramble to buy back. The <%= link_to_article "vix-volatility-index", "guide to the VIX" %> explains how the index is built and why it spikes in sell-offs.</p>
+
+<h2>Why market timing requires being right twice</h2>
+
+<p>To beat buy-and-hold by timing, you need two correct decisions, not one:</p>
+
+<ol>
+  <li><strong>When to get out</strong>, ideally before the decline rather than after much of it has happened.</li>
+  <li><strong>When to get back in</strong>, which is the harder call, because the moment of maximum fear is when the largest rebounds tend to occur.</li>
+</ol>
+
+<p>Selling after the first sharp drop puts you in cash exactly when the probability of a huge up day is highest. The clustering above shows why: in March 2020 an investor who sold after the March 12 fall would have dodged March 16 but, unless already back in, missed March 13, 17, 24 and 26, four of the 13 best days of the 30 years. Getting the exit right but the re-entry late can easily leave you behind the investor who did nothing.</p>
+
+<div class="article-callout">
+  <p><strong>Cash is not neutral.</strong> The missed-days tables assume cash earns 0%. In periods of high short-term rates, money market funds would have offset part of the gap, but nowhere near the return of the best sessions, which can exceed a full year of interest in a single day.</p>
+</div>
+
+<h2>What if you missed the worst days instead?</h2>
+
+<p>The best-days argument has a mirror image that is rarely mentioned. Using the same 1996–2025 window, here is what $10,000 in the S&amp;P 500 price index became under four scenarios:</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <caption>$10,000 in the S&amp;P 500 price index, January 2, 1996 to December 31, 2025, cash earning 0%</caption>
+    <thead>
+      <tr><th scope="col">Scenario</th><th scope="col">Ending value</th><th scope="col">Annualized</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Every day invested</th><td>about $111,100</td><td>8.4%</td></tr>
+      <tr><th scope="row">Missed the 10 best days</th><td>about $49,500</td><td>5.5%</td></tr>
+      <tr><th scope="row">Missed the 10 worst days</th><td>about $267,200</td><td>11.6%</td></tr>
+      <tr><th scope="row">Missed the 10 best and the 10 worst</th><td>about $119,000</td><td>8.6%</td></tr>
+      <tr><th scope="row">Missed the 20 best days</th><td>about $28,700</td><td>3.6%</td></tr>
+      <tr><th scope="row">Missed the 20 worst days</th><td>about $486,000</td><td>13.8%</td></tr>
+      <tr><th scope="row">Missed the 20 best and the 20 worst</th><td>about $125,500</td><td>8.8%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Avoiding the worst days would have more than doubled the result. So the honest conclusion is not "the best days matter more than the worst". It is that both sets of days are extreme, they arrive together, and stepping out of the market to dodge one means risking the other. An investor who missed both ended up close to buy-and-hold. Since nobody can reliably pick out either set in advance, staying invested is the way to be sure of capturing the market's return, not a way to beat it.</p>
+
+<h2>How to stay invested in practice</h2>
+
+<p>Knowing the data and acting on it during a crash are two different things. A few habits help:</p>
+
+<ul>
+  <li><strong>Automate contributions.</strong> Regular investing through a 401(k) or an automatic plan keeps money going in through every decline; see <%= link_to_article "dollar-cost-averaging" %>.</li>
+  <li><strong>Hold a mix you can live with.</strong> If a 50% stock decline would make you sell, own fewer stocks before it happens. A portfolio you keep beats a theoretically better one you abandon.</li>
+  <li><strong>Keep spending money out of the market.</strong> An emergency fund in cash means you never have to sell stocks at the bottom to pay bills.</li>
+  <li><strong>Invest windfalls with a rule.</strong> If you hold a large sum, decide in advance between investing it at once and spreading it out; the data is in <%= link_to_article "lump-sum-vs-dollar-cost-averaging" %>.</li>
+</ul>
+
+<p>You can replay any of these periods yourself: the simulator shows what monthly investing from a chosen date produced, crashes included.</p>
+
+<p class="article-cta"><%= link_to "Simulate staying invested since 2007", article_simulation_path("^SP500TR", amount: 500, start_date: "2007-10-01"), class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>Is time in the market better than timing the market?</h3>
+<p>For most investors, yes. The largest gains arrive in a few sessions clustered around the worst ones, so stepping out to avoid losses usually means missing the rebounds that follow.</p>
+
+<h3>How much do you lose by missing the 10 best days?</h3>
+<p>From January 1996 to December 2025, missing the S&amp;P 500's 10 best sessions cut the annualized price return from about 8.4% to about 5.5%, leaving less than half the ending value. The live table above shows the same calculation over the last 20 years.</p>
+
+<h3>When do the best days in the stock market happen?</h3>
+<p>Mostly during crises. In the 30 years to 2025, all of the 10 best S&amp;P 500 sessions followed a VIX close above 30, and nine came when the index stood at least 20% below its record.</p>
+
+<h3>Wouldn't missing the worst days help just as much?</h3>
+<p>More, in fact: missing the 10 worst sessions from 1996 to 2025 would have lifted the annualized return to about 11.6%. The problem is that the worst and best days arrive in the same weeks, and no one has shown a reliable way to avoid one without the other.</p>

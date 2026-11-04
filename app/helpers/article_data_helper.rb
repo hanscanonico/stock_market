@@ -1,0 +1,65 @@
+# frozen_string_literal: true
+
+# Live tables for article bodies. Each renders nothing when its series has no usable data, so prose must not depend
+# on a table being present.
+module ArticleDataHelper
+  def article_trailing_returns(*symbols, years: [1, 3, 5, 10, 20, 30])
+    article_data_block("trailing_returns", Articles::TrailingReturnsService.call(symbols: symbols, years: years))
+  end
+
+  def article_calendar_returns(symbol, from_year: nil)
+    article_data_block("calendar_returns", Articles::CalendarReturnsService.call(symbol: symbol, from_year: from_year))
+  end
+
+  def article_dca_scenarios(symbol, amount:, start_dates:)
+    result = Articles::DcaScenariosService.call(symbol: symbol, amount: amount, start_dates: start_dates)
+    article_data_block("dca_scenarios", result)
+  end
+
+  def article_missed_best_days(symbol, years:, missed: [5, 10, 20, 30], amount: 10_000)
+    result = Articles::MissedBestDaysService.call(symbol: symbol, years: years, missed: missed, amount: amount)
+    article_data_block("missed_best_days", result)
+  end
+
+  def article_drawdowns(symbol, since:, threshold: 20)
+    result = Articles::DrawdownsService.call(symbol: symbol, since: since, threshold: threshold)
+    article_data_block("drawdowns", result)
+  end
+
+  # +unit+ is :price for quotes in the asset's currency, :percent for yields, :points for index levels like the VIX.
+  def article_snapshot(*symbols, unit: :price)
+    article_data_block("snapshot", Articles::SnapshotService.call(symbols: symbols), unit: unit)
+  end
+
+  def article_level(value, series, unit)
+    return "—" if value.nil?
+
+    case unit
+    when :percent then "#{article_number(value)}#{t('articles.data.format.percent_unit')}"
+    when :points then article_number(value)
+    else article_money(value, series.currency, precision: 2)
+    end
+  end
+
+  def article_year_label(row)
+    row.ytd ? "#{row.year} #{t('articles.data.calendar_returns.ytd')}" : row.year.to_s
+  end
+
+  def article_missed_days_label(count)
+    return t("articles.data.missed_best_days.all_days") if count.zero?
+
+    t("articles.data.missed_best_days.missed", count: count)
+  end
+
+  def article_recovery_label(episode)
+    episode.recovered? ? article_short_date(episode.recovery_date) : t("articles.data.drawdowns.ongoing")
+  end
+
+  private
+
+  def article_data_block(name, result, **locals)
+    return if result.nil?
+
+    render("articles/data/#{name}", result: result, **locals)
+  end
+end

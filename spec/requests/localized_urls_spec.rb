@@ -155,7 +155,7 @@ RSpec.describe "Localized French URLs", type: :request do
 
     it "points the canonical at itself and cross-links the English version" do
       expect(head_href('link[rel="canonical"]')).to eq("https://vantage-ledger.com/fr/articles/investir-en-bourse")
-      expect(head_href('link[rel="alternate"][hreflang="en"]')).to eq("https://vantage-ledger.com/articles/investir-en-bourse")
+      expect(head_href('link[rel="alternate"][hreflang="en"]')).to eq("https://vantage-ledger.com/articles/how-to-invest-in-stocks")
     end
 
     it "uses the French URL in the Article JSON-LD" do
@@ -167,7 +167,7 @@ RSpec.describe "Localized French URLs", type: :request do
 
   describe "GET /articles/:slug" do
     context "with a French browser" do
-      before { get "/articles/investir-en-bourse", headers: { "Accept-Language" => "fr-FR,fr;q=0.9" } }
+      before { get "/articles/how-to-invest-in-stocks", headers: { "Accept-Language" => "fr-FR,fr;q=0.9" } }
 
       it "stays on the English text and offers the French version" do
         expect(html.at_css("html")["lang"]).to eq("en")

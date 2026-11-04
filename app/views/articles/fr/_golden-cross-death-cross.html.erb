@@ -1,0 +1,156 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Un golden cross se produit quand la moyenne mobile simple à 50 jours passe au-dessus de celle à 200 jours ; un death cross, quand elle passe en dessous.</li>
+    <li>Le S&amp;P 500 a connu 27 golden cross et 27 death cross entre 1971 et octobre 2026 : environ un golden cross tous les deux ans, chacun suivi d'un death cross.</li>
+    <li>L'indice était plus haut 12 mois après 24 des 27 golden cross, avec un gain médian d'environ 13 %, contre 11 % pour l'ensemble des séances.</li>
+    <li>Le death cross a été un mauvais signal de vente : l'indice était plus haut un an plus tard dans 20 cas sur 27, et dans 17 cas il n'a jamais clôturé plus de 10 % sous son niveau du jour du croisement dans l'année suivante.</li>
+    <li>Les deux signaux sont en retard par construction : au death cross médian, l'indice était déjà environ 8,5 % sous son plus haut sur 52 semaines.</li>
+  </ul>
+</div>
+
+<p>Un <strong>golden cross</strong> (croix dorée) se produit quand la moyenne mobile à 50 jours d'un marché passe au-dessus de sa moyenne mobile à 200 jours. Le <strong>death cross</strong> (croix de la mort) est l'inverse : la moyenne à 50 jours passe sous celle à 200 jours. Ce sont les signaux de moyennes mobiles les plus connus, et la presse financière en parle chaque fois que le S&amp;P 500, le CAC 40 ou le bitcoin en produit un.</p>
+
+<p>L'idée est simple. La moyenne à 200 jours suit la tendance de long terme, celle à 50 jours la tendance de moyen terme. Quand la seconde passe au-dessus de la première, les cours récents sont assez forts pour tirer la tendance vers le haut. Nous avons testé ci-dessous tous les croisements du S&amp;P 500 depuis 1971 pour mesurer ce que ce signal a réellement valu.</p>
+
+<h2>Qu'est-ce qu'un golden cross et un death cross ?</h2>
+
+<p>Les deux signaux utilisent des <strong>moyennes mobiles simples</strong> (MMS) des clôtures quotidiennes : la MM50 est la moyenne des 50 dernières clôtures, la MM200 celle des 200 dernières. 200 séances représentent environ dix mois de bourse, 50 séances une dizaine de semaines.</p>
+
+<ul>
+  <li><strong>Golden cross :</strong> la MM50 clôture au-dessus de la MM200 alors qu'elle était en dessous. On y voit le début d'une tendance haussière de long terme.</li>
+  <li><strong>Death cross :</strong> la MM50 clôture sous la MM200 alors qu'elle était au-dessus. On y voit le début d'une tendance baissière de long terme.</li>
+</ul>
+
+<p>Certains traders utilisent des moyennes exponentielles, plus réactives ; la définition classique, testée ici, repose sur des moyennes simples. Pour la différence entre les deux, lisez notre article sur les <%= link_to_article "moving-averages-sma-vs-ema", "moyennes mobiles simples et exponentielles" %>.</p>
+
+<h2>Comment repérer un croisement MM50/MM200 sur un graphique</h2>
+
+<p>Sur n'importe quelle page d'instrument de VantageLedger, ajoutez la SMA depuis le sélecteur d'indicateurs et cochez à la fois les périodes 50 et 200 jours. Le croisement est le point où les deux courbes se rencontrent.</p>
+
+<ol>
+  <li>Regardez la pente de la MM200. Un golden cross alors que la MM200 baisse encore est plus fragile qu'un croisement où elle s'est aplatie ou a commencé à monter.</li>
+  <li>Mesurez l'écart entre le cours et les moyennes. Si le cours est déjà largement au-dessus des deux courbes au moment du golden cross, une bonne partie du mouvement est derrière vous.</li>
+  <li>Méfiez-vous des retournements rapides. Quand les deux moyennes évoluent presque en parallèle, elles peuvent se croiser plusieurs fois en quelques semaines.</li>
+</ol>
+
+<p>Comme la MM50 bouge lentement, on voit souvent le croisement arriver plusieurs jours à l'avance, à mesure que l'écart se resserre. C'est aussi sa principale faiblesse : quand les moyennes se croisent, les cours ont généralement déjà beaucoup bougé.</p>
+
+<h2>Tous les golden cross et death cross du S&amp;P 500 depuis 2000</h2>
+
+<p><strong>Méthode.</strong> Nous avons utilisé les clôtures quotidiennes de l'indice de prix du <%= link_to_instrument "^GSPC", "S&P 500" %> dans l'historique de VantageLedger (hors dividendes), en démarrant les moyennes en janvier 1970 car notre historique présente un trou dans les années 1960, et relevé chaque croisement de janvier 1971 à octobre 2026 avec le même calcul de SMA que nos graphiques. Les performances sont mesurées de la clôture du jour du croisement à la clôture 63, 126 et 252 séances plus tard, soit environ 3, 6 et 12 mois. Données au 23 octobre 2026.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">Date</th><th scope="col">Signal</th><th scope="col">Clôture</th><th scope="col">3 mois</th><th scope="col">6 mois</th><th scope="col">12 mois</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>30/10/2000</td><td>Death</td><td>1 399</td><td>−2,3 %</td><td>−9,4 %</td><td>−21,2 %</td></tr>
+      <tr><td>14/05/2003</td><td>Golden</td><td>939</td><td>+4,8 %</td><td>+11,4 %</td><td>+16,7 %</td></tr>
+      <tr><td>18/08/2004</td><td>Death</td><td>1 095</td><td>+7,3 %</td><td>+10,5 %</td><td>+11,4 %</td></tr>
+      <tr><td>05/11/2004</td><td>Golden</td><td>1 166</td><td>+3,0 %</td><td>+1,1 %</td><td>+4,6 %</td></tr>
+      <tr><td>19/07/2006</td><td>Death</td><td>1 260</td><td>+8,3 %</td><td>+13,5 %</td><td>+21,8 %</td></tr>
+      <tr><td>12/09/2006</td><td>Golden</td><td>1 313</td><td>+7,6 %</td><td>+6,0 %</td><td>+13,0 %</td></tr>
+      <tr><td>21/12/2007</td><td>Death</td><td>1 484</td><td>−9,7 %</td><td>−11,5 %</td><td>−41,3 %</td></tr>
+      <tr><td>23/06/2009</td><td>Golden</td><td>895</td><td>+19,7 %</td><td>+24,5 %</td><td>+22,0 %</td></tr>
+      <tr><td>02/07/2010</td><td>Death</td><td>1 023</td><td>+12,1 %</td><td>+23,0 %</td><td>+31,0 %</td></tr>
+      <tr><td>22/10/2010</td><td>Golden</td><td>1 183</td><td>+9,1 %</td><td>+12,9 %</td><td>+4,7 %</td></tr>
+      <tr><td>12/08/2011</td><td>Death</td><td>1 179</td><td>+5,2 %</td><td>+14,7 %</td><td>+19,1 %</td></tr>
+      <tr><td>31/01/2012</td><td>Golden</td><td>1 312</td><td>+7,1 %</td><td>+5,1 %</td><td>+15,3 %</td></tr>
+      <tr><td>28/08/2015</td><td>Death</td><td>1 989</td><td>+5,1 %</td><td>−0,5 %</td><td>+9,6 %</td></tr>
+      <tr><td>21/12/2015</td><td>Golden</td><td>2 021</td><td>+0,8 %</td><td>+3,2 %</td><td>+12,3 %</td></tr>
+      <tr><td>11/01/2016</td><td>Death</td><td>1 924</td><td>+7,2 %</td><td>+11,9 %</td><td>+17,9 %</td></tr>
+      <tr><td>25/04/2016</td><td>Golden</td><td>2 088</td><td>+3,9 %</td><td>+2,6 %</td><td>+14,4 %</td></tr>
+      <tr><td>07/12/2018</td><td>Death</td><td>2 633</td><td>+6,0 %</td><td>+9,6 %</td><td>+19,1 %</td></tr>
+      <tr><td>01/04/2019</td><td>Golden</td><td>2 867</td><td>+3,4 %</td><td>+3,8 %</td><td>−9,9 %</td></tr>
+      <tr><td>30/03/2020</td><td>Death</td><td>2 627</td><td>+16,2 %</td><td>+27,6 %</td><td>+50,7 %</td></tr>
+      <tr><td>09/07/2020</td><td>Golden</td><td>3 152</td><td>+8,5 %</td><td>+20,7 %</td><td>+38,6 %</td></tr>
+      <tr><td>14/03/2022</td><td>Death</td><td>4 173</td><td>−10,1 %</td><td>−5,8 %</td><td>−6,7 %</td></tr>
+      <tr><td>02/02/2023</td><td>Golden</td><td>4 180</td><td>−2,8 %</td><td>+7,1 %</td><td>+18,3 %</td></tr>
+      <tr><td>14/04/2025</td><td>Death</td><td>5 406</td><td>+15,9 %</td><td>+22,9 %</td><td>+30,3 %</td></tr>
+      <tr><td>01/07/2025</td><td>Golden</td><td>6 198</td><td>+7,9 %</td><td>+11,3 %</td><td>+20,7 %</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Le golden cross de juillet 2025 était toujours en vigueur à la fin de nos données. Sur l'ensemble de la période 1971-2026, le bilan est le suivant :</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">S&amp;P 500, 1971-2026</th><th scope="col">Cas</th><th scope="col">Médiane à 3 mois</th><th scope="col">Médiane à 6 mois</th><th scope="col">Médiane à 12 mois</th><th scope="col">En hausse à 12 mois</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Toutes les séances</th><td>13 819</td><td>+2,8 %</td><td>+5,1 %</td><td>+11,1 %</td><td>76 %</td></tr>
+      <tr><th scope="row">Golden cross</th><td>27</td><td>+4,3 %</td><td>+5,1 %</td><td>+13,2 %</td><td>89 %</td></tr>
+      <tr><th scope="row">Death cross</th><td>27</td><td>+4,5 %</td><td>+6,4 %</td><td>+11,4 %</td><td>74 %</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="article-callout">
+  <p><strong>27 cas de chaque côté, c'est très peu.</strong> Quelques résultats différents suffiraient à déplacer sensiblement ces médianes, des croisements successifs se chevauchent dans le temps, et toute la période correspond à un long marché haussier pour les actions américaines. Ces tableaux décrivent ce qui s'est passé ; ils ne donnent pas la probabilité de réussite du prochain croisement.</p>
+</div>
+
+<h2>Le golden cross est-il fiable ?</h2>
+
+<p>Le golden cross affiche un bilan honorable sur le S&amp;P 500, mais surtout parce que l'indice a monté sur la plupart des périodes de 12 mois. Un an après un golden cross, l'indice était plus haut dans 89 % des cas, contre 76 % pour une séance prise au hasard, avec un gain médian d'environ 13 % contre 11 %. Les trois échecs datent de janvier 1977, novembre 1986 (de justesse) et avril 2019, dont la fenêtre de 12 mois a englobé le krach du Covid.</p>
+
+<p>Les meilleurs golden cross sont venus après des marchés baissiers profonds : juin 2009, juillet 2020 et mai 2003 ont été suivis de fortes hausses. Mais à ce moment-là, l'indice avait déjà beaucoup remonté depuis son plus bas. Le croisement de juin 2009 s'est produit à 895 points, environ 32 % au-dessus de la clôture la plus basse de mars 2009, à 676,53. Ce retard est le prix de la confirmation.</p>
+
+<h2>Le death cross est-il un signal de vente ?</h2>
+
+<p>Rarement, historiquement. L'indice était plus haut un an après 20 des 27 death cross, et la performance médiane qui a suivi était proche de celle d'une séance quelconque. La raison tient au calendrier : une moyenne à 50 jours ne passe sous une moyenne à 200 jours qu'après plusieurs semaines de baisse, si bien que le croisement arrive tard.</p>
+
+<ul>
+  <li>Au moment du death cross, l'indice se trouvait en médiane environ 8,5 % sous son plus haut sur 52 semaines. En 1987, il en était à 24 % sous ce plus haut, en mars 2020 à 22 % : les deux fois, l'essentiel de la chute avait déjà eu lieu.</li>
+  <li>Dans 17 des 27 cas, l'indice n'a jamais clôturé plus de 10 % sous son niveau du jour du death cross au cours des 12 mois suivants.</li>
+  <li>Les exceptions ont coûté cher à ceux qui les ont ignorées. Après le croisement de décembre 2007, l'indice a encore perdu jusqu'à 49 % en un an, et environ 31 % après celui d'octobre 2000. Des baisses supplémentaires plus modestes, de 10 à 19 %, ont suivi les croisements de 1973, 1976, 1977, 1981, 1987, 1990, 2018 et 2022.</li>
+</ul>
+
+<p>Le death cross a donc manqué l'essentiel de la baisse lors des corrections rapides, mais il a signalé assez tôt les deux plus longs marchés baissiers de la période. Le suivre ou non revient à mettre en balance la crainte d'un nouveau 2008 et le coût de vendre au plus bas d'un nouveau 2020. Le tableau ci-dessous liste toutes les baisses de 20 % ou plus depuis 1971, à comparer avec les dates de death cross ci-dessus.</p>
+
+<%= article_drawdowns "^GSPC", since: "1971-01-01", threshold: 20 %>
+
+<p>Pour la définition des marchés baissiers et leur durée habituelle, lisez notre article <%= link_to_article "bull-vs-bear-market" %>.</p>
+
+<h2>Retard et faux signaux : les deux grandes faiblesses</h2>
+
+<p>Deux problèmes découlent de la construction même du signal.</p>
+
+<p><strong>Le retard.</strong> Une moyenne à 200 jours ne réagit que progressivement à un retournement : les deux croisements confirment un changement de tendance alors qu'une bonne partie est déjà faite. C'est utile pour éviter le cœur d'un long marché baissier, et coûteux lors des reprises en V comme en 2020 et 2025, quand le death cross est arrivé quelques jours seulement après le point bas.</p>
+
+<p><strong>Les faux signaux.</strong> Quand le marché évolue sans tendance, les deux moyennes se rapprochent et peuvent se croiser à répétition. Sur les 54 croisements du S&amp;P 500 depuis 1971, 11 ont été annulés par le croisement inverse dans les 63 séances suivantes. En 1999, un death cross le 4 novembre a été suivi d'un golden cross une semaine plus tard.</p>
+
+<p>Nous avons aussi testé la règle la plus simple : détenir l'indice uniquement quand la MM50 est au-dessus de la MM200, en basculant à la clôture du jour de chaque croisement, sans frais, sans dividendes et sans rémunération des liquidités. De janvier 1971 à octobre 2026, elle a été investie 73 % du temps et a multiplié le capital par environ 56, contre environ 84 en conservant simplement l'indice. Elle a évité le pire de 2008, mais a perdu davantage en rachetant tard qu'elle n'a économisé. Les intérêts sur les liquidités réduiraient cet écart ; les dividendes le creuseraient.</p>
+
+<h2>Golden cross et death cross sur le Nasdaq 100 et le bitcoin</h2>
+
+<p>La même méthode appliquée au <%= link_to_instrument "^NDX", "Nasdaq 100" %> donne 49 croisements de 1987 à octobre 2026, dont 13 annulés dans les 63 séances suivantes. Sa dernière paire a reproduit celle du S&amp;P 500 : un death cross le 14 avril 2025, puis un golden cross le 24 juin 2025.</p>
+
+<p>Le <%= link_to_instrument "BTC-USD", "bitcoin" %> est bien plus bruité. De 2015 à octobre 2026, il a produit 21 croisements, dont 6 annulés dans les 63 séances suivantes, soit à peine deux mois pour un actif qui cote tous les jours. Ses death cross sont souvent arrivés très tard : en janvier 2022, le bitcoin était déjà environ 36 % sous son plus haut sur 52 semaines au moment du croisement, et il a pourtant encore perdu plus de la moitié de sa valeur dans l'année, alors que les death cross de mars 2020 et septembre 2023 ont été suivis de hausses de plus de 100 % sur les 12 mois suivants. Avec une telle volatilité, tout signal de moyennes mobiles sur le bitcoin reste au mieux un repère grossier.</p>
+
+<h2>Comment être alerté d'un golden cross ou d'un death cross</h2>
+
+<p>Les alertes sur indicateur de VantageLedger peuvent comparer deux indicateurs. Pour être prévenu d'un golden cross, créez une alerte où la SMA 50 croise à la hausse la SMA 200 ; pour un death cross, la SMA 50 croise à la baisse la SMA 200. L'alerte est vérifiée une fois par jour sur les données de clôture et vous envoie un e-mail quand la condition est remplie. Un compte gratuit peut garder une alerte active.</p>
+
+<p>Pour trouver tous les actifs où un croisement vient de se produire, le screener accepte la même condition sur toute la base, ou « SMA 50 au-dessus de SMA 200 » pour lister tout ce qui est actuellement en tendance haussière de long terme, actions de votre PEA comprises. Un tel filtre de tendance sert aussi souvent à rendre le <%= link_to_article "macd-indicator", "MACD" %> et les autres signaux de court terme moins bruités.</p>
+
+<p class="article-cta"><%= link_to "Créer une alerte golden cross", indicator_alerts_path, class: "btn btn-primary" %></p>
+
+<p>Notre article <%= link_to_article "stock-alerts-technical-indicators" %> présente d'autres idées d'alertes, et <%= link_to "le screener", screeners_path %> nécessite un compte gratuit.</p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>À quelle fréquence se produit un golden cross ?</h3>
+<p>Le S&amp;P 500 a connu 27 golden cross entre 1971 et octobre 2026, soit environ un tous les deux ans, avec un death cross entre chaque. Les actifs volatils comme le bitcoin se croisent plus souvent.</p>
+
+<h3>Un golden cross est-il haussier ?</h3>
+<p>Il confirme que la tendance de moyen terme s'est retournée à la hausse. Sur le S&amp;P 500, l'indice était plus haut 12 mois plus tard dans 24 cas sur 27, mais il montait aussi après des séances ordinaires : l'avantage du signal reste modeste.</p>
+
+<h3>Faut-il vendre après un death cross ?</h3>
+<p>L'historique ne justifie pas de vendre sur ce seul signal : le S&amp;P 500 était plus haut un an après la plupart des death cross. Le signal est toutefois arrivé tôt dans les marchés baissiers de 2000-2002 et 2007-2009, ce qui explique que certains investisseurs de long terme le surveillent encore.</p>
+
+<h3>Le golden cross utilise-t-il des moyennes simples ou exponentielles ?</h3>
+<p>La définition classique repose sur les moyennes mobiles simples à 50 et 200 jours des clôtures quotidiennes. Les versions exponentielles se croisent un peu plus tôt et plus souvent.</p>

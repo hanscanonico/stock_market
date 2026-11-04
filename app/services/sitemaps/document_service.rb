@@ -45,12 +45,12 @@ module Sitemaps
     end
 
     def add_articles(builder)
-      articles = ArticlesController::ARTICLES
-      add_localized_urls(builder, "/articles", priority: "0.8", changefreq: "monthly",
-                                               lastmod: articles.pluck(:updated_on).max)
+      articles = Article.all
+      add_localized_urls(builder, "/articles", priority: "0.8", changefreq: "weekly",
+                                               lastmod: articles.map(&:updated_on).max)
       articles.each do |article|
-        add_localized_urls(builder, "/articles/#{article[:slug]}", priority: "0.7", changefreq: "monthly",
-                                                                   lastmod: article[:updated_on])
+        add_url_cluster(builder, article.alternate_urls, priority: "0.7", changefreq: "monthly",
+                                                         lastmod: article.updated_on)
       end
     end
 
@@ -66,7 +66,10 @@ module Sitemaps
     end
 
     def add_localized_urls(builder, path, priority:, changefreq:, lastmod: nil)
-      alternates = LocalizedPath.alternates(path, SITE_URL)
+      add_url_cluster(builder, LocalizedPath.alternates(path, SITE_URL), priority:, changefreq:, lastmod:)
+    end
+
+    def add_url_cluster(builder, alternates, priority:, changefreq:, lastmod: nil)
       I18n.available_locales.each do |locale|
         add_url(builder, alternates.fetch(locale.to_s), priority:, changefreq:, lastmod:, alternates:)
       end

@@ -1,0 +1,133 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Le VIX mesure la volatilité que les options sur le S&amp;P 500 anticipent pour les 30 prochains jours, exprimée en pourcentage annualisé.</li>
+    <li>En divisant le VIX par la racine carrée de 12, on obtient la variation attendue sur un mois : un VIX de 20 correspond à une fourchette habituelle d'environ ±5,8 %.</li>
+    <li>Depuis 1990, la clôture médiane du VIX est d'environ 17,6 et il n'a fini au-dessus de 30 qu'environ 8 % des séances ; ses records, proches de 80, datent d'octobre-novembre 2008 et de mars 2020.</li>
+    <li>Le VIX monte presque toujours quand les actions chutent : sur plus de 100 séances de baisse du S&amp;P 500 supérieure à 3 % depuis 1990, il a progressé dans toutes sauf une.</li>
+    <li>On ne peut pas acheter le VIX lui-même. Les produits adossés aux contrats à terme sur le VIX s'érodent avec le temps : ce sont des outils de trading à très court terme, pas des placements.</li>
+  </ul>
+</div>
+
+<p>Le <strong>VIX</strong>, ou Cboe Volatility Index, est le baromètre de la peur le plus suivi des marchés. Il mesure l'ampleur des variations que les investisseurs anticipent sur le S&amp;P 500 pour les 30 prochains jours, à partir des prix qu'ils paient pour les options sur cet indice. Un VIX bas signale un marché calme et une assurance bon marché ; un VIX élevé, des investisseurs prêts à payer cher pour se protéger.</p>
+
+<p>Le VIX ne prédit pas la direction du marché, seulement l'amplitude attendue des mouvements, à la hausse comme à la baisse. Mais en pratique, il bondit quand la bourse recule, d'où son surnom d'« indice de la peur ». Même s'il porte sur les actions américaines, il est suivi par les investisseurs du monde entier, y compris ceux exposés au CAC 40 : les grandes paniques sont mondiales.</p>
+
+<h2>Que mesure exactement le VIX ?</h2>
+
+<p>Le prix d'une option dépend en partie de la volatilité attendue de son sous-jacent : plus le marché peut bouger, plus l'option vaut cher. En inversant le raisonnement, le prix des options révèle la volatilité que le marché anticipe. C'est la <strong>volatilité implicite</strong>.</p>
+
+<p>Le Cboe calcule le VIX à partir d'un large éventail d'options sur le S&amp;P 500 dont l'échéance se situe entre 23 et 37 jours environ, combinées pour viser un horizon constant de 30 jours. La méthode actuelle, en place depuis 2003, ne dépend d'aucun modèle de valorisation particulier, et l'historique a été reconstitué jusqu'en 1990 : c'est de là que partent les cours de clôture quotidiens du <%= link_to_instrument "^VIX", "VIX" %> chez VantageLedger.</p>
+
+<p>Le chiffre s'exprime en points de pourcentage annualisés. Un VIX à 20 signifie que les options sont valorisées comme si la volatilité annualisée du S&amp;P 500 (l'écart-type de ses rendements) devait être d'environ 20 % au cours du mois à venir. L'Europe a son équivalent, le VSTOXX, calculé sur les options de l'Euro Stoxx 50.</p>
+
+<h2>Comment traduire le VIX en variation attendue ?</h2>
+
+<p>La volatilité évolue comme la racine carrée du temps. Pour passer du chiffre annuel au chiffre mensuel, on divise donc par la racine carrée de 12 :</p>
+
+<p class="article-formula">Variation attendue sur 1 mois ≈ VIX ÷ √12 ≈ VIX ÷ 3,46</p>
+
+<p>Avec un VIX à 20, on obtient 20 ÷ 3,46 ≈ <strong>±5,8 %</strong>. Si le S&amp;P 500 cote 6 000 points, le marché des options anticipe une fourchette à un écart-type d'environ 5 650 à 6 350 points sur le mois suivant. Sous l'hypothèse d'une loi normale, l'indice terminerait dans cette fourchette environ deux fois sur trois.</p>
+
+<p>Le même calcul fonctionne pour une séance, avec environ 252 jours de bourse par an : 20 ÷ √252 ≈ 1,3 % par jour. Les traders parlent de la « règle de 16 », car √252 est proche de 16 : un VIX à 32 suggère des variations quotidiennes d'environ 2 %.</p>
+
+<div class="article-callout">
+  <p><strong>Un ordre de grandeur, pas une limite.</strong> Les rendements réels ne suivent pas une loi normale. Les krachs produisent des mouvements bien plus violents que ce que la courbe en cloche autorise : la fourchette de ±5,8 % décrit des conditions ordinaires, pas un plafond.</p>
+</div>
+
+<h2>Le VIX aujourd'hui</h2>
+
+<p>Le tableau ci-dessous montre la dernière clôture du VIX et celle du S&amp;P 500, avec leur niveau un an plus tôt et leur fourchette sur 52 semaines.</p>
+
+<%= article_snapshot "^VIX", "^GSPC", unit: :points %>
+
+<p>La fourchette sur 52 semaines en dit souvent plus que le dernier chiffre. Un VIX resté toute l'année entre 13 et 20 ne décrit pas le même marché qu'un VIX passé par 50 quelques mois plus tôt, même si les deux clôturent aujourd'hui à 18. Vous pouvez afficher le <%= link_to_instrument "^GSPC", "S&P 500" %> sur le même graphique pour voir leurs mouvements en miroir.</p>
+
+<h2>Qu'est-ce qu'un VIX élevé ou bas ?</h2>
+
+<p>Nous avons analysé toutes les clôtures quotidiennes du VIX de janvier 1990 à octobre 2026, soit plus de 9 000 séances. La moyenne ressort à environ 19,4 et la médiane à environ 17,6 : la moyenne est plus haute parce que les pics ponctuels la tirent vers le haut. La clôture la plus basse, 9,14, date de novembre 2017.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Clôture du VIX</th>
+        <th scope="col">Part des séances, 1990–2026</th>
+        <th scope="col">Contexte typique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Moins de 15</th><td>Environ 32 %</td><td>Marché calme, hausse régulière</td></tr>
+      <tr><th scope="row">De 15 à 20</th><td>Environ 31 %</td><td>Conditions normales</td></tr>
+      <tr><th scope="row">De 20 à 30</th><td>Environ 29 %</td><td>Inquiétude, corrections</td></tr>
+      <tr><th scope="row">Plus de 30</th><td>Environ 8 %</td><td>Fortes baisses, crises</td></tr>
+      <tr><th scope="row">Plus de 40</th><td>Environ 2 %</td><td>Panique</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Les records se concentrent sur deux épisodes. Le 20 novembre 2008, au cœur de la crise financière, le VIX a clôturé à 80,86, après 80,06 le 27 octobre. Le 16 mars 2020, au début des confinements, il a fini à 82,69, sa plus haute clôture historique. D'autres pics ont marqué les esprits : le 5 février 2018, il a plus que doublé en une séance, de 17,31 à 37,32, et le 8 avril 2025 il a clôturé au-dessus de 52 en pleine tempête sur les droits de douane.</p>
+
+<h2>Pourquoi le VIX s'envole quand la bourse chute</h2>
+
+<p>Deux forces font grimper le VIX dans les baisses. D'abord, un marché qui recule est réellement plus agité : les fortes séances de baisse ont tendance à s'enchaîner, donc la volatilité constatée augmente. Ensuite, les investisseurs se ruent sur les options de vente (puts) pour s'assurer, ce qui fait monter leur prix et donc la volatilité implicite.</p>
+
+<p>Les données montrent à quel point le lien est étroit. Sur plus de 9 000 séances depuis 1990, la variation quotidienne du VIX et le rendement quotidien du S&amp;P 500 affichent une corrélation d'environ −0,7, et ils ont évolué en sens inverse environ 78 % des jours. Lors des 107 séances où le S&amp;P 500 a perdu plus de 3 %, le VIX a progressé dans toutes sauf une, de 21 % en moyenne.</p>
+
+<p>La relation est asymétrique : les hausses de marché font baisser le VIX en douceur, les krachs le propulsent brutalement. Cela reflète la peur des pertes, bien plus forte que l'attrait des gains. L'histoire de ces épisodes est racontée dans <%= link_to_article "stock-market-crashes-history" %>.</p>
+
+<h2>Pourquoi le VIX finit par redescendre</h2>
+
+<p>Contrairement au cours d'une action, le VIX ne peut pas monter indéfiniment. La panique coûte cher à entretenir et le marché finit par se calmer ou par trouver un nouveau prix d'équilibre. C'est ce qu'on appelle le <strong>retour à la moyenne</strong>.</p>
+
+<p>Depuis 1990, chaque fois que le VIX a clôturé au-dessus de 40, il est repassé sous 25 en quelques semaines ou quelques mois : deux à trois mois après les pics de 1998 et 2001, trois semaines après celui d'avril 2025, environ trois mois après celui du Covid début 2020. L'exception est la crise de 2008 : il a fallu attendre juillet 2009, près de dix mois après le premier passage au-dessus de 40.</p>
+
+<p>Autre régularité, plus discrète : la volatilité implicite surestime généralement celle qui suit. Nous avons comparé chaque clôture du VIX depuis 1990 à la volatilité réalisée du S&amp;P 500 sur les 21 séances suivantes. Le VIX s'est établi en moyenne à 19,4 contre 15,3 pour la volatilité réalisée, et il a été le plus élevé des deux environ 86 % du temps. Les vendeurs d'options sont rémunérés pour porter le risque de krach, et cette prime se lit dans le VIX.</p>
+
+<h2>Peut-on investir dans le VIX ?</h2>
+
+<p>Non. Le VIX est un indicateur calculé, pas un actif négociable : il n'y a rien à acheter. On peut en revanche négocier des <strong>contrats à terme (futures) sur le VIX</strong>, des options sur le VIX et des produits cotés (ETP ou ETN) qui détiennent ces contrats. Leur comportement n'a pas grand-chose à voir avec l'indice affiché.</p>
+
+<h3>Pourquoi les produits sur futures VIX s'érodent</h3>
+
+<p>Comme le VIX tend à revenir vers sa moyenne, les contrats à un ou deux mois cotent en général au-dessus d'un VIX bas. Cette pente ascendante s'appelle le <strong>report</strong> (en anglais, <em>contango</em>). Un produit qui détient des contrats courts doit sans cesse vendre celui qui arrive à échéance et acheter le suivant, plus cher. Chaque roulement coûte un peu, et sur plusieurs mois ces coûts se cumulent en pertes lourdes, même si le VIX finit là où il avait commencé.</p>
+
+<p>Les produits « longs volatilité » ont historiquement perdu l'essentiel de leur valeur sur plusieurs années, et beaucoup ont dû procéder à des regroupements d'actions successifs pour éviter que leur cours ne tende vers zéro. Le pari inverse est tout aussi dangereux : le 5 février 2018, jour où le VIX a plus que doublé, XIV, un ETN conçu pour profiter de la baisse de la volatilité, a perdu plus de 90 % de sa valeur en une nuit, et son émetteur l'a liquidé dans les semaines suivantes.</p>
+
+<div class="article-callout">
+  <p><strong>Avertissement.</strong> Les futures, options et ETP sur le VIX sont complexes, souvent à effet de levier, et conçus pour une détention de très courte durée. Ils peuvent perdre l'essentiel de leur valeur en quelques semaines, voire en une journée pour les produits inversés. Lisez le prospectus et comprenez le mécanisme du report avant toute opération. Ce n'est pas une couverture pour un PEA ou une assurance-vie.</p>
+</div>
+
+<h2>Comment les investisseurs utilisent le VIX</h2>
+
+<p>Pour un investisseur de long terme, le VIX est un thermomètre, pas un signal d'achat ou de vente. Quelques usages concrets :</p>
+
+<ul>
+  <li><strong>Jauge du sentiment.</strong> Un VIX proche de ses plus bas signale la complaisance ; au-dessus de 30, la peur. Les investisseurs à contre-courant notent que les pics sont souvent survenus près des points bas, mais un VIX élevé peut le rester des mois, comme en 2008.</li>
+  <li><strong>Calibrer ses attentes.</strong> La règle du ÷√12 indique si une baisse de 5 % en un mois est banale ou exceptionnelle dans les conditions du moment.</li>
+  <li><strong>Prix de l'assurance.</strong> Quand le VIX est haut, acheter des puts coûte cher ; quand il est bas, la protection est bon marché.</li>
+  <li><strong>Compléter les autres indicateurs.</strong> Les outils de volatilité d'un graphique, comme l'<%= link_to_article "average-true-range-atr", "Average True Range (ATR)" %> ou les <%= link_to_article "bollinger-bands", "bandes de Bollinger" %>, mesurent les mouvements passés ; le VIX montre ce que les options anticipent.</li>
+</ul>
+
+<p>Un VIX durablement au-dessus de 30 a souvent accompagné les <%= link_to_article "bull-vs-bear-market", "marchés baissiers" %>, tandis que les longues périodes sous 15 ont plutôt coïncidé avec des hausses régulières. Aucun des deux ne dit quand le régime va changer.</p>
+
+<p>Sur VantageLedger, le VIX se trace avec les mêmes indicateurs que n'importe quel autre instrument, et une <%= link_to "alerte sur indicateur", indicator_alerts_path %> peut vous prévenir par e-mail quand la condition choisie est remplie, vérifiée une fois par jour à la clôture.</p>
+
+<p class="article-cta"><%= link_to "Ouvrir le graphique du VIX", instrument_path("^VIX"), class: "btn btn-primary" %></p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Quel est le niveau normal du VIX ?</h3>
+<p>Depuis 1990, la clôture médiane du VIX est d'environ 17,6 et sa moyenne d'environ 19,4. Entre 12 et 20, le marché est ordinaire ; au-delà de 30 c'est inhabituel, au-delà de 40 rare.</p>
+
+<h3>Quel est le record historique du VIX ?</h3>
+<p>La plus haute clôture est de 82,69, le 16 mars 2020, au début du krach du Covid. La crise financière s'en était approchée, avec 80,86 le 20 novembre 2008.</p>
+
+<h3>Un VIX élevé annonce-t-il un rebond de la bourse ?</h3>
+<p>Pas forcément. Les pics sont souvent survenus près de points bas de court terme, car la peur culmine quand les prix sont déprimés, mais en 2008 le VIX a clôturé chaque jour au-dessus de 40 d'octobre à décembre, et les actions n'ont touché leur point bas qu'en mars 2009.</p>
+
+<h3>Pourquoi le VIX monte-t-il quand les actions baissent ?</h3>
+<p>Un marché en baisse est plus volatil et les investisseurs achètent des puts pour se protéger, ce qui fait monter la volatilité implicite mesurée par le VIX. Depuis 1990, les deux ont évolué en sens inverse environ trois jours sur quatre.</p>
+
+<h3>Peut-on acheter le VIX depuis un compte-titres ?</h3>
+<p>Pas directement. On peut négocier des futures, des options ou des ETP sur le VIX, mais ils suivent les contrats à terme et non l'indice, et tendent à perdre de la valeur avec le temps : ce sont des instruments de court terme.</p>

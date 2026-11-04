@@ -1,0 +1,194 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>L'oscillateur stochastique indique où se situe la dernière clôture dans la fourchette plus haut–plus bas des 14 dernières séances, sur une échelle de 0 (au plus bas) à 100 (au plus haut).</li>
+    <li>VantageLedger trace le stochastique lent en paramètres 14, 3, 3 : le %K brut est lissé sur 3 séances, et le %D est une moyenne sur 3 séances de ce %K lissé.</li>
+    <li>Au-dessus de 80, les clôtures se concentrent en haut de la fourchette récente, ce qui ne veut pas dire que le cours doit baisser : en forte tendance haussière, le stochastique peut rester au-dessus de 80 pendant des semaines.</li>
+    <li>Le stochastique réagit plus vite que le RSI 14. Le 23 octobre 2026, le %K lent d'Apple valait environ 86, contre environ 64 pour son RSI.</li>
+  </ul>
+</div>
+
+<p>L'<strong>oscillateur stochastique</strong> est un indicateur de momentum qui répond à une seule question : le cours clôture-t-il plutôt en haut ou plutôt en bas de sa fourchette récente ? Il compare la dernière clôture au plus haut et au plus bas des 14 dernières séances, et exprime le résultat entre 0 et 100. Au-dessus de 80, on parle de surachat ; en dessous de 20, de survente.</p>
+
+<p>George Lane l'a popularisé dans les années 1950 à partir d'une observation simple : dans un marché haussier, les clôtures se font plutôt près des plus hauts du jour, et dans un marché baissier près des plus bas. Quand ce schéma se dérègle, le momentum s'essouffle, souvent avant que le cours lui-même ne se retourne.</p>
+
+<h2>Comment se calcule l'oscillateur stochastique ?</h2>
+
+<p>Le calcul produit deux courbes : %K (la ligne principale) et %D (sa ligne de signal). On part du <strong>%K brut</strong> :</p>
+
+<p class="article-formula">%K brut = (Clôture − Plus bas sur 14 séances) ÷ (Plus haut sur 14 séances − Plus bas sur 14 séances) × 100</p>
+
+<p>Un %K brut de 100 signifie que le titre a clôturé au plus haut des 14 dernières séances ; 0, au plus bas ; 50, pile au milieu de la fourchette. Les plus hauts et plus bas sont des extrêmes en séance, pas des clôtures : un titre qui grimpe puis rechute dans la journée élargit la fourchette et fait baisser le %K.</p>
+
+<p>La <strong>ligne %D</strong> est une moyenne mobile simple du %K sur 3 périodes. Comme elle bouge plus lentement, les croisements entre %K et %D constituent les signaux de base de l'oscillateur.</p>
+
+<h2>Stochastique rapide, lent ou complet : lequel affiche le graphique ?</h2>
+
+<p>Le mot « stochastique » recouvre trois variantes qui ne diffèrent que par le degré de lissage. C'est la principale source de confusion : deux plateformes peuvent afficher « Stochastique 14 » et tracer des courbes différentes.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Variante</th>
+        <th scope="col">Ligne %K</th>
+        <th scope="col">Ligne %D</th>
+        <th scope="col">Caractère</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Stochastique rapide</th>
+        <td>%K brut</td>
+        <td>Moyenne sur 3 périodes du %K brut</td>
+        <td>Très nerveux, beaucoup de faux signaux</td>
+      </tr>
+      <tr>
+        <th scope="row">Stochastique lent</th>
+        <td>Moyenne sur 3 périodes du %K brut (le %D rapide)</td>
+        <td>Moyenne sur 3 périodes du %K lent</td>
+        <td>Le réglage le plus courant</td>
+      </tr>
+      <tr>
+        <th scope="row">Stochastique complet</th>
+        <td>%K brut lissé sur un nombre de périodes au choix</td>
+        <td>Moyenne du %K complet sur un nombre de périodes au choix</td>
+        <td>Entièrement paramétrable ; 14, 3, 3 équivaut au lent</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>VantageLedger trace le <strong>stochastique lent 14, 3, 3</strong> : une fenêtre de 14 séances, un %K lissé sur 3 séances et un %D moyenné sur 3 séances supplémentaires. En notation « complète », c'est un (14, 3, 3). Il faut 18 séances de données avant d'obtenir la première valeur de %D. Si vous comparez avec une autre plateforme, vérifiez qu'elle utilise les trois mêmes paramètres : un stochastique rapide paraîtra beaucoup plus heurté.</p>
+
+<h2>Exemple chiffré : Apple le 23 octobre 2026</h2>
+
+<p>Voici le calcul pour <%= link_to_instrument "AAPL", "Apple (AAPL)" %> à la clôture du 23 octobre 2026, à partir de l'historique de cours quotidien de VantageLedger. Ces cours, en dollars, sont ajustés des divisions d'actions et des dividendes, et les valeurs correspondent à ce que trace le graphique.</p>
+
+<ol>
+  <li><strong>Trouver la fourchette des 14 séances.</strong> Le plus haut des 14 dernières séances était de 351,73 $, atteint le jour même. Le plus bas était de 330,62 $, le 6 octobre.</li>
+  <li><strong>Calculer le %K brut.</strong> Apple a clôturé à 347,73 $. (347,73 − 330,62) ÷ (351,73 − 330,62) = 17,11 ÷ 21,11 = 0,811, soit un %K brut de 81,1.</li>
+  <li><strong>Le lisser en %K lent.</strong> Le %K brut valait 76,3 le 21 octobre et 99,2 le 22 octobre, jour où Apple a clôturé à 14 cents seulement de son plus haut de séance. La moyenne de 76,3, 99,2 et 81,1 donne 85,5.</li>
+  <li><strong>Calculer le %D.</strong> Le %K lent valait 71,4, 78,9 et 85,5 sur les trois dernières séances : le %D ressort à 78,6.</li>
+</ol>
+
+<p>Le passage de 81,1 à 99,2 puis retour en deux jours montre pourquoi personne ne travaille sur la ligne brute : une seule clôture solide l'envoie au plafond. Le %K lissé de 85,5 dit la même chose plus calmement. Apple clôturait dans le haut d'une fourchette assez étroite de 21 $, et le %K restait au-dessus du %D : le momentum de court terme pointait encore vers le haut.</p>
+
+<p>Le même jour, le <%= link_to_instrument "^GSPC", "S&P 500" %> affichait un %K lent d'environ 26 et un %D d'environ 36, après un repli de 2,5 % depuis sa clôture du 6 octobre. Le <%= link_to_instrument "^FCHI", "CAC 40" %>, lui, se situait à mi-chemin, avec un %K proche de 53. Même jour, lectures opposées : l'oscillateur mesure chaque actif par rapport à sa propre fourchette récente.</p>
+
+<h2>Que signifient les niveaux 80 et 20 ?</h2>
+
+<p>Les lignes 80 et 20 sont des conventions, pas des lois. Au-dessus de 80, la clôture se trouve dans le cinquième supérieur de la fourchette des 14 séances ; en dessous de 20, dans le cinquième inférieur. Cela décrit où le cours a été, pas où il va.</p>
+
+<p>En tendance, l'oscillateur peut rester collé à un extrême longtemps. Le %K lent d'Apple est resté au-dessus de 78 du 17 au 28 septembre 2026, pendant que le titre clôturait entre 336 et 341 $, dans le haut de sa fourchette. Vendre à chaque passage au-dessus de 80 serait revenu à vendre dans la force. La lecture utile dépend du contexte :</p>
+
+<ul>
+  <li><strong>En tendance haussière</strong>, le surachat confirme la force. Les replis du %K vers 20–30 suivis d'un rebond sont les moments que surveillent les suiveurs de tendance.</li>
+  <li><strong>En tendance baissière</strong>, la survente confirme la faiblesse, et ce sont les rebonds vers 70–80 qui échouent qui comptent.</li>
+  <li><strong>Dans un marché sans tendance</strong>, la lecture classique « vendre au-dessus de 80, acheter sous 20 » fonctionne le mieux, car le cours revient sans cesse dans sa fourchette.</li>
+</ul>
+
+<p>Savoir dans lequel de ces trois régimes on se trouve est le travail d'un indicateur de tendance. L'<%= link_to_article "adx-indicator", "ADX" %> est conçu pour cela, et une simple <%= link_to_article "moving-averages-sma-vs-ema", "moyenne mobile à 200 jours" %> en donne une version grossière.</p>
+
+<h2>Comment utiliser les croisements %K / %D ?</h2>
+
+<p>Un <strong>croisement haussier</strong> se produit quand le %K passe au-dessus du %D ; un <strong>croisement baissier</strong>, quand il passe en dessous. Même sur un stochastique lent, ces croisements sont fréquents, d'où la nécessité de les filtrer :</p>
+
+<ol>
+  <li><strong>L'emplacement.</strong> Un croisement haussier sous 20 ou baissier au-dessus de 80 pèse plus lourd qu'un croisement au milieu de l'échelle.</li>
+  <li><strong>Le sens de la tendance.</strong> Ne retenir que les croisements dans le sens de la tendance de fond.</li>
+  <li><strong>La confirmation.</strong> Attendre que le cours agisse lui-même, par exemple une clôture au-dessus du plus haut de la veille après un croisement haussier.</li>
+</ol>
+
+<p>Apple illustre encore les compromis. Son %K lent est passé d'environ 95 le 21 septembre à 33 le 5 octobre. Le 6 octobre, le %K (38,9) est repassé au-dessus du %D (35,0), et le 23 octobre le titre était passé de 333,63 à 347,73 $. Une lecture stricte aurait ignoré ce signal, survenu au-dessus de 20. Un exemple ne prouve rien, dans un sens comme dans l'autre : il rappelle simplement que les règles sont des filtres, pas des garanties.</p>
+
+<h2>Les divergences du stochastique</h2>
+
+<p>Une <strong>divergence</strong> est un désaccord entre le cours et l'oscillateur. Lane leur accordait une importance particulière.</p>
+
+<ul>
+  <li><strong>Divergence baissière :</strong> le cours inscrit un plus haut plus élevé, mais le stochastique un plus haut moins élevé. Chaque poussée clôture de façon moins convaincante en haut de la fourchette.</li>
+  <li><strong>Divergence haussière :</strong> le cours inscrit un plus bas plus bas, mais le stochastique un plus bas plus haut. Les vendeurs perdent la main.</li>
+</ul>
+
+<p>Les divergences sont des avertissements, pas des outils de timing. Un titre peut enchaîner deux ou trois divergences pendant que la tendance se poursuit. Elles prennent du poids quand elles coïncident avec la cassure d'une ligne de tendance ou l'échec d'un franchissement de résistance. Comme le stochastique est plafonné à 100, les divergences en haut d'échelle sont fréquentes et demandent une prudence particulière.</p>
+
+<h2>Stochastique, RSI ou Stochastic RSI ?</h2>
+
+<p>Le stochastique et le <%= link_to_article "rsi-indicator", "RSI" %> partagent une échelle de 0 à 100 et le même vocabulaire de surachat, mais ils ne mesurent pas la même chose. Le Stochastic RSI, que VantageLedger trace aussi, combine les deux.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        <th scope="col">Stochastique (14, 3, 3)</th>
+        <th scope="col">RSI (14)</th>
+        <th scope="col">Stochastic RSI (14, 3, 3)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Ce qu'il mesure</th>
+        <td>La clôture par rapport à la fourchette des 14 séances</td>
+        <td>Hausses moyennes contre baisses moyennes, de clôture à clôture</td>
+        <td>Le RSI par rapport à sa propre fourchette sur 14 séances</td>
+      </tr>
+      <tr>
+        <th scope="row">Utilise plus hauts et plus bas</th>
+        <td>Oui</td>
+        <td>Non, clôtures seulement</td>
+        <td>Non, clôtures seulement</td>
+      </tr>
+      <tr>
+        <th scope="row">Seuils usuels</th>
+        <td>80 / 20</td>
+        <td>70 / 30</td>
+        <td>80 / 20</td>
+      </tr>
+      <tr>
+        <th scope="row">Vitesse</th>
+        <td>Rapide</td>
+        <td>Plus lent, atteint rarement les extrêmes</td>
+        <td>La plus rapide, passe souvent de 0 à 100 en quelques jours</td>
+      </tr>
+      <tr>
+        <th scope="row">Apple, 23 oct. 2026</th>
+        <td>%K 85,5</td>
+        <td>63,9</td>
+        <td>%K 91,5</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>La ligne Apple rend la différence concrète. Sur le même historique, le RSI disait « plutôt fort », le stochastique « près du haut de la fourchette », et le Stochastic RSI « RSI au sommet de sa propre fourchette ». Aucun n'a tort. Le RSI convient à l'analyse de mouvements plus longs, le stochastique aux oscillations courtes dans un range, et le Stochastic RSI est un déclencheur très sensible qui exige un filtre de tendance. Tushar Chande et Stanley Kroll l'ont présenté en 1994 justement parce que le RSI classique peut passer des semaines sans toucher 70 ou 30.</p>
+
+<p>Pour situer ces outils parmi les indicateurs de tendance et de volatilité, lisez <%= link_to_article "best-technical-indicators" %>. Le <%= link_to_article "macd-indicator", "MACD" %> en est le complément naturel : un indicateur de momentum qui suit la tendance et indique de quel côté prendre les signaux du stochastique.</p>
+
+<h2>Les erreurs courantes avec le stochastique</h2>
+
+<ul>
+  <li><strong>Prendre 80 pour un signal de vente.</strong> Le surachat décrit une force. Vendre à découvert dans une tendance haussière, c'est lutter contre elle.</li>
+  <li><strong>Comparer des réglages différents.</strong> Un stochastique rapide et un stochastique lent sur la même fenêtre de 14 jours peuvent se contredire pendant plusieurs séances.</li>
+  <li><strong>Négliger les fourchettes étroites.</strong> Quand la fourchette des 14 séances est serrée, un petit mouvement fait traverser toute l'échelle au %K. Dans l'exemple d'Apple, la fourchette de 21 $ ne représentait qu'environ 6 % du cours.</li>
+  <li><strong>L'utiliser seul.</strong> Le stochastique ignore la tendance. Associez-le à un filtre de tendance et à un stop fondé sur la volatilité, comme l'<%= link_to_article "average-true-range-atr", "ATR" %>.</li>
+</ul>
+
+<p>Le screener permet de chercher une condition sur le stochastique dans tous les actifs, par exemple un %K qui croise le %D ou un %K sous 20, et une alerte sur indicateur vous prévient par e-mail quand elle se réalise sur un titre précis. Les deux fonctionnent sur les cours de clôture quotidiens.</p>
+
+<p class="article-cta"><%= link_to "Repérer les signaux du stochastique", screeners_path, class: "btn btn-primary" %></p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Quels réglages choisir pour l'oscillateur stochastique ?</h3>
+<p>Le standard est 14, 3, 3 (fenêtre de 14 séances, lissage sur 3 séances du %K et du %D), celui que trace VantageLedger. Une fenêtre plus courte, comme 5, le rend plus rapide et plus bruité ; une plus longue, comme 21, plus lisse et plus lent.</p>
+
+<h3>Le stochastique est-il meilleur que le RSI ?</h3>
+<p>Aucun n'est meilleur dans l'absolu. Le stochastique réagit plus vite et tient compte des plus hauts et plus bas de séance, ce qui convient aux marchés sans tendance ; le RSI bouge plus lentement et atteint moins souvent les extrêmes, ce qui convient à l'analyse de tendance.</p>
+
+<h3>Que signifie un %K qui croise le %D à la hausse ?</h3>
+<p>Le momentum de court terme repart à la hausse par rapport à sa moyenne récente. Le signal pèse davantage sous 20 et dans le sens de la tendance de fond.</p>
+
+<h3>Le stochastique peut-il rester longtemps en surachat ?</h3>
+<p>Oui. Dans une forte tendance haussière, il peut rester au-dessus de 80 pendant des semaines, car le cours continue de clôturer près de ses plus hauts. C'est un signe de force, pas un signal de vente automatique.</p>

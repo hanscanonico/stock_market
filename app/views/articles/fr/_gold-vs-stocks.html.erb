@@ -1,0 +1,113 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Sur le long terme, les actions ont le plus souvent battu l'or, car les entreprises font croître leurs bénéfices et versent des dividendes alors que l'or ne rapporte rien ; mais l'or a mené sur certaines périodes de plusieurs années.</li>
+    <li>L'or vaut surtout comme couverture de crise : entre le sommet du S&amp;P 500 d'octobre 2007 et son creux de mars 2009, l'ETF or GLD a gagné environ 24 % quand l'indice perdait environ 57 %.</li>
+    <li>Ce n'est pas une couverture parfaite : en mars 2020, GLD a perdu plus de 12 % en huit séances, les investisseurs vendant tout pour obtenir des liquidités, avant de finir l'année en hausse d'environ 25 %.</li>
+    <li>L'or connaît ses propres traversées du désert : GLD a perdu environ 46 % entre août 2011 et décembre 2015 et n'a retrouvé son sommet de 2011 qu'en juillet 2020.</li>
+  </ul>
+</div>
+
+<p><strong>Or ou actions</strong> : c'est l'un des plus vieux débats de l'investissement. Une action est une part d'entreprise qui réalise des bénéfices, les réinvestit et verse des dividendes ; l'or est un métal qui ne rapporte rien, mais qui a conservé sa valeur à travers les siècles et tend à monter quand la confiance dans le système financier vacille. Sur la plupart des longues périodes, les actions l'ont emporté, mais la réponse dépend beaucoup des dates choisies, et le rôle de l'or dans un portefeuille n'est pas celui des actions.</p>
+
+<p>Cette page compare les deux avec des données actualisées issues des cours de clôture quotidiens de VantageLedger. Pour l'or, nous utilisons <%= link_to_instrument "GLD", "SPDR Gold Shares (GLD)" %>, le plus grand ETF or au monde, dont l'historique commence en novembre 2004. Pour les actions, le S&amp;P 500, dividendes réinvestis et en indice de prix. Tous les calculs sont en dollars.</p>
+
+<h2>Or contre S&amp;P 500 : rendements sur 1 à 20 ans</h2>
+
+<p>Le tableau ci-dessous donne le rendement annualisé et la variation totale de GLD, de l'<%= link_to_instrument "^SP500TR", "indice S&P 500 dividendes réinvestis" %> et de l'<%= link_to_instrument "^GSPC", "indice de prix du S&P 500" %>, jusqu'à la dernière clôture.</p>
+
+<%= article_trailing_returns "GLD", "^SP500TR", "^GSPC", years: [1, 3, 5, 10, 20] %>
+
+<p>Comment le lire :</p>
+
+<ol>
+  <li><strong>Comparez l'or à la colonne dividendes réinvestis.</strong> Le cours de GLD reflète déjà tout ce que touche un détenteur d'or, moins les frais du fonds. La comparaison juste se fait avec l'indice dividendes réinvestis, pas avec l'indice de prix.</li>
+  <li><strong>Le gagnant change selon la période.</strong> L'or a connu de très fortes hausses de 2005 à 2011 puis en 2024-2025 ; les actions ont dominé de 2013 à 2021. Un chiffre sur un, trois ou cinq ans dit surtout lequel de ces régimes la fenêtre a capturé.</li>
+  <li><strong>Vingt ans, c'est encore court pour l'or.</strong> L'historique de GLD commence au début d'un des grands marchés haussiers de l'or, ce qui flatte ses chiffres de long terme par rapport aux décennies précédentes.</li>
+</ol>
+
+<div class="article-callout">
+  <p><strong>Sur plus longue période.</strong> Avant l'existence de GLD, l'or avait culminé vers 850 dollars l'once en janvier 1980 et n'a retrouvé ce prix qu'en janvier 2008, près de trente ans plus tard, pendant que les actions américaines se multipliaient. L'or peut perdre face aux actions pendant très longtemps. Pour un épargnant en euros, les variations de l'euro face au dollar s'ajoutent à ces chiffres.</p>
+</div>
+
+<h2>La performance de l'or année par année</h2>
+
+<p>La grille ci-dessous donne la variation de GLD pour chaque année civile depuis 2005, sa première année complète, ainsi que l'année en cours.</p>
+
+<%= article_calendar_returns "GLD", from_year: 2005 %>
+
+<p>L'or n'est pas l'actif tranquille que sa réputation suggère. GLD a perdu environ 28 % sur la seule année 2013 et gagné environ 64 % en 2025. Ses écarts annuels ont souvent été aussi grands que ceux de la bourse, sans les dividendes ni la croissance des bénéfices qui tirent les actions vers le haut avec le temps.</p>
+
+<h2>Comment l'or se comporte-t-il pendant un krach ?</h2>
+
+<p>C'est la principale raison de détenir de l'or ; les données méritent donc un examen attentif.</p>
+
+<h3>2008 : une vraie couverture, avec une frayeur en chemin</h3>
+
+<p>Entre le record du S&amp;P 500 du 9 octobre 2007 et son plus bas du 9 mars 2009, l'indice a perdu environ 57 % tandis que GLD gagnait environ 24 %. Sur l'année 2008, GLD a progressé d'environ 5 % quand le S&amp;P 500 chutait d'environ 38 %. Mais l'or n'a pas monté en ligne droite : entre le 17 mars et le 12 novembre 2008, GLD a lui-même perdu environ 29 %, les fonds et les banques vendant tout ce qu'ils pouvaient pour lever des liquidités après la faillite de Lehman Brothers.</p>
+
+<h3>2020 : vendu d'abord, valeur refuge ensuite</h3>
+
+<p>Le krach du Covid a rejoué le même scénario en accéléré. Entre le 9 et le 19 mars 2020, GLD a perdu plus de 12 % pendant que les actions s'effondraient. Sur l'ensemble du krach, du 19 février au 23 mars, GLD a fini en baisse d'environ 4 % contre environ 34 % pour le S&amp;P 500. Puis, avec des taux directeurs ramenés à zéro et des injections massives de liquidités, l'or a flambé : GLD a terminé 2020 en hausse d'environ 25 %.</p>
+
+<h3>2022 : un amortisseur face à la hausse des taux</h3>
+
+<p>Pendant le marché baissier de 2022, du 3 janvier au 12 octobre, l'indice S&amp;P 500 dividendes réinvestis a perdu environ 25 % et GLD environ 7 %. La remontée des taux a pénalisé les deux, mais l'or bien moins.</p>
+
+<p>La leçon : l'or a eu tendance à préserver sa valeur, voire à monter, sur l'ensemble d'une crise, mais dans les jours les plus aigus d'une panique de liquidités il peut baisser avec tout le reste. Pour l'histoire des krachs eux-mêmes, lisez <%= link_to_article "stock-market-crashes-history" %>.</p>
+
+<h2>Les marchés baissiers de l'or</h2>
+
+<p>L'or a aussi ses krachs. Le tableau ci-dessous recense chaque baisse d'au moins 20 % de GLD depuis un record de clôture, avec le creux et la date du retour au sommet.</p>
+
+<%= article_drawdowns "GLD", since: "2004-11-18", threshold: 20 %>
+
+<p>Le plus long a été celui de 2011-2015 : depuis son record du 22 août 2011, GLD a perdu environ 46 % jusqu'au 17 décembre 2015, et n'a clôturé au-dessus de son sommet de 2011 que le 29 juillet 2020, près de neuf ans plus tard. Dans nos données, GLD a établi un nouveau record le 29 janvier 2026 puis se trouvait environ 26 % plus bas à la mi-juillet 2026 : une hausse spectaculaire peut se retourner vite.</p>
+
+<h2>Qu'est-ce qui fait bouger le cours de l'or ?</h2>
+
+<p>L'or n'a pas de bénéfices à valoriser : son prix dépend de l'offre, de la demande et du coût de le détenir plutôt qu'autre chose. Les principaux moteurs :</p>
+
+<ul>
+  <li><strong>Les taux d'intérêt réels.</strong> L'or ne verse aucun intérêt. Quand les rendements obligataires corrigés de l'inflation sont élevés, détenir de l'or coûte cher en revenus perdus et son prix en souffre ; quand ils baissent ou deviennent négatifs, l'or a tendance à bien se porter. Voir <%= link_to_article "interest-rates-and-the-stock-market" %>.</li>
+  <li><strong>Le dollar.</strong> L'or est coté en dollars : un dollar faible tend à le soutenir, un dollar fort à le freiner.</li>
+  <li><strong>Les achats des banques centrales.</strong> Elles détiennent de l'or comme actif de réserve et en ont été d'importants acheteurs nets ces dernières années.</li>
+  <li><strong>La peur et les anticipations d'inflation.</strong> Guerres, tensions bancaires et inquiétudes sur les monnaies poussent les investisseurs vers l'or.</li>
+  <li><strong>La bijouterie et l'industrie</strong>, notamment en Inde et en Chine, qui comptent davantage pour la demande de long terme que pour les variations quotidiennes.</li>
+</ul>
+
+<h2>Comment détenir de l'or depuis la France, et à quel coût ?</h2>
+
+<ul>
+  <li><strong>Les ETC or adossés à de l'or physique</strong>, cotés en Europe, sont la solution la plus simple sur un compte-titres ; certains contrats d'assurance-vie en proposent aussi. Ils ne sont pas éligibles au PEA. Leurs frais annuels sont en général compris entre 0,1 % et 0,4 % environ.</li>
+  <li><strong>Les ETF américains</strong> comme GLD (environ 0,40 % par an) et l'<%= link_to_instrument "IAU", "iShares Gold Trust (IAU)" %> (environ 0,25 %) servent de référence de marché, mais un particulier résidant en France n'y a généralement pas accès, faute de document d'information clé en français.</li>
+  <li><strong>L'or physique</strong> (pièces, lingots) : on paie une prime au-dessus du cours à l'achat et on subit souvent une décote à la revente, plus le stockage et l'assurance. Les petites pièces ont les primes les plus élevées. À la revente, l'or physique relève d'une fiscalité spécifique, une taxe forfaitaire sur le prix de cession ou, sur option et avec justificatifs, le régime des plus-values avec abattement pour durée de détention ; vérifiez les règles en vigueur sur impots.gouv.fr.</li>
+  <li><strong>Les contrats à terme</strong> (<%= link_to_instrument "GC=F", "GC=F" %>) sont des produits à effet de levier réservés en pratique aux professionnels.</li>
+  <li><strong>Les actions de mines d'or</strong> sont des entreprises, pas de l'or : elles amplifient en général les mouvements du métal et ajoutent un risque propre à chaque société.</li>
+</ul>
+
+<p><strong>L'argent métal</strong> (<%= link_to_instrument "SI=F", "SI=F" %>) est souvent acheté avec l'or, mais il est bien plus volatil et plus lié à la demande industrielle. Dans nos données, les contrats à terme sur l'argent ont perdu environ 76 % entre avril 2011 et mars 2020 et n'ont retrouvé leur sommet de 2011 qu'en octobre 2025.</p>
+
+<h2>Quelle place pour l'or dans un portefeuille ?</h2>
+
+<p>L'or se comprend mieux comme une assurance que comme un moteur de croissance. Sa valeur tient à son comportement différent de celui des actions et des obligations quand tout va mal, comme en 2008 et sur l'ensemble de 2020. Une assurance a un coût : pendant les longs marchés haussiers des actions, l'or a souvent nettement décroché, comme de 2011 à 2020.</p>
+
+<p>C'est pourquoi les portefeuilles diversifiés qui intègrent de l'or en détiennent généralement une part modeste et la rééquilibrent : alléger après une forte hausse, renforcer après une chute. Une forte allocation à l'or rend la performance de long terme dépendante d'un seul actif sans revenu. Pour articuler les différentes briques, lisez <%= link_to_article "asset-allocation-diversification" %>, et pour le côté actions de la comparaison, <%= link_to_article "sp-500-historical-returns" %>.</p>
+
+<p>Pour comparer des achats mensuels d'or et de S&amp;P 500 depuis 2005, lancez la comparaison dans le simulateur.</p>
+
+<p class="article-cta"><%= link_to "Comparer l'or et le S&P 500 dans le simulateur", article_simulation_path("GLD", amount: 200, start_date: "2005-01-01", compare_with: "^SP500TR"), class: "btn btn-primary" %></p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>L'or a-t-il fait mieux que le S&amp;P 500 ?</h3>
+<p>Sur certaines périodes, oui, par exemple de 2005 à 2011 et en 2024-2025. Sur la plupart des longues périodes, le S&amp;P 500 dividendes réinvestis a fait mieux ; le tableau ci-dessus donne les chiffres actuels sur 1 à 20 ans.</p>
+
+<h3>L'or monte-t-il quand la bourse s'effondre ?</h3>
+<p>Souvent, mais pas toujours ni immédiatement. GLD a gagné environ 24 % entre le sommet du S&amp;P 500 d'octobre 2007 et son creux de mars 2009, mais il a nettement baissé pendant les pires semaines de 2008 et de mars 2020.</p>
+
+<h3>Peut-on mettre de l'or dans un PEA ?</h3>
+<p>Non, ni l'or physique ni les ETC sur l'or ne sont éligibles au PEA. On peut en détenir via un compte-titres ou, selon les contrats, en assurance-vie.</p>
+
+<h3>L'or protège-t-il de l'inflation ?</h3>
+<p>Sur de très longues périodes, il a globalement préservé son pouvoir d'achat, mais pas de façon fiable sur quelques années : il a reculé de 1980 au début des années 2000 malgré la hausse des prix, et a légèrement baissé en 2022 en pleine inflation.</p>

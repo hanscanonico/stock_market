@@ -1,0 +1,131 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Dividendes réinvestis, le S&amp;P 500 a rapporté environ 10 % par an sur les trente dernières années, soit à peu près 7 % après inflation (en dollars).</li>
+    <li>Les dividendes pèsent lourd : environ deux points de rendement par an, c'est l'écart entre l'indice de prix et l'indice de rendement total dans le tableau ci-dessous.</li>
+    <li>D'une année sur l'autre, les écarts sont énormes. Depuis 1971, l'indice a progressé environ trois années sur quatre, mais il a aussi perdu plus de 35 % en une seule année.</li>
+    <li>Tous les krachs de l'historique ont fini par être effacés, mais les plus profonds ont mis cinq ans et demi à sept ans et demi à retrouver leur ancien sommet, hors dividendes.</li>
+  </ul>
+</div>
+
+<p>Le <strong>S&amp;P 500</strong> est l'étalon que la plupart des investisseurs utilisent pour parler de « la bourse ». Il réunit environ 500 des plus grandes entreprises américaines, c'est l'indice que répliquent les ETF les plus populaires au monde, et c'est la référence que la majorité des gérants professionnels ne parviennent pas à battre. Connaître son historique permet de savoir à quel rendement s'attendre raisonnablement, et combien de patience il faut pour l'obtenir.</p>
+
+<p>Les tableaux de cette page ne sont pas des captures figées : ils sont calculés à partir des cours de clôture quotidiens de VantageLedger et se mettent à jour à chaque nouvelle séance. Les rendements glissants, les performances annuelles et les baisses sont donc toujours à jour à la date indiquée sous chaque tableau.</p>
+
+<h2>Qu'est-ce que le S&amp;P 500 ?</h2>
+
+<p>Sous sa forme actuelle à 500 valeurs, l'indice a été lancé par Standard &amp; Poor's le 4 mars 1957, en remplacement d'un indice plus étroit de 90 valeurs. Un comité de S&amp;P Dow Jones Indices sélectionne les membres selon des règles de taille, de liquidité, de flottant et de rentabilité : il faut être une grande entreprise, très échangée et bénéficiaire pour y entrer.</p>
+
+<p>Les sociétés sont pondérées par leur <strong>capitalisation flottante</strong> : plus la valeur négociable d'une entreprise est élevée, plus elle fait bouger l'indice. C'est pourquoi quelques géants comme <%= link_to_instrument "NVDA", "Nvidia" %>, <%= link_to_instrument "MSFT", "Microsoft" %>, <%= link_to_instrument "AAPL", "Apple" %> ou <%= link_to_instrument "AMZN", "Amazon" %> expliquent aujourd'hui une grande partie de ses variations. Ces dernières années, les dix premières capitalisations ont représenté plus d'un tiers de l'indice.</p>
+
+<p>Deux versions de l'indice comptent pour mesurer la performance :</p>
+
+<ul>
+  <li><strong>L'indice de prix</strong> (<%= link_to_instrument "^GSPC", "^GSPC" %>) est celui cité dans les médias. Il ignore les dividendes.</li>
+  <li><strong>L'indice de rendement total</strong> (<%= link_to_instrument "^SP500TR", "^SP500TR" %>) suppose que chaque dividende est réinvesti. C'est lui qui se rapproche le plus de ce que gagne réellement un porteur d'ETF.</li>
+</ul>
+
+<p>Pour comprendre plus largement comment sont construits les indices, lisez <%= link_to_article "stock-market-indexes-explained" %>.</p>
+
+<h2>Rendement du S&amp;P 500 sur 1, 5, 10, 20 et 30 ans</h2>
+
+<p>Voici les rendements glissants des deux versions de l'indice jusqu'à la dernière clôture. Le grand chiffre est le rendement <strong>annualisé</strong> (le taux annuel constant qui produirait le même résultat), le petit chiffre en dessous la variation totale sur la période. Les calculs sont faits en dollars.</p>
+
+<%= article_trailing_returns "^SP500TR", "^GSPC", years: [1, 3, 5, 10, 20, 30] %>
+
+<p>Trois enseignements ressortent du tableau :</p>
+
+<ol>
+  <li><strong>Le rythme de long terme est remarquablement stable.</strong> Sur 20 et 30 ans, le rendement total tourne autour de 10 % par an, alors que ces périodes incluent l'éclatement de la bulle internet, la crise financière de 2008 et les chutes de 2020 et 2022.</li>
+  <li><strong>Les périodes courtes sont trompeuses.</strong> Sur un ou trois ans, le chiffre peut être très au-dessus ou très en dessous de la moyenne, selon le point de départ.</li>
+  <li><strong>Les dividendes se capitalisent.</strong> L'écart entre les deux colonnes paraît faible sur une année, mais sur 30 ans il se transforme en un capital final bien plus élevé.</li>
+</ol>
+
+<div class="article-callout">
+  <p><strong>Et en euros ?</strong> Un investisseur européen qui achète un ETF S&amp;P 500 coté en euros subit aussi les variations du taux de change euro/dollar. Sur une longue période l'effet reste généralement secondaire par rapport à la performance des actions, mais sur quelques années il peut ajouter ou retrancher plusieurs points.</p>
+</div>
+
+<h2>Ce que signifie vraiment « 10 % par an »</h2>
+
+<p>La fameuse moyenne de 10 % mérite trois nuances avant de bâtir un plan dessus.</p>
+
+<h3>Annualisé n'est pas moyen</h3>
+
+<p>La moyenne simple des rendements annuels est toujours supérieure au rendement annualisé dès que les rendements varient, car les pertes pèsent plus que les gains : une baisse de 50 % exige une hausse de 100 % pour revenir à l'équilibre. Le chiffre annualisé du tableau est celui qui dit ce que votre argent a réellement fait.</p>
+
+<h3>Nominal n'est pas réel</h3>
+
+<p>L'inflation américaine a été d'environ 3 % par an en moyenne sur un siècle. Une fois retranchée, le rendement <strong>réel</strong> de long terme du S&amp;P 500 tourne plutôt autour de 7 % par an. Cela double tout de même le pouvoir d'achat tous les dix ans environ (c'est la <strong>règle de 72</strong> : 72 divisé par 7 donne à peu près 10). Le <%= link_to_article "compound-interest-investing", "guide des intérêts composés" %> montre l'effet sur plusieurs décennies.</p>
+
+<h3>L'année « moyenne » n'arrive presque jamais</h3>
+
+<p>Les rendements annuels se dispersent loin de la moyenne. Le S&amp;P 500 a gagné plus de 20 % de nombreuses années et en a perdu plus de 20 % quelques fois, alors que les années proches de 10 % sont étonnamment rares. Attendre un 10 % régulier est le meilleur moyen de paniquer lors d'une mauvaise année.</p>
+
+<h2>Performance du S&amp;P 500 année par année</h2>
+
+<p>La grille ci-dessous donne la performance de l'indice de prix pour chaque année civile complète depuis 1971, ainsi que l'année en cours. Ces chiffres excluent les dividendes, qui ont ajouté environ 2 points par an ces dernières décennies.</p>
+
+<%= article_calendar_returns "^GSPC", from_year: 1971 %>
+
+<p>Quelques constantes se dégagent. Les années de baisse sont moins fréquentes que les années de hausse, mais elles ne sont pas rares. Les fortes baisses arrivent en grappes autour des récessions ou des crises financières (1973-1974, 2000-2002, 2008, 2022). Et certaines des meilleures années ont suivi immédiatement les pires, comme 2009 après 2008 ou 2023 après 2022 : c'est précisément ce qu'ont manqué ceux qui ont vendu au plus bas.</p>
+
+<p>Pour la même vue dividendes compris, ouvrez <%= link_to_instrument "^SP500TR", "l'indice S&P 500 dividendes réinvestis" %>, dont l'historique commence en 1988 dans nos données.</p>
+
+<h2>Les pires krachs et le temps de reprise</h2>
+
+<p>Le tableau suivant recense toutes les baisses de 15 % ou plus de l'indice de prix depuis 1971, mesurées d'un plus haut historique en clôture jusqu'au point le plus bas qui a suivi. La dernière colonne indique la première séance où l'indice a retrouvé son ancien sommet.</p>
+
+<%= article_drawdowns "^GSPC", since: "1971-01-01", threshold: 15 %>
+
+<p>Certains épisodes méritent d'être connus :</p>
+
+<ul>
+  <li><strong>1973-1974, choc pétrolier et stagflation</strong> : une baisse de près de 50 %, effacée en plus de sept ans en termes de prix.</li>
+  <li><strong>Le lundi noir, 19 octobre 1987</strong> : l'indice a chuté de 20,5 % en une seule séance, la plus forte baisse quotidienne de son histoire, et pourtant il a terminé 1987 en légère hausse.</li>
+  <li><strong>L'éclatement de la bulle internet, 2000-2002</strong> : une perte d'environ 49 % avec l'effondrement des valorisations technologiques.</li>
+  <li><strong>La crise financière, 2007-2009</strong> : la chute la plus profonde de l'ère moderne, environ 57 %, avec un retour au sommet en 2013 seulement.</li>
+  <li><strong>Le Covid, 2020</strong> : l'entrée en marché baissier la plus rapide jamais enregistrée, 16 séances entre un record et une perte de 20 %, suivie d'une reprise complète environ six mois après le sommet.</li>
+  <li><strong>2022</strong> : un recul de 25 % sous l'effet de l'inflation et de la hausse des taux, effacé en janvier 2024.</li>
+</ul>
+
+<p>Remarquez aussi les quasi-bear markets : 1990, 1998, 2018 et 2025 se sont arrêtés juste avant la barre des 20 % qui définit un marché baissier. Pour les définitions et les durées typiques, lisez <%= link_to_article "bull-vs-bear-market" %>, et pour l'histoire détaillée de chaque krach, <%= link_to_article "stock-market-crashes-history" %>.</p>
+
+<div class="article-callout">
+  <p><strong>La reprise en prix sous-estime la vraie reprise.</strong> Ces dates portent sur l'indice de prix. Dividendes réinvestis, les investisseurs ont retrouvé leur mise plus tôt : dans nos données de rendement total, environ sept mois plus tôt après 2000-2002 (octobre 2006 au lieu de mai 2007) et environ un an plus tôt après 2007-2009 (avril 2012 au lieu de mars 2013).</p>
+</div>
+
+<h2>Ce que sont devenus 200 dollars investis chaque mois</h2>
+
+<p>Rares sont ceux qui investissent une grosse somme au moment idéal : la plupart placent un peu chaque mois. Le tableau ci-dessous montre 200 dollars investis le même jour chaque mois dans l'indice dividendes réinvestis, à partir de plusieurs dates, dont janvier 2000, presque au sommet de la bulle internet.</p>
+
+<%= article_dca_scenarios "^SP500TR", amount: 200, start_dates: %w[2000-01-01 2008-01-01 2016-01-01 2021-01-01] %>
+
+<p>Même l'investisseur parti du sommet de 2000, qui a ensuite traversé deux krachs d'environ 50 %, a fini avec plusieurs fois sa mise. C'est tout l'intérêt de <%= link_to_article "dollar-cost-averaging", "l'investissement programmé (DCA)" %> : acheter régulièrement transforme les krachs en périodes où chaque euro achète davantage de parts.</p>
+
+<p class="article-cta"><%= link_to "Simuler votre propre plan sur le S&P 500", article_simulation_path("^SP500TR", amount: 200, start_date: "2016-01-01"), class: "btn btn-primary" %></p>
+
+<h2>Comment investir dans le S&amp;P 500</h2>
+
+<p>On ne peut pas acheter un indice directement, mais on peut acheter un fonds qui en détient toutes les actions. Les grands ETF américains sur le S&amp;P 500 sont :</p>
+
+<ul>
+  <li><strong><%= link_to_instrument "VOO", "Vanguard S&P 500 ETF (VOO)" %></strong>, avec des frais d'environ 0,03 % par an ;</li>
+  <li><strong><%= link_to_instrument "IVV", "iShares Core S&P 500 ETF (IVV)" %></strong>, également autour de 0,03 % ;</li>
+  <li><strong><%= link_to_instrument "SPY", "SPDR S&P 500 ETF Trust (SPY)" %></strong>, le plus ancien et le plus échangé, à environ 0,09 %.</li>
+</ul>
+
+<p>Depuis la France, ces ETF américains ne sont généralement pas accessibles aux particuliers, car ils ne publient pas le document d'information clé exigé en Europe. On passe plutôt par des ETF de droit européen (UCITS), comme <%= link_to_instrument "CSPX.L", "iShares Core S&P 500 UCITS ETF (CSPX)" %> sur un compte-titres, ou par des ETF S&amp;P 500 éligibles au PEA, qui répliquent l'indice par swap. Si vous débutez avec les fonds indiciels, commencez par <%= link_to_article "what-is-an-etf" %>, et si vous hésitez avec un indice mondial, lisez <%= link_to_article "msci-world-vs-sp-500" %>.</p>
+
+<h2>FAQ</h2>
+
+<h3>Quel est le rendement moyen du S&amp;P 500 ?</h3>
+<p>Sur longue période, environ 10 % par an dividendes réinvestis, et environ 7 % après inflation, en dollars. Le tableau des rendements glissants donne les chiffres exacts jusqu'à la dernière clôture, de 1 à 30 ans.</p>
+
+<h3>Le S&amp;P 500 inclut-il les dividendes ?</h3>
+<p>L'indice principal (^GSPC) non. La version de rendement total (^SP500TR) les réinvestit et mesure mieux ce que rapporte un ETF, avant ses frais.</p>
+
+<h3>Combien de temps faut-il au S&amp;P 500 pour se remettre d'un krach ?</h3>
+<p>Cela varie énormément. Mesuré depuis l'ancien sommet : environ six mois pour le krach de 2020, à peu près deux ans pour 2022, et de cinq ans et demi à sept ans et demi pour 1973-1974, 2000-2002 et 2007-2009 en termes de prix. Le tableau des baisses liste tous les cas depuis 1971.</p>
+
+<h3>Vaut-il mieux investir en une fois ou chaque mois ?</h3>
+<p>Historiquement, investir d'un coup l'a le plus souvent emporté, car les marchés montent plus souvent qu'ils ne baissent, mais investir chaque mois limite les regrets et correspond à la façon dont la plupart des gens gagnent leur argent. Les données sont dans <%= link_to_article "lump-sum-vs-dollar-cost-averaging" %>.</p>

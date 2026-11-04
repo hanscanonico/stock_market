@@ -1,0 +1,179 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>A simple moving average (SMA) weights every day in its window equally; an exponential moving average (EMA) gives the latest close a weight of 2/(N+1), so it turns faster and lags less.</li>
+    <li>The 20-, 50- and 200-day averages are conventions for short-, medium- and long-term trends. Their main value is that millions of people watch the same lines.</li>
+    <li>From January 1971 to October 2026, the S&amp;P 500 closed above its 200-day SMA on about 72% of trading days. The next day's price change annualized to about 9.7% after closes above the line and 4.5% after closes below, with nearly twice the volatility below.</li>
+    <li>Moving only in and out of the market on that line would have roughly halved the worst drawdown but earned less than buying and holding: about 6.9% a year in price terms against 8.3%, before costs, taxes, dividends and interest on cash.</li>
+    <li>Moving averages fail in sideways markets: the S&amp;P 500 crossed its 200-day line 372 times in that period, and most dips below it reversed within a week.</li>
+  </ul>
+</div>
+
+<p>A <strong>moving average</strong> is the average closing price over the last N trading days, recalculated every day so the line "moves" with the chart. The two main types differ in how they weight those days: the <strong>simple moving average (SMA)</strong> counts each day equally, while the <strong>exponential moving average (EMA)</strong> gives more weight to recent closes. In practice the EMA reacts faster to a turn; the SMA is smoother and less prone to false signals.</p>
+
+<p>Neither is better in general. The choice depends on whether you care more about reacting early or about avoiding noise, and the period you choose (20, 50 or 200 days) matters more than the type. Below are the formulas with a worked example, the standard periods, an original look at the 200-day line on the S&amp;P 500 since 1971, and the traps to avoid.</p>
+
+<h2>How is the simple moving average calculated?</h2>
+
+<p>The SMA adds the last N closes and divides by N:</p>
+
+<p class="article-formula">SMA = (C<sub>1</sub> + C<sub>2</sub> + … + C<sub>N</sub>) ÷ N</p>
+
+<p>Each day, the newest close enters the window and the oldest drops out. That second part is easy to forget: an SMA can rise on a day the price falls, simply because the close leaving the window was even lower. Analysts call this the <strong>drop-off effect</strong>, and it is why a 200-day SMA sometimes turns for reasons that have nothing to do with today's market.</p>
+
+<h2>How is the exponential moving average calculated?</h2>
+
+<p>The EMA blends today's close with yesterday's EMA, using a smoothing multiplier k:</p>
+
+<p class="article-formula">k = 2 ÷ (N + 1)<br>EMA<sub>today</sub> = close<sub>today</sub> × k + EMA<sub>yesterday</sub> × (1 − k)</p>
+
+<p>For a 20-day EMA, k = 2/21 ≈ 0.095, so today's close counts for about 9.5% and everything before it for the rest. For a 200-day EMA, k = 2/201 ≈ 0.01. Because each EMA value carries the previous one forward, older prices never fully disappear; their influence just shrinks geometrically. The first EMA value needs a starting point, and VantageLedger, like most charting software, seeds it with the SMA of the first N closes.</p>
+
+<h2>SMA vs. EMA: a worked example</h2>
+
+<p>Take a hypothetical stock with these seven daily closes, and a 5-day average of each type. The EMA multiplier is 2/(5+1) = 1/3, and the EMA starts on day 5 from the 5-day SMA.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Day</th>
+        <th scope="col">Close</th>
+        <th scope="col">5-day SMA</th>
+        <th scope="col">5-day EMA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>$100</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">2</th><td>$102</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">3</th><td>$101</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">4</th><td>$105</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">5</th><td>$107</td><td>$103.00</td><td>$103.00 (seed)</td></tr>
+      <tr><th scope="row">6</th><td>$110</td><td>$105.00</td><td>$105.33</td></tr>
+      <tr><th scope="row">7</th><td>$104</td><td>$105.40</td><td>$104.89</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The arithmetic:</p>
+
+<ul>
+  <li><strong>Day 5 SMA</strong>: (100 + 102 + 101 + 105 + 107) ÷ 5 = 515 ÷ 5 = 103.00.</li>
+  <li><strong>Day 6</strong>: SMA = (102 + 101 + 105 + 107 + 110) ÷ 5 = 105.00. EMA = 110 × 1/3 + 103 × 2/3 = 105.33.</li>
+  <li><strong>Day 7</strong>: SMA = (101 + 105 + 107 + 110 + 104) ÷ 5 = 105.40. EMA = 104 × 1/3 + 105.33 × 2/3 = 104.89.</li>
+</ul>
+
+<p>On day 6 the jump to $110 lifts the EMA more than the SMA. On day 7 the price falls 5.5%, and the two lines move in opposite directions: the EMA drops, while the SMA <em>rises</em>, because the $102 close leaving its window was lower than the new $104. That is the whole SMA-versus-EMA trade-off in one row.</p>
+
+<h2>Lag vs. responsiveness: which should you use?</h2>
+
+<p>Every moving average lags, because it is built from past prices. A rough rule: an N-day SMA's center of gravity sits about (N − 1)/2 days in the past, so a 200-day SMA reflects where prices were around 100 trading days ago. An EMA of the same length leans more on recent prices and turns sooner.</p>
+
+<p>Faster is not automatically better. Using VantageLedger's daily S&amp;P 500 history from 1971 to October 2026, the close crossed its 200-day <strong>SMA</strong> 372 times and its 200-day <strong>EMA</strong> 416 times: the more responsive line gave about 12% more signals, and in a choppy market more signals mostly means more false ones. The usual compromise:</p>
+
+<ul>
+  <li><strong>EMAs</strong> for shorter periods and trading signals, where reaction speed matters (MACD is built from 12- and 26-day EMAs; see the <%= link_to_article "macd-indicator", "MACD guide" %>).</li>
+  <li><strong>SMAs</strong> for long-term trend filters such as the 200-day line, where stability and comparability with what everyone else watches matter more.</li>
+</ul>
+
+<h2>The 20, 50 and 200-day moving averages</h2>
+
+<p>These three periods are conventions rather than optimized values, but conventions matter in markets: a widely watched line can attract orders simply because so many people look at it.</p>
+
+<ul>
+  <li><strong>20-day</strong> (about one month of trading): short-term trend, used by swing traders and as the middle line of <%= link_to_article "bollinger-bands" %>.</li>
+  <li><strong>50-day</strong> (about ten weeks): the medium-term trend. Pullbacks to a rising 50-day line are a classic entry point in growth stocks.</li>
+  <li><strong>200-day</strong> (about ten months): the long-term trend and the line financial media quote most. Price above a rising 200-day average is the most common definition of a long-term uptrend.</li>
+</ul>
+
+<p>The shorter the period, the more often price crosses it. Over the same 1971–2026 window, the S&amp;P 500 crossed its 20-day SMA about 29 times a year, its 50-day about 17 times a year and its 200-day fewer than 7 times a year. VantageLedger's charts draw SMA and EMA lines at 20, 50, 100 and 200 days, so you can see how each behaves on <%= link_to_instrument "AAPL", "Apple" %> or the <%= link_to_instrument "QQQ", "Nasdaq 100 ETF (QQQ)" %>.</p>
+
+<h2>Does the 200-day moving average work? What the S&amp;P 500 data shows</h2>
+
+<p>We tested the most famous use of a moving average, "stay invested when the market is above its 200-day line", on the <%= link_to_instrument "^GSPC", "S&P 500" %> price index. The method:</p>
+
+<ul>
+  <li><strong>Data</strong>: VantageLedger's daily closes for ^GSPC. The test starts on January 4, 1971, so every 200-day average uses only data from 1970 onward (the series has no data from April 1960 to December 1969), and runs to October 23, 2026: 14,071 sessions.</li>
+  <li><strong>Signal</strong>: on each day, is the close above the 200-day SMA of the last 200 closes, including that day?</li>
+  <li><strong>Return</strong>: the change from that close to the <em>next</em> day's close, so the signal never uses information it could not have had.</li>
+  <li><strong>Annualizing</strong>: the average daily log return in each group, times 252 trading days, converted back to a percentage. Price only: no dividends, no trading costs, no taxes, no interest on cash.</li>
+</ul>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">S&amp;P 500, Jan 1971 – Oct 2026</th>
+        <th scope="col">Share of trading days</th>
+        <th scope="col">Next-day price return, annualized</th>
+        <th scope="col">Volatility, annualized</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Close above 200-day SMA</th><td>72%</td><td>9.7%</td><td>13%</td></tr>
+      <tr><th scope="row">Close below 200-day SMA</th><td>28%</td><td>4.5%</td><td>25%</td></tr>
+      <tr><th scope="row">All days (buy and hold)</th><td>100%</td><td>8.3%</td><td>17%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Three findings stand out. First, the market spends most of its time above the line: 72% of sessions overall, ranging from 55% to 58% in the 1970s and 2000s to about 85% in the 1990s and 2010s. Second, returns after closes below the line were still positive on average, just lower. Third, and most striking, volatility below the line was nearly twice as high: crashes, panics and the biggest rebound days cluster there.</p>
+
+<p>What if you had held the index only after closes above the line, and sat in cash otherwise? Price return would have fallen from about 8.3% to about 6.9% a year, but the worst peak-to-trough decline would have shrunk from about 57% (2007–09) to about 28%. That is the honest picture of a 200-day filter: <strong>it is a risk-reduction tool, not a return enhancer.</strong> In reality the gap would be shifted by factors we left out: interest earned on cash helps the filter, while lost dividends, trading costs and taxes on 186 round trips hurt it.</p>
+
+<p>The table below lists the S&amp;P 500's declines of 20% or more since 1971. The filter helped most in slow, grinding bear markets: after a few false starts, it gave its last exit signal at about 1,476 in late December 2007 and its re-entry at about 943 in June 2009. It helped less in fast crashes, where the index had already fallen more than 10% from its peak before closing below the line (October 1987, February 2020). And it whipsawed in choppy stretches: 32 crossings between March 2000 and the end of 2003, and 20 between January 2022 and March 2023.</p>
+
+<%= article_drawdowns "^GSPC", since: "1971-01-01", threshold: 20 %>
+
+<h2>How to use moving averages</h2>
+
+<h3>As a trend filter</h3>
+<p>The simplest use: only consider buying when price is above a rising 200-day (or 50-day) average, and be more cautious below it. Many long-term investors use it only to avoid adding money into a collapsing market.</p>
+
+<h3>As dynamic support and resistance</h3>
+<p>In a steady uptrend, pullbacks often stall near the 20- or 50-day line; in a downtrend, rallies often fail there. Treat the average as a zone rather than a precise level, and look for confirmation from price action or volume.</p>
+
+<h3>For crossovers</h3>
+<p>A shorter average crossing a longer one signals a change in trend. The best-known is the 50-day crossing above the 200-day, the <strong>golden cross</strong>, and its opposite, the <strong>death cross</strong>; see <%= link_to_article "golden-cross-death-cross" %>. Crossovers between two averages are slower than price-versus-average signals but produce fewer whipsaws.</p>
+
+<p>You can track any of these without watching the chart: the <%= link_to "screener", screeners_path %> lists every asset where, for example, the 50-day SMA has just crossed above the 200-day, and an <%= link_to "indicator alert", indicator_alerts_path %> can email you when it happens on a chosen asset.</p>
+
+<p class="article-cta"><%= link_to "Find moving-average crossovers", screeners_path, class: "btn btn-primary" %></p>
+
+<h2>Other moving averages: WMA, HMA, DEMA, TEMA and KAMA</h2>
+
+<p>Several variants try to reduce lag without adding too much noise. All are available on VantageLedger charts:</p>
+
+<ul>
+  <li><strong>WMA (weighted)</strong>: linear weights, the latest day counting N times as much as the oldest.</li>
+  <li><strong>HMA (Hull)</strong>: combines WMAs of different lengths and smooths the result, giving a fast line with little lag.</li>
+  <li><strong>DEMA and TEMA (double and triple exponential)</strong>: subtract part of the lag by combining an EMA with EMAs of itself. Very responsive, and correspondingly jumpier.</li>
+  <li><strong>KAMA (Kaufman adaptive)</strong>: speeds up when prices move efficiently in one direction and slows down when they chop sideways, which directly targets the whipsaw problem.</li>
+</ul>
+
+<p>None of them escapes the basic trade-off: whatever reduces lag also lets more noise through.</p>
+
+<h2>Moving average pitfalls</h2>
+
+<ul>
+  <li><strong>Whipsaws in sideways markets.</strong> When prices range, they cross the average back and forth. Of the 186 times the S&amp;P 500 closed below its 200-day SMA between 1971 and October 2026, 111 lasted five sessions or fewer before it closed back above. Some traders require a close a few percent beyond the line, or two consecutive closes, before acting.</li>
+  <li><strong>Lag at turning points.</strong> A long average confirms a new trend only after a sizable part of the move has happened.</li>
+  <li><strong>Optimizing the period.</strong> Searching for the "best" period on past data (say, a 163-day EMA) almost always finds one that worked historically and fails afterwards.</li>
+  <li><strong>Ignoring the slope.</strong> Price above a falling 200-day average is a weaker signal than price above a rising one.</li>
+</ul>
+
+<p>For how moving averages fit with oscillators and volatility tools, see <%= link_to_article "best-technical-indicators" %> and <%= link_to_article "technical-analysis-for-beginners" %>.</p>
+
+<h2>FAQ</h2>
+
+<h3>Is EMA better than SMA?</h3>
+<p>Neither is better in general. The EMA reacts faster and suits shorter-term signals; the SMA is smoother and suits long-term trend filters. On the S&amp;P 500 since 1971, the 200-day EMA produced about 12% more crossings than the 200-day SMA.</p>
+
+<h3>What is the best moving average for day trading?</h3>
+<p>Day traders typically use short EMAs, such as 9 or 20 periods, on intraday bars. VantageLedger works on daily data, so its moving averages suit swing traders and investors rather than intraday trading.</p>
+
+<h3>Why is the 200-day moving average important?</h3>
+<p>It is the most widely followed long-term trend line, roughly ten months of trading. Since 1971 the S&amp;P 500 has spent about 72% of sessions above it, and the days below it have been far more volatile.</p>
+
+<h3>How many days is a 50-day moving average?</h3>
+<p>Fifty trading sessions, about ten weeks or two and a half months, because weekends and market holidays are not counted.</p>

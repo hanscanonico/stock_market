@@ -1,0 +1,124 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Les indicateurs de volume cherchent à savoir si l'activité des échanges soutient un mouvement de cours. Une hausse sur volumes croissants mobilise beaucoup d'acheteurs ; une hausse sur volumes déclinants peut manquer de carburant.</li>
+    <li>L'On-Balance Volume (OBV) ajoute le volume du jour quand la clôture monte et le retranche quand elle baisse. Seule sa direction compte, pas son niveau.</li>
+    <li>Le Money Flow Index (MFI) est un RSI pondéré par les volumes, sur une échelle de 0 à 100 avec 80 et 20 pour extrêmes ; le Chaikin Money Flow (CMF) mesure où se situent les clôtures dans la fourchette de chaque séance, pondérées par le volume, sur 20 séances.</li>
+    <li>En octobre 2026, Nvidia a clôturé au-dessus de son sommet de mai alors que son OBV restait sous son pic de mai et que son CMF était négatif ; le titre a ensuite perdu environ 12 % en deux semaines et demie. Un exemple invite à regarder de plus près, il ne fait pas une règle.</li>
+  </ul>
+</div>
+
+<p>Les <strong>indicateurs de volume</strong> associent le cours au nombre de titres échangés pour juger de la conviction derrière un mouvement. Le cours dit ce qui s'est passé ; le volume dit combien d'intervenants y ont pris part. Les trois plus utilisés sont l'<strong>On-Balance Volume (OBV)</strong>, le <strong>Money Flow Index (MFI)</strong> et le <strong>Chaikin Money Flow (CMF)</strong>, et chacun répond à une question un peu différente.</p>
+
+<p>L'idée qui les sous-tend est ancienne et simple : les grands investisseurs ne peuvent pas constituer ou alléger de grosses positions sans laisser de traces dans les volumes. Quand cours et volume vont dans le même sens, le mouvement est jugé sain. Quand ils divergent, c'est un avertissement à examiner, pas un signal à suivre aveuglément.</p>
+
+<h2>Pourquoi le volume confirme-t-il le prix ?</h2>
+
+<p>Le volume est le nombre d'actions (ou de jetons, ou de contrats) échangées pendant une séance. Chaque titre acheté a aussi été vendu : le volume ne dit donc pas si les acheteurs ou les vendeurs ont « gagné ». Il montre en revanche à quel point le marché s'est intéressé au niveau de prix.</p>
+
+<ul>
+  <li><strong>Une cassure sur gros volume</strong> est plus crédible qu'une cassure sur volume faible, car beaucoup d'intervenants ont accepté le nouveau prix.</li>
+  <li><strong>Une hausse sur volumes qui s'amenuisent</strong> suggère que moins d'acheteurs acceptent de payer plus cher, ce qui précède souvent une pause.</li>
+  <li><strong>Une chute sur volumes très lourds</strong> peut marquer une capitulation, quand les derniers détenteurs réticents jettent l'éponge.</li>
+</ul>
+
+<p>Les barres de volume brutes, visibles sur tout graphique (voir <%= link_to_article "how-to-read-stock-charts" %>), sont bruitées. Les indicateurs de volume les transforment en courbes comparables au cours.</p>
+
+<h2>L'On-Balance Volume (OBV) : comment ça marche ?</h2>
+
+<p>Joe Granville a présenté l'OBV en 1963 dans son livre <em>Granville's New Key to Stock Market Profits</em>. C'est un cumul :</p>
+
+<p class="article-formula">Si Clôture &gt; Clôture de la veille : OBV = OBV de la veille + Volume<br>Si Clôture &lt; Clôture de la veille : OBV = OBV de la veille − Volume<br>Si inchangée : OBV = OBV de la veille</p>
+
+<p>Tout le volume d'une séance est compté comme achat ou comme vente selon que la clôture a monté ou baissé, ne serait-ce que d'un centime. C'est grossier, mais sur plusieurs semaines les erreurs se compensent, et la courbe montre si les volumes ont été plus lourds les jours de hausse ou les jours de baisse.</p>
+
+<p>Le niveau absolu de l'OBV n'a aucun sens : il dépend du point de départ du cumul. Sur VantageLedger, l'OBV part de zéro au début de l'historique chargé ; deux graphiques aux dates de départ différentes affichent donc des niveaux différents et la même forme. Lisez l'OBV uniquement par sa <strong>direction</strong> et en comparant ses sommets et ses creux à ceux du cours.</p>
+
+<h3>Les divergences de l'OBV : un exemple réel</h3>
+
+<p>Le signal classique de l'OBV est la divergence : le cours inscrit un nouveau sommet, l'OBV non. <%= link_to_instrument "NVDA", "Nvidia" %> en a offert une nette en 2026, d'après les données quotidiennes de VantageLedger (cours ajustés des divisions d'actions et des dividendes) :</p>
+
+<ul>
+  <li>Le 14 mai 2026, Nvidia clôturait à 235,74 $ et l'OBV atteignait un pic qu'il n'avait toujours pas retrouvé en octobre.</li>
+  <li>Le 6 octobre, le titre clôturait plus haut, à 239,24 $, mais l'OBV restait sous son pic de mai : entre les deux sommets, plus de volume était sorti les jours de baisse qu'il n'en était revenu les jours de hausse.</li>
+  <li>Le 23 octobre, Nvidia clôturait à 210,96 $, environ 12 % sous sa clôture du 6 octobre.</li>
+</ul>
+
+<p><%= link_to_instrument "AAPL", "Apple" %> illustre le cas inverse. Le 22 octobre 2026, le titre a inscrit sa plus haute clôture ajustée de son historique, à 348,22 $, et l'OBV un nouveau sommet le même jour : cours et volume étaient d'accord. Les divergences ne sont pas des outils de timing fiables : beaucoup apparaissent et disparaissent sans baisse, et l'OBV peut traîner derrière le cours pendant des mois dans une hausse lente. Elles justifient de resserrer son risque ou d'attendre une confirmation, rien de plus.</p>
+
+<h2>Le Money Flow Index (MFI) : un RSI pondéré par les volumes</h2>
+
+<p>Le MFI, mis au point par Gene Quong et Avrum Soudack, fonctionne comme le <%= link_to_article "rsi-indicator", "RSI" %> mais pondère chaque séance par les capitaux échangés. Il se calcule en quatre étapes :</p>
+
+<ol>
+  <li><strong>Prix typique</strong> = (Plus haut + Plus bas + Clôture) ÷ 3.</li>
+  <li><strong>Flux monétaire brut</strong> = Prix typique × Volume.</li>
+  <li>Sur les 14 dernières séances, additionner le flux brut des jours où le prix typique a monté (<strong>flux positif</strong>) et des jours où il a baissé (<strong>flux négatif</strong>).</li>
+  <li>Les combiner :</li>
+</ol>
+
+<p class="article-formula">MFI = 100 − 100 ÷ (1 + Flux positif ÷ Flux négatif)</p>
+
+<p>VantageLedger trace le MFI 14 avec des lignes à 80 et 20, les seuils habituels de surachat et de survente (certains préfèrent 90 et 10 pour des signaux plus rares et plus marqués). Comme les séances à gros volume pèsent davantage, le MFI peut s'écarter du RSI quand un mouvement se fait sur des échanges inhabituellement faibles ou lourds.</p>
+
+<p>On le lit comme le RSI. Le MFI de Nvidia valait environ 83 le 6 octobre 2026, au-dessus de 80 le jour de son sommet de cours, et était retombé vers 27 le 23 octobre. Comme pour tout oscillateur, un MFI en surachat peut durer dans une forte tendance haussière : il décrit une pression acheteuse, pas un sommet.</p>
+
+<h2>Le Chaikin Money Flow (CMF) : où se situent les clôtures ?</h2>
+
+<p>Le CMF de Marc Chaikin regarde à l'intérieur de chaque séance. Il cherche à savoir si le titre a clôturé près de son plus haut (accumulation) ou près de son plus bas (distribution), et pondère la réponse par le volume.</p>
+
+<p class="article-formula">Multiplicateur de flux = ((Clôture − Plus bas) − (Plus haut − Clôture)) ÷ (Plus haut − Plus bas)</p>
+
+<p>Le multiplicateur va de +1 (clôture au plus haut) à −1 (clôture au plus bas). Multiplié par le volume du jour, il donne le <strong>volume de flux monétaire</strong>, puis :</p>
+
+<p class="article-formula">CMF(20) = Somme sur 20 jours du volume de flux ÷ Somme sur 20 jours du volume</p>
+
+<p>Prenons une séance : le 23 octobre 2026, Apple a évolué entre 345,75 et 351,73 $ et clôturé à 347,73 $. Le multiplicateur vaut ((347,73 − 345,75) − (351,73 − 347,73)) ÷ 5,98 = (1,98 − 4,00) ÷ 5,98 ≈ −0,34. Avec environ 39,5 millions de titres échangés, cette séance a ajouté à peu près −13,3 millions de titres de volume de flux à la somme sur 20 jours.</p>
+
+<p>Le CMF oscille entre −1 et +1 et reste en pratique entre −0,5 et +0,5 environ. Les conventions courantes lisent au-dessus de +0,05 une légère pression acheteuse et au-dessus de +0,25 une forte pression, avec les niveaux symétriques côté vendeur ; autour de zéro, la lecture est neutre.</p>
+
+<p>Le CMF et l'OBV peuvent se contredire, car ils ne mesurent pas la même chose. Le CMF d'Apple était légèrement négatif le 22 octobre, le jour même où le cours et l'OBV inscrivaient de nouveaux sommets : à plusieurs séances de la mi-octobre, le titre avait ouvert haut avant de clôturer plus bas dans sa fourchette. L'OBV ne voyait que des clôtures en hausse ; le CMF voyait des fins de séance faibles. Celui de Nvidia, à l'inverse, valait environ −0,14 le 6 octobre, en accord avec la divergence de son OBV.</p>
+
+<h2>ADL, oscillateur de Chaikin, Klinger, Force Index et VWAP</h2>
+
+<p>VantageLedger trace plusieurs autres indicateurs de volume. En bref :</p>
+
+<ul>
+  <li><strong>Accumulation/Distribution Line (ADL) :</strong> le cumul du volume de flux du CMF, sans fenêtre de 20 jours. Comme l'OBV, son niveau est arbitraire.</li>
+  <li><strong>Oscillateur de Chaikin :</strong> la moyenne mobile exponentielle à 3 jours de l'ADL moins sa moyenne exponentielle à 10 jours. Il mesure la dynamique de l'accumulation plutôt que son niveau.</li>
+  <li><strong>Oscillateur de Klinger :</strong> la mesure de « force du volume » de Stephen Klinger, différence entre ses moyennes exponentielles à 34 et 55 périodes, avec une ligne de signal à 13 périodes. Il vise les tendances de flux de plus long terme.</li>
+  <li><strong>Force Index :</strong> l'indicateur d'Alexander Elder, (Clôture − Clôture de la veille) × Volume, lissé par défaut sur une moyenne exponentielle à 13 périodes. Il combine l'ampleur du mouvement, son sens et le volume qui l'accompagne.</li>
+  <li><strong>VWAP :</strong> le prix moyen pondéré par les volumes, Σ(Prix typique × Volume) ÷ Σ Volume. Les day traders le calculent en intraday et le remettent à zéro chaque séance. Sur le graphique quotidien de VantageLedger, il est cumulé depuis la première barre visible : c'est donc un VWAP <em>ancré</em>, le prix moyen payé, pondéré par les volumes, depuis le début de la période affichée. Changez de période et la courbe change aussi.</li>
+</ul>
+
+<h2>Les limites du volume : indices, ETF et cryptos</h2>
+
+<h3>Le volume d'un indice n'est pas un volume d'échanges</h3>
+
+<p>On ne peut pas acheter directement un indice comme le S&amp;P 500 ou le CAC 40. Le volume affiché pour un indice est un chiffre agrégé lié à ses valeurs membres, et sa méthode de compilation peut varier selon les sources. Pour analyser les volumes du marché américain, ceux d'un ETF qui le réplique, comme <%= link_to_instrument "SPY", "SPY" %>, sont une donnée plus propre. SPY a d'ailleurs montré une légère divergence en 2026 : sa plus haute clôture ajustée de son historique, le 6 octobre, à 779,09 $ (cours ajusté des dividendes), s'est faite avec un OBV resté sous son pic de mi-juin, et le 23 octobre il avait reculé d'environ 2,5 %.</p>
+
+<h3>La qualité des volumes crypto</h3>
+
+<p>Les cryptomonnaies s'échangent sur de nombreuses plateformes, jour et nuit, et le volume affiché pour une crypto agrège des volumes déclarés par ces plateformes. Certaines ont été prises à gonfler leurs chiffres, et la répartition entre plateformes évolue dans le temps. Traitez les indicateurs de volume crypto comme des repères grossiers, et concentrez-vous sur les changements amples et durables plutôt que sur les petites divergences.</p>
+
+<h3>Les pics de volume ponctuels</h3>
+
+<p>Les jours de rebalancement d'indice, d'échéance d'options ou de grosse actualité peuvent créer des pics de volume isolés qui déforment les courbes cumulées comme l'OBV et l'ADL. Quand une seule barre domine la courbe, regardez le comportement du cours autour d'elle avant de conclure.</p>
+
+<p>Les indicateurs de volume fonctionnent mieux en complément d'indicateurs de tendance et de momentum ; <%= link_to_article "best-technical-indicators" %> montre comment les combiner sans empiler des outils qui disent la même chose. Pour être prévenu quand une condition de volume se réalise, par exemple un MFI qui passe au-dessus de 80 sur un titre que vous suivez, créez une alerte sur indicateur.</p>
+
+<p class="article-cta"><%= link_to "Créer une alerte sur indicateur", indicator_alerts_path, class: "btn btn-primary" %></p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Quel est le meilleur indicateur de volume ?</h3>
+<p>Aucun ne l'est dans tous les cas. L'OBV est le moyen le plus simple de voir si le volume confirme une tendance ; le MFI ajoute des seuils de surachat et de survente ; le CMF montre si les clôtures se font près des plus hauts ou des plus bas de chaque séance.</p>
+
+<h3>Que signifie un OBV en hausse ?</h3>
+<p>Que les volumes ont été plus importants les jours de hausse que les jours de baisse sur la période. Si le cours monte aussi, la tendance est confirmée ; s'il stagne ou baisse, cela peut trahir une accumulation discrète.</p>
+
+<h3>Le MFI est-il meilleur que le RSI ?</h3>
+<p>Le MFI ajoute le volume à la logique du RSI et réagit donc davantage aux séances à gros volume. Il n'est pas meilleur en général : il répond à une question différente, et les deux concordent souvent.</p>
+
+<h3>Qu'est-ce qu'une bonne valeur de Chaikin Money Flow ?</h3>
+<p>Au-dessus de +0,05, on lit couramment une pression acheteuse, et au-dessus de +0,25 une forte pression acheteuse, avec les niveaux symétriques côté vendeur. Autour de zéro, la lecture est neutre.</p>

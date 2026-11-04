@@ -1,0 +1,128 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Une cryptomonnaie est un jeton numérique dont la propriété est inscrite sur une blockchain, un registre partagé tenu par des milliers d'ordinateurs plutôt que par une banque.</li>
+    <li>Le bitcoin est plafonné à 21 millions d'unités et sa création ralentit de moitié environ tous les quatre ans ; Ethereum est une plateforme programmable passée à la preuve d'enjeu en septembre 2022.</li>
+    <li>Le bitcoin a perdu environ 83 % depuis son sommet de décembre 2017 et environ 77 % depuis celui de novembre 2021 ; l'ether a chuté d'environ 94 % en 2018. En crypto, ces baisses sont la norme, pas l'exception.</li>
+    <li>Un stablecoin ne vaut que ce que valent ses réserves et son émetteur, et bien des petites cryptomonnaies ont perdu presque toute leur valeur.</li>
+    <li>Qui détient les clés privées détient les jetons : faillite d'une plateforme, phrase de récupération perdue ou arnaque, l'argent est en général perdu pour de bon.</li>
+  </ul>
+</div>
+
+<p>Une <strong>cryptomonnaie</strong> est une monnaie numérique qu'aucune banque centrale n'émet et qu'aucun compte bancaire ne détient. Un registre public, la blockchain, indique qui possède quoi, et un réseau d'ordinateurs se met d'accord sur ce registre en suivant des règles ouvertes. Le bitcoin a été la première, lancée en janvier 2009 ; des milliers d'autres ont suivi.</p>
+
+<p>Ce guide explique ce que l'on possède vraiment en achetant un jeton, pourquoi les cours varient autant, comment acheter et conserver ses cryptos sans les perdre, et quels risques sont propres à cet univers, avec des tableaux actualisés à partir de l'historique de cours quotidien de VantageLedger.</p>
+
+<h2>La blockchain expliquée simplement</h2>
+
+<p>Imaginez un grand livre qui recense chaque transfert jamais effectué, recopié sur des milliers d'ordinateurs dans le monde. Les nouveaux transferts sont regroupés en <strong>blocs</strong>. Chaque bloc contient l'empreinte cryptographique (le « hash ») du bloc précédent, si bien que les blocs forment une chaîne. Modifier une ancienne transaction changerait l'empreinte de son bloc et casserait tous les maillons suivants, ce que le reste du réseau refuserait.</p>
+
+<p>La propriété repose sur des <strong>paires de clés</strong>. Votre adresse découle d'une clé publique visible de tous ; pour dépenser depuis cette adresse, il faut la <strong>clé privée</strong> correspondante, que vous seul devez connaître. Une transaction est valide si elle porte une signature produite avec cette clé. Il n'existe pas de « mot de passe oublié » : le réseau ignore qui vous êtes, il vérifie seulement la signature.</p>
+
+<h2>Comment fonctionne le bitcoin ?</h2>
+
+<p>Le <%= link_to_instrument "BTC-USD", "bitcoin" %> a été décrit en 2008 dans un livre blanc signé du pseudonyme Satoshi Nakamoto, et son réseau a démarré le 3 janvier 2009. Son but : permettre d'échanger de la valeur sans tiers de confiance.</p>
+
+<h3>La preuve de travail</h3>
+
+<p>Le vrai défi est de se mettre d'accord sans arbitre. Bitcoin y répond par la preuve de travail (proof of work) : les mineurs se disputent le droit d'ajouter le bloc suivant en faisant tourner des machines spécialisées qui testent des nombres jusqu'à obtenir un hash inférieur à une cible. Le gagnant reçoit des bitcoins nouvellement créés et les frais de transaction. Tous les 2 016 blocs, le réseau ajuste la difficulté pour qu'un bloc arrive environ toutes les dix minutes, quelle que soit la puissance de calcul engagée. Réécrire l'historique exigerait de dépenser plus d'électricité et de matériel que tout le reste du réseau : c'est ce qui rend le registre coûteux à attaquer.</p>
+
+<h3>Le plafond de 21 millions et le halving</h3>
+
+<p>L'offre de bitcoins est fixée par le code. La récompense par bloc, de 50 BTC au départ, est divisée par deux tous les 210 000 blocs, soit environ tous les quatre ans. Les halvings ont eu lieu en 2012, 2016, 2020 et avril 2024, quand la récompense est tombée à 3,125 BTC. Comme elle continue de se diviser, l'offre totale s'approche de <strong>21 millions d'unités</strong> sans jamais les dépasser, les dernières fractions devant être minées vers 2140. Cette rareté est le cœur de l'argument de « l'or numérique ». Notre <%= link_to_article "bitcoin-halving", "guide du halving du bitcoin" %> examine ce qu'a fait le cours autour de chacun d'eux.</p>
+
+<h2>En quoi Ethereum est-il différent ?</h2>
+
+<p><%= link_to_instrument "ETH-USD", "Ethereum" %> a été lancé en juillet 2015. Sa blockchain ne se contente pas de tenir des soldes : elle exécute des <strong>smart contracts</strong> (contrats intelligents), des programmes stockés sur la chaîne qui s'exécutent exactement comme écrits dès qu'on leur envoie une transaction. Protocoles de prêt, plateformes d'échange décentralisées et stablecoins sont bâtis ainsi. L'ether (ETH) sert à payer ces calculs, sous forme de frais appelés « gas ».</p>
+
+<p>Le 15 septembre 2022, Ethereum est passé de la preuve de travail à la <strong>preuve d'enjeu</strong>, lors d'une mise à jour baptisée « the Merge ». Au lieu de mineurs qui brûlent de l'électricité, des validateurs immobilisent (« stakent ») des ETH en garantie et sont tirés au sort pour proposer et valider les blocs. Un validateur qui triche peut voir une partie de sa mise détruite. Ce changement a réduit la consommation d'énergie d'Ethereum de plus de 99 %.</p>
+
+<p>Deux différences avec le bitcoin comptent pour un investisseur. L'ether n'a pas d'offre maximale fixe : l'émission dépend de la part stakée et des frais brûlés. Et les smart contracts ajoutent un risque : une faille dans le code peut être exploitée, et les piratages de protocoles ont coûté des milliards de dollars au fil des années.</p>
+
+<h2>Stablecoins : comment ils tiennent leur parité, et comment ils la perdent</h2>
+
+<p>Un <strong>stablecoin</strong> est un jeton conçu pour valoir une unité d'une devise, le plus souvent un dollar américain (il en existe aussi en euros). Les traders s'en servent pour garer leur argent entre deux opérations sans sortir de l'univers crypto. Il existe trois grandes familles :</p>
+
+<ul>
+  <li><strong>Adossés à des devises</strong> (USDT, USDC) : une société détient des liquidités et de la dette publique à court terme et promet de rembourser chaque jeton un dollar. La parité tient tant que les réserves existent, restent liquides et peuvent être remboursées.</li>
+  <li><strong>Adossés à des cryptos</strong> (DAI et assimilés) : des prêts verrouillés dans des smart contracts, garantis par davantage de cryptos que de stablecoins émis, pour absorber une baisse de cours.</li>
+  <li><strong>Algorithmiques</strong> : la parité repose sur un mécanisme qui crée et détruit un jeton jumeau, avec peu ou pas de garantie extérieure.</li>
+</ul>
+
+<p>Chaque famille a déjà failli. Le stablecoin algorithmique TerraUSD s'est effondré en mai 2022, effaçant des dizaines de milliards de dollars en quelques jours. Même l'USDC, entièrement adossé à des réserves, est passé nettement sous un dollar en mars 2023, quand une partie de ses réserves dormait à la Silicon Valley Bank au moment de sa faillite. Le règlement européen MiCA impose désormais des règles de réserves aux émetteurs, mais un stablecoin ne devient pas pour autant un dépôt bancaire garanti.</p>
+
+<h2>Altcoins : pourquoi la plupart échouent</h2>
+
+<p>On appelle « altcoin » toute cryptomonnaie autre que le bitcoin. Certaines sont des plateformes établies, comme <%= link_to_instrument "SOL-USD", "Solana" %>, concurrente d'Ethereum sur la vitesse et les frais, ou <%= link_to_instrument "XRP-USD", "XRP" %>, pensée pour les paiements internationaux. La plupart ne le sont pas : créer un jeton ne coûte presque rien, et il en apparaît chaque jour.</p>
+
+<p>La plupart s'éteignent faute de ce qui fait vivre un réseau : de vrais utilisateurs, des développeurs actifs, de la liquidité et une raison d'exister. Beaucoup de jetons nés de la vague d'ICO de 2017 valent aujourd'hui presque rien ou ne sont plus cotés. Même les grandes cryptos survivantes ont été laminées : l'XRP clôturait vers 3,38 $ en janvier 2018 et vers 0,14 $ en mars 2020, soit une chute d'environ 96 %. Une petite crypto relève davantage du billet de loterie que du placement.</p>
+
+<h2>Performances et krachs : ce que disent les données</h2>
+
+<h3>Bitcoin et ether face aux actions</h3>
+
+<p>Le tableau ci-dessous compare le bitcoin, l'ether et le S&amp;P 500 dividendes réinvestis, en rendement annualisé jusqu'à la dernière clôture, en dollars. L'historique de l'ether dans nos données commence en novembre 2017 : il n'a donc pas encore de chiffre sur 10 ans.</p>
+
+<%= article_trailing_returns "BTC-USD", "ETH-USD", "^SP500TR", years: [1, 3, 5, 10] %>
+
+<p>Sur longue période, le bitcoin a rapporté bien plus que les actions, mais tout dépend du point de départ, et les gains d'un actif minuscule devenu gros ne peuvent pas se répéter à la même échelle.</p>
+
+<h3>Jusqu'où vont les krachs crypto ?</h3>
+
+<p>Le tableau suivant liste les baisses d'au moins 50 % du bitcoin depuis fin 2014, mesurées d'un plus haut historique en clôture jusqu'au point le plus bas qui a suivi, avec la date à laquelle l'ancien sommet a été retrouvé.</p>
+
+<%= article_drawdowns "BTC-USD", since: "2014-09-17", threshold: 50 %>
+
+<p>Deux épisodes ressortent. Depuis sa clôture de décembre 2017, autour de 19 500 $, le bitcoin est tombé vers 3 240 $ un an plus tard, soit environ 83 % de perte. Depuis son sommet de novembre 2021, proche de 67 600 $, il a reculé vers 15 800 $ en novembre 2022, environ 77 % de baisse. L'ether a fait pire en 2018, avec une chute d'environ 94 % depuis son sommet de janvier. À titre de comparaison, la pire baisse du S&amp;P 500 depuis 1970 a été d'environ 57 % ; voir <%= link_to_article "bull-vs-bear-market" %> pour la façon dont on mesure les marchés baissiers en Bourse.</p>
+
+<div class="article-callout">
+  <p><strong>N'investissez que l'argent que vous pouvez laisser de côté pendant une chute de 80 %.</strong> Les cryptos n'ont ni bénéfices ni dividendes pour ancrer leur cours, elles cotent jour et nuit et ont plusieurs fois perdu l'essentiel de leur valeur en quelques mois. L'effet de levier, que proposent de nombreuses plateformes, peut liquider une position en un seul mouvement.</p>
+</div>
+
+<h2>Comment acheter des cryptomonnaies en France, et comment elles sont imposées</h2>
+
+<p>Deux voies principales, qui ne donnent pas la même chose.</p>
+
+<ol>
+  <li><strong>Une plateforme autorisée.</strong> En France, les plateformes devaient d'abord s'enregistrer auprès de l'AMF comme PSAN (prestataires de services sur actifs numériques). Le règlement européen MiCA les soumet désormais à un agrément de prestataire de services sur crypto-actifs, valable dans toute l'Union. Avant d'ouvrir un compte, vérifiez que la plateforme figure sur les listes de l'AMF et qu'elle n'apparaît pas sur sa liste noire des sites non autorisés.</li>
+  <li><strong>Un produit coté en Bourse.</strong> Des ETN (exchange-traded notes) adossés au bitcoin ou à l'ether sont cotés sur les marchés européens et s'achètent sur un compte-titres, pas dans un PEA. Les ETF bitcoin « spot » autorisés aux États-Unis depuis janvier 2024 ne sont en général pas accessibles aux particuliers européens. Vous ne gérez aucune clé, mais vous payez des frais annuels et, pour un ETN, vous portez aussi le risque de l'émetteur.</li>
+</ol>
+
+<p>Dans les deux cas, comparez frais et écarts de prix avant d'acheter, et méfiez-vous de toute offre de « rendement » fixe sur vos dépôts. Acheter un montant fixe chaque mois, comme dans <%= link_to_article "invest-100-a-month-in-bitcoin" %>, étale les achats sur ces variations violentes ; la méthode générale est détaillée dans <%= link_to_article "dollar-cost-averaging" %>.</p>
+
+<p class="article-cta"><%= link_to "Simuler 100 $ par mois en bitcoin", article_simulation_path("BTC-USD", amount: 100, start_date: "2018-01-01", compare_with: "^SP500TR"), class: "btn btn-primary" %></p>
+
+<h3>Quelle fiscalité pour les cryptos ?</h3>
+
+<p>Pour un particulier, les plus-values réalisées lors d'une cession contre des euros, ou lors d'un achat de bien ou de service payé en crypto, sont imposées au prélèvement forfaitaire unique (la « flat tax », de l'ordre de 30 % prélèvements sociaux compris), avec une option possible pour le barème progressif. Les échanges d'une crypto contre une autre ne sont pas imposables au moment de l'échange. Les cessions se déclarent sur le formulaire 2086, et les comptes ouverts sur des plateformes étrangères sur le formulaire 3916-bis. Les taux et les règles évoluent : vérifiez sur impots.gouv.fr ou auprès d'un conseiller.</p>
+
+<h2>Où garder ses cryptos : plateforme ou auto-conservation ?</h2>
+
+<p>Sur une plateforme, c'est elle qui détient les clés privées, et vous détenez une créance sur elle. C'est pratique, mais si la plateforme est piratée, bloque les retraits ou fait faillite, vos jetons peuvent rester coincés dans une procédure pendant des années. FTX, alors l'une des plus grandes plateformes au monde, s'est effondrée en novembre 2022 avec des fonds clients manquants. Les cryptos ne sont pas couvertes par la garantie des dépôts bancaires du FGDR.</p>
+
+<p>L'<strong>auto-conservation</strong> consiste à détenir soi-même ses clés, dans une application de portefeuille ou un portefeuille matériel (« hardware wallet »), un petit appareil qui signe les transactions hors ligne. À l'installation, le portefeuille affiche une <strong>phrase de récupération</strong> (« seed phrase ») de 12 ou 24 mots qui permet de régénérer toutes ses clés. Notez-la sur papier ou sur métal, rangez-la hors ligne et ne la saisissez jamais sur un site ni ne la communiquez à quiconque. Perdue, les fonds sont irrécupérables ; divulguée, n'importe qui peut les prendre.</p>
+
+<h2>Les arnaques crypto à connaître</h2>
+
+<p>Une transaction crypto ne s'annule pas, ce qui en fait le moyen de paiement préféré des escrocs. Les schémas les plus courants :</p>
+
+<ul>
+  <li><strong>Fausses plateformes d'investissement</strong> recommandées par un nouveau contact en ligne ou une relation amoureuse, qui affichent des « gains » croissants jamais retirables.</li>
+  <li><strong>Usurpation d'identité</strong> : faux conseillers, faux e-mails de plateformes, faux « cadeaux » de célébrités qui demandent d'envoyer des cryptos d'abord.</li>
+  <li><strong>Vol de phrase de récupération</strong> : tout site, application ou interlocuteur qui demande vos mots de récupération cherche à vider votre portefeuille.</li>
+  <li><strong>« Pump and dump » et « rug pulls »</strong> : un nouveau jeton est porté aux nues, les initiés vendent, la liquidité disparaît.</li>
+  <li><strong>Rendements garantis</strong> : des plateformes de prêt promettant des taux élevés et fixes ; plusieurs, comme Celsius en 2022, ont gelé les retraits puis fait faillite.</li>
+</ul>
+
+<p>En cas de doute, consultez la liste noire de l'AMF et son service AMF Épargne Info Service avant de verser le moindre euro.</p>
+
+<h2>FAQ</h2>
+
+<h3>Les cryptomonnaies sont-elles un bon placement pour débuter ?</h3>
+<p>C'est un actif très risqué, sans flux de trésorerie, qui a perdu 75 % ou plus à plusieurs reprises. Beaucoup d'investisseurs qui en détiennent la limitent à une petite part d'un portefeuille diversifié, dimensionnée pour qu'une perte totale ne change pas leurs projets.</p>
+
+<h3>Peut-on mettre des cryptomonnaies dans un PEA ?</h3>
+<p>Non, ni en direct ni via des ETN crypto, qui ne sont pas éligibles. Ces ETN se logent sur un compte-titres ordinaire.</p>
+
+<h3>Peut-on perdre tout son argent en crypto ?</h3>
+<p>Oui. Les petites cryptos tombent régulièrement près de zéro, des plateformes ont fait faillite avec les fonds de leurs clients, et une phrase de récupération perdue ou un virement vers un escroc ne se rattrapent pas.</p>

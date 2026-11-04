@@ -1,20 +1,41 @@
 <% set_seo(
-     title: t("seo.articles.index.title"),
-     description: t("seo.articles.index.description"),
-     canonical: articles_url
+     title: t("articles.index.title"),
+     description: t("articles.index.description"),
+     canonical: articles_path
    ) %>
+<%= json_ld(@page.collection_schema) %>
 
-<div class="container my-8">
-  <h1 class="text-3xl font-bold mt-4 mb-2"><%= t("seo.articles.index.title") %></h1>
-  <p class="text-secondary mb-8"><%= t("seo.articles.index.description") %></p>
+<div class="container article-page">
+  <header class="articles-index-header">
+    <p class="eyebrow"><%= t("articles.index.eyebrow", count: @page.article_count) %></p>
+    <h1 class="articles-index-title"><%= t("articles.index.heading") %></h1>
+    <p class="articles-index-intro"><%= t("articles.index.intro") %></p>
+    <nav class="articles-topics" aria-label="<%= t("articles.index.topics") %>">
+      <% @page.sections.each do |section| %>
+        <%= link_to section.name, "##{section.category.dasherize}", class: "articles-topic" %>
+      <% end %>
+    </nav>
+  </header>
 
-  <div class="grid grid-3">
-    <% @articles.each do |article| %>
-      <div class="article-card">
-        <h2 class="article-card-title"><%= t("seo.articles.#{article[:slug]}.title") %></h2>
-        <p class="article-card-description"><%= t("seo.articles.#{article[:slug]}.description") %></p>
-        <%= link_to t("articles.index.read_more"), article_path(article[:slug]), class: "article-card-link" %>
+  <% @page.sections.each do |section| %>
+    <section id="<%= section.category.dasherize %>" class="articles-section">
+      <h2 class="articles-section-title"><%= section.name %></h2>
+      <p class="articles-section-description"><%= section.description %></p>
+      <div class="articles-grid">
+        <% section.articles.each do |article| %>
+          <article class="article-card">
+            <h3 class="article-card-title">
+              <%= link_to article.title, article_path(article.slug), class: "article-card-link" %>
+            </h3>
+            <p class="article-card-description"><%= article.description %></p>
+            <p class="article-card-meta">
+              <%= article_date(article.updated_on) %>
+              <span aria-hidden="true">·</span>
+              <%= t("articles.show.reading_time", count: article.reading_minutes) %>
+            </p>
+          </article>
+        <% end %>
       </div>
-    <% end %>
-  </div>
+    </section>
+  <% end %>
 </div>

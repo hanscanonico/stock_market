@@ -1,0 +1,156 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Il n'existe pas de meilleur indicateur technique unique. Chacun répond à une question, et les indicateurs utiles se rangent en quatre rôles : tendance, momentum, volatilité et volume.</li>
+    <li>Un bon kit de départ prend un outil par rôle : une moyenne mobile à 50 ou 200 jours pour la tendance, le RSI 14 jours pour le momentum, l'ATR 14 jours pour la volatilité et l'OBV pour le volume.</li>
+    <li>RSI, stochastique, Williams %R et CCI sont tous calculés sur les cours récents et vont dans le même sens. Trois d'entre eux d'accord valent plutôt une confirmation que trois.</li>
+    <li>Chaque indicateur a son terrain d'échec : les outils de tendance multiplient les faux signaux dans un range, les oscillateurs restent « surachetés » des semaines dans une tendance forte.</li>
+  </ul>
+</div>
+
+<p>Les <strong>meilleurs indicateurs techniques</strong> sont ceux qui répondent à la question que vous vous posez vraiment. Ce marché est-il en tendance ? Le mouvement est-il excessif ? De combien varie-t-il d'habitude en une séance ? Les volumes soutiennent-ils le prix ? Les moyennes mobiles, le MACD et l'ADX traitent la première question ; le RSI et la stochastique la deuxième ; les bandes de Bollinger et l'ATR la troisième ; l'OBV, le MFI et le CMF la quatrième.</p>
+
+<p>Ce guide classe les indicateurs les plus utilisés selon ce rôle, donne les réglages par défaut tracés par VantageLedger, explique quand chacun échoue, et montre comment les combiner sans accumuler des signaux redondants.</p>
+
+<h2>Comment choisir un indicateur technique ?</h2>
+
+<p>Partez de la décision à prendre, pas de l'indicateur. Un investisseur de long terme qui se demande s'il renforce son ETF n'a besoin que d'un filtre de tendance. Un swing trader qui cherche une entrée dans une tendance haussière a besoin d'un outil de tendance pour choisir le sens, d'un oscillateur de momentum pour saisir le repli, et d'une mesure de volatilité pour placer son stop.</p>
+
+<p>Trois principes gardent ce choix honnête :</p>
+
+<ul>
+  <li><strong>Tout indicateur est une transformation du prix</strong> (et parfois du volume). Aucun ne voit ce que le graphique ne montre pas ; il rend simplement certains traits plus faciles à mesurer.</li>
+  <li><strong>Les réglages par défaut sont des conventions, pas des optimums.</strong> Le RSI 14 et les bandes de Bollinger 20 sont la norme parce que tout le monde les utilise, pas parce qu'ils ont été prouvés meilleurs.</li>
+  <li><strong>Moins, c'est mieux.</strong> Chaque indicateur supplémentaire ajoute un risque de signaux contradictoires, et la tentation de retenir celui qui vous donne raison.</li>
+</ul>
+
+<h2>Les meilleurs indicateurs techniques en un coup d'œil</h2>
+
+<p>Le tableau indique pour chaque indicateur son rôle, la question à laquelle il répond, les réglages par défaut des graphiques VantageLedger et les situations où il induit en erreur.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Indicateur</th>
+        <th scope="col">Rôle</th>
+        <th scope="col">Question posée</th>
+        <th scope="col">Réglage par défaut sur VantageLedger</th>
+        <th scope="col">Quand il échoue</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Moyennes mobiles (SMA, EMA)</th><td>Tendance</td><td>Dans quel sens va la tendance ?</td><td>50 jours (20, 100 et 200 disponibles)</td><td>Range : le cours traverse la ligne dans les deux sens</td></tr>
+      <tr><th scope="row">MACD</th><td>Tendance / momentum</td><td>La dynamique de la tendance s'accélère-t-elle ?</td><td>EMA 12 et 26 jours, signal 9 jours</td><td>Range ; croisements tardifs</td></tr>
+      <tr><th scope="row">ADX</th><td>Force de tendance</td><td>Y a-t-il une tendance ?</td><td>14 jours</td><td>Ne donne pas le sens ; lent aux retournements</td></tr>
+      <tr><th scope="row">Ichimoku</th><td>Tendance</td><td>Tendance, supports et momentum d'un seul regard</td><td>9, 26, 52</td><td>Range ; chargé et lent à réagir</td></tr>
+      <tr><th scope="row">Supertrend</th><td>Tendance</td><td>Où se trouve la ligne de tendance suiveuse ?</td><td>ATR 10 × 3</td><td>Marché heurté : bascule sans cesse</td></tr>
+      <tr><th scope="row">SAR parabolique</th><td>Tendance</td><td>Où placer un stop suiveur ?</td><td>Pas 0,02, maximum 0,2</td><td>Toujours en position ; retournements à répétition en range</td></tr>
+      <tr><th scope="row">RSI</th><td>Momentum</td><td>Le mouvement est-il excessif ?</td><td>14 jours, seuils 70/30</td><td>Tendance forte : reste suracheté ou survendu des semaines</td></tr>
+      <tr><th scope="row">Stochastique</th><td>Momentum</td><td>Où se situe la clôture dans l'amplitude récente ?</td><td>14 jours, lissage 3 et 3, seuils 80/20</td><td>Très bruitée ; bloquée aux extrêmes en tendance</td></tr>
+      <tr><th scope="row">CCI</th><td>Momentum</td><td>À quelle distance le prix est-il de sa moyenne ?</td><td>20 jours, seuils ±100</td><td>Non borné ; les extrêmes peuvent s'étendre</td></tr>
+      <tr><th scope="row">Williams %R</th><td>Momentum</td><td>La clôture est-elle en haut ou en bas de l'amplitude ?</td><td>14 jours, seuils −20/−80</td><td>Rapide et nerveux ; même défaut que la stochastique</td></tr>
+      <tr><th scope="row">Rate of Change (ROC)</th><td>Momentum</td><td>De combien le prix a-t-il varié en N jours ?</td><td>14 jours, ligne zéro</td><td>Brut et bruité ; dépend du cours d'il y a N jours</td></tr>
+      <tr><th scope="row">Bandes de Bollinger</th><td>Volatilité</td><td>Le prix est-il tendu par rapport à sa volatilité récente ?</td><td>SMA 20 jours ± 2 écarts-types</td><td>En tendance, le cours « longe la bande » ; un contact n'est pas un retournement</td></tr>
+      <tr><th scope="row">ATR</th><td>Volatilité</td><td>De combien le prix bouge-t-il en une séance ?</td><td>14 jours</td><td>Pas de sens ; exprimé en prix, à rapporter au cours pour comparer</td></tr>
+      <tr><th scope="row">Canaux de Keltner</th><td>Volatilité</td><td>Le prix sort-il de son canal habituel ?</td><td>EMA 20 jours ± 2 × ATR 10</td><td>Fausses sorties dans les ranges calmes</td></tr>
+      <tr><th scope="row">OBV</th><td>Volume</td><td>Le volume afflue-t-il les jours de hausse ?</td><td>Cumulé</td><td>Une séance à volume énorme le déforme ; son niveau ne signifie rien</td></tr>
+      <tr><th scope="row">MFI</th><td>Volume</td><td>Un RSI pondéré par le volume : les achats s'épuisent-ils ?</td><td>14 jours, seuils 80/20</td><td>Comme le RSI en tendance forte</td></tr>
+      <tr><th scope="row">CMF</th><td>Volume</td><td>Les séances ont-elles clôturé près des plus hauts ou des plus bas, et sur quel volume ?</td><td>20 jours, ligne zéro</td><td>Ignore les écarts d'ouverture</td></tr>
+      <tr><th scope="row">VWAP</th><td>Volume</td><td>Quel est le prix moyen payé, pondéré par le volume ?</td><td>Ancré au début de la période affichée</td><td>Dépend entièrement du point de départ</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Indicateurs de tendance : dans quel sens, et avec quelle force ?</h2>
+
+<p>Les <strong>moyennes mobiles</strong> sont la base : la moyenne des clôtures des N dernières séances, tracée en ligne. Un cours au-dessus d'une moyenne montante signale une tendance haussière. La moyenne à 200 jours est le filtre de long terme classique ; le guide <%= link_to_article "moving-averages-sma-vs-ema" %> compare SMA et EMA et montre le comportement du S&amp;P 500 au-dessus et en dessous de cette ligne, et l'article sur le <%= link_to_article "golden-cross-death-cross", "golden cross et le death cross" %> traite du croisement 50/200.</p>
+
+<p>Le <strong>MACD</strong> soustrait l'EMA 26 jours de l'EMA 12 jours, puis lisse le résultat par une ligne de signal (EMA 9 jours). Il se situe entre tendance et momentum : il indique si la tendance accélère. Voir le <%= link_to_article "macd-indicator", "guide du MACD" %>.</p>
+
+<p>L'<strong>ADX</strong> mesure la force de la tendance de 0 à 100, quel qu'en soit le sens. Au-dessus de 25 environ, on considère couramment le marché en tendance ; sous 20, en range. Son principal intérêt : savoir à quels outils se fier, ceux de tendance quand l'ADX est élevé, les oscillateurs quand il est bas. Détails dans le <%= link_to_article "adx-indicator", "guide de l'ADX" %>.</p>
+
+<p><strong>Ichimoku</strong> combine cinq lignes en un « nuage » qui indique à la fois tendance, supports et momentum (<%= link_to_article "ichimoku-cloud", "Ichimoku expliqué" %>). Le <strong>Supertrend</strong> et le <strong>SAR parabolique</strong> tracent une ligne qui change de côté quand la tendance s'inverse, d'où leur succès comme stops suiveurs ; tous deux sont toujours « en position », ce qui explique qu'ils saignent dans les marchés sans direction.</p>
+
+<h2>Indicateurs de momentum : le mouvement s'essouffle-t-il ?</h2>
+
+<p>Les oscillateurs de momentum comparent le dernier cours aux cours récents et évoluent dans une fourchette, en signalant des extrêmes de « surachat » et de « survente ».</p>
+
+<ul>
+  <li><strong>Le RSI</strong> compare les hausses moyennes aux baisses moyennes sur 14 jours, sur une échelle de 0 à 100. Au-dessus de 70, suracheté ; sous 30, survendu. En tendance haussière, le RSI tient souvent au-dessus de 40 lors des replis, repère plus utile que le seuil de 30. Tout est dans le <%= link_to_article "rsi-indicator", "guide du RSI" %>.</li>
+  <li><strong>L'oscillateur stochastique</strong> situe la clôture du jour dans l'amplitude plus haut–plus bas des 14 dernières séances, lissée en lignes %K et %D. Voir le <%= link_to_article "stochastic-oscillator", "guide de la stochastique" %>.</li>
+  <li><strong>Le Williams %R</strong> est en pratique une stochastique non lissée, retournée sur une échelle de 0 à −100.</li>
+  <li><strong>Le CCI</strong> mesure l'écart entre le prix typique et sa moyenne sur 20 jours, mis à l'échelle pour que la plupart des valeurs tombent entre −100 et +100.</li>
+  <li><strong>Le ROC</strong> est le plus simple de tous : la variation en pourcentage sur N jours.</li>
+</ul>
+
+<p>Choisissez-en un. Ces indicateurs sont calculés sur les mêmes cours récents et montent et baissent ensemble : un graphique où RSI, stochastique et Williams %R sont tous survendus vous donne un signal, pas trois.</p>
+
+<h2>Indicateurs de volatilité : de combien le cours bouge-t-il ?</h2>
+
+<p>Les <strong>bandes de Bollinger</strong> entourent une moyenne à 20 jours de deux bandes situées à deux écarts-types. Des bandes resserrées (un « squeeze ») marquent des périodes anormalement calmes qui précèdent souvent un mouvement ample, dans un sens ou dans l'autre. Toucher une bande n'est pas en soi un signal de retournement. Voir <%= link_to_article "bollinger-bands" %>.</p>
+
+<p>L'<strong>ATR</strong> (Average True Range) est l'amplitude moyenne d'une séance, écarts d'ouverture compris, sur 14 jours. Il n'indique aucun sens ; il sert à dimensionner. Un stop placé à deux ATR s'adapte aussi bien à une valeur calme qu'à un fabricant de puces volatil comme <%= link_to_instrument "NVDA", "Nvidia" %>. Rapportez l'ATR au cours pour comparer des actifs : un ATR de 5 $ est énorme sur une action à 50 $ et faible sur une action à 500 $. Le <%= link_to_article "average-true-range-atr", "guide de l'ATR" %> détaille stops et taille de position.</p>
+
+<p>Les <strong>canaux de Keltner</strong> sont un cousin plus lisse des bandes de Bollinger : une EMA 20 jours entourée de bandes à deux ATR. Quand les bandes de Bollinger se contractent à l'intérieur des canaux de Keltner, la volatilité est exceptionnellement comprimée.</p>
+
+<h2>Indicateurs de volume : l'argent confirme-t-il le prix ?</h2>
+
+<ul>
+  <li><strong>L'OBV</strong> (On-Balance Volume) ajoute le volume du jour quand la clôture monte et le retranche quand elle baisse. Seule sa direction compte : un OBV qui fait de nouveaux sommets avec le prix confirme le mouvement ; un OBV qui baisse pendant que le prix monte est un avertissement.</li>
+  <li><strong>Le MFI</strong> (Money Flow Index) est un RSI qui pondère chaque séance par son volume, sur la même échelle de 0 à 100 avec des seuils 80/20.</li>
+  <li><strong>Le CMF</strong> (Chaikin Money Flow) fait la moyenne sur 20 jours de la position de chaque clôture dans l'amplitude de sa séance, pondérée par le volume. Durablement au-dessus de zéro, il suggère une accumulation.</li>
+  <li><strong>Le VWAP</strong> est le prix moyen pondéré par les volumes. Les day traders le remettent à zéro chaque séance ; sur les graphiques journaliers de VantageLedger, il est ancré au premier jour de la période affichée et donne donc le prix moyen payé par tous ceux qui ont acheté depuis.</li>
+</ul>
+
+<p>Le <%= link_to_article "volume-indicators-obv-mfi-cmf", "guide de l'OBV, du MFI et du CMF" %> les compare en détail.</p>
+
+<h2>Comment combiner les indicateurs sans redondance ?</h2>
+
+<p>La règle est simple : <strong>un indicateur par rôle, chacun répondant à une question différente.</strong> Un ensemble équilibré ressemble à ceci :</p>
+
+<ol>
+  <li><strong>Filtre de tendance</strong> (SMA 200 jours, ou ADX pour la force) : décide du sens dans lequel vous intervenez, ou si vous intervenez.</li>
+  <li><strong>Déclencheur de momentum</strong> (RSI ou stochastique, pas les deux) : choisit le moment d'entrée dans cette tendance, par exemple un repli en tendance haussière.</li>
+  <li><strong>Jauge de volatilité</strong> (ATR ou Bollinger) : fixe la distance du stop et la taille de position.</li>
+  <li><strong>Contrôle par le volume</strong> (OBV ou CMF) : confirme ou met en doute le mouvement.</li>
+</ol>
+
+<p>Trois combinaisons à éviter :</p>
+
+<ul>
+  <li><strong>Trois oscillateurs de momentum</strong> : redondants, comme vu plus haut.</li>
+  <li><strong>Le MACD plus un croisement EMA 12/26</strong> : le MACD <em>est</em> ce croisement, dessiné autrement.</li>
+  <li><strong>Des signaux de tendance et de retour à la moyenne sans règle d'arbitrage</strong> : « acheter quand le RSI est survendu » et « vendre sous la moyenne à 200 jours » seront souvent en désaccord. Décidez à l'avance lequel l'emporte.</li>
+</ul>
+
+<h2>Exemple de méthode, du screener à l'alerte</h2>
+
+<p>Voici comment un swing trader peut utiliser ce kit en quatre rôles sur des graphiques journaliers, par exemple sur <%= link_to_instrument "AAPL", "Apple" %> ou le <%= link_to_instrument "^GSPC", "S&P 500" %> :</p>
+
+<ol>
+  <li><strong>Filtrer</strong> les candidats. Le <%= link_to "screener", screeners_path %> peut lister tous les actifs dont le RSI 14 vient de repasser au-dessus de 40, ou dont la clôture est au-dessus de la SMA 200 jours.</li>
+  <li><strong>Confirmer la tendance</strong> sur le graphique : cours au-dessus d'une moyenne à 200 jours montante, ADX au-dessus de 20 environ et en hausse.</li>
+  <li><strong>Choisir le point d'entrée</strong> : attendre un repli où le RSI descend vers 40–50 puis se retourne, idéalement près d'un support.</li>
+  <li><strong>Vérifier les volumes</strong> : l'OBV est-il près de ses sommets, ou diverge-t-il ?</li>
+  <li><strong>Dimensionner</strong> avec l'ATR : stop à deux ATR sous l'entrée, taille calculée pour que ce stop coûte une petite part fixe du portefeuille.</li>
+  <li><strong>Automatiser le suivi</strong> : une <%= link_to "alerte sur indicateur", indicator_alerts_path %> peut vous prévenir par e-mail si la clôture passe sous la moyenne à 50 jours, pour que la règle de sortie ne dépende pas de votre vigilance.</li>
+</ol>
+
+<p>Écrivez les règles avant de les tester, et jugez-les sur des dizaines de trades, pas sur un seul. Le <%= link_to_article "technical-analysis-for-beginners", "guide de l'analyse technique pour débutants" %> approfondit la gestion du risque, et le <%= link_to_article "stock-screener-guide" %> présente le screener pas à pas.</p>
+
+<p class="article-cta"><%= link_to "Filtrer les actifs par indicateur", screeners_path, class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>Quel est l'indicateur technique le plus fiable ?</h3>
+<p>Aucun n'est fiable au sens où il prédirait les cours. Chacun fonctionne dans certaines conditions et échoue dans d'autres : les indicateurs de tendance en tendance, les oscillateurs en range. Jugez un indicateur sur son adéquation à votre horizon et à vos règles, testé sur de nombreux trades.</p>
+
+<h3>Quels indicateurs pour un investisseur de long terme ?</h3>
+<p>Une moyenne mobile à 200 jours pour la tendance de fond suffit en général, éventuellement avec un coup d'œil mensuel au RSI pour éviter d'acheter en pleine euphorie. Un investisseur qui alimente son PEA chaque mois tire peu de profit des oscillateurs rapides.</p>
+
+<h3>Combien d'indicateurs utiliser en même temps ?</h3>
+<p>Deux à quatre, chacun d'une famille différente. Au-delà, l'information ajoutée est faible et les signaux contradictoires deviennent probables.</p>
+
+<h3>Les réglages par défaut sont-ils les meilleurs ?</h3>
+<p>Ce sont des conventions qui rendent votre graphique comparable à celui des autres. Des réglages plus courts réagissent plus vite mais donnent plus de faux signaux ; des réglages plus longs sont plus lisses mais plus tardifs. Ne les changez que pour une raison que vous savez formuler, et évitez de les ajuster pour coller au passé.</p>

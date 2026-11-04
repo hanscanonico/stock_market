@@ -3,53 +3,114 @@
 require "rails_helper"
 
 RSpec.describe "Articles", type: :request do
+  let(:site) { "https://vantage-ledger.com" }
+
+  def json_ld
+    Nokogiri::HTML(response.body).css('script[type="application/ld+json"]').map { |script| JSON.parse(script.text) }
+  end
+
   describe "GET /articles" do
-    it "returns 200" do
+    it "lists every article under its topic" do
       get articles_path
+
       expect(response).to have_http_status(:ok)
+      expect(response.body).to include("Investing basics", "Technical analysis")
+      expect(response.body).to include(*Article.all.map { |article| %(href="#{article.path(:en)}") })
     end
 
-    it "includes article titles" do
+    it "describes the list as a collection for search engines" do
       get articles_path
-      expect(response.body).to include("Stock Market")
+
+      expect(json_ld).to include(hash_including("@type" => "CollectionPage"))
+    end
+
+    it "serves the French index under /fr with French slugs" do
+      get "/fr/articles"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("Guides d&#39;investissement", 'href="/fr/articles/investir-en-bourse"')
     end
   end
 
   describe "GET /articles/:slug" do
-    it "returns 200 for a valid slug" do
-      get article_path("investir-en-bourse")
+    it "renders the article under its English slug" do
+      get "/articles/how-to-invest-in-stocks"
+
       expect(response).to have_http_status(:ok)
+      expect(response.body).to include("<h1 class=\"article-title\">How to Invest in Stocks")
     end
 
-    it "returns 200 for guide-crypto-bitcoin" do
-      get article_path("guide-crypto-bitcoin")
-      expect(response).to have_http_status(:ok)
+    it "points hreflang alternates at each language's own slug" do
+      get "/articles/how-to-invest-in-stocks"
+
+      expect(response.body).to include(
+        %(<link rel="canonical" href="#{site}/articles/how-to-invest-in-stocks">),
+        %(<link rel="alternate" hreflang="fr" href="#{site}/fr/articles/investir-en-bourse">),
+        %(<link rel="alternate" hreflang="x-default" href="#{site}/articles/how-to-invest-in-stocks">)
+      )
     end
 
-    it "returns 200 for communautes-finance-personnelle" do
-      get article_path("communautes-finance-personnelle")
-      expect(response).to have_http_status(:ok)
+    it "marks the page as an article with its dates" do
+      get "/articles/sp-500-historical-returns"
+
+      expect(response.body).to include('<meta property="og:type" content="article">',
+                                       '<meta property="article:modified_time" content="2026-11-04">')
     end
 
-    it "returns 404 for an unknown slug" do
-      get article_path("unknown-article")
-      expect(response).to have_http_status(:not_found)
+    it "emits Article and BreadcrumbList structured data" do
+      get "/articles/sp-500-historical-returns"
+
+      expect(json_ld).to include(
+        hash_including("@type" => "Article", "datePublished" => "2026-03-18", "inLanguage" => "en",
+                       "mainEntityOfPage" => { "@type" => "WebPage",
+                                               "@id" => "#{site}/articles/sp-500-historical-returns" }),
+        hash_including("@type" => "BreadcrumbList")
+      )
+    end
+
+    it "links the language switcher straight to the French slug" do
+      get "/articles/how-to-invest-in-stocks"
+
+      switcher = Nokogiri::HTML(response.body).at_css('footer a[hreflang="fr"]')
+      expect(switcher["href"]).to eq("/fr/articles/investir-en-bourse")
+    end
+
+    it "permanently redirects a former French slug on the English site" do
+      get "/articles/investir-en-bourse"
+
+      expect(response).to redirect_to("/articles/how-to-invest-in-stocks")
+      expect(response).to have_http_status(:moved_permanently)
+    end
+
+    it "permanently redirects an English slug on the French site" do
+      get "/fr/articles/how-to-invest-in-stocks"
+
+      expect(response).to redirect_to("/fr/articles/investir-en-bourse")
+      expect(response).to have_http_status(:moved_permanently)
+    end
+
+    it "renders the French article in French" do
+      get "/fr/articles/investir-en-bourse"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("<html lang=\"fr\">", "← Retour aux articles")
     end
 
     it "renders the static 404 page for an unknown slug" do
-      get article_path("unknown-article")
-      expect(response.body).to include("404 Not found")
+      get "/articles/unknown-article"
+
+      expect(response).to have_http_status(:not_found)
       expect(response.body).to include("The page you were looking for doesn’t exist")
     end
+  end
 
-    it "includes the article content" do
-      get article_path("investir-en-bourse")
-      expect(response.body).to include("S&amp;P 500")
-    end
+  describe "every article" do
+    it "renders in every language without live data" do
+      Article.all.product(I18n.available_locales).each do |article, locale|
+        get article.path(locale)
 
-    it "includes a canonical meta tag" do
-      get article_path("investir-en-bourse")
-      expect(response.body).to include('rel="canonical"')
+        expect(response).to have_http_status(:ok), "#{article.id} [#{locale}] returned #{response.status}"
+      end
     end
   end
 end

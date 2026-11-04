@@ -6,6 +6,7 @@ module Assets
     include CachedRead
 
     SEO_DESCRIPTION_LENGTH = 155
+    GUIDES_SHOWN = 4
     ELIDING_INITIAL = /\A[aeiouhàâäéèêëîïôöùûü]/i # French "de" → "d'" before a vowel or mute h
 
     def self.build(params:, ability:)
@@ -44,6 +45,10 @@ module Assets
 
     def about_paragraphs
       about_text.to_s.split(/\n\s*\n/).map(&:strip).compact_blank
+    end
+
+    def guides
+      @guides ||= Article.mentioning(asset.symbol).first(GUIDES_SHOWN)
     end
 
     def seo_description

@@ -1,0 +1,163 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>The ADX (Average Directional Index) measures how strong a trend is on a 0–100 scale, not which way it points. Direction comes from comparing the +DI and −DI lines.</li>
+    <li>Readings below 20 usually mean a range-bound market, above 25 a trending one, and above 40 a strong trend. These are conventions popularized by traders, not laws.</li>
+    <li>ADX lags. In the S&amp;P 500's early-2026 sell-off, ADX(14) only crossed 25 after the index had already fallen about 5% from its January peak, and it peaked at 41 on the day of the low.</li>
+    <li>ADX works best as a filter: use trend-following tools when it is high and rising, and range tools such as oscillators when it is low.</li>
+  </ul>
+</div>
+
+<p>The <strong>ADX indicator</strong> tells you whether a market is trending and how strongly, without saying in which direction. It moves between 0 and 100: a low ADX means prices are chopping sideways, a high ADX means they are moving persistently one way, up or down. It comes with two companion lines, <strong>+DI</strong> and <strong>−DI</strong>, which show whether buyers or sellers are in control.</p>
+
+<p>J. Welles Wilder Jr. published the system in 1978, in the same book that introduced the RSI and the ATR. Its main use today is as a gatekeeper: before applying a trend-following or a mean-reversion strategy, check whether the market actually has a trend.</p>
+
+<h2>How is the ADX calculated?</h2>
+
+<p>The ADX is built in four steps from daily highs, lows and closes. It looks complicated, but each step has a simple idea behind it.</p>
+
+<h3>1. Directional movement (+DM and −DM)</h3>
+
+<p>Compare today's range with yesterday's. The <strong>up move</strong> is today's high minus yesterday's high; the <strong>down move</strong> is yesterday's low minus today's low.</p>
+
+<ul>
+  <li>+DM equals the up move if it is positive and larger than the down move; otherwise 0.</li>
+  <li>−DM equals the down move if it is positive and larger than the up move; otherwise 0.</li>
+</ul>
+
+<p>Only one of the two can be non-zero on any day. An inside day, with a lower high and a higher low, gives zero for both.</p>
+
+<h3>2. The directional indicators (+DI and −DI)</h3>
+
+<p>Smooth +DM, −DM and the true range over 14 sessions with Wilder's smoothing (each new day gets a weight of 1/14), then divide:</p>
+
+<p class="article-formula">+DI = 100 × Smoothed +DM ÷ Smoothed true range &nbsp;&nbsp; −DI = 100 × Smoothed −DM ÷ Smoothed true range</p>
+
+<p>The smoothed true range is the <%= link_to_article "average-true-range-atr", "average true range (ATR)" %>. So +DI is the share of recent volatility that came from upward pushes, and −DI the share that came from downward pushes.</p>
+
+<h3>3. The directional index (DX)</h3>
+
+<p class="article-formula">DX = 100 × |+DI − −DI| ÷ (+DI + −DI)</p>
+
+<p>When one line dominates the other, DX is high. When the two lines are close, DX is near zero. Because of the absolute value, a strong downtrend and a strong uptrend both produce a high DX.</p>
+
+<h3>4. The ADX</h3>
+
+<p>The ADX is DX smoothed over 14 sessions, again with Wilder's method. With two layers of 14-session smoothing, the first ADX value needs about 27 sessions of data, and the line reacts slowly. VantageLedger draws ADX(14) with +DI and −DI in one pane under the price chart, computed exactly this way.</p>
+
+<h2>What ADX readings mean: 20, 25 and 40</h2>
+
+<p>Traders read ADX with rough bands. They are conventions that grew up around Wilder's work, not thresholds with any precise meaning.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">ADX</th>
+        <th scope="col">Usual reading</th>
+        <th scope="col">Tools that tend to fit</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Below 20</th>
+        <td>No trend, range-bound market</td>
+        <td>Oscillators: RSI, stochastic, Bollinger Band reversals</td>
+      </tr>
+      <tr>
+        <th scope="row">20 to 25</th>
+        <td>Grey zone, a trend may be starting or fading</td>
+        <td>Wait for confirmation</td>
+      </tr>
+      <tr>
+        <th scope="row">25 to 40</th>
+        <td>Trending market</td>
+        <td>Moving averages, breakouts, trailing stops</td>
+      </tr>
+      <tr>
+        <th scope="row">Above 40</th>
+        <td>Strong trend, sometimes overextended</td>
+        <td>Trend tools, with care about late entries</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Two points matter more than the exact level. First, the <strong>slope</strong>: a rising ADX means the trend is gaining strength, a falling one that it is losing it. Second, the scale is not linear in practice. Readings above 50 are uncommon on broad indexes and show up mostly in stocks in powerful runs.</p>
+
+<h2>Worked example: the S&amp;P 500 in early 2026</h2>
+
+<p>VantageLedger's daily data for the <%= link_to_instrument "^GSPC", "S&P 500" %> shows the whole life cycle of ADX in a few months.</p>
+
+<ol>
+  <li><strong>A quiet start.</strong> The index closed at a high of about 6,979 on January 27, 2026. On February 10, ADX(14) stood at 10.8, with +DI and −DI level at 22.9: no trend at all.</li>
+  <li><strong>The trend appears.</strong> As the index slipped, −DI moved above +DI and ADX began to climb. It crossed 20 on March 9 and 25 on March 13, when the index closed at 6,632, already about 5% below its peak.</li>
+  <li><strong>Peak strength at the low.</strong> The index bottomed at a close of 6,344 on March 30, down about 9% from January. That same day ADX reached its highest reading of the move, 41.4, with −DI at 43.3 and +DI at 10.7.</li>
+  <li><strong>The turn.</strong> The index rebounded, but ADX stayed near 40 for another week because it was still measuring the downtrend. +DI crossed back above −DI on April 13, with the index at 6,886, about 8.6% above the low. ADX had fallen to about 30.</li>
+  <li><strong>The new uptrend.</strong> ADX kept falling while the index rose, bottoming around 23 in early May, because the DI lines had to separate again. It crossed back above 25 on May 8 at 7,399 and reached about 30 by June 1, with the index near 7,600.</li>
+</ol>
+
+<p>The lesson is not that ADX failed. It did exactly what it is designed to do: confirm a trend once it exists. But anyone expecting ADX to call turning points would have been disappointed twice: it confirmed the sell-off halfway through, and it peaked at the bottom.</p>
+
+<h2>How to use ADX as a trend filter</h2>
+
+<p>The most reliable way to use ADX is not as a signal but as a switch between two playbooks.</p>
+
+<ul>
+  <li><strong>ADX above 25 and rising:</strong> trend-following rules get a green light. Buy pullbacks in the direction of the stronger DI, follow <%= link_to_article "moving-averages-sma-vs-ema", "moving average" %> crossovers, give positions room with trailing stops.</li>
+  <li><strong>ADX below 20:</strong> trend rules tend to whipsaw, so this is where oscillators such as the RSI or the stochastic do their best work, buying near the bottom of a range and selling near the top.</li>
+  <li><strong>ADX between 20 and 25, or falling from a high level:</strong> the trend is uncertain. Many traders tighten stops or reduce size rather than open new trend trades.</li>
+</ul>
+
+<p>A filter like this can be checked across the market: the screener can list every asset whose ADX is above 25, and an indicator alert can email you the day a specific stock's ADX crosses a level you choose.</p>
+
+<p class="article-cta"><%= link_to "Find trending assets with the screener", screeners_path, class: "btn btn-primary" %></p>
+
+<h2>Trading +DI and −DI crossovers</h2>
+
+<p>Wilder's original entry signal was the crossover of the two directional lines: <strong>+DI crossing above −DI</strong> is bullish, <strong>−DI crossing above +DI</strong> is bearish.</p>
+
+<p>On their own, DI crossovers are noisy. In a sideways market the two lines weave around each other every few sessions. That is where ADX earns its place: a DI crossover with ADX above 20–25 has historically been treated as more meaningful than one with ADX at 12. Between late September and late October 2026, for instance, the S&amp;P 500's DI lines crossed three times while ADX sat between 9 and 15, and the index went nowhere in particular.</p>
+
+<h2>Pitfalls: lag, falling ADX in a rising market, and more</h2>
+
+<h3>Lag</h3>
+
+<p>Two rounds of Wilder smoothing make ADX slow. By the time it confirms a trend, part of the move is gone, as the early-2026 example shows.</p>
+
+<h3>ADX falling while the trend continues</h3>
+
+<p>A falling ADX is often misread as "the trend is ending". It only means the trend is less one-sided. <%= link_to_instrument "NVDA", "Nvidia" %> shows this well. In prices adjusted for splits and dividends, the stock rose from about $48 on January 2, 2024 to about $74 on February 14, and ADX(14) climbed from 15.6 to 55.8. Over the next two weeks ADX dropped to about 48, yet the stock kept rising to $79 by February 29 and reached about $93 on March 7. A pause in a powerful trend pulls ADX down even when nothing has broken.</p>
+
+<h3>Direction blindness</h3>
+
+<p>A high ADX in a falling market is a strong downtrend, not a buying signal. Always read ADX with the DI lines or with price.</p>
+
+<h3>Gaps and thin markets</h3>
+
+<p>ADX uses daily highs and lows, so a large gap or an erratic, illiquid instrument can distort the true range and the directional movement.</p>
+
+<h2>ADX vs Aroon vs Vortex</h2>
+
+<p>VantageLedger draws two other trend-strength tools that answer similar questions differently.</p>
+
+<ul>
+  <li><strong>Aroon</strong> (default 25 sessions) measures how many sessions have passed since the highest high and the lowest low. Aroon Up near 100 means a fresh high was made very recently. It reacts faster than ADX, because it does not smooth anything, but it jumps around more.</li>
+  <li><strong>The Vortex Indicator</strong> (default 14 sessions) compares the distance from today's high to yesterday's low (VI+) with the distance from today's low to yesterday's high (VI−), both relative to the true range. Its crossovers resemble DI crossovers.</li>
+</ul>
+
+<p>ADX remains the one that separates trend strength from direction most cleanly. For a broader comparison, read <%= link_to_article "best-technical-indicators" %>, and for a trend system that combines strength, direction and support in one chart, see <%= link_to_article "ichimoku-cloud" %>.</p>
+
+<h2>FAQ</h2>
+
+<h3>What is a good ADX value?</h3>
+<p>Above 25 is the usual sign of a trend, above 40 a strong one, and below 20 a range-bound market. Whether the trend is up or down depends on which of +DI and −DI is higher.</p>
+
+<h3>Does a high ADX mean the price will go up?</h3>
+<p>No. ADX measures trend strength only. A high ADX with −DI above +DI describes a strong downtrend.</p>
+
+<h3>What is the best period for the ADX?</h3>
+<p>Wilder's 14 sessions is the standard and what VantageLedger draws by default. Longer periods make the line smoother and slower; shorter ones make it faster and noisier.</p>
+
+<h3>Why is ADX falling when the stock is still going up?</h3>
+<p>Because the trend has become less one-sided, usually during a pause or a sideways stretch. A falling ADX is a warning to watch, not proof that the trend has ended.</p>

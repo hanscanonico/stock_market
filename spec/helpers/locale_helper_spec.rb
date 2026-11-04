@@ -11,5 +11,12 @@ RSpec.describe LocaleHelper, type: :helper do
         expect(helper.alternate_locale_path).to eq("/instruments?category=crypto")
       end
     end
+
+    it "prefers the twin a page provides" do
+      allow(helper.request).to receive_messages(path: "/articles/rsi-indicator", query_string: "")
+      helper.provide(:alternate_locale_path, "/fr/articles/indicateur-rsi")
+
+      expect(helper.alternate_locale_path).to eq("/fr/articles/indicateur-rsi")
+    end
   end
 end

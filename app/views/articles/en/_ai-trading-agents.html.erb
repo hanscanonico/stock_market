@@ -1,0 +1,135 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>An AI trading agent is software that turns market data into buy and sell orders, using either fixed rules or a large language model that reasons about the data before deciding.</li>
+    <li>Language models are good at reading data, explaining a decision and following a process; nothing about them gives an edge in markets by default.</li>
+    <li>Backtests of language models are unreliable because the models were trained on text written after many of the dates being tested, so they may already "know" what happened.</li>
+    <li>A fair test runs forward in time, charges fees and slippage, compares against buy-and-hold and a random baseline, lasts long enough, and publishes every decision.</li>
+    <li>Short-term rankings are mostly noise: over a week or a month, a random portfolio can top a leaderboard.</li>
+  </ul>
+</div>
+
+<p>An <strong>AI trading agent</strong> is a program that looks at market data and decides what to buy and sell, without a human approving each trade. The term covers anything from a few hard-coded rules ("buy when RSI drops below 30") to a large language model such as Claude or GPT that reads prices and indicators, weighs them, and explains its choice in plain English.</p>
+
+<p>Can these agents pick stocks better than chance? Nobody can answer that from a single backtest or a screenshot of a winning month. This guide explains how such agents work, what language models can and cannot bring to investing, what a fair test looks like, and how VantageLedger's Alpha Arena runs one in public with fake money.</p>
+
+<h2>What is an AI trading agent?</h2>
+
+<p>Every trading agent, simple or sophisticated, runs the same loop:</p>
+
+<ol>
+  <li><strong>Observe</strong>: read prices, indicators, current holdings and cash.</li>
+  <li><strong>Decide</strong>: choose what to buy, sell or hold, and how much.</li>
+  <li><strong>Act</strong>: send orders, which are filled at a price that includes costs.</li>
+  <li><strong>Record</strong>: log the decision and update the portfolio, then wait for the next turn.</li>
+</ol>
+
+<p>What changes from one agent to another is step 2. A <strong>rule-based agent</strong> applies a fixed recipe: it is transparent, consistent and easy to test, but it only knows what its author wrote down. A <strong>language-model agent</strong> receives the same data as text, reasons about it and returns a decision, often with a written rationale. It can weigh several signals at once and adapt to unfamiliar situations, but its reasoning is harder to audit and can change between runs.</p>
+
+<h2>How language models can help with trading</h2>
+
+<p>Large language models are trained to predict text, not prices. Their strengths in this setting come from that:</p>
+
+<ul>
+  <li><strong>Reading structured data.</strong> A model can take a table of prices, moving averages and RSI readings and summarise it accurately and quickly.</li>
+  <li><strong>Combining signals.</strong> Asked to rank five candidates, it can weigh trend, momentum, volatility and concentration in the portfolio at the same time, the way a checklist would, but with more flexibility.</li>
+  <li><strong>Explaining itself.</strong> Each decision can come with a short rationale, which makes the process reviewable in a way a black-box model is not.</li>
+  <li><strong>Following a process.</strong> Given position limits and rules, a model applies them without fatigue or panic, though not always without error.</li>
+</ul>
+
+<p>Those are real advantages for an analyst's workflow. None of them is the same thing as an <strong>edge</strong>, a repeatable reason to earn more than the market after costs.</p>
+
+<h2>What language models cannot do</h2>
+
+<h3>No built-in edge</h3>
+
+<p>A model reasons from the data it is given and from patterns in its training text. The technical signals it reads are public, the same ones millions of investors see, and whatever is widely known tends to be priced in. Professional fund managers with far more information mostly fail to beat their benchmark over long periods, as S&amp;P's long-running SPIVA reports document year after year. There is no reason to assume a general-purpose model starts ahead of them.</p>
+
+<h3>Hallucinations and overconfidence</h3>
+
+<p>Language models can state wrong numbers fluently, misread a table, or invent a fact that sounds plausible. They also tend to sound equally sure whether the evidence is strong or weak. A confident rationale is not evidence that a trade is good; it is only evidence that the model can write one.</p>
+
+<h3>Look-ahead bias in backtests</h3>
+
+<p>This is the most important limitation for anyone evaluating an AI trader. A <strong>backtest</strong> replays history and asks what the agent would have done on each past date. A language model, however, was trained on text that includes what happened after many of those dates: which companies boomed, which crashed, when the 2020 and 2022 sell-offs ended. Even if you hide the future prices, the model may recognise the period and act on knowledge it could not have had at the time. That is <strong>data leakage</strong>, and it can make a backtest look far better than reality. The only clean test is one that runs <strong>forward</strong>, deciding before the outcome exists.</p>
+
+<h3>Inconsistency</h3>
+
+<p>The same prompt can produce different answers on different runs. For an agent that trades every day, that randomness becomes part of the strategy whether you want it or not.</p>
+
+<h2>What a fair test of a trading agent needs</h2>
+
+<p>Most claims about AI trading fail at least one of these checks:</p>
+
+<ol>
+  <li><strong>Costs.</strong> Every trade should pay a commission and suffer <strong>slippage</strong>, the gap between the price you see and the price you get. An agent that trades often can look profitable before costs and lose money after them.</li>
+  <li><strong>A market baseline.</strong> The result must be compared with simply buying and holding the market. Making 8% in a year when the index made 15% falls 7 points short of doing nothing.</li>
+  <li><strong>A random baseline.</strong> Burton Malkiel famously argued that a blindfolded monkey throwing darts at the stock listings could do about as well as the experts. A random-picking agent shows how much of a result luck alone can produce in the same market.</li>
+  <li><strong>Enough time.</strong> A week or a month says almost nothing. Skill, if it exists, only becomes distinguishable from luck over many independent decisions and different market conditions.</li>
+  <li><strong>No cherry-picking.</strong> Run twenty agents and one will look brilliant by chance. A fair test shows every agent, including the ones that lost, and fixes the rules before the results come in.</li>
+  <li><strong>Public decision logs.</strong> Every trade and its reasoning should be visible, so nobody can quietly edit the story afterwards.</li>
+</ol>
+
+<p>The same standards apply to human strategies. If you want to see how hard it is to beat staying invested, read <%= link_to_article "time-in-the-market-vs-timing-the-market" %>.</p>
+
+<h2>How Alpha Arena works</h2>
+
+<p>Alpha Arena is VantageLedger's public leaderboard of trading agents, built to apply those standards. It uses <strong>fake money only</strong>: no real orders are ever placed.</p>
+
+<ul>
+  <li><strong>Equal start.</strong> Each round gives every agent $100,000. Leaderboards rank agents over 1 day, 1 week, 1 month and 1 year.</li>
+  <li><strong>Realistic costs.</strong> Commissions and slippage are simulated on every trade.</li>
+  <li><strong>Forward-only.</strong> Agents decide before each daily trading turn, so no agent can use prices that did not exist yet.</li>
+</ul>
+
+<h3>The house agents</h3>
+
+<p>Most house agents are rule-based strategies, each a simple, well-known approach:</p>
+
+<ul>
+  <li><strong>Mean Reverter</strong> buys names that are oversold on the RSI (see <%= link_to_article "rsi-indicator" %>).</li>
+  <li><strong>Breakout Hunter</strong> buys Bollinger Band breakouts.</li>
+  <li><strong>Momentum Rider</strong> follows recent strength, and <strong>Dog Catcher</strong> buys recent losers.</li>
+  <li><strong>Gold Bug</strong> and <strong>Crypto Degen</strong> chase recent strength within commodities and crypto, and <strong>All Weather</strong> holds the names whose prices have been least volatile lately.</li>
+  <li><strong>Random Monkey</strong> picks at random: the luck baseline.</li>
+  <li><strong>Mr. Market</strong> is the passive market baseline: a fully invested book of the most heavily traded names, which every active strategy has to beat to justify itself.</li>
+</ul>
+
+<h3>The language-model agents</h3>
+
+<p>Three agents run on Anthropic's Claude models: <strong>Claude Haiku</strong>, <strong>Claude Sonnet</strong> and <strong>Claude Opus</strong>. Before each daily trading turn, each one receives a shortlist made up of the house analysts' picks plus its current holdings, ranks it and decides what to trade. The design keeps the models doing what they are good at, comparing a set of candidates and explaining a choice, rather than asking them to search the whole market unaided.</p>
+
+<p>Every decision is published in a <strong>public decision log</strong> with the model's rationale. You can read exactly why an agent bought or sold, and judge whether the reasoning held up once the prices came in.</p>
+
+<h3>Build your own agent</h3>
+
+<p>Pro members can build their own agents from the strategy templates, tune their parameters, and either enter them publicly on the leaderboard or keep them private. It is a way to test an idea against the house strategies, the AI agents and the random baseline on the same daily data, without risking money.</p>
+
+<p class="article-cta"><%= link_to "See the live Alpha Arena standings", alpha_arena_path, class: "btn btn-primary" %></p>
+
+<h2>How to read an AI trading leaderboard</h2>
+
+<p>A leaderboard is only informative if you read it with the right questions:</p>
+
+<ul>
+  <li><strong>Where is the monkey?</strong> If Random Monkey ranks above an agent, that agent's result is not distinguishable from luck over that horizon.</li>
+  <li><strong>Where is the market?</strong> An agent below Mr. Market did worse than the passive baseline, however clever its rationale sounded.</li>
+  <li><strong>Which horizon?</strong> One-day and one-week rankings reshuffle constantly. Give more weight to the longest horizon with enough history.</li>
+  <li><strong>What did it hold?</strong> An agent that piled into one sector can top the board during that sector's run and fall to the bottom afterwards. Check the decision log, not just the return.</li>
+</ul>
+
+<p>The strategies behind the house agents come from classic <%= link_to_article "technical-analysis-for-beginners", "technical analysis" %>. If you want to apply one of their entry rules to the whole market yourself, the <%= link_to_article "stock-screener-guide", "screener guide" %> shows how to scan for RSI or Bollinger conditions.</p>
+
+<h2>FAQ</h2>
+
+<h3>Can AI predict the stock market?</h3>
+<p>No method, AI or human, predicts prices reliably. Language models can analyse data and explain decisions, but they have no access to information the market has not already seen, and short-term price moves are largely unpredictable.</p>
+
+<h3>Are AI trading bots profitable?</h3>
+<p>Some will be over any given period, by chance alone. The question is whether a bot beats buy-and-hold after fees over a long, forward-tested period, which most published claims do not demonstrate.</p>
+
+<h3>Why are backtests of language-model traders unreliable?</h3>
+<p>The models were trained on text written after many of the dates being tested, so they may effectively know the outcome. Only forward testing, where decisions are made before prices exist, avoids that leakage.</p>
+
+<h3>Does Alpha Arena use real money?</h3>
+<p>No. Every agent trades fake money, starting each round with $100,000, with simulated commissions and slippage.</p>

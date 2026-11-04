@@ -1,0 +1,130 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>Rebalancing means bringing your portfolio back to its target mix after market moves have pushed it away; its job is to control risk, not to raise returns.</li>
+    <li>Left alone from October 2016 to October 2026, a 60/40 mix of US stocks (VTI) and US bonds (BND) drifted to about 84% stocks.</li>
+    <li>The three main methods are calendar (for example once a year), threshold (when an asset strays by a set margin, such as the 5/25 rule) and cash-flow (directing new money to whatever is underweight).</li>
+    <li>In taxable accounts, rebalance with new contributions first and do any selling inside an IRA or 401(k), where trades do not trigger capital gains tax.</li>
+  </ul>
+</div>
+
+<p><strong>Portfolio rebalancing</strong> is the routine of selling some of what has grown beyond its target weight and buying what has fallen below it, so your portfolio keeps the risk level you chose. Without it, a long bull market quietly turns a balanced portfolio into an aggressive one, usually just before that extra risk gets tested.</p>
+
+<p>This guide shows how drift happens with real numbers, compares the three main ways to rebalance, explains how to do it without needless taxes, and covers how often it is worth doing.</p>
+
+<h2>Why do portfolios drift?</h2>
+
+<p>Each asset in a portfolio earns a different return, so their weights change every day. Suppose you start with $100,000 split 60/40: $60,000 in a stock fund and $40,000 in a bond fund. Over a good year, stocks gain 25% and bonds gain 2%.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        <th scope="col">Start</th>
+        <th scope="col">After one year</th>
+        <th scope="col">Weight after one year</th>
+        <th scope="col">Rebalancing trade</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Stocks (+25%)</th><td>$60,000</td><td>$75,000</td><td>64.8%</td><td>Sell $5,520</td></tr>
+      <tr><th scope="row">Bonds (+2%)</th><td>$40,000</td><td>$40,800</td><td>35.2%</td><td>Buy $5,520</td></tr>
+      <tr><th scope="row">Total</th><td>$100,000</td><td>$115,800</td><td>100%</td><td>Back to $69,480 / $46,320</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Selling $5,520 of stocks and buying $5,520 of bonds restores exactly 60% ($69,480) and 40% ($46,320) of $115,800. One good year moved the mix by almost five percentage points; several in a row move it much further.</p>
+
+<h3>What ten years of drift looked like</h3>
+
+<p>Using VantageLedger's daily closes, a $100,000 portfolio split 60/40 between <%= link_to_instrument "VTI", "VTI" %> and <%= link_to_instrument "BND", "BND" %> on October 21, 2016 and never touched was worth about $283,000 by late October 2026, with distributions reinvested, but it held about 84% stocks. The same portfolio rebalanced back to 60/40 every October ended at about $247,000. The exact dollar figures shift by a few thousand with the start day; the drift does not.</p>
+
+<p>The rebalanced version made less money because stocks kept beating bonds; rebalancing repeatedly sold the winner. That is the honest trade-off. What the unrebalanced investor got for the extra $36,000 was a portfolio with roughly the risk of an 85/15 mix, far more than the 60/40 they signed up for, and it would have taken a far larger hit in a crash. The table below shows how differently the building blocks have performed over several horizons:</p>
+
+<%= article_trailing_returns "VTI", "BND", "GLD", years: [1, 3, 5, 10] %>
+
+<h2>Rebalancing after a crash: buying when it feels worst</h2>
+
+<p>Drift works in the other direction too. Start again at $60,000 in stocks and $40,000 in bonds. Stocks fall 30% and bonds gain 5%: you now hold $42,000 of each, a 50/50 portfolio worth $84,000. Rebalancing means selling $8,400 of bonds and buying $8,400 of stocks to get back to $50,400 and $33,600.</p>
+
+<p>That trade is mechanical, but emotionally it is the hardest one in investing: buying the asset that has just fallen while the news is at its worst. A written rule makes it far easier to follow through. It also means rebalancing tends to buy low and sell high in volatile markets, although no rule can guarantee the timing works out in your favor. For more on why staying invested through crashes matters, see <%= link_to_article "time-in-the-market-vs-timing-the-market" %>.</p>
+
+<h2>Calendar, threshold or cash-flow rebalancing?</h2>
+
+<h3>Calendar rebalancing</h3>
+
+<p>You rebalance on a fixed schedule, such as every January or on your birthday, whatever the markets have done. It is simple and easy to stick to. Its weakness is that it ignores what has happened in between: a crash in month two waits ten months for a response, and in a quiet year you may trade for no real benefit.</p>
+
+<h3>Threshold rebalancing and the 5/25 rule</h3>
+
+<p>You check periodically but act only when an asset strays too far from target. One common version is the <strong>5/25 rule</strong>:</p>
+
+<ul>
+  <li>For a large allocation, rebalance when it moves <strong>5 percentage points</strong> from target. A 60% stock target triggers below 55% or above 65%.</li>
+  <li>For a small allocation, rebalance when it moves <strong>25% of its own size</strong>. A 10% gold target triggers below 7.5% or above 12.5%.</li>
+</ul>
+
+<p>Thresholds respond to big moves quickly and leave the portfolio alone in calm markets, which keeps trading and taxes down. They require you to check your weights, for example monthly or quarterly.</p>
+
+<h3>Cash-flow rebalancing</h3>
+
+<p>You send new contributions, dividends and withdrawals where they correct the drift. In the first example, putting $9,200 of new money entirely into bonds restores 60/40 without selling anything: bonds reach $50,000 of a $125,000 total, exactly 40%. For anyone still contributing regularly, this is the cheapest method, and it fits naturally with <%= link_to_article "dollar-cost-averaging", "investing a fixed amount every month" %>.</p>
+
+<div class="article-callout">
+  <p><strong>A combined approach works well.</strong> Direct new money to the underweight asset all the time, check weights on a fixed date, and sell only when an asset is beyond its threshold.</p>
+</div>
+
+<h2>How to rebalance without paying unnecessary tax</h2>
+
+<p>In a taxable brokerage account, selling an investment that has gained value realizes a capital gain, which is taxed. A few habits reduce that drag:</p>
+
+<ol>
+  <li><strong>Use cash flows first.</strong> New contributions and reinvested dividends can do most of the work without any sale.</li>
+  <li><strong>Trade inside tax-advantaged accounts.</strong> Buying and selling within an IRA or a 401(k) does not trigger capital gains tax. If you hold several accounts, treat them as one portfolio and do the selling where it is tax-free.</li>
+  <li><strong>Prefer long-term gains.</strong> Gains on investments held more than a year are generally taxed at lower rates than short-term gains.</li>
+  <li><strong>Pair sales with losses.</strong> Selling a position at a loss can offset gains elsewhere; the IRS wash-sale rule restricts buying back a substantially identical investment shortly before or after the sale.</li>
+</ol>
+
+<p>Tax rules change and depend on your situation, so check current IRS guidance or a tax professional before large sales.</p>
+
+<h2>How often should you rebalance?</h2>
+
+<p>There is no frequency that is optimal for everyone, but the trade-offs are clear from first principles:</p>
+
+<ul>
+  <li><strong>Too often</strong> (weekly or monthly) adds trading costs, bid-ask spreads and, in taxable accounts, taxes, to correct tiny deviations that barely change your risk.</li>
+  <li><strong>Too rarely</strong> (every several years) lets drift accumulate, as the ten-year example above shows, until the portfolio no longer matches your plan.</li>
+  <li><strong>In between</strong>, a yearly review or a threshold rule is where most long-term investors settle, because it catches meaningful drift without constant trading.</li>
+</ul>
+
+<p>Whatever you choose, write it down and apply it consistently. The rule matters less than following it when markets make it uncomfortable.</p>
+
+<h2>Common rebalancing mistakes</h2>
+
+<ul>
+  <li><strong>Rebalancing every account separately</strong> instead of looking at the whole household portfolio, which multiplies trades and taxes.</li>
+  <li><strong>Changing the target instead of rebalancing</strong>: raising your stock share after a rally because it feels safe, or cutting it after a crash. That is market timing with extra steps.</li>
+  <li><strong>Skipping the rebalance after a crash</strong>, which is exactly when it matters most for restoring your planned risk.</li>
+  <li><strong>Selling in a taxable account</strong> when new contributions or a tax-advantaged account could have done the job.</li>
+  <li><strong>Holding so many overlapping funds</strong> that you cannot tell what your real allocation is. A total-world fund like <%= link_to_instrument "VT", "VT" %> plus a broad bond fund such as <%= link_to_instrument "AGG", "AGG" %> keeps it simple; see <%= link_to_article "what-is-an-etf" %>.</li>
+</ul>
+
+<p>Rebalancing only makes sense once you have a target. If you have not set one, start with <%= link_to_article "asset-allocation-diversification" %>. If gold is part of your mix, <%= link_to_instrument "GLD", "GLD" %> and <%= link_to_article "gold-vs-stocks" %> show how differently it can move from stocks.</p>
+
+<p class="article-cta"><%= link_to "Test a monthly plan in the simulator", investment_simulations_path, class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>Does rebalancing improve returns?</h3>
+<p>Not reliably. When one asset keeps outperforming, rebalancing lowers returns by trimming it, as in the 2016–2026 stock and bond example. Its purpose is to keep your risk at the level you chose.</p>
+
+<h3>What is the 5/25 rebalancing rule?</h3>
+<p>Rebalance when a large allocation drifts 5 percentage points from target, or when a small allocation drifts by 25% of its own target weight. A 60% target triggers at 55% or 65%; a 10% target triggers at 7.5% or 12.5%.</p>
+
+<h3>Should I rebalance in a down market?</h3>
+<p>If your rule says so, yes: after a fall in stocks, rebalancing buys them back up to target. That restores the risk level you planned for the recovery.</p>
+
+<h3>Do target-date funds rebalance automatically?</h3>
+<p>Yes. Target-date and other all-in-one funds rebalance internally and gradually shift toward bonds over time, so you do not need to rebalance them yourself.</p>

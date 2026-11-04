@@ -1,0 +1,127 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>With dividends reinvested, the S&amp;P 500 has returned roughly 10% a year over the past three decades, or about 7% after inflation.</li>
+    <li>Dividends are a big part of that: they have added around two percentage points a year, the gap between the price index and the total-return index in the table below.</li>
+    <li>Single years swing wildly. Since 1971 the index has risen in about three years out of four, but it has also fallen 35% or more in a single year.</li>
+    <li>Every crash in the data recovered eventually, yet the deepest ones took five and a half to seven and a half years to regain their old peak in price terms.</li>
+  </ul>
+</div>
+
+<p>The <strong>S&amp;P 500</strong> is the yardstick most investors use for "the stock market". It holds about 500 of the largest US companies, it is what most index funds track, and it is the benchmark most professional fund managers fail to beat. Knowing its history tells you what a reasonable expectation looks like, and how much patience that expectation demands.</p>
+
+<p>The tables on this page are not frozen screenshots. They are computed from VantageLedger's daily closing prices and update as new data arrives, so the trailing returns, the yearly figures and the drawdowns are always current to the date shown under each table.</p>
+
+<h2>What the S&amp;P 500 is</h2>
+
+<p>The index in its current 500-stock form was launched by Standard &amp; Poor's on March 4, 1957, replacing a narrower 90-stock index. A committee at S&amp;P Dow Jones Indices picks the members using rules on size, liquidity, free float and profitability, so a company has to be large, widely traded and reporting positive earnings to get in.</p>
+
+<p>Members are weighted by <strong>float-adjusted market capitalization</strong>: the bigger the company's tradable value, the more it moves the index. That is why a handful of mega-caps such as <%= link_to_instrument "NVDA", "Nvidia" %>, <%= link_to_instrument "MSFT", "Microsoft" %>, <%= link_to_instrument "AAPL", "Apple" %> and <%= link_to_instrument "AMZN", "Amazon" %> now drive a large share of its moves. In recent years the ten largest companies have made up more than a third of the index.</p>
+
+<p>Two versions matter for performance:</p>
+
+<ul>
+  <li><strong>The price index</strong> (<%= link_to_instrument "^GSPC", "^GSPC" %>) is the number quoted on the news. It ignores dividends.</li>
+  <li><strong>The total-return index</strong> (<%= link_to_instrument "^SP500TR", "^SP500TR" %>) assumes every dividend is reinvested. This is much closer to what an index-fund holder actually earns.</li>
+</ul>
+
+<p>For a broader tour of how indexes are built, see <%= link_to_article "stock-market-indexes-explained" %>.</p>
+
+<h2>S&amp;P 500 returns over 1, 5, 10, 20 and 30 years</h2>
+
+<p>Here are the trailing returns of both versions of the index to the latest close. The big number is the <strong>annualized</strong> return (the steady yearly rate that would produce the same result), and the smaller one underneath is the total change over the whole period.</p>
+
+<%= article_trailing_returns "^SP500TR", "^GSPC", years: [1, 3, 5, 10, 20, 30] %>
+
+<p>Three things stand out when you read the table:</p>
+
+<ol>
+  <li><strong>The long-run rate is remarkably stable.</strong> Over 20 and 30 years, total returns land close to 10% a year, even though those windows include the dot-com bust, the 2008 financial crisis and the 2020 and 2022 sell-offs.</li>
+  <li><strong>Short windows are noisy.</strong> One-year and three-year figures can sit far above or below the long-run average depending on where the market was at the start date.</li>
+  <li><strong>Dividends compound.</strong> The gap between the two columns looks small in any single year, but over 30 years it turns into a far larger final amount.</li>
+</ol>
+
+<h2>What "10% a year" really means</h2>
+
+<p>The often-quoted 10% average needs three qualifications before you plan around it.</p>
+
+<h3>Annualized is not the same as average</h3>
+
+<p>The simple average of yearly returns is always higher than the annualized (compound) return when returns vary, because losses hurt more than gains help: a 50% drop needs a 100% gain to get back to even. The annualized figure in the table above is the one that tells you what your money actually did.</p>
+
+<h3>Nominal is not the same as real</h3>
+
+<p>US inflation has averaged roughly 3% a year over the past century. Subtract it and the S&amp;P 500's long-run <strong>real</strong> return is closer to 7% a year. That still doubles purchasing power about every ten years (the <strong>rule of 72</strong>: 72 divided by 7 is roughly 10), which is why stocks have been the main engine of long-term wealth. The <%= link_to_article "compound-interest-investing", "guide to compound interest" %> shows how that plays out over decades.</p>
+
+<h3>The average year almost never happens</h3>
+
+<p>Returns cluster far from the average. The S&amp;P 500 has gained more than 20% in many years and lost more than 20% in a few, while years that land near 10% are surprisingly rare. Expecting a smooth 10% is the fastest way to panic in a bad year.</p>
+
+<h2>S&amp;P 500 returns by year</h2>
+
+<p>The grid below shows the price return of the S&amp;P 500 for every full calendar year since 1971, plus the current year to date. Price returns leave out dividends, which have added roughly 2 points a year on top in recent decades.</p>
+
+<%= article_calendar_returns "^GSPC", from_year: 1971 %>
+
+<p>A few patterns hold across the whole period. Down years are less common than up years, but they are not rare. Big down years tend to arrive in clusters around recessions or financial crises (1973–74, 2000–02, 2008, 2022). And some of the best years came straight after the worst ones, such as 2009 after 2008 and 2023 after 2022, which is exactly why investors who sold at the bottom missed the recovery.</p>
+
+<p>If you want the same view including dividends, open the <%= link_to_instrument "^SP500TR", "S&P 500 total-return index" %>, whose history in our data starts in 1988.</p>
+
+<h2>The worst crashes, and how long recovery took</h2>
+
+<p>The table below lists every decline of 15% or more in the S&amp;P 500 price index since 1971, measured from a record closing high to the lowest close that followed. The last column is the first day the index closed back at its old peak.</p>
+
+<%= article_drawdowns "^GSPC", since: "1971-01-01", threshold: 15 %>
+
+<p>Some episodes are worth knowing by name:</p>
+
+<ul>
+  <li><strong>1973–74 oil shock and stagflation</strong>: a decline of nearly 50% that took more than seven years to recover in price terms.</li>
+  <li><strong>Black Monday, October 19, 1987</strong>: the index fell 20.5% in a single session, the largest one-day percentage drop on record, yet it closed 1987 slightly higher than it started.</li>
+  <li><strong>The dot-com bust, 2000–02</strong>: a loss of roughly 49% as technology valuations collapsed.</li>
+  <li><strong>The global financial crisis, 2007–09</strong>: the deepest fall in the modern era, about 57%, with the old peak only regained in 2013.</li>
+  <li><strong>Covid, 2020</strong>: the fastest fall into a bear market on record, 16 trading days from a record high to a 20% loss, followed by a full recovery about six months after the peak.</li>
+  <li><strong>2022</strong>: a 25% decline as inflation and rising interest rates hit valuations, recovered in January 2024.</li>
+</ul>
+
+<p>Notice the near-misses too: 1990, 1998, 2018 and 2025 all stopped just short of the 20% line that defines a bear market. For definitions and typical durations, read <%= link_to_article "bull-vs-bear-market" %>, and for the full story of each crash, <%= link_to_article "stock-market-crashes-history" %>.</p>
+
+<div class="article-callout">
+  <p><strong>Price recovery understates the real recovery.</strong> These dates use the price index. With dividends reinvested, investors got back to break-even sooner: in our total-return data, about seven months sooner after 2000–02 (October 2006 instead of May 2007) and about a year sooner after 2007–09 (April 2012 instead of March 2013).</p>
+</div>
+
+<h2>What $200 a month in the S&amp;P 500 became</h2>
+
+<p>Most people do not invest a lump sum at the perfect moment. They invest a bit every month from their paycheck. The table below shows $200 invested on the same day each month in the total-return index from several start dates, including January 2000, near the top of the dot-com bubble.</p>
+
+<%= article_dca_scenarios "^SP500TR", amount: 200, start_dates: %w[2000-01-01 2008-01-01 2016-01-01 2021-01-01] %>
+
+<p>Even the investor who started at the 2000 peak, and then sat through two crashes of roughly 50%, ended up with a multiple of what they put in. That is the case for <%= link_to_article "dollar-cost-averaging" %>: steady buying turns crashes into periods when each dollar buys more shares.</p>
+
+<p class="article-cta"><%= link_to "Simulate your own S&P 500 plan", article_simulation_path("^SP500TR", amount: 200, start_date: "2016-01-01"), class: "btn btn-primary" %></p>
+
+<h2>How to invest in the S&amp;P 500</h2>
+
+<p>You cannot buy an index directly, but you can buy a fund that holds all of its stocks. The three largest S&amp;P 500 ETFs are:</p>
+
+<ul>
+  <li><strong><%= link_to_instrument "VOO", "Vanguard S&P 500 ETF (VOO)" %></strong>, with an expense ratio around 0.03% a year.</li>
+  <li><strong><%= link_to_instrument "IVV", "iShares Core S&P 500 ETF (IVV)" %></strong>, also around 0.03%.</li>
+  <li><strong><%= link_to_instrument "SPY", "SPDR S&P 500 ETF Trust (SPY)" %></strong>, the oldest and most traded, at about 0.09%, popular with traders for its liquidity.</li>
+</ul>
+
+<p>For a long-term holder the differences between them are small; low cost and actually staying invested matter far more than which ticker you pick. If you are new to funds, start with <%= link_to_article "what-is-an-etf" %>, and if you are weighing the S&amp;P 500 against a global index, read <%= link_to_article "msci-world-vs-sp-500" %>.</p>
+
+<h2>FAQ</h2>
+
+<h3>What is the average annual return of the S&amp;P 500?</h3>
+<p>Over long periods, about 10% a year with dividends reinvested and about 7% after inflation. The trailing table above shows the exact figures to the latest close for 1 to 30 years.</p>
+
+<h3>Does the S&amp;P 500 include dividends?</h3>
+<p>The headline index (^GSPC) does not. The total-return version (^SP500TR) reinvests them and is the better measure of what an index fund earns before its small fee.</p>
+
+<h3>How long does the S&amp;P 500 take to recover from a crash?</h3>
+<p>It varies enormously. Measured from the old peak, about six months for the 2020 crash, roughly two years for 2022, and five and a half to seven and a half years for 1973–74, 2000–02 and 2007–09 in price terms. The drawdown table above lists every case since 1971.</p>
+
+<h3>Is it better to invest all at once or every month?</h3>
+<p>Historically a lump sum has usually come out ahead because markets rise more often than they fall, but monthly investing reduces regret and fits how most people earn money. See <%= link_to_article "lump-sum-vs-dollar-cost-averaging" %> for the data.</p>

@@ -1,0 +1,195 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>A stock screener filters a large universe of securities down to the few that meet conditions you define, so you study ten charts instead of thousands.</li>
+    <li>Fundamental screens filter on the business (valuation, growth, dividends); technical screens filter on price behaviour (trend, momentum, volatility).</li>
+    <li>Five scans cover most technical needs: RSI(14) below 30, close above the 200-day SMA, the 50-day SMA crossing above the 200-day, ADX above 25, and MACD crossing above its signal line.</li>
+    <li>"Crosses above" finds what changed since the previous close; "is above" finds everything currently in that state. The first gives a short list, the second a long one.</li>
+    <li>A screen produces a list of candidates to research, not a list of buys: every signal it uses fails often on its own.</li>
+  </ul>
+</div>
+
+<p>A <strong>stock screener</strong> is a search engine for markets: you state a condition, and it returns every security that meets it today. Used well, it replaces hours of flipping through charts with a short list built on rules you chose in advance, which also keeps you from chasing whatever happened to be in the news.</p>
+
+<p>This guide explains the two families of screening criteria, gives five technical scans with their exact settings, and shows how to read the results without mistaking them for recommendations. It also covers saved screens that re-run every night, and the limits of any screen built on daily data.</p>
+
+<h2>What is a stock screener?</h2>
+
+<p>Every screener does the same three things. It holds data on a universe of assets, it applies one or more filters, and it returns the matches, usually in a sortable table. What differs is the data it holds and the filters it allows.</p>
+
+<p>Brokerage screeners mostly filter on company data: market capitalization, sector, price-to-earnings ratio, dividend yield. Charting platforms filter on indicators computed from prices. Both answer the same question, "which of these deserve a closer look right now?", from different angles.</p>
+
+<h2>Fundamental vs technical screening criteria</h2>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        <th scope="col">Fundamental screen</th>
+        <th scope="col">Technical screen</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Filters on</th>
+        <td>Financial statements and valuation</td>
+        <td>Price, volume and indicators built from them</td>
+      </tr>
+      <tr>
+        <th scope="row">Typical criteria</th>
+        <td>P/E below 15, dividend yield above 3%, revenue growth above 10%</td>
+        <td>RSI below 30, price above its 200-day average, ADX above 25</td>
+      </tr>
+      <tr>
+        <th scope="row">Data changes</th>
+        <td>Quarterly, with earnings reports</td>
+        <td>Every trading day</td>
+      </tr>
+      <tr>
+        <th scope="row">Answers</th>
+        <td>Is this business cheap or high quality?</td>
+        <td>What is the price doing, and has something just changed?</td>
+      </tr>
+      <tr>
+        <th scope="row">Works across</th>
+        <td>Mainly stocks</td>
+        <td>Any traded asset: stocks, ETFs, indexes, crypto, currencies, commodities</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Many investors combine the two: a fundamental filter to decide what is worth owning, a technical one to decide when to look. VantageLedger's screener is technical. It scans every asset in the database, not just stocks, for <strong>one indicator condition</strong>: an indicator output crosses above, crosses below, is above or is below either a fixed threshold or another series, such as a second indicator or the closing price. If you are new to the indicators themselves, <%= link_to_article "best-technical-indicators" %> explains which ones are worth learning first.</p>
+
+<h2>How to set up a technical scan</h2>
+
+<p>On VantageLedger a scan has four parts, read left to right like a sentence:</p>
+
+<ol>
+  <li><strong>Indicator and period</strong>, for example RSI with a period of 14.</li>
+  <li><strong>Metric</strong>, when the indicator has several outputs: MACD has "MACD line", "Signal" and "Histogram"; ADX has "ADX", "+DI" and "-DI".</li>
+  <li><strong>Condition</strong>: crosses above, crosses below, is above or is below.</li>
+  <li><strong>Right-hand side</strong>: a fixed value such as 30, or another series such as SMA 200 or "Price (close)".</li>
+</ol>
+
+<p>Because the indicator always sits on the left, a condition about price is written from the indicator's side. "Close above the 200-day SMA" becomes "SMA 200 <em>is below</em> Price (close)". You can also narrow the scan to one category, such as stocks or ETFs, before running it.</p>
+
+<h3>Crossing conditions vs level conditions</h3>
+
+<p>This choice changes the size of your result list more than any other setting. A <strong>level</strong> condition ("is below 30") matches every asset currently in that state, including ones that have sat there for weeks. A <strong>crossing</strong> condition ("crosses below 30") matches only assets where the previous close was on one side and the latest close is on the other. Use levels to map the current state of the market; use crossings to find what just changed.</p>
+
+<h2>Five example scans with exact settings</h2>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Scan</th>
+        <th scope="col">Indicator and metric</th>
+        <th scope="col">Condition</th>
+        <th scope="col">Compared with</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Oversold</th>
+        <td>RSI, period 14</td>
+        <td>is below (or crosses below)</td>
+        <td>Fixed value 30</td>
+      </tr>
+      <tr>
+        <th scope="row">Long-term uptrend</th>
+        <td>SMA, period 200</td>
+        <td>is below</td>
+        <td>Price (close)</td>
+      </tr>
+      <tr>
+        <th scope="row">Golden cross</th>
+        <td>SMA, period 50</td>
+        <td>crosses above</td>
+        <td>SMA, period 200</td>
+      </tr>
+      <tr>
+        <th scope="row">Strong trend</th>
+        <td>ADX, period 14, metric ADX</td>
+        <td>is above</td>
+        <td>Fixed value 25</td>
+      </tr>
+      <tr>
+        <th scope="row">MACD bullish cross</th>
+        <td>MACD, metric "MACD line"</td>
+        <td>crosses above</td>
+        <td>MACD, metric "Signal"</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>1. Oversold: RSI(14) below 30</h3>
+
+<p>The Relative Strength Index measures the balance of recent gains and losses on a 0 to 100 scale; below 30 is the classic oversold zone. The level version lists everything that has fallen hard lately. The crossing version lists only assets that dropped into the zone at the latest close, which is usually a much shorter list. Oversold is a description, not a forecast: in a strong downtrend RSI can stay under 30 for weeks. The <%= link_to_article "rsi-indicator", "RSI guide" %> covers how to tell the two cases apart.</p>
+
+<h3>2. Long-term uptrend: close above the 200-day SMA</h3>
+
+<p>The 200-day simple moving average is the most widely watched dividing line between long-term uptrends and downtrends. This level scan returns a broad list, often a large share of the market in a bull phase and a small one in a bear market, so the number of matches is itself a rough breadth gauge. It works best as a first filter you combine with your own reading of each chart.</p>
+
+<h3>3. Golden cross: SMA 50 crosses above SMA 200</h3>
+
+<p>A <strong>golden cross</strong> happens when the 50-day average moves above the 200-day average, a sign that the medium-term trend has turned up. Because it is a crossing condition, the scan returns only the assets where it happened at the latest close, so on most days the list is short or empty. Swap "crosses above" for "crosses below" to find death crosses. The signal lags by design; <%= link_to_article "golden-cross-death-cross" %> shows how late it tends to arrive.</p>
+
+<h3>4. Strong trend: ADX above 25</h3>
+
+<p>The Average Directional Index measures trend strength, not direction. Readings above 25 are commonly read as a trending market, below 20 as a range. An ADX scan therefore returns strong uptrends and strong downtrends together. To keep only the rising ones, check whether +DI is above -DI on each chart; see <%= link_to_article "adx-indicator" %> for how the three lines work together.</p>
+
+<h3>5. MACD crossing above its signal line</h3>
+
+<p>MACD is the gap between a 12-day and a 26-day exponential moving average, and its signal line is a 9-day EMA of that gap. A cross above the signal line marks improving short-term momentum. It fires often, including in choppy markets where it produces many false starts, so this scan tends to return a long list. Read <%= link_to_article "macd-indicator" %> before relying on it.</p>
+
+<p class="article-cta"><%= link_to "Run a scan in the screener", screeners_path, class: "btn btn-primary" %></p>
+
+<h2>How to read screener results</h2>
+
+<p>The results table lists each match with its symbol, name, category, the indicator value at the latest close and the latest price, and you can sort by value. A few habits make the list more useful:</p>
+
+<ul>
+  <li><strong>Sort by the indicator value.</strong> An RSI of 12 and an RSI of 29 both pass a "below 30" scan but describe very different situations.</li>
+  <li><strong>Open the chart before drawing any conclusion.</strong> A golden cross after a long, steady base looks nothing like one after a sharp rebound from a crash.</li>
+  <li><strong>Check what kind of asset matched.</strong> A scan across every category mixes stocks with currencies and crypto, whose volatility is very different. Filter by category if you want like-for-like.</li>
+  <li><strong>Look for the reason.</strong> A stock that is oversold because of a profit warning or a lawsuit is a different case from one that fell with its whole sector.</li>
+</ul>
+
+<h2>Why a screen is a starting list, not a buy list</h2>
+
+<p>Every condition in this guide is a single, simple rule applied to past prices. Each one produces false signals: oversold stocks keep falling, golden crosses fail, MACD crosses reverse within days. A screen does not know about earnings dates, debt, valuation or the news behind a move. Its job is to narrow your attention so you can do that research on a manageable number of names.</p>
+
+<p>Be careful with the urge to keep adjusting a scan until it returns the names you already liked. A screen is only useful if you decide its rules before you look at the results.</p>
+
+<h2>Saved screens that re-run every night</h2>
+
+<p>A good scan is one you run consistently. On VantageLedger you can save a screen, and it re-runs automatically every night on the new daily closes. Free accounts can keep 1 saved screen and Pro accounts 10. Pro members can also get an email when a saved screen finds new matches, which turns a crossing scan such as the golden cross into a daily watch you do not have to remember to run.</p>
+
+<p>Running a scan needs a free account: 5 scans a day on the free plan, unlimited on Pro. If what you want to watch is one specific asset rather than the whole market, an indicator alert fits better; see <%= link_to_article "stock-alerts-technical-indicators" %>.</p>
+
+<h2>Limitations of a technical screener</h2>
+
+<ul>
+  <li><strong>Daily data only.</strong> Scans use end-of-day closes. They will not catch an intraday move, and a crossing scan reflects the latest close, not the current price.</li>
+  <li><strong>One condition per scan.</strong> You cannot combine "RSI below 30 and price above SMA 200" in a single scan. Run the scans separately and compare the lists, or scan for one condition and check the other on each chart.</li>
+  <li><strong>No fundamentals.</strong> Valuation, earnings and dividends are not screenable here; you have to check them yourself.</li>
+  <li><strong>Indicators need history.</strong> A 200-day average needs 200 trading days of data, so recently listed assets cannot match long-period scans.</li>
+</ul>
+
+<h2>FAQ</h2>
+
+<h3>What is the best stock screener setting for beginners?</h3>
+<p>Start with one condition you understand, such as RSI(14) below 30 or close above the 200-day SMA, and read every chart it returns. Adding complexity before you know how a single rule behaves makes results harder to interpret.</p>
+
+<h3>How do I find oversold stocks?</h3>
+<p>Scan for RSI with a period of 14 below 30, filtered to stocks. Use "crosses below" to see only the ones that just entered the zone, then check each chart for the reason behind the fall.</p>
+
+<h3>Can a screener find golden crosses automatically?</h3>
+<p>Yes: set SMA 50 to cross above SMA 200. Saved as a screen, it re-runs every night, and on Pro you can be emailed when new matches appear.</p>
+
+<h3>Is a stock screener enough to pick stocks?</h3>
+<p>No. A screen narrows the field using past prices only. Business quality, valuation, risk and how a position fits your portfolio still need your own research.</p>

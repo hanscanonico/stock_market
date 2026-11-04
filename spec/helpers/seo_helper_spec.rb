@@ -109,6 +109,50 @@ RSpec.describe SeoHelper, type: :helper do
       end
     end
 
+    context "with explicit alternates for twins on different slugs" do
+      let(:alternates) do
+        { "en" => "https://vantage-ledger.com/articles/rsi-indicator",
+          "fr" => "https://vantage-ledger.com/fr/articles/indicateur-rsi",
+          "x-default" => "https://vantage-ledger.com/articles/rsi-indicator" }
+      end
+
+      before do
+        helper.set_seo(title: "RSI", description: "A description", alternates: alternates,
+                       canonical: "https://vantage-ledger.com/articles/rsi-indicator")
+      end
+
+      it "uses them instead of deriving the cluster from the path" do
+        expect(helper.content_for(:head))
+          .to include('<link rel="alternate" hreflang="fr" href="https://vantage-ledger.com/fr/articles/indicateur-rsi">')
+      end
+
+      it "points the language switcher at the other language's twin" do
+        expect(helper.content_for(:alternate_locale_path)).to eq("/fr/articles/indicateur-rsi")
+      end
+    end
+
+    context "with article metadata" do
+      before do
+        helper.set_seo(title: "RSI", description: "A description",
+                       article: { published_time: Date.new(2026, 3, 18), modified_time: Date.new(2026, 11, 4),
+                                  section: "Technical analysis" })
+      end
+
+      it "marks the page as an article with its dates and section" do
+        head = helper.content_for(:head)
+        expect(head).to include('<meta property="og:type" content="article">',
+                                '<meta property="article:published_time" content="2026-03-18">',
+                                '<meta property="article:modified_time" content="2026-11-04">',
+                                '<meta property="article:section" content="Technical analysis">')
+      end
+    end
+
+    it "keeps og:type website for other pages" do
+      helper.set_seo(title: "My Page", description: "A description")
+
+      expect(helper.content_for(:head)).to include('<meta property="og:type" content="website">')
+    end
+
     it "does not render noindex by default" do
       helper.set_seo(title: "My Page", description: "A description")
 

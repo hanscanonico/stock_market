@@ -7,51 +7,61 @@ RSpec.describe "Articles", type: :system do
     driven_by(:rack_test)
   end
 
-  describe "navbar" do
-    it "shows the Articles link" do
-      visit root_path
-      expect(page).to have_link("Articles", href: articles_path)
-    end
+  it "reaches the articles from the navbar" do
+    visit root_path
+
+    expect(page).to have_link("Articles", href: articles_path)
   end
 
   describe "article index" do
-    it "lists all articles" do
+    it "groups the articles by topic with a jump link to each topic" do
       visit articles_path
-      expect(page).to have_content("Stock Market")
-      expect(page).to have_content("Cryptocurrencies")
-      expect(page).to have_content("Personal Finance")
+
+      expect(page).to have_css("h2.articles-section-title", text: "Technical analysis")
+      expect(page).to have_link("Technical analysis", href: "#technical-analysis")
     end
 
-    it "has links to individual articles" do
+    it "links each card title to its article" do
       visit articles_path
-      expect(page).to have_link(I18n.t("articles.index.read_more"), href: article_path("investir-en-bourse"))
-      expect(page).to have_link(href: article_path("guide-crypto-bitcoin"))
-      expect(page).to have_link(href: article_path("communautes-finance-personnelle"))
+      click_link "RSI Indicator: How to Use the Relative Strength Index"
+
+      expect(page).to have_css("h1", text: "RSI Indicator Explained")
     end
   end
 
-  describe "article show" do
-    it "renders the investir-en-bourse article" do
-      visit article_path("investir-en-bourse")
-      expect(page).to have_content("Stock Market")
-      expect(page).to have_link(I18n.t("articles.show.back"), href: articles_path)
+  describe "article page" do
+    let(:sp500) { create(:index, symbol: "^SP500TR", name: "S&P 500 with dividends reinvested") }
+
+    before do
+      dates = (Date.current.years_ago(2)..Date.current).select(&:on_weekday?)
+      seed_asset_values(sp500, dates) { |_date, i| { close: 1_000.0 + i } }
     end
 
-    it "renders the guide-crypto-bitcoin article" do
-      visit article_path("guide-crypto-bitcoin")
-      expect(page).to have_content("Bitcoin")
-      expect(page).to have_link(I18n.t("articles.show.back"), href: articles_path)
+    it "puts the key takeaways and a table of contents above the body" do
+      visit article_path("sp-500-historical-returns")
+
+      expect(page).to have_css(".article-header + .article-content .article-takeaways")
+      expect(page).to have_link("What the S&P 500 is", href: "#what-the-s-p-500-is")
     end
 
-    it "renders the communautes-finance-personnelle article" do
-      visit article_path("communautes-finance-personnelle")
-      expect(page).to have_content("vosfinances")
-      expect(page).to have_link(I18n.t("articles.show.back"), href: articles_path)
+    it "computes live tables from the price history" do
+      visit article_path("sp-500-historical-returns")
+
+      expect(page).to have_css("figure.article-data table.article-table", text: "S&P 500 with dividends reinvested")
     end
 
-    it "renders the French article with a back link to the French index" do
-      visit "/fr/articles/investir-en-bourse"
+    it "links the instruments it names and the related articles" do
+      visit article_path("sp-500-historical-returns")
 
+      within(".article-instruments") { expect(page).to have_link(href: instrument_path("^SP500TR")) }
+      within(".article-related") { expect(page).to have_link("Stock Market Crashes: History and Recovery Times") }
+    end
+
+    it "switches to the French article from the footer" do
+      visit article_path("sp-500-historical-returns")
+      click_link "Version française"
+
+      expect(page).to have_current_path("/fr/articles/performance-sp500-historique")
       expect(page).to have_link("← Retour aux articles", href: "/fr/articles")
     end
   end

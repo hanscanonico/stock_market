@@ -1,0 +1,143 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>L'allocation d'actifs est la répartition de votre argent entre actions, obligations, liquidités et actifs réels ; c'est elle qui fixe l'essentiel du risque d'un portefeuille.</li>
+    <li>Dans un portefeuille 60/40 d'actions et d'obligations américaines, les actions ont expliqué environ 92 % des variations mensuelles entre 2007 et 2026, pour seulement 60 % du capital.</li>
+    <li>La diversification fonctionne parce que les actifs ne bougent pas ensemble, mais les corrélations changent : les obligations d'État longues ont gagné 34 % en 2008 quand les actions américaines perdaient 37 %, puis les deux ont chuté en 2022.</li>
+    <li>Les allocations types et les règles fondées sur l'âge sont des points de départ ; la bonne allocation est celle que vous tiendrez pendant une baisse des actions de 30 % ou 50 %.</li>
+  </ul>
+</div>
+
+<p>L'<strong>allocation d'actifs</strong> consiste à décider quelle part de votre patrimoine financier va à chaque grande famille de placements : actions, obligations, liquidités et actifs réels comme l'or ou l'immobilier. La <strong>diversification</strong> consiste à répartir l'argent au sein de ces familles et entre elles, pour qu'aucune entreprise, aucun pays ni aucune classe d'actifs ne puisse faire couler l'ensemble. Ces deux décisions pèsent davantage sur votre expérience d'investisseur que le choix de tel fonds ou de telle action.</p>
+
+<p>Ce guide explique le rôle de chaque classe d'actifs, pourquoi la part d'actions concentre le risque, comment fonctionne la corrélation et quand elle trahit, puis présente des allocations types avec des données réelles sur leur comportement.</p>
+
+<h2>Qu'est-ce que l'allocation d'actifs ?</h2>
+
+<p>Une allocation s'écrit en pourcentages, par exemple 60/40 : 60 % d'actions et 40 % d'obligations. À l'intérieur de chaque poche, on choisit ensuite comment diversifier (actions françaises, européennes, mondiales ; obligations d'État ou d'entreprises), mais la répartition de premier niveau vient d'abord, car elle détermine en grande partie deux choses :</p>
+
+<ul>
+  <li><strong>le rendement espéré</strong> : historiquement, plus d'actions a signifié plus de rendement à long terme ;</li>
+  <li><strong>le risque</strong> : plus d'actions a aussi signifié des baisses plus profondes et plus fréquentes.</li>
+</ul>
+
+<p>Il n'y a pas de repas gratuit entre les deux. L'allocation d'actifs est la façon de choisir votre place sur cet arbitrage, délibérément plutôt que par hasard.</p>
+
+<h2>Actions, obligations, liquidités, actifs réels : le rôle de chacun</h2>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Classe d'actifs</th>
+        <th scope="col">Rôle principal</th>
+        <th scope="col">Risque principal</th>
+        <th scope="col">Exemples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Actions</th><td>Croissance de long terme</td><td>Baisses profondes, parfois longues</td><td>ETF sur le marché américain (<%= link_to_instrument "VTI", "VTI" %>) ou mondial (<%= link_to_instrument "VT", "VT" %>)</td></tr>
+      <tr><th scope="row">Obligations</th><td>Stabilité, revenu, amortisseur dans beaucoup de récessions</td><td>Hausse des taux et de l'inflation</td><td><%= link_to_instrument "BND", "BND" %>, <%= link_to_instrument "AGG", "AGG" %> (obligations américaines), <%= link_to_instrument "TLT", "TLT" %> (Trésor américain long), fonds euros en assurance-vie</td></tr>
+      <tr><th scope="row">Liquidités</th><td>Disponibilité et certitude à court terme</td><td>Érosion par l'inflation</td><td>Livret A, LDDS, fonds monétaires</td></tr>
+      <tr><th scope="row">Actifs réels</th><td>Diversification, une certaine protection contre l'inflation</td><td>Longues périodes de stagnation ou de baisse</td><td><%= link_to_instrument "GLD", "GLD" %> (or), <%= link_to_instrument "XLRE", "XLRE" %> (foncières cotées américaines), SCPI</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Le comportement d'une obligation dépend beaucoup de sa duration, c'est-à-dire de la sensibilité de son prix aux taux d'intérêt. Un fonds large comme BND, qui détient toutes les échéances, bouge peu ; un fonds d'obligations d'État longues comme TLT peut varier autant que des actions quand les taux bougent. Le lien entre rendements et échéances est expliqué dans <%= link_to_article "treasury-yields-and-the-yield-curve" %>. Le fonds euros, propre à l'assurance-vie française, est un cas à part : son capital est garanti par l'assureur, net ou brut de frais selon les contrats, et il joue souvent le rôle de poche obligataire des épargnants français.</p>
+
+<p>Le tableau suivant donne les rendements glissants des actions américaines, des obligations américaines larges, des obligations d'État longues et de l'or jusqu'à la dernière clôture, en dollars. Les chiffres des ETF reposent sur des clôtures ajustées des distributions : ils incluent les revenus réinvestis.</p>
+
+<%= article_trailing_returns "VTI", "BND", "TLT", "GLD", years: [1, 5, 10, 15] %>
+
+<p>Sur les 15 ans achevés en octobre 2026, les actions américaines ont rapporté environ 14,5 % par an, les obligations larges environ 1,7 % et l'or environ 5,7 %, en dollars. Aucun actif n'a dominé sur toutes les périodes, ce qui est précisément l'argument pour en détenir plusieurs. Pour le débat sur l'or, lisez <%= link_to_article "gold-vs-stocks" %>.</p>
+
+<h2>Pourquoi l'allocation détermine l'essentiel du risque</h2>
+
+<p>De mai 2007 à octobre 2026, à partir des rendements mensuels tirés des clôtures quotidiennes de VantageLedger, la volatilité annualisée (l'ampleur habituelle des variations) de VTI ressort à environ 16 % et celle de BND à environ 4,6 %. Un mélange 60/40 des deux, rééquilibré chaque mois, se situe vers 10 %.</p>
+
+<p>Comme les actions varient plus de trois fois plus que les obligations, elles dominent les mouvements du portefeuille. Dans ce 60/40, elles expliquent environ 92 % de la variance, la mesure statistique des hauts et des bas, alors qu'elles ne pèsent que 60 % du capital. C'est pourquoi la part d'actions est le vrai bouton de réglage du risque : changer de fonds obligataire modifie peu de choses, passer de 60 % à 80 % d'actions en change beaucoup.</p>
+
+<p>La différence se voit dans les krachs. De fin octobre 2007 à fin février 2009, VTI a perdu environ 51 % en données de fin de mois, contre environ 32 % pour le 60/40 rééquilibré chaque mois. L'investisseur 60/40 a passé une très mauvaise période, mais bien plus supportable.</p>
+
+<h2>Qu'est-ce que la corrélation et pourquoi compte-t-elle ?</h2>
+
+<p>La <strong>corrélation</strong> mesure à quel point deux actifs évoluent ensemble, sur une échelle de +1 (toujours dans le même sens) à −1 (toujours en sens inverse). Zéro signifie l'absence de lien régulier. La diversification est la plus efficace quand on associe des actifs peu ou négativement corrélés, car l'un tend à tenir quand l'autre baisse.</p>
+
+<p>Corrélations mensuelles calculées à partir des mêmes clôtures quotidiennes :</p>
+
+<ul>
+  <li>actions américaines (VTI) et actions des pays développés hors Amérique du Nord (<%= link_to_instrument "EFA", "EFA" %>), 2002-2026 : environ 0,86. Détenir les deux répartit le risque entreprise et pays, mais elles baissent souvent ensemble ;</li>
+  <li>actions américaines et obligations américaines larges (BND), 2007-2026 : environ 0,26 ;</li>
+  <li>actions américaines et or (GLD), 2005-2026 : environ 0,09, soit quasiment aucun lien ;</li>
+  <li>actions américaines et obligations d'État longues (TLT) : environ −0,33 de 2008 à 2020, mais environ +0,53 de 2021 à octobre 2026.</li>
+</ul>
+
+<h3>Les corrélations changent, souvent au pire moment</h3>
+
+<p>La corrélation n'est pas une propriété figée. Dans une panique, les investisseurs vendent presque tous les actifs risqués en même temps : en 2008, VTI a perdu environ 37 % et EFA environ 41 %, si bien que la diversification internationale a peu protégé. Les obligations d'État longues ont joué leur rôle cette année-là, avec un gain d'environ 34 %.</p>
+
+<p>En 2022, le schéma s'est rompu. L'inflation a imposé des hausses de taux rapides, et VTI a perdu environ 20 %, BND environ 13 % et TLT environ 31 %. Les obligations protègent bien contre les récessions et la baisse des taux, mal contre l'inflation et la hausse des taux ; <%= link_to_article "interest-rates-and-the-stock-market" %> explique pourquoi. Diversifier réduit le risque, sans le supprimer.</p>
+
+<h2>Comment diversifier : entreprises, secteurs, pays et classes d'actifs</h2>
+
+<ol>
+  <li><strong>Entreprises</strong> : une action peut tomber à zéro ; un ETF indiciel qui détient des centaines ou des milliers de titres élimine ce risque.</li>
+  <li><strong>Secteurs</strong> : un indice pondéré par la capitalisation peut se concentrer sur une industrie, comme la technologie dans le S&amp;P 500 aujourd'hui. Connaître ses poids sectoriels évite les surprises.</li>
+  <li><strong>Pays</strong> : les actions américaines dominent depuis 2010, mais de 2002 à 2007 les actions des autres pays développés ont fait bien mieux. Un ETF mondial détient les deux ; <%= link_to_article "msci-world-vs-sp-500" %> détaille ce choix. Un portefeuille 100 % CAC 40 est au contraire très concentré sur quelques secteurs et un seul pays.</li>
+  <li><strong>Classes d'actifs</strong> : obligations, fonds euros, liquidités et actifs réels réagissent à d'autres forces économiques que les actions.</li>
+</ol>
+
+<p>Les ETF rendent cette diversification bon marché : deux ou trois fonds larges suffisent à détenir des milliers de titres, y compris dans un PEA via des ETF éligibles. Pour les bases, lisez <%= link_to_article "what-is-an-etf" %>.</p>
+
+<h2>Exemples d'allocations selon le profil de risque</h2>
+
+<p>Les allocations ci-dessous illustrent la façon dont on décrit couramment les profils de risque ; ce ne sont pas des recommandations. La bonne répartition dépend de votre horizon, de la stabilité de vos revenus, de votre patrimoine par ailleurs (immobilier notamment) et surtout de votre réaction face aux pertes.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Profil</th>
+        <th scope="col">Actions</th>
+        <th scope="col">Obligations ou fonds euros</th>
+        <th scope="col">Liquidités</th>
+        <th scope="col">Horizon typique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Prudent</th><td>30 %</td><td>60 %</td><td>10 %</td><td>Besoin de l'argent d'ici quelques années</td></tr>
+      <tr><th scope="row">Équilibré</th><td>60 %</td><td>40 %</td><td>0 %</td><td>Une dizaine d'années ou plus</td></tr>
+      <tr><th scope="row">Dynamique</th><td>80 %</td><td>20 %</td><td>0 %</td><td>15 ans ou plus</td></tr>
+      <tr><th scope="row">100 % actions</th><td>100 %</td><td>0 %</td><td>0 %</td><td>Plusieurs décennies, avec une forte tolérance aux pertes</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Certains réservent 5 à 10 % à l'or ou à l'immobilier, pris sur l'une ou l'autre poche. Le vrai test de chaque ligne est le krach : VTI a perdu environ 55 % entre son sommet d'octobre 2007 et son creux de mars 2009. Si vous savez que vous auriez vendu au plus bas, une part d'actions plus faible mais tenable vous servira mieux qu'une part plus élevée abandonnée en route. L'épargne de précaution, elle, reste en dehors du portefeuille.</p>
+
+<h2>Règles selon l'âge : 100, 110 ou 120 moins votre âge ?</h2>
+
+<p>Une règle classique fixe la part d'actions à <strong>100 moins votre âge</strong> : 70 % d'actions à 30 ans, 40 % à 60 ans. L'espérance de vie ayant progressé et les taux étant restés bas pendant des années, des variantes à 110 ou 120 sont courantes : à 40 ans, elles donnent 70 % ou 80 % d'actions.</p>
+
+<p>Ces règles traduisent une idée juste, un horizon long absorbe mieux la volatilité, mais ignorent tout le reste : une retraite de fonctionnaire qui joue le rôle d'une obligation, un emploi lié aux marchés, un apport immobilier à verser dans trois ans. En France, la <strong>gestion pilotée</strong> de nombreux contrats d'assurance-vie et la <strong>gestion à horizon</strong> du PER appliquent cette logique automatiquement, en réduisant la part d'actions à l'approche de l'échéance, chacune selon sa propre grille.</p>
+
+<div class="article-callout">
+  <p><strong>Une allocation s'entretient.</strong> Les marchés éloignent votre répartition de sa cible au fil du temps. Un 60/40 laissé tel quel pendant un long marché haussier peut devenir bien plus agressif que prévu. C'est le rôle du <%= link_to_article "portfolio-rebalancing", "rééquilibrage de portefeuille" %>.</p>
+</div>
+
+<p class="article-cta"><%= link_to "Comparer actions et obligations dans le simulateur", article_simulation_path("VTI", amount: 500, start_date: "2008-01-01", compare_with: "BND"), class: "btn btn-primary" %></p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Quelle différence entre allocation d'actifs et diversification ?</h3>
+<p>L'allocation fixe la part de chaque classe d'actifs, par exemple 60 % d'actions et 40 % d'obligations. La diversification répartit l'argent au sein de ces classes et entre elles pour qu'aucune ligne ne puisse faire de gros dégâts.</p>
+
+<h3>Le portefeuille 60/40 est-il encore pertinent ?</h3>
+<p>Il reste une référence pour un profil équilibré. Il a connu une très mauvaise année 2022, quand actions et obligations ont baissé ensemble, mais sur l'essentiel de son histoire sa poche obligataire a amorti les krachs. Tout dépend de votre horizon et de votre tolérance aux pertes.</p>
+
+<h3>Combien d'ETF faut-il pour être diversifié ?</h3>
+<p>Très peu. Un ETF actions mondial et une poche obligataire ou un fonds euros détiennent déjà des milliers de titres ; multiplier les fonds qui se recoupent ajoute de la complexité plus que de la diversification.</p>
+
+<h3>La diversification protège-t-elle d'un krach ?</h3>
+<p>Elle réduit les dégâts sans les empêcher. En 2008, actions américaines et internationales ont chuté ensemble ; en 2022, actions et obligations aussi. Seule l'ampleur de la perte a varié selon l'allocation.</p>

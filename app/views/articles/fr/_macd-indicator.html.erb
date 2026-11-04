@@ -1,0 +1,150 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>La ligne MACD est la moyenne mobile exponentielle (MME) à 12 jours moins la MME à 26 jours ; la ligne de signal est une MME à 9 jours de la ligne MACD ; l'histogramme mesure l'écart entre les deux.</li>
+    <li>Quand la ligne MACD passe au-dessus de sa ligne de signal, le momentum de court terme s'améliore ; quand elle franchit zéro, la moyenne à 12 jours vient de passer au-dessus ou en dessous de celle à 26 jours.</li>
+    <li>Sur le S&amp;P 500 entre 1990 et 2025, le MACD a croisé sa ligne de signal 770 fois, soit environ 11 croisements haussiers et 11 baissiers par an, et 54 % des croisements haussiers ont été annulés dans les dix séances suivantes.</li>
+    <li>Sur cette période, la performance à 20 séances après un croisement haussier n'a pas été meilleure qu'après une séance quelconque ; les croisements survenus sous la ligne zéro ont fait un peu mieux que ceux survenus au-dessus.</li>
+    <li>Le PPO est le même indicateur exprimé en pourcentage, ce qui permet de comparer des actifs différents et des époques différentes.</li>
+  </ul>
+</div>
+
+<p>L'<strong>indicateur MACD</strong> (Moving Average Convergence Divergence, ou convergence-divergence des moyennes mobiles) décrit la relation entre deux moyennes mobiles exponentielles du cours. Quand la moyenne rapide s'écarte de la lente, le momentum se renforce dans ce sens ; quand elles se rapprochent, le mouvement s'essouffle. Mis au point par Gerald Appel à la fin des années 1970, il reste l'un des indicateurs les plus populaires parce qu'il réunit tendance et momentum dans un seul panneau.</p>
+
+<p>Il se compose de trois éléments : la ligne MACD, la ligne de signal et l'histogramme. Chacun apporte une information un peu différente, et tous produisent de nombreux faux signaux quand le marché évolue sans tendance. Ce guide explique comment les lire, chiffres réels du S&amp;P 500 à l'appui, et ce que l'historique dit du fameux croisement avec la ligne de signal.</p>
+
+<h2>Comment se calcule le MACD ?</h2>
+
+<p>Le MACD repose sur des <strong>moyennes mobiles exponentielles</strong> (MME, ou EMA en anglais), qui accordent plus de poids aux clôtures récentes qu'une moyenne simple. Si la différence ne vous est pas familière, commencez par notre article sur les <%= link_to_article "moving-averages-sma-vs-ema", "moyennes mobiles simples et exponentielles" %>.</p>
+
+<p class="article-formula">MME<sub>jour</sub> = clôture × k + MME<sub>veille</sub> × (1 − k), avec k = 2 ÷ (N + 1)<br>Ligne MACD = MME(12) − MME(26)<br>Ligne de signal = MME(9) de la ligne MACD<br>Histogramme = ligne MACD − ligne de signal</p>
+
+<p>Pour la MME à 12 jours, k vaut 2 ÷ 13, soit environ 0,154 ; pour la MME à 26 jours, 2 ÷ 27, soit environ 0,074. VantageLedger initialise chaque MME avec la moyenne simple de ses N premières clôtures, puis applique la formule jour après jour, ce qui est la méthode standard.</p>
+
+<p>La ligne MACD s'exprime dans l'unité de l'actif : en points pour un indice, en dollars ou en euros pour une action. Un MACD de −85 sur le S&amp;P 500 et un autre de −3,7 sur Microsoft ne se comparent pas directement : c'est pour cela qu'existe sa version en pourcentage, le PPO.</p>
+
+<h2>Exemple chiffré : le MACD du S&amp;P 500 en avril 2025</h2>
+
+<p>Le 24 avril 2025, le <%= link_to_instrument "^GSPC", "S&P 500" %> a clôturé à 5 484,77 points, en plein rebond après la chute provoquée par les droits de douane au début du mois. Voici les valeurs que donne le graphique de VantageLedger pour cette clôture :</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">Composante (24 avril 2025)</th><th scope="col">Valeur</th><th scope="col">Calcul</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">MME 12 jours</th><td>5 352,23</td><td>Moyenne exponentielle des clôtures</td></tr>
+      <tr><th scope="row">MME 26 jours</th><td>5 437,83</td><td>Moyenne exponentielle des clôtures</td></tr>
+      <tr><th scope="row">Ligne MACD</th><td>−85,60</td><td>5 352,23 − 5 437,83</td></tr>
+      <tr><th scope="row">Ligne de signal</th><td>−113,31</td><td>MME 9 jours de la ligne MACD</td></tr>
+      <tr><th scope="row">Histogramme</th><td>+27,71</td><td>−85,60 − (−113,31)</td></tr>
+      <tr><th scope="row">PPO</th><td>−1,57 %</td><td>−85,60 ÷ 5 437,83 × 100</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Lecture : la ligne MACD restait négative, donc la moyenne à 12 jours était encore sous celle à 26 jours et la tendance de moyen terme restait fragile. Mais la ligne MACD se trouvait au-dessus de sa ligne de signal, avec un histogramme positif et croissant : le momentum de court terme s'était retourné à la hausse.</p>
+
+<p>Les séances voisines montrent comment bougent les composantes. La ligne MACD a touché son point bas à −172,8 le 8 avril, le jour même où l'indice a marqué sa clôture la plus basse, à 4 982,77 points. L'histogramme s'est ensuite réduit chaque jour, de −64,5 à −2,2 le 14 avril, avant que le MACD ne croise sa ligne de signal à la hausse le 15 avril. Il est repassé dessous le 21 avril, au-dessus le 22, et la ligne MACD a fini par franchir zéro le 2 mai.</p>
+
+<h2>Comment lire les signaux du MACD</h2>
+
+<h3>Les croisements avec la ligne de signal</h3>
+
+<p>Quand la ligne MACD passe <strong>au-dessus</strong> de la ligne de signal, c'est un croisement haussier : l'écart entre les deux MME est repassé au-dessus de sa propre moyenne à 9 jours. Un passage <strong>en dessous</strong> est baissier. Ce sont les signaux les plus fréquents du MACD, et les plus bruités, comme le montre le va-et-vient d'avril 2025.</p>
+
+<h3>Les croisements de la ligne zéro</h3>
+
+<p>Quand la ligne MACD franchit zéro, la MME à 12 jours croise la MME à 26 jours. C'est un signal plus lent, de type tendance. Beaucoup de traders ne retiennent les croisements haussiers avec la ligne de signal que lorsque le MACD est au-dessus de zéro, ou voient dans un passage sous zéro le signe d'un retournement de tendance.</p>
+
+<h3>L'histogramme</h3>
+
+<p>Thomas Aspray a ajouté l'histogramme en 1986 pour anticiper plus facilement les croisements. Ses barres mesurent la distance entre MACD et signal. Des barres qui raccourcissent indiquent un momentum qui faiblit, même si la tendance n'a pas changé : l'histogramme se retourne souvent avant le croisement, comme à la mi-avril 2025.</p>
+
+<h3>Les divergences</h3>
+
+<p>Il y a <strong>divergence baissière</strong> quand le cours fait un plus haut plus élevé mais le MACD un plus haut plus bas, et <strong>divergence haussière</strong> quand le cours fait un plus bas plus bas mais le MACD un plus bas plus élevé. Comme pour le <%= link_to_article "rsi-indicator", "RSI" %>, une divergence peut durer des mois dans une tendance forte : elle sert surtout d'avertissement, à confirmer par un signal de prix comme la cassure d'un plus bas récent.</p>
+
+<h2>Les croisements du MACD fonctionnent-ils ? 36 ans de S&amp;P 500</h2>
+
+<p>Nous avons testé le signal classique sur l'historique de cours quotidiens de VantageLedger pour l'indice de prix du S&amp;P 500 (hors dividendes).</p>
+
+<p><strong>Méthode.</strong> MACD(12, 26, 9) calculé avec le même moteur que nos graphiques, initialisé à partir de 1985. Échantillon : toutes les séances du 2 janvier 1990 au 31 décembre 2025 (9 067 séances). Un croisement haussier est une clôture où la ligne MACD est au-dessus de la ligne de signal alors qu'elle était au niveau ou en dessous la veille ; un croisement baissier est l'inverse. Pour chaque croisement, nous avons mesuré la variation de l'indice sur les 20 et 60 séances suivantes, comparée à celle de l'ensemble des séances.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">S&amp;P 500, 1990-2025</th><th scope="col">Cas</th><th scope="col">Médiane à 20 séances</th><th scope="col">En hausse à 20 séances</th><th scope="col">Médiane à 60 séances</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Toutes les séances</th><td>9 067</td><td>+1,2 %</td><td>64 %</td><td>+3,0 %</td></tr>
+      <tr><th scope="row">Croisement haussier, tous</th><td>385</td><td>+1,4 %</td><td>63 %</td><td>+2,6 %</td></tr>
+      <tr><th scope="row">Croisement haussier sous zéro</th><td>165</td><td>+2,2 %</td><td>69 %</td><td>+2,6 %</td></tr>
+      <tr><th scope="row">Croisement haussier au-dessus de zéro</th><td>220</td><td>+0,9 %</td><td>58 %</td><td>+2,6 %</td></tr>
+      <tr><th scope="row">Croisement baissier</th><td>385</td><td>+1,1 %</td><td>59 %</td><td>+3,1 %</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Le résultat a de quoi refroidir. Les croisements avec la ligne de signal sont survenus environ 11 fois par an dans chaque sens, et 208 des 385 croisements haussiers (54 %) ont été annulés par un croisement baissier dans les dix séances suivantes. La performance après un croisement haussier ne se distingue pas de celle d'une séance ordinaire, et l'indice a plus souvent monté que baissé même après un croisement baissier, comme la plupart du temps.</p>
+
+<p>Un détail rejoint pourtant les manuels : les croisements haussiers survenus alors que le MACD était sous zéro, généralement après une baisse, ont été suivis de meilleures performances à 20 séances que ceux survenus au-dessus de zéro. L'écart disparaît à 60 séances.</p>
+
+<p>Nous avons aussi testé une règle simple : détenir l'indice uniquement quand le MACD est au-dessus de sa ligne de signal, en basculant à la clôture du jour du croisement, sans frais ni rémunération des liquidités. De 1990 à 2025, elle a multiplié le capital par environ 2,9, contre environ 19 en conservant simplement l'indice, car elle restait hors du marché environ une séance sur deux et manquait bon nombre des rebonds les plus violents. En agissant une séance plus tard, à la clôture suivante, le résultat tombait à environ 1,9.</p>
+
+<div class="article-callout">
+  <p><strong>Les limites de ce test.</strong> Il porte sur un seul indice pendant un long marché haussier, ignore dividendes et frais, et les fenêtres de 20 et 60 séances se chevauchent. Il ne dit rien d'une action isolée ni du MACD combiné à d'autres filtres, et n'implique aucun pouvoir prédictif.</p>
+</div>
+
+<h2>Pourquoi le MACD multiplie les faux signaux en marché sans tendance</h2>
+
+<p>Construit à partir de moyennes mobiles, le MACD est en retard sur le cours et fonctionne surtout quand le marché a une tendance. Dans un trading range, les deux MME s'entrelacent, le MACD oscille autour de zéro et croise sa ligne de signal tous les quelques jours. Chaque croisement ressemble à un signal ; la plupart ne sont que du bruit.</p>
+
+<p>Quelques moyens courants de filtrer ce bruit :</p>
+
+<ul>
+  <li>Vérifier d'abord la tendance avec un filtre plus long, comme un cours au-dessus de sa moyenne à 200 jours ou un <%= link_to_article "golden-cross-death-cross", "golden cross MM50/MM200" %>.</li>
+  <li>Ignorer les croisements très proches de zéro, là où les deux MME sont presque égales.</li>
+  <li>Travailler en graphique hebdomadaire pour les décisions d'investissement : les croisements y sont plus rares et moins bruités.</li>
+  <li>Associer le MACD à un oscillateur comme le RSI, pour qu'un croisement haussier depuis une zone de survente pèse plus lourd qu'un croisement au milieu de nulle part.</li>
+</ul>
+
+<h2>Quels réglages pour le MACD : 12, 26, 9 est-il le meilleur ?</h2>
+
+<p>12, 26 et 9 sont les paramètres d'origine d'Appel et restent la norme presque partout. VantageLedger trace ce MACD standard 12, 26, 9, afin que ses valeurs correspondent à celles qu'utilisent la plupart des traders et des articles.</p>
+
+<p>Des réglages plus rapides réagissent plus tôt et donnent davantage de croisements, donc davantage de faux signaux ; des réglages plus lents sont plus en retard mais moins sujets aux allers-retours. Vu le bruit déjà produit par le réglage standard en données quotidiennes, le vrai progrès vient en général du filtrage par la tendance ou d'une unité de temps plus longue, plutôt que de la retouche des paramètres.</p>
+
+<h2>MACD ou PPO : la version en pourcentage</h2>
+
+<p>Le <strong>Percentage Price Oscillator</strong> (PPO) utilise les mêmes MME, mais divise l'écart par la MME lente :</p>
+
+<p class="article-formula">PPO = (MME(12) − MME(26)) ÷ MME(26) × 100</p>
+
+<p>Sa ligne de signal et son histogramme se construisent de la même façon. Son atout est la comparabilité. Le 24 avril 2025, le MACD du S&amp;P 500 valait −85,6 points et celui de <%= link_to_instrument "MSFT", "Microsoft" %> −3,66 dollars : impossible de les comparer tels quels. Leurs PPO, −1,57 % et −0,97 %, montrent que l'indice était plus loin sous sa tendance à 26 jours que Microsoft. Les valeurs de Microsoft reposent sur des clôtures ajustées des divisions d'actions et des dividendes : son MACD en dollars peut donc différer légèrement d'un graphique en cours non ajustés, alors que le PPO, qui est un ratio, n'est presque pas affecté.</p>
+
+<p>Le PPO règle aussi un problème de long historique. Quand le S&amp;P 500 cotait autour de 1 000 points, un MACD de 20 points était élevé ; autour de 6 000, il est faible. Les pourcentages du PPO restent comparables d'une décennie à l'autre, ce qui compte si vous comparez les valeurs actuelles aux anciennes, par exemple sur <%= link_to_instrument "AAPL", "Apple" %>, dont le cours a été multiplié de nombreuses fois. Les graphiques de VantageLedger proposent le PPO à côté du MACD.</p>
+
+<h2>Utiliser le MACD sur VantageLedger</h2>
+
+<p>Sur n'importe quelle page d'instrument, ajoutez le MACD depuis le sélecteur d'indicateurs : il s'ouvre dans son propre panneau, avec la ligne MACD, la ligne de signal et l'histogramme autour d'une ligne zéro. Ajoutez le PPO pour comparer le momentum de plusieurs actifs, ou le <%= link_to_article "rsi-indicator", "RSI" %> pour avoir les deux lectures en même temps. Cela vaut aussi pour les actions françaises ou le CAC 40 que vous suivez pour votre PEA.</p>
+
+<p>Pour balayer toute la base, le screener peut chercher « l'histogramme MACD croise 0 à la hausse », ce qui correspond exactement au croisement haussier de la ligne MACD avec sa ligne de signal, ou la ligne MACD qui franchit 0 pour le signal de tendance plus lent. Les alertes sur indicateur peuvent vous prévenir par e-mail quand cela se produit sur un actif suivi, avec une vérification par jour sur les données de clôture.</p>
+
+<p class="article-cta"><%= link_to "Chercher des croisements MACD", screeners_path, class: "btn btn-primary" %></p>
+
+<p>Pour d'autres idées d'alertes, lisez <%= link_to_article "stock-alerts-technical-indicators" %>, ou créez-en une directement depuis la <%= link_to "page des alertes", indicator_alerts_path %>.</p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Que signifie un MACD qui croise sa ligne de signal à la hausse ?</h3>
+<p>L'écart entre les MME à 12 et 26 jours est repassé au-dessus de sa propre moyenne à 9 jours : le momentum de court terme s'améliore. Sur le S&amp;P 500, plus de la moitié de ces croisements se sont inversés dans les dix séances suivantes, d'où l'intérêt d'attendre une confirmation.</p>
+
+<h3>Le MACD est-il un indicateur avancé ou retardé ?</h3>
+<p>Retardé, puisqu'il est fait de moyennes mobiles de clôtures passées. L'histogramme se retourne avant le croisement et les divergences peuvent annoncer un retournement, mais aucun des deux ne le prédit.</p>
+
+<h3>MACD ou RSI, lequel choisir ?</h3>
+<p>Ils répondent à des questions différentes. Le MACD suit la tendance et le momentum et donne le meilleur de lui-même en marché directionnel ; le RSI mesure l'excès des mouvements récents sur une échelle fixe de 0 à 100 et sert davantage en marché sans tendance. Beaucoup de traders utilisent les deux.</p>
+
+<h3>Pourquoi mon MACD diffère-t-il de celui d'un autre site ?</h3>
+<p>Le MACD dépend du point de départ des MME, de leur initialisation et de l'ajustement éventuel des cours pour les dividendes. De petits écarts sont normaux ; les croisements tombent en général les mêmes jours.</p>

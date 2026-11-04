@@ -1,0 +1,28 @@
+<figure class="article-data">
+  <div class="article-table-wrap">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.missed_best_days.scenario") %></th>
+          <th scope="col"><%= t("articles.data.missed_best_days.annualized") %></th>
+          <th scope="col"><%= t("articles.data.missed_best_days.final_value", amount: article_money(result.amount, result.series.currency)) %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.rows.each do |row| %>
+          <tr>
+            <th scope="row"><%= article_missed_days_label(row.missed) %></th>
+            <td><span class="article-figure <%= article_change_class(row.annualized) %>"><%= article_percent(row.annualized, precision: 2) %></span></td>
+            <td><%= article_money(row.final_value, result.series.currency) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.missed_best_days.caption_html",
+          name: link_to_instrument(result.series.symbol, result.series.name),
+          start: article_date(result.start_date), end: article_date(result.as_of),
+          sessions: article_number(result.sessions, precision: 0)) %>
+  </figcaption>
+</figure>

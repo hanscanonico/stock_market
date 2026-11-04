@@ -1,0 +1,195 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Un screener d'actions réduit un vaste univers de titres aux quelques-uns qui remplissent les conditions que vous fixez : vous étudiez dix graphiques au lieu de plusieurs milliers.</li>
+    <li>Un filtre fondamental porte sur l'entreprise (valorisation, croissance, dividende) ; un filtre technique porte sur le comportement du cours (tendance, momentum, volatilité).</li>
+    <li>Cinq filtres couvrent l'essentiel des besoins techniques : RSI(14) sous 30, clôture au-dessus de la moyenne mobile à 200 jours, MM50 qui croise la MM200 à la hausse, ADX au-dessus de 25, MACD qui croise sa ligne de signal à la hausse.</li>
+    <li>« Croise à la hausse » trouve ce qui a changé depuis la clôture précédente ; « est au-dessus de » trouve tout ce qui est actuellement dans cet état. Le premier donne une liste courte, le second une liste longue.</li>
+    <li>Un screener produit une liste de candidats à étudier, pas une liste d'achats : chacun de ces signaux se trompe souvent pris isolément.</li>
+  </ul>
+</div>
+
+<p>Un <strong>screener d'actions</strong> (ou filtre d'actions) est un moteur de recherche pour les marchés : vous formulez une condition, il renvoie tous les titres qui la remplissent aujourd'hui. Bien utilisé, il remplace des heures passées à faire défiler des graphiques par une courte liste construite sur des règles choisies à l'avance, ce qui évite aussi de courir après la valeur dont tout le monde parle.</p>
+
+<p>Ce guide présente les deux familles de critères, donne cinq filtres techniques avec leurs réglages exacts et montre comment lire les résultats sans les prendre pour des recommandations. Il aborde aussi les filtres sauvegardés relancés chaque nuit, et les limites de tout screener fondé sur des données quotidiennes.</p>
+
+<h2>Qu'est-ce qu'un screener d'actions ?</h2>
+
+<p>Tout screener fait trois choses : il dispose de données sur un univers d'actifs, il applique un ou plusieurs filtres et il renvoie les résultats, en général dans un tableau triable. Ce qui change d'un outil à l'autre, ce sont les données disponibles et les filtres permis.</p>
+
+<p>Les screeners des courtiers filtrent surtout sur des données d'entreprise : capitalisation, secteur, PER, rendement du dividende, éligibilité au PEA. Les plateformes graphiques filtrent sur des indicateurs calculés à partir des cours. Les deux répondent à la même question, « lesquels méritent un examen maintenant ? », sous des angles différents.</p>
+
+<h2>Critères fondamentaux ou techniques : quelle différence ?</h2>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        <th scope="col">Filtre fondamental</th>
+        <th scope="col">Filtre technique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Porte sur</th>
+        <td>Les comptes et la valorisation</td>
+        <td>Le cours, les volumes et les indicateurs qui en découlent</td>
+      </tr>
+      <tr>
+        <th scope="row">Critères typiques</th>
+        <td>PER inférieur à 15, rendement supérieur à 3 %, croissance du chiffre d'affaires supérieure à 10 %</td>
+        <td>RSI sous 30, cours au-dessus de sa moyenne à 200 jours, ADX au-dessus de 25</td>
+      </tr>
+      <tr>
+        <th scope="row">Rythme des données</th>
+        <td>Trimestriel, au fil des publications</td>
+        <td>Chaque séance</td>
+      </tr>
+      <tr>
+        <th scope="row">Répond à</th>
+        <td>L'entreprise est-elle bon marché ou de qualité ?</td>
+        <td>Que fait le cours, et quelque chose vient-il de changer ?</td>
+      </tr>
+      <tr>
+        <th scope="row">S'applique à</th>
+        <td>Surtout aux actions</td>
+        <td>À tout actif coté : actions, ETF, indices, cryptos, devises, matières premières</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Beaucoup d'investisseurs combinent les deux : un filtre fondamental pour décider ce qui vaut la peine d'être détenu, un filtre technique pour décider quand regarder. Le screener de VantageLedger est technique. Il passe en revue tous les actifs de la base, pas seulement les actions, à la recherche d'<strong>une condition sur un indicateur</strong> : une sortie d'indicateur croise à la hausse, croise à la baisse, est au-dessus ou est en dessous d'un seuil fixe ou d'une autre série, comme un second indicateur ou le cours de clôture. Si les indicateurs eux-mêmes vous sont encore étrangers, <%= link_to_article "best-technical-indicators" %> indique lesquels apprendre en premier.</p>
+
+<h2>Comment paramétrer un filtre technique</h2>
+
+<p>Sur VantageLedger, un filtre se compose de quatre éléments, qui se lisent de gauche à droite comme une phrase :</p>
+
+<ol>
+  <li><strong>L'indicateur et sa période</strong>, par exemple le RSI sur 14 périodes.</li>
+  <li><strong>La mesure</strong>, quand l'indicateur a plusieurs sorties : le MACD propose « Ligne MACD », « Signal » et « Histogramme » ; l'ADX propose « ADX », « +DI » et « -DI ».</li>
+  <li><strong>La condition</strong> : croise à la hausse, croise à la baisse, est au-dessus de, est en dessous de.</li>
+  <li><strong>Le terme de comparaison</strong> : une valeur fixe comme 30, ou une autre série comme la SMA 200 ou « Prix (clôture) ».</li>
+</ol>
+
+<p>L'indicateur étant toujours à gauche, une condition sur le cours s'écrit du point de vue de l'indicateur. « Clôture au-dessus de la moyenne à 200 jours » devient « SMA 200 <em>est en dessous de</em> Prix (clôture) ». Vous pouvez aussi limiter le filtre à une catégorie, actions ou ETF par exemple, avant de le lancer.</p>
+
+<h3>Condition de croisement ou condition de niveau</h3>
+
+<p>C'est le réglage qui change le plus la taille de la liste. Une condition de <strong>niveau</strong> (« est en dessous de 30 ») retient tous les actifs actuellement dans cet état, y compris ceux qui y sont depuis des semaines. Une condition de <strong>croisement</strong> (« croise à la baisse 30 ») ne retient que les actifs dont la clôture précédente était d'un côté et la dernière clôture de l'autre. Le niveau sert à dresser l'état du marché ; le croisement, à repérer ce qui vient de changer.</p>
+
+<h2>Cinq exemples de filtres et leurs réglages exacts</h2>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Filtre</th>
+        <th scope="col">Indicateur et mesure</th>
+        <th scope="col">Condition</th>
+        <th scope="col">Comparé à</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Survente</th>
+        <td>RSI, période 14</td>
+        <td>est en dessous de (ou croise à la baisse)</td>
+        <td>Valeur fixe 30</td>
+      </tr>
+      <tr>
+        <th scope="row">Tendance haussière de fond</th>
+        <td>SMA, période 200</td>
+        <td>est en dessous de</td>
+        <td>Prix (clôture)</td>
+      </tr>
+      <tr>
+        <th scope="row">Golden cross</th>
+        <td>SMA, période 50</td>
+        <td>croise à la hausse</td>
+        <td>SMA, période 200</td>
+      </tr>
+      <tr>
+        <th scope="row">Tendance forte</th>
+        <td>ADX, période 14, mesure « ADX »</td>
+        <td>est au-dessus de</td>
+        <td>Valeur fixe 25</td>
+      </tr>
+      <tr>
+        <th scope="row">Croisement haussier du MACD</th>
+        <td>MACD, mesure « Ligne MACD »</td>
+        <td>croise à la hausse</td>
+        <td>MACD, mesure « Signal »</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>1. Survente : RSI(14) sous 30</h3>
+
+<p>Le RSI (Relative Strength Index) mesure l'équilibre entre hausses et baisses récentes sur une échelle de 0 à 100 ; sous 30, on parle classiquement de survente. La version « niveau » liste tout ce qui a fortement baissé ces derniers temps. La version « croisement » ne garde que les actifs entrés dans la zone à la dernière clôture, une liste en général bien plus courte. La survente décrit une situation, elle ne prédit rien : dans une forte tendance baissière, le RSI peut rester sous 30 pendant des semaines. Le <%= link_to_article "rsi-indicator", "guide du RSI" %> explique comment distinguer les deux cas.</p>
+
+<h3>2. Tendance de fond : clôture au-dessus de la SMA 200</h3>
+
+<p>La moyenne mobile simple à 200 jours est la frontière la plus suivie entre tendance haussière et baissière de long terme. Ce filtre de niveau renvoie une liste large, souvent une grande partie du marché en phase haussière et une petite en marché baissier : le nombre de résultats donne donc à lui seul une idée de la participation du marché. Il sert surtout de premier tri, à compléter par votre lecture de chaque graphique.</p>
+
+<h3>3. Golden cross : la SMA 50 croise la SMA 200 à la hausse</h3>
+
+<p>Un <strong>golden cross</strong> (croix dorée) se produit quand la moyenne à 50 jours passe au-dessus de la moyenne à 200 jours, signe que la tendance de moyen terme s'est retournée à la hausse. Comme il s'agit d'un croisement, le filtre ne renvoie que les actifs où il s'est produit à la dernière clôture : la plupart des jours, la liste est courte, voire vide. Remplacez « croise à la hausse » par « croise à la baisse » pour trouver les croix de la mort. Le signal est tardif par construction ; <%= link_to_article "golden-cross-death-cross" %> montre de combien.</p>
+
+<h3>4. Tendance forte : ADX au-dessus de 25</h3>
+
+<p>L'ADX (Average Directional Index) mesure la force d'une tendance, pas son sens. Au-dessus de 25, on considère généralement que le marché est en tendance ; sous 20, qu'il évolue en range. Un filtre sur l'ADX renvoie donc ensemble les fortes hausses et les fortes baisses. Pour ne garder que les premières, vérifiez sur chaque graphique que le +DI est au-dessus du -DI ; <%= link_to_article "adx-indicator" %> explique comment les trois lignes fonctionnent ensemble.</p>
+
+<h3>5. Le MACD croise sa ligne de signal à la hausse</h3>
+
+<p>Le MACD est l'écart entre une moyenne mobile exponentielle à 12 jours et une à 26 jours ; sa ligne de signal est une moyenne exponentielle à 9 jours de cet écart. Un passage au-dessus du signal indique un momentum de court terme qui s'améliore. Ce signal est fréquent, y compris dans les marchés sans direction où il multiplie les faux départs : ce filtre renvoie donc souvent une longue liste. Lisez <%= link_to_article "macd-indicator" %> avant de vous y fier.</p>
+
+<p class="article-cta"><%= link_to "Lancer un filtre dans le screener", screeners_path, class: "btn btn-primary" %></p>
+
+<h2>Comment lire les résultats d'un screener</h2>
+
+<p>Le tableau de résultats affiche pour chaque actif retenu son symbole, son nom, sa catégorie, la valeur de l'indicateur à la dernière clôture et le dernier prix, et peut être trié par valeur. Quelques réflexes rendent la liste plus utile :</p>
+
+<ul>
+  <li><strong>Triez par valeur de l'indicateur.</strong> Un RSI de 12 et un RSI de 29 passent tous deux un filtre « sous 30 », mais décrivent des situations très différentes.</li>
+  <li><strong>Ouvrez le graphique avant toute conclusion.</strong> Un golden cross après une longue base régulière ne ressemble en rien à celui qui suit un rebond brutal après un krach.</li>
+  <li><strong>Regardez quel type d'actif est sorti.</strong> Un filtre sur toutes les catégories mélange actions, devises et cryptos, dont la volatilité n'a rien à voir. Filtrez par catégorie pour comparer ce qui est comparable.</li>
+  <li><strong>Cherchez la raison.</strong> Une action survendue après un avertissement sur résultats ou un litige n'est pas dans le même cas qu'une action qui a baissé avec tout son secteur.</li>
+</ul>
+
+<h2>Pourquoi un screener donne une liste de départ, pas une liste d'achats</h2>
+
+<p>Toutes les conditions de ce guide sont des règles simples appliquées à des cours passés. Chacune produit de faux signaux : des actions survendues continuent de baisser, des golden cross échouent, des croisements du MACD s'inversent en quelques jours. Un screener ignore les dates de résultats, la dette, la valorisation et l'actualité derrière un mouvement. Son rôle est de concentrer votre attention pour que vous fassiez ce travail sur un nombre raisonnable de titres.</p>
+
+<p>Méfiez-vous aussi de la tentation de retoucher un filtre jusqu'à ce qu'il sorte les valeurs que vous aimiez déjà. Un screener n'est utile que si ses règles sont fixées avant de regarder les résultats.</p>
+
+<h2>Des filtres sauvegardés relancés chaque nuit</h2>
+
+<p>Un bon filtre, c'est un filtre qu'on lance avec régularité. Sur VantageLedger, vous pouvez sauvegarder un filtre : il est relancé automatiquement chaque nuit sur les nouvelles clôtures. Un compte gratuit peut en conserver 1, un compte Pro 10. Les membres Pro peuvent aussi recevoir un e-mail quand un filtre sauvegardé trouve de nouveaux résultats, ce qui transforme un filtre de croisement comme le golden cross en veille quotidienne sans rien avoir à relancer.</p>
+
+<p>Lancer un filtre demande un compte gratuit : 5 scans par jour avec l'offre gratuite, sans limite avec Pro. Si vous voulez surveiller un actif précis plutôt que tout le marché, une alerte sur indicateur est plus adaptée ; voir <%= link_to_article "stock-alerts-technical-indicators" %>.</p>
+
+<h2>Les limites d'un screener technique</h2>
+
+<ul>
+  <li><strong>Données quotidiennes uniquement.</strong> Les filtres utilisent les cours de clôture. Ils ne voient pas les mouvements en séance, et un croisement reflète la dernière clôture, pas le cours du moment.</li>
+  <li><strong>Une condition par filtre.</strong> Impossible de combiner « RSI sous 30 et cours au-dessus de la SMA 200 » dans un même filtre. Lancez-les séparément et comparez les listes, ou filtrez sur une condition et vérifiez l'autre sur chaque graphique.</li>
+  <li><strong>Pas de données fondamentales.</strong> Valorisation, résultats et dividendes ne se filtrent pas ici : à vous de les vérifier.</li>
+  <li><strong>Les indicateurs ont besoin d'historique.</strong> Une moyenne à 200 jours exige 200 séances de données : un titre récemment introduit en Bourse ne peut pas ressortir d'un filtre de longue période.</li>
+</ul>
+
+<h2>FAQ</h2>
+
+<h3>Quel réglage de screener pour débuter ?</h3>
+<p>Commencez par une seule condition que vous comprenez, comme RSI(14) sous 30 ou clôture au-dessus de la moyenne à 200 jours, et regardez chaque graphique qui en sort. Complexifier avant de savoir comment se comporte une règle simple rend les résultats plus difficiles à interpréter.</p>
+
+<h3>Comment trouver des actions survendues ?</h3>
+<p>Filtrez sur un RSI de période 14 en dessous de 30, limité aux actions. Choisissez « croise à la baisse » pour ne voir que celles qui viennent d'entrer dans la zone, puis cherchez sur chaque graphique la raison de la baisse.</p>
+
+<h3>Un screener peut-il détecter automatiquement les golden cross ?</h3>
+<p>Oui : réglez la SMA 50 pour qu'elle croise la SMA 200 à la hausse. Sauvegardé, le filtre est relancé chaque nuit, et avec Pro vous pouvez recevoir un e-mail à chaque nouveau résultat.</p>
+
+<h3>Un screener suffit-il pour choisir ses actions ?</h3>
+<p>Non. Il réduit le champ à partir des seuls cours passés. La qualité de l'entreprise, sa valorisation, le risque et la place du titre dans votre portefeuille restent à étudier vous-même.</p>

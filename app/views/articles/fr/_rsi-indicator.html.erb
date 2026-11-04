@@ -1,0 +1,188 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Le RSI compare l'ampleur des séances de hausse récentes à celle des séances de baisse, sur une échelle de 0 à 100 ; le réglage standard est de 14 périodes avec le lissage de Wilder.</li>
+    <li>Au-dessus de 70, on parle de surachat, sous 30 de survente, mais dans une tendance forte le RSI peut rester au-dessus de 70 pendant des semaines pendant que le cours continue de monter.</li>
+    <li>De 1990 à 2025, le RSI(14) quotidien du S&amp;P 500 n'a clôturé sous 30 que lors de 150 séances sur 9 067, en 77 épisodes distincts.</li>
+    <li>Après ces épisodes de survente, la variation médiane de l'indice 60 séances plus tard a été d'environ +6,7 %, contre +3,0 % pour l'ensemble des séances, mais un tiers des épisodes étaient encore en baisse 20 séances plus tard.</li>
+    <li>Les divergences et les « failure swings » sont les signaux les plus utiles du RSI ; un simple passage de 30 ou de 70 ne constitue pas une méthode de trading.</li>
+  </ul>
+</div>
+
+<p>L'<strong>indicateur RSI</strong> (Relative Strength Index, ou indice de force relative) mesure la vigueur avec laquelle un cours a monté ou baissé au cours des dernières séances, sur une échelle de 0 à 100. Créé par Welles Wilder en 1978, c'est aujourd'hui l'un des oscillateurs de momentum les plus utilisés : une valeur élevée signifie que les hausses récentes ont dominé, une valeur faible que les baisses l'ont emporté.</p>
+
+<p>Le RSI ne prédit pas les cours. Il indique à quel point les échanges récents ont été déséquilibrés, ce qui aide à repérer les mouvements excessifs, l'essoufflement d'une tendance et les divergences entre le prix et le momentum. Utilisé seul, avec une règle du type « acheter sous 30, vendre au-dessus de 70 », il déçoit bien plus souvent que ne l'imaginent les débutants. Les données ci-dessous montrent pourquoi.</p>
+
+<h2>Comment se calcule le RSI ?</h2>
+
+<p>Le calcul se fait en quatre étapes. Les graphiques de VantageLedger appliquent exactement la méthode d'origine de Wilder.</p>
+
+<ol>
+  <li><strong>Variations quotidiennes.</strong> Pour chaque séance, on calcule la clôture moins la clôture précédente. Une variation positive est un gain (la perte vaut zéro ce jour-là) ; une variation négative est une perte, notée en valeur positive (le gain vaut zéro).</li>
+  <li><strong>Premières moyennes.</strong> Sur les 14 premières variations, le gain moyen est la somme des gains divisée par 14, et la perte moyenne la somme des pertes divisée par 14.</li>
+  <li><strong>Lissage de Wilder.</strong> Ensuite, chaque nouvelle moyenne conserve 13/14 de la précédente et ajoute 1/14 de la valeur du jour. C'est une moyenne exponentielle lente : le RSI garde la mémoire des mouvements plus anciens.</li>
+  <li><strong>RS et RSI.</strong> On divise le gain moyen par la perte moyenne pour obtenir le RS, puis on le ramène sur l'échelle de 0 à 100.</li>
+</ol>
+
+<p class="article-formula">Gain moyen<sub>jour</sub> = (gain moyen précédent × 13 + gain du jour) ÷ 14<br>RS = gain moyen ÷ perte moyenne<br>RSI = 100 − 100 ÷ (1 + RS)</p>
+
+<p>Quand les gains moyens égalent les pertes moyennes, le RS vaut 1 et le RSI exactement 50. Sans aucune perte, le RSI vaudrait 100 ; sans aucun gain, 0.</p>
+
+<h2>Un exemple de calcul du RSI avec de vraies clôtures du S&amp;P 500</h2>
+
+<p>Voici 15 clôtures quotidiennes du <%= link_to_instrument "^GSPC", "S&P 500" %> du 10 au 28 mars 2025, qui fournissent les 14 variations nécessaires pour initialiser les moyennes.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">Date (2025)</th><th scope="col">Clôture</th><th scope="col">Variation</th><th scope="col">Gain</th><th scope="col">Perte</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>10 mars</td><td>5 614,56</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>11 mars</td><td>5 572,07</td><td>−42,49</td><td>0</td><td>42,49</td></tr>
+      <tr><td>12 mars</td><td>5 599,30</td><td>+27,23</td><td>27,23</td><td>0</td></tr>
+      <tr><td>13 mars</td><td>5 521,52</td><td>−77,78</td><td>0</td><td>77,78</td></tr>
+      <tr><td>14 mars</td><td>5 638,94</td><td>+117,42</td><td>117,42</td><td>0</td></tr>
+      <tr><td>17 mars</td><td>5 675,12</td><td>+36,18</td><td>36,18</td><td>0</td></tr>
+      <tr><td>18 mars</td><td>5 614,66</td><td>−60,46</td><td>0</td><td>60,46</td></tr>
+      <tr><td>19 mars</td><td>5 675,29</td><td>+60,63</td><td>60,63</td><td>0</td></tr>
+      <tr><td>20 mars</td><td>5 662,89</td><td>−12,40</td><td>0</td><td>12,40</td></tr>
+      <tr><td>21 mars</td><td>5 667,56</td><td>+4,67</td><td>4,67</td><td>0</td></tr>
+      <tr><td>24 mars</td><td>5 767,57</td><td>+100,01</td><td>100,01</td><td>0</td></tr>
+      <tr><td>25 mars</td><td>5 776,65</td><td>+9,08</td><td>9,08</td><td>0</td></tr>
+      <tr><td>26 mars</td><td>5 712,20</td><td>−64,45</td><td>0</td><td>64,45</td></tr>
+      <tr><td>27 mars</td><td>5 693,31</td><td>−18,89</td><td>0</td><td>18,89</td></tr>
+      <tr><td>28 mars</td><td>5 580,94</td><td>−112,37</td><td>0</td><td>112,37</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Les gains totalisent 355,22 points et les pertes 388,84. Divisés par 14, ils donnent un gain moyen de 25,37 et une perte moyenne de 27,77. Le RS vaut 25,37 ÷ 27,77 = 0,914, donc le RSI du 28 mars est de 100 − 100 ÷ 1,914 = <strong>47,7</strong>.</p>
+
+<p>Le 31 mars, l'indice a gagné 30,91 points. Le nouveau gain moyen est (25,37 × 13 + 30,91) ÷ 14 = 25,77, et la nouvelle perte moyenne (27,77 × 13 + 0) ÷ 14 = 25,79. Le RS est quasiment égal à 1 : le RSI vaut <strong>50,0</strong>.</p>
+
+<div class="article-callout">
+  <p><strong>Pourquoi votre graphique affiche un autre chiffre.</strong> Sur le graphique du S&amp;P 500 de VantageLedger, le RSI du 31 mars 2025 est d'environ 40, et non 50. Le graphique initialise les moyennes plusieurs mois plus tôt, et le lissage de Wilder n'oublie jamais complètement les anciens mouvements : une valeur calculée sur 14 jours seulement diffère d'une valeur construite sur un long historique. Deux plateformes peuvent d'ailleurs afficher des RSI légèrement différents pour la même raison.</p>
+</div>
+
+<h2>Que signifient un RSI à 70 et un RSI à 30 ?</h2>
+
+<p>Wilder proposait 70 et 30 comme seuils : au-dessus de 70, un marché est en <strong>surachat</strong> ; sous 30, en <strong>survente</strong>. Ces mots décrivent le passé, pas l'avenir. Surachat signifie que les hausses récentes ont largement dépassé les baisses, pas que le cours est trop élevé ni qu'il va baisser.</p>
+
+<p>Certains traders préfèrent les seuils de <strong>80 et 20</strong>, qui ne retiennent que les mouvements les plus extrêmes et réduisent fortement le nombre de signaux. C'est utile pour les actifs volatils dont le RSI franchit sans cesse 70 et 30. Une autre convention fait de 50 la ligne de partage : en tendance haussière, les replis s'arrêtent souvent vers 40-50 ; en tendance baissière, les rebonds butent souvent vers 50-60.</p>
+
+<h3>Pourquoi le surachat peut durer des semaines</h3>
+
+<p>C'est justement une tendance forte qui pousse le RSI au-dessus de 70 : une valeur élevée traduit donc souvent de la force plutôt que de l'épuisement. De 1990 à 2025, le RSI(14) du S&amp;P 500 a clôturé au-dessus de 70 lors de 676 séances, et les plus longues séries ininterrompues ont duré 18 séances, une durée atteinte trois fois : au printemps 1995, au début de l'un des marchés haussiers les plus puissants de l'histoire, fin 1996 et en janvier 2018. Vendre à chaque passage de 70 aurait obligé à vendre encore et encore pendant ces séries.</p>
+
+<p>La survente peut durer de la même façon. Le 7 octobre 2008, le RSI du S&amp;P 500 est passé sous 30 avec un indice proche de 996 points. L'indice a ensuite clôturé à 676,53 le 9 mars 2009, environ 32 % plus bas.</p>
+
+<h2>Que s'est-il passé après un RSI du S&amp;P 500 à 30 ou à 70 ?</h2>
+
+<p>Nous avons testé les seuils classiques sur l'historique de cours quotidiens de VantageLedger pour l'indice de prix du S&amp;P 500 (hors dividendes).</p>
+
+<p><strong>Méthode.</strong> RSI(14) calculé avec le même moteur que nos graphiques, initialisé à partir de 1970. Fenêtre étudiée : toutes les séances du 2 janvier 1990 au 31 décembre 2025 (9 067 séances). Pour chaque jour de signal, nous avons mesuré la variation de l'indice sur les 20 et 60 séances suivantes (environ un et trois mois), puis nous l'avons comparée à la même mesure sur l'ensemble des séances. Un « épisode » correspond à la première clôture sous 30 (ou au-dessus de 70) après une clôture de l'autre côté du seuil.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">S&amp;P 500, 1990-2025</th><th scope="col">Cas</th><th scope="col">Médiane à 20 séances</th><th scope="col">Médiane à 60 séances</th><th scope="col">Moyenne à 60 séances</th><th scope="col">En hausse à 60 séances</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Toutes les séances</th><td>9 067</td><td>+1,2 %</td><td>+3,0 %</td><td>+2,3 %</td><td>70 %</td></tr>
+      <tr><th scope="row">RSI sous 30, premier jour</th><td>77</td><td>+2,4 %</td><td>+6,7 %</td><td>+5,5 %</td><td>74 %</td></tr>
+      <tr><th scope="row">RSI sous 30, chaque jour</th><td>150</td><td>+2,9 %</td><td>+6,1 %</td><td>+5,5 %</td><td>74 %</td></tr>
+      <tr><th scope="row">RSI au-dessus de 70, premier jour</th><td>199</td><td>+1,5 %</td><td>+2,9 %</td><td>+1,9 %</td><td>73 %</td></tr>
+      <tr><th scope="row">RSI au-dessus de 70, chaque jour</th><td>676</td><td>+1,1 %</td><td>+3,0 %</td><td>+1,9 %</td><td>72 %</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Deux enseignements ressortent. Les épisodes de survente de l'indice ont été rares, environ 1,7 % des séances, et elles ont été suivies en moyenne de rendements supérieurs à la normale : le schéma classique du « rachat de baisse » dans un marché qui a monté sur la durée. Les surachats, eux, ont été suivis de rendements à peu près normaux : sur l'indice, ce n'était pas un signal de vente fiable.</p>
+
+<p>La dispersion autour de ces médianes est forte. Sur les 77 épisodes de survente, 25 ont vu l'indice plus bas 20 séances plus tard. Les pires résultats à 60 séances datent de 2002 et 2008 (baisses d'environ 21 % et 19 %), les meilleurs de mars 2009 et mars 2020 (hausses d'environ 38 % et 30 %).</p>
+
+<div class="article-callout">
+  <p><strong>Un constat historique, pas une prévision.</strong> 77 épisodes en 36 ans forment un petit échantillon, beaucoup se concentrent dans les mêmes crises, et les fenêtres de 20 et 60 séances se chevauchent. Ces résultats décrivent un seul indice pendant un long marché haussier ; ils n'impliquent aucun pouvoir prédictif pour le prochain signal, et une action isolée peut se comporter tout autrement.</p>
+</div>
+
+<h2>Divergences et « failure swings » du RSI</h2>
+
+<p>Wilder lui-même considérait les divergences comme le signal le plus important du RSI, et elles renseignent généralement davantage que les simples franchissements de 70 et 30.</p>
+
+<ul>
+  <li><strong>Divergence baissière :</strong> le cours fait un plus haut plus élevé, mais le RSI un plus haut plus bas. Le nouveau sommet a été atteint avec moins de pression acheteuse que le précédent : la tendance haussière s'essouffle.</li>
+  <li><strong>Divergence haussière :</strong> le cours fait un plus bas plus bas, mais le RSI un plus bas plus élevé. La pression vendeuse faiblit alors que le cours baisse encore.</li>
+</ul>
+
+<p>Une divergence peut durer longtemps avant que le cours ne se retourne, et dans une tendance puissante plusieurs peuvent se succéder sans aucun retournement. Voyez-y une raison d'examiner le graphique de plus près, pas un déclencheur.</p>
+
+<h3>Les failure swings</h3>
+
+<p>Le <strong>failure swing</strong> (échec de retournement) ne regarde que la courbe du RSI. Un failure swing haussier se déroule en quatre temps : le RSI passe sous 30, rebondit, recule sans repasser sous 30, puis dépasse son précédent sommet de rebond. C'est ce dernier franchissement qui constitue le signal. Le failure swing baissier en est le miroir au-dessus de 70. Wilder les appréciait parce qu'ils confirment un changement de momentum au lieu de signaler un simple extrême.</p>
+
+<h2>Quel réglage pour le RSI : 14 jours ou autre chose ?</h2>
+
+<p>Quatorze périodes, c'est le standard, et c'est le réglage par défaut des graphiques de VantageLedger, qui proposent aussi 9, 21 et 25. Le compromis est simple :</p>
+
+<ul>
+  <li><strong>Plus court (9 ou moins) :</strong> plus réactif, touche 70 et 30 bien plus souvent et donne davantage de faux signaux. Les traders de court terme l'associent souvent aux seuils 80/20.</li>
+  <li><strong>14 :</strong> le choix de Wilder et celui que surveillent la plupart des intervenants, ce qui compte pour tout niveau que tout le monde regarde.</li>
+  <li><strong>Plus long (21 ou 25) :</strong> plus lisse, atteint rarement les extrêmes, et convient à l'investisseur qui raisonne en semaines et ne veut voir que les plus gros excès.</li>
+</ul>
+
+<p>Adaptez le réglage à l'actif et à votre horizon, pas à l'objectif d'embellir les signaux passés. Ajuster une période jusqu'à ce qu'elle colle aux deux dernières années est le moyen le plus rapide de construire une règle qui échouera sur les deux suivantes.</p>
+
+<h2>Le RSI sur les actions, les indices et les cryptos</h2>
+
+<p>Les mêmes seuils de 70 et 30 n'ont pas le même sens selon l'actif. Nous avons compté la part des clôtures quotidiennes au-delà de chaque seuil entre 2016 et 2025, avec un RSI(14). Les chiffres des actions reposent sur des clôtures ajustées des divisions et des dividendes ; l'indice est un indice de prix :</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">Actif, 2016-2025</th><th scope="col">Jours avec RSI au-dessus de 70</th><th scope="col">Jours avec RSI sous 30</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row"><%= link_to_instrument "^GSPC", "S&P 500" %></th><td>8,7 %</td><td>1,7 %</td></tr>
+      <tr><th scope="row"><%= link_to_instrument "AAPL", "Apple" %></th><td>14,0 %</td><td>2,2 %</td></tr>
+      <tr><th scope="row"><%= link_to_instrument "NVDA", "Nvidia" %></th><td>15,6 %</td><td>1,6 %</td></tr>
+      <tr><th scope="row"><%= link_to_instrument "TSLA", "Tesla" %></th><td>11,1 %</td><td>4,1 %</td></tr>
+      <tr><th scope="row"><%= link_to_instrument "BTC-USD", "Bitcoin" %></th><td>13,2 %</td><td>3,5 %</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Un indice large est diversifié : il est rarement en excès. Les actions individuelles et le bitcoin « chauffent » davantage : ils passent plus de temps au-dessus de 70, et les plus volatils, Tesla et le bitcoin, sont aussi passés sous 30 plus de deux fois plus souvent que l'indice. Pour les cryptos, beaucoup de traders élargissent les seuils à 80 et 20. Le bitcoin cote tous les jours de la semaine, si bien que 14 périodes couvrent deux semaines calendaires, contre près de trois pour une action. Les mêmes principes valent pour le CAC 40 ou une action de votre PEA. Pour un cousin plus réactif, lisez notre article sur l'<%= link_to_article "stochastic-oscillator", "oscillateur stochastique" %>.</p>
+
+<h2>Les erreurs courantes avec le RSI</h2>
+
+<ol>
+  <li><strong>Vendre à découvert à chaque surachat.</strong> Comme le montrent les données, un RSI à 70 sur un indice en hausse a surtout traduit de la force.</li>
+  <li><strong>Rattraper un couteau qui tombe à 30.</strong> En marché baissier, le RSI peut rester entre 20 et 30 pendant que le cours continue de glisser, comme à l'automne 2008.</li>
+  <li><strong>Ignorer la tendance.</strong> Les signaux de survente fonctionnent mieux quand la tendance de fond est haussière ; la <%= link_to_article "moving-averages-sma-vs-ema", "moyenne mobile à 200 jours" %> sert souvent de filtre.</li>
+  <li><strong>Utiliser le RSI seul.</strong> Associez-le à un outil de tendance comme le <%= link_to_article "macd-indicator", "MACD" %>, ainsi qu'aux volumes ou à la structure des cours, plutôt que d'agir sur un seul chiffre.</li>
+</ol>
+
+<h2>Utiliser le RSI sur VantageLedger</h2>
+
+<p>Chaque page d'instrument propose un graphique gratuit avec tout l'historique quotidien. Ajoutez le RSI depuis le sélecteur d'indicateurs : il s'affiche dans son propre panneau avec les lignes 70 et 30, et vous pouvez passer la période à 9, 21 ou 25. Essayez sur le <%= link_to_instrument "^GSPC", "S&P 500" %> autour d'avril 2025 : le RSI de l'indice tombe vers 21 pendant la chute liée aux droits de douane, puis remonte au-dessus de 45 en une seule séance.</p>
+
+<p>Pour repérer les actifs en survente dans toute la base plutôt que graphique par graphique, utilisez le screener : choisissez la condition « RSI 14 sous 30 » et il renvoie tous les actifs qui la remplissent à la dernière clôture. Il nécessite un compte gratuit. Notre <%= link_to_article "stock-screener-guide", "guide du screener" %> détaille d'autres exemples.</p>
+
+<p class="article-cta"><%= link_to "Chercher les RSI sous 30", screeners_path, class: "btn btn-primary" %></p>
+
+<p>Si vous suivez un actif en particulier, une alerte sur indicateur vous envoie un e-mail quand son RSI franchit le niveau choisi, par exemple quand le RSI du bitcoin passe sous 30. Les alertes sont vérifiées une fois par jour sur les données de clôture. Consultez <%= link_to_article "stock-alerts-technical-indicators" %> pour des idées de réglages, ou créez-en une depuis la <%= link_to "page des alertes", indicator_alerts_path %>. Dans l'<%= link_to "Alpha Arena", alpha_arena_path %>, où tout se joue en argent fictif, l'un des agents maison, Mean Reverter, achète les valeurs en survente sur le RSI : vous pouvez voir l'idée appliquée en public.</p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>À quel niveau de RSI faut-il acheter ?</h3>
+<p>Il n'existe pas de chiffre universel. Sous 30, c'est le seuil classique de survente, et sur le S&amp;P 500 il a historiquement été suivi de rendements supérieurs à la moyenne, mais un tiers des cas étaient encore en baisse un mois plus tard, et la survente peut s'aggraver en marché baissier.</p>
+
+<h3>Un RSI à 70 est-il un signal de vente ?</h3>
+<p>Pas à lui seul. Un RSI au-dessus de 70 traduit une forte pression acheteuse récente ; sur le S&amp;P 500 entre 1990 et 2025, les rendements qui ont suivi ont été proches de la normale. Beaucoup de traders attendent que le RSI repasse sous 70 ou qu'une divergence baissière apparaisse.</p>
+
+<h3>Quel réglage de RSI pour le trading de court terme ou les cryptos ?</h3>
+<p>Une période plus courte, comme 9, réagit plus vite mais multiplie les faux signaux ; on l'associe souvent aux seuils 80/20. Pour les cryptos, un RSI 14 avec des seuils 80/20 est un compromis répandu, car le RSI du bitcoin atteint 70 et 30 plus souvent que celui d'un indice.</p>
+
+<h3>Quelle différence entre le RSI et la force relative ?</h3>
+<p>Le RSI compare un actif à ses propres hausses et baisses récentes. La « force relative » au sens comparatif rapporte un actif à un autre, par exemple une action au CAC 40 ou au S&amp;P 500 ; sur VantageLedger, la fonction de comparaison du graphique permet de le faire.</p>

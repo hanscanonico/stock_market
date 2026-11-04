@@ -1,0 +1,156 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Un marché baissier (bear market) est une baisse d'au moins 20 % depuis un record de clôture ; une correction, une baisse de 10 à 20 % ; un marché haussier (bull market), la hausse qui va du creux d'un marché baissier au sommet suivant.</li>
+    <li>D'après notre décompte sur les clôtures quotidiennes du S&amp;P 500, les sept marchés baissiers depuis 1973 ont duré en moyenne environ 15 mois du sommet au creux, pour une baisse moyenne d'environ 39 %.</li>
+    <li>Les six marchés haussiers achevés sur la même période ont duré environ 7 ans en moyenne et rapporté environ 260 % en moyenne : l'indice a passé bien plus de temps à monter qu'à baisser.</li>
+    <li>Les marchés baissiers du bitcoin jouent dans une autre catégorie : environ 83 % en 2018 et environ 77 % en 2022, mesurés de la même façon.</li>
+  </ul>
+</div>
+
+<p>Un <strong>marché haussier</strong>, ou <em>bull market</em>, est une hausse durable des cours ; un <strong>marché baissier</strong>, ou <em>bear market</em>, une baisse durable, conventionnellement d'au moins 20 % depuis un sommet. Les termes viendraient de la façon dont chaque animal attaque : le taureau frappe de bas en haut avec ses cornes, l'ours de haut en bas avec ses pattes. Savoir combien de temps chaque phase a duré, et jusqu'où les baisses sont allées, est la meilleure protection contre la panique dans l'une et l'euphorie dans l'autre.</p>
+
+<p>Les statistiques sur les marchés baissiers varient selon la méthode retenue (clôtures ou plus bas en séance, records ou simples sommets locaux). Nous avons donc fait le décompte nous-mêmes à partir des clôtures quotidiennes du S&amp;P 500 de VantageLedger. La méthode et toutes les dates figurent ci-dessous, pour que vous puissiez les vérifier.</p>
+
+<h2>Qu'est-ce qu'un marché baissier ? La règle des 20 %</h2>
+
+<p>La définition courante : un marché baissier commence quand un grand indice clôture au moins <strong>20 % sous son dernier record de clôture</strong>. Trois détails comptent :</p>
+
+<ul>
+  <li><strong>Les cours de clôture, pas les plus bas en séance.</strong> En 1990, 1998 et 2018, le S&amp;P 500 a clôturé à moins d'un point de pourcentage du seuil des 20 % sans jamais le franchir en clôture : ces épisodes ne comptent donc pas comme des marchés baissiers.</li>
+  <li><strong>Depuis un sommet, pas depuis le 1er janvier.</strong> Une baisse sur l'année civile est une autre mesure. En 2022, le S&amp;P 500 a perdu environ 19 % sur l'année, mais environ 25 % entre son record de janvier et son creux d'octobre.</li>
+  <li><strong>Les dates ne sont connues qu'après coup.</strong> Le marché baissier « commence » au sommet, mais personne ne sait que c'était le sommet avant que les cours aient baissé de 20 %. Le creux n'est identifié qu'une fois la remontée engagée.</li>
+</ul>
+
+<p>Le calcul de la baisse est simple :</p>
+
+<p class="article-formula">Baisse = (plus basse clôture ÷ record de clôture précédent) − 1</p>
+
+<h2>Correction ou marché baissier ?</h2>
+
+<p>Une <strong>correction</strong> est une baisse de 10 à 20 % depuis un record de clôture. Les corrections sont plus fréquentes et en général plus courtes. Avec la même méthode, le S&amp;P 500 a connu dix corrections parties d'un record entre 1973 et 2025 : en 1983-1984, 1989-1990, 1990, 1997, 1998, 1999, 2015-2016, début 2018, fin 2018 et 2025. Elles ont fait perdre environ 15 % en moyenne, et la correction médiane a mis environ sept mois à retrouver l'ancien sommet.</p>
+
+<p>Le tableau ci-dessous recense toutes les baisses d'au moins 10 % du S&amp;P 500 depuis un record de clôture depuis 1973, recalculées chaque jour à partir des clôtures quotidiennes : corrections et marchés baissiers côte à côte.</p>
+
+<%= article_drawdowns "^GSPC", since: "1973-01-01", threshold: 10 %>
+
+<p>Cette méthode laisse de côté les baisses parties d'un niveau inférieur à l'ancien record, comme la chute d'environ 19 % de 2011, alors que l'indice n'avait pas retrouvé son sommet de 2007. Compter depuis n'importe quel plus haut local ajouterait des épisodes ; compter depuis les records garde une liste cohérente.</p>
+
+<h2>Combien de temps dure un marché baissier ?</h2>
+
+<p><strong>Méthode.</strong> Nous avons pris les clôtures quotidiennes de l'indice de prix du S&amp;P 500 à partir du record du 11 janvier 1973. Notre historique quotidien manque d'avril 1960 à décembre 1969 : le marché baissier de 1968-1970, dont le sommet tombe dans ce trou, ne peut donc pas être mesuré, et celui de 1973 est le premier, après ce trou, que nous pouvons dater du début à la fin. Un marché baissier va d'un record de clôture à la clôture la plus basse avant un nouveau record, et compte si ce plus bas est au moins 20 % sous le record. Les durées sont en temps calendaire, du sommet au creux ; la reprise est la première clôture au niveau de l'ancien record ou au-dessus.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Sommet</th>
+        <th scope="col">Creux</th>
+        <th scope="col">Baisse</th>
+        <th scope="col">Du sommet au creux</th>
+        <th scope="col">Retour au sommet</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">11 janv. 1973</th><td>3 oct. 1974</td><td>−48 %</td><td>21 mois</td><td>juil. 1980</td></tr>
+      <tr><th scope="row">28 nov. 1980</th><td>12 août 1982</td><td>−27 %</td><td>20 mois</td><td>nov. 1982</td></tr>
+      <tr><th scope="row">25 août 1987</th><td>4 déc. 1987</td><td>−34 %</td><td>3 mois</td><td>juil. 1989</td></tr>
+      <tr><th scope="row">24 mars 2000</th><td>9 oct. 2002</td><td>−49 %</td><td>31 mois</td><td>mai 2007</td></tr>
+      <tr><th scope="row">9 oct. 2007</th><td>9 mars 2009</td><td>−57 %</td><td>17 mois</td><td>mars 2013</td></tr>
+      <tr><th scope="row">19 févr. 2020</th><td>23 mars 2020</td><td>−34 %</td><td>1 mois</td><td>août 2020</td></tr>
+      <tr><th scope="row">3 janv. 2022</th><td>12 oct. 2022</td><td>−25 %</td><td>9 mois</td><td>janv. 2024</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Résultats.</strong> Sept marchés baissiers en 53 ans environ, soit à peu près un tous les sept à huit ans. La baisse moyenne a été d'environ 39 % (médiane 34 %), et la chute du sommet au creux a duré environ 15 mois en moyenne (médiane 17). C'est surtout l'amplitude qui compte : de 33 jours en 2020 à deux ans et demi en 2000-2002, et d'environ 25 % à environ 57 % de baisse. Le retour au sommet a pris de six mois (2020) à sept ans et demi (1973).</p>
+
+<p>Pour l'histoire de chacun de ces épisodes, lisez <%= link_to_article "stock-market-crashes-history" %>.</p>
+
+<h2>Combien de temps dure un marché haussier ?</h2>
+
+<p><strong>Méthode.</strong> Un marché haussier va de la clôture la plus basse d'un marché baissier jusqu'au record de clôture où commence le marché baissier suivant. La hausse est mesurée entre ces deux clôtures.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Début (creux)</th>
+        <th scope="col">Fin (sommet)</th>
+        <th scope="col">Hausse</th>
+        <th scope="col">Durée</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">3 oct. 1974</th><td>28 nov. 1980</td><td>+126 %</td><td>6,2 ans</td></tr>
+      <tr><th scope="row">12 août 1982</th><td>25 août 1987</td><td>+229 %</td><td>5,0 ans</td></tr>
+      <tr><th scope="row">4 déc. 1987</th><td>24 mars 2000</td><td>+582 %</td><td>12,3 ans</td></tr>
+      <tr><th scope="row">9 oct. 2002</th><td>9 oct. 2007</td><td>+101 %</td><td>5,0 ans</td></tr>
+      <tr><th scope="row">9 mars 2009</th><td>19 févr. 2020</td><td>+401 %</td><td>10,9 ans</td></tr>
+      <tr><th scope="row">23 mars 2020</th><td>3 janv. 2022</td><td>+114 %</td><td>1,8 an</td></tr>
+      <tr><th scope="row">12 oct. 2022</th><td>en cours</td><td>doublement atteint en avril 2026</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Résultats.</strong> Les six marchés haussiers achevés ont duré environ 6,9 ans en moyenne (médiane environ 5,6) et rapporté environ 260 % en moyenne (médiane environ 180 %), hors dividendes. En rapprochant les deux tableaux, l'asymétrie saute aux yeux : depuis 1973, le S&amp;P 500 a passé l'essentiel de son temps en marché haussier, et les gains de ces phases ont largement dépassé les pertes des marchés baissiers.</p>
+
+<p>Les marchés haussiers ne sont pas pour autant rectilignes. Le plus long, de 1987 à 2000, a traversé les baisses de près de 20 % de 1990 et de 1998. Celui qui a commencé en octobre 2022 a encaissé une baisse d'environ 19 % début 2025 sans franchir le seuil.</p>
+
+<h2>Tendance séculaire ou cyclique ?</h2>
+
+<p>Les marchés haussiers et baissiers ci-dessus sont <strong>cycliques</strong> : ils durent des mois ou des années et suivent souvent le cycle économique. On parle aussi de tendances <strong>séculaires</strong>, de longues périodes, souvent une décennie ou plus, durant lesquelles le marché progresse peu ou beaucoup dans l'ensemble.</p>
+
+<ul>
+  <li>De la fin des années 1960 à 1982, on parle souvent de marché baissier séculaire. Dans nos données, le S&amp;P 500 clôturait vers 102 points en août 1982, à peine 10 % au-dessus de son niveau de début janvier 1970, et l'inflation avait mangé bien davantage.</li>
+  <li>De 1982 à 2000, un marché haussier séculaire, qui inclut le plus long cycle haussier du tableau, de décembre 1987 à mars 2000.</li>
+  <li>De 2000 à 2013, une longue stagnation en prix : le S&amp;P 500 n'a durablement dépassé son record de mars 2000 qu'en 2013, après deux marchés baissiers.</li>
+</ul>
+
+<p>Ces étiquettes ne sont claires qu'après coup, mais elles rappellent qu'une décennie de mauvaise performance est possible sur n'importe quel marché. Le <%= link_to_instrument "^NDX", "Nasdaq 100" %> a mis plus de 15 ans à retrouver son sommet de 2000, et le CAC 40 plus de 21 ans (voir <%= link_to_article "cac-40-historical-returns" %>).</p>
+
+<h2>Les marchés baissiers du bitcoin</h2>
+
+<p>Appliquer la règle des 20 % au <%= link_to_instrument "BTC-USD", "bitcoin" %> n'a presque pas de sens, tant il franchit ce seuil régulièrement. Mesurés du record de clôture à la plus basse clôture dans les données de VantageLedger :</p>
+
+<ul>
+  <li>D'environ 19 500 dollars en décembre 2017 à environ 3 200 dollars en décembre 2018, soit environ 83 % de baisse, effacée seulement en novembre 2020.</li>
+  <li>D'environ 67 600 dollars en novembre 2021 à environ 15 800 dollars en novembre 2022, soit environ 77 % de baisse, effacée seulement en mars 2024.</li>
+  <li>Depuis son record d'octobre 2025, environ 124 800 dollars, le bitcoin était tombé vers 58 800 dollars en juin 2026, plus de 50 % plus bas.</li>
+</ul>
+
+<p>Des baisses de cette ampleur figureraient parmi les pires de l'histoire boursière ; pour le bitcoin, elles reviennent régulièrement. Lisez <%= link_to_article "cryptocurrency-for-beginners" %> avant de traiter une crypto comme un indice actions.</p>
+
+<h2>Comment l'investisseur s'adapte à chaque phase</h2>
+
+<h3>En marché haussier</h3>
+<ul>
+  <li><strong>Rééquilibrer.</strong> La hausse des actions fait dépasser l'allocation cible ; revenir à la cible réduit le risque sans chercher à deviner le sommet. Voir <%= link_to_article "portfolio-rebalancing" %>.</li>
+  <li><strong>Éviter l'effet de levier et la concentration</strong> sous prétexte que les rendements récents sont élevés. Les tableaux montrent à quelle vitesse un long marché haussier peut s'arrêter.</li>
+  <li><strong>Constituer son épargne de précaution maintenant</strong> (livrets, fonds euros), pour ne jamais devoir vendre ses actions au plus bas lors du prochain marché baissier.</li>
+</ul>
+
+<h3>En marché baissier</h3>
+<ul>
+  <li><strong>Maintenir ses versements réguliers.</strong> Les achats mensuels de 2000-2002 et 2008-2009 se sont faits à des prix très bas.</li>
+  <li><strong>Ne pas attendre le signal de fin.</strong> Le creux n'est visible qu'après coup, et les plus fortes hausses arrivent souvent au début de la reprise. Voir <%= link_to_article "time-in-the-market-vs-timing-the-market" %>.</li>
+  <li><strong>Surveiller la volatilité plutôt que les gros titres.</strong> L'<%= link_to_article "vix-volatility-index", "indice VIX" %> grimpe en général au plus fort de la baisse.</li>
+</ul>
+
+<p>Si vous suivez des signaux de tendance, comme le passage du S&amp;P 500 sous sa moyenne mobile à 200 jours, vous pouvez recevoir un e-mail quand le signal se déclenche plutôt que de surveiller chaque jour.</p>
+
+<p class="article-cta"><%= link_to "Créer une alerte sur indicateur", indicator_alerts_path, class: "btn btn-primary" %></p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>À partir de quelle baisse parle-t-on de marché baissier ?</h3>
+<p>À partir d'une clôture au moins 20 % sous le dernier record de clôture. Une baisse de 10 à 20 % est une correction.</p>
+
+<h3>Combien de temps dure un marché baissier en moyenne ?</h3>
+<p>Pour les sept marchés baissiers du S&amp;P 500 depuis 1973, environ 15 mois en moyenne du sommet au creux, d'environ un mois (2020) à environ 31 mois (2000-2002).</p>
+
+<h3>Combien de temps dure un marché haussier en moyenne ?</h3>
+<p>Les six marchés haussiers achevés du S&amp;P 500 depuis 1974 ont duré environ 7 ans en moyenne, de 1,8 an (2020-2022) à 12,3 ans (1987-2000).</p>
+
+<h3>Sommes-nous en marché haussier ou baissier ?</h3>
+<p>Regardez l'écart entre l'indice et son dernier record de clôture : 20 % ou plus en dessous signifie un marché baissier selon la définition usuelle. Le tableau dynamique ci-dessus indique si une baisse est en cours, et la <%= link_to_instrument "^GSPC", "page du S&P 500" %> donne la dernière clôture.</p>

@@ -1,0 +1,203 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>The average true range (ATR) measures how far a price typically moves in one session, in dollars or points, including overnight gaps. It says nothing about direction.</li>
+    <li>VantageLedger uses Wilder's original method: a 14-session ATR where each new value is (13 × previous ATR + today's true range) ÷ 14.</li>
+    <li>Divide ATR by the price to compare assets. On October 23, 2026, ATR(14) was about 0.95% of the price for the S&amp;P 500, 1.8% for Apple and 3.4% for Tesla.</li>
+    <li>A stop placed 2 to 3 ATRs away adapts to each asset's normal noise, and sizing the position so that distance equals a fixed share of your account keeps risk constant across trades.</li>
+  </ul>
+</div>
+
+<p>The <strong>average true range (ATR)</strong> is the standard way to measure volatility in the units you actually trade: dollars per share, or points on an index. An ATR of $6 on a stock means it has recently been moving about $6 from one session's extreme to the other, gaps included. Traders use it to set stop-losses that fit the asset, to size positions, and to compare how jumpy different markets are.</p>
+
+<p>J. Welles Wilder Jr. introduced the ATR in his 1978 book <em>New Concepts in Technical Trading Systems</em>, the same book that gave us the RSI, the ADX and the Parabolic SAR. He built it for commodity futures, where limit moves and overnight gaps made the simple high-minus-low range misleading.</p>
+
+<h2>What is the true range?</h2>
+
+<p>The daily range (high minus low) misses gaps. If a stock closes at $100, opens the next morning at $110 and trades between $109 and $111, the day's range is only $2, but the stock really moved more than $10. Wilder's <strong>true range</strong> fixes that by taking the largest of three distances:</p>
+
+<p class="article-formula">True range = max(High − Low, |High − Previous close|, |Low − Previous close|)</p>
+
+<ul>
+  <li><strong>High − Low</strong>: the ordinary range, which wins on most days.</li>
+  <li><strong>|High − Previous close|</strong>: wins after a gap up.</li>
+  <li><strong>|Low − Previous close|</strong>: wins after a gap down.</li>
+</ul>
+
+<p>In the gap example, the true range is |111 − 100| = $11, which matches what a holder actually experienced.</p>
+
+<h2>How is ATR calculated?</h2>
+
+<p>ATR is a moving average of the true range, but not a simple one. Wilder used his own smoothing, which gives every new day a weight of 1/14:</p>
+
+<p class="article-formula">ATR today = (ATR yesterday × 13 + True range today) ÷ 14</p>
+
+<p>The first value is the simple average of the first 14 true ranges; every value after that follows the recursive formula. This is mathematically an exponential moving average with a smoothing factor of 1/14, slower than the usual 14-day EMA (which uses 2/15). A single wild session therefore lifts ATR noticeably but does not dominate it, and its influence fades gradually rather than dropping out after exactly 14 days.</p>
+
+<p>VantageLedger draws ATR(14) in its own pane under the price chart with exactly this method, so the values in this article match the chart. Other lookbacks are common too: 10 for faster tools such as Keltner Channels and Supertrend, 20 or 22 for slower stops.</p>
+
+<h2>What ATR tells you, and what it does not</h2>
+
+<p>ATR is a measure of <strong>activity</strong>, not trend. It rises when sessions get wider, whether the price is rallying or collapsing, and falls when the market goes quiet. Volatility tends to come in clusters: a calm market stays calm for a while, and a turbulent one stays turbulent. That makes the recent ATR a reasonable guide to the size of tomorrow's move, although never a promise.</p>
+
+<p>Two limitations matter in practice:</p>
+
+<ul>
+  <li><strong>ATR is in price units.</strong> A $12 ATR on a $370 stock and a $6 ATR on a $350 stock are not directly comparable, and ATR values from before a stock split are not comparable with those after it unless the history is split-adjusted.</li>
+  <li><strong>ATR has no upper bound or "normal" level.</strong> Whether a reading is high depends on the asset and on its own history.</li>
+</ul>
+
+<h2>Comparing volatility across assets with ATR%</h2>
+
+<p>The fix for the first limitation is to divide ATR by the closing price. The result, often called <strong>ATR%</strong> or normalized ATR, is the typical daily move as a percentage:</p>
+
+<p class="article-formula">ATR% = ATR(14) ÷ Close × 100</p>
+
+<p>The table below was computed from VantageLedger's daily price history with the same ATR calculation the charts use. It is a snapshot as of the close of October 23, 2026, and will not update. Stock prices are adjusted for splits and dividends, the index is price-only; the last column shows how much each asset's ATR% moved over the preceding 12 months.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Asset</th>
+        <th scope="col">Close</th>
+        <th scope="col">ATR(14)</th>
+        <th scope="col">ATR%</th>
+        <th scope="col">ATR% over 12 months: low – high (median)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">S&amp;P 500 (^GSPC)</th>
+        <td>7,623.68</td>
+        <td>72.3 points</td>
+        <td>0.95%</td>
+        <td>0.78% – 1.63% (1.07%)</td>
+      </tr>
+      <tr>
+        <th scope="row">Apple (AAPL)</th>
+        <td>$347.73</td>
+        <td>$6.41</td>
+        <td>1.84%</td>
+        <td>1.46% – 3.24% (2.18%)</td>
+      </tr>
+      <tr>
+        <th scope="row">Tesla (TSLA)</th>
+        <td>$372.22</td>
+        <td>$12.58</td>
+        <td>3.38%</td>
+        <td>2.94% – 6.03% (3.86%)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Three lessons come out of it:</p>
+
+<ol>
+  <li><strong>Single stocks move more than the index.</strong> On a typical day over the year, <%= link_to_instrument "TSLA", "Tesla" %> moved about three and a half times as much as the <%= link_to_instrument "^GSPC", "S&P 500" %> in percentage terms, and <%= link_to_instrument "AAPL", "Apple" %> about twice as much. Diversification across 500 companies cancels much of the day-to-day noise.</li>
+  <li><strong>Volatility changes over time.</strong> Every asset's ATR% ranged widely over the year. Tesla's peak reading was roughly double its low.</li>
+  <li><strong>A snapshot can mislead.</strong> Tesla's 3.38% on October 23 sat near the bottom of its own 12-month range and well under its median of about 3.9%; in late July 2026 the same measure topped 6%. The S&amp;P 500 was also calmer than usual. Compare a reading with the asset's own history before drawing conclusions.</li>
+</ol>
+
+<p>One technical detail if you run the same comparison on crypto: <%= link_to_instrument "BTC-USD", "Bitcoin" %> trades every day of the week, so its 14-session ATR covers two calendar weeks, while for stocks it covers nearly three. Per-session ATR% figures are still comparable as "typical move per session".</p>
+
+<p>For a wider view of how far the two stocks have traveled, the next table shows each one's latest close, its close a year earlier and its 52-week range, updated daily.</p>
+
+<%= article_snapshot "TSLA", "AAPL" %>
+
+<h2>Using ATR to set stop-losses</h2>
+
+<p>A fixed percentage stop treats every asset alike: a 5% stop is wide for an index and tight for a volatile stock. An <strong>ATR stop</strong> sets the distance as a multiple of the asset's own noise:</p>
+
+<p class="article-formula">Long stop = Entry price − (Multiple × ATR)</p>
+
+<p>Multiples of 2 to 3 are the usual range. Around 1 ATR, a normal day can trigger the stop; at 3 ATR or more, the stop survives ordinary swings but gives back more when it is hit. With Apple's ATR of $6.41 on October 23, 2026, a 2×ATR stop on a purchase at the close of $347.73 would sit at $347.73 − $12.82 = $334.91. For Tesla, the same rule gives a distance of $25.16.</p>
+
+<p>Many traders <strong>trail</strong> the stop: as the price rises, they recompute the level from the highest close or high since entry and only ever move it up. That is the idea behind the Chandelier Exit, popularized by Chuck LeBeau, which hangs a stop three ATRs below the highest high of the last 22 sessions.</p>
+
+<div class="article-callout">
+  <p><strong>Stops do not protect against gaps.</strong> A stock that closes at $340 and opens at $320 after bad news fills your stop near $320, not at the level you chose. ATR measures typical moves, not the worst case, and on end-of-day data you only see the close.</p>
+</div>
+
+<h2>Position sizing with ATR: a worked example</h2>
+
+<p>The stop distance tells you how much you lose per share if you are wrong. Position sizing turns that into a number of shares so that each trade risks the same share of your account:</p>
+
+<p class="article-formula">Shares = (Account × Risk per trade) ÷ Stop distance</p>
+
+<p>Take a $20,000 account that risks 1% per trade, or $200, with a 2×ATR stop, using the October 23, 2026 values above:</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        <th scope="col">Apple</th>
+        <th scope="col">Tesla</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Entry (close)</th>
+        <td>$347.73</td>
+        <td>$372.22</td>
+      </tr>
+      <tr>
+        <th scope="row">2 × ATR(14)</th>
+        <td>$12.82</td>
+        <td>$25.16</td>
+      </tr>
+      <tr>
+        <th scope="row">Stop level</th>
+        <td>$334.91</td>
+        <td>$347.06</td>
+      </tr>
+      <tr>
+        <th scope="row">Shares ($200 ÷ distance, rounded down)</th>
+        <td>15</td>
+        <td>7</td>
+      </tr>
+      <tr>
+        <th scope="row">Position size</th>
+        <td>about $5,216</td>
+        <td>about $2,606</td>
+      </tr>
+      <tr>
+        <th scope="row">Loss if the stop is hit</th>
+        <td>about $192</td>
+        <td>about $176</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The two positions have very different dollar sizes, yet roughly the same risk. That is the point: the more volatile stock gets a smaller position, so one bad Tesla trade does not do twice the damage of one bad Apple trade. Rounding down keeps the loss under $200. The method does not make a trade more likely to work; it only controls how much a losing trade costs.</p>
+
+<h2>ATR inside other indicators: Supertrend, Keltner Channels and more</h2>
+
+<p>Because ATR is a clean measure of "normal movement", several indicators that VantageLedger draws are built on top of it:</p>
+
+<ul>
+  <li><strong>Supertrend</strong> places a line 3 × ATR(10) away from the midpoint of each session's high and low. In an uptrend the line sits below the price and can only rise; a close below it flips the indicator to downtrend mode, with the line above the price. On October 23, 2026, Apple's Supertrend was at about $330, some 5% below the close, still in uptrend mode.</li>
+  <li><strong>Keltner Channels</strong> draw bands 2 × ATR(10) above and below a 20-day exponential moving average. They resemble <%= link_to_article "bollinger-bands" %>, which use standard deviation instead and widen more sharply after a single big move.</li>
+  <li><strong>The ADX</strong> divides directional movement by the same smoothed true range to measure trend strength; see <%= link_to_article "adx-indicator" %>.</li>
+</ul>
+
+<p>ATR describes the volatility of one asset from its own price history. For the market's expectation of future volatility, the usual gauge is the VIX, covered in <%= link_to_article "vix-volatility-index" %>.</p>
+
+<p class="article-cta"><%= link_to "Open Tesla's chart with ATR", instrument_path("TSLA"), class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>What is a good ATR value?</h3>
+<p>There is no universal good or bad value, because ATR is in price units and depends on the asset. Divide it by the price to get ATR%, then compare it with the same asset's own history to see whether volatility is high or low.</p>
+
+<h3>What ATR multiple should I use for a stop-loss?</h3>
+<p>Two to three times ATR is the common range. Tighter stops are hit by normal noise more often; wider stops are hit less often but lose more each time, so they need smaller positions for the same risk.</p>
+
+<h3>Does a rising ATR mean the price will go up?</h3>
+<p>No. ATR measures the size of moves, not their direction. It often rises fastest during sell-offs, because falling markets tend to be more volatile than rising ones.</p>
+
+<h3>What period does VantageLedger use for ATR?</h3>
+<p>The chart's ATR uses 14 sessions with Wilder's smoothing by default. Supertrend and Keltner Channels use their own 10-session ATR.</p>

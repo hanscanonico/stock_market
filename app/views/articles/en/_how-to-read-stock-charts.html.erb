@@ -1,0 +1,179 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>Each candlestick packs four prices into one shape: the body runs from the open to the close, and the wicks reach the session's high and low.</li>
+    <li>On April 9, 2025, the S&amp;P 500 drew a textbook bullish candle: it opened near 4,965, closed near 5,457, and gained about 9.5%, its biggest one-day rise since October 2008.</li>
+    <li>Candlestick patterns such as the doji, hammer and engulfing describe a shift in buying and selling pressure; on their own they are weak signals and need trend, level and volume context.</li>
+    <li>Over long histories, use a logarithmic scale: on a linear chart since 1928, the S&amp;P 500's 86% crash of 1929–32 is barely visible.</li>
+    <li>Stock charts are usually adjusted for splits and dividends, so an old close can look far lower than the price printed at the time.</li>
+  </ul>
+</div>
+
+<p>To <strong>read a stock chart</strong>, look at three things in order: the direction of prices over the period you care about, the shape of individual bars or candles (where the price opened, how far it travelled and where it closed), and the volume underneath, which tells you how much conviction was behind each move. Everything else, from trendlines to indicators, builds on those three.</p>
+
+<p>This guide explains each element with a real daily bar from the S&amp;P 500, then covers the settings that quietly change what a chart shows: the timeframe, the price scale and whether prices are adjusted.</p>
+
+<h2>Line, bar and candlestick charts: what's the difference?</h2>
+
+<p>All three chart types plot the same data, they just show more or less of it.</p>
+
+<ul>
+  <li><strong>Line chart</strong>: joins one price per period, almost always the close. It is the cleanest way to see a long-term trend and the best choice when you compare assets or look at decades of history.</li>
+  <li><strong>Bar chart (OHLC)</strong>: a vertical line from the low to the high of each period, with a small tick on the left for the open and on the right for the close.</li>
+  <li><strong>Candlestick chart</strong>: the same four prices, drawn as a thick body between open and close and thin wicks to the high and low. The body is colored (usually green or hollow when the close is above the open, red or filled when it is below), so the session's direction jumps out.</li>
+</ul>
+
+<p>Candlesticks are the default on most trading platforms because they make the battle inside each session visible. Line charts are better for the big picture. VantageLedger's instrument charts plot the daily close as a line or as columns, and list the latest session's open, high, low, close and volume next to the chart.</p>
+
+<h2>Anatomy of a candlestick, with a real example</h2>
+
+<p>A daily candle summarizes one trading session with four numbers: the <strong>open</strong> (first trade), the <strong>high</strong>, the <strong>low</strong> and the <strong>close</strong> (last trade). From those you get:</p>
+
+<ul>
+  <li><strong>The body</strong>: the distance between open and close. A long body means one side dominated the session.</li>
+  <li><strong>The upper wick</strong> (or shadow): from the top of the body to the high. Buyers pushed that far but could not hold it.</li>
+  <li><strong>The lower wick</strong>: from the bottom of the body to the low. Sellers pushed that far and were absorbed.</li>
+</ul>
+
+<p>Take the <%= link_to_instrument "^GSPC", "S&P 500" %> on <strong>Wednesday, April 9, 2025</strong>, the day the United States announced a 90-day pause on most of the new tariffs it had just imposed. From VantageLedger's daily history:</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">S&amp;P 500, April 9, 2025</th>
+        <th scope="col">Level</th>
+        <th scope="col">What it tells you</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Open</th>
+        <td>4,965.28</td>
+        <td>Below the prior close of 4,982.77: the session started weak</td>
+      </tr>
+      <tr>
+        <th scope="row">Low</th>
+        <td>4,948.43</td>
+        <td>Lower wick of about 17 points: little selling below the open</td>
+      </tr>
+      <tr>
+        <th scope="row">High</th>
+        <td>5,481.34</td>
+        <td>Upper wick of about 24 points: buyers held almost all the gain</td>
+      </tr>
+      <tr>
+        <th scope="row">Close</th>
+        <td>5,456.90</td>
+        <td>Body of about 492 points, up 9.5% on the prior close</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The body covers about 92% of the day's 533-point range, so this is close to a <em>marubozu</em>, a candle with almost no wicks, which signals one-sided buying from open to close. It was the S&amp;P 500's largest daily gain since October 2008 and one of its heaviest-volume sessions of the decade.</p>
+
+<p>Note that a candle's color compares the close with that day's open, not with the previous close. A stock can open sharply higher on news, drift down all day and print a red candle while still finishing the day up.</p>
+
+<h2>Common candlestick patterns, and how far to trust them</h2>
+
+<p>Candlestick patterns were popularized in the West by Steve Nison's books in the early 1990s, drawing on Japanese rice-trading tradition. They are descriptions of sentiment, not forecasts. Three are worth knowing:</p>
+
+<h3>Doji</h3>
+<p>Open and close are almost equal, so the body is a thin line, often with wicks on both sides. It shows indecision: neither side won. After a long rally, a doji is a hint that buying is tiring; in a range, it means nothing at all.</p>
+
+<h3>Hammer</h3>
+<p>A small body near the top of the range and a lower wick at least twice the body's length, appearing after a decline. Sellers drove the price down during the session but buyers pushed it back up by the close. The same shape after a rally is called a hanging man and reads as a warning instead.</p>
+
+<h3>Engulfing pattern</h3>
+<p>A candle whose body completely covers the previous candle's body in the opposite direction. The April 9, 2025 candle is a clear bullish engulfing: the day before, the S&amp;P 500 had opened at 5,193.57 and closed lower at 4,982.77, and April 9's body ran from below that close to above that open.</p>
+
+<p>In hindsight, April 8 turned out to be the lowest close of the 2025 sell-off, and the index was back above its February record by late June. But the very next session fell about 3.5%, and plenty of engulfing patterns fail outright. That is the right way to read any pattern: as one piece of evidence that gains weight only when it appears at a clear support level, in the direction of the larger trend, and on heavy volume.</p>
+
+<h2>How to read volume bars</h2>
+
+<p>Volume is usually drawn as vertical bars beneath the price, one per session, often colored like the candle above. Read it relative to its own recent average:</p>
+
+<ul>
+  <li><strong>Rising price, rising volume</strong>: broad participation, the move has support.</li>
+  <li><strong>Rising price, shrinking volume</strong>: fewer buyers are pushing it higher, which often precedes a pause.</li>
+  <li><strong>Breakouts</strong> through resistance on well-above-average volume are more trustworthy than quiet ones.</li>
+  <li><strong>Volume spikes after long declines</strong> can mark forced selling and exhaustion, though you only know for sure afterwards.</li>
+</ul>
+
+<p>Single stocks such as <%= link_to_instrument "AAPL", "Apple" %> or <%= link_to_instrument "MSFT", "Microsoft" %> have the most meaningful volume. For an index, volume is an aggregate of its members and is better used for broad comparisons. Indicators like On-Balance Volume and the Money Flow Index turn volume into trend lines; see <%= link_to_article "volume-indicators-obv-mfi-cmf" %>.</p>
+
+<h2>Timeframes: what does each bar represent?</h2>
+
+<p>Each bar or candle covers one period: a minute, an hour, a day, a week or a month. The choice changes the picture. A stock in a steady weekly uptrend can show several sharp red daily candles, and a day trader's five-minute chart is mostly noise to a long-term investor.</p>
+
+<ul>
+  <li><strong>Daily bars</strong>: the standard for swing trading and most indicator settings (a 14-day RSI, a 200-day average).</li>
+  <li><strong>Weekly and monthly bars</strong>: filter out noise and show the trends long-term investors care about.</li>
+  <li><strong>Intraday bars</strong>: for active traders; many more signals, most of them meaningless after costs.</li>
+</ul>
+
+<p>VantageLedger works on daily data: every bar is one trading session, and every indicator is computed on daily closes (or daily highs, lows and volume where the formula needs them). Crypto trades every day of the week, so a crypto chart has about 365 bars a year against roughly 252 for a stock.</p>
+
+<h2>Linear vs. logarithmic scale</h2>
+
+<p>On a <strong>linear</strong> scale, every point on the vertical axis is the same distance apart: the move from 100 to 200 looks the same height as the move from 7,000 to 7,100. On a <strong>logarithmic</strong> scale, equal distances represent equal percentage changes: 10 to 100 takes the same height as 1,000 to 10,000, because both are tenfold.</p>
+
+<p>The difference is dramatic over long histories. VantageLedger's S&amp;P 500 history starts at 17.66 on December 30, 1927. From its September 1929 peak (31.86) to its June 1932 low (4.40), the index lost about 86%, one of the worst crashes on record, yet that is a drop of only about 27 points, smaller than an ordinary quiet day when the index trades in the thousands. On a linear chart since 1928, the Great Crash is a flat line along the bottom; on a log chart it is the deepest valley on the page.</p>
+
+<p>The table below shows the index's trailing price returns over windows from 1 to 50 years. Over the longer windows the index multiplied many times over, which is exactly the kind of history a linear scale distorts.</p>
+
+<%= article_trailing_returns "^GSPC", years: [1, 5, 10, 20, 30, 50] %>
+
+<p>Rule of thumb: use a log scale for any chart covering more than a few years, or whenever the price has multiplied several times; use a linear scale for short windows where the difference is negligible. VantageLedger's chart uses a linear scale, so over long periods compare percentage changes, as in the table above, rather than the height of the moves. Also note that its S&amp;P 500 history before 1970 records only the daily close, with no open, high or low, so no candlestick chart of those decades is possible.</p>
+
+<h2>Adjusted vs. unadjusted prices: splits and dividends</h2>
+
+<p>When a company splits its stock, each share is divided into several and the price falls in proportion. Nothing about the company's value changes, but an unadjusted chart would show a cliff. Charting services therefore <strong>adjust</strong> history: they divide all earlier prices by the split ratio so the series is continuous.</p>
+
+<p>Apple is the classic case. It split <strong>7-for-1 effective June 9, 2014</strong>, when the stock traded around $645, and <strong>4-for-1 effective August 31, 2020</strong>, when it was just under $500. Together, one 2013 share became 28. In an adjusted history such as VantageLedger's, Apple's close on June 6, 2014 appears around $20, a bit below the $23 you get by dividing $645 by 28, because the series is also adjusted for the dividends paid since.</p>
+
+<p>Two consequences matter when you read charts:</p>
+
+<ul>
+  <li><strong>Old adjusted prices are not the prices people actually paid.</strong> Check an old newspaper quote and it will not match.</li>
+  <li><strong>Adjusted series give the right percentage returns</strong>, which is what charts, indicators and backtests need. Without adjustment, a split would look like a crash and trigger false signals.</li>
+</ul>
+
+<p>Index levels such as the S&amp;P 500 are not adjusted for dividends; that is why a separate total-return index exists. The <%= link_to_article "sp-500-historical-returns" %> page explains the gap.</p>
+
+<h2>What are Heikin Ashi candles?</h2>
+
+<p><strong>Heikin Ashi</strong> ("average bar" in Japanese) is a smoothed candle calculated from averages rather than raw prices:</p>
+
+<p class="article-formula">HA close = (open + high + low + close) ÷ 4<br>HA open = (previous HA open + previous HA close) ÷ 2</p>
+
+<p>The HA high and low are the highest and lowest of the real high or low and the HA open and close. Because each candle depends on the one before, Heikin Ashi charts show long runs of same-colored candles in trends, which makes the direction easy to see and reduces noise. The trade-off is lag and the loss of the true open and close: an HA candle's "close" is not a price anyone traded at, so never use it to place orders. On VantageLedger, the Heikin-Ashi overlay draws the HA close as a smoothed line on top of the price chart.</p>
+
+<h2>Reading a chart step by step</h2>
+
+<ol>
+  <li>Set the range and scale: several years, on a log scale if the price has moved a lot.</li>
+  <li>Find the trend: higher highs and higher lows, or the reverse. A 50- or 200-day moving average helps; see the <%= link_to_article "moving-averages-sma-vs-ema", "guide to moving averages" %>.</li>
+  <li>Mark the obvious support and resistance zones.</li>
+  <li>Zoom in on the latest candles: long bodies or long wicks near those zones?</li>
+  <li>Check whether volume confirms the recent move.</li>
+</ol>
+
+<p>The full process, with indicators and risk management, is in <%= link_to_article "technical-analysis-for-beginners" %>.</p>
+
+<p class="article-cta"><%= link_to "Read the S&P 500 chart", instrument_path("^GSPC"), class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>What do green and red candles mean?</h3>
+<p>A green (or hollow) candle closed above its open; a red (or filled) candle closed below its open. The color compares the close with the same session's open, not with the previous day's close.</p>
+
+<h3>Are candlestick patterns reliable?</h3>
+<p>Not on their own. A pattern describes who won one or two sessions; it is more meaningful at a clear support or resistance level, in the direction of the main trend and on heavy volume.</p>
+
+<h3>Should I use a log or linear scale?</h3>
+<p>Use a logarithmic scale for long periods or assets that have multiplied in price, because it shows percentage moves at their true size. For a few weeks or months, the two scales look almost the same.</p>
+
+<h3>Why does an old stock price on the chart not match the historical price?</h3>
+<p>Because the history is adjusted for splits and usually dividends. Apple's 2014 and 2020 splits mean its old prices are shown divided by about 28.</p>

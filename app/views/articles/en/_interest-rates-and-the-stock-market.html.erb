@@ -1,0 +1,151 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>Higher interest rates lower the present value of future profits, raise companies' borrowing costs and make bonds a stronger competitor for investors' money, which is why rising rates usually pressure stock valuations.</li>
+    <li>The Federal Reserve sets only the overnight policy rate; the 10-year Treasury yield that matters most for valuations is set by the bond market.</li>
+    <li>In 2022 the 10-year yield climbed from about 1.5% to above 4%, the S&amp;P 500 fell about 25% from its January peak to its October low, and the long-bond ETF TLT lost about 31% over the year.</li>
+    <li>Long-duration growth stocks are the most rate-sensitive; banks and utilities react in more mixed ways.</li>
+    <li>The link is not mechanical: from mid-2004 to mid-2006 the Fed raised its rate from 1% to 5.25% and the S&amp;P 500 still rose.</li>
+  </ul>
+</div>
+
+<p><strong>Interest rates affect the stock market</strong> through three channels: they change what future profits are worth today, what companies pay to borrow, and how attractive bonds and cash look next to stocks. When rates rise sharply and unexpectedly, stock prices usually fall, with the most expensive growth stocks hit hardest. When rates fall, the reverse tends to happen.</p>
+
+<p>That is the textbook answer, and 2022 showed it in action. But rates also rise when the economy is booming and profits are growing, and in those periods stocks often rise with them. Understanding why rates are moving matters as much as the direction.</p>
+
+<h2>Why do interest rates matter for stock prices?</h2>
+
+<h3>1. Discount rates: the value of future profits</h3>
+
+<p>A share is a claim on a company's future cash flows. To value cash that arrives years from now, investors discount it back to today using a rate that starts from the risk-free Treasury yield and adds a premium for risk. Raise the discount rate and the present value falls.</p>
+
+<p>A simple example: $100 received in ten years is worth $100 ÷ 1.02<sup>10</sup> ≈ $82 today at a 2% discount rate, but only $100 ÷ 1.05<sup>10</sup> ≈ $61 at 5%. Nothing about the company changed, yet the value of that future payment fell by about a quarter.</p>
+
+<p>The classic dividend discount model makes the same point for a whole stock:</p>
+
+<p class="article-formula">Price = Next year's dividend ÷ (Required return − Growth rate)</p>
+
+<p>A company paying $4 next year, growing 4% a year, with investors requiring 8%, is worth $4 ÷ (0.08 − 0.04) = $100. If higher bond yields push the required return to 9%, the same company is worth $4 ÷ 0.05 = $80, a 20% drop with no change in the business.</p>
+
+<h3>2. Borrowing costs</h3>
+
+<p>Companies with debt pay more interest when they refinance at higher rates, which eats into profits. Consumers face higher mortgage, car-loan and credit-card rates, so they spend less. Housing, autos and small companies that rely on bank credit feel this first.</p>
+
+<h3>3. Bonds and cash as competition</h3>
+
+<p>When a 3-month Treasury bill yields close to zero, investors have little choice but to take risk to earn anything. When it yields 5%, cash becomes a real alternative. A common comparison is the stock market's <strong>earnings yield</strong> (earnings divided by price, the inverse of the P/E ratio) against the 10-year Treasury yield: the narrower the gap, the less extra return stocks offer for their extra risk.</p>
+
+<h2>The Fed's policy rate vs market yields</h2>
+
+<p>"Rates" means two different things, and mixing them up causes confusion.</p>
+
+<ul>
+  <li><strong>The federal funds rate</strong> is the overnight rate the Federal Reserve targets through its policy decisions. It anchors short-term rates such as the 3-month Treasury bill yield (<%= link_to_instrument "^IRX", "^IRX" %>), which tracks expected Fed policy closely.</li>
+  <li><strong>The 10-year Treasury yield</strong> (<%= link_to_instrument "^TNX", "^TNX" %>) is set every day by buyers and sellers in the bond market. It reflects expected short rates over the next decade, expected inflation and a term premium for tying money up. Mortgage rates and stock valuations key off this one.</li>
+</ul>
+
+<p>The two usually move in the same direction but not always together. The Fed can cut its rate while long yields rise, if investors worry about inflation or government borrowing. The <%= link_to_article "treasury-yields-and-the-yield-curve", "guide to Treasury yields and the yield curve" %> explains how the different maturities relate.</p>
+
+<h2>Today's Treasury yields</h2>
+
+<p>The table below shows the latest 3-month and 10-year Treasury yields, where they stood a year earlier and their 52-week ranges.</p>
+
+<%= article_snapshot "^IRX", "^TNX", unit: :percent %>
+
+<p>Compare the two lines. When the 3-month yield sits above the 10-year, the yield curve is inverted, which usually means the bond market expects the Fed to cut rates in the future.</p>
+
+<h2>Case study: what rising rates did in 2022</h2>
+
+<p>2022 was the sharpest rate shock in four decades. With inflation at its highest since the early 1980s, the Fed raised its target from near zero in March 2022 and kept going until July 2023, eleven increases totaling 5.25 percentage points. Here is what VantageLedger's daily closes show:</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Series</th>
+        <th scope="col">End of 2021</th>
+        <th scope="col">Late 2022</th>
+        <th scope="col">Change</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">3-month T-bill yield (^IRX)</th><td>0.03%</td><td>4.26% (Dec 30)</td><td>+4.2 points</td></tr>
+      <tr><th scope="row">10-year Treasury yield (^TNX)</th><td>1.51%</td><td>4.23% (Oct 24)</td><td>+2.7 points</td></tr>
+      <tr><th scope="row">S&amp;P 500, peak to low (^GSPC)</th><td>4,797 (Jan 3)</td><td>3,577 (Oct 12)</td><td>−25%</td></tr>
+      <tr><th scope="row">Nasdaq 100, calendar 2022 (^NDX)</th><td>16,320</td><td>10,940 (Dec 30)</td><td>−33%</td></tr>
+      <tr><th scope="row">20+ year Treasury ETF, calendar 2022 (TLT)</th><td colspan="2">Including interest payments</td><td>−31%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Two things made 2022 unusual. First, the growth-heavy Nasdaq 100 fell further than the broad market, as the discount-rate math predicts for companies whose profits lie far in the future. Second, bonds fell alongside stocks. The <%= link_to_instrument "TLT", "iShares 20+ Year Treasury Bond ETF (TLT)" %> lost about 31% even counting its interest payments, so the usual cushion in a 60/40 portfolio failed when it was needed. For context on that bear market, see <%= link_to_article "bull-vs-bear-market" %>.</p>
+
+<p>The episode also ran in reverse. When the 10-year yield fell from near 5% in mid-October 2023 to about 3.9% at year-end, the S&amp;P 500 rose roughly 16% from its October 27 close and TLT about 18%, including interest.</p>
+
+<h2>Which sectors are most sensitive to interest rates?</h2>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Sector</th>
+        <th scope="col">Typical reaction to rising rates</th>
+        <th scope="col">2022, with dividends</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Long-duration growth (tech)</th><td>Hit hardest: value depends on distant profits</td><td>XLK about −28%</td></tr>
+      <tr><th scope="row">Financials</th><td>Mixed: wider lending margins, but credit losses and bond losses</td><td>XLF about −11%</td></tr>
+      <tr><th scope="row">Utilities</th><td>Usually hurt as "bond proxies", but defensive in recessions</td><td>XLU about +1%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Growth stocks</h3>
+<p>A young company whose profits are mostly expected ten or twenty years out behaves like a very long bond: small changes in the discount rate produce large changes in its value. In the dividend-model example above, a stock growing 6% a year with an 8% required return is worth 50 times its dividend; push the required return to 9% and it is worth about 33 times, a one-third fall.</p>
+
+<h3>Financials</h3>
+<p>Banks can earn more on loans when rates rise, especially if long rates rise faster than deposit rates. But a sharp rise also inflicts losses on the bonds banks hold and can slow loan demand. The <%= link_to_instrument "XLF", "Financial Select Sector SPDR (XLF)" %> fell about 11% in 2022 with dividends, against roughly 18% for the S&amp;P 500 on the same basis, and in March 2023 unrealized bond losses helped topple Silicon Valley Bank.</p>
+
+<h3>Utilities</h3>
+<p>Utilities pay high, stable dividends and carry heavy debt, so investors often treat them as bond substitutes that suffer when yields rise. In 2022, though, the <%= link_to_instrument "XLU", "Utilities Select Sector SPDR (XLU)" %> ended slightly positive, because its steady earnings looked attractive while the rest of the market fell. Sector behavior depends on the whole environment, not on rates alone.</p>
+
+<h2>Why the relationship is not mechanical</h2>
+
+<p>If rising rates always sank stocks, investing would be easy. They do not, because rates often rise for good reasons.</p>
+
+<ul>
+  <li><strong>Booms push rates up.</strong> From June 2004 to June 2006 the Fed raised its target from 1% to 5.25% in seventeen steps, and the S&amp;P 500 still gained about 12% in price. Strong growth lifted profits faster than higher rates hurt valuations.</li>
+  <li><strong>Recoveries push yields up.</strong> From about 0.5% in August 2020, the 10-year yield roughly tripled to about 1.5% by the end of 2021, while the S&amp;P 500 rose about 44% over the same stretch.</li>
+  <li><strong>Falling rates can be bad news.</strong> Yields often collapse when a recession looms, and stocks fall anyway because earnings are about to drop.</li>
+</ul>
+
+<p>What hurts stocks most is a rise in rates driven by inflation rather than growth, especially when it is faster than investors expected. Level matters less than surprise.</p>
+
+<h2>What it means for your portfolio</h2>
+
+<p>Rates are one of the few macro forces with a clear transmission path to valuations, but timing them is as hard as timing the market itself. A few durable lessons:</p>
+
+<ul>
+  <li><strong>Know your duration.</strong> Long-term bond funds and high-valuation growth stocks both carry heavy rate risk. Owning both does not diversify that risk away, as 2022 showed.</li>
+  <li><strong>Cash yields change the math.</strong> When T-bills pay several percent, holding cash for near-term spending needs is no longer a drag.</li>
+  <li><strong>Diversify across drivers.</strong> Assets that respond differently to inflation, such as gold, can help; see <%= link_to_article "gold-vs-stocks" %>.</li>
+</ul>
+
+<p>You can follow the yields themselves on VantageLedger alongside any stock or ETF, overlay them on the same chart, and browse every series under <%= link_to "interest rates", instruments_path(category: "interest_rate") %>.</p>
+
+<p class="article-cta"><%= link_to "Chart the 10-year Treasury yield", instrument_path("^TNX"), class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>Do higher interest rates always make stocks fall?</h3>
+<p>No. Rates that rise because the economy is strong often coincide with rising stocks, as in 2004–06. The damage comes when rates rise quickly because of inflation, as in 2022.</p>
+
+<h3>Which stocks benefit from rising interest rates?</h3>
+<p>Banks and insurers can earn more on their lending and float, and companies with net cash earn more on their deposits. Those benefits are often outweighed by slower growth and bond losses, so even financials fell in 2022.</p>
+
+<h3>Does the Fed control mortgage rates and the 10-year yield?</h3>
+<p>Only indirectly. The Fed sets the overnight rate; the 10-year yield, which mortgage rates follow, is set by the bond market's expectations for growth, inflation and future Fed policy.</p>
+
+<h3>Why did bonds and stocks fall together in 2022?</h3>
+<p>Both were priced for very low rates. When inflation forced yields up, bond prices fell mechanically and stock valuations fell with them, so the usual negative correlation between the two broke down.</p>

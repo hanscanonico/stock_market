@@ -1,0 +1,116 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>The Nasdaq 100 has beaten the S&amp;P 500 over most long windows since the mid-1980s, mainly because it is concentrated in the technology companies that grew fastest.</li>
+    <li>That premium came with far deeper crashes: from its March 2000 peak to its October 2002 low, the Nasdaq 100 lost about 83% and needed more than 15 years, until November 2015, to close above its old record.</li>
+    <li>It also fell about 54% in 2007–08 and about 36% between November 2021 and December 2022, against roughly 25% for the S&amp;P 500 in 2022.</li>
+    <li>Its best calendar year was 1999 (+102%) and its worst was 2008 (−42%), a range no broad index comes close to.</li>
+  </ul>
+</div>
+
+<p>The <strong>Nasdaq 100's historical returns</strong> are the best record we have of what a concentrated bet on large technology companies has paid, and what it has cost. Since its launch in 1985 the index has grown much faster than the S&amp;P 500, but it has also suffered the deepest crash of any major US index in the modern era.</p>
+
+<p>The tables on this page are computed from VantageLedger's daily closes and update as new data arrives. The prose sticks to dated, historical facts, so read the tables for the latest figures.</p>
+
+<h2>What is the Nasdaq 100?</h2>
+
+<p>The <%= link_to_instrument "^NDX", "Nasdaq 100" %> (ticker ^NDX) holds the 100 largest <strong>non-financial</strong> companies listed on the Nasdaq Stock Market. Banks, insurers and other financial firms are excluded by rule. Foreign companies listed on Nasdaq can qualify, which is why a few non-US names sit alongside the American giants. The index was launched in January 1985 and is reconstituted once a year, in December.</p>
+
+<p>It uses a <strong>modified market-capitalization weighting</strong>. Bigger companies count for more, as in the S&amp;P 500, but caps stop the largest names from taking over completely. Under the rules in force in recent years, no single company may exceed 24% of the index, and companies weighing more than 4.5% each may not exceed 48% combined. When those limits are breached, Nasdaq rebalances. It did exactly that in a special rebalance in July 2023, after a handful of mega-caps had grown past the 48% ceiling.</p>
+
+<h3>Nasdaq 100 vs Nasdaq Composite</h3>
+
+<p>The two are often confused in headlines. The <%= link_to_instrument "^IXIC", "Nasdaq Composite" %> (^IXIC) includes essentially every common stock listed on Nasdaq, several thousand of them, financials included. The Nasdaq 100 is its large-cap, non-financial core. Because both are cap-weighted, the same giants dominate each, and they tend to move together: the Composite fell about 78% from its March 2000 record to its October 2002 low and regained that record in April 2015.</p>
+
+<p>When someone says "the Nasdaq fell 3% today", they usually mean the Composite. When someone invests in "the Nasdaq", they almost always buy a Nasdaq 100 fund. For a wider tour of how indexes differ, see <%= link_to_article "stock-market-indexes-explained" %>.</p>
+
+<h2>Nasdaq 100 returns over 1 to 30 years, compared with the S&amp;P 500</h2>
+
+<p>The table below shows the annualized return (the steady yearly rate that produces the same result) and the total change of the Nasdaq 100 and the S&amp;P 500 price index, both to the latest close. Both are price indexes, so the comparison is like for like: neither includes dividends.</p>
+
+<%= article_trailing_returns "^NDX", "^GSPC", years: [1, 3, 5, 10, 20, 30] %>
+
+<p>Over most windows the Nasdaq 100 comes out ahead, often by several points a year. That gap compounds into very different end results over two or three decades. Keep three caveats in mind:</p>
+
+<ol>
+  <li><strong>The start date matters enormously.</strong> A window that begins in early 2000 looks very different from one that begins in 2003 or 2009. Trailing returns move as the window slides.</li>
+  <li><strong>Dividends favor the S&amp;P 500 slightly.</strong> The Nasdaq 100 yields less than the S&amp;P 500, so a total-return comparison narrows the gap a little, without changing its direction over the long windows.</li>
+  <li><strong>The winners were not known in advance.</strong> The premium came from a small group of companies that became the largest in the world. A sector index built on the same idea in another era could have done far worse.</li>
+</ol>
+
+<h2>Nasdaq 100 returns by year since 1986</h2>
+
+<p>The grid below lists the price change of the Nasdaq 100 for every calendar year since 1986, its first full year, plus the current year to date.</p>
+
+<%= article_calendar_returns "^NDX", from_year: 1986 %>
+
+<p>The range is extreme. The index gained about 85% in 1998 and 102% in 1999, then lost 37%, 33% and 38% in the three years that followed. In 2008 it fell about 42%, in 2022 about 33%. Yet the strong years have outnumbered the weak ones by a wide margin, and several of the best years, such as 2003, 2009 and 2023, came right after the worst. An investor who sold after a terrible year often missed the rebound that followed.</p>
+
+<h2>The dot-com crash: an 83% loss and a 15-year wait</h2>
+
+<p>No episode defines the Nasdaq 100 more than 2000–2002. Through the late 1990s, investors bid up internet, telecom and software stocks on the expectation of endless growth, often for companies with little or no profit. The index closed at a record of about 4,705 on March 27, 2000.</p>
+
+<p>What followed was a slow, grinding collapse rather than a single crash day. Rising interest rates, failed business models and accounting scandals took the index down to about 805 on October 7, 2002, a loss of roughly 83%. Someone who invested $10,000 at the peak was left with about $1,700.</p>
+
+<div class="article-callout">
+  <p><strong>The arithmetic of a deep loss.</strong> After an 83% fall, the index needed to gain almost 500% just to get back to even. The Nasdaq 100 first closed above its March 2000 record on November 3, 2015, more than 15 and a half years later.</p>
+</div>
+
+<p>That long wait is the strongest argument against treating past Nasdaq 100 returns as a promise. Investors who bought steadily through the 2000s, rather than all at once at the top, fared far better, because they kept buying at depressed prices. You can test that with the simulator below.</p>
+
+<p class="article-cta"><%= link_to "Simulate monthly investing in the Nasdaq 100 from 2000", article_simulation_path("^NDX", amount: 200, start_date: "2000-03-01", compare_with: "^GSPC"), class: "btn btn-primary" %></p>
+
+<h2>Every Nasdaq 100 bear market since 1985</h2>
+
+<p>The table below lists every decline of 20% or more from a record close since the index's data begins in 1985, with the bottom and the first day it closed back at the old peak.</p>
+
+<%= article_drawdowns "^NDX", since: "1985-10-01", threshold: 20 %>
+
+<p>Two episodes do not appear as separate rows because they happened while the index was still below its 2000 record:</p>
+
+<ul>
+  <li><strong>The 2008 financial crisis.</strong> From its October 31, 2007 high to its November 20, 2008 low, the Nasdaq 100 fell about 54%, a loss on top of an index that had never recovered from 2000. That was actually a little less than the S&amp;P 500's 57% decline over its own 2007–09 bear market.</li>
+  <li><strong>The 2001–02 leg of the dot-com bust</strong> is part of the single 83% episode in the table.</li>
+</ul>
+
+<p>The most recent full bear market ran from a record on November 19, 2021 to a low on December 28, 2022, a decline of about 36% as inflation and fast-rising interest rates hit the valuations of growth companies hardest. It was back at its record by December 15, 2023. The S&amp;P 500's own bear market in 2022 was about 25%. For how these declines compare across markets and decades, read <%= link_to_article "stock-market-crashes-history" %>.</p>
+
+<h2>Why the Nasdaq 100 is so concentrated in tech</h2>
+
+<p>The index is not officially a technology index, but its rules push it that way. Excluding financials removes the sector that weighs most in many other indexes. Nasdaq has long been the listing venue of choice for technology companies. And cap weighting gives the most to whoever has grown largest, which in recent decades has meant <%= link_to_instrument "AAPL", "Apple" %>, <%= link_to_instrument "MSFT", "Microsoft" %>, <%= link_to_instrument "NVDA", "Nvidia" %>, <%= link_to_instrument "AMZN", "Amazon" %> and a few other platform companies.</p>
+
+<p>The result is an index where the top ten holdings have recently made up around half of the total. That cuts both ways:</p>
+
+<ul>
+  <li><strong>Upside:</strong> you own the companies that have driven most of the US market's growth, in larger doses than the S&amp;P 500 gives you.</li>
+  <li><strong>Downside:</strong> the same handful of businesses, exposed to the same interest-rate, regulatory and competitive risks, decide most of your return. When growth stocks fall out of favor, as in 2000 and 2022, the whole index falls together.</li>
+</ul>
+
+<p>Because the S&amp;P 500 already holds all of these giants, someone who owns both funds owns them twice. Check the overlap before adding the Nasdaq 100 on top of a broad index, and see <%= link_to_article "asset-allocation-diversification" %> for how concentration affects risk.</p>
+
+<h2>How to invest in the Nasdaq 100</h2>
+
+<p>As with any index, you buy a fund that tracks it rather than the index itself.</p>
+
+<ul>
+  <li><strong><%= link_to_instrument "QQQ", "Invesco QQQ Trust (QQQ)" %></strong> launched in March 1999 and is one of the most traded ETFs in the world, with an expense ratio around 0.20% a year. Invesco also offers a lower-cost version, QQQM, aimed at buy-and-hold investors.</li>
+  <li>Investors outside the US often use a UCITS version listed in Europe, such as the <%= link_to_instrument "EQQQ.L", "Invesco EQQQ Nasdaq-100 UCITS ETF (EQQQ.L)" %> in London.</li>
+</ul>
+
+<p>A Nasdaq 100 fund is a reasonable choice if you deliberately want more weight in large growth companies and can live with drawdowns of 35% to 80%. It is a poor substitute for a diversified core holding: it has no financials, few small companies and no international diversification. If you are new to funds, start with <%= link_to_article "what-is-an-etf" %>. Leveraged Nasdaq 100 funds that aim for two or three times the daily move exist too; held through a 2000 or 2022-style decline, they can lose almost everything.</p>
+
+<p>To compare the Nasdaq 100 with the S&amp;P 500 over a period of your choice, open the <%= link_to_instrument "^NDX", "Nasdaq 100 chart" %> and add the S&amp;P 500 as a comparison. For the broad market's own record, see <%= link_to_article "sp-500-historical-returns" %>.</p>
+
+<h2>FAQ</h2>
+
+<h3>What is the average annual return of the Nasdaq 100?</h3>
+<p>It depends heavily on the window. Over the past 20 and 30 years the price index has compounded at double-digit rates, ahead of the S&amp;P 500; the trailing table above shows the exact figures to the latest close.</p>
+
+<h3>How long did the Nasdaq take to recover from the dot-com crash?</h3>
+<p>The Nasdaq 100 peaked on March 27, 2000 and first closed above that level on November 3, 2015, more than 15 years later. The Nasdaq Composite regained its own March 2000 record in April 2015.</p>
+
+<h3>Is the Nasdaq 100 riskier than the S&amp;P 500?</h3>
+<p>Yes, historically. It holds fewer companies in one broad sector, and its worst declines were far deeper: about 83% in 2000–02 against about 49% for the S&amp;P 500, and about 36% in 2022 against about 25%. It did fall less than the S&amp;P 500 in the 2020 Covid crash, about 28% against about 34%, and slightly less in 2007–09.</p>
+
+<h3>Does the Nasdaq 100 include dividends?</h3>
+<p>The ^NDX index is a price index and does not. A fund such as QQQ pays out the dividends it receives, but the yield is lower than the S&amp;P 500's because many large tech companies pay small dividends or none.</p>

@@ -1,0 +1,150 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>The MACD line is the 12-day EMA minus the 26-day EMA; the signal line is a 9-day EMA of the MACD line; the histogram is the gap between the two.</li>
+    <li>A MACD line crossing above its signal line means short-term momentum is improving, and a cross of the zero line means the 12-day average has moved above or below the 26-day average.</li>
+    <li>On the S&amp;P 500 from 1990 to 2025, the MACD crossed its signal line 770 times, about 11 bullish and 11 bearish crosses a year, and 54% of bullish crosses were reversed within ten sessions.</li>
+    <li>Over that period, the 20-day returns after a bullish cross were no better than after an average day; crosses below the zero line did somewhat better than crosses above it.</li>
+    <li>PPO is the same indicator expressed in percent, which makes it comparable across assets and across decades.</li>
+  </ul>
+</div>
+
+<p>The <strong>MACD indicator</strong> (Moving Average Convergence Divergence) shows the relationship between two exponential moving averages of price. When the faster average pulls away from the slower one, momentum is building in that direction; when the two converge, the move is losing steam. Gerald Appel developed it in the late 1970s, and it remains one of the most popular indicators because it mixes trend and momentum in one pane.</p>
+
+<p>It is drawn as three elements: the MACD line, a signal line and a histogram. Each tells you something slightly different, and each produces plenty of false signals when a market moves sideways. This guide explains how to read all three, using real S&amp;P 500 numbers, and what history says about the classic crossover signal.</p>
+
+<h2>How is the MACD calculated?</h2>
+
+<p>MACD is built from <strong>exponential moving averages</strong> (EMAs), which give more weight to recent closes than a simple average does. If the distinction is new to you, read <%= link_to_article "moving-averages-sma-vs-ema" %> first.</p>
+
+<p class="article-formula">EMA<sub>today</sub> = close × k + EMA<sub>yesterday</sub> × (1 − k), where k = 2 ÷ (N + 1)<br>MACD line = EMA(12) − EMA(26)<br>Signal line = EMA(9) of the MACD line<br>Histogram = MACD line − signal line</p>
+
+<p>For the 12-day EMA, k is 2 ÷ 13, about 0.154; for the 26-day EMA it is 2 ÷ 27, about 0.074. VantageLedger starts each EMA from the simple average of its first N closes and then applies the formula day by day, which is the standard approach.</p>
+
+<p>The MACD line is measured in the asset's own units: points for an index, dollars for a stock. A MACD of −85 on the S&amp;P 500 and one of −3.7 on Microsoft cannot be compared directly, which is why the percentage version, PPO, exists.</p>
+
+<h2>A worked MACD example: the S&amp;P 500 in April 2025</h2>
+
+<p>On April 24, 2025, the <%= link_to_instrument "^GSPC", "S&P 500" %> closed at 5,484.77, recovering from the tariff sell-off earlier that month. VantageLedger's chart gives these values for that close:</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">Component (April 24, 2025)</th><th scope="col">Value</th><th scope="col">How it is obtained</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">12-day EMA</th><td>5,352.23</td><td>Exponential average of closes</td></tr>
+      <tr><th scope="row">26-day EMA</th><td>5,437.83</td><td>Exponential average of closes</td></tr>
+      <tr><th scope="row">MACD line</th><td>−85.60</td><td>5,352.23 − 5,437.83</td></tr>
+      <tr><th scope="row">Signal line</th><td>−113.31</td><td>9-day EMA of the MACD line</td></tr>
+      <tr><th scope="row">Histogram</th><td>+27.71</td><td>−85.60 − (−113.31)</td></tr>
+      <tr><th scope="row">PPO</th><td>−1.57%</td><td>−85.60 ÷ 5,437.83 × 100</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Reading it: the MACD line was still negative, so the 12-day average sat below the 26-day average and the medium-term picture was still weak. But the MACD line was above its signal line and the histogram was positive and growing, so short-term momentum had turned up.</p>
+
+<p>The days around it show how the components move. The MACD line bottomed at −172.8 on April 8, the same day as the index's closing low of 4,982.77. The histogram then shrank every day, from −64.5 to −2.2 by April 14, before the MACD crossed above its signal line on April 15. It dipped back below on April 21, crossed up again on April 22, and the MACD line finally crossed above zero on May 2.</p>
+
+<h2>How to read MACD signals</h2>
+
+<h3>Signal-line crossovers</h3>
+
+<p>When the MACD line crosses <strong>above</strong> the signal line, it is a bullish crossover: the gap between the two EMAs has risen above its own 9-day average. A cross <strong>below</strong> is bearish. These are the most common MACD signals and the most prone to noise, as the April 2025 back-and-forth shows.</p>
+
+<h3>Zero-line crossovers</h3>
+
+<p>When the MACD line crosses zero, the 12-day EMA has crossed the 26-day EMA. This is a slower, trend-type signal. Many traders only take bullish signal-line crosses while the MACD is above zero, or treat a cross below zero as a sign the trend has turned.</p>
+
+<h3>The histogram</h3>
+
+<p>Thomas Aspray added the histogram in 1986 to make crossovers easier to anticipate. Its bars show the distance between MACD and signal. Shrinking bars mean momentum is fading even if the trend has not changed, so the histogram often turns before a crossover happens, as it did through mid-April 2025.</p>
+
+<h3>Divergences</h3>
+
+<p>A <strong>bearish divergence</strong> occurs when price makes a higher high but the MACD makes a lower high; a <strong>bullish divergence</strong> when price makes a lower low but the MACD makes a higher low. As with the <%= link_to_article "rsi-indicator", "RSI" %>, divergences can persist for months in a strong trend, so they work best as a warning combined with a price signal, such as a break of a recent low.</p>
+
+<h2>Do MACD crossovers work? 36 years of S&amp;P 500 data</h2>
+
+<p>We tested the textbook signal on VantageLedger's daily price history of the S&amp;P 500 price index (dividends excluded).</p>
+
+<p><strong>Method.</strong> MACD(12, 26, 9) computed with the same calculator our charts use, warmed up from 1985. Sample: every session from January 2, 1990 to December 31, 2025 (9,067 sessions). A bullish cross is a close where the MACD line is above the signal line after being at or below it the previous close; a bearish cross is the reverse. For each cross we measured the index's price change over the next 20 and 60 trading days and compared it with all days.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">S&amp;P 500, 1990–2025</th><th scope="col">Cases</th><th scope="col">Median, 20 days</th><th scope="col">Higher after 20 days</th><th scope="col">Median, 60 days</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">All sessions</th><td>9,067</td><td>+1.2%</td><td>64%</td><td>+3.0%</td></tr>
+      <tr><th scope="row">Bullish cross, any</th><td>385</td><td>+1.4%</td><td>63%</td><td>+2.6%</td></tr>
+      <tr><th scope="row">Bullish cross below zero</th><td>165</td><td>+2.2%</td><td>69%</td><td>+2.6%</td></tr>
+      <tr><th scope="row">Bullish cross above zero</th><td>220</td><td>+0.9%</td><td>58%</td><td>+2.6%</td></tr>
+      <tr><th scope="row">Bearish cross</th><td>385</td><td>+1.1%</td><td>59%</td><td>+3.1%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The results are sobering. Signal-line crosses came about 11 times a year in each direction, and 208 of the 385 bullish crosses (54%) were undone by a bearish cross within ten sessions. Returns after a bullish cross were indistinguishable from returns after any other day, and the index rose more often than not even after bearish crosses, as it did on most days.</p>
+
+<p>One detail matches the textbook: bullish crosses that happened while the MACD was below zero, usually after a decline, were followed by better 20-day returns than those that happened above zero. The difference fades by 60 days.</p>
+
+<p>We also checked a simple rule: hold the index only while the MACD is above its signal line, switching at the close of the day the cross appears, with no trading costs and no interest on cash. From 1990 to 2025 it multiplied money by about 2.9 while buy-and-hold multiplied it by about 19, because it sat out roughly half the days and missed many of the strongest rebounds. Acting one session later, at the next close, cut the result to about 1.9.</p>
+
+<div class="article-callout">
+  <p><strong>Limits of this test.</strong> It covers one index in a long bull market, ignores dividends and costs, and the 20- and 60-day windows overlap. It says nothing about a single stock or about MACD used with other filters, and it implies no forecasting power.</p>
+</div>
+
+<h2>Why MACD gives false signals in a range</h2>
+
+<p>MACD is built from moving averages, so it lags price and works best when a market trends. In a sideways range the two EMAs wind around each other, the MACD hovers near zero and crosses its signal line every few days. Each cross looks like a signal; most are noise.</p>
+
+<p>Practical ways traders cut the noise:</p>
+
+<ul>
+  <li>Check the trend first with a longer filter, such as price above its 200-day average or a <%= link_to_article "golden-cross-death-cross", "50/200-day golden cross" %>.</li>
+  <li>Ignore crosses that happen very close to zero, where the two EMAs are almost equal.</li>
+  <li>Use weekly charts for investing decisions; weekly MACD crosses are rarer and less noisy.</li>
+  <li>Combine MACD with an oscillator such as RSI, so a bullish cross from oversold carries more weight than one in the middle of nowhere.</li>
+</ul>
+
+<h2>MACD settings: is 12, 26, 9 the best?</h2>
+
+<p>12, 26 and 9 are Appel's original parameters and remain the standard almost everywhere. VantageLedger draws the standard 12, 26, 9 so its values match what most traders and articles refer to.</p>
+
+<p>Faster settings react sooner and produce more crossovers, and with them more false signals; slower settings lag more but whipsaw less. Given how noisy the default already is on daily data, the bigger improvement usually comes from filtering signals by trend or using a longer chart timeframe rather than from tweaking the numbers.</p>
+
+<h2>MACD vs PPO: the percentage version</h2>
+
+<p>The <strong>Percentage Price Oscillator</strong> (PPO) uses the same EMAs but divides the gap by the slow EMA:</p>
+
+<p class="article-formula">PPO = (EMA(12) − EMA(26)) ÷ EMA(26) × 100</p>
+
+<p>Its signal line and histogram are built the same way. The advantage is comparability. On April 24, 2025, the S&amp;P 500's MACD was −85.6 points and <%= link_to_instrument "MSFT", "Microsoft" %>'s was −3.66 dollars: impossible to compare directly. Their PPOs were −1.57% and −0.97%, showing that the index was further below its 26-day trend than Microsoft was. Microsoft's figures come from closes adjusted for splits and dividends, so its MACD in dollars can differ slightly from a chart built on unadjusted prices; the PPO, a ratio, is barely affected.</p>
+
+<p>PPO also fixes a long-history problem. When the S&amp;P 500 traded near 1,000, a MACD of 20 points was large; near 6,000 it is small. PPO's percentages stay comparable across decades, which matters if you compare today's readings with past ones, for example on <%= link_to_instrument "AAPL", "Apple" %>, whose price has multiplied many times over. VantageLedger's charts include PPO alongside MACD.</p>
+
+<h2>How to use MACD on VantageLedger</h2>
+
+<p>On any instrument page, add MACD from the indicator picker: it opens in its own pane with the MACD line, signal line and histogram around a zero line. Add PPO to compare momentum across assets, or the <%= link_to_article "rsi-indicator", "RSI" %> to see both views at once.</p>
+
+<p>To scan the whole database, the screener can look for "MACD histogram crosses above 0", which is the same event as the MACD line crossing above its signal line, or for the MACD line crossing above 0 for the slower trend signal. Indicator alerts can email you when that happens on an asset you follow, checked once a day on end-of-day data.</p>
+
+<p class="article-cta"><%= link_to "Scan for MACD crossovers", screeners_path, class: "btn btn-primary" %></p>
+
+<p>For more alert ideas, see <%= link_to_article "stock-alerts-technical-indicators" %>, or set one up directly on the <%= link_to "indicator alerts page", indicator_alerts_path %>.</p>
+
+<h2>FAQ</h2>
+
+<h3>What does it mean when MACD crosses above the signal line?</h3>
+<p>The gap between the 12-day and 26-day EMAs has risen above its own 9-day average, so short-term momentum is improving. On the S&amp;P 500, more than half of those crosses reversed within ten sessions, so most traders wait for confirmation.</p>
+
+<h3>Is MACD a leading or lagging indicator?</h3>
+<p>Lagging, because it is made of moving averages of past closes. The histogram turns earlier than the crossover, and divergences can hint at a turn, but neither predicts one.</p>
+
+<h3>Which is better, MACD or RSI?</h3>
+<p>They answer different questions. MACD follows trend and momentum and works best in trending markets; RSI measures how stretched recent moves are on a fixed 0–100 scale and is more useful in ranges. Many traders use them together.</p>
+
+<h3>Why is my MACD value different from another website's?</h3>
+<p>MACD depends on how far back the EMAs start and how they are seeded, and on whether closes are adjusted for dividends. Small differences are normal; the crossovers usually land on the same days.</p>

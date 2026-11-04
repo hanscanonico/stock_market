@@ -1,0 +1,156 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>A golden cross is the 50-day simple moving average crossing above the 200-day; a death cross is the 50-day crossing below it.</li>
+    <li>The S&amp;P 500 produced 27 golden crosses and 27 death crosses from 1971 to October 2026: about one golden cross every two years, each followed by a death cross.</li>
+    <li>The index was higher 12 months after 24 of the 27 golden crosses, with a median gain of about 13%, against 11% for all days.</li>
+    <li>Death crosses were a poor sell signal: the index was higher 12 months later in 20 of 27 cases, and in 17 it never closed more than 10% below the level of the cross over the following year.</li>
+    <li>Both signals lag by design: at the median death cross, the index was already about 8.5% below its 52-week high.</li>
+  </ul>
+</div>
+
+<p>A <strong>golden cross</strong> happens when a market's 50-day moving average rises above its 200-day moving average. A <strong>death cross</strong> is the opposite: the 50-day average falls below the 200-day. They are the best-known moving-average signals, and financial news covers them every time the S&amp;P 500 or bitcoin produces one.</p>
+
+<p>The idea is simple. The 200-day average tracks the long-term trend, the 50-day the medium-term one. When the medium-term average moves above the long-term one, recent prices are strong enough to pull the trend up. Below, we test every cross of the S&amp;P 500 since 1971 to see how much that has actually been worth.</p>
+
+<h2>What is a golden cross and a death cross?</h2>
+
+<p>Both signals use <strong>simple moving averages</strong> (SMAs) of daily closes: the 50-day SMA is the average of the last 50 closes, the 200-day SMA the average of the last 200. The 200 days cover roughly ten months of trading, the 50 days about ten weeks.</p>
+
+<ul>
+  <li><strong>Golden cross:</strong> the 50-day SMA closes above the 200-day SMA after being below it. It is read as the start of a long-term uptrend.</li>
+  <li><strong>Death cross:</strong> the 50-day SMA closes below the 200-day SMA after being above it. It is read as the start of a long-term downtrend.</li>
+</ul>
+
+<p>Some traders use exponential averages instead, which react sooner; the conventional definition, and the one tested here, uses simple averages. For the difference between the two, see <%= link_to_article "moving-averages-sma-vs-ema" %>.</p>
+
+<h2>How to spot a 50/200-day crossover on a chart</h2>
+
+<p>On any instrument page on VantageLedger, add the SMA from the indicator picker and tick both the 50-day and the 200-day periods. The crossover is the point where the two lines meet.</p>
+
+<ol>
+  <li>Look at the slope of the 200-day line. A golden cross while the 200-day is still falling is weaker than one where it has flattened or turned up.</li>
+  <li>Check how far price is from the averages. When price is already well above both lines at the moment of a golden cross, much of the move has already happened.</li>
+  <li>Watch for quick reversals. When the two averages run almost parallel, they can cross back and forth within weeks.</li>
+</ol>
+
+<p>Because the 50-day average moves slowly, you can see a cross coming days in advance as the gap between the two lines narrows. That is also the signal's main weakness: by the time the averages cross, prices have usually moved a long way.</p>
+
+<h2>Every golden and death cross of the S&amp;P 500 since 2000</h2>
+
+<p><strong>Method.</strong> We used VantageLedger's daily closes of the <%= link_to_instrument "^GSPC", "S&P 500" %> price index (dividends excluded), starting the averages in January 1970 because our history has a gap in the 1960s, and recorded every cross from January 1971 to October 2026 with the same SMA calculator our charts use. Returns are measured from the close on the day of the cross to the close 63, 126 and 252 trading days later, roughly 3, 6 and 12 months. Data as of October 23, 2026.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">Date</th><th scope="col">Signal</th><th scope="col">Close</th><th scope="col">3 months</th><th scope="col">6 months</th><th scope="col">12 months</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Oct 30, 2000</td><td>Death</td><td>1,399</td><td>−2.3%</td><td>−9.4%</td><td>−21.2%</td></tr>
+      <tr><td>May 14, 2003</td><td>Golden</td><td>939</td><td>+4.8%</td><td>+11.4%</td><td>+16.7%</td></tr>
+      <tr><td>Aug 18, 2004</td><td>Death</td><td>1,095</td><td>+7.3%</td><td>+10.5%</td><td>+11.4%</td></tr>
+      <tr><td>Nov 5, 2004</td><td>Golden</td><td>1,166</td><td>+3.0%</td><td>+1.1%</td><td>+4.6%</td></tr>
+      <tr><td>Jul 19, 2006</td><td>Death</td><td>1,260</td><td>+8.3%</td><td>+13.5%</td><td>+21.8%</td></tr>
+      <tr><td>Sep 12, 2006</td><td>Golden</td><td>1,313</td><td>+7.6%</td><td>+6.0%</td><td>+13.0%</td></tr>
+      <tr><td>Dec 21, 2007</td><td>Death</td><td>1,484</td><td>−9.7%</td><td>−11.5%</td><td>−41.3%</td></tr>
+      <tr><td>Jun 23, 2009</td><td>Golden</td><td>895</td><td>+19.7%</td><td>+24.5%</td><td>+22.0%</td></tr>
+      <tr><td>Jul 2, 2010</td><td>Death</td><td>1,023</td><td>+12.1%</td><td>+23.0%</td><td>+31.0%</td></tr>
+      <tr><td>Oct 22, 2010</td><td>Golden</td><td>1,183</td><td>+9.1%</td><td>+12.9%</td><td>+4.7%</td></tr>
+      <tr><td>Aug 12, 2011</td><td>Death</td><td>1,179</td><td>+5.2%</td><td>+14.7%</td><td>+19.1%</td></tr>
+      <tr><td>Jan 31, 2012</td><td>Golden</td><td>1,312</td><td>+7.1%</td><td>+5.1%</td><td>+15.3%</td></tr>
+      <tr><td>Aug 28, 2015</td><td>Death</td><td>1,989</td><td>+5.1%</td><td>−0.5%</td><td>+9.6%</td></tr>
+      <tr><td>Dec 21, 2015</td><td>Golden</td><td>2,021</td><td>+0.8%</td><td>+3.2%</td><td>+12.3%</td></tr>
+      <tr><td>Jan 11, 2016</td><td>Death</td><td>1,924</td><td>+7.2%</td><td>+11.9%</td><td>+17.9%</td></tr>
+      <tr><td>Apr 25, 2016</td><td>Golden</td><td>2,088</td><td>+3.9%</td><td>+2.6%</td><td>+14.4%</td></tr>
+      <tr><td>Dec 7, 2018</td><td>Death</td><td>2,633</td><td>+6.0%</td><td>+9.6%</td><td>+19.1%</td></tr>
+      <tr><td>Apr 1, 2019</td><td>Golden</td><td>2,867</td><td>+3.4%</td><td>+3.8%</td><td>−9.9%</td></tr>
+      <tr><td>Mar 30, 2020</td><td>Death</td><td>2,627</td><td>+16.2%</td><td>+27.6%</td><td>+50.7%</td></tr>
+      <tr><td>Jul 9, 2020</td><td>Golden</td><td>3,152</td><td>+8.5%</td><td>+20.7%</td><td>+38.6%</td></tr>
+      <tr><td>Mar 14, 2022</td><td>Death</td><td>4,173</td><td>−10.1%</td><td>−5.8%</td><td>−6.7%</td></tr>
+      <tr><td>Feb 2, 2023</td><td>Golden</td><td>4,180</td><td>−2.8%</td><td>+7.1%</td><td>+18.3%</td></tr>
+      <tr><td>Apr 14, 2025</td><td>Death</td><td>5,406</td><td>+15.9%</td><td>+22.9%</td><td>+30.3%</td></tr>
+      <tr><td>Jul 1, 2025</td><td>Golden</td><td>6,198</td><td>+7.9%</td><td>+11.3%</td><td>+20.7%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The July 2025 golden cross was still in force at the end of our data. Across the full 1971–2026 sample, the summary looks like this:</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">S&amp;P 500, 1971–2026</th><th scope="col">Cases</th><th scope="col">Median, 3 months</th><th scope="col">Median, 6 months</th><th scope="col">Median, 12 months</th><th scope="col">Higher after 12 months</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">All trading days</th><td>13,819</td><td>+2.8%</td><td>+5.1%</td><td>+11.1%</td><td>76%</td></tr>
+      <tr><th scope="row">Golden cross</th><td>27</td><td>+4.3%</td><td>+5.1%</td><td>+13.2%</td><td>89%</td></tr>
+      <tr><th scope="row">Death cross</th><td>27</td><td>+4.5%</td><td>+6.4%</td><td>+11.4%</td><td>74%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="article-callout">
+  <p><strong>27 cases each is a tiny sample.</strong> A couple of different outcomes would change these medians noticeably, consecutive crosses overlap in time, and the whole period is one long bull market for US stocks. Treat the tables as a description of what happened, not as odds for the next cross.</p>
+</div>
+
+<h2>How reliable is the golden cross?</h2>
+
+<p>The golden cross has a decent record on the S&amp;P 500, but mostly because the index rose in most 12-month periods anyway. Twelve months after a golden cross, the index was higher 89% of the time, against 76% for a random day, with a median gain of about 13% against 11%. The three failures were January 1977, November 1986 (barely negative) and April 2019, whose 12-month window ran into the Covid crash.</p>
+
+<p>The best golden crosses came after deep bear markets: June 2009, July 2020 and May 2003 were followed by strong gains. By then, though, the index had already risen a long way from its low. The June 2009 cross came at 895, about 32% above the March 2009 closing low of 676.53. That lag is the price you pay for confirmation.</p>
+
+<h2>Is the death cross a sell signal?</h2>
+
+<p>Historically, rarely. The index was higher 12 months after 20 of 27 death crosses, and the median return afterwards was close to that of any other day. The reason is timing: a 50-day average only falls below a 200-day average after weeks of decline, so the cross tends to arrive late.</p>
+
+<ul>
+  <li>At the moment of the death cross, the index was on median about 8.5% below its 52-week high. In 1987 it was 24% below and in March 2020 22% below: most of the fall had already happened both times.</li>
+  <li>In 17 of the 27 cases, the index never closed more than 10% below the death-cross level over the next 12 months.</li>
+  <li>The exceptions were costly to ignore. After the December 2007 cross the index fell as much as 49% further within a year, and after October 2000 about 31%. Smaller further declines of 10% to 19% followed the 1973, 1976, 1977, 1981, 1987, 1990, 2018 and 2022 crosses.</li>
+</ul>
+
+<p>So the death cross missed most of the damage in quick sell-offs, yet flagged the two longest bear markets of the period early enough to matter. Whether it is worth following depends on how much you fear the next 2008 compared with the cost of selling into the next 2020. The table below lists every decline of 20% or more since 1971, a useful cross-check against the death-cross dates above.</p>
+
+<%= article_drawdowns "^GSPC", since: "1971-01-01", threshold: 20 %>
+
+<p>For how bear markets are defined and how long they typically last, read <%= link_to_article "bull-vs-bear-market" %>.</p>
+
+<h2>Lag and whipsaws: the main weaknesses</h2>
+
+<p>Two problems follow from the construction.</p>
+
+<p><strong>Lag.</strong> A 200-day average responds to a turn only gradually, so both crosses confirm a trend change after much of it has happened. That is useful for avoiding the middle of a long bear market and costly in fast V-shaped recoveries such as 2020 and 2025, when the death cross came within days of the low.</p>
+
+<p><strong>Whipsaws.</strong> When the market moves sideways, the two averages converge and can cross back and forth. Of the S&amp;P 500's 54 crosses since 1971, 11 were reversed by the opposite cross within 63 trading days. In 1999, a death cross on November 4 was followed by a golden cross a week later.</p>
+
+<p>We also tested the simplest rule: hold the index only while the 50-day SMA is above the 200-day, switching at the close of the day of each cross, with no costs, no dividends and no interest on cash. From January 1971 to October 2026 it was invested 73% of the time and multiplied money by about 56, while buy-and-hold multiplied it by about 84. It avoided the worst of 2008, but gave up more in late re-entries than it saved. Interest earned on cash would narrow that gap and dividends would widen it.</p>
+
+<h2>Golden and death crosses on the Nasdaq 100 and bitcoin</h2>
+
+<p>The same method on the <%= link_to_instrument "^NDX", "Nasdaq 100" %> found 49 crosses from 1987 to October 2026, 13 of them reversed within 63 trading days. Its most recent pair mirrored the S&amp;P 500: a death cross on April 14, 2025, then a golden cross on June 24, 2025.</p>
+
+<p><%= link_to_instrument "BTC-USD", "Bitcoin" %> is far noisier. From 2015 to October 2026 it produced 21 crosses, and 6 were reversed within 63 trading days, barely two months for an asset that trades every day. Its death crosses often came very late: in January 2022 bitcoin was already about 36% below its 52-week high at the cross, yet it went on to lose more than half of its value again within the year, while the March 2020 and September 2023 death crosses were followed by gains of more than 100% over the next 12 months. Bitcoin's volatility makes any moving-average signal on it a rough guide at best.</p>
+
+<h2>How to get alerted to a golden or death cross</h2>
+
+<p>VantageLedger's indicator alerts can compare one indicator with another. To be told about a golden cross, create an alert where SMA 50 crosses above SMA 200; for a death cross, SMA 50 crosses below SMA 200. The alert is checked once a day on end-of-day data and emails you when the condition is met. A free account can keep one alert active.</p>
+
+<p>To find every asset where a cross just happened, the screener accepts the same condition across the whole database, or "SMA 50 is above SMA 200" to list everything currently in a long-term uptrend. A trend filter like that is also a common way to make the <%= link_to_article "macd-indicator", "MACD" %> and other short-term signals less noisy.</p>
+
+<p class="article-cta"><%= link_to "Set up a golden cross alert", indicator_alerts_path, class: "btn btn-primary" %></p>
+
+<p>The <%= link_to_article "stock-alerts-technical-indicators" %> guide covers other alert ideas, and <%= link_to "the screener", screeners_path %> needs a free account.</p>
+
+<h2>FAQ</h2>
+
+<h3>How often does a golden cross happen?</h3>
+<p>On the S&amp;P 500 there were 27 golden crosses between 1971 and October 2026, about one every two years, with a death cross in between. Volatile assets such as bitcoin cross more often.</p>
+
+<h3>Is a golden cross bullish?</h3>
+<p>It confirms that the medium-term trend has turned up. On the S&amp;P 500 the index was higher 12 months later in 24 of 27 cases, but it usually also rose after ordinary days, so the signal's edge is modest.</p>
+
+<h3>Should I sell after a death cross?</h3>
+<p>History does not support selling on the signal alone: the S&amp;P 500 was higher a year later after most death crosses. It did, however, come early in the 2000–02 and 2007–09 bear markets, which is why some long-term investors still watch it.</p>
+
+<h3>Do golden crosses use simple or exponential moving averages?</h3>
+<p>The standard definition uses the 50-day and 200-day simple moving averages of daily closes. Exponential versions cross a little earlier and more often.</p>

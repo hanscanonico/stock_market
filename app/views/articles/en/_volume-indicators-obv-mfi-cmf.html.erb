@@ -1,0 +1,124 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>Volume indicators ask whether trading activity backs up a price move. A rally on rising volume has broad participation; a rally on fading volume may be running out of buyers.</li>
+    <li>On-Balance Volume (OBV) adds the day's volume when the close rises and subtracts it when the close falls. Only its direction matters, not its level.</li>
+    <li>The Money Flow Index (MFI) is a volume-weighted RSI on a 0–100 scale, with 80 and 20 as the usual extremes; Chaikin Money Flow (CMF) measures where closes land within each day's range, weighted by volume, over 20 sessions.</li>
+    <li>In October 2026, Nvidia closed above its May high while its OBV stayed below the May peak and its CMF was negative; the stock then fell about 12% in two and a half weeks. One example is a reason to look closer, not a rule.</li>
+  </ul>
+</div>
+
+<p><strong>Volume indicators</strong> combine price with the number of shares traded to judge how much conviction sits behind a move. Price tells you what happened; volume tells you how many people took part. The three most widely used are <strong>On-Balance Volume (OBV)</strong>, the <strong>Money Flow Index (MFI)</strong> and <strong>Chaikin Money Flow (CMF)</strong>, and each answers a slightly different question.</p>
+
+<p>The idea underneath all of them is old and simple: large investors cannot build or unload big positions without leaving traces in volume. When price and volume agree, the move is considered healthy. When they disagree, it is a warning worth investigating, not a signal to trade blindly.</p>
+
+<h2>Why does volume confirm price?</h2>
+
+<p>Volume is the number of shares (or coins, or contracts) that changed hands during a session. Every share bought was also sold, so volume does not tell you whether buyers or sellers "won". What it does show is how strongly the market cared about the price level.</p>
+
+<ul>
+  <li><strong>Breakouts on high volume</strong> are more credible than breakouts on light volume, because many participants accepted the new price.</li>
+  <li><strong>Rallies on shrinking volume</strong> suggest fewer buyers are willing to pay up, which often precedes a pause.</li>
+  <li><strong>Sell-offs on very heavy volume</strong> can mark capitulation, when the last reluctant holders give up.</li>
+</ul>
+
+<p>Raw volume bars, which you can read on any chart (see <%= link_to_article "how-to-read-stock-charts" %>), are noisy. Volume indicators turn them into lines you can compare with price.</p>
+
+<h2>On-Balance Volume (OBV): how it works</h2>
+
+<p>Joe Granville introduced OBV in his 1963 book <em>Granville's New Key to Stock Market Profits</em>. It is a running total:</p>
+
+<p class="article-formula">If Close &gt; Previous close: OBV = Previous OBV + Volume<br>If Close &lt; Previous close: OBV = Previous OBV − Volume<br>If unchanged: OBV = Previous OBV</p>
+
+<p>A day's whole volume counts as buying or selling based only on whether the close rose or fell, even by a cent. That is crude, but over weeks the errors tend to average out, and the line shows whether volume has been heavier on up days or on down days.</p>
+
+<p>The absolute OBV number is meaningless: it depends on where the running total started. On VantageLedger the OBV line starts from zero at the beginning of the loaded history, so two charts with different start dates show different levels and the same shape. Read OBV only by its <strong>direction</strong> and by comparing its peaks and troughs with the price's.</p>
+
+<h3>OBV divergences: a real example</h3>
+
+<p>The classic OBV signal is a divergence: price makes a new high, OBV does not. <%= link_to_instrument "NVDA", "Nvidia" %> gave a clear one in 2026, using VantageLedger's daily data (stock prices adjusted for splits and dividends):</p>
+
+<ul>
+  <li>On May 14, 2026, Nvidia closed at $235.74, and OBV reached a peak that it had not regained by October.</li>
+  <li>On October 6, the stock closed higher, at $239.24, but OBV was still below its May peak. More volume had flowed out on down days between the two highs than had come back in.</li>
+  <li>On October 23, Nvidia closed at $210.96, about 12% below its October 6 close.</li>
+</ul>
+
+<p><%= link_to_instrument "AAPL", "Apple" %> shows the opposite case. On October 22, 2026, it set its highest adjusted close on record at $348.22, and OBV set a new high the same day. Price and volume agreed. Divergences are not reliable timing tools: many come and go without a decline, and OBV can lag the price for months in a slow uptrend. They are a reason to tighten risk or wait for confirmation, nothing more.</p>
+
+<h2>Money Flow Index (MFI): the volume-weighted RSI</h2>
+
+<p>The MFI, developed by Gene Quong and Avrum Soudack, works like the <%= link_to_article "rsi-indicator", "RSI" %> but weights each day by its dollar volume. It is computed in four steps:</p>
+
+<ol>
+  <li><strong>Typical price</strong> = (High + Low + Close) ÷ 3.</li>
+  <li><strong>Raw money flow</strong> = Typical price × Volume.</li>
+  <li>Over the last 14 sessions, add up the raw money flow of days whose typical price rose (<strong>positive flow</strong>) and of days whose typical price fell (<strong>negative flow</strong>).</li>
+  <li>Combine them:</li>
+</ol>
+
+<p class="article-formula">MFI = 100 − 100 ÷ (1 + Positive flow ÷ Negative flow)</p>
+
+<p>VantageLedger draws MFI(14) with lines at 80 and 20, the usual overbought and oversold levels (some traders prefer 90 and 10 for fewer, stronger signals). Because heavy-volume days count more, MFI can diverge from the RSI when a move happens on unusually light or heavy trading.</p>
+
+<p>Readings are read like the RSI. Nvidia's MFI was about 83 on October 6, 2026, above the 80 line on the day of its price high, and had fallen to about 27 by October 23. As with any oscillator, an overbought MFI in a strong uptrend can persist; it describes buying pressure, not a top.</p>
+
+<h2>Chaikin Money Flow (CMF): where closes land in the range</h2>
+
+<p>Marc Chaikin's CMF looks inside each session. It asks whether the stock closed near the high (accumulation) or near the low (distribution), and weights the answer by volume.</p>
+
+<p class="article-formula">Money flow multiplier = ((Close − Low) − (High − Close)) ÷ (High − Low)</p>
+
+<p>The multiplier runs from +1 (close at the high) to −1 (close at the low). Multiply it by the day's volume to get the <strong>money flow volume</strong>, then:</p>
+
+<p class="article-formula">CMF(20) = Sum of 20 days' money flow volume ÷ Sum of 20 days' volume</p>
+
+<p>A worked day: on October 23, 2026, Apple traded between $345.75 and $351.73 and closed at $347.73. The multiplier was ((347.73 − 345.75) − (351.73 − 347.73)) ÷ 5.98 = (1.98 − 4.00) ÷ 5.98 ≈ −0.34. With about 39.5 million shares traded, that day added roughly −13.3 million shares of money flow volume to the 20-day sum.</p>
+
+<p>CMF oscillates between −1 and +1 and in practice stays between about −0.5 and +0.5. Common conventions treat readings above +0.05 as mild buying pressure and above +0.25 as strong, with the mirror levels for selling pressure; values near zero are neutral.</p>
+
+<p>CMF and OBV can disagree because they measure different things. Apple's CMF was slightly negative on October 22, the day both its price and its OBV set new highs: the stock had been opening high and closing lower in its daily range on several sessions in mid-October. OBV only saw higher closes; CMF saw weak finishes. Nvidia's CMF, by contrast, was about −0.14 on October 6, agreeing with its OBV divergence.</p>
+
+<h2>ADL, Chaikin Oscillator, Klinger, Force Index and VWAP</h2>
+
+<p>VantageLedger draws several other volume tools. In brief:</p>
+
+<ul>
+  <li><strong>Accumulation/Distribution Line (ADL):</strong> the running total of CMF's money flow volume, without the 20-day window. Like OBV, its level is arbitrary; read its direction.</li>
+  <li><strong>Chaikin Oscillator:</strong> the 3-day exponential moving average of the ADL minus its 10-day EMA. It measures the momentum of accumulation rather than its level.</li>
+  <li><strong>Klinger Volume Oscillator:</strong> Stephen Klinger's measure of "volume force", the difference between its 34- and 55-period EMAs, with a 13-period signal line. It is designed to catch longer-term money flow trends.</li>
+  <li><strong>Force Index:</strong> Alexander Elder's (Close − Previous close) × Volume, smoothed with a 13-period EMA by default. It combines the size of the move, its direction and the volume behind it.</li>
+  <li><strong>VWAP:</strong> the volume-weighted average price, Σ(Typical price × Volume) ÷ Σ Volume. Day traders compute it on intraday bars and reset it every session. On VantageLedger's daily chart, it is accumulated from the first bar visible on the chart, so it works as an <em>anchored</em> VWAP: the average price paid, weighted by volume, since the start of the range you are viewing. Change the date range and the line changes too.</li>
+</ul>
+
+<h2>Volume caveats: indexes, ETFs and crypto</h2>
+
+<h3>Index volume is not index trading</h3>
+
+<p>You cannot trade the S&amp;P 500 index itself. The volume shown for an index is an aggregate figure tied to its member stocks, and how it is compiled can differ between sources. For volume analysis of the US market, the trading volume of an ETF that tracks it, such as <%= link_to_instrument "SPY", "SPY" %>, is a cleaner input. SPY itself showed a mild divergence in 2026: it set a record adjusted close on October 6, at $779.09 (adjusted for dividends), yet its OBV remained below its mid-June peak, and by October 23 it had slipped about 2.5%.</p>
+
+<h3>Crypto volume quality</h3>
+
+<p>Crypto trades on many exchanges around the clock, and the volume shown for a coin is an aggregate of reported exchange volumes. Some exchanges have been found to inflate their reported volume, and the mix of venues changes over time. Treat crypto volume indicators as rough guides and focus on large, persistent changes rather than small divergences.</p>
+
+<h3>One-off volume spikes</h3>
+
+<p>Index rebalancing days, option expiries and big news days can create one-off volume spikes that distort cumulative lines like OBV and ADL. When a single bar dominates the line, look at the price action around it before drawing conclusions.</p>
+
+<p>Volume tools work best alongside trend and momentum indicators; <%= link_to_article "best-technical-indicators" %> shows how to combine them without stacking tools that say the same thing. To be told when a volume condition triggers, such as MFI crossing above 80 on a stock you follow, set up an indicator alert.</p>
+
+<p class="article-cta"><%= link_to "Create an indicator alert", indicator_alerts_path, class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>Which volume indicator is best?</h3>
+<p>None is best in every case. OBV is the simplest way to see whether volume confirms a trend; MFI adds overbought and oversold levels; CMF shows whether closes are landing near the highs or the lows of each session.</p>
+
+<h3>What does a rising OBV mean?</h3>
+<p>It means more volume has traded on up days than on down days over the period. If the price is also rising, the trend is confirmed; if the price is flat or falling, it can hint at quiet accumulation.</p>
+
+<h3>Is MFI better than RSI?</h3>
+<p>MFI adds volume to the RSI's logic, so it reacts more to heavy-volume days. It is not better in general; it simply answers a different question, and the two often agree.</p>
+
+<h3>What is a good Chaikin Money Flow value?</h3>
+<p>Readings above +0.05 are commonly read as buying pressure and above +0.25 as strong buying pressure, with the mirror levels for selling. Readings near zero are neutral.</p>

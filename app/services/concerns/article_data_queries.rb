@@ -1,0 +1,63 @@
+# frozen_string_literal: true
+
+# Daily-close reads shared by the Articles:: data services that feed the live tables inside articles.
+module ArticleDataQueries
+  include CachedRead
+
+  Series = Data.define(:symbol, :name, :currency)
+
+  NO_RESULT = ->(result) { result.nil? }
+  # Real closures (1933 bank holiday, 9/11) last under two weeks; longer silences are holes in the imported history.
+  DATA_GAP_DAYS = 31
+  # How far a found bar may sit before the date asked for, so a hole is never read as a start price.
+  START_TOLERANCE_DAYS = 10
+
+  private
+
+  def find_assets(symbols)
+    Asset.where(symbol: symbols).index_by(&:symbol).values_at(*symbols).compact
+  end
+
+  # Blank when any asset has never synced, which CachedRead treats as "do not cache".
+  def combined_fingerprint(assets)
+    prints = assets.map(&:cache_fingerprint)
+    prints.join("+") if prints.all?(&:present?)
+  end
+
+  def cached(namespace, assets, *discriminators, &)
+    cache_read("articles/#{namespace}", combined_fingerprint(assets), *discriminators, skip_store_if: NO_RESULT, &)
+  end
+
+  def series_for(asset)
+    Series.new(symbol: asset.symbol, name: asset.name, currency: asset.currency)
+  end
+
+  def latest_close(asset)
+    close_on_or_before(asset, Date.current)
+  end
+
+  def close_on_or_before(asset, date)
+    date, close = asset.asset_values.on_or_before(date).order(date: :desc).pick(:date, :close)
+    [date, close.to_f] if date
+  end
+
+  def closes_between(asset, from, to)
+    asset.asset_values.where(date: from..to).order(:date).pluck(:date, :close).map { |date, close| [date, close.to_f] }
+  end
+
+  def contiguous_segments(closes)
+    closes.slice_when { |(before, _), (after, _)| after - before > DATA_GAP_DAYS }.to_a
+  end
+
+  def close_near(asset, date)
+    found_date, close = close_on_or_before(asset, date)
+    [found_date, close] if found_date && date - found_date <= START_TOLERANCE_DAYS
+  end
+
+  def annualized_percent(growth, from, to)
+    years = (to - from) / 365.25
+    return if years <= 0 || growth <= 0
+
+    ((growth**(1 / years)) - 1) * 100
+  end
+end

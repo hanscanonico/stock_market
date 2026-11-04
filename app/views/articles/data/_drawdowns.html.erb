@@ -1,0 +1,29 @@
+<figure class="article-data">
+  <div class="article-table-wrap">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.drawdowns.peak") %></th>
+          <th scope="col"><%= t("articles.data.drawdowns.trough") %></th>
+          <th scope="col"><%= t("articles.data.drawdowns.decline") %></th>
+          <th scope="col"><%= t("articles.data.drawdowns.recovered") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.episodes.each do |episode| %>
+          <tr>
+            <th scope="row"><%= article_short_date(episode.peak_date) %></th>
+            <td><%= article_short_date(episode.trough_date) %></td>
+            <td><span class="article-figure article-down"><%= article_percent(episode.depth) %></span></td>
+            <td><%= article_recovery_label(episode) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.drawdowns.caption_html",
+          name: link_to_instrument(result.series.symbol, result.series.name),
+          threshold: result.threshold, date: article_date(result.as_of)) %>
+  </figcaption>
+</figure>

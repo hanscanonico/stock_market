@@ -1,0 +1,156 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>A bear market is a decline of 20% or more from a record close; a correction is a decline of 10% to 20%; a bull market is the rise from a bear market's bottom to the next peak.</li>
+    <li>By our count from daily S&amp;P 500 closes, the seven bear markets since 1973 lasted about 15 months on average from peak to bottom and cut the index by about 39% on average.</li>
+    <li>The six completed bull markets over the same period lasted about 7 years on average and gained about 260% on average, so the index has spent far more time rising than falling.</li>
+    <li>Bitcoin's bear markets are in a different league: about 83% in 2018 and about 77% in 2022, measured the same way.</li>
+  </ul>
+</div>
+
+<p>A <strong>bull market</strong> is a sustained rise in stock prices; a <strong>bear market</strong> is a sustained fall, conventionally a decline of 20% or more from a peak. The terms are said to come from how each animal attacks: a bull thrusts its horns upward, a bear swipes its paws down. Knowing how long each phase has lasted, and how deep the falls have been, is the best defense against panicking in one and getting carried away in the other.</p>
+
+<p>Bear-market statistics change with the method behind them (closes or intraday prices, record highs or any local high), so we did the count ourselves from VantageLedger's daily S&amp;P 500 closes. The method and every date are below, so you can check them.</p>
+
+<h2>What is a bear market? The 20% rule</h2>
+
+<p>The common definition: a bear market begins when a broad index closes at least <strong>20% below its most recent record close</strong>. Three details matter:</p>
+
+<ul>
+  <li><strong>Closing prices, not intraday.</strong> In 1990, 1998 and 2018 the S&amp;P 500 closed less than one percentage point short of the 20% line and never beyond it, so those episodes are not counted as bear markets.</li>
+  <li><strong>From a peak, not from the start of the year.</strong> A 20% fall in a calendar year is a different measure. In 2022 the S&amp;P 500 fell about 19% over the calendar year but about 25% from its January record to its October low.</li>
+  <li><strong>The dates are only known afterwards.</strong> The bear market "begins" at the peak, but nobody knows it was the peak until prices are 20% lower. The bottom is only recognized once a new rise is under way.</li>
+</ul>
+
+<p>The formula for the decline is simple:</p>
+
+<p class="article-formula">Drawdown = (lowest close ÷ previous record close) − 1</p>
+
+<h2>Correction vs bear market</h2>
+
+<p>A <strong>correction</strong> is a decline of 10% to 20% from a record close. Corrections are more frequent and usually shorter. Using the same method, the S&amp;P 500 had ten corrections that started from a record close between 1973 and 2025, in 1983–84, 1989–90, 1990, 1997, 1998, 1999, 2015–16, early 2018, late 2018 and 2025. They averaged a drop of about 15%, and the median one took about seven months to get back to the old high.</p>
+
+<p>The table below lists every S&amp;P 500 decline of 10% or more from a record close since 1973, computed live from daily closes, so you can see corrections and bear markets side by side.</p>
+
+<%= article_drawdowns "^GSPC", since: "1973-01-01", threshold: 10 %>
+
+<p>Note what this method leaves out: declines that started below an old record, such as the roughly 19% fall in 2011 while the index was still under its 2007 peak. Counting from any local high would add more episodes; counting from records keeps the list consistent.</p>
+
+<h2>How long do bear markets last?</h2>
+
+<p><strong>Method.</strong> We took the S&amp;P 500 price index's daily closes starting with the record close of January 11, 1973. Our daily history is missing from April 1960 to December 1969, so the 1968–70 bear market, whose peak falls in that gap, cannot be measured, and 1973 is the first bear market after the gap that we can date from start to finish. A bear market runs from a record close to the lowest close before the index sets a new record, and counts if that low is at least 20% below the record. Durations are calendar time from peak to bottom; recovery is the first close at or above the old record.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Peak</th>
+        <th scope="col">Bottom</th>
+        <th scope="col">Decline</th>
+        <th scope="col">Peak to bottom</th>
+        <th scope="col">Back at the peak</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Jan 11, 1973</th><td>Oct 3, 1974</td><td>−48%</td><td>21 months</td><td>Jul 1980</td></tr>
+      <tr><th scope="row">Nov 28, 1980</th><td>Aug 12, 1982</td><td>−27%</td><td>20 months</td><td>Nov 1982</td></tr>
+      <tr><th scope="row">Aug 25, 1987</th><td>Dec 4, 1987</td><td>−34%</td><td>3 months</td><td>Jul 1989</td></tr>
+      <tr><th scope="row">Mar 24, 2000</th><td>Oct 9, 2002</td><td>−49%</td><td>31 months</td><td>May 2007</td></tr>
+      <tr><th scope="row">Oct 9, 2007</th><td>Mar 9, 2009</td><td>−57%</td><td>17 months</td><td>Mar 2013</td></tr>
+      <tr><th scope="row">Feb 19, 2020</th><td>Mar 23, 2020</td><td>−34%</td><td>1 month</td><td>Aug 2020</td></tr>
+      <tr><th scope="row">Jan 3, 2022</th><td>Oct 12, 2022</td><td>−25%</td><td>9 months</td><td>Jan 2024</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Results.</strong> Seven bear markets in about 53 years, roughly one every seven to eight years. The average decline was about 39% (median 34%), and the average fall from peak to bottom took about 15 months (median 17). The range is what matters most: from 33 days in 2020 to two and a half years in 2000–02, and from about 25% to about 57% deep. Getting back to the old peak took anywhere from six months (2020) to seven and a half years (1973).</p>
+
+<p>For the story behind each of these episodes, read <%= link_to_article "stock-market-crashes-history" %>.</p>
+
+<h2>How long do bull markets last?</h2>
+
+<p><strong>Method.</strong> A bull market runs from a bear market's bottom close to the record close where the next bear market begins. The gain is measured between those two closes.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Start (bottom)</th>
+        <th scope="col">End (peak)</th>
+        <th scope="col">Gain</th>
+        <th scope="col">Length</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Oct 3, 1974</th><td>Nov 28, 1980</td><td>+126%</td><td>6.2 years</td></tr>
+      <tr><th scope="row">Aug 12, 1982</th><td>Aug 25, 1987</td><td>+229%</td><td>5.0 years</td></tr>
+      <tr><th scope="row">Dec 4, 1987</th><td>Mar 24, 2000</td><td>+582%</td><td>12.3 years</td></tr>
+      <tr><th scope="row">Oct 9, 2002</th><td>Oct 9, 2007</td><td>+101%</td><td>5.0 years</td></tr>
+      <tr><th scope="row">Mar 9, 2009</th><td>Feb 19, 2020</td><td>+401%</td><td>10.9 years</td></tr>
+      <tr><th scope="row">Mar 23, 2020</th><td>Jan 3, 2022</td><td>+114%</td><td>1.8 years</td></tr>
+      <tr><th scope="row">Oct 12, 2022</th><td>ongoing</td><td>doubled by April 2026</td><td>—</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p><strong>Results.</strong> The six completed bull markets lasted about 6.9 years on average (median about 5.6) and gained about 260% on average (median about 180%), all in price terms before dividends. Put the two tables together and the asymmetry is plain: since 1973 the S&amp;P 500 has spent most of its time in bull markets, and the gains in those phases dwarfed the losses in the bear markets.</p>
+
+<p>Bull markets are not smooth either. The 1987–2000 run, the longest, survived the near-20% declines of 1990 and 1998. The bull market that began in October 2022 went through a decline of about 19% in early 2025 without crossing the line.</p>
+
+<h2>Secular vs cyclical markets</h2>
+
+<p>The bull and bear markets above are <strong>cyclical</strong>: they last months to years and usually track the business cycle. Investors also speak of <strong>secular</strong> trends, long periods, often a decade or more, in which the market makes little or great progress overall.</p>
+
+<ul>
+  <li>The late 1960s to 1982 is often called a secular bear market. In our data the S&amp;P 500 closed at about 102 in August 1982, only about 10% above where it stood in early January 1970, and inflation ate far more than that.</li>
+  <li>1982 to 2000 was a secular bull market, including the longest cyclical bull run in the table, from December 1987 to March 2000.</li>
+  <li>2000 to 2013 was flat in price terms: the S&amp;P 500 only closed above its March 2000 record for good in 2013, after two bear markets.</li>
+</ul>
+
+<p>Secular labels are only clear in hindsight, but they are a useful reminder that a decade of poor returns is possible for any single market. The <%= link_to_instrument "^NDX", "Nasdaq 100" %> took more than 15 years to regain its 2000 peak.</p>
+
+<h2>Bear markets in Bitcoin</h2>
+
+<p>Applying the same 20% rule to <%= link_to_instrument "BTC-USD", "Bitcoin" %> is almost meaningless, because it crosses that line routinely. Measured from record close to lowest close in VantageLedger's data:</p>
+
+<ul>
+  <li>From about $19,500 in December 2017 to about $3,200 in December 2018, a loss of about 83%, not regained until November 2020.</li>
+  <li>From about $67,600 in November 2021 to about $15,800 in November 2022, a loss of about 77%, not regained until March 2024.</li>
+  <li>From its October 2025 record of about $124,800, Bitcoin had fallen to about $58,800 by June 2026, more than 50% lower.</li>
+</ul>
+
+<p>Declines of this size would rank among the worst in stock market history, and for Bitcoin they have been a recurring feature. See <%= link_to_article "cryptocurrency-for-beginners" %> before treating crypto like a stock index.</p>
+
+<h2>How investors handle each phase</h2>
+
+<h3>In a bull market</h3>
+<ul>
+  <li><strong>Rebalance.</strong> Rising stocks push your allocation above target; trimming back takes risk off without guessing the top. See <%= link_to_article "portfolio-rebalancing" %>.</li>
+  <li><strong>Avoid leverage and concentration</strong> just because recent returns have been high. The tables show how fast a long bull run can end.</li>
+  <li><strong>Build the cash buffer now</strong>, so a future bear market never forces you to sell stocks at a low.</li>
+</ul>
+
+<h3>In a bear market</h3>
+<ul>
+  <li><strong>Keep regular contributions going.</strong> Monthly buying during 2000–02 and 2008–09 bought shares at deeply discounted prices.</li>
+  <li><strong>Do not wait for the all-clear.</strong> The bottom is only visible afterwards, and the strongest days often come early in the recovery. See <%= link_to_article "time-in-the-market-vs-timing-the-market" %>.</li>
+  <li><strong>Watch volatility, not headlines.</strong> The <%= link_to_article "vix-volatility-index" %> usually spikes near the worst of a decline.</li>
+</ul>
+
+<p>If you follow trend signals such as the S&amp;P 500 crossing its 200-day moving average, you can get an email when it happens instead of watching every day.</p>
+
+<p class="article-cta"><%= link_to "Set an indicator alert", indicator_alerts_path, class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>What percentage drop is a bear market?</h3>
+<p>A close at least 20% below the most recent record close. A decline of 10% to 20% is a correction.</p>
+
+<h3>How long does the average bear market last?</h3>
+<p>For the seven S&amp;P 500 bear markets since 1973, about 15 months from peak to bottom on average, with a range from about one month (2020) to about 31 months (2000–02).</p>
+
+<h3>How long does the average bull market last?</h3>
+<p>The six completed S&amp;P 500 bull markets since 1974 lasted about 7 years on average, from 1.8 years (2020–22) to 12.3 years (1987–2000).</p>
+
+<h3>Are we in a bull or a bear market?</h3>
+<p>Check how far the index is from its latest record close: 20% or more below means a bear market by the usual definition. The live table above shows whether a decline is currently open, and the <%= link_to_instrument "^GSPC", "S&P 500 page" %> shows the latest close.</p>

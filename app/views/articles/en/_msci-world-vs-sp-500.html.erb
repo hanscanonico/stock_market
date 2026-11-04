@@ -1,0 +1,124 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>The S&amp;P 500 holds about 500 large US companies; in recent years the MSCI World has held roughly 1,300 to 1,400 large and mid-sized companies across 23 developed countries, with the US at about 70%.</li>
+    <li>Because of that US weight, the two indexes share the same largest holdings and move closely together; the real difference is the roughly 30% outside the US.</li>
+    <li>Leadership has rotated: from the end of 2001 to the end of 2007, developed international stocks (EFA) gained about 121% against about 42% for the S&amp;P 500, while from 2010 to 2025 the S&amp;P 500 gained about 728% against about 180%.</li>
+    <li>The choice is a bet on concentration versus breadth, not a sure path to higher returns: the S&amp;P 500 concentrates on one country and its tech giants; the MSCI World spreads across developed markets but still excludes emerging ones.</li>
+  </ul>
+</div>
+
+<p><strong>MSCI World or S&amp;P 500?</strong> Both are the backbone of countless index funds, and both have delivered strong returns. The S&amp;P 500 is a pure bet on large US companies. The MSCI World adds Japan, Europe, Canada, Australia and other developed markets, but because US companies are so large, it is still mostly American.</p>
+
+<p>This guide compares what each index holds, their sector and currency exposure, their performance with daily-updated data, the concentration risk in each, and the ETFs that track them. It ends with a framework for deciding, not a recommendation.</p>
+
+<h2>What are the S&amp;P 500 and the MSCI World?</h2>
+
+<p>The <strong>S&amp;P 500</strong> (<%= link_to_instrument "^GSPC", "^GSPC" %>) tracks about 500 of the largest US companies, chosen by a committee using rules on size, liquidity and profitability, and weighted by market capitalization. Its history and returns are covered in <%= link_to_article "sp-500-historical-returns" %>.</p>
+
+<p>The <strong>MSCI World</strong> index, published by MSCI, covers large and mid-sized companies in developed countries, also weighted by market capitalization. In recent years that has meant 23 countries and roughly 1,300 to 1,400 stocks; MSCI reviews the list regularly, so both counts move a little. It does <strong>not</strong> include emerging markets such as China, India, Taiwan or Brazil. Indexes that add them are the MSCI ACWI (All Country World Index) and the FTSE All-World.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        <th scope="col">S&amp;P 500</th>
+        <th scope="col">MSCI World</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Countries</th><td>United States only</td><td>About 23 developed markets</td></tr>
+      <tr><th scope="row">Number of stocks</th><td>About 500</td><td>Roughly 1,300 to 1,400</td></tr>
+      <tr><th scope="row">Company size</th><td>Large caps</td><td>Large and mid caps</td></tr>
+      <tr><th scope="row">US weight</th><td>100%</td><td>About 70% in recent years</td></tr>
+      <tr><th scope="row">Emerging markets</th><td>None</td><td>None</td></tr>
+      <tr><th scope="row">Largest holdings</th><td colspan="2">The same US mega-caps lead both</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>For a broader tour of how these benchmarks are built, see <%= link_to_article "stock-market-indexes-explained" %>.</p>
+
+<h2>How different are they really?</h2>
+
+<p>Less than the names suggest. With about 70% in US stocks, the MSCI World's American slice is very close to the S&amp;P 500 plus some mid-sized companies. Its largest holdings are the same US companies, mostly technology giants, that top the S&amp;P 500. As a result, the two indexes usually rise and fall together, and the gap between them comes almost entirely from the remaining 30% or so.</p>
+
+<p>That 30% is spread across Japan, the United Kingdom, Canada, France, Switzerland, Germany, Australia and other developed markets, each in the single digits. It brings more banks, industrial companies, pharmaceutical groups and consumer brands, and fewer software and semiconductor firms.</p>
+
+<h3>Sector tilt: technology</h3>
+
+<p>Both indexes lean heavily on information technology, the S&amp;P 500 more so: technology has been around a third of the S&amp;P 500 in recent years, and roughly a quarter of the MSCI World. That tilt helped the S&amp;P 500 through the 2010s and early 2020s. It also means the US index has more riding on a single sector.</p>
+
+<h2>MSCI World vs. S&amp;P 500: performance compared</h2>
+
+<p>The table below compares four US-listed ETFs to the latest close, all in US dollars: an S&amp;P 500 fund (<%= link_to_instrument "VOO", "VOO" %>), two all-world funds (<%= link_to_instrument "VT", "VT" %> and <%= link_to_instrument "ACWI", "ACWI" %>, which include emerging markets) and a developed-markets fund excluding the US and Canada (<%= link_to_instrument "EFA", "EFA" %>). The figures use daily closes adjusted for distributions, so dividends are included.</p>
+
+<%= article_trailing_returns "VOO", "VT", "ACWI", "EFA", years: [1, 3, 5, 10, 15] %>
+
+<p>Over the 10 years to October 2026, the S&amp;P 500 fund returned about 15% a year against about 12% for the global funds and about 9% for developed markets outside North America. The last 15 years have been an exceptional period for US stocks.</p>
+
+<p>It has not always been this way. From the end of 2001 to the end of 2007, EFA gained about 121% with dividends reinvested, while the S&amp;P 500 total-return index gained about 42%. From the end of 2009 to the end of 2025 the order reversed: about 728% for the S&amp;P 500 against about 180% for EFA. Long stretches of leadership by one region are normal, and they have ended before.</p>
+
+<h3>Seen from Europe: the currency effect</h3>
+
+<p>European investors usually buy UCITS versions of these funds, quoted in euros. The table below shows two of them in euros: <%= link_to_instrument "IWDA.AS", "iShares Core MSCI World (IWDA.AS)" %> and <%= link_to_instrument "VWCE.DE", "Vanguard FTSE All-World (VWCE.DE)" %>. Their figures are not directly comparable with the dollar table above, because they also include the movement of the euro against the dollar. VWCE.DE launched in 2019, so it has no 10-year figure.</p>
+
+<%= article_trailing_returns "IWDA.AS", "VWCE.DE", years: [1, 3, 5, 10] %>
+
+<p>Currency matters in both directions. From the end of 2007 to the end of September 2022, the euro lost about a third of its value against the dollar, which boosted the euro returns of dollar assets. For a US investor, the MSCI World adds a currency exposure the S&amp;P 500 does not have: about 30% of it is priced in yen, pounds, euros and other currencies, which helps when the dollar weakens and hurts when it strengthens.</p>
+
+<h2>Concentration risk: the case for and against the S&amp;P 500</h2>
+
+<p>In recent years, the ten largest companies have made up more than a third of the S&amp;P 500. That concentration has paid off because those companies grew their profits remarkably. It also means a large part of your money depends on a handful of firms, one sector and one country.</p>
+
+<p>The arguments for the S&amp;P 500 alone: US companies earn a large share of their revenue abroad, US markets are deep and well regulated, and fees are as low as they get. The arguments for the MSCI World: no country stays on top forever, US stocks have traded at higher valuations than the rest of the developed world in recent years, and spreading across countries reduces the risk of one economy's lost decade. Both arguments are reasonable; neither can be proven in advance. On how diversification works more generally, see <%= link_to_article "asset-allocation-diversification" %>.</p>
+
+<h2>Which ETFs track the S&amp;P 500 and the MSCI World?</h2>
+
+<h3>For US investors</h3>
+
+<ul>
+  <li><strong><%= link_to_instrument "VOO", "Vanguard S&P 500 ETF (VOO)" %></strong>: S&amp;P 500, expense ratio around 0.03% a year.</li>
+  <li><strong><%= link_to_instrument "VT", "Vanguard Total World Stock ETF (VT)" %></strong>: global stocks including emerging markets and small companies, thousands of holdings, a low expense ratio of well under 0.1%.</li>
+  <li><strong><%= link_to_instrument "ACWI", "iShares MSCI ACWI ETF (ACWI)" %></strong>: MSCI developed plus emerging markets, with a higher fee, around 0.3%.</li>
+  <li><strong><%= link_to_instrument "EFA", "iShares MSCI EAFE ETF (EFA)" %></strong>: developed markets outside the US and Canada, useful for adding non-US exposure to an existing S&amp;P 500 fund.</li>
+</ul>
+
+<p>US investors rarely buy an MSCI World fund as such. A common equivalent is an S&amp;P 500 or total US market fund combined with an international fund, or one all-world fund like VT.</p>
+
+<h3>For European investors</h3>
+
+<ul>
+  <li><strong><%= link_to_instrument "IWDA.AS", "iShares Core MSCI World (IWDA.AS)" %></strong> and <strong><%= link_to_instrument "SWRD.L", "SPDR MSCI World (SWRD.L)" %></strong> track the MSCI World.</li>
+  <li><strong><%= link_to_instrument "CSPX.L", "iShares Core S&P 500 (CSPX.L)" %></strong> tracks the S&amp;P 500.</li>
+  <li><strong><%= link_to_instrument "VWCE.DE", "Vanguard FTSE All-World (VWCE.DE)" %></strong> tracks the FTSE All-World, not an MSCI index; it includes emerging markets.</li>
+</ul>
+
+<p>New to these products? Start with <%= link_to_article "what-is-an-etf" %> and <%= link_to_article "how-to-invest-in-stocks" %>.</p>
+
+<p class="article-cta"><%= link_to "Compare an S&P 500 fund with a global fund", article_simulation_path("VOO", amount: 200, start_date: "2011-01-01", compare_with: "ACWI"), class: "btn btn-primary" %></p>
+
+<h2>How to decide: a framework, not a prediction</h2>
+
+<ol>
+  <li><strong>How much single-country risk do you accept?</strong> If your job, home and pension already depend on the US economy, a global index spreads that risk; the S&amp;P 500 concentrates it.</li>
+  <li><strong>Do you want emerging markets?</strong> Neither index has them. If you want the whole world in one fund, look at all-world funds instead.</li>
+  <li><strong>Can you live with lagging?</strong> Whichever you pick, there will be years, possibly a decade, when the other does better. The worst outcome is switching after the fact, buying last decade's winner.</li>
+  <li><strong>What does your account allow?</strong> Costs, tax treatment and the funds available in your 401(k), IRA or brokerage account may narrow the choice more than the index debate does.</li>
+  <li><strong>Simplicity counts.</strong> One broad, cheap fund you hold for decades beats a clever mix you keep changing.</li>
+</ol>
+
+<h2>FAQ</h2>
+
+<h3>Is the MSCI World just the S&amp;P 500 with extra steps?</h3>
+<p>Not quite, but about 70% of it is US stocks, so the two overlap heavily and share their largest holdings. The difference comes from the roughly 30% in other developed countries.</p>
+
+<h3>Does the MSCI World include emerging markets?</h3>
+<p>No. It covers developed markets only. The MSCI ACWI and the FTSE All-World add emerging markets such as China, India and Taiwan.</p>
+
+<h3>Which has performed better, the MSCI World or the S&amp;P 500?</h3>
+<p>The S&amp;P 500 has led over the past 10 and 15 years, as the live table shows, but non-US developed markets did far better from 2002 to 2007. Past leadership has not been a reliable guide to the next decade.</p>
+
+<h3>Should I hold both an S&amp;P 500 fund and an MSCI World fund?</h3>
+<p>You can, but the result is simply a portfolio with even more US weight than the MSCI World alone. If that is the goal, it works; if you wanted diversification, the overlap adds little.</p>

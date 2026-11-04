@@ -1,0 +1,117 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Le S&amp;P 500 regroupe environ 500 grandes entreprises américaines ; ces dernières années, le MSCI World en a compté environ 1 300 à 1 400, grandes et moyennes, réparties dans 23 pays développés, avec un poids américain d'environ 70 %.</li>
+    <li>À cause de ce poids des États-Unis, les deux indices partagent leurs plus grosses lignes et évoluent de près ; la vraie différence tient aux quelque 30 % investis hors des États-Unis.</li>
+    <li>Le leadership tourne : de fin 2001 à fin 2007, les actions des pays développés hors Amérique du Nord (EFA) ont gagné environ 121 % contre environ 42 % pour le S&amp;P 500, alors que de 2010 à 2025 le S&amp;P 500 a gagné environ 728 % contre environ 180 %.</li>
+    <li>Pour un épargnant français, l'enveloppe compte autant que l'indice : les ETF éligibles au PEA sur ces deux indices existent, sous forme d'ETF synthétiques.</li>
+  </ul>
+</div>
+
+<p><strong>MSCI World ou S&amp;P 500 ?</strong> C'est l'une des questions les plus posées par les épargnants français qui débutent avec les ETF. Les deux indices servent de base à d'innombrables fonds et ont tous deux beaucoup rapporté. Le S&amp;P 500 est un pari pur sur les grandes entreprises américaines. Le MSCI World y ajoute le Japon, l'Europe, le Canada, l'Australie et les autres pays développés, mais comme les sociétés américaines sont gigantesques, il reste majoritairement américain.</p>
+
+<p>Ce guide compare leur composition, leur exposition sectorielle et monétaire, leurs performances avec des données actualisées, le risque de concentration de chacun et les ETF qui les répliquent, y compris dans un PEA. Il se termine par une grille de décision, pas par une recommandation.</p>
+
+<h2>Que contiennent le S&amp;P 500 et le MSCI World ?</h2>
+
+<p>Le <strong>S&amp;P 500</strong> (<%= link_to_instrument "^GSPC", "^GSPC" %>) suit environ 500 des plus grandes entreprises américaines, sélectionnées par un comité selon des critères de taille, de liquidité et de rentabilité, et pondérées par leur capitalisation boursière. Son historique est détaillé dans <%= link_to_article "sp-500-historical-returns" %>.</p>
+
+<p>Le <strong>MSCI World</strong>, calculé par MSCI, couvre les grandes et moyennes capitalisations des pays développés, elles aussi pondérées par la capitalisation. Ces dernières années, cela représentait 23 pays et environ 1 300 à 1 400 actions ; MSCI révise régulièrement la liste, si bien que ces chiffres bougent un peu. Il n'inclut <strong>pas</strong> les pays émergents comme la Chine, l'Inde, Taïwan ou le Brésil. Les indices qui les ajoutent sont le MSCI ACWI (All Country World Index) et le FTSE All-World.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        <th scope="col">S&amp;P 500</th>
+        <th scope="col">MSCI World</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Pays</th><td>États-Unis uniquement</td><td>Environ 23 pays développés</td></tr>
+      <tr><th scope="row">Nombre d'actions</th><td>Environ 500</td><td>Environ 1 300 à 1 400</td></tr>
+      <tr><th scope="row">Taille des entreprises</th><td>Grandes capitalisations</td><td>Grandes et moyennes capitalisations</td></tr>
+      <tr><th scope="row">Poids des États-Unis</th><td>100 %</td><td>Environ 70 % ces dernières années</td></tr>
+      <tr><th scope="row">Pays émergents</th><td>Aucun</td><td>Aucun</td></tr>
+      <tr><th scope="row">Premières lignes</th><td colspan="2">Les mêmes géants américains en tête des deux</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Pour comprendre plus largement la construction des indices, lisez <%= link_to_article "stock-market-indexes-explained" %>.</p>
+
+<h2>Sont-ils vraiment si différents ?</h2>
+
+<p>Moins que leurs noms ne le laissent penser. Avec environ 70 % d'actions américaines, la partie américaine du MSCI World ressemble beaucoup au S&amp;P 500 augmenté de quelques entreprises moyennes. Ses premières lignes sont les mêmes géants américains, surtout technologiques, qui dominent le S&amp;P 500. Les deux indices montent et baissent donc souvent ensemble, et l'écart vient presque entièrement des 30 % restants.</p>
+
+<p>Ces 30 % se répartissent entre le Japon, le Royaume-Uni, le Canada, la France, la Suisse, l'Allemagne, l'Australie et les autres pays développés, chacun pesant moins de 10 %. La France n'y représente que quelques pour cent. Cette partie apporte davantage de banques, d'industriels, de laboratoires pharmaceutiques et de marques de consommation, et moins de logiciels et de semi-conducteurs.</p>
+
+<h3>Le biais sectoriel : la technologie</h3>
+
+<p>Les deux indices font la part belle aux technologies de l'information, le S&amp;P 500 davantage : la technologie y a pesé environ un tiers ces dernières années, contre à peu près un quart dans le MSCI World. Ce biais a porté le S&amp;P 500 dans les années 2010 et au début des années 2020 ; il signifie aussi que l'indice américain dépend davantage d'un seul secteur.</p>
+
+<h2>MSCI World ou S&amp;P 500 : quelles performances ?</h2>
+
+<p>Le tableau ci-dessous compare quatre ETF cotés aux États-Unis jusqu'à la dernière clôture, tous en dollars : un ETF S&amp;P 500 (<%= link_to_instrument "VOO", "VOO" %>), deux ETF monde (<%= link_to_instrument "VT", "VT" %> et <%= link_to_instrument "ACWI", "ACWI" %>, qui incluent les émergents) et un ETF des pays développés hors États-Unis et Canada (<%= link_to_instrument "EFA", "EFA" %>). Les chiffres reposent sur des clôtures ajustées des distributions : les dividendes sont inclus.</p>
+
+<%= article_trailing_returns "VOO", "VT", "ACWI", "EFA", years: [1, 3, 5, 10, 15] %>
+
+<p>Sur les 10 ans achevés en octobre 2026, l'ETF S&amp;P 500 a rapporté environ 15 % par an, contre environ 12 % pour les ETF monde et environ 9 % pour les pays développés hors Amérique du Nord, en dollars. Les quinze dernières années ont été exceptionnelles pour les actions américaines.</p>
+
+<p>Il n'en a pas toujours été ainsi. De fin 2001 à fin 2007, EFA a gagné environ 121 % dividendes réinvestis, contre environ 42 % pour le S&amp;P 500 dividendes réinvestis. De fin 2009 à fin 2025, l'ordre s'est inversé : environ 728 % pour le S&amp;P 500 contre environ 180 % pour EFA. De longues périodes de domination d'une région sont normales, et elles ont déjà pris fin par le passé.</p>
+
+<h3>Vu d'Europe : l'effet de change</h3>
+
+<p>Un épargnant français achète en général des ETF de droit européen (UCITS) cotés en euros. Le tableau suivant montre deux d'entre eux en euros : <%= link_to_instrument "IWDA.AS", "iShares Core MSCI World (IWDA.AS)" %> et <%= link_to_instrument "VWCE.DE", "Vanguard FTSE All-World (VWCE.DE)" %>. Ces chiffres ne se comparent pas directement au tableau en dollars, car ils intègrent aussi l'évolution de l'euro face au dollar. VWCE.DE n'ayant été lancé qu'en 2019, il n'a pas de chiffre à 10 ans.</p>
+
+<%= article_trailing_returns "IWDA.AS", "VWCE.DE", years: [1, 3, 5, 10] %>
+
+<p>Un ETF coté en euros n'élimine pas le risque de change : il dépend de la devise des actions détenues, pas de celle de la cotation. Un ETF S&amp;P 500 est exposé à 100 % au dollar, un ETF MSCI World à environ 70 %, le reste se répartissant entre yen, livre, euro et autres devises. De fin 2007 à fin septembre 2022, l'euro a perdu environ un tiers de sa valeur face au dollar, ce qui a dopé la performance en euros des actifs américains ; le mouvement inverse les pénaliserait. Des versions couvertes contre le risque de change existent, avec des frais en général plus élevés.</p>
+
+<h2>Le risque de concentration : pour et contre le S&amp;P 500</h2>
+
+<p>Ces dernières années, les dix premières entreprises ont pesé plus d'un tiers du S&amp;P 500. Cette concentration a payé, car ces sociétés ont fait croître leurs bénéfices de façon remarquable. Elle signifie aussi qu'une grande partie de votre argent dépend d'une poignée d'entreprises, d'un secteur et d'un pays.</p>
+
+<p>Les arguments pour le S&amp;P 500 seul : les entreprises américaines réalisent une grande partie de leur chiffre d'affaires à l'étranger, les marchés américains sont profonds et bien régulés, et les frais sont au plus bas. Les arguments pour le MSCI World : aucun pays ne reste éternellement en tête, les actions américaines se sont échangées à des valorisations plus élevées que le reste du monde développé ces dernières années, et répartir entre pays limite le risque d'une décennie perdue dans une seule économie. Les deux raisonnements se tiennent ; aucun ne peut être prouvé à l'avance. Sur la diversification en général, lisez <%= link_to_article "asset-allocation-diversification" %>.</p>
+
+<h2>Quels ETF pour investir sur le MSCI World ou le S&amp;P 500 ?</h2>
+
+<h3>Dans un PEA</h3>
+
+<p>Le PEA n'accepte que des titres européens. Pour y loger un indice mondial ou américain, les émetteurs proposent des <strong>ETF synthétiques</strong> : le fonds détient un panier d'actions européennes et échange sa performance, via un contrat d'échange (swap) avec une banque, contre celle de l'indice visé. Plusieurs grands émetteurs proposent ainsi des ETF MSCI World et S&amp;P 500 éligibles au PEA. Le mécanisme ajoute un risque de contrepartie encadré par la réglementation européenne, et la fiscalité avantageuse du PEA après cinq ans peut compenser des frais parfois un peu plus élevés. Les conditions évoluent : vérifiez l'éligibilité sur la fiche du fonds et les règles du plan sur impots.gouv.fr.</p>
+
+<h3>Dans un compte-titres ou une assurance-vie</h3>
+
+<ul>
+  <li><strong><%= link_to_instrument "IWDA.AS", "iShares Core MSCI World (IWDA.AS)" %></strong> et <strong><%= link_to_instrument "SWRD.L", "SPDR MSCI World (SWRD.L)" %></strong> répliquent le MSCI World ; ils ne sont pas éligibles au PEA.</li>
+  <li><strong><%= link_to_instrument "CSPX.L", "iShares Core S&P 500 (CSPX.L)" %></strong> réplique le S&amp;P 500.</li>
+  <li><strong><%= link_to_instrument "VWCE.DE", "Vanguard FTSE All-World (VWCE.DE)" %></strong> suit le FTSE All-World, et non un indice MSCI : il inclut les pays émergents, ce qui en fait un équivalent du MSCI ACWI plutôt que du MSCI World.</li>
+</ul>
+
+<p>Ces fonds sont capitalisants, c'est-à-dire qu'ils réinvestissent les dividendes, et leurs frais annuels restent en général inférieurs à 0,25 %. Les ETF américains comme VOO ou VT ne sont en principe pas accessibles aux particuliers européens. Pour les bases, lisez <%= link_to_article "what-is-an-etf" %> et <%= link_to_article "how-to-invest-in-stocks" %>.</p>
+
+<p class="article-cta"><%= link_to "Simuler un investissement mensuel dans le MSCI World", article_simulation_path("IWDA.AS", amount: 200, start_date: "2012-01-01"), class: "btn btn-primary" %></p>
+
+<h2>Comment choisir : une grille de décision</h2>
+
+<ol>
+  <li><strong>Quel risque pays acceptez-vous ?</strong> Le S&amp;P 500 concentre tout sur une économie et une devise ; le MSCI World répartit, sans supprimer la domination américaine.</li>
+  <li><strong>Voulez-vous des pays émergents ?</strong> Aucun des deux n'en contient. Pour le monde entier en un seul fonds, regardez du côté des ETF ACWI ou FTSE All-World.</li>
+  <li><strong>Quelle enveloppe ?</strong> Si vous investissez via un PEA, le choix se fait parmi les ETF synthétiques éligibles ; en compte-titres ou en assurance-vie, l'offre est plus large mais la fiscalité différente.</li>
+  <li><strong>Supporterez-vous d'être derrière ?</strong> Quel que soit votre choix, il y aura des années, peut-être une décennie, où l'autre fera mieux. Le pire scénario est de changer après coup pour acheter le gagnant de la décennie écoulée.</li>
+  <li><strong>La simplicité compte.</strong> Un seul ETF large et peu cher conservé des décennies vaut mieux qu'un assemblage astucieux que l'on modifie sans cesse.</li>
+</ol>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Le MSCI World, est-ce un S&amp;P 500 déguisé ?</h3>
+<p>Pas tout à fait, mais environ 70 % de l'indice est constitué d'actions américaines : les deux se recoupent largement et partagent leurs premières lignes. La différence vient des quelque 30 % investis dans les autres pays développés.</p>
+
+<h3>Le MSCI World contient-il des pays émergents ?</h3>
+<p>Non, uniquement des pays développés. Le MSCI ACWI et le FTSE All-World, suivi par VWCE.DE, ajoutent les émergents comme la Chine, l'Inde ou Taïwan.</p>
+
+<h3>Peut-on mettre un ETF MSCI World ou S&amp;P 500 dans un PEA ?</h3>
+<p>Oui, via des ETF synthétiques éligibles qui détiennent des actions européennes et répliquent l'indice par un swap. Les ETF physiques comme IWDA.AS ou CSPX.L ne sont pas éligibles.</p>
+
+<h3>Faut-il détenir à la fois un ETF S&amp;P 500 et un ETF MSCI World ?</h3>
+<p>C'est possible, mais on obtient simplement un portefeuille encore plus américain que le MSCI World seul. Si c'est le but, cela fonctionne ; si vous cherchiez à diversifier, le recoupement apporte peu.</p>

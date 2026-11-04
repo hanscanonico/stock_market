@@ -1,0 +1,152 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Des taux plus élevés réduisent la valeur actuelle des bénéfices futurs, renchérissent le crédit des entreprises et rendent les obligations plus concurrentielles : c'est pourquoi la hausse des taux pèse en général sur la valorisation des actions.</li>
+    <li>La Fed et la BCE ne fixent que leurs taux directeurs, à très court terme ; le taux à 10 ans, qui compte le plus pour les valorisations, est déterminé par le marché obligataire.</li>
+    <li>En 2022, le taux à 10 ans américain est passé d'environ 1,5 % à plus de 4 %, le S&amp;P 500 a perdu environ 25 % entre son sommet de janvier et son point bas d'octobre, et l'ETF d'obligations longues TLT a cédé environ 31 % sur l'année.</li>
+    <li>Les valeurs de croissance « longues » sont les plus sensibles aux taux ; les banques et les services aux collectivités réagissent de façon plus nuancée.</li>
+    <li>Le lien n'est pas mécanique : de mi-2004 à mi-2006, la Fed a relevé son taux de 1 % à 5,25 % et le S&amp;P 500 a tout de même progressé.</li>
+  </ul>
+</div>
+
+<p><strong>Les taux d'intérêt influencent la bourse</strong> par trois canaux : ils modifient la valeur actuelle des bénéfices futurs, le coût de l'endettement des entreprises et l'attrait des obligations et du livret face aux actions. Quand les taux montent vite et plus que prévu, les actions baissent généralement, à commencer par les valeurs de croissance les plus chères. Quand ils baissent, c'est souvent l'inverse.</p>
+
+<p>Voilà pour la théorie, et 2022 l'a illustrée à la perfection. Mais les taux montent aussi quand l'économie tourne à plein régime et que les bénéfices progressent, et dans ces phases les actions montent souvent avec eux. Savoir <em>pourquoi</em> les taux bougent compte autant que leur direction.</p>
+
+<h2>Pourquoi les taux d'intérêt comptent-ils pour la bourse ?</h2>
+
+<h3>1. Le taux d'actualisation : la valeur des bénéfices futurs</h3>
+
+<p>Une action est un droit sur les flux de trésorerie futurs d'une entreprise. Pour estimer aujourd'hui la valeur d'un euro perçu dans plusieurs années, on l'actualise avec un taux qui part du rendement sans risque des emprunts d'État, auquel on ajoute une prime de risque. Si ce taux monte, la valeur actuelle baisse.</p>
+
+<p>Un exemple simple : 100 € perçus dans dix ans valent aujourd'hui 100 ÷ 1,02<sup>10</sup> ≈ 82 € avec un taux de 2 %, mais seulement 100 ÷ 1,05<sup>10</sup> ≈ 61 € à 5 %. Rien n'a changé dans l'entreprise, et pourtant la valeur de ce paiement futur a fondu d'environ un quart.</p>
+
+<p>Le modèle classique d'actualisation des dividendes (modèle de Gordon-Shapiro) dit la même chose pour une action entière :</p>
+
+<p class="article-formula">Prix = Dividende de l'an prochain ÷ (Rendement exigé − Taux de croissance)</p>
+
+<p>Une entreprise qui versera 4 € l'an prochain, avec une croissance de 4 % par an et un rendement exigé de 8 %, vaut 4 ÷ (0,08 − 0,04) = 100 €. Si la hausse des taux obligataires pousse le rendement exigé à 9 %, elle ne vaut plus que 4 ÷ 0,05 = 80 €, soit 20 % de moins sans le moindre changement dans son activité.</p>
+
+<h3>2. Le coût du crédit</h3>
+
+<p>Les entreprises endettées paient plus d'intérêts lorsqu'elles se refinancent à des taux plus élevés, ce qui ronge leurs bénéfices. Les ménages voient grimper le coût des crédits immobiliers et à la consommation, et dépensent moins. L'immobilier, l'automobile et les petites entreprises dépendantes du crédit bancaire le ressentent en premier.</p>
+
+<h3>3. La concurrence des obligations et du monétaire</h3>
+
+<p>Quand un placement monétaire ou un fonds euros ne rapporte presque rien, les épargnants doivent prendre du risque pour obtenir un rendement. Quand le monétaire rapporte 3 ou 4 %, la question se pose différemment. Une comparaison classique oppose le <strong>rendement bénéficiaire</strong> des actions (bénéfices divisés par le cours, l'inverse du PER) au taux à 10 ans : plus l'écart est faible, moins les actions rémunèrent leur surcroît de risque.</p>
+
+<h2>Taux directeurs de la Fed et de la BCE contre taux de marché</h2>
+
+<p>On parle de « taux » pour deux choses différentes, et les confondre crée des malentendus.</p>
+
+<ul>
+  <li><strong>Les taux directeurs</strong> sont fixés par les banques centrales : le taux des fonds fédéraux pour la Réserve fédérale américaine, le taux de la facilité de dépôt pour la Banque centrale européenne. Ils pilotent les taux très courts, comme le rendement des bons du Trésor américain à 3 mois (<%= link_to_instrument "^IRX", "^IRX" %>), qui épouse de près les anticipations de politique de la Fed.</li>
+  <li><strong>Le taux à 10 ans</strong> (<%= link_to_instrument "^TNX", "^TNX" %> pour les États-Unis, l'OAT 10 ans en France) se forme chaque jour sur le marché obligataire. Il reflète les taux courts attendus sur dix ans, l'inflation anticipée et une prime de terme. Les taux des crédits immobiliers et la valorisation des actions en dépendent.</li>
+</ul>
+
+<p>Les deux évoluent souvent dans le même sens, mais pas toujours au même rythme. Une banque centrale peut baisser son taux pendant que les taux longs montent, si les investisseurs s'inquiètent de l'inflation ou de la dette publique. Le guide sur les <%= link_to_article "treasury-yields-and-the-yield-curve", "rendements obligataires et la courbe des taux" %> explique comment s'articulent les différentes échéances.</p>
+
+<h2>Les taux américains aujourd'hui</h2>
+
+<p>Le tableau ci-dessous présente le dernier rendement des bons du Trésor américain à 3 mois et à 10 ans, leur niveau un an plus tôt et leur fourchette sur 52 semaines.</p>
+
+<%= article_snapshot "^IRX", "^TNX", unit: :percent %>
+
+<p>Comparez les deux lignes. Quand le taux à 3 mois dépasse le taux à 10 ans, la courbe est inversée : le marché obligataire anticipe en général des baisses de taux de la Fed à venir.</p>
+
+<h2>Cas d'école : ce que la hausse des taux a provoqué en 2022</h2>
+
+<p>2022 a été le choc de taux le plus violent depuis quarante ans. Face à une inflation au plus haut depuis le début des années 1980, la Fed a relevé son taux à partir de mars 2022, onze fois jusqu'en juillet 2023, pour un total de 5,25 points. La BCE a suivi à partir de juillet 2022 : son taux de dépôt est passé de −0,5 % à 4 % en septembre 2023. Voici ce que montrent les clôtures quotidiennes de VantageLedger :</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Série</th>
+        <th scope="col">Fin 2021</th>
+        <th scope="col">Fin de période 2022</th>
+        <th scope="col">Variation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Taux US à 3 mois (^IRX)</th><td>0,03 %</td><td>4,26 % (30 déc.)</td><td>+4,2 points</td></tr>
+      <tr><th scope="row">Taux US à 10 ans (^TNX)</th><td>1,51 %</td><td>4,23 % (24 oct.)</td><td>+2,7 points</td></tr>
+      <tr><th scope="row">S&amp;P 500, du sommet au creux (^GSPC)</th><td>4 797 (3 janv.)</td><td>3 577 (12 oct.)</td><td>−25 %</td></tr>
+      <tr><th scope="row">Nasdaq 100, année 2022 (^NDX)</th><td>16 320</td><td>10 940 (30 déc.)</td><td>−33 %</td></tr>
+      <tr><th scope="row">CAC 40, année 2022 (^FCHI)</th><td>7 153</td><td>6 474 (30 déc.)</td><td>−9 %</td></tr>
+      <tr><th scope="row">ETF Trésor US 20 ans et plus, année 2022 (TLT)</th><td colspan="2">Coupons inclus</td><td>−31 %</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Deux points rendent 2022 singulière. D'abord, le Nasdaq 100, riche en valeurs de croissance, a chuté bien plus que le marché, comme le prédit le calcul d'actualisation pour des entreprises dont les profits sont lointains. Le CAC 40, plus chargé en banques, énergie et luxe, a mieux résisté, même s'il a perdu plus de 20 % entre janvier et septembre. Ensuite, les obligations ont baissé en même temps que les actions : l'<%= link_to_instrument "TLT", "ETF iShares 20+ Year Treasury Bond (TLT)" %> a perdu environ 31 % coupons compris, et l'amortisseur habituel des portefeuilles diversifiés a fait défaut. Les fonds euros, eux, ne baissent pas, mais leurs rendements n'ont remonté que progressivement. Pour le contexte de ce marché baissier, lisez <%= link_to_article "bull-vs-bear-market" %>.</p>
+
+<p>Le mouvement a aussi joué dans l'autre sens. Quand le taux à 10 ans américain est retombé de près de 5 % mi-octobre 2023 à environ 3,9 % en fin d'année, le S&amp;P 500 a gagné environ 16 % depuis sa clôture du 27 octobre et TLT environ 18 %, coupons compris.</p>
+
+<h2>Quels secteurs sont les plus sensibles aux taux ?</h2>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Secteur</th>
+        <th scope="col">Réaction habituelle à la hausse des taux</th>
+        <th scope="col">2022, dividendes inclus</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Croissance « longue » (technologie)</th><td>La plus touchée : sa valeur repose sur des profits lointains</td><td>XLK environ −28 %</td></tr>
+      <tr><th scope="row">Financières</th><td>Mitigée : meilleures marges de crédit, mais pertes sur crédits et sur obligations</td><td>XLF environ −11 %</td></tr>
+      <tr><th scope="row">Services aux collectivités</th><td>Souvent pénalisés comme « quasi-obligations », mais défensifs en récession</td><td>XLU environ +1 %</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Les valeurs de croissance</h3>
+<p>Une jeune entreprise dont l'essentiel des bénéfices est attendu dans dix ou vingt ans se comporte comme une obligation très longue : une petite variation du taux d'actualisation change fortement sa valeur. Dans l'exemple du modèle de Gordon, une action dont le dividende croît de 6 % par an avec un rendement exigé de 8 % vaut 50 fois son dividende ; à 9 %, elle n'en vaut plus qu'environ 33 fois, soit un tiers de moins.</p>
+
+<h3>Les financières</h3>
+<p>Les banques gagnent plus sur leurs prêts quand les taux montent, surtout si les taux longs montent plus vite que la rémunération des dépôts. Mais une hausse brutale leur inflige des pertes sur les obligations qu'elles détiennent et freine la demande de crédit. Le <%= link_to_instrument "XLF", "Financial Select Sector SPDR (XLF)" %> a perdu environ 11 % en 2022 dividendes compris, contre environ 18 % pour le S&amp;P 500 sur la même base, et en mars 2023 des moins-values latentes sur obligations ont précipité la chute de Silicon Valley Bank.</p>
+
+<h3>Les services aux collectivités</h3>
+<p>Électricité, gaz, eau : ces sociétés versent des dividendes élevés et stables et portent beaucoup de dette, d'où leur réputation de substituts aux obligations, pénalisés quand les taux montent. En 2022 pourtant, l'<%= link_to_instrument "XLU", "Utilities Select Sector SPDR (XLU)" %> a fini en légère hausse, car ses bénéfices réguliers rassuraient pendant que le reste du marché baissait. Le comportement d'un secteur dépend de tout l'environnement, pas des seuls taux.</p>
+
+<h2>Pourquoi le lien n'est pas mécanique</h2>
+
+<p>Si la hausse des taux faisait toujours baisser la bourse, investir serait simple. Ce n'est pas le cas, car les taux montent souvent pour de bonnes raisons.</p>
+
+<ul>
+  <li><strong>La croissance fait monter les taux.</strong> De juin 2004 à juin 2006, la Fed a relevé son taux de 1 % à 5,25 % en dix-sept étapes, et le S&amp;P 500 a tout de même gagné environ 12 % hors dividendes. La progression des bénéfices l'a emporté sur l'effet des taux.</li>
+  <li><strong>La reprise fait monter les rendements.</strong> D'environ 0,5 % en août 2020, le taux à 10 ans américain a à peu près triplé pour atteindre 1,5 % fin 2021, pendant que le S&amp;P 500 gagnait environ 44 %.</li>
+  <li><strong>Une baisse des taux peut être une mauvaise nouvelle.</strong> Les rendements s'effondrent souvent à l'approche d'une récession, et les actions baissent malgré tout parce que les bénéfices vont reculer.</li>
+</ul>
+
+<p>Ce qui pénalise le plus les actions, c'est une hausse des taux tirée par l'inflation plutôt que par la croissance, surtout si elle est plus rapide que prévu. La surprise compte plus que le niveau.</p>
+
+<h2>Ce que cela change pour votre portefeuille</h2>
+
+<p>Les taux sont l'une des rares forces macroéconomiques dont l'effet sur les valorisations est clair, mais les anticiper est aussi difficile que de prévoir la bourse. Quelques leçons durables :</p>
+
+<ul>
+  <li><strong>Connaissez votre sensibilité aux taux.</strong> Les fonds d'obligations longues et les actions de croissance chères portent tous deux un fort risque de taux. Détenir les deux ne le diversifie pas, comme l'a montré 2022.</li>
+  <li><strong>Le rendement du monétaire change la donne.</strong> Quand les placements sans risque rapportent plusieurs pour cent, garder de la trésorerie pour ses projets proches n'est plus un manque à gagner.</li>
+  <li><strong>Diversifiez les moteurs de performance.</strong> Des actifs qui réagissent différemment à l'inflation, comme l'or, peuvent aider : voir <%= link_to_article "gold-vs-stocks" %>.</li>
+</ul>
+
+<p>Sur VantageLedger, vous pouvez suivre les taux eux-mêmes à côté de n'importe quelle action ou ETF, les superposer sur un même graphique et parcourir toutes les séries de <%= link_to "taux d'intérêt", instruments_path(category: "interest_rate") %>.</p>
+
+<p class="article-cta"><%= link_to "Voir le graphique du taux à 10 ans américain", instrument_path("^TNX"), class: "btn btn-primary" %></p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>La hausse des taux fait-elle toujours baisser la bourse ?</h3>
+<p>Non. Des taux qui montent parce que l'économie est solide coïncident souvent avec une bourse en hausse, comme en 2004–2006. Les dégâts viennent quand les taux grimpent vite à cause de l'inflation, comme en 2022.</p>
+
+<h3>Quelles actions profitent de la hausse des taux ?</h3>
+<p>Les banques et les assureurs peuvent mieux rémunérer leurs prêts et leurs placements, et les entreprises très riches en trésorerie touchent davantage d'intérêts. Ces gains sont souvent effacés par le ralentissement et les pertes obligataires : même les financières ont baissé en 2022.</p>
+
+<h3>La BCE fixe-t-elle les taux des crédits immobiliers ?</h3>
+<p>Seulement de façon indirecte. La BCE fixe ses taux directeurs à court terme ; les taux longs, sur lesquels s'appuient les crédits immobiliers à taux fixe, sont déterminés par le marché obligataire selon les anticipations de croissance, d'inflation et de politique monétaire.</p>
+
+<h3>Pourquoi actions et obligations ont-elles baissé ensemble en 2022 ?</h3>
+<p>Les deux étaient valorisées pour des taux très bas. Quand l'inflation a fait monter les rendements, le prix des obligations a baissé mécaniquement et la valorisation des actions avec lui : la corrélation négative habituelle entre les deux s'est rompue.</p>

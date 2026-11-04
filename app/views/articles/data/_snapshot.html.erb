@@ -1,0 +1,27 @@
+<figure class="article-data">
+  <div class="article-table-wrap">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.snapshot.instrument") %></th>
+          <th scope="col"><%= t("articles.data.snapshot.latest") %></th>
+          <th scope="col"><%= t("articles.data.snapshot.year_ago") %></th>
+          <th scope="col"><%= t("articles.data.snapshot.range") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.rows.each do |row| %>
+          <tr>
+            <th scope="row"><%= link_to_instrument row.series.symbol, row.series.name %></th>
+            <td><span class="article-figure"><%= article_level(row.close, row.series, unit) %></span></td>
+            <td><%= article_level(row.year_ago, row.series, unit) %></td>
+            <td><%= article_level(row.low, row.series, unit) %> – <%= article_level(row.high, row.series, unit) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.snapshot.caption_html", date: article_date(result.as_of)) %>
+  </figcaption>
+</figure>
