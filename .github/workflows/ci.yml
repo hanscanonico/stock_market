@@ -81,21 +81,19 @@ jobs:
         # parallel_tests' `--only-group` is 1-indexed. Keep this in sync
         # with `-n 4` below.
         ci_node: [1, 2, 3, 4]
-    services:
-      # No health check: Postgres boots while the steps before "Wait for Postgres" run.
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-        ports:
-          - 5432:5432
     env:
       RAILS_ENV: test
       DATABASE_USERNAME: postgres
       DATABASE_PASSWORD: postgres
       DATABASE_HOST: localhost
     steps:
+      # Not a service container: those pull and start before the first step,
+      # while this pull overlaps the setup steps below.
+      - name: Start Postgres
+        run: |
+          (docker run --detach --name postgres --publish 5432:5432 \
+             --env POSTGRES_USER=postgres --env POSTGRES_PASSWORD=postgres postgres:17 > /tmp/postgres.log 2>&1 &)
+
       # The runner's disk starts cold: its first Chrome launch took 24s, the next
       # one 0.8s. Pay that in the background while the steps below set up.
       - name: Warm up Chrome
@@ -120,15 +118,16 @@ jobs:
           restore-keys: rspec-runtimes-
 
       - name: Wait for Postgres
-        run: timeout 60 bash -c 'until pg_isready -q -h localhost -U postgres; do sleep 0.5; done'
+        run: |
+          timeout 120 bash -c 'until pg_isready -q -h localhost -U postgres; do sleep 0.5; done' \
+            || { cat /tmp/postgres.log; docker ps --all; exit 1; }
 
       - name: Prepare database
         run: bin/rails db:test:prepare
 
-      # Each matrix job has its own isolated Postgres service, and
-      # `--only-group` spawns a single worker that parallel_tests always
-      # assigns TEST_ENV_NUMBER='' — so every node uses the unsuffixed
-      # test database.
+      # Each matrix job has its own Postgres, and `--only-group` spawns a
+      # single worker that parallel_tests always assigns TEST_ENV_NUMBER=''
+      # — so every node uses the unsuffixed test database.
       - name: Run tests
         run: |
           group_by=()
