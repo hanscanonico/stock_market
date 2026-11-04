@@ -12,16 +12,7 @@ RSpec.describe "PostHog identify", type: :system, js: true do
     }
   JS
 
-  around do |example|
-    importmap = Rails.application.importmap
-    real_pin = importmap.packages.fetch("posthog-js").path
-    ENV["POSTHOG_KEY"] = "phc_test"
-    importmap.pin "posthog-js", to: "data:text/javascript,#{ERB::Util.url_encode(fake_posthog)}"
-    example.run
-  ensure
-    ENV.delete("POSTHOG_KEY")
-    importmap.pin "posthog-js", to: real_pin
-  end
+  include_context "with posthog-js replaced", fake_posthog
 
   before { driven_by(:selenium_chrome_headless) }
 
@@ -48,11 +39,10 @@ RSpec.describe "PostHog identify", type: :system, js: true do
   end
 
   context "with a user" do
-    it "marks their person as not internal" do
+    it "sets no person property, so a test account tagged by hand in PostHog stays tagged" do
       user = create(:user)
 
-      expect(identified_with_consent_as(user))
-        .to eq("id" => user.id.to_s, "properties" => { "$internal_or_test_user" => false })
+      expect(identified_with_consent_as(user)).to eq("id" => user.id.to_s, "properties" => nil)
     end
   end
 end

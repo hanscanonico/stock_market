@@ -24,16 +24,7 @@ RSpec.describe "PostHog pageviews", type: :system, js: true do
     }
   JS
 
-  around do |example|
-    importmap = Rails.application.importmap
-    real_pin = importmap.packages.fetch("posthog-js").path
-    ENV["POSTHOG_KEY"] = "phc_test"
-    importmap.pin "posthog-js", to: "data:text/javascript,#{ERB::Util.url_encode(fake_posthog)}"
-    example.run
-  ensure
-    ENV.delete("POSTHOG_KEY")
-    importmap.pin "posthog-js", to: real_pin
-  end
+  include_context "with posthog-js replaced", fake_posthog
 
   before { driven_by(:selenium_chrome_headless) }
 

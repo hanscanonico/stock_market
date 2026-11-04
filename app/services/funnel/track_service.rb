@@ -31,13 +31,17 @@ module Funnel
       FunnelEventJob.perform_later(
         event: @event.to_s,
         distinct_id: @user.id.to_s,
-        properties: @properties.merge(plan: @user.plan, role: @user.role,
-                                      "$set": PosthogSettings.person_properties(@user)),
+        properties: @properties.merge(plan: @user.plan, role: @user.role, **person_set),
         timestamp: @occurred_at.iso8601(6),
         uuid: SecureRandom.uuid
       )
     rescue StandardError => e
       Sentry.capture_exception(e, extra: { event: @event, user_id: @user.id }) if Sentry.initialized?
+    end
+
+    def person_set
+      properties = PosthogSettings.person_properties(@user)
+      properties.empty? ? {} : { "$set": properties }
     end
   end
 end

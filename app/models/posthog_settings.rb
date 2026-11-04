@@ -10,8 +10,9 @@ module PosthogSettings
     user.admin?
   end
 
+  # Never sets false: that would untag test accounts marked internal by hand in PostHog.
   def self.person_properties(user)
-    { INTERNAL_USER_PROPERTY => internal_user?(user) }
+    internal_user?(user) ? { INTERNAL_USER_PROPERTY => true } : {}
   end
 
   def self.key

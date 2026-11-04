@@ -20,12 +20,12 @@ RSpec.describe "PostHog meta tags" do
   end
 
   context "with a user signed in" do
-    it "tells the browser they are not internal" do
+    it "leaves the person property alone, so a test account tagged by hand in PostHog stays tagged" do
       sign_in create(:user)
 
       get root_path
 
-      expect(internal_user_meta["content"]).to eq("false")
+      expect(internal_user_meta).to be_nil
     end
   end
 

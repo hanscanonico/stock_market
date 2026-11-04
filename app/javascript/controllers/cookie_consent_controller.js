@@ -101,7 +101,7 @@ export default class extends Controller {
     if (!userId) return
 
     const internal = document.querySelector('meta[name="posthog-internal-user"]')?.content === "true"
-    posthog?.identify(userId, { $internal_or_test_user: internal })
+    posthog?.identify(userId, internal ? { $internal_or_test_user: true } : undefined)
   }
 
   #captureTurboVisits(posthog) {

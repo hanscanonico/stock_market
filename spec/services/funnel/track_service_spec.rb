@@ -21,8 +21,7 @@ RSpec.describe Funnel::TrackService do
         expect(job).to include(event: "paywall_viewed", distinct_id: consenting_user.id.to_s,
                                timestamp: Time.current.iso8601(6))
         expect(job[:uuid]).to match(/\A\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/)
-        expect(job[:properties].symbolize_keys).to eq(via: "gate", plan: "free", role: "user",
-                                                      "$set": { "$internal_or_test_user" => false })
+        expect(job[:properties].symbolize_keys).to eq(via: "gate", plan: "free", role: "user")
       end
     end
   end

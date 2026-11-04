@@ -53,3 +53,6 @@ Consent, however, lived only in the browser's `localStorage`, which the server c
 - Delivery failures that outlast the retries stay visible in Solid Queue's failed executions.
 - PostHog's revenue analytics still has to be pointed at `subscription_started`, using the
   `revenue` (minor units), `currency` and `subscription_id` properties.
+- Admins' events, and their browser identify, `$set` `$internal_or_test_user: true` (STO-72), the
+  person property behind the project's "filter out internal and test users" cohort. Nothing ever
+  sets it to false, so test accounts tagged by hand in PostHog stay tagged.
