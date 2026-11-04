@@ -5,37 +5,55 @@ on:
   push:
     branches: [ master ]
 
-jobs:
-  scan_ruby:
-    runs-on: ubuntu-latest
+# A new push to a pull request supersedes its running checks. Each master push
+# gets a group of its own, so none is cancelled and every merge deploys.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+jobs:
+  # The static checks share one job: each takes seconds, and every job is
+  # billed as at least a full minute.
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      RUBOCOP_CACHE_ROOT: tmp/lint-cache
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
 
       - name: Set up Ruby
+        id: ruby
         uses: ruby/setup-ruby@v1
         with:
           ruby-version: .ruby-version
           bundler-cache: true
+
+      # Both linters key each result on the file's content. erb_lint's key omits
+      # RuboCop's version, config and custom cops, so this key covers them.
+      - name: Restore lint caches
+        id: lint-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: tmp/lint-cache
+          key: lint-${{ hashFiles('.ruby-version', 'Gemfile.lock', '.rubocop.yml', '.erb_lint.yml', 'lib/rubocop/**') }}-${{ github.sha }}
+          restore-keys: lint-${{ hashFiles('.ruby-version', 'Gemfile.lock', '.rubocop.yml', '.erb_lint.yml', 'lib/rubocop/**') }}-
+
+      - name: Lint code for consistent style
+        run: bin/rubocop -f github
+
+      # The checks below still run after an earlier one fails, so a push reports every failure at once.
+      - name: Lint ERB templates
+        if: ${{ !cancelled() && steps.ruby.outcome == 'success' }}
+        run: bin/erb_lint --lint-all --cache --cache-dir tmp/lint-cache/erb_lint
 
       - name: Scan for common Rails security vulnerabilities using static analysis
+        if: ${{ !cancelled() && steps.ruby.outcome == 'success' }}
         run: bin/brakeman --no-pager
 
-  scan_js:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: .ruby-version
-          bundler-cache: true
-
       - name: Scan for security vulnerabilities in JavaScript dependencies
+        if: ${{ !cancelled() && steps.ruby.outcome == 'success' }}
         run: bin/importmap audit
 
       # Keystone of the vendored-JS update flow: fails on any head where
@@ -44,46 +62,44 @@ jobs:
       # re-downloaded the files. Also catches a human editing the manifest
       # without running bin/vendor_js sync.
       - name: Vendored JS matches package.json
+        if: ${{ !cancelled() && steps.ruby.outcome == 'success' }}
         run: ruby bin/vendor_js check
 
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+      - name: Save lint caches
+        if: ${{ !cancelled() && steps.ruby.outcome == 'success' && steps.lint-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v6
         with:
-          ruby-version: .ruby-version
-          bundler-cache: true
-
-      - name: Lint code for consistent style
-        run: bin/rubocop -f github
-
-      - name: Lint ERB templates
-        run: bin/erb_lint --lint-all
+          path: tmp/lint-cache
+          key: ${{ steps.lint-cache.outputs.cache-primary-key }}
 
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         # parallel_tests' `--only-group` is 1-indexed. Keep this in sync
         # with `-n 4` below.
         ci_node: [1, 2, 3, 4]
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-        ports:
-          - 5432:5432
-        options: --health-cmd "pg_isready -U postgres" --health-interval 10s --health-timeout 5s --health-retries 5
+    env:
+      RAILS_ENV: test
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: postgres
+      DATABASE_HOST: localhost
     steps:
-      - name: Install packages
-        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y build-essential git libyaml-dev pkg-config google-chrome-stable
+      # Not a service container: those pull and start before the first step,
+      # while this pull overlaps the setup steps below.
+      - name: Start Postgres
+        run: |
+          (docker run --detach --name postgres --publish 5432:5432 \
+             --env POSTGRES_USER=postgres --env POSTGRES_PASSWORD=postgres postgres:17 > /tmp/postgres.log 2>&1 &)
+
+      # The runner's disk starts cold: its first Chrome launch took 24s, the next
+      # one 0.8s. Pay that in the background while the steps below set up.
+      - name: Warm up Chrome
+        run: |
+          (cat /opt/google/chrome/chrome /opt/google/chrome/*.pak /opt/google/chrome/*.dat /opt/google/chrome/*.bin || true
+           timeout 120 google-chrome --headless --no-sandbox --disable-gpu --dump-dom 'data:text/html,<p>warm</p>') > /dev/null 2>&1 &
 
       - name: Checkout code
         uses: actions/checkout@v7
@@ -94,20 +110,31 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
-      - name: Run tests
-        env:
-          RAILS_ENV: test
-          DATABASE_USERNAME: postgres
-          DATABASE_PASSWORD: postgres
-          DATABASE_HOST: localhost
-          # REDIS_URL: redis://localhost:6379/0
-        # Each matrix job has its own isolated Postgres service, and
-        # `--only-group` spawns a single worker that parallel_tests always
-        # assigns TEST_ENV_NUMBER='' — so every node uses the unsuffixed
-        # test database.
+      - name: Restore spec runtimes
+        uses: actions/cache/restore@v6
+        with:
+          path: tmp/ci/rspec_runtimes.log
+          key: rspec-runtimes-${{ github.sha }}
+          restore-keys: rspec-runtimes-
+
+      - name: Wait for Postgres
         run: |
-          bin/rails db:test:prepare
-          bundle exec parallel_test -n 4 --only-group ${{ matrix.ci_node }} --type rspec
+          timeout 120 bash -c 'until pg_isready -q -h localhost -U postgres; do sleep 0.5; done' \
+            || { cat /tmp/postgres.log; docker ps --all; exit 1; }
+
+      - name: Prepare database
+        run: bin/rails db:test:prepare
+
+      # Each matrix job has its own Postgres, and `--only-group` spawns a
+      # single worker that parallel_tests always assigns TEST_ENV_NUMBER=''
+      # — so every node uses the unsuffixed test database.
+      - name: Run tests
+        run: |
+          group_by=()
+          if [ -s tmp/ci/rspec_runtimes.log ]; then
+            group_by=(--group-by runtime --runtime-log tmp/ci/rspec_runtimes.log --allowed-missing 100)
+          fi
+          bundle exec parallel_test -n 4 --only-group ${{ matrix.ci_node }} "${group_by[@]}" --type rspec
 
       - name: Keep screenshots from failed system tests
         uses: actions/upload-artifact@v7
@@ -117,20 +144,30 @@ jobs:
           path: ${{ github.workspace }}/tmp/screenshots
           if-no-files-found: ignore
 
-      - name: Upload coverage report
+      - name: Upload coverage results
         uses: actions/upload-artifact@v7
         if: always()
         with:
           name: coverage-${{ matrix.ci_node }}
-          path: ${{ github.workspace }}/coverage
+          path: ${{ github.workspace }}/coverage/.resultset.json
           # The collate job needs .resultset.json, which the hidden-file
           # default would silently drop from the artifact.
           include-hidden-files: true
           if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload spec runtimes
+        uses: actions/upload-artifact@v7
+        with:
+          name: runtimes-${{ matrix.ci_node }}
+          path: ${{ github.workspace }}/tmp/parallel_runtime_rspec.log
+          if-no-files-found: ignore
+          retention-days: 1
 
   coverage:
     runs-on: ubuntu-latest
     needs: test
+    timeout-minutes: 10
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -150,6 +187,28 @@ jobs:
       - name: Collate coverage and enforce the floor
         run: bin/coverage-collate
 
+      # Feeds the next runs' `--group-by runtime`. Best effort: a miss only
+      # falls back to grouping by file size, so it never blocks the deploy.
+      - name: Download per-shard spec runtimes
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: runtimes-*
+          path: runtime-shards
+
+      - name: Merge spec runtimes
+        id: runtimes
+        continue-on-error: true
+        run: mkdir -p tmp/ci && cat runtime-shards/*/parallel_runtime_rspec.log > tmp/ci/rspec_runtimes.log
+
+      - name: Save spec runtimes
+        if: steps.runtimes.outcome == 'success'
+        continue-on-error: true
+        uses: actions/cache/save@v6
+        with:
+          path: tmp/ci/rspec_runtimes.log
+          key: rspec-runtimes-${{ github.sha }}
+
   # Deploy lives in this workflow rather than its own so `needs` can gate it on
   # the checks above passing for this exact commit. It runs on the production
   # mini PC itself through a self-hosted runner (installed by bin/setup_runner),
@@ -157,7 +216,7 @@ jobs:
   deploy:
     name: Deploy app
     runs-on: [self-hosted, vantage-prod]
-    needs: [scan_ruby, scan_js, lint, test, coverage]
+    needs: [checks, test, coverage]
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     concurrency: deploy-group
     timeout-minutes: 30
