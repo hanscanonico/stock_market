@@ -12,6 +12,10 @@ Capybara.register_driver :selenium_chrome_headless do |app|
   options.add_argument("--window-size=1400,900")
   options.add_argument("--lang=en")
   options.add_preference("intl.accept_languages", "en-US,en")
+  # After a form sign-in, Chrome's password bubble outlives the example and swallows the next one's first click.
+  options.add_preference("credentials_enable_service", false)
+  options.add_preference("profile.password_manager_enabled", false)
+  options.add_preference("profile.password_manager_leak_detection", false)
 
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: options)
 end
