@@ -43,7 +43,7 @@
         <% if can?(:create_indicator_alert, :asset) %>
           <%= link_to t("alerts.actions.add_alert"), new_indicator_alert_path(asset_id: @show.asset.id), class: "btn btn-outline btn-sm" %>
         <% else %>
-          <%= link_to t("alerts.actions.upgrade_for_alerts"), new_subscription_path, class: "btn btn-outline btn-sm" %>
+          <%= paywall_link_to t("alerts.actions.upgrade_for_alerts"), class: "btn btn-outline btn-sm" %>
         <% end %>
       <% end %>
     </div>

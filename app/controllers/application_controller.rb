@@ -3,6 +3,7 @@
 class ApplicationController < ActionController::Base
   include SimulationTracking
   include Pagy::Method
+  include AnalyticsConsent
 
   allow_browser versions: :modern
 

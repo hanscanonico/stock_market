@@ -14,3 +14,9 @@
 - **Price source**: anything that answers `fetch(symbol:, since:)` with price rows (`PriceSources::`). Yahoo in production, a CSV file for rake imports, in memory in specs.
 - **No data**: a source's final answer that it has no prices for a symbol (`PriceSources::NoDataError`). Never inferred from an empty result, which is a fetch failure. Rows that come back but are all unusable do count. See ADR-0001.
 - **Fetch failure**: a transient failure to reach a source (`PriceSources::FetchError`), retried by the sync jobs.
+
+## Growth
+
+- **Funnel event**: one of the six steps a user takes from signup to subscription, sent to PostHog by the server through `Funnel::TrackService`, and only with their consent. See ADR-0008.
+- **Activation**: a user's first watchlist item, alert or saved screen, whichever comes first. This is an interim definition, to be tested against "portfolio saved and first digest opened" once a portfolio exists.
+- **Paywall view**: a free user opening the pricing page, `/subscription/new`.

@@ -4,7 +4,7 @@ Rails.application.routes.draw do
   # See LocalizedPath.url_options; this covers url_helpers used outside controllers and mailers.
   default_url_options path_params: { locale: nil }
 
-  devise_for :users
+  devise_for :users, controllers: { registrations: "users/registrations", confirmations: "users/confirmations" }
 
   mount ActionCable.server => "/cable"
 

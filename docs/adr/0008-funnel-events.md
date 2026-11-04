@@ -1,0 +1,55 @@
+# 0008 — Funnel events are sent by the server, behind consent stored on the user
+
+- Status: Accepted
+- Date: 2026-11-01
+
+## Context
+
+The monetization plan needs six funnel steps in PostHog: signup, email confirmation,
+activation, paywall view, checkout start and subscription. Until now analytics ran only in
+the browser, and only after the visitor accepted the cookie banner.
+
+The browser cannot report all six. A subscription is applied by a Stripe webhook with no
+browser attached, and a confirmation link may open on another device. Ad blockers also stop
+browser events, which would hide the revenue step the plan cares about most.
+
+Consent, however, lived only in the browser's `localStorage`, which the server cannot read.
+
+## Decision
+
+- **All six events go through `Funnel::TrackService`.** It refuses names outside its list, so
+  a typo cannot start a new event in PostHog. `FunnelEventJob` delivers them over PostHog's
+  capture API, using `Net::HTTP` rather than a gem. `subscription_started` marks the start
+  only, so renewals are not reported and its `revenue` understates revenue after month one.
+- **Consent is mirrored, then stored.** `cookie_consent_controller.js` copies the browser's
+  answer into a `cookie_consent` cookie, and removes it once `localStorage` no longer says yes.
+  `AnalyticsConsent` stamps `users.analytics_consented_at` the first time a request from that
+  user carries it. An event is sent only if the stamp is set, which is what lets a webhook
+  honour the consent.
+- **Events fire after commit, with a fixed timestamp and uuid.** A rollback sends nothing,
+  including a Stripe event that will be retried. A retried delivery keeps its uuid, and a job
+  that runs late keeps its place in the funnel. PostHog's `distinct_id` is the user's id, the
+  same one the browser passes to `identify`.
+- **Analytics never breaks the action it decorates.** A failure to enqueue or to claim the
+  activation is reported to Sentry and the request carries on.
+- **Activation fires once**, guarded by `users.activated_at` and a row lock. The migration
+  backfilled that column, so existing users do not report an activation that happened long ago.
+- **A paywall view is counted by the server, so links opt out of Turbo's hover prefetch.** A
+  prefetched page is shown without a second request, so a click after a hover would never be
+  counted, and a hover alone must not be. `paywall_link_to` sets `data-turbo-prefetch="false"`,
+  and the action ignores requests marked as prefetches.
+
+## Consequences
+
+- Anonymous visitors are not in the funnel. It starts at signup; pageviews cover what comes
+  before.
+- An event is lost if consent arrives after it. That is the point of the gate. Activation is
+  still stamped, so a user who consents later never reports it.
+- Consent belongs to the browser, as it always has, while the stamp belongs to the user. On a
+  shared browser, one person's acceptance also stamps the next account to sign in there.
+- **Consent can only be granted today, because the banner has no refusal.** When STO-53 adds
+  refuse and withdraw, it must set the cookie to another value and clear
+  `analytics_consented_at`, or server-side events will outlive the withdrawal.
+- Delivery failures that outlast the retries stay visible in Solid Queue's failed executions.
+- PostHog's revenue analytics still has to be pointed at `subscription_started`, using the
+  `revenue` (minor units), `currency` and `subscription_id` properties.

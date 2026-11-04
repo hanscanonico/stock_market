@@ -17,6 +17,16 @@ RSpec.describe "Cookie Consent", type: :feature, js: true do
 
         expect(page).to have_css(".cookie-banner:not([hidden])")
       end
+
+      it "stops telling the server that consent was given" do
+        visit root_path
+        expect(page.evaluate_script("document.cookie")).to include("cookie_consent=accepted")
+
+        clear_cookie_consent
+
+        expect(page).to have_css(".cookie-banner:not([hidden])")
+        expect(page.evaluate_script("document.cookie")).not_to include("cookie_consent")
+      end
     end
 
     context "with consent already accepted" do
@@ -37,6 +47,7 @@ RSpec.describe "Cookie Consent", type: :feature, js: true do
 
       consent = page.evaluate_script("localStorage.getItem('cookie_consent')")
       expect(consent).to eq("accepted")
+      expect(page.evaluate_script("document.cookie")).to include("cookie_consent=accepted")
 
       visit root_path
       expect(page).to have_css(".cookie-banner[hidden]", visible: :hidden)

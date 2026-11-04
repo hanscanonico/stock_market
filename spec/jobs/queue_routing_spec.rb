@@ -6,6 +6,7 @@ require "rails_helper"
 # and every lane served by a production worker as Solid Queue resolves the config.
 RSpec.describe "Job queue routing" do
   lanes = {
+    "default" => [FunnelEventJob],
     "critical" => [StripeWebhookJob, Arena::OpenAgentRoundJob, QueueLagWatchdogJob],
     "arena" => [Arena::DailyJob],
     "imports" => [DailyAssetUpdateJob, SingleAssetUpdateJob, SingleAssetImportJob],

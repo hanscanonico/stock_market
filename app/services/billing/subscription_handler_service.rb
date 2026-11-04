@@ -42,7 +42,15 @@ module Billing
           subscription_cancel_at: nil
         )
         user.sync_plan_from_stripe!
+        track_subscription_started(user, session)
       end
+    end
+
+    # `revenue` stays in Stripe's minor unit, the form PostHog revenue analytics reads.
+    def track_subscription_started(user, session)
+      properties = { revenue: session[:amount_total], currency: session[:currency]&.upcase,
+                     subscription_id: stripe_id(session.subscription) }.compact
+      Funnel::TrackService.call(user:, event: :subscription_started, properties:)
     end
 
     def handle_subscription_updated

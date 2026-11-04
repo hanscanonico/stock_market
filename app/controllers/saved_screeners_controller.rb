@@ -12,6 +12,7 @@ class SavedScreenersController < ApplicationController
     @saved_screener = current_user.saved_screeners.build(create_params)
 
     if @saved_screener.save
+      Funnel::ActivateService.call(user: current_user, via: "saved_screener")
       redirect_to saved_screeners_path, notice: t("saved_screeners.flash.created")
     else
       redirect_back fallback_location: screeners_path,

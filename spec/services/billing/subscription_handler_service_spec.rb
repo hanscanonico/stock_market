@@ -15,6 +15,71 @@ RSpec.describe Billing::SubscriptionHandlerService do
   describe "checkout.session.completed" do
     let(:user) { create(:user) }
 
+    context "with a user who consented to analytics" do
+      include ActiveJob::TestHelper
+
+      let(:user) { create(:user, analytics_consented_at: 1.day.ago) }
+      let(:session_attrs) do
+        { client_reference_id: user.id.to_s, customer: "cus_123", subscription: "sub_123",
+          amount_total: 900, currency: "usd" }
+      end
+
+      before { allow(PosthogSettings).to receive(:key).and_return("phc_test") }
+
+      def funnel_jobs
+        enqueued_jobs.select { |job| job["job_class"] == "FunnelEventJob" }
+                     .map { |job| ActiveJob::Arguments.deserialize(job["arguments"]).first.symbolize_keys }
+      end
+
+      it "reports the subscription with its revenue, as a Pro user" do
+        described_class.call(build_event("checkout.session.completed", session_attrs))
+
+        expect(funnel_jobs.sole).to include(
+          event: "subscription_started",
+          distinct_id: user.id.to_s,
+          properties: include(revenue: 900, currency: "USD", subscription_id: "sub_123", plan: "pro")
+        )
+      end
+
+      it "reports a redelivered event once" do
+        event = build_event("checkout.session.completed", session_attrs)
+
+        2.times { described_class.call(event) }
+
+        expect(funnel_jobs.size).to eq(1)
+      end
+
+      it "reports nothing for an event older than the newest one applied" do
+        user.update!(stripe_event_at: Time.current)
+        event = build_event("checkout.session.completed", session_attrs, created: 1.hour.ago)
+
+        described_class.call(event)
+
+        expect(funnel_jobs).to be_empty
+      end
+
+      it "reports nothing for later subscription changes" do
+        user.update!(stripe_subscription_id: "sub_123", subscription_status: "past_due")
+        event = build_event("customer.subscription.updated", { id: "sub_123", status: "active" })
+
+        described_class.call(event)
+
+        expect(funnel_jobs).to be_empty
+      end
+    end
+
+    context "with a user who did not consent to analytics" do
+      it "applies the subscription and reports nothing" do
+        allow(PosthogSettings).to receive(:key).and_return("phc_test")
+        event = build_event("checkout.session.completed", {
+          client_reference_id: user.id.to_s, customer: "cus_123", subscription: "sub_123"
+        })
+
+        expect { described_class.call(event) }.not_to have_enqueued_job(FunnelEventJob)
+        expect(user.reload.plan).to eq("pro")
+      end
+    end
+
     it "sets stripe fields and upgrades plan" do
       event = build_event("checkout.session.completed", {
         client_reference_id: user.id.to_s,

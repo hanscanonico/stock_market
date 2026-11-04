@@ -21,12 +21,12 @@
         <%= saved_screener.notify? ? t("saved_screeners.actions.disable_email") : t("saved_screeners.actions.enable_email") %>
       <% end %>
     <% else %>
-      <%= link_to t("saved_screeners.notify_pro_gate"), new_subscription_path,
-                  class: "text-accent text-sm",
-                  data: { turbo_frame: "_top",
-                          controller: "analytics",
-                          action: "analytics#track",
-                          analytics_event_value: "saved_screener_notify_gate_clicked" } %>
+      <%= paywall_link_to t("saved_screeners.notify_pro_gate"),
+                          class: "text-accent text-sm",
+                          data: { turbo_frame: "_top",
+                                  controller: "analytics",
+                                  action: "analytics#track",
+                                  analytics_event_value: "saved_screener_notify_gate_clicked" } %>
     <% end %>
 
     <span class="badge <%= saved_screener.active? ? "badge-success" : "badge-info" %>">

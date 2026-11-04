@@ -1102,7 +1102,9 @@ CREATE TABLE public.users (
     unlock_token character varying,
     locked_at timestamp(6) without time zone,
     stripe_event_at timestamp(6) without time zone,
-    subscription_cancel_at timestamp(6) without time zone
+    subscription_cancel_at timestamp(6) without time zone,
+    analytics_consented_at timestamp(6) without time zone,
+    activated_at timestamp(6) without time zone
 );
 
 
@@ -2264,6 +2266,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261101000001'),
 ('20261029000001'),
 ('20261028000001'),
 ('20261025000001'),

@@ -13,3 +13,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0005](0005-claude-arena-decisions.md) | Claude arena agents decide before the engine runs | Accepted |
 | [0006](0006-indicator-definitions.md) | One indicator definition with named outputs | Accepted |
 | [0007](0007-arena-excludes-fx-pairs.md) | The Arena does not trade FX pairs | Accepted |
+| [0008](0008-funnel-events.md) | Funnel events are sent by the server, behind consent stored on the user | Accepted |
