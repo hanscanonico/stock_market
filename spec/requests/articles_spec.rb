@@ -33,6 +33,8 @@ RSpec.describe "Articles", type: :request do
   end
 
   describe "GET /articles/:slug" do
+    let(:article) { Article.find("sp-500-historical-returns") }
+
     it "renders the article under its English slug" do
       get "/articles/how-to-invest-in-stocks"
 
@@ -54,14 +56,14 @@ RSpec.describe "Articles", type: :request do
       get "/articles/sp-500-historical-returns"
 
       expect(response.body).to include('<meta property="og:type" content="article">',
-                                       '<meta property="article:modified_time" content="2026-11-04">')
+                                       %(<meta property="article:modified_time" content="#{article.updated_on.iso8601}">))
     end
 
     it "emits Article and BreadcrumbList structured data" do
       get "/articles/sp-500-historical-returns"
 
       expect(json_ld).to include(
-        hash_including("@type" => "Article", "datePublished" => "2026-03-18", "inLanguage" => "en",
+        hash_including("@type" => "Article", "datePublished" => article.published_on.iso8601, "inLanguage" => "en",
                        "mainEntityOfPage" => { "@type" => "WebPage",
                                                "@id" => "#{site}/articles/sp-500-historical-returns" }),
         hash_including("@type" => "BreadcrumbList")

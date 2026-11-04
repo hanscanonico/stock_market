@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe Articles::CalendarReturnsService do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:index) { create(:index, symbol: "^TEST", name: "Test Index") }
   let(:closes) do
     {
@@ -37,6 +39,19 @@ RSpec.describe Articles::CalendarReturnsService do
 
   it "starts at the requested year" do
     expect(described_class.call(symbol: "^TEST", from_year: 2024).rows.map(&:year)).to eq([2024, 2025])
+  end
+
+  context "with the latest close in the last week of a year still under way" do
+    around { |example| travel_to(Date.new(2025, 12, 29)) { example.run } }
+
+    before { seed_asset_values(index, [Date.new(2025, 12, 26)]) { { close: 90.0 } } }
+
+    it "keeps that year out of the full-year summary" do
+      result = described_class.call(symbol: "^TEST")
+
+      expect(result.rows.last.ytd).to be(true)
+      expect(result.worst.year).to eq(2022)
+    end
   end
 
   context "with years missing from the history" do

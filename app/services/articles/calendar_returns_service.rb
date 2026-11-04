@@ -56,7 +56,11 @@ module Articles
     def row((previous_date, previous), (date, close), as_of)
       return if (@from_year && date.year < @from_year) || !comparable?(previous_date, date, as_of)
 
-      Row.new(year: date.year, change: ((close / previous) - 1) * 100, ytd: date == as_of && !year_end?(date))
+      Row.new(year: date.year, change: ((close / previous) - 1) * 100, ytd: date == as_of && unfinished?(date))
+    end
+
+    def unfinished?(date)
+      date.year == Date.current.year || !year_end?(date)
     end
 
     # A hole in the history leaves a year without its December close; such a year is dropped, never guessed.

@@ -21,6 +21,12 @@ RSpec.describe Articles::TrailingReturnsService do
     expect(result.series.map(&:symbol)).to eq(["^TEST", "YNG"])
   end
 
+  it "ends at the oldest of the series' latest closes" do
+    seed_asset_values(create(:stock, symbol: "LAG", name: "Lagging Stock"), [as_of - 3]) { { close: 10.0 } }
+
+    expect(described_class.call(symbols: ["^TEST", "LAG"], years: [1]).as_of).to eq(as_of - 3)
+  end
+
   it "reports the total and annualized change per period" do
     ten_years = described_class.call(symbols: ["^TEST"], years: [10]).rows.first.cells["^TEST"]
 

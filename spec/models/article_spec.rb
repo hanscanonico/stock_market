@@ -96,7 +96,8 @@ RSpec.describe Article do
 
     it "link only to instruments the app defines" do
       described_class.all.product(locales).each do |article, locale|
-        linked = source(article, locale).scan(/(?:link_to_instrument|article_simulation_path)\s*\(?\s*"([^"]+)"/).flatten
+        linked = source(article, locale).scan(/(?:link_to_instrument|article_simulation_path|instrument_path)\s*\(?\s*"([^"]+)"|
+                                               compare_with:\s*"([^"]+)"/x).flatten.compact
 
         expect(linked.reject { |symbol| defined_symbols.include?(symbol) }).to be_empty, "#{article.id} [#{locale}]"
       end

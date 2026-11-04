@@ -44,8 +44,8 @@ RSpec.describe Articles::DrawdownsService do
 
   context "with a hole in the history" do
     let(:closes) do
-      { Date.new(2019, 1, 2) => 100.0, Date.new(2019, 1, 3) => 80.0, Date.new(2019, 6, 3) => 50.0,
-        Date.new(2019, 6, 4) => 40.0, Date.new(2019, 6, 5) => 60.0 }
+      { Date.new(2019, 1, 2) => 100.0, Date.new(2019, 1, 3) => 120.0, Date.new(2019, 1, 4) => 80.0,
+        Date.new(2019, 6, 3) => 50.0, Date.new(2019, 6, 4) => 40.0, Date.new(2019, 6, 5) => 60.0 }
     end
 
     it "never measures a decline across the hole or from the first bar after it" do
