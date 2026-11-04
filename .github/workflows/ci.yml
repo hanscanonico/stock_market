@@ -59,8 +59,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # parallel_tests' `--only-group` is 1-indexed. Keep this in sync
-        # with `-n 4` below.
+        # Node k runs groups 2k-1 and 2k of `-n 8` below, one process per
+        # vCPU. Keep -n at twice the node count.
         ci_node: [1, 2, 3, 4]
     services:
       # No health check: Postgres boots while the steps before "Wait for Postgres" run.
@@ -110,20 +110,19 @@ jobs:
       - name: Wait for Postgres
         run: timeout 60 bash -c 'until pg_isready -q -h localhost -U postgres; do sleep 0.5; done'
 
-      - name: Prepare database
-        run: bin/rails db:test:prepare
+      # `--only-group` numbers its workers from TEST_ENV_NUMBER='' whatever the
+      # groups, so every node prepares the same two databases on its own Postgres.
+      - name: Prepare databases
+        run: bundle exec parallel_test -n 2 -e "bin/rails db:test:prepare"
 
-      # Each matrix job has its own isolated Postgres service, and
-      # `--only-group` spawns a single worker that parallel_tests always
-      # assigns TEST_ENV_NUMBER='' — so every node uses the unsuffixed
-      # test database.
       - name: Run tests
         run: |
           group_by=()
           if [ -s tmp/ci/rspec_runtimes.log ]; then
             group_by=(--group-by runtime --runtime-log tmp/ci/rspec_runtimes.log --allowed-missing 100)
           fi
-          bundle exec parallel_test -n 4 --only-group ${{ matrix.ci_node }} "${group_by[@]}" --type rspec
+          node=${{ matrix.ci_node }}
+          bundle exec parallel_test -n 8 --only-group $((2 * node - 1)),$((2 * node)) "${group_by[@]}" --type rspec
 
       - name: Save bootsnap cache
         if: matrix.ci_node == 1 && steps.bootsnap.outputs.cache-hit != 'true'
