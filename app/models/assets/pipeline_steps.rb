@@ -16,7 +16,6 @@ module Assets
       @asset = Asset.find_by_symbol!(CGI.unescape(@params[:symbol].to_s))
       @start_date = parse_date(@params[:start_date])
       @end_date = parse_date(@params[:end_date])
-      @assets = Asset.where.not(id: @asset.id).order(:name)
       @asset_values = @asset.asset_values.by_date_range(@start_date, @end_date)
       @asset_daily_change = @asset.daily_change_percent
       @asset_change_positive = @asset_daily_change && @asset_daily_change >= 0

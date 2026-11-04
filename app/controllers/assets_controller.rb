@@ -12,7 +12,11 @@ class AssetsController < ApplicationController
   def asset_options
     @filtered_assets = Asset.order(:name).in_category(params[:category]).excluding_symbol(params[:exclude])
     @selected_symbol = params[:comparison_selected]
-    render partial: "comparison_select", layout: false
+
+    respond_to do |format|
+      format.html { render partial: "comparison_select", layout: false }
+      format.json { render json: @filtered_assets.map { |asset| { value: asset.symbol, text: asset.processed_name } } }
+    end
   end
 
   def index
