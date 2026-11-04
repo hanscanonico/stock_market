@@ -77,6 +77,13 @@ jobs:
       DATABASE_PASSWORD: postgres
       DATABASE_HOST: localhost
     steps:
+      # The runner's disk starts cold: its first Chrome launch took 24s, the next
+      # one 0.8s. Pay that in the background while the steps below set up.
+      - name: Warm up Chrome
+        run: |
+          (cat /opt/google/chrome/chrome /opt/google/chrome/*.pak /opt/google/chrome/*.dat /opt/google/chrome/*.bin || true
+           timeout 120 google-chrome --headless --no-sandbox --disable-gpu --dump-dom 'data:text/html,<p>warm</p>') > /dev/null 2>&1 &
+
       - name: Checkout code
         uses: actions/checkout@v7
 
@@ -98,35 +105,6 @@ jobs:
 
       - name: Prepare database
         run: bin/rails db:test:prepare
-
-      - name: Diagnose browser startup
-        if: matrix.ci_node == 1
-        run: |
-          which chromedriver google-chrome || true
-          chromedriver --version || true
-          google-chrome --version
-          echo "CHROMEWEBDRIVER=$CHROMEWEBDRIVER"
-          bundle exec ruby -e '
-            require "selenium-webdriver"
-            clock = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
-            2.times do |i|
-              t = clock.call
-              opts = Selenium::WebDriver::Chrome::Options.new(args: %w[--headless --disable-gpu --no-sandbox --disable-dev-shm-usage])
-              d = Selenium::WebDriver.for(:chrome, options: opts)
-              t1 = clock.call
-              d.navigate.to("data:text/html,<p>hi</p>")
-              t2 = clock.call
-              d.quit
-              puts format("chrome #%d: launch %.2fs, first nav %.2fs", i, t1 - t, t2 - t1)
-            end
-          '
-          bin/rails runner '
-            clock = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
-            app = Rack::MockRequest.new(Rails.application)
-            2.times { |i| t = clock.call; r = app.get("/"); puts format("GET / #%d: %d in %.2fs", i, r.status, clock.call - t) }
-          '
-          COVERAGE=false bundle exec rspec spec/system/asset_block_reorder_spec.rb --profile 3 2>&1 | grep -v PAGY | tail -8
-          COVERAGE=false bundle exec rspec spec/system/asset_block_reorder_spec.rb spec/system/stripe_webhook_ordering_spec.rb --order defined --profile 5 2>&1 | grep -v PAGY | tail -12
 
       # Each matrix job has its own isolated Postgres service, and
       # `--only-group` spawns a single worker that parallel_tests always
@@ -171,6 +149,7 @@ jobs:
   coverage:
     runs-on: ubuntu-latest
     needs: test
+    timeout-minutes: 10
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
