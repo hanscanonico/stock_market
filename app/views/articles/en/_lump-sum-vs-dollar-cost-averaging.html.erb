@@ -1,0 +1,128 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>In our backtest of the S&amp;P 500 with dividends, investing a sum at once beat spreading it over 12 months in 251 of 324 start months from January 1989 to December 2015, about 77% of the time.</li>
+    <li>Crediting the waiting cash with Treasury bill interest narrows the gap but does not close it: the lump sum still won in 236 of 324 cases, about 73%.</li>
+    <li>The typical edge was modest: a median lead of about 6% of the starting sum after the 12-month spreading period, and about 4% with interest on the cash.</li>
+    <li>DCA won mostly when the start month was close to a market peak, such as 2000–02 and 2007–08, and then it could win by a wide margin.</li>
+    <li>DCA still makes sense if a large loss right after investing would push you to sell, or if the sum is large relative to everything you own.</li>
+  </ul>
+</div>
+
+<p>If you receive a windfall, such as an inheritance, a bonus or the proceeds of a home sale, you face a simple choice: invest it all now as a <strong>lump sum</strong>, or feed it in gradually with <strong>dollar-cost averaging</strong> (DCA). Historically, the lump sum has usually come out ahead, because stock markets rise in more months than they fall and money waiting in cash misses those gains.</p>
+
+<p>"Usually" is not "always", and the cases where DCA wins are exactly the ones people fear most. Below is our own test on more than three decades of S&amp;P 500 data, with the method spelled out, followed by the situations in which spreading your purchases is still a sensible choice.</p>
+
+<h2>Lump sum or DCA: what is the difference?</h2>
+
+<p>With a <strong>lump sum</strong>, the whole amount is invested on day one. With <strong>DCA</strong>, you split it into equal parts and invest one part at a time, for example one-twelfth on the first trading day of each month for a year, while the rest waits in cash or a money market fund.</p>
+
+<p>This is different from the DCA most people practice through a 401(k), where each paycheck is invested as it arrives. In that case there is no lump sum to compare against: investing money as soon as you have it is already the lump-sum approach applied to each paycheck. The question in this article only arises when you hold a sum today. For the mechanics of regular investing, see <%= link_to_article "dollar-cost-averaging" %>.</p>
+
+<h2>What does the historical data say?</h2>
+
+<p>We tested both approaches on the S&amp;P 500 total-return index (<%= link_to_instrument "^SP500TR", "^SP500TR" %>), which reinvests dividends, using VantageLedger's daily closing prices. The method:</p>
+
+<ul>
+  <li><strong>Start months:</strong> every month from January 1989 to December 2015, 324 in all.</li>
+  <li><strong>Lump sum:</strong> the full amount is invested at the close of the first trading day of the start month.</li>
+  <li><strong>DCA:</strong> one-twelfth is invested at the close of the first trading day of each of the 12 months starting with the start month.</li>
+  <li><strong>Cash:</strong> tested twice, once earning nothing and once earning the 13-week Treasury bill yield (<%= link_to_instrument "^IRX", "^IRX" %>) month by month, with any interest invested at the end of the year.</li>
+  <li><strong>Comparison:</strong> both portfolios are valued on the first trading day of the 13th month, when DCA has just finished investing, and again 10 years after the start. No fees or taxes.</li>
+</ul>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <caption>Lump sum vs. 12-month DCA, S&amp;P 500 total return, start months January 1989 to December 2015</caption>
+    <thead>
+      <tr><th scope="col">Result</th><th scope="col">Cash earns 0%</th><th scope="col">Cash earns T-bill yield</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Start months tested</th><td>324</td><td>324</td></tr>
+      <tr><th scope="row">Lump sum ahead</th><td>251 (77%)</td><td>236 (73%)</td></tr>
+      <tr><th scope="row">Median lead of the lump sum after 12 months</th><td>5.9% of the sum</td><td>4.1% of the sum</td></tr>
+      <tr><th scope="row">Average margin in the months the lump sum won</th><td>8.9% of the sum</td><td>7.9% of the sum</td></tr>
+      <tr><th scope="row">Average margin in the months DCA won</th><td>7.4% of the sum</td><td>7.3% of the sum</td></tr>
+      <tr><th scope="row">Median lead of the lump sum after 10 years, relative to the DCA portfolio</th><td>5.5%</td><td>3.9%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Extending the start months to October 2025, the latest that allows a full year of spreading, gives the same picture: the lump sum won about 80% of the time with idle cash and about 76% with Treasury bill interest.</p>
+
+<h3>Why the 10-year result matches the 1-year result</h3>
+
+<p>One detail surprised us at first. Once the 12-month DCA is fully invested, both portfolios hold only shares of the same index, so they grow at exactly the same rate from then on. The winner after one year is therefore the winner after 10 or 30 years, and the gap between them stays the same in percentage terms. The choice between lump sum and DCA is decided entirely during the spreading period.</p>
+
+<h2>When did DCA beat the lump sum?</h2>
+
+<p>The losses of the lump sum were not spread evenly. They clustered around market peaks:</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <caption>Start months in which the lump sum beat a 12-month DCA, cash earning 0%</caption>
+    <thead>
+      <tr><th scope="col">Start months</th><th scope="col">Lump sum ahead</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1989</th><td>9 of 12</td></tr>
+      <tr><th scope="row">1990–1994</th><td>53 of 60</td></tr>
+      <tr><th scope="row">1995–1999</th><td>60 of 60</td></tr>
+      <tr><th scope="row">2000–2004</th><td>32 of 60</td></tr>
+      <tr><th scope="row">2005–2009</th><td>40 of 60</td></tr>
+      <tr><th scope="row">2010–2014</th><td>53 of 60</td></tr>
+      <tr><th scope="row">2015</th><td>4 of 12</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Almost every start month from April 2000 to July 2002 and from May 2007 to November 2008 favored DCA. The most extreme case was September 2008: a $100,000 lump sum was worth about $80,300 a year later, while the same amount spread over 12 months was worth about $110,700, because most installments were bought far below the September 2008 level, several of them near the March 2009 bottom. Six months later the result flipped: a lump sum invested in March 2009 was worth about $162,800 after a year, against about $118,400 for DCA.</p>
+
+<p>That asymmetry explains the whole debate. DCA is insurance against investing just before a crash. Like most insurance, it costs something in the average year and pays off in the rare bad one. For the history of those bad years, see <%= link_to_article "stock-market-crashes-history" %>.</p>
+
+<h2>Why does the lump sum usually win?</h2>
+
+<p>Because the expected return of stocks is higher than that of cash. Every month a portion of the DCA money sits on the sidelines, it is, on average, missing gains. Over a 12-month spread, the average dollar waits about five and a half months before it is invested. The table below shows the S&amp;P 500's calendar-year returns with dividends since 1989: up years far outnumber down years, which is the whole reason waiting tends to cost money.</p>
+
+<%= article_calendar_returns "^SP500TR", from_year: 1989 %>
+
+<p>Interest on the waiting cash offsets part of that cost, which is why the lump sum's win rate drops from 77% to 73% when T-bill interest is included. In years when short-term rates were high, such as 1989–1990 and 2023–2024, idle cash earned enough to matter; when they were near zero, as from 2009 to 2015 and in 2020–2021, it earned almost nothing.</p>
+
+<h2>When does dollar-cost averaging still make sense?</h2>
+
+<p>A strategy that loses about one time in four is not a bad strategy if that one time is the one that would break you. DCA is a reasonable choice in these situations:</p>
+
+<ul>
+  <li><strong>You would sell after a big drop.</strong> If seeing a $200,000 inheritance fall to $150,000 within months would push you out of the market, the lump sum's higher expected return is theoretical. The worst outcome is investing at once and then selling at the bottom.</li>
+  <li><strong>The sum is large relative to your wealth.</strong> Investing a bonus worth two months of pay at the wrong moment is a nuisance. Investing the proceeds of a business sale that represents most of what you own is a life event, and limiting the damage of one unlucky start date can be worth some expected return.</li>
+  <li><strong>You want to limit regret.</strong> Some investors split the difference: invest half now and spread the rest over 6 to 12 months. It is not optimal on average, but it is easier to live with in either scenario.</li>
+  <li><strong>Valuations look stretched to you.</strong> This is a common reason, but be careful with it. Our test shows that DCA won when the start came just before a crash, not when markets merely looked expensive: the lump sum won every single start month of 1995–1999, years many investors already considered overvalued. Valuation measures have no reliable record of timing the next year.</li>
+</ul>
+
+<p>If you choose DCA, keep the plan short and automatic: 6 to 12 monthly installments, set up in advance, with the waiting money in a Treasury bill fund or money market fund rather than a checking account. Stretching the plan to several years increases the expected cost and leaves more room to change your mind.</p>
+
+<div class="article-callout">
+  <p><strong>A rule of thumb, not a forecast.</strong> If you are confident you would hold through a 30% decline, the lump sum has the better odds. If you are not, a short DCA plan is a reasonable price to pay for staying invested.</p>
+</div>
+
+<h2>Test both approaches yourself</h2>
+
+<p>The simulator replays monthly investing on any asset between two dates, so you can see how a plan starting in a given month would have played out. Try a start date just before a crash and one just after, then compare the result with the index's return over the same period on its instrument page. For a broader look at why waiting for the right moment rarely pays, read <%= link_to_article "time-in-the-market-vs-timing-the-market" %>.</p>
+
+<p class="article-cta"><%= link_to "Simulate monthly investing from September 2008", article_simulation_path("^SP500TR", amount: 1000, start_date: "2008-09-01"), class: "btn btn-primary" %></p>
+
+<p>To put the sum to work at once, a broad fund such as <%= link_to_instrument "VOO", "Vanguard S&P 500 ETF (VOO)" %> or a total-market fund is the simplest vehicle; most brokers also let you schedule the installments of a DCA plan into the same fund. The price-only index, <%= link_to_instrument "^GSPC", "^GSPC" %>, would give lower absolute returns than our test because it ignores dividends.</p>
+
+<h2>FAQ</h2>
+
+<h3>Is it better to invest a lump sum or dollar-cost average?</h3>
+<p>Historically, a lump sum has won most of the time: about 77% of start months in our S&amp;P 500 test from 1989 to 2015, with a typical edge of a few percent of the sum. DCA wins when a large decline follows soon after the start, which cannot be predicted.</p>
+
+<h3>How long should I spread a lump sum with DCA?</h3>
+<p>If you spread it at all, 6 to 12 months is common. The longer the period, the more money waits in cash and the larger the expected cost compared with investing at once.</p>
+
+<h3>Does interest on cash change the answer?</h3>
+<p>It narrows the gap without reversing it. In our test, crediting Treasury bill interest to the waiting cash lowered the lump sum's win rate from 77% to 73%.</p>
+
+<h3>Should I wait for a dip before investing a lump sum?</h3>
+<p>Waiting for a dip is market timing: you need the dip to come, and to come from a level below today's. The data on <%= link_to_article "time-in-the-market-vs-timing-the-market", "time in the market versus timing" %> shows how costly missing even a few rebound days can be.</p>

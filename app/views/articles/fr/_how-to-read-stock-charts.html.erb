@@ -1,0 +1,179 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Chaque chandelier résume quatre prix en une forme : le corps va de l'ouverture à la clôture, les mèches touchent le plus haut et le plus bas de la séance.</li>
+    <li>Le 9 avril 2025, le S&amp;P 500 a dessiné une bougie haussière d'école : ouverture vers 4 965 points, clôture vers 5 457, soit environ +9,5 %, sa plus forte hausse en une séance depuis octobre 2008.</li>
+    <li>Les figures en chandeliers (doji, marteau, avalement) décrivent un basculement entre acheteurs et vendeurs ; seules, ce sont des signaux faibles qui demandent un contexte de tendance, de niveau et de volume.</li>
+    <li>Sur un long historique, passez en échelle logarithmique : sur un graphique linéaire depuis 1928, le krach de 1929-1932 (−86 %) est presque invisible.</li>
+    <li>Les graphiques d'actions sont en général ajustés des divisions de titres et des dividendes : un ancien cours peut paraître bien plus bas que le prix coté à l'époque.</li>
+  </ul>
+</div>
+
+<p>Pour <strong>lire un graphique boursier</strong>, regardez trois choses dans cet ordre : la direction des cours sur l'horizon qui vous intéresse, la forme de chaque barre ou chandelier (où le cours a ouvert, jusqu'où il est allé, où il a clôturé), et les volumes en dessous, qui mesurent la conviction derrière chaque mouvement. Tout le reste, des droites de tendance aux indicateurs, repose sur ces trois éléments.</p>
+
+<p>Ce guide détaille chacun d'eux à partir d'une vraie séance du S&amp;P 500, puis passe en revue les réglages qui changent discrètement ce que montre un graphique : l'unité de temps, l'échelle des prix et l'ajustement des cours.</p>
+
+<h2>Courbe, barres ou chandeliers : quelle différence ?</h2>
+
+<p>Les trois types de graphiques reposent sur les mêmes données ; ils en montrent simplement plus ou moins.</p>
+
+<ul>
+  <li><strong>La courbe</strong> relie un prix par période, presque toujours la clôture. C'est la façon la plus lisible de voir une tendance de long terme, et le meilleur choix pour comparer des actifs ou parcourir des décennies d'historique.</li>
+  <li><strong>Le graphique en barres (OHLC)</strong> trace pour chaque période un trait vertical du plus bas au plus haut, avec un petit tiret à gauche pour l'ouverture et à droite pour la clôture.</li>
+  <li><strong>Le graphique en chandeliers japonais</strong> montre les mêmes quatre prix : un corps épais entre ouverture et clôture, et de fines mèches jusqu'au plus haut et au plus bas. Le corps est coloré (en général vert ou creux si la clôture dépasse l'ouverture, rouge ou plein dans le cas contraire), ce qui rend le sens de la séance immédiatement visible.</li>
+</ul>
+
+<p>Les chandeliers sont l'affichage par défaut de la plupart des plateformes de courtage, car ils rendent visible la lutte à l'intérieur de chaque séance. La courbe reste préférable pour la vue d'ensemble. Sur VantageLedger, les graphiques d'instruments tracent la clôture quotidienne en courbe ou en colonnes, et affichent à côté l'ouverture, le plus haut, le plus bas, la clôture et le volume de la dernière séance.</p>
+
+<h2>Anatomie d'un chandelier, avec un exemple réel</h2>
+
+<p>Un chandelier journalier résume une séance avec quatre chiffres : l'<strong>ouverture</strong> (premier échange), le <strong>plus haut</strong>, le <strong>plus bas</strong> et la <strong>clôture</strong> (dernier échange). On en déduit :</p>
+
+<ul>
+  <li><strong>Le corps</strong> : l'écart entre ouverture et clôture. Un corps long signifie qu'un camp a dominé la séance.</li>
+  <li><strong>La mèche haute</strong> (ou ombre) : du haut du corps jusqu'au plus haut. Les acheteurs sont allés jusque-là sans pouvoir tenir.</li>
+  <li><strong>La mèche basse</strong> : du bas du corps jusqu'au plus bas. Les vendeurs ont poussé jusque-là et ont été absorbés.</li>
+</ul>
+
+<p>Prenons le <%= link_to_instrument "^GSPC", "S&P 500" %> le <strong>mercredi 9 avril 2025</strong>, jour où les États-Unis ont annoncé une pause de 90 jours sur la plupart des nouveaux droits de douane qu'ils venaient d'imposer. D'après l'historique quotidien de VantageLedger :</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">S&amp;P 500, 9 avril 2025</th>
+        <th scope="col">Niveau</th>
+        <th scope="col">Ce qu'il indique</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Ouverture</th>
+        <td>4 965,28</td>
+        <td>Sous la clôture de la veille (4 982,77) : la séance démarre en baisse</td>
+      </tr>
+      <tr>
+        <th scope="row">Plus bas</th>
+        <td>4 948,43</td>
+        <td>Mèche basse d'environ 17 points : peu de ventes sous l'ouverture</td>
+      </tr>
+      <tr>
+        <th scope="row">Plus haut</th>
+        <td>5 481,34</td>
+        <td>Mèche haute d'environ 24 points : les acheteurs ont conservé presque tout le gain</td>
+      </tr>
+      <tr>
+        <th scope="row">Clôture</th>
+        <td>5 456,90</td>
+        <td>Corps d'environ 492 points, +9,5 % sur la veille</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Le corps couvre environ 92 % de l'amplitude de la journée (533 points) : on est proche d'un <em>marubozu</em>, une bougie presque sans mèches, signe d'achats à sens unique de l'ouverture à la clôture. C'est la plus forte hausse quotidienne du S&amp;P 500 depuis octobre 2008, et l'une des séances aux plus gros volumes de la décennie.</p>
+
+<p>Attention : la couleur d'un chandelier compare la clôture à l'ouverture du même jour, pas à la clôture de la veille. Une action peut ouvrir en forte hausse sur une nouvelle, glisser toute la journée et afficher une bougie rouge tout en terminant en hausse sur la veille.</p>
+
+<h2>Les figures en chandeliers les plus connues, et leur fiabilité</h2>
+
+<p>Les chandeliers japonais ont été popularisés en Occident par les livres de Steve Nison au début des années 1990, à partir de la tradition des marchés du riz au Japon. Ce sont des descriptions du sentiment, pas des prévisions. Trois figures méritent d'être connues :</p>
+
+<h3>Le doji</h3>
+<p>Ouverture et clôture sont quasiment égales : le corps se réduit à un trait, souvent avec des mèches des deux côtés. C'est l'indécision, aucun camp ne l'a emporté. Après une longue hausse, un doji suggère que les achats fatiguent ; au milieu d'un range, il ne veut rien dire.</p>
+
+<h3>Le marteau</h3>
+<p>Un petit corps en haut de l'amplitude et une mèche basse au moins deux fois plus longue que le corps, après une baisse. Les vendeurs ont fait plonger le cours pendant la séance, mais les acheteurs l'ont ramené en clôture. La même forme après une hausse s'appelle un pendu et se lit au contraire comme un avertissement.</p>
+
+<h3>L'avalement</h3>
+<p>Une bougie dont le corps recouvre entièrement celui de la précédente, dans le sens opposé. La bougie du 9 avril 2025 est un avalement haussier très net : la veille, le S&amp;P 500 avait ouvert à 5 193,57 et clôturé plus bas à 4 982,77 ; le corps du 9 avril est parti sous cette clôture pour finir au-dessus de cette ouverture.</p>
+
+<p>Avec le recul, le 8 avril a été la clôture la plus basse de la chute de 2025, et l'indice avait dépassé son record de février dès la fin juin. Mais dès la séance suivante, il a reculé d'environ 3,5 %, et beaucoup d'avalements échouent purement et simplement. C'est ainsi qu'il faut lire toute figure : comme un indice parmi d'autres, qui ne prend du poids que sur un support évident, dans le sens de la tendance de fond et avec de forts volumes.</p>
+
+<h2>Comment lire les barres de volume ?</h2>
+
+<p>Le volume s'affiche généralement en barres verticales sous les cours, une par séance, souvent de la couleur de la bougie au-dessus. Lisez-le par rapport à sa propre moyenne récente :</p>
+
+<ul>
+  <li><strong>Cours en hausse, volume en hausse</strong> : participation large, le mouvement est soutenu.</li>
+  <li><strong>Cours en hausse, volume en baisse</strong> : de moins en moins d'acheteurs poussent, ce qui précède souvent une pause.</li>
+  <li><strong>Une cassure</strong> de résistance sur un volume nettement supérieur à la moyenne est plus crédible qu'une cassure discrète.</li>
+  <li><strong>Un pic de volume après une longue baisse</strong> peut signaler des ventes forcées et un épuisement, mais on n'en a la certitude qu'après coup.</li>
+</ul>
+
+<p>Les actions individuelles comme <%= link_to_instrument "AAPL", "Apple" %> ou <%= link_to_instrument "MSFT", "Microsoft" %> ont les volumes les plus parlants. Pour un indice, le volume agrège celui de ses composants et sert surtout aux comparaisons d'ensemble. Des indicateurs comme l'On-Balance Volume ou le Money Flow Index transforment les volumes en courbes de tendance ; voir <%= link_to_article "volume-indicators-obv-mfi-cmf" %>.</p>
+
+<h2>Unités de temps : que représente chaque bougie ?</h2>
+
+<p>Chaque barre ou bougie couvre une période : une minute, une heure, un jour, une semaine ou un mois. Ce choix change le tableau. Une action en hausse régulière en hebdomadaire peut aligner plusieurs bougies journalières rouges, et le graphique en cinq minutes d'un day trader n'est que du bruit pour un investisseur de long terme.</p>
+
+<ul>
+  <li><strong>Journalier</strong> : la référence pour le swing trading et la plupart des réglages d'indicateurs (RSI 14 jours, moyenne à 200 jours).</li>
+  <li><strong>Hebdomadaire et mensuel</strong> : filtrent le bruit et montrent les tendances qui comptent pour l'investisseur de long terme.</li>
+  <li><strong>Intrajournalier</strong> : pour les traders actifs ; beaucoup plus de signaux, dont la plupart ne valent rien une fois les frais payés.</li>
+</ul>
+
+<p>VantageLedger travaille en données journalières : chaque point correspond à une séance, et chaque indicateur est calculé sur les clôtures quotidiennes (ou sur les plus hauts, plus bas et volumes du jour quand la formule l'exige). Les cryptomonnaies cotent sept jours sur sept : un graphique crypto compte environ 365 bougies par an, contre à peu près 252 pour une action.</p>
+
+<h2>Échelle linéaire ou logarithmique ?</h2>
+
+<p>En échelle <strong>linéaire</strong>, chaque point de l'axe vertical est espacé de la même distance : passer de 100 à 200 occupe la même hauteur que passer de 7 000 à 7 100. En échelle <strong>logarithmique</strong>, des distances égales représentent des variations en pourcentage égales : de 10 à 100 prend la même hauteur que de 1 000 à 10 000, car dans les deux cas le prix est multiplié par dix.</p>
+
+<p>La différence est spectaculaire sur un long historique. L'historique du S&amp;P 500 sur VantageLedger commence à 17,66 points le 30 décembre 1927. De son sommet de septembre 1929 (31,86) à son plus bas de juin 1932 (4,40), l'indice a perdu environ 86 %, l'un des pires krachs de l'histoire, soit une baisse d'à peine 27 points, moins qu'une séance calme aujourd'hui avec un indice à plusieurs milliers de points. Sur un graphique linéaire depuis 1928, le krach de 1929 se confond avec l'axe ; en échelle log, c'est la vallée la plus profonde de la page.</p>
+
+<p>Le tableau ci-dessous donne la performance de l'indice sur des périodes de 1 à 50 ans, hors dividendes. Sur les périodes les plus longues, l'indice a été multiplié de nombreuses fois : c'est exactement le type d'historique que l'échelle linéaire déforme.</p>
+
+<%= article_trailing_returns "^GSPC", years: [1, 5, 10, 20, 30, 50] %>
+
+<p>Règle pratique : échelle logarithmique pour tout graphique de plus de quelques années, ou dès que le prix a été multiplié plusieurs fois ; échelle linéaire pour les fenêtres courtes, où la différence est négligeable. Le graphique de VantageLedger est en échelle linéaire : sur une longue période, comparez donc les variations en pourcentage, comme dans le tableau ci-dessus, plutôt que la hauteur des mouvements. Notez aussi qu'avant 1970, son historique du S&amp;P 500 ne contient que la clôture quotidienne, sans ouverture, plus haut ni plus bas : impossible de tracer ces décennies en chandeliers.</p>
+
+<h2>Cours ajustés ou non ajustés : divisions et dividendes</h2>
+
+<p>Quand une société divise son action, chaque titre est découpé en plusieurs et le cours baisse en proportion. La valeur de l'entreprise ne change pas, mais un graphique non ajusté afficherait une falaise. Les services de graphiques <strong>ajustent</strong> donc l'historique : tous les cours antérieurs sont divisés par le ratio de division pour que la série reste continue.</p>
+
+<p>Apple est le cas d'école. L'action a été divisée par 7 <strong>à compter du 9 juin 2014</strong>, alors qu'elle cotait autour de 645 $, puis par 4 <strong>à compter du 31 août 2020</strong>, juste sous les 500 $. Au total, une action de 2013 en est devenue 28. Dans un historique ajusté comme celui de VantageLedger, la clôture d'Apple du 6 juin 2014 apparaît autour de 20 $, un peu sous les 23 $ obtenus en divisant 645 par 28, car la série est aussi ajustée des dividendes versés depuis.</p>
+
+<p>Deux conséquences pour la lecture :</p>
+
+<ul>
+  <li><strong>Les anciens cours ajustés ne sont pas les prix réellement payés.</strong> Une cote d'époque dans la presse ne correspondra pas.</li>
+  <li><strong>Les séries ajustées donnent les bons rendements en pourcentage</strong>, ce dont ont besoin les graphiques, les indicateurs et les backtests. Sans ajustement, une division ressemblerait à un krach et déclencherait de faux signaux.</li>
+</ul>
+
+<p>Le niveau d'un indice comme le S&amp;P 500 ou le CAC 40 n'intègre pas les dividendes ; c'est pour cela qu'il existe des indices de rendement total (le CAC 40 GR, par exemple). La page <%= link_to_article "sp-500-historical-returns" %> détaille l'écart.</p>
+
+<h2>Qu'est-ce que les chandeliers Heikin Ashi ?</h2>
+
+<p><strong>Heikin Ashi</strong> (« barre moyenne » en japonais) est un chandelier lissé, calculé à partir de moyennes plutôt que des prix bruts :</p>
+
+<p class="article-formula">Clôture HA = (ouverture + plus haut + plus bas + clôture) ÷ 4<br>Ouverture HA = (ouverture HA précédente + clôture HA précédente) ÷ 2</p>
+
+<p>Le plus haut et le plus bas HA sont le maximum et le minimum entre le vrai plus haut ou plus bas et l'ouverture et la clôture HA. Comme chaque bougie dépend de la précédente, un graphique Heikin Ashi affiche de longues séries de bougies de même couleur en tendance : la direction saute aux yeux et le bruit diminue. La contrepartie, c'est un retard et la perte des vrais prix d'ouverture et de clôture : la « clôture » HA n'est pas un prix auquel quelqu'un a traité, ne vous en servez jamais pour placer un ordre. Sur VantageLedger, la surcouche Heikin-Ashi trace la clôture HA sous forme de courbe lissée par-dessus le graphique des cours.</p>
+
+<h2>Lire un graphique étape par étape</h2>
+
+<ol>
+  <li>Réglez la période et l'échelle : plusieurs années, en logarithmique si le prix a beaucoup varié.</li>
+  <li>Repérez la tendance : plus hauts et plus bas croissants, ou l'inverse. Une moyenne mobile à 50 ou 200 jours aide ; voir le <%= link_to_article "moving-averages-sma-vs-ema", "guide des moyennes mobiles" %>.</li>
+  <li>Marquez les zones de support et de résistance évidentes.</li>
+  <li>Zoomez sur les dernières bougies : corps longs ou longues mèches près de ces zones ?</li>
+  <li>Vérifiez que les volumes confirment le mouvement récent.</li>
+</ol>
+
+<p>La méthode complète, avec indicateurs et gestion du risque, se trouve dans <%= link_to_article "technical-analysis-for-beginners" %>.</p>
+
+<p class="article-cta"><%= link_to "Lire le graphique du S&P 500", instrument_path("^GSPC"), class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>Que signifient les bougies vertes et rouges ?</h3>
+<p>Une bougie verte (ou creuse) a clôturé au-dessus de son ouverture ; une bougie rouge (ou pleine) en dessous. La couleur compare la clôture à l'ouverture de la même séance, pas à la clôture de la veille.</p>
+
+<h3>Les figures en chandeliers japonais sont-elles fiables ?</h3>
+<p>Pas à elles seules. Une figure décrit qui a gagné une ou deux séances ; elle compte davantage sur un support ou une résistance nets, dans le sens de la tendance principale et avec des volumes élevés.</p>
+
+<h3>Faut-il utiliser une échelle logarithmique ou linéaire ?</h3>
+<p>L'échelle logarithmique pour les longues périodes ou les actifs dont le prix a été multiplié, car elle montre les variations en pourcentage à leur vraie taille. Sur quelques semaines ou mois, les deux échelles se ressemblent.</p>
+
+<h3>Pourquoi un ancien cours sur le graphique ne correspond-il pas au prix historique ?</h3>
+<p>Parce que l'historique est ajusté des divisions d'actions et, en général, des dividendes. Les divisions d'Apple de 2014 et 2020 font que ses anciens cours apparaissent divisés par environ 28.</p>

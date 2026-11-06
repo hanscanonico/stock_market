@@ -1,0 +1,72 @@
+# frozen_string_literal: true
+
+module ArticlesHelper
+  MINUS = "−"
+
+  def article_body(article)
+    ArticleBody.new(render(article.partial))
+  end
+
+  def link_to_article(id, text = nil, **)
+    article = Article.find(id)
+    link_to(text || article.title, article_path(slug: article.slug), **)
+  end
+
+  def link_to_instrument(symbol, text = nil, **)
+    link_to(text || instrument_names.fetch(symbol, symbol), instrument_path(symbol: symbol), **)
+  end
+
+  def article_simulation_path(symbol, amount:, start_date:, compare_with: nil)
+    params = { asset_symbol: symbol, amount: amount, start_date: start_date, frequency: "monthly",
+               comparison_asset_symbol: compare_with }
+    investment_simulations_path(params.compact)
+  end
+
+  def article_date(date)
+    tag.time(l(date, format: t("articles.data.format.long_date")), datetime: date.iso8601)
+  end
+
+  def article_short_date(date)
+    tag.time(l(date, format: t("articles.data.format.short_date")), datetime: date.iso8601)
+  end
+
+  def article_percent(value, signed: true, precision: 1)
+    return "—" if value.nil?
+
+    formatted = number_to_percentage(value.abs, precision: precision, **article_number_format,
+                                                format: t("articles.data.format.percent"))
+    sign = if value.negative? && formatted.match?(/[1-9]/) then MINUS
+           elsif signed && value.positive? then "+"
+           end
+    "#{sign}#{formatted}"
+  end
+
+  def article_money(value, currency = "USD", precision: 0)
+    return "—" if value.nil?
+
+    number_to_currency(value, unit: currency_unit(currency), precision: precision, **article_number_format,
+                              format: t("articles.data.format.currency"))
+  end
+
+  def article_number(value, precision: 2)
+    return "—" if value.nil?
+
+    number_with_precision(value, precision: precision, **article_number_format)
+  end
+
+  def article_change_class(value, precision: 1)
+    return if value.nil? || value.round(precision).zero?
+
+    value.positive? ? "article-up" : "article-down"
+  end
+
+  private
+
+  def article_number_format
+    { separator: t("articles.data.format.separator"), delimiter: t("articles.data.format.delimiter") }
+  end
+
+  def instrument_names
+    @instrument_names ||= Asset.all_defined_symbols.to_h { |entry| [entry[:symbol], entry[:name]] }
+  end
+end

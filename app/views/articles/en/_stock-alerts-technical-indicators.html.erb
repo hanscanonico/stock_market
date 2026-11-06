@@ -1,0 +1,168 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>An indicator alert watches one asset for a condition, such as RSI crossing below 30, and notifies you when it happens, so you do not have to check charts every day.</li>
+    <li>Price alerts answer "has it reached my number?"; indicator alerts answer "has the trend or momentum changed?", which a fixed price level cannot capture.</li>
+    <li>The most useful alerts are a handful of classics: RSI crossing 30 or 70, price crossing the 200-day SMA, the 50-day SMA crossing the 200-day, MACD crossing its signal line, and closes outside the Bollinger Bands.</li>
+    <li>Crossing conditions fire once when something changes; level conditions stay true on every check while the state lasts, so a repeating alert keeps firing after each cooldown. That is the main cause of alert fatigue.</li>
+    <li>An alert is a prompt to look at a chart, not an instruction to trade.</li>
+  </ul>
+</div>
+
+<p>A <strong>stock alert on a technical indicator</strong> is a rule that watches an asset for you and sends a notification when a signal triggers: the RSI drops into oversold territory, the price closes above its 200-day moving average, or MACD crosses its signal line. It replaces the habit of opening the same charts every day to see whether anything has changed.</p>
+
+<p>Alerts are simple to create and easy to get wrong. Set too many, or set them on the wrong kind of condition, and your inbox fills with signals you learn to ignore. This guide covers which alerts are worth setting, the difference between crossing and level conditions, how cooldowns work, and how to set up an alert on VantageLedger.</p>
+
+<h2>What is an indicator alert?</h2>
+
+<p>Every alert has the same parts: an <strong>asset</strong>, a <strong>series</strong> to watch (an indicator such as the 14-day RSI), a <strong>condition</strong> (crosses above, crosses below, is above, is below) and a <strong>reference</strong>, which is either a fixed number like 30 or another series like the 200-day moving average or the closing price. When the condition becomes true, you get a notification.</p>
+
+<p>Written out, an alert reads like a sentence: "Tell me when <%= link_to_instrument "AAPL", "Apple" %>'s RSI(14) crosses below 30." If you can write the sentence, you can set the alert.</p>
+
+<h2>Price alerts vs indicator alerts</h2>
+
+<p>Most brokerage apps offer <strong>price alerts</strong>: notify me when a stock trades above $200 or below $150. They are useful when you have a specific number in mind, such as a buy limit or a stop level.</p>
+
+<p>Indicator alerts track something a fixed number cannot: the relationship between the price and its own recent history. "The price crossed above its 200-day average" means the same thing whether the stock trades at $20 or $2,000, and the level it refers to moves every day. That makes indicator alerts better suited to questions about trend and momentum, while price alerts suit questions about value and risk limits. Many investors use both.</p>
+
+<h2>Which stock alerts are worth setting?</h2>
+
+<p>A short list of well-known signals covers most needs. The table gives each one in the form an alert takes, with the indicator on the left and what it is compared with on the right.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Signal</th>
+        <th scope="col">Series watched</th>
+        <th scope="col">Condition</th>
+        <th scope="col">Compared with</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">RSI enters oversold</th>
+        <td>RSI(14)</td>
+        <td>crosses below</td>
+        <td>30</td>
+      </tr>
+      <tr>
+        <th scope="row">RSI enters overbought</th>
+        <td>RSI(14)</td>
+        <td>crosses above</td>
+        <td>70</td>
+      </tr>
+      <tr>
+        <th scope="row">Price closes above the 200-day SMA</th>
+        <td>SMA(200)</td>
+        <td>crosses below</td>
+        <td>Price (close)</td>
+      </tr>
+      <tr>
+        <th scope="row">Golden cross</th>
+        <td>SMA(50)</td>
+        <td>crosses above</td>
+        <td>SMA(200)</td>
+      </tr>
+      <tr>
+        <th scope="row">Death cross</th>
+        <td>SMA(50)</td>
+        <td>crosses below</td>
+        <td>SMA(200)</td>
+      </tr>
+      <tr>
+        <th scope="row">MACD bullish cross</th>
+        <td>MACD line</td>
+        <td>crosses above</td>
+        <td>MACD signal line</td>
+      </tr>
+      <tr>
+        <th scope="row">Close above the upper Bollinger Band</th>
+        <td>Bollinger upper band (20)</td>
+        <td>crosses below</td>
+        <td>Price (close)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Because the indicator sits on the left, an alert about the price crossing above a line is written as the line crossing below the price. The meaning is identical.</p>
+
+<h3>RSI crossing 30 or 70</h3>
+
+<p>The Relative Strength Index runs from 0 to 100. Crossing below 30 means recent losses have heavily outweighed gains; crossing above 70 means the opposite. These alerts tell you a move has become stretched, not that it will reverse: in a strong trend RSI can stay beyond either line for weeks. The <%= link_to_article "rsi-indicator", "RSI guide" %> covers how to read the signal in context.</p>
+
+<h3>Price crossing the 200-day moving average</h3>
+
+<p>The 200-day simple moving average is the most widely watched long-term trend line. An alert in each direction on an index such as the <%= link_to_instrument "^GSPC", "S&P 500" %> tells you when the broad market's long-term trend may be changing, which for many investors is the one signal worth reacting to. Expect false alarms when the price hovers near the line.</p>
+
+<h3>Golden cross and death cross</h3>
+
+<p>When the 50-day SMA crosses above the 200-day SMA, that is a <strong>golden cross</strong>; the reverse is a <strong>death cross</strong>. Both are slow, so they rarely fire and they confirm a trend change well after it has started. The <%= link_to_article "golden-cross-death-cross" %> guide looks at how late they arrive in practice.</p>
+
+<h3>MACD crossing its signal line</h3>
+
+<p>MACD is the 12-day EMA minus the 26-day EMA, and its signal line is a 9-day EMA of MACD. A cross above the signal line marks improving short-term momentum. It is a faster and noisier signal than the moving-average crosses, so on a volatile stock such as <%= link_to_instrument "NVDA", "Nvidia" %> it can fire several times in a few weeks. See <%= link_to_article "macd-indicator" %> for how to filter it.</p>
+
+<h3>Bollinger Band breaks</h3>
+
+<p>Bollinger Bands sit two standard deviations above and below a 20-day SMA. A close outside a band means an unusually large move relative to recent volatility. Depending on the market, that can be the start of a breakout or a stretched move about to snap back, so the alert is a reason to look rather than a direction. The <%= link_to_article "bollinger-bands" %> guide explains both readings.</p>
+
+<h2>Crossing vs level conditions: why it matters</h2>
+
+<p>This is the setting that decides whether an alert stays useful.</p>
+
+<ul>
+  <li>A <strong>crossing</strong> condition ("crosses below 30") is true only on the day the series moves from one side of the reference to the other: the previous close was at or above 30 and the latest close is below it. It fires when something changes.</li>
+  <li>A <strong>level</strong> condition ("is below 30") is true on every day the series stays on that side. If RSI spends three weeks under 30, a level alert is met on every check during those three weeks.</li>
+</ul>
+
+<p>For notifications, a crossing is almost always what you want: it tells you about the change, then stays quiet. Level conditions make more sense for a scan of the whole market, where you want everything currently in a given state; that is the job of a screener, covered in <%= link_to_article "stock-screener-guide" %>.</p>
+
+<h2>Cooldowns and alert fatigue</h2>
+
+<p>Even a crossing alert can fire repeatedly when a series hovers around its reference, crossing back and forth on consecutive days. A <strong>cooldown</strong> sets a minimum time before the same alert can fire again, so a choppy market produces one notification instead of five.</p>
+
+<p><strong>Alert fatigue</strong> is what happens when notifications arrive so often that you stop reading them, and with them the one that mattered. A few rules keep it in check:</p>
+
+<ol>
+  <li><strong>Prefer crossings to levels</strong> for anything that sends a message.</li>
+  <li><strong>Set alerts for decisions you would actually act on.</strong> If you would not look at the chart when it fires, delete it.</li>
+  <li><strong>Favour slower signals on noisy assets.</strong> A 200-day crossing on a volatile stock is more informative than a daily MACD cross.</li>
+  <li><strong>Review the list every few months</strong> and remove alerts on assets you no longer follow.</li>
+</ol>
+
+<h2>How indicator alerts work on VantageLedger</h2>
+
+<p>On VantageLedger you create an alert from an asset's page with the "Add Alert" button, then choose the indicator, its period, the output to watch where the indicator has several (MACD line, signal or histogram, for example), the condition, and either a fixed threshold or another series, including "Price (close)".</p>
+
+<ul>
+  <li><strong>Email delivery.</strong> When the condition is met, you get an email.</li>
+  <li><strong>Checked once a day on end-of-day data.</strong> Alerts are evaluated on daily closes, not during the trading session. A crossing means the latest close is on the other side of the reference from the previous close.</li>
+  <li><strong>One-off or repeating.</strong> An alert can fire once, or repeat after a cooldown you set in hours.</li>
+  <li><strong>Plans.</strong> The free plan includes 1 active alert; Pro has no limit. You can pause and resume alerts at any time.</li>
+</ul>
+
+<p>Because checks run on daily closes, these alerts suit swing traders and long-term investors who want to know about a change in trend within a day, not traders who need to react within minutes.</p>
+
+<p class="article-cta"><%= link_to "Create a free account to set your first alert", new_user_registration_path, class: "btn btn-primary" %></p>
+
+<h2>Using alerts without overtrading</h2>
+
+<p>An alert tells you a condition was met, nothing more. Each signal in this guide fails often on its own: oversold stocks keep falling, golden crosses reverse, Bollinger breakouts fizzle. Treat the email as a prompt to open the chart and check the context, including the news, the broader market and whether the signal agrees with the longer-term trend.</p>
+
+<p>Alerts work best when they are tied to a plan you wrote down before they fired, for example "if this stock closes back above its 200-day average, I will review the position". That keeps the decision yours and stops a notification from making it for you.</p>
+
+<h2>FAQ</h2>
+
+<h3>How do I get an alert when a stock crosses its 200-day moving average?</h3>
+<p>Create an alert on that stock with SMA, period 200, set to cross below "Price (close)" for a move above the average, or cross above it for a move below. It is checked on each daily close.</p>
+
+<h3>What is the best RSI level for alerts?</h3>
+<p>The standard levels are 30 for oversold and 70 for overbought, on a 14-day RSI. Use "crosses below 30" or "crosses above 70" so the alert fires when the reading enters the zone rather than every day it stays there.</p>
+
+<h3>Are indicator alerts real-time?</h3>
+<p>On VantageLedger, no. Alerts are checked once a day on end-of-day data and arrive by email, which suits daily-chart signals like moving-average crosses.</p>
+
+<h3>How many alerts should I set?</h3>
+<p>Few enough that you read every one. A handful of crossing alerts on assets you actually follow is more useful than dozens you ignore.</p>

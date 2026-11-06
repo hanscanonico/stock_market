@@ -1,0 +1,148 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>The Bitcoin halving cuts the reward for mining a new block in half every 210,000 blocks, roughly every four years: from 50 BTC to 25 in 2012, 12.5 in 2016, 6.25 in 2020 and 3.125 in April 2024.</li>
+    <li>The halvings are what cap Bitcoin's supply at 21 million coins; after the 2024 halving, new issuance fell to about 450 BTC a day, less than 1% of the existing supply per year.</li>
+    <li>Eighteen months after the 2016, 2020 and 2024 halvings, Bitcoin was up about 2,100%, 660% and 70% respectively: big gains, but shrinking each time.</li>
+    <li>Each of those cycles also peaked 17 to 18 months after the halving and then fell by more than half. Three cycles are far too few to call this a law.</li>
+    <li>The next halving is expected around 2028, at block 1,050,000; the exact date depends on how fast blocks are mined.</li>
+  </ul>
+</div>
+
+<p>The <strong>Bitcoin halving</strong> is a pre-programmed event that cuts in half the number of new bitcoins created with each block. It happens every 210,000 blocks, about once every four years, and it will keep happening until the last fraction of a bitcoin is issued, around the year 2140. Four halvings have taken place so far, the most recent in April 2024.</p>
+
+<p>Because it slows the supply of new coins on a fixed schedule, the halving has become the centerpiece of a popular theory about Bitcoin's four-year price cycle. This guide explains the mechanics, shows what the price actually did after each halving in VantageLedger's daily data, and explains why three data points prove much less than they appear to.</p>
+
+<h2>What is the Bitcoin halving?</h2>
+
+<p>New bitcoins enter circulation through <strong>mining</strong>. Miners compete to add the next block of transactions to the blockchain, and the winner receives a <strong>block subsidy</strong> of newly created bitcoin, plus the fees paid by the transactions in that block.</p>
+
+<p>Bitcoin's code, published by its pseudonymous creator Satoshi Nakamoto, sets the subsidy at 50 BTC for the first 210,000 blocks and halves it every 210,000 blocks after that. Because the network adjusts mining difficulty every 2,016 blocks to keep the average block time near ten minutes, 210,000 blocks take roughly four years.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Halving</th>
+        <th scope="col">Block</th>
+        <th scope="col">Date</th>
+        <th scope="col">Subsidy per block</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Launch</th><td>0</td><td>January 2009</td><td>50 BTC</td></tr>
+      <tr><th scope="row">1st</th><td>210,000</td><td>November 28, 2012</td><td>25 BTC</td></tr>
+      <tr><th scope="row">2nd</th><td>420,000</td><td>July 9, 2016</td><td>12.5 BTC</td></tr>
+      <tr><th scope="row">3rd</th><td>630,000</td><td>May 11, 2020</td><td>6.25 BTC</td></tr>
+      <tr><th scope="row">4th</th><td>840,000</td><td>April 19, 2024 (US time; April 20 UTC)</td><td>3.125 BTC</td></tr>
+      <tr><th scope="row">5th (expected)</th><td>1,050,000</td><td>Around 2028</td><td>1.5625 BTC</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Why Bitcoin's supply is capped at 21 million</h2>
+
+<p>The 21 million limit is not a separate rule; it falls out of the halving schedule. Each era of 210,000 blocks issues half as many coins as the one before:</p>
+
+<p class="article-formula">210,000 × (50 + 25 + 12.5 + 6.25 + …) = 210,000 × 100 = 21,000,000 BTC</p>
+
+<p>The series never quite reaches 100, because the subsidy is counted in whole satoshis (one hundred-millionth of a bitcoin) and eventually rounds down to zero, so the true maximum is a hair under 21 million. Run the same arithmetic on the first four eras and you get the supply at each halving:</p>
+
+<ul>
+  <li>By the 2024 halving, 210,000 × (50 + 25 + 12.5 + 6.25) = <strong>19,687,500 BTC</strong> had been issued, about 93.75% of the total.</li>
+  <li>By the 2028 halving, another 210,000 × 3.125 = 656,250 will have been added, bringing the total to about 20.34 million, almost 97%.</li>
+</ul>
+
+<p>Some of those coins are permanently lost because their owners lost the keys, so the usable supply is lower still, though nobody knows by how much.</p>
+
+<h2>Why the halving matters for supply</h2>
+
+<p>The halving changes the <strong>flow</strong> of new coins, not the existing stock. With about 144 blocks mined per day, the daily issuance went from roughly 900 BTC to roughly 450 BTC in April 2024. Over a year, that is about 164,000 new coins, or about 0.8% of the 19.7 million already in existence, down from about 1.8% a year after the 2020 halving.</p>
+
+<p>The bullish argument is simple: if demand stays the same and new supply drops by half, the price should rise. Miners are the natural sellers in the market, since they have to pay for electricity and hardware, so a halving cuts the steady selling pressure they create.</p>
+
+<p>The counter-argument is just as simple. The halving schedule has been public since 2009, so it should be priced in long before it happens. And as issuance shrinks, it matters less and less next to the existing supply that trades every day. Models that turned the halving into price targets, the stock-to-flow model being the best known, have not held up.</p>
+
+<h2>Bitcoin's price after each halving</h2>
+
+<p>VantageLedger's daily <%= link_to_instrument "BTC-USD", "Bitcoin price history" %> starts in September 2014, so it covers the last three halvings. The table uses the daily close on the halving date (UTC) and on the same calendar day 12 and 18 months later. It is a fixed historical record, not a live table.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Halving</th>
+        <th scope="col">Close on halving day</th>
+        <th scope="col">12 months later</th>
+        <th scope="col">18 months later</th>
+        <th scope="col">Cycle peak</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">July 9, 2016</th><td>$651</td><td>$2,518 (+287%)</td><td>$14,595 (+2,142%)</td><td>$19,497, Dec 16, 2017</td></tr>
+      <tr><th scope="row">May 11, 2020</th><td>$8,602</td><td>$56,705 (+559%)</td><td>$64,950 (+655%)</td><td>$67,567, Nov 8, 2021</td></tr>
+      <tr><th scope="row">April 20, 2024</th><td>$64,994</td><td>$85,174 (+31%)</td><td>$110,589 (+70%)</td><td>$124,753, Oct 6, 2025</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Three patterns stand out, and each needs a caveat.</p>
+
+<ol>
+  <li><strong>The price rose substantially within 18 months every time.</strong> But in our data Bitcoin was higher 18 months later on about 77% of all starting days since 2014, halving or not, so this alone says little.</li>
+  <li><strong>The gains shrank sharply.</strong> From about 2,100% to about 660% to about 70% over 18 months. As Bitcoin grew into a market worth well over a trillion dollars, each new dollar moved the price less.</li>
+  <li><strong>The cycle peaks came 17 to 18 months after each halving,</strong> followed by deep declines: about 83% from December 2017 to December 2018, about 77% from November 2021 to November 2022, and more than half from October 2025 to a low in June 2026.</li>
+</ol>
+
+<div class="article-callout">
+  <p><strong>Three cycles are not a law.</strong> A sample of three can be explained by many things at once. The 2017 rally coincided with a speculative boom in new tokens, the 2021 rally with pandemic stimulus and a wave of corporate buying, and the 2024 cycle with the approval of US spot Bitcoin ETFs in January 2024, which helped push Bitcoin to a record in March, before the halving rather than after it. The halving may have played a part in each; the data cannot isolate it.</p>
+</div>
+
+<h2>Bitcoin's crashes since 2014</h2>
+
+<p>The table below lists every fall of 50% or more from a record close since VantageLedger's Bitcoin data begins, with the date of the low and of the recovery to the old peak.</p>
+
+<%= article_drawdowns "BTC-USD", since: "2014-09-17", threshold: 50 %>
+
+<p>Every halving cycle so far has included at least one decline of this size. Anyone buying Bitcoin because of the halving should be prepared to see their position more than halve, possibly for years. The distinction between these regimes is covered in <%= link_to_article "bull-vs-bear-market" %>.</p>
+
+<h2>What the halving means for miners</h2>
+
+<p>For miners, the halving is a pay cut of 50% in BTC terms, overnight. Their costs, mainly electricity and specialized machines, do not fall. If the price does not rise to compensate, the least efficient miners switch off; the network's difficulty adjustment then makes mining slightly easier for those who remain, so blocks keep arriving roughly every ten minutes.</p>
+
+<p>Over the long run, the subsidy will shrink toward zero and miners will have to live mostly on <strong>transaction fees</strong>. Whether fees will be enough to pay for the network's security is one of the open questions in Bitcoin's design, and it will not be answered for decades.</p>
+
+<h2>How to approach the halving as an investor</h2>
+
+<p>The halving is a real, predictable change in Bitcoin's supply. It is not a guarantee of anything about its price. A few practical points:</p>
+
+<ul>
+  <li><strong>Don't trade the calendar.</strong> If everyone expects a rally 12 to 18 months after a halving, buyers will try to get in early and sellers out early, which can change the pattern.</li>
+  <li><strong>Size the position for the crash, not the rally.</strong> Declines of 75% or more have happened in two of the three cycles in the data.</li>
+  <li><strong>Consider spreading purchases over time.</strong> Investing a fixed amount each month avoids betting everything on the timing of one cycle; see <%= link_to_article "invest-100-a-month-in-bitcoin" %> for how that has played out.</li>
+</ul>
+
+<p>If you are new to the asset, start with <%= link_to_article "cryptocurrency-for-beginners" %>. You can also test how a monthly plan would have fared from the 2020 halving onward with the simulator.</p>
+
+<p class="article-cta"><%= link_to "Simulate monthly Bitcoin purchases", article_simulation_path("BTC-USD", amount: 100, start_date: "2020-05-11"), class: "btn btn-primary" %></p>
+
+<div class="article-callout">
+  <p><strong>Risk warning.</strong> Bitcoin is highly volatile, has lost more than three quarters of its value more than once, and pays no income. Only invest money you can afford to lose entirely, and keep it a small share of a diversified portfolio.</p>
+</div>
+
+<h2>FAQ</h2>
+
+<h3>When is the next Bitcoin halving?</h3>
+<p>Around 2028, when block 1,050,000 is mined. The exact date depends on how quickly blocks are produced between now and then, so estimates shift by days or weeks.</p>
+
+<h3>How many Bitcoin halvings have there been?</h3>
+<p>Four: November 28, 2012, July 9, 2016, May 11, 2020 and April 19, 2024 (April 20 in UTC). Each cut the block subsidy in half, most recently from 6.25 to 3.125 BTC.</p>
+
+<h3>Does the price of Bitcoin always go up after a halving?</h3>
+<p>It rose substantially in the 18 months after each of the last three, but by less each time, and every cycle then included a fall of more than 50%. Three cases are too few to treat as a rule.</p>
+
+<h3>What happens when all 21 million bitcoins are mined?</h3>
+<p>That is expected around 2140. Miners will then earn only transaction fees, and no new bitcoins will be created.</p>
+
+<h3>Why does Bitcoin halve every four years?</h3>
+<p>The code halves the subsidy every 210,000 blocks, and with blocks arriving about every ten minutes, that takes about four years.</p>

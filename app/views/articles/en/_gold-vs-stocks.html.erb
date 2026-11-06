@@ -1,0 +1,114 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>Over the long run stocks have usually beaten gold, because companies grow their earnings and pay dividends while gold produces no income, but gold has led over some multi-year stretches.</li>
+    <li>Gold's value is as a crisis hedge: from the S&amp;P 500's October 2007 peak to its March 2009 low, the GLD gold ETF rose about 24% while the index fell about 57%.</li>
+    <li>It is not a perfect hedge: in March 2020, GLD fell more than 12% in eight sessions as investors sold everything for cash, before ending the year up about 25%.</li>
+    <li>Gold has long droughts of its own: GLD fell about 46% from August 2011 to December 2015 and did not regain its 2011 high until July 2020.</li>
+  </ul>
+</div>
+
+<p><strong>Gold vs stocks</strong> is one of the oldest debates in investing. Stocks are a claim on companies that earn profits, reinvest them and pay dividends; gold is a metal that pays nothing but has kept its value across centuries and tends to rise when confidence in the financial system falls. Over most long periods stocks have come out ahead, but the answer depends heavily on the dates you pick, and gold's real job in a portfolio is different from that of stocks.</p>
+
+<p>This page compares the two with daily-updated data from VantageLedger's daily closes. For gold we use <%= link_to_instrument "GLD", "SPDR Gold Shares (GLD)" %>, the largest gold ETF, whose history starts in November 2004. For stocks we use the S&amp;P 500, both with dividends reinvested and as a price index.</p>
+
+<h2>Gold vs the S&amp;P 500: returns over 1 to 20 years</h2>
+
+<p>The table below shows the annualized return and the total change of GLD, the <%= link_to_instrument "^SP500TR", "S&P 500 total-return index" %> (dividends reinvested) and the <%= link_to_instrument "^GSPC", "S&P 500 price index" %>, all to the latest close.</p>
+
+<%= article_trailing_returns "GLD", "^SP500TR", "^GSPC", years: [1, 3, 5, 10, 20] %>
+
+<p>How to read it:</p>
+
+<ol>
+  <li><strong>Compare gold with the total-return column.</strong> GLD's price already reflects everything a gold holder gets, minus the fund's fee. The fair stock comparison is the index with dividends reinvested, not the price index.</li>
+  <li><strong>The leader changes with the window.</strong> Gold had very strong runs from 2005 to 2011 and again in 2024–25; stocks dominated from 2013 to 2021. A one-, three- or five-year figure tells you mostly about which of those regimes the window happened to catch.</li>
+  <li><strong>Twenty years is still a short sample for gold.</strong> GLD's history begins near the start of one of gold's great bull markets, which flatters its long-run figures compared with earlier decades.</li>
+</ol>
+
+<div class="article-callout">
+  <p><strong>The longer record.</strong> Before GLD existed, gold peaked at about $850 an ounce in January 1980 and did not trade above that price again until January 2008, almost three decades later, while US stocks multiplied in value. Gold can lose to stocks for a very long time.</p>
+</div>
+
+<h2>Gold's returns year by year</h2>
+
+<p>The grid below shows GLD's change in each calendar year since 2005, its first full year, plus the current year to date.</p>
+
+<%= article_calendar_returns "GLD", from_year: 2005 %>
+
+<p>Gold is not the calm asset its reputation suggests. GLD fell about 28% in 2013 alone, and rose about 64% in 2025. Its year-to-year swings have often been as large as the stock market's, without the dividends and earnings growth that pull stocks higher over time.</p>
+
+<h2>How gold behaves in a stock market crash</h2>
+
+<p>This is the main reason people own gold, so it deserves a close look at the data.</p>
+
+<h3>2008: a real hedge, with a scare in the middle</h3>
+
+<p>From the S&amp;P 500's record on October 9, 2007 to its low on March 9, 2009, the index lost about 57% while GLD gained about 24%. In calendar 2008, GLD rose about 5% while the S&amp;P 500 fell about 38%. But gold did not rise in a straight line: between March 17 and November 12, 2008, GLD itself fell about 29%, as funds and banks sold whatever they could to raise cash after the collapse of Lehman Brothers.</p>
+
+<h3>2020: sold first, then a safe haven</h3>
+
+<p>In the Covid crash the same pattern repeated in fast motion. Between March 9 and March 19, 2020, GLD fell more than 12% while stocks were collapsing. Across the whole crash, from February 19 to March 23, GLD ended about 4% lower while the S&amp;P 500 fell about 34%. Then, as central banks cut rates to zero and printed money, gold rallied: GLD finished 2020 up about 25%.</p>
+
+<h3>2022: a mild cushion against rising rates</h3>
+
+<p>During the 2022 bear market, from January 3 to October 12, the S&amp;P 500 total-return index lost about 25% and GLD lost about 7%. Rising interest rates hurt both, but gold far less.</p>
+
+<p>The lesson: gold has tended to hold its value or rise over the course of a crisis, but in the most acute days of a liquidity panic it can fall with everything else. For the history of the crashes themselves, see <%= link_to_article "stock-market-crashes-history" %>.</p>
+
+<h2>Gold's own bear markets</h2>
+
+<p>Gold has crashes too. The table below lists every decline of 20% or more in GLD from a record close, with the bottom and the date it closed back at its old high.</p>
+
+<%= article_drawdowns "GLD", since: "2004-11-18", threshold: 20 %>
+
+<p>The longest was the 2011–2015 bear market: from its record on August 22, 2011, GLD fell about 46% to December 17, 2015, and only closed above its 2011 high on July 29, 2020, almost nine years after the peak. In our data GLD set another record on January 29, 2026 and was about 26% lower by mid-July 2026, a reminder that sharp rallies can reverse quickly.</p>
+
+<h2>What drives the price of gold?</h2>
+
+<p>Gold has no earnings to value, so its price is set by supply, demand and the cost of holding it instead of something else. The main forces:</p>
+
+<ul>
+  <li><strong>Real interest rates.</strong> Gold pays no interest. When inflation-adjusted bond yields are high, holding gold costs more in income given up, and its price tends to suffer; when real yields fall or turn negative, gold tends to do well. See <%= link_to_article "interest-rates-and-the-stock-market" %> for how rates move markets.</li>
+  <li><strong>The US dollar.</strong> Gold is priced in dollars, so a weaker dollar tends to lift it and a stronger dollar to weigh on it.</li>
+  <li><strong>Central-bank buying.</strong> Central banks hold gold as a reserve asset, and they have been large net buyers in recent years.</li>
+  <li><strong>Fear and inflation expectations.</strong> Wars, banking stress and worries about currencies push investors toward gold.</li>
+  <li><strong>Jewelry and industrial demand</strong>, especially from India and China, which matters more for long-run demand than for daily moves.</li>
+</ul>
+
+<h2>How to own gold, and what it costs</h2>
+
+<ul>
+  <li><strong>Gold ETFs.</strong> GLD charges around 0.40% a year and <%= link_to_instrument "IAU", "iShares Gold Trust (IAU)" %> around 0.25%. Both hold physical bullion in vaults. The fee is taken from the gold itself, so each share represents slightly less metal every year.</li>
+  <li><strong>Physical coins and bars.</strong> You pay a premium over the spot price when you buy and usually accept a discount when you sell, plus storage and insurance if you do not keep it at home. Small coins carry the highest premiums.</li>
+  <li><strong>Futures.</strong> <%= link_to_instrument "GC=F", "Gold futures (GC=F)" %> are leveraged contracts used mainly by professionals; they require margin and rolling, and are not suited to most savers.</li>
+  <li><strong>Gold-mining stocks</strong> are companies, not gold. They tend to amplify gold's moves in both directions and add company risk.</li>
+</ul>
+
+<p>In the US, gains on physical gold and on gold ETFs that hold bullion are generally taxed as collectibles, at a higher long-term rate than stocks. Check current IRS rules before choosing between a taxable account and an IRA.</p>
+
+<p><strong>Silver</strong> (<%= link_to_instrument "SI=F", "SI=F" %>) is often bought alongside gold, but it is far more volatile and more tied to industrial demand. In our data, silver futures fell about 76% from April 2011 to March 2020 and did not regain their 2011 high until October 2025.</p>
+
+<h2>What role should gold play in a portfolio?</h2>
+
+<p>Gold is best understood as insurance rather than an engine of growth. Its value lies in behaving differently from stocks and bonds when things go badly, as in 2008 and over the course of 2020. Insurance has a cost: in long bull markets for stocks, gold has often lagged badly, as from 2011 to 2020.</p>
+
+<p>That is why diversified portfolios that include gold usually hold a modest slice and rebalance it: selling some gold after it has surged and adding after it has slumped. A large gold allocation makes long-run returns depend on a single asset with no income. For how the pieces fit together, read <%= link_to_article "asset-allocation-diversification" %>, and for the stock side of the comparison, <%= link_to_article "sp-500-historical-returns" %>.</p>
+
+<p>To see how monthly purchases of gold would have compared with the S&amp;P 500 since 2005, run the comparison in the simulator.</p>
+
+<p class="article-cta"><%= link_to "Compare gold and the S&P 500 in the simulator", article_simulation_path("GLD", amount: 200, start_date: "2005-01-01", compare_with: "^SP500TR"), class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>Has gold outperformed the S&amp;P 500?</h3>
+<p>Over some periods, yes, for example from 2005 to 2011 and in 2024–25. Over most long periods, the S&amp;P 500 with dividends reinvested has done better; the live table above shows the current figures for 1 to 20 years.</p>
+
+<h3>Does gold go up when stocks crash?</h3>
+<p>Often, but not always and not immediately. GLD rose about 24% from the S&amp;P 500's October 2007 peak to its March 2009 low, but it fell sharply during the worst weeks of both 2008 and March 2020.</p>
+
+<h3>What is the cheapest way to own gold?</h3>
+<p>For most investors, a physically backed gold ETF: annual fees typically run from about 0.25% to 0.40% for the largest funds, with no storage to arrange and a tight bid-ask spread.</p>
+
+<h3>Does gold protect against inflation?</h3>
+<p>Over very long periods it has broadly kept its purchasing power, but not reliably over a few years: gold lost ground from 1980 to the early 2000s even as prices rose, and slipped slightly in 2022 while inflation was high.</p>

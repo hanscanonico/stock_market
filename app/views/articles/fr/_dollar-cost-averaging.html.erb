@@ -1,0 +1,119 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Le DCA (investissement programmé) consiste à investir le même montant à intervalle fixe, quel que soit le cours : chaque versement achète plus de parts quand les prix sont bas, moins quand ils sont hauts.</li>
+    <li>Votre prix de revient moyen est la moyenne harmonique des prix payés, toujours inférieure ou égale à leur moyenne simple : 76,92 contre 82 dans l'exemple sur cinq mois ci-dessous.</li>
+    <li>Le DCA n'empêche pas les pertes : 100 $ par mois sur le S&amp;P 500 dividendes réinvestis à partir de janvier 2000 valaient encore environ 37 % de moins que les sommes versées en mars 2009.</li>
+    <li>Quand on dispose déjà d'un capital, l'investir en une fois a le plus souvent battu l'étalement, parce que les marchés montent plus souvent qu'ils ne baissent.</li>
+    <li>La vraie force du DCA est comportementale : un plan automatique vous fait continuer d'acheter pendant les krachs, au moment où la plupart des épargnants ont envie d'arrêter.</li>
+  </ul>
+</div>
+
+<p>Le <strong>DCA</strong> (pour <em>dollar-cost averaging</em>, ou investissement programmé) consiste à investir une somme fixe à intervalle régulier, par exemple 300 € le 5 de chaque mois dans un ETF S&amp;P 500 ou MSCI World logé dans un PEA, sans chercher à deviner l'évolution des cours. Comme le montant est fixe et le prix variable, vous achetez mécaniquement davantage de parts quand le marché est bas, et moins quand il est cher.</p>
+
+<p>Si vous avez mis en place des versements programmés sur une assurance-vie ou un plan d'épargne salariale, vous faites déjà du DCA. Ce guide détaille le calcul avec des chiffres exacts, ce qu'a réellement donné un achat mensuel sur le S&amp;P 500 et le Bitcoin, les limites de la méthode et la façon de l'automatiser.</p>
+
+<h2>Comment fonctionne le DCA ?</h2>
+
+<p>Prenons 100 € investis au début de chaque mois pendant cinq mois dans un fonds dont la part vaut successivement 100 €, 80 €, 50 €, 80 €, puis de nouveau 100 €.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">Mois</th><th scope="col">Prix de la part</th><th scope="col">Montant investi</th><th scope="col">Parts achetées</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>100 €</td><td>100 €</td><td>1,00</td></tr>
+      <tr><th scope="row">2</th><td>80 €</td><td>100 €</td><td>1,25</td></tr>
+      <tr><th scope="row">3</th><td>50 €</td><td>100 €</td><td>2,00</td></tr>
+      <tr><th scope="row">4</th><td>80 €</td><td>100 €</td><td>1,25</td></tr>
+      <tr><th scope="row">5</th><td>100 €</td><td>100 €</td><td>1,00</td></tr>
+      <tr><th scope="row">Total</th><td>—</td><td>500 €</td><td>6,50</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Vous avez payé 500 € pour 6,5 parts, soit un prix de revient de <strong>76,92 €</strong> par part. Le fonds termine exactement à son point de départ, 100 €, et pourtant vos 6,5 parts valent 650 € : un gain de 30 % sur un aller-retour qui n'a mené nulle part. Le mois où le prix a été divisé par deux est celui où vos 100 € ont acheté deux fois plus de parts.</p>
+
+<h3>Pourquoi le prix de revient est inférieur au prix moyen</h3>
+
+<p>La moyenne simple des cinq prix est de 82 €. Votre prix de revient est plus bas parce qu'un montant fixe donne plus de poids aux prix bas. Mathématiquement, le prix de revient en DCA est la <strong>moyenne harmonique</strong> des prix :</p>
+
+<p class="article-formula">Prix de revient = n ÷ (1/P₁ + 1/P₂ + … + 1/Pₙ) = 5 ÷ (1/100 + 1/80 + 1/50 + 1/80 + 1/100) = 5 ÷ 0,065 = 76,92 €</p>
+
+<p>La moyenne harmonique n'est jamais supérieure à la moyenne simple, et lui est strictement inférieure dès que les prix varient. Avec un montant fixe, vous payez donc toujours moins cher par part que le prix moyen de la période. C'est une vraie propriété de la méthode, mais elle compare le DCA à l'achat d'un <em>nombre</em> fixe de parts chaque mois, pas à l'investissement de tout votre capital le premier jour.</p>
+
+<h3>Le cas où le DCA perd</h3>
+
+<p>Faisons maintenant monter le prix régulièrement : 100, 110, 120, 130, 140 €. Les mêmes 100 € par mois achètent 4,23 parts à un prix de revient de 118,32 €, là encore sous le prix moyen de 120 €. À 140 €, elles valent 591,63 €. En investissant les 500 € dès le premier mois, vous auriez eu 5 parts valant 700 €. Dans un marché haussier, l'argent qui attend sur le côté rate la hausse, et les marchés ont monté la plupart des années.</p>
+
+<h2>Pourquoi le DCA aide à mieux se comporter</h2>
+
+<p>L'avantage mathématique du DCA est modeste. Son principal intérêt est psychologique.</p>
+
+<ul>
+  <li><strong>Il supprime la décision du bon moment.</strong> Personne ne repère de façon fiable les sommets et les creux, et essayer revient souvent à rester en liquidités en attendant une baisse qui arrive plus tard, depuis un niveau plus haut. Notre analyse de <%= link_to_article "time-in-the-market-vs-timing-the-market", "ce que coûte de rater les meilleures séances" %> montre pourquoi cette attente coûte cher.</li>
+  <li><strong>Il rend les krachs utiles.</strong> Une baisse fait moins peur quand on sait que le prochain versement achètera plus de parts que le précédent.</li>
+  <li><strong>Il limite le regret.</strong> Tout investir la semaine précédant une chute de 30 % est assez douloureux pour dégoûter certains de la bourse pour toujours. Étaler ses achats plafonne l'effet de la malchance sur une seule date.</li>
+  <li><strong>Il colle à la façon dont on gagne sa vie.</strong> La plupart des épargnants n'ont pas de capital à placer, ils ont un salaire. Investir une partie de chaque fiche de paie, c'est du DCA par nécessité.</li>
+</ul>
+
+<h2>Ce qu'a réellement donné un achat mensuel sur le S&amp;P 500</h2>
+
+<p>Le tableau ci-dessous montre 500 $ investis le même jour chaque mois dans l'indice S&amp;P 500 dividendes réinvestis (<%= link_to_instrument "^SP500TR", "^SP500TR" %>), depuis plusieurs dates de départ jusqu'à la dernière clôture. Janvier 2000 et janvier 2008 comptent parmi les pires points d'entrée possibles : chacun a été suivi en quelques mois d'un marché baissier d'environ 50 %. Les montants sont en dollars ; pour un investisseur en euros, l'évolution du taux de change euro/dollar s'ajoute ou se retranche.</p>
+
+<%= article_dca_scenarios "^SP500TR", amount: 500, start_dates: %w[2000-01-01 2008-01-01 2016-01-01 2021-01-01] %>
+
+<p>Même l'investisseur qui a commencé au sommet de la bulle internet détient aujourd'hui un multiple confortable de ses versements. Le chemin a pourtant été rude. Avec le même plan à 100 $ par mois depuis janvier 2000, le compte valait environ 7 000 $ le 9 mars 2009 pour 11 100 $ versés, soit une perte d'environ 37 % après plus de neuf ans d'épargne disciplinée. Il n'est repassé durablement au-dessus des sommes investies qu'en juillet 2010.</p>
+
+<p>L'indice de prix, <%= link_to_instrument "^GSPC", "^GSPC" %>, ignore les dividendes et donnerait des chiffres plus faibles. Pour les rendements de long terme derrière ces résultats, lisez <%= link_to_article "sp-500-historical-returns" %>.</p>
+
+<h3>Et avec le Bitcoin ?</h3>
+
+<p>Le DCA est souvent mis en avant pour le <%= link_to_instrument "BTC-USD", "Bitcoin" %>, justement parce que ses variations sont violentes. Le mécanisme est le même, la mise en garde aussi : acheter chaque mois un actif qui chute de 80 % vous laisse quand même lourdement dans le rouge pendant un temps. La <%= link_to_article "invest-100-a-month-in-bitcoin", "simulation de 100 $ par mois en Bitcoin" %> montre les résultats depuis les pires dates de départ, dont les sommets de 2017 et 2021.</p>
+
+<p class="article-cta"><%= link_to "Simuler un plan mensuel sur le S&P 500", article_simulation_path("^SP500TR", amount: 500, start_date: "2000-01-01"), class: "btn btn-primary" %></p>
+
+<h2>Quelles sont les limites du DCA ?</h2>
+
+<h3>Il ne protège pas des pertes</h3>
+
+<p>Le DCA abaisse votre prix de revient par rapport au prix moyen ; il ne garantit pas que ce prix moyen était bon. Si l'actif baisse et ne se redresse jamais, l'acheteur régulier accumule simplement davantage d'une position perdante. Le Nikkei 225 japonais a mis plus de trente ans à retrouver son sommet de 1989. Le DCA fonctionne sur des actifs qui progressent dans le temps, d'où son association naturelle avec des indices larges et diversifiés plutôt qu'avec des actions isolées.</p>
+
+<h3>Un investissement en une fois gagne le plus souvent</h3>
+
+<p>Si vous disposez déjà de la somme, l'étaler sur un an vous a généralement laissé moins. Notre test sur le S&amp;P 500 dividendes réinvestis montre qu'investir d'un coup a battu un DCA sur 12 mois pour environ trois mois de départ sur quatre entre 1989 et 2015. La méthode et les résultats complets sont dans <%= link_to_article "lump-sum-vs-dollar-cost-averaging" %>.</p>
+
+<h3>Frais et fiscalité comptent toujours</h3>
+
+<p>Sur un PEA ou un compte-titres, chaque achat peut supporter des frais de courtage ; plusieurs courtiers en ligne proposent des plans d'investissement programmé sur une sélection d'ETF à frais réduits ou nuls. Vérifiez la grille tarifaire : des frais fixes par ordre pèsent lourd sur de petits versements mensuels. Sur une assurance-vie, ce sont les frais sur versements et les frais de gestion annuels du contrat qui comptent.</p>
+
+<h2>Comment mettre en place un investissement programmé en France</h2>
+
+<p>Le meilleur plan de DCA est celui qui tourne sans vous. En pratique :</p>
+
+<ol>
+  <li><strong>Choisir l'enveloppe.</strong> Le PEA, réservé aux actions européennes mais ouvert à de nombreux ETF éligibles qui répliquent le S&amp;P 500 ou le MSCI World, offre une fiscalité allégée après cinq ans de détention. L'assurance-vie permet des versements programmés sur des unités de compte, avec sa propre fiscalité après huit ans. Les règles et plafonds évoluent : vérifiez-les sur impots.gouv.fr ou service-public.fr.</li>
+  <li><strong>Programmer le versement et l'achat.</strong> Sur une assurance-vie, le versement programmé est investi automatiquement selon la répartition choisie. Sur un PEA, il faut un courtier qui propose un plan d'investissement programmé, sinon le virement arrive en liquidités et il reste à passer l'ordre.</li>
+  <li><strong>Choisir un support large et peu coûteux.</strong> Un ETF indiciel diversifié, éligible au PEA si c'est votre enveloppe. Si vous débutez avec ces fonds, lisez <%= link_to_article "what-is-an-etf" %>. À titre de repère, l'ETF américain <%= link_to_instrument "VOO", "Vanguard S&P 500 (VOO)" %> facture environ 0,03 % par an, mais il n'est pas accessible aux particuliers européens, qui passent par des équivalents domiciliés en Europe.</li>
+  <li><strong>Fixer un montant tenable en année difficile.</strong> Un plan interrompu pendant une récession perd son principal atout : acheter quand les prix sont bas.</li>
+  <li><strong>Ne plus y toucher.</strong> Faites le point une fois par an, augmentez le montant quand vos revenus progressent et résistez à l'envie de suspendre le plan quand l'actualité est sombre.</li>
+</ol>
+
+<div class="article-callout">
+  <p><strong>Vérifiez que l'argent est bien investi.</strong> Certains comptes reçoivent le virement automatique mais le laissent en liquidités tant qu'aucun ordre n'est passé. Assurez-vous que le versement programmé est couplé à un achat programmé.</p>
+</div>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Le DCA est-il une bonne stratégie ?</h3>
+<p>Pour l'argent que vous gagnez au fil du temps, oui : investir chaque mois ce que l'on épargne est à la fois naturel et historiquement efficace sur des fonds indiciels diversifiés. Pour un capital déjà disponible, l'investir en une fois a le plus souvent rapporté davantage, même si le DCA reste un moyen raisonnable de limiter le regret.</p>
+
+<h3>Faut-il investir chaque semaine ou chaque mois ?</h3>
+<p>La fréquence compte beaucoup moins que la régularité. Le rythme mensuel est le plus courant parce qu'il suit le versement du salaire ; si chaque ordre coûte des frais, mieux vaut des versements moins fréquents et plus gros.</p>
+
+<h3>Le DCA fonctionne-t-il en marché baissier ?</h3>
+<p>Il vous fait acheter à des prix plus bas, ce qui paie lors de la reprise. Mais le compte peut rester en perte pendant des années : un plan démarré en janvier 2000 sur le S&amp;P 500 était encore sous les sommes versées en juillet 2010.</p>
+
+<h3>Peut-on perdre de l'argent avec le DCA ?</h3>
+<p>Oui. Le DCA étale vos points d'entrée mais ne change rien à ce que fait l'actif. S'il baisse durablement, l'acheteur régulier perd aussi.</p>

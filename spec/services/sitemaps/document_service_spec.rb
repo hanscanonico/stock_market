@@ -55,16 +55,27 @@ RSpec.describe Sitemaps::DocumentService do
     expect(locs).not_to include("#{site}/fr/screeners")
   end
 
-  it "lists every article and the articles index in both languages" do
-    slugs = ArticlesController::ARTICLES.pluck(:slug)
+  it "lists the articles index in both languages" do
+    cluster = { "en" => "#{site}/articles", "fr" => "#{site}/fr/articles", "x-default" => "#{site}/articles" }
 
-    expect(slugs).to include("investir-en-bourse")
-    ["/articles", *slugs.map { |slug| "/articles/#{slug}" }].each do |path|
-      cluster = { "en" => "#{site}#{path}", "fr" => "#{site}/fr#{path}", "x-default" => "#{site}#{path}" }
+    expect(alternates("#{site}/articles")).to eq(cluster)
+    expect(alternates("#{site}/fr/articles")).to eq(cluster)
+  end
 
-      expect(alternates("#{site}#{path}")).to eq(cluster)
-      expect(alternates("#{site}/fr#{path}")).to eq(cluster)
-    end
+  it "pairs each article's English and French slugs as hreflang twins" do
+    cluster = { "en" => "#{site}/articles/how-to-invest-in-stocks",
+                "fr" => "#{site}/fr/articles/investir-en-bourse",
+                "x-default" => "#{site}/articles/how-to-invest-in-stocks" }
+
+    expect(alternates("#{site}/articles/how-to-invest-in-stocks")).to eq(cluster)
+    expect(alternates("#{site}/fr/articles/investir-en-bourse")).to eq(cluster)
+  end
+
+  it "lists every article once per language and never a redirecting slug" do
+    expected = Article.all.flat_map { |article| article.alternate_urls.values_at("en", "fr") }
+
+    expect(locs).to include(*expected)
+    expect(locs).not_to include("#{site}/articles/investir-en-bourse", "#{site}/fr/articles/how-to-invest-in-stocks")
   end
 
   it "lists the French twin of each localized page with hreflang alternates" do
@@ -165,14 +176,19 @@ RSpec.describe Sitemaps::DocumentService do
     end
 
     context "with articles edited on different days" do
+      def article(id, french_slug, updated_on)
+        Article.new(id: id, category: "crypto", slugs: { en: id, fr: french_slug },
+                    published_on: Date.new(2026, 3, 1), updated_on: updated_on)
+      end
+
       before do
-        stub_const("ArticlesController::ARTICLES", [{ slug: "older", updated_on: Date.new(2026, 3, 18) },
-                                                    { slug: "newer", updated_on: Date.new(2026, 5, 2) }])
+        allow(Article).to receive(:all).and_return([article("older", "ancien", Date.new(2026, 3, 18)),
+                                                    article("newer", "recent", Date.new(2026, 5, 2))])
       end
 
       it "dates each article by its last edit" do
         expect(lastmod("#{site}/articles/older")).to eq("2026-03-18")
-        expect(lastmod("#{site}/fr/articles/newer")).to eq("2026-05-02")
+        expect(lastmod("#{site}/fr/articles/recent")).to eq("2026-05-02")
       end
 
       it "dates the articles index by its newest article" do

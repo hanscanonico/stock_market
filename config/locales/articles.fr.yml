@@ -1,0 +1,261 @@
+fr:
+  articles:
+    index:
+      title: "Guides d'investissement et données de marché"
+      heading: "Guides d'investissement et données de marché"
+      description: "Des guides gratuits et chiffrés pour investir : actions, ETF, DCA, indicateurs techniques, crypto et taux, avec des données issues des cours quotidiens."
+      intro: "Des guides clairs pour investir et analyser les marchés. Les tableaux qu'ils contiennent sont calculés à partir de l'historique de cours quotidiens de VantageLedger et se mettent à jour à chaque nouvelle clôture : les chiffres ne vieillissent pas."
+      eyebrow: "%{count} guides"
+      topics: "Thèmes"
+    show:
+      back: "← Retour aux articles"
+      breadcrumb: "Fil d'Ariane"
+      updated: "Mis à jour le"
+      published: "Publié le"
+      reading_time:
+        one: "1 min de lecture"
+        other: "%{count} min de lecture"
+      toc: "Sommaire"
+      instruments: "Instruments cités dans l'article"
+      related: "À lire aussi"
+      disclaimer: "Cet article est purement pédagogique et ne constitue pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures. Les chiffres des tableaux sont recalculés à partir des cours de clôture quotidiens et peuvent avoir un jour de retard ou plus."
+    categories:
+      getting_started:
+        name: "Les bases de l'investissement"
+        description: "Pour commencer : actions, fonds, indices et intérêts composés."
+      strategies:
+        name: "Stratégies d'investissement"
+        description: "Comment investir : DCA, somme unique, choix d'indice et rééquilibrage."
+      market_history:
+        name: "Historique et données de marché"
+        description: "Rendements de long terme, krachs et volatilité, recalculés chaque jour à partir des cours de clôture."
+      technical_analysis:
+        name: "Analyse technique"
+        description: "Lecture de graphiques et indicateurs disponibles sur chaque graphique VantageLedger."
+      crypto:
+        name: "Crypto"
+        description: "Bitcoin, Ethereum et ce que montre vraiment l'historique des cours."
+      macro:
+        name: "Taux, obligations et devises"
+        description: "Comment les taux d'intérêt, les rendements obligataires et les changes font bouger les marchés."
+      tools:
+        name: "Utiliser VantageLedger"
+        description: "Screeners, alertes sur indicateurs et classement des agents IA de trading."
+    data:
+      format:
+        separator: ","
+        delimiter: " "
+        percent: "%n %"
+        percent_unit: " %"
+        currency: "%n %u"
+        long_date: "%-d %B %Y"
+        short_date: "%-d %B %Y"
+      years:
+        one: "1 an"
+        other: "%{count} ans"
+      trailing_returns:
+        period: "Période"
+        total: "%{value} au total"
+        caption_html: "Variation annualisée sur des périodes se terminant le %{date}, avec la variation totale en dessous. Les cours des actions et des ETF sont ajustés des divisions et des dividendes : leurs chiffres incluent donc les dividendes réinvestis. Les indices de prix comme le S&P 500 (^GSPC) excluent les dividendes ; les indices de rendement total comme ^SP500TR les réinvestissent."
+      calendar_returns:
+        ytd: "(en cours)"
+        summary: "En hausse %{positive} années sur %{total} complètes. Meilleure : %{best_year} (%{best}). Pire : %{worst_year} (%{worst})."
+        caption_html: "%{name} : variation d'une clôture de fin d'année à la suivante, jusqu'au %{date}. La dernière année est en cours. Les années incomplètes dans notre historique sont omises."
+      dca_scenarios:
+        start: "Début"
+        invested: "Investi"
+        value: "Valeur"
+        gain: "Gain"
+        caption_html: "%{amount} investis dans %{name} le même jour chaque mois, valorisés à la clôture du %{date}. Hors frais et impôts."
+        simulate: "Lancer votre propre simulation"
+      missed_best_days:
+        scenario: "Scénario"
+        annualized: "Rendement annuel"
+        final_value: "%{amount} sont devenus"
+        all_days: "Investi tous les jours"
+        missed:
+          one: "Meilleure séance ratée"
+          other: "%{count} meilleures séances ratées"
+        caption_html: "%{name}, du %{start} au %{end} (%{sessions} séances), cours seul. Une séance ratée ne rapporte rien."
+      drawdowns:
+        peak: "Sommet"
+        trough: "Creux"
+        decline: "Baisse"
+        recovered: "Retour au sommet"
+        ongoing: "Pas encore"
+        caption_html: "Baisses de %{threshold} % ou plus de %{name} depuis un plus haut historique, sur cours de clôture quotidiens jusqu'au %{date}. La reprise correspond à la première clôture revenue au sommet précédent. Les périodes avec des trous dans notre historique sont ignorées."
+      snapshot:
+        instrument: "Instrument"
+        latest: "Dernière clôture"
+        year_ago: "Un an plus tôt"
+        range: "Plage sur 52 semaines"
+        caption_html: "Clôtures quotidiennes au %{date}."
+    entries:
+      how-to-invest-in-stocks:
+        title: "Investir en bourse : le guide pour débuter"
+        headline: "Comment investir en bourse : le guide complet pour débutants"
+        description: "Comment commencer à investir en bourse : PEA ou compte-titres, ETF, montant à investir et erreurs à éviter. Un guide clair, étape par étape."
+      what-is-an-etf:
+        title: "Qu'est-ce qu'un ETF ? Fonctionnement expliqué"
+        headline: "Qu'est-ce qu'un ETF ? Le fonctionnement des trackers expliqué"
+        description: "Les ETF (trackers) expliqués simplement : fonctionnement, frais, réplication physique ou synthétique, ETF éligibles au PEA et comment bien choisir."
+      index-funds-vs-etfs-vs-mutual-funds:
+        title: "ETF, fonds indiciels ou fonds actifs ?"
+        headline: "ETF, fonds indiciels et fonds actifs : quelles différences ?"
+        description: "ETF, fonds indiciels et fonds gérés activement comparés : frais, fiscalité, négociation et performance, pour choisir le bon support."
+      stock-market-indexes-explained:
+        title: "Indices boursiers : S&P 500, CAC 40, Nasdaq"
+        headline: "Les indices boursiers expliqués : S&P 500, CAC 40, Dow Jones, Nasdaq"
+        description: "Qu'est-ce qu'un indice boursier ? Construction du S&P 500, du CAC 40, du Dow Jones et du Nasdaq, pondération et indices dividendes réinvestis."
+      compound-interest-investing:
+        title: "Intérêts composés : l'effet boule de neige"
+        headline: "Les intérêts composés en bourse : comment votre argent fait boule de neige"
+        description: "Comment les intérêts composés transforment un rendement régulier en capital, la règle de 72 et des données réelles sur 10 000 $ placés dans le S&P 500."
+      dividend-investing:
+        title: "Investir dans les dividendes : le guide"
+        headline: "Investir dans les dividendes : rendement, croissance et réinvestissement"
+        description: "Comment fonctionnent les dividendes, rendement ou croissance du dividende, l'intérêt de les réinvestir et ce qu'ils ajoutent à la performance du S&P 500."
+      asset-allocation-diversification:
+        title: "Allocation d'actifs et diversification"
+        headline: "Allocation d'actifs et diversification : construire son portefeuille"
+        description: "Comment répartir son argent entre actions, obligations et autres actifs, pourquoi diversifier réduit le risque, et des exemples d'allocations."
+      personal-finance-communities:
+        title: "r/vosfinances et communautés finance perso"
+        headline: "r/vosfinances et les meilleures communautés de finance personnelle en ligne"
+        description: "Le wiki r/vosfinances et les meilleures communautés de finance personnelle, en français et en anglais : ce qu’elles apportent et comment s’en servir."
+      dollar-cost-averaging:
+        title: "DCA : la stratégie d'investissement programmé"
+        headline: "Le DCA (investissement programmé) : fonctionnement, avantages et limites"
+        description: "Le DCA expliqué : investir un montant fixe chaque mois, lisser son prix de revient, le comparer à un placement en une fois, simulations réelles sur le S&P 500."
+      lump-sum-vs-dollar-cost-averaging:
+        title: "Investir en une fois ou en DCA ?"
+        headline: "Investir en une fois ou étaler ses achats (DCA) : que disent les données ?"
+        description: "Une grosse somme à placer : tout investir d'un coup ou étaler avec le DCA ? Ce que montrent les données historiques et comment trancher."
+      time-in-the-market-vs-timing-the-market:
+        title: "Rater les meilleurs jours en bourse : le coût"
+        headline: "Le temps plutôt que le timing : ce que coûte de rater les meilleures séances"
+        description: "Données S&P 500 actualisées : l'impact de rater les meilleures séances sur la performance, pourquoi elles suivent les pires et pourquoi le timing échoue."
+      portfolio-rebalancing:
+        title: "Rééquilibrer son portefeuille : quand et comment"
+        headline: "Rééquilibrer son portefeuille : pourquoi, quand et comment le faire"
+        description: "Pourquoi un portefeuille dérive, rééquilibrage calendaire ou par seuil, les méthodes fiscalement efficaces et la fréquence vraiment utile."
+      msci-world-vs-sp-500:
+        title: "MSCI World ou S&P 500 : lequel choisir ?"
+        headline: "MSCI World ou S&P 500 : quel indice choisir pour son ETF ?"
+        description: "MSCI World ou S&P 500 ? Exposition géographique et sectorielle, performances actualisées, risque de change et ETF qui répliquent chacun des deux."
+      sp-500-historical-returns:
+        title: "Performance historique du S&P 500"
+        headline: "Performance historique du S&P 500 : rendements annuels, moyennes et krachs"
+        description: "Rendements du S&P 500 sur 1, 5, 10, 20 et 30 ans actualisés chaque jour, performance année par année, plus grands krachs et apport des dividendes."
+      nasdaq-100-historical-returns:
+        title: "Performance historique du Nasdaq 100"
+        headline: "Performance historique du Nasdaq 100 : rendements, krachs et prime tech"
+        description: "Rendements du Nasdaq 100 sur 1 à 30 ans, chaque année depuis 1986, ses krachs de 2000 et 2022 et la comparaison avec le S&P 500."
+      cac-40-historical-returns:
+        title: "Performance historique du CAC 40"
+        headline: "Performance historique du CAC 40 : rendements, krachs et dividendes"
+        description: "Performance du CAC 40 depuis 1990 : rendements annuels, moyennes de long terme, plus fortes baisses et poids des dividendes à la Bourse de Paris."
+      stock-market-crashes-history:
+        title: "Krachs boursiers : histoire et temps de reprise"
+        headline: "Les grands krachs boursiers : ampleur des baisses et temps de reprise"
+        description: "Les grands krachs du S&P 500, de 1929 et 1973 à 1987, 2000, 2008, 2020 et 2022 : ampleur des baisses et temps de reprise, d’après les cours quotidiens."
+      bull-vs-bear-market:
+        title: "Marché haussier ou baissier : définitions"
+        headline: "Bull market et bear market : définitions, durées et histoire"
+        description: "Ce qui définit un marché haussier ou baissier, la règle des 20 %, correction ou bear market, durées typiques et comment l'investisseur s'adapte."
+      gold-vs-stocks:
+        title: "Or ou actions : quel placement a le mieux performé ?"
+        headline: "Or contre actions : quel placement a le mieux performé sur le long terme ?"
+        description: "L'or et le S&P 500 comparés sur 1 à 20 ans avec des données actualisées, l'or en temps de crise, son rôle en portefeuille et comment en détenir."
+      vix-volatility-index:
+        title: "Indice VIX : l'indice de la peur expliqué"
+        headline: "L'indice VIX expliqué : comment fonctionne l'indice de la peur"
+        description: "Ce que mesure le VIX, comment lire son niveau, pourquoi il s'envole lors des krachs, son niveau actuel sur 52 semaines et comment l'utiliser."
+      technical-analysis-for-beginners:
+        title: "Analyse technique : le guide du débutant"
+        headline: "L'analyse technique pour débutants : tendances, graphiques et indicateurs"
+        description: "Les bases de l'analyse technique : tendances, supports et résistances, volumes et indicateurs, avec une méthode simple pour analyser un graphique."
+      how-to-read-stock-charts:
+        title: "Lire un graphique boursier : chandeliers et volumes"
+        headline: "Comment lire un graphique boursier : chandeliers, volumes et unités de temps"
+        description: "Apprenez à lire un graphique boursier : courbe ou chandeliers japonais, ce que montre chaque bougie, les volumes, les unités de temps et l'échelle log."
+      best-technical-indicators:
+        title: "Les meilleurs indicateurs techniques"
+        headline: "Les meilleurs indicateurs techniques et comment les combiner"
+        description: "Les indicateurs techniques les plus utiles selon leur rôle : tendance, momentum, volatilité et volume. Ce que dit chacun et comment les combiner."
+      rsi-indicator:
+        title: "Indicateur RSI : mode d'emploi complet"
+        headline: "L'indicateur RSI expliqué : comment utiliser le Relative Strength Index"
+        description: "Calcul du RSI, sens réel du surachat et de la survente, divergences, meilleurs réglages, et comment filtrer des actifs ou créer des alertes sur le RSI."
+      macd-indicator:
+        title: "Indicateur MACD : signaux et réglages"
+        headline: "L'indicateur MACD expliqué : croisements, histogramme et divergences"
+        description: "Comment le MACD se construit à partir de deux moyennes mobiles exponentielles, lire la ligne de signal et l'histogramme, stratégies et faux signaux."
+      moving-averages-sma-vs-ema:
+        title: "Moyennes mobiles : SMA ou EMA ?"
+        headline: "Les moyennes mobiles expliquées : SMA, EMA et comment les utiliser"
+        description: "Moyenne mobile simple ou exponentielle, les MM20, MM50 et MM200, comment s'en servir pour suivre la tendance, et leurs principales limites."
+      golden-cross-death-cross:
+        title: "Golden cross et death cross expliqués"
+        headline: "Golden cross et death cross : ce que montrent 55 ans de croisements sur le S&P 500"
+        description: "Ce que sont le golden cross et le death cross, comment repérer le croisement MM50/MM200, leur fiabilité historique et comment être alerté."
+      bollinger-bands:
+        title: "Bandes de Bollinger : mode d'emploi"
+        headline: "Les bandes de Bollinger expliquées : bandes, %B et squeeze"
+        description: "Calcul des bandes de Bollinger, ce que signifie toucher une bande, le squeeze, la marche le long des bandes et les réglages pour actions et crypto."
+      stochastic-oscillator:
+        title: "Oscillateur stochastique : %K et %D"
+        headline: "L'oscillateur stochastique expliqué : %K, %D et signaux de surachat"
+        description: "Fonctionnement de l'oscillateur stochastique, stochastique rapide ou lent, croisements et divergences, et ce qui le distingue du RSI."
+      average-true-range-atr:
+        title: "ATR (Average True Range) : mesurer la volatilité"
+        headline: "L'ATR (Average True Range) : mesurer la volatilité et placer ses stops"
+        description: "Ce que mesure l'ATR, le calcul du true range, et comment utiliser l'ATR pour placer un stop, dimensionner une position et comparer la volatilité."
+      adx-indicator:
+        title: "Indicateur ADX : mesurer la force d'une tendance"
+        headline: "L'indicateur ADX expliqué : mesurer la force d'une tendance avec +DI et −DI"
+        description: "Fonctionnement de l'ADX et des indicateurs directionnels, ce que signifie un ADX au-dessus de 25, comment filtrer ses trades et les pièges à éviter."
+      ichimoku-cloud:
+        title: "Nuage Ichimoku : le guide pour débutants"
+        headline: "Le nuage Ichimoku expliqué : les cinq lignes et comment lire le Kumo"
+        description: "Les cinq lignes de l'Ichimoku Kinko Hyo décryptées : Tenkan, Kijun, nuage et Chikou, avec les principaux signaux et leurs limites."
+      volume-indicators-obv-mfi-cmf:
+        title: "Indicateurs de volume : OBV, MFI et CMF"
+        headline: "Les indicateurs de volume : OBV, Money Flow Index et Chaikin Money Flow"
+        description: "Pourquoi le volume confirme le prix, et comment fonctionnent l'On-Balance Volume, le Money Flow Index et le Chaikin Money Flow, exemples à l'appui."
+      cryptocurrency-for-beginners:
+        title: "Cryptomonnaies : le guide pour débutants"
+        headline: "Les cryptomonnaies pour débutants : comprendre Bitcoin, Ethereum et la blockchain"
+        description: "Guide clair des cryptomonnaies : blockchain, Bitcoin, Ethereum, stablecoins, risques réels, performances actualisées, et comment acheter et stocker."
+      invest-100-a-month-in-bitcoin:
+        title: "Investir 100 € par mois dans le Bitcoin : simulation"
+        headline: "Et si vous aviez investi 100 $ ou 100 € par mois dans le Bitcoin ? Les vrais chiffres"
+        description: "Simulations actualisées, en dollars, d’un achat mensuel de Bitcoin selon la date de départ, y compris aux pires moments, comparées au S&P 500."
+      bitcoin-halving:
+        title: "Halving Bitcoin : définition, dates et historique"
+        headline: "Le halving du Bitcoin expliqué : définition, dates et ce qui a suivi chaque halving"
+        description: "Ce qu'est le halving du Bitcoin, pourquoi il a lieu tous les 210 000 blocs, les dates des halvings passés et du prochain, et l'évolution du cours."
+      interest-rates-and-the-stock-market:
+        title: "Taux d'intérêt et bourse : quel impact ?"
+        headline: "Comment les taux d'intérêt influencent les actions, les obligations et votre portefeuille"
+        description: "Pourquoi la hausse des taux pèse sur les actions, quels secteurs en pâtissent ou en profitent, le rôle des banques centrales, et les taux US du jour."
+      treasury-yields-and-the-yield-curve:
+        title: "Taux obligataires et courbe des taux expliqués"
+        headline: "Rendements obligataires et courbe des taux : ce qu'ils disent aux investisseurs"
+        description: "Ce que sont les taux des emprunts d'État, pourquoi le prix d'une obligation baisse quand les taux montent, et comment lire la courbe des taux."
+      forex-for-beginners:
+        title: "Forex pour débutants : les paires de devises"
+        headline: "Le Forex pour débutants : paires de devises, pips et taux de change"
+        description: "Les bases du Forex : lire une paire de devises, devise de base et de cotation, pips, ce qui fait bouger les changes et les risques de l'effet de levier."
+      stock-screener-guide:
+        title: "Utiliser un screener d'actions : le guide"
+        headline: "Comment utiliser un screener d'actions : trouver les titres survendus ou en tendance"
+        description: "Guide pratique des screeners : quels critères utiliser, exemples de filtres pour actions survendues ou en tendance, et comment les relancer chaque nuit."
+      stock-alerts-technical-indicators:
+        title: "Alertes bourse sur indicateurs techniques"
+        headline: "Alertes boursières sur indicateurs techniques : être prévenu quand un signal se déclenche"
+        description: "Fonctionnement des alertes sur indicateurs, alertes utiles (RSI, croisement de moyennes mobiles, MACD), éviter la surcharge, et les créer gratuitement."
+      ai-trading-agents:
+        title: "Agents IA de trading : l'IA sait-elle choisir ?"
+        headline: "Agents IA de trading : les modèles de langage battent-ils un singe ?"
+        description: "Comment un agent IA de trading prend ses décisions, à quoi ressemble un test équitable, et comment suivre un classement en argent fictif d'agents IA."

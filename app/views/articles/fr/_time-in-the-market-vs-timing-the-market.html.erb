@@ -1,0 +1,126 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Une poignée de séances fait une grande partie de la performance des actions : de 1996 à 2025, rater les 10 meilleures journées du S&amp;P 500 aurait ramené son rendement annualisé hors dividendes d'environ 8,4 % à environ 5,5 %.</li>
+    <li>Les meilleures séances ne tombent pas au hasard. Sur cette période, 6 des 10 meilleures sont survenues à moins de cinq séances de l'une des 20 pires, alors que moins de 2 % des autres séances en sont aussi proches.</li>
+    <li>Les 10 meilleures séances ont toutes suivi une clôture du VIX au-dessus de 30, un niveau atteint lors d'environ 9 % des séances seulement.</li>
+    <li>Éviter les pires séances aurait encore plus aidé que rater les meilleures n'a coûté, mais les deux arrivent dans les mêmes semaines : personne ne sait éviter les unes sans rater les autres.</li>
+    <li>Le market timing exige d'avoir raison deux fois, pour sortir puis pour revenir ; rester investi demande seulement de ne pas vendre.</li>
+  </ul>
+</div>
+
+<p>« Le temps passé sur le marché compte plus que le choix du moment » : c'est l'un des plus vieux adages de la bourse, et les chiffres qui le soutiennent sont frappants. Quelques séances exceptionnelles expliquent une grande partie de ce qu'ont rapporté les actions. Un investisseur absent du marché pendant seulement une poignée de meilleures journées sur vingt ans aurait fini avec une fraction du résultat obtenu en restant investi.</p>
+
+<p>La version habituelle de cet argument s'arrête là, et elle est incomplète. Vous trouverez ci-dessous les chiffres actualisés, notre propre décompte de la proximité entre meilleures et pires séances, et l'argument symétrique que la plupart des articles oublient.</p>
+
+<h2>Que se passe-t-il si l'on rate les meilleures séances en bourse ?</h2>
+
+<p>Le tableau ci-dessous part de 10 000 $ investis dans l'indice de prix du S&amp;P 500 (<%= link_to_instrument "^GSPC", "^GSPC" %>) sur les 20 dernières années, et compare le fait de rester investi chaque jour avec celui de rater les 5, 10, 20 ou 30 meilleures séances. L'argent est supposé dormir en liquidités non rémunérées les jours manqués, et les dividendes sont exclus : avec eux, tous les chiffres seraient plus élevés. Le calcul est fait en dollars.</p>
+
+<%= article_missed_best_days "^GSPC", years: 20 %>
+
+<p>Vingt ans comptent environ 5 000 séances. En rater 10, soit 0,2 %, ampute une grande partie du gain. Le constat tient sur des périodes plus longues : dans notre test sur une fenêtre fixe de janvier 1996 à décembre 2025, 10 000 $ devenaient environ 111 000 $ en restant investi tous les jours, mais environ 49 500 $ en ratant les 10 meilleures séances.</p>
+
+<p>Le phénomène n'est pas propre à Wall Street : sur le CAC 40, entre 1996 et 2025, six des dix plus fortes hausses quotidiennes datent du krach de 2008 ou de mars 2020, et la plupart des autres d'épisodes de tension comme la crise de la dette de la zone euro en mai 2010 ou le début de la guerre en Ukraine en mars 2022. Nous nous en tenons ici au S&amp;P 500, dont l'historique de données est le plus long.</p>
+
+<h2>Pourquoi les meilleures séances suivent-elles les pires ?</h2>
+
+<p>Les meilleures journées ne sont pas des séances paisibles en marché haussier. Ce sont des rebonds violents au milieu des crises, souvent à quelques jours des pires séances. Pour le mesurer, nous avons pris les clôtures quotidiennes du S&amp;P 500 du 2 janvier 1996 au 31 décembre 2025 (7 550 séances), classé toutes les variations quotidiennes, et compté combien des meilleures séances tombaient à une distance donnée de l'une des 20 pires.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <caption>Meilleures séances du S&amp;P 500 proches de l'une des 20 pires, janvier 1996 à décembre 2025</caption>
+    <thead>
+      <tr><th scope="col">Distance à l'une des 20 pires séances</th><th scope="col">10 meilleures séances</th><th scope="col">20 meilleures séances</th><th scope="col">Toutes les autres séances</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">5 séances ou moins</th><td>6 sur 10</td><td>11 sur 20</td><td>1,7 %</td></tr>
+      <tr><th scope="row">10 séances ou moins</th><td>7 sur 10</td><td>13 sur 20</td><td>2,9 %</td></tr>
+      <tr><th scope="row">21 séances ou moins (environ un mois)</th><td>8 sur 10</td><td>15 sur 20</td><td>5,4 %</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Si les meilleures séances étaient dispersées au hasard, on s'attendrait à en trouver moins d'une sur 20 à cinq séances ou moins d'une pire journée. On en trouve onze. Quelques exemples tirés des données :</p>
+
+<ul>
+  <li><strong>Octobre 2008 :</strong> l'indice perd 7,6 % le 9 octobre, puis gagne 11,6 % le 13 octobre, meilleure séance des trente ans, deux séances plus tard.</li>
+  <li><strong>Mars 2020 :</strong> une chute de 9,5 % le 12 mars est suivie d'une hausse de 9,3 % le 13 mars, puis d'une baisse de 12,0 % le 16 mars, pire séance de la période.</li>
+  <li><strong>Avril 2025 :</strong> une baisse de 6,0 % le 4 avril est suivie, trois séances plus tard, d'une hausse de 9,5 % le 9 avril.</li>
+</ul>
+
+<p>Neuf des 10 meilleures séances sont survenues alors que l'indice avait clôturé la veille au moins 20 % sous son record, autrement dit en plein marché baissier. La dixième, le 9 avril 2025, partait d'environ 19 % sous le record. Pour le contexte de ces épisodes, lisez <%= link_to_article "stock-market-crashes-history" %>.</p>
+
+<h3>Le lien avec le VIX</h3>
+
+<p>Le <%= link_to_instrument "^VIX", "VIX" %>, l'indice de volatilité attendue du S&amp;P 500 calculé à partir des prix des options, rend le phénomène visible. Sur les mêmes trente ans, sa clôture médiane est d'environ 18,5 et il n'a clôturé au-dessus de 30 que lors d'environ 9 % des séances. Pourtant, chacune des 10 meilleures séances, et 19 des 20 meilleures, ont suivi une clôture du VIX au-dessus de 30. Ses plus hauts niveaux de clôture, autour de 80 à 83, datent d'octobre-novembre 2008 et du 16 mars 2020.</p>
+
+<p>Les mouvements extrêmes dans les deux sens sont la marque des régimes de forte volatilité. Les grands rebonds surviennent quand les prix viennent de s'effondrer, que des positions sont liquidées de force et que la moindre bonne nouvelle déclenche une ruée à l'achat. Le <%= link_to_article "vix-volatility-index", "guide du VIX" %> explique comment l'indice est construit et pourquoi il s'envole pendant les krachs.</p>
+
+<h2>Pourquoi le market timing exige d'avoir raison deux fois</h2>
+
+<p>Pour battre la détention passive en jouant le timing, il faut deux bonnes décisions, pas une :</p>
+
+<ol>
+  <li><strong>Quand sortir</strong>, idéalement avant la baisse plutôt qu'après qu'elle a déjà largement eu lieu.</li>
+  <li><strong>Quand revenir</strong>, la décision la plus difficile, car c'est au moment de la peur maximale que surviennent les plus grands rebonds.</li>
+</ol>
+
+<p>Vendre après la première chute brutale vous place en liquidités précisément quand la probabilité d'une très forte hausse est la plus élevée. En mars 2020, un investisseur sorti après la chute du 12 mars aurait évité le 16 mars mais, sauf à être déjà revenu, raté les 13, 17, 24 et 26 mars, soit quatre des 13 meilleures séances des trente ans. Bien sortir mais revenir trop tard suffit facilement à finir derrière celui qui n'a rien fait.</p>
+
+<div class="article-callout">
+  <p><strong>Les liquidités ne sont pas neutres.</strong> Les tableaux supposent des liquidités rémunérées à 0 %. Quand les taux courts sont élevés, un fonds monétaire compense une partie de l'écart, mais loin du rendement des meilleures séances, qui peut dépasser une année entière d'intérêts en une seule journée.</p>
+</div>
+
+<h2>Et si l'on ratait plutôt les pires séances ?</h2>
+
+<p>L'argument des meilleures séances a un reflet que l'on cite rarement. Sur la même fenêtre 1996-2025, voici ce que seraient devenus 10 000 $ investis dans l'indice de prix du S&amp;P 500 selon plusieurs scénarios :</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <caption>10 000 $ dans l'indice de prix S&amp;P 500, du 2 janvier 1996 au 31 décembre 2025, liquidités à 0 %</caption>
+    <thead>
+      <tr><th scope="col">Scénario</th><th scope="col">Valeur finale</th><th scope="col">Annualisé</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Investi tous les jours</th><td>environ 111 100 $</td><td>8,4 %</td></tr>
+      <tr><th scope="row">10 meilleures séances ratées</th><td>environ 49 500 $</td><td>5,5 %</td></tr>
+      <tr><th scope="row">10 pires séances évitées</th><td>environ 267 200 $</td><td>11,6 %</td></tr>
+      <tr><th scope="row">10 meilleures et 10 pires manquées</th><td>environ 119 000 $</td><td>8,6 %</td></tr>
+      <tr><th scope="row">20 meilleures séances ratées</th><td>environ 28 700 $</td><td>3,6 %</td></tr>
+      <tr><th scope="row">20 pires séances évitées</th><td>environ 486 000 $</td><td>13,8 %</td></tr>
+      <tr><th scope="row">20 meilleures et 20 pires manquées</th><td>environ 125 500 $</td><td>8,8 %</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Éviter les pires séances aurait plus que doublé le résultat. La conclusion honnête n'est donc pas « les meilleures séances comptent plus que les pires ». C'est que les deux sont extrêmes, qu'elles arrivent ensemble, et que sortir du marché pour esquiver les unes expose à rater les autres. L'investisseur qui a manqué les deux finit proche de la détention passive. Personne ne sachant repérer à l'avance ni les unes ni les autres de façon fiable, rester investi est le moyen d'être sûr de capter le rendement du marché, pas de le battre.</p>
+
+<h2>Comment rester investi en pratique</h2>
+
+<p>Connaître les chiffres et les appliquer en plein krach sont deux choses différentes. Quelques habitudes aident :</p>
+
+<ul>
+  <li><strong>Automatiser les versements.</strong> Des versements programmés sur un PEA, une assurance-vie ou un plan d'épargne salariale continuent d'investir pendant chaque baisse ; voir <%= link_to_article "dollar-cost-averaging" %>.</li>
+  <li><strong>Détenir une allocation supportable.</strong> Si une baisse de 50 % des actions vous ferait vendre, réduisez leur part avant qu'elle n'arrive. Un portefeuille que l'on garde vaut mieux qu'un portefeuille théoriquement meilleur que l'on abandonne.</li>
+  <li><strong>Garder son épargne de précaution hors de la bourse.</strong> Un matelas sur un livret évite d'avoir à vendre des actions au plus bas pour payer une dépense imprévue.</li>
+  <li><strong>Placer une grosse somme avec une règle.</strong> Décidez à l'avance entre tout investir et étaler ; les données sont dans <%= link_to_article "lump-sum-vs-dollar-cost-averaging" %>.</li>
+</ul>
+
+<p>Vous pouvez rejouer ces périodes vous-même : le simulateur montre ce qu'a donné un investissement mensuel depuis la date de votre choix, krachs compris.</p>
+
+<p class="article-cta"><%= link_to "Simuler un investissement continu depuis 2007", article_simulation_path("^SP500TR", amount: 500, start_date: "2007-10-01"), class: "btn btn-primary" %></p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Vaut-il mieux rester investi ou chercher le bon moment ?</h3>
+<p>Pour la plupart des investisseurs, rester investi. Les plus fortes hausses arrivent en quelques séances regroupées autour des pires, si bien que sortir pour éviter les pertes revient le plus souvent à rater les rebonds qui suivent.</p>
+
+<h3>Combien coûte le fait de rater les 10 meilleures séances ?</h3>
+<p>De janvier 1996 à décembre 2025, rater les 10 meilleures séances du S&amp;P 500 aurait ramené le rendement annualisé hors dividendes d'environ 8,4 % à environ 5,5 %, soit moins de la moitié du capital final. Le tableau actualisé plus haut fait le même calcul sur les 20 dernières années.</p>
+
+<h3>Quand surviennent les meilleures séances en bourse ?</h3>
+<p>Surtout pendant les crises. Sur les trente ans jusqu'à 2025, les 10 meilleures séances du S&amp;P 500 ont toutes suivi une clôture du VIX au-dessus de 30, et neuf sont survenues alors que l'indice était au moins 20 % sous son record.</p>
+
+<h3>Éviter les pires séances ne serait-il pas aussi utile ?</h3>
+<p>Plus encore : éviter les 10 pires séances de 1996 à 2025 aurait porté le rendement annualisé à environ 11,6 %. Le problème est que pires et meilleures séances arrivent dans les mêmes semaines, et personne n'a montré de méthode fiable pour éviter les unes sans rater les autres.</p>

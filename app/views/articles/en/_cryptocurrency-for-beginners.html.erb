@@ -1,0 +1,128 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>A cryptocurrency is a digital token whose ownership is recorded on a blockchain, a shared ledger kept by thousands of computers instead of a bank.</li>
+    <li>Bitcoin has a hard cap of 21 million coins and a new-coin schedule that halves about every four years; Ethereum is a programmable platform that switched to proof of stake in September 2022.</li>
+    <li>Bitcoin fell about 83% from its December 2017 peak and about 77% from its November 2021 peak; Ethereum lost about 94% in 2018. Declines of that size are normal for crypto, not exceptional.</li>
+    <li>Stablecoins are only as safe as the reserves and the issuer behind them, and many smaller coins have lost almost all of their value.</li>
+    <li>Whoever controls the private keys controls the coins: an exchange failure, a lost seed phrase or a scam usually means the money is gone for good.</li>
+  </ul>
+</div>
+
+<p><strong>Cryptocurrency</strong> is digital money that no central bank issues and no bank account holds. Instead, a public ledger called a blockchain records who owns what, and a network of computers agrees on that ledger by following open rules. Bitcoin was the first, launched in January 2009; thousands of other coins have followed.</p>
+
+<p>This guide covers what you actually own when you buy a coin, why prices swing so violently, how to buy and store coins without losing them, and which risks are specific to crypto, with live tables computed from VantageLedger's daily price history.</p>
+
+<h2>What is a blockchain, in plain terms?</h2>
+
+<p>Picture a ledger that lists every transfer ever made, copied onto thousands of computers around the world. New transfers are grouped into <strong>blocks</strong>. Each block contains a cryptographic fingerprint (a hash) of the block before it, so the blocks form a chain. Changing an old transaction would change its block's fingerprint and break every link after it, which the rest of the network would reject.</p>
+
+<p>Ownership works through <strong>key pairs</strong>. Your address is derived from a public key that anyone can see; spending from it requires a matching <strong>private key</strong> that only you should hold. A transaction is valid when it carries a signature made with that private key. There is no password reset: the network does not know who you are, only whether the signature checks out.</p>
+
+<h2>How does Bitcoin work?</h2>
+
+<p><%= link_to_instrument "BTC-USD", "Bitcoin" %> was described in a 2008 white paper published under the pseudonym Satoshi Nakamoto, and its network started on January 3, 2009. It was designed to do one thing: let people send value to each other without a trusted intermediary.</p>
+
+<h3>Proof of work</h3>
+
+<p>The hard problem is agreement without a referee. Bitcoin solves it with proof of work: miners compete to add the next block by running specialised computers that guess numbers until one produces a hash below a target. The winner earns newly created bitcoin plus transaction fees. The network adjusts the difficulty every 2,016 blocks so that a block arrives about every ten minutes, however much computing power joins. Rewriting history would require outspending the rest of the network on electricity and hardware, which is what makes the ledger expensive to attack.</p>
+
+<h3>The 21 million cap and the halving</h3>
+
+<p>Bitcoin's supply is fixed by its code. The reward for each block started at 50 BTC and is cut in half every 210,000 blocks, roughly every four years. Halvings took place in 2012, 2016, 2020 and April 2024, when the reward fell to 3.125 BTC. Because the reward keeps halving, total supply approaches but never exceeds <strong>21 million coins</strong>, with the last fractions due to be mined around 2140. That scarcity is the core of the "digital gold" argument. The <%= link_to_article "bitcoin-halving", "full guide to the Bitcoin halving" %> looks at what happened to prices around each one.</p>
+
+<h2>What makes Ethereum different?</h2>
+
+<p><%= link_to_instrument "ETH-USD", "Ethereum" %> launched in July 2015. Its blockchain does not just track balances; it runs <strong>smart contracts</strong>, programs stored on the chain that execute exactly as written when someone sends them a transaction. Lending protocols, decentralised exchanges and stablecoins are built this way. Ether (ETH) is the coin used to pay for that computation, in fees called gas.</p>
+
+<p>On September 15, 2022, Ethereum switched from proof of work to <strong>proof of stake</strong> in an upgrade known as the Merge. Instead of miners burning electricity, validators lock up ("stake") ETH as collateral and are chosen to propose and confirm blocks. A validator that cheats can have part of its stake destroyed. The change cut Ethereum's energy use by more than 99%.</p>
+
+<p>Two differences from Bitcoin matter to an investor. ETH has no fixed maximum supply; issuance depends on how much is staked and how many fees are burned. And smart contracts add a new risk: a bug in the code can be exploited, and losses from hacked protocols have run into billions of dollars over the years.</p>
+
+<h2>Stablecoins: how they hold their peg, and how they lose it</h2>
+
+<p>A <strong>stablecoin</strong> is a token designed to stay worth one unit of a currency, usually one US dollar. Traders use them to park money between trades without leaving the crypto system. There are three main designs:</p>
+
+<ul>
+  <li><strong>Fiat-backed</strong> (USDT, USDC): a company holds cash and short-term government debt and promises to redeem each token for one dollar. The peg holds as long as the reserves exist, are liquid and can be redeemed.</li>
+  <li><strong>Crypto-backed</strong> (DAI and similar): loans locked in smart contracts, backed by more crypto than the stablecoins issued, so the collateral can absorb a price drop.</li>
+  <li><strong>Algorithmic</strong>: the peg relies on a mechanism that mints and burns a sister token, with little or no outside collateral.</li>
+</ul>
+
+<p>Each has failed in its own way. The algorithmic TerraUSD collapsed in May 2022, wiping out tens of billions of dollars within days. Even USDC, a fully reserved coin, briefly traded well below a dollar in March 2023 when part of its reserves sat at Silicon Valley Bank as it failed. Newer rules, including a 2025 US federal stablecoin law and the EU's MiCA regulation, set reserve requirements, but neither turns a stablecoin into an insured bank deposit.</p>
+
+<h2>Altcoins: why most of them fail</h2>
+
+<p>"Altcoin" means any coin other than bitcoin. Some are established platforms such as <%= link_to_instrument "SOL-USD", "Solana" %>, which competes with Ethereum on speed and fees, or <%= link_to_instrument "XRP-USD", "XRP" %>, aimed at cross-border payments. Most are not. Creating a token costs almost nothing, so new ones appear every day.</p>
+
+<p>Most fade because they lack what keeps a network alive: real users, active developers, liquidity on major exchanges and a reason to exist. Many tokens from the 2017 coin-offering boom now trade near zero or have stopped trading. Even surviving large coins have been crushed: XRP closed at about $3.38 in January 2018 and about $0.14 in March 2020, a fall of roughly 96%. Treat any small coin as closer to a lottery ticket than to an investment.</p>
+
+<h2>Crypto returns and crashes: what the data shows</h2>
+
+<h3>Bitcoin and Ethereum returns compared with stocks</h3>
+
+<p>The table below compares Bitcoin, Ethereum and the S&amp;P 500 with dividends reinvested, annualized over each period to the latest close. Ethereum's history in our data starts in November 2017, so it has no 10-year figure yet.</p>
+
+<%= article_trailing_returns "BTC-USD", "ETH-USD", "^SP500TR", years: [1, 3, 5, 10] %>
+
+<p>Long-run returns for bitcoin have been far higher than for stocks, but the starting point drives everything: a one-year window that begins near a peak can show a deep loss, and past gains from a tiny asset growing into a large one cannot repeat at the same scale. Compare the volatility, not just the headline numbers.</p>
+
+<h3>How deep do crypto crashes go?</h3>
+
+<p>The table below lists the declines of 50% or more in bitcoin since late 2014, measured from a record close to the lowest close that followed, with the date it regained its old peak.</p>
+
+<%= article_drawdowns "BTC-USD", since: "2014-09-17", threshold: 50 %>
+
+<p>Two episodes stand out. From its December 2017 close of about $19,500, bitcoin fell to about $3,240 a year later, a loss of roughly 83%. From its November 2021 peak near $67,600, it dropped to about $15,800 in November 2022, down about 77%. Ethereum did worse in 2018, falling roughly 94% from its January peak. For comparison, the S&amp;P 500's worst fall since 1970 was about 57%; see <%= link_to_article "bull-vs-bear-market" %> for how stock bear markets are measured.</p>
+
+<div class="article-callout">
+  <p><strong>Only invest money you can leave untouched through an 80% fall.</strong> Crypto has no earnings or dividends to anchor its price, trades around the clock, and has repeatedly lost most of its value in a matter of months. Leverage, which many exchanges offer, can wipe out a position entirely in a single move.</p>
+</div>
+
+<h2>How to buy cryptocurrency in the US, and how it is taxed</h2>
+
+<p>There are two main routes, and they differ in what you own.</p>
+
+<ol>
+  <li><strong>A US-regulated exchange or broker.</strong> Large US platforms are registered with FinCEN as money services businesses and hold state licences; some brokerage apps also sell crypto. You verify your identity, link a bank account and buy coins that the platform holds for you until you withdraw them.</li>
+  <li><strong>A spot bitcoin ETF.</strong> Since January 2024 the SEC has allowed exchange-traded funds that hold actual bitcoin, and spot ether ETFs followed in July 2024. You buy shares in an ordinary brokerage account or IRA, the fund stores the coins with a custodian, and you pay an annual expense ratio. You never handle keys, but you also cannot move the coins yourself.</li>
+</ol>
+
+<p>Whichever route you take, check fees and spreads before buying, avoid platforms that are not licensed where you live, and be wary of anything offering a fixed "yield" on deposits. Buying a fixed amount each month, as in <%= link_to_article "invest-100-a-month-in-bitcoin" %>, spreads purchases across those violent swings; the general method is explained in <%= link_to_article "dollar-cost-averaging" %>.</p>
+
+<p class="article-cta"><%= link_to "Simulate $100 a month in bitcoin", article_simulation_path("BTC-USD", amount: 100, start_date: "2018-01-01", compare_with: "^SP500TR"), class: "btn btn-primary" %></p>
+
+<h3>How is crypto taxed?</h3>
+
+<p>The IRS treats cryptocurrency as property, not currency. Selling coins for dollars, swapping one coin for another and paying for goods with crypto are all taxable events, and gains are taxed as capital gains: short-term rates if you held for a year or less, long-term rates beyond that. Staking and mining rewards are generally taxed as income when received. Brokers now report digital-asset sales to the IRS, but keeping your own records of cost basis is still your job. Rules change often, so check current IRS guidance or a tax professional rather than relying on a summary.</p>
+
+<h2>Where to keep your coins: exchange or self-custody?</h2>
+
+<p>On an exchange, the platform holds the private keys and you hold a claim on it. That is convenient and protects you from losing a key, but if the exchange is hacked, freezes withdrawals or goes bankrupt, your coins may be stuck in a bankruptcy process for years. FTX, then one of the largest exchanges, collapsed in November 2022 with customer funds missing. Crypto held on an exchange is not covered by FDIC insurance, and SIPC protection does not cover coins either.</p>
+
+<p><strong>Self-custody</strong> means holding the keys yourself in a wallet app or a hardware wallet, a small device that signs transactions offline. When you set it up, the wallet shows a <strong>seed phrase</strong> of 12 or 24 words that can regenerate every key it holds. Write it on paper or metal, store it offline, and never type it into a website or share it with anyone. Lose it and the coins are unrecoverable; reveal it and anyone can take them.</p>
+
+<h2>Crypto scams to avoid</h2>
+
+<p>Transactions cannot be reversed, which makes crypto the payment method of choice for fraud. The common patterns:</p>
+
+<ul>
+  <li><strong>Fake investment platforms</strong> promoted by a new online friend or romantic contact, showing growing "profits" that can never be withdrawn.</li>
+  <li><strong>Impersonation</strong>: fake support agents, fake exchange emails and fake celebrity "giveaways" that ask you to send coins first.</li>
+  <li><strong>Seed-phrase theft</strong>: any site, app or person asking for your recovery words is trying to empty your wallet.</li>
+  <li><strong>Pump-and-dumps and rug pulls</strong>: a new token is hyped, insiders sell, and liquidity disappears.</li>
+  <li><strong>Guaranteed returns</strong>: lending platforms promising high fixed yields, several of which, such as Celsius in 2022, froze customer withdrawals and went bankrupt.</li>
+</ul>
+
+<p>If you have been targeted, the FBI's Internet Crime Complaint Center (IC3) and the FTC take reports.</p>
+
+<h2>FAQ</h2>
+
+<h3>Is cryptocurrency a good investment for beginners?</h3>
+<p>It is a high-risk asset with no cash flows and a record of losing 75% or more several times. Many investors who hold it keep it to a small slice of a diversified portfolio sized so that a total loss would not change their plans.</p>
+
+<h3>Is a bitcoin ETF safer than buying bitcoin directly?</h3>
+<p>It removes the risk of losing keys or trusting an unregulated platform, and it fits in a regular brokerage account or IRA. It does not reduce price risk at all: the ETF moves with the price of bitcoin, and you pay its annual fee on top.</p>
+
+<h3>Can you lose all your money in crypto?</h3>
+<p>Yes. Small coins regularly go to near zero, exchanges have failed with customer funds, and a lost seed phrase or a scam transfer cannot be undone.</p>

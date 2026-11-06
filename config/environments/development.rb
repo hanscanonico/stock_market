@@ -4,6 +4,8 @@ require "active_support/core_ext/integer/time"
 
 Rails.application.configure do
   config.enable_reloading = true
+  # Article memoizes this registry, so an edit must reload app code to show up.
+  config.watchable_files << Rails.root.join("config/articles.yml").to_s
 
   config.eager_load = false
 

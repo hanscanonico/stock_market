@@ -1,0 +1,143 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>Asset allocation is how you split your money between stocks, bonds, cash and real assets, and it sets most of your portfolio's risk.</li>
+    <li>In a 60/40 mix of US stocks and US bonds, stocks accounted for about 92% of the portfolio's monthly ups and downs from 2007 to 2026, even though they were only 60% of the money.</li>
+    <li>Diversification works because assets do not move together, but correlations can change: long Treasuries rose 34% in 2008 while US stocks fell 37%, yet both fell sharply in 2022.</li>
+    <li>Sample allocations and age-based rules are starting points, not prescriptions; the right mix is the one you can hold through a 30% or 50% fall in stocks.</li>
+  </ul>
+</div>
+
+<p><strong>Asset allocation</strong> is the decision of how much of your portfolio goes into each broad type of investment: stocks, bonds, cash and real assets such as gold or real estate. <strong>Diversification</strong> is spreading money within and across those categories so that no single company, country or asset class can sink the whole portfolio. Together they matter more for your experience as an investor than any individual fund or stock you pick.</p>
+
+<p>This guide explains what each asset class does, why the stock share drives most of the risk, how correlation works and where it fails, and shows sample allocations with real data on how they behaved.</p>
+
+<h2>What is asset allocation?</h2>
+
+<p>An allocation is usually written as percentages, such as 60/40: 60% stocks and 40% bonds. Within each slice you choose how to diversify (US and international stocks, government and corporate bonds), but the top-level split comes first because it largely decides two things:</p>
+
+<ul>
+  <li><strong>Expected return</strong>: more stocks have historically meant higher long-run returns.</li>
+  <li><strong>Risk</strong>: more stocks also mean deeper and more frequent falls along the way.</li>
+</ul>
+
+<p>There is no free lunch between the two. Asset allocation is how you choose your position on that trade-off, deliberately rather than by accident.</p>
+
+<h2>Stocks, bonds, cash and real assets: what each one does</h2>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Asset class</th>
+        <th scope="col">Main role</th>
+        <th scope="col">Main risk</th>
+        <th scope="col">Example ETF</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Stocks</th><td>Long-term growth</td><td>Deep, sometimes long declines</td><td><%= link_to_instrument "VTI", "VTI" %> (total US market), <%= link_to_instrument "VT", "VT" %> (global)</td></tr>
+      <tr><th scope="row">Bonds</th><td>Stability, income, a cushion in many recessions</td><td>Rising interest rates and inflation</td><td><%= link_to_instrument "BND", "BND" %>, <%= link_to_instrument "AGG", "AGG" %> (broad US bonds), <%= link_to_instrument "TLT", "TLT" %> (long Treasuries)</td></tr>
+      <tr><th scope="row">Cash</th><td>Liquidity and certainty for near-term needs</td><td>Inflation erodes it over time</td><td>Savings, money market funds, Treasury bills</td></tr>
+      <tr><th scope="row">Real assets</th><td>Diversification, some inflation protection</td><td>Long flat or falling periods</td><td><%= link_to_instrument "GLD", "GLD" %> (gold), <%= link_to_instrument "XLRE", "XLRE" %> (US real estate stocks)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Bond behavior depends heavily on duration, the sensitivity of a bond's price to interest rates. A broad fund like BND holds bonds of all maturities and moves gently; a long-Treasury fund like TLT can swing as much as stocks when rates move. How yields and maturities interact is explained in <%= link_to_article "treasury-yields-and-the-yield-curve" %>.</p>
+
+<p>The table below shows trailing returns for US stocks, broad bonds, long Treasuries and gold to the latest close. The ETF figures use daily closes adjusted for distributions, so they include reinvested income.</p>
+
+<%= article_trailing_returns "VTI", "BND", "TLT", "GLD", years: [1, 5, 10, 15] %>
+
+<p>Over the 15 years to October 2026, US stocks returned about 14.5% a year, broad bonds about 1.7% and gold about 5.7%. No asset led in every window, which is precisely the argument for holding more than one. For the long-running gold debate, see <%= link_to_article "gold-vs-stocks" %>.</p>
+
+<h2>Why asset allocation drives most of your risk</h2>
+
+<p>From May 2007 to October 2026, monthly returns from VantageLedger's daily closes put the annualized volatility (the typical size of swings) of VTI at about 16% and of BND at about 4.6%. A 60/40 mix of the two, rebalanced monthly, came in at about 10%.</p>
+
+<p>Because stocks swing more than three times as much as bonds, they dominate the portfolio's movements. In that 60/40 mix, stocks explained about 92% of the portfolio's variance, the statistical measure of its ups and downs, even though they were only 60% of the money. That is why the stock share is the main risk dial: switching from one bond fund to another changes little, while moving from 60% to 80% stocks changes a lot.</p>
+
+<p>The difference shows up in crashes. From the end of October 2007 to the end of February 2009, VTI lost about 51% on a month-end basis, while the monthly-rebalanced 60/40 mix lost about 32%. The 60/40 investor still had a very bad year, but a far more survivable one.</p>
+
+<h2>What is correlation, and why does it matter?</h2>
+
+<p><strong>Correlation</strong> measures how closely two assets move together, on a scale from +1 (always in the same direction) to −1 (always opposite). Zero means no consistent relationship. Diversification helps most when you combine assets with low or negative correlation, because one tends to hold up when the other falls.</p>
+
+<p>Monthly correlations computed from the same daily closes:</p>
+
+<ul>
+  <li>US stocks (VTI) and developed international stocks (<%= link_to_instrument "EFA", "EFA" %>), 2002–2026: about 0.86. Owning both spreads company and country risk, but they still tend to fall together.</li>
+  <li>US stocks and broad US bonds (BND), 2007–2026: about 0.26.</li>
+  <li>US stocks and gold (GLD), 2005–2026: about 0.09, close to no relationship.</li>
+  <li>US stocks and long Treasuries (TLT): about −0.33 from 2008 to 2020, but about +0.53 from 2021 to October 2026.</li>
+</ul>
+
+<h3>Correlations change, often when it hurts</h3>
+
+<p>Correlation is not a fixed property. In a panic, investors sell almost every risky asset at once: in 2008, VTI fell about 37% and EFA about 41%, so international diversification offered little shelter. Long Treasuries did their job that year, gaining about 34%.</p>
+
+<p>In 2022 the pattern broke. Inflation forced rapid interest-rate increases, and VTI fell about 20%, BND about 13% and TLT about 31%. Bonds protect best against recessions and falling rates, poorly against inflation and rising rates; <%= link_to_article "interest-rates-and-the-stock-market" %> explains why. A diversified portfolio reduces risk, but it does not remove it.</p>
+
+<h2>How to diversify: across companies, sectors, countries and assets</h2>
+
+<ol>
+  <li><strong>Companies</strong>: one stock can go to zero; a broad index fund holding hundreds or thousands of stocks removes that risk.</li>
+  <li><strong>Sectors</strong>: indexes weighted by company size can become concentrated in one industry, as technology is in the S&amp;P 500 today. Knowing your sector weights avoids surprises.</li>
+  <li><strong>Countries</strong>: US stocks have led since 2010, but from 2002 to 2007 developed international stocks returned far more. A global fund like VT holds both; <%= link_to_article "msci-world-vs-sp-500" %> weighs the choice.</li>
+  <li><strong>Asset classes</strong>: bonds, cash and real assets respond to different economic forces than stocks do.</li>
+</ol>
+
+<p>ETFs make this cheap: two or three broad funds can hold thousands of securities. If you are new to them, read <%= link_to_article "what-is-an-etf" %>.</p>
+
+<h2>Sample asset allocations by risk profile</h2>
+
+<p>The allocations below are illustrations of how risk profiles are commonly described, not recommendations. The right mix depends on your time horizon, income stability, other assets and, above all, how you react to losses.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Profile</th>
+        <th scope="col">Stocks</th>
+        <th scope="col">Bonds</th>
+        <th scope="col">Cash</th>
+        <th scope="col">Typical horizon</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Conservative</th><td>30%</td><td>60%</td><td>10%</td><td>Money needed within a few years</td></tr>
+      <tr><th scope="row">Balanced</th><td>60%</td><td>40%</td><td>0%</td><td>Around 10 years or more</td></tr>
+      <tr><th scope="row">Growth</th><td>80%</td><td>20%</td><td>0%</td><td>15 years or more</td></tr>
+      <tr><th scope="row">All-equity</th><td>100%</td><td>0%</td><td>0%</td><td>Decades, with a high tolerance for losses</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Some investors carve out 5–10% for gold or real estate from either side. The honest test of any row is the crash test: VTI fell about 55% from its October 2007 high to its March 2009 low. If you would have sold at the bottom, a lower stock share that you can actually hold will serve you better than a higher one you abandon. Emergency savings belong outside the portfolio altogether.</p>
+
+<h2>Age-based rules of thumb: 100, 110 or 120 minus your age?</h2>
+
+<p>A classic rule sets your stock percentage at <strong>100 minus your age</strong>: 70% stocks at 30, 40% at 60. Because people live longer and bond yields were low for years, variants using 110 or 120 are common: at 40, those give 70% or 80% stocks.</p>
+
+<p>These rules capture one real idea, that a longer horizon can absorb more volatility, but they ignore everything else: a pension that acts like a bond, a job tied to the stock market, a house deposit due in three years. <strong>Target-date funds</strong> in many 401(k) plans apply the same logic automatically, shifting from stocks to bonds as the target year approaches, each along its own glide path.</p>
+
+<div class="article-callout">
+  <p><strong>Allocation needs maintenance.</strong> Markets move your mix away from its target over time. A 60/40 portfolio left alone through a long bull market can end up far more aggressive than you chose. That is what <%= link_to_article "portfolio-rebalancing" %> fixes.</p>
+</div>
+
+<p class="article-cta"><%= link_to "Compare stocks and bonds in the simulator", article_simulation_path("VTI", amount: 500, start_date: "2008-01-01", compare_with: "BND"), class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>What is the difference between asset allocation and diversification?</h3>
+<p>Asset allocation decides how much goes into each asset class, such as 60% stocks and 40% bonds. Diversification spreads money within and across those classes so no single holding can do serious damage.</p>
+
+<h3>Is a 60/40 portfolio still a good idea?</h3>
+<p>It remains a common benchmark for a balanced investor. It had a very bad 2022, when stocks and bonds fell together, but over most of its history its bond share has cushioned stock crashes. Whether it suits you depends on your horizon and tolerance for losses.</p>
+
+<h3>How many ETFs do I need to be diversified?</h3>
+<p>Very few. A total-world stock fund and a broad bond fund already hold thousands of securities; adding many overlapping funds increases complexity more than diversification.</p>
+
+<h3>Does diversification protect against a crash?</h3>
+<p>It reduces the damage but rarely prevents it. In 2008 US and international stocks fell together, and in 2022 stocks and bonds fell together; only the size of the loss differed by allocation.</p>

@@ -1,0 +1,128 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Dans notre test sur le S&amp;P 500 dividendes réinvestis, investir une somme en une fois a battu son étalement sur 12 mois pour 251 des 324 mois de départ entre janvier 1989 et décembre 2015, soit environ 77 % des cas.</li>
+    <li>Rémunérer les liquidités en attente au taux des bons du Trésor américain réduit l'écart sans l'inverser : l'investissement en une fois gagne encore dans 236 cas sur 324, environ 73 %.</li>
+    <li>L'avantage typique reste modeste : une avance médiane d'environ 6 % de la somme de départ à la fin des 12 mois d'étalement, et d'environ 4 % avec les intérêts sur les liquidités.</li>
+    <li>Le DCA l'a emporté surtout quand le départ précédait de peu un sommet de marché, comme en 2000-2002 et 2007-2008, et il pouvait alors gagner largement.</li>
+    <li>Le DCA garde du sens si une forte perte juste après l'investissement vous pousserait à vendre, ou si la somme pèse lourd dans votre patrimoine.</li>
+  </ul>
+</div>
+
+<p>Vous recevez un héritage, une prime, le produit d'une vente immobilière ou d'une donation : faut-il tout investir <strong>en une fois</strong>, ou étaler les achats sur plusieurs mois avec le <strong>DCA</strong> (investissement programmé) ? Historiquement, l'investissement en une fois l'a le plus souvent emporté, parce que les actions montent plus de mois qu'elles ne baissent et que l'argent qui attend en liquidités rate ces hausses.</p>
+
+<p>« Le plus souvent » ne veut pas dire « toujours », et les cas où le DCA gagne sont précisément ceux que l'on redoute le plus. Voici notre propre test sur plus de trente ans de données du S&amp;P 500, méthode détaillée, puis les situations où étaler ses achats reste un choix raisonnable.</p>
+
+<h2>Investir en une fois ou en DCA : quelle différence ?</h2>
+
+<p>En une fois, la totalité de la somme est investie le premier jour. En <strong>DCA</strong>, on la découpe en parts égales investies l'une après l'autre, par exemple un douzième le premier jour de bourse de chaque mois pendant un an, le reste attendant sur un compte rémunéré ou un fonds monétaire.</p>
+
+<p>C'est différent du DCA que pratiquent la plupart des épargnants avec des versements programmés chaque mois : là, il n'y a pas de capital à comparer, et investir l'argent dès qu'on l'a revient déjà à investir « en une fois » chaque mois. La question de cet article ne se pose que si vous détenez une somme aujourd'hui. Pour le fonctionnement de l'investissement régulier, lisez <%= link_to_article "dollar-cost-averaging" %>.</p>
+
+<h2>Que disent les données historiques ?</h2>
+
+<p>Nous avons testé les deux approches sur l'indice S&amp;P 500 dividendes réinvestis (<%= link_to_instrument "^SP500TR", "^SP500TR" %>), à partir des cours de clôture quotidiens de VantageLedger. Le calcul est fait en dollars. La méthode :</p>
+
+<ul>
+  <li><strong>Mois de départ :</strong> chaque mois de janvier 1989 à décembre 2015, soit 324 au total.</li>
+  <li><strong>En une fois :</strong> toute la somme est investie à la clôture du premier jour de bourse du mois de départ.</li>
+  <li><strong>DCA :</strong> un douzième est investi à la clôture du premier jour de bourse de chacun des 12 mois à partir du mois de départ.</li>
+  <li><strong>Liquidités :</strong> testées deux fois, sans rémunération puis rémunérées chaque mois au taux des bons du Trésor américain à 13 semaines (<%= link_to_instrument "^IRX", "^IRX" %>), les intérêts étant investis en fin d'année.</li>
+  <li><strong>Comparaison :</strong> les deux portefeuilles sont évalués le premier jour de bourse du 13e mois, quand le DCA vient de finir d'investir, puis 10 ans après le départ. Ni frais ni impôts.</li>
+</ul>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <caption>En une fois ou DCA sur 12 mois, S&amp;P 500 dividendes réinvestis, départs de janvier 1989 à décembre 2015</caption>
+    <thead>
+      <tr><th scope="col">Résultat</th><th scope="col">Liquidités à 0 %</th><th scope="col">Liquidités au taux des T-bills</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Mois de départ testés</th><td>324</td><td>324</td></tr>
+      <tr><th scope="row">Investissement en une fois devant</th><td>251 (77 %)</td><td>236 (73 %)</td></tr>
+      <tr><th scope="row">Avance médiane de l'investissement en une fois après 12 mois</th><td>5,9 % de la somme</td><td>4,1 % de la somme</td></tr>
+      <tr><th scope="row">Écart moyen quand l'investissement en une fois gagne</th><td>8,9 % de la somme</td><td>7,9 % de la somme</td></tr>
+      <tr><th scope="row">Écart moyen quand le DCA gagne</th><td>7,4 % de la somme</td><td>7,3 % de la somme</td></tr>
+      <tr><th scope="row">Avance médiane de l'investissement en une fois après 10 ans, rapportée à la valeur du portefeuille DCA</th><td>5,5 %</td><td>3,9 %</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>En prolongeant les départs jusqu'en octobre 2025, dernier mois permettant une année complète d'étalement, le constat est le même : l'investissement en une fois gagne environ 80 % du temps avec des liquidités non rémunérées, et environ 76 % avec les intérêts des bons du Trésor.</p>
+
+<h3>Pourquoi le résultat à 10 ans est le même qu'à 1 an</h3>
+
+<p>Un détail nous a d'abord surpris. Une fois le DCA entièrement investi, les deux portefeuilles ne détiennent plus que des parts du même indice : ils progressent exactement au même rythme. Le gagnant après un an est donc le gagnant après 10 ou 30 ans, et l'écart en pourcentage entre les deux ne bouge plus. Tout se joue pendant la période d'étalement.</p>
+
+<h2>Quand le DCA a-t-il battu l'investissement en une fois ?</h2>
+
+<p>Les échecs de l'investissement en une fois ne sont pas répartis au hasard. Ils se concentrent autour des sommets de marché :</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <caption>Mois de départ où l'investissement en une fois a battu un DCA sur 12 mois, liquidités à 0 %</caption>
+    <thead>
+      <tr><th scope="col">Départs</th><th scope="col">En une fois devant</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1989</th><td>9 sur 12</td></tr>
+      <tr><th scope="row">1990-1994</th><td>53 sur 60</td></tr>
+      <tr><th scope="row">1995-1999</th><td>60 sur 60</td></tr>
+      <tr><th scope="row">2000-2004</th><td>32 sur 60</td></tr>
+      <tr><th scope="row">2005-2009</th><td>40 sur 60</td></tr>
+      <tr><th scope="row">2010-2014</th><td>53 sur 60</td></tr>
+      <tr><th scope="row">2015</th><td>4 sur 12</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Presque tous les départs d'avril 2000 à juillet 2002 et de mai 2007 à novembre 2008 ont favorisé le DCA. Le cas le plus extrême est septembre 2008 : 100 000 $ investis d'un coup valaient environ 80 300 $ un an plus tard, contre environ 110 700 $ pour la même somme étalée sur 12 mois, dont la plupart des versements ont été faits bien en dessous du niveau de septembre 2008, plusieurs près du creux de mars 2009. Six mois plus tard, tout s'inverse : investis en mars 2009, les 100 000 $ valaient environ 162 800 $ un an après, contre environ 118 400 $ en DCA.</p>
+
+<p>Cette asymétrie résume tout le débat. Le DCA est une assurance contre le fait d'investir juste avant un krach. Comme la plupart des assurances, il coûte un peu en année normale et rapporte dans la rare mauvaise année. Pour l'histoire de ces mauvaises années, lisez <%= link_to_article "stock-market-crashes-history" %>.</p>
+
+<h2>Pourquoi l'investissement en une fois gagne-t-il le plus souvent ?</h2>
+
+<p>Parce que le rendement attendu des actions dépasse celui des liquidités. Chaque mois où une partie de l'argent attend sur le côté, elle rate en moyenne de la performance. Sur un étalement de 12 mois, l'argent attend en moyenne environ cinq mois et demi avant d'être investi. Le tableau ci-dessous montre les rendements annuels du S&amp;P 500 dividendes réinvestis depuis 1989 : les années de hausse sont bien plus nombreuses que les années de baisse, et c'est toute la raison pour laquelle attendre coûte en général.</p>
+
+<%= article_calendar_returns "^SP500TR", from_year: 1989 %>
+
+<p>Les intérêts sur les liquidités compensent une partie de ce coût, d'où la baisse du taux de réussite de l'investissement en une fois de 77 % à 73 % quand on les intègre. Quand les taux courts étaient élevés, comme en 1989-1990 ou en 2023-2024, l'argent en attente rapportait quelque chose ; quand ils étaient proches de zéro, de 2009 à 2015 et en 2020-2021, il ne rapportait presque rien. Pour un épargnant français, l'équivalent est un livret ou un fonds monétaire en euros, dont la rémunération dépend elle aussi, plus ou moins directement, des taux courts de la zone euro.</p>
+
+<h2>Quand le DCA reste-t-il pertinent ?</h2>
+
+<p>Une stratégie qui perd environ une fois sur quatre n'est pas mauvaise si cette fois-là est celle qui vous ferait tout abandonner. Le DCA est un choix raisonnable dans ces situations :</p>
+
+<ul>
+  <li><strong>Vous vendriez après une forte baisse.</strong> Si voir un héritage de 200 000 € tomber à 150 000 € en quelques mois vous ferait sortir du marché, le meilleur rendement attendu de l'investissement en une fois reste théorique. Le pire scénario est d'investir d'un coup puis de vendre au plus bas.</li>
+  <li><strong>La somme pèse lourd dans votre patrimoine.</strong> Mal investir une prime équivalente à deux mois de salaire est contrariant. Mal investir le produit de la cession d'une entreprise qui représente l'essentiel de ce que vous possédez est un événement de vie, et limiter l'effet d'une mauvaise date de départ peut valoir un peu de rendement attendu.</li>
+  <li><strong>Vous voulez limiter le regret.</strong> Certains coupent la poire en deux : la moitié tout de suite, le reste étalé sur 6 à 12 mois. Ce n'est pas optimal en moyenne, mais c'est plus facile à vivre dans les deux scénarios.</li>
+  <li><strong>Les valorisations vous paraissent tendues.</strong> C'est une raison fréquente, à manier avec prudence. Notre test montre que le DCA a gagné quand le départ précédait de peu un krach, pas quand le marché semblait simplement cher : l'investissement en une fois a gagné pour chacun des 60 départs de 1995 à 1999, années que beaucoup jugeaient déjà surévaluées. Les mesures de valorisation n'ont aucun historique fiable pour prédire l'année suivante.</li>
+</ul>
+
+<p>Si vous choisissez le DCA, gardez un plan court et automatique : 6 à 12 versements mensuels, programmés à l'avance, avec l'argent en attente sur un support rémunéré plutôt qu'un compte courant. Sur une assurance-vie, beaucoup de contrats proposent un « investissement progressif » qui transfère chaque mois une fraction d'un fonds en euros vers des unités de compte. Étirer le plan sur plusieurs années augmente le coût attendu et laisse plus de place au changement d'avis.</p>
+
+<div class="article-callout">
+  <p><strong>Un repère, pas une prévision.</strong> Si vous êtes sûr de tenir pendant une baisse de 30 %, l'investissement en une fois a historiquement les meilleures chances. Sinon, un DCA court est un prix raisonnable pour rester investi.</p>
+</div>
+
+<h2>Testez les deux approches vous-même</h2>
+
+<p>Le simulateur rejoue un investissement mensuel sur n'importe quel actif entre deux dates : vous pouvez voir comment un plan démarré un mois donné se serait comporté. Essayez une date juste avant un krach puis une date juste après, et comparez avec l'évolution de l'indice sur sa page. Pour comprendre plus largement pourquoi attendre le bon moment paie rarement, lisez <%= link_to_article "time-in-the-market-vs-timing-the-market" %>.</p>
+
+<p class="article-cta"><%= link_to "Simuler un achat mensuel depuis septembre 2008", article_simulation_path("^SP500TR", amount: 1000, start_date: "2008-09-01"), class: "btn btn-primary" %></p>
+
+<p>Pour un investisseur français, le support le plus simple est un ETF S&amp;P 500 ou MSCI World éligible au PEA ou logé dans une assurance-vie ; l'ETF américain <%= link_to_instrument "VOO", "VOO" %>, souvent cité comme référence, n'est en général pas accessible aux particuliers européens. L'indice de prix <%= link_to_instrument "^GSPC", "^GSPC" %> donnerait des performances absolues plus faibles que notre test, puisqu'il ignore les dividendes.</p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Vaut-il mieux investir en une fois ou en DCA ?</h3>
+<p>Historiquement, l'investissement en une fois a gagné la plupart du temps : environ 77 % des mois de départ dans notre test sur le S&amp;P 500 de 1989 à 2015, avec un avantage typique de quelques pourcents de la somme. Le DCA gagne quand une forte baisse survient peu après le départ, ce qui ne se prévoit pas.</p>
+
+<h3>Sur combien de temps étaler une grosse somme ?</h3>
+<p>Si vous étalez, 6 à 12 mois est la durée la plus courante. Plus la période est longue, plus l'argent attend en liquidités et plus le coût attendu augmente par rapport à un investissement immédiat.</p>
+
+<h3>La rémunération des liquidités change-t-elle la réponse ?</h3>
+<p>Elle réduit l'écart sans l'inverser. Dans notre test, rémunérer l'argent en attente au taux des bons du Trésor américain fait passer le taux de réussite de l'investissement en une fois de 77 % à 73 %.</p>
+
+<h3>Faut-il attendre une baisse pour investir ?</h3>
+<p>Attendre une baisse, c'est faire du market timing : il faut que la baisse arrive, et qu'elle parte d'un niveau inférieur à celui d'aujourd'hui. Les données sur <%= link_to_article "time-in-the-market-vs-timing-the-market", "le coût de rater les meilleures séances" %> montrent ce que coûte l'absence du marché pendant quelques jours de rebond.</p>

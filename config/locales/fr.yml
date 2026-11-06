@@ -23,28 +23,6 @@ fr:
       interest_rate: "%{name} (%{symbol}) — taux mis à jour chaque jour, historique et graphique d'évolution pour ce taux d'intérêt."
       etf: "%{name} (%{symbol}) — cours de clôture, performance historique et données pour cet ETF."
     simulation_intro: "Simulez une stratégie d'investissement programmé (DCA) sur n'importe quel actif. Saisissez votre montant mensuel et la période souhaitée pour visualiser la croissance potentielle sur la base de données historiques réelles."
-    articles:
-      index:
-        title: "Articles sur la Finance et l'Investissement"
-        description: "Guides pratiques sur la bourse, les cryptomonnaies et la finance personnelle en France."
-      investir-en-bourse:
-        title: "Investir en Bourse : Guide pour Débutants"
-        description: "Tout savoir sur la bourse, le S&P 500, le CAC 40 et comment commencer à investir en actions."
-      guide-crypto-bitcoin:
-        title: "Comprendre les Cryptomonnaies : Bitcoin, Ethereum et Plus"
-        description: "Guide complet sur Bitcoin, Ethereum et les cryptomonnaies : fonctionnement, risques et opportunités."
-      communautes-finance-personnelle:
-        title: "r/vosfinances : Le Guide Complet du Wiki et de la Communauté"
-        description: "Tout sur r/vosfinances : le wiki, les conseils de la communauté et les meilleures ressources pour la finance personnelle en France."
-      strategie-dca-investissement-programme:
-        title: "Stratégie DCA : L'Investissement Programmé Expliqué et Simulé"
-        description: "Comprendre le Dollar-Cost Averaging (DCA) : comment ça marche, pourquoi ça surpasse le market timing, et simuler sa stratégie avec des données réelles."
-      performance-sp500-historique:
-        title: "S&P 500 : Performance Historique, Rendements et Données depuis 1950"
-        description: "Historique complet du S&P 500 : rendements annuels, crises, rendement moyen sur 10, 20 et 30 ans. Simulez un investissement programmé sur le S&P 500."
-      investir-100-euros-mois-bitcoin:
-        title: "Et si j'avais investi 100€/mois dans le Bitcoin ? Simulation DCA"
-        description: "Calculez ce que vous auriez gagné en investissant 100€ par mois dans le Bitcoin depuis 2015. Simulation DCA Bitcoin avec données réelles."
     alerts:
       title: "Alertes sur Indicateurs"
       description: "Configurez des alertes automatiques sur des indicateurs techniques comme le RSI, le MACD et les moyennes mobiles."
@@ -134,12 +112,6 @@ fr:
     remove: "Retirer des favoris"
 
 
-  articles:
-    index:
-      read_more: "Lire l'article →"
-    show:
-      back: "← Retour aux articles"
-
   subscriptions:
     already_pro: "Vous êtes déjà abonné à Pro."
     already_subscribed: "Vous avez déjà un abonnement actif. Gérez-le depuis le portail de facturation."
@@ -222,6 +194,8 @@ fr:
         title: "À propos de %{name}"
         title_elided: "À propos d'%{name}"
         disclaimer: "Résumé généré par IA. Peut contenir des inexactitudes. Ne constitue pas un conseil en investissement."
+      guides:
+        title: "Guides associés"
       symbol_label: "Symbole :"
       data_points: "Points de données :"
       price_chart: "Graphique des prix"
@@ -1087,7 +1061,7 @@ fr:
       crosses_above: "croise à la hausse"
       crosses_below: "croise à la baisse"
       is_above: "est au-dessus de"
-      is_below: "est en-dessous de"
+      is_below: "est en dessous de"
     series:
       price: "Prix (clôture)"
     status:

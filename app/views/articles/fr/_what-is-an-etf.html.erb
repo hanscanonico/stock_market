@@ -1,0 +1,162 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Un ETF (ou tracker) est un fonds qui détient un panier d'actifs, le plus souvent tout un indice, et qui s'échange en bourse comme une action.</li>
+    <li>Les grands ETF indiciels coûtent de quelques centièmes à quelques dixièmes de point par an, contre souvent plus de 1,5 % pour un fonds actions classique vendu en agence.</li>
+    <li>Grâce à la réplication synthétique, des ETF MSCI World ou S&amp;P 500 sont éligibles au PEA, alors qu'ils exposent à des actions non européennes.</li>
+    <li>Les ETF américains comme VOO ou SPY ne sont en général pas accessibles aux particuliers européens, faute de document d'informations clés (DIC) exigé par la réglementation PRIIPs.</li>
+    <li>Les ETF à effet de levier ou inverses se recalent chaque jour et peuvent perdre de l'argent sur quelques mois même si l'indice évolue dans le sens prévu.</li>
+  </ul>
+</div>
+
+<p>Un <strong>ETF</strong> (<em>exchange-traded fund</em>, aussi appelé <strong>tracker</strong> ou fonds indiciel coté) est un fonds d'investissement dont les parts s'achètent et se vendent en bourse, en continu pendant la séance. Acheter une part d'un ETF MSCI World, c'est détenir une petite fraction d'environ 1 300 grandes et moyennes entreprises de pays développés, à un prix connu à chaque instant de la séance et pour des frais annuels souvent inférieurs à 2 € par tranche de 1 000 € investis.</p>
+
+<p>Diversification immédiate, frais réduits, simplicité : c'est pour cela que les ETF sont devenus la brique de base des portefeuilles de long terme, y compris dans un PEA ou une assurance-vie. Voici comment ils fonctionnent, ce qu'ils coûtent vraiment, les grandes familles, et comment départager deux fonds qui se ressemblent.</p>
+
+<h2>Comment fonctionne un ETF ?</h2>
+
+<p>Une société de gestion, l'émetteur (iShares de BlackRock, Amundi, Vanguard, Xtrackers, BNP Paribas Asset Management…), crée un fonds avec un objectif précis, en général répliquer un indice. Les parts sont cotées sur une bourse comme Euronext Paris, et vous les achetez via votre courtier au prix du marché à cet instant.</p>
+
+<p>Derrière chaque part se trouve un vrai portefeuille. Le fonds publie sa composition, souvent quotidiennement, et calcule sa <strong>valeur liquidative</strong> : la valeur de tout ce qu'il détient, divisée par le nombre de parts.</p>
+
+<h3>Création et rachat de parts, simplement</h3>
+
+<p>Qu'est-ce qui empêche le cours d'un ETF de s'éloigner de sa valeur liquidative ? Des établissements financiers appelés <strong>participants autorisés</strong>, seuls habilités à créer ou détruire des parts directement auprès de l'émetteur, par gros blocs.</p>
+
+<ul>
+  <li>Si l'ETF cote <strong>plus cher</strong> que ses actifs, le participant autorisé achète les actions sous-jacentes, les apporte à l'émetteur, reçoit de nouvelles parts et les vend en bourse. Cette offre supplémentaire fait baisser le cours.</li>
+  <li>Si l'ETF cote <strong>moins cher</strong>, il achète des parts bon marché, les rend à l'émetteur contre les actions sous-jacentes et revend celles-ci. Ces achats font remonter le cours.</li>
+</ul>
+
+<p>Cet arbitrage est permanent : sur les grands ETF, l'écart entre cours et valeur liquidative reste minime. S'y ajoutent les <strong>teneurs de marché</strong>, qui affichent en continu des prix d'achat et de vente.</p>
+
+<h2>Combien coûte un ETF ?</h2>
+
+<p>Vous payez un ETF de trois façons, et seule la première figure en tête de sa fiche.</p>
+
+<ul>
+  <li><strong>Les frais courants</strong> (ou TER) : prélevés un peu chaque jour sur l'actif du fonds, ils ne vous sont jamais facturés ; la performance est simplement réduite d'autant. Ils figurent dans le DIC du fonds. L'<%= link_to_instrument "IWDA.AS", "iShares Core MSCI World (IWDA)" %> facture environ 0,20 % par an, l'<%= link_to_instrument "CSPX.L", "iShares Core S&P 500 UCITS (CSPX)" %> environ 0,07 %.</li>
+  <li><strong>La fourchette achat-vente</strong> : l'écart entre le prix proposé par les acheteurs et celui des vendeurs. Minime sur les gros ETF, elle peut être large sur les petits fonds ou en début et fin de séance.</li>
+  <li><strong>Les frais de courtage</strong> de votre intermédiaire, plafonnés dans un PEA.</li>
+</ul>
+
+<p class="article-formula">Frais annuels en euros = Montant investi × Frais courants (par exemple 10 000 € × 0,20 % = 20 €)</p>
+
+<h2>Écart de suivi : un ETF colle-t-il vraiment à son indice ?</h2>
+
+<p>Le vrai test d'un ETF indiciel est son <strong>écart de suivi</strong> (<em>tracking difference</em>) : la différence entre sa performance et celle de son indice sur une période. Il est en général légèrement négatif, à peu près du montant des frais, corrigé des coûts de transaction, de la trésorerie non investie et des revenus de prêt de titres. La <strong>tracking error</strong> est une autre mesure : la variabilité de cet écart au jour le jour.</p>
+
+<p>Le tableau ci-dessous compare les trois plus gros ETF S&amp;P 500 américains avec l'indice S&amp;P 500 dividendes réinvestis. Ces fonds ne sont pas accessibles aux particuliers français (voir plus bas), mais leur long historique illustre bien le phénomène. Les chiffres des fonds reposent sur les clôtures quotidiennes ajustées des dividendes de VantageLedger, donc comparables à l'indice.</p>
+
+<%= article_trailing_returns "VOO", "SPY", "IVV", "^SP500TR", years: [1, 5, 10] %>
+
+<p>Sur cinq et dix ans, les trois fonds font un peu moins bien que l'indice, d'une fraction de point par an. L'écart du tableau est un peu plus large que ce que leurs frais expliquent, car les clôtures ajustées des dividendes ajoutent du bruit de mesure, surtout sur un an : les chiffres de suivi publiés par l'émetteur restent la meilleure référence. Côté européen, un ETF qui réplique un indice d'actions américaines est aussi pénalisé par la retenue à la source sur les dividendes américains, que les indices « nets » intègrent.</p>
+
+<h2>Réplication physique ou synthétique ?</h2>
+
+<ul>
+  <li><strong>Réplication physique</strong> : le fonds détient les titres. En réplication <em>complète</em>, il achète tous les membres de l'indice ; par <em>échantillonnage</em>, il en achète une sélection représentative, courant pour les indices de plusieurs milliers de lignes.</li>
+  <li><strong>Réplication synthétique</strong> : le fonds détient un panier d'autres titres et conclut un <strong>swap</strong> avec une banque, qui s'engage à lui verser la performance de l'indice. Le risque supplémentaire est la défaillance de cette contrepartie, que la réglementation UCITS encadre en plafonnant l'exposition.</li>
+</ul>
+
+<p>La réplication synthétique joue un rôle central en France : c'est elle qui rend éligibles au PEA des ETF MSCI World, S&amp;P 500 ou Nasdaq-100. Le fonds détient au moins 75 % d'actions de sociétés de l'Union européenne ou de l'Espace économique européen, comme l'exige le PEA, et échange leur performance contre celle de l'indice mondial ou américain.</p>
+
+<h2>Capitalisant ou distribuant ?</h2>
+
+<ul>
+  <li>Un ETF <strong>distribuant</strong> verse les dividendes aux porteurs de parts, en général une à quatre fois par an.</li>
+  <li>Un ETF <strong>capitalisant</strong> les réinvestit dans le fonds : le cours de la part monte d'autant. IWDA et CSPX sont capitalisants.</li>
+</ul>
+
+<p>Dans un PEA ou une assurance-vie, les dividendes perçus restent dans l'enveloppe ; sur un compte-titres, un ETF distribuant déclenche une imposition chaque année, un capitalisant la reporte à la vente. Pour les stratégies de revenu, voyez <%= link_to_article "dividend-investing" %>.</p>
+
+<h2>UCITS, PEA, PRIIPs : les règles européennes</h2>
+
+<p>Les ETF vendus aux particuliers en Europe sont presque tous des fonds <strong>UCITS</strong> (OPCVM conformes à la directive européenne) : règles de diversification, de liquidité et de garde des actifs harmonisées dans toute l'Union. La plupart sont domiciliés en Irlande ou au Luxembourg, ce qui explique leurs noms en anglais et leurs cotations sur plusieurs places.</p>
+
+<p>Pourquoi ne pas acheter directement <%= link_to_instrument "VOO", "VOO" %>, le moins cher des ETF S&amp;P 500 ? Depuis 2018, la réglementation européenne <strong>PRIIPs</strong> impose de remettre aux particuliers un document d'informations clés (DIC) au format européen. Les émetteurs américains n'en produisent pas pour leurs ETF cotés aux États-Unis, si bien que les courtiers bloquent leur achat pour les clients non professionnels. L'équivalent européen existe presque toujours, en version UCITS.</p>
+
+<h2>Les grandes familles d'ETF</h2>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Famille</th>
+        <th scope="col">Ce qu'elle détient</th>
+        <th scope="col">Exemples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Marché large</th>
+        <td>Les actions d'un pays, d'une zone ou du monde entier</td>
+        <td>ETF MSCI World, IWDA ; aux États-Unis <%= link_to_instrument "VT", "VT" %>, <%= link_to_instrument "VTI", "VTI" %></td>
+      </tr>
+      <tr>
+        <th scope="row">Grand indice</th>
+        <td>Un indice phare : CAC 40, S&amp;P 500, Nasdaq-100</td>
+        <td>CSPX ; aux États-Unis VOO, <%= link_to_instrument "SPY", "SPY" %>, <%= link_to_instrument "IVV", "IVV" %>, <%= link_to_instrument "QQQ", "QQQ" %></td>
+      </tr>
+      <tr>
+        <th scope="row">Sectoriel</th>
+        <td>Un secteur : technologie, santé, énergie</td>
+        <td>ETF sectoriels européens ou américains</td>
+      </tr>
+      <tr>
+        <th scope="row">Obligataire</th>
+        <td>Obligations d'États et d'entreprises</td>
+        <td><%= link_to_instrument "AGG", "AGG" %> (obligations américaines)</td>
+      </tr>
+      <tr>
+        <th scope="row">Matières premières</th>
+        <td>Or physique ou contrats à terme</td>
+        <td><%= link_to_instrument "GLD", "GLD" %> (or physique)</td>
+      </tr>
+      <tr>
+        <th scope="row">Thématique ou actif</th>
+        <td>Un thème (robotique, énergies propres) ou les choix d'un gérant</td>
+        <td><%= link_to_instrument "ARKK", "ARKK" %> (gestion active)</td>
+      </tr>
+      <tr>
+        <th scope="row">À levier et inverse</th>
+        <td>Des dérivés qui multiplient ou inversent la performance quotidienne</td>
+        <td>ETF x2, x3, -1, -2</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="article-callout">
+  <p><strong>Les ETF à levier et inverses se recalent chaque jour.</strong> Un ETF x3 vise trois fois la performance de l'indice sur une journée, pas sur un an. Si l'indice baisse de 10 % puis remonte de 11,1 %, il revient à son point de départ ; l'ETF x3 perd 30 %, remonte de 33,3 % et finit environ 7 % plus bas. Sur longue période, ces fonds peuvent perdre l'essentiel de leur valeur même si l'indice termine stable ou en hausse.</p>
+</div>
+
+<p>Les ETF thématiques appellent aussi la prudence : ils sont souvent lancés après l'envolée de leur thème, coûtent plus cher et se concentrent sur quelques dizaines de titres. ARKK a par exemple perdu environ 81 % entre son plus haut de clôture de février 2021 et son point bas de décembre 2022.</p>
+
+<h2>Comment choisir un ETF ?</h2>
+
+<ol>
+  <li><strong>Choisissez d'abord l'indice.</strong> MSCI World, S&amp;P 500, Stoxx Europe 600 : <%= link_to_article "msci-world-vs-sp-500" %> compare les deux plus populaires, et <%= link_to_article "stock-market-indexes-explained" %> explique leur construction.</li>
+  <li><strong>Vérifiez l'enveloppe.</strong> Dans un PEA, seuls les ETF éligibles sont possibles ; en assurance-vie, seuls ceux référencés par votre contrat.</li>
+  <li><strong>Comparez les frais courants</strong>, puis l'écart de suivi sur plusieurs années.</li>
+  <li><strong>Regardez la taille et la liquidité</strong> : un fonds de plusieurs centaines de millions d'euros, très échangé, a des fourchettes serrées et moins de risque d'être fermé.</li>
+  <li><strong>Vérifiez la structure</strong> : réplication, capitalisation ou distribution, devise de cotation.</li>
+</ol>
+
+<p>Une fois le fonds choisi, reste le plus difficile : le garder. <%= link_to_article "how-to-invest-in-stocks" %> détaille l'enveloppe et le plan mensuel, et <%= link_to_article "index-funds-vs-etfs-vs-mutual-funds" %> compare ETF et fonds actifs.</p>
+
+<p class="article-cta"><%= link_to "Explorer l'historique des ETF", instruments_path(category: "etf"), class: "btn btn-primary" %></p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Un ETF est-il moins risqué qu'une action ?</h3>
+<p>Un ETF large élimine le risque de faillite d'une entreprise isolée, puisqu'il en détient des centaines. Il n'élimine pas le risque de marché : si toute la bourse baisse de 30 %, un ETF actions large baisse à peu près autant.</p>
+
+<h3>Que se passe-t-il si l'émetteur d'un ETF fait faillite ?</h3>
+<p>Les actifs d'un fonds UCITS sont conservés par un dépositaire, séparément du bilan de la société de gestion : ils appartiennent aux porteurs de parts. En pratique, un ETF qui ferme est liquidé et les investisseurs récupèrent la valeur de leurs parts.</p>
+
+<h3>Quels ETF sont éligibles au PEA ?</h3>
+<p>Ceux qui respectent la règle des 75 % d'actions de sociétés de l'Union européenne ou de l'EEE, soit en détenant directement ces actions, soit en les utilisant comme panier de réplication synthétique. L'éligibilité est indiquée dans la documentation du fonds et chez votre courtier.</p>
+
+<h3>Peut-on acheter des ETF américains depuis la France ?</h3>
+<p>En tant que particulier, en général non : sans DIC conforme à PRIIPs, les courtiers européens refusent l'ordre. On passe par l'équivalent UCITS, qui suit le même indice.</p>

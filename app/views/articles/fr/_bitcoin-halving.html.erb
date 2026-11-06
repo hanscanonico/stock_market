@@ -1,0 +1,149 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Le halving du Bitcoin divise par deux la récompense de création d'un bloc tous les 210 000 blocs, soit environ tous les quatre ans : de 50 BTC à 25 en 2012, 12,5 en 2016, 6,25 en 2020 et 3,125 en avril 2024.</li>
+    <li>Ce sont les halvings qui plafonnent l'offre de bitcoins à 21 millions ; depuis celui de 2024, l'émission nouvelle est tombée à environ 450 BTC par jour, moins de 1 % de l'offre existante par an.</li>
+    <li>Dix-huit mois après les halvings de 2016, 2020 et 2024, le bitcoin avait progressé d'environ 2 100 %, 660 % et 70 % : des hausses fortes, mais de plus en plus faibles.</li>
+    <li>Chacun de ces cycles a culminé 17 à 18 mois après le halving, avant une chute de plus de moitié. Trois cycles sont bien trop peu pour en faire une loi.</li>
+    <li>Le prochain halving est attendu vers 2028, au bloc 1 050 000 ; la date exacte dépend du rythme de production des blocs.</li>
+  </ul>
+</div>
+
+<p>Le <strong>halving du Bitcoin</strong> (ou « division par deux ») est un événement programmé qui réduit de moitié le nombre de nouveaux bitcoins créés à chaque bloc. Il intervient tous les 210 000 blocs, environ une fois tous les quatre ans, et se répétera jusqu'à l'émission de la dernière fraction de bitcoin, vers 2140. Quatre halvings ont eu lieu à ce jour, le dernier en avril 2024.</p>
+
+<p>Parce qu'il ralentit l'arrivée de nouveaux bitcoins selon un calendrier fixe, le halving est au cœur d'une théorie très répandue sur le « cycle de quatre ans » du cours. Ce guide explique le mécanisme, montre ce qu'a réellement fait le cours après chaque halving dans les données quotidiennes de VantageLedger, et pourquoi trois observations prouvent beaucoup moins qu'il n'y paraît.</p>
+
+<h2>Qu'est-ce que le halving du Bitcoin ?</h2>
+
+<p>Les nouveaux bitcoins sont créés par le <strong>minage</strong>. Les mineurs rivalisent pour ajouter le prochain bloc de transactions à la blockchain, et le gagnant reçoit une <strong>récompense de bloc</strong> en bitcoins nouvellement créés, à laquelle s'ajoutent les frais payés par les transactions du bloc.</p>
+
+<p>Le code du Bitcoin, publié par son créateur sous pseudonyme Satoshi Nakamoto, fixe cette récompense à 50 BTC pour les 210 000 premiers blocs, puis la divise par deux tous les 210 000 blocs. Comme le réseau ajuste la difficulté du minage tous les 2 016 blocs pour maintenir un bloc toutes les dix minutes environ, 210 000 blocs prennent à peu près quatre ans.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Halving</th>
+        <th scope="col">Bloc</th>
+        <th scope="col">Date</th>
+        <th scope="col">Récompense par bloc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Lancement</th><td>0</td><td>Janvier 2009</td><td>50 BTC</td></tr>
+      <tr><th scope="row">1er</th><td>210 000</td><td>28 novembre 2012</td><td>25 BTC</td></tr>
+      <tr><th scope="row">2e</th><td>420 000</td><td>9 juillet 2016</td><td>12,5 BTC</td></tr>
+      <tr><th scope="row">3e</th><td>630 000</td><td>11 mai 2020</td><td>6,25 BTC</td></tr>
+      <tr><th scope="row">4e</th><td>840 000</td><td>20 avril 2024 (heure de Paris et UTC ; 19 avril aux États-Unis)</td><td>3,125 BTC</td></tr>
+      <tr><th scope="row">5e (prévu)</th><td>1 050 000</td><td>Vers 2028</td><td>1,5625 BTC</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Pourquoi l'offre de bitcoins est plafonnée à 21 millions</h2>
+
+<p>La limite de 21 millions n'est pas une règle à part : elle découle du calendrier des halvings. Chaque période de 210 000 blocs émet deux fois moins de bitcoins que la précédente :</p>
+
+<p class="article-formula">210 000 × (50 + 25 + 12,5 + 6,25 + …) = 210 000 × 100 = 21 000 000 BTC</p>
+
+<p>La somme n'atteint jamais tout à fait 100, car la récompense se compte en satoshis entiers (un cent-millionième de bitcoin) et finit par être arrondie à zéro : le maximum réel est donc très légèrement inférieur à 21 millions. Le même calcul sur les quatre premières périodes donne l'offre à chaque halving :</p>
+
+<ul>
+  <li>Au halving de 2024, 210 000 × (50 + 25 + 12,5 + 6,25) = <strong>19 687 500 BTC</strong> avaient été émis, soit 93,75 % du total.</li>
+  <li>Au halving de 2028, 210 000 × 3,125 = 656 250 bitcoins supplémentaires porteront le total à environ 20,34 millions, près de 97 %.</li>
+</ul>
+
+<p>Une partie de ces bitcoins est définitivement perdue, faute de clés privées, si bien que l'offre réellement disponible est encore plus faible, sans que personne sache de combien.</p>
+
+<h2>Ce que le halving change pour l'offre</h2>
+
+<p>Le halving modifie le <strong>flux</strong> de nouveaux bitcoins, pas le stock existant. Avec environ 144 blocs minés par jour, l'émission quotidienne est passée d'environ 900 à environ 450 BTC en avril 2024. Sur un an, cela représente environ 164 000 bitcoins, soit environ 0,8 % des 19,7 millions déjà en circulation, contre environ 1,8 % par an après le halving de 2020.</p>
+
+<p>L'argument haussier est simple : si la demande reste stable et que l'offre nouvelle est divisée par deux, le prix doit monter. Les mineurs sont des vendeurs naturels, puisqu'ils doivent payer électricité et matériel ; le halving réduit cette pression vendeuse régulière.</p>
+
+<p>Le contre-argument l'est tout autant. Le calendrier des halvings est public depuis 2009 : il devrait être intégré dans les cours bien avant l'événement. Et à mesure que l'émission diminue, elle pèse de moins en moins face au stock existant qui s'échange chaque jour. Les modèles qui ont transformé le halving en objectifs de cours, à commencer par le célèbre « stock-to-flow », n'ont pas résisté à l'épreuve des faits.</p>
+
+<h2>Le cours du bitcoin après chaque halving</h2>
+
+<p>L'<%= link_to_instrument "BTC-USD", "historique quotidien du bitcoin" %> sur VantageLedger commence en septembre 2014 : il couvre donc les trois derniers halvings. Le tableau utilise la clôture du jour du halving (en UTC) et celle du même jour 12 et 18 mois plus tard, en dollars. C'est un relevé historique figé, pas un tableau mis à jour.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Halving</th>
+        <th scope="col">Clôture le jour J</th>
+        <th scope="col">12 mois après</th>
+        <th scope="col">18 mois après</th>
+        <th scope="col">Sommet du cycle</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">9 juillet 2016</th><td>651 $</td><td>2 518 $ (+287 %)</td><td>14 595 $ (+2 142 %)</td><td>19 497 $, 16 déc. 2017</td></tr>
+      <tr><th scope="row">11 mai 2020</th><td>8 602 $</td><td>56 705 $ (+559 %)</td><td>64 950 $ (+655 %)</td><td>67 567 $, 8 nov. 2021</td></tr>
+      <tr><th scope="row">20 avril 2024</th><td>64 994 $</td><td>85 174 $ (+31 %)</td><td>110 589 $ (+70 %)</td><td>124 753 $, 6 oct. 2025</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Trois constats ressortent, chacun avec sa réserve.</p>
+
+<ol>
+  <li><strong>Le cours a fortement monté dans les 18 mois à chaque fois.</strong> Mais dans nos données, le bitcoin était plus haut 18 mois plus tard pour environ 77 % de tous les jours de départ depuis 2014, halving ou pas : ce constat seul ne prouve pas grand-chose.</li>
+  <li><strong>Les hausses ont fortement diminué.</strong> D'environ 2 100 % à environ 660 % puis environ 70 % sur 18 mois. À mesure que le bitcoin est devenu un marché de plus de mille milliards de dollars, chaque dollar investi a moins fait bouger le cours.</li>
+  <li><strong>Les sommets de cycle sont arrivés 17 à 18 mois après chaque halving,</strong> suivis de chutes profondes : environ 83 % de décembre 2017 à décembre 2018, environ 77 % de novembre 2021 à novembre 2022, et plus de la moitié d'octobre 2025 à un point bas en juin 2026.</li>
+</ol>
+
+<div class="article-callout">
+  <p><strong>Trois cycles ne font pas une loi.</strong> Un échantillon de trois s'explique par bien des causes à la fois. La hausse de 2017 a coïncidé avec la frénésie des ICO, celle de 2021 avec les plans de relance post-Covid et les achats d'entreprises, et le cycle de 2024 avec l'autorisation des ETF bitcoin au comptant aux États-Unis en janvier 2024, qui a porté le bitcoin à un record dès mars, avant le halving et non après. Le halving a peut-être joué un rôle à chaque fois ; les données ne permettent pas de l'isoler.</p>
+</div>
+
+<h2>Les krachs du bitcoin depuis 2014</h2>
+
+<p>Le tableau ci-dessous recense chaque chute de 50 % ou plus depuis un plus haut historique depuis le début des données de VantageLedger, avec la date du point bas et celle du retour à l'ancien sommet.</p>
+
+<%= article_drawdowns "BTC-USD", since: "2014-09-17", threshold: 50 %>
+
+<p>Chaque cycle de halving a connu au moins une baisse de cette ampleur. Acheter du bitcoin à cause du halving suppose d'accepter de voir sa position fondre de plus de moitié, éventuellement pendant des années. La distinction entre ces phases est détaillée dans <%= link_to_article "bull-vs-bear-market" %>.</p>
+
+<h2>Ce que le halving change pour les mineurs</h2>
+
+<p>Pour les mineurs, le halving est une baisse de revenu de 50 % en bitcoins, du jour au lendemain. Leurs coûts, essentiellement l'électricité et des machines spécialisées, ne baissent pas. Si le cours ne compense pas, les mineurs les moins efficaces s'arrêtent ; l'ajustement de difficulté rend alors le minage un peu plus facile pour ceux qui restent, et les blocs continuent d'arriver toutes les dix minutes environ.</p>
+
+<p>À long terme, la récompense tendra vers zéro et les mineurs devront vivre surtout des <strong>frais de transaction</strong>. Ces frais suffiront-ils à financer la sécurité du réseau ? C'est l'une des questions ouvertes de la conception du Bitcoin, et elle ne sera pas tranchée avant des décennies.</p>
+
+<h2>Comment aborder le halving en tant qu'investisseur</h2>
+
+<p>Le halving est un changement réel et prévisible de l'offre de bitcoins. Il ne garantit rien sur son cours. Quelques points pratiques :</p>
+
+<ul>
+  <li><strong>Ne tradez pas le calendrier.</strong> Si tout le monde attend une hausse 12 à 18 mois après un halving, les acheteurs chercheront à entrer plus tôt et les vendeurs à sortir plus tôt, ce qui peut modifier le schéma.</li>
+  <li><strong>Dimensionnez la position pour le krach, pas pour la hausse.</strong> Des baisses de 75 % ou plus se sont produites dans deux des trois cycles de nos données.</li>
+  <li><strong>Envisagez d'étaler vos achats.</strong> Investir un montant fixe chaque mois évite de tout miser sur un seul cycle ; voyez <%= link_to_article "invest-100-a-month-in-bitcoin" %> pour le résultat historique.</li>
+  <li><strong>Passez par un acteur régulé.</strong> Dans l'Union européenne, le règlement MiCA soumet les prestataires de services sur crypto-actifs à un agrément délivré par un régulateur national, l'AMF en France ; vérifiez qu'une plateforme figure sur les registres publiés par l'AMF ou l'ESMA, et pas sur la liste noire de l'AMF.</li>
+</ul>
+
+<p>Si vous découvrez cet actif, commencez par <%= link_to_article "cryptocurrency-for-beginners" %>. Vous pouvez aussi tester avec le simulateur ce qu'aurait donné un plan mensuel démarré au halving de 2020.</p>
+
+<p class="article-cta"><%= link_to "Simuler des achats mensuels de bitcoin", article_simulation_path("BTC-USD", amount: 100, start_date: "2020-05-11"), class: "btn btn-primary" %></p>
+
+<div class="article-callout">
+  <p><strong>Avertissement.</strong> Le bitcoin est extrêmement volatil, a perdu plus des trois quarts de sa valeur à plusieurs reprises et ne verse aucun revenu. N'investissez que de l'argent que vous pouvez vous permettre de perdre en totalité, et gardez-le comme une petite part d'un portefeuille diversifié.</p>
+</div>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Quand aura lieu le prochain halving du Bitcoin ?</h3>
+<p>Vers 2028, lorsque le bloc 1 050 000 sera miné. La date exacte dépend de la vitesse de production des blocs d'ici là : les estimations varient de quelques jours à quelques semaines.</p>
+
+<h3>Combien de halvings y a-t-il eu ?</h3>
+<p>Quatre : le 28 novembre 2012, le 9 juillet 2016, le 11 mai 2020 et le 20 avril 2024 (heure UTC). Chacun a divisé la récompense par deux, la dernière fois de 6,25 à 3,125 BTC.</p>
+
+<h3>Le bitcoin monte-t-il toujours après un halving ?</h3>
+<p>Il a fortement progressé dans les 18 mois suivant chacun des trois derniers, mais de moins en moins, et chaque cycle a ensuite connu une chute de plus de 50 %. Trois cas sont trop peu pour en faire une règle.</p>
+
+<h3>Que se passera-t-il quand les 21 millions de bitcoins seront minés ?</h3>
+<p>C'est attendu vers 2140. Les mineurs ne seront plus rémunérés que par les frais de transaction, et plus aucun bitcoin ne sera créé.</p>
+
+<h3>Pourquoi le halving a-t-il lieu tous les quatre ans ?</h3>
+<p>Le code divise la récompense par deux tous les 210 000 blocs, et à raison d'un bloc toutes les dix minutes environ, cela prend à peu près quatre ans.</p>

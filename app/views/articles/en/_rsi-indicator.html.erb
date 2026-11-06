@@ -1,0 +1,188 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>The RSI compares the size of recent up days with recent down days on a 0–100 scale; the standard setting is 14 periods with Wilder's smoothing.</li>
+    <li>Readings above 70 are called overbought and below 30 oversold, but in a strong trend the RSI can stay above 70 for weeks while prices keep rising.</li>
+    <li>From 1990 to 2025, the S&amp;P 500's daily RSI(14) closed below 30 on only 150 of 9,067 sessions, in 77 separate episodes.</li>
+    <li>After those oversold episodes, the index's median change 60 trading days later was about +6.7%, against +3.0% for all days, but a third of the episodes were still lower 20 days later.</li>
+    <li>Divergences and failure swings are the RSI's more useful signals; a single cross of 30 or 70 is not a trading system.</li>
+  </ul>
+</div>
+
+<p>The <strong>RSI indicator</strong> (Relative Strength Index) measures how strongly a price has been rising or falling over the last few sessions, on a scale from 0 to 100. Welles Wilder introduced it in 1978, and it is now one of the most widely used momentum oscillators: high readings mean recent gains have dominated, low readings mean recent losses have.</p>
+
+<p>The RSI does not predict prices. It tells you how one-sided recent trading has been, which helps you spot stretched moves, fading momentum and divergences between price and momentum. Used alone as a buy-below-30, sell-above-70 rule, it disappoints more often than most beginners expect. The data below shows why.</p>
+
+<h2>How is the RSI calculated?</h2>
+
+<p>The calculation has four steps. VantageLedger's charts follow Wilder's original method exactly.</p>
+
+<ol>
+  <li><strong>Daily changes.</strong> For each session, take the close minus the previous close. A positive change is a gain (the loss is zero that day); a negative change is a loss, recorded as a positive number (the gain is zero).</li>
+  <li><strong>First averages.</strong> Over the first 14 changes, the average gain is the sum of gains divided by 14, and the average loss is the sum of losses divided by 14.</li>
+  <li><strong>Wilder smoothing.</strong> From then on, each new average keeps 13/14 of the previous one and adds 1/14 of today's value. This is a slow exponential average, so the RSI carries a memory of older moves.</li>
+  <li><strong>RS and RSI.</strong> Divide the average gain by the average loss to get RS, then convert it to the 0–100 scale.</li>
+</ol>
+
+<p class="article-formula">Average gain<sub>today</sub> = (previous average gain × 13 + today's gain) ÷ 14<br>RS = average gain ÷ average loss<br>RSI = 100 − 100 ÷ (1 + RS)</p>
+
+<p>When average gains equal average losses, RS is 1 and the RSI is exactly 50. If there were no losses at all, the RSI would be 100; with no gains, 0.</p>
+
+<h2>A worked RSI example with real S&amp;P 500 closes</h2>
+
+<p>Here are 15 daily closes of the <%= link_to_instrument "^GSPC", "S&P 500" %> from March 10 to March 28, 2025, which give the 14 changes needed to seed the averages.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">Date (2025)</th><th scope="col">Close</th><th scope="col">Change</th><th scope="col">Gain</th><th scope="col">Loss</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Mar 10</td><td>5,614.56</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>Mar 11</td><td>5,572.07</td><td>−42.49</td><td>0</td><td>42.49</td></tr>
+      <tr><td>Mar 12</td><td>5,599.30</td><td>+27.23</td><td>27.23</td><td>0</td></tr>
+      <tr><td>Mar 13</td><td>5,521.52</td><td>−77.78</td><td>0</td><td>77.78</td></tr>
+      <tr><td>Mar 14</td><td>5,638.94</td><td>+117.42</td><td>117.42</td><td>0</td></tr>
+      <tr><td>Mar 17</td><td>5,675.12</td><td>+36.18</td><td>36.18</td><td>0</td></tr>
+      <tr><td>Mar 18</td><td>5,614.66</td><td>−60.46</td><td>0</td><td>60.46</td></tr>
+      <tr><td>Mar 19</td><td>5,675.29</td><td>+60.63</td><td>60.63</td><td>0</td></tr>
+      <tr><td>Mar 20</td><td>5,662.89</td><td>−12.40</td><td>0</td><td>12.40</td></tr>
+      <tr><td>Mar 21</td><td>5,667.56</td><td>+4.67</td><td>4.67</td><td>0</td></tr>
+      <tr><td>Mar 24</td><td>5,767.57</td><td>+100.01</td><td>100.01</td><td>0</td></tr>
+      <tr><td>Mar 25</td><td>5,776.65</td><td>+9.08</td><td>9.08</td><td>0</td></tr>
+      <tr><td>Mar 26</td><td>5,712.20</td><td>−64.45</td><td>0</td><td>64.45</td></tr>
+      <tr><td>Mar 27</td><td>5,693.31</td><td>−18.89</td><td>0</td><td>18.89</td></tr>
+      <tr><td>Mar 28</td><td>5,580.94</td><td>−112.37</td><td>0</td><td>112.37</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The gains add up to 355.22 points and the losses to 388.84. Dividing each by 14 gives an average gain of 25.37 and an average loss of 27.77. RS is 25.37 ÷ 27.77 = 0.914, so the RSI on March 28 is 100 − 100 ÷ 1.914 = <strong>47.7</strong>.</p>
+
+<p>On March 31 the index rose 30.91 points. The new average gain is (25.37 × 13 + 30.91) ÷ 14 = 25.77, and the new average loss is (27.77 × 13 + 0) ÷ 14 = 25.79. RS is almost exactly 1, so the RSI is <strong>50.0</strong>.</p>
+
+<div class="article-callout">
+  <p><strong>Why your chart shows a different number.</strong> The RSI on VantageLedger's S&amp;P 500 chart for March 31, 2025 is about 40, not 50. The chart seeds the averages months earlier, and Wilder smoothing never fully forgets older moves, so a value seeded from just 14 days differs from one built on a long history. Any two platforms can disagree slightly for the same reason.</p>
+</div>
+
+<h2>What do RSI 70 and 30 mean?</h2>
+
+<p>Wilder suggested 70 and 30 as the thresholds: above 70 a market is <strong>overbought</strong>, below 30 it is <strong>oversold</strong>. Those words describe the past, not the future. Overbought means recent gains have far outweighed recent losses. It does not mean the price is too high or about to fall.</p>
+
+<p>Some traders use <strong>80 and 20</strong> instead, which flags only the most extreme moves and cuts the number of signals sharply. That suits volatile assets whose RSI crosses 70 and 30 all the time. A third convention treats 50 as the dividing line: in an uptrend, pullbacks tend to hold around 40–50, and in a downtrend, rallies tend to stall around 50–60.</p>
+
+<h3>Why "overbought" can last for weeks</h3>
+
+<p>A strong trend is exactly what pushes the RSI above 70, so a high reading is often a sign of strength rather than exhaustion. From 1990 to 2025, the S&amp;P 500's RSI(14) closed above 70 on 676 sessions, and the longest unbroken runs lasted 18 sessions, a length reached three times: in the spring of 1995, early in one of the strongest bull markets on record, in late 1996 and in January 2018. Selling every time the RSI touched 70 would have meant selling repeatedly through those runs.</p>
+
+<p>Oversold readings can persist in the same way. On October 7, 2008, the S&amp;P 500's RSI fell below 30 with the index near 996. The index went on to close at 676.53 on March 9, 2009, about 32% lower.</p>
+
+<h2>What happened after the S&amp;P 500's RSI hit 30 or 70?</h2>
+
+<p>We tested the textbook thresholds on VantageLedger's daily price history of the S&amp;P 500 price index (dividends excluded).</p>
+
+<p><strong>Method.</strong> RSI(14) computed with the same calculator our charts use, warmed up from 1970. Sample window: every session from January 2, 1990 to December 31, 2025 (9,067 sessions). For each signal day we measured the index's price change over the next 20 and 60 trading days (roughly one and three months) and compared it with the same measure for all days. An "episode" is the first close below 30 (or above 70) after a close on the other side of the line.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">S&amp;P 500, 1990–2025</th><th scope="col">Cases</th><th scope="col">Median, 20 days</th><th scope="col">Median, 60 days</th><th scope="col">Average, 60 days</th><th scope="col">Higher after 60 days</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">All sessions</th><td>9,067</td><td>+1.2%</td><td>+3.0%</td><td>+2.3%</td><td>70%</td></tr>
+      <tr><th scope="row">RSI below 30, first day</th><td>77</td><td>+2.4%</td><td>+6.7%</td><td>+5.5%</td><td>74%</td></tr>
+      <tr><th scope="row">RSI below 30, every day</th><td>150</td><td>+2.9%</td><td>+6.1%</td><td>+5.5%</td><td>74%</td></tr>
+      <tr><th scope="row">RSI above 70, first day</th><td>199</td><td>+1.5%</td><td>+2.9%</td><td>+1.9%</td><td>73%</td></tr>
+      <tr><th scope="row">RSI above 70, every day</th><td>676</td><td>+1.1%</td><td>+3.0%</td><td>+1.9%</td><td>72%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Two things stand out. Oversold readings on the index were rare, about 1.7% of sessions, and on average they were followed by better-than-usual returns: the classic "buy the dip" pattern of a market that rose over time. Overbought readings were followed by roughly normal returns, so they were not a reliable sell signal on the index at all.</p>
+
+<p>The spread around those medians was wide. Of the 77 oversold episodes, 25 saw the index lower 20 days later. The worst 60-day outcomes came in 2002 and 2008 (declines of about 21% and 19%), and the best in March 2009 and March 2020 (gains of about 38% and 30%).</p>
+
+<div class="article-callout">
+  <p><strong>Read this as history, not a forecast.</strong> 77 episodes over 36 years is a small sample, many of them cluster in the same crises, and the 20- and 60-day windows overlap. The results describe one index in one long bull market; they imply no forecasting power for the next signal, and an individual stock can behave very differently.</p>
+</div>
+
+<h2>RSI divergences and failure swings</h2>
+
+<p>Wilder himself considered divergences the most important RSI signal, and they tend to be more informative than raw 70 and 30 crosses.</p>
+
+<ul>
+  <li><strong>Bearish divergence:</strong> price makes a higher high, but the RSI makes a lower high. The new high was reached with less buying pressure than the last one, a warning that the uptrend is tiring.</li>
+  <li><strong>Bullish divergence:</strong> price makes a lower low, but the RSI makes a higher low. Selling pressure is fading even though the price is still falling.</li>
+</ul>
+
+<p>A divergence can last a long time before the price turns, and in a powerful trend several can appear in a row with no reversal. Treat it as a reason to look harder, not a trigger.</p>
+
+<h3>Failure swings</h3>
+
+<p>A <strong>failure swing</strong> uses only the RSI line. A bottom failure swing has four steps: the RSI falls below 30, bounces, pulls back without going below 30 again, then rises above its previous bounce high. That last break is the signal. A top failure swing is the mirror image above 70. Wilder valued them because they confirm a change in momentum rather than simply flagging an extreme.</p>
+
+<h2>RSI settings: 14 days or something else?</h2>
+
+<p>Fourteen periods is the standard, and it is the default on VantageLedger's charts, which also offer 9, 21 and 25. The trade-off is simple:</p>
+
+<ul>
+  <li><strong>Shorter (9 or fewer):</strong> faster, hits 70 and 30 far more often, and gives more false signals. Short-term traders often pair it with 80/20.</li>
+  <li><strong>14:</strong> Wilder's choice and the one most traders watch, which matters for any level everyone else is also looking at.</li>
+  <li><strong>Longer (21 or 25):</strong> smoother, rarely reaches the extremes, and suits weekly-minded investors who want only the biggest stretches.</li>
+</ul>
+
+<p>Change the setting to fit the asset and holding period, not to make past signals look better. Tuning a period until it fits the last two years is the quickest way to build a rule that fails on the next two.</p>
+
+<h2>RSI on stocks, indexes and crypto</h2>
+
+<p>The same 70 and 30 lines mean different things on different assets. We counted the share of daily closes beyond each line from 2016 to 2025, using RSI(14). Stock figures use closes adjusted for splits and dividends; the index is price-only:</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">Asset, 2016–2025</th><th scope="col">Days with RSI above 70</th><th scope="col">Days with RSI below 30</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row"><%= link_to_instrument "^GSPC", "S&P 500" %></th><td>8.7%</td><td>1.7%</td></tr>
+      <tr><th scope="row"><%= link_to_instrument "AAPL", "Apple" %></th><td>14.0%</td><td>2.2%</td></tr>
+      <tr><th scope="row"><%= link_to_instrument "NVDA", "Nvidia" %></th><td>15.6%</td><td>1.6%</td></tr>
+      <tr><th scope="row"><%= link_to_instrument "TSLA", "Tesla" %></th><td>11.1%</td><td>4.1%</td></tr>
+      <tr><th scope="row"><%= link_to_instrument "BTC-USD", "Bitcoin" %></th><td>13.2%</td><td>3.5%</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>A broad index is diversified, so it rarely gets stretched. Single stocks and bitcoin run hotter: they spend more time above 70, and the most volatile of them, Tesla and bitcoin, also dipped below 30 more than twice as often as the index. For crypto, many traders widen the thresholds to 80 and 20. Bitcoin trades every day of the week, so 14 periods also covers two calendar weeks instead of nearly three for stocks. For a close cousin that reacts faster, see the <%= link_to_article "stochastic-oscillator" %>.</p>
+
+<h2>Common RSI mistakes</h2>
+
+<ol>
+  <li><strong>Shorting every overbought reading.</strong> As the data shows, 70 on a rising index has mostly meant strength.</li>
+  <li><strong>Catching a falling knife at 30.</strong> In a bear market the RSI can sit in the 20s while the price keeps sliding, as it did in the autumn of 2008.</li>
+  <li><strong>Ignoring the trend.</strong> Oversold signals work best when the longer trend is up; a <%= link_to_article "moving-averages-sma-vs-ema", "200-day moving average" %> is a common filter.</li>
+  <li><strong>Using RSI alone.</strong> Pair it with a trend tool such as the <%= link_to_article "macd-indicator" %>, and with volume or price structure, rather than acting on one number.</li>
+</ol>
+
+<h2>How to use the RSI on VantageLedger</h2>
+
+<p>Every instrument page has a free chart with full daily price history. Add the RSI from the indicator picker and it appears in its own pane with the 70 and 30 lines drawn; switch the period if you want 9, 21 or 25. Try it on the <%= link_to_instrument "^GSPC", "S&P 500" %> around April 2025 and you will see the index's RSI drop into the low 20s during the tariff sell-off, then jump back above 45 in a single session.</p>
+
+<p>To find oversold assets across the whole database instead of checking one chart at a time, use the screener: set the condition to "RSI 14 is below 30" and it returns every asset that matches on the latest close. It needs a free account. The <%= link_to_article "stock-screener-guide" %> walks through more examples.</p>
+
+<p class="article-cta"><%= link_to "Scan for RSI below 30", screeners_path, class: "btn btn-primary" %></p>
+
+<p>If you follow one asset, an indicator alert emails you when its RSI crosses a level you choose, for example when bitcoin's RSI crosses below 30. Alerts are checked once a day on end-of-day data. See <%= link_to_article "stock-alerts-technical-indicators" %> for setup ideas, or create one from the <%= link_to "indicator alerts page", indicator_alerts_path %>. In the fake-money <%= link_to "Alpha Arena", alpha_arena_path %>, one of the rule-based house agents, Mean Reverter, buys RSI-oversold names, so you can watch the idea traded in public.</p>
+
+<h2>FAQ</h2>
+
+<h3>What is a good RSI to buy?</h3>
+<p>There is no universal number. Below 30 is the classic oversold level, and on the S&amp;P 500 it has historically been followed by above-average returns, but a third of cases were still lower a month later and oversold readings can deepen in a bear market.</p>
+
+<h3>Is RSI 70 a sell signal?</h3>
+<p>Not by itself. An RSI above 70 shows strong recent buying; on the S&amp;P 500 from 1990 to 2025, the index's returns after such readings were close to normal. Many traders wait for the RSI to fall back below 70 or for a bearish divergence.</p>
+
+<h3>What is the best RSI setting for day trading or crypto?</h3>
+<p>Shorter periods such as 9 react faster but give more false signals, so they are often paired with 80/20 thresholds. For crypto, 14 with 80/20 is a common compromise because bitcoin's RSI reaches the 70 and 30 lines more often than an index.</p>
+
+<h3>What is the difference between RSI and relative strength?</h3>
+<p>The RSI compares an asset with its own recent gains and losses. "Relative strength" in the comparative sense compares one asset with another, such as a stock against the S&amp;P 500; on VantageLedger you can do that with the chart's compare feature.</p>

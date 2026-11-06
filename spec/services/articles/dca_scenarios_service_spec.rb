@@ -1,0 +1,42 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Articles::DcaScenariosService do
+  include ActiveSupport::Testing::TimeHelpers
+
+  let(:coin) { create(:stock, symbol: "COIN-USD", name: "Coin") }
+  let(:dates) { (Date.new(2024, 1, 1)..Date.new(2024, 4, 1)).to_a }
+
+  around { |example| travel_to(Date.new(2024, 4, 2)) { example.run } }
+
+  before { seed_asset_values(coin, dates) { |date| { close: date.month * 10.0 } } }
+
+  it "invests the amount every month and values the shares at the last close" do
+    row = described_class.call(symbol: "COIN-USD", amount: 100, start_dates: ["2024-01-01"]).rows.first
+
+    expect(row.investments).to eq(3)
+    expect(row.invested).to eq(300)
+    expect(row.value.to_f).to be_within(0.01).of(((100 / 10.0) + (100 / 20.0) + (100 / 30.0)) * 40)
+  end
+
+  it "skips start dates before the history begins" do
+    result = described_class.call(symbol: "COIN-USD", amount: 100, start_dates: ["2023-01-01", "2024-02-01"])
+
+    expect(result.rows.map(&:start_date)).to eq([Date.new(2024, 2, 1)])
+  end
+
+  context "with no start date inside the history" do
+    it "returns nil" do
+      expect(described_class.call(symbol: "COIN-USD", amount: 100, start_dates: ["2020-01-01"])).to be_nil
+    end
+  end
+
+  context "with a hole in the history after the start date" do
+    before { Assets::Value.where(asset: coin, date: Date.new(2024, 2, 1)..Date.new(2024, 3, 15)).delete_all }
+
+    it "leaves the window out rather than buying at stale prices" do
+      expect(described_class.call(symbol: "COIN-USD", amount: 100, start_dates: ["2024-01-01"])).to be_nil
+    end
+  end
+end

@@ -1,0 +1,168 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Une alerte sur indicateur surveille un actif à votre place et vous prévient quand une condition se réalise, par exemple un RSI qui passe sous 30 : plus besoin de consulter les graphiques tous les jours.</li>
+    <li>Une alerte de prix répond à « a-t-il atteint mon niveau ? » ; une alerte sur indicateur répond à « la tendance ou le momentum ont-ils changé ? », ce qu'un prix fixe ne peut pas saisir.</li>
+    <li>Les alertes les plus utiles sont quelques classiques : RSI qui franchit 30 ou 70, cours qui franchit la moyenne mobile à 200 jours, MM50 qui croise la MM200, MACD qui croise son signal, clôture hors des bandes de Bollinger.</li>
+    <li>Une condition de croisement se déclenche une fois, quand quelque chose change ; une condition de niveau reste vraie à chaque vérification tant que l'état dure : une alerte répétée se redéclenche alors après chaque délai. C'est la principale cause de saturation.</li>
+    <li>Une alerte invite à regarder un graphique ; ce n'est pas un ordre d'achat ou de vente.</li>
+  </ul>
+</div>
+
+<p>Une <strong>alerte boursière sur indicateur technique</strong> est une règle qui surveille un actif pour vous et vous prévient quand un signal se déclenche : le RSI entre en zone de survente, le cours clôture au-dessus de sa moyenne mobile à 200 jours, le MACD croise sa ligne de signal. Elle remplace l'habitude d'ouvrir chaque jour les mêmes graphiques pour voir si quelque chose a bougé.</p>
+
+<p>Une alerte se crée en quelques secondes, mais se règle facilement mal. Trop d'alertes, ou des alertes sur le mauvais type de condition, et votre boîte mail se remplit de signaux que vous finissez par ignorer. Ce guide présente les alertes qui valent la peine, la différence entre croisement et niveau, le rôle du délai de répétition, et la façon de créer une alerte sur VantageLedger.</p>
+
+<h2>Qu'est-ce qu'une alerte sur indicateur ?</h2>
+
+<p>Toute alerte a les mêmes composants : un <strong>actif</strong>, une <strong>série</strong> à surveiller (un indicateur comme le RSI à 14 jours), une <strong>condition</strong> (croise à la hausse, croise à la baisse, est au-dessus, est en dessous) et une <strong>référence</strong>, soit un nombre fixe comme 30, soit une autre série comme la moyenne mobile à 200 jours ou le cours de clôture. Quand la condition devient vraie, vous êtes prévenu.</p>
+
+<p>Écrite en toutes lettres, une alerte se lit comme une phrase : « Préviens-moi quand le RSI(14) d'<%= link_to_instrument "AAPL", "Apple" %> passe sous 30. » Si vous savez écrire la phrase, vous savez régler l'alerte.</p>
+
+<h2>Alerte de prix ou alerte sur indicateur ?</h2>
+
+<p>La plupart des courtiers proposent des <strong>alertes de prix</strong> : prévenez-moi si l'action dépasse 200 € ou passe sous 150 €. Elles sont utiles quand vous avez un chiffre précis en tête, comme un prix d'achat visé ou un seuil de perte.</p>
+
+<p>Les alertes sur indicateur suivent ce qu'un chiffre fixe ne peut pas suivre : la relation entre le cours et son propre historique récent. « Le cours a franchi sa moyenne à 200 jours » a le même sens que l'action vaille 20 € ou 2 000 €, et le niveau visé bouge chaque jour. Elles conviennent donc mieux aux questions de tendance et de momentum, tandis que les alertes de prix servent les questions de valorisation et de limites de risque. Beaucoup d'investisseurs utilisent les deux.</p>
+
+<h2>Quelles alertes boursières valent la peine ?</h2>
+
+<p>Une courte liste de signaux connus couvre l'essentiel. Le tableau les présente sous la forme que prend une alerte, l'indicateur à gauche et ce à quoi on le compare à droite.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Signal</th>
+        <th scope="col">Série surveillée</th>
+        <th scope="col">Condition</th>
+        <th scope="col">Comparée à</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Le RSI entre en survente</th>
+        <td>RSI(14)</td>
+        <td>croise à la baisse</td>
+        <td>30</td>
+      </tr>
+      <tr>
+        <th scope="row">Le RSI entre en surachat</th>
+        <td>RSI(14)</td>
+        <td>croise à la hausse</td>
+        <td>70</td>
+      </tr>
+      <tr>
+        <th scope="row">Le cours clôture au-dessus de la SMA 200</th>
+        <td>SMA(200)</td>
+        <td>croise à la baisse</td>
+        <td>Prix (clôture)</td>
+      </tr>
+      <tr>
+        <th scope="row">Golden cross</th>
+        <td>SMA(50)</td>
+        <td>croise à la hausse</td>
+        <td>SMA(200)</td>
+      </tr>
+      <tr>
+        <th scope="row">Croix de la mort</th>
+        <td>SMA(50)</td>
+        <td>croise à la baisse</td>
+        <td>SMA(200)</td>
+      </tr>
+      <tr>
+        <th scope="row">Croisement haussier du MACD</th>
+        <td>Ligne MACD</td>
+        <td>croise à la hausse</td>
+        <td>Signal du MACD</td>
+      </tr>
+      <tr>
+        <th scope="row">Clôture au-dessus de la bande de Bollinger supérieure</th>
+        <td>Bande supérieure de Bollinger (20)</td>
+        <td>croise à la baisse</td>
+        <td>Prix (clôture)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>L'indicateur étant toujours à gauche, une alerte sur un cours qui passe au-dessus d'une ligne s'écrit comme la ligne qui passe sous le cours. Le sens est exactement le même.</p>
+
+<h3>Le RSI qui franchit 30 ou 70</h3>
+
+<p>Le RSI (Relative Strength Index) évolue entre 0 et 100. Passer sous 30 signifie que les baisses récentes l'ont largement emporté sur les hausses ; passer au-dessus de 70, l'inverse. Ces alertes indiquent qu'un mouvement est tendu, pas qu'il va se retourner : dans une tendance forte, le RSI peut rester au-delà de l'un ou l'autre seuil pendant des semaines. Le <%= link_to_article "rsi-indicator", "guide du RSI" %> montre comment lire ce signal dans son contexte.</p>
+
+<h3>Le cours qui franchit la moyenne mobile à 200 jours</h3>
+
+<p>La moyenne mobile simple à 200 jours est la ligne de tendance de long terme la plus suivie. Une alerte dans chaque sens sur un indice comme le <%= link_to_instrument "^GSPC", "S&P 500" %> vous signale quand la tendance de fond du marché américain est peut-être en train de changer, souvent le seul signal auquel un investisseur de long terme accorde de l'importance. Attendez-vous à des fausses alertes quand le cours oscille autour de la ligne.</p>
+
+<h3>Golden cross et croix de la mort</h3>
+
+<p>Quand la SMA 50 passe au-dessus de la SMA 200, c'est un <strong>golden cross</strong> (croix dorée) ; l'inverse est une <strong>croix de la mort</strong> (death cross). Ces deux signaux sont lents : ils se déclenchent rarement et confirment un changement de tendance bien après son début. Le guide <%= link_to_article "golden-cross-death-cross" %> mesure ce retard en pratique.</p>
+
+<h3>Le MACD qui croise sa ligne de signal</h3>
+
+<p>Le MACD est la moyenne mobile exponentielle à 12 jours moins celle à 26 jours ; sa ligne de signal est une moyenne exponentielle à 9 jours du MACD. Un passage au-dessus du signal marque un momentum de court terme qui s'améliore. C'est un signal plus rapide et plus bruité que les croisements de moyennes mobiles : sur une action volatile comme <%= link_to_instrument "NVDA", "Nvidia" %>, il peut se déclencher plusieurs fois en quelques semaines. Voir <%= link_to_article "macd-indicator" %> pour le filtrer.</p>
+
+<h3>La sortie des bandes de Bollinger</h3>
+
+<p>Les bandes de Bollinger se placent à deux écarts-types au-dessus et au-dessous d'une moyenne mobile simple à 20 jours. Une clôture hors d'une bande traduit un mouvement inhabituel au regard de la volatilité récente. Selon le marché, ce peut être le début d'une cassure ou un excès sur le point de se résorber : l'alerte invite à regarder, elle ne donne pas de direction. Le guide <%= link_to_article "bollinger-bands" %> détaille les deux lectures.</p>
+
+<h2>Croisement ou niveau : pourquoi ça compte</h2>
+
+<p>C'est le réglage qui décide si une alerte reste utile.</p>
+
+<ul>
+  <li>Une condition de <strong>croisement</strong> (« croise à la baisse 30 ») n'est vraie que le jour où la série passe d'un côté à l'autre de la référence : la clôture précédente était à 30 ou au-dessus, la dernière est en dessous. Elle se déclenche quand quelque chose change.</li>
+  <li>Une condition de <strong>niveau</strong> (« est en dessous de 30 ») est vraie chaque jour où la série reste de ce côté. Si le RSI passe trois semaines sous 30, l'alerte de niveau est remplie à chaque vérification pendant ces trois semaines.</li>
+</ul>
+
+<p>Pour une notification, le croisement est presque toujours le bon choix : il annonce le changement, puis se tait. Les conditions de niveau ont plus de sens pour passer tout le marché au crible et trouver ce qui est actuellement dans un état donné ; c'est le rôle d'un screener, présenté dans <%= link_to_article "stock-screener-guide" %>.</p>
+
+<h2>Délai de répétition et saturation d'alertes</h2>
+
+<p>Même une alerte de croisement peut se déclencher en boucle quand une série oscille autour de sa référence et la franchit dans un sens puis dans l'autre plusieurs jours de suite. Un <strong>délai de répétition</strong> (cooldown) impose un temps minimum avant que la même alerte puisse se redéclencher : un marché agité produit alors une notification au lieu de cinq.</p>
+
+<p>La <strong>saturation</strong>, c'est quand les notifications arrivent si souvent que vous ne les lisez plus, y compris celle qui comptait. Quelques règles la limitent :</p>
+
+<ol>
+  <li><strong>Préférez les croisements aux niveaux</strong> pour tout ce qui envoie un message.</li>
+  <li><strong>Ne créez que des alertes sur lesquelles vous agiriez vraiment.</strong> Si vous n'ouvririez pas le graphique en la recevant, supprimez-la.</li>
+  <li><strong>Privilégiez les signaux lents sur les actifs bruités.</strong> Un franchissement de la moyenne à 200 jours sur une action volatile en dit plus qu'un croisement quotidien du MACD.</li>
+  <li><strong>Faites le tri tous les quelques mois</strong> et supprimez les alertes sur des titres que vous ne suivez plus.</li>
+</ol>
+
+<h2>Comment fonctionnent les alertes sur VantageLedger</h2>
+
+<p>Sur VantageLedger, une alerte se crée depuis la page d'un actif avec le bouton « Ajouter une alerte ». Vous choisissez l'indicateur, sa période, la sortie à surveiller quand l'indicateur en a plusieurs (ligne MACD, signal ou histogramme par exemple), la condition, puis un seuil fixe ou une autre série, y compris « Prix (clôture) ».</p>
+
+<ul>
+  <li><strong>Par e-mail.</strong> Quand la condition est remplie, vous recevez un e-mail.</li>
+  <li><strong>Une vérification par jour, sur les cours de clôture.</strong> Les alertes sont évaluées sur les données de fin de journée, pas pendant la séance. Un croisement signifie que la dernière clôture est de l'autre côté de la référence par rapport à la clôture précédente.</li>
+  <li><strong>Ponctuelle ou répétée.</strong> Une alerte peut se déclencher une seule fois, ou se répéter après un délai que vous fixez en heures.</li>
+  <li><strong>Offres.</strong> L'offre gratuite comprend 1 alerte active ; l'offre Pro n'a pas de limite. Vous pouvez mettre une alerte en pause et la réactiver à tout moment.</li>
+</ul>
+
+<p>Comme les vérifications se font sur les clôtures quotidiennes, ces alertes conviennent aux investisseurs de moyen et long terme qui veulent apprendre un changement de tendance dans la journée, pas aux traders qui doivent réagir en quelques minutes.</p>
+
+<p class="article-cta"><%= link_to "Créer un compte gratuit pour votre première alerte", new_user_registration_path, class: "btn btn-primary" %></p>
+
+<h2>Utiliser les alertes sans surtrader</h2>
+
+<p>Une alerte dit qu'une condition a été remplie, rien de plus. Chaque signal de ce guide échoue souvent pris isolément : des actions survendues continuent de baisser, des golden cross se retournent, des sorties de bandes de Bollinger font long feu. Voyez l'e-mail comme une invitation à ouvrir le graphique et à vérifier le contexte : l'actualité, le marché dans son ensemble, et la cohérence du signal avec la tendance de fond.</p>
+
+<p>Les alertes fonctionnent mieux quand elles sont liées à un plan écrit avant qu'elles se déclenchent, par exemple « si ce titre repasse au-dessus de sa moyenne à 200 jours, je réexamine la position ». La décision reste la vôtre, et une notification ne la prend pas à votre place.</p>
+
+<h2>FAQ</h2>
+
+<h3>Comment être alerté quand une action franchit sa moyenne mobile à 200 jours ?</h3>
+<p>Créez une alerte sur cette action avec la SMA de période 200, réglée sur « croise à la baisse » Prix (clôture) pour un passage du cours au-dessus de la moyenne, ou « croise à la hausse » pour un passage en dessous. Elle est vérifiée à chaque clôture quotidienne.</p>
+
+<h3>Quel niveau de RSI choisir pour une alerte ?</h3>
+<p>Les seuils classiques sont 30 pour la survente et 70 pour le surachat, sur un RSI à 14 jours. Choisissez « croise à la baisse 30 » ou « croise à la hausse 70 » pour être prévenu à l'entrée dans la zone plutôt que chaque jour où le RSI y reste.</p>
+
+<h3>Les alertes sur indicateurs sont-elles en temps réel ?</h3>
+<p>Sur VantageLedger, non. Elles sont vérifiées une fois par jour sur les données de fin de journée et arrivent par e-mail, ce qui convient aux signaux de graphiques quotidiens comme les croisements de moyennes mobiles.</p>
+
+<h3>Combien d'alertes faut-il créer ?</h3>
+<p>Assez peu pour toutes les lire. Quelques alertes de croisement sur des titres que vous suivez vraiment valent mieux que des dizaines que vous ignorez.</p>

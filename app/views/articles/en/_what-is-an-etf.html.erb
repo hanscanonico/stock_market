@@ -1,0 +1,159 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>An ETF (exchange-traded fund) is a fund that holds a basket of assets, usually an entire index, and trades on a stock exchange like a single stock.</li>
+    <li>Large broad-market ETFs such as VOO and VTI charge around 0.03% a year, about $3 a year for every $10,000 invested.</li>
+    <li>A creation and redemption process run by large trading firms keeps an ETF's market price close to the value of the assets it holds.</li>
+    <li>Leveraged and inverse ETFs reset every day and can lose money over months even when the index moves the way you expected; they are trading tools, not long-term holdings.</li>
+  </ul>
+</div>
+
+<p>An <strong>ETF</strong>, or exchange-traded fund, is an investment fund whose shares trade on a stock exchange throughout the day. Buying one share of an S&amp;P 500 ETF gives you a small, proportional stake in all of the roughly 500 companies the fund holds, for a price you can see on your screen and an annual fee that is often a few dollars per $10,000 invested.</p>
+
+<p>That combination of instant diversification, low cost and easy trading is why ETFs have become the default building block for long-term portfolios. This guide explains how they work under the hood, what they really cost, the main types, and how to compare two funds that look alike.</p>
+
+<h2>How does an ETF work?</h2>
+
+<p>An ETF company, called the issuer (Vanguard, BlackRock's iShares and State Street's SPDR are the largest), sets up a fund with a stated objective, usually to track an index. Investors buy and sell the fund's shares on an exchange, through any brokerage account, at whatever price the market sets that moment.</p>
+
+<p>Behind each share sits a real portfolio. <%= link_to_instrument "VOO", "Vanguard S&P 500 ETF (VOO)" %> owns the stocks of the S&amp;P 500 in the same proportions as the index. The fund publishes its holdings, typically every day, and calculates its <strong>net asset value (NAV)</strong>: the value of everything it holds, minus liabilities, divided by the number of shares.</p>
+
+<h3>Creation and redemption, in plain terms</h3>
+
+<p>What stops an ETF's price from drifting far away from its NAV? A group of large trading firms called <strong>authorized participants</strong>. They are the only ones who can create or redeem ETF shares directly with the issuer, usually in large blocks.</p>
+
+<ul>
+  <li>If the ETF trades <strong>above</strong> the value of its holdings, an authorized participant buys the underlying stocks, hands them to the issuer, receives new ETF shares in exchange and sells them on the market. The extra supply pushes the price back down.</li>
+  <li>If the ETF trades <strong>below</strong> its holdings, the firm buys cheap ETF shares, returns them to the issuer, receives the underlying stocks and sells those. The buying pushes the ETF price back up.</li>
+</ul>
+
+<p>This arbitrage happens continuously, so for large ETFs the gap between price and NAV is usually tiny. A side effect matters for US taxes: because shares are often redeemed in kind (swapped for stocks rather than sold for cash), the fund rarely has to sell holdings at a gain, and stock ETFs seldom distribute capital gains to their shareholders.</p>
+
+<h2>What does an ETF cost?</h2>
+
+<p>You pay for an ETF in three ways, and only the first is listed as the fund's fee.</p>
+
+<ul>
+  <li><strong>Expense ratio.</strong> The annual fee, deducted a little each day from the fund's assets. You never receive a bill; the fund's return is simply lower. VOO and <%= link_to_instrument "VTI", "Vanguard Total Stock Market ETF (VTI)" %> charge around 0.03%, <%= link_to_instrument "SPY", "SPY" %> about 0.09% and <%= link_to_instrument "QQQ", "Invesco QQQ" %> roughly 0.2%. Fees change, so check the issuer's fact sheet.</li>
+  <li><strong>Bid-ask spread.</strong> The difference between the price buyers pay and sellers receive. It is a fraction of a cent on the biggest ETFs and can be much wider on small or exotic ones.</li>
+  <li><strong>Commissions.</strong> Most large US brokers no longer charge them for online ETF trades.</li>
+</ul>
+
+<p class="article-formula">Annual fee in dollars = Amount invested × Expense ratio (for example, $10,000 × 0.03% = $3)</p>
+
+<h2>Tracking difference: does an ETF really match its index?</h2>
+
+<p>The honest test of an index ETF is its <strong>tracking difference</strong>: the gap between the fund's return and its index's return over a period. It is usually a little worse than the index by roughly the expense ratio, plus or minus trading costs, cash drag and income from lending securities. <strong>Tracking error</strong> is a different measure: how much that gap varies from day to day.</p>
+
+<p>The table below compares the three largest S&amp;P 500 ETFs with the S&amp;P 500 total-return index, which reinvests dividends. The fund figures use VantageLedger's dividend-adjusted daily closes, so they are comparable with the index.</p>
+
+<%= article_trailing_returns "VOO", "SPY", "IVV", "^SP500TR", years: [1, 5, 10] %>
+
+<p>Over five and ten years, all three funds trail the index by a small fraction of a point a year. The gap in this table is a little wider than their fees alone would explain, because dividend-adjusted closing prices add some measurement noise, and that noise is largest over one year; the fund's own published tracking figures are the better reference. For a long-term holder, VOO, <%= link_to_instrument "IVV", "IVV" %> and SPY are close to interchangeable.</p>
+
+<h2>Physical vs synthetic replication</h2>
+
+<p>An ETF can deliver the index return in two ways.</p>
+
+<ul>
+  <li><strong>Physical replication</strong> means the fund owns the securities. <em>Full replication</em> buys every member of the index; <em>sampling</em> buys a representative subset, which is common for indexes with thousands of members, such as bond indexes.</li>
+  <li><strong>Synthetic replication</strong> means the fund holds a basket of other securities and signs a <strong>swap</strong> with a bank, which agrees to pay the index return. It can track some markets more cheaply, but adds the risk that the counterparty fails to pay. In Europe, UCITS rules cap that exposure.</li>
+</ul>
+
+<p>Almost all mainstream US-listed stock ETFs use physical replication. Synthetic ETFs are more common in Europe, where they also allow French investors to hold global indexes inside a PEA.</p>
+
+<h2>Accumulating vs distributing ETFs</h2>
+
+<p>When the companies in an ETF pay dividends, the fund can either pass them on or keep them.</p>
+
+<ul>
+  <li><strong>Distributing</strong> ETFs pay dividends out to shareholders, usually quarterly. Nearly all US-listed ETFs work this way; you can have your broker reinvest the payments automatically.</li>
+  <li><strong>Accumulating</strong> ETFs reinvest dividends inside the fund, so the share price grows instead. They are common in Europe, for example <%= link_to_instrument "IWDA.AS", "iShares Core MSCI World (IWDA)" %> and <%= link_to_instrument "CSPX.L", "iShares Core S&P 500 UCITS (CSPX)" %>.</li>
+</ul>
+
+<p>The choice changes how and when you are taxed, not the underlying investment. For income-focused strategies, see <%= link_to_article "dividend-investing" %>.</p>
+
+<h2>The main types of ETFs</h2>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+        <th scope="col">What it holds</th>
+        <th scope="col">Examples</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Broad market</th>
+        <td>A whole country's or the world's stock market</td>
+        <td><%= link_to_instrument "VTI", "VTI" %> (US), <%= link_to_instrument "VT", "VT" %> (world)</td>
+      </tr>
+      <tr>
+        <th scope="row">Large-cap index</th>
+        <td>A headline index such as the S&amp;P 500 or Nasdaq-100</td>
+        <td>VOO, IVV, SPY, QQQ</td>
+      </tr>
+      <tr>
+        <th scope="row">Sector</th>
+        <td>One industry, such as technology or energy</td>
+        <td><%= link_to_instrument "XLK", "XLK" %> (US technology)</td>
+      </tr>
+      <tr>
+        <th scope="row">Bond</th>
+        <td>Government and corporate bonds</td>
+        <td><%= link_to_instrument "AGG", "AGG" %> (US investment-grade bonds)</td>
+      </tr>
+      <tr>
+        <th scope="row">Commodity</th>
+        <td>Physical gold or futures contracts</td>
+        <td><%= link_to_instrument "GLD", "GLD" %> (gold bullion)</td>
+      </tr>
+      <tr>
+        <th scope="row">Thematic or active</th>
+        <td>A theme (robotics, clean energy) or a manager's picks</td>
+        <td><%= link_to_instrument "ARKK", "ARKK" %> (actively managed)</td>
+      </tr>
+      <tr>
+        <th scope="row">Leveraged and inverse</th>
+        <td>Derivatives that multiply or invert the daily index return</td>
+        <td>2x and 3x long funds, -1x and -3x short funds</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="article-callout">
+  <p><strong>Leveraged and inverse ETFs reset daily.</strong> A 3x fund aims for three times the index's return for one day, not for a year. In a choppy market, daily compounding erodes value: if an index drops 10% then rises 11.1%, it is back to even, but a 3x fund drops 30% then rises 33.3% and ends about 7% lower. Over long periods these funds can lose most of their value even when the index ends flat or higher.</p>
+</div>
+
+<p>Thematic funds deserve caution too. They tend to launch after a theme has already soared, often charge higher fees and concentrate on a few dozen stocks. ARKK, for example, lost about 81% from its February 2021 closing high to its December 2022 low.</p>
+
+<h2>How to choose an ETF</h2>
+
+<ol>
+  <li><strong>Start with the index, not the ticker.</strong> Decide what you want to own: the S&amp;P 500, the total US market, the whole world. <%= link_to_article "msci-world-vs-sp-500" %> compares the two most popular choices, and <%= link_to_article "stock-market-indexes-explained" %> explains how indexes are built.</li>
+  <li><strong>Compare costs among funds on that index.</strong> Look at the expense ratio first, then the long-run tracking difference.</li>
+  <li><strong>Check size and liquidity.</strong> Funds with billions in assets and heavy daily volume have tight spreads and a low risk of being closed.</li>
+  <li><strong>Look at the structure.</strong> Physical or synthetic, accumulating or distributing, and where the fund is domiciled, which affects how dividends are taxed.</li>
+  <li><strong>Read the holdings.</strong> Two funds with similar names can hold very different things, especially in thematic and sector categories.</li>
+</ol>
+
+<p>Once you have picked a fund, the hard part is holding it. <%= link_to_article "how-to-invest-in-stocks" %> covers the account and monthly plan, and <%= link_to_article "index-funds-vs-etfs-vs-mutual-funds" %> compares ETFs with traditional mutual funds.</p>
+
+<p class="article-cta"><%= link_to "Browse ETF price histories", instruments_path(category: "etf"), class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>Is an ETF safer than buying individual stocks?</h3>
+<p>A broad ETF removes the risk of any single company collapsing, because it holds hundreds or thousands of them. It does not remove market risk: if the whole market falls 30%, a broad stock ETF falls about the same.</p>
+
+<h3>What happens if an ETF issuer goes bankrupt?</h3>
+<p>The fund's assets are held separately from the issuer's own balance sheet by a custodian, so they belong to the shareholders. In practice, a closing ETF is liquidated and investors receive the value of their shares in cash.</p>
+
+<h3>Do ETFs pay dividends?</h3>
+<p>Stock ETFs collect the dividends of the companies they hold. Distributing ETFs, which include nearly all US-listed funds, pay them out regularly; accumulating ETFs reinvest them inside the fund.</p>
+
+<h3>How many ETFs should I own?</h3>
+<p>One broad fund can be enough, and two or three covering different markets or asset classes cover most needs. Adding more funds that track overlapping indexes adds complexity without adding diversification.</p>

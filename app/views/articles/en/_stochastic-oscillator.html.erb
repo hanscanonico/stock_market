@@ -1,0 +1,194 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>The stochastic oscillator shows where the latest close sits inside the high–low range of the last 14 sessions, on a scale from 0 (at the low) to 100 (at the high).</li>
+    <li>VantageLedger draws the slow stochastic with 14, 3, 3 settings: the raw %K is smoothed over 3 sessions, and %D is a 3-session average of that smoothed %K.</li>
+    <li>Above 80 means closes are bunched near the top of the recent range, not that the price must fall; in a strong uptrend the stochastic can stay above 80 for weeks.</li>
+    <li>The stochastic reacts faster than the 14-day RSI. On October 23, 2026, Apple's slow %K was about 86 while its RSI was about 64.</li>
+  </ul>
+</div>
+
+<p>The <strong>stochastic oscillator</strong> is a momentum indicator that answers one question: is the price closing near the top or near the bottom of its recent range? It compares the latest close with the highest high and lowest low of the last 14 sessions and expresses the result as a number from 0 to 100. Readings above 80 are called overbought, readings below 20 oversold.</p>
+
+<p>George Lane popularized it in the 1950s, starting from a simple observation: in a rising market, closes tend to land near the day's highs, and in a falling market near the lows. When that stops happening, momentum is fading, often before the price itself turns.</p>
+
+<h2>How is the stochastic oscillator calculated?</h2>
+
+<p>The calculation has two lines, %K (the main line) and %D (its signal line). It starts with the <strong>raw %K</strong>:</p>
+
+<p class="article-formula">Raw %K = (Close − Lowest low of 14 sessions) ÷ (Highest high of 14 sessions − Lowest low of 14 sessions) × 100</p>
+
+<p>A raw %K of 100 means the stock closed at the highest price of the past 14 sessions. A value of 0 means it closed at the lowest. A value of 50 means it closed exactly halfway through the range. The highs and lows are intraday extremes, not closes, so a stock that spikes up and then fades during the day widens the range and pulls %K down.</p>
+
+<p>The <strong>%D line</strong> is a 3-period simple moving average of %K. Because it moves more slowly, the points where %K crosses %D are the oscillator's basic signals.</p>
+
+<h2>Fast, slow and full stochastic: which one does the chart show?</h2>
+
+<p>The name "stochastic" covers three variants that differ only in how much smoothing is applied. This is where most confusion comes from, because two charts can both say "Stochastic 14" and show different lines.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Variant</th>
+        <th scope="col">%K line</th>
+        <th scope="col">%D line</th>
+        <th scope="col">Character</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Fast stochastic</th>
+        <td>Raw %K</td>
+        <td>3-period average of raw %K</td>
+        <td>Very jumpy, many false signals</td>
+      </tr>
+      <tr>
+        <th scope="row">Slow stochastic</th>
+        <td>3-period average of raw %K (the fast %D)</td>
+        <td>3-period average of slow %K</td>
+        <td>The common default</td>
+      </tr>
+      <tr>
+        <th scope="row">Full stochastic</th>
+        <td>Raw %K averaged over a chosen number of periods</td>
+        <td>Average of full %K over a chosen number of periods</td>
+        <td>Fully adjustable; 14, 3, 3 equals the slow version</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>VantageLedger draws the <strong>slow stochastic, 14, 3, 3</strong>: a 14-session lookback, %K smoothed over 3 sessions, and %D averaged over 3 more. In full-stochastic notation that is (14, 3, 3). It needs 18 sessions of data before the first %D value appears. If you compare with another platform, check that it uses the same three numbers; a fast stochastic will look far noisier.</p>
+
+<h2>Worked example: Apple on October 23, 2026</h2>
+
+<p>Here is the calculation for <%= link_to_instrument "AAPL", "Apple (AAPL)" %> at the close of October 23, 2026, using VantageLedger's daily price history, which adjusts stock prices for splits and dividends. The numbers match what the chart draws.</p>
+
+<ol>
+  <li><strong>Find the 14-session range.</strong> The highest high of the last 14 sessions was $351.73, set that same day. The lowest low was $330.62, on October 6.</li>
+  <li><strong>Compute raw %K.</strong> Apple closed at $347.73. (347.73 − 330.62) ÷ (351.73 − 330.62) = 17.11 ÷ 21.11 = 0.811, so raw %K is 81.1.</li>
+  <li><strong>Smooth it into slow %K.</strong> Raw %K was 76.3 on October 21 and 99.2 on October 22, when Apple closed just 14 cents below its intraday high. The average of 76.3, 99.2 and 81.1 is 85.5.</li>
+  <li><strong>Compute %D.</strong> Slow %K was 71.4, 78.9 and 85.5 on the last three sessions, so %D is 78.6.</li>
+</ol>
+
+<p>The jump from 81.1 to 99.2 and back in two days shows why nobody trades the raw line: a single strong close sends it to the ceiling. The smoothed %K of 85.5 says the same thing more calmly. Apple was closing in the top part of a fairly narrow $21 range, and %K sat above %D, so short-term momentum was still pointing up.</p>
+
+<p>On the same day the <%= link_to_instrument "^GSPC", "S&P 500" %> had a slow %K of about 26 and a %D of about 36, after a 2.5% pullback from its October 6 close. Same market, same day, opposite readings: the oscillator measures each instrument against its own recent range.</p>
+
+<h2>What do the 80 and 20 levels mean?</h2>
+
+<p>The 80 and 20 lines are conventions, not laws. Above 80, the close is in the top fifth of the 14-session range; below 20, in the bottom fifth. That describes where the price has been, not where it is going.</p>
+
+<p>In a trending market the oscillator can pin itself to one extreme for a long time. Apple's slow %K stayed above 78 from September 17 to September 28, 2026, while the stock kept closing between $336 and $341, near the top of its range. Selling each time it crossed 80 would have meant selling into strength. The more useful reading is directional:</p>
+
+<ul>
+  <li><strong>In an uptrend</strong>, overbought readings confirm strength. Dips of %K toward 20–30 that then turn up are the moments trend followers watch.</li>
+  <li><strong>In a downtrend</strong>, oversold readings confirm weakness, and bounces toward 70–80 that roll over matter more.</li>
+  <li><strong>In a sideways range</strong>, the classic "sell above 80, buy below 20" reading works best, because the price keeps reverting inside the range.</li>
+</ul>
+
+<p>Deciding which of the three regimes you are in is a job for a trend tool. The <%= link_to_article "adx-indicator", "ADX" %> is built for exactly that, and a simple <%= link_to_article "moving-averages-sma-vs-ema", "200-day moving average" %> does a rough version of it.</p>
+
+<h2>How to trade %K and %D crossovers</h2>
+
+<p>A <strong>bullish crossover</strong> happens when %K crosses above %D; a <strong>bearish crossover</strong> when it crosses below. Even on a slow stochastic these crossings are frequent, so traders filter them:</p>
+
+<ol>
+  <li><strong>Location.</strong> A bullish cross below 20 or a bearish cross above 80 carries more weight than one in the middle of the scale.</li>
+  <li><strong>Trend direction.</strong> Take crossovers in the direction of the larger trend and ignore the others.</li>
+  <li><strong>Confirmation.</strong> Wait for the price itself to act, for example a close above the prior session's high after a bullish cross.</li>
+</ol>
+
+<p>Apple again shows the trade-offs. Its slow %K fell from about 95 on September 21 to 33 on October 5. On October 6, %K (38.9) crossed back above %D (35.0), and by October 23 the stock had risen from $333.63 to $347.73. A strict reader would have skipped that signal, because it happened above 20. One example proves nothing in either direction; it simply shows that the rules are filters, not guarantees.</p>
+
+<h2>Stochastic divergences</h2>
+
+<p>A <strong>divergence</strong> is a disagreement between price and the oscillator. Lane put particular weight on them.</p>
+
+<ul>
+  <li><strong>Bearish divergence:</strong> the price makes a higher high, but the stochastic makes a lower high. Each push up is closing less convincingly near the top of the range.</li>
+  <li><strong>Bullish divergence:</strong> the price makes a lower low, but the stochastic makes a higher low. Sellers are losing their grip.</li>
+</ul>
+
+<p>Divergences are warnings, not timing tools. A stock can print two or three divergences in a row while the trend keeps going. They become more useful when they line up with a trendline break or a failed breakout. Because the stochastic is bounded at 100, divergences near the top of the scale are common and should be treated with extra caution.</p>
+
+<h2>Stochastic vs RSI vs Stochastic RSI</h2>
+
+<p>The stochastic and the <%= link_to_article "rsi-indicator", "RSI" %> share a 0–100 scale and the same overbought vocabulary, but they measure different things. The Stochastic RSI, which VantageLedger also draws, combines the two.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        <th scope="col">Stochastic (14, 3, 3)</th>
+        <th scope="col">RSI (14)</th>
+        <th scope="col">Stochastic RSI (14, 3, 3)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Measures</th>
+        <td>Close relative to the 14-session high–low range</td>
+        <td>Average gains vs average losses, close to close</td>
+        <td>RSI relative to its own 14-session range</td>
+      </tr>
+      <tr>
+        <th scope="row">Uses highs and lows</th>
+        <td>Yes</td>
+        <td>No, closes only</td>
+        <td>No, closes only</td>
+      </tr>
+      <tr>
+        <th scope="row">Usual levels</th>
+        <td>80 / 20</td>
+        <td>70 / 30</td>
+        <td>80 / 20</td>
+      </tr>
+      <tr>
+        <th scope="row">Speed</th>
+        <td>Fast</td>
+        <td>Slower, rarely reaches extremes</td>
+        <td>Fastest, often swings from 0 to 100 in days</td>
+      </tr>
+      <tr>
+        <th scope="row">Apple, Oct 23, 2026</th>
+        <td>%K 85.5</td>
+        <td>63.9</td>
+        <td>%K 91.5</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The Apple row makes the difference concrete. With the same price history, the RSI said "moderately strong", the stochastic said "near the top of the range", and the Stochastic RSI said "RSI at the top of its own range". None is wrong. The RSI suits slower swing analysis; the stochastic suits short swings inside ranges; the Stochastic RSI is a sensitive trigger that needs a trend filter to be usable. Tushar Chande and Stanley Kroll introduced it in 1994 precisely because the plain RSI can spend weeks without reaching 70 or 30.</p>
+
+<p>To see how these fit with trend and volatility tools, read <%= link_to_article "best-technical-indicators" %>. The <%= link_to_article "macd-indicator", "MACD" %> is the natural complement: a trend-following momentum tool that tells you which side of the stochastic's signals to take.</p>
+
+<h2>Common mistakes with the stochastic</h2>
+
+<ul>
+  <li><strong>Treating 80 as a sell signal.</strong> Overbought is a description of strength. Shorting it in an uptrend fights the trend.</li>
+  <li><strong>Comparing different settings.</strong> A fast stochastic and a slow stochastic with the same 14-day lookback can disagree for days.</li>
+  <li><strong>Ignoring gaps and thin ranges.</strong> When the 14-session range is narrow, a small move swings %K across the whole scale. Apple's $21 range in the example above was only about 6% of its price.</li>
+  <li><strong>Using it alone.</strong> The stochastic has no notion of trend. Pair it with a trend filter and a stop based on volatility, such as the <%= link_to_article "average-true-range-atr", "average true range" %>.</li>
+</ul>
+
+<p>You can scan every asset for a stochastic condition, such as %K crossing above %D or %K below 20, with the screener, and get an email when it happens on a single stock with an indicator alert. Both work on end-of-day data.</p>
+
+<p class="article-cta"><%= link_to "Scan for stochastic signals", screeners_path, class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>What are the best settings for the stochastic oscillator?</h3>
+<p>The standard is 14, 3, 3 (a 14-session lookback with 3-session smoothing on %K and %D), which is what VantageLedger draws. Shorter lookbacks such as 5 make it faster and noisier; longer ones such as 21 make it smoother and slower.</p>
+
+<h3>Is the stochastic better than the RSI?</h3>
+<p>Neither is better in general. The stochastic reacts faster and uses intraday highs and lows, which suits range-bound markets; the RSI moves more slowly and reaches extremes less often, which suits trend analysis.</p>
+
+<h3>What does it mean when %K crosses above %D?</h3>
+<p>It means short-term momentum has turned up relative to its recent average. The signal carries more weight below 20 and in the direction of the larger trend.</p>
+
+<h3>Can the stochastic stay overbought for a long time?</h3>
+<p>Yes. In strong uptrends it can stay above 80 for weeks, because the price keeps closing near new highs. That is a sign of strength, not an automatic sell signal.</p>

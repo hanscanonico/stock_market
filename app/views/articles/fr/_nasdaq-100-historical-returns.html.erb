@@ -1,0 +1,121 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Depuis le milieu des années 1980, le Nasdaq 100 a battu le S&amp;P 500 sur la plupart des longues périodes, surtout parce qu'il est concentré sur les entreprises technologiques qui ont le plus grandi.</li>
+    <li>Cette prime s'est payée par des krachs bien plus profonds : entre son sommet de mars 2000 et son creux d'octobre 2002, le Nasdaq 100 a perdu environ 83 % et n'a retrouvé son record qu'en novembre 2015, plus de 15 ans après.</li>
+    <li>Il a aussi chuté d'environ 54 % en 2007-2008 et d'environ 36 % entre novembre 2021 et décembre 2022, contre environ 25 % pour le S&amp;P 500 en 2022.</li>
+    <li>Sa meilleure année civile est 1999 (+102 %), sa pire 2008 (−42 %) : aucun grand indice diversifié ne connaît de tels écarts.</li>
+  </ul>
+</div>
+
+<p>La <strong>performance historique du Nasdaq 100</strong> est le meilleur témoin de ce qu'a rapporté, et coûté, un pari concentré sur les grandes valeurs technologiques américaines. Depuis son lancement en 1985, l'indice a progressé beaucoup plus vite que le S&amp;P 500, mais il a aussi subi le krach le plus violent de tous les grands indices américains de l'ère moderne.</p>
+
+<p>Les tableaux de cette page sont calculés à partir des cours de clôture quotidiens de VantageLedger et se mettent à jour à chaque séance. Le texte s'en tient à des faits datés : reportez-vous aux tableaux pour les chiffres les plus récents. Tous les calculs sont faits en dollars.</p>
+
+<h2>Qu'est-ce que le Nasdaq 100 ?</h2>
+
+<p>Le <%= link_to_instrument "^NDX", "Nasdaq 100" %> (code ^NDX) regroupe les 100 plus grandes sociétés <strong>non financières</strong> cotées sur le marché Nasdaq. Banques, assureurs et autres sociétés financières en sont exclus par principe. Des entreprises étrangères cotées au Nasdaq peuvent y entrer, d'où la présence de quelques valeurs non américaines. L'indice a été lancé en janvier 1985 et sa composition est revue une fois par an, en décembre.</p>
+
+<p>Il est pondéré par une <strong>capitalisation boursière modifiée</strong> : les plus grosses sociétés pèsent davantage, comme dans le S&amp;P 500, mais des plafonds limitent leur poids. Selon les règles en vigueur ces dernières années, aucune société ne peut dépasser 24 % de l'indice, et l'ensemble des sociétés pesant chacune plus de 4,5 % ne peut excéder 48 %. Quand ces seuils sont franchis, Nasdaq rééquilibre l'indice, comme il l'a fait lors d'un rééquilibrage exceptionnel en juillet 2023, après que quelques géants eurent dépassé le plafond de 48 %.</p>
+
+<h3>Nasdaq 100 ou Nasdaq Composite ?</h3>
+
+<p>Les deux sont souvent confondus dans les médias. Le <%= link_to_instrument "^IXIC", "Nasdaq Composite" %> (^IXIC) comprend pratiquement toutes les actions ordinaires cotées au Nasdaq, plusieurs milliers, financières comprises. Le Nasdaq 100 en est le cœur de grandes valeurs non financières. Comme les deux sont pondérés par la capitalisation, les mêmes géants les dominent et ils évoluent de concert : le Composite a perdu environ 78 % entre son record de mars 2000 et son creux d'octobre 2002, et n'a retrouvé ce record qu'en avril 2015.</p>
+
+<p>Quand un journal titre « le Nasdaq recule de 3 % », il parle en général du Composite. Quand un épargnant investit « dans le Nasdaq », il achète presque toujours un fonds Nasdaq 100. Pour comprendre plus largement comment les indices sont construits, lisez <%= link_to_article "stock-market-indexes-explained" %>.</p>
+
+<h2>Rendement du Nasdaq 100 sur 1 à 30 ans, comparé au S&amp;P 500</h2>
+
+<p>Le tableau ci-dessous donne le rendement annualisé (le taux annuel constant qui produirait le même résultat) et la variation totale du Nasdaq 100 et de l'indice de prix du S&amp;P 500, jusqu'à la dernière clôture. Ce sont deux indices de prix, hors dividendes : la comparaison se fait donc à armes égales.</p>
+
+<%= article_trailing_returns "^NDX", "^GSPC", years: [1, 3, 5, 10, 20, 30] %>
+
+<p>Sur la plupart des durées, le Nasdaq 100 l'emporte, souvent de plusieurs points par an, et cet écart se capitalise en résultats finaux très différents sur vingt ou trente ans. Trois nuances s'imposent toutefois :</p>
+
+<ol>
+  <li><strong>Le point de départ change tout.</strong> Une période qui commence début 2000 n'a rien à voir avec une période qui commence en 2003 ou en 2009, et les rendements glissants bougent à mesure que la fenêtre avance.</li>
+  <li><strong>Les dividendes avantagent un peu le S&amp;P 500.</strong> Le Nasdaq 100 distribue moins ; une comparaison dividendes réinvestis réduit légèrement l'écart, sans l'inverser sur les longues périodes.</li>
+  <li><strong>Les gagnants n'étaient pas connus d'avance.</strong> La surperformance vient d'une poignée de sociétés devenues les plus grandes du monde. Un indice sectoriel bâti sur la même idée à une autre époque aurait pu faire bien pire.</li>
+</ol>
+
+<div class="article-callout">
+  <p><strong>Et en euros ?</strong> Un épargnant français qui détient un ETF Nasdaq 100 coté en euros subit aussi les variations de l'euro face au dollar. Sur quelques années, l'effet de change peut ajouter ou retrancher plusieurs points de performance.</p>
+</div>
+
+<h2>Performance annuelle du Nasdaq 100 depuis 1986</h2>
+
+<p>La grille ci-dessous indique la variation de prix du Nasdaq 100 pour chaque année civile depuis 1986, sa première année complète, ainsi que l'année en cours.</p>
+
+<%= article_calendar_returns "^NDX", from_year: 1986 %>
+
+<p>L'amplitude est spectaculaire. L'indice a pris environ 85 % en 1998 et 102 % en 1999, avant de perdre 37 %, 33 % et 38 % les trois années suivantes. Il a chuté d'environ 42 % en 2008 et de 33 % en 2022. Les bonnes années restent pourtant nettement plus nombreuses que les mauvaises, et plusieurs des meilleures, comme 2003, 2009 et 2023, ont suivi immédiatement les pires. Vendre après une année catastrophique a souvent signifié rater le rebond.</p>
+
+<h2>La bulle internet : 83 % de baisse et 15 ans d'attente</h2>
+
+<p>Aucun épisode ne résume mieux le Nasdaq 100 que 2000-2002. À la fin des années 1990, les investisseurs se sont arraché les valeurs internet, télécoms et logiciels sur la promesse d'une croissance sans fin, souvent pour des sociétés peu ou pas rentables. L'indice a clôturé à un record d'environ 4 705 points le 27 mars 2000.</p>
+
+<p>La suite n'a pas été un krach d'une journée mais une lente descente. Hausse des taux, modèles économiques qui s'effondrent, scandales comptables : l'indice est tombé à environ 805 points le 7 octobre 2002, soit une perte d'environ 83 %. Un investissement de 10 000 dollars au sommet ne valait plus qu'environ 1 700 dollars.</p>
+
+<div class="article-callout">
+  <p><strong>L'arithmétique d'une chute profonde.</strong> Après une baisse de 83 %, il faut une hausse de près de 500 % pour revenir à l'équilibre. Le Nasdaq 100 n'a clôturé au-dessus de son record de mars 2000 que le 3 novembre 2015, plus de 15 ans et demi plus tard.</p>
+</div>
+
+<p>Cette longue attente est le meilleur argument contre l'idée que les rendements passés du Nasdaq 100 seraient une promesse. Ceux qui ont investi régulièrement pendant les années 2000, plutôt qu'en une fois au sommet, s'en sont bien mieux sortis, car ils ont continué d'acheter à bas prix. Le simulateur permet de le vérifier.</p>
+
+<p class="article-cta"><%= link_to "Simuler un investissement mensuel dans le Nasdaq 100 depuis 2000", article_simulation_path("^NDX", amount: 200, start_date: "2000-03-01", compare_with: "^GSPC"), class: "btn btn-primary" %></p>
+
+<h2>Tous les marchés baissiers du Nasdaq 100 depuis 1985</h2>
+
+<p>Le tableau ci-dessous recense chaque baisse d'au moins 20 % depuis un record de clôture, depuis le début de l'historique en 1985, avec la date du creux et le premier jour où l'indice a retrouvé son ancien sommet.</p>
+
+<%= article_drawdowns "^NDX", since: "1985-10-01", threshold: 20 %>
+
+<p>Deux épisodes n'y figurent pas comme lignes distinctes, parce qu'ils se sont produits alors que l'indice n'avait pas encore retrouvé son record de 2000 :</p>
+
+<ul>
+  <li><strong>La crise financière de 2008.</strong> Entre son plus haut du 31 octobre 2007 et son plus bas du 20 novembre 2008, le Nasdaq 100 a perdu environ 54 %, un peu moins que les 57 % du S&amp;P 500 sur son propre marché baissier de 2007-2009.</li>
+  <li><strong>La phase 2001-2002 de la bulle internet</strong>, incluse dans l'unique épisode de 83 % du tableau.</li>
+</ul>
+
+<p>Le dernier marché baissier complet a couru du record du 19 novembre 2021 au creux du 28 décembre 2022 : environ 36 % de baisse, l'inflation et la remontée rapide des taux frappant d'abord la valorisation des valeurs de croissance. Le record était retrouvé dès le 15 décembre 2023. Le S&amp;P 500 avait perdu environ 25 % en 2022. Pour comparer ces chutes à travers les marchés et les décennies, lisez <%= link_to_article "stock-market-crashes-history" %>.</p>
+
+<h2>Pourquoi le Nasdaq 100 est-il si concentré sur la tech ?</h2>
+
+<p>Officiellement, ce n'est pas un indice technologique, mais ses règles le poussent dans cette direction. L'exclusion des financières retire le secteur qui pèse le plus dans beaucoup d'autres indices. Le Nasdaq est depuis longtemps la place de cotation préférée des entreprises technologiques. Et la pondération par la capitalisation donne le plus de poids à ceux qui ont le plus grandi : ces dernières décennies, <%= link_to_instrument "AAPL", "Apple" %>, <%= link_to_instrument "MSFT", "Microsoft" %>, <%= link_to_instrument "NVDA", "Nvidia" %>, <%= link_to_instrument "AMZN", "Amazon" %> et quelques autres plateformes.</p>
+
+<p>Résultat : les dix premières lignes ont récemment représenté environ la moitié de l'indice. C'est à double tranchant :</p>
+
+<ul>
+  <li><strong>Côté pile :</strong> vous détenez, en plus forte dose que dans le S&amp;P 500, les sociétés qui ont tiré l'essentiel de la croissance du marché américain.</li>
+  <li><strong>Côté face :</strong> une poignée d'entreprises, exposées aux mêmes risques de taux, de réglementation et de concurrence, décide de l'essentiel de votre performance. Quand les valeurs de croissance passent de mode, comme en 2000 et en 2022, tout l'indice chute ensemble.</li>
+</ul>
+
+<p>Le S&amp;P 500 et le MSCI World contiennent déjà ces géants : détenir en plus un ETF Nasdaq 100, c'est les acheter deux fois. Vérifiez ce chevauchement avant de l'ajouter à un ETF monde, et lisez <%= link_to_article "asset-allocation-diversification" %> sur le lien entre concentration et risque.</p>
+
+<h2>Comment investir dans le Nasdaq 100 depuis la France ?</h2>
+
+<p>On n'achète pas un indice : on achète un fonds qui le réplique. Plusieurs options existent selon l'enveloppe.</p>
+
+<ul>
+  <li><strong>Sur un compte-titres</strong>, les ETF UCITS à réplication physique, qui détiennent réellement les actions du Nasdaq 100, comme l'<%= link_to_instrument "EQQQ.L", "Invesco EQQQ Nasdaq-100 UCITS ETF (EQQQ.L)" %>, coté à Londres et aussi disponible sur d'autres places européennes.</li>
+  <li><strong>Dans un PEA</strong>, des ETF Nasdaq 100 dits <strong>synthétiques</strong> sont éligibles : ils détiennent un panier d'actions européennes et reçoivent la performance du Nasdaq 100 grâce à un contrat d'échange (swap) avec une banque. C'est la solution pour profiter de la fiscalité du PEA sur un indice américain, au prix d'un risque de contrepartie encadré par la réglementation.</li>
+  <li><strong>Aux États-Unis</strong>, le fonds de référence est l'<%= link_to_instrument "QQQ", "Invesco QQQ Trust (QQQ)" %>, lancé en mars 1999 ; un particulier résidant en France n'y a généralement pas accès, faute de document d'information clé (DIC) en français.</li>
+</ul>
+
+<p>Les frais courants de ces ETF tournent en général autour de 0,2 % à 0,3 % par an ; vérifiez-les dans le DIC du fonds. Un ETF Nasdaq 100 se justifie si vous voulez délibérément surpondérer les grandes valeurs de croissance et pouvez supporter des baisses de 35 % à 80 %. Ce n'est pas un bon socle de portefeuille : pas de financières, peu de petites sociétés, aucune diversification géographique. Les versions à effet de levier (x2, x3 au quotidien) peuvent perdre presque tout lors d'une baisse comme celle de 2000 ou de 2022. Si vous débutez, commencez par <%= link_to_article "what-is-an-etf" %>.</p>
+
+<p>Pour comparer le Nasdaq 100 et le S&amp;P 500 sur la période de votre choix, ouvrez le <%= link_to_instrument "^NDX", "graphique du Nasdaq 100" %> et ajoutez le S&amp;P 500 en comparaison. Pour l'historique du marché américain dans son ensemble, voyez <%= link_to_article "sp-500-historical-returns" %>.</p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Quel est le rendement moyen du Nasdaq 100 par an ?</h3>
+<p>Tout dépend de la période. Sur 20 et 30 ans, l'indice de prix a progressé à un rythme annuel à deux chiffres, devant le S&amp;P 500 ; le tableau des rendements glissants donne les chiffres exacts jusqu'à la dernière clôture.</p>
+
+<h3>Combien de temps le Nasdaq a-t-il mis à se remettre de la bulle internet ?</h3>
+<p>Le Nasdaq 100 a culminé le 27 mars 2000 et n'a clôturé au-dessus de ce niveau que le 3 novembre 2015, plus de 15 ans après. Le Nasdaq Composite a retrouvé son record de mars 2000 en avril 2015.</p>
+
+<h3>Le Nasdaq 100 est-il plus risqué que le S&amp;P 500 ?</h3>
+<p>Oui, historiquement. Il compte moins de sociétés, concentrées sur un grand secteur, et ses pires chutes ont été bien plus profondes : environ 83 % en 2000-2002 contre 49 % pour le S&amp;P 500, environ 36 % en 2022 contre 25 %. Il a en revanche moins baissé que le S&amp;P 500 lors du krach du Covid en 2020, environ 28 % contre environ 34 %, et un peu moins en 2007-2009.</p>
+
+<h3>Peut-on mettre le Nasdaq 100 dans un PEA ?</h3>
+<p>Oui, via des ETF synthétiques éligibles au PEA, qui répliquent l'indice par un swap tout en détenant des actions européennes. Les règles d'éligibilité et de fiscalité du PEA sont détaillées sur impots.gouv.fr.</p>

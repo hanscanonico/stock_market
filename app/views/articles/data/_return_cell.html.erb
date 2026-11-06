@@ -1,0 +1,6 @@
+<% if cell %>
+  <span class="article-figure <%= article_change_class(cell.annualized) %>"><%= article_percent(cell.annualized) %></span>
+  <span class="article-figure-sub"><%= t("articles.data.trailing_returns.total", value: article_percent(cell.total, precision: 0)) %></span>
+<% else %>
+  <span class="article-figure-missing">—</span>
+<% end %>

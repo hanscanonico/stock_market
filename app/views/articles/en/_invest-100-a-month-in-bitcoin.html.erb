@@ -1,0 +1,98 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>Even $100 a month started at the December 2017 peak was worth about 2.7 times the money invested by November 2020, when Bitcoin regained that record; the live table below shows where each plan stands today.</li>
+    <li>The path was brutal: a plan started at the December 2017 peak was worth about $500 against $1,200 invested a year later, a loss of roughly 58%.</li>
+    <li>Bitcoin has fallen more than 75% from a record high twice since 2017, and more than 50% again after its October 2025 record.</li>
+    <li>From 2015 to 2025 Bitcoin's daily price swings were nearly four times as large as those of the S&amp;P 500, measured by annualized volatility.</li>
+    <li>Exchange spreads and fees can take a noticeably larger bite out of small monthly crypto purchases than out of index fund purchases.</li>
+  </ul>
+</div>
+
+<p>What if you had invested <strong>$100 a month in Bitcoin</strong>? The short answer: from almost any start date in its history, including the two worst ones, monthly buying eventually came out well ahead of the money invested. The longer answer is that you would have needed to keep buying through declines of more than 75%, during which your account showed losses for years.</p>
+
+<p>The tables on this page are computed from VantageLedger's daily closing prices and refresh as new data arrives, so the figures are current to the date shown under each one. They use US dollars and the same engine as the simulator: $100 invested on the same day of each month, held to the latest close, before fees and taxes.</p>
+
+<h2>What $100 a month in Bitcoin became</h2>
+
+<p>The table below starts the plan on four dates: January 2015, early in Bitcoin's traded history; December 16, 2017, the record close of the first great bubble; January 2020, just before the pandemic; and November 8, 2021, the record close of the second bubble.</p>
+
+<%= article_dca_scenarios "BTC-USD", amount: 100, start_dates: %w[2015-01-01 2017-12-16 2020-01-01 2021-11-08] %>
+
+<p>Two things stand out. The earliest start dwarfs the others, because the first years bought Bitcoin at a few hundred dollars. And even the two peak starts, the worst moments anyone could have picked, were well ahead of the money invested by the time Bitcoin regained each old record: about $9,700 for $3,600 invested in November 2020, and about $6,800 for $2,800 in March 2024. Monthly buying kept accumulating coins through the crashes in between.</p>
+
+<h2>How does that compare with the S&amp;P 500?</h2>
+
+<p>Here is the same plan, same dates, in the S&amp;P 500 total-return index (<%= link_to_instrument "^SP500TR", "^SP500TR" %>, dividends reinvested):</p>
+
+<%= article_dca_scenarios "^SP500TR", amount: 100, start_dates: %w[2015-01-01 2017-12-16 2020-01-01 2021-11-08] %>
+
+<p>Compare the two tables row by row. In October 2026, Bitcoin's plans were ahead from every one of these start dates, by a wide margin for the earliest ones, but with an asset this volatile the gap can change sharply within months. That is the historical record, not a forecast. The comparison also hides the difference that matters most for a real investor: how it felt along the way. The S&amp;P 500's worst decline in this period was about 34% in early 2020, recovered within months. Bitcoin's declines were more than twice as deep and lasted years. For the index's long-run record, see <%= link_to_article "sp-500-historical-returns" %>.</p>
+
+<p class="article-cta"><%= link_to "Compare Bitcoin and the S&P 500 in the simulator", article_simulation_path("BTC-USD", amount: 100, start_date: "2017-12-16", compare_with: "^SP500TR"), class: "btn btn-primary" %></p>
+
+<h2>The crashes you would have lived through</h2>
+
+<p>The table below lists every decline of 50% or more in <%= link_to_instrument "BTC-USD", "Bitcoin" %> since September 2014, measured from a record close to the lowest close that followed, with the date the old record was regained.</p>
+
+<%= article_drawdowns "BTC-USD", since: "2014-09-17", threshold: 50 %>
+
+<ul>
+  <li><strong>2017–2018:</strong> from about $19,500 on December 16, 2017 to about $3,200 on December 15, 2018, a fall of roughly 83%. The old record was regained only in late November 2020.</li>
+  <li><strong>2021–2022:</strong> from about $67,600 on November 8, 2021 to about $15,800 on November 21, 2022, roughly 77%, regained in March 2024.</li>
+  <li><strong>2025–2026:</strong> after a record close of about $124,800 on October 6, 2025, Bitcoin was more than 50% lower by June 2026.</li>
+</ul>
+
+<p>The S&amp;P 500's deepest fall in the modern era, in 2007–09, was about 57%. Bitcoin has had larger declines repeatedly within a decade. Other crypto assets have been worse: <%= link_to_instrument "ETH-USD", "Ethereum" %> fell about 94% from its January 2018 high to its December 2018 low.</p>
+
+<h3>What a monthly plan looked like during the crashes</h3>
+
+<p>Monthly buying softens a crash, but it does not prevent losses. Starting $100 a month at the December 2017 peak, you would have invested $1,200 by December 2018, worth about $500, a 58% loss. The account dipped below the amount invested again during the March 2020 sell-off and only stayed above it from spring 2020.</p>
+
+<p>Starting at the November 2021 peak was similar: at the mid-June 2022 low, the $800 invested was worth about $370, a 54% loss, and the account was still dipping below the money put in as late as October 2023, almost two years in.</p>
+
+<h2>Volatility and the reality of a -75% portfolio</h2>
+
+<p>Volatility measures how widely prices swing. From 2015 to 2025, Bitcoin's annualized volatility of daily returns was about 67%, against about 18% for the S&amp;P 500 total-return index (each annualized over its own trading days: every day for Bitcoin, about 252 a year for the index). Over the same years, Bitcoin moved 5% or more in a single day 485 times, almost once a week on average; the index did so 13 times.</p>
+
+<p>Numbers like "-77%" are easy to read and hard to live through. On a plan that grew to $20,000, it means watching more than $15,000 disappear in about a year, while headlines declare the asset dead. Many buyers did not hold: they stopped their monthly purchases, or sold near the bottom. The backtests above assume an investor who never missed a month. If you are unsure you would be that person, the backtest result does not apply to you.</p>
+
+<div class="article-callout">
+  <p><strong>Past returns are not a model for future ones.</strong> Bitcoin's early gains came while it grew from a niche experiment into a widely traded asset. That kind of growth cannot repeat from a much larger base, and there is no cash flow or earnings stream that anchors its price.</p>
+</div>
+
+<h2>How much of a portfolio is reasonable for Bitcoin?</h2>
+
+<p>There is no right answer, only trade-offs. One way to frame it is a "core and satellite" split: a diversified core, such as a broad stock index fund, holds most of the money, and a small satellite holds speculative assets. As an illustration, a 5% satellite in Bitcoin that falls 80% costs the whole portfolio 4%, painful but survivable. The same crash with 30% in Bitcoin costs 24%.</p>
+
+<p>Size the position so that losing most of it would not change your plans, and decide in advance whether you will rebalance when it grows. For a primer on how crypto works and its specific risks, read <%= link_to_article "cryptocurrency-for-beginners" %>. To understand the four-year supply cycle often linked to Bitcoin's booms and busts, see <%= link_to_article "bitcoin-halving" %>.</p>
+
+<h2>Fees, spreads and taxes</h2>
+
+<p>The backtests ignore costs, and with small monthly purchases costs matter:</p>
+
+<ul>
+  <li><strong>Spreads and fees.</strong> The simple "buy" button in many apps combines a fee with a spread, the gap between the buying and selling price. Together they can reach 1% to 2% of each purchase, far more than an index ETF bought commission-free. Using a platform's order book or a dedicated recurring-buy feature with published low fees usually costs less. Check the fee schedule before automating.</li>
+  <li><strong>Custody.</strong> Coins left on an exchange depend on that exchange staying solvent and secure, and exchange failures have happened. Self-custody removes that risk but adds the risk of losing your keys.</li>
+  <li><strong>Taxes.</strong> In the US, the IRS treats cryptocurrency as property: selling it, swapping it for another coin or spending it can trigger a capital gain or loss, and each monthly purchase has its own cost basis to track. Rules and reporting requirements change; check the IRS guidance or a tax professional.</li>
+</ul>
+
+<p>If you want exposure through a regular brokerage account, spot Bitcoin ETFs have traded in the US since January 2024, with annual fees to compare like any other fund.</p>
+
+<h2>Run your own Bitcoin backtest</h2>
+
+<p>The simulator lets you change the amount, the start date and the frequency, and compare Bitcoin with any other asset on the same plan. Visitors get five simulations a day, and a free account removes the limit. You can also browse <%= link_to "all crypto assets", instruments_path(category: "crypto") %> with their full daily price history, or read <%= link_to_article "dollar-cost-averaging" %> for the mechanics of monthly investing.</p>
+
+<h2>FAQ</h2>
+
+<h3>How much would I have if I invested $100 a month in Bitcoin?</h3>
+<p>It depends heavily on the start date. The live table near the top of this page shows the current value for starts in 2015, at the December 2017 and November 2021 peaks, and in 2020. Each of those plans spent months below the money invested, and the two peak starts spent years, before moving well ahead of it.</p>
+
+<h3>Is dollar-cost averaging into Bitcoin a good idea?</h3>
+<p>It removes the impossible task of timing entries and has historically recovered from even the worst start dates. It does not reduce the asset's risk: a plan can still sit 50% or more below the money invested for a year or longer.</p>
+
+<h3>What is the worst time to have started buying Bitcoin?</h3>
+<p>The December 2017 and November 2021 record highs, each followed by a fall of roughly 80%. Monthly plans started on those dates were deeply negative within a year and needed about two years or more to stay above the money put in.</p>
+
+<h3>Should I invest in Bitcoin or the S&amp;P 500?</h3>
+<p>They are different bets. The S&amp;P 500 owns the profits of hundreds of companies; Bitcoin's price depends only on demand. Many investors who hold Bitcoin keep it as a small satellite next to a diversified core rather than as a replacement.</p>

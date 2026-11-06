@@ -1,0 +1,165 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>L'ADX (Average Directional Index) mesure la force d'une tendance sur une échelle de 0 à 100, pas son sens. Le sens se lit en comparant les lignes +DI et −DI.</li>
+    <li>Sous 20, le marché est généralement sans tendance ; au-dessus de 25, il est en tendance ; au-dessus de 40, la tendance est forte. Ce sont des conventions de praticiens, pas des lois.</li>
+    <li>L'ADX est en retard. Lors de la baisse du S&amp;P 500 début 2026, l'ADX 14 n'a franchi 25 qu'après un recul d'environ 5 % depuis le sommet de janvier, et il a culminé à 41 le jour même du point bas.</li>
+    <li>L'ADX sert surtout de filtre : outils de suivi de tendance quand il est élevé et en hausse, oscillateurs quand il est bas.</li>
+  </ul>
+</div>
+
+<p>L'<strong>indicateur ADX</strong> dit si un marché est en tendance et avec quelle force, sans préciser dans quel sens. Il évolue entre 0 et 100 : un ADX faible signale des cours qui oscillent sans direction, un ADX élevé des cours qui avancent obstinément dans un sens, à la hausse comme à la baisse. Il est accompagné de deux lignes, le <strong>+DI</strong> et le <strong>−DI</strong>, qui indiquent si les acheteurs ou les vendeurs ont la main.</p>
+
+<p>J. Welles Wilder Jr. a publié ce système en 1978, dans le livre qui a aussi introduit le RSI et l'ATR. Son principal usage aujourd'hui est celui d'un garde-fou : avant d'appliquer une stratégie de suivi de tendance ou de retour à la moyenne, vérifier que le marché a réellement une tendance.</p>
+
+<h2>Comment se calcule l'ADX ?</h2>
+
+<p>L'ADX se construit en quatre étapes à partir des plus hauts, plus bas et clôtures quotidiens. Le calcul paraît lourd, mais chaque étape repose sur une idée simple.</p>
+
+<h3>1. Le mouvement directionnel (+DM et −DM)</h3>
+
+<p>On compare la séance du jour à celle de la veille. Le <strong>mouvement haussier</strong> est le plus haut du jour moins le plus haut de la veille ; le <strong>mouvement baissier</strong>, le plus bas de la veille moins le plus bas du jour.</p>
+
+<ul>
+  <li>Le +DM vaut le mouvement haussier s'il est positif et supérieur au mouvement baissier ; sinon 0.</li>
+  <li>Le −DM vaut le mouvement baissier s'il est positif et supérieur au mouvement haussier ; sinon 0.</li>
+</ul>
+
+<p>Un seul des deux peut être non nul un jour donné. Une séance incluse dans la précédente (plus haut inférieur et plus bas supérieur à ceux de la veille) donne zéro aux deux.</p>
+
+<h3>2. Les indicateurs directionnels (+DI et −DI)</h3>
+
+<p>On lisse le +DM, le −DM et le true range sur 14 séances avec la méthode de Wilder (chaque nouvelle séance pèse 1/14), puis on divise :</p>
+
+<p class="article-formula">+DI = 100 × +DM lissé ÷ True range lissé &nbsp;&nbsp; −DI = 100 × −DM lissé ÷ True range lissé</p>
+
+<p>Le true range lissé n'est autre que l'<%= link_to_article "average-true-range-atr", "ATR" %>. Le +DI représente donc la part de la volatilité récente due aux poussées haussières, et le −DI celle due aux poussées baissières.</p>
+
+<h3>3. L'indice directionnel (DX)</h3>
+
+<p class="article-formula">DX = 100 × |+DI − −DI| ÷ (+DI + −DI)</p>
+
+<p>Quand une ligne domine nettement l'autre, le DX est élevé ; quand elles sont proches, il tend vers zéro. À cause de la valeur absolue, une forte baisse et une forte hausse produisent toutes deux un DX élevé.</p>
+
+<h3>4. L'ADX</h3>
+
+<p>L'ADX est le DX lissé sur 14 séances, toujours selon Wilder. Avec deux couches de lissage sur 14 séances, la première valeur de l'ADX demande environ 27 séances de données, et la courbe réagit lentement. VantageLedger trace l'ADX 14 avec le +DI et le −DI dans un panneau sous le graphique, calculés exactement ainsi.</p>
+
+<h2>Lire l'ADX : les seuils de 20, 25 et 40</h2>
+
+<p>On lit l'ADX par grandes zones. Ce sont des conventions qui se sont construites autour des travaux de Wilder, pas des seuils au sens précis.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">ADX</th>
+        <th scope="col">Lecture habituelle</th>
+        <th scope="col">Outils adaptés</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Sous 20</th>
+        <td>Pas de tendance, marché en range</td>
+        <td>Oscillateurs : RSI, stochastique, retours dans les bandes de Bollinger</td>
+      </tr>
+      <tr>
+        <th scope="row">De 20 à 25</th>
+        <td>Zone grise : une tendance naît ou s'éteint</td>
+        <td>Attendre une confirmation</td>
+      </tr>
+      <tr>
+        <th scope="row">De 25 à 40</th>
+        <td>Marché en tendance</td>
+        <td>Moyennes mobiles, cassures, stops suiveurs</td>
+      </tr>
+      <tr>
+        <th scope="row">Au-dessus de 40</th>
+        <td>Tendance forte, parfois à bout de souffle</td>
+        <td>Outils de tendance, en se méfiant des entrées tardives</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Deux éléments comptent plus que le niveau exact. D'abord la <strong>pente</strong> : un ADX qui monte signale une tendance qui se renforce, un ADX qui baisse une tendance qui s'affaiblit. Ensuite, l'échelle n'est pas linéaire en pratique : les valeurs au-dessus de 50 sont rares sur les grands indices et apparaissent surtout sur des actions en plein emballement.</p>
+
+<h2>Exemple chiffré : le S&amp;P 500 début 2026</h2>
+
+<p>Les données quotidiennes de VantageLedger pour le <%= link_to_instrument "^GSPC", "S&P 500" %> montrent tout le cycle de vie de l'ADX en quelques mois.</p>
+
+<ol>
+  <li><strong>Un départ calme.</strong> L'indice a clôturé à un sommet d'environ 6 979 points le 27 janvier 2026. Le 10 février, l'ADX 14 valait 10,8, avec un +DI et un −DI à égalité à 22,9 : aucune tendance.</li>
+  <li><strong>La tendance apparaît.</strong> À mesure que l'indice glissait, le −DI est passé au-dessus du +DI et l'ADX a commencé à monter. Il a franchi 20 le 9 mars et 25 le 13 mars, l'indice clôturant alors à 6 632 points, déjà environ 5 % sous son sommet.</li>
+  <li><strong>Force maximale au point bas.</strong> L'indice a touché son plus bas en clôture le 30 mars, à 6 344 points, soit une baisse d'environ 9 % depuis janvier. Le même jour, l'ADX atteignait son maximum de l'épisode, 41,4, avec un −DI à 43,3 et un +DI à 10,7.</li>
+  <li><strong>Le retournement.</strong> L'indice a rebondi, mais l'ADX est resté proche de 40 pendant encore une semaine, car il mesurait toujours la tendance baissière. Le +DI est repassé au-dessus du −DI le 13 avril, l'indice étant à 6 886 points, environ 8,6 % au-dessus du plus bas. L'ADX était retombé vers 30.</li>
+  <li><strong>La nouvelle tendance haussière.</strong> L'ADX a continué de baisser pendant que l'indice montait, jusqu'à environ 23 début mai, le temps que les lignes DI s'écartent de nouveau. Il est repassé au-dessus de 25 le 8 mai, à 7 399 points, et a atteint environ 30 le 1er juin, l'indice frôlant 7 600 points.</li>
+</ol>
+
+<p>L'ADX n'a pas « échoué » : il a fait exactement ce pour quoi il est conçu, confirmer une tendance une fois qu'elle existe. Mais qui attendait de lui qu'il annonce les retournements a été déçu deux fois : il a confirmé la baisse à mi-parcours, et il a culminé au point bas.</p>
+
+<p>Le <%= link_to_instrument "^FCHI", "CAC 40" %> a connu un scénario comparable à l'automne 2026. Il est passé d'environ 8 726 points le 10 août à 7 730 points le 8 octobre, soit une baisse de plus de 11 %, et son ADX est monté d'environ 20 fin août à 47 le 9 octobre, au lendemain du plus bas. Le 23 octobre, l'ADX restait au-dessus de 36 avec le −DI nettement au-dessus du +DI, mais il baissait déjà.</p>
+
+<h2>Utiliser l'ADX comme filtre de tendance</h2>
+
+<p>La façon la plus fiable d'utiliser l'ADX n'est pas d'en faire un signal, mais un commutateur entre deux stratégies.</p>
+
+<ul>
+  <li><strong>ADX au-dessus de 25 et en hausse :</strong> feu vert pour les règles de suivi de tendance. Acheter les replis dans le sens du DI dominant, suivre les croisements de <%= link_to_article "moving-averages-sma-vs-ema", "moyennes mobiles" %>, laisser respirer les positions avec des stops suiveurs.</li>
+  <li><strong>ADX sous 20 :</strong> les règles de tendance multiplient les faux départs. C'est le terrain des oscillateurs comme le RSI ou le stochastique, qui achètent en bas de range et vendent en haut.</li>
+  <li><strong>ADX entre 20 et 25, ou en repli depuis un niveau élevé :</strong> la tendance est incertaine. Beaucoup de traders resserrent leurs stops ou réduisent leur taille plutôt que d'ouvrir de nouvelles positions de tendance.</li>
+</ul>
+
+<p>Ce filtre peut s'appliquer à tout le marché : le screener liste les actifs dont l'ADX dépasse 25, et une alerte sur indicateur vous prévient par e-mail le jour où l'ADX d'un titre précis franchit le seuil de votre choix.</p>
+
+<p class="article-cta"><%= link_to "Trouver les actifs en tendance", screeners_path, class: "btn btn-primary" %></p>
+
+<h2>Les croisements du +DI et du −DI</h2>
+
+<p>Le signal d'entrée d'origine de Wilder était le croisement des deux lignes directionnelles : un <strong>+DI qui passe au-dessus du −DI</strong> est haussier, un <strong>−DI qui passe au-dessus du +DI</strong> est baissier.</p>
+
+<p>Seuls, ces croisements sont bruités. Dans un marché sans tendance, les deux lignes s'entrelacent toutes les quelques séances. C'est là que l'ADX justifie sa place : un croisement avec un ADX au-dessus de 20–25 est traditionnellement jugé plus significatif qu'avec un ADX à 12. Entre fin septembre et fin octobre 2026, par exemple, les lignes DI du S&amp;P 500 se sont croisées trois fois pendant que l'ADX restait entre 9 et 15, et l'indice n'est allé nulle part.</p>
+
+<h2>Les pièges : retard, ADX en baisse dans une hausse, et autres</h2>
+
+<h3>Le retard</h3>
+
+<p>Deux couches de lissage de Wilder rendent l'ADX lent. Quand il confirme une tendance, une partie du mouvement est déjà faite, comme le montre l'exemple de début 2026.</p>
+
+<h3>Un ADX qui baisse alors que la tendance continue</h3>
+
+<p>On lit souvent un ADX en baisse comme « la tendance se termine ». Il signifie seulement que la tendance est moins unilatérale. <%= link_to_instrument "NVDA", "Nvidia" %> l'illustre bien. En cours ajustés des divisions d'actions et des dividendes, le titre est passé d'environ 48 $ le 2 janvier 2024 à environ 74 $ le 14 février, et l'ADX 14 de 15,6 à 55,8. Dans les deux semaines suivantes, l'ADX est retombé vers 48, alors que le titre montait encore à 79 $ le 29 février, puis à environ 93 $ le 7 mars. Une pause dans une tendance puissante fait baisser l'ADX sans que rien ne soit cassé.</p>
+
+<h3>L'aveuglement sur le sens</h3>
+
+<p>Un ADX élevé dans un marché qui chute décrit une forte tendance baissière, pas un signal d'achat. Lisez toujours l'ADX avec les lignes DI ou avec le cours.</p>
+
+<h3>Gaps et marchés peu liquides</h3>
+
+<p>L'ADX utilise les plus hauts et plus bas quotidiens : un gros gap ou un actif peu liquide et erratique peut fausser le true range et le mouvement directionnel.</p>
+
+<h2>ADX, Aroon ou Vortex ?</h2>
+
+<p>VantageLedger trace deux autres indicateurs de tendance qui abordent la même question différemment.</p>
+
+<ul>
+  <li><strong>L'Aroon</strong> (25 séances par défaut) mesure le nombre de séances écoulées depuis le plus haut et le plus bas de la période. Un Aroon Up proche de 100 signifie qu'un nouveau plus haut vient d'être inscrit. Il réagit plus vite que l'ADX, faute de lissage, mais il est plus heurté.</li>
+  <li><strong>Le Vortex</strong> (14 séances par défaut) compare la distance entre le plus haut du jour et le plus bas de la veille (VI+) à celle entre le plus bas du jour et le plus haut de la veille (VI−), rapportées au true range. Ses croisements ressemblent à ceux des DI.</li>
+</ul>
+
+<p>L'ADX reste celui qui sépare le plus nettement la force de la tendance de son sens. Pour une comparaison plus large, lisez <%= link_to_article "best-technical-indicators" %>, et pour un système qui réunit force, sens et supports sur un même graphique, voyez <%= link_to_article "ichimoku-cloud" %>.</p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Qu'est-ce qu'un bon niveau d'ADX ?</h3>
+<p>Au-dessus de 25, on considère généralement qu'il y a tendance ; au-dessus de 40, qu'elle est forte ; sous 20, que le marché est sans tendance. Le sens dépend de la ligne la plus haute entre +DI et −DI.</p>
+
+<h3>Un ADX élevé annonce-t-il une hausse ?</h3>
+<p>Non. L'ADX ne mesure que la force de la tendance. Un ADX élevé avec un −DI au-dessus du +DI décrit une forte tendance baissière.</p>
+
+<h3>Quelle période choisir pour l'ADX ?</h3>
+<p>Les 14 séances de Wilder sont le standard, et c'est ce que VantageLedger trace par défaut. Une période plus longue rend la courbe plus lisse et plus lente ; une plus courte, plus rapide et plus bruitée.</p>
+
+<h3>Pourquoi l'ADX baisse-t-il alors que l'action monte encore ?</h3>
+<p>Parce que la tendance est devenue moins unilatérale, souvent pendant une pause ou une phase de consolidation. Un ADX en baisse est un avertissement à surveiller, pas la preuve que la tendance est terminée.</p>

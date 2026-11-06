@@ -1,0 +1,151 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>A stock market index is a single number that tracks the combined value of a defined basket of stocks, so investors can measure "the market" and buy funds that copy it.</li>
+    <li>The Dow Jones Industrial Average is price-weighted, so a 10% rise in a $500 member moves it ten times more than a 10% rise in a $50 member; the S&amp;P 500 and Nasdaq indexes are weighted by market value.</li>
+    <li>Headline indexes such as the S&amp;P 500 ignore dividends; total-return versions reinvest them and have grown by roughly two percentage points a year more over long periods.</li>
+    <li>Germany's DAX is a total-return index while France's CAC 40 is a price index, so comparing their headline returns directly flatters the DAX.</li>
+  </ul>
+</div>
+
+<p>A <strong>stock market index</strong> measures the performance of a group of stocks with one number. When the news says "the market rose 1% today", it usually means the S&amp;P 500 did. Indexes give investors a benchmark to judge their own results against, and they are the blueprint that index funds and ETFs copy.</p>
+
+<p>Every index answers three questions: which stocks are in it, how much each one counts, and whether dividends are included. The answers explain why the Dow, the S&amp;P 500 and the Nasdaq can move differently on the same day, and why their long-run returns differ.</p>
+
+<h2>What is a stock market index?</h2>
+
+<p>An index provider (S&amp;P Dow Jones Indices, Nasdaq, FTSE Russell, MSCI, Euronext, Deutsche Börse) publishes a rulebook that defines the members and their weights, then calculates the index level throughout each trading day. The level starts from an arbitrary base value, such as 100 or 1,000 on a chosen date, so the number itself means little; what matters is the percentage change.</p>
+
+<p>Membership rules vary. Some indexes are mechanical (the Russell 2000 takes companies by size rank), others use a committee with published criteria (the S&amp;P 500 and the Dow). Most are reviewed on a fixed schedule, with companies added or removed as they grow, shrink, merge or go private.</p>
+
+<p>You cannot buy an index itself. You buy a fund that holds its stocks, such as an S&amp;P 500 ETF. <%= link_to_article "what-is-an-etf" %> explains how those funds track their index.</p>
+
+<h2>Price-weighted vs cap-weighted vs equal-weight indexes</h2>
+
+<p>How much each stock counts is the biggest structural difference between indexes.</p>
+
+<h3>Price-weighted: the Dow</h3>
+
+<p>The <%= link_to_instrument "^DJI", "Dow Jones Industrial Average" %> adds up the share prices of its 30 members and divides by a number called the <strong>Dow divisor</strong>, which is adjusted after stock splits and member changes so the index does not jump. A stock with a high share price therefore has a large weight, regardless of the company's size.</p>
+
+<p>Take two hypothetical members. Company A trades at $500 with 100 million shares (a $50 billion company). Company B trades at $50 with 2 billion shares (a $100 billion company). In a price-weighted index, a 10% rise in A adds $50 to the sum of prices; the same 10% rise in B adds only $5. The smaller company moves the index ten times more. A stock split, which changes nothing about a business, cuts its weight in the Dow.</p>
+
+<p class="article-formula">Dow = Sum of the 30 share prices ÷ Dow divisor</p>
+
+<h3>Market-cap-weighted: the S&amp;P 500 and the Nasdaq</h3>
+
+<p>Most modern indexes weight each company by its <strong>market capitalization</strong>, the share price times the number of shares. In the example above, company B would count twice as much as company A, matching their real economic size. The <%= link_to_instrument "^GSPC", "S&P 500" %>, the Nasdaq indexes, the Russell indexes, the CAC 40 and the DAX all work this way.</p>
+
+<p class="article-formula">Weight of a stock = Its float-adjusted market cap ÷ Total float-adjusted market cap of the index</p>
+
+<p>Cap weighting has a consequence worth knowing: the biggest companies dominate. In recent years the ten largest companies have made up more than a third of the S&amp;P 500, so the index is less diversified than "500 stocks" suggests.</p>
+
+<h3>Float adjustment</h3>
+
+<p>Most cap-weighted indexes count only the <strong>free float</strong>: shares that are actually available to trade. Stakes held by founders, governments or parent companies are excluded. A company 60% owned by its founding family counts for less than its full market value, because index funds could not buy those shares anyway.</p>
+
+<h3>Equal-weight</h3>
+
+<p>An equal-weight index gives every member the same weight at each rebalancing, so the 500th company in the S&amp;P 500 Equal Weight Index counts as much as the first. It tilts toward smaller companies, trades more and costs more to track, and its returns can differ widely from the cap-weighted version in years when the largest stocks lead or lag.</p>
+
+<h2>Price index vs total-return index</h2>
+
+<p>A <strong>price index</strong> tracks only share prices. When a company pays a dividend, its share price drops by roughly that amount, and the price index records a small loss even though shareholders received cash. A <strong>total-return index</strong> assumes every dividend is reinvested, which is what an index fund holder actually earns, minus fees.</p>
+
+<p>The S&amp;P 500 is quoted as a price index (<%= link_to_instrument "^GSPC", "^GSPC" %>); its total-return version is <%= link_to_instrument "^SP500TR", "^SP500TR" %>. The gap between the two, about two percentage points a year over long periods, is visible in the first two columns of the table below. Comparing a fund's return with a price index flatters the fund; always compare with the total-return version.</p>
+
+<h2>The main US stock market indexes</h2>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Index</th>
+        <th scope="col">Members</th>
+        <th scope="col">Weighting</th>
+        <th scope="col">What it represents</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><%= link_to_instrument "^GSPC", "S&P 500" %></th>
+        <td>About 500</td>
+        <td>Float-adjusted market cap</td>
+        <td>Large US companies, about 80% of US market value</td>
+      </tr>
+      <tr>
+        <th scope="row"><%= link_to_instrument "^DJI", "Dow Jones Industrial Average" %></th>
+        <td>30</td>
+        <td>Share price</td>
+        <td>A small group of US blue chips; published since 1896</td>
+      </tr>
+      <tr>
+        <th scope="row"><%= link_to_instrument "^IXIC", "Nasdaq Composite" %></th>
+        <td>Thousands</td>
+        <td>Market cap</td>
+        <td>Nearly all stocks listed on the Nasdaq exchange, tech-heavy</td>
+      </tr>
+      <tr>
+        <th scope="row"><%= link_to_instrument "^NDX", "Nasdaq-100" %></th>
+        <td>About 100</td>
+        <td>Modified market cap</td>
+        <td>The largest non-financial companies listed on Nasdaq</td>
+      </tr>
+      <tr>
+        <th scope="row"><%= link_to_instrument "^RUT", "Russell 2000" %></th>
+        <td>About 2,000</td>
+        <td>Float-adjusted market cap</td>
+        <td>US small caps, the benchmark for smaller companies</td>
+      </tr>
+      <tr>
+        <th scope="row"><%= link_to_instrument "^W5000", "Wilshire 5000" %></th>
+        <td>Several thousand</td>
+        <td>Float-adjusted market cap</td>
+        <td>Essentially the whole US stock market</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Despite its name, the Wilshire 5000 now holds far fewer than 5,000 stocks, because the number of listed US companies has shrunk since it launched in the 1970s. The Nasdaq-100's "modified" weighting caps the largest members so that no single company dominates beyond set limits.</p>
+
+<p>The table below shows how these indexes have performed over the same periods, to the latest close. All are price indexes except ^SP500TR, which is included to show the value of dividends.</p>
+
+<%= article_trailing_returns "^GSPC", "^SP500TR", "^DJI", "^IXIC", "^NDX", "^RUT", years: [1, 5, 10, 20, 30] %>
+
+<p>The differences come from composition. The Nasdaq indexes are concentrated in technology, which has led the market for much of the past two decades but also crashed hardest when it fell: the Nasdaq-100 lost about 83% from its March 2000 peak to its October 2002 low. Small caps have lagged large caps over most of the windows shown. For year-by-year detail, see <%= link_to_article "sp-500-historical-returns" %> and <%= link_to_article "nasdaq-100-historical-returns" %>.</p>
+
+<h2>International indexes: CAC 40, DAX and global benchmarks</h2>
+
+<p>The <%= link_to_instrument "^FCHI", "CAC 40" %> tracks 40 of the largest companies listed on Euronext Paris, weighted by free-float market cap with a cap on any single member's weight. Germany's <%= link_to_instrument "^GDAXI", "DAX" %> tracks the 40 largest German companies on the Frankfurt exchange; it had 30 members until 2021.</p>
+
+<p>The two are not built the same way on one point that matters: the DAX is a <strong>performance (total-return) index</strong> that reinvests dividends, while the headline CAC 40 is a price index. The table below compares them in euros, but read it knowing the DAX column includes dividends and the CAC 40 column does not. <%= link_to_article "cac-40-historical-returns" %> explains how much dividends change the picture for French shares.</p>
+
+<%= article_trailing_returns "^FCHI", "^GDAXI", years: [1, 5, 10, 20, 30] %>
+
+<p>Global investors often use MSCI indexes instead. The MSCI World covers large and mid-sized companies across developed markets and is the benchmark behind many European ETFs; <%= link_to_article "msci-world-vs-sp-500" %> compares it with the S&amp;P 500.</p>
+
+<h2>Why indexes matter for investors</h2>
+
+<ul>
+  <li><strong>They are your benchmark.</strong> A fund or a portfolio of stocks should be judged against the total-return index of the market it invests in. If it trails over many years, an index fund would have done better.</li>
+  <li><strong>They are what index funds buy.</strong> The choice of index determines what you own: 500 large US companies, the whole US market, or a tech-heavy subset.</li>
+  <li><strong>They reveal concentration.</strong> Checking an index's top holdings shows how much of your money depends on a handful of companies.</li>
+  <li><strong>They frame market history.</strong> Bull markets, bear markets and crashes are usually defined by moves in a major index; <%= link_to_article "bull-vs-bear-market" %> explains the thresholds.</li>
+</ul>
+
+<p class="article-cta"><%= link_to "Browse stock market indexes", instruments_path(category: "index"), class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>What is the difference between the Dow and the S&amp;P 500?</h3>
+<p>The Dow holds 30 large US companies weighted by share price; the S&amp;P 500 holds about 500 weighted by market value. The S&amp;P 500 is the broader and more representative measure of the US market.</p>
+
+<h3>Is the Nasdaq the same as the Nasdaq-100?</h3>
+<p>No. The Nasdaq Composite includes nearly all stocks listed on the Nasdaq exchange, while the Nasdaq-100 holds only the 100 largest non-financial ones. Funds such as QQQ track the Nasdaq-100.</p>
+
+<h3>Do stock indexes include dividends?</h3>
+<p>Most headline US indexes, and the CAC 40, do not: they are price indexes. Total-return versions such as ^SP500TR reinvest dividends, and Germany's DAX is calculated that way by default.</p>
+
+<h3>Can I invest directly in an index?</h3>
+<p>Not directly, but index funds and ETFs hold the index's stocks in the same proportions, so they deliver its total return minus a small fee.</p>

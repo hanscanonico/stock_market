@@ -1,0 +1,203 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>L'ATR (Average True Range) mesure l'amplitude typique d'une séance, en dollars, en euros ou en points, écarts d'ouverture compris. Il ne dit rien de la direction.</li>
+    <li>VantageLedger applique la méthode d'origine de Wilder : un ATR sur 14 séances, où chaque nouvelle valeur vaut (13 × ATR précédent + true range du jour) ÷ 14.</li>
+    <li>Pour comparer des actifs, on divise l'ATR par le cours. Le 23 octobre 2026, l'ATR 14 représentait environ 0,95 % du cours pour le S&amp;P 500, 1,8 % pour Apple et 3,4 % pour Tesla.</li>
+    <li>Un stop placé à 2 ou 3 ATR s'adapte au bruit normal de chaque actif, et dimensionner la position pour que cette distance corresponde à une part fixe du capital maintient un risque constant d'une opération à l'autre.</li>
+  </ul>
+</div>
+
+<p>L'<strong>ATR</strong>, ou <em>Average True Range</em> (« amplitude vraie moyenne »), est la façon standard de mesurer la volatilité dans l'unité que l'on négocie : des dollars ou des euros par action, des points sur un indice. Un ATR de 6 $ signifie que le titre a récemment parcouru environ 6 $ d'un extrême à l'autre de la séance, écarts d'ouverture compris. Les traders s'en servent pour placer des stops adaptés à l'actif, dimensionner leurs positions et comparer la nervosité de différents marchés.</p>
+
+<p>J. Welles Wilder Jr. a présenté l'ATR en 1978 dans son livre <em>New Concepts in Technical Trading Systems</em>, celui-là même qui a introduit le RSI, l'ADX et le Parabolic SAR. Il l'a conçu pour les contrats à terme sur matières premières, où les écarts d'une séance à l'autre rendaient trompeuse la simple différence entre plus haut et plus bas.</p>
+
+<h2>Qu'est-ce que le true range ?</h2>
+
+<p>L'amplitude du jour (plus haut moins plus bas) ignore les gaps. Si une action clôture à 100 $, ouvre le lendemain à 110 $ et évolue entre 109 et 111 $, l'amplitude du jour n'est que de 2 $, alors que le titre a réellement bougé de plus de 10 $. Le <strong>true range</strong> de Wilder corrige ce biais en retenant la plus grande de trois distances :</p>
+
+<p class="article-formula">True range = max(Plus haut − Plus bas, |Plus haut − Clôture de la veille|, |Plus bas − Clôture de la veille|)</p>
+
+<ul>
+  <li><strong>Plus haut − Plus bas</strong> : l'amplitude ordinaire, retenue la plupart du temps.</li>
+  <li><strong>|Plus haut − Clôture de la veille|</strong> : l'emporte après un gap haussier.</li>
+  <li><strong>|Plus bas − Clôture de la veille|</strong> : l'emporte après un gap baissier.</li>
+</ul>
+
+<p>Dans l'exemple du gap, le true range vaut |111 − 100| = 11 $, ce qui correspond à ce qu'a vécu l'actionnaire.</p>
+
+<h2>Comment se calcule l'ATR ?</h2>
+
+<p>L'ATR est une moyenne mobile du true range, mais pas une moyenne simple. Wilder utilisait son propre lissage, qui donne à chaque nouvelle séance un poids de 1/14 :</p>
+
+<p class="article-formula">ATR du jour = (ATR de la veille × 13 + True range du jour) ÷ 14</p>
+
+<p>La première valeur est la moyenne simple des 14 premiers true ranges ; les suivantes appliquent la formule récursive. Mathématiquement, c'est une moyenne mobile exponentielle de coefficient 1/14, plus lente que la moyenne exponentielle 14 jours habituelle (coefficient 2/15). Une séance extrême fait donc nettement monter l'ATR sans le dominer, et son influence s'estompe progressivement au lieu de disparaître d'un coup au bout de 14 jours.</p>
+
+<p>VantageLedger trace l'ATR 14 dans un panneau sous le graphique de cours, exactement selon cette méthode : les valeurs de cet article correspondent donc au graphique. D'autres périodes sont courantes : 10 pour des outils plus réactifs comme les canaux de Keltner et le Supertrend, 20 ou 22 pour des stops plus lents.</p>
+
+<h2>Ce que l'ATR dit, et ce qu'il ne dit pas</h2>
+
+<p>L'ATR mesure l'<strong>activité</strong>, pas la tendance. Il monte quand les séances s'élargissent, que le cours flambe ou s'effondre, et baisse quand le marché se calme. La volatilité évolue par vagues : un marché calme le reste un moment, un marché agité aussi. L'ATR récent donne donc un ordre de grandeur raisonnable du mouvement du lendemain, sans jamais le garantir.</p>
+
+<p>Deux limites comptent en pratique :</p>
+
+<ul>
+  <li><strong>L'ATR s'exprime en unités de prix.</strong> Un ATR de 12 $ sur une action à 370 $ et un ATR de 6 $ sur une action à 350 $ ne se comparent pas directement, et les valeurs antérieures à une division du nominal ne sont comparables que si l'historique est ajusté.</li>
+  <li><strong>L'ATR n'a ni plafond ni niveau « normal ».</strong> Savoir si une valeur est élevée dépend de l'actif et de son propre historique.</li>
+</ul>
+
+<h2>Comparer la volatilité de plusieurs actifs avec l'ATR %</h2>
+
+<p>La parade à la première limite consiste à diviser l'ATR par le cours de clôture. Le résultat, appelé <strong>ATR %</strong> ou ATR normalisé, exprime le mouvement quotidien typique en pourcentage :</p>
+
+<p class="article-formula">ATR % = ATR(14) ÷ Clôture × 100</p>
+
+<p>Le tableau ci-dessous a été calculé à partir de l'historique de cours quotidien de VantageLedger, avec le même calcul d'ATR que les graphiques. C'est une photographie à la clôture du 23 octobre 2026, qui ne sera pas mise à jour. Les cours des actions sont ajustés des divisions et des dividendes, celui de l'indice ne l'est pas ; la dernière colonne montre l'amplitude des variations de l'ATR % de chaque actif sur les 12 mois précédents.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Actif</th>
+        <th scope="col">Clôture</th>
+        <th scope="col">ATR(14)</th>
+        <th scope="col">ATR %</th>
+        <th scope="col">ATR % sur 12 mois : bas – haut (médiane)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">S&amp;P 500 (^GSPC)</th>
+        <td>7 623,68</td>
+        <td>72,3 points</td>
+        <td>0,95 %</td>
+        <td>0,78 % – 1,63 % (1,07 %)</td>
+      </tr>
+      <tr>
+        <th scope="row">Apple (AAPL)</th>
+        <td>347,73 $</td>
+        <td>6,41 $</td>
+        <td>1,84 %</td>
+        <td>1,46 % – 3,24 % (2,18 %)</td>
+      </tr>
+      <tr>
+        <th scope="row">Tesla (TSLA)</th>
+        <td>372,22 $</td>
+        <td>12,58 $</td>
+        <td>3,38 %</td>
+        <td>2,94 % – 6,03 % (3,86 %)</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Trois enseignements s'en dégagent :</p>
+
+<ol>
+  <li><strong>Une action seule bouge plus que l'indice.</strong> Sur une séance typique de l'année, <%= link_to_instrument "TSLA", "Tesla" %> a bougé environ trois fois et demie plus que le <%= link_to_instrument "^GSPC", "S&P 500" %> en pourcentage, et <%= link_to_instrument "AAPL", "Apple" %> environ deux fois plus. La diversification sur 500 entreprises gomme une grande partie du bruit quotidien.</li>
+  <li><strong>La volatilité varie dans le temps.</strong> L'ATR % de chaque actif a beaucoup fluctué sur l'année. Le point haut de Tesla représentait environ le double de son point bas.</li>
+  <li><strong>Une photographie peut tromper.</strong> Les 3,38 % de Tesla le 23 octobre se situaient près du bas de sa fourchette sur 12 mois et bien sous sa médiane d'environ 3,9 % ; fin juillet 2026, la même mesure dépassait 6 %. Le S&amp;P 500 était lui aussi plus calme que d'habitude. Comparez toujours une valeur à l'historique de l'actif avant de conclure.</li>
+</ol>
+
+<p>Un détail technique si vous faites la même comparaison avec une cryptomonnaie : le <%= link_to_instrument "BTC-USD", "bitcoin" %> se négocie sept jours sur sept, si bien que son ATR sur 14 séances couvre deux semaines calendaires, contre près de trois pour une action. Les ATR % par séance restent comparables en tant que « mouvement typique par séance ».</p>
+
+<p>Pour mesurer le chemin parcouru par ces deux actions, le tableau suivant indique la dernière clôture, la clôture un an plus tôt et la fourchette sur 52 semaines de chacun, mises à jour chaque jour.</p>
+
+<%= article_snapshot "TSLA", "AAPL" %>
+
+<h2>Placer un stop-loss avec l'ATR</h2>
+
+<p>Un stop en pourcentage fixe traite tous les actifs de la même façon : 5 %, c'est large pour un indice et serré pour une action volatile. Un <strong>stop ATR</strong> fixe la distance comme un multiple du bruit propre à l'actif :</p>
+
+<p class="article-formula">Stop d'une position acheteuse = Prix d'entrée − (Multiple × ATR)</p>
+
+<p>Les multiples de 2 à 3 sont les plus courants. Vers 1 ATR, une séance ordinaire peut déclencher le stop ; à 3 ATR ou plus, il résiste aux oscillations normales mais rend davantage quand il est touché. Avec l'ATR d'Apple à 6,41 $ le 23 octobre 2026, un stop à 2 ATR sur un achat à la clôture de 347,73 $ se placerait à 347,73 − 12,82 = 334,91 $. Pour Tesla, la même règle donne une distance de 25,16 $.</p>
+
+<p>Beaucoup de traders font <strong>suivre</strong> leur stop : à mesure que le cours monte, ils recalculent le niveau depuis le plus haut atteint depuis l'entrée et ne le font jamais redescendre. C'est le principe du Chandelier Exit popularisé par Chuck LeBeau, qui accroche un stop trois ATR sous le plus haut des 22 dernières séances.</p>
+
+<div class="article-callout">
+  <p><strong>Un stop ne protège pas des gaps.</strong> Une action qui clôture à 340 $ et ouvre à 320 $ après une mauvaise nouvelle exécute votre stop vers 320 $, pas au niveau choisi. L'ATR mesure les mouvements typiques, pas le pire scénario, et avec des données de clôture quotidiennes vous ne voyez que la clôture.</p>
+</div>
+
+<h2>Dimensionner une position avec l'ATR : exemple chiffré</h2>
+
+<p>La distance du stop indique combien vous perdez par action si vous avez tort. Le dimensionnement transforme cette distance en nombre de titres, pour que chaque opération risque la même part du capital :</p>
+
+<p class="article-formula">Nombre de titres = (Capital × Risque par opération) ÷ Distance du stop</p>
+
+<p>Prenons un compte-titres de 20 000 $ (les actions américaines ne sont pas éligibles au PEA) qui risque 1 % par opération, soit 200 $, avec un stop à 2 ATR, aux valeurs du 23 octobre 2026 :</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        <th scope="col">Apple</th>
+        <th scope="col">Tesla</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Entrée (clôture)</th>
+        <td>347,73 $</td>
+        <td>372,22 $</td>
+      </tr>
+      <tr>
+        <th scope="row">2 × ATR(14)</th>
+        <td>12,82 $</td>
+        <td>25,16 $</td>
+      </tr>
+      <tr>
+        <th scope="row">Niveau du stop</th>
+        <td>334,91 $</td>
+        <td>347,06 $</td>
+      </tr>
+      <tr>
+        <th scope="row">Titres (200 $ ÷ distance, arrondi à l'inférieur)</th>
+        <td>15</td>
+        <td>7</td>
+      </tr>
+      <tr>
+        <th scope="row">Taille de la position</th>
+        <td>environ 5 216 $</td>
+        <td>environ 2 606 $</td>
+      </tr>
+      <tr>
+        <th scope="row">Perte si le stop est touché</th>
+        <td>environ 192 $</td>
+        <td>environ 176 $</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Les deux positions ont des montants très différents, mais un risque comparable. C'est tout l'intérêt : l'action la plus volatile reçoit une position plus petite, si bien qu'une mauvaise opération sur Tesla ne coûte pas deux fois plus qu'une mauvaise opération sur Apple. L'arrondi à l'inférieur maintient la perte sous 200 $. La méthode ne rend pas une opération plus gagnante ; elle limite seulement le coût d'une opération perdante. La même logique s'applique en euros sur une action du CAC 40.</p>
+
+<h2>L'ATR au cœur d'autres indicateurs : Supertrend, Keltner et ADX</h2>
+
+<p>Parce que l'ATR mesure proprement le « mouvement normal », plusieurs indicateurs tracés par VantageLedger reposent sur lui :</p>
+
+<ul>
+  <li><strong>Le Supertrend</strong> place une ligne à 3 × ATR(10) du milieu de la séance (moyenne du plus haut et du plus bas). En tendance haussière, la ligne se situe sous le cours et ne peut que monter ; une clôture en dessous fait basculer l'indicateur en mode baissier, la ligne passant au-dessus du cours. Le 23 octobre 2026, le Supertrend d'Apple se situait vers 330 $, environ 5 % sous la clôture, toujours en mode haussier.</li>
+  <li><strong>Les canaux de Keltner</strong> tracent des bandes à 2 × ATR(10) de part et d'autre d'une moyenne mobile exponentielle 20 jours. Ils ressemblent aux <%= link_to_article "bollinger-bands", "bandes de Bollinger" %>, qui utilisent l'écart-type et s'élargissent plus brutalement après un seul grand mouvement.</li>
+  <li><strong>L'ADX</strong> divise le mouvement directionnel par le même true range lissé pour mesurer la force d'une tendance : voir <%= link_to_article "adx-indicator" %>.</li>
+</ul>
+
+<p>L'ATR décrit la volatilité passée d'un actif à partir de ses propres cours. Pour la volatilité anticipée par le marché, la jauge habituelle est le VIX, présenté dans <%= link_to_article "vix-volatility-index" %>.</p>
+
+<p class="article-cta"><%= link_to "Afficher l'ATR de Tesla", instrument_path("TSLA"), class: "btn btn-primary" %></p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Quelle est une bonne valeur d'ATR ?</h3>
+<p>Il n'existe pas de bonne ou de mauvaise valeur universelle, car l'ATR s'exprime en unités de prix et dépend de l'actif. Divisez-le par le cours pour obtenir l'ATR %, puis comparez-le à l'historique du même actif pour juger si la volatilité est forte ou faible.</p>
+
+<h3>Quel multiple d'ATR choisir pour un stop-loss ?</h3>
+<p>Entre deux et trois ATR, le plus souvent. Un stop plus serré est touché plus souvent par le bruit normal ; un stop plus large l'est moins souvent mais coûte plus cher à chaque fois, ce qui impose des positions plus petites pour le même risque.</p>
+
+<h3>Un ATR en hausse annonce-t-il une hausse du cours ?</h3>
+<p>Non. L'ATR mesure l'ampleur des mouvements, pas leur sens. Il monte souvent le plus vite pendant les baisses, car les marchés baissiers sont généralement plus volatils que les marchés haussiers.</p>
+
+<h3>Quelle période VantageLedger utilise-t-il pour l'ATR ?</h3>
+<p>Par défaut, l'ATR du graphique est calculé sur 14 séances avec le lissage de Wilder. Le Supertrend et les canaux de Keltner utilisent leur propre ATR sur 10 séances.</p>

@@ -1,0 +1,105 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Même lancé au sommet de décembre 2017, un achat de 100 $ par mois en Bitcoin valait environ 2,7 fois les sommes versées en novembre 2020, quand le Bitcoin a retrouvé ce record ; le tableau actualisé ci-dessous montre où en est chaque plan aujourd'hui.</li>
+    <li>Le chemin a été brutal : un an après ce départ au sommet, le plan valait environ 500 $ pour 1 200 $ investis, une perte d'environ 58 %.</li>
+    <li>Le Bitcoin a perdu plus de 75 % depuis un record à deux reprises depuis 2017, et plus de 50 % après son record d'octobre 2025.</li>
+    <li>Les simulations sont faites en dollars : en euros, le résultat diffère selon l'évolution du taux de change euro/dollar entre chaque achat et la date finale.</li>
+    <li>Écarts de prix et frais des plateformes pèsent nettement plus sur de petits achats mensuels de crypto que sur un ETF indiciel.</li>
+  </ul>
+</div>
+
+<p>Et si vous aviez investi <strong>100 € par mois dans le Bitcoin</strong> ? Précision d'emblée : le Bitcoin se cote en dollars, et toutes les simulations de cette page portent donc sur <strong>100 $ par mois</strong>, pas 100 € ; l'effet du change euro/dollar est expliqué plus bas. La réponse courte : depuis presque n'importe quelle date de son histoire, y compris les deux pires, l'achat mensuel a fini par dépasser largement les sommes versées. La réponse longue : il aurait fallu continuer d'acheter pendant des chutes de plus de 75 %, pendant lesquelles votre compte est resté en perte des années durant.</p>
+
+<p>Les tableaux, fondés sur le cours en dollars (<%= link_to_instrument "BTC-USD", "BTC-USD" %>), sont calculés à partir des cours de clôture quotidiens de VantageLedger, se mettent à jour à chaque nouvelle donnée et utilisent le même moteur que le simulateur : 100 $ investis le même jour chaque mois, conservés jusqu'à la dernière clôture, avant frais et impôts.</p>
+
+<h2>Ce que sont devenus 100 $ par mois en Bitcoin</h2>
+
+<p>Le tableau ci-dessous lance le plan à quatre dates : janvier 2015, au début de l'histoire boursière du Bitcoin ; le 16 décembre 2017, record de clôture de la première grande bulle ; janvier 2020, juste avant la pandémie ; et le 8 novembre 2021, record de clôture de la deuxième bulle.</p>
+
+<%= article_dca_scenarios "BTC-USD", amount: 100, start_dates: %w[2015-01-01 2017-12-16 2020-01-01 2021-11-08] %>
+
+<p>Deux constats. Le départ le plus ancien écrase les autres, parce que les premières années achetaient du Bitcoin à quelques centaines de dollars. Et même les deux départs au sommet, les pires moments imaginables, étaient largement gagnants lorsque le Bitcoin a retrouvé chaque ancien record : environ 9 700 $ pour 3 600 $ versés en novembre 2020, et environ 6 800 $ pour 2 800 $ versés en mars 2024. Les achats mensuels ont continué d'accumuler des bitcoins pendant les krachs intermédiaires.</p>
+
+<h2>Et en euros ?</h2>
+
+<p>Un épargnant français qui investit 100 € par mois achète en réalité un montant en dollars qui varie avec le taux de change, puis voit la valeur de ses bitcoins convertie en euros à la fin. Son résultat diffère donc de celui du tableau selon l'évolution de l'euro face au dollar entre chaque achat et la date finale : si le dollar s'est apprécié entre-temps, le résultat en euros est meilleur ; s'il s'est déprécié, il est moins bon.</p>
+
+<p>L'effet n'est pas négligeable sur quelques années. L'euro valait environ 1,21 $ début janvier 2015, est passé sous la parité fin août 2022, jusqu'à environ 0,96 $ fin septembre et cotait autour de 1,17 $ fin 2025. Face aux variations du Bitcoin lui-même, qui se comptent en dizaines de pourcents, le change reste cependant un facteur secondaire. Les pages instruments de VantageLedger permettent d'afficher un cours dans une autre devise pour voir l'historique en euros.</p>
+
+<h2>Comment se compare le S&amp;P 500 ?</h2>
+
+<p>Voici le même plan, aux mêmes dates, sur l'indice S&amp;P 500 dividendes réinvestis (<%= link_to_instrument "^SP500TR", "^SP500TR" %>), lui aussi en dollars :</p>
+
+<%= article_dca_scenarios "^SP500TR", amount: 100, start_dates: %w[2015-01-01 2017-12-16 2020-01-01 2021-11-08] %>
+
+<p>Comparez les deux tableaux ligne par ligne. En octobre 2026, les plans en Bitcoin étaient devant pour chacune de ces dates de départ, très largement pour les plus anciennes, mais avec un actif aussi volatil l'écart peut changer fortement en quelques mois. C'est l'historique, pas une prévision. La comparaison masque aussi ce qui compte le plus pour un investisseur réel : ce qu'il a fallu endurer. La pire baisse du S&amp;P 500 sur la période, environ 34 % début 2020, a été effacée en quelques mois. Celles du Bitcoin ont été plus de deux fois plus profondes et ont duré des années. Pour l'historique de long terme de l'indice, lisez <%= link_to_article "sp-500-historical-returns" %>.</p>
+
+<p class="article-cta"><%= link_to "Comparer Bitcoin et S&P 500 dans le simulateur", article_simulation_path("BTC-USD", amount: 100, start_date: "2017-12-16", compare_with: "^SP500TR"), class: "btn btn-primary" %></p>
+
+<h2>Les krachs que vous auriez traversés</h2>
+
+<p>Le tableau ci-dessous recense chaque baisse d'au moins 50 % du Bitcoin depuis septembre 2014, mesurée d'un record de clôture au plus bas qui a suivi, avec la date à laquelle l'ancien record a été retrouvé.</p>
+
+<%= article_drawdowns "BTC-USD", since: "2014-09-17", threshold: 50 %>
+
+<ul>
+  <li><strong>2017-2018 :</strong> d'environ 19 500 $ le 16 décembre 2017 à environ 3 200 $ le 15 décembre 2018, soit une chute d'environ 83 %. L'ancien record n'a été retrouvé que fin novembre 2020.</li>
+  <li><strong>2021-2022 :</strong> d'environ 67 600 $ le 8 novembre 2021 à environ 15 800 $ le 21 novembre 2022, environ 77 %, record retrouvé en mars 2024.</li>
+  <li><strong>2025-2026 :</strong> après un record de clôture d'environ 124 800 $ le 6 octobre 2025, le Bitcoin avait perdu plus de 50 % en juin 2026.</li>
+</ul>
+
+<p>La pire chute du S&amp;P 500 de l'ère moderne, en 2007-2009, a été d'environ 57 %. Le Bitcoin a fait pire plusieurs fois en une décennie. D'autres cryptos ont fait pire encore : l'<%= link_to_instrument "ETH-USD", "Ethereum" %> a perdu environ 94 % entre son sommet de janvier 2018 et son plus bas de décembre 2018.</p>
+
+<h3>À quoi ressemblait un plan mensuel pendant les krachs</h3>
+
+<p>L'achat mensuel amortit un krach, il n'empêche pas les pertes. En démarrant 100 $ par mois au sommet de décembre 2017, vous auriez versé 1 200 $ en décembre 2018, pour une valeur d'environ 500 $, soit 58 % de perte. Le compte est repassé sous les sommes versées lors de la chute de mars 2020 et n'est resté durablement au-dessus qu'à partir du printemps 2020.</p>
+
+<p>Démarrer au sommet de novembre 2021 a donné un scénario proche : au plus bas de la mi-juin 2022, les 800 $ versés valaient environ 370 $, une perte de 54 %, et le compte repassait encore sous les sommes versées en octobre 2023, près de deux ans après le départ.</p>
+
+<h2>Volatilité : la réalité d'un portefeuille à -75 %</h2>
+
+<p>La volatilité mesure l'amplitude des variations de prix. De 2015 à 2025, la volatilité annualisée des rendements quotidiens du Bitcoin a été d'environ 67 %, contre environ 18 % pour le S&amp;P 500 dividendes réinvestis (chacune annualisée sur ses propres jours de cotation : tous les jours pour le Bitcoin, environ 252 par an pour l'indice). Sur ces années, le Bitcoin a varié de 5 % ou plus en une seule journée 485 fois, presque une fois par semaine en moyenne ; l'indice, 13 fois.</p>
+
+<p>Un chiffre comme « -77 % » se lit facilement et se vit très mal. Sur un plan monté à 20 000 €, cela signifie voir plus de 15 000 € disparaître en un an environ, pendant que les gros titres annoncent la mort de l'actif. Beaucoup n'ont pas tenu : ils ont arrêté leurs achats ou vendu près du plus bas. Les simulations ci-dessus supposent un investisseur qui n'a jamais sauté un mois. Si vous doutez d'être celui-là, leur résultat ne vous concerne pas.</p>
+
+<div class="article-callout">
+  <p><strong>Les performances passées ne sont pas un modèle.</strong> Les gains initiaux du Bitcoin datent de l'époque où il passait d'une expérience confidentielle à un actif largement échangé. Cette croissance ne peut pas se répéter à partir d'une base beaucoup plus large, et aucun flux de bénéfices ou de revenus n'ancre son prix.</p>
+</div>
+
+<h2>Quelle part de son patrimoine en Bitcoin ?</h2>
+
+<p>Il n'y a pas de bonne réponse, seulement des arbitrages. Une façon de raisonner est l'approche « cœur et satellite » : un cœur diversifié, par exemple un ETF actions monde, porte l'essentiel, et un petit satellite accueille les actifs spéculatifs. À titre d'illustration, un satellite de 5 % en Bitcoin qui perd 80 % coûte 4 % au portefeuille total, douloureux mais supportable. La même chute avec 30 % en Bitcoin coûte 24 %.</p>
+
+<p>Dimensionnez la position pour que la perte de l'essentiel ne change pas vos projets, et décidez à l'avance si vous rééquilibrerez quand elle grossit. Pour les bases du fonctionnement des cryptos et de leurs risques propres, lisez <%= link_to_article "cryptocurrency-for-beginners" %>. Pour comprendre le cycle de quatre ans souvent associé aux envolées et aux krachs du Bitcoin, voyez <%= link_to_article "bitcoin-halving" %>.</p>
+
+<h2>Frais, écarts de prix et fiscalité en France</h2>
+
+<p>Les simulations ignorent les coûts, et sur de petits achats mensuels ils comptent :</p>
+
+<ul>
+  <li><strong>Écarts et frais.</strong> Le bouton « acheter » de nombreuses applications combine des frais et un écart (spread) entre prix d'achat et prix de vente. Ensemble, ils peuvent atteindre 1 % à 2 % de chaque achat, bien plus qu'un ETF indiciel. Passer par le carnet d'ordres d'une plateforme ou par une fonction d'achat récurrent aux frais publiés coûte en général moins cher. Lisez la grille tarifaire avant d'automatiser.</li>
+  <li><strong>Choix de la plateforme.</strong> En France, les prestataires de services sur actifs numériques doivent être enregistrés ou agréés auprès de l'AMF, désormais dans le cadre du règlement européen MiCA. L'AMF publie la liste des acteurs autorisés et une liste noire des sites non autorisés.</li>
+  <li><strong>Conservation.</strong> Des bitcoins laissés sur une plateforme dépendent de sa solidité et de sa sécurité, et des faillites de plateformes ont eu lieu. L'auto-conservation supprime ce risque mais ajoute celui de perdre ses clés.</li>
+  <li><strong>Fiscalité.</strong> Pour un particulier, les plus-values sur actifs numériques sont en principe imposées lors d'une cession contre des euros ou de l'achat d'un bien, tandis qu'un échange entre cryptos n'est en général pas imposable ; elles relèvent par défaut d'un prélèvement forfaitaire. Les comptes ouverts sur des plateformes étrangères doivent aussi être déclarés. Ces règles évoluent : vérifiez-les sur impots.gouv.fr.</li>
+</ul>
+
+<p>Le Bitcoin n'est pas éligible au PEA, et les supports cotés en Europe qui le répliquent prennent la forme d'ETN (ou ETP), avec des frais annuels à comparer comme pour tout produit.</p>
+
+<h2>Lancez votre propre simulation Bitcoin</h2>
+
+<p>Le simulateur permet de changer le montant, la date de départ et la fréquence, et de comparer le Bitcoin à n'importe quel autre actif sur le même plan. Les visiteurs ont droit à cinq simulations par jour, un compte gratuit lève la limite. Vous pouvez aussi parcourir <%= link_to "toutes les cryptomonnaies", instruments_path(category: "crypto") %> avec leur historique quotidien complet, ou lire <%= link_to_article "dollar-cost-averaging" %> pour le fonctionnement de l'investissement mensuel.</p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Combien aurais-je si j'avais investi 100 € par mois en Bitcoin ?</h3>
+<p>Tout dépend de la date de départ, et du taux de change euro/dollar. Le tableau actualisé en haut de page donne la valeur actuelle en dollars de 100 $ par mois depuis 2015, depuis les sommets de décembre 2017 et novembre 2021, et depuis 2020. Chacun de ces plans a passé des mois sous les sommes versées, et des années pour les deux départs au sommet, avant de les dépasser largement.</p>
+
+<h3>Le DCA sur le Bitcoin est-il une bonne idée ?</h3>
+<p>Il supprime la tâche impossible de choisir le bon moment et s'est historiquement remis même des pires dates de départ. Il ne réduit pas le risque de l'actif : un plan peut rester 50 % ou plus sous les sommes versées pendant un an ou davantage.</p>
+
+<h3>Quel a été le pire moment pour commencer à acheter du Bitcoin ?</h3>
+<p>Les records de décembre 2017 et de novembre 2021, suivis chacun d'une chute d'environ 80 %. Les plans mensuels lancés à ces dates étaient lourdement négatifs en moins d'un an et ont mis environ deux ans ou plus à rester au-dessus des sommes versées.</p>
+
+<h3>Faut-il choisir le Bitcoin ou le S&amp;P 500 ?</h3>
+<p>Ce sont deux paris différents. Le S&amp;P 500 donne une part des bénéfices de centaines d'entreprises ; le prix du Bitcoin ne dépend que de la demande. Beaucoup d'investisseurs qui en détiennent le gardent comme petit satellite à côté d'un cœur diversifié, pas comme substitut.</p>

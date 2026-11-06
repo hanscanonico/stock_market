@@ -1,0 +1,150 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Le rendement d'une obligation d'État est le taux annuel que l'on s'assure en l'achetant au prix du jour et en la conservant jusqu'à l'échéance.</li>
+    <li>Le prix d'une obligation et son rendement évoluent en sens inverse, d'autant plus fortement que l'échéance est lointaine : si les taux passent de 4 % à 5 %, une obligation à 10 ans à 4 % perd environ 8 % de sa valeur, une obligation à 30 ans environ 15 %.</li>
+    <li>La courbe des taux relie les rendements de 3 mois à 30 ans ; elle est normalement ascendante, et une courbe inversée, avec des taux courts au-dessus des taux longs, a précédé la plupart des récessions américaines depuis les années 1970.</li>
+    <li>L'inversion de 2022–2024 a été la plus profonde depuis le début des années 1980, sans être suivie d'une récession en 2023 ni en 2024 : c'est un signal d'alerte, pas un calendrier.</li>
+    <li>D'août 2020 à octobre 2023, l'ETF d'obligations longues TLT a perdu environ 48 % coupons compris, quand l'ETF court SHY n'a jamais cédé plus de 6 % environ.</li>
+  </ul>
+</div>
+
+<p>Le <strong>rendement d'un emprunt d'État</strong> est le taux auquel un État emprunte, tel qu'il se forme chaque jour sur le marché où les investisseurs achètent et vendent ses obligations. Mis bout à bout, les rendements des différentes échéances, des bons à 3 mois aux obligations à 30 ans, dessinent la <strong>courbe des taux</strong>, l'un des indicateurs les plus suivis de la finance. Elle sert de plancher aux taux des crédits immobiliers et des entreprises, pèse sur la valorisation des actions, et sa forme a souvent servi de signal avant les récessions.</p>
+
+<p>Cet article s'appuie sur les bons du Trésor américain, la référence mondiale et la courbe dont VantageLedger publie l'historique, mais les mécanismes sont identiques pour les OAT françaises ou le Bund allemand.</p>
+
+<h2>Qu'est-ce que le rendement d'une obligation d'État ?</h2>
+
+<p>Le Trésor américain emprunte au moyen de trois grandes familles de titres :</p>
+
+<ul>
+  <li><strong>Les T-bills</strong>, à un an maximum, sans coupon : on les achète sous leur valeur nominale et on touche cette valeur à l'échéance.</li>
+  <li><strong>Les T-notes</strong>, de 2 à 10 ans, qui versent un coupon fixe tous les six mois.</li>
+  <li><strong>Les T-bonds</strong>, à 20 ou 30 ans, également à coupon semestriel.</li>
+</ul>
+
+<p>En France, l'Agence France Trésor émet de la même façon des BTF à court terme et des OAT à moyen et long terme. Le coupon est fixé à l'émission, mais le prix de l'obligation varie chaque jour. Le <strong>rendement actuariel</strong> est le taux annuel unique qui rend la valeur des coupons et du remboursement futurs exactement égale au prix du jour. C'est ce que gagne un acheteur au prix actuel s'il conserve le titre jusqu'au bout, en supposant que l'État paie, ce que les marchés considèrent comme quasi certain pour les États-Unis.</p>
+
+<p>Les quatre taux de référence américains, dont VantageLedger trace les clôtures quotidiennes, sont le bon à 3 mois (<%= link_to_instrument "^IRX", "^IRX" %>), l'échéance 5 ans (<%= link_to_instrument "^FVX", "^FVX" %>), le 10 ans (<%= link_to_instrument "^TNX", "^TNX" %>) et le 30 ans (<%= link_to_instrument "^TYX", "^TYX" %>).</p>
+
+<h2>Pourquoi le prix d'une obligation baisse quand les taux montent</h2>
+
+<p>Imaginez que vous détenez une obligation à 10 ans assortie d'un coupon de 4 %, achetée 100 € alors que les taux à 10 ans étaient de 4 %. Du jour au lendemain, les nouvelles obligations à 10 ans rapportent 5 %. Personne ne paiera 100 € pour votre titre à 4 % alors qu'il peut obtenir 5 % ailleurs : son prix doit baisser jusqu'à offrir 5 % à son acheteur. Ce prix est d'environ 92 €.</p>
+
+<p>L'ampleur de la baisse dépend de l'échéance. Avec des coupons annuels pour simplifier, voici ce que vaut une obligation à 4 % si les taux bougent d'un point dans un sens ou dans l'autre :</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Obligation à 4 %, échéance</th>
+        <th scope="col">Taux à 5 %</th>
+        <th scope="col">Taux à 3 %</th>
+        <th scope="col">Duration approximative</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">2 ans</th><td>98,14 € (−1,9 %)</td><td>101,91 € (+1,9 %)</td><td>environ 2 ans</td></tr>
+      <tr><th scope="row">10 ans</th><td>92,28 € (−7,7 %)</td><td>108,53 € (+8,5 %)</td><td>environ 8 ans</td></tr>
+      <tr><th scope="row">30 ans</th><td>84,63 € (−15,4 %)</td><td>119,60 € (+19,6 %)</td><td>environ 17 ans</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>La duration, en termes simples</h3>
+
+<p>La <strong>duration</strong> résume tout cela en un chiffre : la variation approximative du prix, en pourcentage, pour une variation d'un point des taux.</p>
+
+<p class="article-formula">Variation du prix ≈ −Duration × Variation du taux</p>
+
+<p>Un fonds obligataire d'une duration de 17 ans perd environ 17 % si les taux montent d'un point, et gagne à peu près autant s'ils baissent. La duration est un peu inférieure à l'échéance, car les coupons arrivent avant le remboursement final. Notez aussi que les gains en cas de baisse des taux sont supérieurs aux pertes en cas de hausse : c'est la <strong>convexité</strong>.</p>
+
+<h2>La courbe des taux américaine aujourd'hui</h2>
+
+<p>Le tableau ci-dessous donne la dernière clôture des quatre taux de référence, leur niveau un an plus tôt et leur fourchette sur 52 semaines.</p>
+
+<%= article_snapshot "^IRX", "^FVX", "^TNX", "^TYX", unit: :percent %>
+
+<p>Lisez la colonne la plus récente de haut en bas, de l'échéance la plus courte à la plus longue. Si les chiffres augmentent, la courbe est ascendante ; si le taux à 3 mois est le plus élevé, elle est inversée. La mesure de pente la plus citée est l'écart entre le 10 ans et le 3 mois, celui qu'utilise la Fed de New York dans son modèle de probabilité de récession. Une autre version courante retient le 2 ans à la place du 3 mois.</p>
+
+<h2>Courbe normale, plate ou inversée</h2>
+
+<ul>
+  <li><strong>Normale (ascendante).</strong> Les taux longs sont au-dessus des taux courts. Les investisseurs exigent un supplément de rendement, la <strong>prime de terme</strong>, pour immobiliser leur argent plus longtemps et supporter un risque de prix plus élevé. C'est la situation habituelle.</li>
+  <li><strong>Plate.</strong> Taux courts et longs sont proches, souvent quand la banque centrale relève ses taux en fin de cycle.</li>
+  <li><strong>Inversée.</strong> Les taux courts dépassent les taux longs. Le marché parie que la banque centrale devra baisser ses taux plus tard, en général parce qu'il anticipe un ralentissement de la croissance ou de l'inflation.</li>
+</ul>
+
+<p>Les taux courts suivent de près le taux directeur, tandis que les taux longs reflètent la vision du marché sur la croissance et l'inflation à plusieurs années. Une inversion traduit donc un désaccord : la banque centrale maintient des taux élevés aujourd'hui, les investisseurs obligataires pensent qu'elle ne pourra pas les y laisser. Le guide sur <%= link_to_article "interest-rates-and-the-stock-market", "l'impact des taux d'intérêt sur la bourse" %> montre comment ces taux se répercutent sur les actions.</p>
+
+<h2>Une courbe inversée annonce-t-elle une récession ?</h2>
+
+<p>Nous avons mesuré l'écart entre le taux à 10 ans (^TNX) et le taux à 3 mois (^IRX) chaque jour où les deux sont disponibles, puis relevé chaque période durable sous zéro depuis 1973 (la série à 3 mois présente un trou de 1965 à 1969, les inversions antérieures sont donc écartées). Les dates de récession sont celles du NBER, l'arbitre officiel des cycles économiques américains.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Inversion (10 ans moins 3 mois)</th>
+        <th scope="col">Point le plus bas</th>
+        <th scope="col">Récession américaine suivante</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Juin 1973 – sept. 1974</th><td>environ −1,9 point</td><td>Nov. 1973 – mars 1975</td></tr>
+      <tr><th scope="row">Déc. 1978 – avril 1980</th><td>environ −3,0 points</td><td>Janv. 1980 – juil. 1980</td></tr>
+      <tr><th scope="row">Oct. 1980 – sept. 1981</th><td>environ −3,7 points</td><td>Juil. 1981 – nov. 1982</td></tr>
+      <tr><th scope="row">Juil. 2000 – janv. 2001</th><td>environ −0,8 point</td><td>Mars 2001 – nov. 2001</td></tr>
+      <tr><th scope="row">Août 2006 – mai 2007</th><td>environ −0,5 point</td><td>Déc. 2007 – juin 2009</td></tr>
+      <tr><th scope="row">Mai – oct. 2019, brièvement févr. 2020</th><td>environ −0,5 point</td><td>Févr. 2020 – avril 2020</td></tr>
+      <tr><th scope="row">Nov. 2022 – fin 2024</th><td>environ −1,7 point (mai 2023)</td><td>Aucune en 2023 ni en 2024</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Le palmarès est impressionnant, mais appelle trois réserves.</p>
+
+<ol>
+  <li><strong>Le délai varie énormément.</strong> L'inversion de 2000 a précédé la récession d'environ sept mois, celle de 2006 d'environ seize mois. Impossible d'en tirer un calendrier.</li>
+  <li><strong>Certains succès relèvent de la chance.</strong> La récession de 2020 a été causée par une pandémie, pas par ce que signalait l'inversion de 2019 : on peut difficilement y voir une prévision réussie.</li>
+  <li><strong>Le dernier signal a échoué, au moins pendant deux ans.</strong> L'inversion de 2022–2024, la plus longue du tableau et la plus profonde depuis le début des années 1980, n'a pas empêché l'économie américaine de croître en 2023 et en 2024. L'épargne accumulée pendant la pandémie, les dépenses publiques et la solidité de l'emploi font partie des explications avancées.</li>
+</ol>
+
+<p>Un bref passage sous zéro, comme en 1989 ou quelques jours en 2025, n'a pas la même portée qu'une inversion de plusieurs mois ; les analystes attendent en général que l'écart reste négatif au moins un trimestre. Cette règle a un prix : la récession de juillet 1990 à mars 1991 n'a été précédée, sur cette mesure, que des quelques jours sous zéro de l'été 1989, et elle manque donc au tableau ci-dessus. Pour les actions, la courbe est un outil de timing encore plus faible : le S&amp;P 500 a monté plus d'un an après le début de l'inversion de 2006 avant de culminer en octobre 2007. L'histoire de ces baisses est retracée dans <%= link_to_article "bull-vs-bear-market" %>.</p>
+
+<h2>ETF obligataires et risque de taux : TLT, IEF et SHY</h2>
+
+<p>Aux États-Unis, la plupart des particuliers détiennent des emprunts d'État via des ETF. Trois fonds iShares couvrent la courbe :</p>
+
+<ul>
+  <li><strong><%= link_to_instrument "SHY", "iShares 1-3 Year Treasury Bond ETF (SHY)" %></strong> : échéances courtes, duration d'environ 2 ans. Il se comporte presque comme du monétaire.</li>
+  <li><strong><%= link_to_instrument "IEF", "iShares 7-10 Year Treasury Bond ETF (IEF)" %></strong> : échéances intermédiaires, duration d'environ 7 ans.</li>
+  <li><strong><%= link_to_instrument "TLT", "iShares 20+ Year Treasury Bond ETF (TLT)" %></strong> : obligations longues, duration de l'ordre de 15 à 18 ans.</li>
+</ul>
+
+<p>Ces ETF de droit américain ne sont généralement pas accessibles aux particuliers européens, faute de document d'informations clés (DIC) ; il existe des équivalents domiciliés en Europe sur les mêmes segments de courbe. Leur histoire récente reste une leçon universelle. Le taux à 10 ans américain est passé d'environ 0,5 % en août 2020 à près de 5 % en octobre 2023. De leurs plus hauts de 2020–2021 à leurs plus bas, coupons compris, SHY a perdu environ 6 %, IEF environ 24 % et TLT environ 48 %, quasiment dans l'ordre prévu par la duration. Un fonds d'emprunts d'État « sans risque » peut perdre la moitié de sa valeur s'il est assez long et si les taux montent assez : les obligations d'État américaines sont exemptes de risque de défaut, pas de risque de prix.</p>
+
+<p>Le tableau ci-dessous recense chaque baisse de 20 % ou plus de TLT depuis un plus haut historique, depuis le lancement du fonds en 2002, coupons réinvestis.</p>
+
+<%= article_drawdowns "TLT", since: "2002-07-30", threshold: 20 %>
+
+<p>Le même calcul joue dans l'autre sens : quand les taux baissent, ce sont les obligations longues qui montent le plus, ce qui explique qu'elles aient souvent amorti les portefeuilles d'actions pendant les récessions. Ce rôle, et la place à leur donner, sont traités dans <%= link_to_article "asset-allocation-diversification" %>.</p>
+
+<p class="article-cta"><%= link_to "Comparer les taux sur un graphique", instruments_path(category: "interest_rate"), class: "btn btn-primary" %></p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Pourquoi le prix des obligations baisse-t-il quand les taux montent ?</h3>
+<p>Le coupon d'une obligation existante est fixe. Quand les nouvelles obligations rapportent davantage, l'ancienne doit baisser jusqu'à ce que son rendement rejoigne celui du marché, et la baisse est d'autant plus forte que l'échéance est longue.</p>
+
+<h3>Que signifie une courbe des taux inversée ?</h3>
+<p>Les taux courts dépassent les taux longs : les investisseurs obligataires anticipent des baisses de taux de la banque centrale, généralement parce qu'ils s'attendent à un ralentissement de l'économie.</p>
+
+<h3>Combien de temps après l'inversion de la courbe survient la récession ?</h3>
+<p>Historiquement, de quelques mois à plus d'un an, et l'inversion de 2022–2024 n'a pas été suivie d'une récession en 2023 ni en 2024. Le signal est une alerte, pas une horloge.</p>
+
+<h3>Le taux de l'OAT 10 ans suit-il le taux américain ?</h3>
+<p>Souvent dans la même direction, car les marchés obligataires sont liés, mais pas au même niveau : il dépend aussi de la politique de la BCE, de l'inflation en zone euro et de la prime de risque exigée sur la dette française par rapport au Bund allemand.</p>
+
+<h3>Peut-on perdre de l'argent avec des obligations d'État ?</h3>
+<p>Oui, si l'on vend avant l'échéance après une hausse des taux, ou si l'on détient un fonds obligataire, qui n'a pas d'échéance. Conservée jusqu'à son terme, une obligation d'État solvable rembourse sa valeur nominale.</p>

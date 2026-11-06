@@ -1,0 +1,338 @@
+# Read through Article. Bodies live in app/views/articles/<locale>/_<id>.html.erb, titles in config/locales/articles.*.yml.
+# updated_on is the visible "Updated" date, the JSON-LD dateModified and the sitemap lastmod: bump it on every text change.
+
+how-to-invest-in-stocks:
+  category: getting_started
+  slugs: { en: how-to-invest-in-stocks, fr: investir-en-bourse }
+  published_on: 2026-03-18
+  updated_on: 2026-11-04
+  related: [what-is-an-etf, index-funds-vs-etfs-vs-mutual-funds, dollar-cost-averaging, stock-market-indexes-explained, asset-allocation-diversification]
+  instruments: ["^GSPC", VOO, VTI, "^FCHI", IWDA.AS]
+
+what-is-an-etf:
+  category: getting_started
+  slugs: { en: what-is-an-etf, fr: qu-est-ce-qu-un-etf }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [index-funds-vs-etfs-vs-mutual-funds, msci-world-vs-sp-500, dividend-investing, how-to-invest-in-stocks]
+  instruments: [VOO, SPY, IVV, QQQ, VTI, VT, AGG, GLD, IWDA.AS, CSPX.L]
+
+index-funds-vs-etfs-vs-mutual-funds:
+  category: getting_started
+  slugs: { en: index-funds-vs-etfs-vs-mutual-funds, fr: etf-fonds-indiciels-fonds-actifs }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [what-is-an-etf, stock-market-indexes-explained, how-to-invest-in-stocks]
+  instruments: [VOO, VTI, ARKK, "^SP500TR"]
+
+stock-market-indexes-explained:
+  category: getting_started
+  slugs: { en: stock-market-indexes-explained, fr: indices-boursiers-expliques }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [sp-500-historical-returns, nasdaq-100-historical-returns, cac-40-historical-returns, what-is-an-etf]
+  instruments: ["^GSPC", "^DJI", "^IXIC", "^NDX", "^RUT", "^W5000", "^FCHI", "^GDAXI"]
+
+compound-interest-investing:
+  category: getting_started
+  slugs: { en: compound-interest-investing, fr: interets-composes-investissement }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [dollar-cost-averaging, dividend-investing, sp-500-historical-returns, time-in-the-market-vs-timing-the-market, index-funds-vs-etfs-vs-mutual-funds]
+  instruments: ["^SP500TR", "^GSPC", VOO]
+
+dividend-investing:
+  category: getting_started
+  slugs: { en: dividend-investing, fr: investir-dans-les-dividendes }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [compound-interest-investing, what-is-an-etf, sp-500-historical-returns]
+  instruments: ["^SP500TR", "^GSPC", SCHD, VYM, VIG, DVY, JEPI, KO, JNJ, PG]
+
+asset-allocation-diversification:
+  category: getting_started
+  slugs: { en: asset-allocation-diversification, fr: allocation-d-actifs-diversification }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [portfolio-rebalancing, what-is-an-etf, gold-vs-stocks, treasury-yields-and-the-yield-curve]
+  instruments: [VTI, VT, BND, AGG, TLT, GLD, XLRE]
+
+personal-finance-communities:
+  category: getting_started
+  slugs: { en: personal-finance-communities, fr: communautes-finance-personnelle }
+  published_on: 2026-03-18
+  updated_on: 2026-11-04
+  related: [how-to-invest-in-stocks, dollar-cost-averaging, what-is-an-etf, time-in-the-market-vs-timing-the-market]
+  instruments: []
+
+dollar-cost-averaging:
+  category: strategies
+  slugs: { en: dollar-cost-averaging, fr: strategie-dca-investissement-programme }
+  published_on: 2026-03-18
+  updated_on: 2026-11-04
+  related: [lump-sum-vs-dollar-cost-averaging, time-in-the-market-vs-timing-the-market, invest-100-a-month-in-bitcoin, sp-500-historical-returns]
+  instruments: ["^GSPC", "^SP500TR", VOO, BTC-USD]
+
+lump-sum-vs-dollar-cost-averaging:
+  category: strategies
+  slugs: { en: lump-sum-vs-dollar-cost-averaging, fr: investir-en-une-fois-ou-dca }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [dollar-cost-averaging, time-in-the-market-vs-timing-the-market, stock-market-crashes-history, sp-500-historical-returns]
+  instruments: ["^SP500TR", "^GSPC", VOO]
+
+time-in-the-market-vs-timing-the-market:
+  category: strategies
+  slugs: { en: time-in-the-market-vs-timing-the-market, fr: rater-les-meilleurs-jours-en-bourse }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [dollar-cost-averaging, stock-market-crashes-history, lump-sum-vs-dollar-cost-averaging, vix-volatility-index]
+  instruments: ["^GSPC", "^VIX"]
+
+portfolio-rebalancing:
+  category: strategies
+  slugs: { en: portfolio-rebalancing, fr: reequilibrer-son-portefeuille }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [asset-allocation-diversification, dollar-cost-averaging, time-in-the-market-vs-timing-the-market, gold-vs-stocks]
+  instruments: [VTI, VT, BND, AGG, GLD]
+
+msci-world-vs-sp-500:
+  category: strategies
+  slugs: { en: msci-world-vs-sp-500, fr: msci-world-ou-sp-500 }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [what-is-an-etf, sp-500-historical-returns, stock-market-indexes-explained, asset-allocation-diversification, how-to-invest-in-stocks]
+  instruments: ["^GSPC", VOO, VT, ACWI, EFA, IWDA.AS, SWRD.L, VWCE.DE, CSPX.L]
+
+sp-500-historical-returns:
+  category: market_history
+  slugs: { en: sp-500-historical-returns, fr: performance-sp500-historique }
+  published_on: 2026-03-18
+  updated_on: 2026-11-04
+  related: [nasdaq-100-historical-returns, stock-market-crashes-history, dollar-cost-averaging, compound-interest-investing]
+  instruments: ["^GSPC", "^SP500TR", VOO, SPY, IVV]
+
+nasdaq-100-historical-returns:
+  category: market_history
+  slugs: { en: nasdaq-100-historical-returns, fr: performance-nasdaq-100-historique }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [sp-500-historical-returns, stock-market-crashes-history, stock-market-indexes-explained]
+  instruments: ["^NDX", "^IXIC", QQQ, EQQQ.L, AAPL, MSFT, NVDA, AMZN]
+
+cac-40-historical-returns:
+  category: market_history
+  slugs: { en: cac-40-historical-returns, fr: performance-cac-40-historique }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [stock-market-indexes-explained, sp-500-historical-returns, msci-world-vs-sp-500, stock-market-crashes-history]
+  instruments: ["^FCHI", MC.PA, OR.PA, AIR.PA, SAN.PA, SU.PA, BNP.PA]
+
+stock-market-crashes-history:
+  category: market_history
+  slugs: { en: stock-market-crashes-history, fr: krachs-boursiers-historique }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [bull-vs-bear-market, time-in-the-market-vs-timing-the-market, vix-volatility-index, sp-500-historical-returns]
+  instruments: ["^GSPC", "^DJI", "^NDX", "^VIX"]
+
+bull-vs-bear-market:
+  category: market_history
+  slugs: { en: bull-vs-bear-market, fr: marche-haussier-vs-baissier }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [stock-market-crashes-history, vix-volatility-index, time-in-the-market-vs-timing-the-market, portfolio-rebalancing]
+  instruments: ["^GSPC", "^NDX", BTC-USD]
+
+gold-vs-stocks:
+  category: market_history
+  slugs: { en: gold-vs-stocks, fr: or-vs-actions }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [asset-allocation-diversification, interest-rates-and-the-stock-market, sp-500-historical-returns, stock-market-crashes-history]
+  instruments: [GLD, IAU, "GC=F", "SI=F", "^SP500TR", "^GSPC"]
+
+vix-volatility-index:
+  category: market_history
+  slugs: { en: vix-volatility-index, fr: indice-vix-volatilite }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [stock-market-crashes-history, average-true-range-atr, bollinger-bands, bull-vs-bear-market]
+  instruments: ["^VIX", "^GSPC"]
+
+technical-analysis-for-beginners:
+  category: technical_analysis
+  slugs: { en: technical-analysis-for-beginners, fr: analyse-technique-debutant }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [how-to-read-stock-charts, best-technical-indicators, moving-averages-sma-vs-ema, rsi-indicator, average-true-range-atr]
+  instruments: [AAPL, "^GSPC", BTC-USD]
+
+how-to-read-stock-charts:
+  category: technical_analysis
+  slugs: { en: how-to-read-stock-charts, fr: lire-un-graphique-boursier }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [technical-analysis-for-beginners, moving-averages-sma-vs-ema, volume-indicators-obv-mfi-cmf]
+  instruments: [AAPL, MSFT, "^GSPC"]
+
+best-technical-indicators:
+  category: technical_analysis
+  slugs: { en: best-technical-indicators, fr: meilleurs-indicateurs-techniques }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [rsi-indicator, macd-indicator, moving-averages-sma-vs-ema, bollinger-bands, golden-cross-death-cross]
+  instruments: [AAPL, NVDA, "^GSPC"]
+
+rsi-indicator:
+  category: technical_analysis
+  slugs: { en: rsi-indicator, fr: indicateur-rsi }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [stochastic-oscillator, macd-indicator, stock-screener-guide, stock-alerts-technical-indicators]
+  instruments: [AAPL, NVDA, TSLA, "^GSPC", BTC-USD]
+
+macd-indicator:
+  category: technical_analysis
+  slugs: { en: macd-indicator, fr: indicateur-macd }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [moving-averages-sma-vs-ema, rsi-indicator, golden-cross-death-cross, stock-screener-guide]
+  instruments: [MSFT, AAPL, "^GSPC"]
+
+moving-averages-sma-vs-ema:
+  category: technical_analysis
+  slugs: { en: moving-averages-sma-vs-ema, fr: moyennes-mobiles-sma-ema }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [golden-cross-death-cross, macd-indicator, bollinger-bands, technical-analysis-for-beginners]
+  instruments: ["^GSPC", AAPL, QQQ]
+
+golden-cross-death-cross:
+  category: technical_analysis
+  slugs: { en: golden-cross-death-cross, fr: golden-cross-et-death-cross }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [moving-averages-sma-vs-ema, macd-indicator, bull-vs-bear-market]
+  instruments: ["^GSPC", "^NDX", BTC-USD]
+
+bollinger-bands:
+  category: technical_analysis
+  slugs: { en: bollinger-bands, fr: bandes-de-bollinger }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [average-true-range-atr, rsi-indicator, moving-averages-sma-vs-ema, vix-volatility-index]
+  instruments: [AAPL, TSLA, "^GSPC"]
+
+stochastic-oscillator:
+  category: technical_analysis
+  slugs: { en: stochastic-oscillator, fr: oscillateur-stochastique }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [rsi-indicator, macd-indicator, best-technical-indicators]
+  instruments: [AAPL, "^GSPC"]
+
+average-true-range-atr:
+  category: technical_analysis
+  slugs: { en: average-true-range-atr, fr: indicateur-atr }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [bollinger-bands, adx-indicator, vix-volatility-index]
+  instruments: [TSLA, AAPL, BTC-USD]
+
+adx-indicator:
+  category: technical_analysis
+  slugs: { en: adx-indicator, fr: indicateur-adx }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [average-true-range-atr, moving-averages-sma-vs-ema, ichimoku-cloud, stochastic-oscillator]
+  instruments: [NVDA, "^GSPC"]
+
+ichimoku-cloud:
+  category: technical_analysis
+  slugs: { en: ichimoku-cloud, fr: nuage-ichimoku }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [moving-averages-sma-vs-ema, adx-indicator, technical-analysis-for-beginners]
+  instruments: ["^GSPC", BTC-USD, "^FCHI"]
+
+volume-indicators-obv-mfi-cmf:
+  category: technical_analysis
+  slugs: { en: volume-indicators-obv-mfi-cmf, fr: indicateurs-de-volume-obv-mfi-cmf }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [how-to-read-stock-charts, rsi-indicator, best-technical-indicators, stock-alerts-technical-indicators]
+  instruments: [AAPL, NVDA, SPY]
+
+cryptocurrency-for-beginners:
+  category: crypto
+  slugs: { en: cryptocurrency-for-beginners, fr: guide-crypto-bitcoin }
+  published_on: 2026-03-18
+  updated_on: 2026-11-04
+  related: [invest-100-a-month-in-bitcoin, bitcoin-halving, dollar-cost-averaging]
+  instruments: [BTC-USD, ETH-USD, SOL-USD, XRP-USD]
+
+invest-100-a-month-in-bitcoin:
+  category: crypto
+  slugs: { en: invest-100-a-month-in-bitcoin, fr: investir-100-euros-mois-bitcoin }
+  published_on: 2026-03-18
+  updated_on: 2026-11-04
+  related: [dollar-cost-averaging, bitcoin-halving, cryptocurrency-for-beginners]
+  instruments: [BTC-USD, ETH-USD, "^SP500TR"]
+
+bitcoin-halving:
+  category: crypto
+  slugs: { en: bitcoin-halving, fr: halving-bitcoin }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [cryptocurrency-for-beginners, invest-100-a-month-in-bitcoin, bull-vs-bear-market]
+  instruments: [BTC-USD]
+
+interest-rates-and-the-stock-market:
+  category: macro
+  slugs: { en: interest-rates-and-the-stock-market, fr: taux-d-interet-et-bourse }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [treasury-yields-and-the-yield-curve, gold-vs-stocks, bull-vs-bear-market]
+  instruments: ["^TNX", "^IRX", "^GSPC", TLT, XLF, XLU]
+
+treasury-yields-and-the-yield-curve:
+  category: macro
+  slugs: { en: treasury-yields-and-the-yield-curve, fr: rendements-obligataires-courbe-des-taux }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [interest-rates-and-the-stock-market, asset-allocation-diversification, bull-vs-bear-market]
+  instruments: ["^IRX", "^FVX", "^TNX", "^TYX", TLT, IEF, SHY]
+
+forex-for-beginners:
+  category: macro
+  slugs: { en: forex-for-beginners, fr: forex-debutant }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [interest-rates-and-the-stock-market, technical-analysis-for-beginners, how-to-read-stock-charts]
+  instruments: [EURUSD=X, GBPUSD=X, USDJPY=X, USDCHF=X, AUDJPY=X]
+
+stock-screener-guide:
+  category: tools
+  slugs: { en: stock-screener-guide, fr: guide-screener-actions }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [rsi-indicator, stock-alerts-technical-indicators, best-technical-indicators]
+  instruments: []
+
+stock-alerts-technical-indicators:
+  category: tools
+  slugs: { en: stock-alerts-technical-indicators, fr: alertes-bourse-indicateurs-techniques }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [stock-screener-guide, rsi-indicator, macd-indicator, golden-cross-death-cross, bollinger-bands]
+  instruments: [AAPL, NVDA, "^GSPC"]
+
+ai-trading-agents:
+  category: tools
+  slugs: { en: ai-trading-agents, fr: agents-ia-trading }
+  published_on: 2026-11-04
+  updated_on: 2026-11-04
+  related: [time-in-the-market-vs-timing-the-market, technical-analysis-for-beginners, stock-screener-guide, rsi-indicator]
+  instruments: []

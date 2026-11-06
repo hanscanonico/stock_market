@@ -1,0 +1,156 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>There is no single best technical indicator. Each one answers one question, and the useful indicators fall into four jobs: trend, momentum, volatility and volume.</li>
+    <li>A strong starter set is one tool per job: a 50- or 200-day moving average for trend, the 14-day RSI for momentum, the 14-day ATR for volatility and OBV for volume.</li>
+    <li>RSI, Stochastic, Williams %R and CCI are all built from recent prices and tend to agree. Three of them agreeing is closer to one confirmation than three.</li>
+    <li>Every indicator has a market where it fails: trend tools whipsaw in sideways ranges, and oscillators stay "overbought" for weeks in strong trends.</li>
+  </ul>
+</div>
+
+<p>The <strong>best technical indicators</strong> are the ones that answer the question you are actually asking. Is this market trending? Is the move overstretched? How far does it normally swing in a day? Is volume backing the price? Moving averages, MACD and ADX handle the first; RSI and the Stochastic the second; Bollinger Bands and ATR the third; OBV, MFI and CMF the fourth.</p>
+
+<p>This guide sorts the most widely used indicators by that job, gives the default settings VantageLedger draws for each, explains when each one fails, and shows how to combine them without piling up redundant signals.</p>
+
+<h2>How to choose a technical indicator</h2>
+
+<p>Start from the decision, not the indicator. A long-term investor deciding whether to add to an index fund needs a trend filter and nothing else. A swing trader timing an entry in an uptrend needs a trend tool to choose the direction, a momentum oscillator to time the pullback, and a volatility measure to place the stop.</p>
+
+<p>Three principles keep the choice honest:</p>
+
+<ul>
+  <li><strong>Every indicator is a transformation of price</strong> (and sometimes volume). None sees anything the chart does not; they make certain features easier to measure.</li>
+  <li><strong>Defaults are conventions, not optimal values.</strong> The 14-day RSI and the 20-day Bollinger Bands are standard because everyone uses them, not because they were proven best.</li>
+  <li><strong>Fewer is better.</strong> Each extra indicator adds a chance of conflicting signals and a temptation to pick whichever one agrees with you.</li>
+</ul>
+
+<h2>The best technical indicators at a glance</h2>
+
+<p>The table lists each indicator's job, the question it answers, the default settings VantageLedger's charts draw, and the market conditions where it tends to mislead.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Indicator</th>
+        <th scope="col">Job</th>
+        <th scope="col">Question it answers</th>
+        <th scope="col">Default on VantageLedger</th>
+        <th scope="col">When it fails</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Moving averages (SMA, EMA)</th><td>Trend</td><td>Which way is the trend?</td><td>50 days (20, 100, 200 available)</td><td>Sideways ranges: price whipsaws across the line</td></tr>
+      <tr><th scope="row">MACD</th><td>Trend / momentum</td><td>Is trend momentum building or fading?</td><td>12- and 26-day EMAs, 9-day signal</td><td>Ranges; crossovers come late</td></tr>
+      <tr><th scope="row">ADX</th><td>Trend strength</td><td>Is there a trend at all?</td><td>14 days</td><td>Gives no direction; slow at turning points</td></tr>
+      <tr><th scope="row">Ichimoku Cloud</th><td>Trend</td><td>Trend, support and momentum in one view</td><td>9, 26, 52</td><td>Ranges; busy and slow to react</td></tr>
+      <tr><th scope="row">Supertrend</th><td>Trend</td><td>Where is the trailing trend line?</td><td>ATR 10 × 3</td><td>Choppy markets flip it back and forth</td></tr>
+      <tr><th scope="row">Parabolic SAR</th><td>Trend</td><td>Where should a trailing stop sit?</td><td>Step 0.02, max 0.2</td><td>Always signals a position; constant reversals in ranges</td></tr>
+      <tr><th scope="row">RSI</th><td>Momentum</td><td>Is the move overextended?</td><td>14 days, 70/30 levels</td><td>Strong trends: stays overbought or oversold for weeks</td></tr>
+      <tr><th scope="row">Stochastic</th><td>Momentum</td><td>Where is the close within the recent range?</td><td>14 days, smoothed 3 and 3, 80/20 levels</td><td>Very noisy; pinned at extremes in trends</td></tr>
+      <tr><th scope="row">CCI</th><td>Momentum</td><td>How far is price from its average?</td><td>20 days, ±100 levels</td><td>Unbounded; extremes can keep extending</td></tr>
+      <tr><th scope="row">Williams %R</th><td>Momentum</td><td>Is the close near the top or bottom of the range?</td><td>14 days, −20/−80 levels</td><td>Fast and jumpy; same weakness as the Stochastic</td></tr>
+      <tr><th scope="row">Rate of Change (ROC)</th><td>Momentum</td><td>How much has price changed in N days?</td><td>14 days, zero line</td><td>Raw and noisy; sensitive to the price N days ago</td></tr>
+      <tr><th scope="row">Bollinger Bands</th><td>Volatility</td><td>Is price stretched relative to recent volatility?</td><td>20-day SMA ± 2 standard deviations</td><td>Trends "walk the band"; touches are not reversals</td></tr>
+      <tr><th scope="row">ATR</th><td>Volatility</td><td>How far does price typically move in a day?</td><td>14 days</td><td>No direction; in price units, so compare as a % of price</td></tr>
+      <tr><th scope="row">Keltner Channels</th><td>Volatility</td><td>Is price breaking out of its normal channel?</td><td>20-day EMA ± 2 × ATR 10</td><td>False breakouts in quiet ranges</td></tr>
+      <tr><th scope="row">OBV</th><td>Volume</td><td>Is volume flowing in on up days?</td><td>Cumulative</td><td>One huge-volume day distorts it; the level itself is meaningless</td></tr>
+      <tr><th scope="row">MFI</th><td>Volume</td><td>RSI weighted by volume: is buying exhausted?</td><td>14 days, 80/20 levels</td><td>Same as RSI in strong trends</td></tr>
+      <tr><th scope="row">CMF</th><td>Volume</td><td>Did sessions close near highs or lows, on what volume?</td><td>20 days, zero line</td><td>Ignores overnight gaps</td></tr>
+      <tr><th scope="row">VWAP</th><td>Volume</td><td>What is the average price paid, weighted by volume?</td><td>Anchored to the start of the displayed range</td><td>Depends entirely on the starting point</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>Trend indicators: which way, and how strong?</h2>
+
+<p><strong>Moving averages</strong> are the foundation: the average close over the last N days, drawn as a line. Price above a rising average signals an uptrend. The 200-day line is the classic long-term filter; the <%= link_to_article "moving-averages-sma-vs-ema" %> guide explains SMA versus EMA and shows how the S&amp;P 500 has behaved above and below it, and the <%= link_to_article "golden-cross-death-cross", "golden cross and death cross" %> article covers the 50/200 crossover.</p>
+
+<p><strong>MACD</strong> subtracts the 26-day EMA from the 12-day EMA, then smooths the result with a 9-day EMA signal line. It sits between trend and momentum: it shows whether the trend is accelerating. See the <%= link_to_article "macd-indicator", "MACD guide" %>.</p>
+
+<p><strong>ADX</strong> measures trend strength on a 0–100 scale regardless of direction. Readings above roughly 25 are commonly treated as trending, below 20 as range-bound. Its main use is deciding which other tools to trust: trend tools when ADX is high, oscillators when it is low. More in the <%= link_to_article "adx-indicator", "ADX guide" %>.</p>
+
+<p><strong>Ichimoku</strong> combines five lines into a "cloud" that marks trend, support and momentum at once (<%= link_to_article "ichimoku-cloud", "Ichimoku explained" %>). <strong>Supertrend</strong> and <strong>Parabolic SAR</strong> draw a line that flips sides when the trend changes, which makes them popular as trailing stops; both are always "in" a position, which is exactly why they bleed in sideways markets.</p>
+
+<h2>Momentum indicators: is the move running out of steam?</h2>
+
+<p>Momentum oscillators compare the latest price with recent prices and swing within a range, flagging "overbought" and "oversold" extremes.</p>
+
+<ul>
+  <li><strong>RSI</strong> compares average gains with average losses over 14 days on a 0–100 scale. Above 70 is overbought, below 30 oversold. In an uptrend, RSI often holds above 40 on pullbacks, which is more useful than the 30 line. Full detail in the <%= link_to_article "rsi-indicator", "RSI guide" %>.</li>
+  <li><strong>The Stochastic oscillator</strong> shows where today's close sits within the high–low range of the last 14 days, smoothed into %K and %D lines. See the <%= link_to_article "stochastic-oscillator", "Stochastic oscillator guide" %>.</li>
+  <li><strong>Williams %R</strong> is essentially an unsmoothed Stochastic flipped onto a 0 to −100 scale.</li>
+  <li><strong>CCI</strong> measures how far the typical price is from its 20-day average, scaled so most readings fall between −100 and +100.</li>
+  <li><strong>ROC</strong> is the plainest of all: the percentage change over N days.</li>
+</ul>
+
+<p>Pick one. These indicators are built from the same recent prices, so they rise and fall together; a chart showing RSI, Stochastic and Williams %R all oversold has given you one signal, not three.</p>
+
+<h2>Volatility indicators: how much does it usually move?</h2>
+
+<p><strong>Bollinger Bands</strong> plot a 20-day average with bands two standard deviations above and below. Narrow bands (a "squeeze") mark unusually quiet periods that often precede large moves, in either direction. Touching a band is not a reversal signal on its own. See <%= link_to_article "bollinger-bands" %>.</p>
+
+<p><strong>ATR</strong> (Average True Range) is the average daily range, including gaps, over 14 days. It has no direction; its job is sizing. A stop placed two ATRs away adapts to a calm utility stock and to a volatile chipmaker like <%= link_to_instrument "NVDA", "Nvidia" %> alike. Divide ATR by the price to compare assets: a $5 ATR is large on a $50 stock and small on a $500 one. The <%= link_to_article "average-true-range-atr", "ATR guide" %> covers stops and position sizing.</p>
+
+<p><strong>Keltner Channels</strong> are a smoother cousin of Bollinger Bands: a 20-day EMA with bands two ATRs away. When Bollinger Bands contract inside Keltner Channels, volatility is unusually compressed.</p>
+
+<h2>Volume indicators: is money confirming the price?</h2>
+
+<ul>
+  <li><strong>OBV</strong> (On-Balance Volume) adds the day's volume on up closes and subtracts it on down closes. What matters is its direction: OBV making new highs with price confirms the move; OBV falling while price rises is a warning.</li>
+  <li><strong>MFI</strong> (Money Flow Index) is an RSI that weights each day by volume, on the same 0–100 scale with 80/20 levels.</li>
+  <li><strong>CMF</strong> (Chaikin Money Flow) averages, over 20 days, where each session closed within its range, weighted by volume. Persistently above zero suggests accumulation.</li>
+  <li><strong>VWAP</strong> is the volume-weighted average price. Day traders reset it every session; on VantageLedger's daily charts it is anchored to the first day of the range you are viewing, so it shows the average price paid by everyone who traded since then.</li>
+</ul>
+
+<p>The <%= link_to_article "volume-indicators-obv-mfi-cmf", "guide to OBV, MFI and CMF" %> compares them in detail.</p>
+
+<h2>How to combine indicators without redundancy</h2>
+
+<p>The rule is simple: <strong>one indicator per job, and each must answer a different question.</strong> A balanced set looks like this:</p>
+
+<ol>
+  <li><strong>Trend filter</strong> (200-day SMA, or ADX for strength): decides which direction you trade, or whether you trade at all.</li>
+  <li><strong>Momentum trigger</strong> (RSI or Stochastic, not both): times entries within that trend, for example a pullback in an uptrend.</li>
+  <li><strong>Volatility gauge</strong> (ATR or Bollinger Bands): sets the stop distance and position size.</li>
+  <li><strong>Volume check</strong> (OBV or CMF): confirms or questions the move.</li>
+</ol>
+
+<p>Three combinations to avoid:</p>
+
+<ul>
+  <li><strong>Three momentum oscillators</strong>: redundant, as above.</li>
+  <li><strong>MACD plus a 12/26 EMA crossover</strong>: MACD <em>is</em> that crossover, drawn differently.</li>
+  <li><strong>Trend and mean-reversion signals with no rule for which wins</strong>: "buy when RSI is oversold" and "sell when price is below the 200-day" will often disagree. Decide in advance which one governs.</li>
+</ul>
+
+<h2>A sample workflow, from screen to alert</h2>
+
+<p>Here is one way a swing trader might use the four-job set on daily charts, for example on <%= link_to_instrument "AAPL", "Apple" %> or the <%= link_to_instrument "^GSPC", "S&P 500" %>:</p>
+
+<ol>
+  <li><strong>Screen</strong> for candidates. The <%= link_to "screener", screeners_path %> can list every asset whose 14-day RSI just crossed back above 40, or whose close is above its 200-day SMA.</li>
+  <li><strong>Confirm the trend</strong> on the chart: price above a rising 200-day average, ADX above about 20 and rising.</li>
+  <li><strong>Time the entry</strong>: wait for a pullback where RSI dips toward 40–50 and turns up, ideally near a support level.</li>
+  <li><strong>Check volume</strong>: is OBV near its highs, or diverging?</li>
+  <li><strong>Size the trade</strong> with ATR: stop two ATRs below the entry, position sized so that stop costs a fixed small share of the account.</li>
+  <li><strong>Automate the follow-up</strong>: an <%= link_to "indicator alert", indicator_alerts_path %> can email you if the close falls below the 50-day average, so the exit rule does not depend on your attention.</li>
+</ol>
+
+<p>Write the rules down before you test them, and judge them over dozens of trades, not one. The <%= link_to_article "technical-analysis-for-beginners", "beginner's guide to technical analysis" %> covers the risk side in more depth, and <%= link_to_article "stock-screener-guide" %> shows the screener step by step.</p>
+
+<p class="article-cta"><%= link_to "Screen assets by indicator", screeners_path, class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>What is the most accurate technical indicator?</h3>
+<p>None is accurate in the sense of predicting prices. Each works in some market conditions and fails in others: trend indicators in trends, oscillators in ranges. Judge an indicator by how it fits your timeframe and rules, tested over many trades.</p>
+
+<h3>Which indicators are best for long-term investors?</h3>
+<p>A 200-day moving average for the long-term trend is usually enough, perhaps with a monthly look at RSI to avoid buying into extreme euphoria. Long-term investors gain little from fast oscillators.</p>
+
+<h3>How many indicators should I use at once?</h3>
+<p>Two to four, each from a different family. More than that rarely adds information and makes conflicting signals likely.</p>
+
+<h3>Are default indicator settings the best?</h3>
+<p>They are conventions that make your chart comparable with everyone else's. Shorter settings react faster but give more false signals; longer settings are smoother but later. Change them only for a reason you can state, and avoid tuning them to fit past data.</p>

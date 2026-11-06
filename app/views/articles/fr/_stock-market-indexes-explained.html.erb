@@ -1,0 +1,149 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Un indice boursier résume en un seul chiffre l'évolution d'un panier d'actions défini : il sert de référence pour juger une performance et de modèle aux ETF qui le répliquent.</li>
+    <li>Le CAC 40, le S&amp;P 500 et les indices Nasdaq sont pondérés par la capitalisation boursière ; le Dow Jones est pondéré par le prix des actions, si bien qu'un titre à 500 $ y pèse dix fois plus qu'un titre à 50 $.</li>
+    <li>Le CAC 40 publié chaque jour est un indice de prix, sans les dividendes ; le DAX allemand est un indice de performance qui les réinvestit, ce qui fausse la comparaison directe.</li>
+    <li>Sur longue période, les dividendes réinvestis ont ajouté environ deux points de rendement par an au S&amp;P 500.</li>
+  </ul>
+</div>
+
+<p>Un <strong>indice boursier</strong> mesure l'évolution d'un ensemble d'actions avec un seul nombre. Quand on entend que « la Bourse de Paris a gagné 1 % », il s'agit du CAC 40. Les indices servent de référence pour juger un fonds ou un portefeuille, et de plan de construction aux ETF qui les copient.</p>
+
+<p>Chaque indice répond à trois questions : quelles actions en font partie, combien pèse chacune, et les dividendes sont-ils inclus ? Les réponses expliquent pourquoi le CAC 40, le S&amp;P 500 et le Dow Jones peuvent évoluer différemment le même jour, et pourquoi leurs rendements de long terme divergent.</p>
+
+<h2>Qu'est-ce qu'un indice boursier ?</h2>
+
+<p>Un fournisseur d'indices (Euronext, S&amp;P Dow Jones Indices, Nasdaq, FTSE Russell, MSCI, Deutsche Börse) publie un règlement qui définit les membres et leur poids, puis calcule le niveau de l'indice en continu pendant la séance. Ce niveau part d'une base arbitraire, 1 000 points au 31 décembre 1987 pour le CAC 40 : le chiffre en lui-même ne dit rien, seule sa variation compte.</p>
+
+<p>Les règles d'entrée varient. Certains indices sont mécaniques (le Russell 2000 retient les sociétés selon leur rang de taille), d'autres s'appuient sur un comité qui applique des critères publiés (le CAC 40, le S&amp;P 500, le Dow Jones). La composition est revue à intervalles réguliers, au gré des croissances, des fusions et des retraits de la cote.</p>
+
+<p>On n'achète pas un indice directement : on achète un fonds qui détient ses actions, comme un ETF. <%= link_to_article "what-is-an-etf" %> explique comment ces fonds suivent leur indice.</p>
+
+<h2>Pondération par le prix, par la capitalisation ou équipondération</h2>
+
+<p>Le poids de chaque action est la principale différence de construction entre les indices.</p>
+
+<h3>Pondéré par le prix : le Dow Jones</h3>
+
+<p>Le <%= link_to_instrument "^DJI", "Dow Jones Industrial Average" %> additionne le cours de ses 30 membres et divise le total par un <strong>diviseur</strong>, ajusté après chaque division d'actions ou changement de composition pour éviter les sauts. Une action au cours élevé pèse donc lourd, quelle que soit la taille de l'entreprise.</p>
+
+<p>Prenons deux membres fictifs. La société A cote 500 $ avec 100 millions d'actions (50 milliards de dollars de capitalisation). La société B cote 50 $ avec 2 milliards d'actions (100 milliards). Dans un indice pondéré par les prix, une hausse de 10 % de A ajoute 50 $ à la somme des cours ; la même hausse de B n'en ajoute que 5. La plus petite entreprise fait bouger l'indice dix fois plus. Une division d'actions, qui ne change rien à l'entreprise, réduit son poids dans le Dow.</p>
+
+<p class="article-formula">Dow Jones = Somme des 30 cours ÷ Diviseur du Dow</p>
+
+<h3>Pondéré par la capitalisation : CAC 40, S&amp;P 500, Nasdaq</h3>
+
+<p>La plupart des indices modernes pondèrent chaque société par sa <strong>capitalisation boursière</strong>, le cours multiplié par le nombre d'actions. Dans l'exemple, B pèserait deux fois plus que A, conformément à leur taille réelle. Le <%= link_to_instrument "^FCHI", "CAC 40" %>, le <%= link_to_instrument "^GSPC", "S&P 500" %>, les indices Nasdaq, le DAX et le MSCI World fonctionnent ainsi.</p>
+
+<p class="article-formula">Poids d'une action = Sa capitalisation flottante ÷ Capitalisation flottante totale de l'indice</p>
+
+<p>Conséquence : les plus grandes sociétés dominent. Ces dernières années, les dix premières capitalisations ont représenté plus d'un tiers du S&amp;P 500. Pour limiter cet effet, le CAC 40 plafonne le poids de chaque valeur, et le Nasdaq-100 applique une pondération « modifiée » qui écrête ses plus gros membres.</p>
+
+<h3>Le flottant</h3>
+
+<p>Les indices pondérés par la capitalisation ne retiennent en général que le <strong>flottant</strong> : les actions réellement disponibles à l'achat. Les participations des familles fondatrices, de l'État ou d'une maison mère sont exclues. C'est important à Paris, où plusieurs grandes sociétés ont un actionnaire de contrôle : elles pèsent moins dans le CAC 40 que leur capitalisation totale ne le laisserait penser.</p>
+
+<h3>Équipondéré</h3>
+
+<p>Un indice équipondéré donne le même poids à chaque membre à chaque rééquilibrage : la 500<sup>e</sup> valeur du S&amp;P 500 Equal Weight pèse autant que la première. Il penche vers les plus petites sociétés, coûte plus cher à répliquer et peut s'écarter fortement de la version pondérée par la capitalisation les années où les géants mènent ou décrochent.</p>
+
+<h2>Indice de prix ou indice dividendes réinvestis ?</h2>
+
+<p>Un <strong>indice de prix</strong> ne suit que les cours. Quand une société verse un dividende, son cours baisse à peu près d'autant au détachement, et l'indice de prix enregistre une petite baisse alors que les actionnaires ont touché de l'argent. Un <strong>indice de rendement total</strong> (dividendes réinvestis) suppose que chaque dividende est réinvesti : c'est ce que gagne réellement le porteur d'un ETF capitalisant, aux frais près.</p>
+
+<p>Le S&amp;P 500 est coté en indice de prix (<%= link_to_instrument "^GSPC", "^GSPC" %>), sa version dividendes réinvestis est <%= link_to_instrument "^SP500TR", "^SP500TR" %>. Le CAC 40 a lui aussi des versions dividendes réinvestis (CAC 40 GR et NR), auxquelles se réfèrent les ETF CAC 40. Comparer un fonds à un indice de prix flatte toujours le fonds : comparez-le à la version dividendes réinvestis.</p>
+
+<h2>Les grands indices américains</h2>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Indice</th>
+        <th scope="col">Membres</th>
+        <th scope="col">Pondération</th>
+        <th scope="col">Ce qu'il représente</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row"><%= link_to_instrument "^GSPC", "S&P 500" %></th>
+        <td>Environ 500</td>
+        <td>Capitalisation flottante</td>
+        <td>Les grandes entreprises américaines, environ 80 % de la valeur du marché</td>
+      </tr>
+      <tr>
+        <th scope="row"><%= link_to_instrument "^DJI", "Dow Jones" %></th>
+        <td>30</td>
+        <td>Cours de l'action</td>
+        <td>Un petit groupe de valeurs phares, publié depuis 1896</td>
+      </tr>
+      <tr>
+        <th scope="row"><%= link_to_instrument "^IXIC", "Nasdaq Composite" %></th>
+        <td>Plusieurs milliers</td>
+        <td>Capitalisation</td>
+        <td>Presque toutes les actions cotées au Nasdaq, très technologique</td>
+      </tr>
+      <tr>
+        <th scope="row"><%= link_to_instrument "^NDX", "Nasdaq-100" %></th>
+        <td>Environ 100</td>
+        <td>Capitalisation modifiée</td>
+        <td>Les plus grandes sociétés non financières du Nasdaq</td>
+      </tr>
+      <tr>
+        <th scope="row"><%= link_to_instrument "^RUT", "Russell 2000" %></th>
+        <td>Environ 2 000</td>
+        <td>Capitalisation flottante</td>
+        <td>Les petites capitalisations américaines</td>
+      </tr>
+      <tr>
+        <th scope="row"><%= link_to_instrument "^W5000", "Wilshire 5000" %></th>
+        <td>Plusieurs milliers</td>
+        <td>Capitalisation flottante</td>
+        <td>Quasiment tout le marché américain</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Malgré son nom, le Wilshire 5000 compte aujourd'hui bien moins de 5 000 valeurs, le nombre de sociétés cotées aux États-Unis ayant fortement diminué depuis son lancement dans les années 1970. Le tableau ci-dessous compare leurs performances, en dollars, sur les mêmes périodes jusqu'à la dernière clôture. Tous sont des indices de prix, sauf ^SP500TR, ajouté pour montrer le poids des dividendes.</p>
+
+<%= article_trailing_returns "^GSPC", "^SP500TR", "^DJI", "^IXIC", "^NDX", "^RUT", years: [1, 5, 10, 20, 30] %>
+
+<p>Les écarts viennent de la composition. Les indices Nasdaq, concentrés sur la technologie, ont mené le marché une bonne partie des vingt dernières années, mais ce sont aussi eux qui ont le plus chuté : le Nasdaq-100 a perdu environ 83 % entre son sommet de mars 2000 et son point bas d'octobre 2002. Les petites capitalisations ont fait moins bien que les grandes sur la plupart des périodes affichées. Pour le détail année par année, voyez <%= link_to_article "sp-500-historical-returns" %> et <%= link_to_article "nasdaq-100-historical-returns" %>.</p>
+
+<h2>Le CAC 40, le DAX et les indices mondiaux</h2>
+
+<p>Le <strong>CAC 40</strong> réunit 40 des plus grandes sociétés cotées sur Euronext Paris, pondérées par leur capitalisation flottante avec un plafond par valeur. Le <%= link_to_instrument "^GDAXI", "DAX" %> regroupe les 40 plus grandes sociétés allemandes cotées à Francfort ; il en comptait 30 jusqu'en 2021.</p>
+
+<p>Une différence de construction compte beaucoup : le DAX est un <strong>indice de performance</strong> qui réinvestit les dividendes, alors que le CAC 40 diffusé chaque jour est un indice de prix. Le tableau ci-dessous les compare en euros, mais gardez en tête que la colonne du DAX inclut les dividendes et pas celle du CAC 40. Une bonne part de l'avance apparente du DAX vient de là. <%= link_to_article "cac-40-historical-returns" %> détaille l'historique du CAC 40 et le rôle des dividendes.</p>
+
+<%= article_trailing_returns "^FCHI", "^GDAXI", years: [1, 5, 10, 20, 30] %>
+
+<p>À côté des indices nationaux, l'investisseur français croise souvent le <strong>SBF 120</strong> (les 120 valeurs les plus importantes de Paris), l'<strong>Euro Stoxx 50</strong> (50 grandes sociétés de la zone euro) et surtout le <strong>MSCI World</strong>, qui couvre les grandes et moyennes capitalisations des pays développés et sert de référence aux ETF Monde les plus populaires du PEA. <%= link_to_article "msci-world-vs-sp-500" %> le compare au S&amp;P 500.</p>
+
+<h2>À quoi servent les indices pour un investisseur ?</h2>
+
+<ul>
+  <li><strong>Ce sont des étalons.</strong> Un fonds ou un portefeuille d'actions se juge face à l'indice dividendes réinvestis du marché où il investit. S'il fait moins bien pendant des années, un ETF aurait mieux fait.</li>
+  <li><strong>Ce sont eux que les ETF achètent.</strong> Choisir l'indice, c'est choisir ce que l'on possède : 40 grandes valeurs françaises, 500 américaines, ou les pays développés du monde entier.</li>
+  <li><strong>Ils révèlent la concentration.</strong> Regarder les premières lignes d'un indice montre quelle part de votre argent dépend de quelques entreprises.</li>
+  <li><strong>Ils structurent l'histoire des marchés.</strong> Marchés haussiers, baissiers et krachs se définissent par les variations d'un grand indice ; <%= link_to_article "bull-vs-bear-market" %> explique les seuils.</li>
+</ul>
+
+<p class="article-cta"><%= link_to "Explorer les indices boursiers", instruments_path(category: "index"), class: "btn btn-primary" %></p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Quelle différence entre le Dow Jones et le S&amp;P 500 ?</h3>
+<p>Le Dow Jones compte 30 grandes sociétés américaines pondérées par le prix de leur action ; le S&amp;P 500 en compte environ 500, pondérées par leur capitalisation. Le S&amp;P 500 est la mesure la plus large et la plus représentative du marché américain.</p>
+
+<h3>Le CAC 40 inclut-il les dividendes ?</h3>
+<p>Non, le CAC 40 publié chaque jour est un indice de prix. Ses versions dividendes réinvestis (GR, NR) servent de référence aux ETF CAC 40 et sont la bonne base de comparaison pour un fonds.</p>
+
+<h3>Pourquoi le DAX semble-t-il avoir beaucoup mieux fait que le CAC 40 ?</h3>
+<p>En partie parce que le DAX réinvestit les dividendes alors que le CAC 40 n'en tient pas compte. Pour une comparaison juste, il faut mettre le DAX face au CAC 40 dividendes réinvestis.</p>
+
+<h3>Peut-on investir directement dans un indice ?</h3>
+<p>Pas directement, mais un ETF détient les actions de l'indice dans les mêmes proportions et en restitue la performance dividendes réinvestis, moins de faibles frais.</p>

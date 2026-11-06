@@ -1,0 +1,22 @@
+<figure class="article-data">
+  <% if result.full_years.any? %>
+    <p class="article-data-summary">
+      <%= t("articles.data.calendar_returns.summary",
+            positive: result.positive_count, total: result.full_years.size,
+            best_year: result.best.year, best: article_percent(result.best.change),
+            worst_year: result.worst.year, worst: article_percent(result.worst.change)) %>
+    </p>
+  <% end %>
+  <ul class="article-years">
+    <% result.rows.reverse_each do |row| %>
+      <li class="article-year">
+        <span class="article-year-label"><%= article_year_label(row) %></span>
+        <span class="article-figure <%= article_change_class(row.change) %>"><%= article_percent(row.change) %></span>
+      </li>
+    <% end %>
+  </ul>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.calendar_returns.caption_html",
+          name: link_to_instrument(result.series.symbol, result.series.name), date: article_date(result.as_of)) %>
+  </figcaption>
+</figure>

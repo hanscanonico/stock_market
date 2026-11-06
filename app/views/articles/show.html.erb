@@ -1,27 +1,78 @@
 <% set_seo(
-     title: t("seo.articles.#{@article[:slug]}.title"),
-     description: t("seo.articles.#{@article[:slug]}.description"),
-     canonical: article_url(@article[:slug])
+     title: @page.title,
+     description: @page.description,
+     canonical: @page.canonical_url,
+     alternates: @page.alternate_urls,
+     article: @page.seo_article_meta
    ) %>
+<%= json_ld(@page.article_schema) %>
+<%= json_ld(@page.breadcrumb_schema) %>
+<% body = article_body(@page.article) %>
 
-<%= json_ld({
-      "@context" => "https://schema.org",
-      "@type" => "Article",
-      "headline" => t("seo.articles.#{@article[:slug]}.title"),
-      "description" => t("seo.articles.#{@article[:slug]}.description"),
-      "url" => article_url(@article[:slug]),
-      "inLanguage" => I18n.locale.to_s,
-      "publisher" => {
-        "@type" => "Organization",
-        "name" => "VantageLedger",
-        "url" => "https://vantage-ledger.com"
-      }
-    }) %>
+<div class="container-narrow article-page">
+  <nav class="article-breadcrumb" aria-label="<%= t("articles.show.breadcrumb") %>">
+    <%= link_to t("articles.show.back"), articles_path %>
+  </nav>
 
-<div class="container-narrow my-8">
-  <%= link_to t("articles.show.back"), articles_path, class: "text-secondary text-sm mb-6 inline-block" %>
+  <article class="article">
+    <header class="article-header">
+      <p class="eyebrow"><%= link_to @page.category_name, articles_path(anchor: @page.category.dasherize) %></p>
+      <h1 class="article-title"><%= @page.headline %></h1>
+      <p class="article-dek"><%= @page.description %></p>
+      <p class="article-meta">
+        <span><%= @page.date_label %> <%= article_date(@page.updated_on) %></span>
+        <span aria-hidden="true">·</span>
+        <span><%= t("articles.show.reading_time", count: @page.reading_minutes) %></span>
+      </p>
+    </header>
 
-  <article class="article-content leading-relaxed">
-    <%= render "articles/#{I18n.locale}/#{@article[:slug]}" %>
+    <% if body.takeaways? %>
+      <div class="article-content"><%= body.takeaways_html %></div>
+    <% end %>
+
+    <% if body.table_of_contents? %>
+      <nav class="article-toc" aria-labelledby="article-toc-title">
+        <p id="article-toc-title" class="article-toc-title"><%= t("articles.show.toc") %></p>
+        <ol class="article-toc-list">
+          <% body.headings.each do |heading| %>
+            <li><a href="#<%= heading.id %>"><%= heading.text %></a></li>
+          <% end %>
+        </ol>
+      </nav>
+    <% end %>
+
+    <div class="article-content">
+      <%= body.to_html %>
+    </div>
+
+    <p class="article-disclaimer"><%= t("articles.show.disclaimer") %></p>
+
+    <% if @page.instruments.any? %>
+      <section class="article-instruments" aria-labelledby="article-instruments-title">
+        <h2 id="article-instruments-title" class="article-aside-title"><%= t("articles.show.instruments") %></h2>
+        <ul class="article-instrument-list">
+          <% @page.instruments.each do |asset| %>
+            <li>
+              <%= link_to instrument_path(asset.symbol), class: "article-instrument" do %>
+                <span class="article-instrument-name"><%= asset.name %></span>
+                <span class="article-instrument-symbol"><%= asset.symbol %></span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </section>
+    <% end %>
+
+    <section class="article-related" aria-labelledby="article-related-title">
+      <h2 id="article-related-title" class="article-aside-title"><%= t("articles.show.related") %></h2>
+      <ul class="article-related-list">
+        <% @page.related.each do |related| %>
+          <li class="article-related-item">
+            <%= link_to related.title, article_path(related.slug), class: "article-related-link" %>
+            <p class="article-related-description"><%= related.description %></p>
+          </li>
+        <% end %>
+      </ul>
+    </section>
   </article>
 </div>

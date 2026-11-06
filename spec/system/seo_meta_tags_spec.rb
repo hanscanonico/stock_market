@@ -84,7 +84,7 @@ RSpec.describe "SEO Meta Tags", type: :system do
 
   describe "article show page" do
     it "renders Article JSON-LD" do
-      visit article_path("investir-en-bourse")
+      visit article_path("how-to-invest-in-stocks")
 
       json_ld_scripts = page.all('script[type="application/ld+json"]', visible: :all)
       json_ld_data = json_ld_scripts.map { |s| JSON.parse(s.text(:all)) }

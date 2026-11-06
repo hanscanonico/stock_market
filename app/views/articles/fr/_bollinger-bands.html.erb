@@ -1,0 +1,161 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Les bandes de Bollinger sont une moyenne mobile simple à 20 jours entourée de deux bandes situées à deux écarts-types au-dessus et en dessous ; VantageLedger utilise l'écart-type de population, comme le prescrit John Bollinger.</li>
+    <li>Une clôture hors des bandes n'a rien de rare : de 2016 à 2025, le S&amp;P 500 a clôturé en dehors lors d'environ 11 % des séances, Apple, Tesla et le bitcoin lors d'environ 13 %.</li>
+    <li>Le %B indique où se situe le cours dans les bandes (0 = bande basse, 1 = bande haute) et la largeur de bande mesure l'écartement des bandes par rapport à la moyenne.</li>
+    <li>Un squeeze, quand la largeur de bande tombe à son plus bas depuis plusieurs mois, signale une volatilité anormalement faible, pas la direction du prochain mouvement.</li>
+    <li>Dans une tendance forte, le cours peut « marcher » le long d'une bande pendant des semaines : toucher la bande haute n'est donc pas, à lui seul, un signal de vente.</li>
+  </ul>
+</div>
+
+<p>Les <strong>bandes de Bollinger</strong> forment une enveloppe de volatilité autour du cours : une moyenne mobile au centre et deux bandes qui s'écartent quand le marché s'agite et se resserrent quand il se calme. John Bollinger les a mises au point au début des années 1980, et elles figurent aujourd'hui sur presque toutes les plateformes graphiques.</p>
+
+<p>Les bandes répondent à une seule question : le cours est-il haut ou bas par rapport à sa propre fourchette récente ? Elles ne disent pas s'il va se retourner. Cette nuance explique les deux grandes façons de les utiliser, parier sur un retour à la moyenne ou sur une cassure, et pourquoi chacune ne fonctionne que dans le bon contexte de marché.</p>
+
+<h2>Comment se calculent les bandes de Bollinger ?</h2>
+
+<p>Les réglages standards sont 20 périodes et 2 écarts-types :</p>
+
+<p class="article-formula">Bande centrale = moyenne mobile simple des 20 dernières clôtures<br>Bande haute = bande centrale + 2 × écart-type des 20 dernières clôtures<br>Bande basse = bande centrale − 2 × écart-type des 20 dernières clôtures</p>
+
+<p>L'<strong>écart-type</strong> mesure la dispersion des 20 clôtures autour de leur moyenne. VantageLedger le calcule comme un écart-type <strong>de population</strong>, en divisant par 20 et non par 19, ce qui correspond à la méthode de Bollinger. Certains tableurs et plateformes utilisent par défaut l'écart-type d'échantillon (division par N − 1), qui donne des bandes légèrement plus larges : c'est l'origine des petits écarts d'un site à l'autre.</p>
+
+<p>Construites sur l'écart-type, les bandes réagissent automatiquement à la volatilité. Un marché calme produit des bandes étroites ; une chute brutale les fait s'écarter en quelques jours.</p>
+
+<h2>Exemple chiffré : le S&amp;P 500 le 4 avril 2025</h2>
+
+<p>La chute liée aux droits de douane début avril 2025 en donne une illustration nette. Le 4 avril 2025, le <%= link_to_instrument "^GSPC", "S&P 500" %> a clôturé à 5 074,08 points après deux séances de fortes pertes. La fenêtre de 20 séances allait du 10 mars au 4 avril.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">Composante (4 avril 2025)</th><th scope="col">Valeur</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Bande centrale (moyenne 20 jours)</th><td>5 607,95</td></tr>
+      <tr><th scope="row">Écart-type de population</th><td>147,08</td></tr>
+      <tr><th scope="row">Bande haute (5 607,95 + 2 × 147,08)</th><td>5 902,12</td></tr>
+      <tr><th scope="row">Bande basse (5 607,95 − 2 × 147,08)</th><td>5 313,79</td></tr>
+      <tr><th scope="row">Clôture</th><td>5 074,08</td></tr>
+      <tr><th scope="row">%B</th><td>−0,41</td></tr>
+      <tr><th scope="row">Largeur de bande</th><td>10,5 %</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>La clôture se trouvait environ 240 points sous la bande basse, d'où un %B négatif. Avec l'écart-type d'échantillon (150,90), les bandes auraient été environ 8 points plus larges de chaque côté. Deux jours plus tôt, le 2 avril, la largeur de bande était de 4,8 % ; le 8 avril, elle atteignait 16,6 %, la chute alimentant directement l'écart-type.</p>
+
+<p>Cette clôture sous la bande basse était-elle un signal d'achat ? Pas en soi : l'indice a encore reculé et clôturé plus bas les 7 et 8 avril, avant de rebondir violemment le 9 avril.</p>
+
+<h2>%B et largeur de bande : les deux chiffres derrière les bandes</h2>
+
+<p>Bollinger a créé deux indicateurs dérivés qui traduisent le graphique en chiffres.</p>
+
+<p class="article-formula">%B = (clôture − bande basse) ÷ (bande haute − bande basse)<br>Largeur de bande = (bande haute − bande basse) ÷ bande centrale</p>
+
+<ul>
+  <li><strong>Le %B</strong> situe le cours dans les bandes. 1 signifie une clôture sur la bande haute, 0 sur la bande basse, 0,5 sur la bande centrale. Au-dessus de 1 ou sous 0, le cours est sorti des bandes. Dans l'exemple : (5 074,08 − 5 313,79) ÷ (5 902,12 − 5 313,79) = −0,41.</li>
+  <li><strong>La largeur de bande</strong> (bandwidth) mesure l'écartement des bandes en proportion de la moyenne. C'est la façon la plus propre de comparer la volatilité dans le temps ou d'un actif à l'autre, et la base du squeeze.</li>
+</ul>
+
+<p>Comme c'est un ratio, le %B se compare d'un actif à l'autre, ce que ne permettent pas les cours bruts : un %B de 1,1 a le même sens sur une action à 20 € et sur le S&amp;P 500.</p>
+
+<h2>Que signifie un cours qui touche une bande ?</h2>
+
+<p>On lit souvent que le cours reste dans des bandes à deux écarts-types environ 95 % du temps. C'est vrai pour une loi normale, mais les rendements de marché ont des queues plus épaisses et des tendances. Nous avons compté la part des clôtures quotidiennes hors des bandes (20 jours, 2 écarts-types) entre 2016 et 2025 (clôtures des actions ajustées des divisions et des dividendes, S&amp;P 500 en indice de prix) :</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">Actif, 2016-2025</th><th scope="col">Clôtures au-dessus de la bande haute</th><th scope="col">Clôtures sous la bande basse</th><th scope="col">Largeur de bande médiane</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">S&amp;P 500</th><td>6,0 %</td><td>4,8 %</td><td>5,2 %</td></tr>
+      <tr><th scope="row"><%= link_to_instrument "AAPL", "Apple" %></th><td>8,6 %</td><td>4,6 %</td><td>10,7 %</td></tr>
+      <tr><th scope="row"><%= link_to_instrument "TSLA", "Tesla" %></th><td>8,2 %</td><td>5,1 %</td><td>20,5 %</td></tr>
+      <tr><th scope="row">Bitcoin</th><td>8,7 %</td><td>4,5 %</td><td>18,0 %</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Deux leçons s'en dégagent. D'abord, une clôture hors des bandes survient environ une séance sur huit à dix : toucher une bande est un événement banal, pas un extrême. Ensuite, les clôtures au-dessus de la bande haute ont été plus fréquentes que celles sous la bande basse pour tous les actifs du tableau, reflet de marchés haussiers : la force a tendance à durer, et toucher la bande haute traduit plus souvent du momentum que de l'épuisement.</p>
+
+<h2>Le squeeze de Bollinger</h2>
+
+<p>Il y a <strong>squeeze</strong> (resserrement) quand la largeur de bande tombe à son plus bas niveau depuis plusieurs mois. La volatilité évolue par cycles : les périodes calmes précèdent les périodes agitées, et inversement. Un squeeze indique qu'un mouvement ample est plus probable que d'habitude. Il ne dit rien de sa direction.</p>
+
+<p>Pour fixer les ordres de grandeur : entre 2016 et 2025, la largeur de bande du S&amp;P 500 a été inférieure à 2,7 % une séance sur dix et supérieure à 10,8 % une séance sur dix, pour une médiane de 5,2 %. Pour Tesla, la même fourchette allait d'environ 10 % à 43 %. Ce qui est « serré » dépend donc entièrement de l'actif : un squeeze se définit par rapport à l'historique de l'actif lui-même, pas par un chiffre fixe.</p>
+
+<p>Ceux qui jouent le squeeze attendent en général la première clôture hors des bandes qui le suit, et cherchent souvent une confirmation par les volumes ou par un indicateur de tendance comme l'<%= link_to_article "adx-indicator", "ADX" %>. Le piège classique est la fausse sortie (« head fake ») : une première cassure dans un sens qui se retourne en vrai mouvement dans l'autre.</p>
+
+<h2>La marche le long des bandes : quand toucher une bande n'annonce pas un retournement</h2>
+
+<p>Dans une tendance forte, le cours peut clôturer sur la bande haute ou tout près, jour après jour, pendant que les bandes s'écartent et montent. Bollinger appelle cela <strong>marcher le long des bandes</strong> (walking the bands). C'est le signe d'une tendance puissante, et vendre à chaque contact avec la bande haute revient alors à vendre les meilleures séances de la tendance. L'inverse vaut lors d'un krach.</p>
+
+<p>La bande centrale fournit un repère pratique. Dans une tendance haussière saine, les replis s'arrêtent souvent près de la moyenne à 20 jours et le %B reste le plus souvent au-dessus de 0,5. Une clôture sous la bande centrale après une longue marche le long de la bande haute est l'un des premiers signes d'essoufflement.</p>
+
+<h2>Retour à la moyenne ou cassure : deux façons d'utiliser les bandes</h2>
+
+<ul>
+  <li><strong>Retour à la moyenne :</strong> acheter près ou sous la bande basse, revendre près de la bande centrale ou haute, en pariant sur un retour du cours vers sa moyenne. Cela fonctionne surtout en marché sans tendance et échoue lourdement en tendance, comme l'a montré avril 2025 à ceux qui ont acheté la première clôture sous la bande basse.</li>
+  <li><strong>Cassure :</strong> acheter une clôture au-dessus de la bande haute, surtout après un squeeze, en pariant que la hausse de la volatilité marque le début d'une tendance. Cela fonctionne quand un trading range débouche sur une tendance, et souffre dans les marchés hachés où les cassures échouent.</li>
+</ul>
+
+<p>Beaucoup de traders combinent les bandes avec un oscillateur. Une clôture sous la bande basse accompagnée d'une divergence haussière du <%= link_to_article "rsi-indicator", "RSI" %> constitue un signal de retour à la moyenne plus solide qu'un simple contact avec la bande. Dans l'<%= link_to "Alpha Arena", alpha_arena_path %> de VantageLedger, où tout se joue en argent fictif, l'un des agents maison à règles, Breakout Hunter, trade les cassures de bandes de Bollinger : vous pouvez suivre en public la façon dont cette approche est appliquée.</p>
+
+<h2>Bandes de Bollinger ou canaux de Keltner ?</h2>
+
+<p>Les <strong>canaux de Keltner</strong> se ressemblent mais mesurent la volatilité autrement. La version proposée sur les graphiques de VantageLedger prend pour ligne centrale une moyenne mobile exponentielle à 20 jours, avec des bandes à 2 fois l'<%= link_to_article "average-true-range-atr", "Average True Range (ATR)" %> sur 10 jours au-dessus et en dessous.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col"></th><th scope="col">Bandes de Bollinger</th><th scope="col">Canaux de Keltner</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Ligne centrale</th><td>Moyenne simple 20 jours</td><td>Moyenne exponentielle 20 jours</td></tr>
+      <tr><th scope="row">Mesure de volatilité</th><td>Écart-type des clôtures</td><td>Average True Range (utilise plus hauts et plus bas)</td></tr>
+      <tr><th scope="row">Réaction à un choc</th><td>Rapide et ample : un seul gros mouvement écarte fortement les bandes</td><td>Plus lisse</td></tr>
+      <tr><th scope="row">Bande basse, S&amp;P 500, 4 avril 2025</th><td>5 313,79</td><td>5 341,18</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Comme l'écart-type élève chaque écart au carré, les bandes de Bollinger réagissent plus violemment à un mouvement isolé de grande ampleur. Certains traders combinent les deux : un squeeze est signalé quand les bandes de Bollinger se resserrent à l'intérieur des canaux de Keltner, c'est-à-dire quand la volatilité mesurée par l'écart-type passe sous la volatilité mesurée par les fourchettes de cours.</p>
+
+<h2>Quels réglages pour les actions, les indices et les cryptos ?</h2>
+
+<p>Les réglages de Bollinger, 20 périodes et 2 écarts-types, conviennent à la plupart des graphiques quotidiens, et ce sont ceux de VantageLedger par défaut. Le graphique propose aussi 10 et 50 périodes.</p>
+
+<ul>
+  <li><strong>Plus court (10) :</strong> colle au cours, adapté au trading de court terme. Bollinger suggère alors de réduire légèrement le multiplicateur, vers 1,9.</li>
+  <li><strong>Standard (20) :</strong> environ un mois de bourse, la référence de la plupart des traders.</li>
+  <li><strong>Plus long (50) :</strong> une enveloppe plus lente pour la tendance intermédiaire ; Bollinger suggère environ 2,1 écarts-types.</li>
+</ul>
+
+<p>Pour des actifs volatils comme Tesla ou le bitcoin, les bandes sont simplement beaucoup plus larges, ce que l'écart-type gère tout seul : inutile de modifier le multiplicateur pour les « ajuster ». Gardez en tête que le bitcoin cote sept jours sur sept : 20 périodes couvrent moins de trois semaines calendaires, contre environ quatre pour une action du CAC 40 ou de Wall Street. Pour la volatilité du marché américain dans son ensemble, lisez notre article sur le <%= link_to_article "vix-volatility-index", "VIX" %>.</p>
+
+<h2>Utiliser les bandes de Bollinger sur VantageLedger</h2>
+
+<p>Ouvrez n'importe quelle page d'instrument et ajoutez les bandes de Bollinger depuis le sélecteur d'indicateurs : elles s'affichent sur le graphique des cours avec les bandes centrale, haute et basse. Ajoutez en même temps les canaux de Keltner pour comparer les deux enveloppes, ou l'ATR pour un panneau de volatilité séparé.</p>
+
+<p>Le screener peut comparer une bande au cours sur l'ensemble des actifs. Choisissez la condition « bande haute croise à la baisse le cours », ce qui équivaut à une clôture qui casse la bande par le haut, pour repérer les cassures, ou « bande basse au-dessus du cours » pour repérer les baisses excessives. Une alerte sur indicateur fait la même chose pour un actif précis et vous envoie un e-mail, une fois par jour après la clôture, quand la condition est remplie.</p>
+
+<p class="article-cta"><%= link_to "Chercher des cassures de Bollinger", screeners_path, class: "btn btn-primary" %></p>
+
+<p>Les alertes se créent depuis la <%= link_to "page des alertes", indicator_alerts_path %> ; un compte gratuit peut en garder une active.</p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Quels sont les meilleurs réglages pour les bandes de Bollinger ?</h3>
+<p>20 périodes et 2 écarts-types, les réglages de Bollinger lui-même, font référence en graphique quotidien. Des périodes plus courtes conviennent au court terme, des plus longues à la tendance intermédiaire, avec un multiplicateur légèrement ajusté si vous suivez les recommandations de Bollinger.</p>
+
+<h3>Un cours qui sort par le haut des bandes de Bollinger est-il haussier ?</h3>
+<p>Il traduit un momentum fort, et en tendance le cours peut longer la bande haute pendant des semaines. Cela ne devient un avertissement que si le momentum faiblit, par exemple avec une clôture repassant sous la bande centrale.</p>
+
+<h3>Les bandes de Bollinger utilisent-elles l'écart-type d'échantillon ou de population ?</h3>
+<p>Bollinger prescrit l'écart-type de population, calculé en divisant par le nombre de périodes, et VantageLedger s'y conforme. Les plateformes qui utilisent la version d'échantillon tracent des bandes légèrement plus larges.</p>
+
+<h3>Les bandes de Bollinger fonctionnent-elles sur les cryptos ?</h3>
+<p>Le calcul est identique, et les bandes s'adaptent d'elles-mêmes à la volatilité plus forte du bitcoin. De 2016 à 2025, la largeur de bande médiane du bitcoin a été plus de trois fois celle du S&amp;P 500, et il a clôturé un peu plus souvent hors de ses bandes.</p>

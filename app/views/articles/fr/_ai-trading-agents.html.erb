@@ -1,0 +1,135 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Un agent IA de trading est un logiciel qui transforme des données de marché en ordres d'achat et de vente, à partir de règles fixes ou d'un grand modèle de langage qui raisonne sur les données avant de décider.</li>
+    <li>Les modèles de langage savent lire des données, expliquer une décision et suivre une méthode ; rien ne leur donne par défaut un avantage sur le marché.</li>
+    <li>Les backtests de modèles de langage sont peu fiables : ces modèles ont été entraînés sur des textes écrits après bon nombre des dates testées, et peuvent donc « connaître » la suite.</li>
+    <li>Un test équitable se déroule vers l'avant, sans connaître la suite, facture frais et glissement, se compare à l'achat-conservation et à une référence aléatoire, dure assez longtemps et publie chaque décision.</li>
+    <li>Les classements de court terme sont surtout du bruit : sur une semaine ou un mois, un portefeuille tiré au hasard peut finir en tête.</li>
+  </ul>
+</div>
+
+<p>Un <strong>agent IA de trading</strong> est un programme qui observe le marché et décide quoi acheter et vendre, sans qu'un humain valide chaque opération. Le terme recouvre aussi bien quelques règles codées en dur (« acheter quand le RSI passe sous 30 ») qu'un grand modèle de langage comme Claude ou GPT, qui lit les cours et les indicateurs, les pèse, et justifie son choix en français courant.</p>
+
+<p>Ces agents choisissent-ils mieux que le hasard ? Impossible de le dire à partir d'un backtest isolé ou d'une capture d'écran d'un mois gagnant. Ce guide explique comment ils fonctionnent, ce que les modèles de langage peuvent et ne peuvent pas apporter, à quoi ressemble un test équitable, et comment l'Alpha Arena de VantageLedger en mène un en public, avec de l'argent fictif.</p>
+
+<h2>Qu'est-ce qu'un agent IA de trading ?</h2>
+
+<p>Tout agent de trading, simple ou sophistiqué, tourne en boucle sur quatre étapes :</p>
+
+<ol>
+  <li><strong>Observer</strong> : lire les cours, les indicateurs, les positions et la trésorerie.</li>
+  <li><strong>Décider</strong> : choisir quoi acheter, vendre ou conserver, et en quelle quantité.</li>
+  <li><strong>Agir</strong> : passer les ordres, exécutés à un prix qui intègre les coûts.</li>
+  <li><strong>Consigner</strong> : enregistrer la décision, mettre à jour le portefeuille, puis attendre le tour suivant.</li>
+</ol>
+
+<p>Tout se joue à l'étape 2. Un <strong>agent à règles</strong> applique une recette fixe : il est transparent, constant et facile à tester, mais il ne sait que ce que son auteur a écrit. Un <strong>agent fondé sur un modèle de langage</strong> reçoit les mêmes données sous forme de texte, raisonne et renvoie une décision, souvent accompagnée d'une justification écrite. Il peut peser plusieurs signaux à la fois et s'adapter à une situation inédite, mais son raisonnement est plus difficile à auditer et peut varier d'une exécution à l'autre.</p>
+
+<h2>Ce que les modèles de langage apportent au trading</h2>
+
+<p>Un grand modèle de langage est entraîné à prédire du texte, pas des cours. Ses atouts en découlent :</p>
+
+<ul>
+  <li><strong>Lire des données structurées.</strong> Un modèle peut résumer vite et correctement un tableau de cours, de moyennes mobiles et de RSI.</li>
+  <li><strong>Combiner des signaux.</strong> Pour classer cinq candidats, il peut peser en même temps tendance, momentum, volatilité et concentration du portefeuille, comme une grille d'analyse, mais avec plus de souplesse.</li>
+  <li><strong>Se justifier.</strong> Chaque décision peut s'accompagner d'une courte explication, ce qui rend le processus vérifiable, contrairement à une boîte noire.</li>
+  <li><strong>Suivre une méthode.</strong> Avec des limites de position et des règles, un modèle les applique sans fatigue ni panique, mais pas toujours sans erreur.</li>
+</ul>
+
+<p>Ce sont de vrais atouts pour le travail d'un analyste. Aucun ne constitue un <strong>avantage</strong> au sens boursier, c'est-à-dire une raison reproductible de faire mieux que le marché après frais.</p>
+
+<h2>Ce que les modèles de langage ne savent pas faire</h2>
+
+<h3>Pas d'avantage intégré</h3>
+
+<p>Un modèle raisonne à partir des données qu'on lui fournit et des régularités de ses textes d'entraînement. Les signaux techniques qu'il lit sont publics, vus par des millions d'investisseurs, et ce qui est largement connu est en général déjà dans les prix. Les gérants professionnels, mieux informés, échouent majoritairement à battre leur indice sur longue période, comme le montrent année après année les rapports SPIVA de S&amp;P. Rien ne permet de supposer qu'un modèle généraliste part avec une longueur d'avance sur eux.</p>
+
+<h3>Hallucinations et excès d'assurance</h3>
+
+<p>Un modèle de langage peut énoncer avec aisance un chiffre faux, mal lire un tableau ou inventer un fait plausible. Il paraît aussi sûr de lui que les éléments soient solides ou fragiles. Une justification convaincante ne prouve pas qu'une opération est bonne ; elle prouve seulement que le modèle sait en rédiger une.</p>
+
+<h3>Le biais d'anticipation dans les backtests</h3>
+
+<p>C'est la limite la plus importante pour qui évalue un trader IA. Un <strong>backtest</strong> rejoue l'historique et demande ce que l'agent aurait fait à chaque date passée. Or un modèle de langage a été entraîné sur des textes qui racontent la suite de bon nombre de ces dates : quelles entreprises ont décollé, lesquelles se sont effondrées, quand les baisses de 2020 et 2022 ont pris fin. Même en masquant les cours futurs, le modèle peut reconnaître la période et agir sur une information qu'il n'aurait pas pu avoir à l'époque. C'est une <strong>fuite de données</strong>, qui peut rendre un backtest bien plus flatteur que la réalité. Le seul test propre se déroule <strong>vers l'avant</strong> : la décision est prise avant que le résultat existe.</p>
+
+<h3>Des réponses qui varient</h3>
+
+<p>La même question peut produire des réponses différentes d'une exécution à l'autre. Pour un agent qui opère chaque jour, ce hasard fait partie de la stratégie, qu'on le veuille ou non.</p>
+
+<h2>Ce qu'exige un test équitable</h2>
+
+<p>La plupart des promesses autour du trading par IA échouent à au moins un de ces critères :</p>
+
+<ol>
+  <li><strong>Les coûts.</strong> Chaque opération doit payer une commission et subir un <strong>glissement</strong> (slippage), l'écart entre le prix affiché et le prix obtenu. Un agent qui opère souvent peut sembler rentable avant frais et perdre de l'argent après.</li>
+  <li><strong>Une référence de marché.</strong> Le résultat doit être comparé au simple fait d'acheter et de conserver le marché. Gagner 8 % sur une année où l'indice a fait 15 %, c'est rester 7 points en dessous de ce qu'aurait rapporté le fait de ne rien faire.</li>
+  <li><strong>Une référence aléatoire.</strong> Burton Malkiel soutenait qu'un singe aux yeux bandés lançant des fléchettes sur la cote boursière ferait à peu près aussi bien que les experts. Un agent qui choisit au hasard montre ce que la chance seule peut produire sur le même marché.</li>
+  <li><strong>Assez de temps.</strong> Une semaine ou un mois ne disent presque rien. Le talent, s'il existe, ne se distingue de la chance qu'au fil de nombreuses décisions indépendantes, dans des marchés variés.</li>
+  <li><strong>Pas de sélection après coup.</strong> Faites tourner vingt agents et l'un d'eux brillera par hasard. Un test équitable montre tous les agents, perdants compris, et fixe les règles avant les résultats.</li>
+  <li><strong>Des journaux de décisions publics.</strong> Chaque opération et sa justification doivent être visibles, pour que personne ne puisse réécrire l'histoire ensuite.</li>
+</ol>
+
+<p>Ces exigences valent aussi pour les stratégies humaines. Pour mesurer à quel point il est difficile de faire mieux que rester investi, lisez <%= link_to_article "time-in-the-market-vs-timing-the-market" %>.</p>
+
+<h2>Comment fonctionne l'Alpha Arena</h2>
+
+<p>L'Alpha Arena est le classement public d'agents de trading de VantageLedger, conçu pour appliquer ces exigences. Elle fonctionne <strong>uniquement avec de l'argent fictif</strong> : aucun ordre réel n'est jamais passé.</p>
+
+<ul>
+  <li><strong>Même départ pour tous.</strong> Chaque manche attribue 100 000 $ à chaque agent. Des classements comparent les agents sur 1 jour, 1 semaine, 1 mois et 1 an.</li>
+  <li><strong>Des coûts réalistes.</strong> Commissions et glissement sont simulés sur chaque opération.</li>
+  <li><strong>Vers l'avant uniquement.</strong> Les agents décident avant chaque séance de trading quotidienne : aucun ne peut utiliser des cours qui n'existaient pas encore.</li>
+</ul>
+
+<h3>Les agents maison</h3>
+
+<p>La plupart des agents maison sont des stratégies à règles, chacune simple et connue :</p>
+
+<ul>
+  <li><strong>Mean Reverter</strong> achète des titres survendus selon le RSI (voir <%= link_to_article "rsi-indicator" %>).</li>
+  <li><strong>Breakout Hunter</strong> achète les cassures des bandes de Bollinger.</li>
+  <li><strong>Momentum Rider</strong> suit la force récente, et <strong>Dog Catcher</strong> achète les plus fortes baisses récentes.</li>
+  <li><strong>Gold Bug</strong> et <strong>Crypto Degen</strong> suivent la force récente parmi les matières premières et les cryptos ; <strong>All Weather</strong> détient les titres dont le cours a été le moins volatil ces derniers temps.</li>
+  <li><strong>Random Monkey</strong> choisit au hasard : c'est la référence de la chance.</li>
+  <li><strong>Mr. Market</strong> est la référence passive : un portefeuille toujours investi dans les titres les plus échangés, que toute stratégie active doit battre pour se justifier.</li>
+</ul>
+
+<h3>Les agents fondés sur des modèles de langage</h3>
+
+<p>Trois agents utilisent les modèles Claude d'Anthropic : <strong>Claude Haiku</strong>, <strong>Claude Sonnet</strong> et <strong>Claude Opus</strong>. Avant chaque séance de trading quotidienne, chacun reçoit une liste restreinte composée des choix des analystes maison et de ses positions en cours, la classe et décide quoi négocier. Ce cadre fait travailler les modèles là où ils sont bons, comparer des candidats et justifier un choix, plutôt que de leur demander de fouiller seuls tout le marché.</p>
+
+<p>Chaque décision est publiée dans un <strong>journal de décisions public</strong> avec la justification du modèle. Vous pouvez lire exactement pourquoi un agent a acheté ou vendu, et juger si le raisonnement a tenu une fois les cours connus.</p>
+
+<h3>Créer son propre agent</h3>
+
+<p>Les membres Pro peuvent créer leurs propres agents à partir des modèles de stratégie, en régler les paramètres, puis les inscrire publiquement au classement ou les garder privés. C'est une façon de confronter une idée aux stratégies maison, aux agents IA et à la référence aléatoire sur les mêmes données quotidiennes, sans risquer un euro.</p>
+
+<p class="article-cta"><%= link_to "Voir le classement actuel de l'Alpha Arena", alpha_arena_path, class: "btn btn-primary" %></p>
+
+<h2>Comment lire un classement d'agents IA</h2>
+
+<p>Un classement n'apprend quelque chose que si on le lit avec les bonnes questions :</p>
+
+<ul>
+  <li><strong>Où est le singe ?</strong> Si Random Monkey est mieux classé qu'un agent, le résultat de cet agent ne se distingue pas de la chance sur cet horizon.</li>
+  <li><strong>Où est le marché ?</strong> Un agent classé sous Mr. Market a fait moins bien que la référence passive, aussi brillante que paraisse sa justification.</li>
+  <li><strong>Sur quel horizon ?</strong> Les classements à 1 jour et 1 semaine changent sans cesse. Accordez plus de poids à l'horizon le plus long qui dispose d'assez d'historique.</li>
+  <li><strong>Qu'a-t-il détenu ?</strong> Un agent concentré sur un secteur peut mener pendant l'envolée de ce secteur, puis tomber en dernière place. Consultez le journal de décisions, pas seulement la performance.</li>
+</ul>
+
+<p>Les stratégies des agents maison viennent de l'<%= link_to_article "technical-analysis-for-beginners", "analyse technique classique" %>. Pour appliquer vous-même l'une de leurs règles d'entrée à tout le marché, le <%= link_to_article "stock-screener-guide", "guide du screener" %> montre comment rechercher des conditions sur le RSI ou les bandes de Bollinger.</p>
+
+<h2>FAQ</h2>
+
+<h3>L'IA peut-elle prédire la Bourse ?</h3>
+<p>Aucune méthode, humaine ou artificielle, ne prédit les cours de façon fiable. Un modèle de langage peut analyser des données et justifier une décision, mais il n'a accès à aucune information que le marché ignore, et les variations de court terme sont largement imprévisibles.</p>
+
+<h3>Les robots de trading IA sont-ils rentables ?</h3>
+<p>Certains le seront sur une période donnée, par simple hasard. La vraie question est de savoir si un robot bat l'achat-conservation après frais sur une longue période testée vers l'avant, ce que la plupart des promesses publiées ne démontrent pas.</p>
+
+<h3>Pourquoi les backtests de traders IA sont-ils peu fiables ?</h3>
+<p>Les modèles ont été entraînés sur des textes écrits après bon nombre des dates testées : ils peuvent en pratique connaître le dénouement. Seul un test vers l'avant, où la décision précède les cours, évite cette fuite.</p>
+
+<h3>L'Alpha Arena utilise-t-elle de l'argent réel ?</h3>
+<p>Non. Chaque agent négocie de l'argent fictif, avec 100 000 $ au départ de chaque manche, et des commissions et un glissement simulés.</p>

@@ -1,0 +1,150 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>A Treasury yield is the annual return you lock in by buying a US government bond at today's price and holding it to maturity.</li>
+    <li>Bond prices and yields move in opposite directions, and the longer the bond, the bigger the move: if yields rise from 4% to 5%, a 10-year 4% bond loses about 8% of its value and a 30-year about 15%.</li>
+    <li>The yield curve plots yields from 3 months to 30 years; it normally slopes upward, and an inverted curve, with short yields above long ones, has preceded most US recessions since the 1970s.</li>
+    <li>The 2022–24 inversion was the deepest since the early 1980s, yet no recession followed in 2023 or 2024, a reminder that the signal is a warning, not a timetable.</li>
+    <li>From August 2020 to October 2023, the long-bond ETF TLT fell about 48% including its interest payments, while the short-term SHY lost at most about 6%.</li>
+  </ul>
+</div>
+
+<p>A <strong>Treasury yield</strong> is the interest rate the US government pays to borrow, as set every day by investors buying and selling its bonds. Yields on Treasuries of different maturities, from 3-month bills to 30-year bonds, form the <strong>yield curve</strong>, one of the most watched indicators in finance. It sets the floor for mortgage rates and corporate borrowing, feeds into stock valuations, and its shape has a long record as a recession warning.</p>
+
+<p>This guide explains how yields work, why bond prices fall when yields rise, how to read the curve today, and what inversions have and have not predicted.</p>
+
+<h2>What is a Treasury yield?</h2>
+
+<p>The US Treasury borrows by selling three main kinds of securities:</p>
+
+<ul>
+  <li><strong>Treasury bills</strong> mature in one year or less and pay no coupon; you buy them at a discount and receive face value at maturity.</li>
+  <li><strong>Treasury notes</strong> mature in 2 to 10 years and pay a fixed coupon every six months.</li>
+  <li><strong>Treasury bonds</strong> mature in 20 or 30 years, also with semi-annual coupons.</li>
+</ul>
+
+<p>The coupon is fixed when the bond is issued, but the bond's price changes every day in the market. The <strong>yield to maturity</strong> is the single annual rate that makes the bond's future coupons and principal worth exactly today's price. It is what a buyer at today's price would earn by holding to the end, assuming the government pays, which markets treat as close to certain.</p>
+
+<p>The four benchmark yields you will see quoted, and that VantageLedger charts from their daily closes, are the 3-month bill (<%= link_to_instrument "^IRX", "^IRX" %>), the 5-year note (<%= link_to_instrument "^FVX", "^FVX" %>), the 10-year note (<%= link_to_instrument "^TNX", "^TNX" %>) and the 30-year bond (<%= link_to_instrument "^TYX", "^TYX" %>).</p>
+
+<h2>Why do bond prices fall when yields rise?</h2>
+
+<p>Imagine you own a 10-year Treasury paying a 4% coupon, bought at face value of $100 when 10-year yields were 4%. Overnight, new 10-year bonds start paying 5%. Nobody will pay $100 for your 4% bond when they can get 5% elsewhere, so its price must fall until a buyer earns 5% on it. That price is about $92.</p>
+
+<p>The size of the drop depends on maturity. Using annual coupons for simplicity, here is what a 4% bond is worth if yields move one point either way:</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">4% bond maturing in</th>
+        <th scope="col">Yields rise to 5%</th>
+        <th scope="col">Yields fall to 3%</th>
+        <th scope="col">Approximate duration</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">2 years</th><td>$98.14 (−1.9%)</td><td>$101.91 (+1.9%)</td><td>about 2 years</td></tr>
+      <tr><th scope="row">10 years</th><td>$92.28 (−7.7%)</td><td>$108.53 (+8.5%)</td><td>about 8 years</td></tr>
+      <tr><th scope="row">30 years</th><td>$84.63 (−15.4%)</td><td>$119.60 (+19.6%)</td><td>about 17 years</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>Duration in plain terms</h3>
+
+<p><strong>Duration</strong> condenses this into one number: the approximate percentage change in a bond's price for a one-point change in yields.</p>
+
+<p class="article-formula">Price change ≈ −Duration × Change in yield</p>
+
+<p>A bond fund with a duration of 17 years loses roughly 17% if yields rise by one point, and gains roughly the same if they fall. Duration is a little less than maturity because coupons arrive before the final repayment. Notice also that gains when yields fall are larger than losses when they rise; bond traders call that curvature <strong>convexity</strong>.</p>
+
+<h2>The yield curve today</h2>
+
+<p>The table below shows the latest close for each of the four benchmark yields, where they stood a year earlier and their 52-week ranges.</p>
+
+<%= article_snapshot "^IRX", "^FVX", "^TNX", "^TYX", unit: :percent %>
+
+<p>Read the latest column from top to bottom, from the shortest maturity to the longest. If the numbers mostly rise, the curve slopes upward; if the 3-month yield is the highest, the curve is inverted. The most quoted measure of slope is the 10-year yield minus the 3-month yield, the spread the New York Fed uses in its recession-probability model. Another popular version uses the 2-year yield instead of the 3-month.</p>
+
+<h2>Normal, flat and inverted yield curves</h2>
+
+<ul>
+  <li><strong>Normal (upward-sloping).</strong> Long yields are above short yields. Investors demand extra return, a <strong>term premium</strong>, for locking money up for longer and bearing more price risk. This is the usual state.</li>
+  <li><strong>Flat.</strong> Short and long yields are about the same. This often happens as the Fed raises rates late in an expansion.</li>
+  <li><strong>Inverted.</strong> Short yields are above long yields. The bond market is betting that the Fed will have to cut rates in the future, usually because growth or inflation is expected to slow.</li>
+</ul>
+
+<p>Short yields follow the Fed's policy rate closely, while long yields reflect the market's view of growth and inflation over many years. An inversion is therefore a disagreement: the Fed is holding rates high today, and bond investors expect it will not be able to keep them there. The <%= link_to_article "interest-rates-and-the-stock-market", "guide to interest rates and the stock market" %> explains how these yields feed into stock valuations.</p>
+
+<h2>Does an inverted yield curve predict a recession?</h2>
+
+<p>We measured the gap between the 10-year yield (^TNX) and the 3-month yield (^IRX) on every day both are available and listed each sustained stretch below zero since 1973 (the 3-month series has a gap from 1965 to 1969, so earlier inversions are left out). Recession dates are those of the National Bureau of Economic Research (NBER), the official arbiter of US business cycles.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Inversion (10-year minus 3-month)</th>
+        <th scope="col">Deepest close</th>
+        <th scope="col">Next US recession</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Jun 1973 – Sep 1974</th><td>about −1.9 points</td><td>Nov 1973 – Mar 1975</td></tr>
+      <tr><th scope="row">Dec 1978 – Apr 1980</th><td>about −3.0 points</td><td>Jan 1980 – Jul 1980</td></tr>
+      <tr><th scope="row">Oct 1980 – Sep 1981</th><td>about −3.7 points</td><td>Jul 1981 – Nov 1982</td></tr>
+      <tr><th scope="row">Jul 2000 – Jan 2001</th><td>about −0.8 points</td><td>Mar 2001 – Nov 2001</td></tr>
+      <tr><th scope="row">Aug 2006 – May 2007</th><td>about −0.5 points</td><td>Dec 2007 – Jun 2009</td></tr>
+      <tr><th scope="row">May – Oct 2019, briefly Feb 2020</th><td>about −0.5 points</td><td>Feb 2020 – Apr 2020</td></tr>
+      <tr><th scope="row">Nov 2022 – late 2024</th><td>about −1.7 points (May 2023)</td><td>None in 2023 or 2024</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>The record is impressive but needs three caveats.</p>
+
+<ol>
+  <li><strong>The lead time varies widely.</strong> The 2000 inversion came about seven months before the recession; the 2006 inversion about sixteen months before. That is useless for timing.</li>
+  <li><strong>Some hits are luck.</strong> The 2020 recession was caused by a pandemic, not by the forces the 2019 inversion was flagging, so it hardly counts as a successful forecast.</li>
+  <li><strong>The latest signal missed, at least for two years.</strong> The 2022–24 inversion was the longest in the table and the deepest since the early 1980s, yet the US economy kept growing through 2023 and 2024. Very large pandemic savings, fiscal spending and a strong job market are among the explanations offered.</li>
+</ol>
+
+<p>A brief flicker below zero, as in 1989 or for a few days in 2025, is not the same as a months-long inversion; analysts generally look for the spread to stay negative for a quarter or more. That rule has a cost: the July 1990 to March 1991 recession was preceded on this measure only by the few days below zero in mid-1989, so it is missing from the table above. For stocks, the curve has been an even weaker timing tool: the S&amp;P 500 rose for more than a year after the 2006 inversion began before peaking in October 2007. The history of those declines is in <%= link_to_article "bull-vs-bear-market" %>.</p>
+
+<h2>Bond ETFs and interest-rate risk: TLT, IEF and SHY</h2>
+
+<p>Most individual investors own Treasuries through ETFs. Three iShares funds cover the curve:</p>
+
+<ul>
+  <li><strong><%= link_to_instrument "SHY", "iShares 1-3 Year Treasury Bond ETF (SHY)" %></strong>: short-term notes, duration around 2 years. Behaves almost like cash.</li>
+  <li><strong><%= link_to_instrument "IEF", "iShares 7-10 Year Treasury Bond ETF (IEF)" %></strong>: intermediate notes, duration roughly 7 years.</li>
+  <li><strong><%= link_to_instrument "TLT", "iShares 20+ Year Treasury Bond ETF (TLT)" %></strong>: long bonds, duration in the mid-to-high teens.</li>
+</ul>
+
+<p>The 2020–2023 period was a full-scale test. The 10-year yield rose from about 0.5% in August 2020 to almost 5% in October 2023. Measured from their 2020–21 highs to their lows, including interest payments, SHY lost about 6%, IEF about 24% and TLT about 48%, almost exactly the ranking duration predicts. A "safe" government bond fund can lose half its value if it is long enough and rates rise far enough; Treasuries are free of default risk, not of price risk.</p>
+
+<p>The table below lists every decline of 20% or more in TLT from a record close since the fund launched in 2002, with interest payments counted as reinvested.</p>
+
+<%= article_drawdowns "TLT", since: "2002-07-30", threshold: 20 %>
+
+<p>The same arithmetic helps on the way down: when yields fall, long bonds rally hardest, which is why they have often cushioned stock portfolios in recessions. That role, and how to size it, is covered in <%= link_to_article "asset-allocation-diversification" %>.</p>
+
+<p class="article-cta"><%= link_to "Compare Treasury yields on a chart", instruments_path(category: "interest_rate"), class: "btn btn-primary" %></p>
+
+<h2>FAQ</h2>
+
+<h3>Why do bond prices go down when yields go up?</h3>
+<p>An existing bond's coupon is fixed. When new bonds pay more, the old one must fall in price until its yield matches the market, and the longer its maturity, the bigger the fall.</p>
+
+<h3>What does an inverted yield curve mean?</h3>
+<p>Short-term yields are above long-term yields, which signals that bond investors expect the Fed to cut rates, usually because they expect the economy to slow.</p>
+
+<h3>How long after the yield curve inverts does a recession start?</h3>
+<p>Historically anywhere from a few months to well over a year, and the 2022–24 inversion was not followed by a recession in 2023 or 2024. The signal is a warning, not a clock.</p>
+
+<h3>Is the 10-year Treasury yield the same as the mortgage rate?</h3>
+<p>No, but 30-year fixed mortgage rates tend to move with the 10-year yield, plus a spread that covers lenders' costs and the risk that borrowers refinance early.</p>
+
+<h3>Can you lose money in Treasury bonds?</h3>
+<p>Yes, if you sell before maturity after yields have risen, or hold a bond fund that has no maturity date. Held to maturity, a Treasury pays back its face value in full.</p>

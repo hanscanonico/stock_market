@@ -1,0 +1,261 @@
+en:
+  articles:
+    index:
+      title: "Investing Guides and Market Data"
+      heading: "Investing guides and market data"
+      description: "Free, data-backed guides to investing: stocks, ETFs, DCA, technical indicators, crypto and interest rates, with live figures from daily prices."
+      intro: "Plain-English guides to investing and trading. The tables inside them are computed from VantageLedger's daily price history and refresh as new closes arrive, so the numbers never go stale."
+      eyebrow: "%{count} guides"
+      topics: "Topics"
+    show:
+      back: "← Back to articles"
+      breadcrumb: "Breadcrumb"
+      updated: "Updated"
+      published: "Published"
+      reading_time:
+        one: "1 min read"
+        other: "%{count} min read"
+      toc: "On this page"
+      instruments: "Instruments in this article"
+      related: "Keep reading"
+      disclaimer: "This article is for education only and is not investment advice. Past performance does not guarantee future results. Live figures are computed from daily closing prices and can lag the market by a day or more."
+    categories:
+      getting_started:
+        name: "Investing basics"
+        description: "Start here: how stocks, funds, indexes and compounding work."
+      strategies:
+        name: "Investing strategies"
+        description: "How to put money to work: DCA, lump sums, index choice and rebalancing."
+      market_history:
+        name: "Market history and data"
+        description: "Long-term returns, crashes and volatility, computed live from daily prices."
+      technical_analysis:
+        name: "Technical analysis"
+        description: "Chart reading and the indicators you can add to any chart on VantageLedger."
+      crypto:
+        name: "Crypto"
+        description: "Bitcoin, Ethereum and what the price history actually shows."
+      macro:
+        name: "Rates, bonds and currencies"
+        description: "How interest rates, Treasury yields and exchange rates move markets."
+      tools:
+        name: "Using VantageLedger"
+        description: "Screeners, indicator alerts and the AI trading agents leaderboard."
+    data:
+      format:
+        separator: "."
+        delimiter: ","
+        percent: "%n%"
+        percent_unit: "%"
+        currency: "%u%n"
+        long_date: "%B %-d, %Y"
+        short_date: "%b %-d, %Y"
+      years:
+        one: "1 year"
+        other: "%{count} years"
+      trailing_returns:
+        period: "Period"
+        total: "%{value} total"
+        caption_html: "Annualized change over periods ending %{date}, with the total change underneath. Stock and ETF prices are adjusted for splits and dividends, so their figures include reinvested dividends. Price indexes such as the S&P 500 (^GSPC) leave dividends out; total-return indexes such as ^SP500TR reinvest them."
+      calendar_returns:
+        ytd: "(YTD)"
+        summary: "Up in %{positive} of %{total} full years. Best: %{best_year} (%{best}). Worst: %{worst_year} (%{worst})."
+        caption_html: "%{name}: change from one year-end close to the next, through %{date}. The latest year is year-to-date. Years with incomplete data in our history are left out."
+      dca_scenarios:
+        start: "Start"
+        invested: "Invested"
+        value: "Value"
+        gain: "Gain"
+        caption_html: "%{amount} invested in %{name} on the same day every month, valued at the close of %{date}. Before fees and taxes."
+        simulate: "Run your own simulation"
+      missed_best_days:
+        scenario: "Scenario"
+        annualized: "Annual return"
+        final_value: "%{amount} became"
+        all_days: "Stayed invested every day"
+        missed:
+          one: "Missed the best day"
+          other: "Missed the %{count} best days"
+        caption_html: "%{name}, %{start} to %{end} (%{sessions} sessions), price only. A missed day earns nothing."
+      drawdowns:
+        peak: "Peak"
+        trough: "Bottom"
+        decline: "Decline"
+        recovered: "Back at peak"
+        ongoing: "Not yet"
+        caption_html: "%{name} declines of %{threshold}% or more from a record close, on daily closes through %{date}. Recovery is the first close back at the prior peak. Periods with gaps in our history are skipped."
+      snapshot:
+        instrument: "Instrument"
+        latest: "Latest close"
+        year_ago: "1 year earlier"
+        range: "52-week range"
+        caption_html: "Daily closes as of %{date}."
+    entries:
+      how-to-invest-in-stocks:
+        title: "How to Invest in Stocks: A Beginner's Guide"
+        headline: "How to Invest in Stocks: A Step-by-Step Guide for Beginners"
+        description: "How to start investing in stocks: brokerage accounts, index funds, how much to invest, and the mistakes that cost beginners the most."
+      what-is-an-etf:
+        title: "What Is an ETF? How ETFs Work, Explained"
+        headline: "What Is an ETF? How Exchange-Traded Funds Work"
+        description: "ETFs explained in plain English: how exchange-traded funds work, what they cost, the main types, and how to pick one for a long-term portfolio."
+      index-funds-vs-etfs-vs-mutual-funds:
+        title: "Index Funds vs. ETFs vs. Mutual Funds"
+        headline: "Index Funds vs. ETFs vs. Mutual Funds: What's the Difference?"
+        description: "Index funds, ETFs and actively managed mutual funds compared on fees, taxes, trading and performance, and which one fits your situation."
+      stock-market-indexes-explained:
+        title: "Stock Market Indexes Explained: S&P 500, Dow, Nasdaq"
+        headline: "Stock Market Indexes Explained: S&P 500, Dow Jones, Nasdaq and More"
+        description: "What a stock market index is, how the S&P 500, Dow Jones, Nasdaq and Russell 2000 are built, and why price and cap weighting differ."
+      compound-interest-investing:
+        title: "Compound Interest: How Investments Snowball"
+        headline: "Compound Interest and Investing: How Your Money Snowballs Over Time"
+        description: "How compounding turns steady returns into large sums, the rule of 72, and live S&P 500 data on what decades in the market do to $10,000."
+      dividend-investing:
+        title: "Dividend Investing for Beginners"
+        headline: "Dividend Investing for Beginners: Yield, Growth and Reinvestment"
+        description: "How dividends work, yield vs. dividend growth, why reinvesting matters, and daily-updated data on how much dividends add to S&P 500 returns."
+      asset-allocation-diversification:
+        title: "Asset Allocation and Diversification Explained"
+        headline: "Asset Allocation and Diversification: How to Build a Portfolio"
+        description: "How to split money between stocks, bonds and other assets, why diversification lowers risk, and sample allocations for different investors."
+      personal-finance-communities:
+        title: "Best Personal Finance Communities Online"
+        headline: "The Best Personal Finance and Investing Communities Online"
+        description: "The most useful personal finance communities, from r/personalfinance and the Bogleheads forum to r/vosfinances, and how to use them safely."
+      dollar-cost-averaging:
+        title: "Dollar-Cost Averaging (DCA) Explained"
+        headline: "Dollar-Cost Averaging (DCA): How It Works, Its Limits and Real Backtests"
+        description: "What dollar-cost averaging is, how it lowers your average cost, how it compares with a lump sum, and live backtests of monthly S&P 500 investing."
+      lump-sum-vs-dollar-cost-averaging:
+        title: "Lump Sum vs. Dollar-Cost Averaging"
+        headline: "Lump Sum vs. Dollar-Cost Averaging: Which Wins With a Windfall?"
+        description: "Invest a lump sum at once or spread it out with DCA? What the historical data says, when DCA still makes sense, and how to decide."
+      time-in-the-market-vs-timing-the-market:
+        title: "Time in the Market vs. Timing the Market"
+        headline: "Time in the Market vs. Timing the Market: The Cost of Missing the Best Days"
+        description: "Live S&P 500 data on what missing the market's best days does to returns, why the best and worst days cluster, and why timing rarely pays."
+      portfolio-rebalancing:
+        title: "Portfolio Rebalancing: When and How to Do It"
+        headline: "Portfolio Rebalancing: When, Why and How to Rebalance"
+        description: "Why portfolios drift, calendar vs. threshold rebalancing, tax-smart ways to do it, and how often rebalancing actually needs to happen."
+      msci-world-vs-sp-500:
+        title: "MSCI World vs. S&P 500: Which Index to Choose?"
+        headline: "MSCI World vs. S&P 500: Which Index Fund Should You Choose?"
+        description: "MSCI World or S&P 500? Country and sector exposure, live historical returns, currency risk and the ETFs that track each index, compared."
+      sp-500-historical-returns:
+        title: "S&P 500 Historical Returns and Annual Performance"
+        headline: "S&P 500 Historical Returns: Annual Performance, Averages and Crashes"
+        description: "S&P 500 returns over 1, 5, 10, 20 and 30 years, updated daily, plus every calendar year, the biggest drawdowns and what dividends add."
+      nasdaq-100-historical-returns:
+        title: "Nasdaq 100 Historical Returns and Performance"
+        headline: "Nasdaq 100 Historical Returns: Performance, Crashes and the Tech Premium"
+        description: "Nasdaq 100 returns over 1 to 30 years, every calendar year since 1986, its dot-com and 2022 drawdowns, and how it compares with the S&P 500."
+      cac-40-historical-returns:
+        title: "CAC 40 Historical Performance and Returns"
+        headline: "CAC 40 Historical Performance: Returns, Crashes and Dividends"
+        description: "How France's CAC 40 has performed since 1990: annual returns, long-term averages, its biggest drawdowns and why dividends matter in Paris."
+      stock-market-crashes-history:
+        title: "Stock Market Crashes: History and Recovery Times"
+        headline: "Stock Market Crashes in History: How Deep They Went and How Long Recovery Took"
+        description: "The great S&P 500 crashes, from 1929 and 1973 to 1987, 2000, 2008, 2020 and 2022: how deep they went and how long recovery took, from daily closes."
+      bull-vs-bear-market:
+        title: "Bull vs. Bear Market: Definitions and History"
+        headline: "Bull vs. Bear Markets: What They Are and How Long They Last"
+        description: "What makes a bull or bear market, the 20% rule, corrections vs. bear markets, how long each typically lasts, and how investors handle both."
+      gold-vs-stocks:
+        title: "Gold vs. Stocks: Long-Term Returns Compared"
+        headline: "Gold vs. Stocks: Which Has Performed Better Over the Long Run?"
+        description: "Gold and the S&P 500 compared over 1 to 20 years with daily-updated data, how gold behaves in crises, its role in a portfolio and how to own it."
+      vix-volatility-index:
+        title: "VIX Explained: The Stock Market Fear Index"
+        headline: "The VIX Explained: How Wall Street's Fear Gauge Works"
+        description: "What the VIX measures, how to read its level, why it spikes in sell-offs, today's reading against its 52-week range, and how traders use it."
+      technical-analysis-for-beginners:
+        title: "Technical Analysis for Beginners"
+        headline: "Technical Analysis for Beginners: Trends, Charts and Indicators"
+        description: "The core ideas of technical analysis: trends, support and resistance, volume and indicators, with a simple process to analyze any chart."
+      how-to-read-stock-charts:
+        title: "How to Read Stock Charts: Candlesticks and Volume"
+        headline: "How to Read Stock Charts: Candlesticks, Volume and Timeframes"
+        description: "Read a stock chart step by step: line vs. candlestick charts, what each candle shows, volume, timeframes and log vs. linear scales."
+      best-technical-indicators:
+        title: "The Best Technical Indicators and How to Combine Them"
+        headline: "The Best Technical Indicators for Trading and Investing, and How to Combine Them"
+        description: "The most useful technical indicators by job: trend, momentum, volatility and volume. What each one tells you and how to combine them."
+      rsi-indicator:
+        title: "RSI Indicator: How to Use the Relative Strength Index"
+        headline: "RSI Indicator Explained: How to Use the Relative Strength Index"
+        description: "How the RSI is calculated, what overbought and oversold really mean, divergences, the best settings, and how to scan or set alerts on RSI."
+      macd-indicator:
+        title: "MACD Indicator Explained: Signals and Settings"
+        headline: "MACD Indicator Explained: Crossovers, Histogram and Divergence"
+        description: "How MACD is built from two EMAs, how to read the signal line and histogram, common MACD strategies, false signals and the 12-26-9 settings."
+      moving-averages-sma-vs-ema:
+        title: "Moving Averages: SMA vs. EMA Explained"
+        headline: "Moving Averages Explained: SMA vs. EMA and How to Use Them"
+        description: "Simple vs. exponential moving averages, the 20, 50 and 200-day lines, how to use them for trend and support, and their main limitations."
+      golden-cross-death-cross:
+        title: "Golden Cross and Death Cross Explained"
+        headline: "Golden Cross vs. Death Cross: What 55 Years of S&P 500 Crossovers Show"
+        description: "What the golden cross and death cross are, how to spot a 50/200-day crossover, how reliable the signals have been, and how to get alerted."
+      bollinger-bands:
+        title: "Bollinger Bands Explained: Squeeze and Strategies"
+        headline: "Bollinger Bands Explained: How to Use the Bands, %B and the Squeeze"
+        description: "How Bollinger Bands are calculated, what touching a band really means, the squeeze, walking the bands, and settings for stocks and crypto."
+      stochastic-oscillator:
+        title: "Stochastic Oscillator: How to Use %K and %D"
+        headline: "Stochastic Oscillator Explained: %K, %D and Overbought Signals"
+        description: "How the stochastic oscillator works, fast vs. slow stochastics, crossovers and divergences, and how it differs from the RSI."
+      average-true-range-atr:
+        title: "Average True Range (ATR): Measure Volatility"
+        headline: "Average True Range (ATR): How to Measure Volatility and Set Stops"
+        description: "What ATR measures, how true range is calculated, and how to use ATR for stop-losses, position sizing and comparing volatility across assets."
+      adx-indicator:
+        title: "ADX Indicator: How to Measure Trend Strength"
+        headline: "ADX Indicator Explained: Measuring Trend Strength With +DI and −DI"
+        description: "How the ADX and the directional indicators work, what readings above 25 mean, how to use ADX to filter trades, and its common pitfalls."
+      ichimoku-cloud:
+        title: "Ichimoku Cloud Explained for Beginners"
+        headline: "Ichimoku Cloud Explained: The Five Lines and How to Read the Kumo"
+        description: "The Ichimoku Kinko Hyo's five lines decoded: Tenkan-sen, Kijun-sen, the cloud and the Chikou span, with the main signals and their limits."
+      volume-indicators-obv-mfi-cmf:
+        title: "Volume Indicators: OBV, MFI and Chaikin Money Flow"
+        headline: "Volume Indicators Explained: OBV, Money Flow Index and Chaikin Money Flow"
+        description: "Why volume confirms price, and how On-Balance Volume, the Money Flow Index and Chaikin Money Flow work, with examples of each."
+      cryptocurrency-for-beginners:
+        title: "Cryptocurrency for Beginners: Bitcoin and Beyond"
+        headline: "Cryptocurrency for Beginners: How Bitcoin, Ethereum and Crypto Work"
+        description: "A plain-English guide to crypto: blockchains, Bitcoin, Ethereum, stablecoins, the real risks, live returns and how to buy and store coins."
+      invest-100-a-month-in-bitcoin:
+        title: "What If You Invested $100 a Month in Bitcoin?"
+        headline: "What If You Had Invested $100 a Month in Bitcoin? The Real Numbers"
+        description: "Live backtests of $100 a month in Bitcoin from different start dates, including the worst possible ones, compared with the S&P 500."
+      bitcoin-halving:
+        title: "Bitcoin Halving Explained: Dates and History"
+        headline: "The Bitcoin Halving Explained: What It Is and What Happened After Each One"
+        description: "What the Bitcoin halving is, why it happens every 210,000 blocks, the dates of past halvings and the next one, and Bitcoin's price around each."
+      interest-rates-and-the-stock-market:
+        title: "How Interest Rates Affect the Stock Market"
+        headline: "How Interest Rates Affect Stocks, Bonds and Your Portfolio"
+        description: "Why rising rates pressure stock valuations, which sectors suffer or benefit, the Fed's role, and live Treasury yields to track right now."
+      treasury-yields-and-the-yield-curve:
+        title: "Treasury Yields and the Yield Curve Explained"
+        headline: "Treasury Yields and the Yield Curve: What They Tell Investors"
+        description: "What Treasury yields are, why bond prices fall when yields rise, how to read the yield curve and inversions, with live 3-month to 30-year yields."
+      forex-for-beginners:
+        title: "Forex for Beginners: How Currency Pairs Work"
+        headline: "Forex for Beginners: How Currency Pairs, Pips and Exchange Rates Work"
+        description: "Forex basics: how to read a currency pair, base and quote currencies, pips, what moves exchange rates, and the risks of leveraged FX trading."
+      stock-screener-guide:
+        title: "How to Use a Stock Screener to Find Stocks"
+        headline: "How to Use a Stock Screener: Find Oversold, Trending and Breakout Stocks"
+        description: "A practical guide to stock screeners: which criteria to use, example scans for oversold or trending stocks, and how to rerun them every night."
+      stock-alerts-technical-indicators:
+        title: "Stock Alerts on Technical Indicators"
+        headline: "Stock Alerts on Technical Indicators: Get Notified When a Signal Triggers"
+        description: "How indicator alerts work, the alerts worth setting (RSI, moving-average crosses, MACD), how to avoid alert fatigue, and how to set one up free."
+      ai-trading-agents:
+        title: "AI Trading Agents: Can AI Pick Stocks?"
+        headline: "AI Trading Agents: Can Language Models Pick Stocks Better Than a Monkey?"
+        description: "How AI trading agents make decisions, what a fair test of them looks like, and how to follow a live fake-money leaderboard of AI agents."

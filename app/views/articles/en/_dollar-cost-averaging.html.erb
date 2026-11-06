@@ -1,0 +1,119 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>Dollar-cost averaging means investing the same dollar amount on a fixed schedule, whatever the price, so each payment buys more shares when prices are low and fewer when they are high.</li>
+    <li>Your average cost per share is the harmonic mean of the prices you paid, which is always at or below their simple average: in the five-month example below, $76.92 against $82.</li>
+    <li>DCA does not prevent losses: $100 a month in the S&amp;P 500 with dividends from January 2000 was still worth about 37% less than the money put in by March 2009.</li>
+    <li>When you already have a lump sum, investing it at once has usually beaten spreading it out, because markets rise more often than they fall.</li>
+    <li>The real strength of DCA is behavioral: an automatic plan keeps you buying through crashes, when most people are tempted to stop.</li>
+  </ul>
+</div>
+
+<p><strong>Dollar-cost averaging (DCA)</strong> is the habit of investing a fixed amount of money at regular intervals, for example $500 into an S&amp;P 500 index fund on the first of every month, without trying to guess where prices are heading. Because the amount is fixed and the price is not, you automatically buy more shares when the market is cheap and fewer when it is expensive.</p>
+
+<p>If you contribute to a 401(k) from every paycheck, you are already doing it. This guide shows the arithmetic with exact numbers, what monthly investing in the S&amp;P 500 and Bitcoin actually produced, where the strategy falls short, and how to put it on autopilot.</p>
+
+<h2>How does dollar-cost averaging work?</h2>
+
+<p>Take $100 invested at the start of each month for five months in a fund whose price moves like this: $100, $80, $50, $80, then back to $100.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr><th scope="col">Month</th><th scope="col">Price</th><th scope="col">Invested</th><th scope="col">Shares bought</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>$100</td><td>$100</td><td>1.00</td></tr>
+      <tr><th scope="row">2</th><td>$80</td><td>$100</td><td>1.25</td></tr>
+      <tr><th scope="row">3</th><td>$50</td><td>$100</td><td>2.00</td></tr>
+      <tr><th scope="row">4</th><td>$80</td><td>$100</td><td>1.25</td></tr>
+      <tr><th scope="row">5</th><td>$100</td><td>$100</td><td>1.00</td></tr>
+      <tr><th scope="row">Total</th><td>—</td><td>$500</td><td>6.50</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>You paid $500 for 6.5 shares, an average cost of <strong>$76.92</strong> per share. The fund ends exactly where it started, at $100, yet your 6.5 shares are worth $650: a 30% gain on a round trip that went nowhere. The month the price halved is the month your $100 bought twice as many shares.</p>
+
+<h3>Why your average cost beats the average price</h3>
+
+<p>The simple average of the five prices is $82. Your cost is lower because a fixed dollar amount gives more weight to low prices. Mathematically, the average cost per share under DCA is the <strong>harmonic mean</strong> of the prices:</p>
+
+<p class="article-formula">Average cost = n ÷ (1/P₁ + 1/P₂ + … + 1/Pₙ) = 5 ÷ (1/100 + 1/80 + 1/50 + 1/80 + 1/100) = 5 ÷ 0.065 = $76.92</p>
+
+<p>The harmonic mean is never higher than the simple average, and it is strictly lower whenever the prices are not all equal. So with a fixed amount you always pay less per share than the average price over the period. That is a real property of the method, but notice what it does not say: it compares DCA with buying a fixed <em>number</em> of shares each month, not with investing all your money on day one.</p>
+
+<h3>The case where DCA loses</h3>
+
+<p>Now let the price rise steadily: $100, $110, $120, $130, $140. The same $100 a month buys 4.23 shares at an average cost of $118.32, again below the $120 average price. At $140 they are worth $591.63. Had you put all $500 in during month one, you would hold 5 shares worth $700. In a rising market, money waiting on the sidelines misses the climb, and markets have risen in most years.</p>
+
+<h2>Why DCA helps investors behave better</h2>
+
+<p>The mathematical edge of DCA is modest. Its larger benefit is psychological.</p>
+
+<ul>
+  <li><strong>It removes the timing decision.</strong> No one can reliably call tops and bottoms, and trying usually means sitting in cash waiting for a dip that comes later and from a higher level. Our analysis of <%= link_to_article "time-in-the-market-vs-timing-the-market", "what missing the market's best days costs" %> shows why that wait is expensive.</li>
+  <li><strong>It turns crashes into something useful.</strong> A falling market feels less threatening when you know your next contribution buys more shares than the last one.</li>
+  <li><strong>It limits regret.</strong> Investing everything the week before a 30% drop is painful enough that some people never invest again. Spreading purchases caps the damage of bad luck on any single day.</li>
+  <li><strong>It matches how people earn.</strong> Most investors do not hold a lump sum; they have a salary. Investing part of each paycheck is DCA by necessity.</li>
+</ul>
+
+<h2>What monthly investing in the S&amp;P 500 actually produced</h2>
+
+<p>The table below shows $500 invested on the same day each month in the S&amp;P 500 total-return index (<%= link_to_instrument "^SP500TR", "^SP500TR" %>, dividends reinvested) from several start dates up to the latest close. January 2000 and January 2008 are among the worst possible start dates: each was followed within months by a bear market of roughly 50%.</p>
+
+<%= article_dca_scenarios "^SP500TR", amount: 500, start_dates: %w[2000-01-01 2008-01-01 2016-01-01 2021-01-01] %>
+
+<p>Even the investor who began at the peak of the dot-com bubble has a large multiple of the money put in. The path, though, was rough. Running the same plan with $100 a month from January 2000, the account held about $7,000 on March 9, 2009 against $11,100 contributed, a loss of roughly 37% after more than nine years of disciplined saving. It only moved above the amount invested for good in July 2010.</p>
+
+<p>The headline index, <%= link_to_instrument "^GSPC", "^GSPC" %>, ignores dividends and would show smaller numbers. For the long-run returns behind these figures, see <%= link_to_article "sp-500-historical-returns" %>.</p>
+
+<h3>And with Bitcoin?</h3>
+
+<p>DCA is often promoted for <%= link_to_instrument "BTC-USD", "Bitcoin" %> because its swings are so violent. The same mechanics apply, but so does the same caveat: buying every month into an asset that falls 80% still leaves you deeply in the red for a while. The <%= link_to_article "invest-100-a-month-in-bitcoin", "$100-a-month Bitcoin backtest" %> shows the results from the worst start dates, including the 2017 and 2021 peaks.</p>
+
+<p class="article-cta"><%= link_to "Simulate a monthly S&P 500 plan", article_simulation_path("^SP500TR", amount: 500, start_date: "2000-01-01"), class: "btn btn-primary" %></p>
+
+<h2>What are the limits of dollar-cost averaging?</h2>
+
+<h3>It does not protect against losses</h3>
+
+<p>DCA lowers your cost relative to the average price; it does not guarantee that the average price was a good one. If the asset falls and never recovers, a steady buyer simply accumulates more of a losing position. Japan's Nikkei 225 took more than three decades to regain its 1989 peak in price terms. DCA works on assets that rise over time, which is why it pairs naturally with broad, diversified index funds rather than single stocks.</p>
+
+<h3>A lump sum usually wins</h3>
+
+<p>If you already have the money, spreading it over a year has usually left you with less. Our backtest on the S&amp;P 500 with dividends found that investing at once beat a 12-month DCA in about three start months out of four between 1989 and 2015. The full method and results are in <%= link_to_article "lump-sum-vs-dollar-cost-averaging" %>.</p>
+
+<h3>Costs and taxes still apply</h3>
+
+<p>Most US brokers charge no commission on stock and ETF trades, so small monthly purchases are cheap. Fractional shares let a fixed dollar amount be invested fully. Where commissions or spreads remain, as on many crypto apps, frequent small buys can cost noticeably more than one large one.</p>
+
+<h2>How to set up an automatic investment plan</h2>
+
+<p>The best DCA plan is the one that runs without you. Practical steps:</p>
+
+<ol>
+  <li><strong>Start with your 401(k).</strong> Payroll contributions are dollar-cost averaging by design: the same percentage of each paycheck goes in, whatever the market did that week. If your employer matches contributions, capturing the full match comes first.</li>
+  <li><strong>Automate an IRA or taxable account.</strong> Most large brokers let you schedule a recurring transfer and an automatic purchase of a fund or ETF on a fixed day each month. Contribution limits for IRAs and 401(k)s change most years; check the current figures with the IRS.</li>
+  <li><strong>Pick a broad, low-cost fund.</strong> An S&amp;P 500 ETF such as <%= link_to_instrument "VOO", "Vanguard S&P 500 ETF (VOO)" %>, with an expense ratio around 0.03% a year, or a total-market or global fund. If you are new to funds, read <%= link_to_article "what-is-an-etf" %>.</li>
+  <li><strong>Choose an amount you can keep paying in a bad year.</strong> A plan you cancel in a recession loses its main advantage, which is buying when prices are low.</li>
+  <li><strong>Leave it alone.</strong> Review once a year, raise the amount when your income rises, and resist pausing it when the news is grim.</li>
+</ol>
+
+<div class="article-callout">
+  <p><strong>Watch the cash, not just the purchases.</strong> Some accounts move money in automatically but leave it uninvested until you place an order. Check that the recurring transfer is paired with a recurring purchase.</p>
+</div>
+
+<h2>FAQ</h2>
+
+<h3>Is dollar-cost averaging a good strategy?</h3>
+<p>For money you earn over time, yes: investing each paycheck as it arrives is both natural and historically effective with diversified index funds. For a lump sum you already have, investing it at once has usually produced more, though DCA can still be a reasonable way to limit regret.</p>
+
+<h3>How often should I dollar-cost average, weekly or monthly?</h3>
+<p>The frequency matters far less than consistency. Monthly is the most common because it lines up with pay schedules; weekly or biweekly purchases give very similar results over the long run when trading is commission-free.</p>
+
+<h3>Does DCA work in a bear market?</h3>
+<p>It keeps you buying at lower prices, which pays off when the market recovers. But the account can show losses for years: a plan started in January 2000 was still below the money invested as late as July 2010.</p>
+
+<h3>Can you lose money with dollar-cost averaging?</h3>
+<p>Yes. DCA spreads out your entry points but does not change what the asset ultimately does. If it falls and stays down, a regular buyer loses money too.</p>

@@ -1,0 +1,122 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Le CAC 40 que l'on cite tous les jours est un indice de prix : il ignore les dividendes, qui représentent une part importante du rendement des actions françaises.</li>
+    <li>Son record de septembre 2000, à environ 6 922 points, n'a été dépassé en clôture que le 2 novembre 2021 : plus de 21 ans sous l'ancien sommet, dividendes non compris.</li>
+    <li>Ses deux plus grandes chutes depuis 1990 : environ 65 % entre septembre 2000 et mars 2003, puis environ 59 % entre juin 2007 et mars 2009.</li>
+    <li>Sa meilleure année civile depuis 1991 est 1999 (+51 %), sa pire 2008 (−43 %).</li>
+  </ul>
+</div>
+
+<p>La <strong>performance historique du CAC 40</strong> raconte une histoire très différente de celle du S&amp;P 500. Mesuré sans les dividendes, l'indice phare de la Bourse de Paris a passé deux décennies entières sous son record de l'an 2000. Avec les dividendes réinvestis, le tableau est nettement moins sombre, et c'est ce que touche réellement un actionnaire.</p>
+
+<p>Les tableaux de cette page sont calculés à partir des cours de clôture quotidiens de VantageLedger et se mettent à jour à chaque séance. Le texte s'appuie sur des faits datés ; pour les chiffres du jour, reportez-vous aux tableaux.</p>
+
+<h2>Qu'est-ce que le CAC 40 ?</h2>
+
+<p>Le <%= link_to_instrument "^FCHI", "CAC 40" %> (code ^FCHI) regroupe 40 des plus grandes sociétés cotées sur Euronext Paris. Son nom vient de « Cotation Assistée en Continu », le système électronique de cotation introduit à Paris dans les années 1980. L'indice a été calculé avec une base de 1 000 points au 31 décembre 1987 et publié à partir de juin 1988.</p>
+
+<p>Les membres sont choisis par un comité qui revoit la composition chaque trimestre, en fonction de la capitalisation flottante et de la liquidité des titres. Depuis 2003, l'indice est pondéré par la <strong>capitalisation flottante</strong> (la part du capital réellement échangeable en bourse), avec un plafond de 15 % par société pour éviter qu'une seule valeur ne domine.</p>
+
+<p>Malgré son nom très français, le CAC 40 est un indice d'entreprises mondialisées : la plupart de ses grands membres réalisent l'essentiel de leur chiffre d'affaires hors de France. Pour situer le CAC 40 parmi les autres indices, lisez <%= link_to_article "stock-market-indexes-explained" %>.</p>
+
+<h2>Pourquoi les dividendes comptent autant pour le CAC 40</h2>
+
+<p>Le CAC 40 publié par les médias est un <strong>indice de prix</strong> : quand une société verse un dividende, son cours baisse d'autant le jour du détachement, et l'indice baisse avec lui. Or les sociétés françaises distribuent une part élevée de leurs bénéfices. Le rendement du dividende de l'indice tourne en général autour de 3 % par an, selon les cours et les distributions, souvent environ deux fois celui du S&amp;P 500 ces dernières années.</p>
+
+<p>Ces points se capitalisent. Réinvestis à 3 % par an pendant vingt ans, les dividendes multiplient à eux seuls un placement par environ 1,8 (1,03 puissance 20), en plus de ce que fait l'indice de prix. C'est pourquoi Euronext publie aussi des versions <strong>dividendes réinvestis</strong> : le CAC 40 GR (Gross Return, dividendes bruts) et le CAC 40 NR (Net Return, après une retenue fiscale forfaitaire). Beaucoup de fonds s'y réfèrent comme indice de référence.</p>
+
+<div class="article-callout">
+  <p><strong>Ce que montrent nos tableaux.</strong> Les données de cette page portent sur l'indice de prix ^FCHI. Elles sous-estiment donc la performance réelle d'un investisseur en CAC 40, d'environ le rendement du dividende chaque année. Pour en savoir plus sur cette source de rendement, lisez <%= link_to_article "dividend-investing" %>.</p>
+</div>
+
+<h2>Rendement du CAC 40 sur 1, 5, 10, 20 et 30 ans</h2>
+
+<p>Le tableau ci-dessous compare le rendement annualisé et la variation totale du CAC 40 et de l'indice de prix du S&amp;P 500 jusqu'à la dernière clôture. Attention : chaque indice est mesuré dans sa propre monnaie, l'euro pour le CAC 40 et le dollar pour le S&amp;P 500. Un épargnant français qui achète des actions américaines subit en plus les variations du taux de change.</p>
+
+<%= article_trailing_returns "^FCHI", "^GSPC", years: [1, 3, 5, 10, 20, 30] %>
+
+<p>Sur les longues périodes, le CAC 40 a nettement moins progressé que le S&amp;P 500. Trois raisons l'expliquent en grande partie :</p>
+
+<ol>
+  <li><strong>Les dividendes.</strong> Une plus grande part du rendement français passe par les dividendes, absents des deux colonnes. L'écart réel, dividendes réinvestis, est plus faible qu'il n'y paraît.</li>
+  <li><strong>La composition sectorielle.</strong> Le CAC 40 pèse lourd dans le luxe, l'industrie, la banque, l'énergie et la santé, et très peu dans les grandes plateformes technologiques qui ont porté la bourse américaine.</li>
+  <li><strong>Le point de départ.</strong> Toute période qui commence près du record de septembre 2000 ou du sommet de juin 2007 part d'un point haut, ce qui pèse lourdement sur le résultat.</li>
+</ol>
+
+<p>Pour un investisseur français, la leçon n'est pas qu'il faut fuir la bourse de Paris, mais qu'un portefeuille concentré sur un seul pays dépend beaucoup de la chance. Le comparatif <%= link_to_article "msci-world-vs-sp-500" %> montre l'intérêt d'une diversification mondiale.</p>
+
+<h2>Performance annuelle du CAC 40 depuis 1991</h2>
+
+<p>La grille ci-dessous donne la variation du CAC 40 pour chaque année civile depuis 1991, première année complète de notre historique, ainsi que l'année en cours.</p>
+
+<%= article_calendar_returns "^FCHI", from_year: 1991 %>
+
+<p>Les années se suivent sans se ressembler. Le CAC 40 a gagné environ 51 % en 1999, au sommet de la bulle des télécoms et de l'internet, puis a perdu 22 % en 2001 et 34 % en 2002. Il a chuté d'environ 43 % en 2008 et de 18 % en 2011, pendant la crise des dettes souveraines de la zone euro. Les rebonds ont souvent suivi les pires années, comme en 2003, 2009, 2019 ou 2021.</p>
+
+<h2>Les grands krachs du CAC 40 et le temps de reprise</h2>
+
+<p>Le tableau ci-dessous recense chaque baisse d'au moins 20 % depuis un record de clôture, depuis le début de notre historique en mars 1990, avec la date du creux et celle du retour au sommet.</p>
+
+<%= article_drawdowns "^FCHI", since: "1990-03-01", threshold: 20 %>
+
+<h3>2000-2003 : l'éclatement de la bulle</h3>
+
+<p>Le CAC 40 a atteint un record d'environ 6 922 points le 4 septembre 2000, porté par les valeurs de télécoms, de médias et de technologie. Il est tombé à environ 2 403 points le 12 mars 2003, soit une baisse d'environ 65 %, plus forte que celle du S&amp;P 500 sur la même période.</p>
+
+<h3>2007-2009 : la crise financière</h3>
+
+<p>Le rebond qui a suivi n'a jamais ramené l'indice à son record. Il a culminé à environ 6 168 points le 1er juin 2007, puis la crise des subprimes et la faillite de Lehman Brothers l'ont fait chuter jusqu'à environ 2 519 points le 9 mars 2009 : environ 59 % de baisse. Comme l'indice n'avait pas retrouvé son record de 2000, cet épisode n'apparaît pas comme une ligne distincte dans le tableau.</p>
+
+<h3>2011 et 2020 : deux chocs de plus</h3>
+
+<p>En 2011, la crise des dettes souveraines a coûté au CAC 40 environ 33 % entre le 18 février et le 22 septembre. En 2020, la pandémie l'a fait reculer d'environ 39 % en moins d'un mois, du 19 février au 18 mars. Là encore, ces baisses partaient de niveaux inférieurs au record de 2000.</p>
+
+<div class="article-callout">
+  <p><strong>Plus de 21 ans sous le record.</strong> Le CAC 40 n'a clôturé au-dessus de son sommet du 4 septembre 2000 que le 2 novembre 2021. Dividendes réinvestis, l'attente a été bien plus courte : avec un rendement de l'ordre de 3 % par an, la version dividendes bruts réinvestis avait besoin d'une remontée des cours bien moindre pour retrouver son niveau de 2000, et l'a retrouvé des années avant l'indice de prix. C'est l'exemple le plus parlant de l'importance des dividendes.</p>
+</div>
+
+<p>Pour mettre ces épisodes en perspective avec les krachs américains, lisez <%= link_to_article "stock-market-crashes-history" %>.</p>
+
+<h2>Les grandes valeurs du CAC 40</h2>
+
+<p>Avec la pondération par la capitalisation, une poignée de sociétés fait l'essentiel des mouvements de l'indice. Parmi les plus grandes ces dernières années :</p>
+
+<ul>
+  <li><strong><%= link_to_instrument "MC.PA", "LVMH" %></strong>, numéro un mondial du luxe, qui a longtemps été la première capitalisation de l'indice.</li>
+  <li><strong><%= link_to_instrument "OR.PA", "L'Oréal" %></strong>, leader mondial des cosmétiques.</li>
+  <li><strong><%= link_to_instrument "AIR.PA", "Airbus" %></strong>, l'avionneur européen.</li>
+  <li><strong><%= link_to_instrument "SAN.PA", "Sanofi" %></strong>, le grand laboratoire pharmaceutique français.</li>
+  <li><strong><%= link_to_instrument "SU.PA", "Schneider Electric" %></strong>, spécialiste de la gestion de l'énergie et de l'automatisation.</li>
+  <li><strong><%= link_to_instrument "BNP.PA", "BNP Paribas" %></strong>, l'une des plus grandes banques de la zone euro.</li>
+</ul>
+
+<p>Hermès et TotalEnergies figurent aussi parmi les poids lourds. Le luxe pèse à lui seul une part importante de l'indice, ce qui rend le CAC 40 sensible à la consommation chinoise et américaine autant qu'à l'économie française. Chaque fiche valeur donne l'historique complet des cours et permet d'afficher des indicateurs ou de comparer avec l'indice.</p>
+
+<h2>Comment investir dans le CAC 40 ?</h2>
+
+<p>Le moyen le plus simple est un <strong>ETF CAC 40</strong>, qui réplique l'indice pour des frais courants généralement de l'ordre de 0,25 % par an ; vérifiez-les dans le document d'information clé du fonds. Il en existe en version de distribution, qui verse les dividendes, et en version de capitalisation, qui les réinvestit. Pour plus de détails sur ces fonds, lisez <%= link_to_article "what-is-an-etf" %>.</p>
+
+<ul>
+  <li><strong>Dans un PEA</strong>, les ETF CAC 40 et les actions du CAC 40 sont éligibles. Les dividendes et plus-values ne sont pas imposés tant qu'ils restent dans le plan, et le PEA bénéficie d'une fiscalité allégée après cinq ans (prélèvements sociaux restant dus). Les règles exactes sont sur impots.gouv.fr.</li>
+  <li><strong>En assurance-vie</strong>, de nombreux contrats proposent des ETF ou des fonds indiciels CAC 40 en unités de compte.</li>
+  <li><strong>Sur un compte-titres</strong>, tout est possible, avec la fiscalité de droit commun.</li>
+</ul>
+
+<p>Un portefeuille 100 % CAC 40 reste concentré sur 40 sociétés et un seul marché. Beaucoup d'investisseurs l'utilisent plutôt comme complément d'un ETF monde. Pour tester un investissement mensuel sur l'indice, essayez le simulateur.</p>
+
+<p class="article-cta"><%= link_to "Simuler un investissement mensuel dans le CAC 40", article_simulation_path("^FCHI", amount: 200, start_date: "2007-06-01", compare_with: "^GSPC"), class: "btn btn-primary" %></p>
+
+<h2>Questions fréquentes</h2>
+
+<h3>Quel est le rendement moyen du CAC 40 par an ?</h3>
+<p>Hors dividendes, la progression annuelle du CAC 40 depuis 1990 est modeste, de quelques points par an ; le tableau des rendements glissants donne les chiffres exacts. Il faut y ajouter les dividendes, en général autour de 3 % par an, pour approcher le rendement d'un actionnaire.</p>
+
+<h3>Quand le CAC 40 a-t-il retrouvé son record de 2000 ?</h3>
+<p>L'indice de prix a clôturé au-dessus de son record du 4 septembre 2000 (environ 6 922 points) pour la première fois le 2 novembre 2021, plus de 21 ans après.</p>
+
+<h3>Le CAC 40 inclut-il les dividendes ?</h3>
+<p>Non, le CAC 40 courant est un indice de prix. Les versions CAC 40 GR et NR réinvestissent les dividendes et mesurent mieux la performance réelle.</p>
+
+<h3>Quelle a été la pire année du CAC 40 ?</h3>
+<p>Depuis 1991, 2008, avec une baisse d'environ 43 %. 2002 suit, avec environ 34 %.</p>

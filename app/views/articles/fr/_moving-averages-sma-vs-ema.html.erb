@@ -1,0 +1,179 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>La moyenne mobile simple (SMA) pondère également chaque séance de sa fenêtre ; la moyenne mobile exponentielle (EMA) donne à la dernière clôture un poids de 2/(N+1), ce qui la fait tourner plus vite, avec moins de retard.</li>
+    <li>Les moyennes à 20, 50 et 200 jours sont des conventions pour les tendances de court, moyen et long terme. Leur force vient surtout du fait que des millions d'intervenants regardent les mêmes lignes.</li>
+    <li>De janvier 1971 à octobre 2026, le S&amp;P 500 a clôturé au-dessus de sa SMA 200 jours environ 72 % des séances. La variation du lendemain, annualisée, ressort à environ 9,7 % après une clôture au-dessus de la ligne et 4,5 % après une clôture en dessous, avec une volatilité presque deux fois plus forte sous la ligne.</li>
+    <li>N'être investi qu'au-dessus de cette ligne aurait à peu près divisé par deux la pire baisse, mais rapporté moins que la détention passive : environ 6,9 % par an contre 8,3 %, avant frais, impôts, dividendes et rémunération des liquidités.</li>
+    <li>Les moyennes mobiles échouent dans les marchés sans tendance : le S&amp;P 500 a croisé sa moyenne à 200 jours 372 fois sur la période, et la plupart des passages en dessous se sont inversés en moins d'une semaine.</li>
+  </ul>
+</div>
+
+<p>Une <strong>moyenne mobile</strong> est la moyenne des cours de clôture des N dernières séances, recalculée chaque jour pour que la ligne « glisse » avec le graphique. Les deux grands types diffèrent par la pondération de ces séances : la <strong>moyenne mobile simple (SMA, ou MMS)</strong> compte chaque jour à égalité, la <strong>moyenne mobile exponentielle (EMA, ou MME)</strong> donne plus de poids aux clôtures récentes. En pratique, l'EMA réagit plus vite à un retournement ; la SMA est plus lisse et moins sujette aux faux signaux.</p>
+
+<p>Aucune n'est meilleure dans l'absolu. Tout dépend de ce qui compte le plus pour vous, réagir tôt ou éviter le bruit, et la période choisie (MM20, MM50 ou MM200) pèse davantage que le type. Voici les formules avec un exemple chiffré, les périodes de référence, une étude originale de la moyenne à 200 jours du S&amp;P 500 depuis 1971, et les pièges à éviter.</p>
+
+<h2>Comment se calcule la moyenne mobile simple ?</h2>
+
+<p>La SMA additionne les N dernières clôtures et divise par N :</p>
+
+<p class="article-formula">SMA = (C<sub>1</sub> + C<sub>2</sub> + … + C<sub>N</sub>) ÷ N</p>
+
+<p>Chaque jour, la nouvelle clôture entre dans la fenêtre et la plus ancienne en sort. Ce second point est facile à oublier : une SMA peut monter un jour de baisse, simplement parce que la clôture qui sort de la fenêtre était encore plus basse. C'est l'<strong>effet de sortie</strong> (drop-off effect), et c'est pourquoi une moyenne à 200 jours se retourne parfois pour des raisons sans rapport avec le marché du jour.</p>
+
+<h2>Comment se calcule la moyenne mobile exponentielle ?</h2>
+
+<p>L'EMA mélange la clôture du jour et l'EMA de la veille, avec un coefficient de lissage k :</p>
+
+<p class="article-formula">k = 2 ÷ (N + 1)<br>EMA<sub>jour</sub> = clôture<sub>jour</sub> × k + EMA<sub>veille</sub> × (1 − k)</p>
+
+<p>Pour une EMA 20 jours, k = 2/21 ≈ 0,095 : la clôture du jour compte pour environ 9,5 %, tout le passé pour le reste. Pour une EMA 200 jours, k = 2/201 ≈ 0,01. Comme chaque valeur reprend la précédente, les anciens cours ne disparaissent jamais complètement ; leur influence décroît de façon géométrique. Il faut un point de départ : VantageLedger, comme la plupart des logiciels de graphiques, initialise l'EMA avec la SMA des N premières clôtures.</p>
+
+<h2>SMA ou EMA : un exemple chiffré</h2>
+
+<p>Prenons une action fictive avec ces sept clôtures et une moyenne sur 5 jours de chaque type. Le coefficient de l'EMA vaut 2/(5+1) = 1/3, et l'EMA démarre au 5<sup>e</sup> jour à partir de la SMA 5 jours.</p>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">Jour</th>
+        <th scope="col">Clôture</th>
+        <th scope="col">SMA 5 jours</th>
+        <th scope="col">EMA 5 jours</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">1</th><td>100 €</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">2</th><td>102 €</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">3</th><td>101 €</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">4</th><td>105 €</td><td>—</td><td>—</td></tr>
+      <tr><th scope="row">5</th><td>107 €</td><td>103,00 €</td><td>103,00 € (initialisation)</td></tr>
+      <tr><th scope="row">6</th><td>110 €</td><td>105,00 €</td><td>105,33 €</td></tr>
+      <tr><th scope="row">7</th><td>104 €</td><td>105,40 €</td><td>104,89 €</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Le calcul :</p>
+
+<ul>
+  <li><strong>SMA du jour 5</strong> : (100 + 102 + 101 + 105 + 107) ÷ 5 = 515 ÷ 5 = 103,00.</li>
+  <li><strong>Jour 6</strong> : SMA = (102 + 101 + 105 + 107 + 110) ÷ 5 = 105,00. EMA = 110 × 1/3 + 103 × 2/3 = 105,33.</li>
+  <li><strong>Jour 7</strong> : SMA = (101 + 105 + 107 + 110 + 104) ÷ 5 = 105,40. EMA = 104 × 1/3 + 105,33 × 2/3 = 104,89.</li>
+</ul>
+
+<p>Au jour 6, le saut à 110 € fait davantage monter l'EMA que la SMA. Au jour 7, le cours recule de 5,5 % et les deux lignes partent en sens opposés : l'EMA baisse, tandis que la SMA <em>monte</em>, parce que la clôture à 102 € qui sort de sa fenêtre était inférieure aux 104 € qui entrent. Tout l'arbitrage entre SMA et EMA tient dans cette ligne.</p>
+
+<h2>Retard ou réactivité : laquelle choisir ?</h2>
+
+<p>Toute moyenne mobile est en retard, puisqu'elle est construite sur des cours passés. Ordre de grandeur : le centre de gravité d'une SMA sur N jours se situe environ (N − 1)/2 séances en arrière, donc une SMA 200 jours reflète le niveau des cours d'il y a une centaine de séances. Une EMA de même longueur s'appuie davantage sur les cours récents et se retourne plus tôt.</p>
+
+<p>Plus rapide ne veut pas dire meilleur. Sur l'historique quotidien du S&amp;P 500 de VantageLedger, de 1971 à octobre 2026, la clôture a croisé sa <strong>SMA</strong> 200 jours 372 fois et son <strong>EMA</strong> 200 jours 416 fois : la ligne la plus réactive a donné environ 12 % de signaux en plus, et dans un marché heurté, plus de signaux signifie surtout plus de faux signaux. Le compromis habituel :</p>
+
+<ul>
+  <li><strong>EMA</strong> pour les périodes courtes et les signaux de trading, où la vitesse compte (le MACD est construit sur des EMA 12 et 26 jours ; voir le <%= link_to_article "macd-indicator", "guide du MACD" %>).</li>
+  <li><strong>SMA</strong> pour les filtres de tendance de long terme comme la MM200, où la stabilité et la comparabilité avec ce que tout le monde regarde priment.</li>
+</ul>
+
+<h2>Les moyennes mobiles à 20, 50 et 200 jours</h2>
+
+<p>Ces trois périodes sont des conventions plutôt que des valeurs optimisées, mais en bourse les conventions comptent : une ligne très suivie peut attirer des ordres simplement parce que beaucoup de monde la regarde.</p>
+
+<ul>
+  <li><strong>MM20</strong> (environ un mois de bourse) : tendance de court terme, utilisée par les swing traders et comme ligne centrale des <%= link_to_article "bollinger-bands", "bandes de Bollinger" %>.</li>
+  <li><strong>MM50</strong> (environ dix semaines) : tendance de moyen terme. Un repli sur une MM50 montante est un point d'entrée classique sur les valeurs de croissance.</li>
+  <li><strong>MM200</strong> (environ dix mois) : tendance de long terme, et la ligne la plus citée par la presse financière. Un cours au-dessus d'une MM200 montante est la définition la plus courante d'une tendance haussière de fond.</li>
+</ul>
+
+<p>Plus la période est courte, plus le cours la traverse souvent. Sur la même période 1971-2026, le S&amp;P 500 a croisé sa SMA 20 jours environ 29 fois par an, sa SMA 50 jours environ 17 fois par an et sa SMA 200 jours moins de 7 fois par an. Les graphiques de VantageLedger tracent SMA et EMA à 20, 50, 100 et 200 jours : vous pouvez comparer leur comportement sur <%= link_to_instrument "AAPL", "Apple" %> ou sur l'<%= link_to_instrument "QQQ", "ETF Nasdaq 100 (QQQ)" %>.</p>
+
+<h2>La moyenne mobile à 200 jours fonctionne-t-elle ? Ce que disent les données du S&amp;P 500</h2>
+
+<p>Nous avons testé l'usage le plus célèbre d'une moyenne mobile, « rester investi quand le marché est au-dessus de sa MM200 », sur l'indice de prix du <%= link_to_instrument "^GSPC", "S&P 500" %>. La méthode :</p>
+
+<ul>
+  <li><strong>Données</strong> : les clôtures quotidiennes de ^GSPC sur VantageLedger. Le test commence le 4 janvier 1971, pour que chaque moyenne à 200 jours n'utilise que des données à partir de 1970 (la série n'a pas de données d'avril 1960 à décembre 1969), et se termine le 23 octobre 2026 : 14 071 séances.</li>
+  <li><strong>Signal</strong> : chaque jour, la clôture est-elle au-dessus de la SMA des 200 dernières clôtures, jour compris ?</li>
+  <li><strong>Rendement</strong> : la variation entre cette clôture et celle du <em>lendemain</em>, pour que le signal n'utilise jamais une information indisponible à l'époque.</li>
+  <li><strong>Annualisation</strong> : la moyenne des rendements logarithmiques quotidiens de chaque groupe, multipliée par 252 séances, reconvertie en pourcentage. En dollars et hors dividendes, sans frais, sans impôts ni rémunération des liquidités.</li>
+</ul>
+
+<div class="article-table-wrap">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col">S&amp;P 500, janv. 1971 – oct. 2026</th>
+        <th scope="col">Part des séances</th>
+        <th scope="col">Rendement du lendemain, annualisé</th>
+        <th scope="col">Volatilité annualisée</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Clôture au-dessus de la SMA 200</th><td>72 %</td><td>9,7 %</td><td>13 %</td></tr>
+      <tr><th scope="row">Clôture sous la SMA 200</th><td>28 %</td><td>4,5 %</td><td>25 %</td></tr>
+      <tr><th scope="row">Toutes les séances (détention passive)</th><td>100 %</td><td>8,3 %</td><td>17 %</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Trois enseignements ressortent. D'abord, le marché passe l'essentiel de son temps au-dessus de la ligne : 72 % des séances au total, de 55 % à 58 % dans les années 1970 et 2000, environ 85 % dans les années 1990 et 2010. Ensuite, les rendements après une clôture sous la ligne restent en moyenne positifs, simplement plus faibles. Enfin, et c'est le plus frappant, la volatilité sous la ligne est presque deux fois plus élevée : krachs, paniques et plus forts rebonds s'y concentrent.</p>
+
+<p>Et si l'on n'avait détenu l'indice qu'après les clôtures au-dessus de la ligne, en restant en liquidités sinon ? Le rendement hors dividendes serait passé d'environ 8,3 % à environ 6,9 % par an, mais la pire baisse d'un sommet à un creux aurait fondu d'environ 57 % (2007-2009) à environ 28 %. Voilà le portrait honnête d'un filtre MM200 : <strong>c'est un outil de réduction du risque, pas un moteur de performance.</strong> Dans la réalité, l'écart serait modifié par ce que nous avons laissé de côté : la rémunération des liquidités favorise le filtre, tandis que les dividendes perdus, les frais et l'imposition des plus-values sur 186 allers-retours le pénalisent, du moins hors PEA ou assurance-vie.</p>
+
+<p>Le tableau ci-dessous recense les baisses de 20 % ou plus du S&amp;P 500 depuis 1971. Le filtre a surtout servi dans les marchés baissiers lents : après quelques faux départs, il a donné son dernier signal de sortie vers 1 476 points fin décembre 2007, et son signal de retour vers 943 points en juin 2009. Il a moins aidé dans les krachs rapides, où l'indice avait déjà perdu plus de 10 % depuis son sommet avant de clôturer sous la ligne (octobre 1987, février 2020). Et il a multiplié les allers-retours dans les phases heurtées : 32 croisements entre mars 2000 et fin 2003, 20 entre janvier 2022 et mars 2023.</p>
+
+<%= article_drawdowns "^GSPC", since: "1971-01-01", threshold: 20 %>
+
+<h2>Comment utiliser les moyennes mobiles ?</h2>
+
+<h3>Comme filtre de tendance</h3>
+<p>L'usage le plus simple : n'envisager d'acheter que lorsque le cours est au-dessus d'une MM200 (ou MM50) montante, et se montrer plus prudent en dessous. Beaucoup d'investisseurs de long terme ne s'en servent que pour éviter de renforcer en plein effondrement.</p>
+
+<h3>Comme support et résistance dynamiques</h3>
+<p>Dans une tendance haussière régulière, les replis s'arrêtent souvent près de la MM20 ou de la MM50 ; en tendance baissière, les rebonds y échouent souvent. Considérez la moyenne comme une zone plutôt qu'un niveau précis, et attendez une confirmation par le prix ou les volumes.</p>
+
+<h3>Pour les croisements</h3>
+<p>Une moyenne courte qui croise une moyenne longue signale un changement de tendance. Le plus connu est le passage de la MM50 au-dessus de la MM200, le <strong>golden cross</strong>, et son inverse, le <strong>death cross</strong> ; voir <%= link_to_article "golden-cross-death-cross" %>. Les croisements entre deux moyennes sont plus lents que les croisements cours/moyenne, mais produisent moins de faux signaux.</p>
+
+<p>Vous pouvez suivre tout cela sans surveiller les graphiques : le <%= link_to "screener", screeners_path %> liste tous les actifs dont, par exemple, la SMA 50 vient de passer au-dessus de la SMA 200, et une <%= link_to "alerte sur indicateur", indicator_alerts_path %> peut vous prévenir par e-mail quand cela se produit sur un actif choisi.</p>
+
+<p class="article-cta"><%= link_to "Trouver les croisements de moyennes mobiles", screeners_path, class: "btn btn-primary" %></p>
+
+<h2>Les autres moyennes mobiles : WMA, HMA, DEMA, TEMA et KAMA</h2>
+
+<p>Plusieurs variantes cherchent à réduire le retard sans ajouter trop de bruit. Toutes sont disponibles sur les graphiques VantageLedger :</p>
+
+<ul>
+  <li><strong>WMA (pondérée)</strong> : pondération linéaire, la dernière séance comptant N fois plus que la plus ancienne.</li>
+  <li><strong>HMA (Hull)</strong> : combine des WMA de longueurs différentes et lisse le résultat, d'où une ligne rapide avec peu de retard.</li>
+  <li><strong>DEMA et TEMA (double et triple exponentielle)</strong> : retranchent une partie du retard en combinant une EMA avec des EMA d'elle-même. Très réactives, et d'autant plus nerveuses.</li>
+  <li><strong>KAMA (adaptative de Kaufman)</strong> : accélère quand les cours progressent efficacement dans un sens et ralentit quand ils oscillent, ce qui vise directement le problème des faux signaux.</li>
+</ul>
+
+<p>Aucune n'échappe à l'arbitrage de base : ce qui réduit le retard laisse aussi passer plus de bruit.</p>
+
+<h2>Les pièges des moyennes mobiles</h2>
+
+<ul>
+  <li><strong>Les faux signaux en range.</strong> Quand les cours évoluent sans tendance, ils traversent la moyenne dans les deux sens. Sur les 186 passages du S&amp;P 500 sous sa SMA 200 entre 1971 et octobre 2026, 111 ont duré cinq séances ou moins avant une nouvelle clôture au-dessus. Certains traders exigent une clôture à quelques pour cent au-delà de la ligne, ou deux clôtures consécutives, avant d'agir.</li>
+  <li><strong>Le retard aux retournements.</strong> Une moyenne longue ne confirme une nouvelle tendance qu'une fois une bonne partie du mouvement réalisée.</li>
+  <li><strong>L'optimisation de la période.</strong> Chercher la « meilleure » période sur le passé (une EMA 163 jours, par exemple) trouve presque toujours un réglage qui a fonctionné hier et échoue ensuite.</li>
+  <li><strong>Oublier la pente.</strong> Un cours au-dessus d'une MM200 descendante est un signal plus faible qu'au-dessus d'une MM200 montante.</li>
+</ul>
+
+<p>Pour articuler les moyennes mobiles avec les oscillateurs et les outils de volatilité, voir <%= link_to_article "best-technical-indicators" %> et <%= link_to_article "technical-analysis-for-beginners" %>.</p>
+
+<h2>FAQ</h2>
+
+<h3>L'EMA est-elle meilleure que la SMA ?</h3>
+<p>Aucune n'est meilleure en général. L'EMA réagit plus vite et convient aux signaux de court terme ; la SMA, plus lisse, convient aux filtres de tendance de long terme. Sur le S&amp;P 500 depuis 1971, l'EMA 200 jours a produit environ 12 % de croisements de plus que la SMA 200 jours.</p>
+
+<h3>Quelle moyenne mobile pour le trading intraday ?</h3>
+<p>Les day traders utilisent en général des EMA courtes, sur 9 ou 20 périodes, en unités de temps de quelques minutes. VantageLedger travaille en données journalières : ses moyennes mobiles s'adressent aux swing traders et aux investisseurs plutôt qu'au trading intrajournalier.</p>
+
+<h3>Pourquoi la moyenne mobile à 200 jours est-elle si suivie ?</h3>
+<p>C'est la ligne de tendance de long terme la plus regardée, soit environ dix mois de bourse. Depuis 1971, le S&amp;P 500 a passé environ 72 % des séances au-dessus, et les séances en dessous ont été bien plus volatiles.</p>
+
+<h3>Une MM50, c'est combien de jours ?</h3>
+<p>Cinquante séances de bourse, soit environ dix semaines ou deux mois et demi, car les week-ends et jours fériés ne comptent pas.</p>

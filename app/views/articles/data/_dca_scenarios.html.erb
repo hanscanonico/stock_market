@@ -1,0 +1,32 @@
+<figure class="article-data">
+  <div class="article-table-wrap">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.dca_scenarios.start") %></th>
+          <th scope="col"><%= t("articles.data.dca_scenarios.invested") %></th>
+          <th scope="col"><%= t("articles.data.dca_scenarios.value") %></th>
+          <th scope="col"><%= t("articles.data.dca_scenarios.gain") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.rows.each do |row| %>
+          <tr>
+            <th scope="row"><%= article_short_date(row.start_date) %></th>
+            <td><%= article_money(row.invested, result.series.currency) %></td>
+            <td><%= article_money(row.value, result.series.currency) %></td>
+            <td><span class="article-figure <%= article_change_class(row.gain_percent) %>"><%= article_percent(row.gain_percent, precision: 0) %></span></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.dca_scenarios.caption_html",
+          amount: article_money(result.amount, result.series.currency),
+          name: link_to_instrument(result.series.symbol, result.series.name), date: article_date(result.as_of)) %>
+    <%= link_to t("articles.data.dca_scenarios.simulate"),
+                article_simulation_path(result.series.symbol, amount: result.amount, start_date: result.rows.first.start_date),
+                class: "article-data-link", rel: "nofollow" %>
+  </figcaption>
+</figure>
