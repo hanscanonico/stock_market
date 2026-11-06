@@ -73,7 +73,6 @@ module Assets
       asset_change_positive ? "+" : ""
     end
 
-    # The session the daily change was measured on: yesterday's for a live asset, long ago for a retired one.
     def delta_date
       asset.current_price_date
     end

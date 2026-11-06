@@ -2,7 +2,10 @@
 
 module SymbolsNames
   module Successors
-    # Data lives in config/symbols/successors.yml; loaded at boot.
     SYMBOLS = YAML.load_file(Rails.root.join("config/symbols/successors.yml")).freeze
+
+    def self.current(symbol)
+      SYMBOLS.fetch(symbol, symbol)
+    end
   end
 end

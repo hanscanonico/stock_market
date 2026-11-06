@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
-# STO-98: symbols Yahoo stopped quoting, or never quoted as the instrument named, move to what Yahoo quotes.
-# Ships with the config/symbols change; the PR holds the evidence for each symbol.
+# Keep in step with config/symbols/*.yml and config/symbols/successors.yml.
 class MoveSymbolsToTheirYahooSuccessors < ActiveRecord::Migration[8.1]
   SAME_SERIES = {
     "BK" => "BNY", "IAC" => "PPLI", "BITF" => "KEEL", "EQR" => "VMRK",
@@ -32,8 +31,13 @@ class MoveSymbolsToTheirYahooSuccessors < ActiveRecord::Migration[8.1]
   USER_REFERENCES = %w[watchlist_items indicator_alerts user_chart_preferences arena_positions arena_trades].freeze
 
   def up
-    SAME_SERIES.merge(NEW_SERIES).each { |old, new| rename(old, new) }
-    NEW_SERIES.each_value { |symbol| empty(symbol) }
+    SAME_SERIES.each { |old, new| rename(old, new) if renamable?(old, new) }
+    NEW_SERIES.each do |old, new|
+      next unless renamable?(old, new)
+
+      rename(old, new)
+      empty(new)
+    end
     JUNK_COPIES.each { |symbol| delete_unreferenced(symbol) }
     RECLASSIFIED.each { |symbol, (type, name)| reclassify(symbol, type, name) }
     RESTORED_NAMES.each { |symbol, name| restore_name(symbol, name) }
@@ -49,9 +53,11 @@ class MoveSymbolsToTheirYahooSuccessors < ActiveRecord::Migration[8.1]
     select_rows("SELECT id, assetable_type, assetable_id FROM assets WHERE symbol = #{quote(symbol)}").first
   end
 
-  def rename(old, new)
-    return if asset_row(new)
+  def renamable?(old, new)
+    asset_row(old).present? && asset_row(new).nil?
+  end
 
+  def rename(old, new)
     execute("UPDATE assets SET symbol = #{quote(new)}, updated_at = NOW() WHERE symbol = #{quote(old)}")
   end
 
@@ -84,7 +90,9 @@ class MoveSymbolsToTheirYahooSuccessors < ActiveRecord::Migration[8.1]
     id, old_type, old_type_id = asset_row(symbol)
     return unless old_type == "Assets::Commodity"
 
-    type_id = select_value("INSERT INTO #{TYPE_TABLES.fetch(type)} (created_at, updated_at) VALUES (NOW(), NOW()) RETURNING id")
+    type_id = select_value(
+      "INSERT INTO #{TYPE_TABLES.fetch(type)} (created_at, updated_at) VALUES (NOW(), NOW()) RETURNING id"
+    )
     execute(<<~SQL.squish)
       UPDATE assets SET assetable_type = #{quote(type)}, assetable_id = #{type_id}, name = #{quote(name)}, updated_at = NOW()
       WHERE id = #{id}

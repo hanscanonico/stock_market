@@ -5,6 +5,7 @@ class Asset < ApplicationRecord
   include Assets::Searchable
 
   CATEGORIES = %w[stock crypto index foreign_exchange commodity interest_rate bond etf].freeze
+  STALE_AFTER_DAYS = 10
 
   NAMES_MODULES = {
     stock: SymbolsNames::StockNames,
@@ -34,6 +35,8 @@ class Asset < ApplicationRecord
   scope :in_category, ->(category) { category.present? && category.to_s != "all" ? by_type(category) : all }
   scope :excluding_symbol, ->(symbol) { symbol.present? ? where.not(symbol: symbol) : all }
   scope :recently_synced, -> { order(last_synced_at: :desc) }
+  scope :recently_priced, -> { where(current_price_date: stale_cutoff..) }
+  scope :stale, -> { where(current_price_date: ...stale_cutoff) }
 
   def category
     assetable_type.demodulize.underscore
@@ -73,6 +76,10 @@ class Asset < ApplicationRecord
   end
 
   class << self
+    def stale_cutoff
+      Date.current - STALE_AFTER_DAYS
+    end
+
     # One index probe per asset; last_synced_at is no substitute, it moves on days that bring no new bar.
     def newest_bar_dates_by_symbol
       newest_bar_date = "(SELECT date FROM asset_values WHERE asset_id = assets.id ORDER BY date DESC LIMIT 1)"

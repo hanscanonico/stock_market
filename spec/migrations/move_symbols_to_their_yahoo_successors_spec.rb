@@ -45,6 +45,16 @@ RSpec.describe MoveSymbolsToTheirYahooSuccessors do
     expect(old.reload.symbol).to eq("IAC")
   end
 
+  it "keeps the bars of a successor that already exists" do
+    with_bar(create(:commodity, symbol: "CU"))
+    successor = with_bar(create(:commodity, symbol: "HG=F"))
+
+    migrate
+
+    expect(successor.reload.asset_values_count).to eq(1)
+    expect(successor.asset_values.count).to eq(1)
+  end
+
   it "deletes a junk copy of an instrument configured under its real symbol" do
     with_bar(create(:stock, symbol: "FX"))
     create(:asset_sync_attempt, asset: Asset.find_by!(symbol: "FX"), symbol: "FX")

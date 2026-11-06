@@ -10,6 +10,7 @@ module Assets
     PRICE_SCALE = 4
     PRICE_TOLERANCE = BigDecimal("0.0001")
     NUMERIC_FIELDS = (PRICE_FIELDS + %i[volume dividends stock_splits]).freeze
+    HISTORIES = %i[reread full merge].freeze
 
     class_attribute :price_source, instance_accessor: false, default: PriceSources::YahooService.new
 
@@ -17,6 +18,8 @@ module Assets
     # and overwrites rows (a file isn't a full history, and ignores since).
     def initialize(symbol:, name:, category:, description: nil, history: :reread,
                    price_source: self.class.price_source)
+      raise ArgumentError, "unknown history #{history.inspect}" unless HISTORIES.include?(history)
+
       @symbol = symbol
       @name = name
       @category = category
@@ -66,7 +69,7 @@ module Assets
       replace_history(asset, usable_rows(fetch(since: nil)))
     end
 
-    # The source quotes the bars, so its currency is the truth; config tags were hand-written (STO-98).
+    # The source quotes the bars, so its currency wins over the configured tag.
     def adopt_source_currency(asset, currency)
       return if currency.blank? || currency == asset.currency
 
@@ -131,6 +134,7 @@ module Assets
       zeros = PRICE_FIELDS.select { |field| row[field].zero? }
       return row if zeros.empty? || zeros.include?(:close)
 
+      Rails.logger.warn "Filled #{@symbol} zero #{zeros.join('/')} from the close: #{row}"
       filled = row.merge(zeros.index_with { row[:close] })
       prices = filled.values_at(*PRICE_FIELDS)
       filled.merge(high: prices.max, low: prices.min)

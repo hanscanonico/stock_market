@@ -47,9 +47,11 @@ ticker: `SB` "Sugar" was Safe Bulkers, `CL` "Crude Oil" was Colgate-Palmolive.
 - **Rows.** A zero close is rejected. A zero open, high or low is filled from the
   close, as Yahoo sometimes sends an index bar with only its close.
 - **Quality check.** `MarketDataQualityCheckJob` (06:20 UTC) alerts on zero
-  prices, closes outside the day's range, one-day moves over 50% with no split,
-  and gaps over 31 days, among bars stored in the last day and dated in the last
-  10 days, and on configured symbols with no bar for 10 days.
+  prices (which the sync never stores, so that rule guards other write paths),
+  closes outside the day's range, one-day moves over 50% with no split, and gaps
+  over 31 days, among bars stored in the last day and dated in the last 10 days,
+  and on configured symbols with no bar for 10 days (`Asset::STALE_AFTER_DAYS`).
+  History already stored is audited with the read-only queries in STO-98.
 - **Successors.** `config/symbols/successors.yml` maps a symbol Yahoo stopped
   quoting to the one it quotes the same instrument under; old URLs redirect.
 

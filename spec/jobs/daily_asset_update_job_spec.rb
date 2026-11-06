@@ -26,14 +26,14 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
       it "enqueues a SingleAssetUpdateJob per symbol" do
         expect do
           described_class.perform_now(locale: "en", category: category, only_synced: only_synced)
-        end.to have_enqueued_job(SingleAssetUpdateJob).with("AAPL", "Apple Inc.", "stock", "en", run_id: kind_of(Integer))
+        end.to have_enqueued_job(SingleAssetUpdateJob).with("AAPL", "Apple Inc.", "stock", "en", run_id: kind_of(Integer), history: :reread)
       end
 
       context "with a full history asked for" do
         it "asks every asset for its full history" do
-          expect { described_class.perform_now(locale: "en", full_history: true, source: "admin") }
+          expect { described_class.perform_now(locale: "en", history: :full, source: "admin") }
             .to have_enqueued_job(SingleAssetUpdateJob)
-            .with("AAPL", "Apple Inc.", "stock", "en", run_id: kind_of(Integer), full_history: true)
+            .with("AAPL", "Apple Inc.", "stock", "en", run_id: kind_of(Integer), history: :full)
         end
       end
 
@@ -85,7 +85,7 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
         it "enqueues a SingleAssetUpdateJob for each synced asset" do
           expect do
             described_class.perform_now(locale: "en", category: category, only_synced: only_synced)
-          end.to have_enqueued_job(SingleAssetUpdateJob).with("AAPL", "Apple Inc.", "stock", "en", run_id: kind_of(Integer))
+          end.to have_enqueued_job(SingleAssetUpdateJob).with("AAPL", "Apple Inc.", "stock", "en", run_id: kind_of(Integer), history: :reread)
         end
       end
 
@@ -104,13 +104,13 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
         it "only enqueues a job for the matching category" do
           expect do
             described_class.perform_now(locale: "en", category: category, only_synced: only_synced)
-          end.to have_enqueued_job(SingleAssetUpdateJob).with("AAPL", "Apple Inc.", "stock", "en", run_id: kind_of(Integer))
+          end.to have_enqueued_job(SingleAssetUpdateJob).with("AAPL", "Apple Inc.", "stock", "en", run_id: kind_of(Integer), history: :reread)
                                                         .exactly(1).times
 
           expect do
             described_class.perform_now(locale: "en", category: category, only_synced: only_synced)
           end.not_to have_enqueued_job(SingleAssetUpdateJob)
-            .with("BTC-USD", "Bitcoin", "crypto", "en", run_id: kind_of(Integer))
+            .with("BTC-USD", "Bitcoin", "crypto", "en", run_id: kind_of(Integer), history: :reread)
         end
       end
     end

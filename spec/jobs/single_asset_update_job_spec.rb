@@ -25,7 +25,7 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
       it "fetches the full history it is asked for, though the asset has prices" do
         create(:stock_value, asset: create(:stock, symbol: symbol), date: Date.new(2024, 1, 2))
 
-        described_class.perform_now(symbol, name, category, "en", full_history: true)
+        described_class.perform_now(symbol, name, category, "en", history: :full)
 
         expect(price_source.requests).to eq([{ symbol: symbol, since: nil }])
       end

@@ -17,7 +17,7 @@ RSpec.describe "data:refresh_history rake task" do
   it "queues a full-history refresh of every asset as an admin run" do
     expect { invoke }.to output(/every category/).to_stdout
 
-    expect(DailyAssetUpdateJob).to have_been_enqueued.with(category: nil, source: "admin", full_history: true)
+    expect(DailyAssetUpdateJob).to have_been_enqueued.with(category: nil, source: "admin", history: :full)
   end
 
   it "limits the refresh to the category it is given" do
@@ -25,6 +25,6 @@ RSpec.describe "data:refresh_history rake task" do
 
     expect { invoke }.to output(/crypto/).to_stdout
 
-    expect(DailyAssetUpdateJob).to have_been_enqueued.with(category: "crypto", source: "admin", full_history: true)
+    expect(DailyAssetUpdateJob).to have_been_enqueued.with(category: "crypto", source: "admin", history: :full)
   end
 end

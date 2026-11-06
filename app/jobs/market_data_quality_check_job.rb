@@ -7,8 +7,6 @@ class MarketDataQualityCheckJob < ApplicationJob
   queue_as :maintenance
 
   NEW_BAR_WINDOW = 25.hours
-  # Bars older than this are history a first import or a refresh brought; Yahoo's own old quirks live there.
-  RECENT_DAYS = 10
   MAX_GAP_DAYS = 31
   MAX_DAILY_MOVE = 0.5
   RANGE_TOLERANCE = 0.0001
@@ -22,8 +20,8 @@ class MarketDataQualityCheckJob < ApplicationJob
   BAR_PROBLEMS = [
     ["zero prices", :zero_price?, :day],
     ["closes outside the day's range", :outside_range?, :day],
-    ["moves over 50% with no split", :unexplained_move?, :day_and_move],
-    ["gaps over 31 days", :gap?, :gap]
+    ["moves over #{(MAX_DAILY_MOVE * 100).round}% with no split", :unexplained_move?, :day_and_move],
+    ["gaps over #{MAX_GAP_DAYS} days", :gap?, :gap]
   ].freeze
 
   def perform
@@ -37,9 +35,10 @@ class MarketDataQualityCheckJob < ApplicationJob
 
   private
 
+  # Older bars are history a first import or a refresh brought, where Yahoo's own old quirks live.
   def new_bars
     Assets::Value.joins(:asset).joins(PREVIOUS_BAR)
-                 .where(created_at: NEW_BAR_WINDOW.ago.., date: (Date.current - RECENT_DAYS)..)
+                 .where(created_at: NEW_BAR_WINDOW.ago.., date: Asset.stale_cutoff..)
                  .order("assets.symbol", :date)
                  .select("assets.symbol", "asset_values.date", "asset_values.open", "asset_values.high",
                          "asset_values.low", "asset_values.close", "asset_values.stock_splits",
@@ -81,8 +80,7 @@ class MarketDataQualityCheckJob < ApplicationJob
   def gap(bar) = "#{bar.symbol} #{bar.previous_date} to #{bar.date}"
 
   def stale_symbols
-    cutoff = Date.current - RECENT_DAYS
-    Asset.where(symbol: Asset.all_symbols_by_category.values.flatten).newest_bar_dates_by_symbol
-         .select { |_symbol, date| date && date < cutoff }.sort
+    Asset.stale.where(symbol: Asset.all_symbols_by_category.values.flatten)
+         .order(:symbol).pluck(:symbol, :current_price_date)
   end
 end
