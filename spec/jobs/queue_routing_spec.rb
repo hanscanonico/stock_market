@@ -12,7 +12,7 @@ RSpec.describe "Job queue routing" do
     "imports" => [DailyAssetUpdateJob, SingleAssetUpdateJob, SingleAssetImportJob],
     "notifications" => [EvaluateIndicatorAlertsJob],
     "maintenance" => [DatabasePrewarmJob, Arena::HealthCheckJob, Outbox::ProcessEventsJob, EvaluateSavedScreenersJob,
-                      MarketDataFreshnessCheckJob, Maintenance::RetentionJob]
+                      MarketDataFreshnessCheckJob, MarketDataQualityCheckJob, Maintenance::RetentionJob]
   }
 
   lanes.each do |queue, jobs|
