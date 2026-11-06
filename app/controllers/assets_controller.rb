@@ -61,10 +61,10 @@ class AssetsController < ApplicationController
     !user_signed_in? && helpers.current_page?(root_path) && @search_query.blank? && @selected_category == "all"
   end
 
-  # /instruments/CL%3DF → /instruments/CL=F. Puma leaves PATH_INFO percent-encoded, so request.path
-  # still shows the raw symbol segment (also for nested paths like indicators).
+  # /instruments/CL%3DF → /instruments/CL=F, and a retired symbol to its successor. Puma leaves PATH_INFO
+  # percent-encoded, so request.path still shows the raw symbol segment (also for nested paths like indicators).
   def redirect_encoded_symbol
-    canonical_symbol = encode_path_segment(params[:symbol])
+    canonical_symbol = encode_path_segment(SymbolsNames::Successors::SYMBOLS.fetch(params[:symbol], params[:symbol]))
     parts = LocalizedPath.for(request.path, :en).split("/", 4) # ["", "instruments", SYMBOL, "rest"] or shorter
     return if parts[2] == canonical_symbol
 

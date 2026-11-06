@@ -1,45 +1,36 @@
 ---
-CC:
+CC=F:
   name: Cocoa
   currency: USD
-CL:
-  name: Crude Oil
+CL=F:
+  name: Crude Oil (WTI)
   currency: USD
-CT:
+CT=F:
   name: Cotton
   currency: USD
-CU:
-  name: Copper
-  currency: USD
-GF:
+GF=F:
   name: Feeder Cattle
   currency: USD
-HE:
+HE=F:
   name: Lean Hogs
   currency: USD
-HG:
-  name: Copper High Grade
+HG=F:
+  name: Copper
   currency: USD
-KC:
+KC=F:
   name: Coffee
   currency: USD
-LE:
+LE=F:
   name: Live Cattle
   currency: USD
-NG:
+NG=F:
   name: Natural Gas
   currency: USD
-PL:
-  name: Platinum
-  currency: USD
-RB:
+RB=F:
   name: RBOB Gasoline
   currency: USD
-SB:
+SB=F:
   name: Sugar
-  currency: USD
-WTI:
-  name: West Texas Intermediate
   currency: USD
 SI=F:
   name: Silver
@@ -53,6 +44,6 @@ PA=F:
 PL=F:
   name: Platinum
   currency: USD
-ZS:
+ZS=F:
   name: Soybeans
   currency: USD

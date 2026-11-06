@@ -167,6 +167,9 @@ IUSQ.DE:
 XDWD.DE:
   name: Xtrackers MSCI World Swap UCITS ETF
   currency: EUR
-MWRD.L:
+IWRD.L:
   name: iShares MSCI World UCITS ETF
   currency: GBP
+RB:
+  name: ProShares Russell 2000 Dynamic Daily Buffer ETF
+  currency: USD

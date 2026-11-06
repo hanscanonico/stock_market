@@ -47,10 +47,7 @@ ETH-USD:
 FIL-USD:
   name: Filecoin
   currency: USD
-FTM-USD:
-  name: Fantom
-  currency: USD
-GRT-USD:
+GRT6719-USD:
   name: The Graph
   currency: USD
 ICP-USD:
@@ -65,9 +62,6 @@ LINK-USD:
 LTC-USD:
   name: Litecoin
   currency: USD
-MATIC-USD:
-  name: Polygon
-  currency: USD
 MKR-USD:
   name: Maker
   currency: USD
@@ -76,6 +70,12 @@ NEAR-USD:
   currency: USD
 OP-USD:
   name: Optimism
+  currency: USD
+POL28321-USD:
+  name: Polygon (formerly MATIC)
+  currency: USD
+S32684-USD:
+  name: Sonic (formerly Fantom)
   currency: USD
 SEI-USD:
   name: Sei

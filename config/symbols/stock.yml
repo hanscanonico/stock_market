@@ -137,9 +137,6 @@ ATO:
 ATO.PA:
   name: Atos SE
   currency: EUR
-AVB:
-  name: AvalonBay Communities Inc.
-  currency: USD
 AVGO:
   name: Broadcom Inc.
   currency: USD
@@ -197,12 +194,6 @@ BILL:
 BIO:
   name: Bio-Rad Laboratories Inc.
   currency: USD
-BITF:
-  name: Bitfarms Ltd.
-  currency: USD
-BK:
-  name: Bank of New York Mellon Corporation
-  currency: USD
 BKNG:
   name: Booking Holdings Inc.
   currency: USD
@@ -224,6 +215,9 @@ BN.PA:
 BNP.PA:
   name: BNP Paribas S.A.
   currency: EUR
+BNY:
+  name: Bank of New York Mellon Corporation
+  currency: USD
 BR:
   name: Broadridge Financial Solutions Inc.
   currency: USD
@@ -268,6 +262,9 @@ CBOE:
   currency: USD
 CBRE:
   name: CBRE Group Inc.
+  currency: USD
+CC:
+  name: The Chemours Company
   currency: USD
 CCL:
   name: Carnival Corporation & plc
@@ -374,9 +371,6 @@ CSX:
 CTAS:
   name: Cintas Corporation
   currency: USD
-CTRA:
-  name: Coterra Energy Inc.
-  currency: USD
 CTSH:
   name: Cognizant Technology Solutions Corporation
   currency: USD
@@ -479,9 +473,6 @@ DVN:
 DXCM:
   name: Dexcom Inc.
   currency: USD
-EA:
-  name: Electronic Arts Inc.
-  currency: USD
 EBAY:
   name: eBay Inc.
   currency: USD
@@ -533,9 +524,6 @@ EQH:
 EQIX:
   name: Equinix Inc.
   currency: USD
-EQR:
-  name: Equity Residential
-  currency: USD
 ESS:
   name: Essex Property Trust Inc.
   currency: USD
@@ -550,9 +538,6 @@ EVRG:
   currency: USD
 EW:
   name: Edwards Lifesciences Corporation
-  currency: USD
-EXAS:
-  name: Exact Sciences Corporation
   currency: USD
 EXC:
   name: Exelon Corporation
@@ -632,9 +617,6 @@ FUL:
 FWRD:
   name: Forward Air Corporation
   currency: USD
-FX:
-  name: F5 Networks Inc.
-  currency: USD
 G:
   name: Genpact Limited
   currency: USD
@@ -649,6 +631,9 @@ GE:
   currency: USD
 GEN:
   name: Gen Digital Inc.
+  currency: USD
+GF:
+  name: The New Germany Fund Inc.
   currency: USD
 GILD:
   name: Gilead Sciences Inc.
@@ -689,9 +674,6 @@ GRMN:
 GS:
   name: Goldman Sachs Group Inc.
   currency: USD
-GTLS:
-  name: Chart Industries Inc.
-  currency: USD
 HAL:
   name: Halliburton Company
   currency: USD
@@ -707,6 +689,12 @@ HCA:
 HD:
   name: The Home Depot Inc.
   currency: USD
+HE:
+  name: Hawaiian Electric Industries Inc.
+  currency: USD
+HG:
+  name: Hamilton Insurance Group Ltd.
+  currency: USD
 HIG:
   name: The Hartford Financial Services Group Inc.
   currency: USD
@@ -718,9 +706,6 @@ HLT:
   currency: USD
 HMC:
   name: Honda Motor Co. Ltd.
-  currency: USD
-HOLX:
-  name: Hologic Inc.
   currency: USD
 HON:
   name: Honeywell International Inc.
@@ -754,9 +739,6 @@ HUT:
   currency: USD
 HWM:
   name: Howmet Aerospace Inc.
-  currency: USD
-IAC:
-  name: IAC/InterActiveCorp
   currency: USD
 IBM:
   name: International Business Machines Corporation
@@ -833,8 +815,14 @@ JNJ:
 JPM:
   name: JPMorgan Chase & Co.
   currency: USD
+KC:
+  name: Kingsoft Cloud Holdings Limited
+  currency: USD
 KDP:
   name: Keurig Dr Pepper Inc.
+  currency: USD
+KEEL:
+  name: Keel Infrastructure Corp.
   currency: USD
 KER.PA:
   name: Kering S.A.
@@ -881,14 +869,14 @@ L:
 LAMR:
   name: Lamar Advertising Company
   currency: USD
-LBRDK:
-  name: Liberty Broadband Corporation Class C
-  currency: USD
 LBRT:
   name: Liberty Broadband Corporation
   currency: USD
 LDOS:
   name: Leidos Holdings Inc.
+  currency: USD
+LE:
+  name: "Lands' End Inc."
   currency: USD
 LEN:
   name: Lennar Corporation
@@ -1019,9 +1007,6 @@ ML.PA:
 MLI:
   name: Mueller Industries Inc.
   currency: USD
-MMC:
-  name: Marsh & McLennan Companies Inc.
-  currency: USD
 MMM:
   name: 3M Company
   currency: USD
@@ -1049,6 +1034,9 @@ MRK:
 MRNA:
   name: Moderna Inc.
   currency: USD
+MRSH:
+  name: Marsh & McLennan Companies Inc.
+  currency: USD
 MS:
   name: Morgan Stanley
   currency: USD
@@ -1064,7 +1052,7 @@ MSI:
 MSTR:
   name: MicroStrategy Inc.
   currency: USD
-MT.PA:
+MT.AS:
   name: ArcelorMittal S.A.
   currency: EUR
 MTB:
@@ -1099,6 +1087,9 @@ NET:
   currency: USD
 NFLX:
   name: Netflix Inc.
+  currency: USD
+NG:
+  name: NovaGold Resources Inc.
   currency: USD
 NI:
   name: NiSource Inc.
@@ -1169,9 +1160,6 @@ ORA.PA:
 ORCL:
   name: Oracle Corporation
   currency: USD
-ORG:
-  name: The Organon Group
-  currency: USD
 ORLY:
   name: O
   currency: USD
@@ -1223,6 +1211,9 @@ PHM:
 PKG:
   name: Packaging Corporation of America
   currency: USD
+PL:
+  name: Planet Labs PBC
+  currency: USD
 PLD:
   name: Prologis Inc.
   currency: USD
@@ -1249,6 +1240,9 @@ PPG:
   currency: USD
 PPL:
   name: PPL Corporation
+  currency: USD
+PPLI:
+  name: People Inc.
   currency: USD
 PRGO:
   name: Perrigo Company plc
@@ -1361,6 +1355,9 @@ SAF.PA:
 SAN.PA:
   name: Sanofi S.A.
   currency: EUR
+SB:
+  name: Safe Bulkers Inc.
+  currency: USD
 SBAC:
   name: SBA Communications Corporation
   currency: USD
@@ -1619,6 +1616,9 @@ VLO:
 VMC:
   name: Vulcan Materials Company
   currency: USD
+VMRK:
+  name: Vivmark Residential
+  currency: USD
 VRSK:
   name: Verisk Analytics Inc.
   currency: USD
@@ -1684,6 +1684,9 @@ WRB:
   currency: USD
 WST:
   name: West Pharmaceutical Services Inc.
+  currency: USD
+WTI:
+  name: W&T Offshore Inc.
   currency: USD
 WTW:
   name: Willis Towers Watson Public Limited Company
