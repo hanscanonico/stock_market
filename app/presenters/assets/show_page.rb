@@ -73,6 +73,11 @@ module Assets
       asset_change_positive ? "+" : ""
     end
 
+    # The session the daily change was measured on: yesterday's for a live asset, long ago for a retired one.
+    def delta_date
+      asset.current_price_date
+    end
+
     # Whether a reorderable block has anything to show. Lets the view skip empty
     # draggable wrappers (e.g. no returns data, or no active comparison).
     def block_visible?(key)

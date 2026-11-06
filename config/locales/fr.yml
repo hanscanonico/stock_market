@@ -48,6 +48,7 @@ fr:
     formats:
       short: "%d/%m/%Y"
       long: "%-d %B %Y"
+      session: "%-d %B %Y"
       default: "%d/%m/%Y"
     month_names: [~, janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
 
@@ -410,7 +411,7 @@ fr:
         quick_select: "Sélection rapide :"
         display_currency: "Afficher en :"
         native_currencies: "— (devises natives)"
-      delta_meta_today: "dernières 24 heures"
+      delta_meta_session: "le %{date}"
       share: "Partager"
       share_copied: "Copié !"
       comparison:

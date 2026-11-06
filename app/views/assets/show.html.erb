@@ -72,7 +72,9 @@
         <span class="asset-delta-pill">
           <%= @show.delta_arrow %> <%= @show.delta_sign %><%= @show.asset_daily_change %>%
         </span>
-        <span class="asset-delta-meta"><%= t("assets.show.delta_meta_today") %></span>
+        <% if @show.delta_date %>
+          <span class="asset-delta-meta"><%= t("assets.show.delta_meta_session", date: l(@show.delta_date, format: :session)) %></span>
+        <% end %>
       </div>
     <% end %>
 
