@@ -26,6 +26,17 @@ RSpec.describe Funnel::TrackService do
     end
   end
 
+  context "with an admin who consented" do
+    it "tags their PostHog person as internal so the test-account filter drops them" do
+      admin = create(:user, role: :admin, analytics_consented_at: 1.day.ago)
+
+      described_class.call(user: admin, event: :activated)
+
+      job = ActiveJob::Arguments.deserialize(enqueued_jobs.first["arguments"]).first.symbolize_keys
+      expect(job[:properties].symbolize_keys[:$set]).to eq("$internal_or_test_user" => true)
+    end
+  end
+
   context "with a user who never consented" do
     it "sends nothing" do
       user = create(:user, analytics_consented_at: nil)

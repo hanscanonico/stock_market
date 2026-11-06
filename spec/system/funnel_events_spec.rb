@@ -17,18 +17,14 @@ RSpec.describe "Funnel events", type: :system, js: true do
   let(:captured) { Queue.new }
   let(:webhook_secret) { "whsec_#{SecureRandom.hex(16)}" }
 
+  include_context "with posthog-js replaced", fake_posthog
+
   around do |example|
     previous_adapter = ActiveJob::Base.queue_adapter
     ActiveJob::Base.queue_adapter = :inline
-    importmap = Rails.application.importmap
-    real_pin = importmap.packages.fetch("posthog-js").path
-    ENV["POSTHOG_KEY"] = "phc_test"
-    importmap.pin "posthog-js", to: "data:text/javascript,#{ERB::Util.url_encode(fake_posthog)}"
     example.run
   ensure
     ActiveJob::Base.queue_adapter = previous_adapter
-    ENV.delete("POSTHOG_KEY")
-    importmap.pin "posthog-js", to: real_pin
   end
 
   before do
