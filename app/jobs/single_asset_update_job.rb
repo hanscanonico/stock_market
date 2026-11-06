@@ -5,9 +5,10 @@ class SingleAssetUpdateJob < ApplicationJob
 
   queue_as :imports
 
-  def perform(symbol, name, category, locale = I18n.default_locale, run_id: nil)
+  def perform(symbol, name, category, locale = I18n.default_locale, run_id: nil, full_history: false)
     I18n.with_locale(locale) do
-      asset = Assets::SyncService.call(symbol: symbol, name: name, category: category)
+      asset = Assets::SyncService.call(symbol: symbol, name: name, category: category,
+                                       history: full_history ? :full : :reread)
       broadcast_row_success(asset)
       record_sync_success(asset, run_id: run_id)
     rescue StandardError => e

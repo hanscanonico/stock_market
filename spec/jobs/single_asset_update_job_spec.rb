@@ -22,6 +22,14 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
         expect(Asset.find_by!(symbol: symbol).asset_values_count).to eq(1)
       end
 
+      it "fetches the full history it is asked for, though the asset has prices" do
+        create(:stock_value, asset: create(:stock, symbol: symbol), date: Date.new(2024, 1, 2))
+
+        described_class.perform_now(symbol, name, category, "en", full_history: true)
+
+        expect(price_source.requests).to eq([{ symbol: symbol, since: nil }])
+      end
+
       it "broadcasts the updated row" do
         described_class.perform_now(symbol, name, category)
         expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(

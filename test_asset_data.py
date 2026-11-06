@@ -1,4 +1,5 @@
 import contextlib
+import datetime
 import io
 import os
 import tempfile
@@ -14,20 +15,24 @@ ONE_ROW = pd.DataFrame({"Close": [1.0]}, index=pd.to_datetime(["2026-01-02"]))
 YAHOO_HEALTHY = {"return_value": ONE_ROW}
 
 
-class TestDownloadExitCodes(unittest.TestCase):
-    """The exit code is the contract with PriceSources::PythonScriptRunnerService."""
-
-    def download(self, symbol_history, control_history=YAHOO_HEALTHY, since=None):
+class DownloadTestCase(unittest.TestCase):
+    def download(self, symbol_history, control_history=YAHOO_HEALTHY, since=None, metadata=None):
         output_dir = tempfile.TemporaryDirectory()
         self.addCleanup(output_dir.cleanup)
         self.output_file = os.path.join(output_dir.name, "out.csv")
         self.stdout, self.stderr = io.StringIO(), io.StringIO()
-        self.symbol_ticker = mock.Mock(**{f"history.{key}": value for key, value in symbol_history.items()})
+        self.symbol_ticker = mock.Mock(
+            history_metadata=metadata or {}, **{f"history.{key}": value for key, value in symbol_history.items()}
+        )
         control_ticker = mock.Mock(**{f"history.{key}": value for key, value in control_history.items()})
         tickers = {"NOPE": self.symbol_ticker, "^GSPC": control_ticker}
         with mock.patch("asset_data.yf.Ticker", side_effect=tickers.__getitem__):
             with contextlib.redirect_stdout(self.stdout), contextlib.redirect_stderr(self.stderr):
                 return asset_data.download_asset_data("NOPE", self.output_file, since)
+
+
+class TestDownloadExitCodes(DownloadTestCase):
+    """The exit code is the contract with PriceSources::PythonScriptRunnerService."""
 
     def assert_no_data(self, exit_code):
         self.assertEqual(exit_code, 3)
@@ -120,6 +125,94 @@ class TestDownloadExitCodes(unittest.TestCase):
     def test_success_writes_the_file_and_exits_zero(self):
         self.assertEqual(self.download({"return_value": ONE_ROW}), 0)
         self.assertTrue(os.path.exists(self.output_file))
+
+
+def local_midnight(day, tz):
+    return pd.Timestamp(day.isoformat(), tz=tz)
+
+
+class TestDownloadedRows(DownloadTestCase):
+    """The CSV is the row contract with PriceSources::CsvRowsService."""
+
+    def bars(self, days, tz, close=11.0, dividends=0.0):
+        index = pd.DatetimeIndex([local_midnight(day, tz) for day in days], name="Date")
+        columns = {"Open": 10.0, "High": 12.0, "Low": 9.0, "Close": close, "Volume": 5,
+                   "Dividends": dividends, "Stock Splits": 0.0}
+        return {"return_value": pd.DataFrame(columns, index=index)}
+
+    def session(self, opens, closes):
+        return {"currentTradingPeriod": {"regular": {"start": int(opens.timestamp()), "end": int(closes.timestamp())}}}
+
+    def session_as_yfinance_1_gives_it(self, opens, closes):
+        return {"currentTradingPeriod": {"regular": {"start": opens, "end": closes}}}
+
+    def written(self):
+        return pd.read_csv(self.output_file)
+
+    def written_days(self):
+        return [day[:10] for day in self.written()["Date"]]
+
+    def test_drops_the_bar_of_a_session_still_trading_in_the_exchange_timezone(self):
+        tz = "Australia/Sydney"
+        today = pd.Timestamp.now(tz=tz).date()
+        yesterday = today - datetime.timedelta(days=1)
+        opens = local_midnight(today, tz) + pd.Timedelta(hours=10)
+        closes = local_midnight(today, tz) + pd.Timedelta(hours=23, minutes=59)
+
+        self.download(self.bars([yesterday, today], tz), metadata=self.session(opens, closes))
+
+        self.assertEqual(self.written_days(), [yesterday.isoformat()])
+
+    def test_reads_session_times_given_as_timestamps(self):
+        tz = "America/New_York"
+        today = pd.Timestamp.now(tz=tz).date()
+        yesterday = today - datetime.timedelta(days=1)
+        opens = local_midnight(today, tz)
+
+        self.download(self.bars([yesterday, today], tz),
+                      metadata=self.session_as_yfinance_1_gives_it(opens, opens + pd.Timedelta(hours=23, minutes=59)))
+
+        self.assertEqual(self.written_days(), [yesterday.isoformat()])
+
+    def test_keeps_the_bar_of_a_session_that_has_closed(self):
+        yesterday = pd.Timestamp.now(tz="UTC").date() - datetime.timedelta(days=1)
+        opens = local_midnight(yesterday, "UTC")
+        closes = opens + pd.Timedelta(hours=23, minutes=59)
+
+        self.download(self.bars([yesterday - datetime.timedelta(days=1), yesterday], "UTC"),
+                      metadata=self.session(opens, closes))
+
+        self.assertEqual(len(self.written()), 2)
+
+    def test_a_fetch_holding_only_an_unfinished_session_is_retryable(self):
+        today = pd.Timestamp.now(tz="UTC").date()
+        opens = local_midnight(today, "UTC")
+
+        exit_code = self.download(self.bars([today], "UTC"),
+                                  metadata=self.session(opens, opens + pd.Timedelta(hours=23, minutes=59)))
+
+        self.assertEqual(exit_code, 1)
+        self.assertIn("only an unfinished session", self.stderr.getvalue())
+        self.assertFalse(os.path.exists(self.output_file))
+
+    def test_writes_the_currency_the_rows_are_quoted_in(self):
+        self.download(self.bars([datetime.date(2026, 1, 2)], "UTC"), metadata={"currency": "USD"})
+
+        self.assertEqual(list(self.written()["Currency"]), ["USD"])
+
+    def test_converts_pence_to_pounds(self):
+        self.download(self.bars([datetime.date(2026, 1, 2)], "Europe/London", close=4976.3, dividends=12.0),
+                      metadata={"currency": "GBp"})
+
+        row = self.written().iloc[0]
+        self.assertAlmostEqual(row["Close"], 49.763)
+        self.assertAlmostEqual(row["Dividends"], 0.12)
+        self.assertEqual(row["Currency"], "GBP")
+
+    def test_leaves_out_the_currency_column_when_yahoo_names_none(self):
+        self.download(self.bars([datetime.date(2026, 1, 2)], "UTC"))
+
+        self.assertNotIn("Currency", self.written().columns)
 
 
 if __name__ == "__main__":

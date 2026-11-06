@@ -8,7 +8,7 @@ module PriceSources
     include Callable
 
     REQUIRED_FIELDS = %i[date open high low close].freeze
-    FIELDS = (REQUIRED_FIELDS + %i[volume dividends stock_splits]).freeze
+    FIELDS = (REQUIRED_FIELDS + %i[volume dividends stock_splits currency]).freeze
     DATE_FORMATS = [
       "%Y-%m-%d",
       "%Y-%m-%d %H:%M:%S",
@@ -54,6 +54,7 @@ module PriceSources
     def parse_value(field, value)
       case field
       when :date then parse_date(value)
+      when :currency then value
       when :volume then Float(value, exception: false)&.round
       else Float(value, exception: false)
       end

@@ -62,6 +62,56 @@ RSpec.describe Assets::SyncService do
       Asset.reset_counters(asset.id, :asset_values)
     end
 
+    def store_bars(*rows)
+      rows.each { |row| create(:stock_value, asset: asset, **row.slice(:date, :open, :high, :low, :close, :volume)) }
+      Asset.reset_counters(asset.id, :asset_values)
+    end
+
+    def stored_bars
+      asset.asset_values.order(:date).pluck(:date, :close)
+    end
+
+    it "rewrites a newest bar the source has revised" do
+      store_bars(price_row(Date.current - 3))
+      price_source.add_rows(symbol, [price_row(Date.current - 3, close: 104.0), price_row(Date.current - 2)])
+
+      synced = sync
+
+      expect(stored_bars).to eq([[Date.current - 3, 104.0], [Date.current - 2, 105.0]])
+      expect(synced.asset_values_count).to eq(2)
+      expect(price_source.requests.size).to eq(1)
+    end
+
+    context "with older stored bars the source has since adjusted" do
+      let(:split_adjusted_history) do
+        [price_row(Date.current - 100, close: 40.0), price_row(Date.current - 5, close: 50.0),
+         price_row(Date.current - 4, close: 51.0), price_row(Date.current - 3, close: 52.0)]
+      end
+
+      before do
+        store_bars(price_row(Date.current - 5, close: 100.0), price_row(Date.current - 4, close: 102.0))
+        price_source.add_rows(symbol, split_adjusted_history)
+      end
+
+      it "re-fetches the full history and stores it in place of the old bars" do
+        synced = sync
+
+        expect(price_source.requests.last).to eq(symbol: symbol, since: nil)
+        expect(stored_bars).to eq(split_adjusted_history.map { |row| [row[:date], row[:close]] })
+        expect(synced).to have_attributes(asset_values_count: 4, current_price: 52.0)
+      end
+
+      it "drops bars the source no longer has but keeps those older than its history" do
+        store_bars(price_row(Date.current - 200, close: 30.0), price_row(Date.current - 50, close: 0.5))
+
+        sync
+
+        expect(stored_bars.first).to eq([Date.current - 200, 30.0])
+        expect(stored_bars.map(&:first)).not_to include(Date.current - 50)
+        expect(asset.reload.asset_values_count).to eq(5)
+      end
+    end
+
     it "keeps the asset, renames it, and leaves its currency and description alone" do
       store_price_on(10.days.ago.to_date)
       price_source.add_rows(symbol, [price_row(Date.current)])
@@ -70,33 +120,65 @@ RSpec.describe Assets::SyncService do
       expect(asset.reload).to have_attributes(name: "Apple Inc.", currency: "EUR", description: "Kept")
     end
 
-    it "re-reads the last 30 days while its latest price is under 7 days old" do
+    context "with its full history asked for" do
+      it "replaces its history from a full fetch, revised or not" do
+        store_bars(price_row(Date.current - 50, close: 0.5), price_row(Date.current - 3))
+        price_source.add_rows(symbol, [price_row(Date.current - 60), price_row(Date.current - 3)])
+
+        sync(history: :full)
+
+        expect(price_source.requests).to eq([{ symbol: symbol, since: nil }])
+        expect(stored_bars.map(&:first)).to eq([Date.current - 60, Date.current - 3])
+      end
+    end
+
+    context "with rows to merge, as from a backfill file" do
+      it "stores them over its own without re-reading, replacing or calling it stale" do
+        store_bars(price_row(Date.current - 400), price_row(Date.current - 200), price_row(Date.current - 10))
+        price_source.add_rows(symbol, [price_row(Date.current - 500), price_row(Date.current - 400, close: 99.0)])
+
+        sync(history: :merge)
+
+        expect(price_source.requests).to eq([{ symbol: symbol, since: nil }])
+        expect(stored_bars).to eq([[Date.current - 500, 105.0], [Date.current - 400, 99.0],
+                                   [Date.current - 200, 105.0], [Date.current - 10, 105.0]])
+      end
+    end
+
+    it "takes the currency the source quotes it in" do
+      store_price_on(Date.current - 3)
+      price_source.add_rows(symbol, [price_row(Date.current - 2, currency: "USD")])
+
+      expect(sync).to have_attributes(currency: "USD", asset_values_count: 2)
+    end
+
+    it "re-reads the 30 days before its newest bar" do
       store_price_on(Date.current - 6)
       price_source.add_rows(symbol, [price_row(Date.current)])
 
       sync
 
-      expect(price_source.requests.sole[:since]).to eq(Date.current - 30)
+      expect(price_source.requests.sole[:since]).to eq(Date.current - 36)
     end
 
-    it "asks only for dates after its latest price once that is 7 days old" do
-      store_price_on(Date.current - 7)
+    it "re-reads the 30 days before its newest bar after a long gap too" do
+      store_price_on(Date.current - 40)
       price_source.add_rows(symbol, [price_row(Date.current)])
 
       sync
 
-      expect(price_source.requests.sole[:since]).to eq(Date.current - 6)
+      expect(price_source.requests.sole[:since]).to eq(Date.current - 70)
     end
 
-    it "adds new rows without touching the ones it has" do
-      store_price_on(Date.current - 3)
-      stored_close = asset.asset_values.sole.close
-      price_source.add_rows(symbol, [price_row(Date.current - 3, close: 999.0), price_row(Date.current - 2)])
+    context "with a newest bar a week old" do
+      before { store_price_on(Date.current - 7) }
 
-      synced = sync
+      it "counts a re-read with nothing newer as no data" do
+        price_source.add_rows(symbol, [price_row(Date.current - 7)])
 
-      expect(synced.asset_values.order(:date).pluck(:close)).to eq([stored_close, 105.0])
-      expect(synced.asset_values_count).to eq(2)
+        expect { sync }.to raise_error(PriceSources::NoDataError, /AAPL: no bar after/)
+        expect(asset.reload.last_synced_at).to be_nil
+      end
     end
 
     it "counts rows it already has as a success" do
@@ -121,6 +203,7 @@ RSpec.describe Assets::SyncService do
       "a non-numeric price" => { open: nil },
       "a missing volume" => { volume: nil },
       "a negative value" => { close: -1.0 },
+      "a zero close" => { open: 0.0, high: 0.0, low: 0.0, close: 0.0 },
       "high below low" => { high: 80.0 }
     }.each do |label, change|
       it "rejects a row with #{label}" do
@@ -139,6 +222,18 @@ RSpec.describe Assets::SyncService do
       sync
 
       expect(stored_dates).to eq([good_row[:date]])
+    end
+
+    it "fills a zero open, high and low from the close" do
+      price_source.add_rows(symbol, [price_row(good_row[:date], open: 0.0, high: 0.0, low: 0.0)])
+
+      expect(sync.asset_values.sole).to have_attributes(open: 105.0, high: 105.0, low: 105.0, close: 105.0)
+    end
+
+    it "fills a lone zero low without breaking the day's range" do
+      price_source.add_rows(symbol, [price_row(good_row[:date], open: 100.0, high: 110.0, low: 0.0)])
+
+      expect(sync.asset_values.sole).to have_attributes(open: 100.0, high: 110.0, low: 100.0, close: 105.0)
     end
 
     it "keeps the first of two rows for the same date" do

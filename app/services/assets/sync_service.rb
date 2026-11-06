@@ -7,23 +7,29 @@ module Assets
     RECENT_PRICE_DAYS = 7
     RECENT_REREAD_DAYS = 30
     PRICE_FIELDS = %i[open high low close].freeze
+    PRICE_SCALE = 4
+    PRICE_TOLERANCE = BigDecimal("0.0001")
     NUMERIC_FIELDS = (PRICE_FIELDS + %i[volume dividends stock_splits]).freeze
 
     class_attribute :price_source, instance_accessor: false, default: PriceSources::YahooService.new
 
-    def initialize(symbol:, name:, category:, description: nil, price_source: self.class.price_source)
+    # history: :reread follows the source's revisions, :full replaces the stored history, :merge only adds
+    # and overwrites rows (a file isn't a full history, and ignores since).
+    def initialize(symbol:, name:, category:, description: nil, history: :reread,
+                   price_source: self.class.price_source)
       @symbol = symbol
       @name = name
       @category = category
       @description = description
+      @history = history
       @price_source = price_source
     end
 
     # A rescue rather than a transaction: a fetch can take minutes, too long to hold a connection.
     def call
       asset = resolve_asset
-      rows = @price_source.fetch(symbol: @symbol, since: fetch_since(asset))
-      store(asset, usable_rows(rows))
+      rows = write_bars(asset)
+      adopt_source_currency(asset, rows.last[:currency])
       asset.update_column(:last_synced_at, Time.current)
       asset.reload
     rescue StandardError
@@ -51,11 +57,54 @@ module Assets
       asset.currency = pair ? currency[:quote_currency] : currency[:currency]
     end
 
-    def fetch_since(asset)
+    def write_bars(asset)
+      return store(asset, usable_rows(fetch(since: nil))) if @history == :merge
+
+      rows = reread_rows(asset) if @history == :reread
+      return store(asset, rows) if rows
+
+      replace_history(asset, usable_rows(fetch(since: nil)))
+    end
+
+    # The source quotes the bars, so its currency is the truth; config tags were hand-written (STO-98).
+    def adopt_source_currency(asset, currency)
+      return if currency.blank? || currency == asset.currency
+
+      Rails.logger.warn "#{@symbol}: currency #{asset.currency.inspect} replaced by #{currency} from the price source"
+      asset.update!(currency: currency)
+    end
+
+    # Nil when the asset needs its full history: it has none yet, or the source has revised the bars it has.
+    def reread_rows(asset)
       latest = asset.asset_values.maximum(:date)
       return unless latest
 
-      latest > Date.current - RECENT_PRICE_DAYS ? Date.current - RECENT_REREAD_DAYS : latest + 1
+      rows = usable_rows(fetch(since: latest - RECENT_REREAD_DAYS))
+      require_newer_bar(rows, latest) if latest <= Date.current - RECENT_PRICE_DAYS
+      rows unless revised?(asset, rows, latest)
+    end
+
+    def fetch(since:)
+      @price_source.fetch(symbol: @symbol, since: since)
+    end
+
+    # Old bars alone must not stamp a dead symbol as synced: it stays stale (ADR 0001).
+    def require_newer_bar(rows, latest)
+      return if rows.any? { |row| row[:date] > latest }
+
+      raise PriceSources::NoDataError, "#{@symbol}: no bar after #{latest}"
+    end
+
+    # A split or dividend rescales every earlier bar. The newest stored bar is left out: its session may
+    # have been revised since without any adjustment.
+    def revised?(asset, rows, latest)
+      stored_closes = asset.asset_values.where(date: ...latest).where(date: rows.pluck(:date)).pluck(:date, :close).to_h
+      rows.any? { |row| stored_closes.key?(row[:date]) && !same_price?(stored_closes[row[:date]], row[:close]) }
+    end
+
+    # Within one unit of the column's fourth decimal, so rounding can't pass for a revision.
+    def same_price?(stored, fetched)
+      (stored - BigDecimal(fetched.to_s).round(PRICE_SCALE)).abs <= PRICE_TOLERANCE
     end
 
     # An empty result proves nothing (ADR 0001), but rows that all turn out unusable are the source's answer.
@@ -63,36 +112,74 @@ module Assets
       raise PriceSources::FetchError, "#{@symbol}: the price source returned no rows" if rows.empty?
 
       priced = rows.reject { |row| PRICE_FIELDS.all? { |field| row[field].nil? } }
-      valid = priced.select { |row| valid_row?(row) }
+      valid = priced.filter_map { |row| usable_row(row) }
       raise PriceSources::NoDataError, "#{@symbol}: no usable rows among #{rows.size}" if valid.empty?
 
       valid.uniq { |row| row[:date] }
     end
 
-    # Mirrors the Assets::Value validations that insert_all! bypasses.
-    def valid_row?(row)
+    # Mirrors the Assets::Value validations that upsert_all bypasses.
+    def usable_row(row)
+      row = fill_zero_prices(row) if row.values_at(*NUMERIC_FIELDS).all?(Numeric)
       error = row_error(row)
       Rails.logger.warn "Rejected #{@symbol} price row (#{error}): #{row}" if error
-      error.nil?
+      row unless error
+    end
+
+    # Yahoo sometimes sends an index bar with only its close; a flat bar keeps range-based indicators sane.
+    def fill_zero_prices(row)
+      zeros = PRICE_FIELDS.select { |field| row[field].zero? }
+      return row if zeros.empty? || zeros.include?(:close)
+
+      filled = row.merge(zeros.index_with { row[:close] })
+      prices = filled.values_at(*PRICE_FIELDS)
+      filled.merge(high: prices.max, low: prices.min)
     end
 
     def row_error(row)
-      return "invalid or missing date" unless row[:date].is_a?(Date)
-      return "date in the future" if row[:date] > Date.current
+      date_error(row[:date]) || value_error(row)
+    end
 
+    def date_error(date)
+      return "invalid or missing date" unless date.is_a?(Date)
+
+      "date in the future" if date > Date.current
+    end
+
+    def value_error(row)
       values = row.values_at(*NUMERIC_FIELDS)
       return "missing or non-numeric value" if values.any?(&:nil?)
       return "negative value" if values.any?(&:negative?)
+      return "zero close" if row[:close].zero?
 
       "high below low" if row[:high] < row[:low]
     end
 
     def store(asset, rows)
-      stored_dates = asset.asset_values.where(date: rows.pluck(:date)).pluck(:date).to_set
-      new_rows = rows.reject { |row| stored_dates.include?(row[:date]) }.map { |row| row.merge(asset_id: asset.id) }
-      Assets::Value.insert_all!(new_rows, record_timestamps: true) if new_rows.any?
+      upsert(asset, rows)
+      refresh_caches(asset)
+      rows
+    end
 
-      # insert_all! bypasses callbacks and counter_cache.
+    # Bars older than the source's first one stay: a CSV backfill, or a renamed instrument's earlier history.
+    def replace_history(asset, rows)
+      dates = rows.pluck(:date)
+      Assets::Value.transaction do
+        dropped = asset.asset_values.where(date: dates.min..dates.max).pluck(:date) - dates
+        asset.asset_values.where(date: dropped).delete_all if dropped.any?
+        upsert(asset, rows)
+      end
+      refresh_caches(asset)
+      rows
+    end
+
+    def upsert(asset, rows)
+      Assets::Value.upsert_all(rows.map { |row| row.slice(:date, *NUMERIC_FIELDS).merge(asset_id: asset.id) },
+                               unique_by: %i[asset_id date], record_timestamps: true)
+    end
+
+    # upsert_all and delete_all bypass callbacks and counter_cache.
+    def refresh_caches(asset)
       asset.refresh_price_cache!
       Asset.reset_counters(asset.id, :asset_values)
     end

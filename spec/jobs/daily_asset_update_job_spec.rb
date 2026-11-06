@@ -29,6 +29,14 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
         end.to have_enqueued_job(SingleAssetUpdateJob).with("AAPL", "Apple Inc.", "stock", "en", run_id: kind_of(Integer))
       end
 
+      context "with a full history asked for" do
+        it "asks every asset for its full history" do
+          expect { described_class.perform_now(locale: "en", full_history: true, source: "admin") }
+            .to have_enqueued_job(SingleAssetUpdateJob)
+            .with("AAPL", "Apple Inc.", "stock", "en", run_id: kind_of(Integer), full_history: true)
+        end
+      end
+
       it "opens an AssetSyncRun sized to the batch" do
         expect { described_class.perform_now(locale: "en", category: category, only_synced: only_synced) }
           .to change(AssetSyncRun, :count).by(1)
