@@ -105,6 +105,7 @@ end
 - Asset data fetched via Python scripts (`venv/bin/python`)
 - Asset categories: `stock`, `index`, `crypto`, `foreign_exchange`, `commodity`, `bond`, `interest_rate`, `etf`
 - Symbol data lives in `config/symbols/<category>.yml`, loaded at boot via the thin loader modules in `app/models/concerns/symbols_names/` (e.g. `SymbolsNames::StockNames`)
+- Stored bars follow Yahoo: read `docs/adr/0009-stored-bars-follow-the-source.md` before changing `Assets::SyncService` or `asset_data.py`. A symbol Yahoo stops quoting moves to its successor through `config/symbols/successors.yml` plus a data migration; `bin/rails data:refresh_history` re-fetches every asset's full history
 - Indicators are defined once in `config/indicators.yml` and read through `IndicatorConfig`; calculators return `{ output_name: [values] }`. `spec/models/indicator_registry_contract_spec.rb` holds every entry to its declared outputs and warmup (see `docs/adr/0006-indicator-definitions.md`)
 
 ## Asset Architecture
