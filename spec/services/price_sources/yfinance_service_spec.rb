@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe PriceSources::YahooService do
+RSpec.describe PriceSources::YfinanceService do
   subject(:source) { described_class.new(python: "sh", script: file_fixture("fake_asset_data.sh")) }
 
   let(:row) do

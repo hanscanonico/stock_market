@@ -4,7 +4,7 @@ require "csv"
 
 module PriceSources
   # Owns the contract with asset_data.py: argv, exit codes (through the runner) and the private temp CSV.
-  class YahooService
+  class YfinanceService
     FULL_HISTORY_TIMEOUT = 300
     INCREMENTAL_TIMEOUT = 120
 
