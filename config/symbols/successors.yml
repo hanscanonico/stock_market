@@ -1,0 +1,16 @@
+# A symbol Yahoo no longer quotes, mapped to the one it quotes the same instrument under; old URLs redirect.
+---
+BK: BNY
+BITF: KEEL
+CT: CT=F
+CU: HG=F
+EQR: VMRK
+FTM-USD: S32684-USD
+FX: FFIV
+GRT-USD: GRT6719-USD
+IAC: PPLI
+MATIC-USD: POL28321-USD
+MMC: MRSH
+MT.PA: MT.AS
+MWRD.L: IWRD.L
+ORG: OGN

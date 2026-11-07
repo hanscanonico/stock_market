@@ -1,6 +1,8 @@
 import argparse
+import numbers
 import sys
 
+import pandas as pd
 import yfinance as yf
 from yfinance.exceptions import YFPricesMissingError, YFTzMissingError
 
@@ -10,6 +12,9 @@ CONTROL_SYMBOL = "^GSPC"
 YAHOO_NO_DATA_REASON = "No data found"
 UNEXPLAINED_PRICES_TEXT = "no price data found"
 YAHOO_EXPLAINED_TEXT = "Yahoo "
+# Yahoo quotes these in hundredths of the currency: London in pence, cotton futures in US cents.
+MINOR_UNITS = {"GBp": "GBP", "GBX": "GBP", "ZAc": "ZAR", "ILA": "ILS", "USX": "USD"}
+MINOR_UNIT_COLUMNS = ["Open", "High", "Low", "Close", "Dividends"]
 
 
 def yahoo_is_healthy():
@@ -44,8 +49,34 @@ def fetch_history(symbol, since):
     ticker = yf.Ticker(symbol)
     # Without raise_errors yfinance also returns an empty frame for an outage, which isn't "no data".
     if since:
-        return ticker.history(start=since, raise_errors=True)
-    return ticker.history(period="max", raise_errors=True)
+        data = ticker.history(start=since, raise_errors=True)
+    else:
+        data = ticker.history(period="max", raise_errors=True)
+    return data, ticker.history_metadata or {}
+
+
+# yfinance 0.2 gives epoch seconds, 1.x tz-aware Timestamps.
+def utc_time(value):
+    if isinstance(value, numbers.Real):
+        return pd.Timestamp(value, unit="s", tz="UTC")
+    return pd.Timestamp(value).tz_convert("UTC")
+
+
+# A bar keeps changing until its session closes. Bars are dated in the exchange's timezone.
+def finished_sessions(data, metadata, now):
+    regular = (metadata.get("currentTradingPeriod") or {}).get("regular") or {}
+    if "start" not in regular or "end" not in regular or now >= utc_time(regular["end"]):
+        return data
+    session_day = utc_time(regular["start"]).tz_convert(data.index.tz).date()
+    return data[data.index.date < session_day]
+
+
+def with_currency(data, currency):
+    if currency in MINOR_UNITS:
+        columns = [column for column in MINOR_UNIT_COLUMNS if column in data.columns]
+        data = data.assign(**{column: data[column] / 100 for column in columns})
+        currency = MINOR_UNITS[currency]
+    return data.assign(Currency=currency) if currency else data
 
 
 def download_asset_data(symbol, output_file, since=None):
@@ -53,12 +84,18 @@ def download_asset_data(symbol, output_file, since=None):
     Returns the process exit code
     """
     try:
-        data = fetch_history(symbol, since)
+        data, metadata = fetch_history(symbol, since)
 
         if data.empty:
             print(f"Error downloading data for {symbol}: empty response", file=sys.stderr)
             return FAILURE_EXIT_CODE
 
+        data = finished_sessions(data, metadata, pd.Timestamp.now(tz="UTC"))
+        if data.empty:
+            print(f"Error downloading data for {symbol}: only an unfinished session", file=sys.stderr)
+            return FAILURE_EXIT_CODE
+
+        data = with_currency(data, metadata.get("currency"))
         data.to_csv(output_file)
         print(f"Saved {len(data)} rows for {symbol} to {output_file}")
         return 0

@@ -3,7 +3,8 @@
 class DailyAssetUpdateJob < ApplicationJob
   queue_as :imports
 
-  def perform(locale: I18n.default_locale.to_s, category: nil, only_synced: false, source: "schedule")
+  def perform(locale: I18n.default_locale.to_s, category: nil, only_synced: false, source: "schedule",
+              history: :reread)
     I18n.with_locale(locale) do
       items = collect_items(category, only_synced)
       run = AssetSyncRun.start!(source: source, category: category, only_synced: only_synced,
@@ -12,7 +13,7 @@ class DailyAssetUpdateJob < ApplicationJob
 
       items.each do |item|
         sym, name, cat = item_fields(item)
-        SingleAssetUpdateJob.perform_later(sym, name, cat, locale.to_s, run_id: run.id)
+        SingleAssetUpdateJob.perform_later(sym, name, cat, locale.to_s, run_id: run.id, history: history)
       end
 
       Rails.logger.info "✅ Enqueued #{items.size} SingleAssetUpdateJob(s)"

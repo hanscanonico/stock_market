@@ -151,7 +151,7 @@ IWDA.AS:
   currency: EUR
 CSPX.L:
   name: iShares Core S&P 500 UCITS ETF
-  currency: GBP
+  currency: USD
 EQQQ.L:
   name: Invesco EQQQ NASDAQ-100 UCITS ETF
   currency: GBP
@@ -160,13 +160,16 @@ VWCE.DE:
   currency: EUR
 SWRD.L:
   name: SPDR MSCI World UCITS ETF
-  currency: GBP
+  currency: USD
 IUSQ.DE:
   name: iShares MSCI ACWI UCITS ETF
   currency: EUR
 XDWD.DE:
   name: Xtrackers MSCI World Swap UCITS ETF
   currency: EUR
-MWRD.L:
+IWRD.L:
   name: iShares MSCI World UCITS ETF
   currency: GBP
+RB:
+  name: ProShares Russell 2000 Dynamic Daily Buffer ETF
+  currency: USD

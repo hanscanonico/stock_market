@@ -1,4 +1,7 @@
 en:
+  date:
+    formats:
+      session: "%b %-d, %Y"
   seo:
     default_description: "Track stocks, crypto, forex, commodities and bonds. Simulate investment strategies with VantageLedger."
     homepage:
@@ -365,7 +368,7 @@ en:
         quick_select: "Quick Select:"
         display_currency: "Display in:"
         native_currencies: "— (native currencies)"
-      delta_meta_today: "past 24 hours"
+      delta_meta_session: "on %{date}"
       share: "Share"
       share_copied: "Copied!"
       comparison:

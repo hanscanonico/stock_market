@@ -79,6 +79,9 @@ production:
   market_data_freshness_check:
     class: MarketDataFreshnessCheckJob
     schedule: every hour at minute 40
+  market_data_quality_check:
+    class: MarketDataQualityCheckJob
+    schedule: "20 6 * * *"
   retention_sweep:
     class: Maintenance::RetentionJob
     schedule: "0 1 * * *"

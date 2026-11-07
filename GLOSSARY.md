@@ -14,6 +14,9 @@
 - **Price source**: anything that answers `fetch(symbol:, since:)` with price rows (`PriceSources::`). Yahoo in production, a CSV file for rake imports, in memory in specs.
 - **No data**: a source's final answer that it has no prices for a symbol (`PriceSources::NoDataError`). Never inferred from an empty result, which is a fetch failure. Rows that come back but are all unusable do count. See ADR-0001.
 - **Fetch failure**: a transient failure to reach a source (`PriceSources::FetchError`), retried by the sync jobs.
+- **Finished session**: a trading day whose session has closed. A sync stores only these; a bar still trading waits for the next sync. See ADR-0009.
+- **Revision**: a re-read bar whose close no longer matches the stored one. Splits and dividends revise every earlier bar, so a revision makes the sync replace the asset's full history. See ADR-0009.
+- **Successor**: the symbol Yahoo quotes an instrument under once its old symbol stops working, listed in `config/symbols/successors.yml`.
 
 ## Growth
 

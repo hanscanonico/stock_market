@@ -43,7 +43,7 @@ RSpec.describe "Daily asset update schedule", type: :job do
 
       expect { DailyAssetUpdateJob.perform_now(**options[:args].first) }
         .to have_enqueued_job(SingleAssetUpdateJob)
-        .with("SYM-#{category}", category.titleize, category, "fr", run_id: kind_of(Integer))
+        .with("SYM-#{category}", category.titleize, category, "fr", run_id: kind_of(Integer), history: :reread)
         .exactly(1).times
     end
   end

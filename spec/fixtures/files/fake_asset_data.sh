@@ -8,6 +8,7 @@ case "$1" in
   NOFILE) exit 0 ;;
   RENAMED) printf 'Date,Price\n2024-01-02,1\n' > "$2"; exit 0 ;;
   BROKEN) printf 'Date,Open,High,Low,Close,Volume\n"2024-01-02,1,2,1,2,5\n' > "$2"; exit 0 ;;
+  QUOTED) printf 'Date,Open,High,Low,Close,Volume,Dividends,Stock Splits,Currency\n2024-01-02,1,2,1,2,5,0,0,USD\n' > "$2"; exit 0 ;;
 esac
 day=2024-01-02
 [ "$3" = "--since" ] && day="$4"

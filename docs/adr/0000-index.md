@@ -14,3 +14,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0006](0006-indicator-definitions.md) | One indicator definition with named outputs | Accepted |
 | [0007](0007-arena-excludes-fx-pairs.md) | The Arena does not trade FX pairs | Accepted |
 | [0008](0008-funnel-events.md) | Funnel events are sent by the server, behind consent stored on the user | Accepted |
+| [0009](0009-stored-bars-follow-the-source.md) | Stored bars follow the price source | Accepted |

@@ -1,0 +1,69 @@
+# 0009 — Stored bars follow the price source
+
+- Status: Accepted
+- Date: 2026-11-06
+
+## Context
+
+STO-98 compared the stored price history with Yahoo and found it had drifted in
+many ways. Most of it had one cause: a stored bar was never rewritten, while
+Yahoo keeps revising past bars. It revises them when a session finishes, when it
+corrects bad data, and after every split and dividend, which rescale every
+earlier bar. The sync re-read the last 30 days but dropped every date it already
+had, and fetched the full history only for an asset with no bars. So:
+
+- splits looked like crashes (BKNG −95.8% on 2026-04-06);
+- stock and ETF closes held only the dividends paid before the first import;
+- the crypto, index and FX jobs stored a bar mid-session and never completed it;
+- zero prices and holes from the old import code stayed forever.
+
+Prices quoted in minor units (London pence, US cents for some futures) were
+stored as if in the major currency, and currency tags were hand-written. Some
+configured symbols had died, and most of the commodity list was the wrong
+ticker: `SB` "Sugar" was Safe Bulkers, `CL` "Crude Oil" was Colgate-Palmolive.
+
+## Decision
+
+- **Finished sessions only.** `asset_data.py` drops a bar whose session is still
+  trading, from Yahoo's `currentTradingPeriod` (epoch seconds on yfinance 0.2,
+  Timestamps on 1.x). The newest stored bar, and so the Arena's "today", is the
+  newest finished session.
+- **Re-read and rewrite.** Each sync re-reads from 30 days before the newest
+  stored bar, even after an outage, and upserts what comes back.
+- **A revision means a full history.** When a re-read close differs from a stored
+  one by more than one unit of its fourth decimal, the sync fetches the full
+  history and replaces the stored bars inside the source's date range. The newest
+  stored bar is left out of that test, since its session may have been finalised
+  without any adjustment. Bars older than the source's first one stay: a CSV
+  backfill, or a renamed token's earlier history.
+- **Stale stays stale.** An asset whose newest bar is a week old and whose re-read
+  brings nothing newer is no data, so a dead symbol is not stamped synced by its
+  own old bars (ADR 0001).
+- **Three modes.** `history: :reread` (the nightly sync), `:full` (the one-off
+  `bin/rails data:refresh_history`) and `:merge` (a CSV file, which is neither a
+  full history nor filtered by date).
+- **Major units, currency from the source.** The script divides GBp, GBX, ZAc,
+  ILA and USX quotes by 100 and reports the currency; the asset takes it.
+- **Rows.** A zero close is rejected. A zero open, high or low is filled from the
+  close, as Yahoo sometimes sends an index bar with only its close.
+- **Quality check.** `MarketDataQualityCheckJob` (06:20 UTC) alerts on zero
+  prices (which the sync never stores, so that rule guards other write paths),
+  closes outside the day's range, one-day moves over 50% with no split, and gaps
+  over 31 days, among bars stored in the last day and dated in the last 10 days,
+  and on configured symbols with no bar for 10 days (`Asset::STALE_AFTER_DAYS`).
+  History already stored is audited with the read-only queries in STO-98.
+- **Successors.** `config/symbols/successors.yml` maps a symbol Yahoo stopped
+  quoting to the one it quotes the same instrument under; old URLs redirect.
+
+## Consequences
+
+- Each split or dividend costs one full-history fetch for that asset, a few a
+  night.
+- Existing drift is repaired once, after deploy, by `bin/rails data:refresh_history`.
+  Before running it: indicator snapshots are written but not read yet (ADR 0002),
+  and the next sync rewrites the latest; alerts are stateless and only become
+  truer; saved screeners may report matches the corrected bars create, once;
+  the Arena ledger keeps its own trade prices, and no open position straddles a
+  split.
+- Retired symbols stop syncing but keep their pages. Screeners skip assets with
+  no bar for 10 days, and the asset page dates the daily change by its session.

@@ -36,7 +36,7 @@ RSpec.describe SymbolsNames do
 
       it "returns 'commodity' for known commodity symbols" do
         expect(dummy_class.category_for_symbol("GC=F")).to eq("commodity")
-        expect(dummy_class.category_for_symbol("WTI")).to eq("commodity")
+        expect(dummy_class.category_for_symbol("CL=F")).to eq("commodity")
       end
 
       it "returns 'interest_rate' for known interest rate symbols" do

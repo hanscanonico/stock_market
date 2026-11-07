@@ -39,6 +39,22 @@ RSpec.describe "Instrument URL canonicalization", type: :request do
     end
   end
 
+  context "with a symbol Yahoo now quotes under a successor" do
+    before { create(:stock, symbol: "BNY") }
+
+    it "redirects to the successor's page" do
+      get "/instruments/BK"
+      expect(response).to have_http_status(:moved_permanently)
+      expect(response.location).to end_with("/instruments/BNY")
+    end
+
+    it "keeps the locale, the rest of the path and the query string" do
+      get "/fr/instruments/BK/indicators/rsi?start_date=2024-01-01"
+      expect(response).to have_http_status(:moved_permanently)
+      expect(response.location).to end_with("/fr/instruments/BNY/indicators/rsi?start_date=2024-01-01")
+    end
+  end
+
   context "with ^ encoded as %5E" do
     it "does not redirect (canonical form already uses %5E)" do
       get "/instruments/%5EGSPC"

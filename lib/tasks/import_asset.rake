@@ -177,13 +177,14 @@ namespace :data do
   def run_csv_import(csv_file, symbol, name, description, category = nil)
     puts "📊 Importing #{name} (#{symbol}) from #{csv_file}..."
     sync_asset(symbol, name, description, category,
-               price_source: PriceSources::CsvFileService.new(Rails.root.join(csv_file)))
+               price_source: PriceSources::CsvFileService.new(Rails.root.join(csv_file)), history: :merge)
   end
 
-  def sync_asset(symbol, name, description, category, price_source: Assets::SyncService.price_source)
+  def sync_asset(symbol, name, description, category, price_source: Assets::SyncService.price_source,
+                 history: :reread)
     category ||= Asset.determine_category(symbol)
     asset = Assets::SyncService.call(symbol: symbol, name: name, category: category, description: description,
-                                     price_source: price_source)
+                                     price_source: price_source, history: history)
     Assets::RecordSyncSuccessService.call(asset)
     puts "✅ Import completed!"
   rescue StandardError => e

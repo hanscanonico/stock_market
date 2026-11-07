@@ -49,6 +49,10 @@ RSpec.describe PriceSources::YahooService do
       end
     end
 
+    it "reads the currency the script says the rows are quoted in" do
+      expect(source.fetch(symbol: "QUOTED", since: nil).sole[:currency]).to eq("USD")
+    end
+
     it "gives symbols differing only by punctuation prefix different temp files" do
       commands = commands_run
       source.fetch(symbol: "^GSPC", since: nil)
