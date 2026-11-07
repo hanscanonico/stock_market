@@ -60,6 +60,12 @@ RSpec.describe PriceSources::YahooChartRowsService do
       expect(rows_for("ctva_split").first[:date]).to eq(Date.new(2026, 9, 24))
     end
 
+    %w[ctva_split ai_paris eurusd_dst].each do |name|
+      it "trims its day-early window to Yahoo's answer for yfinance's own window (#{name})" do
+        expect(rows_for(name)).to eq(rows_for("#{name}_yfinance_window", since: nil, now: yahoo_now(name)))
+      end
+    end
+
     context "with only the session still trading" do
       it "raises FetchError, since the bar will be complete on a later sync" do
         expect { rows_for("btc_live", since: Date.new(2026, 11, 7)) }
@@ -106,6 +112,12 @@ RSpec.describe PriceSources::YahooChartRowsService do
                                           dividends: { Time.utc(2026, 11, 6, 13, 30) => 0.5 }), now: saturday)
         expect(rows.last).to eq(date: Date.new(2026, 11, 6), open: nil, high: nil, low: nil, close: nil, volume: 0,
                                 dividends: 0.5, stock_splits: 0.0, currency: "USD")
+      end
+
+      it "keeps a dividend paid in another currency at Yahoo's amount, as yfinance 1.7.0 does" do
+        foreign = chart([bar(Time.utc(2026, 11, 5, 14, 30), 100.0)], dividends: { Time.utc(2026, 11, 5, 13, 30) => 0.42 })
+        foreign["events"]["dividends"].each_value { |event| event["currency"] = "EUR" }
+        expect(described_class.call(foreign, now: saturday).sole[:dividends]).to eq(0.42)
       end
 
       it "leaves out prices an infinite adjusted close would make" do

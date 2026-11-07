@@ -47,7 +47,8 @@ module PriceSources
     def chart_result(symbol, response)
       raise no_data_or_failure(symbol, response) unless response.status == 200
 
-      result = parse(symbol, response.body).dig("chart", "result", 0)
+      results = dig_object(parse(symbol, response.body), "chart", "result")
+      result = results.first if results.is_a?(Array)
       raise FetchError, "#{symbol}: unreadable answer: no chart" unless result.is_a?(Hash) && result["meta"].is_a?(Hash)
 
       result
@@ -55,16 +56,19 @@ module PriceSources
 
     def no_data_or_failure(symbol, response)
       reason = yahoo_reason(response) if response.status == 404
-      return NoDataError.new("#{symbol}: #{reason}") if reason&.start_with?(NO_DATA_REASON)
+      return NoDataError.new("#{symbol}: #{reason}") if reason.is_a?(String) && reason.start_with?(NO_DATA_REASON)
 
       FetchError.new("#{symbol}: Yahoo answered #{response.status}")
     end
 
     def yahoo_reason(response)
-      body = JSON.parse(response.body)
-      body.dig("chart", "error", "description") if body.is_a?(Hash)
+      dig_object(JSON.parse(response.body), "chart", "error", "description")
     rescue JSON::ParserError
       nil
+    end
+
+    def dig_object(node, *keys)
+      keys.reduce(node) { |current, key| current.is_a?(Hash) ? current[key] : break }
     end
 
     def parse(symbol, body)

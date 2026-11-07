@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "csv"
 require "open3"
 
 module PriceSources
@@ -9,7 +8,6 @@ module PriceSources
   class YahooComparisonService
     include Callable
 
-    # Keeps each answer the adapter got, so the same answer can go through yfinance.
     class AnswerRecorder
       def initialize(http)
         @http = http
@@ -31,14 +29,12 @@ module PriceSources
     PAUSE = 3
     # config/recurring.yml imports from 02:00 to about 05:31 UTC, from the same home IP.
     IMPORT_WINDOW = ((1.hour + 45.minutes).to_i...(5.hours + 45.minutes).to_i)
-    PRICE_FIELDS = %i[open high low close].freeze
-    EXACT_FIELDS = %i[volume dividends stock_splits].freeze
-    FIELDS = (PRICE_FIELDS + EXACT_FIELDS).freeze
-    SCALE = 4
+    PRICE_FIELDS = Assets::SyncService::PRICE_FIELDS
+    FIELDS = Assets::SyncService::NUMERIC_FIELDS
+    EXACT_FIELDS = (FIELDS - PRICE_FIELDS).freeze
+    SCALE = Assets::SyncService::PRICE_SCALE
     # Relative. Yahoo's request-to-request jitter measured under 1e-6 (2026-11-07).
     DRIFT_LIMIT = 1e-5
-    REPORT_COLUMNS = %w[symbol verdict replay python ruby python_rows ruby_rows missing extra drifted_rows max_drift
-                        volume dividends stock_splits python_currency ruby_currency python_message ruby_message].freeze
 
     def self.configured_symbols
       Asset.all_defined_symbols.pluck(:symbol).uniq
@@ -79,7 +75,7 @@ module PriceSources
         sleep(@pause)
       end
       write_report(results)
-      summary(results).merge(stopped: @stopped)
+      summary(results)
     end
 
     private
@@ -138,7 +134,7 @@ module PriceSources
       rows = YahooChartRowsService.call(JSON.parse(body, allow_nan: true).dig("chart", "result", 0), now: now)
       rows.empty? ? { outcome: "NO_BARS" } : { outcome: "ROWS", rows: rows }
     rescue FetchError => e
-      { outcome: e.message.end_with?("only an unfinished session") ? "UNFINISHED" : "ERROR #{e.message}" }
+      { outcome: e.message.end_with?(YahooChartRowsService::UNFINISHED_SESSION) ? "UNFINISHED" : "ERROR #{e.message}" }
     end
 
     def first_mismatch(python_rows, ruby_rows)
@@ -222,49 +218,15 @@ module PriceSources
 
     def summary(results)
       verdicts = @symbols.map { |symbol| results.dig(symbol, "verdict") || "pending" }.tally
-      { symbols: @symbols.size, report: @directory.join("report.md") }.merge(verdicts.transform_keys(&:to_sym))
+      counts = %w[clean different retry pending].map { |verdict| "#{verdicts[verdict] || 0} #{verdict}" }.join(", ")
+      stop = "Stopped for the nightly import; rerun after 05:45 UTC to resume." if @stopped
+      { text: ["#{@symbols.size} configured symbols: #{counts}.", stop].compact.join(" "),
+        report: @directory.join("report.md"), stopped: @stopped }
     end
 
     def write_report(results)
-      rows = @symbols.filter_map { |symbol| results[symbol] }
-      @directory.join("report.md").write(markdown(rows, summary(results)))
-      CSV.open(@directory.join("report.csv"), "w") do |csv|
-        csv << REPORT_COLUMNS
-        rows.each { |result| csv << report_line(result) }
-      end
-    end
-
-    def report_line(result)
-      differences = result["max_difference"] || {}
-      [*result.values_at("symbol", "verdict", "replay", "python", "ruby", "python_rows", "ruby_rows"),
-       result["missing"]&.size, result["extra"]&.size, result["drifted_rows"], result["max_drift"],
-       *EXACT_FIELDS.map { |field| differences[field.to_s] },
-       *result.values_at("python_currency", "ruby_currency", "python_message", "ruby_message")]
-    end
-
-    def markdown(rows, totals)
-      counts = %i[clean different retry pending].map { |verdict| "#{totals[verdict] || 0} #{verdict}" }.join(", ")
-      lines = ["# Yahoo adapter comparison", "", "#{totals[:symbols]} configured symbols: #{counts}."]
-      lines << "" << "Stopped for the nightly import; rerun after 05:45 UTC to resume." if @stopped
-      lines << "" << "| Symbol | Verdict | Replay | yfinance | Ruby | Rows | Missing | Extra | Details | Currency |"
-      lines << "|---|---|---|---|---|---|---|---|---|---|"
-      rows.reject { |result| result["verdict"] == "clean" }.each { |result| lines << markdown_line(result) }
-      lines.join("\n") << "\n"
-    end
-
-    def markdown_line(result)
-      cells = [*result.values_at("symbol", "verdict", "replay", "python", "ruby"),
-               "#{result['python_rows']}/#{result['ruby_rows']}",
-               result["missing"]&.first(5)&.join(" "), result["extra"]&.first(5)&.join(" "), details(result),
-               "#{result['python_currency']}/#{result['ruby_currency']}"]
-      "| #{cells.join(' | ')} |"
-    end
-
-    def details(result)
-      exact = (result["max_difference"] || {}).slice(*EXACT_FIELDS.map(&:to_s)).reject { |_field, value| value.zero? }
-      drift = "drift #{result['max_drift']}" if result["max_drift"].to_f > DRIFT_LIMIT
-      [*exact.map { |field, value| "#{field} #{value}" }, drift, *result.values_at("python_message", "ruby_message")]
-        .compact.join("; ")
+      YahooComparisonReportService.call(results: @symbols.filter_map { |symbol| results[symbol] },
+                                        summary: summary(results)[:text], directory: @directory)
     end
   end
 end

@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
 module PriceSources
-  # Stands in for ImpersonatedHttpService: answers each symbol with a canned response, and fails the spec
-  # for a symbol it has no answer for.
+  # A symbol it has no answer for fails the spec rather than reaching Yahoo.
   class FakeYahooHttp
     attr_reader :requests
 

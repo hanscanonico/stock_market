@@ -42,9 +42,9 @@ cookie or crumb.
   | 200 with only an unfinished session | `FetchError` |
   | Anything else: 429, 403, 5xx, a timeout, a connection error, an unreadable body, a 404 without Yahoo's text | `FetchError`, retried |
 
-  No bars means no bar with any data, so a window of empty bars is no data where yfinance's empty frame
-  was a fetch failure. The alert on scheduled runs with more than 20% of their assets failed stays the
-  backstop against a mass misclassification.
+  No bars means no bar with any data: a window of empty bars takes the `^GSPC` check, where yfinance's
+  empty frame was a fetch failure. The alert on scheduled runs with more than 20% of their assets failed
+  stays the backstop against a mass misclassification.
 - **Fixtures.** The specs replay Yahoo's answers recorded by `bin/rails yahoo:record_fixtures`, and no
   spec can reach Yahoo.
 

@@ -133,6 +133,34 @@ RSpec.describe PriceSources::YahooService do
       end
     end
 
+    context "with a chart that is a list" do
+      before { http.answer("AAPL", status: 200, body: '{"chart":[]}') }
+
+      it "raises FetchError" do
+        expect { source.fetch(symbol: "AAPL", since: nil) }
+          .to raise_error(PriceSources::FetchError, "AAPL: unreadable answer: no chart")
+      end
+    end
+
+    context "with a 404 whose chart is text" do
+      before { http.answer("AAPL", status: 404, body: '{"chart":"Not Found"}') }
+
+      it "raises FetchError" do
+        expect { source.fetch(symbol: "AAPL", since: nil) }.to raise_error(PriceSources::FetchError, "AAPL: Yahoo answered 404")
+      end
+    end
+
+    context "with indicators that are a list" do
+      before do
+        body = { chart: { result: [{ meta: { symbol: "AAPL" }, timestamp: [1_793_115_000], indicators: [] }] } }
+        http.answer("AAPL", status: 200, body: body.to_json)
+      end
+
+      it "raises FetchError" do
+        expect { source.fetch(symbol: "AAPL", since: nil) }.to raise_error(PriceSources::FetchError, /AAPL: unreadable chart/)
+      end
+    end
+
     context "with a request that never completes" do
       before { http.fail_with("AAPL", PriceSources::FetchError.new("https://query2.finance.yahoo.com: Timeout was reached")) }
 

@@ -1,7 +1,5 @@
-"""Replays a recorded chart answer through yfinance and asset_data.py, with every socket call refused.
-
-bin/rails yahoo:compare uses it to process the Ruby adapter's own answer the Python way (STO-99).
-"""
+"""bin/rails yahoo:compare's replay of the Ruby adapter's answer through yfinance and asset_data.py (STO-99).
+Every socket call is refused, so nothing here reaches Yahoo."""
 import argparse
 import json
 import os

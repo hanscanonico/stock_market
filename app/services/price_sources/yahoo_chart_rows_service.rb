@@ -13,6 +13,7 @@ module PriceSources
     DATA_FIELDS = (PRICE_FIELDS + %i[volume dividends stock_splits]).freeze
     QUOTE_FIELDS = %w[open high low close volume].freeze
     DAY = 86_400
+    UNFINISHED_SESSION = "only an unfinished session"
 
     def initialize(result, now:, since: nil)
       @result = result
@@ -29,7 +30,7 @@ module PriceSources
       return [] if rows.empty?
 
       finished = finished_sessions(rows)
-      raise FetchError, "#{symbol}: only an unfinished session" if finished.empty?
+      raise FetchError, "#{symbol}: #{UNFINISHED_SESSION}" if finished.empty?
 
       finished.map { |row| stored(in_major_units(row)) }
     end
@@ -46,6 +47,17 @@ module PriceSources
 
     def unreadable(reason)
       raise FetchError, "#{symbol}: unreadable chart: #{reason}"
+    end
+
+    # Yahoo's nesting down a path, nil where it stops; anything else on the way makes the chart unreadable.
+    def at(node, *path)
+      path.reduce(node) do |current, key|
+        break if current.nil?
+
+        container = key.is_a?(Integer) ? Array : Hash
+        unreadable("no #{container.name.downcase} at #{path.join('.')}") unless current.is_a?(container)
+        current[key]
+      end
     end
 
     # Yahoo would answer yfinance's own window, which opens at midnight on the since date in the exchange's zone.
@@ -66,7 +78,8 @@ module PriceSources
     end
 
     def quotes
-      quote = @result.dig("indicators", "quote", 0) || {}
+      quote = at(@result, "indicators", "quote", 0) || {}
+      unreadable("the quote isn't an object") unless quote.is_a?(Hash)
       return [] if quote.empty?
 
       bars = by_stamp(quote_bars(quote).select { |bar| in_window?(bar[:stamp]) })
@@ -86,12 +99,12 @@ module PriceSources
     end
 
     def adjcloses(quote)
-      indicators = @result["indicators"]
-      indicators.key?("adjclose") ? indicators.dig("adjclose", 0, "adjclose") : quote["close"]
+      @result["indicators"].key?("adjclose") ? at(@result, "indicators", "adjclose", 0, "adjclose") : quote["close"]
     end
 
     def aligned?(columns, stamps)
-      stamps.is_a?(Array) && columns.values.all? { |values| values.is_a?(Array) && values.size == stamps.size }
+      stamps.is_a?(Array) && stamps.all?(Numeric) &&
+        columns.values.all? { |values| values.is_a?(Array) && values.size == stamps.size }
     end
 
     # yfinance moves a bar Yahoo stamped at 22:00 or 23:00 to the next midnight, a timezone slip on Yahoo's side.
@@ -102,7 +115,10 @@ module PriceSources
     end
 
     def events(kind)
-      list = (@result.dig("events", kind) || {}).values.map { |event| { stamp: event["date"], value: yield(event) } }
+      recorded = at(@result, "events", kind) || {}
+      unreadable("unreadable #{kind}") unless recorded.is_a?(Hash) && recorded.values.all?(Hash)
+
+      list = recorded.values.map { |event| { stamp: event["date"], value: yield(event) } }
       unreadable("an unreadable #{kind} event") unless list.all? { |event| readable_event?(event) }
 
       by_stamp(list.select { |event| in_window?(event[:stamp]) })
@@ -178,7 +194,10 @@ module PriceSources
     end
 
     def volume(value)
-      value.is_a?(Numeric) && value.to_f.finite? ? value.to_i : 0
+      return 0 if value.nil?
+
+      unreadable("a volume that isn't a number") unless value.is_a?(Numeric)
+      value.to_f.finite? ? value.to_i : 0
     end
 
     def no_data?(row)
@@ -186,8 +205,11 @@ module PriceSources
     end
 
     def finished_sessions(rows)
-      regular = @meta.dig("currentTradingPeriod", "regular") || {}
+      regular = at(@meta, "currentTradingPeriod", "regular") || {}
+      unreadable("an unreadable trading period") unless regular.is_a?(Hash)
       return rows unless regular.key?("start") && regular.key?("end")
+
+      unreadable("an unreadable trading period") unless regular.values_at("start", "end").all?(Numeric)
       return rows if @now >= Time.zone.at(regular["end"])
 
       session_day = zone.at(regular["start"]).to_date
@@ -196,6 +218,7 @@ module PriceSources
 
     def in_major_units(row)
       currency = @meta["currency"]
+      unreadable("a currency that isn't text") unless currency.nil? || currency.is_a?(String)
       return row.merge(currency: currency.presence) unless MINOR_UNITS.key?(currency)
 
       major = MINOR_UNIT_FIELDS.index_with { |field| row[field] && (row[field] / 100) }
@@ -215,7 +238,9 @@ module PriceSources
     end
 
     def float(value)
-      value.to_f unless value.nil? || nan?(value)
+      return if value.nil? || nan?(value)
+
+      value.is_a?(Numeric) ? value.to_f : unreadable("a value that isn't a number: #{value.inspect.truncate(40)}")
     end
 
     def nan?(value)

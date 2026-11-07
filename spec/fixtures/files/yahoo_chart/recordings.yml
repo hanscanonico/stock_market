@@ -174,3 +174,36 @@ dead_symbol:
     events: div,splits
   status: 404
   recorded_at: '2026-11-07T19:56:08Z'
+ctva_split_yfinance_window:
+  symbol: CTVA
+  since: '2026-09-24'
+  params:
+    period1: 1790222400
+    period2: 1791504000
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T20:41:27Z'
+ai_paris_yfinance_window:
+  symbol: AI.PA
+  since: '2026-10-26'
+  params:
+    period1: 1792969200
+    period2: 1794009600
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T20:41:29Z'
+eurusd_dst_yfinance_window:
+  symbol: EURUSD=X
+  since: '2026-10-19'
+  params:
+    period1: 1792364400
+    period2: 1793404800
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T20:41:31Z'
