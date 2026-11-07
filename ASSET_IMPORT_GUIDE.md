@@ -43,7 +43,7 @@ DRY_RUN=true SYMBOL=AAPL NAME='Apple Inc.' rails data:import_asset
 venv/bin/python asset_data.py <SYMBOL> <OUTPUT_FILE> [--since YYYY-MM-DD]
 ```
 
-Without `--since` it fetches the full history. `PriceSources::YahooService` passes the date `Assets::SyncService` chose and deletes the temp CSV after reading it.
+Without `--since` it fetches the full history. `PriceSources::YfinanceService` passes the date `Assets::SyncService` chose and deletes the temp CSV after reading it.
 
 It exits 3 when it can prove the symbol has no data (final, not retried; see ADR-0001 for what counts as proof). Any other non-zero exit is transient and retried. Reasons go to stderr.
 

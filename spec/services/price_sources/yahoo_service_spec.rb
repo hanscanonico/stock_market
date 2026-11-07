@@ -3,137 +3,187 @@
 require "rails_helper"
 
 RSpec.describe PriceSources::YahooService do
-  subject(:source) { described_class.new(python: "sh", script: file_fixture("fake_asset_data.sh")) }
+  include ActiveSupport::Testing::TimeHelpers
 
-  let(:row) do
-    { date: Date.new(2024, 1, 2), open: 100.0, high: 110.0, low: 90.0, close: 105.0, volume: 1000,
-      dividends: 0.5, stock_splits: 2.0 }
-  end
+  subject(:source) { described_class.new(http: http) }
 
-  def leftover_csvs
-    Rails.root.glob("tmp/*_prices.csv")
-  end
-
-  def commands_run
-    commands = []
-    allow(PriceSources::PythonScriptRunnerService).to receive(:call).and_wrap_original do |original, **args|
-      commands << args
-      original.call(**args)
-    end
-    commands
-  end
+  let(:http) { PriceSources::FakeYahooHttp.new }
+  let(:not_found) { yahoo_body("dead_symbol") }
 
   describe "#fetch" do
-    context "without a since date" do
-      it "returns the script's rows, parsed" do
-        expect(source.fetch(symbol: "AAPL", since: nil)).to eq([row])
+    describe "the request" do
+      before { http.answer("NOPE", status: 404, body: not_found) }
+
+      def request_for(since)
+        travel_to(Time.utc(2026, 11, 6, 22)) { source.fetch(symbol: "NOPE", since: since) }
+      rescue PriceSources::NoDataError
+        http.requests.sole[:params]
       end
 
-      it "allows the full-history timeout" do
-        commands = commands_run
-        source.fetch(symbol: "AAPL", since: nil)
-        expect(commands.sole[:timeout]).to eq(described_class::FULL_HISTORY_TIMEOUT)
-      end
-    end
-
-    context "with a since date" do
-      it "passes it to the script" do
-        rows = source.fetch(symbol: "AAPL", since: Date.new(2026, 3, 4))
-        expect(rows.sole[:date]).to eq(Date.new(2026, 3, 4))
+      it "asks for every daily bar since yfinance's 99-year start, with dividends and splits" do
+        expect(request_for(nil)).to eq(period1: -1_328_061_600, period2: 1_794_002_400, interval: "1d",
+                                       includePrePost: false, events: "div,splits")
       end
 
-      it "allows only the shorter timeout" do
-        commands = commands_run
-        source.fetch(symbol: "AAPL", since: Date.new(2026, 3, 4))
-        expect(commands.sole[:timeout]).to eq(described_class::INCREMENTAL_TIMEOUT)
+      it "opens a window on a since date a day early, before midnight in any exchange's zone" do
+        expect(request_for(Date.new(2026, 10, 7))).to include(period1: 1_791_244_800, period2: 1_794_002_400)
       end
     end
 
-    it "reads the currency the script says the rows are quoted in" do
-      expect(source.fetch(symbol: "QUOTED", since: nil).sole[:currency]).to eq("USD")
+    context "with an index symbol" do
+      before { http.answer("^GSPC", status: 404, body: not_found) }
+
+      it "escapes its caret in the path, as yfinance does" do
+        expect { source.fetch(symbol: "^GSPC", since: nil) }.to raise_error(PriceSources::NoDataError)
+        expect(http.requests.sole[:url]).to eq("https://query2.finance.yahoo.com/v8/finance/chart/%5EGSPC")
+      end
     end
 
-    it "gives symbols differing only by punctuation prefix different temp files" do
-      commands = commands_run
-      source.fetch(symbol: "^GSPC", since: nil)
-      source.fetch(symbol: "GSPC", since: nil)
-      expect(commands.map { |run| run[:command][3] }.uniq.size).to eq(2)
+    context "with bars in the window" do
+      before { http.answer("PG", status: 200, body: yahoo_body("pg_dividend")) }
+
+      it "returns them as rows" do
+        rows = travel_to(yahoo_now("pg_dividend")) { source.fetch(symbol: "PG", since: Date.new(2026, 10, 19)) }
+        expect(rows.find { |row| row[:date] == Date.new(2026, 10, 23) })
+          .to include(close: 161.02000427246094, dividends: 1.089, currency: "USD")
+      end
     end
 
-    it "writes its temp file under tmp/" do
-      commands = commands_run
-      source.fetch(symbol: "^GSPC", since: nil)
-      expect(commands.sole[:command]).to include(Rails.root.join("tmp/_gspc_prices.csv"))
-    end
+    context "with a symbol Yahoo doesn't know" do
+      before { http.answer("NOPE", status: 404, body: not_found) }
 
-    it "removes its temp file" do
-      source.fetch(symbol: "AAPL", since: nil)
-      expect(leftover_csvs).to be_empty
-    end
-
-    context "with a symbol the script says has no data" do
-      it "raises NoDataError with the script's reason alone, for a full fetch" do
+      it "raises NoDataError with Yahoo's reason" do
         expect { source.fetch(symbol: "NOPE", since: nil) }
-          .to raise_error(PriceSources::NoDataError, "No data found for symbol: NOPE")
-      end
-
-      it "raises NoDataError with the script's reason alone, for an incremental fetch" do
-        expect { source.fetch(symbol: "NOPE", since: Date.new(2026, 3, 4)) }
-          .to raise_error(PriceSources::NoDataError, "No data found for symbol: NOPE")
+          .to raise_error(PriceSources::NoDataError, "NOPE: No data found, symbol may be delisted")
       end
     end
 
-    context "with a script that fails" do
-      it "raises FetchError with its reason, for a full fetch" do
-        expect { source.fetch(symbol: "DOWN", since: nil) }.to raise_error(PriceSources::FetchError, /Failed to connect/)
+    context "with no bar in the window" do
+      before { http.answer("AAPL", status: 200, body: yahoo_body("aapl_sunday")) }
+
+      def fetch_sunday
+        travel_to(yahoo_now("aapl_sunday")) { source.fetch(symbol: "AAPL", since: Date.new(2026, 11, 1)) }
       end
 
-      it "raises FetchError with its reason, for an incremental fetch" do
-        expect { source.fetch(symbol: "DOWN", since: Date.new(2026, 3, 4)) }
-          .to raise_error(PriceSources::FetchError, /Failed to connect/)
+      context "while ^GSPC has bars" do
+        before { http.answer("^GSPC", status: 200, body: yahoo_body("gspc_control")) }
+
+        it "raises NoDataError, as Yahoo answers and has nothing for the symbol" do
+          expect { fetch_sunday }
+            .to raise_error(PriceSources::NoDataError, "AAPL: no bars since 2026-11-01, while ^GSPC has some")
+        end
+
+        it "checks ^GSPC over its last five days" do
+          expect { fetch_sunday }.to raise_error(PriceSources::NoDataError)
+          expect(http.requests.last).to include(symbol: "^GSPC", params: described_class::CONTROL_PARAMS)
+        end
+      end
+
+      context "while ^GSPC has none either" do
+        before { http.answer("^GSPC", status: 200, body: yahoo_body("aapl_sunday")) }
+
+        it "raises FetchError, as Yahoo itself may be failing" do
+          expect { fetch_sunday }
+            .to raise_error(PriceSources::FetchError, "AAPL: no bars since 2026-11-01, and ^GSPC has none either")
+        end
+      end
+
+      context "while ^GSPC fails" do
+        before { http.answer("^GSPC", status: 503, body: "") }
+
+        it "raises FetchError with ^GSPC's failure" do
+          expect { fetch_sunday }.to raise_error(PriceSources::FetchError, /\^GSPC failed too: \^GSPC: Yahoo answered 503/)
+        end
       end
     end
 
-    context "with a script that outlives its timeout" do
-      before { stub_const("#{described_class}::INCREMENTAL_TIMEOUT", 0.1) }
+    context "with only the session still trading" do
+      before { http.answer("BTC-USD", status: 200, body: yahoo_body("btc_live")) }
+
+      it "raises FetchError, so the sync retries once the session closes" do
+        expect { travel_to(yahoo_now("btc_live")) { source.fetch(symbol: "BTC-USD", since: Date.new(2026, 11, 7)) } }
+          .to raise_error(PriceSources::FetchError, "BTC-USD: only an unfinished session")
+      end
+    end
+
+    [[429, "Too Many Requests"], [403, "Forbidden"], [503, "Service Unavailable"]].each do |status, body|
+      context "with a #{status} answer" do
+        before { http.answer("AAPL", status: status, body: body) }
+
+        it "raises FetchError, which the sync retries" do
+          expect { source.fetch(symbol: "AAPL", since: nil) }
+            .to raise_error(PriceSources::FetchError, "AAPL: Yahoo answered #{status}")
+        end
+      end
+    end
+
+    context "with a 404 without Yahoo's no-data text" do
+      before { http.answer("AAPL", status: 404, body: "<html>Not Found</html>") }
+
+      it "raises FetchError rather than declaring the symbol dead" do
+        expect { source.fetch(symbol: "AAPL", since: nil) }.to raise_error(PriceSources::FetchError, "AAPL: Yahoo answered 404")
+      end
+    end
+
+    context "with an answer that isn't a chart" do
+      before { http.answer("AAPL", status: 200, body: "<html>Will be right back</html>") }
 
       it "raises FetchError" do
-        expect { source.fetch(symbol: "SLOW", since: Date.new(2026, 3, 4)) }
-          .to raise_error(PriceSources::FetchError, /Timeout/)
+        expect { source.fetch(symbol: "AAPL", since: nil) }.to raise_error(PriceSources::FetchError, /AAPL: unreadable answer/)
       end
     end
 
-    context "with a file whose columns have changed" do
-      it "raises FetchError and removes the file" do
-        expect { source.fetch(symbol: "RENAMED", since: nil) }
-          .to raise_error(PriceSources::FetchError, /Missing required columns/)
-        expect(leftover_csvs).to be_empty
-      end
-    end
+    context "with a chart that is a list" do
+      before { http.answer("AAPL", status: 200, body: '{"chart":[]}') }
 
-    context "with a malformed file" do
       it "raises FetchError" do
-        expect { source.fetch(symbol: "BROKEN", since: nil) }.to raise_error(PriceSources::FetchError)
+        expect { source.fetch(symbol: "AAPL", since: nil) }
+          .to raise_error(PriceSources::FetchError, "AAPL: unreadable answer: no chart")
       end
     end
 
-    context "with a script that succeeds without writing a file" do
-      it "raises FetchError instead of reporting an empty result" do
-        expect { source.fetch(symbol: "NOFILE", since: nil) }
-          .to raise_error(PriceSources::FetchError, /no file/)
+    context "with a 404 whose Yahoo reason isn't no data" do
+      before do
+        body = { chart: { result: nil, error: { code: "Not Found", description: "Service temporarily down" } } }
+        http.answer("AAPL", status: 404, body: body.to_json)
+      end
+
+      it "raises FetchError rather than declaring the symbol dead" do
+        expect { source.fetch(symbol: "AAPL", since: nil) }.to raise_error(PriceSources::FetchError, "AAPL: Yahoo answered 404")
+      end
+    end
+
+    context "with a 404 whose chart is text" do
+      before { http.answer("AAPL", status: 404, body: '{"chart":"Not Found"}') }
+
+      it "raises FetchError" do
+        expect { source.fetch(symbol: "AAPL", since: nil) }.to raise_error(PriceSources::FetchError, "AAPL: Yahoo answered 404")
+      end
+    end
+
+    context "with indicators that are a list" do
+      before do
+        body = { chart: { result: [{ meta: { symbol: "AAPL" }, timestamp: [1_793_115_000], indicators: [] }] } }
+        http.answer("AAPL", status: 200, body: body.to_json)
+      end
+
+      it "raises FetchError" do
+        expect { source.fetch(symbol: "AAPL", since: nil) }.to raise_error(PriceSources::FetchError, /AAPL: unreadable chart/)
+      end
+    end
+
+    context "with a request that never completes" do
+      before { http.fail_with("AAPL", PriceSources::FetchError.new("https://query2.finance.yahoo.com: Timeout was reached")) }
+
+      it "lets the transport's FetchError through" do
+        expect { source.fetch(symbol: "AAPL", since: nil) }.to raise_error(PriceSources::FetchError, /Timeout was reached/)
       end
     end
   end
 
-  describe "the contract with asset_data.py" do
-    let(:script) { Rails.root.join("asset_data.py").read }
-
-    it "agrees on the flag for a since date" do
-      expect(script).to include('"--since"')
-    end
-
-    it "keeps the job's concurrency guard longer than a full fetch" do
-      expect(AssetSyncJob::CONCURRENCY_DURATION).to be > described_class::FULL_HISTORY_TIMEOUT.seconds
+  describe "the contract with AssetSyncJob" do
+    it "keeps the job's concurrency guard longer than a fetch and its ^GSPC check" do
+      expect(AssetSyncJob::CONCURRENCY_DURATION).to be > (2 * PriceSources::ImpersonatedHttpService::TIMEOUT).seconds
     end
   end
 end

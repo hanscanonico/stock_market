@@ -7,7 +7,7 @@ module AssetSyncJob
 
   RETRYABLE_IMPORT_ERRORS = [PriceSources::FetchError].freeze
   MAX_IMPORT_ATTEMPTS = 3
-  # Must exceed PriceSources::YahooService::FULL_HISTORY_TIMEOUT (300s) so the per-asset
+  # Must exceed PriceSources::YfinanceService::FULL_HISTORY_TIMEOUT (300s) so the per-asset
   # semaphore never expires while a slow full import is still running.
   CONCURRENCY_DURATION = 10.minutes
 

@@ -143,6 +143,14 @@ GEM
     erubi (1.13.1)
     et-orbi (1.4.1)
       tzinfo
+    ethon-impersonate (0.17.11)
+      ffi (~> 1.15)
+    ethon-impersonate (0.17.11-arm64-darwin)
+      ffi (~> 1.15)
+    ethon-impersonate (0.17.11-x86_64-darwin-24)
+      ffi (~> 1.15)
+    ethon-impersonate (0.17.11-x86_64-linux)
+      ffi (~> 1.15)
     factory_bot (6.5.5)
       activesupport (>= 6.1.0)
     factory_bot_rails (6.5.1)
@@ -150,6 +158,14 @@ GEM
       railties (>= 6.1.0)
     faker (3.8.0)
       i18n (>= 1.8.11, < 2)
+    ffi (1.17.4-aarch64-linux-gnu)
+    ffi (1.17.4-aarch64-linux-musl)
+    ffi (1.17.4-arm-linux-gnu)
+    ffi (1.17.4-arm-linux-musl)
+    ffi (1.17.4-arm64-darwin)
+    ffi (1.17.4-x86_64-darwin)
+    ffi (1.17.4-x86_64-linux-gnu)
+    ffi (1.17.4-x86_64-linux-musl)
     fugit (1.13.0)
       et-orbi (~> 1.4)
       raabro (~> 1.4)
@@ -490,6 +506,7 @@ DEPENDENCIES
   devise
   dockerfile-rails (>= 1.7)
   erb_lint
+  ethon-impersonate
   factory_bot_rails
   faker
   importmap-rails

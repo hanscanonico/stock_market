@@ -107,3 +107,6 @@ gem "sentry-rails"
 gem "sentry-ruby"
 
 gem "anthropic"
+
+# Chrome-impersonating libcurl for Yahoo's chart endpoint; loaded only when a fetch runs (ADR 0010)
+gem "ethon-impersonate", require: false
