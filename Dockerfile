@@ -37,6 +37,10 @@ RUN bundle install && \
     rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
     bundle exec bootsnap precompile --gemfile
 
+# requirements.txt is resolved for this base image's Python (3.11 on bookworm); recompile it when the base changes
+COPY requirements.txt ./
+RUN python3 -m venv venv && venv/bin/pip install --no-cache-dir --no-deps -r requirements.txt && venv/bin/pip check
+
 # Copy application code
 COPY . .
 
@@ -45,11 +49,6 @@ RUN bundle exec bootsnap precompile app/ lib/
 
 # Precompiling assets for production without requiring secret RAILS_MASTER_KEY
 RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile
-
-# Set up Python virtual environment
-RUN python3 -m venv venv && venv/bin/pip install --no-cache-dir yfinance pandas
-
-
 
 
 # Final stage for app image
