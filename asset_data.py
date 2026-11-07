@@ -13,6 +13,7 @@ YAHOO_NO_DATA_REASON = "No data found"
 UNEXPLAINED_PRICES_TEXT = "no price data found"
 YAHOO_EXPLAINED_TEXT = "Yahoo "
 # Yahoo quotes these in hundredths of the currency: London in pence, cotton futures in US cents.
+# Keep in sync with PriceSources::YahooChartRowsService::MINOR_UNITS.
 MINOR_UNITS = {"GBp": "GBP", "GBX": "GBP", "ZAc": "ZAR", "ILA": "ILS", "USX": "USD"}
 MINOR_UNIT_COLUMNS = ["Open", "High", "Low", "Close", "Dividends"]
 

@@ -1,0 +1,72 @@
+# 0010 — Fetch Yahoo prices from Ruby
+
+- Status: Accepted
+- Date: 2026-11-07
+- Takes effect when `Assets::SyncService.price_source` defaults to `PriceSources::YahooService` (STO-99's
+  switch). Until then the sync runs yfinance, and ADR 0001's "Telling no data from an outage" applies.
+
+## Context
+
+Prices come from yfinance 1.7.0, run per asset as a Python subprocess (`asset_data.py`, behind
+`PriceSources::YfinanceService`). That carries a second runtime (Python, pandas, curl_cffi) for one
+endpoint, a version the image let float until STO-76 pinned it, and an outage check that reads
+yfinance's exception text (ADR 0001).
+
+Yahoo filters on the TLS fingerprint. On 2026-11-07 Ruby's `Net::HTTP`, python-requests and curl with a
+Chrome User-Agent got 429, while curl_cffi impersonating Chrome got 200. The chart endpoint needs no
+cookie or crumb.
+
+## Decision
+
+- **Transport.** `PriceSources::ImpersonatedHttpService` is the only code that loads `ethon-impersonate`,
+  libcurl-impersonate presenting Chrome 142. The gem is `require: false`, so the native library loads on
+  the first request, never at boot. The service refuses any request under `RAILS_ENV=test`, waits 10 s to
+  connect and 60 s per request, and decodes gzip, brotli and zstd. `CURL_IMPERSONATE_LIBRARY` points the
+  gem at a newer curl-impersonate if Yahoo outpaces the bundled 1.3.0.
+- **One request per asset**, without cookie or crumb: daily bars of `/v8/finance/chart/{symbol}` with
+  dividends and splits. A full history starts where yfinance's `period="max"` does, 3,122,064,000 seconds
+  back. A since window opens a day early, before midnight in any exchange's zone.
+- **The rows are yfinance's.** `PriceSources::YahooChartRowsService` turns a chart into the rows
+  `asset_data.py` stores from yfinance 1.7.0's `history(auto_adjust=True)`, step for step: open, high and
+  low scaled by the adjusted close over the close, the close replaced by the adjusted close; bars dated by
+  session in the exchange's zone, a bar stamped 22:00 or 23:00 moved to the next midnight; each event on
+  the bar dated on or before it, or on a priceless row of its own past the last bar; Yahoo's doubled last
+  day collapsed to its later row; bars without data dropped. Then `asset_data.py`'s rules (ADR 0009):
+  finished sessions only, minor units divided by 100, the currency from the source.
+- **Errors by HTTP status.**
+
+  | Yahoo answers | Outcome |
+  |---|---|
+  | 404 with "No data found" | `NoDataError` |
+  | 200 with no bars in the window | `NoDataError` if `^GSPC` has bars in its last 5 days, otherwise `FetchError` |
+  | 200 with only an unfinished session | `FetchError` |
+  | Anything else: 429, 403, 5xx, a timeout, a connection error, an unreadable body, a 404 without Yahoo's text | `FetchError`, retried |
+
+  No bars means no bar with any data, so a window of empty bars is no data where yfinance's empty frame
+  was a fetch failure. The alert on scheduled runs with more than 20% of their assets failed stays the
+  backstop against a mass misclassification.
+- **Fixtures.** The specs replay Yahoo's answers recorded by `bin/rails yahoo:record_fixtures`, and no
+  spec can reach Yahoo.
+
+## Evidence
+
+`bin/rails yahoo:compare` took every configured symbol's full history from the Ruby adapter, replayed
+that same answer through yfinance offline (`asset_data_replay.py`), then fetched it again through
+yfinance. COMPARISON_RESULTS
+
+## Consequences
+
+- Yahoo's adjusted closes for dividend payers move by a few float32 steps from one request to the next,
+  whichever client asks: two yfinance runs seconds apart differ at the fourth decimal on hundreds of old
+  bars per symbol. A second fetch can't match stored bars exactly. `Assets::SyncService` treats prices
+  within one unit of the fourth decimal as equal, so the 30-day re-read doesn't read this as a revision.
+- Native code runs in the job workers. If it crashes one, Solid Queue starts a replacement and fails that
+  worker's claimed jobs with `ProcessExitError`: the asset never reports, the run shows as stalled, and
+  the stalled-run alert fires. The image loads the library at build time, so a library that won't load
+  fails `bin/deploy` before the running app is replaced.
+- We take over what yfinance's maintainers handled: Yahoo's endpoint, parameters and bot checks. A
+  demanded crumb or a stale fingerprint shows as mass `FetchError`s and trips the freshness alerts.
+  Re-record the fixtures after any such change.
+- Python leaves the app and the image after a week of clean nightly runs on this adapter (STO-99).
+- Yahoo's terms still bar commercial use. This changes how prices are fetched, not that position, which
+  the day-90 data decision settles.

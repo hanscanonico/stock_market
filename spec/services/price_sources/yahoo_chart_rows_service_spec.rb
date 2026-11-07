@@ -1,0 +1,118 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+# Expected values are what yfinance 1.7.0 and asset_data.py stored from the same recorded answer.
+RSpec.describe PriceSources::YahooChartRowsService do
+  def rows_for(name, since: yahoo_since(name), now: yahoo_now(name))
+    described_class.call(yahoo_chart(name), now: now, since: since)
+  end
+
+  def row_on(name, date, **)
+    rows_for(name, **).find { |row| row[:date] == date }
+  end
+
+  describe ".call" do
+    it "dates each bar by its session in the exchange's zone" do
+      expect(rows_for("pg_dividend").pluck(:date))
+        .to eq(%w[2026-10-19 2026-10-20 2026-10-21 2026-10-22 2026-10-23 2026-10-26 2026-10-27 2026-10-28
+                  2026-10-29 2026-10-30].map { |date| Date.parse(date) })
+    end
+
+    it "adjusts a bar before a dividend as yfinance does, the close to Yahoo's adjusted close" do
+      expect(row_on("pg_dividend", Date.new(2026, 10, 19)))
+        .to eq(date: Date.new(2026, 10, 19), open: 156.8317630554672, high: 157.44769593305367,
+               low: 155.97741823934118, close: 156.6529541015625, volume: 10_091_100, dividends: 0.0,
+               stock_splits: 0.0, currency: "USD")
+    end
+
+    it "puts the dividend on its ex-date, from which bars need no adjusting" do
+      expect(row_on("pg_dividend", Date.new(2026, 10, 23))).to include(open: 164.0, close: 161.02000427246094,
+                                                                       dividends: 1.089)
+    end
+
+    it "puts a split's ratio on its date" do
+      expect(row_on("ctva_split", Date.new(2026, 10, 1))).to include(stock_splits: 6.665, open: 14.4399995803833)
+    end
+
+    it "converts pence to pounds, dividends included" do
+      expect(row_on("eqqq_pence", Date.new(2026, 9, 10)))
+        .to include(open: 531.03, close: 527.97, dividends: 0.28918700999999997, currency: "GBP")
+    end
+
+    it "converts cents to dollars" do
+      expect(row_on("ct_cents", Date.new(2026, 10, 29))).to include(close: 0.785, currency: "USD")
+    end
+
+    it "drops a bar Yahoo sent without any data" do
+      expect(rows_for("ct_cents").pluck(:date).last).to eq(Date.new(2026, 11, 5))
+    end
+
+    it "dates bars on either side of a clock change in the exchange's zone" do
+      expect(rows_for("eurusd_dst").pluck(:date).values_at(4, 5)).to eq([Date.new(2026, 10, 23), Date.new(2026, 10, 26)])
+    end
+
+    it "leaves out the session still trading" do
+      expect(rows_for("btc_live", since: nil).pluck(:date).last).to eq(Date.new(2026, 11, 6))
+    end
+
+    it "starts at the since date in the exchange's zone, though the request opened a day earlier" do
+      expect(rows_for("ctva_split").first[:date]).to eq(Date.new(2026, 9, 24))
+    end
+
+    context "with only the session still trading" do
+      it "raises FetchError, since the bar will be complete on a later sync" do
+        expect { rows_for("btc_live", since: Date.new(2026, 11, 7)) }
+          .to raise_error(PriceSources::FetchError, "BTC-USD: only an unfinished session")
+      end
+    end
+
+    context "with no bar in the window" do
+      it "returns no rows" do
+        expect(rows_for("aapl_sunday")).to be_empty
+      end
+
+      it "returns no rows though a bar came back from before the since date" do
+        expect(rows_for("aapl_weekend")).to be_empty
+      end
+    end
+
+    describe "Yahoo's quirks" do
+      let(:meta) { yahoo_chart("aapl")["meta"] }
+      let(:saturday) { Time.utc(2026, 11, 7) }
+
+      def bar(time, close, volume: 1000, adjclose: close)
+        { stamp: time.to_i, close: close, volume: volume, adjclose: adjclose }
+      end
+
+      def chart(bars, dividends: {})
+        prices = bars.pluck(:close)
+        { "meta" => meta, "timestamp" => bars.pluck(:stamp),
+          "events" => { "dividends" => dividends.to_h { |time, amount| [time.to_i.to_s, { "amount" => amount, "date" => time.to_i }] } },
+          "indicators" => { "quote" => [{ "open" => prices, "high" => prices, "low" => prices, "close" => prices,
+                                          "volume" => bars.pluck(:volume) }],
+                            "adjclose" => [{ "adjclose" => bars.pluck(:adjclose) }] } }
+      end
+
+      it "keeps the later of two rows Yahoo sends for the last day" do
+        rows = described_class.call(chart([bar(Time.utc(2026, 11, 5, 14, 30), 100.0), bar(Time.utc(2026, 11, 6, 14, 30), 101.0),
+                                           bar(Time.utc(2026, 11, 6, 20, 59), 101.5, volume: 1200)]), now: saturday)
+        expect(rows.map { |row| row.values_at(:date, :close, :volume) })
+          .to eq([[Date.new(2026, 11, 5), 100.0, 1000], [Date.new(2026, 11, 6), 101.5, 1200]])
+      end
+
+      it "gives a dividend past the last bar a row of its own, without prices" do
+        rows = described_class.call(chart([bar(Time.utc(2026, 11, 5, 14, 30), 100.0)],
+                                          dividends: { Time.utc(2026, 11, 6, 13, 30) => 0.5 }), now: saturday)
+        expect(rows.last).to eq(date: Date.new(2026, 11, 6), open: nil, high: nil, low: nil, close: nil, volume: 0,
+                                dividends: 0.5, stock_splits: 0.0, currency: "USD")
+      end
+
+      it "leaves out prices an infinite adjusted close would make" do
+        rows = described_class.call(chart([bar(Time.utc(2026, 11, 5, 14, 30), 100.0, adjclose: Float::INFINITY)]),
+                                    now: saturday)
+        expect(rows.sole.values_at(:open, :close, :volume)).to eq([nil, nil, 1000])
+      end
+    end
+  end
+end

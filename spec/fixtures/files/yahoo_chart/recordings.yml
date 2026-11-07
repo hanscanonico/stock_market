@@ -1,0 +1,176 @@
+---
+aapl:
+  symbol: AAPL
+  since: '2026-10-26'
+  params:
+    period1: 1792886400
+    period2: 1794009600
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T19:55:36Z'
+pg_dividend:
+  symbol: PG
+  since: '2026-10-19'
+  params:
+    period1: 1792281600
+    period2: 1793404800
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T19:55:38Z'
+spy_dividend:
+  symbol: SPY
+  since: '2026-09-14'
+  params:
+    period1: 1789257600
+    period2: 1790380800
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T19:55:41Z'
+ctva_split:
+  symbol: CTVA
+  since: '2026-09-24'
+  params:
+    period1: 1790121600
+    period2: 1791504000
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T19:55:43Z'
+eqqq_pence:
+  symbol: EQQQ.L
+  since: '2026-09-07'
+  params:
+    period1: 1788652800
+    period2: 1789776000
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T19:55:45Z'
+ct_cents:
+  symbol: CT=F
+  since: '2026-10-26'
+  params:
+    period1: 1792886400
+    period2: 1794009600
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T19:55:47Z'
+ai_paris:
+  symbol: AI.PA
+  since: '2026-10-26'
+  params:
+    period1: 1792886400
+    period2: 1794009600
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T19:55:49Z'
+eurusd_dst:
+  symbol: EURUSD=X
+  since: '2026-10-19'
+  params:
+    period1: 1792281600
+    period2: 1793404800
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T19:55:51Z'
+gc_future:
+  symbol: GC=F
+  since: '2026-10-26'
+  params:
+    period1: 1792886400
+    period2: 1794009600
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T19:55:53Z'
+gspc:
+  symbol: "^GSPC"
+  since: '2026-10-26'
+  params:
+    period1: 1792886400
+    period2: 1794009600
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T19:55:55Z'
+tnx:
+  symbol: "^TNX"
+  since: '2026-10-26'
+  params:
+    period1: 1792886400
+    period2: 1794009600
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T19:55:58Z'
+btc_live:
+  symbol: BTC-USD
+  since: '2026-11-03'
+  params:
+    period1: 1793577600
+    period2: 1794081360
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T19:56:00Z'
+gspc_control:
+  symbol: "^GSPC"
+  since:
+  params:
+    range: 5d
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T19:56:02Z'
+aapl_weekend:
+  symbol: AAPL
+  since: '2026-10-31'
+  params:
+    period1: 1793318400
+    period2: 1793577600
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T19:56:04Z'
+aapl_sunday:
+  symbol: AAPL
+  since: '2026-11-01'
+  params:
+    period1: 1793404800
+    period2: 1793577600
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 200
+  recorded_at: '2026-11-07T19:56:06Z'
+dead_symbol:
+  symbol: MATIC-USD
+  since: '2026-10-26'
+  params:
+    period1: 1792886400
+    period2: 1794009600
+    interval: 1d
+    includePrePost: false
+    events: div,splits
+  status: 404
+  recorded_at: '2026-11-07T19:56:08Z'
