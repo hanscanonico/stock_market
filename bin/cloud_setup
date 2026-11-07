@@ -1,6 +1,6 @@
 #!/bin/bash
 # SessionStart hook: makes a Claude Code cloud session able to run RuboCop and specs like CI does.
-# The sandbox ships Postgres 16 and Ruby 3.3.6; neither 17 nor 3.3.4 is reachable through its proxy.
+# The sandbox ships Postgres 16 and Ruby 3.3.6; neither 17 nor 3.3.13 is reachable through its proxy.
 set -euo pipefail
 
 [ "${CLAUDE_CODE_REMOTE:-}" = "true" ] || exit 0
