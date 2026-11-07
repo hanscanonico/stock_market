@@ -142,6 +142,17 @@ RSpec.describe PriceSources::YahooService do
       end
     end
 
+    context "with a 404 whose Yahoo reason isn't no data" do
+      before do
+        body = { chart: { result: nil, error: { code: "Not Found", description: "Service temporarily down" } } }
+        http.answer("AAPL", status: 404, body: body.to_json)
+      end
+
+      it "raises FetchError rather than declaring the symbol dead" do
+        expect { source.fetch(symbol: "AAPL", since: nil) }.to raise_error(PriceSources::FetchError, "AAPL: Yahoo answered 404")
+      end
+    end
+
     context "with a 404 whose chart is text" do
       before { http.answer("AAPL", status: 404, body: '{"chart":"Not Found"}') }
 

@@ -33,7 +33,7 @@ module PriceSources
     FIELDS = Assets::SyncService::NUMERIC_FIELDS
     EXACT_FIELDS = (FIELDS - PRICE_FIELDS).freeze
     SCALE = Assets::SyncService::PRICE_SCALE
-    # Relative. Yahoo's request-to-request jitter measured under 1e-6 (2026-11-07).
+    # Relative. Yahoo's request-to-request jitter measured up to a few parts per million (2026-11-07).
     DRIFT_LIMIT = 1e-5
 
     def self.configured_symbols

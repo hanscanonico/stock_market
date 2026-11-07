@@ -56,10 +56,11 @@ yfinance. COMPARISON_RESULTS
 
 ## Consequences
 
-- Yahoo's adjusted closes for dividend payers move by a few float32 steps from one request to the next,
-  whichever client asks: two yfinance runs seconds apart differ at the fourth decimal on hundreds of old
-  bars per symbol. A second fetch can't match stored bars exactly. `Assets::SyncService` treats prices
-  within one unit of the fourth decimal as equal, so the 30-day re-read doesn't read this as a revision.
+- Yahoo's adjusted closes for dividend payers move by up to a few parts per million from one request to
+  the next, whichever client asks: two yfinance runs seconds apart differ at the fourth decimal on hundreds
+  of old bars per symbol, and the live comparison saw 0.0004 on DIA. A second fetch can't match stored bars exactly.
+  `Assets::SyncService` treats closes within one unit of the fourth decimal as equal, which absorbs most of
+  it; a re-read bar that moves further reads as a revision and refetches the full history, as under yfinance.
 - Native code runs in the job workers. If it crashes one, Solid Queue starts a replacement and fails that
   worker's claimed jobs with `ProcessExitError`: the asset never reports, the run shows as stalled, and
   the stalled-run alert fires. The image loads the library at build time, so a library that won't load

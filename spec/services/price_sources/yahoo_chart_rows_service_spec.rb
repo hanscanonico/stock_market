@@ -107,6 +107,23 @@ RSpec.describe PriceSources::YahooChartRowsService do
           .to eq([[Date.new(2026, 11, 5), 100.0, 1000], [Date.new(2026, 11, 6), 101.5, 1200]])
       end
 
+      it "moves a bar stamped at 23:00 in the exchange's zone to the next day" do
+        rows = described_class.call(chart([bar(Time.utc(2026, 11, 4, 14, 30), 100.0), bar(Time.utc(2026, 11, 6, 4), 101.0)]),
+                                    now: saturday)
+        expect(rows.pluck(:date)).to eq([Date.new(2026, 11, 4), Date.new(2026, 11, 6)])
+      end
+
+      it "leaves out a bar stamped at the end of the request" do
+        rows = described_class.call(chart([bar(Time.utc(2026, 11, 6, 14, 30), 101.0), bar(saturday, 102.0)]), now: saturday)
+        expect(rows.map { |row| row.values_at(:date, :close) }).to eq([[Date.new(2026, 11, 6), 101.0]])
+      end
+
+      it "drops a dividend dated before the first bar" do
+        rows = described_class.call(chart([bar(Time.utc(2026, 11, 5, 14, 30), 100.0), bar(Time.utc(2026, 11, 6, 14, 30), 101.0)],
+                                          dividends: { Time.utc(2026, 11, 3, 13, 30) => 0.5 }), now: saturday)
+        expect(rows.pluck(:dividends)).to eq([0.0, 0.0])
+      end
+
       it "gives a dividend past the last bar a row of its own, without prices" do
         rows = described_class.call(chart([bar(Time.utc(2026, 11, 5, 14, 30), 100.0)],
                                           dividends: { Time.utc(2026, 11, 6, 13, 30) => 0.5 }), now: saturday)
