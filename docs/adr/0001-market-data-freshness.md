@@ -51,7 +51,7 @@ beyond `assets.last_synced_at`. Three consequences followed:
 
 An empty result proves nothing: by default yfinance turns an outage into an empty
 frame. `asset_data.py` asks it to raise and exits 3 (no data) only on proof, checked
-on 0.2.65 and 1.7.0 because the Dockerfile leaves yfinance unpinned:
+on 1.7.0, the version `requirements.txt` pins for the image, and on 0.2.65:
 
 | yfinance raises | Seen on | Outcome |
 |---|---|---|

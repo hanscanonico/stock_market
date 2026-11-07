@@ -102,7 +102,7 @@ end
 - Never use "when" in `it` descriptions — move the condition into a wrapping `context` block instead (RSpec/NoWhenInIt)
 
 ## Domain Notes
-- Asset data fetched via Python scripts (`venv/bin/python`)
+- Asset data fetched via Python scripts (`venv/bin/python`); the image installs exactly `requirements.txt` (yfinance pinned, Python 3.11). Change a pin deliberately: `uv pip compile --python-version 3.11 --python-platform x86_64-unknown-linux-gnu`, then run `test_asset_data.py` on the new set
 - Asset categories: `stock`, `index`, `crypto`, `foreign_exchange`, `commodity`, `bond`, `interest_rate`, `etf`
 - Symbol data lives in `config/symbols/<category>.yml`, loaded at boot via the thin loader modules in `app/models/concerns/symbols_names/` (e.g. `SymbolsNames::StockNames`)
 - Stored bars follow Yahoo: read `docs/adr/0009-stored-bars-follow-the-source.md` before changing `Assets::SyncService` or `asset_data.py`. A symbol Yahoo stops quoting moves to its successor through `config/symbols/successors.yml` plus a data migration; `bin/rails data:refresh_history` re-fetches every asset's full history
