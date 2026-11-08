@@ -166,6 +166,18 @@ GEM
     ffi (1.17.4-x86_64-darwin)
     ffi (1.17.4-x86_64-linux-gnu)
     ffi (1.17.4-x86_64-linux-musl)
+    flipper (1.4.2)
+      concurrent-ruby (< 2)
+    flipper-active_record (1.4.2)
+      activerecord (>= 4.2, < 9)
+      flipper (~> 1.4.2)
+    flipper-ui (1.4.2)
+      erubi (>= 1.0.0, < 2.0.0)
+      flipper (~> 1.4.2)
+      rack (>= 1.4, < 4)
+      rack-protection (>= 1.5.3, < 5.0.0)
+      rack-session (>= 1.0.2, < 3.0.0)
+      sanitize (< 8)
     fugit (1.13.0)
       et-orbi (~> 1.4)
       raabro (~> 1.4)
@@ -290,6 +302,10 @@ GEM
     rack (3.2.8)
     rack-attack (6.8.0)
       rack (>= 1.0, < 4)
+    rack-protection (4.2.1)
+      base64 (>= 0.1.0)
+      logger (>= 1.6.0)
+      rack (>= 3.0.0, < 4)
     rack-session (2.1.2)
       base64 (>= 0.1.0)
       rack (>= 3.0.0)
@@ -402,6 +418,9 @@ GEM
       rbs (>= 3, < 5)
     ruby-progressbar (1.13.0)
     rubyzip (3.7.0)
+    sanitize (7.0.1)
+      crass (~> 1.0.8)
+      nokogiri (>= 1.16.8)
     securerandom (0.4.1)
     selenium-webdriver (4.52.0)
       base64 (~> 0.2)
@@ -509,6 +528,9 @@ DEPENDENCIES
   ethon-impersonate
   factory_bot_rails
   faker
+  flipper (~> 1.4)
+  flipper-active_record (~> 1.4)
+  flipper-ui (~> 1.4)
   importmap-rails
   jbuilder
   letter_opener

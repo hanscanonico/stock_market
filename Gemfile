@@ -110,3 +110,8 @@ gem "anthropic"
 
 # Chrome-impersonating libcurl for Yahoo's chart endpoint; loaded only when a fetch runs (ADR 0010)
 gem "ethon-impersonate", require: false
+
+# Feature flags, stored in Postgres and set from /admin/flipper (ADR 0011)
+gem "flipper", "~> 1.4"
+gem "flipper-active_record", "~> 1.4"
+gem "flipper-ui", "~> 1.4"

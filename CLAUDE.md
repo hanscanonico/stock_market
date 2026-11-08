@@ -78,6 +78,10 @@ end
 - **Named lanes** (`config/queue.yml`): route every job with `queue_as` — `critical` (money/time-sensitive: Stripe webhooks, Arena round opening, plus the `QueueLagWatchdogJob` that alerts when another lane stops draining), `notifications` (user-facing email), `arena` (heavy daily orchestration), `imports` (slow Python market-data I/O), `maintenance` (housekeeping), or `default`. A dedicated worker pool serves `critical` alone; a bulk pool serves the rest, so the import fan-out and notifications can never delay critical work (see `docs/adr/0001-market-data-freshness.md`)
 - In development, jobs run inline via `:async` adapter — no separate process needed
 
+## Feature flags
+- **Flipper** (`docs/adr/0011-feature-flags.md`): check with `Flipper.enabled?(:feature, Flipper::Actor.new(key))`, switch at `/admin/flipper` (admins only). The UI has no button to create features: add the one your code reads in a migration
+- Specs run on Flipper's memory adapter, emptied before each example: enable what a spec needs with `Flipper.enable` or `Flipper.enable_percentage_of_actors`
+
 ## Production (self-hosted, Docker Compose)
 - **App**: `https://vantage-ledger.com`, served from a home mini PC via Cloudflare Tunnel (no open ports; `cloudflared` runs in the compose stack)
 - **Stack**: `docker-compose.yml` at repo root — `app` (existing Dockerfile, Puma on 8080 with `SOLID_QUEUE_IN_PUMA=1`), `db` (postgres:17, four databases: primary + `_cache`/`_queue`/`_cable`, created by `deploy/initdb/create_databases.sql`), `cloudflared`

@@ -18,6 +18,10 @@
 - **Revision**: a re-read bar whose close no longer matches the stored one. Splits and dividends revise every earlier bar, so a revision makes the sync replace the asset's full history. See ADR-0009.
 - **Successor**: the symbol Yahoo quotes an instrument under once its old symbol stops working, listed in `config/symbols/successors.yml`.
 
+## Operations
+
+- **Feature flag**: a Flipper feature, switched at `/admin/flipper`. A percentage of actors covers a stable share of keys, such as asset symbols, and raising it keeps the keys it already covered. See ADR-0011.
+
 ## Growth
 
 - **Funnel event**: one of the six steps a user takes from signup to subscription, sent to PostHog by the server through `Funnel::TrackService`, and only with their consent. See ADR-0008.
