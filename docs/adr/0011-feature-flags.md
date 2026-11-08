@@ -17,13 +17,16 @@ without a deploy, and turns a bad rollout off.
   import must not depend on an analytics service.
 - **Changed at `/admin/flipper`**, Flipper's UI, linked from the admin tabs. Devise's `authenticate`
   route lets only admins in: anyone else signed in gets a 404, a signed-out visitor the sign-in page.
-  The UI can't create features, since code adds the ones it reads by migration, and it asks for the
-  feature's name before enabling one for everyone.
+  The UI shows no way to create a feature, since code adds the ones it reads by migration (a gate change
+  posted for an unknown name still adds it), and it asks for the feature's name before enabling one for
+  everyone.
 - **A percentage of actors** covers a stable share of keys, such as asset symbols: a key is in while the
   CRC32 of the feature's name and the key falls below the percentage. The same keys stay in across
   processes and deploys, and raising the percentage keeps every key it already covered.
 - **Nothing leaves the app.** Flipper Cloud and its telemetry load only with a `FLIPPER_CLOUD_TOKEN`,
-  which we don't set, and the UI's version check, a browser fetch to flippercloud.io, is off.
+  which we don't set, and the UI's version check, a browser fetch to flippercloud.io, is off. The one
+  exit left is the unlinked `/admin/flipper/settings` page, whose "Migrate to Flipper Cloud" button posts
+  every flag to flippercloud.io: never press it.
 - **Requests don't preload flags**, since only jobs read them. Specs run on Flipper's memory adapter,
   emptied before each example, so a spec enables what it needs with `Flipper.enable`.
 

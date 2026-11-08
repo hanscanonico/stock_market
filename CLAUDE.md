@@ -79,7 +79,7 @@ end
 - In development, jobs run inline via `:async` adapter — no separate process needed
 
 ## Feature flags
-- **Flipper** (`docs/adr/0011-feature-flags.md`): check with `Flipper.enabled?(:feature, Flipper::Actor.new(key))`, switch at `/admin/flipper` (admins only). The UI can't create features: add the one your code reads in a migration
+- **Flipper** (`docs/adr/0011-feature-flags.md`): check with `Flipper.enabled?(:feature, Flipper::Actor.new(key))`, switch at `/admin/flipper` (admins only). The UI has no button to create features: add the one your code reads in a migration
 - Specs run on Flipper's memory adapter, emptied before each example: enable what a spec needs with `Flipper.enable` or `Flipper.enable_percentage_of_actors`
 
 ## Production (self-hosted, Docker Compose)

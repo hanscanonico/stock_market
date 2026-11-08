@@ -16,6 +16,13 @@ RSpec.describe "Flipper UI", type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("example_flag")
     end
+
+    it "refuses a change that carries no authenticity token" do
+      post "#{features_path}/example_flag/boolean", params: { action: "Enable" }
+
+      expect(response).to have_http_status(:forbidden)
+      expect(Flipper.enabled?(:example_flag)).to be(false)
+    end
   end
 
   context "with a user who isn't an admin" do
@@ -40,6 +47,13 @@ RSpec.describe "Flipper UI", type: :request do
       get features_path
 
       expect(response).to redirect_to(Rails.application.routes.url_helpers.new_user_session_path)
+    end
+
+    it "can't switch a feature on" do
+      post "#{features_path}/example_flag/boolean", params: { action: "Enable" }
+
+      expect(response).to redirect_to(Rails.application.routes.url_helpers.new_user_session_path)
+      expect(Flipper.enabled?(:example_flag)).to be(false)
     end
   end
 end
