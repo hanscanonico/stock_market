@@ -504,6 +504,7 @@ en:
         symbols: "Symbols"
         users: "Users"
         sync_runs: "Sync Runs"
+        feature_flags: "Feature Flags"
     sync_runs:
       index:
         title: "Admin Panel - Sync Runs"

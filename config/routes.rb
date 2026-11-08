@@ -75,6 +75,11 @@ Rails.application.routes.draw do
     root to: "assets#index"
   end
 
+  # Admins only: anyone else signed in gets a 404, a signed-out visitor the sign-in page (ADR 0011).
+  authenticate :user, ->(user) { user.admin? } do
+    mount Flipper::UI.app(Flipper), at: "/admin/flipper", as: :flipper_ui
+  end
+
   get "up" => "rails/health#show", :as => :rails_health_check
   get "sitemap.xml", to: "sitemaps#show", format: false
 

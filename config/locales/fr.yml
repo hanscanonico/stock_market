@@ -548,6 +548,7 @@ fr:
         symbols: "Symboles"
         users: "Utilisateurs"
         sync_runs: "Synchronisations"
+        feature_flags: "Feature flags"
     sync_runs:
       index:
         title: "Panneau Admin - Synchronisations"
