@@ -142,7 +142,7 @@ namespace :data do
     puts ""
     puts "Optional parameters:"
     puts "  DESCRIPTION='Custom description' - Override description"
-    puts "  CATEGORY='stock|index|crypto|foreign_exchange|commodity|interest_rate|bond'"
+    puts "  CATEGORY='stock|index|crypto|foreign_exchange|commodity|interest_rate|etf'"
     puts "    Override category (auto-detected if not provided)"
     puts "  DRY_RUN=true - Preview mode (no actual imports)"
     puts ""

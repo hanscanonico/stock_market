@@ -2,6 +2,28 @@
 
 require "rails_helper"
 
+RSpec.describe "GET /subscription/new", type: :request do
+  before do
+    create_list(:stock, 2)
+    create(:crypto)
+    sign_in create(:user)
+  end
+
+  it "states how many instruments and indicators the app really has" do
+    get new_subscription_path
+
+    expect(response.body).to include("Full price history on 3 instruments")
+    expect(response.body).to include("48 technical chart indicators")
+  end
+
+  it "states them in French on the French page" do
+    get new_subscription_path(locale: "fr")
+
+    expect(response.body).to include("Historique complet des prix sur 3 instruments")
+    expect(response.body).to include("48 indicateurs techniques")
+  end
+end
+
 RSpec.describe "POST /subscription", type: :request do
   describe "#create" do
     context "when user has no stripe_customer_id" do

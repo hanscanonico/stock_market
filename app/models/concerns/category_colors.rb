@@ -7,7 +7,6 @@ module CategoryColors
   PURPLE = "#9b59b6"
   AMBER  = "#e67e22"
   TEAL   = "#1abc9c"
-  RED    = "#e74c3c"
   SLATE  = "#34495e"
   GRAY   = "#95a5a6"
 
@@ -18,7 +17,6 @@ module CategoryColors
     "foreign_exchange" => PURPLE,
     "commodity" => AMBER,
     "interest_rate" => TEAL,
-    "bond" => RED,
     "etf" => SLATE
   }.freeze
 

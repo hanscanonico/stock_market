@@ -4,7 +4,7 @@ class Asset < ApplicationRecord
   include SymbolsNames
   include Assets::Searchable
 
-  CATEGORIES = %w[stock crypto index foreign_exchange commodity interest_rate bond etf].freeze
+  CATEGORIES = %w[stock crypto index foreign_exchange commodity interest_rate etf].freeze
   STALE_AFTER_DAYS = 10
 
   NAMES_MODULES = {
@@ -14,13 +14,12 @@ class Asset < ApplicationRecord
     crypto: SymbolsNames::CryptoNames,
     commodity: SymbolsNames::CommodityNames,
     interest_rate: SymbolsNames::InterestRateNames,
-    bond: SymbolsNames::BondNames,
     etf: SymbolsNames::EtfNames
   }.freeze
 
   delegated_type :assetable,
                  types: %w[Assets::Stock Assets::Crypto Assets::Index Assets::ForeignExchange
-                           Assets::Commodity Assets::InterestRate Assets::Bond Assets::Etf],
+                           Assets::Commodity Assets::InterestRate Assets::Etf],
                  dependent: :destroy
 
   has_many :asset_values, class_name: "Assets::Value", dependent: :destroy
@@ -96,7 +95,7 @@ class Asset < ApplicationRecord
 
     def asset_classes
       [Assets::Stock, Assets::Crypto, Assets::Index, Assets::ForeignExchange,
-       Assets::Commodity, Assets::InterestRate, Assets::Bond, Assets::Etf]
+       Assets::Commodity, Assets::InterestRate, Assets::Etf]
     end
 
     def categories

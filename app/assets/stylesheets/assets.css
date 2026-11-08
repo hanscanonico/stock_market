@@ -1645,7 +1645,6 @@ button.category-pill {
 .badge-foreign_exchange::before { background: var(--info); }
 .badge-commodity::before        { background: var(--category-commodity); }
 .badge-interest_rate::before    { background: var(--ink-muted); }
-.badge-bond::before             { background: var(--ink-faint); }
 .badge-etf::before              { background: var(--accent-hover); }
 
 .asset-about,

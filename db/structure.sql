@@ -497,36 +497,6 @@ ALTER SEQUENCE public.assets_id_seq OWNED BY public.assets.id;
 
 
 --
--- Name: bonds; Type: TABLE; Schema: public; Owner: -
---
-
-CREATE TABLE public.bonds (
-    id bigint NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
-);
-
-
---
--- Name: bonds_id_seq; Type: SEQUENCE; Schema: public; Owner: -
---
-
-CREATE SEQUENCE public.bonds_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
---
--- Name: bonds_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
---
-
-ALTER SEQUENCE public.bonds_id_seq OWNED BY public.bonds.id;
-
-
---
 -- Name: commodities; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1309,13 +1279,6 @@ ALTER TABLE ONLY public.assets ALTER COLUMN id SET DEFAULT nextval('public.asset
 
 
 --
--- Name: bonds id; Type: DEFAULT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.bonds ALTER COLUMN id SET DEFAULT nextval('public.bonds_id_seq'::regclass);
-
-
---
 -- Name: commodities id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1557,14 +1520,6 @@ ALTER TABLE ONLY public.asset_values
 
 ALTER TABLE ONLY public.assets
     ADD CONSTRAINT assets_pkey PRIMARY KEY (id);
-
-
---
--- Name: bonds bonds_pkey; Type: CONSTRAINT; Schema: public; Owner: -
---
-
-ALTER TABLE ONLY public.bonds
-    ADD CONSTRAINT bonds_pkey PRIMARY KEY (id);
 
 
 --
@@ -2375,6 +2330,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261108170000'),
 ('20261108000003'),
 ('20261108000002'),
 ('20261108000001'),

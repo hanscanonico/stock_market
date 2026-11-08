@@ -17,8 +17,7 @@ module Arena
       "index" => Fees.new(commission_bps: 0, slippage_bps: 5),
       "crypto" => Fees.new(commission_bps: 25, slippage_bps: 20),
       "foreign_exchange" => Fees.new(commission_bps: 0, slippage_bps: 10),
-      "commodity" => Fees.new(commission_bps: 5, slippage_bps: 10),
-      "bond" => Fees.new(commission_bps: 5, slippage_bps: 10)
+      "commodity" => Fees.new(commission_bps: 5, slippage_bps: 10)
     }.freeze
 
     DEFAULT = Fees.new(commission_bps: 10, slippage_bps: 10)

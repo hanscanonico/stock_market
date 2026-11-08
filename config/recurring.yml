@@ -34,13 +34,6 @@ production:
         category: "commodity"
         only_synced: false
     schedule: "0 4 * * *"
-  daily_asset_update_bond:
-    class: DailyAssetUpdateJob
-    args:
-      - locale: "fr"
-        category: "bond"
-        only_synced: false
-    schedule: "30 4 * * *"
   daily_asset_update_etf:
     class: DailyAssetUpdateJob
     args:

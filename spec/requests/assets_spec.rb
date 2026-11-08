@@ -23,6 +23,13 @@ RSpec.describe "Assets", type: :request do
   end
 
   describe "GET /instruments" do
+    it "offers one category tab per asset category, and none for bonds" do
+      get instruments_path
+
+      tabs = Nokogiri::HTML(response.body).css(".category-pills a").map { |a| a.text.strip }
+      expect(tabs).to eq(%w[All Stocks Crypto Indices Forex Commodities Rates ETFs])
+    end
+
     it "counts every search match, not just the first page" do
       30.times { |n| create(:stock, name: "Zeta Holdings #{n}") }
 

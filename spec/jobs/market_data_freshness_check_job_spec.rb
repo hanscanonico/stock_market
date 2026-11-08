@@ -32,12 +32,12 @@ RSpec.describe MarketDataFreshnessCheckJob do
   end
 
   it "alerts on a category whose last completed scheduled run is older than the freshness window" do
-    complete_every_category(except: %w[bond])
-    create(:asset_sync_run, :completed, category: "bond", finished_at: 27.hours.ago)
+    complete_every_category(except: %w[interest_rate])
+    create(:asset_sync_run, :completed, category: "interest_rate", finished_at: 27.hours.ago)
 
     described_class.perform_now
 
-    expect_alert("no completed scheduled run in 26 hours for bond")
+    expect_alert("no completed scheduled run in 26 hours for interest_rate")
   end
 
   it "counts a category synced only by an admin run as missing" do
@@ -108,14 +108,14 @@ RSpec.describe MarketDataFreshnessCheckJob do
   end
 
   it "combines every condition that holds into one alert" do
-    complete_every_category(except: %w[bond commodity])
-    stalled = create(:asset_sync_run, :stalled, category: "bond")
+    complete_every_category(except: %w[interest_rate commodity])
+    stalled = create(:asset_sync_run, :stalled, category: "interest_rate")
     failing = create(:asset_sync_run, :completed, category: "crypto", total_count: 4, failed_count: 2,
                                                   finished_at: 1.hour.ago)
 
     described_class.perform_now
 
-    expect_alert("stalled runs ##{stalled.id} (bond); no completed scheduled run in 26 hours for commodity, bond; " \
+    expect_alert("stalled runs ##{stalled.id} (interest_rate); no completed scheduled run in 26 hours for commodity, interest_rate; " \
                  "failing runs ##{failing.id} (crypto, 50% failed)")
   end
 
@@ -147,7 +147,7 @@ RSpec.describe MarketDataFreshnessCheckJob do
     end
 
     it "stays quiet for runs still inside the 02:00-06:00 import window" do
-      schedule = %w[stock crypto index foreign_exchange commodity bond etf interest_rate]
+      schedule = %w[stock crypto index foreign_exchange commodity etf interest_rate]
       tonight = Time.zone.today.beginning_of_day + 2.hours
       schedule.each_with_index do |category, slot|
         started_at = tonight - 1.day + (30 * slot).minutes

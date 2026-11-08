@@ -1,12 +1,12 @@
 fr:
   seo:
-    default_description: "Suivez les actions, crypto, forex, matières premières et obligations. Simulez vos stratégies d'investissement avec VantageLedger."
+    default_description: "Suivez les actions, ETF, crypto, forex, matières premières et taux d'intérêt. Simulez vos stratégies d'investissement avec VantageLedger."
     homepage:
       title: "Alertes e-mail et screener pour les marchés financiers"
       description: "Recevez un e-mail quand une action remplit vos conditions : RSI, MACD, moyennes mobiles et plus. Alertes et screener sur les cours de clôture quotidiens."
     instruments:
       title: "Instruments financiers"
-      description: "Parcourez actions, crypto, indices, forex, matières premières et obligations avec des cours mis à jour chaque jour."
+      description: "Parcourez actions, ETF, crypto, indices, forex, matières premières et taux d'intérêt avec des cours mis à jour chaque jour."
     asset:
       title: "%{name} (%{symbol}) - Prix et graphique"
       description: "%{name} (%{symbol}) graphique des prix, données historiques et statistiques."
@@ -19,7 +19,6 @@ fr:
       index: "%{name} (%{symbol}) — suivez cet indice boursier avec l'historique des cours et les graphiques de performance."
       foreign_exchange: "%{name} (%{symbol}) — taux de change quotidien, graphique historique et statistiques pour cette paire de devises."
       commodity: "%{name} (%{symbol}) — cours quotidien, graphique historique et données de marché pour cette matière première."
-      bond: "%{name} (%{symbol}) — rendement, historique et graphique de performance pour cette obligation."
       interest_rate: "%{name} (%{symbol}) — taux mis à jour chaque jour, historique et graphique d'évolution pour ce taux d'intérêt."
       etf: "%{name} (%{symbol}) — cours de clôture, performance historique et données pour cet ETF."
     simulation_intro: "Simulez une stratégie d'investissement programmé (DCA) sur n'importe quel actif. Saisissez votre montant mensuel et la période souhaitée pour visualiser la croissance potentielle sur la base de données historiques réelles."
@@ -127,8 +126,12 @@ fr:
       free:
         name: "Gratuit"
         features:
-          instruments: "Historique complet des prix sur plus de 2 300 instruments"
-          indicators: "Plus de 40 indicateurs techniques"
+          instruments:
+            one: "Historique complet des prix sur %{count} instrument"
+            other: "Historique complet des prix sur %{count} instruments"
+          indicators:
+            one: "%{count} indicateur technique"
+            other: "%{count} indicateurs techniques"
           simulations: "Simulations d'investissement illimitées"
           watchlist: "Liste de suivi personnelle"
           alerts:
@@ -162,7 +165,6 @@ fr:
     foreign_exchange: "Forex"
     commodity: "Matières premières"
     interest_rate: "Taux"
-    bond: "Obligations"
     etf: "ETFs"
     all: "Tous"
 

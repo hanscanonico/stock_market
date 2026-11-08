@@ -11,7 +11,6 @@ RSpec.describe Asset, type: :model do
       expect(Asset.model_class_for_category("foreign_exchange")).to eq(Assets::ForeignExchange)
       expect(Asset.model_class_for_category("commodity")).to eq(Assets::Commodity)
       expect(Asset.model_class_for_category("interest_rate")).to eq(Assets::InterestRate)
-      expect(Asset.model_class_for_category("bond")).to eq(Assets::Bond)
       expect(Asset.model_class_for_category("etf")).to eq(Assets::Etf)
     end
 
@@ -21,16 +20,22 @@ RSpec.describe Asset, type: :model do
   end
 
   describe ".categories" do
-    it "returns all 8 category names" do
+    it "returns every category name" do
       expect(Asset.categories).to match_array(Asset::CATEGORIES)
+    end
+
+    it "gives every category at least one symbol of its own, so no category tab is empty" do
+      owned = Asset.all_defined_symbols.map { |entry| Asset.category_for_symbol(entry[:symbol]) }.uniq
+
+      expect(owned).to match_array(Asset::CATEGORIES)
     end
   end
 
   describe ".asset_classes" do
-    it "returns all 8 asset classes" do
+    it "returns one asset class per category" do
       expect(Asset.asset_classes).to match_array(
         [Assets::Stock, Assets::Crypto, Assets::Index, Assets::ForeignExchange,
-         Assets::Commodity, Assets::InterestRate, Assets::Bond, Assets::Etf]
+         Assets::Commodity, Assets::InterestRate, Assets::Etf]
       )
     end
   end
@@ -152,7 +157,7 @@ RSpec.describe Asset, type: :model do
         "Assets::Stock" => "stock", "Assets::Crypto" => "crypto",
         "Assets::Index" => "index", "Assets::ForeignExchange" => "foreign_exchange",
         "Assets::Commodity" => "commodity", "Assets::InterestRate" => "interest_rate",
-        "Assets::Bond" => "bond", "Assets::Etf" => "etf"
+        "Assets::Etf" => "etf"
       }.each do |type, expected|
         asset = build(:asset, assetable_type: type)
         expect(asset.category).to eq(expected)
