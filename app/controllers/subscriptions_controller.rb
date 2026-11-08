@@ -11,6 +11,8 @@ class SubscriptionsController < ApplicationController
     return redirect_to root_path, alert: t("subscriptions.already_pro") if current_user.pro?
 
     track_paywall_view
+    @instrument_count = Asset.count
+    @indicator_count = IndicatorConfig::REGISTRY.size
     @free_alert_limit = IndicatorAlert::FREE_ALERT_LIMIT
     @free_screener_limit = Ability::FREE_SCREENER_DAILY_LIMIT
     @free_saved_screener_limit = SavedScreener::FREE_LIMIT

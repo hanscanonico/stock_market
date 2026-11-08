@@ -3,13 +3,13 @@ en:
     formats:
       session: "%b %-d, %Y"
   seo:
-    default_description: "Track stocks, crypto, forex, commodities and bonds. Simulate investment strategies with VantageLedger."
+    default_description: "Track stocks, ETFs, crypto, forex, commodities and interest rates. Simulate investment strategies with VantageLedger."
     homepage:
       title: "Email alerts and screens for US stocks"
       description: "Get an email when a US stock meets your conditions: RSI, MACD, moving averages and more. Alerts and screens on daily closing prices."
     instruments:
       title: "Financial Instruments"
-      description: "Browse stocks, crypto, indices, forex, commodities, bonds with prices updated daily."
+      description: "Browse stocks, ETFs, crypto, indices, forex, commodities and interest rates with prices updated daily."
     asset:
       title: "%{name} (%{symbol}) - Price & Chart"
       description: "%{name} (%{symbol}) price chart, historical data, and statistics."
@@ -22,7 +22,6 @@ en:
       index: "%{name} (%{symbol}) — track this market index with historical data and performance charts."
       foreign_exchange: "%{name} (%{symbol}) — daily exchange rate, historical chart, and statistics for this currency pair."
       commodity: "%{name} (%{symbol}) — daily price, historical chart, and market data for this commodity."
-      bond: "%{name} (%{symbol}) — yield, historical data, and performance chart for this bond."
       interest_rate: "%{name} (%{symbol}) — rate updated daily, historical trend, and chart for this interest rate."
       etf: "%{name} (%{symbol}) — end-of-day price, historical performance, and data for this ETF."
     simulation_intro: "Simulate a dollar-cost averaging (DCA) strategy on any asset. Enter your monthly amount and period to see projected growth based on real historical data."
@@ -84,8 +83,12 @@ en:
       free:
         name: "Free"
         features:
-          instruments: "Full price history on 2,300+ instruments"
-          indicators: "40+ technical chart indicators"
+          instruments:
+            one: "Full price history on %{count} instrument"
+            other: "Full price history on %{count} instruments"
+          indicators:
+            one: "%{count} technical chart indicator"
+            other: "%{count} technical chart indicators"
           simulations: "Unlimited investment simulations"
           watchlist: "Personal watchlist"
           alerts:
@@ -119,7 +122,6 @@ en:
     foreign_exchange: "Forex"
     commodity: "Commodities"
     interest_rate: "Rates"
-    bond: "Bonds"
     etf: "ETFs"
     all: "All"
 

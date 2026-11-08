@@ -42,11 +42,6 @@ RSpec.describe SymbolsNames do
       it "returns 'interest_rate' for known interest rate symbols" do
         expect(dummy_class.category_for_symbol("^TNX")).to eq("interest_rate")
         expect(dummy_class.category_for_symbol("^IRX")).to eq("interest_rate")
-      end
-
-      it "returns 'bond' for known bond symbols" do
-        # Treasury yields are rates, not bonds; category_for_symbol checks interest_rate before bond.
-        expect(dummy_class.category_for_symbol("^TNX")).to eq("interest_rate")
         expect(dummy_class.category_for_symbol("^TYX")).to eq("interest_rate")
       end
 
@@ -115,7 +110,7 @@ RSpec.describe SymbolsNames do
 
       expect(result).to be_a(Hash)
       expect(result.keys).to contain_exactly(
-        :stock, :index, :foreign_exchange, :crypto, :commodity, :interest_rate, :bond, :etf
+        :stock, :index, :foreign_exchange, :crypto, :commodity, :interest_rate, :etf
       )
     end
 
@@ -181,11 +176,6 @@ RSpec.describe SymbolsNames do
     it "defines InterestRateNames::NAMES" do
       expect(SymbolsNames::InterestRateNames::NAMES).to be_a(Hash)
       expect(SymbolsNames::InterestRateNames::NAMES["^TNX"]).to eq({ name: "US 10 Year Treasury", currency: "USD" })
-    end
-
-    it "defines BondNames::NAMES" do
-      expect(SymbolsNames::BondNames::NAMES).to be_a(Hash)
-      expect(SymbolsNames::BondNames::NAMES["^TNX"]).to eq({ name: "US 10 Year Treasury Bond", currency: "USD" })
     end
 
     it "defines EtfNames::NAMES" do

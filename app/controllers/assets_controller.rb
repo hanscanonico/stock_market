@@ -20,6 +20,8 @@ class AssetsController < ApplicationController
   end
 
   def index
+    return redirect_to_full_listing if unknown_category?
+
     @search_query = index_params[:search]
     @selected_category = index_params[:category] || "all"
     @categories = Asset::CATEGORIES
@@ -79,6 +81,15 @@ class AssetsController < ApplicationController
 
   def index_params
     params.permit(:search, :category)
+  end
+
+  def unknown_category?
+    category = index_params[:category]
+    category.present? && Asset::CATEGORIES.exclude?(category) && category != "all"
+  end
+
+  def redirect_to_full_listing
+    redirect_to instruments_path(index_params.except(:category)), status: :moved_permanently
   end
 
   def show_params

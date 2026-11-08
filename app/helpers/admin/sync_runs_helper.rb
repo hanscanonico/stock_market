@@ -16,7 +16,7 @@ module Admin
 
     def sync_run_scope_label(run)
       category = if run.category.present?
-                   t("categories.#{run.category}")
+                   category_display_name(run.category)
                  else
                    t("admin.sync_runs.index.all_categories")
                  end

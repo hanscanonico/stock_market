@@ -26,7 +26,6 @@ module SymbolsNames
         crypto: CryptoNames::NAMES.keys,
         commodity: CommodityNames::NAMES.keys,
         interest_rate: InterestRateNames::NAMES.keys,
-        bond: BondNames::NAMES.keys,
         etf: EtfNames::NAMES.keys
       }
     end
@@ -56,7 +55,6 @@ module SymbolsNames
         ["crypto", CryptoNames::NAMES],
         ["commodity", CommodityNames::NAMES],
         ["interest_rate", InterestRateNames::NAMES],
-        ["bond", BondNames::NAMES],
         ["stock", StockNames::NAMES]
       ]
     end
@@ -84,8 +82,7 @@ module SymbolsNames
         ForeignExchangeNames::NAMES[symbol] ||
         CryptoNames::NAMES[symbol] ||
         CommodityNames::NAMES[symbol] ||
-        InterestRateNames::NAMES[symbol] ||
-        BondNames::NAMES[symbol]
+        InterestRateNames::NAMES[symbol]
     end
   end
 end

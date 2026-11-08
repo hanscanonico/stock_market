@@ -19,6 +19,5 @@ FactoryBot.define do
   end
   factory :assets_commodity, class: "Assets::Commodity"
   factory :assets_interest_rate, class: "Assets::InterestRate"
-  factory :assets_bond, class: "Assets::Bond"
   factory :assets_etf, class: "Assets::Etf"
 end
