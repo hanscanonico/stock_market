@@ -50,8 +50,8 @@ cookie or crumb.
 - **Rollout.** `PriceSources::RolloutService`, the sync's price source, sends each symbol the
   `yahoo_ruby_client` feature covers to this adapter and every other one to yfinance. A percentage of
   actors keyed by symbol keeps each symbol on one source from night to night, and a raised share keeps
-  the symbols it already covered. It started at 20%, 160 of the 765 configured symbols, every category
-  included. Each sync attempt records the source that served it, and the hourly freshness check also
+  the symbols it already covered. It started at 20%, 159 of the 761 symbols, every category included
+  (bond and interest_rate through ^IRX, which both list). Each sync attempt records the source that served it, and the hourly freshness check also
   alerts on a source whose attempts in the last day's scheduled runs failed more than 20%: a broken
   client serving a fifth of the assets would otherwise stay under every run's threshold.
 

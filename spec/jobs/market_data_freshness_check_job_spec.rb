@@ -93,6 +93,18 @@ RSpec.describe MarketDataFreshnessCheckJob do
 
       expect(Sentry).not_to have_received(:capture_message)
     end
+
+    it "leaves out runs still going or completed before the lookback" do
+      complete_every_category
+      [create(:asset_sync_run, category: "stock"),
+       create(:asset_sync_run, :completed, category: "stock", finished_at: 25.hours.ago)].each do |run|
+        create(:asset_sync_attempt, :failed, run: run, price_source: "yahoo")
+      end
+
+      described_class.perform_now
+
+      expect(Sentry).not_to have_received(:capture_message)
+    end
   end
 
   it "combines every condition that holds into one alert" do
