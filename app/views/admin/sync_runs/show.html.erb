@@ -31,6 +31,13 @@
         <div class="text-xs text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.table.failures") %></div>
         <span class="<%= "text-error" if @run.failed_count.positive? %>"><%= @run.failed_count %></span>
       </div>
+      <% @source_tallies.each do |source, tally| %>
+        <div id="price_source_<%= source %>">
+          <div class="text-xs text-muted uppercase tracking-wide"><%= t("admin.sync_runs.show.price_source", source: source) %></div>
+          <%= tally[:total] %>,
+          <span class="<%= "text-error" if tally[:failed].positive? %>"><%= t("admin.sync_runs.show.failed", count: tally[:failed]) %></span>
+        </div>
+      <% end %>
     </div>
   </section>
 
@@ -43,6 +50,7 @@
             <tr>
               <th><%= t("admin.sync_runs.show.table.symbol") %></th>
               <th><%= t("admin.sync_runs.show.table.status") %></th>
+              <th><%= t("admin.sync_runs.show.table.source") %></th>
               <th><%= t("admin.sync_runs.show.table.attempts") %></th>
               <th><%= t("admin.sync_runs.show.table.data_through") %></th>
               <th><%= t("admin.sync_runs.show.table.error") %></th>
@@ -53,6 +61,7 @@
               <tr>
                 <td><%= attempt.symbol %></td>
                 <td><span class="badge <%= sync_attempt_status_badge_class(attempt) %>"><%= attempt.status %></span></td>
+                <td><%= attempt.price_source %></td>
                 <td><%= attempt.attempt_number %></td>
                 <td><%= attempt.data_through %></td>
                 <td class="text-error truncate"><%= [attempt.error_class, attempt.error_message].compact.join(": ") %></td>

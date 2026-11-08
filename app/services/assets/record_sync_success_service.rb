@@ -6,17 +6,19 @@ module Assets
     include Callable
     include SyncTelemetry
 
-    def initialize(asset, attempt_number: 1, run_id: nil)
+    def initialize(asset, attempt_number: 1, run_id: nil, price_source: nil)
       @asset = asset
       @attempt_number = attempt_number
       @run_id = run_id
+      @price_source = price_source
     end
 
     def call
       best_effort(@asset.symbol) do
         AssetSyncAttempt.create!(
           asset_sync_run_id: @run_id, asset: @asset, symbol: @asset.symbol, category: @asset.category,
-          status: "succeeded", attempt_number: @attempt_number, data_through: @asset.asset_values.maximum(:date)
+          status: "succeeded", attempt_number: @attempt_number, data_through: @asset.asset_values.maximum(:date),
+          price_source: @price_source
         )
         AssetSyncRun.find(@run_id).record_outcome!(succeeded: true) if @run_id
       end

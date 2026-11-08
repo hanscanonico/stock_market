@@ -5,10 +5,15 @@ module PriceSources
   class InMemory
     attr_reader :requests
 
-    def initialize
+    def initialize(name: "in_memory")
+      @name = name
       @rows = {}
       @errors = {}
       @requests = []
+    end
+
+    def name_for(_symbol)
+      @name
     end
 
     def add_rows(symbol, rows)

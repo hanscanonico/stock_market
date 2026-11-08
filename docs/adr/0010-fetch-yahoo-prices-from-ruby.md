@@ -2,8 +2,8 @@
 
 - Status: Accepted
 - Date: 2026-11-07
-- Takes effect when `Assets::SyncService.price_source` defaults to `PriceSources::YahooService` (STO-99's
-  switch). Until then the sync runs yfinance, and ADR 0001's "Telling no data from an outage" applies.
+- In effect for the symbols the `yahoo_ruby_client` feature covers (ADR 0011), a fifth of them from
+  2026-11-08. The rest still sync through yfinance, under ADR 0001's "Telling no data from an outage".
 
 ## Context
 
@@ -47,6 +47,13 @@ cookie or crumb.
   stays the backstop against a mass misclassification.
 - **Fixtures.** The specs replay Yahoo's answers recorded by `bin/rails yahoo:record_fixtures`, and no
   spec can reach Yahoo.
+- **Rollout.** `PriceSources::RolloutService`, the sync's price source, sends each symbol the
+  `yahoo_ruby_client` feature covers to this adapter and every other one to yfinance. A percentage of
+  actors keyed by symbol keeps each symbol on one source from night to night, and a raised share keeps
+  the symbols it already covered. It started at 20%, 159 of the 761 symbols, every category included
+  (bond and interest_rate through ^IRX, which both list). Each sync attempt records the source that served it, and the hourly freshness check also
+  alerts on a source whose attempts in the last day's scheduled runs failed more than 20%: a broken
+  client serving a fifth of the assets would otherwise stay under every run's threshold.
 
 ## Evidence
 
@@ -75,6 +82,8 @@ yfinance. On 2026-11-07 all 761 symbols came out clean:
 - We take over what yfinance's maintainers handled: Yahoo's endpoint, parameters and bot checks. A
   demanded crumb or a stale fingerprint shows as mass `FetchError`s and trips the freshness alerts.
   Re-record the fixtures after any such change.
-- Python leaves the app and the image after a week of clean nightly runs on this adapter (STO-99).
+- Python leaves the app and the image after a week of clean nightly runs with the feature at 100%
+  (STO-99). Until then, setting it to 0% at `/admin/flipper` sends every symbol back to yfinance on its
+  next sync, without a deploy.
 - Yahoo's terms still bar commercial use. This changes how prices are fetched, not that position, which
   the day-90 data decision settles.

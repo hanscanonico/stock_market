@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Retries Python import failures with backoff and allows one sync per asset across scheduled and admin
+# Retries price-source fetch failures with backoff and allows one sync per asset across scheduled and admin
 # imports (SolidQueue-enforced; a no-op under test/async). See docs/adr/0001-market-data-freshness.md.
 module AssetSyncJob
   extend ActiveSupport::Concern
@@ -37,10 +37,16 @@ module AssetSyncJob
   end
 
   def record_sync_success(asset, run_id: nil)
-    Assets::RecordSyncSuccessService.call(asset, attempt_number: executions, run_id: run_id)
+    Assets::RecordSyncSuccessService.call(asset, attempt_number: executions, run_id: run_id,
+                                                 price_source: price_source_name(asset.symbol))
   end
 
   def record_sync_failure(symbol, category, error, run_id: nil)
-    Assets::RecordSyncFailureService.call(symbol, category, error, attempt_number: executions, run_id: run_id)
+    Assets::RecordSyncFailureService.call(symbol, category, error, attempt_number: executions, run_id: run_id,
+                                                                   price_source: price_source_name(symbol))
+  end
+
+  def price_source_name(symbol)
+    Assets::SyncService.price_source.name_for(symbol)
   end
 end

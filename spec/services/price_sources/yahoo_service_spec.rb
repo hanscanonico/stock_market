@@ -186,4 +186,10 @@ RSpec.describe PriceSources::YahooService do
       expect(AssetSyncJob::CONCURRENCY_DURATION).to be > (2 * PriceSources::ImpersonatedHttpService::TIMEOUT).seconds
     end
   end
+
+  describe "#name_for" do
+    it "names Yahoo for every symbol, as sync attempts record it" do
+      expect(source.name_for("AAPL")).to eq("yahoo")
+    end
+  end
 end

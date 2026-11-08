@@ -106,7 +106,8 @@ end
 - Never use "when" in `it` descriptions — move the condition into a wrapping `context` block instead (RSpec/NoWhenInIt)
 
 ## Domain Notes
-- Asset data fetched via Python scripts (`venv/bin/python`); the image installs exactly `requirements.txt`, the lock compiled from `requirements.in` for the image's Python 3.11: `uv pip compile requirements.in --python-version 3.11 --python-platform x86_64-unknown-linux-gnu --no-header --no-annotate -o requirements.txt`, then run `test_asset_data.py` on the new set
+- Asset data comes from Yahoo through `PriceSources::RolloutService`: the in-app Ruby client (ADR 0010) for the symbols the `yahoo_ruby_client` Flipper feature covers, yfinance for the rest
+- yfinance runs as Python scripts (`venv/bin/python`); the image installs exactly `requirements.txt`, the lock compiled from `requirements.in` for the image's Python 3.11: `uv pip compile requirements.in --python-version 3.11 --python-platform x86_64-unknown-linux-gnu --no-header --no-annotate -o requirements.txt`, then run `test_asset_data.py` on the new set
 - Asset categories: `stock`, `index`, `crypto`, `foreign_exchange`, `commodity`, `bond`, `interest_rate`, `etf`
 - Symbol data lives in `config/symbols/<category>.yml`, loaded at boot via the thin loader modules in `app/models/concerns/symbols_names/` (e.g. `SymbolsNames::StockNames`)
 - Stored bars follow Yahoo: read `docs/adr/0009-stored-bars-follow-the-source.md` before changing `Assets::SyncService` or `asset_data.py`. A symbol Yahoo stops quoting moves to its successor through `config/symbols/successors.yml` plus a data migration; `bin/rails data:refresh_history` re-fetches every asset's full history
