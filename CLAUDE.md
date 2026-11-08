@@ -108,7 +108,7 @@ end
 ## Domain Notes
 - Asset data comes from Yahoo through `PriceSources::RolloutService`: the in-app Ruby client (ADR 0010) for the symbols the `yahoo_ruby_client` Flipper feature covers, yfinance for the rest
 - yfinance runs as Python scripts (`venv/bin/python`); the image installs exactly `requirements.txt`, the lock compiled from `requirements.in` for the image's Python 3.11: `uv pip compile requirements.in --python-version 3.11 --python-platform x86_64-unknown-linux-gnu --no-header --no-annotate -o requirements.txt`, then run `test_asset_data.py` on the new set
-- Asset categories: `stock`, `index`, `crypto`, `foreign_exchange`, `commodity`, `bond`, `interest_rate`, `etf`
+- Asset categories: `stock`, `index`, `crypto`, `foreign_exchange`, `commodity`, `interest_rate`, `etf`
 - Symbol data lives in `config/symbols/<category>.yml`, loaded at boot via the thin loader modules in `app/models/concerns/symbols_names/` (e.g. `SymbolsNames::StockNames`)
 - Stored bars follow Yahoo: read `docs/adr/0009-stored-bars-follow-the-source.md` before changing `Assets::SyncService` or `asset_data.py`. A symbol Yahoo stops quoting moves to its successor through `config/symbols/successors.yml` plus a data migration; `bin/rails data:refresh_history` re-fetches every asset's full history
 - Indicators are defined once in `config/indicators.yml` and read through `IndicatorConfig`; calculators return `{ output_name: [values] }`. `spec/models/indicator_registry_contract_spec.rb` holds every entry to its declared outputs and warmup (see `docs/adr/0006-indicator-definitions.md`)
@@ -116,7 +116,7 @@ end
 ## Asset Architecture
 - Uses Rails **`delegated_type`** pattern: `Asset` is the shared record (single `assets` table), each type (`Assets::Stock`, `Assets::Crypto`, etc.) has its own slim table with only type-specific columns
 - `Asset` (`app/models/asset.rb`) holds all shared columns: `symbol`, `name`, `description`, `currency`, `current_price`, `last_synced_at`, etc.
-- 8 assetable types: `Assets::Stock` → `stocks`, `Assets::Crypto` → `cryptos`, `Assets::Index` → `indexes`, `Assets::ForeignExchange` → `foreign_exchanges`, `Assets::Commodity` → `commodities`, `Assets::InterestRate` → `interest_rates`, `Assets::Bond` → `bonds`, `Assets::Etf` → `etfs`
+- 7 assetable types: `Assets::Stock` → `stocks`, `Assets::Crypto` → `cryptos`, `Assets::Index` → `indexes`, `Assets::ForeignExchange` → `foreign_exchanges`, `Assets::Commodity` → `commodities`, `Assets::InterestRate` → `interest_rates`, `Assets::Etf` → `etfs`
 - `AssetValue`, `Holding`, `WatchlistItem` all have a plain `belongs_to :asset` (no polymorphism)
 - Per-type models include the `Assetable` concern which delegates all shared column access to `asset`
 - `Asset::CATEGORIES` is the canonical list; use `Asset.find_by_symbol`, `Asset.by_type(category)`, `Asset.all_defined_symbols`

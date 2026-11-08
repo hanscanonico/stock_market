@@ -4,7 +4,7 @@ Market data comes from Yahoo Finance via the Python script `asset_data.py`. It i
 
 ## Scheduled Updates (Production)
 
-Daily updates need no setup. SolidQueue runs the recurring schedule in `config/recurring.yml`: one `DailyAssetUpdateJob` per asset category, staggered overnight (stocks at 02:00, then crypto, indexes, forex, commodities, bonds, ETFs, and interest rates through 05:30).
+Daily updates need no setup. SolidQueue runs the recurring schedule in `config/recurring.yml`: one `DailyAssetUpdateJob` per asset category, staggered overnight (stocks at 02:00, then crypto, indexes, forex, commodities, ETFs, and interest rates through 05:30).
 
 ## Manual Import: `rails data:import_asset`
 
@@ -33,7 +33,7 @@ DRY_RUN=true SYMBOL=AAPL NAME='Apple Inc.' rails data:import_asset
 | `NAME` | Display name (defaults to the symbol) |
 | `CSV_FILE` | Path to a CSV to import instead of downloading |
 | `MODE` | `auto` (default), `full`, `incremental`, or `csv` |
-| `CATEGORY` | One of `Asset::CATEGORIES` (`stock`, `crypto`, `index`, `foreign_exchange`, `commodity`, `interest_rate`, `bond`, `etf`); auto-detected when omitted |
+| `CATEGORY` | One of `Asset::CATEGORIES` (`stock`, `crypto`, `index`, `foreign_exchange`, `commodity`, `interest_rate`, `etf`); auto-detected when omitted |
 | `DESCRIPTION` | Override the auto-generated description |
 | `DRY_RUN` | `true` prints the planned actions without importing |
 

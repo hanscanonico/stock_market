@@ -30,6 +30,19 @@ RSpec.describe "Assets", type: :request do
       expect(tabs).to eq(%w[All Stocks Crypto Indices Forex Commodities Rates ETFs])
     end
 
+    it "sends an old link to a retired category to the full listing for good" do
+      get "/?category=bond"
+
+      expect(response).to have_http_status(:moved_permanently)
+      expect(response).to redirect_to(instruments_path)
+    end
+
+    it "keeps the search and the French locale on that redirect" do
+      get "/fr/instruments?category=bond&search=apple"
+
+      expect(response).to redirect_to("/fr/instruments?search=apple")
+    end
+
     it "counts every search match, not just the first page" do
       30.times { |n| create(:stock, name: "Zeta Holdings #{n}") }
 
