@@ -23,6 +23,20 @@ RSpec.describe "Flipper UI", type: :request do
       expect(response).to have_http_status(:forbidden)
       expect(Flipper.enabled?(:example_flag)).to be(false)
     end
+
+    %w[/settings /settings/export //settings/].each do |path|
+      it "has no settings page to import or export every flag (#{path})" do
+        get "#{flipper_ui_path}#{path}"
+
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+
+    it "has no way to post every flag to Flipper Cloud" do
+      post "#{flipper_ui_path}/settings/cloud"
+
+      expect(response).to have_http_status(:not_found)
+    end
   end
 
   context "with a user who isn't an admin" do

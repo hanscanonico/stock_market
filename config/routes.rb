@@ -77,7 +77,11 @@ Rails.application.routes.draw do
 
   # Admins only: anyone else signed in gets a 404, a signed-out visitor the sign-in page (ADR 0011).
   authenticate :user, ->(user) { user.admin? } do
-    mount Flipper::UI.app(Flipper), at: "/admin/flipper", as: :flipper_ui
+    # Not its settings, which import or export every flag or post them to Flipper Cloud. A scope, since a
+    # lambda in the mount's own constraints: would replace the admin check.
+    constraints(->(request) { !request.path.start_with?("/admin/flipper/settings") }) do
+      mount Flipper::UI.app(Flipper), at: "/admin/flipper", as: :flipper_ui
+    end
   end
 
   get "up" => "rails/health#show", :as => :rails_health_check

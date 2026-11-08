@@ -24,9 +24,9 @@ without a deploy, and turns a bad rollout off.
   CRC32 of the feature's name and the key falls below the percentage. The same keys stay in across
   processes and deploys, and raising the percentage keeps every key it already covered.
 - **Nothing leaves the app.** Flipper Cloud and its telemetry load only with a `FLIPPER_CLOUD_TOKEN`,
-  which we don't set, and the UI's version check, a browser fetch to flippercloud.io, is off. The one
-  exit left is the unlinked `/admin/flipper/settings` page, whose "Migrate to Flipper Cloud" button posts
-  every flag to flippercloud.io: never press it.
+  which we don't set, and the UI's version check, a browser fetch to flippercloud.io, is off. The UI's
+  unlinked settings, which import or export every flag and whose "Migrate to Flipper Cloud" button posts
+  them all to flippercloud.io without any token, answer 404: the route leaves out `/admin/flipper/settings`.
 - **Requests don't preload flags**, since only jobs read them. Specs run on Flipper's memory adapter,
   emptied before each example, so a spec enables what it needs with `Flipper.enable`.
 
