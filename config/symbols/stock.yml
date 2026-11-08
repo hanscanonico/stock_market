@@ -1277,9 +1277,6 @@ PYPL:
 QCOM:
   name: Qualcomm Inc.
   currency: USD
-QRVO:
-  name: Qorvo Inc.
-  currency: USD
 RBLX:
   name: Roblox Corporation
   currency: USD
@@ -1648,9 +1645,6 @@ WAB:
   currency: USD
 WAT:
   name: Waters Corporation
-  currency: USD
-WBD:
-  name: Warner Bros. Discovery Inc.
   currency: USD
 WDC:
   name: Western Digital Corporation
