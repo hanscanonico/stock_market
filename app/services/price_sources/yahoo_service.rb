@@ -25,6 +25,10 @@ module PriceSources
       @http = http
     end
 
+    def name_for(_symbol)
+      "yahoo"
+    end
+
     def fetch(symbol:, since:)
       now = Time.current
       rows = rows_for(symbol, self.class.chart_params(since: since, now: now), now: now, since: since)

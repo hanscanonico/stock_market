@@ -43,6 +43,18 @@ RSpec.describe Admin::SyncRunsController, type: :controller do
         expect(response).to have_http_status(:ok)
         expect(assigns(:attempts).map(&:symbol)).to include("AAPL")
       end
+
+      it "counts each price source's assets and failures" do
+        run = create(:asset_sync_run)
+        create(:asset_sync_attempt, run: run, price_source: "yahoo")
+        create(:asset_sync_attempt, :failed, run: run, price_source: "yahoo")
+        create(:asset_sync_attempt, run: run, price_source: "yfinance")
+
+        get :show, params: { id: run.id }
+
+        tallies = Nokogiri::HTML(response.body).css("[id^=price_source_]").to_h { |node| [node["id"], node.text.squish] }
+        expect(tallies).to eq("price_source_yahoo" => "From yahoo 2, 1 failed", "price_source_yfinance" => "From yfinance 1, 0 failed")
+      end
     end
   end
 end

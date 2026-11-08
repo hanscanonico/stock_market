@@ -14,4 +14,10 @@ Flipper::UI.configure do |config|
   # Code adds the features it reads, by migration.
   config.feature_creation_enabled = false
   config.confirm_fully_enable = true
+  config.show_feature_description_in_list = true
+  descriptions = {
+    "yahoo_ruby_client" => "Share of assets, by symbol, whose prices come from the Ruby Yahoo client " \
+                           "instead of yfinance (ADR 0010)."
+  }.freeze
+  config.descriptions_source = ->(keys) { descriptions.slice(*keys) }
 end

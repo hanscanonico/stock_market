@@ -353,7 +353,8 @@ CREATE TABLE public.asset_sync_attempts (
     error_class character varying,
     error_message text,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    price_source character varying
 );
 
 
@@ -2374,6 +2375,8 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261108000003'),
+('20261108000002'),
 ('20261108000001'),
 ('20261106000001'),
 ('20261101000001'),

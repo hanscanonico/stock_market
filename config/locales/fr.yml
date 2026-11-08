@@ -591,9 +591,14 @@ fr:
         heading: "Panneau Admin"
         back: "← Retour aux synchronisations"
         attempts_heading: "Résultats par actif"
+        price_source: "Depuis %{source}"
+        failed:
+          one: "%{count} en échec"
+          other: "%{count} en échec"
         table:
           symbol: "Symbole"
           status: "Statut"
+          source: "Source"
           attempts: "Tentatives"
           data_through: "Données jusqu'au"
           error: "Erreur"

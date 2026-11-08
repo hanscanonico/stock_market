@@ -11,7 +11,7 @@
 
 ## Market data
 
-- **Price source**: anything that answers `fetch(symbol:, since:)` with price rows (`PriceSources::`). Yahoo in production, a CSV file for rake imports, in memory in specs.
+- **Price source**: anything that answers `fetch(symbol:, since:)` with price rows (`PriceSources::`), and names itself with `name_for(symbol)` for the sync attempt. Yahoo in production, through yfinance or, for the symbols the `yahoo_ruby_client` feature covers, the Ruby client (ADR-0010); a CSV file for rake imports; in memory in specs.
 - **No data**: a source's final answer that it has no prices for a symbol (`PriceSources::NoDataError`). Never inferred from an empty result alone, which is a fetch failure: Yahoo's adapter answers no data only with proof, such as its "No data found" or `^GSPC` having bars while the symbol has none. Rows that come back but are all unusable do count. See ADR-0001 and ADR-0010.
 - **Fetch failure**: a transient failure to reach a source (`PriceSources::FetchError`), retried by the sync jobs.
 - **Finished session**: a trading day whose session has closed. A sync stores only these; a bar still trading waits for the next sync. See ADR-0009.

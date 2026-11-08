@@ -136,4 +136,10 @@ RSpec.describe PriceSources::YfinanceService do
       expect(AssetSyncJob::CONCURRENCY_DURATION).to be > described_class::FULL_HISTORY_TIMEOUT.seconds
     end
   end
+
+  describe "#name_for" do
+    it "names yfinance for every symbol, as sync attempts record it" do
+      expect(source.name_for("AAPL")).to eq("yfinance")
+    end
+  end
 end

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# The port: a price source answers fetch(symbol:, since:) with rows, or raises one of these. Adapters
-# expose #fetch rather than the usual self.call because they are objects swapped behind this interface.
+# The port: fetch(symbol:, since:) answers rows or raises one of these, and name_for(symbol) names the
+# source that serves the symbol. Adapters are objects swapped behind it, hence #fetch, not self.call.
 module PriceSources
   # Final: retrying can't conjure data for this symbol.
   class NoDataError < StandardError; end

@@ -48,7 +48,7 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
         described_class.perform_now(symbol, name, category, "en", run_id: run.id)
         attempt = AssetSyncAttempt.last
         expect(attempt).to be_status_succeeded
-        expect(attempt.symbol).to eq(symbol)
+        expect(attempt).to have_attributes(symbol: symbol, price_source: "in_memory")
         expect(run.reload).to be_status_completed
       end
 
@@ -90,7 +90,7 @@ RSpec.describe SingleAssetUpdateJob, type: :job do
         job.perform_now
         attempt = AssetSyncAttempt.last
         expect(attempt).to be_status_failed
-        expect(attempt.error_class).to eq("PriceSources::FetchError")
+        expect(attempt).to have_attributes(error_class: "PriceSources::FetchError", price_source: "in_memory")
         expect(run.reload.failed_count).to eq(1)
       end
     end

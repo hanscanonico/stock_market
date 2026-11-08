@@ -49,6 +49,8 @@ beyond `assets.last_synced_at`. Three consequences followed:
 
 ### Telling "no data" from an outage
 
+For the symbols the `yahoo_ruby_client` feature covers, ADR 0010's error table replaces this section.
+
 An empty result proves nothing: by default yfinance turns an outage into an empty
 frame. `asset_data.py` asks it to raise and exits 3 (no data) only on proof, checked
 on 1.7.0, the version `requirements.txt` pins for the image, and on 0.2.65:

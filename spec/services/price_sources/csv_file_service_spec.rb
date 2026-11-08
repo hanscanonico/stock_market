@@ -72,4 +72,8 @@ RSpec.describe PriceSources::CsvFileService do
     expect { described_class.new("/nonexistent/path.csv").fetch(symbol: "AAPL", since: nil) }
       .to raise_error(ArgumentError, "File not found: /nonexistent/path.csv")
   end
+
+  it "names the file as its source" do
+    expect(described_class.new(path).name_for("AAPL")).to eq("csv")
+  end
 end

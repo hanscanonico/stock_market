@@ -13,6 +13,10 @@ module PriceSources
       @script = script
     end
 
+    def name_for(_symbol)
+      "yfinance"
+    end
+
     def fetch(symbol:, since:)
       output = output_path(symbol)
       run_script(symbol, output, since)

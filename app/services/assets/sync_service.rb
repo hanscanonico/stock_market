@@ -12,7 +12,7 @@ module Assets
     NUMERIC_FIELDS = (PRICE_FIELDS + %i[volume dividends stock_splits]).freeze
     HISTORIES = %i[reread full merge].freeze
 
-    class_attribute :price_source, instance_accessor: false, default: PriceSources::YfinanceService.new
+    class_attribute :price_source, instance_accessor: false, default: PriceSources::RolloutService.new
 
     # history: :reread follows the source's revisions, :full replaces the stored history, :merge only adds
     # and overwrites rows (a file isn't a full history, and ignores since).

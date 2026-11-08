@@ -547,9 +547,14 @@ en:
         heading: "Admin Panel"
         back: "← Back to Sync Runs"
         attempts_heading: "Asset outcomes"
+        price_source: "From %{source}"
+        failed:
+          one: "%{count} failed"
+          other: "%{count} failed"
         table:
           symbol: "Symbol"
           status: "Status"
+          source: "Source"
           attempts: "Attempts"
           data_through: "Data through"
           error: "Error"
