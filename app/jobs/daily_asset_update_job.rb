@@ -11,10 +11,10 @@ class DailyAssetUpdateJob < ApplicationJob
                                 total_count: items.size)
       Rails.logger.info "🚀 Enqueueing #{items.size} asset update jobs (category: #{category || 'all'}, run: #{run.id})"
 
-      items.each do |item|
+      ActiveJob.perform_all_later(items.map do |item|
         sym, name, cat = item_fields(item)
-        SingleAssetUpdateJob.perform_later(sym, name, cat, locale.to_s, run_id: run.id, history: history)
-      end
+        SingleAssetUpdateJob.new(sym, name, cat, locale.to_s, run_id: run.id, history: history)
+      end)
 
       Rails.logger.info "✅ Enqueued #{items.size} SingleAssetUpdateJob(s)"
       broadcast_queued(items.size, category, only_synced)
