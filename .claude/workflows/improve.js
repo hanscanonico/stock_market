@@ -1,6 +1,6 @@
 export const meta = {
   name: 'improve',
-  description: 'Implement→adversarial-review pipeline: one PR per task via Opus subagents',
+  description: 'Implement→adversarial-review pipeline: one PR per task via subagents',
   whenToUse:
     'Delegated implementation of scouted, disjoint task specs; used by the /improve skill',
   phases: [

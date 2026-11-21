@@ -1,18 +1,18 @@
 ---
 name: improve
-description: Orchestrate repo improvements through Opus subagents — scout tasks, run the implement→adversarial-review pipeline (one PR per task), merge only with the user's authorization. Use when the user asks to improve the app, run an improvement batch, work through a backlog, or invokes /improve (optionally with a focus area or "overnight until <time>").
+description: Orchestrate repo improvements through subagents — scout tasks, run the implement→adversarial-review pipeline (one PR per task), merge only with the user's authorization. Use when the user asks to improve the app, run an improvement batch, work through a backlog, or invokes /improve (optionally with a focus area or "overnight until <time>").
 ---
 
 # /improve — delegated improvement pipeline
 
 The session model (often Fable) is the ORCHESTRATOR: it never implements. Coding, review,
-research and QA go to Opus subagents. Main-loop work is only: choosing
+research and QA go to subagents. Main-loop work is only: choosing
 tasks, launching workflows, reading structured verdicts, merging, cleanup, and summaries.
 
 ## Loop
 
 1. **Scope.** Given concrete tasks, go to 3. Given a broad goal (or none), spawn 2–4
-   read-only Opus scouts over distinct areas (user-facing UX, tech health, data/jobs
+   read-only scouts over distinct areas (user-facing UX, tech health, data/jobs
    reliability, test quality — pick lenses that fit the goal). Each returns 5–8 items with
    diff-concrete specs: title, value, files, spec, verification, risk, size (S/M, one
    agent ≤90 min).
@@ -24,7 +24,7 @@ tasks, launching workflows, reading structured verdicts, merging, cleanup, and s
 3. **Batch.** `Workflow({ name: 'improve', args: { tasks: [{slug, task, reviewNote}...] } })`
    — 4–6 tasks per batch. Each task becomes one PR by an `implementer` agent,
    adversarially reviewed in the same worktree by a `reviewer` agent (both in
-   `.claude/agents/`, on Opus). Each worktree gets its own test DB through
+   `.claude/agents/`). Each worktree gets its own test DB through
    `TEST_ENV_NUMBER`, so batches run in parallel safely.
 4. **Merge.** Read verdicts from the workflow journal. **Merge only if the user has
    authorized merging** (e.g. "merge it yourself"); otherwise leave PRs open. Merge
