@@ -37,6 +37,11 @@ en:
       title: "Alpha Arena — Strategy Leaderboard"
       agent_title: "%{name} — Alpha Arena"
       description: "Watch fake-money trading agents compete across 1-day, 1-week, 1-month and 1-year contests."
+    llms_txt:
+      summary: "VantageLedger tracks stocks, ETFs, crypto, indices, forex, commodities and interest rates on daily closing prices, with technical indicator charts, screeners, email alerts, DCA simulations, a fake-money trading-agent leaderboard and free data-backed investing guides in English and French."
+      sections: "Main sections"
+      articles: "Investing guides"
+      french_articles: "Investing guides in French"
 
   common:
     dismiss: "Dismiss"

@@ -1,0 +1,56 @@
+# frozen_string_literal: true
+
+module LlmsTxt
+  # Follows https://llmstxt.org: an H1, a blockquote summary, then H2 sections of markdown links.
+  class DocumentService
+    include Callable
+
+    LOCALE = :en
+    SITE_URL = SeoHelper::SITE_URL
+    SECTIONS = {
+      "/instruments" => "seo.instruments",
+      "/screeners" => "seo.screener",
+      "/investment_simulations" => "seo.investment_simulation",
+      "/alpha-arena" => "seo.alpha_arena",
+      "/articles" => "articles.index"
+    }.freeze
+
+    def call
+      [
+        "# #{SeoHelper::SITE_NAME}",
+        "> #{translate('seo.llms_txt.summary')}",
+        section(translate("seo.llms_txt.sections"), site_links),
+        section(translate("seo.llms_txt.articles"), article_links(:en)),
+        section(translate("seo.llms_txt.french_articles"), article_links(:fr))
+      ].join("\n\n") << "\n"
+    end
+
+    private
+
+    def site_links
+      SECTIONS.map do |path, scope|
+        link(translate("#{scope}.title"), "#{SITE_URL}#{path}", translate("#{scope}.description"))
+      end
+    end
+
+    def article_links(locale)
+      articles.map { |article| link(article.title(locale), article.url(locale), article.description(locale)) }
+    end
+
+    def articles
+      @articles ||= Article::CATEGORIES.flat_map { |category| Article.in_category(category) }
+    end
+
+    def section(heading, links)
+      "## #{heading}\n\n#{links.join("\n")}"
+    end
+
+    def link(title, url, description)
+      "- [#{title.squish}](#{url}): #{description.squish}"
+    end
+
+    def translate(key)
+      I18n.t(key, locale: LOCALE)
+    end
+  end
+end

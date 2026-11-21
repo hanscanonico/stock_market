@@ -70,6 +70,40 @@ RSpec.describe "Articles", type: :request do
       )
     end
 
+    it "emits FAQPage structured data matching the visible FAQ" do
+      get "/articles/rsi-indicator"
+
+      faq = json_ld.find { |schema| schema["@type"] == "FAQPage" }
+      document = Nokogiri::HTML(response.body)
+      visible = document.css("h2#faq ~ h3").map { |heading| [heading.text.squish, heading.next_element.text.squish] }
+      expect(faq["mainEntity"].map { |entry| [entry["name"], entry.dig("acceptedAnswer", "text")] }).to eq(visible)
+      expect(faq["mainEntity"].first).to include("@type" => "Question",
+                                                 "name" => "What is a good RSI to buy?")
+    end
+
+    it "emits the French FAQ on the French article" do
+      get "/fr/articles/indicateur-rsi"
+
+      faq = json_ld.find { |schema| schema["@type"] == "FAQPage" }
+      expect(faq).to include("inLanguage" => "fr")
+      expect(faq["mainEntity"].first["name"]).to eq("À quel niveau de RSI faut-il acheter ?")
+    end
+
+    context "with an article without an FAQ" do
+      before do
+        allow(ArticleBody).to receive(:new).and_wrap_original do |original, html|
+          original.call(html.to_s.sub(/<h2 id="faq">.*/m, ""))
+        end
+      end
+
+      it "emits no FAQPage structured data" do
+        get "/articles/rsi-indicator"
+
+        expect(response).to have_http_status(:ok)
+        expect(json_ld.pluck("@type")).not_to include("FAQPage")
+      end
+    end
+
     it "links the language switcher straight to the French slug" do
       get "/articles/how-to-invest-in-stocks"
 
