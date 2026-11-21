@@ -29,6 +29,22 @@ RSpec.describe DailyAssetUpdateJob, type: :job do
         end.to have_enqueued_job(SingleAssetUpdateJob).with("AAPL", "Apple Inc.", "stock", "en", run_id: kind_of(Integer), history: :reread)
       end
 
+      context "with several symbols" do
+        let(:symbol_data) do
+          [{ symbol: "AAPL", name: "Apple Inc.", category: "stock" },
+           { symbol: "MSFT", name: "Microsoft", category: "stock" }]
+        end
+
+        it "enqueues every SingleAssetUpdateJob in one bulk insert" do
+          allow(ActiveJob).to receive(:perform_all_later).and_call_original
+
+          described_class.perform_now(locale: "en")
+
+          both_jobs = contain_exactly(an_instance_of(SingleAssetUpdateJob), an_instance_of(SingleAssetUpdateJob))
+          expect(ActiveJob).to have_received(:perform_all_later).once.with(both_jobs)
+        end
+      end
+
       context "with a full history asked for" do
         it "asks every asset for its full history" do
           expect { described_class.perform_now(locale: "en", history: :full, source: "admin") }
