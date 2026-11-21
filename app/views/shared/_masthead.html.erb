@@ -1,22 +1,15 @@
-<%#
-  Editorial masthead band.
-  Renders Vol/No/date and a wordmark spacer between the navbar and page content.
-
-  Locals:
-    market: optional small status string shown after the date
-%>
+<%# Locals: market — optional status string shown opposite the date %>
 <% info = Masthead.for(market: local_assigns.fetch(:market, nil)) %>
 <section class="masthead">
   <div class="container masthead-inner">
     <div class="masthead-meta masthead-meta-left">
-      <%= t("masthead.volume_label") %> <%= info.volume_roman %> &middot;
-      <%= t("masthead.issue_label") %> <%= info.issue_number %>
+      <%= info.date_label %>
     </div>
     <div class="masthead-wordmark">
       <span class="wordmark">Vantage<span class="wordmark-accent">Ledger</span></span>
     </div>
     <div class="masthead-meta masthead-meta-right">
-      <%= info.date_label %><% if info.market_label.present? %> &middot; <%= info.market_label %><% end %>
+      <%= info.market_label %>
     </div>
   </div>
 </section>
