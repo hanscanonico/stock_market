@@ -9,7 +9,7 @@
 - Security scan: `bundle exec brakeman`
 
 ## Standards & Conventions
-- **Ruby Version**: 3.3.13
+- **Ruby Version**: 3.3.14
 - **Rails Version**: 8.0+
 - **Database**: PostgreSQL
 - **Views**: Hotwire (Turbo/Stimulus). Avoid custom JS unless necessary.
