@@ -15,6 +15,10 @@ module ApplicationHelper
     link_to(label, path, class: classes, **aria, **)
   end
 
+  def google_sign_in_enabled?
+    Devise.omniauth_configs.key?(:google_oauth2)
+  end
+
   def currency_unit(currency_code)
     CURRENCY_UNITS.fetch(currency_code.to_s.upcase, currency_code.to_s)
   end

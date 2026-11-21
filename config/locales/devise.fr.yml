@@ -28,6 +28,11 @@ fr:
     omniauth_callbacks:
       failure: "Impossible de vous authentifier depuis %{kind} car \"%{reason}\"."
       success: "Authentifié avec succès depuis le compte %{kind}."
+      connected: "Votre compte %{kind} est maintenant connecté."
+      disconnected: "Votre compte %{kind} est déconnecté. Si vous n’avez jamais défini de mot de passe, utilisez « Mot de passe oublié ? » sur la page de connexion pour en créer un."
+      uid_taken: "Ce compte %{kind} est déjà connecté à un autre utilisateur."
+      unverified_email: "%{kind} n’a pas vérifié cette adresse email, nous ne pouvons donc pas vous connecter avec."
+      invalid: "Impossible de créer un compte à partir de votre profil %{kind}. Inscrivez-vous plutôt avec votre email."
     passwords:
       no_token: "Vous ne pouvez pas accéder à cette page sans venir d'un email de réinitialisation de mot de passe. Si vous venez d'un email de réinitialisation, veuillez utiliser l'URL complète fournie."
       send_instructions: "Vous allez recevoir un email avec les instructions pour réinitialiser votre mot de passe dans quelques minutes."

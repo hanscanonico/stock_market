@@ -68,6 +68,7 @@ end
 
 ## Authentication & Authorization
 - **Devise** for authentication (with confirmable)
+- **Google sign-in** through Devise `omniauthable` (`omniauth-google-oauth2`): `Users::OmniauthCallbacksController` → `Users::GoogleSignInService`, linked by `users.google_uid`. Needs `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` in `.env`; without them the buttons are hidden. Redirect URI: `https://vantage-ledger.com/users/auth/google_oauth2/callback`
 - **CanCanCan** for authorization
 - User roles: `user` (default), `admin`
 - Admin controllers inherit from `Admin::BaseController`

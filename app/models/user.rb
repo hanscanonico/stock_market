@@ -3,7 +3,7 @@
 class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable, :confirmable,
-         :lockable, :timeoutable
+         :lockable, :timeoutable, :omniauthable
 
   enum :role, { user: "user", admin: "admin" }, default: "user"
   enum :plan, { free: "free", pro: "pro" }, default: "free"
@@ -37,6 +37,10 @@ class User < ApplicationRecord
 
   def watchlist_item_for(asset)
     watchlist_items.find_by(asset_id: asset_record_id(asset))
+  end
+
+  def google_connected?
+    google_uid.present?
   end
 
   def stripe_active?

@@ -1139,7 +1139,8 @@ CREATE TABLE public.users (
     stripe_event_at timestamp(6) without time zone,
     subscription_cancel_at timestamp(6) without time zone,
     analytics_consented_at timestamp(6) without time zone,
-    activated_at timestamp(6) without time zone
+    activated_at timestamp(6) without time zone,
+    google_uid character varying
 );
 
 
@@ -2076,6 +2077,13 @@ CREATE UNIQUE INDEX index_users_on_email ON public.users USING btree (email);
 
 
 --
+-- Name: index_users_on_google_uid; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_users_on_google_uid ON public.users USING btree (google_uid);
+
+
+--
 -- Name: index_users_on_reset_password_token; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -2330,6 +2338,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261121000000'),
 ('20261108170000'),
 ('20261108000003'),
 ('20261108000002'),

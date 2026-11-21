@@ -3,6 +3,11 @@
     <h1 class="auth-title"><%= t("devise.sessions.new.title") %></h1>
     <p class="auth-subtitle"><%= t("devise.sessions.new.subtitle") %></p>
 
+    <% if google_sign_in_enabled? %>
+      <%= render "devise/shared/google_button", label: t("account.google.sign_in") %>
+      <p class="auth-divider"><span><%= t("account.google.divider") %></span></p>
+    <% end %>
+
     <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "auth-form" }) do |f| %>
       <div class="form-group">
         <%= f.label :email, class: "form-label" %>

@@ -42,6 +42,14 @@ fr:
   account:
     locale:
       title: "Langue"
+    google:
+      sign_in: "Continuer avec Google"
+      divider: "ou"
+      title: "Compte Google"
+      connected: "Votre compte Google est connecté. Vous pouvez l’utiliser pour vous connecter."
+      not_connected: "Connectez votre compte Google pour vous connecter sans mot de passe."
+      connect: "Connecter Google"
+      disconnect: "Déconnecter Google"
 
   date:
     formats:
