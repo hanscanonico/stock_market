@@ -56,6 +56,18 @@ module Articles
       }
     end
 
+    def faq_schema(questions)
+      {
+        "@context" => "https://schema.org",
+        "@type" => "FAQPage",
+        "inLanguage" => I18n.locale.to_s,
+        "mainEntity" => questions.map do |entry|
+          { "@type" => "Question", "name" => entry.question,
+            "acceptedAnswer" => { "@type" => "Answer", "text" => entry.answer } }
+        end
+      }
+    end
+
     def breadcrumb_schema
       crumbs = [[SeoHelper::SITE_NAME, LocalizedPath.for("/", I18n.locale)],
                 [I18n.t("articles.index.heading"), LocalizedPath.for("/articles", I18n.locale)],

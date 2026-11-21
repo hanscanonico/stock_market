@@ -8,6 +8,7 @@
 <%= json_ld(@page.article_schema) %>
 <%= json_ld(@page.breadcrumb_schema) %>
 <% body = article_body(@page.article) %>
+<%= json_ld(@page.faq_schema(body.faq)) if body.faq? %>
 
 <div class="container-narrow article-page">
   <nav class="article-breadcrumb" aria-label="<%= t("articles.show.breadcrumb") %>">

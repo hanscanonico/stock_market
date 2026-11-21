@@ -86,6 +86,7 @@ Rails.application.routes.draw do
 
   get "up" => "rails/health#show", :as => :rails_health_check
   get "sitemap.xml", to: "sitemaps#show", format: false
+  get "llms.txt", to: "llms_txt#show", format: false
 
   post "locale", to: "locale#update", as: :switch_locale
 

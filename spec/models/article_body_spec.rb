@@ -47,4 +47,36 @@ RSpec.describe ArticleBody do
       expect(body.headings.first.id).to eq("qu-est-ce-que-le-rsi")
     end
   end
+
+  context "with an FAQ section" do
+    let(:html) do
+      <<~HTML
+        <h2>Settings</h2>
+        <h3>Not a question</h3>
+        <h2 id="faq">FAQ</h2>
+        <h3>Is RSI 70 a sell signal?</h3>
+        <p>Not by <em>itself</em>.</p>
+        <p>Wait for a <a href="/articles/macd-indicator">MACD</a> cross.</p>
+        <h3>What is a good RSI to buy?</h3>
+        <p>Below 30.</p>
+        <h2>After</h2>
+        <h3>Outside the FAQ</h3>
+      HTML
+    end
+
+    it "lists each h3 under the FAQ heading with its answer as plain text" do
+      expect(body).to be_faq
+      expect(body.faq.map(&:to_h)).to eq([
+        { question: "Is RSI 70 a sell signal?", answer: "Not by itself. Wait for a MACD cross." },
+        { question: "What is a good RSI to buy?", answer: "Below 30." }
+      ])
+    end
+  end
+
+  context "without an FAQ heading" do
+    it "reports no questions" do
+      expect(body).not_to be_faq
+      expect(body.faq).to be_empty
+    end
+  end
 end
