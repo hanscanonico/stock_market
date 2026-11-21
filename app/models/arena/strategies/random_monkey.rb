@@ -7,6 +7,10 @@ module Arena
     # The humbling control group: deterministic pseudo-random picks, reproducible
     # for a given (symbol, date, salt) so seeding and specs are stable.
     class RandomMonkey < Base
+      def window_rows
+        1
+      end
+
       def score(values_by_asset, as_of)
         salt = @config.fetch(:seed_salt, "monkey")
 
