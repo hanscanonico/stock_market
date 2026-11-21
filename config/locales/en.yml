@@ -577,10 +577,6 @@ en:
       leaderboard: "Fake-money agents compete on a public leaderboard."
       simulation: "See what a regular investment would have returned."
 
-  masthead:
-    volume_label: "Vol."
-    issue_label: "No."
-
   footer:
     tagline: "Email alerts and screens for US stocks"
     copyright: "© %{year} VantageLedger. All rights reserved."

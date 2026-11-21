@@ -616,10 +616,6 @@ fr:
       leaderboard: "Des agents à l'argent fictif s'affrontent sur un classement public."
       simulation: "Voyez ce qu'un investissement régulier aurait rapporté."
 
-  masthead:
-    volume_label: "Vol."
-    issue_label: "N°"
-
   footer:
     tagline: "Alertes e-mail et screener pour les marchés financiers"
     copyright: "© %{year} VantageLedger. Tous droits réservés."

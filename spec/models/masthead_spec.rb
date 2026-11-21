@@ -4,16 +4,6 @@ require "rails_helper"
 
 RSpec.describe Masthead do
   describe ".for" do
-    it "builds volume from year minus founding year" do
-      info = described_class.for(today: Date.new(2026, 5, 26))
-      expect(info.volume_roman).to eq("III") # 2026 - 2023
-    end
-
-    it "sets issue number to day-of-year" do
-      info = described_class.for(today: Date.new(2026, 5, 26))
-      expect(info.issue_number).to eq(146)
-    end
-
     it "formats the date as upper-case d-Mon-Y" do
       info = described_class.for(today: Date.new(2026, 5, 26))
       expect(info.date_label).to eq("26 MAY 2026")
