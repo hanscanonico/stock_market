@@ -2,8 +2,11 @@
 
 - Status: Accepted
 - Date: 2026-11-07
-- In effect for the symbols the `yahoo_ruby_client` feature covers (ADR 0011), a fifth of them from
-  2026-11-08. The rest still sync through yfinance, under ADR 0001's "Telling no data from an outage".
+- In effect for every symbol. The rollout ended on 2026-11-21: the `yahoo_ruby_client` feature (ADR 0011)
+  stood at 100% from 2026-11-08, and after 13 clean nights STO-99 removed yfinance, Python,
+  `PriceSources::RolloutService` and `yahoo:compare`. `PriceSources::YahooService` is the sync's only
+  price source, and going back takes a revert and a deploy. The rest reads as decided on 2026-11-07;
+  the `asset_data.py` rules it names now live in `PriceSources::YahooChartRowsService`.
 
 ## Context
 

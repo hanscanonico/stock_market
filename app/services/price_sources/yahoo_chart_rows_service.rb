@@ -1,12 +1,11 @@
 # frozen_string_literal: true
 
 module PriceSources
-  # One chart result in, the rows asset_data.py stores from yfinance 1.7.0's history(auto_adjust=True) out,
-  # step for step, so both sources store the same bars (ADR 0010). Nothing comes back without bars.
+  # One chart result in, the rows yfinance 1.7.0's history(auto_adjust=True) gave out, step for step, so the
+  # bars continue the ones stored through it (ADR 0010). Nothing comes back without bars.
   class YahooChartRowsService
     include Callable
 
-    # Keep in sync with MINOR_UNITS in asset_data.py.
     MINOR_UNITS = { "GBp" => "GBP", "GBX" => "GBP", "ZAc" => "ZAR", "ILA" => "ILS", "USX" => "USD" }.freeze
     MINOR_UNIT_FIELDS = %i[open high low close dividends].freeze
     PRICE_FIELDS = %i[open high low close].freeze
@@ -60,7 +59,7 @@ module PriceSources
       end
     end
 
-    # Yahoo would answer yfinance's own window, which opens at midnight on the since date in the exchange's zone.
+    # Trims to the window yfinance asked Yahoo for, which opens at midnight on the since date in the exchange's zone.
     def in_window?(stamp)
       @window_start ||= @since&.in_time_zone(zone)&.to_i
       @window_start.nil? || stamp >= @window_start
@@ -107,7 +106,7 @@ module PriceSources
         columns.values.all? { |values| values.is_a?(Array) && values.size == stamps.size }
     end
 
-    # yfinance moves a bar Yahoo stamped at 22:00 or 23:00 to the next midnight, a timezone slip on Yahoo's side.
+    # As yfinance did: a bar Yahoo stamped at 22:00 or 23:00 moves to the next midnight, a timezone slip on its side.
     def dated(stamp)
       time = zone.at(stamp)
       time += (24 - time.hour).hours if time.min.zero? && [22, 23].include?(time.hour)
@@ -144,7 +143,7 @@ module PriceSources
       bars.each { |bar| bar[field] = combine(field, totals[bar[:date]]) if totals.key?(bar[:date]) }
     end
 
-    # From the first bar's day to the end of the request, as yfinance slices them.
+    # From the first bar's day to the end of the request, as yfinance sliced them.
     def joinable(bars, events)
       first_day = bars.first[:time].beginning_of_day
       events.filter_map do |event|
@@ -225,8 +224,7 @@ module PriceSources
       row.merge(major, currency: MINOR_UNITS[currency])
     end
 
-    # What a value becomes through asset_data.py's CSV and CsvRowsService: no NaN or infinity, a missing
-    # dividend or split is zero.
+    # No NaN or infinity reaches the sync, and a missing dividend is zero.
     def stored(row)
       row.merge(PRICE_FIELDS.index_with { |field| finite(row[field]) },
                 dividends: row[:dividends].nil? ? 0.0 : finite(row[:dividends]),

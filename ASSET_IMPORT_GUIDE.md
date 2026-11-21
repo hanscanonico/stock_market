@@ -1,6 +1,6 @@
 # Asset Import Guide
 
-Market data comes from Yahoo Finance via the Python script `asset_data.py`. It is normally invoked for you — by the nightly jobs or by the `data:import_asset` rake task — through the project virtualenv (`venv/bin/python`).
+Market data comes from Yahoo Finance through the in-app Ruby client, `PriceSources::YahooService` (ADR-0010). The nightly jobs and the `data:import_asset` rake task both fetch through it; nothing else needs installing.
 
 ## Scheduled Updates (Production)
 
@@ -37,15 +37,13 @@ DRY_RUN=true SYMBOL=AAPL NAME='Apple Inc.' rails data:import_asset
 | `DESCRIPTION` | Override the auto-generated description |
 | `DRY_RUN` | `true` prints the planned actions without importing |
 
-## Python Script (rarely run directly)
+## What a Fetch Does
 
-```bash
-venv/bin/python asset_data.py <SYMBOL> <OUTPUT_FILE> [--since YYYY-MM-DD]
-```
+`Assets::SyncService` asks its price source for a symbol's daily bars: the full history for a new asset, otherwise from 30 days before the newest stored bar (ADR-0009). `PriceSources::YahooService` makes one request to Yahoo's chart endpoint and `PriceSources::YahooChartRowsService` turns the answer into rows.
 
-Without `--since` it fetches the full history. `PriceSources::YfinanceService` passes the date `Assets::SyncService` chose and deletes the temp CSV after reading it.
+A symbol Yahoo can prove has no data raises `PriceSources::NoDataError` (final, not retried); anything else that goes wrong raises `PriceSources::FetchError`, which the jobs retry. ADR-0010 lists which answer is which.
 
-It exits 3 when it can prove the symbol has no data (final, not retried; see ADR-0001 for what counts as proof). Any other non-zero exit is transient and retried. Reasons go to stderr.
+A `CSV_FILE` import reads the file through `PriceSources::CsvFileService` instead and only adds or overwrites rows.
 
 ## Data Structure
 

@@ -6,7 +6,8 @@
 ## Context
 
 Market data is pulled per asset through Python scripts that can hold a worker
-thread for up to 300 seconds (full history) or 120 seconds (incremental). The
+thread for up to 300 seconds (full history) or 120 seconds (incremental). (Python
+left with STO-99 on 2026-11-21; ADR 0010 describes the Ruby client that replaced it.) The
 original design ran every job — imports, Arena settlement, Stripe webhooks,
 alert mail, housekeeping — through a single default queue on three shared
 threads, with no retry for transient failures and no durable record of a sync
@@ -40,7 +41,8 @@ beyond `assets.last_synced_at`. Three consequences followed:
 - **Per-asset concurrency guard**: SolidQueue `limits_concurrency` keyed by
   symbol, shared across the scheduled update and the manual import, so the same
   asset is never imported twice at once. Duration exceeds the 300s full-import
-  timeout so the semaphore can't expire mid-import.
+  timeout so the semaphore can't expire mid-import. (Since STO-99, 2026-11-21:
+  it exceeds a sync's four 60-second HTTP requests, ADR 0010.)
 - **Durable sync runs** (`asset_sync_runs` / `asset_sync_attempts`): a bulk sync
   opens a run sized to the batch; each asset folds its terminal outcome
   (success, or failure with error class/message and attempt count) back in, and
@@ -49,19 +51,9 @@ beyond `assets.last_synced_at`. Three consequences followed:
 
 ### Telling "no data" from an outage
 
-For the symbols the `yahoo_ruby_client` feature covers, ADR 0010's error table replaces this section.
-
-An empty result proves nothing: by default yfinance turns an outage into an empty
-frame. `asset_data.py` asks it to raise and exits 3 (no data) only on proof, checked
-on 1.7.0, the version `requirements.txt` pins for the image, and on 0.2.65:
-
-| yfinance raises | Seen on | Outcome |
-|---|---|---|
-| `YFPricesMissingError`, Yahoo said "No data found" | dead symbol, timezone cached | no data |
-| `YFPricesMissingError`, no Yahoo text | symbol known, no prices in the window | no data if `^GSPC` is healthy, else retry |
-| `YFTzMissingError` | dead symbol; also a Yahoo 5xx on 1.7.0 | no data if `^GSPC` is healthy, else retry |
-| `YFPricesMissingError`, other Yahoo text or status | Yahoo 5xx | retry |
-| any other exception, or an empty frame | outage, rate limit | retry |
+An empty result proves nothing. How the Yahoo adapter tells no data from an outage
+is ADR 0010's "Errors by HTTP status" table. It replaced the yfinance exception
+table that stood here when STO-99 removed Python (2026-11-21).
 
 `Assets::SyncService` applies the same rule to any source: no rows at all is a fetch
 failure, while rows that all fail validation are no data.

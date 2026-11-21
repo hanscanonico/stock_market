@@ -26,7 +26,7 @@ module PriceSources
       "aapl_weekend" => { symbol: "AAPL", since: "2026-10-31", through: "2026-11-01" },
       "aapl_sunday" => { symbol: "AAPL", since: "2026-11-01", through: "2026-11-01" },
       "dead_symbol" => { symbol: "MATIC-USD", since: "2026-10-26", through: "2026-11-06" },
-      # The window yfinance asks for, opening at midnight in the exchange's zone, against the adapter's day-early one.
+      # The window yfinance asked for, opening at midnight in the exchange's zone, against the adapter's day-early one.
       "ctva_split_yfinance_window" => { symbol: "CTVA", since: "2026-09-24", through: "2026-10-08",
                                         opens_in: "America/New_York" },
       "ai_paris_yfinance_window" => { symbol: "AI.PA", since: "2026-10-26", through: "2026-11-06",

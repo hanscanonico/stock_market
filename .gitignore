@@ -46,10 +46,6 @@
 # (see bin/vendor_js); nothing is ever installed, so there must be no node_modules.
 /node_modules/
 
-# Python
-__pycache__/
-*.pyc
-
 # schema.rb is not the source of truth when schema_format = :sql
 /db/schema.rb
 

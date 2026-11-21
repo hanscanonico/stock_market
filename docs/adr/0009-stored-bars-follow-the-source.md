@@ -24,9 +24,9 @@ ticker: `SB` "Sugar" was Safe Bulkers, `CL` "Crude Oil" was Colgate-Palmolive.
 
 ## Decision
 
-- **Finished sessions only.** `asset_data.py` drops a bar whose session is still
-  trading, from Yahoo's `currentTradingPeriod` (epoch seconds on yfinance 0.2,
-  Timestamps on 1.x). The newest stored bar, and so the Arena's "today", is the
+- **Finished sessions only.** `PriceSources::YahooChartRowsService#finished_sessions`
+  (`asset_data.py` until STO-99 removed Python, 2026-11-21) drops a bar whose session
+  is still trading, from Yahoo's `currentTradingPeriod`. The newest stored bar, and so the Arena's "today", is the
   newest finished session.
 - **Re-read and rewrite.** Each sync re-reads from 30 days before the newest
   stored bar, even after an outage, and upserts what comes back.
@@ -42,8 +42,9 @@ ticker: `SB` "Sugar" was Safe Bulkers, `CL` "Crude Oil" was Colgate-Palmolive.
 - **Three modes.** `history: :reread` (the nightly sync), `:full` (the one-off
   `bin/rails data:refresh_history`) and `:merge` (a CSV file, which is neither a
   full history nor filtered by date).
-- **Major units, currency from the source.** The script divides GBp, GBX, ZAc,
-  ILA and USX quotes by 100 and reports the currency; the asset takes it.
+- **Major units, currency from the source.** `PriceSources::YahooChartRowsService`
+  (`MINOR_UNITS`, `#in_major_units`) divides GBp, GBX, ZAc, ILA and USX quotes by
+  100 and reports the currency; `Assets::SyncService` gives it to the asset.
 - **Rows.** A zero close is rejected. A zero open, high or low is filled from the
   close, as Yahoo sometimes sends an index bar with only its close.
 - **Quality check.** `MarketDataQualityCheckJob` (06:20 UTC) alerts on zero

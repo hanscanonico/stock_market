@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-# Expected values are what yfinance 1.7.0 and asset_data.py stored from the same recorded answer.
+# Expected values are what yfinance 1.7.0 and the retired asset_data.py stored from the same recorded answer.
 RSpec.describe PriceSources::YahooChartRowsService do
   def rows_for(name, since: yahoo_since(name), now: yahoo_now(name))
     described_class.call(yahoo_chart(name), now: now, since: since)
