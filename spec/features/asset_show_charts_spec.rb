@@ -16,7 +16,7 @@ RSpec.describe "Asset Show Charts", type: :feature, js: true do
   it "renders the price chart, type toggles, hidden panes, and quick-select controls", :aggregate_failures do
     expect(page).to have_css("[data-controller~='stock-chart'] canvas[data-stock-chart-target='canvas']")
     container = find("[data-controller~='stock-chart']")
-    expect(container["data-stock-chart-data-value"]).to be_present
+    expect(container["data-stock-chart-url-value"]).to eq(chart_instrument_path(stock.symbol))
 
     expect(page).to have_button(I18n.t("shared.chart.line"))
     expect(page).to have_button(I18n.t("shared.chart.bar"))

@@ -2,23 +2,35 @@ import { Controller } from "@hotwired/stimulus"
 import { loadChartJs } from "chart_js_loader"
 
 export default class extends Controller {
-  static targets = ["canvas"]
+  static targets = ["canvas", "status"]
   static values = {
     data: Object,
+    url: String,
+    errorMessage: String,
     type: String,
     options: Object
   }
 
   pendingDatasets = []
+  #pendingIndicatorDatasets = new Map()
+  #dataRequest = null
 
   async connect() {
+    const request = this.#dataRequest = new AbortController()
+    const [chartJsLoaded, data] = await Promise.all([loadChartJs(), this.#loadData(request.signal)])
+    if (request.signal.aborted || !this.element.isConnected) return
     // Load Chart.js here so a failed fetch degrades to a warning instead of
     // throwing "window.Chart is not a constructor" on a blank canvas.
-    if (!(await loadChartJs())) {
+    if (!chartJsLoaded) {
       console.warn("stock-chart: Chart.js failed to load; price chart unavailable")
+      this.#showError()
       return
     }
-    if (!this.element.isConnected) return
+    if (!data) {
+      console.warn("stock-chart: chart data failed to load")
+      this.#showError()
+      return
+    }
     // Zoom is optional — its failure must not blank the chart.
     try {
       await this.loadZoomPlugin()
@@ -26,8 +38,29 @@ export default class extends Controller {
       console.warn("stock-chart: zoom plugin failed to load; pan/zoom disabled")
     }
     if (!this.element.isConnected) return
-    this.createChart()
+    this.createChart(data)
     this.#flushPendingDatasets()
+    if (this.hasStatusTarget) this.statusTarget.hidden = true
+    window.dispatchEvent(new CustomEvent("price-chart:ready"))
+  }
+
+  async #loadData(signal) {
+    if (!this.urlValue) return this.dataValue
+    try {
+      const response = await fetch(this.urlValue, {
+        headers: { Accept: "application/json" },
+        signal
+      })
+      return response.ok ? await response.json() : null
+    } catch {
+      return null
+    }
+  }
+
+  #showError() {
+    if (!this.hasStatusTarget) return
+    this.statusTarget.textContent = this.errorMessageValue
+    this.statusTarget.classList.add("is-error")
   }
 
   async loadZoomPlugin() {
@@ -37,7 +70,7 @@ export default class extends Controller {
     await import("chartjs-plugin-zoom")
   }
 
-  createChart() {
+  createChart(data) {
     const ctx = this.canvasTarget.getContext('2d')
     const options = this.optionsValue || {}
 
@@ -52,7 +85,7 @@ export default class extends Controller {
 
     this.chart = new window.Chart(ctx, {
       type: this.typeValue || 'line',
-      data: this.dataValue,
+      data,
       options: options
     })
   }
@@ -89,13 +122,18 @@ export default class extends Controller {
   }
 
   #flushPendingDatasets() {
+    this.#pendingIndicatorDatasets.forEach((datasets, prefix) => this.replaceIndicatorDatasets(prefix, datasets))
+    this.#pendingIndicatorDatasets.clear()
     if (this.pendingDatasets.length === 0) return
     this.addDatasets(this.pendingDatasets)
     this.pendingDatasets = []
   }
 
   replaceIndicatorDatasets(prefix, datasets) {
-    if (!this.chart) return
+    if (!this.chart) {
+      this.#pendingIndicatorDatasets.set(prefix, datasets)
+      return
+    }
     this.chart.data.datasets = this.chart.data.datasets.filter(d => !d.label?.startsWith(prefix))
     datasets.forEach(d => this.chart.data.datasets.push(d))
     this.chart.update()
@@ -113,6 +151,7 @@ export default class extends Controller {
   }
 
   disconnect() {
+    this.#dataRequest?.abort()
     if (this.chart) {
       this.chart.destroy()
     }

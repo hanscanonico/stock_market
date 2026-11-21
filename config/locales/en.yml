@@ -599,6 +599,8 @@ en:
       bar: "Bar"
       reset_zoom: "Reset Zoom"
       price_chart: "Price Chart"
+      loading: "Loading chart…"
+      load_failed: "The chart could not be loaded. Reload the page to try again."
     amount:
       custom: "Custom:"
       enter_amount: "Enter amount"

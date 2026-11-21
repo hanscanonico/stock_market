@@ -14,6 +14,8 @@ Disallow: /*?items=
 Disallow: /*&items=
 Disallow: /instruments/*/indicators
 Disallow: /fr/instruments/*/indicators
+Disallow: /instruments/*/chart
+Disallow: /fr/instruments/*/chart
 Disallow: /instruments/asset_options
 Disallow: /*?start_date=
 Disallow: /*&start_date=

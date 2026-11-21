@@ -7,6 +7,7 @@ module Assets
 
     SEO_DESCRIPTION_LENGTH = 155
     GUIDES_SHOWN = 4
+    CHART_PARAMS = %i[start_date end_date compare_with display_currency comparison_mode].freeze
     ELIDING_INITIAL = /\A[aeiouhàâäéèêëîïôöùûü]/i # French "de" → "d'" before a vowel or mute h
 
     def self.build(params:, ability:)
@@ -19,8 +20,8 @@ module Assets
                 :compare_with_symbol, :comparison_asset, :comparison_asset_values,
                 :display_currency, :available_currencies, :currency_options,
                 :converted_asset_values, :converted_comparison_values,
-                :chart_data, :chart_options,
-                :comparison_stats, :price_stats, :returns_strip,
+                :chart_options,
+                :comparison_stats, :price_stats,
                 :history_limited
 
     def initialize(params:, ability:)
@@ -30,6 +31,27 @@ module Assets
     end
 
     def comparison_choices = [comparison_asset].compact
+
+    def chart_data
+      @chart_data ||= Charts::DataBuilderService.call(
+        asset: @asset,
+        asset_values: @converted_asset_values,
+        comparison_asset: @comparison_asset,
+        comparison_asset_values: @converted_comparison_values
+      )
+    end
+
+    def returns_strip
+      return @returns_strip if defined?(@returns_strip)
+
+      @returns_strip = Assets::ReturnsStripService.call(
+        asset: @asset, source_currency: @asset.currency, target_currency: @display_currency || @asset.currency
+      )
+    end
+
+    def chart_params
+      @params.to_h.symbolize_keys.slice(*CHART_PARAMS).compact_blank
+    end
 
     def about_text
       return @about_text if defined?(@about_text)
@@ -105,11 +127,9 @@ module Assets
       load_display_currency
       gate_currency
       convert_all_values
-      build_chart_data
       build_chart_options
       build_comparison_stats_if_needed
       build_price_statistics
-      build_returns_strip
     end
 
     def load_comparison_data
@@ -166,15 +186,6 @@ module Assets
       end
     end
 
-    def build_chart_data
-      @chart_data = Charts::DataBuilderService.call(
-        asset: @asset,
-        asset_values: @converted_asset_values,
-        comparison_asset: @comparison_asset,
-        comparison_asset_values: @converted_comparison_values
-      )
-    end
-
     def build_chart_options
       title = "#{@asset.symbol} Price Chart#{" vs #{@comparison_asset.symbol}" if @comparison_asset}"
       unit = ApplicationHelper::CURRENCY_UNITS.fetch(@display_currency, @display_currency)
@@ -201,13 +212,6 @@ module Assets
       return unless @converted_asset_values.size > 1
 
       @price_stats = Assets::Value.price_stats(@converted_asset_values)
-    end
-
-    def build_returns_strip
-      target_currency = @display_currency || @asset.currency
-      @returns_strip = Assets::ReturnsStripService.call(
-        asset: @asset, source_currency: @asset.currency, target_currency: target_currency
-      )
     end
 
     def build_currency_options(currencies)
