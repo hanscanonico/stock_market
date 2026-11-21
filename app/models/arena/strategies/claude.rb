@@ -8,6 +8,11 @@ module Arena
         @config.fetch(:model)
       end
 
+      # The ranking comes from the stored decision; #score only reads the universe's assets.
+      def window_rows
+        0
+      end
+
       def score(values_by_asset, as_of)
         by_id = values_by_asset.keys.index_by(&:id)
         ranked_ids(as_of).filter_map { |id| by_id[id] }

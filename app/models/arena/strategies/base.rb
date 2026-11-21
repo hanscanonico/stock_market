@@ -14,6 +14,11 @@ module Arena
         @config.fetch(:top_n, 5)
       end
 
+      # Trailing rows per asset that #score reads; fewer than the full window only where the ranking cannot change.
+      def window_rows
+        RecentWindowService::DEFAULT_ROWS
+      end
+
       # @return [Array<Hash{asset:, score:}>] sorted best-first
       def score(_values_by_asset, _as_of)
         raise NotImplementedError

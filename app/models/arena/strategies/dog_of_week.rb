@@ -5,9 +5,11 @@ module Arena
     # Contrarian bounce hunter ("dogs of the week"): buy the biggest recent
     # losers, betting on mean reversion. The most negative trailing return wins.
     class DogOfWeek < Base
-      def score(values_by_asset, _as_of)
-        lookback = @config.fetch(:lookback, 5)
+      def window_rows
+        lookback + 1
+      end
 
+      def score(values_by_asset, _as_of)
         scored = values_by_asset.filter_map do |asset, values|
           next if values.size < lookback + 1
 
@@ -19,6 +21,12 @@ module Arena
           { asset: asset, score: -ret } # most negative return = biggest dog = best
         end
         scored.sort_by { |pick| -pick[:score] }
+      end
+
+      private
+
+      def lookback
+        @config.fetch(:lookback, 5)
       end
     end
   end

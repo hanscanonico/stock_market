@@ -36,7 +36,7 @@ module Arena
 
     def plan
       top_n = @agent.strategy.top_n
-      ranked = ScoringService.call(agent: @agent, as_of: @on, depth: top_n + hysteresis_band).pluck(:asset)
+      ranked = ranked_assets(top_n + hysteresis_band)
       target_ids = ranked.first(top_n).map(&:id) # the ideal book
       tolerated_ids = ranked.map(&:id)           # top_n + band: keep if already held
 
@@ -47,6 +47,13 @@ module Arena
       to_buy_ids = (target_ids - kept_ids).first([top_n - kept_ids.size, 0].max)
 
       [to_sell, ranked.select { |asset| to_buy_ids.include?(asset.id) }]
+    end
+
+    def ranked_assets(depth)
+      strategy = @agent.strategy
+      universe = UniverseService.call(agent: @agent, as_of: @on)
+      window = RecentWindowService.call(assets: universe, as_of: @on, rows: strategy.window_rows)
+      strategy.score(window, @on).first(depth).pluck(:asset)
     end
 
     def hysteresis_band

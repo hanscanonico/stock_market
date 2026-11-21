@@ -3,6 +3,7 @@
 module Arena
   module Strategies
     # Mean reversion: buy the most oversold assets (lowest RSI under a threshold).
+    # Keeps the full window: Wilder smoothing carries its warmup, so a shorter one would change rankings.
     class OversoldRsi < Base
       def score(values_by_asset, _as_of)
         period = @config.fetch(:rsi_period, 14)
