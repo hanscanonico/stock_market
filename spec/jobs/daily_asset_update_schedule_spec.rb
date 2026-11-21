@@ -37,6 +37,41 @@ RSpec.describe "Daily asset update schedule", type: :job do
     end
   end
 
+  describe "timing" do
+    def start_of(options)
+      Fugit::Cron.parse(options[:schedule]).next_time(Time.utc(2026, 11, 21)).to_utc_time
+    end
+
+    let(:morning_consumers) { schedule.values_at(:alpha_arena_daily, :evaluate_saved_screeners, :evaluate_indicator_alerts) }
+
+    it "starts each category on its own minute" do
+      starts = entries.each_value.map { |options| start_of(options) }
+
+      expect(starts.uniq.size).to eq(entries.size)
+    end
+
+    it "waits for Yahoo's previous session and finishes before the morning consumers" do
+      first_consumer = morning_consumers.map { |options| start_of(options) }.min
+
+      entries.each do |key, options|
+        expect(start_of(options)).to be_between(Time.utc(2026, 11, 21, 3), first_consumer - 30.minutes), key.to_s
+      end
+    end
+
+    it "waits for the winter close of the futures session to sync commodities" do
+      commodity = entries.values.find { |options| options[:args].first[:category] == "commodity" }
+
+      expect(start_of(commodity)).to be > Time.utc(2026, 11, 21, 4, 59)
+    end
+
+    it "catches up after Yahoo's late publications, with the arguments the job accepts" do
+      catch_up = schedule.fetch(:catch_up_asset_update)
+
+      expect([catch_up[:class], catch_up[:args]]).to eq(["CatchUpAssetUpdateJob", [{ locale: "fr" }]])
+      expect(start_of(catch_up)).to be > Time.utc(2026, 11, 21, 10)
+    end
+  end
+
   it "collects every defined symbol of the scheduled category" do
     entries.each_value do |options|
       category = options[:args].first[:category]

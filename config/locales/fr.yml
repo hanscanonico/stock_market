@@ -587,6 +587,7 @@ fr:
         only_synced: "synchronisés uniquement"
         source_labels:
           schedule: "Planifiée"
+          catch_up: "Rattrapage"
           admin: "Admin"
       show:
         title: "Synchronisation n°%{id}"

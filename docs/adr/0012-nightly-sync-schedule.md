@@ -1,0 +1,48 @@
+# 0012 — Nightly sync schedule and the morning catch-up
+
+- Status: Accepted
+- Date: 2026-11-21
+
+## Context
+
+After US clocks went back on 2026-11-01, the nightly sync stored prices one session late (STO-101).
+Stocks ran at 02:00 UTC, 21:00 in New York, before Yahoo adds the closed session to its daily
+history. Crypto at 02:30 UTC did not yet get the previous UTC day. Commodities at 04:00 UTC fell
+inside the futures' winter regular period, which ends at 04:59 UTC, so ADR 0009's unfinished-session
+rule dropped the previous day. Yahoo also publishes recent US listings, European listings and some
+ETFs later: a few are still two sessions back at 05:00 UTC.
+
+## Decision
+
+- **Each category starts after Yahoo has its previous session, in winter and summer time**, on its own
+  minute, and all finish before the Arena (06:00 UTC), saved screeners (06:45) and alerts (07:00),
+  which keep their times. A stock run takes about 2.5 minutes, the others seconds.
+
+  | Category | UTC (was) |
+  |---|---|
+  | index | 03:00 (03:00) |
+  | foreign_exchange | 03:30 (03:30) |
+  | stock | 03:45 (02:00) |
+  | crypto | 04:15 (02:30) |
+  | interest_rate | 04:30 (05:30) |
+  | etf | 05:00 (05:00) |
+  | commodity | 05:30 (04:00) |
+
+- **A catch-up at 10:30 UTC every day** (`CatchUpAssetUpdateJob`, lane `imports`) re-syncs only the
+  configured assets whose newest bar is older than the last session they should have, as a run with
+  source `catch_up` in `/admin/sync_runs`. It runs late enough for Yahoo's late publications, and
+  while no US session is open.
+- **"Behind" comes from the calendar alone** (`Asset.last_session_date`): yesterday UTC for crypto, the
+  previous weekday for every other category, FX included since its weekend bars are sporadic. There is
+  no exchange holiday calendar, so after a holiday a few assets re-sync needlessly, one request each.
+  Assets with no bar for `Asset::STALE_AFTER_DAYS` are left to the nightly run: they are the dead
+  symbols `MarketDataQualityCheckJob` reports.
+
+## Consequences
+
+- The 06:00–07:00 consumers read the previous session for nearly every asset; the few Yahoo publishes
+  later are fixed by 10:30 and reach them the next morning.
+- `MarketDataFreshnessCheckJob` counts only `schedule` runs for its missing and failing alerts, so a
+  catch-up run neither hides a missing nightly run nor skews the failure shares; its stalled alert
+  covers every run.
+- `PriceSources::YahooComparisonService` pauses during both import windows.

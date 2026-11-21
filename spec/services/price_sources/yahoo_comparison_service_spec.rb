@@ -124,4 +124,13 @@ RSpec.describe PriceSources::YahooComparisonService do
       expect([http.requests, summary[:stopped]]).to eq([[], true])
     end
   end
+
+  context "during the morning catch-up" do
+    before { answer_pg }
+
+    it "compares nothing" do
+      summary = compare("PG", at: Time.utc(2026, 11, 8, 10, 30))
+      expect([http.requests, summary[:stopped]]).to eq([[], true])
+    end
+  end
 end
