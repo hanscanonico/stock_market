@@ -17,7 +17,7 @@ Setup, exactly:
 2. `git -C /Users/hanscanonico/Projets/stock_market worktree add /Users/hanscanonico/Projets/stock_market/.claude/worktrees/improve-<slug> -b improve/<slug> origin/master`
 3. `cd` into that worktree, then link the untracked pieces the app needs:
    `ln -s /Users/hanscanonico/Projets/stock_market/config/master.key config/master.key`
-   and `ln -s /Users/hanscanonico/Projets/stock_market/venv venv` (`venv` is in `.git/info/exclude`; never `git add` it — stage only the files you changed)
+   (stage only the files you changed)
 4. Give the worktree its own test database so parallel worktrees never collide:
    `export TEST_ENV_NUMBER=_<slug-with-underscores>` (keep it exported for every command
    below) and `RAILS_ENV=test bin/rails db:create db:schema:load`.

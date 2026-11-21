@@ -75,7 +75,7 @@ end
 ## Background Jobs
 - **SolidQueue** (database-backed, runs inside Puma in production via `SOLID_QUEUE_IN_PUMA`)
 - Jobs in `app/jobs/`
-- **Named lanes** (`config/queue.yml`): route every job with `queue_as` — `critical` (money/time-sensitive: Stripe webhooks, Arena round opening, plus the `QueueLagWatchdogJob` that alerts when another lane stops draining), `notifications` (user-facing email), `arena` (heavy daily orchestration), `imports` (slow Python market-data I/O), `maintenance` (housekeeping), or `default`. A dedicated worker pool serves `critical` alone; a bulk pool serves the rest, so the import fan-out and notifications can never delay critical work (see `docs/adr/0001-market-data-freshness.md`)
+- **Named lanes** (`config/queue.yml`): route every job with `queue_as` — `critical` (money/time-sensitive: Stripe webhooks, Arena round opening, plus the `QueueLagWatchdogJob` that alerts when another lane stops draining), `notifications` (user-facing email), `arena` (heavy daily orchestration), `imports` (slow market-data I/O against Yahoo), `maintenance` (housekeeping), or `default`. A dedicated worker pool serves `critical` alone; a bulk pool serves the rest, so the import fan-out and notifications can never delay critical work (see `docs/adr/0001-market-data-freshness.md`)
 - In development, jobs run inline via `:async` adapter — no separate process needed
 
 ## Feature flags
@@ -93,7 +93,6 @@ end
 - **Backups**: `bin/backup_db` nightly (systemd timer) → `~/backups/`, 14-day rotation
 - **Email**: Resend via SMTP, from `noreply@vantage-ledger.com`
 - **Credentials**: Separate per environment — `credentials.yml.enc` (dev) and `credentials/production.yml.enc` (prod), each with its own master key
-- CSV temp files written to `Rails.root.join("tmp/")` (not root — no write permission)
 
 ## Testing Rules
 - Use **RSpec** for all tests
@@ -106,11 +105,10 @@ end
 - Never use "when" in `it` descriptions — move the condition into a wrapping `context` block instead (RSpec/NoWhenInIt)
 
 ## Domain Notes
-- Asset data comes from Yahoo through `PriceSources::RolloutService`: the in-app Ruby client (ADR 0010) for the symbols the `yahoo_ruby_client` Flipper feature covers, yfinance for the rest
-- yfinance runs as Python scripts (`venv/bin/python`); the image installs exactly `requirements.txt`, the lock compiled from `requirements.in` for the image's Python 3.11: `uv pip compile requirements.in --python-version 3.11 --python-platform x86_64-unknown-linux-gnu --no-header --no-annotate -o requirements.txt`, then run `test_asset_data.py` on the new set
+- Asset data comes from Yahoo through one price source, the in-app Ruby client `PriceSources::YahooService`; read `docs/adr/0010-fetch-yahoo-prices-from-ruby.md` before changing it. There is no Python in the app or the image
 - Asset categories: `stock`, `index`, `crypto`, `foreign_exchange`, `commodity`, `interest_rate`, `etf`
 - Symbol data lives in `config/symbols/<category>.yml`, loaded at boot via the thin loader modules in `app/models/concerns/symbols_names/` (e.g. `SymbolsNames::StockNames`)
-- Stored bars follow Yahoo: read `docs/adr/0009-stored-bars-follow-the-source.md` before changing `Assets::SyncService` or `asset_data.py`. A symbol Yahoo stops quoting moves to its successor through `config/symbols/successors.yml` plus a data migration; `bin/rails data:refresh_history` re-fetches every asset's full history
+- Stored bars follow Yahoo: read `docs/adr/0009-stored-bars-follow-the-source.md` before changing `Assets::SyncService` or `PriceSources::YahooChartRowsService`. A symbol Yahoo stops quoting moves to its successor through `config/symbols/successors.yml` plus a data migration; `bin/rails data:refresh_history` re-fetches every asset's full history
 - Indicators are defined once in `config/indicators.yml` and read through `IndicatorConfig`; calculators return `{ output_name: [values] }`. `spec/models/indicator_registry_contract_spec.rb` holds every entry to its declared outputs and warmup (see `docs/adr/0006-indicator-definitions.md`)
 
 ## Asset Architecture

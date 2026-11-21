@@ -14,7 +14,7 @@ WORKDIR /rails
 
 # Install base packages
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y curl libjemalloc2 libvips postgresql-client python3 python3-pip python3-venv && \
+    apt-get install --no-install-recommends -y curl libjemalloc2 libvips postgresql-client tzdata && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 # Set production environment
@@ -36,10 +36,6 @@ COPY Gemfile Gemfile.lock ./
 RUN bundle install && \
     rm -rf ~/.bundle/ "${BUNDLE_PATH}"/ruby/*/cache "${BUNDLE_PATH}"/ruby/*/bundler/gems/*/.git && \
     bundle exec bootsnap precompile --gemfile
-
-# requirements.txt is resolved for this base image's Python (3.11 on bookworm); recompile it when the base changes
-COPY requirements.txt ./
-RUN python3 -m venv venv && venv/bin/pip install --no-cache-dir --no-deps -r requirements.txt && venv/bin/pip check
 
 # Copy application code
 COPY . .

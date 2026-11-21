@@ -182,8 +182,8 @@ RSpec.describe PriceSources::YahooService do
   end
 
   describe "the contract with AssetSyncJob" do
-    it "keeps the job's concurrency guard longer than a fetch and its ^GSPC check" do
-      expect(AssetSyncJob::CONCURRENCY_DURATION).to be > (2 * PriceSources::ImpersonatedHttpService::TIMEOUT).seconds
+    it "keeps the job's concurrency guard longer than a sync's two fetches, each with its ^GSPC check" do
+      expect(AssetSyncJob::CONCURRENCY_DURATION).to be > (4 * PriceSources::ImpersonatedHttpService::TIMEOUT).seconds
     end
   end
 

@@ -8,11 +8,4 @@ namespace :yahoo do
     recorded.each { |name, recording| puts "#{name}: #{recording['symbol']} answered #{recording['status']}" }
     puts "Recorded #{recorded.size} new fixtures in #{PriceSources::YahooFixtureRecorderService::DIRECTORY}"
   end
-
-  desc "Compare yfinance with the Ruby Yahoo adapter over every configured symbol's full history " \
-       "(live requests, paced; rerun to resume or retry)"
-  task compare: :environment do
-    summary = PriceSources::YahooComparisonService.call
-    puts "#{summary[:text]} Report: #{summary[:report]}"
-  end
 end

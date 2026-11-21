@@ -45,4 +45,5 @@ ETFs later: a few are still two sessions back at 05:00 UTC.
 - `MarketDataFreshnessCheckJob` counts only `schedule` runs for its missing and failing alerts, so a
   catch-up run neither hides a missing nightly run nor skews the failure shares; its stalled alert
   covers every run.
-- `PriceSources::YahooComparisonService` pauses during both import windows.
+- `PriceSources::YahooComparisonService` paused during both import windows, until STO-99 removed it with
+  yfinance on 2026-11-21.

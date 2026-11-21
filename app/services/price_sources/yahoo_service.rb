@@ -8,7 +8,7 @@ module PriceSources
     MAX_HISTORY = 3_122_064_000 # yfinance's period="max", in seconds
     CONTROL_SYMBOL = "^GSPC"
     CONTROL_PARAMS = { range: "5d", interval: "1d", includePrePost: false, events: "div,splits" }.freeze
-    # What curl_cffi escapes for yfinance in a symbol: ^GSPC goes out as %5EGSPC, EURUSD=X as is.
+    # What curl_cffi escaped for yfinance in a symbol: ^GSPC goes out as %5EGSPC, EURUSD=X as is.
     PATH_UNSAFE = /[^\w.\-~=]/
 
     def self.chart_url(symbol)
