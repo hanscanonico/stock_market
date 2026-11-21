@@ -6,6 +6,7 @@ class Asset < ApplicationRecord
 
   CATEGORIES = %w[stock crypto index foreign_exchange commodity interest_rate etf].freeze
   STALE_AFTER_DAYS = 10
+  WEEKEND_TRADED_CATEGORIES = %w[crypto].freeze
 
   NAMES_MODULES = {
     stock: SymbolsNames::StockNames,
@@ -77,6 +78,16 @@ class Asset < ApplicationRecord
   class << self
     def stale_cutoff
       Date.current - STALE_AFTER_DAYS
+    end
+
+    # From the calendar alone: a market holiday makes a few assets look behind, at one request each.
+    def last_session_date(category, on: Date.current)
+      WEEKEND_TRADED_CATEGORIES.include?(category.to_s) ? on.yesterday : on.prev_weekday
+    end
+
+    def behind_last_session(on: Date.current)
+      CATEGORIES.map { |category| by_type(category).where(current_price_date: ...last_session_date(category, on: on)) }
+                .reduce(:or)
     end
 
     # One index probe per asset; last_synced_at is no substitute, it moves on days that bring no new bar.

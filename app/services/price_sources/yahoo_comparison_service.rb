@@ -27,8 +27,9 @@ module PriceSources
     PYTHON = Rails.root.join("venv/bin/python")
     REPLAY_SCRIPT = Rails.root.join("asset_data_replay.py")
     PAUSE = 3
-    # config/recurring.yml imports from 02:00 to about 05:31 UTC, from the same home IP.
-    IMPORT_WINDOW = ((1.hour + 45.minutes).to_i...(5.hours + 45.minutes).to_i)
+    # config/recurring.yml imports from 03:00 to about 05:31 UTC and catches up at 10:30, from the same home IP.
+    IMPORT_WINDOWS = [((2.hours + 45.minutes).to_i...(5.hours + 45.minutes).to_i),
+                      ((10.hours + 15.minutes).to_i...11.hours.to_i)].freeze
     PRICE_FIELDS = Assets::SyncService::PRICE_FIELDS
     FIELDS = Assets::SyncService::NUMERIC_FIELDS
     EXACT_FIELDS = (FIELDS - PRICE_FIELDS).freeze
@@ -67,7 +68,7 @@ module PriceSources
       results = previous_results
       @stopped = false
       pending(results).each do |symbol|
-        @stopped = IMPORT_WINDOW.cover?(Time.current.utc.seconds_since_midnight)
+        @stopped = during_import?
         break if @stopped
 
         results[symbol] = compare(symbol)
@@ -79,6 +80,11 @@ module PriceSources
     end
 
     private
+
+    def during_import?
+      now = Time.current.utc.seconds_since_midnight
+      IMPORT_WINDOWS.any? { |window| window.cover?(now) }
+    end
 
     def results_file
       @directory.join("results.jsonl")

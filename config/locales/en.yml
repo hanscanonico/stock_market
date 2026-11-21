@@ -543,6 +543,7 @@ en:
         only_synced: "synced only"
         source_labels:
           schedule: "Schedule"
+          catch_up: "Catch-up"
           admin: "Admin"
       show:
         title: "Sync Run #%{id}"
