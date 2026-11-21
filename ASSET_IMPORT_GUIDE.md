@@ -39,7 +39,7 @@ DRY_RUN=true SYMBOL=AAPL NAME='Apple Inc.' rails data:import_asset
 
 ## What a Fetch Does
 
-`Assets::SyncService` asks its price source for a symbol's daily bars: the full history for a new asset, otherwise from 30 days before the newest stored bar (ADR-0009). `PriceSources::YahooService` makes one request to Yahoo's chart endpoint and `PriceSources::YahooChartRowsService` turns the answer into rows.
+`Assets::SyncService` asks its price source for a symbol's daily bars: the full history for a new asset, otherwise from 30 days before the newest stored bar (ADR-0009). `PriceSources::YahooService` makes one request to Yahoo's chart endpoint (and a second, for `^GSPC`, when no bar comes back) and `PriceSources::YahooChartRowsService` turns the answer into rows.
 
 A symbol Yahoo can prove has no data raises `PriceSources::NoDataError` (final, not retried); anything else that goes wrong raises `PriceSources::FetchError`, which the jobs retry. ADR-0010 lists which answer is which.
 

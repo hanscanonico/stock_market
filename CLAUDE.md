@@ -93,7 +93,6 @@ end
 - **Backups**: `bin/backup_db` nightly (systemd timer) → `~/backups/`, 14-day rotation
 - **Email**: Resend via SMTP, from `noreply@vantage-ledger.com`
 - **Credentials**: Separate per environment — `credentials.yml.enc` (dev) and `credentials/production.yml.enc` (prod), each with its own master key
-- CSV temp files written to `Rails.root.join("tmp/")` (not root — no write permission)
 
 ## Testing Rules
 - Use **RSpec** for all tests
