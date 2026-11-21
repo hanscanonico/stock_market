@@ -117,11 +117,4 @@ RSpec.describe Arena::LeaderboardPage do
 
     count_queries { described_class.build(params: { horizon: "day" }).rows }
   end
-
-  def count_queries(&)
-    count = 0
-    counter = ->(_name, _start, _finish, _id, payload) { count += 1 unless payload[:name] == "SCHEMA" }
-    ActiveSupport::Notifications.subscribed(counter, "sql.active_record", &)
-    count
-  end
 end

@@ -10,7 +10,7 @@ module Arena
 
       def score(values_by_asset, _as_of)
         scored = values_by_asset.filter_map do |asset, values|
-          next if values.size < lookback + 1
+          next if values.size < window_rows
 
           closes = values.map(&:close)
           base = closes[-(lookback + 1)]

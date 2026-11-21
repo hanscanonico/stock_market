@@ -12,7 +12,7 @@ module Arena
 
       def score(values_by_asset, _as_of)
         scored = values_by_asset.filter_map do |asset, values|
-          next if values.size < period + 1
+          next if values.size < window_rows
 
           upper = Indicators::SeriesResolverService.call(
             asset_values: values, kind: "bollinger_bands", period: period, output: "upper"

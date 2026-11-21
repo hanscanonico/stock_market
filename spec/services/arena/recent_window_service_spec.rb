@@ -13,13 +13,6 @@ RSpec.describe Arena::RecentWindowService do
     end
   end
 
-  def count_queries(&)
-    count = 0
-    counter = ->(_name, _start, _finish, _id, payload) { count += 1 unless payload[:name] == "SCHEMA" }
-    ActiveSupport::Notifications.subscribed(counter, "sql.active_record", &)
-    count
-  end
-
   before do
     closes_on(asset, 0 => 13, 2 => 11, 1 => 12, 3 => 10)
     closes_on(other, 0 => 22, 1 => 21)
@@ -75,7 +68,10 @@ RSpec.describe Arena::RecentWindowService do
 
   context "with no assets" do
     it "returns an empty hash without querying" do
-      expect(count_queries { expect(described_class.call(assets: [], as_of: today)).to eq({}) }).to eq(0)
+      window = nil
+
+      expect(count_queries { window = described_class.call(assets: [], as_of: today) }).to eq(0)
+      expect(window).to eq({})
     end
   end
 end
