@@ -467,7 +467,29 @@ button.category-pill {
 }
 
 .chart-body {
+  position: relative;
   padding: var(--space-6);
+}
+
+.chart-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: var(--space-6);
+  color: var(--ink-muted);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+.chart-status[hidden] {
+  display: none;
+}
+
+.chart-status.is-error {
+  color: var(--negative);
 }
 
 .indicator-controls {

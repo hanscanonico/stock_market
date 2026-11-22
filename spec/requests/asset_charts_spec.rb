@@ -1,0 +1,88 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Instrument chart data", type: :request do
+  let(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
+  let(:comparison_asset) { create(:stock, symbol: "MSFT", name: "Microsoft Corporation", currency: "USD") }
+  let(:dates) { [3.years.ago.to_date, 2.days.ago.to_date, 1.day.ago.to_date] }
+
+  before do
+    seed_asset_values(stock, dates) { |_date, i| { close: 150.0 + i } }
+    seed_asset_values(comparison_asset, dates) { |_date, i| { close: 300.0 + i } }
+    fx_pair = create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD")
+    seed_asset_values(fx_pair, dates) { { close: 2.0 } }
+  end
+
+  def chart_json
+    response.parsed_body.deep_symbolize_keys
+  end
+
+  describe "GET /instruments/:symbol/chart" do
+    it "returns the price series as JSON, kept out of search indexes", :aggregate_failures do
+      get chart_instrument_path(stock.symbol)
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq("application/json")
+      expect(response.headers["X-Robots-Tag"]).to eq("noindex")
+      expect(chart_json[:labels]).to eq(dates.map(&:iso8601))
+      expect(chart_json[:datasets].map { |d| [d[:label], d[:data]] }).to eq([["Apple Inc.", %w[150.0 151.0 152.0]]])
+    end
+
+    it "serves the French route too" do
+      get "/fr/instruments/AAPL/chart"
+
+      expect(chart_json[:datasets].first[:data]).to eq(%w[150.0 151.0 152.0])
+    end
+
+    it "matches the series the page presenter builds for the same params", :aggregate_failures do
+      params = { start_date: 3.days.ago.to_date.iso8601, compare_with: "MSFT", display_currency: "EUR" }
+      page_params = ActionController::Parameters.new(symbol: "AAPL", **params).permit(:symbol, *params.keys)
+      expected = Assets::ShowPage.build(params: page_params, ability: Ability.new(nil)).chart_data
+
+      get chart_instrument_path(stock.symbol, **params)
+
+      expect(chart_json).to eq(JSON.parse(expected.to_json, symbolize_names: true))
+      expect(chart_json[:datasets].size).to eq(2)
+    end
+
+    it "converts to the requested display currency" do
+      get chart_instrument_path(stock.symbol, display_currency: "EUR")
+
+      expect(chart_json[:datasets].first[:data]).to eq(%w[75.0 75.5 76.0])
+    end
+
+    it "redirects an encoded symbol to its canonical chart path" do
+      create(:commodity, symbol: "CL=F")
+
+      get "/instruments/CL%3DF/chart?start_date=2024-01-01"
+
+      expect(response).to have_http_status(:moved_permanently)
+      expect(response.location).to end_with("/instruments/CL=F/chart?start_date=2024-01-01")
+    end
+
+    it "returns not found for an unknown symbol" do
+      get "/instruments/NOPE/chart"
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "is disallowed in robots.txt for both locales" do
+      rules = Rails.public_path.join("robots.txt").read
+
+      expect(rules).to include("Disallow: /instruments/*/chart\n", "Disallow: /fr/instruments/*/chart\n")
+    end
+  end
+
+  describe "GET /instruments/:symbol" do
+    it "points the chart at the endpoint with the page's own params instead of inlining the series",
+       :aggregate_failures do
+      get instrument_path(stock.symbol, start_date: dates.second.iso8601, compare_with: "MSFT")
+
+      chart = Nokogiri::HTML(response.body).at_css("[data-controller~='stock-chart']")
+      expect(chart["data-stock-chart-data-value"]).to be_nil
+      expect(chart["data-stock-chart-url-value"])
+        .to eq(chart_instrument_path(stock.symbol, start_date: dates.second.iso8601, compare_with: "MSFT"))
+    end
+  end
+end

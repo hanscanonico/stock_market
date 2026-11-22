@@ -45,6 +45,7 @@ Rails.application.routes.draw do
                             constraints: { symbol: %r{[^/]+} } do
       get "indicators/:kind", to: "assets#indicator", as: :indicator, on: :member,
                               constraints: ->(req) { IndicatorConfig::REGISTRY.key?(req.params[:kind]&.to_sym) }
+      get "chart", to: "assets#chart", as: :chart, on: :member, defaults: { format: :json }
     end
     resources :articles, only: %i[index show], param: :slug
     get "alpha-arena",       to: "arena#index", as: :alpha_arena

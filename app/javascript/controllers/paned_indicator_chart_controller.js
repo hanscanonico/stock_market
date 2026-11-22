@@ -12,13 +12,17 @@ export default class extends Controller {
   #zoomHandler = null
   #resetHandler = null
   #datasetsHandler = null
+  #readyHandler = null
+  #awaitingPriceChart = null
 
   connect() {
     this.#zoomHandler = this.#handlePriceChartZoom.bind(this)
     this.#resetHandler = this.#handlePriceChartZoomReset.bind(this)
     this.#datasetsHandler = this.#handleDatasetsChanged.bind(this)
+    this.#readyHandler = this.#handlePriceChartReady.bind(this)
     window.addEventListener("price-chart:zoom", this.#zoomHandler)
     window.addEventListener("price-chart:zoom-reset", this.#resetHandler)
+    window.addEventListener("price-chart:ready", this.#readyHandler)
     document.body.addEventListener(this.#datasetsEventName, this.#datasetsHandler)
     // Attach listeners before awaiting Chart.js — indicator_controller dispatches on its own connect.
     this.#chartJsLoad = this.#loadChartJs()
@@ -27,6 +31,7 @@ export default class extends Controller {
   disconnect() {
     window.removeEventListener("price-chart:zoom", this.#zoomHandler)
     window.removeEventListener("price-chart:zoom-reset", this.#resetHandler)
+    window.removeEventListener("price-chart:ready", this.#readyHandler)
     document.body.removeEventListener(this.#datasetsEventName, this.#datasetsHandler)
     if (this.#chart) {
       this.#chart.destroy()
@@ -53,13 +58,27 @@ export default class extends Controller {
     const request = ++this.#latestRequest
 
     if (datasets.length === 0) {
+      this.#awaitingPriceChart = null
       this.element.hidden = true
       return
     }
     if (!(await this.#chartJsLoad)) return
     if (!this.element.isConnected) return
     if (request !== this.#latestRequest) return
+    if (!this.#stockChart()) {
+      this.#awaitingPriceChart = datasets
+      return
+    }
 
+    this.#awaitingPriceChart = null
+    this.#replaceDatasets(datasets)
+  }
+
+  // The pane borrows the price chart's labels, so it waits for that chart's data to arrive.
+  #handlePriceChartReady() {
+    if (!this.#awaitingPriceChart || !this.#stockChart()) return
+    const datasets = this.#awaitingPriceChart
+    this.#awaitingPriceChart = null
     this.#replaceDatasets(datasets)
   }
 

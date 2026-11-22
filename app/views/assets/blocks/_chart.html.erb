@@ -1,2 +1,2 @@
 <% sma_content = render("indicators") if @show.comparison_asset.blank? %>
-<%= render "shared/chart", chart_data: @show.chart_data, chart_options: @show.chart_options, show_type_buttons: true, title: t("assets.show.price_chart"), extra_controls: sma_content, pane_chrome: true %>
+<%= render "shared/chart", chart_url: chart_instrument_path(@show.asset.symbol, **@show.chart_params), chart_options: @show.chart_options, show_type_buttons: true, title: t("assets.show.price_chart"), extra_controls: sma_content, pane_chrome: true %>

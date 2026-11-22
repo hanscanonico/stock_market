@@ -7,7 +7,7 @@ class AssetsController < ApplicationController
   include LayoutPreferenceLoading
   include UrlPathEncoding
 
-  before_action :redirect_encoded_symbol, only: %i[show indicator]
+  before_action :redirect_encoded_symbol, only: %i[show indicator chart]
 
   def asset_options
     @filtered_assets = Asset.order(:name).in_category(params[:category]).excluding_symbol(params[:exclude])
@@ -55,6 +55,12 @@ class AssetsController < ApplicationController
     response.headers["X-Robots-Tag"] = "noindex"
     locals = @indicator.except(:warmup_values).merge(config: config)
     render partial: "indicator_controls", locals: locals, layout: false
+  end
+
+  def chart
+    show = Assets::ShowPage.build(params: show_params, ability: current_ability)
+    response.headers["X-Robots-Tag"] = "noindex"
+    render json: show.chart_data
   end
 
   private
