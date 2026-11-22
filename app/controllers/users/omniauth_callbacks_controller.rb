@@ -24,9 +24,8 @@ module Users
       after_signed_in(user)
     end
 
-    def after_linked(user)
-      flash[:notice] = t("devise.omniauth_callbacks.linked", kind: KIND)
-      sign_in_and_redirect user, event: :authentication
+    def after_email_taken(_user)
+      redirect_to new_user_session_path, alert: t("devise.omniauth_callbacks.email_taken", kind: KIND)
     end
 
     # Connecting replaced the password, which would otherwise end this session.

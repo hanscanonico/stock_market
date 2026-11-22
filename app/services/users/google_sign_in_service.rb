@@ -23,7 +23,7 @@ module Users
       return result(:unverified_email) unless @email_verified && @email.present?
 
       user = User.find_by(email: @email)
-      user ? link(user) : sign_up
+      user ? claim(user) : sign_up
     end
 
     private
@@ -39,10 +39,13 @@ module Users
       result(:connected, @current_user)
     end
 
-    def link(user)
-      user.skip_confirmation! unless user.confirmed?
+    # A confirmed password account keeps its password; only an address nobody proved they own is taken over.
+    def claim(user)
+      return result(:email_taken) if user.confirmed?
+
+      user.skip_confirmation!
       become_google_account(user)
-      result(:linked, user)
+      result(:signed_in, user)
     end
 
     # An account signs in with Google or with a password, never both: the old password stops working.

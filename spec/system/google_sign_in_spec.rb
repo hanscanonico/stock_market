@@ -21,12 +21,12 @@ RSpec.describe "Google sign-in", type: :system do
   context "with an existing account under the Google email" do
     let!(:user) { create(:user, email: "ada@example.com") }
 
-    it "signs them in from the sign-in page", :aggregate_failures do
+    it "refuses and sends them to sign in with their password", :aggregate_failures do
       visit new_user_session_path
       click_button "Continue with Google"
 
-      expect(page).to have_content("This account now signs in with Google only")
-      expect(user.reload).to be_google_connected
+      expect(page).to have_content("already signs in with a password").and have_button("Continue with Google")
+      expect(user.reload).not_to be_google_connected
     end
   end
 

@@ -31,10 +31,10 @@ RSpec.describe Users::GoogleSignInService do
   context "with a confirmed user under the Google email" do
     let!(:user) { create(:user, email: "Ada@Example.com") }
 
-    it "turns it into a Google account whose password no longer works", :aggregate_failures do
-      expect(result).to have_attributes(outcome: :linked, user:)
-      expect(user.reload).to have_attributes(google_uid: "google-uid-1")
-      expect(user.valid_password?("password123")).to be(false)
+    it "refuses and leaves the password account untouched", :aggregate_failures do
+      expect(result).to have_attributes(outcome: :email_taken, user: nil)
+      expect(user.reload).to have_attributes(google_uid: nil)
+      expect(user.valid_password?("password123")).to be(true)
     end
   end
 
@@ -42,7 +42,7 @@ RSpec.describe Users::GoogleSignInService do
     let!(:user) { create(:user, :unconfirmed, email: "ada@example.com") }
 
     it "confirms the account and discards the password set before the address was proven", :aggregate_failures do
-      expect(result).to have_attributes(outcome: :linked, user:)
+      expect(result).to have_attributes(outcome: :signed_in, user:)
       expect(user.reload).to be_confirmed
       expect(user.valid_password?("password123")).to be(false)
     end

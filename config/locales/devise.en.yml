@@ -31,7 +31,7 @@ en:
       failure: "Could not authenticate you from %{kind} because \"%{reason}\"."
       success: "Successfully authenticated from %{kind} account."
       connected: "Your %{kind} account is now connected. Your password no longer works: sign in with %{kind}."
-      linked: "Signed in with %{kind}. This account now signs in with %{kind} only; its password no longer works."
+      email_taken: "An account with this email already signs in with a password. Sign in with your password; you can then connect %{kind} from your account page."
       disconnect_requested: "We emailed you a link to choose a password. %{kind} stays connected until you use it."
       uid_taken: "This %{kind} account is already connected to another user."
       unverified_email: "%{kind} has not verified this email address, so we cannot sign you in with it."
