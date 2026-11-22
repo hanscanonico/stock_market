@@ -1,0 +1,53 @@
+<% set_seo(
+     title: t("privacy.seo.title"),
+     description: t("privacy.seo.description"),
+     canonical: privacy_url
+   ) %>
+<% content_for :cookie_wall, "off" %>
+
+<article class="article-page container-narrow">
+  <header class="article-header">
+    <h1 class="article-title">Politique de confidentialité</h1>
+    <p class="article-meta">Dernière mise à jour : 22 novembre 2026</p>
+  </header>
+
+  <div class="article-content">
+    <p>VantageLedger (vantage-ledger.com) est un service de données de marché et d'alertes par e-mail. Cette page indique ce que nous collectons, pourquoi, et qui d'autre le traite. Pour toute question : <%= mail_to "vantageledgerpro@gmail.com" %>.</p>
+
+    <h2>Ce que nous collectons</h2>
+    <ul>
+      <li><strong>Votre compte.</strong> Votre adresse e-mail et un mot de passe, que nous ne conservons que sous forme hachée. Le site fonctionne sans compte ; il en faut un pour les listes de suivi, les alertes et les screeners enregistrés.</li>
+      <li><strong>Connexion avec Google.</strong> Si vous vous connectez avec Google, nous recevons votre adresse e-mail et l'identifiant de votre compte Google. Nous ne demandons rien d'autre à Google et nous ne voyons jamais votre mot de passe Google.</li>
+      <li><strong>Ce que vous créez.</strong> Listes de suivi, alertes, screeners enregistrés, réglages de graphiques et agents Alpha Arena.</li>
+      <li><strong>Paiements.</strong> Stripe encaisse le paiement de l'abonnement Pro. Nous conservons vos identifiants de client et d'abonnement Stripe ainsi que l'état de l'abonnement. Nous ne recevons jamais votre numéro de carte.</li>
+      <li><strong>Utilisation.</strong> Si vous acceptez les cookies, nous enregistrons les pages vues et les actions dans le produit avec Google Analytics et PostHog. PostHog les relie à votre numéro de compte lorsque vous êtes connecté.</li>
+      <li><strong>Données techniques.</strong> Journaux du serveur et rapports d'erreur, qui contiennent des adresses IP et des informations sur le navigateur.</li>
+    </ul>
+
+    <h2>Pourquoi nous les utilisons</h2>
+    <p>Pour faire fonctionner votre compte, envoyer les e-mails que vous avez demandés (confirmation, réinitialisation du mot de passe, alertes), facturer les abonnements Pro, corriger les erreurs et voir quelles parties du produit sont utilisées. Nous ne vendons pas vos données et nous n'affichons aucune publicité.</p>
+
+    <h2>Qui les traite pour nous</h2>
+    <ul>
+      <li>Stripe : paiements.</li>
+      <li>Resend : envoi des e-mails.</li>
+      <li>Google : connexion avec Google, et Google Analytics si vous acceptez les cookies.</li>
+      <li>PostHog : analyse de l'usage du produit, si vous acceptez les cookies.</li>
+      <li>Sentry : rapports d'erreur.</li>
+      <li>Cloudflare : achemine le trafic entre vous et notre serveur.</li>
+    </ul>
+    <p>Certaines de ces sociétés traitent des données hors de votre pays, notamment aux États-Unis.</p>
+
+    <h2>Cookies</h2>
+    <p>Nous déposons les cookies nécessaires au fonctionnement du site : votre session, qui retient aussi votre langue, votre choix concernant les cookies, et un compteur quotidien de vos simulations. Les outils d'analyse ne se chargent qu'après votre acceptation du bandeau.</p>
+
+    <h2>Conservation et suppression</h2>
+    <p>Nous conservons vos données tant que votre compte existe. Vous pouvez supprimer votre compte à tout moment depuis la page du compte ; cela supprime le compte et tout ce que vous avez créé avec. Stripe conserve les justificatifs de paiement comme la loi l'exige. Vous pouvez déconnecter Google depuis la même page.</p>
+
+    <h2>Vos droits</h2>
+    <p>Vous pouvez demander une copie de vos données, une rectification ou une suppression en écrivant à <%= mail_to "vantageledgerpro@gmail.com" %>. Si vous résidez dans l'Union européenne, vous pouvez aussi saisir votre autorité de protection des données.</p>
+
+    <h2>Modifications</h2>
+    <p>Si cette politique change, nous mettons à jour cette page et la date en haut.</p>
+  </div>
+</article>

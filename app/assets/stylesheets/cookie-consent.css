@@ -6,7 +6,8 @@
   backdrop-filter: blur(2px);
 }
 
-.cookie-overlay[hidden] {
+.cookie-overlay[hidden],
+.cookie-overlay-off {
   display: none;
 }
 
