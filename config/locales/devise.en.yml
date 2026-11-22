@@ -30,8 +30,9 @@ en:
     omniauth_callbacks:
       failure: "Could not authenticate you from %{kind} because \"%{reason}\"."
       success: "Successfully authenticated from %{kind} account."
-      connected: "Your %{kind} account is now connected."
-      disconnected: "Your %{kind} account is disconnected. If you never set a password, use \"Forgot your password?\" on the sign-in page to create one."
+      connected: "Your %{kind} account is now connected. Your password no longer works: sign in with %{kind}."
+      linked: "Signed in with %{kind}. This account now signs in with %{kind} only; its password no longer works."
+      disconnect_requested: "We emailed you a link to choose a password. %{kind} stays connected until you use it."
       uid_taken: "This %{kind} account is already connected to another user."
       unverified_email: "%{kind} has not verified this email address, so we cannot sign you in with it."
       invalid: "We could not create an account from your %{kind} profile. Please sign up with your email instead."

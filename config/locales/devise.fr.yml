@@ -28,8 +28,9 @@ fr:
     omniauth_callbacks:
       failure: "Impossible de vous authentifier depuis %{kind} car \"%{reason}\"."
       success: "Authentifié avec succès depuis le compte %{kind}."
-      connected: "Votre compte %{kind} est maintenant connecté."
-      disconnected: "Votre compte %{kind} est déconnecté. Si vous n’avez jamais défini de mot de passe, utilisez « Mot de passe oublié ? » sur la page de connexion pour en créer un."
+      connected: "Votre compte %{kind} est maintenant connecté. Votre mot de passe ne fonctionne plus : connectez-vous avec %{kind}."
+      linked: "Connecté avec %{kind}. Ce compte se connecte désormais uniquement avec %{kind} ; son mot de passe ne fonctionne plus."
+      disconnect_requested: "Nous vous avons envoyé un lien par e-mail pour choisir un mot de passe. %{kind} reste connecté tant que vous ne l’avez pas utilisé."
       uid_taken: "Ce compte %{kind} est déjà connecté à un autre utilisateur."
       unverified_email: "%{kind} n’a pas vérifié cette adresse email, nous ne pouvons donc pas vous connecter avec."
       invalid: "Impossible de créer un compte à partir de votre profil %{kind}. Inscrivez-vous plutôt avec votre email."

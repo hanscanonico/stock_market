@@ -31,10 +31,10 @@ RSpec.describe Users::GoogleSignInService do
   context "with a confirmed user under the Google email" do
     let!(:user) { create(:user, email: "Ada@Example.com") }
 
-    it "connects the account and keeps its password", :aggregate_failures do
-      expect(result).to have_attributes(outcome: :signed_in, user:)
+    it "turns it into a Google account whose password no longer works", :aggregate_failures do
+      expect(result).to have_attributes(outcome: :linked, user:)
       expect(user.reload).to have_attributes(google_uid: "google-uid-1")
-      expect(user.valid_password?("password123")).to be(true)
+      expect(user.valid_password?("password123")).to be(false)
     end
   end
 
@@ -42,7 +42,7 @@ RSpec.describe Users::GoogleSignInService do
     let!(:user) { create(:user, :unconfirmed, email: "ada@example.com") }
 
     it "confirms the account and discards the password set before the address was proven", :aggregate_failures do
-      expect(result).to have_attributes(outcome: :signed_in, user:)
+      expect(result).to have_attributes(outcome: :linked, user:)
       expect(user.reload).to be_confirmed
       expect(user.valid_password?("password123")).to be(false)
     end
@@ -66,6 +66,12 @@ RSpec.describe Users::GoogleSignInService do
     it "connects the Google account even though its email differs", :aggregate_failures do
       expect(result.outcome).to eq(:connected)
       expect(current_user.reload.google_uid).to eq("google-uid-1")
+    end
+
+    it "discards the password" do
+      result
+
+      expect(current_user.reload.valid_password?("password123")).to be(false)
     end
 
     context "with the Google account connected to someone else" do

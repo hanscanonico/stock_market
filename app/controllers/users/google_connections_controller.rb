@@ -4,10 +4,11 @@ module Users
   class GoogleConnectionsController < ApplicationController
     before_action :authenticate_user!
 
+    # Google stays connected until the emailed link is used: see Users::PasswordsController.
     def destroy
-      current_user.update!(google_uid: nil)
-      redirect_to edit_user_registration_path, notice: t("devise.omniauth_callbacks.disconnected", kind: "Google"),
-                                               status: :see_other
+      current_user.send_reset_password_instructions
+      notice = t("devise.omniauth_callbacks.disconnect_requested", kind: "Google")
+      redirect_to edit_user_registration_path, notice:, status: :see_other
     end
   end
 end

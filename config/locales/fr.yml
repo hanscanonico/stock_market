@@ -46,10 +46,11 @@ fr:
       sign_in: "Continuer avec Google"
       divider: "ou"
       title: "Compte Google"
-      connected: "Votre compte Google est connecté. Vous pouvez l’utiliser pour vous connecter."
-      not_connected: "Connectez votre compte Google pour vous connecter sans mot de passe."
+      connected: "Ce compte se connecte avec Google et n’a pas de mot de passe. Pour utiliser un mot de passe à la place, nous vous envoyons un lien par e-mail pour en choisir un ; Google est déconnecté dès que vous l’utilisez."
+      not_connected: "Connectez votre compte Google pour l’utiliser à la connexion. Votre mot de passe cessera alors de fonctionner : un compte se connecte avec Google ou avec un mot de passe, pas les deux."
       connect: "Connecter Google"
-      disconnect: "Déconnecter Google"
+      disconnect: "Passer à un mot de passe"
+      managed: "Vous vous connectez avec Google : il n’y a ni e-mail ni mot de passe à modifier ici."
 
   date:
     formats:
