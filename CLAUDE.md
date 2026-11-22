@@ -349,7 +349,7 @@ Issues live in Linear, team Stock Market (`STO-<n>`), through the Linear MCP. Se
 
 ### Triage labels
 
-The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`, plus `ready-for-schedule-task`, which queues a ticket for the unattended `ship-ticket` routine. See `docs/agents/triage-labels.md`.
+The five default labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
