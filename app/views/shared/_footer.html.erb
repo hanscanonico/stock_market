@@ -9,6 +9,7 @@
         <%= link_to t("nav.assets"), instruments_path, class: "footer-link" %>
         <%= link_to t("nav.investment_simulation"), investment_simulations_path, class: "footer-link" %>
         <%= link_to t("footer.support"), support_path, class: "footer-link" %>
+        <%= link_to t("footer.privacy"), privacy_path, class: "footer-link" %>
         <% if localized_route? %>
           <%= link_to t("footer.alternate_locale"), alternate_locale_path,
                       hreflang: alternate_locale, lang: alternate_locale, class: "footer-link" %>

@@ -628,7 +628,13 @@ fr:
     tagline: "Alertes e-mail et screener pour les marchés financiers"
     copyright: "© %{year} VantageLedger. Tous droits réservés."
     support: "Support"
+    privacy: "Confidentialité"
     alternate_locale: "English version"
+
+  privacy:
+    seo:
+      title: "Politique de confidentialité - VantageLedger"
+      description: "Ce que VantageLedger collecte, pourquoi, qui le traite, et comment supprimer votre compte et vos données."
 
   support:
     title: "Besoin d'aide ?"

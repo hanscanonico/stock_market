@@ -1,0 +1,53 @@
+<% set_seo(
+     title: t("privacy.seo.title"),
+     description: t("privacy.seo.description"),
+     canonical: privacy_url
+   ) %>
+<% content_for :cookie_wall, "off" %>
+
+<article class="article-page container-narrow">
+  <header class="article-header">
+    <h1 class="article-title">Privacy policy</h1>
+    <p class="article-meta">Last updated: 22 November 2026</p>
+  </header>
+
+  <div class="article-content">
+    <p>VantageLedger (vantage-ledger.com) is a market data and email alert service. This page says what we collect, why, and who else handles it. Questions go to <%= mail_to "vantageledgerpro@gmail.com" %>.</p>
+
+    <h2>What we collect</h2>
+    <ul>
+      <li><strong>Your account.</strong> Your email address and a password, which we store only as a hash. The site works without an account; you need one for watchlists, alerts and saved screens.</li>
+      <li><strong>Google sign-in.</strong> If you sign in with Google, we receive your email address and your Google account identifier. We ask Google for nothing else, and we never see your Google password.</li>
+      <li><strong>What you create.</strong> Watchlists, alerts, saved screens, chart settings and Alpha Arena agents.</li>
+      <li><strong>Payments.</strong> Stripe takes the payment for a Pro subscription. We keep your Stripe customer and subscription identifiers and the subscription status. We never receive your card number.</li>
+      <li><strong>Usage.</strong> If you accept cookies, we record page views and actions in the product with Google Analytics and PostHog. PostHog links them to your account number when you are signed in.</li>
+      <li><strong>Technical records.</strong> Server logs and error reports, which include IP addresses and browser details.</li>
+    </ul>
+
+    <h2>Why we use it</h2>
+    <p>To run your account, to send the emails you asked for (confirmation, password reset, alerts), to bill Pro subscriptions, to fix errors and to see which parts of the product are used. We do not sell your data and we show no advertising.</p>
+
+    <h2>Who processes it for us</h2>
+    <ul>
+      <li>Stripe: payments.</li>
+      <li>Resend: sending email.</li>
+      <li>Google: sign-in with Google, and Google Analytics if you accept cookies.</li>
+      <li>PostHog: product analytics, if you accept cookies.</li>
+      <li>Sentry: error reports.</li>
+      <li>Cloudflare: carries traffic between you and our server.</li>
+    </ul>
+    <p>Some of these companies process data outside your country, including in the United States.</p>
+
+    <h2>Cookies</h2>
+    <p>We set the cookies the site needs to work: your session, which also holds your language, your cookie choice, and a daily count of the simulations you run. Analytics load only after you accept the cookie banner.</p>
+
+    <h2>Keeping and deleting</h2>
+    <p>We keep your data for as long as your account exists. You can delete your account at any time from the account page; that removes the account and everything you created with it. Stripe keeps payment records as the law requires. You can disconnect Google from the same page.</p>
+
+    <h2>Your rights</h2>
+    <p>You can ask for a copy of your data, a correction, or deletion by writing to <%= mail_to "vantageledgerpro@gmail.com" %>. If you live in the European Union, you can also complain to your data protection authority.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, we update this page and the date at the top.</p>
+  </div>
+</article>
