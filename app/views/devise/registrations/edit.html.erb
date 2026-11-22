@@ -63,6 +63,20 @@
       <%= paywall_link_to t("gates.upgrade_link"), class: "btn btn-primary btn-sm" %>
     <% end %>
 
+    <% if google_sign_in_enabled? %>
+      <hr class="divider">
+
+      <h3 class="auth-section-title"><%= t("account.google.title") %></h3>
+
+      <% if current_user.google_connected? %>
+        <p class="text-sm mb-3"><%= t("account.google.connected") %></p>
+        <%= button_to t("account.google.disconnect"), users_google_connection_path, method: :delete, class: "btn btn-outline btn-sm" %>
+      <% else %>
+        <p class="text-sm mb-3"><%= t("account.google.not_connected") %></p>
+        <%= render "devise/shared/google_button", label: t("account.google.connect") %>
+      <% end %>
+    <% end %>
+
     <hr class="divider">
 
     <h3 class="auth-section-title"><%= t("account.locale.title") %></h3>

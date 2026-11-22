@@ -1,0 +1,47 @@
+# frozen_string_literal: true
+
+module Users
+  class OmniauthCallbacksController < Devise::OmniauthCallbacksController
+    KIND = "Google"
+
+    def google_oauth2
+      result = GoogleSignInService.call(auth: request.env["omniauth.auth"], current_user:)
+      send(:"after_#{result.outcome}", result.user)
+    end
+
+    private
+
+    def after_signed_in(user)
+      set_flash_message(:notice, :success, kind: KIND) if is_navigational_format?
+      sign_in_and_redirect user, event: :authentication
+    end
+
+    def after_signed_up(user)
+      record_analytics_consent(user)
+      %i[signed_up email_confirmed].each do |event|
+        Funnel::TrackService.call(user:, event:, properties: { signup_method: "google" })
+      end
+      after_signed_in(user)
+    end
+
+    def after_connected(_user)
+      redirect_to edit_user_registration_path, notice: t("devise.omniauth_callbacks.connected", kind: KIND)
+    end
+
+    def after_uid_taken(_user)
+      redirect_to edit_user_registration_path, alert: t("devise.omniauth_callbacks.uid_taken", kind: KIND)
+    end
+
+    def after_unverified_email(_user)
+      redirect_to new_user_session_path, alert: t("devise.omniauth_callbacks.unverified_email", kind: KIND)
+    end
+
+    def after_invalid(_user)
+      redirect_to new_user_session_path, alert: t("devise.omniauth_callbacks.invalid", kind: KIND)
+    end
+
+    def after_omniauth_failure_path_for(scope)
+      user_signed_in? ? edit_user_registration_path : super
+    end
+  end
+end

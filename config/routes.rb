@@ -4,7 +4,11 @@ Rails.application.routes.draw do
   # See LocalizedPath.url_options; this covers url_helpers used outside controllers and mailers.
   default_url_options path_params: { locale: nil }
 
-  devise_for :users, controllers: { registrations: "users/registrations", confirmations: "users/confirmations" }
+  devise_for :users, controllers: { registrations: "users/registrations", confirmations: "users/confirmations",
+                                    omniauth_callbacks: "users/omniauth_callbacks" }
+  namespace :users do
+    resource :google_connection, only: :destroy
+  end
 
   mount ActionCable.server => "/cable"
 

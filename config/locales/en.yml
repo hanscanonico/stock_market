@@ -50,6 +50,14 @@ en:
   account:
     locale:
       title: "Language"
+    google:
+      sign_in: "Continue with Google"
+      divider: "or"
+      title: "Google account"
+      connected: "Your Google account is connected. You can sign in with it."
+      not_connected: "Connect your Google account to sign in without a password."
+      connect: "Connect Google"
+      disconnect: "Disconnect Google"
 
   nav:
     brand: "VantageLedger"

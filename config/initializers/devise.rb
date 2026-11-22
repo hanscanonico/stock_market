@@ -27,4 +27,10 @@ Devise.setup do |config|
 
   config.responder.error_status = :unprocessable_content
   config.responder.redirect_status = :see_other
+
+  # Without credentials the provider stays unregistered and google_sign_in_enabled? hides the buttons.
+  google_client_id = ENV["GOOGLE_CLIENT_ID"].presence || ("test-client-id" if Rails.env.test?)
+  if google_client_id
+    config.omniauth :google_oauth2, google_client_id, ENV["GOOGLE_CLIENT_SECRET"], scope: "email", prompt: "select_account"
+  end
 end
