@@ -5,7 +5,7 @@ Rails.application.routes.draw do
   default_url_options path_params: { locale: nil }
 
   devise_for :users, controllers: { registrations: "users/registrations", confirmations: "users/confirmations",
-                                    omniauth_callbacks: "users/omniauth_callbacks" }
+                                    passwords: "users/passwords", omniauth_callbacks: "users/omniauth_callbacks" }
   namespace :users do
     resource :google_connection, only: :destroy
   end

@@ -24,7 +24,13 @@ module Users
       after_signed_in(user)
     end
 
-    def after_connected(_user)
+    def after_email_taken(_user)
+      redirect_to new_user_session_path, alert: t("devise.omniauth_callbacks.email_taken", kind: KIND)
+    end
+
+    # Connecting replaced the password, which would otherwise end this session.
+    def after_connected(user)
+      bypass_sign_in(user)
       redirect_to edit_user_registration_path, notice: t("devise.omniauth_callbacks.connected", kind: KIND)
     end
 

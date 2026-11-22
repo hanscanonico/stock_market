@@ -23,7 +23,7 @@ module Users
       return result(:unverified_email) unless @email_verified && @email.present?
 
       user = User.find_by(email: @email)
-      user ? link(user) : sign_up
+      user ? claim(user) : sign_up
     end
 
     private
@@ -35,21 +35,23 @@ module Users
     def connect_current_user
       return result(:uid_taken, @current_user) if User.where.not(id: @current_user.id).exists?(google_uid: @uid)
 
-      @current_user.update!(google_uid: @uid)
+      become_google_account(@current_user)
       result(:connected, @current_user)
     end
 
-    def link(user)
-      user.google_uid = @uid
-      take_over_unconfirmed(user) unless user.confirmed?
-      user.save!
+    # A confirmed password account keeps its password; only an address nobody proved they own is taken over.
+    def claim(user)
+      return result(:email_taken) if user.confirmed?
+
+      user.skip_confirmation!
+      become_google_account(user)
       result(:signed_in, user)
     end
 
-    # Nobody proved they own this address when the account was made, so its password may be a stranger's.
-    def take_over_unconfirmed(user)
-      user.password = Devise.friendly_token(32)
-      user.skip_confirmation!
+    # An account signs in with Google or with a password, never both: the old password stops working.
+    def become_google_account(user)
+      password = Devise.friendly_token(32)
+      user.update!(google_uid: @uid, password:, password_confirmation: password)
     end
 
     def sign_up

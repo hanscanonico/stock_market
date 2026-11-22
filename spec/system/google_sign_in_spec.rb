@@ -21,12 +21,12 @@ RSpec.describe "Google sign-in", type: :system do
   context "with an existing account under the Google email" do
     let!(:user) { create(:user, email: "ada@example.com") }
 
-    it "signs them in from the sign-in page", :aggregate_failures do
+    it "refuses and sends them to sign in with their password", :aggregate_failures do
       visit new_user_session_path
       click_button "Continue with Google"
 
-      expect(page).to have_content("Successfully authenticated from Google account.")
-      expect(user.reload).to be_google_connected
+      expect(page).to have_content("already signs in with a password").and have_button("Continue with Google")
+      expect(user.reload).not_to be_google_connected
     end
   end
 
@@ -57,15 +57,19 @@ RSpec.describe "Google sign-in", type: :system do
 
     before { login_as(user, scope: :user) }
 
-    it "connects then disconnects Google", :aggregate_failures do
+    it "warns that connecting ends the password" do
+      visit edit_user_registration_path
+
+      expect(page).to have_content("Your password will then stop working")
+    end
+
+    it "connects Google and stays signed in without a password form", :aggregate_failures do
       visit edit_user_registration_path
       click_button "Connect Google"
-      expect(page).to have_content("Your Google account is now connected.")
-      expect(user.reload).to be_google_connected
 
-      click_button "Disconnect Google"
-      expect(page).to have_content("Your Google account is disconnected.")
-      expect(user.reload).not_to be_google_connected
+      expect(page).to have_content("Your Google account is now connected.")
+      expect(page).to have_content("me@example.com").and have_no_field("Current password")
+      expect(user.reload.valid_password?("password123")).to be(false)
     end
 
     context "with the Google account connected to another user" do
@@ -77,6 +81,47 @@ RSpec.describe "Google sign-in", type: :system do
 
         expect(page).to have_content("already connected to another user")
       end
+    end
+  end
+
+  context "with a signed-in Google account" do
+    let(:user) { create(:user, email: "ada@example.com", google_uid: "google-uid-1") }
+
+    before { login_as(user, scope: :user) }
+
+    it "emails a link to choose a password and keeps Google connected until it is used", :aggregate_failures do
+      visit edit_user_registration_path
+      expect { click_button "Switch to a password" }.to change(ActionMailer::Base.deliveries, :count).by(1)
+
+      expect(page).to have_content("We emailed you a link to choose a password.")
+      expect(user.reload).to be_google_connected
+    end
+  end
+
+  context "with a Google account resetting its password" do
+    let(:user) { create(:user, email: "ada@example.com", google_uid: "google-uid-1") }
+
+    it "becomes a password account", :aggregate_failures do
+      visit edit_user_password_path(reset_password_token: user.send_reset_password_instructions)
+      fill_in "user_password", with: "new-password-1"
+      fill_in "user_password_confirmation", with: "new-password-1"
+      find("form.auth-form [type=submit]").click
+
+      expect(user.reload).not_to be_google_connected
+      expect(user.valid_password?("new-password-1")).to be(true)
+    end
+  end
+
+  context "with a password account resetting its password" do
+    let(:user) { create(:user, email: "me@example.com") }
+
+    it "rejects a wrong token without touching the account" do
+      visit edit_user_password_path(reset_password_token: "wrong")
+      fill_in "user_password", with: "new-password-1"
+      fill_in "user_password_confirmation", with: "new-password-1"
+      find("form.auth-form [type=submit]").click
+
+      expect(user.reload.valid_password?("password123")).to be(true)
     end
   end
 

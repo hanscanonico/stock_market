@@ -54,10 +54,11 @@ en:
       sign_in: "Continue with Google"
       divider: "or"
       title: "Google account"
-      connected: "Your Google account is connected. You can sign in with it."
-      not_connected: "Connect your Google account to sign in without a password."
+      connected: "This account signs in with Google and has no password. To use a password instead, we email you a link to choose one; Google is disconnected once you use it."
+      not_connected: "Connect your Google account to sign in with it. Your password will then stop working: an account signs in with Google or with a password, not both."
       connect: "Connect Google"
-      disconnect: "Disconnect Google"
+      disconnect: "Switch to a password"
+      managed: "You sign in with Google, so there is no email or password to change here."
 
   nav:
     brand: "VantageLedger"
