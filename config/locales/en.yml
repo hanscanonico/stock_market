@@ -629,6 +629,8 @@ en:
     title: "Alpha Arena"
     subtitle: "Fake-money agents compete to pick the best assets — a fresh $100k each round."
     empty: "No agents are competing in this contest yet. Check back soon."
+    hypothetical: "Hypothetical results: no real trades are placed and no real money is involved. Simulated performance does not predict future returns."
+    min_sample: "Avg Return appears once an agent has settled %{count} rounds."
     horizons:
       day: "1 Day"
       week: "1 Week"

@@ -88,16 +88,23 @@ RSpec.describe Arena::LeaderboardPage do
     it "counts wins and averages settled returns per agent" do
       create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current)
       champion = create(:arena_agent, horizon: "day", name: "Champion")
-      rookie   = create(:arena_agent, horizon: "day", name: "Rookie")
-      create(:arena_round, :settled, agent: champion, rank: 1, return_pct: 8.0)
-      create(:arena_round, :settled, agent: champion, rank: 1, return_pct: 4.0)
-      create(:arena_round, :settled, agent: champion, rank: 3, return_pct: 0.0)
-      create(:arena_round, :settled, agent: rookie, rank: 2, return_pct: -2.0)
+      [[1, 8.0], [1, 4.0], [3, 0.0], [2, 6.0], [4, 2.0]].each do |rank, return_pct|
+        create(:arena_round, :settled, agent: champion, rank: rank, return_pct: return_pct)
+      end
 
-      rows = described_class.build(params: { horizon: "day" }).rows.index_by { |row| row[:agent] }
+      row = described_class.build(params: { horizon: "day" }).rows.first
 
-      expect(rows[champion]).to include(wins: 2, avg_return: 4.0)
-      expect(rows[rookie]).to include(wins: 0, avg_return: -2.0)
+      expect(row).to include(wins: 2, avg_return: 4.0)
+    end
+
+    it "withholds the average return of an agent with fewer than five settled rounds" do
+      create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current)
+      rookie = create(:arena_agent, horizon: "day", name: "Rookie")
+      [9.0, 7.0, 5.0, 3.0].each { |return_pct| create(:arena_round, :settled, agent: rookie, rank: 1, return_pct: return_pct) }
+
+      row = described_class.build(params: { horizon: "day" }).rows.first
+
+      expect(row).to include(wins: 4, avg_return: nil)
     end
 
     it "issues a constant number of queries regardless of agent count" do
