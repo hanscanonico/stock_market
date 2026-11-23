@@ -5,6 +5,8 @@ module Investments
     include Callable
     include ChartDatasetHelper
 
+    Purchase = Data.define(:date, :shares)
+
     def initialize(asset:, amount:, start_date:, end_date: nil, frequency: :monthly)
       @asset = asset
       @amount = amount.to_f
@@ -75,11 +77,22 @@ module Investments
     end
 
     def investment_count
-      @investment_count ||= investment_dates.count
+      @investment_count ||= purchases.size
+    end
+
+    def purchases
+      @purchases ||= investment_dates.map do |date|
+        Purchase.new(date: date, shares: calculate_shares_for_price(price_for_date(date)))
+      end
+    end
+
+    def shares_held
+      # Plain addition, not Array#sum: the chart adds the same floats in the same order.
+      @shares_held ||= purchases.inject(0.0) { |held, purchase| held + purchase.shares }
     end
 
     def total_shares
-      @total_shares ||= investment_dates.sum { |date| calculate_shares_for_price(price_for_date(date)) }.round(6)
+      @total_shares ||= shares_held.round(6)
     end
 
     def asset_values_by_date
@@ -106,7 +119,7 @@ module Investments
     end
 
     def final_value
-      @final_value ||= (total_shares * final_price).round(2)
+      @final_value ||= (shares_held * final_price).round(2)
     end
 
     def gain_loss
@@ -120,9 +133,9 @@ module Investments
     end
 
     def average_price
-      return 0.0 if total_shares.zero?
+      return 0.0 if shares_held.zero?
 
-      @average_price ||= (total_invested / total_shares).round(2)
+      @average_price ||= (total_invested / shares_held).round(2)
     end
 
     def chart_data
@@ -133,20 +146,13 @@ module Investments
       asset_values = load_asset_values_for_chart
       return { labels: [], datasets: [] } if asset_values.empty?
 
-      investment_dates_map = build_investment_dates_map
-      chart_data = process_asset_values(asset_values, investment_dates_map)
-
-      build_chart_structure(chart_data)
+      build_chart_structure(process_asset_values(asset_values))
     end
 
     def load_asset_values_for_chart
       @asset.asset_values
             .by_date_range(@start_date.to_date, @end_date)
             .to_a
-    end
-
-    def build_investment_dates_map
-      investment_dates.index_with(true)
     end
 
     def next_investment_date(date)
@@ -177,27 +183,24 @@ module Investments
       end
     end
 
-    def process_asset_values(asset_values, investment_dates_map)
-      labels = []
-      cumulative_invested = []
-      portfolio_values = []
-      cumulative_invested_amount = 0.0
-      accumulated_shares = 0.0
-
-      asset_values.each do |stock_value|
-        date = stock_value.date
-        labels << date.strftime("%Y-%m-%d")
-
-        if investment_dates_map[date]
-          cumulative_invested_amount += @amount
-          accumulated_shares += calculate_shares_for_price(stock_value.close)
-        end
-
-        cumulative_invested << cumulative_invested_amount.round(2)
-        portfolio_values << (accumulated_shares * stock_value.close).round(2)
+    def process_asset_values(asset_values)
+      pending = purchases.dup
+      invested = 0.0
+      shares = 0.0
+      points = asset_values.map do |bar|
+        settled = settle(pending, through: bar.equal?(asset_values.last) ? @end_date : bar.date)
+        invested += @amount * settled.size
+        settled.each { |purchase| shares += purchase.shares }
+        [bar.date.strftime("%Y-%m-%d"), invested.round(2), (shares * bar.close).round(2)]
       end
+      labels, cumulative_invested, portfolio_values = points.transpose
 
       { labels: labels, cumulative_invested: cumulative_invested, portfolio_values: portfolio_values }
+    end
+
+    # A purchase on a non-trading day shows on the next bar; the last bar takes any still pending.
+    def settle(pending, through:)
+      pending.shift(pending.take_while { |purchase| purchase.date <= through }.size)
     end
 
     def calculate_shares_for_price(price)
