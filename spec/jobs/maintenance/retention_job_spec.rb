@@ -156,6 +156,34 @@ RSpec.describe Maintenance::RetentionJob do
     end
   end
 
+  describe "unconfirmed users" do
+    before { freeze_time }
+
+    it "keeps an unconfirmed signup younger than 7 days" do
+      user = create(:user, :unconfirmed, created_at: 7.days.ago + 1.second)
+
+      described_class.perform_now
+
+      expect(User.exists?(user.id)).to be(true)
+    end
+
+    it "deletes an unconfirmed signup older than 7 days" do
+      user = create(:user, :unconfirmed, created_at: 7.days.ago - 1.second)
+
+      described_class.perform_now
+
+      expect(User.exists?(user.id)).to be(false)
+    end
+
+    it "keeps an old confirmed account" do
+      user = create(:user, created_at: 1.year.ago)
+
+      described_class.perform_now
+
+      expect(User.exists?(user.id)).to be(true)
+    end
+  end
+
   describe "logging" do
     before { allow(Rails.logger).to receive(:info) }
 
@@ -170,7 +198,7 @@ RSpec.describe Maintenance::RetentionJob do
 
       expect(Rails.logger).to have_received(:info).with(
         "Retention sweep deleted stripe_events=0 outbox_events=2 asset_sync_attempts=3 " \
-        "asset_sync_runs=1 screener_usages=1"
+        "asset_sync_runs=1 screener_usages=1 unconfirmed_users=0"
       )
     end
   end

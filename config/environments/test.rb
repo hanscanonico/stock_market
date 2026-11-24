@@ -29,4 +29,6 @@ Rails.application.configure do
   config.active_support.deprecation = :stderr
 
   config.action_controller.raise_on_missing_callback_actions = true
+
+  config.x.signup_minimum_fill_seconds = 0
 end

@@ -2,6 +2,9 @@
 
 module Users
   class RegistrationsController < Devise::RegistrationsController
+    before_action :drop_bot_signup, only: :create
+    helper_method :signup_form_stamp
+
     def create
       super do |user|
         next unless user.persisted?
@@ -9,6 +12,18 @@ module Users
         record_analytics_consent(user)
         Funnel::TrackService.call(user:, event: :signed_up)
       end
+    end
+
+    private
+
+    def signup_form_stamp = SignupBotTrap.stamp
+
+    # Same answer as a real signup, so a bot learns nothing it could adapt to.
+    def drop_bot_signup
+      return unless SignupBotTrap.tripped?(params)
+
+      Rails.logger.info("Dropped bot signup from #{request.remote_ip}")
+      redirect_to root_path, notice: t("devise.registrations.signed_up_but_unconfirmed")
     end
   end
 end

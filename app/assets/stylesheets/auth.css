@@ -172,6 +172,15 @@
   margin: 0 0 var(--space-4) 0;
 }
 
+/* Off-screen rather than display:none, which form-filling bots know to skip. */
+.auth-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 @media (max-width: 480px) {
   .auth-page {
     padding: var(--space-5) var(--space-4);

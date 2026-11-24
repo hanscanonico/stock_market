@@ -30,6 +30,16 @@ RSpec.describe "Rack::Attack throttling", type: :request do
     end
   end
 
+  describe "signup throttle" do
+    it "returns 429 after exceeding the hourly IP-based limit" do
+      6.times do |n|
+        post "/users", params: { user: { email: "bot#{n}@example.com", password: "password123" } }
+      end
+
+      expect(response.status).to eq(429)
+    end
+  end
+
   describe "password reset throttle" do
     it "returns 429 after exceeding limit" do
       6.times do
