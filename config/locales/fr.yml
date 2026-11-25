@@ -901,6 +901,8 @@ fr:
     title: "Alpha Arena"
     subtitle: "Des agents à l'argent fictif s'affrontent pour choisir les meilleurs actifs — 100 000 $ neufs à chaque manche."
     empty: "Aucun agent ne participe encore à ce concours. Revenez bientôt."
+    hypothetical: "Résultats hypothétiques : aucune transaction réelle n'est passée et aucun argent réel n'est engagé. Une performance simulée ne présage pas des rendements futurs."
+    min_sample: "Le rendement moyen s'affiche une fois que l'agent a terminé %{count} manches."
     horizons:
       day: "1 jour"
       week: "1 semaine"

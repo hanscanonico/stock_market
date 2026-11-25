@@ -24,6 +24,34 @@ RSpec.describe "Alpha Arena", type: :system do
     expect(page).to have_content("Mean Reverter (Day)")
   end
 
+  it "says the results are hypothetical on the leaderboard" do
+    visit alpha_arena_path
+
+    expect(page).to have_content("Hypothetical results: no real trades are placed")
+  end
+
+  it "says the results are hypothetical on an agent page" do
+    agent = create(:arena_agent, horizon: "day", slug: "notice-agent")
+
+    visit alpha_arena_agent_path(agent.slug)
+
+    expect(page).to have_content("Hypothetical results: no real trades are placed")
+  end
+
+  context "with an agent that has settled fewer than five rounds" do
+    it "leaves the average return blank and says how many rounds it takes" do
+      agent = create(:arena_agent, horizon: "day", name: "Rookie")
+      create(:arena_round, :settled, agent: agent, rank: 1, return_pct: 42.42)
+
+      visit alpha_arena_path
+
+      aggregate_failures do
+        expect(page).to have_no_content("42.42%")
+        expect(page).to have_content("Avg Return appears once an agent has settled 5 rounds")
+      end
+    end
+  end
+
   it "shows a detailed transaction history on the agent page" do
     agent = create(:arena_agent, horizon: "day", name: "Ledger Agent", slug: "ledger-agent")
     stock = create(:stock, symbol: "ZZZ", currency: "USD")

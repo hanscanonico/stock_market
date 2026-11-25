@@ -3,6 +3,7 @@
 module Arena
   class LeaderboardPage
     HORIZONS = Arena::Agent::HORIZONS
+    MIN_SETTLED_ROUNDS = 5
 
     def self.build(params:, viewer: nil, ability: Ability.new(viewer))
       new(params: params, viewer: viewer, ability: ability)
@@ -33,6 +34,10 @@ module Arena
       HORIZONS.include?(horizon) ? horizon : HORIZONS.first
     end
 
+    def min_settled_rounds
+      MIN_SETTLED_ROUNDS
+    end
+
     def rows
       @rows ||= build_rows
     end
@@ -55,7 +60,8 @@ module Arena
       @latest_snapshots = latest_snapshots_by_round
       @wins = Arena::Round.where(arena_agent_id: agent_ids, rank: 1).group(:arena_agent_id).count
       @average_returns = Arena::Round.where(arena_agent_id: agent_ids, status: "settled")
-                                     .group(:arena_agent_id).average(:return_pct)
+                                     .group(:arena_agent_id).having("COUNT(*) >= ?", MIN_SETTLED_ROUNDS)
+                                     .average(:return_pct)
     end
 
     def latest_snapshots_by_round
