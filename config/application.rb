@@ -20,6 +20,9 @@ module StockMarket
 
     config.action_mailer.deliver_later_queue_name = :notifications
 
+    # A human needs a few seconds to fill email + two passwords; scripted signups post instantly.
+    config.x.signup_minimum_fill_seconds = 3
+
     config.solid_queue.connects_to = { database: { writing: :queue, reading: :queue } }
   end
 end

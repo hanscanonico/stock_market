@@ -28,14 +28,22 @@ module Maintenance
       "screener_usages" => Policy.new(period: 7.days, expired: ->(cutoff) { ScreenerUsage.where(scan_date: ...cutoff) })
     }.freeze
 
+    UNCONFIRMED_USER_RETENTION = 7.days
+
     def perform
       # One clock per sweep, or a run expiring between two policies keeps its attempts and fails the FK.
       now = Time.current
       deleted = POLICIES.transform_values { |policy| prune(policy, now) }
+      deleted["unconfirmed_users"] = destroy_unconfirmed_users(now)
       Rails.logger.info("Retention sweep deleted #{deleted.map { |table, count| "#{table}=#{count}" }.join(' ')}")
     end
 
     private
+
+    # destroy, not delete_all: dependents hang off User through callbacks, not cascading foreign keys.
+    def destroy_unconfirmed_users(now)
+      User.where(confirmed_at: nil, created_at: ...UNCONFIRMED_USER_RETENTION.before(now)).find_each.count(&:destroy)
+    end
 
     def prune(policy, now)
       policy.expired.call(policy.period.before(now)).in_batches(of: BATCH_SIZE).delete_all
