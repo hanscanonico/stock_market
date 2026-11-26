@@ -41,7 +41,17 @@ Capybara.default_driver = :rack_test
 Capybara.server_host = "localhost"
 Capybara.server_port = 3001 + ENV.fetch("TEST_ENV_NUMBER", "0").to_i
 
+module CookieConsentHelpers
+  def accept_cookie_consent
+    visit "/up"
+    page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+  end
+end
+
 RSpec.configure do |config|
+  config.include CookieConsentHelpers, type: :system
+  config.include CookieConsentHelpers, type: :feature
+
   config.before(:suite) do
     Rails.application.routes.finalize!
     Warden.test_mode!
@@ -60,8 +70,7 @@ RSpec.configure do |config|
   end
 
   config.before(:each, type: :feature, js: true) do
-    visit "/up"
-    page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+    accept_cookie_consent
   end
 
   # The browser log buffer is per session and only drains when read; drain it so examples

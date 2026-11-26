@@ -131,9 +131,7 @@ RSpec.describe "Alpha Arena — user agents", type: :system do
   describe "the strategy form", :js do
     before do
       login_as(pro, scope: :user)
-      visit root_path
-      # Dismiss the cookie consent overlay so it doesn't intercept clicks
-      page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+      accept_cookie_consent
     end
 
     it "toggles param inputs by strategy and reveals the horizon for public agents" do

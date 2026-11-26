@@ -22,8 +22,7 @@ RSpec.describe "Instrument page front-end dependencies", type: :system, js: true
     login_as(user, scope: :user)
     page.driver.browser.execute_cdp("Network.enable")
 
-    visit "/"
-    page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+    accept_cookie_consent
   end
 
   # Selenium reuses one browser across examples — clear blocked URLs and injected
