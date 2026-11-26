@@ -18,11 +18,25 @@ module Arena
     private
 
     def request_claude_decisions(today)
-      Arena::Agent.active.where(strategy_key: Arena::StrategyRegistry.claude_keys).find_each do |agent|
-        Arena::ClaudeDecisionService.call(agent: agent, as_of: today) if agent.trades_on?(today)
+      due = Arena::Agent.active.where(strategy_key: Arena::StrategyRegistry.claude_keys)
+                        .select { |agent| agent.trades_on?(today) }
+      due.each_with_index do |agent, i|
+        Arena::ClaudeDecisionService.call(agent: agent, as_of: today)
+      rescue Arena::ClaudeDecisionService::AccountUnavailableError => e
+        return report_account_unavailable(e, due.drop(i), today)
       rescue StandardError => e
         report(e, agent, today)
       end
+    end
+
+    def report_account_unavailable(error, held, today)
+      slugs = held.map(&:slug)
+      Rails.logger.error("Arena::DailyJob Anthropic account unavailable, #{slugs.size} Claude agents hold: " \
+                         "#{error.message}")
+      return unless Sentry.initialized?
+
+      Sentry.capture_exception(error, fingerprint: ["arena-anthropic-account-unavailable"],
+                                      extra: { date: today.to_s, held_agent_slugs: slugs })
     end
 
     def advance(agent, today)

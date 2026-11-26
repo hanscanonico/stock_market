@@ -1,13 +1,14 @@
 # frozen_string_literal: true
 
 module Arena
-  # Runs outside the round lock and never raises on an API or reply failure: it records a failed decision, which
-  # makes the strategy hold the book. See docs/adr/0005-claude-arena-decisions.md.
+  # Runs outside the round lock and records a failed decision on an API or reply failure, which makes the strategy
+  # hold the book; a key or account failure raises instead. See docs/adr/0005-claude-arena-decisions.md.
   class ClaudeDecisionService
     include Callable
     include AnthropicClient
 
     class ReplyError < StandardError; end
+    class AccountUnavailableError < StandardError; end
 
     MAX_TOKENS = 16_000
     EFFORT = :medium # explicit and equal for every model; their defaults differ
@@ -33,6 +34,8 @@ module Arena
       attributes.merge!(input_tokens: message.usage.input_tokens, output_tokens: message.usage.output_tokens)
       persist(status: "succeeded", **attributes, **parse(message, brief))
     rescue AnthropicClient::MissingApiKeyError, Anthropic::Errors::APIError, ReplyError, JSON::ParserError => e
+      raise AccountUnavailableError, "#{e.class}: #{e.message}" if AnthropicClient.account_failure?(e)
+
       report(e)
       persist(status: "failed", **attributes, error_message: "#{e.class}: #{e.message}".truncate(1000))
     end
