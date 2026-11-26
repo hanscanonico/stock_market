@@ -103,6 +103,7 @@ Rails.application.routes.draw do
 
   post "stripe/webhooks", to: "stripe_webhooks#create", as: :stripe_webhooks
 
+  get "about", to: "pages#about", as: :about
   get "support", to: "pages#support", as: :support
   get "privacy", to: "pages#privacy", as: :privacy
 end

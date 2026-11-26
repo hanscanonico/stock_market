@@ -25,6 +25,7 @@ module Sitemaps
                                          lastmod: newest_bar_dates.values.compact.max)
         add_url(builder, "#{SITE_URL}/investment_simulations", priority: "0.7", changefreq: "weekly")
         add_url(builder, "#{SITE_URL}/screeners", priority: "0.7", changefreq: "weekly")
+        add_url(builder, "#{SITE_URL}/about", priority: "0.3", changefreq: "yearly")
         add_arena(builder)
         add_articles(builder)
         add_instruments(builder)
