@@ -86,22 +86,21 @@ jobs:
       DATABASE_USERNAME: postgres
       DATABASE_PASSWORD: postgres
       DATABASE_HOST: localhost
-      BUNDLE_WITHOUT: development
     steps:
       # Not a service container: those pull and start before the first step,
       # while this pull overlaps the setup steps below.
       - name: Start Postgres
         run: |
-          ((date +%T.%N; docker pull -q postgres:17; date +%T.%N
+          ((date +%T.%N; docker pull -q postgres:17-alpine; date +%T.%N
             docker run --detach --name postgres --publish 5432:5432 --tmpfs /var/lib/postgresql/data \
-             --env POSTGRES_USER=postgres --env POSTGRES_PASSWORD=postgres --env POSTGRES_INITDB_ARGS=--no-sync \
-             postgres:17 -c fsync=off -c synchronous_commit=off -c full_page_writes=off; date +%T.%N) > /tmp/postgres.log 2>&1 &)
+             --env POSTGRES_USER=postgres --env POSTGRES_PASSWORD=postgres --env POSTGRES_INITDB_ARGS='--no-sync --locale-provider=icu --icu-locale=en-US' \
+             postgres:17-alpine -c fsync=off -c synchronous_commit=off -c full_page_writes=off; date +%T.%N) > /tmp/postgres.log 2>&1 &)
 
       # The runner's disk starts cold: its first Chrome launch took 24s, the next
       # one 0.8s. Pay that in the background while the steps below set up.
       - name: Warm up Chrome
         run: |
-          (timeout 60 bash -c 'until docker ps -q -f name=postgres | grep -q .; do sleep 0.5; done'; date +%T.%N
+          (date +%T.%N
            cat /opt/google/chrome/chrome /opt/google/chrome/*.pak /opt/google/chrome/*.dat /opt/google/chrome/*.bin > /dev/null || true
            timeout 120 google-chrome --headless --no-sandbox --disable-gpu --dump-dom 'data:text/html,<p>warm</p>' > /dev/null; date +%T.%N) > /tmp/chrome.log 2>&1 &
 
