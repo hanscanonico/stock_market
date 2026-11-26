@@ -46,15 +46,36 @@ panes = [
   { pane: "williams-r", label: "Williams %R", enable_param: :williams_r_periods, enable_value: [14] }
 ].freeze
 
-panes.each do |row|
-  RSpec.describe "#{row[:label]} chart controller", type: :system do
-    it_behaves_like "an indicator chart pane",
-                    pane: row[:pane],
-                    enable_param: row[:enable_param],
-                    enable_value: row[:enable_value],
-                    weeks_ago: row.fetch(:weeks_ago, 25),
-                    count: row.fetch(:count, 60),
-                    high_mod: row.fetch(:high_mod, 10),
-                    low_mod: row.fetch(:low_mod, 10)
+RSpec.describe "Indicator chart panes", type: :system do
+  let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
+  let(:user) { create(:user, confirmed_at: Time.current) }
+
+  before do
+    driven_by(:selenium_chrome_headless)
+    login_as(user, scope: :user)
+  end
+
+  def seed_bars(weeks_ago: 25, count: 60, high_mod: 10, low_mod: 10)
+    dates = (weeks_ago.weeks.ago.to_date..Time.zone.today).select { |d| d.wday.between?(1, 5) }.last(count)
+    seed_asset_values(stock, dates) do |_date, i|
+      { close: 150.0 + (i % 10), open: 149.0, high: 155.0 + (i % high_mod), low: 145.0 + (i % low_mod) }
+    end
+  end
+
+  it "hides every pane until its indicator is enabled", :aggregate_failures do
+    seed_bars
+    visit instrument_path(symbol: stock.symbol)
+
+    panes.each { |row| expect(page).to have_css(".#{row[:pane]}-pane[hidden]", visible: :hidden) }
+  end
+
+  panes.each do |row|
+    it "renders the #{row[:label]} pane's canvas once enabled", :aggregate_failures do
+      seed_bars(**row.slice(:weeks_ago, :count, :high_mod, :low_mod))
+      visit instrument_path(:symbol => stock.symbol, row[:enable_param] => row[:enable_value])
+
+      expect(page).to have_css(".#{row[:pane]}-pane:not([hidden])")
+      expect(page).to have_css(".#{row[:pane]}-pane canvas[data-paned-indicator-chart-target='canvas']", visible: :all)
+    end
   end
 end
