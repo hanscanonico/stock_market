@@ -1,8 +1,8 @@
 fr:
   seo:
-    default_description: "Suivez les actions, ETF, crypto, forex, matières premières et taux d'intérêt. Simulez vos stratégies d'investissement avec VantageLedger."
+    default_description: "Alertes e-mail et screener pour les actions américaines. Recevez un e-mail quand une action remplit vos conditions : RSI, MACD, moyennes mobiles et plus."
     homepage:
-      title: "Alertes e-mail et screener pour les marchés financiers"
+      title: "Alertes e-mail et screener pour les actions américaines"
       description: "Recevez un e-mail quand une action remplit vos conditions : RSI, MACD, moyennes mobiles et plus. Alertes et screener sur les cours de clôture quotidiens."
     instruments:
       title: "Instruments financiers"
@@ -128,7 +128,7 @@ fr:
     portal_failed: "Impossible d'ouvrir le portail de facturation. Veuillez réessayer dans un instant."
     new:
       title: "Choisissez votre plan"
-      subtitle: "Débloquez les fonctionnalités Pro avec un simple abonnement mensuel."
+      subtitle: "Alertes e-mail et screener pour les actions américaines. Pro lève les limites."
       current_plan: "Plan actuel"
       subscribe: "S'abonner à Pro →"
       per_month: "/mois"
@@ -626,7 +626,7 @@ fr:
       simulation: "Voyez ce qu'un investissement régulier aurait rapporté."
 
   footer:
-    tagline: "Alertes e-mail et screener pour les marchés financiers"
+    tagline: "Alertes e-mail et screener pour les actions américaines"
     copyright: "© %{year} VantageLedger. Tous droits réservés."
     support: "Support"
     privacy: "Confidentialité"

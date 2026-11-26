@@ -3,7 +3,7 @@ en:
     formats:
       session: "%b %-d, %Y"
   seo:
-    default_description: "Track stocks, ETFs, crypto, forex, commodities and interest rates. Simulate investment strategies with VantageLedger."
+    default_description: "Email alerts and screens for US stocks. Get an email when a stock meets your conditions on RSI, MACD, moving averages and more."
     homepage:
       title: "Email alerts and screens for US stocks"
       description: "Get an email when a US stock meets your conditions: RSI, MACD, moving averages and more. Alerts and screens on daily closing prices."
@@ -90,7 +90,7 @@ en:
     portal_failed: "We couldn't open the billing portal. Please try again in a moment."
     new:
       title: "Choose your plan"
-      subtitle: "Unlock Pro features with a simple monthly subscription."
+      subtitle: "Email alerts and screens for US stocks. Pro removes the limits."
       current_plan: "Current plan"
       subscribe: "Subscribe to Pro →"
       per_month: "/month"
