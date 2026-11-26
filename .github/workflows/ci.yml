@@ -91,8 +91,10 @@ jobs:
       # while this pull overlaps the setup steps below.
       - name: Start Postgres
         run: |
-          (docker run --detach --name postgres --publish 5432:5432 \
-             --env POSTGRES_USER=postgres --env POSTGRES_PASSWORD=postgres postgres:17 > /tmp/postgres.log 2>&1 &)
+          ((date +%T.%N; docker pull -q postgres:17; date +%T.%N
+            docker run --detach --name postgres --publish 5432:5432 --tmpfs /var/lib/postgresql/data \
+             --env POSTGRES_USER=postgres --env POSTGRES_PASSWORD=postgres --env POSTGRES_INITDB_ARGS=--no-sync \
+             postgres:17 -c fsync=off -c synchronous_commit=off -c full_page_writes=off; date +%T.%N) > /tmp/postgres.log 2>&1 &)
 
       # The runner's disk starts cold: its first Chrome launch took 24s, the next
       # one 0.8s. Pay that in the background while the steps below set up.
@@ -121,6 +123,7 @@ jobs:
         run: |
           timeout 120 bash -c 'until pg_isready -q -h localhost -U postgres; do sleep 0.5; done' \
             || { cat /tmp/postgres.log; docker ps --all; exit 1; }
+          date +%T.%N; cat /tmp/postgres.log; docker logs postgres 2>&1 | grep -E "ready|init" | head
 
       - name: Prepare database
         run: bin/rails db:test:prepare
