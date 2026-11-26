@@ -4,6 +4,7 @@ module Arena
   class LeaderboardPage
     HORIZONS = Arena::Agent::HORIZONS
     MIN_SETTLED_ROUNDS = 5
+    BENCHMARK_STRATEGY = "market_baseline"
 
     def self.build(params:, viewer: nil, ability: Ability.new(viewer))
       new(params: params, viewer: viewer, ability: ability)
@@ -36,6 +37,14 @@ module Arena
 
     def min_settled_rounds
       MIN_SETTLED_ROUNDS
+    end
+
+    def slippage_range_bps
+      Arena::FeeSchedule::SCHEDULE.values.map(&:slippage_bps).minmax
+    end
+
+    def benchmark_label
+      Arena::StrategyRegistry.fetch(BENCHMARK_STRATEGY).label
     end
 
     def rows
@@ -83,6 +92,7 @@ module Arena
         current_value: value,
         current_return: return_pct(round, value),
         wins: @wins.fetch(agent.id, 0),
+        benchmark: agent.user_id.nil? && agent.strategy_key == BENCHMARK_STRATEGY,
         avg_return: @average_returns[agent.id]&.to_f&.round(2),
         fees_paid: round&.fees_paid,
         trades_count: round&.trades_count

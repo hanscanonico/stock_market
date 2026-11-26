@@ -107,10 +107,26 @@ RSpec.describe Arena::LeaderboardPage do
       expect(row).to include(wins: 4, avg_return: nil)
     end
 
+    it "flags the house market baseline as the benchmark" do
+      create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current)
+      create(:arena_agent, horizon: "day", strategy_key: "market_baseline", name: "Mr. Market")
+      create(:arena_agent, :owned, horizon: "day", strategy_key: "market_baseline", name: "Copycat")
+
+      flags = described_class.build(params: { horizon: "day" }).rows.to_h { |row| [row[:agent].name, row[:benchmark]] }
+
+      expect(flags).to eq("Mr. Market" => true, "Copycat" => false)
+    end
+
     it "issues a constant number of queries regardless of agent count" do
       create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current)
 
       expect(queries_to_build_rows(2)).to eq(queries_to_build_rows(6))
+    end
+  end
+
+  describe "#slippage_range_bps" do
+    it "spans the fee schedule's slippage" do
+      expect(described_class.build(params: {}).slippage_range_bps).to eq([5, 20])
     end
   end
 

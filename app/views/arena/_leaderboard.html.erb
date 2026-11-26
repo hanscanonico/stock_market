@@ -30,7 +30,9 @@
         <% leaderboard.rows.each do |row| %>
           <tr class="asset-table-row">
             <td class="font-mono"><%= row[:rank] %></td>
-            <td class="font-semibold"><%= link_to row[:agent].name, alpha_arena_agent_path(row[:agent].slug), data: { turbo_frame: "_top" } %></td>
+            <td class="font-semibold"><%= link_to row[:agent].name, alpha_arena_agent_path(row[:agent].slug), data: { turbo_frame: "_top" } %>
+              <% if row[:benchmark] %><span class="badge badge-info ml-2"><%= t("arena.benchmark.badge") %></span><% end %>
+            </td>
             <td class="font-mono text-sm <%= arena_return_class(row[:current_return]) %>">
               <%= row[:current_return] ? number_to_percentage(row[:current_return], precision: 2) : "—" %>
             </td>
@@ -49,4 +51,6 @@
     </table>
   </div>
   <p class="text-muted text-xs mt-2"><%= t("arena.min_sample", count: leaderboard.min_settled_rounds) %></p>
+  <p class="text-muted text-xs mt-1"><%= t("arena.slippage", min: leaderboard.slippage_range_bps.first, max: leaderboard.slippage_range_bps.last) %></p>
+  <p class="text-muted text-xs mt-1"><%= t("arena.benchmark.note", name: leaderboard.benchmark_label) %></p>
 <% end %>
