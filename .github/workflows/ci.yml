@@ -86,6 +86,7 @@ jobs:
       DATABASE_USERNAME: postgres
       DATABASE_PASSWORD: postgres
       DATABASE_HOST: localhost
+      BUNDLE_WITHOUT: development
     steps:
       # Not a service container: those pull and start before the first step,
       # while this pull overlaps the setup steps below.
@@ -100,8 +101,9 @@ jobs:
       # one 0.8s. Pay that in the background while the steps below set up.
       - name: Warm up Chrome
         run: |
-          (cat /opt/google/chrome/chrome /opt/google/chrome/*.pak /opt/google/chrome/*.dat /opt/google/chrome/*.bin || true
-           timeout 120 google-chrome --headless --no-sandbox --disable-gpu --dump-dom 'data:text/html,<p>warm</p>') > /dev/null 2>&1 &
+          (timeout 60 bash -c 'until docker ps -q -f name=postgres | grep -q .; do sleep 0.5; done'; date +%T.%N
+           cat /opt/google/chrome/chrome /opt/google/chrome/*.pak /opt/google/chrome/*.dat /opt/google/chrome/*.bin > /dev/null || true
+           timeout 120 google-chrome --headless --no-sandbox --disable-gpu --dump-dom 'data:text/html,<p>warm</p>' > /dev/null; date +%T.%N) > /tmp/chrome.log 2>&1 &
 
       - name: Checkout code
         uses: actions/checkout@v7
@@ -138,6 +140,10 @@ jobs:
             group_by=(--group-by runtime --runtime-log tmp/ci/rspec_runtimes.log --allowed-missing 100)
           fi
           bundle exec parallel_test -n 4 --only-group ${{ matrix.ci_node }} "${group_by[@]}" --type rspec
+
+      - name: Timing probe
+        if: always()
+        run: cat /tmp/chrome.log
 
       - name: Keep screenshots from failed system tests
         uses: actions/upload-artifact@v7
