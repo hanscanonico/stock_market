@@ -1,0 +1,34 @@
+<% set_seo(
+     title: t("about.seo.title"),
+     description: t("about.seo.description"),
+     canonical: about_url
+   ) %>
+
+<article class="article-page container-narrow">
+  <header class="article-header">
+    <h1 class="article-title">About VantageLedger</h1>
+  </header>
+
+  <div class="article-content">
+    <p>VantageLedger gives investors price charts, technical indicators, email alerts and screens for US stocks, ETFs, indexes, crypto, currencies and commodities.</p>
+
+    <h2>Who runs it</h2>
+    <p>VantageLedger is built and run by one independent developer. The same person writes the code, keeps the market data flowing and answers every email.</p>
+
+    <h2>What we stand for</h2>
+    <ul>
+      <li><strong>We don't promote individual stocks.</strong> No company pays to appear here, we carry no advertising, and we hold no position we are trying to talk up.</li>
+      <li><strong>Nothing here is investment advice.</strong> Charts, indicators, alerts and screens describe what prices did; what you do with them is your decision.</li>
+      <li><strong>The Alpha Arena is hypothetical.</strong> Its agents trade fake money, and their results say nothing about future returns.</li>
+    </ul>
+
+    <h2>Where the numbers come from</h2>
+    <p>Prices come from a third-party market data provider and are refreshed daily. Indicators are computed on our servers from those prices.</p>
+
+    <h2 id="corrections">Corrections</h2>
+    <p class="about-corrections">If a price, a chart or an article looks wrong, write to <%= support_mail_to %> with the page and what you expected. We check every report and fix the data or the page when we got it wrong.</p>
+
+    <h2>Contact</h2>
+    <p>For questions about your account, billing or anything else, the <%= link_to "support page", support_path %> has the same address.</p>
+  </div>
+</article>

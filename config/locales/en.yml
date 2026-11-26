@@ -589,6 +589,7 @@ en:
   footer:
     tagline: "Email alerts and screens for US stocks"
     copyright: "© %{year} VantageLedger. All rights reserved."
+    about: "About"
     support: "Support"
     privacy: "Privacy"
     alternate_locale: "Version française"
@@ -597,6 +598,11 @@ en:
     seo:
       title: "Privacy policy - VantageLedger"
       description: "What VantageLedger collects, why, who processes it, and how to delete your account and data."
+
+  about:
+    seo:
+      title: "About - VantageLedger"
+      description: "Who runs VantageLedger, where its market data comes from, and how to report a correction."
 
   support:
     title: "Need help?"

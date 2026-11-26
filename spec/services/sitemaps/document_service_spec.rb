@@ -23,6 +23,10 @@ RSpec.describe Sitemaps::DocumentService do
     expect(locs).to include("#{site}/", "#{site}/investment_simulations")
   end
 
+  it "lists the about page" do
+    expect(locs).to include("#{site}/about")
+  end
+
   it "leaves out the instruments index, which is the home page under another URL" do
     expect(locs).not_to include("#{site}/instruments", "#{site}/fr/instruments")
   end
