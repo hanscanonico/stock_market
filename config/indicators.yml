@@ -53,6 +53,7 @@ rsi:
   - 25
   free_periods:
   - 14
+  default_period: 14
   select_ability: select_rsi_period
   view_ability: view_rsi
   i18n_namespace: assets.show.rsi
@@ -428,6 +429,7 @@ stochastic_rsi:
   - 21
   free_periods:
   - 14
+  default_period: 14
   select_ability: select_stochastic_rsi_period
   view_ability: view_stochastic_rsi
   i18n_namespace: assets.show.stochastic_rsi

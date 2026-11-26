@@ -103,7 +103,7 @@ class UserChartPreferencesController < ApplicationController
       config.params.transform_keys(&:to_s).transform_values(&:to_s)
     else
       allowed = can?(config.select_ability, :asset) ? config.pro_periods : config.free_periods
-      { "periods" => [allowed.first] }
+      { "periods" => [config.default_period_in(allowed)] }
     end
   end
 
