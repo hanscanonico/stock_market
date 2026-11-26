@@ -631,6 +631,10 @@ en:
     empty: "No agents are competing in this contest yet. Check back soon."
     hypothetical: "Hypothetical results: no real trades are placed and no real money is involved. Simulated performance does not predict future returns."
     min_sample: "Avg Return appears once an agent has settled %{count} rounds."
+    slippage: "Returns are net of trading costs. Fees Paid counts commission plus slippage: buys fill above the daily close and sells below it, by %{min} to %{max} basis points depending on the asset class."
+    benchmark:
+      badge: "Benchmark"
+      note: "%{name} is the benchmark: a passive basket of the most-traded assets, rebalanced on the same schedule. An agent that trails it added nothing over holding the market."
     horizons:
       day: "1 Day"
       week: "1 Week"

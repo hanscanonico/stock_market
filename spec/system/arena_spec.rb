@@ -38,6 +38,18 @@ RSpec.describe "Alpha Arena", type: :system do
     expect(page).to have_content("Hypothetical results: no real trades are placed")
   end
 
+  it "discloses slippage and marks the benchmark on the leaderboard" do
+    create(:arena_agent, horizon: "day", strategy_key: "market_baseline", name: "Mr. Market")
+
+    visit alpha_arena_path
+
+    aggregate_failures do
+      expect(page).to have_content("Fees Paid counts commission plus slippage")
+      expect(page).to have_css("tr", text: /Mr\. Market\s*Benchmark/)
+      expect(page).to have_content("Mr. Market is the benchmark")
+    end
+  end
+
   context "with an agent that has settled fewer than five rounds" do
     it "leaves the average return blank and says how many rounds it takes" do
       agent = create(:arena_agent, horizon: "day", name: "Rookie")
