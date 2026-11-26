@@ -113,6 +113,7 @@ fr:
     sign_up: "Inscription"
     upgrade: "Passer à Pro"
     profile: "Menu utilisateur"
+    menu: "Menu"
 
   watchlist:
     title: "Mes favoris"

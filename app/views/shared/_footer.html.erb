@@ -5,7 +5,7 @@
         <span class="footer-logo wordmark">Vantage<span class="wordmark-accent">Ledger</span></span>
         <p class="footer-tagline"><%= t("footer.tagline") %></p>
       </div>
-      <nav class="footer-nav flex gap-4 items-center">
+      <nav class="footer-nav flex flex-wrap gap-4 items-center">
         <%= link_to t("nav.assets"), instruments_path, class: "footer-link" %>
         <%= link_to t("nav.investment_simulation"), investment_simulations_path, class: "footer-link" %>
         <%= link_to t("footer.about"), about_path, class: "footer-link" %>
