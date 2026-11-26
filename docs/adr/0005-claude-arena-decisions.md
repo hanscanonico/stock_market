@@ -32,6 +32,13 @@ strategy that failed by returning nothing would liquidate on every outage.
   never raise. With no succeeded decision the strategy ranks the agent's
   current open positions, so the rebalance sells nothing and buys nothing. A
   round that opens without a decision stays in cash.
+- **A key or account failure stops the pre-pass and records nothing.** A
+  missing, revoked or invalid key, an empty credit balance, a billing error or
+  a reached spend limit (`AnthropicClient.account_failure?`) fails every later
+  call the same way. The service raises `AccountUnavailableError`, the job asks
+  no further agent and sends one Sentry event listing the agents that hold.
+  With no decision row, the agents hold as above, and a re-run once the key or
+  credit is fixed asks again instead of finding a final failed decision.
 - **The model only chooses from a bounded shortlist.** The brief is the top
   picks of six deterministic house strategies plus the agent's holdings, with
   features read from `RecentWindowService` (no lookahead). Replies are filtered

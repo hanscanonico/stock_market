@@ -137,5 +137,23 @@ RSpec.describe Arena::DailyJob do
         expect([failing.reload.current_round, healthy.reload.current_round]).to all(be_present)
       end
     end
+
+    context "with the Anthropic account unavailable" do
+      it "stops after the first request, reports once and still runs every agent's turn" do
+        agents = %w[claude_haiku claude_sonnet claude_opus].map { |key| create(:arena_agent, strategy_key: key) }
+        error = Arena::ClaudeDecisionService::AccountUnavailableError.new("invalid x-api-key")
+        allow(Arena::ClaudeDecisionService).to receive(:call).and_raise(error)
+        allow_any_instance_of(described_class).to receive(:already_supported_by_sentry_integration?).and_return(true)
+        allow(Sentry).to receive_messages(initialized?: true, capture_exception: nil)
+
+        described_class.perform_now
+
+        expect(Arena::ClaudeDecisionService).to have_received(:call).once
+        expect(Sentry).to have_received(:capture_exception).once.with(
+          error, hash_including(extra: hash_including(held_agent_slugs: match_array(agents.map(&:slug))))
+        )
+        expect(agents.map { |agent| agent.reload.current_round }).to all(be_present)
+      end
+    end
   end
 end

@@ -33,6 +33,12 @@ RSpec.describe Arena::ClaudeDecisionService do
     end
   end
 
+  def api_status_error(status, type, message, error_code = nil)
+    error = { type: type, message: message, details: error_code && { error_code: error_code } }.compact
+    Anthropic::Errors::APIStatusError.for(url: URI("https://api.anthropic.com"), status: status, headers: {},
+                                          body: { type: "error", error: error }, request: nil, response: nil)
+  end
+
   def candidate_symbols(decision)
     decision.input_payload["candidates"].pluck("symbol")
   end
@@ -161,12 +167,40 @@ RSpec.describe Arena::ClaudeDecisionService do
                                            error_class: "Anthropic::Errors::APIConnectionError"))
     end
 
-    it "records a missing ANTHROPIC_API_KEY as failed without raising" do
+    it "records a bad request that is not about the account as failed" do
+      allow(messages_api).to receive(:create).and_raise(api_status_error(400, "invalid_request_error", "bad field"))
+
+      expect(described_class.call(agent: agent, as_of: as_of, client: client)).to have_attributes(status: "failed")
+    end
+  end
+
+  context "with a key or account failure" do
+    before { allow(Sentry).to receive_messages(initialized?: true, capture_exception: nil) }
+
+    def expect_account_unavailable(client_arg: client)
+      expect { described_class.call(agent: agent, as_of: as_of, client: client_arg) }
+        .to raise_error(described_class::AccountUnavailableError)
+      expect(agent.decisions).to be_empty
+      expect(Sentry).not_to have_received(:capture_exception)
+    end
+
+    it "raises on a missing ANTHROPIC_API_KEY and records no decision" do
       stub_const("ENV", ENV.to_h.merge("ANTHROPIC_API_KEY" => ""))
 
-      decision = described_class.call(agent: agent, as_of: as_of)
+      expect_account_unavailable(client_arg: nil)
+    end
 
-      expect(decision).to have_attributes(status: "failed", error_message: include("ANTHROPIC_API_KEY"))
+    {
+      "a revoked or invalid key" => [401, "authentication_error", "invalid x-api-key", nil],
+      "an empty credit balance" => [400, "invalid_request_error", "Your credit balance is too low", nil],
+      "a billing error" => [402, "billing_error", "billing issue", nil],
+      "a reached spend limit" => [400, "invalid_request_error", "limit", "enforced_spend_limit_reached"]
+    }.each do |label, (status, type, message, code)|
+      it "raises on #{label} and records no decision" do
+        allow(messages_api).to receive(:create).and_raise(api_status_error(status, type, message, code))
+
+        expect_account_unavailable
+      end
     end
   end
 
