@@ -2,6 +2,18 @@
 
 require "capybara/rspec"
 require "selenium/webdriver"
+require "capybara/selenium/driver"
+
+# Chrome 158 rejects the "*" origin Capybara 3.40 sends to Storage.clearDataForOrigin on reset.
+module ChromeResetWithoutWildcardOrigin
+  def execute_cdp(cmd, **params)
+    return super unless cmd == "Storage.clearDataForOrigin" && params[:origin] == "*"
+
+    super("Storage.clearCookies")
+    super(cmd, **params, origin: "http://#{Capybara.server_host}:#{Capybara.server_port}")
+  end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeResetWithoutWildcardOrigin)
 
 Capybara.register_driver :selenium_chrome_headless do |app|
   options = Selenium::WebDriver::Chrome::Options.new
