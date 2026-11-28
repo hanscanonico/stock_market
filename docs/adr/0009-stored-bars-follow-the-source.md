@@ -46,10 +46,12 @@ ticker: `SB` "Sugar" was Safe Bulkers, `CL` "Crude Oil" was Colgate-Palmolive.
   (`MINOR_UNITS`, `#in_major_units`) divides GBp, GBX, ZAc, ILA and USX quotes by
   100 and reports the currency; `Assets::SyncService` gives it to the asset.
 - **Rows.** A zero close is rejected. A zero open, high or low is filled from the
-  close, as Yahoo sometimes sends an index bar with only its close.
+  close, as Yahoo sometimes sends an index bar with only its close. A high or low
+  that leaves out the open or the close is widened to hold them, as Yahoo's close
+  for a thin future (`CT=F`, `KC=F`) or a currency pair can sit outside its range.
 - **Quality check.** `MarketDataQualityCheckJob` (06:20 UTC) alerts on zero
-  prices (which the sync never stores, so that rule guards other write paths),
-  closes outside the day's range, one-day moves over 50% with no split, and gaps
+  prices and closes outside the day's range (which the sync never stores, so
+  those rules guard other write paths), one-day moves over 50% with no split, and gaps
   over 31 days, among bars stored in the last day and dated in the last 10 days,
   and on configured symbols with no bar for 10 days (`Asset::STALE_AFTER_DAYS`).
   History already stored is audited with the read-only queries in STO-98.

@@ -236,6 +236,18 @@ RSpec.describe Assets::SyncService do
       expect(sync.asset_values.sole).to have_attributes(open: 100.0, high: 110.0, low: 100.0, close: 105.0)
     end
 
+    it "widens the day's range to a close above the high" do
+      price_source.add_rows(symbol, [price_row(good_row[:date], open: 100.0, high: 102.0, low: 99.0)])
+
+      expect(sync.asset_values.sole).to have_attributes(open: 100.0, high: 105.0, low: 99.0, close: 105.0)
+    end
+
+    it "widens the day's range to a close below the low" do
+      price_source.add_rows(symbol, [price_row(good_row[:date], open: 108.0, high: 110.0, low: 107.0)])
+
+      expect(sync.asset_values.sole).to have_attributes(open: 108.0, high: 110.0, low: 105.0, close: 105.0)
+    end
+
     it "keeps the first of two rows for the same date" do
       price_source.add_rows(symbol, [good_row, price_row(good_row[:date], close: 999.0)])
 
