@@ -20,6 +20,14 @@ RSpec.describe "Rack::Attack throttling", type: :request do
     Rack::Attack.cache.store = @original_store
   end
 
+  describe "consent choice throttle" do
+    it "returns 429 after exceeding the IP-based limit" do
+      11.times { post "/consent_choices", params: { choice: "accepted" } }
+
+      expect(response.status).to eq(429)
+    end
+  end
+
   describe "login throttle" do
     it "returns 429 after exceeding IP-based limit" do
       21.times do

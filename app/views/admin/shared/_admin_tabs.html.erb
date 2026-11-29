@@ -5,5 +5,7 @@
               class: "admin-tab #{'active' if controller_name == 'users'}" %>
   <%= link_to t("admin.shared.tabs.sync_runs"), admin_sync_runs_path,
               class: "admin-tab #{'active' if controller_name == 'sync_runs'}" %>
+  <%= link_to t("admin.shared.tabs.consent_choices"), admin_consent_choices_path,
+              class: "admin-tab #{'active' if controller_name == 'consent_choices'}" %>
   <%= link_to t("admin.shared.tabs.feature_flags"), flipper_ui_path, class: "admin-tab" %>
 </nav>

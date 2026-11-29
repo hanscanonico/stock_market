@@ -77,6 +77,7 @@ Rails.application.routes.draw do
     end
     resources :users, only: %i[index update destroy]
     resources :sync_runs, only: %i[index show]
+    resources :consent_choices, only: :index
     root to: "assets#index"
   end
 
@@ -100,6 +101,8 @@ Rails.application.routes.draw do
     get  :cancel
     post :portal, on: :collection
   end
+
+  resources :consent_choices, only: :create
 
   post "stripe/webhooks", to: "stripe_webhooks#create", as: :stripe_webhooks
 
