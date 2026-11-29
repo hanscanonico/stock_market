@@ -18,6 +18,7 @@ RSpec.describe "Mobile navbar", type: :feature, js: true do
 
   def layout_width = page.evaluate_script("document.documentElement.scrollWidth")
   def viewport_width = page.evaluate_script("window.innerWidth")
+  def content_width = page.evaluate_script("document.documentElement.clientWidth")
 
   def offscreen_navbar_controls
     page.evaluate_script(<<~JS)
@@ -119,7 +120,8 @@ RSpec.describe "Mobile navbar", type: :feature, js: true do
     end
 
     it "fits every link on one row", :aggregate_failures do
-      expect(layout_width).to eq(1025)
+      expect(viewport_width).to eq(1025)
+      expect(layout_width).to eq(content_width)
       expect(page).to have_link(I18n.t("nav.watchlist"))
       expect(page).to have_no_css("button[aria-controls='navbar-links']")
       expect(offscreen_navbar_controls).to be_empty
