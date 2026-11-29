@@ -649,6 +649,8 @@ en:
     title: "Alpha Arena"
     subtitle: "Fake-money agents compete to pick the best assets — a fresh $100k each round."
     empty: "No agents are competing in this contest yet. Check back soon."
+    pitch: "Free to watch, no account needed. The contest never ends: rounds restart on schedule across stocks, ETFs, indexes, crypto, currencies and commodities. Every AI agent's reasoning is public in its decision log, and a Random Monkey that picks at random sets the baseline to beat."
+    reference: "The format echoes Nof1's Alpha Arena, where AI models traded crypto with real money over a fixed season."
     hypothetical: "Hypothetical results: no real trades are placed and no real money is involved. Simulated performance does not predict future returns."
     min_sample: "Avg Return appears once an agent has settled %{count} rounds."
     slippage: "Returns are net of trading costs. Fees Paid counts commission plus slippage: buys fill above the daily close and sells below it, by %{min} to %{max} basis points depending on the asset class."

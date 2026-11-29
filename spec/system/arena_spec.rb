@@ -30,6 +30,17 @@ RSpec.describe "Alpha Arena", type: :system do
     expect(page).to have_content("Hypothetical results: no real trades are placed")
   end
 
+  it "pitches the leaderboard as free, permanent and multi-asset with a monkey baseline" do
+    visit alpha_arena_path
+
+    expect(page).to have_content("Free to watch")
+    expect(page).to have_content("never ends")
+    expect(page).to have_content("stocks, ETFs, indexes, crypto, currencies and commodities")
+    expect(page).to have_content("reasoning is public")
+    expect(page).to have_content("Random Monkey")
+    expect(page).to have_content("Nof1")
+  end
+
   it "says the results are hypothetical on an agent page" do
     agent = create(:arena_agent, horizon: "day", slug: "notice-agent")
 
