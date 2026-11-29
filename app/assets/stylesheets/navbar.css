@@ -194,6 +194,63 @@
   color: var(--negative-strong);
 }
 
+.navbar-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--ink-secondary);
+  padding: var(--space-2);
+  border-radius: var(--radius-default);
+  transition: background-color var(--transition-default), color var(--transition-default);
+}
+
+.navbar-toggle:hover,
+.navbar-toggle[aria-expanded="true"] {
+  color: var(--ink);
+  background-color: var(--paper-warm);
+}
+
+/* Collapse while the one-row nav overflows; the widest (English, signed out) needs ~900 px. */
+@media (max-width: 1024px) {
+  .navbar-menu { gap: var(--space-3); }
+
+  /* First in tab order so the opened links follow it; shown last in the bar. */
+  .navbar-toggle {
+    display: inline-flex;
+    order: 1;
+  }
+
+  .navbar .navbar-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--space-2) 0;
+    background: var(--paper-soft);
+    border-bottom: var(--border-width-1) solid var(--ink);
+    box-shadow: var(--shadow-md);
+  }
+
+  .navbar--open .navbar-nav { display: flex; }
+
+  .navbar-nav .navbar-link {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    border-left: var(--border-width-2) solid transparent;
+  }
+
+  .navbar-nav .navbar-link.active { border-left-color: var(--accent); }
+
+  .navbar-nav .navbar-link.active::after { content: none; }
+}
+
 @media (max-width: 768px) {
   .navbar-container {
     padding: 0 var(--space-4);
@@ -202,33 +259,8 @@
 
   .navbar-logo { font-size: var(--font-size-xl); }
 
-  .navbar-menu { gap: var(--space-4); }
-
-  .navbar-link {
-    font-size: var(--font-size-sm);
-    padding: var(--space-2) var(--space-3);
-  }
-
   .navbar-auth .btn {
     padding: var(--space-2) var(--space-4);
     font-size: var(--font-size-sm);
-  }
-}
-
-@media (max-width: 480px) {
-  .navbar-container {
-    flex-wrap: wrap;
-    height: auto;
-    padding: var(--space-3) var(--space-4);
-  }
-
-  .navbar-brand {
-    width: 100%;
-    margin-bottom: var(--space-2);
-  }
-
-  .navbar-menu {
-    width: 100%;
-    justify-content: space-between;
   }
 }

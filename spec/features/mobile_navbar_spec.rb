@@ -1,0 +1,139 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Mobile navbar", type: :feature, js: true do
+  let(:nav_links) do
+    %w[assets investment_simulation articles alerts screener alpha_arena].map { |key| I18n.t("nav.#{key}") }
+  end
+
+  def emulate_phone(width) = emulate_screen(width, mobile: true)
+
+  def emulate_screen(width, mobile: false)
+    page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride",
+                                    width: width, height: 800, deviceScaleFactor: 1, mobile: mobile)
+  end
+
+  def focused_text = page.evaluate_script("document.activeElement.textContent.trim()")
+
+  def layout_width = page.evaluate_script("document.documentElement.scrollWidth")
+  def viewport_width = page.evaluate_script("window.innerWidth")
+  def content_width = page.evaluate_script("document.documentElement.clientWidth")
+
+  def offscreen_navbar_controls
+    page.evaluate_script(<<~JS)
+      [...document.querySelectorAll(".navbar a, .navbar button")]
+        .filter((el) => el.checkVisibility() && el.getBoundingClientRect().right > window.innerWidth)
+        .map((el) => el.textContent.trim())
+    JS
+  end
+
+  def menu_toggle = find("button[aria-controls='navbar-links']")
+
+  after { page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride") }
+
+  [390, 500].each do |width|
+    context "on a #{width} px phone" do
+      before do
+        emulate_phone(width)
+        visit root_path
+      end
+
+      it "keeps the whole nav on screen, closed and open", :aggregate_failures do
+        expect(viewport_width).to eq(width)
+        expect(layout_width).to eq(width)
+        expect(offscreen_navbar_controls).to be_empty
+        expect(page).to have_no_link(I18n.t("nav.screener"))
+
+        menu_toggle.click
+
+        nav_links.each { |label| expect(page).to have_link(label) }
+        expect(offscreen_navbar_controls).to be_empty
+      end
+    end
+  end
+
+  context "with the menu open" do
+    before do
+      emulate_phone(390)
+      visit root_path
+      menu_toggle.click
+      find_link(I18n.t("nav.screener"))
+    end
+
+    it "closes on the toggle, Escape and an outside click", :aggregate_failures do
+      menu_toggle.click
+      expect(page).to have_no_link(I18n.t("nav.screener"))
+      expect(menu_toggle["aria-expanded"]).to eq("false")
+
+      menu_toggle.click
+      expect(menu_toggle["aria-expanded"]).to eq("true")
+      find("body").send_keys(:escape)
+      expect(page).to have_no_link(I18n.t("nav.screener"))
+
+      menu_toggle.click
+      find_link(I18n.t("nav.screener"))
+      find("main").click
+      expect(page).to have_no_link(I18n.t("nav.screener"))
+    end
+
+    it "puts the opened links next in keyboard order and returns focus on Escape", :aggregate_failures do
+      menu_toggle.send_keys(:tab)
+      expect(focused_text).to eq(I18n.t("nav.assets"))
+
+      find("body").send_keys(:escape)
+      expect(page).to have_no_link(I18n.t("nav.screener"))
+      expect(page.evaluate_script("document.activeElement.getAttribute('aria-controls')")).to eq("navbar-links")
+    end
+
+    it "follows a link from the menu" do
+      click_link I18n.t("nav.screener")
+
+      expect(page).to have_current_path(screeners_path)
+    end
+  end
+
+  context "with a signed-in user on a phone" do
+    before do
+      login_as(create(:user, confirmed_at: Time.current), scope: :user)
+      emulate_phone(390)
+      visit root_path
+    end
+
+    it "keeps the account menu and the watchlist link reachable", :aggregate_failures do
+      expect(offscreen_navbar_controls).to be_empty
+
+      menu_toggle.click
+      expect(page).to have_link(I18n.t("nav.watchlist"))
+
+      find(".navbar-dropdown-trigger").click
+      expect(page).to have_link(I18n.t("nav.account"))
+      expect(offscreen_navbar_controls).to be_empty
+    end
+  end
+
+  context "with a signed-in user just above the collapse breakpoint" do
+    before do
+      login_as(create(:user, confirmed_at: Time.current), scope: :user)
+      emulate_screen(1025)
+      visit root_path
+    end
+
+    it "fits every link on one row", :aggregate_failures do
+      expect(viewport_width).to eq(1025)
+      expect(layout_width).to eq(content_width)
+      expect(page).to have_link(I18n.t("nav.watchlist"))
+      expect(page).to have_no_css("button[aria-controls='navbar-links']")
+      expect(offscreen_navbar_controls).to be_empty
+    end
+  end
+
+  context "on a desktop screen" do
+    it "shows every link without a menu control", :aggregate_failures do
+      visit root_path
+
+      nav_links.each { |label| expect(page).to have_link(label) }
+      expect(page).to have_no_css("button[aria-controls='navbar-links']")
+    end
+  end
+end

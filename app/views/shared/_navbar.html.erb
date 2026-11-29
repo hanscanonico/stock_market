@@ -1,4 +1,5 @@
-<nav class="navbar">
+<nav class="navbar" data-controller="nav-menu" data-nav-menu-open-class="navbar--open"
+     data-action="keydown.esc@document->nav-menu#dismiss click@document->nav-menu#closeOutside turbo:before-cache@document->nav-menu#close">
   <div class="navbar-container container flex items-center flex-between">
     <div class="navbar-brand flex items-center">
       <%= link_to root_path, class: "navbar-logo wordmark" do %>
@@ -6,7 +7,16 @@
       <% end %>
     </div>
     <div class="navbar-menu flex items-center gap-6">
-      <div class="navbar-nav flex items-center gap-2">
+      <button type="button" class="navbar-toggle"
+              aria-controls="navbar-links" aria-expanded="false" aria-label="<%= t("nav.menu") %>"
+              data-nav-menu-target="toggle" data-action="nav-menu#toggle">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+      <div class="navbar-nav flex items-center gap-2" id="navbar-links">
         <%= nav_link_to t("nav.assets"), instruments_path, active: request.path == instruments_path || request.path == root_path %>
         <%= nav_link_to t("nav.investment_simulation"), investment_simulations_path, active: request.path == investment_simulations_path %>
         <%= nav_link_to t("nav.articles"), articles_path, active: request.path.start_with?(articles_path) %>

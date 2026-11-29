@@ -76,6 +76,7 @@ en:
     sign_up: "Sign up"
     upgrade: "Upgrade to Pro"
     profile: "User menu"
+    menu: "Menu"
 
   watchlist:
     title: "My Watchlist"
