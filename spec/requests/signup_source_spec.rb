@@ -67,6 +67,29 @@ RSpec.describe "Signup source", type: :request do
     end
   end
 
+  context "with a cancelled Google sign-in before an email signup" do
+    before { OmniAuth.config.mock_auth[:google_oauth2] = :access_denied }
+
+    it "does not take Google's sign-in page for the source" do
+      post user_google_oauth2_omniauth_authorize_path
+      get user_google_oauth2_omniauth_callback_path
+      get new_user_session_path, headers: { "Referer" => "https://accounts.google.com/" }
+      sign_up
+
+      expect(signup_attributes).to include(signup_source: "direct")
+    end
+  end
+
+  context "with a visitor who signs in to an existing account" do
+    it "drops the remembered source" do
+      get articles_path, params: { utm_source: "reddit" }
+      sign_in create(:user)
+      get root_path
+
+      expect(session).not_to have_key(:signup_source)
+    end
+  end
+
   context "without any source" do
     it "stores the signup as direct" do
       get root_path

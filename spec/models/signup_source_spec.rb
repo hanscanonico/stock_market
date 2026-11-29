@@ -40,8 +40,17 @@ RSpec.describe SignupSource do
       expect(visit_source(referrer: "https://vantage-ledger.com/")).to be_nil
       expect(visit_source(referrer: nil)).to be_nil
       expect(visit_source(referrer: "not a url")).to be_nil
+    end
+
+    it "returns nothing for a utm_source that is blank or not a string", :aggregate_failures do
       expect(visit_source(params: { "utm_source" => " " })).to be_nil
       expect(visit_source(params: { "utm_source" => ["newsletter"] })).to be_nil
+    end
+  end
+
+  context "with a referrer from Google's sign-in page" do
+    it "returns nothing, since it is a step of signing in" do
+      expect(visit_source(referrer: "https://accounts.google.com/o/oauth2/auth")).to be_nil
     end
   end
 end

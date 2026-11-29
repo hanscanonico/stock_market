@@ -4,9 +4,6 @@ module Users
   class OmniauthCallbacksController < Devise::OmniauthCallbacksController
     KIND = "Google"
 
-    # The callback arrives from Google's sign-in page, which is no source.
-    skip_before_action :remember_signup_source
-
     def google_oauth2
       result = GoogleSignInService.call(auth: request.env["omniauth.auth"], current_user:, signup_source:)
       send(:"after_#{result.outcome}", result.user)

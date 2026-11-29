@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Remembers where a visitor first came from, so the account they open later can name it.
+# First touch of a session, outside the consent gate: see docs/adr/0008-funnel-events.md.
 module SignupAttribution
   extend ActiveSupport::Concern
 
@@ -13,7 +13,8 @@ module SignupAttribution
   private
 
   def remember_signup_source
-    return if user_signed_in? || session.key?(SESSION_KEY) || !(request.get? && request.format.html?)
+    return forget_signup_source if user_signed_in?
+    return if session.key?(SESSION_KEY) || !(request.get? && request.format.html?)
 
     source = SignupSource.from_visit(params: request.query_parameters, referrer: request.referer,
                                      host: request.host, path: request.path)
@@ -22,5 +23,7 @@ module SignupAttribution
 
   def signup_source = SignupSource.from_session(session[SESSION_KEY])
 
-  def forget_signup_source = session.delete(SESSION_KEY)
+  def forget_signup_source
+    session.delete(SESSION_KEY) if session.key?(SESSION_KEY)
+  end
 end
