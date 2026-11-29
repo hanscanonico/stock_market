@@ -60,6 +60,20 @@ RSpec.describe UserChartPreferencesController, type: :controller do
         expect(assigns(:frame_src)).to include("comparison_mode=1")
       end
     end
+
+    context "with a pro user" do
+      let(:user) { create(:user, :pro) }
+
+      before { sign_in user }
+
+      %w[rsi stochastic_rsi].each do |kind|
+        it "starts a new #{kind} pane at period 14" do
+          post :add_indicator, params: { symbol: stock.symbol, kind: kind }, format: :turbo_stream
+          entry = user.chart_preferences.find_by(asset_id: stock.id).enabled_indicators.find { |e| e["kind"] == kind }
+          expect(entry["params"]).to eq("periods" => [14])
+        end
+      end
+    end
   end
 
   describe "DELETE #remove_indicator" do

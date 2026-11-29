@@ -19,6 +19,7 @@ IndicatorConfig = Struct.new(
   :full_window,
   :lagging_outputs,
   :warmup_periods,
+  :default_period,
   keyword_init: true
 ) do
   def warmup_extra(resolved_params = {})
@@ -44,6 +45,10 @@ IndicatorConfig = Struct.new(
 
   def takes_period?
     !period_free? && !self[:fixed_period]
+  end
+
+  def default_period_in(allowed)
+    allowed.include?(self[:default_period]) ? self[:default_period] : allowed.first
   end
 
   def selectable_periods
@@ -118,29 +123,22 @@ class << IndicatorConfig
     end
   end
 
+  VERBATIM_KEYS = %w[
+    abbr fixed_period full_window warmup_periods default_period pro_periods free_periods
+    i18n_namespace color_class_prefix teaser_key upgrade_key paned pane
+  ].freeze
+  SYMBOL_KEYS = %w[select_ability view_ability group].freeze
+
   def build_config(kind, attrs)
     new(
+      **attrs.slice(*VERBATIM_KEYS).transform_keys(&:to_sym),
+      **attrs.slice(*SYMBOL_KEYS).compact.to_h { |key, value| [key.to_sym, value.to_sym] },
       kind: kind,
-      abbr: attrs["abbr"],
       builder: attrs["builder"].constantize,
       calculator: attrs.fetch("calculator").constantize,
       outputs: attrs.fetch("outputs"),
-      fixed_period: attrs["fixed_period"],
-      full_window: attrs["full_window"],
       lagging_outputs: attrs["lagging_outputs"] || [],
-      warmup_periods: attrs["warmup_periods"],
-      pro_periods: attrs["pro_periods"],
-      free_periods: attrs["free_periods"],
-      select_ability: attrs["select_ability"]&.to_sym,
-      view_ability: attrs["view_ability"]&.to_sym,
-      i18n_namespace: attrs["i18n_namespace"],
-      color_class_prefix: attrs["color_class_prefix"],
-      teaser_key: attrs["teaser_key"],
-      upgrade_key: attrs["upgrade_key"],
       warmup_extra: WARMUP_LAMBDAS[kind] || attrs["warmup_extra"],
-      paned: attrs["paned"],
-      pane: attrs["pane"],
-      group: attrs["group"]&.to_sym,
       params: attrs["params"]&.transform_keys(&:to_sym)
     )
   end

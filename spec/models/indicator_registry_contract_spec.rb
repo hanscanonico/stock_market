@@ -3,6 +3,12 @@
 require "rails_helper"
 
 RSpec.describe "Indicator registry contract" do
+  IndicatorConfig::REGISTRY.each_value.select(&:default_period).each do |config|
+    it "offers #{config.kind}'s default period to every plan" do
+      expect(config.pro_periods & config.free_periods).to include(config.default_period)
+    end
+  end
+
   bar = Struct.new(:date, :open, :high, :low, :close, :volume, :adj_close, keyword_init: true)
 
   history = lambda do |seed, drift: 0.0, vol: 0.02, tail_drop: 0.0, tail_vol: nil|
