@@ -124,7 +124,7 @@ RSpec.describe "Instrument page front-end dependencies", type: :system, js: true
       expect(page).to have_css(".ts-wrapper", wait: 10)
 
       # The guard warns instead of throwing an uncaught TypeError from createChart.
-      messages = browser_log_messages
+      messages = wait_for_log_message(/stock-chart: Chart.js failed to load/)
       expect(messages).to include(a_string_matching(/stock-chart: Chart.js failed to load/))
       expect(messages).not_to include(a_string_matching(/TypeError|is not a constructor/))
     end
@@ -150,5 +150,14 @@ RSpec.describe "Instrument page front-end dependencies", type: :system, js: true
 
   def browser_log_messages
     page.evaluate_script("window.__consoleLog || []")
+  end
+
+  def wait_for_log_message(pattern)
+    page.document.synchronize(10) do
+      messages = browser_log_messages
+      raise Capybara::ExpectationNotMet, "no console message matching #{pattern}" if messages.grep(pattern).empty?
+
+      messages
+    end
   end
 end
