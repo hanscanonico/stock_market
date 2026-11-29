@@ -115,6 +115,46 @@ RSpec.describe "Cookie consent", type: :system, js: true do
     end
   end
 
+  describe "counting the choices" do
+    def wait_for_tally(answers)
+      page.document.synchronize do
+        raise Capybara::ExpectationNotMet, "tally not recorded yet" if ConsentTally.sum(:count) < answers
+      end
+    end
+
+    def counted
+      login_as(create(:user, role: "admin"), scope: :user)
+      visit admin_consent_choices_path
+      all("[data-consent-count]").to_h { |node| [node["data-consent-count"], node.text] }
+    end
+
+    it "counts a click on Refuse" do
+      visit root_path
+      click_button I18n.t("cookie_consent.decline")
+      wait_for_tally(1)
+
+      expect(counted).to eq("accepted" => "0", "refused" => "1")
+    end
+
+    it "counts a withdrawal as a refusal after the acceptance" do
+      visit root_path
+      click_button I18n.t("cookie_consent.accept")
+      wait_for_analytics
+      within(".site-footer") { click_button I18n.t("cookie_consent.settings") }
+      within(".cookie-banner") { click_button I18n.t("cookie_consent.decline") }
+      wait_for_tally(2)
+
+      expect(counted).to eq("accepted" => "1", "refused" => "1")
+    end
+
+    it "counts nothing for a visitor who has not chosen" do
+      visit root_path
+      expect(page).to have_css(".cookie-banner:not([hidden])")
+
+      expect(counted).to eq("accepted" => "0", "refused" => "0")
+    end
+  end
+
   context "with the choice removed from the browser" do
     it "shows the banner again and stops telling the server" do
       visit root_path

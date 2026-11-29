@@ -57,6 +57,17 @@ export default class extends Controller {
     localStorage.setItem("cookie_consent", choice)
     this.bannerTarget.setAttribute("hidden", "")
     this.#shareChoiceWithServer(choice)
+    this.#countChoice(choice)
+  }
+
+  // Sent without cookies, so the tally cannot be tied to anyone; keepalive lets it outlive refuse()'s reload.
+  #countChoice(choice) {
+    fetch(this.bannerTarget.dataset.choicesUrl, {
+      method: "POST",
+      body: new URLSearchParams({ choice }),
+      credentials: "omit",
+      keepalive: true
+    }).catch(() => {})
   }
 
   // localStorage never reaches the server. Keep in sync with AnalyticsConsent.

@@ -1,0 +1,50 @@
+<% content_for :title, t("admin.consent_choices.index.title") %>
+<div class="admin-panel container-wide">
+  <div class="admin-header">
+    <h1><%= t("admin.consent_choices.index.heading") %></h1>
+  </div>
+  <%= render "admin/shared/admin_tabs" %>
+
+  <section class="grid grid-3 gap-4 mt-4">
+    <div class="card">
+      <div class="text-sm text-muted uppercase tracking-wide"><%= t("admin.consent_choices.index.rate") %></div>
+      <div class="text-3xl font-bold" data-consent-rate><%= consent_acceptance_rate(@page.overall) %></div>
+      <div class="text-xs text-muted"><%= t("admin.consent_choices.index.rate_hint") %></div>
+    </div>
+    <div class="card">
+      <div class="text-sm text-muted uppercase tracking-wide"><%= t("admin.consent_choices.index.accepted") %></div>
+      <div class="text-3xl font-bold" data-consent-count="accepted"><%= @page.overall.accepted %></div>
+    </div>
+    <div class="card">
+      <div class="text-sm text-muted uppercase tracking-wide"><%= t("admin.consent_choices.index.refused") %></div>
+      <div class="text-3xl font-bold" data-consent-count="refused"><%= @page.overall.refused %></div>
+    </div>
+  </section>
+
+  <h2 class="text-lg font-semibold mt-6 mb-2"><%= t("admin.consent_choices.index.daily_heading", count: @page.daily_window_days) %></h2>
+  <div class="admin-stocks-table">
+    <table>
+      <thead>
+        <tr>
+          <th><%= t("admin.consent_choices.index.day") %></th>
+          <th><%= t("admin.consent_choices.index.accepted") %></th>
+          <th><%= t("admin.consent_choices.index.refused") %></th>
+          <th><%= t("admin.consent_choices.index.rate") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @page.daily.each do |day, split| %>
+          <tr>
+            <td><%= day.iso8601 %></td>
+            <td><%= split.accepted %></td>
+            <td><%= split.refused %></td>
+            <td><%= consent_acceptance_rate(split) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <% if @page.daily.empty? %>
+      <div class="empty-state text-center"><%= t("admin.consent_choices.index.empty") %></div>
+    <% end %>
+  </div>
+</div>
