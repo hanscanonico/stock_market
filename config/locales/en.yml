@@ -171,6 +171,8 @@ en:
         disclaimer: "AI-generated summary. May contain inaccuracies. Not investment advice."
       guides:
         title: "Related guides"
+      related:
+        title: "Related instruments"
       symbol_label: "Symbol:"
       data_points: "Data Points:"
       price_chart: "Price Chart"

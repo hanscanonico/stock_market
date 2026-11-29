@@ -132,4 +132,20 @@
       </ul>
     </section>
   <% end %>
+
+  <% if @show.related_instruments.any? %>
+    <section class="asset-related" aria-labelledby="asset-related-title">
+      <h2 id="asset-related-title" class="asset-about-title"><%= t("assets.show.related.title") %></h2>
+      <ul class="article-instrument-list">
+        <% @show.related_instruments.each do |related| %>
+          <li>
+            <%= link_to instrument_path(related.symbol), class: "article-instrument" do %>
+              <span class="article-instrument-name"><%= related.processed_name %></span>
+              <span class="article-instrument-symbol"><%= related.symbol %></span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
 </div>

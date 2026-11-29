@@ -209,6 +209,8 @@ fr:
         disclaimer: "Résumé généré par IA. Peut contenir des inexactitudes. Ne constitue pas un conseil en investissement."
       guides:
         title: "Guides associés"
+      related:
+        title: "Instruments associés"
       symbol_label: "Symbole :"
       data_points: "Points de données :"
       price_chart: "Graphique des prix"

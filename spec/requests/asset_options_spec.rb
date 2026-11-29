@@ -43,11 +43,12 @@ RSpec.describe "Asset options selects", type: :request do
   describe "the comparison select on GET /instruments/:symbol" do
     let!(:msft) { create(:stock, symbol: "MSFT", name: "Microsoft") }
 
-    it "leaves the other assets out of the initial HTML", :aggregate_failures do
+    it "leaves the other assets out of the select's initial HTML", :aggregate_failures do
       get instrument_path(symbol: stock.symbol)
 
-      expect(response.body).not_to include("Bitcoin")
-      expect(response.body).not_to include("Microsoft")
+      select = Capybara.string(response.body).find("select#compare_with")
+      expect(select).to have_no_text("Bitcoin")
+      expect(select).to have_no_text("Microsoft")
     end
 
     it "points the select at the JSON options, excluding the page's own asset" do
