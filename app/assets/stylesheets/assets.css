@@ -918,11 +918,6 @@ button.category-pill {
   text-overflow: ellipsis;
 }
 
-.indicator-picker-locked {
-  flex-shrink: 0;
-  font-size: var(--font-size-xs);
-}
-
 .indicator-picker-add-btn {
   flex-shrink: 0;
   white-space: nowrap;

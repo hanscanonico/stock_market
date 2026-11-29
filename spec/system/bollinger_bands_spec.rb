@@ -24,12 +24,6 @@ RSpec.describe "Bollinger Bands indicator gating", type: :system do
         expect(page).to have_field("bollinger_bands_periods[]", with: period.to_s)
       end
     end
-
-    it "does not show the sign-up teaser" do
-      visit_bb_indicator
-
-      expect(page).not_to have_text(I18n.t("gates.bollinger_bands_teaser"))
-    end
   end
 
   context "as a free user" do
@@ -44,12 +38,6 @@ RSpec.describe "Bollinger Bands indicator gating", type: :system do
         expect(page).to have_field("bollinger_bands_periods[]", with: period.to_s)
       end
     end
-
-    it "does not show an upgrade prompt" do
-      visit_bb_indicator
-
-      expect(page).not_to have_text(I18n.t("gates.bollinger_bands_upgrade"))
-    end
   end
 
   context "as a pro user" do
@@ -63,12 +51,6 @@ RSpec.describe "Bollinger Bands indicator gating", type: :system do
       [10, 20, 50].each do |period|
         expect(page).to have_field("bollinger_bands_periods[]", with: period.to_s)
       end
-    end
-
-    it "does not show the upgrade prompt" do
-      visit_bb_indicator
-
-      expect(page).not_to have_text(I18n.t("gates.bollinger_bands_upgrade"))
     end
 
     context "with enough data points for BB(10)" do

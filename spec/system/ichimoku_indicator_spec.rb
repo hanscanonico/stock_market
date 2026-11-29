@@ -24,12 +24,6 @@ RSpec.describe "Ichimoku indicator gating", type: :system do
       expect(page).to have_text(I18n.t("assets.show.ichimoku.title"))
     end
 
-    it "does not show the sign-up teaser" do
-      visit_ichimoku_indicator
-
-      expect(page).not_to have_text(I18n.t("gates.ichimoku_teaser"))
-    end
-
     it "shows param inputs for tenkan, kijun, and senkou_b" do
       visit_ichimoku_indicator
 

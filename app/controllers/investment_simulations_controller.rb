@@ -35,7 +35,7 @@ class InvestmentSimulationsController < ApplicationController
     return if ability.can?(:simulate, :investment)
 
     redirect_to new_user_session_path,
-                alert: I18n.t("flash.admin.simulation_limit", limit: Ability::DAILY_SIMULATION_LIMIT)
+                alert: I18n.t("flash.admin.simulation_limit", limit: Entitlement::GUEST_DAILY_SIMULATIONS)
   end
 
   def index_params

@@ -8,17 +8,8 @@ RSpec.describe Assets::ShowPage do
   let!(:value2) { create(:stock_value, asset: stock, date: 2.days.ago, close: 151.0) }
   let!(:value3) { create(:stock_value, asset: stock, date: 1.day.ago,  close: 152.0) }
 
-  let(:guest_ability)   { Ability.new(nil) }
-  let(:free_user)       { create(:user) }
-  let(:free_ability)    { Ability.new(free_user) }
-  let(:pro_user)        { create(:user, :pro) }
-  let(:pro_ability)     { Ability.new(pro_user) }
-
-  def build(ability: free_ability, **params)
-    described_class.build(
-      params: ActionController::Parameters.new({ symbol: stock.symbol }.merge(params)).permit!,
-      ability: ability
-    )
+  def build(**params)
+    described_class.build(params: ActionController::Parameters.new({ symbol: stock.symbol }.merge(params)).permit!)
   end
 
   describe "presenter attributes" do
@@ -78,8 +69,7 @@ RSpec.describe Assets::ShowPage do
         single = create(:stock)
         create(:stock_value, asset: single, date: Date.current, close: 99.0)
         presenter = described_class.build(
-          params: ActionController::Parameters.new(symbol: single.symbol).permit!,
-          ability: free_ability
+          params: ActionController::Parameters.new(symbol: single.symbol).permit!
         )
         expect(presenter.price_stats).to be_nil
       end
@@ -117,29 +107,13 @@ RSpec.describe Assets::ShowPage do
     end
   end
 
-  describe "gate_history" do
-    context "as a guest (can view full history)" do
-      it "does not gate the start_date" do
-        expect(build(start_date: 5.years.ago.to_date.to_s, ability: guest_ability).start_date).to eq(5.years.ago.to_date)
-      end
-
-      it "does not set history_limited" do
-        expect(build(ability: guest_ability).history_limited).to be_nil
-      end
-    end
-
-    context "as a free user (can view full history)" do
-      it "does not gate the start_date" do
-        expect(build(start_date: 5.years.ago.to_date.to_s, ability: free_ability).start_date).to eq(5.years.ago.to_date)
-      end
-
-      it "does not set history_limited" do
-        expect(build(ability: free_ability).history_limited).to be_nil
-      end
+  describe "history" do
+    it "keeps an early start_date" do
+      expect(build(start_date: 5.years.ago.to_date.to_s).start_date).to eq(5.years.ago.to_date)
     end
   end
 
-  describe "gate_comparison" do
+  describe "comparison" do
     let(:other) { create(:stock, symbol: "MSFT") }
 
     before do
@@ -147,35 +121,27 @@ RSpec.describe Assets::ShowPage do
       create(:stock_value, asset: other, date: 1.day.ago,  close: 301.0)
     end
 
-    context "as a guest (can compare)" do
-      it "loads the comparison asset" do
-        expect(build(compare_with: other.symbol, ability: guest_ability).comparison_asset).to eq(other)
-      end
+    it "loads the comparison asset" do
+      expect(build(compare_with: other.symbol).comparison_asset).to eq(other)
     end
 
-    context "as a free user (can compare)" do
-      it "loads the comparison asset" do
-        expect(build(compare_with: other.symbol, ability: free_ability).comparison_asset).to eq(other)
-      end
+    it "loads comparison_asset_values" do
+      expect(build(compare_with: other.symbol).comparison_asset_values.count).to eq(2)
+    end
 
-      it "loads comparison_asset_values" do
-        expect(build(compare_with: other.symbol, ability: free_ability).comparison_asset_values.count).to eq(2)
-      end
+    it "includes comparison symbol in chart title" do
+      title = build(compare_with: other.symbol).chart_options[:plugins][:title][:text]
+      expect(title).to eq("AAPL Price Chart vs MSFT")
+    end
 
-      it "includes comparison symbol in chart title" do
-        title = build(compare_with: other.symbol, ability: free_ability).chart_options[:plugins][:title][:text]
-        expect(title).to eq("AAPL Price Chart vs MSFT")
-      end
-
-      context "with an unknown compare_with symbol" do
-        it "returns nil comparison_asset" do
-          expect(build(compare_with: "UNKNOWN", ability: free_ability).comparison_asset).to be_nil
-        end
+    context "with an unknown compare_with symbol" do
+      it "returns nil comparison_asset" do
+        expect(build(compare_with: "UNKNOWN").comparison_asset).to be_nil
       end
     end
   end
 
-  describe "gate_currency" do
+  describe "display currency" do
     let(:fx_pair) do
       create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD")
     end
@@ -187,24 +153,12 @@ RSpec.describe Assets::ShowPage do
       end
     end
 
-    context "as a free user (can select currency)" do
-      it "uses the requested display_currency" do
-        expect(build(display_currency: "EUR", ability: free_ability).display_currency).to eq("EUR")
-      end
-
-      it "populates available_currencies" do
-        expect(build(ability: free_ability).available_currencies).to include("USD", "EUR")
-      end
+    it "uses the requested display_currency" do
+      expect(build(display_currency: "EUR").display_currency).to eq("EUR")
     end
 
-    context "as a pro user (can select currency)" do
-      it "uses the requested display_currency" do
-        expect(build(display_currency: "EUR", ability: pro_ability).display_currency).to eq("EUR")
-      end
-
-      it "populates available_currencies" do
-        expect(build(ability: pro_ability).available_currencies).to include("USD", "EUR")
-      end
+    it "populates available_currencies" do
+      expect(build.available_currencies).to include("USD", "EUR")
     end
   end
 

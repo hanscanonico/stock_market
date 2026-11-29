@@ -38,7 +38,7 @@ RSpec.describe "Instrument chart data", type: :request do
     it "matches the series the page presenter builds for the same params", :aggregate_failures do
       params = { start_date: 3.days.ago.to_date.iso8601, compare_with: "MSFT", display_currency: "EUR" }
       page_params = ActionController::Parameters.new(symbol: "AAPL", **params).permit(:symbol, *params.keys)
-      expected = Assets::ShowPage.build(params: page_params, ability: Ability.new(nil)).chart_data
+      expected = Assets::ShowPage.build(params: page_params).chart_data
 
       get chart_instrument_path(stock.symbol, **params)
 

@@ -20,8 +20,8 @@ RSpec.describe "Subscription upgrade", type: :system do
 
       it "lists the free plan limits" do
         visit new_subscription_path
-        expect(page).to have_content(I18n.t("subscriptions.new.free.features.alerts", count: IndicatorAlert::FREE_ALERT_LIMIT))
-        expect(page).to have_content(I18n.t("subscriptions.new.free.features.screener", count: Ability::FREE_SCREENER_DAILY_LIMIT))
+        expect(page).to have_content(I18n.t("subscriptions.new.free.features.alerts", count: Entitlement::FREE_ACTIVE_ALERTS))
+        expect(page).to have_content(I18n.t("subscriptions.new.free.features.screener", count: Entitlement::FREE_DAILY_SCREENER_SCANS))
       end
 
       it "lists the gated Pro features" do

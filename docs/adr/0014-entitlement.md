@@ -1,0 +1,39 @@
+# 0014 — The chart is open to everyone, and plan rules live in `Entitlement`
+
+- Status: Accepted
+- Date: 2026-11-29
+
+## Context
+
+Since `5128449` (2026-06-10), every visitor, guests included, could use every chart feature: full history,
+comparison, display currency, and every indicator with all its periods. `Ability` granted it all, but
+the gating machinery stayed in place: `gate_*` pipeline steps, free/pro branches in the asset partials, a
+free period list plus a sign-up teaser and an upgrade prompt for each indicator in `config/indicators.yml`,
+and a 403 in the chart-preference endpoints. None of it could trip. The live plan rules were split
+between `Ability` and direct `pro?` / `free?` checks. "Screener notify is Pro-only" was stated in five
+places, and each quota in two (STO-20).
+
+## Decision
+
+- **The chart stays open.** The owner made it permanent on 2026-11-29: history, comparison, display
+  currency and every indicator are not plan features. The gates, their partial branches, their locale
+  keys and the chart abilities are deleted, not kept behind a switch. Gating the chart again would be a
+  new product decision, built fresh.
+- **An indicator starts on `default_period`.** `pro_periods` became `periods`, the list everyone picks
+  from. Each indicator's old free period carried into `default_period`, so nobody's default chart changed.
+  The registry contract holds every period-taking indicator to a default from its own list.
+- **`Entitlement` (`app/models/entitlement.rb`) states every plan rule once**: the quotas as numbers
+  (nil means unlimited) and the yes/no rules (screener notify, entering an Arena agent). It is a plain
+  module that takes a user, so models and jobs read it without building a CanCan `Ability`.
+- **`Ability` turns the rules into abilities** (`create_indicator_alert`, `create_saved_screener`,
+  `notify_saved_screener`, `create Arena::Agent`) for controllers and views. Views show quota numbers
+  from the `Entitlement` constants. `ability_spec` is the guest/free/pro matrix.
+
+## Consequences
+
+- A new plan rule goes into `Entitlement`, with a row in `entitlement_spec` and, if a controller or view
+  asks it, an ability and a row in the `ability_spec` matrix. A direct `user.pro?` is fine for showing the
+  plan itself (navbar badge, billing page) or for choosing an upsell, but not for deciding what a user
+  may do.
+- Downgraded users keep `notify: true` on their saved screens. The nightly job asks
+  `Entitlement.screener_notify?` at send time, so they get no email.

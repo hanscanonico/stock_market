@@ -3,23 +3,9 @@
 require "rails_helper"
 
 RSpec.describe IndicatorConfig do
-  describe "names derived from the kind" do
-    it "names an indicator's abilities, translations and gate messages after it", :aggregate_failures do
-      sma = IndicatorConfig::REGISTRY.fetch(:sma)
-
-      expect(sma.view_ability).to eq(:view_sma)
-      expect(sma.select_ability).to eq(:select_sma_period)
-      expect(sma.i18n_namespace).to eq("assets.show.sma")
-      expect(sma.teaser_key).to eq("gates.sma_teaser")
-      expect(sma.upgrade_key).to eq("gates.sma_upgrade")
-    end
-
-    it "gives an indicator without periods no period ability" do
-      expect(IndicatorConfig::REGISTRY.fetch(:obv).select_ability).to be_nil
-    end
-
-    it "gives a fixed-period indicator a period ability, as it offers its period to choose" do
-      expect(IndicatorConfig::REGISTRY.fetch(:macd).select_ability).to eq(:select_macd_period)
+  describe "#i18n_namespace" do
+    it "names an indicator's translations after its kind" do
+      expect(IndicatorConfig::REGISTRY.fetch(:sma).i18n_namespace).to eq("assets.show.sma")
     end
   end
 

@@ -6,19 +6,15 @@
     <span class="indicator-picker-row-name"><%= t("#{config.i18n_namespace}.title") %></span>
     <span class="indicator-picker-row-summary text-sm text-muted"><%= t("#{config.i18n_namespace}.summary", default: "") %></span>
   </div>
-  <% if cannot?(config.view_ability, :asset) %>
-    <span class="indicator-picker-locked badge badge-info"><%= t("indicator_picker.pro_only") %></span>
-  <% else %>
-    <%= form_with url: chart_preference_add_indicator_instrument_path(@asset.symbol),
-                  method: :post,
-                  data: { turbo_stream: "", action: "turbo:submit-end->indicator-picker#submitEnd" } do |f| %>
-      <%= f.hidden_field :kind, value: config.kind %>
-      <%= f.hidden_field :display_currency, value: params[:display_currency] %>
-      <%= f.hidden_field :start_date, value: params[:start_date] %>
-      <%= f.hidden_field :end_date, value: params[:end_date] %>
-      <%= f.hidden_field :comparison_mode, value: params[:comparison_mode] %>
-      <%= f.button t("indicator_picker.add"), class: "btn btn-sm btn-primary indicator-picker-add-btn",
-                                              data: { "indicator-picker-target": "addBtn", kind: config.kind } %>
-    <% end %>
+  <%= form_with url: chart_preference_add_indicator_instrument_path(@asset.symbol),
+                method: :post,
+                data: { turbo_stream: "", action: "turbo:submit-end->indicator-picker#submitEnd" } do |f| %>
+    <%= f.hidden_field :kind, value: config.kind %>
+    <%= f.hidden_field :display_currency, value: params[:display_currency] %>
+    <%= f.hidden_field :start_date, value: params[:start_date] %>
+    <%= f.hidden_field :end_date, value: params[:end_date] %>
+    <%= f.hidden_field :comparison_mode, value: params[:comparison_mode] %>
+    <%= f.button t("indicator_picker.add"), class: "btn btn-sm btn-primary indicator-picker-add-btn",
+                                            data: { "indicator-picker-target": "addBtn", kind: config.kind } %>
   <% end %>
 </div>

@@ -1,0 +1,54 @@
+# frozen_string_literal: true
+
+# Every plan rule, stated once (docs/adr/0014-entitlement.md). A nil limit means unlimited.
+module Entitlement
+  FREE_ACTIVE_ALERTS = 1
+  FREE_SAVED_SCREENERS = 1
+  PRO_SAVED_SCREENERS = 10
+  FREE_DAILY_SCREENER_SCANS = 5
+  GUEST_DAILY_SIMULATIONS = 5
+  GUEST_SIMULATION_QUICK_SELECT_SPAN = 1.year
+
+  module_function
+
+  def active_alert_limit(user)
+    pro?(user) ? nil : FREE_ACTIVE_ALERTS
+  end
+
+  def saved_screener_limit(user)
+    pro?(user) ? PRO_SAVED_SCREENERS : FREE_SAVED_SCREENERS
+  end
+
+  def daily_screener_scan_limit(user)
+    pro?(user) ? nil : FREE_DAILY_SCREENER_SCANS
+  end
+
+  def daily_simulation_limit(user)
+    user ? nil : GUEST_DAILY_SIMULATIONS
+  end
+
+  def simulation_quick_select_span(user)
+    user ? nil : GUEST_SIMULATION_QUICK_SELECT_SPAN
+  end
+
+  def alert_quota_left?(user)
+    within?(active_alert_limit(user), user.indicator_alerts.active.count)
+  end
+
+  def saved_screener_quota_left?(user)
+    within?(saved_screener_limit(user), user.saved_screeners.count)
+  end
+
+  def screener_notify?(user) = pro?(user)
+
+  def create_arena_agent?(user) = pro?(user)
+
+  def within?(limit, used)
+    limit.nil? || used < limit
+  end
+
+  def pro?(user)
+    user&.pro? || false
+  end
+  private_class_method :within?, :pro?
+end

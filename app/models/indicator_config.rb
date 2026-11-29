@@ -3,7 +3,7 @@
 # Definitions live in config/indicators.yml, loaded into IndicatorConfig::REGISTRY at boot.
 IndicatorConfig = Struct.new(
   :kind, :abbr, :builder,
-  :pro_periods, :free_periods,
+  :periods,
   :palette,
   :warmup_extra,
   :paned,
@@ -36,30 +36,22 @@ IndicatorConfig = Struct.new(
     self[:params] || {}
   end
 
-  def view_ability = :"view_#{kind}"
-  def select_ability = (:"select_#{kind}_period" unless period_free?)
   def i18n_namespace = "assets.show.#{kind}"
-  def teaser_key = "gates.#{kind}_teaser"
-  def upgrade_key = "gates.#{kind}_upgrade"
 
   def color_for(period)
     palette.fetch(period)
   end
 
   def period_free?
-    self[:pro_periods].nil?
+    self[:periods].nil?
   end
 
   def takes_period?
     !period_free? && !self[:fixed_period]
   end
 
-  def default_period_in(allowed)
-    allowed.include?(self[:default_period]) ? self[:default_period] : allowed.first
-  end
-
   def selectable_periods
-    takes_period? ? pro_periods.uniq.sort : []
+    takes_period? ? periods.uniq.sort : []
   end
 
   def full_window?
@@ -131,7 +123,7 @@ class << IndicatorConfig
   end
 
   VERBATIM_KEYS = %w[
-    abbr fixed_period full_window warmup_periods default_period pro_periods free_periods paned pane
+    abbr fixed_period full_window warmup_periods default_period periods paned pane
   ].freeze
 
   def build_config(kind, attrs)

@@ -39,7 +39,7 @@ class AssetsController < ApplicationController
   end
 
   def show
-    @show = Assets::ShowPage.build(params: show_params, ability: current_ability)
+    @show = Assets::ShowPage.build(params: show_params)
     @asset = @show.asset # needed by ChartPreferenceLoading
     load_watched_items
     @active_indicator_entries = build_active_indicator_entries
@@ -48,17 +48,17 @@ class AssetsController < ApplicationController
 
   def indicator
     config = IndicatorConfig::REGISTRY.fetch(params[:kind].to_sym) { raise ActiveRecord::RecordNotFound }
-    result = Assets::IndicatorDataLoader.call(params: show_params, ability: current_ability)
+    result = Assets::IndicatorDataLoader.call(params: show_params)
     assign_indicator_data(result)
-    gate = gate_indicator(config)
-    @indicator = gate.merge(build_indicator_data(config, **gate))
+    requested = requested_indicator(config)
+    @indicator = requested.merge(build_indicator_data(config, **requested))
     response.headers["X-Robots-Tag"] = "noindex"
     locals = @indicator.except(:warmup_values).merge(config: config)
     render partial: "indicator_controls", locals: locals, layout: false
   end
 
   def chart
-    show = Assets::ShowPage.build(params: show_params, ability: current_ability)
+    show = Assets::ShowPage.build(params: show_params)
     response.headers["X-Robots-Tag"] = "noindex"
     render json: show.chart_data
   end

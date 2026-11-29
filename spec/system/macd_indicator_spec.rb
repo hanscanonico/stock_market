@@ -23,12 +23,6 @@ RSpec.describe "MACD indicator gating", type: :system do
 
       expect(page).to have_field("macd_periods[]", with: "26")
     end
-
-    it "does not show the sign-up teaser" do
-      visit_macd_indicator
-
-      expect(page).not_to have_text(I18n.t("gates.macd_teaser"))
-    end
   end
 
   context "as a free user" do
@@ -41,12 +35,6 @@ RSpec.describe "MACD indicator gating", type: :system do
 
       expect(page).to have_field("macd_periods[]", with: "26")
     end
-
-    it "does not show an upgrade prompt" do
-      visit_macd_indicator
-
-      expect(page).not_to have_text(I18n.t("gates.macd_upgrade"))
-    end
   end
 
   context "as a pro user" do
@@ -58,12 +46,6 @@ RSpec.describe "MACD indicator gating", type: :system do
       visit_macd_indicator
 
       expect(page).to have_field("macd_periods[]", with: "26")
-    end
-
-    it "does not show the upgrade prompt" do
-      visit_macd_indicator
-
-      expect(page).not_to have_text(I18n.t("gates.macd_upgrade"))
     end
   end
 end

@@ -14,7 +14,7 @@ RSpec.describe "Investment Simulations", type: :system do
         visit investment_simulations_path
 
         expect(page).to have_text(
-          I18n.t("investment_simulations.form.remaining", count: Ability::DAILY_SIMULATION_LIMIT)
+          I18n.t("investment_simulations.form.remaining", count: Entitlement::GUEST_DAILY_SIMULATIONS)
         )
         expect(page).to have_link(
           I18n.t("investment_simulations.form.sign_up_cta"),
@@ -25,7 +25,7 @@ RSpec.describe "Investment Simulations", type: :system do
 
     context "when the daily limit is reached" do
       before do
-        cookie_val = { count: Ability::DAILY_SIMULATION_LIMIT, date: Date.current.to_s }.to_json
+        cookie_val = { count: Entitlement::GUEST_DAILY_SIMULATIONS, date: Date.current.to_s }.to_json
         page.driver.browser.set_cookie(
           "investment_simulation_count=#{CGI.escape(cookie_val)}"
         )
@@ -35,7 +35,7 @@ RSpec.describe "Investment Simulations", type: :system do
         visit investment_simulations_path
 
         expect(page).to have_text(
-          I18n.t("investment_simulations.form.limit_reached", limit: Ability::DAILY_SIMULATION_LIMIT)
+          I18n.t("investment_simulations.form.limit_reached", limit: Entitlement::GUEST_DAILY_SIMULATIONS)
         )
         expect(page).to have_link(
           I18n.t("investment_simulations.form.sign_up_link"),

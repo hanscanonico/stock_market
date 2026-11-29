@@ -8,17 +8,8 @@ RSpec.describe Assets::IndicatorDataLoader do
     (1..5).map { |i| create(:stock_value, asset: stock, date: i.days.ago, close: 100.0 + i) }
   end
 
-  let(:guest_ability) { Ability.new(nil) }
-  let(:free_user)     { create(:user) }
-  let(:free_ability)  { Ability.new(free_user) }
-  let(:pro_user)      { create(:user, :pro) }
-  let(:pro_ability)   { Ability.new(pro_user) }
-
-  def load(ability: free_ability, **params)
-    described_class.call(
-      params: ActionController::Parameters.new({ symbol: stock.symbol }.merge(params)).permit!,
-      ability: ability
-    )
+  def load(**params)
+    described_class.call(params: ActionController::Parameters.new({ symbol: stock.symbol }.merge(params)).permit!)
   end
 
   describe "result fields" do
@@ -39,41 +30,21 @@ RSpec.describe Assets::IndicatorDataLoader do
     end
   end
 
-  describe "gate_history" do
-    context "as a guest" do
-      it "does not gate the start_date" do
-        result = load(start_date: 3.years.ago.to_date.to_s, ability: guest_ability)
-        expect(result.start_date).to eq(3.years.ago.to_date)
-      end
-    end
-
-    context "as a free user" do
-      it "does not gate the start_date" do
-        result = load(start_date: 3.years.ago.to_date.to_s, ability: free_ability)
-        expect(result.start_date).to eq(3.years.ago.to_date)
-      end
+  describe "history" do
+    it "keeps an early start_date" do
+      expect(load(start_date: 3.years.ago.to_date.to_s).start_date).to eq(3.years.ago.to_date)
     end
   end
 
-  describe "gate_comparison" do
+  describe "comparison" do
     let(:other) { create(:stock, symbol: "MSFT") }
 
-    context "as a guest" do
-      it "loads comparison_asset" do
-        result = load(compare_with: other.symbol, ability: guest_ability)
-        expect(result.comparison_asset).to eq(other)
-      end
-    end
-
-    context "as a free user" do
-      it "loads comparison_asset" do
-        result = load(compare_with: other.symbol, ability: free_ability)
-        expect(result.comparison_asset).to eq(other)
-      end
+    it "loads comparison_asset" do
+      expect(load(compare_with: other.symbol).comparison_asset).to eq(other)
     end
   end
 
-  describe "gate_currency" do
+  describe "display currency" do
     let(:fx_pair) do
       create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD")
     end
@@ -85,33 +56,14 @@ RSpec.describe Assets::IndicatorDataLoader do
       end
     end
 
-    context "as a free user (can select currency)" do
-      it "uses the requested display_currency" do
-        result = load(display_currency: "EUR", ability: free_ability)
-        expect(result.display_currency).to eq("EUR")
-      end
-
-      it "converts values to the requested currency" do
-        result = load(display_currency: "EUR", ability: free_ability)
-        result.converted_asset_values.each do |v|
-          original = values.find { |sv| sv.date == v.date }
-          expect(v.close).to be_within(0.01).of(original.close / 2.0)
-        end
-      end
+    it "uses the requested display_currency" do
+      expect(load(display_currency: "EUR").display_currency).to eq("EUR")
     end
 
-    context "as a pro user (can select currency)" do
-      it "uses the requested display_currency" do
-        result = load(display_currency: "EUR", ability: pro_ability)
-        expect(result.display_currency).to eq("EUR")
-      end
-
-      it "converts values to the requested currency" do
-        result = load(display_currency: "EUR", ability: pro_ability)
-        result.converted_asset_values.each do |v|
-          original = values.find { |sv| sv.date == v.date }
-          expect(v.close).to be_within(0.01).of(original.close / 2.0)
-        end
+    it "converts values to the requested currency" do
+      load(display_currency: "EUR").converted_asset_values.each do |v|
+        original = values.find { |sv| sv.date == v.date }
+        expect(v.close).to be_within(0.01).of(original.close / 2.0)
       end
     end
   end
@@ -136,8 +88,8 @@ RSpec.describe Assets::IndicatorDataLoader do
     end
 
     it "converts once across identical loads and replays the cached series" do
-      first = load(display_currency: "EUR", ability: pro_ability).converted_asset_values
-      second = load(display_currency: "EUR", ability: pro_ability).converted_asset_values
+      first = load(display_currency: "EUR").converted_asset_values
+      second = load(display_currency: "EUR").converted_asset_values
 
       expect(Currencies::ConverterService).to have_received(:call).once
       expect(second).to eq(first)
@@ -145,9 +97,9 @@ RSpec.describe Assets::IndicatorDataLoader do
 
     context "after the asset is re-synced" do
       it "recomputes the conversion" do
-        load(display_currency: "EUR", ability: pro_ability)
+        load(display_currency: "EUR")
         stock.update!(last_synced_at: 1.hour.from_now)
-        load(display_currency: "EUR", ability: pro_ability)
+        load(display_currency: "EUR")
 
         expect(Currencies::ConverterService).to have_received(:call).twice
       end
@@ -157,8 +109,8 @@ RSpec.describe Assets::IndicatorDataLoader do
       before { stock.update!(last_synced_at: nil) }
 
       it "bypasses the cache and recomputes every load" do
-        load(display_currency: "EUR", ability: pro_ability)
-        load(display_currency: "EUR", ability: pro_ability)
+        load(display_currency: "EUR")
+        load(display_currency: "EUR")
 
         expect(Currencies::ConverterService).to have_received(:call).twice
       end
