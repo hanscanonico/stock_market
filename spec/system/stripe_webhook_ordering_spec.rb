@@ -23,6 +23,7 @@ RSpec.describe "Stripe webhook ordering", type: :system do
     driven_by(:selenium_chrome_headless)
     allow(Rails.application.credentials).to receive(:stripe).and_return(webhook_secret: webhook_secret)
     login_as(user, scope: :user)
+    accept_cookie_consent
   end
 
   def post_webhook(event)
@@ -52,23 +53,15 @@ RSpec.describe "Stripe webhook ordering", type: :system do
     }
   end
 
-  # The cookie banner overlays the page on first visit, so it has to go before
-  # anything below it can be reached.
-  def dismiss_cookie_consent
-    click_button I18n.t("cookie_consent.accept") if page.has_button?(I18n.t("cookie_consent.accept"), wait: 1)
-  end
-
   # The billing section sits below the fold.
   def visit_billing_section
     visit edit_user_registration_path
-    dismiss_cookie_consent
     scroll_to(find("h3", text: I18n.t("devise.registrations.edit.subscription"), match: :first), align: :center)
   end
 
   # The plan badge only renders inside the opened account dropdown.
   def open_plan_badge_menu
     visit root_path
-    dismiss_cookie_consent
     find(".navbar-dropdown-trigger").click
     expect(page).to have_css(".navbar-dropdown-menu", visible: :visible)
   end

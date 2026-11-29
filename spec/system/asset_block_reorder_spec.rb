@@ -14,8 +14,7 @@ RSpec.describe "Asset block reorder", type: :system do
     create(:stock_value, asset: stock, date: 1.day.ago.to_date, close: 160.0, open: 159.0, high: 161.0, low: 158.0)
 
     login_as(user, scope: :user)
-    visit "/"
-    page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+    accept_cookie_consent
     visit instrument_path(symbol: stock.symbol)
   end
 

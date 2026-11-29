@@ -26,8 +26,7 @@ RSpec.describe "Indicator picker", type: :system do
   context "as an anonymous user with JS", js: true do
     before do
       driven_by(:selenium_chrome_headless)
-      visit "/"
-      page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+      accept_cookie_consent
     end
 
     it "adds RSI from the picker" do
@@ -73,8 +72,7 @@ RSpec.describe "Indicator picker", type: :system do
 
     before do
       login_as(user, scope: :user)
-      visit "/"
-      page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+      accept_cookie_consent
     end
 
     it "shows the add indicator button, then adds RSI from the picker", :aggregate_failures do
