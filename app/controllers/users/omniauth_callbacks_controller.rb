@@ -5,7 +5,7 @@ module Users
     KIND = "Google"
 
     def google_oauth2
-      result = GoogleSignInService.call(auth: request.env["omniauth.auth"], current_user:)
+      result = GoogleSignInService.call(auth: request.env["omniauth.auth"], current_user:, signup_source:)
       send(:"after_#{result.outcome}", result.user)
     end
 
@@ -18,6 +18,7 @@ module Users
 
     def after_signed_up(user)
       record_analytics_consent(user)
+      forget_signup_source
       %i[signed_up email_confirmed].each do |event|
         Funnel::TrackService.call(user:, event:, properties: { signup_method: "google" })
       end

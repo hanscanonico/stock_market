@@ -56,6 +56,12 @@ Consent, however, lived only in the browser's `localStorage`, which the server c
   choice, with no user, IP or cookie, so a refusal can be counted without tracking. Admins read the
   rate at `/admin/consent_choices`. A visitor who changes their mind counts again, and the endpoint
   is throttled per IP but otherwise trusts what it is sent, so the rate is an estimate.
+- **The signup source sits outside the gate (STO-73).** `SignupAttribution` keeps the first UTM
+  tags or external referrer of a session in the session cookie, and signup copies them onto
+  `users.signup_*` (`direct` when there were none; null marks accounts older than the column).
+  It is first-party, sent to no processor and named in the privacy policy, so it needs no consent
+  and attributes every signup. Google's sign-in page is ignored as a referrer, since its redirects
+  pass through the sign-in pages; the key is dropped at signup and at any sign-in.
 - Delivery failures that outlast the retries stay visible in Solid Queue's failed executions.
 - PostHog's revenue analytics still has to be pointed at `subscription_started`, using the
   `revenue` (minor units), `currency` and `subscription_id` properties.

@@ -8,11 +8,12 @@ module Users
       new(...).call
     end
 
-    def initialize(auth:, current_user: nil)
+    def initialize(auth:, current_user: nil, signup_source: SignupSource.direct)
       @uid = auth.uid.to_s
       @email = auth.info&.email.to_s.strip.downcase
       @email_verified = auth.extra&.raw_info&.email_verified.in?([true, "true"])
       @current_user = current_user
+      @signup_source = signup_source
     end
 
     def call
@@ -55,7 +56,8 @@ module Users
     end
 
     def sign_up
-      user = User.new(email: @email, password: Devise.friendly_token(32), google_uid: @uid)
+      user = User.new(email: @email, password: Devise.friendly_token(32), google_uid: @uid,
+                      **@signup_source.user_attributes)
       user.skip_confirmation!
       user.save ? result(:signed_up, user) : result(:invalid)
     end

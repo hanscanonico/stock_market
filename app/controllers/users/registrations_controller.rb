@@ -10,11 +10,17 @@ module Users
         next unless user.persisted?
 
         record_analytics_consent(user)
+        forget_signup_source
         Funnel::TrackService.call(user:, event: :signed_up)
       end
     end
 
     private
+
+    def build_resource(hash = {})
+      super
+      resource.assign_attributes(signup_source.user_attributes)
+    end
 
     def signup_form_stamp = SignupBotTrap.stamp
 
