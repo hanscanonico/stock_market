@@ -22,6 +22,10 @@ module Rack
       req.ip if req.path == "/users/password" && req.post?
     end
 
+    throttle("consent_choices/ip", limit: 10, period: 1.minute) do |req|
+      req.ip if req.path == "/consent_choices" && req.post?
+    end
+
     # Server-side backstop to the client-controlled cookie limit; the params mirror
     # Investments::SimulationPage#performing_simulation?.
     throttle("simulations/ip", limit: 10, period: 1.minute) do |req|

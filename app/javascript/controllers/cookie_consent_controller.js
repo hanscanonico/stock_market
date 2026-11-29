@@ -1,38 +1,45 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["banner", "overlay"]
+  static targets = ["banner"]
 
   connect() {
-    if (this.hasConsent() === "accepted") {
-      this.#shareConsentWithServer()
+    const choice = localStorage.getItem("cookie_consent")
+    if (choice === "accepted") {
+      this.#shareChoiceWithServer(choice)
       this.loadAnalytics()
       this.loadPostHog()
+    } else if (choice === "refused") {
+      this.#shareChoiceWithServer(choice)
     } else {
-      this.#clearConsentForServer()
-      this.bannerTarget.removeAttribute("hidden")
-      this.overlayTarget.removeAttribute("hidden")
+      this.#clearChoiceForServer()
+      this.reopen()
     }
   }
 
   accept() {
-    localStorage.setItem("cookie_consent", "accepted")
-    this.bannerTarget.setAttribute("hidden", "")
-    this.overlayTarget.setAttribute("hidden", "")
-    this.#shareConsentWithServer()
+    this.#choose("accepted")
     this.loadAnalytics()
     this.loadPostHog()
   }
 
+  refuse() {
+    this.#choose("refused")
+    if (!this.#analyticsRunning()) return
 
-  hasConsent() {
-    return localStorage.getItem("cookie_consent")
+    // Loaded trackers cannot be unloaded, so withdrawing drops what they stored and starts the page over.
+    this.#forgetTrackers()
+    location.reload()
+  }
+
+  reopen() {
+    this.bannerTarget.removeAttribute("hidden")
   }
 
   loadAnalytics() {
     if (document.querySelector('script[src*="googletagmanager"]')) return
 
-    const measurementId = this.element.dataset.measurementId
+    const measurementId = this.bannerTarget.dataset.measurementId
     if (!measurementId) return
 
     const script = document.createElement("script")
@@ -46,14 +53,46 @@ export default class extends Controller {
     gtag("config", measurementId)
   }
 
-  // localStorage never reaches the server. Keep in sync with AnalyticsConsent.
-  #shareConsentWithServer() {
-    const secure = location.protocol === "https:" ? "; secure" : ""
-    document.cookie = `cookie_consent=accepted; path=/; max-age=31536000; samesite=lax${secure}`
+  #choose(choice) {
+    localStorage.setItem("cookie_consent", choice)
+    this.bannerTarget.setAttribute("hidden", "")
+    this.#shareChoiceWithServer(choice)
+    this.#countChoice(choice)
   }
 
-  #clearConsentForServer() {
+  // Sent without cookies, so the tally cannot be tied to anyone; keepalive lets it outlive refuse()'s reload.
+  #countChoice(choice) {
+    fetch(this.bannerTarget.dataset.choicesUrl, {
+      method: "POST",
+      body: new URLSearchParams({ choice }),
+      credentials: "omit",
+      keepalive: true
+    }).catch(() => {})
+  }
+
+  // localStorage never reaches the server. Keep in sync with AnalyticsConsent.
+  #shareChoiceWithServer(choice) {
+    const secure = location.protocol === "https:" ? "; secure" : ""
+    document.cookie = `cookie_consent=${choice}; path=/; max-age=31536000; samesite=lax${secure}`
+  }
+
+  #clearChoiceForServer() {
     document.cookie = "cookie_consent=; path=/; max-age=0; samesite=lax"
+  }
+
+  #analyticsRunning() {
+    return Boolean(window.__posthogLoaded || document.querySelector('script[src*="googletagmanager"]'))
+  }
+
+  // Google Analytics sets _ga* on the parent domain; PostHog keeps ph_* in a cookie and in localStorage.
+  #forgetTrackers() {
+    const tracker = /^(_ga|ph_)/
+    const parentDomain = location.hostname.split(".").slice(-2).join(".")
+    document.cookie.split("; ").map((pair) => pair.split("=")[0]).filter((name) => tracker.test(name)).forEach((name) => {
+      document.cookie = `${name}=; path=/; max-age=0`
+      document.cookie = `${name}=; path=/; max-age=0; domain=.${parentDomain}`
+    })
+    Object.keys(localStorage).filter((key) => tracker.test(key)).forEach((key) => localStorage.removeItem(key))
   }
 
   // Dynamic import so a blocked CDN fetch can't stop this controller from

@@ -116,6 +116,18 @@ RSpec.describe "Funnel events", type: :request do
       end
     end
 
+    context "with a browser that now refuses" do
+      it "clears the stamp, so server-side events stop" do
+        user = create(:user, analytics_consented_at: 1.day.ago)
+        sign_in user
+        cookies[:cookie_consent] = "refused"
+
+        get root_path
+
+        expect(user.reload.analytics_consented_at).to be_nil
+      end
+    end
+
     it "leaves a user without the cookie unstamped" do
       user = create(:user)
       sign_in user

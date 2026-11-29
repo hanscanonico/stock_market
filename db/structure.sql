@@ -527,6 +527,39 @@ ALTER SEQUENCE public.commodities_id_seq OWNED BY public.commodities.id;
 
 
 --
+-- Name: consent_tallies; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.consent_tallies (
+    id bigint NOT NULL,
+    day date NOT NULL,
+    choice character varying NOT NULL,
+    count integer DEFAULT 0 NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: consent_tallies_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.consent_tallies_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: consent_tallies_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.consent_tallies_id_seq OWNED BY public.consent_tallies.id;
+
+
+--
 -- Name: cryptos; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1287,6 +1320,13 @@ ALTER TABLE ONLY public.commodities ALTER COLUMN id SET DEFAULT nextval('public.
 
 
 --
+-- Name: consent_tallies id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.consent_tallies ALTER COLUMN id SET DEFAULT nextval('public.consent_tallies_id_seq'::regclass);
+
+
+--
 -- Name: cryptos id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1529,6 +1569,14 @@ ALTER TABLE ONLY public.assets
 
 ALTER TABLE ONLY public.commodities
     ADD CONSTRAINT commodities_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: consent_tallies consent_tallies_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.consent_tallies
+    ADD CONSTRAINT consent_tallies_pkey PRIMARY KEY (id);
 
 
 --
@@ -1899,6 +1947,13 @@ CREATE INDEX index_assets_on_lower_name ON public.assets USING btree (lower((nam
 --
 
 CREATE UNIQUE INDEX index_assets_on_symbol ON public.assets USING btree (symbol);
+
+
+--
+-- Name: index_consent_tallies_on_day_and_choice; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_consent_tallies_on_day_and_choice ON public.consent_tallies USING btree (day, choice);
 
 
 --
@@ -2338,6 +2393,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261129000000'),
 ('20261121000000'),
 ('20261108170000'),
 ('20261108000003'),

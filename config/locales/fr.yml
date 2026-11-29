@@ -561,6 +561,19 @@ fr:
         users: "Utilisateurs"
         sync_runs: "Synchronisations"
         feature_flags: "Feature flags"
+        consent_choices: "Consentement cookies"
+    consent_choices:
+      index:
+        title: "Panneau d'administration - Consentement cookies"
+        heading: "Panneau d'administration"
+        rate: "Taux d'acceptation"
+        rate_hint: "Acceptations sur l'ensemble des réponses au bandeau cookies. Un visiteur qui change d'avis compte à nouveau."
+        no_rate: "–"
+        accepted: "Acceptés"
+        refused: "Refusés"
+        day: "Jour"
+        daily_heading: "%{count} derniers jours"
+        empty: "Personne n'a répondu au bandeau sur cette période."
     sync_runs:
       index:
         title: "Panneau Admin - Synchronisations"
@@ -1185,6 +1198,7 @@ fr:
     message: "Nous utilisons des cookies analytiques pour améliorer votre expérience. Aucune donnée personnelle n'est partagée avec des tiers."
     accept: "Accepter"
     decline: "Refuser"
+    settings: "Gérer les cookies"
 
   activerecord:
     attributes:

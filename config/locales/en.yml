@@ -522,6 +522,19 @@ en:
         users: "Users"
         sync_runs: "Sync Runs"
         feature_flags: "Feature Flags"
+        consent_choices: "Cookie consent"
+    consent_choices:
+      index:
+        title: "Admin Panel - Cookie consent"
+        heading: "Admin Panel"
+        rate: "Acceptance rate"
+        rate_hint: "Acceptances out of every answer to the cookie banner. A visitor who changes their mind counts again."
+        no_rate: "–"
+        accepted: "Accepted"
+        refused: "Refused"
+        day: "Day"
+        daily_heading: "Last %{count} days"
+        empty: "Nobody has answered the banner in this period."
     sync_runs:
       index:
         title: "Admin Panel - Sync Runs"
@@ -1171,7 +1184,8 @@ en:
   cookie_consent:
     message: "We use cookies for analytics to improve your experience. No personal data is shared with third parties."
     accept: "Accept"
-    decline: "Decline"
+    decline: "Refuse"
+    settings: "Cookie settings"
 
   activerecord:
     attributes:

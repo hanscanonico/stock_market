@@ -20,16 +20,10 @@ RSpec.describe "Privacy page", type: :system do
     expect(page).to have_text("we receive your email address and your Google account identifier")
   end
 
-  it "stays readable before the cookie choice" do
+  it "says where to change the cookie choice" do
     visit privacy_path
 
-    expect(page).to have_css(".cookie-overlay-off", visible: :all)
-  end
-
-  it "keeps the cookie wall on other pages" do
-    visit root_path
-
-    expect(page).to have_no_css(".cookie-overlay-off", visible: :all)
+    expect(page).to have_text("change your choice at any time with “#{I18n.t('cookie_consent.settings')}”")
   end
 
   context "with a French browser" do
