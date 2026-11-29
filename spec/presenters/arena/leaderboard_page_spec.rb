@@ -8,12 +8,12 @@ RSpec.describe Arena::LeaderboardPage do
   end
 
   describe "#selected_horizon" do
-    it "defaults to the day horizon" do
-      expect(described_class.build(params: {}).selected_horizon).to eq("day")
+    it "defaults to the week horizon" do
+      expect(described_class.build(params: {}).selected_horizon).to eq("week")
     end
 
-    it "falls back to the day horizon for an invalid value" do
-      expect(described_class.build(params: { horizon: "decade" }).selected_horizon).to eq("day")
+    it "falls back to the week horizon for an invalid value" do
+      expect(described_class.build(params: { horizon: "decade" }).selected_horizon).to eq("week")
     end
   end
 

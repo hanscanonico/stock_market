@@ -3,6 +3,7 @@
 module Arena
   class LeaderboardPage
     HORIZONS = Arena::Agent::HORIZONS
+    DEFAULT_HORIZON = "week"
     MIN_SETTLED_ROUNDS = 5
     BENCHMARK_STRATEGY = "market_baseline"
 
@@ -32,7 +33,7 @@ module Arena
 
     def selected_horizon
       horizon = @params[:horizon].presence
-      HORIZONS.include?(horizon) ? horizon : HORIZONS.first
+      HORIZONS.include?(horizon) ? horizon : DEFAULT_HORIZON
     end
 
     def min_settled_rounds

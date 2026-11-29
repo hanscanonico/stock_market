@@ -96,7 +96,7 @@ RSpec.describe "Alpha Arena — user agents", type: :system do
       agent = pro.arena_agents.sole
       expect(agent).to have_attributes(public?: true, horizon: "day")
 
-      visit alpha_arena_path
+      visit alpha_arena_path(horizon: "day")
       expect(page).to have_link("Public Rider")
     end
   end

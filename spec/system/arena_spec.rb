@@ -12,7 +12,7 @@ RSpec.describe "Alpha Arena", type: :system do
   end
 
   it "lists competing agents on the public leaderboard" do
-    agent = create(:arena_agent, horizon: "day", name: "Mean Reverter (Day)")
+    agent = create(:arena_agent, horizon: "week", name: "Mean Reverter (Week)")
     stock = create(:stock, symbol: "AAA", currency: "USD")
     create(:stock_value, asset: stock, date: Date.current, base_price: 100)
     round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
@@ -21,7 +21,7 @@ RSpec.describe "Alpha Arena", type: :system do
     visit alpha_arena_path
 
     expect(page).to have_content("Alpha Arena")
-    expect(page).to have_content("Mean Reverter (Day)")
+    expect(page).to have_content("Mean Reverter (Week)")
   end
 
   it "says the results are hypothetical on the leaderboard" do
@@ -50,7 +50,7 @@ RSpec.describe "Alpha Arena", type: :system do
   end
 
   it "discloses slippage and marks the benchmark on the leaderboard" do
-    create(:arena_agent, horizon: "day", strategy_key: "market_baseline", name: "Mr. Market")
+    create(:arena_agent, horizon: "week", strategy_key: "market_baseline", name: "Mr. Market")
 
     visit alpha_arena_path
 
@@ -63,7 +63,7 @@ RSpec.describe "Alpha Arena", type: :system do
 
   context "with an agent that has settled fewer than five rounds" do
     it "leaves the average return blank and says how many rounds it takes" do
-      agent = create(:arena_agent, horizon: "day", name: "Rookie")
+      agent = create(:arena_agent, horizon: "week", name: "Rookie")
       create(:arena_round, :settled, agent: agent, rank: 1, return_pct: 42.42)
 
       visit alpha_arena_path
@@ -134,7 +134,7 @@ RSpec.describe "Alpha Arena", type: :system do
   end
 
   it "links the leaderboard trades count to the agent's transaction history" do
-    agent = create(:arena_agent, horizon: "day", name: "Counted Agent", slug: "counted-agent")
+    agent = create(:arena_agent, horizon: "week", name: "Counted Agent", slug: "counted-agent")
     create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000, trades_count: 3)
 
     visit alpha_arena_path
@@ -142,22 +142,35 @@ RSpec.describe "Alpha Arena", type: :system do
     expect(page).to have_link("3", href: alpha_arena_agent_path(agent.slug, anchor: "transactions"))
   end
 
-  it "switches horizon via the tabs" do
+  it "opens on the week board rather than the day board" do
     create(:arena_agent, horizon: "day", name: "Day Agent")
+    create(:arena_agent, horizon: "week", name: "Week Agent")
 
     visit alpha_arena_path
-    click_link "1 Week"
+
+    aggregate_failures do
+      expect(page).to have_css(".badge-info", text: "1 Week")
+      expect(page).to have_content("Week Agent")
+      expect(page).to have_no_content("Day Agent")
+    end
+  end
+
+  it "switches horizon via the tabs" do
+    create(:arena_agent, horizon: "week", name: "Week Agent")
+
+    visit alpha_arena_path
+    click_link "1 Day"
 
     expect(page).to have_content(I18n.t("arena.empty"))
-    expect(page).to have_no_content("Day Agent")
+    expect(page).to have_no_content("Week Agent")
   end
 
   it "swaps the leaderboard frame without a full reload", :js do
-    create(:arena_agent, horizon: "day", name: "Day Agent")
+    create(:arena_agent, horizon: "week", name: "Week Agent")
 
     visit alpha_arena_path
-    expect(page).to have_content("Day Agent")
-    click_link "1 Week"
+    expect(page).to have_content("Week Agent")
+    click_link "1 Day"
 
     expect(page).to have_content(I18n.t("arena.empty"))
   end
