@@ -64,8 +64,6 @@ export default class extends Controller {
   }
 
   async loadZoomPlugin() {
-    // hammerjs must load first — chartjs-plugin-zoom needs window.Hammer for pan.
-    await import("hammerjs")
     // The zoom UMD self-registers against the global Chart on import.
     await import("chartjs-plugin-zoom")
   }

@@ -11,9 +11,7 @@ RSpec.describe "Saved Screeners", type: :system, js: true do
       create(:stock_value, asset: stock, date: (25 - i).days.ago, close: 100.0 + (i * 2.0))
     end
     login_as(user, scope: :user)
-    visit root_path
-    # Dismiss the cookie consent overlay so it doesn't intercept clicks
-    page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+    accept_cookie_consent
   end
 
   describe "saving a screen from the results panel" do

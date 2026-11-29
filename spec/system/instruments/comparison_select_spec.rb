@@ -9,8 +9,7 @@ RSpec.describe "Instrument comparison select", type: :system, js: true do
 
   before do
     driven_by(:selenium_chrome_headless)
-    visit "/"
-    page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+    accept_cookie_consent
 
     [stock, microsoft].each do |asset|
       [3, 2, 1].each { |days| create(:stock_value, asset: asset, date: days.days.ago.to_date, close: 100.0 + days) }

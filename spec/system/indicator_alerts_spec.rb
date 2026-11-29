@@ -8,9 +8,7 @@ RSpec.describe "Indicator Alerts", type: :system, js: true do
 
   before do
     login_as(user, scope: :user)
-    visit root_path
-    # Dismiss the cookie consent overlay so it doesn't intercept clicks
-    page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+    accept_cookie_consent
   end
 
   describe "creating a single-metric alert (EMA)" do

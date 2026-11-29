@@ -10,8 +10,7 @@ RSpec.describe "Asset row navigation", type: :system do
 
   before do
     login_as(user, scope: :user)
-    visit "/"
-    page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+    accept_cookie_consent
     visit "/instruments"
   end
 

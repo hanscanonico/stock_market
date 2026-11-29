@@ -123,7 +123,7 @@ module Assets
 
     # Mirrors the Assets::Value validations that upsert_all bypasses.
     def usable_row(row)
-      row = fill_zero_prices(row) if row.values_at(*NUMERIC_FIELDS).all?(Numeric)
+      row = within_range(fill_zero_prices(row)) if row.values_at(*NUMERIC_FIELDS).all?(Numeric)
       error = row_error(row)
       Rails.logger.warn "Rejected #{@symbol} price row (#{error}): #{row}" if error
       row unless error
@@ -138,6 +138,14 @@ module Assets
       filled = row.merge(zeros.index_with { row[:close] })
       prices = filled.values_at(*PRICE_FIELDS)
       filled.merge(high: prices.max, low: prices.min)
+    end
+
+    # Yahoo's close can sit outside its own high and low: a thin future settles away from its last trade.
+    def within_range(row)
+      return row if row[:high] < row[:low]
+
+      prices = row.values_at(*PRICE_FIELDS)
+      row.merge(high: prices.max, low: prices.min)
     end
 
     def row_error(row)

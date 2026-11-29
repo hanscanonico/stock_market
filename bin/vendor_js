@@ -4,7 +4,7 @@
 # Keeps the self-hosted front-end libraries in vendor/javascript/ (and
 # tom-select's stylesheet) in lockstep with the versions pinned in package.json,
 # the manifest Dependabot bumps. Every library here is vendored as its
-# UMD/global build (window.Chart, window.Hammer, window.TomSelect, and a plugin
+# UMD/global build (window.Chart, window.TomSelect, and a plugin
 # that self-registers against Chart), because those are the only builds that
 # bundle their own dependencies instead of fetching them at runtime. Never
 # re-pin these with `bin/importmap pin --download` - that fetches ESM builds
@@ -27,9 +27,6 @@ SOURCES = {
   },
   "chartjs-plugin-zoom" => {
     "vendor/javascript/chartjs-plugin-zoom.js" => "dist/chartjs-plugin-zoom.min.js"
-  },
-  "hammerjs" => {
-    "vendor/javascript/hammerjs.js" => "hammer.min.js"
   },
   # dist/esm/ is unbundled: its entry only re-exports ./tom-select.js and
   # ./plugins/*, and jsdelivr's bundled "+esm" build externalises @orchidjs/*

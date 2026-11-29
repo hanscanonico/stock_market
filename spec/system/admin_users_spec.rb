@@ -7,8 +7,7 @@ RSpec.describe "Admin users", type: :system, js: true do
 
   before do
     login_as(admin, scope: :user)
-    visit root_path
-    page.execute_script("localStorage.setItem('cookie_consent', 'accepted')")
+    accept_cookie_consent
   end
 
   it "deletes a user after a confirmation naming their email, without reloading the page" do

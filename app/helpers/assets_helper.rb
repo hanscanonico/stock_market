@@ -12,7 +12,7 @@ module AssetsHelper
       out[:"#{kind}_params"] = saved_params.except("periods") if config.params.any? && saved_params.any?
       out
     else
-      periods = saved_params.fetch("periods", [config.free_periods&.first].compact)
+      periods = saved_params.fetch("periods", [config.default_period_in(config.free_periods || [])].compact)
       { "#{kind}_periods": periods }
     end
   end
