@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Assets
-  class RelatedService
+  class RelatedInstrumentsService
     LIMIT = 8
 
     def self.call(asset:, limit: LIMIT)
@@ -16,20 +16,18 @@ module Assets
     def call
       related = co_mentioned.first(@limit)
       peer_scopes.each do |scope|
-        break if related.size >= @limit
+        remaining = @limit - related.size
+        break if remaining.zero?
 
-        related.concat(neighbours(scope.where.not(id: [@asset.id, *related.map(&:id)]), @limit - related.size))
+        related.concat(neighbours(scope.where.not(id: [@asset.id, *related.map(&:id)]), remaining))
       end
       related
     end
 
     private
 
-    # Ranked by the number of guides listing both; ties keep the order the guides list them in.
     def co_mentioned
-      tally = Article.mentioning(@asset.symbol).flat_map(&:instrument_symbols).excluding(@asset.symbol).tally
-      ranked = tally.keys.sort_by.with_index { |symbol, index| [-tally[symbol], index] }
-      Asset.where(symbol: ranked).index_by(&:symbol).values_at(*ranked).compact
+      Asset.in_symbol_order(Article.co_mentioned_symbols(@asset.symbol))
     end
 
     def peer_scopes

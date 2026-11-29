@@ -100,6 +100,10 @@ class Asset < ApplicationRecord
       find_by(symbol: sym)
     end
 
+    def in_symbol_order(symbols)
+      where(symbol: symbols).index_by(&:symbol).values_at(*symbols).compact
+    end
+
     def find_by_symbol!(sym)
       find_by!(symbol: sym)
     end

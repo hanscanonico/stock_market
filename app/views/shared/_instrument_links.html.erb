@@ -1,0 +1,10 @@
+<ul class="article-instrument-list">
+  <% assets.each do |asset| %>
+    <li>
+      <%= link_to instrument_path(asset.symbol), class: "article-instrument" do %>
+        <span class="article-instrument-name"><%= asset.processed_name %></span>
+        <span class="article-instrument-symbol"><%= asset.symbol %></span>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

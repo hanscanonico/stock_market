@@ -30,6 +30,12 @@ class Article
       all.select { |article| article.instrument_symbols.include?(symbol) }
     end
 
+    # Ranked by the number of articles listing both; ties keep the order the articles list them in.
+    def co_mentioned_symbols(symbol)
+      tally = mentioning(symbol).flat_map(&:instrument_symbols).excluding(symbol).tally
+      tally.keys.sort_by.with_index { |other, index| [-tally[other], index] }
+    end
+
     private
 
     def registry

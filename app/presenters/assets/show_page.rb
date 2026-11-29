@@ -74,7 +74,7 @@ module Assets
     end
 
     def related_instruments
-      @related_instruments ||= Assets::RelatedService.call(asset: asset)
+      @related_instruments ||= Assets::RelatedInstrumentsService.call(asset: asset)
     end
 
     def seo_description

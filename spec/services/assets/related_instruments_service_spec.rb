@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Assets::RelatedService do
+RSpec.describe Assets::RelatedInstrumentsService do
   def symbols_related_to(symbol, limit: 3)
     described_class.call(asset: Asset.find_by_symbol(symbol), limit: limit).map(&:symbol)
   end
