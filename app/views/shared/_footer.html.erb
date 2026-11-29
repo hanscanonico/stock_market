@@ -11,6 +11,7 @@
         <%= link_to t("footer.about"), about_path, class: "footer-link" %>
         <%= link_to t("footer.support"), support_path, class: "footer-link" %>
         <%= link_to t("footer.privacy"), privacy_path, class: "footer-link" %>
+        <button type="button" class="footer-link footer-link-button" data-action="cookie-consent#reopen"><%= t("cookie_consent.settings") %></button>
         <% if localized_route? %>
           <%= link_to t("footer.alternate_locale"), alternate_locale_path,
                       hreflang: alternate_locale, lang: alternate_locale, class: "footer-link" %>

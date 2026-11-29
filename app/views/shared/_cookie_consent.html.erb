@@ -1,9 +1,7 @@
-<div data-controller="cookie-consent" data-measurement-id="G-RWDGZT13EL">
-  <div class="cookie-overlay<%= " cookie-overlay-off" if content_for?(:cookie_wall) %>" data-cookie-consent-target="overlay" hidden></div>
-  <div class="cookie-banner" data-cookie-consent-target="banner" hidden>
-    <p class="cookie-banner-text"><%= t("cookie_consent.message") %></p>
-    <div class="cookie-banner-actions">
-      <button class="btn btn-sm btn-primary" data-action="cookie-consent#accept"><%= t("cookie_consent.accept") %></button>
-    </div>
+<div class="cookie-banner" data-cookie-consent-target="banner" data-measurement-id="G-RWDGZT13EL" hidden>
+  <p class="cookie-banner-text"><%= t("cookie_consent.message") %></p>
+  <div class="cookie-banner-actions">
+    <button type="button" class="btn btn-sm btn-primary" data-action="cookie-consent#refuse"><%= t("cookie_consent.decline") %></button>
+    <button type="button" class="btn btn-sm btn-primary" data-action="cookie-consent#accept"><%= t("cookie_consent.accept") %></button>
   </div>
 </div>

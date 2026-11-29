@@ -47,9 +47,10 @@ Consent, however, lived only in the browser's `localStorage`, which the server c
   still stamped, so a user who consents later never reports it.
 - Consent belongs to the browser, as it always has, while the stamp belongs to the user. On a
   shared browser, one person's acceptance also stamps the next account to sign in there.
-- **Consent can only be granted today, because the banner has no refusal.** When STO-53 adds
-  refuse and withdraw, it must set the cookie to another value and clear
-  `analytics_consented_at`, or server-side events will outlive the withdrawal.
+- **A refusal is mirrored too (STO-53).** The banner's Refuse button, also reached from the
+  footer's "Cookie settings", sets the cookie to `refused`, and `AnalyticsConsent` then clears
+  `analytics_consented_at`, so server-side events stop with the withdrawal. A missing cookie
+  clears nothing: it only means this browser has not been asked.
 - Delivery failures that outlast the retries stay visible in Solid Queue's failed executions.
 - PostHog's revenue analytics still has to be pointed at `subscription_started`, using the
   `revenue` (minor units), `currency` and `subscription_id` properties.

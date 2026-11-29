@@ -7,25 +7,31 @@ module AnalyticsConsent
   # Keep in sync with cookie_consent_controller.js, which sets this cookie.
   COOKIE = :cookie_consent
   ACCEPTED = "accepted"
+  REFUSED = "refused"
 
   included do
-    before_action :record_signed_in_user_analytics_consent
+    before_action :mirror_signed_in_user_analytics_consent
   end
 
   private
 
-  def record_signed_in_user_analytics_consent
-    record_analytics_consent(current_user) if analytics_accepted? && user_signed_in?
+  def mirror_signed_in_user_analytics_consent
+    return unless user_signed_in?
+
+    record_analytics_consent(current_user)
+    withdraw_analytics_consent(current_user)
   end
 
   def record_analytics_consent(user)
-    return if !analytics_accepted? || user.analytics_consented_at?
+    return if cookies[COOKIE] != ACCEPTED || user.analytics_consented_at?
 
     # update_column: recording consent must not depend on the rest of the record being valid.
     user.update_column(:analytics_consented_at, Time.current)
   end
 
-  def analytics_accepted?
-    cookies[COOKIE] == ACCEPTED
+  def withdraw_analytics_consent(user)
+    return if cookies[COOKIE] != REFUSED || !user.analytics_consented_at?
+
+    user.update_column(:analytics_consented_at, nil)
   end
 end

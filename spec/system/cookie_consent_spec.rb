@@ -1,0 +1,131 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Cookie consent", type: :system, js: true do
+  fake_posthog = <<~JS
+    export default { init() {}, identify() {}, capture() {} }
+  JS
+
+  include_context "with posthog-js replaced", fake_posthog
+
+  before { driven_by(:selenium_chrome_headless) }
+
+  def stored_choice
+    page.evaluate_script("localStorage.getItem('cookie_consent')")
+  end
+
+  def browser_cookies
+    page.evaluate_script("document.cookie")
+  end
+
+  def analytics_loaded?
+    page.evaluate_script("!!window.__posthogLoaded || !!document.querySelector('script[src*=\"googletagmanager\"]')")
+  end
+
+  def wait_for_analytics
+    page.document.synchronize do
+      raise Capybara::ExpectationNotMet, "analytics not loaded" unless analytics_loaded?
+    end
+  end
+
+  def wait_for_analytics_to_stop
+    page.document.synchronize do
+      raise Capybara::ExpectationNotMet, "analytics still loaded" if analytics_loaded?
+    end
+  end
+
+  def expect_banner_hidden
+    expect(page).to have_css(".cookie-banner[hidden]", visible: :hidden)
+  end
+
+  context "with no choice stored" do
+    before { visit root_path }
+
+    it "offers Accept and Refuse side by side, with the same prominence", :aggregate_failures do
+      within(".cookie-banner") do
+        accept = find_button(I18n.t("cookie_consent.accept"))
+        refuse = find_button(I18n.t("cookie_consent.decline"))
+
+        expect(refuse[:class]).to eq(accept[:class])
+        expect(refuse.native.size.height).to eq(accept.native.size.height)
+        expect(refuse.native.location.y).to eq(accept.native.location.y)
+      end
+    end
+
+    it "leaves the page readable and usable behind the banner", :aggregate_failures do
+      expect(page).to have_no_css(".cookie-overlay", visible: :all)
+
+      click_link I18n.t("footer.about")
+
+      expect(page).to have_current_path(about_path)
+    end
+
+    it "loads no analytics and tells the server nothing", :aggregate_failures do
+      expect(page).to have_css(".cookie-banner:not([hidden])")
+      expect(analytics_loaded?).to be(false)
+      expect(browser_cookies).not_to include("cookie_consent")
+    end
+  end
+
+  describe "accepting" do
+    it "hides the banner, loads analytics, and keeps the choice after a reload", :aggregate_failures do
+      visit root_path
+
+      click_button I18n.t("cookie_consent.accept")
+
+      expect_banner_hidden
+      wait_for_analytics
+      expect(stored_choice).to eq("accepted")
+      expect(browser_cookies).to include("cookie_consent=accepted")
+
+      visit root_path
+      expect_banner_hidden
+    end
+  end
+
+  describe "refusing" do
+    it "hides the banner, loads no analytics, and keeps the choice after a reload", :aggregate_failures do
+      visit root_path
+
+      click_button I18n.t("cookie_consent.decline")
+
+      expect_banner_hidden
+      expect(stored_choice).to eq("refused")
+      expect(browser_cookies).to include("cookie_consent=refused")
+
+      visit root_path
+      expect_banner_hidden
+      expect(analytics_loaded?).to be(false)
+    end
+  end
+
+  describe "withdrawing consent from the footer" do
+    it "reopens the banner, and refusing there stops analytics", :aggregate_failures do
+      visit root_path
+      click_button I18n.t("cookie_consent.accept")
+      wait_for_analytics
+
+      within(".site-footer") { click_button I18n.t("cookie_consent.settings") }
+      within(".cookie-banner") { click_button I18n.t("cookie_consent.decline") }
+
+      wait_for_analytics_to_stop
+      expect_banner_hidden
+      expect(browser_cookies).to include("cookie_consent=refused")
+    end
+  end
+
+  context "with the choice removed from the browser" do
+    it "shows the banner again and stops telling the server" do
+      visit root_path
+      click_button I18n.t("cookie_consent.accept")
+      expect(browser_cookies).to include("cookie_consent=accepted")
+
+      page.execute_script("localStorage.removeItem('cookie_consent')")
+      visit root_path
+
+      expect(page).to have_css(".cookie-banner:not([hidden])")
+      expect(browser_cookies).not_to include("cookie_consent")
+    end
+  end
+end
