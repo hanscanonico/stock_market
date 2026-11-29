@@ -178,7 +178,7 @@ RSpec.describe "Localized French URLs", type: :request do
 
   describe "routes outside the public set" do
     it "do not accept a /fr prefix", :aggregate_failures do
-      %w[/fr/watchlist /fr/admin /fr/users/sign_in /fr/screeners /fr/up]
+      %w[/fr/watchlist /fr/admin /fr/users/sign_in /fr/about /fr/up]
         .each do |path|
           get path
           expect(response).to have_http_status(:not_found), "expected #{path} to 404"
@@ -186,7 +186,7 @@ RSpec.describe "Localized French URLs", type: :request do
     end
 
     it "carry no hreflang alternates" do
-      get "/screeners"
+      get "/about"
 
       expect(html.at_css('link[rel="alternate"][hreflang]')).to be_nil
       expect(html.at_css("a[hreflang]")).to be_nil
@@ -202,7 +202,7 @@ RSpec.describe "Localized French URLs", type: :request do
     end
 
     it "keeps non-localized pages in French and links public pages to /fr" do
-      get "/screeners"
+      get "/about"
 
       expect(html.at_css("html")["lang"]).to eq("fr")
       expect(html.css("a[href]").pluck("href")).to include("/fr/instruments")

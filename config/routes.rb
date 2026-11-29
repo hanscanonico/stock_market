@@ -28,12 +28,11 @@ Rails.application.routes.draw do
       get :asset_options
     end
   end
-  resources :investment_simulations, only: [:index] do
+  resources :investment_simulations, only: [] do
     collection do
       get :asset_options
     end
   end
-  resources :screeners, only: [:index]
   resources :saved_screeners, only: %i[index create update destroy]
   namespace :arena, path: "alpha-arena" do
     resources :agents, only: %i[index new create destroy]
@@ -48,6 +47,9 @@ Rails.application.routes.draw do
       get "chart", to: "assets#chart", as: :chart, on: :member, defaults: { format: :json }
     end
     resources :articles, only: %i[index show], param: :slug
+    resources :investment_simulations, only: :index
+    resources :screeners, only: :index
+    get "support", to: "pages#support", as: :support
     get "alpha-arena",       to: "arena#index", as: :alpha_arena
     get "alpha-arena/:slug", to: "arena#show",  as: :alpha_arena_agent
     get "subscription/new",  to: "subscriptions#new", as: :new_subscription
@@ -107,6 +109,5 @@ Rails.application.routes.draw do
   post "stripe/webhooks", to: "stripe_webhooks#create", as: :stripe_webhooks
 
   get "about", to: "pages#about", as: :about
-  get "support", to: "pages#support", as: :support
   get "privacy", to: "pages#privacy", as: :privacy
 end

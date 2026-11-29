@@ -54,9 +54,11 @@ RSpec.describe Sitemaps::DocumentService do
     expect(xml).not_to include("my-sandbox", "retired-agent")
   end
 
-  it "lists the screener, which has no French URL yet" do
-    expect(locs).to include("#{site}/screeners")
-    expect(locs).not_to include("#{site}/fr/screeners")
+  %w[/screeners /investment_simulations /support].each do |path|
+    it "lists #{path} in both languages" do
+      expect(alternates("#{site}#{path}")).to include("fr" => "#{site}/fr#{path}")
+      expect(alternates("#{site}/fr#{path}")).to include("en" => "#{site}#{path}")
+    end
   end
 
   it "lists the articles index in both languages" do
@@ -90,7 +92,7 @@ RSpec.describe Sitemaps::DocumentService do
     expect(alternates("#{site}/instruments/AAPL")).to eq(cluster)
     expect(alternates("#{site}/fr/instruments/AAPL")).to eq(cluster)
     expect(alternates("#{site}/fr")).to include("en" => "#{site}/")
-    expect(alternates("#{site}/screeners")).to be_empty
+    expect(alternates("#{site}/about")).to be_empty
   end
 
   describe "lastmod" do

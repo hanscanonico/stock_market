@@ -109,7 +109,7 @@ RSpec.describe "Home page", type: :system do
 
         within(".home-hero") { click_link "Simulation" }
 
-        expect(page).to have_current_path(investment_simulations_path)
+        expect(page).to have_current_path("/fr/investment_simulations")
       end
     end
   end
