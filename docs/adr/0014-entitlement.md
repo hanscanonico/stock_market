@@ -20,14 +20,15 @@ places, and each quota in two (STO-20).
   keys and the chart abilities are deleted, not kept behind a switch. Gating the chart again would be a
   new product decision, built fresh.
 - **An indicator starts on `default_period`.** `pro_periods` became `periods`, the list everyone picks
-  from. Each indicator's old free period carried into `default_period`, so nobody's default chart changed.
-  The registry contract holds every period-taking indicator to a default from its own list.
+  from, and `free_periods` is gone. `default_period` holds what the picker already added (the explicit
+  default, else the first period), so adding an indicator looks the same. The registry contract holds
+  every period-taking indicator to a default from its own list.
 - **`Entitlement` (`app/models/entitlement.rb`) states every plan rule once**: the quotas as numbers
   (nil means unlimited) and the yes/no rules (screener notify, entering an Arena agent). It is a plain
   module that takes a user, so models and jobs read it without building a CanCan `Ability`.
 - **`Ability` turns the rules into abilities** (`create_indicator_alert`, `create_saved_screener`,
-  `notify_saved_screener`, `create Arena::Agent`) for controllers and views. Views show quota numbers
-  from the `Entitlement` constants. `ability_spec` is the guest/free/pro matrix.
+  `notify_saved_screener`, `create Arena::Agent`) for controllers and views. Views and the pricing page read
+  quota numbers from `Entitlement`. `ability_spec` is the guest/free/pro matrix.
 
 ## Consequences
 
@@ -35,5 +36,7 @@ places, and each quota in two (STO-20).
   asks it, an ability and a row in the `ability_spec` matrix. A direct `user.pro?` is fine for showing the
   plan itself (navbar badge, billing page) or for choosing an upsell, but not for deciding what a user
   may do.
+- The daily screener scan allowance has no ability: `ScreenerTracking` reads its limit from `Entitlement`
+  and counts the day's `ScreenerUsage` itself, because a scan already run that day does not count again.
 - Downgraded users keep `notify: true` on their saved screens. The nightly job asks
   `Entitlement.screener_notify?` at send time, so they get no email.

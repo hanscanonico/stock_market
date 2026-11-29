@@ -15,7 +15,7 @@ class Ability
 
     if user
       grant_registered_abilities(user)
-    elsif simulation_count < Entitlement.daily_simulation_limit(user)
+    elsif Entitlement.within_limit?(Entitlement.daily_simulation_limit(user), simulation_count)
       can :simulate, :investment
     end
   end

@@ -56,6 +56,34 @@ RSpec.describe Entitlement do
     end
   end
 
+  describe ".within_limit?" do
+    it "is true below the limit" do
+      expect(described_class.within_limit?(5, 4)).to be(true)
+    end
+
+    it "is false at the limit" do
+      expect(described_class.within_limit?(5, 5)).to be(false)
+    end
+
+    it "is true without a limit" do
+      expect(described_class.within_limit?(nil, 1_000)).to be(true)
+    end
+  end
+
+  describe ".remaining" do
+    it "counts what is left" do
+      expect(described_class.remaining(5, 2)).to eq(3)
+    end
+
+    it "never goes below zero" do
+      expect(described_class.remaining(5, 7)).to eq(0)
+    end
+
+    it "is nil without a limit" do
+      expect(described_class.remaining(nil, 2)).to be_nil
+    end
+  end
+
   describe ".alert_quota_left?" do
     let(:user) { create(:user) }
 

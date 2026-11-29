@@ -12,15 +12,14 @@ module ScreenerTracking
   end
 
   def screener_scans_remaining
-    return nil unless current_user && screener_scan_limit
+    return nil unless current_user
 
-    [screener_scan_limit - screener_scans_used, 0].max
+    Entitlement.remaining(screener_scan_limit, screener_scans_used)
   end
 
   def screener_scan_allowed?(fingerprint)
-    return true unless screener_scan_limit
-
-    ScreenerUsage.recorded?(current_user, fingerprint) || screener_scans_used < screener_scan_limit
+    Entitlement.within_limit?(screener_scan_limit, screener_scans_used) ||
+      ScreenerUsage.recorded?(current_user, fingerprint)
   end
 
   def record_screener_scan(fingerprint)

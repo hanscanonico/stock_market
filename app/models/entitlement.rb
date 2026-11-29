@@ -32,23 +32,27 @@ module Entitlement
   end
 
   def alert_quota_left?(user)
-    within?(active_alert_limit(user), user.indicator_alerts.active.count)
+    within_limit?(active_alert_limit(user), user.indicator_alerts.active.count)
   end
 
   def saved_screener_quota_left?(user)
-    within?(saved_screener_limit(user), user.saved_screeners.count)
+    within_limit?(saved_screener_limit(user), user.saved_screeners.count)
   end
 
   def screener_notify?(user) = pro?(user)
 
   def create_arena_agent?(user) = pro?(user)
 
-  def within?(limit, used)
+  def within_limit?(limit, used)
     limit.nil? || used < limit
+  end
+
+  def remaining(limit, used)
+    limit && [limit - used, 0].max
   end
 
   def pro?(user)
     user&.pro? || false
   end
-  private_class_method :within?, :pro?
+  private_class_method :pro?
 end

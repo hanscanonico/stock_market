@@ -59,6 +59,7 @@ RSpec.describe Ability, type: :model do
 
     {
       [:compare_simulation, :investment] => { guest: true, free: true, pro: true },
+      [:simulate, :investment] => { guest: true, free: true, pro: true },
       [:use_screener, :asset] => { guest: false, free: true, pro: true },
       [:create_indicator_alert, :asset] => { guest: false, free: true, pro: true },
       [:create_saved_screener, :asset] => { guest: false, free: true, pro: true },

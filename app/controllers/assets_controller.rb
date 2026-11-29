@@ -50,8 +50,8 @@ class AssetsController < ApplicationController
     config = IndicatorConfig::REGISTRY.fetch(params[:kind].to_sym) { raise ActiveRecord::RecordNotFound }
     result = Assets::IndicatorDataLoader.call(params: show_params)
     assign_indicator_data(result)
-    requested = requested_indicator(config)
-    @indicator = requested.merge(build_indicator_data(config, **requested))
+    selection = indicator_selection(config)
+    @indicator = selection.merge(build_indicator_data(config, **selection))
     response.headers["X-Robots-Tag"] = "noindex"
     locals = @indicator.except(:warmup_values).merge(config: config)
     render partial: "indicator_controls", locals: locals, layout: false
