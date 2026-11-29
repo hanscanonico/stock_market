@@ -84,7 +84,7 @@ RSpec.describe "Admin::Users", type: :request do
         create(:arena_round, agent: rival)
 
         delete admin_user_path(target), as: :turbo_stream
-        get alpha_arena_path
+        get alpha_arena_path(horizon: "day")
 
         expect(response).to have_http_status(:ok)
         expect(response.body).to include("House Rival")
