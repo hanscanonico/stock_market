@@ -12,7 +12,7 @@ RSpec.describe "Related instruments on instrument pages", type: :system do
     create(:etf, symbol: "GLDX", name: "Gold Explorers ETF")
   end
 
-  it "links the instruments guides list beside it and its neighbours" do
+  it "links the instruments its guides name and its alphabetical successor" do
     visit instrument_path("GLD")
 
     within(".asset-related") do

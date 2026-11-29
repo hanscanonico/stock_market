@@ -25,6 +25,24 @@ RSpec.describe Assets::RelatedInstrumentsService do
     it "fills from other currencies of its category once its own runs out" do
       expect(symbols_related_to("QAA", limit: 5)).to eq(%w[QBB QCC QDD QEE QAB])
     end
+
+    it "groups an instrument without a currency with the dollar ones" do
+      create(:stock, symbol: "QAD", currency: nil)
+      create(:stock, symbol: "QAE", currency: "EUR")
+
+      expect(symbols_related_to("QAD", limit: 2)).to eq(%w[QBB QCC])
+    end
+  end
+
+  context "with an instrument guides list beside more instruments than the limit" do
+    before do
+      %w[QAA QBB QCC QDD QEE].each { |symbol| create(:stock, symbol: symbol) }
+      allow(Article).to receive(:co_mentioned_symbols).with("QAA").and_return(%w[QEE QDD QCC])
+    end
+
+    it "keeps a link to its alphabetical successor" do
+      expect(symbols_related_to("QAA")).to eq(%w[QEE QDD QBB])
+    end
   end
 
   context "with an instrument guides list beside others" do
@@ -38,8 +56,8 @@ RSpec.describe Assets::RelatedInstrumentsService do
       expect(symbols_related_to("GLD", limit: 4)).to eq(%w[AGG BND ^GSPC GLDX])
     end
 
-    it "keeps only the most shared ones under the limit" do
-      expect(symbols_related_to("GLD", limit: 2)).to eq(%w[AGG BND])
+    it "keeps only the most shared ones under the limit, beside its successor" do
+      expect(symbols_related_to("GLD", limit: 3)).to eq(%w[AGG BND GLDX])
     end
   end
 end

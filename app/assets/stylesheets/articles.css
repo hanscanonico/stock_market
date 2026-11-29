@@ -501,38 +501,6 @@
   margin-bottom: var(--space-4);
 }
 
-.article-instrument-list {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.article-instrument {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  border: var(--border-width-1) solid var(--line-strong);
-  border-radius: var(--radius-full);
-  color: var(--ink);
-  text-decoration: none;
-  font-size: var(--font-size-sm);
-  transition: background-color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.article-instrument:hover {
-  background: var(--paper-warm);
-  border-color: var(--ink-faint);
-}
-
-.article-instrument-symbol {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  color: var(--ink-faint);
-}
-
 .article-related-list {
   list-style: none;
   padding: 0;

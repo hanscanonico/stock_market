@@ -14,7 +14,7 @@ module Assets
     end
 
     def call
-      related = co_mentioned.first(@limit)
+      related = co_mentioned.first(@limit - 1)
       peer_scopes.each do |scope|
         remaining = @limit - related.size
         break if remaining.zero?
@@ -32,10 +32,16 @@ module Assets
 
     def peer_scopes
       category = Asset.where(assetable_type: @asset.assetable_type)
-      [category.where(currency: @asset.currency), category]
+      [category.where(currency: same_currency), category]
     end
 
-    # Alphabetical successors, wrapping, so every instrument is linked from the one before it.
+    def same_currency
+      currency = @asset.currency_or_usd
+      currency == "USD" ? [currency, nil] : currency
+    end
+
+    # Alphabetical successors, wrapping, so every instrument is linked from the one before it;
+    # call keeps one slot free of guide co-mentions for that.
     def neighbours(scope, count)
       after = scope.where("symbol > ?", @asset.symbol).order(:symbol).limit(count).to_a
       after + scope.where(symbol: ...@asset.symbol).order(:symbol).limit(count - after.size).to_a
