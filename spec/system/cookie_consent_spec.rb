@@ -53,6 +53,14 @@ RSpec.describe "Cookie consent", type: :system, js: true do
       end
     end
 
+    it "names the providers Accept loads instead of claiming nothing is shared", :aggregate_failures do
+      within(".cookie-banner") do
+        expect(page).to have_text("Google Analytics")
+        expect(page).to have_text("PostHog")
+        expect(page).to have_no_text("No personal data is shared")
+      end
+    end
+
     it "leaves the page readable and usable behind the banner", :aggregate_failures do
       expect(page).to have_no_css(".cookie-overlay", visible: :all)
 

@@ -1199,7 +1199,7 @@ fr:
       manage_link: "Gérer les screens sauvegardés"
 
   cookie_consent:
-    message: "Nous utilisons des cookies analytiques pour améliorer votre expérience. Aucune donnée personnelle n'est partagée avec des tiers."
+    message: "Nous utilisons des cookies analytiques (Google Analytics et PostHog, avec enregistrement de session, textes et saisies masqués) pour améliorer le site. En acceptant, vos données d'usage sont partagées avec ces services."
     accept: "Accepter"
     decline: "Refuser"
     settings: "Gérer les cookies"

@@ -1186,7 +1186,7 @@ en:
         compare_output: "Comparison metric"
 
   cookie_consent:
-    message: "We use cookies for analytics to improve your experience. No personal data is shared with third parties."
+    message: "We use analytics cookies (Google Analytics and PostHog, including session recordings with text and inputs masked) to improve the site. Accepting shares usage data with these providers."
     accept: "Accept"
     decline: "Refuse"
     settings: "Cookie settings"
