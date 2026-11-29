@@ -32,10 +32,7 @@ module Articles
     end
 
     def instruments
-      @instruments ||= begin
-        symbols = article.instrument_symbols
-        Asset.where(symbol: symbols).select(:id, :symbol, :name).index_by(&:symbol).values_at(*symbols).compact
-      end
+      @instruments ||= Asset.in_symbol_order(article.instrument_symbols)
     end
 
     def article_schema

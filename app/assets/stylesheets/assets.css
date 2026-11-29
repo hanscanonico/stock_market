@@ -1670,7 +1670,8 @@ button.category-pill {
 .badge-etf::before              { background: var(--accent-hover); }
 
 .asset-about,
-.asset-guides {
+.asset-guides,
+.asset-related {
   margin: var(--space-8) 0 var(--space-6);
   padding-top: var(--space-6);
   border-top: var(--border-width-1) solid var(--line);

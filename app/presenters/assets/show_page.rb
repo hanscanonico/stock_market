@@ -73,6 +73,10 @@ module Assets
       @guides ||= Article.mentioning(asset.symbol).first(GUIDES_SHOWN)
     end
 
+    def related_instruments
+      @related_instruments ||= Assets::RelatedInstrumentsService.call(asset: asset)
+    end
+
     def seo_description
       return about_text.squish.truncate(SEO_DESCRIPTION_LENGTH, separator: " ") if about_text
 

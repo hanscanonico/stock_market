@@ -132,4 +132,11 @@
       </ul>
     </section>
   <% end %>
+
+  <% if @show.related_instruments.any? %>
+    <section class="asset-related" aria-labelledby="asset-related-title">
+      <h2 id="asset-related-title" class="asset-about-title"><%= t("assets.show.related.title") %></h2>
+      <%= render "shared/instrument_links", assets: @show.related_instruments %>
+    </section>
+  <% end %>
 </div>
