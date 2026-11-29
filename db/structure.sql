@@ -1173,7 +1173,11 @@ CREATE TABLE public.users (
     subscription_cancel_at timestamp(6) without time zone,
     analytics_consented_at timestamp(6) without time zone,
     activated_at timestamp(6) without time zone,
-    google_uid character varying
+    google_uid character varying,
+    signup_source character varying,
+    signup_medium character varying,
+    signup_campaign character varying,
+    signup_landing_path character varying
 );
 
 
@@ -2393,6 +2397,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261129120000'),
 ('20261129000000'),
 ('20261121000000'),
 ('20261108170000'),
