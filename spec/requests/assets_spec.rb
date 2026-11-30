@@ -20,9 +20,48 @@ RSpec.describe "Assets", type: :request do
 
       expect(response.body).to include("le 10 août 2026")
     end
+
+    it "labels the price as a delayed daily close with its date" do
+      get "/instruments/EA"
+
+      meta = Nokogiri::HTML(response.body).at_css(".asset-price-meta").text.squish
+      expect(meta).to eq("Daily close, Aug 10, 2026 · may be delayed")
+    end
+
+    it "labels it in French on the French page" do
+      get "/fr/instruments/EA"
+
+      meta = Nokogiri::HTML(response.body).at_css(".asset-price-meta").text.squish
+      expect(meta).to eq("Clôture du 10 août 2026 · possiblement différée")
+    end
   end
 
   describe "GET /instruments" do
+    context "with a priced asset" do
+      before do
+        asset = create(:stock, symbol: "EA", name: "Electronic Arts Inc.")
+        create(:stock_value, asset: asset, date: Date.new(2026, 8, 10), open: 200.0, close: 209.7)
+      end
+
+      it "dates each price as a daily close and says the data may be delayed" do
+        get instruments_path
+
+        page = Nokogiri::HTML(response.body)
+        expect(page.at_css(".asset-table-price-date").text.squish).to eq("Close Aug 10, 2026")
+        expect(page.at_css(".assets-table-note").text.squish)
+          .to eq("Prices are daily closes and may be delayed.")
+      end
+
+      it "says so in French on the French page" do
+        get "/fr/instruments"
+
+        page = Nokogiri::HTML(response.body)
+        expect(page.at_css(".asset-table-price-date").text.squish).to eq("Clôture 10 août 2026")
+        expect(page.at_css(".assets-table-note").text.squish)
+          .to eq("Les prix sont des clôtures quotidiennes, possiblement différées.")
+      end
+    end
+
     it "offers one category tab per asset category, and none for bonds" do
       get instruments_path
 

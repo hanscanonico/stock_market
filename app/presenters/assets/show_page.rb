@@ -99,9 +99,10 @@ module Assets
       asset_change_positive ? "+" : ""
     end
 
-    def delta_date
+    def price_date
       asset.current_price_date
     end
+    alias delta_date price_date
 
     # Whether a reorderable block has anything to show. Lets the view skip empty
     # draggable wrappers (e.g. no returns data, or no active comparison).

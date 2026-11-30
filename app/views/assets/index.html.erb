@@ -31,6 +31,7 @@
           </tbody>
         </table>
       </div>
+      <p class="assets-table-note"><%= t("assets.index.price_note") %></p>
     <% else %>
       <div class="empty-state text-center">
         <% if @search_query.present? || @selected_category != "all" %>
