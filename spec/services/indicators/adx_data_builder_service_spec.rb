@@ -41,7 +41,7 @@ RSpec.describe Indicators::AdxDataBuilderService do
 
       it "uses the ADX period color for the ADX dataset" do
         adx_ds = result.find { |ds| ds[:label].start_with?("ADX") }
-        expect(adx_ds[:borderColor]).to eq(Indicators::AdxDataBuilderService::ADX_COLORS[14])
+        expect(adx_ds[:borderColor]).to eq("rgb(59, 130, 246)")
       end
 
       it "uses the fixed +DI color" do

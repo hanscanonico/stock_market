@@ -67,6 +67,17 @@ RSpec.describe "Indicator registry contract" do
     expect(IndicatorConfig::REGISTRY.size).to eq(48)
   end
 
+  IndicatorConfig::REGISTRY.each_value.reject(&:period_free?).each do |config|
+    it "colours every period #{config.kind} offers, and no other" do
+      expect(config.palette.keys).to match_array(config.pro_periods | config.free_periods)
+      expect(config.palette.values).to all(match(/\Argb\(\d{1,3}, \d{1,3}, \d{1,3}\)\z/))
+    end
+  end
+
+  it "gives a palette only to indicators with periods" do
+    expect(IndicatorConfig::REGISTRY.values.select(&:period_free?).select { |c| c.palette.any? }).to be_empty
+  end
+
   it "gives pane settings only to paned indicators" do
     expect(IndicatorConfig::REGISTRY.values.reject(&:paned?).select { |c| c.pane.any? }).to be_empty
   end

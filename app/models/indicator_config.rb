@@ -4,10 +4,7 @@
 IndicatorConfig = Struct.new(
   :kind, :abbr, :builder,
   :pro_periods, :free_periods,
-  :select_ability, :view_ability,
-  :i18n_namespace,
-  :color_class_prefix,
-  :teaser_key, :upgrade_key,
+  :palette,
   :warmup_extra,
   :paned,
   :pane,
@@ -37,6 +34,16 @@ IndicatorConfig = Struct.new(
 
   def params
     self[:params] || {}
+  end
+
+  def view_ability = :"view_#{kind}"
+  def select_ability = (:"select_#{kind}_period" unless period_free?)
+  def i18n_namespace = "assets.show.#{kind}"
+  def teaser_key = "gates.#{kind}_teaser"
+  def upgrade_key = "gates.#{kind}_upgrade"
+
+  def color_for(period)
+    palette.fetch(period)
   end
 
   def period_free?
@@ -124,22 +131,21 @@ class << IndicatorConfig
   end
 
   VERBATIM_KEYS = %w[
-    abbr fixed_period full_window warmup_periods default_period pro_periods free_periods
-    i18n_namespace color_class_prefix teaser_key upgrade_key paned pane
+    abbr fixed_period full_window warmup_periods default_period pro_periods free_periods paned pane
   ].freeze
-  SYMBOL_KEYS = %w[select_ability view_ability group].freeze
 
   def build_config(kind, attrs)
     new(
       **attrs.slice(*VERBATIM_KEYS).transform_keys(&:to_sym),
-      **attrs.slice(*SYMBOL_KEYS).compact.to_h { |key, value| [key.to_sym, value.to_sym] },
       kind: kind,
+      group: attrs["group"]&.to_sym,
       builder: attrs["builder"].constantize,
       calculator: attrs.fetch("calculator").constantize,
       outputs: attrs.fetch("outputs"),
       lagging_outputs: attrs["lagging_outputs"] || [],
       warmup_extra: WARMUP_LAMBDAS[kind] || attrs["warmup_extra"],
-      params: attrs["params"]&.transform_keys(&:to_sym)
+      params: attrs["params"]&.transform_keys(&:to_sym),
+      palette: attrs["palette"] || {}
     )
   end
 end

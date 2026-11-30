@@ -49,8 +49,8 @@ RSpec.describe Indicators::StochasticDataBuilderService do
       end
 
       it "uses the correct color for period 14" do
-        expect(result.first[:borderColor]).to eq(Indicators::StochasticDataBuilderService::STOCHASTIC_COLORS[14])
-        expect(result.last[:borderColor]).to eq(Indicators::StochasticDataBuilderService::STOCHASTIC_COLORS[14])
+        expect(result.first[:borderColor]).to eq("rgb(168, 85, 247)")
+        expect(result.last[:borderColor]).to eq("rgb(168, 85, 247)")
       end
     end
 
