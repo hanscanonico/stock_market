@@ -6,6 +6,10 @@ module Assets
 
     def self.category_name = "foreign_exchange"
 
+    def close_on(date)
+      asset_values.on_or_before(date).where("close > 0").order(date: :desc).pick(:close)
+    end
+
     def self.counterpart_currencies(currency)
       via_quote = where(quote_currency: currency).pluck(:base_currency)
       via_base  = where(base_currency: currency).pluck(:quote_currency)

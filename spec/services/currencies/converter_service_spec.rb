@@ -262,24 +262,65 @@ RSpec.describe Currencies::ConverterService do
   end
 
   describe ".rates_to" do
+    let(:today) { Date.current }
+
     before do
-      create(:stock_value, asset: fx_pair, date: Date.current, close: 1.08, open: 1.07, high: 1.09, low: 1.07)
+      create(:stock_value, asset: fx_pair, date: today - 10, close: 1.20, open: 1.2, high: 1.2, low: 1.2)
+      create(:stock_value, asset: fx_pair, date: today - 5, close: 1.10, open: 1.1, high: 1.1, low: 1.1)
+      create(:stock_value, asset: fx_pair, date: today, close: 1.08, open: 1.07, high: 1.09, low: 1.07)
     end
 
     it "returns a hash with 1.0 for the target currency" do
-      rates = described_class.rates_to("USD", %w[USD EUR])
+      rates = described_class.rates_to("USD", %w[USD EUR], on: today)
       expect(rates["USD"]).to eq(1.0)
     end
 
-    it "returns the correct conversion rate for other currencies" do
-      rates = described_class.rates_to("USD", %w[USD EUR])
+    it "returns the rate of the newest bar on the date" do
+      rates = described_class.rates_to("USD", %w[USD EUR], on: today)
       expect(rates["EUR"]).to be_within(0.001).of(1.08)
+    end
+
+    it "agrees with the spot rate on the newest bar date, as the live Arena reads it" do
+      %w[EUR USD].each do |from|
+        expect(described_class.rates_to("EUR", [from], on: today)[from])
+          .to eq(described_class.spot_rate(from: from, to: "EUR"))
+      end
+    end
+
+    it "carries the last earlier bar forward to a date without one" do
+      rates = described_class.rates_to("USD", %w[EUR], on: today - 3)
+      expect(rates["EUR"]).to be_within(0.001).of(1.10)
+    end
+
+    it "inverts a pair based in the target currency" do
+      rates = described_class.rates_to("EUR", %w[USD], on: today - 10)
+      expect(rates["USD"]).to be_within(0.001).of(1 / 1.20)
+    end
+
+    context "with a pair quoted in the source currency that had no bar yet on the date" do
+      let(:usd_eur) { create(:foreign_exchange, symbol: "USDEUR=X", base_currency: "USD", quote_currency: "EUR") }
+
+      before { create(:stock_value, asset: usd_eur, date: today, close: 0.5, open: 0.5, high: 0.5, low: 0.5) }
+
+      it "falls back to the other pair" do
+        rates = described_class.rates_to("USD", %w[EUR], on: today - 5)
+        expect(rates["EUR"]).to be_within(0.001).of(1.10)
+      end
+    end
+
+    context "with a date before the pair's first bar" do
+      it "returns nil for that currency and logs a warning" do
+        allow(Rails.logger).to receive(:warn)
+        rates = described_class.rates_to("USD", %w[EUR], on: today - 11)
+        expect(rates["EUR"]).to be_nil
+        expect(Rails.logger).to have_received(:warn).with(/no FX rate for EUR->USD on #{today - 11}/)
+      end
     end
 
     context "when one currency has no FX pair" do
       it "returns nil for the unresolvable currency" do
         allow(Rails.logger).to receive(:warn)
-        rates = described_class.rates_to("USD", %w[USD ZZZ])
+        rates = described_class.rates_to("USD", %w[USD ZZZ], on: today)
         expect(rates["ZZZ"]).to be_nil
       end
     end

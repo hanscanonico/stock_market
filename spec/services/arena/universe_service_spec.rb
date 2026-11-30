@@ -37,6 +37,38 @@ RSpec.describe Arena::UniverseService do
     expect(described_class.call(agent: agent, as_of: today)).not_to include(pair)
   end
 
+  context "with a past as_of" do
+    let(:as_of) { today - 400 }
+
+    it "includes an asset that had fresh bars on that date, though it trades on today" do
+      listed = create(:stock, symbol: "LISTED")
+      [as_of - 1, as_of, today].each { |date| create(:stock_value, asset: listed, date: date) }
+
+      expect(described_class.call(agent: agent, as_of: as_of)).to include(listed)
+    end
+
+    it "excludes an asset whose first bars come after that date" do
+      later = create(:stock, symbol: "LATER")
+      [as_of + 1, as_of + 2, today].each { |date| create(:stock_value, asset: later, date: date) }
+
+      expect(described_class.call(agent: agent, as_of: as_of)).not_to include(later)
+    end
+
+    it "excludes an asset with a single bar on or before that date" do
+      newcomer = create(:stock, symbol: "NEWCOMER")
+      [as_of, as_of + 1, today].each { |date| create(:stock_value, asset: newcomer, date: date) }
+
+      expect(described_class.call(agent: agent, as_of: as_of)).not_to include(newcomer)
+    end
+
+    it "excludes an asset whose bars had gone stale by that date" do
+      paused = create(:stock, symbol: "PAUSED")
+      [as_of - 20, as_of - 10, today].each { |date| create(:stock_value, asset: paused, date: date) }
+
+      expect(described_class.call(agent: agent, as_of: as_of)).not_to include(paused)
+    end
+  end
+
   context "with a category-narrowed agent (e.g. goldbug-style config)" do
     it "still applies the freshness filter within the narrowed category" do
       narrowed_agent = create(:arena_agent, config: { "universe_category" => "commodity" })

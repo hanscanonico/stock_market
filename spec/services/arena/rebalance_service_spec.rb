@@ -123,8 +123,9 @@ RSpec.describe Arena::RebalanceService do
     let(:round) { create(:arena_round, agent: agent, cash_balance: 100_000, starting_cash: 100_000) }
 
     before do
-      create(:asset, symbol: "EURUSD=X", currency: "USD", current_price: eur_rate,
-                     assetable: build(:assets_foreign_exchange, base_currency: "EUR", quote_currency: "USD"))
+      pair = create(:asset, symbol: "EURUSD=X", currency: "USD",
+                            assetable: build(:assets_foreign_exchange, base_currency: "EUR", quote_currency: "USD"))
+      create(:stock_value, asset: pair, date: Date.current, open: eur_rate, high: eur_rate, low: eur_rate, close: eur_rate)
     end
 
     it "buys shares from the USD-converted price while keeping the native entry_price" do
@@ -155,7 +156,7 @@ RSpec.describe Arena::RebalanceService do
       expect((position.shares * position.entry_usd_price) + trade.fee).to be_within(0.01).of(trade.cash_delta.abs)
     end
 
-    it "converts sell proceeds from a held foreign position using the spot rate" do
+    it "converts sell proceeds from a held foreign position at the rate of the trade date" do
       eur_asset = stock_with_final_close("EURHELD", 90, currency: "EUR") # weak, will be displaced
       holding = create(:arena_position, round: round, asset: eur_asset, shares: 10, entry_price: 80)
       stock_with_final_close("USDTOP", 500) # by far the strongest momentum, displaces the EUR holding

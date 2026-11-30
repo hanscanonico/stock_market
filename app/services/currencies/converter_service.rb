@@ -26,22 +26,34 @@ module Currencies
     end
 
     def self.spot_rate(from:, to:)
+      first_rate(from: from, to: to, missing: "no FX rate for #{from}->#{to}") do |pair|
+        pair.current_price if pair.current_price&.positive?
+      end
+    end
+
+    # Unbounded forward-fill: on the newest bar date this matches .spot_rate.
+    def self.rate_on(from:, to:, on:)
+      first_rate(from: from, to: to, missing: "no FX rate for #{from}->#{to} on #{on}") { |pair| pair.close_on(on) }
+    end
+
+    def self.first_rate(from:, to:, missing:)
       return 1.0 if from == to
 
       Assets::ForeignExchange.pairs_between(from: from, to: to).each do |pair, inverted|
-        next unless pair.current_price&.positive?
+        price = yield(pair)
+        next if price.nil?
 
-        rate = pair.current_price.to_f
-        return inverted ? 1.0 / rate : rate
+        return inverted ? 1.0 / price.to_f : price.to_f
       end
 
-      Rails.logger.warn("Currencies::ConverterService.spot_rate: no FX rate for #{from}->#{to}")
+      Rails.logger.warn("Currencies::ConverterService: #{missing}")
       nil
     end
+    private_class_method :first_rate
 
-    def self.rates_to(target_currency, from_currencies)
+    def self.rates_to(target_currency, from_currencies, on:)
       from_currencies.index_with do |currency|
-        spot_rate(from: currency, to: target_currency)
+        rate_on(from: currency, to: target_currency, on: on)
       end
     end
 

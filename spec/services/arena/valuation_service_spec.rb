@@ -8,14 +8,29 @@ RSpec.describe Arena::ValuationService do
     create(:stock_value, asset: usd, date: Date.current, base_price: 200)
     eur = create(:stock, symbol: "EURX", currency: "EUR")
     create(:stock_value, asset: eur, date: Date.current, base_price: 100)
-    create(:asset, symbol: "EURUSD=X", currency: "USD", current_price: 1.1,
-                   assetable: build(:assets_foreign_exchange, base_currency: "EUR", quote_currency: "USD"))
+    pair = create(:asset, symbol: "EURUSD=X", currency: "USD",
+                          assetable: build(:assets_foreign_exchange, base_currency: "EUR", quote_currency: "USD"))
+    create(:stock_value, asset: pair, date: Date.current, open: 1.1, high: 1.1, low: 1.1, close: 1.1)
 
     round = create(:arena_round, cash_balance: 50)
     create(:arena_position, round: round, asset: usd, shares: 5)   # 5 * 200 * 1.0  = 1000
     create(:arena_position, round: round, asset: eur, shares: 10)  # 10 * 100 * 1.1 = 1100
 
     expect(described_class.call(round: round, on: Date.current)).to eq(2150) # + 50 cash
+  end
+
+  it "converts at the FX rate of the valuation date, not today's" do
+    past = Date.current - 30
+    eur = create(:stock, symbol: "EURY", currency: "EUR")
+    create(:stock_value, asset: eur, date: past, base_price: 100)
+    pair = create(:asset, symbol: "EURUSD=X", currency: "USD",
+                          assetable: build(:assets_foreign_exchange, base_currency: "EUR", quote_currency: "USD"))
+    create(:stock_value, asset: pair, date: past, open: 1.5, high: 1.5, low: 1.5, close: 1.5)
+    create(:stock_value, asset: pair, date: Date.current, open: 1.1, high: 1.1, low: 1.1, close: 1.1)
+    round = create(:arena_round, cash_balance: 0)
+    create(:arena_position, round: round, asset: eur, shares: 10)
+
+    expect(described_class.call(round: round, on: past)).to eq(1500)
   end
 
   it "falls back to the last available close on a day with no price bar" do
