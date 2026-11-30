@@ -180,6 +180,8 @@ fr:
 
   assets:
     index:
+      price_close: "Clôture %{date}"
+      price_note: "Les prix sont des clôtures quotidiennes de Yahoo Finance, possiblement différées."
       table:
         symbol: "Symbole"
         name: "Nom"
@@ -426,6 +428,7 @@ fr:
         display_currency: "Afficher en :"
         native_currencies: "— (devises natives)"
       delta_meta_session: "le %{date}"
+      price_meta: "Clôture du %{date} · données Yahoo Finance, possiblement différées"
       share: "Partager"
       share_copied: "Copié !"
       comparison:

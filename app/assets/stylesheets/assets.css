@@ -337,6 +337,25 @@ button.category-pill {
   font-variant-numeric: tabular-nums;
 }
 
+.asset-price-meta {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-tight);
+  color: var(--ink-faint);
+}
+
+.asset-table-price-date {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--ink-faint);
+}
+
+.assets-table-note {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--ink-faint);
+}
+
 .asset-delta-meta {
   font-size: var(--font-size-tight);
   color: var(--ink-faint);

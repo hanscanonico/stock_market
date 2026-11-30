@@ -142,6 +142,8 @@ en:
 
   assets:
     index:
+      price_close: "Close %{date}"
+      price_note: "Prices are daily closes from Yahoo Finance and may be delayed."
       table:
         symbol: "Symbol"
         name: "Name"
@@ -388,6 +390,7 @@ en:
         display_currency: "Display in:"
         native_currencies: "— (native currencies)"
       delta_meta_session: "on %{date}"
+      price_meta: "Daily close, %{date} · Yahoo Finance data, may be delayed"
       share: "Share"
       share_copied: "Copied!"
       comparison:
