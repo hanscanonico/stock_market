@@ -25,14 +25,14 @@ RSpec.describe "Assets", type: :request do
       get "/instruments/EA"
 
       meta = Nokogiri::HTML(response.body).at_css(".asset-price-meta").text.squish
-      expect(meta).to eq("Daily close, Aug 10, 2026 · Yahoo Finance data, may be delayed")
+      expect(meta).to eq("Daily close, Aug 10, 2026 · may be delayed")
     end
 
     it "labels it in French on the French page" do
       get "/fr/instruments/EA"
 
       meta = Nokogiri::HTML(response.body).at_css(".asset-price-meta").text.squish
-      expect(meta).to eq("Clôture du 10 août 2026 · données Yahoo Finance, possiblement différées")
+      expect(meta).to eq("Clôture du 10 août 2026 · possiblement différée")
     end
   end
 
@@ -49,7 +49,7 @@ RSpec.describe "Assets", type: :request do
         page = Nokogiri::HTML(response.body)
         expect(page.at_css(".asset-table-price-date").text.squish).to eq("Close Aug 10, 2026")
         expect(page.at_css(".assets-table-note").text.squish)
-          .to eq("Prices are daily closes from Yahoo Finance and may be delayed.")
+          .to eq("Prices are daily closes and may be delayed.")
       end
 
       it "says so in French on the French page" do
@@ -58,7 +58,7 @@ RSpec.describe "Assets", type: :request do
         page = Nokogiri::HTML(response.body)
         expect(page.at_css(".asset-table-price-date").text.squish).to eq("Clôture 10 août 2026")
         expect(page.at_css(".assets-table-note").text.squish)
-          .to eq("Les prix sont des clôtures quotidiennes de Yahoo Finance, possiblement différées.")
+          .to eq("Les prix sont des clôtures quotidiennes, possiblement différées.")
       end
     end
 
