@@ -114,7 +114,7 @@ gem "ethon-impersonate", require: false
 # Feature flags, stored in Postgres and set from /admin/flipper (ADR 0011)
 gem "flipper", "~> 1.4"
 gem "flipper-active_record", "~> 1.4"
-gem "flipper-ui", "~> 1.4"
+gem "flipper-ui", "~> 1.5"
 
 # Google sign-in through Devise omniauthable; the csrf gem makes the POST request phase check the Rails token
 gem "omniauth-google-oauth2"
