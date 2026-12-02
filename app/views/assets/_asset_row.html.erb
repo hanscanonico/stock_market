@@ -14,6 +14,9 @@
   <td class="asset-table-price">
     <% if asset.current_price %>
       <%= format_asset_price(asset.current_price, asset.currency) %>
+      <% if asset.current_price_date %>
+        <span class="asset-table-price-date"><%= t("assets.index.price_close", date: l(asset.current_price_date, format: :session)) %></span>
+      <% end %>
     <% else %>
       <span class="text-muted">—</span>
     <% end %>

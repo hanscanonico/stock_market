@@ -5,13 +5,6 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    # Keep in sync with --color-adx-* tokens in app-tokens.css
-    ADX_COLORS = {
-      14 => "rgb(59, 130, 246)",
-      21 => "rgb(99, 102, 241)",
-      28 => "rgb(139, 92, 246)"
-    }.freeze
-
     DI_PLUS_COLOR  = "rgb(34, 197, 94)"
     DI_MINUS_COLOR = "rgb(239, 68, 68)"
 
@@ -35,7 +28,7 @@ module Indicators
     private
 
     def build_adx_datasets(period, result)
-      adx_color = ADX_COLORS.fetch(period, "rgb(128, 128, 128)")
+      adx_color = IndicatorConfig::REGISTRY.fetch(:adx).color_for(period)
 
       [
         build_line("ADX #{period}",  result[:adx],      adx_color,      dashed: false),

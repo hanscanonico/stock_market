@@ -5,7 +5,6 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    # Keep in sync with --color-chaikin_volatility token in app-tokens.css
     CV_COLOR = "rgb(249, 115, 22)"
 
     def initialize(asset_values:, warmup_values: [], params: {})

@@ -17,7 +17,7 @@ module Indicators
       @periods.map do |period|
         data  = calculator_class.call(asset_values: @asset_values, period: period,
                                       warmup_values: @warmup_values).fetch(:value)
-        color = colors.fetch(period, FALLBACK_COLOR)
+        color = IndicatorConfig::REGISTRY.fetch(kind).palette.fetch(period, FALLBACK_COLOR)
         extra = pane ? { pane: pane } : {}
         build_dataset(label: "#{label_prefix} #{period}", data: data, border_color: color)
           .merge(borderWidth: 1.5, pointRadius: 0, **extra)
@@ -27,7 +27,7 @@ module Indicators
     private
 
     def calculator_class = raise NotImplementedError, "#{self.class} must implement #calculator_class"
-    def colors           = raise NotImplementedError, "#{self.class} must implement #colors"
+    def kind             = raise NotImplementedError, "#{self.class} must implement #kind"
     def label_prefix     = raise NotImplementedError, "#{self.class} must implement #label_prefix"
     def pane             = nil
   end

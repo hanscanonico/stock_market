@@ -60,4 +60,9 @@ all of them except Klinger, where `^XAX` stays about 10% off at any row count tr
 - Chart builders still name their own calculator. Moving them behind the definition is STO-25.
 - Pane chart settings also live in the entry, under `pane`. Their keys stay camelCase (`yMin`, `zeroLine`)
   because they reach the one pane controller verbatim as a Stimulus value, with no translation layer.
+- Each period's colour lives in the entry too, under `palette`, keyed by period. Builders draw lines from
+  it and the period chips set it inline as `--dot-color`. These colours are chart data that Chart.js
+  needs as literals, so they are a deliberate exception to the design-token rule and have no CSS token.
+- Ability names, the i18n namespace and gate message keys follow from the kind and are computed by
+  `IndicatorConfig`, not stored.
 - Alerts and the screener have no parameter fields, so parameterised indicators use their defaults.

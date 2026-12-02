@@ -5,13 +5,6 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    # Keep in sync with --color-donchian_channels-* tokens in app-tokens.css
-    DC_COLORS = {
-      10 => "rgb(239, 68, 68)",
-      20 => "rgb(14, 165, 233)",
-      55 => "rgb(168, 85, 247)"
-    }.freeze
-
     def initialize(asset_values:, periods:, warmup_values: [])
       @asset_values  = asset_values
       @warmup_values = warmup_values
@@ -25,7 +18,7 @@ module Indicators
           period: period,
           warmup_values: @warmup_values
         )
-        color = DC_COLORS.fetch(period, "rgb(128, 128, 128)")
+        color = IndicatorConfig::REGISTRY.fetch(:donchian_channels).color_for(period)
         [
           build_dc_dataset("DC Upper #{period}",  color, bands[:upper],  dashed: true),
           build_dc_dataset("DC Middle #{period}", color, bands[:middle], dashed: false),

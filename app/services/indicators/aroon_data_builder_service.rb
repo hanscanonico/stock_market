@@ -5,13 +5,6 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    # Keep in sync with --color-aroon-* tokens in app-tokens.css
-    AROON_COLORS = {
-      14 => "rgb(239, 68, 68)",
-      25 => "rgb(14, 165, 233)",
-      50 => "rgb(168, 85, 247)"
-    }.freeze
-
     def initialize(asset_values:, periods:, warmup_values: [])
       @asset_values = asset_values
       @warmup_values = warmup_values
@@ -22,7 +15,7 @@ module Indicators
       @periods.flat_map do |period|
         result = AroonCalculatorService.call(asset_values: @asset_values, period: period,
                                              warmup_values: @warmup_values)
-        color = AROON_COLORS.fetch(period, "rgb(128, 128, 128)")
+        color = IndicatorConfig::REGISTRY.fetch(:aroon).color_for(period)
         [
           build_aroon_dataset("Aroon Up #{period}", color, result[:up], dashed: false),
           build_aroon_dataset("Aroon Down #{period}", color, result[:down], dashed: true)

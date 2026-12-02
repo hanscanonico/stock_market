@@ -18,24 +18,24 @@ RSpec.describe Indicators::PeriodBuilderBaseService do
       end
     end
 
-    context "with calculator_class defined but colors missing" do
+    context "with calculator_class defined but kind missing" do
       let(:partial_subclass) do
         Class.new(described_class) do
           def calculator_class = Indicators::SmaCalculatorService
         end
       end
 
-      it "raises NotImplementedError for colors" do
+      it "raises NotImplementedError for kind" do
         instance = partial_subclass.new(asset_values: asset_values, periods: [20])
-        expect { instance.call }.to raise_error(NotImplementedError, /colors/)
+        expect { instance.call }.to raise_error(NotImplementedError, /kind/)
       end
     end
 
-    context "with calculator_class and colors defined but label_prefix missing" do
+    context "with calculator_class and kind defined but label_prefix missing" do
       let(:partial_subclass) do
         Class.new(described_class) do
           def calculator_class = Indicators::SmaCalculatorService
-          def colors           = { 20 => "rgb(1, 2, 3)" }
+          def kind             = :sma
         end
       end
 
@@ -51,7 +51,7 @@ RSpec.describe Indicators::PeriodBuilderBaseService do
       let(:paned_subclass) do
         Class.new(described_class) do
           def calculator_class = Indicators::SmaCalculatorService
-          def colors           = { 20 => "rgb(1, 2, 3)" }
+          def kind             = :sma
           def label_prefix     = "TEST"
           def pane             = "my_pane"
         end
@@ -68,7 +68,7 @@ RSpec.describe Indicators::PeriodBuilderBaseService do
       let(:paneless_subclass) do
         Class.new(described_class) do
           def calculator_class = Indicators::SmaCalculatorService
-          def colors           = { 20 => "rgb(1, 2, 3)" }
+          def kind             = :sma
           def label_prefix     = "TEST"
         end
       end

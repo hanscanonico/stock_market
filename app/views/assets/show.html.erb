@@ -65,6 +65,9 @@
 
     <% if @show.asset.current_price %>
       <div class="asset-price"><%= format_asset_price(@show.asset.current_price, @show.asset.currency) %></div>
+      <% if @show.price_date %>
+        <p class="asset-price-meta"><%= t("assets.show.price_meta", date: l(@show.price_date, format: :session)) %></p>
+      <% end %>
     <% end %>
 
     <% if @show.asset_daily_change %>

@@ -12,12 +12,11 @@ sma:
   - 200
   free_periods:
   - 50
-  select_ability: select_sma_period
-  view_ability: view_sma
-  i18n_namespace: assets.show.sma
-  color_class_prefix: sma-color-dot--
-  teaser_key: gates.sma_teaser
-  upgrade_key: gates.sma_upgrade
+  palette:
+    20: rgb(255, 165, 0)
+    50: rgb(153, 102, 255)
+    100: rgb(255, 99, 132)
+    200: rgb(54, 162, 235)
   group: trend
 ema:
   abbr: EMA
@@ -32,12 +31,11 @@ ema:
   - 200
   free_periods:
   - 50
-  select_ability: select_ema_period
-  view_ability: view_ema
-  i18n_namespace: assets.show.ema
-  color_class_prefix: ema-color-dot--
-  teaser_key: gates.ema_teaser
-  upgrade_key: gates.ema_upgrade
+  palette:
+    20: rgb(34, 197, 94)
+    50: rgb(220, 38, 38)
+    100: rgb(217, 70, 239)
+    200: rgb(120, 53, 15)
   warmup_periods: 2.5
   group: trend
 rsi:
@@ -53,13 +51,12 @@ rsi:
   - 25
   free_periods:
   - 14
+  palette:
+    9: rgb(239, 68, 68)
+    14: rgb(14, 165, 233)
+    21: rgb(168, 85, 247)
+    25: rgb(251, 146, 60)
   default_period: 14
-  select_ability: select_rsi_period
-  view_ability: view_rsi
-  i18n_namespace: assets.show.rsi
-  color_class_prefix: rsi-color-dot--
-  teaser_key: gates.rsi_teaser
-  upgrade_key: gates.rsi_upgrade
   warmup_periods: 8
   paned: true
   pane:
@@ -88,12 +85,8 @@ macd:
   - 26
   free_periods:
   - 26
-  select_ability: select_macd_period
-  view_ability: view_macd
-  i18n_namespace: assets.show.macd
-  color_class_prefix: macd-color-dot--
-  teaser_key: gates.macd_teaser
-  upgrade_key: gates.macd_upgrade
+  palette:
+    26: rgb(59, 130, 246)
   warmup_extra: 120
   paned: true
   pane:
@@ -114,12 +107,10 @@ bollinger_bands:
   - 50
   free_periods:
   - 20
-  select_ability: select_bollinger_bands_period
-  view_ability: view_bollinger_bands
-  i18n_namespace: assets.show.bollinger_bands
-  color_class_prefix: bollinger_bands-color-dot--
-  teaser_key: gates.bollinger_bands_teaser
-  upgrade_key: gates.bollinger_bands_upgrade
+  palette:
+    10: rgb(20, 184, 166)
+    20: rgb(245, 158, 11)
+    50: rgb(139, 92, 246)
   group: volatility
 stochastic:
   abbr: Stoch
@@ -135,12 +126,11 @@ stochastic:
   - 21
   free_periods:
   - 14
-  select_ability: select_stochastic_period
-  view_ability: view_stochastic
-  i18n_namespace: assets.show.stochastic
-  color_class_prefix: stochastic-color-dot--
-  teaser_key: gates.stochastic_teaser
-  upgrade_key: gates.stochastic_upgrade
+  palette:
+    5: rgb(239, 68, 68)
+    9: rgb(14, 165, 233)
+    14: rgb(168, 85, 247)
+    21: rgb(251, 146, 60)
   warmup_extra: 4
   paned: true
   pane:
@@ -169,12 +159,11 @@ atr:
   - 28
   free_periods:
   - 14
-  select_ability: select_atr_period
-  view_ability: view_atr
-  i18n_namespace: assets.show.atr
-  color_class_prefix: atr-color-dot--
-  teaser_key: gates.atr_teaser
-  upgrade_key: gates.atr_upgrade
+  palette:
+    7: rgb(16, 185, 129)
+    14: rgb(234, 88, 12)
+    21: rgb(99, 102, 241)
+    28: rgb(244, 114, 182)
   warmup_periods: 5
   paned: true
   group: volatility
@@ -192,12 +181,10 @@ adx:
   - 28
   free_periods:
   - 14
-  select_ability: select_adx_period
-  view_ability: view_adx
-  i18n_namespace: assets.show.adx
-  color_class_prefix: adx-color-dot--
-  teaser_key: gates.adx_teaser
-  upgrade_key: gates.adx_upgrade
+  palette:
+    14: rgb(59, 130, 246)
+    21: rgb(99, 102, 241)
+    28: rgb(139, 92, 246)
   warmup_periods: 7
   paned: true
   group: trend
@@ -207,11 +194,6 @@ parabolic_sar:
   calculator: Indicators::ParabolicSarCalculatorService
   outputs:
     value: alerts.metrics.value
-  view_ability: view_parabolic_sar
-  i18n_namespace: assets.show.parabolic_sar
-  color_class_prefix: parabolic_sar-color-dot--
-  teaser_key: gates.parabolic_sar_teaser
-  upgrade_key: gates.parabolic_sar_upgrade
   warmup_extra: 40
   paned: false
   group: trend
@@ -230,11 +212,6 @@ ichimoku:
     chikou: alerts.metrics.chikou
   lagging_outputs:
   - chikou
-  view_ability: view_ichimoku
-  i18n_namespace: assets.show.ichimoku
-  color_class_prefix: ichimoku-color-dot--
-  teaser_key: gates.ichimoku_teaser
-  upgrade_key: gates.ichimoku_upgrade
   paned: false
   group: trend
   params:
@@ -253,12 +230,10 @@ cci:
   - 50
   free_periods:
   - 20
-  select_ability: select_cci_period
-  view_ability: view_cci
-  i18n_namespace: assets.show.cci
-  color_class_prefix: cci-color-dot--
-  teaser_key: gates.cci_teaser
-  upgrade_key: gates.cci_upgrade
+  palette:
+    14: rgb(239, 68, 68)
+    20: rgb(14, 165, 233)
+    50: rgb(168, 85, 247)
   paned: true
   pane:
     band:
@@ -278,11 +253,6 @@ obv:
   outputs:
     value: alerts.metrics.value
   full_window: true
-  view_ability: view_obv
-  i18n_namespace: assets.show.obv
-  color_class_prefix: obv-color-dot--
-  teaser_key: gates.obv_teaser
-  upgrade_key: gates.obv_upgrade
   paned: true
   group: volume
 mfi:
@@ -297,12 +267,10 @@ mfi:
   - 21
   free_periods:
   - 14
-  select_ability: select_mfi_period
-  view_ability: view_mfi
-  i18n_namespace: assets.show.mfi
-  color_class_prefix: mfi-color-dot--
-  teaser_key: gates.mfi_teaser
-  upgrade_key: gates.mfi_upgrade
+  palette:
+    9: rgb(239, 68, 68)
+    14: rgb(14, 165, 233)
+    21: rgb(168, 85, 247)
   paned: true
   pane:
     band:
@@ -330,12 +298,11 @@ williams_r:
   - 28
   free_periods:
   - 14
-  select_ability: select_williams_r_period
-  view_ability: view_williams_r
-  i18n_namespace: assets.show.williams_r
-  color_class_prefix: williams_r-color-dot--
-  teaser_key: gates.williams_r_teaser
-  upgrade_key: gates.williams_r_upgrade
+  palette:
+    9: rgb(239, 68, 68)
+    14: rgb(14, 165, 233)
+    21: rgb(168, 85, 247)
+    28: rgb(251, 146, 60)
   paned: true
   pane:
     band:
@@ -357,11 +324,6 @@ vwap:
   outputs:
     value: alerts.metrics.value
   full_window: true
-  view_ability: view_vwap
-  i18n_namespace: assets.show.vwap
-  color_class_prefix: vwap-color-dot--
-  teaser_key: gates.vwap_teaser
-  upgrade_key: gates.vwap_upgrade
   paned: false
   group: volume
 keltner_channels:
@@ -372,11 +334,6 @@ keltner_channels:
     middle: alerts.metrics.band_middle
     upper: alerts.metrics.band_upper
     lower: alerts.metrics.band_lower
-  view_ability: view_keltner_channels
-  i18n_namespace: assets.show.keltner_channels
-  color_class_prefix: keltner_channels-color-dot--
-  teaser_key: gates.keltner_channels_teaser
-  upgrade_key: gates.keltner_channels_upgrade
   paned: false
   group: volatility
   params:
@@ -396,12 +353,10 @@ aroon:
   - 50
   free_periods:
   - 25
-  select_ability: select_aroon_period
-  view_ability: view_aroon
-  i18n_namespace: assets.show.aroon
-  color_class_prefix: aroon-color-dot--
-  teaser_key: gates.aroon_teaser
-  upgrade_key: gates.aroon_upgrade
+  palette:
+    14: rgb(239, 68, 68)
+    25: rgb(14, 165, 233)
+    50: rgb(168, 85, 247)
   paned: true
   pane:
     band:
@@ -429,13 +384,11 @@ stochastic_rsi:
   - 21
   free_periods:
   - 14
+  palette:
+    9: rgb(239, 68, 68)
+    14: rgb(14, 165, 233)
+    21: rgb(168, 85, 247)
   default_period: 14
-  select_ability: select_stochastic_rsi_period
-  view_ability: view_stochastic_rsi
-  i18n_namespace: assets.show.stochastic_rsi
-  color_class_prefix: stochastic_rsi-color-dot--
-  teaser_key: gates.stochastic_rsi_teaser
-  upgrade_key: gates.stochastic_rsi_upgrade
   warmup_periods: 8
   paned: true
   pane:
@@ -457,11 +410,6 @@ supertrend:
   calculator: Indicators::SupertrendCalculatorService
   outputs:
     value: alerts.metrics.value
-  view_ability: view_supertrend
-  i18n_namespace: assets.show.supertrend
-  color_class_prefix: supertrend-color-dot--
-  teaser_key: gates.supertrend_teaser
-  upgrade_key: gates.supertrend_upgrade
   paned: false
   group: trend
   params:
@@ -481,12 +429,10 @@ donchian_channels:
   - 55
   free_periods:
   - 20
-  select_ability: select_donchian_channels_period
-  view_ability: view_donchian_channels
-  i18n_namespace: assets.show.donchian_channels
-  color_class_prefix: donchian_channels-color-dot--
-  teaser_key: gates.donchian_channels_teaser
-  upgrade_key: gates.donchian_channels_upgrade
+  palette:
+    10: rgb(239, 68, 68)
+    20: rgb(14, 165, 233)
+    55: rgb(168, 85, 247)
   paned: false
   group: volatility
 cmf:
@@ -501,12 +447,10 @@ cmf:
   - 21
   free_periods:
   - 20
-  select_ability: select_cmf_period
-  view_ability: view_cmf
-  i18n_namespace: assets.show.cmf
-  color_class_prefix: cmf-color-dot--
-  teaser_key: gates.cmf_teaser
-  upgrade_key: gates.cmf_upgrade
+  palette:
+    10: rgb(239, 68, 68)
+    20: rgb(14, 165, 233)
+    21: rgb(168, 85, 247)
   paned: true
   pane:
     zeroLine: true
@@ -531,12 +475,10 @@ roc:
   - 25
   free_periods:
   - 14
-  select_ability: select_roc_period
-  view_ability: view_roc
-  i18n_namespace: assets.show.roc
-  color_class_prefix: roc-color-dot--
-  teaser_key: gates.roc_teaser
-  upgrade_key: gates.roc_upgrade
+  palette:
+    9: rgb(239, 68, 68)
+    14: rgb(14, 165, 233)
+    25: rgb(168, 85, 247)
   paned: true
   pane:
     zeroLine: true
@@ -547,11 +489,6 @@ awesome_oscillator:
   calculator: Indicators::AwesomeOscillatorCalculatorService
   outputs:
     value: alerts.metrics.value
-  view_ability: view_awesome_oscillator
-  i18n_namespace: assets.show.awesome_oscillator
-  color_class_prefix: awesome_oscillator-color-dot--
-  teaser_key: gates.awesome_oscillator_teaser
-  upgrade_key: gates.awesome_oscillator_upgrade
   warmup_extra: 33
   paned: true
   pane:
@@ -571,12 +508,11 @@ wma:
   - 200
   free_periods:
   - 50
-  select_ability: select_wma_period
-  view_ability: view_wma
-  i18n_namespace: assets.show.wma
-  color_class_prefix: wma-color-dot--
-  teaser_key: gates.wma_teaser
-  upgrade_key: gates.wma_upgrade
+  palette:
+    20: rgb(139, 92, 246)
+    50: rgb(6, 182, 212)
+    100: rgb(249, 115, 22)
+    200: rgb(16, 185, 129)
   group: moving_average
 hma:
   abbr: HMA
@@ -591,12 +527,11 @@ hma:
   - 200
   free_periods:
   - 50
-  select_ability: select_hma_period
-  view_ability: view_hma
-  i18n_namespace: assets.show.hma
-  color_class_prefix: hma-color-dot--
-  teaser_key: gates.hma_teaser
-  upgrade_key: gates.hma_upgrade
+  palette:
+    20: rgb(236, 72, 153)
+    50: rgb(20, 184, 166)
+    100: rgb(250, 204, 21)
+    200: rgb(99, 102, 241)
   warmup_extra: 15
   group: moving_average
 dema:
@@ -612,12 +547,11 @@ dema:
   - 200
   free_periods:
   - 50
-  select_ability: select_dema_period
-  view_ability: view_dema
-  i18n_namespace: assets.show.dema
-  color_class_prefix: dema-color-dot--
-  teaser_key: gates.dema_teaser
-  upgrade_key: gates.dema_upgrade
+  palette:
+    20: rgb(239, 68, 68)
+    50: rgb(234, 88, 12)
+    100: rgb(34, 197, 94)
+    200: rgb(14, 165, 233)
   warmup_periods: 3
   group: moving_average
 tema:
@@ -633,12 +567,11 @@ tema:
   - 200
   free_periods:
   - 50
-  select_ability: select_tema_period
-  view_ability: view_tema
-  i18n_namespace: assets.show.tema
-  color_class_prefix: tema-color-dot--
-  teaser_key: gates.tema_teaser
-  upgrade_key: gates.tema_upgrade
+  palette:
+    20: rgb(168, 85, 247)
+    50: rgb(52, 211, 153)
+    100: rgb(251, 130, 44)
+    200: rgb(244, 63, 94)
   warmup_periods: 4
   group: moving_average
 trix:
@@ -653,12 +586,10 @@ trix:
   - 25
   free_periods:
   - 14
-  select_ability: select_trix_period
-  view_ability: view_trix
-  i18n_namespace: assets.show.trix
-  color_class_prefix: trix-color-dot--
-  teaser_key: gates.trix_teaser
-  upgrade_key: gates.trix_upgrade
+  palette:
+    9: rgb(251, 130, 44)
+    14: rgb(108, 117, 230)
+    25: rgb(52, 211, 153)
   warmup_periods: 5
   paned: true
   pane:
@@ -677,12 +608,8 @@ ppo:
   - 26
   free_periods:
   - 26
-  select_ability: select_ppo_period
-  view_ability: view_ppo
-  i18n_namespace: assets.show.ppo
-  color_class_prefix: ppo-color-dot--
-  teaser_key: gates.ppo_teaser
-  upgrade_key: gates.ppo_upgrade
+  palette:
+    26: rgb(59, 130, 246)
   warmup_extra: 120
   paned: true
   pane:
@@ -701,12 +628,10 @@ dpo:
   - 50
   free_periods:
   - 20
-  select_ability: select_dpo_period
-  view_ability: view_dpo
-  i18n_namespace: assets.show.dpo
-  color_class_prefix: dpo-color-dot--
-  teaser_key: gates.dpo_teaser
-  upgrade_key: gates.dpo_upgrade
+  palette:
+    10: rgb(239, 68, 68)
+    20: rgb(14, 165, 233)
+    50: rgb(168, 85, 247)
   warmup_extra: 26
   paned: true
   pane:
@@ -718,11 +643,6 @@ tsi:
   calculator: Indicators::TsiCalculatorService
   outputs:
     value: alerts.metrics.value
-  view_ability: view_tsi
-  i18n_namespace: assets.show.tsi
-  color_class_prefix: tsi-color-dot--
-  teaser_key: gates.tsi_teaser
-  upgrade_key: gates.tsi_upgrade
   warmup_extra: 200
   paned: true
   pane:
@@ -734,11 +654,6 @@ ultimate_oscillator:
   calculator: Indicators::UltimateOscillatorCalculatorService
   outputs:
     value: alerts.metrics.value
-  view_ability: view_ultimate_oscillator
-  i18n_namespace: assets.show.ultimate_oscillator
-  color_class_prefix: ultimate_oscillator-color-dot--
-  teaser_key: gates.ultimate_oscillator_teaser
-  upgrade_key: gates.ultimate_oscillator_upgrade
   warmup_extra: 28
   paned: true
   pane:
@@ -766,12 +681,10 @@ fisher_transform:
   - 14
   free_periods:
   - 10
-  select_ability: select_fisher_transform_period
-  view_ability: view_fisher_transform
-  i18n_namespace: assets.show.fisher_transform
-  color_class_prefix: fisher_transform-color-dot--
-  teaser_key: gates.fisher_transform_teaser
-  upgrade_key: gates.fisher_transform_upgrade
+  palette:
+    9: rgb(239, 68, 68)
+    10: rgb(14, 165, 233)
+    14: rgb(168, 85, 247)
   warmup_extra: 20
   paned: true
   pane:
@@ -784,11 +697,6 @@ adl:
   outputs:
     value: alerts.metrics.value
   full_window: true
-  view_ability: view_adl
-  i18n_namespace: assets.show.adl
-  color_class_prefix: adl-color-dot
-  teaser_key: gates.adl_teaser
-  upgrade_key: gates.adl_upgrade
   paned: true
   group: volume
 force_index:
@@ -803,12 +711,10 @@ force_index:
   - 21
   free_periods:
   - 13
-  select_ability: select_force_index_period
-  view_ability: view_force_index
-  i18n_namespace: assets.show.force_index
-  color_class_prefix: force_index-color-dot--
-  teaser_key: gates.force_index_teaser
-  upgrade_key: gates.force_index_upgrade
+  palette:
+    9: rgb(239, 68, 68)
+    13: rgb(14, 165, 233)
+    21: rgb(168, 85, 247)
   warmup_periods: 3
   paned: true
   group: volume
@@ -818,11 +724,6 @@ mass_index:
   calculator: Indicators::MassIndexCalculatorService
   outputs:
     value: alerts.metrics.value
-  view_ability: view_mass_index
-  i18n_namespace: assets.show.mass_index
-  color_class_prefix: mass_index-color-dot
-  teaser_key: gates.mass_index_teaser
-  upgrade_key: gates.mass_index_upgrade
   warmup_extra: 60
   paned: true
   group: trend
@@ -839,12 +740,10 @@ vortex:
   - 28
   free_periods:
   - 14
-  select_ability: select_vortex_period
-  view_ability: view_vortex
-  i18n_namespace: assets.show.vortex
-  color_class_prefix: vortex-color-dot--
-  teaser_key: gates.vortex_teaser
-  upgrade_key: gates.vortex_upgrade
+  palette:
+    14: rgb(59, 130, 246)
+    21: rgb(99, 102, 241)
+    28: rgb(139, 92, 246)
   warmup_extra: 56
   paned: true
   group: trend
@@ -855,11 +754,6 @@ klinger:
   outputs:
     ko: alerts.metrics.klinger_oscillator
     signal: alerts.metrics.signal
-  view_ability: view_klinger
-  i18n_namespace: assets.show.klinger
-  color_class_prefix: klinger-color-dot
-  teaser_key: gates.klinger_teaser
-  upgrade_key: gates.klinger_upgrade
   warmup_extra: 280
   paned: true
   group: volume
@@ -875,12 +769,10 @@ standard_deviation:
   - 50
   free_periods:
   - 20
-  select_ability: select_standard_deviation_period
-  view_ability: view_standard_deviation
-  i18n_namespace: assets.show.standard_deviation
-  color_class_prefix: standard_deviation-color-dot--
-  teaser_key: gates.standard_deviation_teaser
-  upgrade_key: gates.standard_deviation_upgrade
+  palette:
+    10: rgb(239, 68, 68)
+    20: rgb(14, 165, 233)
+    50: rgb(168, 85, 247)
   paned: true
   group: volatility
 chaikin_volatility:
@@ -889,11 +781,6 @@ chaikin_volatility:
   calculator: Indicators::ChaikinVolatilityCalculatorService
   outputs:
     value: alerts.metrics.value
-  view_ability: view_chaikin_volatility
-  i18n_namespace: assets.show.chaikin_volatility
-  color_class_prefix: chaikin_volatility-color-dot
-  teaser_key: gates.chaikin_volatility_teaser
-  upgrade_key: gates.chaikin_volatility_upgrade
   warmup_extra: 40
   paned: true
   pane:
@@ -908,11 +795,6 @@ coppock_curve:
   calculator: Indicators::CoppockCurveCalculatorService
   outputs:
     value: alerts.metrics.value
-  view_ability: view_coppock_curve
-  i18n_namespace: assets.show.coppock_curve
-  color_class_prefix: coppock_curve-color-dot
-  teaser_key: gates.coppock_curve_teaser
-  upgrade_key: gates.coppock_curve_upgrade
   warmup_extra: 23
   paned: true
   pane:
@@ -927,11 +809,6 @@ heikin_ashi:
     ha_high: alerts.metrics.ha_high
     ha_low: alerts.metrics.ha_low
     ha_close: alerts.metrics.ha_close
-  view_ability: view_heikin_ashi
-  i18n_namespace: assets.show.heikin_ashi
-  color_class_prefix: heikin_ashi-color-dot
-  teaser_key: gates.heikin_ashi_teaser
-  upgrade_key: gates.heikin_ashi_upgrade
   warmup_extra: 1
   paned: false
   group: price_representation
@@ -947,11 +824,6 @@ pivot_points:
     s2: alerts.metrics.s2
     r3: alerts.metrics.r3
     s3: alerts.metrics.s3
-  view_ability: view_pivot_points
-  i18n_namespace: assets.show.pivot_points
-  color_class_prefix: pivot_points-color-dot
-  teaser_key: gates.pivot_points_teaser
-  upgrade_key: gates.pivot_points_upgrade
   warmup_extra: 1
   paned: false
   group: levels
@@ -967,12 +839,10 @@ kama:
   - 30
   free_periods:
   - 20
-  select_ability: select_kama_period
-  view_ability: view_kama
-  i18n_namespace: assets.show.kama
-  color_class_prefix: kama-color-dot--
-  teaser_key: gates.kama_teaser
-  upgrade_key: gates.kama_upgrade
+  palette:
+    10: rgb(253, 186, 116)
+    20: rgb(251, 146, 60)
+    30: rgb(234, 88, 12)
   warmup_periods: 5
   group: moving_average
 chande_momentum_oscillator:
@@ -987,12 +857,10 @@ chande_momentum_oscillator:
   - 20
   free_periods:
   - 14
-  select_ability: select_chande_momentum_oscillator_period
-  view_ability: view_chande_momentum_oscillator
-  i18n_namespace: assets.show.chande_momentum_oscillator
-  color_class_prefix: chande_momentum_oscillator-color-dot--
-  teaser_key: gates.chande_momentum_oscillator_teaser
-  upgrade_key: gates.chande_momentum_oscillator_upgrade
+  palette:
+    9: rgb(250, 204, 21)
+    14: rgb(234, 179, 8)
+    20: rgb(161, 98, 7)
   paned: true
   group: momentum
 choppiness_index:
@@ -1007,12 +875,10 @@ choppiness_index:
   - 50
   free_periods:
   - 14
-  select_ability: select_choppiness_index_period
-  view_ability: view_choppiness_index
-  i18n_namespace: assets.show.choppiness_index
-  color_class_prefix: choppiness_index-color-dot--
-  teaser_key: gates.choppiness_index_teaser
-  upgrade_key: gates.choppiness_index_upgrade
+  palette:
+    14: rgb(167, 139, 250)
+    20: rgb(139, 92, 246)
+    50: rgb(109, 40, 217)
   paned: true
   group: volatility
 chaikin_oscillator:
@@ -1021,11 +887,6 @@ chaikin_oscillator:
   calculator: Indicators::ChaikinOscillatorCalculatorService
   outputs:
     value: alerts.metrics.value
-  view_ability: view_chaikin_oscillator
-  i18n_namespace: assets.show.chaikin_oscillator
-  color_class_prefix: chaikin_oscillator-color-dot
-  teaser_key: gates.chaikin_oscillator_teaser
-  upgrade_key: gates.chaikin_oscillator_upgrade
   warmup_extra: 45
   paned: true
   group: volume
@@ -1042,12 +903,10 @@ elder_ray:
   - 21
   free_periods:
   - 13
-  select_ability: select_elder_ray_period
-  view_ability: view_elder_ray
-  i18n_namespace: assets.show.elder_ray
-  color_class_prefix: elder_ray-color-dot--
-  teaser_key: gates.elder_ray_teaser
-  upgrade_key: gates.elder_ray_upgrade
+  palette:
+    9: rgb(59, 130, 246)
+    13: rgb(99, 102, 241)
+    21: rgb(139, 92, 246)
   warmup_periods: 3
   paned: true
   group: momentum

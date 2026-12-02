@@ -5,7 +5,6 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    # Keep in sync with --color-klinger and --color-klinger-signal tokens in app-tokens.css
     KO_COLOR     = "rgb(59, 130, 246)"
     SIGNAL_COLOR = "rgb(234, 88, 12)"
 

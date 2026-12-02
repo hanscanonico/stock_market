@@ -5,14 +5,6 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    # Keep in sync with --color-stochastic-* tokens in app-tokens.css
-    STOCHASTIC_COLORS = {
-      5 => "rgb(239, 68, 68)",
-      9 => "rgb(14, 165, 233)",
-      14 => "rgb(168, 85, 247)",
-      21 => "rgb(251, 146, 60)"
-    }.freeze
-
     def initialize(asset_values:, periods:, warmup_values: [])
       @asset_values = asset_values
       @warmup_values = warmup_values
@@ -33,7 +25,7 @@ module Indicators
     private
 
     def build_stochastic_dataset(label, period, data, dashed:)
-      color = STOCHASTIC_COLORS.fetch(period, "rgb(128, 128, 128)")
+      color = IndicatorConfig::REGISTRY.fetch(:stochastic).color_for(period)
       dataset = build_dataset(label: label, data: data, border_color: color)
       dataset.merge(
         borderWidth: 1.5,
