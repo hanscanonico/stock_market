@@ -37,9 +37,9 @@
 <% if page.benchmark? %>
   <p class="text-sm mb-6">
     <%= t("arena.backtests.summary.benchmark_summary", amount: number_to_currency(Arena::Backtest::STAKE, precision: 0),
-                                                        symbol: page.benchmark_symbol,
-                                                        value: number_to_currency(page.benchmark_final_value),
-                                                        return: number_to_percentage(page.benchmark_return_pct, precision: 1)) %>
+                                                       symbol: page.benchmark_symbol,
+                                                       value: number_to_currency(page.benchmark_final_value),
+                                                       return: number_to_percentage(page.benchmark_return_pct, precision: 1)) %>
   </p>
 <% elsif page.benchmark_note %>
   <p class="text-sm text-muted mb-6"><%= page.benchmark_note %></p>
