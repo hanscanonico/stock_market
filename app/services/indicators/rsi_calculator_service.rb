@@ -30,26 +30,26 @@ module Indicators
 
     def compute_rsi_series(closes)
       rsi = Array.new(closes.size)
-      diffs = closes.each_cons(2).map { |a, b| b - a }
+      diffs = closes.each_cons(2).map { |a, b| (b - a).to_f }
       avg_gain, avg_loss = seed_averages(diffs)
       rsi[@period] = rsi_value(avg_gain, avg_loss)
-      smooth_series(closes, rsi, avg_gain, avg_loss)
+      smooth_series(diffs, rsi, avg_gain, avg_loss)
       rsi
     end
 
     def seed_averages(diffs)
       first = diffs[0, @period]
-      gain = first.sum { |d| d.positive? ? d.to_f : 0.0 } / @period
-      loss = first.sum { |d| d.negative? ? -d.to_f : 0.0 } / @period
+      gain = first.sum { |d| d.positive? ? d : 0.0 } / @period
+      loss = first.sum { |d| d.negative? ? -d : 0.0 } / @period
       [gain, loss]
     end
 
-    def smooth_series(closes, rsi, avg_gain, avg_loss)
-      ((@period + 1)...closes.size).each do |j|
-        diff = closes[j] - closes[j - 1]
-        avg_gain = ((avg_gain * (@period - 1)) + (diff.positive? ? diff.to_f : 0.0)) / @period
-        avg_loss = ((avg_loss * (@period - 1)) + (diff.negative? ? -diff.to_f : 0.0)) / @period
-        rsi[j] = rsi_value(avg_gain, avg_loss)
+    def smooth_series(diffs, rsi, avg_gain, avg_loss)
+      (@period...diffs.size).each do |i|
+        diff = diffs[i]
+        avg_gain = ((avg_gain * (@period - 1)) + (diff.positive? ? diff : 0.0)) / @period
+        avg_loss = ((avg_loss * (@period - 1)) + (diff.negative? ? -diff : 0.0)) / @period
+        rsi[i + 1] = rsi_value(avg_gain, avg_loss)
       end
     end
 
