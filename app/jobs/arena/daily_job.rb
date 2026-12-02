@@ -41,16 +41,15 @@ module Arena
 
     def advance(agent, today)
       round = agent.current_round
-      return open_round(agent, today) if round.nil?
-
-      if Arena::Calendar.period_ended?(agent.horizon, round.started_on, today)
+      case Arena::Calendar.step(agent.horizon, round&.started_on, today)
+      when :open then open_round(agent, today)
+      when :roll
         RoundSettlementService.call(round: round, settle_on: today)
         open_round(agent, today)
-      else
-        if Arena::Calendar.rebalance_due?(agent.horizon, round.started_on, today)
-          RebalanceService.call(round: round, on: today)
-        end
+      when :rebalance
+        RebalanceService.call(round: round, on: today)
         SnapshotService.call(round: round, on: today)
+      when :mark then SnapshotService.call(round: round, on: today)
       end
     rescue StandardError => e
       report(e, agent, today)

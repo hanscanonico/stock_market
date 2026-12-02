@@ -5,6 +5,7 @@ module Arena
   # calendar window, marked-to-market and settled at the window's end.
   class Round < ApplicationRecord
     STATUSES = %w[open settled].freeze
+    STARTING_CASH = 100_000
     RETURN_PCT_LIMIT = BigDecimal("99999999.9999") # numeric(12,4) bound; settlement must never raise RangeError
 
     belongs_to :agent, class_name: "Arena::Agent", foreign_key: :arena_agent_id, inverse_of: :rounds
@@ -28,25 +29,37 @@ module Arena
         .each_with_index { |round, index| round.update_column(:rank, index + 1) }
     end
 
-    # Mark-to-market settlement: return is net of fees (already charged on trades).
+    def self.opening_attributes(horizon:, on:)
+      { horizon: horizon, started_on: on, ends_on: Arena::Calendar.window_for(horizon, on)[:ends_on],
+        starting_cash: STARTING_CASH, cash_balance: STARTING_CASH, status: "open" }
+    end
+
     def settle!(final_value:)
+      apply_settlement(final_value: final_value)
+      save!
+    end
+
+    # Mark-to-market settlement: return is net of fees (already charged on trades).
+    def apply_settlement(final_value:)
       pct = starting_cash.to_d.zero? ? 0 : ((final_value - starting_cash) / starting_cash * 100)
-      update!(final_value: final_value, return_pct: pct.to_d.clamp(-RETURN_PCT_LIMIT, RETURN_PCT_LIMIT),
-              status: "settled")
+      assign_attributes(final_value: final_value, return_pct: pct.to_d.clamp(-RETURN_PCT_LIMIT, RETURN_PCT_LIMIT),
+                        status: "settled")
+    end
+
+    def record_trade!(**trade)
+      transaction do
+        book_trade(**trade)
+        save!
+      end
     end
 
     # Every executed trade must adjust cash, fees, and the trade count together;
     # this is the only sanctioned way to book one.
-    def record_trade!(asset:, side:, shares:, price:, cash_delta:, fee:, executed_on:)
-      transaction do
-        trades.create!(asset: asset, side: side, shares: shares, price: price,
-                       cash_delta: cash_delta, fee: fee, executed_on: executed_on)
-        update!(
-          cash_balance: (cash_balance || 0) + cash_delta,
-          fees_paid: fees_paid + fee,
-          trades_count: trades_count + 1
-        )
-      end
+    def book_trade(asset:, side:, shares:, price:, cash_delta:, fee:, executed_on:)
+      trades.build(asset: asset, side: side, shares: shares, price: price,
+                   cash_delta: cash_delta, fee: fee, executed_on: executed_on)
+      assign_attributes(cash_balance: (cash_balance || 0) + cash_delta, fees_paid: fees_paid + fee,
+                        trades_count: trades_count + 1)
     end
   end
 end

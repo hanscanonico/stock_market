@@ -54,7 +54,7 @@ RSpec.describe Arena::ValuationService do
       create(:arena_position, round: round, asset: exotic, shares: 3) # excluded — no XYZ->USD rate
 
       allow(Rails.logger).to receive(:warn)
-      expect(Rails.logger).to receive(:warn).with(/Arena::ValuationService.*no FX rate for XYZ->USD/)
+      expect(Rails.logger).to receive(:warn).with(/Arena::Valuation.*no FX rate for XYZ->USD/)
       expect(described_class.call(round: round, on: Date.current)).to eq(200)
     end
   end

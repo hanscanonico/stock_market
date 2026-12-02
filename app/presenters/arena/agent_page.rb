@@ -35,7 +35,7 @@ module Arena
       @positions ||= begin
         open = @round.positions.status_open.includes(:asset).to_a
         prices = Arena::LatestPricesService.call(asset_ids: open.map(&:asset_id), on: @latest)
-        rates = Arena::ValuationService.usd_rates(open, on: @latest)
+        rates = Arena::Valuation.new(market: Arena::StoredMarket.new, on: @latest).usd_rates(open)
         fees = buy_fees(open.map(&:asset_id))
         open.map do |pos|
           close = prices[pos.asset_id]
@@ -76,7 +76,7 @@ module Arena
     def unrealized_usd_pnl(position, close, rates)
       return nil if position.entry_usd_price.nil?
 
-      usd_close = Arena::ValuationService.usd_close(position, close: close, rates: rates)
+      usd_close = Arena::Valuation.usd_close(position, close: close, rates: rates)
       usd_close && (position.shares * (usd_close - position.entry_usd_price))
     end
 

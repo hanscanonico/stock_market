@@ -17,30 +17,32 @@ module Arena
                   WHERE earlier.asset_id = assets.id AND earlier.date <= :as_of OFFSET 1)
     SQL
 
+    # Every asset the agent may ever trade; .call narrows it to as_of, Arena::Replay::Market with .tradeable?.
+    def self.candidates(agent)
+      category = agent.config["universe_category"] || agent.config[:universe_category]
+      scope = Asset.where(asset_values_count: 2..) # cheap counter-cache bound on the two-bar rule
+      scope = category.present? ? scope.by_type(category) : scope.where(assetable_type: tradeable_types)
+      scope.order(:id)
+    end
+
+    # The in-memory reading of TRADEABLE_ON_SQL.
+    def self.tradeable?(bars_on_or_before:, last_date:, as_of:)
+      bars_on_or_before >= 2 && last_date >= as_of - MAX_STALENESS_DAYS
+    end
+
+    def self.tradeable_types
+      TRADEABLE_CATEGORIES.map { |c| "Assets::#{c.classify}" }
+    end
+    private_class_method :tradeable_types
+
     def initialize(agent:, as_of:)
       @agent = agent
       @as_of = as_of
     end
 
     def call
-      scope = Asset.where(asset_values_count: 2..) # cheap counter-cache pre-filter before the EXISTS probes
-                   .where(TRADEABLE_ON_SQL, fresh_from: @as_of - MAX_STALENESS_DAYS, as_of: @as_of)
-      scope = if category.present?
-                scope.by_type(category)
-              else
-                scope.where(assetable_type: tradeable_types)
-              end
-      scope.to_a
-    end
-
-    private
-
-    def category
-      @agent.config["universe_category"] || @agent.config[:universe_category]
-    end
-
-    def tradeable_types
-      TRADEABLE_CATEGORIES.map { |c| "Assets::#{c.classify}" }
+      self.class.candidates(@agent)
+          .where(TRADEABLE_ON_SQL, fresh_from: @as_of - MAX_STALENESS_DAYS, as_of: @as_of).to_a
     end
   end
 end

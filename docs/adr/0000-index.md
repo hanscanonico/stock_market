@@ -18,3 +18,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0010](0010-fetch-yahoo-prices-from-ruby.md) | Fetch Yahoo prices from Ruby | Accepted |
 | [0011](0011-feature-flags.md) | Feature flags with Flipper | Accepted |
 | [0012](0012-nightly-sync-schedule.md) | Nightly sync schedule and the morning catch-up | Accepted |
+| [0013](0013-arena-backtest-engine.md) | Arena backtests replay the live rules in memory | Accepted |
