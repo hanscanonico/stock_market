@@ -28,7 +28,9 @@ export default class extends Controller {
     })
   }
 
+  // The backtest form shares the strategy fields but has no visibility choice.
   #syncVisibility() {
+    if (!this.hasHorizonFieldTarget) return
     const isPublic = this.visibilityRadioTargets.find((r) => r.checked)?.value === "1"
     this.horizonFieldTarget.hidden = !isPublic
     if (this.hasHorizonSelectTarget) this.horizonSelectTarget.disabled = !isPublic

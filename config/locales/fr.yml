@@ -949,6 +949,7 @@ fr:
       fees: "Frais payés"
       trades: "Transactions"
     agent:
+      backtest: "Tester cet agent sur le passé"
       back: "← Retour au classement"
       started: "Démarré le"
       ends: "Fin le"
@@ -987,6 +988,7 @@ fr:
       body: "Choisissez une stratégie, ajustez-la et regardez-la concourir — ou gardez-la privée pour tester une idée."
       button: "Créer votre agent"
       my_agents: "Mes agents"
+      backtest: "Tester une stratégie"
     agents:
       index:
         title: "Mes agents"
@@ -1021,6 +1023,67 @@ fr:
         created_private: "Votre agent est actif et commencera à trader dans un instant."
         created_public: "Votre agent rejoindra le classement au prochain tour quotidien."
         deleted: "Agent supprimé."
+    backtests:
+      back: "← Mes backtests"
+      hypothetical: "Backtest hypothétique : aucune transaction réelle. Il n'utilise que les actifs encore cotés aujourd'hui et des prix ajustés des divisions d'actions : les rendements réels auraient été plus faibles. Les performances passées ne préjugent pas des performances futures."
+      new:
+        title: "Tester une stratégie sur le passé"
+        intro: "Rejouez une stratégie de l'Arena sur n'importe quelle période passée, avec les règles de l'Arena : 100 000 $ par manche, les mêmes frais, rééquilibrages et clôtures. L'agent ne voit jamais un prix postérieur au jour où il négocie."
+      form:
+        horizon: "Durée des manches"
+        horizon_hint: "Les manches s'enchaînent : chacune repart de 100 000 $."
+        starts_on: "Date de début"
+        ends_on: "Date de fin"
+        submit: "Lancer le backtest"
+      index:
+        title: "Mes backtests"
+        new: "Nouveau backtest"
+        empty: "Vous n'avez encore lancé aucun backtest."
+        strategy: "Stratégie"
+        window: "Période"
+        final_value: "Ce que sont devenus 100 000 $"
+        status: "Statut"
+        items: "backtests"
+      statuses:
+        queued: "En attente"
+        running: "En cours"
+        succeeded: "Terminé"
+        failed: "Échec"
+      show:
+        title: "Backtest %{strategy}"
+        window: "du %{from} au %{to}"
+        frictionless: "Sans frais"
+        enter_arena: "Inscrire dans l'Arena"
+        rerun: "Relancer avec les prix du jour"
+        failed: "Ce backtest a échoué. Réessayez, ou choisissez une autre période."
+        running: "Backtest en cours…"
+        running_hint: "Une longue période prend quelques minutes. Cette page se met à jour toute seule à la fin."
+        equity: "Ce que sont devenus 100 000 $, manche après manche"
+        prices_through: "Prix jusqu'au %{date}."
+      summary:
+        became: "Ce que sont devenus %{amount}"
+        rounds: "Manches clôturées"
+        win_rate: "%{rate} des manches gagnantes"
+        best_worst: "Meilleure / pire manche"
+        average: "Manche moyenne"
+        fees: "Frais payés sur l'ensemble des manches : %{amount}."
+        skipped:
+          one: "%{count} transaction a été ignorée faute de prix ou pour un prix invraisemblable."
+          other: "%{count} transactions ont été ignorées faute de prix ou pour un prix invraisemblable."
+      rounds:
+        title: "Manches"
+        final_value: "Valeur finale"
+        return: "Rendement"
+        open: "En cours"
+        items: "manches"
+      round:
+        title: "Manche %{position}"
+        back: "← Retour au backtest"
+        previous: "← Manche précédente"
+        next: "Manche suivante →"
+      flash:
+        reopened: "Vous avez déjà lancé ce backtest sur les mêmes prix : le voici."
+        unavailable: "Les backtests ne sont pas encore disponibles sur votre compte."
   screener:
     title: "Screener d'actifs"
     subtitle: "Scannez tous les actifs selon des conditions d'indicateurs."
@@ -1209,6 +1272,11 @@ fr:
 
   activerecord:
     attributes:
+      arena/backtest:
+        starts_on: "Date de début"
+        ends_on: "Date de fin"
+        strategy_key: "Stratégie"
+        horizon: "Durée des manches"
       user:
         password: "Mot de passe"
         password_confirmation: "Confirmation du mot de passe"
@@ -1231,6 +1299,16 @@ fr:
         compare_output: "Métrique de comparaison"
     errors:
       models:
+        arena/backtest:
+          attributes:
+            base:
+              run_in_progress: "un backtest est déjà en cours. Attendez qu'il se termine."
+              daily_limit: "vous pouvez lancer au maximum %{count} backtests en 24 heures."
+              book_never_fills: "les actifs de cette stratégie n'ont jamais assez d'historique pour tenir %{count} positions. Choisissez moins de positions."
+            starts_on:
+              before_history: "est trop ancienne : les actifs de cette stratégie ont assez d'historique à partir du %{date}."
+            ends_on:
+              shorter_than_a_round: "doit laisser au moins une manche complète (%{horizon}) après la date de début."
         user:
           attributes:
             email:

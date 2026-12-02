@@ -1,0 +1,52 @@
+<% set_seo(title: t("arena.backtests.new.title"), description: t("arena.backtests.new.intro"), noindex: true) %>
+
+<div class="container-narrow mt-6">
+  <div class="mb-4">
+    <%= link_to t("arena.backtests.back"), arena_backtests_path, class: "text-sm text-muted" %>
+  </div>
+
+  <h1 class="text-2xl font-bold mb-2"><%= t("arena.backtests.new.title") %></h1>
+  <p class="text-muted mb-6"><%= t("arena.backtests.new.intro") %></p>
+
+  <% if @form.errors.any? %>
+    <div class="alert alert-error mb-4">
+      <ul class="m-0">
+        <% @form.errors.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with url: arena_backtests_path, method: :post, data: { controller: "arena-agent-form" } do |f| %>
+    <%= render "arena/agents/strategy_fields", f: f, form: @form %>
+
+    <div class="mb-4">
+      <%= f.label :horizon, t("arena.backtests.form.horizon"), class: "form-label" %>
+      <%= f.select :horizon, @form.horizon_options, { selected: @form.selected_horizon }, class: "form-select" %>
+      <p class="text-xs text-muted mt-1"><%= t("arena.backtests.form.horizon_hint") %></p>
+    </div>
+
+    <div class="grid grid-2 gap-4 mb-4">
+      <div>
+        <%= f.label :starts_on, t("arena.backtests.form.starts_on"), class: "form-label" %>
+        <%= f.date_field :starts_on, value: @form.starts_on, max: @form.latest, class: "form-input", required: true %>
+      </div>
+      <div>
+        <%= f.label :ends_on, t("arena.backtests.form.ends_on"), class: "form-label" %>
+        <%= f.date_field :ends_on, value: @form.ends_on, max: @form.latest, class: "form-input" %>
+      </div>
+    </div>
+
+    <div class="mb-6">
+      <label class="flex items-center gap-2">
+        <%= check_box_tag "frictionless", "1", @form.frictionless_selected? %>
+        <%= t("arena.agents.form.frictionless") %>
+      </label>
+    </div>
+
+    <p class="text-xs text-muted mb-4"><%= t("arena.backtests.hypothetical") %></p>
+
+    <%= f.submit t("arena.backtests.form.submit"), class: "btn btn-primary" %>
+  <% end %>
+</div>

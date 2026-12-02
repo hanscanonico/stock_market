@@ -1,0 +1,85 @@
+# frozen_string_literal: true
+
+module Arena
+  # Returns the run to show: a new queued one, the user's earlier run of the same settings over the same prices
+  # (which doesn't count against the limits), or an unsaved one carrying its errors.
+  class BacktestCreationService
+    include Callable
+
+    # Lets the result page subscribe to the run's broadcast before a short replay can finish.
+    START_DELAY = 3.seconds
+
+    def initialize(user:, params:)
+      @user = user
+      @params = params
+    end
+
+    def call
+      backtest = build
+      return backtest unless backtest.valid? && window_allowed?(backtest)
+
+      # Serializes a user's submissions, so two tabs cannot both pass the limits.
+      shown = @user.with_lock { earlier_run(backtest) || (within_limits?(backtest) && backtest.save! && backtest) }
+      return backtest unless shown
+
+      BacktestJob.set(wait: START_DELAY).perform_later(backtest) if shown.equal?(backtest)
+      shown
+    end
+
+    private
+
+    def build
+      strategy_key = @params[:strategy_key].to_s
+      config = StrategyRegistry.config_for(strategy_key, @params[:config] || {}, frictionless: @params[:frictionless])
+      backtest = @user.arena_backtests.new(strategy_key: strategy_key, horizon: @params[:horizon].to_s, config: config,
+                                           starts_on: date_param(:starts_on))
+      assign_window_end(backtest)
+      backtest.fingerprint = Backtest.fingerprint_for(**backtest.attributes.symbolize_keys.slice(
+        :strategy_key, :horizon, :config, :starts_on, :ends_on, :data_through
+      ))
+      backtest
+    end
+
+    # The newest bar of the strategy's own universe: a narrow one such as Gold Bug's ends at its own last session.
+    def assign_window_end(backtest)
+      universe = UniverseService.candidates(backtest.agent)
+      newest = universe.newest_price_date
+      requested = date_param(:ends_on)
+      backtest.through_latest = newest.present? && (requested.nil? || requested >= newest)
+      backtest.ends_on = backtest.through_latest ? newest : requested
+      return if backtest.ends_on.nil?
+
+      backtest.data_through = Assets::Value.where(asset_id: universe.select(:id))
+                                           .where(date: (backtest.ends_on - 14)..backtest.ends_on).maximum(:date)
+    end
+
+    def date_param(key)
+      Date.iso8601(@params[key].to_s)
+    rescue Date::Error
+      nil
+    end
+
+    def window_allowed?(backtest)
+      earliest = EarliestBacktestStartService.call(agent: backtest.agent)
+      if earliest.nil?
+        backtest.errors.add(:base, :book_never_fills, count: backtest.agent.strategy.top_n)
+      elsif backtest.starts_on < earliest
+        backtest.errors.add(:starts_on, :before_history, date: I18n.l(earliest))
+      end
+      backtest.errors.empty?
+    end
+
+    def earlier_run(backtest)
+      @user.arena_backtests.reusable.where(fingerprint: backtest.fingerprint).order(:created_at).last
+    end
+
+    def within_limits?(backtest)
+      if @user.arena_backtests.in_progress.exists?
+        backtest.errors.add(:base, :run_in_progress)
+      elsif @user.arena_backtests.created_since(24.hours.ago).count >= Backtest::RUNS_PER_DAY
+        backtest.errors.add(:base, :daily_limit, count: Backtest::RUNS_PER_DAY)
+      end
+      backtest.errors.empty?
+    end
+  end
+end

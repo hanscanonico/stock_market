@@ -108,12 +108,36 @@ module Arena
       REGISTRY.reject { |_key, entry| entry.house_only }
     end
 
+    def self.replayable?(key)
+      user_selectable.key?(key.to_s.to_sym)
+    end
+
+    # A config without what is stamped rather than chosen.
+    def self.tunable_settings(config)
+      config.except("frictionless", "universe_category")
+    end
+
     def self.claude_keys
       REGISTRY.select { |_key, entry| entry.klass <= Arena::Strategies::Claude }.keys.map(&:to_s)
     end
 
     def self.fetch(key)
       REGISTRY.fetch(key.to_sym)
+    end
+
+    # Submitted params clamped to the entry's bounds. universe_category is stamped, not user-tunable, so
+    # UniverseService narrows the universe for niche strategies (e.g. goldbug).
+    def self.config_for(key, submitted, frictionless: false)
+      return {} unless keys.include?(key.to_s)
+
+      entry = fetch(key)
+      config = entry.params.to_h do |param, bounds|
+        raw = submitted[param.to_s] || submitted[param]
+        [param.to_s, (raw.presence || bounds[:default]).to_i.clamp(bounds[:min], bounds[:max])]
+      end
+      config["frictionless"] = ActiveModel::Type::Boolean.new.cast(frictionless) || false
+      config["universe_category"] = entry.universe_category if entry.universe_category
+      config
     end
 
     def self.build(agent)

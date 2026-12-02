@@ -3,7 +3,8 @@
 module Funnel
   # The one way to record a funnel event; docs/adr/0008-funnel-events.md explains the consent gate.
   class TrackService
-    EVENTS = %i[signed_up email_confirmed activated paywall_viewed checkout_started subscription_started].freeze
+    EVENTS = %i[signed_up email_confirmed activated paywall_viewed checkout_started subscription_started
+                backtest_completed].freeze
 
     def self.call(...)
       new(...).call

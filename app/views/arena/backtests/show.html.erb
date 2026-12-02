@@ -1,0 +1,64 @@
+<% set_seo(title: t("arena.backtests.show.title", strategy: @page.strategy_label), description: t("arena.backtests.new.intro"), noindex: true) %>
+<%= turbo_stream_from @page.backtest if @page.running? %>
+
+<div class="container mt-6">
+  <div class="mb-4">
+    <%= link_to t("arena.backtests.back"), arena_backtests_path, class: "text-sm text-muted" %>
+  </div>
+
+  <div class="flex flex-between flex-wrap gap-4 mb-4">
+    <div>
+      <h1 class="text-2xl font-bold"><%= t("arena.backtests.show.title", strategy: @page.strategy_label) %></h1>
+      <p class="text-muted mt-1">
+        <span class="badge badge-info"><%= t("arena.horizons.#{@page.backtest.horizon}") %></span>
+        <%= t("arena.backtests.show.window", from: l(@page.starts_on, format: :long), to: l(@page.ends_on, format: :long)) %>
+      </p>
+      <p class="text-sm text-muted mt-1">
+        <% @page.setting_rows.each do |label, value| %>
+          <span class="mr-3"><%= label %>: <strong><%= value %></strong></span>
+        <% end %>
+        <% if @page.frictionless? %><span class="badge badge-warning"><%= t("arena.backtests.show.frictionless") %></span><% end %>
+      </p>
+    </div>
+    <div class="flex gap-2 flex-wrap items-start">
+      <% if @page.enter_arena_params %>
+        <%= link_to t("arena.backtests.show.enter_arena"), new_arena_agent_path(@page.enter_arena_params), class: "btn btn-primary btn-sm" %>
+      <% end %>
+      <% if @page.rerun_params %>
+        <%= button_to t("arena.backtests.show.rerun"), arena_backtests_path, params: @page.rerun_params, class: "btn btn-secondary btn-sm" %>
+      <% end %>
+    </div>
+  </div>
+
+  <p class="text-sm text-muted mb-6"><%= t("arena.backtests.hypothetical") %></p>
+
+  <% if @page.failed? %>
+    <div class="alert alert-error"><%= t("arena.backtests.show.failed") %></div>
+  <% elsif @page.running? %>
+    <div class="card p-6 flex items-center gap-4" role="status">
+      <span class="spinner"></span>
+      <div>
+        <div class="font-semibold"><%= t("arena.backtests.show.running") %></div>
+        <div class="text-sm text-muted"><%= t("arena.backtests.show.running_hint") %></div>
+      </div>
+    </div>
+  <% else %>
+    <%= render "arena/backtests/summary", page: @page %>
+
+    <div class="card p-4 mb-6">
+      <h2 class="text-lg font-semibold mb-3"><%= t("arena.backtests.show.equity") %></h2>
+      <div class="chart-container"
+           data-controller="stock-chart"
+           data-stock-chart-data-value="<%= @page.chart_data.to_json %>"
+           data-stock-chart-type-value="line"
+           data-stock-chart-options-value="<%= @page.chart_options.to_json %>">
+        <div class="chart-body">
+          <canvas data-stock-chart-target="canvas" aria-label="<%= t("arena.backtests.show.equity") %>"></canvas>
+        </div>
+      </div>
+      <p class="text-xs text-muted mt-2"><%= t("arena.backtests.show.prices_through", date: l(@page.data_through, format: :long)) %></p>
+    </div>
+
+    <%= render "arena/backtests/rounds", page: @page %>
+  <% end %>
+</div>

@@ -1,0 +1,57 @@
+# frozen_string_literal: true
+
+module Arena
+  # The strategy fields are the agent form's, so a backtest can become an agent with the same settings.
+  class BacktestForm
+    DEFAULT_YEARS = 10
+
+    delegate :strategy_options, :horizon_options, :selected_strategy_key, :strategies_with_params,
+             :frictionless_selected?, to: :@strategy_fields
+
+    def self.build(params:, viewer:, backtest: nil)
+      new(params: params, viewer: viewer, backtest: backtest)
+    end
+
+    def initialize(params:, viewer:, backtest:)
+      @params = params
+      @backtest = backtest || Arena::Backtest.new
+      @latest = Asset.newest_price_date || Date.current
+      @prefill = prefill_agent(params[:agent], viewer)
+      @strategy_fields = AgentForm.build(params: params.to_h.symbolize_keys.merge(prefill_params))
+    end
+
+    attr_reader :backtest, :latest
+
+    def errors
+      @backtest.errors.full_messages
+    end
+
+    def selected_horizon
+      horizon = @params[:horizon].presence || @prefill&.horizon
+      Agent::HORIZONS.include?(horizon) ? horizon : "week"
+    end
+
+    def starts_on
+      @params[:starts_on].presence || (latest << (12 * DEFAULT_YEARS)).iso8601
+    end
+
+    def ends_on
+      @params[:ends_on].presence || latest.iso8601
+    end
+
+    private
+
+    # An agent the viewer may see, whose strategy can be replayed; its continuous horizon falls back to weekly.
+    def prefill_agent(slug, viewer)
+      agent = slug.presence && Agent.where("public = TRUE OR user_id = ?", viewer&.id).find_by(slug: slug)
+      agent if agent && StrategyRegistry.replayable?(agent.strategy_key)
+    end
+
+    def prefill_params
+      return {} unless @prefill
+
+      { strategy_key: @prefill.strategy_key, config: StrategyRegistry.tunable_settings(@prefill.config),
+        frictionless: @prefill.config["frictionless"] }
+    end
+  end
+end

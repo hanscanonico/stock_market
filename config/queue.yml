@@ -1,5 +1,5 @@
-# Pool 1 serves critical alone so bulk lanes can never hold its thread; two processes bound memory
-# and Postgres connections. Lanes: docs/adr/0001-market-data-freshness.md.
+# Pool 1 serves critical alone so bulk lanes can never hold its thread; backtests get a pool of their own so a
+# 20-minute replay never holds a bulk thread. Lanes: docs/adr/0001-market-data-freshness.md, 0013 for backtests.
 default: &default
   dispatchers:
     - polling_interval: 1
@@ -13,6 +13,10 @@ default: &default
       threads: <%= ENV.fetch("IMPORT_CONCURRENCY", 2) %>
       processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
       polling_interval: 0.5
+    - queues: [backtests]
+      threads: 1
+      processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
+      polling_interval: 1
 
 development:
   dispatchers:

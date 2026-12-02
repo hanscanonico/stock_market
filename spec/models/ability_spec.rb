@@ -4,6 +4,23 @@ require "rails_helper"
 require "cancan/matchers"
 
 RSpec.describe Ability, type: :model do
+  describe "backtest permissions" do
+    let(:user) { create(:user) }
+
+    it "lets a signed-in user, free plan included, run backtests once the feature is on for them" do
+      Flipper.enable_actor(:arena_backtests, user)
+
+      expect(described_class.new(user)).to be_able_to(:create, Arena::Backtest)
+    end
+
+    it "keeps backtests from users the feature is off for, and from guests" do
+      Flipper.enable_actor(:arena_backtests, user)
+
+      expect(described_class.new(create(:user))).not_to be_able_to(:create, Arena::Backtest)
+      expect(described_class.new(nil)).not_to be_able_to(:create, Arena::Backtest)
+    end
+  end
+
   describe "admin permissions" do
     context "when user is admin" do
       let(:admin) { create(:user, role: "admin") }

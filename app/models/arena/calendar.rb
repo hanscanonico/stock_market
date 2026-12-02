@@ -17,6 +17,17 @@ module Arena
       end
     end
 
+    # One horizon's length after +date+: a window shorter than this cannot settle a full round.
+    def one_round_after(horizon, date)
+      case horizon.to_s
+      when "day"   then date + 1
+      when "week"  then date + 7
+      when "month" then date >> 1
+      when "year"  then date >> 12
+      else raise ArgumentError, "no round length for horizon #{horizon}"
+      end
+    end
+
     def period_ended?(horizon, started_on, today)
       case horizon.to_s
       when "continuous" then false # never settles

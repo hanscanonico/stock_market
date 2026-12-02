@@ -1,0 +1,55 @@
+# frozen_string_literal: true
+
+module Arena
+  # Stores a replay's rounds and summary on its backtest. Rerunnable: a re-run job replaces the rounds.
+  class BacktestRecordingService
+    include Callable
+
+    def initialize(backtest:, run:)
+      @backtest = backtest
+      @run = run
+    end
+
+    def call
+      Backtest.transaction do
+        @backtest.rounds.delete_all
+        BacktestRound.insert_all!(round_rows) if @run.rounds.any?
+        @backtest.update!(summary.merge(status: "succeeded", finished_at: Time.current))
+      end
+    end
+
+    private
+
+    def round_rows
+      @run.rounds.each_with_index.map do |round, index|
+        value = round.final_value || round.snapshots.last&.last
+        { arena_backtest_id: @backtest.id, position: index + 1, started_on: round.started_on, ends_on: round.ends_on,
+          status: round.status, starting_cash: round.starting_cash, final_value: value,
+          return_pct: round.return_pct || return_pct(value, round.starting_cash), fees_paid: round.fees_paid,
+          trades_count: round.trades_count, trades: round.trades.map { |trade| trade.to_h.as_json } }
+      end
+    end
+
+    def summary
+      { data_through: @run.data_through, skips: @run.skips, fees_paid: @run.rounds.sum(&:fees_paid) }
+        .merge(equity_summary, round_summary)
+    end
+
+    def equity_summary
+      equity = @run.equity
+      final_value = equity.last&.last
+      { equity: equity.map { |date, value| [date.iso8601, value.round(2).to_f] }, final_value: final_value&.round(2),
+        total_return_pct: return_pct(final_value, Round::STARTING_CASH) }
+    end
+
+    def round_summary
+      returns = @run.settled_rounds.map(&:return_pct)
+      { rounds_count: returns.size, winning_rounds_count: returns.count(&:positive?), best_round_pct: returns.max,
+        worst_round_pct: returns.min, average_round_pct: returns.empty? ? nil : returns.sum / returns.size }
+    end
+
+    def return_pct(value, starting_cash)
+      value && ((value - starting_cash) / starting_cash * 100).round(4)
+    end
+  end
+end

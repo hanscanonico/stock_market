@@ -68,3 +68,6 @@ Consent, however, lived only in the browser's `localStorage`, which the server c
 - Admins' events, and their browser identify, `$set` `$internal_or_test_user: true` (STO-72), the
   person property behind the project's "filter out internal and test users" cohort. Nothing ever
   sets it to false, so test accounts tagged by hand in PostHog stay tagged.
+- **A seventh event, `backtest_completed` (STO-103)**, fires from `Arena::BacktestJob` when a backtest
+  succeeds, with its strategy, horizon, length in years and settled rounds. It measures the feature
+  that is meant to become a Pro tool, not a step of the signup funnel.
