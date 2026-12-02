@@ -20,7 +20,7 @@ module Arena
 
     delegate :status_succeeded?, :finished?, :starts_on, :ends_on, :data_through, :final_value, :total_return_pct,
              :rounds_count, :best_round_pct, :worst_round_pct, :fees_paid, :strategy_label, :frictionless?,
-             to: :@backtest
+             :benchmark_symbol, to: :@backtest
 
     def owner?
       @viewer.present? && @viewer.id == @backtest.user_id
@@ -64,8 +64,34 @@ module Arena
     end
 
     def chart_data
-      { labels: @backtest.equity.map(&:first),
-        datasets: [{ label: strategy_label, data: @backtest.equity.map(&:last), borderWidth: 1.5, pointRadius: 0 }] }
+      datasets = [{ label: strategy_label, data: @backtest.equity.map(&:last), borderWidth: 1.5, pointRadius: 0 }]
+      if benchmark?
+        datasets << { label: benchmark_label, data: @backtest.benchmark.map(&:last), borderWidth: 1, pointRadius: 0,
+                      borderDash: [4, 4] }
+      end
+      { labels: @backtest.equity.map(&:first), datasets: datasets }
+    end
+
+    def benchmark?
+      @backtest.benchmark.any?
+    end
+
+    def benchmark_label
+      I18n.t("arena.backtests.summary.benchmark", symbol: benchmark_symbol)
+    end
+
+    def benchmark_note
+      return if benchmark? || benchmark_symbol.blank?
+
+      I18n.t("arena.backtests.summary.no_benchmark", symbol: benchmark_symbol, date: I18n.l(starts_on, format: :long))
+    end
+
+    def benchmark_final_value
+      @backtest.benchmark.last&.last
+    end
+
+    def benchmark_return_pct
+      Backtest.return_pct(benchmark_final_value)
     end
 
     def chart_options

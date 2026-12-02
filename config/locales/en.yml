@@ -793,6 +793,9 @@ en:
         rounds: "Settled rounds"
         win_rate: "%{rate} of rounds won"
         best_worst: "Best / worst round"
+        benchmark: "%{symbol} buy and hold (no fees)"
+        benchmark_summary: "The same %{amount} bought into %{symbol} on the first day and held, with no fees and counting price changes only, became %{value} (%{return})."
+        no_benchmark: "%{symbol} has no price on %{date}, so this run has no benchmark."
         average: "Average round"
         fees: "Fees paid across all rounds: %{amount}."
         skipped:

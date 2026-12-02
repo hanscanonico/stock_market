@@ -62,3 +62,7 @@ from the live one without anyone noticing.
   and no longer counts as its owner's run in progress.
 - A run starts three seconds after it is queued, so its result page subscribes to the finishing
   broadcast before a short replay can end.
+- Each run is drawn against buy-and-hold of its strategy's benchmark (`StrategyRegistry::Entry#
+  benchmark_symbol`, SPY by default): the stake bought at the first day's close, no fees, price changes
+  only, like the strategy's own valuation. A run that starts before the benchmark's first price says so
+  instead of drawing it.

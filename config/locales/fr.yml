@@ -1065,6 +1065,9 @@ fr:
         rounds: "Manches clôturées"
         win_rate: "%{rate} des manches gagnantes"
         best_worst: "Meilleure / pire manche"
+        benchmark: "%{symbol} acheté et conservé (sans frais)"
+        benchmark_summary: "Les mêmes %{amount} placés dans %{symbol} le premier jour et conservés, sans frais et en ne comptant que l'évolution du prix, sont devenus %{value} (%{return})."
+        no_benchmark: "%{symbol} n'a pas de prix le %{date} : ce backtest n'a donc pas de référence."
         average: "Manche moyenne"
         fees: "Frais payés sur l'ensemble des manches : %{amount}."
         skipped:

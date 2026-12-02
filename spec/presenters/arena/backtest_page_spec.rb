@@ -23,6 +23,33 @@ RSpec.describe Arena::BacktestPage do
     end
   end
 
+  describe "the benchmark" do
+    let(:backtest) do
+      create(:arena_backtest, :succeeded, benchmark_symbol: "SPY",
+                                          benchmark: [["2025-03-03", 100_000.0], ["2025-03-28", 108_000.0]])
+    end
+
+    it "draws buy-and-hold beside the strategy on the same days" do
+      datasets = page_for(backtest).chart_data[:datasets]
+
+      expect(datasets.pluck(:label)).to eq(["Momentum Rider", "SPY buy and hold (no fees)"])
+      expect(datasets.last[:data]).to eq([100_000.0, 108_000.0])
+    end
+
+    it "sums up what the same $100k became held in the benchmark" do
+      expect(page_for(backtest)).to have_attributes(benchmark_final_value: 108_000.0, benchmark_return_pct: 8.0)
+    end
+
+    context "with a benchmark that had no price on the first day" do
+      it "draws the strategy alone and says why" do
+        page = page_for(create(:arena_backtest, :succeeded, benchmark_symbol: "SPY", benchmark: []))
+
+        expect(page.chart_data[:datasets].size).to eq(1)
+        expect(page.benchmark_note).to eq("SPY has no price on March 03, 2025, so this run has no benchmark.")
+      end
+    end
+  end
+
   describe "#rerun_params" do
     let(:backtest) do
       create(:arena_backtest, :succeeded, user: owner, data_through: Date.new(2025, 3, 28), through_latest: true)

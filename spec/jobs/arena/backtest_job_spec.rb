@@ -29,6 +29,30 @@ RSpec.describe Arena::BacktestJob do
     expect(backtest.equity.first).to eq(["2025-03-03", (100_000 - first_day_fees).round(2).to_f])
   end
 
+  it "draws the run against buy-and-hold of SPY over the same days" do
+    spy = create(:etf, symbol: "SPY")
+    create(:stock_value, asset: spy, date: Date.new(2025, 2, 28), base_price: 400)
+    create(:stock_value, asset: spy, date: Date.new(2025, 3, 28), base_price: 440)
+
+    described_class.perform_now(backtest)
+    backtest.reload
+
+    expect(backtest.benchmark_symbol).to eq("SPY")
+    expect(backtest.benchmark.map(&:first)).to eq(backtest.equity.map(&:first))
+    expect(backtest.benchmark.first).to eq(["2025-03-03", 100_000.0])
+    expect(backtest.benchmark.last).to eq(["2025-03-28", 110_000.0])
+  end
+
+  context "with a benchmark that has no price on the first day" do
+    it "keeps its symbol and an empty series" do
+      create(:stock_value, asset: create(:etf, symbol: "SPY"), date: Date.new(2025, 3, 10), base_price: 400)
+
+      described_class.perform_now(backtest)
+
+      expect(backtest.reload).to have_attributes(benchmark_symbol: "SPY", benchmark: [])
+    end
+  end
+
   it "reports the completed run to the funnel" do
     allow(Funnel::TrackService).to receive(:call)
 
