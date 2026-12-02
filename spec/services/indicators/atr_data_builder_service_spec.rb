@@ -38,7 +38,7 @@ RSpec.describe Indicators::AtrDataBuilderService do
       end
 
       it "uses the correct color for period 14" do
-        expect(result.first[:borderColor]).to eq(Indicators::AtrDataBuilderService::COLORS[14])
+        expect(result.first[:borderColor]).to eq("rgb(234, 88, 12)")
       end
     end
 

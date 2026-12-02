@@ -251,7 +251,7 @@ Complex features often combine tools:
 
 **Comment only what the code cannot say:**
 - A non-obvious constraint or invariant (`must exceed FULL_IMPORT_TIMEOUT or the semaphore expires mid-import`)
-- A cross-file coupling (`keep in sync with --color-rsi-* in app-tokens.css`)
+- A cross-file coupling (`keep in sync with cookie_consent_controller.js, which sets this cookie`)
 - A deliberate choice that looks like a bug (`population variance (÷N), not sample — standard for Bollinger Bands`)
 - A domain fact with no home in the code (a formula's source, a provider quirk)
 
@@ -281,7 +281,7 @@ that repo (and vice versa). App-specific styles are never vendored.
 | `03-layout.css` | Layout utilities (containers, grid, flex, spacing) |
 | `04-components.css` | Small reusable UI components (badges, alerts, spinners) |
 | `05-typography.css` | Typography utilities (font sizes, weights, text transforms) |
-| `app-tokens.css` | App-specific tokens: category colors, chart indicator palette (not vendored) |
+| `app-tokens.css` | App-specific tokens: category colors, indicator pane height (not vendored). Indicator line and dot colours are chart data and live in `config/indicators.yml` |
 | `tom-select.min.css` | Upstream Tom Select stylesheet, self-hosted instead of CDN-loaded — never edit; restyle via `tom-select-overrides.css` |
 | `*.css` | Component-specific styles (navbar, assets, admin, etc.) |
 

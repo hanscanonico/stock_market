@@ -5,13 +5,6 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    # Keep in sync with --color-stochastic_rsi-* tokens in app-tokens.css
-    STOCHASTIC_RSI_COLORS = {
-      9 => "rgb(239, 68, 68)",
-      14 => "rgb(14, 165, 233)",
-      21 => "rgb(168, 85, 247)"
-    }.freeze
-
     def initialize(asset_values:, periods:, warmup_values: [])
       @asset_values = asset_values
       @warmup_values = warmup_values
@@ -22,7 +15,7 @@ module Indicators
       @periods.flat_map do |period|
         result = StochasticRsiCalculatorService.call(asset_values: @asset_values, period: period,
                                                      warmup_values: @warmup_values)
-        color = STOCHASTIC_RSI_COLORS.fetch(period, "rgb(128, 128, 128)")
+        color = IndicatorConfig::REGISTRY.fetch(:stochastic_rsi).color_for(period)
         [
           build_dataset_line("StochRSI %K #{period}", color, result[:k], dashed: false),
           build_dataset_line("StochRSI %D #{period}", color, result[:d], dashed: true)

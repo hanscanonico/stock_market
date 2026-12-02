@@ -549,6 +549,16 @@ button.category-pill {
 
 .indicator-chip:not(:has(:checked)) { opacity: 0.55; }
 
+/* --dot-color is set inline from the indicator's palette in config/indicators.yml */
+.indicator-color-dot {
+  display: inline-block;
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 50%;
+  flex-shrink: 0;
+  background-color: var(--dot-color);
+}
+
 .sma-toggles {
   display: flex;
   flex-wrap: wrap;
@@ -558,19 +568,6 @@ button.category-pill {
   cursor: pointer;
   user-select: none;
 }
-
-.sma-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.sma-color-dot--20  { background-color: var(--color-sma-20); }
-.sma-color-dot--50  { background-color: var(--color-sma-50); }
-.sma-color-dot--100 { background-color: var(--color-sma-100); }
-.sma-color-dot--200 { background-color: var(--color-sma-200); }
 
 .ema-toggles {
   display: flex;
@@ -582,19 +579,6 @@ button.category-pill {
   user-select: none;
 }
 
-.ema-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.ema-color-dot--20  { background-color: var(--color-ema-20); }
-.ema-color-dot--50  { background-color: var(--color-ema-50); }
-.ema-color-dot--100 { background-color: var(--color-ema-100); }
-.ema-color-dot--200 { background-color: var(--color-ema-200); }
-
 .rsi-toggles {
   display: flex;
   flex-wrap: wrap;
@@ -604,19 +588,6 @@ button.category-pill {
   cursor: pointer;
   user-select: none;
 }
-
-.rsi-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.rsi-color-dot--9  { background-color: var(--color-rsi-9); }
-.rsi-color-dot--14 { background-color: var(--color-rsi-14); }
-.rsi-color-dot--21 { background-color: var(--color-rsi-21); }
-.rsi-color-dot--25 { background-color: var(--color-rsi-25); }
 
 .macd-toggles {
   display: flex;
@@ -628,464 +599,35 @@ button.category-pill {
   user-select: none;
 }
 
-.macd-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.macd-color-dot--26 { background-color: var(--color-macd-26); }
-
 .bollinger_bands-toggle {
   cursor: pointer;
   user-select: none;
 }
-
-.bollinger_bands-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.bollinger_bands-color-dot--10 { background-color: var(--color-bb-10); }
-.bollinger_bands-color-dot--20 { background-color: var(--color-bb-20); }
-.bollinger_bands-color-dot--50 { background-color: var(--color-bb-50); }
 
 .stochastic-toggle {
   cursor: pointer;
   user-select: none;
 }
 
-.stochastic-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.stochastic-color-dot--5  { background-color: var(--color-stochastic-5); }
-.stochastic-color-dot--9  { background-color: var(--color-stochastic-9); }
-.stochastic-color-dot--14 { background-color: var(--color-stochastic-14); }
-.stochastic-color-dot--21 { background-color: var(--color-stochastic-21); }
-
 .atr-toggle {
   cursor: pointer;
   user-select: none;
 }
-
-.atr-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.atr-color-dot--7  { background-color: var(--color-atr-7); }
-.atr-color-dot--14 { background-color: var(--color-atr-14); }
-.atr-color-dot--21 { background-color: var(--color-atr-21); }
-.atr-color-dot--28 { background-color: var(--color-atr-28); }
 
 .adx-toggle {
   cursor: pointer;
   user-select: none;
 }
 
-.adx-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.adx-color-dot--14 { background-color: var(--color-adx-14); }
-.adx-color-dot--21 { background-color: var(--color-adx-21); }
-.adx-color-dot--28 { background-color: var(--color-adx-28); }
-
 .cci-toggle {
   cursor: pointer;
   user-select: none;
 }
 
-.cci-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.cci-color-dot--14 { background-color: var(--color-cci-14); }
-.cci-color-dot--20 { background-color: var(--color-cci-20); }
-.cci-color-dot--50 { background-color: var(--color-cci-50); }
-
 .mfi-toggle {
   cursor: pointer;
   user-select: none;
 }
-
-.mfi-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.mfi-color-dot--9  { background-color: var(--color-mfi-9); }
-.mfi-color-dot--14 { background-color: var(--color-mfi-14); }
-.mfi-color-dot--21 { background-color: var(--color-mfi-21); }
-
-.williams_r-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.williams_r-color-dot--9  { background-color: var(--color-williams_r-9); }
-.williams_r-color-dot--14 { background-color: var(--color-williams_r-14); }
-.williams_r-color-dot--21 { background-color: var(--color-williams_r-21); }
-.williams_r-color-dot--28 { background-color: var(--color-williams_r-28); }
-
-.aroon-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.aroon-color-dot--14 { background-color: var(--color-aroon-14); }
-.aroon-color-dot--25 { background-color: var(--color-aroon-25); }
-.aroon-color-dot--50 { background-color: var(--color-aroon-50); }
-
-.stochastic_rsi-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.stochastic_rsi-color-dot--9  { background-color: var(--color-stochastic_rsi-9); }
-.stochastic_rsi-color-dot--14 { background-color: var(--color-stochastic_rsi-14); }
-.stochastic_rsi-color-dot--21 { background-color: var(--color-stochastic_rsi-21); }
-
-.donchian_channels-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.donchian_channels-color-dot--10 { background-color: var(--color-donchian_channels-10); }
-.donchian_channels-color-dot--20 { background-color: var(--color-donchian_channels-20); }
-.donchian_channels-color-dot--55 { background-color: var(--color-donchian_channels-55); }
-
-.cmf-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.cmf-color-dot--10 { background-color: var(--color-cmf-10); }
-.cmf-color-dot--20 { background-color: var(--color-cmf-20); }
-.cmf-color-dot--21 { background-color: var(--color-cmf-21); }
-
-.roc-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.roc-color-dot--9  { background-color: var(--color-roc-9); }
-.roc-color-dot--14 { background-color: var(--color-roc-14); }
-.roc-color-dot--25 { background-color: var(--color-roc-25); }
-
-.wma-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.wma-color-dot--20  { background-color: var(--color-wma-20); }
-.wma-color-dot--50  { background-color: var(--color-wma-50); }
-.wma-color-dot--100 { background-color: var(--color-wma-100); }
-.wma-color-dot--200 { background-color: var(--color-wma-200); }
-
-.hma-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.hma-color-dot--20  { background-color: var(--color-hma-20); }
-.hma-color-dot--50  { background-color: var(--color-hma-50); }
-.hma-color-dot--100 { background-color: var(--color-hma-100); }
-.hma-color-dot--200 { background-color: var(--color-hma-200); }
-
-.dema-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.dema-color-dot--20  { background-color: var(--color-dema-20); }
-.dema-color-dot--50  { background-color: var(--color-dema-50); }
-.dema-color-dot--100 { background-color: var(--color-dema-100); }
-.dema-color-dot--200 { background-color: var(--color-dema-200); }
-
-.tema-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.tema-color-dot--20  { background-color: var(--color-tema-20); }
-.tema-color-dot--50  { background-color: var(--color-tema-50); }
-.tema-color-dot--100 { background-color: var(--color-tema-100); }
-.tema-color-dot--200 { background-color: var(--color-tema-200); }
-
-.trix-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.trix-color-dot--9  { background-color: var(--color-trix-9); }
-.trix-color-dot--14 { background-color: var(--color-trix-14); }
-.trix-color-dot--25 { background-color: var(--color-trix-25); }
-
-.ppo-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.ppo-color-dot--26 { background-color: var(--color-ppo-26); }
-
-.dpo-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.dpo-color-dot--10 { background-color: var(--color-dpo-10); }
-.dpo-color-dot--20 { background-color: var(--color-dpo-20); }
-.dpo-color-dot--50 { background-color: var(--color-dpo-50); }
-
-.tsi-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-  background-color: var(--color-tsi);
-}
-
-.ultimate_oscillator-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-  background-color: var(--color-ultimate_oscillator);
-}
-
-.fisher_transform-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.fisher_transform-color-dot--9  { background-color: var(--color-fisher_transform-9); }
-.fisher_transform-color-dot--10 { background-color: var(--color-fisher_transform-10); }
-.fisher_transform-color-dot--14 { background-color: var(--color-fisher_transform-14); }
-
-.adl-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-  background-color: var(--color-adl);
-}
-
-.force_index-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.force_index-color-dot--9  { background-color: var(--color-force_index-9); }
-.force_index-color-dot--13 { background-color: var(--color-force_index-13); }
-.force_index-color-dot--21 { background-color: var(--color-force_index-21); }
-
-.mass_index-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-  background-color: var(--color-mass_index);
-}
-
-.vortex-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.vortex-color-dot--14 { background-color: var(--color-vortex-14); }
-.vortex-color-dot--21 { background-color: var(--color-vortex-21); }
-.vortex-color-dot--28 { background-color: var(--color-vortex-28); }
-
-.klinger-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-  background-color: var(--color-klinger);
-}
-
-.standard_deviation-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.standard_deviation-color-dot--10 { background-color: var(--color-standard_deviation-10); }
-.standard_deviation-color-dot--20 { background-color: var(--color-standard_deviation-20); }
-.standard_deviation-color-dot--50 { background-color: var(--color-standard_deviation-50); }
-
-.chaikin_volatility-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-  background-color: var(--color-chaikin_volatility);
-}
-
-.coppock_curve-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-  background-color: var(--color-coppock_curve);
-}
-
-.heikin_ashi-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-  background-color: var(--color-heikin_ashi);
-}
-
-.pivot_points-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-  background-color: var(--color-pivot_points-p);
-}
-
-.kama-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.kama-color-dot--10 { background-color: var(--color-kama-10); }
-.kama-color-dot--20 { background-color: var(--color-kama-20); }
-.kama-color-dot--30 { background-color: var(--color-kama-30); }
-
-.chande_momentum_oscillator-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.chande_momentum_oscillator-color-dot--9  { background-color: var(--color-chande_momentum_oscillator-9); }
-.chande_momentum_oscillator-color-dot--14 { background-color: var(--color-chande_momentum_oscillator-14); }
-.chande_momentum_oscillator-color-dot--20 { background-color: var(--color-chande_momentum_oscillator-20); }
-
-.choppiness_index-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.choppiness_index-color-dot--14 { background-color: var(--color-choppiness_index-14); }
-.choppiness_index-color-dot--20 { background-color: var(--color-choppiness_index-20); }
-.choppiness_index-color-dot--50 { background-color: var(--color-choppiness_index-50); }
-
-.chaikin_oscillator-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-  background-color: var(--color-chaikin_oscillator);
-}
-
-.elder_ray-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.elder_ray-color-dot--9  { background-color: var(--color-elder_ray-9); }
-.elder_ray-color-dot--13 { background-color: var(--color-elder_ray-13); }
-.elder_ray-color-dot--21 { background-color: var(--color-elder_ray-21); }
 
 .indicator-param-input {
   width: 5rem;
