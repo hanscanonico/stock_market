@@ -36,6 +36,9 @@ Rails.application.routes.draw do
   resources :saved_screeners, only: %i[index create update destroy]
   namespace :arena, path: "alpha-arena" do
     resources :agents, only: %i[index new create destroy]
+    resources :backtests, only: %i[index new create show], param: :token do
+      resources :rounds, only: :show, param: :position, controller: "backtest_rounds"
+    end
   end
 
   # English stays unprefixed, so /en is deliberately not a route.

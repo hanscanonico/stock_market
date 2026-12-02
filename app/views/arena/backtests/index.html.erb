@@ -1,0 +1,42 @@
+<% set_seo(title: t("arena.backtests.index.title"), description: t("arena.backtests.new.intro"), noindex: true) %>
+
+<div class="container mt-6">
+  <div class="flex flex-between items-center mb-6">
+    <h1 class="text-2xl font-bold"><%= t("arena.backtests.index.title") %></h1>
+    <%= link_to t("arena.backtests.index.new"), new_arena_backtest_path, class: "btn btn-primary btn-sm" %>
+  </div>
+
+  <% if @backtests.empty? %>
+    <p class="text-muted"><%= t("arena.backtests.index.empty") %></p>
+  <% else %>
+    <div class="assets-table-container">
+      <table class="assets-table">
+        <thead>
+          <tr>
+            <th><%= t("arena.backtests.index.strategy") %></th>
+            <th><%= t("arena.backtests.form.horizon") %></th>
+            <th><%= t("arena.backtests.index.window") %></th>
+            <th class="text-right"><%= t("arena.backtests.index.final_value") %></th>
+            <th class="text-right"><%= t("arena.backtests.rounds.return") %></th>
+            <th><%= t("arena.backtests.index.status") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @backtests.each do |backtest| %>
+            <tr class="asset-table-row">
+              <td><%= link_to backtest.strategy_label, arena_backtest_path(backtest) %></td>
+              <td><%= t("arena.horizons.#{backtest.horizon}") %></td>
+              <td class="font-mono text-sm"><%= l(backtest.starts_on) %> → <%= l(backtest.ends_on) %></td>
+              <td class="font-mono text-sm text-right"><%= backtest.final_value ? number_to_currency(backtest.final_value) : "—" %></td>
+              <td class="font-mono text-sm text-right <%= arena_return_class(backtest.total_return_pct&.to_f) %>">
+                <%= backtest.total_return_pct ? number_to_percentage(backtest.total_return_pct, precision: 1) : "—" %>
+              </td>
+              <td><span class="badge"><%= t("arena.backtests.statuses.#{backtest.display_status}") %></span></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <%= render "shared/pagination", pagy: @pagy, item_name: t("arena.backtests.index.items"), extra_params: {}, turbo_frame: nil %>
+  <% end %>
+</div>

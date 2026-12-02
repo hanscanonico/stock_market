@@ -1,0 +1,77 @@
+# frozen_string_literal: true
+
+module Arena
+  # One replay of an agent's rules over a past window (docs/adr/0013-arena-backtest-engine.md), viewable by
+  # anyone holding its token. A finished run is never recomputed: it keeps the prices it saw (data_through).
+  class Backtest < ApplicationRecord
+    STATUSES = %w[queued running succeeded failed].freeze
+    RUNS_PER_DAY = 20
+    # A worker killed mid-run (deploy, OOM) leaves its row running: past this, it no longer blocks its owner.
+    STALLED_AFTER = 3.hours
+
+    belongs_to :user
+    has_many :rounds, -> { order(:position) }, class_name: "Arena::BacktestRound", foreign_key: :arena_backtest_id,
+                                               inverse_of: :backtest, dependent: :delete_all
+
+    has_secure_token :token, length: 24
+    enum :status, STATUSES.index_with { |status| status }, prefix: true
+
+    scope :in_progress, -> { where(status: %w[queued running], updated_at: STALLED_AFTER.ago..) }
+    scope :reusable, -> { status_succeeded.or(in_progress) }
+    scope :created_since, ->(time) { where(created_at: time..) }
+
+    validates :strategy_key, inclusion: { in: ->(_) { StrategyRegistry.user_selectable.keys.map(&:to_s) } }
+    validates :horizon, inclusion: { in: Agent::HORIZONS }
+    validates :starts_on, :ends_on, :fingerprint, presence: true
+    validate :window_spans_a_round
+
+    def self.fingerprint_for(strategy_key:, horizon:, config:, starts_on:, ends_on:, data_through:)
+      Digest::SHA256.hexdigest([strategy_key, horizon, config.to_h.sort, starts_on, ends_on, data_through].to_json)
+    end
+
+    def agent
+      Agent.new(strategy_key: strategy_key, horizon: horizon, config: config, public: true)
+    end
+
+    def finished?
+      status_succeeded? || status_failed?
+    end
+
+    def stalled?
+      !finished? && updated_at < STALLED_AFTER.ago
+    end
+
+    def display_status
+      stalled? ? "failed" : status
+    end
+
+    def strategy_label
+      StrategyRegistry.label_for(strategy_key)
+    end
+
+    def settings
+      StrategyRegistry.tunable_settings(config)
+    end
+
+    def frictionless?
+      config["frictionless"].present?
+    end
+
+    def years
+      ((ends_on - starts_on) / 365.25).round(1)
+    end
+
+    def to_param
+      token
+    end
+
+    private
+
+    def window_spans_a_round
+      return if starts_on.blank? || ends_on.blank? || Agent::HORIZONS.exclude?(horizon)
+      return if ends_on >= Calendar.one_round_after(horizon, starts_on)
+
+      errors.add(:ends_on, :shorter_than_a_round, horizon: I18n.t("arena.horizons.#{horizon}"))
+    end
+  end
+end

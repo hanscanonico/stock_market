@@ -44,6 +44,7 @@ class Ability
     can :manage, IndicatorAlert, user_id: user.id
     can :manage, SavedScreener, user_id: user.id
 
+    can :create, Arena::Backtest if Flipper.enabled?(:arena_backtests, user)
     can :create_indicator_alert, :asset if user.pro? || user.indicator_alerts.active.count < FREE_ALERT_LIMIT
     can :create_saved_screener, :asset if user.saved_screeners.count < saved_screener_limit(user)
     can :notify_saved_screener, :asset if user.pro?

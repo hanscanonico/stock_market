@@ -31,7 +31,9 @@ beyond `assets.last_synced_at`. Three consequences followed:
   fan-out, the row-locked daily Arena run) share the bulk pool with each other but
   can never monopolize the single critical thread. Holding at two forked processes
   (each with its own DB connection pool) bounds memory and Postgres connections on
-  the single unmanaged node.
+  the single unmanaged node. Arena backtests (STO-103) later added a third, a
+  one-thread `backtests` pool, so a replay of up to 20 minutes holds neither pool's
+  threads (ADR 0013).
 - **Retries for transient imports** (`AssetSyncJob` concern): retry
   `PriceSources::FetchError` with backoff, up to 3 attempts, surfacing a failure to
   the operator only once retries are exhausted. `PriceSources::NoDataError` is final,

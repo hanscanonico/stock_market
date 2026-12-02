@@ -53,3 +53,12 @@ from the live one without anyone noticing.
   (ADR 0005). `ReplayService` refuses them.
 - Replayed rounds are built without their agent. With `inverse_of` the agent would collect them, and
   saving it would write the replay into the live tables.
+- Backtests run in `Arena::BacktestJob` on a `backtests` lane with a one-thread worker process of its
+  own and a Solid Queue concurrency limit of one run app-wide. A replay holds its thread for up to
+  about 20 minutes, which in the bulk pool would leave imports and the daily Arena one thread. The
+  extra process costs its idle memory, and a run adds about half a gigabyte while it lasts.
+- A worker killed mid-run (a deploy, an OOM) leaves its run `running`: Solid Queue marks the job
+  failed rather than retrying it. After `Arena::Backtest::STALLED_AFTER` such a run reads as failed
+  and no longer counts as its owner's run in progress.
+- A run starts three seconds after it is queued, so its result page subscribes to the finishing
+  broadcast before a short replay can end.

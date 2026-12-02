@@ -18,36 +18,7 @@
                             placeholder: t("arena.agents.form.name_placeholder"), required: true %>
   </div>
 
-  <%# Strategy %>
-  <div class="mb-4">
-    <%= f.label :strategy_key, t("arena.agents.form.strategy"), class: "form-label" %>
-    <%= f.select :strategy_key, form.strategy_options,
-                 { selected: form.selected_strategy_key }, class: "form-select",
-                                                           data: { action: "change->arena-agent-form#strategyChanged",
-                                                                   arena_agent_form_target: "strategySelect" } %>
-  </div>
-
-  <%# Strategy parameters — one group per strategy, toggled client-side %>
-  <fieldset class="mb-4">
-    <legend class="form-label"><%= t("arena.agents.form.params") %></legend>
-    <% form.strategies_with_params.each do |strategy_key, _label, params| %>
-      <div data-arena-agent-form-target="paramGroup" data-strategy="<%= strategy_key %>"
-           <%= "hidden" unless strategy_key == form.selected_strategy_key %>>
-        <% params.each do |param| %>
-          <div class="mb-3">
-            <%= label_tag "config_#{strategy_key}_#{param[:key]}",
-                          t("arena.agents.form.param_labels.#{param[:key]}", default: param[:key].to_s.humanize),
-                          class: "form-label" %>
-            <%= number_field_tag "config[#{param[:key]}]", param[:value],
-                                 id: "config_#{strategy_key}_#{param[:key]}",
-                                 in: param[:min]..param[:max], step: 1, class: "form-input",
-                                 disabled: strategy_key != form.selected_strategy_key,
-                                 data: { arena_agent_form_target: "paramInput" } %>
-          </div>
-        <% end %>
-      </div>
-    <% end %>
-  </fieldset>
+  <%= render "arena/agents/strategy_fields", f: f, form: form %>
 
   <%# Frictionless %>
   <div class="mb-4">

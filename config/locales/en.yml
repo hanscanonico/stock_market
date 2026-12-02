@@ -674,6 +674,7 @@ en:
       fees: "Fees Paid"
       trades: "Trades"
     agent:
+      backtest: "Backtest this agent"
       back: "← Back to leaderboard"
       started: "Started"
       ends: "Ends"
@@ -712,6 +713,7 @@ en:
       body: "Pick a strategy, tune it, and watch it compete — or keep it private to test an idea."
       button: "Create your agent"
       my_agents: "My agents"
+      backtest: "Backtest a strategy"
     agents:
       index:
         title: "My Agents"
@@ -746,6 +748,67 @@ en:
         created_private: "Your agent is live and will start trading momentarily."
         created_public: "Your agent will join the leaderboard on the next daily turn."
         deleted: "Agent deleted."
+    backtests:
+      back: "← My backtests"
+      hypothetical: "Hypothetical backtest: no real trades. It uses only assets still listed today and split-adjusted prices, so real returns would have been lower. Past performance does not predict future returns."
+      new:
+        title: "Backtest a strategy"
+        intro: "Replay an Arena strategy over any past window, with the Arena's own rules: $100k per round, the same fees, rebalancing and settlement. The agent never sees a price after the day it trades."
+      form:
+        horizon: "Round length"
+        horizon_hint: "Rounds are chained: each one starts again with $100k."
+        starts_on: "Start date"
+        ends_on: "End date"
+        submit: "Run backtest"
+      index:
+        title: "My backtests"
+        new: "New backtest"
+        empty: "You haven't run any backtests yet."
+        strategy: "Strategy"
+        window: "Window"
+        final_value: "$100k became"
+        status: "Status"
+        items: "backtests"
+      statuses:
+        queued: "Queued"
+        running: "Running"
+        succeeded: "Done"
+        failed: "Failed"
+      show:
+        title: "%{strategy} backtest"
+        window: "%{from} to %{to}"
+        frictionless: "No fees"
+        enter_arena: "Enter this in the Arena"
+        rerun: "Re-run with today's prices"
+        failed: "This backtest failed. Try again, or pick another window."
+        running: "Running your backtest…"
+        running_hint: "Long windows take a few minutes. This page updates by itself when the run finishes."
+        equity: "What $100k became, round after round"
+        prices_through: "Prices through %{date}."
+      summary:
+        became: "%{amount} became"
+        rounds: "Settled rounds"
+        win_rate: "%{rate} of rounds won"
+        best_worst: "Best / worst round"
+        average: "Average round"
+        fees: "Fees paid across all rounds: %{amount}."
+        skipped:
+          one: "%{count} trade was skipped for a missing or implausible price."
+          other: "%{count} trades were skipped for a missing or implausible price."
+      rounds:
+        title: "Rounds"
+        final_value: "Final value"
+        return: "Return"
+        open: "Open"
+        items: "rounds"
+      round:
+        title: "Round %{position}"
+        back: "← Back to the backtest"
+        previous: "← Previous round"
+        next: "Next round →"
+      flash:
+        reopened: "You already ran this backtest on the same prices, so here it is."
+        unavailable: "Backtests aren't available on your account yet."
   screener:
     title: "Asset Screener"
     subtitle: "Scan all assets for indicator conditions."
@@ -1193,6 +1256,11 @@ en:
 
   activerecord:
     attributes:
+      arena/backtest:
+        starts_on: "Start date"
+        ends_on: "End date"
+        strategy_key: "Strategy"
+        horizon: "Round length"
       user:
         password: "Password"
         password_confirmation: "Password confirmation"
@@ -1215,6 +1283,16 @@ en:
         compare_output: "Comparison metric"
     errors:
       models:
+        arena/backtest:
+          attributes:
+            base:
+              run_in_progress: "you already have a backtest running. Wait for it to finish."
+              daily_limit: "you can run at most %{count} backtests in 24 hours."
+              book_never_fills: "this strategy's assets never have enough history to hold %{count} positions. Pick fewer holdings."
+            starts_on:
+              before_history: "is too early: this strategy's assets have enough history from %{date}."
+            ends_on:
+              shorter_than_a_round: "must leave at least one full round (%{horizon}) after the start date."
         indicator_alert:
           attributes:
             indicator_kind:

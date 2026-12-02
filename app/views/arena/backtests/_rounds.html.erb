@@ -1,0 +1,34 @@
+<h2 class="text-lg font-semibold mb-3" id="rounds"><%= t("arena.backtests.rounds.title") %></h2>
+<div class="assets-table-container">
+  <table class="assets-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th><%= t("arena.agent.started") %></th>
+        <th><%= t("arena.agent.ends") %></th>
+        <th class="text-right"><%= t("arena.backtests.rounds.final_value") %></th>
+        <th class="text-right"><%= t("arena.backtests.rounds.return") %></th>
+        <th class="text-right"><%= t("arena.table.trades") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.rounds.each do |round| %>
+        <tr class="asset-table-row">
+          <td class="font-mono text-sm"><%= link_to round.position, arena_backtest_round_path(page.backtest, round) %></td>
+          <td class="font-mono text-sm"><%= l(round.started_on) %></td>
+          <td class="font-mono text-sm">
+            <%= round.ends_on ? l(round.ends_on) : "—" %>
+            <% unless round.status_settled? %><span class="badge badge-warning"><%= t("arena.backtests.rounds.open") %></span><% end %>
+          </td>
+          <td class="font-mono text-sm text-right"><%= number_to_currency(round.final_value) %></td>
+          <td class="font-mono text-sm text-right <%= arena_return_class(round.return_pct&.to_f) %>"><%= number_to_percentage(round.return_pct, precision: 2) %></td>
+          <td class="font-mono text-sm text-right"><%= round.trades_count %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<% if page.rounds_pagy %>
+  <%= render "shared/pagination", pagy: page.rounds_pagy, item_name: t("arena.backtests.rounds.items"),
+                                  extra_params: {}, turbo_frame: nil %>
+<% end %>

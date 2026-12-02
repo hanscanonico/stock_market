@@ -15,6 +15,9 @@
       <% end %>
       <p class="text-muted text-sm mt-2"><%= t("arena.hypothetical") %></p>
     </div>
+    <% if @agent_page.can_backtest? %>
+      <%= link_to t("arena.agent.backtest"), new_arena_backtest_path(agent: @agent_page.agent.slug), class: "btn btn-secondary btn-sm" %>
+    <% end %>
   </div>
 
   <% if @agent_page.round %>

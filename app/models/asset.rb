@@ -96,6 +96,11 @@ class Asset < ApplicationRecord
       pluck(:symbol, Arel.sql(newest_bar_date)).to_h
     end
 
+    # From the price cache rather than a scan of asset_values, which has no index on date.
+    def newest_price_date
+      maximum(:current_price_date)
+    end
+
     def find_by_symbol(sym)
       find_by(symbol: sym)
     end

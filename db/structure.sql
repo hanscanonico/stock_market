@@ -71,6 +71,101 @@ ALTER SEQUENCE public.arena_agents_id_seq OWNED BY public.arena_agents.id;
 
 
 --
+-- Name: arena_backtest_rounds; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.arena_backtest_rounds (
+    id bigint NOT NULL,
+    arena_backtest_id bigint NOT NULL,
+    "position" integer NOT NULL,
+    started_on date NOT NULL,
+    ends_on date,
+    status character varying NOT NULL,
+    starting_cash numeric(18,2) NOT NULL,
+    final_value numeric(18,2),
+    return_pct numeric(12,4),
+    fees_paid numeric(18,2) NOT NULL,
+    trades_count integer NOT NULL,
+    trades jsonb DEFAULT '[]'::jsonb NOT NULL
+);
+
+
+--
+-- Name: arena_backtest_rounds_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.arena_backtest_rounds_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: arena_backtest_rounds_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.arena_backtest_rounds_id_seq OWNED BY public.arena_backtest_rounds.id;
+
+
+--
+-- Name: arena_backtests; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.arena_backtests (
+    id bigint NOT NULL,
+    user_id bigint NOT NULL,
+    token character varying NOT NULL,
+    fingerprint character varying NOT NULL,
+    strategy_key character varying NOT NULL,
+    horizon character varying NOT NULL,
+    config jsonb DEFAULT '{}'::jsonb NOT NULL,
+    starts_on date NOT NULL,
+    ends_on date NOT NULL,
+    data_through date,
+    through_latest boolean DEFAULT false NOT NULL,
+    status character varying DEFAULT 'queued'::character varying NOT NULL,
+    final_value numeric,
+    total_return_pct numeric,
+    rounds_count integer,
+    winning_rounds_count integer,
+    best_round_pct numeric,
+    worst_round_pct numeric,
+    average_round_pct numeric,
+    fees_paid numeric,
+    equity jsonb DEFAULT '[]'::jsonb NOT NULL,
+    benchmark_symbol character varying,
+    benchmark jsonb DEFAULT '[]'::jsonb NOT NULL,
+    skips jsonb DEFAULT '{}'::jsonb NOT NULL,
+    error text,
+    started_at timestamp(6) without time zone,
+    finished_at timestamp(6) without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: arena_backtests_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.arena_backtests_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: arena_backtests_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.arena_backtests_id_seq OWNED BY public.arena_backtests.id;
+
+
+--
 -- Name: arena_decisions; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1240,6 +1335,20 @@ ALTER TABLE ONLY public.arena_agents ALTER COLUMN id SET DEFAULT nextval('public
 
 
 --
+-- Name: arena_backtest_rounds id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_backtest_rounds ALTER COLUMN id SET DEFAULT nextval('public.arena_backtest_rounds_id_seq'::regclass);
+
+
+--
+-- Name: arena_backtests id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_backtests ALTER COLUMN id SET DEFAULT nextval('public.arena_backtests_id_seq'::regclass);
+
+
+--
 -- Name: arena_decisions id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1477,6 +1586,22 @@ ALTER TABLE ONLY public.ar_internal_metadata
 
 ALTER TABLE ONLY public.arena_agents
     ADD CONSTRAINT arena_agents_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: arena_backtest_rounds arena_backtest_rounds_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_backtest_rounds
+    ADD CONSTRAINT arena_backtest_rounds_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: arena_backtests arena_backtests_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_backtests
+    ADD CONSTRAINT arena_backtests_pkey PRIMARY KEY (id);
 
 
 --
@@ -1769,6 +1894,41 @@ CREATE UNIQUE INDEX index_arena_agents_on_slug ON public.arena_agents USING btre
 --
 
 CREATE INDEX index_arena_agents_on_user_id ON public.arena_agents USING btree (user_id);
+
+
+--
+-- Name: index_arena_backtest_rounds_on_arena_backtest_id_and_position; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_arena_backtest_rounds_on_arena_backtest_id_and_position ON public.arena_backtest_rounds USING btree (arena_backtest_id, "position");
+
+
+--
+-- Name: index_arena_backtests_on_token; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_arena_backtests_on_token ON public.arena_backtests USING btree (token);
+
+
+--
+-- Name: index_arena_backtests_on_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_backtests_on_user_id ON public.arena_backtests USING btree (user_id);
+
+
+--
+-- Name: index_arena_backtests_on_user_id_and_created_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_backtests_on_user_id_and_created_at ON public.arena_backtests USING btree (user_id, created_at);
+
+
+--
+-- Name: index_arena_backtests_on_user_id_and_fingerprint; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_backtests_on_user_id_and_fingerprint ON public.arena_backtests USING btree (user_id, fingerprint);
 
 
 --
@@ -2247,6 +2407,14 @@ ALTER TABLE ONLY public.asset_values
 
 
 --
+-- Name: arena_backtest_rounds fk_rails_331a38765f; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_backtest_rounds
+    ADD CONSTRAINT fk_rails_331a38765f FOREIGN KEY (arena_backtest_id) REFERENCES public.arena_backtests(id) ON DELETE CASCADE;
+
+
+--
 -- Name: screener_usages fk_rails_48fdb09c11; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2359,6 +2527,14 @@ ALTER TABLE ONLY public.saved_screeners
 
 
 --
+-- Name: arena_backtests fk_rails_c81649cff9; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_backtests
+    ADD CONSTRAINT fk_rails_c81649cff9 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
 -- Name: indicator_alerts fk_rails_cbfc4c057b; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2397,6 +2573,8 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261202000001'),
+('20261202000000'),
 ('20261129120000'),
 ('20261129000000'),
 ('20261121000000'),
