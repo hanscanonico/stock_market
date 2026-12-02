@@ -23,7 +23,7 @@ module Arena
 
         assets = (to_sell.map(&:asset) + to_buy).uniq(&:id)
         @prices = ExecutionPricesService.call(asset_ids: assets.map(&:id), on: @on)
-        @rates = Currencies::ConverterService.rates_to("USD", assets.map(&:currency_or_usd).uniq)
+        @rates = Currencies::ConverterService.rates_to("USD", assets.map(&:currency_or_usd).uniq, on: @on)
 
         sell(to_sell)
         buy(to_buy)

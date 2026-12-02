@@ -90,8 +90,9 @@ RSpec.describe Arena::AgentPage do
         agent = create(:arena_agent)
         stock = create(:stock, symbol: "AIR.PA", currency: "EUR")
         create(:stock_value, asset: stock, date: Date.current, base_price: 120)
-        create(:asset, symbol: "EURUSD=X", currency: "USD", current_price: 1.2,
-                       assetable: build(:assets_foreign_exchange, base_currency: "EUR", quote_currency: "USD"))
+        pair = create(:asset, symbol: "EURUSD=X", currency: "USD",
+                              assetable: build(:assets_foreign_exchange, base_currency: "EUR", quote_currency: "USD"))
+        create(:stock_value, asset: pair, date: Date.current, open: 1.2, high: 1.2, low: 1.2, close: 1.2)
         round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
         create(:arena_position, round: round, asset: stock, shares: 10, entry_price: 100, entry_usd_price: 110)
         create(:arena_trade, round: round, asset: stock, shares: 10, price: 100, fee: 0.55, cash_delta: -1100.55)

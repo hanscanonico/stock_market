@@ -28,7 +28,7 @@ open-then-book gap.
   snapshot — inside `round.with_lock { ... }`. The row lock serializes any
   concurrent rebalance of the same round; the surrounding transaction makes the
   move all-or-nothing. Every service called under the lock reads from the local
-  DB (scoring, execution prices, FX spot rates), so no external I/O is held.
+  DB (scoring, execution prices, FX rates as of the trade date), so no external I/O is held.
   Claude agents keep this by deciding in a pre-pass; see ADR 0005.
 - **Atomic settlement.** `RoundSettlementService` wraps `settle!` and its closing
   snapshot in `round.with_lock`, so a crash can't leave a settled round without

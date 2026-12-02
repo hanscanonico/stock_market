@@ -35,7 +35,7 @@ module Arena
       @positions ||= begin
         open = @round.positions.status_open.includes(:asset).to_a
         prices = Arena::LatestPricesService.call(asset_ids: open.map(&:asset_id), on: @latest)
-        rates = Arena::ValuationService.usd_rates(open)
+        rates = Arena::ValuationService.usd_rates(open, on: @latest)
         fees = buy_fees(open.map(&:asset_id))
         open.map do |pos|
           close = prices[pos.asset_id]
