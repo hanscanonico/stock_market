@@ -79,7 +79,7 @@ GEM
       public_suffix (>= 2.0.2, < 7.0)
     anonymous_loader (0.1.5)
       version_gem (~> 1.1, >= 1.1.17)
-    anthropic (2.13.0)
+    anthropic (2.14.0)
       base64 (~> 0.1)
       connection_pool (>= 2, < 4)
       opentelemetry-api (>= 1.2.4, < 2)
@@ -176,14 +176,16 @@ GEM
     ffi (1.17.4-x86_64-darwin)
     ffi (1.17.4-x86_64-linux-gnu)
     ffi (1.17.4-x86_64-linux-musl)
-    flipper (1.4.2)
+    flipper (1.5.0)
       concurrent-ruby (< 2)
-    flipper-active_record (1.4.2)
+      logger (< 2)
+      pstore (< 1)
+    flipper-active_record (1.5.0)
       activerecord (>= 4.2, < 9)
-      flipper (~> 1.4.2)
-    flipper-ui (1.4.2)
+      flipper (~> 1.5.0)
+    flipper-ui (1.5.0)
       erubi (>= 1.0.0, < 2.0.0)
-      flipper (~> 1.4.2)
+      flipper (~> 1.5.0)
       rack (>= 1.4, < 4)
       rack-protection (>= 1.5.3, < 5.0.0)
       rack-session (>= 1.0.2, < 3.0.0)
@@ -214,7 +216,7 @@ GEM
     jbuilder (2.15.1)
       actionview (>= 7.0.0)
       activesupport (>= 7.0.0)
-    json (3.1.0)
+    json (3.2.0)
     jwt (3.3.0)
       base64
     language_server-protocol (3.17.0.6)
@@ -303,7 +305,7 @@ GEM
     opentelemetry-api (1.11.1)
       logger
     orm_adapter (0.5.0)
-    pagy (43.8.5)
+    pagy (43.8.8)
       json
       uri
       yaml
@@ -337,8 +339,9 @@ GEM
       pry (>= 0.13, < 0.17)
     pry-rails (0.3.11)
       pry (>= 0.13.0)
+    pstore (0.3.0)
     public_suffix (6.0.2)
-    puma (8.1.2)
+    puma (8.1.3)
       nio4r (~> 2.0)
     raabro (1.5.0)
     racc (1.8.1)
@@ -404,7 +407,7 @@ GEM
     regexp_parser (2.11.3)
     reline (0.7.0)
       io-console (~> 0.5)
-    resend (1.20.0)
+    resend (1.22.0)
       base64
       httparty (>= 0.22.0)
     responders (3.2.0)
@@ -577,7 +580,7 @@ DEPENDENCIES
   factory_bot_rails
   faker
   flipper (~> 1.4)
-  flipper-active_record (~> 1.4)
+  flipper-active_record (~> 1.5)
   flipper-ui (~> 1.4)
   importmap-rails
   jbuilder
@@ -594,7 +597,7 @@ DEPENDENCIES
   rack-attack
   rails (~> 8.1.4)
   rails-controller-testing
-  resend (~> 1.20)
+  resend (~> 1.22)
   rspec-rails
   rubocop-rails-omakase
   ruby-lsp

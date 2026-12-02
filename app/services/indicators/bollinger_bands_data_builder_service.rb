@@ -5,12 +5,6 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    BB_COLORS = {
-      10 => "rgb(20, 184, 166)",
-      20 => "rgb(245, 158, 11)",
-      50 => "rgb(139, 92, 246)"
-    }.freeze
-
     def initialize(asset_values:, periods:, warmup_values: [])
       @asset_values = asset_values
       @warmup_values = warmup_values
@@ -28,7 +22,7 @@ module Indicators
     private
 
     def build_band_datasets(period, bands)
-      color = BB_COLORS.fetch(period)
+      color = IndicatorConfig::REGISTRY.fetch(:bollinger_bands).color_for(period)
 
       [
         build_bb_dataset("BB Upper #{period}", bands[:upper], color, dashed: true),

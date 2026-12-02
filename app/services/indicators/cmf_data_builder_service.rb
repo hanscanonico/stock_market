@@ -2,17 +2,10 @@
 
 module Indicators
   class CmfDataBuilderService < PeriodBuilderBaseService
-    # Keep in sync with --color-cmf-* tokens in app-tokens.css
-    COLORS = {
-      10 => "rgb(239, 68, 68)",
-      20 => "rgb(14, 165, 233)",
-      21 => "rgb(168, 85, 247)"
-    }.freeze
-
     private
 
     def calculator_class = CmfCalculatorService
-    def colors           = COLORS
+    def kind             = :cmf
     def label_prefix     = "CMF"
     def pane             = "cmf"
   end

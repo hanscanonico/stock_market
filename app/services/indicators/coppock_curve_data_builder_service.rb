@@ -5,7 +5,6 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    # Keep in sync with --color-coppock_curve token in app-tokens.css
     CC_COLOR = "rgb(20, 184, 166)"
 
     def initialize(asset_values:, warmup_values: [])

@@ -5,7 +5,6 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    # Keep in sync with --color-heikin_ashi token in app-tokens.css
     HA_COLOR = "rgb(59, 130, 246)"
 
     def initialize(asset_values:, warmup_values: [])

@@ -33,7 +33,7 @@ RSpec.describe Indicators::RsiDataBuilderService do
       it "sets the correct color for the period" do
         result = described_class.call(asset_values: asset_values, periods: [14])
 
-        expect(result.first[:borderColor]).to eq(Indicators::RsiDataBuilderService::COLORS[14])
+        expect(result.first[:borderColor]).to eq("rgb(14, 165, 233)")
       end
 
       it "returns data array matching input length" do

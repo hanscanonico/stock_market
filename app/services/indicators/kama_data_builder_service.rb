@@ -2,17 +2,10 @@
 
 module Indicators
   class KamaDataBuilderService < PeriodBuilderBaseService
-    # Keep in sync with --color-kama-* tokens in app-tokens.css
-    COLORS = {
-      10 => "rgb(253, 186, 116)",
-      20 => "rgb(251, 146, 60)",
-      30 => "rgb(234, 88, 12)"
-    }.freeze
-
     private
 
     def calculator_class = KamaCalculatorService
-    def colors           = COLORS
+    def kind             = :kama
     def label_prefix     = "KAMA"
   end
 end
