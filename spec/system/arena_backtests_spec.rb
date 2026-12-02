@@ -16,6 +16,7 @@ RSpec.describe "Alpha Arena — backtests", type: :system do
         { open: close, close: close }
       end
     end
+    seed_asset_values(create(:etf, symbol: "SPY"), dates) { |_date, i| { open: 400 + i, close: 400 + i } }
   end
 
   def run_backtest
@@ -40,6 +41,7 @@ RSpec.describe "Alpha Arena — backtests", type: :system do
     expect(page).to have_content("$100,000 became")
     expect(page).to have_content(I18n.t("arena.backtests.hypothetical"))
     expect(page).to have_content("Prices through March 28, 2025")
+    expect(page).to have_content("bought into SPY on the first day and held, with no fees")
     expect(page).to have_css("table.assets-table tbody tr", count: 4)
 
     click_link "1"

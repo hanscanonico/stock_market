@@ -1,6 +1,6 @@
 <div class="grid grid-4 gap-4 mb-4">
   <div class="card p-4">
-    <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.backtests.summary.became", amount: number_to_currency(Arena::Round::STARTING_CASH, precision: 0)) %></div>
+    <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.backtests.summary.became", amount: number_to_currency(Arena::Backtest::STAKE, precision: 0)) %></div>
     <div class="font-mono font-semibold text-lg"><%= number_to_currency(page.final_value) %></div>
     <div class="font-mono text-sm <%= arena_return_class(page.total_return_pct&.to_f) %>"><%= number_to_percentage(page.total_return_pct, precision: 1) %></div>
   </div>
@@ -34,3 +34,13 @@
     <%= t("arena.backtests.summary.skipped", count: page.skipped_trades) %>
   <% end %>
 </p>
+<% if page.benchmark? %>
+  <p class="text-sm mb-6">
+    <%= t("arena.backtests.summary.benchmark_summary", amount: number_to_currency(Arena::Backtest::STAKE, precision: 0),
+                                                        symbol: page.benchmark_symbol,
+                                                        value: number_to_currency(page.benchmark_final_value),
+                                                        return: number_to_percentage(page.benchmark_return_pct, precision: 1)) %>
+  </p>
+<% elsif page.benchmark_note %>
+  <p class="text-sm text-muted mb-6"><%= page.benchmark_note %></p>
+<% end %>

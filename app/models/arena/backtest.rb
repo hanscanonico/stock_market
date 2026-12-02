@@ -25,6 +25,12 @@ module Arena
     validates :starts_on, :ends_on, :fingerprint, presence: true
     validate :window_spans_a_round
 
+    STAKE = Round::STARTING_CASH
+
+    def self.return_pct(value, stake = STAKE)
+      value && ((value - stake) / stake * 100).round(4)
+    end
+
     def self.fingerprint_for(strategy_key:, horizon:, config:, starts_on:, ends_on:, data_through:)
       Digest::SHA256.hexdigest([strategy_key, horizon, config.to_h.sort, starts_on, ends_on, data_through].to_json)
     end

@@ -25,31 +25,37 @@ module Arena
         value = round.final_value || round.snapshots.last&.last
         { arena_backtest_id: @backtest.id, position: index + 1, started_on: round.started_on, ends_on: round.ends_on,
           status: round.status, starting_cash: round.starting_cash, final_value: value,
-          return_pct: round.return_pct || return_pct(value, round.starting_cash), fees_paid: round.fees_paid,
+          return_pct: round.return_pct || Backtest.return_pct(value, round.starting_cash), fees_paid: round.fees_paid,
           trades_count: round.trades_count, trades: round.trades.map { |trade| trade.to_h.as_json } }
       end
     end
 
     def summary
       { data_through: @run.data_through, skips: @run.skips, fees_paid: @run.rounds.sum(&:fees_paid) }
-        .merge(equity_summary, round_summary)
+        .merge(equity_summary, round_summary, benchmark_summary)
+    end
+
+    def benchmark_summary
+      symbol = BenchmarkSeriesService.symbol_for(@backtest.agent)
+      series = BenchmarkSeriesService.call(symbol: symbol, dates: @run.equity.map(&:first))
+      { benchmark_symbol: symbol, benchmark: series_json(series) }
+    end
+
+    def series_json(series)
+      series.map { |date, value| [date.iso8601, value.round(2).to_f] }
     end
 
     def equity_summary
       equity = @run.equity
       final_value = equity.last&.last
-      { equity: equity.map { |date, value| [date.iso8601, value.round(2).to_f] }, final_value: final_value&.round(2),
-        total_return_pct: return_pct(final_value, Round::STARTING_CASH) }
+      { equity: series_json(equity), final_value: final_value&.round(2),
+        total_return_pct: Backtest.return_pct(final_value) }
     end
 
     def round_summary
       returns = @run.settled_rounds.map(&:return_pct)
       { rounds_count: returns.size, winning_rounds_count: returns.count(&:positive?), best_round_pct: returns.max,
         worst_round_pct: returns.min, average_round_pct: returns.empty? ? nil : returns.sum / returns.size }
-    end
-
-    def return_pct(value, starting_cash)
-      value && ((value - starting_cash) / starting_cash * 100).round(4)
     end
   end
 end

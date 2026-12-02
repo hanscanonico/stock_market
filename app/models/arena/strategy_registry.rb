@@ -5,7 +5,7 @@ module Arena
   module StrategyRegistry
     # +params+ ({ key => { min:, max:, default: } }) drives both the creation form and config validation.
     # +universe_category+ is fixed per strategy, not user-tunable, and stamped into the config at creation.
-    Entry = Struct.new(:key, :klass, :defaults, :label, :params, :universe_category, :house_only,
+    Entry = Struct.new(:key, :klass, :defaults, :label, :params, :universe_category, :house_only, :benchmark_symbol,
                        keyword_init: true)
 
     REGISTRY = {
@@ -52,7 +52,7 @@ module Arena
       goldbug: Entry.new(
         key: :goldbug, klass: Arena::Strategies::Goldbug,
         defaults: { top_n: 5, lookback: 20 }, label: "Gold Bug",
-        universe_category: "commodity",
+        universe_category: "commodity", benchmark_symbol: "GC=F",
         params: {
           top_n: { min: 1, max: 10, default: 5 },
           lookback: { min: 1, max: 60, default: 20 }
@@ -61,7 +61,7 @@ module Arena
       crypto_degen: Entry.new(
         key: :crypto_degen, klass: Arena::Strategies::CryptoDegen,
         defaults: { top_n: 5, lookback: 3 }, label: "Crypto Degen",
-        universe_category: "crypto",
+        universe_category: "crypto", benchmark_symbol: "BTC-USD",
         params: {
           top_n: { min: 1, max: 10, default: 5 },
           lookback: { min: 1, max: 60, default: 3 }
