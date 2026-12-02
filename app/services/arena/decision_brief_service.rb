@@ -94,7 +94,7 @@ module Arena
         "round_ends_on" => window[:ends_on]&.iso8601,
         "calendar_days_remaining" => window[:ends_on] && (window[:ends_on] - @as_of).to_i,
         "opening_new_round" => opening?,
-        "cash_usd" => (opening? ? RoundOpeningService::STARTING_CASH : round.cash_balance).to_f.round(2),
+        "cash_usd" => (opening? ? Round::STARTING_CASH : round.cash_balance).to_f.round(2),
         "top_n" => @agent.strategy.top_n, "hysteresis_band" => hysteresis_band, "max_picks" => max_picks,
         "fees_bps" => fees_by_category(assets)
       }

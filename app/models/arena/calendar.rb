@@ -28,6 +28,14 @@ module Arena
       end
     end
 
+    # What a day does to an agent whose open round began on +started_on+ (nil: no round yet).
+    def step(horizon, started_on, today)
+      return :open if started_on.nil?
+      return :roll if period_ended?(horizon, started_on, today)
+
+      rebalance_due?(horizon, started_on, today) ? :rebalance : :mark
+    end
+
     # :day never rebalances (it settles first); whether to actually trade is RebalanceService's call,
     # via the hysteresis band.
     def rebalance_due?(horizon, started_on, today)

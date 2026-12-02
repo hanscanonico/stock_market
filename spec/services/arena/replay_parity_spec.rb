@@ -1,0 +1,145 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+# The guard of docs/adr/0013-arena-backtest-engine.md: both engines run the same rules, so they keep the same books.
+RSpec.describe Arena::ReplayService, "parity with the live engine" do
+  let(:starts_on) { Date.new(2024, 12, 2) }
+  let(:ends_on) { Date.new(2025, 3, 14) }
+  let(:history_from) { Date.new(2024, 8, 1) }
+
+  def walk(seed, dates, start: 100.0, drift: 0.0)
+    rng = Random.new(seed)
+    close = start
+    dates.to_h do |date|
+      close *= 1 + drift + ((rng.rand - 0.5) * 0.06)
+      [date, { open: close.round(4), close: close.round(4), volume: rng.rand(1_000..9_000_000) }]
+    end
+  end
+
+  def weekdays(from, to) = (from..to).reject { |date| date.saturday? || date.sunday? }
+
+  def seed_walk(asset, dates, seed:, **walk_options)
+    bars = walk(seed, dates, **walk_options)
+    seed_asset_values(asset, dates) { |date, _i| bars[date] }
+  end
+
+  def seed_market
+    weekdays_all = weekdays(history_from, ends_on)
+    8.times do |n|
+      seed_walk(create(:stock, symbol: "S#{n}", currency: "USD"), weekdays_all, seed: n, drift: (n - 4) * 0.002)
+    end
+    seed_euro_stock_priced_from(Date.new(2025, 1, 20))
+    seed_walk(create(:stock, symbol: "LATE"), weekdays(Date.new(2025, 2, 3), ends_on), seed: 30, drift: 0.02)
+    seed_walk(create(:stock, symbol: "STALE"), weekdays(history_from, Date.new(2025, 2, 7)), seed: 40, drift: 0.04)
+    seed_cryptos
+    seed_commodities(weekdays_all)
+    seed_jump_on(Date.new(2025, 2, 12))
+  end
+
+  def seed_cryptos
+    every_day = (history_from..ends_on).to_a
+    seed_walk(create(:crypto, symbol: "COIN-USD"), every_day, seed: 50, drift: 0.004)
+    seed_walk(create(:crypto, symbol: "TOKEN-USD"), every_day, seed: 51, drift: -0.002)
+  end
+
+  def seed_commodities(dates)
+    %w[GC=F SI=F CL=F].each_with_index do |symbol, n|
+      seed_walk(create(:asset, symbol: symbol, assetable: build(:assets_commodity)), dates, seed: 70 + n)
+    end
+  end
+
+  def seed_jump_on(date)
+    bars = seed_walk(create(:stock, symbol: "JUMP"), weekdays(history_from, ends_on), seed: 60, drift: 0.003)
+    bars.find { |bar| bar.date == date }.update!(open: 2_000, close: 2_000, high: 2_000)
+  end
+
+  def seed_euro_stock_priced_from(first_rate_on)
+    euro_stock = create(:stock, symbol: "AIR.PA", currency: "EUR")
+    seed_walk(euro_stock, weekdays(history_from, ends_on), seed: 20, drift: 0.01)
+    pair = create(:asset, symbol: "EURUSD=X", currency: "USD",
+                          assetable: build(:assets_foreign_exchange, base_currency: "EUR", quote_currency: "USD"))
+    seed_walk(pair, weekdays(first_rate_on, ends_on), seed: 21, start: 1.08)
+  end
+
+  def book(rounds)
+    rounds.map do |round|
+      {
+        round: round.to_h.slice(:horizon, :started_on, :ends_on, :status, :starting_cash, :cash_balance, :final_value,
+                                :return_pct, :fees_paid, :trades_count),
+        trades: round.trades.map(&:to_h),
+        snapshots: round.snapshots
+      }
+    end
+  end
+
+  def live_book(agent)
+    rounds = agent.rounds.order(:started_on).includes(:snapshots, trades: :asset).to_a
+    rounds.each { |round| round.association(:trades).target.sort_by!(&:id) }
+    book(rounds.map { |round| Arena::Replay::RoundResult.from(round) })
+  end
+
+  def advance_live(agents)
+    days = Assets::Value.where(date: starts_on..ends_on).distinct.order(:date).pluck(:date)
+    job = Arena::DailyJob.new
+    days.each { |day| agents.each { |agent| job.send(:advance, agent, day) } }
+  end
+
+  def replay_each(agents)
+    agents.map do |agent|
+      replica = Arena::Agent.new(agent.attributes.slice("strategy_key", "horizon", "config", "public"))
+      [agent, described_class.call(agent: replica, starts_on: starts_on, ends_on: ends_on)]
+    end
+  end
+
+  def expect_same_books(runs)
+    runs.each do |agent, run|
+      expect(book(run.rounds)).to eq(live_book(agent)), "#{agent.strategy_key}/#{agent.horizon} diverged"
+    end
+  end
+
+  it "keeps the same books as the live engine advanced day by day" do
+    seed_market
+    agents = [
+      create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 3 }),
+      create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 3 }),
+      create(:arena_agent, strategy_key: "random_monkey", horizon: "week", config: { "top_n" => 4 }),
+      create(:arena_agent, strategy_key: "oversold_rsi", horizon: "month", config: { "top_n" => 3, "max_rsi" => 60 }),
+      create(:arena_agent, strategy_key: "dog_of_week", horizon: "month", config: { "top_n" => 2 }),
+      create(:arena_agent, strategy_key: "all_weather", horizon: "year", config: { "top_n" => 3 }),
+      create(:arena_agent, strategy_key: "bollinger_breakout", horizon: "week", config: { "top_n" => 2 }),
+      create(:arena_agent, strategy_key: "market_baseline", horizon: "month", config: { "top_n" => 4 }),
+      create(:arena_agent, strategy_key: "goldbug", horizon: "week", config: { "universe_category" => "commodity" }),
+      create(:arena_agent, strategy_key: "crypto_degen", horizon: "day", config: { "universe_category" => "crypto" })
+    ]
+    advance_live(agents)
+    runs = replay_each(agents)
+
+    aggregate_failures do
+      expect_same_books(runs)
+      expect(runs.flat_map { |_agent, run| run.skips.keys }.uniq)
+        .to contain_exactly("missing_fx_rate", "implausible_move", "stale_price")
+      expect(runs.select { |agent, _run| agent.horizon == "year" }.flat_map { |_agent, run| run.settled_rounds })
+        .not_to be_empty
+    end
+  end
+
+  context "with bars loaded in many small chunks and trimmed to a short tail" do
+    before do
+      stub_const("Arena::Replay::Market::CHUNK_DAYS", 9)
+      stub_const("Arena::Replay::Market::KEEP_ROWS", 8)
+    end
+
+    it "still keeps the same books for strategies whose window fits the tail" do
+      seed_market
+      agents = [
+        create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 3 }),
+        create(:arena_agent, strategy_key: "random_monkey", horizon: "day", config: { "top_n" => 4 }),
+        create(:arena_agent, strategy_key: "dog_of_week", horizon: "month", config: { "top_n" => 2 })
+      ]
+      advance_live(agents)
+
+      aggregate_failures { expect_same_books(replay_each(agents)) }
+    end
+  end
+end
