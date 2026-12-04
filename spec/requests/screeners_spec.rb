@@ -72,7 +72,7 @@ RSpec.describe "Screeners", type: :request do
             comparator: "is_above",
             threshold: "1"
           }
-          expect(CGI.unescapeHTML(response.body)).to include(I18n.t("gates.screener_limit"))
+          expect(CGI.unescapeHTML(response.body)).to include(I18n.t("gates.screener_limit", limit: Entitlement::FREE_DAILY_SCREENER_SCANS))
         end
 
         it "still returns results for an already-recorded fingerprint" do
@@ -95,7 +95,7 @@ RSpec.describe "Screeners", type: :request do
           create(:screener_usage, user: free_user, scan_date: Date.current, fingerprint:)
 
           get screeners_path, params: params
-          expect(response.body).not_to include(I18n.t("gates.screener_limit"))
+          expect(response.body).not_to include(I18n.t("gates.screener_limit", limit: Entitlement::FREE_DAILY_SCREENER_SCANS))
         end
       end
     end

@@ -14,6 +14,10 @@ RSpec.describe Entitlement do
     it "allows a pro user ten saved screens" do
       expect(described_class.saved_screener_limit(pro_user)).to eq(10)
     end
+
+    it "holds a guest to the free limit" do
+      expect(described_class.saved_screener_limit(nil)).to eq(1)
+    end
   end
 
   describe ".active_alert_limit" do
@@ -24,6 +28,10 @@ RSpec.describe Entitlement do
     it "has no limit for a pro user" do
       expect(described_class.active_alert_limit(pro_user)).to be_nil
     end
+
+    it "holds a guest to the free limit" do
+      expect(described_class.active_alert_limit(nil)).to eq(1)
+    end
   end
 
   describe ".daily_screener_scan_limit" do
@@ -33,6 +41,10 @@ RSpec.describe Entitlement do
 
     it "has no limit for a pro user" do
       expect(described_class.daily_screener_scan_limit(pro_user)).to be_nil
+    end
+
+    it "holds a guest to the free limit" do
+      expect(described_class.daily_screener_scan_limit(nil)).to eq(5)
     end
   end
 
@@ -131,17 +143,17 @@ RSpec.describe Entitlement do
     end
   end
 
-  describe ".screener_notify?" do
+  describe ".notify_saved_screener?" do
     it "emails new matches to a pro user" do
-      expect(described_class.screener_notify?(pro_user)).to be(true)
+      expect(described_class.notify_saved_screener?(pro_user)).to be(true)
     end
 
     it "does not email a free user" do
-      expect(described_class.screener_notify?(free_user)).to be(false)
+      expect(described_class.notify_saved_screener?(free_user)).to be(false)
     end
 
     it "does not email a guest" do
-      expect(described_class.screener_notify?(nil)).to be(false)
+      expect(described_class.notify_saved_screener?(nil)).to be(false)
     end
   end
 
@@ -152,6 +164,10 @@ RSpec.describe Entitlement do
 
     it "keeps a free user out" do
       expect(described_class.create_arena_agent?(free_user)).to be(false)
+    end
+
+    it "keeps a guest out" do
+      expect(described_class.create_arena_agent?(nil)).to be(false)
     end
   end
 end

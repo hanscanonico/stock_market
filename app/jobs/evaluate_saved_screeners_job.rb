@@ -48,7 +48,7 @@ class EvaluateSavedScreenersJob < ApplicationJob
       screener.update_columns(last_run_at: Time.current, last_match_count: results.size)
     end
 
-    return unless screener.notify? && Entitlement.screener_notify?(screener.user) && new_entries.any?
+    return unless screener.notify? && Entitlement.notify_saved_screener?(screener.user) && new_entries.any?
 
     new_matches_by_user[screener.user] << { screener: screener, matches: new_entries }
   rescue StandardError => e

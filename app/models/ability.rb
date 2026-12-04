@@ -15,7 +15,7 @@ class Ability
 
     if user
       grant_registered_abilities(user)
-    elsif Entitlement.within_limit?(Entitlement.daily_simulation_limit(user), simulation_count)
+    elsif Entitlement.within_limit?(Entitlement.daily_simulation_limit(nil), simulation_count)
       can :simulate, :investment
     end
   end
@@ -32,7 +32,7 @@ class Ability
     can :create, Arena::Backtest if Flipper.enabled?(:arena_backtests, user)
     can :create_indicator_alert, :asset if Entitlement.alert_quota_left?(user)
     can :create_saved_screener, :asset if Entitlement.saved_screener_quota_left?(user)
-    can :notify_saved_screener, :asset if Entitlement.screener_notify?(user)
+    can :notify_saved_screener, :asset if Entitlement.notify_saved_screener?(user)
     can :create, Arena::Agent if Entitlement.create_arena_agent?(user)
   end
 end

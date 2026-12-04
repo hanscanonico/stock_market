@@ -19,7 +19,7 @@ module IndicatorLoading
     { periods: nil, resolved_params: config.resolve_params(show_params["#{config.kind}_params"]) }
   end
 
-  def build_indicator_data(config, periods:, resolved_params: {})
+  def build_indicator_data(config, periods:, resolved_params:)
     return { datasets: [], warmup_values: [] } if periods&.empty? || @comparison_asset.present?
 
     warmup = load_warmup(periods, extra: config.warmup_rows(period: periods&.max, params: resolved_params))

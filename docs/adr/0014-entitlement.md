@@ -39,4 +39,4 @@ places, and each quota in two (STO-20).
 - The daily screener scan allowance has no ability: `ScreenerTracking` reads its limit from `Entitlement`
   and counts the day's `ScreenerUsage` itself, because a scan already run that day does not count again.
 - Downgraded users keep `notify: true` on their saved screens. The nightly job asks
-  `Entitlement.screener_notify?` at send time, so they get no email.
+  `Entitlement.notify_saved_screener?` at send time, so they get no email.

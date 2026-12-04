@@ -39,7 +39,7 @@ module Entitlement
     within_limit?(saved_screener_limit(user), user.saved_screeners.count)
   end
 
-  def screener_notify?(user) = pro?(user)
+  def notify_saved_screener?(user) = pro?(user)
 
   def create_arena_agent?(user) = pro?(user)
 

@@ -694,10 +694,9 @@ fr:
     upgrade_link: "Passer à Pro"
     signup_link: "Créer un compte gratuit"
     arena_agent_upgrade: "Créer votre propre agent de trading est une fonctionnalité Pro."
-    screener: "Le Screener d'actifs est une fonctionnalité Pro."
     alerts_signup: "Créez un compte gratuit pour configurer des alertes sur indicateurs."
     screener_signup: "Créez un compte gratuit pour utiliser le Screener d'actifs."
-    screener_limit: "Vous avez utilisé vos 5 scans gratuits pour aujourd'hui."
+    screener_limit: "Vous avez utilisé vos %{limit} scans gratuits pour aujourd'hui."
     saved_screener_limit: "Vous avez sauvegardé votre screen gratuit."
     saved_screener_notify: "L'email quotidien des nouveaux résultats est une fonctionnalité Pro."
 
