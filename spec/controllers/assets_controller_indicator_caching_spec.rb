@@ -19,7 +19,7 @@ RSpec.describe AssetsController, type: :controller do
       allow(Rails).to receive(:cache).and_return(memory_cache)
       sign_in pro_user
       stock.update!(last_synced_at: Time.current)
-      allow(Indicators::SmaDataBuilderService).to receive(:call).and_call_original
+      allow(Indicators::ChartDatasetsService).to receive(:call).and_call_original
     end
 
     def request_sma
@@ -31,7 +31,7 @@ RSpec.describe AssetsController, type: :controller do
       first = assigns(:indicator)[:datasets]
       request_sma
 
-      expect(Indicators::SmaDataBuilderService).to have_received(:call).once
+      expect(Indicators::ChartDatasetsService).to have_received(:call).once
       expect(assigns(:indicator)[:datasets]).to eq(first)
     end
 
@@ -40,7 +40,7 @@ RSpec.describe AssetsController, type: :controller do
       stock.update!(last_synced_at: 1.hour.from_now)
       request_sma
 
-      expect(Indicators::SmaDataBuilderService).to have_received(:call).twice
+      expect(Indicators::ChartDatasetsService).to have_received(:call).twice
     end
 
     context "when the asset has never been synced" do
@@ -50,7 +50,7 @@ RSpec.describe AssetsController, type: :controller do
         request_sma
         request_sma
 
-        expect(Indicators::SmaDataBuilderService).to have_received(:call).twice
+        expect(Indicators::ChartDatasetsService).to have_received(:call).twice
       end
     end
   end

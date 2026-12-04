@@ -131,6 +131,14 @@ RSpec.describe "Indicator registry contract" do
     end
   end
 
+  overlays = IndicatorConfig::REGISTRY.values.reject(&:paned?)
+
+  it "gives no overlay an abbr that begins another overlay's, since the price chart removes overlays by prefix" do
+    clashes = overlays.map(&:abbr).permutation(2).select { |abbr, other| other.start_with?(abbr) }
+
+    expect(clashes).to be_empty
+  end
+
   IndicatorConfig::REGISTRY.each_value do |config|
     describe config.kind.to_s do
       it "returns exactly its declared outputs, aligned with the asset values" do
@@ -149,6 +157,29 @@ RSpec.describe "Indicator registry contract" do
 
         expect(result.keys.map(&:to_s)).to match_array(config.outputs.keys)
         expect(result.values).to all(eq([]))
+      end
+
+      it "draws only declared outputs, each line in a colour and each bar with a known rule" do
+        config.datasets.each do |dataset|
+          expect(config.outputs.keys).to include(dataset.output.to_s)
+          if dataset.bars?
+            expect(Indicators::ChartDatasetsService::BAR_RULES.keys).to include(dataset.bars)
+            expect(dataset.bar_colors.keys).to contain_exactly(:up, :down)
+          elsif config.period_free?
+            expect(dataset.color).to be_present, "#{dataset.label} needs a color: it has no period to take one from"
+          end
+        end
+      end
+
+      it "renders one dataset per declared line and period, each with its own label" do
+        rows = histories.first.last(300)
+        periods = config.period_free? ? nil : config.periods
+        datasets = Indicators::ChartDatasetsService.call(config: config, asset_values: rows, periods: periods)
+
+        expect(datasets.size).to eq(config.datasets.size * (periods || [nil]).size)
+        expect(datasets.pluck(:data).map(&:size).uniq).to eq([rows.size])
+        expect(datasets.pluck(:label)).to eq(datasets.pluck(:label).uniq)
+        expect(datasets.pluck(:label)).to all(start_with(config.abbr)) unless config.paned?
       end
 
       it "labels every output in both locales" do

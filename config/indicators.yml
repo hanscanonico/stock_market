@@ -1,7 +1,6 @@
 ---
 sma:
   abbr: SMA
-  builder: Indicators::SmaDataBuilderService
   calculator: Indicators::SmaCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -19,7 +18,6 @@ sma:
   group: trend
 ema:
   abbr: EMA
-  builder: Indicators::EmaDataBuilderService
   calculator: Indicators::EmaCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -38,7 +36,6 @@ ema:
   group: trend
 rsi:
   abbr: RSI
-  builder: Indicators::RsiDataBuilderService
   calculator: Indicators::RsiCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -70,7 +67,6 @@ rsi:
   group: momentum
 macd:
   abbr: MACD
-  builder: Indicators::MacdDataBuilderService
   calculator: Indicators::MacdCalculatorService
   outputs:
     macd: alerts.metrics.macd_line
@@ -102,7 +98,6 @@ macd:
   group: momentum
 bollinger_bands:
   abbr: BB
-  builder: Indicators::BollingerBandsDataBuilderService
   calculator: Indicators::BollingerBandsCalculatorService
   outputs:
     middle: alerts.metrics.band_middle
@@ -129,7 +124,6 @@ bollinger_bands:
   group: volatility
 stochastic:
   abbr: Stoch
-  builder: Indicators::StochasticDataBuilderService
   calculator: Indicators::StochasticCalculatorService
   outputs:
     k: alerts.metrics.stoch_k
@@ -168,7 +162,6 @@ stochastic:
   group: momentum
 atr:
   abbr: ATR
-  builder: Indicators::AtrDataBuilderService
   calculator: Indicators::AtrCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -188,7 +181,6 @@ atr:
   group: volatility
 adx:
   abbr: ADX
-  builder: Indicators::AdxDataBuilderService
   calculator: Indicators::AdxCalculatorService
   outputs:
     adx: alerts.metrics.adx_line
@@ -219,7 +211,6 @@ adx:
   group: trend
 parabolic_sar:
   abbr: PSAR
-  builder: Indicators::ParabolicSarDataBuilderService
   calculator: Indicators::ParabolicSarCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -234,7 +225,6 @@ parabolic_sar:
     max: 0.2
 ichimoku:
   abbr: Ichimoku
-  builder: Indicators::IchimokuDataBuilderService
   calculator: Indicators::IchimokuCalculatorService
   outputs:
     tenkan: alerts.metrics.tenkan
@@ -271,7 +261,6 @@ ichimoku:
     senkou_b: 52
 cci:
   abbr: CCI
-  builder: Indicators::CciDataBuilderService
   calculator: Indicators::CciCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -298,7 +287,6 @@ cci:
   group: momentum
 obv:
   abbr: OBV
-  builder: Indicators::ObvDataBuilderService
   calculator: Indicators::ObvCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -309,7 +297,6 @@ obv:
   group: volume
 mfi:
   abbr: MFI
-  builder: Indicators::MfiDataBuilderService
   calculator: Indicators::MfiCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -338,7 +325,6 @@ mfi:
   group: volume
 williams_r:
   abbr: "%R"
-  builder: Indicators::WilliamsRDataBuilderService
   calculator: Indicators::WilliamsRCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -371,7 +357,6 @@ williams_r:
   group: momentum
 vwap:
   abbr: VWAP
-  builder: Indicators::VwapDataBuilderService
   calculator: Indicators::VwapCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -382,7 +367,6 @@ vwap:
   group: volume
 keltner_channels:
   abbr: KC
-  builder: Indicators::KeltnerChannelsDataBuilderService
   calculator: Indicators::KeltnerChannelsCalculatorService
   outputs:
     middle: alerts.metrics.band_middle
@@ -408,7 +392,6 @@ keltner_channels:
     multiplier: 2.0
 aroon:
   abbr: Aroon
-  builder: Indicators::AroonDataBuilderService
   calculator: Indicators::AroonCalculatorService
   outputs:
     up: alerts.metrics.aroon_up
@@ -444,7 +427,6 @@ aroon:
   group: trend
 stochastic_rsi:
   abbr: StochRSI
-  builder: Indicators::StochasticRsiDataBuilderService
   calculator: Indicators::StochasticRsiCalculatorService
   outputs:
     k: alerts.metrics.stoch_k
@@ -481,7 +463,6 @@ stochastic_rsi:
   group: momentum
 supertrend:
   abbr: ST
-  builder: Indicators::SupertrendDataBuilderService
   calculator: Indicators::SupertrendCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -495,7 +476,6 @@ supertrend:
     multiplier: 3.0
 donchian_channels:
   abbr: DC
-  builder: Indicators::DonchianChannelsDataBuilderService
   calculator: Indicators::DonchianChannelsCalculatorService
   outputs:
     upper: alerts.metrics.band_upper
@@ -523,7 +503,6 @@ donchian_channels:
   group: volatility
 cmf:
   abbr: CMF
-  builder: Indicators::CmfDataBuilderService
   calculator: Indicators::CmfCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -550,7 +529,6 @@ cmf:
   group: volume
 roc:
   abbr: ROC
-  builder: Indicators::RocDataBuilderService
   calculator: Indicators::RocCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -569,7 +547,6 @@ roc:
   group: momentum
 awesome_oscillator:
   abbr: AO
-  builder: Indicators::AwesomeOscillatorDataBuilderService
   calculator: Indicators::AwesomeOscillatorCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -584,7 +561,6 @@ awesome_oscillator:
   group: momentum
 wma:
   abbr: WMA
-  builder: Indicators::WmaDataBuilderService
   calculator: Indicators::WmaCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -602,7 +578,6 @@ wma:
   group: moving_average
 hma:
   abbr: HMA
-  builder: Indicators::HmaDataBuilderService
   calculator: Indicators::HmaCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -621,7 +596,6 @@ hma:
   group: moving_average
 dema:
   abbr: DEMA
-  builder: Indicators::DemaDataBuilderService
   calculator: Indicators::DemaCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -640,7 +614,6 @@ dema:
   group: moving_average
 tema:
   abbr: TEMA
-  builder: Indicators::TemaDataBuilderService
   calculator: Indicators::TemaCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -659,7 +632,6 @@ tema:
   group: moving_average
 trix:
   abbr: TRIX
-  builder: Indicators::TrixDataBuilderService
   calculator: Indicators::TrixCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -679,7 +651,6 @@ trix:
   group: momentum
 ppo:
   abbr: PPO
-  builder: Indicators::PpoDataBuilderService
   calculator: Indicators::PpoCalculatorService
   outputs:
     ppo: alerts.metrics.ppo_line
@@ -711,7 +682,6 @@ ppo:
   group: momentum
 dpo:
   abbr: DPO
-  builder: Indicators::DpoDataBuilderService
   calculator: Indicators::DpoCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -731,7 +701,6 @@ dpo:
   group: momentum
 tsi:
   abbr: TSI
-  builder: Indicators::TsiDataBuilderService
   calculator: Indicators::TsiCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -745,7 +714,6 @@ tsi:
   group: momentum
 ultimate_oscillator:
   abbr: UO
-  builder: Indicators::UltimateOscillatorDataBuilderService
   calculator: Indicators::UltimateOscillatorCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -769,7 +737,6 @@ ultimate_oscillator:
   group: momentum
 fisher_transform:
   abbr: Fisher
-  builder: Indicators::FisherTransformDataBuilderService
   calculator: Indicators::FisherTransformCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -789,7 +756,6 @@ fisher_transform:
   group: momentum
 adl:
   abbr: ADL
-  builder: Indicators::AdlDataBuilderService
   calculator: Indicators::AdlCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -800,7 +766,6 @@ adl:
   group: volume
 force_index:
   abbr: FI
-  builder: Indicators::ForceIndexDataBuilderService
   calculator: Indicators::ForceIndexCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -818,7 +783,6 @@ force_index:
   group: volume
 mass_index:
   abbr: MI
-  builder: Indicators::MassIndexDataBuilderService
   calculator: Indicators::MassIndexCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -830,7 +794,6 @@ mass_index:
   group: trend
 vortex:
   abbr: Vortex
-  builder: Indicators::VortexDataBuilderService
   calculator: Indicators::VortexCalculatorService
   outputs:
     vi_plus: alerts.metrics.vi_plus
@@ -857,7 +820,6 @@ vortex:
   group: trend
 klinger:
   abbr: KVO
-  builder: Indicators::KlingerDataBuilderService
   calculator: Indicators::KlingerCalculatorService
   outputs:
     ko: alerts.metrics.klinger_oscillator
@@ -875,7 +837,6 @@ klinger:
   group: volume
 standard_deviation:
   abbr: StdDev
-  builder: Indicators::StandardDeviationDataBuilderService
   calculator: Indicators::StandardDeviationCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -892,7 +853,6 @@ standard_deviation:
   group: volatility
 chaikin_volatility:
   abbr: ChaikinVol
-  builder: Indicators::ChaikinVolatilityDataBuilderService
   calculator: Indicators::ChaikinVolatilityCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -908,7 +868,6 @@ chaikin_volatility:
     smooth: 10
 coppock_curve:
   abbr: Coppock
-  builder: Indicators::CoppockCurveDataBuilderService
   calculator: Indicators::CoppockCurveCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -921,7 +880,6 @@ coppock_curve:
   group: momentum
 heikin_ashi:
   abbr: HA
-  builder: Indicators::HeikinAshiDataBuilderService
   calculator: Indicators::HeikinAshiCalculatorService
   outputs:
     ha_open: alerts.metrics.ha_open
@@ -937,7 +895,6 @@ heikin_ashi:
   group: price_representation
 pivot_points:
   abbr: PP
-  builder: Indicators::PivotPointsDataBuilderService
   calculator: Indicators::PivotPointsCalculatorService
   outputs:
     p: alerts.metrics.pivot
@@ -981,7 +938,6 @@ pivot_points:
   group: levels
 kama:
   abbr: KAMA
-  builder: Indicators::KamaDataBuilderService
   calculator: Indicators::KamaCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -998,7 +954,6 @@ kama:
   group: moving_average
 chande_momentum_oscillator:
   abbr: CMO
-  builder: Indicators::ChandeMomentumOscillatorDataBuilderService
   calculator: Indicators::ChandeMomentumOscillatorCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -1015,7 +970,6 @@ chande_momentum_oscillator:
   group: momentum
 choppiness_index:
   abbr: CHOP
-  builder: Indicators::ChoppinessIndexDataBuilderService
   calculator: Indicators::ChoppinessIndexCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -1032,7 +986,6 @@ choppiness_index:
   group: volatility
 chaikin_oscillator:
   abbr: ChaikinOsc
-  builder: Indicators::ChaikinOscillatorDataBuilderService
   calculator: Indicators::ChaikinOscillatorCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -1044,7 +997,6 @@ chaikin_oscillator:
   group: volume
 elder_ray:
   abbr: Elder Ray
-  builder: Indicators::ElderRayDataBuilderService
   calculator: Indicators::ElderRayCalculatorService
   outputs:
     bull_power: alerts.metrics.bull_power

@@ -2,7 +2,7 @@
 
 # Definitions live in config/indicators.yml, loaded into IndicatorConfig::REGISTRY at boot.
 IndicatorConfig = Struct.new(
-  :kind, :abbr, :builder,
+  :kind, :abbr,
   :periods,
   :palette,
   :datasets,
@@ -132,7 +132,6 @@ class << IndicatorConfig
       **attrs.slice(*VERBATIM_KEYS).transform_keys(&:to_sym),
       kind: kind,
       group: attrs["group"]&.to_sym,
-      builder: attrs["builder"].constantize,
       calculator: attrs.fetch("calculator").constantize,
       outputs: attrs.fetch("outputs"),
       lagging_outputs: attrs["lagging_outputs"] || [],

@@ -30,10 +30,8 @@ module IndicatorLoading
     datasets = cache_read("indicator/datasets", @asset.cache_fingerprint, config.kind,
                           @start_date, @end_date, @display_currency || @asset.currency,
                           Array(periods).sort, resolved_params) do
-      builder_args = { asset_values: @converted_asset_values, warmup_values: warmup }
-      builder_args[:periods] = periods unless periods.nil?
-      builder_args[:params] = resolved_params if resolved_params.any?
-      config.builder.call(**builder_args)
+      Indicators::ChartDatasetsService.call(config: config, asset_values: @converted_asset_values,
+                                            warmup_values: warmup, periods: periods, params: resolved_params)
     end
 
     { datasets: datasets, warmup_values: warmup }
