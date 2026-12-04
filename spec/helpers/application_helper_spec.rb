@@ -3,6 +3,24 @@
 require "rails_helper"
 
 RSpec.describe ApplicationHelper, type: :helper do
+  describe "#format_asset_price" do
+    it "shows two decimals from a dollar up" do
+      expect(helper.format_asset_price(BigDecimal("3.81"), "USD")).to eq("$3.81")
+    end
+
+    it "shows a penny stock's stored four decimals" do
+      expect(helper.format_asset_price(BigDecimal("0.0001"), "USD")).to eq("$0.0001")
+    end
+
+    it "keeps a zero at two decimals" do
+      expect(helper.format_asset_price(0, "USD")).to eq("$0.00")
+    end
+
+    it "shows a dash for no price" do
+      expect(helper.format_asset_price(nil, "USD")).to eq("—")
+    end
+  end
+
   describe "#quick_select_buttons" do
     it "generates all quick select buttons" do
       result = helper.quick_select_buttons

@@ -204,6 +204,13 @@ fr:
           other: "%{count} actifs trouvés correspondant à \"%{query}\""
         show_all: "Afficher tous les actifs"
     show:
+      fate:
+        bankrupt: "%{name} a fait faillite en %{year}. Ses actions s'échangent encore hors cote."
+        seized: "Les autorités ont saisi %{name} en %{year}. Ses actions s'échangent encore hors cote."
+        conservatorship: "%{name} est sous tutelle du gouvernement américain depuis %{year}. Ses actions s'échangent hors cote."
+        delisted: "%{name} a été radiée de sa bourse en %{year}. Ses actions s'échangent hors cote."
+        collapsed: "%{name} s'est effondré en %{year}."
+        issuer_bankrupt: "La société derrière %{name} a fait faillite en %{year}."
       back: "← Retour aux actifs"
       about:
         title: "À propos de %{name}"
