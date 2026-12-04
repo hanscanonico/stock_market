@@ -155,5 +155,27 @@ RSpec.describe Investments::SimulationComparisonService do
         expect(comparison_dataset[:data].length).to eq(main_labels.length)
       end
     end
+
+    context "with the French locale" do
+      around { |example| I18n.with_locale(:fr) { example.run } }
+
+      let!(:main_stock_value) { create(:stock_value, asset: main_stock, date: start_date, close: 100.0) }
+      let!(:comparison_stock_value) { create(:stock_value, asset: comparison_stock, date: start_date, close: 200.0) }
+
+      it "labels the comparison series in French and fills it" do
+        result = described_class.new(
+          main_result: main_result,
+          comparison_asset: comparison_stock,
+          amount: amount,
+          start_date: start_date,
+          end_date: end_date,
+          frequency: frequency
+        ).call
+
+        comparison_dataset = result[:chart_data][:datasets].last
+        expect(comparison_dataset[:label]).to eq("Valeur du portefeuille Microsoft Corp.")
+        expect(comparison_dataset[:data].compact).not_to be_empty
+      end
+    end
   end
 end

@@ -48,4 +48,16 @@ RSpec.describe Investments::SimulationCalculatorService do
       end
     end
   end
+
+  describe "chart labels" do
+    let(:end_date) { Date.new(2024, 4, 10) }
+
+    context "with the French locale" do
+      around { |example| I18n.with_locale(:fr) { example.run } }
+
+      it "labels both series in French" do
+        expect(result[:chart_data][:datasets].pluck(:label)).to eq(["Montant investi cumulé", "Valeur du portefeuille"])
+      end
+    end
+  end
 end

@@ -57,7 +57,9 @@ module Investments
     end
 
     def extract_comparison_portfolio_values(comparison_chart_data)
-      portfolio_dataset = comparison_chart_data[:datasets].find { |d| d[:label] == "Portfolio Value" }
+      portfolio_dataset = comparison_chart_data[:datasets].find do |dataset|
+        dataset[:label] == I18n.t("investment_simulations.chart.portfolio_value")
+      end
       portfolio_dataset&.dig(:data) || []
     end
 
@@ -75,7 +77,7 @@ module Investments
       datasets = main_data[:datasets].dup
       comparison_colors = Charts::OptionsBuilderService.dataset_colors(:comparison)
       datasets << build_dataset(
-        label: "#{comparison_asset_name} Portfolio Value",
+        label: I18n.t("investment_simulations.chart.comparison_portfolio_value", name: comparison_asset_name),
         data: aligned_comparison_data,
         border_color: comparison_colors[:border]
       )

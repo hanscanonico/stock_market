@@ -467,6 +467,10 @@ fr:
       no_start_date: "Veuillez saisir une date de début."
       start_after_end: "La date de début doit être antérieure à la date de fin."
       no_data: "Aucune donnée de prix disponible pour cet actif sur la période sélectionnée."
+    chart:
+      cumulative_invested: "Montant investi cumulé"
+      portfolio_value: "Valeur du portefeuille"
+      comparison_portfolio_value: "Valeur du portefeuille %{name}"
     results:
       heading: "Résultats de la simulation"
       from_to: "Du %{start} au %{end}"
