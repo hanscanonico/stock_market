@@ -29,7 +29,7 @@ class Ability
     can :manage, IndicatorAlert, user_id: user.id
     can :manage, SavedScreener, user_id: user.id
 
-    can :create, Arena::Backtest if Flipper.enabled?(:arena_backtests, user)
+    can :create, Arena::Backtest
     can :create_indicator_alert, :asset if Entitlement.alert_quota_left?(user)
     can :create_saved_screener, :asset if Entitlement.saved_screener_quota_left?(user)
     can :notify_saved_screener, :asset if Entitlement.notify_saved_screener?(user)

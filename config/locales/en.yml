@@ -814,7 +814,6 @@ en:
         next: "Next round →"
       flash:
         reopened: "You already ran this backtest on the same prices, so here it is."
-        unavailable: "Backtests aren't available on your account yet."
   screener:
     title: "Asset Screener"
     subtitle: "Scan all assets for indicator conditions."

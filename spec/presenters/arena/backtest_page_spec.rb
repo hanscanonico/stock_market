@@ -55,8 +55,6 @@ RSpec.describe Arena::BacktestPage do
       create(:arena_backtest, :succeeded, user: owner, data_through: Date.new(2025, 3, 28), through_latest: true)
     end
 
-    before { Flipper.enable_actor(:arena_backtests, owner) }
-
     it "offers its owner the same settings and start once newer prices exist" do
       seed_asset_values(create(:stock), [Date.new(2025, 3, 31), Date.new(2025, 4, 1)])
 

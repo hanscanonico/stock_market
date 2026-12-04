@@ -1,10 +1,9 @@
 # frozen_string_literal: true
 
 module Arena
-  # A result page is public to whoever holds its token; listing and running backtests need the ability.
+  # A result page is public to whoever holds its token; listing and running backtests need an account.
   class BacktestsController < ApplicationController
     before_action :authenticate_user!, except: :show
-    before_action :require_backtests, except: :show
 
     def index
       @pagy, @backtests = pagy(current_user.arena_backtests.order(created_at: :desc))
@@ -34,12 +33,6 @@ module Arena
     end
 
     private
-
-    def require_backtests
-      return if can?(:create, Arena::Backtest)
-
-      redirect_to alpha_arena_path, alert: t("arena.backtests.flash.unavailable")
-    end
 
     def prefill_params
       params.permit(:agent, :strategy_key, :horizon, :starts_on, :ends_on, :frictionless, config: config_keys)
