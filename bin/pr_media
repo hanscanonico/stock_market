@@ -1,0 +1,142 @@
+#!/usr/bin/env bash
+# Uploads screenshots/videos to the never-merged pr-assets branch and embeds them in a PR.
+set -euo pipefail
+
+ASSETS_BRANCH="pr-assets"
+
+usage() {
+  cat >&2 <<'EOF'
+usage: bin/pr_media [options] FILE...
+
+Uploads FILEs to the pr-assets branch and posts them on a pull request.
+Images embed inline; videos (.mp4 .mov .webm) are also turned into a GIF
+preview that links to the original file.
+
+  -p, --pr N          pull request number (default: the current branch's PR)
+  -d, --dir NAME      folder on pr-assets (default: pr-N)
+  -t, --title TEXT    heading above the media
+  -s, --side-by-side  lay the files out in one table row (before/after)
+  -b, --body          append to the PR description instead of a new comment
+  -n, --print         only upload and print the markdown
+  -h, --help          show this help
+EOF
+  exit "${1:-64}"
+}
+
+pr="" dir="" title="" side_by_side=0 mode=comment files=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -p | --pr) pr="${2:?}"; shift 2 ;;
+    -d | --dir) dir="${2:?}"; shift 2 ;;
+    -t | --title) title="${2:?}"; shift 2 ;;
+    -s | --side-by-side) side_by_side=1; shift ;;
+    -b | --body) mode=body; shift ;;
+    -n | --print) mode=print; shift ;;
+    -h | --help) usage 0 ;;
+    --) shift; files+=("$@"); break ;;
+    -*) usage ;;
+    *) files+=("$1"); shift ;;
+  esac
+done
+[[ ${#files[@]} -gt 0 ]] || usage
+for file in "${files[@]}"; do
+  [[ -f "$file" ]] || { echo "pr_media: no such file: $file" >&2; exit 66; }
+done
+
+[[ -n "$pr" ]] || pr=$(gh pr view --json number --jq .number) ||
+  { echo "pr_media: no PR for this branch, pass --pr N" >&2; exit 69; }
+dir="${dir:-pr-$pr}"
+repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+
+is_video() { [[ "$(tr '[:upper:]' '[:lower:]' <<<"${1##*.}")" =~ ^(mp4|mov|webm|m4v)$ ]]; }
+
+to_gif() {
+  ffmpeg -loglevel error -y -i "$1" \
+    -vf "fps=12,scale='min(960,iw)':-2:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" \
+    "$2"
+}
+
+uploads=() kinds=()
+for file in "${files[@]}"; do
+  if ! is_video "$file"; then
+    uploads+=("$file") kinds+=(image)
+    continue
+  fi
+  uploads+=("$file") kinds+=(video)
+  if command -v ffmpeg >/dev/null; then
+    base=$(basename "$file")
+    to_gif "$file" "$work/${base%.*}.gif"
+    uploads+=("$work/${base%.*}.gif") kinds+=(preview)
+  else
+    echo "pr_media: ffmpeg not found, $file will be a plain link" >&2
+  fi
+done
+
+# Builds the commit in a scratch index so neither the working tree nor HEAD moves.
+publish() {
+  local parent="" index="$work/index" file blob name path existing tree commit
+  paths=()
+  git fetch -q origin "$ASSETS_BRANCH" 2>/dev/null && parent=$(git rev-parse FETCH_HEAD)
+  rm -f "$index"
+  if [[ -n "$parent" ]]; then GIT_INDEX_FILE="$index" git read-tree "$parent"; fi
+  for file in "${uploads[@]}"; do
+    blob=$(git hash-object -w "$file")
+    name=$(basename "$file")
+    path="$dir/$name"
+    existing=$(GIT_INDEX_FILE="$index" git ls-files -s -- "$path" | awk '{print $2}')
+    [[ -z "$existing" || "$existing" == "$blob" ]] || path="$dir/${name%.*}-${blob:0:7}.${name##*.}"
+    GIT_INDEX_FILE="$index" git update-index --add --cacheinfo "100644,$blob,$path"
+    paths+=("$path")
+  done
+  tree=$(GIT_INDEX_FILE="$index" git write-tree)
+  commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "Media for PR #$pr")
+  git push -q origin "${commit}:refs/heads/${ASSETS_BRANCH}"
+}
+
+for attempt in 1 2 3; do
+  publish && break
+  [[ $attempt -lt 3 ]] || { echo "pr_media: push to $ASSETS_BRANCH failed" >&2; exit 75; }
+done
+
+url() { printf 'https://github.com/%s/blob/%s/%s?raw=true' "$repo" "$ASSETS_BRANCH" "$1"; }
+
+cells=() labels=()
+for i in "${!uploads[@]}"; do
+  label=$(basename "${uploads[$i]}")
+  case "${kinds[$i]}" in
+    image) cells+=("![${label}]($(url "${paths[$i]}"))") ;;
+    video)
+      if [[ "${kinds[$((i + 1))]:-}" == preview ]]; then
+        cells+=("[![${label}]($(url "${paths[$((i + 1))]}"))]($(url "${paths[$i]}"))")
+      else
+        cells+=("▶️ [${label}]($(url "${paths[$i]}"))")
+      fi
+      ;;
+    preview) continue ;;
+  esac
+  labels+=("${label%.*}")
+done
+
+markdown="$work/media.md"
+{
+  [[ -z "$title" ]] || printf '### %s\n\n' "$title"
+  if [[ $side_by_side -eq 1 ]]; then
+    printf '| %s ' "${labels[@]}"; printf '|\n'
+    printf '| --- %.0s' "${labels[@]}"; printf '|\n'
+    printf '| %s ' "${cells[@]}"; printf '|\n'
+  else
+    printf '%s\n\n' "${cells[@]}"
+  fi
+} >"$markdown"
+
+case "$mode" in
+  print) cat "$markdown" ;;
+  comment) gh pr comment "$pr" --body-file "$markdown" ;;
+  body)
+    { gh pr view "$pr" --json body --jq .body; printf '\n'; cat "$markdown"; } >"$work/body.md"
+    gh pr edit "$pr" --body-file "$work/body.md" >/dev/null
+    echo "https://github.com/$repo/pull/$pr"
+    ;;
+esac

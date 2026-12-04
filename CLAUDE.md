@@ -342,6 +342,11 @@ padding: 16px;
 border-radius: 8px;
 ```
 
+## Pull request media
+- Visual changes show before/after screenshots on the PR: `bin/pr_media -s before.png after.png` posts them side by side as a comment on the current branch's PR (`-b` appends to the description instead, `-p N` picks another PR, `-n` only prints the markdown)
+- Videos (`.mp4`, `.mov`, `.webm`) get a GIF preview through `ffmpeg` that links to the original
+- Files live on the never-merged `pr-assets` branch under `pr-<n>/`; the repo is private, so they render only for signed-in viewers
+
 ## Agent skills
 
 ### Issue tracker
