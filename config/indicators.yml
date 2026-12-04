@@ -82,7 +82,7 @@ macd:
     style: { type: line }
   - output: histogram
     label: "Histogram"
-    bars: sign
+    bars_by: sign
     bar_colors: { up: "rgba(34, 197, 94, 0.6)", down: "rgba(239, 68, 68, 0.6)" }
   fixed_period: true
   periods:
@@ -551,7 +551,7 @@ awesome_oscillator:
   outputs:
     value: alerts.metrics.value
   datasets:
-  - bars: change
+  - bars_by: change
     bar_colors: { up: "rgba(34, 197, 94, 0.7)", down: "rgba(239, 68, 68, 0.7)" }
   warmup_extra: 33
   paned: true
@@ -666,7 +666,7 @@ ppo:
     style: { type: line }
   - output: histogram
     label: "Histogram"
-    bars: sign
+    bars_by: sign
     bar_colors: { up: "rgba(34, 197, 94, 0.6)", down: "rgba(239, 68, 68, 0.6)" }
   fixed_period: true
   periods:

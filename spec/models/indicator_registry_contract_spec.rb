@@ -159,11 +159,10 @@ RSpec.describe "Indicator registry contract" do
         expect(result.values).to all(eq([]))
       end
 
-      it "draws only declared outputs, each line in a colour and each bar with a known rule" do
+      it "draws only declared outputs, each line in a colour and each bar in an up and a down colour" do
         config.datasets.each do |dataset|
           expect(config.outputs.keys).to include(dataset.output.to_s)
           if dataset.bars?
-            expect(Indicators::ChartDatasetsService::BAR_RULES.keys).to include(dataset.bars)
             expect(dataset.bar_colors.keys).to contain_exactly(:up, :down)
           elsif config.period_free?
             expect(dataset.color).to be_present, "#{dataset.label} needs a color: it has no period to take one from"

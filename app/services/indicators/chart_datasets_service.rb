@@ -7,18 +7,6 @@ module Indicators
 
     LINE_STYLE = { borderWidth: 1.5, pointRadius: 0 }.freeze
 
-    BAR_RULES = {
-      "sign" => ->(data) { data.map { |value| value.nil? || value >= 0 } },
-      "change" => lambda do |data|
-        previous = nil
-        data.map do |value|
-          up = value.nil? || previous.nil? || value >= previous
-          previous = value unless value.nil?
-          up
-        end
-      end
-    }.freeze
-
     def initialize(config:, asset_values:, warmup_values: [], periods: nil, params: {})
       @config = config
       @asset_values = asset_values
@@ -46,10 +34,7 @@ module Indicators
     end
 
     def bar_dataset(dataset, label, data)
-      colors = BAR_RULES.fetch(dataset.bars).call(data).map do |up|
-        up ? dataset.bar_colors[:up] : dataset.bar_colors[:down]
-      end
-      { label: label, type: "bar", data: data, backgroundColor: colors, borderWidth: 0 }
+      { label: label, type: "bar", data: data, backgroundColor: dataset.bar_colors_for(data), borderWidth: 0 }
     end
   end
 end

@@ -62,7 +62,7 @@ all of them except Klinger, where `^XAX` stays about 10% off at any row count tr
   indicator takes one), a fixed `color` (otherwise the period's palette colour) and a `style` of Chart.js dataset keys
   that reach the browser verbatim. An entry without `datasets` draws its `value` output under its abbr.
   `Indicators::ChartDatasetsService` renders them from `IndicatorConfig#compute`. The only rendering that cannot be
-  declared is bar colouring, so a histogram names its rule in `bars`: `sign` (MACD, PPO) or `change` (Awesome Oscillator).
+  declared is bar colouring, so a histogram names its rule in `bars_by`: `sign` (MACD, PPO) or `change` (Awesome Oscillator).
 - An overlay is removed from the price chart by label prefix, so every overlay label starts with its abbr and no overlay
   abbr begins another's. The contract spec enforces both.
 - Pane chart settings also live in the entry, under `pane`. Their keys stay camelCase (`yMin`, `zeroLine`)
