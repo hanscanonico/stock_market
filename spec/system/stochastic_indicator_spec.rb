@@ -25,12 +25,6 @@ RSpec.describe "Stochastic indicator gating", type: :system do
         expect(page).to have_field("stochastic_periods[]", with: period.to_s)
       end
     end
-
-    it "does not show the sign-up teaser" do
-      visit_stochastic_indicator
-
-      expect(page).not_to have_text(I18n.t("gates.stochastic_teaser"))
-    end
   end
 
   context "as a free user" do
@@ -45,12 +39,6 @@ RSpec.describe "Stochastic indicator gating", type: :system do
         expect(page).to have_field("stochastic_periods[]", with: period.to_s)
       end
     end
-
-    it "does not show an upgrade prompt" do
-      visit_stochastic_indicator
-
-      expect(page).not_to have_text(I18n.t("gates.stochastic_upgrade"))
-    end
   end
 
   context "as a pro user" do
@@ -64,12 +52,6 @@ RSpec.describe "Stochastic indicator gating", type: :system do
       [5, 9, 14, 21].each do |period|
         expect(page).to have_field("stochastic_periods[]", with: period.to_s)
       end
-    end
-
-    it "does not show the upgrade prompt" do
-      visit_stochastic_indicator
-
-      expect(page).not_to have_text(I18n.t("gates.stochastic_upgrade"))
     end
   end
 end

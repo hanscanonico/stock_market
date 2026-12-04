@@ -3,9 +3,9 @@
 require "rails_helper"
 
 RSpec.describe "Indicator registry contract" do
-  IndicatorConfig::REGISTRY.each_value.select(&:default_period).each do |config|
-    it "offers #{config.kind}'s default period to every plan" do
-      expect(config.pro_periods & config.free_periods).to include(config.default_period)
+  IndicatorConfig::REGISTRY.each_value.reject(&:period_free?).each do |config|
+    it "starts #{config.kind} on one of its own periods" do
+      expect(config.periods).to include(config.default_period)
     end
   end
 
@@ -69,7 +69,7 @@ RSpec.describe "Indicator registry contract" do
 
   IndicatorConfig::REGISTRY.each_value.reject(&:period_free?).each do |config|
     it "colours every period #{config.kind} offers, and no other" do
-      expect(config.palette.keys).to match_array(config.pro_periods | config.free_periods)
+      expect(config.palette.keys).to match_array(config.periods)
       expect(config.palette.values).to all(match(/\Argb\(\d{1,3}, \d{1,3}, \d{1,3}\)\z/))
     end
   end

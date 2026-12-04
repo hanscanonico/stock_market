@@ -20,27 +20,5 @@ module Assets
       @asset_daily_change = @asset.daily_change_percent
       @asset_change_positive = @asset_daily_change && @asset_daily_change >= 0
     end
-
-    def gate_history
-      return if @ability.can?(:view_full_history, :asset)
-
-      min_start = 1.year.ago.to_date
-      @start_date = [@start_date, min_start].max if @start_date
-      @start_date ||= min_start
-      @history_limited = true
-    end
-
-    def gate_comparison
-      return unless @params[:compare_with].present? && @ability.cannot?(:compare_chart, :asset)
-
-      @comparison_locked = true
-      @compare_with_blocked = true
-    end
-
-    def gate_currency
-      return if @ability.can?(:select_currency, :asset)
-
-      @display_currency = nil
-    end
   end
 end

@@ -4,8 +4,6 @@ class SavedScreener < ApplicationRecord
   include Indicators::AlertConditionValidations
   include Indicators::AlertCondition
 
-  FREE_LIMIT = 1
-  PRO_LIMIT = 10
   RENOTIFY_COOLDOWN = 7.days
 
   belongs_to :user
@@ -16,7 +14,7 @@ class SavedScreener < ApplicationRecord
   scope :active, -> { where(active: true) }
   scope :notifying, -> { active.where(notify: true) }
 
-  before_validation :clamp_notify_for_free_plan
+  before_validation :clamp_notify_to_plan
 
   validates :name, presence: true, length: { maximum: 80 }
   validates :category, inclusion: { in: Asset::CATEGORIES + ["all"] }
@@ -29,22 +27,17 @@ class SavedScreener < ApplicationRecord
     Screeners::Fingerprint.for(condition: self, category: category)
   end
 
-  def quota_limit
-    user&.pro? ? PRO_LIMIT : FREE_LIMIT
-  end
-
   private
 
   # Clamped, not rejected, so a free user's save still succeeds. Downgraded users keep notify: true;
   # the nightly job re-checks the plan at send time.
-  def clamp_notify_for_free_plan
-    self.notify = false if notify? && user && !user.pro?
+  def clamp_notify_to_plan
+    self.notify = false if notify? && user && !Entitlement.notify_saved_screener?(user)
   end
 
   def below_saved_screener_quota
-    return if user.nil?
-    return if user.saved_screeners.count < quota_limit
+    return if user.nil? || Entitlement.saved_screener_quota_left?(user)
 
-    errors.add(:base, :saved_screener_quota_exceeded, limit: quota_limit)
+    errors.add(:base, :saved_screener_quota_exceeded, limit: Entitlement.saved_screener_limit(user))
   end
 end

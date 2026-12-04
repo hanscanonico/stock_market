@@ -24,11 +24,11 @@
                                                       required: true, maxlength: 80, class: "form-input" %>
       <%= f.submit t("saved_screeners.form.save"), class: "btn btn-primary btn-sm" %>
     <% end %>
-    <% unless current_user.pro? %>
+    <% unless can?(:notify_saved_screener, :asset) %>
       <p class="text-xs text-muted mt-1"><%= t("saved_screeners.form.free_hint") %></p>
     <% end %>
   <% elsif current_user.pro? %>
-    <p class="text-sm text-muted"><%= t("saved_screeners.form.quota_reached", limit: SavedScreener::PRO_LIMIT) %></p>
+    <p class="text-sm text-muted"><%= t("saved_screeners.form.quota_reached", limit: Entitlement.saved_screener_limit(current_user)) %></p>
   <% else %>
     <%= render "shared/gate_notice", type: :upgrade, message: t("gates.saved_screener_limit") %>
   <% end %>

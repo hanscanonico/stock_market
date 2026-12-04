@@ -5,13 +5,12 @@ sma:
   calculator: Indicators::SmaCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 20
   - 50
   - 100
   - 200
-  free_periods:
-  - 50
+  default_period: 20
   palette:
     20: rgb(255, 165, 0)
     50: rgb(153, 102, 255)
@@ -24,13 +23,12 @@ ema:
   calculator: Indicators::EmaCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 20
   - 50
   - 100
   - 200
-  free_periods:
-  - 50
+  default_period: 20
   palette:
     20: rgb(34, 197, 94)
     50: rgb(220, 38, 38)
@@ -44,13 +42,11 @@ rsi:
   calculator: Indicators::RsiCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 9
   - 14
   - 21
   - 25
-  free_periods:
-  - 14
   palette:
     9: rgb(239, 68, 68)
     14: rgb(14, 165, 233)
@@ -81,10 +77,9 @@ macd:
     signal: alerts.metrics.signal
     histogram: alerts.metrics.histogram
   fixed_period: true
-  pro_periods:
+  periods:
   - 26
-  free_periods:
-  - 26
+  default_period: 26
   palette:
     26: rgb(59, 130, 246)
   warmup_extra: 120
@@ -101,12 +96,11 @@ bollinger_bands:
     middle: alerts.metrics.band_middle
     upper: alerts.metrics.band_upper
     lower: alerts.metrics.band_lower
-  pro_periods:
+  periods:
   - 10
   - 20
   - 50
-  free_periods:
-  - 20
+  default_period: 10
   palette:
     10: rgb(20, 184, 166)
     20: rgb(245, 158, 11)
@@ -119,13 +113,12 @@ stochastic:
   outputs:
     k: alerts.metrics.stoch_k
     d: alerts.metrics.stoch_d
-  pro_periods:
+  periods:
   - 5
   - 9
   - 14
   - 21
-  free_periods:
-  - 14
+  default_period: 5
   palette:
     5: rgb(239, 68, 68)
     9: rgb(14, 165, 233)
@@ -152,13 +145,12 @@ atr:
   calculator: Indicators::AtrCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 7
   - 14
   - 21
   - 28
-  free_periods:
-  - 14
+  default_period: 7
   palette:
     7: rgb(16, 185, 129)
     14: rgb(234, 88, 12)
@@ -175,12 +167,11 @@ adx:
     adx: alerts.metrics.adx_line
     plus_di: alerts.metrics.plus_di
     minus_di: alerts.metrics.minus_di
-  pro_periods:
+  periods:
   - 14
   - 21
   - 28
-  free_periods:
-  - 14
+  default_period: 14
   palette:
     14: rgb(59, 130, 246)
     21: rgb(99, 102, 241)
@@ -224,12 +215,11 @@ cci:
   calculator: Indicators::CciCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 14
   - 20
   - 50
-  free_periods:
-  - 20
+  default_period: 14
   palette:
     14: rgb(239, 68, 68)
     20: rgb(14, 165, 233)
@@ -261,12 +251,11 @@ mfi:
   calculator: Indicators::MfiCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 9
   - 14
   - 21
-  free_periods:
-  - 14
+  default_period: 9
   palette:
     9: rgb(239, 68, 68)
     14: rgb(14, 165, 233)
@@ -291,13 +280,12 @@ williams_r:
   calculator: Indicators::WilliamsRCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 9
   - 14
   - 21
   - 28
-  free_periods:
-  - 14
+  default_period: 9
   palette:
     9: rgb(239, 68, 68)
     14: rgb(14, 165, 233)
@@ -347,12 +335,11 @@ aroon:
   outputs:
     up: alerts.metrics.aroon_up
     down: alerts.metrics.aroon_down
-  pro_periods:
+  periods:
   - 14
   - 25
   - 50
-  free_periods:
-  - 25
+  default_period: 14
   palette:
     14: rgb(239, 68, 68)
     25: rgb(14, 165, 233)
@@ -378,12 +365,10 @@ stochastic_rsi:
   outputs:
     k: alerts.metrics.stoch_k
     d: alerts.metrics.stoch_d
-  pro_periods:
+  periods:
   - 9
   - 14
   - 21
-  free_periods:
-  - 14
   palette:
     9: rgb(239, 68, 68)
     14: rgb(14, 165, 233)
@@ -423,12 +408,11 @@ donchian_channels:
     upper: alerts.metrics.band_upper
     middle: alerts.metrics.band_middle
     lower: alerts.metrics.band_lower
-  pro_periods:
+  periods:
   - 10
   - 20
   - 55
-  free_periods:
-  - 20
+  default_period: 10
   palette:
     10: rgb(239, 68, 68)
     20: rgb(14, 165, 233)
@@ -441,12 +425,11 @@ cmf:
   calculator: Indicators::CmfCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 10
   - 20
   - 21
-  free_periods:
-  - 20
+  default_period: 10
   palette:
     10: rgb(239, 68, 68)
     20: rgb(14, 165, 233)
@@ -469,12 +452,11 @@ roc:
   calculator: Indicators::RocCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 9
   - 14
   - 25
-  free_periods:
-  - 14
+  default_period: 9
   palette:
     9: rgb(239, 68, 68)
     14: rgb(14, 165, 233)
@@ -501,13 +483,12 @@ wma:
   calculator: Indicators::WmaCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 20
   - 50
   - 100
   - 200
-  free_periods:
-  - 50
+  default_period: 20
   palette:
     20: rgb(139, 92, 246)
     50: rgb(6, 182, 212)
@@ -520,13 +501,12 @@ hma:
   calculator: Indicators::HmaCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 20
   - 50
   - 100
   - 200
-  free_periods:
-  - 50
+  default_period: 20
   palette:
     20: rgb(236, 72, 153)
     50: rgb(20, 184, 166)
@@ -540,13 +520,12 @@ dema:
   calculator: Indicators::DemaCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 20
   - 50
   - 100
   - 200
-  free_periods:
-  - 50
+  default_period: 20
   palette:
     20: rgb(239, 68, 68)
     50: rgb(234, 88, 12)
@@ -560,13 +539,12 @@ tema:
   calculator: Indicators::TemaCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 20
   - 50
   - 100
   - 200
-  free_periods:
-  - 50
+  default_period: 20
   palette:
     20: rgb(168, 85, 247)
     50: rgb(52, 211, 153)
@@ -580,12 +558,11 @@ trix:
   calculator: Indicators::TrixCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 9
   - 14
   - 25
-  free_periods:
-  - 14
+  default_period: 9
   palette:
     9: rgb(251, 130, 44)
     14: rgb(108, 117, 230)
@@ -604,10 +581,9 @@ ppo:
     signal: alerts.metrics.signal
     histogram: alerts.metrics.histogram
   fixed_period: true
-  pro_periods:
+  periods:
   - 26
-  free_periods:
-  - 26
+  default_period: 26
   palette:
     26: rgb(59, 130, 246)
   warmup_extra: 120
@@ -622,12 +598,11 @@ dpo:
   calculator: Indicators::DpoCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 10
   - 20
   - 50
-  free_periods:
-  - 20
+  default_period: 10
   palette:
     10: rgb(239, 68, 68)
     20: rgb(14, 165, 233)
@@ -675,12 +650,11 @@ fisher_transform:
   calculator: Indicators::FisherTransformCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 9
   - 10
   - 14
-  free_periods:
-  - 10
+  default_period: 9
   palette:
     9: rgb(239, 68, 68)
     10: rgb(14, 165, 233)
@@ -705,12 +679,11 @@ force_index:
   calculator: Indicators::ForceIndexCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 9
   - 13
   - 21
-  free_periods:
-  - 13
+  default_period: 9
   palette:
     9: rgb(239, 68, 68)
     13: rgb(14, 165, 233)
@@ -734,12 +707,11 @@ vortex:
   outputs:
     vi_plus: alerts.metrics.vi_plus
     vi_minus: alerts.metrics.vi_minus
-  pro_periods:
+  periods:
   - 14
   - 21
   - 28
-  free_periods:
-  - 14
+  default_period: 14
   palette:
     14: rgb(59, 130, 246)
     21: rgb(99, 102, 241)
@@ -763,12 +735,11 @@ standard_deviation:
   calculator: Indicators::StandardDeviationCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 10
   - 20
   - 50
-  free_periods:
-  - 20
+  default_period: 10
   palette:
     10: rgb(239, 68, 68)
     20: rgb(14, 165, 233)
@@ -833,12 +804,11 @@ kama:
   calculator: Indicators::KamaCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 10
   - 20
   - 30
-  free_periods:
-  - 20
+  default_period: 10
   palette:
     10: rgb(253, 186, 116)
     20: rgb(251, 146, 60)
@@ -851,12 +821,11 @@ chande_momentum_oscillator:
   calculator: Indicators::ChandeMomentumOscillatorCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 9
   - 14
   - 20
-  free_periods:
-  - 14
+  default_period: 9
   palette:
     9: rgb(250, 204, 21)
     14: rgb(234, 179, 8)
@@ -869,12 +838,11 @@ choppiness_index:
   calculator: Indicators::ChoppinessIndexCalculatorService
   outputs:
     value: alerts.metrics.value
-  pro_periods:
+  periods:
   - 14
   - 20
   - 50
-  free_periods:
-  - 14
+  default_period: 14
   palette:
     14: rgb(167, 139, 250)
     20: rgb(139, 92, 246)
@@ -897,12 +865,11 @@ elder_ray:
   outputs:
     bull_power: alerts.metrics.bull_power
     bear_power: alerts.metrics.bear_power
-  pro_periods:
+  periods:
   - 9
   - 13
   - 21
-  free_periods:
-  - 13
+  default_period: 9
   palette:
     9: rgb(59, 130, 246)
     13: rgb(99, 102, 241)

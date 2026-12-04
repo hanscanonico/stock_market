@@ -47,12 +47,12 @@ RSpec.describe SavedScreener do
     context "with a free user" do
       let(:user) { create(:user) }
 
-      it "allows saving up to FREE_LIMIT screens" do
+      it "allows saving up to the free limit of screens" do
         create(:saved_screener, user: user)
         screener = build(:saved_screener, user: user)
 
         expect(screener).not_to be_valid
-        expect(screener.errors[:base].to_s).to include("#{SavedScreener::FREE_LIMIT} saved screen")
+        expect(screener.errors[:base].to_s).to include("#{Entitlement::FREE_SAVED_SCREENERS} saved screen")
       end
     end
 
@@ -64,8 +64,8 @@ RSpec.describe SavedScreener do
         expect(build(:saved_screener, user: user)).to be_valid
       end
 
-      it "blocks the screen beyond PRO_LIMIT" do
-        create_list(:saved_screener, SavedScreener::PRO_LIMIT, user: user)
+      it "blocks the screen beyond the pro limit" do
+        create_list(:saved_screener, Entitlement::PRO_SAVED_SCREENERS, user: user)
         expect(build(:saved_screener, user: user)).not_to be_valid
       end
     end

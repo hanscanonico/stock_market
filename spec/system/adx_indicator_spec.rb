@@ -25,12 +25,6 @@ RSpec.describe "ADX indicator gating", type: :system do
         expect(page).to have_field("adx_periods[]", with: period.to_s)
       end
     end
-
-    it "does not show the sign-up teaser" do
-      visit_adx_indicator
-
-      expect(page).not_to have_text(I18n.t("gates.adx_teaser"))
-    end
   end
 
   context "as a free user" do
@@ -45,12 +39,6 @@ RSpec.describe "ADX indicator gating", type: :system do
         expect(page).to have_field("adx_periods[]", with: period.to_s)
       end
     end
-
-    it "does not show an upgrade prompt" do
-      visit_adx_indicator
-
-      expect(page).not_to have_text(I18n.t("gates.adx_upgrade"))
-    end
   end
 
   context "as a pro user" do
@@ -64,12 +52,6 @@ RSpec.describe "ADX indicator gating", type: :system do
       [14, 21, 28].each do |period|
         expect(page).to have_field("adx_periods[]", with: period.to_s)
       end
-    end
-
-    it "does not show the upgrade prompt" do
-      visit_adx_indicator
-
-      expect(page).not_to have_text(I18n.t("gates.adx_upgrade"))
     end
   end
 end

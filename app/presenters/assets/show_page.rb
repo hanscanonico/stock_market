@@ -10,8 +10,8 @@ module Assets
     CHART_PARAMS = %i[start_date end_date compare_with display_currency comparison_mode].freeze
     ELIDING_INITIAL = /\A[aeiouhàâäéèêëîïôöùûü]/i # French "de" → "d'" before a vowel or mute h
 
-    def self.build(params:, ability:)
-      new(params: params, ability: ability)
+    def self.build(params:)
+      new(params: params)
     end
 
     attr_reader :asset, :asset_values,
@@ -21,12 +21,10 @@ module Assets
                 :display_currency, :available_currencies, :currency_options,
                 :converted_asset_values, :converted_comparison_values,
                 :chart_options,
-                :comparison_stats, :price_stats,
-                :history_limited
+                :comparison_stats, :price_stats
 
-    def initialize(params:, ability:)
+    def initialize(params:)
       @params = params
-      @ability = ability
       build!
     end
 
@@ -126,11 +124,8 @@ module Assets
 
     def build!
       load_asset_data
-      gate_history
-      gate_comparison
       load_comparison_data
       load_display_currency
-      gate_currency
       convert_all_values
       build_chart_options
       build_comparison_stats_if_needed
@@ -138,8 +133,6 @@ module Assets
     end
 
     def load_comparison_data
-      return if @compare_with_blocked
-
       @compare_with_symbol = CGI.unescape(@params[:compare_with].to_s)
       return if @compare_with_symbol.blank?
 
@@ -159,14 +152,6 @@ module Assets
       @display_currency = result.display_currency
       @available_currencies = result.available_currencies
       @currency_options = build_currency_options(result.available_currencies)
-    end
-
-    def gate_currency
-      super
-      return if @ability.can?(:select_currency, :asset)
-
-      @available_currencies = []
-      @currency_options = []
     end
 
     def convert_all_values

@@ -5,7 +5,6 @@ class IndicatorAlert < ApplicationRecord
   include Indicators::AlertCondition
 
   COMPARATORS = Indicators::Comparator.names.freeze
-  FREE_ALERT_LIMIT = 1
 
   belongs_to :user
   belongs_to :asset
@@ -45,10 +44,8 @@ class IndicatorAlert < ApplicationRecord
   private
 
   def below_alert_quota
-    return if user.nil?
-    return if user.pro?
-    return if user.indicator_alerts.active.count < FREE_ALERT_LIMIT
+    return if user.nil? || Entitlement.alert_quota_left?(user)
 
-    errors.add(:base, :alert_quota_exceeded, limit: FREE_ALERT_LIMIT)
+    errors.add(:base, :alert_quota_exceeded, limit: Entitlement.active_alert_limit(user))
   end
 end

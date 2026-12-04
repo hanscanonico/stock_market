@@ -6,7 +6,7 @@
     <%= link_to t("saved_screeners.index.new_screen"), screeners_path, class: "btn btn-primary btn-sm" %>
   </div>
 
-  <% unless current_user.pro? %>
+  <% unless can?(:notify_saved_screener, :asset) %>
     <div class="mb-4">
       <%= render "shared/gate_notice", type: :upgrade, message: t("gates.saved_screener_notify") %>
     </div>

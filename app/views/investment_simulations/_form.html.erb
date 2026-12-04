@@ -26,12 +26,12 @@
     </div>
     <div class="quick-filters">
       <span class="quick-filter-label text-sm font-semibold"><%= t("shared.quick_select.label") %></span>
-      <%= quick_select_buttons(max_period: user_signed_in? ? nil : 1.year) %>
+      <%= quick_select_buttons(max_period: Entitlement.simulation_quick_select_span(current_user)) %>
     </div>
     <% unless user_signed_in? %>
       <div class="<%= simulation_limit_notice_class(simulation_limit_reached?) %>">
         <% if simulation_limit_reached? %>
-          <p><%= t("investment_simulations.form.limit_reached", limit: Ability::DAILY_SIMULATION_LIMIT) %></p>
+          <p><%= t("investment_simulations.form.limit_reached", limit: Entitlement::GUEST_DAILY_SIMULATIONS) %></p>
           <p><%= link_to t("investment_simulations.form.sign_up_link"), new_user_registration_path %> <%= t("investment_simulations.form.sign_up_suffix") %></p>
         <% else %>
           <p>

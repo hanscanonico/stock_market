@@ -61,7 +61,7 @@ RSpec.describe IndicatorAlert, type: :model do
   end
 
   describe "free quota validation" do
-    it "allows up to FREE_ALERT_LIMIT active alerts for free user" do
+    it "allows up to the free limit of active alerts for free user" do
       alert = build(:indicator_alert, user: user, asset: asset)
       expect(alert).to be_valid
     end

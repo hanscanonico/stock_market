@@ -12,22 +12,26 @@ module ScreenerTracking
   end
 
   def screener_scans_remaining
-    return nil unless current_user&.free?
+    return nil unless current_user
 
-    [Ability::FREE_SCREENER_DAILY_LIMIT - screener_scans_used, 0].max
+    Entitlement.remaining(screener_scan_limit, screener_scans_used)
   end
 
   def screener_scan_allowed?(fingerprint)
-    return true if current_user&.pro?
-
-    ScreenerUsage.recorded?(current_user, fingerprint) ||
-      screener_scans_used < Ability::FREE_SCREENER_DAILY_LIMIT
+    Entitlement.within_limit?(screener_scan_limit, screener_scans_used) ||
+      ScreenerUsage.recorded?(current_user, fingerprint)
   end
 
   def record_screener_scan(fingerprint)
-    return unless current_user&.free?
+    return unless current_user && screener_scan_limit
 
     ScreenerUsage.record!(current_user, fingerprint)
     @screener_scans_used = nil
+  end
+
+  private
+
+  def screener_scan_limit
+    Entitlement.daily_screener_scan_limit(current_user)
   end
 end

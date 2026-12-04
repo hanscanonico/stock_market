@@ -14,15 +14,11 @@ module SimulationTracking
   end
 
   def simulation_limit_reached?
-    return false if user_signed_in?
-
-    simulation_count >= Ability::DAILY_SIMULATION_LIMIT
+    !Entitlement.within_limit?(Entitlement.daily_simulation_limit(current_user), simulation_count)
   end
 
   def remaining_simulations
-    return nil if user_signed_in?
-
-    [Ability::DAILY_SIMULATION_LIMIT - simulation_count, 0].max
+    Entitlement.remaining(Entitlement.daily_simulation_limit(current_user), simulation_count)
   end
 
   def simulation_limit_message

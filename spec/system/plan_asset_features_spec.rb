@@ -24,12 +24,6 @@ RSpec.describe "Plan-gated asset features", type: :system do
       expect(page).to have_button("All")
     end
 
-    it "does not show the history-limited notice" do
-      visit instrument_path(symbol: stock.symbol)
-
-      expect(page).not_to have_text(I18n.t("gates.history_limited"))
-    end
-
     it "shows the comparison selector" do
       visit instrument_path(symbol: stock.symbol)
 
@@ -63,12 +57,6 @@ RSpec.describe "Plan-gated asset features", type: :system do
       expect(page).to have_button("2Y")
       expect(page).to have_button("5Y")
       expect(page).to have_button("All")
-    end
-
-    it "does not show the history-limited notice" do
-      visit instrument_path(symbol: stock.symbol)
-
-      expect(page).not_to have_text(I18n.t("gates.history_limited"))
     end
 
     it "shows the comparison selector" do

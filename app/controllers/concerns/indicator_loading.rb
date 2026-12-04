@@ -6,38 +6,20 @@ module IndicatorLoading
 
   private
 
-  def gate_indicator(config)
-    return gate_parameterless_indicator(config) if config.period_free?
+  def indicator_selection(config)
+    return parameterless_indicator_selection(config) if config.period_free?
 
-    if can?(config.select_ability, :asset)
-      allowed_periods = config.pro_periods
-      access = :pro
-    elsif can?(config.view_ability, :asset)
-      allowed_periods = config.free_periods
-      access = :free
-    else
-      allowed_periods = []
-      access = :none
-    end
     requested = Array(show_params["#{config.kind}_periods"]).map(&:to_i).select(&:positive?)
-    { access: access, allowed_periods: allowed_periods, periods: allowed_periods & requested,
-      period_free: false, resolved_params: {} }
+    { periods: config.periods & requested, resolved_params: {} }
   end
 
-  def gate_parameterless_indicator(config)
-    base = { allowed_periods: nil, period_free: true }
-    return base.merge(access: :none, periods: [], resolved_params: {}) unless can?(config.view_ability, :asset)
+  def parameterless_indicator_selection(config)
+    return { periods: [], resolved_params: {} } unless show_params["#{config.kind}_enabled"] == "1"
 
-    unless show_params["#{config.kind}_enabled"] == "1"
-      return base.merge(access: :free, periods: [],
-                        resolved_params: {})
-    end
-
-    resolved_params = config.resolve_params(show_params["#{config.kind}_params"])
-    base.merge(access: :free, periods: nil, resolved_params: resolved_params)
+    { periods: nil, resolved_params: config.resolve_params(show_params["#{config.kind}_params"]) }
   end
 
-  def build_indicator_data(config, periods:, resolved_params: {}, **)
+  def build_indicator_data(config, periods:, resolved_params:)
     return { datasets: [], warmup_values: [] } if periods&.empty? || @comparison_asset.present?
 
     warmup = load_warmup(periods, extra: config.warmup_rows(period: periods&.max, params: resolved_params))

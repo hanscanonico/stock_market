@@ -14,22 +14,18 @@ module Assets
       keyword_init: true
     )
 
-    def self.call(params:, ability:)
-      new(params: params, ability: ability).call
+    def self.call(params:)
+      new(params: params).call
     end
 
-    def initialize(params:, ability:)
+    def initialize(params:)
       @params = params
-      @ability = ability
     end
 
     def call
       load_asset_data
-      gate_history
-      gate_comparison
       load_comparison_marker
       load_display_currency
-      gate_currency
       convert_main_values
       build_result
     end
@@ -37,7 +33,7 @@ module Assets
     private
 
     def load_comparison_marker
-      return if @compare_with_blocked || @params[:compare_with].blank?
+      return if @params[:compare_with].blank?
 
       @comparison_asset = Asset.find_by_symbol(CGI.unescape(@params[:compare_with].to_s))
     end

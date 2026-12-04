@@ -12,8 +12,6 @@ class UserChartPreferencesController < ApplicationController
     kind = params[:kind].to_s
     @config = IndicatorConfig::REGISTRY[kind.to_sym]
     return head :unprocessable_entity if @config.nil?
-    return head :forbidden if cannot?(@config.view_ability, :asset)
-
     return head :ok if @preference.enabled_indicators.any? { |e| e["kind"] == kind }
 
     entry = append_indicator_entry(@config)
@@ -35,8 +33,6 @@ class UserChartPreferencesController < ApplicationController
   end
 
   def update_params
-    return head :forbidden if cannot?(@config.view_ability, :asset)
-
     kind = @config.kind.to_s
     new_params = build_indicator_params(@config)
     @preference.enabled_indicators = @preference.enabled_indicators.map do |e|
@@ -102,8 +98,7 @@ class UserChartPreferencesController < ApplicationController
     if config.period_free?
       config.params.transform_keys(&:to_s).transform_values(&:to_s)
     else
-      allowed = can?(config.select_ability, :asset) ? config.pro_periods : config.free_periods
-      { "periods" => [config.default_period_in(allowed)] }
+      { "periods" => [config.default_period] }
     end
   end
 
@@ -114,8 +109,7 @@ class UserChartPreferencesController < ApplicationController
         out[key.to_s] = val.present? ? val.to_s : config.params[key].to_s
       end
     else
-      allowed = can?(config.select_ability, :asset) ? config.pro_periods : config.free_periods
-      periods = Array(params[:periods]).map(&:to_i).select(&:positive?) & allowed
+      periods = Array(params[:periods]).map(&:to_i).select(&:positive?) & config.periods
       { "periods" => periods }
     end
   end

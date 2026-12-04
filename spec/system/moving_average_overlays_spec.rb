@@ -26,12 +26,6 @@ RSpec.describe "Moving average overlay indicators (WMA, HMA, DEMA, TEMA)", type:
             expect(page).to have_field("#{kind}_periods[]", with: period.to_s)
           end
         end
-
-        it "does not show the sign-up teaser" do
-          visit indicator_path
-
-          expect(page).not_to have_text(I18n.t("gates.#{kind}_teaser"))
-        end
       end
 
       context "as a free user" do
@@ -46,12 +40,6 @@ RSpec.describe "Moving average overlay indicators (WMA, HMA, DEMA, TEMA)", type:
             expect(page).to have_field("#{kind}_periods[]", with: period.to_s)
           end
         end
-
-        it "does not show an upgrade prompt" do
-          visit indicator_path
-
-          expect(page).not_to have_text(I18n.t("gates.#{kind}_upgrade"))
-        end
       end
 
       context "as a pro user" do
@@ -65,12 +53,6 @@ RSpec.describe "Moving average overlay indicators (WMA, HMA, DEMA, TEMA)", type:
           [20, 50, 100, 200].each do |period|
             expect(page).to have_field("#{kind}_periods[]", with: period.to_s)
           end
-        end
-
-        it "does not show the upgrade prompt" do
-          visit indicator_path
-
-          expect(page).not_to have_text(I18n.t("gates.#{kind}_upgrade"))
         end
 
         context "with a period selected" do

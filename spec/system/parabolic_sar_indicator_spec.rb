@@ -24,12 +24,6 @@ RSpec.describe "Parabolic SAR indicator gating", type: :system do
       expect(page).to have_text(I18n.t("assets.show.parabolic_sar.title"))
     end
 
-    it "does not show the sign-up teaser" do
-      visit_psar_indicator
-
-      expect(page).not_to have_text(I18n.t("gates.parabolic_sar_teaser"))
-    end
-
     it "shows param inputs for step and max" do
       visit_psar_indicator
 

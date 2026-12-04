@@ -53,90 +53,62 @@ RSpec.describe Ability, type: :model do
     end
   end
 
-  describe "plan-gated asset abilities" do
-    context "when user is a free (registered) user" do
-      let(:user) { create(:user) }
-      let(:ability) { Ability.new(user) }
+  describe "plan matrix" do
+    let(:free_user) { create(:user) }
+    let(:pro_user) { create(:user, :pro) }
 
-      it "can view full history" do
-        expect(ability).to be_able_to(:view_full_history, :asset)
-      end
-
-      it "can compare chart" do
-        expect(ability).to be_able_to(:compare_chart, :asset)
-      end
-
-      it "can select currency" do
-        expect(ability).to be_able_to(:select_currency, :asset)
-      end
-
-      it "can compare simulation" do
-        expect(ability).to be_able_to(:compare_simulation, :investment)
-      end
-
-      it "can view sma" do
-        expect(ability).to be_able_to(:view_sma, :asset)
-      end
-
-      it "can select sma period" do
-        expect(ability).to be_able_to(:select_sma_period, :asset)
+    {
+      [:compare_simulation, :investment] => { guest: true, free: true, pro: true },
+      [:simulate, :investment] => { guest: true, free: true, pro: true },
+      [:use_screener, :asset] => { guest: false, free: true, pro: true },
+      [:create_indicator_alert, :asset] => { guest: false, free: true, pro: true },
+      [:create_saved_screener, :asset] => { guest: false, free: true, pro: true },
+      [:notify_saved_screener, :asset] => { guest: false, free: false, pro: true },
+      [:create, Arena::Agent] => { guest: false, free: false, pro: true }
+    }.each do |(action, subject), expected|
+      expected.each do |plan, allowed|
+        it "#{allowed ? 'lets' : 'refuses'} a #{plan} #{action} #{subject}" do
+          user = { guest: nil, free: free_user, pro: pro_user }.fetch(plan)
+          expect(Ability.new(user).can?(action, subject)).to be(allowed)
+        end
       end
     end
 
-    context "when user is a pro user" do
-      let(:user) { create(:user, :pro) }
-      let(:ability) { Ability.new(user) }
-
-      it "can view full history" do
-        expect(ability).to be_able_to(:view_full_history, :asset)
+    context "with the free alert quota in use" do
+      before do
+        create(:indicator_alert, user: free_user)
+        create(:indicator_alert, user: pro_user)
       end
 
-      it "can compare chart" do
-        expect(ability).to be_able_to(:compare_chart, :asset)
+      it "refuses a free user another alert" do
+        expect(Ability.new(free_user)).not_to be_able_to(:create_indicator_alert, :asset)
       end
 
-      it "can select currency" do
-        expect(ability).to be_able_to(:select_currency, :asset)
-      end
-
-      it "can compare simulation" do
-        expect(ability).to be_able_to(:compare_simulation, :investment)
-      end
-
-      it "can view sma" do
-        expect(ability).to be_able_to(:view_sma, :asset)
-      end
-
-      it "can select sma period" do
-        expect(ability).to be_able_to(:select_sma_period, :asset)
+      it "lets a pro user add another alert" do
+        expect(Ability.new(pro_user)).to be_able_to(:create_indicator_alert, :asset)
       end
     end
 
-    context "when user is a guest" do
-      let(:ability) { Ability.new(nil) }
-
-      it "can view full history" do
-        expect(ability).to be_able_to(:view_full_history, :asset)
+    context "with the free saved-screen quota in use" do
+      before do
+        create(:saved_screener, user: free_user)
+        create(:saved_screener, user: pro_user)
       end
 
-      it "can compare chart" do
-        expect(ability).to be_able_to(:compare_chart, :asset)
+      it "refuses a free user another saved screen" do
+        expect(Ability.new(free_user)).not_to be_able_to(:create_saved_screener, :asset)
       end
 
-      it "can select currency" do
-        expect(ability).to be_able_to(:select_currency, :asset)
+      it "lets a pro user save another screen" do
+        expect(Ability.new(pro_user)).to be_able_to(:create_saved_screener, :asset)
       end
+    end
 
-      it "can compare simulation" do
-        expect(ability).to be_able_to(:compare_simulation, :investment)
-      end
+    context "with the pro saved-screen quota in use" do
+      before { create_list(:saved_screener, Entitlement::PRO_SAVED_SCREENERS, user: pro_user) }
 
-      it "can view sma" do
-        expect(ability).to be_able_to(:view_sma, :asset)
-      end
-
-      it "can select sma period" do
-        expect(ability).to be_able_to(:select_sma_period, :asset)
+      it "refuses a pro user another saved screen" do
+        expect(Ability.new(pro_user)).not_to be_able_to(:create_saved_screener, :asset)
       end
     end
   end

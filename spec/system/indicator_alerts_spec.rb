@@ -151,7 +151,7 @@ RSpec.describe "Indicator Alerts", type: :system, js: true do
 
       click_button I18n.t("alerts.form.save")
 
-      expect(page).to have_text(I18n.t("activerecord.errors.models.indicator_alert.attributes.base.alert_quota_exceeded", limit: IndicatorAlert::FREE_ALERT_LIMIT))
+      expect(page).to have_text(I18n.t("activerecord.errors.models.indicator_alert.attributes.base.alert_quota_exceeded", limit: Entitlement::FREE_ACTIVE_ALERTS))
     end
   end
 end

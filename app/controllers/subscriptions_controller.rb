@@ -13,10 +13,10 @@ class SubscriptionsController < ApplicationController
     track_paywall_view
     @instrument_count = Asset.count
     @indicator_count = IndicatorConfig::REGISTRY.size
-    @free_alert_limit = IndicatorAlert::FREE_ALERT_LIMIT
-    @free_screener_limit = Ability::FREE_SCREENER_DAILY_LIMIT
-    @free_saved_screener_limit = SavedScreener::FREE_LIMIT
-    @pro_saved_screener_limit = SavedScreener::PRO_LIMIT
+    @free_alert_limit = Entitlement::FREE_ACTIVE_ALERTS
+    @free_screener_limit = Entitlement::FREE_DAILY_SCREENER_SCANS
+    @free_saved_screener_limit = Entitlement::FREE_SAVED_SCREENERS
+    @pro_saved_screener_limit = Entitlement::PRO_SAVED_SCREENERS
   end
 
   def create
