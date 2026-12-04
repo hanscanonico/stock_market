@@ -57,9 +57,7 @@ module Investments
     end
 
     def extract_comparison_portfolio_values(comparison_chart_data)
-      portfolio_dataset = comparison_chart_data[:datasets].find do |dataset|
-        dataset[:label] == I18n.t("investment_simulations.chart.portfolio_value")
-      end
+      portfolio_dataset = comparison_chart_data[:datasets].find { |dataset| dataset[:key] == :portfolio_value }
       portfolio_dataset&.dig(:data) || []
     end
 

@@ -13,8 +13,8 @@ RSpec.describe Investments::SimulationCalculatorService do
     { "2024-01-05" => 100.0, "2024-01-08" => 110.0, "2024-02-06" => 125.0, "2024-03-06" => 200.0,
       "2024-04-05" => 250.0, "2024-04-08" => 260.0, "2024-04-10" => 300.0 }
   end
-  let(:invested_series) { result[:chart_data][:datasets].find { |d| d[:label] == "Cumulative Invested" }[:data] }
-  let(:value_series) { result[:chart_data][:datasets].find { |d| d[:label] == "Portfolio Value" }[:data] }
+  let(:invested_series) { result[:chart_data][:datasets].find { |d| d[:key] == :cumulative_invested }[:data] }
+  let(:value_series) { result[:chart_data][:datasets].find { |d| d[:key] == :portfolio_value }[:data] }
 
   before do
     closes.each { |date, close| create(:stock_value, asset: stock, date: Date.parse(date), close: close) }
