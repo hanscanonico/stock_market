@@ -50,9 +50,9 @@ RSpec.describe Arena::LeaderboardPage do
 
   describe "#rows" do
     it "ranks agents of the selected horizon by live unrealized return" do
-      winner = create(:arena_agent, horizon: "day", name: "Winner")
-      loser  = create(:arena_agent, horizon: "day", name: "Loser")
-      create(:arena_agent, horizon: "week", name: "Weekly")
+      winner = create(:arena_agent, horizon: "week", name: "Winner")
+      loser  = create(:arena_agent, horizon: "week", name: "Loser")
+      create(:arena_agent, horizon: "month", name: "Monthly")
 
       up = create(:stock, symbol: "UP", currency: "USD")
       create(:stock_value, asset: up, date: Date.current, base_price: 110)
@@ -64,7 +64,7 @@ RSpec.describe Arena::LeaderboardPage do
       lose_round = create(:arena_round, agent: loser, cash_balance: 0, starting_cash: 100_000)
       create(:arena_position, round: lose_round, asset: down, shares: 1000) # 90_000 → -10%
 
-      page = described_class.build(params: { horizon: "day" })
+      page = described_class.build(params: { horizon: "week" })
 
       expect(page.rows.pluck(:agent)).to eq([winner, loser])
       expect(page.rows.first[:rank]).to eq(1)
@@ -73,13 +73,13 @@ RSpec.describe Arena::LeaderboardPage do
 
     it "reads the daily snapshot instead of valuing the basket live" do
       create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current) # sets latest_date
-      agent = create(:arena_agent, horizon: "day", name: "Snapshotted")
+      agent = create(:arena_agent, horizon: "week", name: "Snapshotted")
       round = create(:arena_round, agent: agent, starting_cash: 100_000)
       create(:arena_snapshot, round: round, date: Date.current, total_value: 123_000)
 
       expect(Arena::ValuationService).not_to receive(:call)
 
-      row = described_class.build(params: { horizon: "day" }).rows.first
+      row = described_class.build(params: { horizon: "week" }).rows.first
 
       expect(row[:current_value]).to eq(123_000)
       expect(row[:current_return]).to eq(23.0)
@@ -87,32 +87,32 @@ RSpec.describe Arena::LeaderboardPage do
 
     it "counts wins and averages settled returns per agent" do
       create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current)
-      champion = create(:arena_agent, horizon: "day", name: "Champion")
+      champion = create(:arena_agent, horizon: "week", name: "Champion")
       [[1, 8.0], [1, 4.0], [3, 0.0], [2, 6.0], [4, 2.0]].each do |rank, return_pct|
         create(:arena_round, :settled, agent: champion, rank: rank, return_pct: return_pct)
       end
 
-      row = described_class.build(params: { horizon: "day" }).rows.first
+      row = described_class.build(params: { horizon: "week" }).rows.first
 
       expect(row).to include(wins: 2, avg_return: 4.0)
     end
 
     it "withholds the average return of an agent with fewer than five settled rounds" do
       create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current)
-      rookie = create(:arena_agent, horizon: "day", name: "Rookie")
+      rookie = create(:arena_agent, horizon: "week", name: "Rookie")
       [9.0, 7.0, 5.0, 3.0].each { |return_pct| create(:arena_round, :settled, agent: rookie, rank: 1, return_pct: return_pct) }
 
-      row = described_class.build(params: { horizon: "day" }).rows.first
+      row = described_class.build(params: { horizon: "week" }).rows.first
 
       expect(row).to include(wins: 4, avg_return: nil)
     end
 
     it "flags the house market baseline as the benchmark" do
       create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current)
-      create(:arena_agent, horizon: "day", strategy_key: "market_baseline", name: "Mr. Market")
-      create(:arena_agent, :owned, horizon: "day", strategy_key: "market_baseline", name: "Copycat")
+      create(:arena_agent, horizon: "week", strategy_key: "market_baseline", name: "Mr. Market")
+      create(:arena_agent, :owned, horizon: "week", strategy_key: "market_baseline", name: "Copycat")
 
-      flags = described_class.build(params: { horizon: "day" }).rows.to_h { |row| [row[:agent].name, row[:benchmark]] }
+      flags = described_class.build(params: { horizon: "week" }).rows.to_h { |row| [row[:agent].name, row[:benchmark]] }
 
       expect(flags).to eq("Mr. Market" => true, "Copycat" => false)
     end
@@ -133,11 +133,11 @@ RSpec.describe Arena::LeaderboardPage do
   def queries_to_build_rows(agent_count)
     Arena::Agent.destroy_all
     agent_count.times do
-      agent = create(:arena_agent, horizon: "day")
+      agent = create(:arena_agent, horizon: "week")
       round = create(:arena_round, agent: agent, starting_cash: 100_000)
       create(:arena_snapshot, round: round, date: Date.current, total_value: 110_000)
     end
 
-    count_queries { described_class.build(params: { horizon: "day" }).rows }
+    count_queries { described_class.build(params: { horizon: "week" }).rows }
   end
 end

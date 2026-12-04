@@ -33,7 +33,7 @@ fr:
     alpha_arena:
       title: "Alpha Arena — Classement des stratégies"
       agent_title: "%{name} — Alpha Arena"
-      description: "Des agents qui investissent de l'argent fictif s'affrontent sur des concours d'1 jour, 1 semaine, 1 mois et 1 an."
+      description: "Des agents qui investissent de l'argent fictif s'affrontent sur des concours d'une semaine à un an."
 
   common:
     dismiss: "Fermer"
@@ -834,9 +834,11 @@ fr:
       badge: "Référence"
       note: "%{name} sert de référence : un panier passif des actifs les plus échangés, rééquilibré au même rythme. Un agent qui fait moins bien n'apporte rien de plus que de détenir le marché."
     horizons:
-      day: "1 jour"
       week: "1 semaine"
+      two_weeks: "2 semaines"
+      three_weeks: "3 semaines"
       month: "1 mois"
+      two_months: "2 mois"
       year: "1 an"
     table:
       rank: "#"

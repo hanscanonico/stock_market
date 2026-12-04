@@ -15,7 +15,7 @@ RSpec.describe Arena::DailyJob do
 
   it "opens a round and allocates on the first run" do
     3.times { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }
-    agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 2 })
+    agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 2 })
 
     described_class.perform_now
 
@@ -24,14 +24,16 @@ RSpec.describe Arena::DailyJob do
     expect(round.positions.status_open.count).to eq(2)
   end
 
-  context "when the day advances" do
+  context "when the next week begins" do
+    let(:day1) { Date.current - 7 }
+
     it "settles the previous round and opens a fresh one" do
       assets = Array.new(3) { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }
-      agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 2 })
-      described_class.perform_now # opens the day1 round
+      agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 2 })
+      described_class.perform_now # opens last week's round
 
       assets.each { |asset| create(:stock_value, asset: asset, date: Date.current, base_price: 130) }
-      described_class.perform_now # settles day1, opens today's round
+      described_class.perform_now # settles it, opens this week's round
 
       settled = agent.rounds.where(status: "settled")
       expect(settled.count).to eq(1)
@@ -61,8 +63,8 @@ RSpec.describe Arena::DailyJob do
   context "when an agent's turn raises" do
     it "reports the exception to Sentry with context and still processes other agents" do
       3.times { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }
-      failing_agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 2 })
-      healthy_agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 2 })
+      failing_agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 2 })
+      healthy_agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 2 })
 
       # sentry-rails' own ActiveJob wrapper calls the unconfigured real client; stub it so only the
       # app-level Sentry calls below are exercised.
@@ -71,7 +73,7 @@ RSpec.describe Arena::DailyJob do
       expect(Sentry).to receive(:capture_exception).with(
         instance_of(RuntimeError),
         hash_including(extra: hash_including(agent_id: failing_agent.id, agent_slug: failing_agent.slug,
-                                             horizon: "day"))
+                                             horizon: "week"))
       )
       allow(Arena::RoundOpeningService).to receive(:call).and_call_original
       allow(Arena::RoundOpeningService).to receive(:call).with(agent: failing_agent, on: anything)
@@ -91,8 +93,8 @@ RSpec.describe Arena::DailyJob do
     end
 
     it "requests a decision for each Claude agent that opens a round today, before it trades" do
-      claude = create(:arena_agent, strategy_key: "claude_sonnet", horizon: "day")
-      create(:arena_agent, strategy_key: "momentum_5d", horizon: "day")
+      claude = create(:arena_agent, strategy_key: "claude_sonnet", horizon: "week")
+      create(:arena_agent, strategy_key: "momentum_5d", horizon: "week")
       calls = []
       allow(Arena::ClaudeDecisionService).to receive(:call) { |agent:, as_of:| calls << [:decide, agent, as_of] }
       allow(Arena::RoundOpeningService).to receive(:call).and_wrap_original do |original, agent:, on:|
@@ -126,8 +128,8 @@ RSpec.describe Arena::DailyJob do
 
     context "when one agent's request raises" do
       it "still requests the others and runs every agent's turn" do
-        failing = create(:arena_agent, strategy_key: "claude_haiku", horizon: "day")
-        healthy = create(:arena_agent, strategy_key: "claude_opus", horizon: "day")
+        failing = create(:arena_agent, strategy_key: "claude_haiku", horizon: "week")
+        healthy = create(:arena_agent, strategy_key: "claude_opus", horizon: "week")
         allow(Arena::ClaudeDecisionService).to receive(:call).with(agent: failing, as_of: day1)
                                                              .and_raise(RuntimeError, "boom")
 

@@ -5,7 +5,7 @@ FactoryBot.define do
     sequence(:name) { |n| "Agent #{n}" }
     sequence(:slug) { |n| "agent-#{n}" }
     strategy_key { "momentum_5d" }
-    horizon { "day" }
+    horizon { "week" }
     config { {} }
     active { true }
     public { true }

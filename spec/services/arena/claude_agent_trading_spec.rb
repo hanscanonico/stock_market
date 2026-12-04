@@ -79,7 +79,7 @@ RSpec.describe "Claude agent trading through the engine" do
   end
 
   context "with a day-horizon round opened without a decision" do
-    let(:agent) { create(:arena_agent, strategy_key: "claude_haiku", horizon: "day", config: { "top_n" => 2 }) }
+    let(:agent) { create(:arena_agent, strategy_key: "claude_haiku", horizon: "week", config: { "top_n" => 2 }) }
 
     it "stays in cash for the day" do
       round = Arena::RoundOpeningService.call(agent: agent, on: Date.current)

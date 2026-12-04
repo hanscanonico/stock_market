@@ -2,7 +2,7 @@
 
 module Arena
   # Creates (idempotently) the house roster — every registered strategy across
-  # all four horizons. Rounds are opened by Arena::DailyJob.
+  # every competitive horizon. Rounds are opened by Arena::DailyJob.
   class BootstrapService
     include Callable
 
@@ -16,7 +16,7 @@ module Arena
 
     def ensure_agent(strategy_key, horizon)
       entry = Arena::StrategyRegistry.fetch(strategy_key)
-      slug = "#{strategy_key.to_s.dasherize}-#{horizon}"
+      slug = "#{strategy_key.to_s.dasherize}-#{horizon.dasherize}"
       Arena::Agent.find_or_create_by!(slug: slug) do |agent|
         agent.name = "#{entry.label} (#{horizon.titleize})"
         agent.strategy_key = strategy_key.to_s
