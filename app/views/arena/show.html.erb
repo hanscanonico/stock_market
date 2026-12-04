@@ -5,7 +5,7 @@
     <%= link_to t("arena.agent.back"), alpha_arena_path, class: "text-sm text-muted" %>
   </div>
 
-  <div class="flex flex-between mb-6">
+  <div class="flex flex-between items-start gap-4 mb-6">
     <div>
       <h1 class="text-2xl font-bold"><%= @agent_page.agent.name %></h1>
       <% if @agent_page.agent.continuous? %>
