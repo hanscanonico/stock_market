@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Arena agent detail page", type: :feature do
-  let!(:agent) { create(:arena_agent, name: "Momentum Rider", slug: "momentum-rider", horizon: "day") }
+  let!(:agent) { create(:arena_agent, name: "Momentum Rider", slug: "momentum-rider", horizon: "week") }
   let!(:stock) { create(:stock, symbol: "FEAT", name: "Feature Corp", currency: "USD") }
 
   before do

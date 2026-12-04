@@ -101,7 +101,7 @@ RSpec.describe Arena::ReplayService, "parity with the live engine" do
   it "keeps the same books as the live engine advanced day by day" do
     seed_market
     agents = [
-      create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 3 }),
+      create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 3 }),
       create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 3 }),
       create(:arena_agent, strategy_key: "random_monkey", horizon: "week", config: { "top_n" => 4 }),
       create(:arena_agent, strategy_key: "oversold_rsi", horizon: "month", config: { "top_n" => 3, "max_rsi" => 60 }),
@@ -110,7 +110,7 @@ RSpec.describe Arena::ReplayService, "parity with the live engine" do
       create(:arena_agent, strategy_key: "bollinger_breakout", horizon: "week", config: { "top_n" => 2 }),
       create(:arena_agent, strategy_key: "market_baseline", horizon: "month", config: { "top_n" => 4 }),
       create(:arena_agent, strategy_key: "goldbug", horizon: "week", config: { "universe_category" => "commodity" }),
-      create(:arena_agent, strategy_key: "crypto_degen", horizon: "day", config: { "universe_category" => "crypto" })
+      create(:arena_agent, strategy_key: "crypto_degen", horizon: "week", config: { "universe_category" => "crypto" })
     ]
     advance_live(agents)
     runs = replay_each(agents)
@@ -134,7 +134,7 @@ RSpec.describe Arena::ReplayService, "parity with the live engine" do
       seed_market
       agents = [
         create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 3 }),
-        create(:arena_agent, strategy_key: "random_monkey", horizon: "day", config: { "top_n" => 4 }),
+        create(:arena_agent, strategy_key: "random_monkey", horizon: "week", config: { "top_n" => 4 }),
         create(:arena_agent, strategy_key: "dog_of_week", horizon: "month", config: { "top_n" => 2 })
       ]
       advance_live(agents)

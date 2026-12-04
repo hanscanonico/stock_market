@@ -83,7 +83,7 @@ RSpec.describe Arena::AgentCreationService do
     it "does not enqueue for a public agent (it joins its cohort next turn)" do
       described_class.call(
         user: user,
-        params: { name: "Cohort Bot", strategy_key: "momentum_5d", public: "1", horizon: "day" }
+        params: { name: "Cohort Bot", strategy_key: "momentum_5d", public: "1", horizon: "week" }
       )
 
       expect(Arena::OpenAgentRoundJob).not_to have_received(:perform_later)

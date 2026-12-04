@@ -6,155 +6,117 @@ RSpec.describe Arena::Calendar do
   describe ".window_for" do
     let(:date) { Date.new(2026, 6, 10) } # Wednesday
 
-    it "returns a single-day window for :day" do
-      expect(described_class.window_for(:day, date)).to eq(started_on: date, ends_on: date)
-    end
-
     it "returns the ISO week window for :week (Mon–Sun)" do
       expect(described_class.window_for(:week, date)).to eq(
-        started_on: Date.new(2026, 6, 8),
-        ends_on: Date.new(2026, 6, 14)
+        started_on: Date.new(2026, 6, 8), ends_on: Date.new(2026, 6, 14)
+      )
+    end
+
+    it "returns a two-week block counted from the 2024-01-01 epoch for :two_weeks" do
+      expect(described_class.window_for(:two_weeks, date)).to eq(
+        started_on: Date.new(2026, 6, 1), ends_on: Date.new(2026, 6, 14)
+      )
+    end
+
+    it "returns a three-week block counted from the 2024-01-01 epoch for :three_weeks" do
+      expect(described_class.window_for(:three_weeks, date)).to eq(
+        started_on: Date.new(2026, 6, 1), ends_on: Date.new(2026, 6, 21)
       )
     end
 
     it "returns the calendar month window for :month" do
       expect(described_class.window_for(:month, date)).to eq(
-        started_on: Date.new(2026, 6, 1),
-        ends_on: Date.new(2026, 6, 30)
+        started_on: Date.new(2026, 6, 1), ends_on: Date.new(2026, 6, 30)
+      )
+    end
+
+    it "returns the two-month block (May–Jun) for :two_months" do
+      expect(described_class.window_for(:two_months, date)).to eq(
+        started_on: Date.new(2026, 5, 1), ends_on: Date.new(2026, 6, 30)
       )
     end
 
     it "returns the calendar year window for :year" do
       expect(described_class.window_for(:year, date)).to eq(
-        started_on: Date.new(2026, 1, 1),
-        ends_on: Date.new(2026, 12, 31)
+        started_on: Date.new(2026, 1, 1), ends_on: Date.new(2026, 12, 31)
       )
-    end
-
-    it "raises for an unknown horizon" do
-      expect { described_class.window_for(:fortnight, date) }.to raise_error(ArgumentError, /unknown horizon/)
     end
 
     it "returns an open-ended window for :continuous" do
       expect(described_class.window_for(:continuous, date)).to eq(started_on: date, ends_on: nil)
     end
-  end
 
-  describe "continuous horizon" do
-    let(:started) { Date.new(2026, 6, 1) }
-
-    it "never ends" do
-      expect(described_class.period_ended?(:continuous, started, started + 365)).to be false
+    it "raises for the retired :day horizon" do
+      expect { described_class.window_for(:day, date) }.to raise_error(ArgumentError, /unknown horizon/)
     end
 
-    it "rebalances daily after the open day" do
-      expect(described_class.rebalance_due?(:continuous, started, started)).to be false
-      expect(described_class.rebalance_due?(:continuous, started, started + 1)).to be true
+    it "tiles every multi-week horizon without gaps across a year boundary" do
+      %i[two_weeks three_weeks].each do |horizon|
+        first = described_class.window_for(horizon, Date.new(2026, 12, 20))
+        following = described_class.window_for(horizon, first[:ends_on] + 1)
+        expect(following[:started_on]).to eq(first[:ends_on] + 1)
+      end
+    end
+  end
+
+  describe ".one_round_after" do
+    let(:date) { Date.new(2026, 1, 31) }
+
+    it "adds whole weeks or months" do
+      aggregate_failures do
+        expect(described_class.one_round_after(:week, date)).to eq(Date.new(2026, 2, 7))
+        expect(described_class.one_round_after(:two_weeks, date)).to eq(Date.new(2026, 2, 14))
+        expect(described_class.one_round_after(:three_weeks, date)).to eq(Date.new(2026, 2, 21))
+        expect(described_class.one_round_after(:month, date)).to eq(Date.new(2026, 2, 28))
+        expect(described_class.one_round_after(:two_months, date)).to eq(Date.new(2026, 3, 31))
+        expect(described_class.one_round_after(:year, date)).to eq(Date.new(2027, 1, 31))
+      end
     end
   end
 
   describe ".period_ended?" do
-    context "with :day horizon" do
-      it "is false on the same day" do
-        d = Date.new(2026, 6, 10)
-        expect(described_class.period_ended?(:day, d, d)).to be false
-      end
-
-      it "is true the following day" do
-        d = Date.new(2026, 6, 10)
-        expect(described_class.period_ended?(:day, d, d + 1)).to be true
-      end
+    it "never ends a :continuous round" do
+      started = Date.new(2026, 6, 1)
+      expect(described_class.period_ended?(:continuous, started, started + 365)).to be false
     end
 
-    context "with :week horizon" do
-      let(:monday) { Date.new(2026, 6, 8) }
+    {
+      week: [Date.new(2026, 6, 10), Date.new(2026, 6, 14), Date.new(2026, 6, 15)],
+      two_weeks: [Date.new(2026, 6, 10), Date.new(2026, 6, 14), Date.new(2026, 6, 15)],
+      three_weeks: [Date.new(2026, 6, 10), Date.new(2026, 6, 21), Date.new(2026, 6, 22)],
+      month: [Date.new(2026, 6, 10), Date.new(2026, 6, 30), Date.new(2026, 7, 1)],
+      two_months: [Date.new(2026, 5, 20), Date.new(2026, 6, 30), Date.new(2026, 7, 1)],
+      year: [Date.new(2026, 3, 1), Date.new(2026, 12, 31), Date.new(2027, 1, 1)]
+    }.each do |horizon, (started, last_day, next_block)|
+      context "with :#{horizon} horizon" do
+        it "is false on the last day of the round's block" do
+          expect(described_class.period_ended?(horizon, started, last_day)).to be false
+        end
 
-      it "is false within the same ISO week" do
-        expect(described_class.period_ended?(:week, monday, Date.new(2026, 6, 14))).to be false
-      end
-
-      it "is true on the Monday of the next week" do
-        expect(described_class.period_ended?(:week, monday, Date.new(2026, 6, 15))).to be true
-      end
-    end
-
-    context "with :month horizon" do
-      let(:first) { Date.new(2026, 6, 1) }
-
-      it "is false on the last day of the same month" do
-        expect(described_class.period_ended?(:month, first, Date.new(2026, 6, 30))).to be false
-      end
-
-      it "is true on the first day of the next month" do
-        expect(described_class.period_ended?(:month, first, Date.new(2026, 7, 1))).to be true
-      end
-    end
-
-    context "with :year horizon" do
-      let(:jan1) { Date.new(2026, 1, 1) }
-
-      it "is false on Dec 31 of the same year" do
-        expect(described_class.period_ended?(:year, jan1, Date.new(2026, 12, 31))).to be false
-      end
-
-      it "is true on Jan 1 of the following year" do
-        expect(described_class.period_ended?(:year, jan1, Date.new(2027, 1, 1))).to be true
+        it "is true on the first day of the next block" do
+          expect(described_class.period_ended?(horizon, started, next_block)).to be true
+        end
       end
     end
   end
 
   describe ".rebalance_due?" do
-    context "with :day horizon" do
-      it "is never due (one pick per round)" do
-        d = Date.new(2026, 6, 10)
-        expect(described_class.rebalance_due?(:day, d, d + 1)).to be false
+    let(:started) { Date.new(2026, 6, 8) }
+
+    it "is false on the open day itself" do
+      expect(described_class.rebalance_due?(:two_weeks, started, started)).to be false
+    end
+
+    it "is true every later day of the round" do
+      (1..13).each do |offset|
+        expect(described_class.rebalance_due?(:two_weeks, started, started + offset)).to(
+          be(true), "expected true for day +#{offset}"
+        )
       end
     end
 
-    context "with :week horizon (daily evaluation)" do
-      let(:started) { Date.new(2026, 6, 8) } # Monday
-
-      it "is false on the open day itself" do
-        expect(described_class.rebalance_due?(:week, started, started)).to be false
-      end
-
-      it "is true every subsequent day within the week" do
-        (1..6).each do |offset|
-          expect(described_class.rebalance_due?(:week, started, started + offset)).to(
-            be(true), "expected true for day +#{offset}"
-          )
-        end
-      end
-    end
-
-    context "with :month horizon (daily evaluation)" do
-      let(:started) { Date.new(2026, 6, 1) }
-
-      it "is false on the open day" do
-        expect(described_class.rebalance_due?(:month, started, started)).to be false
-      end
-
-      it "is true every subsequent day" do
-        (1..30).each do |offset|
-          expect(described_class.rebalance_due?(:month, started, started + offset)).to(
-            be(true), "expected true for day +#{offset}"
-          )
-        end
-      end
-    end
-
-    context "with :year horizon (daily evaluation)" do
-      let(:started) { Date.new(2026, 1, 1) }
-
-      it "is false on the open day" do
-        expect(described_class.rebalance_due?(:year, started, started)).to be false
-      end
-
-      it "is true on the day after open and mid-month days, not only the 1st" do
-        expect(described_class.rebalance_due?(:year, started, Date.new(2026, 1, 2))).to be true
-        expect(described_class.rebalance_due?(:year, started, Date.new(2026, 1, 15))).to be true
-        expect(described_class.rebalance_due?(:year, started, Date.new(2026, 2, 1))).to be true
-      end
+    it "rebalances a :continuous round daily after the open day" do
+      expect(described_class.rebalance_due?(:continuous, started, started + 1)).to be true
     end
   end
 
@@ -165,8 +127,8 @@ RSpec.describe Arena::Calendar do
     end
 
     it "widens with horizon length" do
-      expect(described_class.hysteresis_band(:month)).to eq(3)
-      expect(described_class.hysteresis_band(:year)).to eq(5)
+      bands = %i[week two_weeks three_weeks month two_months year].map { |h| described_class.hysteresis_band(h) }
+      expect(bands).to eq([0, 1, 2, 3, 4, 5])
     end
 
     it "defaults to 0 for an unknown horizon" do

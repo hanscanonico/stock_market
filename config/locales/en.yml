@@ -36,7 +36,7 @@ en:
     alpha_arena:
       title: "Alpha Arena — Strategy Leaderboard"
       agent_title: "%{name} — Alpha Arena"
-      description: "Watch fake-money trading agents compete across 1-day, 1-week, 1-month and 1-year contests."
+      description: "Watch fake-money trading agents compete in contests from one week to one year."
     llms_txt:
       summary: "VantageLedger tracks stocks, ETFs, crypto, indices, forex, commodities and interest rates on daily closing prices, with technical indicator charts, screeners, email alerts, DCA simulations, a fake-money trading-agent leaderboard and free data-backed investing guides in English and French."
       sections: "Main sections"
@@ -663,9 +663,11 @@ en:
       badge: "Benchmark"
       note: "%{name} is the benchmark: a passive basket of the most-traded assets, rebalanced on the same schedule. An agent that trails it added nothing over holding the market."
     horizons:
-      day: "1 Day"
       week: "1 Week"
+      two_weeks: "2 Weeks"
+      three_weeks: "3 Weeks"
       month: "1 Month"
+      two_months: "2 Months"
       year: "1 Year"
     table:
       rank: "#"

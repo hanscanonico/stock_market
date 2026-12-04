@@ -42,7 +42,7 @@ RSpec.describe "Alpha Arena", type: :system do
   end
 
   it "says the results are hypothetical on an agent page" do
-    agent = create(:arena_agent, horizon: "day", slug: "notice-agent")
+    agent = create(:arena_agent, horizon: "week", slug: "notice-agent")
 
     visit alpha_arena_agent_path(agent.slug)
 
@@ -76,7 +76,7 @@ RSpec.describe "Alpha Arena", type: :system do
   end
 
   it "shows a detailed transaction history on the agent page" do
-    agent = create(:arena_agent, horizon: "day", name: "Ledger Agent", slug: "ledger-agent")
+    agent = create(:arena_agent, horizon: "week", name: "Ledger Agent", slug: "ledger-agent")
     stock = create(:stock, symbol: "ZZZ", currency: "USD")
     create(:stock_value, asset: stock, date: Date.current, base_price: 100)
     round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
@@ -93,7 +93,7 @@ RSpec.describe "Alpha Arena", type: :system do
   end
 
   it "shows the asset's display name in the positions table" do
-    agent = create(:arena_agent, horizon: "day", name: "Position Agent", slug: "position-agent")
+    agent = create(:arena_agent, horizon: "week", name: "Position Agent", slug: "position-agent")
     stock = create(:stock, symbol: "PPP", currency: "USD", name: "Raw Name Inc.", custom_name: "Curated Name Inc.")
     create(:stock_value, asset: stock, date: Date.current, base_price: 100)
     round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
@@ -142,8 +142,8 @@ RSpec.describe "Alpha Arena", type: :system do
     expect(page).to have_link("3", href: alpha_arena_agent_path(agent.slug, anchor: "transactions"))
   end
 
-  it "opens on the week board rather than the day board" do
-    create(:arena_agent, horizon: "day", name: "Day Agent")
+  it "opens on the one-week board" do
+    create(:arena_agent, horizon: "two_weeks", name: "Fortnight Agent")
     create(:arena_agent, horizon: "week", name: "Week Agent")
 
     visit alpha_arena_path
@@ -151,7 +151,7 @@ RSpec.describe "Alpha Arena", type: :system do
     aggregate_failures do
       expect(page).to have_css(".badge-info", text: "1 Week")
       expect(page).to have_content("Week Agent")
-      expect(page).to have_no_content("Day Agent")
+      expect(page).to have_no_content("Fortnight Agent")
     end
   end
 
@@ -159,7 +159,7 @@ RSpec.describe "Alpha Arena", type: :system do
     create(:arena_agent, horizon: "week", name: "Week Agent")
 
     visit alpha_arena_path
-    click_link "1 Day"
+    click_link "2 Weeks"
 
     expect(page).to have_content(I18n.t("arena.empty"))
     expect(page).to have_no_content("Week Agent")
@@ -170,7 +170,7 @@ RSpec.describe "Alpha Arena", type: :system do
 
     visit alpha_arena_path
     expect(page).to have_content("Week Agent")
-    click_link "1 Day"
+    click_link "2 Weeks"
 
     expect(page).to have_content(I18n.t("arena.empty"))
   end

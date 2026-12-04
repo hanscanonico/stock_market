@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe Arena::Agent do
   it "uses its slug as the URL param" do
-    expect(create(:arena_agent, slug: "mean-reverter-day").to_param).to eq("mean-reverter-day")
+    expect(create(:arena_agent, slug: "mean-reverter-week").to_param).to eq("mean-reverter-week")
   end
 
   it "builds its strategy from the registry" do
@@ -61,7 +61,7 @@ RSpec.describe Arena::Agent do
     end
 
     it "requires continuous for a private agent" do
-      agent = build(:arena_agent, :owned, public: false, horizon: "day")
+      agent = build(:arena_agent, :owned, public: false, horizon: "week")
       expect(agent).to be_invalid
     end
 
