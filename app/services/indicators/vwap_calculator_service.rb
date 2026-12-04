@@ -2,7 +2,7 @@
 
 module Indicators
   # VWAP resets at the start of each visible window, so warmup values from before
-  # that window are accepted (every indicator builder passes them) and discarded.
+  # that window are accepted (IndicatorConfig#compute passes them) and discarded.
   class VwapCalculatorService
     include Callable
 

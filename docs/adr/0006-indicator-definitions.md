@@ -57,10 +57,17 @@ all of them except Klinger, where `^XAX` stays about 10% off at any row count tr
   become a problem.
 - Charts use the same warmup, so they load more history and their earliest values move closer to the
   correct ones.
-- Chart builders still name their own calculator. Moving them behind the definition is STO-25.
+- Charts compute through the definition too (STO-32). The entry's `datasets` list says what the chart draws, in
+  drawing order: each item names an `output`, a `label` (the abbr by default; the period is appended when the
+  indicator takes one), a fixed `color` (otherwise the period's palette colour) and a `style` of Chart.js dataset keys
+  that reach the browser verbatim. An entry without `datasets` draws its `value` output under its abbr.
+  `Indicators::ChartDatasetsService` renders them from `IndicatorConfig#compute`. The only rendering that cannot be
+  declared is bar colouring, so a histogram names its rule in `bars_by`: `sign` (MACD, PPO) or `change` (Awesome Oscillator).
+- An overlay is removed from the price chart by label prefix, so every overlay label starts with its abbr and no overlay
+  abbr begins another's. The contract spec enforces both.
 - Pane chart settings also live in the entry, under `pane`. Their keys stay camelCase (`yMin`, `zeroLine`)
   because they reach the one pane controller verbatim as a Stimulus value, with no translation layer.
-- Each period's colour lives in the entry too, under `palette`, keyed by period. Builders draw lines from
+- Each period's colour lives in the entry too, under `palette`, keyed by period. Datasets draw lines from
   it and the period chips set it inline as `--dot-color`. These colours are chart data that Chart.js
   needs as literals, so they are a deliberate exception to the design-token rule and have no CSS token.
 - Ability names, the i18n namespace and gate message keys follow from the kind and are computed by

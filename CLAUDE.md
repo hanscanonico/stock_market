@@ -39,7 +39,7 @@ class MyService
 end
 ```
 
-**Naming**: Every service class must end in `Service` (e.g. `Assets::BulkSyncService`, `Indicators::EmaDataBuilderService`). Enforced by the custom `Rails/ServiceClassSuffix` RuboCop cop. Concerns in `app/services/concerns/` are exempt. Plain Ruby domain objects (value objects, config structs) belong in `app/models/`, not `app/services/`.
+**Naming**: Every service class must end in `Service` (e.g. `Assets::BulkSyncService`, `Indicators::ChartDatasetsService`). Enforced by the custom `Rails/ServiceClassSuffix` RuboCop cop. Concerns in `app/services/concerns/` are exempt. Plain Ruby domain objects (value objects, config structs) belong in `app/models/`, not `app/services/`.
 
 ### Presenter Pattern
 Use a **presenter** (view model) when a controller action needs to assemble a lot of read-side data for its view — params + current user's abilities in, a single object the view reads from out. Presenters orchestrate services and queries but **perform no writes or side effects**; that distinction is what separates them from services.
@@ -111,6 +111,7 @@ end
 - Symbol data lives in `config/symbols/<category>.yml`, loaded at boot via the thin loader modules in `app/models/concerns/symbols_names/` (e.g. `SymbolsNames::StockNames`)
 - Stored bars follow Yahoo: read `docs/adr/0009-stored-bars-follow-the-source.md` before changing `Assets::SyncService` or `PriceSources::YahooChartRowsService`. A symbol Yahoo stops quoting moves to its successor through `config/symbols/successors.yml` plus a data migration; `bin/rails data:refresh_history` re-fetches every asset's full history
 - Indicators are defined once in `config/indicators.yml` and read through `IndicatorConfig`; calculators return `{ output_name: [values] }`. `spec/models/indicator_registry_contract_spec.rb` holds every entry to its declared outputs and warmup (see `docs/adr/0006-indicator-definitions.md`)
+- Adding a paned indicator touches six files: its calculator in `app/services/indicators/` and the calculator's spec, its `config/indicators.yml` entry (`outputs`, periods with a `palette`, `datasets` unless it draws one `value` line, `paned: true` with `pane` settings), its `assets.show.<kind>` keys in `en.yml` and `fr.yml`, and a row in `spec/system/indicator_chart_panes_spec.rb`. Views, Stimulus, CSS and plan rules follow from the entry; the contract spec rejects an incomplete one
 
 ## Asset Architecture
 - Uses Rails **`delegated_type`** pattern: `Asset` is the shared record (single `assets` table), each type (`Assets::Stock`, `Assets::Crypto`, etc.) has its own slim table with only type-specific columns

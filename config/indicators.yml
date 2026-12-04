@@ -1,7 +1,6 @@
 ---
 sma:
   abbr: SMA
-  builder: Indicators::SmaDataBuilderService
   calculator: Indicators::SmaCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -19,7 +18,6 @@ sma:
   group: trend
 ema:
   abbr: EMA
-  builder: Indicators::EmaDataBuilderService
   calculator: Indicators::EmaCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -38,7 +36,6 @@ ema:
   group: trend
 rsi:
   abbr: RSI
-  builder: Indicators::RsiDataBuilderService
   calculator: Indicators::RsiCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -70,12 +67,23 @@ rsi:
   group: momentum
 macd:
   abbr: MACD
-  builder: Indicators::MacdDataBuilderService
   calculator: Indicators::MacdCalculatorService
   outputs:
     macd: alerts.metrics.macd_line
     signal: alerts.metrics.signal
     histogram: alerts.metrics.histogram
+  datasets:
+  - output: macd
+    label: "MACD (12,26,9)"
+    style: { type: line }
+  - output: signal
+    label: "Signal (9)"
+    color: rgb(249, 115, 22)
+    style: { type: line }
+  - output: histogram
+    label: "Histogram"
+    bars_by: sign
+    bar_colors: { up: "rgba(34, 197, 94, 0.6)", down: "rgba(239, 68, 68, 0.6)" }
   fixed_period: true
   periods:
   - 26
@@ -90,12 +98,20 @@ macd:
   group: momentum
 bollinger_bands:
   abbr: BB
-  builder: Indicators::BollingerBandsDataBuilderService
   calculator: Indicators::BollingerBandsCalculatorService
   outputs:
     middle: alerts.metrics.band_middle
     upper: alerts.metrics.band_upper
     lower: alerts.metrics.band_lower
+  datasets:
+  - output: upper
+    label: "BB Upper"
+    style: { borderDash: [4, 4] }
+  - output: middle
+    label: "BB Middle"
+  - output: lower
+    label: "BB Lower"
+    style: { borderDash: [4, 4] }
   periods:
   - 10
   - 20
@@ -108,11 +124,16 @@ bollinger_bands:
   group: volatility
 stochastic:
   abbr: Stoch
-  builder: Indicators::StochasticDataBuilderService
   calculator: Indicators::StochasticCalculatorService
   outputs:
     k: alerts.metrics.stoch_k
     d: alerts.metrics.stoch_d
+  datasets:
+  - output: k
+    label: "Stoch %K"
+  - output: d
+    label: "Stoch %D"
+    style: { borderDash: [4, 4] }
   periods:
   - 5
   - 9
@@ -141,7 +162,6 @@ stochastic:
   group: momentum
 atr:
   abbr: ATR
-  builder: Indicators::AtrDataBuilderService
   calculator: Indicators::AtrCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -161,12 +181,22 @@ atr:
   group: volatility
 adx:
   abbr: ADX
-  builder: Indicators::AdxDataBuilderService
   calculator: Indicators::AdxCalculatorService
   outputs:
     adx: alerts.metrics.adx_line
     plus_di: alerts.metrics.plus_di
     minus_di: alerts.metrics.minus_di
+  datasets:
+  - output: adx
+    label: "ADX"
+  - output: plus_di
+    label: "+DI"
+    color: rgb(34, 197, 94)
+    style: { borderDash: [4, 4] }
+  - output: minus_di
+    label: "-DI"
+    color: rgb(239, 68, 68)
+    style: { borderDash: [4, 4] }
   periods:
   - 14
   - 21
@@ -181,10 +211,12 @@ adx:
   group: trend
 parabolic_sar:
   abbr: PSAR
-  builder: Indicators::ParabolicSarDataBuilderService
   calculator: Indicators::ParabolicSarCalculatorService
   outputs:
     value: alerts.metrics.value
+  datasets:
+  - color: rgb(255, 159, 64)
+    style: { borderWidth: 0, pointRadius: 2, pointHoverRadius: 4, showLine: false, tension: 0 }
   warmup_extra: 40
   paned: false
   group: trend
@@ -193,7 +225,6 @@ parabolic_sar:
     max: 0.2
 ichimoku:
   abbr: Ichimoku
-  builder: Indicators::IchimokuDataBuilderService
   calculator: Indicators::IchimokuCalculatorService
   outputs:
     tenkan: alerts.metrics.tenkan
@@ -201,6 +232,25 @@ ichimoku:
     senkou_a: alerts.metrics.senkou_a
     senkou_b: alerts.metrics.senkou_b
     chikou: alerts.metrics.chikou
+  datasets:
+  - output: tenkan
+    label: "Ichimoku Tenkan"
+    color: rgb(231, 76, 60)
+  - output: kijun
+    label: "Ichimoku Kijun"
+    color: rgb(52, 152, 219)
+  - output: senkou_a
+    label: "Ichimoku Senkou A"
+    color: rgb(34, 197, 94)
+    style: { borderWidth: 1.0, fill: "+1", backgroundColor: "rgba(34, 197, 94, 0.1)" }
+  - output: senkou_b
+    label: "Ichimoku Senkou B"
+    color: rgb(239, 68, 68)
+    style: { borderWidth: 1.0 }
+  - output: chikou
+    label: "Ichimoku Chikou"
+    color: rgb(168, 85, 247)
+    style: { borderDash: [4, 4] }
   lagging_outputs:
   - chikou
   paned: false
@@ -211,7 +261,6 @@ ichimoku:
     senkou_b: 52
 cci:
   abbr: CCI
-  builder: Indicators::CciDataBuilderService
   calculator: Indicators::CciCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -238,16 +287,16 @@ cci:
   group: momentum
 obv:
   abbr: OBV
-  builder: Indicators::ObvDataBuilderService
   calculator: Indicators::ObvCalculatorService
   outputs:
     value: alerts.metrics.value
+  datasets:
+  - color: rgb(16, 185, 129)
   full_window: true
   paned: true
   group: volume
 mfi:
   abbr: MFI
-  builder: Indicators::MfiDataBuilderService
   calculator: Indicators::MfiCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -276,10 +325,11 @@ mfi:
   group: volume
 williams_r:
   abbr: "%R"
-  builder: Indicators::WilliamsRDataBuilderService
   calculator: Indicators::WilliamsRCalculatorService
   outputs:
     value: alerts.metrics.value
+  datasets:
+  - label: "Williams %R"
   periods:
   - 9
   - 14
@@ -307,21 +357,33 @@ williams_r:
   group: momentum
 vwap:
   abbr: VWAP
-  builder: Indicators::VwapDataBuilderService
   calculator: Indicators::VwapCalculatorService
   outputs:
     value: alerts.metrics.value
+  datasets:
+  - color: rgb(34, 197, 94)
   full_window: true
   paned: false
   group: volume
 keltner_channels:
   abbr: KC
-  builder: Indicators::KeltnerChannelsDataBuilderService
   calculator: Indicators::KeltnerChannelsCalculatorService
   outputs:
     middle: alerts.metrics.band_middle
     upper: alerts.metrics.band_upper
     lower: alerts.metrics.band_lower
+  datasets:
+  - output: upper
+    label: "KC Upper"
+    color: rgb(251, 191, 36)
+    style: { borderDash: [4, 4] }
+  - output: middle
+    label: "KC Middle"
+    color: rgb(251, 191, 36)
+  - output: lower
+    label: "KC Lower"
+    color: rgb(251, 191, 36)
+    style: { borderDash: [4, 4] }
   paned: false
   group: volatility
   params:
@@ -330,11 +392,16 @@ keltner_channels:
     multiplier: 2.0
 aroon:
   abbr: Aroon
-  builder: Indicators::AroonDataBuilderService
   calculator: Indicators::AroonCalculatorService
   outputs:
     up: alerts.metrics.aroon_up
     down: alerts.metrics.aroon_down
+  datasets:
+  - output: up
+    label: "Aroon Up"
+  - output: down
+    label: "Aroon Down"
+    style: { borderDash: [4, 4] }
   periods:
   - 14
   - 25
@@ -360,11 +427,16 @@ aroon:
   group: trend
 stochastic_rsi:
   abbr: StochRSI
-  builder: Indicators::StochasticRsiDataBuilderService
   calculator: Indicators::StochasticRsiCalculatorService
   outputs:
     k: alerts.metrics.stoch_k
     d: alerts.metrics.stoch_d
+  datasets:
+  - output: k
+    label: "StochRSI %K"
+  - output: d
+    label: "StochRSI %D"
+    style: { borderDash: [4, 4] }
   periods:
   - 9
   - 14
@@ -391,10 +463,12 @@ stochastic_rsi:
   group: momentum
 supertrend:
   abbr: ST
-  builder: Indicators::SupertrendDataBuilderService
   calculator: Indicators::SupertrendCalculatorService
   outputs:
     value: alerts.metrics.value
+  datasets:
+  - color: rgb(16, 185, 129)
+    style: { borderWidth: 2 }
   paned: false
   group: trend
   params:
@@ -402,12 +476,20 @@ supertrend:
     multiplier: 3.0
 donchian_channels:
   abbr: DC
-  builder: Indicators::DonchianChannelsDataBuilderService
   calculator: Indicators::DonchianChannelsCalculatorService
   outputs:
     upper: alerts.metrics.band_upper
     middle: alerts.metrics.band_middle
     lower: alerts.metrics.band_lower
+  datasets:
+  - output: upper
+    label: "DC Upper"
+    style: { borderDash: [4, 4] }
+  - output: middle
+    label: "DC Middle"
+  - output: lower
+    label: "DC Lower"
+    style: { borderDash: [4, 4] }
   periods:
   - 10
   - 20
@@ -421,7 +503,6 @@ donchian_channels:
   group: volatility
 cmf:
   abbr: CMF
-  builder: Indicators::CmfDataBuilderService
   calculator: Indicators::CmfCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -448,7 +529,6 @@ cmf:
   group: volume
 roc:
   abbr: ROC
-  builder: Indicators::RocDataBuilderService
   calculator: Indicators::RocCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -467,10 +547,12 @@ roc:
   group: momentum
 awesome_oscillator:
   abbr: AO
-  builder: Indicators::AwesomeOscillatorDataBuilderService
   calculator: Indicators::AwesomeOscillatorCalculatorService
   outputs:
     value: alerts.metrics.value
+  datasets:
+  - bars_by: change
+    bar_colors: { up: "rgba(34, 197, 94, 0.7)", down: "rgba(239, 68, 68, 0.7)" }
   warmup_extra: 33
   paned: true
   pane:
@@ -479,7 +561,6 @@ awesome_oscillator:
   group: momentum
 wma:
   abbr: WMA
-  builder: Indicators::WmaDataBuilderService
   calculator: Indicators::WmaCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -497,7 +578,6 @@ wma:
   group: moving_average
 hma:
   abbr: HMA
-  builder: Indicators::HmaDataBuilderService
   calculator: Indicators::HmaCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -516,7 +596,6 @@ hma:
   group: moving_average
 dema:
   abbr: DEMA
-  builder: Indicators::DemaDataBuilderService
   calculator: Indicators::DemaCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -535,7 +614,6 @@ dema:
   group: moving_average
 tema:
   abbr: TEMA
-  builder: Indicators::TemaDataBuilderService
   calculator: Indicators::TemaCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -554,7 +632,6 @@ tema:
   group: moving_average
 trix:
   abbr: TRIX
-  builder: Indicators::TrixDataBuilderService
   calculator: Indicators::TrixCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -574,12 +651,23 @@ trix:
   group: momentum
 ppo:
   abbr: PPO
-  builder: Indicators::PpoDataBuilderService
   calculator: Indicators::PpoCalculatorService
   outputs:
     ppo: alerts.metrics.ppo_line
     signal: alerts.metrics.signal
     histogram: alerts.metrics.histogram
+  datasets:
+  - output: ppo
+    label: "PPO (12,26,9)"
+    style: { type: line }
+  - output: signal
+    label: "Signal (9)"
+    color: rgb(249, 115, 22)
+    style: { type: line }
+  - output: histogram
+    label: "Histogram"
+    bars_by: sign
+    bar_colors: { up: "rgba(34, 197, 94, 0.6)", down: "rgba(239, 68, 68, 0.6)" }
   fixed_period: true
   periods:
   - 26
@@ -594,7 +682,6 @@ ppo:
   group: momentum
 dpo:
   abbr: DPO
-  builder: Indicators::DpoDataBuilderService
   calculator: Indicators::DpoCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -614,10 +701,12 @@ dpo:
   group: momentum
 tsi:
   abbr: TSI
-  builder: Indicators::TsiDataBuilderService
   calculator: Indicators::TsiCalculatorService
   outputs:
     value: alerts.metrics.value
+  datasets:
+  - label: "TSI (25,13)"
+    color: rgb(59, 130, 246)
   warmup_extra: 200
   paned: true
   pane:
@@ -625,10 +714,12 @@ tsi:
   group: momentum
 ultimate_oscillator:
   abbr: UO
-  builder: Indicators::UltimateOscillatorDataBuilderService
   calculator: Indicators::UltimateOscillatorCalculatorService
   outputs:
     value: alerts.metrics.value
+  datasets:
+  - label: "UO (7,14,28)"
+    color: rgb(168, 85, 247)
   warmup_extra: 28
   paned: true
   pane:
@@ -646,7 +737,6 @@ ultimate_oscillator:
   group: momentum
 fisher_transform:
   abbr: Fisher
-  builder: Indicators::FisherTransformDataBuilderService
   calculator: Indicators::FisherTransformCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -666,16 +756,16 @@ fisher_transform:
   group: momentum
 adl:
   abbr: ADL
-  builder: Indicators::AdlDataBuilderService
   calculator: Indicators::AdlCalculatorService
   outputs:
     value: alerts.metrics.value
+  datasets:
+  - color: rgb(52, 211, 153)
   full_window: true
   paned: true
   group: volume
 force_index:
   abbr: FI
-  builder: Indicators::ForceIndexDataBuilderService
   calculator: Indicators::ForceIndexCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -693,20 +783,29 @@ force_index:
   group: volume
 mass_index:
   abbr: MI
-  builder: Indicators::MassIndexDataBuilderService
   calculator: Indicators::MassIndexCalculatorService
   outputs:
     value: alerts.metrics.value
+  datasets:
+  - label: "Mass Index (25)"
+    color: rgb(249, 115, 22)
   warmup_extra: 60
   paned: true
   group: trend
 vortex:
   abbr: Vortex
-  builder: Indicators::VortexDataBuilderService
   calculator: Indicators::VortexCalculatorService
   outputs:
     vi_plus: alerts.metrics.vi_plus
     vi_minus: alerts.metrics.vi_minus
+  datasets:
+  - output: vi_plus
+    label: "VI+"
+    color: rgb(34, 197, 94)
+  - output: vi_minus
+    label: "VI−"
+    color: rgb(239, 68, 68)
+    style: { borderDash: [4, 4] }
   periods:
   - 14
   - 21
@@ -721,17 +820,23 @@ vortex:
   group: trend
 klinger:
   abbr: KVO
-  builder: Indicators::KlingerDataBuilderService
   calculator: Indicators::KlingerCalculatorService
   outputs:
     ko: alerts.metrics.klinger_oscillator
     signal: alerts.metrics.signal
+  datasets:
+  - output: ko
+    label: "KO (34,55)"
+    color: rgb(59, 130, 246)
+  - output: signal
+    label: "Signal (13)"
+    color: rgb(234, 88, 12)
+    style: { borderDash: [4, 4] }
   warmup_extra: 280
   paned: true
   group: volume
 standard_deviation:
   abbr: StdDev
-  builder: Indicators::StandardDeviationDataBuilderService
   calculator: Indicators::StandardDeviationCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -748,10 +853,11 @@ standard_deviation:
   group: volatility
 chaikin_volatility:
   abbr: ChaikinVol
-  builder: Indicators::ChaikinVolatilityDataBuilderService
   calculator: Indicators::ChaikinVolatilityCalculatorService
   outputs:
     value: alerts.metrics.value
+  datasets:
+  - color: rgb(249, 115, 22)
   warmup_extra: 40
   paned: true
   pane:
@@ -762,10 +868,11 @@ chaikin_volatility:
     smooth: 10
 coppock_curve:
   abbr: Coppock
-  builder: Indicators::CoppockCurveDataBuilderService
   calculator: Indicators::CoppockCurveCalculatorService
   outputs:
     value: alerts.metrics.value
+  datasets:
+  - color: rgb(20, 184, 166)
   warmup_extra: 23
   paned: true
   pane:
@@ -773,19 +880,21 @@ coppock_curve:
   group: momentum
 heikin_ashi:
   abbr: HA
-  builder: Indicators::HeikinAshiDataBuilderService
   calculator: Indicators::HeikinAshiCalculatorService
   outputs:
     ha_open: alerts.metrics.ha_open
     ha_high: alerts.metrics.ha_high
     ha_low: alerts.metrics.ha_low
     ha_close: alerts.metrics.ha_close
+  datasets:
+  - output: ha_close
+    label: "HA Close"
+    color: rgb(59, 130, 246)
   warmup_extra: 1
   paned: false
   group: price_representation
 pivot_points:
   abbr: PP
-  builder: Indicators::PivotPointsDataBuilderService
   calculator: Indicators::PivotPointsCalculatorService
   outputs:
     p: alerts.metrics.pivot
@@ -795,12 +904,40 @@ pivot_points:
     s2: alerts.metrics.s2
     r3: alerts.metrics.r3
     s3: alerts.metrics.s3
+  datasets:
+  - output: p
+    label: "PP P"
+    color: rgb(107, 114, 128)
+    style: { borderWidth: 1 }
+  - output: r1
+    label: "PP R1"
+    color: rgb(34, 197, 94)
+    style: { borderWidth: 1, borderDash: [3, 3] }
+  - output: r2
+    label: "PP R2"
+    color: rgb(16, 185, 129)
+    style: { borderWidth: 1, borderDash: [3, 3] }
+  - output: r3
+    label: "PP R3"
+    color: rgb(20, 184, 166)
+    style: { borderWidth: 1, borderDash: [3, 3] }
+  - output: s1
+    label: "PP S1"
+    color: rgb(239, 68, 68)
+    style: { borderWidth: 1, borderDash: [3, 3] }
+  - output: s2
+    label: "PP S2"
+    color: rgb(220, 38, 38)
+    style: { borderWidth: 1, borderDash: [3, 3] }
+  - output: s3
+    label: "PP S3"
+    color: rgb(185, 28, 28)
+    style: { borderWidth: 1, borderDash: [3, 3] }
   warmup_extra: 1
   paned: false
   group: levels
 kama:
   abbr: KAMA
-  builder: Indicators::KamaDataBuilderService
   calculator: Indicators::KamaCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -817,7 +954,6 @@ kama:
   group: moving_average
 chande_momentum_oscillator:
   abbr: CMO
-  builder: Indicators::ChandeMomentumOscillatorDataBuilderService
   calculator: Indicators::ChandeMomentumOscillatorCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -834,7 +970,6 @@ chande_momentum_oscillator:
   group: momentum
 choppiness_index:
   abbr: CHOP
-  builder: Indicators::ChoppinessIndexDataBuilderService
   calculator: Indicators::ChoppinessIndexCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -851,20 +986,29 @@ choppiness_index:
   group: volatility
 chaikin_oscillator:
   abbr: ChaikinOsc
-  builder: Indicators::ChaikinOscillatorDataBuilderService
   calculator: Indicators::ChaikinOscillatorCalculatorService
   outputs:
     value: alerts.metrics.value
+  datasets:
+  - label: "Chaikin Osc"
+    color: rgb(20, 184, 166)
   warmup_extra: 45
   paned: true
   group: volume
 elder_ray:
   abbr: Elder Ray
-  builder: Indicators::ElderRayDataBuilderService
   calculator: Indicators::ElderRayCalculatorService
   outputs:
     bull_power: alerts.metrics.bull_power
     bear_power: alerts.metrics.bear_power
+  datasets:
+  - output: bull_power
+    label: "Bull Power"
+    color: rgb(34, 197, 94)
+  - output: bear_power
+    label: "Bear Power"
+    color: rgb(239, 68, 68)
+    style: { borderDash: [4, 4] }
   periods:
   - 9
   - 13

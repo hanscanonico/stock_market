@@ -2,9 +2,10 @@
 
 # Definitions live in config/indicators.yml, loaded into IndicatorConfig::REGISTRY at boot.
 IndicatorConfig = Struct.new(
-  :kind, :abbr, :builder,
+  :kind, :abbr,
   :periods,
   :palette,
+  :datasets,
   :warmup_extra,
   :paned,
   :pane,
@@ -131,14 +132,19 @@ class << IndicatorConfig
       **attrs.slice(*VERBATIM_KEYS).transform_keys(&:to_sym),
       kind: kind,
       group: attrs["group"]&.to_sym,
-      builder: attrs["builder"].constantize,
       calculator: attrs.fetch("calculator").constantize,
       outputs: attrs.fetch("outputs"),
       lagging_outputs: attrs["lagging_outputs"] || [],
       warmup_extra: WARMUP_LAMBDAS[kind] || attrs["warmup_extra"],
       params: attrs["params"]&.transform_keys(&:to_sym),
-      palette: attrs["palette"] || {}
+      palette: attrs["palette"] || {},
+      datasets: build_datasets(attrs)
     )
+  end
+
+  # An entry without datasets draws its single `value` output under its abbr.
+  def build_datasets(attrs)
+    (attrs["datasets"] || [{}]).map { |entry| IndicatorDataset.from_yaml(entry, abbr: attrs.fetch("abbr")) }
   end
 end
 
