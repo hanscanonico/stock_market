@@ -15,8 +15,7 @@ module Assets
     def_delegators :@window, :asset, :asset_values, :start_date, :end_date,
                    :compare_with_symbol, :comparison_asset, :comparison_asset_values,
                    :display_currency, :available_currencies,
-                   :converted_asset_values, :converted_comparison_values, :chart_data
-    def_delegator :@window, :params, :chart_params
+                   :converted_asset_values, :converted_comparison_values, :chart_data, :chart_params
 
     def initialize(window:)
       @window = window

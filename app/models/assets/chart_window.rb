@@ -24,7 +24,7 @@ module Assets
       resolve_display_currency
     end
 
-    def params
+    def chart_params
       @params.to_h.symbolize_keys.slice(*PARAMS).compact_blank
     end
 
