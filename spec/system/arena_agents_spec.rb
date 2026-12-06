@@ -90,13 +90,13 @@ RSpec.describe "Alpha Arena — user agents", type: :system do
       visit new_arena_agent_path
       fill_in I18n.t("arena.agents.form.name"), with: "Public Rider"
       choose I18n.t("arena.agents.form.public")
-      # The (hidden, enabled) horizon select submits its default "day" without JS.
+      # The (hidden, enabled) horizon select submits its default "week" without JS.
       click_button I18n.t("arena.agents.form.submit")
 
       agent = pro.arena_agents.sole
-      expect(agent).to have_attributes(public?: true, horizon: "day")
+      expect(agent).to have_attributes(public?: true, horizon: "week")
 
-      visit alpha_arena_path(horizon: "day")
+      visit alpha_arena_path(horizon: "week")
       expect(page).to have_link("Public Rider")
     end
   end

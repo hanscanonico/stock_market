@@ -85,7 +85,7 @@ RSpec.describe Arena::BacktestCreationService do
     it "refuses a second one" do
       described_class.call(user: user, params: params)
 
-      second = described_class.call(user: user, params: params.merge(horizon: "day"))
+      second = described_class.call(user: user, params: params.merge(horizon: "two_weeks"))
 
       expect(second).not_to be_persisted
       expect(second.errors[:base]).to include(/already have a backtest running/)
@@ -95,7 +95,7 @@ RSpec.describe Arena::BacktestCreationService do
       it "stops blocking once the run has stalled" do
         described_class.call(user: user, params: params).update_columns(status: "running", updated_at: 4.hours.ago)
 
-        expect(described_class.call(user: user, params: params.merge(horizon: "day"))).to be_persisted
+        expect(described_class.call(user: user, params: params.merge(horizon: "two_weeks"))).to be_persisted
       end
     end
   end

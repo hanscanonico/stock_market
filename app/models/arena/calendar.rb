@@ -1,42 +1,38 @@
 # frozen_string_literal: true
 
 module Arena
-  # Windows are calendar-based (ISO week, calendar month, year); non-trading days are absorbed at
-  # valuation time by falling back to the last available close.
+  # Windows are calendar blocks of whole weeks or months, shared by every agent of a horizon; non-trading days are
+  # absorbed at valuation time by falling back to the last available close.
   module Calendar
     module_function
 
+    Span = Data.define(:unit, :count)
+
+    SPANS = {
+      "week" => Span.new(:week, 1), "two_weeks" => Span.new(:week, 2), "three_weeks" => Span.new(:week, 3),
+      "month" => Span.new(:month, 1), "two_months" => Span.new(:month, 2), "year" => Span.new(:month, 12)
+    }.freeze
+    # Multi-week blocks count from this Monday, so every two- and three-week agent shares one cohort calendar.
+    WEEK_EPOCH = Date.new(2024, 1, 1)
+
     def window_for(horizon, date)
-      case horizon.to_s
-      when "continuous" then { started_on: date, ends_on: nil } # rolling, never settles
-      when "day"   then { started_on: date, ends_on: date }
-      when "week"  then { started_on: date.beginning_of_week, ends_on: date.end_of_week }
-      when "month" then { started_on: date.beginning_of_month, ends_on: date.end_of_month }
-      when "year"  then { started_on: date.beginning_of_year, ends_on: date.end_of_year }
-      else raise ArgumentError, "unknown horizon #{horizon}"
-      end
+      return { started_on: date, ends_on: nil } if continuous?(horizon)
+
+      span = span_for(horizon)
+      started_on = block_start(span, date)
+      { started_on: started_on, ends_on: block_after(span, started_on) - 1 }
     end
 
     # One horizon's length after +date+: a window shorter than this cannot settle a full round.
     def one_round_after(horizon, date)
-      case horizon.to_s
-      when "day"   then date + 1
-      when "week"  then date + 7
-      when "month" then date >> 1
-      when "year"  then date >> 12
-      else raise ArgumentError, "no round length for horizon #{horizon}"
-      end
+      block_after(span_for(horizon), date)
     end
 
     def period_ended?(horizon, started_on, today)
-      case horizon.to_s
-      when "continuous" then false # never settles
-      when "day"   then today > started_on
-      when "week"  then today.beginning_of_week > started_on.beginning_of_week
-      when "month" then today.beginning_of_month > started_on.beginning_of_month
-      when "year"  then today.beginning_of_year > started_on.beginning_of_year
-      else raise ArgumentError, "unknown horizon #{horizon}"
-      end
+      return false if continuous?(horizon)
+
+      span = span_for(horizon)
+      block_start(span, today) > block_start(span, started_on)
     end
 
     # What a day does to an agent whose open round began on +started_on+ (nil: no round yet).
@@ -47,20 +43,41 @@ module Arena
       rebalance_due?(horizon, started_on, today) ? :rebalance : :mark
     end
 
-    # :day never rebalances (it settles first); whether to actually trade is RebalanceService's call,
-    # via the hysteresis band.
-    def rebalance_due?(horizon, started_on, today)
-      return false if today == started_on
-
-      horizon.to_s != "day"
+    # Whether to actually trade is RebalanceService's call, via the hysteresis band.
+    def rebalance_due?(_horizon, started_on, today)
+      today != started_on
     end
 
     # Ranks beyond top_n a holding may slip before it is sold, so churn and fees shrink with horizon length.
-    # "day" is absent on purpose: its round never rebalances.
-    HYSTERESIS_BANDS = { "week" => 0, "month" => 3, "year" => 5, "continuous" => 0 }.freeze
+    HYSTERESIS_BANDS = {
+      "week" => 0, "two_weeks" => 1, "three_weeks" => 2, "month" => 3, "two_months" => 4, "year" => 5,
+      "continuous" => 0
+    }.freeze
 
     def hysteresis_band(horizon)
       HYSTERESIS_BANDS.fetch(horizon.to_s, 0)
+    end
+
+    def continuous?(horizon)
+      horizon.to_s == "continuous"
+    end
+
+    def span_for(horizon)
+      SPANS.fetch(horizon.to_s) { raise ArgumentError, "unknown horizon #{horizon}" }
+    end
+
+    def block_start(span, date)
+      if span.unit == :week
+        block_days = 7 * span.count
+        WEEK_EPOCH + ((date.beginning_of_week - WEEK_EPOCH).to_i / block_days * block_days)
+      else
+        month_index = (date.month - 1) / span.count * span.count
+        Date.new(date.year, month_index + 1, 1)
+      end
+    end
+
+    def block_after(span, date)
+      span.unit == :week ? date + (7 * span.count) : date >> span.count
     end
   end
 end

@@ -49,6 +49,10 @@
     </div>
   </div>
 
+  <% if @show.fate_notice %>
+    <p class="alert alert-warning asset-fate"><%= @show.fate_notice %></p>
+  <% end %>
+
   <%# Price hero %>
   <div class="asset-hero">
     <div class="asset-tags">

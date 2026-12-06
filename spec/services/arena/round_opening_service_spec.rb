@@ -16,7 +16,7 @@ RSpec.describe Arena::RoundOpeningService do
   before { 3.times { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], today - 5) } }
 
   it "opens an open round dated on the given day and allocates the basket" do
-    agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 2 })
+    agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 2 })
 
     round = described_class.call(agent: agent, on: today)
 

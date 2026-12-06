@@ -15,7 +15,7 @@ RSpec.describe Arena::RebalanceService do
     with_final_close(create(:stock, symbol: symbol, currency: currency), final_close)
   end
 
-  let(:agent) { create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 5 }) }
+  let(:agent) { create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 5 }) }
   let(:round) { create(:arena_round, agent: agent, cash_balance: 100_000, starting_cash: 100_000) }
 
   before do
@@ -119,7 +119,7 @@ RSpec.describe Arena::RebalanceService do
 
   context "with a pick denominated in a foreign currency" do
     let(:eur_rate) { 1.1 }
-    let(:agent) { create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 1 }) }
+    let(:agent) { create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 1 }) }
     let(:round) { create(:arena_round, agent: agent, cash_balance: 100_000, starting_cash: 100_000) }
 
     before do
@@ -176,7 +176,7 @@ RSpec.describe Arena::RebalanceService do
   end
 
   context "with no FX rate available for a pick's currency" do
-    let(:agent) { create(:arena_agent, strategy_key: "momentum_5d", horizon: "day", config: { "top_n" => 1 }) }
+    let(:agent) { create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 1 }) }
     let(:round) { create(:arena_round, agent: agent, cash_balance: 100_000, starting_cash: 100_000) }
 
     it "skips the buy, leaves cash unchanged, and reports to Sentry" do

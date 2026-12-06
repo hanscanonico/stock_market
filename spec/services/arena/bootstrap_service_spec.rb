@@ -23,10 +23,10 @@ RSpec.describe Arena::BootstrapService do
   it "stamps the strategy's universe_category into config for niche strategies" do
     described_class.call
 
-    goldbug = Arena::Agent.find_by(strategy_key: "goldbug", horizon: "day")
+    goldbug = Arena::Agent.find_by(strategy_key: "goldbug", horizon: "week")
     expect(goldbug.config).to eq("universe_category" => "commodity")
 
-    crypto_degen = Arena::Agent.find_by(strategy_key: "crypto_degen", horizon: "day")
+    crypto_degen = Arena::Agent.find_by(strategy_key: "crypto_degen", horizon: "week")
     expect(crypto_degen.config).to eq("universe_category" => "crypto")
   end
 
@@ -34,15 +34,15 @@ RSpec.describe Arena::BootstrapService do
     described_class.call
 
     claude = Arena::Agent.where(strategy_key: %w[claude_haiku claude_sonnet claude_opus])
-    expect(claude.count).to eq(12)
-    expect(claude.pluck(:name)).to include("Claude Haiku (Day)", "Claude Sonnet (Week)", "Claude Opus (Year)")
-    expect(claude.find_by(slug: "claude-opus-month").strategy.model).to eq("claude-opus-5-5")
+    expect(claude.count).to eq(18)
+    expect(claude.pluck(:name)).to include("Claude Haiku (Two Weeks)", "Claude Sonnet (Week)", "Claude Opus (Year)")
+    expect(claude.find_by(slug: "claude-opus-two-months").strategy.model).to eq("claude-opus-5-5")
   end
 
   it "leaves config empty for strategies without a universe restriction" do
     described_class.call
 
-    momentum = Arena::Agent.find_by(strategy_key: "momentum_5d", horizon: "day")
+    momentum = Arena::Agent.find_by(strategy_key: "momentum_5d", horizon: "week")
     expect(momentum.config).to eq({})
   end
 end
