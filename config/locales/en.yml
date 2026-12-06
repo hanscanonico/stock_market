@@ -166,6 +166,13 @@ en:
           other: "Found %{count} assets matching \"%{query}\""
         show_all: "Show all assets"
     show:
+      fate:
+        bankrupt: "%{name} went bankrupt in %{year}. Its shares still trade over the counter."
+        seized: "Regulators seized %{name} in %{year}. Its shares still trade over the counter."
+        conservatorship: "%{name} has been under US government conservatorship since %{year}. Its shares trade over the counter."
+        delisted: "%{name} was delisted from its exchange in %{year}. Its shares trade over the counter."
+        collapsed: "%{name} collapsed in %{year}."
+        issuer_bankrupt: "The company behind %{name} went bankrupt in %{year}."
       back: "← Back to Assets"
       about:
         title: "About %{name}"

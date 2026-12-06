@@ -30,6 +30,14 @@ module SymbolsNames
       }
     end
 
+    def fate_for(symbol)
+      AssetFate.from_config(names_data_for_symbol(symbol)&.dig(:fate))
+    end
+
+    def symbols_with_fate
+      all_symbols_by_category.values.flatten.select { |symbol| fate_for(symbol) }
+    end
+
     def currency_for_symbol(symbol)
       data = names_data_for_symbol(symbol)
       return { currency: "USD" } if data.nil?

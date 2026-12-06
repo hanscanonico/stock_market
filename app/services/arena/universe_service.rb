@@ -21,6 +21,7 @@ module Arena
     def self.candidates(agent)
       category = agent.config["universe_category"] || agent.config[:universe_category]
       scope = Asset.where(asset_values_count: 2..) # cheap counter-cache bound on the two-bar rule
+                   .where.not(symbol: Asset.symbols_with_fate)
       scope = category.present? ? scope.by_type(category) : scope.where(assetable_type: tradeable_types)
       scope.order(:id)
     end

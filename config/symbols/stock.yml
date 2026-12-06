@@ -185,6 +185,12 @@ BG:
 BHP:
   name: BHP Group Limited
   currency: USD
+BIGGQ:
+  name: Big Lots Inc.
+  currency: USD
+  fate:
+    kind: bankrupt
+    year: 2024
 BIIB:
   name: Biogen Inc.
   currency: USD
@@ -590,6 +596,18 @@ FIVE:
 FMC:
   name: FMC Corporation
   currency: USD
+FMCC:
+  name: Freddie Mac
+  currency: USD
+  fate:
+    kind: conservatorship
+    year: 2008
+FNMA:
+  name: Fannie Mae
+  currency: USD
+  fate:
+    kind: conservatorship
+    year: 2008
 FOX:
   name: Fox Corporation Class A
   currency: USD
@@ -599,6 +617,12 @@ FOXA:
 FR.PA:
   name: Valeo S.A.
   currency: EUR
+FRCB:
+  name: First Republic Bank
+  currency: USD
+  fate:
+    kind: seized
+    year: 2023
 FRT:
   name: Federal Realty Investment Trust
   currency: USD
@@ -656,6 +680,12 @@ GM:
 GNRC:
   name: Generac Holdings Inc.
   currency: USD
+GOEVQ:
+  name: Canoo Inc.
+  currency: USD
+  fate:
+    kind: bankrupt
+    year: 2025
 GOOG:
   name: Alphabet Inc. Class C
   currency: USD
@@ -893,6 +923,12 @@ LI:
 LIN:
   name: Linde plc
   currency: USD
+LKNCY:
+  name: Luckin Coffee Inc.
+  currency: USD
+  fate:
+    kind: delisted
+    year: 2020
 LKQ:
   name: LKQ Corporation
   currency: USD

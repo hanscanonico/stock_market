@@ -26,6 +26,12 @@ BCH-USD:
 BTC-USD:
   name: Bitcoin
   currency: USD
+CEL-USD:
+  name: Celsius Network
+  currency: USD
+  fate:
+    kind: issuer_bankrupt
+    year: 2022
 COMP5692-USD:
   name: Compound
   currency: USD
@@ -47,6 +53,12 @@ ETH-USD:
 FIL-USD:
   name: Filecoin
   currency: USD
+FTT-USD:
+  name: FTX Token
+  currency: USD
+  fate:
+    kind: issuer_bankrupt
+    year: 2022
 GRT6719-USD:
   name: The Graph
   currency: USD
@@ -98,6 +110,12 @@ TIA-USD:
 UNI7083-USD:
   name: Uniswap
   currency: USD
+USTC-USD:
+  name: TerraClassicUSD
+  currency: USD
+  fate:
+    kind: collapsed
+    year: 2022
 XRP-USD:
   name: Ripple
   currency: USD

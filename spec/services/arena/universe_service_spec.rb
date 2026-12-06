@@ -29,6 +29,14 @@ RSpec.describe Arena::UniverseService do
     expect(described_class.call(agent: agent, as_of: today)).not_to include(single)
   end
 
+  it "excludes a company that is gone, even while its shares still trade" do
+    gone = create(:stock, symbol: "BIGGQ")
+    create(:stock_value, asset: gone, date: today - 1)
+    create(:stock_value, asset: gone, date: today)
+
+    expect(described_class.call(agent: agent, as_of: today)).not_to include(gone)
+  end
+
   it "excludes a fresh FX pair" do
     pair = create(:foreign_exchange, symbol: "EURJPY=X", quote_currency: "JPY")
     create(:stock_value, asset: pair, date: today - 1)

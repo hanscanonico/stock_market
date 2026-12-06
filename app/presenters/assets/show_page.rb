@@ -67,6 +67,11 @@ module Assets
       about_text.to_s.split(/\n\s*\n/).map(&:strip).compact_blank
     end
 
+    def fate_notice
+      fate = Asset.fate_for(asset.symbol)
+      fate && I18n.t("assets.show.fate.#{fate.kind}", name: asset.name, year: fate.year)
+    end
+
     def guides
       @guides ||= Article.mentioning(asset.symbol).first(GUIDES_SHOWN)
     end
