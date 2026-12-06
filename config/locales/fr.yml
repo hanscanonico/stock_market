@@ -998,7 +998,6 @@ fr:
         next: "Manche suivante →"
       flash:
         reopened: "Vous avez déjà lancé ce backtest sur les mêmes prix : le voici."
-        unavailable: "Les backtests ne sont pas encore disponibles sur votre compte."
   screener:
     title: "Screener d'actifs"
     subtitle: "Scannez tous les actifs selon des conditions d'indicateurs."

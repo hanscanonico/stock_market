@@ -12,23 +12,11 @@ RSpec.describe "Arena::Backtests", type: :request do
       expect(response).to redirect_to(new_user_session_path)
     end
 
-    context "with the feature off for the user" do
-      it "sends them back to the Arena" do
-        sign_in user
-        get new_arena_backtest_path
+    it "renders the form for a signed-in user, free plan included" do
+      sign_in user
+      get new_arena_backtest_path
 
-        expect(response).to redirect_to(alpha_arena_path)
-      end
-    end
-
-    context "with the feature on for the user" do
-      it "renders the form, free plan included" do
-        Flipper.enable_actor(:arena_backtests, user)
-        sign_in user
-        get new_arena_backtest_path
-
-        expect(response).to have_http_status(:ok)
-      end
+      expect(response).to have_http_status(:ok)
     end
   end
 

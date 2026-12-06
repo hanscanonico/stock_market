@@ -4,6 +4,8 @@
 - Date: 2026-11-08
 - 2026-11-21: the rollout this was built for ended and STO-99 removed its feature, `yahoo_ruby_client`,
   from the code. Flipper stays, with no feature in use.
+- 2026-12-04: `arena_backtests` (STO-103) gated backtests from 2026-12-02 until it was on for everyone,
+  then left the code. Flipper stays, with no feature in use.
 
 ## Context
 

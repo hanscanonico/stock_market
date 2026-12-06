@@ -8,7 +8,6 @@ RSpec.describe "Alpha Arena — backtests", type: :system do
   let(:user) { create(:user) }
 
   before do
-    Flipper.enable_actor(:arena_backtests, user)
     dates = (Date.new(2025, 2, 3)..Date.new(2025, 3, 28)).reject { |date| date.saturday? || date.sunday? }
     3.times do |n|
       seed_asset_values(create(:stock, symbol: "S#{n}"), dates) do |_date, i|
