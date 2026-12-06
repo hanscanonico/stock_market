@@ -20,3 +20,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0012](0012-nightly-sync-schedule.md) | Nightly sync schedule and the morning catch-up | Accepted |
 | [0013](0013-arena-backtest-engine.md) | Arena backtests replay the live rules in memory | Accepted |
 | [0014](0014-entitlement.md) | The chart is open to everyone, and plan rules live in `Entitlement` | Accepted |
+| [0015](0015-arena-quotes.md) | One Arena quote, carried and never zeroed | Accepted |

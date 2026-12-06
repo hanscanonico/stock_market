@@ -107,6 +107,26 @@ RSpec.describe "Alpha Arena", type: :system do
     end
   end
 
+  context "with a held asset that stopped quoting" do
+    it "shows the date its price was last quoted" do
+      agent = create(:arena_agent, horizon: "week", name: "Carry Agent", slug: "carry-agent")
+      fresh = create(:stock, symbol: "FRESH", currency: "USD")
+      create(:stock_value, asset: fresh, date: Date.new(2026, 11, 30), base_price: 100)
+      gone = create(:stock, symbol: "GONE", currency: "USD")
+      create(:stock_value, asset: gone, date: Date.new(2026, 11, 2), base_price: 60)
+      round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
+      create(:arena_position, round: round, asset: fresh, shares: 10)
+      create(:arena_position, round: round, asset: gone, shares: 10)
+
+      visit alpha_arena_agent_path(agent.slug)
+
+      aggregate_failures do
+        expect(find("tr", text: "GONE")).to have_content("Priced as of November 02, 2026")
+        expect(find("tr", text: "FRESH")).to have_no_content("Priced as of")
+      end
+    end
+  end
+
   it "shows prices in the asset's currency and fees and P&L in USD on the agent page" do
     agent = create(:arena_agent, horizon: "year", name: "All Weather", slug: "all-weather-test")
     pair = create(:asset, symbol: "USDCNY=X", currency: "CNY", current_price: 6.67,

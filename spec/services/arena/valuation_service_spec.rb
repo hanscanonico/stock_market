@@ -43,19 +43,64 @@ RSpec.describe Arena::ValuationService do
   end
 
   context "with no FX rate for a position's currency" do
-    it "excludes the position from the total and logs a warning" do
+    it "carries the position at its USD entry price" do
       usd = create(:stock, symbol: "USDX2", currency: "USD")
       create(:stock_value, asset: usd, date: Date.current, base_price: 100)
       exotic = create(:stock, symbol: "EXOT", currency: "XYZ")
       create(:stock_value, asset: exotic, date: Date.current, base_price: 50)
 
       round = create(:arena_round, cash_balance: 0)
-      create(:arena_position, round: round, asset: usd, shares: 2)    # 200 USD
-      create(:arena_position, round: round, asset: exotic, shares: 3) # excluded — no XYZ->USD rate
+      create(:arena_position, round: round, asset: usd, shares: 2) # 200 USD
+      create(:arena_position, round: round, asset: exotic, shares: 3, entry_price: 50, entry_usd_price: 7) # 21 USD
 
-      allow(Rails.logger).to receive(:warn)
-      expect(Rails.logger).to receive(:warn).with(/Arena::Valuation.*no FX rate for XYZ->USD/)
-      expect(described_class.call(round: round, on: Date.current)).to eq(200)
+      expect(described_class.call(round: round, on: Date.current)).to eq(221)
+    end
+  end
+
+  context "with a held asset that stopped quoting" do
+    it "carries its last close" do
+      asset = create(:stock, symbol: "GONE", currency: "USD")
+      create(:stock_value, asset: asset, date: Date.current - 30, base_price: 40)
+      round = create(:arena_round, cash_balance: 0)
+      create(:arena_position, round: round, asset: asset, shares: 10, entry_price: 25)
+
+      expect(described_class.call(round: round, on: Date.current)).to eq(400)
+    end
+  end
+
+  context "with an implausible jump on the valuation date" do
+    it "values the position at the previous close" do
+      asset = create(:stock, symbol: "SPIKE", currency: "USD")
+      create(:stock_value, asset: asset, date: Date.current - 1, base_price: 100)
+      create(:stock_value, asset: asset, date: Date.current, base_price: 1_600)
+      round = create(:arena_round, cash_balance: 0)
+      create(:arena_position, round: round, asset: asset, shares: 10)
+
+      expect(described_class.call(round: round, on: Date.current)).to eq(1_000)
+    end
+  end
+
+  context "with the day after a one-day spike" do
+    it "values the position at the day's close, not the spike" do
+      asset = create(:stock, symbol: "BLIP", currency: "USD")
+      [100, 2_000, 100].each_with_index do |close, i|
+        create(:stock_value, asset: asset, date: Date.current - (2 - i), base_price: close)
+      end
+      round = create(:arena_round, cash_balance: 0)
+      create(:arena_position, round: round, asset: asset, shares: 10)
+
+      expect(described_class.call(round: round, on: Date.current)).to eq(1_000)
+    end
+  end
+
+  context "with no bar on or before the valuation date" do
+    it "carries the position at its USD entry price" do
+      asset = create(:stock, symbol: "NOBAR", currency: "USD")
+      create(:stock_value, asset: asset, date: Date.current, base_price: 90)
+      round = create(:arena_round, cash_balance: 10)
+      create(:arena_position, round: round, asset: asset, shares: 4, entry_price: 60)
+
+      expect(described_class.call(round: round, on: Date.current - 1)).to eq(250)
     end
   end
 end

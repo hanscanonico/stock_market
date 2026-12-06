@@ -704,6 +704,8 @@ en:
       entry_price: "Entry price"
       current_price: "Current price"
       unrealized_pnl: "Unrealized P&L"
+      priced_as_of: "Priced as of %{date}"
+      valued_at_entry_price: "Valued at entry price"
       private_badge: "Private"
       transactions: "Transaction history"
       no_transactions: "No transactions yet."

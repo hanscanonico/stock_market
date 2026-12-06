@@ -1,23 +1,22 @@
 # frozen_string_literal: true
 
 module Arena
-  # USD-normalized; non-trading days reuse the last close on or before +on+.
+  # USD-normalized. A position without a trusted quote is carried, never zeroed: docs/adr/0015-arena-quotes.md.
   class Valuation
-    # nil when the close or the FX rate is unknown; a missing rate is logged.
-    def self.usd_close(position, close:, rates:)
-      return nil if close.nil?
+    Mark = Data.define(:position, :quote) do
+      def usd_price = quote.usd_close || position.entry_usd_price
+      def usd_value = usd_price ? position.shares * usd_price : 0.to_d
+      def carried? = !quote.trusted?
+      def at_entry_price? = quote.usd_close.nil?
 
-      currency = position.asset.currency_or_usd
-      rate = rates[currency]
-      if rate.nil?
-        Rails.logger.warn(
-          "Arena::Valuation: no FX rate for #{currency}->USD " \
-          "(round=#{position.arena_round_id}, asset=#{position.asset.symbol}); position excluded from valuation"
-        )
-        return nil
+      def unrealized_pnl
+        entry = position.entry_usd_price
+        position.shares * (usd_price - entry) unless entry.nil? || at_entry_price?
       end
+    end
 
-      close * rate.to_d
+    def self.sum(marks, cash:)
+      marks.sum(0.to_d, &:usd_value) + (cash || 0).to_d
     end
 
     def initialize(market:, on:)
@@ -25,22 +24,13 @@ module Arena
       @on = on
     end
 
-    def usd_rates(positions)
-      currencies = positions.map { |position| position.asset.currency_or_usd }.uniq
-      return {} if currencies.empty?
-
-      @market.usd_rates(currencies, on: @on)
+    def marks(positions)
+      quotes = Quotes.new(market: @market, on: @on).for(positions.map(&:asset).uniq(&:id))
+      positions.map { |position| Mark.new(position: position, quote: quotes.fetch(position.asset_id)) }
     end
 
     def total(positions, cash:)
-      prices = @market.closes(positions.map(&:asset_id), on: @on)
-      rates = usd_rates(positions)
-
-      invested = positions.sum do |position|
-        usd_close = self.class.usd_close(position, close: prices[position.asset_id], rates: rates)
-        usd_close ? position.shares * usd_close : 0.to_d
-      end
-      invested + (cash || 0).to_d
+      self.class.sum(marks(positions), cash: cash)
     end
   end
 end

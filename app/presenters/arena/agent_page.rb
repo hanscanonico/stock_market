@@ -35,14 +35,9 @@ module Arena
 
       @positions ||= begin
         open = @round.positions.status_open.includes(:asset).to_a
-        prices = Arena::LatestPricesService.call(asset_ids: open.map(&:asset_id), on: @latest)
-        rates = Arena::Valuation.new(market: Arena::StoredMarket.new, on: @latest).usd_rates(open)
         fees = buy_fees(open.map(&:asset_id))
-        open.map do |pos|
-          close = prices[pos.asset_id]
-          { position: pos, asset: pos.asset, shares: pos.shares,
-            entry_fee: fees[[pos.asset_id, pos.entry_date]], current_price: close,
-            unrealized_pnl: unrealized_usd_pnl(pos, close, rates) }
+        Arena::Valuation.new(market: Arena::StoredMarket.new, on: @latest).marks(open).map do |mark|
+          position_row(mark, fees)
         end
       end
     end
@@ -78,11 +73,18 @@ module Arena
       end
     end
 
-    def unrealized_usd_pnl(position, close, rates)
-      return nil if position.entry_usd_price.nil?
+    def position_row(mark, fees)
+      position = mark.position
+      { position: position, asset: position.asset, shares: position.shares,
+        entry_fee: fees[[position.asset_id, position.entry_date]], current_price: mark.quote.close,
+        unrealized_pnl: mark.unrealized_pnl, price_note: price_note(mark) }
+    end
 
-      usd_close = Arena::Valuation.usd_close(position, close: close, rates: rates)
-      usd_close && (position.shares * (usd_close - position.entry_usd_price))
+    def price_note(mark)
+      return nil unless mark.carried?
+      return I18n.t("arena.agent.valued_at_entry_price") if mark.at_entry_price?
+
+      I18n.t("arena.agent.priced_as_of", date: I18n.l(mark.quote.date, format: :long))
     end
 
     def paginated_decisions

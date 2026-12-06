@@ -1,0 +1,131 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Arena::Quotes do
+  let(:on) { Date.new(2026, 12, 4) }
+  let(:points) { {} }
+  let(:rates) { { "USD" => 1.0, "EUR" => 1.1 } }
+  let(:market) do
+    Struct.new(:points, :rates) do
+      def execution_prices(asset_ids, **) = points.slice(*asset_ids)
+      def usd_rates(currencies, **) = rates.slice(*currencies)
+    end.new(points, rates)
+  end
+
+  def point(close:, date: on, prev_close: close, prev_date: date - 1, prev_prev_close: prev_close)
+    Arena::ExecutionPricesService::PricePoint.new(close: close, date: date, prev_close: prev_close,
+                                                  prev_date: prev_date, prev_prev_close: prev_prev_close)
+  end
+
+  def quote_for(asset)
+    described_class.new(market: market, on: on).for([asset]).fetch(asset.id)
+  end
+
+  let(:eur_stock) { build_stubbed(:stock, currency: "EUR") }
+
+  it "converts the day's close to USD at the day's rate" do
+    points[eur_stock.id] = point(close: 100)
+
+    expect(quote_for(eur_stock)).to have_attributes(close: 100, date: on, usd_close: 110, reason: nil, trusted?: true)
+  end
+
+  context "with a last close older than the staleness limit" do
+    it "carries that close at the day's rate and flags it stale" do
+      points[eur_stock.id] = point(close: 100, date: on - 8)
+
+      expect(quote_for(eur_stock))
+        .to have_attributes(close: 100, date: on - 8, usd_close: 110, reason: "stale_price", trusted?: false)
+    end
+  end
+
+  context "with a last close exactly at the staleness limit" do
+    it "trusts it" do
+      points[eur_stock.id] = point(close: 100, date: on - 7)
+
+      expect(quote_for(eur_stock)).to be_trusted
+    end
+  end
+
+  context "with a day-over-day move beyond ten times" do
+    it "carries the previous close and flags the move implausible" do
+      points[eur_stock.id] = point(close: 1_600, prev_close: 100)
+
+      expect(quote_for(eur_stock))
+        .to have_attributes(close: 100, date: on - 1, usd_close: 110, reason: "implausible_move", trusted?: false)
+    end
+  end
+
+  context "with a day-over-day fall beyond ten times" do
+    it "flags the move implausible" do
+      points[eur_stock.id] = point(close: 5, prev_close: 100)
+
+      expect(quote_for(eur_stock)).to have_attributes(close: 100, reason: "implausible_move")
+    end
+  end
+
+  context "with the day after a one-day spike" do
+    it "uses the day's close, which agrees with the bar before the spike, and still flags the move" do
+      points[eur_stock.id] = point(close: 100, prev_close: 2_000, prev_prev_close: 100)
+
+      expect(quote_for(eur_stock)).to have_attributes(close: 100, date: on, usd_close: 110, reason: "implausible_move")
+    end
+  end
+
+  context "with a jump on an asset's second bar" do
+    it "carries the first close" do
+      points[eur_stock.id] = point(close: 2_000, prev_close: 100, prev_prev_close: nil)
+
+      expect(quote_for(eur_stock)).to have_attributes(close: 100, reason: "implausible_move")
+    end
+  end
+
+  context "with a stale bar that was itself an implausible move" do
+    it "carries the close before the move and flags the price stale" do
+      points[eur_stock.id] = point(close: 2_000, date: on - 10, prev_close: 100, prev_prev_close: 100)
+
+      expect(quote_for(eur_stock)).to have_attributes(close: 100, date: on - 11, reason: "stale_price")
+    end
+  end
+
+  context "with a tenfold move exactly" do
+    it "trusts it" do
+      points[eur_stock.id] = point(close: 1_000, prev_close: 100)
+
+      expect(quote_for(eur_stock)).to have_attributes(close: 1_000, trusted?: true)
+    end
+  end
+
+  context "with a single bar and no previous close" do
+    it "trusts it" do
+      points[eur_stock.id] = point(close: 100, prev_close: nil, prev_date: nil)
+
+      expect(quote_for(eur_stock)).to be_trusted
+    end
+  end
+
+  context "with no USD rate for the asset's currency" do
+    it "keeps the native close, leaves the USD close unknown and flags the rate" do
+      exotic = build_stubbed(:stock, currency: "XYZ")
+      points[exotic.id] = point(close: 50)
+
+      expect(quote_for(exotic))
+        .to have_attributes(close: 50, date: on, usd_close: nil, reason: "missing_fx_rate", trusted?: false)
+    end
+  end
+
+  context "with no bar on or before the day" do
+    it "knows no price and flags it missing" do
+      expect(quote_for(eur_stock))
+        .to have_attributes(close: nil, date: nil, usd_close: nil, reason: "missing_price", trusted?: false)
+    end
+  end
+
+  context "with a zero close" do
+    it "flags the price missing" do
+      points[eur_stock.id] = point(close: 0)
+
+      expect(quote_for(eur_stock)).to have_attributes(usd_close: nil, reason: "missing_price")
+    end
+  end
+end

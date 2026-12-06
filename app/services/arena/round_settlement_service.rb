@@ -12,14 +12,33 @@ module Arena
     end
 
     def call
-      final_value = ValuationService.call(round: @round, on: @settle_on)
+      positions = @round.positions.status_open.includes(:asset).to_a
+      marks = Valuation.new(market: StoredMarket.new, on: @settle_on).marks(positions)
       # Settlement and its closing snapshot commit together under the round lock,
       # so a crash can't leave a settled round without its final equity point.
       @round.with_lock do
-        @round.settle!(final_value: final_value)
+        @round.settle!(final_value: Valuation.sum(marks, cash: @round.cash_balance))
         SnapshotService.call(round: @round, on: @settle_on)
       end
+      report_carried(marks.select(&:carried?))
       @round
+    end
+
+    private
+
+    def report_carried(marks)
+      return if marks.empty?
+
+      carried = marks.map do |mark|
+        { symbol: mark.position.asset.symbol, reason: mark.quote.reason, priced_on: mark.quote.date }
+      end
+      Rails.logger.warn("Arena::RoundSettlementService settled round #{@round.id} on carried prices: #{carried}")
+      return unless Sentry.initialized?
+
+      Sentry.capture_message(
+        "Arena round settled on carried prices",
+        level: :warning, extra: { round_id: @round.id, agent_slug: @round.agent.slug, carried: carried }
+      )
     end
   end
 end

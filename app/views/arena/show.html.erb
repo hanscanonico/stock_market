@@ -72,6 +72,9 @@
                 <td class="font-mono text-sm text-right"><%= row[:entry_fee] ? number_to_currency(row[:entry_fee]) : "—" %></td>
                 <td class="font-mono text-sm text-right">
                   <%= format_asset_price(row[:current_price], row[:asset].currency_or_usd) %>
+                  <% if row[:price_note] %>
+                    <div class="text-xs text-muted font-normal"><%= row[:price_note] %></div>
+                  <% end %>
                 </td>
                 <td class="font-mono text-sm text-right <%= arena_return_class(row[:unrealized_pnl]&.to_f) %>">
                   <%= row[:unrealized_pnl] ? number_to_currency(row[:unrealized_pnl]) : "—" %>

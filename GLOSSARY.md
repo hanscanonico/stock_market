@@ -18,6 +18,11 @@
 - **Revision**: a re-read bar whose close no longer matches the stored one. Splits and dividends revise every earlier bar, so a revision makes the sync replace the asset's full history. See ADR-0009.
 - **Successor**: the symbol Yahoo quotes an instrument under once its old symbol stops working, listed in `config/symbols/successors.yml`.
 
+## Arena
+
+- **Quote**: an asset's newest trusted close on or before a day, in its own currency and in USD, with a reason when the day's own close can't be used (`Arena::Quotes`). See ADR-0015.
+- **Carried position**: a held position valued from a quote that has a reason, at its trusted close or its USD entry price, not at 0. Trading never uses such a quote. See ADR-0015.
+
 ## Operations
 
 - **Feature flag**: a Flipper feature, switched at `/admin/flipper`. A percentage of actors covers a stable share of keys, such as asset symbols, and raising it keeps the keys it already covered. See ADR-0011.
