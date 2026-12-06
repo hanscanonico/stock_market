@@ -435,6 +435,10 @@ en:
       no_start_date: "Please enter a start date."
       start_after_end: "Start date must be before end date."
       no_data: "No price data available for this asset during the selected period."
+    chart:
+      cumulative_invested: "Cumulative Invested"
+      portfolio_value: "Portfolio Value"
+      comparison_portfolio_value: "%{name} Portfolio Value"
     results:
       heading: "Simulation Results"
       from_to: "From %{start} to %{end}"

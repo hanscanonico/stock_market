@@ -213,12 +213,15 @@ module Investments
       {
         labels: chart_data[:labels],
         datasets: [
-          build_dataset(label: "Cumulative Invested", data: chart_data[:cumulative_invested],
-                        border_color: "rgb(75, 192, 192)"),
-          build_dataset(label: "Portfolio Value", data: chart_data[:portfolio_values],
-                        border_color: "rgb(46, 204, 113)")
+          series(:cumulative_invested, chart_data[:cumulative_invested], "rgb(75, 192, 192)"),
+          series(:portfolio_value, chart_data[:portfolio_values], "rgb(46, 204, 113)")
         ]
       }
+    end
+
+    def series(key, data, border_color)
+      label = I18n.t(key, scope: "investment_simulations.chart")
+      build_dataset(label: label, data: data, border_color: border_color).merge(key: key)
     end
   end
 end
