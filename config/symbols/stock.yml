@@ -456,7 +456,7 @@ DOW:
   name: Dow Inc.
   currency: USD
 DPZ:
-  name: Domino
+  name: "Domino's Pizza Inc."
   currency: USD
 DRI:
   name: Darden Restaurants Inc.
@@ -945,7 +945,7 @@ LNT:
   name: Alliant Energy Corporation
   currency: USD
 LOW:
-  name: Lowe
+  name: "Lowe's Companies Inc."
   currency: USD
 LPLA:
   name: LPL Financial Holdings Inc.
@@ -999,7 +999,7 @@ MC.PA:
   name: LVMH Moët Hennessy Louis Vuitton SE
   currency: EUR
 MCD:
-  name: McDonald
+  name: "McDonald's Corporation"
   currency: USD
 MCHP:
   name: Microchip Technology Incorporated
@@ -1008,7 +1008,7 @@ MCK:
   name: McKesson Corporation
   currency: USD
 MCO:
-  name: Moody
+  name: "Moody's Corporation"
   currency: USD
 MDLZ:
   name: Mondelez International Inc.
@@ -1188,7 +1188,7 @@ OMC:
   name: ON Semiconductor Corporation
   currency: USD
 OR.PA:
-  name: L
+  name: "L'Oréal S.A."
   currency: EUR
 ORA.PA:
   name: Orange S.A.
@@ -1197,7 +1197,7 @@ ORCL:
   name: Oracle Corporation
   currency: USD
 ORLY:
-  name: O
+  name: "O'Reilly Automotive Inc."
   currency: USD
 OTIS:
   name: Otis Worldwide Corporation
