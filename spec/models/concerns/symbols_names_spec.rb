@@ -185,8 +185,6 @@ RSpec.describe SymbolsNames do
   end
 
   describe "stock names" do
-    let(:single_word_names) { %w[ConocoPhillips KeyCorp TransUnion] }
-
     it "keeps the apostrophe in possessive company names" do
       names = SymbolsNames::StockNames::NAMES.transform_values { |attrs| attrs[:name] }
 
@@ -200,7 +198,8 @@ RSpec.describe SymbolsNames do
       )
     end
 
-    it "has no name cut down to its first word, as an unquoted apostrophe leaves it" do
+    it "has no name cut down to a single word outside the known one-word companies" do
+      single_word_names = %w[ConocoPhillips KeyCorp TransUnion]
       cut = SymbolsNames::StockNames::NAMES.filter_map do |symbol, attrs|
         symbol unless attrs[:name].include?(" ") || single_word_names.include?(attrs[:name])
       end
