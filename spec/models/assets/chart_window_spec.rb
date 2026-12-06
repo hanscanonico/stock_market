@@ -1,0 +1,224 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Assets::ChartWindow do
+  let(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
+  let!(:values) do
+    (1..5).map { |i| create(:stock_value, asset: stock, date: i.days.ago, close: 100.0 + i) }
+  end
+
+  def load(**params)
+    described_class.resolve(params: ActionController::Parameters.new({ symbol: stock.symbol }.merge(params)).permit!)
+  end
+
+  describe "result fields" do
+    it "assigns asset" do
+      expect(load.asset).to eq(stock)
+    end
+
+    it "assigns asset_values" do
+      expect(load.asset_values.count).to eq(5)
+    end
+
+    it "assigns converted_asset_values" do
+      expect(load.converted_asset_values).to be_present
+    end
+  end
+
+  describe "history" do
+    it "keeps an early start_date" do
+      expect(load(start_date: 3.years.ago.to_date.to_s).start_date).to eq(3.years.ago.to_date)
+    end
+  end
+
+  describe "comparison" do
+    let(:other) { create(:stock, symbol: "MSFT") }
+
+    it "loads comparison_asset" do
+      expect(load(compare_with: other.symbol).comparison_asset).to eq(other)
+    end
+  end
+
+  describe "display currency" do
+    let(:fx_pair) do
+      create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD")
+    end
+
+    before do
+      (1..5).each do |i|
+        create(:stock_value, asset: fx_pair, date: i.days.ago.to_date,
+                             close: 2.0, open: 2.0, high: 2.0, low: 2.0)
+      end
+    end
+
+    it "uses the requested display_currency" do
+      expect(load(display_currency: "EUR").display_currency).to eq("EUR")
+    end
+
+    it "converts values to the requested currency" do
+      load(display_currency: "EUR").converted_asset_values.each do |v|
+        original = values.find { |sv| sv.date == v.date }
+        expect(v.close).to be_within(0.01).of(original.close / 2.0)
+      end
+    end
+  end
+
+  describe "currency-conversion caching" do
+    let(:fx_pair) do
+      create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD")
+    end
+
+    # Test env uses a :null_store; swap in a real store so the cache engages.
+    let(:memory_cache) { ActiveSupport::Cache::MemoryStore.new }
+
+    before do
+      fx_pair
+      (1..5).each do |i|
+        create(:stock_value, asset: fx_pair, date: i.days.ago.to_date,
+                             close: 2.0, open: 2.0, high: 2.0, low: 2.0)
+      end
+      allow(Rails).to receive(:cache).and_return(memory_cache)
+      stock.update!(last_synced_at: Time.current)
+      allow(Currencies::ConverterService).to receive(:call).and_call_original
+    end
+
+    it "converts once across identical loads and replays the cached series" do
+      first = load(display_currency: "EUR").converted_asset_values
+      second = load(display_currency: "EUR").converted_asset_values
+
+      expect(Currencies::ConverterService).to have_received(:call).once
+      expect(second).to eq(first)
+    end
+
+    context "after the asset is re-synced" do
+      it "recomputes the conversion" do
+        load(display_currency: "EUR").converted_asset_values
+        stock.update!(last_synced_at: 1.hour.from_now)
+        load(display_currency: "EUR").converted_asset_values
+
+        expect(Currencies::ConverterService).to have_received(:call).twice
+      end
+    end
+
+    context "when the asset has never been synced" do
+      before { stock.update!(last_synced_at: nil) }
+
+      it "bypasses the cache and recomputes every load" do
+        load(display_currency: "EUR").converted_asset_values
+        load(display_currency: "EUR").converted_asset_values
+
+        expect(Currencies::ConverterService).to have_received(:call).twice
+      end
+    end
+  end
+
+  describe "indicator data" do
+    let(:sma) { IndicatorConfig::REGISTRY.fetch(:sma) }
+    let(:history) { 60 }
+    let!(:values) do
+      seed_asset_values(stock, (1..history).map { |i| i.days.ago.to_date }) { |_date, index| { close: 100.0 + index } }
+    end
+    let(:window) { load(start_date: 20.days.ago.to_date.to_s, end_date: Date.current.to_s) }
+
+    describe "#warmup_values" do
+      it "returns the rows before start_date that fill the longest period" do
+        warmup = window.warmup_values(sma, periods: [20], resolved_params: {})
+
+        expect(warmup.size).to eq(19)
+        expect(warmup.map(&:date)).to all(be < 20.days.ago.to_date)
+      end
+
+      it "returns nothing without a start_date" do
+        expect(load.warmup_values(sma, periods: [20], resolved_params: {})).to be_empty
+      end
+
+      context "with a display currency other than the asset's" do
+        let(:fx_pair) { create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD") }
+        let(:window) { load(start_date: 20.days.ago.to_date.to_s, end_date: Date.current.to_s, display_currency: "EUR") }
+
+        before do
+          seed_asset_values(fx_pair, (1..(history + 10)).map { |i| i.days.ago.to_date }) do
+            { close: 2.0, open: 2.0, high: 2.0, low: 2.0 }
+          end
+        end
+
+        it "converts them so the rolling window stays in the display currency" do
+          warmup = window.warmup_values(sma, periods: [20], resolved_params: {})
+
+          expect(warmup).not_to be_empty
+          warmup.each do |v|
+            expect(v.close).to be_within(0.01).of(values.find { |sv| sv.date == v.date }.close / 2.0)
+          end
+        end
+      end
+    end
+
+    describe "#indicator_datasets" do
+      it "fills the first visible point from the warmup rows" do
+        datasets = window.indicator_datasets(sma, periods: [20], resolved_params: {})
+
+        expect(datasets.find { |d| d[:label] == "SMA 20" }[:data].first).not_to be_nil
+      end
+
+      it "returns no datasets without a selected period" do
+        expect(window.indicator_datasets(sma, periods: [], resolved_params: {})).to be_empty
+      end
+
+      context "with a comparison asset" do
+        let(:window) { load(compare_with: create(:stock, symbol: "MSFT").symbol) }
+
+        it "returns no datasets" do
+          expect(window.indicator_datasets(sma, periods: [20], resolved_params: {})).to be_empty
+        end
+      end
+
+      context "with a real cache store" do
+        let(:memory_cache) { ActiveSupport::Cache::MemoryStore.new }
+
+        before do
+          allow(Rails).to receive(:cache).and_return(memory_cache)
+          stock.update!(last_synced_at: Time.current)
+          allow(Indicators::ChartDatasetsService).to receive(:call).and_call_original
+        end
+
+        def datasets = load(start_date: 20.days.ago.to_date.to_s).indicator_datasets(sma, periods: [20], resolved_params: {})
+
+        it "computes once across identical windows and replays the datasets" do
+          first = datasets
+
+          expect(datasets).to eq(first)
+          expect(Indicators::ChartDatasetsService).to have_received(:call).once
+        end
+
+        it "skips the warmup query on a hit" do
+          datasets
+          window = load(start_date: 20.days.ago.to_date.to_s)
+          allow(window).to receive(:warmup_values).and_call_original
+          window.indicator_datasets(sma, periods: [20], resolved_params: {})
+
+          expect(window).not_to have_received(:warmup_values)
+        end
+
+        it "recomputes after the asset is re-synced" do
+          datasets
+          stock.update!(last_synced_at: 1.hour.from_now)
+          datasets
+
+          expect(Indicators::ChartDatasetsService).to have_received(:call).twice
+        end
+
+        context "with an asset never synced" do
+          before { stock.update!(last_synced_at: nil) }
+
+          it "recomputes every time" do
+            datasets
+            datasets
+
+            expect(Indicators::ChartDatasetsService).to have_received(:call).twice
+          end
+        end
+      end
+    end
+  end
+end

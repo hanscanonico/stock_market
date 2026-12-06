@@ -31,9 +31,9 @@
       height="400">
     </canvas>
   </div>
-  <% pane_chrome = local_assigns.fetch(:pane_chrome, false) %>
+  <% pane_symbol = local_assigns[:pane_symbol] %>
   <% IndicatorConfig::REGISTRY.values.select(&:paned?).each do |config| %>
-    <%= render "shared/indicator_pane", config: config, chrome: pane_chrome %>
+    <%= render "shared/indicator_pane", config: config, symbol: pane_symbol %>
   <% end %>
   <%= local_assigns[:extra_controls] %>
 </div>

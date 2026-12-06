@@ -1,0 +1,126 @@
+# frozen_string_literal: true
+
+module Assets
+  class ChartWindow
+    include CachedRead
+
+    PARAMS = %i[start_date end_date compare_with display_currency comparison_mode].freeze
+
+    attr_reader :asset, :asset_values, :start_date, :end_date,
+                :compare_with_symbol, :comparison_asset, :comparison_asset_values,
+                :display_currency, :available_currencies
+
+    def self.resolve(params:)
+      new(params: params)
+    end
+
+    def initialize(params:)
+      @params = params
+      @asset = Asset.find_by_symbol!(CGI.unescape(params[:symbol].to_s))
+      @start_date = parse_date(params[:start_date])
+      @end_date = parse_date(params[:end_date])
+      @asset_values = asset.asset_values.by_date_range(start_date, end_date)
+      resolve_comparison
+      resolve_display_currency
+    end
+
+    def params
+      @params.to_h.symbolize_keys.slice(*PARAMS).compact_blank
+    end
+
+    def converted_asset_values
+      @converted_asset_values ||= converted_window(asset, asset_values)
+    end
+
+    def converted_comparison_values
+      return unless comparison_asset && comparison_asset_values.present?
+
+      @converted_comparison_values ||= converted_window(comparison_asset, comparison_asset_values)
+    end
+
+    def chart_data
+      @chart_data ||= Charts::DataBuilderService.call(
+        asset: asset, asset_values: converted_asset_values,
+        comparison_asset: comparison_asset, comparison_asset_values: converted_comparison_values
+      )
+    end
+
+    def indicator_datasets(config, periods:, resolved_params:)
+      return [] if periods&.empty? || comparison_asset
+
+      cache_read("indicator/datasets", asset.cache_fingerprint, config.kind, start_date, end_date,
+                 target_currency(asset), Array(periods).sort, resolved_params) do
+        Indicators::ChartDatasetsService.call(
+          config: config, asset_values: converted_asset_values, periods: periods, params: resolved_params,
+          warmup_values: warmup_values(config, periods: periods, resolved_params: resolved_params)
+        )
+      end
+    end
+
+    def warmup_values(config, periods:, resolved_params:)
+      count = warmup_count(config, periods, resolved_params)
+      return [] unless start_date && count.positive?
+
+      rows = asset.asset_values.before(start_date).recent.limit(count).reverse
+      return rows if rows.empty?
+
+      convert(asset, rows, from: rows.first.date, to: rows.last.date)
+    end
+
+    private
+
+    def warmup_count(config, periods, resolved_params)
+      extra = config.warmup_rows(period: periods&.max, params: resolved_params)
+      periods.nil? ? extra : periods.max - 1 + extra
+    end
+
+    def parse_date(date_string)
+      return if date_string.blank?
+
+      Date.parse(date_string)
+    rescue ArgumentError
+      nil
+    end
+
+    def resolve_comparison
+      @compare_with_symbol = CGI.unescape(@params[:compare_with].to_s)
+      return if compare_with_symbol.blank?
+
+      @comparison_asset = Asset.find_by_symbol(compare_with_symbol)
+      @comparison_asset_values = comparison_asset&.asset_values&.by_date_range(start_date, end_date)
+    end
+
+    def resolve_display_currency
+      result = Currencies::DisplayCurrencyResolverService.call(
+        requested: @params[:display_currency].to_s.upcase,
+        asset: asset,
+        asset_values: asset_values,
+        comparison_asset: comparison_asset,
+        comparison_values: comparison_asset_values,
+        comparison_mode: @params[:comparison_mode] == "1"
+      )
+      @display_currency = result.display_currency
+      @available_currencies = result.available_currencies
+    end
+
+    # ConverterService returns its raw input when FX data is missing: never cache that for a full TTL.
+    def converted_window(owner, values)
+      return values if target_currency(owner) == owner.currency
+
+      cache_read("currency/converted", owner.cache_fingerprint, owner.currency, target_currency(owner),
+                 start_date, end_date, skip_store_if: ->(result) { result.equal?(values) }) do
+        convert(owner, values, from: start_date, to: end_date)
+      end
+    end
+
+    def convert(owner, values, from:, to:)
+      target = target_currency(owner)
+      return values if target == owner.currency
+
+      Currencies::ConverterService.call(asset_values: values, source_currency: owner.currency,
+                                        target_currency: target, start_date: from, end_date: to)
+    end
+
+    def target_currency(owner) = display_currency || owner.currency
+  end
+end

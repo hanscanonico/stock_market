@@ -9,7 +9,8 @@ RSpec.describe Assets::ShowPage do
   let!(:value3) { create(:stock_value, asset: stock, date: 1.day.ago,  close: 152.0) }
 
   def build(**params)
-    described_class.build(params: ActionController::Parameters.new({ symbol: stock.symbol }.merge(params)).permit!)
+    window_params = ActionController::Parameters.new({ symbol: stock.symbol }.merge(params)).permit!
+    described_class.build(window: Assets::ChartWindow.resolve(params: window_params))
   end
 
   describe "presenter attributes" do
@@ -68,9 +69,8 @@ RSpec.describe Assets::ShowPage do
       it "exposes nil price_stats" do
         single = create(:stock)
         create(:stock_value, asset: single, date: Date.current, close: 99.0)
-        presenter = described_class.build(
-          params: ActionController::Parameters.new(symbol: single.symbol).permit!
-        )
+        window = Assets::ChartWindow.resolve(params: ActionController::Parameters.new(symbol: single.symbol).permit!)
+        presenter = described_class.build(window: window)
         expect(presenter.price_stats).to be_nil
       end
     end

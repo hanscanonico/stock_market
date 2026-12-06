@@ -46,10 +46,9 @@ RSpec.describe "shared/_chart", type: :view do
     end
   end
 
-  context "with pane_chrome: false" do
+  context "without a pane_symbol" do
     it "does not render pane chrome" do
-      render partial: "shared/chart",
-             locals: { chart_data: chart_data, chart_options: chart_options, pane_chrome: false }
+      render partial: "shared/chart", locals: { chart_data: chart_data, chart_options: chart_options }
 
       expect(rendered).not_to have_css(".pane-chrome")
     end

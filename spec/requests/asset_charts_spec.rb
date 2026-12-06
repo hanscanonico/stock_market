@@ -35,10 +35,10 @@ RSpec.describe "Instrument chart data", type: :request do
       expect(chart_json[:datasets].first[:data]).to eq(%w[150.0 151.0 152.0])
     end
 
-    it "matches the series the page presenter builds for the same params", :aggregate_failures do
+    it "matches the series the chart window builds for the same params", :aggregate_failures do
       params = { start_date: 3.days.ago.to_date.iso8601, compare_with: "MSFT", display_currency: "EUR" }
       page_params = ActionController::Parameters.new(symbol: "AAPL", **params).permit(:symbol, *params.keys)
-      expected = Assets::ShowPage.build(params: page_params).chart_data
+      expected = Assets::ChartWindow.resolve(params: page_params).chart_data
 
       get chart_instrument_path(stock.symbol, **params)
 
