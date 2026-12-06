@@ -183,4 +183,28 @@ RSpec.describe SymbolsNames do
       expect(SymbolsNames::EtfNames::NAMES["SPY"]).to eq({ name: "SPDR S&P 500 ETF Trust", currency: "USD" })
     end
   end
+
+  describe "stock names" do
+    it "keeps the apostrophe in possessive company names" do
+      names = SymbolsNames::StockNames::NAMES.transform_values { |attrs| attrs[:name] }
+
+      expect(names.slice("DPZ", "LOW", "MCD", "MCO", "OR.PA", "ORLY")).to eq(
+        "DPZ" => "Domino's Pizza Inc.",
+        "LOW" => "Lowe's Companies Inc.",
+        "MCD" => "McDonald's Corporation",
+        "MCO" => "Moody's Corporation",
+        "OR.PA" => "L'Oréal S.A.",
+        "ORLY" => "O'Reilly Automotive Inc."
+      )
+    end
+
+    it "has no name cut down to a single word outside the known one-word companies" do
+      single_word_names = %w[ConocoPhillips KeyCorp TransUnion]
+      cut = SymbolsNames::StockNames::NAMES.filter_map do |symbol, attrs|
+        symbol unless attrs[:name].include?(" ") || single_word_names.include?(attrs[:name])
+      end
+
+      expect(cut).to be_empty
+    end
+  end
 end
