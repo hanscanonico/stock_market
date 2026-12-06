@@ -7,6 +7,7 @@
 - **Lagging output**: an output plotted behind the bar it was computed from, such as Ichimoku's `chikou`. It stays on the chart but is not offered in alerts or the screener.
 - **Alert output**: an output offered in alerts and the screener, meaning every output except the lagging ones (`alert_outputs`).
 - **Warmup**: the extra history an indicator needs before its latest value settles, declared as `warmup_periods` (a multiple of its period) and `warmup_extra` (a fixed number of rows).
+- **Chart window**: what one asset chart shows (asset, date range, comparison, display currency) and its series converted into that currency, resolved once by `Assets::ChartWindow` for the asset page, the chart endpoint and the indicator endpoint. Unrelated to the full window.
 - **Full window**: the fixed history (`IndicatorConfig::FULL_WINDOW`) the alert job and snapshots load, and that indicators which never settle also use in the screener.
 
 ## Market data

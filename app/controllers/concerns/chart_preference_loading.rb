@@ -5,16 +5,16 @@ module ChartPreferenceLoading
 
   private
 
-  def build_active_indicator_entries
+  def build_active_indicator_entries(asset)
     if current_user
-      preference_based_entries
+      preference_based_entries(asset)
     else
       url_param_based_entries
     end
   end
 
-  def preference_based_entries
-    preference = current_user.chart_preference_for(@asset)
+  def preference_based_entries(asset)
+    preference = current_user.chart_preference_for(asset)
     return url_param_based_entries if preference.nil?
 
     entries = preference.enabled_indicators

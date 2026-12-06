@@ -39,28 +39,25 @@ class AssetsController < ApplicationController
   end
 
   def show
-    @show = Assets::ShowPage.build(params: show_params)
-    @asset = @show.asset # needed by ChartPreferenceLoading
+    @show = Assets::ShowPage.build(window: chart_window)
     load_watched_items
-    @active_indicator_entries = build_active_indicator_entries
+    @active_indicator_entries = build_active_indicator_entries(@show.asset)
     @block_order = build_block_order
   end
 
   def indicator
     config = IndicatorConfig::REGISTRY.fetch(params[:kind].to_sym) { raise ActiveRecord::RecordNotFound }
-    result = Assets::IndicatorDataLoader.call(params: show_params)
-    assign_indicator_data(result)
+    window = chart_window
     selection = indicator_selection(config)
-    @indicator = selection.merge(build_indicator_data(config, **selection))
+    datasets = window.indicator_datasets(config, **selection)
     response.headers["X-Robots-Tag"] = "noindex"
-    locals = @indicator.except(:warmup_values).merge(config: config)
-    render partial: "indicator_controls", locals: locals, layout: false
+    render partial: "indicator_controls", layout: false,
+           locals: { asset: window.asset, config: config, datasets: datasets, **selection }
   end
 
   def chart
-    show = Assets::ShowPage.build(params: show_params)
     response.headers["X-Robots-Tag"] = "noindex"
-    render json: show.chart_data
+    render json: chart_window.chart_data
   end
 
   private
@@ -98,6 +95,10 @@ class AssetsController < ApplicationController
     redirect_to instruments_path(index_params.except(:category)), status: :moved_permanently
   end
 
+  def chart_window
+    Assets::ChartWindow.resolve(params: show_params)
+  end
+
   def show_params
     enabled = IndicatorConfig::REGISTRY.values.select(&:period_free?).map { |c| "#{c.kind}_enabled" }
     params.permit(:symbol, :kind, :start_date, :end_date, :compare_with, :display_currency, :comparison_mode,
@@ -109,15 +110,5 @@ class AssetsController < ApplicationController
       IndicatorConfig::REGISTRY.values.select { |c| c.params.any? }
                                .to_h { |c| ["#{c.kind}_params", c.params.keys.map(&:to_s)] }
     )
-  end
-
-  def assign_indicator_data(result)
-    @asset                  = result.asset
-    @asset_values           = result.asset_values
-    @start_date             = result.start_date
-    @end_date               = result.end_date
-    @comparison_asset       = result.comparison_asset
-    @display_currency       = result.display_currency
-    @converted_asset_values = result.converted_asset_values
   end
 end

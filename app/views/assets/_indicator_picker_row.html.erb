@@ -6,7 +6,7 @@
     <span class="indicator-picker-row-name"><%= t("#{config.i18n_namespace}.title") %></span>
     <span class="indicator-picker-row-summary text-sm text-muted"><%= t("#{config.i18n_namespace}.summary", default: "") %></span>
   </div>
-  <%= form_with url: chart_preference_add_indicator_instrument_path(@asset.symbol),
+  <%= form_with url: chart_preference_add_indicator_instrument_path(@show.asset.symbol),
                 method: :post,
                 data: { turbo_stream: "", action: "turbo:submit-end->indicator-picker#submitEnd" } do |f| %>
     <%= f.hidden_field :kind, value: config.kind %>
