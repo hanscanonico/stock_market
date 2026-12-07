@@ -579,7 +579,7 @@ DEPENDENCIES
   ethon-impersonate
   factory_bot_rails
   faker
-  flipper (~> 1.4)
+  flipper (~> 1.5)
   flipper-active_record (~> 1.5)
   flipper-ui (~> 1.5)
   importmap-rails
