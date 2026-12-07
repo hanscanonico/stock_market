@@ -1,12 +1,11 @@
 # frozen_string_literal: true
 
 module Arena
-  # The prior close feeds RebalanceService's day-over-day sanity check; single-row assets get
-  # prev_close: nil.
+  # The two prior closes feed Arena::Quotes' day-over-day sanity check; missing rows come back nil.
   class ExecutionPricesService
     include Callable
 
-    PricePoint = Struct.new(:close, :date, :prev_close, keyword_init: true)
+    PricePoint = Struct.new(:close, :date, :prev_close, :prev_date, :prev_prev_close, keyword_init: true)
 
     def initialize(asset_ids:, on:)
       @asset_ids = asset_ids.uniq
@@ -25,12 +24,13 @@ module Arena
       rows = Assets::Value.unscoped
                           .select("ranked.asset_id AS asset_id, ranked.date AS date, ranked.close AS close")
                           .from(ranked, :ranked)
-                          .where("ranked.rn <= 2")
+                          .where("ranked.rn <= 3")
                           .order("ranked.asset_id, ranked.date DESC")
 
       rows.group_by(&:asset_id).transform_values do |values|
-        current, prior = values
-        PricePoint.new(close: current.close, date: current.date, prev_close: prior&.close)
+        current, prior, before_prior = values
+        PricePoint.new(close: current.close, date: current.date, prev_close: prior&.close, prev_date: prior&.date,
+                       prev_prev_close: before_prior&.close)
       end
     end
   end

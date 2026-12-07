@@ -94,11 +94,28 @@ RSpec.describe Arena::RebalanceService do
     end
   end
 
-  context "with the batched price lookup" do
-    it "calls ExecutionPricesService once for trading and LatestPricesService once via snapshot valuation" do
-      expect(Arena::ExecutionPricesService).to receive(:call).once.and_call_original
-      expect(Arena::LatestPricesService).to receive(:call).once.and_call_original
+  it "snapshots the book it bought at the day's closes plus the cash left" do
+    described_class.call(round: round, on: Date.current)
+    round.reload
+
+    invested = round.positions.status_open.sum { |position| position.shares * position.entry_usd_price }
+    expect(round.snapshots.sole).to have_attributes(date: Date.current)
+    expect(round.snapshots.sole.total_value).to be_within(0.01).of(invested + round.cash_balance)
+  end
+
+  context "with a held position that stopped quoting" do
+    it "keeps it in the snapshot at its last close" do
+      gone = create(:stock, symbol: "GONE")
+      create(:stock_value, asset: gone, date: Date.current - 20, base_price: 50)
+      create(:arena_position, round: round, asset: gone, shares: 10, entry_price: 40)
+      allow(Sentry).to receive(:initialized?).and_return(false)
+
       described_class.call(round: round, on: Date.current)
+      round.reload
+
+      bought = round.positions.status_open.where.not(asset: gone)
+      invested = bought.sum { |position| position.shares * position.entry_usd_price }
+      expect(round.snapshots.sole.total_value).to be_within(0.01).of(invested + round.cash_balance + 500)
     end
   end
 

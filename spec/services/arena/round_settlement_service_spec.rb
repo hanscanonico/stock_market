@@ -1,0 +1,50 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Arena::RoundSettlementService do
+  let(:settle_on) { Date.current }
+  let(:round) { create(:arena_round, cash_balance: 1_000, starting_cash: 10_000) }
+  let(:fresh) { create(:stock, symbol: "FRESH") }
+
+  before do
+    create(:stock_value, asset: fresh, date: settle_on, base_price: 100)
+    create(:arena_position, round: round, asset: fresh, shares: 50)
+    allow(Sentry).to receive(:initialized?).and_return(true)
+    allow(Sentry).to receive(:capture_message)
+  end
+
+  it "settles at the book's USD value and snapshots it" do
+    described_class.call(round: round, settle_on: settle_on)
+
+    expect(round.reload).to have_attributes(status: "settled", final_value: 6_000, return_pct: -40)
+    expect(round.snapshots.sole).to have_attributes(date: settle_on, total_value: 6_000)
+    expect(Sentry).not_to have_received(:capture_message)
+  end
+
+  context "with a held asset that stopped quoting" do
+    let(:gone) { create(:stock, symbol: "GONE") }
+
+    before do
+      create(:stock_value, asset: gone, date: settle_on - 30, base_price: 80)
+      create(:arena_position, round: round, asset: gone, shares: 50)
+    end
+
+    it "settles on schedule at its last close" do
+      described_class.call(round: round, settle_on: settle_on)
+
+      expect(round.reload).to have_attributes(status: "settled", final_value: 10_000)
+    end
+
+    it "reports the carried position to Sentry once" do
+      described_class.call(round: round, settle_on: settle_on)
+
+      expect(Sentry).to have_received(:capture_message).once.with(
+        "Arena round settled on carried prices",
+        hash_including(level: :warning, extra: hash_including(
+          round_id: round.id, carried: [{ symbol: "GONE", reason: "stale_price", priced_on: settle_on - 30 }]
+        ))
+      )
+    end
+  end
+end

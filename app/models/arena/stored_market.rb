@@ -15,10 +15,6 @@ module Arena
       ExecutionPricesService.call(asset_ids: asset_ids, on: on)
     end
 
-    def closes(asset_ids, on:)
-      LatestPricesService.call(asset_ids: asset_ids, on: on)
-    end
-
     def usd_rates(currencies, on:)
       Currencies::ConverterService.rates_to("USD", currencies, on: on)
     end

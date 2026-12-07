@@ -45,6 +45,7 @@ module Arena
         def window(rows) = @bars[[@visible - rows, 0].max...@visible]
         def last = @visible.zero? ? nil : @bars[@visible - 1]
         def prior = @visible < 2 ? nil : @bars[@visible - 2]
+        def before_prior = @visible < 3 ? nil : @bars[@visible - 3]
       end
 
       attr_reader :trading_days
@@ -81,15 +82,9 @@ module Arena
           next if series&.last.nil?
 
           prices[id] = ExecutionPricesService::PricePoint.new(close: series.last.close, date: series.last.date,
-                                                              prev_close: series.prior&.close)
-        end
-      end
-
-      def closes(asset_ids, on:)
-        seek(on)
-        asset_ids.uniq.each_with_object({}) do |id, closes|
-          last = @series[id]&.last
-          closes[id] = last.close if last
+                                                              prev_close: series.prior&.close,
+                                                              prev_date: series.prior&.date,
+                                                              prev_prev_close: series.before_prior&.close)
         end
       end
 

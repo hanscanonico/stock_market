@@ -124,18 +124,44 @@ RSpec.describe Arena::AgentPage do
     end
 
     context "with no FX rate for the position's currency" do
-      it "leaves the P&L unknown and logs the missing rate like the valuation does" do
+      it "leaves the P&L unknown and says the position is valued at its entry price" do
         agent = create(:arena_agent)
         stock = create(:stock, symbol: "EXOT", currency: "XYZ")
         create(:stock_value, asset: stock, date: Date.current, base_price: 50)
         round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
         create(:arena_position, round: round, asset: stock, shares: 5, entry_price: 50, entry_usd_price: 10)
 
-        allow(Rails.logger).to receive(:warn)
         row = described_class.build(slug: agent.slug).positions.first
 
-        expect(row[:unrealized_pnl]).to be_nil
-        expect(Rails.logger).to have_received(:warn).with(/no FX rate for XYZ->USD.*asset=EXOT/)
+        expect(row).to include(current_price: 50, unrealized_pnl: nil, price_note: "Valued at entry price")
+      end
+    end
+
+    context "with a held asset that stopped quoting" do
+      it "shows its last close and the date it was last quoted" do
+        agent = create(:arena_agent)
+        anchor = create(:stock, symbol: "ANCHOR", currency: "USD")
+        create(:stock_value, asset: anchor, date: Date.new(2026, 11, 30), base_price: 10)
+        gone = create(:stock, symbol: "GONE", currency: "USD")
+        create(:stock_value, asset: gone, date: Date.new(2026, 11, 2), base_price: 60)
+        round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
+        create(:arena_position, round: round, asset: gone, shares: 5, entry_price: 50, entry_usd_price: 50)
+
+        row = described_class.build(slug: agent.slug).positions.first
+
+        expect(row).to include(current_price: 60, unrealized_pnl: 50, price_note: "Priced as of November 02, 2026")
+      end
+    end
+
+    context "with a trusted price" do
+      it "has no price note" do
+        agent = create(:arena_agent)
+        stock = create(:stock, symbol: "FRESH", currency: "USD")
+        create(:stock_value, asset: stock, date: Date.current, base_price: 50)
+        round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
+        create(:arena_position, round: round, asset: stock, shares: 5, entry_price: 50)
+
+        expect(described_class.build(slug: agent.slug).positions.first[:price_note]).to be_nil
       end
     end
 
@@ -162,8 +188,8 @@ RSpec.describe Arena::AgentPage do
         round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
         create(:arena_position, round: round, asset: stock, shares: 5, entry_price: 50)
 
-        rows = described_class.build(slug: agent.slug).positions
-        expect(rows.first[:unrealized_pnl]).to be_nil
+        row = described_class.build(slug: agent.slug).positions.first
+        expect(row).to include(current_price: nil, unrealized_pnl: nil, price_note: "Valued at entry price")
       end
     end
   end

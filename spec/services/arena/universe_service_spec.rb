@@ -14,7 +14,7 @@ RSpec.describe Arena::UniverseService do
     expect(described_class.call(agent: agent, as_of: today)).to include(fresh)
   end
 
-  it "excludes an asset whose price is older than MAX_STALENESS_DAYS" do
+  it "excludes an asset whose price is older than Quotes::MAX_STALENESS_DAYS" do
     stale = create(:stock, symbol: "STALE")
     create(:stock_value, asset: stale, date: today - 20)
     create(:stock_value, asset: stale, date: today - 10)

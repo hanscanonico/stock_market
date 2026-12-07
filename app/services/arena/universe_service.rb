@@ -7,7 +7,6 @@ module Arena
 
     # Yields and FX rates are not holdings; see docs/adr/0007-arena-excludes-fx-pairs.md.
     TRADEABLE_CATEGORIES = (Asset::CATEGORIES - %w[interest_rate foreign_exchange]).freeze
-    MAX_STALENESS_DAYS = 7 # keeps delisted assets with ancient closes untradeable
 
     # A bar inside the staleness window, and a second bar on or before as_of (OFFSET 1 skips the first).
     TRADEABLE_ON_SQL = <<~SQL.squish
@@ -28,7 +27,7 @@ module Arena
 
     # The in-memory reading of TRADEABLE_ON_SQL.
     def self.tradeable?(bars_on_or_before:, last_date:, as_of:)
-      bars_on_or_before >= 2 && last_date >= as_of - MAX_STALENESS_DAYS
+      bars_on_or_before >= 2 && last_date >= as_of - Quotes::MAX_STALENESS_DAYS
     end
 
     def self.tradeable_types
@@ -43,7 +42,7 @@ module Arena
 
     def call
       self.class.candidates(@agent)
-          .where(TRADEABLE_ON_SQL, fresh_from: @as_of - MAX_STALENESS_DAYS, as_of: @as_of).to_a
+          .where(TRADEABLE_ON_SQL, fresh_from: @as_of - Quotes::MAX_STALENESS_DAYS, as_of: @as_of).to_a
     end
   end
 end

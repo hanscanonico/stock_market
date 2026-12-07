@@ -875,6 +875,8 @@ fr:
       entry_price: "Prix d'entrée"
       current_price: "Prix actuel"
       unrealized_pnl: "P&L latent"
+      priced_as_of: "Prix au %{date}"
+      valued_at_entry_price: "Valorisé au prix d'entrée"
       private_badge: "Privé"
       transactions: "Historique des transactions"
       no_transactions: "Aucune transaction pour le moment."
