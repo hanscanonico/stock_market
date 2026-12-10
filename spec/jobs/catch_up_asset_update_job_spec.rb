@@ -42,6 +42,15 @@ RSpec.describe CatchUpAssetUpdateJob, type: :job do
       expect(enqueued_symbols).to eq(%w[ETH-USD LATE])
     end
 
+    it "enqueues every SingleAssetUpdateJob in one bulk insert" do
+      allow(ActiveJob).to receive(:perform_all_later).and_call_original
+
+      catch_up(at: tuesday)
+
+      both_jobs = contain_exactly(an_instance_of(SingleAssetUpdateJob), an_instance_of(SingleAssetUpdateJob))
+      expect(ActiveJob).to have_received(:perform_all_later).once.with(both_jobs)
+    end
+
     it "re-reads their recent history into a catch-up run" do
       catch_up(at: tuesday)
 

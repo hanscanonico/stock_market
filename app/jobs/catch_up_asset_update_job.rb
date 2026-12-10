@@ -9,9 +9,9 @@ class CatchUpAssetUpdateJob < ApplicationJob
     run = AssetSyncRun.start!(source: "catch_up", category: nil, only_synced: true, total_count: assets.size)
     Rails.logger.info "🚀 Enqueueing #{assets.size} catch-up asset update jobs (run: #{run.id})"
 
-    assets.each do |asset|
-      SingleAssetUpdateJob.perform_later(asset.symbol, asset.name, asset.category, locale.to_s, run_id: run.id)
-    end
+    ActiveJob.perform_all_later(assets.map do |asset|
+      SingleAssetUpdateJob.new(asset.symbol, asset.name, asset.category, locale.to_s, run_id: run.id)
+    end)
   end
 
   private
