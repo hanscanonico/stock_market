@@ -35,6 +35,17 @@ RSpec.describe Arena::ReplayService, "parity with the live engine" do
     seed_cryptos
     seed_commodities(weekdays_all)
     seed_jump_on(Date.new(2025, 2, 12))
+    seed_cash_takeover(closed_on: Date.new(2025, 2, 3))
+  end
+
+  def seed_cash_takeover(closed_on:)
+    bars = seed_walk(create(:stock, symbol: "GONE"), weekdays(history_from, closed_on - 1), seed: 80, drift: 0.02)
+    stub_const("AssetTakeover::REGISTRY", { "GONE" => AssetTakeover.new(symbol: "GONE", closed_on: closed_on,
+                                                                        cash_per_share: bars.last.close.to_d) })
+  end
+
+  def cash_outs
+    Arena::Trade.joins(:asset).where(assets: { symbol: "GONE" }, side: "sell", fee: 0)
   end
 
   def seed_cryptos
@@ -119,6 +130,7 @@ RSpec.describe Arena::ReplayService, "parity with the live engine" do
       expect_same_books(runs)
       expect(runs.flat_map { |_agent, run| run.skips.keys }.uniq)
         .to contain_exactly("missing_fx_rate", "implausible_move", "stale_price")
+      expect(cash_outs).to exist
       expect(runs.select { |agent, _run| agent.horizon == "year" }.flat_map { |_agent, run| run.settled_rounds })
         .not_to be_empty
     end

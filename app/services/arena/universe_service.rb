@@ -25,9 +25,10 @@ module Arena
       scope.order(:id)
     end
 
-    # The in-memory reading of TRADEABLE_ON_SQL.
-    def self.tradeable?(bars_on_or_before:, last_date:, as_of:)
-      bars_on_or_before >= 2 && last_date >= as_of - Quotes::MAX_STALENESS_DAYS
+    # The in-memory reading of #call.
+    def self.tradeable?(asset, bars_on_or_before:, last_date:, as_of:)
+      bars_on_or_before >= 2 && last_date >= as_of - Quotes::MAX_STALENESS_DAYS &&
+        !AssetTakeover.closed(asset.symbol, on: as_of)
     end
 
     def self.tradeable_types
@@ -42,7 +43,8 @@ module Arena
 
     def call
       self.class.candidates(@agent)
-          .where(TRADEABLE_ON_SQL, fresh_from: @as_of - Quotes::MAX_STALENESS_DAYS, as_of: @as_of).to_a
+          .where(TRADEABLE_ON_SQL, fresh_from: @as_of - Quotes::MAX_STALENESS_DAYS, as_of: @as_of)
+          .where.not(symbol: AssetTakeover.symbols_closed_by(@as_of)).to_a
     end
   end
 end

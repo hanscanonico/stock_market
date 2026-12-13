@@ -128,4 +128,37 @@ RSpec.describe Arena::Quotes do
       expect(quote_for(eur_stock)).to have_attributes(usd_close: nil, reason: "missing_price")
     end
   end
+
+  context "with a cash takeover" do
+    let(:bought) { build_stubbed(:stock, symbol: "GONE", currency: "EUR") }
+
+    before do
+      stub_const("AssetTakeover::REGISTRY",
+                 { "GONE" => AssetTakeover.new(symbol: "GONE", closed_on: on - 10, cash_per_share: 50.to_d) })
+      points[bought.id] = point(close: 49, date: on - 11)
+    end
+
+    it "trusts the cash paid per share from the closing day, though the last close is stale" do
+      expect(quote_for(bought)).to have_attributes(close: 50, date: on - 10, usd_close: 55, reason: nil)
+    end
+
+    it "flags the payout unconvertible without the day's rate" do
+      rates.delete("EUR")
+
+      expect(quote_for(bought)).to have_attributes(close: 50, usd_close: nil, reason: "missing_fx_rate")
+    end
+
+    context "before the closing day" do
+      let(:on) { Date.new(2026, 11, 20) }
+
+      before { points[bought.id] = point(close: 49) }
+
+      it "quotes the market close" do
+        stub_const("AssetTakeover::REGISTRY",
+                   { "GONE" => AssetTakeover.new(symbol: "GONE", closed_on: on + 1, cash_per_share: 50.to_d) })
+
+        expect(quote_for(bought)).to have_attributes(close: 49, reason: nil)
+      end
+    end
+  end
 end

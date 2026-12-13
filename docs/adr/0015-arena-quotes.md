@@ -1,6 +1,6 @@
 # 0015 — One Arena quote, carried and never zeroed
 
-- Status: Accepted
+- Status: Accepted; a recorded cash takeover is quoted at its deal price instead (ADR 0016)
 - Date: 2026-12-06
 
 ## Context

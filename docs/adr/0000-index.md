@@ -21,3 +21,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0013](0013-arena-backtest-engine.md) | Arena backtests replay the live rules in memory | Accepted |
 | [0014](0014-entitlement.md) | The chart is open to everyone, and plan rules live in `Entitlement` | Accepted |
 | [0015](0015-arena-quotes.md) | One Arena quote, carried and never zeroed | Accepted |
+| [0016](0016-cash-takeovers.md) | A cash takeover pays Arena holders the deal price | Accepted |

@@ -233,6 +233,47 @@ RSpec.describe Arena::RebalanceService do
     end
   end
 
+  context "with a held company bought out for cash" do
+    let(:bought) { create(:stock, symbol: "GONE") }
+    let!(:held) { create(:arena_position, round: round, asset: bought, shares: 10, entry_price: 70) }
+
+    before do
+      stub_const("AssetTakeover::REGISTRY",
+                 { "GONE" => AssetTakeover.new(symbol: "GONE", closed_on: Date.current - 11, cash_per_share: 73.to_d) })
+      create(:stock_value, asset: bought, date: Date.current - 12, base_price: 72.99)
+      allow(Sentry).to receive(:initialized?).and_return(true)
+      allow(Sentry).to receive(:capture_message)
+    end
+
+    it "closes the position at the cash paid per share, fee-free, without reporting a skipped trade" do
+      described_class.call(round: round, on: Date.current)
+
+      expect(held.reload).to have_attributes(status: "closed", exit_price: 73, exit_date: Date.current)
+      expect(round.trades.side_sell.find_by(asset: bought)).to have_attributes(price: 73, cash_delta: 730, fee: 0)
+      expect(Sentry).not_to have_received(:capture_message)
+    end
+
+    context "with no FX rate for the payout's currency" do
+      let(:bought) { create(:stock, symbol: "GONE", currency: "XYZ") }
+
+      it "keeps the position and reports the refused cash-out once" do
+        described_class.call(round: round, on: Date.current)
+
+        expect(held.reload).to be_status_open
+        expect(Sentry).to have_received(:capture_message).with(
+          "Arena::RebalanceService skipped trade", hash_including(extra: hash_including(reason: "missing_fx_rate"))
+        ).once
+      end
+    end
+
+    it "spends the payout on the book's picks" do
+      described_class.call(round: round, on: Date.current)
+
+      expect(round.reload.positions.status_open.count).to eq(5)
+      expect(round.cash_balance).to be_within(1).of(0)
+    end
+  end
+
   context "with an implausible day-over-day price move" do
     it "skips the buy, reports to Sentry, and still buys the other picks" do
       corrupt = create(:stock, symbol: "CORRUPT")
