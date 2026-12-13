@@ -2,9 +2,9 @@
 
 class AssetTakeover < Data.define(:symbol, :closed_on, :cash_per_share)
   def self.load(path)
-    YAML.load_file(path).to_h do |symbol, attrs|
-      [symbol, new(symbol: symbol, closed_on: Date.iso8601(attrs.fetch("closed_on")),
-                   cash_per_share: BigDecimal(attrs.fetch("cash_per_share")))]
+    YAML.load_file(path, permitted_classes: [Date]).to_h do |symbol, attrs|
+      [symbol, new(symbol: symbol, closed_on: Date.iso8601(attrs.fetch("closed_on").to_s),
+                   cash_per_share: BigDecimal(attrs.fetch("cash_per_share").to_s))]
     end.freeze
   end
 

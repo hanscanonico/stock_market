@@ -40,3 +40,5 @@ QRVO and WBD went the same way in October.
   fixed amount.
 - On days between the closing and the next rebalance, the position is valued at the deal price
   but still counted as held.
+- A payout in another currency is converted at the rate of the day it is valued or cashed out, not
+  the closing day's: until then the round holds that currency's cash.

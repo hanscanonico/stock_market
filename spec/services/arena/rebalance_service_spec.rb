@@ -253,6 +253,19 @@ RSpec.describe Arena::RebalanceService do
       expect(Sentry).not_to have_received(:capture_message)
     end
 
+    context "with no FX rate for the payout's currency" do
+      let(:bought) { create(:stock, symbol: "GONE", currency: "XYZ") }
+
+      it "keeps the position and reports the refused cash-out once" do
+        described_class.call(round: round, on: Date.current)
+
+        expect(held.reload).to be_status_open
+        expect(Sentry).to have_received(:capture_message).with(
+          "Arena::RebalanceService skipped trade", hash_including(extra: hash_including(reason: "missing_fx_rate"))
+        ).once
+      end
+    end
+
     it "spends the payout on the book's picks" do
       described_class.call(round: round, on: Date.current)
 

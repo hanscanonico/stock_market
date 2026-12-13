@@ -29,7 +29,7 @@ module Arena
       @quotes = Quotes.new(market: @market, on: @on).for(assets.uniq(&:id))
     end
 
-    # The buyer pays holders the deal price; no broker fills it, so no fee (docs/adr/0016-cash-takeovers.md).
+    # No fee: docs/adr/0016-cash-takeovers.md.
     def cash_out(positions)
       return if positions.empty?
 
@@ -66,6 +66,8 @@ module Arena
 
     def sell(positions)
       positions.each do |position|
+        next if AssetTakeover.closed(position.asset.symbol, on: @on) # cash_out has already tried it
+
         quote = tradeable_quote(position.asset, side: "sell")
         next if quote.nil?
 

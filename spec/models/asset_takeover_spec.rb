@@ -40,6 +40,16 @@ RSpec.describe AssetTakeover do
       expect(registry.fetch("TECH")).to have_attributes(closed_on: Date.new(2026, 12, 2), cash_per_share: 73)
     end
 
+    it "reads a date and an amount written without quotes" do
+      path = Rails.root.join("tmp/takeovers_spec_#{Process.pid}.yml")
+      File.write(path, "GONE:\n  closed_on: 2027-01-10\n  cash_per_share: 41.50\n")
+
+      expect(described_class.load(path).fetch("GONE"))
+        .to have_attributes(closed_on: Date.new(2027, 1, 10), cash_per_share: BigDecimal("41.5"))
+    ensure
+      File.delete(path)
+    end
+
     it "lists no symbol that still syncs, since its quotes have stopped" do
       expect(registry.keys & Asset.all_symbols_by_category.values.flatten).to be_empty
     end
