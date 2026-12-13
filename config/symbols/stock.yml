@@ -1505,9 +1505,6 @@ TDG:
 TDY:
   name: Teledyne Technologies Incorporated
   currency: USD
-TECH:
-  name: Bio-Techne Corporation
-  currency: USD
 TEL:
   name: TE Connectivity Ltd.
   currency: USD

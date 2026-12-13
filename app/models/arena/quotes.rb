@@ -20,10 +20,21 @@ module Arena
     def for(assets)
       points = @market.execution_prices(assets.map(&:id), on: @on)
       rates = @market.usd_rates(assets.map(&:currency_or_usd).uniq, on: @on)
-      assets.to_h { |asset| [asset.id, quote(points[asset.id], rates[asset.currency_or_usd])] }
+      assets.to_h do |asset|
+        point = points[asset.id]
+        rate = rates[asset.currency_or_usd]
+        takeover = AssetTakeover.closed(asset.symbol, on: @on)
+        [asset.id, takeover ? payout(takeover, point, rate) : quote(point, rate)]
+      end
     end
 
     private
+
+    def payout(takeover, point, rate)
+      cash = takeover.cash_per_share
+      Quote.new(close: cash, date: takeover.closed_on, usd_close: rate && (cash * rate.to_d),
+                reason: ("missing_fx_rate" if rate.nil?), point: point)
+    end
 
     def quote(point, rate)
       if point.nil? || point.close.nil? || point.close.to_d.zero?

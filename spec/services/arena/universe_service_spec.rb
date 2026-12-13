@@ -37,6 +37,24 @@ RSpec.describe Arena::UniverseService do
     expect(described_class.call(agent: agent, as_of: today)).not_to include(gone)
   end
 
+  context "with a company bought out for cash" do
+    let(:bought) { create(:stock, symbol: "GONE") }
+
+    before do
+      stub_const("AssetTakeover::REGISTRY",
+                 { "GONE" => AssetTakeover.new(symbol: "GONE", closed_on: today - 1, cash_per_share: 10.to_d) })
+      [today - 3, today - 2].each { |date| create(:stock_value, asset: bought, date: date) }
+    end
+
+    it "excludes it from the closing day, while its last close is still fresh" do
+      expect(described_class.call(agent: agent, as_of: today - 1)).not_to include(bought)
+    end
+
+    it "includes it the day before the closing" do
+      expect(described_class.call(agent: agent, as_of: today - 2)).to include(bought)
+    end
+  end
+
   it "excludes a fresh FX pair" do
     pair = create(:foreign_exchange, symbol: "EURJPY=X", quote_currency: "JPY")
     create(:stock_value, asset: pair, date: today - 1)

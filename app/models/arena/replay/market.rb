@@ -64,7 +64,7 @@ module Arena
         seek(on)
         @candidates.select do |asset|
           series = @series[asset.id]
-          UniverseService.tradeable?(bars_on_or_before: series.visible, last_date: series.last&.date, as_of: on)
+          UniverseService.tradeable?(asset, bars_on_or_before: series.visible, last_date: series.last&.date, as_of: on)
         end
       end
 

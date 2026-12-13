@@ -15,16 +15,32 @@ module Arena
     end
 
     def call
+      cash_out(@ledger.open_positions.select { |position| AssetTakeover.closed(position.asset.symbol, on: @on) })
+
       to_sell, to_buy = plan
-
-      assets = (to_sell.map(&:asset) + to_buy).uniq(&:id)
-      @quotes = Quotes.new(market: @market, on: @on).for(assets)
-
+      quote_all(to_sell.map(&:asset) + to_buy)
       sell(to_sell)
       buy(to_buy)
     end
 
     private
+
+    def quote_all(assets)
+      @quotes = Quotes.new(market: @market, on: @on).for(assets.uniq(&:id))
+    end
+
+    # The buyer pays holders the deal price; no broker fills it, so no fee (docs/adr/0016-cash-takeovers.md).
+    def cash_out(positions)
+      return if positions.empty?
+
+      quote_all(positions.map(&:asset))
+      positions.each do |position|
+        quote = tradeable_quote(position.asset, side: "sell")
+        next if quote.nil?
+
+        @ledger.sell(position, price: quote.close, proceeds: position.shares * quote.usd_close, fee: 0.to_d, on: @on)
+      end
+    end
 
     def plan
       top_n = @agent.strategy.top_n
