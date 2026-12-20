@@ -13,10 +13,10 @@ class DailyAssetUpdateJob < ApplicationJob
 
       ActiveJob.perform_all_later(items.map do |item|
         sym, name, cat = item_fields(item)
-        SingleAssetUpdateJob.new(sym, name, cat, locale.to_s, run_id: run.id, history: history)
+        AssetSyncJob.new(sym, name, cat, locale.to_s, run_id: run.id, history: history)
       end)
 
-      Rails.logger.info "✅ Enqueued #{items.size} SingleAssetUpdateJob(s)"
+      Rails.logger.info "✅ Enqueued #{items.size} AssetSyncJob(s)"
       broadcast_queued(items.size, category, only_synced)
     rescue StandardError => e
       Rails.logger.error "❌ Failed to enqueue daily asset updates: #{e.message}"

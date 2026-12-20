@@ -29,18 +29,8 @@ module Admin
       assets_in_db = load_all_assets_from_db
 
       @symbols = all_defined_symbols.map do |symbol_data|
-        asset = assets_in_db[symbol_data[:symbol]]
-
-        {
-          symbol: symbol_data[:symbol],
-          name: symbol_data[:name],
-          category: symbol_data[:category],
-          synced: asset.present?,
-          last_synced_at: asset&.last_synced_at,
-          asset_values_count: asset&.asset_values_count || 0,
-          asset_id: asset&.id,
-          custom_name: asset&.custom_name
-        }
+        Admin::AssetRow.symbol_data(**symbol_data.slice(:symbol, :name, :category),
+                                    asset: assets_in_db[symbol_data[:symbol]])
       end
     end
 

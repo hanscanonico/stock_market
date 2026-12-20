@@ -19,7 +19,7 @@ RSpec.describe CatchUpAssetUpdateJob do
   end
 
   def enqueued_symbols
-    enqueued_jobs.select { |job| job["job_class"] == "SingleAssetUpdateJob" }.map { |job| job["arguments"].first }
+    enqueued_jobs.select { |job| job["job_class"] == "AssetSyncJob" }.map { |job| job["arguments"].first }
   end
 
   it "runs on the imports lane" do
@@ -42,12 +42,12 @@ RSpec.describe CatchUpAssetUpdateJob do
       expect(enqueued_symbols).to eq(%w[ETH-USD LATE])
     end
 
-    it "enqueues every SingleAssetUpdateJob in one bulk insert" do
+    it "enqueues every AssetSyncJob in one bulk insert" do
       allow(ActiveJob).to receive(:perform_all_later).and_call_original
 
       catch_up(at: tuesday)
 
-      both_jobs = contain_exactly(an_instance_of(SingleAssetUpdateJob), an_instance_of(SingleAssetUpdateJob))
+      both_jobs = contain_exactly(an_instance_of(AssetSyncJob), an_instance_of(AssetSyncJob))
       expect(ActiveJob).to have_received(:perform_all_later).once.with(both_jobs)
     end
 
@@ -56,7 +56,7 @@ RSpec.describe CatchUpAssetUpdateJob do
 
       run = AssetSyncRun.last
       expect([run.source, run.category, run.total_count]).to eq(["catch_up", nil, 2])
-      expect(SingleAssetUpdateJob).to have_been_enqueued
+      expect(AssetSyncJob).to have_been_enqueued
         .with("LATE", kind_of(String), "stock", "fr", run_id: run.id)
     end
   end

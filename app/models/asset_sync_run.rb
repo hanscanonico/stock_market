@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# One bulk sync (scheduled or admin). Each SingleAssetUpdateJob reports via #record_outcome!; the run
+# One bulk sync (scheduled or admin). Each AssetSyncJob reports via #record_outcome!; the run
 # completes once every asset has reported. See docs/adr/0001-market-data-freshness.md.
 class AssetSyncRun < ApplicationRecord
   STATUSES = %w[running completed].freeze
@@ -30,7 +30,7 @@ class AssetSyncRun < ApplicationRecord
     )
   end
 
-  # Serialized per row so concurrent SingleAssetUpdateJobs can't lose an
+  # Serialized per row so concurrent AssetSyncJobs can't lose an
   # increment or double-complete the run.
   def record_outcome!(succeeded:)
     with_lock do

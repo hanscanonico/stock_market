@@ -34,7 +34,7 @@ beyond `assets.last_synced_at`. Three consequences followed:
   the single unmanaged node. Arena backtests (STO-103) later added a third, a
   one-thread `backtests` pool, so a replay of up to 20 minutes holds neither pool's
   threads (ADR 0013).
-- **Retries for transient imports** (`AssetSyncJob` concern): retry
+- **Retries for transient imports** (`AssetSyncJob`): retry
   `PriceSources::FetchError` with backoff, up to 3 attempts, surfacing a failure to
   the operator only once retries are exhausted. `PriceSources::NoDataError` is final,
   not transient: one failed attempt with the reason, no retry, no Sentry event, and
