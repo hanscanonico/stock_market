@@ -44,8 +44,8 @@ RSpec.describe Arena::ReplayService, "parity with the live engine" do
                                                                         cash_per_share: bars.last.close.to_d) })
   end
 
-  def cash_outs
-    Arena::Trade.joins(:asset).where(assets: { symbol: "GONE" }, side: "sell", fee: 0)
+  def fee_free_sells(symbol)
+    Arena::Trade.joins(:asset).where(assets: { symbol: symbol }, side: "sell", fee: 0)
   end
 
   def seed_cryptos
@@ -129,8 +129,9 @@ RSpec.describe Arena::ReplayService, "parity with the live engine" do
     aggregate_failures do
       expect_same_books(runs)
       expect(runs.flat_map { |_agent, run| run.skips.keys }.uniq)
-        .to contain_exactly("missing_fx_rate", "implausible_move", "stale_price")
-      expect(cash_outs).to exist
+        .to contain_exactly("missing_fx_rate", "implausible_move")
+      expect(fee_free_sells("GONE")).to exist
+      expect(fee_free_sells("STALE")).to exist
       expect(runs.select { |agent, _run| agent.horizon == "year" }.flat_map { |_agent, run| run.settled_rounds })
         .not_to be_empty
     end

@@ -1,6 +1,6 @@
 # 0016 — A cash takeover pays Arena holders the deal price
 
-- Status: Accepted
+- Status: Accepted; until a takeover is recorded, ADR 0017 sells the holding at its last close
 - Date: 2026-12-13
 
 ## Context

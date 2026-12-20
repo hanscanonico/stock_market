@@ -13,9 +13,11 @@ RSpec.describe Arena::Quotes do
     end.new(points, rates)
   end
 
-  def point(close:, date: on, prev_close: close, prev_date: date - 1, prev_prev_close: prev_close)
-    Arena::ExecutionPricesService::PricePoint.new(close: close, date: date, prev_close: prev_close,
-                                                  prev_date: prev_date, prev_prev_close: prev_prev_close)
+  def point(close:, date: on, volume: 1_000, prev_close: close, prev_date: date - 1, prev_volume: 2_000,
+            prev_prev_close: prev_close)
+    Arena::ExecutionPricesService::PricePoint.new(close: close, date: date, volume: volume, prev_close: prev_close,
+                                                  prev_date: prev_date, prev_volume: prev_volume,
+                                                  prev_prev_close: prev_prev_close)
   end
 
   def quote_for(asset)
@@ -101,6 +103,41 @@ RSpec.describe Arena::Quotes do
       points[eur_stock.id] = point(close: 100, prev_close: nil, prev_date: nil)
 
       expect(quote_for(eur_stock)).to be_trusted
+    end
+  end
+
+  context "with a bar that repeats the previous session's close and volume" do
+    it "keeps the close and flags it frozen, so only a sell may fill at it" do
+      points[eur_stock.id] = point(close: 15, volume: 74_000, prev_volume: 74_000)
+
+      quote = quote_for(eur_stock)
+
+      expect(quote).to have_attributes(close: 15, date: on, usd_close: 16.5, reason: "frozen_price", trusted?: false)
+      expect([quote.tradeable?("buy"), quote.tradeable?("sell")]).to eq([false, true])
+    end
+  end
+
+  context "with an unchanged close on no volume" do
+    it "flags the price frozen" do
+      points[eur_stock.id] = point(close: 73, volume: 0)
+
+      expect(quote_for(eur_stock)).to have_attributes(reason: "frozen_price")
+    end
+  end
+
+  context "with an unchanged close on a new volume" do
+    it "trusts it" do
+      points[eur_stock.id] = point(close: 73, volume: 1_000, prev_volume: 2_000)
+
+      expect(quote_for(eur_stock)).to be_trusted
+    end
+  end
+
+  context "with a frozen bar older than the staleness limit" do
+    it "flags the price stale" do
+      points[eur_stock.id] = point(close: 15, date: on - 8, volume: 0)
+
+      expect(quote_for(eur_stock)).to have_attributes(reason: "stale_price")
     end
   end
 

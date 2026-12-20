@@ -103,19 +103,93 @@ RSpec.describe Arena::RebalanceService do
     expect(round.snapshots.sole.total_value).to be_within(0.01).of(invested + round.cash_balance)
   end
 
-  context "with a held position that stopped quoting" do
-    it "keeps it in the snapshot at its last close" do
-      gone = create(:stock, symbol: "GONE")
-      create(:stock_value, asset: gone, date: Date.current - 20, base_price: 50)
-      create(:arena_position, round: round, asset: gone, shares: 10, entry_price: 40)
-      allow(Sentry).to receive(:initialized?).and_return(false)
+  context "with a held stock that stopped quoting while other stocks still quote" do
+    let(:gone) { create(:stock, symbol: "GONE") }
+    let!(:held) { create(:arena_position, round: round, asset: gone, shares: 10, entry_price: 40) }
 
+    before do
+      create(:stock_value, asset: gone, date: Date.current - 20, base_price: 50)
+      allow(Sentry).to receive(:initialized?).and_return(true)
+      allow(Sentry).to receive(:capture_message)
+    end
+
+    it "sells it at its last close, fee-free, and reports the exit once instead of a skipped trade" do
+      described_class.call(round: round, on: Date.current)
+
+      expect(held.reload).to have_attributes(status: "closed", exit_price: 50, exit_date: Date.current)
+      expect(round.trades.side_sell.find_by(asset: gone)).to have_attributes(price: 50, cash_delta: 500, fee: 0)
+      expect(Sentry).to have_received(:capture_message).with(
+        "Arena position exited at a stale close",
+        hash_including(extra: hash_including(symbol: "GONE", priced_on: Date.current - 20))
+      ).once
+      expect(Sentry).not_to have_received(:capture_message).with("Arena::RebalanceService skipped trade", anything)
+    end
+
+    it "spends the proceeds on the book's picks" do
+      described_class.call(round: round, on: Date.current)
+
+      expect(round.reload.positions.status_open.count).to eq(5)
+      expect(round.cash_balance).to be_within(1).of(0)
+    end
+  end
+
+  context "with a held asset whose whole category stopped quoting" do
+    let(:silent) { create(:commodity, symbol: "XX=F") }
+    let!(:held) { create(:arena_position, round: round, asset: silent, shares: 10, entry_price: 40) }
+
+    before do
+      create(:stock_value, asset: silent, date: Date.current - 20, base_price: 50)
+      allow(Sentry).to receive(:initialized?).and_return(true)
+      allow(Sentry).to receive(:capture_message)
+    end
+
+    it "keeps it, carried at its last close, and reports the refused sell" do
       described_class.call(round: round, on: Date.current)
       round.reload
 
-      bought = round.positions.status_open.where.not(asset: gone)
+      expect(held.reload).to be_status_open
+      bought = round.positions.status_open.where.not(asset: silent)
       invested = bought.sum { |position| position.shares * position.entry_usd_price }
       expect(round.snapshots.sole.total_value).to be_within(0.01).of(invested + round.cash_balance + 500)
+      expect(Sentry).to have_received(:capture_message).with(
+        "Arena::RebalanceService skipped trade",
+        hash_including(extra: hash_including(reason: "stale_price", symbol: "XX=F"))
+      )
+    end
+  end
+
+  context "with a pick whose newest bar repeats the previous session" do
+    let(:frozen) { create(:stock, symbol: "FROZEN") }
+    let(:closes) { [100, 100, 100, 100, 130, 130] }
+
+    before do
+      closes.each_with_index do |close, i|
+        create(:stock_value, asset: frozen, date: Date.current - (5 - i).days, base_price: close, volume: 74_000)
+      end
+      allow(Sentry).to receive(:initialized?).and_return(true)
+      allow(Sentry).to receive(:capture_message)
+    end
+
+    it "skips the buy and reports it" do
+      described_class.call(round: round, on: Date.current)
+
+      expect(round.reload.positions.where(asset: frozen)).not_to exist
+      expect(Sentry).to have_received(:capture_message).with(
+        "Arena::RebalanceService skipped trade",
+        hash_including(extra: hash_including(reason: "frozen_price", side: "buy", symbol: "FROZEN"))
+      )
+    end
+
+    context "with a holding of it that falls out of the book" do
+      let(:closes) { [100, 100, 100, 100, 105, 105] }
+
+      it "still sells it at that close" do
+        held = create(:arena_position, round: round, asset: frozen, shares: 10, entry_price: 100)
+
+        described_class.call(round: round, on: Date.current)
+
+        expect(held.reload).to have_attributes(status: "closed", exit_price: 105)
+      end
     end
   end
 
@@ -208,28 +282,6 @@ RSpec.describe Arena::RebalanceService do
         .not_to(change { round.reload.cash_balance })
       expect(round.positions.status_open.where(asset: exotic)).not_to exist
       expect(round.trades_count).to eq(0)
-    end
-  end
-
-  context "with a stale-priced held position" do
-    it "skips the sell, leaving the position open" do
-      described_class.call(round: round, on: Date.current) # seeds the round with initial positions
-
-      stale_asset = create(:stock, symbol: "STALEHOLD")
-      create(:stock_value, asset: stale_asset, date: Date.current - 20, base_price: 50)
-      stale_position = create(:arena_position, round: round, asset: stale_asset, shares: 10, entry_price: 50)
-
-      allow(Sentry).to receive(:initialized?).and_return(true)
-      allow(Sentry).to receive(:capture_message)
-
-      described_class.call(round: round, on: Date.current)
-      stale_position.reload
-
-      expect(stale_position).to be_status_open
-      expect(Sentry).to have_received(:capture_message).with(
-        "Arena::RebalanceService skipped trade",
-        hash_including(extra: hash_including(reason: "stale_price", symbol: "STALEHOLD"))
-      )
     end
   end
 

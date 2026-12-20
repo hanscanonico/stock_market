@@ -7,9 +7,11 @@ module Arena
     MAX_DAILY_MOVE_RATIO = 10
     MIN_DAILY_MOVE_RATIO = 1 / MAX_DAILY_MOVE_RATIO.to_r
 
-    # close and date are the bar valuation can use; a reason means trading must not use it.
+    # close and date are the bar valuation can use; a reason means trading must not use it, except that a
+    # sell may fill at a frozen bar's close (docs/adr/0017-stale-holdings-exit.md).
     Quote = Data.define(:close, :date, :usd_close, :reason, :point) do
       def trusted? = reason.nil?
+      def tradeable?(side) = trusted? || (side == "sell" && reason == "frozen_price")
     end
 
     def initialize(market:, on:)
@@ -50,8 +52,16 @@ module Arena
       close, date = plausible_close(point)
       reason = if point.date < @on - MAX_STALENESS_DAYS then "stale_price"
                elsif implausible?(point.close, point.prev_close) then "implausible_move"
+               elsif frozen?(point) then "frozen_price"
                end
       [close, date, reason]
+    end
+
+    # The previous session repeated, or a close with nothing traded: what Yahoo serves for a halted or delisted stock.
+    def frozen?(point)
+      volume = point.volume.to_i
+      point.prev_close.present? && point.close.to_d == point.prev_close.to_d &&
+        (volume.zero? || volume == point.prev_volume.to_i)
     end
 
     # A jump the newest bar undoes was the bad bar, so the newest close stands; otherwise the newest is the bad one.

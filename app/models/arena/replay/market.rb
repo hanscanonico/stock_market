@@ -82,8 +82,10 @@ module Arena
           next if series&.last.nil?
 
           prices[id] = ExecutionPricesService::PricePoint.new(close: series.last.close, date: series.last.date,
+                                                              volume: series.last.volume,
                                                               prev_close: series.prior&.close,
                                                               prev_date: series.prior&.date,
+                                                              prev_volume: series.prior&.volume,
                                                               prev_prev_close: series.before_prior&.close)
         end
       end

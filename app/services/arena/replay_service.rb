@@ -53,7 +53,7 @@ module Arena
 
     def rebalance(day)
       Rebalancer.new(agent: @agent, ledger: @ledger, market: @market, on: day,
-                     on_skip: ->(skip) { @skips[skip.reason] += 1 }).call
+                     on_skip: ->(skip) { @skips[skip.reason] += 1 }, on_stale_exit: ->(_exit) {}).call
       snapshot(day)
     end
 
