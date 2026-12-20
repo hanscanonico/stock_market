@@ -1,11 +1,6 @@
 #!/bin/bash -e
-# Deploy the latest master to this machine (self-hosted Docker Compose stack).
-# Usage: bin/deploy [--no-pull]
-# DEPLOY_REF pins the commit to deploy (CI passes the SHA it just tested);
-# defaults to origin/master. Must be a fast-forward of the current checkout.
-# GITHUB_TOKEN, when set (CI passes its job token), authenticates the fetch:
-# the host's own credential comes from `gh`, whose keyring is only unlocked
-# while someone is logged into the desktop, so the runner service can't rely on it.
+# Usage: bin/deploy [--no-pull]. DEPLOY_REF pins the commit (default origin/master, fast-forward only).
+# GITHUB_TOKEN authenticates the fetch: the host's gh keyring stays locked without a desktop session.
 cd "$(dirname "$0")/.."
 
 fetch_origin() {

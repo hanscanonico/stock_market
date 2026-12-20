@@ -1,28 +1,16 @@
-/*
- * Design System — Structural Tokens
- * =================================
- * Brand-agnostic layer: type scale, spacing, borders, radii, shadows,
- * motion, z-index, layout widths, and component tokens. Colors and font
- * stacks come from the brand layer (00-tokens-brand.css).
- */
-
 :root {
-  /* ==========================================
-   * TYPE SCALE
-   * ========================================== */
-
   --font-size-micro: 0.625rem;   /* 10 — micro labels (eyebrows, returns labels) */
   --font-size-2xs:   0.6875rem;  /* 11 — small mono captions */
-  --font-size-xs:    0.75rem;    /* 12 */
+  --font-size-xs:    0.75rem;
   --font-size-tight: 0.8125rem;  /* 13 — pills, dense table cells */
-  --font-size-sm:    0.875rem;   /* 14 */
-  --font-size-base:  1rem;       /* 16 */
-  --font-size-lg:    1.125rem;   /* 18 */
-  --font-size-xl:    1.25rem;    /* 20 */
-  --font-size-2xl:   1.5rem;     /* 24 */
-  --font-size-3xl:   1.875rem;   /* 30 */
-  --font-size-4xl:   2.25rem;    /* 36 */
-  --font-size-5xl:   3rem;       /* 48 */
+  --font-size-sm:    0.875rem;
+  --font-size-base:  1rem;
+  --font-size-lg:    1.125rem;
+  --font-size-xl:    1.25rem;
+  --font-size-2xl:   1.5rem;
+  --font-size-3xl:   1.875rem;
+  --font-size-4xl:   2.25rem;
+  --font-size-5xl:   3rem;
   --font-size-6xl:   4rem;       /* 64 — price hero */
 
   --font-weight-normal:   400;
@@ -43,9 +31,6 @@
   --letter-spacing-wider:    0.05em;
   --letter-spacing-widest:   0.15em;
 
-  /* ==========================================
-   * SPACING — base-4
-   * ========================================== */
   --space-0: 0;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -60,10 +45,7 @@
   --space-20: 5rem;
   --space-24: 6rem;
 
-  /* ==========================================
-   * BORDERS, RADII, SHADOWS, MOTION
-   * Editorial leans on hairlines and rules rather than shadows.
-   * ========================================== */
+  /* Editorial leans on hairlines and rules rather than shadows. */
   --border-width-0: 0;
   --border-width-1: 1px;
   --border-width-2: 2px;
@@ -87,13 +69,11 @@
   --shadow-lg:      0 12px 28px rgba(0,0,0,0.10);
   --shadow-card:    0 1px 3px rgba(0,0,0,0.06);
 
-  /* Motion — calm and brisk */
   --transition-fast:    120ms ease;
   --transition-default: 180ms ease;
   --transition-slow:    240ms ease;
   --transition-slower:  400ms ease;
 
-  /* Z-index */
   --z-dropdown:       100;
   --z-sticky:         200;
   --z-fixed:          500;
@@ -102,15 +82,10 @@
   --z-toast:         1100;
   --z-tooltip:       1200;
 
-  /* Layout */
   --container-max-width:    1300px;
   --container-max-width-lg: 1600px;
   --navbar-height:          72px;
   --navbar-height-mobile:   60px;
-
-  /* ==========================================
-   * COMPONENT TOKENS
-   * ========================================== */
 
   --btn-padding-x:    var(--space-5);
   --btn-padding-y:    var(--space-3);
@@ -153,7 +128,6 @@
   --toast-max-width:      500px;
 }
 
-/* Responsive overrides */
 @media (max-width: 768px) {
   :root {
     --navbar-height: var(--navbar-height-mobile);
@@ -169,10 +143,6 @@
   }
 }
 
-/* ==========================================
- * UTILITY CLASSES
- * ========================================== */
-
 .text-accent    { color: var(--accent); }
 .text-secondary { color: var(--ink-secondary); }
 .text-muted     { color: var(--ink-muted); }
@@ -185,7 +155,6 @@
 .bg-success   { background-color: var(--positive); }
 .bg-error     { background-color: var(--negative); }
 
-/* Positive / negative numeric values — mono, semibold, brand-aligned */
 .positive {
   color: var(--positive);
   font-weight: var(--font-weight-semibold);
@@ -199,7 +168,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Eyebrow — used above section headlines */
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
@@ -209,7 +177,6 @@
   font-weight: var(--font-weight-semibold);
 }
 
-/* Italic editorial caption */
 .editorial-caption {
   font-family: var(--font-display);
   font-style: italic;
@@ -217,7 +184,6 @@
   color: var(--ink-muted);
 }
 
-/* Mono utility — for any numeric run */
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;

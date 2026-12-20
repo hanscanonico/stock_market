@@ -1,10 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Merges the per-shard coverage results produced by the sharded CI `test` matrix
-# (see .github/workflows/ci.yml) into one combined result and enforces the coverage
-# floor against it. Expects each shard's `.resultset.json` downloaded under
-# coverage-shards/<artifact-name>/.resultset.json.
+# Merges the CI test shards' coverage-shards/<artifact>/.resultset.json and enforces the coverage floor.
 
 require "bundler/setup"
 require "simplecov"

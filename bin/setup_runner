@@ -1,11 +1,6 @@
 #!/bin/bash -e
-# One-time install of the GitHub Actions self-hosted runner that the CI
-# `deploy` job targets (runs-on: [self-hosted, vantage-prod]). Run on the
-# mini PC as the deploy user. Registering needs no root, but installing the
-# systemd service does, so finish with:
-#   sudo ~/actions-runner/svc.sh install "$USER" && sudo ~/actions-runner/svc.sh start
-# Usage: bin/setup_runner <registration-token>
-#   token: gh api -X POST repos/hanscanonico/stock_market/actions/runners/registration-token --jq .token
+# Registers the self-hosted runner the CI deploy job targets; run once on the mini PC as the deploy user.
+# Usage: bin/setup_runner $(gh api -X POST repos/hanscanonico/stock_market/actions/runners/registration-token --jq .token)
 
 REPO_URL="https://github.com/hanscanonico/stock_market"
 RUNNER_DIR="$HOME/actions-runner"
