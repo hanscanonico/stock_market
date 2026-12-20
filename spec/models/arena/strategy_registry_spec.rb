@@ -7,6 +7,13 @@ RSpec.describe Arena::StrategyRegistry do
     closes.map { |close| instance_double(Assets::Value, close: close.to_d) }
   end
 
+  let(:window) do
+    bars = Array.new(Arena::RecentWindowService::DEFAULT_ROWS) do |i|
+      Assets::Value.new(date: Date.new(2025, 1, 1) + i, close: 100 + Math.sin(i), volume: 1_000 + i)
+    end
+    { build_stubbed(:asset, symbol: "WAVE") => bars }
+  end
+
   it "registers all twelve strategies" do
     expect(described_class::REGISTRY.size).to eq(12)
   end
@@ -31,7 +38,12 @@ RSpec.describe Arena::StrategyRegistry do
         strategy = entry.klass.new(config: entry.defaults)
 
         expect(strategy.top_n).to eq(entry.defaults.fetch(:top_n))
-        expect { strategy.window_rows }.not_to raise_error
+        if entry.house_only
+          expect(strategy.model).to eq(entry.fixed.fetch(:model))
+        else
+          expect { strategy.score(window.transform_values { it.last(strategy.window_rows) }, Date.new(2025, 12, 31)) }
+            .not_to raise_error
+        end
       end
     end
   end
@@ -97,7 +109,8 @@ RSpec.describe Arena::StrategyRegistry do
       down = instance_double(Asset, symbol: "TIN")
       ranked = strategy.score({ up => series([*[100] * 7, 120]), down => series([*[100] * 7, 90]) }, Date.current)
 
-      expect([strategy.window_rows, ranked.pluck(:asset)]).to eq([8, [up, down]])
+      expect(strategy.window_rows).to eq(8)
+      expect(ranked.pluck(:asset)).to eq([up, down])
     end
   end
 end
