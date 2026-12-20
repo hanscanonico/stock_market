@@ -9,8 +9,8 @@ RSpec.describe Arena::ExecutionPricesService do
 
   before do
     create(:stock_value, asset: asset_a, date: today - 2, base_price: 10)
-    create(:stock_value, asset: asset_a, date: today - 1, base_price: 20)
-    create(:stock_value, asset: asset_a, date: today,     base_price: 30)
+    create(:stock_value, asset: asset_a, date: today - 1, base_price: 20, volume: 2_000)
+    create(:stock_value, asset: asset_a, date: today,     base_price: 30, volume: 3_000)
     create(:stock_value, asset: asset_b, date: today - 1, base_price: 50)
   end
 
@@ -21,6 +21,12 @@ RSpec.describe Arena::ExecutionPricesService do
     expect(point.close).to eq(30)
     expect(point.date).to eq(today)
     expect(point.prev_close).to eq(20)
+  end
+
+  it "returns the newest two bars' volumes" do
+    point = described_class.call(asset_ids: [asset_a.id], on: today)[asset_a.id]
+
+    expect(point).to have_attributes(volume: 3_000, prev_volume: 2_000)
   end
 
   it "ignores rows after the given date" do

@@ -22,6 +22,19 @@ RSpec.describe Arena::RoundSettlementService do
     expect(Sentry).not_to have_received(:capture_message)
   end
 
+  context "with a held asset whose newest bar repeats the previous session" do
+    it "values it at that close without reporting a carry" do
+      frozen = create(:stock, symbol: "FROZEN")
+      [settle_on - 1, settle_on].each { |date| create(:stock_value, asset: frozen, date: date, base_price: 15, volume: 0) }
+      create(:arena_position, round: round, asset: frozen, shares: 100)
+
+      described_class.call(round: round, settle_on: settle_on)
+
+      expect(round.reload.final_value).to eq(7_500)
+      expect(Sentry).not_to have_received(:capture_message)
+    end
+  end
+
   context "with a held asset that stopped quoting" do
     let(:gone) { create(:stock, symbol: "GONE") }
 
