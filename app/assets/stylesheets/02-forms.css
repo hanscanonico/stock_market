@@ -1,47 +1,9 @@
-/*
- * Unified Form Component System
- * ==============================
- * A consistent form system with inputs, selects, textareas, and form layouts.
- *
- * Usage:
- *   <div class="form-group">
- *     <label class="form-label">Email</label>
- *     <input type="email" class="form-input" placeholder="you@example.com">
- *   </div>
- *
- *   <div class="form-group">
- *     <label class="form-label">Country</label>
- *     <select class="form-select">
- *       <option>Choose...</option>
- *     </select>
- *   </div>
- *
- * Layouts:
- *   <div class="form-row">
- *     <div class="form-group">...</div>
- *     <div class="form-group">...</div>
- *   </div>
- *
- * With hints/errors:
- *   <div class="form-group">
- *     <label class="form-label">Password <span class="form-hint">(6 characters min)</span></label>
- *     <input type="password" class="form-input">
- *     <span class="form-error">Password is too short</span>
- *   </div>
- */
-
-/* ==========================================
- * FORM LAYOUT
- * ========================================== */
-
-/* Form Group - Container for label + input */
 .form-group {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
 }
 
-/* Form Row - Horizontal layout for multiple form groups */
 .form-row {
   display: flex;
   flex-wrap: wrap;
@@ -58,14 +20,9 @@
   margin-right: 0;
 }
 
-/* Form Actions - Container for submit buttons */
 .form-actions {
   margin-top: var(--space-4);
 }
-
-/* ==========================================
- * FORM LABELS
- * ========================================== */
 
 .form-label {
   font-size: var(--font-size-sm);
@@ -74,60 +31,44 @@
   line-height: var(--line-height-tight);
 }
 
-/* Hint text - inline with label or below input */
 .form-hint {
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-normal);
   color: var(--ink-faint);
 }
 
-/* Required indicator */
 .form-label-required::after {
   content: ' *';
   color: var(--negative);
 }
 
-/* ==========================================
- * BASE INPUT STYLES
- * ========================================== */
-
 .form-input,
 .form-select,
 .form-textarea {
-  /* Layout */
   box-sizing: border-box;
   width: 100%;
   padding: var(--input-padding-y) var(--input-padding-x);
 
-  /* Typography */
   font-family: var(--font-sans);
   font-size: var(--input-font-size);
   line-height: var(--line-height-normal);
   color: var(--ink);
 
-  /* Appearance */
   background: var(--input-bg);
   border: var(--input-border-width) solid var(--input-border-color);
   border-radius: var(--input-border-radius);
 
-  /* Transitions */
   transition:
     border-color var(--transition-default),
     box-shadow var(--transition-default),
     background-color var(--transition-default);
 }
 
-/* Placeholder text */
 .form-input::placeholder,
 .form-textarea::placeholder {
   color: var(--ink-disabled);
 }
 
-/* ==========================================
- * INPUT STATES
- * ========================================== */
-
-/* Focus State — ink hairline, no glow */
 .form-input:focus,
 .form-select:focus,
 .form-textarea:focus {
@@ -136,14 +77,12 @@
   box-shadow: none;
 }
 
-/* Hover State */
 .form-input:hover:not(:focus):not(:disabled),
 .form-select:hover:not(:focus):not(:disabled),
 .form-textarea:hover:not(:focus):not(:disabled) {
   border-color: var(--ink-faint);
 }
 
-/* Disabled State */
 .form-input:disabled,
 .form-select:disabled,
 .form-textarea:disabled {
@@ -153,14 +92,12 @@
   opacity: 0.7;
 }
 
-/* Read-only State */
 .form-input:read-only,
 .form-textarea:read-only {
   background-color: var(--paper);
   cursor: default;
 }
 
-/* Error State */
 .form-input.is-invalid,
 .form-select.is-invalid,
 .form-textarea.is-invalid,
@@ -180,7 +117,6 @@
   border-color: var(--negative);
 }
 
-/* Success State */
 .form-input.is-valid,
 .form-select.is-valid,
 .form-textarea.is-valid {
@@ -193,10 +129,6 @@
   box-shadow: none;
   border-color: var(--positive);
 }
-
-/* ==========================================
- * SELECT SPECIFIC STYLES
- * ========================================== */
 
 .form-select {
   appearance: none;
@@ -212,10 +144,6 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 20 20' fill='none'%3E%3Cpath stroke='%230A0A0A' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
 }
 
-/* ==========================================
- * TEXTAREA SPECIFIC STYLES
- * ========================================== */
-
 .form-textarea {
   min-height: 120px;
   resize: vertical;
@@ -228,10 +156,6 @@
 .form-textarea-lg {
   min-height: 200px;
 }
-
-/* ==========================================
- * CHECKBOX & RADIO
- * ========================================== */
 
 .form-group-checkbox,
 .form-group-radio {
@@ -256,10 +180,6 @@
   user-select: none;
 }
 
-/* ==========================================
- * ERROR & HELPER MESSAGES
- * ========================================== */
-
 .form-error {
   font-size: var(--font-size-xs);
   color: var(--negative-strong);
@@ -271,10 +191,6 @@
   color: var(--ink-faint);
   margin-top: var(--space-1);
 }
-
-/* ==========================================
- * FORM NOTICE / ALERT BOXES
- * ========================================== */
 
 .form-notice {
   padding: var(--space-3) var(--space-4);
@@ -306,27 +222,17 @@
   color: var(--positive-text);
 }
 
-/* ==========================================
- * INPUT SIZES
- * ========================================== */
-
-/* Small inputs */
 .form-input-sm,
 .form-select-sm {
   padding: var(--space-2) var(--space-3);
   font-size: var(--font-size-sm);
 }
 
-/* Large inputs */
 .form-input-lg,
 .form-select-lg {
   padding: var(--space-4) var(--space-5);
   font-size: var(--font-size-lg);
 }
-
-/* ==========================================
- * INPUT GROUP (with icons or addons)
- * ========================================== */
 
 .input-group {
   display: flex;
@@ -366,11 +272,8 @@
   border-radius: 0 var(--input-border-radius) var(--input-border-radius) 0;
 }
 
-/* ==========================================
- * BROWSER AUTOFILL OVERRIDE
- * ========================================== */
-
-/* Override browser autofill background color */
+/* Browsers paint their own autofill background: the inset shadow covers it
+ * and the 5000s transition delays the repaint indefinitely. */
 .form-input:-webkit-autofill,
 .form-input:-webkit-autofill:hover,
 .form-input:-webkit-autofill:focus,
@@ -385,30 +288,10 @@
   transition: background-color 5000s ease-in-out 0s;
 }
 
-/* ==========================================
- * INPUT TYPE MODIFIERS
- * ========================================== */
-
-/*
- * These are modifier classes to be used WITH .form-input
- * They only adjust specific properties, not redefine the entire input
- */
-
-/* Search input - slightly more horizontal padding */
 .search-input {
   padding-left: var(--space-5);
   padding-right: var(--space-5);
 }
-
-/* Date input - uses base .form-input styles, no overrides needed */
-.date-input {
-  /* Inherits all styles from .form-input */
-  /* Add specific date input overrides here if needed */
-}
-
-/* ==========================================
- * RESPONSIVE ADJUSTMENTS
- * ========================================== */
 
 @media (max-width: 768px) {
   .form-row {

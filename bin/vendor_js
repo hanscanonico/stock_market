@@ -1,17 +1,8 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Keeps the self-hosted front-end libraries in vendor/javascript/ (and
-# tom-select's stylesheet) in lockstep with the versions pinned in package.json,
-# the manifest Dependabot bumps. Every library here is vendored as its
-# UMD/global build (window.Chart, window.TomSelect, and a plugin
-# that self-registers against Chart), because those are the only builds that
-# bundle their own dependencies instead of fetching them at runtime. Never
-# re-pin these with `bin/importmap pin --download` - that fetches ESM builds
-# from JSPM and silently breaks the chart.
-#
-#   bin/vendor_js sync    # download every pinned version into place
-#   bin/vendor_js check   # exit 1 if any vendored file differs from its pin
+# Syncs vendor/javascript/ to the versions package.json pins, as self-contained UMD builds:
+# see docs/adr/0018-vendored-js-umd-builds.md. Never `bin/importmap pin --download` these.
 
 require "json"
 require "open-uri"
@@ -28,10 +19,7 @@ SOURCES = {
   "chartjs-plugin-zoom" => {
     "vendor/javascript/chartjs-plugin-zoom.js" => "dist/chartjs-plugin-zoom.min.js"
   },
-  # dist/esm/ is unbundled: its entry only re-exports ./tom-select.js and
-  # ./plugins/*, and jsdelivr's bundled "+esm" build externalises @orchidjs/*
-  # back to CDN URLs. Both reach the network at runtime, which is the exact
-  # failure this vendoring exists to prevent, so take the self-contained UMD.
+  # Not dist/esm/ nor jsdelivr's +esm: both fetch @orchidjs/* at runtime (ADR 0018).
   "tom-select" => {
     "vendor/javascript/tom-select.js" => "dist/js/tom-select.complete.js",
     "app/assets/stylesheets/tom-select.min.css" => "dist/css/tom-select.min.css"

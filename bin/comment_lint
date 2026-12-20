@@ -1,0 +1,8 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative "../lib/linters/comment_blocks"
+
+offenses = Linters::CommentBlocks.call(ARGV.empty? ? nil : ARGV, root: File.expand_path("..", __dir__))
+puts offenses
+exit(offenses.empty? ? 0 : 1)

@@ -1,14 +1,3 @@
-/*
- * Reusable Components
- * ===================
- * Small, utility-style UI components built on design tokens.
- * Larger components (cards, toasts, etc.) have dedicated files.
- */
-
-/* ==========================================
- * BADGES — monochrome chip with leading taxonomy dot
- * ========================================== */
-
 .badge {
   display: inline-flex;
   align-items: center;
@@ -43,7 +32,6 @@
 .badge-warning::before   { background: var(--premium); }
 .badge-info::before      { background: var(--info); }
 
-/* Pro badge — solid ink, no leading dot */
 .badge-pro {
   background: var(--ink);
   color: var(--paper);
@@ -51,10 +39,6 @@
   font-weight: var(--font-weight-semibold);
 }
 .badge-pro::before { display: none; }
-
-/* ==========================================
- * ALERTS
- * ========================================== */
 
 .alert {
   padding: var(--space-4) var(--space-5);
@@ -87,10 +71,6 @@
   color: var(--info-strong);
 }
 
-/* ==========================================
- * DIVIDERS
- * ========================================== */
-
 .divider {
   height: var(--border-width-1);
   background-color: var(--line-strong);
@@ -106,10 +86,6 @@
   background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
 }
 
-/* ==========================================
- * CODE
- * ========================================== */
-
 .code {
   background: var(--paper);
   padding: var(--space-1) var(--space-2);
@@ -119,10 +95,6 @@
   color: var(--accent);
   border: var(--border-width-1) solid var(--line-strong);
 }
-
-/* ==========================================
- * SPINNERS
- * ========================================== */
 
 @keyframes spin {
   to { transform: rotate(360deg); }
@@ -148,10 +120,6 @@
   border-width: 3px;
 }
 
-/* ==========================================
- * PROGRESS BARS
- * ========================================== */
-
 .progress {
   height: var(--space-2);
   background-color: var(--color-gray-200);
@@ -169,10 +137,6 @@
 .progress-bar-success {
   background: var(--accent);
 }
-
-/* ==========================================
- * TOOLTIPS (CSS-only)
- * ========================================== */
 
 .tooltip {
   position: relative;
@@ -201,10 +165,6 @@
   opacity: 1;
   visibility: visible;
 }
-
-/* ==========================================
- * GATE NOTICE
- * ========================================== */
 
 .gate-notice {
   display: flex;

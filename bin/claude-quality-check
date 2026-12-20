@@ -1,10 +1,6 @@
 #!/usr/bin/env bash
-# Stop hook for Claude Code: run RuboCop + targeted specs on the working-tree
-# changes before a turn ends. A blocking exit (2) feeds the offenses/failures
-# back to the agent so it fixes them instead of handing off broken code.
-#
-# Scoped to files changed vs HEAD (plus untracked), mirroring bin/rspec-auto,
-# so a pre-existing unrelated failure elsewhere never blocks the turn.
+# Claude Code Stop hook: lints and runs specs for files changed vs HEAD, so unrelated failures never block.
+# Exit 2 feeds the failures back to the agent.
 set -uo pipefail
 
 # Claude Code passes the hook payload as JSON on stdin.
@@ -19,8 +15,10 @@ fi
 # Collect changed Ruby and ERB files (tracked vs HEAD + untracked), like bin/rspec-auto.
 ruby_files=()
 erb_files=()
+comment_files=()
 while IFS= read -r path; do
   [[ -z "$path" || ! -f "$path" ]] && continue
+  [[ "$path" =~ ^app/.*\.(css|js|erb)$|^bin/[^/]+$ ]] && comment_files+=("$path")
   if [[ "$path" =~ \.(rb|rake)$|(^|/)Gemfile$|(^|/)Rakefile$ ]]; then
     ruby_files+=("$path")
   elif [[ "$path" =~ \.erb$ ]]; then
@@ -43,6 +41,11 @@ fi
 if [[ ${#erb_files[@]} -gt 0 ]]; then
   echo "[claude-quality-check] erb_lint on changed templates: ${erb_files[*]}" >&2
   bin/erb_lint "${erb_files[@]}" >&2 || failed=1
+fi
+
+if [[ ${#comment_files[@]} -gt 0 ]]; then
+  echo "[claude-quality-check] Comment blocks in changed CSS/JS/ERB/bin files" >&2
+  bin/comment_lint "${comment_files[@]}" >&2 || failed=1
 fi
 
 echo "[claude-quality-check] Targeted specs (rspec-auto)..." >&2

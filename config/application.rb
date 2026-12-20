@@ -10,7 +10,7 @@ module StockMarket
   class Application < Rails::Application
     config.load_defaults 8.0
 
-    config.autoload_lib(ignore: %w[assets tasks rubocop])
+    config.autoload_lib(ignore: %w[assets tasks rubocop linters])
 
     # Use SQL schema format to preserve database VIEWs
     config.active_record.schema_format = :sql

@@ -13,8 +13,9 @@ Check every item that touches the diff, and report a finding only when the diff 
   custom JS. Flag any step up that the change doesn't need. Stimulus changes DOM with
   `textContent`/`classList`, never by building HTML strings.
 - **Comments.** Each comment states something the code can't: a constraint, a coupling, a deliberate
-  oddity, or a domain fact. Flag comments that narrate, label a step, or talk to the reviewer. The
-  length cop only limits size.
+  oddity, or a domain fact. Flag every added comment that restates the line below it, labels a
+  section or step, paraphrases a method or class name, narrates, or talks to the reviewer, even a
+  one-liner (examples in CLAUDE.md, Comments). The length checks only limit size.
 - **Specs test behaviour.** A new feature has a system spec that reaches the new UI. A negative
   assertion (`have_no_*`) must run after the page has rendered what it waits for, or it passes
   vacuously. Doubles must point at real classes.

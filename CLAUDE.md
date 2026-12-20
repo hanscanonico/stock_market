@@ -251,7 +251,7 @@ Complex features often combine tools:
 - **Inline edit**: Turbo Frame wrapping both display and form views
 
 ## Comments
-**Hard rule: the default is no comment.** A comment block is at most 2 lines, enforced for Ruby by `Style/CommentBlockLength` (no exclusions, no todo file); the same rule applies by review to JS, CSS and ERB. Prefer a better name, a smaller method or an extracted constant. No class or method docs that paraphrase the name or signature; long rationale belongs in an ADR (`docs/adr/`), pointed to in one line.
+**Hard rule: the default is no comment.** A comment block is at most 2 lines, enforced for Ruby by `Style/CommentBlockLength` and for CSS, JS, ERB and `bin/` scripts by `bin/comment_lint` (Stop hook and CI; no exclusions, no todo file). Prefer a better name, a smaller method or an extracted constant. No class or method docs that paraphrase the name or signature; long rationale belongs in an ADR (`docs/adr/`), pointed to in one line.
 
 **Comment only what the code cannot say:**
 - A non-obvious constraint or invariant (`must exceed FULL_IMPORT_TIMEOUT or the semaphore expires mid-import`)
@@ -260,6 +260,12 @@ Complex features often combine tools:
 - A domain fact with no home in the code (a formula's source, a provider quirk)
 
 **Never:** restate the next line, label a step or section, divide a file with banners, narrate history or talk to the reviewer (that belongs in the commit or PR), or document a self-evident return value.
+
+**Restating comments are the most common offense, and no linter catches them.** Delete the comment if the code beside it says the same thing:
+- `<%# Price hero %>` above the price hero, `/* Primary button */` above `.btn-primary`: section and selector labels
+- `# Data lives in config/symbols/stock.yml` above `SymbolsNames.load_names("stock")`: repeats the call
+- `# Shares acquired for +cash+ at +close+` above the formula, `# Every executed trade, newest first` above `trades.order(executed_at: :desc)`: paraphrases the method
+- `# Wait for Turbo Frame to update` above `expect(page).to have_css(...)`, `# Parse environment variables` above `ENV.fetch`: labels a step
 
 ## Important Notes
 - **Never silence RuboCop** with `# rubocop:disable` — an offense means the code needs changing, not the cop. Restructure until it passes cleanly (e.g. a method flagged by `Naming/PredicateMethod` for returning a boolean should stop returning one if no caller reads it). If a cop is genuinely wrong for this codebase, turn it off in `.rubocop.yml` with a rationale rather than scattering inline disables.

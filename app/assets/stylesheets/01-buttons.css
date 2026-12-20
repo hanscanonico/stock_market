@@ -1,14 +1,3 @@
-/*
- * Unified Button Component System — Editorial
- * ===========================================
- * Calm solid backgrounds. Ink primary. Emerald accent. 1px borders.
- * No transform lift, no gradient, no glow.
- */
-
-/* ==========================================
- * BASE BUTTON STYLES
- * ========================================== */
-
 .btn {
   box-sizing: border-box;
   -webkit-appearance: none;
@@ -49,11 +38,6 @@
   outline-offset: 2px;
 }
 
-/* ==========================================
- * BUTTON VARIANTS
- * ========================================== */
-
-/* Primary — ink */
 .btn-primary {
   background: var(--ink);
   color: var(--paper);
@@ -62,7 +46,6 @@
 .btn-primary:hover  { background: var(--ink-secondary); border-color: var(--ink-secondary); }
 .btn-primary:active { background: var(--ink-pressed); }
 
-/* Accent — emerald (used for CTAs that need brand emphasis) */
 .btn-accent {
   background: var(--accent);
   color: var(--paper);
@@ -71,7 +54,6 @@
 .btn-accent:hover  { background: var(--accent-hover); border-color: var(--accent-hover); }
 .btn-accent:active { background: var(--accent-pressed); }
 
-/* Secondary — quiet sans, no border */
 .btn-secondary {
   background: transparent;
   color: var(--ink-muted);
@@ -80,7 +62,6 @@
 .btn-secondary:hover  { background: var(--paper-warm); color: var(--ink); }
 .btn-secondary:active { background: var(--paper-sunken); }
 
-/* Outline — hairline border, ink fill on hover */
 .btn-outline {
   background: transparent;
   color: var(--ink);
@@ -90,7 +71,6 @@
 .btn-outline:active { background: var(--paper-sunken); }
 .btn-outline.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
-/* Outline Secondary — muted ink */
 .btn-outline-secondary {
   background: transparent;
   color: var(--ink-muted);
@@ -99,7 +79,6 @@
 .btn-outline-secondary:hover  { background: var(--paper-warm); color: var(--ink); border-color: var(--ink); }
 .btn-outline-secondary:active { background: var(--paper-sunken); }
 
-/* Success — emerald (positive change is the brand) */
 .btn-success {
   background: var(--accent);
   color: var(--paper);
@@ -108,7 +87,6 @@
 .btn-success:hover  { background: var(--accent-hover); border-color: var(--accent-hover); }
 .btn-success:active { background: var(--accent-pressed); }
 
-/* Danger — terracotta */
 .btn-danger {
   background: var(--negative);
   color: var(--paper);
@@ -117,7 +95,6 @@
 .btn-danger:hover  { background: var(--negative-strong); border-color: var(--negative-strong); }
 .btn-danger:active { background: var(--negative-pressed); }
 
-/* Ghost — bare */
 .btn-ghost {
   background: transparent;
   color: var(--ink);
@@ -126,7 +103,6 @@
 .btn-ghost:hover  { background: var(--paper-warm); }
 .btn-ghost:active { background: var(--paper-sunken); }
 
-/* Upgrade — premium brass pill */
 .btn-upgrade {
   background: var(--premium);
   color: var(--paper);
@@ -141,10 +117,6 @@
 .btn-upgrade:hover  { background: var(--premium-strong); border-color: var(--premium-strong); }
 .btn-upgrade:active { background: var(--premium-pressed); }
 
-/* ==========================================
- * BUTTON SIZES
- * ========================================== */
-
 .btn-sm {
   padding: var(--space-2) var(--space-4);
   font-size: var(--font-size-sm);
@@ -156,10 +128,6 @@
   font-size: var(--font-size-base);
   min-height: 48px;
 }
-
-/* ==========================================
- * BUTTON MODIFIERS
- * ========================================== */
 
 .btn-block { width: 100%; }
 
@@ -177,10 +145,6 @@
   padding: var(--space-4);
   min-width: 48px;
 }
-
-/* ==========================================
- * STATES
- * ========================================== */
 
 .btn:disabled,
 .btn.disabled {
@@ -224,10 +188,6 @@
   .btn.loading::after { animation: none; }
 }
 
-/* ==========================================
- * BUTTON GROUPS
- * ========================================== */
-
 .btn-group {
   display: inline-flex;
   gap: 0;
@@ -251,10 +211,6 @@
   gap: var(--space-2);
 }
 .btn-group-spaced .btn { border-radius: var(--btn-border-radius); }
-
-/* ==========================================
- * RESPONSIVE
- * ========================================== */
 
 @media (max-width: 768px) {
   .btn {

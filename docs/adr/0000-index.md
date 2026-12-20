@@ -23,3 +23,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0015](0015-arena-quotes.md) | One Arena quote, carried and never zeroed | Accepted |
 | [0016](0016-cash-takeovers.md) | A cash takeover pays Arena holders the deal price | Accepted |
 | [0017](0017-stale-holdings-exit.md) | A stale holding is sold at its last close, and a frozen bar can't be bought | Accepted |
+| [0018](0018-vendored-js-umd-builds.md) | Front-end libraries are vendored as their self-contained UMD builds | Accepted |
