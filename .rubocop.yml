@@ -26,9 +26,7 @@ Style/CommentBlockLength:
     - "lib/**/*"
     - "spec/**/*"
 
-# Target Ruby version
 AllCops:
-  TargetRubyVersion: 3.2
   NewCops: enable
   SuggestExtensions: false
   Exclude:
