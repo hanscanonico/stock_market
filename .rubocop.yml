@@ -10,6 +10,8 @@ plugins:
 
 require:
   - ./lib/rubocop/cop/rspec/no_when_in_it
+  - ./lib/rubocop/cop/rails/job_queue_as
+  - ./lib/rubocop/cop/rails/presenter_no_writes
   - ./lib/rubocop/cop/rails/service_class_suffix
   - ./lib/rubocop/cop/style/comment_block_length
 
@@ -22,6 +24,18 @@ Rails/ServiceClassSuffix:
   Enabled: true
   Include:
     - "app/services/**/*"
+
+Rails/JobQueueAs:
+  Enabled: true
+  Include:
+    - "app/jobs/**/*"
+  Exclude:
+    - "app/jobs/application_job.rb"
+
+Rails/PresenterNoWrites:
+  Enabled: true
+  Include:
+    - "app/presenters/**/*"
 
 Style/CommentBlockLength:
   Enabled: true
