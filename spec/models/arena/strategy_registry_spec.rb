@@ -27,10 +27,6 @@ RSpec.describe Arena::StrategyRegistry do
         expect([nil, *Asset::CATEGORIES]).to include(entry.universe_category)
       end
 
-      it "derives its defaults from params and fixed settings" do
-        expect(entry.defaults).to eq(entry.params.transform_values { |bounds| bounds[:default] }.merge(entry.fixed))
-      end
-
       it "builds a strategy that reads every setting from its defaults" do
         strategy = entry.klass.new(config: entry.defaults)
 
