@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Admin consent choices", type: :request do
+RSpec.describe "Admin consent choices" do
   include ActiveSupport::Testing::TimeHelpers
 
   def rate

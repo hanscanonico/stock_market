@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Outbox::ProcessEventsJob, type: :job do
+RSpec.describe Outbox::ProcessEventsJob do
   let(:asset) { create(:stock) }
 
   it "projects snapshots for an asset-data-updated event and marks it processed" do

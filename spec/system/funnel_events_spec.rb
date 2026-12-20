@@ -4,7 +4,7 @@ require "rails_helper"
 require "net/http"
 
 # Stops at Funnel::CaptureService; capture_service_spec covers what goes over the wire.
-RSpec.describe "Funnel events", type: :system, js: true do
+RSpec.describe "Funnel events", :js do
   fake_posthog = <<~JS
     window.__posthogIdentified = []
     export default {
@@ -147,7 +147,7 @@ RSpec.describe "Funnel events", type: :system, js: true do
 
       visit root_path
 
-      wait_for_consent_cookie
+      expect { wait_for_consent_cookie }.not_to raise_error
     end
   end
 

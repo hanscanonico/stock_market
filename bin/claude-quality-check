@@ -16,23 +16,20 @@ if printf '%s' "$payload" | grep -q '"stop_hook_active"[[:space:]]*:[[:space:]]*
   exit 0
 fi
 
-# Collect changed Ruby files (tracked vs HEAD + untracked), like bin/rspec-auto.
+# Collect changed Ruby and ERB files (tracked vs HEAD + untracked), like bin/rspec-auto.
 ruby_files=()
+erb_files=()
 while IFS= read -r path; do
-  [[ -z "$path" ]] && continue
-  [[ "$path" =~ \.(rb|rake)$|(^|/)Gemfile$|(^|/)Rakefile$ ]] || continue
-  [[ -f "$path" ]] && ruby_files+=("$path")
+  [[ -z "$path" || ! -f "$path" ]] && continue
+  if [[ "$path" =~ \.(rb|rake)$|(^|/)Gemfile$|(^|/)Rakefile$ ]]; then
+    ruby_files+=("$path")
+  elif [[ "$path" =~ \.erb$ ]]; then
+    erb_files+=("$path")
+  fi
 done < <(
   git diff HEAD --name-only --diff-filter=ACMR
   git ls-files --others --exclude-standard
 )
-
-# Dedupe (portable; avoids mapfile, absent in bash 3.2).
-if [[ ${#ruby_files[@]} -gt 0 ]]; then
-  deduped=()
-  while IFS= read -r line; do deduped+=("$line"); done < <(printf '%s\n' "${ruby_files[@]}" | sort -u)
-  ruby_files=("${deduped[@]}")
-fi
 
 failed=0
 
@@ -41,6 +38,11 @@ if [[ ${#ruby_files[@]} -gt 0 ]]; then
   bin/rubocop --force-exclusion "${ruby_files[@]}" >&2 || failed=1
 else
   echo "[claude-quality-check] No changed Ruby files to lint." >&2
+fi
+
+if [[ ${#erb_files[@]} -gt 0 ]]; then
+  echo "[claude-quality-check] erb_lint on changed templates: ${erb_files[*]}" >&2
+  bin/erb_lint "${erb_files[@]}" >&2 || failed=1
 fi
 
 echo "[claude-quality-check] Targeted specs (rspec-auto)..." >&2

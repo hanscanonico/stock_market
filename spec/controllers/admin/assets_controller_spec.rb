@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Admin::AssetsController, type: :controller do
+RSpec.describe Admin::AssetsController do
   let(:stock) { create(:stock) }
 
   describe "when user is not logged in" do
@@ -30,6 +30,20 @@ RSpec.describe Admin::AssetsController, type: :controller do
     describe "DELETE #destroy" do
       it "redirects to sign in" do
         delete :destroy, params: { symbol: stock.symbol }
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+
+    describe "POST #sync" do
+      it "redirects to sign in" do
+        post :sync
+        expect(response).to redirect_to(new_user_session_path)
+      end
+    end
+
+    describe "POST #sync_single" do
+      it "redirects to sign in" do
+        post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }
         expect(response).to redirect_to(new_user_session_path)
       end
     end
@@ -71,6 +85,22 @@ RSpec.describe Admin::AssetsController, type: :controller do
         expect(flash[:alert]).to eq("You are not authorized to access this page.")
       end
     end
+
+    describe "POST #sync" do
+      it "redirects to root with alert" do
+        post :sync
+        expect(response).to redirect_to(root_path)
+        expect(flash[:alert]).to eq("You are not authorized to access this page.")
+      end
+    end
+
+    describe "POST #sync_single" do
+      it "redirects to root with alert" do
+        post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }
+        expect(response).to redirect_to(root_path)
+        expect(flash[:alert]).to eq("You are not authorized to access this page.")
+      end
+    end
   end
 
   describe "when user is admin" do
@@ -102,7 +132,7 @@ RSpec.describe Admin::AssetsController, type: :controller do
         expect(assigns(:pagy).page).to be_a(Integer)
       end
 
-      context "when provided" do
+      context "with a category param" do
         it "filters by category" do
           get :index, params: { category: "index" }
           expect(assigns(:symbols).all? { |s| s[:category] == "index" }).to be true
@@ -126,7 +156,7 @@ RSpec.describe Admin::AssetsController, type: :controller do
         expect(assigns(:symbols).all? { |s| s[:category] == "stock" }).to be true
       end
 
-      context "when provided" do
+      context "with a search param" do
         it "filters by search query" do
           get :index, params: { search: "AAPL" }
           expect(assigns(:symbols).all? { |s| s[:symbol].include?("AAPL") || s[:name].downcase.include?("aapl") }).to be true
@@ -306,59 +336,6 @@ RSpec.describe Admin::AssetsController, type: :controller do
           json_response = response.parsed_body
           expect(json_response["status"]).to eq("error")
         end
-      end
-    end
-  end
-
-  describe "when user is not logged in" do
-    describe "POST #sync" do
-      it "redirects to sign in" do
-        post :sync
-        expect(response).to redirect_to(new_user_session_path)
-      end
-    end
-
-    describe "POST #sync_single" do
-      it "redirects to sign in" do
-        post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }
-        expect(response).to redirect_to(new_user_session_path)
-      end
-    end
-
-    describe "DELETE #destroy" do
-      it "redirects to sign in" do
-        delete :destroy, params: { symbol: stock.symbol }
-        expect(response).to redirect_to(new_user_session_path)
-      end
-    end
-  end
-
-  describe "when user is regular user (not admin)" do
-    let(:user) { create(:user, role: "user") }
-
-    before { sign_in user }
-
-    describe "POST #sync" do
-      it "redirects to root with alert" do
-        post :sync
-        expect(response).to redirect_to(root_path)
-        expect(flash[:alert]).to eq("You are not authorized to access this page.")
-      end
-    end
-
-    describe "POST #sync_single" do
-      it "redirects to root with alert" do
-        post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }
-        expect(response).to redirect_to(root_path)
-        expect(flash[:alert]).to eq("You are not authorized to access this page.")
-      end
-    end
-
-    describe "DELETE #destroy" do
-      it "redirects to root with alert" do
-        delete :destroy, params: { symbol: stock.symbol }
-        expect(response).to redirect_to(root_path)
-        expect(flash[:alert]).to eq("You are not authorized to access this page.")
       end
     end
   end

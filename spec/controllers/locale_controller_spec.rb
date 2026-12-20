@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe LocaleController, type: :controller do
+RSpec.describe LocaleController do
   describe "POST #update" do
     context "when not signed in" do
       it "redirects to sign in" do
@@ -13,6 +13,7 @@ RSpec.describe LocaleController, type: :controller do
 
     context "when signed in" do
       let(:user) { create(:user) }
+
       before { sign_in user }
 
       it "sets locale in session for valid locale" do

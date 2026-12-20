@@ -2,27 +2,27 @@
 
 require "rails_helper"
 
-RSpec.describe "Moving average overlay indicators (WMA, HMA, DEMA, TEMA)", type: :system do
-  before { driven_by(:rack_test) }
-
-  let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
-
+RSpec.describe "Moving average overlay indicators (WMA, HMA, DEMA, TEMA)" do
   before do
+    driven_by(:rack_test)
     seed_asset_values(stock, (1..30).map { |n| n.days.ago.to_date }) do |_date, index|
       n = index + 1
       { close: 150.0 + n, open: 149.0 + n, high: 151.0 + n, low: 148.0 + n }
     end
   end
 
+  let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
+
   %i[wma hma dema tema].each do |kind|
     describe kind.upcase.to_s do
       let(:indicator_path) { indicator_instrument_path(symbol: stock.symbol, kind: kind) }
+      let(:default_periods) { [20, 50, 100, 200] }
 
       context "as a guest" do
         it "shows all period checkboxes" do
           visit indicator_path
 
-          [20, 50, 100, 200].each do |period|
+          default_periods.each do |period|
             expect(page).to have_field("#{kind}_periods[]", with: period.to_s)
           end
         end
@@ -36,7 +36,7 @@ RSpec.describe "Moving average overlay indicators (WMA, HMA, DEMA, TEMA)", type:
         it "shows all period checkboxes" do
           visit indicator_path
 
-          [20, 50, 100, 200].each do |period|
+          default_periods.each do |period|
             expect(page).to have_field("#{kind}_periods[]", with: period.to_s)
           end
         end
@@ -50,7 +50,7 @@ RSpec.describe "Moving average overlay indicators (WMA, HMA, DEMA, TEMA)", type:
         it "shows all four period checkboxes" do
           visit indicator_path
 
-          [20, 50, 100, 200].each do |period|
+          default_periods.each do |period|
             expect(page).to have_field("#{kind}_periods[]", with: period.to_s)
           end
         end

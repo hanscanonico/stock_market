@@ -69,31 +69,29 @@ RSpec.describe Arena::AgentCreationService do
   end
 
   describe "immediate start" do
-    before { allow(Arena::OpenAgentRoundJob).to receive(:perform_later) }
-
     it "enqueues round opening for a private agent" do
       agent = described_class.call(
         user: user,
         params: { name: "Live Bot", strategy_key: "momentum_5d", public: "0", config: { top_n: "2" } }
       )
 
-      expect(Arena::OpenAgentRoundJob).to have_received(:perform_later).with(agent)
+      expect(Arena::OpenAgentRoundJob).to have_been_enqueued.with(agent)
     end
 
     it "does not enqueue for a public agent (it joins its cohort next turn)" do
-      described_class.call(
-        user: user,
-        params: { name: "Cohort Bot", strategy_key: "momentum_5d", public: "1", horizon: "week" }
-      )
-
-      expect(Arena::OpenAgentRoundJob).not_to have_received(:perform_later)
+      expect do
+        described_class.call(
+          user: user,
+          params: { name: "Cohort Bot", strategy_key: "momentum_5d", public: "1", horizon: "week" }
+        )
+      end.not_to have_enqueued_job(Arena::OpenAgentRoundJob)
     end
 
     context "with invalid input" do
       it "does not enqueue round opening" do
-        described_class.call(user: user, params: { name: "", strategy_key: "momentum_5d", public: "0" })
-
-        expect(Arena::OpenAgentRoundJob).not_to have_received(:perform_later)
+        expect do
+          described_class.call(user: user, params: { name: "", strategy_key: "momentum_5d", public: "0" })
+        end.not_to have_enqueued_job(Arena::OpenAgentRoundJob)
       end
     end
   end

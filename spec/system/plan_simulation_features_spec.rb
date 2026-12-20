@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Plan-gated simulation features", type: :system do
+RSpec.describe "Plan-gated simulation features" do
   before { driven_by(:rack_test) }
 
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
@@ -19,8 +19,8 @@ RSpec.describe "Plan-gated simulation features", type: :system do
       visit investment_simulations_path
 
       expect(page).to have_button("1Y")
-      expect(page).not_to have_button("2Y")
-      expect(page).not_to have_button("5Y")
+      expect(page).to have_no_button("2Y")
+      expect(page).to have_no_button("5Y")
     end
   end
 

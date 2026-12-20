@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Admin sync runs", type: :request do
+RSpec.describe "Admin sync runs" do
   before { sign_in create(:user, role: "admin") }
 
   it "names a run for a category that no longer exists instead of showing a missing translation" do

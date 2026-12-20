@@ -11,9 +11,10 @@ RSpec.describe Articles::SnapshotService do
       Date.new(2026, 5, 4) => 5.3, Date.new(2026, 10, 23) => 4.99 }
   end
 
-  around { |example| travel_to(Date.new(2026, 10, 26)) { example.run } }
-
-  before { seed_asset_values(yield10, closes.keys) { |date| { close: closes.fetch(date) } } }
+  before do
+    travel_to(Date.new(2026, 10, 26))
+    seed_asset_values(yield10, closes.keys) { |date| { close: closes.fetch(date) } }
+  end
 
   it "reports the latest close, the close a year earlier and the 52-week closing range" do
     row = described_class.call(symbols: ["^TNX"]).rows.first

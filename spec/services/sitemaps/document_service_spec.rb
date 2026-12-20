@@ -102,7 +102,7 @@ RSpec.describe Sitemaps::DocumentService do
       doc.at_xpath("//s:url[s:loc='#{loc}']/s:lastmod", ns)&.text
     end
 
-    around { |example| travel_to(Date.new(2026, 11, 1)) { example.run } }
+    before { travel_to(Date.new(2026, 11, 1)) }
 
     context "with price history" do
       before do

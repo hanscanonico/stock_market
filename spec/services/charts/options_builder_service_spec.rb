@@ -17,7 +17,7 @@ RSpec.describe Charts::OptionsBuilderService do
         expect(result[:plugins][:zoom]).to be_present
       end
 
-      context "when provided" do
+      context "with a title" do
         it "uses custom title" do
           result = described_class.call(type: :stock_price, title: "Custom Title")
 
@@ -25,7 +25,7 @@ RSpec.describe Charts::OptionsBuilderService do
         end
       end
 
-      context "when provided" do
+      context "with a y_axis_label" do
         it "uses custom y_axis_label" do
           result = described_class.call(type: :stock_price, y_axis_label: "Custom Label")
 
@@ -54,7 +54,7 @@ RSpec.describe Charts::OptionsBuilderService do
         expect(result[:plugins][:title][:text]).to eq("Investment Growth Over Time")
       end
 
-      context "when provided" do
+      context "with a title" do
         it "uses custom title" do
           result = described_class.call(type: :investment_simulation, title: "Custom Investment Title")
 

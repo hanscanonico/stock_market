@@ -8,9 +8,7 @@ RSpec.describe Arena::HealthCheckJob do
   before do
     # Establishes Assets::Value.maximum(:date) as `today` (the job's clock).
     create(:stock_value, date: today, base_price: 100)
-    # sentry-rails' ActiveJob wrapper (invoked by perform_now before our body) calls into the real
-    # Sentry client, which isn't configured in test — stub it so only our app-level calls are exercised.
-    allow_any_instance_of(described_class).to receive(:already_supported_by_sentry_integration?).and_return(true)
+    skip_sentry_job_wrapper(described_class)
     allow(Sentry).to receive(:initialized?).and_return(true)
     allow(Sentry).to receive(:capture_message)
   end

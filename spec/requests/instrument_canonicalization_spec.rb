@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Instrument URL canonicalization", type: :request do
+RSpec.describe "Instrument URL canonicalization" do
   let!(:fx_stock) { create(:stock, symbol: "CL=F") }
   let!(:index_stock) { create(:stock, symbol: "^GSPC") }
 

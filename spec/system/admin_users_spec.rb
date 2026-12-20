@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Admin users", type: :system, js: true do
+RSpec.describe "Admin users", :js do
   let(:admin) { create(:user, role: "admin") }
 
   before do

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe UserChartPreferencesController, type: :controller do
+RSpec.describe UserChartPreferencesController do
   let(:user) { create(:user) }
   let(:stock) { create(:stock, symbol: "AAPL") }
 
@@ -86,18 +86,18 @@ RSpec.describe UserChartPreferencesController, type: :controller do
     end
 
     context "when signed in" do
-      before do
-        sign_in user
-        pref = user.chart_preferences.create!(asset_id: stock.id, enabled_indicators: [
+      let!(:pref) do
+        user.chart_preferences.create!(asset_id: stock.id, enabled_indicators: [
           { "kind" => "rsi", "position" => 0, "params" => { "periods" => [14] } }
         ])
-        @pref = pref
       end
+
+      before { sign_in user }
 
       it "removes the entry from enabled_indicators" do
         delete :remove_indicator, params: { symbol: stock.symbol, kind: "rsi" }, format: :turbo_stream
-        @pref.reload
-        expect(@pref.enabled_indicators.pluck("kind")).not_to include("rsi")
+        pref.reload
+        expect(pref.enabled_indicators.pluck("kind")).not_to include("rsi")
       end
 
       it "returns turbo_stream" do

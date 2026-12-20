@@ -24,7 +24,7 @@ RSpec.describe Indicators::AlertConditionValidations do
     it "rejects an indicator outside the registry" do
       alert = build(:indicator_alert, indicator_kind: "not_an_indicator", output: "value")
 
-      expect(alert).to be_invalid
+      expect(alert).not_to be_valid
       expect(alert.errors).to be_added(:indicator_kind, :not_alertable)
     end
 
@@ -42,14 +42,14 @@ RSpec.describe Indicators::AlertConditionValidations do
     it "rejects an output that is not a metric of the indicator" do
       alert = build(:indicator_alert, :macd, output: "value")
 
-      expect(alert).to be_invalid
+      expect(alert).not_to be_valid
       expect(alert.errors).to be_added(:output, :invalid)
     end
 
     it "rejects a lagging output, which the forms never offer" do
       alert = build(:indicator_alert, indicator_kind: "ichimoku", period: nil, output: "chikou")
 
-      expect(alert).to be_invalid
+      expect(alert).not_to be_valid
       expect(alert.errors).to be_added(:output, :invalid)
     end
   end
@@ -58,14 +58,14 @@ RSpec.describe Indicators::AlertConditionValidations do
     it "rejects a missing period on an indicator that takes one" do
       alert = build(:indicator_alert, indicator_kind: "sma", period: nil, output: "value")
 
-      expect(alert).to be_invalid
+      expect(alert).not_to be_valid
       expect(alert.errors).to be_added(:period, :invalid)
     end
 
     it "rejects a period the indicator does not declare" do
       alert = build(:indicator_alert, indicator_kind: "sma", period: 5, output: "value")
 
-      expect(alert).to be_invalid
+      expect(alert).not_to be_valid
       expect(alert.errors).to be_added(:period, :invalid)
     end
 
@@ -80,14 +80,14 @@ RSpec.describe Indicators::AlertConditionValidations do
     it "rejects having both a threshold and a compare series" do
       alert = build(:indicator_alert, threshold: 70, compare_kind: "sma", compare_period: 50, compare_output: "value")
 
-      expect(alert).to be_invalid
+      expect(alert).not_to be_valid
       expect(alert.errors).to be_added(:base, :ambiguous_right_branch)
     end
 
     it "rejects having neither a threshold nor a compare series" do
       alert = build(:indicator_alert, threshold: nil, compare_kind: nil)
 
-      expect(alert).to be_invalid
+      expect(alert).not_to be_valid
       expect(alert.errors).to be_added(:base, :missing_right_branch)
     end
   end
@@ -96,7 +96,7 @@ RSpec.describe Indicators::AlertConditionValidations do
     it "rejects a compare indicator outside the registry" do
       alert = build(:indicator_alert, :series_comparison, compare_kind: "not_an_indicator")
 
-      expect(alert).to be_invalid
+      expect(alert).not_to be_valid
       expect(alert.errors).to be_added(:compare_kind, :not_alertable)
     end
 
@@ -104,14 +104,14 @@ RSpec.describe Indicators::AlertConditionValidations do
       alert = build(:indicator_alert, :series_comparison, compare_kind: "sma", compare_period: nil,
                                                           compare_output: "value")
 
-      expect(alert).to be_invalid
+      expect(alert).not_to be_valid
       expect(alert.errors).to be_added(:compare_period, :invalid)
     end
 
     it "rejects a compare_output that is not a metric of the compare indicator" do
       alert = build(:indicator_alert, :series_comparison, compare_kind: "sma", compare_output: "bogus")
 
-      expect(alert).to be_invalid
+      expect(alert).not_to be_valid
       expect(alert.errors).to be_added(:compare_output, :invalid)
     end
 

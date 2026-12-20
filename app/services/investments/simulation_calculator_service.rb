@@ -110,7 +110,7 @@ module Investments
       return asset_values_by_date[date].close if asset_values_by_date[date]
 
       # Non-trading days (weekends/holidays) fall back to the last close before them.
-      closest = asset_values_sorted.reverse.find { |sv| sv.date <= date }
+      closest = asset_values_sorted.rfind { |sv| sv.date <= date }
       closest&.close
     end
 

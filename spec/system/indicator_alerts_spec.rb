@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Indicator Alerts", type: :system, js: true do
+RSpec.describe "Indicator Alerts", :js do
   let(:user) { create(:user) }
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
 
@@ -130,8 +130,8 @@ RSpec.describe "Indicator Alerts", type: :system, js: true do
       within ".navbar-nav" do
         expect(page).to have_link(I18n.t("nav.alerts"))
       end
-      expect(page).to have_content(I18n.t("gates.alerts_signup"))
-      expect(page).not_to have_link(I18n.t("alerts.index.new_alert"))
+      expect(page).to have_text(I18n.t("gates.alerts_signup"))
+      expect(page).to have_no_link(I18n.t("alerts.index.new_alert"))
     end
   end
 

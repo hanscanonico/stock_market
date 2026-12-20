@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe Indicators::SeriesResolverService do
-  let(:make_val) { ->(c) { double("AssetValue", close: c, high: c + 1, low: c - 1) } }
+  let(:make_val) { ->(c) { instance_double(Assets::Value, close: c, high: c + 1, low: c - 1) } }
   let(:values) { (1..40).map { |i| make_val.call(100.0 + i) } }
 
   it "returns the close values for the price kind" do

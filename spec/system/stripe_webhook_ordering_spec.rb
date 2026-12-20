@@ -5,7 +5,7 @@ require "net/http"
 
 # A delayed `invoice.payment_failed` must not restore Pro to a canceled account (docs/adr/0004). Signed
 # payloads go through the real endpoint so the signature check, job, ledger and watermark all take part.
-RSpec.describe "Stripe webhook ordering", type: :system do
+RSpec.describe "Stripe webhook ordering" do
   let(:webhook_secret) { "whsec_#{SecureRandom.hex(16)}" }
   let(:user) { create(:user, :with_stripe) }
 
@@ -71,7 +71,7 @@ RSpec.describe "Stripe webhook ordering", type: :system do
       canceled_subscription_id = user.stripe_subscription_id
 
       visit_billing_section
-      expect(page).to have_content(I18n.t("devise.registrations.edit.subscription_active"))
+      expect(page).to have_text(I18n.t("devise.registrations.edit.subscription_active"))
       open_plan_badge_menu
       expect(page).to have_css(".navbar-dropdown-menu .badge-warning", text: /pro/i)
 
@@ -87,8 +87,8 @@ RSpec.describe "Stripe webhook ordering", type: :system do
       expect(user.reload).to have_attributes(plan: "free", subscription_status: "canceled")
 
       visit_billing_section
-      expect(page).to have_content(I18n.t("devise.registrations.edit.subscription_free"))
-      expect(page).to have_no_content(I18n.t("devise.registrations.edit.subscription_active"))
+      expect(page).to have_text(I18n.t("devise.registrations.edit.subscription_free"))
+      expect(page).to have_no_text(I18n.t("devise.registrations.edit.subscription_active"))
 
       open_plan_badge_menu
       expect(page).to have_no_css(".navbar-dropdown-menu .badge-warning", text: /pro/i)

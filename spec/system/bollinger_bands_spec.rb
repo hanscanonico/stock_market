@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Bollinger Bands indicator gating", type: :system do
+RSpec.describe "Bollinger Bands indicator gating" do
   before do
     driven_by(:rack_test)
     create(:stock_value, asset: stock, date: 3.days.ago.to_date, close: 150.0, open: 149.0, high: 151.0, low: 148.0)

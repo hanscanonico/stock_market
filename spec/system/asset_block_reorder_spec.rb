@@ -2,13 +2,9 @@
 
 require "rails_helper"
 
-RSpec.describe "Asset block reorder", type: :system do
-  before { driven_by(:selenium_chrome_headless) }
-
-  let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
-  let(:user) { create(:user, confirmed_at: Time.current) }
-
+RSpec.describe "Asset block reorder" do
   before do
+    driven_by(:selenium_chrome_headless)
     create(:stock_value, asset: stock, date: 3.days.ago.to_date, close: 150.0, open: 149.0, high: 151.0, low: 148.0)
     create(:stock_value, asset: stock, date: 2.days.ago.to_date, close: 155.0, open: 154.0, high: 156.0, low: 153.0)
     create(:stock_value, asset: stock, date: 1.day.ago.to_date, close: 160.0, open: 159.0, high: 161.0, low: 158.0)
@@ -17,6 +13,9 @@ RSpec.describe "Asset block reorder", type: :system do
     accept_cookie_consent
     visit instrument_path(symbol: stock.symbol)
   end
+
+  let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
+  let(:user) { create(:user, confirmed_at: Time.current) }
 
   # Selenium's drag_to does not reliably fire HTML5 drag-and-drop; dispatch the events directly.
   def drag_block(from:, to:)
@@ -36,7 +35,7 @@ RSpec.describe "Asset block reorder", type: :system do
     all(".asset-block").map { |block| block["data-block-key"] }
   end
 
-  it "reorders blocks by drag and persists across reloads", js: true do
+  it "reorders blocks by drag and persists across reloads", :js do
     expect(page).to have_css(".asset-block[data-block-key='stats']")
     original = block_order
     expect(original.index("filter")).to be < original.index("stats")

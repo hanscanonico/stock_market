@@ -26,7 +26,7 @@ module Indicators
 
       bp, tr = compute_bp_tr(all_values)
       uo_all = compute_uo(bp, tr)
-      @asset_values.size.times.map { |i| uo_all[i + offset] }
+      Array.new(@asset_values.size) { |i| uo_all[i + offset] }
     end
 
     def compute_bp_tr(values)

@@ -23,7 +23,7 @@ module Indicators
 
       closes  = all_values.map { |v| v.close.to_f }
       roc_all = compute_roc(closes)
-      @asset_values.size.times.map { |i| roc_all[i + offset] }
+      Array.new(@asset_values.size) { |i| roc_all[i + offset] }
     end
 
     def compute_roc(closes)

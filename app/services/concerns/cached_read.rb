@@ -11,13 +11,13 @@ module CachedRead
 
   # A blank +fingerprint+ runs the block uncached: we never store data that lacks
   # a reliable invalidation signal.
-  def cache_read(namespace, fingerprint, *discriminators, expires_in: DEFAULT_TTL, skip_store_if: nil, &block)
-    return block.call if fingerprint.blank?
+  def cache_read(namespace, fingerprint, *discriminators, expires_in: DEFAULT_TTL, skip_store_if: nil, &)
+    return yield if fingerprint.blank?
 
     key = cache_read_key(namespace, fingerprint, discriminators)
-    return Rails.cache.fetch(key, expires_in: expires_in, &block) if skip_store_if.nil?
+    return Rails.cache.fetch(key, expires_in: expires_in, &) if skip_store_if.nil?
 
-    fetch_unless_degenerate(key, skip_store_if, expires_in: expires_in, &block)
+    fetch_unless_degenerate(key, skip_store_if, expires_in: expires_in, &)
   end
 
   # Like Rails.cache.fetch, but a value the predicate flags as degenerate is returned unstored.
@@ -25,7 +25,7 @@ module CachedRead
     cached = Rails.cache.read(key)
     return cached unless cached.nil?
 
-    block.call.tap do |value|
+    yield.tap do |value|
       Rails.cache.write(key, value, expires_in: expires_in) unless degenerate.call(value)
     end
   end

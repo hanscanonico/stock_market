@@ -28,7 +28,7 @@ module Indicators
       wma_all   = WmaCalculatorService.compute_wma_series(combined.map { |v| v || 0.0 }, WMA_PERIOD)
       min_valid = ROC1_PERIOD + WMA_PERIOD - 1
 
-      @asset_values.size.times.map do |i|
+      Array.new(@asset_values.size) do |i|
         idx = i + offset
         idx >= min_valid ? wma_all[idx] : nil
       end

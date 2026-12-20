@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Indicator groups in the picker", type: :system do
+RSpec.describe "Indicator groups in the picker" do
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
   let(:user) { create(:user) }
 

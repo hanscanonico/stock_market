@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe StripeWebhooksController, type: :controller do
+RSpec.describe StripeWebhooksController do
   describe "POST #create" do
     let(:livemode) { false }
     let(:payload) do
@@ -14,7 +14,6 @@ RSpec.describe StripeWebhooksController, type: :controller do
       before do
         event = Stripe::Event.construct_from(JSON.parse(payload, symbolize_names: true))
         allow(Stripe::Webhook).to receive(:construct_event).and_return(event)
-        allow(StripeWebhookJob).to receive(:perform_later)
       end
 
       it "returns 200" do
@@ -23,8 +22,7 @@ RSpec.describe StripeWebhooksController, type: :controller do
       end
 
       it "enqueues StripeWebhookJob" do
-        post :create, body: payload
-        expect(StripeWebhookJob).to have_received(:perform_later)
+        expect { post :create, body: payload }.to have_enqueued_job(StripeWebhookJob)
       end
 
       context "with a live-mode event and a test API key" do
@@ -33,9 +31,8 @@ RSpec.describe StripeWebhooksController, type: :controller do
         before { allow(Stripe).to receive(:api_key).and_return("sk_test_123") }
 
         it "acknowledges it without enqueuing" do
-          post :create, body: payload
+          expect { post :create, body: payload }.not_to have_enqueued_job(StripeWebhookJob)
           expect(response).to have_http_status(:ok)
-          expect(StripeWebhookJob).not_to have_received(:perform_later)
         end
       end
 
@@ -43,9 +40,8 @@ RSpec.describe StripeWebhooksController, type: :controller do
         before { allow(Stripe).to receive(:api_key).and_return("sk_live_123") }
 
         it "acknowledges it without enqueuing" do
-          post :create, body: payload
+          expect { post :create, body: payload }.not_to have_enqueued_job(StripeWebhookJob)
           expect(response).to have_http_status(:ok)
-          expect(StripeWebhookJob).not_to have_received(:perform_later)
         end
       end
 
@@ -55,8 +51,7 @@ RSpec.describe StripeWebhooksController, type: :controller do
         before { allow(Stripe).to receive(:api_key).and_return("rk_live_123") }
 
         it "enqueues StripeWebhookJob" do
-          post :create, body: payload
-          expect(StripeWebhookJob).to have_received(:perform_later)
+          expect { post :create, body: payload }.to have_enqueued_job(StripeWebhookJob)
         end
       end
     end

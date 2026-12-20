@@ -516,12 +516,12 @@ ALTER SEQUENCE public.asset_sync_runs_id_seq OWNED BY public.asset_sync_runs.id;
 
 CREATE TABLE public.asset_values (
     id bigint NOT NULL,
-    date date,
-    open numeric(10,4),
-    high numeric(10,4),
-    low numeric(10,4),
-    close numeric(10,4),
-    volume bigint,
+    date date NOT NULL,
+    open numeric(10,4) NOT NULL,
+    high numeric(10,4) NOT NULL,
+    low numeric(10,4) NOT NULL,
+    close numeric(10,4) NOT NULL,
+    volume bigint NOT NULL,
     dividends numeric(10,4),
     stock_splits numeric(10,4),
     created_at timestamp(6) without time zone NOT NULL,
@@ -1911,13 +1911,6 @@ CREATE UNIQUE INDEX index_arena_backtests_on_token ON public.arena_backtests USI
 
 
 --
--- Name: index_arena_backtests_on_user_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_arena_backtests_on_user_id ON public.arena_backtests USING btree (user_id);
-
-
---
 -- Name: index_arena_backtests_on_user_id_and_created_at; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -2030,13 +2023,6 @@ CREATE INDEX index_asset_sync_attempts_on_asset_id ON public.asset_sync_attempts
 
 
 --
--- Name: index_asset_sync_attempts_on_asset_sync_run_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_asset_sync_attempts_on_asset_sync_run_id ON public.asset_sync_attempts USING btree (asset_sync_run_id);
-
-
---
 -- Name: index_asset_sync_attempts_on_asset_sync_run_id_and_status; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -2062,13 +2048,6 @@ CREATE INDEX index_asset_sync_attempts_on_symbol ON public.asset_sync_attempts U
 --
 
 CREATE INDEX index_asset_sync_runs_on_created_at ON public.asset_sync_runs USING btree (created_at);
-
-
---
--- Name: index_asset_values_on_asset_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_asset_values_on_asset_id ON public.asset_values USING btree (asset_id);
 
 
 --
@@ -2149,13 +2128,6 @@ CREATE INDEX index_foreign_exchanges_on_quote_currency ON public.foreign_exchang
 
 
 --
--- Name: index_indicator_alerts_on_asset_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_indicator_alerts_on_asset_id ON public.indicator_alerts USING btree (asset_id);
-
-
---
 -- Name: index_indicator_alerts_on_asset_id_and_active; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -2163,24 +2135,10 @@ CREATE INDEX index_indicator_alerts_on_asset_id_and_active ON public.indicator_a
 
 
 --
--- Name: index_indicator_alerts_on_user_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_indicator_alerts_on_user_id ON public.indicator_alerts USING btree (user_id);
-
-
---
 -- Name: index_indicator_alerts_on_user_id_and_active; Type: INDEX; Schema: public; Owner: -
 --
 
 CREATE INDEX index_indicator_alerts_on_user_id_and_active ON public.indicator_alerts USING btree (user_id, active);
-
-
---
--- Name: index_indicator_snapshots_on_asset_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_indicator_snapshots_on_asset_id ON public.indicator_snapshots USING btree (asset_id);
 
 
 --
@@ -2219,13 +2177,6 @@ CREATE INDEX index_saved_screener_matches_on_asset_id ON public.saved_screener_m
 
 
 --
--- Name: index_saved_screener_matches_on_saved_screener_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_saved_screener_matches_on_saved_screener_id ON public.saved_screener_matches USING btree (saved_screener_id);
-
-
---
 -- Name: index_saved_screener_matches_on_saved_screener_id_and_asset_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -2237,13 +2188,6 @@ CREATE UNIQUE INDEX index_saved_screener_matches_on_saved_screener_id_and_asset_
 --
 
 CREATE INDEX index_saved_screeners_on_user_id ON public.saved_screeners USING btree (user_id);
-
-
---
--- Name: index_screener_usages_on_user_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_screener_usages_on_user_id ON public.screener_usages USING btree (user_id);
 
 
 --
@@ -2265,13 +2209,6 @@ CREATE UNIQUE INDEX index_stripe_events_on_stripe_event_id ON public.stripe_even
 --
 
 CREATE INDEX index_user_chart_preferences_on_asset_id ON public.user_chart_preferences USING btree (asset_id);
-
-
---
--- Name: index_user_chart_preferences_on_user_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_user_chart_preferences_on_user_id ON public.user_chart_preferences USING btree (user_id);
 
 
 --
@@ -2342,13 +2279,6 @@ CREATE UNIQUE INDEX index_users_on_unlock_token ON public.users USING btree (unl
 --
 
 CREATE INDEX index_watchlist_items_on_asset_id ON public.watchlist_items USING btree (asset_id);
-
-
---
--- Name: index_watchlist_items_on_user_id; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_watchlist_items_on_user_id ON public.watchlist_items USING btree (user_id);
 
 
 --
@@ -2573,6 +2503,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261220000000'),
 ('20261204000001'),
 ('20261204000000'),
 ('20261202000001'),

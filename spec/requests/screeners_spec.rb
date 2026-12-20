@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Screeners", type: :request do
+RSpec.describe "Screeners" do
   let(:free_user) { create(:user) }
   let(:pro_user)  { create(:user, :pro) }
 
@@ -90,7 +90,7 @@ RSpec.describe "Screeners", type: :request do
             category: "all"
           }
           fingerprint = Digest::SHA256.hexdigest(
-            ["rsi", 14, {}, "value", "is_above", BigDecimal("1"), nil, nil, nil, "all"].to_json
+            ["rsi", 14, {}, "value", "is_above", BigDecimal(1), nil, nil, nil, "all"].to_json
           )
           create(:screener_usage, user: free_user, scan_date: Date.current, fingerprint:)
 

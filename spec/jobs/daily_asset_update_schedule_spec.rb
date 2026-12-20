@@ -4,7 +4,7 @@ require "rails_helper"
 
 # A wrong argument shape in config/recurring.yml fails silently in production. SolidQueue passes a trailing
 # hash as kwargs (RecurringTask#arguments_with_kwargs), so each entry is one hash matching #perform.
-RSpec.describe "Daily asset update schedule", type: :job do
+RSpec.describe "Daily asset update schedule" do
   let(:schedule) do
     ActiveSupport::ConfigurationFile.parse(Rails.root.join("config/recurring.yml"))
                                     .deep_symbolize_keys

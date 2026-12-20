@@ -103,6 +103,10 @@ module Arena
       REGISTRY.keys.map(&:to_s)
     end
 
+    def self.key?(key)
+      REGISTRY.key?(key.to_s.to_sym)
+    end
+
     # house_only entries spend the owner's API budget.
     def self.user_selectable
       REGISTRY.reject { |_key, entry| entry.house_only }

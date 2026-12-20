@@ -2,8 +2,8 @@
 
 require "rails_helper"
 
-RSpec.describe Admin::BaseController, type: :controller do
-  controller(Admin::BaseController) do
+RSpec.describe Admin::BaseController do
+  controller(described_class) do
     def index
       render plain: "admin content"
     end

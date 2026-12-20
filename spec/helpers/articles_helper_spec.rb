@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe ArticlesHelper, type: :helper do
+RSpec.describe ArticlesHelper do
   before do
     allow(helper).to(receive(:url_options).and_wrap_original { |original| original.call.merge(LocalizedPath.url_options) })
   end

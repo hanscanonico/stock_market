@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Alpha Arena — backtests", type: :system do
+RSpec.describe "Alpha Arena — backtests" do
   include ActiveJob::TestHelper
 
   let(:user) { create(:user) }
@@ -32,20 +32,20 @@ RSpec.describe "Alpha Arena — backtests", type: :system do
     login_as(user, scope: :user)
 
     run_backtest
-    expect(page).to have_content(I18n.t("arena.backtests.show.running"))
+    expect(page).to have_text(I18n.t("arena.backtests.show.running"))
 
     perform_enqueued_jobs
     visit current_path
 
-    expect(page).to have_content("$100,000 became")
-    expect(page).to have_content(I18n.t("arena.backtests.hypothetical"))
-    expect(page).to have_content("Prices through March 28, 2025")
-    expect(page).to have_content("bought into SPY on the first day and held, with no fees")
+    expect(page).to have_text("$100,000 became")
+    expect(page).to have_text(I18n.t("arena.backtests.hypothetical"))
+    expect(page).to have_text("Prices through March 28, 2025")
+    expect(page).to have_text("bought into SPY on the first day and held, with no fees")
     expect(page).to have_css("table.assets-table tbody tr", count: 4)
 
     click_link "1"
-    expect(page).to have_content("Round 1")
-    expect(page).to have_content(I18n.t("arena.agent.buy"))
+    expect(page).to have_text("Round 1")
+    expect(page).to have_text(I18n.t("arena.agent.buy"))
   end
 
   it "links to backtests from the Arena" do
@@ -69,7 +69,7 @@ RSpec.describe "Alpha Arena — backtests", type: :system do
       run_backtest
 
       expect(page).to have_current_path(first_run)
-      expect(page).to have_content(I18n.t("arena.backtests.flash.reopened"))
+      expect(page).to have_text(I18n.t("arena.backtests.flash.reopened"))
     end
   end
 

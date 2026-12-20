@@ -6,9 +6,6 @@ RSpec.describe CachedRead do
   # The test environment uses a :null_store, so swap in a real store to exercise
   # actual read-through behaviour.
   let(:memory_cache) { ActiveSupport::Cache::MemoryStore.new }
-
-  before { allow(Rails).to receive(:cache).and_return(memory_cache) }
-
   let(:harness_class) do
     Class.new do
       include CachedRead
@@ -27,8 +24,9 @@ RSpec.describe CachedRead do
       end
     end
   end
-
   let(:harness) { harness_class.new }
+
+  before { allow(Rails).to receive(:cache).and_return(memory_cache) }
 
   it "computes once and replays the cached value for identical calls" do
     expect(harness.run("fp-1", "a")).to eq("value-1")

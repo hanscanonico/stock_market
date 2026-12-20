@@ -100,7 +100,10 @@ RSpec.describe Screeners::IndexPage do
     it "is stable for identical criteria and differs for changed criteria" do
       base = { indicator_kind: "rsi", output: "value", comparator: "crosses_above", threshold: "70" }
 
-      expect(build_page(**base).scan_fingerprint).to eq(build_page(**base).scan_fingerprint)
+      first_scan = build_page(**base).scan_fingerprint
+      second_scan = build_page(**base).scan_fingerprint
+
+      expect(first_scan).to eq(second_scan)
       expect(build_page(**base).scan_fingerprint).not_to eq(build_page(**base, threshold: "30").scan_fingerprint)
     end
   end

@@ -2,11 +2,10 @@
 
 require "rails_helper"
 
-RSpec.describe SeoHelper, type: :helper do
+RSpec.describe SeoHelper do
   describe "#set_seo" do
     before do
-      allow(helper.request).to receive(:original_url).and_return("https://vantage-ledger.com/instruments?page=2")
-      allow(helper.request).to receive(:route_uri_pattern).and_return("/screeners(.:format)")
+      allow(helper.request).to receive_messages(original_url: "https://vantage-ledger.com/instruments?page=2", route_uri_pattern: "/screeners(.:format)")
     end
 
     it "sets the page title with site name suffix" do

@@ -2,8 +2,8 @@
 
 FactoryBot.define do
   factory :indicator_alert do
-    association :user
-    association :asset, factory: :stock
+    user
+    asset factory: %i[stock]
 
     indicator_kind { "rsi" }
     period         { 14 }

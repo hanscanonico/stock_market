@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "French tool and support pages", type: :request do
+RSpec.describe "French tool and support pages" do
   let(:html) { Nokogiri::HTML(response.body) }
 
   before do

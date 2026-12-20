@@ -26,7 +26,7 @@ module Indicators
 
       tsi_all = compute_tsi_series(all_values)
       offset  = @warmup_values.length
-      @asset_values.size.times.map { |i| tsi_all[i + offset] }
+      Array.new(@asset_values.size) { |i| tsi_all[i + offset] }
     end
 
     def compute_tsi_series(all_values)

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "www redirect", type: :request do
+RSpec.describe "www redirect" do
   before do
     allow(Rails).to receive(:env).and_return(ActiveSupport::StringInquirer.new("production"))
   end

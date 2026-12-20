@@ -14,16 +14,17 @@ RSpec.describe IndicatorConfig do
       expect(IndicatorConfig::REGISTRY.fetch(:ema).color_for(200)).to eq("rgb(120, 53, 15)")
     end
   end
+
   describe ".ungrouped_configs" do
     context "when every indicator has a group" do
       it "returns an empty array" do
-        expect(IndicatorConfig.ungrouped_configs).to be_empty
+        expect(described_class.ungrouped_configs).to be_empty
       end
     end
   end
 
   describe ".grouped_configs" do
-    subject(:grouped) { IndicatorConfig.grouped_configs }
+    subject(:grouped) { described_class.grouped_configs }
 
     it "returns exactly seven groups in the expected order" do
       expect(grouped.keys).to eq(%i[trend momentum volatility volume moving_average price_representation levels])

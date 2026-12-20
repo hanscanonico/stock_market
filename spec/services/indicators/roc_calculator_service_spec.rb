@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe Indicators::RocCalculatorService do
   describe ".call" do
     def build_values(closes)
-      closes.map { |c| instance_double("AssetValue", close: c.to_f) }
+      closes.map { |c| instance_double(Assets::Value, close: c.to_f) }
     end
 
     context "with insufficient data" do

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Subscription upgrade", type: :system do
+RSpec.describe "Subscription upgrade" do
   before { driven_by(:rack_test) }
 
   describe "pricing page" do
@@ -13,23 +13,23 @@ RSpec.describe "Subscription upgrade", type: :system do
 
       it "renders the pricing page" do
         visit new_subscription_path
-        expect(page).to have_content(I18n.t("subscriptions.new.title"))
-        expect(page).to have_content(I18n.t("subscriptions.new.free.name"))
-        expect(page).to have_content(I18n.t("subscriptions.new.pro.name"))
+        expect(page).to have_text(I18n.t("subscriptions.new.title"))
+        expect(page).to have_text(I18n.t("subscriptions.new.free.name"))
+        expect(page).to have_text(I18n.t("subscriptions.new.pro.name"))
       end
 
       it "lists the free plan limits" do
         visit new_subscription_path
-        expect(page).to have_content(I18n.t("subscriptions.new.free.features.alerts", count: Entitlement::FREE_ACTIVE_ALERTS))
-        expect(page).to have_content(I18n.t("subscriptions.new.free.features.screener", count: Entitlement::FREE_DAILY_SCREENER_SCANS))
+        expect(page).to have_text(I18n.t("subscriptions.new.free.features.alerts", count: Entitlement::FREE_ACTIVE_ALERTS))
+        expect(page).to have_text(I18n.t("subscriptions.new.free.features.screener", count: Entitlement::FREE_DAILY_SCREENER_SCANS))
       end
 
       it "lists the gated Pro features" do
         visit new_subscription_path
-        expect(page).to have_content(I18n.t("subscriptions.new.pro.tagline"))
-        expect(page).to have_content(I18n.t("subscriptions.new.pro.features.alerts"))
-        expect(page).to have_content(I18n.t("subscriptions.new.pro.features.screener"))
-        expect(page).to have_content(I18n.t("subscriptions.new.pro.features.arena"))
+        expect(page).to have_text(I18n.t("subscriptions.new.pro.tagline"))
+        expect(page).to have_text(I18n.t("subscriptions.new.pro.features.alerts"))
+        expect(page).to have_text(I18n.t("subscriptions.new.pro.features.screener"))
+        expect(page).to have_text(I18n.t("subscriptions.new.pro.features.arena"))
       end
 
       it "shows the subscribe button" do
@@ -60,14 +60,14 @@ RSpec.describe "Subscription upgrade", type: :system do
 
       it "shows billing section on account page" do
         visit edit_user_registration_path
-        expect(page).to have_content(I18n.t("devise.registrations.edit.subscription_active"))
+        expect(page).to have_text(I18n.t("devise.registrations.edit.subscription_active"))
         expect(page).to have_button(I18n.t("devise.registrations.edit.manage_billing"))
       end
 
       it "does not announce an end date" do
         visit edit_user_registration_path
         sentence_before_date = I18n.t("devise.registrations.edit.subscription_ends", date: "|").split("|").first
-        expect(page).to have_no_content(sentence_before_date.strip)
+        expect(page).to have_no_text(sentence_before_date.strip)
       end
     end
 
@@ -78,8 +78,8 @@ RSpec.describe "Subscription upgrade", type: :system do
 
       it "shows the Pro end date on the account page" do
         visit edit_user_registration_path
-        expect(page).to have_content(I18n.t("devise.registrations.edit.subscription_active"))
-        expect(page).to have_content(
+        expect(page).to have_text(I18n.t("devise.registrations.edit.subscription_active"))
+        expect(page).to have_text(
           I18n.t("devise.registrations.edit.subscription_ends", date: I18n.l(Date.new(2026, 11, 25), format: :long))
         )
       end
@@ -89,7 +89,7 @@ RSpec.describe "Subscription upgrade", type: :system do
 
         it "spells the end date in French" do
           visit edit_user_registration_path
-          expect(page).to have_content(
+          expect(page).to have_text(
             I18n.t("devise.registrations.edit.subscription_ends", date: "25 novembre 2026", locale: :fr)
           )
         end
@@ -103,7 +103,7 @@ RSpec.describe "Subscription upgrade", type: :system do
 
       it "shows free plan info and upgrade link on account page" do
         visit edit_user_registration_path
-        expect(page).to have_content(I18n.t("devise.registrations.edit.subscription_free"))
+        expect(page).to have_text(I18n.t("devise.registrations.edit.subscription_free"))
         expect(page).to have_link(I18n.t("gates.upgrade_link"), href: new_subscription_path)
       end
     end

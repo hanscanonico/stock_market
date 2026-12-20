@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Arena::Agents", type: :request do
+RSpec.describe "Arena::Agents" do
   let(:pro)  { create(:user, :pro) }
   let(:free) { create(:user) }
 
@@ -55,7 +55,7 @@ RSpec.describe "Arena::Agents", type: :request do
 
       it "re-renders the form with errors on invalid input" do
         expect { post arena_agents_path, params: private_params.merge(name: "") }
-          .not_to(change { Arena::Agent.count })
+          .not_to(change(Arena::Agent, :count))
 
         expect(response).to have_http_status(:unprocessable_content)
       end
@@ -66,7 +66,7 @@ RSpec.describe "Arena::Agents", type: :request do
 
       it "does not create an agent and redirects to the subscription page" do
         expect { post arena_agents_path, params: private_params }
-          .not_to(change { Arena::Agent.count })
+          .not_to(change(Arena::Agent, :count))
 
         expect(response).to redirect_to(new_subscription_path)
       end

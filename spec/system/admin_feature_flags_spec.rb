@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Admin feature flags", type: :system do
+RSpec.describe "Admin feature flags" do
   before do
     driven_by(:rack_test)
     Flipper.add(:example_flag)
@@ -15,7 +15,7 @@ RSpec.describe "Admin feature flags", type: :system do
     click_link "example_flag"
 
     within("form[action$='/example_flag/percentage_of_actors']:has(input[type=number])") do
-      find("input[type=number]").set(20)
+      find_field(type: "number").set(20)
       click_button "Save"
     end
 

@@ -2,13 +2,9 @@
 
 require "rails_helper"
 
-RSpec.describe "Standard Deviation indicator control", type: :system do
-  before { driven_by(:rack_test) }
-
-  let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
-  let(:user) { create(:user, confirmed_at: Time.current) }
-
+RSpec.describe "Standard Deviation indicator control" do
   before do
+    driven_by(:rack_test)
     dates = (25.weeks.ago.to_date..Time.zone.today).select { |d| d.wday.between?(1, 5) }.last(60)
     dates.each_with_index do |d, i|
       create(:stock_value, asset: stock, date: d,
@@ -16,6 +12,9 @@ RSpec.describe "Standard Deviation indicator control", type: :system do
     end
     login_as(user, scope: :user)
   end
+
+  let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
+  let(:user) { create(:user, confirmed_at: Time.current) }
 
   context "with no period selected" do
     it "renders the period 20 checkbox unchecked" do

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Investment Simulation Rate Limiting", type: :feature do
+RSpec.describe "Investment Simulation Rate Limiting" do
   include Warden::Test::Helpers
 
   let(:stock) { create(:stock, name: "Test Stock", symbol: "TST") }
@@ -70,7 +70,7 @@ RSpec.describe "Investment Simulation Rate Limiting", type: :feature do
       it "shows remaining simulations count" do
         visit investment_simulations_path
 
-        expect(page).to have_content(/\d+ simulation(s)? remaining/i)
+        expect(page).to have_text(/\d+ simulation(s)? remaining/i)
       end
     end
 
@@ -96,7 +96,7 @@ RSpec.describe "Investment Simulation Rate Limiting", type: :feature do
       it "displays sign up prompt" do
         visit investment_simulations_path
 
-        expect(page).to have_content(/sign up|create an account/i)
+        expect(page).to have_text(/sign up|create an account/i)
       end
     end
 
@@ -118,7 +118,7 @@ RSpec.describe "Investment Simulation Rate Limiting", type: :feature do
       it "does not show remaining simulations count" do
         visit investment_simulations_path
 
-        expect(page).not_to have_content(/simulation(s)? remaining/i)
+        expect(page).to have_no_text(/simulation(s)? remaining/i)
       end
     end
   end
@@ -137,7 +137,7 @@ RSpec.describe "Investment Simulation Rate Limiting", type: :feature do
         )
 
         expect(page).to have_current_path(new_user_session_path)
-        expect(page).to have_content(/daily limit/i)
+        expect(page).to have_text(/daily limit/i)
       end
     end
 

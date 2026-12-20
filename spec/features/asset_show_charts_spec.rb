@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Asset Show Charts", type: :feature, js: true do
+RSpec.describe "Asset Show Charts", :js do
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
   let(:user) { create(:user, confirmed_at: Time.current) }
 
@@ -38,11 +38,11 @@ RSpec.describe "Asset Show Charts", type: :feature, js: true do
   context "when a quick-select button is clicked" do
     it "updates the date inputs" do
       form = find("form.date-filter-form")
-      original_value = form.find("input[name='start_date']").value
+      original_value = form.find_field(name: "start_date").value
 
       first("button[data-action~='quick-select#select']").click
 
-      new_value = find("form.date-filter-form").find("input[name='start_date']").value
+      new_value = find("form.date-filter-form input[name='start_date']").value
       expect(new_value).not_to eq(original_value)
     end
   end

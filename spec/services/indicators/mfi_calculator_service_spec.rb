@@ -39,7 +39,7 @@ RSpec.describe Indicators::MfiCalculatorService do
         values = build_values(closes.map { |c| uniform_bar(c, 1000) })
         result = described_class.call(asset_values: values, period: 14).fetch(:value)
 
-        result.compact.each { |v| expect(v).to be_between(0, 100) }
+        expect(result.compact).to all(be_between(0, 100))
       end
 
       it "returns nil before period bars are available" do

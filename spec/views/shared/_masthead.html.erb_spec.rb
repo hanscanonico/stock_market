@@ -2,10 +2,10 @@
 
 require "rails_helper"
 
-RSpec.describe "shared/_masthead", type: :view do
+RSpec.describe "shared/_masthead" do
   include ActiveSupport::Testing::TimeHelpers
 
-  around { |example| travel_to(Date.new(2026, 11, 21)) { example.run } }
+  before { travel_to(Date.new(2026, 11, 21)) }
 
   it "shows the date and the wordmark" do
     render partial: "shared/masthead"

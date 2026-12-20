@@ -31,7 +31,8 @@ module Arena
       brief = DecisionBriefService.call(agent: @agent, as_of: @as_of)
       attributes = { input_payload: brief.payload }
       message = request(brief)
-      attributes.merge!(input_tokens: message.usage.input_tokens, output_tokens: message.usage.output_tokens)
+      attributes[:input_tokens] = message.usage.input_tokens
+      attributes[:output_tokens] = message.usage.output_tokens
       persist(status: "succeeded", **attributes, **parse(message, brief))
     rescue AnthropicClient::MissingApiKeyError, Anthropic::Errors::APIError, ReplyError, JSON::ParserError => e
       raise AccountUnavailableError, "#{e.class}: #{e.message}" if AnthropicClient.account_failure?(e)

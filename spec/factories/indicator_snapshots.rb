@@ -2,7 +2,7 @@
 
 FactoryBot.define do
   factory :indicator_snapshot do
-    association :asset, factory: :stock
+    asset factory: %i[stock]
     date { Date.current }
     kind { "sma" }
     period { 5 }

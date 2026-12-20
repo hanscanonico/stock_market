@@ -2,7 +2,7 @@
 
 FactoryBot.define do
   factory :asset_sync_attempt do
-    association :run, factory: :asset_sync_run
+    run factory: %i[asset_sync_run]
     sequence(:symbol) { |n| "SYM#{n}" }
     category { "stock" }
     status { "succeeded" }

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe DailyAssetUpdateJob, type: :job do
+RSpec.describe DailyAssetUpdateJob do
   describe "#perform" do
     let(:category) { nil }
     let(:only_synced) { false }

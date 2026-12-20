@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe EvaluateIndicatorAlertsJob, type: :job do
+RSpec.describe EvaluateIndicatorAlertsJob do
   let(:user) { create(:user, :pro) }
   let(:asset) { create(:stock) }
 
@@ -127,11 +127,7 @@ RSpec.describe EvaluateIndicatorAlertsJob, type: :job do
 
   describe "Sentry reporting" do
     before do
-      # sentry-rails' ActiveJob wrapper would call the unconfigured Sentry client once initialized? is stubbed.
-      # It also wraps the mail job deliver_later enqueues; RSpec can't stub it on ActiveJob::Base (prepended module).
-      [described_class, ActionMailer::MailDeliveryJob].each do |job_class|
-        allow_any_instance_of(job_class).to receive(:already_supported_by_sentry_integration?).and_return(true)
-      end
+      skip_sentry_job_wrapper(described_class, ActionMailer::MailDeliveryJob)
       allow(Sentry).to receive(:initialized?).and_return(true)
       allow(Sentry).to receive(:capture_exception)
       create_values(asset)

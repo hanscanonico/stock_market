@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Asset options selects", type: :request do
+RSpec.describe "Asset options selects" do
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple") }
   let!(:crypto) { create(:crypto, symbol: "BTC", name: "Bitcoin") }
 

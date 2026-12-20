@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Stock Detail View", type: :feature do
+RSpec.describe "Stock Detail View" do
   let(:stock) { create(:stock, name: "Apple Inc.", symbol: "AAPL") }
   let!(:stock_value1) { create(:stock_value, asset: stock, date: 3.days.ago, open: 100.0, high: 105.0, low: 95.0, close: 102.0) }
   let!(:stock_value2) { create(:stock_value, asset: stock, date: 2.days.ago, open: 102.0, high: 108.0, low: 100.0, close: 107.0) }
@@ -14,15 +14,15 @@ RSpec.describe "Stock Detail View", type: :feature do
     it "displays stock name and symbol" do
       visit instrument_path(stock)
 
-      expect(page).to have_content("Apple Inc.")
-      expect(page).to have_content("AAPL")
+      expect(page).to have_text("Apple Inc.")
+      expect(page).to have_text("AAPL")
     end
 
     it "displays data point count" do
       visit instrument_path(stock)
 
-      expect(page).to have_content("Data Points")
-      expect(page).to have_content("3")
+      expect(page).to have_text("Data Points")
+      expect(page).to have_text("3")
     end
 
     it "has back to stocks link" do
@@ -40,22 +40,22 @@ RSpec.describe "Stock Detail View", type: :feature do
     it "displays latest data card" do
       visit instrument_path(stock)
 
-      expect(page).to have_content("Latest Data")
-      expect(page).to have_content("Open:")
-      expect(page).to have_content("High:")
-      expect(page).to have_content("Low:")
-      expect(page).to have_content("Close:")
-      expect(page).to have_content("Volume:")
+      expect(page).to have_text("Latest Data")
+      expect(page).to have_text("Open:")
+      expect(page).to have_text("High:")
+      expect(page).to have_text("Low:")
+      expect(page).to have_text("Close:")
+      expect(page).to have_text("Volume:")
     end
 
     it "displays price statistics card" do
       visit instrument_path(stock)
 
-      expect(page).to have_content("Price Statistics")
-      expect(page).to have_content("First Price:")
-      expect(page).to have_content("Last Price:")
-      expect(page).to have_content("Change:")
-      expect(page).to have_content("% Change:")
+      expect(page).to have_text("Price Statistics")
+      expect(page).to have_text("First Price:")
+      expect(page).to have_text("Last Price:")
+      expect(page).to have_text("Change:")
+      expect(page).to have_text("% Change:")
     end
   end
 
@@ -72,7 +72,7 @@ RSpec.describe "Stock Detail View", type: :feature do
       login_as(free_user, scope: :user)
       visit instrument_path(stock)
 
-      expect(page).to have_content("Quick Select:")
+      expect(page).to have_text("Quick Select:")
       expect(page).to have_button("1M")
       expect(page).to have_button("3M")
       expect(page).to have_button("YTD")
@@ -82,7 +82,7 @@ RSpec.describe "Stock Detail View", type: :feature do
     it "filters data by date range" do
       visit instrument_path(stock, start_date: 2.days.ago.to_date, end_date: 1.day.ago.to_date)
 
-      expect(page).to have_content("2")
+      expect(page).to have_text("2")
     end
   end
 
@@ -116,7 +116,7 @@ RSpec.describe "Stock Detail View", type: :feature do
     context "when no FX pairs are available" do
       it "does not display the currency selector" do
         visit instrument_path(stock)
-        expect(page).not_to have_field("display_currency")
+        expect(page).to have_no_field("display_currency")
       end
     end
   end
@@ -139,17 +139,17 @@ RSpec.describe "Stock Detail View", type: :feature do
       it "displays comparison stats" do
         visit instrument_path(stock, compare_with: comparison_stock.symbol)
 
-        expect(page).to have_content("Comparison:")
-        expect(page).to have_content("AAPL")
-        expect(page).to have_content("MSFT")
+        expect(page).to have_text("Comparison:")
+        expect(page).to have_text("AAPL")
+        expect(page).to have_text("MSFT")
       end
     end
 
     it "displays performance difference" do
       visit instrument_path(stock, compare_with: comparison_stock.symbol)
 
-      expect(page).to have_content("Performance Difference:")
-      expect(page).not_to have_content("Current Price Difference:")
+      expect(page).to have_text("Performance Difference:")
+      expect(page).to have_no_text("Current Price Difference:")
     end
   end
 end

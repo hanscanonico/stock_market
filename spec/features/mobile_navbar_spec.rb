@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Mobile navbar", type: :feature, js: true do
+RSpec.describe "Mobile navbar", :js do
   let(:nav_links) do
     %w[assets investment_simulation articles alerts screener alpha_arena].map { |key| I18n.t("nav.#{key}") }
   end

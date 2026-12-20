@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe SimulationTracking, type: :controller do
+RSpec.describe SimulationTracking do
   controller(ApplicationController) do
     include SimulationTracking
 
@@ -65,7 +65,7 @@ RSpec.describe SimulationTracking, type: :controller do
           }.to_json
 
           get :index
-          expect(controller.simulation_limit_reached?).to eq(false)
+          expect(controller.simulation_limit_reached?).to be(false)
         end
       end
 
@@ -77,7 +77,7 @@ RSpec.describe SimulationTracking, type: :controller do
           }.to_json
 
           get :index
-          expect(controller.simulation_limit_reached?).to eq(true)
+          expect(controller.simulation_limit_reached?).to be(true)
         end
       end
 
@@ -89,14 +89,14 @@ RSpec.describe SimulationTracking, type: :controller do
           }.to_json
 
           get :index
-          expect(controller.simulation_limit_reached?).to eq(true)
+          expect(controller.simulation_limit_reached?).to be(true)
         end
       end
 
       context "when count is 0" do
         it "returns false" do
           get :index
-          expect(controller.simulation_limit_reached?).to eq(false)
+          expect(controller.simulation_limit_reached?).to be(false)
         end
       end
     end

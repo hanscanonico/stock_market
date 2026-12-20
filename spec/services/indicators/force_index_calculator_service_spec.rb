@@ -21,7 +21,7 @@ RSpec.describe Indicators::ForceIndexCalculatorService do
 
     context "with enough data for one EMA period" do
       it "returns non-nil values after warmup" do
-        data = 20.times.map { |i| { close: 100.0 + i, volume: 1_000_000 } }
+        data = Array.new(20) { |i| { close: 100.0 + i, volume: 1_000_000 } }
         values = build_values(data)
 
         result = described_class.call(asset_values: values, period: 13).fetch(:value)

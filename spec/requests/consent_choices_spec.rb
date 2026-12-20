@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Consent choices", type: :request do
+RSpec.describe "Consent choices" do
   def counted
     sign_in create(:user, role: "admin")
     get admin_consent_choices_path

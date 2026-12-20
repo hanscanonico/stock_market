@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Assets::Index, type: :model do
+RSpec.describe Assets::Index do
   it_behaves_like "an asset subclass", :index, "index"
 
   describe ".table_name" do

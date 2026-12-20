@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "IndicatorAlerts", type: :request do
+RSpec.describe "IndicatorAlerts" do
   let(:user) { create(:user, :pro) }
 
   describe "PATCH /indicator_alerts/:id/toggle" do

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Asset Show Category Filter", type: :feature, js: true do
+RSpec.describe "Asset Show Category Filter", :js do
   let!(:stock1) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
   let!(:stock2) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.") }
   let!(:crypto1) { create(:crypto, symbol: "BTC", name: "Bitcoin") }
@@ -47,22 +47,22 @@ RSpec.describe "Asset Show Category Filter", type: :feature, js: true do
       visit_stock_show
 
       click_button "Stocks"
-      expect(page).to have_selector("select.compare-select option", text: "Microsoft Corp.")
-      expect(page).not_to have_selector("select.compare-select option", text: "Bitcoin")
-      expect(page).not_to have_selector("select.compare-select option", text: "Ethereum")
-      expect(page).not_to have_selector("select.compare-select option", text: "S&P 500")
+      expect(page).to have_css("select.compare-select option", text: "Microsoft Corp.")
+      expect(page).to have_no_css("select.compare-select option", text: "Bitcoin")
+      expect(page).to have_no_css("select.compare-select option", text: "Ethereum")
+      expect(page).to have_no_css("select.compare-select option", text: "S&P 500")
 
       click_button "Crypto"
-      expect(page).to have_selector("select.compare-select option", text: "Bitcoin")
-      expect(page).to have_selector("select.compare-select option", text: "Ethereum")
-      expect(page).not_to have_selector("select.compare-select option", text: "Microsoft Corp.")
-      expect(page).not_to have_selector("select.compare-select option", text: "S&P 500")
+      expect(page).to have_css("select.compare-select option", text: "Bitcoin")
+      expect(page).to have_css("select.compare-select option", text: "Ethereum")
+      expect(page).to have_no_css("select.compare-select option", text: "Microsoft Corp.")
+      expect(page).to have_no_css("select.compare-select option", text: "S&P 500")
 
       within(".category-pills") { click_button "All" }
-      expect(page).to have_selector("select.compare-select option", text: "Microsoft Corp.")
-      expect(page).to have_selector("select.compare-select option", text: "Bitcoin")
-      expect(page).to have_selector("select.compare-select option", text: "Ethereum")
-      expect(page).to have_selector("select.compare-select option", text: "S&P 500")
+      expect(page).to have_css("select.compare-select option", text: "Microsoft Corp.")
+      expect(page).to have_css("select.compare-select option", text: "Bitcoin")
+      expect(page).to have_css("select.compare-select option", text: "Ethereum")
+      expect(page).to have_css("select.compare-select option", text: "S&P 500")
     end
   end
 
@@ -75,14 +75,14 @@ RSpec.describe "Asset Show Category Filter", type: :feature, js: true do
 
         within(".category-pills") do
           expect(page).to have_css("button.category-pill-active", text: "Stocks")
-          expect(page).not_to have_css("button.category-pill-active", text: "All")
+          expect(page).to have_no_css("button.category-pill-active", text: "All")
         end
 
         click_button "Crypto"
 
         within(".category-pills") do
           expect(page).to have_css("button.category-pill-active", text: "Crypto")
-          expect(page).not_to have_css("button.category-pill-active", text: "Stocks")
+          expect(page).to have_no_css("button.category-pill-active", text: "Stocks")
         end
       end
     end
@@ -96,13 +96,13 @@ RSpec.describe "Asset Show Category Filter", type: :feature, js: true do
       find(".ts-dropdown .option", text: "Microsoft Corp.").click
 
       click_button "Stocks"
-      expect(page).to have_selector("select.compare-select option", text: "Microsoft Corp.")
-      expect(page).not_to have_selector("select.compare-select option", text: "Bitcoin")
+      expect(page).to have_css("select.compare-select option", text: "Microsoft Corp.")
+      expect(page).to have_no_css("select.compare-select option", text: "Bitcoin")
       expect(find("select.compare-select").value).to eq("MSFT")
 
       click_button "Crypto"
-      expect(page).to have_selector("select.compare-select option", text: "Bitcoin")
-      expect(page).not_to have_selector("select.compare-select option", text: "Microsoft Corp.")
+      expect(page).to have_css("select.compare-select option", text: "Bitcoin")
+      expect(page).to have_no_css("select.compare-select option", text: "Microsoft Corp.")
       expect(find("select.compare-select").value).to eq("")
     end
   end

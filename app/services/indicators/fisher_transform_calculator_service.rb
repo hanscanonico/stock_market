@@ -25,7 +25,7 @@ module Indicators
 
       hl2_series = all_values.map { |v| (v.high.to_f + v.low.to_f) / 2.0 }
       fisher_all = compute_fisher(hl2_series)
-      @asset_values.size.times.map { |i| fisher_all[i + offset] }
+      Array.new(@asset_values.size) { |i| fisher_all[i + offset] }
     end
 
     def compute_fisher(hl2)

@@ -159,15 +159,15 @@ RSpec.describe Currencies::ConverterService do
   end
 
   describe "N+1 queries" do
-    def assert_no_asset_reverse_lookups(&block)
+    def assert_no_asset_reverse_lookups(&)
       reverse_lookups = []
       subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, payload|
-        if payload[:sql].match?(/SELECT "assets"\.\* FROM "assets" WHERE "assets"\."assetable_id"/)
+        if payload[:sql].include?('SELECT "assets".* FROM "assets" WHERE "assets"."assetable_id"')
           reverse_lookups << payload[:sql]
         end
       end
       begin
-        block.call
+        yield
       ensure
         ActiveSupport::Notifications.unsubscribe(subscriber)
       end

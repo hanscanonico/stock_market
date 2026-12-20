@@ -6,7 +6,7 @@ RSpec.describe Indicators::RsiCalculatorService do
   describe ".call" do
     def build_values(closes)
       closes.map.with_index do |close, i|
-        instance_double("Assets::Value", close: close, date: i.days.ago.to_date)
+        instance_double(Assets::Value, close: close, date: i.days.ago.to_date)
       end
     end
 
@@ -39,9 +39,7 @@ RSpec.describe Indicators::RsiCalculatorService do
         values = build_values(closes)
         result = described_class.call(asset_values: values, period: 14).fetch(:value)
 
-        result.compact.each do |rsi|
-          expect(rsi).to be_between(0, 100)
-        end
+        expect(result.compact).to all(be_between(0, 100))
       end
     end
 

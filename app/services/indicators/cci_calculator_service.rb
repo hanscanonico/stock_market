@@ -25,7 +25,7 @@ module Indicators
       return Array.new(@asset_values.size) if all_values.size < @period
 
       cci_all = compute_cci(all_values)
-      @asset_values.size.times.map { |i| cci_all[i + offset] }
+      Array.new(@asset_values.size) { |i| cci_all[i + offset] }
     end
 
     def compute_cci(values)

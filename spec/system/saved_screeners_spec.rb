@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Saved Screeners", type: :system, js: true do
+RSpec.describe "Saved Screeners", :js do
   let(:user) { create(:user, :pro) }
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
 
@@ -44,7 +44,7 @@ RSpec.describe "Saved Screeners", type: :system, js: true do
       expect(page).to have_css(".badge-warning", text: /#{I18n.t('saved_screeners.daily_email_badge')}/i)
       click_button I18n.t("saved_screeners.actions.disable_email")
       expect(page).to have_button(I18n.t("saved_screeners.actions.enable_email"))
-      expect(page).not_to have_css(".badge-warning", text: /#{I18n.t('saved_screeners.daily_email_badge')}/i)
+      expect(page).to have_no_css(".badge-warning", text: /#{I18n.t('saved_screeners.daily_email_badge')}/i)
 
       click_button I18n.t("saved_screeners.actions.pause")
       expect(page).to have_css(".badge-info")

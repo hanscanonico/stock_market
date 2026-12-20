@@ -80,11 +80,11 @@ RSpec.describe Investments::SimulationPage do
   end
 
   describe "a successful simulation" do
-    let(:stock) { create(:stock, symbol: "WIN") }
-
     subject(:page) do
       build_page(asset_symbol: stock.symbol, amount: "100", start_date: 2.months.ago.to_date.to_s)
     end
+
+    let(:stock) { create(:stock, symbol: "WIN") }
 
     before do
       create(:stock_value, asset: stock, date: 2.months.ago, close: 100.0)

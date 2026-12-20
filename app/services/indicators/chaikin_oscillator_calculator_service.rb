@@ -34,7 +34,7 @@ module Indicators
         f - s
       end
 
-      @asset_values.size.times.map { |i| osc_all[i + offset] }
+      Array.new(@asset_values.size) { |i| osc_all[i + offset] }
     end
 
     def compute_adl(values)

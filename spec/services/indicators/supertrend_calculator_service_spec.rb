@@ -6,7 +6,7 @@ RSpec.describe Indicators::SupertrendCalculatorService do
   describe ".call" do
     def build_values(data)
       data.map do |row|
-        instance_double("AssetValue",
+        instance_double(Assets::Value,
                         high: row[:high].to_f,
                         low: row[:low].to_f,
                         close: row[:close].to_f)

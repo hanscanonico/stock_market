@@ -6,7 +6,7 @@ RSpec.describe Indicators::ChoppinessIndexCalculatorService do
   describe ".call" do
     def build_values(highs, lows, closes)
       highs.zip(lows, closes).map.with_index do |(h, l, c), i|
-        instance_double("AssetValue", high: h, low: l, close: c, date: i.days.ago.to_date)
+        instance_double(Assets::Value, high: h, low: l, close: c, date: i.days.ago.to_date)
       end
     end
 
@@ -48,9 +48,7 @@ RSpec.describe Indicators::ChoppinessIndexCalculatorService do
         values = build_values(highs, lows, closes)
         result = described_class.call(asset_values: values, period: 14).fetch(:value)
 
-        result.compact.each do |chop|
-          expect(chop).to be_between(0, 100)
-        end
+        expect(result.compact).to all(be_between(0, 100))
       end
     end
   end

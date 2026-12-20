@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Investment Amount Quick Select", type: :feature, js: true do
+RSpec.describe "Investment Amount Quick Select", :js do
   let(:stock) { create(:stock, name: "Test Stock", symbol: "TST") }
 
   before do
@@ -14,11 +14,11 @@ RSpec.describe "Investment Amount Quick Select", type: :feature, js: true do
     it "renders presets, custom input, and container with no amount active by default", :aggregate_failures do
       visit investment_simulations_path
 
-      expect(page).to have_content("$100")
-      expect(page).to have_content("$200")
-      expect(page).to have_content("$500")
-      expect(page).to have_content("$1000")
-      expect(page).to have_content("Custom:")
+      expect(page).to have_text("$100")
+      expect(page).to have_text("$200")
+      expect(page).to have_text("$500")
+      expect(page).to have_text("$1000")
+      expect(page).to have_text("Custom:")
 
       expect(page).to have_css("button.amount-btn", count: 4)
       expect(page).to have_field("amount", type: "number")
@@ -37,7 +37,7 @@ RSpec.describe "Investment Amount Quick Select", type: :feature, js: true do
 
         expect(page).to have_css("button.amount-btn.active", count: 1)
         active_button = find("button.amount-btn.active")
-        expect(active_button).to have_content("$200")
+        expect(active_button).to have_text("$200")
       end
     end
 
@@ -48,7 +48,7 @@ RSpec.describe "Investment Amount Quick Select", type: :feature, js: true do
         all("button.amount-btn").each do |btn|
           expect(btn[:class]).not_to include("active")
         end
-        expect(find("input[name='amount'][type='number']").value).to eq("150.0")
+        expect(page).to have_field(name: "amount", type: "number", with: "150.0")
       end
     end
   end
@@ -57,19 +57,19 @@ RSpec.describe "Investment Amount Quick Select", type: :feature, js: true do
     it "submits form successfully with $100 amount" do
       visit investment_simulations_path(amount: 100, asset_symbol: stock.symbol, start_date: 2.months.ago.to_date.to_s)
 
-      expect(page).to have_content("Simulation Results")
+      expect(page).to have_text("Simulation Results")
     end
 
     it "submits form successfully with $500 amount" do
       visit investment_simulations_path(amount: 500, asset_symbol: stock.symbol, start_date: 2.months.ago.to_date.to_s)
 
-      expect(page).to have_content("Simulation Results")
+      expect(page).to have_text("Simulation Results")
     end
 
     it "submits form successfully with $1000 amount" do
       visit investment_simulations_path(amount: 1000, asset_symbol: stock.symbol, start_date: 2.months.ago.to_date.to_s)
 
-      expect(page).to have_content("Simulation Results")
+      expect(page).to have_text("Simulation Results")
     end
   end
 
@@ -81,7 +81,7 @@ RSpec.describe "Investment Amount Quick Select", type: :feature, js: true do
         start_date: 2.months.ago.to_date.to_s
       )
 
-      expect(page).to have_content("Simulation Results")
+      expect(page).to have_text("Simulation Results")
     end
   end
 end

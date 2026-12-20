@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Guides on instrument pages", type: :system do
+RSpec.describe "Guides on instrument pages" do
   before { driven_by(:rack_test) }
 
   def instrument_with_a_bar(symbol, name)

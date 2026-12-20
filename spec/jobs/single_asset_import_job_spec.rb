@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe SingleAssetImportJob, type: :job do
+RSpec.describe SingleAssetImportJob do
   describe "#perform" do
     let(:symbol) { "AAPL" }
     let(:name) { "Apple Inc." }

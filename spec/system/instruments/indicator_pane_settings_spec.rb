@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Indicator pane settings", type: :system, js: true do
+RSpec.describe "Indicator pane settings", :js do
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
   let(:user) { create(:user, confirmed_at: Time.current) }
 

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe ScreenerUsage, type: :model do
+RSpec.describe ScreenerUsage do
   let(:user) { create(:user) }
   let(:fingerprint) { "abc123" }
 

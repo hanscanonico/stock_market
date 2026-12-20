@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Cookie consent", type: :system, js: true do
+RSpec.describe "Cookie consent", :js do
   fake_posthog = <<~JS
     export default { init() {}, identify() {}, capture() {} }
   JS

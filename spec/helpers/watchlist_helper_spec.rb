@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe WatchlistHelper, type: :helper do
+RSpec.describe WatchlistHelper do
   describe "#watchlist_frame_id" do
     context "with an Asset record" do
       it "uses the Asset id" do

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe AssetsController, type: :controller do
+RSpec.describe AssetsController do
   describe "GET #indicator" do
     render_views
 

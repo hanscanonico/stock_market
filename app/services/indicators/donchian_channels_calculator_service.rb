@@ -24,7 +24,7 @@ module Indicators
       offset   = @warmup_values.length
       return nil_result if all_data.size < @period
 
-      @asset_values.size.times.map do |i|
+      Array.new(@asset_values.size) do |i|
         full_i = i + offset
         next nil if full_i < @period - 1
 

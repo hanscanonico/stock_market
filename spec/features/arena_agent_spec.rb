@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Arena agent detail page", type: :feature do
+RSpec.describe "Arena agent detail page" do
   let!(:agent) { create(:arena_agent, name: "Momentum Rider", slug: "momentum-rider", horizon: "week") }
   let!(:stock) { create(:stock, symbol: "FEAT", name: "Feature Corp", currency: "USD") }
 
@@ -15,11 +15,11 @@ RSpec.describe "Arena agent detail page", type: :feature do
   it "shows the agent name, round metadata, and open positions" do
     visit alpha_arena_agent_path("momentum-rider")
 
-    expect(page).to have_content("Momentum Rider")
-    expect(page).to have_content("FEAT")
-    expect(page).to have_content("Feature Corp")
-    expect(page).to have_content(I18n.t("arena.agent.quantity"))
-    expect(page).to have_content(I18n.t("arena.agent.fees"))
+    expect(page).to have_text("Momentum Rider")
+    expect(page).to have_text("FEAT")
+    expect(page).to have_text("Feature Corp")
+    expect(page).to have_text(I18n.t("arena.agent.quantity"))
+    expect(page).to have_text(I18n.t("arena.agent.fees"))
     expect(page).to have_css("td.font-mono", text: "10")
   end
 
@@ -41,7 +41,7 @@ RSpec.describe "Arena agent detail page", type: :feature do
 
     it "shows the empty state message" do
       visit alpha_arena_agent_path("idle-bot")
-      expect(page).to have_content(I18n.t("arena.empty"))
+      expect(page).to have_text(I18n.t("arena.empty"))
     end
   end
 end

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe StripeWebhookJob, type: :job do
+RSpec.describe StripeWebhookJob do
   let(:handled_events) do
     %w[
       checkout.session.completed

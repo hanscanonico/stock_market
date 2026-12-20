@@ -30,7 +30,7 @@ module Indicators
       atr_res = AtrCalculatorService.call(asset_values: all_values, period: @atr_period, warmup_values: [])
       atr_all = atr_res[:value]
 
-      @asset_values.size.times.map do |i|
+      Array.new(@asset_values.size) do |i|
         full_i = i + offset
         ema = ema_all[full_i]
         atr = atr_all[full_i]

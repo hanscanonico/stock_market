@@ -26,7 +26,7 @@ module Indicators
       ema_series = compute_ema(hl_ranges, @smooth)
       cv_all     = compute_cv(ema_series)
 
-      @asset_values.size.times.map { |i| cv_all[i + offset] }
+      Array.new(@asset_values.size) { |i| cv_all[i + offset] }
     end
 
     def compute_ema(data, period)

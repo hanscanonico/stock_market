@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Asset Screener", type: :feature, js: true do
+RSpec.describe "Asset Screener", :js do
   let(:pro_user) { create(:user, :pro) }
   let(:free_user) { create(:user) }
   let!(:stock_a) { create(:stock) }
@@ -27,9 +27,9 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
     end
 
     it "shows the screener form without a free scan counter", :aggregate_failures do
-      expect(page).to have_selector("select[name='indicator_kind']")
+      expect(page).to have_css("select[name='indicator_kind']")
       expect(page).to have_button(I18n.t("screener.form.scan"))
-      expect(page).not_to have_content("free scan")
+      expect(page).to have_no_text("free scan")
     end
 
     describe "running a scan" do
@@ -42,8 +42,8 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
 
       it "shows results only for assets above the threshold", :aggregate_failures do
         within "#screener_results" do
-          expect(page).to have_content(stock_a.symbol)
-          expect(page).not_to have_content(stock_b.symbol)
+          expect(page).to have_text(stock_a.symbol)
+          expect(page).to have_no_text(stock_b.symbol)
         end
       end
 
@@ -66,8 +66,8 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
 
       it "matches by the chosen output", :aggregate_failures do
         within "#screener_results" do
-          expect(page).to have_content(stock_a.symbol)
-          expect(page).not_to have_content(stock_b.symbol)
+          expect(page).to have_text(stock_a.symbol)
+          expect(page).to have_no_text(stock_b.symbol)
         end
       end
     end
@@ -92,14 +92,14 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
 
     it "shows the price formatted in the asset currency" do
       within "#screener_results" do
-        expect(page).to have_content("€123.46")
+        expect(page).to have_text("€123.46")
       end
     end
 
     it "shows the display name and a category-coloured badge", :aggregate_failures do
       within "#screener_results" do
-        expect(page).to have_content("Renamed EUR Co")
-        expect(page).to have_no_content("Original EUR Co")
+        expect(page).to have_text("Renamed EUR Co")
+        expect(page).to have_no_text("Original EUR Co")
         expect(page).to have_css("td .badge.badge-stock")
       end
     end
@@ -112,9 +112,9 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
     end
 
     it "shows the screener form with the remaining scans counter", :aggregate_failures do
-      expect(page).to have_selector("select[name='indicator_kind']")
+      expect(page).to have_css("select[name='indicator_kind']")
       expect(page).to have_button(I18n.t("screener.form.scan"))
-      expect(page).to have_content(I18n.t("screener.scans_remaining", count: 5))
+      expect(page).to have_text(I18n.t("screener.scans_remaining", count: 5))
     end
 
     describe "when the daily limit is reached" do
@@ -125,7 +125,7 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
 
       it "disables the scan button and shows zero scans remaining", :aggregate_failures do
         expect(page).to have_button(I18n.t("screener.form.scan"), disabled: true)
-        expect(page).to have_content(I18n.t("screener.scans_remaining", count: 0))
+        expect(page).to have_text(I18n.t("screener.scans_remaining", count: 0))
       end
     end
   end
@@ -134,8 +134,8 @@ RSpec.describe "Asset Screener", type: :feature, js: true do
     before { visit screeners_path }
 
     it "shows the signup CTA instead of the screener form", :aggregate_failures do
-      expect(page).to have_content(I18n.t("gates.screener_signup"))
-      expect(page).not_to have_selector("select[name='indicator_kind']")
+      expect(page).to have_text(I18n.t("gates.screener_signup"))
+      expect(page).to have_no_css("select[name='indicator_kind']")
     end
   end
 end

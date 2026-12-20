@@ -2,14 +2,14 @@
 
 require "rails_helper"
 
-RSpec.describe "Locale", type: :system do
+RSpec.describe "Locale" do
   before { driven_by(:rack_test) }
 
   describe "guest user" do
     it "has no locale buttons in the navbar" do
       visit root_path
-      expect(page).not_to have_button("EN")
-      expect(page).not_to have_button("FR")
+      expect(page).to have_no_button("EN")
+      expect(page).to have_no_button("FR")
     end
 
     it "uses browser Accept-Language header" do
@@ -61,6 +61,7 @@ RSpec.describe "Locale", type: :system do
 
   describe "signed-in user" do
     let(:user) { create(:user) }
+
     before { login_as(user, scope: :user) }
 
     it "shows locale buttons on account settings page" do
@@ -71,7 +72,7 @@ RSpec.describe "Locale", type: :system do
 
     it "has no locale buttons in the navbar" do
       visit root_path
-      expect(page).not_to have_css(".navbar-locale")
+      expect(page).to have_no_css(".navbar-locale")
     end
 
     it "switches locale to French" do

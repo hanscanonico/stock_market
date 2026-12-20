@@ -2,8 +2,8 @@
 
 FactoryBot.define do
   factory :arena_trade, class: "Arena::Trade" do
-    association :round, factory: :arena_round
-    association :asset, factory: :stock
+    round factory: %i[arena_round]
+    asset factory: %i[stock]
     side { "buy" }
     shares { 100 }
     price { 50 }

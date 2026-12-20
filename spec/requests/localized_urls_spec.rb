@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Localized French URLs", type: :request do
+RSpec.describe "Localized French URLs" do
   let!(:stock) { create(:stock, symbol: "EXAS", name: "Exact Sciences Corp.") }
   let(:html) { Nokogiri::HTML(response.body) }
 

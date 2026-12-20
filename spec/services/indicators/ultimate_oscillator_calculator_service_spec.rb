@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe Indicators::UltimateOscillatorCalculatorService do
   def build_values(rows)
-    rows.map { |h, l, c| instance_double("AssetValue", high: h.to_f, low: l.to_f, close: c.to_f) }
+    rows.map { |h, l, c| instance_double(Assets::Value, high: h.to_f, low: l.to_f, close: c.to_f) }
   end
 
   describe ".call" do

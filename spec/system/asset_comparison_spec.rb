@@ -2,15 +2,9 @@
 
 require "rails_helper"
 
-RSpec.describe "Asset Comparison", type: :system do
+RSpec.describe "Asset Comparison" do
   before do
     driven_by(:rack_test)
-  end
-
-  let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
-  let!(:comparison_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.", currency: "USD") }
-
-  before do
     create(:stock_value, asset: stock, date: 3.days.ago.to_date, close: 150.0, open: 149.0, high: 151.0, low: 148.0)
     create(:stock_value, asset: stock, date: 2.days.ago.to_date, close: 155.0, open: 154.0, high: 156.0, low: 153.0)
     create(:stock_value, asset: stock, date: 1.day.ago.to_date, close: 160.0, open: 159.0, high: 161.0, low: 158.0)
@@ -18,6 +12,9 @@ RSpec.describe "Asset Comparison", type: :system do
     create(:stock_value, asset: comparison_stock, date: 2.days.ago.to_date, close: 310.0, open: 309.0, high: 311.0, low: 308.0)
     create(:stock_value, asset: comparison_stock, date: 1.day.ago.to_date, close: 320.0, open: 319.0, high: 321.0, low: 318.0)
   end
+
+  let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
+  let!(:comparison_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.", currency: "USD") }
 
   describe "comparison card" do
     let(:free_user) { create(:user, confirmed_at: Time.current) }
@@ -29,7 +26,7 @@ RSpec.describe "Asset Comparison", type: :system do
         visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
 
         within("#comparison_card") do
-          expect(page).not_to have_text(I18n.t("assets.show.comparison.price_difference"))
+          expect(page).to have_no_text(I18n.t("assets.show.comparison.price_difference"))
         end
       end
     end
@@ -61,7 +58,7 @@ RSpec.describe "Asset Comparison", type: :system do
       it "hides the currency selector" do
         visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
 
-        expect(page).not_to have_select(:display_currency)
+        expect(page).to have_no_select(:display_currency)
       end
     end
 

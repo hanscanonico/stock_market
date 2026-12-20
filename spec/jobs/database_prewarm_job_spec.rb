@@ -28,7 +28,7 @@ RSpec.describe DatabasePrewarmJob do
 
       value_queries = queries.grep(/asset_values/)
       expect(value_queries).not_to be_empty
-      expect(value_queries).to all(match(/count\(\*\), sum\(close\)/))
+      expect(value_queries).to all(include("count(*), sum(close)"))
     end
 
     it "scans assets without selecting whole rows" do

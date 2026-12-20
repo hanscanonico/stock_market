@@ -16,7 +16,7 @@ RSpec.describe Arena::Trade do
   end
 
   it "requires the core ledger fields" do
-    trade = Arena::Trade.new
+    trade = described_class.new
 
     expect(trade).not_to be_valid
     expect(trade.errors.attribute_names).to include(:side, :shares, :price, :fee, :cash_delta, :executed_on)

@@ -15,7 +15,7 @@ RSpec.describe Assets::ShowPage do
 
   describe "presenter attributes" do
     it "returns an Assets::ShowPage instance" do
-      expect(build).to be_a(Assets::ShowPage)
+      expect(build).to be_a(described_class)
     end
 
     it "exposes asset" do
@@ -34,7 +34,7 @@ RSpec.describe Assets::ShowPage do
       presenter = build
       counts = []
       subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, payload|
-        counts << payload[:sql] if payload[:sql].match?(/SELECT COUNT\(\*\) FROM "asset_values"/)
+        counts << payload[:sql] if payload[:sql].include?('SELECT COUNT(*) FROM "asset_values"')
       end
       begin
         presenter.data_points_count

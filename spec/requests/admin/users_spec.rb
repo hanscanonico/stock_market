@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Admin::Users", type: :request do
+RSpec.describe "Admin::Users" do
   let(:admin) { create(:user, role: "admin") }
   let!(:target) { create(:user, email: "throwaway@example.com") }
 

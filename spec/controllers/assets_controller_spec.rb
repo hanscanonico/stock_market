@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe AssetsController, type: :controller do
+RSpec.describe AssetsController do
   describe "GET #index" do
     it "returns http success" do
       get :index
@@ -28,41 +28,34 @@ RSpec.describe AssetsController, type: :controller do
       expect(assigns(:pagy).count).to eq(3)
     end
 
+    it "pages 25 assets at a time by default" do
+      get :index
+
+      expect(assigns(:pagy).limit).to eq(25)
+    end
+
     it "paginates results" do
-      create_list(:stock, 30)
+      create_list(:stock, 3)
 
-      get :index, params: { page: 1 }
+      get :index, params: { page: 1, items: 2 }
 
-      expect(assigns(:assets).count).to eq(25)
+      expect(assigns(:assets).count).to eq(2)
       expect(assigns(:pagy).page).to eq(1)
       expect(assigns(:pagy).pages).to eq(2)
     end
 
     it "respects page parameter" do
-      create_list(:stock, 30)
+      create_list(:stock, 3)
 
-      get :index, params: { page: 2 }
+      get :index, params: { page: 2, items: 2 }
 
-      expect(assigns(:assets).count).to eq(5)
+      expect(assigns(:assets).count).to eq(1)
       expect(assigns(:pagy).page).to eq(2)
     end
 
-    it "respects items parameter for page size" do
-      create_list(:stock, 60)
-
-      get :index, params: { items: 50 }
-
-      expect(assigns(:assets).count).to eq(50)
-      expect(assigns(:pagy).limit).to eq(50)
-      expect(assigns(:pagy).pages).to eq(2)
-    end
-
     it "limits items parameter to max_items" do
-      create_list(:stock, 150)
-
       get :index, params: { items: 200 }
 
-      expect(assigns(:assets).count).to eq(100) # max_items is 100
       expect(assigns(:pagy).limit).to eq(100)
     end
 
@@ -182,6 +175,7 @@ RSpec.describe AssetsController, type: :controller do
         expect(response).to have_http_status(:success)
       end
     end
+
     context "with an already-canonical path" do
       it "does not redirect" do
         get :show, params: { symbol: fx_stock.symbol }

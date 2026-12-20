@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Asset AI descriptions", type: :system do
+RSpec.describe "Asset AI descriptions" do
   let(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
 
   before do

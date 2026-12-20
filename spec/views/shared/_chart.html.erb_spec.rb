@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "shared/_chart", type: :view do
+RSpec.describe "shared/_chart" do
   let(:chart_data) { { labels: [], datasets: [] } }
   let(:chart_options) { {} }
 
@@ -28,7 +28,7 @@ RSpec.describe "shared/_chart", type: :view do
     render partial: "shared/chart", locals: { chart_data: chart_data, chart_options: chart_options }
 
     expect(rendered).to have_css("[data-stock-chart-data-value='#{chart_data.to_json}']")
-    expect(rendered).not_to have_css("[data-stock-chart-target='status']")
+    expect(rendered).to have_no_css("[data-stock-chart-target='status']")
   end
 
   context "with a chart_url" do
@@ -38,7 +38,7 @@ RSpec.describe "shared/_chart", type: :view do
 
     it "points the controller at the url instead of inlining a series", :aggregate_failures do
       expect(rendered).to have_css("[data-stock-chart-url-value='/instruments/AAPL/chart']")
-      expect(rendered).not_to have_css("[data-stock-chart-data-value]")
+      expect(rendered).to have_no_css("[data-stock-chart-data-value]")
     end
 
     it "renders a loading status" do
@@ -50,7 +50,7 @@ RSpec.describe "shared/_chart", type: :view do
     it "does not render pane chrome" do
       render partial: "shared/chart", locals: { chart_data: chart_data, chart_options: chart_options }
 
-      expect(rendered).not_to have_css(".pane-chrome")
+      expect(rendered).to have_no_css(".pane-chrome")
     end
   end
 end

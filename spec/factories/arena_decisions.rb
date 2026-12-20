@@ -2,7 +2,7 @@
 
 FactoryBot.define do
   factory :arena_decision, class: "Arena::Decision" do
-    association :agent, factory: :arena_agent, strategy_key: "claude_opus"
+    agent factory: %i[arena_agent], strategy_key: "claude_opus"
     as_of { Date.current }
     model { "claude-opus-5-5" }
     status { "succeeded" }

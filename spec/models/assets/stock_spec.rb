@@ -1,0 +1,112 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Assets::Stock do
+  describe "associations" do
+    it "has one asset as assetable" do
+      stock = create(:assets_stock)
+      asset = create(:asset, assetable: stock)
+      expect(stock.asset).to eq(asset)
+    end
+  end
+
+  describe ".category_name" do
+    it "returns 'stock'" do
+      expect(described_class.category_name).to eq("stock")
+    end
+  end
+
+  describe "via the Asset model" do
+    describe "scopes" do
+      describe ".recently_synced" do
+        let!(:old_stock) { create(:stock, last_synced_at: 2.days.ago) }
+        let!(:recent_stock) { create(:stock, last_synced_at: 1.hour.ago) }
+        let!(:never_synced) { create(:stock, last_synced_at: nil) }
+
+        it "orders by last_synced_at descending" do
+          synced = Asset.recently_synced.where.not(last_synced_at: nil)
+          expect(synced.first).to eq(recent_stock)
+          expect(synced.second).to eq(old_stock)
+        end
+      end
+
+      describe ".search" do
+        let!(:apple_stock)     { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
+        let!(:microsoft_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.") }
+
+        it "searches by symbol (case insensitive)" do
+          expect(Asset.search("aapl")).to include(apple_stock)
+          expect(Asset.search("aapl")).not_to include(microsoft_stock)
+        end
+
+        it "searches by name (case insensitive)" do
+          expect(Asset.search("apple")).to include(apple_stock)
+          expect(Asset.search("microsoft")).to include(microsoft_stock)
+        end
+
+        it "returns partial matches" do
+          expect(Asset.search("app")).to include(apple_stock)
+          expect(Asset.search("micro")).to include(microsoft_stock)
+        end
+
+        context "when no match" do
+          it "returns empty" do
+            expect(Asset.search("xyz123")).to be_empty
+          end
+        end
+      end
+    end
+
+    describe "#latest_asset_value" do
+      let(:stock) { create(:stock) }
+
+      context "when stock has no values" do
+        it "returns nil" do
+          expect(stock.latest_asset_value).to be_nil
+        end
+      end
+
+      context "when stock has values" do
+        let!(:old_value) { create(:stock_value, asset: stock, date: 1.week.ago) }
+        let!(:new_value) { create(:stock_value, asset: stock, date: 1.day.ago) }
+
+        it "returns the most recent stock value" do
+          expect(stock.latest_asset_value).to eq(new_value)
+        end
+      end
+    end
+
+    describe "#processed_name" do
+      context "when custom_name is set" do
+        let(:stock) { create(:stock, name: "Apple Inc.", custom_name: "Apple") }
+
+        it "returns custom_name" do
+          expect(stock.processed_name).to eq("Apple")
+        end
+      end
+
+      context "when custom_name is nil" do
+        let(:stock) { create(:stock, name: "Apple Inc.", custom_name: nil) }
+
+        it "returns name" do
+          expect(stock.processed_name).to eq("Apple Inc.")
+        end
+      end
+
+      context "when custom_name is blank" do
+        let(:stock) { create(:stock, name: "Apple Inc.", custom_name: "") }
+
+        it "returns name" do
+          expect(stock.processed_name).to eq("Apple Inc.")
+        end
+      end
+    end
+
+    describe "validations" do
+      it { expect(build(:stock)).to validate_presence_of(:symbol) }
+      it { expect(build(:stock)).to validate_presence_of(:name) }
+      it { expect(build(:stock)).to validate_uniqueness_of(:symbol) }
+    end
+  end
+end

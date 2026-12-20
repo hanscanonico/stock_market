@@ -22,7 +22,7 @@ module Indicators
 
       return Array.new(@asset_values.size) if all_data.size < @period
 
-      @asset_values.size.times.map { |i| williams_r_at(all_data, i + offset) }
+      Array.new(@asset_values.size) { |i| williams_r_at(all_data, i + offset) }
     end
 
     def williams_r_at(all_data, full_i)

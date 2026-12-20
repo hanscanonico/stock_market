@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe WatchlistItem, type: :model do
+RSpec.describe WatchlistItem do
   describe "associations" do
     it { is_expected.to belong_to(:user) }
     it { is_expected.to belong_to(:asset).without_validating_presence }

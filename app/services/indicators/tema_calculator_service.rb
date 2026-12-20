@@ -28,7 +28,7 @@ module Indicators
       ema2 = compute_ema_series(ema1)
       ema3 = compute_ema_series(ema2)
 
-      actual_closes.size.times.map { |idx| combine(ema1, ema2, ema3, idx + offset) }
+      Array.new(actual_closes.size) { |idx| combine(ema1, ema2, ema3, idx + offset) }
     end
 
     def combine(ema1, ema2, ema3, idx)

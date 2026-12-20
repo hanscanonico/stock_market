@@ -23,7 +23,7 @@ module Indicators
       return @asset_values.map { nil } if all_values.size < @period
 
       chop_all = compute_choppiness(all_values)
-      @asset_values.size.times.map { |i| chop_all[i + offset] }
+      Array.new(@asset_values.size) { |i| chop_all[i + offset] }
     end
 
     def compute_choppiness(values)
