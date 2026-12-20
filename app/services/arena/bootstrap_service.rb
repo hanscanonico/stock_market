@@ -21,7 +21,6 @@ module Arena
         agent.name = "#{entry.label} (#{horizon.titleize})"
         agent.strategy_key = strategy_key.to_s
         agent.horizon = horizon
-        agent.config = entry.universe_category ? { "universe_category" => entry.universe_category } : {}
         agent.active = true
         agent.public = true
       end

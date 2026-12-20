@@ -20,16 +20,6 @@ RSpec.describe Arena::BootstrapService do
     expect { described_class.call }.not_to change(Arena::Agent, :count)
   end
 
-  it "stamps the strategy's universe_category into config for niche strategies" do
-    described_class.call
-
-    goldbug = Arena::Agent.find_by(strategy_key: "goldbug", horizon: "week")
-    expect(goldbug.config).to eq("universe_category" => "commodity")
-
-    crypto_degen = Arena::Agent.find_by(strategy_key: "crypto_degen", horizon: "week")
-    expect(crypto_degen.config).to eq("universe_category" => "crypto")
-  end
-
   it "creates the Claude house agents on every horizon with the model in their name" do
     described_class.call
 
@@ -39,10 +29,9 @@ RSpec.describe Arena::BootstrapService do
     expect(claude.find_by(slug: "claude-opus-two-months").strategy.model).to eq("claude-opus-5-5")
   end
 
-  it "leaves config empty for strategies without a universe restriction" do
+  it "saves no config, so house agents read their registry defaults live" do
     described_class.call
 
-    momentum = Arena::Agent.find_by(strategy_key: "momentum_5d", horizon: "week")
-    expect(momentum.config).to eq({})
+    expect(Arena::Agent.distinct.pluck(:config)).to eq([{}])
   end
 end

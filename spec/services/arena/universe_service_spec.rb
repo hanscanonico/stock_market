@@ -95,9 +95,9 @@ RSpec.describe Arena::UniverseService do
     end
   end
 
-  context "with a category-narrowed agent (e.g. goldbug-style config)" do
+  context "with a strategy whose registry entry narrows the universe" do
     it "still applies the freshness filter within the narrowed category" do
-      narrowed_agent = create(:arena_agent, config: { "universe_category" => "commodity" })
+      narrowed_agent = create(:arena_agent, strategy_key: "goldbug")
       fresh_commodity = create(:asset, symbol: "GOLD", assetable: build(:assets_commodity))
       create(:stock_value, asset: fresh_commodity, date: today - 1)
       create(:stock_value, asset: fresh_commodity, date: today)

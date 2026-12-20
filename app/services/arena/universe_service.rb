@@ -18,7 +18,7 @@ module Arena
 
     # Every asset the agent may ever trade; .call narrows it to as_of, Arena::Replay::Market with .tradeable?.
     def self.candidates(agent)
-      category = agent.config["universe_category"] || agent.config[:universe_category]
+      category = StrategyRegistry.fetch(agent.strategy_key).universe_category
       scope = Asset.where(asset_values_count: 2..) # cheap counter-cache bound on the two-bar rule
                    .where.not(symbol: Asset.symbols_with_fate)
       scope = category.present? ? scope.by_type(category) : scope.where(assetable_type: tradeable_types)

@@ -12,7 +12,7 @@ module Arena
       end
 
       def score(values_by_asset, as_of)
-        salt = @config.fetch(:seed_salt, "monkey")
+        salt = @config.fetch(:seed_salt)
 
         scored = values_by_asset.filter_map do |asset, values|
           next if values.empty?

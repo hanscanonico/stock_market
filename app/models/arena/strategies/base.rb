@@ -11,7 +11,7 @@ module Arena
       end
 
       def top_n
-        @config.fetch(:top_n, 5)
+        @config.fetch(:top_n)
       end
 
       # Trailing rows per asset that #score reads; fewer than the full window only where the ranking cannot change.

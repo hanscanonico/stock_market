@@ -33,7 +33,7 @@ module Arena
       private
 
       def lookback
-        @config.fetch(:lookback, 30)
+        @config.fetch(:lookback)
       end
     end
   end
