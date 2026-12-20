@@ -42,11 +42,7 @@ module Arena
 
     def form_params
       params.permit(:name, :strategy_key, :horizon, :public, :frictionless,
-                    config: config_keys)
-    end
-
-    def config_keys
-      Arena::StrategyRegistry::REGISTRY.values.flat_map { |entry| entry.params.keys }.uniq
+                    config: Arena::StrategyRegistry.param_keys)
     end
   end
 end

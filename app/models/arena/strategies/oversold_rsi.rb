@@ -6,8 +6,8 @@ module Arena
     # Keeps the full window: Wilder smoothing carries its warmup, so a shorter one would change rankings.
     class OversoldRsi < Base
       def score(values_by_asset, _as_of)
-        period = @config.fetch(:rsi_period, 14)
-        max_rsi = @config.fetch(:max_rsi, 35)
+        period = @config.fetch(:rsi_period)
+        max_rsi = @config.fetch(:max_rsi)
 
         scored = values_by_asset.filter_map do |asset, values|
           next if values.size < period + 5

@@ -28,7 +28,7 @@ module Arena
       private
 
       def period
-        @config.fetch(:bb_period, 20)
+        @config.fetch(:bb_period)
       end
     end
   end

@@ -35,15 +35,13 @@ module Arena
     private
 
     def prefill_params
-      params.permit(:agent, :strategy_key, :horizon, :starts_on, :ends_on, :frictionless, config: config_keys)
+      params.permit(:agent, :strategy_key, :horizon, :starts_on, :ends_on, :frictionless,
+                    config: Arena::StrategyRegistry.param_keys)
     end
 
     def form_params
-      params.permit(:strategy_key, :horizon, :starts_on, :ends_on, :frictionless, config: config_keys)
-    end
-
-    def config_keys
-      Arena::StrategyRegistry::REGISTRY.values.flat_map { |entry| entry.params.keys }.uniq
+      params.permit(:strategy_key, :horizon, :starts_on, :ends_on, :frictionless,
+                    config: Arena::StrategyRegistry.param_keys)
     end
   end
 end

@@ -120,8 +120,8 @@ RSpec.describe Arena::ReplayService do
       create(:arena_agent, strategy_key: "all_weather", horizon: "year", config: { "top_n" => 3 }),
       create(:arena_agent, strategy_key: "bollinger_breakout", horizon: "week", config: { "top_n" => 2 }),
       create(:arena_agent, strategy_key: "market_baseline", horizon: "month", config: { "top_n" => 4 }),
-      create(:arena_agent, strategy_key: "goldbug", horizon: "week", config: { "universe_category" => "commodity" }),
-      create(:arena_agent, strategy_key: "crypto_degen", horizon: "week", config: { "universe_category" => "crypto" })
+      create(:arena_agent, strategy_key: "goldbug", horizon: "week"),
+      create(:arena_agent, strategy_key: "crypto_degen", horizon: "week")
     ]
     advance_live(agents)
     runs = replay_each(agents)
