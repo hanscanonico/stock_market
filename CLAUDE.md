@@ -7,6 +7,7 @@
 - Single spec: `bundle exec rspec spec/path/to_spec.rb:42`
 - Linting: `bundle exec rubocop -A`
 - Security scan: `bundle exec brakeman`
+- Translations: `bundle exec i18n-tasks missing` (every key in `en` and `fr`)
 
 ## Standards & Conventions
 - **Ruby Version**: 4.0.10

@@ -48,6 +48,10 @@ jobs:
         if: ${{ !cancelled() && steps.ruby.outcome == 'success' }}
         run: bin/erb_lint --lint-all --cache --cache-dir tmp/lint-cache/erb_lint
 
+      - name: Every locale has every key
+        if: ${{ !cancelled() && steps.ruby.outcome == 'success' }}
+        run: bundle exec i18n-tasks missing
+
       - name: Scan for common Rails security vulnerabilities using static analysis
         if: ${{ !cancelled() && steps.ruby.outcome == 'success' }}
         run: bin/brakeman --no-pager
