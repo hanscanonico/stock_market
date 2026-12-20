@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe SingleAssetUpdateJob do
+RSpec.describe AssetSyncJob do
   describe "#perform" do
     let(:symbol) { "AAPL" }
     let(:name) { "Apple Inc." }
@@ -38,9 +38,18 @@ RSpec.describe SingleAssetUpdateJob do
         )
       end
 
-      it "does not broadcast an error toast" do
+      it "shows no toast" do
         described_class.perform_now(symbol, name, category)
         expect(Turbo::StreamsChannel).not_to have_received(:broadcast_append_to)
+      end
+
+      context "with an admin asking to be told" do
+        it "announces the import in a success toast" do
+          described_class.perform_now(symbol, name, category, "en", announce: true)
+          expect(Turbo::StreamsChannel).to have_received(:broadcast_append_to).with(
+            "assets", hash_including(target: "toast_container", locals: hash_including(type: "success"))
+          )
+        end
       end
 
       it "records a succeeded attempt against its run and completes it" do
@@ -136,6 +145,11 @@ RSpec.describe SingleAssetUpdateJob do
         it "emits no asset-data-updated event" do
           perform_with_retries
           expect(OutboxEvent.where(event_type: OutboxEvent::ASSET_DATA_UPDATED)).to be_empty
+        end
+
+        it "leaves no asset behind" do
+          perform_with_retries
+          expect(Asset.find_by(symbol: symbol)).to be_nil
         end
 
         context "with an asset we already sync" do

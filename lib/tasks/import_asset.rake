@@ -174,13 +174,16 @@ namespace :data do
   def sync_asset(symbol, name, description, category, price_source: Assets::SyncService.price_source,
                  history: :reread)
     category ||= Asset.determine_category(symbol)
-    asset = Assets::SyncService.call(symbol: symbol, name: name, category: category, description: description,
-                                     price_source: price_source, history: history)
-    Assets::RecordSyncSuccessService.call(asset)
-    puts "✅ Import completed!"
-  rescue StandardError => e
-    Assets::RecordSyncFailureService.call(symbol, category, e)
-    puts "❌ Error during import: #{e.message}"
-    exit 1
+    outcome = { symbol: symbol, name: name, category: category, price_source: price_source }
+    begin
+      asset = Assets::SyncService.call(symbol: symbol, name: name, category: category, description: description,
+                                       price_source: price_source, history: history)
+      Assets::SyncOutcomeService.call(**outcome, asset: asset)
+      puts "✅ Import completed!"
+    rescue StandardError => e
+      Assets::SyncOutcomeService.call(**outcome, error: e)
+      puts "❌ Error during import: #{e.message}"
+      exit 1
+    end
   end
 end

@@ -41,7 +41,7 @@ class MyService
 end
 ```
 
-**Naming**: Every service class must end in `Service` (e.g. `Assets::BulkSyncService`, `Indicators::ChartDatasetsService`). Enforced by the custom `Rails/ServiceClassSuffix` RuboCop cop. Concerns in `app/services/concerns/` are exempt. Plain Ruby domain objects (value objects, config structs) belong in `app/models/`, not `app/services/`.
+**Naming**: Every service class must end in `Service` (e.g. `Assets::SyncService`, `Indicators::ChartDatasetsService`). Enforced by the custom `Rails/ServiceClassSuffix` RuboCop cop. Concerns in `app/services/concerns/` are exempt. Plain Ruby domain objects (value objects, config structs) belong in `app/models/`, not `app/services/`.
 
 ### Presenter Pattern
 Use a **presenter** (view model) when a controller action needs to assemble a lot of read-side data for its view — params + current user's abilities in, a single object the view reads from out. Presenters orchestrate services and queries but **perform no writes or side effects**; that distinction is what separates them from services.

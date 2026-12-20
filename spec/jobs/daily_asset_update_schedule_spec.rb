@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "rails_helper"
+require "fugit"
 
 # A wrong argument shape in config/recurring.yml fails silently in production. SolidQueue passes a trailing
 # hash as kwargs (RecurringTask#arguments_with_kwargs), so each entry is one hash matching #perform.
@@ -77,7 +78,7 @@ RSpec.describe "Daily asset update schedule" do
       category = options[:args].first[:category]
 
       expect { DailyAssetUpdateJob.perform_now(**options[:args].first) }
-        .to have_enqueued_job(SingleAssetUpdateJob)
+        .to have_enqueued_job(AssetSyncJob)
         .with("SYM-#{category}", category.titleize, category, "fr", run_id: kind_of(Integer), history: :reread)
         .exactly(1).times
     end

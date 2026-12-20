@@ -231,6 +231,12 @@ RSpec.describe "data:import_asset" do
 
           expect_recorded_success
         end
+
+        it "names the file as the attempt's price source" do
+          run_import
+
+          expect(attempt.price_source).to eq("csv")
+        end
       end
 
       context "with rows that are all already imported" do

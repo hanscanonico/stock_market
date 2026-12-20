@@ -315,10 +315,10 @@ RSpec.describe Admin::AssetsController do
     end
 
     describe "POST #sync_single" do
-      it "queues SingleAssetImportJob with correct parameters" do
+      it "queues an announced AssetSyncJob for the symbol" do
         expect do
           post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }, format: :json
-        end.to have_enqueued_job(SingleAssetImportJob).with("AAPL", "Apple Inc.", "stock", anything)
+        end.to have_enqueued_job(AssetSyncJob).with("AAPL", "Apple Inc.", "stock", anything, announce: true)
       end
 
       it "returns JSON response with status" do

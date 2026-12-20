@@ -7,7 +7,7 @@ RSpec.describe QueueLagWatchdogJob do
 
   def enqueue(queue, waiting:, **attributes)
     travel_to(waiting.ago) do
-      SolidQueue::Job.create!(queue_name: queue, class_name: "SingleAssetUpdateJob", **attributes)
+      SolidQueue::Job.create!(queue_name: queue, class_name: "AssetSyncJob", **attributes)
     end
   end
 

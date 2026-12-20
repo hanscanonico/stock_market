@@ -51,8 +51,9 @@ module Admin
 
       return respond_with_missing_params unless symbol && name && category
 
-      SingleAssetImportJob.perform_later(symbol, name, category, I18n.locale.to_s)
-      symbol_data = { symbol: symbol, name: name, category: category, synced: false, loading: true }
+      AssetSyncJob.perform_later(symbol, name, category, I18n.locale.to_s, announce: true)
+      symbol_data = Admin::AssetRow.symbol_data(symbol: symbol, name: name, category: category, asset: nil)
+                                   .merge(loading: true)
       respond_with_sync_single(symbol, symbol_data)
     end
 
