@@ -261,18 +261,14 @@ RSpec.describe Assets::ComparisonStatsService do
         it "only compares dates where both stocks have data" do
           result = calculator.call
 
-          # Should only use dates 10 days ago, 5 days ago, and today
-          # Main: 100 -> 120 (20% increase)
           expect(result[:main][:first_price]).to eq(100.0)
           expect(result[:main][:last_price]).to eq(120.0)
           expect(result[:main][:percent_change]).to eq(20.0)
 
-          # Comparison: 200 -> 220 (10% increase)
           expect(result[:comparison][:first_price]).to eq(200.0)
           expect(result[:comparison][:last_price]).to eq(220.0)
           expect(result[:comparison][:percent_change]).to eq(10.0)
 
-          # Difference: 20% - 10% = 10%
           expect(result[:difference][:performance]).to eq(10.0)
         end
       end

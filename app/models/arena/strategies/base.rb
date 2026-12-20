@@ -19,7 +19,6 @@ module Arena
         RecentWindowService::DEFAULT_ROWS
       end
 
-      # @return [Array<Hash{asset:, score:}>] sorted best-first
       def score(_values_by_asset, _as_of)
         raise NotImplementedError
       end

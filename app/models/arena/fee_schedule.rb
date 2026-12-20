@@ -28,7 +28,6 @@ module Arena
       SCHEDULE.fetch(category.to_s, DEFAULT)
     end
 
-    # Shares acquired for +cash+ at +close+, net of commission + slippage.
     def self.buy(cash:, close:, fees:)
       cash = cash.to_d
       eff = close.to_d * (1 + (fees.slippage_bps / BPS))
@@ -36,7 +35,6 @@ module Arena
       Buy.new(shares: shares, cost: cash, fee: cash - (shares * close.to_d))
     end
 
-    # Cash proceeds from selling +shares+ at +close+, net of commission + slippage.
     def self.sell(shares:, close:, fees:)
       shares = shares.to_d
       eff = close.to_d * (1 - (fees.slippage_bps / BPS))

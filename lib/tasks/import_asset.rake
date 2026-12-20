@@ -29,7 +29,6 @@ COMPANY_SYMBOLS = {
 namespace :data do
   desc "Import asset data - unified task for all import scenarios"
   task import_asset: :environment do
-    # Parse environment variables
     company_name = ENV.fetch("COMPANY", nil)
     symbol = ENV.fetch("SYMBOL", nil)
     name = ENV.fetch("NAME", nil)
@@ -39,9 +38,7 @@ namespace :data do
     mode = ENV.fetch("MODE", "auto") # auto, full, incremental, csv
     dry_run = ENV.fetch("DRY_RUN", "false").downcase == "true"
 
-    # Determine import mode and validate parameters
     if company_name
-      # Mode 1: Company name (auto-detect symbol and mode)
       puts "=== Automatic Company Import: #{company_name} ==="
       symbol = find_stock_symbol(company_name)
       unless symbol
@@ -53,7 +50,6 @@ namespace :data do
       name ||= company_name
       mode = determine_import_mode(symbol)
     elsif csv_file
-      # Mode 2: CSV file import
       unless symbol && name
         puts "❌ CSV_FILE requires SYMBOL and NAME parameters"
         puts "Usage: CSV_FILE=file.csv SYMBOL=symbol NAME='Asset Name' rails data:import_asset"
@@ -61,19 +57,15 @@ namespace :data do
       end
       mode = "csv"
     elsif symbol
-      # Mode 3: Direct symbol import
       name ||= symbol
       mode = determine_import_mode(symbol)
     else
-      # Show usage
       show_usage
       exit 1
     end
 
-    # Set defaults
     description ||= "#{name} (#{symbol})"
 
-    # Show dry run preview
     if dry_run
       detected_category = category || Asset.determine_category(symbol)
       puts "🔍 DRY RUN MODE - Preview only"
@@ -106,7 +98,6 @@ namespace :data do
       exit 0
     end
 
-    # Execute import based on mode
     case mode
     when "full", "incremental"
       puts(mode == "full" ? "🆕 New asset - downloading all historical data..." : "🔄 Fetching latest data...")

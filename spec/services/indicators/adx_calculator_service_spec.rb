@@ -80,7 +80,6 @@ RSpec.describe Indicators::AdxCalculatorService do
       end
 
       it "returns high +DI and low -DI for a consistently trending up market" do
-        # Highs always rising, lows always rising → strong uptrend
         closes = (1..40).map { |i| 100.0 + i }
         highs  = (1..40).map { |i| 103.0 + i }
         lows   = (1..40).map { |i| 97.0 + i }

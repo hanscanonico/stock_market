@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 module Arena
-  # Maps a strategy_key + an agent's config to a configured strategy instance.
   module StrategyRegistry
     # +params+ ({ key => { min:, max:, default: } }) drives both the creation form and config validation.
     # +universe_category+ is fixed per strategy, not user-tunable, and stamped into the config at creation.

@@ -91,8 +91,8 @@ export default class extends Controller {
     }
   }
 
-  // Populates the output select. For single-output indicators the wrapper div
-  // stays hidden but the select still submits its value (hidden div ≠ disabled).
+  // For single-output indicators the wrapper div stays hidden but the select
+  // still submits its value (hidden div ≠ disabled).
   #populateOutputs(config, select, field, savedValue = "") {
     const outputs = config?.outputs || []
     field.hidden = outputs.length <= 1

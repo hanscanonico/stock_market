@@ -128,7 +128,6 @@ RSpec.describe "Investment Simulation Category Filter", :js do
         click_button "Stocks"
       end
 
-      # Wait for Turbo Frame to update
       expect(page).to have_css("select[name='asset_symbol'] option", text: "Apple Inc.")
       expect(page).to have_no_css("select[name='asset_symbol'] option", text: "Bitcoin")
 

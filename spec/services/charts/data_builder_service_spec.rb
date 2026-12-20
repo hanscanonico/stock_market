@@ -144,7 +144,7 @@ RSpec.describe Charts::DataBuilderService do
 
       context "with a zero first price" do
         it "returns all nil values" do
-          # Bypass DB to test normalize_to_percent with zero — use a struct-like object
+          # Bypass DB to test normalize_to_percent with zero
           zero_value = Struct.new(:date, :close).new(3.days.ago.to_date, 0.0)
           nonzero_value = Struct.new(:date, :close).new(2.days.ago.to_date, 10.0)
           comparison_value1 = Struct.new(:date, :close).new(3.days.ago.to_date, 100.0)

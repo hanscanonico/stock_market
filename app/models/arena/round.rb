@@ -21,8 +21,6 @@ module Arena
     validates :horizon, :started_on, :starting_cash, :status, presence: true
     validates :ends_on, presence: true, unless: -> { horizon == Arena::Agent::CONTINUOUS }
 
-    # Ranks the settled rounds of one shared-calendar cohort (same horizon +
-    # window) by return, writing rank 1..N.
     def self.rank_cohort!(horizon:, started_on:)
       where(horizon: horizon, started_on: started_on, status: "settled")
         .order(return_pct: :desc)

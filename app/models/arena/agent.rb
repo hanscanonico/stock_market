@@ -4,9 +4,9 @@ module Arena
   # Private user agents run in "continuous" mode: one rolling round that rebalances daily and never settles.
   class Agent < ApplicationRecord
     HORIZONS = %w[week two_weeks three_weeks month two_months year].freeze # competitive (leaderboard) horizons
-    CONTINUOUS = "continuous"                        # private sandbox mode (no settlement)
+    CONTINUOUS = "continuous" # private sandbox mode (no settlement)
     ALL_HORIZONS = (HORIZONS + [CONTINUOUS]).freeze
-    AGENT_LIMIT = 10                                 # max agents per user
+    AGENT_LIMIT = 10
 
     belongs_to :user, optional: true
     has_many :rounds, class_name: "Arena::Round", foreign_key: :arena_agent_id,

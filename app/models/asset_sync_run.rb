@@ -25,7 +25,6 @@ class AssetSyncRun < ApplicationRecord
   def self.start!(source:, category:, only_synced:, total_count:)
     create!(
       source: source, category: category, only_synced: only_synced, total_count: total_count,
-      # An empty run has nothing to wait for — mark it done immediately.
       status: total_count.zero? ? "completed" : "running",
       finished_at: total_count.zero? ? Time.current : nil
     )

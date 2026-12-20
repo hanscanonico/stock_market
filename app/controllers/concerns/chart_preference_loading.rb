@@ -22,7 +22,6 @@ module ChartPreferenceLoading
       config = IndicatorConfig::REGISTRY[e["kind"].to_sym]
       config ? { config: config, saved_params: e.fetch("params", {}) } : nil
     end
-    # Merge any URL-param-activated indicators not already in the preference
     url_extras = url_param_based_entries.reject do |url_e|
       saved.any? { |s| s[:config].kind == url_e[:config].kind }
     end

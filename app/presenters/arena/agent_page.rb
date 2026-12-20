@@ -42,7 +42,6 @@ module Arena
       end
     end
 
-    # Every executed trade in the current round, newest first.
     def transactions
       return [] unless @round
 

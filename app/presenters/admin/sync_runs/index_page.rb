@@ -28,8 +28,6 @@ module Admin
         @stale_asset_count ||= stale_scope.count
       end
 
-      # Derived-projection health: how many indicator snapshots exist, through
-      # what date, and how much of the outbox is still waiting to be projected.
       def snapshot_count
         @snapshot_count ||= IndicatorSnapshot.count
       end

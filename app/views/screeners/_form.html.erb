@@ -21,7 +21,6 @@
                compare_kind: screener.criteria.compare_kind
              } %>
 
-  <%# Category %>
   <div class="mb-4">
     <%= f.label :category, t("screener.form.category"), class: "form-label" %>
     <%= f.select :category,
@@ -31,7 +30,6 @@
                  class: "form-select" %>
   </div>
 
-  <%# Sort %>
   <div class="mb-6">
     <%= f.label :sort, t("screener.form.sort"), class: "form-label" %>
     <%= f.select :sort,
