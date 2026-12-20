@@ -7,6 +7,7 @@ RSpec.describe "Static page titles" do
     ["/about", "en"] => "About | VantageLedger",
     ["/privacy", "en"] => "Privacy policy | VantageLedger",
     ["/support", "en"] => "Support | VantageLedger",
+    ["/fr/support", "fr"] => "Support | VantageLedger",
     ["/about", "fr"] => "À propos | VantageLedger",
     ["/privacy", "fr"] => "Politique de confidentialité | VantageLedger"
   }.each do |(path, language), title|
