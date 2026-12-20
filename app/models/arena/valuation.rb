@@ -6,7 +6,8 @@ module Arena
     Mark = Data.define(:position, :quote) do
       def usd_price = quote.usd_close || position.entry_usd_price
       def usd_value = usd_price ? position.shares * usd_price : 0.to_d
-      def carried? = !quote.trusted?
+      # a frozen close is the newest price, not a carry
+      def carried? = !quote.tradeable?("sell")
       def at_entry_price? = quote.usd_close.nil?
 
       def unrealized_pnl

@@ -29,8 +29,8 @@ strategy favours a flat price, so it picked them.
   reached the exit yet.
 - **A frozen bar can't be bought.** A newest bar whose close equals the previous bar's close, with
   zero volume or the same volume, gets the reason `frozen_price`. Buys refuse it. Sells may fill at
-  its close, which is the last real price. Valuation carries it like any quote with a reason, so the
-  agent page says "Priced as of" that bar's date.
+  its close, which is the last real price. Valuation uses that close as the day's price, not as a
+  carry: the agent page adds no "Priced as of" note, and settlement doesn't report it.
 
 ## Consequences
 
