@@ -8,8 +8,8 @@ RSpec.describe Indicators::StochasticCalculatorService do
       closes.each_with_index.map do |close, i|
         high = highs ? highs[i] : close + 1
         low  = lows  ? lows[i]  : close - 1
-        instance_double("Assets::Value", close: close, high: high, low: low,
-                                         date: (closes.size - i).days.ago.to_date)
+        instance_double(Assets::Value, close: close, high: high, low: low,
+                                       date: (closes.size - i).days.ago.to_date)
       end
     end
 
@@ -57,13 +57,13 @@ RSpec.describe Indicators::StochasticCalculatorService do
       it "keeps %K values in the [0, 100] range" do
         result = described_class.call(asset_values: values, period: 14)
 
-        result[:k].compact.each { |v| expect(v).to be_between(0, 100) }
+        expect(result[:k].compact).to all(be_between(0, 100))
       end
 
       it "keeps %D values in the [0, 100] range" do
         result = described_class.call(asset_values: values, period: 14)
 
-        result[:d].compact.each { |v| expect(v).to be_between(0, 100) }
+        expect(result[:d].compact).to all(be_between(0, 100))
       end
     end
 
@@ -77,8 +77,8 @@ RSpec.describe Indicators::StochasticCalculatorService do
 
         result = described_class.call(asset_values: values, period: 3)
 
-        result[:k].compact.each { |v| expect(v).to be_within(0.001).of(100.0) }
-        result[:d].compact.each { |v| expect(v).to be_within(0.001).of(100.0) }
+        expect(result[:k].compact).to all(be_within(0.001).of(100.0))
+        expect(result[:d].compact).to all(be_within(0.001).of(100.0))
       end
 
       it "returns %D = SMA of slow %K over 3 periods" do
@@ -106,7 +106,7 @@ RSpec.describe Indicators::StochasticCalculatorService do
 
           result = described_class.call(asset_values: values, period: 5)
 
-          result[:k].compact.each { |v| expect(v).to be_within(0.001).of(100.0) }
+          expect(result[:k].compact).to all(be_within(0.001).of(100.0))
         end
       end
 
@@ -119,7 +119,7 @@ RSpec.describe Indicators::StochasticCalculatorService do
 
           result = described_class.call(asset_values: values, period: 5)
 
-          result[:k].compact.each { |v| expect(v).to be_within(0.001).of(50.0) }
+          expect(result[:k].compact).to all(be_within(0.001).of(50.0))
         end
       end
     end

@@ -6,7 +6,7 @@ RSpec.describe Indicators::ChaikinVolatilityCalculatorService do
   describe ".call" do
     def build_values(bars)
       bars.map do |b|
-        instance_double("AssetValue", high: b[:h].to_f, low: b[:l].to_f)
+        instance_double(Assets::Value, high: b[:h].to_f, low: b[:l].to_f)
       end
     end
 

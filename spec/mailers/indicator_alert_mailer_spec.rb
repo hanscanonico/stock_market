@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe IndicatorAlertMailer, type: :mailer do
+RSpec.describe IndicatorAlertMailer do
   let(:user)  { create(:user, email: "trader@example.com") }
   let(:asset) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
   let(:alert) { create(:indicator_alert, user: user, asset: asset) }

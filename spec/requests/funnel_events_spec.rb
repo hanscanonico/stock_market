@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Funnel events", type: :request do
+RSpec.describe "Funnel events" do
   include ActiveJob::TestHelper
   include ActiveSupport::Testing::TimeHelpers
 

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Instrument chart data", type: :request do
+RSpec.describe "Instrument chart data" do
   let(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
   let(:comparison_asset) { create(:stock, symbol: "MSFT", name: "Microsoft Corporation", currency: "USD") }
   let(:dates) { [3.years.ago.to_date, 2.days.ago.to_date, 1.day.ago.to_date] }

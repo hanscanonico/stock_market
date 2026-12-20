@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe IndicatorAlert, type: :model do
+RSpec.describe IndicatorAlert do
   let(:user)  { create(:user) }
   let(:asset) { create(:stock) }
 

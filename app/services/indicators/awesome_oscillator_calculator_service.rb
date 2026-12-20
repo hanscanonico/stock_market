@@ -24,7 +24,7 @@ module Indicators
       return Array.new(@asset_values.size) if all_values.size < SLOW_PERIOD
 
       ao_all = compute_ao(all_values)
-      @asset_values.size.times.map { |i| ao_all[i + offset] }
+      Array.new(@asset_values.size) { |i| ao_all[i + offset] }
     end
 
     def compute_ao(values)

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe InvestmentSimulationsController, type: :controller do
+RSpec.describe InvestmentSimulationsController do
   describe "GET #index" do
     context "rate limiting for anonymous users" do
       let(:stock) { create(:stock) }
@@ -94,7 +94,7 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
 
           get :index
 
-          expect(assigns(:simulation_limit_reached)).to eq(false)
+          expect(assigns(:simulation_limit_reached)).to be(false)
         end
       end
 
@@ -107,7 +107,7 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
 
           get :index
 
-          expect(assigns(:simulation_limit_reached)).to eq(true)
+          expect(assigns(:simulation_limit_reached)).to be(true)
         end
       end
 
@@ -161,7 +161,7 @@ RSpec.describe InvestmentSimulationsController, type: :controller do
       it "assigns simulation_limit_reached as false" do
         get :index
 
-        expect(assigns(:simulation_limit_reached)).to eq(false)
+        expect(assigns(:simulation_limit_reached)).to be(false)
       end
     end
   end

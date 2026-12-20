@@ -68,7 +68,7 @@ RSpec.describe Arena::DailyJob do
 
       # sentry-rails' own ActiveJob wrapper calls the unconfigured real client; stub it so only the
       # app-level Sentry calls below are exercised.
-      allow_any_instance_of(described_class).to receive(:already_supported_by_sentry_integration?).and_return(true)
+      skip_sentry_job_wrapper(described_class)
       allow(Sentry).to receive(:initialized?).and_return(true)
       expect(Sentry).to receive(:capture_exception).with(
         instance_of(RuntimeError),
@@ -145,7 +145,7 @@ RSpec.describe Arena::DailyJob do
         agents = %w[claude_haiku claude_sonnet claude_opus].map { |key| create(:arena_agent, strategy_key: key) }
         error = Arena::ClaudeDecisionService::AccountUnavailableError.new("invalid x-api-key")
         allow(Arena::ClaudeDecisionService).to receive(:call).and_raise(error)
-        allow_any_instance_of(described_class).to receive(:already_supported_by_sentry_integration?).and_return(true)
+        skip_sentry_job_wrapper(described_class)
         allow(Sentry).to receive_messages(initialized?: true, capture_exception: nil)
 
         described_class.perform_now

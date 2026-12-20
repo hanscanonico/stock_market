@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Signup bot trap", type: :request do
+RSpec.describe "Signup bot trap" do
   include ActiveSupport::Testing::TimeHelpers
 
   let(:user_params) { { email: "new@example.com", password: "password123", password_confirmation: "password123" } }

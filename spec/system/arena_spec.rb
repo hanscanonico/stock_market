@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Alpha Arena", type: :system do
+RSpec.describe "Alpha Arena" do
   before { driven_by(:rack_test) }
 
   it "shows the Alpha Arena link in the navbar" do
@@ -20,25 +20,25 @@ RSpec.describe "Alpha Arena", type: :system do
 
     visit alpha_arena_path
 
-    expect(page).to have_content("Alpha Arena")
-    expect(page).to have_content("Mean Reverter (Week)")
+    expect(page).to have_text("Alpha Arena")
+    expect(page).to have_text("Mean Reverter (Week)")
   end
 
   it "says the results are hypothetical on the leaderboard" do
     visit alpha_arena_path
 
-    expect(page).to have_content("Hypothetical results: no real trades are placed")
+    expect(page).to have_text("Hypothetical results: no real trades are placed")
   end
 
   it "pitches the leaderboard as free, permanent and multi-asset with a monkey baseline" do
     visit alpha_arena_path
 
-    expect(page).to have_content("Free to watch")
-    expect(page).to have_content("never ends")
-    expect(page).to have_content("stocks, ETFs, indexes, crypto, currencies and commodities")
-    expect(page).to have_content("reasoning is public")
-    expect(page).to have_content("Random Monkey")
-    expect(page).to have_content("Nof1")
+    expect(page).to have_text("Free to watch")
+    expect(page).to have_text("never ends")
+    expect(page).to have_text("stocks, ETFs, indexes, crypto, currencies and commodities")
+    expect(page).to have_text("reasoning is public")
+    expect(page).to have_text("Random Monkey")
+    expect(page).to have_text("Nof1")
   end
 
   it "says the results are hypothetical on an agent page" do
@@ -46,7 +46,7 @@ RSpec.describe "Alpha Arena", type: :system do
 
     visit alpha_arena_agent_path(agent.slug)
 
-    expect(page).to have_content("Hypothetical results: no real trades are placed")
+    expect(page).to have_text("Hypothetical results: no real trades are placed")
   end
 
   it "discloses slippage and marks the benchmark on the leaderboard" do
@@ -55,9 +55,9 @@ RSpec.describe "Alpha Arena", type: :system do
     visit alpha_arena_path
 
     aggregate_failures do
-      expect(page).to have_content("Fees Paid counts commission plus slippage")
+      expect(page).to have_text("Fees Paid counts commission plus slippage")
       expect(page).to have_css("tr", text: /Mr\. Market\s*Benchmark/)
-      expect(page).to have_content("Mr. Market is the benchmark")
+      expect(page).to have_text("Mr. Market is the benchmark")
     end
   end
 
@@ -69,8 +69,8 @@ RSpec.describe "Alpha Arena", type: :system do
       visit alpha_arena_path
 
       aggregate_failures do
-        expect(page).to have_no_content("42.42%")
-        expect(page).to have_content("Avg Return appears once an agent has settled 5 rounds")
+        expect(page).to have_no_text("42.42%")
+        expect(page).to have_text("Avg Return appears once an agent has settled 5 rounds")
       end
     end
   end
@@ -85,10 +85,10 @@ RSpec.describe "Alpha Arena", type: :system do
 
     visit alpha_arena_agent_path(agent.slug)
 
-    expect(page).to have_content(I18n.t("arena.agent.transactions"))
+    expect(page).to have_text(I18n.t("arena.agent.transactions"))
     within("#transactions") do
-      expect(page).to have_content("ZZZ")
-      expect(page).to have_content(I18n.t("arena.agent.buy"))
+      expect(page).to have_text("ZZZ")
+      expect(page).to have_text(I18n.t("arena.agent.buy"))
     end
   end
 
@@ -102,8 +102,8 @@ RSpec.describe "Alpha Arena", type: :system do
     visit alpha_arena_agent_path(agent.slug)
 
     aggregate_failures do
-      expect(page).to have_content("Curated Name Inc.")
-      expect(page).to have_no_content("Raw Name Inc.")
+      expect(page).to have_text("Curated Name Inc.")
+      expect(page).to have_no_text("Raw Name Inc.")
     end
   end
 
@@ -121,8 +121,8 @@ RSpec.describe "Alpha Arena", type: :system do
       visit alpha_arena_agent_path(agent.slug)
 
       aggregate_failures do
-        expect(find("tr", text: "GONE")).to have_content("Priced as of November 02, 2026")
-        expect(find("tr", text: "FRESH")).to have_no_content("Priced as of")
+        expect(find("tr", text: "GONE")).to have_text("Priced as of November 02, 2026")
+        expect(find("tr", text: "FRESH")).to have_no_text("Priced as of")
       end
     end
   end
@@ -140,15 +140,15 @@ RSpec.describe "Alpha Arena", type: :system do
 
     row = find("tr", text: "USDCNY=X", match: :first)
     aggregate_failures do
-      expect(row).to have_content("CN¥6.80")
-      expect(row).to have_content("CN¥6.67")
-      expect(row).to have_content("$19.98")
-      expect(row).to have_content("$0.00")
-      expect(row).to have_no_content("$6.80")
+      expect(row).to have_text("CN¥6.80")
+      expect(row).to have_text("CN¥6.67")
+      expect(row).to have_text("$19.98")
+      expect(row).to have_text("$0.00")
+      expect(row).to have_no_text("$6.80")
       within("#transactions") do
-        expect(page).to have_content("CN¥6.80")
-        expect(page).to have_content("$19.98")
-        expect(page).to have_no_content("$6.80")
+        expect(page).to have_text("CN¥6.80")
+        expect(page).to have_text("$19.98")
+        expect(page).to have_no_text("$6.80")
       end
     end
   end
@@ -170,8 +170,8 @@ RSpec.describe "Alpha Arena", type: :system do
 
     aggregate_failures do
       expect(page).to have_css(".badge-info", text: "1 Week")
-      expect(page).to have_content("Week Agent")
-      expect(page).to have_no_content("Fortnight Agent")
+      expect(page).to have_text("Week Agent")
+      expect(page).to have_no_text("Fortnight Agent")
     end
   end
 
@@ -181,18 +181,18 @@ RSpec.describe "Alpha Arena", type: :system do
     visit alpha_arena_path
     click_link "2 Weeks"
 
-    expect(page).to have_content(I18n.t("arena.empty"))
-    expect(page).to have_no_content("Week Agent")
+    expect(page).to have_text(I18n.t("arena.empty"))
+    expect(page).to have_no_text("Week Agent")
   end
 
   it "swaps the leaderboard frame without a full reload", :js do
     create(:arena_agent, horizon: "week", name: "Week Agent")
 
     visit alpha_arena_path
-    expect(page).to have_content("Week Agent")
+    expect(page).to have_text("Week Agent")
     click_link "2 Weeks"
 
-    expect(page).to have_content(I18n.t("arena.empty"))
+    expect(page).to have_text(I18n.t("arena.empty"))
   end
 
   describe "Claude decision log" do
@@ -208,10 +208,10 @@ RSpec.describe "Alpha Arena", type: :system do
       visit alpha_arena_agent_path(agent.slug)
 
       within("#decision-log") do
-        expect(page).to have_content(I18n.t("arena.agent.decisions.title"))
+        expect(page).to have_text(I18n.t("arena.agent.decisions.title"))
         expect(page).to have_link("NVDA", href: instrument_path(symbol: "NVDA"))
-        expect(page).to have_content("Leads its peers.")
-        expect(page).to have_content("claude-opus-5-5")
+        expect(page).to have_text("Leads its peers.")
+        expect(page).to have_text("claude-opus-5-5")
         expect(page.text.index("Chasing semiconductor strength.")).to be < page.text.index("Older call.")
       end
     end
@@ -222,9 +222,9 @@ RSpec.describe "Alpha Arena", type: :system do
       visit alpha_arena_agent_path(agent.slug)
 
       within("#decision-log") do
-        expect(page).to have_content(I18n.t("arena.agent.decisions.status.failed"))
-        expect(page).to have_content(I18n.t("arena.agent.decisions.failed_note"))
-        expect(page).to have_no_content("overloaded")
+        expect(page).to have_text(I18n.t("arena.agent.decisions.status.failed"))
+        expect(page).to have_text(I18n.t("arena.agent.decisions.failed_note"))
+        expect(page).to have_no_text("overloaded")
       end
     end
 
@@ -233,8 +233,8 @@ RSpec.describe "Alpha Arena", type: :system do
 
       visit alpha_arena_agent_path(agent.slug)
 
-      expect(page).to have_content("Call 0.")
-      expect(page).to have_no_content("Call 11.")
+      expect(page).to have_text("Call 0.")
+      expect(page).to have_no_text("Call 11.")
     end
 
     it "is absent from a rule-based agent's page" do
@@ -243,7 +243,7 @@ RSpec.describe "Alpha Arena", type: :system do
       visit alpha_arena_agent_path(rules.slug)
 
       expect(page).to have_no_css("#decision-log")
-      expect(page).to have_no_content(I18n.t("arena.agent.decisions.title"))
+      expect(page).to have_no_text(I18n.t("arena.agent.decisions.title"))
     end
   end
 end

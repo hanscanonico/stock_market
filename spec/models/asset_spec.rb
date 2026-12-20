@@ -2,30 +2,30 @@
 
 require "rails_helper"
 
-RSpec.describe Asset, type: :model do
+RSpec.describe Asset do
   describe ".model_class_for_category" do
     it "maps known categories to the correct class" do
-      expect(Asset.model_class_for_category("stock")).to eq(Assets::Stock)
-      expect(Asset.model_class_for_category("crypto")).to eq(Assets::Crypto)
-      expect(Asset.model_class_for_category("index")).to eq(Assets::Index)
-      expect(Asset.model_class_for_category("foreign_exchange")).to eq(Assets::ForeignExchange)
-      expect(Asset.model_class_for_category("commodity")).to eq(Assets::Commodity)
-      expect(Asset.model_class_for_category("interest_rate")).to eq(Assets::InterestRate)
-      expect(Asset.model_class_for_category("etf")).to eq(Assets::Etf)
+      expect(described_class.model_class_for_category("stock")).to eq(Assets::Stock)
+      expect(described_class.model_class_for_category("crypto")).to eq(Assets::Crypto)
+      expect(described_class.model_class_for_category("index")).to eq(Assets::Index)
+      expect(described_class.model_class_for_category("foreign_exchange")).to eq(Assets::ForeignExchange)
+      expect(described_class.model_class_for_category("commodity")).to eq(Assets::Commodity)
+      expect(described_class.model_class_for_category("interest_rate")).to eq(Assets::InterestRate)
+      expect(described_class.model_class_for_category("etf")).to eq(Assets::Etf)
     end
 
     it "returns nil for unknown category" do
-      expect(Asset.model_class_for_category("unknown")).to be_nil
+      expect(described_class.model_class_for_category("unknown")).to be_nil
     end
   end
 
   describe ".categories" do
     it "returns every category name" do
-      expect(Asset.categories).to match_array(Asset::CATEGORIES)
+      expect(described_class.categories).to match_array(Asset::CATEGORIES)
     end
 
     it "gives every category at least one symbol of its own, so no category tab is empty" do
-      owned = Asset.all_defined_symbols.map { |entry| Asset.category_for_symbol(entry[:symbol]) }.uniq
+      owned = described_class.all_defined_symbols.map { |entry| described_class.category_for_symbol(entry[:symbol]) }.uniq
 
       expect(owned).to match_array(Asset::CATEGORIES)
     end
@@ -33,10 +33,7 @@ RSpec.describe Asset, type: :model do
 
   describe ".asset_classes" do
     it "returns one asset class per category" do
-      expect(Asset.asset_classes).to match_array(
-        [Assets::Stock, Assets::Crypto, Assets::Index, Assets::ForeignExchange,
-         Assets::Commodity, Assets::InterestRate, Assets::Etf]
-      )
+      expect(described_class.asset_classes).to contain_exactly(Assets::Stock, Assets::Crypto, Assets::Index, Assets::ForeignExchange, Assets::Commodity, Assets::InterestRate, Assets::Etf)
     end
   end
 
@@ -45,18 +42,18 @@ RSpec.describe Asset, type: :model do
     let!(:crypto) { create(:crypto, symbol: "BTC") }
 
     it "filters to the given category" do
-      expect(Asset.in_category("crypto")).to contain_exactly(crypto)
+      expect(described_class.in_category("crypto")).to contain_exactly(crypto)
     end
 
     context "with a nil category" do
       it "returns every asset" do
-        expect(Asset.in_category(nil)).to contain_exactly(stock, crypto)
+        expect(described_class.in_category(nil)).to contain_exactly(stock, crypto)
       end
     end
 
     context "with the \"all\" sentinel" do
       it "returns every asset" do
-        expect(Asset.in_category("all")).to contain_exactly(stock, crypto)
+        expect(described_class.in_category("all")).to contain_exactly(stock, crypto)
       end
     end
   end
@@ -66,12 +63,12 @@ RSpec.describe Asset, type: :model do
     let!(:crypto) { create(:crypto, symbol: "BTC") }
 
     it "excludes the given symbol" do
-      expect(Asset.excluding_symbol("AAPL")).to contain_exactly(crypto)
+      expect(described_class.excluding_symbol("AAPL")).to contain_exactly(crypto)
     end
 
     context "with a nil symbol" do
       it "returns every asset" do
-        expect(Asset.excluding_symbol(nil)).to contain_exactly(stock, crypto)
+        expect(described_class.excluding_symbol(nil)).to contain_exactly(stock, crypto)
       end
     end
   end
@@ -81,16 +78,16 @@ RSpec.describe Asset, type: :model do
     let!(:crypto) { create(:crypto, symbol: "BTC") }
 
     it "finds a stock by symbol" do
-      expect(Asset.find_by_symbol("AAPL")).to eq(stock)
+      expect(described_class.find_by_symbol("AAPL")).to eq(stock)
     end
 
     it "finds a crypto by symbol" do
-      expect(Asset.find_by_symbol("BTC")).to eq(crypto)
+      expect(described_class.find_by_symbol("BTC")).to eq(crypto)
     end
 
     context "when symbol does not exist" do
       it "returns nil" do
-        expect(Asset.find_by_symbol("NOTEXIST")).to be_nil
+        expect(described_class.find_by_symbol("NOTEXIST")).to be_nil
       end
     end
   end
@@ -100,13 +97,13 @@ RSpec.describe Asset, type: :model do
 
     context "when found" do
       it "returns the asset" do
-        expect(Asset.find_by_symbol!("TSLA")).to eq(stock)
+        expect(described_class.find_by_symbol!("TSLA")).to eq(stock)
       end
     end
 
     context "when not found" do
       it "raises ActiveRecord::RecordNotFound" do
-        expect { Asset.find_by_symbol!("NOTEXIST") }.to raise_error(ActiveRecord::RecordNotFound)
+        expect { described_class.find_by_symbol!("NOTEXIST") }.to raise_error(ActiveRecord::RecordNotFound)
       end
     end
   end

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Investment Simulations", type: :system do
+RSpec.describe "Investment Simulations" do
   before do
     driven_by(:rack_test)
     create(:stock)
@@ -54,7 +54,7 @@ RSpec.describe "Investment Simulations", type: :system do
       it "does not show the remaining count CTA" do
         visit investment_simulations_path
 
-        expect(page).not_to have_link(I18n.t("investment_simulations.form.sign_up_cta"))
+        expect(page).to have_no_link(I18n.t("investment_simulations.form.sign_up_cta"))
       end
     end
   end
@@ -107,7 +107,7 @@ RSpec.describe "Investment Simulations", type: :system do
       it "shows no error message" do
         visit investment_simulations_path
 
-        expect(page).not_to have_css(".alert-error")
+        expect(page).to have_no_css(".alert-error")
       end
     end
   end
@@ -119,7 +119,7 @@ RSpec.describe "Investment Simulations", type: :system do
 
       visit investment_simulations_path
 
-      expect(page).not_to have_css(".simulation-limit-notice")
+      expect(page).to have_no_css(".simulation-limit-notice")
     end
   end
 end

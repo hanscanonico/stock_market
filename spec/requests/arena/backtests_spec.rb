@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Arena::Backtests", type: :request do
+RSpec.describe "Arena::Backtests" do
   let(:user) { create(:user) }
 
   describe "GET /alpha-arena/backtests/new" do

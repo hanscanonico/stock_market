@@ -31,8 +31,8 @@ module Indicators
       bull_all = all_values.zip(ema_all).map { |v, e| e.nil? ? nil : v.high.to_f - e }
       bear_all = all_values.zip(ema_all).map { |v, e| e.nil? ? nil : v.low.to_f - e }
       {
-        bull_power: size.times.map { |i| bull_all[i + offset] },
-        bear_power: size.times.map { |i| bear_all[i + offset] }
+        bull_power: Array.new(size) { |i| bull_all[i + offset] },
+        bear_power: Array.new(size) { |i| bear_all[i + offset] }
       }
     end
 

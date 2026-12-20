@@ -28,7 +28,7 @@ module Indicators
       return actual_closes.map { nil } if all_closes.size < @period
 
       kama_all = compute_kama(all_closes)
-      actual_closes.size.times.map { |i| kama_all[i + offset] }
+      Array.new(actual_closes.size) { |i| kama_all[i + offset] }
     end
 
     def compute_kama(closes)

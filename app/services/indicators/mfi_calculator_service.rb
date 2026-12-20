@@ -23,7 +23,7 @@ module Indicators
       return Array.new(@asset_values.size) if all_values.size < @period + 1
 
       mfi_all = compute_mfi(all_values)
-      @asset_values.size.times.map { |idx| mfi_all[idx + offset] }
+      Array.new(@asset_values.size) { |idx| mfi_all[idx + offset] }
     end
 
     def compute_mfi(values)

@@ -6,7 +6,7 @@ RSpec.describe Indicators::VwapCalculatorService do
   describe ".call" do
     def build_values(highs, lows, closes, volumes)
       highs.each_with_index.map do |high, i|
-        instance_double("AssetValue", high: high, low: lows[i], close: closes[i], volume: volumes[i])
+        instance_double(Assets::Value, high: high, low: lows[i], close: closes[i], volume: volumes[i])
       end
     end
 

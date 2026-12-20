@@ -232,7 +232,7 @@ RSpec.describe Currencies::AvailableTargetsService do
       it "does not fire a separate SELECT assets.* query per FX pair during coverage checks" do
         reverse_lookups = []
         subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, payload|
-          if payload[:sql].match?(/SELECT "assets"\.\* FROM "assets" WHERE "assets"\."assetable_id"/)
+          if payload[:sql].include?('SELECT "assets".* FROM "assets" WHERE "assets"."assetable_id"')
             reverse_lookups << payload[:sql]
           end
         end

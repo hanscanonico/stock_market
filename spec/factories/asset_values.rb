@@ -2,7 +2,7 @@
 
 FactoryBot.define do
   factory :stock_value, class: "Assets::Value" do
-    association :asset, factory: :stock
+    asset factory: %i[stock]
     sequence(:date) { |n| Date.current - n.days }
 
     transient do

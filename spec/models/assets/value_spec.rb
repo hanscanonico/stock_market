@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Assets::Value, type: :model do
+RSpec.describe Assets::Value do
   describe "associations" do
     it { is_expected.to belong_to(:asset) }
   end
@@ -14,6 +14,7 @@ RSpec.describe Assets::Value, type: :model do
     it { is_expected.to validate_presence_of(:low) }
     it { is_expected.to validate_presence_of(:close) }
     it { is_expected.to validate_presence_of(:volume) }
+
     it "validates uniqueness of date scoped to stock_id" do
       stock = create(:stock)
       create(:stock_value, asset: stock, date: Date.current)
@@ -37,7 +38,7 @@ RSpec.describe Assets::Value, type: :model do
     describe "business rule validations" do
       # Use AssetValue.new directly to bypass factory callbacks that auto-correct values
       it "validates high is greater than or equal to low" do
-        stock_value = Assets::Value.new(asset: create(:stock), date: 1.day.ago, high: 100.0, low: 110.0, open: 105.0, close: 105.0, volume: 1000)
+        stock_value = described_class.new(asset: create(:stock), date: 1.day.ago, high: 100.0, low: 110.0, open: 105.0, close: 105.0, volume: 1000)
         expect(stock_value).not_to be_valid
         expect(stock_value.errors[:high]).to include("must be greater than or equal to 110.0")
       end

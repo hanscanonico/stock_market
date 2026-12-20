@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Crawl path to instruments", type: :request do
+RSpec.describe "Crawl path to instruments" do
   let(:disallowed_patterns) do
     Rails.public_path.join("robots.txt").readlines(chomp: true)
          .filter_map { |line| line[/\ADisallow: (.+)/, 1] }

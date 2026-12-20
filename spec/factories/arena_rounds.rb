@@ -2,7 +2,7 @@
 
 FactoryBot.define do
   factory :arena_round, class: "Arena::Round" do
-    association :agent, factory: :arena_agent
+    agent factory: %i[arena_agent]
     horizon { agent.horizon }
     started_on { Date.current }
     ends_on { Date.current }

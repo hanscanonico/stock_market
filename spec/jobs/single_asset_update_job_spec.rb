@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe SingleAssetUpdateJob, type: :job do
+RSpec.describe SingleAssetUpdateJob do
   describe "#perform" do
     let(:symbol) { "AAPL" }
     let(:name) { "Apple Inc." }

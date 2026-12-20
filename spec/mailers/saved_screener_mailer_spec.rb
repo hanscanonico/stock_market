@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe SavedScreenerMailer, type: :mailer do
+RSpec.describe SavedScreenerMailer do
   let(:user)  { create(:user, :pro, email: "trader@example.com") }
   let(:asset) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
   let(:screener) { create(:saved_screener, :notifying, user: user, name: "Oversold large caps") }

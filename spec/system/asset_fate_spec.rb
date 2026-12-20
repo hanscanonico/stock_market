@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "What happened to a dead company", type: :system do
+RSpec.describe "What happened to a dead company" do
   before { driven_by(:rack_test) }
 
   def instrument_with_a_bar(symbol, name)

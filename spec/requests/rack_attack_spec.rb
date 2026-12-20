@@ -2,12 +2,13 @@
 
 require "rails_helper"
 
-RSpec.describe "Rack::Attack throttling", type: :request do
+RSpec.describe "Rack::Attack throttling" do
   include ActiveSupport::Testing::TimeHelpers
+
+  let!(:original_store) { Rack::Attack.cache.store }
 
   before do
     # Rails.cache is a null_store in test and cannot count requests.
-    @original_store = Rack::Attack.cache.store
     Rack::Attack.cache.store = ActiveSupport::Cache::MemoryStore.new
     Rack::Attack.enabled = true
     Rack::Attack.reset!
@@ -17,14 +18,14 @@ RSpec.describe "Rack::Attack throttling", type: :request do
 
   after do
     Rack::Attack.reset!
-    Rack::Attack.cache.store = @original_store
+    Rack::Attack.cache.store = original_store
   end
 
   describe "consent choice throttle" do
     it "returns 429 after exceeding the IP-based limit" do
       11.times { post "/consent_choices", params: { choice: "accepted" } }
 
-      expect(response.status).to eq(429)
+      expect(response).to have_http_status(:too_many_requests)
     end
   end
 
@@ -34,7 +35,7 @@ RSpec.describe "Rack::Attack throttling", type: :request do
         post "/users/sign_in", params: { user: { email: "test@example.com", password: "wrong" } }
       end
 
-      expect(response.status).to eq(429)
+      expect(response).to have_http_status(:too_many_requests)
     end
   end
 
@@ -44,7 +45,7 @@ RSpec.describe "Rack::Attack throttling", type: :request do
         post "/users", params: { user: { email: "bot#{n}@example.com", password: "password123" } }
       end
 
-      expect(response.status).to eq(429)
+      expect(response).to have_http_status(:too_many_requests)
     end
   end
 
@@ -54,7 +55,7 @@ RSpec.describe "Rack::Attack throttling", type: :request do
         post "/users/password", params: { user: { email: "test@example.com" } }
       end
 
-      expect(response.status).to eq(429)
+      expect(response).to have_http_status(:too_many_requests)
     end
   end
 
@@ -66,7 +67,7 @@ RSpec.describe "Rack::Attack throttling", type: :request do
         get "/investment_simulations", params: simulation_params
       end
 
-      expect(response.status).to eq(429)
+      expect(response).to have_http_status(:too_many_requests)
     end
 
     it "does not throttle plain page views without simulation params" do
@@ -74,7 +75,7 @@ RSpec.describe "Rack::Attack throttling", type: :request do
         get "/investment_simulations"
       end
 
-      expect(response.status).to eq(200)
+      expect(response).to have_http_status(:ok)
     end
   end
 end

@@ -6,7 +6,7 @@ RSpec.describe Indicators::TemaCalculatorService do
   describe ".call" do
     def build_values(closes)
       closes.map.with_index do |close, i|
-        instance_double("Assets::Value", close: close, date: i.days.ago.to_date)
+        instance_double(Assets::Value, close: close, date: i.days.ago.to_date)
       end
     end
 

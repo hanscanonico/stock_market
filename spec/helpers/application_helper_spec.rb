@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe ApplicationHelper, type: :helper do
+RSpec.describe ApplicationHelper do
   describe "#format_asset_price" do
     it "shows two decimals from a dollar up" do
       expect(helper.format_asset_price(BigDecimal("3.81"), "USD")).to eq("$3.81")
@@ -72,7 +72,7 @@ RSpec.describe ApplicationHelper, type: :helper do
 
   describe "#date_input_field" do
     it "renders the date input partial" do
-      form = double("form")
+      form = instance_double(ActionView::Helpers::FormBuilder)
       allow(helper).to receive(:render).and_return("<input type='date'>")
 
       helper.date_input_field(

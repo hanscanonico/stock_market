@@ -9,14 +9,10 @@ RSpec.describe "data:daily_update rake task" do
 
   describe "data:daily_update" do
     it "triggers DailyAssetUpdateJob" do
-      expect(DailyAssetUpdateJob).to receive(:perform_later)
-
-      Rake::Task["data:daily_update"].invoke
+      expect { Rake::Task["data:daily_update"].invoke }.to have_enqueued_job(DailyAssetUpdateJob)
     end
 
     it "outputs success message" do
-      allow(DailyAssetUpdateJob).to receive(:perform_later)
-
       expect do
         Rake::Task["data:daily_update"].invoke
       end.to output(/Triggering daily asset update job/).to_stdout

@@ -8,6 +8,8 @@ RSpec.describe Arena::ClaudeDecisionService do
   let(:sent) { [] }
   let(:as_of) { Date.current - 1 }
   let(:agent) { create(:arena_agent, strategy_key: "claude_opus", horizon: "week", config: { "top_n" => 2 }) }
+  let!(:leader) { stock_with_history("LEAD", 130) }
+  let!(:runner_up) { stock_with_history("RUNR", 120) }
 
   def stock_with_history(symbol, final_close, through: as_of)
     asset = create(:stock, symbol: symbol, currency: "USD")
@@ -42,9 +44,6 @@ RSpec.describe Arena::ClaudeDecisionService do
   def candidate_symbols(decision)
     decision.input_payload["candidates"].pluck("symbol")
   end
-
-  let!(:leader) { stock_with_history("LEAD", 130) }
-  let!(:runner_up) { stock_with_history("RUNR", 120) }
 
   context "with a valid reply" do
     before do

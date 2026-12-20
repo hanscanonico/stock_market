@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Indicator controls", type: :request do
+RSpec.describe "Indicator controls" do
   let(:stock) { create(:stock, symbol: "AAPL") }
 
   before do

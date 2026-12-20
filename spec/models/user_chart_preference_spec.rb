@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe UserChartPreference, type: :model do
+RSpec.describe UserChartPreference do
   let(:user) { create(:user) }
   let(:stock) { create(:stock) }
 

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Navbar Dropdown", type: :feature, js: true do
+RSpec.describe "Navbar Dropdown", :js do
   let(:user) { create(:user, confirmed_at: Time.current) }
 
   before { login_as(user, scope: :user) }

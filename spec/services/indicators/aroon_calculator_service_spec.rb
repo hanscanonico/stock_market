@@ -6,7 +6,7 @@ RSpec.describe Indicators::AroonCalculatorService do
   describe ".call" do
     def build_values(highs, lows)
       highs.each_with_index.map do |high, i|
-        instance_double("AssetValue", high: high.to_f, low: lows[i].to_f)
+        instance_double(Assets::Value, high: high.to_f, low: lows[i].to_f)
       end
     end
 
@@ -37,8 +37,8 @@ RSpec.describe Indicators::AroonCalculatorService do
         values = build_values(highs, lows)
         result = described_class.call(asset_values: values, period: 14)
 
-        result[:up].compact.each { |v| expect(v).to be_between(0, 100) }
-        result[:down].compact.each { |v| expect(v).to be_between(0, 100) }
+        expect(result[:up].compact).to all(be_between(0, 100))
+        expect(result[:down].compact).to all(be_between(0, 100))
       end
     end
 

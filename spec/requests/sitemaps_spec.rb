@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Sitemap", type: :request do
+RSpec.describe "Sitemap" do
   include ActiveSupport::Testing::TimeHelpers
 
   before { create(:stock, symbol: "AAPL", name: "Apple Inc.") }

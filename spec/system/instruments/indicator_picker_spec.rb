@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Indicator picker", type: :system do
+RSpec.describe "Indicator picker" do
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
 
   before do
@@ -18,12 +18,12 @@ RSpec.describe "Indicator picker", type: :system do
     it "shows the price chart with no indicator panes, and the add indicator button", :aggregate_failures do
       visit instrument_path(stock.symbol)
       expect(page).to have_css(".chart-body canvas")
-      expect(page).not_to have_css(".indicator-pane:not([hidden])")
+      expect(page).to have_no_css(".indicator-pane:not([hidden])")
       expect(page).to have_button(I18n.t("indicator_picker.add_indicator"))
     end
   end
 
-  context "as an anonymous user with JS", js: true do
+  context "as an anonymous user with JS", :js do
     before do
       driven_by(:selenium_chrome_headless)
       accept_cookie_consent
@@ -48,7 +48,7 @@ RSpec.describe "Indicator picker", type: :system do
       end
 
       expect(page).to have_css(".rsi-pane:not([hidden])")
-      expect(page).not_to have_css(".indicator-picker-dialog[open]")
+      expect(page).to have_no_css(".indicator-picker-dialog[open]")
     end
 
     it "does not keep the added indicator across reloads", :aggregate_failures do
@@ -60,20 +60,19 @@ RSpec.describe "Indicator picker", type: :system do
       expect(page).to have_css(".rsi-pane:not([hidden])")
 
       visit instrument_path(stock.symbol)
-      expect(page).not_to have_css(".rsi-pane:not([hidden])")
+      expect(page).to have_no_css(".rsi-pane:not([hidden])")
       expect(UserChartPreference.count).to eq(0)
     end
   end
 
-  context "as a logged-in user", js: true do
-    before { driven_by(:selenium_chrome_headless) }
-
-    let(:user) { create(:user) }
-
+  context "as a logged-in user", :js do
     before do
+      driven_by(:selenium_chrome_headless)
       login_as(user, scope: :user)
       accept_cookie_consent
     end
+
+    let(:user) { create(:user) }
 
     it "shows the add indicator button, then adds RSI from the picker", :aggregate_failures do
       visit instrument_path(stock.symbol)
@@ -108,7 +107,7 @@ RSpec.describe "Indicator picker", type: :system do
 
       find(".rsi-pane").hover
       find(".rsi-pane .pane-remove-btn").click
-      expect(page).not_to have_css(".rsi-pane:not([hidden])")
+      expect(page).to have_no_css(".rsi-pane:not([hidden])")
     end
 
     it "uses different preferences per asset" do
@@ -125,7 +124,7 @@ RSpec.describe "Indicator picker", type: :system do
       expect(page).to have_css(".rsi-pane:not([hidden])")
 
       visit instrument_path(stock2.symbol)
-      expect(page).not_to have_css(".rsi-pane:not([hidden])")
+      expect(page).to have_no_css(".rsi-pane:not([hidden])")
     end
   end
 end

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe AssetsController, type: :controller do
+RSpec.describe AssetsController do
   describe "GET #show" do
     let(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
     let!(:stock_value1) { create(:stock_value, asset: stock, date: 3.days.ago, close: 150.0) }

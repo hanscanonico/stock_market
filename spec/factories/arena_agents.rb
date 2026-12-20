@@ -11,12 +11,12 @@ FactoryBot.define do
     public { true }
 
     trait :owned do
-      association :user
+      user
     end
 
     # A user's private sandbox agent: continuous, never settles, owner-only.
     trait :private_agent do
-      association :user
+      user
       public { false }
       horizon { "continuous" }
     end

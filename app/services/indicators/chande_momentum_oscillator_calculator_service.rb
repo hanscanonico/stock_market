@@ -26,7 +26,7 @@ module Indicators
       return actual_closes.map { nil } if all_closes.size <= @period
 
       cmo_all = compute_cmo(all_closes)
-      actual_closes.size.times.map { |i| cmo_all[i + offset] }
+      Array.new(actual_closes.size) { |i| cmo_all[i + offset] }
     end
 
     def compute_cmo(closes)

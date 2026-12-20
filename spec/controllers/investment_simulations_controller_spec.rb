@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe InvestmentSimulationsController, type: :controller do
+RSpec.describe InvestmentSimulationsController do
   describe "GET #index" do
     it "returns http success" do
       get :index

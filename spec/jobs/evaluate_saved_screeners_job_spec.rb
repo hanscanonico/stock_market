@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe EvaluateSavedScreenersJob, type: :job do
+RSpec.describe EvaluateSavedScreenersJob do
   let(:asset) { create(:stock) }
 
   # 30 steadily-rising bars — RSI(14) will be > 0 for the final data points

@@ -46,7 +46,7 @@ panes = [
   { pane: "williams-r", label: "Williams %R", enable_param: :williams_r_periods, enable_value: [14] }
 ].freeze
 
-RSpec.describe "Indicator chart panes", type: :system do
+RSpec.describe "Indicator chart panes" do
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
   let(:user) { create(:user, confirmed_at: Time.current) }
 

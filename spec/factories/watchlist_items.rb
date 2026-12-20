@@ -2,7 +2,7 @@
 
 FactoryBot.define do
   factory :watchlist_item do
-    association :user
-    association :asset, factory: :stock
+    user
+    asset factory: %i[stock]
   end
 end

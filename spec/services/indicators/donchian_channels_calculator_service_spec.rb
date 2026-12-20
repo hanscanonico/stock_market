@@ -10,7 +10,7 @@ RSpec.describe Indicators::DonchianChannelsCalculatorService do
 
     def build_values(highs, lows)
       highs.each_with_index.map do |high, i|
-        instance_double("AssetValue", high: high.to_f, low: lows[i].to_f)
+        instance_double(Assets::Value, high: high.to_f, low: lows[i].to_f)
       end
     end
 

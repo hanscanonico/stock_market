@@ -1,7 +1,12 @@
 # Basic RuboCop configuration for Rails projects
 
 plugins:
+  - rubocop-capybara
+  - rubocop-factory_bot
+  - rubocop-performance
   - rubocop-rails
+  - rubocop-rspec
+  - rubocop-rspec_rails
 
 require:
   - ./lib/rubocop/cop/rspec/no_when_in_it
@@ -181,3 +186,56 @@ Rails/SkipsModelValidations:
 Metrics/CollectionLiteralLength:
   Exclude:
     - 'app/models/concerns/symbols_names/stock_names.rb'
+
+# Example size and shape: system specs walk a whole flow and assert along the way.
+RSpec/MultipleExpectations:
+  Enabled: false
+
+RSpec/ExampleLength:
+  Enabled: false
+
+RSpec/MultipleMemoizedHelpers:
+  Enabled: false
+
+RSpec/NestedGroups:
+  Enabled: false
+
+# Wording and setup style: RSpec/NoWhenInIt already shapes descriptions, and
+# `let!` for setup records plus `allow`-then-`expect` stubs are house style.
+RSpec/ContextWording:
+  Enabled: false
+
+RSpec/IndexedLet:
+  Enabled: false
+
+RSpec/LetSetup:
+  Enabled: false
+
+RSpec/MessageSpies:
+  Enabled: false
+
+# Contract and rake specs describe a behaviour, not a class.
+RSpec/DescribeClass:
+  Enabled: false
+
+RSpec/SpecFilePathFormat:
+  IgnoreMethods: true
+
+# `controller(ApplicationController) do ... end` bodies run in another class, where described_class is undefined.
+RSpec/DescribedClass:
+  SkipBlocks: true
+
+# Non-JS specs render fully on visit, so a negation right after it is sound; docs/agents/review-checklist.md covers JS.
+Capybara/RSpec/NegationMatcherAfterVisit:
+  Enabled: false
+
+Capybara/RSpec/SpecificMatcher:
+  Enabled: false
+
+RSpec/AnyInstance:
+  Exclude:
+    - "spec/support/sentry_job_wrapper.rb"
+
+# Contract specs build their examples from load-time tables.
+RSpec/LeakyLocalVariable:
+  Enabled: false

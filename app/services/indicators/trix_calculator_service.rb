@@ -26,7 +26,7 @@ module Indicators
 
       triple_ema = compute_triple_ema(all_closes)
       trix_all = compute_roc(triple_ema)
-      actual_closes.size.times.map { |i| trix_all[i + offset] }
+      Array.new(actual_closes.size) { |i| trix_all[i + offset] }
     end
 
     def compute_roc(ema)

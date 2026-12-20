@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "About page", type: :system do
+RSpec.describe "About page" do
   before { driven_by(:rack_test) }
 
   it "is reachable from the footer" do

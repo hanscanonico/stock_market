@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Admin::UsersController, type: :controller do
+RSpec.describe Admin::UsersController do
   describe "when user is not logged in" do
     describe "GET #index" do
       it "redirects to sign in" do

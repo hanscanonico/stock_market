@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe CatchUpAssetUpdateJob, type: :job do
+RSpec.describe CatchUpAssetUpdateJob do
   include ActiveSupport::Testing::TimeHelpers
 
   let(:defined_symbols) { [] }

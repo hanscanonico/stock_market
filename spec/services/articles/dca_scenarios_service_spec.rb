@@ -8,9 +8,10 @@ RSpec.describe Articles::DcaScenariosService do
   let(:coin) { create(:stock, symbol: "COIN-USD", name: "Coin") }
   let(:dates) { (Date.new(2024, 1, 1)..Date.new(2024, 4, 1)).to_a }
 
-  around { |example| travel_to(Date.new(2024, 4, 2)) { example.run } }
-
-  before { seed_asset_values(coin, dates) { |date| { close: date.month * 10.0 } } }
+  before do
+    travel_to(Date.new(2024, 4, 2))
+    seed_asset_values(coin, dates) { |date| { close: date.month * 10.0 } }
+  end
 
   it "invests the amount every month and values the shares at the last close" do
     row = described_class.call(symbol: "COIN-USD", amount: 100, start_dates: ["2024-01-01"]).rows.first

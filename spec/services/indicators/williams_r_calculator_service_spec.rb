@@ -6,7 +6,7 @@ RSpec.describe Indicators::WilliamsRCalculatorService do
   describe ".call" do
     def build_values(highs, lows, closes)
       highs.each_with_index.map do |high, i|
-        instance_double("AssetValue", high: high, low: lows[i], close: closes[i])
+        instance_double(Assets::Value, high: high, low: lows[i], close: closes[i])
       end
     end
 
@@ -38,9 +38,7 @@ RSpec.describe Indicators::WilliamsRCalculatorService do
         values = build_values(highs, lows, closes)
         result = described_class.call(asset_values: values, period: 14).fetch(:value)
 
-        result.compact.each do |wr|
-          expect(wr).to be_between(-100, 0)
-        end
+        expect(result.compact).to all(be_between(-100, 0))
       end
     end
 

@@ -6,8 +6,8 @@ RSpec.describe Indicators::StochasticRsiCalculatorService do
   describe ".call" do
     def build_values(closes)
       closes.map.with_index do |close, i|
-        instance_double("AssetValue", close: close.to_f, high: close.to_f, low: close.to_f,
-                                      date: i.days.ago.to_date)
+        instance_double(Assets::Value, close: close.to_f, high: close.to_f, low: close.to_f,
+                                       date: i.days.ago.to_date)
       end
     end
 
@@ -36,8 +36,8 @@ RSpec.describe Indicators::StochasticRsiCalculatorService do
         values = build_values(closes)
         result = described_class.call(asset_values: values, period: 14)
 
-        result[:k].compact.each { |v| expect(v).to be_between(0, 100) }
-        result[:d].compact.each { |v| expect(v).to be_between(0, 100) }
+        expect(result[:k].compact).to all(be_between(0, 100))
+        expect(result[:d].compact).to all(be_between(0, 100))
       end
     end
 

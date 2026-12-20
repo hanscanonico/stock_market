@@ -8,7 +8,7 @@ RSpec.describe Indicators::AlertEvaluatorService do
 
   # Price kind returns closes directly — gives full control over the series.
   def make_values(closes)
-    closes.map { |c| double("AssetValue", close: c, high: c + 1, low: c - 1, volume: 1000) }
+    closes.map { |c| instance_double(Assets::Value, close: c, high: c + 1, low: c - 1, volume: 1000) }
   end
 
   def price_alert(comparator:, threshold: nil, compare_kind: nil, compare_period: nil, compare_output: nil)
@@ -109,7 +109,7 @@ RSpec.describe Indicators::AlertEvaluatorService do
     it "triggers price is_above SMA on a rising series" do
       # 60 rising bars — price is above the lagging SMA at the end
       values = (1..60).map do |i|
-        double("AssetValue", close: 50.0 + i, high: 51.0 + i, low: 49.0 + i, volume: 1000)
+        instance_double(Assets::Value, close: 50.0 + i, high: 51.0 + i, low: 49.0 + i, volume: 1000)
       end
       alert = build(:indicator_alert,
                     user: user, asset: asset,

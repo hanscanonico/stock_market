@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Google sign-in", type: :system do
+RSpec.describe "Google sign-in" do
   before do
     driven_by(:rack_test)
     mock_google_auth
@@ -13,7 +13,7 @@ RSpec.describe "Google sign-in", type: :system do
       visit new_user_registration_path
       expect { click_button "Continue with Google" }.to change(User, :count).by(1)
 
-      expect(page).to have_content("Successfully authenticated from Google account.")
+      expect(page).to have_text("Successfully authenticated from Google account.")
       expect(User.last).to have_attributes(email: "ada@example.com", confirmed?: true)
     end
   end
@@ -25,7 +25,7 @@ RSpec.describe "Google sign-in", type: :system do
       visit new_user_session_path
       click_button "Continue with Google"
 
-      expect(page).to have_content("already signs in with a password").and have_button("Continue with Google")
+      expect(page).to have_text("already signs in with a password").and have_button("Continue with Google")
       expect(user.reload).not_to be_google_connected
     end
   end
@@ -37,7 +37,7 @@ RSpec.describe "Google sign-in", type: :system do
       visit new_user_session_path
       click_button "Continue with Google"
 
-      expect(page).to have_content("Could not authenticate you from Google").and have_button("Continue with Google")
+      expect(page).to have_text("Could not authenticate you from Google").and have_button("Continue with Google")
     end
   end
 
@@ -48,7 +48,7 @@ RSpec.describe "Google sign-in", type: :system do
       visit new_user_session_path
       click_button "Continue with Google"
 
-      expect(page).to have_content("Google has not verified this email address")
+      expect(page).to have_text("Google has not verified this email address")
     end
   end
 
@@ -60,15 +60,15 @@ RSpec.describe "Google sign-in", type: :system do
     it "warns that connecting ends the password" do
       visit edit_user_registration_path
 
-      expect(page).to have_content("Your password will then stop working")
+      expect(page).to have_text("Your password will then stop working")
     end
 
     it "connects Google and stays signed in without a password form", :aggregate_failures do
       visit edit_user_registration_path
       click_button "Connect Google"
 
-      expect(page).to have_content("Your Google account is now connected.")
-      expect(page).to have_content("me@example.com").and have_no_field("Current password")
+      expect(page).to have_text("Your Google account is now connected.")
+      expect(page).to have_text("me@example.com").and have_no_field("Current password")
       expect(user.reload.valid_password?("password123")).to be(false)
     end
 
@@ -79,7 +79,7 @@ RSpec.describe "Google sign-in", type: :system do
         visit edit_user_registration_path
         click_button "Connect Google"
 
-        expect(page).to have_content("already connected to another user")
+        expect(page).to have_text("already connected to another user")
       end
     end
   end
@@ -93,7 +93,7 @@ RSpec.describe "Google sign-in", type: :system do
       visit edit_user_registration_path
       expect { click_button "Switch to a password" }.to change(ActionMailer::Base.deliveries, :count).by(1)
 
-      expect(page).to have_content("We emailed you a link to choose a password.")
+      expect(page).to have_text("We emailed you a link to choose a password.")
       expect(user.reload).to be_google_connected
     end
   end

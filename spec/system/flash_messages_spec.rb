@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Flash messages", type: :system do
+RSpec.describe "Flash messages" do
   before { driven_by(:rack_test) }
 
   let(:user) { create(:user) }

@@ -14,9 +14,10 @@ RSpec.describe Articles::DrawdownsService do
     }
   end
 
-  around { |example| travel_to(Date.new(2020, 1, 11)) { example.run } }
-
-  before { seed_asset_values(index, closes.keys) { |date| { close: closes.fetch(date) } } }
+  before do
+    travel_to(Date.new(2020, 1, 11))
+    seed_asset_values(index, closes.keys) { |date| { close: closes.fetch(date) } }
+  end
 
   def episodes(threshold: 10)
     described_class.call(symbol: "^TEST", since: "2020-01-01", threshold: threshold).episodes

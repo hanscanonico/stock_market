@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Articles", type: :request do
+RSpec.describe "Articles" do
   let(:site) { "https://vantage-ledger.com" }
 
   def json_ld

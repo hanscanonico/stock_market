@@ -2,9 +2,10 @@
 
 require "rails_helper"
 
-RSpec.describe "Instrument price chart loading", type: :system, js: true do
+RSpec.describe "Instrument price chart loading", :js do
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
   let(:user) { create(:user, confirmed_at: Time.current) }
+  let(:injected_script_ids) { [] }
   let(:dates) { (25.weeks.ago.to_date..Time.zone.today).select { |d| d.wday.between?(1, 5) }.last(60) }
 
   before do
@@ -18,7 +19,7 @@ RSpec.describe "Instrument price chart loading", type: :system, js: true do
   # Selenium reuses one browser across examples, so injected scripts and blocked URLs must not leak.
   after do
     browser = page.driver.browser
-    browser.execute_cdp("Page.removeScriptToEvaluateOnNewDocument", identifier: @script_id) if @script_id
+    injected_script_ids.each { |id| browser.execute_cdp("Page.removeScriptToEvaluateOnNewDocument", identifier: id) }
     browser.execute_cdp("Network.setBlockedURLs", urls: [])
     browser.execute_cdp("Network.disable")
   end
@@ -39,7 +40,7 @@ RSpec.describe "Instrument price chart loading", type: :system, js: true do
   end
 
   def delay_chart_data(milliseconds)
-    @script_id = page.driver.browser.execute_cdp(
+    injected_script_ids << page.driver.browser.execute_cdp(
       "Page.addScriptToEvaluateOnNewDocument",
       source: <<~JS
         const fetchNow = window.fetch.bind(window)

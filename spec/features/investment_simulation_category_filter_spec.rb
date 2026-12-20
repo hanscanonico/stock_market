@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true do
+RSpec.describe "Investment Simulation Category Filter", :js do
   let!(:stock1) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
   let!(:stock2) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.") }
   let!(:crypto1) { create(:crypto, symbol: "BTC", name: "Bitcoin") }
@@ -38,24 +38,24 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
       visit investment_simulations_path
 
       click_button "Stocks"
-      expect(page).to have_selector("select[name='asset_symbol'] option", text: "Apple Inc.")
-      expect(page).not_to have_selector("select[name='asset_symbol'] option", text: "Bitcoin")
-      expect(page).not_to have_selector("select[name='asset_symbol'] option", text: "S&P 500")
-      expect(page).to have_selector("select[name='asset_symbol'] option", text: "Microsoft Corp.")
+      expect(page).to have_css("select[name='asset_symbol'] option", text: "Apple Inc.")
+      expect(page).to have_no_css("select[name='asset_symbol'] option", text: "Bitcoin")
+      expect(page).to have_no_css("select[name='asset_symbol'] option", text: "S&P 500")
+      expect(page).to have_css("select[name='asset_symbol'] option", text: "Microsoft Corp.")
 
       click_button "Crypto"
-      expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Bitcoin")
-      expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Ethereum")
-      expect(page).not_to have_selector("select[name='comparison_asset_symbol'] option", text: "Apple Inc.")
-      expect(page).not_to have_selector("select[name='comparison_asset_symbol'] option", text: "Microsoft Corp.")
-      expect(page).not_to have_selector("select[name='comparison_asset_symbol'] option", text: "S&P 500")
+      expect(page).to have_css("select[name='comparison_asset_symbol'] option", text: "Bitcoin")
+      expect(page).to have_css("select[name='comparison_asset_symbol'] option", text: "Ethereum")
+      expect(page).to have_no_css("select[name='comparison_asset_symbol'] option", text: "Apple Inc.")
+      expect(page).to have_no_css("select[name='comparison_asset_symbol'] option", text: "Microsoft Corp.")
+      expect(page).to have_no_css("select[name='comparison_asset_symbol'] option", text: "S&P 500")
 
       within(".category-pills") { click_button "Stocks" }
       within(".category-pills") { click_button "All" }
-      expect(page).to have_selector("select[name='asset_symbol'] option", text: "Apple Inc.")
-      expect(page).to have_selector("select[name='asset_symbol'] option", text: "Bitcoin")
-      expect(page).to have_selector("select[name='asset_symbol'] option", text: "Ethereum")
-      expect(page).to have_selector("select[name='asset_symbol'] option", text: "S&P 500")
+      expect(page).to have_css("select[name='asset_symbol'] option", text: "Apple Inc.")
+      expect(page).to have_css("select[name='asset_symbol'] option", text: "Bitcoin")
+      expect(page).to have_css("select[name='asset_symbol'] option", text: "Ethereum")
+      expect(page).to have_css("select[name='asset_symbol'] option", text: "S&P 500")
     end
   end
 
@@ -68,14 +68,14 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
 
         within(".category-pills") do
           expect(page).to have_css("button.category-pill-active", text: "Stocks")
-          expect(page).not_to have_css("button.category-pill-active", text: "All")
+          expect(page).to have_no_css("button.category-pill-active", text: "All")
         end
 
         click_button "Crypto"
 
         within(".category-pills") do
           expect(page).to have_css("button.category-pill-active", text: "Crypto")
-          expect(page).not_to have_css("button.category-pill-active", text: "Stocks")
+          expect(page).to have_no_css("button.category-pill-active", text: "Stocks")
         end
       end
     end
@@ -88,13 +88,13 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
       select "Apple Inc.", from: "asset_symbol"
 
       click_button "Stocks"
-      expect(page).to have_selector("select[name='asset_symbol'] option", text: "Apple Inc.")
-      expect(page).not_to have_selector("select[name='asset_symbol'] option", text: "Bitcoin")
+      expect(page).to have_css("select[name='asset_symbol'] option", text: "Apple Inc.")
+      expect(page).to have_no_css("select[name='asset_symbol'] option", text: "Bitcoin")
       expect(find("select[name='asset_symbol']").value).to eq("AAPL")
 
       click_button "Crypto"
-      expect(page).to have_selector("select[name='asset_symbol'] option", text: "Bitcoin")
-      expect(page).not_to have_selector("select[name='asset_symbol'] option", text: "Apple Inc.")
+      expect(page).to have_css("select[name='asset_symbol'] option", text: "Bitcoin")
+      expect(page).to have_no_css("select[name='asset_symbol'] option", text: "Apple Inc.")
       expect(find("select[name='asset_symbol']").value).to eq("")
     end
   end
@@ -104,19 +104,19 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
       visit investment_simulations_path
 
       select "Apple Inc.", from: "asset_symbol"
-      expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Apple Inc.")
-      expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Microsoft Corp.")
+      expect(page).to have_css("select[name='comparison_asset_symbol'] option", text: "Apple Inc.")
+      expect(page).to have_css("select[name='comparison_asset_symbol'] option", text: "Microsoft Corp.")
 
       select "Microsoft Corp.", from: "asset_symbol"
-      expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Apple Inc.")
-      expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Microsoft Corp.")
+      expect(page).to have_css("select[name='comparison_asset_symbol'] option", text: "Apple Inc.")
+      expect(page).to have_css("select[name='comparison_asset_symbol'] option", text: "Microsoft Corp.")
 
       click_button "Stocks"
-      expect(page).to have_selector("select[name='asset_symbol'] option", text: "Apple Inc.")
-      expect(page).not_to have_selector("select[name='asset_symbol'] option", text: "Bitcoin")
-      expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Microsoft Corp.")
-      expect(page).to have_selector("select[name='comparison_asset_symbol'] option", text: "Apple Inc.")
-      expect(page).not_to have_selector("select[name='comparison_asset_symbol'] option", text: "Bitcoin")
+      expect(page).to have_css("select[name='asset_symbol'] option", text: "Apple Inc.")
+      expect(page).to have_no_css("select[name='asset_symbol'] option", text: "Bitcoin")
+      expect(page).to have_css("select[name='comparison_asset_symbol'] option", text: "Microsoft Corp.")
+      expect(page).to have_css("select[name='comparison_asset_symbol'] option", text: "Apple Inc.")
+      expect(page).to have_no_css("select[name='comparison_asset_symbol'] option", text: "Bitcoin")
     end
   end
 
@@ -129,8 +129,8 @@ RSpec.describe "Investment Simulation Category Filter", type: :feature, js: true
       end
 
       # Wait for Turbo Frame to update
-      expect(page).to have_selector("select[name='asset_symbol'] option", text: "Apple Inc.")
-      expect(page).not_to have_selector("select[name='asset_symbol'] option", text: "Bitcoin")
+      expect(page).to have_css("select[name='asset_symbol'] option", text: "Apple Inc.")
+      expect(page).to have_no_css("select[name='asset_symbol'] option", text: "Bitcoin")
 
       select "Apple Inc.", from: "asset_symbol"
       main_select = find("select[name='asset_symbol']")

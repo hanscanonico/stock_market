@@ -49,7 +49,7 @@ RSpec.describe Indicators::AtrCalculatorService do
       it "returns only non-negative values" do
         result = described_class.call(asset_values: values, period: 14)
 
-        result[:value].compact.each { |v| expect(v).to be >= 0 }
+        expect(result[:value].compact).to all(be >= 0)
       end
     end
 
@@ -63,7 +63,7 @@ RSpec.describe Indicators::AtrCalculatorService do
 
           result = described_class.call(asset_values: values, period: 5)
 
-          result[:value].compact.each { |v| expect(v).to be_within(0.001).of(10.0) }
+          expect(result[:value].compact).to all(be_within(0.001).of(10.0))
         end
       end
 
@@ -77,7 +77,7 @@ RSpec.describe Indicators::AtrCalculatorService do
         result = described_class.call(asset_values: values, period: 3)
 
         # seed = (10+10+10)/3 = 10; all subsequent = (10*2 + 10)/3 = 10
-        result[:value].compact.each { |v| expect(v).to be_within(0.001).of(10.0) }
+        expect(result[:value].compact).to all(be_within(0.001).of(10.0))
       end
     end
 
@@ -91,7 +91,7 @@ RSpec.describe Indicators::AtrCalculatorService do
 
           result = described_class.call(asset_values: values, period: 5)
 
-          result[:value].compact.each { |v| expect(v).to be_within(0.001).of(0.0) }
+          expect(result[:value].compact).to all(be_within(0.001).of(0.0))
         end
       end
     end

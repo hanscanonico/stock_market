@@ -62,7 +62,7 @@ RSpec.describe Arena::AgentForm do
   describe "#public_selected?" do
     it "casts the submitted param" do
       expect(described_class.build(params: { public: "1" }).public_selected?).to be true
-      expect(described_class.build(params: {}).public_selected?).to be_falsey
+      expect(described_class.build(params: {})).not_to be_public_selected
     end
   end
 

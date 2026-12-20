@@ -57,12 +57,12 @@ RSpec.describe Arena::Agent do
   describe "visibility / horizon validation" do
     it "requires a competitive horizon for a public agent" do
       agent = build(:arena_agent, :owned, public: true, horizon: "continuous")
-      expect(agent).to be_invalid
+      expect(agent).not_to be_valid
     end
 
     it "requires continuous for a private agent" do
       agent = build(:arena_agent, :owned, public: false, horizon: "week")
-      expect(agent).to be_invalid
+      expect(agent).not_to be_valid
     end
 
     it "accepts a private continuous agent" do
@@ -77,14 +77,14 @@ RSpec.describe Arena::Agent do
 
       extra = build(:arena_agent, :private_agent, user: user)
 
-      expect(extra).to be_invalid
+      expect(extra).not_to be_valid
       expect(extra.errors[:base].join).to include("at most")
     end
   end
 
   describe "#strategy_key inclusion" do
     it "rejects an unknown strategy" do
-      expect(build(:arena_agent, strategy_key: "nope")).to be_invalid
+      expect(build(:arena_agent, strategy_key: "nope")).not_to be_valid
     end
   end
 end

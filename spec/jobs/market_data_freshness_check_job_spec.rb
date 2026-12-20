@@ -6,8 +6,7 @@ RSpec.describe MarketDataFreshnessCheckJob do
   include ActiveSupport::Testing::TimeHelpers
 
   before do
-    # sentry-rails' ActiveJob wrapper would call the unconfigured Sentry client once initialized? is stubbed.
-    allow_any_instance_of(described_class).to receive(:already_supported_by_sentry_integration?).and_return(true)
+    skip_sentry_job_wrapper(described_class)
     allow(Sentry).to receive(:initialized?).and_return(true)
     allow(Sentry).to receive(:capture_message)
   end

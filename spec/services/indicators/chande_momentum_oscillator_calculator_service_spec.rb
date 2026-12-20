@@ -6,7 +6,7 @@ RSpec.describe Indicators::ChandeMomentumOscillatorCalculatorService do
   describe ".call" do
     def build_values(closes)
       closes.map.with_index do |close, i|
-        instance_double("AssetValue", close: close, date: i.days.ago.to_date)
+        instance_double(Assets::Value, close: close, date: i.days.ago.to_date)
       end
     end
 
@@ -39,9 +39,7 @@ RSpec.describe Indicators::ChandeMomentumOscillatorCalculatorService do
         values = build_values(closes)
         result = described_class.call(asset_values: values, period: 14).fetch(:value)
 
-        result.compact.each do |cmo|
-          expect(cmo).to be_between(-100, 100)
-        end
+        expect(result.compact).to all(be_between(-100, 100))
       end
 
       it "returns the same length as asset_values" do
@@ -73,7 +71,7 @@ RSpec.describe Indicators::ChandeMomentumOscillatorCalculatorService do
         values = build_values(Array.new(20, 100.0))
         result = described_class.call(asset_values: values, period: 14).fetch(:value)
 
-        result.compact.each { |v| expect(v).to eq(0.0) }
+        expect(result.compact).to all(eq(0.0))
       end
     end
   end

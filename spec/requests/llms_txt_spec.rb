@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "llms.txt", type: :request do
+RSpec.describe "llms.txt" do
   let(:site) { "https://vantage-ledger.com" }
 
   it "serves plain UTF-8 text to anonymous visitors" do

@@ -42,9 +42,10 @@ RSpec.describe Articles::CalendarReturnsService do
   end
 
   context "with the latest close in the last week of a year still under way" do
-    around { |example| travel_to(Date.new(2025, 12, 29)) { example.run } }
-
-    before { seed_asset_values(index, [Date.new(2025, 12, 26)]) { { close: 90.0 } } }
+    before do
+      travel_to(Date.new(2025, 12, 29))
+      seed_asset_values(index, [Date.new(2025, 12, 26)]) { { close: 90.0 } }
+    end
 
     it "keeps that year out of the full-year summary" do
       result = described_class.call(symbol: "^TEST")

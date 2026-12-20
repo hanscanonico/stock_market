@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "SavedScreeners", type: :request do
+RSpec.describe "SavedScreeners" do
   let(:free_user) { create(:user) }
   let(:pro_user)  { create(:user, :pro) }
 

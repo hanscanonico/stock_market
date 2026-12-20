@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe Assets::ForeignExchange do
+  it_behaves_like "an asset subclass", :foreign_exchange, "foreign_exchange"
+
   describe ".counterpart_currencies" do
     it "returns the currency itself plus every currency reachable through a stored pair, sorted" do
       create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")

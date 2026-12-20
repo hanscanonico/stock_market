@@ -2,17 +2,16 @@
 
 require "rails_helper"
 
-RSpec.describe "Plan-gated asset features", type: :system do
-  before { driven_by(:rack_test) }
-
-  let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
-  let!(:comparison_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.", currency: "USD") }
-
+RSpec.describe "Plan-gated asset features" do
   before do
+    driven_by(:rack_test)
     create(:stock_value, asset: stock, date: 3.days.ago.to_date, close: 150.0, open: 149.0, high: 151.0, low: 148.0)
     create(:stock_value, asset: stock, date: 2.days.ago.to_date, close: 155.0, open: 154.0, high: 156.0, low: 153.0)
     create(:stock_value, asset: stock, date: 1.day.ago.to_date, close: 160.0, open: 159.0, high: 161.0, low: 158.0)
   end
+
+  let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
+  let!(:comparison_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.", currency: "USD") }
 
   context "as a guest" do
     it "shows full history quick-select buttons" do

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Instrument comparison select", type: :system, js: true do
+RSpec.describe "Instrument comparison select", :js do
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
   let!(:microsoft) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.") }
   let!(:bitcoin) { create(:crypto, symbol: "BTC", name: "Bitcoin") }
@@ -11,8 +11,8 @@ RSpec.describe "Instrument comparison select", type: :system, js: true do
     driven_by(:selenium_chrome_headless)
     accept_cookie_consent
 
-    [stock, microsoft].each do |asset|
-      [3, 2, 1].each { |days| create(:stock_value, asset: asset, date: days.days.ago.to_date, close: 100.0 + days) }
+    [stock, microsoft].product([3, 2, 1]).each do |asset, days|
+      create(:stock_value, asset: asset, date: days.days.ago.to_date, close: 100.0 + days)
     end
   end
 
@@ -26,7 +26,7 @@ RSpec.describe "Instrument comparison select", type: :system, js: true do
   end
 
   def open_select = find(".ts-control").click
-  def type_in_select(text) = find("#compare_with-ts-control").send_keys(text)
+  def type_in_select(text) = find_by_id("compare_with-ts-control").send_keys(text)
 
   it "fetches the options once, on focus, and searches them", :aggregate_failures do
     visit instrument_path(symbol: stock.symbol)
@@ -55,7 +55,7 @@ RSpec.describe "Instrument comparison select", type: :system, js: true do
     find(".ts-dropdown .option", text: "Microsoft Corp.").click
     click_button "Apply"
 
-    expect(page).to have_content("COMPARISON: AAPL VS MSFT")
+    expect(page).to have_text("COMPARISON: AAPL VS MSFT")
     expect(page).to have_css(".ts-control .item", text: "Microsoft Corp.")
   end
 

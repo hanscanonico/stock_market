@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Related instruments on instrument pages", type: :system do
+RSpec.describe "Related instruments on instrument pages" do
   before do
     driven_by(:rack_test)
     create(:etf, symbol: "GLD", name: "SPDR Gold Shares").tap do |asset|

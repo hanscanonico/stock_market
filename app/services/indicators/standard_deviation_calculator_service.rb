@@ -23,7 +23,7 @@ module Indicators
 
       closes  = all_values.map { |v| v.close.to_f }
       std_all = compute_std(closes)
-      @asset_values.size.times.map { |i| std_all[i + offset] }
+      Array.new(@asset_values.size) { |i| std_all[i + offset] }
     end
 
     def compute_std(closes)

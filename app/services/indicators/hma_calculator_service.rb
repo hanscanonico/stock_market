@@ -30,7 +30,7 @@ module Indicators
 
       diff = build_diff_series(wma_half, wma_full)
       hma_all = compute_wma_on_series(diff, sqrt_period)
-      actual_closes.size.times.map { |i| hma_all[i + offset] }
+      Array.new(actual_closes.size) { |i| hma_all[i + offset] }
     end
 
     def build_diff_series(wma_half, wma_full)

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Stocks Index", type: :system do
+RSpec.describe "Stocks Index" do
   before do
     driven_by(:rack_test)
   end
@@ -96,7 +96,7 @@ RSpec.describe "Stocks Index", type: :system do
         click_link "Crypto"
 
         expect(page).to have_text("BTC")
-        expect(page).not_to have_text("AAPL")
+        expect(page).to have_no_text("AAPL")
         expect(page).to have_css(".category-pill-active", text: "Crypto")
       end
     end
@@ -118,8 +118,8 @@ RSpec.describe "Stocks Index", type: :system do
       click_button "Search"
 
       expect(page).to have_text("AAPL")
-      expect(page).not_to have_text("APPL.X")
-      expect(page).not_to have_text("MSFT")
+      expect(page).to have_no_text("APPL.X")
+      expect(page).to have_no_text("MSFT")
     end
 
     context "when searching" do
@@ -151,7 +151,7 @@ RSpec.describe "Stocks Index", type: :system do
 
         expect(page).to have_field("search", with: "apple")
         expect(page).to have_text("APPL.X")
-        expect(page).not_to have_text("AAPL")
+        expect(page).to have_no_text("AAPL")
       end
     end
   end

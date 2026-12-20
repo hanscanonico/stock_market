@@ -3,7 +3,7 @@
 require "rails_helper"
 
 # Prices import once a day (config/recurring.yml), so public copy must not promise anything fresher.
-RSpec.describe "Data freshness claims", type: :request do
+RSpec.describe "Data freshness claims" do
   let(:overclaim) { /real[- ]?time|temps[- ]r[ée]el|\ben direct\b|\blive (?:prices?|exchange rates?|quotes?|data)\b/i }
 
   Rails.root.glob("config/locales/*.yml").each do |locale_file|

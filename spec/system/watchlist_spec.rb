@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Watchlist", type: :system do
+RSpec.describe "Watchlist" do
   before do
     driven_by(:rack_test)
   end
@@ -14,12 +14,12 @@ RSpec.describe "Watchlist", type: :system do
     it "does not see watchlist toggle on asset index" do
       create(:stock, symbol: "AAPL")
       visit instruments_path
-      expect(page).not_to have_css(".watchlist-toggle")
+      expect(page).to have_no_css(".watchlist-toggle")
     end
 
     it "does not see watchlist link in navbar" do
       visit root_path
-      expect(page).not_to have_link(I18n.t("nav.watchlist"))
+      expect(page).to have_no_link(I18n.t("nav.watchlist"))
     end
 
     it "is redirected to sign-in page for /watchlist" do

@@ -81,13 +81,13 @@ RSpec.configure do |config|
                               end
   end
 
-  config.before(:each, type: :feature, js: true) do
+  config.before(:each, :js, type: :feature) do
     accept_cookie_consent
   end
 
   # The browser log buffer is per session and only drains when read; drain it so examples
   # never inherit the previous example's console errors.
-  config.before(:each, type: :feature, js: true) do
+  config.before(:each, :js, type: :feature) do
     page.driver.browser.logs.get(:browser)
   end
 

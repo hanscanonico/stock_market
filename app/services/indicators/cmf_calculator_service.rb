@@ -22,7 +22,7 @@ module Indicators
       return Array.new(@asset_values.size) if all_values.size < @period
 
       cmf_all = compute_cmf(all_values)
-      @asset_values.size.times.map { |i| cmf_all[i + offset] }
+      Array.new(@asset_values.size) { |i| cmf_all[i + offset] }
     end
 
     def compute_cmf(values)

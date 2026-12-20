@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe Indicators::FisherTransformCalculatorService do
   def build_values(rows)
-    rows.map { |h, l| instance_double("AssetValue", high: h.to_f, low: l.to_f) }
+    rows.map { |h, l| instance_double(Assets::Value, high: h.to_f, low: l.to_f) }
   end
 
   describe ".call" do

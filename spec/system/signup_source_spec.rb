@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Signup source", type: :system do
+RSpec.describe "Signup source" do
   before do
     driven_by(:rack_test)
     allow(Rails.configuration.x).to receive(:signup_minimum_fill_seconds).and_return(0)

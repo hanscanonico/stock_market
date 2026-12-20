@@ -25,7 +25,7 @@ module Indicators
 
       closes  = all_values.map { |v| v.close.to_f }
       dpo_all = compute_dpo(closes, shift)
-      @asset_values.size.times.map { |i| dpo_all[i + offset] }
+      Array.new(@asset_values.size) { |i| dpo_all[i + offset] }
     end
 
     def compute_dpo(closes, shift)

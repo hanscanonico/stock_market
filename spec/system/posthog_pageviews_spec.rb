@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "PostHog pageviews", type: :system, js: true do
+RSpec.describe "PostHog pageviews", :js do
   fake_posthog = <<~JS
     await new Promise((resolve) => {
       const poll = setInterval(() => {

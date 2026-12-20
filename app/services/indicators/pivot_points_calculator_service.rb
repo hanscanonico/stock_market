@@ -24,7 +24,7 @@ module Indicators
 
       offset = @warmup_values.length
 
-      @asset_values.size.times.map do |i|
+      Array.new(@asset_values.size) do |i|
         prev = (i + offset).zero? ? nil : all_values[i + offset - 1]
         next nil if prev.nil?
 

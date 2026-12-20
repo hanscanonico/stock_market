@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "PostHog identify", type: :system, js: true do
+RSpec.describe "PostHog identify", :js do
   fake_posthog = <<~JS
     window.__posthogIdentified = []
     export default {

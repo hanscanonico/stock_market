@@ -12,6 +12,7 @@ RSpec.describe Arena::Quotes do
       def usd_rates(currencies, **) = rates.slice(*currencies)
     end.new(points, rates)
   end
+  let(:eur_stock) { build_stubbed(:stock, currency: "EUR") }
 
   def point(close:, date: on, volume: 1_000, prev_close: close, prev_date: date - 1, prev_volume: 2_000,
             prev_prev_close: prev_close)
@@ -23,8 +24,6 @@ RSpec.describe Arena::Quotes do
   def quote_for(asset)
     described_class.new(market: market, on: on).for([asset]).fetch(asset.id)
   end
-
-  let(:eur_stock) { build_stubbed(:stock, currency: "EUR") }
 
   it "converts the day's close to USD at the day's rate" do
     points[eur_stock.id] = point(close: 100)

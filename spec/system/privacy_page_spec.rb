@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Privacy page", type: :system do
+RSpec.describe "Privacy page" do
   before { driven_by(:rack_test) }
 
   it "is reachable from the footer" do

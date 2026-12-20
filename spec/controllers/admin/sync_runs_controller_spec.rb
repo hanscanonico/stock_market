@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Admin::SyncRunsController, type: :controller do
+RSpec.describe Admin::SyncRunsController do
   render_views
 
   describe "when user is not logged in" do

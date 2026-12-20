@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe Indicators::TsiCalculatorService do
   def build_values(closes)
-    closes.map { |c| instance_double("AssetValue", close: c.to_f) }
+    closes.map { |c| instance_double(Assets::Value, close: c.to_f) }
   end
 
   describe ".call" do

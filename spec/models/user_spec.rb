@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe User, type: :model do
+RSpec.describe User do
   describe "validations" do
     it { is_expected.to validate_presence_of(:email) }
     it { is_expected.to validate_presence_of(:password) }
@@ -126,35 +126,35 @@ RSpec.describe User, type: :model do
 
   describe "devise modules" do
     it "includes database_authenticatable" do
-      expect(User.devise_modules).to include(:database_authenticatable)
+      expect(described_class.devise_modules).to include(:database_authenticatable)
     end
 
     it "includes registerable" do
-      expect(User.devise_modules).to include(:registerable)
+      expect(described_class.devise_modules).to include(:registerable)
     end
 
     it "includes recoverable" do
-      expect(User.devise_modules).to include(:recoverable)
+      expect(described_class.devise_modules).to include(:recoverable)
     end
 
     it "includes rememberable" do
-      expect(User.devise_modules).to include(:rememberable)
+      expect(described_class.devise_modules).to include(:rememberable)
     end
 
     it "includes validatable" do
-      expect(User.devise_modules).to include(:validatable)
+      expect(described_class.devise_modules).to include(:validatable)
     end
 
     it "includes confirmable" do
-      expect(User.devise_modules).to include(:confirmable)
+      expect(described_class.devise_modules).to include(:confirmable)
     end
 
     it "includes lockable" do
-      expect(User.devise_modules).to include(:lockable)
+      expect(described_class.devise_modules).to include(:lockable)
     end
 
     it "includes timeoutable" do
-      expect(User.devise_modules).to include(:timeoutable)
+      expect(described_class.devise_modules).to include(:timeoutable)
     end
   end
 

@@ -4,11 +4,12 @@ require "rails_helper"
 
 # cdn.jsdelivr.net is blocked in mainland China: assets must be self-hosted, and a missing
 # Chart.js must degrade to a warning rather than a blank canvas.
-RSpec.describe "Instrument page front-end dependencies", type: :system, js: true do
+RSpec.describe "Instrument page front-end dependencies", :js do
   let!(:index) do
     create(:index, symbol: "^TWII", name: "TSEC weighted index", currency: "TWD")
   end
   let(:user) { create(:user) }
+  let(:injected_script_ids) { [] }
 
   before do
     driven_by(:selenium_chrome_headless)
@@ -30,8 +31,8 @@ RSpec.describe "Instrument page front-end dependencies", type: :system, js: true
   after do
     browser = page.driver.browser
     browser.execute_cdp("Network.setBlockedURLs", urls: [])
-    if @console_script_id
-      browser.execute_cdp("Page.removeScriptToEvaluateOnNewDocument", identifier: @console_script_id)
+    injected_script_ids.each do |id|
+      browser.execute_cdp("Page.removeScriptToEvaluateOnNewDocument", identifier: id)
     end
     browser.execute_cdp("Network.disable")
   end
@@ -145,7 +146,7 @@ RSpec.describe "Instrument page front-end dependencies", type: :system, js: true
         window.addEventListener("unhandledrejection", (e) => window.__consoleLog.push(String(e.reason)))
       JS
     )
-    @console_script_id = result["identifier"]
+    injected_script_ids << result["identifier"]
   end
 
   def browser_log_messages

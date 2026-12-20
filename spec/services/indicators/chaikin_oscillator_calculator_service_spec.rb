@@ -6,7 +6,7 @@ RSpec.describe Indicators::ChaikinOscillatorCalculatorService do
   describe ".call" do
     def build_values(highs, lows, closes, volumes)
       highs.zip(lows, closes, volumes).map.with_index do |(h, l, c, v), i|
-        instance_double("AssetValue", high: h, low: l, close: c, volume: v, date: i.days.ago.to_date)
+        instance_double(Assets::Value, high: h, low: l, close: c, volume: v, date: i.days.ago.to_date)
       end
     end
 
@@ -42,7 +42,7 @@ RSpec.describe Indicators::ChaikinOscillatorCalculatorService do
         values = uniform_values(20, high: 110, low: 90, close: 100, volume: 1000)
         result = described_class.call(asset_values: values).fetch(:value)
 
-        result.compact.each { |v| expect(v).to be_within(0.01).of(0.0) }
+        expect(result.compact).to all(be_within(0.01).of(0.0))
       end
     end
 

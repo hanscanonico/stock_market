@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe LocaleHelper, type: :helper do
+RSpec.describe LocaleHelper do
   describe "#alternate_locale_path" do
     it "keeps the query string" do
       allow(helper.request).to receive_messages(path: "/fr/instruments", query_string: "category=crypto")

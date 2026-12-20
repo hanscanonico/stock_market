@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Home page", type: :system do
+RSpec.describe "Home page" do
   before { driven_by(:rack_test) }
 
   describe "hero" do
@@ -12,7 +12,7 @@ RSpec.describe "Home page", type: :system do
       expect(page).to have_css("h1", count: 1)
       within(".home-hero") do
         expect(page).to have_css("h1", text: /US stock/)
-        expect(page).not_to have_text(/real.?time/i)
+        expect(page).to have_no_text(/real.?time/i)
       end
     end
 
@@ -43,7 +43,7 @@ RSpec.describe "Home page", type: :system do
     it "cannot be dismissed" do
       visit root_path
 
-      within(".home-hero") { expect(page).not_to have_css("button") }
+      within(".home-hero") { expect(page).to have_no_css("button") }
     end
 
     context "with a signed-in user" do
@@ -52,7 +52,7 @@ RSpec.describe "Home page", type: :system do
       it "goes straight to the listing" do
         visit root_path
 
-        expect(page).not_to have_css(".home-hero")
+        expect(page).to have_no_css(".home-hero")
         expect(page).to have_css(".search-container")
       end
     end
@@ -61,20 +61,20 @@ RSpec.describe "Home page", type: :system do
       it "stays off the instruments listing" do
         visit instruments_path
 
-        expect(page).not_to have_css(".home-hero")
+        expect(page).to have_no_css(".home-hero")
         expect(page).to have_css(".search-container")
       end
 
       it "stays out of search results" do
         visit root_path(search: "apple")
 
-        expect(page).not_to have_css(".home-hero")
+        expect(page).to have_no_css(".home-hero")
       end
 
       it "stays out of a category listing" do
         visit root_path(category: "stock")
 
-        expect(page).not_to have_css(".home-hero")
+        expect(page).to have_no_css(".home-hero")
       end
     end
 
@@ -84,7 +84,7 @@ RSpec.describe "Home page", type: :system do
 
         within(".home-hero") do
           expect(page).to have_css("h1", text: /une action remplit/)
-          expect(page).not_to have_text(/temps réel/i)
+          expect(page).to have_no_text(/temps réel/i)
         end
       end
 

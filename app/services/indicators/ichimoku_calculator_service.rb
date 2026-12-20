@@ -64,11 +64,11 @@ module Indicators
     end
 
     def slice(series, offset, size)
-      size.times.map { |i| series[i + offset] }
+      Array.new(size) { |i| series[i + offset] }
     end
 
     def compute_senkou_a(tenkan_all, kijun_all, offset, size)
-      size.times.map do |i|
+      Array.new(size) do |i|
         src = i + offset - @kijun
         next nil if src.negative?
 
@@ -81,7 +81,7 @@ module Indicators
     end
 
     def compute_senkou_b(senkou_b_all, offset, size)
-      size.times.map do |i|
+      Array.new(size) do |i|
         src = i + offset - @kijun
         next nil if src.negative?
 
@@ -90,7 +90,7 @@ module Indicators
     end
 
     def compute_chikou(closes, offset, size)
-      size.times.map do |i|
+      Array.new(size) do |i|
         src = i + offset + @kijun
         src < closes.size ? closes[src] : nil
       end

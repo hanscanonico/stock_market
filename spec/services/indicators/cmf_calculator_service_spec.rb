@@ -6,7 +6,7 @@ RSpec.describe Indicators::CmfCalculatorService do
   describe ".call" do
     def build_values(data)
       data.map do |row|
-        instance_double("AssetValue",
+        instance_double(Assets::Value,
                         high: row[:high].to_f,
                         low: row[:low].to_f,
                         close: row[:close].to_f,
@@ -33,7 +33,7 @@ RSpec.describe Indicators::CmfCalculatorService do
         values = build_values(closes.map { |c| uniform_bar(c) })
         result = described_class.call(asset_values: values, period: 20).fetch(:value)
 
-        result.compact.each { |v| expect(v).to be_between(-1.0, 1.0) }
+        expect(result.compact).to all(be_between(-1.0, 1.0))
       end
 
       it "returns nil before period bars are available" do

@@ -2,8 +2,8 @@
 
 FactoryBot.define do
   factory :saved_screener_match do
-    association :saved_screener
-    association :asset, factory: :stock
+    saved_screener
+    asset factory: %i[stock]
 
     first_matched_on { Date.current }
     last_matched_on  { Date.current }

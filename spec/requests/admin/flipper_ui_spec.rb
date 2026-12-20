@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Flipper UI", type: :request do
+RSpec.describe "Flipper UI" do
   let(:features_path) { "#{flipper_ui_path}/features" }
 
   before { Flipper.add(:example_flag) }

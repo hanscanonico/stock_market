@@ -99,7 +99,7 @@ module Arena
     end
 
     def strategy_selectable_by_user
-      return unless Arena::StrategyRegistry.keys.include?(strategy_key)
+      return unless Arena::StrategyRegistry.key?(strategy_key)
       return unless Arena::StrategyRegistry.fetch(strategy_key).house_only
 
       errors.add(:strategy_key, :inclusion)

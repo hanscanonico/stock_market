@@ -3,7 +3,7 @@
 require "rails_helper"
 
 # The guard of docs/adr/0013-arena-backtest-engine.md: both engines run the same rules, so they keep the same books.
-RSpec.describe Arena::ReplayService, "parity with the live engine" do
+RSpec.describe Arena::ReplayService do
   let(:starts_on) { Date.new(2024, 12, 2) }
   let(:ends_on) { Date.new(2025, 3, 14) }
   let(:history_from) { Date.new(2024, 8, 1) }

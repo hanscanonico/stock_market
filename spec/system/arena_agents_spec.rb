@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Alpha Arena — user agents", type: :system do
+RSpec.describe "Alpha Arena — user agents" do
   let(:pro) { create(:user, :pro) }
   let(:free) { create(:user) }
 
@@ -65,7 +65,7 @@ RSpec.describe "Alpha Arena — user agents", type: :system do
       expect(page).to have_text(I18n.t("arena.agents.index.visibility_private"))
 
       visit alpha_arena_path
-      expect(page).to have_no_content("My Reverter")
+      expect(page).to have_no_text("My Reverter")
     end
 
     it "hides a private agent's detail page from other users" do
@@ -76,7 +76,7 @@ RSpec.describe "Alpha Arena — user agents", type: :system do
       visit alpha_arena_agent_path(agent.slug)
 
       expect(page).to have_current_path(alpha_arena_path)
-      expect(page).to have_no_content("Secret Bot")
+      expect(page).to have_no_text("Secret Bot")
     end
   end
 
@@ -139,15 +139,15 @@ RSpec.describe "Alpha Arena — user agents", type: :system do
 
       # Default strategy (Mean Reverter / oversold_rsi) shows its RSI param
       expect(page).to have_field(I18n.t("arena.agents.form.param_labels.max_rsi"))
-      expect(page).to have_no_field(I18n.t("arena.agents.form.param_labels.lookback"), visible: true)
+      expect(page).to have_no_field(I18n.t("arena.agents.form.param_labels.lookback"), visible: :visible)
 
       select "Momentum Rider", from: I18n.t("arena.agents.form.strategy")
       expect(page).to have_field(I18n.t("arena.agents.form.param_labels.lookback"))
-      expect(page).to have_no_field(I18n.t("arena.agents.form.param_labels.max_rsi"), visible: true)
+      expect(page).to have_no_field(I18n.t("arena.agents.form.param_labels.max_rsi"), visible: :visible)
 
-      expect(page).to have_no_select(I18n.t("arena.agents.form.horizon"), visible: true)
+      expect(page).to have_no_select(I18n.t("arena.agents.form.horizon"), visible: :visible)
       choose I18n.t("arena.agents.form.public")
-      expect(page).to have_select(I18n.t("arena.agents.form.horizon"), visible: true)
+      expect(page).to have_select(I18n.t("arena.agents.form.horizon"), visible: :visible)
     end
   end
 end

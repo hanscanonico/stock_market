@@ -8,6 +8,7 @@ RSpec.describe Currencies::DisplayCurrencyResolverService do
 
   let(:start_date) { 3.days.ago.to_date }
   let(:end_date)   { 1.day.ago.to_date }
+  let(:asset_values) { stock.asset_values.by_date_range(start_date, end_date) }
 
   before do
     [3, 2, 1].each do |n|
@@ -15,8 +16,6 @@ RSpec.describe Currencies::DisplayCurrencyResolverService do
       create(:stock_value, asset: eur_fx, date: n.days.ago.to_date, close: 1.1, open: 1.1, high: 1.11, low: 1.09)
     end
   end
-
-  let(:asset_values) { stock.asset_values.by_date_range(start_date, end_date) }
 
   def call(**overrides)
     described_class.call(
@@ -51,6 +50,7 @@ RSpec.describe Currencies::DisplayCurrencyResolverService do
 
     context "with a comparison asset" do
       let(:comp_stock) { create(:stock, currency: "EUR") }
+      let(:comp_values) { comp_stock.asset_values.by_date_range(start_date, end_date) }
 
       before do
         [3, 2, 1].each do |n|
@@ -58,8 +58,6 @@ RSpec.describe Currencies::DisplayCurrencyResolverService do
                                close: 50.0, open: 50.0, high: 51.0, low: 49.0)
         end
       end
-
-      let(:comp_values) { comp_stock.asset_values.by_date_range(start_date, end_date) }
 
       context "when comparison_mode is true and requested is available" do
         it "returns the requested currency" do

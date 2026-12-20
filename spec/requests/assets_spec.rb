@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Assets", type: :request do
+RSpec.describe "Assets" do
   describe "GET /instruments/:symbol" do
     let(:asset) { create(:stock, symbol: "EA", name: "Electronic Arts Inc.") }
 

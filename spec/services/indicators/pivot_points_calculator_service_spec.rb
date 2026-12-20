@@ -6,7 +6,7 @@ RSpec.describe Indicators::PivotPointsCalculatorService do
   describe ".call" do
     def build_values(bars)
       bars.map do |b|
-        instance_double("AssetValue",
+        instance_double(Assets::Value,
                         high: b[:h].to_f,
                         low: b[:l].to_f,
                         close: b[:c].to_f)
