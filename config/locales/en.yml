@@ -61,7 +61,6 @@ en:
       managed: "You sign in with Google, so there is no email or password to change here."
 
   nav:
-    brand: "VantageLedger"
     assets: "Assets"
     investment_simulation: "Investment Simulation"
     articles: "Articles"
@@ -626,12 +625,12 @@ en:
 
   privacy:
     seo:
-      title: "Privacy policy - VantageLedger"
+      title: "Privacy policy"
       description: "What VantageLedger collects, why, who processes it, and how to delete your account and data."
 
   about:
     seo:
-      title: "About - VantageLedger"
+      title: "About"
       description: "Who runs VantageLedger, where its market data comes from, and how to report a correction."
 
   support:
@@ -639,7 +638,7 @@ en:
     description: "If something isn't working or you have a question, we're here to help."
     cta: "Send us an email at"
     seo:
-      title: "Support - VantageLedger"
+      title: "Support"
       description: "Contact VantageLedger support for help with any issue or question."
 
   shared:

@@ -3,6 +3,23 @@
 require "rails_helper"
 
 RSpec.describe SeoHelper do
+  def flat_translations(tree, prefix = nil)
+    tree.flat_map do |key, value|
+      path = [prefix, key].compact.join(".")
+      value.is_a?(Hash) ? flat_translations(value, path) : [[path, value]]
+    end
+  end
+
+  describe "translated titles" do
+    I18n.available_locales.each do |locale|
+      it "leaves the brand to the set_seo suffix in every #{locale} title key" do
+        titles = flat_translations(I18n.t(".", locale: locale)).select { |key, _| key.match?(/[._]title\z/) }
+
+        expect(titles.select { |_, text| text.to_s.include?(described_class::SITE_NAME) }).to be_empty
+      end
+    end
+  end
+
   describe "#set_seo" do
     before do
       allow(helper.request).to receive_messages(original_url: "https://vantage-ledger.com/instruments?page=2", route_uri_pattern: "/screeners(.:format)")

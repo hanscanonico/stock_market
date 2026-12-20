@@ -98,7 +98,6 @@ fr:
         other: "presque %{count} ans"
 
   nav:
-    brand: "VantageLedger"
     assets: "Actifs"
     investment_simulation: "Simulation"
     articles: "Articles"
@@ -665,12 +664,12 @@ fr:
 
   privacy:
     seo:
-      title: "Politique de confidentialité - VantageLedger"
+      title: "Politique de confidentialité"
       description: "Ce que VantageLedger collecte, pourquoi, qui le traite, et comment supprimer votre compte et vos données."
 
   about:
     seo:
-      title: "À propos - VantageLedger"
+      title: "À propos"
       description: "Qui gère VantageLedger, d'où viennent ses données de marché et comment signaler une correction."
 
   support:
@@ -678,7 +677,7 @@ fr:
     description: "Si quelque chose ne fonctionne pas ou si vous avez une question, nous sommes là pour vous aider."
     cta: "Envoyez-nous un e-mail à"
     seo:
-      title: "Support - VantageLedger"
+      title: "Support"
       description: "Contactez le support VantageLedger pour toute question ou problème."
 
   shared:
