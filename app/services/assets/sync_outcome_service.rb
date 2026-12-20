@@ -26,7 +26,8 @@ module Assets
     private
 
     def record_success
-      record_attempt(asset: @asset, status: "succeeded", data_through: @asset.asset_values.maximum(:date))
+      data_through = best_effort { @asset.asset_values.maximum(:date) }
+      record_attempt(asset: @asset, status: "succeeded", data_through: data_through)
       best_effort { OutboxEvent.record_asset_data_updated!(@asset) }
       best_effort do
         broadcast_row(@asset)

@@ -69,6 +69,16 @@ RSpec.describe Assets::SyncOutcomeService do
       end
     end
 
+    context "with a data horizon that cannot be read" do
+      before { allow(asset).to receive(:asset_values).and_raise(ActiveRecord::StatementInvalid, "db blip") }
+
+      it "records the success without one and still emits the event" do
+        expect { record }.not_to raise_error
+        expect(attempt).to have_attributes(status: "succeeded", data_through: nil)
+        expect(data_updated_events.count).to eq(1)
+      end
+    end
+
     context "with an outbox event that cannot be written" do
       before do
         allow(OutboxEvent).to receive(:record_asset_data_updated!).and_raise(ActiveRecord::StatementInvalid, "blip")

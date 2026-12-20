@@ -175,13 +175,15 @@ namespace :data do
                  history: :reread)
     category ||= Asset.determine_category(symbol)
     outcome = { symbol: symbol, name: name, category: category, price_source: price_source }
-    asset = Assets::SyncService.call(symbol: symbol, name: name, category: category, description: description,
-                                     price_source: price_source, history: history)
-    Assets::SyncOutcomeService.call(**outcome, asset: asset)
-    puts "✅ Import completed!"
-  rescue StandardError => e
-    Assets::SyncOutcomeService.call(**outcome, error: e)
-    puts "❌ Error during import: #{e.message}"
-    exit 1
+    begin
+      asset = Assets::SyncService.call(symbol: symbol, name: name, category: category, description: description,
+                                       price_source: price_source, history: history)
+      Assets::SyncOutcomeService.call(**outcome, asset: asset)
+      puts "✅ Import completed!"
+    rescue StandardError => e
+      Assets::SyncOutcomeService.call(**outcome, error: e)
+      puts "❌ Error during import: #{e.message}"
+      exit 1
+    end
   end
 end
