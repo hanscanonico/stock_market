@@ -98,22 +98,51 @@ RSpec.describe IndicatorAlert do
   end
 
   describe "#claim_trigger!" do
+    def answer(value, bar_date: Date.current)
+      Indicators::Answer.new(state: :holds, bar_date: bar_date, value: value)
+    end
+
+    it "stamps the evaluated bar it fired on" do
+      alert = create(:indicator_alert, user: user, asset: asset)
+      alert.claim_trigger!(answer(72.5, bar_date: Date.new(2026, 12, 18)))
+      expect(alert.reload.last_triggered_bar_on).to eq(Date.new(2026, 12, 18))
+    end
+
+    context "with the cooldown over but no new bar since the last firing" do
+      it "refuses to fire again on the same bar" do
+        alert = create(:indicator_alert, user: user, asset: asset, cooldown_hours: 1)
+        alert.claim_trigger!(answer(72.5, bar_date: Date.new(2026, 12, 18)))
+        alert.update_columns(last_triggered_at: 2.days.ago)
+
+        expect(alert.claim_trigger!(answer(73.0, bar_date: Date.new(2026, 12, 18)))).to be(false)
+        expect(alert.reload.last_value).to eq(72.5)
+      end
+
+      it "fires on a later bar" do
+        alert = create(:indicator_alert, user: user, asset: asset, cooldown_hours: 1)
+        alert.claim_trigger!(answer(72.5, bar_date: Date.new(2026, 12, 18)))
+        alert.update_columns(last_triggered_at: 2.days.ago)
+
+        expect(alert.claim_trigger!(answer(73.0, bar_date: Date.new(2026, 12, 21)))).to be(true)
+      end
+    end
+
     it "stamps the trigger time and value and returns true" do
       alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
-      expect(alert.claim_trigger!(72.5)).to be(true)
+      expect(alert.claim_trigger!(answer(72.5))).to be(true)
       expect(alert.last_triggered_at).to be_within(5.seconds).of(Time.current)
       expect(alert.last_value).to eq(72.5)
     end
 
     it "keeps a repeating alert active" do
       alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
-      alert.claim_trigger!(72.5)
+      alert.claim_trigger!(answer(72.5))
       expect(alert.reload).to be_active
     end
 
     it "deactivates a one-shot alert" do
       alert = create(:indicator_alert, user: user, asset: asset, repeat: false)
-      alert.claim_trigger!(72.5)
+      alert.claim_trigger!(answer(72.5))
       expect(alert.reload).not_to be_active
     end
 
@@ -121,7 +150,7 @@ RSpec.describe IndicatorAlert do
       alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
       alert.update_columns(indicator_kind: "sma", period: 5)
 
-      expect(alert.reload.claim_trigger!(72.5)).to be(true)
+      expect(alert.reload.claim_trigger!(answer(72.5))).to be(true)
       expect(alert.reload.last_value).to eq(72.5)
     end
 
@@ -129,7 +158,7 @@ RSpec.describe IndicatorAlert do
       alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
       alert.update_columns(updated_at: 1.day.ago)
 
-      alert.claim_trigger!(72.5)
+      alert.claim_trigger!(answer(72.5))
 
       expect(alert.reload.updated_at).to be_within(5.seconds).of(Time.current)
     end
@@ -138,18 +167,18 @@ RSpec.describe IndicatorAlert do
       it "returns false from a stale instance and keeps the winning claim's data" do
         alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
         stale = described_class.find(alert.id)
-        alert.claim_trigger!(72.5)
+        alert.claim_trigger!(answer(72.5))
 
-        expect(stale.claim_trigger!(99.0)).to be(false)
+        expect(stale.claim_trigger!(answer(99.0))).to be(false)
         expect(alert.reload.last_value).to eq(72.5)
       end
 
       it "does not re-fire a one-shot alert the concurrent run deactivated" do
         alert = create(:indicator_alert, user: user, asset: asset, repeat: false)
         stale = described_class.find(alert.id)
-        alert.claim_trigger!(72.5)
+        alert.claim_trigger!(answer(72.5))
 
-        expect(stale.claim_trigger!(99.0)).to be(false)
+        expect(stale.claim_trigger!(answer(99.0))).to be(false)
         expect(alert.reload).not_to be_active
       end
     end

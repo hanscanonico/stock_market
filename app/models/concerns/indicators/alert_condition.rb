@@ -8,6 +8,10 @@ module Indicators
       Comparator.fetch(comparator).crossing?
     end
 
+    def indicator_specs
+      [IndicatorSpec.left(self), IndicatorSpec.compare(self)].compact
+    end
+
     def condition_met?(curr_left:, curr_right:, prev_left: nil, prev_right: nil)
       Comparator.fetch(comparator).met?(curr_left: curr_left, curr_right: curr_right,
                                         prev_left: prev_left, prev_right: prev_right)

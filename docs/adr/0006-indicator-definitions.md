@@ -33,9 +33,10 @@ could disagree with the chart beside it or never match.
   its full-history value, measured against the output's typical size because a share of the value
   itself explodes where a series crosses zero. Smoothed indicators settle over a multiple of their
   period, so they declare `warmup_periods`; `warmup_extra` covers fixed lookbacks.
-- **`FULL_WINDOW` is 1010 rows**, the window the alert job and snapshots load. TEMA(200) needs 1005 to
-  settle. OBV, ADL and VWAP accumulate from wherever the window starts and never settle, so
-  `full_window` makes them load it too, matching what an alert on them computes.
+- **Every condition reads a series from its own `rows_needed` window** ending at the evaluated bar,
+  for alerts, screens and snapshots alike, so the same series has one value on a bar whoever asks.
+  `FULL_WINDOW` is 1010 rows, the cap: TEMA(200) needs 1005 to settle. OBV, ADL and VWAP accumulate
+  from wherever the window starts and never settle, so `full_window` gives them the whole cap.
 
 `spec/models/indicator_registry_contract_spec.rb` enforces all of this over the whole registry. Its
 fixtures include trends, collapses and volatility regime changes: a driftless random walk passed

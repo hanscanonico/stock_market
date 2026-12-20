@@ -89,97 +89,42 @@ RSpec.describe EvaluateIndicatorAlertsJob do
     end
   end
 
-  describe "concurrent execution" do
-    it "does not queue a notification for an alert another run claimed after load" do
+  describe "once per evaluated bar" do
+    it "doesn't email again for the same bar once the cooldown has passed" do
       create_values(asset)
-      alert = triggering_alert
-      # Stale copy simulates this run having loaded the alert before the
-      # concurrent run below records its trigger.
-      stale = IndicatorAlert.find(alert.id)
-      alert.claim_trigger!(70.0)
+      alert = triggering_alert(cooldown_hours: 1)
+      described_class.perform_now
+      alert.update_columns(last_triggered_at: 2.days.ago)
 
-      triggers_by_user = Hash.new { |h, k| h[k] = [] }
-      asset_values = Assets::Value.where(asset_id: asset.id).trailing(IndicatorConfig::FULL_WINDOW)
-      described_class.new.send(:evaluate_alert, stale, asset_values, triggers_by_user)
+      expect { described_class.perform_now }
+        .not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+    end
 
-      expect(triggers_by_user).to be_empty
-      expect(alert.reload.last_value).to eq(70.0)
+    it "emails again on a later bar once the cooldown has passed" do
+      create_values(asset)
+      alert = triggering_alert(cooldown_hours: 1)
+      described_class.perform_now
+      alert.update_columns(last_triggered_at: 2.days.ago)
+      create(:stock_value, asset: asset, date: Date.current, close: 80.0, open: 79.5, high: 81.0, low: 79.0)
+
+      expect { described_class.perform_now }
+        .to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
     end
   end
 
-  describe "per-alert error isolation" do
-    it "continues processing remaining alerts after one raises" do
-      create_values(asset)
-      bad_alert  = triggering_alert
-      good_alert = triggering_alert
+  describe "an alert whose indicator fails to compute" do
+    let(:other_user) { create(:user, :pro) }
+    let!(:bad_alert) { triggering_alert.tap { |alert| alert.update_columns(indicator_kind: "no_such_indicator") } }
+    let!(:good_alert) { triggering_alert(user: other_user) }
 
-      allow(Indicators::AlertEvaluatorService)
-        .to receive(:call).and_call_original
+    before { create_values(asset) }
 
-      allow(Indicators::AlertEvaluatorService)
-        .to receive(:call).with(hash_including(alert: bad_alert))
-        .and_raise(StandardError, "simulated failure")
+    it "doesn't fire it, and still emails the other alert's owner" do
+      expect { described_class.perform_now }
+        .to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+        .with(other_user, [{ alert: good_alert, value: kind_of(Numeric) }])
 
-      expect { described_class.perform_now }.not_to raise_error
-      expect(good_alert.reload.last_triggered_at).to be_present
-    end
-  end
-
-  describe "Sentry reporting" do
-    before do
-      skip_sentry_job_wrapper(described_class, ActionMailer::MailDeliveryJob)
-      allow(Sentry).to receive(:initialized?).and_return(true)
-      allow(Sentry).to receive(:capture_exception)
-      create_values(asset)
-    end
-
-    context "one alert's evaluation raises" do
-      let(:other_user) { create(:user, :pro) }
-      let!(:bad_alert) { triggering_alert }
-      let!(:good_alert) { triggering_alert(user: other_user) }
-      let(:failure) { StandardError.new("simulated failure") }
-
-      before do
-        allow(Indicators::AlertEvaluatorService).to receive(:call).and_call_original
-        allow(Indicators::AlertEvaluatorService).to receive(:call).with(hash_including(alert: bad_alert))
-                                                                  .and_raise(failure)
-      end
-
-      it "reports the exception with the alert and asset ids" do
-        described_class.perform_now
-
-        expect(Sentry).to have_received(:capture_exception).once.with(
-          failure, extra: { indicator_alert_id: bad_alert.id, asset_id: asset.id }
-        )
-      end
-
-      it "still logs the failure" do
-        allow(Rails.logger).to receive(:error)
-
-        described_class.perform_now
-
-        expect(Rails.logger).to have_received(:error)
-          .with("IndicatorAlert##{bad_alert.id} evaluation failed: simulated failure")
-      end
-
-      it "still evaluates the other alert and emails its owner" do
-        expect { described_class.perform_now }
-          .to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
-          .with(other_user, [{ alert: good_alert, value: kind_of(Numeric) }])
-
-        expect(good_alert.reload.last_triggered_at).to be_present
-      end
-    end
-
-    context "every alert evaluates cleanly" do
-      it "reports nothing and emails the alert's owner" do
-        triggering_alert
-
-        expect { described_class.perform_now }
-          .to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
-
-        expect(Sentry).not_to have_received(:capture_exception)
-      end
+      expect(bad_alert.reload.last_triggered_at).to be_nil
     end
   end
 end

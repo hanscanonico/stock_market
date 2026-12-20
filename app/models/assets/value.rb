@@ -29,9 +29,25 @@ module Assets
     }
     scope :latest, -> { order(date: :desc).limit(1) }
 
-    # Returns an Array: .last(n) on an ordered relation executes the query.
-    def self.trailing(count)
-      chronological.last(count)
+    # Only the columns indicators and the Arena read; any other raises MissingAttributeError.
+    TRAILING_SQL = <<~SQL.squish
+      SELECT recent.*
+      FROM unnest(ARRAY[:asset_ids]::bigint[]) AS wanted(asset_id)
+      CROSS JOIN LATERAL (
+        SELECT id, asset_id, date, open, high, low, close, volume
+        FROM asset_values
+        WHERE asset_values.asset_id = wanted.asset_id AND asset_values.date <= COALESCE(CAST(:as_of AS date), 'infinity')
+        ORDER BY asset_values.date DESC
+        LIMIT :count
+      ) recent
+      ORDER BY recent.date
+    SQL
+
+    # Each asset's last count rows on or before as_of (no bound when nil), oldest first, in one query.
+    def self.trailing_by_asset(asset_ids, count, as_of: nil)
+      return {} if asset_ids.empty? || count.zero?
+
+      find_by_sql([TRAILING_SQL, { asset_ids: asset_ids, count: count, as_of: as_of }]).group_by(&:asset_id)
     end
 
     def self.price_stats(values)
