@@ -67,9 +67,8 @@ RSpec.describe PriceSources::YahooChartRowsService do
     end
 
     context "with only the session still trading" do
-      it "raises FetchError, since the bar will be complete on a later sync" do
-        expect { rows_for("btc_live", since: Date.new(2026, 11, 7)) }
-          .to raise_error(PriceSources::FetchError, "BTC-USD: only an unfinished session")
+      it "returns no rows, as the window holds no finished bar" do
+        expect(rows_for("btc_live", since: Date.new(2026, 11, 7))).to be_empty
       end
     end
 
