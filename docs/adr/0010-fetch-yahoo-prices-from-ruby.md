@@ -41,13 +41,14 @@ cookie or crumb.
   | Yahoo answers | Outcome |
   |---|---|
   | 404 with "No data found" | `NoDataError` |
-  | 200 with no bars in the window | `NoDataError` if `^GSPC` has bars in its last 5 days, otherwise `FetchError` |
-  | 200 with only an unfinished session | `FetchError` |
+  | 200 with no finished bar in the window | `NoDataError` if `^GSPC` has bars in its last 5 days, otherwise `FetchError` |
   | Anything else: 429, 403, 5xx, a timeout, a connection error, an unreadable body, a 404 without Yahoo's text | `FetchError`, retried |
 
   No bars means no bar with any data: a window of empty bars takes the `^GSPC` check, where yfinance's
-  empty frame was a fetch failure. The alert on scheduled runs with more than 20% of their assets failed
-  stays the backstop against a mass misclassification.
+  empty frame was a fetch failure. So does a window holding only the session still trading, since a retry
+  seconds later finds it still open (STO-106: CT=F after Yahoo lost its daily history). The alert on
+  scheduled runs with more than 20% of their assets failed stays the backstop against a mass
+  misclassification.
 - **Fixtures.** The specs replay Yahoo's answers recorded by `bin/rails yahoo:record_fixtures`, and no
   spec can reach Yahoo.
 - **Rollout.** `PriceSources::RolloutService`, the sync's price source, sends each symbol the

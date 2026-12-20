@@ -70,7 +70,7 @@ RSpec.describe PriceSources::YahooService do
 
         it "raises NoDataError, as Yahoo answers and has nothing for the symbol" do
           expect { fetch_sunday }
-            .to raise_error(PriceSources::NoDataError, "AAPL: no bars since 2026-11-01, while ^GSPC has some")
+            .to raise_error(PriceSources::NoDataError, "AAPL: no finished bars since 2026-11-01, while ^GSPC has some")
         end
 
         it "checks ^GSPC over its last five days" do
@@ -84,7 +84,7 @@ RSpec.describe PriceSources::YahooService do
 
         it "raises FetchError, as Yahoo itself may be failing" do
           expect { fetch_sunday }
-            .to raise_error(PriceSources::FetchError, "AAPL: no bars since 2026-11-01, and ^GSPC has none either")
+            .to raise_error(PriceSources::FetchError, "AAPL: no finished bars since 2026-11-01, and ^GSPC has none either")
         end
       end
 
@@ -98,11 +98,14 @@ RSpec.describe PriceSources::YahooService do
     end
 
     context "with only the session still trading" do
-      before { http.answer("BTC-USD", status: 200, body: yahoo_body("btc_live")) }
+      before do
+        http.answer("BTC-USD", status: 200, body: yahoo_body("btc_live"))
+        http.answer("^GSPC", status: 200, body: yahoo_body("gspc_control"))
+      end
 
-      it "raises FetchError, so the sync retries once the session closes" do
+      it "raises NoDataError like a window without bars, as a retry seconds later finds the session still open" do
         expect { travel_to(yahoo_now("btc_live")) { source.fetch(symbol: "BTC-USD", since: Date.new(2026, 11, 7)) } }
-          .to raise_error(PriceSources::FetchError, "BTC-USD: only an unfinished session")
+          .to raise_error(PriceSources::NoDataError, "BTC-USD: no finished bars since 2026-11-07, while ^GSPC has some")
       end
     end
 

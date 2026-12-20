@@ -2,7 +2,7 @@
 
 module PriceSources
   # One chart result in, the rows yfinance 1.7.0's history(auto_adjust=True) gave out, step for step, so the
-  # bars continue the ones stored through it (ADR 0010). Nothing comes back without bars.
+  # bars continue the ones stored through it (ADR 0010). Nothing comes back without finished bars.
   class YahooChartRowsService
     include Callable
 
@@ -12,7 +12,6 @@ module PriceSources
     DATA_FIELDS = (PRICE_FIELDS + %i[volume dividends stock_splits]).freeze
     QUOTE_FIELDS = %w[open high low close volume].freeze
     DAY = 86_400
-    UNFINISHED_SESSION = "only an unfinished session"
 
     def initialize(result, now:, since: nil)
       @result = result
@@ -28,10 +27,7 @@ module PriceSources
       rows = adjusted(bars).reject { |row| no_data?(row) }
       return [] if rows.empty?
 
-      finished = finished_sessions(rows)
-      raise FetchError, "#{symbol}: #{UNFINISHED_SESSION}" if finished.empty?
-
-      finished.map { |row| stored(in_major_units(row)) }
+      finished_sessions(rows).map { |row| stored(in_major_units(row)) }
     end
 
     private

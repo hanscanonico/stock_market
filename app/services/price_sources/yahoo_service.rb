@@ -35,10 +35,11 @@ module PriceSources
       return rows if rows.any?
 
       window = since ? "since #{since.iso8601}" : "in its whole history"
+      missing = "#{symbol}: no finished bars #{window}"
       control_failure = control_failure(now)
-      raise NoDataError, "#{symbol}: no bars #{window}, while #{CONTROL_SYMBOL} has some" unless control_failure
+      raise NoDataError, "#{missing}, while #{CONTROL_SYMBOL} has some" unless control_failure
 
-      raise FetchError, "#{symbol}: no bars #{window}, and #{control_failure}"
+      raise FetchError, "#{missing}, and #{control_failure}"
     end
 
     private
