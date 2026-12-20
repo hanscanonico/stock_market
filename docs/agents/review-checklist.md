@@ -1,0 +1,67 @@
+# Review checklist
+
+Rules a reviewer, human or agent, applies by judgment because no linter can. RuboCop, erb_lint,
+i18n-tasks, database_consistency and the contract specs cover what can be checked mechanically.
+Check every item that touches the diff, and report a finding only when the diff breaks the rule.
+
+## Everywhere
+
+- **Placement.** Writes and side effects go in a service (`app/services/`, `*Service`). Presenters
+  assemble read-side data and never write. Views only display what the presenter or controller
+  prepared. Value objects belong in `app/models/`.
+- **Simplest Hotwire tool.** The order is HTML → CSS → Turbo Drive → Frames → Streams → Stimulus →
+  custom JS. Flag any step up that the change doesn't need. Stimulus changes DOM with
+  `textContent`/`classList`, never by building HTML strings.
+- **Comments.** Each comment states something the code can't: a constraint, a coupling, a deliberate
+  oddity, or a domain fact. Flag comments that narrate, label a step, or talk to the reviewer. The
+  length cop only limits size.
+- **Specs test behaviour.** A new feature has a system spec that reaches the new UI. A negative
+  assertion (`have_no_*`) must run after the page has rendered what it waits for, or it passes
+  vacuously. Doubles must point at real classes.
+- **Copy.** New user-facing text exists in both `en` and `fr`, and the French reads as written by a
+  French speaker, not as a word-for-word translation. Copy never names Yahoo.
+- **Decisions.** If a change contradicts an ADR in `docs/adr/`, either the ADR is amended in the
+  same PR or the change is wrong. A lasting architectural choice gets a new ADR.
+
+## Money and entitlement: `Billing::`, `StripeWebhook*`, `User#plan`
+
+Read `docs/adr/0004-stripe-webhook-ordering.md` first.
+
+- Every handler is safe to run twice, and safe to run out of order. The `StripeEvent.claim` runs
+  inside the transaction that applies the event.
+- Subscription events resolve the user through `stripe_subscription_id`, never through
+  `stripe_customer_id`, and a blank id matches nobody.
+- An event strictly older than the user's `stripe_event_at` watermark changes nothing.
+- Only infrastructure errors retry. An application error stays visible in failed executions
+  instead of being retried or rescued into silence.
+
+## Arena ledger: `Arena::` rounds, positions, trades, snapshots
+
+Read `docs/adr/0003-arena-execution-settlement.md` first.
+
+- A position close and the trade that books its cash happen in one transaction under the round's
+  lock. Nothing that moves cash runs outside it.
+- A retried job or a rerun for the same (round, date) must not book anything twice.
+- Cash and quantities never drift through float rounding: check the column types and the
+  arithmetic.
+
+## Market data: `Assets::SyncService`, `PriceSources::`, `config/symbols/`
+
+Read `docs/adr/0009-stored-bars-follow-the-source.md` and `docs/adr/0010-fetch-yahoo-prices-from-ruby.md` first.
+
+- An empty frame from the source is a failure to report, never a success with zero bars.
+- Stored bars follow the source. A change never "repairs" history locally.
+- A symbol the source stops quoting moves to its successor through `config/symbols/successors.yml`
+  and a data migration.
+
+## Jobs and schedules
+
+- The lane fits the work (CLAUDE.md, Background Jobs). Money and time-sensitive work goes on
+  `critical`, user email on `notifications`, Yahoo I/O on `imports`.
+- A job that runs daily over the same bars doesn't send the same alert or email again on the next
+  run.
+
+## Funnel and paywall
+
+- Events go through `Funnel::TrackService` and its consent gate (`docs/adr/0008-funnel-events.md`).
+- Links to the pricing page use `paywall_link_to`.

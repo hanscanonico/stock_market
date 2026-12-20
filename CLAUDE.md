@@ -352,6 +352,10 @@ border-radius: 8px;
 
 ## Agent skills
 
+### Review checklist
+
+Judgment rules for reviewing a diff, by area (money, Arena ledger, market data, jobs, copy): `docs/agents/review-checklist.md`. Every review, human or agent, applies it.
+
 ### Issue tracker
 
 Issues live in Linear, team Stock Market (`STO-<n>`), through the Linear MCP. See `docs/agents/issue-tracker.md`.
