@@ -42,11 +42,11 @@ class IndicatorAlert < ApplicationRecord
     end
   end
 
+  private
+
   def fired_on?(bar_date)
     last_triggered_bar_on.present? && last_triggered_bar_on >= bar_date
   end
-
-  private
 
   def below_alert_quota
     return if user.nil? || Entitlement.alert_quota_left?(user)

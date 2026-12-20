@@ -118,6 +118,14 @@ RSpec.describe IndicatorAlert do
         expect(alert.reload.last_value).to eq(72.5)
       end
 
+      it "refuses to fire on an older bar" do
+        alert = create(:indicator_alert, user: user, asset: asset, cooldown_hours: 1)
+        alert.claim_trigger!(answer(72.5, bar_date: Date.new(2026, 12, 18)))
+        alert.update_columns(last_triggered_at: 2.days.ago)
+
+        expect(alert.claim_trigger!(answer(73.0, bar_date: Date.new(2026, 12, 17)))).to be(false)
+      end
+
       it "fires on a later bar" do
         alert = create(:indicator_alert, user: user, asset: asset, cooldown_hours: 1)
         alert.claim_trigger!(answer(72.5, bar_date: Date.new(2026, 12, 18)))

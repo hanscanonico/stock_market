@@ -57,6 +57,9 @@ volume per asset makes duplicate computation material). At that point, read the
 last two snapshots per spec (latest + previous, covering both threshold and
 crossing comparators) with a fall-back to on-demand computation whenever a
 snapshot is missing or its date lags the asset's latest OHLCV row.
+Indicators that never settle (OBV, ADL, VWAP) are the exception: yesterday's
+snapshot was computed on a window one bar older than today's, so its value is
+not today's "previous" and they must keep computing on demand.
 
 ## Emission is best-effort after commit, not same-transaction
 

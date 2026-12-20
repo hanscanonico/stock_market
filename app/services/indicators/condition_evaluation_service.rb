@@ -2,23 +2,20 @@
 
 module Indicators
   # Answers conditions and reads series on each asset's evaluated bar (GLOSSARY.md), loading bars in bulk.
-  # Each series sees only its own warmup-sized window, so every caller gets the same value.
   class ConditionEvaluationService
     ROWS_PER_QUERY = 20_000
     # A crossing reads the bar before the evaluated one.
     MIN_ROWS = 2
 
-    # pairs: [[condition, asset], ...] -> { [condition, asset] => Answer }
-    def self.answers(pairs)
-      new(pairs) { |bars, condition| bars.answer(condition) }.call
+    def self.answers(condition_asset_pairs)
+      new(condition_asset_pairs) { |bars, condition| bars.answer(condition) }.call
     end
 
-    # pairs: [[IndicatorSpec, asset], ...] -> { [spec, asset] => Reading }
-    def self.readings(pairs)
-      new(pairs) { |bars, spec| bars.reading(spec) }.call
+    def self.readings(spec_asset_pairs)
+      new(spec_asset_pairs) { |bars, spec| bars.reading(spec) }.call
     end
 
-    def self.rows_needed(spec)
+    def self.window_for(spec)
       [spec.rows_needed, MIN_ROWS].max
     end
 
@@ -29,7 +26,8 @@ module Indicators
 
     def call
       results = {}
-      @pairs.group_by(&:last).group_by { |_, asset_pairs| rows_needed(asset_pairs) }.each do |count, groups|
+      pairs_by_asset = @pairs.group_by(&:last)
+      pairs_by_asset.group_by { |_, asset_pairs| rows_for(asset_pairs) }.each do |count, groups|
         groups.each_slice([ROWS_PER_QUERY / count, 1].max) do |slice|
           rows_by_asset = Assets::Value.trailing_by_asset(slice.map { |asset, _| asset.id }, count)
           slice.each { |asset, asset_pairs| answer_all(asset, asset_pairs, rows_by_asset.fetch(asset.id, []), results) }
@@ -45,8 +43,8 @@ module Indicators
       asset_pairs.each { |pair| results[pair] = @ask.call(bars, pair.first) }
     end
 
-    def rows_needed(asset_pairs)
-      asset_pairs.flat_map { |subject, _| subject.indicator_specs }.map { |spec| self.class.rows_needed(spec) }.max
+    def rows_for(asset_pairs)
+      asset_pairs.flat_map { |subject, _| subject.indicator_specs }.map { |spec| self.class.window_for(spec) }.max
     end
 
     class Bars
@@ -98,7 +96,7 @@ module Indicators
       def compute(spec)
         return [] if @rows.empty?
 
-        rows = @rows.last(ConditionEvaluationService.rows_needed(spec))
+        rows = @rows.last(ConditionEvaluationService.window_for(spec))
         SeriesResolverService.call(asset_values: rows, kind: spec.kind, period: spec.period,
                                    params: spec.params, output: spec.output)
       rescue StandardError => e
