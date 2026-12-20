@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="<%= I18n.locale %>">
   <head>
-    <title><%= content_for(:title) || "VantageLedger" %></title>
+    <title><%= content_for(:title) || SeoHelper::SITE_NAME %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
@@ -27,8 +27,8 @@
       <% end %>
     <% end %>
     <%= yield :head %>
-    <%= json_ld({ "@context" => "https://schema.org", "@type" => "Organization", "name" => "VantageLedger", "url" => "https://vantage-ledger.com" }) %>
-    <%= json_ld({ "@context" => "https://schema.org", "@type" => "WebSite", "name" => "VantageLedger", "url" => "https://vantage-ledger.com", "potentialAction" => { "@type" => "SearchAction", "target" => "https://vantage-ledger.com/instruments?search={q}", "query-input" => "required name=q" } }) %>
+    <%= json_ld({ "@context" => "https://schema.org", "@type" => "Organization", "name" => SeoHelper::SITE_NAME, "url" => SeoHelper::SITE_URL }) %>
+    <%= json_ld({ "@context" => "https://schema.org", "@type" => "WebSite", "name" => SeoHelper::SITE_NAME, "url" => SeoHelper::SITE_URL, "potentialAction" => { "@type" => "SearchAction", "target" => "https://vantage-ledger.com/instruments?search={q}", "query-input" => "required name=q" } }) %>
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
