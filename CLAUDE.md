@@ -8,6 +8,7 @@
 - Linting: `bundle exec rubocop -A`
 - Security scan: `bundle exec brakeman`
 - Translations: `bundle exec i18n-tasks missing` (every key in `en` and `fr`)
+- Model vs database constraints: `bundle exec database_consistency -c .database_consistency.todo.yml` (the todo file lists accepted findings; shrink it, never grow it)
 
 ## Standards & Conventions
 - **Ruby Version**: 4.0.10

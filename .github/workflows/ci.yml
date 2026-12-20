@@ -52,6 +52,16 @@ jobs:
         if: ${{ !cancelled() && steps.ruby.outcome == 'success' }}
         run: bundle exec i18n-tasks missing
 
+      - name: Autoload paths match constant names
+        if: ${{ !cancelled() && steps.ruby.outcome == 'success' }}
+        env:
+          RAILS_ENV: test
+        run: bin/rails zeitwerk:check
+
+      - name: Lint GitHub workflows
+        if: ${{ !cancelled() }}
+        run: docker run --rm --volume "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.12 -color
+
       - name: Scan for common Rails security vulnerabilities using static analysis
         if: ${{ !cancelled() && steps.ruby.outcome == 'success' }}
         run: bin/brakeman --no-pager
@@ -128,6 +138,11 @@ jobs:
 
       - name: Prepare database
         run: bin/rails db:test:prepare
+
+      # Needs the migrated schema, so it rides on one test node rather than the database-less checks job.
+      - name: Models agree with database constraints
+        if: matrix.ci_node == 1
+        run: bundle exec database_consistency -c .database_consistency.todo.yml
 
       # Each matrix job has its own Postgres, and `--only-group` spawns a
       # single worker that parallel_tests always assigns TEST_ENV_NUMBER=''

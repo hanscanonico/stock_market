@@ -72,6 +72,7 @@ group :development, :test do
   # Lint ERB templates (runs RuboCop on Ruby inside <% %>) [https://github.com/Shopify/erb_lint]
   gem "erb_lint", require: false
 
+  gem "database_consistency", require: false
   gem "i18n-tasks", require: false
 
   # RSpec for testing

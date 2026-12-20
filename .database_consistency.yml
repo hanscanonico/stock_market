@@ -1,0 +1,9 @@
+DatabaseConsistencyCheckers:
+  # Unique indexes are the race guards (ledger claims, upserts); a uniqueness validator would only add a racy query.
+  UniqueIndexChecker:
+    enabled: false
+  # The database constraint is the guard on internal tables that only services write.
+  NullConstraintChecker:
+    enabled: false
+  NumericalityConstraintChecker:
+    enabled: false

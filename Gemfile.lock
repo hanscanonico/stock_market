@@ -122,6 +122,8 @@ GEM
     connection_pool (3.0.3)
     crass (1.0.9)
     csv (3.3.7)
+    database_consistency (3.1.4)
+      activerecord (>= 3.2)
     date (3.6.0)
     debug (1.11.2)
       irb (~> 1.10)
@@ -601,6 +603,7 @@ DEPENDENCIES
   cancancan
   capybara
   csv
+  database_consistency
   debug
   devise
   dockerfile-rails (>= 1.7)

@@ -1,0 +1,48 @@
+---
+Arena::Agent:
+  decisions:
+    ForeignKeyCascadeChecker:
+      enabled: false
+Arena::Position:
+  asset:
+    MissingDependentDestroyChecker:
+      enabled: false
+Arena::Trade:
+  asset:
+    MissingDependentDestroyChecker:
+      enabled: false
+AssetSyncAttempt:
+  asset:
+    MissingDependentDestroyChecker:
+      enabled: false
+IndicatorAlert:
+  asset:
+    MissingDependentDestroyChecker:
+      enabled: false
+IndicatorSnapshot:
+  asset:
+    MissingDependentDestroyChecker:
+      enabled: false
+SavedScreener:
+  matches:
+    ForeignKeyCascadeChecker:
+      enabled: false
+SavedScreenerMatch:
+  asset:
+    MissingDependentDestroyChecker:
+      enabled: false
+User:
+  email:
+    ColumnPresenceChecker:
+      enabled: false
+  screener_usages:
+    ForeignKeyCascadeChecker:
+      enabled: false
+UserChartPreference:
+  asset:
+    MissingDependentDestroyChecker:
+      enabled: false
+WatchlistItem:
+  asset:
+    MissingDependentDestroyChecker:
+      enabled: false
