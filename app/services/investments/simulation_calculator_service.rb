@@ -175,7 +175,6 @@ module Investments
 
     def next_year_same_day(date)
       next_date = date.next_year
-      # Handle leap year edge case (Feb 29 -> Feb 28 in non-leap year)
       if date.month == 2 && date.day == 29 && !Date.leap?(next_date.year)
         Date.new(next_date.year, 2, 28)
       else

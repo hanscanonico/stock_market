@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # Closes a round: mark-to-market at +settle_on+ (no synthetic liquidation fee —
-  # real trades were already charged), record final value / return, and snapshot.
+  # Mark-to-market at +settle_on+ with no synthetic liquidation fee: real trades were already charged.
   class RoundSettlementService
     include Callable
 

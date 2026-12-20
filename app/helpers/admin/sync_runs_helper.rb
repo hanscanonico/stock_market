@@ -2,8 +2,6 @@
 
 module Admin
   module SyncRunsHelper
-    # Green once a run finishes cleanly, amber if it finished with failures or is
-    # still in flight — the operator's at-a-glance signal on the dashboard.
     def sync_run_status_badge_class(run)
       return "badge-info" if run.status_running?
 

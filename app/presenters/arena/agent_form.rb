@@ -30,7 +30,6 @@ module Arena
       Arena::StrategyRegistry.keys.first
     end
 
-    # Tunable params for one strategy, with the value to prefill (submitted or default).
     def params_for(strategy_key)
       entry = Arena::StrategyRegistry.fetch(strategy_key)
       submitted = @params[:config] || {}
@@ -40,7 +39,6 @@ module Arena
       end
     end
 
-    # [[strategy_key, label, [param,...]], ...] for rendering one input group per strategy.
     def strategies_with_params
       Arena::StrategyRegistry.user_selectable.map do |key, entry|
         [key.to_s, entry.label, params_for(key.to_s)]

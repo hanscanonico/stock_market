@@ -5,7 +5,7 @@ body {
   padding: 0;
 }
 
-/* Flash message overrides - uses .alert from 04-components.css */
+/* Overrides .alert from 04-components.css */
 body > .alert {
   border-radius: 0;
   margin: 0;

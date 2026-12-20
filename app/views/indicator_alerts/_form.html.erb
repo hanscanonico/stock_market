@@ -15,7 +15,6 @@
     </div>
   <% end %>
 
-  <%# Asset picker — category pills + TomSelect %>
   <div class="mb-4"
        data-controller="asset-category-filter"
        data-asset-category-filter-options-url-value="<%= asset_options_indicator_alerts_path %>">
@@ -39,7 +38,6 @@
                compare_kind: indicator_alert.compare_kind
              } %>
 
-  <%# Options %>
   <div class="mb-4">
     <label class="flex items-center gap-2">
       <%= f.check_box :repeat, class: "form-checkbox" %>

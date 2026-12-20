@@ -1,8 +1,6 @@
 # frozen_string_literal: true
 
 module Admin
-  # Operator-facing freshness dashboard: which bulk syncs ran, whether they
-  # finished, and which assets are failing or going stale.
   class SyncRunsController < Admin::BaseController
     def index
       @pagy, @runs = pagy(AssetSyncRun.recent, limit: 25)

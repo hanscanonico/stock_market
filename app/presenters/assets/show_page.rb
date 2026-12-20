@@ -120,8 +120,7 @@ module Assets
     end
     alias delta_date price_date
 
-    # Whether a reorderable block has anything to show. Lets the view skip empty
-    # draggable wrappers (e.g. no returns data, or no active comparison).
+    # Lets the view skip empty draggable wrappers (e.g. no returns data, or no active comparison).
     def block_visible?(key)
       case key.to_s
       when "returns" then returns_strip.present?

@@ -23,8 +23,7 @@ module Currencies
       end
     end
 
-    # For the portfolio. Sources are bare currency code strings.
-    # Returns a sorted Array<String> where a spot rate exists from ALL source currencies.
+    # For the portfolio: sources are bare currency codes, and a target needs a spot rate from ALL of them.
     def self.spot(currencies:)
       reduce_sources(currencies) do |currency|
         Assets::ForeignExchange.counterpart_currencies(currency).select do |target|

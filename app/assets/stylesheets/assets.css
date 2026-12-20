@@ -381,7 +381,7 @@ button.category-pill {
   color: var(--ink-faint);
 }
 
-/* Returns strip — multi-window percent changes; --cols set per render */
+/* --cols is set per render */
 .returns-strip {
   --cols: 7;
   margin: var(--space-5) 0 var(--space-6);

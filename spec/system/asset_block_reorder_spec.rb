@@ -42,7 +42,6 @@ RSpec.describe "Asset block reorder" do
 
     drag_block(from: "stats", to: "filter")
 
-    # DOM reflects the new order immediately: stats now precedes filter.
     expect(page).to have_css(".asset-blocks")
     reordered = block_order
     expect(reordered.index("stats")).to be < reordered.index("filter")
