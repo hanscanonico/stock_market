@@ -1,6 +1,9 @@
 # A company bought out for cash: from closed_on its shares are worth cash_per_share, in its own currency, and
 # Yahoo stops quoting it. Drop the symbol from its category file too (docs/adr/0016-cash-takeovers.md).
 ---
+AES:
+  closed_on: "2026-12-02"
+  cash_per_share: "15.00"
 TECH:
   closed_on: "2026-12-02"
   cash_per_share: "73.00"

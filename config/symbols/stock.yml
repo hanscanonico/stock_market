@@ -38,9 +38,6 @@ ADP:
 AEP:
   name: American Electric Power Company Inc.
   currency: USD
-AES:
-  name: The AES Corporation
-  currency: USD
 AFL:
   name: Aflac Incorporated
   currency: USD
