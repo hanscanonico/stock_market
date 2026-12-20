@@ -8,7 +8,11 @@
 - **Alert output**: an output offered in alerts and the screener, meaning every output except the lagging ones (`alert_outputs`).
 - **Warmup**: the extra history an indicator needs before its latest value settles, declared as `warmup_periods` (a multiple of its period) and `warmup_extra` (a fixed number of rows).
 - **Chart window**: what one asset chart shows (asset, date range, comparison, display currency) and its series converted into that currency, resolved once by `Assets::ChartWindow` for the asset page, the chart endpoint and the indicator endpoint. Unrelated to the full window.
-- **Full window**: the fixed history (`IndicatorConfig::FULL_WINDOW`) the alert job and snapshots load, and that indicators which never settle also use in the screener.
+- **Full window**: the fixed history (`IndicatorConfig::FULL_WINDOW`) used by indicators that never settle.
+- **Condition**: a rule about an asset's series that an alert, a screen or a saved screen tests, such as "RSI(14) crosses above 30" or "EMA(50) is above EMA(200)". It compares an output with a threshold or with another series.
+- **Evaluated bar**: the asset's latest stored bar, the one a condition is tested on. Both sides are read on it, and a crossing compares it with the stored bar just before it. Each series is computed from its own warmup-sized history ending there, so every caller gets the same value for the same series on the same bar.
+- **Can't tell**: a condition's answer when a side has no value on the evaluated bar (or on the bar before, for a crossing), or when evaluating the asset failed. It is neither "holds" nor "doesn't hold".
+- **Cooldown**: the minimum time a user sets between two firings of the same alert. An alert also never fires twice for the same evaluated bar, whatever the cooldown.
 
 ## Market data
 

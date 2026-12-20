@@ -26,7 +26,7 @@ RSpec.describe EvaluateSavedScreenersJob do
   end
 
   describe "matching and snapshotting" do
-    it "records a match row and stamps the run" do
+    it "records a match row on the evaluated bar and stamps the run" do
       create_values(asset)
       screener = matching_screener
 
@@ -34,8 +34,8 @@ RSpec.describe EvaluateSavedScreenersJob do
 
       match = screener.matches.sole
       expect(match.asset).to eq(asset)
-      expect(match.first_matched_on).to eq(Date.current)
-      expect(match.last_matched_on).to eq(Date.current)
+      expect(match.first_matched_on).to eq(Date.yesterday)
+      expect(match.last_matched_on).to eq(Date.yesterday)
       expect(screener.reload.last_run_at).to be_present
       expect(screener.last_match_count).to eq(1)
     end
@@ -48,7 +48,7 @@ RSpec.describe EvaluateSavedScreenersJob do
         .to have_enqueued_mail(SavedScreenerMailer, :new_matches).exactly(:once)
     end
 
-    it "does not re-notify an asset that matched yesterday" do
+    it "does not re-notify an asset that matched on the same bar" do
       create_values(asset)
       screener = matching_screener
       create(:saved_screener_match, saved_screener: screener, asset: asset,
@@ -57,7 +57,7 @@ RSpec.describe EvaluateSavedScreenersJob do
 
       expect { described_class.perform_now }
         .not_to have_enqueued_mail(SavedScreenerMailer, :new_matches)
-      expect(screener.matches.sole.last_matched_on).to eq(Date.current)
+      expect(screener.matches.sole.last_matched_on).to eq(Date.yesterday)
     end
 
     it "re-notifies an asset that re-enters after the cooldown" do
@@ -72,7 +72,7 @@ RSpec.describe EvaluateSavedScreenersJob do
 
       match = screener.matches.sole
       expect(match.first_matched_on).to eq(30.days.ago.to_date)
-      expect(match.last_matched_on).to eq(Date.current)
+      expect(match.last_matched_on).to eq(Date.yesterday)
     end
 
     it "does not re-notify an asset absent for less than the cooldown" do
@@ -84,7 +84,7 @@ RSpec.describe EvaluateSavedScreenersJob do
 
       expect { described_class.perform_now }
         .not_to have_enqueued_mail(SavedScreenerMailer, :new_matches)
-      expect(screener.matches.sole.last_matched_on).to eq(Date.current)
+      expect(screener.matches.sole.last_matched_on).to eq(Date.yesterday)
     end
   end
 
@@ -166,20 +166,15 @@ RSpec.describe EvaluateSavedScreenersJob do
     end
   end
 
-  describe "per-screener error isolation" do
-    it "continues processing after one scan raises" do
+  describe "a screen whose indicator fails to compute" do
+    it "records no match for it and still runs the other screens" do
       create_values(asset)
-      bad = matching_screener(category: "crypto")
-      good = matching_screener
-
-      allow(Indicators::ScreenerScanService).to receive(:call).and_call_original
-      allow(Indicators::ScreenerScanService)
-        .to receive(:call).with(hash_including(criteria: bad))
-        .and_raise(StandardError, "simulated failure")
+      bad = matching_screener.tap { |screener| screener.update_columns(indicator_kind: "no_such_indicator") }
+      good = matching_screener(user: create(:user, :pro))
 
       expect { described_class.perform_now }.not_to raise_error
-      expect(good.reload.last_run_at).to be_present
-      expect(bad.reload.last_run_at).to be_nil
+      expect(good.matches.sole.asset).to eq(asset)
+      expect(bad.reload.last_match_count).to eq(0)
     end
   end
 end

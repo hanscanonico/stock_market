@@ -10,8 +10,6 @@ class EvaluateSavedScreenersJob < ApplicationJob
 
     runnable_screeners.group_by(&:scan_fingerprint).each_value do |screeners|
       results = scan(screeners.first)
-      next if results.nil?
-
       screeners.each { |screener| record_run(screener, results, new_matches_by_user) }
     end
 
@@ -30,19 +28,14 @@ class EvaluateSavedScreenersJob < ApplicationJob
   def scan(screener)
     Indicators::ScreenerScanService.call(criteria: screener,
                                          asset_scope: Screeners::AssetScope.for(screener.category))
-  rescue StandardError => e
-    Rails.logger.error("EvaluateSavedScreenersJob: scan failed for SavedScreener##{screener.id}: #{e.message}")
-    Sentry.capture_exception(e, extra: { saved_screener_id: screener.id }) if Sentry.initialized?
-    nil
   end
 
   def record_run(screener, results, new_matches_by_user)
-    today = Date.current
     new_entries = []
 
     screener.transaction do
-      new_entries = diff_new_entries(screener, results, today)
-      upsert_matches(screener, results, today)
+      new_entries = diff_new_entries(screener, results)
+      upsert_matches(screener, results)
       # Bookkeeping stamp — must not be blocked by condition validations
       # (e.g. an indicator later removed from the registry).
       screener.update_columns(last_run_at: Time.current, last_match_count: results.size)
@@ -56,18 +49,18 @@ class EvaluateSavedScreenersJob < ApplicationJob
     Sentry.capture_exception(e, extra: { saved_screener_id: screener.id }) if Sentry.initialized?
   end
 
-  def diff_new_entries(screener, results, today)
+  def diff_new_entries(screener, results)
     existing = screener.matches.where(asset_id: results.map { |r| r[:asset].id }).index_by(&:asset_id)
     results.select do |result|
       match = existing[result[:asset].id]
-      match.nil? || match.last_matched_on <= today - SavedScreener::RENOTIFY_COOLDOWN
+      match.nil? || match.last_matched_on <= result[:bar_date] - SavedScreener::RENOTIFY_COOLDOWN
     end
   end
 
-  def upsert_matches(screener, results, today)
+  def upsert_matches(screener, results)
     rows = results.map do |result|
       { saved_screener_id: screener.id, asset_id: result[:asset].id,
-        first_matched_on: today, last_matched_on: today }
+        first_matched_on: result[:bar_date], last_matched_on: result[:bar_date] }
     end
     return if rows.empty?
 

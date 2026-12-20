@@ -32,13 +32,13 @@ RSpec.describe Indicators::SnapshotProjectionService do
       expect(snapshot.date).to eq(asset.asset_values.maximum(:date))
     end
 
-    it "stores exactly what the on-demand resolver would compute (correct by construction)" do
+    it "stores the value the alert's condition is tested against" do
+      alert = IndicatorAlert.last
+      answer = Indicators::ConditionEvaluationService.answers([[alert, asset]]).fetch([alert, asset])
+
       described_class.call(asset: asset)
-      rows = Assets::Value.where(asset_id: asset.id).trailing(IndicatorConfig::FULL_WINDOW)
-      expected = Indicators::SeriesResolverService.call(
-        asset_values: rows, kind: "sma", period: 20, params: {}, output: "value"
-      ).compact.last
-      expect(IndicatorSnapshot.last.value).to be_within(1e-6).of(expected)
+
+      expect(IndicatorSnapshot.last.value).to be_within(1e-6).of(answer.value)
     end
 
     it "is idempotent — re-running overwrites rather than duplicating" do

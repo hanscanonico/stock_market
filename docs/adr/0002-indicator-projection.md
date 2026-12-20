@@ -35,10 +35,11 @@ coherent with the underlying rows.
   and transient — there is nothing durable to project for them — so only the
   distinct specs referenced by active `IndicatorAlert`s (subject and compare
   series) are projected.
-- **Correct by construction.** `Indicators::SnapshotProjectionService` computes
-  each value through the same `SeriesResolverService` the on-demand path uses,
-  over the same trailing window the alert job loads (`IndicatorConfig::FULL_WINDOW`). A snapshot
-  therefore equals what the evaluator would compute today; a spec asserts this.
+- **Correct by construction.** `Indicators::SnapshotProjectionService` reads
+  each value through `Indicators::ConditionEvaluationService`, the module the
+  alert job and the screener test conditions with. It gives every series its
+  own `rows_needed` window ending at the evaluated bar, whoever asks. A snapshot
+  therefore equals what the alert job sees on that bar; a spec asserts this.
 
 ## Staging: persist first, cut the read path over later
 
@@ -51,11 +52,14 @@ count, latest date, outbox backlog) is visible on the `/admin/sync_runs`
 dashboard.
 
 **Trigger to cut over:** when the daily alert job's indicator computation is a
-measured hot spot (job runtime dominated by `SeriesResolverService`, or alert
+measured hot spot (job runtime dominated by indicator computation, or alert
 volume per asset makes duplicate computation material). At that point, read the
 last two snapshots per spec (latest + previous, covering both threshold and
 crossing comparators) with a fall-back to on-demand computation whenever a
 snapshot is missing or its date lags the asset's latest OHLCV row.
+Indicators that never settle (OBV, ADL, VWAP) are the exception: yesterday's
+snapshot was computed on a window one bar older than today's, so its value is
+not today's "previous" and they must keep computing on demand.
 
 ## Emission is best-effort after commit, not same-transaction
 

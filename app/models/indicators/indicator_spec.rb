@@ -35,6 +35,14 @@ module Indicators
       @params.sort_by { |key, _| key.to_s }.to_h.to_json
     end
 
+    def rows_needed
+      IndicatorConfig::REGISTRY[@kind.to_sym]&.rows_needed(period: @period, params: @params) || 0
+    end
+
+    def indicator_specs
+      [self]
+    end
+
     def spec_key
       [@kind, @period, params_digest, @output].join("|")
     end

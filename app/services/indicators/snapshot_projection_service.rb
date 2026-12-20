@@ -1,53 +1,33 @@
 # frozen_string_literal: true
 
 module Indicators
-  # Same resolver and FULL_WINDOW as the alert job, so a snapshot equals what the evaluator computes today.
+  # Reads through the same module the alert job tests conditions with, so a snapshot equals what it saw.
   # Only alerts drive the spec set; see docs/adr/0002-indicator-projection.md.
   class SnapshotProjectionService
     include Callable
 
-    def initialize(asset:, on: nil)
+    def initialize(asset:)
       @asset = asset
-      @on = on
     end
 
     def call
-      date = @on || @asset.asset_values.maximum(:date)
-      return 0 if date.nil?
-
       specs = distinct_specs
       return 0 if specs.empty?
 
-      rows = Assets::Value.where(asset_id: @asset.id).trailing(IndicatorConfig::FULL_WINDOW)
-      return 0 if rows.size < 2
-
-      specs.count { |spec| project(spec, rows, date) }
+      readings = ConditionEvaluationService.readings(specs.map { |spec| [spec, @asset] })
+      known = readings.reject { |_, reading| reading.value.nil? }
+      known.each { |(spec, _), reading| record(spec, reading) }
+      known.size
     end
 
     private
 
     def distinct_specs
-      IndicatorAlert.active.where(asset_id: @asset.id)
-                    .flat_map { |alert| [IndicatorSpec.left(alert), IndicatorSpec.compare(alert)] }
-                    .compact.uniq
+      IndicatorAlert.active.where(asset_id: @asset.id).flat_map(&:indicator_specs).uniq
     end
 
-    def project(spec, rows, date)
-      value = latest_value(spec, rows)
-      return if value.nil?
-
-      IndicatorSnapshot.record!(asset_id: @asset.id, date: date, spec: spec, value: value)
-    end
-
-    def latest_value(spec, rows)
-      SeriesResolverService.call(
-        asset_values: rows, kind: spec.kind, period: spec.period,
-        params: spec.params, output: spec.output
-      ).compact.last
-    rescue StandardError => e
-      Rails.logger.error("SnapshotProjectionService #{@asset.symbol} #{spec.spec_key}: #{e.message}")
-      Sentry.capture_exception(e, extra: { symbol: @asset.symbol, spec: spec.spec_key }) if Sentry.initialized?
-      nil
+    def record(spec, reading)
+      IndicatorSnapshot.record!(asset_id: @asset.id, date: reading.bar_date, spec: spec, value: reading.value)
     end
   end
 end

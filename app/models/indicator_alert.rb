@@ -27,13 +27,14 @@ class IndicatorAlert < ApplicationRecord
   end
 
   # Re-checks state under the row lock; false means a concurrent run already claimed or deactivated
-  # the alert, so callers notify only once.
-  def claim_trigger!(value)
+  # the alert, or it already fired on this evaluated bar, so callers notify only once.
+  def claim_trigger!(answer)
     with_lock do
-      if active? && !in_cooldown?
+      if active? && !in_cooldown? && !fired_on?(answer.bar_date)
         now = Time.current
         # update_columns: firing must not be blocked by condition validations (e.g. a removed period).
-        update_columns(last_triggered_at: now, last_value: value, active: repeat, updated_at: now)
+        update_columns(last_triggered_at: now, last_triggered_bar_on: answer.bar_date, last_value: answer.value,
+                       active: repeat, updated_at: now)
         true
       else
         false
@@ -42,6 +43,10 @@ class IndicatorAlert < ApplicationRecord
   end
 
   private
+
+  def fired_on?(bar_date)
+    last_triggered_bar_on.present? && last_triggered_bar_on >= bar_date
+  end
 
   def below_alert_quota
     return if user.nil? || Entitlement.alert_quota_left?(user)

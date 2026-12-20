@@ -95,11 +95,22 @@ RSpec.describe Assets::Value do
       end
     end
 
-    describe ".trailing" do
-      it "returns the final count rows in chronological order" do
-        middle_value = create(:stock_value, asset: stock, date: 3.days.ago)
-        result = stock.asset_values.trailing(2)
-        expect(result).to eq([middle_value, new_value])
+    describe ".trailing_by_asset" do
+      let(:other) { create(:stock) }
+      let!(:middle_value) { create(:stock_value, asset: stock, date: 3.days.ago) }
+      let!(:other_value) { create(:stock_value, asset: other, date: 1.day.ago) }
+
+      it "returns each asset's last count rows, oldest first" do
+        result = described_class.trailing_by_asset([stock.id, other.id], 2)
+
+        expect(result.transform_values { |rows| rows.map(&:id) })
+          .to eq(stock.id => [middle_value.id, new_value.id], other.id => [other_value.id])
+      end
+
+      it "leaves out rows dated after as_of" do
+        result = described_class.trailing_by_asset([stock.id], 2, as_of: middle_value.date)
+
+        expect(result[stock.id].map(&:id)).to eq([old_value.id, middle_value.id])
       end
     end
 
