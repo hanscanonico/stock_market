@@ -11,7 +11,6 @@ RSpec.describe "Asset block reorder" do
 
     login_as(user, scope: :user)
     accept_cookie_consent
-    visit instrument_path(symbol: stock.symbol)
   end
 
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
@@ -36,6 +35,7 @@ RSpec.describe "Asset block reorder" do
   end
 
   it "reorders blocks by drag and persists across reloads", :js do
+    visit instrument_path(symbol: stock.symbol)
     expect(page).to have_css(".asset-block[data-block-key='stats']")
     original = block_order
     expect(original.index("filter")).to be < original.index("stats")
@@ -51,5 +51,26 @@ RSpec.describe "Asset block reorder" do
     visit instrument_path(symbol: stock.symbol)
     persisted = block_order
     expect(persisted.index("stats")).to be < persisted.index("filter")
+  end
+
+  context "with an overlay on the price chart" do
+    before do
+      seed_asset_values(stock, (4..60).map { |n| n.days.ago.to_date }) { |_date, i| { close: 100.0 + i } }
+      user.chart_preferences.create!(
+        asset_id: stock.id, enabled_indicators: [{ "kind" => "sma", "position" => 0, "params" => { "periods" => [20] } }]
+      )
+    end
+
+    it "rebuilds the price chart with the overlay drawn once", :aggregate_failures, :js do
+      visit instrument_path(symbol: stock.symbol)
+      expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20")
+      chart_before_drag = price_chart_id
+      record_page_errors
+
+      drag_block(from: "stats", to: "filter")
+
+      expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20").on_a_chart_other_than(chart_before_drag)
+      expect(page_errors).to be_empty
+    end
   end
 end

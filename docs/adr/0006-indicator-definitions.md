@@ -73,8 +73,9 @@ last 250 bars of the same assets, 135 rows left 116 of 178,250 over 1% (0.065%, 
   that reach the browser verbatim. An entry without `datasets` draws its `value` output under its abbr.
   `Indicators::ChartDatasetsService` renders them from `IndicatorConfig#compute`. The only rendering that cannot be
   declared is bar colouring, so a histogram names its rule in `bars_by`: `sign` (MACD, PPO) or `change` (Awesome Oscillator).
-- An overlay is removed from the price chart by label prefix, so every overlay label starts with its abbr and no overlay
-  abbr begins another's. The contract spec enforces both.
+- The price chart tags each overlay dataset with its indicator's kind and replaces or removes overlays by that tag, so
+  a label never decides what is removed, whatever the asset is called. Overlay labels still start with their abbr, so
+  the legend names the indicator; the contract spec enforces it.
 - Pane chart settings also live in the entry, under `pane`. Their keys stay camelCase (`yMin`, `zeroLine`)
   because they reach the one pane controller verbatim as a Stimulus value, with no translation layer.
 - Each period's colour lives in the entry too, under `palette`, keyed by period. Datasets draw lines from
