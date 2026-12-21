@@ -72,6 +72,45 @@ RSpec.describe Indicators::ParabolicSarCalculatorService do
       end
     end
 
+    context "with a trend that reverses down and then up" do
+      let(:highs) { [102, 104, 106, 108, 110, 109, 103, 101, 102, 103, 100, 97, 99, 106, 108, 110, 111] }
+      let(:lows)  { [98, 100, 102, 104, 106, 104, 97, 96, 97, 98, 94, 92, 95, 101, 104, 106, 107] }
+      let(:result) { described_class.call(asset_values: build_values(highs: highs, lows: lows)).fetch(:value) }
+
+      it "starts the downtrend at the uptrend's highest high" do
+        expect(result[6]).to eq(110.0)
+      end
+
+      it "moves the falling stop toward the new lows from that high" do
+        expected = [109.74, 109.1904, 108.662784, 108.15627264, 107.3068962816, 106.082344579]
+
+        expect(result[7..12]).to match(expected.map { |value| be_within(1e-6).of(value) })
+      end
+
+      it "starts the uptrend at the downtrend's lowest low" do
+        expect(result[13]).to eq(92.0)
+      end
+
+      it "moves the rising stop toward the new highs from that low" do
+        expect(result[14..16]).to match([92.28, 92.9088, 93.934272].map { |value| be_within(1e-6).of(value) })
+      end
+    end
+
+    context "with a reversal bar that also sets a new extreme" do
+      it "starts the downtrend above that bar's high" do
+        values = build_values(highs: [102, 104, 106, 108, 110, 112], lows: [98, 100, 102, 104, 106, 95])
+
+        expect(described_class.call(asset_values: values).fetch(:value).last).to eq(112.0)
+      end
+
+      it "starts the uptrend below that bar's low" do
+        values = build_values(highs: [102, 104, 106, 108, 110, 109, 103, 101, 102, 103, 100, 97, 107],
+                              lows: [98, 100, 102, 104, 106, 104, 97, 96, 97, 98, 94, 92, 90])
+
+        expect(described_class.call(asset_values: values).fetch(:value).last).to eq(90.0)
+      end
+    end
+
     context "custom params" do
       it "accepts custom step and max" do
         highs = Array.new(30) { |i| 100.0 + i }

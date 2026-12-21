@@ -61,12 +61,8 @@ module Indicators
     end
 
     def update_bullish(state, sar, highs, lows, idx)
-      if lows[idx] < sar
-        state.bullish = false
-        state.ep      = lows[idx]
-        state.af      = @step
-        return state.ep
-      end
+      return reverse(state, sar: [state.ep, highs[idx]].max, extreme: lows[idx]) if lows[idx] < sar
+
       if highs[idx] > state.ep
         state.ep = highs[idx]
         state.af = [state.af + @step, @max].min
@@ -75,16 +71,20 @@ module Indicators
     end
 
     def update_bearish(state, sar, highs, lows, idx)
-      if highs[idx] > sar
-        state.bullish = true
-        state.ep      = highs[idx]
-        state.af      = @step
-        return state.ep
-      end
+      return reverse(state, sar: [state.ep, lows[idx]].min, extreme: highs[idx]) if highs[idx] > sar
+
       if lows[idx] < state.ep
         state.ep = lows[idx]
         state.af = [state.af + @step, @max].min
       end
+      sar
+    end
+
+    # Wilder: the new trend's first stop is the finished trend's extreme, its own extreme starts at this bar.
+    def reverse(state, sar:, extreme:)
+      state.bullish = !state.bullish
+      state.ep      = extreme
+      state.af      = @step
       sar
     end
   end

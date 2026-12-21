@@ -46,7 +46,16 @@ warmups that left 30% of real assets more than 1% off on EMA(200).
 
 Warmups were tuned on 80 real assets with at least 2000 rows of history, comparing each indicator's
 largest period at `rows_needed` against the asset's whole history. Every indicator is within 1% on
-all of them except Klinger, where `^XAX` stays about 10% off at any row count tried up to 2000.
+all of them except Klinger, where `^XAX` stays about 10% off at any row count tried up to 2000, and
+Parabolic SAR, which holds on the last bar but not on every bar before it (below).
+
+Parabolic SAR can carry its starting point across several trends, since each new trend starts
+from the previous trend's extreme, which a short window may have tracked differently. It was measured
+on 713 real assets with at least 2000 rows, leaving out LUNC-USD, whose stored prices round to 0 or
+0.0001. On their last bar, 45 rows (its old `warmup_extra` of 40) left 47 more than 1% off, 85 left 5,
+105 left 1, and 110 or more left none; 130 keeps a margin above that. Other bars still miss: over the
+last 250 bars of the same assets, 135 rows left 116 of 178,250 over 1% (0.065%, on 11 assets, worst
+20%), and over 50 seeds of each contract-spec history, 13 of 475,000 (worst 16%).
 
 ## Consequences
 
