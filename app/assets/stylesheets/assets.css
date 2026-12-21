@@ -427,6 +427,7 @@ button.category-pill {
   .returns-strip {
     grid-template-columns: repeat(4, 1fr) !important;
   }
+  .returns-cell { padding: var(--space-3) var(--space-1); }
   .returns-cell:nth-child(4) { border-right: none; }
   .returns-cell:nth-child(n+5) { border-top: var(--border-width-1) solid var(--line); }
 }
@@ -487,7 +488,15 @@ button.category-pill {
 
 .chart-body {
   position: relative;
+  height: var(--price-chart-height);
   padding: var(--space-6);
+}
+
+/* Chart.js sizes the canvas from this box, never from its width/height attributes. */
+.chart-body canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .chart-status {
@@ -966,24 +975,29 @@ button.category-pill {
   padding: var(--space-5);
 }
 
-.stat-row {
-  align-items: start;
-}
-
-.stat-labels {
-  font-family: var(--font-sans);
-  font-weight: var(--font-weight-medium);
-  color: var(--ink-muted);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-relaxed);
-}
-
-.stat-values {
-  font-family: var(--font-mono);
+.stat-list {
+  margin: 0;
   color: var(--ink);
   font-size: var(--font-size-sm);
-  font-variant-numeric: tabular-nums;
   line-height: var(--line-height-relaxed);
+}
+
+.stat-item {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.stat-item dt {
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-bold);
+  color: var(--ink-muted);
+}
+
+.stat-item dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .comparison-card {
@@ -1152,6 +1166,8 @@ button.category-pill {
     align-items: stretch;
   }
 
+  .chart-title-section .btn-group-spaced { flex-wrap: wrap; }
+
   .chart-controls {
     justify-content: center;
   }
@@ -1159,11 +1175,6 @@ button.category-pill {
   .stats-grid {
     grid-template-columns: 1fr;
     gap: var(--space-5);
-  }
-
-  .stat-row {
-    grid-template-columns: 1fr;
-    gap: var(--space-3);
   }
 
   .comparison-row {
@@ -1183,18 +1194,18 @@ button.category-pill {
 }
 
 @media (max-width: 768px) {
-  .seo-banner .container {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-3);
+  .seo-banner {
+    padding: var(--space-3) 0;
   }
 
   .seo-banner-subtitle {
-    display: none;
+    font-size: var(--font-size-sm);
   }
 }
 
 @media (max-width: 480px) {
+  .returns-value { font-size: var(--font-size-xs); }
+
   .asset-dashboard h1,
   .asset-info h1 {
     font-size: var(--font-size-3xl);

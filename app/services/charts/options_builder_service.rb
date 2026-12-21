@@ -25,6 +25,7 @@ module Charts
       {
         responsive: true,
         maintainAspectRatio: false,
+        animation: false,
         interaction: interaction_options,
         scales: scales_options,
         plugins: plugins_options
