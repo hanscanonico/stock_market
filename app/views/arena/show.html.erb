@@ -132,9 +132,7 @@
             </tbody>
           </table>
         </div>
-        <% if @agent_page.transactions_pagy && @agent_page.transactions_pagy.pages > 1 %>
-          <div class="pagination-container"><%== @agent_page.transactions_pagy.series_nav(id: "trades-nav") %></div>
-        <% end %>
+        <%= render "arena/pager", pagy: @agent_page.transactions_pagy, id: "trades-nav" %>
       <% end %>
     </section>
   <% else %>

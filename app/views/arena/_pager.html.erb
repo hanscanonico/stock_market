@@ -1,0 +1,4 @@
+<%# locals: (pagy:, id:) %>
+<% if pagy && pagy.pages > 1 %>
+  <div class="pagination-container"><%== pagy.series_nav(id: id) %></div>
+<% end %>
