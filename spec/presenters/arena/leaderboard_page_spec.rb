@@ -22,13 +22,9 @@ RSpec.describe Arena::LeaderboardPage do
       expect(page_for(nil).show_my_agents?).to be(false)
     end
 
-    it "hides the link from a free user without agents" do
-      expect(page_for(create(:user)).show_my_agents?).to be(false)
-    end
-
-    it "shows the link to a free user who still owns an agent" do
+    it "shows the link to a free user whose one agent is running" do
       owner = create(:user)
-      create(:arena_agent, user: owner)
+      create(:arena_agent, :private_agent, user: owner)
 
       expect(page_for(owner).show_my_agents?).to be(true)
     end
@@ -39,8 +35,11 @@ RSpec.describe Arena::LeaderboardPage do
   end
 
   describe "#can_create_agent?" do
-    it "is false for a free user" do
-      expect(page_for(create(:user)).can_create_agent?).to be(false)
+    it "is false for a guest and for a free user whose one agent is running" do
+      owner = create(:arena_agent, :private_agent, user: create(:user)).user
+
+      expect(page_for(nil).can_create_agent?).to be(false)
+      expect(page_for(owner).can_create_agent?).to be(false)
     end
 
     it "is true for a pro user" do

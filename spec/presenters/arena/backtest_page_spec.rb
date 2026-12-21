@@ -152,10 +152,12 @@ RSpec.describe Arena::BacktestPage do
       expect(page_for(backtest, viewer: create(:user, :pro)).enter_arena_params).to be_nil
     end
 
-    it "offers nothing to an owner who cannot create agents" do
-      backtest.update!(user: create(:user))
+    it "offers Pro, not the form, to a free owner whose one agent is running" do
+      free = create(:arena_agent, :private_agent, user: create(:user)).user
+      backtest.update!(user: free)
 
-      expect(page_for(backtest, viewer: backtest.user).enter_arena_params).to be_nil
+      expect(page_for(backtest, viewer: free)).to have_attributes(enter_arena_params: nil, upgrade_to_enter_arena?: true)
+      expect(page_for(backtest, viewer: owner).upgrade_to_enter_arena?).to be(false)
     end
   end
 

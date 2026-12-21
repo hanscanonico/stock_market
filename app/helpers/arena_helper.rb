@@ -28,6 +28,12 @@ module ArenaHelper
     t("arena.agent.beaten", count: agent_page.beaten_count, settled: agent_page.settled_count)
   end
 
+  def arena_standing(agent_page)
+    t(agent_page.edge ? "against" : "alone", scope: "arena.standing", value: arena_money(agent_page.current_value),
+                                             return: arena_pct(agent_page.current_return),
+                                             benchmark: arena_pct(agent_page.benchmark_return))
+  end
+
   def arena_benchmark_note(page, value)
     "#{page.benchmark_symbol}: #{arena_pct(value)}" if value
   end

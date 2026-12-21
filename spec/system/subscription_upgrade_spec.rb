@@ -29,7 +29,8 @@ RSpec.describe "Subscription upgrade" do
         expect(page).to have_text(I18n.t("subscriptions.new.pro.tagline"))
         expect(page).to have_text(I18n.t("subscriptions.new.pro.features.alerts"))
         expect(page).to have_text(I18n.t("subscriptions.new.pro.features.screener"))
-        expect(page).to have_text(I18n.t("subscriptions.new.pro.features.arena"))
+        expect(page).to have_text(I18n.t("subscriptions.new.pro.features.arena", count: Entitlement::PRO_ARENA_AGENTS))
+        expect(page).to have_text(I18n.t("subscriptions.new.pro.features.arena_emails"))
       end
 
       it "shows the subscribe button" do

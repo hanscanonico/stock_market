@@ -13,6 +13,7 @@ module Arena
       request_claude_decisions(today)
       Arena::Agent.active.find_each { |agent| advance(agent, today) }
       rank_settled_cohorts
+      TradeEmailsJob.perform_later
     end
 
     private

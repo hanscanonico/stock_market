@@ -37,6 +37,7 @@ RSpec.describe Sitemaps::DocumentService do
 
   it "lists the Alpha Arena leaderboard in both languages" do
     expect(alternates("#{site}/alpha-arena")).to include("fr" => "#{site}/fr/alpha-arena")
+    expect(alternates("#{site}/alpha-arena/backtests/new")).to include("fr" => "#{site}/fr/alpha-arena/backtests/new")
     expect(alternates("#{site}/fr/alpha-arena")).to include("en" => "#{site}/alpha-arena")
   end
 

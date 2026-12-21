@@ -40,7 +40,7 @@ RSpec.describe Arena::Agent do
 
   describe "slug generation" do
     it "derives a unique slug from the name" do
-      user = create(:user)
+      user = create(:user, :pro)
       a = user.arena_agents.create!(name: "My Bot", strategy_key: "momentum_5d", horizon: "continuous")
       b = user.arena_agents.create!(name: "My Bot", strategy_key: "momentum_5d", horizon: "continuous")
 
@@ -78,14 +78,14 @@ RSpec.describe Arena::Agent do
   end
 
   describe "per-user agent limit" do
-    it "blocks creating more than AGENT_LIMIT agents" do
+    it "blocks creating more than the plan allows" do
       user = create(:user)
-      create_list(:arena_agent, Arena::Agent::AGENT_LIMIT, :private_agent, user: user)
+      create(:arena_agent, :private_agent, user: user)
 
       extra = build(:arena_agent, :private_agent, user: user)
 
       expect(extra).not_to be_valid
-      expect(extra.errors[:base].join).to include("at most")
+      expect(extra.errors[:base]).to eq(["your plan runs 1 live agent."])
     end
   end
 

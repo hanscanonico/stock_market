@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe Arena::MyAgentsPage do
-  let(:user) { create(:user) }
+  let(:user) { create(:user, :pro) }
 
   describe "#agents" do
     it "returns the user's agents newest first" do

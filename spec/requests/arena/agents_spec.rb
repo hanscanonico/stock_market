@@ -7,11 +7,28 @@ RSpec.describe "Arena::Agents" do
   let(:free) { create(:user) }
 
   describe "GET /alpha-arena/agents/new" do
-    it "redirects a free user to the subscription page" do
+    it "renders the form for a free user's first agent" do
+      sign_in free
+      get new_arena_agent_path
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "sends a free user to the pricing page once their one agent is running" do
+      create(:arena_agent, :private_agent, user: free)
       sign_in free
       get new_arena_agent_path
 
       expect(response).to redirect_to(new_subscription_path)
+      expect(flash[:alert]).to include("1 live agent")
+    end
+
+    it "sends a pro user at the limit back to their agents, not to the pricing page" do
+      create_list(:arena_agent, Entitlement::PRO_ARENA_AGENTS, :private_agent, user: pro)
+      sign_in pro
+      get new_arena_agent_path
+
+      expect(response).to redirect_to(arena_agents_path)
     end
 
     it "renders the form for a pro user" do
@@ -64,12 +81,44 @@ RSpec.describe "Arena::Agents" do
     context "as a free user" do
       before { sign_in free }
 
-      it "does not create an agent and redirects to the subscription page" do
+      it "creates the first agent, and refuses a second" do
+        expect { post arena_agents_path, params: private_params }.to change { free.arena_agents.count }.by(1)
+
         expect { post arena_agents_path, params: private_params }
           .not_to(change(Arena::Agent, :count))
 
         expect(response).to redirect_to(new_subscription_path)
       end
+
+      it "refuses a public agent" do
+        expect { post arena_agents_path, params: private_params.merge(public: "1", horizon: "week") }
+          .not_to(change(Arena::Agent, :count))
+
+        expect(response.body).to include("Public agents are a Pro feature")
+      end
+    end
+  end
+
+  describe "PATCH /alpha-arena/agents/:id" do
+    let(:agent) { create(:arena_agent, :private_agent, user: pro) }
+
+    it "switches an owner's trade emails off and on" do
+      sign_in pro
+
+      expect { patch arena_agent_path(agent), params: { agent: { email_trades: false } } }
+        .to change { agent.reload.email_trades }.from(true).to(false)
+      expect { patch arena_agent_path(agent), params: { agent: { email_trades: true } } }
+        .to change { agent.reload.email_trades }.from(false).to(true)
+      expect { patch arena_agent_path(agent), params: { agent: { email_trades: "" } } }
+        .to change { agent.reload.email_trades }.from(true).to(false)
+    end
+
+    it "does not let a user change someone else's agent" do
+      sign_in create(:user, :pro)
+      patch arena_agent_path(agent), params: { agent: { email_trades: false } }
+
+      expect(response).to have_http_status(:not_found)
+      expect(agent.reload.email_trades).to be(true)
     end
   end
 

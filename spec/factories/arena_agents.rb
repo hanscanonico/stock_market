@@ -10,8 +10,9 @@ FactoryBot.define do
     active { true }
     public { true }
 
+    # Public by default, which takes a Pro owner.
     trait :owned do
-      user
+      user factory: %i[user pro]
     end
 
     # A user's private sandbox agent: continuous, never settles, owner-only.

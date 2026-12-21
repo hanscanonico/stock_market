@@ -3,7 +3,11 @@
 
 <div class="container mt-6">
   <div class="mb-4">
-    <%= link_to t("arena.backtests.back"), arena_backtests_path, class: "text-sm text-muted" %>
+    <% if @page.owner? %>
+      <%= link_to t("arena.backtests.back"), arena_backtests_path, class: "text-sm text-muted" %>
+    <% else %>
+      <%= link_to t("arena.agent.back"), alpha_arena_path, class: "text-sm text-muted" %>
+    <% end %>
   </div>
 
   <div class="flex flex-between flex-wrap gap-4 mb-4">
@@ -22,6 +26,10 @@
     <div class="flex gap-2 flex-wrap items-start">
       <% if @page.enter_arena_params %>
         <%= link_to t("arena.backtests.show.enter_arena"), new_arena_agent_path(@page.enter_arena_params), class: "btn btn-primary btn-sm" %>
+      <% elsif @page.upgrade_to_enter_arena? %>
+        <%= paywall_link_to class: "btn btn-primary btn-sm" do %>
+          <%= t("arena.backtests.show.enter_arena") %> <span class="badge badge-warning"><%= t("gates.badge_pro") %></span>
+        <% end %>
       <% end %>
       <% if @page.rerun_params %>
         <%= button_to t("arena.backtests.show.rerun"), arena_backtests_path, params: @page.rerun_params, class: "btn btn-secondary btn-sm" %>
@@ -53,4 +61,6 @@
     <%= render "arena/backtests/years", page: @page %>
     <%= render "arena/backtests/rounds", page: @page unless @page.continuous? %>
   <% end %>
+
+  <%= render "arena/offer" unless @page.owner? %>
 </div>

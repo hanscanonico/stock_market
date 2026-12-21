@@ -20,6 +20,16 @@
   <td class="font-mono text-sm text-right">
     <%= row[:current_value] ? number_to_currency(row[:current_value]) : "—" %>
   </td>
+  <td>
+    <% if row[:email_switch] %>
+      <%= button_to t("arena.agents.index.emails_#{row[:email_switch][:action]}"), arena_agent_path(row[:agent]),
+                    method: :patch, params: { agent: { email_trades: row[:email_switch][:email_trades] } },
+                    class: "btn btn-outline btn-sm",
+                    "aria-label": t("arena.agents.index.emails_#{row[:email_switch][:action]}_label", agent: row[:agent].name) %>
+    <% else %>
+      <%= paywall_link_to t("arena.agents.index.emails_pro"), class: "badge badge-warning", title: t("gates.arena_trade_emails") %>
+    <% end %>
+  </td>
   <td class="text-right">
     <%= button_to t("arena.agents.index.delete"), arena_agent_path(row[:agent]),
                   method: :delete, class: "btn btn-danger btn-sm",

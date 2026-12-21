@@ -62,7 +62,7 @@ RSpec.describe "Alpha Arena — backtests" do
     login_as(user, scope: :user)
 
     visit alpha_arena_path
-    click_link I18n.t("arena.cta.backtest")
+    click_link I18n.t("arena.cta.try"), match: :first
 
     expect(page).to have_current_path(new_arena_backtest_path)
   end

@@ -1,8 +1,12 @@
-<% set_seo(title: t("arena.backtests.new.title"), description: t("arena.backtests.new.intro"), noindex: true) %>
+<% set_seo(title: t("seo.alpha_arena.backtest_title"), description: t("seo.alpha_arena.backtest_description"), canonical: new_arena_backtest_url) %>
 
 <div class="container-narrow mt-6 arena-lab">
   <div class="mb-4">
-    <%= link_to t("arena.backtests.back"), arena_backtests_path, class: "text-sm text-muted" %>
+    <% if user_signed_in? %>
+      <%= link_to t("arena.backtests.back"), arena_backtests_path, class: "text-sm text-muted" %>
+    <% else %>
+      <%= link_to t("arena.agent.back"), alpha_arena_path, class: "text-sm text-muted" %>
+    <% end %>
   </div>
 
   <h1 class="text-2xl font-bold mb-2"><%= t("arena.backtests.new.title") %></h1>
@@ -15,6 +19,12 @@
           <li><%= message %></li>
         <% end %>
       </ul>
+    </div>
+  <% end %>
+  <% if @form.upgrade_for_more? %>
+    <div class="mb-4">
+      <%= render "shared/gate_notice", type: :upgrade,
+                                       message: t("gates.arena_backtest_limit", count: @form.pro_daily_limit) %>
     </div>
   <% end %>
 

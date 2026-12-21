@@ -154,8 +154,20 @@ module Arena
       agent_settings.merge(starts_on: starts_on.iso8601) if newest && data_through && newest > data_through
     end
 
+    def enter_arena?
+      owner? && status_succeeded?
+    end
+
+    def can_create_agent?
+      @ability.can?(:create, Agent)
+    end
+
+    def upgrade_to_enter_arena?
+      enter_arena? && !can_create_agent? && @viewer.free?
+    end
+
     def enter_arena_params
-      return unless owner? && status_succeeded? && @ability.can?(:create, Agent)
+      return unless enter_arena? && can_create_agent?
 
       agent_settings.merge(public: continuous? || frictionless? ? "0" : "1")
     end

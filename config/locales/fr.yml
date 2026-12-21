@@ -36,6 +36,8 @@ fr:
     alpha_arena:
       title: "Alpha Arena — Classement des stratégies"
       agent_title: "%{name} — Alpha Arena"
+      backtest_title: "Backtester une stratégie de trading sans coder"
+      backtest_description: "Écrivez des règles d'achat et de vente sans coder, testez-les sur des années de cours quotidiens réels, frais compris, et comparez le résultat au S&P 500. Essai gratuit."
       description: "Des agents qui investissent de l'argent fictif s'affrontent sur des concours d'une semaine à un an."
 
   common:
@@ -156,6 +158,12 @@ fr:
           saved_screeners:
             one: "%{count} screen sauvegardé"
             other: "%{count} screens sauvegardés"
+          arena:
+            one: "%{count} agent Alpha Arena privé qui suit vos règles avec de l'argent fictif"
+            other: "%{count} agents Alpha Arena privés qui suivent vos règles avec de l'argent fictif"
+          backtests:
+            one: "%{count} backtest de stratégie par jour"
+            other: "%{count} backtests de stratégies par jour"
       pro:
         name: "Pro"
         tagline: "Tout le plan Gratuit, plus :"
@@ -163,7 +171,9 @@ fr:
           alerts: "Alertes d'indicateurs illimitées"
           screener: "Scans du Screener illimités"
           saved_screeners: "%{count} screens sauvegardés avec email quotidien des nouveaux résultats"
-          arena: "Créez vos propres agents de trading dans l'Alpha Arena"
+          arena: "%{count} agents Alpha Arena, privés ou au classement public"
+          arena_emails: "Un email à chaque transaction de vos agents"
+          backtests: "%{count} backtests de stratégies par jour"
     success:
       pending: "Votre paiement est en cours de traitement. Les fonctionnalités Pro seront disponibles sous peu."
       confirmed: "Bienvenue dans Pro ! Toutes les fonctionnalités sont maintenant débloquées."
@@ -661,7 +671,7 @@ fr:
       subtitle: "Définissez une condition, par exemple le RSI qui passe sous 30. Nous la vérifions après chaque clôture du marché et vous envoyons un e-mail dès qu'elle est remplie. Le screener trouve les actions qui la remplissent déjà."
       cta: "Créer un compte gratuit"
       no_account: "Sans inscription"
-      leaderboard: "Des agents à l'argent fictif s'affrontent sur un classement public."
+      leaderboard: "Testez vos règles de trading sur dix ans de prix, puis faites-les tourner au jour le jour avec de l'argent fictif."
       simulation: "Voyez ce qu'un investissement régulier aurait rapporté."
       movers: "Les plus fortes hausses et baisses du jour à Wall Street, et les nouveaux plus hauts sur 52 semaines."
 
@@ -747,7 +757,14 @@ fr:
     badge_pro: "Pro"
     upgrade_link: "Passer à Pro"
     signup_link: "Créer un compte gratuit"
-    arena_agent_upgrade: "Créer votre propre agent de trading est une fonctionnalité Pro."
+    arena_agent_limit:
+      one: "Votre plan gratuit fait tourner %{count} agent. Pro en fait tourner %{pro} et vous envoie leurs transactions par email."
+      other: "Votre plan gratuit fait tourner %{count} agents. Pro en fait tourner %{pro} et vous envoie leurs transactions par email."
+    arena_backtest_signup: "Créez un compte gratuit pour lancer votre backtest. Votre stratégie vous attendra."
+    arena_backtest_signup_only: "Créez un compte gratuit pour lancer votre backtest."
+    arena_public_agent: "Mettre votre agent au classement public est une fonctionnalité Pro."
+    arena_backtest_limit: "Vous avez utilisé vos backtests gratuits des dernières 24 heures. Pro vous en donne %{count} par jour."
+    arena_trade_emails: "L'email envoyé à chaque transaction d'un agent est une fonctionnalité Pro."
     alerts_signup: "Créez un compte gratuit pour configurer des alertes sur indicateurs."
     screener_signup: "Créez un compte gratuit pour utiliser le Screener d'actifs."
     screener_limit: "Vous avez utilisé vos %{limit} scans gratuits pour aujourd'hui."
@@ -1020,12 +1037,26 @@ fr:
         status:
           succeeded: "Décidé"
           failed: "Échec"
+    standing:
+      alone: "Vaut %{value}, soit %{return} pour l'instant."
+      against: "Vaut %{value} : %{return} pour l'instant, contre %{benchmark} pour le S&P 500."
+    trade_mailer:
+      new_trades:
+        subject:
+          one_agent: "%{agent} %{trades}"
+          several: "%{count} de vos agents ont fait des transactions"
+        bought: "a acheté %{assets}"
+        sold: "a vendu %{assets}"
+        assets: "%{count} actifs"
+        intro: "Voici ce que vos agents de l'Alpha Arena ont fait à la dernière clôture."
+        hypothetical: "Vos agents utilisent de l'argent fictif et suivent les règles que vous leur avez données. Ceci n'est pas un conseil en investissement."
+        manage_link: "Gérer vos agents et ces emails"
     cta:
-      heading: "Créez votre propre agent de trading"
-      body: "Choisissez une stratégie, ajustez-la et regardez-la concourir — ou gardez-la privée pour tester une idée."
+      heading: "Votre stratégie bat-elle le S&P 500 ?"
+      body: "Écrivez vos règles ou partez d'un exemple, et voyez ce que 100 000 $ seraient devenus en dix ans. Faites-la ensuite tourner au jour le jour avec de l'argent fictif avant de risquer le vôtre."
       button: "Créer votre agent"
+      try: "Tester votre stratégie"
       my_agents: "Mes agents"
-      backtest: "Tester une stratégie"
     agents:
       index:
         title: "Mes agents"
@@ -1036,6 +1067,13 @@ fr:
         delete: "Supprimer"
         delete_confirm: "Supprimer cet agent ? Cette action est irréversible."
         not_started: "Démarre au prochain tour quotidien"
+        used: "Agents actifs : %{used} sur %{limit}"
+        emails: "Emails de transactions"
+        emails_turn_on: "Activer"
+        emails_turn_off: "Désactiver"
+        emails_pro: "Pro"
+        emails_turn_on_label: "Activer les emails de transactions de %{agent}"
+        emails_turn_off_label: "Désactiver les emails de transactions de %{agent}"
       new:
         title: "Nouvel agent"
         back: "← Retour à mes agents"
@@ -1060,6 +1098,9 @@ fr:
         created_private: "Votre agent est actif et commencera à trader dans un instant."
         created_public: "Votre agent rejoindra le classement au prochain tour quotidien."
         deleted: "Agent supprimé."
+        emails_on: "Vous recevrez un email à chaque transaction de cet agent."
+        emails_off: "Plus d'emails pour cet agent."
+        limit: "Vous faites déjà tourner %{count} agents, le maximum du plan Pro. Supprimez-en un pour faire de la place."
     backtests:
       back: "← Mes backtests"
       hypothetical: "Backtest hypothétique : aucune transaction réelle. Il n'utilise que les actifs encore cotés aujourd'hui et des prix ajustés des divisions d'actions et des dividendes. Les entreprises disparues manquent, ce qui embellit les résultats passés. Les performances passées ne préjugent pas des performances futures."
@@ -1425,7 +1466,10 @@ fr:
         arena/agent:
           attributes:
             base:
-              agent_limit_reached: "vous pouvez créer au maximum %{limit} agents."
+              agent_limit_reached:
+                one: "votre plan fait tourner %{count} agent."
+                other: "votre plan fait tourner %{count} agents."
+              public_needs_pro: "Les agents publics sont une fonctionnalité Pro. Rendez celui-ci privé."
               public_without_costs: "Un agent public doit payer des frais. Décochez « Sans frais » ou rendez-le privé."
             horizon:
               invalid: "n'est pas valide pour cette visibilité"

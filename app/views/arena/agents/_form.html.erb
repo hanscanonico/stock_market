@@ -36,9 +36,13 @@
     </label>
     <label class="flex items-center gap-2">
       <%= radio_button_tag "public", "1", form.public_selected?,
+                           disabled: cannot?(:publish, Arena::Agent),
                            data: { action: "change->arena-agent-form#visibilityChanged",
                                    arena_agent_form_target: "visibilityRadio" } %>
       <%= t("arena.agents.form.public") %>
+      <% if cannot?(:publish, Arena::Agent) %>
+        <%= paywall_link_to t("gates.badge_pro"), class: "badge badge-warning", title: t("gates.arena_public_agent") %>
+      <% end %>
     </label>
   </div>
 

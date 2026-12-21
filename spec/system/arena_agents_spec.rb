@@ -7,29 +7,29 @@ RSpec.describe "Alpha Arena — user agents" do
   let(:free) { create(:user) }
 
   describe "the create entry point" do
-    it "keeps the Pro prompt off the Arena page for guests" do
+    it "invites guests to test a strategy, without a Pro prompt" do
       driven_by(:rack_test)
       visit alpha_arena_path
 
+      expect(page).to have_link(I18n.t("arena.cta.try"), href: new_arena_backtest_path)
       expect(page).to have_no_link(I18n.t("gates.signup_link"))
       expect(page).to have_no_css(".gate-notice")
       expect(page).to have_no_link(I18n.t("arena.cta.button"))
     end
 
-    it "keeps the Pro prompt off the Arena page for free users" do
+    it "offers a free user their first agent, without a Pro prompt" do
       driven_by(:rack_test)
       login_as(free, scope: :user)
       visit alpha_arena_path
 
       expect(page).to have_no_link(I18n.t("gates.upgrade_link"))
       expect(page).to have_no_css(".gate-notice")
-      expect(page).to have_no_link(I18n.t("arena.cta.button"))
-      expect(page).to have_no_link(I18n.t("arena.cta.my_agents"))
+      expect(page).to have_link(I18n.t("arena.cta.button"), href: new_arena_agent_path)
     end
 
-    it "keeps the My agents link for a free user who still owns an agent" do
+    it "keeps the My agents link for a free user whose one agent is running" do
       driven_by(:rack_test)
-      create(:arena_agent, user: free)
+      create(:arena_agent, :private_agent, user: free)
       login_as(free, scope: :user)
       visit alpha_arena_path
 
@@ -101,6 +101,15 @@ RSpec.describe "Alpha Arena — user agents" do
     end
   end
 
+  it "keeps the public leaderboard for Pro" do
+    driven_by(:rack_test)
+    login_as(free, scope: :user)
+    visit new_arena_agent_path
+
+    expect(page).to have_field(I18n.t("arena.agents.form.public"), disabled: true)
+    expect(page).to have_link(I18n.t("gates.badge_pro"), href: new_subscription_path)
+  end
+
   describe "deleting and limits" do
     before do
       driven_by(:rack_test)
@@ -116,15 +125,26 @@ RSpec.describe "Alpha Arena — user agents" do
       expect(Arena::Agent.exists?(name: "Doomed")).to be false
     end
 
-    it "blocks creating past the per-user limit" do
-      create_list(:arena_agent, Arena::Agent::AGENT_LIMIT, :private_agent, user: pro)
+    it "says how many agents run, and switches one's trade emails off" do
+      create(:arena_agent, :private_agent, user: pro, name: "Dip Buyer")
 
-      visit new_arena_agent_path
-      fill_in I18n.t("arena.agents.form.name"), with: "One Too Many"
-      click_button I18n.t("arena.agents.form.submit")
+      visit arena_agents_path
+      expect(page).to have_text("Live agents: 1 of 10")
+      find("[aria-label='#{I18n.t('arena.agents.index.emails_turn_off_label', agent: 'Dip Buyer')}']").click
 
-      expect(page).to have_text("at most")
-      expect(pro.arena_agents.count).to eq(Arena::Agent::AGENT_LIMIT)
+      expect(page).to have_text(I18n.t("arena.agents.flash.emails_off"))
+      expect(pro.arena_agents.sole.email_trades).to be(false)
+    end
+
+    it "offers Pro to a free user whose one agent is running" do
+      free_agent = create(:arena_agent, :private_agent, user: free)
+      login_as(free, scope: :user)
+      visit arena_agents_path
+
+      expect(page).to have_link(free_agent.name)
+      expect(page).to have_css(".gate-notice", text: "Pro runs 10")
+      expect(page).to have_link(I18n.t("arena.agents.index.emails_pro"), href: new_subscription_path)
+      expect(page).to have_no_link(I18n.t("arena.agents.index.new"))
     end
   end
 

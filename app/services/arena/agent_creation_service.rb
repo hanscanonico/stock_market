@@ -37,7 +37,7 @@ module Arena
     def persist(agent)
       attempts = 0
       begin
-        agent.save
+        @user.with_lock { agent.save } # so two tabs cannot both pass the agent limit
       rescue ActiveRecord::RecordNotUnique
         attempts += 1
         raise if attempts >= 3
