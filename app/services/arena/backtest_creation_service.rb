@@ -2,7 +2,7 @@
 
 module Arena
   # Returns the run to show: a new queued one, the user's earlier run of the same settings over the same prices
-  # (which doesn't count against the limits), or an unsaved one carrying its errors.
+  # (which doesn't count against the limits), or an unsaved one: with its errors, or none for a visitor's unsaved User.
   class BacktestCreationService
     include Callable
 
@@ -18,7 +18,13 @@ module Arena
       backtest = build
       return backtest unless backtest.valid? && window_allowed?(backtest)
 
-      # Serializes a user's submissions, so two tabs cannot both pass the limits.
+      @user.persisted? ? submit(backtest) : backtest
+    end
+
+    private
+
+    # Serializes a user's submissions, so two tabs cannot both pass the limits.
+    def submit(backtest)
       shown = @user.with_lock { earlier_run(backtest) || (within_limits?(backtest) && backtest.save! && backtest) }
       return backtest unless shown
 
@@ -26,14 +32,12 @@ module Arena
       shown
     end
 
-    private
-
     def build
       strategy_key = @params[:strategy_key].to_s
       config = StrategyRegistry.config_for(strategy_key, @params[:config] || {}, frictionless: @params[:frictionless])
       backtest = @user.arena_backtests.new(strategy_key: strategy_key, horizon: @params[:horizon].to_s, config: config,
                                            starts_on: date_param(:starts_on))
-      assign_window_end(backtest)
+      assign_window_end(backtest) if StrategyRegistry.replayable?(strategy_key)
       backtest.fingerprint = Backtest.fingerprint_for(**backtest.attributes.symbolize_keys.slice(
         :strategy_key, :horizon, :config, :starts_on, :ends_on, :data_through
       ))

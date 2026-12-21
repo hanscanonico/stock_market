@@ -30,7 +30,7 @@
 
   <%= render "arena/backtests/templates", form: @form %>
 
-  <%= form_with url: arena_backtests_path, method: :post, data: { controller: "arena-agent-form" } do |f| %>
+  <%= form_with url: run_arena_backtest_path, method: :post, data: { controller: "arena-agent-form" } do |f| %>
     <%= render "arena/agents/strategy_fields", f: f, form: @form %>
 
     <div class="grid grid-2 gap-4 mb-4">
@@ -60,5 +60,11 @@
     <p class="text-xs text-muted mb-4"><%= t("arena.backtests.hypothetical") %></p>
 
     <%= f.submit t("arena.backtests.form.submit"), class: "btn btn-primary" %>
+    <% unless user_signed_in? %>
+      <p class="text-sm text-muted mt-2">
+        <%= t("arena.backtests.new.account_note", count: @form.free_daily_limit) %>
+        <%= paywall_link_to t("arena.backtests.new.see_plans") %>
+      </p>
+    <% end %>
   <% end %>
 </div>

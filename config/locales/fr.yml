@@ -33,6 +33,9 @@ fr:
       description: "Les plus fortes hausses et baisses des actions américaines à la dernière clôture, et les nouveaux plus hauts et plus bas sur 52 semaines."
     saved_screeners:
       description: "Gérez vos screens sauvegardés et vos emails quotidiens de nouveaux résultats."
+    pricing:
+      title: "Tarifs : plans Gratuit et Pro"
+      description: "Commencez gratuitement, ou passez à Pro pour 9 $ par mois : plus d'agents Alpha Arena, un email à chacune de leurs transactions, plus de backtests, alertes et scans illimités."
     alpha_arena:
       title: "Alpha Arena — Classement des stratégies"
       agent_title: "%{name} — Alpha Arena"
@@ -111,6 +114,7 @@ fr:
     movers: "Palmarès"
     screener: "Screener"
     alpha_arena: "Alpha Arena"
+    pricing: "Tarifs"
     admin: "Admin"
     account: "Mon compte"
     sign_out: "Déconnexion"
@@ -134,9 +138,10 @@ fr:
     portal_failed: "Impossible d'ouvrir le portail de facturation. Veuillez réessayer dans un instant."
     new:
       title: "Choisissez votre plan"
-      subtitle: "Débloquez les fonctionnalités Pro avec un simple abonnement mensuel."
+      subtitle: "Commencez gratuitement. Passez à Pro pour plus d'agents, d'alertes et d'emails."
       current_plan: "Plan actuel"
       subscribe: "S'abonner à Pro →"
+      create_account: "Créer un compte gratuit"
       per_month: "/mois"
       free:
         name: "Gratuit"
@@ -761,6 +766,7 @@ fr:
       one: "Votre plan gratuit fait tourner %{count} agent. Pro en fait tourner %{pro} et vous envoie leurs transactions par email."
       other: "Votre plan gratuit fait tourner %{count} agents. Pro en fait tourner %{pro} et vous envoie leurs transactions par email."
     arena_backtest_signup: "Créez un compte gratuit pour lancer votre backtest. Votre stratégie vous attendra."
+    subscription_signup: "Créez d'abord un compte gratuit. Vous pourrez vous abonner à Pro dès votre connexion."
     arena_backtest_signup_only: "Créez un compte gratuit pour lancer votre backtest."
     arena_public_agent: "Mettre votre agent au classement public est une fonctionnalité Pro."
     arena_backtest_limit: "Vous avez utilisé vos backtests gratuits des dernières 24 heures. Pro vous en donne %{count} par jour."
@@ -1108,6 +1114,10 @@ fr:
         title: "Tester une stratégie sur le passé"
         intro: "Découvrez ce que seraient devenus 100 000 $. Votre stratégie négocie jour après jour sur de vrais prix passés, paie les frais de l'Arena et ne voit jamais un prix postérieur au jour où elle négocie."
         templates: "Partir d'un exemple"
+        account_note:
+          one: "Pour le lancer, il faut un compte gratuit, qui comprend %{count} backtest par jour."
+          other: "Pour le lancer, il faut un compte gratuit, qui comprend %{count} backtests par jour."
+        see_plans: "Comparer les plans"
       form:
         horizon: "Repartir de 100 000 $"
         never: "Jamais : un seul long test"
@@ -1408,9 +1418,9 @@ fr:
         arena/backtest:
           attributes:
             base:
-              run_in_progress: "un backtest est déjà en cours. Attendez qu'il se termine."
-              daily_limit: "vous pouvez lancer au maximum %{count} backtests en 24 heures."
-              book_never_fills: "les actifs de cette stratégie n'ont jamais assez d'historique pour tenir %{count} positions. Choisissez moins de positions."
+              run_in_progress: "Un backtest est déjà en cours. Attendez qu'il se termine."
+              daily_limit: "Vous pouvez lancer au maximum %{count} backtests en 24 heures."
+              book_never_fills: "Les actifs de cette stratégie n'ont jamais assez d'historique pour tenir %{count} positions. Choisissez moins de positions."
             starts_on:
               before_history: "est trop ancienne : les actifs de cette stratégie ont assez d'historique à partir du %{date}."
             ends_on:

@@ -37,10 +37,11 @@ Rails.application.routes.draw do
   # Before the backtests, whose :token would take "new".
   scope "(:locale)", locale: /fr/ do
     get "alpha-arena/backtests/new", to: "arena/backtests#new", as: :new_arena_backtest
+    post "alpha-arena/backtests",    to: "arena/backtests#create", as: :run_arena_backtest
   end
   namespace :arena, path: "alpha-arena" do
     resources :agents, only: %i[index new create update destroy]
-    resources :backtests, only: %i[index create show], param: :token do
+    resources :backtests, only: %i[index show], param: :token do
       resources :rounds, only: :show, param: :position, controller: "backtest_rounds"
     end
   end
@@ -60,7 +61,9 @@ Rails.application.routes.draw do
     get "support", to: "pages#support", as: :support
     get "alpha-arena",       to: "arena#index", as: :alpha_arena
     get "alpha-arena/:slug", to: "arena#show",  as: :alpha_arena_agent
-    get "subscription/new",  to: "subscriptions#new", as: :new_subscription
+    get "pricing",           to: "subscriptions#new", as: :new_subscription
+    post "subscription",     to: "subscriptions#create", as: :subscription
+    get "subscription/new",  to: redirect { |params, _| LocalizedPath.for("/pricing", params[:locale] || I18n.default_locale) }
     root "assets#index"
   end
   resources :indicator_alerts, only: %i[index new create destroy] do
@@ -106,7 +109,7 @@ Rails.application.routes.draw do
 
   post "locale", to: "locale#update", as: :switch_locale
 
-  resource :subscription, only: [:create], controller: "subscriptions" do
+  resource :subscription, only: [], controller: "subscriptions" do
     get  :success
     get  :cancel
     post :portal, on: :collection

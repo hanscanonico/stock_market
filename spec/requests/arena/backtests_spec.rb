@@ -37,6 +37,11 @@ RSpec.describe "Arena::Backtests" do
   end
 
   describe "POST /alpha-arena/backtests" do
+    before do
+      dates = (Date.new(2024, 3, 1)..Date.new(2025, 4, 30)).select(&:on_weekday?)
+      [*create_list(:stock, 10), *create_list(:crypto, 4)].each { |asset| seed_asset_values(asset, dates) }
+    end
+
     let(:written) do
       { strategy_key: "custom_rules", horizon: "continuous", starts_on: "2025-03-03",
         config: { top_n: "4", category: "crypto", buy: { "0" => { indicator_kind: "rsi", period: "14", output: "value",
@@ -54,9 +59,39 @@ RSpec.describe "Arena::Backtests" do
       expect(response.parsed_body.at_css("input[name='config[buy][0][threshold]']")["value"]).to eq("31")
     end
 
+    it "tells a guest what to fix before asking them to sign up, with a start date that works" do
+      post arena_backtests_path, params: written.merge(starts_on: "2020-01-02")
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.body).to include("Start date is too early")
+      fixed = response.parsed_body.at_css("#starts_on")["value"]
+      post arena_backtests_path, params: written.merge(starts_on: fixed)
+      expect(response).to redirect_to(new_user_registration_path)
+    end
+
+    it "refuses a strategy it doesn't know, or none, without an error page" do
+      [{}, { strategy_key: "bogus" }].each do |params|
+        post arena_backtests_path, params: params
+
+        expect(response).to have_http_status(:unprocessable_content)
+      end
+    end
+
+    it "keeps a guest's language, whatever their browser prefers" do
+      get "/fr/alpha-arena/backtests/new"
+      action = response.parsed_body.at_css("form[action$='/backtests']")["action"]
+      post action, params: written, headers: { "Accept-Language" => "en" }
+      expect(flash[:notice]).to eq(I18n.t("gates.arena_backtest_signup", locale: :fr))
+
+      post user_session_path, params: { user: { email: user.email, password: user.password } }
+      expect(response.location).to include("/fr/alpha-arena/backtests/new?")
+    end
+
     context "with the form as a browser sends it" do
       def submitted(form)
-        fields = form.css("input[name], select[name]").reject { |field| field["type"] == "checkbox" }
+        fields = form.css("input[name], select[name]").reject do |field|
+          field["type"] == "checkbox" || field.ancestors("fieldset[disabled]").any?
+        end
         fields.to_h do |field|
           chosen = field.css("option[selected]").first || field.css("option").first
           [field["name"], field.name == "select" ? chosen&.[]("value").to_s : field["value"].to_s]
@@ -78,10 +113,10 @@ RSpec.describe "Arena::Backtests" do
       end
 
       it "doesn't promise to keep a strategy too long for the session" do
-        rule = { indicator_kind: "bollinger_bands", period: "20", output: "percent_b", comparator: "crosses_above",
-                 compare_kind: "bollinger_bands", compare_period: "20", compare_output: "bandwidth" }
+        rule = { indicator_kind: "bollinger_bands", period: "20", output: "middle", comparator: "crosses_above",
+                 compare_kind: "bollinger_bands", compare_period: "20", compare_output: "upper" }
         rows = Array.new(3) { |index| [index.to_s, rule] }.to_h
-        post arena_backtests_path, params: written.merge(config: { top_n: "4", buy: rows, sell: rows })
+        post arena_backtests_path, params: written.merge(config: { top_n: "4", buy: rows, sell: rows.first(2).to_h })
 
         expect(response).to redirect_to(new_user_registration_path)
         expect(flash[:notice]).to eq(I18n.t("gates.arena_backtest_signup_only"))

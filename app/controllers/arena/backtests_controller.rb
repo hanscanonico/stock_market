@@ -23,13 +23,13 @@ module Arena
     end
 
     def create
-      return ask_to_sign_up unless user_signed_in?
-
-      backtest = Arena::BacktestCreationService.call(user: current_user, params: form_params)
+      backtest = Arena::BacktestCreationService.call(user: current_user || User.new, params: form_params)
 
       if backtest.persisted?
         notice = t("arena.backtests.flash.reopened") unless backtest.previously_new_record?
         redirect_to arena_backtest_path(backtest), notice: notice
+      elsif backtest.errors.empty?
+        ask_to_sign_up
       else
         @form = Arena::BacktestForm.build(params: form_params, viewer: current_user, backtest: backtest)
         render :new, status: :unprocessable_content

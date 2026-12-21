@@ -1,3 +1,5 @@
+<% set_seo(title: t("seo.pricing.title"), description: t("seo.pricing.description"), canonical: new_subscription_url) %>
+
 <div class="pricing-page">
   <div class="pricing-header">
     <h1 class="pricing-title"><%= t("subscriptions.new.title") %></h1>
@@ -19,13 +21,14 @@
         <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.arena", count: @free_agent_limit) %></li>
         <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.backtests", count: @free_backtest_limit) %></li>
       </ul>
-      <% if current_user.free? %>
+      <% if user_signed_in? %>
         <p class="text-muted text-sm text-center"><%= t("subscriptions.new.current_plan") %></p>
+      <% else %>
+        <%= link_to t("subscriptions.new.create_account"), new_user_registration_path, class: "btn btn-outline btn-block" %>
       <% end %>
     </div>
 
     <div class="pricing-card pricing-card-pro">
-      <span class="badge badge-warning"><%= t("gates.badge_pro") %></span>
       <h2 class="pricing-plan-name"><%= t("subscriptions.new.pro.name") %></h2>
       <div class="pricing-price">$9<span><%= t("subscriptions.new.per_month") %></span></div>
       <p class="text-muted text-sm"><%= t("subscriptions.new.pro.tagline") %></p>

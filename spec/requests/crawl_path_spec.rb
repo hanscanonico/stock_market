@@ -46,6 +46,12 @@ RSpec.describe "Crawl path to instruments" do
     expect(crawl_from("/fr", "/fr/instruments")).to include(*symbols)
   end
 
+  it "lets crawlers read the price, linked from every page" do
+    get "/"
+
+    expect(links_on_page.reject { |link| blocked_by_robots?(link) }).to include("/pricing")
+  end
+
   it "keeps the category filter on pager links without the blocked page size" do
     get "/instruments", params: { category: "stock" }
 

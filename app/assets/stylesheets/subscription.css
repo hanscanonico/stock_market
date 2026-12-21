@@ -46,10 +46,6 @@
   box-shadow: var(--shadow-md);
 }
 
-.pricing-card-pro > .badge {
-  align-self: flex-start;
-}
-
 .pricing-plan-name {
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-semibold);
