@@ -7,7 +7,7 @@ RSpec.describe AssetsController do
     render_views
 
     def datasets
-      node = Nokogiri::HTML(response.body).at_css("[data-indicator-datasets-value]")
+      node = response.parsed_body.at_css("[data-indicator-datasets-value]")
       JSON.parse(node["data-indicator-datasets-value"], symbolize_names: true)
     end
 

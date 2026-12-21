@@ -19,7 +19,7 @@ RSpec.describe "Crawl path to instruments" do
   end
 
   def links_on_page
-    Nokogiri::HTML(response.body).css("a[href]").pluck("href")
+    response.parsed_body.css("a[href]").pluck("href")
   end
 
   def crawl_from(start, instrument_prefix)
@@ -73,7 +73,7 @@ RSpec.describe "Crawl path to instruments" do
 
   describe "canonical and hreflang of a paged listing" do
     def head_href(selector)
-      Nokogiri::HTML(response.body).at_css(selector)&.[]("href")
+      response.parsed_body.at_css(selector)&.[]("href")
     end
 
     it "points page 2 at itself" do

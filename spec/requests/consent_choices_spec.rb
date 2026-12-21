@@ -6,7 +6,7 @@ RSpec.describe "Consent choices" do
   def counted
     sign_in create(:user, role: "admin")
     get admin_consent_choices_path
-    Nokogiri::HTML(response.body).css("[data-consent-count]").to_h { |node| [node["data-consent-count"], node.text.strip] }
+    response.parsed_body.css("[data-consent-count]").to_h { |node| [node["data-consent-count"], node.text.strip] }
   end
 
   it "counts an acceptance and a refusal apart" do

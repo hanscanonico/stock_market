@@ -52,7 +52,7 @@ RSpec.describe Admin::SyncRunsController do
 
         get :show, params: { id: run.id }
 
-        tallies = Nokogiri::HTML(response.body).css("[id^=price_source_]").to_h { |node| [node["id"], node.text.squish] }
+        tallies = response.parsed_body.css("[id^=price_source_]").to_h { |node| [node["id"], node.text.squish] }
         expect(tallies).to eq("price_source_yahoo" => "From yahoo 2, 1 failed", "price_source_yfinance" => "From yfinance 1, 0 failed")
       end
     end

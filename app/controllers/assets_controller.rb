@@ -46,7 +46,7 @@ class AssetsController < ApplicationController
   end
 
   def indicator
-    config = IndicatorConfig::REGISTRY.fetch(params[:kind].to_sym) { raise ActiveRecord::RecordNotFound }
+    config = IndicatorConfig::REGISTRY.fetch(params.expect(:kind).to_sym) { raise ActiveRecord::RecordNotFound }
     window = chart_window
     selection = indicator_selection(config)
     datasets = window.indicator_datasets(config, **selection)
