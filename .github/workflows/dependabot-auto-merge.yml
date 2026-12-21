@@ -37,6 +37,12 @@ jobs:
             exit 0
           fi
 
+          # A grouped title names no versions; dependabot.yml limits these groups to minor and patch.
+          if [[ "$TITLE" =~ bump\ the\ (rubocop|minor-and-patch)\ group ]]; then
+            echo "should_merge=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           FROM_MAJOR=$(echo "$TITLE" | grep -oP 'from \K\d+')
           TO_MAJOR=$(echo "$TITLE" | grep -oP 'to \K\d+')
 

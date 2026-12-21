@@ -1,15 +1,28 @@
 version: 2
 updates:
+# Each PR costs a full CI run. dependabot-auto-merge.yml merges these groups by
+# name, so keep them limited to minor and patch updates.
 - package-ecosystem: bundler
   directory: "/"
   schedule:
     interval: daily
   open-pull-requests-limit: 20
+  groups:
+    rubocop:
+      patterns: ["rubocop*"]
+      update-types: [minor, patch]
+    minor-and-patch:
+      patterns: ["*"]
+      update-types: [minor, patch]
 - package-ecosystem: github-actions
   directory: "/"
   schedule:
     interval: daily
   open-pull-requests-limit: 20
+  groups:
+    minor-and-patch:
+      patterns: ["*"]
+      update-types: [minor, patch]
 # package.json is a version manifest for the self-hosted JS in vendor/javascript/
 # (nothing is npm-installed). Dependabot bumps the pins here; vendor-sync.yml then
 # re-downloads the matching files onto the PR. See bin/vendor_js.
