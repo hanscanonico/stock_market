@@ -27,7 +27,7 @@ module Arena
     end
 
     def destroy
-      agent = current_user.arena_agents.find_by!(slug: params[:id])
+      agent = current_user.arena_agents.find_by!(slug: params.expect(:id))
       agent.destroy!
       redirect_to arena_agents_path, notice: t("arena.agents.flash.deleted")
     end

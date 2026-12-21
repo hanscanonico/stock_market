@@ -24,14 +24,14 @@ RSpec.describe "Assets" do
     it "labels the price as a delayed daily close with its date" do
       get "/instruments/EA"
 
-      meta = Nokogiri::HTML(response.body).at_css(".asset-price-meta").text.squish
+      meta = response.parsed_body.at_css(".asset-price-meta").text.squish
       expect(meta).to eq("Daily close, Aug 10, 2026 · may be delayed")
     end
 
     it "labels it in French on the French page" do
       get "/fr/instruments/EA"
 
-      meta = Nokogiri::HTML(response.body).at_css(".asset-price-meta").text.squish
+      meta = response.parsed_body.at_css(".asset-price-meta").text.squish
       expect(meta).to eq("Clôture du 10 août 2026 · possiblement différée")
     end
   end
@@ -46,7 +46,7 @@ RSpec.describe "Assets" do
       it "dates each price as a daily close and says the data may be delayed" do
         get instruments_path
 
-        page = Nokogiri::HTML(response.body)
+        page = response.parsed_body
         expect(page.at_css(".asset-table-price-date").text.squish).to eq("Close Aug 10, 2026")
         expect(page.at_css(".assets-table-note").text.squish)
           .to eq("Prices are daily closes and may be delayed.")
@@ -55,7 +55,7 @@ RSpec.describe "Assets" do
       it "says so in French on the French page" do
         get "/fr/instruments"
 
-        page = Nokogiri::HTML(response.body)
+        page = response.parsed_body
         expect(page.at_css(".asset-table-price-date").text.squish).to eq("Clôture 10 août 2026")
         expect(page.at_css(".assets-table-note").text.squish)
           .to eq("Les prix sont des clôtures quotidiennes, possiblement différées.")
@@ -65,7 +65,7 @@ RSpec.describe "Assets" do
     it "offers one category tab per asset category, and none for bonds" do
       get instruments_path
 
-      tabs = Nokogiri::HTML(response.body).css(".category-pills a").map { |a| a.text.strip }
+      tabs = response.parsed_body.css(".category-pills a").map { |a| a.text.strip }
       expect(tabs).to eq(%w[All Stocks Crypto Indices Forex Commodities Rates ETFs])
     end
 

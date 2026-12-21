@@ -102,7 +102,7 @@ RSpec.describe "Admin::Users" do
 
         delete admin_user_path(target), as: :turbo_stream
 
-        stats = Nokogiri::HTML(response.body).at_css('turbo-stream[action="replace"][target="admin_users_stats"] template')
+        stats = response.parsed_body.at_css('turbo-stream[action="replace"][target="admin_users_stats"] template')
         expect(stats.css(".stat-value").map { |node| node.text.strip }).to eq(%w[3 1 2])
       end
 

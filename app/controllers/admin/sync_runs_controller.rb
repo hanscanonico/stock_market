@@ -8,7 +8,7 @@ module Admin
     end
 
     def show
-      @run = AssetSyncRun.find(params[:id])
+      @run = AssetSyncRun.find(params.expect(:id))
       @source_tallies = @run.attempts.tallies_by_price_source
       @pagy, @attempts = pagy(@run.attempts.recent, limit: 50)
     end

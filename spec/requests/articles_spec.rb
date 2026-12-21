@@ -6,7 +6,7 @@ RSpec.describe "Articles" do
   let(:site) { "https://vantage-ledger.com" }
 
   def json_ld
-    Nokogiri::HTML(response.body).css('script[type="application/ld+json"]').map { |script| JSON.parse(script.text) }
+    response.parsed_body.css('script[type="application/ld+json"]').map { |script| JSON.parse(script.text) }
   end
 
   describe "GET /articles" do
@@ -74,7 +74,7 @@ RSpec.describe "Articles" do
       get "/articles/rsi-indicator"
 
       faq = json_ld.find { |schema| schema["@type"] == "FAQPage" }
-      document = Nokogiri::HTML(response.body)
+      document = response.parsed_body
       visible = document.css("h2#faq ~ h3").map { |heading| [heading.text.squish, heading.next_element.text.squish] }
       expect(faq["mainEntity"].map { |entry| [entry["name"], entry.dig("acceptedAnswer", "text")] }).to eq(visible)
       expect(faq["mainEntity"].first).to include("@type" => "Question",
@@ -107,7 +107,7 @@ RSpec.describe "Articles" do
     it "links the language switcher straight to the French slug" do
       get "/articles/how-to-invest-in-stocks"
 
-      switcher = Nokogiri::HTML(response.body).at_css('footer a[hreflang="fr"]')
+      switcher = response.parsed_body.at_css('footer a[hreflang="fr"]')
       expect(switcher["href"]).to eq("/fr/articles/investir-en-bourse")
     end
 

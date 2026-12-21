@@ -4,8 +4,8 @@ class LocaleController < ApplicationController
   before_action :authenticate_user!
 
   def update
-    locale = params[:locale].to_sym
+    locale = params.expect(:locale).to_sym
     session[:locale] = locale if I18n.available_locales.include?(locale)
-    redirect_back(fallback_location: root_path)
+    redirect_back_or_to(root_path)
   end
 end

@@ -79,7 +79,7 @@ RSpec.describe "Instrument chart data" do
        :aggregate_failures do
       get instrument_path(stock.symbol, start_date: dates.second.iso8601, compare_with: "MSFT")
 
-      chart = Nokogiri::HTML(response.body).at_css("[data-controller~='stock-chart']")
+      chart = response.parsed_body.at_css("[data-controller~='stock-chart']")
       expect(chart["data-stock-chart-data-value"]).to be_nil
       expect(chart["data-stock-chart-url-value"])
         .to eq(chart_instrument_path(stock.symbol, start_date: dates.second.iso8601, compare_with: "MSFT"))

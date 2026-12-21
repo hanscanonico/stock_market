@@ -62,7 +62,7 @@ class IndicatorAlertsController < ApplicationController
   private
 
   def set_alert
-    @indicator_alert = current_user.indicator_alerts.find(params[:id])
+    @indicator_alert = current_user.indicator_alerts.find(params.expect(:id))
   end
 
   def alertable_configs

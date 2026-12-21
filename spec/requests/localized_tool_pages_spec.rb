@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "French tool and support pages" do
-  let(:html) { Nokogiri::HTML(response.body) }
+  let(:html) { response.parsed_body }
 
   before do
     host! "vantage-ledger.com"

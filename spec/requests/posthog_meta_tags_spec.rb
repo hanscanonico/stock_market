@@ -6,7 +6,7 @@ RSpec.describe "PostHog meta tags" do
   before { allow(PosthogSettings).to receive(:key).and_return("phc_test") }
 
   def internal_user_meta
-    Nokogiri::HTML(response.body).at_css('meta[name="posthog-internal-user"]')
+    response.parsed_body.at_css('meta[name="posthog-internal-user"]')
   end
 
   context "with an admin signed in" do

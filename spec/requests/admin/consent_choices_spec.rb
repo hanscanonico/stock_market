@@ -6,7 +6,7 @@ RSpec.describe "Admin consent choices" do
   include ActiveSupport::Testing::TimeHelpers
 
   def rate
-    Nokogiri::HTML(response.body).at_css("[data-consent-rate]").text.strip
+    response.parsed_body.at_css("[data-consent-rate]").text.strip
   end
 
   context "with an admin" do
@@ -33,7 +33,7 @@ RSpec.describe "Admin consent choices" do
 
       travel_to(Date.new(2026, 11, 29)) { get admin_consent_choices_path }
 
-      rows = Nokogiri::HTML(response.body).css("tbody tr").map { |row| row.css("td").map { |cell| cell.text.strip } }
+      rows = response.parsed_body.css("tbody tr").map { |row| row.css("td").map { |cell| cell.text.strip } }
       expect(rows).to eq([%w[2026-11-28 2 0 100%], %w[2026-11-27 0 1 0%]])
     end
   end
