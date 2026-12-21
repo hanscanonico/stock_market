@@ -23,6 +23,8 @@ module Sitemaps
                      "xmlns:xhtml": "http://www.w3.org/1999/xhtml") do
         add_localized_urls(builder, "/", priority: "1.0", changefreq: "daily",
                                          lastmod: newest_bar_dates.values.compact.max)
+        add_localized_urls(builder, "/movers", priority: "0.8", changefreq: "daily",
+                                               lastmod: Assets::MoversService.call.session_date)
         add_localized_urls(builder, "/investment_simulations", priority: "0.7", changefreq: "weekly")
         add_localized_urls(builder, "/screeners", priority: "0.7", changefreq: "weekly")
         add_url(builder, "#{SITE_URL}/about", priority: "0.3", changefreq: "yearly")

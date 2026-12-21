@@ -1,0 +1,6 @@
+<tr class="asset-table-row">
+  <td class="asset-table-symbol"><%= link_to mover.symbol, instrument_path(mover.symbol), class: "row-link" %></td>
+  <td class="asset-table-name"><%= mover.name %></td>
+  <td class="asset-table-price"><%= format_asset_price(mover.price, "USD") %></td>
+  <td class="asset-table-change"><%= render "assets/daily_change", change: mover.change_percent %></td>
+</tr>

@@ -9,6 +9,12 @@
       <p class="home-hero-no-account"><%= t("homepage.hero.no_account") %></p>
       <ul class="home-hero-entries">
         <li>
+          <%= link_to movers_path, class: "home-hero-entry" do %>
+            <span class="home-hero-entry-name"><%= t("nav.movers") %></span>
+            <span class="home-hero-entry-text"><%= t("homepage.hero.movers") %></span>
+          <% end %>
+        </li>
+        <li>
           <%= link_to alpha_arena_path, class: "home-hero-entry" do %>
             <span class="home-hero-entry-name"><%= t("nav.alpha_arena") %></span>
             <span class="home-hero-entry-text"><%= t("homepage.hero.leaderboard") %></span>

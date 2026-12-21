@@ -16,6 +16,7 @@ RSpec.describe "French tool and support pages" do
 
   {
     "/screeners" => "/fr/screeners",
+    "/movers" => "/fr/movers",
     "/investment_simulations" => "/fr/investment_simulations",
     "/support" => "/fr/support",
     "/articles" => "/fr/articles",

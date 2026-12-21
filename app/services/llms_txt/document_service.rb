@@ -9,6 +9,7 @@ module LlmsTxt
     SITE_URL = SeoHelper::SITE_URL
     SECTIONS = {
       "/instruments" => "seo.instruments",
+      "/movers" => "seo.movers",
       "/screeners" => "seo.screener",
       "/investment_simulations" => "seo.investment_simulation",
       "/alpha-arena" => "seo.alpha_arena",
