@@ -28,6 +28,7 @@ module Sitemaps
         add_localized_urls(builder, "/investment_simulations", priority: "0.7", changefreq: "weekly")
         add_localized_urls(builder, "/alpha-arena/backtests/new", priority: "0.7", changefreq: "weekly")
         add_localized_urls(builder, "/screeners", priority: "0.7", changefreq: "weekly")
+        add_localized_urls(builder, "/pricing", priority: "0.5", changefreq: "monthly")
         add_url(builder, "#{SITE_URL}/about", priority: "0.3", changefreq: "yearly")
         add_localized_urls(builder, "/support", priority: "0.3", changefreq: "yearly")
         add_arena(builder)

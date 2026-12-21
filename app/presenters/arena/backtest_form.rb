@@ -32,6 +32,7 @@ module Arena
     end
 
     def pro_daily_limit = Entitlement::PRO_DAILY_BACKTESTS
+    def free_daily_limit = Entitlement::FREE_DAILY_BACKTESTS
 
     def templates
       RuleTemplate.all
@@ -46,8 +47,12 @@ module Arena
       Agent::ALL_HORIZONS.include?(horizon) ? horizon : Agent::CONTINUOUS
     end
 
+    # Never before the strategy can run, so an example or a refused date is right on the next click.
     def starts_on
-      @params[:starts_on].presence || (latest << (12 * DEFAULT_YEARS)).iso8601
+      asked = @params[:starts_on].blank? ? latest << (12 * DEFAULT_YEARS) : Date.iso8601(@params[:starts_on].to_s)
+      [asked, first_runnable_day].compact.max.iso8601
+    rescue Date::Error
+      @params[:starts_on]
     end
 
     def ends_on
@@ -55,6 +60,14 @@ module Arena
     end
 
     private
+
+    def first_runnable_day
+      key = selected_strategy_key.to_s
+      return unless StrategyRegistry.replayable?(key)
+
+      agent = Agent.new(strategy_key: key, config: StrategyRegistry.config_for(key, @strategy_fields.selected_config))
+      EarliestBacktestStartService.call(agent: agent) unless agent.rulebook&.invalid?
+    end
 
     # An agent the viewer may see, whose strategy can be replayed.
     def prefill_agent(slug, viewer)

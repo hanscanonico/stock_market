@@ -16,6 +16,8 @@ even to look at the form. Nothing brought a user back after their agent was crea
   filled in.
 - **The free plan runs one live agent and three backtests a day; Pro runs ten and twenty.** Users'
   own rules are open to both plans. The numbers live in `Entitlement` (ADR 0014).
+- **The price is public.** `/pricing` is open to visitors, indexed and in the menu. Subscribing needs an
+  account, so a visitor who presses the button signs up and comes back to the page.
 - **Free agents are private.** Only Pro can put an agent on the public leaderboard, which is indexed
   and shows the name its owner typed: free sign-ups have been scripted before.
 - **Pro users get an email when an agent trades.** `Arena::TradeEmailsJob` runs after the daily Arena

@@ -5,10 +5,10 @@ class SubscriptionsController < ApplicationController
   # unpaid/incomplete subs, not just the grace-period statuses that preserve Pro access.
   LIVE_STATUSES = %w[active trialing past_due unpaid incomplete].freeze
 
-  before_action :authenticate_user!
+  before_action :authenticate_user!, except: %i[new create]
 
   def new
-    return redirect_to root_path, alert: t("subscriptions.already_pro") if current_user.pro?
+    return redirect_to root_path, alert: t("subscriptions.already_pro") if current_user&.pro?
 
     track_paywall_view
     @instrument_count = Asset.count
@@ -24,6 +24,8 @@ class SubscriptionsController < ApplicationController
   end
 
   def create
+    return ask_to_sign_up unless user_signed_in?
+
     if existing_live_subscription?
       return redirect_to edit_user_registration_path,
                          alert: t("subscriptions.already_subscribed")
@@ -63,9 +65,14 @@ class SubscriptionsController < ApplicationController
 
   private
 
+  def ask_to_sign_up
+    store_location_for(:user, new_subscription_path)
+    redirect_to new_user_registration_path, notice: t("gates.subscription_signup")
+  end
+
   # Backstop for a link not built with paywall_link_to: a hover alone must not count as a view.
   def track_paywall_view
-    return if request.headers["X-Sec-Purpose"] == "prefetch"
+    return if !user_signed_in? || request.headers["X-Sec-Purpose"] == "prefetch"
 
     Funnel::TrackService.call(user: current_user, event: :paywall_viewed)
   end

@@ -54,6 +54,10 @@ module Arena
       end
     end
 
+    def selected_config
+      Arena::StrategyRegistry.ruled?(selected_strategy_key) ? rules_config : submitted_config
+    end
+
     def strategy_groups
       Arena::StrategyRegistry.user_selectable.map do |key, entry|
         { key: key.to_s, params: params_for(key.to_s), ruled: entry.ruled }

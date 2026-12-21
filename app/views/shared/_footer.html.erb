@@ -9,6 +9,9 @@
         <%= link_to t("nav.assets"), instruments_path, class: "footer-link" %>
         <%= link_to t("nav.movers"), movers_path, class: "footer-link" %>
         <%= link_to t("nav.investment_simulation"), investment_simulations_path, class: "footer-link" %>
+        <% unless current_user&.pro? %>
+          <%= paywall_link_to t("nav.pricing"), class: "footer-link" %>
+        <% end %>
         <%= link_to t("footer.about"), about_path, class: "footer-link" %>
         <%= link_to t("footer.support"), support_path, class: "footer-link" %>
         <%= link_to t("footer.privacy"), privacy_path, class: "footer-link" %>

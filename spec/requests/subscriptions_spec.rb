@@ -3,11 +3,48 @@
 require "rails_helper"
 
 RSpec.describe "Subscriptions" do
-  describe "GET /subscription/new" do
+  describe "GET /pricing" do
     before do
       create_list(:stock, 2)
       create(:crypto)
       sign_in create(:user)
+    end
+
+    context "with a visitor who has no account" do
+      before { sign_out :user }
+
+      it "shows both plans and the price, in either language, open to search engines" do
+        { "/pricing" => "Create a free account", "/fr/pricing" => "Créer un compte gratuit" }.each do |path, call|
+          get path
+
+          expect(response).to have_http_status(:ok)
+          expect(response.body).to include("$9", call)
+          expect(response.body).not_to include('content="noindex')
+          expect(response.parsed_body.at_css("link[rel=canonical]")["href"]).to end_with(path)
+        end
+      end
+
+      it "names no current plan" do
+        get new_subscription_path
+
+        expect(response.body).not_to include(I18n.t("subscriptions.new.current_plan"))
+      end
+
+      it "sends no funnel event" do
+        allow(Funnel::TrackService).to receive(:call)
+        get new_subscription_path
+
+        expect(Funnel::TrackService).not_to have_received(:call)
+      end
+    end
+
+    it "answers the old address with a permanent redirect, keeping the language" do
+      get "/subscription/new"
+      expect(response).to redirect_to("/pricing")
+      expect(response).to have_http_status(:moved_permanently)
+
+      get "/fr/subscription/new"
+      expect(response).to redirect_to("/fr/pricing")
     end
 
     it "states how many instruments and indicators the app really has" do
@@ -27,6 +64,30 @@ RSpec.describe "Subscriptions" do
 
   describe "POST /subscription" do
     describe "#create" do
+      context "with a visitor who has no account" do
+        it "asks them to sign up, then brings them back to the price without charging anything" do
+          user = create(:user)
+          expect(Stripe::Checkout::Session).not_to receive(:create)
+
+          post subscription_path
+          expect(response).to redirect_to(new_user_registration_path)
+          expect(flash[:notice]).to eq(I18n.t("gates.subscription_signup"))
+
+          post user_session_path, params: { user: { email: user.email, password: user.password } }
+          expect(response).to redirect_to(new_subscription_path)
+        end
+
+        it "keeps their language, whatever their browser prefers" do
+          user = create(:user)
+          get "/fr/pricing"
+          post response.parsed_body.at_css("form[action$='/subscription']")["action"], headers: { "Accept-Language" => "en" }
+          expect(flash[:notice]).to eq(I18n.t("gates.subscription_signup", locale: :fr))
+
+          post user_session_path, params: { user: { email: user.email, password: user.password } }
+          expect(response).to redirect_to("/fr/pricing")
+        end
+      end
+
       context "when user has no stripe_customer_id" do
         let(:user) { create(:user) }
 

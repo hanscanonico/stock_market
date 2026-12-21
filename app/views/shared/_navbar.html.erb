@@ -25,6 +25,8 @@
         <%= nav_link_to t("nav.alpha_arena"), alpha_arena_path, active: request.path.include?("/alpha-arena") %>
         <% if user_signed_in? %>
           <%= nav_link_to t("nav.watchlist"), watchlist_path, active: request.path == watchlist_path %>
+        <% else %>
+          <%= nav_link_to t("nav.pricing"), new_subscription_path, active: request.path == new_subscription_path %>
         <% end %>
       </div>
       <div class="navbar-auth flex items-center gap-3">

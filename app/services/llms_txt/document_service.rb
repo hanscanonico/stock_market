@@ -13,6 +13,7 @@ module LlmsTxt
       "/screeners" => "seo.screener",
       "/investment_simulations" => "seo.investment_simulation",
       "/alpha-arena" => "seo.alpha_arena",
+      "/pricing" => "seo.pricing",
       "/articles" => "articles.index"
     }.freeze
 

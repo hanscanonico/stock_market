@@ -42,7 +42,8 @@ Consent, however, lived only in the browser's `localStorage`, which the server c
 ## Consequences
 
 - Anonymous visitors are not in the funnel. It starts at signup; pageviews cover what comes
-  before.
+  before. That includes the pricing page, which visitors can read since December 2026: only a
+  signed-in free user's visit is a paywall view.
 - An event is lost if consent arrives after it. That is the point of the gate. Activation is
   still stamped, so a user who consents later never reports it.
 - Consent belongs to the browser, as it always has, while the stamp belongs to the user. On a
