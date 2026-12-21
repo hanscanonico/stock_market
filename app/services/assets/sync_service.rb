@@ -114,7 +114,8 @@ module Assets
     def usable_rows(rows)
       raise PriceSources::FetchError, "#{@symbol}: the price source returned no rows" if rows.empty?
 
-      priced = rows.reject { |row| PRICE_FIELDS.all? { |field| row[field].nil? } }
+      own = rows.reject { |row| SymbolsNames::MisfiledBars.include?(@symbol, row[:date]) }
+      priced = own.reject { |row| PRICE_FIELDS.all? { |field| row[field].nil? } }
       valid = priced.filter_map { |row| usable_row(row) }
       raise PriceSources::NoDataError, "#{@symbol}: no usable rows among #{rows.size}" if valid.empty?
 

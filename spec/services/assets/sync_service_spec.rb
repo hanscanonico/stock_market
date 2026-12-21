@@ -38,6 +38,16 @@ RSpec.describe Assets::SyncService do
       expect(sync.currency).to eq("USD")
     end
 
+    context "with a coin whose ticker once belonged to another one" do
+      let(:symbol) { "SUI20947-USD" }
+
+      it "stores only the coin's own bars" do
+        price_source.add_rows(symbol, [price_row(Date.new(2023, 5, 2), close: 101.0), price_row(Date.new(2023, 5, 3))])
+
+        expect(sync(name: "Sui", category: "crypto").asset_values.pluck(:date)).to eq([Date.new(2023, 5, 3)])
+      end
+    end
+
     context "with a forex pair" do
       let(:symbol) { "EURUSD=X" }
 
