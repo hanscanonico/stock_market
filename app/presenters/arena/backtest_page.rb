@@ -108,7 +108,7 @@ module Arena
     def enter_arena_params
       return unless owner? && status_succeeded? && @ability.can?(:create, Agent)
 
-      agent_settings.merge(public: "1")
+      agent_settings.merge(public: frictionless? ? "0" : "1")
     end
 
     private

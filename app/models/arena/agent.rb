@@ -23,6 +23,7 @@ module Arena
     validates :slug, uniqueness: true
     validates :strategy_key, inclusion: { in: Arena::StrategyRegistry.keys }
     validate :horizon_matches_visibility
+    validate :public_agents_pay_costs, if: :public?
     validate :strategy_selectable_by_user, if: :user_id?
     validate :within_agent_limit, on: :create, if: :user_id?
 
@@ -96,6 +97,10 @@ module Arena
                 horizon == CONTINUOUS
               end
       errors.add(:horizon, :invalid) unless valid
+    end
+
+    def public_agents_pay_costs
+      errors.add(:base, :public_without_costs) if config["frictionless"]
     end
 
     def strategy_selectable_by_user

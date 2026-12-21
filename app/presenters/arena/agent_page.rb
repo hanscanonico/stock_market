@@ -165,7 +165,7 @@ module Arena
       @paginated_transactions ||=
         if @round
           @paginate.call(@round.trades.includes(:asset).order(executed_on: :desc, id: :desc),
-                         limit: TRADES_PER_PAGE, page_key: "trades_page")
+                         limit: TRADES_PER_PAGE, page_key: "trades_page", limit_key: "trades_items")
         else
           [nil, []]
         end

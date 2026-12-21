@@ -27,6 +27,17 @@ RSpec.describe Arena::AiChart do
     end
   end
 
+  it "waits for a day no agent missed before drawing" do
+    record("claude_opus", "Claude Opus (Week)", from: today - 5, values: [100_000] * 6)
+    record("random_monkey", "Random Monkey (Week)", from: today - 8, values: [100_000] * 9)
+    Arena::Snapshot.joins(round: :agent).find_by!(date: today - 5, arena_agents: { strategy_key: "random_monkey" }).destroy!
+
+    chart = described_class.build(horizon: "week", on: today)
+
+    expect(chart.since).to eq(today - 4)
+    expect(chart.data[:datasets].flat_map { |line| line[:data].first }).to all(eq(0.0))
+  end
+
   it "leaves out users' own agents" do
     record("claude_opus", "Claude Opus (Week)", from: today - 4, values: [100_000] * 5)
     create(:arena_agent, :owned, strategy_key: "random_monkey", name: "My monkey")

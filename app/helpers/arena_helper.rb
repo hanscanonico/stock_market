@@ -25,7 +25,7 @@ module ArenaHelper
   def arena_beaten_note(agent_page)
     return if agent_page.settled_count.zero?
 
-    t("arena.agent.beaten", beaten: agent_page.beaten_count, count: agent_page.settled_count)
+    t("arena.agent.beaten", count: agent_page.beaten_count, settled: agent_page.settled_count)
   end
 
   def arena_decision_badge_class(decision)

@@ -153,13 +153,15 @@ RSpec.describe Arena::LeaderboardPage do
       end
     end
 
-    it "compares an agent that joined late from its own first day" do
+    it "ranks an agent that joined late by its gap to the S&P 500 since its own first day" do
       open_round("Early", value: 103_000)
       open_round("Late", value: 100_000, started_on: today - 1)
+      page = described_class.build(params: {})
 
-      edges = described_class.build(params: {}).rows.to_h { |row| [row[:agent].name, row[:edge]] }
-
-      expect(edges).to eq("Early" => 1.0, "Late" => 1.9231)
+      aggregate_failures do
+        expect(page.rows.to_h { |row| [row[:agent].name, row[:edge]] }).to eq("Early" => 1.0, "Late" => 1.9231)
+        expect(names(page)).to eq(["Late", "Early", "S&P 500"])
+      end
     end
 
     context "without a price for the S&P 500" do

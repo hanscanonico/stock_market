@@ -58,7 +58,7 @@ module Arena
     def standings
       return rows if benchmark_row.nil?
 
-      ahead = rows.take_while { |row| row[:current_return] && row[:current_return] > benchmark_row.return_pct }
+      ahead = rows.take_while { |row| row[:edge]&.positive? }
       [*ahead, benchmark_row, *rows.drop(ahead.size)]
     end
 
@@ -78,10 +78,11 @@ module Arena
 
     private
 
+    # By the gap to the S&P 500 over each agent's own days, so one that joined late is ranked on equal terms.
     def build_rows
       agents
         .map { |agent| row_for(agent) }
-        .sort_by { |row| -(row[:current_return] || -Float::INFINITY) }
+        .sort_by { |row| -(row[:edge] || row[:current_return] || -Float::INFINITY) }
         .each_with_index { |row, index| row[:rank] = index + 1 }
     end
 

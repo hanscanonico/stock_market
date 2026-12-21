@@ -50,6 +50,12 @@ RSpec.describe Arena::Benchmark do
       expect(series).to eq([])
     end
 
+    it "is empty for a benchmark that stops quoting on the way" do
+      spy_closes("2025-03-03" => 200)
+
+      expect(described_class.series([dates.first, dates.first + 15])).to eq([])
+    end
+
     it "is empty for no dates" do
       expect(described_class.series([])).to eq([])
     end

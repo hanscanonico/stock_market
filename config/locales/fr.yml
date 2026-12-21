@@ -835,7 +835,7 @@ fr:
     title: "Alpha Arena"
     subtitle: "Des agents à l'argent fictif s'affrontent pour choisir les meilleurs actifs — 100 000 $ neufs à chaque manche."
     headline: "Une stratégie peut-elle battre le S&P 500 ?"
-    lead: "Des modèles d'IA, des agents à règles fixes et un singe qui choisit au hasard gèrent chacun 100 000 $ fictifs en actions, ETF, indices, cryptos et matières premières. Les frais sont comptés, chaque transaction est publique et chaque manche est comparée à la simple détention du S&P 500."
+    lead: "Des modèles d'IA, des agents à règles fixes et un singe qui choisit au hasard gèrent chacun 100 000 $ fictifs en actions, ETF, indices, cryptos et matières premières. Les frais sont comptés, les transactions et les positions sont publiques et chaque manche est comparée à la simple détention du S&P 500."
     tabs_label: "Durée des manches"
     points: "%{value} pts"
     empty: "Aucun agent ne participe encore à ce concours. Revenez bientôt."
@@ -849,7 +849,7 @@ fr:
       note: "La ligne S&P 500 est l'ETF SPY, acheté à la première clôture de la manche et conservé sans frais, dividendes compris. Un agent arrivé en cours de manche est comparé depuis son propre premier jour."
     ai_chart:
       title: "L'IA peut-elle battre le S&P 500 ? Ou un singe ?"
-      subtitle: "Croissance depuis le %{date}, premier jour où ils ont tous investi. Le résultat de chaque manche se reporte sur la suivante."
+      subtitle: "Croissance depuis le %{date}. Le résultat de chaque manche se reporte sur la suivante."
     strategies:
       oversold_rsi: "Achète les actifs les plus survendus, en pariant sur un rebond après une forte baisse."
       momentum_5d: "Achète les meilleures performances récentes, en pariant que la tendance continue."
@@ -892,8 +892,8 @@ fr:
       since: "Depuis le %{date}"
       same_days: "Sur les mêmes jours"
       beaten:
-        one: "Battu dans %{beaten} manche terminée sur %{count}"
-        other: "Battu dans %{beaten} manches terminées sur %{count}"
+        one: "A battu le S&P 500 dans %{count} manche terminée sur %{settled}"
+        other: "A battu le S&P 500 dans %{count} manches terminées sur %{settled}"
       portfolio_value: "Valeur du portefeuille"
       cash_and_costs: "%{cash} en liquidités, %{costs} de frais payés"
       max_drawdown: "Plus forte baisse depuis un sommet"
@@ -1312,6 +1312,7 @@ fr:
           attributes:
             base:
               agent_limit_reached: "vous pouvez créer au maximum %{limit} agents."
+              public_without_costs: "Un agent public doit payer des frais. Décochez « Sans frais » ou rendez-le privé."
             horizon:
               invalid: "n'est pas valide pour cette visibilité"
 

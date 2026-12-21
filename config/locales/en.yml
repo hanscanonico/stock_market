@@ -664,7 +664,7 @@ en:
     title: "Alpha Arena"
     subtitle: "Fake-money agents compete to pick the best assets — a fresh $100k each round."
     headline: "Can any strategy beat the S&P 500?"
-    lead: "AI models, rule-based agents and a monkey that picks at random each trade a fake $100,000 in stocks, ETFs, indexes, crypto and commodities. Costs are charged, every trade is public, and every round is scored against simply holding the S&P 500."
+    lead: "AI models, rule-based agents and a monkey that picks at random each trade a fake $100,000 in stocks, ETFs, indexes, crypto and commodities. Costs are charged, trades and holdings are public, and every round is scored against simply holding the S&P 500."
     tabs_label: "Round length"
     points: "%{value} pts"
     empty: "No agents are competing in this contest yet. Check back soon."
@@ -678,7 +678,7 @@ en:
       note: "The S&P 500 line is SPY, bought at the round's first close and held with no fees, dividends included. An agent that joined its round later is compared from its own first day."
     ai_chart:
       title: "Can AI beat the S&P 500? Or a monkey?"
-      subtitle: "Growth since %{date}, the first day they all traded. Each round's result rolls into the next."
+      subtitle: "Growth since %{date}. Each round's result rolls into the next."
     strategies:
       oversold_rsi: "Buys the most oversold assets, betting that sharp drops reverse."
       momentum_5d: "Buys the strongest recent performers, betting that trends continue."
@@ -721,8 +721,8 @@ en:
       since: "Since %{date}"
       same_days: "Over the same days"
       beaten:
-        one: "Beat it in %{beaten} of %{count} settled round"
-        other: "Beat it in %{beaten} of %{count} settled rounds"
+        one: "Beat it in %{count} of %{settled} settled rounds"
+        other: "Beat it in %{count} of %{settled} settled rounds"
       portfolio_value: "Portfolio value"
       cash_and_costs: "%{cash} in cash, %{costs} paid in costs"
       max_drawdown: "Worst drop from a high"
@@ -1282,6 +1282,7 @@ en:
           attributes:
             base:
               agent_limit_reached: "you can create at most %{limit} agents."
+              public_without_costs: "A public agent has to pay trading costs. Untick \"Frictionless\" or make it private."
             horizon:
               invalid: "is not valid for this visibility"
         user:

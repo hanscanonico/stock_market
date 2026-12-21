@@ -44,9 +44,9 @@ module Arena
     # From the first day every agent has a value.
     def dates
       @dates ||= begin
-        curves = @agents.map { |agent| @curves.fetch(agent.id, []) }
-        starts = curves.map { |curve| curve.dig(0, 0) }
-        starts.any?(&:nil?) ? [] : curves.flatten(1).map(&:first).uniq.sort.drop_while { |date| date < starts.max }
+        days = @agents.map { |agent| @curves.fetch(agent.id, []).map(&:first) }
+        first_shared = days.reduce(:&)&.min
+        first_shared ? days.flatten.uniq.sort.drop_while { |date| date < first_shared } : []
       end
     end
 

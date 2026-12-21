@@ -11,7 +11,7 @@ module Arena
       StrategyRegistry.fetch(agent.strategy_key).benchmark_symbol || SYMBOL
     end
 
-    # What +stake+ became on each day, or nothing when the first day has no price.
+    # What +stake+ became on each day, or nothing when a day has no price.
     def self.series(dates, symbol: SYMBOL, stake: Backtest::STAKE)
       return [] if dates.empty?
 
@@ -30,17 +30,20 @@ module Arena
     end
 
     def series(dates, stake:)
-      entry = close_on(dates.first)
-      return [] if entry.nil?
+      closes = dates.map { |date| close_on(date) }
+      return [] if closes.any?(&:nil?)
 
-      dates.map { |date| [date, stake * close_on(date) / entry] }
+      dates.zip(closes).map { |date, close| [date, stake * close / closes.first] }
     end
 
     private
 
     def close_on(date)
       index = @closes.bsearch_index { |bar_date, _close| bar_date > date } || @closes.size
-      @closes[index - 1].last if index.positive?
+      return if index.zero?
+
+      bar_date, close = @closes[index - 1]
+      close if bar_date >= date - CARRY_DAYS
     end
   end
 end

@@ -297,6 +297,16 @@ RSpec.describe "Alpha Arena" do
       expect(page).to have_no_text("Call 11.")
     end
 
+    it "pages apart from the trades: its page size leaves theirs alone" do
+      round = create(:arena_round, agent: agent, started_on: Date.current)
+      3.times { |n| create(:arena_trade, round: round, asset: stock, executed_on: Date.current - n) }
+      stub_const("Arena::AgentPage::TRADES_PER_PAGE", 2)
+
+      visit alpha_arena_agent_path(agent.slug, items: 100, trades_page: 2)
+
+      expect(page).to have_css("#transactions tbody tr", count: 1)
+    end
+
     it "is absent from a rule-based agent's page" do
       rules = create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", slug: "momentum-week")
 
