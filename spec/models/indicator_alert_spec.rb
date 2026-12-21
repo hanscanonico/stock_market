@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe IndicatorAlert do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:user)  { create(:user) }
   let(:asset) { create(:stock) }
 
@@ -82,18 +84,60 @@ RSpec.describe IndicatorAlert do
   end
 
   describe "#in_cooldown?" do
+    let(:fired_at) { Time.zone.local(2026, 12, 14, 7, 0, 5) }
+
+    def cooldown_at(time, cooldown_hours:, last_triggered_at: fired_at)
+      travel_to(time) { described_class.new(cooldown_hours: cooldown_hours, last_triggered_at: last_triggered_at).in_cooldown? }
+    end
+
     it "is false with no prior trigger" do
       expect(described_class.new(cooldown_hours: 24)).not_to be_in_cooldown
     end
 
     it "is true within the cooldown window" do
-      alert = described_class.new(cooldown_hours: 24, last_triggered_at: 1.hour.ago)
-      expect(alert).to be_in_cooldown
+      expect(cooldown_at(fired_at + 1.hour, cooldown_hours: 24)).to be(true)
     end
 
     it "is false once the cooldown has expired" do
-      alert = described_class.new(cooldown_hours: 24, last_triggered_at: 25.hours.ago)
-      expect(alert).not_to be_in_cooldown
+      expect(cooldown_at(fired_at + 25.hours, cooldown_hours: 24)).to be(false)
+    end
+
+    context "with a 24 h cooldown" do
+      it "is over at the next day's run even if it starts seconds earlier in the day" do
+        expect(cooldown_at(Time.zone.local(2026, 12, 15, 7, 0, 1), cooldown_hours: 24)).to be(false)
+      end
+
+      it "is over at the next day's on-time run after a run delayed by hours" do
+        delayed = Time.zone.local(2026, 12, 14, 13, 30)
+        expect(cooldown_at(Time.zone.local(2026, 12, 15, 7, 0, 1), cooldown_hours: 24, last_triggered_at: delayed))
+          .to be(false)
+      end
+
+      it "holds for the rest of the day it fired on" do
+        expect(cooldown_at(Time.zone.local(2026, 12, 14, 23, 59, 59), cooldown_hours: 24)).to be(true)
+      end
+    end
+
+    context "with a cooldown of several whole days" do
+      it "holds through the next day for 48 h" do
+        expect(cooldown_at(Time.zone.local(2026, 12, 15, 23, 0), cooldown_hours: 48)).to be(true)
+      end
+
+      it "is over N days later at an earlier time of day" do
+        [48, 72, 168].each do |hours|
+          run = fired_at + (hours / 24).days - 4.seconds
+          expect(cooldown_at(run, cooldown_hours: hours)).to be(false), "#{hours} h cooldown still held at #{run}"
+        end
+      end
+    end
+
+    context "with a cooldown that is not a whole number of days" do
+      it "waits for the second day" do
+        [25, 36].each do |hours|
+          expect(cooldown_at(Time.zone.local(2026, 12, 15, 23, 59), cooldown_hours: hours)).to be(true)
+          expect(cooldown_at(Time.zone.local(2026, 12, 16, 0, 0), cooldown_hours: hours)).to be(false)
+        end
+      end
     end
   end
 

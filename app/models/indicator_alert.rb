@@ -23,7 +23,7 @@ class IndicatorAlert < ApplicationRecord
   def in_cooldown?
     return false unless last_triggered_at
 
-    last_triggered_at > cooldown_hours.hours.ago
+    Date.current < cooldown_ends_on
   end
 
   # Re-checks state under the row lock; false means a concurrent run already claimed or deactivated
@@ -43,6 +43,12 @@ class IndicatorAlert < ApplicationRecord
   end
 
   private
+
+  # Evaluation runs once a day, so the cooldown counts whole days, rounded up, from the firing date;
+  # counted to the second, a run starting a little earlier in the day than the last would skip a day.
+  def cooldown_ends_on
+    last_triggered_at.to_date + cooldown_hours.fdiv(24).ceil
+  end
 
   def fired_on?(bar_date)
     last_triggered_bar_on.present? && last_triggered_bar_on >= bar_date
