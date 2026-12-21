@@ -352,10 +352,6 @@
     padding: var(--space-6);
   }
 
-  .chart-container {
-    height: var(--space-24);
-  }
-
   .comparison-section {
     margin-top: var(--space-6);
     padding-top: var(--space-6);

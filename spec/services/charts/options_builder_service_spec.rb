@@ -17,6 +17,10 @@ RSpec.describe Charts::OptionsBuilderService do
         expect(result[:plugins][:zoom]).to be_present
       end
 
+      it "draws the chart without an opening animation" do
+        expect(described_class.call(type: :stock_price)[:animation]).to be(false)
+      end
+
       context "with a title" do
         it "uses custom title" do
           result = described_class.call(type: :stock_price, title: "Custom Title")

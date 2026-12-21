@@ -16,6 +16,10 @@
   min-width: 320px;
 }
 
+@media (max-width: 768px) {
+  .date-inputs .ts-wrapper { min-width: 0; }
+}
+
 .ts-wrapper .ts-control {
   padding: var(--input-padding-y) var(--input-padding-x);
   font-size: var(--input-font-size);

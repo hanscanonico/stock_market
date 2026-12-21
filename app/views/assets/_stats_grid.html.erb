@@ -6,24 +6,32 @@
       </div>
       <div class="stat-body">
         <% latest = @show.converted_asset_values.last %>
-        <div class="stat-row grid grid-2 gap-5">
-          <div class="stat-labels">
-            <strong><%= t("assets.show.stats.date") %></strong><br>
-            <strong><%= t("assets.show.stats.open") %></strong><br>
-            <strong><%= t("assets.show.stats.high") %></strong><br>
-            <strong><%= t("assets.show.stats.low") %></strong><br>
-            <strong><%= t("assets.show.stats.close") %></strong><br>
-            <strong><%= t("assets.show.stats.volume") %></strong>
+        <dl class="stat-list">
+          <div class="stat-item">
+            <dt><%= t("assets.show.stats.date") %></dt>
+            <dd><%= latest.date.strftime("%Y-%m-%d") %></dd>
           </div>
-          <div class="stat-values">
-            <%= latest.date.strftime("%Y-%m-%d") %><br>
-            <%= format_asset_price(latest.open, @show.display_currency) %><br>
-            <%= format_asset_price(latest.high, @show.display_currency) %><br>
-            <%= format_asset_price(latest.low, @show.display_currency) %><br>
-            <%= format_asset_price(latest.close, @show.display_currency) %><br>
-            <%= number_with_delimiter(latest.volume) %>
+          <div class="stat-item">
+            <dt><%= t("assets.show.stats.open") %></dt>
+            <dd><%= format_asset_price(latest.open, @show.display_currency) %></dd>
           </div>
-        </div>
+          <div class="stat-item">
+            <dt><%= t("assets.show.stats.high") %></dt>
+            <dd><%= format_asset_price(latest.high, @show.display_currency) %></dd>
+          </div>
+          <div class="stat-item">
+            <dt><%= t("assets.show.stats.low") %></dt>
+            <dd><%= format_asset_price(latest.low, @show.display_currency) %></dd>
+          </div>
+          <div class="stat-item">
+            <dt><%= t("assets.show.stats.close") %></dt>
+            <dd><%= format_asset_price(latest.close, @show.display_currency) %></dd>
+          </div>
+          <div class="stat-item">
+            <dt><%= t("assets.show.stats.volume") %></dt>
+            <dd><%= number_with_delimiter(latest.volume) %></dd>
+          </div>
+        </dl>
       </div>
     </div>
 
@@ -33,24 +41,28 @@
       </div>
       <div class="stat-body">
         <% if @show.price_stats %>
-          <div class="stat-row grid grid-2 gap-5">
-            <div class="stat-labels">
-              <strong><%= t("assets.show.stats.first_price") %></strong><br>
-              <strong><%= t("assets.show.stats.last_price") %></strong><br>
-              <strong><%= t("assets.show.stats.change") %></strong><br>
-              <strong><%= t("assets.show.stats.percent_change") %></strong>
+          <dl class="stat-list">
+            <div class="stat-item">
+              <dt><%= t("assets.show.stats.first_price") %></dt>
+              <dd><%= format_asset_price(@show.price_stats[:first_price], @show.display_currency) %></dd>
             </div>
-            <div class="stat-values">
-              <%= format_asset_price(@show.price_stats[:first_price], @show.display_currency) %><br>
-              <%= format_asset_price(@show.price_stats[:last_price], @show.display_currency) %><br>
-              <span class="<%= comparison_value_class(@show.price_stats[:price_change]) %>">
+            <div class="stat-item">
+              <dt><%= t("assets.show.stats.last_price") %></dt>
+              <dd><%= format_asset_price(@show.price_stats[:last_price], @show.display_currency) %></dd>
+            </div>
+            <div class="stat-item">
+              <dt><%= t("assets.show.stats.change") %></dt>
+              <dd class="<%= comparison_value_class(@show.price_stats[:price_change]) %>">
                 <%= format_asset_price(@show.price_stats[:price_change], @show.display_currency) %>
-              </span><br>
-              <span class="<%= comparison_value_class(@show.price_stats[:percent_change]) %>">
-                <%= format("%.2f", @show.price_stats[:percent_change]) %>%
-              </span>
+              </dd>
             </div>
-          </div>
+            <div class="stat-item">
+              <dt><%= t("assets.show.stats.percent_change") %></dt>
+              <dd class="<%= comparison_value_class(@show.price_stats[:percent_change]) %>">
+                <%= format("%.2f", @show.price_stats[:percent_change]) %>%
+              </dd>
+            </div>
+          </dl>
         <% else %>
           <p><%= t("assets.show.stats.need_data") %></p>
         <% end %>
