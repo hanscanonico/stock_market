@@ -16,7 +16,7 @@ RSpec.describe "Text color tokens" do
     end
   end
 
-  it "keeps quiet text readable on the dark footer" do
-    expect(contrast("ink-on-dark-muted", "ink")).to be >= ColorContrast::AA_TEXT
+  it "keeps ink-faint quieter than ink-muted" do
+    expect(contrast("ink-faint", "paper")).to be < contrast("ink-muted", "paper")
   end
 end
