@@ -12,7 +12,7 @@
 - **Condition**: a rule about an asset's series that an alert, a screen or a saved screen tests, such as "RSI(14) crosses above 30" or "EMA(50) is above EMA(200)". It compares an output with a threshold or with another series.
 - **Evaluated bar**: the asset's latest stored bar, the one a condition is tested on. Both sides are read on it, and a crossing compares it with the stored bar just before it. Each series is computed from its own warmup-sized history ending there, so every caller gets the same value for the same series on the same bar.
 - **Can't tell**: a condition's answer when a side has no value on the evaluated bar (or on the bar before, for a crossing), or when evaluating the asset failed. It is neither "holds" nor "doesn't hold".
-- **Cooldown**: the minimum time a user sets between two firings of the same alert. An alert also never fires twice for the same evaluated bar, whatever the cooldown.
+- **Cooldown**: how long a user sets an alert to stay quiet after it fires, counted in whole days from the date it fired and rounded up, because alerts are evaluated once a day: 24 h lets it fire again at the next day's run, 25 h to 48 h two days later. An alert also never fires twice for the same evaluated bar, whatever the cooldown.
 
 ## Market data
 

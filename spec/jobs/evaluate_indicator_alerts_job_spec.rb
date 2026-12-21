@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe EvaluateIndicatorAlertsJob do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:user) { create(:user, :pro) }
   let(:asset) { create(:stock) }
 
@@ -27,6 +29,10 @@ RSpec.describe EvaluateIndicatorAlertsJob do
   end
 
   describe "cooldown gating" do
+    let(:now) { Time.zone.local(2026, 12, 14, 7, 0, 5) }
+
+    before { travel_to(now) }
+
     it "skips an alert still within its cooldown window" do
       create_values(asset)
       alert = triggering_alert(last_triggered_at: 1.hour.ago, cooldown_hours: 24)
@@ -41,7 +47,54 @@ RSpec.describe EvaluateIndicatorAlertsJob do
 
       described_class.perform_now
 
-      expect(alert.reload.last_triggered_at).to be > 1.minute.ago
+      expect(alert.reload.last_triggered_at).to eq(now)
+    end
+  end
+
+  describe "daily runs that start at different times of day" do
+    def fire_then_run_again(first_run:, next_run:, cooldown_hours:)
+      travel_to(first_run)
+      create_values(asset)
+      alert = triggering_alert(cooldown_hours: cooldown_hours)
+      described_class.perform_now
+      travel_to(next_run)
+      create(:stock_value, asset: asset, date: Date.current, close: 90.0, open: 89.5, high: 91.0, low: 89.0)
+      alert
+    end
+
+    it "fires again at the next day's run that starts a few seconds earlier" do
+      fire_then_run_again(first_run: Time.zone.local(2026, 12, 14, 7, 0, 5),
+                          next_run: Time.zone.local(2026, 12, 15, 7, 0, 1), cooldown_hours: 24)
+
+      expect { described_class.perform_now }.to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+    end
+
+    it "fires again at the next day's on-time run after a run delayed by hours" do
+      fire_then_run_again(first_run: Time.zone.local(2026, 12, 14, 14, 45),
+                          next_run: Time.zone.local(2026, 12, 15, 7, 0, 1), cooldown_hours: 24)
+
+      expect { described_class.perform_now }.to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+    end
+
+    it "fires again two days later at an earlier time with a 48 h cooldown" do
+      fire_then_run_again(first_run: Time.zone.local(2026, 12, 14, 7, 0, 5),
+                          next_run: Time.zone.local(2026, 12, 16, 7, 0, 1), cooldown_hours: 48)
+
+      expect { described_class.perform_now }.to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+    end
+
+    it "skips the next day's run with a 48 h cooldown" do
+      alert = fire_then_run_again(first_run: Time.zone.local(2026, 12, 14, 7, 0, 5),
+                                  next_run: Time.zone.local(2026, 12, 15, 9, 0), cooldown_hours: 48)
+
+      expect { described_class.perform_now }.not_to(change { alert.reload.last_triggered_at })
+    end
+
+    it "skips the next day's run with a 36 h cooldown" do
+      alert = fire_then_run_again(first_run: Time.zone.local(2026, 12, 14, 7, 0, 5),
+                                  next_run: Time.zone.local(2026, 12, 15, 23, 0), cooldown_hours: 36)
+
+      expect { described_class.perform_now }.not_to(change { alert.reload.last_triggered_at })
     end
   end
 
