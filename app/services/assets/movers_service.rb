@@ -12,9 +12,6 @@ module Assets
     # Part of the cache key: an entry stored before a deploy that changes these members can't be read back.
     CACHED_SHAPE = [Mover, Ranking, Result].map(&:members).freeze
 
-    LOOKBACK_DAYS = 365
-    # A newcomer's first weeks would all be "one-year" highs or lows.
-    MIN_HISTORY_DAYS = 350
     # Below a dollar, one tick is a double-digit move.
     MIN_PRICE = 1
 
@@ -82,9 +79,9 @@ module Assets
     # { asset_id => [lowest close, highest close] }, leaving out the session itself.
     def past_year_ranges
       @past_year_ranges ||= Value.where(asset_id: stocks_in_session.map(&:id))
-                                 .where(date: (session_date - LOOKBACK_DAYS)...session_date)
+                                 .where(date: (session_date - YearRange::LOOKBACK_DAYS)...session_date)
                                  .group(:asset_id)
-                                 .having(Value.arel_table[:date].minimum.lteq(session_date - MIN_HISTORY_DAYS))
+                                 .having(Value.arel_table[:date].minimum.lteq(session_date - YearRange::MIN_HISTORY_DAYS))
                                  .pluck(:asset_id, Value.arel_table[:close].minimum, Value.arel_table[:close].maximum)
                                  .to_h { |asset_id, *closes| [asset_id, closes] }
     end

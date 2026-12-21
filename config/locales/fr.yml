@@ -439,6 +439,12 @@ fr:
         native_currencies: "— (devises natives)"
       delta_meta_session: "le %{date}"
       price_meta: "Clôture du %{date} · possiblement différée"
+      year_range:
+        closes: "Clôtures sur 52 semaines : de %{low} à %{high}."
+        adjusted_closes: "Clôtures sur 52 semaines, ajustées des dividendes et des divisions d'actions : de %{low} à %{high}."
+        at_high: "La dernière est la plus haute."
+        at_low: "La dernière est la plus basse, %{percent} sous le plus haut."
+        between: "La dernière est %{percent} sous le plus haut."
       share: "Partager"
       share_copied: "Copié !"
       comparison:

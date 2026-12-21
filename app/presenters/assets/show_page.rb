@@ -6,6 +6,7 @@ module Assets
 
     SEO_DESCRIPTION_LENGTH = 155
     GUIDES_SHOWN = 4
+    DIVIDEND_CATEGORIES = %w[stock etf].freeze
     ELIDING_INITIAL = /\A[aeiouhàâäéèêëîïôöùûü]/i # French "de" → "d'" before a vowel or mute h
 
     def self.build(window:)
@@ -30,6 +31,16 @@ module Assets
     end
 
     def asset_change_positive = asset_daily_change && asset_daily_change >= 0
+
+    def year_range
+      return @year_range if defined?(@year_range)
+
+      @year_range = Assets::YearRange.for(asset)
+    end
+
+    def year_range_closes_key
+      DIVIDEND_CATEGORIES.include?(asset.category) ? :adjusted_closes : :closes
+    end
 
     def currency_options
       options = available_currencies.map { |c| ["#{ApplicationHelper::CURRENCY_UNITS.fetch(c, c)} #{c}", c] }
