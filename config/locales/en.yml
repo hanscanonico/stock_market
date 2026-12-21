@@ -401,6 +401,12 @@ en:
         native_currencies: "— (native currencies)"
       delta_meta_session: "on %{date}"
       price_meta: "Daily close, %{date} · may be delayed"
+      year_range:
+        closes: "52-week closing range: %{low} to %{high}."
+        adjusted_closes: "52-week closing range, adjusted for dividends and splits: %{low} to %{high}."
+        at_high: "The last close is the highest."
+        at_low: "The last close is the lowest, %{percent} below the high."
+        between: "The last close is %{percent} below the high."
       share: "Share"
       share_copied: "Copied!"
       comparison:
