@@ -488,12 +488,15 @@ button.category-pill {
 
 .chart-body {
   position: relative;
+  height: var(--price-chart-height);
   padding: var(--space-6);
 }
 
-/* Holds the 800 px canvas attribute to the card until Chart.js sizes it. */
+/* Chart.js sizes the canvas from this box, never from its width/height attributes. */
 .chart-body canvas {
-  max-width: 100%;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .chart-status {

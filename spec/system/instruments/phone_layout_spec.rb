@@ -19,13 +19,7 @@ RSpec.describe "Instrument page on a phone", :js do
   # Selenium reuses one browser across examples, so the viewport and a dismissed banner must not leak.
   after do
     page.execute_script("localStorage.clear()")
-    page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
-  end
-
-  def emulate_width(width)
-    page.driver.browser.execute_cdp(
-      "Emulation.setDeviceMetricsOverride", width: width, height: 844, deviceScaleFactor: 1, mobile: true
-    )
+    clear_emulated_width
   end
 
   def fits_in_chart_container?(selector)
@@ -56,10 +50,11 @@ RSpec.describe "Instrument page on a phone", :js do
     context "with a #{width} px wide screen" do
       before { emulate_width(width) }
 
-      it "shows the whole price chart and an indicator pane", :aggregate_failures do
+      it "shows the whole price chart, readable, and an indicator pane", :aggregate_failures do
         visit instrument_path(symbol: stock.symbol, rsi_periods: [14])
 
         expect(page).to have_css(".rsi-pane:not([hidden]) canvas", wait: 10)
+        expect(price_plot_height).to be >= 200
         expect(fits_in_chart_container?(".chart-body")).to be(true)
         expect(fits_in_chart_container?(".rsi-pane")).to be(true)
       end

@@ -368,4 +368,8 @@
   .results-grid {
     grid-template-columns: 1fr;
   }
+
+  .simulation-chart-card {
+    padding: var(--space-4);
+  }
 }

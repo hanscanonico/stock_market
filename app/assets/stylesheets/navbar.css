@@ -267,6 +267,11 @@
 
 /* French signed-out auth links overflow a 360 px phone at the 768 px sizes. */
 @media (max-width: 480px) {
+  .navbar-container {
+    padding: 0 var(--space-3);
+    gap: var(--space-3);
+  }
+
   .navbar-logo { font-size: var(--font-size-lg); }
 
   .navbar-menu,

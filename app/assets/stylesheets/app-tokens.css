@@ -6,6 +6,7 @@
   --category-commodity: #9C7A29;
 
   --indicator-pane-height: 120px;
+  --price-chart-height:    400px;
 }
 
 /* Numeric runs — domain aliases for the design system's .mono utility */
