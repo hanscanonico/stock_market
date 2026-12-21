@@ -164,7 +164,7 @@ jobs:
         if: failure()
         with:
           name: screenshots-${{ matrix.ci_node }}
-          path: ${{ github.workspace }}/tmp/screenshots
+          path: ${{ github.workspace }}/tmp/capybara
           if-no-files-found: ignore
 
       - name: Upload coverage results

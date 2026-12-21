@@ -26,6 +26,11 @@ RSpec.describe "Instrument comparison select", :js do
   end
 
   def open_select = find(".ts-control").click
+
+  def focus_select
+    page.execute_script("document.getElementById('compare_with-ts-control').focus()")
+  end
+
   def type_in_select(text) = find_by_id("compare_with-ts-control").send_keys(text)
 
   it "fetches the options once, on focus, and searches them", :aggregate_failures do
@@ -64,7 +69,8 @@ RSpec.describe "Instrument comparison select", :js do
 
     expect(page).to have_css(".ts-control .item", text: "Microsoft Corp.")
 
-    open_select
+    # A comparison page scrolls itself to its results, which can move the control from under a click.
+    focus_select
     expect(page).to have_css(".ts-dropdown .option", text: "Bitcoin")
     expect(page).to have_css(".ts-control .item", text: "Microsoft Corp.")
   end
@@ -89,7 +95,7 @@ RSpec.describe "Instrument comparison select", :js do
     visit instrument_path(symbol: stock.symbol)
     expect(page).to have_css(".ts-wrapper")
 
-    page.execute_script("document.getElementById('compare_with-ts-control').focus()")
+    focus_select
 
     expect(page).to have_css(".ts-dropdown .option", text: "Bitcoin")
   end
