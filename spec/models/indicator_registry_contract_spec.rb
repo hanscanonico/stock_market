@@ -36,6 +36,8 @@ RSpec.describe "Indicator registry contract" do
     history.call(4, drift: 0.003, vol: 0.05),
     history.call(5, drift: 0.001, vol: 0.06, tail_vol: 0.008)
   ]
+  # At the end of this cut of a steep climb, Parabolic SAR still carries its starting point after 100 rows.
+  late_settling = { parabolic_sar: [history.call(42, drift: 0.003, vol: 0.05).first(1891)] }
 
   periods_for = ->(config) { config.takes_period? ? config.selectable_periods : [nil] }
 
@@ -202,7 +204,7 @@ RSpec.describe "Indicator registry contract" do
 
       # Measured against the output's typical size: a share of the value itself explodes where a series crosses zero.
       it "settles within 1% of its typical size at its declared rows" do
-        periods_for.call(config).product(histories).each do |period, bars|
+        periods_for.call(config).product(histories + late_settling.fetch(config.kind, [])).each do |period, bars|
           full = config.compute(asset_values: bars, period: period)
           short = config.compute(asset_values: bars.last(config.rows_needed(period: period)), period: period)
 
