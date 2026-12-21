@@ -18,30 +18,45 @@ module Arena
       Arena::StrategyRegistry.user_selectable.map { |key, entry| [entry.label, key.to_s] }
     end
 
+    def template
+      return @template if defined?(@template)
+
+      from_scratch = @params[:strategy_key].blank? && agent.strategy_key.blank?
+      @template = RuleTemplate.find(@params[:template].to_s) || (RuleTemplate.default if from_scratch)
+    end
+
+    # As many rows as a rulebook may have on each side, the unused ones empty.
+    def rule_rows(side)
+      slots = side == :buy ? Rulebook::BUY_SLOTS : Rulebook::SELL_SLOTS
+      Array.new(slots) { |index| rulebook.public_send(side)[index]&.displayed || Rule.new }
+    end
+
+    def rulebook
+      @rulebook ||= Rulebook.build(rules_config)
+    end
+
     def horizon_options
       Arena::Agent::HORIZONS.map { |h| [I18n.t("arena.horizons.#{h}"), h] }
     end
 
     def selected_strategy_key
-      @params[:strategy_key].presence || agent.strategy_key.presence || default_strategy_key
-    end
+      return "custom_rules" if template
 
-    def default_strategy_key
-      Arena::StrategyRegistry.keys.first
+      @params[:strategy_key].presence || agent.strategy_key
     end
 
     def params_for(strategy_key)
       entry = Arena::StrategyRegistry.fetch(strategy_key)
-      submitted = @params[:config] || {}
+      config = entry.ruled ? rules_config : submitted_config
       entry.params.map do |key, bounds|
-        value = submitted[key.to_s].presence || bounds[:default]
+        value = config[key.to_s].presence || bounds[:default]
         { key: key.to_s, value: value, min: bounds[:min], max: bounds[:max] }
       end
     end
 
-    def strategies_with_params
+    def strategy_groups
       Arena::StrategyRegistry.user_selectable.map do |key, entry|
-        [key.to_s, entry.label, params_for(key.to_s)]
+        { key: key.to_s, params: params_for(key.to_s), ruled: entry.ruled }
       end
     end
 
@@ -52,6 +67,19 @@ module Arena
     def frictionless_selected?
       ActiveModel::Type::Boolean.new.cast(@params[:frictionless]) ||
         agent.config["frictionless"]
+    end
+
+    private
+
+    def submitted_config
+      @submitted_config ||= @params[:config].to_h.with_indifferent_access
+    end
+
+    # An example rather than empty rows, until the user has submitted rules of their own.
+    def rules_config
+      return template.config if template
+
+      submitted_config.key?(:buy) ? submitted_config : RuleTemplate.default.config
     end
   end
 end

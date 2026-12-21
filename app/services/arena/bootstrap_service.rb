@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
 module Arena
-  # Creates (idempotently) the house roster — every registered strategy across
+  # Creates (idempotently) the house roster — every house strategy across
   # every competitive horizon. Rounds are opened by Arena::DailyJob.
   class BootstrapService
     include Callable
 
     def call
       Arena::Agent::HORIZONS.flat_map do |horizon|
-        Arena::StrategyRegistry.keys.map { |strategy_key| ensure_agent(strategy_key, horizon) }
+        Arena::StrategyRegistry.house_keys.map { |strategy_key| ensure_agent(strategy_key, horizon) }
       end
     end
 

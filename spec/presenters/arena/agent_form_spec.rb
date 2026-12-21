@@ -15,7 +15,7 @@ RSpec.describe Arena::AgentForm do
       form = described_class.build
 
       expect(form.strategy_options.map(&:last)).not_to include("claude_haiku", "claude_sonnet", "claude_opus")
-      expect(form.strategies_with_params.map(&:first)).not_to include("claude_opus")
+      expect(form.strategy_groups.pluck(:key)).not_to include("claude_opus")
     end
   end
 
@@ -38,8 +38,30 @@ RSpec.describe Arena::AgentForm do
       expect(described_class.build(agent: agent).selected_strategy_key).to eq("momentum_5d")
     end
 
-    it "defaults to the first registered strategy for a blank new agent" do
-      expect(described_class.build.selected_strategy_key).to eq(Arena::StrategyRegistry.keys.first)
+    it "opens a new agent on the first example, its rules filled in" do
+      form = described_class.build
+
+      aggregate_failures do
+        expect(form.selected_strategy_key).to eq("custom_rules")
+        expect(form.template).to eq(Arena::RuleTemplate.default)
+        expect(form.rule_rows(:buy).map(&:indicator_kind)).to eq(["price", "rsi", nil])
+        expect(form.rule_rows(:buy).first).to have_attributes(compare_kind: "sma", compare_period: 200)
+      end
+    end
+
+    it "takes a named example's rules and number of holdings" do
+      form = described_class.build(params: { template: "crypto_trend" })
+
+      expect(form.rulebook.category).to eq("crypto")
+      expect(form.params_for("custom_rules")).to eq([{ key: "top_n", value: 3, min: 1, max: 10 }])
+    end
+
+    it "keeps rules that were submitted wrong, as they were typed" do
+      rule = { "indicator_kind" => "price", "comparator" => "is_above", "compare_kind" => "sma", "compare_period" => "50" }
+      form = described_class.build(params: { strategy_key: "custom_rules", config: { "buy" => { "0" => rule }, "sell" => {} } })
+
+      expect(form.template).to be_nil
+      expect(form.rule_rows(:buy).first).to have_attributes(indicator_kind: "price", compare_kind: "sma", compare_period: 50)
     end
   end
 

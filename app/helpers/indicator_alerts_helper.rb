@@ -5,7 +5,7 @@ module IndicatorAlertsHelper
     left_label  = alert_series_label(alert.indicator_kind, alert.period, alert.output)
     comparator  = t("alerts.comparators.#{alert.comparator}")
     right_label = if alert.threshold.present?
-                    alert.threshold.to_f.round(4).to_s
+                    number_with_precision(alert.threshold, precision: 4, strip_insignificant_zeros: true)
                   else
                     alert_series_label(alert.compare_kind, alert.compare_period, alert.compare_output)
                   end
@@ -22,6 +22,10 @@ module IndicatorAlertsHelper
     parts << "(#{period})" if period.present?
     parts << t(config.outputs[output.to_s]) if config.outputs.key?(output.to_s) && config.outputs.size > 1
     parts.join(" ")
+  end
+
+  def alert_comparator_options
+    IndicatorAlert::COMPARATORS.map { |comparator| [t("alerts.comparators.#{comparator}"), comparator] }
   end
 
   def alert_indicator_options(alertable_configs, include_price: false)

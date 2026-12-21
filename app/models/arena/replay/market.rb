@@ -5,15 +5,14 @@ module Arena
     # Arena::StoredMarket's in-memory twin. Loads bars a chunk at a time and keeps only the trailing window, so a
     # 24-year replay holds about two years of bars; days must be visited in order.
     class Market
-      Bar = Data.define(:asset_id, :date, :close, :volume)
+      Bar = Struct.new(:asset_id, :date, :close, :volume, :open, :high, :low)
       KEEP_ROWS = RecentWindowService::DEFAULT_ROWS
       CHUNK_DAYS = 366
-      COLUMNS = %i[asset_id date close volume].freeze
 
       HISTORY_SQL = <<~SQL.squish
         (SELECT recent.* FROM unnest(ARRAY[:asset_ids]::bigint[]) AS wanted(asset_id)
          CROSS JOIN LATERAL (
-           SELECT asset_id, date, close, volume FROM asset_values
+           SELECT asset_id, date, close, volume, open, high, low FROM asset_values
            WHERE asset_values.asset_id = wanted.asset_id AND asset_values.date < :starts_on
            ORDER BY asset_values.date DESC LIMIT :rows
          ) recent) AS asset_values
@@ -26,9 +25,13 @@ module Arena
         def initialize
           @bars = []
           @visible = 0
+          forget_sides
         end
 
-        def append(bars) = @bars.concat(bars)
+        def append(bars)
+          forget_sides
+          @bars.concat(bars)
+        end
 
         def seek(on)
           @visible += 1 while @visible < @bars.size && @bars[@visible].date <= on
@@ -38,6 +41,7 @@ module Arena
           drop = @visible - keep
           return unless drop.positive?
 
+          forget_sides
           @bars = @bars.drop(drop)
           @visible -= drop
         end
@@ -46,11 +50,46 @@ module Arena
         def last = @visible.zero? ? nil : @bars[@visible - 1]
         def prior = @visible < 2 ? nil : @bars[@visible - 2]
         def before_prior = @visible < 3 ? nil : @bars[@visible - 3]
+
+        # Each side is computed once over the loaded chunk: no indicator reads a later bar
+        # (spec/models/arena/rule_spec.rb), so the value on a day is the one that day would have seen.
+        def state(condition)
+          left, right = (@sides[condition] ||= sides_of(condition))
+          condition.state_for(on_the_day(left), on_the_day(right))
+        end
+
+        private
+
+        def forget_sides
+          @sides = {}
+          @float_bars = nil
+        end
+
+        def sides_of(condition)
+          compare = Indicators::IndicatorSpec.compare(condition)
+          [series_of(Indicators::IndicatorSpec.left(condition)),
+           compare ? series_of(compare) : Array.new(@bars.size, condition.threshold.to_f)]
+        end
+
+        # Floats, as decimals make a 200-day average over a chunk ten times slower.
+        def series_of(spec)
+          @float_bars ||= @bars.map do |bar|
+            Bar.new(bar.asset_id, bar.date, *[bar.close, bar.volume, bar.open, bar.high, bar.low].map(&:to_f))
+          end
+          Indicators::SeriesResolverService.call(asset_values: @float_bars, kind: spec.kind, period: spec.period,
+                                                 params: spec.params, output: spec.output)
+        end
+
+        def on_the_day(series)
+          [(series[@visible - 2] if @visible > 1), (series[@visible - 1] if @visible.positive?)]
+        end
       end
 
       attr_reader :trading_days
 
       def initialize(agent:, starts_on:, ends_on:)
+        @keep_rows = [KEEP_ROWS, agent.strategy.window_rows].max
+        @columns = [:asset_id, :date, *agent.strategy.bar_columns]
         @candidates = UniverseService.candidates(agent).to_a
         @series = @candidates.to_h { |asset| [asset.id, Series.new] }
         @ends_on = ends_on
@@ -62,17 +101,23 @@ module Arena
 
       def universe(_agent, on:)
         seek(on)
-        @candidates.select do |asset|
+        @universe ||= @candidates.select do |asset|
           series = @series[asset.id]
           UniverseService.tradeable?(asset, bars_on_or_before: series.visible, last_date: series.last&.date, as_of: on)
         end
       end
 
       def windows(assets, on:, rows:)
-        raise ArgumentError, "a #{rows}-row window exceeds the #{KEEP_ROWS} rows kept" if rows > KEEP_ROWS
+        raise ArgumentError, "a #{rows}-row window exceeds the #{@keep_rows} rows kept" if rows > @keep_rows
 
         seek(on)
         assets.index_with { |asset| @series[asset.id].window(rows) }
+      end
+
+      # Arena::StoredMarket#signals over the bars in memory.
+      def signals(assets, conditions, on:)
+        seek(on)
+        conditions.product(assets).index_with { |condition, asset| @series[asset.id].state(condition) }
       end
 
       def execution_prices(asset_ids, on:)
@@ -101,12 +146,13 @@ module Arena
         raise ArgumentError, "a replay visits days in order (#{on} after #{@on})" if @on && on < @on
 
         load_through(on) if on > @loaded_through
+        @universe = nil
         @series.each_value { |series| series.seek(on) }
         @on = on
       end
 
       def load_through(on)
-        @series.each_value { |series| series.trim(KEEP_ROWS) }
+        @series.each_value { |series| series.trim(@keep_rows) }
         to = (@loaded_through + CHUNK_DAYS).clamp(on, @ends_on)
         append(uncached_rows(Assets::Value.where(asset_id: @series.keys, date: (@loaded_through + 1)..to)))
         @loaded_through = to
@@ -114,14 +160,14 @@ module Arena
 
       def history_before(starts_on)
         from = ActiveRecord::Base.sanitize_sql(
-          [HISTORY_SQL, { asset_ids: @series.keys, starts_on: starts_on, rows: KEEP_ROWS }]
+          [HISTORY_SQL, { asset_ids: @series.keys, starts_on: starts_on, rows: @keep_rows }]
         )
         uncached_rows(Assets::Value.unscoped.from(Arel.sql(from)))
       end
 
       # A job runs under the query cache, which would hold every chunk for the whole run.
       def uncached_rows(scope)
-        Assets::Value.uncached { scope.order(:asset_id, :date).pluck(*COLUMNS) }
+        Assets::Value.uncached { scope.order(:asset_id, :date).pluck(*@columns) }
       end
 
       def append(rows)

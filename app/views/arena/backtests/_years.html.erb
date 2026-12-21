@@ -1,0 +1,30 @@
+<h2 class="text-lg font-semibold mb-3"><%= t("arena.backtests.years.title") %></h2>
+<div class="assets-table-container">
+  <table class="assets-table">
+    <thead>
+      <tr>
+        <th><%= t("arena.backtests.years.year") %></th>
+        <th class="text-right"><%= t("arena.backtests.years.strategy") %></th>
+        <% if page.benchmark? %>
+          <th class="text-right"><%= page.benchmark_symbol %></th>
+          <th class="text-right"><%= t("arena.backtests.years.gap") %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.years.each do |year| %>
+        <tr class="asset-table-row">
+          <td class="font-mono"><%= year.year %></td>
+          <td class="font-mono text-right <%= arena_return_class(year.return_pct) %>"><%= arena_pct(year.return_pct) %></td>
+          <% if page.benchmark? %>
+            <td class="font-mono text-right"><%= arena_pct(year.benchmark_return_pct) %></td>
+            <td class="font-mono text-right <%= arena_return_class(year.edge_pct) %>"><%= arena_points(year.edge_pct) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<% if page.continuous? && page.trades_count.positive? %>
+  <p class="mt-4 mb-6"><%= link_to t("arena.backtests.years.trades", count: page.trades_count), arena_backtest_round_path(page.backtest, 1) %></p>
+<% end %>

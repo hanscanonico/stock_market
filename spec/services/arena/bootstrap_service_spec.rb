@@ -6,12 +6,12 @@ RSpec.describe Arena::BootstrapService do
   it "creates one public house agent per strategy per competitive horizon" do
     agents = described_class.call
 
-    expected = Arena::StrategyRegistry.keys.size * Arena::Agent::HORIZONS.size
+    expected = Arena::StrategyRegistry.house_keys.size * Arena::Agent::HORIZONS.size
     expect(agents.size).to eq(expected)
     expect(Arena::Agent.count).to eq(expected)
     expect(agents).to all(have_attributes(public: true, active: true))
     expect(agents.map(&:horizon).uniq).to match_array(Arena::Agent::HORIZONS)
-    expect(agents.map(&:strategy_key).uniq).to match_array(Arena::StrategyRegistry.keys)
+    expect(agents.map(&:strategy_key).uniq).to match_array(Arena::StrategyRegistry.house_keys)
   end
 
   it "is idempotent — re-running creates no duplicates" do

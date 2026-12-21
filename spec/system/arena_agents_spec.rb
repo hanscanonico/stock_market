@@ -136,8 +136,7 @@ RSpec.describe "Alpha Arena — user agents" do
 
     it "toggles param inputs by strategy and reveals the horizon for public agents" do
       visit new_arena_agent_path
-
-      # Default strategy (Mean Reverter / oversold_rsi) shows its RSI param
+      select "Mean Reverter", from: I18n.t("arena.agents.form.strategy")
       expect(page).to have_field(I18n.t("arena.agents.form.param_labels.max_rsi"))
       expect(page).to have_no_field(I18n.t("arena.agents.form.param_labels.lookback"), visible: :visible)
 

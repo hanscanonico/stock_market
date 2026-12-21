@@ -29,6 +29,15 @@ RSpec.describe Arena::BacktestJob do
     expect(backtest.equity.first).to eq(["2025-03-03", (100_000 - first_day_fees).round(2).to_f])
   end
 
+  it "values an equal split of the strategy's list over the same window" do
+    described_class.perform_now(backtest)
+    backtest.reload
+
+    expect(backtest.even_split_size).to eq(3)
+    expect(backtest.even_split.first).to eq(["2025-03-03", 100_000.0])
+    expect(backtest.even_split.last.first).to eq("2025-03-28")
+  end
+
   it "draws the run against buy-and-hold of SPY over the same days" do
     spy = create(:etf, symbol: "SPY")
     { Date.new(2025, 2, 28) => 400, Date.new(2025, 3, 14) => 420, Date.new(2025, 3, 28) => 440 }.each do |date, close|
@@ -42,6 +51,7 @@ RSpec.describe Arena::BacktestJob do
     expect(backtest.benchmark.map(&:first)).to eq(backtest.equity.map(&:first))
     expect(backtest.benchmark.first).to eq(["2025-03-03", 100_000.0])
     expect(backtest.benchmark.last).to eq(["2025-03-28", 110_000.0])
+    expect(backtest.benchmark_return_pct).to eq(10)
   end
 
   context "with a benchmark that has no price on the first day" do

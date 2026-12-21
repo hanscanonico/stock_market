@@ -30,6 +30,8 @@ module Arena
       Arena::StrategyRegistry.description_for(@agent.strategy_key)
     end
 
+    delegate :rulebook, to: :agent
+
     def settings
       Arena::StrategyRegistry.settings_for(@agent.strategy_key, @agent.config)
     end

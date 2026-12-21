@@ -7,8 +7,9 @@ module Indicators
     # A crossing reads the bar before the evaluated one.
     MIN_ROWS = 2
 
-    def self.answers(condition_asset_pairs)
-      new(condition_asset_pairs) { |bars, condition| bars.answer(condition) }.call
+    # +as_of+ reads the bars a past day could see.
+    def self.answers(condition_asset_pairs, as_of: nil)
+      new(condition_asset_pairs, as_of: as_of) { |bars, condition| bars.answer(condition) }.call
     end
 
     def self.readings(spec_asset_pairs)
@@ -19,8 +20,9 @@ module Indicators
       [spec.rows_needed, MIN_ROWS].max
     end
 
-    def initialize(pairs, &ask)
+    def initialize(pairs, as_of: nil, &ask)
       @pairs = pairs.to_a
+      @as_of = as_of
       @ask = ask
     end
 
@@ -29,7 +31,7 @@ module Indicators
       pairs_by_asset = @pairs.group_by(&:last)
       pairs_by_asset.group_by { |_, asset_pairs| rows_for(asset_pairs) }.each do |count, groups|
         groups.each_slice([ROWS_PER_QUERY / count, 1].max) do |slice|
-          rows_by_asset = Assets::Value.trailing_by_asset(slice.map { |asset, _| asset.id }, count)
+          rows_by_asset = Assets::Value.trailing_by_asset(slice.map { |asset, _| asset.id }, count, as_of: @as_of)
           slice.each { |asset, asset_pairs| answer_all(asset, asset_pairs, rows_by_asset.fetch(asset.id, []), results) }
         end
       end
@@ -73,12 +75,7 @@ module Indicators
       end
 
       def state(condition, left, right)
-        needed = condition.crosses? ? 2 : 1
-        return :cant_tell if [left, right].any? { |pair| pair.nil? || pair.last(needed).any?(&:nil?) }
-
-        met = condition.condition_met?(curr_left: left[1], curr_right: right[1], prev_left: left[0],
-                                       prev_right: right[0])
-        met ? :holds : :does_not_hold
+        condition.state_for(left, right)
       rescue StandardError => e
         report(e, condition.comparator)
         :cant_tell

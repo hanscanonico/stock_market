@@ -14,8 +14,9 @@ RSpec.describe Arena::StrategyRegistry do
     { build_stubbed(:asset, symbol: "WAVE") => bars }
   end
 
-  it "registers all twelve strategies" do
-    expect(described_class::REGISTRY.size).to eq(12)
+  it "registers twelve house strategies and the users' own rules" do
+    expect(described_class.house_keys.size).to eq(12)
+    expect(described_class.keys - described_class.house_keys).to eq(["custom_rules"])
   end
 
   described_class::REGISTRY.each do |key, entry|
@@ -40,7 +41,7 @@ RSpec.describe Arena::StrategyRegistry do
         expect(strategy.top_n).to eq(entry.defaults.fetch(:top_n))
         if entry.house_only
           expect(strategy.model).to eq(entry.fixed.fetch(:model))
-        else
+        elsif !entry.ruled
           expect { strategy.score(window.transform_values { it.last(strategy.window_rows) }, Date.new(2025, 12, 31)) }
             .not_to raise_error
         end

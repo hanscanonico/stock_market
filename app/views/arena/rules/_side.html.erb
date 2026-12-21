@@ -1,0 +1,15 @@
+<%# locals: (form:, side:) %>
+<div class="mb-5">
+  <h3 class="text-base font-semibold m-0"><%= t("arena.rulebook.form.#{side}") %></h3>
+  <p class="text-sm text-muted mt-1 mb-3"><%= t("arena.rulebook.form.#{side}_hint") %></p>
+  <% form.rule_rows(side).each_with_index do |rule, index| %>
+    <% if index.zero? || rule.indicator_kind.present? %>
+      <%= render "arena/rules/rule", rule: rule, side: side, index: index %>
+    <% else %>
+      <details class="arena-rule-more">
+        <summary><%= t("arena.rulebook.form.another_#{side}") %></summary>
+        <%= render "arena/rules/rule", rule: rule, side: side, index: index %>
+      </details>
+    <% end %>
+  <% end %>
+</div>

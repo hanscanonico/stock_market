@@ -5,10 +5,11 @@ module Arena
   # See docs/adr/0019-arena-benchmark.md.
   class Benchmark
     SYMBOL = "SPY"
+    BY_CATEGORY = { "commodity" => "GC=F", "crypto" => "BTC-USD" }.freeze
     CARRY_DAYS = 14 # spans any market holiday; an older close is no price for the day
 
     def self.symbol_for(agent)
-      StrategyRegistry.fetch(agent.strategy_key).benchmark_symbol || SYMBOL
+      BY_CATEGORY.fetch(agent.universe_category, SYMBOL)
     end
 
     # What +stake+ became on each day, or nothing when a day has no price.

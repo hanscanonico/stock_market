@@ -39,6 +39,29 @@ RSpec.describe Arena::EquityCurve do
     end
   end
 
+  describe ".annual_return_pct" do
+    it "compounds the stake over the years between the first and last day" do
+      expect(described_class.annual_return_pct([[Date.new(2024, 1, 1), 100_000.0], [Date.new(2026, 1, 1), 121_000.0]])).to eq(9.99)
+    end
+
+    it "is unknown under a year, for a single point and once everything is lost" do
+      aggregate_failures do
+        expect(described_class.annual_return_pct([[monday, 100_000.0], [monday + 364, 121_000.0]])).to be_nil
+        expect(described_class.annual_return_pct([[monday, 100_000.0]])).to be_nil
+        expect(described_class.annual_return_pct([[monday, 100_000.0], [monday + 800, 0.0]])).to be_nil
+      end
+    end
+  end
+
+  describe ".yearly_returns" do
+    it "measures each year from the last value of the year before, the first from the stake" do
+      points = [[Date.new(2024, 11, 4), 99_900.0], [Date.new(2024, 12, 31), 110_000.0], [Date.new(2025, 6, 2), 50_000.0],
+                [Date.new(2025, 12, 31), 99_000.0], [Date.new(2026, 1, 2), 108_900.0]]
+
+      expect(described_class.yearly_returns(points)).to eq(2024 => 10.0, 2025 => -10.0, 2026 => 10.0)
+    end
+  end
+
   describe ".max_drawdown_pct" do
     it "is the deepest fall from the highest value before it" do
       points = [100, 120, 90, 130, 110].each_with_index.map { |value, day| [monday + day, value.to_d] }

@@ -1,0 +1,67 @@
+---
+dip_in_uptrend:
+  category: stock
+  rank_by: weakest
+  top_n: 5
+  buy:
+  - indicator_kind: price
+    comparator: is_above
+    compare_kind: sma
+    compare_period: 200
+    compare_output: value
+  - indicator_kind: rsi
+    period: 14
+    output: value
+    comparator: is_below
+    threshold: 35
+  sell:
+  - indicator_kind: rsi
+    period: 14
+    output: value
+    comparator: is_above
+    threshold: 55
+golden_cross:
+  category: stock
+  rank_by: strongest
+  top_n: 10
+  buy:
+  - indicator_kind: sma
+    period: 50
+    output: value
+    comparator: is_above
+    compare_kind: sma
+    compare_period: 200
+    compare_output: value
+breakout:
+  category: stock
+  rank_by: strongest
+  top_n: 5
+  buy:
+  - indicator_kind: price
+    comparator: is_above
+    compare_kind: bollinger_bands
+    compare_period: 20
+    compare_output: upper
+  sell:
+  - indicator_kind: price
+    comparator: is_below
+    compare_kind: bollinger_bands
+    compare_period: 20
+    compare_output: middle
+crypto_trend:
+  category: crypto
+  rank_by: strongest
+  top_n: 3
+  buy:
+  - indicator_kind: price
+    comparator: is_above
+    compare_kind: ema
+    compare_period: 50
+    compare_output: value
+  - indicator_kind: macd
+    period: 26
+    output: macd
+    comparator: is_above
+    compare_kind: macd
+    compare_period: 26
+    compare_output: signal

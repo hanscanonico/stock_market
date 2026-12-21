@@ -18,7 +18,8 @@ RSpec.describe Arena::Replay::Run do
       first = round({ d1 => 100_000, d2 => 110_000 }, final_value: 110_000)
       second = round({ d2 => 99_900, d3 => 120_000 })
 
-      equity = described_class.new(rounds: [first, second], skips: {}, data_through: d3).equity
+      equity = described_class.new(rounds: [first, second], skips: {}, data_through: d3, even_split: nil,
+                                   late_starts: {}).equity
 
       expect(equity).to eq([[d1, 100_000], [d2, 109_890], [d3, 132_000]])
     end

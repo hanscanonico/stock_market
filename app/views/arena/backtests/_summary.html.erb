@@ -1,46 +1,61 @@
-<div class="grid grid-4 gap-4 mb-4">
-  <div class="card p-4">
-    <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.backtests.summary.became", amount: number_to_currency(Arena::Backtest::STAKE, precision: 0)) %></div>
-    <div class="font-mono font-semibold text-lg"><%= number_to_currency(page.final_value) %></div>
-    <div class="font-mono text-sm <%= arena_return_class(page.total_return_pct&.to_f) %>"><%= number_to_percentage(page.total_return_pct, precision: 1) %></div>
-  </div>
-  <div class="card p-4">
-    <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.backtests.summary.rounds") %></div>
-    <div class="font-mono font-semibold text-lg"><%= number_with_delimiter(page.rounds_count) %></div>
-    <% if page.averages? %>
-      <div class="text-sm text-muted"><%= t("arena.backtests.summary.win_rate", rate: number_to_percentage(page.win_rate_pct, precision: 0)) %></div>
-    <% end %>
-  </div>
-  <div class="card p-4">
-    <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.backtests.summary.best_worst") %></div>
-    <div class="font-mono text-sm">
-      <span class="<%= arena_return_class(page.best_round_pct&.to_f) %>"><%= number_to_percentage(page.best_round_pct, precision: 1) || "—" %></span>
-      /
-      <span class="<%= arena_return_class(page.worst_round_pct&.to_f) %>"><%= number_to_percentage(page.worst_round_pct, precision: 1) || "—" %></span>
-    </div>
-  </div>
-  <div class="card p-4">
-    <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.backtests.summary.average") %></div>
-    <% if page.averages? %>
-      <div class="font-mono font-semibold <%= arena_return_class(page.average_round_pct&.to_f) %>"><%= number_to_percentage(page.average_round_pct, precision: 2) %></div>
-    <% else %>
-      <div class="text-sm text-muted"><%= t("arena.min_sample", count: page.min_rounds_for_averages) %></div>
-    <% end %>
-  </div>
-</div>
-<p class="text-sm text-muted mb-6">
-  <%= t("arena.backtests.summary.fees", amount: number_to_currency(page.fees_paid)) %>
-  <% if page.skipped_trades.positive? %>
-    <%= t("arena.backtests.summary.skipped", count: page.skipped_trades) %>
-  <% end %>
-</p>
-<% if page.benchmark? %>
-  <p class="text-sm mb-6">
-    <%= t("arena.backtests.summary.benchmark_summary", amount: number_to_currency(Arena::Backtest::STAKE, precision: 0),
-                                                       symbol: page.benchmark_symbol,
-                                                       value: number_to_currency(page.benchmark_final_value),
-                                                       return: number_to_percentage(page.benchmark_return_pct, precision: 1)) %>
+<% stake = arena_money(Arena::Backtest::STAKE) %>
+<% if page.lead %>
+  <p class="arena-verdict">
+    <%= t(page.verdict, scope: "arena.backtests.verdict", stake: stake,
+                        value: arena_money(page.final_value), gap: arena_money(page.lead.abs),
+                        symbol: page.benchmark_symbol, benchmark: arena_money(page.benchmark_final_value)) %>
   </p>
-<% elsif page.benchmark_note %>
+  <% if page.even_split_verdict %>
+    <p class="arena-verdict-check">
+      <%= t(page.even_split_verdict, scope: "arena.backtests.even_split", value: arena_money(page.even_split_final_value)) %>
+    </p>
+  <% end %>
+<% end %>
+<% if (late = page.late_starts) %>
+  <p class="arena-verdict-check">
+    <%= t("arena.backtests.late_starts", days: late[:days], low: arena_money(late[:low]), high: arena_money(late[:high])) %>
+  </p>
+<% end %>
+
+<div class="arena-stats">
+  <%= render "arena/stat", label: t("arena.backtests.summary.became", amount: stake), value: arena_money(page.final_value),
+                           note: arena_pct(page.total_return_pct), tone: arena_return_class(page.total_return_pct) %>
+  <% if page.benchmark? %>
+    <%= render "arena/stat", label: page.benchmark_label, value: arena_money(page.benchmark_final_value),
+                             note: arena_pct(page.benchmark_return_pct) %>
+  <% end %>
+  <% if page.even_split? %>
+    <%= render "arena/stat", label: page.even_split_label, value: arena_money(page.even_split_final_value),
+                             note: arena_pct(page.even_split_return_pct) %>
+  <% end %>
+  <% if page.annual_return_pct %>
+    <%= render "arena/stat", label: t("arena.backtests.summary.per_year"), value: arena_pct(page.annual_return_pct),
+                             tone: arena_return_class(page.annual_return_pct),
+                             note: arena_benchmark_note(page, page.benchmark_annual_return_pct) %>
+  <% end %>
+  <%= render "arena/stat", label: t("arena.agent.max_drawdown"), value: arena_pct(page.max_drawdown),
+                           note: arena_benchmark_note(page, page.benchmark_max_drawdown) %>
+  <%= render "arena/stat", label: t("arena.backtests.summary.costs"), value: arena_money(page.fees_paid),
+                           note: t("arena.backtests.summary.trades", count: page.trades_count) %>
+</div>
+
+<% unless page.continuous? %>
+  <div class="arena-stats">
+    <%= render "arena/stat", label: t("arena.backtests.summary.rounds"), value: number_with_delimiter(page.rounds_count),
+                             note: (t("arena.backtests.summary.win_rate", rate: number_to_percentage(page.win_rate_pct, precision: 0)) if page.averages?) %>
+    <%= render "arena/stat", label: t("arena.backtests.summary.best"), value: arena_pct(page.best_round_pct),
+                             tone: arena_return_class(page.best_round_pct) %>
+    <%= render "arena/stat", label: t("arena.backtests.summary.worst"), value: arena_pct(page.worst_round_pct),
+                             tone: arena_return_class(page.worst_round_pct) %>
+    <%= render "arena/stat", label: t("arena.backtests.summary.average"), value: arena_pct(page.average_round_pct),
+                             tone: arena_return_class(page.average_round_pct),
+                             note: (t("arena.min_sample", count: page.min_rounds_for_averages) unless page.averages?) %>
+  </div>
+<% end %>
+
+<% if page.benchmark_note %>
   <p class="text-sm text-muted mb-6"><%= page.benchmark_note %></p>
+<% end %>
+<% if page.skipped_trades.positive? %>
+  <p class="text-sm text-muted mb-6"><%= t("arena.backtests.summary.skipped", count: page.skipped_trades) %></p>
 <% end %>

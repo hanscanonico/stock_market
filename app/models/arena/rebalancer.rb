@@ -20,10 +20,10 @@ module Arena
       cash_out(@ledger.open_positions.select { |position| AssetTakeover.closed(position.asset.symbol, on: @on) })
       exit_stale(@ledger.open_positions)
 
-      to_sell, to_buy = plan
+      to_sell, to_buy, cash_parts = plan
       quote_all(to_sell.map(&:asset) + to_buy)
       sell(to_sell)
-      buy(to_buy)
+      buy(to_buy, cash_parts)
     end
 
     private
@@ -50,14 +50,19 @@ module Arena
       return if positions.empty?
 
       quote_all(positions.map(&:asset))
-      quoting = universe.to_set(&:category)
-      positions.each do |position|
-        quote = @quotes.fetch(position.asset_id)
-        next unless quote.reason == "stale_price" && quote.usd_close && quoting.include?(position.asset.category)
+      stale = positions.select { |position| stale_with_price?(@quotes.fetch(position.asset_id)) }
+      return if stale.empty?
 
+      quoting = universe.to_set(&:category)
+      stale.select { |position| quoting.include?(position.asset.category) }.each do |position|
+        quote = @quotes.fetch(position.asset_id)
         @ledger.sell(position, price: quote.close, proceeds: position.shares * quote.usd_close, fee: 0.to_d, on: @on)
         @on_stale_exit.call(StaleExit.new(asset: position.asset, quote: quote))
       end
+    end
+
+    def stale_with_price?(quote)
+      quote.reason == "stale_price" && quote.usd_close.present?
     end
 
     def universe
@@ -66,23 +71,22 @@ module Arena
 
     def plan
       top_n = @agent.strategy.top_n
-      ranked = ranked_assets(top_n + Arena::Calendar.hysteresis_band(@agent.horizon))
+      open_positions = @ledger.open_positions
+      ranked = ranked_assets(top_n + Arena::Calendar.hysteresis_band(@agent.horizon), open_positions)
       target_ids = ranked.first(top_n).map(&:id) # the ideal book
       tolerated_ids = ranked.map(&:id)           # top_n + band: keep if already held
 
-      open_positions = @ledger.open_positions
-
       to_sell = open_positions.reject { |position| tolerated_ids.include?(position.asset_id) }
       kept_ids = open_positions.map(&:asset_id) - to_sell.map(&:asset_id)
-      to_buy_ids = (target_ids - kept_ids).first([top_n - kept_ids.size, 0].max)
+      free_slots = [top_n - kept_ids.size, 0].max
+      to_buy_ids = (target_ids - kept_ids).first(free_slots)
 
-      [to_sell, ranked.select { |asset| to_buy_ids.include?(asset.id) }]
+      [to_sell, ranked.select { |asset| to_buy_ids.include?(asset.id) },
+       @agent.strategy.cash_parts(buys: to_buy_ids.size, free_slots: free_slots)]
     end
 
-    def ranked_assets(depth)
-      strategy = @agent.strategy
-      window = @market.windows(universe, on: @on, rows: strategy.window_rows)
-      strategy.score(window, @on).first(depth).pluck(:asset)
+    def ranked_assets(depth, open_positions)
+      @agent.strategy.rank(universe, market: @market, on: @on, held_ids: open_positions.map(&:asset_id)).first(depth)
     end
 
     def sell(positions)
@@ -97,13 +101,13 @@ module Arena
       end
     end
 
-    def buy(assets)
+    def buy(assets, cash_parts)
       return if assets.empty?
 
       cash = @ledger.cash
       return if cash <= 0
 
-      per = cash / assets.size
+      per = cash / cash_parts
       # Equal-weight across the whole top_n book, not just this run's buys — an
       # incremental refill is still one slot of a top_n-name book, not 100%.
       weight = (1.0 / @agent.strategy.top_n).round(4)

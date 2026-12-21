@@ -45,6 +45,41 @@ RSpec.describe Arena::ReplayService do
     expect(Arena::Round.count).to eq(0)
   end
 
+  describe "later starts" do
+    let(:starts_on) { Date.new(2025, 1, 2) }
+    let(:ends_on) { Date.new(2026, 1, 9) }
+    let(:rules) do
+      { "buy" => [{ "indicator_kind" => "sma", "period" => "20", "output" => "value", "comparator" => "is_above", "threshold" => "1" }],
+        "top_n" => 2 }
+    end
+
+    def replay(strategy_key: "custom_rules", horizon: "continuous", through: ends_on)
+      agent = Arena::Agent.new(strategy_key: strategy_key, horizon: horizon, config: rules)
+      described_class.call(agent: agent, starts_on: starts_on, ends_on: through)
+    end
+
+    before do
+      dates = (Date.new(2024, 11, 1)..ends_on).reject { |date| date.saturday? || date.sunday? }
+      2.times { |n| seed_asset_values(create(:stock, symbol: "S#{n}"), dates) { |_date, i| { open: 100 + i, close: 100 + i } } }
+    end
+
+    it "ends the same rules from four later days beside the run itself" do
+      run = replay
+
+      expect(run.late_starts.keys).to eq([5, 10, 15, 20].map { |days| run.equity[days].first })
+      expect(run.late_starts.values).to eq(run.late_starts.values.sort.reverse)
+      expect(run.late_starts.values).to all(be < run.equity.last.last)
+    end
+
+    it "is left out of short windows, rounds that restart and the house strategies" do
+      aggregate_failures do
+        expect(replay(through: Date.new(2025, 6, 2)).late_starts).to be_empty
+        expect(replay(horizon: "month").late_starts).to be_empty
+        expect(replay(strategy_key: "momentum_5d").late_starts).to be_empty
+      end
+    end
+  end
+
   context "with a Claude agent" do
     it "refuses to replay it, since its picks come from the API, not from the rules" do
       claude = Arena::Agent.new(strategy_key: "claude_haiku", horizon: "week", public: true)

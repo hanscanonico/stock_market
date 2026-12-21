@@ -28,6 +28,30 @@ RSpec.describe Arena::AgentCreationService do
     expect(agent.horizon).to eq("week")
   end
 
+  context "with the user's own rules" do
+    let(:rule) { { "indicator_kind" => "rsi", "period" => "14", "output" => "value", "comparator" => "is_below", "threshold" => "30" } }
+
+    def create_with(config)
+      described_class.call(user: user, params: { name: "Mine", strategy_key: "custom_rules", public: "0", config: config })
+    end
+
+    it "keeps the filled rows, wherever they sit in the form" do
+      agent = create_with("top_n" => "4", "category" => "crypto",
+                          "buy" => { "0" => { "indicator_kind" => "" }, "1" => rule }, "sell" => { "0" => { "indicator_kind" => "" } })
+
+      expect(agent).to be_persisted
+      expect(agent.config).to include("top_n" => 4, "category" => "crypto", "sell" => [])
+      expect(agent.rulebook.buy.sole).to have_attributes(indicator_kind: "rsi", period: 14, threshold: 30)
+    end
+
+    it "says which rule is wrong rather than saving it" do
+      agent = create_with("buy" => { "0" => rule, "1" => rule.merge("threshold" => "") })
+
+      expect(agent).not_to be_persisted
+      expect(agent.errors.full_messages.to_sentence).to include("2")
+    end
+  end
+
   it "refuses a house-only Claude strategy" do
     agent = described_class.call(
       user: user,

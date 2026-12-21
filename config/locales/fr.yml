@@ -894,7 +894,49 @@ fr:
     ai_chart:
       title: "L'IA peut-elle battre le S&P 500 ? Ou un singe ?"
       subtitle: "Croissance depuis le %{date}. Le résultat de chaque manche se reporte sur la suivante."
+    rules:
+      buy: "Règle d'achat"
+      sell: "Règle de vente"
+    rulebook:
+      any_category: "Tout (actions, ETF, indices, cryptos, matières premières)"
+      trades: "Peut négocier : %{universe}"
+      buys: "Achète quand %{rules}"
+      sells: "Vend quand %{rules}"
+      sells_by_default: "Vend quand une règle d'achat cesse d'être vraie"
+      and: "et"
+      or: "ou"
+      ranks:
+        strongest: "S'il y a plus de candidats que de places, prend les plus fortes hausses du mois"
+        weakest: "S'il y a plus de candidats que de places, prend les plus fortes baisses du mois"
+      form:
+        category: "Ce qu'il peut négocier"
+        rank_by: "S'il y a trop de candidats, prendre"
+        rankings:
+          strongest: "Les plus fortes hausses du mois"
+          weakest: "Les plus fortes baisses du mois"
+        choose: "Choisir un indicateur"
+        number: "Un nombre"
+        buy: "Acheter quand"
+        buy_hint: "Toutes les règles doivent être vraies à la clôture du jour."
+        another_buy: "Ajouter une règle d'achat"
+        sell: "Vendre quand"
+        sell_hint: "Une seule règle suffit. Laissez vide pour vendre quand une règle d'achat cesse d'être vraie."
+        another_sell: "Ajouter une règle de vente"
+    rule_templates:
+      dip_in_uptrend:
+        name: "Acheter le repli"
+        pitch: "Des actions en tendance haussière de fond qui viennent de chuter."
+      golden_cross:
+        name: "Croix dorée"
+        pitch: "Des actions dont la moyenne à 50 jours dépasse la moyenne à 200 jours."
+      breakout:
+        name: "Cassure"
+        pitch: "Des actions qui sortent de leur fourchette de prix habituelle, vendues quand elles repassent sous son milieu."
+      crypto_trend:
+        name: "Tendance crypto"
+        pitch: "Des cryptos qui montent et accélèrent. Du cash le reste du temps."
     strategies:
+      custom_rules: "Applique les règles d'achat et de vente de son propriétaire."
       oversold_rsi: "Achète les actifs les plus survendus, en pariant sur un rebond après une forte baisse."
       momentum_5d: "Achète les meilleures performances récentes, en pariant que la tendance continue."
       random_monkey: "Choisit au hasard. Le battre est le minimum pour une stratégie."
@@ -914,6 +956,7 @@ fr:
       month: "1 mois"
       two_months: "2 mois"
       year: "1 an"
+      continuous: "Sans remise à zéro"
     table:
       rank: "#"
       agent: "Agent"
@@ -1019,13 +1062,15 @@ fr:
         deleted: "Agent supprimé."
     backtests:
       back: "← Mes backtests"
-      hypothetical: "Backtest hypothétique : aucune transaction réelle. Il n'utilise que les actifs encore cotés aujourd'hui et des prix ajustés des divisions d'actions : les rendements réels auraient été plus faibles. Les performances passées ne préjugent pas des performances futures."
+      hypothetical: "Backtest hypothétique : aucune transaction réelle. Il n'utilise que les actifs encore cotés aujourd'hui et des prix ajustés des divisions d'actions et des dividendes. Les entreprises disparues manquent, ce qui embellit les résultats passés. Les performances passées ne préjugent pas des performances futures."
       new:
         title: "Tester une stratégie sur le passé"
-        intro: "Rejouez une stratégie de l'Arena sur n'importe quelle période passée, avec les règles de l'Arena : 100 000 $ par manche, les mêmes frais, rééquilibrages et clôtures. L'agent ne voit jamais un prix postérieur au jour où il négocie."
+        intro: "Découvrez ce que seraient devenus 100 000 $. Votre stratégie négocie jour après jour sur de vrais prix passés, paie les frais de l'Arena et ne voit jamais un prix postérieur au jour où elle négocie."
+        templates: "Partir d'un exemple"
       form:
-        horizon: "Durée des manches"
-        horizon_hint: "Les manches s'enchaînent : chacune repart de 100 000 $."
+        horizon: "Repartir de 100 000 $"
+        never: "Jamais : un seul long test"
+        horizon_hint: "Les manches de l'Arena repartent de 100 000 $. Choisissez une durée seulement pour les reproduire."
         starts_on: "Date de début"
         ends_on: "Date de fin"
         submit: "Lancer le backtest"
@@ -1036,6 +1081,8 @@ fr:
         strategy: "Stratégie"
         window: "Période"
         final_value: "Ce que sont devenus 100 000 $"
+        horizon: "Manches"
+        benchmark: "Sa référence"
         status: "Statut"
         items: "backtests"
       statuses:
@@ -1047,26 +1094,48 @@ fr:
         title: "Backtest %{strategy}"
         window: "du %{from} au %{to}"
         frictionless: "Sans frais"
-        enter_arena: "Inscrire dans l'Arena"
+        enter_arena: "Le lancer au jour le jour, en argent fictif"
         rerun: "Relancer avec les prix du jour"
         failed: "Ce backtest a échoué. Réessayez, ou choisissez une autre période."
         running: "Backtest en cours…"
         running_hint: "Une longue période prend quelques minutes. Cette page se met à jour toute seule à la fin."
-        equity: "Ce que sont devenus 100 000 $, manche après manche"
+        equity: "Ce que sont devenus 100 000 $"
         prices_through: "Prix jusqu'au %{date}."
       summary:
         became: "Ce que sont devenus %{amount}"
         rounds: "Manches clôturées"
         win_rate: "%{rate} des manches gagnantes"
-        best_worst: "Meilleure / pire manche"
+        best: "Meilleure manche"
+        worst: "Pire manche"
+        even_split: "Liste à parts égales (%{count})"
+        per_year: "Par an"
+        costs: "Frais de transaction"
+        trades:
+          one: "%{count} transaction"
+          other: "%{count} transactions"
         benchmark: "%{symbol} acheté et conservé (sans frais)"
-        benchmark_summary: "Les mêmes %{amount} placés dans %{symbol} le premier jour et conservés, sans frais et en ne comptant que l'évolution du prix, sont devenus %{value} (%{return})."
         no_benchmark: "%{symbol} n'a pas de prix le %{date} : ce backtest n'a donc pas de référence."
         average: "Manche moyenne"
-        fees: "Frais payés sur l'ensemble des manches : %{amount}."
         skipped:
           one: "%{count} transaction a été ignorée faute de prix ou pour un prix invraisemblable."
           other: "%{count} transactions ont été ignorées faute de prix ou pour un prix invraisemblable."
+      late_starts: "Avec un départ jusqu'à %{days} jours plus tard, les mêmes règles finissent entre %{low} et %{high}. Plus l'écart est grand, plus le résultat doit à la chance."
+      even_split:
+        beaten: "Cette stratégie fait aussi mieux qu'une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, qui donne %{value}. C'est important : la liste ne contient que des actifs encore cotés aujourd'hui, et les deux ont eu cet avantage."
+        list_fell_short: "Une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, donne encore moins : %{value}. Les règles ont aidé, mais la liste les a freinées."
+        list_did_it: "Mais une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, donne %{value}. La liste ne contient que des actifs encore cotés aujourd'hui, et cela explique mieux le gain que les règles."
+        missed: "Une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, donne %{value}."
+      verdict:
+        ahead: "%{stake} sont devenus %{value} : %{gap} de plus qu'en gardant %{symbol}, qui donne %{benchmark}."
+        behind: "%{stake} sont devenus %{value} : %{gap} de moins qu'en gardant simplement %{symbol}, qui donne %{benchmark}."
+      years:
+        title: "Année par année"
+        year: "Année"
+        strategy: "Stratégie"
+        gap: "Écart"
+        trades:
+          one: "Voir sa transaction"
+          other: "Voir les %{count} transactions"
       rounds:
         title: "Manches"
         final_value: "Valeur finale"
@@ -1304,6 +1373,7 @@ fr:
             starts_on:
               before_history: "est trop ancienne : les actifs de cette stratégie ont assez d'historique à partir du %{date}."
             ends_on:
+              shorter_than_a_month: "doit être au moins un mois après la date de début."
               shorter_than_a_round: "doit laisser au moins une manche complète (%{horizon}) après la date de début."
         user:
           attributes:
@@ -1363,6 +1433,18 @@ fr:
   activemodel:
     errors:
       models:
+        arena/rule:
+          attributes:
+            indicator_kind:
+              never_settles: "dépend de tout l'historique des cours et ne peut pas servir dans une stratégie"
+            base:
+              price_needs_an_indicator: "comparez le prix à un indicateur, comme une moyenne mobile, car un seul nombre ne convient pas à tous les actifs"
+        arena/rulebook:
+          attributes:
+            base:
+              no_buy_rule: "Ajoutez au moins une règle d'achat."
+              invalid_rule: "%{side} %{position} : %{problem}."
+              crossing_without_sell_rule: "Ajoutez une règle de vente : un croisement ne dure qu'un jour, la stratégie vendrait donc dès le lendemain."
         screener_criteria:
           attributes:
             indicator_kind:

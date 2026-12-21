@@ -25,7 +25,7 @@ RSpec.describe Arena::BacktestPage do
 
   describe "the benchmark" do
     let(:backtest) do
-      create(:arena_backtest, :succeeded, benchmark_symbol: "SPY",
+      create(:arena_backtest, :succeeded, benchmark_symbol: "SPY", benchmark_return_pct: 8,
                                           benchmark: [["2025-03-03", 100_000.0], ["2025-03-28", 108_000.0]])
     end
 
@@ -47,6 +47,61 @@ RSpec.describe Arena::BacktestPage do
         expect(page.chart_data[:datasets].size).to eq(1)
         expect(page.benchmark_note).to eq("SPY has no price on March 03, 2025, so this run has no benchmark.")
       end
+    end
+  end
+
+  describe "the equal split of its list" do
+    def page_with(final_value:, even_split:)
+      page_for(create(:arena_backtest, :succeeded,
+                      final_value: final_value, benchmark_symbol: "SPY", even_split_size: 40,
+                      benchmark: [["2025-03-03", 100_000.0], ["2025-03-28", 108_000.0]],
+                      even_split: [["2025-03-03", 100_000.0], ["2025-03-28", even_split]]))
+    end
+
+    it "says whether the rules did better than their list, and than the benchmark" do
+      aggregate_failures do
+        expect(page_with(final_value: 112_000, even_split: 110_000.0).even_split_verdict).to eq(:beaten)
+        expect(page_with(final_value: 112_000, even_split: 150_000.0).even_split_verdict).to eq(:list_did_it)
+        expect(page_with(final_value: 105_000, even_split: 150_000.0).even_split_verdict).to eq(:missed)
+        expect(page_with(final_value: 105_000, even_split: 101_000.0).even_split_verdict).to eq(:list_fell_short)
+        expect(page_for(create(:arena_backtest, :succeeded)).even_split_verdict).to be_nil
+      end
+    end
+
+    it "is a third line on the chart" do
+      datasets = page_with(final_value: 112_000, even_split: 110_000.0).chart_data[:datasets]
+
+      expect(datasets.last).to include(label: "Equal split of its list (40)", data: [100_000.0, 110_000.0])
+    end
+  end
+
+  describe "#late_starts" do
+    it "gives the range the same rules ended in, and how late the last start was" do
+      backtest = create(:arena_backtest, :succeeded, late_starts: [["2025-03-08", 90_000.0], ["2025-03-13", 130_000.0],
+                                                                   ["2025-03-23", 110_000.0]])
+
+      expect(page_for(backtest).late_starts).to eq(low: 90_000, high: 130_000, days: 20)
+      expect(page_for(create(:arena_backtest, :succeeded)).late_starts).to be_nil
+    end
+  end
+
+  describe "a run without rounds" do
+    let(:backtest) do
+      create(:arena_backtest, :succeeded, horizon: "continuous", starts_on: Date.new(2023, 7, 3), ends_on: Date.new(2025, 6, 30),
+                                          equity: [["2023-07-03", 100_000.0], ["2023-12-29", 120_000.0], ["2024-12-31", 90_000.0],
+                                                   ["2025-06-30", 144_000.0]],
+                                          benchmark: [["2023-07-03", 100_000.0], ["2023-12-29", 110_000.0],
+                                                      ["2024-12-31", 121_000.0], ["2025-06-30", 121_000.0]])
+    end
+
+    it "is told year by year, newest first, against the benchmark" do
+      years = page_for(backtest).years.map { |year| [year.year, year.return_pct, year.benchmark_return_pct, year.edge_pct] }
+
+      expect(years).to eq([[2025, 60, 0, 60], [2024, -25, 10, -35], [2023, 20, 10, 10]])
+    end
+
+    it "gives the yearly rate and the deepest fall" do
+      expect(page_for(backtest)).to have_attributes(annual_return_pct: 20.08, max_drawdown: -25.0)
     end
   end
 

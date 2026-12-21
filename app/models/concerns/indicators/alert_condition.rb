@@ -8,6 +8,15 @@ module Indicators
       Comparator.fetch(comparator).crossing?
     end
 
+    # :holds, :does_not_hold or :cant_tell, from each side's [previous, current] values.
+    def state_for(left, right)
+      needed = crosses? ? 2 : 1
+      return :cant_tell if [left, right].any? { |pair| pair.nil? || pair.last(needed).any?(&:nil?) }
+
+      met = condition_met?(curr_left: left[1], curr_right: right[1], prev_left: left[0], prev_right: right[0])
+      met ? :holds : :does_not_hold
+    end
+
     def indicator_specs
       [IndicatorSpec.left(self), IndicatorSpec.compare(self)].compact
     end

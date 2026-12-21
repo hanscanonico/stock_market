@@ -11,6 +11,11 @@ module Arena
       RecentWindowService.call(assets: assets, as_of: on, rows: rows)
     end
 
+    # { [condition, asset] => :holds | :does_not_hold | :cant_tell }
+    def signals(assets, conditions, on:)
+      Indicators::ConditionEvaluationService.answers(conditions.product(assets), as_of: on).transform_values(&:state)
+    end
+
     def execution_prices(asset_ids, on:)
       ExecutionPricesService.call(asset_ids: asset_ids, on: on)
     end

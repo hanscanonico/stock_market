@@ -1,0 +1,44 @@
+<%# locals: (rule:, side:, index:) %>
+<%= fields "config[#{side}][#{index}]" do |f| %>
+  <div class="arena-rule" role="group" aria-label="<%= t("arena.rules.#{side}") %> <%= index + 1 %>"
+       data-controller="indicator-alert"
+       data-indicator-alert-saved-period-value="<%= rule.period %>"
+       data-indicator-alert-saved-output-value="<%= rule.output %>"
+       data-indicator-alert-saved-compare-period-value="<%= rule.compare_period %>"
+       data-indicator-alert-saved-compare-output-value="<%= rule.compare_output %>">
+    <%= f.select :indicator_kind, alert_indicator_options(Arena::Rule.configs, include_price: true),
+                 { include_blank: t("arena.rulebook.form.choose"), selected: rule.indicator_kind },
+                 class: "form-select", "aria-label": t("alerts.form.indicator"),
+                 data: { action: "change->indicator-alert#kindChanged", indicator_alert_target: "kindSelect" } %>
+    <span data-indicator-alert-target="periodField" hidden>
+      <%= f.select :period, [rule.period].compact, {}, class: "form-select", "aria-label": t("alerts.form.period"),
+                                                       data: { indicator_alert_target: "periodSelect" } %>
+    </span>
+    <span data-indicator-alert-target="outputField" hidden>
+      <%= f.select :output, [rule.output].compact, {}, class: "form-select", "aria-label": t("alerts.form.metric"),
+                                                       data: { indicator_alert_target: "outputSelect" } %>
+    </span>
+    <%= f.select :comparator, alert_comparator_options,
+                 { selected: rule.comparator || "is_above" },
+                 class: "form-select", "aria-label": t("alerts.form.comparator") %>
+    <%= f.select :compare_kind,
+                 [[t("alerts.form.fixed_value"), [[t("arena.rulebook.form.number"), ""]]]] +
+                 alert_indicator_options(Arena::Rule.configs, include_price: true),
+                 { selected: rule.compare_kind.to_s },
+                 class: "form-select", "aria-label": t("alerts.form.compare_indicator"),
+                 data: { action: "change->indicator-alert#compareKindChanged",
+                         indicator_alert_target: "compareKindSelect" } %>
+    <span data-indicator-alert-target="thresholdField" <%= "hidden" if rule.compare_kind.present? %>>
+      <%= f.number_field :threshold, step: "any", value: arena_threshold_value(rule), class: "form-input",
+                                     "aria-label": t("alerts.form.threshold_value"), placeholder: "30" %>
+    </span>
+    <span data-indicator-alert-target="comparePeriodField" hidden>
+      <%= f.select :compare_period, [rule.compare_period].compact, {}, class: "form-select", "aria-label": t("alerts.form.period"),
+                                                                       data: { indicator_alert_target: "comparePeriodSelect" } %>
+    </span>
+    <span data-indicator-alert-target="compareOutputField" hidden>
+      <%= f.select :compare_output, [rule.compare_output].compact, {}, class: "form-select", "aria-label": t("alerts.form.metric"),
+                                                                       data: { indicator_alert_target: "compareOutputSelect" } %>
+    </span>
+  </div>
+<% end %>

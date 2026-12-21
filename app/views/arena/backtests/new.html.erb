@@ -1,6 +1,6 @@
 <% set_seo(title: t("arena.backtests.new.title"), description: t("arena.backtests.new.intro"), noindex: true) %>
 
-<div class="container-narrow mt-6">
+<div class="container-narrow mt-6 arena-lab">
   <div class="mb-4">
     <%= link_to t("arena.backtests.back"), arena_backtests_path, class: "text-sm text-muted" %>
   </div>
@@ -18,14 +18,10 @@
     </div>
   <% end %>
 
+  <%= render "arena/backtests/templates", form: @form %>
+
   <%= form_with url: arena_backtests_path, method: :post, data: { controller: "arena-agent-form" } do |f| %>
     <%= render "arena/agents/strategy_fields", f: f, form: @form %>
-
-    <div class="mb-4">
-      <%= f.label :horizon, t("arena.backtests.form.horizon"), class: "form-label" %>
-      <%= f.select :horizon, @form.horizon_options, { selected: @form.selected_horizon }, class: "form-select" %>
-      <p class="text-xs text-muted mt-1"><%= t("arena.backtests.form.horizon_hint") %></p>
-    </div>
 
     <div class="grid grid-2 gap-4 mb-4">
       <div>
@@ -36,6 +32,12 @@
         <%= f.label :ends_on, t("arena.backtests.form.ends_on"), class: "form-label" %>
         <%= f.date_field :ends_on, value: @form.ends_on, max: @form.latest, class: "form-input" %>
       </div>
+    </div>
+
+    <div class="mb-4">
+      <%= f.label :horizon, t("arena.backtests.form.horizon"), class: "form-label" %>
+      <%= f.select :horizon, @form.horizon_options, { selected: @form.selected_horizon }, class: "form-select" %>
+      <p class="text-xs text-muted mt-1"><%= t("arena.backtests.form.horizon_hint") %></p>
     </div>
 
     <div class="mb-6">

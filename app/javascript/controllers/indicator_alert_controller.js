@@ -45,6 +45,7 @@ export default class extends Controller {
     this.savedComparePeriodValue = ""
     this.savedCompareOutputValue = ""
     this.#syncCompareKind()
+    this.#syncRightType()
   }
 
   rightTypeChanged() {
@@ -53,7 +54,8 @@ export default class extends Controller {
 
   #registry() {
     if (!this._registry) {
-      this._registry = JSON.parse(this.registryTarget.dataset.registry)
+      const source = this.hasRegistryTarget ? this.registryTarget : this.element.closest("[data-registry]")
+      this._registry = JSON.parse(source.dataset.registry)
     }
     return this._registry
   }
@@ -110,8 +112,11 @@ export default class extends Controller {
   }
 
   #syncRightType() {
-    const active = this.rightTypeRadioTargets.find(r => r.checked)?.value || "threshold"
+    // Forms without the radios pick a series by choosing something to compare with.
+    const active = this.hasRightTypeRadioTarget
+      ? this.rightTypeRadioTargets.find(r => r.checked)?.value || "threshold"
+      : this.compareKindSelectTarget.value ? "series" : "threshold"
     this.thresholdFieldTarget.hidden = active !== "threshold"
-    this.seriesFieldTarget.hidden    = active !== "series"
+    if (this.hasSeriesFieldTarget) this.seriesFieldTarget.hidden = active !== "series"
   }
 }

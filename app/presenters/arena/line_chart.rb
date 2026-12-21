@@ -5,6 +5,7 @@ module Arena
   # the set is checked for colour-blind separation on --paper-soft.
   module LineChart
     BENCHMARK_COLOR = "#5A5752" # --ink-muted
+    EVEN_SPLIT_COLOR = "#C27A12"
     AGENT_COLOR = Charts::OptionsBuilderService::EMERALD
     STRATEGY_COLORS = {
       "claude_opus" => "#0F7A4D", "claude_sonnet" => "#3572C6", "claude_haiku" => "#C27A12",
@@ -32,10 +33,14 @@ module Arena
       line(label, points, color: BENCHMARK_COLOR).merge(borderWidth: 1.5, borderDash: [6, 4])
     end
 
+    def even_split(label, points)
+      line(label, points, color: EVEN_SPLIT_COLOR).merge(borderWidth: 1.5)
+    end
+
     def options(format, y_axis: {})
       { responsive: true, maintainAspectRatio: false, locale: I18n.locale.to_s,
         interaction: { mode: "index", intersect: false },
-        scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8, maxRotation: 0 } },
+        scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8, maxRotation: 0, autoSkipPadding: 16 } },
                   y: { ticks: { format: format, maxTicksLimit: 6 } }.merge(y_axis) },
         plugins: { legend: { position: "bottom", labels: { usePointStyle: true, pointStyle: "line" } } } }
     end

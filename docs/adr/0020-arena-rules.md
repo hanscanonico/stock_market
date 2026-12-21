@@ -1,0 +1,49 @@
+# 0020 — A user's strategy is a rulebook, and its backtest shows what luck did
+
+- Status: Accepted
+- Date: 2026-12-21
+
+## Context
+
+Arena users could pick one of our strategies and tune one or two numbers. Nobody pays to tune
+someone else's strategy, and a backtest only answered "what if I had entered rounds that start
+again with fresh cash every week", which isn't how anyone invests.
+
+A backtest that lets people write rules also makes it easy to fool them. On production prices, the
+"50-day average above the 200-day" example turned $100,000 into $1.7M over ten years. Started five
+days later, the same rules gave $1.0M. The list of stocks is also today's list, so companies that
+went bust are missing from every past year.
+
+## Decision
+
+- **Rules are data.** `Arena::Rulebook` holds up to three buy rules, two sell rules, an asset
+  category and a ranking, in the agent's or backtest's `config`. Each `Arena::Rule` is the same
+  condition the alerts and the screener use (`ScreenerCriteria`), so an indicator behaves the same
+  everywhere. No code or formula is ever evaluated.
+- **One strategy class runs them all.** `Strategies::CustomRules` buys when every buy rule holds
+  and sells once any sell rule does. Without sell rules it sells when a buy rule stops being true.
+  An answer the data can't give never sells. The ranking only fills free slots, and slots
+  without a match stay in cash.
+- **Both engines answer the rules.** `StoredMarket#signals` and `Replay::Market#signals` ask the same
+  question of the same bars, and the parity spec covers them. Averages that never forget their first
+  bar (EMA, MACD, ADX) differ slightly, because the replay reads further back: `rule_spec` holds them
+  within 0.5%, and on random prices the two answered differently about one day in 1,500. A replay computes each side once over the bars it
+  has loaded, which is only right because no allowed indicator reads a later bar. `rule_spec` checks
+  every indicator for that. Indicators computed over the whole history are refused.
+- **A backtest is one long run by default** (`continuous`), told year by year. Rounds remain for
+  copying the live Arena.
+- **Two checks sit next to every result:**
+  - the **equal split**: the stake spread over every asset the strategy could have bought, again
+    each year, at no cost (`Replay::EvenSplit`). It has the same hindsight as the strategy, so
+    beating SPY but not the split means the list did the work;
+  - the **later starts**: the same rules begun 5, 10, 15 and 20 days later, as a range. They run
+    only for users' rules, in one long run of at least 250 days.
+
+## Consequences
+
+- Dead companies stay missing. The page says so, and the equal split measures part of the effect.
+- Ten years over 585 stocks take 30 to 60 seconds and about 800 MB, later starts included. The
+  strategy keeps each day's verdict, so the later starts only differ in what they hold.
+- The equal split is priced once a week and on the last day, so its line is coarser than the
+  others and no drawdown is shown for it.
+- Backtests run before this date have neither check, and their pages leave them out.

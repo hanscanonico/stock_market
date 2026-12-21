@@ -1,0 +1,70 @@
+# frozen_string_literal: true
+
+module Arena
+  module Strategies
+    # Trades a user's own rulebook. Held assets keep their place until a sell rule fires, so the ranking only
+    # decides which new matches fill the free slots.
+    class CustomRules < Base
+      RANK_ROWS = 21 # a month of trading days, plus the close it is measured from
+      # What the rules say on one day whoever holds what: matches best first, and the ids they would sell.
+      Verdict = Data.define(:market, :on, :matches, :sell_ids) do
+        def for?(market, on) = self.market.equal?(market) && self.on == on
+      end
+
+      def window_rows
+        [rulebook.rows_needed, RANK_ROWS].max
+      end
+
+      def bar_columns
+        %i[close volume open high low]
+      end
+
+      # A slot without a match stays in cash.
+      def cash_parts(free_slots:, **)
+        free_slots
+      end
+
+      def rank(universe, market:, on:, held_ids:)
+        verdict = verdict_on(universe, market: market, on: on)
+        kept = universe.select { |asset| held_ids.include?(asset.id) && verdict.sell_ids.exclude?(asset.id) }
+        kept + verdict.matches.reject { |asset| held_ids.include?(asset.id) }
+      end
+
+      private
+
+      def rulebook
+        @rulebook ||= Rulebook.build(@config)
+      end
+
+      # Kept for the day: a backtest's later starts ask again about the same one.
+      def verdict_on(universe, market:, on:)
+        return @verdict if @verdict&.for?(market, on)
+
+        states = market.signals(universe, rulebook.rules, on: on)
+        matches = universe.select { |asset| rulebook.buy.all? { |rule| states[[rule, asset]] == :holds } }
+        @verdict = Verdict.new(market: market, on: on, matches: by_strength(matches, market: market, on: on),
+                               sell_ids: universe.select { |asset| sell?(asset, states) }.to_set(&:id))
+      end
+
+      # An answer the data can't give never sells.
+      def sell?(asset, states)
+        return rulebook.sell.any? { |rule| states[[rule, asset]] == :holds } if rulebook.sell.any?
+
+        rulebook.buy.any? { |rule| states[[rule, asset]] == :does_not_hold }
+      end
+
+      def by_strength(assets, market:, on:)
+        return assets if assets.size < 2
+
+        windows = market.windows(assets, on: on, rows: RANK_ROWS)
+        direction = rulebook.rank_by == "weakest" ? 1 : -1
+        assets.sort_by { |asset| [direction * change(windows.fetch(asset)), asset.id] }
+      end
+
+      def change(bars)
+        first = bars.first.close
+        first.zero? ? 0 : (bars.last.close - first) / first
+      end
+    end
+  end
+end

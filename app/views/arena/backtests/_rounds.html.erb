@@ -1,4 +1,5 @@
-<h2 class="text-lg font-semibold mb-3" id="rounds"><%= t("arena.backtests.rounds.title") %></h2>
+<section id="rounds">
+<h2 class="text-lg font-semibold mb-3"><%= t("arena.backtests.rounds.title") %></h2>
 <div class="assets-table-container">
   <table class="assets-table">
     <thead>
@@ -32,3 +33,4 @@
   <%= render "shared/pagination", pagy: page.rounds_pagy, item_name: t("arena.backtests.rounds.items"),
                                   extra_params: {}, turbo_frame: nil %>
 <% end %>
+</section>
