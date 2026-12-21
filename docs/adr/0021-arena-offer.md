@@ -1,0 +1,38 @@
+# 0021 — The first Arena agent is free, and Pro sells more agents and trade emails
+
+- Status: Accepted
+- Date: 2026-12-22
+
+## Context
+
+Only Pro users could run an Arena agent, so nobody could try the thing they were asked to pay for.
+Backtests were open to every account with the same daily limit for all, and an account was needed
+even to look at the form. Nothing brought a user back after their agent was created.
+
+## Decision
+
+- **Visitors can write a strategy; an account runs it.** The backtest form is public and indexed. A
+  visitor who submits it is sent to sign up, and `Devise`'s stored location brings the same form back
+  filled in.
+- **The free plan runs one live agent and three backtests a day; Pro runs ten and twenty.** Users'
+  own rules are open to both plans. The numbers live in `Entitlement` (ADR 0014).
+- **Free agents are private.** Only Pro can put an agent on the public leaderboard, which is indexed
+  and shows the name its owner typed: free sign-ups have been scripted before.
+- **Pro users get an email when an agent trades.** `Arena::TradeEmailsJob` runs after the daily Arena
+  job and sends one email per user, with the trades and each agent's standing against the S&P 500.
+  No trades, no email. Each agent has its own switch.
+- **The stamp moves for everyone.** `arena_agents.trades_emailed_at` advances for free users and for
+  switched-off agents too, so upgrading or switching on never sends a backlog. Agents older than the
+  feature were stamped by its migration. The plan is checked at
+  send time, like the screener emails.
+- **The leaderboard invites, it doesn't gate.** It links to the backtest form for everyone and shows no
+  Pro prompt. Prompts appear at a limit: the second agent, the fourth backtest, the emails.
+
+## Consequences
+
+- A user who downgrades keeps their agents running, without emails, and can't add one.
+- Users are handled one at a time. If one fails between moving their stamps and queuing their email,
+  that email is lost rather than sent twice, and the others still go out.
+- A visitor's strategy waits in the session cookie, which fits about four rules. A longer one is not
+  kept, and the sign-up notice then doesn't promise it.
+- The emails report what a user's own rules did with fake money. They never suggest a trade.

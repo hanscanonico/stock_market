@@ -33,6 +33,7 @@ class Ability
     can :create_indicator_alert, :asset if Entitlement.alert_quota_left?(user)
     can :create_saved_screener, :asset if Entitlement.saved_screener_quota_left?(user)
     can :notify_saved_screener, :asset if Entitlement.notify_saved_screener?(user)
-    can :create, Arena::Agent if Entitlement.create_arena_agent?(user)
+    can :create, Arena::Agent if Entitlement.arena_agent_quota_left?(user)
+    can :publish, Arena::Agent if Entitlement.publish_arena_agent?(user)
   end
 end

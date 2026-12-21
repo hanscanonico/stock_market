@@ -51,6 +51,20 @@
   margin-bottom: var(--space-6);
 }
 
+.arena-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+
+.arena-offer > div {
+  flex: 1 1 24rem;
+  max-width: 46rem;
+}
+
 .arena-panel-title {
   font-family: var(--font-display);
   font-size: var(--font-size-xl);

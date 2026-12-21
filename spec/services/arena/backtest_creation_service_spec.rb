@@ -102,11 +102,11 @@ RSpec.describe Arena::BacktestCreationService do
 
   context "with the day's runs used up" do
     it "refuses another" do
-      create_list(:arena_backtest, Arena::Backtest::RUNS_PER_DAY, user: user, status: "succeeded")
+      create_list(:arena_backtest, Entitlement::FREE_DAILY_BACKTESTS, user: user, status: "succeeded")
 
       refused = described_class.call(user: user, params: params)
 
-      expect(refused.errors[:base]).to include(/at most 20 backtests in 24 hours/)
+      expect(refused.errors[:base]).to include(/at most 3 backtests in 24 hours/)
     end
   end
 

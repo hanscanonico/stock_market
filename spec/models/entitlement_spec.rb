@@ -157,17 +157,29 @@ RSpec.describe Entitlement do
     end
   end
 
-  describe ".create_arena_agent?" do
-    it "lets a pro user enter an agent" do
-      expect(described_class.create_arena_agent?(pro_user)).to be(true)
+  describe "the Arena quotas" do
+    it "gives a free user one live agent and three backtests a day" do
+      expect(described_class.arena_agent_limit(free_user)).to eq(1)
+      expect(described_class.daily_backtest_limit(free_user)).to eq(3)
     end
 
-    it "keeps a free user out" do
-      expect(described_class.create_arena_agent?(free_user)).to be(false)
+    it "gives a pro user ten live agents and twenty backtests a day" do
+      expect(described_class.arena_agent_limit(pro_user)).to eq(10)
+      expect(described_class.daily_backtest_limit(pro_user)).to eq(20)
     end
 
-    it "keeps a guest out" do
-      expect(described_class.create_arena_agent?(nil)).to be(false)
+    it "counts the agents a user already runs" do
+      owner = create(:user)
+      expect(described_class.arena_agent_quota_left?(owner)).to be(true)
+
+      create(:arena_agent, :private_agent, user: owner)
+      expect(described_class.arena_agent_quota_left?(owner)).to be(false)
+    end
+  end
+
+  it "emails trades to pro users, and lets only them publish an agent" do
+    %i[email_arena_trades? publish_arena_agent?].each do |rule|
+      expect([pro_user, free_user, nil].map { |user| described_class.public_send(rule, user) }).to eq([true, false, false])
     end
   end
 end

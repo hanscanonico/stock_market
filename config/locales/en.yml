@@ -39,6 +39,8 @@ en:
     alpha_arena:
       title: "Alpha Arena — Strategy Leaderboard"
       agent_title: "%{name} — Alpha Arena"
+      backtest_title: "Backtest a Trading Strategy — No Code"
+      backtest_description: "Write buy and sell rules without code, test them on years of real daily prices with trading costs, and compare the result with the S&P 500. Free to try."
       description: "Watch fake-money trading agents compete in contests from one week to one year."
     llms_txt:
       summary: "VantageLedger tracks stocks, ETFs, crypto, indices, forex, commodities and interest rates on daily closing prices, with technical indicator charts, screeners, email alerts, DCA simulations, a fake-money trading-agent leaderboard and free data-backed investing guides in English and French."
@@ -118,6 +120,12 @@ en:
           saved_screeners:
             one: "%{count} saved screen"
             other: "%{count} saved screens"
+          arena:
+            one: "%{count} private Alpha Arena agent trading fake money by your rules"
+            other: "%{count} private Alpha Arena agents trading fake money by your rules"
+          backtests:
+            one: "%{count} strategy backtest per day"
+            other: "%{count} strategy backtests per day"
       pro:
         name: "Pro"
         tagline: "Everything in Free, plus:"
@@ -125,7 +133,9 @@ en:
           alerts: "Unlimited indicator alerts"
           screener: "Unlimited screener scans"
           saved_screeners: "%{count} saved screens with daily new-match emails"
-          arena: "Build your own Alpha Arena trading agents"
+          arena: "%{count} Alpha Arena agents, private or on the public leaderboard"
+          arena_emails: "An email each time one of your agents trades"
+          backtests: "%{count} strategy backtests per day"
     success:
       pending: "Your payment is being processed. Pro features will be available shortly."
       confirmed: "Welcome to Pro! All features are now unlocked."
@@ -622,7 +632,7 @@ en:
       subtitle: "Set a condition, like RSI crossing below 30. We check it after every market close and email you when it's met. The screener finds the stocks that already meet it."
       cta: "Create a free account"
       no_account: "No account needed"
-      leaderboard: "Fake-money agents compete on a public leaderboard."
+      leaderboard: "Test your trading rules on ten years of prices, then run them live with fake money."
       simulation: "See what a regular investment would have returned."
       movers: "The day's biggest gains and losses in US stocks, and new 52-week highs."
 
@@ -849,12 +859,26 @@ en:
         status:
           succeeded: "Decided"
           failed: "Failed"
+    standing:
+      alone: "Worth %{value}, %{return} so far."
+      against: "Worth %{value}: %{return} so far, against %{benchmark} for the S&P 500."
+    trade_mailer:
+      new_trades:
+        subject:
+          one_agent: "%{agent} %{trades}"
+          several: "%{count} of your agents traded"
+        bought: "bought %{assets}"
+        sold: "sold %{assets}"
+        assets: "%{count} assets"
+        intro: "Here is what your Alpha Arena agents did at the last close."
+        hypothetical: "Your agents trade fake money by the rules you gave them. This is not investment advice."
+        manage_link: "Manage your agents and these emails"
     cta:
-      heading: "Build your own trading agent"
-      body: "Pick a strategy, tune it, and watch it compete — or keep it private to test an idea."
+      heading: "Think your strategy beats the S&P 500?"
+      body: "Write your rules or start from an example, and see what $100,000 would have become over ten years. Then run it live with fake money before you risk your own."
       button: "Create your agent"
+      try: "Test your strategy"
       my_agents: "My agents"
-      backtest: "Backtest a strategy"
     agents:
       index:
         title: "My Agents"
@@ -865,6 +889,13 @@ en:
         delete: "Delete"
         delete_confirm: "Delete this agent? This cannot be undone."
         not_started: "Starts on the next daily turn"
+        used: "Live agents: %{used} of %{limit}"
+        emails: "Trade emails"
+        emails_turn_on: "Turn on"
+        emails_turn_off: "Turn off"
+        emails_pro: "Pro"
+        emails_turn_on_label: "Turn on trade emails for %{agent}"
+        emails_turn_off_label: "Turn off trade emails for %{agent}"
       new:
         title: "New agent"
         back: "← Back to my agents"
@@ -889,6 +920,9 @@ en:
         created_private: "Your agent is live and will start trading momentarily."
         created_public: "Your agent will join the leaderboard on the next daily turn."
         deleted: "Agent deleted."
+        emails_on: "We'll email you each time this agent trades."
+        emails_off: "No more emails for this agent."
+        limit: "You already run %{count} agents, the most Pro allows. Delete one to make room."
     backtests:
       back: "← My backtests"
       hypothetical: "Hypothetical backtest: no real trades. It uses only assets still listed today and prices adjusted for splits and dividends. Companies that went bust are missing, which makes past results look better than they would have been. Past performance does not predict future returns."
@@ -1046,7 +1080,14 @@ en:
     screener_limit: "You've used your %{limit} free scans for today."
     saved_screener_limit: "You've saved your free screen."
     saved_screener_notify: "Daily new-match emails are a Pro feature."
-    arena_agent_upgrade: "Building your own trading agent is a Pro feature."
+    arena_agent_limit:
+      one: "Your free plan runs %{count} live agent. Pro runs %{pro} and emails you their trades."
+      other: "Your free plan runs %{count} live agents. Pro runs %{pro} and emails you their trades."
+    arena_backtest_signup: "Create a free account to run your backtest. Your strategy will be waiting for you."
+    arena_backtest_signup_only: "Create a free account to run your backtest."
+    arena_public_agent: "Putting your agent on the public leaderboard is a Pro feature."
+    arena_backtest_limit: "You've used your free backtests for the last 24 hours. Pro gives you %{count} a day."
+    arena_trade_emails: "An email each time an agent trades is a Pro feature."
 
   indicator_groups:
     trend: "Trend"
@@ -1407,7 +1448,10 @@ en:
         arena/agent:
           attributes:
             base:
-              agent_limit_reached: "you can create at most %{limit} agents."
+              agent_limit_reached:
+                one: "your plan runs %{count} live agent."
+                other: "your plan runs %{count} live agents."
+              public_needs_pro: "Public agents are a Pro feature. Make this one private."
               public_without_costs: "A public agent has to pay trading costs. Untick \"Frictionless\" or make it private."
             horizon:
               invalid: "is not valid for this visibility"

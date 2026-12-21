@@ -26,6 +26,7 @@ module Sitemaps
         add_localized_urls(builder, "/movers", priority: "0.8", changefreq: "daily",
                                                lastmod: Assets::MoversService.call.session_date)
         add_localized_urls(builder, "/investment_simulations", priority: "0.7", changefreq: "weekly")
+        add_localized_urls(builder, "/alpha-arena/backtests/new", priority: "0.7", changefreq: "weekly")
         add_localized_urls(builder, "/screeners", priority: "0.7", changefreq: "weekly")
         add_url(builder, "#{SITE_URL}/about", priority: "0.3", changefreq: "yearly")
         add_localized_urls(builder, "/support", priority: "0.3", changefreq: "yearly")

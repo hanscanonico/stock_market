@@ -24,10 +24,10 @@ places, and each quota in two (STO-20).
   default, else the first period), so adding an indicator looks the same. The registry contract holds
   every period-taking indicator to a default from its own list.
 - **`Entitlement` (`app/models/entitlement.rb`) states every plan rule once**: the quotas as numbers
-  (nil means unlimited) and the yes/no rules (screener notify, entering an Arena agent). It is a plain
+  (nil means unlimited) and the yes/no rules (screener notify, Arena trade emails, public Arena agents). It is a plain
   module that takes a user, so models and jobs read it without building a CanCan `Ability`.
 - **`Ability` turns the rules into abilities** (`create_indicator_alert`, `create_saved_screener`,
-  `notify_saved_screener`, `create Arena::Agent`) for controllers and views. Views and the pricing page read
+  `notify_saved_screener`, `create` and `publish Arena::Agent`) for controllers and views. Views and the pricing page read
   quota numbers from `Entitlement`. `ability_spec` is the guest/free/pro matrix.
 
 ## Consequences

@@ -34,9 +34,13 @@ Rails.application.routes.draw do
     end
   end
   resources :saved_screeners, only: %i[index create update destroy]
+  # Before the backtests, whose :token would take "new".
+  scope "(:locale)", locale: /fr/ do
+    get "alpha-arena/backtests/new", to: "arena/backtests#new", as: :new_arena_backtest
+  end
   namespace :arena, path: "alpha-arena" do
-    resources :agents, only: %i[index new create destroy]
-    resources :backtests, only: %i[index new create show], param: :token do
+    resources :agents, only: %i[index new create update destroy]
+    resources :backtests, only: %i[index create show], param: :token do
       resources :rounds, only: :show, param: :position, controller: "backtest_rounds"
     end
   end

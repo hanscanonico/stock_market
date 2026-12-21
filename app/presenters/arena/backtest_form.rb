@@ -14,6 +14,7 @@ module Arena
 
     def initialize(params:, viewer:, backtest:)
       @params = params
+      @viewer = viewer
       @backtest = backtest || Arena::Backtest.new
       @latest = Asset.newest_price_date || Date.current
       @prefill = prefill_agent(params[:agent], viewer)
@@ -25,6 +26,12 @@ module Arena
     def errors
       @backtest.errors.full_messages
     end
+
+    def upgrade_for_more?
+      @viewer&.free? && @backtest.errors.of_kind?(:base, :daily_limit)
+    end
+
+    def pro_daily_limit = Entitlement::PRO_DAILY_BACKTESTS
 
     def templates
       RuleTemplate.all

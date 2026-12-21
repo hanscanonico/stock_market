@@ -6,10 +6,14 @@ RSpec.describe "Arena::Backtests" do
   let(:user) { create(:user) }
 
   describe "GET /alpha-arena/backtests/new" do
-    it "redirects a guest to sign in" do
-      get new_arena_backtest_path
+    it "lets a guest write a strategy, in either language and from a search engine" do
+      ["/alpha-arena/backtests/new", "/fr/alpha-arena/backtests/new"].each do |path|
+        get path, params: { template: "breakout" }
 
-      expect(response).to redirect_to(new_user_session_path)
+        expect(response).to have_http_status(:ok)
+        expect(response.parsed_body.at_css("link[rel=canonical]")["href"]).to end_with(path)
+        expect(response.body).not_to include('content="noindex')
+      end
     end
 
     it "renders the form for a signed-in user, free plan included" do
@@ -32,6 +36,69 @@ RSpec.describe "Arena::Backtests" do
     end
   end
 
+  describe "POST /alpha-arena/backtests" do
+    let(:written) do
+      { strategy_key: "custom_rules", horizon: "continuous", starts_on: "2025-03-03",
+        config: { top_n: "4", category: "crypto", buy: { "0" => { indicator_kind: "rsi", period: "14", output: "value",
+                                                                  comparator: "is_below", threshold: "31" } } } }
+    end
+
+    it "asks a guest to sign up, and brings their strategy back once they are in" do
+      expect { post arena_backtests_path, params: written }.not_to change(Arena::Backtest, :count)
+      expect(response).to redirect_to(new_user_registration_path)
+
+      post user_session_path, params: { user: { email: user.email, password: user.password } }
+      follow_redirect!
+
+      expect(request.path).to eq(new_arena_backtest_path)
+      expect(response.parsed_body.at_css("input[name='config[buy][0][threshold]']")["value"]).to eq("31")
+    end
+
+    context "with the form as a browser sends it" do
+      def submitted(form)
+        fields = form.css("input[name], select[name]").reject { |field| field["type"] == "checkbox" }
+        fields.to_h do |field|
+          chosen = field.css("option[selected]").first || field.css("option").first
+          [field["name"], field.name == "select" ? chosen&.[]("value").to_s : field["value"].to_s]
+        end
+      end
+
+      Arena::RuleTemplate.all.map(&:key).each do |key|
+        it "keeps the #{key} example through signing up" do
+          get new_arena_backtest_path(template: key)
+          sent = submitted(response.parsed_body.at_css("form[action='#{arena_backtests_path}']"))
+          post arena_backtests_path, params: Rack::Utils.parse_nested_query(Rack::Utils.build_query(sent))
+          expect(flash[:notice]).to eq(I18n.t("gates.arena_backtest_signup"))
+
+          post user_session_path, params: { user: { email: user.email, password: user.password } }
+          follow_redirect!
+
+          expect(submitted(response.parsed_body.at_css("form[action='#{arena_backtests_path}']"))).to eq(sent)
+        end
+      end
+
+      it "doesn't promise to keep a strategy too long for the session" do
+        rule = { indicator_kind: "bollinger_bands", period: "20", output: "percent_b", comparator: "crosses_above",
+                 compare_kind: "bollinger_bands", compare_period: "20", compare_output: "bandwidth" }
+        rows = Array.new(3) { |index| [index.to_s, rule] }.to_h
+        post arena_backtests_path, params: written.merge(config: { top_n: "4", buy: rows, sell: rows })
+
+        expect(response).to redirect_to(new_user_registration_path)
+        expect(flash[:notice]).to eq(I18n.t("gates.arena_backtest_signup_only"))
+      end
+    end
+
+    it "offers more runs a day to a free user who used theirs up" do
+      seed_asset_values(create(:stock), (Date.new(2023, 1, 2)..Date.new(2025, 4, 30)).select(&:on_weekday?))
+      create_list(:arena_backtest, Entitlement::FREE_DAILY_BACKTESTS, :succeeded, user: user)
+      sign_in user
+      post arena_backtests_path, params: written.deep_merge(config: { top_n: "1", category: "stock" })
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.parsed_body.at_css(".gate-notice a")["href"]).to eq(new_subscription_path)
+    end
+  end
+
   describe "GET /alpha-arena/backtests/:token" do
     let(:user) { create(:user, :pro) }
     let(:backtest) { create(:arena_backtest, :succeeded, user: user) }
@@ -50,6 +117,22 @@ RSpec.describe "Arena::Backtests" do
       sign_in user
       get arena_backtest_path(backtest)
       expect(response.body).to include(I18n.t("arena.backtests.show.enter_arena"))
+    end
+
+    it "sends an owner who can't run another agent to the pricing page" do
+      free = create(:user)
+      create(:arena_agent, :private_agent, user: free)
+      sign_in free
+      get arena_backtest_path(create(:arena_backtest, :succeeded, user: free))
+
+      link = response.parsed_body.css("a").find { |a| a.text.include?(I18n.t("arena.backtests.show.enter_arena")) }
+      expect(link["href"]).to eq(new_subscription_path)
+    end
+
+    it "invites anyone else to test their own strategy" do
+      get arena_backtest_path(backtest)
+
+      expect(response.parsed_body.at_css(".arena-offer a")["href"]).to eq(new_arena_backtest_path)
     end
 
     context "with the owner's own rules" do

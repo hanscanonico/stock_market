@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 module Arena
-  # Any signed-in user sees the index (free users get an upsell); creation is Pro-only.
   class AgentsController < ApplicationController
     before_action :authenticate_user!
     before_action :require_agent_creation, only: %i[new create]
@@ -26,6 +25,13 @@ module Arena
       end
     end
 
+    def update
+      agent = current_user.arena_agents.find_by!(slug: params.expect(:id))
+      wanted = ActiveModel::Type::Boolean.new.cast(params.expect(agent: [:email_trades])[:email_trades]) || false
+      agent.update_columns(email_trades: wanted) # an old config the registry no longer accepts must not block this
+      redirect_to arena_agents_path, notice: t("arena.agents.flash.#{wanted ? 'emails_on' : 'emails_off'}")
+    end
+
     def destroy
       agent = current_user.arena_agents.find_by!(slug: params.expect(:id))
       agent.destroy!
@@ -37,7 +43,10 @@ module Arena
     def require_agent_creation
       return if can?(:create, Arena::Agent)
 
-      redirect_to new_subscription_path, alert: t("gates.arena_agent_upgrade")
+      limit = Entitlement.arena_agent_limit(current_user)
+      return redirect_to arena_agents_path, alert: t("arena.agents.flash.limit", count: limit) if current_user.pro?
+
+      redirect_to new_subscription_path, alert: t("gates.arena_agent_limit", count: limit, pro: Entitlement::PRO_ARENA_AGENTS)
     end
 
     def form_params

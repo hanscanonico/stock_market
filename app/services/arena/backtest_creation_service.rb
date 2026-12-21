@@ -76,8 +76,8 @@ module Arena
     def within_limits?(backtest)
       if @user.arena_backtests.in_progress.exists?
         backtest.errors.add(:base, :run_in_progress)
-      elsif @user.arena_backtests.created_since(24.hours.ago).count >= Backtest::RUNS_PER_DAY
-        backtest.errors.add(:base, :daily_limit, count: Backtest::RUNS_PER_DAY)
+      elsif @user.arena_backtests.created_since(24.hours.ago).count >= Entitlement.daily_backtest_limit(@user)
+        backtest.errors.add(:base, :daily_limit, count: Entitlement.daily_backtest_limit(@user))
       end
       backtest.errors.empty?
     end

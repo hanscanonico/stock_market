@@ -23,10 +23,6 @@ module Arena
       @ability.can?(:create, Arena::Agent)
     end
 
-    def can_backtest?
-      @ability.can?(:create, Arena::Backtest)
-    end
-
     def show_my_agents?
       return false unless @viewer
 

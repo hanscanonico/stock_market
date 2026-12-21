@@ -6,6 +6,10 @@ module Entitlement
   FREE_SAVED_SCREENERS = 1
   PRO_SAVED_SCREENERS = 10
   FREE_DAILY_SCREENER_SCANS = 5
+  FREE_ARENA_AGENTS = 1
+  PRO_ARENA_AGENTS = 10
+  FREE_DAILY_BACKTESTS = 3
+  PRO_DAILY_BACKTESTS = 20
   GUEST_DAILY_SIMULATIONS = 5
   GUEST_SIMULATION_QUICK_SELECT_SPAN = 1.year
 
@@ -41,7 +45,21 @@ module Entitlement
 
   def notify_saved_screener?(user) = pro?(user)
 
-  def create_arena_agent?(user) = pro?(user)
+  def arena_agent_limit(user)
+    pro?(user) ? PRO_ARENA_AGENTS : FREE_ARENA_AGENTS
+  end
+
+  def arena_agent_quota_left?(user)
+    within_limit?(arena_agent_limit(user), user.arena_agents.count)
+  end
+
+  def daily_backtest_limit(user)
+    pro?(user) ? PRO_DAILY_BACKTESTS : FREE_DAILY_BACKTESTS
+  end
+
+  def email_arena_trades?(user) = pro?(user)
+
+  def publish_arena_agent?(user) = pro?(user)
 
   def within_limit?(limit, used)
     limit.nil? || used < limit

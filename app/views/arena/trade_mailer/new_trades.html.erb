@@ -1,0 +1,24 @@
+<p><%= t("arena.trade_mailer.new_trades.intro") %></p>
+
+<% @email.agents.each do |section| %>
+  <h3 style="margin-top: 24px; margin-bottom: 4px;"><%= link_to section.agent.name, alpha_arena_agent_url(section.agent.slug) %></h3>
+  <p style="margin-top: 0; color: #5A5752; font-size: 14px;"><%= arena_standing(section) %></p>
+
+  <table style="border-collapse: collapse; width: 100%;">
+    <tbody>
+      <% (section.sells + section.buys).each do |trade| %>
+        <tr>
+          <td style="padding: 8px; border-bottom: 1px solid #eee;"><%= t("arena.agent.#{trade.side}") %></td>
+          <td style="padding: 8px; border-bottom: 1px solid #eee;">
+            <%= link_to "#{trade.asset.symbol} — #{trade.asset.processed_name}", instrument_url(symbol: trade.asset.symbol) %>
+          </td>
+          <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: right;"><%= format_asset_price(trade.price, trade.asset.currency_or_usd) %></td>
+          <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: right;"><%= arena_money(trade.cash_delta.abs) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% end %>
+
+<p style="margin-top: 24px; color: #5A5752; font-size: 14px;"><%= t("arena.trade_mailer.new_trades.hypothetical") %></p>
+<p><%= link_to t("arena.trade_mailer.new_trades.manage_link"), arena_agents_url %></p>

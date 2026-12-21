@@ -2,15 +2,18 @@
 
 <div class="container mt-6">
   <div class="flex flex-between items-center mb-6">
-    <h1 class="text-2xl font-bold"><%= t("arena.agents.index.title") %></h1>
-    <% if can?(:create, Arena::Agent) %>
+    <div>
+      <h1 class="text-2xl font-bold"><%= t("arena.agents.index.title") %></h1>
+      <p class="text-sm text-muted"><%= t("arena.agents.index.used", used: @page.agents.size, limit: @page.limit) %></p>
+    </div>
+    <% unless @page.full? %>
       <%= link_to t("arena.agents.index.new"), new_arena_agent_path, class: "btn btn-primary btn-sm" %>
     <% end %>
   </div>
 
-  <% unless can?(:create, Arena::Agent) %>
+  <% if @page.upgrade? %>
     <div class="mb-6">
-      <%= render "shared/gate_notice", type: :upgrade, message: t("gates.arena_agent_upgrade") %>
+      <%= render "shared/gate_notice", type: :upgrade, message: t("gates.arena_agent_limit", count: @page.limit, pro: @page.pro_limit) %>
     </div>
   <% end %>
 
@@ -25,6 +28,7 @@
             <th><%= t("arena.agents.index.visibility_public") %>/<%= t("arena.agents.index.visibility_private") %></th>
             <th class="text-right"><%= t("arena.table.return") %></th>
             <th class="text-right"><%= t("arena.table.portfolio_value") %></th>
+            <th><%= t("arena.agents.index.emails") %></th>
             <th></th>
           </tr>
         </thead>

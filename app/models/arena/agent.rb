@@ -8,7 +8,6 @@ module Arena
     HORIZONS = %w[week two_weeks three_weeks month two_months year].freeze # competitive (leaderboard) horizons
     CONTINUOUS = "continuous" # private sandbox mode (no settlement)
     ALL_HORIZONS = (HORIZONS + [CONTINUOUS]).freeze
-    AGENT_LIMIT = 10
 
     belongs_to :user, optional: true
     has_many :rounds, class_name: "Arena::Round", foreign_key: :arena_agent_id,
@@ -28,6 +27,7 @@ module Arena
     validate :public_agents_pay_costs, if: :public?
     validate :strategy_selectable_by_user, if: :user_id?
     validate :within_agent_limit, on: :create, if: :user_id?
+    validate :plan_lists_agents, on: :create, if: -> { user_id? && public? }
 
     before_validation :assign_slug, on: :create, if: -> { slug.blank? && name.present? }
 
@@ -112,11 +112,15 @@ module Arena
       errors.add(:strategy_key, :inclusion)
     end
 
+    def plan_lists_agents
+      errors.add(:base, :public_needs_pro) unless Entitlement.publish_arena_agent?(user)
+    end
+
     def within_agent_limit
       return if user.nil?
-      return if user.arena_agents.count < AGENT_LIMIT
+      return if Entitlement.arena_agent_quota_left?(user)
 
-      errors.add(:base, :agent_limit_reached, limit: AGENT_LIMIT)
+      errors.add(:base, :agent_limit_reached, count: Entitlement.arena_agent_limit(user))
     end
   end
 end

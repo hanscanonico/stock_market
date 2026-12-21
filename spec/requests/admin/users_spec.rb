@@ -78,7 +78,8 @@ RSpec.describe "Admin::Users" do
 
       it "leaves the Arena leaderboard and a rival's past rounds rendering" do
         rival = create(:arena_agent, name: "House Rival", slug: "house-rival")
-        mine = create(:arena_agent, :owned, user: target, name: "Deleted Contender")
+        target.update!(plan: "pro")
+        mine = create(:arena_agent, user: target, name: "Deleted Contender")
         create(:arena_round, :settled, agent: mine, started_on: 2.days.ago, ends_on: 2.days.ago, rank: 1)
         create(:arena_round, :settled, agent: rival, started_on: 2.days.ago, ends_on: 2.days.ago, rank: 2)
         create(:arena_round, agent: rival)

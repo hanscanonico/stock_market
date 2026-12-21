@@ -9,16 +9,15 @@ module Arena
 
     # Public agents are visible to everyone; private agents only to their owner. +paginate+ is the controller's
     # pagy, returning [pagy, records].
-    def self.build(slug:, viewer: nil, ability: Ability.new(viewer), paginate: FIRST_PAGE)
+    def self.build(slug:, viewer: nil, paginate: FIRST_PAGE)
       agent = Arena::Agent.active
                           .where("arena_agents.public = TRUE OR arena_agents.user_id = ?", viewer&.id)
                           .find_by!(slug: slug)
-      new(agent: agent, ability: ability, paginate: paginate)
+      new(agent: agent, paginate: paginate)
     end
 
-    def initialize(agent:, ability: Ability.new(nil), paginate: FIRST_PAGE)
+    def initialize(agent:, paginate: FIRST_PAGE)
       @agent = agent
-      @ability = ability
       @round  = agent.current_round
       @latest = Asset.newest_price_date
       @paginate = paginate
@@ -104,7 +103,7 @@ module Arena
     end
 
     def can_backtest?
-      Arena::StrategyRegistry.replayable?(@agent.strategy_key) && @ability.can?(:create, Arena::Backtest)
+      Arena::StrategyRegistry.replayable?(@agent.strategy_key)
     end
 
     def decision_log?
