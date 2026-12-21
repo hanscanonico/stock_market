@@ -62,10 +62,10 @@ module Assets
       }
     end
 
-    def daily_return
-      return nil if open.zero?
+    def change_percent_since(prior)
+      return if prior.nil? || prior.close.zero?
 
-      ((close - open) / open * 100).round(2)
+      ((close - prior.close) / prior.close * 100).round(2)
     end
 
     def price_change

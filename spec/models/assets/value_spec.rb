@@ -250,19 +250,19 @@ RSpec.describe Assets::Value do
     end
   end
 
-  describe "#daily_return" do
-    let(:stock_value) { build(:stock_value, open: 100.0, close: 105.0) }
+  describe "#change_percent_since" do
+    let(:stock_value) { build(:stock_value, open: 110.0, close: 105.0) }
 
-    it "calculates the daily return percentage" do
-      expect(stock_value.daily_return).to eq(5.0)
+    it "compares the close with the previous close, not with the day's open" do
+      expect(stock_value.change_percent_since(build(:stock_value, close: 100.0))).to eq(5.0)
     end
 
-    context "when open is zero" do
-      let(:stock_value) { build(:stock_value, open: 0, close: 105.0) }
+    it "is nil without a previous bar" do
+      expect(stock_value.change_percent_since(nil)).to be_nil
+    end
 
-      it "returns nil" do
-        expect(stock_value.daily_return).to be_nil
-      end
+    it "is nil after a close of zero" do
+      expect(stock_value.change_percent_since(build(:stock_value, close: 0))).to be_nil
     end
   end
 

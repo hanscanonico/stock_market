@@ -55,11 +55,11 @@ class Asset < ApplicationRecord
   end
 
   def refresh_price_cache!
-    latest = asset_values.order(date: :desc).first
+    latest, prior = asset_values.recent.first(2)
     update(
       current_price: latest&.close,
       current_price_date: latest&.date,
-      daily_change_percent: latest&.daily_return
+      daily_change_percent: latest&.change_percent_since(prior)
     )
   end
 

@@ -6,7 +6,10 @@ RSpec.describe "Assets" do
   describe "GET /instruments/:symbol" do
     let(:asset) { create(:stock, symbol: "EA", name: "Electronic Arts Inc.") }
 
-    before { create(:stock_value, asset: asset, date: Date.new(2026, 8, 10), open: 200.0, close: 209.7) }
+    before do
+      create(:stock_value, asset: asset, date: Date.new(2026, 8, 7), close: 200.0)
+      create(:stock_value, asset: asset, date: Date.new(2026, 8, 10), open: 205.0, close: 209.7)
+    end
 
     it "dates the daily change by its session rather than calling it the past 24 hours" do
       get "/instruments/EA"

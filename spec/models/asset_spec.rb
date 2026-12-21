@@ -142,8 +142,8 @@ RSpec.describe Asset do
         expect(stock.reload.current_price_date).to eq(latest_value.date)
       end
 
-      it "sets daily_change_percent to the latest daily_return" do
-        expect(stock.reload.daily_change_percent).to eq(latest_value.daily_return)
+      it "sets daily_change_percent to the change since the previous close" do
+        expect(stock.reload.daily_change_percent).to eq(15.79)
       end
     end
   end

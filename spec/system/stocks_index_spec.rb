@@ -35,7 +35,8 @@ RSpec.describe "Stocks Index" do
 
     it "displays price and daily change" do
       stock = create(:stock, symbol: "AAPL", name: "Apple Inc.")
-      create(:stock_value, asset: stock, date: Date.current, open: 150.0, close: 155.0)
+      create(:stock_value, asset: stock, date: Date.current - 1, close: 150.0)
+      create(:stock_value, asset: stock, date: Date.current, open: 156.0, close: 155.0)
 
       visit instruments_path
 
@@ -45,7 +46,8 @@ RSpec.describe "Stocks Index" do
 
     it "displays negative daily change in red" do
       stock = create(:stock, symbol: "AAPL", name: "Apple Inc.")
-      create(:stock_value, asset: stock, date: Date.current, open: 150.0, close: 145.0)
+      create(:stock_value, asset: stock, date: Date.current - 1, close: 150.0)
+      create(:stock_value, asset: stock, date: Date.current, open: 144.0, close: 145.0)
 
       visit instruments_path
 
