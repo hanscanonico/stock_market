@@ -126,5 +126,57 @@ RSpec.describe "Indicator picker" do
       visit instrument_path(stock2.symbol)
       expect(page).to have_no_css(".rsi-pane:not([hidden])")
     end
+
+    context "with SMA and EMA overlays on the price chart" do
+      before do
+        seed_asset_values(stock, (4..60).map { |n| n.days.ago.to_date }) { |_date, i| { close: 100.0 + i } }
+        user.chart_preferences.create!(
+          asset_id: stock.id,
+          enabled_indicators: [
+            { "kind" => "sma", "position" => 0, "params" => { "periods" => [20] } },
+            { "kind" => "ema", "position" => 1, "params" => { "periods" => [20] } }
+          ]
+        )
+        visit instrument_path(stock.symbol)
+      end
+
+      it "takes a removed overlay's lines off the chart and keeps the others", :aggregate_failures do
+        expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20", "EMA 20")
+
+        find(".sma-controls .indicator-controls-remove-btn").click
+
+        expect(page).to have_no_css(".sma-controls")
+        expect(page).to draw_price_chart_datasets("Apple Inc.", "EMA 20")
+      end
+
+      it "draws exactly the chosen periods after a period change", :aggregate_failures do
+        expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20", "EMA 20")
+
+        within(".sma-controls") { check("sma_periods[]", option: "50", allow_label_click: true) }
+        expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20", "SMA 50", "EMA 20")
+
+        within(".sma-controls") { uncheck("sma_periods[]", option: "20", allow_label_click: true) }
+        expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 50", "EMA 20")
+      end
+    end
+
+    context "with Pivot Points on an asset whose name starts with PP" do
+      let(:ppg) { create(:stock, symbol: "PPG", name: "PPG Industries Inc.", currency: "USD") }
+
+      before do
+        seed_asset_values(ppg, (1..30).map { |n| n.days.ago.to_date }) { |_date, i| { close: 100.0 + i } }
+        user.chart_preferences.create!(
+          asset_id: ppg.id, enabled_indicators: [{ "kind" => "pivot_points", "position" => 0, "params" => {} }]
+        )
+      end
+
+      it "keeps the price line beside the pivot lines" do
+        visit instrument_path(ppg.symbol)
+
+        expect(page).to draw_price_chart_datasets(
+          "PPG Industries Inc.", "PP P", "PP R1", "PP R2", "PP R3", "PP S1", "PP S2", "PP S3"
+        )
+      end
+    end
   end
 end

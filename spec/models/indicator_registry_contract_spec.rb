@@ -133,14 +133,6 @@ RSpec.describe "Indicator registry contract" do
     end
   end
 
-  overlays = IndicatorConfig::REGISTRY.values.reject(&:paned?)
-
-  it "gives no overlay an abbr that begins another overlay's, since the price chart removes overlays by prefix" do
-    clashes = overlays.map(&:abbr).permutation(2).select { |abbr, other| other.start_with?(abbr) }
-
-    expect(clashes).to be_empty
-  end
-
   IndicatorConfig::REGISTRY.each_value do |config|
     describe config.kind.to_s do
       it "returns exactly its declared outputs, aligned with the asset values" do

@@ -11,8 +11,7 @@ export default class extends Controller {
     options: Object
   }
 
-  pendingDatasets = []
-  #pendingIndicatorDatasets = new Map()
+  #overlays = new Map()
   #dataRequest = null
 
   async connect() {
@@ -37,9 +36,9 @@ export default class extends Controller {
     } catch {
       console.warn("stock-chart: zoom plugin failed to load; pan/zoom disabled")
     }
-    if (!this.element.isConnected) return
+    if (request.signal.aborted || !this.element.isConnected) return
     this.createChart(data)
-    this.#flushPendingDatasets()
+    this.#drawOverlays()
     if (this.hasStatusTarget) this.statusTarget.hidden = true
     window.dispatchEvent(new CustomEvent("price-chart:ready"))
   }
@@ -103,42 +102,21 @@ export default class extends Controller {
     }
   }
 
-  addDatasets(datasets) {
-    if (!this.chart) {
-      this.pendingDatasets.push(...datasets)
-      return
-    }
-    datasets.forEach(dataset => {
-      const i = this.chart.data.datasets.findIndex(d => d.label === dataset.label)
-      if (i !== -1) {
-        this.chart.data.datasets[i] = dataset
-      } else {
-        this.chart.data.datasets.push(dataset)
-      }
-    })
+  replaceIndicatorDatasets(kind, datasets) {
+    this.#overlays.set(kind, datasets.map(dataset => ({ ...dataset, overlay: kind })))
+    this.#drawOverlays()
+  }
+
+  removeIndicatorDatasets(kind) {
+    this.#overlays.delete(kind)
+    this.#drawOverlays()
+  }
+
+  #drawOverlays() {
+    if (!this.chart) return
+    const series = this.chart.data.datasets.filter(d => !d.overlay)
+    this.chart.data.datasets = [...series, ...[...this.#overlays.values()].flat()]
     this.chart.update()
-  }
-
-  #flushPendingDatasets() {
-    this.#pendingIndicatorDatasets.forEach((datasets, prefix) => this.replaceIndicatorDatasets(prefix, datasets))
-    this.#pendingIndicatorDatasets.clear()
-    if (this.pendingDatasets.length === 0) return
-    this.addDatasets(this.pendingDatasets)
-    this.pendingDatasets = []
-  }
-
-  replaceIndicatorDatasets(prefix, datasets) {
-    if (!this.chart) {
-      this.#pendingIndicatorDatasets.set(prefix, datasets)
-      return
-    }
-    this.chart.data.datasets = this.chart.data.datasets.filter(d => !d.label?.startsWith(prefix))
-    datasets.forEach(d => this.chart.data.datasets.push(d))
-    this.chart.update()
-  }
-
-  replaceSmaDatasets(datasets) {
-    this.replaceIndicatorDatasets('SMA', datasets)
   }
 
   resetZoom() {
@@ -150,8 +128,7 @@ export default class extends Controller {
 
   disconnect() {
     this.#dataRequest?.abort()
-    if (this.chart) {
-      this.chart.destroy()
-    }
+    this.chart?.destroy()
+    this.chart = null
   }
 }
