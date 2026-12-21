@@ -55,6 +55,10 @@ ticker: `SB` "Sugar" was Safe Bulkers, `CL` "Crude Oil" was Colgate-Palmolive.
   over 31 days, among bars stored in the last day and dated in the last 10 days,
   and on configured symbols with no bar for 10 days (`Asset::STALE_AFTER_DAYS`).
   History already stored is audited with the read-only queries in STO-98.
+- **Misfiled bars** (added 2026-12-21). The source sometimes files another instrument's bars under a
+  symbol, such as an older coin with the same ticker. `config/symbols/misfiled_bars.yml` lists those days and the
+  sync never stores them. A holding carried across one of these jumps gained up to a million times its value in
+  an Arena backtest.
 - **Successors.** `config/symbols/successors.yml` maps a symbol Yahoo stopped
   quoting to the one it quotes the same instrument under; old URLs redirect.
 

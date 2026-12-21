@@ -1,0 +1,14 @@
+# Bars the price source files under a symbol but that aren't its own, so the sync never stores them.
+# After adding a row here, delete the stored bars in a migration: a sync only replaces days the source still gives.
+---
+# An older coin that used the same ticker.
+COMP5692-USD: { through: 2019-06-22 }
+OP-USD: { through: 2022-10-05 }
+SUI20947-USD: { through: 2023-05-02 }
+TIA-USD: { through: 2025-03-08 }
+# Priced in LEND, of which 100 became one AAVE.
+AAVE-USD: { through: 2020-10-02 }
+# Before its 1993 reorganization, at a 27th of the next day's price.
+NVR: { through: 1993-09-30 }
+# About a hundred times the bars on either side.
+ATO.PA: { from: 2024-11-12, through: 2024-12-05 }
