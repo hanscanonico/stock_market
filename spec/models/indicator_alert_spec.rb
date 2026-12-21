@@ -186,6 +186,22 @@ RSpec.describe IndicatorAlert do
       expect(alert.last_value).to eq(72.5)
     end
 
+    context "with a value too large for the column" do
+      it "fires and stores no value" do
+        alert = create(:indicator_alert, user: user, asset: asset)
+        expect(alert.claim_trigger!(answer(-4e13))).to be(true)
+        expect(alert.reload).to have_attributes(last_triggered_at: be_present, last_value: nil)
+      end
+    end
+
+    context "with an infinite value" do
+      it "fires and stores no value" do
+        alert = create(:indicator_alert, user: user, asset: asset)
+        expect(alert.claim_trigger!(answer(Float::INFINITY))).to be(true)
+        expect(alert.reload.last_value).to be_nil
+      end
+    end
+
     it "keeps a repeating alert active" do
       alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
       alert.claim_trigger!(answer(72.5))

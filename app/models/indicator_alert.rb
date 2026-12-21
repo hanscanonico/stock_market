@@ -33,8 +33,8 @@ class IndicatorAlert < ApplicationRecord
       if active? && !in_cooldown? && !fired_on?(answer.bar_date)
         now = Time.current
         # update_columns: firing must not be blocked by condition validations (e.g. a removed period).
-        update_columns(last_triggered_at: now, last_triggered_bar_on: answer.bar_date, last_value: answer.value,
-                       active: repeat, updated_at: now)
+        update_columns(last_triggered_at: now, last_triggered_bar_on: answer.bar_date,
+                       last_value: storable_value(answer.value), active: repeat, updated_at: now)
         true
       else
         false
@@ -43,6 +43,10 @@ class IndicatorAlert < ApplicationRecord
   end
 
   private
+
+  def storable_value(value)
+    value if self.class.fits_numeric_column?(:last_value, value)
+  end
 
   # Evaluation runs once a day, so the cooldown counts whole days, rounded up, from the firing date;
   # counted to the second, a run starting a little earlier in the day than the last would skip a day.
