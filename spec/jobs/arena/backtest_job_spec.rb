@@ -31,8 +31,9 @@ RSpec.describe Arena::BacktestJob do
 
   it "draws the run against buy-and-hold of SPY over the same days" do
     spy = create(:etf, symbol: "SPY")
-    create(:stock_value, asset: spy, date: Date.new(2025, 2, 28), base_price: 400)
-    create(:stock_value, asset: spy, date: Date.new(2025, 3, 28), base_price: 440)
+    { Date.new(2025, 2, 28) => 400, Date.new(2025, 3, 14) => 420, Date.new(2025, 3, 28) => 440 }.each do |date, close|
+      create(:stock_value, asset: spy, date: date, base_price: close)
+    end
 
     described_class.perform_now(backtest)
     backtest.reload

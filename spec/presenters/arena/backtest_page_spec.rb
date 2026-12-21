@@ -87,6 +87,12 @@ RSpec.describe Arena::BacktestPage do
         .to eq(strategy_key: "momentum_5d", horizon: "week", public: "1", config: { "top_n" => 2, "lookback" => 5 })
     end
 
+    it "hands a run without costs to a private agent form, as a public agent pays them" do
+      backtest.update!(config: backtest.config.merge("frictionless" => true))
+
+      expect(page_for(backtest, viewer: owner).enter_arena_params).to include(public: "0", frictionless: "1")
+    end
+
     it "offers nothing to another viewer" do
       expect(page_for(backtest, viewer: create(:user, :pro)).enter_arena_params).to be_nil
     end

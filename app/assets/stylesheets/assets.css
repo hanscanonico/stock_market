@@ -107,6 +107,7 @@ button.category-pill {
 .assets-table {
   width: 100%;
   border-collapse: collapse;
+  color: var(--ink);
 }
 
 .assets-table thead {
@@ -146,7 +147,6 @@ button.category-pill {
 .assets-table td {
   padding: var(--space-3) var(--space-4);
   font-size: var(--font-size-sm);
-  color: var(--ink);
 }
 
 .asset-table-row {

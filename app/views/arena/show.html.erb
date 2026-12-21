@@ -5,42 +5,46 @@
     <%= link_to t("arena.agent.back"), alpha_arena_path, class: "text-sm text-muted" %>
   </div>
 
-  <div class="flex flex-between items-start gap-4 mb-6">
-    <div>
-      <h1 class="text-2xl font-bold"><%= @agent_page.agent.name %></h1>
+  <div class="flex flex-between flex-wrap items-start gap-4 mb-6">
+    <header class="arena-header">
+      <h1 class="arena-title"><%= @agent_page.agent.name %></h1>
       <% if @agent_page.agent.continuous? %>
-        <span class="badge badge-warning mt-1"><%= t("arena.agent.private_badge") %></span>
+        <span class="badge badge-warning"><%= t("arena.agent.private_badge") %></span>
       <% else %>
-        <span class="badge badge-info mt-1"><%= t("arena.horizons.#{@agent_page.agent.horizon}") %></span>
+        <span class="badge badge-info"><%= t("arena.horizons.#{@agent_page.agent.horizon}") %></span>
       <% end %>
-      <p class="text-muted text-sm mt-2"><%= t("arena.hypothetical") %></p>
-    </div>
+      <p class="mt-3 mb-1"><%= @agent_page.strategy_description %></p>
+      <p class="text-sm text-muted"><%= render "arena/settings", settings: @agent_page.settings %></p>
+      <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
+    </header>
     <% if @agent_page.can_backtest? %>
       <%= link_to t("arena.agent.backtest"), new_arena_backtest_path(agent: @agent_page.agent.slug), class: "btn btn-secondary btn-sm" %>
     <% end %>
   </div>
 
   <% if @agent_page.round %>
-    <div class="grid grid-4 gap-4 mb-6">
-      <div class="card p-4">
-        <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.agent.started") %></div>
-        <div class="font-mono font-semibold"><%= l(@agent_page.round.started_on, format: :short) %></div>
-      </div>
-      <div class="card p-4">
-        <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.agent.ends") %></div>
-        <div class="font-mono font-semibold"><%= @agent_page.round.ends_on ? l(@agent_page.round.ends_on, format: :short) : "—" %></div>
-      </div>
-      <div class="card p-4">
-        <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.agent.portfolio_value") %></div>
-        <div class="font-mono font-semibold">
-          <%= @agent_page.current_value ? number_to_currency(@agent_page.current_value) : "—" %>
-        </div>
-      </div>
-      <div class="card p-4">
-        <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.agent.cash_balance") %></div>
-        <div class="font-mono font-semibold"><%= number_to_currency(@agent_page.round.cash_balance) %></div>
-      </div>
+    <div class="arena-stats">
+      <%= render "arena/stat", label: t("arena.agent.current_round"), value: arena_pct(@agent_page.current_return),
+                               tone: arena_return_class(@agent_page.current_return),
+                               note: t("arena.agent.since", date: l(@agent_page.round.started_on, format: :session)) %>
+      <%= render "arena/stat", label: t("arena.benchmark.name"), value: arena_pct(@agent_page.benchmark_return),
+                               tone: arena_return_class(@agent_page.benchmark_return), note: t("arena.agent.same_days") %>
+      <%= render "arena/stat", label: t("arena.table.edge"), value: arena_points(@agent_page.edge),
+                               tone: arena_return_class(@agent_page.edge), note: arena_beaten_note(@agent_page) %>
+      <%= render "arena/stat", label: t("arena.agent.portfolio_value"), value: arena_money(@agent_page.current_value),
+                               note: t("arena.agent.cash_and_costs", cash: arena_money(@agent_page.round.cash_balance),
+                                                                     costs: arena_money(@agent_page.round.fees_paid)) %>
+      <%= render "arena/stat", label: t("arena.agent.max_drawdown"), value: arena_pct(@agent_page.max_drawdown),
+                               note: t("arena.agent.all_rounds") %>
     </div>
+
+    <% if @agent_page.chart? %>
+      <section class="arena-panel">
+        <h2 class="arena-panel-title"><%= t("arena.agent.equity") %></h2>
+        <p class="text-sm text-muted m-0"><%= t("arena.agent.equity_note") %></p>
+        <%= render "arena/line_chart", data: @agent_page.chart_data, options: @agent_page.chart_options, label: t("arena.agent.equity") %>
+      </section>
+    <% end %>
 
     <h2 class="text-lg font-semibold mb-3"><%= t("arena.agent.positions") %></h2>
 
@@ -128,10 +132,15 @@
             </tbody>
           </table>
         </div>
+        <%= render "arena/pager", pagy: @agent_page.transactions_pagy, id: "trades-nav" %>
       <% end %>
     </section>
   <% else %>
     <p class="text-muted"><%= t("arena.empty") %></p>
+  <% end %>
+
+  <% if @agent_page.track_record.any? %>
+    <%= render "track_record", agent_page: @agent_page %>
   <% end %>
 
   <% if @agent_page.decision_log? %>

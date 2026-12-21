@@ -20,7 +20,7 @@ module Arena
 
     delegate :status_succeeded?, :finished?, :starts_on, :ends_on, :data_through, :final_value, :total_return_pct,
              :rounds_count, :best_round_pct, :worst_round_pct, :fees_paid, :strategy_label, :frictionless?,
-             :benchmark_symbol, to: :@backtest
+             :benchmark_symbol, :settings, to: :@backtest
 
     def owner?
       @viewer.present? && @viewer.id == @backtest.user_id
@@ -32,12 +32,6 @@ module Arena
 
     def running?
       !finished? && !@backtest.stalled?
-    end
-
-    def setting_rows
-      @backtest.settings.map do |key, value|
-        [I18n.t("arena.agents.form.param_labels.#{key}", default: key.humanize), value]
-      end
     end
 
     # Averages and win rates over a handful of rounds mislead, as on the leaderboard (STO-91).
@@ -64,12 +58,9 @@ module Arena
     end
 
     def chart_data
-      datasets = [{ label: strategy_label, data: @backtest.equity.map(&:last), borderWidth: 1.5, pointRadius: 0 }]
-      if benchmark?
-        datasets << { label: benchmark_label, data: @backtest.benchmark.map(&:last), borderWidth: 1, pointRadius: 0,
-                      borderDash: [4, 4] }
-      end
-      { labels: @backtest.equity.map(&:first), datasets: datasets }
+      lines = [LineChart.line(strategy_label, @backtest.equity.map(&:last))]
+      lines << LineChart.benchmark(benchmark_label, @backtest.benchmark.map(&:last)) if benchmark?
+      LineChart.payload(@backtest.equity.map { |date, _| Date.iso8601(date) }, lines)
     end
 
     def benchmark?
@@ -95,8 +86,7 @@ module Arena
     end
 
     def chart_options
-      { responsive: true, interaction: { mode: "index", intersect: false },
-        scales: { x: { ticks: { maxTicksLimit: 8 } }, y: { type: "logarithmic" } } } # compounding spans decades
+      LineChart.options(LineChart::MONEY, y_axis: { type: "logarithmic" }) # compounding spans decades
     end
 
     def rounds
@@ -118,7 +108,7 @@ module Arena
     def enter_arena_params
       return unless owner? && status_succeeded? && @ability.can?(:create, Agent)
 
-      agent_settings.merge(public: "1")
+      agent_settings.merge(public: frictionless? ? "0" : "1")
     end
 
     private

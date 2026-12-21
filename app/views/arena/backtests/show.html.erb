@@ -14,9 +14,7 @@
         <%= t("arena.backtests.show.window", from: l(@page.starts_on, format: :long), to: l(@page.ends_on, format: :long)) %>
       </p>
       <p class="text-sm text-muted mt-1">
-        <% @page.setting_rows.each do |label, value| %>
-          <span class="mr-3"><%= label %>: <strong><%= value %></strong></span>
-        <% end %>
+        <%= render "arena/settings", settings: @page.settings %>
         <% if @page.frictionless? %><span class="badge badge-warning"><%= t("arena.backtests.show.frictionless") %></span><% end %>
       </p>
     </div>
@@ -45,19 +43,11 @@
   <% else %>
     <%= render "arena/backtests/summary", page: @page %>
 
-    <div class="card p-4 mb-6">
-      <h2 class="text-lg font-semibold mb-3"><%= t("arena.backtests.show.equity") %></h2>
-      <div class="chart-container"
-           data-controller="stock-chart"
-           data-stock-chart-data-value="<%= @page.chart_data.to_json %>"
-           data-stock-chart-type-value="line"
-           data-stock-chart-options-value="<%= @page.chart_options.to_json %>">
-        <div class="chart-body">
-          <canvas data-stock-chart-target="canvas" aria-label="<%= t("arena.backtests.show.equity") %>"></canvas>
-        </div>
-      </div>
-      <p class="text-xs text-muted mt-2"><%= t("arena.backtests.show.prices_through", date: l(@page.data_through, format: :long)) %></p>
-    </div>
+    <section class="arena-panel">
+      <h2 class="arena-panel-title"><%= t("arena.backtests.show.equity") %></h2>
+      <p class="text-sm text-muted m-0"><%= t("arena.backtests.show.prices_through", date: l(@page.data_through, format: :long)) %></p>
+      <%= render "arena/line_chart", data: @page.chart_data, options: @page.chart_options, label: t("arena.backtests.show.equity") %>
+    </section>
 
     <%= render "arena/backtests/rounds", page: @page %>
   <% end %>

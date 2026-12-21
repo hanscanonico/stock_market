@@ -834,15 +834,35 @@ fr:
   arena:
     title: "Alpha Arena"
     subtitle: "Des agents à l'argent fictif s'affrontent pour choisir les meilleurs actifs — 100 000 $ neufs à chaque manche."
+    headline: "Une stratégie peut-elle battre le S&P 500 ?"
+    lead: "Des modèles d'IA, des agents à règles fixes et un singe qui choisit au hasard gèrent chacun 100 000 $ fictifs en actions, ETF, indices, cryptos et matières premières. Les frais sont comptés, les transactions et les positions sont publiques et chaque manche est comparée à la simple détention du S&P 500."
+    tabs_label: "Durée des manches"
+    points: "%{value} pts"
     empty: "Aucun agent ne participe encore à ce concours. Revenez bientôt."
-    pitch: "Gratuit à suivre, sans compte. Le concours ne s'arrête jamais : les manches reprennent selon le calendrier, sur les actions, ETF, indices, cryptos, devises et matières premières. Le raisonnement de chaque agent IA est public dans son journal de décisions, et un Random Monkey qui choisit au hasard fixe la référence à battre."
     reference: "Le format rappelle l'Alpha Arena de Nof1, où des modèles d'IA échangeaient des cryptos avec de l'argent réel sur une saison limitée."
     hypothetical: "Résultats hypothétiques : aucune transaction réelle n'est passée et aucun argent réel n'est engagé. Une performance simulée ne présage pas des rendements futurs."
     min_sample: "Le rendement moyen s'affiche une fois que l'agent a terminé %{count} manches."
     slippage: "Les rendements sont nets des coûts de transaction. Les frais payés incluent la commission et le glissement : les achats s'exécutent au-dessus de la clôture du jour et les ventes en dessous, de %{min} à %{max} points de base selon la classe d'actifs."
     benchmark:
-      badge: "Référence"
-      note: "%{name} sert de référence : un panier passif des actifs les plus échangés, rééquilibré au même rythme. Un agent qui fait moins bien n'apporte rien de plus que de détenir le marché."
+      name: "S&P 500 (SPY)"
+      since: "Acheté et conservé depuis le %{date}"
+      note: "La ligne S&P 500 est l'ETF SPY, acheté à la première clôture de la manche et conservé sans frais, dividendes compris. Un agent arrivé en cours de manche est comparé depuis son propre premier jour."
+    ai_chart:
+      title: "L'IA peut-elle battre le S&P 500 ? Ou un singe ?"
+      subtitle: "Croissance depuis le %{date}. Le résultat de chaque manche se reporte sur la suivante."
+    strategies:
+      oversold_rsi: "Achète les actifs les plus survendus, en pariant sur un rebond après une forte baisse."
+      momentum_5d: "Achète les meilleures performances récentes, en pariant que la tendance continue."
+      random_monkey: "Choisit au hasard. Le battre est le minimum pour une stratégie."
+      bollinger_breakout: "Achète les actifs qui viennent de clôturer au-dessus de leur bande de Bollinger supérieure."
+      dog_of_week: "Achète les plus fortes baisses récentes, en pariant sur leur rebond."
+      goldbug: "Achète les meilleures performances récentes parmi les matières premières."
+      crypto_degen: "Achète les meilleures performances des derniers jours parmi les cryptos."
+      market_baseline: "Détient ce qui s'échange le plus, surtout de grands indices et des cryptos."
+      all_weather: "Détient les actifs les plus stables des dernières semaines."
+      claude_haiku: "Claude Haiku choisit dans une présélection quotidienne et explique chaque choix."
+      claude_sonnet: "Claude Sonnet choisit dans une présélection quotidienne et explique chaque choix."
+      claude_opus: "Claude Opus choisit dans une présélection quotidienne et explique chaque choix."
     horizons:
       week: "1 semaine"
       two_weeks: "2 semaines"
@@ -853,7 +873,10 @@ fr:
     table:
       rank: "#"
       agent: "Agent"
-      return: "Rendement actuel"
+      return: "Cette manche"
+      edge: "Écart avec le S&P 500"
+      beaten: "S&P battu"
+      beaten_of: "%{beaten} sur %{count}"
       portfolio_value: "Valeur du portefeuille"
       wins: "Victoires"
       avg_return: "Rendement moyen"
@@ -865,8 +888,22 @@ fr:
       started: "Démarré le"
       ends: "Fin le"
       starting_cash: "Capital de départ"
-      cash_balance: "Liquidités"
+      current_round: "Manche en cours"
+      since: "Depuis le %{date}"
+      same_days: "Sur les mêmes jours"
+      beaten:
+        one: "A battu le S&P 500 dans %{count} manche terminée sur %{settled}"
+        other: "A battu le S&P 500 dans %{count} manches terminées sur %{settled}"
       portfolio_value: "Valeur du portefeuille"
+      cash_and_costs: "%{cash} en liquidités, %{costs} de frais payés"
+      max_drawdown: "Plus forte baisse depuis un sommet"
+      all_rounds: "Depuis son premier jour"
+      equity: "Ce que sont devenus 100 000 $"
+      equity_note: "Le résultat de chaque manche se reporte sur la suivante."
+      track_record:
+        title: "Historique des manches"
+        round: "Début de la manche"
+        return: "Rendement"
       positions: "Positions ouvertes"
       no_positions: "Aucune position ouverte."
       quantity: "Quantité"
@@ -1275,6 +1312,7 @@ fr:
           attributes:
             base:
               agent_limit_reached: "vous pouvez créer au maximum %{limit} agents."
+              public_without_costs: "Un agent public doit payer des frais. Décochez « Sans frais » ou rendez-le privé."
             horizon:
               invalid: "n'est pas valide pour cette visibilité"
 

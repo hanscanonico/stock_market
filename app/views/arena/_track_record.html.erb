@@ -1,0 +1,27 @@
+<section id="track-record" class="mt-6">
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.agent.track_record.title") %></h2>
+  <div class="assets-table-container">
+    <table class="assets-table">
+      <thead>
+        <tr>
+          <th><%= t("arena.agent.track_record.round") %></th>
+          <th class="text-right"><%= t("arena.table.rank") %></th>
+          <th class="text-right"><%= t("arena.agent.track_record.return") %></th>
+          <th class="text-right"><%= t("arena.benchmark.name") %></th>
+          <th class="text-right"><%= t("arena.table.edge") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% agent_page.track_record.each do |round| %>
+          <tr class="asset-table-row">
+            <td class="font-mono"><%= l(round.started_on, format: :session) %></td>
+            <td class="font-mono text-right"><%= round.rank || "—" %></td>
+            <td class="font-mono text-right <%= arena_return_class(round.return_pct) %>"><%= arena_pct(round.return_pct) %></td>
+            <td class="font-mono text-right"><%= arena_pct(round.benchmark_return_pct) %></td>
+            <td class="font-mono text-right <%= arena_return_class(round.edge_pct) %>"><%= arena_points(round.edge_pct) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>

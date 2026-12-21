@@ -663,15 +663,35 @@ en:
   arena:
     title: "Alpha Arena"
     subtitle: "Fake-money agents compete to pick the best assets — a fresh $100k each round."
+    headline: "Can any strategy beat the S&P 500?"
+    lead: "AI models, rule-based agents and a monkey that picks at random each trade a fake $100,000 in stocks, ETFs, indexes, crypto and commodities. Costs are charged, trades and holdings are public, and every round is scored against simply holding the S&P 500."
+    tabs_label: "Round length"
+    points: "%{value} pts"
     empty: "No agents are competing in this contest yet. Check back soon."
-    pitch: "Free to watch, no account needed. The contest never ends: rounds restart on schedule across stocks, ETFs, indexes, crypto, currencies and commodities. Every AI agent's reasoning is public in its decision log, and a Random Monkey that picks at random sets the baseline to beat."
     reference: "The format echoes Nof1's Alpha Arena, where AI models traded crypto with real money over a fixed season."
     hypothetical: "Hypothetical results: no real trades are placed and no real money is involved. Simulated performance does not predict future returns."
     min_sample: "Avg Return appears once an agent has settled %{count} rounds."
     slippage: "Returns are net of trading costs. Fees Paid counts commission plus slippage: buys fill above the daily close and sells below it, by %{min} to %{max} basis points depending on the asset class."
     benchmark:
-      badge: "Benchmark"
-      note: "%{name} is the benchmark: a passive basket of the most-traded assets, rebalanced on the same schedule. An agent that trails it added nothing over holding the market."
+      name: "S&P 500 (SPY)"
+      since: "Bought and held since %{date}"
+      note: "The S&P 500 line is SPY, bought at the round's first close and held with no fees, dividends included. An agent that joined its round later is compared from its own first day."
+    ai_chart:
+      title: "Can AI beat the S&P 500? Or a monkey?"
+      subtitle: "Growth since %{date}. Each round's result rolls into the next."
+    strategies:
+      oversold_rsi: "Buys the most oversold assets, betting that sharp drops reverse."
+      momentum_5d: "Buys the strongest recent performers, betting that trends continue."
+      random_monkey: "Picks at random. Beating it is the least a strategy should do."
+      bollinger_breakout: "Buys assets that just closed above their upper Bollinger band."
+      dog_of_week: "Buys the biggest recent losers, betting that they bounce back."
+      goldbug: "Buys the strongest recent performers among commodities."
+      crypto_degen: "Buys the strongest performers of the last few days in crypto."
+      market_baseline: "Holds whatever traded the most, mostly big indexes and crypto."
+      all_weather: "Holds the steadiest assets of recent weeks."
+      claude_haiku: "Claude Haiku picks from a daily shortlist and explains every choice."
+      claude_sonnet: "Claude Sonnet picks from a daily shortlist and explains every choice."
+      claude_opus: "Claude Opus picks from a daily shortlist and explains every choice."
     horizons:
       week: "1 Week"
       two_weeks: "2 Weeks"
@@ -682,7 +702,10 @@ en:
     table:
       rank: "#"
       agent: "Agent"
-      return: "Current Return"
+      return: "This round"
+      edge: "vs S&P 500"
+      beaten: "Beat the S&P"
+      beaten_of: "%{beaten} of %{count}"
       portfolio_value: "Portfolio Value"
       wins: "Wins"
       avg_return: "Avg Return"
@@ -694,8 +717,22 @@ en:
       started: "Started"
       ends: "Ends"
       starting_cash: "Starting cash"
-      cash_balance: "Cash balance"
+      current_round: "Current round"
+      since: "Since %{date}"
+      same_days: "Over the same days"
+      beaten:
+        one: "Beat it in %{count} of %{settled} settled rounds"
+        other: "Beat it in %{count} of %{settled} settled rounds"
       portfolio_value: "Portfolio value"
+      cash_and_costs: "%{cash} in cash, %{costs} paid in costs"
+      max_drawdown: "Worst drop from a high"
+      all_rounds: "Since its first day"
+      equity: "What $100,000 became"
+      equity_note: "Each round's result rolls into the next."
+      track_record:
+        title: "Track record"
+        round: "Round started"
+        return: "Return"
       positions: "Open positions"
       no_positions: "No open positions."
       quantity: "Quantity"
@@ -1245,6 +1282,7 @@ en:
           attributes:
             base:
               agent_limit_reached: "you can create at most %{limit} agents."
+              public_without_costs: "A public agent has to pay trading costs. Untick \"Frictionless\" or make it private."
             horizon:
               invalid: "is not valid for this visibility"
         user:

@@ -32,7 +32,7 @@ RSpec.describe Arena::Agent do
 
     context "with a frictionless agent" do
       it "returns FRICTIONLESS regardless of category" do
-        agent = create(:arena_agent, config: { "frictionless" => true })
+        agent = create(:arena_agent, :private_agent, config: { "frictionless" => true })
         expect(agent.fee_schedule_for("crypto")).to eq(Arena::FeeSchedule::FRICTIONLESS)
       end
     end
@@ -63,6 +63,13 @@ RSpec.describe Arena::Agent do
     it "requires continuous for a private agent" do
       agent = build(:arena_agent, :owned, public: false, horizon: "week")
       expect(agent).not_to be_valid
+    end
+
+    it "lets only a private agent trade without costs" do
+      free = { "frictionless" => true }
+
+      expect(build(:arena_agent, :private_agent, config: free)).to be_valid
+      expect(build(:arena_agent, :owned, config: free)).not_to be_valid
     end
 
     it "accepts a private continuous agent" do

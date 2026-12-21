@@ -22,6 +22,23 @@ RSpec.describe Arena::RoundSettlementService do
     expect(Sentry).not_to have_received(:capture_message)
   end
 
+  it "stores what the S&P 500 returned over the round's days" do
+    spy = create(:etf, symbol: "SPY")
+    create(:stock_value, asset: spy, date: settle_on - 7, base_price: 500)
+    create(:stock_value, asset: spy, date: settle_on, base_price: 510)
+    round.update!(started_on: settle_on - 7)
+
+    described_class.call(round: round, settle_on: settle_on)
+
+    expect(round.reload.benchmark_return_pct).to eq(2)
+  end
+
+  it "settles without a benchmark return if the S&P 500 has no price" do
+    described_class.call(round: round, settle_on: settle_on)
+
+    expect(round.reload).to have_attributes(status: "settled", benchmark_return_pct: nil)
+  end
+
   context "with a held asset whose newest bar repeats the previous session" do
     it "values it at that close without reporting a carry" do
       frozen = create(:stock, symbol: "FROZEN")

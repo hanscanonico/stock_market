@@ -20,7 +20,7 @@ class ApplicationController < ActionController::Base
 
   # client_limit makes Pagy write items= into every pager link, and robots.txt blocks items=.
   def pagy(*, **options)
-    options[:client_limit] = nil unless params.key?(Pagy::OPTIONS[:limit_key])
+    options[:client_limit] = nil unless params.key?(options[:limit_key] || Pagy::OPTIONS[:limit_key])
     super
   end
 

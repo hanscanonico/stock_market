@@ -265,7 +265,8 @@ CREATE TABLE public.arena_rounds (
     rank integer,
     status character varying DEFAULT 'open'::character varying NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    benchmark_return_pct numeric(12,4)
 );
 
 
@@ -2504,6 +2505,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261221000000'),
 ('20261220000001'),
 ('20261220000000'),
 ('20261204000001'),

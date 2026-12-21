@@ -14,6 +14,10 @@ module Arena
         params.transform_values { |bounds| bounds[:default] }.merge(fixed)
       end
 
+      def effective(config)
+        defaults.merge(config.symbolize_keys)
+      end
+
       def clamp(submitted)
         params.to_h do |param, bounds|
           raw = submitted[param.to_s] || submitted[param]
@@ -104,6 +108,12 @@ module Arena
       config.except("frictionless", "universe_category")
     end
 
+    # What users tuned, as the strategy will read it.
+    def self.settings_for(key, config)
+      entry = fetch(key)
+      entry.effective(config).slice(*entry.params.keys).stringify_keys
+    end
+
     def self.param_keys
       REGISTRY.values.flat_map { |entry| entry.params.keys }.uniq
     end
@@ -124,7 +134,11 @@ module Arena
 
     def self.build(agent)
       entry = fetch(agent.strategy_key)
-      entry.klass.new(config: entry.defaults.merge(agent.config.symbolize_keys), agent: agent)
+      entry.klass.new(config: entry.effective(agent.config), agent: agent)
+    end
+
+    def self.description_for(key)
+      I18n.t("arena.strategies.#{key}")
     end
 
     def self.label_for(key)

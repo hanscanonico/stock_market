@@ -21,6 +21,8 @@ module Arena
     validates :horizon, :started_on, :starting_cash, :status, presence: true
     validates :ends_on, presence: true, unless: -> { horizon == Arena::Agent::CONTINUOUS }
 
+    scope :beat_benchmark, -> { where("return_pct > benchmark_return_pct") }
+
     def self.rank_cohort!(horizon:, started_on:)
       where(horizon: horizon, started_on: started_on, status: "settled")
         .order(return_pct: :desc)
@@ -32,6 +34,21 @@ module Arena
         starting_cash: STARTING_CASH, cash_balance: STARTING_CASH, status: "open" }
     end
 
+    def return_pct_at(value)
+      return nil if value.nil? || starting_cash.to_d.zero?
+
+      Backtest.return_pct(value, starting_cash)
+    end
+
+    # Over the round's own days. Pass +benchmark+ to share its closes between rounds.
+    def benchmark_return_pct_on(date, benchmark: Benchmark.new(from: started_on, to: date))
+      benchmark.return_pct(from: started_on, to: date)
+    end
+
+    def edge_pct
+      return_pct - benchmark_return_pct if return_pct && benchmark_return_pct
+    end
+
     def settle!(final_value:)
       apply_settlement(final_value: final_value)
       save!
@@ -39,7 +56,7 @@ module Arena
 
     # Mark-to-market settlement: return is net of fees (already charged on trades).
     def apply_settlement(final_value:)
-      pct = starting_cash.to_d.zero? ? 0 : ((final_value - starting_cash) / starting_cash * 100)
+      pct = return_pct_at(final_value) || 0
       assign_attributes(final_value: final_value, return_pct: pct.to_d.clamp(-RETURN_PCT_LIMIT, RETURN_PCT_LIMIT),
                         status: "settled")
     end

@@ -28,7 +28,7 @@ module Arena
         agent: agent,
         label: Arena::StrategyRegistry.label_for(agent.strategy_key),
         current_value: value,
-        current_return: return_pct(round, value)
+        current_return: round&.return_pct_at(value)
       }
     end
 
@@ -38,16 +38,10 @@ module Arena
       Arena::ValuationService.call(round: round, on: latest_date)
     end
 
-    def return_pct(round, value)
-      return nil if value.nil? || round.starting_cash.to_d.zero?
-
-      ((value - round.starting_cash) / round.starting_cash * 100).to_f.round(2)
-    end
-
     def latest_date
       return @latest_date if defined?(@latest_date)
 
-      @latest_date = Assets::Value.maximum(:date)
+      @latest_date = Asset.newest_price_date
     end
   end
 end

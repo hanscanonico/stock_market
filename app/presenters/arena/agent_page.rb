@@ -3,7 +3,9 @@
 module Arena
   class AgentPage
     DECISIONS_PER_PAGE = 10
-    FIRST_PAGE = ->(scope) { [nil, scope.limit(DECISIONS_PER_PAGE).to_a] }
+    TRADES_PER_PAGE = 25
+    TRACK_RECORD_ROUNDS = 12
+    FIRST_PAGE = ->(scope, limit:, **) { [nil, scope.limit(limit).to_a] }
 
     # Public agents are visible to everyone; private agents only to their owner. +paginate+ is the controller's
     # pagy, returning [pagy, records].
@@ -18,34 +20,85 @@ module Arena
       @agent = agent
       @ability = ability
       @round  = agent.current_round
-      @latest = Assets::Value.maximum(:date)
+      @latest = Asset.newest_price_date
       @paginate = paginate
     end
 
     attr_reader :agent, :round
 
-    def current_value
-      return nil unless @round && @latest
+    def strategy_description
+      Arena::StrategyRegistry.description_for(@agent.strategy_key)
+    end
 
-      @current_value ||= Arena::ValuationService.call(round: @round, on: @latest)
+    def settings
+      Arena::StrategyRegistry.settings_for(@agent.strategy_key, @agent.config)
+    end
+
+    def current_value
+      Arena::Valuation.sum(marks, cash: @round.cash_balance) if @round && @latest
+    end
+
+    def current_return
+      @round&.return_pct_at(current_value)
+    end
+
+    def benchmark_return
+      return @benchmark_return if defined?(@benchmark_return)
+
+      @benchmark_return = (@round.benchmark_return_pct_on(@latest) if current_return)
+    end
+
+    def edge
+      benchmark_return && (current_return - benchmark_return)
+    end
+
+    def max_drawdown
+      EquityCurve.max_drawdown_pct(equity)
+    end
+
+    def chart?
+      equity.size > 1
+    end
+
+    def chart_data
+      dates = equity.map(&:first)
+      benchmark = Benchmark.series(dates)
+      lines = [LineChart.line(@agent.name, money(equity))]
+      lines << LineChart.benchmark(I18n.t("arena.benchmark.name"), money(benchmark)) if benchmark.any?
+      LineChart.payload(dates, lines)
+    end
+
+    def chart_options
+      LineChart.options(LineChart::MONEY)
+    end
+
+    def track_record
+      @track_record ||= settled_rounds.order(started_on: :desc, id: :desc).limit(TRACK_RECORD_ROUNDS).to_a
+    end
+
+    def settled_count
+      @settled_count ||= settled_rounds.count
+    end
+
+    def beaten_count
+      @beaten_count ||= settled_rounds.beat_benchmark.count
     end
 
     def positions
       return [] unless @round && @latest
 
       @positions ||= begin
-        open = @round.positions.status_open.includes(:asset).to_a
-        fees = buy_fees(open.map(&:asset_id))
-        Arena::Valuation.new(market: Arena::StoredMarket.new, on: @latest).marks(open).map do |mark|
-          position_row(mark, fees)
-        end
+        fees = buy_fees(marks.map { |mark| mark.position.asset_id })
+        marks.map { |mark| position_row(mark, fees) }
       end
     end
 
     def transactions
-      return [] unless @round
+      paginated_transactions.last
+    end
 
-      @transactions ||= @round.trades.includes(:asset).order(executed_on: :desc, id: :desc).to_a
+    def transactions_pagy
+      paginated_transactions.first
     end
 
     def can_backtest?
@@ -65,6 +118,23 @@ module Arena
     end
 
     private
+
+    def marks
+      @marks ||= Arena::Valuation.new(market: Arena::StoredMarket.new, on: @latest)
+                                 .marks(@round.positions.status_open.includes(:asset).to_a)
+    end
+
+    def equity
+      @equity ||= EquityCurve.by_agent([@agent.id]).fetch(@agent.id, [])
+    end
+
+    def money(points)
+      points.map { |_, value| value.to_f.round(2) }
+    end
+
+    def settled_rounds
+      @agent.rounds.status_settled
+    end
 
     def buy_fees(asset_ids)
       @round.trades.side_buy.where(asset_id: asset_ids).to_h do |trade|
@@ -87,7 +157,18 @@ module Arena
     end
 
     def paginated_decisions
-      @paginated_decisions ||= decision_log? ? @paginate.call(@agent.decisions.newest_first) : [nil, []]
+      @paginated_decisions ||=
+        decision_log? ? @paginate.call(@agent.decisions.newest_first, limit: DECISIONS_PER_PAGE) : [nil, []]
+    end
+
+    def paginated_transactions
+      @paginated_transactions ||=
+        if @round
+          @paginate.call(@round.trades.includes(:asset).order(executed_on: :desc, id: :desc),
+                         limit: TRADES_PER_PAGE, page_key: "trades_page", limit_key: "trades_items")
+        else
+          [nil, []]
+        end
     end
   end
 end

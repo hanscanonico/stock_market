@@ -1,0 +1,8 @@
+<%# locals: (label:, value:, note: nil, tone: nil) %>
+<div class="arena-stat">
+  <div class="text-xs text-muted mb-1"><%= label %></div>
+  <div class="arena-stat-value <%= tone %>"><%= value %></div>
+  <% if note %>
+    <div class="text-xs text-muted mt-1"><%= note %></div>
+  <% end %>
+</div>

@@ -24,3 +24,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0016](0016-cash-takeovers.md) | A cash takeover pays Arena holders the deal price | Accepted |
 | [0017](0017-stale-holdings-exit.md) | A stale holding is sold at its last close, and a frozen bar can't be bought | Accepted |
 | [0018](0018-vendored-js-umd-builds.md) | Front-end libraries are vendored as their self-contained UMD builds | Accepted |
+| [0019](0019-arena-benchmark.md) | The Arena is scored against the S&P 500, held through SPY | Accepted |

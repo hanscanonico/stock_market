@@ -5,7 +5,9 @@ module Arena
     HORIZONS = Arena::Agent::HORIZONS
     DEFAULT_HORIZON = "week"
     MIN_SETTLED_ROUNDS = 5
-    BENCHMARK_STRATEGY = "market_baseline"
+
+    NO_RECORD = { settled_rounds: 0, beaten_rounds: 0, avg_return: nil }.freeze
+    BenchmarkRow = Data.define(:since, :return_pct)
 
     def self.build(params:, viewer: nil, ability: Ability.new(viewer))
       new(params: params, viewer: viewer, ability: ability)
@@ -48,80 +50,110 @@ module Arena
       Arena::FeeSchedule::SCHEDULE.values.map(&:slippage_bps).minmax
     end
 
-    def benchmark_label
-      Arena::StrategyRegistry.fetch(BENCHMARK_STRATEGY).label
-    end
-
     def rows
       @rows ||= build_rows
     end
 
+    # The rows with the S&P 500 in its place among them, unranked.
+    def standings
+      return rows if benchmark_row.nil?
+
+      ahead = rows.take_while { |row| row[:edge]&.positive? }
+      [*ahead, benchmark_row, *rows.drop(ahead.size)]
+    end
+
+    # Buy-and-hold since the board's oldest open round. An agent that joined later is compared from its own start.
+    def benchmark_row
+      return @benchmark_row if defined?(@benchmark_row)
+
+      return_pct = benchmark&.return_pct(from: board_start, to: latest_date)
+      @benchmark_row = return_pct && BenchmarkRow.new(since: board_start, return_pct: return_pct)
+    end
+
+    def ai_chart
+      return @ai_chart if defined?(@ai_chart)
+
+      @ai_chart = AiChart.build(horizon: selected_horizon, on: latest_date)
+    end
+
     private
 
+    # By the gap to the S&P 500 over each agent's own days, so one that joined late is ranked on equal terms.
     def build_rows
-      agents = Arena::Agent.active.listed.where(horizon: selected_horizon).to_a
-      preload(agents.map(&:id))
       agents
         .map { |agent| row_for(agent) }
-        .sort_by { |row| -(row[:current_return] || -Float::INFINITY) }
+        .sort_by { |row| -(row[:edge] || row[:current_return] || -Float::INFINITY) }
         .each_with_index { |row, index| row[:rank] = index + 1 }
     end
 
-    # Every per-agent column is loaded here in a fixed number of queries; the
-    # leaderboard is public and its agent count grows without bound.
-    def preload(agent_ids)
-      @open_rounds = Arena::Round.where(arena_agent_id: agent_ids, status: "open").index_by(&:arena_agent_id)
-      @latest_snapshots = latest_snapshots_by_round
-      @wins = Arena::Round.where(arena_agent_id: agent_ids, rank: 1).group(:arena_agent_id).count
-      @average_returns = Arena::Round.where(arena_agent_id: agent_ids, status: "settled")
-                                     .group(:arena_agent_id).having("COUNT(*) >= ?", MIN_SETTLED_ROUNDS)
-                                     .average(:return_pct)
+    def agents
+      @agents ||= Arena::Agent.active.listed.where(horizon: selected_horizon).to_a
     end
 
-    def latest_snapshots_by_round
-      return {} if latest_date.nil?
+    # Every per-agent column is loaded in a fixed number of queries; the leaderboard is public and its agent
+    # count grows without bound.
+    def open_rounds
+      @open_rounds ||= Arena::Round.where(arena_agent_id: agents.map(&:id), status: "open").index_by(&:arena_agent_id)
+    end
 
-      Arena::Snapshot
-        .where(arena_round_id: @open_rounds.values.map(&:id), date: ..latest_date)
-        .order(:arena_round_id, date: :desc)
-        .group_by(&:arena_round_id)
-        .transform_values(&:first)
+    def wins
+      @wins ||= Arena::Round.where(arena_agent_id: agents.map(&:id), rank: 1).group(:arena_agent_id).count
+    end
+
+    def records
+      @records ||= begin
+        settled = Arena::Round.status_settled.where(arena_agent_id: agents.map(&:id)).group(:arena_agent_id)
+        averages = settled.having("COUNT(*) >= ?", MIN_SETTLED_ROUNDS).average(:return_pct)
+        beaten = settled.beat_benchmark.count
+        settled.count.to_h do |id, count|
+          [id, { settled_rounds: count, beaten_rounds: beaten.fetch(id, 0), avg_return: averages[id] }]
+        end
+      end
+    end
+
+    # { round_id => value }
+    def latest_values
+      @latest_values ||=
+        Arena::Snapshot.where(arena_round_id: open_rounds.values.map(&:id), date: ..latest_date)
+                       .order(:arena_round_id, date: :desc)
+                       .pluck(Arel.sql("DISTINCT ON (arena_round_id) arena_round_id, total_value")).to_h
     end
 
     def row_for(agent)
-      round = @open_rounds[agent.id]
-      value = portfolio_value(round)
+      round = open_rounds[agent.id]
+      current_return = round&.return_pct_at(portfolio_value(round))
+      benchmark_return = round.benchmark_return_pct_on(latest_date, benchmark: benchmark) if current_return
       {
         agent: agent,
-        label: Arena::StrategyRegistry.label_for(agent.strategy_key),
-        current_value: value,
-        current_return: return_pct(round, value),
-        wins: @wins.fetch(agent.id, 0),
-        benchmark: agent.user_id.nil? && agent.strategy_key == BENCHMARK_STRATEGY,
-        avg_return: @average_returns[agent.id]&.to_f&.round(2),
+        strategy: Arena::StrategyRegistry.description_for(agent.strategy_key),
+        current_return: current_return,
+        edge: benchmark_return && (current_return - benchmark_return),
+        wins: wins.fetch(agent.id, 0),
         fees_paid: round&.fees_paid,
-        trades_count: round&.trades_count
+        trades_count: round&.trades_count,
+        **records.fetch(agent.id, NO_RECORD)
       }
     end
 
     def portfolio_value(round)
-      return nil if round.nil? || latest_date.nil?
+      return nil if latest_date.nil?
 
       # Arena::DailyJob's snapshot avoids a per-position N+1; only a round opened today lacks one.
-      snapshot = @latest_snapshots[round.id]
-      snapshot&.total_value || Arena::ValuationService.call(round: round, on: latest_date)
+      latest_values[round.id] || Arena::ValuationService.call(round: round, on: latest_date)
     end
 
-    def return_pct(round, value)
-      return nil if value.nil? || round.starting_cash.to_d.zero?
+    def board_start
+      @board_start ||= open_rounds.each_value.map(&:started_on).min
+    end
 
-      ((value - round.starting_cash) / round.starting_cash * 100).to_f.round(2)
+    def benchmark
+      @benchmark ||= Benchmark.new(from: board_start, to: latest_date) if board_start && latest_date
     end
 
     def latest_date
       return @latest_date if defined?(@latest_date)
 
-      @latest_date = Assets::Value.maximum(:date)
+      @latest_date = Asset.newest_price_date
     end
   end
 end
