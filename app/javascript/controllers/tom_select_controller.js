@@ -12,12 +12,19 @@ export default class extends Controller {
       maxOptions: null,
       ...(this.hasOptionsUrlValue && this.loadOnFocusSettings)
     })
+    this.keepNativeSelectNamed()
   }
 
   disconnect() {
     this.abortController?.abort()
     this.optionsRequest = null
     this.tomSelect?.destroy()
+  }
+
+  // Tom Select takes the label for its own input, but the browser still focuses this select if it is required and empty.
+  keepNativeSelectNamed() {
+    const [label] = this.tomSelect.control_input.labels
+    if (label) this.element.setAttribute("aria-labelledby", label.id)
   }
 
   get loadOnFocusSettings() {

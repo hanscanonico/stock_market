@@ -2,11 +2,11 @@
   <% if type == :upgrade %>
     <span class="badge badge-warning"><%= t("gates.badge_pro") %></span>
     <span class="text-muted text-sm">
-      <%= message %> <%= paywall_link_to t("gates.upgrade_link"), class: "text-accent", data: { turbo_frame: "_top" } %>
+      <%= message %> <%= paywall_link_to t("gates.upgrade_link"), class: "text-accent underline", data: { turbo_frame: "_top" } %>
     </span>
   <% else %>
     <span class="text-muted text-sm">
-      <%= message %> <%= link_to t("gates.signup_link"), new_user_registration_path, class: "text-accent", data: { turbo_frame: "_top" } %>
+      <%= message %> <%= link_to t("gates.signup_link"), new_user_registration_path, class: "text-accent underline", data: { turbo_frame: "_top" } %>
     </span>
   <% end %>
 </div>
