@@ -1,0 +1,47 @@
+# frozen_string_literal: true
+
+module Arena
+  # What one stake became, rolled from round to round: each round's daily value times the settled rounds'
+  # growth before it. On a roll day the new round's opening value wins.
+  module EquityCurve
+    Leg = Data.define(:starting_cash, :final_value, :snapshots) do
+      def settled? = !final_value.nil?
+    end
+
+    module_function
+
+    def chain(legs)
+      growth = 1.to_d
+      legs.each_with_object({}) do |leg, points|
+        leg.snapshots.each { |date, value| points[date] = growth * value }
+        growth *= leg.final_value / leg.starting_cash if leg.settled?
+      end.to_a
+    end
+
+    # { agent_id => [[date, value], ...] } over the agents' stored rounds, in a fixed number of queries.
+    def by_agent(agent_ids, since: nil)
+      rounds = Round.where(arena_agent_id: agent_ids).order(:started_on, :id)
+                    .pluck(:arena_agent_id, :id, :starting_cash, :final_value)
+      snapshots = Snapshot.where(arena_round_id: rounds.map(&:second)).where(date: since..).order(:date)
+                          .pluck(:arena_round_id, :date, :total_value).group_by(&:first)
+
+      rounds.group_by(&:first).transform_values do |agent_rounds|
+        chain(agent_rounds.map do |_, id, starting_cash, final_value|
+          Leg.new(starting_cash: starting_cash, final_value: final_value,
+                  snapshots: snapshots.fetch(id, []).map { |_, date, value| [date, value] })
+        end)
+      end
+    end
+
+    # The deepest fall from a previous high, as a negative percentage; nil without two points.
+    def max_drawdown_pct(points)
+      return if points.size < 2
+
+      peak = points.first.last
+      points.map do |_, value|
+        peak = [peak, value].max
+        (value - peak) / peak * 100
+      end.min.to_f.round(2)
+    end
+  end
+end

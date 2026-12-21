@@ -21,6 +21,8 @@ module Arena
     validates :horizon, :started_on, :starting_cash, :status, presence: true
     validates :ends_on, presence: true, unless: -> { horizon == Arena::Agent::CONTINUOUS }
 
+    scope :beat_benchmark, -> { where("return_pct > benchmark_return_pct") }
+
     def self.rank_cohort!(horizon:, started_on:)
       where(horizon: horizon, started_on: started_on, status: "settled")
         .order(return_pct: :desc)
@@ -30,6 +32,17 @@ module Arena
     def self.opening_attributes(horizon:, on:)
       { horizon: horizon, started_on: on, ends_on: Arena::Calendar.window_for(horizon, on)[:ends_on],
         starting_cash: STARTING_CASH, cash_balance: STARTING_CASH, status: "open" }
+    end
+
+    # The return +value+ stands for while the round is open; settlement stores its own, unrounded.
+    def return_pct_at(value)
+      return nil if value.nil? || starting_cash.to_d.zero?
+
+      ((value - starting_cash) / starting_cash * 100).to_f.round(2)
+    end
+
+    def edge_pct
+      return_pct - benchmark_return_pct if return_pct && benchmark_return_pct
     end
 
     def settle!(final_value:)

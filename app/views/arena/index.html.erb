@@ -1,14 +1,13 @@
 <% set_seo(title: t("seo.alpha_arena.title"), description: t("seo.alpha_arena.description"), canonical: alpha_arena_url, noindex: false) %>
 
 <div class="container mt-6">
-  <div class="flex flex-between flex-wrap gap-4 mb-6">
-    <div>
-      <h1 class="text-2xl font-bold"><%= t("arena.title") %></h1>
-      <p class="text-muted text-sm mt-1"><%= t("arena.subtitle") %></p>
-      <p class="text-sm mt-1"><%= t("arena.pitch") %></p>
-      <p class="text-muted text-xs mt-1"><%= t("arena.reference") %></p>
-      <p class="text-muted text-sm mt-1"><%= t("arena.hypothetical") %></p>
-    </div>
+  <div class="flex flex-between flex-wrap gap-4 items-start mb-6">
+    <header class="arena-header">
+      <span class="arena-eyebrow"><%= t("arena.title") %></span>
+      <h1 class="arena-title"><%= t("arena.headline") %></h1>
+      <p class="arena-lead"><%= t("arena.lead") %></p>
+      <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
+    </header>
     <div class="flex gap-2 items-center">
       <% if @leaderboard.can_backtest? %>
         <%= link_to t("arena.cta.backtest"), new_arena_backtest_path, class: "btn btn-secondary btn-sm" %>

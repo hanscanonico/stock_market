@@ -1,0 +1,73 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Arena::Benchmark do
+  let(:spy) { create(:etf, symbol: "SPY") }
+  let(:dates) { [Date.new(2025, 3, 3), Date.new(2025, 3, 4), Date.new(2025, 3, 8), Date.new(2025, 3, 10)] }
+
+  def spy_closes(closes)
+    closes.each { |date, close| create(:stock_value, asset: spy, date: Date.iso8601(date), base_price: close) }
+  end
+
+  describe ".symbol_for" do
+    it "takes the strategy's own benchmark from the registry" do
+      own = Arena::StrategyRegistry::REGISTRY.transform_values(&:benchmark_symbol).compact
+
+      expect(own).to eq(goldbug: "GC=F", crypto_degen: "BTC-USD")
+    end
+
+    it "benchmarks a broad strategy against SPY" do
+      expect(described_class.symbol_for(Arena::Agent.new(strategy_key: "momentum_5d"))).to eq("SPY")
+    end
+
+    it "benchmarks Gold Bug against gold and Crypto Degen against bitcoin" do
+      expect(described_class.symbol_for(Arena::Agent.new(strategy_key: "goldbug"))).to eq("GC=F")
+      expect(described_class.symbol_for(Arena::Agent.new(strategy_key: "crypto_degen"))).to eq("BTC-USD")
+    end
+  end
+
+  describe "#series" do
+    def series(symbol: "SPY")
+      described_class.new(symbol: symbol, from: dates.first, to: dates.last).series(dates)
+    end
+
+    it "values $100k bought at the first day's close, carrying the last close over days without a bar" do
+      spy_closes("2025-03-03" => 200, "2025-03-04" => 210, "2025-03-07" => 190, "2025-03-10" => 220)
+
+      expect(series).to eq([[dates[0], 100_000], [dates[1], 105_000], [dates[2], 95_000], [dates[3], 110_000]])
+    end
+
+    it "is empty for a benchmark with no bar on or before the first day" do
+      spy_closes("2025-03-04" => 200)
+
+      expect(series).to eq([])
+    end
+
+    it "is empty for a benchmark that stopped quoting long before the first day" do
+      spy_closes("2025-01-06" => 200)
+
+      expect(series).to eq([])
+    end
+
+    it "is empty for an unknown symbol" do
+      expect(series(symbol: "NOPE")).to eq([])
+    end
+  end
+
+  describe "#return_pct" do
+    subject(:benchmark) { described_class.new(from: dates.first, to: dates.last) }
+
+    it "is the price change between two days, reading a weekend at Friday's close" do
+      spy_closes("2025-03-03" => 200, "2025-03-07" => 190)
+
+      expect(benchmark.return_pct(from: Date.new(2025, 3, 3), to: Date.new(2025, 3, 8))).to eq(-5)
+    end
+
+    it "is unknown without a price on the first day" do
+      spy_closes("2025-03-07" => 190)
+
+      expect(benchmark.return_pct(from: Date.new(2025, 3, 3), to: Date.new(2025, 3, 8))).to be_nil
+    end
+  end
+end

@@ -16,14 +16,8 @@ module Arena
         rounds.select(&:settled?)
       end
 
-      # What one stake became, rolled from round to round: each round's daily value times the settled rounds'
-      # growth before it. On a roll day the new round's opening value wins.
       def equity
-        growth = 1.to_d
-        rounds.each_with_object({}) do |round, points|
-          round.snapshots.each { |date, value| points[date] = growth * value }
-          growth *= round.final_value / round.starting_cash if round.settled?
-        end.to_a
+        EquityCurve.chain(rounds)
       end
     end
   end

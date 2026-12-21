@@ -3,7 +3,9 @@
 require "rails_helper"
 
 RSpec.describe "Alpha Arena" do
-  before { driven_by(:rack_test) }
+  before do |example|
+    driven_by(example.metadata[:js] ? :selenium_chrome_headless : :rack_test)
+  end
 
   it "shows the Alpha Arena link in the navbar" do
     visit root_path
@@ -30,15 +32,14 @@ RSpec.describe "Alpha Arena" do
     expect(page).to have_text("Hypothetical results: no real trades are placed")
   end
 
-  it "pitches the leaderboard as free, permanent and multi-asset with a monkey baseline" do
+  it "asks whether a strategy can beat the S&P 500 and names what the agents trade" do
     visit alpha_arena_path
 
-    expect(page).to have_text("Free to watch")
-    expect(page).to have_text("never ends")
-    expect(page).to have_text("stocks, ETFs, indexes, crypto, currencies and commodities")
-    expect(page).to have_text("reasoning is public")
-    expect(page).to have_text("Random Monkey")
-    expect(page).to have_text("Nof1")
+    aggregate_failures do
+      expect(page).to have_css("h1", text: "Can any strategy beat the S&P 500?")
+      expect(page).to have_text("stocks, ETFs, indexes, crypto and commodities")
+      expect(page).to have_no_text("currencies")
+    end
   end
 
   it "says the results are hypothetical on an agent page" do
@@ -49,15 +50,20 @@ RSpec.describe "Alpha Arena" do
     expect(page).to have_text("Hypothetical results: no real trades are placed")
   end
 
-  it "discloses slippage and marks the benchmark on the leaderboard" do
-    create(:arena_agent, horizon: "week", strategy_key: "market_baseline", name: "Mr. Market")
+  it "discloses slippage and scores every agent against the S&P 500" do
+    round = create(:arena_round, agent: create(:arena_agent, horizon: "week", name: "Chaser"), started_on: Date.current - 3)
+    create(:arena_snapshot, round: round, date: Date.current, total_value: 105_000)
+    spy = create(:etf, symbol: "SPY")
+    create(:stock_value, asset: spy, date: Date.current - 3, base_price: 500)
+    create(:stock_value, asset: spy, date: Date.current, base_price: 510)
 
     visit alpha_arena_path
 
     aggregate_failures do
       expect(page).to have_text("Fees Paid counts commission plus slippage")
-      expect(page).to have_css("tr", text: /Mr\. Market\s*Benchmark/)
-      expect(page).to have_text("Mr. Market is the benchmark")
+      expect(page).to have_css("tr", text: /S&P 500 \(SPY\).*\+2\.00%/m)
+      expect(page).to have_css("tr", text: /Chaser.*\+5\.00%\s*\+3\.00 pts/m)
+      expect(page).to have_css("td.text-success", text: "+3.00 pts")
     end
   end
 
@@ -153,6 +159,60 @@ RSpec.describe "Alpha Arena" do
     end
   end
 
+  it "shows an agent's rule, its edge over the S&P 500 and its settled rounds" do
+    agent = create(:arena_agent, horizon: "week", strategy_key: "momentum_5d", slug: "chaser")
+    create(:arena_round, :settled, agent: agent, started_on: Date.current - 10, rank: 2, return_pct: 4,
+                                   benchmark_return_pct: 1.5, final_value: 104_000)
+    round = create(:arena_round, agent: agent, started_on: Date.current - 3, cash_balance: 105_000)
+    [100_000, 105_000].each_with_index do |value, index|
+      create(:arena_snapshot, round: round, date: Date.current - 3 + (index * 3), total_value: value)
+    end
+    spy = create(:etf, symbol: "SPY")
+    create(:stock_value, asset: spy, date: Date.current - 3, base_price: 500)
+    create(:stock_value, asset: spy, date: Date.current, base_price: 510)
+
+    visit alpha_arena_agent_path(agent.slug)
+
+    aggregate_failures do
+      expect(page).to have_text("Buys the strongest recent performers")
+      expect(page).to have_text("Lookback (days): 5")
+      expect(page).to have_css(".arena-stat", text: /Current round\s*\+5\.00%/)
+      expect(page).to have_css(".arena-stat", text: /vs S&P 500\s*\+3\.00 pts\s*Beat it in 1 of 1 settled round/)
+      expect(find("#track-record tbody tr")).to have_text(/2\s*\+4\.00%\s*\+1\.50%\s*\+2\.50 pts/)
+    end
+  end
+
+  it "pages through a long transaction history" do
+    agent = create(:arena_agent, horizon: "year", slug: "busy")
+    round = create(:arena_round, agent: agent)
+    30.times { |n| create(:arena_trade, round: round, asset: create(:stock, symbol: "T#{n}"), executed_on: Date.current - n) }
+
+    visit alpha_arena_agent_path(agent.slug)
+
+    within("#transactions") do
+      expect(page).to have_text("T0")
+      expect(page).to have_no_text("T29")
+      click_link "2"
+    end
+    expect(page).to have_css("#transactions", text: "T29")
+  end
+
+  it "draws the agent's curve against the S&P 500", :js do
+    agent = create(:arena_agent, horizon: "week", slug: "drawn")
+    round = create(:arena_round, agent: agent, started_on: Date.current - 3)
+    create(:arena_snapshot, round: round, date: Date.current - 3, total_value: 100_000)
+    create(:arena_snapshot, round: round, date: Date.current, total_value: 105_000)
+    create(:stock_value, asset: create(:etf, symbol: "SPY"), date: Date.current - 3, base_price: 500)
+
+    visit alpha_arena_agent_path(agent.slug)
+
+    labels = page.document.synchronize do
+      chart = page.evaluate_script("window.Chart?.getChart(document.querySelector('.arena-chart canvas'))?.data.datasets.map(d => d.label)")
+      chart || raise(Capybara::ElementNotFound)
+    end
+    expect(labels).to eq([agent.name, "S&P 500 (SPY)"])
+  end
+
   it "links the leaderboard trades count to the agent's transaction history" do
     agent = create(:arena_agent, horizon: "week", name: "Counted Agent", slug: "counted-agent")
     create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000, trades_count: 3)
@@ -169,7 +229,7 @@ RSpec.describe "Alpha Arena" do
     visit alpha_arena_path
 
     aggregate_failures do
-      expect(page).to have_css(".badge-info", text: "1 Week")
+      expect(page).to have_css(".arena-tab[aria-current]", text: "1 Week")
       expect(page).to have_text("Week Agent")
       expect(page).to have_no_text("Fortnight Agent")
     end

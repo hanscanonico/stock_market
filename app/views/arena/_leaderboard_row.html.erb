@@ -1,0 +1,16 @@
+<tr class="asset-table-row">
+  <td class="font-mono"><%= row[:rank] %></td>
+  <td class="font-semibold">
+    <%= link_to row[:agent].name, alpha_arena_agent_path(row[:agent].slug), data: { turbo_frame: "_top" } %>
+    <span class="arena-agent-strategy"><%= row[:strategy] %></span>
+  </td>
+  <td class="font-mono text-right <%= arena_return_class(row[:current_return]) %>"><%= arena_pct(row[:current_return]) %></td>
+  <td class="font-mono text-right <%= arena_return_class(row[:edge]) %>"><%= arena_points(row[:edge]) %></td>
+  <td class="font-mono text-right"><%= t("arena.table.beaten_of", beaten: row[:beaten_rounds], count: row[:settled_rounds]) if row[:settled_rounds].positive? %></td>
+  <td class="font-mono text-right <%= arena_return_class(row[:avg_return]) %>"><%= arena_pct(row[:avg_return]) %></td>
+  <td class="font-mono text-right"><%= row[:wins] %></td>
+  <td class="font-mono text-right"><%= row[:fees_paid] ? number_to_currency(row[:fees_paid], precision: 0) : "—" %></td>
+  <td class="font-mono text-right">
+    <%= link_to row[:trades_count] || "—", alpha_arena_agent_path(row[:agent].slug, anchor: "transactions"), data: { turbo_frame: "_top" } %>
+  </td>
+</tr>

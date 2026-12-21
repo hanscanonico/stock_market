@@ -28,6 +28,11 @@
 - **Quote**: an asset's newest trusted close on or before a day, in its own currency and in USD, with a reason when the day's own close can't be used (`Arena::Quotes`). See ADR-0015.
 - **Carried position**: a held position valued from a quote that has a reason, at its trusted close or its USD entry price, not at 0. Trading never uses such a quote. See ADR-0015.
 
+- **Benchmark**: what an agent is compared with, bought at its first close and held with no costs (`Arena::Benchmark`). SPY for the leaderboard and agent pages; a backtest of a commodity or crypto strategy uses gold or bitcoin. Not an agent, so it has no rank. See ADR-0019.
+- **Edge**: an agent's return minus the benchmark's over the same days, in percentage points.
+- **Track record**: an agent's settled rounds, each with its return, the benchmark's and its rank.
+- **Equity curve**: an agent's value over time with each settled round's growth carried into the next, though every round restarts from fresh cash (`Arena::EquityCurve`).
+
 ## Operations
 
 - **Feature flag**: a Flipper feature, switched at `/admin/flipper`. A percentage of actors covers a stable share of keys, such as asset symbols, and raising it keeps the keys it already covered. See ADR-0011.

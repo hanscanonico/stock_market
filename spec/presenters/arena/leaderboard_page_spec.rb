@@ -81,7 +81,6 @@ RSpec.describe Arena::LeaderboardPage do
 
       row = described_class.build(params: { horizon: "week" }).rows.first
 
-      expect(row[:current_value]).to eq(123_000)
       expect(row[:current_return]).to eq(23.0)
     end
 
@@ -107,20 +106,72 @@ RSpec.describe Arena::LeaderboardPage do
       expect(row).to include(wins: 4, avg_return: nil)
     end
 
-    it "flags the house market baseline as the benchmark" do
-      create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current)
-      create(:arena_agent, horizon: "week", strategy_key: "market_baseline", name: "Mr. Market")
-      create(:arena_agent, :owned, horizon: "week", strategy_key: "market_baseline", name: "Copycat")
+    it "counts the settled rounds that beat the S&P 500" do
+      agent = create(:arena_agent, horizon: "week")
+      [[5.0, 2.0], [-1.0, -3.0], [1.0, 4.0], [6.0, nil]].each do |return_pct, benchmark_pct|
+        create(:arena_round, :settled, agent: agent, return_pct: return_pct, benchmark_return_pct: benchmark_pct)
+      end
 
-      flags = described_class.build(params: { horizon: "week" }).rows.to_h { |row| [row[:agent].name, row[:benchmark]] }
-
-      expect(flags).to eq("Mr. Market" => true, "Copycat" => false)
+      expect(described_class.build(params: { horizon: "week" }).rows.first).to include(beaten_rounds: 2, settled_rounds: 4)
     end
 
     it "issues a constant number of queries regardless of agent count" do
       create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current)
 
       expect(queries_to_build_rows(2)).to eq(queries_to_build_rows(6))
+    end
+  end
+
+  describe "#standings" do
+    let(:today) { Date.new(2026, 11, 20) }
+
+    def open_round(name, value:, started_on: today - 4)
+      round = create(:arena_round, agent: create(:arena_agent, horizon: "week", name: name), started_on: started_on)
+      create(:arena_snapshot, round: round, date: today, total_value: value)
+    end
+
+    def names(page)
+      page.standings.map { |row| row == page.benchmark_row ? "S&P 500" : row[:agent].name }
+    end
+
+    before do
+      spy = create(:etf, symbol: "SPY")
+      { today - 4 => 500, today - 1 => 520, today => 510 }.each { |date, close| create(:stock_value, asset: spy, date: date, base_price: close) }
+    end
+
+    it "places the S&P 500 among the agents by its return since the board's round began" do
+      open_round("Ahead", value: 103_000)
+      open_round("Behind", value: 101_000)
+      create(:arena_agent, horizon: "week", name: "Waiting")
+      page = described_class.build(params: {})
+
+      aggregate_failures do
+        expect(names(page)).to eq(["Ahead", "S&P 500", "Behind", "Waiting"])
+        expect(page.benchmark_row).to have_attributes(return_pct: 2.0, since: today - 4)
+        expect(page.rows.pluck(:edge)).to eq([1.0, -1.0, nil])
+        expect(page.rows.pluck(:rank)).to eq([1, 2, 3])
+      end
+    end
+
+    it "compares an agent that joined late from its own first day" do
+      open_round("Early", value: 103_000)
+      open_round("Late", value: 100_000, started_on: today - 1)
+
+      edges = described_class.build(params: {}).rows.to_h { |row| [row[:agent].name, row[:edge]] }
+
+      expect(edges).to eq("Early" => 1.0, "Late" => 1.92)
+    end
+
+    context "without a price for the S&P 500" do
+      it "lists the agents alone, with no edge" do
+        Asset.find_by_symbol("SPY").asset_values.delete_all
+        create(:stock_value, asset: create(:stock, symbol: "ANY"), date: today)
+        open_round("Alone", value: 103_000)
+        page = described_class.build(params: {})
+
+        expect(page.standings).to eq(page.rows)
+        expect(page.rows.first[:edge]).to be_nil
+      end
     end
   end
 

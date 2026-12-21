@@ -1,11 +1,19 @@
-<div class="arena-tabs flex gap-2 mb-4 flex-wrap">
+<nav class="arena-tabs" aria-label="<%= t("arena.tabs_label") %>">
   <% leaderboard.horizons.each do |horizon| %>
-    <%= link_to t("arena.horizons.#{horizon}"),
-                alpha_arena_path(horizon: horizon),
-                class: "badge #{'badge-info' if horizon == leaderboard.selected_horizon}",
+    <%= link_to t("arena.horizons.#{horizon}"), alpha_arena_path(horizon: horizon),
+                class: "arena-tab", aria: { current: ("page" if horizon == leaderboard.selected_horizon) },
                 data: { turbo_frame: "arena_leaderboard", turbo_action: "advance" } %>
   <% end %>
-</div>
+</nav>
+
+<% if leaderboard.ai_chart %>
+  <section class="arena-panel">
+    <h2 class="arena-panel-title"><%= t("arena.ai_chart.title") %></h2>
+    <p class="text-sm text-muted m-0"><%= t("arena.ai_chart.subtitle", date: l(leaderboard.ai_chart.since, format: :session)) %></p>
+    <%= render "arena/line_chart", data: leaderboard.ai_chart.data, options: leaderboard.ai_chart.options,
+                                   label: t("arena.ai_chart.title") %>
+  </section>
+<% end %>
 
 <% if leaderboard.rows.empty? %>
   <div class="empty-state text-center mt-6">
@@ -18,39 +26,30 @@
         <tr>
           <th><%= t("arena.table.rank") %></th>
           <th><%= t("arena.table.agent") %></th>
-          <th><%= t("arena.table.return") %></th>
-          <th><%= t("arena.table.portfolio_value") %></th>
-          <th><%= t("arena.table.wins") %></th>
-          <th><%= t("arena.table.avg_return") %></th>
-          <th><%= t("arena.table.fees") %></th>
-          <th><%= t("arena.table.trades") %></th>
+          <th class="text-right"><%= t("arena.table.return") %></th>
+          <th class="text-right"><%= t("arena.table.edge") %></th>
+          <th class="text-right"><%= t("arena.table.beaten") %></th>
+          <th class="text-right"><%= t("arena.table.avg_return") %></th>
+          <th class="text-right"><%= t("arena.table.wins") %></th>
+          <th class="text-right"><%= t("arena.table.fees") %></th>
+          <th class="text-right"><%= t("arena.table.trades") %></th>
         </tr>
       </thead>
       <tbody>
-        <% leaderboard.rows.each do |row| %>
-          <tr class="asset-table-row">
-            <td class="font-mono"><%= row[:rank] %></td>
-            <td class="font-semibold"><%= link_to row[:agent].name, alpha_arena_agent_path(row[:agent].slug), data: { turbo_frame: "_top" } %>
-              <% if row[:benchmark] %><span class="badge badge-info ml-2"><%= t("arena.benchmark.badge") %></span><% end %>
-            </td>
-            <td class="font-mono text-sm <%= arena_return_class(row[:current_return]) %>">
-              <%= row[:current_return] ? number_to_percentage(row[:current_return], precision: 2) : "—" %>
-            </td>
-            <td class="font-mono text-sm"><%= row[:current_value] ? number_to_currency(row[:current_value]) : "—" %></td>
-            <td class="font-mono text-sm"><%= row[:wins] %></td>
-            <td class="font-mono text-sm">
-              <%= row[:avg_return] ? number_to_percentage(row[:avg_return], precision: 2) : "—" %>
-            </td>
-            <td class="font-mono text-sm"><%= row[:fees_paid] ? number_to_currency(row[:fees_paid]) : "—" %></td>
-            <td class="font-mono text-sm">
-              <%= link_to row[:trades_count] || "—", alpha_arena_agent_path(row[:agent].slug, anchor: "transactions"), data: { turbo_frame: "_top" } %>
-            </td>
-          </tr>
+        <% leaderboard.standings.each do |row| %>
+          <% if row == leaderboard.benchmark_row %>
+            <%= render "arena/benchmark_row", row: row %>
+          <% else %>
+            <%= render "arena/leaderboard_row", row: row %>
+          <% end %>
         <% end %>
       </tbody>
     </table>
   </div>
-  <p class="text-muted text-xs mt-2"><%= t("arena.min_sample", count: leaderboard.min_settled_rounds) %></p>
-  <p class="text-muted text-xs mt-1"><%= t("arena.slippage", min: leaderboard.slippage_range_bps.first, max: leaderboard.slippage_range_bps.last) %></p>
-  <p class="text-muted text-xs mt-1"><%= t("arena.benchmark.note", name: leaderboard.benchmark_label) %></p>
+  <div class="arena-notes">
+    <p><%= t("arena.benchmark.note") %></p>
+    <p><%= t("arena.slippage", min: leaderboard.slippage_range_bps.first, max: leaderboard.slippage_range_bps.last) %></p>
+    <p><%= t("arena.min_sample", count: leaderboard.min_settled_rounds) %></p>
+    <p><%= t("arena.reference") %></p>
+  </div>
 <% end %>

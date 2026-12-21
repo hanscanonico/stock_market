@@ -16,6 +16,7 @@ module Arena
       # Settlement and its closing snapshot commit together under the round lock,
       # so a crash can't leave a settled round without its final equity point.
       @round.with_lock do
+        @round.benchmark_return_pct = benchmark_return_pct
         @round.settle!(final_value: Valuation.sum(marks, cash: @round.cash_balance))
         SnapshotService.call(round: @round, on: @settle_on)
       end
@@ -24,6 +25,10 @@ module Arena
     end
 
     private
+
+    def benchmark_return_pct
+      Benchmark.new(from: @round.started_on, to: @settle_on).return_pct(from: @round.started_on, to: @settle_on)
+    end
 
     def report_carried(marks)
       return if marks.empty?
