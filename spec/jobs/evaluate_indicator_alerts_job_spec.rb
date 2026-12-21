@@ -180,4 +180,70 @@ RSpec.describe EvaluateIndicatorAlertsJob do
       expect(bad_alert.reload.last_triggered_at).to be_nil
     end
   end
+
+  describe "an alert whose value is too large to store" do
+    let(:stock_owner) { create(:user, :pro) }
+    let(:crypto_owner) { create(:user, :pro) }
+    let(:crypto) { create(:crypto) }
+    let(:dates) { (1..40).map { |i| Date.current - (40 - i).days } }
+    let!(:rsi_alert) do
+      create(:indicator_alert, user: stock_owner, asset: asset, indicator_kind: "rsi", period: 14,
+                               output: "value", comparator: "is_below", threshold: 50)
+    end
+    let!(:force_alert) do
+      create(:indicator_alert, user: crypto_owner, asset: crypto, indicator_kind: "force_index", period: 9,
+                               output: "value", comparator: "is_below", threshold: 0)
+    end
+
+    before do
+      seed_asset_values(asset, dates) { |_, i| { open: 200.0 - i, close: 200.0 - i } }
+      seed_asset_values(crypto, dates) do |_, i|
+        { open: 80_000.0 - (1000 * i), close: 80_000.0 - (1000 * i), volume: 48_000_000_000 }
+      end
+    end
+
+    it "fires and emails both owners, with the real value in the email" do
+      expect { described_class.perform_now }
+        .to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+        .with(stock_owner, [{ alert: rsi_alert, value: kind_of(Numeric) }])
+        .and have_enqueued_mail(IndicatorAlertMailer, :triggered)
+        .with(crypto_owner, [{ alert: force_alert, value: be < -1e12 }])
+    end
+
+    it "marks the oversized alert as fired with no stored value" do
+      described_class.perform_now
+
+      expect(force_alert.reload).to have_attributes(last_triggered_at: be_present, last_value: nil)
+    end
+  end
+
+  describe "an alert that fails to claim" do
+    let(:other_user) { create(:user, :pro) }
+    let!(:bad_alert) { triggering_alert }
+    let!(:good_alert) { triggering_alert(user: other_user) }
+    let(:failure) { ActiveRecord::StatementInvalid.new("lock failed") }
+
+    before do
+      create_values(asset)
+      skip_sentry_job_wrapper(described_class, ActionMailer::MailDeliveryJob)
+      allow(Sentry).to receive_messages(initialized?: true, capture_exception: nil)
+      allow(Indicators::ConditionEvaluationService).to receive(:answers).and_wrap_original do |original, pairs|
+        loaded = pairs.map(&:first).find { |alert| alert == bad_alert }
+        allow(loaded).to receive(:claim_trigger!).and_raise(failure)
+        original.call(pairs)
+      end
+    end
+
+    it "still fires and emails the other alerts" do
+      expect { described_class.perform_now }
+        .to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+        .with(other_user, [{ alert: good_alert, value: kind_of(Numeric) }])
+    end
+
+    it "reports the error to Sentry" do
+      described_class.perform_now
+
+      expect(Sentry).to have_received(:capture_exception).with(failure, extra: { indicator_alert_id: bad_alert.id })
+    end
+  end
 end

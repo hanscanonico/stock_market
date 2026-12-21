@@ -15,15 +15,19 @@ module Indicators
       return 0 if specs.empty?
 
       readings = ConditionEvaluationService.readings(specs.map { |spec| [spec, @asset] })
-      known = readings.reject { |_, reading| reading.value.nil? }
-      known.each { |(spec, _), reading| record(spec, reading) }
-      known.size
+      storable = readings.select { |_, reading| storable?(reading.value) }
+      storable.each { |(spec, _), reading| record(spec, reading) }
+      storable.size
     end
 
     private
 
     def distinct_specs
       IndicatorAlert.active.where(asset_id: @asset.id).flat_map(&:indicator_specs).uniq
+    end
+
+    def storable?(value)
+      !value.nil? && IndicatorSnapshot.fits_numeric_column?(:value, value)
     end
 
     def record(spec, reading)

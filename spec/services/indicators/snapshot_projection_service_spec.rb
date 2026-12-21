@@ -71,6 +71,30 @@ RSpec.describe Indicators::SnapshotProjectionService do
     end
   end
 
+  context "with one reading too large for the column" do
+    let(:crypto) { create(:crypto) }
+
+    before do
+      dates = (1..40).map { |i| Date.current - (40 - i).days }
+      seed_asset_values(crypto, dates) do |_, i|
+        { open: 80_000.0 - (1000 * i), close: 80_000.0 - (1000 * i), volume: 48_000_000_000 }
+      end
+      create(:indicator_alert, asset: crypto, indicator_kind: "rsi", period: 14, output: "value",
+                               comparator: "is_below", threshold: 50)
+      create(:indicator_alert, asset: crypto, indicator_kind: "force_index", period: 9, output: "value",
+                               comparator: "is_below", threshold: 0, user: create(:user))
+    end
+
+    it "records the reading that fits and skips the other" do
+      described_class.call(asset: crypto)
+      expect(IndicatorSnapshot.pluck(:spec_key)).to contain_exactly("rsi|14||value")
+    end
+
+    it "counts only the recorded reading" do
+      expect(described_class.call(asset: crypto)).to eq(1)
+    end
+  end
+
   context "without enough history" do
     it "writes nothing" do
       create(:stock_value, asset: asset, date: Date.current, base_price: 100)
