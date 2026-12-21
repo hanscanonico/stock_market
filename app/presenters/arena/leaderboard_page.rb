@@ -6,8 +6,7 @@ module Arena
     DEFAULT_HORIZON = "week"
     MIN_SETTLED_ROUNDS = 5
 
-    Record = Data.define(:settled, :beaten, :average_return)
-    NO_RECORD = Record.new(settled: 0, beaten: 0, average_return: nil)
+    NO_RECORD = { settled_rounds: 0, beaten_rounds: 0, avg_return: nil }.freeze
     BenchmarkRow = Data.define(:since, :return_pct)
 
     def self.build(params:, viewer: nil, ability: Ability.new(viewer))
@@ -67,9 +66,8 @@ module Arena
     def benchmark_row
       return @benchmark_row if defined?(@benchmark_row)
 
-      since = open_rounds.each_value.map(&:started_on).min
-      return_pct = benchmark_return(since) if since
-      @benchmark_row = return_pct && BenchmarkRow.new(since: since, return_pct: return_pct)
+      return_pct = benchmark&.return_pct(from: board_start, to: latest_date)
+      @benchmark_row = return_pct && BenchmarkRow.new(since: board_start, return_pct: return_pct)
     end
 
     def ai_chart
@@ -107,39 +105,32 @@ module Arena
         averages = settled.having("COUNT(*) >= ?", MIN_SETTLED_ROUNDS).average(:return_pct)
         beaten = settled.beat_benchmark.count
         settled.count.to_h do |id, count|
-          [id, Record.new(settled: count, beaten: beaten.fetch(id, 0), average_return: averages[id]&.to_f&.round(2))]
+          [id, { settled_rounds: count, beaten_rounds: beaten.fetch(id, 0), avg_return: averages[id] }]
         end
       end
     end
 
-    def latest_snapshots
-      @latest_snapshots ||=
-        if latest_date.nil?
-          {}
-        else
-          Arena::Snapshot.where(arena_round_id: open_rounds.values.map(&:id), date: ..latest_date)
-                         .order(:arena_round_id, date: :desc)
-                         .group_by(&:arena_round_id)
-                         .transform_values(&:first)
-        end
+    # { round_id => value }
+    def latest_values
+      @latest_values ||=
+        Arena::Snapshot.where(arena_round_id: open_rounds.values.map(&:id), date: ..latest_date)
+                       .order(:arena_round_id, date: :desc)
+                       .pluck(Arel.sql("DISTINCT ON (arena_round_id) arena_round_id, total_value")).to_h
     end
 
     def row_for(agent)
       round = open_rounds[agent.id]
       current_return = round&.return_pct_at(portfolio_value(round))
-      benchmark_return = benchmark_return(round.started_on) if current_return
-      record = records.fetch(agent.id, NO_RECORD)
+      benchmark_return = round.benchmark_return_pct_on(latest_date, benchmark: benchmark) if current_return
       {
         agent: agent,
-        strategy: I18n.t("arena.strategies.#{agent.strategy_key}"),
+        strategy: Arena::StrategyRegistry.description_for(agent.strategy_key),
         current_return: current_return,
-        edge: benchmark_return && (current_return - benchmark_return).round(2),
+        edge: benchmark_return && (current_return - benchmark_return),
         wins: wins.fetch(agent.id, 0),
-        settled_rounds: record.settled,
-        beaten_rounds: record.beaten,
-        avg_return: record.average_return,
         fees_paid: round&.fees_paid,
-        trades_count: round&.trades_count
+        trades_count: round&.trades_count,
+        **records.fetch(agent.id, NO_RECORD)
       }
     end
 
@@ -147,21 +138,21 @@ module Arena
       return nil if latest_date.nil?
 
       # Arena::DailyJob's snapshot avoids a per-position N+1; only a round opened today lacks one.
-      snapshot = latest_snapshots[round.id]
-      snapshot&.total_value || Arena::ValuationService.call(round: round, on: latest_date)
+      latest_values[round.id] || Arena::ValuationService.call(round: round, on: latest_date)
     end
 
-    def benchmark_return(since)
-      return nil if latest_date.nil?
+    def board_start
+      @board_start ||= open_rounds.each_value.map(&:started_on).min
+    end
 
-      @benchmark ||= Benchmark.new(from: open_rounds.each_value.map(&:started_on).min, to: latest_date)
-      @benchmark.return_pct(from: since, to: latest_date)&.to_f&.round(2)
+    def benchmark
+      @benchmark ||= Benchmark.new(from: board_start, to: latest_date) if board_start && latest_date
     end
 
     def latest_date
       return @latest_date if defined?(@latest_date)
 
-      @latest_date = Assets::Value.maximum(:date)
+      @latest_date = Asset.newest_price_date
     end
   end
 end

@@ -27,9 +27,9 @@ RSpec.describe Arena::Benchmark do
     end
   end
 
-  describe "#series" do
+  describe ".series" do
     def series(symbol: "SPY")
-      described_class.new(symbol: symbol, from: dates.first, to: dates.last).series(dates)
+      described_class.series(dates, symbol: symbol)
     end
 
     it "values $100k bought at the first day's close, carrying the last close over days without a bar" do
@@ -48,6 +48,10 @@ RSpec.describe Arena::Benchmark do
       spy_closes("2025-01-06" => 200)
 
       expect(series).to eq([])
+    end
+
+    it "is empty for no dates" do
+      expect(described_class.series([])).to eq([])
     end
 
     it "is empty for an unknown symbol" do

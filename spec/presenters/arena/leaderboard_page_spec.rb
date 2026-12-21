@@ -159,7 +159,7 @@ RSpec.describe Arena::LeaderboardPage do
 
       edges = described_class.build(params: {}).rows.to_h { |row| [row[:agent].name, row[:edge]] }
 
-      expect(edges).to eq("Early" => 1.0, "Late" => 1.92)
+      expect(edges).to eq("Early" => 1.0, "Late" => 1.9231)
     end
 
     context "without a price for the S&P 500" do

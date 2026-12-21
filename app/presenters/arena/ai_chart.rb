@@ -3,7 +3,7 @@
 module Arena
   # The house Claude agents, the Random Monkey and the S&P 500 since the first day they all have a value.
   class AiChart
-    STRATEGIES = LineChart::STRATEGY_COLORS.keys
+    STRATEGIES = [*StrategyRegistry.claude_keys, "random_monkey"].freeze
     MAX_SPAN = 1.year
     MIN_DAYS = 5
 
@@ -14,7 +14,6 @@ module Arena
     end
 
     def initialize(horizon:, on:)
-      @on = on
       @agents = Agent.active.listed.where(user_id: nil, horizon: horizon, strategy_key: STRATEGIES)
                      .sort_by { |agent| STRATEGIES.index(agent.strategy_key) }
       @curves = EquityCurve.by_agent(@agents.map(&:id), since: on - MAX_SPAN)
@@ -31,9 +30,9 @@ module Arena
     def data
       lines = @agents.map do |agent|
         LineChart.line(StrategyRegistry.label_for(agent.strategy_key), growth(@curves[agent.id].to_h),
-                       color: LineChart::STRATEGY_COLORS.fetch(agent.strategy_key))
+                       color: LineChart.color_for(agent.strategy_key))
       end
-      { labels: dates.map { |date| I18n.l(date, format: :session) }, datasets: [*lines, *benchmark_line] }
+      LineChart.payload(dates, [*lines, *benchmark_line])
     end
 
     def options
@@ -57,7 +56,7 @@ module Arena
     end
 
     def benchmark_line
-      series = Benchmark.new(from: since, to: @on).series(dates)
+      series = Benchmark.series(dates)
       [LineChart.benchmark(I18n.t("arena.benchmark.name"), growth(series.to_h))] if series.any?
     end
   end

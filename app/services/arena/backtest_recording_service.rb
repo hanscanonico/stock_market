@@ -37,13 +37,7 @@ module Arena
 
     def benchmark_summary
       symbol = Benchmark.symbol_for(@backtest.agent)
-      { benchmark_symbol: symbol, benchmark: series_json(benchmark_series(symbol, @run.equity.map(&:first))) }
-    end
-
-    def benchmark_series(symbol, dates)
-      return [] if dates.empty?
-
-      Benchmark.new(symbol: symbol, from: dates.first, to: dates.last).series(dates)
+      { benchmark_symbol: symbol, benchmark: series_json(Benchmark.series(@run.equity.map(&:first), symbol: symbol)) }
     end
 
     def series_json(series)

@@ -14,13 +14,7 @@
         <span class="badge badge-info"><%= t("arena.horizons.#{@agent_page.agent.horizon}") %></span>
       <% end %>
       <p class="mt-3 mb-1"><%= @agent_page.strategy_description %></p>
-      <% if @agent_page.setting_rows.any? %>
-        <p class="text-sm text-muted">
-          <% @agent_page.setting_rows.each do |label, value| %>
-            <span class="mr-3"><%= label %>: <strong><%= value %></strong></span>
-          <% end %>
-        </p>
-      <% end %>
+      <p class="text-sm text-muted"><%= render "arena/settings", settings: @agent_page.settings %></p>
       <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
     </header>
     <% if @agent_page.can_backtest? %>
@@ -30,33 +24,18 @@
 
   <% if @agent_page.round %>
     <div class="arena-stats">
-      <div class="arena-stat">
-        <div class="arena-stat-label"><%= t("arena.agent.current_round") %></div>
-        <div class="arena-stat-value <%= arena_return_class(@agent_page.current_return) %>"><%= arena_pct(@agent_page.current_return) %></div>
-        <div class="arena-stat-note"><%= t("arena.agent.since", date: l(@agent_page.round.started_on, format: :session)) %></div>
-      </div>
-      <div class="arena-stat">
-        <div class="arena-stat-label"><%= t("arena.benchmark.name") %></div>
-        <div class="arena-stat-value <%= arena_return_class(@agent_page.benchmark_return) %>"><%= arena_pct(@agent_page.benchmark_return) %></div>
-        <div class="arena-stat-note"><%= t("arena.agent.same_days") %></div>
-      </div>
-      <div class="arena-stat">
-        <div class="arena-stat-label"><%= t("arena.table.edge") %></div>
-        <div class="arena-stat-value <%= arena_return_class(@agent_page.edge) %>"><%= arena_points(@agent_page.edge) %></div>
-        <% if @agent_page.settled_count.positive? %>
-          <div class="arena-stat-note"><%= t("arena.agent.beaten", beaten: @agent_page.beaten_count, count: @agent_page.settled_count) %></div>
-        <% end %>
-      </div>
-      <div class="arena-stat">
-        <div class="arena-stat-label"><%= t("arena.agent.portfolio_value") %></div>
-        <div class="arena-stat-value"><%= @agent_page.current_value ? number_to_currency(@agent_page.current_value, precision: 0) : "—" %></div>
-        <div class="arena-stat-note"><%= t("arena.agent.cash_and_costs", cash: number_to_currency(@agent_page.round.cash_balance, precision: 0), costs: number_to_currency(@agent_page.round.fees_paid, precision: 0)) %></div>
-      </div>
-      <div class="arena-stat">
-        <div class="arena-stat-label"><%= t("arena.agent.max_drawdown") %></div>
-        <div class="arena-stat-value"><%= arena_pct(@agent_page.max_drawdown) %></div>
-        <div class="arena-stat-note"><%= t("arena.agent.all_rounds") %></div>
-      </div>
+      <%= render "arena/stat", label: t("arena.agent.current_round"), value: arena_pct(@agent_page.current_return),
+                               tone: arena_return_class(@agent_page.current_return),
+                               note: t("arena.agent.since", date: l(@agent_page.round.started_on, format: :session)) %>
+      <%= render "arena/stat", label: t("arena.benchmark.name"), value: arena_pct(@agent_page.benchmark_return),
+                               tone: arena_return_class(@agent_page.benchmark_return), note: t("arena.agent.same_days") %>
+      <%= render "arena/stat", label: t("arena.table.edge"), value: arena_points(@agent_page.edge),
+                               tone: arena_return_class(@agent_page.edge), note: arena_beaten_note(@agent_page) %>
+      <%= render "arena/stat", label: t("arena.agent.portfolio_value"), value: arena_money(@agent_page.current_value),
+                               note: t("arena.agent.cash_and_costs", cash: arena_money(@agent_page.round.cash_balance),
+                                                                     costs: arena_money(@agent_page.round.fees_paid)) %>
+      <%= render "arena/stat", label: t("arena.agent.max_drawdown"), value: arena_pct(@agent_page.max_drawdown),
+                               note: t("arena.agent.all_rounds") %>
     </div>
 
     <% if @agent_page.chart? %>

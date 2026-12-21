@@ -41,7 +41,7 @@ module Arena
     def latest_date
       return @latest_date if defined?(@latest_date)
 
-      @latest_date = Assets::Value.maximum(:date)
+      @latest_date = Asset.newest_price_date
     end
   end
 end

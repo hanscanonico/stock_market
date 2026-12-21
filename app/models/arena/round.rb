@@ -34,11 +34,15 @@ module Arena
         starting_cash: STARTING_CASH, cash_balance: STARTING_CASH, status: "open" }
     end
 
-    # The return +value+ stands for while the round is open; settlement stores its own, unrounded.
     def return_pct_at(value)
       return nil if value.nil? || starting_cash.to_d.zero?
 
-      ((value - starting_cash) / starting_cash * 100).to_f.round(2)
+      Backtest.return_pct(value, starting_cash)
+    end
+
+    # Over the round's own days. Pass +benchmark+ to share its closes between rounds.
+    def benchmark_return_pct_on(date, benchmark: Benchmark.new(from: started_on, to: date))
+      benchmark.return_pct(from: started_on, to: date)
     end
 
     def edge_pct
@@ -52,7 +56,7 @@ module Arena
 
     # Mark-to-market settlement: return is net of fees (already charged on trades).
     def apply_settlement(final_value:)
-      pct = starting_cash.to_d.zero? ? 0 : ((final_value - starting_cash) / starting_cash * 100)
+      pct = return_pct_at(final_value) || 0
       assign_attributes(final_value: final_value, return_pct: pct.to_d.clamp(-RETURN_PCT_LIMIT, RETURN_PCT_LIMIT),
                         status: "settled")
     end

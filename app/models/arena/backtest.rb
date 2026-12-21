@@ -56,7 +56,7 @@ module Arena
     end
 
     def settings
-      StrategyRegistry.tunable_settings(config)
+      StrategyRegistry.settings_for(strategy_key, config)
     end
 
     def frictionless?

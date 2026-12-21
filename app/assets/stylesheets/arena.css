@@ -17,14 +17,6 @@
   margin: 0 0 var(--space-3);
 }
 
-.arena-eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  letter-spacing: var(--letter-spacing-wider);
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
 .arena-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -89,30 +81,11 @@
   background: var(--paper-soft);
 }
 
-.arena-stat-label {
-  font-size: var(--font-size-xs);
-  color: var(--ink-muted);
-  margin-bottom: var(--space-1);
-}
-
 .arena-stat-value {
   font-family: var(--font-mono);
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-semibold);
   font-variant-numeric: tabular-nums;
-}
-
-.arena-stat-note {
-  font-size: var(--font-size-xs);
-  color: var(--ink-muted);
-  margin-top: var(--space-1);
-}
-
-.arena-agent-strategy {
-  display: block;
-  color: var(--ink-muted);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-normal);
 }
 
 .assets-table tr.arena-benchmark-row,
@@ -122,10 +95,7 @@
 }
 
 .arena-notes {
-  margin-top: var(--space-4);
   max-width: 46rem;
-  color: var(--ink-muted);
-  font-size: var(--font-size-xs);
 }
 
 .arena-notes p {

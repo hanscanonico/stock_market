@@ -20,26 +20,22 @@ module Arena
       @agent = agent
       @ability = ability
       @round  = agent.current_round
-      @latest = Assets::Value.maximum(:date)
+      @latest = Asset.newest_price_date
       @paginate = paginate
     end
 
     attr_reader :agent, :round
 
     def strategy_description
-      I18n.t("arena.strategies.#{@agent.strategy_key}")
+      Arena::StrategyRegistry.description_for(@agent.strategy_key)
     end
 
-    def setting_rows
-      entry = Arena::StrategyRegistry.fetch(@agent.strategy_key)
-      settings = entry.defaults.slice(*entry.params.keys).merge(@agent.config.symbolize_keys.slice(*entry.params.keys))
-      settings.map { |key, value| [I18n.t("arena.agents.form.param_labels.#{key}"), value] }
+    def settings
+      Arena::StrategyRegistry.settings_for(@agent.strategy_key, @agent.config)
     end
 
     def current_value
-      return nil unless @round && @latest
-
-      @current_value ||= Arena::ValuationService.call(round: @round, on: @latest)
+      Arena::Valuation.sum(marks, cash: @round.cash_balance) if @round && @latest
     end
 
     def current_return
@@ -47,14 +43,13 @@ module Arena
     end
 
     def benchmark_return
-      return nil if current_return.nil?
+      return @benchmark_return if defined?(@benchmark_return)
 
-      @benchmark_return ||= Benchmark.new(from: @round.started_on, to: @latest)
-                                     .return_pct(from: @round.started_on, to: @latest)&.to_f&.round(2)
+      @benchmark_return = (@round.benchmark_return_pct_on(@latest) if current_return)
     end
 
     def edge
-      benchmark_return && (current_return - benchmark_return).round(2)
+      benchmark_return && (current_return - benchmark_return)
     end
 
     def max_drawdown
@@ -67,10 +62,10 @@ module Arena
 
     def chart_data
       dates = equity.map(&:first)
-      benchmark = Benchmark.new(from: dates.first, to: dates.last).series(dates)
+      benchmark = Benchmark.series(dates)
       lines = [LineChart.line(@agent.name, money(equity))]
       lines << LineChart.benchmark(I18n.t("arena.benchmark.name"), money(benchmark)) if benchmark.any?
-      { labels: dates.map { |date| I18n.l(date, format: :session) }, datasets: lines }
+      LineChart.payload(dates, lines)
     end
 
     def chart_options
@@ -93,11 +88,8 @@ module Arena
       return [] unless @round && @latest
 
       @positions ||= begin
-        open = @round.positions.status_open.includes(:asset).to_a
-        fees = buy_fees(open.map(&:asset_id))
-        Arena::Valuation.new(market: Arena::StoredMarket.new, on: @latest).marks(open).map do |mark|
-          position_row(mark, fees)
-        end
+        fees = buy_fees(marks.map { |mark| mark.position.asset_id })
+        marks.map { |mark| position_row(mark, fees) }
       end
     end
 
@@ -126,6 +118,11 @@ module Arena
     end
 
     private
+
+    def marks
+      @marks ||= Arena::Valuation.new(market: Arena::StoredMarket.new, on: @latest)
+                                 .marks(@round.positions.status_open.includes(:asset).to_a)
+    end
 
     def equity
       @equity ||= EquityCurve.by_agent([@agent.id]).fetch(@agent.id, [])

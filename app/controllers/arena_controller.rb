@@ -10,7 +10,7 @@ class ArenaController < ApplicationController
   def show
     @agent_page = Arena::AgentPage.build(
       slug: params[:slug], viewer: current_user, ability: current_ability,
-      paginate: ->(scope, **options) { pagy(scope, **options) }
+      paginate: method(:pagy)
     )
   rescue ActiveRecord::RecordNotFound
     redirect_to alpha_arena_path
