@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe "Localized French URLs" do
   let!(:stock) { create(:stock, symbol: "EXAS", name: "Exact Sciences Corp.") }
-  let(:html) { Nokogiri::HTML(response.body) }
+  let(:html) { response.parsed_body }
 
   before do
     host! "vantage-ledger.com"

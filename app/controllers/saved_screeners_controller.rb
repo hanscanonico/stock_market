@@ -15,8 +15,7 @@ class SavedScreenersController < ApplicationController
       Funnel::ActivateService.call(user: current_user, via: "saved_screener")
       redirect_to saved_screeners_path, notice: t("saved_screeners.flash.created")
     else
-      redirect_back fallback_location: screeners_path,
-                    alert: @saved_screener.errors.full_messages.to_sentence
+      redirect_back_or_to(screeners_path, alert: @saved_screener.errors.full_messages.to_sentence)
     end
   end
 
@@ -35,7 +34,7 @@ class SavedScreenersController < ApplicationController
     @saved_screener.destroy!
 
     if params[:origin] == "screener"
-      redirect_back fallback_location: saved_screeners_path, notice: t("saved_screeners.flash.deleted")
+      redirect_back_or_to(saved_screeners_path, notice: t("saved_screeners.flash.deleted"))
       return
     end
 
@@ -51,10 +50,9 @@ class SavedScreenersController < ApplicationController
 
   def rename
     if @saved_screener.update(rename_params)
-      redirect_back fallback_location: saved_screeners_path, notice: t("saved_screeners.flash.renamed")
+      redirect_back_or_to(saved_screeners_path, notice: t("saved_screeners.flash.renamed"))
     else
-      redirect_back fallback_location: saved_screeners_path,
-                    alert: @saved_screener.errors.full_messages.to_sentence
+      redirect_back_or_to(saved_screeners_path, alert: @saved_screener.errors.full_messages.to_sentence)
     end
   end
 
@@ -63,7 +61,7 @@ class SavedScreenersController < ApplicationController
   end
 
   def set_saved_screener
-    @saved_screener = current_user.saved_screeners.find(params[:id])
+    @saved_screener = current_user.saved_screeners.find(params.expect(:id))
   end
 
   def create_params

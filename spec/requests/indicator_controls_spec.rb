@@ -13,7 +13,7 @@ RSpec.describe "Indicator controls" do
   it "colours each period's dot with that period's line colour" do
     get indicator_instrument_path(stock.symbol, kind: :sma)
 
-    dots = Nokogiri::HTML(response.body).css(".indicator-chip .indicator-color-dot").pluck("style")
+    dots = response.parsed_body.css(".indicator-chip .indicator-color-dot").pluck("style")
     expect(dots).to eq([
       "--dot-color: rgb(255, 165, 0)",
       "--dot-color: rgb(153, 102, 255)",

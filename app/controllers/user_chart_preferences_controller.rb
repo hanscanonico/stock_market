@@ -11,7 +11,7 @@ class UserChartPreferencesController < ApplicationController
   def add_indicator
     kind = params[:kind].to_s
     @config = IndicatorConfig::REGISTRY[kind.to_sym]
-    return head :unprocessable_entity if @config.nil?
+    return head :unprocessable_content if @config.nil?
     return head :ok if @preference.enabled_indicators.any? { |e| e["kind"] == kind }
 
     entry = append_indicator_entry(@config)
@@ -70,7 +70,7 @@ class UserChartPreferencesController < ApplicationController
   end
 
   def load_config
-    @config = IndicatorConfig::REGISTRY[params[:kind].to_sym]
+    @config = IndicatorConfig::REGISTRY[params.expect(:kind).to_sym]
     head :not_found if @config.nil?
   end
 

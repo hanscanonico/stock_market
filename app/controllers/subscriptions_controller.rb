@@ -37,7 +37,7 @@ class SubscriptionsController < ApplicationController
     redirect_to session.url, allow_other_host: true
   rescue Stripe::StripeError => e
     report_stripe_error(e)
-    redirect_back fallback_location: new_subscription_path, alert: t("subscriptions.checkout_failed")
+    redirect_back_or_to(new_subscription_path, alert: t("subscriptions.checkout_failed"))
   end
 
   def success

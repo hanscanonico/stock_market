@@ -10,19 +10,19 @@ class WatchlistItemsController < ApplicationController
 
     respond_to do |format|
       format.turbo_stream
-      format.html { redirect_back(fallback_location: instruments_path) }
+      format.html { redirect_back_or_to(instruments_path) }
     end
   end
 
   def destroy
-    @watchlist_item = current_user.watchlist_items.find(params[:id])
+    @watchlist_item = current_user.watchlist_items.find(params.expect(:id))
     authorize! :destroy, @watchlist_item
     @asset = @watchlist_item.asset
     @watchlist_item.destroy!
 
     respond_to do |format|
       format.turbo_stream
-      format.html { redirect_back(fallback_location: instruments_path) }
+      format.html { redirect_back_or_to(instruments_path) }
     end
   end
 end

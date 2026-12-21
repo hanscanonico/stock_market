@@ -64,7 +64,7 @@ module Admin
     end
 
     def set_user
-      @user = User.excluding(current_user).find(params[:id])
+      @user = User.excluding(current_user).find(params.expect(:id))
     end
 
     def user_params
