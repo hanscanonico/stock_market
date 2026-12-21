@@ -6,7 +6,7 @@ module Arena
     before_action :authenticate_user!, except: :show
 
     def index
-      @pagy, @backtests = pagy(current_user.arena_backtests.order(created_at: :desc))
+      @pagy, @backtests = pagy(current_user.arena_backtests.without_series.order(created_at: :desc))
     end
 
     def show
@@ -35,13 +35,13 @@ module Arena
     private
 
     def prefill_params
-      params.permit(:agent, :strategy_key, :horizon, :starts_on, :ends_on, :frictionless,
-                    config: Arena::StrategyRegistry.param_keys)
+      params.permit(:agent, :template, :strategy_key, :horizon, :starts_on, :ends_on, :frictionless,
+                    config: Arena::StrategyRegistry.permitted_config)
     end
 
     def form_params
       params.permit(:strategy_key, :horizon, :starts_on, :ends_on, :frictionless,
-                    config: Arena::StrategyRegistry.param_keys)
+                    config: Arena::StrategyRegistry.permitted_config)
     end
   end
 end

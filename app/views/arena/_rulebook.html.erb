@@ -1,0 +1,7 @@
+<% if rulebook %>
+  <ul class="arena-rulebook">
+    <% arena_rulebook_sentences(rulebook).each do |sentence| %>
+      <li><%= sentence %></li>
+    <% end %>
+  </ul>
+<% end %>

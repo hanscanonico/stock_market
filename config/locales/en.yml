@@ -723,7 +723,49 @@ en:
     ai_chart:
       title: "Can AI beat the S&P 500? Or a monkey?"
       subtitle: "Growth since %{date}. Each round's result rolls into the next."
+    rules:
+      buy: "Buy rule"
+      sell: "Sell rule"
+    rulebook:
+      any_category: "Everything (stocks, ETFs, indices, crypto, commodities)"
+      trades: "Can trade: %{universe}"
+      buys: "Buys when %{rules}"
+      sells: "Sells when %{rules}"
+      sells_by_default: "Sells when a buy rule stops being true"
+      and: "and"
+      or: "or"
+      ranks:
+        strongest: "With more matches than places, takes the past month's strongest"
+        weakest: "With more matches than places, takes the past month's weakest"
+      form:
+        category: "What it can trade"
+        rank_by: "When too many assets match, take"
+        rankings:
+          strongest: "The past month's strongest"
+          weakest: "The past month's weakest"
+        choose: "Choose an indicator"
+        number: "A number"
+        buy: "Buy when"
+        buy_hint: "Every rule must be true at the day's close."
+        another_buy: "Add a buy rule"
+        sell: "Sell when"
+        sell_hint: "Any one rule is enough. Leave this empty to sell when a buy rule stops being true."
+        another_sell: "Add a sell rule"
+    rule_templates:
+      dip_in_uptrend:
+        name: "Buy the dip"
+        pitch: "Stocks in a long-term uptrend that have just been sold off."
+      golden_cross:
+        name: "Golden cross"
+        pitch: "Stocks whose 50-day average is above their 200-day average."
+      breakout:
+        name: "Breakout"
+        pitch: "Stocks breaking out of their usual price range, sold once they fall back below its middle."
+      crypto_trend:
+        name: "Crypto trend"
+        pitch: "Coins that are rising and gaining speed. Cash the rest of the time."
     strategies:
+      custom_rules: "Trades its owner's own buy and sell rules."
       oversold_rsi: "Buys the most oversold assets, betting that sharp drops reverse."
       momentum_5d: "Buys the strongest recent performers, betting that trends continue."
       random_monkey: "Picks at random. Beating it is the least a strategy should do."
@@ -743,6 +785,7 @@ en:
       month: "1 Month"
       two_months: "2 Months"
       year: "1 Year"
+      continuous: "No reset"
     table:
       rank: "#"
       agent: "Agent"
@@ -848,13 +891,15 @@ en:
         deleted: "Agent deleted."
     backtests:
       back: "← My backtests"
-      hypothetical: "Hypothetical backtest: no real trades. It uses only assets still listed today and split-adjusted prices, so real returns would have been lower. Past performance does not predict future returns."
+      hypothetical: "Hypothetical backtest: no real trades. It uses only assets still listed today and prices adjusted for splits and dividends. Companies that went bust are missing, which makes past results look better than they would have been. Past performance does not predict future returns."
       new:
         title: "Backtest a strategy"
-        intro: "Replay an Arena strategy over any past window, with the Arena's own rules: $100k per round, the same fees, rebalancing and settlement. The agent never sees a price after the day it trades."
+        intro: "See what $100,000 would have become. Your strategy trades day by day over real past prices, pays the Arena's trading costs, and never sees a price from after the day it trades."
+        templates: "Start from an example"
       form:
-        horizon: "Round length"
-        horizon_hint: "Rounds are chained: each one starts again with $100k."
+        horizon: "Start again with $100,000"
+        never: "Never: one long run"
+        horizon_hint: "Arena rounds start again with $100,000. Pick a round length only to copy them."
         starts_on: "Start date"
         ends_on: "End date"
         submit: "Run backtest"
@@ -863,8 +908,10 @@ en:
         new: "New backtest"
         empty: "You haven't run any backtests yet."
         strategy: "Strategy"
+        horizon: "Rounds"
         window: "Window"
         final_value: "$100k became"
+        benchmark: "Its benchmark"
         status: "Status"
         items: "backtests"
       statuses:
@@ -876,26 +923,48 @@ en:
         title: "%{strategy} backtest"
         window: "%{from} to %{to}"
         frictionless: "No fees"
-        enter_arena: "Enter this in the Arena"
+        enter_arena: "Run it live with fake money"
         rerun: "Re-run with today's prices"
         failed: "This backtest failed. Try again, or pick another window."
         running: "Running your backtest…"
         running_hint: "Long windows take a few minutes. This page updates by itself when the run finishes."
-        equity: "What $100k became, round after round"
+        equity: "What $100,000 became"
         prices_through: "Prices through %{date}."
       summary:
         became: "%{amount} became"
         rounds: "Settled rounds"
         win_rate: "%{rate} of rounds won"
-        best_worst: "Best / worst round"
+        best: "Best round"
+        worst: "Worst round"
+        even_split: "Equal split of its list (%{count})"
+        per_year: "Per year"
+        costs: "Trading costs"
+        trades:
+          one: "%{count} trade"
+          other: "%{count} trades"
         benchmark: "%{symbol} buy and hold (no fees)"
-        benchmark_summary: "The same %{amount} bought into %{symbol} on the first day and held, with no fees and counting price changes only, became %{value} (%{return})."
         no_benchmark: "%{symbol} has no price on %{date}, so this run has no benchmark."
         average: "Average round"
-        fees: "Fees paid across all rounds: %{amount}."
         skipped:
           one: "%{count} trade was skipped for a missing or implausible price."
           other: "%{count} trades were skipped for a missing or implausible price."
+      late_starts: "Started up to %{days} days later, the same rules ended between %{low} and %{high}. The wider that range, the more the result owes to luck."
+      even_split:
+        beaten: "It also beat an equal split across every asset on its list, renewed each year, which gave %{value}. That matters: the list holds only assets that survived to today, and both had that advantage."
+        list_fell_short: "An equal split across every asset on its list, renewed each year, gave less still: %{value}. The rules helped, but the list held them back."
+        list_did_it: "But an equal split across every asset on its list, renewed each year, gave %{value}. The list holds only assets that survived to today, and that explains more of the gain than the rules do."
+        missed: "An equal split across every asset on its list, renewed each year, gave %{value}."
+      verdict:
+        ahead: "%{stake} became %{value}: %{gap} more than holding %{symbol}, which became %{benchmark}."
+        behind: "%{stake} became %{value}: %{gap} less than simply holding %{symbol}, which became %{benchmark}."
+      years:
+        title: "Year by year"
+        year: "Year"
+        strategy: "Strategy"
+        gap: "Difference"
+        trades:
+          one: "See its %{count} trade"
+          other: "See all %{count} trades"
       rounds:
         title: "Rounds"
         final_value: "Final value"
@@ -1224,6 +1293,18 @@ en:
   activemodel:
     errors:
       models:
+        arena/rule:
+          attributes:
+            indicator_kind:
+              never_settles: "depends on the whole price history, so it can't be used in a strategy"
+            base:
+              price_needs_an_indicator: "compare the price with an indicator, such as a moving average, because one number can't fit every asset"
+        arena/rulebook:
+          attributes:
+            base:
+              no_buy_rule: "Add at least one buy rule."
+              invalid_rule: "%{side} %{position}: %{problem}."
+              crossing_without_sell_rule: "Add a sell rule: a crossing lasts only one day, so this strategy would sell the next day."
         screener_criteria:
           attributes:
             indicator_kind:
@@ -1291,6 +1372,7 @@ en:
             starts_on:
               before_history: "is too early: this strategy's assets have enough history from %{date}."
             ends_on:
+              shorter_than_a_month: "must be at least a month after the start date."
               shorter_than_a_round: "must leave at least one full round (%{horizon}) after the start date."
         indicator_alert:
           attributes:

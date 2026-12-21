@@ -28,9 +28,9 @@ from the live one without anyone noticing.
   versions save it, and the replay keeps it unsaved, so both engines round values through the
   same column types.
 - **The replay never writes.** It loads the bars a year at a time and keeps the trailing
-  `RecentWindowService::DEFAULT_ROWS` per asset. When a round closes, the replay keeps an
+  `RecentWindowService::DEFAULT_ROWS` per asset, or more when a user's rules need it (ADR 0020). When a round closes, the replay keeps an
   `Arena::Replay::RoundResult` and drops the round's records.
-- **Parity is the guard.** `spec/services/arena/replay_parity_spec.rb` runs `DailyJob#advance` and
+- **Parity is the guard.** `spec/services/arena/replay_service_parity_spec.rb` runs `DailyJob#advance` and
   `Arena::ReplayService` over the same fixture days. It expects identical rounds, trades and daily
   values, including FX conversion, a listing in the middle of the window, a stale holding, an
   implausible move and weekend crypto bars. A rule changed in one engine only fails it.
@@ -62,7 +62,7 @@ from the live one without anyone noticing.
   and no longer counts as its owner's run in progress.
 - A run starts three seconds after it is queued, so its result page subscribes to the finishing
   broadcast before a short replay can end.
-- Each run is drawn against buy-and-hold of its strategy's benchmark (`StrategyRegistry::Entry#
-  benchmark_symbol`, SPY by default): the stake bought at the first day's close, no fees, price changes
-  only, like the strategy's own valuation. A run that starts before the benchmark's first price says so
+- Each run is drawn against buy-and-hold of its strategy's benchmark (`Arena::Benchmark::BY_CATEGORY`,
+  SPY by default): the stake bought at the first day's close, no fees. Stored closes
+  are adjusted for splits and dividends, so both sides include them. A run that starts before the benchmark's first price says so
   instead of drawing it.

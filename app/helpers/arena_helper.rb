@@ -28,11 +28,54 @@ module ArenaHelper
     t("arena.agent.beaten", count: agent_page.beaten_count, settled: agent_page.settled_count)
   end
 
+  def arena_benchmark_note(page, value)
+    "#{page.benchmark_symbol}: #{arena_pct(value)}" if value
+  end
+
+  def arena_category_options
+    [[t("arena.rulebook.any_category"), ""]] +
+      Arena::Rulebook::CATEGORIES.map { |category| [category_display_name(category), category] }
+  end
+
+  def arena_ranking_options
+    Arena::Rulebook::RANKINGS.map { |key| [t("arena.rulebook.form.rankings.#{key}"), key] }
+  end
+
+  # For a number input, which reads neither a French comma nor a needless ".0" well.
+  def arena_threshold_value(rule)
+    number = rule.finite_threshold
+    number && number == number.to_i ? number.to_i : number
+  end
+
+  # "Trades stocks. Buys when ... and ..." for the pages that show a user's own strategy.
+  def arena_rulebook_sentences(rulebook)
+    universe = rulebook.category ? category_display_name(rulebook.category) : t("arena.rulebook.any_category")
+    [t("arena.rulebook.trades", universe: universe),
+     arena_buy_sentence(rulebook),
+     arena_sell_sentence(rulebook),
+     t("arena.rulebook.ranks.#{rulebook.rank_by}")]
+  end
+
+  def arena_buy_sentence(rulebook)
+    t("arena.rulebook.buys", rules: arena_rule_list(rulebook.buy, "and"))
+  end
+
   def arena_decision_badge_class(decision)
     decision.status_succeeded? ? "badge-success" : "badge-error"
   end
 
   private
+
+  def arena_sell_sentence(rulebook)
+    return t("arena.rulebook.sells_by_default") if rulebook.sell.empty?
+
+    t("arena.rulebook.sells", rules: arena_rule_list(rulebook.sell, "or"))
+  end
+
+  def arena_rule_list(rules, word)
+    joiner = " #{t("arena.rulebook.#{word}")} "
+    rules.map { |rule| alert_condition_summary(rule.displayed) }.join(joiner)
+  end
 
   def arena_signed(value)
     rounded = arena_rounded(value)

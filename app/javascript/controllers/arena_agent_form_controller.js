@@ -1,6 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Hidden strategy inputs are disabled too, so they don't submit.
+// Hidden strategy groups are disabled too, so they don't submit.
 export default class extends Controller {
   static targets = [
     "strategySelect", "paramGroup", "visibilityRadio", "horizonField", "horizonSelect"
@@ -24,7 +24,7 @@ export default class extends Controller {
     this.paramGroupTargets.forEach((group) => {
       const active = group.dataset.strategy === selected
       group.hidden = !active
-      group.querySelectorAll("input").forEach((input) => { input.disabled = !active })
+      group.disabled = !active
     })
   }
 

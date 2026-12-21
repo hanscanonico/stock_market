@@ -4,7 +4,11 @@ module Arena
   # One replay of an agent's rules over a past window (docs/adr/0013-arena-backtest-engine.md), viewable by
   # anyone holding its token. A finished run is never recomputed: it keeps the prices it saw (data_through).
   class Backtest < ApplicationRecord
+    include Ruled
+
     STATUSES = %w[queued running succeeded failed].freeze
+    HORIZONS = Agent::ALL_HORIZONS
+    SERIES = %w[equity benchmark even_split late_starts].freeze
     RUNS_PER_DAY = 20
     # A worker killed mid-run (deploy, OOM) leaves its row running: past this, it no longer blocks its owner.
     STALLED_AFTER = 3.hours
@@ -18,10 +22,11 @@ module Arena
 
     scope :in_progress, -> { where(status: %w[queued running], updated_at: STALLED_AFTER.ago..) }
     scope :reusable, -> { status_succeeded.or(in_progress) }
+    scope :without_series, -> { select(column_names - SERIES) }
     scope :created_since, ->(time) { where(created_at: time..) }
 
     validates :strategy_key, inclusion: { in: ->(_) { StrategyRegistry.user_selectable.keys.map(&:to_s) } }
-    validates :horizon, inclusion: { in: Agent::HORIZONS }
+    validates :horizon, inclusion: { in: HORIZONS }
     validates :starts_on, :ends_on, :fingerprint, presence: true
     validate :window_spans_a_round
 
@@ -37,6 +42,10 @@ module Arena
 
     def agent
       Agent.new(strategy_key: strategy_key, horizon: horizon, config: config, public: true)
+    end
+
+    def continuous?
+      Calendar.continuous?(horizon)
     end
 
     def finished?
@@ -74,10 +83,13 @@ module Arena
     private
 
     def window_spans_a_round
-      return if starts_on.blank? || ends_on.blank? || Agent::HORIZONS.exclude?(horizon)
-      return if ends_on >= Calendar.one_round_after(horizon, starts_on)
+      return if starts_on.blank? || ends_on.blank? || HORIZONS.exclude?(horizon)
 
-      errors.add(:ends_on, :shorter_than_a_round, horizon: I18n.t("arena.horizons.#{horizon}"))
+      shortest = continuous? ? "month" : horizon
+      return if ends_on >= Calendar.one_round_after(shortest, starts_on)
+
+      errors.add(:ends_on, continuous? ? :shorter_than_a_month : :shorter_than_a_round,
+                 horizon: I18n.t("arena.horizons.#{horizon}"))
     end
   end
 end

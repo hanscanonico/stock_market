@@ -6,24 +6,18 @@
                                                                  arena_agent_form_target: "strategySelect" } %>
 </div>
 
-<%# One parameter group per strategy, toggled by arena-agent-form. %>
-<fieldset class="mb-4">
-  <legend class="form-label"><%= t("arena.agents.form.params") %></legend>
-  <% form.strategies_with_params.each do |strategy_key, _label, params| %>
-    <div data-arena-agent-form-target="paramGroup" data-strategy="<%= strategy_key %>"
-         <%= "hidden" unless strategy_key == form.selected_strategy_key %>>
-      <% params.each do |param| %>
-        <div class="mb-3">
-          <%= label_tag "config_#{strategy_key}_#{param[:key]}",
-                        t("arena.agents.form.param_labels.#{param[:key]}", default: param[:key].to_s.humanize),
-                        class: "form-label" %>
-          <%= number_field_tag "config[#{param[:key]}]", param[:value],
-                               id: "config_#{strategy_key}_#{param[:key]}",
-                               in: param[:min]..param[:max], step: 1, class: "form-input",
-                               disabled: strategy_key != form.selected_strategy_key,
-                               data: { arena_agent_form_target: "paramInput" } %>
-        </div>
-      <% end %>
-    </div>
-  <% end %>
-</fieldset>
+<%# One group per strategy, toggled by arena-agent-form. %>
+<% form.strategy_groups.each do |group| %>
+  <fieldset class="arena-strategy-group" data-arena-agent-form-target="paramGroup" data-strategy="<%= group[:key] %>"
+            <%= "hidden disabled" unless group[:key] == form.selected_strategy_key %>>
+    <legend class="form-label"><%= t("arena.agents.form.params") %></legend>
+    <%= render "arena/rules/fields", form: form if group[:ruled] %>
+    <% group[:params].each do |param| %>
+      <div class="mb-3">
+        <%= label_tag "config_#{group[:key]}_#{param[:key]}", t("arena.agents.form.param_labels.#{param[:key]}"), class: "form-label" %>
+        <%= number_field_tag "config[#{param[:key]}]", param[:value], id: "config_#{group[:key]}_#{param[:key]}",
+                                                                      in: param[:min]..param[:max], step: 1, class: "form-input" %>
+      </div>
+    <% end %>
+  </fieldset>
+<% end %>

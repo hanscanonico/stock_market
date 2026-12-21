@@ -31,7 +31,7 @@
 <div class="mb-4">
   <%= f.label :comparator, t("alerts.form.comparator"), class: "form-label" %>
   <%= f.select :comparator,
-               IndicatorAlert::COMPARATORS.map { |c| [t("alerts.comparators.#{c}"), c] },
+               alert_comparator_options,
                { include_blank: t("alerts.form.select_comparator"),
                  selected: selected[:comparator] },
                class: "form-select" %>

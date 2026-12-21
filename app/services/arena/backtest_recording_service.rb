@@ -32,12 +32,20 @@ module Arena
 
     def summary
       { data_through: @run.data_through, skips: @run.skips, fees_paid: @run.rounds.sum(&:fees_paid) }
-        .merge(equity_summary, round_summary, benchmark_summary)
+        .merge(equity_summary, round_summary, benchmark_summary, even_split_summary)
     end
 
     def benchmark_summary
       symbol = Benchmark.symbol_for(@backtest.agent)
-      { benchmark_symbol: symbol, benchmark: series_json(Benchmark.series(@run.equity.map(&:first), symbol: symbol)) }
+      series = Benchmark.series(@run.equity.map(&:first), symbol: symbol)
+      { benchmark_symbol: symbol, benchmark: series_json(series),
+        benchmark_return_pct: Backtest.return_pct(series.last&.last) }
+    end
+
+    def even_split_summary
+      split = @run.even_split
+      { even_split: series_json(split.points), even_split_size: split.size,
+        late_starts: series_json(@run.late_starts) }
     end
 
     def series_json(series)

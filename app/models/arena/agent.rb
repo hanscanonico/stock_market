@@ -3,6 +3,8 @@
 module Arena
   # Private user agents run in "continuous" mode: one rolling round that rebalances daily and never settles.
   class Agent < ApplicationRecord
+    include Ruled
+
     HORIZONS = %w[week two_weeks three_weeks month two_months year].freeze # competitive (leaderboard) horizons
     CONTINUOUS = "continuous" # private sandbox mode (no settlement)
     ALL_HORIZONS = (HORIZONS + [CONTINUOUS]).freeze

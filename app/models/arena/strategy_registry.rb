@@ -2,9 +2,9 @@
 
 module Arena
   module StrategyRegistry
-    # +params+ ({ key => { min:, max:, default: } }) drives the creation form, the permit list and clamping;
-    # +fixed+ holds settings users cannot tune. House agents read defaults live, user agents keep their saved config.
-    Entry = Struct.new(:klass, :label, :params, :fixed, :universe_category, :house_only, :benchmark_symbol,
+    # +params+ ({ key => { min:, max:, default: } }) drives the form, the permit list and clamping; +fixed+ settings
+    # can't be tuned. House agents read defaults live, users' keep their config. +ruled+ ones trade a Rulebook.
+    Entry = Struct.new(:klass, :label, :params, :fixed, :universe_category, :house_only, :ruled,
                        keyword_init: true) do
       def initialize(params: {}, fixed: {}, **)
         super
@@ -30,6 +30,8 @@ module Arena
     LOOKBACK = { min: 1, max: 60 }.freeze
 
     REGISTRY = {
+      custom_rules: Entry.new(klass: Arena::Strategies::CustomRules, label: "Custom Rules", params: { top_n: TOP_N },
+                              ruled: true),
       oversold_rsi: Entry.new(
         klass: Arena::Strategies::OversoldRsi, label: "Mean Reverter",
         params: {
@@ -56,12 +58,12 @@ module Arena
       ),
       goldbug: Entry.new(
         klass: Arena::Strategies::Momentum5d, label: "Gold Bug",
-        universe_category: "commodity", benchmark_symbol: "GC=F",
+        universe_category: "commodity",
         params: { top_n: TOP_N, lookback: LOOKBACK.merge(default: 20) }
       ),
       crypto_degen: Entry.new(
         klass: Arena::Strategies::Momentum5d, label: "Crypto Degen",
-        universe_category: "crypto", benchmark_symbol: "BTC-USD",
+        universe_category: "crypto",
         params: { top_n: TOP_N, lookback: LOOKBACK.merge(default: 3) }
       ),
       market_baseline: Entry.new(
@@ -99,6 +101,15 @@ module Arena
       REGISTRY.reject { |_key, entry| entry.house_only }
     end
 
+    def self.ruled?(key)
+      REGISTRY[key.to_s.to_sym]&.ruled || false
+    end
+
+    # The strategies the house runs itself, on every horizon.
+    def self.house_keys
+      REGISTRY.reject { |_key, entry| entry.ruled }.keys.map(&:to_s)
+    end
+
     def self.replayable?(key)
       user_selectable.key?(key.to_s.to_sym)
     end
@@ -114,8 +125,9 @@ module Arena
       entry.effective(config).slice(*entry.params.keys).stringify_keys
     end
 
-    def self.param_keys
-      REGISTRY.values.flat_map { |entry| entry.params.keys }.uniq
+    # What a strategy form may submit under config.
+    def self.permitted_config
+      REGISTRY.values.flat_map { |entry| entry.params.keys }.uniq + Rulebook::FIELDS
     end
 
     def self.claude_keys
@@ -129,7 +141,9 @@ module Arena
     def self.config_for(key, submitted, frictionless: false)
       return {} unless key?(key)
 
-      fetch(key).clamp(submitted).merge("frictionless" => ActiveModel::Type::Boolean.new.cast(frictionless) || false)
+      rules = ruled?(key) ? Rulebook.build(submitted).to_config : {}
+      fetch(key).clamp(submitted).merge(rules)
+                .merge("frictionless" => ActiveModel::Type::Boolean.new.cast(frictionless) || false)
     end
 
     def self.build(agent)

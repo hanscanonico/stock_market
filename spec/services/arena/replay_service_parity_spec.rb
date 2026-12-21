@@ -137,6 +137,39 @@ RSpec.describe Arena::ReplayService do
     end
   end
 
+  context "with users' own rules" do
+    def rulebook(**overrides)
+      { "category" => "stock", "rank_by" => "weakest", "top_n" => 3,
+        "buy" => [{ "indicator_kind" => "rsi", "period" => 9, "output" => "value", "comparator" => "is_below",
+                    "threshold" => 45 }],
+        "sell" => [{ "indicator_kind" => "sma", "period" => 20, "output" => "value", "comparator" => "crosses_below",
+                     "compare_kind" => "price" }] }.merge(overrides.stringify_keys)
+    end
+
+    let(:trend) do
+      [{ "indicator_kind" => "ema", "period" => 20, "output" => "value", "comparator" => "is_below",
+         "compare_kind" => "price" },
+       { "indicator_kind" => "atr", "period" => 14, "output" => "value", "comparator" => "is_above", "threshold" => 0 }]
+    end
+
+    it "keeps the same books as the live engine, whatever chunk the signals were computed over" do
+      stub_const("Arena::Replay::Market::CHUNK_DAYS", 25)
+      seed_market
+      agents = [
+        create(:arena_agent, strategy_key: "custom_rules", horizon: "month", config: rulebook),
+        create(:arena_agent, strategy_key: "custom_rules", horizon: "continuous", public: false, user: create(:user),
+                             config: rulebook(buy: trend, sell: [], rank_by: "strongest", category: nil))
+      ]
+      advance_live(agents)
+      runs = replay_each(agents)
+
+      aggregate_failures do
+        expect_same_books(runs)
+        expect(runs.map { |_agent, run| run.rounds.sum(&:trades_count) }).to all(be > 10)
+      end
+    end
+  end
+
   context "with bars loaded in many small chunks and trimmed to a short tail" do
     before do
       stub_const("Arena::Replay::Market::CHUNK_DAYS", 9)

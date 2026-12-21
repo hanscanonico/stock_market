@@ -1,0 +1,21 @@
+<%# locals: (form:) %>
+<div class="grid grid-2 gap-4 mb-4">
+  <div>
+    <%= label_tag "config_category", t("arena.rulebook.form.category"), class: "form-label" %>
+    <%= select_tag "config[category]",
+                   options_for_select(arena_category_options, form.rulebook.category),
+                   id: "config_category", class: "form-select" %>
+  </div>
+  <div>
+    <%= label_tag "config_rank_by", t("arena.rulebook.form.rank_by"), class: "form-label" %>
+    <%= select_tag "config[rank_by]",
+                   options_for_select(arena_ranking_options, form.rulebook.rank_by),
+                   id: "config_rank_by", class: "form-select" %>
+  </div>
+</div>
+
+<%# Shared by every row's indicator-alert controller. %>
+<div data-registry="<%= alert_registry_json(Arena::Rule.configs) %>">
+  <%= render "arena/rules/side", form: form, side: :buy %>
+  <%= render "arena/rules/side", form: form, side: :sell %>
+</div>

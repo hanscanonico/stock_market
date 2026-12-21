@@ -5,7 +5,7 @@ module Arena
   class BacktestForm
     DEFAULT_YEARS = 10
 
-    delegate :strategy_options, :horizon_options, :selected_strategy_key, :strategies_with_params,
+    delegate :strategy_options, :selected_strategy_key, :strategy_groups, :template, :rule_rows, :rulebook,
              :frictionless_selected?, to: :@strategy_fields
 
     def self.build(params:, viewer:, backtest: nil)
@@ -26,9 +26,17 @@ module Arena
       @backtest.errors.full_messages
     end
 
+    def templates
+      RuleTemplate.all
+    end
+
+    def horizon_options
+      [[I18n.t("arena.backtests.form.never"), Agent::CONTINUOUS], *@strategy_fields.horizon_options]
+    end
+
     def selected_horizon
       horizon = @params[:horizon].presence || @prefill&.horizon
-      Agent::HORIZONS.include?(horizon) ? horizon : "week"
+      Agent::ALL_HORIZONS.include?(horizon) ? horizon : Agent::CONTINUOUS
     end
 
     def starts_on
@@ -41,7 +49,7 @@ module Arena
 
     private
 
-    # An agent the viewer may see, whose strategy can be replayed; its continuous horizon falls back to weekly.
+    # An agent the viewer may see, whose strategy can be replayed.
     def prefill_agent(slug, viewer)
       agent = slug.presence && Agent.where("public = TRUE OR user_id = ?", viewer&.id).find_by(slug: slug)
       agent if agent && StrategyRegistry.replayable?(agent.strategy_key)

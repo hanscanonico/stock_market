@@ -41,8 +41,8 @@ module Arena
     end
 
     def form_params
-      params.permit(:name, :strategy_key, :horizon, :public, :frictionless,
-                    config: Arena::StrategyRegistry.param_keys)
+      params.permit(:name, :template, :strategy_key, :horizon, :public, :frictionless,
+                    config: Arena::StrategyRegistry.permitted_config)
     end
   end
 end

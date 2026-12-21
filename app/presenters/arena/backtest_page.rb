@@ -4,6 +4,9 @@ module Arena
   class BacktestPage
     ROUNDS_PER_PAGE = 25
     FIRST_PAGE = ->(scope) { [nil, scope.limit(ROUNDS_PER_PAGE).to_a] }
+    Year = Data.define(:year, :return_pct, :benchmark_return_pct) do
+      def edge_pct = benchmark_return_pct && (return_pct - benchmark_return_pct)
+    end
 
     def self.build(token:, ability:, viewer: nil, paginate: FIRST_PAGE)
       new(backtest: Backtest.find_by!(token: token), viewer: viewer, ability: ability, paginate: paginate)
@@ -20,7 +23,7 @@ module Arena
 
     delegate :status_succeeded?, :finished?, :starts_on, :ends_on, :data_through, :final_value, :total_return_pct,
              :rounds_count, :best_round_pct, :worst_round_pct, :fees_paid, :strategy_label, :frictionless?,
-             :benchmark_symbol, :settings, to: :@backtest
+             :benchmark_symbol, :benchmark_return_pct, :settings, :rulebook, :continuous?, to: :@backtest
 
     def owner?
       @viewer.present? && @viewer.id == @backtest.user_id
@@ -58,9 +61,59 @@ module Arena
     end
 
     def chart_data
-      lines = [LineChart.line(strategy_label, @backtest.equity.map(&:last))]
-      lines << LineChart.benchmark(benchmark_label, @backtest.benchmark.map(&:last)) if benchmark?
-      LineChart.payload(@backtest.equity.map { |date, _| Date.iso8601(date) }, lines)
+      lines = [LineChart.line(strategy_label, points.map(&:last))]
+      lines << LineChart.benchmark(benchmark_label, benchmark_points.map(&:last)) if benchmark?
+      if even_split?
+        lines << LineChart.even_split(even_split_label,
+                                      even_split_points.to_h.values_at(*points.map(&:first)))
+      end
+      LineChart.payload(points.map(&:first), lines)
+    end
+
+    def annual_return_pct = EquityCurve.annual_return_pct(points)
+    def benchmark_annual_return_pct = EquityCurve.annual_return_pct(benchmark_points)
+    def max_drawdown = EquityCurve.max_drawdown_pct(points)
+    def benchmark_max_drawdown = EquityCurve.max_drawdown_pct(benchmark_points)
+
+    def even_split? = @backtest.even_split.any?
+    def even_split_final_value = even_split_points.last&.last
+    def even_split_return_pct = Backtest.return_pct(even_split_final_value)
+    def even_split_label = I18n.t("arena.backtests.summary.even_split", count: @backtest.even_split_size)
+
+    def even_split_verdict
+      return unless even_split? && lead
+
+      if final_value > even_split_final_value then lead.positive? ? :beaten : :list_fell_short
+      elsif lead.positive? then :list_did_it
+      else :missed
+      end
+    end
+
+    # What the same rules made from a few later days: the lowest, the highest and how late the last one started.
+    def late_starts
+      starts = dated(@backtest.late_starts)
+      return if starts.empty?
+
+      low, high = starts.map(&:last).minmax
+      { low: low, high: high, days: (starts.last.first - points.first.first).to_i }
+    end
+
+    def verdict = lead&.positive? ? :ahead : :behind
+
+    # What the strategy made beyond the benchmark, in dollars; nil without one.
+    def lead
+      final_value - benchmark_final_value if final_value && benchmark?
+    end
+
+    def years
+      benchmark = EquityCurve.yearly_returns(benchmark_points)
+      EquityCurve.yearly_returns(points).map do |year, return_pct|
+        Year.new(year: year, return_pct: return_pct, benchmark_return_pct: benchmark[year])
+      end.reverse
+    end
+
+    def trades_count
+      @trades_count ||= @backtest.rounds.sum(:trades_count)
     end
 
     def benchmark?
@@ -79,10 +132,6 @@ module Arena
 
     def benchmark_final_value
       @backtest.benchmark.last&.last
-    end
-
-    def benchmark_return_pct
-      Backtest.return_pct(benchmark_final_value)
     end
 
     def chart_options
@@ -108,14 +157,36 @@ module Arena
     def enter_arena_params
       return unless owner? && status_succeeded? && @ability.can?(:create, Agent)
 
-      agent_settings.merge(public: frictionless? ? "0" : "1")
+      agent_settings.merge(public: continuous? || frictionless? ? "0" : "1")
     end
 
     private
 
     def agent_settings
-      { strategy_key: @backtest.strategy_key, horizon: @backtest.horizon, config: @backtest.settings,
+      { strategy_key: @backtest.strategy_key, horizon: @backtest.horizon,
+        config: StrategyRegistry.tunable_settings(@backtest.config).transform_values { |value| numbered(value) },
         frictionless: (frictionless? ? "1" : nil) }.compact
+    end
+
+    # Rails sorts a list's fields by name in a button's form, which would mix one rule's fields with the next one's.
+    def numbered(value)
+      value.is_a?(Array) ? value.each_with_index.to_h { |row, index| [index.to_s, row] } : value
+    end
+
+    def points
+      @points ||= dated(@backtest.equity)
+    end
+
+    def benchmark_points
+      @benchmark_points ||= dated(@backtest.benchmark)
+    end
+
+    def even_split_points
+      @even_split_points ||= dated(@backtest.even_split)
+    end
+
+    def dated(series)
+      series.map { |date, value| [Date.iso8601(date), value] }
     end
 
     def paginated_rounds

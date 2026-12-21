@@ -1,0 +1,69 @@
+# frozen_string_literal: true
+
+module Arena
+  # One condition of a rulebook. "Price is above SMA(200)" is stored the way alerts compare series, with the price
+  # on the right; #displayed reads it back the way it was written.
+  class Rule < ScreenerCriteria
+    FIELDS = %w[indicator_kind period output comparator threshold compare_kind compare_period compare_output].freeze
+    MIRRORED = { "is_above" => "is_below", "is_below" => "is_above",
+                 "crosses_above" => "crosses_below", "crosses_below" => "crosses_above" }.freeze
+
+    validate :indicators_settle
+    validate :threshold_is_a_number
+    validate :price_meets_an_indicator
+
+    def self.build(fields)
+      fields = fields.to_h.stringify_keys.slice(*FIELDS).compact_blank
+      fields = fields.except("threshold") if fields["compare_kind"]
+      new(fields["indicator_kind"] == "price" && fields["compare_kind"] ? swap(fields) : fields)
+    end
+
+    def self.swap(fields)
+      { "indicator_kind" => fields["compare_kind"], "period" => fields["compare_period"],
+        "output" => fields["compare_output"], "comparator" => MIRRORED[fields["comparator"]],
+        "compare_kind" => fields["indicator_kind"], "compare_period" => fields["period"],
+        "compare_output" => fields["output"] }.compact
+    end
+
+    # Indicators computed over the whole history have no value a replay could agree on.
+    def self.configs
+      IndicatorConfig::REGISTRY.values.reject(&:full_window?)
+    end
+
+    def displayed
+      compare_kind == "price" ? self.class.new(self.class.swap(attributes)) : self
+    end
+
+    def to_config
+      validate # fills in the output of a single-output indicator
+      attributes.slice(*FIELDS).merge("threshold" => finite_threshold || typed_threshold).compact
+    end
+
+    def finite_threshold
+      number = Float(typed_threshold, exception: false)
+      number if number&.finite?
+    end
+
+    private
+
+    def typed_threshold = @attributes["threshold"].value_before_type_cast
+
+    def threshold_is_a_number
+      errors.add(:threshold, :not_a_number) if typed_threshold && !finite_threshold
+    end
+
+    # Prices run from cents to thousands, so one number can't fit a whole list of assets.
+    def price_meets_an_indicator
+      return unless indicator_kind == "price"
+
+      errors.clear
+      errors.add(:base, :price_needs_an_indicator)
+    end
+
+    def indicators_settle
+      return unless [indicator_kind, compare_kind].any? { |kind| IndicatorConfig::REGISTRY[kind&.to_sym]&.full_window? }
+
+      errors.add(:indicator_kind, :never_settles)
+    end
+  end
+end

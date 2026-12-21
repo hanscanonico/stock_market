@@ -8,7 +8,7 @@ RSpec.describe "Alpha Arena — backtests" do
   let(:user) { create(:user) }
 
   before do
-    dates = (Date.new(2025, 2, 3)..Date.new(2025, 3, 28)).reject { |date| date.saturday? || date.sunday? }
+    dates = (Date.new(2024, 11, 1)..Date.new(2025, 3, 28)).reject { |date| date.saturday? || date.sunday? }
     3.times do |n|
       seed_asset_values(create(:stock, symbol: "S#{n}"), dates) do |_date, i|
         close = 100 + (i * (n + 1)) + (i.odd? ? n : -n)
@@ -22,14 +22,23 @@ RSpec.describe "Alpha Arena — backtests" do
     visit new_arena_backtest_path(strategy_key: "momentum_5d")
     fill_in "config_momentum_5d_top_n", with: "2"
     select I18n.t("arena.horizons.week"), from: I18n.t("arena.backtests.form.horizon")
-    fill_in I18n.t("arena.backtests.form.starts_on"), with: "2025-03-03"
-    fill_in I18n.t("arena.backtests.form.ends_on"), with: "2025-03-28"
+    pick_window
     click_button I18n.t("arena.backtests.form.submit")
   end
 
-  it "runs a strategy over a past window and shows what $100k became, round by round" do
-    driven_by(:rack_test)
+  def pick_window(starts_on = Date.new(2025, 3, 3))
+    fill_in I18n.t("arena.backtests.form.starts_on"), with: starts_on
+    fill_in I18n.t("arena.backtests.form.ends_on"), with: Date.new(2025, 3, 28)
+  end
+
+  def open_browser
+    driven_by(:selenium_chrome_headless)
     login_as(user, scope: :user)
+    accept_cookie_consent
+  end
+
+  it "runs a strategy over a past window and shows what $100k became, round by round" do
+    open_browser
 
     run_backtest
     expect(page).to have_text(I18n.t("arena.backtests.show.running"))
@@ -40,10 +49,10 @@ RSpec.describe "Alpha Arena — backtests" do
     expect(page).to have_text("$100,000 became")
     expect(page).to have_text(I18n.t("arena.backtests.hypothetical"))
     expect(page).to have_text("Prices through March 28, 2025")
-    expect(page).to have_text("bought into SPY on the first day and held, with no fees")
-    expect(page).to have_css("table.assets-table tbody tr", count: 4)
+    expect(page).to have_text(/\$100,000 became \$[\d,]+: \$[\d,]+ (more|less) than (simply )?holding SPY/)
+    expect(page).to have_css("#rounds tbody tr", count: 4)
 
-    click_link "1"
+    within("#rounds") { click_link "1" }
     expect(page).to have_text("Round 1")
     expect(page).to have_text(I18n.t("arena.agent.buy"))
   end
@@ -60,9 +69,9 @@ RSpec.describe "Alpha Arena — backtests" do
 
   context "when the same backtest is asked for again" do
     it "opens the earlier run" do
-      driven_by(:rack_test)
-      login_as(user, scope: :user)
+      open_browser
       run_backtest
+      expect(page).to have_text(I18n.t("arena.backtests.show.running"))
       first_run = current_path
       perform_enqueued_jobs
 
@@ -84,6 +93,80 @@ RSpec.describe "Alpha Arena — backtests" do
     expect(page).to have_select(I18n.t("arena.agents.form.strategy"), selected: "Dog Catcher")
     expect(page).to have_select(I18n.t("arena.backtests.form.horizon"), selected: I18n.t("arena.horizons.month"))
     expect(page).to have_field("config_dog_of_week_lookback", with: "7")
+  end
+
+  describe "a strategy of the user's own" do
+    before { open_browser }
+
+    def row(side, position = 1)
+      find("[aria-label='#{I18n.t("arena.rules.#{side}")} #{position}']")
+    end
+
+    def control(name)
+      find("[aria-label='#{I18n.t(name)}']")
+    end
+
+    def choose_option(name, option)
+      control(name).find(:option, option, exact: true).select_option
+    end
+
+    it "is written rule by rule, then run as one stretch, year by year" do
+      visit new_arena_backtest_path
+      within(row(:buy)) do
+        choose_option("alerts.form.indicator", I18n.t("alerts.series.price"))
+        choose_option("alerts.form.comparator", I18n.t("alerts.comparators.is_above"))
+        choose_option("alerts.form.compare_indicator", I18n.t("assets.show.sma.title"))
+        choose_option("alerts.form.period", "20")
+      end
+      within(row(:buy, 2)) do
+        choose_option("alerts.form.indicator", I18n.t("assets.show.atr.title"))
+        choose_option("alerts.form.comparator", I18n.t("alerts.comparators.is_above"))
+        control("alerts.form.threshold_value").set(0)
+      end
+      within(row(:sell)) { choose_option("alerts.form.indicator", I18n.t("arena.rulebook.form.choose")) }
+      fill_in "config_custom_rules_top_n", with: "2"
+      pick_window(Date.new(2025, 2, 24))
+      click_button I18n.t("arena.backtests.form.submit")
+      expect(page).to have_text(I18n.t("arena.backtests.show.running"))
+
+      perform_enqueued_jobs
+      visit current_path
+
+      backtest = user.arena_backtests.sole
+      aggregate_failures do
+        expect(backtest).to have_attributes(horizon: "continuous", display_status: "succeeded")
+        expect(backtest.rulebook.buy.map(&:indicator_kind)).to eq(%w[sma atr])
+        expect(page).to have_text("Buys when Price")
+        expect(page).to have_text(I18n.t("arena.backtests.years.title"))
+        expect(page).to have_no_css("#rounds")
+      end
+    end
+
+    it "starts from an example" do
+      visit new_arena_backtest_path
+      click_link "Crypto trend"
+
+      expect(page).to have_css(".arena-template[aria-current]", text: "Crypto trend")
+      within(row(:buy)) do
+        expect(control("alerts.form.indicator").value).to eq("price")
+        expect(control("alerts.form.compare_indicator").value).to eq("ema")
+        expect(control("alerts.form.period").value).to eq("50")
+        expect(page).to have_no_css("[aria-label='#{I18n.t('alerts.form.threshold_value')}']")
+      end
+    end
+
+    it "says what is wrong and keeps what was written" do
+      visit new_arena_backtest_path
+      within(row(:buy, 2)) do
+        choose_option("alerts.form.comparator", I18n.t("alerts.comparators.crosses_above"))
+        control("alerts.form.threshold_value").set(31)
+      end
+      within(row(:sell)) { choose_option("alerts.form.indicator", I18n.t("arena.rulebook.form.choose")) }
+      click_button I18n.t("arena.backtests.form.submit")
+
+      expect(page).to have_text("Add a sell rule")
+      within(row(:buy, 2)) { expect(control("alerts.form.threshold_value").value).to eq("31") }
+    end
   end
 
   context "with JavaScript" do

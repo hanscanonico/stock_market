@@ -11,12 +11,6 @@ RSpec.describe Arena::Benchmark do
   end
 
   describe ".symbol_for" do
-    it "takes the strategy's own benchmark from the registry" do
-      own = Arena::StrategyRegistry::REGISTRY.transform_values(&:benchmark_symbol).compact
-
-      expect(own).to eq(goldbug: "GC=F", crypto_degen: "BTC-USD")
-    end
-
     it "benchmarks a broad strategy against SPY" do
       expect(described_class.symbol_for(Arena::Agent.new(strategy_key: "momentum_5d"))).to eq("SPY")
     end
@@ -24,6 +18,13 @@ RSpec.describe Arena::Benchmark do
     it "benchmarks Gold Bug against gold and Crypto Degen against bitcoin" do
       expect(described_class.symbol_for(Arena::Agent.new(strategy_key: "goldbug"))).to eq("GC=F")
       expect(described_class.symbol_for(Arena::Agent.new(strategy_key: "crypto_degen"))).to eq("BTC-USD")
+    end
+
+    it "benchmarks a rulebook by the category it trades" do
+      crypto = Arena::Agent.new(strategy_key: "custom_rules", config: { "category" => "crypto" })
+      any = Arena::Agent.new(strategy_key: "custom_rules", config: {})
+
+      expect([crypto, any].map { |agent| described_class.symbol_for(agent) }).to eq(%w[BTC-USD SPY])
     end
   end
 

@@ -8,12 +8,13 @@ module Arena
 
       def initialize(round)
         @round = round
+        @open_positions = []
       end
 
       delegate :started_on, to: :@round
 
       def open_positions
-        @round.positions.select(&:status_open?)
+        @open_positions.dup
       end
 
       def cash
@@ -22,20 +23,23 @@ module Arena
 
       def sell(position, price:, proceeds:, fee:, on:)
         position.assign_attributes(status: "closed", exit_price: price, exit_date: on)
+        @open_positions.delete(position)
         @round.book_trade(asset: position.asset, side: "sell", shares: position.shares, price: price,
                           cash_delta: proceeds, fee: fee, executed_on: on)
       end
 
       def buy(asset, shares:, price:, usd_price:, cost:, fee:, weight:, on:)
-        @round.positions.build(asset: asset, shares: shares, entry_price: price, entry_usd_price: usd_price,
-                               entry_date: on, weight: weight, status: "open")
+        @open_positions << @round.positions.build(
+          asset: asset, shares: shares, entry_price: price, entry_usd_price: usd_price, entry_date: on,
+          weight: weight, status: "open"
+        )
         @round.book_trade(asset: asset, side: "buy", shares: shares, price: price,
                           cash_delta: -cost, fee: fee, executed_on: on)
       end
 
       def snapshot(on, value)
-        snapshot = @round.snapshots.find { |existing| existing.date == on } || @round.snapshots.build(date: on)
-        snapshot.total_value = value
+        @snapshot = @round.snapshots.build(date: on) unless @snapshot&.date == on
+        @snapshot.total_value = value
       end
     end
   end

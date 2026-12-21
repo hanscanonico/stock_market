@@ -14,6 +14,21 @@ module Arena
         @config.fetch(:top_n)
       end
 
+      # Best first; the engine buys the first top_n and sells what falls out.
+      def rank(universe, market:, on:, **)
+        score(market.windows(universe, on: on, rows: window_rows), on).pluck(:asset)
+      end
+
+      # What a replay loads of each bar besides its date.
+      def bar_columns
+        %i[close volume]
+      end
+
+      # How many equal parts the free cash is cut into, one per buy.
+      def cash_parts(buys:, **)
+        buys
+      end
+
       # Trailing rows per asset that #score reads; fewer than the full window only where the ranking cannot change.
       def window_rows
         RecentWindowService::DEFAULT_ROWS

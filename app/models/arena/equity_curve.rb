@@ -33,6 +33,25 @@ module Arena
       end
     end
 
+    # Compounded, and only over at least a year: annualising a shorter run invents a result.
+    def annual_return_pct(points, stake: Backtest::STAKE)
+      return if points.size < 2
+
+      days = (points.last.first - points.first.first).to_i
+      return if days < 365 || !points.last.last.positive?
+
+      ((((points.last.last / stake.to_f)**(365.25 / days)) - 1) * 100).to_f.round(2)
+    end
+
+    # { year => return }, each year measured from the last value of the year before.
+    def yearly_returns(points, stake: Backtest::STAKE)
+      base = stake
+      points.group_by { |date, _| date.year }.transform_values do |year_points|
+        closing = year_points.last.last
+        Backtest.return_pct(closing, base).tap { base = closing }
+      end
+    end
+
     # The deepest fall from a previous high, as a negative percentage; nil without two points.
     def max_drawdown_pct(points)
       return if points.size < 2

@@ -142,7 +142,11 @@ CREATE TABLE public.arena_backtests (
     started_at timestamp(6) without time zone,
     finished_at timestamp(6) without time zone,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    even_split jsonb DEFAULT '[]'::jsonb NOT NULL,
+    even_split_size integer,
+    late_starts jsonb DEFAULT '[]'::jsonb NOT NULL,
+    benchmark_return_pct numeric
 );
 
 
@@ -2505,6 +2509,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261222000000'),
 ('20261221224500'),
 ('20261221000001'),
 ('20261221000000'),

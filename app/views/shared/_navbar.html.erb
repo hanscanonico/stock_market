@@ -22,7 +22,7 @@
         <%= nav_link_to t("nav.articles"), articles_path, active: request.path.start_with?(articles_path) %>
         <%= nav_link_to t("nav.alerts"), indicator_alerts_path, active: request.path.start_with?(indicator_alerts_path) %>
         <%= nav_link_to t("nav.screener"), screeners_path, active: request.path.start_with?(screeners_path) %>
-        <%= nav_link_to t("nav.alpha_arena"), alpha_arena_path, active: request.path.start_with?(alpha_arena_path) %>
+        <%= nav_link_to t("nav.alpha_arena"), alpha_arena_path, active: request.path.include?("/alpha-arena") %>
         <% if user_signed_in? %>
           <%= nav_link_to t("nav.watchlist"), watchlist_path, active: request.path == watchlist_path %>
         <% end %>

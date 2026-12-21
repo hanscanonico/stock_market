@@ -14,23 +14,30 @@
         <thead>
           <tr>
             <th><%= t("arena.backtests.index.strategy") %></th>
-            <th><%= t("arena.backtests.form.horizon") %></th>
+            <th><%= t("arena.backtests.index.horizon") %></th>
             <th><%= t("arena.backtests.index.window") %></th>
             <th class="text-right"><%= t("arena.backtests.index.final_value") %></th>
             <th class="text-right"><%= t("arena.backtests.rounds.return") %></th>
+            <th class="text-right"><%= t("arena.backtests.index.benchmark") %></th>
             <th><%= t("arena.backtests.index.status") %></th>
           </tr>
         </thead>
         <tbody>
           <% @backtests.each do |backtest| %>
             <tr class="asset-table-row">
-              <td><%= link_to backtest.strategy_label, arena_backtest_path(backtest) %></td>
+              <td class="arena-backtest-name">
+                <%= link_to backtest.strategy_label, arena_backtest_path(backtest) %>
+                <% if (rulebook = backtest.rulebook) %>
+                  <span class="block text-xs text-muted"><%= arena_buy_sentence(rulebook) %></span>
+                <% end %>
+              </td>
               <td><%= t("arena.horizons.#{backtest.horizon}") %></td>
               <td class="font-mono text-sm"><%= l(backtest.starts_on) %> → <%= l(backtest.ends_on) %></td>
-              <td class="font-mono text-sm text-right"><%= backtest.final_value ? number_to_currency(backtest.final_value) : "—" %></td>
+              <td class="font-mono text-sm text-right"><%= arena_money(backtest.final_value) %></td>
               <td class="font-mono text-sm text-right <%= arena_return_class(backtest.total_return_pct&.to_f) %>">
-                <%= backtest.total_return_pct ? number_to_percentage(backtest.total_return_pct, precision: 1) : "—" %>
+                <%= arena_pct(backtest.total_return_pct) %>
               </td>
+              <td class="font-mono text-sm text-right"><%= arena_pct(backtest.benchmark_return_pct) %></td>
               <td><span class="badge"><%= t("arena.backtests.statuses.#{backtest.display_status}") %></span></td>
             </tr>
           <% end %>
