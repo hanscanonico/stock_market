@@ -55,7 +55,7 @@
 }
 
 .footer-copyright {
-  color: var(--color-gray-500);
+  color: var(--ink-on-dark-muted);
   font-family: var(--font-mono);
   font-size: var(--font-size-2xs);
   letter-spacing: var(--letter-spacing-wide);
