@@ -1,0 +1,16 @@
+<% set_seo(title: t("seo.movers.title"), description: t("seo.movers.description"), canonical: movers_path) %>
+
+<div class="container mt-6">
+  <h1 class="text-2xl font-bold"><%= t("movers.title") %></h1>
+  <% if @page.session_date %>
+    <p class="text-muted text-sm mt-1"><%= t("movers.session", date: l(@page.session_date, format: :session)) %></p>
+
+    <div class="movers-lists">
+      <%= render partial: "list", collection: @page.lists, as: :list %>
+    </div>
+
+    <p class="text-muted text-sm mt-6"><%= t("movers.method") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

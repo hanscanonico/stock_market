@@ -31,6 +31,9 @@ en:
     screener:
       title: "Asset Screener"
       description: "Scan all assets for indicator conditions."
+    movers:
+      title: "Stock Market Movers: Top Gainers and Losers"
+      description: "The biggest gains and losses among US stocks at the last close, plus new 52-week highs and lows. Updated after every session."
     saved_screeners:
       description: "Manage your saved screens and daily new-match emails."
     alpha_arena:
@@ -66,6 +69,7 @@ en:
     articles: "Articles"
     watchlist: "Watchlist"
     alerts: "Alerts"
+    movers: "Market movers"
     screener: "Screener"
     alpha_arena: "Alpha Arena"
     admin: "Admin"
@@ -614,6 +618,40 @@ en:
       no_account: "No account needed"
       leaderboard: "Fake-money agents compete on a public leaderboard."
       simulation: "See what a regular investment would have returned."
+      movers: "The day's biggest gains and losses in US stocks, and new 52-week highs."
+
+  movers:
+    title: "Market movers"
+    session: "US stocks at the close of %{date}. Prices may be delayed."
+    first_shown: "Showing the first %{count}."
+    change: "Change"
+    method: "Covers the US-listed stocks we follow that trade at $1 or more, not the whole market. The change is measured from the previous close. A new 52-week high or low is a close above or below every other close of the past year, adjusted for splits and dividends."
+    no_prices: "No closing prices yet. They appear after the next session."
+    lists:
+      gainers:
+        title: "Biggest gains"
+        none: "No stock rose in this session."
+        count:
+          one: "%{count} stock rose."
+          other: "%{count} stocks rose."
+      losers:
+        title: "Biggest losses"
+        none: "No stock fell in this session."
+        count:
+          one: "%{count} stock fell."
+          other: "%{count} stocks fell."
+      highs:
+        title: "New 52-week highs"
+        none: "No stock closed at a new 52-week high."
+        count:
+          one: "%{count} stock closed at a new high."
+          other: "%{count} stocks closed at a new high, biggest gain first."
+      lows:
+        title: "New 52-week lows"
+        none: "No stock closed at a new 52-week low."
+        count:
+          one: "%{count} stock closed at a new low."
+          other: "%{count} stocks closed at a new low, biggest loss first."
 
   footer:
     tagline: "Email alerts and screens for US stocks"

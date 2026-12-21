@@ -22,8 +22,8 @@ RSpec.describe "llms.txt" do
   it "links the main public sections on the production host" do
     get "/llms.txt"
 
-    expect(response.body).to include("(#{site}/instruments)", "(#{site}/screeners)", "(#{site}/alpha-arena)",
-                                     "(#{site}/articles)")
+    expect(response.body).to include("(#{site}/instruments)", "(#{site}/screeners)", "(#{site}/movers)",
+                                     "(#{site}/alpha-arena)", "(#{site}/articles)")
   end
 
   it "lists an article in both languages with its title and description" do

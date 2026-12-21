@@ -52,6 +52,7 @@ Rails.application.routes.draw do
     resources :articles, only: %i[index show], param: :slug
     resources :investment_simulations, only: :index
     resources :screeners, only: :index
+    resources :movers, only: :index
     get "support", to: "pages#support", as: :support
     get "alpha-arena",       to: "arena#index", as: :alpha_arena
     get "alpha-arena/:slug", to: "arena#show",  as: :alpha_arena_agent

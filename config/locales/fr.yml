@@ -28,6 +28,9 @@ fr:
     screener:
       title: "Screener d'actifs"
       description: "Scannez tous les actifs selon des conditions d'indicateurs."
+    movers:
+      title: "Palmarès des actions américaines : hausses et baisses"
+      description: "Les plus fortes hausses et baisses des actions américaines à la dernière clôture, et les nouveaux plus hauts et plus bas sur 52 semaines."
     saved_screeners:
       description: "Gérez vos screens sauvegardés et vos emails quotidiens de nouveaux résultats."
     alpha_arena:
@@ -103,6 +106,7 @@ fr:
     articles: "Articles"
     watchlist: "Favoris"
     alerts: "Alertes"
+    movers: "Palmarès"
     screener: "Screener"
     alpha_arena: "Alpha Arena"
     admin: "Admin"
@@ -653,6 +657,40 @@ fr:
       no_account: "Sans inscription"
       leaderboard: "Des agents à l'argent fictif s'affrontent sur un classement public."
       simulation: "Voyez ce qu'un investissement régulier aurait rapporté."
+      movers: "Les plus fortes hausses et baisses du jour à Wall Street, et les nouveaux plus hauts sur 52 semaines."
+
+  movers:
+    title: "Palmarès des actions américaines"
+    session: "Cours à la clôture du %{date}, possiblement différés."
+    first_shown: "Voici les %{count} premières."
+    change: "Variation"
+    method: "Le palmarès porte sur les actions cotées aux États-Unis que nous suivons et qui valent au moins 1 $, pas sur tout le marché. La variation est mesurée depuis la clôture précédente. Un nouveau plus haut ou plus bas sur 52 semaines est une clôture au-dessus ou au-dessous de toutes les autres clôtures de l'année écoulée, ajustées des divisions d'actions et des dividendes."
+    no_prices: "Pas encore de cours de clôture. Ils s'afficheront après la prochaine séance."
+    lists:
+      gainers:
+        title: "Plus fortes hausses"
+        none: "Aucune action n'a progressé pendant cette séance."
+        count:
+          one: "%{count} action en hausse."
+          other: "%{count} actions en hausse."
+      losers:
+        title: "Plus fortes baisses"
+        none: "Aucune action n'a reculé pendant cette séance."
+        count:
+          one: "%{count} action en baisse."
+          other: "%{count} actions en baisse."
+      highs:
+        title: "Nouveaux plus hauts sur 52 semaines"
+        none: "Aucune action n'a clôturé à un nouveau plus haut sur 52 semaines."
+        count:
+          one: "%{count} action a clôturé à un nouveau plus haut."
+          other: "%{count} actions ont clôturé à un nouveau plus haut, la plus forte hausse en tête."
+      lows:
+        title: "Nouveaux plus bas sur 52 semaines"
+        none: "Aucune action n'a clôturé à un nouveau plus bas sur 52 semaines."
+        count:
+          one: "%{count} action a clôturé à un nouveau plus bas."
+          other: "%{count} actions ont clôturé à un nouveau plus bas, la plus forte baisse en tête."
 
   footer:
     tagline: "Alertes e-mail et screener pour les marchés financiers"
