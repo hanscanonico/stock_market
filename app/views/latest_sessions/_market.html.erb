@@ -1,0 +1,31 @@
+<h2 class="text-lg font-semibold mt-6"><%= link_to market.name, instrument_path(market.symbol) %></h2>
+<p class="mt-2"><%= latest_session_text(market) %> <%= session_record_text(market) %></p>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("latest_sessions.table", name: market.name) %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <% %w[session change since].each do |column| %>
+          <th scope="col"><span class="whitespace-normal"><%= t("latest_sessions.columns.#{column}") %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% market.sessions.each do |session| %>
+        <tr>
+          <th scope="row"><%= l(session.date, format: t("bear_markets.date")) %></th>
+          <td>
+            <span class="<%= article_change_class(session.change, precision: 2) %>"><%= article_percent(session.change, precision: 2) %></span>
+            <span class="period-table-note"><%= session_close(market, session.close) %></span>
+          </td>
+          <td>
+            <div class="flex flex-col gap-1">
+              <% session_comparisons(market, session).each do |comparison| %>
+                <span class="whitespace-normal"><%= comparison %></span>
+              <% end %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

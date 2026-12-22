@@ -1,0 +1,46 @@
+en:
+  latest_sessions:
+    nav: "Latest sessions in context"
+    seo:
+      title: "Best or Worst Day Since When? S&P 500, Nasdaq, Bitcoin"
+      description: "The last 10 sessions of the S&P 500, the Nasdaq 100, Bitcoin and the CAC 40: the largest rise or fall since when, and the highest or lowest close since when."
+    llms_txt:
+      title: "The latest sessions of the S&P 500, the Nasdaq 100, Bitcoin and the CAC 40 in context"
+      description: "The change of each of the last 10 sessions, the last time a day was as large in the same direction, and the last time the close was as high or as low."
+    title: "The latest sessions: the best or worst day since when?"
+    intro: "After a big day, the news says it was the best or the worst “since” some date. Here are the last 10 sessions of the S&P 500, the Nasdaq 100, Bitcoin and the CAC 40, each with the last time that happened."
+    last:
+      rise_html:
+        one: "On %{date}, it closed at <strong>%{close}</strong>, up %{change}."
+        other: "On %{date}, it closed at <strong>%{close}</strong>, up %{change}. That made %{count} rises in a row."
+      fall_html:
+        one: "On %{date}, it closed at <strong>%{close}</strong>, down %{change}."
+        other: "On %{date}, it closed at <strong>%{close}</strong>, down %{change}. That made %{count} falls in a row."
+      flat_html: "On %{date}, it closed at <strong>%{close}</strong>, unchanged."
+    at_record: "That was a record close."
+    equals_record: "That equaled its record close of %{date}."
+    below_record: "It was then %{gap} below its record close of %{date}."
+    table: "%{name}: the last sessions and what they compare with"
+    columns:
+      session: "Session"
+      change: "Change and close"
+      since: "Not seen since"
+    move:
+      rise:
+        since: "Largest rise since %{date}"
+        ever: "Largest rise since at least %{year}"
+      fall:
+        since: "Largest fall since %{date}"
+        ever: "Largest fall since at least %{year}"
+    close:
+      rise:
+        since: "Highest close since %{date}"
+        ever: "Record close"
+      fall:
+        since: "Lowest close since %{date}"
+        ever: "Lowest close since at least %{year}"
+    reading:
+      title: "How to read these tables"
+      since: "“Largest rise since” gives the last earlier day that rose at least as much, in percent. “Highest close since” gives the last earlier day that closed at least as high. For a day that fell, it is the largest fall and the lowest close."
+      dash: "A date only appears when it goes back at least five sessions. A dash means that the days just before had already moved as much and closed as high, or as low, or that the close did not change."
+      closes: "Changes run from one close to the next, and dividends are left out. Bitcoin trades every day, and its close is the price at midnight UTC. Our prices start in March 1957 for the S&P 500, when it took its present form, in 1985 for the Nasdaq 100, in 1990 for the CAC 40 and in 2014 for Bitcoin."

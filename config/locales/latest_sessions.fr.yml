@@ -1,0 +1,46 @@
+fr:
+  latest_sessions:
+    nav: "Les dernières séances en perspective"
+    seo:
+      title: "CAC 40 : plus forte hausse ou baisse depuis quand ?"
+      description: "Les 10 dernières séances du CAC 40, du S&P 500, du Nasdaq 100 et du bitcoin : plus forte hausse ou baisse depuis quand, plus haut ou plus bas depuis quand."
+    llms_txt:
+      title: "Les dernières séances du CAC 40, du S&P 500, du Nasdaq 100 et du bitcoin en perspective"
+      description: "La variation des 10 dernières séances, la dernière fois qu'une séance a été aussi forte dans le même sens, et la dernière clôture aussi haute ou aussi basse."
+    title: "Les dernières séances : la plus forte hausse ou baisse depuis quand ?"
+    intro: "Après une grosse séance, la presse parle de la plus forte hausse ou de la plus forte baisse « depuis » telle date. Voici les 10 dernières séances du CAC 40, du S&P 500, du Nasdaq 100 et du bitcoin, avec à chaque fois la dernière fois que c'était arrivé."
+    last:
+      rise_html:
+        one: "Le %{date}, il a clôturé à <strong>%{close}</strong>, en hausse de %{change}."
+        other: "Le %{date}, il a clôturé à <strong>%{close}</strong>, en hausse de %{change}. C'était la %{count}e hausse d'affilée."
+      fall_html:
+        one: "Le %{date}, il a clôturé à <strong>%{close}</strong>, en baisse de %{change}."
+        other: "Le %{date}, il a clôturé à <strong>%{close}</strong>, en baisse de %{change}. C'était la %{count}e baisse d'affilée."
+      flat_html: "Le %{date}, il a clôturé à <strong>%{close}</strong>, inchangé."
+    at_record: "C'était une clôture record."
+    equals_record: "Il égalait alors sa clôture record du %{date}."
+    below_record: "Il était alors %{gap} en dessous de sa clôture record du %{date}."
+    table: "%{name} : les dernières séances et leur point de comparaison"
+    columns:
+      session: "Séance"
+      change: "Variation et clôture"
+      since: "Du jamais vu depuis"
+    move:
+      rise:
+        since: "Plus forte hausse depuis le %{date}"
+        ever: "Plus forte hausse depuis au moins %{year}"
+      fall:
+        since: "Plus forte baisse depuis le %{date}"
+        ever: "Plus forte baisse depuis au moins %{year}"
+    close:
+      rise:
+        since: "Plus haute clôture depuis le %{date}"
+        ever: "Clôture record"
+      fall:
+        since: "Plus basse clôture depuis le %{date}"
+        ever: "Plus basse clôture depuis au moins %{year}"
+    reading:
+      title: "Comment lire ces tableaux"
+      since: "« Plus forte hausse depuis » donne la dernière séance passée qui avait monté au moins autant, en pourcentage. « Plus haute clôture depuis » donne la dernière séance passée qui avait clôturé au moins aussi haut. Pour une séance en baisse, il s'agit de la plus forte baisse et de la plus basse clôture."
+      dash: "Une date n'apparaît que si elle remonte à cinq séances au moins. Un tiret veut dire que les jours juste avant avaient déjà bougé autant et clôturé aussi haut, ou aussi bas, ou que la clôture n'a pas changé."
+      closes: "Les variations vont d'une clôture à la suivante, sans les dividendes. Le bitcoin se négocie tous les jours, et sa clôture est le cours à minuit UTC. Nos cours commencent en 1990 pour le CAC 40, en mars 1957 pour le S&P 500, date à laquelle il a pris sa forme actuelle, en 1985 pour le Nasdaq 100 et en 2014 pour le bitcoin."
