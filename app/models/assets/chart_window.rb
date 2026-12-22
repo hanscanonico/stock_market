@@ -6,9 +6,7 @@ module Assets
 
     PARAMS = %i[start_date end_date compare_with display_currency comparison_mode].freeze
 
-    attr_reader :asset, :asset_values, :start_date, :end_date,
-                :compare_with_symbol, :comparison_asset, :comparison_asset_values,
-                :display_currency, :available_currencies
+    attr_reader :asset, :start_date, :end_date, :compare_with_symbol, :comparison_asset, :display_currency
 
     def self.resolve(params:)
       new(params: params)
@@ -21,7 +19,15 @@ module Assets
       @end_date = parse_date(params[:end_date])
       @asset_values = asset.asset_values.by_date_range(start_date, end_date)
       resolve_comparison
-      resolve_display_currency
+      @display_currency = resolve_display_currency
+    end
+
+    def asset_values = @asset_values.load
+
+    def comparison_asset_values = @comparison_asset_values&.load
+
+    def available_currencies
+      @available_currencies ||= Currencies::AvailableTargetsService.with_coverage(sources: currency_sources)
     end
 
     def chart_params
@@ -91,16 +97,21 @@ module Assets
     end
 
     def resolve_display_currency
-      result = Currencies::DisplayCurrencyResolverService.call(
-        requested: @params[:display_currency].to_s.upcase,
-        asset: asset,
-        asset_values: asset_values,
-        comparison_asset: comparison_asset,
-        comparison_values: comparison_asset_values,
-        comparison_mode: @params[:comparison_mode] == "1"
-      )
-      @display_currency = result.display_currency
-      @available_currencies = result.available_currencies
+      requested = @params[:display_currency].to_s.upcase
+      return comparison_display_currency(requested) if comparison_asset
+      return asset.currency if requested.blank? || requested == asset.currency
+
+      available_currencies.include?(requested) ? requested : asset.currency
+    end
+
+    def comparison_display_currency(requested)
+      requested if @params[:comparison_mode] == "1" && requested.present? && available_currencies.include?(requested)
+    end
+
+    def currency_sources
+      sources = [{ currency: asset.currency, asset_values: asset_values }]
+      sources << { currency: comparison_asset.currency, asset_values: comparison_asset_values } if comparison_asset
+      sources
     end
 
     # ConverterService returns its raw input when FX data is missing: never cache that for a full TTL.

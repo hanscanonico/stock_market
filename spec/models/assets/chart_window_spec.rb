@@ -24,6 +24,16 @@ RSpec.describe Assets::ChartWindow do
     it "assigns converted_asset_values" do
       expect(load.converted_asset_values).to be_present
     end
+
+    it "reads each asset's bars in one query however often they are asked for" do
+      other = create(:stock, symbol: "MSFT")
+      create(:stock_value, asset: other, date: 1.day.ago)
+      window = load(compare_with: other.symbol)
+
+      expect(count_queries do
+        [window.asset_values, window.comparison_asset_values].each { |bars| [bars.size, bars.first, bars.any?] }
+      end).to eq(2)
+    end
   end
 
   describe "history" do
@@ -60,6 +70,72 @@ RSpec.describe Assets::ChartWindow do
       load(display_currency: "EUR").converted_asset_values.each do |v|
         original = values.find { |sv| sv.date == v.date }
         expect(v.close).to be_within(0.01).of(original.close / 2.0)
+      end
+    end
+
+    it "accepts a lower-case request" do
+      expect(load(display_currency: "eur").display_currency).to eq("EUR")
+    end
+
+    it "lists the asset's currency and the covered targets" do
+      expect(load.available_currencies).to eq(%w[EUR USD])
+    end
+
+    context "with a currency no pair covers" do
+      it "falls back to the asset's currency" do
+        expect(load(display_currency: "GBP").display_currency).to eq("USD")
+      end
+    end
+
+    context "with a comparison asset" do
+      let(:other) { create(:stock, symbol: "BNP.PA", currency: "EUR") }
+
+      before { (1..5).each { |i| create(:stock_value, asset: other, date: i.days.ago.to_date, close: 50.0) } }
+
+      it "shows both assets in the requested currency in comparison mode" do
+        expect(load(compare_with: other.symbol, display_currency: "EUR", comparison_mode: "1").display_currency)
+          .to eq("EUR")
+      end
+
+      it "keeps the native currencies outside comparison mode" do
+        expect(load(compare_with: other.symbol, display_currency: "EUR").display_currency).to be_nil
+      end
+
+      it "keeps the native currencies for a currency no pair covers" do
+        expect(load(compare_with: other.symbol, display_currency: "GBP", comparison_mode: "1").display_currency)
+          .to be_nil
+      end
+    end
+
+    describe "coverage of the exchange rates" do
+      before { allow(Currencies::AvailableTargetsService).to receive(:with_coverage).and_call_original }
+
+      it "is worked out once per window" do
+        window = load(display_currency: "EUR")
+        window.available_currencies
+        window.available_currencies
+
+        expect(Currencies::AvailableTargetsService).to have_received(:with_coverage).once
+      end
+
+      it "is checked for a request in another currency" do
+        load(display_currency: "EUR")
+
+        expect(Currencies::AvailableTargetsService).to have_received(:with_coverage)
+      end
+
+      [{}, { display_currency: "" }, { display_currency: "usd" }, { compare_with: "MSFT" },
+       { compare_with: "MSFT", display_currency: "EUR" },
+       { compare_with: "MSFT", display_currency: "", comparison_mode: "1" }].each do |params|
+        context "with #{params.inspect}" do
+          before { create(:stock, symbol: "MSFT") }
+
+          it "is skipped while the display currency is resolved" do
+            load(**params).display_currency
+
+            expect(Currencies::AvailableTargetsService).not_to have_received(:with_coverage)
+          end
+        end
       end
     end
   end
@@ -217,6 +293,15 @@ RSpec.describe Assets::ChartWindow do
           window.indicator_datasets(sma, periods: [20], resolved_params: {})
 
           expect(window).not_to have_received(:warmup_values)
+        end
+
+        it "reads no exchange-rate dates on a hit" do
+          datasets
+          allow(Currencies::AvailableTargetsService).to receive(:with_coverage).and_call_original
+          query_count = count_queries { datasets }
+
+          expect(Currencies::AvailableTargetsService).not_to have_received(:with_coverage)
+          expect(query_count).to eq(1)
         end
 
         it "recomputes after the asset is re-synced" do

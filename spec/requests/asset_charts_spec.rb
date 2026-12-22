@@ -46,6 +46,16 @@ RSpec.describe "Instrument chart data" do
       expect(chart_json[:datasets].size).to eq(2)
     end
 
+    context "with a comparison in the assets' own currencies" do
+      before { allow(Currencies::AvailableTargetsService).to receive(:with_coverage).and_call_original }
+
+      it "reads no exchange-rate dates" do
+        get chart_instrument_path(stock.symbol, start_date: 3.days.ago.to_date.iso8601, compare_with: "MSFT")
+
+        expect(Currencies::AvailableTargetsService).not_to have_received(:with_coverage)
+      end
+    end
+
     it "converts to the requested display currency" do
       get chart_instrument_path(stock.symbol, display_currency: "EUR")
 
