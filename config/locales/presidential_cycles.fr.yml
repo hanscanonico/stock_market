@@ -1,0 +1,43 @@
+fr:
+  presidential_cycles:
+    nav: "Cycle présidentiel américain"
+    seo:
+      title: "Cycle présidentiel américain : le S&P 500 par année de mandat"
+      description: "Ce qu'a fait le S&P 500 la première, deuxième, troisième et quatrième année de chaque mandat présidentiel américain depuis 1929 : moyennes et détail par année."
+    llms_txt:
+      title: "Le S&P 500 selon l'année du mandat présidentiel américain"
+      description: "Part des années en hausse et variation moyenne pour chacune des quatre années d'un mandat, depuis 1929 et sur les dix derniers mandats complets, avec une ligne par mandat."
+    title: "Le cycle présidentiel américain : le S&P 500 par année de mandat"
+    intro: "Un mandat présidentiel américain couvre quatre années civiles, et une théorie connue veut que la Bourse monte le plus la troisième. Voici ce qu'a fait le S&P 500 chacune de ces années."
+    now: "%{year} est la %{position} année du mandat commencé en %{start}, et %{next_year} sera une %{next_position} année."
+    so_far: "Le S&P 500 affiche %{change} en %{year}, clôtures jusqu'au %{date}."
+    extremes: "Moyenne la plus haute depuis 1929 : la %{all} année (%{all_average}). Sur les %{count} derniers mandats complets : la %{recent} année (%{recent_average})."
+    ordinals:
+      "1": "première"
+      "2": "deuxième"
+      "3": "troisième"
+      "4": "quatrième"
+    record: "S&P 500 selon l'année du mandat"
+    terms: "S&P 500, mandat par mandat"
+    positions:
+      "1": "1re année, après l'élection"
+      "2": "2e année, mi-mandat"
+      "3": "3e année"
+      "4": "4e année, élection"
+      any: "N'importe quelle année"
+    columns:
+      position: "Année du mandat"
+      rises: "En hausse"
+      average: "En moyenne"
+      all_terms: "depuis 1929"
+      recent_terms: "%{count} derniers"
+      term: "Mandat"
+      year_1: "1re année"
+      year_2: "2e année"
+      year_3: "3e année"
+      year_4: "4e année"
+    reading:
+      title: "Bien lire ces tableaux"
+      cases: "Il n'y a eu qu'environ 25 mandats depuis 1929 : une seule année fait bouger la part des hausses d'environ 4 points, et de 10 points sur les dix derniers mandats complets. Comparez chaque ligne à la dernière, car le S&P 500 monte de toute façon la plupart des années."
+      exceptions: "Une bonne moyenne cache de mauvaises années : 1931 était une troisième année, et l'indice a perdu 47 %. Aucun de ces chiffres ne dit ce que fera l'année suivante."
+      method: "Chaque année va de la dernière clôture de décembre à celle du mois de décembre suivant, et la première année est celle qui suit l'élection. Les dividendes ne sont pas comptés. New York cotait aussi le samedi jusqu'en 1952, et ces séances manquent dans nos cours : une année dont la dernière séance tombait un samedi s'arrête donc au vendredi."

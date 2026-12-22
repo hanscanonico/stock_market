@@ -14,6 +14,8 @@ module StockFalls
 
     delegate :last_month, to: :result, allow_nil: true
 
+    def last_date = last_month&.end_of_month
+
     def any? = result.present?
     def columns = { stocks: STOCKS, **MARKETS }
     def markets = MARKETS

@@ -69,18 +69,23 @@ module Sitemaps
         add_localized_urls(builder, "/markets/#{year}", priority: "0.7", changefreq: "daily",
                                                         lastmod: groups.map(&:last_date).max)
       end
-      add_localized_urls(builder, "/holding-periods", priority: "0.8", changefreq: "monthly",
-                                                      lastmod: HoldingPeriods::IndexPage.build.last_month&.end_of_month)
-      add_localized_urls(builder, "/bear-markets", priority: "0.8", changefreq: "daily",
-                                                   lastmod: BearMarkets::IndexPage.build.last_date)
-      add_localized_urls(builder, "/record-highs", priority: "0.8", changefreq: "daily",
-                                                   lastmod: RecordHighs::IndexPage.build.last_date)
-      add_localized_urls(builder, "/returns-by-month", priority: "0.8", changefreq: "monthly",
-                                                       lastmod: CalendarMonths::IndexPage.build.last_date)
-      add_localized_urls(builder, "/january-barometer", priority: "0.8", changefreq: "daily",
-                                                        lastmod: JanuaryBarometers::IndexPage.build.last_date)
-      add_localized_urls(builder, "/when-stocks-fall", priority: "0.8", changefreq: "monthly",
-                                                       lastmod: StockFalls::IndexPage.build.last_month&.end_of_month)
+      add_index_history(builder)
+    end
+
+    def add_index_history(builder)
+      index_history_pages.each do |path, (page, changefreq)|
+        add_localized_urls(builder, path, priority: "0.8", changefreq: changefreq, lastmod: page.build.last_date)
+      end
+    end
+
+    def index_history_pages
+      { "/holding-periods" => [HoldingPeriods::IndexPage, "monthly"],
+        "/bear-markets" => [BearMarkets::IndexPage, "daily"],
+        "/record-highs" => [RecordHighs::IndexPage, "daily"],
+        "/returns-by-month" => [CalendarMonths::IndexPage, "monthly"],
+        "/january-barometer" => [JanuaryBarometers::IndexPage, "daily"],
+        "/presidential-cycle" => [PresidentialCycles::IndexPage, "daily"],
+        "/when-stocks-fall" => [StockFalls::IndexPage, "monthly"] }
     end
 
     def add_ready_screens(builder)

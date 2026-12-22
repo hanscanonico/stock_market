@@ -24,7 +24,7 @@ module HoldingPeriods
       @indexes ||= (@locale == :fr ? [cac40, sp500] : [sp500, cac40]).select(&:result)
     end
 
-    def last_month = indexes.map { |index| index.result.last_month }.max
+    def last_date = indexes.map { |index| index.result.last_month }.max&.end_of_month
 
     private
 
