@@ -1455,6 +1455,8 @@ fr:
             ends_on:
               shorter_than_a_month: "doit être au moins un mois après la date de début."
               shorter_than_a_round: "doit laisser au moins une manche complète (%{horizon}) après la date de début."
+            horizon:
+              inclusion: "ne fait pas partie des choix proposés"
         user:
           attributes:
             email:
@@ -1516,6 +1518,7 @@ fr:
               public_without_costs: "Un agent public doit payer des frais. Décochez « Sans frais » ou rendez-le privé."
             horizon:
               invalid: "n'est pas valide pour cette visibilité"
+              inclusion: "ne fait pas partie des choix proposés"
 
   activemodel:
     errors:

@@ -21,7 +21,7 @@ module Arena
         redirect_to alpha_arena_agent_path(@agent), notice: notice
       else
         @form = Arena::AgentForm.build(agent: @agent, params: form_params)
-        render :new, status: :unprocessable_content
+        render :new, status: :unprocessable_content, formats: :html
       end
     end
 

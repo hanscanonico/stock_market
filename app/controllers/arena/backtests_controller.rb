@@ -32,7 +32,7 @@ module Arena
         ask_to_sign_up
       else
         @form = Arena::BacktestForm.build(params: form_params, viewer: current_user, backtest: backtest)
-        render :new, status: :unprocessable_content
+        render :new, status: :unprocessable_content, formats: :html
       end
     end
 
