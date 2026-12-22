@@ -10,8 +10,12 @@ module Sitemaps
     CACHE_TTL = 1.day
     SITE_URL = SeoHelper::SITE_URL
 
+    def initialize(fresh: false)
+      @fresh = fresh
+    end
+
     def call
-      Rails.cache.fetch(CACHE_KEY, expires_in: CACHE_TTL) { build }
+      Rails.cache.fetch(CACHE_KEY, expires_in: CACHE_TTL, force: @fresh) { build }
     end
 
     private
