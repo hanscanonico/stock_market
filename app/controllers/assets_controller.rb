@@ -27,8 +27,11 @@ class AssetsController < ApplicationController
     @categories = Asset::CATEGORIES
     @show_home_hero = guest_on_unfiltered_home?
 
-    assets = Asset.search(@search_query).in_category(@selected_category).order(:symbol)
+    @list_order = Assets::ListOrder.new(index_params[:sort])
+    # The home page's title and hero don't fit a filtered list, so its filters open /instruments whole.
+    @list_frame = helpers.current_page?(root_path) ? "_top" : "assets_content"
 
+    assets = @list_order.apply(Asset.search(@search_query).in_category(@selected_category))
     @pagy, @assets = pagy(assets, raise_range_error: true)
     @suggestions = @assets.any? ? [] : Assets::SearchSuggestionsService.call(query: @search_query)
     @listing_canonical = root_url(page: (@pagy.page if @pagy.page > 1))
@@ -83,7 +86,7 @@ class AssetsController < ApplicationController
   end
 
   def index_params
-    params.permit(:search, :category)
+    params.permit(:search, :category, :sort)
   end
 
   def unknown_category?

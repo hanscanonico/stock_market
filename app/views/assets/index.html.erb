@@ -1,7 +1,9 @@
-<% if @search_query.present? %>
+<% if @search_query.present? || @list_order.sort %>
   <% set_seo(title: t("seo.instruments.title"), description: t("seo.instruments.description"), canonical: root_url, noindex: true) %>
 <% elsif @selected_category != "all" %>
   <% set_seo(title: t("seo.instruments.title"), description: t("seo.instruments.description"), canonical: root_url) %>
+<% elsif !current_page?(root_path) %>
+  <% set_seo(title: t("seo.instruments.title"), description: t("seo.instruments.description"), canonical: @listing_canonical) %>
 <% else %>
   <% set_seo(title: t("seo.homepage.title"), description: t("seo.homepage.description"), canonical: @listing_canonical) %>
 <% end %>
@@ -11,27 +13,37 @@
 <%= render "home_hero" if @show_home_hero %>
 
 <div id="assets-table-anchor" class="asset-dashboard container">
-  <div class="search-container">
-    <%= render "search" %>
-  </div>
+  <%= turbo_frame_tag "assets_content", data: {
+        turbo_action: "advance", controller: "keep-focus",
+        action: "submit->keep-focus#remember turbo:before-frame-render->keep-focus#remember turbo:frame-render->keep-focus#restore"
+      } do %>
+    <div class="search-container">
+      <%= render "search" %>
+    </div>
 
-  <%= turbo_frame_tag "assets_content" do %>
     <%= render "shared/category_pills",
                categories: @categories,
                selected_category: @selected_category,
-               url_helper: ->(cat) { instruments_path(search: @search_query, category: cat) },
-               turbo_frame: "assets_content" %>
+               url_helper: ->(cat) { instruments_path(search: @search_query, category: cat, sort: @list_order.sort) },
+               turbo_frame: @list_frame %>
 
     <% if @assets.any? %>
       <div class="assets-table-container instrument-list">
         <table class="assets-table">
-          <%= render "assets/asset_table_header" %>
+          <%= render "assets/asset_table_header",
+                     order: @list_order,
+                     turbo_frame: @list_frame,
+                     unsorted_path: instruments_path(search: @search_query, category: @selected_category),
+                     sort_path: instruments_path(search: @search_query, category: @selected_category, sort: @list_order.next_sort) %>
           <tbody>
             <%= render partial: "asset_row", collection: @assets, as: :asset %>
           </tbody>
         </table>
       </div>
-      <p class="assets-table-note"><%= t("assets.index.price_note") %></p>
+      <p class="assets-table-note">
+        <%= t("assets.index.price_note") %>
+        <%= t("assets.index.sort.note") if @list_order.sort %>
+      </p>
     <% else %>
       <div class="empty-state text-center">
         <% if @search_query.present? || @selected_category != "all" %>
@@ -51,7 +63,7 @@
               <%= render "shared/instrument_links", assets: @suggestions %>
             </section>
           <% end %>
-          <%= link_to t("assets.index.empty_state.show_all"), instruments_path, class: "show-all-link", data: { turbo_frame: "assets_content" } %>
+          <%= link_to t("assets.index.empty_state.show_all"), instruments_path(sort: @list_order.sort), class: "show-all-link", data: { turbo_frame: "assets_content" } %>
         <% else %>
           <h4><%= t("assets.index.empty_state.no_results") %></h4>
           <p><%= t("assets.index.empty_state.no_data") %></p>

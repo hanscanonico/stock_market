@@ -209,6 +209,11 @@ fr:
     index:
       price_close: "Clôture %{date}"
       price_note: "Les prix sont des clôtures quotidiennes, possiblement différées."
+      sort:
+        symbol: "%{column}, ordre alphabétique"
+        rises: "%{column}, plus fortes hausses d'abord"
+        falls: "%{column}, plus fortes baisses d'abord"
+        note: "Les actions sous 1 $, les actifs sans cours à la dernière séance et les variations inconnues sont en dernier."
       table:
         symbol: "Symbole"
         name: "Nom"
