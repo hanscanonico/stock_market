@@ -15,7 +15,7 @@ module Arena
     has_many :decisions, class_name: "Arena::Decision", foreign_key: :arena_agent_id,
                          inverse_of: :agent, dependent: :delete_all
 
-    enum :horizon, ALL_HORIZONS.index_with { |h| h }, prefix: true
+    enum :horizon, ALL_HORIZONS.index_with { |h| h }, prefix: true, validate: { allow_nil: true }
 
     scope :active, -> { where(active: true) }
     scope :listed, -> { where(public: true) }
@@ -91,7 +91,7 @@ module Arena
     end
 
     def horizon_matches_visibility
-      return if horizon.blank?
+      return unless ALL_HORIZONS.include?(horizon)
 
       valid = if public?
                 HORIZONS.include?(horizon)

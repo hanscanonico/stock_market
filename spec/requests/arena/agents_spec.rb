@@ -53,6 +53,8 @@ RSpec.describe "Arena::Agents" do
     context "as a pro user" do
       before { sign_in pro }
 
+      def errors_shown = response.parsed_body.css(".alert-error li").map(&:text)
+
       it "creates a private continuous agent and redirects to its page" do
         expect { post arena_agents_path, params: private_params }
           .to change { pro.arena_agents.count }.by(1)
@@ -75,6 +77,41 @@ RSpec.describe "Arena::Agents" do
           .not_to(change(Arena::Agent, :count))
 
         expect(response).to have_http_status(:unprocessable_content)
+      end
+
+      context "with a horizon the list does not hold" do
+        let(:odd_params) { { name: "Odd Bot", strategy_key: "momentum_5d", public: "1", horizon: "fortnight" } }
+
+        it "re-renders the form with one error and the name kept" do
+          expect { post arena_agents_path, params: odd_params }.not_to(change(Arena::Agent, :count))
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(errors_shown).to eq(["Horizon is not one of the choices on offer"])
+          expect(response.parsed_body.at_css("input[name='name']")["value"]).to eq("Odd Bot")
+        end
+
+        it "names the error in French" do
+          post arena_agents_path, params: odd_params, headers: { "Accept-Language" => "fr" }
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(errors_shown).to eq(["Horizon ne fait pas partie des choix proposés"])
+        end
+      end
+
+      it "names a blank horizon once" do
+        post arena_agents_path, params: { name: "Blank Bot", strategy_key: "momentum_5d", public: "1", horizon: "" }
+
+        expect(errors_shown).to eq(["Horizon can't be blank"])
+      end
+
+      ["text/vnd.turbo-stream.html", "application/json"].each do |accept|
+        it "answers a failed save with the form to a request accepting only #{accept}" do
+          post arena_agents_path, params: private_params.merge(name: ""), headers: { "Accept" => accept }
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(response.media_type).to eq("text/html")
+          expect(response.parsed_body.at_css("form[action='#{arena_agents_path}']")).to be_present
+        end
       end
     end
 

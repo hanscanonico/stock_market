@@ -1453,6 +1453,8 @@ en:
             ends_on:
               shorter_than_a_month: "must be at least a month after the start date."
               shorter_than_a_round: "must leave at least one full round (%{horizon}) after the start date."
+            horizon:
+              inclusion: "is not one of the choices on offer"
         indicator_alert:
           attributes:
             indicator_kind:
@@ -1497,6 +1499,7 @@ en:
               public_without_costs: "A public agent has to pay trading costs. Untick \"Frictionless\" or make it private."
             horizon:
               invalid: "is not valid for this visibility"
+              inclusion: "is not one of the choices on offer"
         user:
           attributes:
             email:

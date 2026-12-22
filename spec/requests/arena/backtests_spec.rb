@@ -34,6 +34,13 @@ RSpec.describe "Arena::Backtests" do
         expect(response).to have_http_status(:ok)
       end
     end
+
+    it "falls back to no rounds for a round length the list does not hold" do
+      get new_arena_backtest_path(horizon: "fortnight")
+
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body.at_css("select[name='horizon'] option[selected]")["value"]).to eq("continuous")
+    end
   end
 
   describe "POST /alpha-arena/backtests" do
@@ -74,6 +81,36 @@ RSpec.describe "Arena::Backtests" do
         post arena_backtests_path, params: params
 
         expect(response).to have_http_status(:unprocessable_content)
+      end
+    end
+
+    context "with a round length the list does not hold, signed out" do
+      def errors_shown = response.parsed_body.css(".alert-error li").map(&:text)
+
+      it "re-renders the form with one error and the strategy kept" do
+        post arena_backtests_path, params: written.merge(horizon: "fortnight")
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(errors_shown).to eq(["Round length is not one of the choices on offer"])
+        expect(response.parsed_body.at_css("input[name='config[buy][0][threshold]']")["value"]).to eq("31")
+        expect(response.parsed_body.at_css("#starts_on")["value"]).to eq("2025-03-03")
+      end
+
+      it "names the error in French" do
+        post "/fr/alpha-arena/backtests", params: written.merge(horizon: "fortnight")
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(errors_shown).to eq(["Durée des manches ne fait pas partie des choix proposés"])
+      end
+    end
+
+    ["text/vnd.turbo-stream.html", "application/json"].each do |accept|
+      it "answers a failed run with the form to a request accepting only #{accept}" do
+        post arena_backtests_path, params: written.merge(starts_on: "2020-01-02"), headers: { "Accept" => accept }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(response.media_type).to eq("text/html")
+        expect(response.parsed_body.at_css("form[action='#{arena_backtests_path}']")).to be_present
       end
     end
 
