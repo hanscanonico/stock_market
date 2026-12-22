@@ -1,0 +1,25 @@
+en:
+  nav:
+    performers: "Best performers"
+  performers:
+    seo:
+      title: "Best Performing Stocks of %{year}, and the Worst"
+      description: "The US stocks that rose and fell the most in %{year}, over the past month and over the past year, dividends included. Updated after every session."
+    llms_txt:
+      title: "Best and worst performing US stocks"
+      description: "The US stocks that rose and fell the most this year, over the past month and over the past year, dividends included."
+    title: "Best and worst performing US stocks of %{year}"
+    periods:
+      year_to_date: "Since the start of %{year}"
+      month: "Past 30 days"
+      year: "Past 12 months"
+    compared:
+      one: "%{count} stock compared."
+      other: "%{count} stocks compared."
+    best: "Best performers"
+    worst: "Worst performers"
+    none_rose: "No stock rose over this period."
+    none_fell: "No stock fell over this period."
+    see_all: "See the best and worst performers of the year"
+    method: "Covers the US-listed stocks we follow that trade at $1 or more, not the whole market. A stock that started trading after a period began is left out of it. Each change runs from the last close on or before the first day of the period to the close above, adjusted for splits and dividends, so it includes dividends reinvested."
+    past: "These rankings describe the past. They are not a forecast."

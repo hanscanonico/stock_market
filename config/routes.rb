@@ -57,6 +57,7 @@ Rails.application.routes.draw do
                               constraints: ->(req) { Screeners::ReadyScreen.find(req.params[:slug]).present? }
     resources :movers, only: :index
     resources :stock_splits, path: "stock-splits", only: :index
+    resources :performers, path: "best-performing-stocks", only: :index
     resources :watchlist_items, only: [:create, :destroy]
     get "support", to: "pages#support", as: :support
     get "alpha-arena",       to: "arena#index", as: :alpha_arena
