@@ -38,6 +38,14 @@
   font-weight: var(--font-weight-semibold);
 }
 
+.search-suggestions {
+  margin: var(--space-6) 0;
+}
+
+.search-suggestions .instrument-link-list {
+  justify-content: center;
+}
+
 .show-all-link {
   color: var(--accent);
   text-decoration: none;

@@ -823,9 +823,11 @@ GOEVQ:
     year: 2025
 GOOG:
   name: Alphabet Inc. Class C
+  aka: Google
   currency: USD
 GOOGL:
   name: Alphabet Inc. Class A
+  aka: Google
   currency: USD
 GPC:
   name: Genuine Parts Company
@@ -994,6 +996,7 @@ JLL:
   currency: USD
 JNJ:
   name: Johnson & Johnson
+  aka: J&J
   currency: USD
 JPM:
   name: JPMorgan Chase & Co.
@@ -1186,6 +1189,7 @@ MET:
   currency: USD
 META:
   name: Meta Platforms Inc.
+  aka: Facebook
   currency: USD
 MGM:
   name: MGM Resorts International
@@ -1561,6 +1565,7 @@ RSG:
   currency: USD
 RTX:
   name: RTX Corporation
+  aka: Raytheon
   currency: USD
 RVTY:
   name: Revvity Inc.
@@ -1783,6 +1788,7 @@ TSLA:
   currency: USD
 TSM:
   name: Taiwan Semiconductor Manufacturing Company
+  aka: TSMC
   currency: USD
 TSN:
   name: Tyson Foods Inc.
@@ -1984,6 +1990,7 @@ XYL:
   currency: USD
 XYZ:
   name: Block Inc.
+  aka: Square
   currency: USD
 YUM:
   name: Yum! Brands Inc.

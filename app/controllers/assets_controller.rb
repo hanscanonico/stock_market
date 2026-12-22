@@ -30,6 +30,7 @@ class AssetsController < ApplicationController
     assets = Asset.search(@search_query).in_category(@selected_category).order(:symbol)
 
     @pagy, @assets = pagy(assets, raise_range_error: true)
+    @suggestions = @assets.any? ? [] : Assets::SearchSuggestionsService.call(query: @search_query)
     @listing_canonical = root_url(page: (@pagy.page if @pagy.page > 1))
     load_watched_items
   rescue Pagy::RangeError

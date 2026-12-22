@@ -61,6 +61,14 @@ RSpec.describe Assets::Stock do
           expect(["mcdonalds", "mcdonald's", "mcdonáld"].map { |query| Asset.search(query) }).to all(contain_exactly(mcdonalds))
         end
 
+        it "finds a company by the name people call it", :aggregate_failures do
+          alphabet = create(:stock, symbol: "GOOGL", name: "Alphabet Inc. Class A")
+          meta = create(:stock, symbol: "META", name: "Meta Platforms Inc.")
+
+          expect(["google", "Goo"].map { |query| Asset.search(query) }).to all(contain_exactly(alphabet))
+          expect(Asset.search("facebook")).to contain_exactly(meta)
+        end
+
         it "returns partial matches" do
           expect(Asset.search("app")).to include(apple_stock)
           expect(Asset.search("micro")).to include(microsoft_stock)

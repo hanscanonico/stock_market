@@ -38,6 +38,11 @@ module SymbolsNames
       all_symbols_by_category.values.flatten.index_with { |symbol| translated_name(symbol) }.compact
     end
 
+    # What people call a company listed under another name.
+    def nicknames
+      all_symbols_by_category.values.flatten.index_with { |symbol| names_data_for_symbol(symbol)[:aka] }.compact
+    end
+
     def fate_for(symbol)
       AssetFate.from_config(names_data_for_symbol(symbol)&.dig(:fate))
     end
