@@ -54,5 +54,5 @@
     </div>
     <%= render "shared/pagination", pagy: @pagy, item_name: t("admin.shared.tabs.symbols").downcase, extra_params: { category: @selected_category, search: @search_query }, turbo_frame: "admin_assets_content", container_class: "pagination" %>
   <% end %>
-  <div id="toast_container" class="toast-container"></div>
+  <div id="toast_container"></div>
 </div>

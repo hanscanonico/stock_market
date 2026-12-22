@@ -83,7 +83,7 @@
     <div>
       <h2 class="text-xl font-semibold mb-3"><%= t("admin.sync_runs.index.failures.heading") %></h2>
       <% if @page.recent_failures.any? %>
-        <ul class="flex flex-col gap-2">
+        <ul class="admin-card-list flex flex-col gap-2">
           <% @page.recent_failures.each do |attempt| %>
             <li class="card">
               <div class="flex flex-between gap-2">
@@ -102,7 +102,7 @@
     <div>
       <h2 class="text-xl font-semibold mb-3"><%= t("admin.sync_runs.index.stale.heading", count: @page.stale_asset_count) %></h2>
       <% if @page.stale_assets.any? %>
-        <ul class="flex flex-col gap-2">
+        <ul class="admin-card-list flex flex-col gap-2">
           <% @page.stale_assets.each do |asset| %>
             <li class="card flex flex-between gap-2">
               <span class="font-semibold"><%= asset.symbol %></span>

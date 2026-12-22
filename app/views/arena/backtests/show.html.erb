@@ -43,7 +43,7 @@
   <% if @page.failed? %>
     <div class="alert alert-error"><%= t("arena.backtests.show.failed") %></div>
   <% elsif @page.running? %>
-    <div class="card p-6 flex items-center gap-4" role="status">
+    <div class="card flex items-center gap-4" role="status">
       <span class="spinner"></span>
       <div>
         <div class="font-semibold"><%= t("arena.backtests.show.running") %></div>

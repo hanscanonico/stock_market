@@ -88,13 +88,13 @@
     <section id="decisions" class="mb-6">
       <h2 class="text-lg font-semibold mb-1"><%= t("arena.claude.decisions.title") %></h2>
       <p class="text-sm text-muted mb-3"><%= t("arena.claude.decisions.lead") %></p>
-      <div class="flex flex-col gap-4">
+      <div class="flex flex-col gap-6">
         <% @page.deciders.each do |agent_page| %>
           <% decision = agent_page.decisions.first %>
           <div>
             <%= render "arena/decision", agent_page: agent_page, decision: decision, open: false,
                                          title: "#{agent_page.agent.name}, #{l(decision.as_of, format: :session)}" %>
-            <p class="text-sm px-4 m-0"><%= link_to t("arena.claude.decisions.all", name: agent_page.agent.name), alpha_arena_agent_path(agent_page.agent.slug) %></p>
+            <p class="text-sm mt-2 mb-0"><%= link_to t("arena.claude.decisions.all", name: agent_page.agent.name), alpha_arena_agent_path(agent_page.agent.slug) %></p>
           </div>
         <% end %>
       </div>

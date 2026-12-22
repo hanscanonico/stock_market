@@ -2,7 +2,7 @@
   <% assets.each do |asset| %>
     <li>
       <%= link_to instrument_path(asset.symbol), class: "instrument-link", data: { turbo_frame: "_top" } do %>
-        <span class="instrument-link-name"><%= asset.processed_name %></span>
+        <span><%= asset.processed_name %></span>
         <span class="instrument-link-symbol"><%= asset.symbol %></span>
       <% end %>
     </li>
