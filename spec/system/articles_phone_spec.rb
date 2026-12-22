@@ -41,6 +41,21 @@ RSpec.describe "Guides on a phone", :js do
     end
   end
 
+  it "show the whole table of yield levels on a 320 px screen", :aggregate_failures do
+    dates = Array.new(13) { |month| Date.new(2001, 1, 2) >> month }
+    { "^TNX" => 5, "^GSPC" => 100 }.each do |symbol, close|
+      seed_asset_values(create(:index, symbol: symbol), dates) { |_date, i| { close: close + (i / 20.0) } }
+    end
+    emulate_width(320)
+
+    %w[/articles/interest-rates-and-the-stock-market /fr/articles/taux-d-interet-et-bourse].each do |path|
+      visit path
+
+      expect(page).to have_css(".article-table-wrap[role=region] tbody tr", count: 7)
+      expect(hidden_widths).to all(eq(0)), path
+    end
+  end
+
   it "show the whole tables of golden and death crosses on a 320 px screen", :aggregate_failures do
     sessions = (Date.new(2024, 1, 1)..).lazy.select(&:on_weekday?).first(400)
     { "^GSPC" => "S&P 500", "^FCHI" => "CAC 40", "^NDX" => "NASDAQ 100" }.each do |symbol, name|

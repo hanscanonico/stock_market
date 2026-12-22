@@ -6,6 +6,7 @@
     <li>En 2022, le taux à 10 ans américain est passé d'environ 1,5 % à plus de 4 %, le S&amp;P 500 a perdu environ 25 % entre son sommet de janvier et son point bas d'octobre, et l'ETF d'obligations longues TLT a cédé environ 31 % sur l'année.</li>
     <li>Les valeurs de croissance « longues » sont les plus sensibles aux taux ; les banques et les services aux collectivités réagissent de façon plus nuancée.</li>
     <li>Le lien n'est pas mécanique : de mi-2004 à mi-2006, la Fed a relevé son taux de 1 % à 5,25 % et le S&amp;P 500 a tout de même progressé.</li>
+    <li>Le niveau du taux à 10 ans dit peu de choses à lui seul : à tous les niveaux depuis 1962, le S&amp;P 500 était plus haut un an plus tard dans la majorité des cas.</li>
   </ul>
 </div>
 
@@ -53,6 +54,21 @@
 <%= article_snapshot "^IRX", "^TNX", unit: :percent %>
 
 <p>Comparez les deux lignes. Quand le taux à 3 mois dépasse le taux à 10 ans, la courbe est inversée : le marché obligataire anticipe en général des baisses de taux de la Fed à venir.</p>
+
+<h2>Que font les actions quand le taux à 10 ans dépasse 5&nbsp;%&nbsp;?</h2>
+
+<p>Le 16 septembre 2026, le <%= link_to "taux à 10 ans américain", "https://fred.stlouisfed.org/series/DGS10", target: "_blank", rel: "noopener" %> a clôturé au-dessus de 5&nbsp;% pour la première fois depuis le 19 juillet 2007. Sur une longue période, ce niveau n'a rien d'exceptionnel : de 1962 à 2026, le taux a été de 5&nbsp;% au moins plus d'un jour sur deux.</p>
+
+<p>Le tableau classe tous les jours depuis 1962 selon le niveau du taux, et donne le parcours du S&amp;P 500 dans l'année qui a suivi.</p>
+
+<%= article_yield_levels %>
+
+<p>À tous les niveaux, l'indice était plus haut un an après dans la majorité des cas, mais moins souvent entre 5 et 8&nbsp;% qu'en dessous de 5&nbsp;%. Deux raisons de ne pas y voir une prévision :</p>
+
+<ul>
+  <li><strong>Un niveau de taux, c'est surtout une époque.</strong> Tous les jours à moins de 2&nbsp;% se situent entre 2011 et 2022, et presque tous ceux à 8&nbsp;% ou plus entre 1974 et 1991.</li>
+  <li><strong>Beaucoup de jours, peu d'épisodes.</strong> Deux jours d'une même semaine ont presque la même année devant eux. Avant 2026, les jours entre 5 et 6&nbsp;% ne viennent que de trois périodes : de 1966 à 1972, de 1993 à 2002, et de 2006 à 2007.</li>
+</ul>
 
 <h2>Cas d'école : ce que la hausse des taux a provoqué en 2022</h2>
 
@@ -141,6 +157,9 @@
 
 <h3>La hausse des taux fait-elle toujours baisser la bourse ?</h3>
 <p>Non. Des taux qui montent parce que l'économie est solide coïncident souvent avec une bourse en hausse, comme en 2004–2006. Les dégâts viennent quand les taux grimpent vite à cause de l'inflation, comme en 2022.</p>
+
+<h3>Un taux à 10 ans américain au-dessus de 5&nbsp;% est-il mauvais pour les actions&nbsp;?</h3>
+<p>Pas à lui seul. De 1962 à 2007, le S&amp;P 500 était plus haut un an après environ 70&nbsp;% des jours où le taux a clôturé à 5&nbsp;% ou plus, et après environ 65&nbsp;% de ceux où il était entre 5 et 6&nbsp;%. Sur l'ensemble des jours depuis 1962, c'est environ trois sur quatre. L'écart repose sur peu d'épisodes : les jours entre 5 et 6&nbsp;% ne viennent que de trois périodes.</p>
 
 <h3>Quelles actions profitent de la hausse des taux ?</h3>
 <p>Les banques et les assureurs peuvent mieux rémunérer leurs prêts et leurs placements, et les entreprises très riches en trésorerie touchent davantage d'intérêts. Ces gains sont souvent effacés par le ralentissement et les pertes obligataires : même les financières ont baissé en 2022.</p>

@@ -1,0 +1,44 @@
+<% current = result.rows[result.current] %>
+<figure class="article-data">
+  <% if current.rise_share %>
+    <p class="article-data-summary">
+      <%= t("articles.data.yield_levels.summary_html",
+            date: article_date(result.as_of), level: article_level(result.level, result.series, :percent),
+            band: article_yield_band(current).downcase_first, share: article_share(current.rise_share),
+            median: article_percent(current.median), from: result.first_date.year,
+            all_share: article_share(result.overall[:rise_share]), all_median: article_percent(result.overall[:median])) %>
+    </p>
+  <% end %>
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.yield_levels.table") %>">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <% %w[level days higher median].each do |column| %>
+            <th scope="col"><%= t("articles.data.yield_levels.#{column}") %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.rows.each do |row| %>
+          <tr>
+            <th scope="row">
+              <%= article_yield_band(row) %>
+              <% if row == current %>
+                <span class="article-figure-sub whitespace-normal"><%= t("articles.data.yield_levels.today") %></span>
+              <% end %>
+            </th>
+            <td><%= article_share(row.share_of_days) %></td>
+            <td><%= article_share(row.rise_share) %></td>
+            <td><span class="article-figure <%= article_change_class(row.median) %>"><%= article_percent(row.median) %></span></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.yield_levels.caption_html",
+          yields: link_to_instrument(result.series.symbol, result.series.name),
+          index: link_to_instrument(result.index.symbol, result.index.name),
+          from: article_date(result.first_date), date: article_date(result.as_of)) %>
+  </figcaption>
+</figure>
