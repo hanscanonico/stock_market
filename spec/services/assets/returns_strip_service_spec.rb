@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe Assets::ReturnsStripService do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:asset) { create(:stock, symbol: "AAPL") }
   let(:today) { Date.new(2026, 5, 26) }
 
@@ -179,6 +181,24 @@ RSpec.describe Assets::ReturnsStripService do
         cells = described_class.call(asset: asset, today: today).index_by { |c| c[:label] }
         expect(cells["YTD"]).to include(available: false)
         expect(cells["1W"]).to include(available: true, value: be > 0)
+      end
+    end
+
+    context "with a crypto, which also trades on January 1" do
+      let(:asset) { create(:crypto, symbol: "BTC-USD") }
+
+      before do
+        closes = { Date.new(2025, 12, 30) => 90.0, Date.new(2025, 12, 31) => 100.0,
+                   Date.new(2026, 1, 1) => 110.0, today => 121.0 }
+        seed_asset_values(asset, closes.keys) { |date, _i| { close: closes[date] } }
+        travel_to(today)
+      end
+
+      it "counts YTD from the last close of the year before, like the markets page", :aggregate_failures do
+        ytd = described_class.call(asset: asset, today: today).find { |cell| cell[:label] == "YTD" }
+
+        expect(ytd[:value]).to be_within(1e-9).of(21)
+        expect(Markets::YearService.call(year: 2026).sole.rows.sole.change).to be_within(1e-9).of(ytd[:value])
       end
     end
 

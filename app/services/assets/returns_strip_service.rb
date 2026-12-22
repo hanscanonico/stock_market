@@ -10,7 +10,8 @@ module Assets
       { label: "1W",  anchor: ->(today) { today - 7 } },
       { label: "1M",  anchor: ->(today) { today - 30 } },
       { label: "3M",  anchor: ->(today) { today - 91 } },
-      { label: "YTD", anchor: ->(today) { Date.new(today.year, 1, 1) } },
+      # Not January 1, a day that crypto trades: a year counts from the last close of the one before.
+      { label: "YTD", anchor: ->(today) { today.prev_year.end_of_year } },
       { label: "1Y",  anchor: ->(today) { today - 365 } },
       { label: "3Y",  anchor: ->(today) { today - 1095 } },
       { label: "5Y",  anchor: ->(today) { today - 1826 } }
