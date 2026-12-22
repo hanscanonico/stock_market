@@ -51,9 +51,9 @@ RSpec.describe Arena::BacktestPage do
   end
 
   describe "the equal split of its list" do
-    def page_with(final_value:, even_split:)
+    def page_with(final_value:, even_split:, size: 40)
       page_for(create(:arena_backtest, :succeeded,
-                      final_value: final_value, benchmark_symbol: "SPY", even_split_size: 40,
+                      final_value: final_value, benchmark_symbol: "SPY", even_split_size: size,
                       benchmark: [["2025-03-03", 100_000.0], ["2025-03-28", 108_000.0]],
                       even_split: [["2025-03-03", 100_000.0], ["2025-03-28", even_split]]))
     end
@@ -65,6 +65,7 @@ RSpec.describe Arena::BacktestPage do
         expect(page_with(final_value: 105_000, even_split: 150_000.0).even_split_verdict).to eq(:missed)
         expect(page_with(final_value: 105_000, even_split: 101_000.0).even_split_verdict).to eq(:list_fell_short)
         expect(page_for(create(:arena_backtest, :succeeded)).even_split_verdict).to be_nil
+        expect(page_with(final_value: 112_000, even_split: 105_000.0, size: 1).even_split_verdict).to be_nil
       end
     end
 

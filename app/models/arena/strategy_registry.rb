@@ -141,9 +141,17 @@ module Arena
       return {} unless key?(key)
 
       rules = ruled?(key) ? Rulebook.build(submitted).to_config : {}
-      fetch(key).clamp(submitted).merge(rules)
-                .merge("frictionless" => ActiveModel::Type::Boolean.new.cast(frictionless) || false)
+      fit_holdings(fetch(key).clamp(submitted).merge(rules))
+        .merge("frictionless" => ActiveModel::Type::Boolean.new.cast(frictionless) || false)
     end
+
+    # No more places than assets to fill them, or part of the cash could never be invested.
+    def self.fit_holdings(config)
+      return config if config["symbols"].blank?
+
+      config.merge("top_n" => [config["top_n"], config["symbols"].size].min)
+    end
+    private_class_method :fit_holdings
 
     def self.build(agent)
       entry = fetch(agent.strategy_key)

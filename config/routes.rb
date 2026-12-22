@@ -17,6 +17,7 @@ Rails.application.routes.draw do
   scope "(:locale)", locale: /fr/ do
     get "alpha-arena/backtests/new", to: "arena/backtests#new", as: :new_arena_backtest
     post "alpha-arena/backtests",    to: "arena/backtests#create", as: :run_arena_backtest
+    get "alpha-arena/assets",         to: "arena/assets#index", as: :arena_assets
     get "alpha-arena/examples",       to: "arena/examples#index", as: :arena_examples
     get "alpha-arena/examples/:slug", to: "arena/examples#show",  as: :arena_example
   end

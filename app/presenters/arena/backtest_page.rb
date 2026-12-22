@@ -79,7 +79,8 @@ module Arena
     def max_drawdown = EquityCurve.max_drawdown_pct(points)
     def benchmark_max_drawdown = EquityCurve.max_drawdown_pct(benchmark_points)
 
-    def even_split? = @backtest.even_split.any?
+    # Splitting a list of one is the benchmark again.
+    def even_split? = @backtest.even_split.any? && @backtest.even_split_size != 1
     def even_split_final_value = even_split_points.last&.last
     def even_split_return_pct = Backtest.return_pct(even_split_final_value)
     def even_split_label = I18n.t("arena.backtests.summary.even_split", count: @backtest.even_split_size)
@@ -187,7 +188,9 @@ module Arena
 
     # Rails sorts a list's fields by name in a button's form, which would mix one rule's fields with the next one's.
     def numbered(value)
-      value.is_a?(Array) ? value.each_with_index.to_h { |row, index| [index.to_s, row] } : value
+      return value unless value.is_a?(Array) && value.first.is_a?(Hash)
+
+      value.each_with_index.to_h { |row, index| [index.to_s, row] }
     end
 
     def points

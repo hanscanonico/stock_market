@@ -17,6 +17,11 @@ module Arena
       rulebook&.category || StrategyRegistry.fetch(strategy_key).universe_category
     end
 
+    # The only assets it may trade; empty for a whole category or every asset.
+    def universe_symbols
+      rulebook&.symbols || []
+    end
+
     private
 
     def rulebook_is_valid

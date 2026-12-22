@@ -102,6 +102,16 @@ module Assets
       @guides ||= Article.mentioning(asset.symbol).first(GUIDES_SHOWN)
     end
 
+    def testable?
+      return @testable if defined?(@testable)
+
+      @testable = Arena::UniverseService.assets.exists?(asset.id)
+    end
+
+    def strategy_test_params
+      { template: Arena::RuleTemplate.for_one_asset.key, config: { symbols: [asset.symbol] } }
+    end
+
     def comparable?
       return @comparable if defined?(@comparable)
 

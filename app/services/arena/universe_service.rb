@@ -16,12 +16,18 @@ module Arena
                   WHERE earlier.asset_id = assets.id AND earlier.date <= :as_of OFFSET 1)
     SQL
 
+    def self.assets
+      Asset.where(asset_values_count: 2..) # cheap counter-cache bound on the two-bar rule
+           .where.not(symbol: Asset.symbols_with_fate)
+           .where(assetable_type: TRADEABLE_CATEGORIES.map { |category| "Assets::#{category.classify}" })
+    end
+
     # Every asset the agent may ever trade; .call narrows it to as_of, Arena::Replay::Market with .tradeable?.
     def self.candidates(agent)
       category = agent.universe_category
-      scope = Asset.where(asset_values_count: 2..) # cheap counter-cache bound on the two-bar rule
-                   .where.not(symbol: Asset.symbols_with_fate)
-      scope = category.present? ? scope.by_type(category) : scope.where(assetable_type: tradeable_types)
+      symbols = agent.universe_symbols
+      scope = category.present? ? assets.by_type(category) : assets
+      scope = scope.where(symbol: symbols) if symbols.any?
       scope.order(:id)
     end
 
@@ -30,11 +36,6 @@ module Arena
       bars_on_or_before >= 2 && last_date >= as_of - Quotes::MAX_STALENESS_DAYS &&
         !AssetTakeover.closed(asset.symbol, on: as_of)
     end
-
-    def self.tradeable_types
-      TRADEABLE_CATEGORIES.map { |c| "Assets::#{c.classify}" }
-    end
-    private_class_method :tradeable_types
 
     def initialize(agent:, as_of:)
       @agent = agent

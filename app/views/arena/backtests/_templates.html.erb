@@ -1,13 +1,16 @@
 <h2 class="text-base font-semibold mb-2"><%= t("arena.backtests.new.templates") %></h2>
 <div class="arena-templates mb-4">
   <% form.templates.each do |template| %>
-    <%= link_to new_arena_backtest_path(template: template.key), class: "arena-template",
-                                                                 aria: { current: ("true" if template == form.template) } do %>
+    <%= link_to new_arena_backtest_path(form.template_params(template)),
+                class: "arena-template", aria: { current: ("true" if template == form.template) } do %>
       <strong><%= template.name %></strong>
       <span class="text-sm text-muted hidden-mobile"><%= template.pitch %></span>
     <% end %>
   <% end %>
 </div>
+<% if form.chosen_assets.any? %>
+  <p class="text-sm mb-6"><%= t("arena.backtests.new.chosen_assets", assets: form.chosen_assets.map { |asset| arena_asset_name(asset) }.to_sentence) %></p>
+<% end %>
 <% if form.example %>
   <p class="text-sm mb-6">
     <strong><%= form.template.name %></strong>: <%= arena_example_line(form.example) %>

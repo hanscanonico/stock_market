@@ -15,6 +15,7 @@ ignore_missing:
   - "activemodel.errors.models.screener_criteria.*"
   # llms.txt is English-only; the masthead status is optional.
   - "seo.llms_txt.*"
+  - "support.array.*" # Rails ships the English
   - "homepage.market_status"
   # Article#translate reads articles.yml, not I18n.
   - "{title,headline,description}"

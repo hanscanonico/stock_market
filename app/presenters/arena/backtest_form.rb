@@ -6,7 +6,7 @@ module Arena
     DEFAULT_YEARS = 10
 
     delegate :strategy_options, :selected_strategy_key, :strategy_groups, :template, :rule_rows, :rulebook,
-             :frictionless_selected?, to: :@strategy_fields
+             :chosen_assets, :frictionless_selected?, to: :@strategy_fields
 
     def self.build(params:, viewer:, backtest: nil)
       new(params: params, viewer: viewer, backtest: backtest)
@@ -34,10 +34,15 @@ module Arena
     def pro_daily_limit = Entitlement::PRO_DAILY_BACKTESTS
     def free_daily_limit = Entitlement::FREE_DAILY_BACKTESTS
 
+    # The template's stored result, which says nothing about the assets chosen here.
     def example
       return @example if defined?(@example)
 
-      @example = template&.example
+      @example = (template&.example if rulebook.symbols.empty?)
+    end
+
+    def template_params(template)
+      { template: template.key, config: { symbols: rulebook.symbols }.compact_blank.presence }.compact
     end
 
     def templates

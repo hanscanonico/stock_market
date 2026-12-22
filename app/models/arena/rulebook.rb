@@ -1,18 +1,19 @@
 # frozen_string_literal: true
 
 module Arena
-  # A user's own strategy: buy while every buy rule holds, sell once any sell rule does. See
-  # docs/adr/0020-arena-rules.md.
+  # A user's own strategy: buy while every buy rule holds, sell once any sell rule does. It trades a category, every
+  # asset, or only +symbols+. See docs/adr/0020-arena-rules.md.
   class Rulebook
     include ActiveModel::Validations
 
     BUY_SLOTS = 3
     SELL_SLOTS = 2
+    MAX_SYMBOLS = 10
     CATEGORIES = UniverseService::TRADEABLE_CATEGORIES
     RANKINGS = %w[strongest weakest].freeze
-    FIELDS = [:category, :rank_by, { buy: Rule::FIELDS, sell: Rule::FIELDS }].freeze
+    FIELDS = [:category, :rank_by, { symbols: [], buy: Rule::FIELDS, sell: Rule::FIELDS }].freeze
 
-    attr_reader :category, :rank_by, :buy, :sell
+    attr_reader :category, :symbols, :rank_by, :buy, :sell
 
     validates :category, inclusion: { in: CATEGORIES }, allow_nil: true
     validates :rank_by, inclusion: { in: RANKINGS }
@@ -20,14 +21,21 @@ module Arena
     validates :sell, length: { maximum: SELL_SLOTS }
     validate :buys_something
     validate :rules_are_valid
+    validate :symbols_can_be_traded
     validate :crossing_has_a_sell_rule
 
     # +fields+ is a submitted form or a saved config; rows left empty are dropped.
     def self.build(fields)
       fields = fields.to_h.stringify_keys
-      new(category: fields["category"].presence, rank_by: fields["rank_by"].presence || RANKINGS.first,
+      new(category: fields["category"].presence, symbols: symbols(fields["symbols"]),
+          rank_by: fields["rank_by"].presence || RANKINGS.first,
           buy: rules(fields["buy"]), sell: rules(fields["sell"]))
     end
+
+    def self.symbols(chosen)
+      Array(chosen).map(&:to_s).compact_blank.map { |symbol| SymbolsNames::Successors.current(symbol) }.uniq.sort
+    end
+    private_class_method :symbols
 
     def self.rules(rows)
       rows = rows.values if rows.respond_to?(:values)
@@ -35,8 +43,9 @@ module Arena
     end
     private_class_method :rules
 
-    def initialize(category:, rank_by:, buy:, sell:)
-      @category = category
+    def initialize(category:, symbols:, rank_by:, buy:, sell:)
+      @category = category if symbols.empty?
+      @symbols = symbols
       @rank_by = rank_by
       @buy = buy
       @sell = sell
@@ -51,7 +60,7 @@ module Arena
     end
 
     def to_config
-      { "category" => category, "rank_by" => rank_by, "buy" => buy.map(&:to_config),
+      { "category" => category, "symbols" => symbols.presence, "rank_by" => rank_by, "buy" => buy.map(&:to_config),
         "sell" => sell.map(&:to_config) }.compact
     end
 
@@ -70,6 +79,14 @@ module Arena
                                            problem: rule.errors.full_messages.to_sentence)
         end
       end
+    end
+
+    def symbols_can_be_traded
+      return if symbols.empty?
+      return errors.add(:base, :too_many_symbols, count: MAX_SYMBOLS) if symbols.size > MAX_SYMBOLS
+
+      refused = symbols - UniverseService.assets.where(symbol: symbols).pluck(:symbol)
+      errors.add(:base, :untradeable_symbols, symbols: refused.to_sentence) if refused.any?
     end
 
     # A crossing holds for one day, so without a sell rule the next day would sell.
