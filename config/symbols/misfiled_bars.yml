@@ -16,3 +16,5 @@ HUBB: { through: 1994-10-28 }
 STLAP.PA: { through: 2021-01-15 }
 # About a hundred times the bars on either side.
 ATO.PA: { from: 2024-11-12, through: 2024-12-05 }
+# Nothing traded, at 1.29 times the bars on either side: most likely a dollar price filed as pounds.
+EQQQ.L: { from: 2026-12-18, through: 2026-12-18 }

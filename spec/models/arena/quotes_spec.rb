@@ -124,6 +124,40 @@ RSpec.describe Arena::Quotes do
     end
   end
 
+  context "with a share that moved though nothing traded" do
+    it "carries the close before and refuses both sides" do
+      points[eur_stock.id] = point(close: 129, volume: 0, prev_close: 100)
+
+      quote = quote_for(eur_stock)
+
+      expect(quote).to have_attributes(close: 100, date: on - 1, usd_close: 110, reason: "untraded_move")
+      expect([quote.tradeable?("buy"), quote.tradeable?("sell")]).to eq([false, false])
+    end
+
+    it "sells a stale holding at the close before" do
+      points[eur_stock.id] = point(close: 129, date: on - 8, volume: 0, prev_close: 100)
+
+      expect(quote_for(eur_stock)).to have_attributes(close: 100, reason: "stale_price")
+    end
+  end
+
+  context "with a future that settled at a new price though nothing traded" do
+    it "trusts it" do
+      palladium = build_stubbed(:commodity, symbol: "PA=F", currency: "USD")
+      points[palladium.id] = point(close: 80, volume: 0, prev_close: 100)
+
+      expect(quote_for(palladium)).to have_attributes(close: 80, trusted?: true)
+    end
+  end
+
+  context "with a share whose source never gives a volume" do
+    it "trusts its moves" do
+      points[eur_stock.id] = point(close: 103, volume: 0, prev_close: 100, prev_volume: 0)
+
+      expect(quote_for(eur_stock)).to be_trusted
+    end
+  end
+
   context "with an unchanged close on a new volume" do
     it "trusts it" do
       points[eur_stock.id] = point(close: 73, volume: 1_000, prev_volume: 2_000)
