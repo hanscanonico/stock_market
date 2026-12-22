@@ -49,6 +49,21 @@ RSpec.describe Investments::SimulationCalculatorService do
     end
   end
 
+  describe "purchases dated before the first bar" do
+    subject(:result) do
+      described_class.call(asset: stock, amount: 100.0, start_date: Date.new(2024, 1, 1), end_date: end_date)
+    end
+
+    let(:closes) { { "2024-03-01" => 100.0, "2024-04-15" => 100.0 } }
+    let(:end_date) { Date.new(2024, 4, 15) }
+
+    it "leaves them out of the invested line" do
+      expect(result[:chart_data][:labels]).to eq(%w[2024-03-01 2024-04-15])
+      expect(invested_series).to eq([100.0, 200.0])
+      expect(value_series).to eq([100.0, 200.0])
+    end
+  end
+
   describe "chart labels" do
     let(:end_date) { Date.new(2024, 4, 10) }
 

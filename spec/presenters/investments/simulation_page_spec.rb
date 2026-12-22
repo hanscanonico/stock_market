@@ -77,6 +77,38 @@ RSpec.describe Investments::SimulationPage do
       page = build_page(asset_symbol: stock.symbol, amount: "100", start_date: 1.month.ago.to_date.to_s)
       expect(page.simulation_error).to eq(:no_data)
     end
+
+    context "with price history only after the period" do
+      before { create(:stock_value, asset: stock, date: Date.new(2024, 3, 1), close: 100.0) }
+
+      it "is :no_data" do
+        page = build_page(asset_symbol: stock.symbol, amount: "100", start_date: "2023-01-01", end_date: "2023-06-01")
+        expect(page.simulation_error).to eq(:no_data)
+      end
+    end
+  end
+
+  describe "a comparison asset with no price in the period" do
+    subject(:page) do
+      build_page(asset_symbol: stock.symbol, comparison_asset_symbol: comparison.symbol, amount: "100",
+                 start_date: "2024-03-01", end_date: "2024-04-15")
+    end
+
+    let(:stock) { create(:stock, symbol: "MAIN") }
+    let(:comparison) { create(:stock, symbol: "LATE") }
+
+    before do
+      create(:stock_value, asset: stock, date: Date.new(2024, 3, 1), close: 100.0)
+      create(:stock_value, asset: stock, date: Date.new(2024, 4, 15), close: 110.0)
+      create(:stock_value, asset: comparison, date: Date.new(2024, 6, 3), close: 50.0)
+    end
+
+    it "shows the main simulation alone" do
+      expect(page.simulation_error).to be_nil
+      expect(page.result).to include(investment_count: 2, total_invested: 200.0)
+      expect(page.result).not_to have_key(:comparison)
+      expect(page.chart_data[:datasets].size).to eq(2)
+    end
   end
 
   describe "a successful simulation" do

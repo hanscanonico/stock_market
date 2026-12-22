@@ -55,6 +55,23 @@ RSpec.describe Investments::SimulationComparisonService do
       end
     end
 
+    context "with the comparison asset priced only after the period" do
+      let(:start_date) { Date.new(2024, 3, 1) }
+      let(:end_date) { Date.new(2024, 4, 15) }
+
+      before do
+        create(:stock_value, asset: main_stock, date: start_date, close: 100.0)
+        create(:stock_value, asset: comparison_stock, date: Date.new(2024, 6, 3), close: 50.0)
+      end
+
+      it "returns the main result alone" do
+        result = described_class.call(main_result: main_result, comparison_asset: comparison_stock, amount: amount,
+                                      start_date: start_date, end_date: end_date, frequency: frequency)
+
+        expect(result).to eq(main_result)
+      end
+    end
+
     context "when comparison calculation succeeds" do
       let!(:main_stock_value1) { create(:stock_value, asset: main_stock, date: start_date, close: 100.0) }
       let!(:main_stock_value2) { create(:stock_value, asset: main_stock, date: end_date, close: 120.0) }

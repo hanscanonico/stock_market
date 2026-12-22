@@ -112,6 +112,26 @@ RSpec.describe "Investment Simulations" do
     end
   end
 
+  describe "a comparison asset with no price in the period" do
+    let(:stock) { create(:stock, name: "Main Corp") }
+    let(:comparison) { create(:stock, name: "Late Listing Corp") }
+
+    before do
+      create(:stock_value, asset: stock, date: Date.new(2024, 3, 1), close: 100.0)
+      create(:stock_value, asset: stock, date: Date.new(2024, 4, 15), close: 110.0)
+      create(:stock_value, asset: comparison, date: Date.new(2024, 6, 3), close: 50.0)
+    end
+
+    it "shows the main results without a comparison section" do
+      visit investment_simulations_path(asset_symbol: stock.symbol, comparison_asset_symbol: comparison.symbol,
+                                        amount: 100, start_date: "2024-03-01", end_date: "2024-04-15")
+
+      expect(page).to have_css(".simulation-results-card", text: "Main Corp")
+      expect(page).to have_no_text(I18n.t("investment_simulations.results.comparison_heading"))
+      expect(page).to have_no_css(".alert-error")
+    end
+  end
+
   describe "simulation limit notice for signed-in users" do
     it "does not show any limit notice" do
       user = create(:user, confirmed_at: Time.current)

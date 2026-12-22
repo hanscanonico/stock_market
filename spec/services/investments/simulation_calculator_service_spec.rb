@@ -196,6 +196,53 @@ RSpec.describe Investments::SimulationCalculatorService do
       end
     end
 
+    context "with purchases dated before the first bar" do
+      before do
+        create(:stock_value, asset: stock, date: Date.new(2024, 3, 1), close: 100.0)
+        create(:stock_value, asset: stock, date: Date.new(2024, 4, 15), close: 100.0)
+      end
+
+      it "makes only the purchases that have a price" do
+        result = described_class.call(asset: stock, amount: amount, start_date: Date.new(2024, 1, 1),
+                                      end_date: Date.new(2024, 4, 15))
+
+        expect(result).to include(investment_count: 2, total_invested: 200.0, total_shares: 2.0, final_value: 200.0,
+                                  gain_loss: 0.0, gain_loss_percent: 0.0, average_price: 100.0,
+                                  start_date: Date.new(2024, 1, 1))
+      end
+
+      context "with every purchase before the first bar" do
+        it "returns nil" do
+          expect(described_class.call(asset: stock, amount: amount, start_date: Date.new(2023, 1, 1),
+                                      end_date: Date.new(2023, 6, 1))).to be_nil
+        end
+      end
+    end
+
+    context "with non-positive closes" do
+      before do
+        seed_asset_values(stock, [Date.new(2024, 1, 2), Date.new(2024, 2, 2), Date.new(2024, 3, 1)]) do |_date, i|
+          { open: 1.0, low: -10.0, close: [-5.0, 0.0, 50.0][i] }
+        end
+        stock.reload
+      end
+
+      it "skips the purchases priced at zero or below" do
+        result = described_class.call(asset: stock, amount: amount, start_date: Date.new(2024, 1, 2),
+                                      end_date: Date.new(2024, 3, 15))
+
+        expect(result).to include(investment_count: 1, total_invested: 100.0, total_shares: 2.0, final_value: 100.0,
+                                  gain_loss: 0.0, gain_loss_percent: 0.0, average_price: 50.0)
+      end
+
+      context "with no positive close at any purchase" do
+        it "returns nil" do
+          expect(described_class.call(asset: stock, amount: amount, start_date: Date.new(2024, 1, 2),
+                                      end_date: Date.new(2024, 3, 1))).to be_nil
+        end
+      end
+    end
+
     context "with string date parameters" do
       let!(:stock_value) { create(:stock_value, asset: stock, date: Date.new(2024, 6, 15), open: 100.0, high: 105.0, low: 95.0, close: 100.0) }
 

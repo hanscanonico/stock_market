@@ -34,7 +34,7 @@ module Articles
 
     # Buying across a hole in the history would fill at a stale close, so such a window is left out.
     def covered?(asset, start, as_of)
-      return false unless start < as_of && close_near(asset, start)
+      return false unless start < as_of && close_near(asset, start)&.last&.positive?
 
       contiguous_segments(asset.asset_values.where(date: start..as_of).order(:date).pluck(:date, :close)).one?
     end
