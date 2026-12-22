@@ -102,6 +102,16 @@ module Assets
       @guides ||= Article.mentioning(asset.symbol).first(GUIDES_SHOWN)
     end
 
+    def comparable?
+      return @comparable if defined?(@comparable)
+
+      @comparable = Comparisons::Pair.assets.exists?(asset.id)
+    end
+
+    def popular_pairs
+      @popular_pairs ||= Comparisons::Pair.popular_with(asset.symbol)
+    end
+
     def related_instruments
       @related_instruments ||= Assets::RelatedInstrumentsService.call(asset: asset)
     end

@@ -246,6 +246,9 @@ fr:
         disclaimer: "Résumé généré par IA. Peut contenir des inexactitudes. Ne constitue pas un conseil en investissement."
       guides:
         title: "Guides associés"
+      pairs:
+        title: "Comparer %{symbol}"
+        choose: "Comparer avec une autre action ou un autre ETF"
       related:
         title: "Instruments associés"
       symbol_label: "Symbole :"

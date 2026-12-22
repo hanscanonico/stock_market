@@ -1252,6 +1252,7 @@ button.category-pill {
 
 .asset-about,
 .asset-guides,
+.asset-pairs,
 .asset-related {
   margin: var(--space-8) 0 var(--space-6);
   padding-top: var(--space-6);

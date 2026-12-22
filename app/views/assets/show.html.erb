@@ -148,6 +148,18 @@
     </section>
   <% end %>
 
+  <% if @show.comparable? %>
+    <section class="asset-pairs" aria-labelledby="asset-pairs-title">
+      <h2 id="asset-pairs-title" class="asset-about-title"><%= t("assets.show.pairs.title", symbol: @show.asset.symbol) %></h2>
+      <ul class="instrument-link-list">
+        <% @show.popular_pairs.each do |pair| %>
+          <li><%= link_to t("compare.show.title", first: pair.first, second: pair.second), comparison_path(pair), class: "instrument-link" %></li>
+        <% end %>
+        <li><%= link_to t("assets.show.pairs.choose"), comparisons_path(first: @show.asset.symbol), class: "instrument-link" %></li>
+      </ul>
+    </section>
+  <% end %>
+
   <% if @show.related_instruments.any? %>
     <section class="asset-related" aria-labelledby="asset-related-title">
       <h2 id="asset-related-title" class="asset-about-title"><%= t("assets.show.related.title") %></h2>
