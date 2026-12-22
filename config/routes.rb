@@ -63,6 +63,7 @@ Rails.application.routes.draw do
     resources :stock_splits, path: "stock-splits", only: :index
     resources :cac40_stocks, path: "cac-40-stocks", only: :index
     resources :holding_periods, path: "holding-periods", only: :index
+    resources :purchase_days, path: "monthly-investing-day", only: :index
     resources :bear_markets, path: "bear-markets", only: :index
     resources :record_highs, path: "record-highs", only: :index
     resources :extremes, path: "best-and-worst-days", only: :index
