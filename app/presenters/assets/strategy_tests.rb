@@ -9,12 +9,17 @@ module Assets
     def self.for(asset)
       return unless Arena::Example::ASSETS.include?(asset.symbol)
 
-      runs = Arena::Backtest.asset_examples.without_series.where(example_symbol: asset.symbol).to_a
-      latest = runs.map(&:ends_on).max
-      # A run whose renewal failed covers other days, so it can't be ranked with the rest.
-      comparable = runs.select { |run| run.ends_on == latest && run.benchmark_value }
+      runs = Arena::Backtest.asset_examples.without_series
+                            .where(example_symbol: asset.symbol, example_key: Arena::RuleTemplate.all.map(&:key))
+      comparable = same_days(runs.select(&:benchmark_value))
       new(comparable) if comparable.many?
     end
+
+    # A run renewed on another day than the rest covers other days, so it can't be ranked with them.
+    def self.same_days(runs)
+      runs.group_by(&:ends_on).max_by { |ends_on, group| [group.size, ends_on] }&.last.to_a
+    end
+    private_class_method :same_days
 
     def initialize(runs)
       @runs = runs
@@ -22,10 +27,8 @@ module Assets
 
     def title = I18n.t("assets.show.strategy_tests.title", asset: example.asset_in_text)
 
-    def lead
-      I18n.t("assets.show.strategy_tests.lead", from: I18n.l(@runs.first.starts_on, format: :long),
-                                                to: I18n.l(@runs.first.ends_on, format: :long))
-    end
+    def starts_on = @runs.first.starts_on
+    def ends_on = @runs.first.ends_on
 
     def tally
       I18n.t("assets.show.strategy_tests.tally", count: @runs.count(&:beat_holding?), total: @runs.size)

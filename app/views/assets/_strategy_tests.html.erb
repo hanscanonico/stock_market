@@ -1,7 +1,10 @@
 <%# locals: (tests:) %>
 <section class="asset-strategy-tests" aria-labelledby="asset-strategy-tests-title">
   <h2 id="asset-strategy-tests-title" class="asset-about-title"><%= tests.title %></h2>
-  <p class="mb-3"><%= tests.lead %> <%= tests.tally %></p>
+  <p class="mb-3">
+    <%= t("assets.show.strategy_tests.lead", from: arena_date(tests.starts_on), to: arena_date(tests.ends_on)) %>
+    <%= tests.tally %>
+  </p>
   <div class="assets-table-container mb-3">
     <table class="assets-table arena-singles">
       <thead>
@@ -13,11 +16,11 @@
       </thead>
       <tbody>
         <% tests.rows.each do |row| %>
-          <tr class="<%= row.example ? "asset-table-row" : "arena-benchmark-row" %>">
+          <%= tag.tr class: ("arena-benchmark-row" unless row.example) do %>
             <th scope="row"><%= link_to_if row.example, row.name, row.example && arena_example_path(**row.example.path_params) %></th>
             <td class="font-mono text-right"><%= arena_money(row.value) %></td>
             <td class="font-mono text-right"><%= arena_pct(row.drop) %></td>
-          </tr>
+          <% end %>
         <% end %>
       </tbody>
     </table>

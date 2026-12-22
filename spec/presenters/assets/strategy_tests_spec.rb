@@ -17,14 +17,26 @@ RSpec.describe Assets::StrategyTests do
 
     expect(tests.rows.map(&:name)).to eq(["Breakout", "Simply holding", "Golden cross"])
     expect(tests.rows.first).to have_attributes(value: 112_000, drop: -8, example: have_attributes(symbol: "SPY"))
-    expect(tests.rows.second).to have_attributes(value: 105_000, example: nil)
+    expect(tests.rows.second).to have_attributes(value: 105_000, drop: -30, example: nil)
     expect(tests.tally).to eq("1 of the 2 beat simply holding.")
   end
 
-  it "leaves out a strategy whose renewal failed, as it covers other days" do
+  it "leaves out a strategy renewed on another day than the rest, before or after", :aggregate_failures do
     store("golden_cross", 2)
     store("breakout", 12)
-    store("rsi_30_70", 50, ends_on: Arena::Backtest.maximum(:ends_on) - 7)
+    late = store("rsi_30_70", 50)
+
+    [-7, 1].each do |days|
+      late.update!(ends_on: Date.new(2025, 4, 30) + days)
+      expect(described_class.for(asset).rows.map(&:name)).to eq(["Breakout", "Simply holding", "Golden cross"])
+    end
+  end
+
+  it "leaves out a run without a benchmark and a strategy we no longer offer" do
+    store("rsi_30_70", 50, benchmark_return_pct: nil)
+    store("golden_cross", 2)
+    store("breakout", 12)
+    store("macd_crossover", 60).update_columns(example_key: "retired")
 
     expect(described_class.for(asset).rows.map(&:name)).to eq(["Breakout", "Simply holding", "Golden cross"])
   end

@@ -14,7 +14,9 @@ RSpec.describe "Strategies tested on an asset" do
 
     within(".asset-strategy-tests") do
       expect(page).to have_css("h2", text: "Trading strategies tested on Apple")
-      expect(page).to have_css("tr.arena-benchmark-row", text: "Simply holding")
+      expect(page).to have_text("day by day from Mar 3, 2025 to Apr 30, 2025, trading costs included. 2 of the 2 beat simply holding.")
+      expect(find("tr.arena-benchmark-row").text(normalize_ws: true)).to eq("Simply holding $105,000 -30.00%")
+      expect(find("tr", text: "Golden cross").text(normalize_ws: true)).to eq("Golden cross $112,000 -20.00%")
       click_link "Golden cross"
     end
     expect(page).to have_current_path("/alpha-arena/examples/golden-cross/aapl")
