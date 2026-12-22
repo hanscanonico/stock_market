@@ -3,7 +3,7 @@
 module Articles
   class ShowPage
     SITE_URL = SeoHelper::SITE_URL
-    LOGO_URL = "#{SITE_URL}#{SeoHelper::DEFAULT_OG_IMAGE}".freeze
+    LOGO_URL = "#{SITE_URL}#{SeoHelper::LOGO_PATH}".freeze
     ORGANIZATION = { "@type" => "Organization", "name" => SeoHelper::SITE_NAME, "url" => SITE_URL }.freeze
 
     attr_reader :article

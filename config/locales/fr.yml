@@ -42,6 +42,9 @@ fr:
     pricing:
       title: "Tarifs : plans Gratuit et Pro"
       description: "Commencez gratuitement, ou passez à Pro pour 9 $ par mois : plus d'agents Alpha Arena, un email à chacune de leurs transactions, plus de backtests, alertes et scans illimités."
+    share_cards:
+      site: "Les marchés, après chaque clôture : graphiques, screener, backtests et alertes e-mail"
+      arena: "Une stratégie peut-elle battre le S&P 500 ? Modèles d'IA et règles de trading, notés chaque jour en argent fictif"
     alpha_arena:
       title: "Une stratégie peut-elle battre le S&P 500 ? Alpha Arena"
       agent_title: "%{name} : transactions et résultats face au S&P 500"

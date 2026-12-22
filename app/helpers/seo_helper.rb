@@ -5,7 +5,7 @@ module SeoHelper
 
   SITE_NAME = "VantageLedger"
   SITE_URL = "https://vantage-ledger.com"
-  DEFAULT_OG_IMAGE = "/icon.png"
+  LOGO_PATH = "/icon.png"
 
   # +alternates+ ({ hreflang => url }) is for pages whose twins differ by more than the /fr prefix, such as
   # articles with a slug per locale. +article+ ({ published_time:, modified_time:, section: }) marks an article.
@@ -66,8 +66,6 @@ module SeoHelper
   end
 
   def seo_meta_tags(full_title, description, canonical_url, og_type:)
-    og_image_url = "#{SITE_URL}#{DEFAULT_OG_IMAGE}"
-
     [
       tag.meta(name: "description", content: description),
       tag.link(rel: "canonical", href: canonical_url),
@@ -77,11 +75,23 @@ module SeoHelper
       tag.meta(property: "og:type", content: og_type),
       tag.meta(property: "og:site_name", content: SITE_NAME),
       tag.meta(property: "og:locale", content: OG_LOCALES.fetch(I18n.locale)),
-      tag.meta(property: "og:image", content: og_image_url),
-      tag.meta(name: "twitter:card", content: "summary"),
+      tag.meta(name: "twitter:card", content: "summary_large_image"),
       tag.meta(name: "twitter:title", content: full_title),
       tag.meta(name: "twitter:description", content: description),
-      tag.meta(name: "twitter:image", content: og_image_url)
+      *share_card_tags
+    ]
+  end
+
+  # public/share/<card>-<locale>.png, 1200 by 630. Browsers keep public files for a year: rename a card to change it.
+  def share_card_tags
+    card = controller_path.split("/").first == "arena" ? "arena" : "site"
+    url = "#{SITE_URL}/share/#{card}-#{I18n.locale}.png"
+    [
+      tag.meta(property: "og:image", content: url),
+      tag.meta(property: "og:image:width", content: 1200),
+      tag.meta(property: "og:image:height", content: 630),
+      tag.meta(property: "og:image:alt", content: t("seo.share_cards.#{card}")),
+      tag.meta(name: "twitter:image", content: url)
     ]
   end
 end
