@@ -1,0 +1,35 @@
+fr:
+  calendar_months:
+    nav: "La Bourse mois par mois"
+    seo:
+      title: "CAC 40 par mois : hausses, moyennes et rallye de fin d'année"
+      description: "Combien de fois le CAC 40 et le S&P 500 ont monté chaque mois de l'année, de combien en moyenne, et le rallye de fin d'année des dix derniers hivers."
+    llms_txt:
+      title: "Le CAC 40 et le S&P 500 par mois de l'année"
+      description: "Part des années en hausse et variation moyenne pour chaque mois, de novembre à avril et de mai à octobre, sur toutes les années et les 20 dernières. Le rallye de fin d'année des dix derniers hivers."
+    title: "La Bourse mois par mois : CAC 40 et S&P 500"
+    intro: "Combien de fois chaque indice a monté selon le mois de l'année, et de combien en moyenne. Les deux dernières lignes donnent les deux moitiés de l'année. Le rallye de fin d'année a son propre tableau."
+    extremes: "Moyenne la plus haute : %{best} (%{best_average}). La plus basse : %{worst} (%{worst_average})."
+    period: "Mois terminés depuis %{from}, jusqu'en %{to}."
+    table: "%{name} : variations par mois"
+    columns:
+      month: "Mois"
+      rises: "En hausse"
+      average: "En moyenne"
+      all_years: "toutes les années"
+      recent_years: "%{count} dernières"
+    halves:
+      november_to_april: "Novembre à avril"
+      may_to_october: "Mai à octobre"
+    rallies:
+      title: "Le rallye de fin d'année, hiver par hiver"
+      definition: "Aussi appelé rallye du père Noël : la variation sur les cinq dernières séances de décembre et les deux premières de janvier."
+      turn: "Hiver"
+      rises: "Hivers en hausse"
+      average: "Variation moyenne"
+    reading:
+      title: "Bien lire ces tableaux"
+      tendency: "Ce sont des tendances, et elles bougent : comparez toutes les années aux 20 dernières. Aucun mois n'a monté ou baissé chaque année, et aucun de ces chiffres ne dit ce que fera le prochain."
+      extremes: "Un seul mois extrême peut déplacer une moyenne. Le S&P 500 a gagné 39 % en août 1932 et perdu 22 % en octobre 1987. La part des années en hausse y est moins sensible."
+      dividends: "Les dividendes ne sont pas comptés, et un indice baisse du montant que ses entreprises versent. Les entreprises françaises versent l'essentiel de leurs dividendes entre avril et juillet, surtout en mai et en juin, ce qui pèse sur le CAC 40 ces mois-là."
+      saturdays: "New York cotait aussi le samedi jusqu'en 1952, et ces séances manquent dans nos cours : un mois terminé un samedi s'arrête donc au vendredi."

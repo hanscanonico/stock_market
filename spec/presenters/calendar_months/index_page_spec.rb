@@ -1,0 +1,23 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe CalendarMonths::IndexPage do
+  subject(:page) { described_class.build(locale: :en) }
+
+  before do
+    winters = (2010..2020).index_with { |year| year == 2010 ? 50.0 : 1.0 }
+    { "^GSPC" => winters.except(2010), "^FCHI" => winters.except(2020) }.each do |symbol, rallies|
+      result = instance_double(Assets::CalendarMonthsService::Result, rallies: rallies)
+      allow(Assets::CalendarMonthsService).to receive(:call).with(symbol: symbol).and_return(result)
+    end
+  end
+
+  it "sums up the winters on screen only, for an index that is a winter behind", :aggregate_failures do
+    cac40 = page.indexes.last
+
+    expect(page.rally_years).to eq(2020.downto(2011).to_a)
+    expect(cac40.rally_in(2020)).to be_nil
+    expect(cac40.rally_over(page.rally_years)).to have_attributes(total: 9, average: 1.0)
+  end
+end

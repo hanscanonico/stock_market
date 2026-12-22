@@ -1,0 +1,38 @@
+<h2 class="text-lg font-semibold mt-6"><%= t("calendar_months.rallies.title") %></h2>
+<p class="mt-2"><%= t("calendar_months.rallies.definition") %></p>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("calendar_months.rallies.title") %>">
+  <table class="period-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("calendar_months.rallies.turn") %></th>
+        <% indexes.each do |index| %>
+          <th scope="col"><%= index.name %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% years.each do |year| %>
+        <tr>
+          <th scope="row"><%= year %>–<%= year + 1 %></th>
+          <% indexes.each do |index| %>
+            <td class="<%= article_change_class(index.rally_in(year)) %>"><%= article_percent(index.rally_in(year)) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row"><%= t("calendar_months.rallies.rises") %></th>
+        <% indexes.each do |index| %>
+          <td><%= whole_percent(index.rally_over(years).rise_share) %></td>
+        <% end %>
+      </tr>
+      <tr>
+        <th scope="row"><%= t("calendar_months.rallies.average") %></th>
+        <% indexes.each do |index| %>
+          <td class="<%= article_change_class(index.rally_over(years).average) %>"><%= article_percent(index.rally_over(years).average) %></td>
+        <% end %>
+      </tr>
+    </tfoot>
+  </table>
+</div>

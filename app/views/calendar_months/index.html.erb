@@ -1,0 +1,25 @@
+<% set_seo(title: t("calendar_months.seo.title"), description: t("calendar_months.seo.description"), canonical: calendar_months_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1 class="text-2xl font-bold"><%= t("calendar_months.title") %></h1>
+  <p class="mt-4"><%= t("calendar_months.intro") %></p>
+  <% if @page.indexes.any? %>
+    <%= render partial: "index", collection: @page.indexes, as: :index %>
+    <%= render "rallies", indexes: @page.indexes, years: @page.rally_years %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("calendar_months.reading.title") %></h2>
+    <% %w[tendency extremes dividends saturdays].each do |note| %>
+      <p class="mt-2"><%= t("calendar_months.reading.#{note}") %></p>
+    <% end %>
+    <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("record_highs.nav"), record_highs_path %></li>
+      <li class="mt-1"><%= link_to t("bear_markets.nav"), bear_markets_path %></li>
+      <% %w[time-in-the-market-vs-timing-the-market cac-40-historical-returns].each do |slug| %>
+        <li class="mt-1"><%= link_to_article slug %></li>
+      <% end %>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>
