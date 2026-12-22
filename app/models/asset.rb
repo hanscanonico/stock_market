@@ -45,7 +45,7 @@ class Asset < ApplicationRecord
   end
 
   def processed_name
-    custom_name.presence || name
+    custom_name.presence || self.class.translated_name(symbol) || name
   end
 
   def currency_or_usd
@@ -109,6 +109,10 @@ class Asset < ApplicationRecord
 
     def in_symbol_order(symbols)
       where(symbol: symbols).index_by(&:symbol).values_at(*symbols).compact
+    end
+
+    def in_name_order
+      all.sort_by { |asset| fold_name(asset.processed_name) }
     end
 
     def find_by_symbol!(sym)

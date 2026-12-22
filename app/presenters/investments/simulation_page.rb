@@ -56,7 +56,7 @@ module Investments
     end
 
     def assets
-      @assets ||= Asset.order(:name)
+      @assets ||= Asset.in_name_order
     end
 
     def asset
@@ -118,7 +118,7 @@ module Investments
 
     def chart_title
       title = "Investment Growth Over Time"
-      title += " - #{asset.name} vs #{comparison_asset.name}" if comparison_asset
+      title += " - #{asset.processed_name} vs #{comparison_asset.processed_name}" if comparison_asset
       title
     end
 

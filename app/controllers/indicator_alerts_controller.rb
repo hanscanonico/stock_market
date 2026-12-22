@@ -34,7 +34,7 @@ class IndicatorAlertsController < ApplicationController
   end
 
   def asset_options
-    @filtered_assets = Asset.order(:name).in_category(params[:category])
+    @filtered_assets = Asset.in_category(params[:category]).in_name_order
     @selected_id = params[:selected].presence
     render partial: "asset_select", layout: false
   end

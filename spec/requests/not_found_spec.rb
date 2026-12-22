@@ -114,7 +114,7 @@ RSpec.describe "A wrong address" do
   end
 
   it "leaves the other errors to their static page", :aggregate_failures do
-    allow(Asset).to receive(:order).and_raise(ActionController::BadRequest)
+    allow(Asset).to receive(:search).and_raise(ActionController::BadRequest)
 
     get "/instruments"
 

@@ -22,7 +22,7 @@ module AssetComparisonHelper
 
     winner, loser = performance_difference.positive? ? [stock, comparison_stock] : [comparison_stock, stock]
 
-    t("assets.show.comparison.winner", winner: winner.name, loser: loser.name,
+    t("assets.show.comparison.winner", winner: winner.processed_name, loser: loser.processed_name,
                                        points: format("%.2f", performance_difference.abs))
   end
 

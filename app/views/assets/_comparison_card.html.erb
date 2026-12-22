@@ -7,7 +7,7 @@
     <div class="stat-body">
       <div class="comparison-row grid grid-2 gap-5">
         <div class="comparison-item">
-          <div class="comparison-label"><strong><%= @show.asset.name %></strong></div>
+          <div class="comparison-label"><strong><%= @show.asset.processed_name %></strong></div>
           <div class="comparison-value">
             <span class="<%= comparison_value_class(@show.comparison_stats[:main][:percent_change]) %>">
               <%= formatted_percent_change(@show.comparison_stats[:main][:percent_change]) %>%
@@ -15,7 +15,7 @@
           </div>
         </div>
         <div class="comparison-item">
-          <div class="comparison-label"><strong><%= @show.comparison_asset.name %></strong></div>
+          <div class="comparison-label"><strong><%= @show.comparison_asset.processed_name %></strong></div>
           <div class="comparison-value">
             <span class="<%= comparison_value_class(@show.comparison_stats[:comparison][:percent_change]) %>">
               <%= formatted_percent_change(@show.comparison_stats[:comparison][:percent_change]) %>%

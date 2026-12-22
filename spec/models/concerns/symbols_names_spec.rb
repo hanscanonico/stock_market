@@ -164,18 +164,18 @@ RSpec.describe SymbolsNames do
     it "defines ForeignExchangeNames::NAMES" do
       expect(SymbolsNames::ForeignExchangeNames::NAMES).to be_a(Hash)
       expect(SymbolsNames::ForeignExchangeNames::NAMES["EURUSD=X"]).to eq({
-        name: "Euro vs US Dollar", base_currency: "EUR", quote_currency: "USD"
+        name: "Euro vs US Dollar", name_fr: "Euro / dollar américain", base_currency: "EUR", quote_currency: "USD"
       })
     end
 
     it "defines CommodityNames::NAMES" do
       expect(SymbolsNames::CommodityNames::NAMES).to be_a(Hash)
-      expect(SymbolsNames::CommodityNames::NAMES["GC=F"]).to eq({ name: "Gold", currency: "USD" })
+      expect(SymbolsNames::CommodityNames::NAMES["GC=F"]).to eq({ name: "Gold", name_fr: "Or", currency: "USD" })
     end
 
     it "defines InterestRateNames::NAMES" do
       expect(SymbolsNames::InterestRateNames::NAMES).to be_a(Hash)
-      expect(SymbolsNames::InterestRateNames::NAMES["^TNX"]).to eq({ name: "US 10 Year Treasury", currency: "USD" })
+      expect(SymbolsNames::InterestRateNames::NAMES["^TNX"]).to eq({ name: "US 10 Year Treasury", name_fr: "Taux américain à 10 ans", currency: "USD" })
     end
 
     it "defines EtfNames::NAMES" do

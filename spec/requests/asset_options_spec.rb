@@ -31,11 +31,11 @@ RSpec.describe "Asset options selects" do
   describe "GET /instruments/asset_options.json" do
     before { create(:stock, symbol: "ZZZ", name: "Aardvark Ltd", custom_name: "Zebra Holdings") }
 
-    it "returns value and text pairs in name order, without the excluded symbol" do
+    it "returns value and text pairs in the order of the names shown, without the excluded symbol" do
       get asset_options_instruments_path(format: :json, exclude: "AAPL")
 
       expect(response.parsed_body).to eq(
-        [{ "value" => "ZZZ", "text" => "Zebra Holdings" }, { "value" => "BTC", "text" => "Bitcoin" }]
+        [{ "value" => "BTC", "text" => "Bitcoin" }, { "value" => "ZZZ", "text" => "Zebra Holdings" }]
       )
     end
   end

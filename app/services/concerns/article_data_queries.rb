@@ -4,7 +4,10 @@
 module ArticleDataQueries
   include CachedRead
 
-  Series = Data.define(:symbol, :name, :currency)
+  Series = Data.define(:symbol, :name, :currency) do
+    # The results are cached once for every language, so the name is translated on the way out.
+    def name = Asset.translated_name(symbol) || to_h[:name]
+  end
 
   NO_RESULT = ->(result) { result.nil? }
   # Real closures (1933 bank holiday, 9/11) last under two weeks; longer silences are holes in the imported history.
