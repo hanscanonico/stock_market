@@ -7,7 +7,6 @@ module Assets
     RECENT_PRICE_DAYS = 7
     RECENT_REREAD_DAYS = 30
     PRICE_FIELDS = %i[open high low close].freeze
-    PRICE_SCALE = 4
     PRICE_TOLERANCE = BigDecimal("0.0001")
     NUMERIC_FIELDS = (PRICE_FIELDS + %i[volume dividends stock_splits]).freeze
     HISTORIES = %i[reread full merge].freeze
@@ -107,7 +106,7 @@ module Assets
 
     # Within one unit of the column's fourth decimal, so rounding can't pass for a revision.
     def same_price?(stored, fetched)
-      (stored - BigDecimal(fetched.to_s).round(PRICE_SCALE)).abs <= PRICE_TOLERANCE
+      (stored - fetched).abs <= PRICE_TOLERANCE
     end
 
     # An empty result proves nothing (ADR 0001), but rows that all turn out unusable are the source's answer.
@@ -124,10 +123,15 @@ module Assets
 
     # Mirrors the Assets::Value validations that upsert_all bypasses.
     def usable_row(row)
-      row = within_range(fill_zero_prices(row)) if row.values_at(*NUMERIC_FIELDS).all?(Numeric)
+      row = within_range(fill_zero_prices(as_stored(row))) if row.values_at(*NUMERIC_FIELDS).all?(Numeric)
       error = row_error(row)
       Rails.logger.warn "Rejected #{@symbol} price row (#{error}): #{row}" if error
       row unless error
+    end
+
+    # The checks must see what the numeric(10,4) columns will hold: a close of 0.00004 is stored as 0.
+    def as_stored(row)
+      row.merge(PRICE_FIELDS.index_with { |field| Assets::Value.type_for_attribute(field).cast(row[field]) })
     end
 
     # Yahoo sometimes sends an index bar with only its close; a flat bar keeps range-based indicators sane.
