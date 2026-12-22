@@ -16,7 +16,7 @@ RSpec.describe "Admin asset edit", :js do
   it "discards the typed custom name on Cancel and returns to the list" do
     click_on I18n.t("admin.assets.edit.cancel_button")
 
-    expect(page).to have_css("h1", text: I18n.t("admin.assets.index.heading"))
+    expect(page).to have_css(".admin-stocks-table")
     expect(page).to have_current_path(admin_instruments_path)
     expect(page).to have_no_css(".alert-success")
     expect(stock.reload.custom_name).to eq("Original Name")
