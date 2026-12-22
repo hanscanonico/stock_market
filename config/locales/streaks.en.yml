@@ -1,0 +1,54 @@
+en:
+  streaks:
+    nav: "Winning and losing streaks"
+    seo:
+      title: "S&P 500 Winning and Losing Streaks: the Longest Since 1957"
+      description: "The streak the S&P 500 is on now, and its 10 longest runs of rising and falling days, weeks and months since 1957. The same for the CAC 40 since 1990."
+    llms_txt:
+      title: "Winning and losing streaks of the S&P 500 and the CAC 40"
+      description: "The run of rises or falls in progress, by day, week and month, and the 10 longest of each, with their end dates and total change."
+    title: "The longest winning and losing streaks of the S&P 500 and the CAC 40"
+    intro: "How many days, weeks and months in a row each index has risen or fallen: the run it is on now, then its longest ones. Everything is worked out again after each session."
+    now: "At the close of %{date}:"
+    current:
+      day:
+        rises:
+          one: "1 rising day, on %{date} (%{change})."
+          other: "%{count} rising days in a row, up to %{date} (%{change})."
+        falls:
+          one: "1 falling day, on %{date} (%{change})."
+          other: "%{count} falling days in a row, up to %{date} (%{change})."
+      week:
+        rises:
+          one: "1 rising week, ending on %{date} (%{change})."
+          other: "%{count} rising weeks in a row, up to %{date} (%{change})."
+        falls:
+          one: "1 falling week, ending on %{date} (%{change})."
+          other: "%{count} falling weeks in a row, up to %{date} (%{change})."
+      month:
+        rises:
+          one: "1 rising month, %{date} (%{change})."
+          other: "%{count} rising months in a row, up to %{date} (%{change})."
+        falls:
+          one: "1 falling month, %{date} (%{change})."
+          other: "%{count} falling months in a row, up to %{date} (%{change})."
+    previous:
+      day: "The last run at least as long: %{length} days, ended on %{date}."
+      week: "The last run at least as long: %{length} weeks, ended on %{date}."
+      month: "The last run at least as long: %{length} months, ended in %{date}."
+      none: "The longest since %{year}."
+    longest: "The 10 longest runs of rises and of falls, each with its length, its total change and the date it ended:"
+    tables:
+      day: "%{name}: longest runs of days"
+      week: "%{name}: longest runs of weeks"
+      month: "%{name}: longest runs of months"
+    columns:
+      rises: "Rises"
+      falls: "Falls"
+      day: "days"
+      week: "weeks"
+      month: "months"
+    reading:
+      title: "How to read these tables"
+      closes: "A day rises when it closes above the day before. A week or a month rises when its last close is above that of the one before. A close without any change ends a run, and none is in progress until the next move. Dividends are not counted. Among runs of the same length, the latest comes first, so older runs as long as the tenth can be left out."
+      unfinished: "The current week and month are counted once they are over."

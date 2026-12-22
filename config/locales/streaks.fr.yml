@@ -1,0 +1,54 @@
+fr:
+  streaks:
+    nav: "Séries de hausses et de baisses"
+    seo:
+      title: "CAC 40 : les plus longues séries de hausses et de baisses"
+      description: "La série en cours du CAC 40 et ses 10 plus longues suites de séances, de semaines et de mois de hausse et de baisse depuis 1990. De même pour le S&P 500."
+    llms_txt:
+      title: "Séries de hausses et de baisses du CAC 40 et du S&P 500"
+      description: "La série de hausses ou de baisses en cours, en séances, en semaines et en mois, et les 10 plus longues de chaque sorte, avec leur date de fin et leur variation totale."
+    title: "Les plus longues séries de hausses et de baisses du CAC 40 et du S&P 500"
+    intro: "Combien de séances, de semaines et de mois d'affilée chaque indice a monté ou baissé : la série en cours, puis les plus longues. Tout est recalculé après chaque séance."
+    now: "À la clôture du %{date} :"
+    current:
+      day:
+        rises:
+          one: "1 séance de hausse, le %{date} (%{change})."
+          other: "%{count} séances de hausse d'affilée, jusqu'au %{date} (%{change})."
+        falls:
+          one: "1 séance de baisse, le %{date} (%{change})."
+          other: "%{count} séances de baisse d'affilée, jusqu'au %{date} (%{change})."
+      week:
+        rises:
+          one: "1 semaine de hausse, close le %{date} (%{change})."
+          other: "%{count} semaines de hausse d'affilée, jusqu'au %{date} (%{change})."
+        falls:
+          one: "1 semaine de baisse, close le %{date} (%{change})."
+          other: "%{count} semaines de baisse d'affilée, jusqu'au %{date} (%{change})."
+      month:
+        rises:
+          one: "1 mois de hausse, %{date} (%{change})."
+          other: "%{count} mois de hausse d'affilée, jusqu'en %{date} (%{change})."
+        falls:
+          one: "1 mois de baisse, %{date} (%{change})."
+          other: "%{count} mois de baisse d'affilée, jusqu'en %{date} (%{change})."
+    previous:
+      day: "La dernière série au moins aussi longue : %{length} séances, terminée le %{date}."
+      week: "La dernière série au moins aussi longue : %{length} semaines, terminée le %{date}."
+      month: "La dernière série au moins aussi longue : %{length} mois, terminée en %{date}."
+      none: "La plus longue depuis %{year}."
+    longest: "Les 10 plus longues séries de hausses et de baisses, avec leur longueur, leur variation totale et leur date de fin :"
+    tables:
+      day: "%{name} : plus longues séries de séances"
+      week: "%{name} : plus longues séries de semaines"
+      month: "%{name} : plus longues séries de mois"
+    columns:
+      rises: "Hausses"
+      falls: "Baisses"
+      day: "séances"
+      week: "semaines"
+      month: "mois"
+    reading:
+      title: "Bien lire ces tableaux"
+      closes: "Une séance est en hausse quand elle clôture au-dessus de la précédente. Une semaine ou un mois est en hausse quand sa dernière clôture dépasse celle de la période précédente. Une clôture inchangée met fin à la série, et aucune n'est en cours jusqu'à la variation suivante. Les dividendes ne sont pas comptés. À longueur égale, la série la plus récente vient en premier : des séries plus anciennes, aussi longues que la dixième, peuvent donc manquer."
+      unfinished: "La semaine et le mois en cours sont comptés une fois terminés."
