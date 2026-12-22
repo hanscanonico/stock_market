@@ -129,7 +129,8 @@ module Investments
     def simulation_error_reason
       return :no_amount unless amount.present? && amount.positive?
       return :no_start_date if start_date.blank?
-      return :start_after_end if start_date > (end_date || Date.current)
+      return :start_in_future if start_date.future?
+      return :start_after_end if end_date && start_date > end_date
 
       :no_data
     end

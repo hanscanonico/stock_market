@@ -33,8 +33,8 @@ RSpec.describe InvestmentSimulationsController do
           get :index, params: {
             asset_symbol: stock.symbol,
             amount: 100,
-            start_date: 1.month.from_now.to_date.to_s,
-            end_date: 1.month.ago.to_date.to_s
+            start_date: 1.month.ago.to_date.to_s,
+            end_date: 2.months.ago.to_date.to_s
           }
           expect(assigns(:sim).simulation_error).to eq(:start_after_end)
         end

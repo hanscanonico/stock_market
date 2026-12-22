@@ -118,12 +118,23 @@ RSpec.describe "Investment Simulations" do
         visit investment_simulations_path(
           asset_symbol: stock.symbol,
           amount: 100,
-          start_date: 1.month.from_now.to_date.to_s,
-          end_date: 1.month.ago.to_date.to_s
+          start_date: 1.month.ago.to_date.to_s,
+          end_date: 2.months.ago.to_date.to_s
         )
 
         expect(page).to have_css(".alert-error")
         expect(page).to have_text(I18n.t("investment_simulations.errors.start_after_end"))
+      end
+    end
+
+    context "with a period that has yet to begin" do
+      it "says that the start can't be in the future, in both languages", :aggregate_failures do
+        { "/investment_simulations" => "Start date can't be in the future.",
+          "/fr/investment_simulations" => "La date de début ne peut pas être dans le futur." }.each do |path, message|
+          visit "#{path}?#{{ asset_symbol: stock.symbol, amount: 100, start_date: 1.month.from_now.to_date, end_date: 1.year.from_now.to_date }.to_query}"
+
+          expect(page).to have_css(".alert-error", text: message)
+        end
       end
     end
 
