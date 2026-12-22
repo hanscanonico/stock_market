@@ -1,0 +1,9 @@
+<h2 class="text-lg font-semibold mt-6"><%= index.name %></h2>
+<p class="mt-2"><%= t("extremes.since", from: l(index.first_date, format: :session), to: l(index.last_date, format: :session)) %></p>
+<% if index.worst_day && index.best_day %>
+  <p class="mt-2"><%= extreme_past_year_text(index) %></p>
+<% end %>
+<% if index.rebounds %>
+  <p class="mt-2"><%= t("extremes.rebounds", count: index.rebounds) %></p>
+<% end %>
+<%= render partial: "table", collection: index.periods.to_a, as: :period, locals: { name: index.name } %>

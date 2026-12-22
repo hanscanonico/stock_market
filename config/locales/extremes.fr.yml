@@ -1,0 +1,42 @@
+fr:
+  extremes:
+    nav: "Pires et meilleures séances"
+    seo:
+      title: "CAC 40 : les pires et les meilleures séances depuis 1990"
+      description: "Les 10 plus fortes baisses et hausses du CAC 40 sur une séance, une semaine, un mois et un an depuis 1990, et celles du S&P 500. À jour après chaque séance."
+    llms_txt:
+      title: "Pires et meilleures séances du CAC 40 et du S&P 500"
+      description: "Les 10 plus fortes baisses et hausses sur une séance, une semaine, un mois et un an, avec leurs dates, et la pire et la meilleure séance des 12 derniers mois."
+    title: "Les pires et les meilleures séances du CAC 40 et du S&P 500"
+    intro: "Les plus fortes baisses et hausses de chaque indice, de clôture à clôture, sur une séance, une semaine, un mois et un an. Les tableaux sont recalculés après chaque séance."
+    since: "Du %{from} au %{to}."
+    past_year: "Sur les 12 derniers mois, sa pire séance est celle du %{worst_date} (%{worst}) et sa meilleure celle du %{best_date} (%{best})."
+    rebounds:
+      zero: "Aucune de ses 10 meilleures séances n'est tombée dans les 30 jours avant ou après l'une des pires."
+      one: "Une seule de ses 10 meilleures séances est tombée dans les 30 jours avant ou après l'une des pires."
+      other: "%{count} de ses 10 meilleures séances sont tombées dans les 30 jours avant ou après l'une des pires."
+    tables:
+      day: "%{name} : pires et meilleures séances"
+      week: "%{name} : pires et meilleures semaines"
+      month: "%{name} : pires et meilleurs mois"
+      year: "%{name} : pires et meilleures années"
+    columns:
+      rank: "Rang"
+      worst: "Baisses"
+      best: "Hausses"
+    units:
+      day: "séance du"
+      week: "semaine close le"
+      month: "mois"
+      year: "année"
+    dates:
+      day: "%-d %b %Y"
+      week: "%-d %b %Y"
+      month: "%B %Y"
+      year: "%Y"
+    reading:
+      title: "Bien lire ces tableaux"
+      closes: "Une séance va d'une clôture à la suivante. Une semaine, un mois ou une année va de la dernière clôture de la période précédente à la sienne. Les écarts en cours de séance ne comptent pas, les dividendes non plus."
+      unfinished: "La semaine, le mois et l'année en cours entrent dans les tableaux une fois terminés."
+      sp500: "Le S&P 500 compte 500 actions depuis le 4 mars 1957. L'indice de 90 actions qui l'a précédé est laissé de côté."
+      cac40: "Nos clôtures du CAC 40 commencent en mars 1990. L'indice lui-même commence le 31 décembre 1987 : il n'existait donc pas encore lors du krach d'octobre 1987."

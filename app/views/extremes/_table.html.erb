@@ -1,0 +1,31 @@
+<% unit, extremes = period %>
+<h3 class="text-base font-semibold mt-6"><%= t("extremes.tables.#{unit}", name: name) %></h3>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("extremes.tables.#{unit}", name: name) %>">
+  <table class="period-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("extremes.columns.rank") %></th>
+        <% %w[worst best].each do |side| %>
+          <th scope="col"><%= t("extremes.columns.#{side}") %> <span class="period-table-note"><%= t("extremes.units.#{unit}") %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% extremes.ranks.each.with_index(1) do |moves, rank| %>
+        <tr>
+          <th scope="row"><%= rank %></th>
+          <% moves.each do |move| %>
+            <td>
+              <% if move %>
+                <span class="<%= article_change_class(move.change) %>"><%= article_percent(move.change) %></span>
+                <span class="period-table-note"><%= extreme_date(move, unit) %></span>
+              <% else %>
+                —
+              <% end %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,42 @@
+en:
+  extremes:
+    nav: "Best and worst days"
+    seo:
+      title: "S&P 500: Worst and Best Days, Weeks, Months and Years"
+      description: "The 10 largest falls and rises of the S&P 500 over a day, a week, a month and a year since 1957, and of the CAC 40 since 1990. Updated after each session."
+    llms_txt:
+      title: "Best and worst days of the S&P 500 and the CAC 40"
+      description: "The 10 largest falls and rises over a day, a week, a month and a year, with their dates, and the worst and best day of the past 12 months."
+    title: "The worst and best days, weeks, months and years of the S&P 500 and the CAC 40"
+    intro: "The largest falls and rises of each index, from close to close, over a day, a week, a month and a year. The tables are worked out again after each session."
+    since: "From %{from} to %{to}."
+    past_year: "Over the past 12 months, its worst day was %{worst_date} (%{worst}) and its best was %{best_date} (%{best})."
+    rebounds:
+      zero: "None of its 10 best days came in the 30 days before or after one of its worst."
+      one: "One of its 10 best days came in the 30 days before or after one of its worst."
+      other: "%{count} of its 10 best days came in the 30 days before or after one of its worst."
+    tables:
+      day: "%{name}: worst and best days"
+      week: "%{name}: worst and best weeks"
+      month: "%{name}: worst and best months"
+      year: "%{name}: worst and best years"
+    columns:
+      rank: "Rank"
+      worst: "Worst"
+      best: "Best"
+    units:
+      day: "session"
+      week: "week ending"
+      month: "month"
+      year: "year"
+    dates:
+      day: "%b %-d, %Y"
+      week: "%b %-d, %Y"
+      month: "%B %Y"
+      year: "%Y"
+    reading:
+      title: "How to read these tables"
+      closes: "A day runs from one close to the next. A week, a month or a year runs from the last close of the one before to its own last close. Swings within a session are not counted, and neither are dividends."
+      unfinished: "The current week, month and year join the tables once they are over."
+      sp500: "The S&P 500 has held 500 stocks since March 4, 1957. The index of 90 stocks that came before it is left out."
+      cac40: "Our CAC 40 closes start on March 1, 1990. The index itself starts on December 31, 1987, so it did not exist yet in the crash of October 1987."

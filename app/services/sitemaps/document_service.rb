@@ -82,6 +82,7 @@ module Sitemaps
       { "/holding-periods" => [HoldingPeriods::IndexPage, "monthly"],
         "/bear-markets" => [BearMarkets::IndexPage, "daily"],
         "/record-highs" => [RecordHighs::IndexPage, "daily"],
+        "/best-and-worst-days" => [Extremes::IndexPage, "daily"],
         "/returns-by-month" => [CalendarMonths::IndexPage, "monthly"],
         "/january-barometer" => [JanuaryBarometers::IndexPage, "daily"],
         "/presidential-cycle" => [PresidentialCycles::IndexPage, "daily"],
