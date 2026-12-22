@@ -1,4 +1,5 @@
 <% set_seo(title: t("arena.results.seo.title"), description: t("arena.results.seo.description"), canonical: arena_results_url, noindex: false) %>
+<% arena_feed_discovery %>
 
 <div class="container mt-6">
   <p class="text-sm mb-2"><%= link_to t("arena.agent.back"), alpha_arena_path %></p>
@@ -36,6 +37,7 @@
     </div>
     <div class="arena-notes text-xs text-muted mt-4">
       <p><%= t("arena.results.note") %></p>
+      <p><%= link_to t("arena.feed.follow"), arena_feed_path %></p>
     </div>
   <% end %>
 </div>

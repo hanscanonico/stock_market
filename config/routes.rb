@@ -95,6 +95,7 @@ Rails.application.routes.draw do
     resources :watchlist_items, only: [:create, :destroy]
     get "support", to: "pages#support", as: :support
     get "alpha-arena",       to: "arena#index", as: :alpha_arena
+    get "alpha-arena/feed.atom", to: "arena/feeds#show", as: :arena_feed, format: false, defaults: { format: "atom" }
     get "alpha-arena/claude",  to: "arena/claude#show", as: :arena_claude
     get "alpha-arena/results", to: "arena/results#index", as: :arena_results
     get "alpha-arena/results/:horizon/:ends_on", to: "arena/results#show", as: :arena_result
