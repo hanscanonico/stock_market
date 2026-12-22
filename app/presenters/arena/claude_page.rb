@@ -44,21 +44,26 @@ module Arena
     def chart
       return @chart if defined?(@chart)
 
-      @chart = priced_on && AiChart.build(horizon: HORIZON, on: priced_on)
+      on = Asset.newest_price_date
+      @chart = on && AiChart.build(horizon: HORIZON, on: on)
     end
 
     def purchases
-      @purchases ||= purchases_of(StrategyRegistry.claude_keys)
+      @purchases ||= purchases_in(rounds_with(StrategyRegistry.claude_keys))
     end
 
+    # Like the record above, held to the rounds that a Claude agent played too.
     def random_purchases
-      @random_purchases ||= purchases_of([BASELINE])
+      @random_purchases ||= begin
+        played = rounds_with(StrategyRegistry.claude_keys).to_set { |_, *window| window }
+        purchases_in(rounds_with([BASELINE]).select { |_, *window| played.include?(window) })
+      end
     end
 
-    # The assets bought most often, as [asset, row] pairs.
+    # The assets bought most often as [asset, row] pairs, with every one that ties for the last place.
     def favourites
       @favourites ||= begin
-        rows = purchases.rows.first(FAVOURITES)
+        rows = purchases.rows.reject { |row| row.bought < purchases.rows.first(FAVOURITES).last.bought }
         assets = Asset.where(id: rows.map(&:asset_id)).index_by(&:id)
         rows.map { |row| [assets.fetch(row.asset_id), row] }
       end
@@ -84,13 +89,14 @@ module Arena
                 rounds: rounds_of(key))
     end
 
-    def purchases_of(keys)
-      ids = agents.select { |agent| keys.include?(agent.strategy_key) }.map(&:id)
-      PurchaseRecord.new(PurchaseOutcomesService.call(agent_ids: ids, on: priced_on))
+    def purchases_in(rounds)
+      PurchaseRecord.new(PurchaseOutcomesService.call(round_ids: rounds.map(&:first)))
     end
 
-    def priced_on
-      @priced_on ||= Asset.newest_price_date
+    # [id, horizon, ends_on] of every round, whole or not.
+    def rounds_with(keys)
+      ids = agents.select { |agent| keys.include?(agent.strategy_key) }.map(&:id)
+      Round.where(arena_agent_id: ids).pluck(:id, :horizon, :ends_on)
     end
 
     def agents

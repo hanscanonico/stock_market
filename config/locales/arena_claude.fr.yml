@@ -25,16 +25,20 @@ fr:
         count:
           one: "Depuis le %{date}, les modèles Claude ont fait %{count} achat."
           other: "Depuis le %{date}, les modèles Claude ont fait %{count} achats."
-        beaten:
-          one: "%{count} achat a déjà un cours de clôture ultérieur qui permet de le juger, et %{beat} a fait mieux que le S&P 500 sur la même période (%{share})."
-          other: "%{count} d'entre eux ont déjà un cours de clôture ultérieur qui permet de les juger, et %{beat} ont fait mieux que le S&P 500 sur la même période (%{share})."
+        measured:
+          one: "%{count} achat a déjà un cours de clôture ultérieur qui permet de le juger."
+          other: "%{count} d'entre eux ont déjà un cours de clôture ultérieur qui permet de les juger."
+        beat:
+          zero: "Aucun n'a fait mieux que le S&P 500 sur la même période."
+          one: "%{count} (%{share}) a fait mieux que le S&P 500 sur la même période."
+          other: "%{count} (%{share}) ont fait mieux que le S&P 500 sur la même période."
         average: "La variation moyenne est de %{change}, contre %{benchmark} pour le S&P 500."
-        random: "Chez l'agent qui choisit au hasard, %{share} des achats ont fait mieux."
+        random: "Dans les mêmes manches, %{share} des achats faits au hasard ont fait mieux."
         instrument: "Instrument"
         bought: "Achats"
         change: "Variation moyenne"
         benchmark: "S&P 500, mêmes jours"
-        note: "Chaque variation va de la clôture du jour de l'achat à celle du jour de la vente, de la fin de la manche ou de la dernière séance. Elle compte les dividendes, pas les frais de transaction, et reste dans la devise de l'instrument. Les modèles achètent souvent le même instrument le même jour : ce ne sont pas des résultats indépendants. Les variations passées ne disent pas ce qu'un cours fera ensuite."
+        note: "Chaque variation va de la clôture du jour de l'achat à celle du jour de la vente, de la fin de la manche ou de la dernière séance. La moyenne laisse de côté les achats sans clôture ultérieure. Les dividendes des actions et des ETF sont comptés, pas les frais de transaction. Un instrument est mesuré dans sa devise et le S&P 500 en dollars. Les modèles achètent souvent le même instrument le même jour : ce ne sont pas des résultats indépendants. Les variations passées ne disent pas ce qu'un cours fera ensuite."
       decisions:
         title: "La dernière décision de chaque modèle"
         lead: "Dans les manches d'une semaine. La page de chaque agent donne toutes ses décisions et toutes ses transactions. Les modèles écrivent en anglais."

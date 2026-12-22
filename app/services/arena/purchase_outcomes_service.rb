@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # What each asset did after some agents bought it, beside the S&P 500 between the same two closes.
+  # What each asset did after it was bought in some rounds, beside the S&P 500 between the same two closes.
   # Stored closes and not the ledger's fills: the first weeks often filled at the close of the session before.
   class PurchaseOutcomesService
     include Callable
@@ -12,10 +12,15 @@ module Arena
     SQL = <<~SQL.squish
       WITH purchases AS (
         SELECT positions.asset_id, positions.entry_date,
-               LEAST(COALESCE(positions.exit_date, rounds.ends_on), :on) AS out_on
+               LEAST(COALESCE(positions.exit_date, settlement.valued_on), :newest) AS out_on
         FROM arena_positions positions
         JOIN arena_rounds rounds ON rounds.id = positions.arena_round_id
-        WHERE rounds.arena_agent_id IN (:agent_ids) AND positions.entry_date <= :on
+        LEFT JOIN LATERAL (
+          SELECT COALESCE(MAX(date), rounds.ends_on) AS valued_on FROM arena_snapshots
+          WHERE arena_round_id = rounds.id
+          HAVING rounds.status = 'settled'
+        ) settlement ON TRUE
+        WHERE rounds.id IN (:round_ids)
       ), changes AS (
         SELECT purchases.asset_id, purchases.entry_date,
                (after.close / before.close - 1) * 100 AS change,
@@ -50,13 +55,12 @@ module Arena
       ORDER BY COUNT(*) DESC, asset_id
     SQL
 
-    def initialize(agent_ids:, on:)
-      @agent_ids = agent_ids
-      @on = on
+    def initialize(round_ids:)
+      @round_ids = round_ids
     end
 
     def call
-      return [] if @agent_ids.empty? || @on.nil?
+      return [] if @round_ids.empty? || newest_benchmark_close.nil?
 
       Assets::Value.connection.select_rows(query).map { |values| Row.new(*values) }
     end
@@ -64,11 +68,17 @@ module Arena
     private
 
     def query
-      Assets::Value.sanitize_sql([SQL, { agent_ids: @agent_ids, on: @on, benchmark_id: benchmark_id }])
+      Assets::Value.sanitize_sql([SQL, { round_ids: @round_ids, newest: newest_benchmark_close,
+                                         benchmark_id: benchmark_id }])
     end
 
     def benchmark_id
-      Asset.where(symbol: Benchmark::SYMBOL).pick(:id)
+      @benchmark_id ||= Asset.where(symbol: Benchmark::SYMBOL).pick(:id)
+    end
+
+    # Nothing is measured past it, or an index that stopped updating would read as one that didn't move.
+    def newest_benchmark_close
+      @newest_benchmark_close ||= Assets::Value.where(asset_id: benchmark_id).maximum(:date)
     end
   end
 end

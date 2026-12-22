@@ -109,8 +109,8 @@ module ArenaHelper
   def arena_purchases_summary(page)
     record = page.purchases
     sentences = [t("arena.claude.purchases.count", date: l(record.since, format: :session), count: record.bought),
-                 t("arena.claude.purchases.beaten", count: record.measured, beat: record.beat,
-                                                    share: arena_share(record.beat_pct)),
+                 t("arena.claude.purchases.measured", count: record.measured),
+                 t("arena.claude.purchases.beat", count: record.beat, share: arena_share(record.beat_pct)),
                  t("arena.claude.purchases.average", change: arena_pct(record.change),
                                                      benchmark: arena_pct(record.benchmark))]
     random = page.random_purchases.beat_pct
