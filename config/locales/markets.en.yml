@@ -32,7 +32,7 @@ en:
         note: "Each line is a fund, with the interest it paid reinvested."
       commodities:
         title: "Commodities"
-        note: "Price in dollars of the futures contract closest to delivery. An investor who holds futures can earn more or less."
+        note: "Prices of futures contracts, in dollars. The change can include a switch from one contract to the next, so what an investor earned can be higher or lower."
       crypto:
         title: "Crypto"
         note: "Prices in dollars."

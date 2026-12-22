@@ -32,7 +32,7 @@ fr:
         note: "Chaque ligne est un fonds coté en dollars, intérêts réinvestis."
       commodities:
         title: "Matières premières"
-        note: "Prix en dollars du contrat à terme le plus proche de l'échéance. Un investisseur qui détient ces contrats peut gagner plus ou moins."
+        note: "Prix des contrats à terme, en dollars. L'évolution peut comprendre le passage d'un contrat au suivant : le gain d'un investisseur a pu être plus élevé ou plus faible."
       crypto:
         title: "Cryptomonnaies"
         note: "Prix en dollars."
