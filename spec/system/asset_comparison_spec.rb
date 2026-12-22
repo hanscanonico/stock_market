@@ -31,20 +31,14 @@ RSpec.describe "Asset Comparison" do
       end
     end
 
-    it "shows % change for each asset" do
+    it "shows each asset's change and the difference" do
+      Assets::Value.find_by!(asset: stock, date: 1.day.ago.to_date).update!(close: 180.0, high: 181.0)
+
       visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
 
       within("#comparison_card") do
-        expect(page).to have_text("Apple Inc.")
-        expect(page).to have_text("Microsoft Corp.")
-      end
-    end
-
-    it "shows performance difference %" do
-      visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
-
-      within("#comparison_card") do
-        expect(page).to have_text(I18n.t("assets.show.comparison.performance_difference"))
+        figures = all(".comparison-item, .comparison-stat-item").map { |item| item.text.squish }
+        expect(figures).to eq(["Apple Inc. +20.00%", "Microsoft Corp. +6.67%", "Performance Difference: +13.33%"])
       end
     end
 

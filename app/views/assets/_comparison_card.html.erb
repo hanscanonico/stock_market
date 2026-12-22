@@ -9,16 +9,16 @@
         <div class="comparison-item">
           <div class="comparison-label"><strong><%= @show.asset.processed_name %></strong></div>
           <div class="comparison-value">
-            <span class="<%= comparison_value_class(@show.comparison_stats[:main][:percent_change]) %>">
-              <%= formatted_percent_change(@show.comparison_stats[:main][:percent_change]) %>%
+            <span class="<%= comparison_value_class(@show.comparison_stats[:main]) %>">
+              <%= formatted_percent_change(@show.comparison_stats[:main]) %>%
             </span>
           </div>
         </div>
         <div class="comparison-item">
           <div class="comparison-label"><strong><%= @show.comparison_asset.processed_name %></strong></div>
           <div class="comparison-value">
-            <span class="<%= comparison_value_class(@show.comparison_stats[:comparison][:percent_change]) %>">
-              <%= formatted_percent_change(@show.comparison_stats[:comparison][:percent_change]) %>%
+            <span class="<%= comparison_value_class(@show.comparison_stats[:comparison]) %>">
+              <%= formatted_percent_change(@show.comparison_stats[:comparison]) %>%
             </span>
           </div>
         </div>
@@ -30,8 +30,8 @@
         <div class="comparison-stat-item flex flex-between items-center">
           <div class="comparison-stat-label"><%= t("assets.show.comparison.performance_difference") %></div>
           <div class="comparison-stat-value">
-            <span class="<%= comparison_value_class(@show.comparison_stats[:difference][:performance]) %>">
-              <%= formatted_percent_change(@show.comparison_stats[:difference][:performance]) %>%
+            <span class="<%= comparison_value_class(@show.comparison_stats[:difference]) %>">
+              <%= formatted_percent_change(@show.comparison_stats[:difference]) %>%
             </span>
           </div>
         </div>
@@ -40,7 +40,7 @@
       <% if show_comparison_winner?(@show.comparison_stats) %>
         <div class="comparison-winner">
           <strong>
-            <%= comparison_winner_text(@show.asset, @show.comparison_asset, @show.comparison_stats[:difference][:performance]) %>
+            <%= comparison_winner_text(@show.asset, @show.comparison_asset, @show.comparison_stats[:difference]) %>
           </strong>
         </div>
       <% end %>
