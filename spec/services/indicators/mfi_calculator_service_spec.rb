@@ -59,6 +59,17 @@ RSpec.describe Indicators::MfiCalculatorService do
       end
     end
 
+    it "weighs each day's typical price by its volume" do
+      bars = [[10, 700], [11, 100], [10, 300], [12, 100]].map do |typical, volume|
+        { high: typical + 3, low: typical - 1, close: typical - 2, volume: volume }
+      end
+      result = described_class.call(asset_values: build_values(bars), period: 3).fetch(:value)
+
+      money_in = (11 * 100) + (12 * 100)
+      money_out = 10 * 300
+      expect(result.last).to be_within(0.001).of(100.0 * money_in / (money_in + money_out))
+    end
+
     context "extreme cases" do
       context "with all money flow positive" do
         it "returns 100" do
