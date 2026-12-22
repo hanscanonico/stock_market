@@ -7,23 +7,27 @@ module ArenaResultsHelper
 
   # The days actually played: a round closes at the first price after its last day.
   def arena_period(round)
-    same_year = round.started_on.year == round.closed_on.year
-    t("arena.results.period", from: l(round.started_on, format: same_year ? t("arena.results.day") : :session),
-                              to: l(round.closed_on, format: :session))
+    from = round.started_on.year == round.closed_on.year ? t("arena.results.day") : :session
+    t("arena.results.period", from: arena_date(round.started_on, format: from), to: arena_date(round.closed_on))
+  end
+
+  # French writes the first of a month "1er".
+  def arena_date(date, format: :session)
+    l(date, format: format).sub(/\A1 /, "1er ")
   end
 
   def arena_result_summary(round)
-    t("arena.results.summary", count: round.beaten_count, entrants: round.entries.size, **arena_winner(round))
+    [arena_winner_sentence(round), arena_beaten_sentence(round)].compact.join(" ")
   end
 
   def arena_last_result(round)
-    t("arena.results.last", period: arena_period(round), **arena_winner(round))
+    t("arena.results.last", period: arena_period(round), result: arena_winner_sentence(round))
   end
 
   def arena_no_result_text(results)
     return t("arena.results.empty") if results.first_end.nil?
 
-    t("arena.results.first_end", date: l(results.first_end, format: :session))
+    t("arena.results.first_end", date: arena_date(results.first_end))
   end
 
   def arena_round_step(round, direction)
@@ -35,9 +39,20 @@ module ArenaResultsHelper
 
   private
 
-  def arena_winner(round)
+  # A late joiner is compared from its own first day, which the sentence has to say.
+  def arena_winner_sentence(round)
     winner = round.winner
-    { winner: winner.agent.name, return: arena_pct(winner.return_pct),
-      benchmark: arena_pct(winner.benchmark_return_pct) }
+    kind = if winner.benchmark_return_pct.nil? then :unmatched
+           elsif round.joined_late?(winner) then :late
+           else :whole
+           end
+    t(kind, scope: "arena.results.winner", winner: winner.agent.name, return: arena_pct(winner.return_pct),
+            benchmark: arena_pct(winner.benchmark_return_pct), date: arena_date(winner.started_on))
+  end
+
+  def arena_beaten_sentence(round)
+    return if round.entries.one? || round.winner.benchmark_return_pct.nil?
+
+    t("arena.results.beaten", count: round.beaten_count, entrants: round.entries.size)
   end
 end

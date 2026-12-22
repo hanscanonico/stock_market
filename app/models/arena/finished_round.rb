@@ -25,22 +25,36 @@ module Arena
     def self.load(horizon, ends_on)
       rounds = ranked(horizon).where(ends_on: ends_on)
       closings = Snapshot.joins(:round).merge(rounds).group("arena_rounds.ends_on").maximum(:date)
-      rounds.includes(:agent).order(ends_on: :desc, rank: :asc).group_by(&:ends_on)
-            .map { |date, entries| new(entries: entries, closed_on: closings.fetch(date, date)) }
+      unsettled = running(horizon).where(ends_on: ends_on).distinct.pluck(:ends_on)
+      rounds.includes(:agent).order(ends_on: :desc, rank: :asc).group_by(&:ends_on).map do |date, entries|
+        new(entries: entries, closed_on: closings.fetch(date, date), provisional: unsettled.include?(date))
+      end
     end
     private_class_method :load
 
-    def initialize(entries:, closed_on:)
+    # A retired agent's open round never settles, so it doesn't count.
+    def self.running(horizon)
+      Round.status_open.where(horizon: horizon).joins(:agent).merge(Agent.active)
+    end
+
+    def initialize(entries:, closed_on:, provisional:)
       @entries = entries
       @closed_on = closed_on
+      @provisional = provisional
     end
+
+    # One of its agents has yet to settle, after a failed turn: the standings can still change.
+    def provisional? = @provisional
 
     def winner
       entries.first
     end
 
-    def started_on
-      @started_on ||= entries.map(&:started_on).min
+    delegate :started_on, :benchmark_return_pct, to: :first_entrant
+
+    # Its S&P 500 return covers the whole round; a late joiner's starts later.
+    def first_entrant
+      @first_entrant ||= entries.min_by(&:started_on)
     end
 
     def beaten_count

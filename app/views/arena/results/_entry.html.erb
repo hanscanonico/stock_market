@@ -3,9 +3,7 @@
   <td class="font-mono"><%= entry.rank %></td>
   <td class="font-semibold">
     <%= link_to_if entry.agent.active?, entry.agent.name, alpha_arena_agent_path(entry.agent) %>
-    <% if round.joined_late?(entry) %>
-      <span class="block text-xs text-muted font-normal"><%= t("arena.results.joined", date: l(entry.started_on, format: :session)) %></span>
-    <% end %>
+    <%= render "arena/results/joined", entry: entry if round.joined_late?(entry) %>
   </td>
   <td class="font-mono text-right <%= arena_return_class(entry.return_pct) %>"><%= arena_pct(entry.return_pct) %></td>
   <td class="font-mono text-right"><%= arena_pct(entry.benchmark_return_pct) %></td>

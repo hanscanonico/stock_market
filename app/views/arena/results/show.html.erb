@@ -9,7 +9,10 @@
     <h1 class="arena-title"><%= arena_period(@round).upcase_first %></h1>
     <p class="arena-lead"><%= arena_result_summary(@round) %></p>
     <% if @round.closed_late? %>
-      <p class="text-sm"><%= t("arena.results.closed_late_long", date: l(@round.ends_on, format: :session)) %></p>
+      <p class="text-sm"><%= t("arena.results.closed_late_long", date: arena_date(@round.ends_on)) %></p>
+    <% end %>
+    <% if @round.provisional? %>
+      <p class="text-sm"><%= t("arena.results.provisional_long") %></p>
     <% end %>
     <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
   </header>

@@ -25,7 +25,7 @@ module Arena
     end
 
     def first_end
-      Arena::Round.status_open.where(horizon: selected_horizon).minimum(:ends_on)
+      FinishedRound.running(selected_horizon).where(ends_on: Date.current..).minimum(:ends_on)
     end
   end
 end

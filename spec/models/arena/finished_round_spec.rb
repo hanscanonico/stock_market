@@ -48,6 +48,22 @@ RSpec.describe Arena::FinishedRound do
       expect(described_class.find("week", ends_on).beaten_count).to eq(0)
     end
 
+    it "gives the S&P 500 over the whole round, not since a late winner joined" do
+      settle(rank: 1, starts: ends_on - 2, benchmark_return_pct: 2)
+      settle(rank: 2, benchmark_return_pct: 12)
+
+      expect(described_class.find("week", ends_on).benchmark_return_pct).to eq(12)
+    end
+
+    it "is provisional while an active agent has yet to close, but doesn't wait for a retired one", :aggregate_failures do
+      settle(rank: 1)
+      create(:arena_round, agent: create(:arena_agent, active: false), horizon: "week", ends_on: ends_on)
+      expect(described_class.find("week", ends_on)).not_to be_provisional
+
+      create(:arena_round, horizon: "week", ends_on: ends_on)
+      expect(described_class.find("week", ends_on)).to be_provisional
+    end
+
     it "raises for a date no round ended on, and for one still open or not ranked yet", :aggregate_failures do
       create(:arena_round, horizon: "week", ends_on: ends_on)
       create(:arena_round, :settled, horizon: "week", ends_on: ends_on, rank: nil)
