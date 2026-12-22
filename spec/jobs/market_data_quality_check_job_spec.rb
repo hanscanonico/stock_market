@@ -18,9 +18,10 @@ RSpec.describe MarketDataQualityCheckJob do
     expect(Sentry).to have_received(:capture_message).once.with("#{described_class.name}: #{message}", level: :error)
   end
 
-  def store_bar(date, close:, open: close, high: close, low: close, stock_splits: 0.0, stored_at: Time.current)
+  def store_bar(date, close:, open: close, high: close, low: close, volume: 1_000, stock_splits: 0.0,
+                stored_at: Time.current)
     travel_to(stored_at) do
-      create(:stock_value, asset: asset, date: date, open: open, high: high, low: low, close: close,
+      create(:stock_value, asset: asset, date: date, open: open, high: high, low: low, close: close, volume: volume,
                            stock_splits: stock_splits)
     end
   end
@@ -119,5 +120,61 @@ RSpec.describe MarketDataQualityCheckJob do
     described_class.perform_now
 
     expect_alert("zero prices: MSFT #{yesterday}; stale symbols: AAPL since #{Date.current - 11}")
+  end
+
+  describe "a single price with no trades" do
+    def store_untraded_jump(close: 120.0, previous: true, **bar)
+      store_bar(yesterday - 1, close: 100.0, stored_at: 2.days.ago) if previous
+      store_bar(yesterday, close: close, volume: 0, **bar)
+      described_class.perform_now
+    end
+
+    it "alerts on a stock" do
+      store_untraded_jump
+
+      expect_alert("moves over 10% on a day with no trades: AAPL #{yesterday} (+20.0%)")
+    end
+
+    context "with an ETF" do
+      let(:asset) { create(:etf, symbol: "SPY") }
+
+      it "alerts" do
+        store_untraded_jump
+
+        expect_alert("moves over 10% on a day with no trades: SPY #{yesterday} (+20.0%)")
+      end
+    end
+
+    it "reports a move over 50% once, as a move with no split" do
+      store_untraded_jump(close: 160.0)
+
+      expect_alert("moves over 50% with no split: AAPL #{yesterday} (+60.0%)")
+    end
+
+    {
+      "some volume" => { volume: 1 },
+      "a price range within the day" => { low: 119.0 },
+      "a move of exactly 10%" => { close: 110.0 },
+      "a recorded split" => { stock_splits: 2.0 },
+      "no previous bar" => { previous: false }
+    }.each do |condition, bar|
+      context "with #{condition}" do
+        it "stays quiet" do
+          store_untraded_jump(**bar)
+
+          expect(Sentry).not_to have_received(:capture_message)
+        end
+      end
+    end
+
+    context "with a commodity" do
+      let(:asset) { create(:commodity, symbol: "OJ=F") }
+
+      it "stays quiet" do
+        store_untraded_jump
+
+        expect(Sentry).not_to have_received(:capture_message)
+      end
+    end
   end
 end

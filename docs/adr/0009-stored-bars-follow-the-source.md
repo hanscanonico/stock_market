@@ -51,9 +51,10 @@ ticker: `SB` "Sugar" was Safe Bulkers, `CL` "Crude Oil" was Colgate-Palmolive.
   for a thin future (`CT=F`, `KC=F`) or a currency pair can sit outside its range.
 - **Quality check.** `MarketDataQualityCheckJob` (06:20 UTC) alerts on zero
   prices and closes outside the day's range (which the sync never stores, so
-  those rules guard other write paths), one-day moves over 50% with no split, and gaps
-  over 31 days, among bars stored in the last day and dated in the last 10 days,
-  and on configured symbols with no bar for 10 days (`Asset::STALE_AFTER_DAYS`).
+  those rules guard other write paths), one-day moves over 50% with no split, moves
+  over 10% on a stock or fund day with one price and no volume, and gaps over 31
+  days, among bars stored in the last day and dated in the last 10 days, and on
+  configured symbols with no bar for 10 days (`Asset::STALE_AFTER_DAYS`).
   History already stored is audited with the read-only queries in STO-98.
 - **Misfiled bars** (added 2026-12-21). The source sometimes files another instrument's bars under a
   symbol, such as an older coin with the same ticker. `config/symbols/misfiled_bars.yml` lists those days and the
