@@ -16,6 +16,7 @@
       <% %w[dollar-cost-averaging lump-sum-vs-dollar-cost-averaging].each do |id| %>
         <li class="mt-1"><%= link_to_article id %></li>
       <% end %>
+      <li class="mt-1"><%= link_to t("monthly_plans.nav"), monthly_plans_path %></li>
       <li class="mt-1"><%= link_to t("holding_periods.nav"), holding_periods_path %></li>
     </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>

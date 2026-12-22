@@ -1,0 +1,36 @@
+fr:
+  monthly_plans:
+    nav: "Ce que 100 € par mois sont devenus"
+    seo:
+      title: "100 € par mois en Bourse : résultats depuis 1990"
+      description: "Ce que 100 € par mois dans le CAC 40 et 100 $ dans le S&P 500 sont devenus selon l'année de départ, avec le pire et le meilleur résultat sur 10, 20 et 30 ans."
+    llms_txt:
+      title: "Ce que 100 € par mois en Bourse sont devenus"
+      description: "Résultats d'un achat de 100 € à la première séance de chaque mois dans le CAC 40 (depuis 1990) et de 100 $ dans le S&P 500 (dividendes compris, depuis 1988) : pire, milieu et meilleur de tous les plans terminés de 10, 20 et 30 ans, et valeur actuelle selon l'année de départ."
+    title: "100 € par mois en Bourse : ce qu'ils sont devenus"
+    intro: "Ces tableaux montrent ce qu'est devenue une même somme investie à la première séance de chaque mois. Ils partent des cours passés, pas d'un rendement supposé."
+    headline: "%{amount} par mois pendant %{years} ans, c'est %{paid} versés. Un plan de ce type commence chaque mois. Sur les %{total} déjà terminés, autant ont fini au-dessus de %{median} qu'en dessous, et %{losing} ont fini sous la somme versée. Le pire, de %{from} à %{to}, a fini à %{worst}."
+    finished:
+      title: "Tous les plans terminés"
+      table: "%{name} : pire résultat, milieu et meilleur résultat des plans terminés"
+      length: "Durée"
+      paid: "%{paid} versés"
+      worst: "Au pire"
+      median: "Au milieu"
+      best: "Au mieux"
+      losing: "Finis en perte"
+      count: "%{count} sur %{total}"
+    starts:
+      title: "Selon l'année de départ, jusqu'au %{date}"
+      table: "%{name} : valeur d'un plan mensuel selon l'année de départ"
+      year: "Depuis janvier"
+      paid: "Versé"
+      value: "Valeur"
+      gain: "Gain"
+    empty: "Pas encore dix ans de clôtures à montrer."
+    reading:
+      title: "Bien lire ces tableaux"
+      plan: "Un plan terminé commence un mois donné et se mesure à la dernière clôture de son dernier mois. Le montant « au milieu » a autant de plans au-dessus de lui qu'en dessous."
+      overlap: "Deux plans voisins ont presque tous leurs mois en commun : ce ne sont donc pas des centaines d'essais séparés."
+      dividends: "Le S&P 500 est compté avec ses dividendes réinvestis. Notre historique quotidien du CAC 40 ne contient pas les dividendes : ses montants sont donc plus bas que ceux d'un fonds qui les réinvestit."
+      costs: "Les achats se font à la clôture, en fractions de parts. Les frais, les impôts et l'inflation ne sont pas comptés : une même somme achetait plus de choses en 1990 qu'aujourd'hui."
