@@ -33,7 +33,7 @@ module Arena
     end
 
     # Only for a single asset: a list can hold several at once.
-    def stance = symbol && Stance.of([result.backtest])[result.backtest.id]
+    def stance = symbol && Stance.after(result.backtest.last_trade)
 
     def guide = template.article
 

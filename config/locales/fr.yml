@@ -490,9 +490,9 @@ fr:
           one: "%{count} sur %{total} fait mieux que la simple conservation."
           other: "%{count} sur %{total} font mieux que la simple conservation."
         holding_tally:
-          zero: "Le dernier jour, aucune n'était investie."
-          one: "Le dernier jour, %{count} était investie."
-          other: "Le dernier jour, %{count} étaient investies."
+          zero: "Le dernier jour, aucune des %{total} n'était investie."
+          one: "Le dernier jour, %{count} sur %{total} était investie."
+          other: "Le dernier jour, %{count} sur %{total} étaient investies."
         caveat: "Résultats hypothétiques sur des prix passés, qui ne préjugent pas des performances futures."
       comparison:
         title: "Comparaison : %{main} vs %{comparison}"

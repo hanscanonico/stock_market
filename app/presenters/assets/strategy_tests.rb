@@ -9,7 +9,7 @@ module Assets
     def self.for(asset)
       return unless Arena::Example::ASSETS.include?(asset.symbol)
 
-      runs = Arena::Backtest.asset_examples.without_series
+      runs = Arena::Backtest.asset_examples.without_series.with_last_trade
                             .where(example_symbol: asset.symbol, example_key: Arena::RuleTemplate.all.map(&:key))
       comparable = same_days(runs.select(&:benchmark_value))
       new(comparable) if comparable.many?
@@ -35,7 +35,8 @@ module Assets
     end
 
     def holding_tally
-      I18n.t("assets.show.strategy_tests.holding_tally", count: stances.values.count(&:held), total: @runs.size)
+      held = rows.count { |row| row.stance&.held }
+      I18n.t("assets.show.strategy_tests.holding_tally", count: held, total: @runs.size)
     end
 
     def rows
@@ -54,9 +55,7 @@ module Assets
 
     def row(run)
       Row.new(name: run.example.template.name, example: run.example, value: run.final_value, drop: run.max_drawdown_pct,
-              stance: stances[run.id])
+              stance: Arena::Stance.after(run.last_trade))
     end
-
-    def stances = @stances ||= Arena::Stance.of(@runs)
   end
 end

@@ -28,7 +28,7 @@ RSpec.describe Assets::StrategyTests do
 
     expect(tests.rows.map(&:stance)).to eq([Arena::Stance.new(held: true, since: Date.new(2025, 4, 3)), nil,
                                             Arena::Stance.new(held: false, since: Date.new(2025, 4, 2))])
-    expect(tests.holding_tally).to eq("On the last day, 1 of them held it.")
+    expect(tests.holding_tally).to eq("On the last day, 1 of the 2 held it.")
   end
 
   it "leaves out a strategy renewed on another day than the rest, before or after", :aggregate_failures do

@@ -37,7 +37,7 @@ module Arena
     end
 
     def result
-      Backtest.status_succeeded.find_by(key)
+      Backtest.status_succeeded.select("arena_backtests.*").with_last_trade.find_by(key)
     end
 
     def key
@@ -55,8 +55,8 @@ module Arena
     def outdated?(stored)
       return stored.finished_at < REFRESH_AFTER.ago unless symbol
 
-      newest = Assets::Value.where(asset: Asset.where(symbol: symbol)).maximum(:date)
-      newest.present? && stored.data_through < newest
+      newest = Asset.where(symbol: symbol).newest_price_date # the day a renewal runs up to
+      newest.present? && (stored.data_through.nil? || stored.data_through < newest)
     end
   end
 end

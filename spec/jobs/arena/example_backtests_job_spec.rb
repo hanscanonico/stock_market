@@ -30,6 +30,18 @@ RSpec.describe Arena::ExampleBacktestsJob do
     expect { described_class.perform_now }.to have_enqueued_job(Arena::ExampleBacktestJob).with("breakout", "SPY")
   end
 
+  it "waits for a first price, and renews a result that doesn't say how far it goes" do
+    run = create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY")
+    spy = Asset.find_by!(symbol: "SPY")
+    example = Arena::Example.find("breakout", "SPY")
+    run.update!(data_through: nil)
+    spy.update!(current_price_date: nil)
+    expect(example).not_to be_due
+
+    spy.update!(current_price_date: Date.new(2025, 4, 30))
+    expect(example).to be_due
+  end
+
   it "shares the users' limit of one replay at a time" do
     user_run = Arena::BacktestJob.new(create(:arena_backtest))
 

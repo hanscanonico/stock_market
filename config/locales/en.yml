@@ -451,9 +451,9 @@ en:
           one: "%{count} of the %{total} beat simply holding."
           other: "%{count} of the %{total} beat simply holding."
         holding_tally:
-          zero: "On the last day, none of them held it."
-          one: "On the last day, %{count} of them held it."
-          other: "On the last day, %{count} of them held it."
+          zero: "On the last day, none of the %{total} held it."
+          one: "On the last day, %{count} of the %{total} held it."
+          other: "On the last day, %{count} of the %{total} held it."
         caveat: "Hypothetical results on past prices, which don't predict future returns."
       comparison:
         title: "Comparison: %{main} vs %{comparison}"
