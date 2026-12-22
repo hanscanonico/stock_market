@@ -113,7 +113,6 @@ RSpec.describe Arena::ReplayService do
     seed_market
     agents = [
       create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 3 }),
-      create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 3 }),
       create(:arena_agent, strategy_key: "random_monkey", horizon: "week", config: { "top_n" => 4 }),
       create(:arena_agent, strategy_key: "oversold_rsi", horizon: "month", config: { "top_n" => 3, "max_rsi" => 60 }),
       create(:arena_agent, strategy_key: "dog_of_week", horizon: "month", config: { "top_n" => 2 }),

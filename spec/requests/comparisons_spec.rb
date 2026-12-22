@@ -10,8 +10,8 @@ RSpec.describe "Comparisons" do
 
   before do
     travel_to(Date.new(2026, 12, 22))
-    %w[NVDA AMD MSFT BRK-B BNY JPM].each do |symbol|
-      seed_closes(create(:stock, symbol: symbol), from: Date.new(2021, 1, 4), to: Date.new(2026, 12, 21))
+    { %w[NVDA AMD] => Date.new(2021, 1, 4), %w[MSFT BRK-B BNY JPM] => Date.new(2026, 12, 1) }.each do |symbols, from|
+      symbols.each { |symbol| seed_closes(create(:stock, symbol: symbol), from: from, to: Date.new(2026, 12, 21)) }
     end
   end
 
@@ -79,7 +79,7 @@ RSpec.describe "Comparisons" do
     before do
       [create(:stock, symbol: "AIR.PA", currency: "EUR"), create(:etf, symbol: "CSPX.L", currency: "USD"),
        create(:crypto, symbol: "BTC-USD"), create(:index, symbol: "^GSPC")]
-        .each { |asset| seed_closes(asset, from: Date.new(2021, 1, 4), to: Date.new(2026, 12, 21)) }
+        .each { |asset| seed_closes(asset, from: Date.new(2026, 12, 1), to: Date.new(2026, 12, 21)) }
     end
 
     %w[nvda-vs-zzzz nvda-vs-nvda nvda-vs-air.pa cspx.l-vs-nvda btc-usd-vs-nvda nvda nvda-vs-amd-vs-msft].each do |pair|
