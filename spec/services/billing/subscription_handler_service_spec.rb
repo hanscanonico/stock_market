@@ -270,6 +270,13 @@ RSpec.describe Billing::SubscriptionHandlerService do
         expect(user.subscription_status).to eq("active")
         expect(user.plan).to eq("pro")
       end
+
+      it "leaves the accounts that hold no subscription alone" do
+        free_user = create(:user)
+        event = build_event("invoice.payment_failed", { customer: "cus_one_off" })
+
+        expect { described_class.call(event) }.not_to(change { free_user.reload.attributes })
+      end
     end
 
     context "with an invoice for a subscription the user no longer holds" do
@@ -329,6 +336,17 @@ RSpec.describe Billing::SubscriptionHandlerService do
         expect(user.subscription_status).to eq("canceled")
         expect(user.plan).to eq("free")
       end
+    end
+
+    it "applies a cancellation made in the same second as the last applied event" do
+      created = Time.current
+      update = build_event("customer.subscription.updated",
+                           { id: user.stripe_subscription_id, status: "active" }, created: created)
+      cancellation = build_event("customer.subscription.deleted", { id: user.stripe_subscription_id }, created: created)
+
+      [update, cancellation].each { |event| described_class.call(event) }
+
+      expect(user.reload).to have_attributes(plan: "free", subscription_status: "canceled")
     end
 
     it "refuses a subscription update older than the last applied event" do
