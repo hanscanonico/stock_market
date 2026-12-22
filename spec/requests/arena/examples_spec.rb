@@ -20,6 +20,19 @@ RSpec.describe "Arena::Examples" do
     end
   end
 
+  it "opens its description with the result, and says where the page sits", :aggregate_failures do
+    get "/fr/alpha-arena/examples/golden-cross/btc-usd"
+
+    expect(response.parsed_body.at_css("meta[name=description]")["content"])
+      .to start_with("$100,000 sont devenus $112,000 du 3 mars 2025 au 30 avril 2025.")
+    schemas = response.parsed_body.css("script[type='application/ld+json']").map { |script| JSON.parse(script.text) }
+    crumbs = schemas.find { |schema| schema["@type"] == "BreadcrumbList" }.fetch("itemListElement")
+    expect(crumbs.map { |crumb| crumb.values_at("position", "name", "item") })
+      .to eq([[1, "Alpha Arena", "http://www.example.com/fr/alpha-arena"],
+              [2, I18n.t("arena.examples.headline", locale: :fr), "http://www.example.com/fr/alpha-arena/examples"],
+              [3, "Croix dorée sur le Bitcoin", nil]])
+  end
+
   it "leaves out what holding gave while the tests cover different days" do
     create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "SPY")
     create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY", benchmark_return_pct: -12)

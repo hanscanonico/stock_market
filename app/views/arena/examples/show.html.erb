@@ -1,6 +1,7 @@
 <% result = @page.result %>
-<% set_seo(title: @page.seo_title, description: "#{@page.lead} #{arena_example_line(result.backtest)}", noindex: false,
+<% set_seo(title: @page.seo_title, description: "#{arena_example_line(result.backtest)} #{@page.lead}", noindex: false,
            canonical: arena_example_url(**@page.example.path_params)) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, @page.name) %>
 
 <div class="container mt-6">
   <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>

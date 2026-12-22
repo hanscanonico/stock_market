@@ -30,6 +30,15 @@ module SeoHelper
     content_tag(:script, json, type: "application/ld+json")
   end
 
+  # The page's parents as { name => url }, then its own name.
+  def breadcrumb_json_ld(parents, current)
+    items = [*parents.map { |name, url| { "name" => name, "item" => url } }, { "name" => current }]
+    json_ld("@context" => "https://schema.org", "@type" => "BreadcrumbList",
+            "itemListElement" => items.each.with_index(1).map do |item, position|
+              { "@type" => "ListItem", "position" => position }.merge(item)
+            end)
+  end
+
   private
 
   def absolute_canonical(canonical)
