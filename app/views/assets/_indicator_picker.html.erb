@@ -6,21 +6,20 @@
     + <%= t("indicator_picker.add_indicator") %>
   </button>
 
-  <dialog class="indicator-picker-dialog"
+  <dialog class="indicator-picker-dialog" aria-labelledby="indicator-picker-title"
           data-indicator-picker-target="dialog"
           data-action="click->indicator-picker#backdropClose">
     <div class="indicator-picker-panel" data-action="click->indicator-picker#stopPropagation">
       <div class="indicator-picker-header">
-        <h3 class="indicator-picker-title"><%= t("indicator_picker.title") %></h3>
+        <h3 class="indicator-picker-title" id="indicator-picker-title"><%= t("indicator_picker.title") %></h3>
         <button type="button" class="indicator-picker-close" data-action="click->indicator-picker#close" aria-label="<%= t("indicator_picker.close") %>">✕</button>
       </div>
 
       <div class="indicator-picker-search">
-        <label for="indicator-picker-search-input" class="visually-hidden"><%= t("indicator_picker.search_placeholder") %></label>
-        <input id="indicator-picker-search-input"
-               type="search"
+        <input type="search"
                class="indicator-picker-search-input"
                placeholder="<%= t("indicator_picker.search_placeholder") %>"
+               aria-label="<%= t("indicator_picker.search_placeholder") %>"
                data-indicator-picker-target="search"
                data-action="input->indicator-picker#filter">
       </div>
