@@ -24,11 +24,11 @@ RSpec.describe Comparisons::ShowPage do
     end
 
     it "refuses the same symbol twice, an unknown one, and anything but a US stock or ETF", :aggregate_failures do
-      [create(:stock, symbol: "AIR.PA", currency: "EUR"), create(:etf, symbol: "CSPX.L", currency: "USD"),
+      [create(:stock, symbol: "AIR.PA", currency: "EUR"), create(:stock, symbol: "EURO", currency: "EUR"), create(:etf, symbol: "CSPX.L", currency: "USD"),
        create(:crypto, symbol: "BTC-USD"), create(:index, symbol: "^GSPC")]
         .each { |asset| seed_closes(asset, from: Date.new(2021, 1, 4), to: Date.new(2026, 12, 21)) }
 
-      [%w[NVDA NVDA], %w[NVDA ZZZZ], %w[NVDA AIR.PA], %w[NVDA CSPX.L], %w[NVDA BTC-USD], %w[NVDA ^GSPC], nil].each do |symbols|
+      [%w[NVDA NVDA], %w[NVDA ZZZZ], %w[NVDA AIR.PA], %w[NVDA EURO], %w[NVDA CSPX.L], %w[NVDA BTC-USD], %w[NVDA ^GSPC], nil].each do |symbols|
         expect { described_class.build(symbols: symbols) }.to raise_error(ActiveRecord::RecordNotFound)
       end
     end
@@ -78,6 +78,20 @@ RSpec.describe Comparisons::ShowPage do
 
     it "says where both columns end and that periods count back from there" do
       expect(note_keys("NVDA", "AMD")).to eq(%i[ends stale])
+    end
+  end
+
+  context "with a hole in one stock's prices" do
+    before do
+      [nvda, amd].each do |asset|
+        seed_closes(asset, from: Date.new(2020, 1, 2), to: Date.new(2026, 11, 16))
+        seed_closes(asset, from: Date.new(2026, 12, 16), to: Date.new(2026, 12, 21))
+      end
+      seed_closes(nvda, from: Date.new(2026, 11, 17), to: Date.new(2026, 12, 15))
+    end
+
+    it "names the days without a shared session" do
+      expect(page("NVDA", "AMD").notes).to eq([[:break, { from: "Nov 16, 2026", to: "Dec 16, 2026" }]])
     end
   end
 

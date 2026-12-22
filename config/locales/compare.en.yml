@@ -13,6 +13,7 @@ en:
       choose: "Choose a stock or ETF"
       submit: "Compare"
       same: "Choose two different stocks or ETFs."
+      never_together: "We have no session with prices for both %{first} and %{second}, so there is nothing to compare."
       popular: "Popular comparisons"
     show:
       seo_title: "%{first} vs %{second}: Returns and Chart Compared"
@@ -25,7 +26,7 @@ en:
       close: "Close"
       year_high: "Below the 52-week high"
       at_high: "At its high"
-      method: "Each period runs from the last close on or before its start day to the close above. Closes are adjusted for splits and dividends, so each return includes dividends reinvested. Three and five years are total returns, not yearly averages."
+      method: "Each period runs from the last session the two have in common on or before its start day, to the close above. Closes are adjusted for splits and dividends, so each return includes dividends reinvested. Three and five years are total returns, not yearly averages."
       chart_heading: "Growth since %{date}"
       past: "These figures describe the past. They are not a forecast, and this page does not say which one to choose."
       other: "Compare two other stocks or ETFs"
@@ -45,5 +46,6 @@ en:
       stale: "%{date}, the last session the two have in common, is more than ten days ago, so every period counts back from that day."
       starts: "Our prices for %{symbol} start on %{date}, so periods that begin earlier show a dash in both columns."
       after_end: "Periods that begin after %{date}, the last session the two have in common, show a dash in both columns."
+      break: "We have no session with prices for both between %{from} and %{to}, so periods that begin between those days show a dash in both columns."
       year_range_short: "Our prices for %{symbol} do not cover the whole 52 weeks to %{date}, so the distance below the 52-week high shows a dash in both columns."
       year_range_low: "%{symbol} closed below one cent in the past year, so the distance below the 52-week high shows a dash in both columns."

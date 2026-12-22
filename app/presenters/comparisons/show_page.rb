@@ -42,6 +42,7 @@ module Comparisons
         ([:stale, { date: session(end_date) }] if figures.stale),
         ([:starts, { symbol: later_start.asset.symbol, date: session(later_start.first_date) }] if gap?(:start)),
         ([:after_end, { date: session(end_date) }] if gap?(:end)),
+        *break_notes,
         year_range_note
       ].compact
     end
@@ -52,6 +53,10 @@ module Comparisons
     def session(date) = I18n.l(date, format: :session)
 
     def gap?(reason) = figures.gaps.include?(reason)
+
+    def break_notes
+      figures.gaps.grep(Range).map { |days| [:break, { from: session(days.begin), to: session(days.end) }] }
+    end
 
     def year_range_note
       side = year_range_gap

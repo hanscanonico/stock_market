@@ -13,6 +13,18 @@ module Comparisons
       @second = second
     end
 
+    def pair
+      Pair.for(first, second) if first && second && first != second
+    end
+
+    # Why the two choices have no page, as an i18n key. A symbol we don't follow is left to the page's 404.
+    def refusal
+      return unless first && second
+      return :same if first == second
+
+      :never_together if pair.assets.size == 2 && !pair.shared_session?
+    end
+
     def popular_pairs
       names = Pair.assets.where(symbol: Pair::POPULAR.flat_map(&:symbols)).to_h { |a| [a.symbol, a.processed_name] }
       Pair::POPULAR.select { |pair| pair.symbols.all? { |symbol| names.key?(symbol) } }

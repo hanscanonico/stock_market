@@ -19,6 +19,12 @@ module Comparisons
     end
 
     def symbols = [first, second]
+    def assets = self.class.assets.where(symbol: symbols)
+
+    def shared_session?
+      Assets::Value.where(asset: assets).group(:date).having("COUNT(*) = 2").exists?
+    end
+
     def slug = symbols.join("-vs-").downcase
     def to_param = slug
     def popular? = Pair::POPULAR.include?(self)

@@ -104,6 +104,16 @@ RSpec.describe "Comparisons" do
       expect(response).to redirect_to("/compare/nvda-vs-amd")
     end
 
+    it "explains why two stocks that never traded at the same time have no page", :aggregate_failures do
+      seed_closes(create(:stock, symbol: "OLD"), from: Date.new(2019, 1, 2), to: Date.new(2019, 12, 30))
+
+      get "/compare", params: { first: "OLD", second: "NVDA" }
+
+      expect(response).to have_http_status(:ok)
+      expect(html.text).to include("We have no session with prices for both OLD and NVDA")
+      expect(html.css("option[selected]").pluck("value")).to eq(%w[OLD NVDA])
+    end
+
     it "asks again for the same stock twice", :aggregate_failures do
       get "/compare", params: { first: "AMD", second: "AMD" }
 

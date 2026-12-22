@@ -79,8 +79,8 @@ RSpec.describe Comparisons::FiguresService do
 
   context "with a stock that stopped trading" do
     before do
-      seed_closes(etf, from: Date.new(2019, 1, 2), to: Date.new(2026, 12, 21))
-      seed_closes(stock, from: Date.new(2019, 1, 2), to: Date.new(2026, 3, 23))
+      [stock, etf].each { |asset| seed_closes(asset, from: Date.new(2019, 1, 2), to: Date.new(2026, 3, 23)) }
+      seed_closes(etf, from: Date.new(2026, 3, 24), to: Date.new(2026, 12, 21))
     end
 
     it "counts every period back from its last session", :aggregate_failures do
@@ -114,6 +114,49 @@ RSpec.describe Comparisons::FiguresService do
 
     it "names the one that leaves the 52-week distance blank" do
       expect(figures(etf, stock).year_range_gap).to have_attributes(asset: stock, year_range: :short)
+    end
+  end
+
+  context "with a stock whose prices have a hole of five weeks" do
+    before do
+      [stock, etf].each { |asset| seed_closes(asset, from: Date.new(2019, 1, 2), to: Date.new(2026, 7, 17)) }
+      seed_closes(etf, from: Date.new(2026, 7, 20), to: Date.new(2026, 12, 21), start: 300.0)
+      seed_asset_values(stock, [Date.new(2026, 8, 21)]) { { close: 150.0 } }
+    end
+
+    let(:result) { figures(stock, etf) }
+
+    it "dashes both columns for the periods that begin in the hole", :aggregate_failures do
+      hole = Date.new(2026, 7, 17)..Date.new(2026, 8, 21)
+
+      expect(result.windows.first(2)).to all(have_attributes(changes: [nil, nil], gap: hole))
+      expect(result.gaps).to eq([hole])
+    end
+
+    it "measures both columns of the other periods between the same two sessions" do
+      start = Date.new(2026, 5, 22)
+      expected = [stock, etf].map do |asset|
+        from, to = [start, result.end_date].map { |date| asset.asset_values.find_by(date: date).close }
+        ((to - from) / from) * 100
+      end
+
+      expect(changes(result, "3M").zip(expected)).to all(satisfy { |change, value| (change - value).abs < 1e-9 })
+    end
+  end
+
+  context "with a last session that only one of the two has" do
+    before do
+      [stock, etf].each { |asset| seed_closes(asset, from: Date.new(2019, 1, 2), to: Date.new(2026, 7, 17)) }
+      seed_asset_values(stock, [Date.new(2026, 8, 10)]) { { close: 200.0 } }
+      seed_asset_values(etf, [Date.new(2026, 8, 21)]) { { close: 300.0 } }
+    end
+
+    it "ends both columns at the last session they share", :aggregate_failures do
+      result = figures(stock, etf)
+
+      expect(result.end_date).to eq(Date.new(2026, 7, 17))
+      expect(result.sides.map(&:close)).to eq([stock, etf].map { |asset| asset.asset_values.find_by(date: result.end_date).close })
+      expect(result.sides.map { |side| side.year_range.high }).to eq(result.sides.map(&:close))
     end
   end
 
