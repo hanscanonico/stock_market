@@ -18,6 +18,8 @@ module StockMarket
     config.i18n.default_locale = :en
     config.i18n.available_locales = [:en, :fr]
 
+    config.exceptions_app = ->(env) { ErrorPages.call(env) }
+
     config.action_mailer.deliver_later_queue_name = :notifications
 
     # A human needs a few seconds to fill email + two passwords; scripted signups post instantly.

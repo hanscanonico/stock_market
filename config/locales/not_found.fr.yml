@@ -1,0 +1,7 @@
+fr:
+  not_found:
+    title: "Cette page n'existe pas"
+    description: "L'adresse contient peut-être une erreur, ou la page a été déplacée. Cherchez une action, un indice ou un fonds, ou partez d'une des pages ci-dessous."
+    unknown_symbol: "Aucune page pour « %{symbol} »"
+    suggestions: "Vous cherchiez peut-être :"
+    elsewhere: "Autres points de départ"

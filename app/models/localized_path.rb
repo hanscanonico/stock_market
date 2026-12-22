@@ -12,6 +12,10 @@ module LocalizedPath
     request.route_uri_pattern.to_s.include?(":locale)")
   end
 
+  def self.locale(path)
+    path.match?(PREFIX) ? :fr : I18n.default_locale
+  end
+
   def self.for(path, locale)
     english_path = path.sub(PREFIX, "").presence || "/"
     return english_path if locale.to_sym == I18n.default_locale

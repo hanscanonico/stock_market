@@ -1,0 +1,34 @@
+<% set_seo(title: t("not_found.title"), description: t("not_found.description"), noindex: true) %>
+<% provide(:alternate_locale_path, LocalizedPath.for(@page.path, alternate_locale)) %>
+
+<div class="container-narrow mt-6 mb-6">
+  <h1 class="text-3xl font-bold break-words"><%= @page.symbol ? t("not_found.unknown_symbol", symbol: @page.symbol) : t("not_found.title") %></h1>
+  <p class="text-secondary mt-2"><%= t("not_found.description") %></p>
+
+  <% if @page.suggestions.any? %>
+    <h2 class="text-xl font-semibold mt-6 mb-3"><%= t("not_found.suggestions") %></h2>
+    <ul class="flex flex-col gap-2">
+      <% @page.suggestions.each do |asset| %>
+        <li><%= link_to asset.symbol, instrument_path(asset.symbol) %> <span class="text-sm text-muted"><%= asset.processed_name %></span></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <%= form_with url: instruments_path, method: :get, class: "search-form mt-6" do |f| %>
+    <div class="search-input-group flex flex-wrap gap-3">
+      <%= f.search_field :search, placeholder: t("assets.index.search.placeholder"), class: "form-input search-input",
+                                  aria: { label: t("assets.index.search.placeholder") }, autocomplete: "off" %>
+      <%= f.submit t("assets.index.search.submit"), name: nil, class: "btn btn-primary" %>
+    </div>
+  <% end %>
+
+  <h2 class="text-xl font-semibold mt-6 mb-3"><%= t("not_found.elsewhere") %></h2>
+  <ul class="flex flex-col gap-2">
+    <li><%= link_to t("nav.assets"), instruments_path %></li>
+    <li><%= link_to t("nav.movers"), movers_path %></li>
+    <li><%= link_to t("nav.performers"), performers_path %></li>
+    <li><%= link_to t("nav.markets"), markets_path %></li>
+    <li><%= link_to t("compare.index.title"), comparisons_path %></li>
+    <li><%= link_to t("nav.articles"), articles_path %></li>
+  </ul>
+</div>

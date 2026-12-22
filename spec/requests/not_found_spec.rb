@@ -1,0 +1,115 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "A wrong address" do
+  include_context "with the error pages visitors see"
+
+  def html = response.parsed_body
+
+  it "answers with the site's own page, kept out of search engines", :aggregate_failures do
+    get "/nope"
+
+    expect(response).to have_http_status(:not_found)
+    expect(html.at_css("h1").text).to eq("This page doesn't exist")
+    expect(html.at_css("nav.navbar a[href='/articles']")).to be_present
+    expect(html.at_css("meta[name=robots]")["content"]).to eq("noindex")
+  end
+
+  it "speaks the language of the address", :aggregate_failures do
+    %w[/fr/nope /fr/instruments/ZZZZQ /fr/articles/nope?page=2].each do |path|
+      get path
+
+      expect(response).to have_http_status(:not_found)
+      expect(html.at_css("html")["lang"]).to eq("fr"), path
+      expect(html.at_css(".search-form")["action"]).to eq("/fr/instruments"), path
+    end
+  end
+
+  it "names the symbol and the assets it may have meant", :aggregate_failures do
+    create(:stock, symbol: "AAPL", name: "Apple Inc.")
+
+    get "/instruments/apple"
+
+    expect(html.at_css("h1").text).to eq("No page for “apple”")
+    expect(html.at_css("main a[href='/instruments/AAPL']").text).to eq("AAPL")
+  end
+
+  it "offers the same address in the other language" do
+    get "/fr/instruments/apple"
+
+    expect(html.at_css("footer a[hreflang=en]")["href"]).to eq("/instruments/apple")
+  end
+
+  it "says so without suggestions for a symbol that looks like none", :aggregate_failures do
+    get "/instruments/%3Cscript%3Ealert(1)%3C%2Fscript%3E"
+
+    expect(response).to have_http_status(:not_found)
+    expect(response.body).not_to include("<script>alert", "Did you mean")
+  end
+
+  it "suggests five assets at most, and reads % and _ as plain characters", :aggregate_failures do
+    6.times { |i| create(:stock, symbol: "APP#{i}") }
+
+    get "/instruments/app"
+    expect(html.css("main a").count { |link| link["href"].start_with?("/instruments/APP") }).to eq(5)
+
+    %w[/instruments/%25 /instruments/_].each do |path|
+      get path
+      expect(html.css("main a[href^='/instruments/APP']")).to be_empty, path
+    end
+  end
+
+  it "answers old browsers and the www address in place", :aggregate_failures do
+    allow(Rails.env).to receive(:production?).and_return(true)
+
+    get "http://www.vantage-ledger.com/nope", headers: { "User-Agent" => "Mozilla/5.0 Chrome/90.0.4430.93 Safari/537.36" }
+
+    expect(response).to have_http_status(:not_found)
+    expect(html.at_css("h1").text).to eq("This page doesn't exist")
+  end
+
+  it "leaves scripts to the static answer", :aggregate_failures do
+    allow(Errors::NotFoundPage).to receive(:build).and_call_original
+
+    ["*/*", ""].each { |accept| get "/nope", headers: { "Accept" => accept } }
+
+    expect(response).to have_http_status(:not_found)
+    expect(Errors::NotFoundPage).not_to have_received(:build)
+  end
+
+  it "leaves JSON and files to the static answer", :aggregate_failures do
+    allow(Sentry).to receive(:capture_exception)
+
+    get "/instruments/ZZZZ.json"
+    expect(response).to have_http_status(:not_found)
+    expect(response.parsed_body).to eq("status" => 404, "error" => "Not Found")
+
+    get "/missing.png"
+    expect(response).to have_http_status(:not_found)
+    expect(response.body).to include("The page you were looking for doesn’t exist")
+    expect(Sentry).not_to have_received(:capture_exception)
+  end
+
+  it "falls back to the static page if ours fails, and reports why", :aggregate_failures do
+    allow(Errors::NotFoundPage).to receive(:build).and_raise(ActiveRecord::ConnectionNotEstablished)
+    allow(Sentry).to receive(:capture_exception)
+    allow(Rails.logger).to receive(:error)
+
+    get "/nope"
+
+    expect(response).to have_http_status(:not_found)
+    expect(response.body).to include("The page you were looking for doesn’t exist")
+    expect(Sentry).to have_received(:capture_exception).with(ActiveRecord::ConnectionNotEstablished)
+    expect(Rails.logger).to have_received(:error).with(/ErrorPages: .*ConnectionNotEstablished/)
+  end
+
+  it "leaves the other errors to their static page", :aggregate_failures do
+    allow(Asset).to receive(:order).and_raise(ActionController::BadRequest)
+
+    get "/instruments"
+
+    expect(response).to have_http_status(:bad_request)
+    expect(response.body).not_to include("This page doesn't exist")
+  end
+end
