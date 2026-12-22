@@ -27,7 +27,7 @@ module Assets
     private
 
     def compute(asset)
-      @dates, @closes = contiguous_segments(closes_between(asset, nil, Date.current)).last&.transpose
+      @dates, @closes = closes_since_last_hole(asset).transpose
       records = @dates ? record_indexes : []
       return if records.empty?
 

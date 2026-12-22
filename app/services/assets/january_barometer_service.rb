@@ -30,7 +30,7 @@ module Assets
     private
 
     def compute(asset)
-      bars = contiguous_segments(closes_between(asset, Date.new(@since - 1, 12, 1), Date.current)).last || []
+      bars = closes_since_last_hole(asset, from: Date.new(@since - 1, 12, 1))
       @closes = month_ends(bars)
       @sessions = bars.group_by { |date, _| date.year }
       years = @sessions.keys.filter_map { |year| build_year(year) }

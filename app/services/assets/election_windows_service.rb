@@ -28,7 +28,7 @@ module Assets
     private
 
     def compute(asset)
-      @dates, @closes = contiguous_segments(closes_between(asset, nil, Date.current)).last&.transpose
+      @dates, @closes = closes_since_last_hole(asset).transpose
       return if @dates.nil?
 
       held, coming = @elections.partition { |election| election.first_round < @dates.last }

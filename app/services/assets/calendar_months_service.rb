@@ -31,7 +31,7 @@ module Assets
     private
 
     def compute(asset)
-      bars = contiguous_segments(closes_between(asset, nil, Date.current)).last || []
+      bars = closes_since_last_hole(asset)
       @sessions = bars.group_by { |date, _| date.beginning_of_month }
       @closes = month_ends(bars)
       return if @closes.size <= 12

@@ -54,6 +54,11 @@ module ArticleDataQueries
     closes.merge(official).sort
   end
 
+  # A change measured across missing sessions would pass for a single move.
+  def closes_since_last_hole(asset, from: nil)
+    contiguous_segments(closes_between(asset, from, Date.current)).last || []
+  end
+
   def contiguous_segments(closes)
     closes.slice_when { |(before, _), (after, _)| after - before > DATA_GAP_DAYS }.to_a
   end

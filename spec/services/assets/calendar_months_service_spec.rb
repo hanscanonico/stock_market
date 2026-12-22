@@ -43,6 +43,12 @@ RSpec.describe Assets::CalendarMonthsService do
     expect([12, 1].map { |month| result.months[month].all_years.average.round(1) }).to eq([25.0, -10.0])
   end
 
+  it "starts after the last hole in the history" do
+    closes(month_ends(Date.new(2010, 1, 1), *([50.0] * 14)).merge(month_ends(Date.new(2020, 1, 1), *([100.0] * 15))))
+
+    expect(result.first_month).to eq(Date.new(2020, 2, 1))
+  end
+
   it "has no result without an asset or without a year of finished months", :aggregate_failures do
     expect(result).to be_nil
     closes(month_ends(Date.new(2020, 1, 1), *([100.0] * 13)))

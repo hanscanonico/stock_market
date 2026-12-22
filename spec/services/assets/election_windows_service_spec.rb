@@ -69,6 +69,12 @@ RSpec.describe Assets::ElectionWindowsService do
     expect(result.rows).to be_empty
   end
 
+  it "leaves out an election whose six months before hold a hole in the prices" do
+    seed(Date.new(2022, 5, 2), without: (Date.new(2021, 11, 1)..Date.new(2022, 1, 31)).to_a)
+
+    expect(result.rows).to be_empty
+  end
+
   it "has no result without an asset or without prices", :aggregate_failures do
     expect(result).to be_nil
     asset
