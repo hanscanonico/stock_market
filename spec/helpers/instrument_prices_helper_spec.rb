@@ -31,4 +31,11 @@ RSpec.describe InstrumentPricesHelper do
     expect(helper.signed_change(-0.003, points: true)).to eq("0.00 pt")
     expect(helper.signed_change(0.004)).to eq("0.00%")
   end
+
+  it "signs a percentage and keeps its decimals, zero counting as a rise" do
+    changes = ["1.5", "-0.55", "0", "-0.03"].map { |change| BigDecimal(change) }
+
+    expect(changes.map { |change| helper.signed_percent(change) }).to eq(%w[+1.5% -0.55% +0.0% -0.03%])
+    expect(helper.signed_percent(changes.last.round(1))).to eq("+0.0%")
+  end
 end

@@ -28,6 +28,11 @@ module InstrumentPricesHelper
     points ? t("instrument_prices.points", value: written) : "#{written}%"
   end
 
+  # A fall that rounds to zero stays a negative zero, which prints as "-0.0".
+  def signed_percent(change)
+    "#{'+' if change >= 0}#{change.zero? ? change.abs : change}%"
+  end
+
   def year_range_gap(asset, range)
     return t("instrument_prices.points", value: format("%.2f", range.below_high)) if asset.rate?
 

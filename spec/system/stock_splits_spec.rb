@@ -10,11 +10,11 @@ RSpec.describe "Stock splits" do
     travel_to(Time.zone.local(2026, 12, 19, 12))
   end
 
-  def stock_split(symbol, date, ratio)
+  def stock_split(symbol, date, ratio, price_now: 110)
     stock = create(:stock, symbol: symbol, name: "#{symbol} Inc.")
     create(:stock_value, asset: stock, date: date - 1, close: 100)
     create(:stock_value, asset: stock, date: date, close: 100, stock_splits: ratio)
-    stock.update!(current_price: 110, current_price_date: Date.new(2026, 12, 18))
+    stock.update!(current_price: price_now, current_price_date: Date.new(2026, 12, 18))
   end
 
   context "with splits in two of the three years" do
@@ -49,6 +49,14 @@ RSpec.describe "Stock splits" do
       expect(page).to have_css("h1", text: "Divisions d'actions (stock splits), de 2024 à 2026")
         .and have_css("tbody tr", text: /15 janv\..*AMCR.*1 pour 5 \(regroupement\)/m)
     end
+  end
+
+  it "gives a change that rounds to zero no minus sign", :aggregate_failures do
+    stock_split("FLAT", Date.new(2026, 6, 12), 10, price_now: 100)
+    stock_split("DOWN", Date.new(2026, 5, 12), 10, price_now: 99.97)
+    visit stock_splits_path
+
+    expect(all("td.asset-table-change").map { |cell| cell.text.squish }).to eq(["▲ +0.0%", "▲ +0.0%"])
   end
 
   it "says so before the first prices" do
