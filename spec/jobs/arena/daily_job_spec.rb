@@ -80,7 +80,7 @@ RSpec.describe Arena::DailyJob do
   end
 
   context "when an agent joined the round late" do
-    let(:monday) { Date.current.beginning_of_week }
+    let(:monday) { (Date.current - 1).beginning_of_week }
 
     it "ranks it with the agents that played the whole round" do
       stock_with_history("SPY", [100, 100, 100, 100], monday - 3)
