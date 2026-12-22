@@ -4,6 +4,10 @@
   </td>
   <td class="asset-table-symbol">
     <%= link_to asset.symbol, instrument_path(asset.symbol), class: "row-link", data: { turbo_frame: "_top" } %>
+    <span class="asset-table-phone-details">
+      <span class="asset-table-name"><%= asset.processed_name %></span>
+      <span class="asset-table-phone-category"><%= category_display_name(asset.category) %></span>
+    </span>
   </td>
   <td class="asset-table-name"><%= asset.processed_name %></td>
   <td class="asset-table-category">

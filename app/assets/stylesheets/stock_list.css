@@ -6,14 +6,60 @@
   white-space: nowrap;
 }
 
+.asset-table-phone-details {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .instrument-list .asset-table-symbol {
+    overflow-wrap: anywhere;
+  }
+
+  .instrument-list .asset-table-change {
+    white-space: nowrap;
+  }
+
+  .instrument-list :is(td.asset-table-name, .asset-table-name-header, .asset-table-category),
+  .instrument-list .assets-table:not(:has(.watchlist-toggle)) :is(.asset-table-watchlist, .asset-table-watchlist-header) {
+    display: none;
+  }
+
+  .asset-table-phone-details,
+  .asset-table-phone-details > * {
+    display: block;
+  }
+
+  .asset-table-phone-details .asset-table-name {
+    font-size: var(--font-size-sm);
+  }
+
+  .asset-table-phone-category {
+    font-size: var(--font-size-xs);
+    color: var(--ink-faint);
+  }
+}
+
 @media (max-width: 480px) {
-  .stock-list .assets-table th,
-  .stock-list .assets-table td {
+  :is(.stock-list, .instrument-list) .assets-table th,
+  :is(.stock-list, .instrument-list) .assets-table td {
     padding-inline: var(--space-2) 0;
   }
 
-  .stock-list .assets-table :is(th, td):last-child,
-  .stock-list .asset-table-change span {
+  :is(.stock-list, .instrument-list) .assets-table :is(th, td):last-child,
+  :is(.stock-list, .instrument-list) .asset-table-change span {
     padding-inline: var(--space-2);
+  }
+
+  .instrument-list .assets-table :is(.asset-table-watchlist, .asset-table-watchlist-header) {
+    width: auto;
+    padding-inline: 0;
+  }
+
+  .instrument-list .assets-table th {
+    letter-spacing: normal;
+  }
+
+  .instrument-list .asset-table-change span {
+    padding-inline: var(--space-1);
   }
 }
