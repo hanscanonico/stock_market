@@ -28,7 +28,7 @@ module Articles
     def compute(asset)
       bars = closes_since_last_hole(asset)
       ends = month_ends(bars)
-      years = bars.group_by { |date, _| date.year }.select { |year, closes| whole?(year, closes, ends) }
+      years = last_run(bars.group_by { |date, _| date.year }.select { |year, closes| whole?(year, closes, ends) })
       return if years.empty?
 
       last_close = ends[Date.new(years.keys.last, 12)]
@@ -37,14 +37,19 @@ module Articles
     end
 
     def whole?(year, closes, ends)
-      closes.first.first.yday <= START_TOLERANCE_DAYS && ends.key?(Date.new(year, 12))
+      closes.first.first.yday <= START_TOLERANCE_DAYS && closes.uniq { |date, _| date.month }.size == 12 &&
+        ends.key?(Date.new(year, 12))
+    end
+
+    def last_run(years)
+      years.to_a.slice_when { |(year, _), (following, _)| following > year + 1 }.to_a.last.to_h
     end
 
     def shares(years)
       years.map { |closes| shares_of_year(closes) }.reduce { |total, year| total.merge(year) { |_, a, b| a + b } }
     end
 
-    # From the best moment to the worst one. Nobody knows the first and the last of them before the year ends.
+    # From the best moment to the worst one.
     def shares_of_year(closes)
       lowest, highest = closes.map(&:last).minmax
       month_starts = closes.uniq { |date, _| date.month }.map(&:last)

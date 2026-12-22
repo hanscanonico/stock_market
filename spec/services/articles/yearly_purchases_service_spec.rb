@@ -42,6 +42,18 @@ RSpec.describe Articles::YearlyPurchasesService do
     expect(result).to have_attributes(first_year: 2023, last_year: 2023)
   end
 
+  { "its last days" => Date.new(2022, 12, 5)..Date.new(2022, 12, 31),
+    "its first days" => Date.new(2022, 1, 1)..Date.new(2022, 1, 15),
+    "a whole month" => Date.new(2022, 2, 1)..Date.new(2022, 2, 28) }.each do |part, dates|
+    it "pays in only the years after one that lacks #{part}", :aggregate_failures do
+      seed_asset_values(index, Date.new(2020, 1, 1)..Date.new(2024, 1, 2)) { |_date, _i| { close: 100 } }
+      index.asset_values.where(date: dates).delete_all
+
+      expect(result).to have_attributes(first_year: 2023, last_year: 2023, paid: 1_200)
+      expect(result.values.values).to all(be_within(0.001).of(1_200))
+    end
+  end
+
   it "waits for a later close before it counts a year as full" do
     seed(Date.new(2022, 1, 1), Date.new(2023, 12, 31))
 
