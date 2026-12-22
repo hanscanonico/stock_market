@@ -77,5 +77,31 @@ RSpec.describe "Rack::Attack throttling" do
 
       expect(response).to have_http_status(:ok)
     end
+
+    context "with the French page" do
+      it "returns 429 after exceeding IP-based limit" do
+        11.times do
+          get "/fr/investment_simulations", params: simulation_params
+        end
+
+        expect(response).to have_http_status(:too_many_requests)
+      end
+
+      it "shares one count with the English page" do
+        5.times { get "/investment_simulations", params: simulation_params }
+        5.times { get "/fr/investment_simulations", params: simulation_params }
+        get "/fr/investment_simulations", params: simulation_params
+
+        expect(response).to have_http_status(:too_many_requests)
+      end
+
+      it "does not throttle plain page views without simulation params" do
+        11.times do
+          get "/fr/investment_simulations"
+        end
+
+        expect(response).to have_http_status(:ok)
+      end
+    end
   end
 end
