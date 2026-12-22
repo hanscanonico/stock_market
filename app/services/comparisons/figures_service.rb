@@ -12,7 +12,7 @@ module Comparisons
     Side = Data.define(:asset, :close, :first_date, :last_date, :year_range)
     # +gap+ says why both changes are nil: :start, :end, or the range of days without a shared session.
     Window = Data.define(:label, :changes, :gap)
-    Result = Data.define(:end_date, :stale, :later_start, :sides, :windows, :year_range_gap, :chart_data) do
+    Result = Data.define(:end_date, :stale, :later_start, :sides, :windows, :year_range_gaps, :chart_data) do
       def gaps = windows.filter_map(&:gap).uniq
     end
 
@@ -25,7 +25,7 @@ module Comparisons
       return if shared_dates.empty?
 
       Result.new(end_date: end_date, stale: stale?, later_start: sides.max_by(&:first_date), sides: sides,
-                 windows: windows, year_range_gap: year_range_gap, chart_data: chart_data)
+                 windows: windows, year_range_gaps: year_range_gaps, chart_data: chart_data)
     end
 
     private
@@ -85,8 +85,8 @@ module Comparisons
       Assets::YearRange.new(low: closes.min, high: closes.max, close: closes.last)
     end
 
-    def year_range_gap
-      sides.find { |side| side.year_range.is_a?(Symbol) }
+    def year_range_gaps
+      sides.select { |side| side.year_range.is_a?(Symbol) }
     end
 
     def chart_data

@@ -105,4 +105,33 @@ RSpec.describe Comparisons::ShowPage do
       expect(note_keys("NVDA", "AMD")).to eq(%i[after_end])
     end
   end
+
+  context "with a shared session exactly a week old" do
+    before { [nvda, amd].each { |asset| seed_closes(asset, from: Date.new(2020, 1, 2), to: Date.new(2026, 12, 15)) } }
+
+    it "says that the week beginning that day is blank" do
+      expect(page("NVDA", "AMD").notes).to eq([[:after_end, { date: "Dec 15, 2026" }]])
+    end
+  end
+
+  context "with two stocks that are both younger than a year" do
+    before { [nvda, amd].each { |asset| seed_closes(asset, from: Date.new(2026, 3, 2), to: Date.new(2026, 12, 21)) } }
+
+    it "names both as the reason for the blank 52-week distance" do
+      expect(page("NVDA", "AMD").notes.last(2)).to eq(
+        %w[NVDA AMD].map { |symbol| [:year_range_short, { symbol: symbol, date: "Dec 21, 2026" }] }
+      )
+    end
+  end
+
+  context "with two stocks that never traded on the same day" do
+    before do
+      seed_closes(nvda, from: Date.new(2020, 1, 2), to: Date.new(2021, 1, 4))
+      seed_closes(amd, from: Date.new(2022, 1, 3), to: Date.new(2026, 12, 21))
+    end
+
+    it "has no page" do
+      expect { page("NVDA", "AMD") }.to raise_error(ActiveRecord::RecordNotFound)
+    end
+  end
 end

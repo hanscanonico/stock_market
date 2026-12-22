@@ -113,7 +113,7 @@ RSpec.describe Comparisons::FiguresService do
     end
 
     it "names the one that leaves the 52-week distance blank" do
-      expect(figures(etf, stock).year_range_gap).to have_attributes(asset: stock, year_range: :short)
+      expect(figures(etf, stock).year_range_gaps).to contain_exactly(have_attributes(asset: stock, year_range: :short))
     end
   end
 

@@ -36,7 +36,7 @@
         <tr>
           <th scope="row"><%= t("compare.show.year_high") %></th>
           <% @page.sides.each do |side| %>
-            <td><%= comparison_below_high(@page.year_range_gap ? nil : side.year_range) %></td>
+            <td><%= comparison_below_high(@page.year_range_gaps.any? ? nil : side.year_range) %></td>
           <% end %>
         </tr>
       </tbody>

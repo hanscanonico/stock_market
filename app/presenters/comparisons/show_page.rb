@@ -5,7 +5,7 @@ module Comparisons
     attr_reader :pair, :assets, :figures
 
     delegate :popular?, to: :pair
-    delegate :end_date, :sides, :windows, :year_range_gap, :chart_data, to: :figures
+    delegate :end_date, :sides, :windows, :year_range_gaps, :chart_data, to: :figures
 
     def self.build(symbols:)
       by_symbol = Pair.assets.where(symbol: symbols).index_by(&:symbol)
@@ -43,7 +43,7 @@ module Comparisons
         ([:starts, { symbol: later_start.asset.symbol, date: session(later_start.first_date) }] if gap?(:start)),
         ([:after_end, { date: session(end_date) }] if gap?(:end)),
         *break_notes,
-        year_range_note
+        *year_range_notes
       ].compact
     end
 
@@ -58,9 +58,10 @@ module Comparisons
       figures.gaps.grep(Range).map { |days| [:break, { from: session(days.begin), to: session(days.end) }] }
     end
 
-    def year_range_note
-      side = year_range_gap
-      [:"year_range_#{side.year_range}", { symbol: side.asset.symbol, date: session(end_date) }] if side
+    def year_range_notes
+      year_range_gaps.map do |side|
+        [:"year_range_#{side.year_range}", { symbol: side.asset.symbol, date: session(end_date) }]
+      end
     end
   end
 end
