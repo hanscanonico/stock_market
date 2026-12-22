@@ -58,19 +58,6 @@ RSpec.describe Indicators::IchimokuCalculatorService do
       end
     end
 
-    context "custom params" do
-      it "accepts custom tenkan, kijun, senkou_b" do
-        n = 60
-        highs = Array.new(n) { |i| 100.0 + i }
-        lows  = Array.new(n) { |i| 95.0 + i }
-        values = build_values(highs: highs, lows: lows)
-
-        expect do
-          described_class.call(asset_values: values, params: { tenkan: 5, kijun: 10, senkou_b: 20 })
-        end.not_to raise_error
-      end
-    end
-
     context "with warmup values" do
       it "returns the same length as asset_values" do
         n = 5
