@@ -57,6 +57,8 @@ module Sitemaps
         add_localized_urls(builder, "/best-performing-stocks/#{year}", priority: "0.7", changefreq: "daily",
                                                                        lastmod: lastmod)
       end
+      add_localized_urls(builder, "/cac-40-stocks", priority: "0.8", changefreq: "daily",
+                                                    lastmod: Cac40Stocks::IndexPage.build.session_date)
     end
 
     def add_markets(builder)

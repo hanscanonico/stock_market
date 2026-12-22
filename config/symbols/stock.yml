@@ -20,6 +20,9 @@ ABNB:
 ABT:
   name: Abbott Laboratories
   currency: USD
+AC.PA:
+  name: Accor S.A.
+  currency: EUR
 ACA.PA:
   name: Crédit Agricole S.A.
   currency: EUR
@@ -269,6 +272,9 @@ BRO:
 BSX:
   name: Boston Scientific Corporation
   currency: USD
+BVI.PA:
+  name: Bureau Veritas S.A.
+  currency: EUR
 BWA:
   name: BorgWarner Inc.
   currency: USD
@@ -431,6 +437,9 @@ CRM:
 CRWD:
   name: CrowdStrike Holdings Inc.
   currency: USD
+CS.PA:
+  name: AXA S.A.
+  currency: EUR
 CSCO:
   name: Cisco Systems Inc.
   currency: USD
@@ -533,6 +542,9 @@ DPZ:
 DRI:
   name: Darden Restaurants Inc.
   currency: USD
+DSY.PA:
+  name: Dassault Systèmes SE
+  currency: EUR
 DT:
   name: Dynatrace Inc.
   currency: USD
@@ -599,6 +611,9 @@ ENGI.PA:
 ENPH:
   name: Enphase Energy Inc.
   currency: USD
+ENX.PA:
+  name: Euronext N.V.
+  currency: EUR
 EOG:
   name: EOG Resources Inc.
   currency: USD
@@ -614,6 +629,9 @@ EQIX:
 EQT:
   name: EQT Corporation
   currency: USD
+ERF.PA:
+  name: Eurofins Scientific SE
+  currency: EUR
 ERIE:
   name: Erie Indemnity Company
   currency: USD
@@ -680,6 +698,9 @@ FERG:
 FFIV:
   name: F5 Inc.
   currency: USD
+FGR.PA:
+  name: Eiffage S.A.
+  currency: EUR
 FICO:
   name: Fair Isaac Corporation
   currency: USD
@@ -854,6 +875,9 @@ HLT:
 HMC:
   name: Honda Motor Co. Ltd.
   currency: USD
+HO.PA:
+  name: Thales S.A.
+  currency: EUR
 HON:
   name: Honeywell International Inc.
   currency: USD
@@ -1640,9 +1664,15 @@ SRE:
 STE:
   name: Steris plc
   currency: USD
+STLAP.PA:
+  name: Stellantis N.V.
+  currency: EUR
 STLD:
   name: Steel Dynamics Inc.
   currency: USD
+STMPA.PA:
+  name: STMicroelectronics N.V.
+  currency: EUR
 STT:
   name: State Street Corporation
   currency: USD
@@ -1769,6 +1799,9 @@ TT:
 TTD:
   name: The Trade Desk Inc.
   currency: USD
+TTE.PA:
+  name: TotalEnergies SE
+  currency: EUR
 TTWO:
   name: Take-Two Interactive Software Inc.
   currency: USD
@@ -1814,6 +1847,9 @@ UPS:
 URI:
   name: United Rentals Inc.
   currency: USD
+URW.PA:
+  name: Unibail-Rodamco-Westfield SE
+  currency: EUR
 USB:
   name: U.S. Bancorp
   currency: USD

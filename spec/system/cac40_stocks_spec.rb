@@ -1,0 +1,76 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "CAC 40 stocks" do
+  include ActiveSupport::Testing::TimeHelpers
+
+  before do
+    travel_to(Time.zone.local(2026, 12, 20, 12))
+    stock_with("OR.PA", "L'Oréal S.A.", 2016 => 40, 2021 => 80, 2025 => 100)
+    stock_with("RNO.PA", "Renault S.A.", 2016 => 200, 2021 => 50, 2025 => 160)
+    stock_with("STLAP.PA", "Stellantis N.V.", 2025 => 125)
+  end
+
+  def stock_with(symbol, name, closes)
+    stock = create(:stock, symbol: symbol, name: name, currency: "EUR")
+    closes.each { |year, close| create(:stock_value, asset: stock, date: Date.new(year, 12, 16), close: close) }
+    create(:stock_value, asset: stock, date: Date.new(2025, 12, 31), close: closes.fetch(2025))
+    create(:stock_value, asset: stock, date: Date.new(2026, 12, 18), close: 120)
+  end
+
+  def table_rows = all("tbody tr").map { |row| row.text.squish }
+
+  context "without JavaScript" do
+    before { driven_by(:rack_test) }
+
+    it "opens from the footer, ranked since the start of the year", :aggregate_failures do
+      visit root_path
+      within("footer") { click_link "CAC 40 stocks" }
+
+      expect(page).to have_css("h1", text: "CAC 40 stocks in 2026, and over 1, 5 and 10 years")
+      expect(page).to have_text("At the close of Dec 18, 2026.").and have_text("1 of 3 stocks has risen. Median return: −4.0%.")
+      expect(page).to have_text("37 stocks are missing from the table, for lack of recent prices.")
+      expect(table_rows).to eq(["L'Oréal S.A. €120.00 +20.0% +20.0% +50% +200%",
+                                "Stellantis N.V. €120.00 −4.0% −4.0% — —",
+                                "Renault S.A. €120.00 −25.0% −25.0% +140% −40%"])
+    end
+
+    it "ranks over another period, with the stocks it can't measure last", :aggregate_failures do
+      visit cac40_stocks_path
+      click_link "5 years"
+
+      expect(page).to have_css("th[aria-sort=descending]", text: "5 years", count: 1).and have_css("th[aria-sort]", count: 1)
+      expect(page).to have_text("In five years, 2 of 2 stocks have risen. Median return: +95.0%.")
+      expect(table_rows.map { |row| row[/^\S+/] }).to eq(%w[Renault L'Oréal Stellantis])
+    end
+
+    it "reads in French and leads to a stock and to the guide", :aggregate_failures do
+      visit "/fr/cac-40-stocks"
+
+      expect(page).to have_css("tbody tr", text: /L'Oréal S\.A\.\s+120,00.€\s+\+20,0.%/)
+      expect(page).to have_link("L'histoire du CAC 40 : rendements, krachs et poids des dividendes", href: "/fr/articles/performance-cac-40-historique")
+      expect(page).to have_link("Renault S.A.", href: "/fr/instruments/RNO.PA")
+    end
+
+    it "ranks by the year for a period it doesn't know" do
+      visit cac40_stocks_path(period: "forever")
+
+      expect(page).to have_css("th[aria-sort=descending]", text: "2026")
+    end
+  end
+
+  context "on a screen 320 px wide", :js do
+    # Selenium reuses one browser across examples, so the viewport must not leak.
+    after { clear_emulated_width }
+
+    it "shows every figure without scrolling sideways", :aggregate_failures do
+      emulate_width(320)
+      visit "/fr/cac-40-stocks"
+
+      expect(page).to have_css("tbody .asset-table-price", text: /120,00.€/, count: 3)
+      expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
+      expect(page.evaluate_script("(e => e.scrollWidth - e.clientWidth)(document.querySelector('.group-returns'))")).to eq(0)
+    end
+  end
+end
