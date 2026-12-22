@@ -64,12 +64,6 @@ RSpec.describe "Indicator pane reorder", :js do
 
   def saved_positions = user.chart_preferences.sole.reload.enabled_indicators.to_h { |e| [e["kind"], e["position"]] }
 
-  def eventually(matcher)
-    page.document.synchronize { matcher.clone.matches?(yield) || raise(Capybara::ExpectationNotMet) }
-  rescue Capybara::ExpectationNotMet
-    expect(yield).to matcher
-  end
-
   def visit_with_panes(*kinds)
     visit instrument_path(stock.symbol)
     eventually(all(be_present)) { kinds.map { |kind| pane_lines(kind) } }
