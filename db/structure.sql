@@ -150,6 +150,9 @@ CREATE TABLE public.arena_backtests (
     late_starts jsonb DEFAULT '[]'::jsonb NOT NULL,
     benchmark_return_pct numeric,
     example_key character varying,
+    example_symbol character varying,
+    max_drawdown_pct numeric,
+    benchmark_max_drawdown_pct numeric,
     CONSTRAINT arena_backtests_owned_or_example CHECK (((user_id IS NOT NULL) OR (example_key IS NOT NULL)))
 );
 
@@ -1914,10 +1917,10 @@ CREATE UNIQUE INDEX index_arena_backtest_rounds_on_arena_backtest_id_and_positio
 
 
 --
--- Name: index_arena_backtests_on_example_key; Type: INDEX; Schema: public; Owner: -
+-- Name: index_arena_backtests_on_example_key_and_example_symbol; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE UNIQUE INDEX index_arena_backtests_on_example_key ON public.arena_backtests USING btree (example_key);
+CREATE UNIQUE INDEX index_arena_backtests_on_example_key_and_example_symbol ON public.arena_backtests USING btree (example_key, example_symbol) NULLS NOT DISTINCT WHERE (example_key IS NOT NULL);
 
 
 --
@@ -2513,6 +2516,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261222190000'),
 ('20261222180000'),
 ('20261222150000'),
 ('20261222140001'),

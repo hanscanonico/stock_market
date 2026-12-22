@@ -7,9 +7,9 @@ module Arena
     queue_with_priority 10
     limits_concurrency key: "arena_backtests", group: "Arena::BacktestJob", duration: 2.hours
 
-    def perform(key)
-      template = RuleTemplate.find(key)
-      ExampleBacktestService.call(template: template) if template && ExampleBacktestService.due?(template)
+    def perform(key, symbol = nil)
+      example = Example.find(key, symbol)
+      ExampleBacktestService.call(example: example) if example&.due?
     end
   end
 end

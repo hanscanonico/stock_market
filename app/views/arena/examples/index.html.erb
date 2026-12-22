@@ -35,5 +35,7 @@
     </div>
   <% end %>
 
+  <%= render "arena/examples/matrix", singles: @page.singles if @page.singles.any? %>
+
   <%= render "arena/offer" %>
 </div>

@@ -1,0 +1,53 @@
+# frozen_string_literal: true
+
+module Arena
+  # One test everyone can read: a ready-made strategy on its own list, or on the single asset +symbol+.
+  class Example
+    ASSETS = %w[SPY QQQ GLD TLT BTC-USD AAPL MSFT NVDA].freeze
+    REFRESH_AFTER = 6.days # the job runs daily, so each result is renewed once a week
+
+    attr_reader :template, :symbol
+
+    # The lists come first: they are what the overview opens on.
+    def self.all
+      [nil, *ASSETS].flat_map { |symbol| RuleTemplate.all.map { |template| new(template: template, symbol: symbol) } }
+    end
+
+    def self.find(key, symbol = nil)
+      all.find { |example| example.template.key == key && example.symbol == symbol }
+    end
+
+    def initialize(template:, symbol: nil)
+      @template = template
+      @symbol = symbol
+    end
+
+    def name
+      symbol ? I18n.t("arena.examples.single.name", name: template.name, asset: asset_in_text) : template.name
+    end
+
+    def asset_in_text = I18n.t("arena.examples.assets.#{symbol.downcase}.in_text")
+
+    def path_params
+      { slug: template.slug, asset: symbol&.downcase }
+    end
+
+    def config
+      symbol ? template.config.merge("symbols" => [symbol]) : template.config
+    end
+
+    def result
+      Backtest.status_succeeded.find_by(key)
+    end
+
+    def key
+      { example_key: template.key, example_symbol: symbol }
+    end
+
+    def due?
+      stored = Backtest.status_succeeded.without_series.find_by(key)
+      stored.nil? || stored.finished_at < REFRESH_AFTER.ago ||
+        stored.config != StrategyRegistry.config_for("custom_rules", config)
+    end
+  end
+end

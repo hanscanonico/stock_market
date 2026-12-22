@@ -3,10 +3,14 @@
 require "rails_helper"
 
 RSpec.describe "Arena::Examples" do
-  before { create(:arena_backtest, :example, example_key: "golden_cross") }
+  before do
+    create(:arena_backtest, :example, example_key: "golden_cross")
+    create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "BTC-USD")
+  end
 
   it "is open to search engines, with one address per language", :aggregate_failures do
-    ["/alpha-arena/examples/golden-cross", "/fr/alpha-arena/examples/golden-cross"].each do |path|
+    english = %w[/alpha-arena/examples/golden-cross /alpha-arena/examples/golden-cross/btc-usd]
+    [*english, *english.map { |path| "/fr#{path}" }].each do |path|
       get path
 
       expect(response).to have_http_status(:ok)
@@ -17,8 +21,8 @@ RSpec.describe "Arena::Examples" do
   end
 
   it "answers 404 for an unknown strategy and for one without a result", :aggregate_failures do
-    ["/alpha-arena/examples/moon-shot", "/alpha-arena/examples/breakout", "/alpha-arena/examples/golden_cross"].each do |path|
-      get path
+    %w[moon-shot breakout golden_cross golden-cross/spy golden-cross/BTC-USD golden-cross/tsla].each do |path|
+      get "/alpha-arena/examples/#{path}"
 
       expect(response).to have_http_status(:not_found)
     end
@@ -27,10 +31,10 @@ RSpec.describe "Arena::Examples" do
   it "is in the sitemap with the last day of its prices, unlike a strategy without a result", :aggregate_failures do
     get "/sitemap.xml"
 
-    entry = Nokogiri::XML(response.body).remove_namespaces!.xpath("//url").find do |url|
-      url.at("loc").text.end_with?("/alpha-arena/examples/golden-cross")
+    entries = Nokogiri::XML(response.body).remove_namespaces!.xpath("//url").select do |url|
+      url.at("loc").text.end_with?("/alpha-arena/examples/golden-cross", "/alpha-arena/examples/golden-cross/btc-usd")
     end
-    expect(entry.at("lastmod").text).to eq("2025-04-30")
+    expect(entries.map { |entry| entry.at("lastmod").text }.tally).to eq("2025-04-30" => 4)
     expect(response.body).not_to include("/alpha-arena/examples/breakout")
   end
 end

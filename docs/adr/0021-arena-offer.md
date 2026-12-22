@@ -16,7 +16,8 @@ even to look at the form. Nothing brought a user back after their agent was crea
   filled in.
 - **The ready-made strategies show their results to everyone.** `Arena::ExampleBacktestsJob` runs each one
   over the last ten years, once a week, and `/alpha-arena/examples` compares them with simply holding.
-  Most lose, and the page says so. An example is a backtest without an owner (`example_key`), renewed in
+  Most lose, and the page says so. Each strategy also runs on eight well-known assets, one at a time
+  (`Arena::Example`, `example_symbol`), each with its own page. An example is a backtest without an owner (`example_key`), renewed in
   place so its address never changes.
 - **The free plan runs one live agent and three backtests a day; Pro runs ten and twenty.** Users'
   own rules are open to both plans. The numbers live in `Entitlement` (ADR 0014).

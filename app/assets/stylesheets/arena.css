@@ -282,3 +282,30 @@
     height: 260px;
   }
 }
+
+.arena-singles tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--paper-soft);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.arena-singles .arena-benchmark-row th {
+  background: inherit;
+}
+
+.arena-singles td a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.arena-singles .arena-beat-holding {
+  color: var(--positive);
+  font-weight: var(--font-weight-bold);
+}

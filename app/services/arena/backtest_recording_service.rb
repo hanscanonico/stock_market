@@ -39,7 +39,8 @@ module Arena
       symbol = Benchmark.symbol_for(@backtest.agent)
       series = Benchmark.series(@run.equity.map(&:first), symbol: symbol)
       { benchmark_symbol: symbol, benchmark: series_json(series),
-        benchmark_return_pct: Backtest.return_pct(series.last&.last) }
+        benchmark_return_pct: Backtest.return_pct(series.last&.last),
+        benchmark_max_drawdown_pct: EquityCurve.max_drawdown_pct(series) }
     end
 
     def even_split_summary
@@ -56,7 +57,7 @@ module Arena
       equity = @run.equity
       final_value = equity.last&.last
       { equity: series_json(equity), final_value: final_value&.round(2),
-        total_return_pct: Backtest.return_pct(final_value) }
+        total_return_pct: Backtest.return_pct(final_value), max_drawdown_pct: EquityCurve.max_drawdown_pct(equity) }
     end
 
     def round_summary

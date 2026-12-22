@@ -19,7 +19,7 @@ Rails.application.routes.draw do
     post "alpha-arena/backtests",    to: "arena/backtests#create", as: :run_arena_backtest
     get "alpha-arena/assets",         to: "arena/assets#index", as: :arena_assets
     get "alpha-arena/examples",       to: "arena/examples#index", as: :arena_examples
-    get "alpha-arena/examples/:slug", to: "arena/examples#show",  as: :arena_example
+    get "alpha-arena/examples/:slug(/:asset)", to: "arena/examples#show", as: :arena_example
   end
   namespace :arena, path: "alpha-arena" do
     resources :agents, only: %i[index new create update destroy]
