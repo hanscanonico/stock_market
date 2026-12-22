@@ -32,7 +32,7 @@ module Assets
     private
 
     def compute(asset)
-      bars = contiguous_segments(closes_between(asset, @from, Date.current)).last || []
+      bars = closes_since_last_hole(asset, from: @from)
       return if bars.size < 2
 
       Result.new(first_date: bars.first.first, last_date: bars.last.first,

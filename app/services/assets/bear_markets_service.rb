@@ -29,7 +29,7 @@ module Assets
     private
 
     def compute(asset)
-      @dates, @closes = contiguous_segments(closes_between(asset, @since, Date.current)).last&.transpose
+      @dates, @closes = closes_since_last_hole(asset, from: @since).transpose
       found = @dates ? bear_markets : []
       return if found.empty?
 

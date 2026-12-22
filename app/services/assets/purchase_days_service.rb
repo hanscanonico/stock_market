@@ -37,7 +37,7 @@ module Assets
 
     # The month in progress is left out: some of its dates are still to come.
     def compute(asset)
-      bars = contiguous_segments(closes_between(asset, nil, Date.current)).last || []
+      bars = closes_since_last_hole(asset)
       bars = bars.take_while { |date, _| date < bars.last.first.beginning_of_month }
       return if bars.empty?
 

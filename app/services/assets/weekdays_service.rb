@@ -35,7 +35,7 @@ module Assets
     private
 
     def compute(asset)
-      @bars = contiguous_segments(closes_between(asset, @from, Date.current)).last || []
+      @bars = closes_since_last_hole(asset, from: @from)
       windows = [moves, *RECENT_YEARS.map { |years| moves_over(years) }].map { |changes| window(changes) }
       return unless windows.all?
 

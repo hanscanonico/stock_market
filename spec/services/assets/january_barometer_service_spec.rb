@@ -51,6 +51,12 @@ RSpec.describe Assets::JanuaryBarometerService do
     expect(result.years.first.january.change).to eq(0)
   end
 
+  it "starts with the first whole year after the last hole in the history" do
+    seed(Date.new(2022, 1, 3), without: weekdays(Date.new(2020, 6, 1), Date.new(2020, 9, 1)))
+
+    expect(result.years.map(&:year)).to eq([2021, 2022])
+  end
+
   context "with a last session that the price source lacks" do
     before { stub_const("OfficialYearEnds::CLOSES", "^TEST" => { Date.new(2020, 12, 31) => 125.0 }) }
 
