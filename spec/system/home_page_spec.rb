@@ -32,6 +32,29 @@ RSpec.describe "Home page" do
       expect(page).to have_current_path(alpha_arena_path)
     end
 
+    it "says whether Claude beats the S&P 500 so far, and leads to the details" do
+      opus = create(:arena_agent, strategy_key: "claude_opus", horizon: "week")
+      { 0 => 3, 7 => -2, 14 => -1 }.each do |days, made|
+        monday = Date.new(2026, 11, 2) + days
+        create(:arena_round, agent: opus, status: "settled", started_on: monday, ends_on: monday + 6,
+                             return_pct: made, benchmark_return_pct: 1)
+      end
+      visit root_path
+
+      within(".home-hero") do
+        expect(page).to have_text("So far, no. Trading fake money, its models beat the index in 1 of 3 rounds.")
+        click_link "Can Claude beat the S&P 500?"
+      end
+
+      expect(page).to have_current_path(arena_claude_path)
+    end
+
+    it "gives no answer about Claude before its first finished round" do
+      visit root_path
+
+      expect(page).to have_css(".home-hero", text: "Its models trade fake money every day. Their first rounds are still running.")
+    end
+
     it "reaches the investment simulation without an account" do
       visit root_path
 

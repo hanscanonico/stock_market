@@ -26,6 +26,7 @@ class AssetsController < ApplicationController
     @selected_category = index_params[:category] || "all"
     @categories = Asset::CATEGORIES
     @show_home_hero = guest_on_unfiltered_home?
+    @claude = Arena::ClaudePage.build if @show_home_hero
 
     @list_order = Assets::ListOrder.new(index_params[:sort])
     # The home page's title and hero don't fit a filtered list, so its filters open /instruments whole.

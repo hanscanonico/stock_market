@@ -688,6 +688,8 @@ en:
       subtitle: "Set a condition, like RSI crossing below 30. We check it after every market close and email you when it's met. The screener finds the stocks that already meet it."
       cta: "Create a free account"
       no_account: "No account needed"
+      claude: "Trading fake money, its models beat the index in %{beaten} of %{finished} rounds."
+      claude_waiting: "Its models trade fake money every day. Their first rounds are still running."
       leaderboard: "Test your trading rules on ten years of prices, then run them live with fake money."
       simulation: "See what a regular investment would have returned."
       movers: "The day's biggest gains and losses in US stocks, and new 52-week highs."
