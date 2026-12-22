@@ -28,7 +28,6 @@ module Markets
       def funds? = FUNDS.include?(key)
       def dates = { first: first_date, last: last_date }
     end
-    CACHED_SHAPE = [Row, Group].map(&:members).freeze
 
     def self.years
       latest_year = Assets::UsSession.new.date&.year
@@ -46,7 +45,7 @@ module Markets
     end
 
     def call
-      cache_read("market_year", fingerprint, @year, GROUPS, CACHED_SHAPE, skip_store_if: :empty?.to_proc) do
+      cache_read("market_year", fingerprint, @year, GROUPS, skip_store_if: :empty?.to_proc) do
         GROUPS.filter_map { |key, symbols| group(key, symbols) }
       end
     end

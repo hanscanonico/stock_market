@@ -8,11 +8,9 @@ module Screeners
 
     Match = Data.define(:symbol, :name, :value, :price, :change_percent)
     Result = Data.define(:session_date, :matches)
-    # Part of the cache key: an entry stored before a deploy that changes these members can't be read back.
-    CACHED_SHAPE = [Match, Result].map(&:members).freeze
 
     def call
-      cache_read("ready_screens", Assets::UsSession.last_sync_finished_at&.to_i, ReadyScreen::ALL, CACHED_SHAPE) do
+      cache_read("ready_screens", Assets::UsSession.last_sync_finished_at&.to_i, ReadyScreen::ALL) do
         Result.new(session_date: session.date, matches: session.date ? matches : {})
       end
     end

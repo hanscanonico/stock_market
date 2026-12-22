@@ -90,4 +90,51 @@ RSpec.describe CachedRead do
       end
     end
   end
+
+  context "with a result that is nil" do
+    let(:harness_class) do
+      Class.new do
+        include CachedRead
+
+        def run(&) = cache_read("test/ns", "fp-1", &)
+      end
+    end
+
+    it "stores nothing and recomputes", :aggregate_failures do
+      allow(memory_cache).to receive(:write).and_call_original
+
+      expect(harness.run { nil }).to be_nil
+      expect(memory_cache).not_to have_received(:write)
+      expect(harness.run { "found" }).to eq("found")
+    end
+  end
+
+  context "with an entry stored before a deploy changed its members" do
+    let(:harness_class) do
+      Class.new do
+        include CachedRead
+
+        def run(&) = cache_read("test/ns", "fp-1", &)
+      end
+    end
+
+    def stub_shape(*members) = stub_const("CachedShape", Data.define(*members))
+
+    before do
+      stub_shape(:price)
+      harness.run { CachedShape.new(price: 1) }
+      stub_shape(:price, :volume)
+    end
+
+    it "recomputes it and stores it again" do
+      fresh = CachedShape.new(price: 1, volume: 2)
+
+      expect(harness.run { fresh }).to eq(fresh)
+      expect(harness.run { raise "computed again" }).to eq(fresh)
+    end
+
+    it "lets through a TypeError of the computation itself" do
+      expect { harness.run { Integer(nil) } }.to raise_error(TypeError)
+    end
+  end
 end

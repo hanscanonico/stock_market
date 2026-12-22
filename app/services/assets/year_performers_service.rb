@@ -14,8 +14,6 @@ module Assets
 
     Performer = Data.define(:symbol, :name, :change_percent, :change_since)
     Result = Data.define(:first_date, :last_date, :session_date, :compared, :risen, :median, :benchmark, :best, :worst)
-    # Part of the cache key: an entry stored before a deploy that changes these members can't be read back.
-    CACHED_SHAPE = [Performer, Result].map(&:members).freeze
 
     # A year is finished once a sync that ran after it has brought its last session.
     def self.years
@@ -28,7 +26,7 @@ module Assets
     end
 
     def call
-      cache_read("year_performers", UsSession.last_sync_finished_at&.to_i, @year, @limit, CACHED_SHAPE,
+      cache_read("year_performers", UsSession.last_sync_finished_at&.to_i, @year, @limit,
                  skip_store_if: ->(_result) { UsSession.syncing? }) do
         result if first_date && last_date
       end

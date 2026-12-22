@@ -9,7 +9,6 @@ module ArticleDataQueries
     def name = Asset.translated_name(symbol) || to_h[:name]
   end
 
-  NO_RESULT = ->(result) { result.nil? }
   # Real closures (1933 bank holiday, 9/11) last under two weeks; longer silences are holes in the imported history.
   DATA_GAP_DAYS = 31
   # How far a found bar may sit before the date asked for, so a hole is never read as a start price.
@@ -29,7 +28,7 @@ module ArticleDataQueries
 
   def cached(namespace, assets, *discriminators, &)
     cache_read("articles/#{namespace}", combined_fingerprint(assets), *discriminators,
-               assets.map { |asset| OfficialYearEnds.closes(asset.symbol) }, skip_store_if: NO_RESULT, &)
+               assets.map { |asset| OfficialYearEnds.closes(asset.symbol) }, &)
   end
 
   def series_for(asset)
