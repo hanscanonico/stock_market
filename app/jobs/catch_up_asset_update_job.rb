@@ -18,7 +18,6 @@ class CatchUpAssetUpdateJob < ApplicationJob
 
   # Stale assets are left to the nightly run: they are the dead symbols MarketDataQualityCheckJob reports.
   def behind_assets
-    Asset.where(symbol: Asset.all_symbols_by_category.values.flatten)
-         .recently_priced.behind_last_session.order(:symbol).to_a
+    Asset.tracked.recently_priced.behind_last_session.order(:symbol).to_a
   end
 end

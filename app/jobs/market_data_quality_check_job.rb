@@ -92,7 +92,6 @@ class MarketDataQualityCheckJob < ApplicationJob
   def gap(bar) = "#{bar.symbol} #{bar.previous_date} to #{bar.date}"
 
   def stale_symbols
-    Asset.stale.where(symbol: Asset.all_symbols_by_category.values.flatten)
-         .order(:symbol).pluck(:symbol, :current_price_date)
+    Asset.tracked.stale.order(:symbol).pluck(:symbol, :current_price_date)
   end
 end

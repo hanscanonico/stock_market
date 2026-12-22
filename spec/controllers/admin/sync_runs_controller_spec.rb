@@ -33,6 +33,17 @@ RSpec.describe Admin::SyncRunsController do
         expect(assigns(:runs)).to be_present
         expect(assigns(:page)).to be_a(Admin::SyncRuns::IndexPage)
       end
+
+      it "counts as stale only the assets that are tracked", :aggregate_failures do
+        create(:stock, symbol: "AAPL", last_synced_at: 3.days.ago)
+        create(:stock, symbol: "MSFT", last_synced_at: nil)
+        create(:stock, symbol: "KO", last_synced_at: 1.hour.ago)
+        create(:stock, symbol: "RETIRED", last_synced_at: 3.months.ago)
+
+        get :index
+
+        expect(assigns(:page)).to have_attributes(stale_asset_count: 2, stale_assets: [have_attributes(symbol: "MSFT"), have_attributes(symbol: "AAPL")])
+      end
     end
 
     describe "GET #show" do
