@@ -6,7 +6,7 @@ module SimulationTracking
   COOKIE_NAME = :investment_simulation_count
 
   included do
-    helper_method :simulation_count, :simulation_limit_reached?, :remaining_simulations, :simulation_limit_message
+    helper_method :simulation_limit_reached?, :remaining_simulations
   end
 
   def simulation_count
@@ -19,14 +19,6 @@ module SimulationTracking
 
   def remaining_simulations
     Entitlement.remaining(Entitlement.daily_simulation_limit(current_user), simulation_count)
-  end
-
-  def simulation_limit_message
-    if simulation_limit_reached?
-      I18n.t("investment_simulations.form.sign_up_prompt")
-    else
-      I18n.t("investment_simulations.form.remaining", count: remaining_simulations)
-    end
   end
 
   private

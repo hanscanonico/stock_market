@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 class ApplicationController < ActionController::Base
-  include SimulationTracking
   include Pagy::Method
   include AnalyticsConsent
   include SignupAttribution

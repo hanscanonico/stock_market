@@ -153,6 +153,20 @@ RSpec.describe "Investment Simulation Rate Limiting" do
         expect(cookie_data).to be_present
         expect(cookie_data["count"]).to eq(1)
       end
+
+      it "counts the simulation it has just run in what remains" do
+        set_simulation_cookie(count: 3)
+        visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, start_date: 2.months.ago.to_date.to_s)
+
+        expect(page).to have_text("1 simulation remaining")
+      end
+
+      it "disables the button after the last simulation of the day" do
+        set_simulation_cookie(count: 4)
+        visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, start_date: 2.months.ago.to_date.to_s)
+
+        expect(page).to have_css(".simulate-btn-wrapper button[disabled]")
+      end
     end
   end
 end
