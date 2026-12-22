@@ -1128,6 +1128,7 @@ button.category-pill {
 .badge-etf::before              { background: var(--accent-hover); }
 
 .asset-about,
+.asset-strategy-tests,
 .asset-guides,
 .asset-pairs,
 .asset-related {

@@ -1,0 +1,29 @@
+<%# locals: (tests:) %>
+<section class="asset-strategy-tests" aria-labelledby="asset-strategy-tests-title">
+  <h2 id="asset-strategy-tests-title" class="asset-about-title"><%= tests.title %></h2>
+  <p class="mb-3"><%= tests.lead %> <%= tests.tally %></p>
+  <div class="assets-table-container mb-3">
+    <table class="assets-table arena-singles">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("arena.examples.table.strategy") %></th>
+          <th scope="col" class="text-right"><%= t("arena.backtests.summary.became", amount: arena_money(Arena::Backtest::STAKE)) %></th>
+          <th scope="col" class="text-right"><%= t("arena.agent.max_drawdown") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% tests.rows.each do |row| %>
+          <tr class="<%= row.example ? "asset-table-row" : "arena-benchmark-row" %>">
+            <th scope="row"><%= link_to_if row.example, row.name, row.example && arena_example_path(**row.example.path_params) %></th>
+            <td class="font-mono text-right"><%= arena_money(row.value) %></td>
+            <td class="font-mono text-right"><%= arena_pct(row.drop) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-muted">
+    <%= t("assets.show.strategy_tests.caveat") %>
+    <%= link_to t("arena.examples.all"), arena_examples_path %>
+  </p>
+</section>
