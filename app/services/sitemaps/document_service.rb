@@ -100,6 +100,7 @@ module Sitemaps
         "/returns-by-month" => [CalendarMonths::IndexPage, "monthly"],
         "/returns-by-quarter" => [Quarters::IndexPage, "daily"],
         "/returns-by-weekday" => [Weekdays::IndexPage, "daily"],
+        "/next-year-returns" => [NextYears::IndexPage, "daily"],
         "/january-barometer" => [JanuaryBarometers::IndexPage, "daily"],
         "/super-bowl-indicator" => [SuperBowls::IndexPage, "daily"],
         "/presidential-cycle" => [PresidentialCycles::IndexPage, "daily"],

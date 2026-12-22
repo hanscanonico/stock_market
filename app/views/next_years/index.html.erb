@@ -1,0 +1,25 @@
+<% set_seo(title: t("next_years.seo.title"), description: t("next_years.seo.description"), canonical: next_years_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1 class="text-2xl font-bold"><%= t("next_years.title") %></h1>
+  <p class="mt-4"><%= t("next_years.intro") %></p>
+  <% if @page.indexes.any? %>
+    <%= render partial: "index", collection: @page.indexes, as: :index %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("next_years.reading.title") %></h2>
+    <% %w[groups changes].each do |note| %>
+      <p class="mt-2"><%= t("next_years.reading.#{note}") %></p>
+    <% end %>
+    <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("yearly_falls.nav"), yearly_falls_path %></li>
+      <li class="mt-1"><%= link_to t("holding_periods.nav"), holding_periods_path %></li>
+      <li class="mt-1"><%= link_to t("quarters.nav"), quarters_path %></li>
+      <% %w[sp-500-historical-returns cac-40-historical-returns].each do |slug| %>
+        <li class="mt-1"><%= link_to_article slug %></li>
+      <% end %>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("next_years.empty") %></p>
+  <% end %>
+</div>

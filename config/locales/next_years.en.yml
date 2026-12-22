@@ -1,0 +1,71 @@
+en:
+  next_years:
+    nav: "After a good or a bad year"
+    seo:
+      title: "S&P 500: What Happened the Year After a Big Gain or Loss"
+      description: "Every year of the S&P 500 since 1928 and what the next one did: after gains of 20%, after falls, and after 3, 4 or 5 years of gains in a row."
+    llms_txt:
+      title: "What stocks did the year after a good or a bad year"
+      description: "How often the S&P 500 (since 1928) and the CAC 40 (since 1991) rose the year after each size of gain or fall and each run of gains or falls, with the average, the worst, and every year beside the next one."
+    title: "What stocks did the year after a good or a bad year"
+    intro: "After a strong year, do stocks keep rising or fall back? Here is what each index did the year after every gain and every fall."
+    kinds:
+      strong: "+20% or more"
+      good: "+10% to +20%"
+      small: "0% to +10%"
+      weak: "−10% to 0%"
+      bad: "Below −10%"
+      any: "Any year"
+    kinds_in_text:
+      strong: "of +20% or more"
+      good: "between +10% and +20%"
+      small: "between 0% and +10%"
+      weak: "between −10% and 0%"
+      bad: "below −10%"
+    runs:
+      gains:
+        exact:
+          one: "1 gain"
+          other: "%{count} gains in a row"
+        longest: "%{count} gains in a row or more"
+      falls:
+        exact:
+          one: "1 fall"
+          other: "%{count} falls in a row"
+        longest: "%{count} falls in a row or more"
+    rises: "%{rises} of %{total}"
+    facts:
+      so_far_html: "<strong>%{year}, up to the close of %{date}: %{change}</strong>"
+      full_html: "<strong>%{year}: %{change}</strong>"
+      kind: "After earlier years %{kind}, the next year rose in %{rises} of %{total}. After any year: %{any_rises} of %{any_total}."
+      run:
+        gains:
+          so_far: "If %{year} ends higher, it will be the %{ordinal} year of gains in a row. After %{group}, the next year rose in %{rises} of %{total}."
+          full: "%{year} was the %{ordinal} year of gains in a row. After %{group}, the next year rose in %{rises} of %{total}."
+        falls:
+          so_far: "If %{year} ends lower, it will be the %{ordinal} year of falls in a row. After %{group}, the next year rose in %{rises} of %{total}."
+          full: "%{year} was the %{ordinal} year of falls in a row. After %{group}, the next year rose in %{rises} of %{total}."
+    kinds_table: "After each kind of year"
+    kinds_label: "%{name}: the year after each kind of year"
+    runs_table: "After a run of gains or falls"
+    runs_label: "%{name}: the year after a run of gains or falls"
+    years_table: "Every year, from best to worst, and the next one"
+    years_label: "%{name}: change of every year and of the next one"
+    columns:
+      that_year: "That year"
+      run: "Run"
+      rises: "Next year rose"
+      average: "Average next year"
+      worst: "Worst next year"
+      year: "Year"
+      change: "Change"
+      next_year: "Next year"
+    first_run: "A run that may have begun before %{year}, our first year, is left out."
+    empty: "We don't have enough closing prices to compare two years yet."
+    notes:
+      sp500: "2011 counts as a fall, because the index ended it 0.04 points lower. 1947 ended where it began, so it stops a run. The index has held 500 stocks since March 4, 1957. Until then, the figures are those of the index of 90 stocks that came before it."
+      cac40: "Our CAC 40 closes start in March 1990, so 1991 is its first whole year."
+    reading:
+      title: "How to read these tables"
+      groups: "Most groups hold few years, so one or two results change them a lot, and a gap between two groups may be chance. A year at a limit counts in the higher group: +10.0% is in the row from +10% to +20%."
+      changes: "A year runs from the last close of the year before to its own last close, without dividends. It joins the counts once the next year is over."
