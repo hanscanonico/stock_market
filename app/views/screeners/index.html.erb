@@ -41,6 +41,7 @@
       <div class="flex flex-col gap-6 mt-4">
         <%= render partial: "ready_screens/preview", collection: @screener.ready_screens, as: :preview %>
       </div>
+      <%= render "ready_screens/method" %>
     <% else %>
       <p class="text-muted mt-6"><%= t("movers.no_prices") %></p>
     <% end %>

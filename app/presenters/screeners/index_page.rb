@@ -31,7 +31,6 @@ module Screeners
       @ability.can?(:use_screener, :asset)
     end
 
-    # Each ready-made screen, cut to its first rows.
     def ready_screens
       ReadyScreen::ALL.map { |screen| ReadyScreenPage.build(screen: screen, result: ready_result, limit: PREVIEW_ROWS) }
     end

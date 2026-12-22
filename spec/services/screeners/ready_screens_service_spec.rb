@@ -27,13 +27,16 @@ RSpec.describe Screeners::ReadyScreensService do
     expect(symbols("overbought-stocks")).to eq(%w[RISE9 RISE5])
   end
 
-  it "gives the value the chart's indicator has" do
-    stock = stock_drifting("FALL5", step: -1.0, against: 5)
+  it "gives the value the chart's indicator has over a longer history" do
+    dates = Array.new(300) { |i| session_date - (299 - i) }
+    stock = create(:stock, symbol: "TURNED")
+    close = 100.0
+    seed_asset_values(stock, dates) { |_date, i| { close: close += i < 250 || (i % 5).zero? ? 1.0 : -1.0 } }
     rsi = Indicators::SeriesResolverService.call(asset_values: stock.asset_values.chronological.to_a, kind: "rsi",
                                                  period: 14, params: {}, output: "value").last
 
     expect(described_class.call.matches["oversold-stocks"].sole)
-      .to have_attributes(value: be_within(0.5).of(rsi), price: stock.reload.current_price,
+      .to have_attributes(value: be_within(0.01).of(rsi), price: stock.reload.current_price,
                           change_percent: stock.daily_change_percent)
   end
 

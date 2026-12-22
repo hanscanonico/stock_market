@@ -11,12 +11,9 @@
       <p class="mt-4"><%= t("ready_screens.#{@page.key}.none") %></p>
     <% else %>
       <p class="mt-4 mb-3"><%= t("ready_screens.#{@page.key}.count", count: @page.total) %></p>
-      <%= render "matches", matches: @page.matches %>
+      <%= render "matches", page: @page %>
     <% end %>
-    <p class="text-muted text-sm mt-6">
-      <%= t("ready_screens.method") %>
-      <%= link_to_article "rsi-indicator", t("ready_screens.guide") %>
-    </p>
+    <%= render "method" %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

@@ -13,6 +13,9 @@ module Screeners
       { indicator_kind: "rsi", period: 14, output: "value", comparator: comparator, threshold: threshold }
     end
 
+    # Enough decimals that a match never reads as sitting on the threshold: 70.004, not 70.00.
+    def precision_for(value) = (2..).find { |digits| value.round(digits) != threshold }
+
     # The matches furthest past the threshold come first.
     def sort(matches)
       matches.sort_by { |match| [comparator == "is_below" ? match.value : -match.value, match.symbol] }

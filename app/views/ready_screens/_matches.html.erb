@@ -10,11 +10,11 @@
       </tr>
     </thead>
     <tbody>
-      <% matches.each do |match| %>
+      <% page.matches.each do |match| %>
         <tr class="asset-table-row">
           <td class="asset-table-symbol"><%= link_to match.symbol, instrument_path(match.symbol), class: "row-link" %></td>
           <td class="asset-table-name"><%= match.name %></td>
-          <td class="font-mono text-sm"><%= number_with_precision(match.value, precision: 1) %></td>
+          <td class="font-mono text-sm"><%= number_with_precision(match.value, precision: page.screen.precision_for(match.value)) %></td>
           <td class="asset-table-price hidden-mobile"><%= format_asset_price(match.price, "USD") %></td>
           <td class="asset-table-change"><%= render "assets/daily_change", change: match.change_percent if match.change_percent %></td>
         </tr>

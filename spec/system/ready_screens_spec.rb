@@ -21,7 +21,7 @@ RSpec.describe "Ready-made screens" do
     it "shows a visitor the first matches and leads to the full list", :aggregate_failures do
       visit screeners_path
 
-      expect(page).to have_text("US stocks at the close of Dec 18, 2026")
+      expect(page).to have_text("US stocks at the close of Dec 18, 2026").and have_text("not the whole market")
       within("#overbought") { expect(page).to have_css("tbody tr", count: 1, text: "UP") }
       within("#oversold") do
         expect(page).to have_css("tbody tr", count: 5)
