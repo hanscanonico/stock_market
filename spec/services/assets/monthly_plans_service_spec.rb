@@ -33,7 +33,7 @@ RSpec.describe Assets::MonthlyPlansService do
     it "values each start in January at the last close, this month's purchase included", :aggregate_failures do
       expect(result.last_date).to eq(Date.new(2020, 3, 1))
       expect(result.starts.map(&:year)).to eq([*2010..2020])
-      expect(result.starts.last).to have_attributes(paid: 300, value: be_within(0.001).of(200), gain: be_within(0.001).of(-33.333))
+      expect(result.starts.last).to have_attributes(paid: 300, value: be_within(0.001).of(200), gain: -33)
       expect(result.starts.first).to have_attributes(paid: 12_300, value: be_within(0.001).of(6_200))
     end
 
@@ -51,10 +51,25 @@ RSpec.describe Assets::MonthlyPlansService do
     expect(period(10).to_h).to include(total: 3, losing: 0)
   end
 
+  it "counts a gain too small to show as none" do
+    seed(Date.new(2010, 1, 1), Date.new(2020, 3, 1), "2020-03-01" => 100.4)
+
+    expect(result.starts.last.gain).to eq(0)
+  end
+
+  { 10 => 2010, 11 => 2011 }.each do |day, year|
+    it "starts with January #{year} for a history that begins on January #{day}, 2010" do
+      seed_asset_values(index, [Date.new(2010, 1, day)]) { |_date, _i| { close: 100 } }
+      seed(Date.new(2010, 2, 1), Date.new(2020, 3, 1))
+
+      expect(result.starts.first.year).to eq(year)
+    end
+  end
+
   it "leaves out a first month that had begun before the history" do
     seed(Date.new(2010, 1, 20), Date.new(2020, 3, 1))
 
-    expect([period(10).total, period(10).worst.from, result.starts.first.year]).to eq([2, Date.new(2010, 2), 2011])
+    expect([period(10).total, period(10).worst.from]).to eq([2, Date.new(2010, 2)])
   end
 
   it "starts again after a hole in the history" do

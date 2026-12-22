@@ -28,8 +28,9 @@ RSpec.describe "What $100 a month became" do
       within("footer") { click_link "What $100 a month became" }
 
       expect(names).to eq(["S&P 500", "CAC 40"])
-      expect(page).to have_text("$100 a month for 10 years, $12,000 in all, became $13,200 in the middle case. " \
-                                "1 of 3 plans ended below the money paid in. The worst one, from January 2010 to December 2019, ended at $10,800.")
+      expect(page).to have_text("$100 a month for 10 years is $12,000 paid in. One such plan starts every month. " \
+                                "Of the 3 that have finished, as many ended above $13,200 as below it, and 1 ended with less than was paid in. " \
+                                "The worst, from January 2010 to December 2019, ended at $10,800.")
       expect(tables.first).to eq(["Worst | $10,800 2010–2019", "Middle | $13,200", "Best | $14,400 2010–2020",
                                   "Ended at a loss | 1 of 3"])
       expect(tables.second.first).to eq("2020 | $300 | $400 | +33%")
@@ -46,7 +47,7 @@ RSpec.describe "What $100 a month became" do
 
       expect(page).to have_current_path("/fr/monthly-investing-results")
       expect(names).to eq(["CAC 40", "S&P 500"])
-      expect(page).to have_text("3 plans sur 3 ont fini sous la somme versée. Le pire, de janvier 2010 à décembre 2019, a fini à 9 600 €.", normalize_ws: true)
+      expect(page).to have_text("Sur les 3 déjà terminés, autant ont fini au-dessus de 10 200 € qu'en dessous, et 3 ont fini sous la somme versée. Le pire, de janvier 2010 à décembre 2019, a fini à 9 600 €.", normalize_ws: true)
       expect(tables.first.first).to eq("Au pire | 9 600 € 2010–2019")
     end
 
@@ -68,9 +69,10 @@ RSpec.describe "What $100 a month became" do
     before { emulate_width(320) }
     after { clear_emulated_width }
 
-    it "fits its tables in both languages", :aggregate_failures do
-      %w[/monthly-investing-results /fr/monthly-investing-results].each do |path|
+    it "sums up the ten-year plans and fits its tables in both languages", :aggregate_failures do
+      { "/monthly-investing-results" => "a month for 10 years is", "/fr/monthly-investing-results" => /par mois pendant 10\sans/ }.each do |path, headline|
         visit path
+        expect(page).to have_css("strong", text: headline, count: 2)
         expect(page).to have_css(".period-table-container", count: 4).and have_css("thead th", text: "36", count: 2)
         overflow = page.evaluate_script("[...document.querySelectorAll('.period-table-container')].map(e => e.scrollWidth - e.clientWidth)")
         expect(overflow).to all(eq(0))

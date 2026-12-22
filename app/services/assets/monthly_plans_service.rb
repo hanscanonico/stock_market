@@ -15,7 +15,7 @@ module Assets
       def paid = years * 12 * AMOUNT
     end
     Start = Data.define(:year, :paid, :value) do
-      def gain = ((value / paid) - 1) * 100
+      def gain = (((value / paid) - 1) * 100).round
     end
     Result = Data.define(:last_date, :periods, :starts)
 
