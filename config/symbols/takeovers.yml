@@ -4,6 +4,9 @@
 AES:
   closed_on: "2026-12-02"
   cash_per_share: "15.00"
+OGN:
+  closed_on: "2026-12-11"
+  cash_per_share: "14.00"
 TECH:
   closed_on: "2026-12-02"
   cash_per_share: "73.00"
