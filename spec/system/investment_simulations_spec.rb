@@ -45,6 +45,37 @@ RSpec.describe "Investment Simulations" do
         )
       end
 
+      context "with a visitor who signs in from the French simulator" do
+        let(:stock) { create(:stock, name: "Kept Corp") }
+
+        before do
+          create(:stock_value, asset: stock, date: Date.new(2024, 3, 1), close: 100.0)
+          create(:stock_value, asset: stock, date: Date.new(2024, 4, 1), close: 110.0)
+        end
+
+        def ask_and_sign_in(amount:)
+          user = create(:user)
+          visit investment_simulations_path(asset_symbol: stock.symbol, amount: amount, start_date: "2024-03-01",
+                                            end_date: "2024-04-01", frequency: "monthly", locale: :fr)
+          fill_in "user_email", with: user.email
+          fill_in "user_password", with: user.password
+          find(".auth-form [type=submit]").click
+        end
+
+        it "runs the simulation asked for", :aggregate_failures do
+          ask_and_sign_in(amount: 200)
+
+          expect(page).to have_current_path(%r{\A/fr/investment_simulations\?})
+          expect(page).to have_text("Entre mars 2024 et avril 2024")
+        end
+
+        it "opens the empty French simulator if the address was too long to keep" do
+          ask_and_sign_in(amount: "200#{' ' * 1500}")
+
+          expect(page).to have_current_path("/fr/investment_simulations")
+        end
+      end
+
       it "disables the Calculate button" do
         visit investment_simulations_path
 
