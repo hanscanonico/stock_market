@@ -12,7 +12,9 @@ module RecordHighs
       def below_record = ((last_close / record_close) - 1) * 100
       def share = total * 100.0 / result.sessions
       def five_years_known? = horizons.fetch(60).after_record.total.positive?
-      def records_in(year) = result.by_year.fetch(year, 0)
+
+      # Nil for a year its prices never reached.
+      def records_in(year) = (result.by_year.fetch(year, 0) if year <= last_date.year)
     end
 
     def self.build(locale: I18n.locale) = new(locale: locale)

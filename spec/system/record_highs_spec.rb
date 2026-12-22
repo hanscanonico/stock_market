@@ -27,7 +27,7 @@ RSpec.describe "Record highs" do
 
       expect(names).to eq(["S&P 500", "CAC 40"])
       expect(page).to have_text("Highest close: 110.00, on Jan 31, 2002. Its latest close, 99.00 on Feb 28, 2003, is 10.0% below.")
-      expect(page).to have_text("It closed at a record 0 times in 2003, and 1 times since 2002: 7% of all sessions.")
+      expect(page).to have_text("It has not closed at a record in 2003. Total since 2002: 1, or 7% of all sessions.")
       expect(page).to have_no_text("One year after a record")
       expect(rows.first(4)).to eq(["6 months | 0% | 13% | −18.2% | −1.0%", "1 year | 0% | 50% | −18.2% | −4.1%", "3 years | — | — | — | —", "5 years | — | — | — | —"])
       expect(rows.last(10).first(2)).to eq(["2003 | 0 | 1", "2002 | 1 | 1"])
@@ -47,6 +47,15 @@ RSpec.describe "Record highs" do
 
       expect(page).to have_current_path("/fr/record-highs")
     end
+  end
+
+  it "shows no count for a year that an index's prices never reached" do
+    driven_by(:rack_test)
+    weeks = (Date.new(2003, 3, 7)..Date.new(2004, 1, 2)).step(7).to_a
+    seed_asset_values(Asset.find_by(symbol: "^GSPC"), weeks) { { open: 99.0, close: 99.0 } }
+    visit "/record-highs"
+
+    expect(rows.last(10).first(2)).to eq(["2004 | 0 | —", "2003 | 0 | 1"])
   end
 
   it "explains itself before the first prices arrive" do

@@ -3,7 +3,7 @@ en:
     nav: "Record highs"
     seo:
       title: "After a Record High: How the S&P 500 and the CAC 40 Did"
-      description: "How often the S&P 500 and the CAC 40 were higher 6 months to 5 years after a record close, next to any other day. With each index's latest record and its date."
+      description: "How often the S&P 500 and the CAC 40 were higher 6 months to 5 years after a record close, next to any day. With each index's latest record and its date."
     llms_txt:
       title: "Record highs of the S&P 500 and the CAC 40"
       description: "Latest record close and its date, records per year, and the index's change 6 months, 1, 3 and 5 years after a record, next to any day."
@@ -13,8 +13,9 @@ en:
     at_record: "This is also its latest close."
     below: "Its latest close, %{close} on %{date}, is %{gap} below."
     count:
-      one: "It closed at a record once in %{year}, and %{total} times since %{from}: %{share} of all sessions."
-      other: "It closed at a record %{count} times in %{year}, and %{total} times since %{from}: %{share} of all sessions."
+      zero: "It has not closed at a record in %{year}. Total since %{from}: %{total}, or %{share} of all sessions."
+      one: "It closed at a record once in %{year}. Total since %{from}: %{total}, or %{share} of all sessions."
+      other: "It closed at a record %{count} times in %{year}. Total since %{from}: %{total}, or %{share} of all sessions."
     longest_wait: "Its longest wait between two records lasted from %{from} to %{to}."
     answer: "One year after a record, the %{name} was higher in %{year} of cases, against %{any_year} after any day. Five years after, in %{five_years}, against %{any_five_years}."
     table: "%{name}: what came after a record close"

@@ -14,7 +14,7 @@
         <tr>
           <th scope="row"><%= year %></th>
           <% indexes.each do |index| %>
-            <td><%= index.records_in(year) %></td>
+            <td><%= article_number(index.records_in(year), precision: 0) %></td>
           <% end %>
         </tr>
       <% end %>
