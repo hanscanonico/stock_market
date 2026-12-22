@@ -22,7 +22,17 @@ RSpec.describe Arena::SingleAssetResults do
     store("golden_cross", "QQQ", sides: { "2025-03-06" => "buy" })
     store("breakout", "QQQ")
 
-    expect(described_class.build.holding_tally).to eq("At the last close, 2 of them were invested.")
+    expect(described_class.build.holding_tally).to eq("At the last close, 2 of them held their asset.")
+  end
+
+  it "doesn't say where a strategy stands while its result is behind the others on the asset" do
+    store("golden_cross", "SPY", sides: { "2025-03-05" => "buy" })
+    store("breakout", "SPY", sides: { "2025-03-05" => "buy" }, data_through: Date.new(2025, 4, 29))
+    results = described_class.build
+    late = results.result(Arena::RuleTemplate.find("breakout"), "SPY")
+
+    expect(results.stance(late)).to be_nil
+    expect(results.holding_tally).to eq("At the last close, 1 of them held its asset.")
   end
 
   it "forgets an asset that is no longer tested" do

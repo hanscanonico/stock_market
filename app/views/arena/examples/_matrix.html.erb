@@ -26,8 +26,8 @@
             <% result = singles.result(template, symbol) %>
             <td class="font-mono text-right">
               <%= result ? arena_single_result(result) : "—" %>
-              <% if result && singles.stance(result).held %>
-                <span class="block text-xs text-muted"><%= t("arena.examples.single.invested") %></span>
+              <% if result && singles.stance(result)&.held %>
+                <span class="block text-xs text-muted"><%= t("arena.examples.single.holding_now") %></span>
               <% end %>
             </td>
           <% end %>

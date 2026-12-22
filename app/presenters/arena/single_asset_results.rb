@@ -20,7 +20,11 @@ module Arena
     def templates = @templates.select { |template| @stored.keys.any? { |stored, _| stored == template.key } }
 
     def result(template, symbol) = @stored[[template.key, symbol]]
-    def stance(result) = Stance.after(result.last_trade)
+
+    # Nil for a result the others on its asset have overtaken: its last close isn't theirs.
+    def stance(result)
+      Stance.after(result.last_trade) if result.data_through == newest_days[result.example_symbol]
+    end
 
     # Nil while a failed refresh leaves the runs on different days, as no single figure is right for all.
     def holding(symbol)
@@ -35,7 +39,14 @@ module Arena
     end
 
     def holding_tally
-      I18n.t("arena.examples.single.holding_tally", count: @stored.values.count { |result| stance(result).held })
+      I18n.t("arena.examples.single.holding_tally", count: @stored.values.count { |result| stance(result)&.held })
+    end
+
+    private
+
+    def newest_days
+      @newest_days ||= @stored.values.group_by(&:example_symbol)
+                              .transform_values { |results| results.filter_map(&:data_through).max }
     end
   end
 end
