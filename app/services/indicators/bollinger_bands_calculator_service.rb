@@ -4,6 +4,7 @@ module Indicators
   class BollingerBandsCalculatorService
     include Callable
     include NamedSeries
+    include WindowSums
 
     MULTIPLIER = 2
     OUTPUTS = %i[middle upper lower].freeze
@@ -21,23 +22,29 @@ module Indicators
     private
 
     def band_rows
-      warmup_closes = @warmup_values.map(&:close)
-      actual_closes = @asset_values.map(&:close)
-      all_closes = warmup_closes + actual_closes
-      offset = warmup_closes.length
+      closes = (@warmup_values + @asset_values).map(&:close)
+      bands = means_and_variances(closes).map { |mean, variance| band(mean, Math.sqrt(variance)) }
 
-      actual_closes.each_with_index.map do |_, i|
-        full_i = i + offset
-        next nil if full_i < @period - 1
+      (Array.new(@period - 1) + bands).last(@asset_values.size)
+    end
 
-        window = all_closes[(full_i - @period + 1)..full_i]
-        middle = window.sum / @period.to_f
-        # Population variance (÷N), not sample (÷N-1) — standard for Bollinger Bands
-        variance = window.sum { |v| (v - middle)**2 } / @period.to_f
-        stddev = Math.sqrt(variance)
+    def band(middle, stddev)
+      { middle: middle, upper: middle + (MULTIPLIER * stddev), lower: middle - (MULTIPLIER * stddev) }
+    end
 
-        { middle: middle, upper: middle + (MULTIPLIER * stddev), lower: middle - (MULTIPLIER * stddev) }
+    # Population variance (÷N), not sample (÷N-1) — standard for Bollinger Bands
+    def means_and_variances(closes)
+      return closes.each_cons(@period).map { |window| mean_and_variance(window) } unless closes.all?(BigDecimal)
+
+      squares = window_sums(closes.map { |close| close * close }, @period)
+      window_sums(closes, @period).zip(squares).map do |sum, sum_of_squares|
+        [sum / @period.to_f, ((@period * sum_of_squares) - (sum * sum)) / (@period * @period).to_f]
       end
+    end
+
+    def mean_and_variance(window)
+      mean = window.sum / @period.to_f
+      [mean, window.sum { |close| (close - mean)**2 } / @period.to_f]
     end
   end
 end
