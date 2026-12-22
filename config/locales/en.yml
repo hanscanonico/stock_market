@@ -691,6 +691,12 @@ en:
     support: "Support"
     privacy: "Privacy"
     alternate_locale: "Version française"
+    nav: "Site links"
+    groups:
+      markets: "Markets"
+      history: "Index history"
+      tools: "Tools"
+      site: "VantageLedger"
 
   privacy:
     seo:
