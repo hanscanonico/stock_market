@@ -28,6 +28,12 @@ RSpec.describe Investments::SimulationPage do
       expect(build_page(start_date: "not-a-date").start_date).to be_nil
       expect(build_page(start_date: "").start_date).to be_nil
     end
+
+    it "ends at the latest today", :aggregate_failures do
+      expect(build_page(end_date: Date.tomorrow.to_s).end_date).to eq(Date.current)
+      expect(build_page(end_date: Date.current.to_s).end_date).to eq(Date.current)
+      expect(build_page(end_date: Date.yesterday.to_s).end_date).to eq(Date.yesterday)
+    end
   end
 
   describe "#performing_simulation?" do
@@ -70,6 +76,13 @@ RSpec.describe Investments::SimulationPage do
     it "is :start_after_end for a start date after the end date" do
       page = build_page(asset_symbol: stock.symbol, amount: "100",
                         start_date: 1.month.from_now.to_date.to_s, end_date: 1.month.ago.to_date.to_s)
+      expect(page.simulation_error).to eq(:start_after_end)
+    end
+
+    it "is :start_after_end for a period that has yet to begin" do
+      create(:stock_value, asset: stock, date: Date.yesterday, close: 100.0)
+      page = build_page(asset_symbol: stock.symbol, amount: "100",
+                        start_date: 1.month.from_now.to_date.to_s, end_date: 1.year.from_now.to_date.to_s)
       expect(page.simulation_error).to eq(:start_after_end)
     end
 

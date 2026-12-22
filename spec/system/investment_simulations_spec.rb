@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Investment Simulations" do
+  include ActiveSupport::Testing::TimeHelpers
+
   before do
     driven_by(:rack_test)
     create(:stock)
@@ -154,6 +156,16 @@ RSpec.describe "Investment Simulations" do
                                         end_date: "2020-08-03")
 
       expect(page).to have_css(".simulation-period", text: "From April 2020 to August 2020", count: 1)
+    end
+
+    it "buys nothing after today", :aggregate_failures do
+      travel_to Date.new(2020, 8, 5)
+      visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, start_date: "2020-04-01",
+                                        end_date: "2030-12-31")
+
+      expect(page).to have_css(".simulation-period", text: "From April 2020 to August 2020")
+      expect(page).to have_css(".result-card", text: /TOTAL INVESTED\s*\$500.00/i)
+      expect(page).to have_field("end_date", with: "2020-08-05")
     end
 
     context "with a comparison" do

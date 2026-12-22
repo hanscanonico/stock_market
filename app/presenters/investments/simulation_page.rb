@@ -27,7 +27,7 @@ module Investments
     def end_date
       return @end_date if defined?(@end_date)
 
-      @end_date = parse_date(@params[:end_date])
+      @end_date = parse_date(@params[:end_date])&.then { |date| [date, Date.current].min }
     end
 
     def frequency
