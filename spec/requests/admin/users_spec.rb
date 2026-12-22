@@ -6,6 +6,32 @@ RSpec.describe "Admin::Users" do
   let(:admin) { create(:user, role: "admin") }
   let!(:target) { create(:user, email: "throwaway@example.com") }
 
+  describe "GET /admin/users" do
+    before { sign_in admin }
+
+    it "shows each user's current plan and role in their row" do
+      target.update!(plan: "pro", role: "admin")
+
+      get admin_users_path
+
+      row = response.parsed_body.at_css("#user_row_#{target.id}")
+      expect(row.at_css("select[name='user[plan]'] option[selected]").text).to eq(I18n.t("admin.users.plans.pro"))
+      expect(row.at_css("select[name='user[role]'] option[selected]").text).to eq(I18n.t("admin.users.roles.admin"))
+      expect(row.css("select[selected]")).to be_empty
+    end
+  end
+
+  describe "PATCH /admin/users/:id" do
+    before { sign_in admin }
+
+    it "answers with a row that shows the new plan" do
+      patch admin_user_path(target), params: { user: { plan: "pro" } }, as: :turbo_stream
+
+      row = response.parsed_body.at_css(%(turbo-stream[action="replace"][target="user_row_#{target.id}"] template))
+      expect(row.at_css("select[name='user[plan]'] option[selected]").text).to eq(I18n.t("admin.users.plans.pro"))
+    end
+  end
+
   describe "DELETE /admin/users/:id" do
     context "with an admin signed in" do
       before { sign_in admin }

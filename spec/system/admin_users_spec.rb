@@ -30,6 +30,24 @@ RSpec.describe "Admin users", :js do
     expect(page.evaluate_script("window.unreloaded")).to be(true)
   end
 
+  context "with a Pro user" do
+    it "sets them back to Free from the plan dropdown" do
+      subscriber = create(:user, :pro, email: "upgraded@example.com")
+      visit admin_users_path
+
+      within("#user_row_#{subscriber.id}") do
+        expect(page).to have_select("user[plan]", selected: I18n.t("admin.users.plans.pro"))
+        select I18n.t("admin.users.plans.free"), from: "user[plan]"
+      end
+
+      expect(page).to have_css(".toast-success", text: I18n.t("flash.admin.user_updated", email: "upgraded@example.com"))
+      within("#user_row_#{subscriber.id}") do
+        expect(page).to have_select("user[plan]", selected: I18n.t("admin.users.plans.free"))
+      end
+      expect(subscriber.reload.plan).to eq("free")
+    end
+  end
+
   context "with a user on a live subscription" do
     it "keeps the row and explains why" do
       subscriber = create(:user, :with_stripe, email: "payer@example.com")

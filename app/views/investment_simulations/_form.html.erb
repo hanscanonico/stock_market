@@ -16,7 +16,7 @@
       <div class="form-group">
         <%= f.label :frequency, t("investment_simulations.form.frequency"), class: "form-label" %>
         <%= f.select :frequency, [[t("investment_simulations.form.monthly"), "monthly"], [t("investment_simulations.form.yearly"), "yearly"]],
-                     {},
+                     { selected: @sim.frequency },
                      { class: "form-select" } %>
       </div>
     </div>
