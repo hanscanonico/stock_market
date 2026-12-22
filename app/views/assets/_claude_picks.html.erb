@@ -8,6 +8,9 @@
         <p class="text-xs text-muted mb-2">
           <%= link_to quote.agent.name, alpha_arena_agent_path(quote.agent.slug), class: "font-semibold" %><br>
           <%= arena_date(quote.on) %>, <%= t("assets.show.claude_picks.rank", rank: quote.rank, total: quote.total) %>
+          <% if quote.dropped %>
+            <br><%= t("assets.show.claude_picks.dropped") %>
+          <% end %>
         </p>
         <p class="text-sm m-0" lang="en"><%= quote.reason %></p>
       </li>
