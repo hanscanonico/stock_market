@@ -59,6 +59,14 @@ module Arena
       rules.flat_map(&:indicator_specs).map { |spec| Indicators::ConditionEvaluationService.window_for(spec) }.max || 0
     end
 
+    # The alerts that follow it, when one condition is enough to tell when it buys: { buy: ..., sell: ... }.
+    def alerts
+      return {} unless buy.one?
+
+      exits = sell.one? ? sell.first.alert_when(starts: true) : (buy.first.alert_when(starts: false) if sell.empty?)
+      { buy: buy.first.alert_when(starts: true), sell: exits }.compact
+    end
+
     def to_config
       { "category" => category, "symbols" => symbols.presence, "rank_by" => rank_by, "buy" => buy.map(&:to_config),
         "sell" => sell.map(&:to_config) }.compact

@@ -47,6 +47,27 @@ RSpec.describe "IndicatorAlerts" do
     end
   end
 
+  describe "GET /indicator_alerts/new as a visitor" do
+    let(:asset) { create(:stock) }
+    let(:condition) { { indicator_kind: "rsi", period: "14", output: "value", comparator: "crosses_below", threshold: "30.0" } }
+
+    it "asks to sign up, then opens the alert it was about to create", :aggregate_failures do
+      get new_indicator_alert_path(asset_id: asset.id, **condition, repeat: "0", user_id: "1")
+      expect(response).to redirect_to(new_user_registration_path)
+      expect(flash[:notice]).to include("It will be waiting for you.")
+
+      post user_session_path, params: { user: { email: user.email, password: user.password } }
+      expect(response).to redirect_to(new_indicator_alert_path(asset_id: asset.id, **condition))
+    end
+
+    it "asks to sign up for an empty form too" do
+      get new_indicator_alert_path
+
+      expect(response).to redirect_to(new_user_registration_path)
+      expect(flash[:notice]).to eq(I18n.t("gates.alerts_signup"))
+    end
+  end
+
   describe "POST /indicator_alerts with an invalid alert" do
     let(:invalid_params) do
       { indicator_alert: { asset_id: create(:stock).id, indicator_kind: "rsi", period: 14, output: "value",

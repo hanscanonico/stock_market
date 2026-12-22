@@ -1,0 +1,9 @@
+en:
+  arena:
+    alerts:
+      heading: "Get an email when it happens"
+      body:
+        one: "We check every close and email you early the next morning if the condition was met. Your first alert is free."
+        other: "We check every close and email you early the next morning if the condition was met. Your first %{count} alerts are free."
+      buy: "When it would buy:"
+      sell: "When it would sell:"

@@ -2,6 +2,9 @@
 
 <div class="container-narrow mt-6">
   <h1 class="text-2xl font-semibold mb-4"><%= t("alerts.new.title") %></h1>
+  <% if alert_filled_in?(@indicator_alert) %>
+    <p class="mb-4"><%= t("alerts.new.filled_in", condition: alert_condition_summary(@indicator_alert)) %></p>
+  <% end %>
   <%= render "form", indicator_alert: @indicator_alert, alertable_configs: @alertable_configs,
                      chosen_right_operand: @chosen_right_operand %>
 </div>

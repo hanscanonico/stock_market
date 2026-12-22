@@ -4,7 +4,7 @@ module StockAlerts
   class ShowPage
     SYMBOLS_SHOWN = 12
 
-    Example = Data.define(:key, :article, :condition, :matches) do
+    Example = Data.define(:key, :article, :condition, :prefill, :matches) do
       def total = matches.size
       def shown = matches.first(SYMBOLS_SHOWN)
       def hidden_count = total - shown.size
@@ -19,6 +19,7 @@ module StockAlerts
     def examples
       @examples ||= Indicators::AlertExample::ALL.map do |example|
         Example.new(key: example.key, article: example.article, condition: example.condition,
+                    prefill: example.params,
                     matches: result.matches.fetch(example.key, []))
       end
     end

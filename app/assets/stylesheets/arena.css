@@ -321,3 +321,15 @@
   color: var(--positive);
   font-weight: var(--font-weight-bold);
 }
+
+.arena-alert-links {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.arena-alert-links .btn {
+  white-space: normal;
+}

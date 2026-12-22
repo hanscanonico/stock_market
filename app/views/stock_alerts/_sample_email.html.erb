@@ -7,6 +7,6 @@
     <dt><%= t("indicator_alert_mailer.triggered.col_condition") %></dt>
     <dd><%= alert_condition_summary(example.condition) %></dd>
     <dt><%= t("indicator_alert_mailer.triggered.col_value") %></dt>
-    <dd><%= match.value.round(4) %></dd>
+    <dd><%= alert_measure(example.condition, match.value) %></dd>
   </dl>
 </div>

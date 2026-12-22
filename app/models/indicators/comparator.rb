@@ -4,6 +4,11 @@ module Indicators
   # Adding a comparator is one `register` call; its name flows into IndicatorAlert::COMPARATORS
   # (enum, validations, form selects).
   class Comparator
+    # The same comparison read from the other side: "SMA below price" is "price above SMA".
+    MIRRORED = { "is_above" => "is_below", "is_below" => "is_above",
+                 "crosses_above" => "crosses_below", "crosses_below" => "crosses_above" }.freeze
+    CROSSING = { "is_above" => "crosses_above", "is_below" => "crosses_below" }.freeze
+
     attr_reader :name
 
     def self.registry
@@ -17,6 +22,11 @@ module Indicators
     def self.fetch(name)
       registry.fetch(name)
     end
+
+    def self.mirrored(name) = MIRRORED[name]
+
+    # The day a level starts to hold.
+    def self.crossing(name) = CROSSING.fetch(name, name)
 
     def self.names
       registry.keys

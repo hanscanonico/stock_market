@@ -1,0 +1,20 @@
+<%# locals: (alerts:) %>
+<section class="arena-panel">
+  <h2 class="arena-panel-title"><%= t("arena.alerts.heading") %></h2>
+  <p class="text-muted"><%= t("arena.alerts.body", count: Entitlement::FREE_ACTIVE_ALERTS) %></p>
+  <ul class="arena-alert-links">
+    <% alerts.each do |side, params| %>
+      <li>
+        <%= t("arena.alerts.#{side}") %>
+        <% condition = alert_condition_summary(ScreenerCriteria.new(params.except("asset_id"))) %>
+        <% if !user_signed_in? || can?(:create_indicator_alert, :asset) %>
+          <%= link_to condition, new_indicator_alert_path(params), class: "btn btn-outline btn-sm", rel: "nofollow" %>
+        <% else %>
+          <%= paywall_link_to class: "btn btn-outline btn-sm" do %>
+            <%= condition %> <span class="badge badge-warning"><%= t("gates.badge_pro") %></span>
+          <% end %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</section>

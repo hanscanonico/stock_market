@@ -26,7 +26,7 @@ RSpec.describe "The page about stock alerts" do
       expect(example("RSI falls below 30")).to have_text("1 stock met it:").and have_link("DROP", href: "/instruments/DROP")
       expect(example("RSI rises above 70")).to have_text("No stock we follow met it.")
       expect(find(".sample-email")).to have_text("1 indicator alert triggered").and have_text("DROP — Drop Inc.")
-                                   .and have_text("RSI (14) crosses below 30")
+                                   .and have_text("RSI (14) crosses below 30").and have_text(/RSI \(14\): \d/)
       expect(page).to have_text("A free account has 1 active alert.")
 
       within("main") { click_link "Create a free account", match: :first }
@@ -77,5 +77,9 @@ RSpec.describe "The page about stock alerts" do
     within("main") { click_link "Create an alert", match: :first }
 
     expect(page).to have_current_path(new_indicator_alert_path)
+
+    visit "/stock-alerts"
+    within(example("RSI falls below 30")) { click_link "Set this alert" }
+    expect(page).to have_text("Filled in for you: RSI (14) crosses below 30.")
   end
 end

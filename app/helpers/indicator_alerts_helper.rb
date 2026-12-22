@@ -1,15 +1,31 @@
 # frozen_string_literal: true
 
 module IndicatorAlertsHelper
+  # A comparison with the price is stored with the price on the right, but reads better the other way round.
   def alert_condition_summary(alert)
-    left_label  = alert_series_label(alert.indicator_kind, alert.period, alert.output)
-    comparator  = t("alerts.comparators.#{alert.comparator}")
-    right_label = if alert.threshold.present?
-                    number_with_precision(alert.threshold, precision: 4, strip_insignificant_zeros: true)
-                  else
-                    alert_series_label(alert.compare_kind, alert.compare_period, alert.compare_output)
-                  end
-    "#{left_label} #{comparator} #{right_label}"
+    left = alert_left_label(alert)
+    comparator = alert.comparator
+    right = if alert.threshold.present?
+              number_with_precision(alert.threshold, precision: 4, strip_insignificant_zeros: true)
+            else
+              alert_series_label(alert.compare_kind, alert.compare_period, alert.compare_output)
+            end
+    left, comparator, right = right, Indicators::Comparator.mirrored(comparator), left if alert.compare_kind == "price"
+    "#{left} #{t("alerts.comparators.#{comparator}")} #{right}"
+  end
+
+  def alert_left_label(alert)
+    alert_series_label(alert.indicator_kind, alert.period, alert.output)
+  end
+
+  # Names the value an email gives, as the condition may start with the price instead.
+  def alert_measure(alert, value)
+    t("alerts.measure", name: alert_left_label(alert), value: value&.round(4))
+  end
+
+  def alert_filled_in?(alert)
+    alert.errors.empty? && alert.indicator_kind.present? && alert.comparator.present? &&
+      (alert.threshold.present? || alert.compare_kind.present?)
   end
 
   def alert_series_label(kind, period, output)

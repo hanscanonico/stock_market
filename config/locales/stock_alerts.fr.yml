@@ -24,6 +24,7 @@ fr:
       other: "%{count} actions la remplissaient :"
     more: "et %{count} de plus"
     guide: "Comment le lire"
+    set: "Créer cette alerte sur un actif que vous suivez"
     examples:
       rsi_oversold:
         title: "Le RSI passe sous 30"
@@ -36,7 +37,7 @@ fr:
         meaning: "L'élan à court terme s'améliore. Cela arrive souvent : cette alerte envoie plus d'e-mails que les autres."
       above_upper_band:
         title: "Le cours clôture au-dessus de la bande de Bollinger supérieure"
-        meaning: "La clôture est anormalement haute par rapport aux 20 derniers jours. Dans une alerte, cela s'écrit comme la bande qui passe sous le cours."
+        meaning: "La clôture est anormalement haute par rapport aux 20 derniers jours. Dans le formulaire d'alerte, c'est la bande qui passe sous le cours."
     email_title: "Ce que dit l'e-mail"
     how_title: "Comment fonctionnent les alertes"
     how:
