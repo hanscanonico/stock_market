@@ -73,6 +73,7 @@ Rails.application.routes.draw do
     resources :stock_falls, path: "when-stocks-fall", only: :index
     resources :performers, path: "best-performing-stocks", only: %i[index show], param: :year,
                            constraints: { year: /\d{4}/ }
+    resources :volatilities, path: "most-volatile-stocks", only: :index
     resources :comparisons, path: "compare", only: %i[index show], param: :pair, constraints: { pair: %r{[^/]+} }
     resources :watchlist_items, only: [:create, :destroy]
     get "support", to: "pages#support", as: :support

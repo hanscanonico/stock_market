@@ -14,7 +14,8 @@ RSpec.describe "Footer" do
       visit "/support"
 
       expect(lists).to eq(
-        "Markets" => ["Assets", "Market movers", "Best performers", "CAC 40 stocks", "Markets this year", "Stock splits"],
+        "Markets" => ["Assets", "Market movers", "Best performers", "Most volatile stocks", "CAC 40 stocks", "Markets this year",
+                      "Stock splits"],
         "Index history" => ["Returns by holding period", "Returns by month", "January barometer", "Presidential cycle",
                             "French elections", "Record highs", "Best and worst days", "Bear markets", "When stocks fall"],
         "Tools" => ["Investment Simulation", "Compare", "Stock alerts", "Strategy backtests"],

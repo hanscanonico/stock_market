@@ -11,6 +11,7 @@ module LlmsTxt
       "/instruments" => "seo.instruments",
       "/movers" => "seo.movers",
       "/best-performing-stocks" => "performers.llms_txt",
+      "/most-volatile-stocks" => "volatilities.llms_txt",
       "/markets" => "markets.llms_txt",
       "/cac-40-stocks" => "cac40_stocks.llms_txt",
       "/holding-periods" => "holding_periods.llms_txt",

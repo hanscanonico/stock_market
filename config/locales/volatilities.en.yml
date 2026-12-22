@@ -1,0 +1,35 @@
+en:
+  volatilities:
+    nav: "Most volatile stocks"
+    seo:
+      title: "Most Volatile US Stocks, and the Steadiest"
+      description: "The US stocks we follow whose prices swung the most and the least in a year, with the largest fall of each, and the stocks of France's CAC 40. Updated every trading day."
+    llms_txt:
+      title: "The most volatile and the steadiest stocks"
+      description: "The US stocks we follow and the CAC 40 stocks ranked by their volatility over a year, with the largest fall of each."
+    title: "The most volatile stocks, and the steadiest"
+    intro: "Volatility measures how much a price swings from one day to the next. The higher it is, the further the stock can end up from where you bought it, in either direction."
+    groups:
+      us:
+        title: "US stocks"
+        index: "The S&P 500: volatility %{volatility}, largest fall %{fall}."
+      cac40:
+        title: "The CAC 40, steadiest first"
+        index: "The index itself: volatility %{volatility}, largest fall %{fall}."
+    compared:
+      one: "%{count} stock compared over the year to the close of %{date}."
+      other: "%{count} stocks compared over the year to the close of %{date}."
+    missing:
+      one: "%{count} member is missing, for lack of a full year of prices up to that day."
+      other: "%{count} members are missing, for lack of a full year of prices up to that day."
+    steadiest: "The steadiest"
+    most_volatile: "The most volatile"
+    columns:
+      volatility: "Volatility"
+      largest_fall: "Largest fall from a high"
+    reading:
+      title: "How to read these figures"
+      volatility: "Volatility: the standard deviation of the daily changes over a year, as a yearly rate. An index swings less than most of its stocks, because their moves partly cancel out."
+      fall: "Largest fall: the change from the highest close to the lowest one that followed, within the year. A steady stock can still fall a long way, a little every day."
+      takeover: "A stock that is being bought for cash hardly moves until the purchase is complete, so it can look steady for that reason alone."
+      coverage: "Covers the US-listed stocks we follow that trade at $1 or more, not the whole market, and the members of the CAC 40 as published by Euronext, checked on %{date}. A stock that has traded for less than a year is left out. Prices are adjusted for splits and dividends."

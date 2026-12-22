@@ -1,0 +1,36 @@
+<% set_seo(title: t("volatilities.seo.title"), description: t("volatilities.seo.description"), canonical: volatilities_path) %>
+
+<div class="container mt-6">
+  <h1 class="text-2xl font-bold"><%= t("volatilities.title") %></h1>
+  <p class="mt-4"><%= t("volatilities.intro") %></p>
+  <% if @page.groups.any? %>
+    <% @page.groups.each do |group| %>
+      <section class="mt-6" id="<%= group.key %>">
+        <h2 class="text-xl font-semibold"><%= t("volatilities.groups.#{group.key}.title") %></h2>
+        <p class="text-muted text-sm mt-1">
+          <%= t("volatilities.compared", count: group.rows.size, date: l(group.date, format: :session)) %>
+          <% if group.index %>
+            <%= t("volatilities.groups.#{group.key}.index",
+                  volatility: article_percent(group.index.volatility, signed: false),
+                  fall: article_percent(group.index.largest_fall)) %>
+          <% end %>
+          <%= t("volatilities.missing", count: group.missing_count) if group.missing_count.positive? %>
+        </p>
+        <%= render "group_#{group.key}", group: group %>
+      </section>
+    <% end %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("volatilities.reading.title") %></h2>
+    <% %w[volatility fall takeover coverage].each do |note| %>
+      <p class="mt-2"><%= t("volatilities.reading.#{note}", date: l(@page.members_checked_on, format: :session)) %></p>
+    <% end %>
+    <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("stock_falls.nav"), stock_falls_path %></li>
+      <li class="mt-1"><%= link_to_article "vix-volatility-index" %></li>
+      <li class="mt-1"><%= link_to_article "asset-allocation-diversification" %></li>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("performers.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

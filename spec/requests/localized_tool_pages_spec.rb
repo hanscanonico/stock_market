@@ -19,6 +19,7 @@ RSpec.describe "French tool and support pages" do
     "/movers" => "/fr/movers",
     "/stock-splits" => "/fr/stock-splits",
     "/cac-40-stocks" => "/fr/cac-40-stocks",
+    "/most-volatile-stocks" => "/fr/most-volatile-stocks",
     "/holding-periods" => "/fr/holding-periods",
     "/bear-markets" => "/fr/bear-markets",
     "/record-highs" => "/fr/record-highs",

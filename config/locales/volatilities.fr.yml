@@ -1,0 +1,35 @@
+fr:
+  volatilities:
+    nav: "Actions les plus volatiles"
+    seo:
+      title: "Actions les plus volatiles du CAC 40, et les plus stables"
+      description: "Les actions du CAC 40 classées selon leur volatilité sur un an, avec la plus forte baisse de chacune, et les actions américaines les plus volatiles et les plus stables. Classement mis à jour chaque jour de bourse."
+    llms_txt:
+      title: "Les actions les plus volatiles et les plus stables"
+      description: "Les actions du CAC 40 et les actions américaines que nous suivons, classées selon leur volatilité sur un an, avec la plus forte baisse de chacune."
+    title: "Les actions les plus volatiles, et les plus stables"
+    intro: "La volatilité mesure l'ampleur des variations d'un cours d'un jour à l'autre. Plus elle est élevée, plus l'action peut s'éloigner de votre prix d'achat, à la hausse comme à la baisse."
+    groups:
+      us:
+        title: "Actions américaines"
+        index: "Le S&P 500 : volatilité %{volatility}, plus forte baisse %{fall}."
+      cac40:
+        title: "Le CAC 40, de la plus stable à la plus volatile"
+        index: "L'indice lui-même : volatilité %{volatility}, plus forte baisse %{fall}."
+    compared:
+      one: "%{count} action comparée sur l'année qui se termine à la clôture du %{date}."
+      other: "%{count} actions comparées sur l'année qui se termine à la clôture du %{date}."
+    missing:
+      one: "Il manque %{count} membre, faute d'un an de cours jusqu'à cette date."
+      other: "Il manque %{count} membres, faute d'un an de cours jusqu'à cette date."
+    steadiest: "Les plus stables"
+    most_volatile: "Les plus volatiles"
+    columns:
+      volatility: "Volatilité"
+      largest_fall: "Plus forte baisse depuis un sommet"
+    reading:
+      title: "Comment lire ces chiffres"
+      volatility: "Volatilité : l'écart-type des variations quotidiennes sur un an, exprimé sur une base annuelle. Un indice varie moins que la plupart de ses actions, car leurs mouvements se compensent en partie."
+      fall: "Plus forte baisse : l'évolution de la clôture la plus haute à la plus basse qui l'a suivie, dans l'année. Une action stable peut tout de même beaucoup baisser, un peu chaque jour."
+      takeover: "Une action visée par un rachat en espèces ne bouge presque plus jusqu'à la fin de l'opération : elle peut paraître stable pour cette seule raison."
+      coverage: "Les classements portent sur les actions cotées aux États-Unis que nous suivons et qui valent au moins 1 $, pas sur tout le marché, et sur les membres du CAC 40 publiés par Euronext, vérifiés le %{date}. Une action cotée depuis moins d'un an n'y figure pas. Les cours sont ajustés des divisions et des dividendes."

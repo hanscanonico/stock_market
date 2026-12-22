@@ -8,15 +8,13 @@ module Assets
     STRIP_ANCHORS = ReturnsStripService::WINDOWS.to_h { |window| window.values_at(:label, :anchor) }.freeze
     PERIODS = { year_to_date: STRIP_ANCHORS.fetch("YTD"), year: STRIP_ANCHORS.fetch("1Y"),
                 five_years: STRIP_ANCHORS.fetch("5Y"), ten_years: ->(today) { today - 3652 } }.freeze
-    # A stock further behind the others has stopped trading, or its prices have stopped coming.
-    MAX_LAG = 5
     MAX_START_AGE = PerformersService::MAX_START_AGE
 
     Row = Data.define(:symbol, :name, :price, :currency, :returns)
     Result = Data.define(:session_date, :rows)
 
     def initialize(symbols:, today: Date.current)
-      @symbols = symbols
+      @session = GroupSession.new(symbols)
       @today = today
     end
 
@@ -26,15 +24,8 @@ module Assets
 
     private
 
-    def stocks
-      @stocks ||= begin
-        priced = Asset.where(symbol: @symbols).where.not(current_price_date: nil).to_a
-        newest = priced.map(&:current_price_date).max
-        priced.select { |stock| stock.current_price_date >= newest - MAX_LAG }
-      end
-    end
-
-    def session_date = @session_date ||= stocks.map(&:current_price_date).min
+    def stocks = @session.stocks
+    def session_date = @session.date
 
     def row(stock)
       price = last_closes[stock.id]
