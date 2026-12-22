@@ -118,7 +118,7 @@ RSpec.describe Investments::SimulationCalculatorService do
 
     context "with edge case dates" do
       let(:test_start_date) { Date.new(2024, 1, 31) }
-      let(:test_end_date) { Date.new(2024, 3, 31) }
+      let(:test_end_date) { Date.new(2024, 4, 1) }
       let!(:stock_value1) { create(:stock_value, asset: stock, date: Date.new(2024, 1, 31), open: 100.0, high: 105.0, low: 95.0, close: 100.0) }
       let!(:stock_value2) { create(:stock_value, asset: stock, date: Date.new(2024, 2, 29), open: 110.0, high: 115.0, low: 105.0, close: 110.0) }
       let!(:stock_value3) { create(:stock_value, asset: stock, date: Date.new(2024, 3, 31), open: 120.0, high: 125.0, low: 115.0, close: 120.0) }
@@ -132,9 +132,61 @@ RSpec.describe Investments::SimulationCalculatorService do
           frequency: :monthly
         ).call
 
-        # Should count: Jan 31, Feb 29 (last day of Feb), Mar 31 = 3 investments
+        # Jan 31, Feb 29 (last day of February), Mar 31
         expect(result[:investment_count]).to eq(3)
         expect(result[:total_invested]).to eq(amount * 3)
+        expect(result[:total_shares]).to eq([100.0, 110.0, 120.0].sum { |close| amount / close }.round(6))
+      end
+    end
+
+    context "with a start day that a shorter month cuts short" do
+      def simulate(start_date:, end_date:, frequency: :monthly)
+        described_class.call(asset: stock, amount: amount, start_date: start_date, end_date: end_date,
+                             frequency: frequency)
+      end
+
+      def bars(prices)
+        prices.each { |date, close| create(:stock_value, asset: stock, date: Date.parse(date), close: close) }
+      end
+
+      it "returns to the 31st in every month long enough for it" do
+        bars("2024-01-31" => 100.0, "2024-02-29" => 100.0, "2024-03-29" => 50.0, "2024-03-31" => 200.0,
+             "2024-04-29" => 50.0, "2024-04-30" => 200.0, "2024-05-29" => 50.0, "2024-05-31" => 200.0)
+
+        result = simulate(start_date: Date.new(2024, 1, 31), end_date: Date.new(2024, 6, 1))
+        invested = result[:chart_data][:datasets].find { |dataset| dataset[:key] == :cumulative_invested }[:data]
+        invested_on = result[:chart_data][:labels].zip(invested).to_h
+
+        expect(result).to include(investment_count: 5, total_shares: 3.5)
+        expect(invested_on.values_at("2024-03-29", "2024-03-31")).to eq([200.0, 300.0])
+      end
+
+      it "returns to the 30th after February" do
+        bars("2023-12-30" => 100.0, "2024-01-30" => 100.0, "2024-02-29" => 100.0, "2024-03-29" => 50.0,
+             "2024-03-30" => 200.0, "2024-04-29" => 50.0, "2024-04-30" => 200.0)
+
+        result = simulate(start_date: Date.new(2023, 12, 30), end_date: Date.new(2024, 5, 1))
+
+        expect(result).to include(investment_count: 5, total_shares: 4.0)
+      end
+
+      it "buys on 29 February again in the next leap year" do
+        bars("2020-02-29" => 100.0, "2021-02-28" => 100.0, "2022-02-28" => 100.0, "2023-02-28" => 100.0,
+             "2024-02-28" => 50.0, "2024-02-29" => 200.0)
+
+        result = simulate(start_date: Date.new(2020, 2, 29), end_date: Date.new(2024, 3, 1), frequency: :yearly)
+
+        expect(result).to include(investment_count: 5, total_shares: 4.5)
+      end
+
+      context "with the end date between the shortened day and the start day" do
+        it "leaves out the purchase that falls after the end date" do
+          bars("2024-01-31" => 100.0, "2024-02-29" => 100.0, "2024-03-29" => 50.0)
+
+          result = simulate(start_date: Date.new(2024, 1, 31), end_date: Date.new(2024, 3, 30))
+
+          expect(result).to include(investment_count: 2, total_shares: 2.0, total_invested: 200.0)
+        end
       end
     end
 

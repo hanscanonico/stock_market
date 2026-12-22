@@ -49,10 +49,6 @@ module Investments
       @frequency == :monthly
     end
 
-    def yearly?
-      @frequency == :yearly
-    end
-
     def total_invested
       @total_invested ||= @amount * investment_count
     end
@@ -60,11 +56,15 @@ module Investments
     def investment_dates
       return to_enum(:investment_dates) unless block_given?
 
-      current = @start_date.to_date
-      loop do
-        yield current
-        current = next_investment_date(current)
-        break if current >= @end_date
+      start = @start_date.to_date
+      months = monthly? ? 1 : 12
+      yield start
+      (1..).each do |period|
+        # From the start, not the previous date, so a day a short month clamped comes back.
+        date = start >> (period * months)
+        break if date >= @end_date
+
+        yield date
       end
     end
 
@@ -142,33 +142,6 @@ module Investments
       @asset.asset_values
             .by_date_range(@start_date.to_date, @end_date)
             .to_a
-    end
-
-    def next_investment_date(date)
-      if monthly?
-        next_month_same_day(date)
-      else
-        next_year_same_day(date)
-      end
-    end
-
-    def next_month_same_day(date)
-      next_date = date.next_month
-      # If the day doesn't exist in next month (e.g., Jan 31 -> Feb 31), use last day of month
-      if next_date.day != date.day && date.day > 28
-        next_date.end_of_month
-      else
-        next_date
-      end
-    end
-
-    def next_year_same_day(date)
-      next_date = date.next_year
-      if date.month == 2 && date.day == 29 && !Date.leap?(next_date.year)
-        Date.new(next_date.year, 2, 28)
-      else
-        next_date
-      end
     end
 
     def process_asset_values(asset_values)
