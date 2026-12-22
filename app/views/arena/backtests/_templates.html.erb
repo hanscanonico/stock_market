@@ -1,5 +1,5 @@
 <h2 class="text-base font-semibold mb-2"><%= t("arena.backtests.new.templates") %></h2>
-<div class="arena-templates mb-6">
+<div class="arena-templates mb-4">
   <% form.templates.each do |template| %>
     <%= link_to new_arena_backtest_path(template: template.key), class: "arena-template",
                                                                  aria: { current: ("true" if template == form.template) } do %>
@@ -8,3 +8,9 @@
     <% end %>
   <% end %>
 </div>
+<% if form.example %>
+  <p class="text-sm mb-6">
+    <strong><%= form.template.name %></strong>: <%= arena_example_line(form.example) %>
+    <%= link_to t("arena.examples.see"), arena_example_path(form.template.slug) %> · <%= link_to t("arena.examples.all"), arena_examples_path %>
+  </p>
+<% end %>

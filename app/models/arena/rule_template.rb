@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
 module Arena
-  # Ready-made rulebooks to start from, in config/arena_rule_templates.yml.
-  RuleTemplate = Data.define(:key, :config) do
+  # Ready-made rulebooks to start from, in config/arena_rule_templates.yml. +guide+ is the article that explains one.
+  RuleTemplate = Data.define(:key, :guide, :config) do
     def self.all
       @all ||= YAML.load_file(Rails.root.join("config/arena_rule_templates.yml"))
-                   .map { |key, config| new(key: key, config: config) }
+                   .map { |key, fields| new(key: key, guide: fields["guide"], config: fields.except("guide")) }
     end
 
     def self.default
@@ -16,7 +16,18 @@ module Arena
       all.find { |template| template.key == key }
     end
 
+    def self.explained_by(article)
+      all.find { |template| template.guide == article.id }
+    end
+
     def name = I18n.t("arena.rule_templates.#{key}.name")
     def pitch = I18n.t("arena.rule_templates.#{key}.pitch")
+    def slug = key.dasherize
+    def article = Article.find(guide)
+
+    # Its stored result, without the long series.
+    def example
+      Backtest.examples.without_series.find_by(example_key: key)
+    end
   end
 end

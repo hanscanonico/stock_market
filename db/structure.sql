@@ -117,7 +117,7 @@ ALTER SEQUENCE public.arena_backtest_rounds_id_seq OWNED BY public.arena_backtes
 
 CREATE TABLE public.arena_backtests (
     id bigint NOT NULL,
-    user_id bigint NOT NULL,
+    user_id bigint,
     token character varying NOT NULL,
     fingerprint character varying NOT NULL,
     strategy_key character varying NOT NULL,
@@ -148,7 +148,9 @@ CREATE TABLE public.arena_backtests (
     even_split jsonb DEFAULT '[]'::jsonb NOT NULL,
     even_split_size integer,
     late_starts jsonb DEFAULT '[]'::jsonb NOT NULL,
-    benchmark_return_pct numeric
+    benchmark_return_pct numeric,
+    example_key character varying,
+    CONSTRAINT arena_backtests_owned_or_example CHECK (((user_id IS NOT NULL) OR (example_key IS NOT NULL)))
 );
 
 
@@ -1912,6 +1914,13 @@ CREATE UNIQUE INDEX index_arena_backtest_rounds_on_arena_backtest_id_and_positio
 
 
 --
+-- Name: index_arena_backtests_on_example_key; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_arena_backtests_on_example_key ON public.arena_backtests USING btree (example_key);
+
+
+--
 -- Name: index_arena_backtests_on_token; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -2504,6 +2513,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261222180000'),
 ('20261222150000'),
 ('20261222140001'),
 ('20261222140000'),

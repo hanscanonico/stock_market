@@ -8,6 +8,10 @@ module Arena
       def edge_pct = benchmark_return_pct && (return_pct - benchmark_return_pct)
     end
 
+    def self.for_example(backtest, ability: nil)
+      new(backtest: backtest, viewer: nil, ability: ability, paginate: FIRST_PAGE)
+    end
+
     def self.build(token:, ability:, viewer: nil, paginate: FIRST_PAGE)
       new(backtest: Backtest.find_by!(token: token), viewer: viewer, ability: ability, paginate: paginate)
     end

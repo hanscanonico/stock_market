@@ -1,0 +1,38 @@
+<% set_seo(title: t("arena.examples.seo.title"), description: t("arena.examples.seo.description"), canonical: arena_examples_url, noindex: @page.examples.empty?) %>
+
+<div class="container mt-6">
+  <p class="text-sm mb-2"><%= link_to t("arena.agent.back"), alpha_arena_path %></p>
+  <header class="arena-header mb-6">
+    <h1 class="arena-title"><%= t("arena.examples.headline") %></h1>
+    <p class="arena-lead">
+      <%= t("arena.examples.lead", stake: arena_money(Arena::Backtest::STAKE)) %>
+      <%= t(@page.examples.any? ? "arena.examples.winners" : "arena.examples.none_yet", count: @page.winners_count, total: @page.examples.size) %>
+    </p>
+  </header>
+
+  <% if @page.examples.any? %>
+    <div class="assets-table-container">
+      <table class="assets-table">
+        <thead>
+          <tr>
+            <th><%= t("arena.examples.table.strategy") %></th>
+            <th class="text-right"><%= t("arena.backtests.summary.became", amount: arena_money(Arena::Backtest::STAKE)) %></th>
+            <th class="text-right"><%= t("arena.examples.table.held") %></th>
+            <th class="text-right"><%= t("arena.agent.max_drawdown") %></th>
+            <th class="text-right"><%= t("arena.table.trades") %></th>
+            <th class="text-right"><%= t("arena.examples.table.since") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <%= render partial: "arena/examples/example", collection: @page.examples %>
+        </tbody>
+      </table>
+    </div>
+    <div class="arena-notes text-xs text-muted mt-4 mb-6">
+      <p><%= t("arena.examples.note") %></p>
+      <p><%= t("arena.backtests.hypothetical") %></p>
+    </div>
+  <% end %>
+
+  <%= render "arena/offer" %>
+</div>

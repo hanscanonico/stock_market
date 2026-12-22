@@ -50,16 +50,7 @@
       </div>
     </div>
   <% else %>
-    <%= render "arena/backtests/summary", page: @page %>
-
-    <section class="arena-panel">
-      <h2 class="arena-panel-title"><%= t("arena.backtests.show.equity") %></h2>
-      <p class="text-sm text-muted m-0"><%= t("arena.backtests.show.prices_through", date: l(@page.data_through, format: :long)) %></p>
-      <%= render "arena/line_chart", data: @page.chart_data, options: @page.chart_options, label: t("arena.backtests.show.equity") %>
-    </section>
-
-    <%= render "arena/backtests/years", page: @page %>
-    <%= render "arena/backtests/rounds", page: @page unless @page.continuous? %>
+    <%= render "arena/backtests/results", page: @page %>
   <% end %>
 
   <%= render "arena/offer" unless @page.owner? %>

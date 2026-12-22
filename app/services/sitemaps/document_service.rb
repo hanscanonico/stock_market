@@ -106,9 +106,22 @@ module Sitemaps
                                                   lastmod: change_dates.values.max)
       add_localized_urls(builder, "/alpha-arena/results", priority: "0.7", changefreq: "weekly",
                                                           lastmod: Arena::Snapshot.last_settlement_date)
+      add_arena_examples(builder)
       agents.each do |id, slug|
         add_localized_urls(builder, "/alpha-arena/#{slug}", priority: "0.6", changefreq: "daily",
                                                             lastmod: change_dates[id])
+      end
+    end
+
+    def add_arena_examples(builder)
+      dates = Arena::Backtest.examples.pluck(:example_key, :data_through).to_h
+      return if dates.empty?
+
+      add_localized_urls(builder, "/alpha-arena/examples", priority: "0.7", changefreq: "weekly",
+                                                           lastmod: dates.values.max)
+      Arena::RuleTemplate.all.select { |template| dates.key?(template.key) }.each do |template|
+        add_localized_urls(builder, "/alpha-arena/examples/#{template.slug}", priority: "0.7", changefreq: "weekly",
+                                                                              lastmod: dates[template.key])
       end
     end
 

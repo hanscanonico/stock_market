@@ -79,6 +79,10 @@ RSpec.describe Arena::Rulebook do
         expect(Arena::Rulebook.build(template.config).tap(&:validate).errors.full_messages).to be_empty
       end
 
+      it "points #{key} to a guide" do
+        expect(template.article).to be_present
+      end
+
       it "names #{key} in both languages" do
         texts = I18n.available_locales.flat_map { |locale| I18n.with_locale(locale) { [template.name, template.pitch] } }
 

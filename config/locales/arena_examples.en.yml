@@ -1,0 +1,34 @@
+en:
+  arena:
+    examples:
+      nav: "Strategy backtests"
+      headline: "Do popular trading strategies beat the market?"
+      lead: "Each strategy started with %{stake}, followed its rules day by day over real past prices and paid trading costs."
+      winners:
+        zero: "None of the %{total} beat simply holding."
+        one: "Only %{count} of %{total} beat simply holding."
+        other: "%{count} of %{total} beat simply holding."
+      none_yet: "The first results arrive tomorrow."
+      note: "Stock strategies are compared with the S&P 500, held through the SPY fund, and the crypto strategy with Bitcoin. Results are renewed every week."
+      title: "%{name}: the strategy, tested"
+      back: "← All tested strategies"
+      all: "All tested strategies"
+      line: "%{stake} became %{value} from %{from} to %{to}. Holding %{symbol} gave %{benchmark}."
+      line_alone: "%{stake} became %{value} from %{from} to %{to}."
+      see: "See the full result"
+      rules: "The rules it followed"
+      more: "Read next"
+      guide: "The guide behind it:"
+      in_article: "The strategy, tested on real prices"
+      table:
+        strategy: "Strategy"
+        held: "Holding gave"
+        since: "Since"
+      offer:
+        heading: "Would other rules do better?"
+        body: "Start from this strategy, change its rules, its list or its dates, and run it on the same prices."
+        button: "Change its rules"
+      seo:
+        title: "Do Trading Strategies Beat the Market? Backtests"
+        description: "Golden cross, buy the dip, breakout and crypto trend, each tested on about ten years of real daily prices with trading costs, next to simply holding."
+        example_title: "%{name} strategy backtest, %{from}-%{to}"

@@ -25,5 +25,22 @@ FactoryBot.define do
       fees_paid { 120 }
       equity { [["2025-03-03", 100_000.0], ["2025-03-28", 112_000.0]] }
     end
+
+    # The stored result of a ready-made strategy, belonging to nobody.
+    trait :example do
+      succeeded
+      user { nil }
+      example_key { "golden_cross" }
+      strategy_key { "custom_rules" }
+      horizon { "continuous" }
+      config do
+        Arena::StrategyRegistry.config_for("custom_rules", Arena::RuleTemplate.find(example_key).config)
+      end
+      benchmark_symbol { "SPY" }
+      ends_on { Date.new(2025, 4, 30) }
+      equity { [["2025-03-03", 100_000.0], ["2025-04-30", 112_000.0]] }
+      benchmark { [["2025-03-03", 100_000.0], ["2025-04-30", 105_000.0]] }
+      benchmark_return_pct { 5 }
+    end
   end
 end

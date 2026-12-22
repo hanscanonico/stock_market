@@ -1,0 +1,34 @@
+fr:
+  arena:
+    examples:
+      nav: "Stratégies testées"
+      headline: "Face au marché, que valent les stratégies de trading connues ?"
+      lead: "Chaque stratégie est partie de %{stake}, a suivi ses règles jour après jour sur de vrais prix passés et a payé des frais de transaction."
+      winners:
+        zero: "Aucune des %{total} n'a fait mieux que simplement conserver."
+        one: "Une seule sur %{total} a fait mieux que simplement conserver."
+        other: "%{count} sur %{total} ont fait mieux que simplement conserver."
+      none_yet: "Les premiers résultats arrivent demain."
+      note: "Les stratégies sur actions sont comparées au S&P 500, détenu via le fonds SPY, et la stratégie crypto au Bitcoin. Les résultats sont renouvelés chaque semaine."
+      title: "%{name} : la stratégie à l'épreuve"
+      back: "← Toutes les stratégies testées"
+      all: "Toutes les stratégies testées"
+      line: "%{stake} sont devenus %{value} du %{from} au %{to}. Conserver %{symbol} donnait %{benchmark}."
+      line_alone: "%{stake} sont devenus %{value} du %{from} au %{to}."
+      see: "Voir le résultat complet"
+      rules: "Les règles suivies"
+      more: "À lire ensuite"
+      guide: "Le guide qui l'explique :"
+      in_article: "La stratégie, testée sur de vrais prix"
+      table:
+        strategy: "Stratégie"
+        held: "Conserver donnait"
+        since: "Depuis"
+      offer:
+        heading: "D'autres règles feraient-elles mieux ?"
+        body: "Partez de cette stratégie, changez ses règles, sa liste ou ses dates, et lancez-la sur les mêmes prix."
+        button: "Modifier ses règles"
+      seo:
+        title: "Stratégies de trading face au marché : les tests"
+        description: "Croix dorée, achat des replis, cassure et tendance crypto, testées sur une dizaine d'années de prix quotidiens réels, frais compris, face à la simple conservation."
+        example_title: "%{name} : backtest de la stratégie, %{from}-%{to}"

@@ -1,0 +1,33 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Arena::ExampleBacktestsJob do
+  include ActiveJob::TestHelper
+
+  it "queues one replay for each example that is missing or old" do
+    create(:arena_backtest, :example, example_key: "golden_cross")
+    create(:arena_backtest, :example, example_key: "breakout", finished_at: 8.days.ago)
+
+    described_class.perform_now
+
+    queued = enqueued_jobs.select { |job| job["job_class"] == "Arena::ExampleBacktestJob" }
+    expect(queued.map { |job| [job["queue_name"], job["arguments"]] })
+      .to contain_exactly(["backtests", ["dip_in_uptrend"]], ["backtests", ["breakout"]], ["backtests", ["crypto_trend"]])
+  end
+
+  it "shares the users' limit of one replay at a time" do
+    user_run = Arena::BacktestJob.new(create(:arena_backtest))
+
+    expect(Arena::ExampleBacktestJob.new("breakout").concurrency_key).to eq(user_run.concurrency_key)
+  end
+
+  it "is scheduled every day" do
+    options = ActiveSupport::ConfigurationFile.parse(Rails.root.join("config/recurring.yml"))
+                                              .dig("production", "arena_example_backtests")
+    task = SolidQueue::RecurringTask.from_configuration("arena_example_backtests", **options.symbolize_keys)
+
+    expect(task).to be_valid
+    expect(task.next_time_after(Time.utc(2026, 12, 22, 9))).to eq(Time.utc(2026, 12, 23, 8, 15))
+  end
+end

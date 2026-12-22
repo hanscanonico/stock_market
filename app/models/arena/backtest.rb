@@ -12,7 +12,7 @@ module Arena
     # A worker killed mid-run (deploy, OOM) leaves its row running: past this, it no longer blocks its owner.
     STALLED_AFTER = 3.hours
 
-    belongs_to :user
+    belongs_to :user, optional: true # an example has none
     has_many :rounds, -> { order(:position) }, class_name: "Arena::BacktestRound", foreign_key: :arena_backtest_id,
                                                inverse_of: :backtest, dependent: :delete_all
 
@@ -21,9 +21,11 @@ module Arena
 
     scope :in_progress, -> { where(status: %w[queued running], updated_at: STALLED_AFTER.ago..) }
     scope :reusable, -> { status_succeeded.or(in_progress) }
+    scope :examples, -> { status_succeeded.where.not(example_key: nil) } # one stored result per RuleTemplate
     scope :without_series, -> { select(column_names - SERIES) }
     scope :created_since, ->(time) { where(created_at: time..) }
 
+    validates :user, presence: true, unless: :example_key?
     validates :strategy_key, inclusion: { in: ->(_) { StrategyRegistry.user_selectable.keys.map(&:to_s) } }
     validates :horizon, inclusion: { in: HORIZONS }
     validates :starts_on, :ends_on, :fingerprint, presence: true
@@ -60,7 +62,7 @@ module Arena
     end
 
     def strategy_label
-      StrategyRegistry.label_for(strategy_key)
+      template&.name || StrategyRegistry.label_for(strategy_key)
     end
 
     def settings
@@ -69,6 +71,15 @@ module Arena
 
     def frictionless?
       config["frictionless"].present?
+    end
+
+    # The ready-made strategy this is the stored result of.
+    def template
+      RuleTemplate.find(example_key) if example_key
+    end
+
+    def benchmark_value
+      benchmark_return_pct && (STAKE * (1 + (benchmark_return_pct / 100)))
     end
 
     def years

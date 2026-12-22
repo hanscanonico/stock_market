@@ -1,0 +1,72 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Arena::ExampleBacktestService do
+  include ActiveSupport::Testing::TimeHelpers
+
+  let(:template) { Arena::RuleTemplate.find("crypto_trend") }
+  let(:days) { (Date.new(2024, 3, 1)..Date.new(2025, 4, 30)).to_a }
+
+  before do
+    %w[BTC-USD ETH-USD SOL-USD XRP-USD].each.with_index(1) do |symbol, n|
+      seed_asset_values(create(:crypto, symbol: symbol), days) do |_date, i|
+        close = 100 + (Math.sin((i + (n * 9)) / 15.0) * 20) + (i * n * 0.05)
+        { open: close, close: close }
+      end
+    end
+  end
+
+  def example = Arena::Backtest.examples.find_by(example_key: "crypto_trend")
+
+  it "stores what the form proposes to a visitor, owned by nobody", :aggregate_failures do
+    described_class.call(template: template)
+
+    form = Arena::BacktestForm.build(params: { template: "crypto_trend" }, viewer: nil)
+    expect(example).to have_attributes(user: nil, horizon: "continuous", benchmark_symbol: "BTC-USD",
+                                       starts_on: Date.iso8601(form.starts_on), data_through: days.last)
+    expect(example.final_value).to be_positive
+    expect(example.rounds.first.trades).to be_present
+    expect(example.benchmark_value).to be_within(1).of(example.benchmark.last.last)
+  end
+
+  it "renews the same record, so its address never changes" do
+    described_class.call(template: template)
+    before = example
+
+    travel_to(8.days.from_now) { described_class.call(template: template) }
+
+    expect(Arena::Backtest.count).to eq(1)
+    expect(example).to have_attributes(id: before.id, token: before.token)
+    expect(example.rounds.count).to eq(1)
+    expect(example.finished_at).to be > before.finished_at
+  end
+
+  it "keeps the last result if a refresh fails", :aggregate_failures do
+    described_class.call(template: template)
+    before = example.attributes
+    allow(Arena::ReplayService).to receive(:call).and_raise("out of memory")
+
+    expect { described_class.call(template: template) }.to raise_error("out of memory")
+    expect(example.attributes).to eq(before)
+  end
+
+  it "says which strategy can't run, and why" do
+    Assets::Value.delete_all
+
+    expect { described_class.call(template: template) }.to raise_error(ArgumentError, /\Acrypto_trend: /)
+  end
+
+  describe ".due?" do
+    it "is true without a result, after a week, and once the rules change", :aggregate_failures do
+      expect(described_class).to be_due(template)
+
+      described_class.call(template: template)
+      expect(described_class).not_to be_due(template)
+      expect(described_class).to be_due(template.with(config: template.config.merge("top_n" => 5)))
+
+      example.update!(finished_at: 7.days.ago + 5.minutes)
+      expect(described_class).to be_due(template)
+    end
+  end
+end

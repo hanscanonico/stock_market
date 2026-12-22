@@ -68,6 +68,9 @@ production:
   alpha_arena_health_check:
     class: Arena::HealthCheckJob
     schedule: "30 6 * * *"
+  arena_example_backtests:
+    class: Arena::ExampleBacktestsJob
+    schedule: "15 8 * * *"
   process_outbox_events:
     class: Outbox::ProcessEventsJob
     schedule: every 15 minutes

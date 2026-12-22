@@ -31,6 +31,7 @@ module LlmsTxt
       "/investment_simulations" => "seo.investment_simulation",
       "/alpha-arena" => "seo.alpha_arena",
       "/alpha-arena/results" => "arena.results.seo",
+      "/alpha-arena/examples" => "arena.examples.seo",
       "/pricing" => "seo.pricing",
       "/articles" => "articles.index"
     }.freeze

@@ -17,7 +17,7 @@ RSpec.describe "Footer" do
         "Markets" => ["Assets", "Market movers", "Best performers", "CAC 40 stocks", "Markets this year", "Stock splits"],
         "Index history" => ["Returns by holding period", "Returns by month", "January barometer", "Presidential cycle",
                             "French elections", "Record highs", "Best and worst days", "Bear markets", "When stocks fall"],
-        "Tools" => ["Investment Simulation", "Compare", "Stock alerts"],
+        "Tools" => ["Investment Simulation", "Compare", "Stock alerts", "Strategy backtests"],
         "VantageLedger" => ["Pricing", "About", "Support", "Privacy", "Cookie settings", "Version française"]
       )
     end
