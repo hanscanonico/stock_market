@@ -50,6 +50,7 @@ en:
         currency: "%u%n"
         long_date: "%B %-d, %Y"
         short_date: "%b %-d, %Y"
+        compact_date: "%b %-d, %Y"
       years:
         one: "1 year"
         other: "%{count} years"
@@ -110,6 +111,23 @@ en:
         year_ago: "1 year earlier"
         range: "52-week range"
         caption_html: "Daily closes as of %{date}."
+      average_crosses:
+        table: "%{name}: golden and death crosses"
+        cross: "Cross"
+        at: "%{cross} at %{close}"
+        after:
+          s63: "% after 3 months"
+          s126: "% after 6 months"
+          s252: "% after 12 months"
+        golden: "Golden"
+        death: "Death"
+        caption_html: "%{name}: crosses since %{year}, on daily closes through %{date}. The changes run from the close on the day of the cross to the close %{horizons} trading days later. A dash means that this day hasn't come yet."
+      cross_states:
+        table: "Last cross of each market"
+        market: "Market"
+        last_cross: "Last cross"
+        gap: "50-day average against the 200-day"
+        caption_html: "Daily closes through %{date}."
       vix_years:
         summary: "Since %{from}, the VIX has averaged %{average}, and the S&P 500's volatility over the month that followed %{followed}. The VIX was the higher of the two on %{share} of days."
         table: "VIX and the volatility that followed, year by year"
@@ -228,9 +246,9 @@ en:
         headline: "How to Backtest a Trading Strategy, and Why the Best Result Is Often Luck"
         description: "The steps of an honest backtest, the mistakes that flatter it, and 32 trend rules tested on the S&P 500, before and after the year you would have trusted them."
       golden-cross-death-cross:
-        title: "Golden Cross and Death Cross Explained"
+        title: "Golden Cross and Death Cross: S&P 500 Today and Since 2000"
         headline: "Golden Cross vs. Death Cross: What 55 Years of S&P 500 Crossovers Show"
-        description: "What the golden cross and death cross are, how to spot a 50/200-day crossover, how reliable the signals have been, and how to get alerted."
+        description: "Is the S&P 500 in a golden cross or a death cross today? What the two signals mean, every cross since 2000, and what the index did over the next year."
       bollinger-bands:
         title: "Bollinger Bands Explained: Squeeze and Strategies"
         headline: "Bollinger Bands Explained: How to Use the Bands, %B and the Squeeze"

@@ -1,0 +1,32 @@
+<figure class="article-data">
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.average_crosses.table", name: result.series.name) %>">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.average_crosses.cross") %></th>
+          <% Articles::AverageCrossesService::HORIZONS.each do |sessions| %>
+            <th scope="col"><%= t("articles.data.average_crosses.after.s#{sessions}") %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.since(year).reverse_each do |cross| %>
+          <tr>
+            <th scope="row">
+              <%= article_compact_date(cross.date) %>
+              <span class="article-figure-sub whitespace-normal"><%= t("articles.data.average_crosses.at", cross: article_cross_label(cross), close: article_number(cross.close, precision: 0)) %></span>
+            </th>
+            <% cross.changes.each do |change| %>
+              <td><span class="article-figure <%= article_change_class(change) %>"><%= article_percent(change, unit: false) %></span></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.average_crosses.caption_html",
+          name: link_to_instrument(result.series.symbol, result.series.name), year: year, date: article_date(result.as_of),
+          horizons: Articles::AverageCrossesService::HORIZONS.to_sentence) %>
+  </figcaption>
+</figure>

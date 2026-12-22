@@ -44,6 +44,18 @@ module ArticleDataHelper
     article_data_block("snapshot", Articles::SnapshotService.call(symbols: symbols), unit: unit)
   end
 
+  def article_average_crosses(symbol, since:)
+    article_data_block("average_crosses", Articles::AverageCrossesService.call(symbol: symbol), year: since)
+  end
+
+  # Where each market stands today: under its last golden cross, or under its last death cross.
+  def article_cross_states(*symbols)
+    states = symbols.filter_map { |symbol| Articles::AverageCrossesService.call(symbol: symbol) }
+    article_data_block("cross_states", states.presence)
+  end
+
+  def article_cross_label(cross) = t("articles.data.average_crosses.#{cross.golden ? 'golden' : 'death'}")
+
   def article_vix_years = article_data_block("vix_years", Articles::VixYearsService.call)
 
   def article_level(value, series, unit)

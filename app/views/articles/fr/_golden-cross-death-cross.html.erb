@@ -2,7 +2,7 @@
   <p class="article-takeaways-title">À retenir</p>
   <ul>
     <li>Un golden cross se produit quand la moyenne mobile simple à 50 jours passe au-dessus de celle à 200 jours ; un death cross, quand elle passe en dessous.</li>
-    <li>Le S&amp;P 500 a connu 27 golden cross et 27 death cross entre 1971 et octobre 2026 : environ un golden cross tous les deux ans, chacun suivi d'un death cross.</li>
+    <li>Le S&amp;P 500 a connu 27 golden cross et 27 death cross entre 1971 et octobre 2026 : environ un golden cross tous les deux ans, avec un death cross entre chaque.</li>
     <li>L'indice était plus haut 12 mois après 24 des 27 golden cross, avec un gain médian d'environ 13 %, contre 11 % pour l'ensemble des séances.</li>
     <li>Le death cross a été un mauvais signal de vente : l'indice était plus haut un an plus tard dans 20 cas sur 27, et dans 17 cas il n'a jamais clôturé plus de 10 % sous son niveau du jour du croisement dans l'année suivante.</li>
     <li>Les deux signaux sont en retard par construction : au death cross médian, l'indice était déjà environ 8,5 % sous son plus haut sur 52 semaines.</li>
@@ -24,6 +24,12 @@
 
 <p>Certains traders utilisent des moyennes exponentielles, plus réactives ; la définition classique, testée ici, repose sur des moyennes simples. Pour la différence entre les deux, lisez notre article sur les <%= link_to_article "moving-averages-sma-vs-ema", "moyennes mobiles simples et exponentielles" %>.</p>
 
+<h2>Golden cross ou death cross : où en sont les marchés aujourd'hui ?</h2>
+
+<p>Un golden cross reste en vigueur jusqu'au death cross suivant, et inversement. Plus les deux moyennes sont proches, plus le prochain croisement peut arriver vite.</p>
+
+<%= article_cross_states "^FCHI", "^GSPC", "^NDX", "BTC-USD" %>
+
 <h2>Comment repérer un croisement MM50/MM200 sur un graphique</h2>
 
 <p>Sur n'importe quelle page d'instrument de VantageLedger, ajoutez la SMA depuis le sélecteur d'indicateurs et cochez à la fois les périodes 50 et 200 jours. Le croisement est le point où les deux courbes se rencontrent.</p>
@@ -38,43 +44,11 @@
 
 <h2>Tous les golden cross et death cross du S&amp;P 500 depuis 2000</h2>
 
-<p><strong>Méthode.</strong> Nous avons utilisé les clôtures quotidiennes de l'indice de prix du <%= link_to_instrument "^GSPC", "S&P 500" %> dans l'historique de VantageLedger (hors dividendes), en démarrant les moyennes en janvier 1970, et relevé chaque croisement de janvier 1971 à octobre 2026 avec le même calcul de SMA que nos graphiques. Les performances sont mesurées de la clôture du jour du croisement à la clôture 63, 126 et 252 séances plus tard, soit environ 3, 6 et 12 mois. Données au 23 octobre 2026.</p>
+<p><strong>Méthode.</strong> Nous avons utilisé les clôtures quotidiennes de l'indice de prix du <%= link_to_instrument "^GSPC", "S&P 500" %> dans l'historique de VantageLedger (hors dividendes) et les mêmes moyennes simples que nos graphiques. Les performances sont mesurées de la clôture du jour du croisement à la clôture 63, 126 et 252 séances plus tard, soit environ 3, 6 et 12 mois. Un nouveau croisement rejoint le tableau dans la nuit qui le suit.</p>
 
-<div class="article-table-wrap">
-  <table class="article-table">
-    <thead>
-      <tr><th scope="col">Date</th><th scope="col">Signal</th><th scope="col">Clôture</th><th scope="col">3 mois</th><th scope="col">6 mois</th><th scope="col">12 mois</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>30/10/2000</td><td>Death</td><td>1 399</td><td>−2,3 %</td><td>−9,4 %</td><td>−21,2 %</td></tr>
-      <tr><td>14/05/2003</td><td>Golden</td><td>939</td><td>+4,8 %</td><td>+11,4 %</td><td>+16,7 %</td></tr>
-      <tr><td>18/08/2004</td><td>Death</td><td>1 095</td><td>+7,3 %</td><td>+10,5 %</td><td>+11,4 %</td></tr>
-      <tr><td>05/11/2004</td><td>Golden</td><td>1 166</td><td>+3,0 %</td><td>+1,1 %</td><td>+4,6 %</td></tr>
-      <tr><td>19/07/2006</td><td>Death</td><td>1 260</td><td>+8,3 %</td><td>+13,5 %</td><td>+21,8 %</td></tr>
-      <tr><td>12/09/2006</td><td>Golden</td><td>1 313</td><td>+7,6 %</td><td>+6,0 %</td><td>+13,0 %</td></tr>
-      <tr><td>21/12/2007</td><td>Death</td><td>1 484</td><td>−9,7 %</td><td>−11,5 %</td><td>−41,3 %</td></tr>
-      <tr><td>23/06/2009</td><td>Golden</td><td>895</td><td>+19,7 %</td><td>+24,5 %</td><td>+22,0 %</td></tr>
-      <tr><td>02/07/2010</td><td>Death</td><td>1 023</td><td>+12,1 %</td><td>+23,0 %</td><td>+31,0 %</td></tr>
-      <tr><td>22/10/2010</td><td>Golden</td><td>1 183</td><td>+9,1 %</td><td>+12,9 %</td><td>+4,7 %</td></tr>
-      <tr><td>12/08/2011</td><td>Death</td><td>1 179</td><td>+5,2 %</td><td>+14,7 %</td><td>+19,1 %</td></tr>
-      <tr><td>31/01/2012</td><td>Golden</td><td>1 312</td><td>+7,1 %</td><td>+5,1 %</td><td>+15,3 %</td></tr>
-      <tr><td>28/08/2015</td><td>Death</td><td>1 989</td><td>+5,1 %</td><td>−0,5 %</td><td>+9,6 %</td></tr>
-      <tr><td>21/12/2015</td><td>Golden</td><td>2 021</td><td>+0,8 %</td><td>+3,2 %</td><td>+12,3 %</td></tr>
-      <tr><td>11/01/2016</td><td>Death</td><td>1 924</td><td>+7,2 %</td><td>+11,9 %</td><td>+17,9 %</td></tr>
-      <tr><td>25/04/2016</td><td>Golden</td><td>2 088</td><td>+3,9 %</td><td>+2,6 %</td><td>+14,4 %</td></tr>
-      <tr><td>07/12/2018</td><td>Death</td><td>2 633</td><td>+6,0 %</td><td>+9,6 %</td><td>+19,1 %</td></tr>
-      <tr><td>01/04/2019</td><td>Golden</td><td>2 867</td><td>+3,4 %</td><td>+3,8 %</td><td>−9,9 %</td></tr>
-      <tr><td>30/03/2020</td><td>Death</td><td>2 627</td><td>+16,2 %</td><td>+27,6 %</td><td>+50,7 %</td></tr>
-      <tr><td>09/07/2020</td><td>Golden</td><td>3 152</td><td>+8,5 %</td><td>+20,7 %</td><td>+38,6 %</td></tr>
-      <tr><td>14/03/2022</td><td>Death</td><td>4 173</td><td>−10,1 %</td><td>−5,8 %</td><td>−6,7 %</td></tr>
-      <tr><td>02/02/2023</td><td>Golden</td><td>4 180</td><td>−2,8 %</td><td>+7,1 %</td><td>+18,3 %</td></tr>
-      <tr><td>14/04/2025</td><td>Death</td><td>5 406</td><td>+15,9 %</td><td>+22,9 %</td><td>+30,3 %</td></tr>
-      <tr><td>01/07/2025</td><td>Golden</td><td>6 198</td><td>+7,9 %</td><td>+11,3 %</td><td>+20,7 %</td></tr>
-    </tbody>
-  </table>
-</div>
+<%= article_average_crosses "^GSPC", since: 2000 %>
 
-<p>Le golden cross de juillet 2025 était toujours en vigueur à la fin de nos données. Sur l'ensemble de la période 1971-2026, le bilan est le suivant :</p>
+<p>Sur une période plus longue, de janvier 1971 à octobre 2026, le bilan est le suivant :</p>
 
 <div class="article-table-wrap">
   <table class="article-table">
@@ -125,9 +99,15 @@
 
 <p>Nous avons aussi testé la règle la plus simple : détenir l'indice uniquement quand la MM50 est au-dessus de la MM200, en basculant à la clôture du jour de chaque croisement, sans frais, sans dividendes et sans rémunération des liquidités. De janvier 1971 à octobre 2026, elle a été investie 73 % du temps et a multiplié le capital par environ 56, contre environ 84 en conservant simplement l'indice. Elle a évité le pire de 2008, mais a perdu davantage en rachetant tard qu'elle n'a économisé. Les intérêts sur les liquidités réduiraient cet écart ; les dividendes le creuseraient. Nous avons compté les deux pour 32 règles de ce type dans notre guide pour <%= link_to_article "backtest-trading-strategy", "backtester une stratégie" %>.</p>
 
+<h2>Les golden cross et death cross du CAC 40 depuis 2010</h2>
+
+<p>Le <%= link_to_instrument "^FCHI", "CAC 40" %> se croise plus souvent que le S&amp;P 500 : 50 fois d'avril 1991 à octobre 2026, dont 11 croisements annulés dans les 63 séances suivantes. Aucun des deux signaux n'y a bien annoncé la suite. Parmi les cas dont on connaît les 12 mois suivants, l'indice a fini plus haut 17 fois sur 24 après un golden cross et 17 fois sur 23 après un death cross, contre 67 % du temps pour une séance quelconque.</p>
+
+<%= article_average_crosses "^FCHI", since: 2010 %>
+
 <h2>Golden cross et death cross sur le Nasdaq 100 et le bitcoin</h2>
 
-<p>La même méthode appliquée au <%= link_to_instrument "^NDX", "Nasdaq 100" %> donne 49 croisements de 1987 à octobre 2026, dont 13 annulés dans les 63 séances suivantes. Sa dernière paire a reproduit celle du S&amp;P 500 : un death cross le 14 avril 2025, puis un golden cross le 24 juin 2025.</p>
+<p>La même méthode appliquée au <%= link_to_instrument "^NDX", "Nasdaq 100" %> donne 49 croisements de 1987 à octobre 2026, dont 13 annulés dans les 63 séances suivantes. Sa paire de 2025 a reproduit celle du S&amp;P 500 : un death cross le 14 avril, puis un golden cross le 24 juin.</p>
 
 <p>Le <%= link_to_instrument "BTC-USD", "bitcoin" %> est bien plus bruité. De 2015 à octobre 2026, il a produit 21 croisements, dont 6 annulés dans les 63 séances suivantes, soit à peine deux mois pour un actif qui cote tous les jours. Ses death cross sont souvent arrivés très tard : en janvier 2022, le bitcoin était déjà environ 36 % sous son plus haut sur 52 semaines au moment du croisement, et il a pourtant encore perdu plus de la moitié de sa valeur dans l'année, alors que les death cross de mars 2020 et septembre 2023 ont été suivis de hausses de plus de 100 % sur les 12 mois suivants. Avec une telle volatilité, tout signal de moyennes mobiles sur le bitcoin reste au mieux un repère grossier.</p>
 

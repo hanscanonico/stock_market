@@ -22,19 +22,16 @@ module ArticlesHelper
     investment_simulations_path(params.compact)
   end
 
-  def article_date(date)
-    tag.time(l(date, format: t("articles.data.format.long_date")), datetime: date.iso8601)
-  end
+  def article_date(date) = article_time(date, "long_date")
+  def article_short_date(date) = article_time(date, "short_date")
+  def article_compact_date(date) = article_time(date, "compact_date")
 
-  def article_short_date(date)
-    tag.time(l(date, format: t("articles.data.format.short_date")), datetime: date.iso8601)
-  end
-
-  def article_percent(value, signed: true, precision: 1)
+  # +unit+ is false in a table whose header already says that its figures are percentages.
+  def article_percent(value, signed: true, precision: 1, unit: true)
     return "—" if value.nil?
 
     formatted = number_to_percentage(value.abs, precision: precision, **article_number_format,
-                                                format: t("articles.data.format.percent"))
+                                                format: unit ? t("articles.data.format.percent") : "%n")
     sign = if value.negative? && formatted.match?(/[1-9]/) then MINUS
            elsif signed && value.positive? then "+"
            end
@@ -61,6 +58,10 @@ module ArticlesHelper
   end
 
   private
+
+  def article_time(date, format)
+    tag.time(l(date, format: t("articles.data.format.#{format}")), datetime: date.iso8601)
+  end
 
   def article_number_format
     { separator: t("articles.data.format.separator"), delimiter: t("articles.data.format.delimiter") }
