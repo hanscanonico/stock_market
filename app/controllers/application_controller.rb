@@ -7,6 +7,8 @@ class ApplicationController < ActionController::Base
 
   allow_browser versions: :modern
 
+  rescue_from Pagy::RangeError, with: :redirect_to_first_page
+
   prepend_before_action :refuse_null_bytes
   before_action :redirect_www
   before_action :set_sentry_user
@@ -37,7 +39,13 @@ class ApplicationController < ActionController::Base
   # client_limit makes Pagy write items= into every pager link, and robots.txt blocks items=.
   def pagy(*, **options)
     options[:client_limit] = nil unless params.key?(options[:limit_key] || Pagy::OPTIONS[:limit_key])
-    super
+    super(*, **options, raise_range_error: true)
+  end
+
+  # An empty page would say that the list has nothing in it. The locale is already reset when a rescue handler runs.
+  def redirect_to_first_page(error)
+    query = request.query_parameters.except(error.pagy.options[:page_key])
+    redirect_to url_for(**request.path_parameters, params: query)
   end
 
   def set_sentry_user

@@ -10,13 +10,9 @@ class IndicatorAlertsController < ApplicationController
   def index
     return unless user_signed_in?
 
-    @pagy, @indicator_alerts = pagy(
-      current_user.indicator_alerts.includes(:asset).order(created_at: :desc), raise_range_error: true
-    )
+    @pagy, @indicator_alerts = pagy(current_user.indicator_alerts.includes(:asset).order(created_at: :desc))
     @current_values = IndicatorAlerts::CurrentValues.build(alerts: @indicator_alerts)
     @alertable_configs = alertable_configs
-  rescue Pagy::RangeError
-    redirect_to indicator_alerts_path
   end
 
   def new

@@ -71,10 +71,10 @@ RSpec.describe "Crawl path to instruments" do
     expect(response).to have_http_status(:found)
   end
 
-  it "keeps the filter on the redirect from a page past the end" do
-    get "/instruments", params: { category: "stock", page: 99 }
+  it "keeps the filter and the rows per page on the redirect from a page past the end" do
+    get "/instruments", params: { category: "stock", items: 50, page: 99 }
 
-    expect(response).to redirect_to("/instruments?category=stock")
+    expect(response).to redirect_to("/instruments?category=stock&items=50")
   end
 
   describe "canonical and hreflang of a paged listing" do
