@@ -64,6 +64,28 @@ RSpec.describe "Comparisons" do
     end
   end
 
+  describe "the figures" do
+    let(:rows) { html.css("tbody tr").to_h { |row| [row.at_css("th").text, row.css("td")] } }
+
+    before do
+      { "RISE" => [100.0, 160.0, 200.0], "SINK" => [100.0, 100.0, 80.0] }.each do |symbol, closes|
+        dates = [Date.new(2025, 12, 22), Date.new(2026, 12, 15), Date.new(2026, 12, 21)]
+        seed_asset_values(create(:stock, symbol: symbol), dates) { |_date, i| { close: closes[i] } }
+      end
+    end
+
+    it "puts each stock's own in its column", :aggregate_failures do
+      get "/compare/rise-vs-sink"
+
+      expect(rows.transform_values { |cells| cells.map { |cell| cell.text.strip } }).to include(
+        "Close" => %w[$200.00 $80.00], "1 week" => %w[+25.00% −20.00%], "1 month" => %w[— —],
+        "1 year" => %w[+100.00% −20.00%], "Below the 52-week high" => ["At its high", "20.00%"]
+      )
+      expect(rows["1 week"].map { |cell| cell.at_css("span")["class"] })
+        .to eq(["article-figure article-up", "article-figure article-down"])
+    end
+  end
+
   describe "a stock with less than a year of prices" do
     before { seed_closes(create(:stock, symbol: "NEW"), from: Date.new(2026, 6, 1), to: Date.new(2026, 12, 21)) }
 
