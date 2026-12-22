@@ -103,5 +103,47 @@ RSpec.describe "Rack::Attack throttling" do
         expect(response).to have_http_status(:ok)
       end
     end
+
+    it "counts HEAD requests, which run the simulation too" do
+      10.times { head "/investment_simulations", params: simulation_params }
+      get "/investment_simulations", params: simulation_params
+
+      expect(response).to have_http_status(:too_many_requests)
+    end
+  end
+
+  describe "one count per page, however its address is written" do
+    endings = [".html", ".json", "/"]
+
+    {
+      "/users/sign_in" => [20, { user: { password: "wrong" } }],
+      "/users" => [5, { user: { password: "password123" } }],
+      "/users/password" => [5, { user: { email: "test@example.com" } }],
+      "/consent_choices" => [10, { choice: "accepted" }]
+    }.each do |path, (limit, params)|
+      it "counts #{path} with and without a format" do
+        limit.times { |n| post "#{path}#{endings[n % 3]}", params: params }
+        expect(response).not_to have_http_status(:too_many_requests)
+
+        post path, params: params
+        expect(response).to have_http_status(:too_many_requests)
+      end
+    end
+
+    it "counts the attempts on one account with and without a format" do
+      10.times { post "/users/sign_in.html", params: { user: { email: "test@example.com", password: "wrong" } } }
+      post "/users/sign_in", params: { user: { email: "Test@example.com", password: "wrong" } }
+
+      expect(response).to have_http_status(:too_many_requests)
+    end
+
+    it "counts the simulator with and without a format, in both languages" do
+      params = { asset_symbol: "AAPL", amount: "100", start_date: "2024-01-01" }
+      5.times { get "/investment_simulations.html", params: params }
+      5.times { get "/fr/investment_simulations.html", params: params }
+      get "/investment_simulations", params: params
+
+      expect(response).to have_http_status(:too_many_requests)
+    end
   end
 end
