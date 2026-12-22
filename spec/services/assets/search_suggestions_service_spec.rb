@@ -13,7 +13,7 @@ RSpec.describe Assets::SearchSuggestionsService do
   def symbols(query) = described_class.call(query: query).map(&:symbol)
 
   it "forgives a slip or two, swapped letters and missing spaces", :aggregate_failures do
-    { "nvidea" => %w[NVDA], "appel" => %w[AAPL], "cocacola" => %w[KO], "facebok" => %w[META],
+    { "nvidea" => %w[NVDA], "appel" => %w[AAPL], "cocacola" => %w[KO], "facebok" => %w[META], "nvda corp" => %w[NVDA],
       "johnson and johnson" => %w[JNJ] }.each { |query, expected| expect(symbols(query)).to eq(expected) }
   end
 
@@ -38,6 +38,6 @@ RSpec.describe Assets::SearchSuggestionsService do
   end
 
   it "has nothing for a word like no other, too short or too long, or for no search at all" do
-    expect(["hello", "nvx", "%%%%", "nvidea " * 10, "", nil].map { |query| symbols(query) }).to all(be_empty)
+    expect(["hello", "nvx", "the company inc", "%%%%", "nvidea " * 10, "", nil].map { |query| symbols(query) }).to all(be_empty)
   end
 end

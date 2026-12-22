@@ -7,7 +7,7 @@ module Assets
 
     LIMIT = 3
     LENGTHS = (4..40) # shorter text is close to everything, and distances get slow on longer text
-    LINKING_WORDS = %w[and et vs].freeze
+    FILLER_WORDS = %w[and et vs the company corporation corp inc].freeze
 
     Candidate = Data.define(:symbol, :words) do
       def every_word?(others) = others.all? { |other| words.any? { |word| word.start_with?(other) } }
@@ -65,6 +65,6 @@ module Assets
       end
     end
 
-    def words_of(text) = Asset.fold_name(text).gsub(/[^a-z0-9]+/, " ").split - LINKING_WORDS
+    def words_of(text) = Asset.fold_name(text).gsub(/[^a-z0-9]+/, " ").split - FILLER_WORDS
   end
 end
