@@ -12,7 +12,7 @@
     <%= render partial: "group", collection: @page.groups, as: :group %>
   </div>
 
-  <h2 class="text-lg font-semibold mt-8"><%= t("markets.other_years") %></h2>
+  <h2 class="text-lg font-semibold"><%= t("markets.other_years") %></h2>
   <p class="flex flex-wrap gap-4 mt-2">
     <% @page.other_years.each do |year| %><%= link_to year, market_path(year) %><% end %>
   </p>
