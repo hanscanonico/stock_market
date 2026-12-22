@@ -36,7 +36,7 @@
         <p id="article-toc-title" class="article-toc-title"><%= t("articles.show.toc") %></p>
         <ol class="article-toc-list">
           <% body.headings.each do |heading| %>
-            <li><a href="#<%= heading.id %>"><%= heading.text %></a></li>
+            <li><a href="#<%= heading.id %>" data-turbo="false"><%= heading.text %></a></li>
           <% end %>
         </ol>
       </nav>
