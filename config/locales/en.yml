@@ -170,6 +170,11 @@ en:
     index:
       price_close: "Close %{date}"
       price_note: "Prices are daily closes and may be delayed."
+      sort:
+        symbol: "%{column}, alphabetical order"
+        rises: "%{column}, largest rises first"
+        falls: "%{column}, largest falls first"
+        note: "Stocks under $1, assets without a price for the latest session and unknown changes come last."
       table:
         symbol: "Symbol"
         name: "Name"

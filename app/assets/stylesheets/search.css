@@ -24,7 +24,7 @@
   background: var(--paper);
   border: var(--border-width-1) solid var(--line-strong);
   border-radius: var(--radius-default);
-  margin-bottom: var(--space-5);
+  margin-top: var(--space-4);
 }
 
 .search-results-header p {
