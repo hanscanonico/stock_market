@@ -19,9 +19,10 @@ RSpec.describe "Page numbers", :js do
 
       link = look("a[href]")
       current = look("[aria-current='page']")
+      faded = ["rgba(0, 0, 0, 0)", "none"]
       expect([link, current].map(&:last)).to eq(%w[auto none])
-      expect(current.first).not_to eq(link.first)
-      expect(unusable.map { |item| look(item) }.uniq).to eq([["rgba(0, 0, 0, 0)", "none"]])
+      expect([link, current, faded].map(&:first).uniq.size).to eq(3)
+      expect(unusable.map { |item| look(item) }).to eq([faded, faded])
     end
   end
 
