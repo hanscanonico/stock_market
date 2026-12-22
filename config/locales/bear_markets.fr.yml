@@ -1,0 +1,36 @@
+fr:
+  bear_markets:
+    nav: "Marchés baissiers"
+    seo:
+      title: "Marchés baissiers du CAC 40 depuis 1990, et la suite"
+      description: "Chaque baisse d'au moins 20 % du CAC 40 depuis 1990 et du S&P 500 depuis 1928 : la date, le plus bas, et le niveau de l'indice 6 mois, 1 an et 3 ans plus tard."
+    llms_txt:
+      title: "Marchés baissiers du CAC 40 et du S&P 500"
+      description: "Dates et plus bas de chaque baisse d'au moins 20 %, avec la variation de l'indice 6 mois, 1 an et 3 ans après le jour où il avait perdu 20 %."
+    title: "Les marchés baissiers du CAC 40 et du S&P 500, et ce qui a suivi"
+    intro: "Chaque fois qu'un des deux indices a clôturé 20 % sous son dernier sommet : jusqu'où il est ensuite descendu, et où il en était 6 mois, 1 an et 3 ans après ce jour."
+    closes: "Clôtures de %{from} au %{to}."
+    headline:
+      zero: "Nos clôtures ne couvrent pas encore une année entière après le début d'un marché baissier."
+      one: "Un an après le début du seul marché baissier mesurable, le %{name} était plus haut dans %{rises} cas sur 1. En partant de n'importe quel jour, il l'était dans %{usual} des cas."
+      other: "Un an après le début d'un marché baissier, le %{name} était plus haut dans %{rises} cas sur %{count}. En partant de n'importe quel jour, il l'était dans %{usual} des cas."
+    date: "%-d %b %Y"
+    table: "%{name} : marchés baissiers et ce qui a suivi"
+    columns:
+      entered: "−20 % le"
+      low: "Plus bas"
+      later: "après"
+    months:
+      m6: "6 mois"
+      m12: "1 an"
+      m36: "3 ans"
+    as_of: "au %{date}"
+    rises: "Plus haut"
+    any_day: "N'importe quel jour"
+    reading:
+      title: "Bien lire ces tableaux"
+      definition: "Un marché baissier commence le jour où l'indice clôture au moins 20 % sous sa plus haute clôture depuis la fin du précédent. Il se termine quand l'indice clôture au moins 20 % au-dessus de son plus bas. Une même crise peut donc en compter plusieurs, comme en 2001-2002 et en 2008-2009."
+      day: "La suite est comptée à partir du jour où la baisse a atteint 20 %. Ce jour-là, personne ne savait où serait le plus bas : il est souvent venu des mois plus tard."
+      few: "Les cas sont peu nombreux et très différents. Ils racontent ce qui s'est passé, et disent peu de choses de la prochaine baisse."
+      prices: "Les dividendes ne sont pas comptés. « N'importe quel jour » donne la part de tous les jours après lesquels l'indice était plus haut. Un tiret signifie que nos clôtures ne couvrent pas encore toute la période."
+      sp500: "Le S&P 500 compte 500 actions depuis mars 1957. Avant, l'indice en comptait 90."

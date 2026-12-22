@@ -141,7 +141,7 @@ bull-vs-bear-market:
   category: market_history
   slugs: { en: bull-vs-bear-market, fr: marche-haussier-vs-baissier }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-22
   related: [stock-market-crashes-history, vix-volatility-index, time-in-the-market-vs-timing-the-market, portfolio-rebalancing]
   instruments: ["^GSPC", "^NDX", BTC-USD]
 

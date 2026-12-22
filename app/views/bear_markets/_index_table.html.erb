@@ -1,0 +1,52 @@
+<h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<p class="text-muted text-sm mt-1">
+  <%= t("bear_markets.closes", from: l(index.first_date, format: "%B %Y"), to: l(index.last_date, format: :session)) %>
+</p>
+<p class="mt-2">
+  <%= t("bear_markets.headline", name: index.name, rises: index.headline.rises, count: index.headline.total,
+                                 usual: article_percent(index.headline.usual_rise_share, signed: false, precision: 0)) %>
+</p>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("bear_markets.table", name: index.name) %>">
+  <table class="period-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("bear_markets.columns.entered") %></th>
+        <th scope="col"><%= t("bear_markets.columns.low") %></th>
+        <% months.each do |count| %>
+          <th scope="col"><%= t("bear_markets.months.m#{count}") %> <span class="period-table-note"><%= t("bear_markets.columns.later") %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% index.bear_markets.each do |bear_market| %>
+        <tr>
+          <th scope="row"><%= l(bear_market.entered_on, format: t("bear_markets.date")) %></th>
+          <td>
+            <%= article_percent(bear_market.depth) %>
+            <span class="period-table-note"><%= l(bear_market.low_on, format: t("bear_markets.date")) %></span>
+            <% unless bear_market.over %><span class="period-table-note"><%= t("bear_markets.as_of", date: l(index.last_date, format: t("bear_markets.date"))) %></span><% end %>
+          </td>
+          <% bear_market.changes.each_value do |change| %>
+            <td class="<%= article_change_class(change) %>"><%= article_percent(change) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row"><%= t("bear_markets.rises") %></th>
+        <td></td>
+        <% index.horizons.each_value do |horizon| %>
+          <td><%= t("holding_periods.losses", count: horizon.rises, total: horizon.total) %></td>
+        <% end %>
+      </tr>
+      <tr>
+        <th scope="row"><%= t("bear_markets.any_day") %></th>
+        <td></td>
+        <% index.horizons.each_value do |horizon| %>
+          <td><%= article_percent(horizon.usual_rise_share, signed: false, precision: 0) %></td>
+        <% end %>
+      </tr>
+    </tfoot>
+  </table>
+</div>

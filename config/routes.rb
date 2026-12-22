@@ -61,6 +61,7 @@ Rails.application.routes.draw do
     resources :stock_splits, path: "stock-splits", only: :index
     resources :cac40_stocks, path: "cac-40-stocks", only: :index
     resources :holding_periods, path: "holding-periods", only: :index
+    resources :bear_markets, path: "bear-markets", only: :index
     resources :performers, path: "best-performing-stocks", only: %i[index show], param: :year,
                            constraints: { year: /\d{4}/ }
     resources :comparisons, path: "compare", only: %i[index show], param: :pair, constraints: { pair: %r{[^/]+} }
