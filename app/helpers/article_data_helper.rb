@@ -58,6 +58,15 @@ module ArticleDataHelper
 
   def article_vix_years = article_data_block("vix_years", Articles::VixYearsService.call)
 
+  def article_yield_levels = article_data_block("yield_levels", Articles::YieldLevelsService.call)
+
+  def article_yield_band(row)
+    key = { row.from => "under", row.to => "over" }.fetch(nil, "between")
+    t("articles.data.yield_levels.#{key}", from: row.from, to: row.to)
+  end
+
+  def article_share(value) = article_percent(value, signed: false, precision: 0)
+
   def article_level(value, series, unit)
     return "—" if value.nil?
 

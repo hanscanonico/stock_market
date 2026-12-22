@@ -128,6 +128,18 @@ fr:
         last_cross: "Dernier croisement"
         gap: "MM50 par rapport à la MM200"
         caption_html: "Clôtures quotidiennes jusqu'au %{date}."
+      yield_levels:
+        summary_html: "Le %{date}, le taux à 10 ans américain a clôturé à %{level}. Après les jours passés à ce niveau (%{band}), le S&amp;P 500 était plus haut un an plus tard dans %{share} des cas, avec une variation médiane de %{median}. Après un jour quelconque depuis %{from} : %{all_share} et %{all_median}."
+        table: "Le S&P 500 un an plus tard, selon le niveau du taux à 10 ans américain"
+        level: "Taux à 10 ans"
+        days: "Part des jours"
+        higher: "Plus haut un an après"
+        median: "Variation médiane"
+        under: "Sous %{to} %"
+        between: "%{from} à %{to} %"
+        over: "%{from} % ou plus"
+        today: "Dernière clôture"
+        caption_html: "%{yields} : clôtures quotidiennes du %{from} au %{date}. Un niveau comprend sa limite basse. Plus haut un an après et variation médiane : l'indice %{index} un an après chaque jour, sans les dividendes. Les jours de moins d'un an n'ont pas encore de résultat."
       vix_years:
         summary: "Depuis %{from}, le VIX s'est établi en moyenne à %{average}, et la volatilité du S&P 500 sur le mois qui a suivi à %{followed}. Le VIX était le plus élevé des deux dans %{share} des cas."
         table: "Le VIX et la volatilité qui a suivi, année par année"
@@ -288,7 +300,7 @@ fr:
       interest-rates-and-the-stock-market:
         title: "Taux d'intérêt et bourse : quel impact ?"
         headline: "Comment les taux d'intérêt influencent les actions, les obligations et votre portefeuille"
-        description: "Pourquoi la hausse des taux pèse sur les actions, quels secteurs en pâtissent ou en profitent, le rôle des banques centrales, et les taux US du jour."
+        description: "Pourquoi la hausse des taux pèse sur les actions, quels secteurs en profitent, et ce qu'a fait le S&P 500 un an après chaque niveau du taux à 10 ans."
       treasury-yields-and-the-yield-curve:
         title: "Taux obligataires et courbe des taux expliqués"
         headline: "Rendements obligataires et courbe des taux : ce qu'ils disent aux investisseurs"

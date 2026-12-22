@@ -6,6 +6,7 @@ module Arena
     MAX_STALENESS_DAYS = 7 # keeps delisted assets with ancient closes untradeable
     MAX_DAILY_MOVE_RATIO = 10
     MIN_DAILY_MOVE_RATIO = 1 / MAX_DAILY_MOVE_RATIO.to_r
+    SHARE_CATEGORIES = %w[stock etf].freeze # a future gets a settlement price even on a day nobody trades it
 
     # close and date are the bar valuation can use; a reason means trading must not use it, except that a
     # sell may fill at a frozen bar's close (docs/adr/0017-stale-holdings-exit.md).
@@ -26,7 +27,7 @@ module Arena
         point = points[asset.id]
         rate = rates[asset.currency_or_usd]
         takeover = AssetTakeover.closed(asset.symbol, on: @on)
-        [asset.id, takeover ? payout(takeover, point, rate) : quote(point, rate)]
+        [asset.id, takeover ? payout(takeover, point, rate) : quote(asset, point, rate)]
       end
     end
 
@@ -38,23 +39,31 @@ module Arena
                 reason: ("missing_fx_rate" if rate.nil?), point: point)
     end
 
-    def quote(point, rate)
+    def quote(asset, point, rate)
       if point.nil? || point.close.nil? || point.close.to_d.zero?
         return Quote.new(close: nil, date: nil, usd_close: nil, reason: "missing_price", point: point)
       end
 
-      close, date, reason = usable_close(point)
+      close, date, reason = usable_close(point, untraded: untraded_move?(asset, point))
       reason ||= "missing_fx_rate" if rate.nil?
       Quote.new(close: close, date: date, usd_close: rate && (close.to_d * rate.to_d), reason: reason, point: point)
     end
 
-    def usable_close(point)
-      close, date = plausible_close(point)
+    def usable_close(point, untraded:)
+      close, date = untraded ? [point.prev_close, point.prev_date] : plausible_close(point)
       reason = if point.date < @on - MAX_STALENESS_DAYS then "stale_price"
+               elsif untraded then "untraded_move"
                elsif implausible?(point.close, point.prev_close) then "implausible_move"
                elsif frozen?(point) then "frozen_price"
                end
       [close, date, reason]
+    end
+
+    # A new price with nothing traded, on a share that traded the day before: nobody could buy or sell at it.
+    def untraded_move?(asset, point)
+      SHARE_CATEGORIES.include?(asset.category) && point.prev_close.present? && point.prev_volume.to_i.positive? &&
+        point.volume.to_i.zero? && point.close.to_d != point.prev_close.to_d &&
+        !implausible?(point.close, point.prev_close)
     end
 
     # The previous session repeated, or a close with nothing traded: what Yahoo serves for a halted or delisted stock.

@@ -1,6 +1,6 @@
 # 0015 — One Arena quote, carried and never zeroed
 
-- Status: Accepted; a recorded cash takeover is quoted at its deal price instead (ADR 0016); a stale holding is sold at its last close, and a frozen bar refuses buys (ADR 0017)
+- Status: Accepted; a recorded cash takeover is quoted at its deal price instead (ADR 0016); a stale holding is sold at its last close, and a frozen bar refuses buys (ADR 0017); a share that moved with nothing traded is refused (2026-12-22)
 - Date: 2026-12-06
 
 ## Context
@@ -23,6 +23,12 @@ a month old, and 13 settled positions in `EURDKK=X` and `EURNOK=X` have no USD p
   `missing_fx_rate`. A stale quote keeps its last close. After an implausible move the quote
   looks one bar further back: if the newest close agrees with the bar before the jump, the jump
   was the bad bar and the newest close stands; otherwise it falls back to the previous close.
+- **A share can't move with nothing traded** (added 2026-12-22). A stock or ETF whose newest bar has a new
+  close and no volume, after a day with some, gets `untraded_move`: it can't be bought or sold, and it is
+  valued at the close before. EQQQ.L's 2026-12-18 bar was 29% above the day before on zero volume, and 14
+  rounds bought it. In ten years of production bars only 70 stock and ETF bars match, all but two within 5%.
+  Futures are left out: they settle at a new price on days nobody trades them, as palladium did 21% lower on
+  2020-03-13.
 - **Two readers.** Trading refuses any quote with a reason, as before. Valuation uses it anyway: a
   position is **carried** at its trusted close, or at `entry_usd_price` when no USD close exists.
   A data gap is not a market loss. The one exception is a position with no `entry_usd_price`

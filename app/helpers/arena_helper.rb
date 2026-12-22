@@ -34,6 +34,16 @@ module ArenaHelper
     t("arena.agent.beaten", count: agent_page.beaten_count, settled: agent_page.settled_count)
   end
 
+  # What a search result says of an agent: its strategy, then its round against the S&P 500.
+  def arena_agent_description(agent_page)
+    if agent_page.edge
+      result = t("seo.alpha_arena.agent_result", return: arena_pct(agent_page.current_return),
+                                                 benchmark: arena_pct(agent_page.benchmark_return),
+                                                 date: l(agent_page.round.started_on, format: :session))
+    end
+    [agent_page.strategy_description, result, t("seo.alpha_arena.agent_note")].compact.join(" ")
+  end
+
   def arena_standing(agent_page)
     t(agent_page.edge ? "against" : "alone", scope: "arena.standing", value: arena_money(agent_page.current_value),
                                              return: arena_pct(agent_page.current_return),

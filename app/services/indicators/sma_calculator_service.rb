@@ -3,6 +3,7 @@
 module Indicators
   class SmaCalculatorService
     include Callable
+    include WindowSums
 
     def initialize(asset_values:, period:, warmup_values: [])
       @asset_values = asset_values
@@ -18,17 +19,9 @@ module Indicators
 
     def value_series
       closes = (@warmup_values + @asset_values).map(&:close)
-      averages = window_sums(closes).map { |sum| sum / @period.to_f }
+      averages = window_sums(closes, @period).map { |sum| sum / @period.to_f }
 
-      (Array.new(@period - 1) + averages).first(closes.size).last(@asset_values.size)
-    end
-
-    # A running sum is exact on stored prices, but would drift on the floats of an Arena replay.
-    def window_sums(closes)
-      return closes.each_cons(@period).map(&:sum) unless closes.all?(BigDecimal)
-
-      sum = closes.first(@period).sum
-      [sum] + closes.drop(@period).zip(closes).map { |entering, leaving| sum += entering - leaving }
+      (Array.new(@period - 1) + averages).last(@asset_values.size)
     end
   end
 end

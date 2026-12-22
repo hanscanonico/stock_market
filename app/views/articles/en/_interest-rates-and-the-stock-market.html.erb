@@ -6,6 +6,7 @@
     <li>In 2022 the 10-year yield climbed from about 1.5% to above 4%, the S&amp;P 500 fell about 25% from its January peak to its October low, and the long-bond ETF TLT lost about 31% over the year.</li>
     <li>Long-duration growth stocks are the most rate-sensitive; banks and utilities react in more mixed ways.</li>
     <li>The link is not mechanical: from mid-2004 to mid-2006 the Fed raised its rate from 1% to 5.25% and the S&amp;P 500 still rose.</li>
+    <li>The level of the 10-year yield says little on its own: at every level since 1962, the S&amp;P 500 was higher a year later more often than not.</li>
   </ul>
 </div>
 
@@ -53,6 +54,21 @@
 <%= article_snapshot "^IRX", "^TNX", unit: :percent %>
 
 <p>Compare the two lines. When the 3-month yield sits above the 10-year, the yield curve is inverted, which usually means the bond market expects the Fed to cut rates in the future.</p>
+
+<h2>How have stocks done when the 10-year yield was above 5%?</h2>
+
+<p>On September 16, 2026, the <%= link_to "10-year yield", "https://fred.stlouisfed.org/series/DGS10", target: "_blank", rel: "noopener" %> closed above 5% for the first time since July 19, 2007. Over a longer span that level is ordinary: from 1962 to 2026, the yield stood at 5% or more on over half of all days.</p>
+
+<p>The table sorts every day since 1962 by the level of the yield, and gives what the S&amp;P 500 did over the year that followed.</p>
+
+<%= article_yield_levels %>
+
+<p>At every level, the index was higher a year later more often than not, though less often from 5% to 8% than below 5%. There are two reasons not to read this as a forecast:</p>
+
+<ul>
+  <li><strong>A level is mostly an era.</strong> Every day under 2% falls between 2011 and 2022, and nearly every day at 8% or more between 1974 and 1991.</li>
+  <li><strong>Many days, few episodes.</strong> Two days in the same week share almost the same year ahead. Before 2026, the days from 5% to 6% came from three periods only: 1966 to 1972, 1993 to 2002, and 2006 to 2007.</li>
+</ul>
 
 <h2>Case study: what rising rates did in 2022</h2>
 
@@ -140,6 +156,9 @@
 
 <h3>Do higher interest rates always make stocks fall?</h3>
 <p>No. Rates that rise because the economy is strong often coincide with rising stocks, as in 2004–06. The damage comes when rates rise quickly because of inflation, as in 2022.</p>
+
+<h3>Is a 10-year yield above 5% bad for stocks?</h3>
+<p>Not by itself. From 1962 to 2007, the S&amp;P 500 was higher a year after about 70% of the days when the yield closed at 5% or more, and after about 65% of those between 5% and 6%. Over all days since 1962, it is about three in four. The gap rests on few episodes: the days between 5% and 6% come from only three periods.</p>
 
 <h3>Which stocks benefit from rising interest rates?</h3>
 <p>Banks and insurers can earn more on their lending and float, and companies with net cash earn more on their deposits. Those benefits are often outweighed by slower growth and bond losses, so even financials fell in 2022.</p>

@@ -43,11 +43,13 @@ fr:
       title: "Tarifs : plans Gratuit et Pro"
       description: "Commencez gratuitement, ou passez à Pro pour 9 $ par mois : plus d'agents Alpha Arena, un email à chacune de leurs transactions, plus de backtests, alertes et scans illimités."
     alpha_arena:
-      title: "Alpha Arena — Classement des stratégies"
-      agent_title: "%{name} — Alpha Arena"
+      title: "Une stratégie peut-elle battre le S&P 500 ? Alpha Arena"
+      agent_title: "%{name} : transactions et résultats face au S&P 500"
+      agent_result: "Manche en cours : %{return} depuis le %{date}, contre %{benchmark} pour le S&P 500."
+      agent_note: "Argent fictif, chaque transaction est affichée."
       backtest_title: "Backtester une stratégie de trading sans coder"
       backtest_description: "Écrivez des règles d'achat et de vente sans coder, testez-les sur une action ou tout un marché, sur des années de cours réels, face à la simple conservation. Gratuit."
-      description: "Des agents qui investissent de l'argent fictif s'affrontent sur des concours d'une semaine à un an."
+      description: "Des modèles d'IA, des agents à règles fixes et un singe qui choisit au hasard investissent de l'argent fictif d'une semaine à un an, comparés à la simple détention du S&P 500."
 
   common:
     dismiss: "Fermer"
