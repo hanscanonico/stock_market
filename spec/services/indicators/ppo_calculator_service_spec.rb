@@ -9,6 +9,8 @@ RSpec.describe Indicators::PpoCalculatorService do
     end
   end
 
+  it_behaves_like "a signal line oscillator", :ppo
+
   describe ".call" do
     context "with insufficient data" do
       it "returns all-nil arrays for fewer closes than the slow period" do
@@ -55,6 +57,22 @@ RSpec.describe Indicators::PpoCalculatorService do
 
           expect(result[:histogram][i]).to be_within(0.0001).of(ppo_val - result[:signal][i])
         end
+      end
+    end
+
+    context "with a slow average of zero" do
+      let(:closes) { Array.new(30, 0.0) + Array.new(50) { |i| 1.0 + i } }
+      let(:result) { described_class.call(warmup_values: build_values(closes.first(28)), asset_values: build_values(closes.drop(28))) }
+
+      it "leaves the line blank while the slow average is zero" do
+        expect(result[:ppo].first(2)).to eq([nil, nil])
+        expect(result[:ppo][2]).to be_a(Float)
+      end
+
+      it "returns every output as the full-history run from the first visible bar" do
+        full = described_class.call(asset_values: build_values(closes))
+
+        expect(result).to eq(full.transform_values { |series| series.drop(28) })
       end
     end
   end
