@@ -5,7 +5,9 @@ class SavedScreenersController < ApplicationController
   before_action :set_saved_screener, only: %i[update destroy]
 
   def index
-    @pagy, @saved_screeners = pagy(current_user.saved_screeners.order(created_at: :desc))
+    @pagy, @saved_screeners = pagy(current_user.saved_screeners.order(created_at: :desc), raise_range_error: true)
+  rescue Pagy::RangeError
+    redirect_to saved_screeners_path
   end
 
   def create

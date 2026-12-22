@@ -5,6 +5,48 @@ require "rails_helper"
 RSpec.describe "IndicatorAlerts" do
   let(:user) { create(:user, :pro) }
 
+  describe "GET /indicator_alerts" do
+    before { sign_in user }
+
+    context "with one alert more than a page holds" do
+      let(:oldest_asset) { create(:stock, symbol: "OLDEST") }
+
+      before do
+        row = build(:indicator_alert, user: user, asset: create(:stock)).attributes.except("id", "created_at", "updated_at")
+        IndicatorAlert.insert_all(Array.new(Pagy::OPTIONS[:limit]) { row })
+        IndicatorAlert.insert_all([row.merge("asset_id" => oldest_asset.id, "created_at" => 1.day.ago)])
+      end
+
+      it "links to the second page" do
+        get indicator_alerts_path
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include(%(href="#{indicator_alerts_path(page: 2)}"))
+        expect(response.body).not_to include("OLDEST")
+      end
+
+      it "shows the remaining alert on the second page" do
+        get indicator_alerts_path(page: 2)
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("OLDEST")
+      end
+
+      it "shows the second page in French" do
+        get indicator_alerts_path(page: 2), headers: { "Accept-Language" => "fr" }
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("OLDEST", I18n.t("alerts.index.title", locale: :fr))
+      end
+
+      it "sends a page past the last back to the first" do
+        get indicator_alerts_path(page: 3)
+
+        expect(response).to redirect_to(indicator_alerts_path)
+      end
+    end
+  end
+
   describe "PATCH /indicator_alerts/:id/toggle" do
     before { sign_in user }
 
