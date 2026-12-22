@@ -34,8 +34,8 @@
   text-align: left;
 }
 
-.period-table tfoot tr:first-child :is(th, td) {
-  border-top: var(--border-width-1) solid var(--ink);
+.period-table tbody:has(+ tfoot) tr:last-child :is(th, td) {
+  border-bottom-color: var(--ink);
 }
 
 .period-table-note {

@@ -16,6 +16,7 @@ module LlmsTxt
       "/holding-periods" => "holding_periods.llms_txt",
       "/bear-markets" => "bear_markets.llms_txt",
       "/record-highs" => "record_highs.llms_txt",
+      "/returns-by-month" => "calendar_months.llms_txt",
       "/when-stocks-fall" => "stock_falls.llms_txt",
       "/stock-splits" => "stock_splits.llms_txt",
       "/compare" => "seo.compare",

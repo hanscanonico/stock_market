@@ -11,7 +11,6 @@ module Assets
     # The first year of prices only sets the level to beat: until then any rise would pass for a record.
     BASE_MONTHS = 12
 
-    Outcome = Data.define(:total, :rise_share, :average)
     Horizon = Data.define(:after_record, :after_any_day)
     Result = Data.define(:counted_from, :last_date, :last_close, :record_on, :record_close, :total, :sessions, :by_year,
                          :longest_wait, :horizons)
@@ -64,11 +63,7 @@ module Assets
     end
 
     def outcome(days, months)
-      changes = days.filter_map { |index| change_after(index, months) }
-      return Outcome.new(total: 0, rise_share: nil, average: nil) if changes.empty?
-
-      Outcome.new(total: changes.size, rise_share: changes.count(&:positive?) * 100.0 / changes.size,
-                  average: changes.sum / changes.size)
+      ChangeSummary.of(days.filter_map { |index| change_after(index, months) })
     end
   end
 end

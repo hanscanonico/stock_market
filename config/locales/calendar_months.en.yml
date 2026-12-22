@@ -1,0 +1,34 @@
+en:
+  calendar_months:
+    nav: "Returns by month"
+    seo:
+      title: "Stock Market by Month: S&P 500 and CAC 40 Averages"
+      description: "How often the S&P 500 and the CAC 40 rose in each month of the year, by how much on average, and what the year-end rally did in each of the last ten winters."
+    llms_txt:
+      title: "Returns by calendar month of the S&P 500 and the CAC 40"
+      description: "Share of years up and average change for each month, for November to April and for May to October, over all years and the last 20. The year-end rally of the last ten winters."
+    title: "The stock market month by month: S&P 500 and CAC 40"
+    intro: "How often each index rose in each month of the year, and by how much on average. The last two rows show the two halves of the year. The year-end rally has its own table."
+    extremes: "Highest average: %{best} (%{best_average}). Lowest: %{worst} (%{worst_average})."
+    period: "Finished months from %{from} to %{to}."
+    table: "%{name}: changes by month"
+    columns:
+      month: "Month"
+      rises: "Years up"
+      average: "Average change"
+      all_years: "all years"
+      recent_years: "last %{count} years"
+    halves:
+      november_to_april: "November to April"
+      may_to_october: "May to October"
+    rallies:
+      title: "The year-end rally, winter by winter"
+      definition: "Also called the Santa Claus rally: the change over the last five sessions of December and the first two of January."
+      turn: "Winter"
+      rises: "Winters up"
+      average: "Average change"
+    reading:
+      title: "How to read these tables"
+      tendency: "These are tendencies, and they move: compare all years with the last 20. No month rose every year or fell every year, and none of these figures says what the next one will do."
+      extremes: "One extreme month can move an average. The S&P 500 gained 39% in August 1932 and lost 22% in October 1987. The share of years up is less sensitive to them."
+      dividends: "Dividends are not counted, and an index falls by the amount its companies pay out. French companies pay most of their dividends between April and July, above all in May and June, which weighs on the CAC 40 in those months."

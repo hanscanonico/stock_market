@@ -1,0 +1,74 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Assets::CalendarMonthsService do
+  let(:asset) { create(:index, symbol: "^TEST") }
+
+  def closes(bars) = seed_asset_values(asset, bars.keys) { |date, _i| { open: bars[date], close: bars[date] } }
+  def result = described_class.call(symbol: "^TEST")
+  def month_ends(from, *values) = values.each_with_index.to_h { |close, i| [(from >> i).end_of_month, close] }
+
+  it "sums up each month of the calendar, over all years and the last twenty", :aggregate_failures do
+    # Every January loses 10% for the first two years, then gains 10%; every other month is flat.
+    path = (1..22).reduce([100.0]) { |bars, year| bars + ([bars.last * (year < 3 ? 0.9 : 1.1)] * 12) }
+    closes(month_ends(Date.new(2000, 12, 1), *path, path.last))
+    january = result.months[1]
+
+    expect(january.all_years.to_h).to match(total: 22, rise_share: be_within(0.01).of(90.91), average: be_within(0.01).of(8.18))
+    expect(january.recent_years.to_h).to match(total: 20, rise_share: 100.0, average: be_within(0.01).of(10))
+    expect(result.months[2].all_years).to have_attributes(rise_share: 0.0, average: 0.0)
+  end
+
+  it "measures each half of the year from the close before it", :aggregate_failures do
+    closes(month_ends(Date.new(2020, 10, 1), 100.0, 1.0, 1.0, 1.0, 1.0, 1.0, 120.0, 1.0, 1.0, 1.0, 1.0, 1.0, 90.0, 1.0))
+
+    expect(result.halves[:november_to_april].all_years).to have_attributes(total: 1, average: be_within(0.01).of(20))
+    expect(result.halves[:may_to_october].all_years).to have_attributes(total: 1, average: be_within(0.01).of(-25))
+  end
+
+  it "leaves out the month still under way, and one whose last sessions are missing", :aggregate_failures do
+    bars = month_ends(Date.new(2020, 1, 1), *([100.0] * 15))
+    bars.delete(Date.new(2020, 6, 30))
+    closes(bars.merge(Date.new(2020, 6, 20) => 100.0, Date.new(2020, 7, 15) => 100.0))
+
+    expect([result.first_month, result.last_month]).to eq([Date.new(2020, 2, 1), Date.new(2021, 2, 1)])
+    expect([6, 7, 3].map { |month| result.months[month].all_years.total }).to eq([0, 0, 1])
+  end
+
+  it "has no result without an asset or without a year of finished months", :aggregate_failures do
+    expect(result).to be_nil
+    closes(month_ends(Date.new(2020, 1, 1), *([100.0] * 13)))
+    expect(result).to be_nil
+  end
+
+  describe "the turn of the year" do
+    let(:year) { month_ends(Date.new(2019, 11, 1), *([100.0] * 13)) }
+
+    def turn(december, january, start: 2020)
+      december.to_h { |day, close| [Date.new(start, 12, day), close] }
+              .merge(january.to_h { |day, close| [Date.new(start + 1, 1, day), close] })
+    end
+
+    it "runs from the close before the last five sessions of December to the second of January", :aggregate_failures do
+      december = { 22 => 90.0, 23 => 100.0, 24 => 1.0, 28 => 1.0, 29 => 1.0, 30 => 1.0, 31 => 1.0 }
+      closes(year.merge(turn(december, { 4 => 1.0, 5 => 104.0, 6 => 1.0 })))
+
+      expect(result.rallies).to match(2020 => be_within(0.01).of(4))
+      expect(result.rally).to have_attributes(total: 1, rise_share: 100.0)
+    end
+
+    it "waits for the second session of January" do
+      closes(year.merge(turn({ 23 => 100.0, 24 => 1.0, 28 => 1.0, 29 => 1.0, 30 => 1.0, 31 => 1.0 }, { 4 => 1.0 })))
+
+      expect(result.rallies).to be_empty
+    end
+
+    it "skips a window too long to be complete" do
+      december = { 18 => 100.0, 21 => 1.0, 22 => 1.0, 23 => 1.0, 24 => 1.0, 28 => 1.0 }
+      closes(year.merge(turn(december, { 4 => 1.0, 5 => 104.0 })))
+
+      expect(result.rallies).to be_empty
+    end
+  end
+end

@@ -1,0 +1,9 @@
+<tr>
+  <th scope="row"><%= label %></th>
+  <% row.to_h.each_value do |changes| %>
+    <td><%= whole_percent(changes.rise_share) %></td>
+  <% end %>
+  <% row.to_h.each_value do |changes| %>
+    <td class="<%= article_change_class(changes.average) %>"><%= article_percent(changes.average) %></td>
+  <% end %>
+</tr>

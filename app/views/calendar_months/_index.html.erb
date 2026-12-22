@@ -1,0 +1,29 @@
+<h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<p class="mt-2"><strong><%= calendar_months_extremes_text(index) %></strong></p>
+<p class="mt-2">
+  <%= t("calendar_months.period", from: l(index.first_month, format: "%B %Y"), to: l(index.last_month, format: "%B %Y")) %>
+</p>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("calendar_months.table", name: index.name) %>">
+  <table class="period-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("calendar_months.columns.month") %></th>
+        <% %w[rises average].each do |figure| %>
+          <% %w[all_years recent_years].each do |years| %>
+            <th scope="col"><%= t("calendar_months.columns.#{figure}") %> <span class="period-table-note"><%= t("calendar_months.columns.#{years}", count: Assets::CalendarMonthsService::RECENT_YEARS) %></span></th>
+          <% end %>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% index.months.each do |month, row| %>
+        <%= render "row", label: calendar_month_name(month), row: row %>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <% index.halves.each do |half, row| %>
+        <%= render "row", label: t("calendar_months.halves.#{half}"), row: row %>
+      <% end %>
+    </tfoot>
+  </table>
+</div>
