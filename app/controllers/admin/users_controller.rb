@@ -29,7 +29,7 @@ module Admin
     def destroy_user
       @user.destroy!
     rescue ActiveRecord::ActiveRecordError => e
-      Rails.error.report(e, handled: true)
+      Sentry.capture_exception(e, extra: { user_id: @user.id })
       false
     end
 

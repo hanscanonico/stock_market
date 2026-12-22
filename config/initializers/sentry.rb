@@ -20,4 +20,6 @@ if ENV["SENTRY_DSN"].present?
       ActiveRecord::RecordNotFound
     ]
   end
+
+  Rails.application.config.solid_queue.on_thread_error = ->(error) { Jobs::ThreadErrorReportService.call(error) }
 end
