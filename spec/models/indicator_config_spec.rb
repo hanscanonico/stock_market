@@ -169,6 +169,14 @@ RSpec.describe IndicatorConfig do
 
       expect(config.warmup_rows(period: 500)).to eq(config.warmup_rows)
     end
+
+    it "stops at the cap for a setting of any size" do
+      huge = { "senkou_b" => (10**20).to_s, "ema_period" => (10**20).to_s, "atr_period" => (10**20).to_s }
+
+      %i[ichimoku keltner_channels supertrend].each do |kind|
+        expect(IndicatorConfig::REGISTRY[kind].warmup_rows(params: huge)).to eq(IndicatorConfig::MAX_WARMUP_ROWS)
+      end
+    end
   end
 
   describe "#rows_needed" do
