@@ -34,21 +34,48 @@ RSpec.describe Arena::DailyJob do
     expect(round.positions.status_open.count).to eq(2)
   end
 
+  context "with a currency pair already dated on Saturday" do
+    let(:day1) { Date.new(2026, 12, 18) }
+
+    it "trades on Friday, the last day an asset it can hold was priced" do
+      3.times { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }
+      pair = create(:foreign_exchange, symbol: "EURUSD=X")
+      2.times { |n| create(:stock_value, asset: pair, date: day1 + n) }
+      agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 2 })
+
+      described_class.perform_now
+
+      expect(agent.reload.current_round.started_on).to eq(day1)
+      expect(Arena::Trade.distinct.pluck(:executed_on)).to eq([day1])
+    end
+  end
+
+  it "leaves today to tomorrow's run, though an Asian index has already closed" do
+    3.times { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }
+    index = create(:asset, symbol: "^HSI", assetable: build(:assets_index))
+    2.times { |n| create(:stock_value, asset: index, date: day1 + n) }
+    agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 2 })
+
+    described_class.perform_now
+
+    expect(agent.reload.current_round.started_on).to eq(day1)
+  end
+
   context "when the next week begins" do
-    let(:day1) { Date.current - 7 }
+    let(:day1) { Date.current - 8 }
 
     it "settles the previous round and opens a fresh one" do
       assets = Array.new(3) { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }
       agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 2 })
       described_class.perform_now # opens last week's round
 
-      assets.each { |asset| create(:stock_value, asset: asset, date: Date.current, base_price: 130) }
+      assets.each { |asset| create(:stock_value, asset: asset, date: day1 + 7, base_price: 130) }
       described_class.perform_now # settles it, opens this week's round
 
       settled = agent.rounds.where(status: "settled")
       expect(settled.count).to eq(1)
       expect(settled.first.rank).to eq(1)
-      expect(agent.current_round.started_on).to eq(Date.current)
+      expect(agent.current_round.started_on).to eq(day1 + 7)
     end
   end
 
@@ -70,6 +97,8 @@ RSpec.describe Arena::DailyJob do
   end
 
   context "with a continuous (private) agent" do
+    let(:day1) { Date.current - 2 }
+
     it "opens exactly one round that never settles across runs" do
       assets = Array.new(3) { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }
       agent = create(:arena_agent, :private_agent, strategy_key: "momentum_5d", config: { "top_n" => 2 })
@@ -77,7 +106,7 @@ RSpec.describe Arena::DailyJob do
       described_class.perform_now # opens the rolling round on day1
       first_round = agent.reload.current_round
 
-      assets.each { |asset| create(:stock_value, asset: asset, date: Date.current, base_price: 130) }
+      assets.each { |asset| create(:stock_value, asset: asset, date: day1 + 1, base_price: 130) }
       described_class.perform_now # rebalances, never settles
 
       expect(agent.rounds.count).to eq(1)

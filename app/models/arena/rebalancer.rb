@@ -86,7 +86,8 @@ module Arena
     end
 
     def ranked_assets(depth, open_positions)
-      @agent.strategy.rank(universe, market: @market, on: @on, held_ids: open_positions.map(&:asset_id)).first(depth)
+      @agent.strategy.rank(universe, market: @market, on: @on, held_ids: open_positions.map(&:asset_id),
+                                     opening: @ledger.round.started_on == @on).first(depth)
     end
 
     def sell(positions)

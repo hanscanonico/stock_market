@@ -12,9 +12,9 @@ RSpec.describe Arena::Strategies::CustomRules do
   let(:rank_by) { "strongest" }
 
   # Each asset's state for each rule, by symbol; its last month's gain ranks it.
-  def market(states, gains: {})
+  def market(states, gains: {}, closed: [])
     windows = assets.index_with do |asset|
-      [100, 100 + gains.fetch(asset.symbol, 0)].map { |close| Assets::Value.new(close: close) }
+      bars(gain: gains.fetch(asset.symbol, 0), last_on: closed.include?(asset.symbol) ? on - 1 : on)
     end
     instance_double(Arena::StoredMarket).tap do |market|
       allow(market).to receive(:signals) do |universe, rules, **|
@@ -24,9 +24,13 @@ RSpec.describe Arena::Strategies::CustomRules do
     end
   end
 
-  def rank(market, held: [])
+  def bars(gain:, last_on:)
+    [Assets::Value.new(close: 100, date: last_on - 1), Assets::Value.new(close: 100 + gain, date: last_on)]
+  end
+
+  def rank(market, held: [], **)
     held_ids = assets.select { |asset| held.include?(asset.symbol) }.map(&:id)
-    strategy.rank(assets, market: market, on: on, held_ids: held_ids).map(&:symbol)
+    strategy.rank(assets, market: market, on: on, held_ids: held_ids, **).map(&:symbol)
   end
 
   it "buys the assets every buy rule holds for, the month's strongest first" do
@@ -55,6 +59,18 @@ RSpec.describe Arena::Strategies::CustomRules do
     states = { "AAA" => [:cant_tell], "BBB" => [:cant_tell], "CCC" => [:holds] }
 
     expect(rank(market(states), held: %w[AAA])).to eq(%w[AAA CCC])
+  end
+
+  it "neither buys nor sells an asset on a day it has no price" do
+    states = { "AAA" => [:does_not_hold], "BBB" => [:holds], "CCC" => [:holds] }
+
+    expect(rank(market(states, closed: %w[AAA BBB]), held: %w[AAA])).to eq(%w[AAA CCC])
+  end
+
+  it "takes the last close on a round's first day, whatever another round asked about that day" do
+    closed = market({ "AAA" => [:holds], "BBB" => [:holds], "CCC" => [:does_not_hold] }, closed: %w[AAA BBB])
+
+    expect([rank(closed), rank(closed, opening: true), rank(closed)]).to eq([[], %w[AAA BBB], []])
   end
 
   context "with a sell rule" do

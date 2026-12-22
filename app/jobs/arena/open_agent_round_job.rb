@@ -9,7 +9,7 @@ module Arena
     def perform(agent)
       return if agent.current_round
 
-      on = Assets::Value.maximum(:date)
+      on = UniverseService.newest_price_date
       return if on.nil?
 
       Arena::RoundOpeningService.call(agent: agent, on: on)

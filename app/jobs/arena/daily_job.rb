@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
 module Arena
-  # Runs after the asset price refresh (docs/adr/0003-arena-execution-settlement.md). Claude agents decide first,
+  # Runs once every price of the day is in (docs/adr/0012-nightly-sync-schedule.md). Claude agents decide first,
   # outside any round lock (docs/adr/0005-claude-arena-decisions.md).
   class DailyJob < ApplicationJob
     queue_as :arena
 
     def perform
-      today = Assets::Value.maximum(:date)
+      today = UniverseService.newest_price_date
       return if today.nil?
 
       request_claude_decisions(today)

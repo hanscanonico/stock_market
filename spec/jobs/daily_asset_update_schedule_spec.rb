@@ -43,7 +43,7 @@ RSpec.describe "Daily asset update schedule" do
       Fugit::Cron.parse(options[:schedule]).next_time(Time.utc(2026, 11, 21)).to_utc_time
     end
 
-    let(:morning_consumers) { schedule.values_at(:alpha_arena_daily, :evaluate_saved_screeners, :evaluate_indicator_alerts) }
+    let(:morning_consumers) { schedule.values_at(:evaluate_saved_screeners, :evaluate_indicator_alerts) }
 
     it "starts each category on its own minute" do
       starts = entries.each_value.map { |options| start_of(options) }
@@ -70,6 +70,14 @@ RSpec.describe "Daily asset update schedule" do
 
       expect([catch_up[:class], catch_up[:args]]).to eq(["CatchUpAssetUpdateJob", [{ locale: "fr" }]])
       expect(start_of(catch_up)).to be > Time.utc(2026, 11, 21, 10)
+    end
+
+    it "runs the Arena once the catch-up has brought the last closes, then checks it" do
+      catch_up, arena, health_check = schedule.values_at(:catch_up_asset_update, :alpha_arena_daily, :alpha_arena_health_check)
+                                              .map { |options| start_of(options) }
+
+      expect(arena).to be_between(catch_up + 15.minutes, Time.utc(2026, 11, 21, 13))
+      expect(health_check).to be > arena + 15.minutes
     end
   end
 

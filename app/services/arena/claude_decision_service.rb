@@ -13,7 +13,7 @@ module Arena
     MAX_TOKENS = 16_000
     EFFORT = :medium # explicit and equal for every model; their defaults differ
     TIMEOUT_SECONDS = 120
-    MAX_RETRIES = 1 # up to 12 sequential calls must not stall the 06:00 run
+    MAX_RETRIES = 1 # up to 12 sequential calls must not stall the daily run
 
     def initialize(agent:, as_of:, client: nil)
       @agent = agent
