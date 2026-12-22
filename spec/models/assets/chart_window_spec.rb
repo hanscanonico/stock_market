@@ -278,6 +278,31 @@ RSpec.describe Assets::ChartWindow do
       end
     end
 
+    describe "the first visible day of every indicator" do
+      let(:window) { load(symbol: create(:stock, symbol: "LONG").symbol, start_date: 60.days.ago.to_date.to_s) }
+
+      before do
+        seed_asset_values(window.asset, (0..1200).map { |i| i.days.ago.to_date }) do |_date, i|
+          close = 100.0 + (10 * Math.sin(i / 7.0))
+          { open: close - 1, close: close, high: close + 2, low: close - 2 }
+        end
+      end
+
+      def blank_outputs(config)
+        periods = config.period_free? ? nil : config.periods
+        params = config.resolve_params
+        series = config.compute(asset_values: window.asset_values.to_a, period: periods&.max, params: params,
+                                warmup_values: window.warmup_values(config, periods: periods, resolved_params: params))
+        config.alert_outputs.keys.select { |name| series.fetch(name.to_sym).first.nil? }
+      end
+
+      it "has a value, at the longest period too" do
+        blanks = IndicatorConfig::REGISTRY.transform_values { |config| blank_outputs(config) }
+
+        expect(blanks.compact_blank).to be_empty
+      end
+    end
+
     describe "#indicator_datasets" do
       it "fills the first visible point from the warmup rows" do
         datasets = window.indicator_datasets(sma, periods: [20], resolved_params: {})
