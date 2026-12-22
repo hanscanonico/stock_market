@@ -1,0 +1,27 @@
+<% set_seo(title: t("elections.seo.title"), description: t("elections.seo.description"), canonical: elections_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1 class="text-2xl font-bold"><%= t("elections.title") %></h1>
+  <p class="mt-4"><%= t("elections.intro") %></p>
+  <% if @page.last_date %>
+    <% if @page.upcoming %>
+      <p class="mt-4"><%= election_upcoming_text(@page.upcoming, @page.last_date) %></p>
+    <% end %>
+
+    <%= render partial: "table", collection: @page.tables %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("elections.reading.title") %></h2>
+    <% %w[cases context method].each do |note| %>
+      <p class="mt-2"><%= t("elections.reading.#{note}") %></p>
+    <% end %>
+    <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("bear_markets.nav"), bear_markets_path %></li>
+      <li class="mt-1"><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
+      <li class="mt-1"><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+      <li class="mt-1"><%= link_to_article "cac-40-historical-returns" %></li>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

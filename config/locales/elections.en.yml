@@ -1,0 +1,32 @@
+en:
+  elections:
+    nav: "French elections"
+    seo:
+      title: "CAC 40 and French Presidential Elections: Before and After"
+      description: "What the CAC 40 did in the six months before each French presidential election since 1995, between the two rounds and up to a year after, and where it stands now."
+    llms_txt:
+      title: "CAC 40 around French presidential elections"
+      description: "Change over the six months before each vote since 1995, in the session after each round, between the rounds, and 1, 6 and 12 months after, next to any other day."
+    title: "The CAC 40 before and after French presidential elections"
+    intro: "What the CAC 40 did around each presidential election since 1995: over the six months before, in the session after each round, between the two rounds, and up to a year later."
+    upcoming: "The next election is on %{first} and %{second}. Since %{since}, six months before the first round, the CAC 40 is at %{change}, on closes up to %{last}."
+    tables:
+      around: "Around the vote"
+      after: "After the second round"
+    election: "Election"
+    windows:
+      before: { name: "6 months", note: "before 1st round" }
+      first_round: { name: "Next session", note: "after 1st round" }
+      between: { name: "Two weeks", note: "between rounds" }
+      second_round: { name: "Next session", note: "after 2nd round" }
+      after_1: { name: "1 month", note: "after 2nd round" }
+      after_6: { name: "6 months", note: "after 2nd round" }
+      after_12: { name: "1 year", note: "after 2nd round" }
+    rises: "Times up"
+    rises_of: "%{rises} of %{total}"
+    any_day: "Up after any day"
+    reading:
+      title: "How to read these tables"
+      cases: "So few elections are not enough to draw a rule from. For comparison, the last row of the second table shows how often the CAC 40 was up after any ordinary day. None of these figures says what the index will do at the next election."
+      context: "The vote is not the only thing at work. The falls that followed the elections of 2002 and 2007 belong to worldwide bear markets, those of 2000 to 2003 and of 2007 to 2009."
+      method: "Votes are held on a Sunday, so changes start from the last close before each round. In 1995 the Monday after the second round was a public holiday, and the next session was Tuesday, May 9. Dividends are not counted. Our prices start in 1990, after the election of 1988."
