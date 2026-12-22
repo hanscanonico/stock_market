@@ -59,6 +59,7 @@ Rails.application.routes.draw do
     resources :stock_splits, path: "stock-splits", only: :index
     resources :performers, path: "best-performing-stocks", only: %i[index show], param: :year,
                            constraints: { year: /\d{4}/ }
+    resources :comparisons, path: "compare", only: %i[index show], param: :pair, constraints: { pair: %r{[^/]+} }
     resources :watchlist_items, only: [:create, :destroy]
     get "support", to: "pages#support", as: :support
     get "alpha-arena",       to: "arena#index", as: :alpha_arena

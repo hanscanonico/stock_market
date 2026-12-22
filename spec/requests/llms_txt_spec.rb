@@ -23,7 +23,7 @@ RSpec.describe "llms.txt" do
     get "/llms.txt"
 
     expect(response.body).to include("(#{site}/instruments)", "(#{site}/screeners)", "(#{site}/screeners/oversold-stocks)", "(#{site}/movers)", "(#{site}/stock-splits)",
-                                     "(#{site}/best-performing-stocks)",
+                                     "(#{site}/best-performing-stocks)", "(#{site}/compare)",
                                      "(#{site}/alpha-arena)", "(#{site}/articles)")
   end
 

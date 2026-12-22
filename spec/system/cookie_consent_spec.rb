@@ -69,6 +69,32 @@ RSpec.describe "Cookie consent", :js do
       expect(page).to have_current_path(about_path)
     end
 
+    context "with a phone screen" do
+      def footer_links_under_the_banner
+        page.evaluate_script(<<~JS)
+          (() => {
+            window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
+            const middle = (el) => { const box = el.getBoundingClientRect(); return [box.x + box.width / 2, box.y + box.height / 2] };
+            return [...document.querySelectorAll(".site-footer a, .site-footer button")]
+              .filter((el) => document.elementFromPoint(...middle(el)) !== el)
+              .map((el) => el.textContent.trim());
+          })()
+        JS
+      end
+
+      before do
+        emulate_width(390)
+        visit root_path
+      end
+
+      after { clear_emulated_width }
+
+      it "takes its own space at the end of the page, below every footer link" do
+        expect(page).to have_css(".cookie-banner:not([hidden])")
+        expect(footer_links_under_the_banner).to be_empty
+      end
+    end
+
     it "loads no analytics and tells the server nothing", :aggregate_failures do
       expect(page).to have_css(".cookie-banner:not([hidden])")
       expect(analytics_loaded?).to be(false)

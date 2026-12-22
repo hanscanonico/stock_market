@@ -38,6 +38,7 @@ module Sitemaps
         add_arena(builder)
         add_articles(builder)
         add_instruments(builder)
+        add_comparisons(builder)
       end
       builder.target!
     end
@@ -85,6 +86,15 @@ module Sitemaps
       newest_bar_dates.each do |symbol, date|
         path = "/instruments/#{UrlPathEncoding.encode_path_segment(symbol)}"
         add_localized_urls(builder, path, priority: "0.6", changefreq: "weekly", lastmod: date)
+      end
+    end
+
+    def add_comparisons(builder)
+      end_dates = Comparisons::Pair::POPULAR.index_with { |pair| newest_bar_dates.values_at(*pair.symbols) }
+                                            .select { |_pair, dates| dates.all? }.transform_values(&:min)
+      add_localized_urls(builder, "/compare", priority: "0.6", changefreq: "weekly", lastmod: end_dates.values.max)
+      end_dates.each do |pair, date|
+        add_localized_urls(builder, "/compare/#{pair.slug}", priority: "0.6", changefreq: "daily", lastmod: date)
       end
     end
 

@@ -1,0 +1,51 @@
+en:
+  seo:
+    compare:
+      title: "Compare Two US Stocks or ETFs"
+      description: "Put two US stocks or ETFs side by side: last close, total return from one week to five years, distance below the 52-week high, and growth since the same day."
+  compare:
+    nav: "Compare"
+    index:
+      title: "Compare two stocks or ETFs"
+      dek: "Pick two US stocks or ETFs to see their returns, their distance below the 52-week high and their growth over the same days."
+      first: "First"
+      second: "Second"
+      choose: "Choose a stock or ETF"
+      submit: "Compare"
+      same: "Choose two different stocks or ETFs."
+      never_together: "We have no session with prices for both %{first} and %{second}, so there is nothing to compare."
+      popular: "Popular comparisons"
+    show:
+      seo_title: "%{first} vs %{second}: Returns and Chart Compared"
+      seo_description: "%{first_name} (%{first}) and %{second_name} (%{second}) side by side: total return from one week to five years, dividends included, distance below the 52-week high, and growth since the same day."
+      title: "%{first} vs %{second}"
+      dek: "%{first_name} and %{second_name}, over the same days."
+      back: "← All comparisons"
+      caption: "Figures at the close of %{date}, total return with dividends reinvested."
+      figure: "Figure"
+      close: "Close"
+      year_high: "Below the 52-week high"
+      at_high: "At its high"
+      method: "Each period runs from the last session the two have in common on or before its start day, to the close above. Closes are adjusted for splits and dividends, so each return includes dividends reinvested. Three and five years are total returns, not yearly averages."
+      chart_heading: "Growth since %{date}"
+      past: "These figures describe the past. They are not a forecast, and this page does not say which one to choose."
+      other: "Compare two other stocks or ETFs"
+    chart:
+      title: "%{first} vs %{second}"
+      axis: "Growth (%)"
+    windows:
+      1W: "1 week"
+      1M: "1 month"
+      3M: "3 months"
+      YTD: "Year to date"
+      1Y: "1 year"
+      3Y: "3 years"
+      5Y: "5 years"
+    notes:
+      ends: "Both columns end on %{date}, the last session the two have in common."
+      stale: "%{date}, the last session the two have in common, is more than ten days ago, so every period counts back from that day."
+      starts: "Our prices for %{symbol} start on %{date}, so periods that begin earlier show a dash in both columns."
+      after_end: "Periods that begin on or after %{date}, the last session the two have in common, show a dash in both columns."
+      break: "We have no session with prices for both between %{from} and %{to}, so periods that begin between those days show a dash in both columns."
+      year_range_short: "Our prices for %{symbol} do not cover the whole 52 weeks to %{date}, so the distance below the 52-week high shows a dash in both columns."
+      year_range_low: "%{symbol} closed below one cent in the past year, so the distance below the 52-week high shows a dash in both columns."
