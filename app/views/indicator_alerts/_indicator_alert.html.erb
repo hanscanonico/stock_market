@@ -1,8 +1,9 @@
 <div id="<%= dom_id(indicator_alert) %>" class="alert-row">
   <div class="alert-row-left">
-    <span class="font-semibold"><%= indicator_alert.asset.symbol %></span>
+    <%= link_to indicator_alert.asset.symbol, instrument_path(indicator_alert.asset), class: "font-semibold" %>
     <span class="text-muted text-sm"><%= indicator_alert.asset.processed_name %></span>
     <span class="alert-condition text-sm"><%= alert_condition_summary(indicator_alert) %></span>
+    <span class="text-muted text-sm"><%= alert_current_values(current_values.for(indicator_alert)) %></span>
   </div>
 
   <div class="alert-row-right flex items-center gap-3">

@@ -47,6 +47,59 @@ RSpec.describe "IndicatorAlerts" do
     end
   end
 
+  describe "the current value of each alert" do
+    let(:dates) { Array.new(30) { |i| Date.new(2026, 12, 21) - 29 + i } }
+    let(:asset) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
+
+    before { sign_in user }
+
+    def seed(asset, step: 1) = seed_asset_values(asset, dates) { |_date, i| { close: 100 + (i * step) } }
+
+    def lines
+      Capybara.string(response.body).all(".alert-row").map { |row| row.all("span.text-muted.text-sm").last.text.squish }
+    end
+
+    it "shows the value for each asset on its last stored day, and links to the asset", :aggregate_failures do
+      other = create(:stock)
+      [asset, other].each { |each| create(:indicator_alert, user: user, asset: each, indicator_kind: "sma", period: 20, threshold: 200) }
+      seed(asset)
+      seed(other, step: 0.1234)
+      get indicator_alerts_path
+
+      # The average of the last 20 closes, 19.5 steps above 100.
+      expect(lines).to contain_exactly("On Dec 21, 2026: SMA (20) at 119.5", "On Dec 21, 2026: SMA (20) at 102.4063")
+      expect(response.body).to include(%(href="#{instrument_path(asset)}"))
+    end
+
+    it "shows both sides of a comparison, the price first like the condition", :aggregate_failures do
+      seed(asset)
+      create(:indicator_alert, user: user, asset: asset, indicator_kind: "sma", period: 20, threshold: nil,
+                               compare_kind: "price", compare_output: "value")
+      get indicator_alerts_path, headers: { "Accept-Language" => "fr" }
+
+      expect(lines).to eq(["Au 21 décembre 2026 : Prix (clôture) à 129, SMA (20) à 119.5"])
+    end
+
+    it "says so without enough prices, or without any", :aggregate_failures do
+      seed_asset_values(asset, dates.last(5)) { { close: 100 } }
+      create(:indicator_alert, user: user, asset: asset, indicator_kind: "sma", period: 20, threshold: 200, created_at: 1.hour.ago)
+      create(:indicator_alert, user: user, asset: create(:stock), created_at: 2.hours.ago)
+      get indicator_alerts_path
+
+      expect(lines).to eq(["On Dec 21, 2026: SMA (20) has no value yet", "No prices yet"])
+    end
+
+    it "reads the prices of every alert at once" do
+      seed(asset)
+      create(:indicator_alert, user: user, asset: asset)
+      get indicator_alerts_path
+      one = count_queries { get indicator_alerts_path }
+      create_list(:stock, 3).each { |other| seed(other) && create(:indicator_alert, user: user, asset: other) }
+
+      expect(count_queries { get indicator_alerts_path }).to eq(one)
+    end
+  end
+
   describe "GET /indicator_alerts/new as a visitor" do
     let(:asset) { create(:stock) }
     let(:condition) { { indicator_kind: "rsi", period: "14", output: "value", comparator: "crosses_below", threshold: "30.0" } }

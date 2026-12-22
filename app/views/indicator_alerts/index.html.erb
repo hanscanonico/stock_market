@@ -11,7 +11,7 @@
       <p class="text-muted"><%= t("alerts.index.empty") %></p>
     <% else %>
       <div id="indicator_alerts">
-        <%= render @indicator_alerts %>
+        <%= render @indicator_alerts, current_values: @current_values %>
       </div>
       <%= render "shared/pager", pagy: @pagy, id: "alerts-nav" %>
     <% end %>
