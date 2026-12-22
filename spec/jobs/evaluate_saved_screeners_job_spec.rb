@@ -102,6 +102,23 @@ RSpec.describe EvaluateSavedScreenersJob do
     end
   end
 
+  describe "a screen its owner deletes during the run" do
+    it "costs nobody else their email, and is reported once", :aggregate_failures do
+      create_values(asset)
+      kept, deleted, other_kept = [1, 2, 3].map { |rsi| matching_screener(user: create(:user, :pro), threshold: rsi) }
+      allow(Indicators::ScreenerScanService).to receive(:call).and_wrap_original do |scan, **options|
+        scan.call(**options).tap { deleted.delete if options[:criteria] == deleted }
+      end
+      skip_sentry_job_wrapper(described_class, ActionMailer::MailDeliveryJob)
+      allow(Sentry).to receive_messages(initialized?: true, capture_exception: nil)
+
+      expect { described_class.perform_now }.to have_enqueued_mail(SavedScreenerMailer, :new_matches).exactly(:twice)
+      expect([kept, other_kept].map { |screener| screener.matches.count }).to eq([1, 1])
+      expect(Sentry).to have_received(:capture_exception)
+        .with(ActiveRecord::InvalidForeignKey, extra: { saved_screener_id: deleted.id }).once
+    end
+  end
+
   describe "retry safety" do
     it "skips a screener already stamped today" do
       create_values(asset)
