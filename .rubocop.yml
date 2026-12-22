@@ -51,7 +51,6 @@ AllCops:
   Exclude:
     - 'db/**/*'
     - 'config/**/*'
-    - 'script/**/*'
     - 'bin/**/*'
     - 'vendor/**/*'
     - 'node_modules/**/*'
@@ -65,7 +64,6 @@ Layout/LineLength:
   Max: 120
   Exclude:
     - 'spec/**/*'
-    - 'test/**/*'
 
 Layout/IndentationWidth:
   Width: 2
@@ -150,7 +148,6 @@ Metrics/CyclomaticComplexity:
 Metrics/BlockLength:
   Exclude:
     - 'spec/**/*'
-    - 'test/**/*'
     - 'config/routes.rb'
     - 'lib/tasks/**/*'
 
