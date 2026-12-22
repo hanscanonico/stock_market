@@ -173,3 +173,6 @@ IWRD.L:
 RB:
   name: ProShares Russell 2000 Dynamic Daily Buffer ETF
   currency: USD
+CAC.PA:
+  name: Amundi CAC 40 UCITS ETF Dist
+  currency: EUR

@@ -5,7 +5,7 @@ how-to-invest-in-stocks:
   category: getting_started
   slugs: { en: how-to-invest-in-stocks, fr: investir-en-bourse }
   published_on: 2026-03-18
-  updated_on: 2026-11-04
+  updated_on: 2026-12-22
   related: [what-is-an-etf, index-funds-vs-etfs-vs-mutual-funds, dollar-cost-averaging, stock-market-indexes-explained, asset-allocation-diversification]
   instruments: ["^GSPC", VOO, VTI, "^FCHI", IWDA.AS]
 
