@@ -75,6 +75,17 @@ fr:
         gain: "Gain"
         caption_html: "%{amount} investis dans %{name} le même jour chaque mois, valorisés à la clôture du %{date}. Hors frais et impôts."
         simulate: "Lancer votre propre simulation"
+      yearly_purchases:
+        table: "Ce qu'est devenue la même somme annuelle selon le moment de l'achat"
+        moment: "Achat"
+        paid: "Versé"
+        moments:
+          lowest: "Au plus bas"
+          first: "1re séance"
+          monthly: "Chaque mois"
+          highest: "Au plus haut"
+        caption_html: "%{name} : %{amount} par an de %{from} à %{to}, à la dernière clôture de %{to}."
+        costs: "Le S&P 500 compte ses dividendes, pas le CAC 40. Les parts mensuelles sont achetées à la première séance de chaque mois. Les frais et les impôts ne sont pas comptés."
       missed_best_days:
         scenario: "Scénario"
         annualized: "Rendement annuel"

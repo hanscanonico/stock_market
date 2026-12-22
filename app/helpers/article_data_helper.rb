@@ -27,6 +27,11 @@ module ArticleDataHelper
     article_data_block("missed_best_days", result)
   end
 
+  def article_yearly_purchases(*symbols)
+    plans = symbols.filter_map { |symbol| Articles::YearlyPurchasesService.call(symbol: symbol) }
+    article_data_block("yearly_purchases", plans.presence)
+  end
+
   def article_drawdowns(symbol, since:, threshold: 20)
     result = Articles::DrawdownsService.call(symbol: symbol, since: since, threshold: threshold)
     article_data_block("drawdowns", result)

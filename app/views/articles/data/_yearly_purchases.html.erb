@@ -1,0 +1,39 @@
+<figure class="article-data">
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.yearly_purchases.table") %>">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.yearly_purchases.moment") %></th>
+          <% result.each do |plan| %>
+            <th scope="col"><%= plan.series.name %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><%= t("articles.data.yearly_purchases.paid") %></th>
+          <% result.each do |plan| %>
+            <td><%= article_money(plan.paid, plan.series.currency) %></td>
+          <% end %>
+        </tr>
+        <% result.first.values.each_key do |moment| %>
+          <tr>
+            <th scope="row"><%= t("articles.data.yearly_purchases.moments.#{moment}") %></th>
+            <% result.each do |plan| %>
+              <td><span class="article-figure"><%= article_money(plan.values[moment], plan.series.currency) %></span></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <% result.each do |plan| %>
+      <%= t("articles.data.yearly_purchases.caption_html",
+            name: link_to_instrument(plan.series.symbol, plan.series.name),
+            amount: article_money(Articles::YearlyPurchasesService::YEARLY, plan.series.currency),
+            from: plan.first_year, to: plan.last_year) %>
+    <% end %>
+    <%= t("articles.data.yearly_purchases.costs") %>
+  </figcaption>
+</figure>

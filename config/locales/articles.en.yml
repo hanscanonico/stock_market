@@ -75,6 +75,17 @@ en:
         gain: "Gain"
         caption_html: "%{amount} invested in %{name} on the same day every month, valued at the close of %{date}. Before fees and taxes."
         simulate: "Run your own simulation"
+      yearly_purchases:
+        table: "What the same yearly sum became, by moment of purchase"
+        moment: "Bought"
+        paid: "Paid in"
+        moments:
+          lowest: "Lowest close"
+          first: "First session"
+          monthly: "Every month"
+          highest: "Highest close"
+        caption_html: "%{name}: %{amount} a year from %{from} to %{to}, valued at the last close of %{to}."
+        costs: "The S&P 500 includes its dividends, the CAC 40 doesn't. Monthly parts are bought on the first session of each month. Fees and taxes are not counted."
       missed_best_days:
         scenario: "Scenario"
         annualized: "Annual return"
