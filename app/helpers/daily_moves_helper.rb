@@ -1,0 +1,22 @@
+# frozen_string_literal: true
+
+module DailyMovesHelper
+  def daily_move_size(size) = t("daily_moves.size", size: size)
+
+  def this_year_moves_text(index, size)
+    key = index.usual(size) ? "now" : "now_alone"
+    t("daily_moves.#{key}_html", count: index.this_year(size), size: daily_move_size(size), year: index.last_date.year,
+                                 date: l(index.last_date, format: :session), usual: index.usual(size)&.round)
+  end
+
+  def move_records_text(index, size)
+    most_year, most = index.most(size)
+    fewest_year, fewest = index.fewest(size)
+    t("daily_moves.records", size: daily_move_size(size), most: most, most_year: most_year,
+                             fewest: fewest, fewest_year: fewest_year)
+  end
+
+  def move_frequency(sessions, total)
+    total.zero? ? "—" : t("daily_moves.one_in", count: article_number(sessions.fdiv(total), precision: 0))
+  end
+end

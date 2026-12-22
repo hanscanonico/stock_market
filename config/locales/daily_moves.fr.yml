@@ -1,0 +1,39 @@
+fr:
+  daily_moves:
+    nav: "Séances de 1 %, 2 % ou plus"
+    seo:
+      title: "CAC 40 : les séances de 1 %, 2 % ou 3 %, année par année"
+      description: "Combien de séances le CAC 40 a finies en hausse ou en baisse de 1 %, 2 % ou 3 % chaque année depuis 1990, et à quelle fréquence. De même pour le S&P 500."
+    llms_txt:
+      title: "Séances de 1 %, 2 % ou 3 % du CAC 40 et du S&P 500, année par année"
+      description: "Le nombre de séances de chaque année closes en hausse ou en baisse d'au moins 1 %, 2 % ou 3 %, l'année en cours face à une année moyenne, et la fréquence de ces séances."
+    title: "À quelle fréquence le CAC 40 et le S&P 500 bougent de 1 %, 2 % ou plus en une séance"
+    intro: "Le nombre de séances que chaque indice a finies en hausse ou en baisse d'au moins 1 %, 2 % ou 3 %, année par année, et la fréquence de ces séances. Ce nombre change beaucoup d'une année à l'autre. Tout est recompté après chaque séance."
+    size: "%{size} % ou plus"
+    now_html:
+      one: "%{size} en %{year}, au %{date} : <strong>1 séance</strong>. Une année moyenne en compte %{usual}."
+      other: "%{size} en %{year}, au %{date} : <strong>%{count} séances</strong>. Une année moyenne en compte %{usual}."
+    now_alone_html:
+      one: "%{size} en %{year}, au %{date} : <strong>1 séance</strong>."
+      other: "%{size} en %{year}, au %{date} : <strong>%{count} séances</strong>."
+    records: "Le plus de séances de %{size} en une année : %{most}, en %{most_year}. Le moins : %{fewest}, la dernière fois en %{fewest_year}."
+    tables:
+      frequency: "%{name} : fréquence de ces séances"
+      years: "%{name} : nombre de séances par année"
+    since: "La fréquence de ces séances depuis %{year} :"
+    by_year: "Nombre de séances par année"
+    arrows: "Sous chaque nombre, ↑ compte les hausses et ↓ les baisses."
+    split: "%{rises} ↑ %{falls} ↓"
+    one_in: "1 sur %{count}"
+    columns:
+      size: "Variation"
+      rises: "Hausses"
+      falls: "Baisses"
+      frequency: "Fréquence"
+      days: "en séances"
+      or_more: "ou plus"
+      year: "Année"
+    reading:
+      title: "Bien lire ces tableaux"
+      closes: "La variation va d'une clôture à la suivante. Les écarts en cours de séance ne comptent pas, les dividendes non plus. Une séance de 3 % compte aussi parmi celles de 1 % et de 2 %. C'est la variation exacte qui décide, avant arrondi : une hausse de 0,999 %, souvent affichée 1,00 %, n'est pas comptée. Un autre décompte peut donc différer d'une séance ou deux."
+      years: "La moyenne, le plus haut et le plus bas laissent de côté la première année, que notre historique ne couvre pas en entier, et l'année en cours. Une fréquence est une moyenne arrondie. En pratique, ces séances viennent par groupes : l'une est souvent suivie d'une autre dans la semaine."

@@ -1,0 +1,28 @@
+<% set_seo(title: t("daily_moves.seo.title"), description: t("daily_moves.seo.description"), canonical: daily_moves_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1 class="text-2xl font-bold"><%= t("daily_moves.title") %></h1>
+  <p class="mt-4"><%= t("daily_moves.intro") %></p>
+  <% if @page.indexes.any? %>
+    <%= render partial: "index", collection: @page.indexes, as: :index %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("daily_moves.by_year") %></h2>
+    <p class="mt-2"><%= t("daily_moves.arrows") %></p>
+    <%= render partial: "years", collection: @page.indexes, as: :index %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("daily_moves.reading.title") %></h2>
+    <p class="mt-2"><%= t("daily_moves.reading.closes") %></p>
+    <p class="mt-2"><%= t("daily_moves.reading.years") %></p>
+    <p class="mt-2"><%= t("extremes.reading.sp500") %></p>
+    <p class="mt-2"><%= t("extremes.reading.cac40") %></p>
+    <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("extremes.nav"), extremes_path %></li>
+      <li class="mt-1"><%= link_to t("streaks.nav"), streaks_path %></li>
+      <li class="mt-1"><%= link_to t("volatilities.nav"), volatilities_path %></li>
+      <li class="mt-1"><%= link_to_article "vix-volatility-index" %></li>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

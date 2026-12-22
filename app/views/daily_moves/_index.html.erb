@@ -1,0 +1,32 @@
+<h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<ul class="mt-2">
+  <% [1, 2].each do |size| %>
+    <li class="mt-1"><%= this_year_moves_text(index, size) %></li>
+  <% end %>
+  <% if index.most(2) %>
+    <li class="mt-1"><%= move_records_text(index, 2) %></li>
+  <% end %>
+</ul>
+<p class="mt-4"><%= t("daily_moves.since", year: index.first_date.year) %></p>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("daily_moves.tables.frequency", name: index.name) %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("daily_moves.columns.size") %></th>
+        <th scope="col"><%= t("daily_moves.columns.rises") %></th>
+        <th scope="col"><%= t("daily_moves.columns.falls") %></th>
+        <th scope="col"><%= t("daily_moves.columns.frequency") %> <span class="period-table-note"><%= t("daily_moves.columns.days") %></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% index.sizes.each do |size, count| %>
+        <tr>
+          <th scope="row"><%= daily_move_size(size) %></th>
+          <td><%= article_number(count.rises, precision: 0) %></td>
+          <td><%= article_number(count.falls, precision: 0) %></td>
+          <td><%= move_frequency(index.sessions, count.total) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
