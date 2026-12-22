@@ -81,7 +81,7 @@ RSpec.describe DailyAssetUpdateJob do
           described_class.perform_now(locale: "en", category: category, only_synced: only_synced)
           expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
             "assets",
-            hash_including(target: "bulk_sync_button")
+            hash_including(target: "bulk_sync_button_all")
           )
         end
       end
@@ -94,7 +94,7 @@ RSpec.describe DailyAssetUpdateJob do
           described_class.perform_now(locale: "en", category: category, only_synced: only_synced)
           expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
             "assets",
-            hash_including(target: "bulk_update_synced_button")
+            hash_including(target: "bulk_update_synced_button_all")
           )
         end
 
@@ -154,7 +154,7 @@ RSpec.describe DailyAssetUpdateJob do
         expect { described_class.perform_now(locale: "en", category: category, only_synced: only_synced) }.to raise_error(StandardError)
         expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
           "assets",
-          hash_including(target: "bulk_sync_button")
+          hash_including(target: "bulk_sync_button_all")
         )
       end
 
@@ -169,7 +169,7 @@ RSpec.describe DailyAssetUpdateJob do
           expect { described_class.perform_now(locale: "en", category: category, only_synced: only_synced) }.to raise_error(StandardError)
           expect(Turbo::StreamsChannel).to have_received(:broadcast_replace_to).with(
             "assets",
-            hash_including(target: "bulk_update_synced_button")
+            hash_including(target: "bulk_update_synced_button_all")
           )
         end
       end

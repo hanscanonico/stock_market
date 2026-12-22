@@ -212,7 +212,7 @@
   margin-bottom: var(--space-6);
 }
 
-.admin-toolbar #bulk_sync_button {
+.admin-toolbar [id^="bulk_sync_button"] {
   flex-shrink: 0;
 }
 

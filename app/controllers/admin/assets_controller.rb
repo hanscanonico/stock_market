@@ -40,8 +40,7 @@ module Admin
       only_synced = params[:only_synced] == "true"
       DailyAssetUpdateJob.perform_later(locale: I18n.locale.to_s, category: category, only_synced: only_synced,
                                         source: "admin")
-      respond_with_sync(sync_button_target(only_synced), sync_toast_message(category, only_synced),
-                        category, only_synced)
+      respond_with_sync(sync_toast_message(category, only_synced), category, only_synced)
     end
 
     def sync_single
@@ -67,10 +66,6 @@ module Admin
       params.expect(asset: [:custom_name])
     end
 
-    def sync_button_target(only_synced)
-      only_synced ? "bulk_update_synced_button" : "bulk_sync_button"
-    end
-
     def sync_toast_message(category, only_synced)
       key = only_synced ? "flash.admin.bulk_update_synced_started" : "flash.admin.bulk_sync_started"
       key += "_category" if category
@@ -86,12 +81,12 @@ module Admin
       end
     end
 
-    def respond_with_sync(button_target, toast_message, category, only_synced)
+    def respond_with_sync(toast_message, category, only_synced)
       respond_to do |format|
         format.turbo_stream do
           render turbo_stream: [
             turbo_stream.replace(
-              button_target,
+              Admin::BulkSyncButton.dom_id(category: category, only_synced: only_synced),
               partial: "admin/assets/bulk_sync_button",
               locals: { syncing: true, category: category, only_synced: only_synced }
             ),
