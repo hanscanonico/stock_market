@@ -49,6 +49,17 @@ RSpec.describe Markets::YearService do
     expect(groups).not_to have_key(:commodities)
   end
 
+  it "leaves out what has not traded yet in a year that just began" do
+    travel_to(Time.utc(2027, 1, 5, 4))
+    seed(:etf, "XLE", "2026-12-31" => 100.0, "2027-01-04" => 102.0)
+    seed(:etf, "XLK", "2026-12-31" => 100.0)
+    seed(:commodity, "GC=F", "2026-12-31" => 100.0)
+
+    changes = described_class.call(year: 2027).to_h { |group| [group.key, group.rows.to_h { |row| [row.symbol, row.change.round(2)] }] }
+
+    expect(changes).to eq(sectors: { "XLE" => 2.0 })
+  end
+
   it "leaves out what starts from another day than the rest of its group" do
     seed(:etf, "XLE", "2025-12-31" => 100.0, "2026-12-21" => 139.0)
     seed(:etf, "XLK", "2025-12-31" => 100.0, "2026-12-21" => 118.0)
