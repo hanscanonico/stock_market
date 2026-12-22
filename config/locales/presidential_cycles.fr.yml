@@ -24,7 +24,7 @@ fr:
       "2": "2e année, mi-mandat"
       "3": "3e année"
       "4": "4e année, élection"
-      any: "Toute année"
+      any: "N'importe quelle année"
     columns:
       position: "Année du mandat"
       rises: "En hausse"
