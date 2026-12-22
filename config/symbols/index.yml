@@ -28,6 +28,7 @@ DAX:
   currency: BRL
 "^DJI":
   name: Dow Jones Industrial Average
+  name_fr: Dow Jones
   currency: USD
 "^FCHI":
   name: CAC 40 Index
@@ -35,6 +36,7 @@ DAX:
   currency: EUR
 "^GDAXI":
   name: DAX Performance Index
+  name_fr: DAX 40
   currency: EUR
 "^GSPC":
   name: S&P 500
@@ -81,6 +83,7 @@ DAX:
   currency: USD
 "^TWII":
   name: Taiwan Weighted Index
+  name_fr: TAIEX, Taïwan
   currency: TWD
 "^VIX":
   name: CBOE Volatility Index

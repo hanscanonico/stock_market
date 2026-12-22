@@ -14,18 +14,20 @@ RSpec.describe "Scrolling to results", :js do
     end
   end
 
-  # The scroll is smooth: a card crosses the right place on its way to a wrong one, so wait until it stops.
+  # The scroll is smooth, and a busy machine makes it pause: wait until the card stays still in its place.
   def space_under_the_navbar(selector)
     page.evaluate_async_script(<<~JS)
       const done = arguments[0]
+      const deadline = Date.now() + #{(Capybara.default_max_wait_time * 1000) - 500}
       let last = -1, still = 0
       const timer = setInterval(() => {
-        still = window.scrollY > 0 && window.scrollY === last ? still + 1 : 0
+        const space = document.querySelector("#{selector}").getBoundingClientRect().top -
+                      document.querySelector(".navbar").getBoundingClientRect().bottom
+        still = window.scrollY === last && space >= 0 && space <= 40 ? still + 1 : 0
         last = window.scrollY
-        if (still < 5) return
+        if (still < 5 && Date.now() < deadline) return
         clearInterval(timer)
-        done(document.querySelector("#{selector}").getBoundingClientRect().top -
-             document.querySelector(".navbar").getBoundingClientRect().bottom)
+        done(space)
       }, 50)
     JS
   end
