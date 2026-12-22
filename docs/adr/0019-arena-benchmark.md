@@ -21,7 +21,7 @@ closes are adjusted for dividends, so it includes them.
 - The comparison always covers the agent's own days: a late joiner is measured from its first
   day, not from the board's.
 - A settled round is ranked by the same gap, among the rounds of its horizon that end the same day.
-  Ranking by the day a round started left a late joiner alone in its group, so it always won.
+  Ranking by the day a round started left a late joiner alone in its group, where it won by default.
 - `arena_rounds.benchmark_return_pct` stores the figure at settlement. A dividend rewrites every
   earlier adjusted close (ADR-0009), so recomputing it later would let a published record move.
 - Backtests keep gold and bitcoin for the commodity and crypto strategies, through
@@ -32,4 +32,7 @@ closes are adjusted for dividends, so it includes them.
 - The comparison is unflattering and stays visible: when this shipped, agents had beaten SPY in
   90 of 222 settled rounds.
 - Rounds settled before this date were backfilled from the closes stored at migration time.
-- A round settled while SPY has no price keeps no benchmark return, and counts as not beaten.
+- Rounds settled before 2026-12-22 were ranked again, once, by the gap among rounds that end
+  together. Their returns didn't move, only some ranks and wins.
+- A round settled while SPY has no price keeps no benchmark return. It counts as not beaten, and
+  is ranked by its own return.
