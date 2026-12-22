@@ -14,8 +14,11 @@ RSpec.describe SavedScreenerMailer do
     expect(mail.to).to eq(["trader@example.com"])
   end
 
-  it "sets a subject with the total new-match count" do
-    expect(mail.subject).to include("1")
+  it "counts the new matches of every screen in its subject" do
+    results.first[:matches] << { asset: create(:stock), value: 28.1 }
+    results << { screener: create(:saved_screener, :notifying, user: user), matches: [{ asset: asset, value: 27.4 }] }
+
+    expect(mail.subject).to eq("3 new matches on your saved screens")
   end
 
   describe "HTML body" do

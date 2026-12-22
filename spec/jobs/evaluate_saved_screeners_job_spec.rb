@@ -195,15 +195,29 @@ RSpec.describe EvaluateSavedScreenersJob do
     end
   end
 
-  describe "per-user batching" do
-    it "sends one email covering all of a user's screens" do
-      create_values(asset)
-      screener = matching_screener
-      matching_screener(user: screener.user, comparator: "is_below", threshold: 200.0,
-                        name: "Second screen")
+  describe "what the email says" do
+    def assets_emailed_by_screen
+      ActionMailer::Base.deliveries = []
+      perform_enqueued_jobs { described_class.perform_now }
+      ActionMailer::Base.deliveries.sole.text_part.decoded.scan(/on “(.+?)”(.*?)(?=on “|\z)/m)
+                        .to_h { |screen, rows| [screen, rows.scan(/^- (\S+)/).flatten] }
+    end
 
-      expect { described_class.perform_now }
-        .to have_enqueued_mail(SavedScreenerMailer, :new_matches).exactly(:once)
+    it "covers all of a user's screens in one email" do
+      create_values(asset)
+      screener = matching_screener(name: "First screen")
+      matching_screener(user: screener.user, comparator: "is_below", threshold: 200.0, name: "Second screen")
+
+      expect(assets_emailed_by_screen).to eq("First screen" => [asset.symbol], "Second screen" => [asset.symbol])
+    end
+
+    it "leaves out an asset that had already matched" do
+      known = create(:stock)
+      [asset, known].each { |stock| create_values(stock) }
+      screener = matching_screener(name: "One screen")
+      create(:saved_screener_match, saved_screener: screener, asset: known, last_matched_on: Date.yesterday)
+
+      expect(assets_emailed_by_screen).to eq("One screen" => [asset.symbol])
     end
   end
 
