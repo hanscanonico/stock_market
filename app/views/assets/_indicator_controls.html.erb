@@ -20,9 +20,7 @@
                   data: { turbo_frame: "indicator_#{config.kind}", controller: "auto-submit", action: "change->auto-submit#change" } do %>
       <%= hidden_field_tag :start_date, params[:start_date] if params[:start_date].present? %>
       <%= hidden_field_tag :end_date, params[:end_date] if params[:end_date].present? %>
-      <%= hidden_field_tag :compare_with, params[:compare_with] if params[:compare_with].present? %>
       <%= hidden_field_tag :display_currency, params[:display_currency] if params[:display_currency].present? %>
-      <%= hidden_field_tag :comparison_mode, params[:comparison_mode] if params[:comparison_mode].present? %>
       <% if config.period_free? %>
         <%= hidden_field_tag "#{config.kind}_enabled", "1" %>
         <% if config.params.any? %>
