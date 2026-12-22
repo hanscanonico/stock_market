@@ -76,7 +76,7 @@ RSpec.describe "Cookie consent", :js do
             window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" });
             const middle = (el) => { const box = el.getBoundingClientRect(); return [box.x + box.width / 2, box.y + box.height / 2] };
             return [...document.querySelectorAll(".site-footer a, .site-footer button")]
-              .filter((el) => document.elementFromPoint(...middle(el)) !== el)
+              .filter((el) => document.elementFromPoint(...middle(el))?.closest(".cookie-banner"))
               .map((el) => el.textContent.trim());
           })()
         JS
