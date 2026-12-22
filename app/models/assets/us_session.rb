@@ -26,6 +26,18 @@ module Assets
       us_stocks.where(current_price_date: date).where(current_price: MIN_PRICE..)
     end
 
+    # { condition => [[stock, value]] } for the stocks each condition holds for, in one pass over their bars.
+    def matches(conditions)
+      candidates = stocks.to_a
+      answers = Indicators::ConditionEvaluationService.answers(conditions.product(candidates))
+      conditions.index_with do |condition|
+        candidates.filter_map do |stock|
+          answer = answers.fetch([condition, stock])
+          [stock, answer.value] if answer.holds?
+        end
+      end
+    end
+
     def us_stocks
       Asset.by_type(:stock).where(currency: "USD")
     end

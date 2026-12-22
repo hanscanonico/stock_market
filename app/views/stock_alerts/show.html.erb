@@ -1,0 +1,48 @@
+<% set_seo(title: t("stock_alerts.seo.title"), description: t("stock_alerts.seo.description", count: @page.indicator_count),
+           canonical: stock_alerts_path) %>
+
+<div class="container-narrow mt-6">
+  <h1 class="text-2xl font-bold"><%= t("stock_alerts.title") %></h1>
+  <p class="mt-3"><%= t("stock_alerts.intro") %></p>
+  <p class="mt-4"><%= render "action" %></p>
+  <p class="text-muted text-sm mt-2"><%= t("stock_alerts.price", count: @page.free_alerts) %> <%= paywall_link_to t("stock_alerts.pro") %></p>
+
+  <section class="mt-6">
+    <h2 class="text-xl font-semibold"><%= t("stock_alerts.examples_title") %></h2>
+    <% if @page.session_date %>
+      <p class="text-muted text-sm mt-1"><%= t("stock_alerts.examples_intro", date: l(@page.session_date, format: :session)) %></p>
+    <% end %>
+    <ul class="stock-alert-list mt-4">
+      <%= render partial: "example", collection: @page.examples, locals: { page: @page } %>
+    </ul>
+  </section>
+
+  <% if @page.fired_example %>
+    <section class="mt-6">
+      <h2 class="text-xl font-semibold mb-3"><%= t("stock_alerts.email_title") %></h2>
+      <%= render "sample_email", example: @page.fired_example %>
+    </section>
+  <% end %>
+
+  <section class="mt-6">
+    <h2 class="text-xl font-semibold"><%= t("stock_alerts.how_title") %></h2>
+    <ul class="mt-3">
+      <% %w[daily once assets limits].each do |fact| %>
+        <li class="mt-2"><%= t("stock_alerts.how.#{fact}") %></li>
+      <% end %>
+    </ul>
+    <p class="mt-3"><%= link_to_article "stock-alerts-technical-indicators", t("stock_alerts.how_guide") %></p>
+  </section>
+
+  <section class="mt-6">
+    <h2 class="text-xl font-semibold"><%= t("stock_alerts.indicators_title", count: @page.indicator_count) %></h2>
+    <dl class="stock-alert-indicators mt-3">
+      <% @page.indicators_by_group.each do |group, indicators| %>
+        <dt class="font-semibold mt-3"><%= t("indicator_groups.#{group}") %></dt>
+        <dd class="text-secondary"><%= indicators.map { |indicator| t("#{indicator.i18n_namespace}.title") }.join(", ") %></dd>
+      <% end %>
+    </dl>
+  </section>
+
+  <p class="mt-6"><%= render "action" %></p>
+</div>

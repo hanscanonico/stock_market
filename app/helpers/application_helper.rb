@@ -9,6 +9,8 @@ module ApplicationHelper
     "DKK" => "kr", "NZD" => "NZ$", "PLN" => "zł", "CNY" => "CN¥"
   }.freeze
 
+  def alerts_nav_path = user_signed_in? ? indicator_alerts_path : stock_alerts_path
+
   def nav_link_to(label, path, active:, **)
     classes = ["navbar-link", ("active" if active)].compact.join(" ")
     aria = active ? { "aria-current": "page" } : {}

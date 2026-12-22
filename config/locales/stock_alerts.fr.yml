@@ -1,0 +1,48 @@
+fr:
+  nav:
+    stock_alerts: "Alertes bourse"
+  stock_alerts:
+    seo:
+      title: "Alertes bourse par e-mail : RSI, MACD, bandes de Bollinger"
+      description: "Recevez un e-mail quand le RSI d'une action franchit 30 ou 70, ou quand le MACD croise sa ligne de signal. %{count} indicateurs, vérifiés chaque jour après la clôture. Une alerte est gratuite."
+    llms_txt:
+      title: "Alertes bourse par e-mail"
+      description: "Alertes par e-mail sur des indicateurs techniques comme le RSI, le MACD et les bandes de Bollinger, vérifiées une fois par jour après la clôture, avec les actions américaines qui remplissaient quatre conditions classiques à la dernière clôture."
+    title: "Alertes bourse par e-mail"
+    intro: "Choisissez une action et une condition sur un indicateur technique, par exemple le RSI qui passe sous 30. Nous la vérifions chaque jour après la clôture et vous envoyons un e-mail quand elle est remplie. Plus besoin d'ouvrir le graphique."
+    create: "Créer une alerte"
+    sign_up: "Créer un compte gratuit"
+    price:
+      one: "Un compte gratuit a droit à %{count} alerte active. Avec Pro, il n'y a pas de limite."
+      other: "Un compte gratuit a droit à %{count} alertes actives. Avec Pro, il n'y a pas de limite."
+    pro: "Voir Pro"
+    examples_title: "Quatre alertes classiques"
+    examples_intro: "Pour chacune, les actions américaines qui la remplissaient à la clôture du %{date}, et non à la précédente."
+    fired:
+      zero: "Aucune des actions que nous suivons ne la remplissait."
+      one: "%{count} action la remplissait :"
+      other: "%{count} actions la remplissaient :"
+    more: "et %{count} de plus"
+    guide: "Comment le lire"
+    examples:
+      rsi_oversold:
+        title: "Le RSI passe sous 30"
+        meaning: "Les baisses récentes l'emportent largement sur les hausses. On parle de survente, et cela peut durer des semaines."
+      rsi_overbought:
+        title: "Le RSI passe au-dessus de 70"
+        meaning: "Les hausses récentes l'emportent largement sur les baisses. On parle de surachat, et cela peut aussi durer des semaines."
+      macd_above_signal:
+        title: "Le MACD passe au-dessus de sa ligne de signal"
+        meaning: "L'élan à court terme s'améliore. Cela arrive souvent : cette alerte envoie plus d'e-mails que les autres."
+      above_upper_band:
+        title: "Le cours clôture au-dessus de la bande de Bollinger supérieure"
+        meaning: "La clôture est anormalement haute par rapport aux 20 derniers jours. Dans une alerte, cela s'écrit comme la bande qui passe sous le cours."
+    email_title: "Ce que dit l'e-mail"
+    how_title: "Comment fonctionnent les alertes"
+    how:
+      daily: "Les alertes sont vérifiées une fois par jour, sur les cours de clôture. L'e-mail part tôt le lendemain matin. Un mouvement en cours de séance ne les déclenche pas."
+      once: "Une alerte peut s'arrêter après son premier e-mail ou se répéter. Dans ce cas, vous choisissez combien de temps elle reste silencieuse entre deux e-mails, de 24 heures à 30 jours."
+      assets: "Vous pouvez en créer une sur tous les instruments que nous suivons : actions, ETF, indices, cryptos, devises, matières premières et taux d'intérêt."
+      limits: "Une alerte surveille un indicateur, pas un prix fixe comme 200 $. Elle vous dit qu'une condition est remplie, pas ce que le cours fera ensuite."
+    how_guide: "Quelles alertes valent la peine, et comment éviter trop d'e-mails"
+    indicators_title: "Les %{count} indicateurs que vous pouvez surveiller"

@@ -29,9 +29,9 @@ module Sitemaps
         add_markets(builder)
         add_localized_urls(builder, "/stock-splits", priority: "0.8", changefreq: "daily",
                                                      lastmod: Assets::StockSplitsService.call.session_date)
-        add_localized_urls(builder, "/investment_simulations", priority: "0.7", changefreq: "weekly")
-        add_localized_urls(builder, "/alpha-arena/backtests/new", priority: "0.7", changefreq: "weekly")
-        add_localized_urls(builder, "/screeners", priority: "0.7", changefreq: "weekly")
+        add_localized_urls(builder, "/stock-alerts", priority: "0.8", changefreq: "daily",
+                                                     lastmod: Indicators::AlertExamplesService.call.session_date)
+        add_tools(builder)
         add_ready_screens(builder)
         add_localized_urls(builder, "/pricing", priority: "0.5", changefreq: "monthly")
         add_url(builder, "#{SITE_URL}/about", priority: "0.3", changefreq: "yearly")
@@ -42,6 +42,12 @@ module Sitemaps
         add_comparisons(builder)
       end
       builder.target!
+    end
+
+    def add_tools(builder)
+      %w[/investment_simulations /alpha-arena/backtests/new /screeners].each do |path|
+        add_localized_urls(builder, path, priority: "0.7", changefreq: "weekly")
+      end
     end
 
     def add_performers(builder)
