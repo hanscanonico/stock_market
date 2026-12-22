@@ -34,6 +34,8 @@ QRVO and WBD went the same way in October.
 
 - A takeover is only handled once someone records it. Until then ADR 0015 applies: the position is
   carried and the asset stays buyable for up to `MAX_STALENESS_DAYS` after its last bar.
+  `MarketDataQualityCheckJob` reports the two signs of one: a stock with no new bar for over 10 days,
+  and, the morning after, a session with no trades at an unchanged price.
 - Recording a past takeover changes backtests that cross it, and today's open rounds. It does not
   change rounds already settled.
 - Stock or mixed cash-and-stock deals are out of scope. They need the acquirer's price, not a

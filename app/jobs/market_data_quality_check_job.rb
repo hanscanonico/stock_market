@@ -24,6 +24,7 @@ class MarketDataQualityCheckJob < ApplicationJob
     ["closes outside the day's range", :outside_range?, :day],
     ["moves over #{(MAX_DAILY_MOVE * 100).round}% with no split", :unexplained_move?, :day_and_move],
     ["moves over #{(MAX_UNTRADED_MOVE * 100).round}% on a day with no trades", :untraded_move?, :day_and_move],
+    ["no trades and no move, as after a buyout", :stopped_trading?, :day],
     ["gaps over #{MAX_GAP_DAYS} days", :gap?, :gap]
   ].freeze
 
@@ -69,8 +70,16 @@ class MarketDataQualityCheckJob < ApplicationJob
 
   # Currencies and rates never report volume, and thin commodities make such moves for real.
   def untraded_move?(bar)
-    UNTRADED_CHECKED_TYPES.include?(bar.assetable_type) && bar.volume.zero? && bar.high == bar.low &&
-      moved_over?(bar, MAX_UNTRADED_MOVE) && !unexplained_move?(bar)
+    untraded?(bar) && moved_over?(bar, MAX_UNTRADED_MOVE) && !unexplained_move?(bar)
+  end
+
+  # Yahoo can go on repeating the last close of a company bought out (ADR 0016), so its bars never look stale.
+  def stopped_trading?(bar)
+    untraded?(bar) && bar.close == bar.previous_close && Asset.symbols_with_fate.exclude?(bar.symbol)
+  end
+
+  def untraded?(bar)
+    UNTRADED_CHECKED_TYPES.include?(bar.assetable_type) && bar.volume.zero? && bar.high == bar.low
   end
 
   def moved_over?(bar, limit)

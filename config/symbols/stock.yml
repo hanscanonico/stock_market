@@ -1196,9 +1196,6 @@ MHK:
 MKC:
   name: McCormick & Company Incorporated
   currency: USD
-MKTX:
-  name: MarketAxess Holdings Inc.
-  currency: USD
 ML.PA:
   name: Michelin S.A.
   currency: EUR
