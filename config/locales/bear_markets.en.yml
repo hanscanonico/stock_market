@@ -1,0 +1,36 @@
+en:
+  bear_markets:
+    nav: "Bear markets"
+    seo:
+      title: "S&P 500 Bear Markets Since 1928, and What Came Next"
+      description: "Every fall of 20% or more in the S&P 500 since 1928 and the CAC 40 since 1990: the date, the low, and where the index stood 6 months, 1 year and 3 years later."
+    llms_txt:
+      title: "Bear markets of the S&P 500 and the CAC 40"
+      description: "Dates and lows of every fall of 20% or more, with the index's change 6 months, 1 year and 3 years after the day it had fallen 20%."
+    title: "Bear markets of the S&P 500 and the CAC 40, and what came next"
+    intro: "Every time each index closed 20% below its last high, how far it went on to fall, and where it stood 6 months, 1 year and 3 years after that day."
+    closes: "Closes from %{from} to %{to}."
+    headline:
+      zero: "Our closes do not yet cover a full year after a bear market began."
+      one: "One year after the single bear market we can measure began, the %{name} was higher in %{rises} of 1 case. Counting from any day, it was higher a year later %{usual} of the time."
+      other: "One year after a bear market began, the %{name} was higher in %{rises} of %{count} cases. Counting from any day, it was higher a year later %{usual} of the time."
+    date: "%b %-d, %Y"
+    table: "%{name}: bear markets and what came next"
+    columns:
+      entered: "Down 20% on"
+      low: "Lowest close"
+      later: "later"
+    months:
+      m6: "6 months"
+      m12: "1 year"
+      m36: "3 years"
+    as_of: "as of %{date}"
+    rises: "Higher"
+    any_day: "After any day"
+    reading:
+      title: "How to read these tables"
+      definition: "A bear market begins the day the index closes at least 20% below its highest close since the last one ended. It ends when the index closes at least 20% above its low. One crisis can hold several, as in 2001–2002 and 2008–2009."
+      day: "The later returns are counted from the day the fall reached 20%. On that day nobody knew where the low would be: it often came months later."
+      few: "These are few cases, and very different ones. They describe what happened, and say little about what the next fall will do."
+      prices: "Dividends are not counted. “After any day” is the share of all days after which the index was higher. A dash means our closes do not cover the whole period yet."
+      sp500: "The S&P 500 has held 500 stocks since March 1957. Before that, the index held 90."

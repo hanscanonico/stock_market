@@ -71,6 +71,8 @@ module Sitemaps
       end
       add_localized_urls(builder, "/holding-periods", priority: "0.8", changefreq: "monthly",
                                                       lastmod: HoldingPeriods::IndexPage.build.last_month&.end_of_month)
+      add_localized_urls(builder, "/bear-markets", priority: "0.8", changefreq: "daily",
+                                                   lastmod: BearMarkets::IndexPage.build.last_date)
     end
 
     def add_ready_screens(builder)
