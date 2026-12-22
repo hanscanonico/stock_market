@@ -35,6 +35,27 @@ RSpec.describe "Arena::Backtests" do
       end
     end
 
+    it "keeps the assets chosen from one example to the next", :aggregate_failures do
+      create(:arena_backtest, :example, example_key: "golden_cross")
+      create(:stock, symbol: "NVDA", name: "Nvidia", asset_values_count: 2)
+
+      get new_arena_backtest_path(template: "golden_cross", config: { symbols: ["NVDA"] })
+
+      form = response.parsed_body
+      expect(form.css("select[name='config[symbols][]'] option[selected]").pluck("value")).to eq(["NVDA"])
+      expect(form.css(".arena-template").pluck("href")).to all(include("#{CGI.escape('config[symbols][]')}=NVDA"))
+      expect(form.text).to include("This test runs only on Nvidia (NVDA).")
+      expect(form.text).not_to include("See the full result")
+    end
+
+    it "joins the chosen assets the French way" do
+      %w[AAA BBB CCC].each { |symbol| create(:stock, symbol: symbol, name: symbol, asset_values_count: 2) }
+
+      get "/fr/alpha-arena/backtests/new", params: { template: "golden_cross", config: { symbols: %w[AAA BBB CCC] } }
+
+      expect(response.body).to include("Ce test porte seulement sur AAA (AAA), BBB (BBB) et CCC (CCC).")
+    end
+
     it "falls back to no rounds for a round length the list does not hold" do
       get new_arena_backtest_path(horizon: "fortnight")
 
@@ -120,6 +141,24 @@ RSpec.describe "Arena::Backtests" do
 
       post user_session_path, params: { user: { email: user.email, password: user.password } }
       expect(response.location).to include("/fr/alpha-arena/backtests/new?")
+    end
+
+    it "keeps a guest's chosen assets through signing up" do
+      symbols = Asset.by_type("crypto").limit(2).pluck(:symbol).sort
+      post arena_backtests_path, params: written.deep_merge(config: { symbols: symbols, top_n: "2" })
+      post user_session_path, params: { user: { email: user.email, password: user.password } }
+      follow_redirect!
+
+      expect(response.parsed_body.css("select[name='config[symbols][]'] option[selected]").pluck("value"))
+        .to match_array(symbols)
+    end
+
+    it "says so for chosen assets without enough history" do
+      young = create(:stock, symbol: "YOUNG")
+      seed_asset_values(young, dates.last(5))
+      post arena_backtests_path, params: written.deep_merge(config: { symbols: ["YOUNG"] })
+
+      expect(response.body).to include("The assets you chose don&#39;t have enough price history for these rules.")
     end
 
     context "with the form as a browser sends it" do

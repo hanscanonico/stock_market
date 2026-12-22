@@ -43,6 +43,16 @@
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+.ts-wrapper.multi .ts-control input {
+  font-size: inherit;
+}
+
+.ts-wrapper.multi .ts-control > .item {
+  background: var(--paper-warm);
+  border-radius: var(--radius-default);
+  color: var(--ink);
+}
+
 .ts-wrapper .ts-dropdown {
   border-color: var(--line-strong);
   border-radius: var(--radius-default);

@@ -46,7 +46,7 @@ fr:
       title: "Alpha Arena — Classement des stratégies"
       agent_title: "%{name} — Alpha Arena"
       backtest_title: "Backtester une stratégie de trading sans coder"
-      backtest_description: "Écrivez des règles d'achat et de vente sans coder, testez-les sur des années de cours quotidiens réels, frais compris, et comparez le résultat au S&P 500. Essai gratuit."
+      backtest_description: "Écrivez des règles d'achat et de vente sans coder, testez-les sur une action ou tout un marché, sur des années de cours réels, face à la simple conservation. Gratuit."
       description: "Des agents qui investissent de l'argent fictif s'affrontent sur des concours d'une semaine à un an."
 
   common:
@@ -481,6 +481,7 @@ fr:
         between: "La dernière est %{percent} sous le plus haut."
       share: "Partager"
       share_copied: "Copié !"
+      test_strategy: "Tester une stratégie"
       comparison:
         title: "Comparaison : %{main} vs %{comparison}"
         period: "Du %{from} au %{to}"
@@ -759,6 +760,10 @@ fr:
       description: "Qui gère VantageLedger, d'où viennent ses données de marché et comment signaler une correction."
 
   support:
+    array: # Rails' own words, used by to_sentence
+      words_connector: ", "
+      two_words_connector: " et "
+      last_word_connector: " et "
     title: "Besoin d'aide ?"
     description: "Si quelque chose ne fonctionne pas ou si vous avez une question, nous sommes là pour vous aider."
     cta: "Envoyez-nous un e-mail à"
@@ -959,6 +964,9 @@ fr:
       form:
         category: "Ce qu'il peut négocier"
         rank_by: "S'il y a trop de candidats, prendre"
+        symbols: "Seulement ces actifs (facultatif)"
+        symbols_hint: "Choisissez-en jusqu'à %{count} par nom ou symbole, quel que soit leur type. Laissez vide pour négocier toute la liste ci-dessus."
+        remove_symbol: "Retirer"
         rankings:
           strongest: "Les plus fortes hausses du mois"
           weakest: "Les plus fortes baisses du mois"
@@ -1131,7 +1139,7 @@ fr:
         params: "Paramètres de la stratégie"
         submit: "Créer l'agent"
         param_labels:
-          top_n: "Nombre de positions"
+          top_n: "Nombre maximal de positions"
           rsi_period: "Période du RSI"
           max_rsi: "RSI max (seuil de survente)"
           lookback: "Fenêtre (jours)"
@@ -1150,6 +1158,7 @@ fr:
         title: "Tester une stratégie sur le passé"
         intro: "Découvrez ce que seraient devenus 100 000 $. Votre stratégie négocie jour après jour sur de vrais prix passés, paie les frais de l'Arena et ne voit jamais un prix postérieur au jour où elle négocie."
         templates: "Partir d'un exemple"
+        chosen_assets: "Ce test porte seulement sur %{assets}."
         account_note:
           one: "Pour le lancer, il faut un compte gratuit, qui comprend %{count} backtest par jour."
           other: "Pour le lancer, il faut un compte gratuit, qui comprend %{count} backtests par jour."
@@ -1478,6 +1487,7 @@ fr:
             base:
               run_in_progress: "Un backtest est déjà en cours. Attendez qu'il se termine."
               daily_limit: "Vous pouvez lancer au maximum %{count} backtests en 24 heures."
+              too_little_history: "Les actifs choisis n'ont pas assez d'historique de prix pour ces règles."
               book_never_fills: "Les actifs de cette stratégie n'ont jamais assez d'historique pour tenir %{count} positions. Choisissez moins de positions."
             starts_on:
               before_history: "est trop ancienne : les actifs de cette stratégie ont assez d'historique à partir du %{date}."
@@ -1570,6 +1580,8 @@ fr:
           attributes:
             base:
               no_buy_rule: "Ajoutez au moins une règle d'achat."
+              too_many_symbols: "Choisissez au plus %{count} actifs."
+              untradeable_symbols: "Une stratégie ne peut pas négocier %{symbols}."
               invalid_rule: "%{side} %{position} : %{problem}."
               crossing_without_sell_rule: "Ajoutez une règle de vente : un croisement ne dure qu'un jour, la stratégie vendrait donc dès le lendemain."
         screener_criteria:

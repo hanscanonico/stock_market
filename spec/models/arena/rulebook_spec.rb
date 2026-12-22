@@ -29,6 +29,35 @@ RSpec.describe Arena::Rulebook do
     expect(errors_for("sell" => [recovered])).to eq(["Add at least one buy rule."])
   end
 
+  context "with chosen assets" do
+    before { %w[MSFT NVDA].each { |symbol| create(:stock, symbol: symbol, asset_values_count: 2) } }
+
+    it "trades them instead of a category, each once" do
+      book = described_class.build("category" => "crypto", "symbols" => ["NVDA", "", "MSFT", "NVDA"], "buy" => [oversold])
+
+      expect(book).to be_valid
+      expect(book.to_config).to include("symbols" => %w[MSFT NVDA])
+      expect(book.to_config).not_to include("category")
+    end
+
+    it "follows a symbol to its successor" do
+      stub_const("SymbolsNames::Successors::SYMBOLS", { "OLD" => "NVDA" })
+
+      expect(described_class.build("symbols" => ["OLD"], "buy" => [oversold]).symbols).to eq(["NVDA"])
+    end
+
+    it "refuses what the Arena can't trade" do
+      create(:foreign_exchange, symbol: "EURUSD=X", asset_values_count: 2)
+
+      expect(errors_for("symbols" => %w[MSFT NOPE EURUSD=X], "buy" => [oversold]))
+        .to eq(["A strategy can't trade EURUSD=X and NOPE."])
+    end
+
+    it "takes ten at most" do
+      expect(errors_for("symbols" => ("A".."K").to_a, "buy" => [oversold])).to eq(["Choose at most 10 assets."])
+    end
+  end
+
   it "names the rule that is wrong" do
     expect(errors_for("buy" => [oversold, oversold.merge("period" => "13")])).to eq(["Buy rule 2: Period is invalid."])
   end

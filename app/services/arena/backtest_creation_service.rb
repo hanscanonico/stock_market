@@ -66,7 +66,8 @@ module Arena
     def window_allowed?(backtest)
       earliest = EarliestBacktestStartService.call(agent: backtest.agent)
       if earliest.nil?
-        backtest.errors.add(:base, :book_never_fills, count: backtest.agent.strategy.top_n)
+        reason = backtest.universe_symbols.any? ? :too_little_history : :book_never_fills
+        backtest.errors.add(:base, reason, count: backtest.agent.strategy.top_n)
       elsif backtest.starts_on < earliest
         backtest.errors.add(:starts_on, :before_history, date: I18n.l(earliest))
       end

@@ -49,7 +49,7 @@ en:
       title: "Alpha Arena — Strategy Leaderboard"
       agent_title: "%{name} — Alpha Arena"
       backtest_title: "Backtest a Trading Strategy — No Code"
-      backtest_description: "Write buy and sell rules without code, test them on years of real daily prices with trading costs, and compare the result with the S&P 500. Free to try."
+      backtest_description: "Write buy and sell rules without code, test them on one stock or a whole market over years of real daily prices, and compare with simply holding. Free to try."
       description: "Watch fake-money trading agents compete in contests from one week to one year."
     llms_txt:
       summary: "VantageLedger tracks stocks, ETFs, crypto, indices, forex, commodities and interest rates on daily closing prices, with technical indicator charts, screeners, email alerts, DCA simulations, a fake-money trading-agent leaderboard and free data-backed investing guides in English and French."
@@ -442,6 +442,7 @@ en:
         between: "The last close is %{percent} below the high."
       share: "Share"
       share_copied: "Copied!"
+      test_strategy: "Test a strategy"
       comparison:
         title: "Comparison: %{main} vs %{comparison}"
         period: "From %{from} to %{to}"
@@ -782,6 +783,9 @@ en:
       form:
         category: "What it can trade"
         rank_by: "When too many assets match, take"
+        symbols: "Only these assets (optional)"
+        symbols_hint: "Choose up to %{count} by name or symbol, whatever their type. Leave empty to trade the whole list above."
+        remove_symbol: "Remove"
         rankings:
           strongest: "The past month's strongest"
           weakest: "The past month's weakest"
@@ -954,7 +958,7 @@ en:
         params: "Strategy parameters"
         submit: "Create agent"
         param_labels:
-          top_n: "Number of holdings"
+          top_n: "Maximum holdings"
           rsi_period: "RSI period"
           max_rsi: "Max RSI (oversold threshold)"
           lookback: "Lookback (days)"
@@ -973,6 +977,7 @@ en:
         title: "Backtest a strategy"
         intro: "See what $100,000 would have become. Your strategy trades day by day over real past prices, pays the Arena's trading costs, and never sees a price from after the day it trades."
         templates: "Start from an example"
+        chosen_assets: "This test runs only on %{assets}."
         account_note:
           one: "Running it takes a free account, which includes %{count} backtest a day."
           other: "Running it takes a free account, which includes %{count} backtests a day."
@@ -1411,6 +1416,8 @@ en:
           attributes:
             base:
               no_buy_rule: "Add at least one buy rule."
+              too_many_symbols: "Choose at most %{count} assets."
+              untradeable_symbols: "A strategy can't trade %{symbols}."
               invalid_rule: "%{side} %{position}: %{problem}."
               crossing_without_sell_rule: "Add a sell rule: a crossing lasts only one day, so this strategy would sell the next day."
         screener_criteria:
@@ -1480,6 +1487,7 @@ en:
             base:
               run_in_progress: "You already have a backtest running. Wait for it to finish."
               daily_limit: "You can run at most %{count} backtests in 24 hours."
+              too_little_history: "The assets you chose don't have enough price history for these rules."
               book_never_fills: "This strategy's assets never have enough history to hold %{count} positions. Pick fewer holdings."
             starts_on:
               before_history: "is too early: this strategy's assets have enough history from %{date}."

@@ -1,16 +1,26 @@
 # frozen_string_literal: true
 
 module Arena
-  # Buy-and-hold of a reference asset: no fees, the last close carried over days without a bar.
+  # Buy-and-hold of a reference asset in USD: no fees, the last close carried over days without a bar.
   # See docs/adr/0019-arena-benchmark.md.
   class Benchmark
     SYMBOL = "SPY"
     BY_CATEGORY = { "commodity" => "GC=F", "crypto" => "BTC-USD" }.freeze
     CARRY_DAYS = 14 # spans any market holiday; an older close is no price for the day
 
+    # A strategy on a single asset is measured against holding that asset.
     def self.symbol_for(agent)
-      BY_CATEGORY.fetch(agent.universe_category, SYMBOL)
+      symbols = agent.universe_symbols
+      return symbols.first if symbols.one?
+
+      BY_CATEGORY.fetch(agent.universe_category || shared_category(symbols), SYMBOL)
     end
+
+    def self.shared_category(symbols)
+      categories = Asset.where(symbol: symbols).map(&:category).uniq
+      categories.first if categories.one?
+    end
+    private_class_method :shared_category
 
     # What +stake+ became on each day, or nothing when a day has no price.
     def self.series(dates, symbol: SYMBOL, stake: Backtest::STAKE)
@@ -20,8 +30,9 @@ module Arena
     end
 
     def initialize(from:, to:, symbol: SYMBOL)
-      @closes = Assets::Value.joins(:asset).where(assets: { symbol: symbol }, date: (from - CARRY_DAYS)..to)
-                             .where("close > 0").order(:date).pluck(:date, :close)
+      bars = Assets::Value.joins(:asset).where(assets: { symbol: symbol }, date: (from - CARRY_DAYS)..to)
+                          .where("close > 0").order(:date).pluck(:date, :close, "assets.currency")
+      @closes = in_usd(bars, currency: bars.first&.last.presence || "USD", to: to)
     end
 
     def return_pct(from:, to:)
@@ -38,6 +49,16 @@ module Arena
     end
 
     private
+
+    def in_usd(bars, currency:, to:)
+      return bars.map { |date, close, _currency| [date, close] } if currency == "USD"
+
+      fx = Replay::FxRates.new([currency], ends_on: to)
+      bars.filter_map do |date, close, _currency|
+        rate = fx.rates([currency], on: date)[currency]
+        [date, close * rate.to_d] if rate
+      end
+    end
 
     def close_on(date)
       index = @closes.bsearch_index { |bar_date, _close| bar_date > date } || @closes.size

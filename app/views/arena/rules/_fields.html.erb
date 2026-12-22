@@ -13,6 +13,17 @@
                    id: "config_rank_by", class: "form-select" %>
   </div>
 </div>
+<div class="mb-4">
+  <%= label_tag "config_symbols", t("arena.rulebook.form.symbols"), class: "form-label" %>
+  <%= select_tag "config[symbols]",
+                 options_for_select(arena_asset_options(form.chosen_assets), form.rulebook.symbols),
+                 id: "config_symbols", class: "form-select", multiple: true, include_hidden: false,
+                 aria: { describedby: "config_symbols_hint" },
+                 data: { controller: "tom-select", tom_select_options_url_value: arena_assets_path(format: :json),
+                         tom_select_max_items_value: Arena::Rulebook::MAX_SYMBOLS,
+                         tom_select_remove_label_value: t("arena.rulebook.form.remove_symbol") } %>
+  <p id="config_symbols_hint" class="text-xs text-muted mt-1"><%= t("arena.rulebook.form.symbols_hint", count: Arena::Rulebook::MAX_SYMBOLS) %></p>
+</div>
 
 <%# Shared by every row's indicator-alert controller. %>
 <div data-registry="<%= alert_registry_json(Arena::Rule.configs) %>">

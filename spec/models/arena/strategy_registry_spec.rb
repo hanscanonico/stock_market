@@ -102,6 +102,14 @@ RSpec.describe Arena::StrategyRegistry do
       expect(described_class.config_for("crypto_degen", {}).keys).to contain_exactly("top_n", "lookback", "frictionless")
     end
 
+    it "keeps no more places than chosen assets" do
+      holdings = [%w[AAPL], %w[AAPL MSFT NVDA], []].map do |symbols|
+        described_class.config_for("custom_rules", { "top_n" => "2", "symbols" => symbols })["top_n"]
+      end
+
+      expect(holdings).to eq([1, 2, 2])
+    end
+
     it "returns an empty config for an unknown key" do
       expect(described_class.config_for("nope", { "top_n" => "3" })).to eq({})
     end

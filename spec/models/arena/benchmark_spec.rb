@@ -26,6 +26,16 @@ RSpec.describe Arena::Benchmark do
 
       expect([crypto, any].map { |agent| described_class.symbol_for(agent) }).to eq(%w[BTC-USD SPY])
     end
+
+    it "benchmarks chosen assets against the only one, or by the category they share" do
+      %w[ETH-USD SOL-USD].each { |symbol| create(:crypto, symbol: symbol) }
+      create(:stock, symbol: "NVDA")
+      chosen = [%w[NVDA], %w[ETH-USD SOL-USD], %w[ETH-USD NVDA]].map do |symbols|
+        described_class.symbol_for(Arena::Agent.new(strategy_key: "custom_rules", config: { "symbols" => symbols }))
+      end
+
+      expect(chosen).to eq(%w[NVDA BTC-USD SPY])
+    end
   end
 
   describe ".series" do
@@ -37,6 +47,19 @@ RSpec.describe Arena::Benchmark do
       spy_closes("2025-03-03" => 200, "2025-03-04" => 210, "2025-03-07" => 190, "2025-03-10" => 220)
 
       expect(series).to eq([[dates[0], 100_000], [dates[1], 105_000], [dates[2], 95_000], [dates[3], 110_000]])
+    end
+
+    it "counts in dollars for an asset quoted in another currency" do
+      airbus = create(:stock, symbol: "AIR.PA", currency: "EUR")
+      euro = create(:asset, symbol: "EURUSD=X", currency: "USD",
+                            assetable: build(:assets_foreign_exchange, base_currency: "EUR", quote_currency: "USD"))
+      { airbus => [100, 110], euro => [1.0, 1.2] }.each do |asset, closes|
+        [dates.first, dates.last].zip(closes) do |date, close|
+          create(:stock_value, asset: asset, date: date, open: close, high: close, low: close, close: close)
+        end
+      end
+
+      expect(series(symbol: "AIR.PA").last).to eq([dates.last, 132_000])
     end
 
     it "is empty for a benchmark with no bar on or before the first day" do

@@ -82,6 +82,19 @@ RSpec.describe Arena::BacktestJob do
     expect(Arena::ReplayService).not_to have_received(:call)
   end
 
+  context "with a chosen asset that stopped trading while the run waited" do
+    it "still finishes, so its owner can start another" do
+      rule = { "indicator_kind" => "rsi", "period" => 14, "output" => "value", "comparator" => "is_above", "threshold" => 1.0 }
+      waiting = create(:arena_backtest, strategy_key: "custom_rules",
+                                        config: { "top_n" => 1, "symbols" => ["S1"], "buy" => [rule] })
+      Asset.where(symbol: "S1").update_all(asset_values_count: 0)
+
+      described_class.perform_now(waiting)
+
+      expect(waiting.reload).to be_finished
+    end
+  end
+
   context "with a replay that raises" do
     it "marks the run failed and keeps its rounds empty" do
       allow(Arena::ReplayService).to receive(:call).and_raise(StandardError, "boom")

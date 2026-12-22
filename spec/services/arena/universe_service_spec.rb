@@ -55,6 +55,14 @@ RSpec.describe Arena::UniverseService do
     end
   end
 
+  it "keeps to the assets a rulebook names" do
+    chosen, other = create_list(:stock, 2)
+    [chosen, other].product([today - 1, today]) { |asset, date| create(:stock_value, asset: asset, date: date) }
+    agent = build(:arena_agent, strategy_key: "custom_rules", config: { "symbols" => [chosen.symbol] })
+
+    expect(described_class.call(agent: agent, as_of: today)).to eq([chosen])
+  end
+
   it "excludes a fresh FX pair" do
     pair = create(:foreign_exchange, symbol: "EURJPY=X", quote_currency: "JPY")
     create(:stock_value, asset: pair, date: today - 1)

@@ -3,16 +3,18 @@ import { Controller } from "@hotwired/stimulus"
 import "tom-select"
 
 export default class extends Controller {
-  static values = { optionsUrl: String }
+  static values = { optionsUrl: String, maxItems: Number, removeLabel: String }
 
   connect() {
     this.tomSelect = new window.TomSelect(this.element, {
       create: false,
       allowEmptyOption: true,
       maxOptions: null,
+      ...(this.element.multiple && this.severalChoicesSettings),
       ...(this.hasOptionsUrlValue && this.loadOnFocusSettings)
     })
     this.keepNativeSelectNamed()
+    this.shareDescription()
   }
 
   disconnect() {
@@ -25,6 +27,19 @@ export default class extends Controller {
   keepNativeSelectNamed() {
     const [label] = this.tomSelect.control_input.labels
     if (label) this.element.setAttribute("aria-labelledby", label.id)
+  }
+
+  shareDescription() {
+    const hint = this.element.getAttribute("aria-describedby")
+    if (hint) this.tomSelect.control_input.setAttribute("aria-describedby", hint)
+  }
+
+  get severalChoicesSettings() {
+    return {
+      maxItems: this.maxItemsValue || null,
+      clearAfterSelect: true,
+      plugins: { remove_button: { title: this.removeLabelValue } }
+    }
   }
 
   get loadOnFocusSettings() {

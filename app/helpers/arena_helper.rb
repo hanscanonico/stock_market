@@ -49,6 +49,12 @@ module ArenaHelper
       Arena::Rulebook::CATEGORIES.map { |category| [category_display_name(category), category] }
   end
 
+  def arena_asset_options(assets)
+    assets.map { |asset| [arena_asset_name(asset), asset.symbol] }
+  end
+
+  def arena_asset_name(asset) = "#{asset.processed_name} (#{asset.symbol})"
+
   def arena_ranking_options
     Arena::Rulebook::RANKINGS.map { |key| [t("arena.rulebook.form.rankings.#{key}"), key] }
   end
@@ -61,11 +67,16 @@ module ArenaHelper
 
   # "Trades stocks. Buys when ... and ..." for the pages that show a user's own strategy.
   def arena_rulebook_sentences(rulebook)
-    universe = rulebook.category ? category_display_name(rulebook.category) : t("arena.rulebook.any_category")
-    [t("arena.rulebook.trades", universe: universe),
+    [t("arena.rulebook.trades", universe: arena_rulebook_universe(rulebook)),
      arena_buy_sentence(rulebook),
      arena_sell_sentence(rulebook),
-     t("arena.rulebook.ranks.#{rulebook.rank_by}")]
+     (t("arena.rulebook.ranks.#{rulebook.rank_by}") unless rulebook.symbols.one?)].compact
+  end
+
+  def arena_rulebook_universe(rulebook)
+    return rulebook.symbols.to_sentence if rulebook.symbols.any?
+
+    rulebook.category ? category_display_name(rulebook.category) : t("arena.rulebook.any_category")
   end
 
   def arena_buy_sentence(rulebook)

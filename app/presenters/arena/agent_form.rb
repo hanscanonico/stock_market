@@ -36,6 +36,10 @@ module Arena
       @rulebook ||= Rulebook.build(rules_config)
     end
 
+    def chosen_assets
+      @chosen_assets ||= UniverseService.assets.where(symbol: rulebook.symbols).in_name_order
+    end
+
     def horizon_options
       Arena::Agent::HORIZONS.map { |h| [I18n.t("arena.horizons.#{h}"), h] }
     end
@@ -84,11 +88,11 @@ module Arena
       @submitted_config ||= @params[:config].to_h.with_indifferent_access
     end
 
-    # An example rather than empty rows, until the user has submitted rules of their own.
+    # An example rather than empty rows, until the user has submitted rules of their own. Chosen assets stay.
     def rules_config
-      return template.config if template
+      return submitted_config if template.nil? && submitted_config.key?(:buy)
 
-      submitted_config.key?(:buy) ? submitted_config : RuleTemplate.default.config
+      (template || RuleTemplate.default).config.merge(submitted_config.slice(:symbols))
     end
   end
 end

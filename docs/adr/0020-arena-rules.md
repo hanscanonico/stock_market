@@ -30,6 +30,11 @@ went bust are missing from every past year.
   within 0.5%, and on random prices the two answered differently about one day in 1,500. A replay computes each side once over the bars it
   has loaded, which is only right because no allowed indicator reads a later bar. `rule_spec` checks
   every indicator for that. Indicators computed over the whole history are refused.
+- **A rulebook can name its assets.** Up to ten `symbols` replace the category, and
+  `UniverseService.candidates` keeps to them, so both engines and the limits work as before. It holds no
+  more places than assets. A strategy on one asset is measured against holding that asset, in dollars,
+  and the equal split is left out because it would be the same line. Several assets of one category use
+  that category's benchmark, and a mix uses SPY.
 - **A backtest is one long run by default** (`continuous`), told year by year. Rounds remain for
   copying the live Arena.
 - **Two checks sit next to every result:**
@@ -46,4 +51,7 @@ went bust are missing from every past year.
   strategy keeps each day's verdict, so the later starts only differ in what they hold.
 - The equal split is priced once a week and on the last day, so its line is coarser than the
   others and no drawdown is shown for it.
+- An agent on chosen assets that stop quoting keeps them at their last price: the exit for stale
+  holdings (ADR 0017) needs another asset of the same category in the agent's list to tell a delisting
+  from an outage.
 - Backtests run before this date have neither check, and their pages leave them out.

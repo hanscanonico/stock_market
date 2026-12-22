@@ -51,9 +51,9 @@ RSpec.describe Arena::BacktestPage do
   end
 
   describe "the equal split of its list" do
-    def page_with(final_value:, even_split:)
+    def page_with(final_value:, even_split:, size: 40)
       page_for(create(:arena_backtest, :succeeded,
-                      final_value: final_value, benchmark_symbol: "SPY", even_split_size: 40,
+                      final_value: final_value, benchmark_symbol: "SPY", even_split_size: size,
                       benchmark: [["2025-03-03", 100_000.0], ["2025-03-28", 108_000.0]],
                       even_split: [["2025-03-03", 100_000.0], ["2025-03-28", even_split]]))
     end
@@ -65,6 +65,7 @@ RSpec.describe Arena::BacktestPage do
         expect(page_with(final_value: 105_000, even_split: 150_000.0).even_split_verdict).to eq(:missed)
         expect(page_with(final_value: 105_000, even_split: 101_000.0).even_split_verdict).to eq(:list_fell_short)
         expect(page_for(create(:arena_backtest, :succeeded)).even_split_verdict).to be_nil
+        expect(page_with(final_value: 112_000, even_split: 105_000.0, size: 1).even_split_verdict).to be_nil
       end
     end
 
@@ -140,6 +141,15 @@ RSpec.describe Arena::BacktestPage do
     it "hands the owner's settings to a public agent form" do
       expect(page_for(backtest, viewer: owner).enter_arena_params)
         .to eq(strategy_key: "momentum_5d", horizon: "week", public: "1", config: { "top_n" => 2, "lookback" => 5 })
+    end
+
+    it "hands the chosen assets over in a form the address can carry" do
+      create(:stock, symbol: "NVDA", asset_values_count: 2)
+      rule = { "indicator_kind" => "rsi", "period" => 14, "output" => "value", "comparator" => "is_below", "threshold" => 30.0 }
+      backtest.update!(strategy_key: "custom_rules", config: { "top_n" => 1, "symbols" => ["NVDA"], "buy" => [rule] })
+
+      expect(page_for(backtest, viewer: owner).enter_arena_params[:config])
+        .to include("symbols" => ["NVDA"], "buy" => { "0" => rule })
     end
 
     it "hands a run without costs to a private agent form, as a public agent pays them" do

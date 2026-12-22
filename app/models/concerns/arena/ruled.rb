@@ -6,7 +6,7 @@ module Arena
     extend ActiveSupport::Concern
 
     included do
-      validate :rulebook_is_valid
+      validate :rulebook_is_valid, on: :create # a chosen asset may stop trading while a backtest waits
     end
 
     def rulebook
@@ -15,6 +15,11 @@ module Arena
 
     def universe_category
       rulebook&.category || StrategyRegistry.fetch(strategy_key).universe_category
+    end
+
+    # The only assets it may trade; empty for a whole category or every asset.
+    def universe_symbols
+      rulebook&.symbols || []
     end
 
     private

@@ -28,7 +28,7 @@
               <td class="arena-backtest-name">
                 <%= link_to backtest.strategy_label, arena_backtest_path(backtest) %>
                 <% if (rulebook = backtest.rulebook) %>
-                  <span class="block text-xs text-muted"><%= arena_buy_sentence(rulebook) %></span>
+                  <span class="block text-xs text-muted"><%= arena_rulebook_universe(rulebook) %>. <%= arena_buy_sentence(rulebook) %></span>
                 <% end %>
               </td>
               <td><%= t("arena.horizons.#{backtest.horizon}") %></td>

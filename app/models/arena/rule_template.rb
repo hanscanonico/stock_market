@@ -8,6 +8,11 @@ module Arena
                    .map { |key, fields| new(key: key, guide: fields["guide"], config: fields.except("guide")) }
     end
 
+    # The one most people know for a single index or stock.
+    def self.for_one_asset
+      find("200_day_average")
+    end
+
     def self.default
       all.first
     end
