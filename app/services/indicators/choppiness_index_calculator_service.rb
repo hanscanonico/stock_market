@@ -17,51 +17,32 @@ module Indicators
     private
 
     def value_series
-      all_values = @warmup_values + @asset_values
-      offset     = @warmup_values.length
+      bars   = @warmup_values + @asset_values
+      highs  = bars.map { |bar| bar.high.to_f }
+      lows   = bars.map { |bar| bar.low.to_f }
+      ranges = true_ranges(highs, lows, bars.map { |bar| bar.close.to_f })
 
-      return @asset_values.map { nil } if all_values.size < @period
-
-      chop_all = compute_choppiness(all_values)
-      Array.new(@asset_values.size) { |i| chop_all[i + offset] }
-    end
-
-    def compute_choppiness(values)
-      chop = Array.new(values.size)
-
-      values.each_with_index do |_, i|
+      chop = Array.new(bars.size) do |i|
         next if i < @period - 1
 
-        window     = values[(i - @period + 1)..i]
-        atr_sum    = sum_atr1(values, i)
-        high_max   = window.map { |v| v.high.to_f }.max
-        low_min    = window.map { |v| v.low.to_f }.min
-        range      = high_max - low_min
-
-        next if range.zero? || atr_sum.zero?
-
-        chop[i] = 100.0 * Math.log10(atr_sum / range) / Math.log10(@period)
+        window = (i - @period + 1)..i
+        choppiness(ranges[window].sum, highs[window].max - lows[window].min)
       end
-
-      chop
+      chop.last(@asset_values.size)
     end
 
-    def sum_atr1(values, end_idx)
-      start_idx = end_idx - @period + 1
-      total = 0.0
-      (start_idx..end_idx).each do |i|
-        bar  = values[i]
-        high = bar.high.to_f
-        low  = bar.low.to_f
-        tr   = if i.zero?
-                 high - low
-               else
-                 prev_close = values[i - 1].close.to_f
-                 [(high - low), (high - prev_close).abs, (low - prev_close).abs].max
-               end
-        total += tr
+    def true_ranges(highs, lows, closes)
+      highs.each_index.map do |i|
+        next highs[i] - lows[i] if i.zero?
+
+        [highs[i] - lows[i], (highs[i] - closes[i - 1]).abs, (lows[i] - closes[i - 1]).abs].max
       end
-      total
+    end
+
+    def choppiness(ranges_sum, span)
+      return if span.zero? || ranges_sum.zero?
+
+      100.0 * Math.log10(ranges_sum / span) / Math.log10(@period)
     end
   end
 end
