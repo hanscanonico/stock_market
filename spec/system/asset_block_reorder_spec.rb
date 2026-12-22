@@ -47,7 +47,7 @@ RSpec.describe "Asset block reorder" do
     expect(reordered.index("stats")).to be < reordered.index("filter")
 
     # The saved order survives a reload (rendered server-side from the preference).
-    expect(user.reload.layout_preference).to be_present
+    eventually(be_present) { user.reload.layout_preference }
     visit instrument_path(symbol: stock.symbol)
     persisted = block_order
     expect(persisted.index("stats")).to be < persisted.index("filter")
