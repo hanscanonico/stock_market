@@ -46,6 +46,20 @@ RSpec.describe "Instrument chart data" do
       expect(chart_json[:datasets].size).to eq(2)
     end
 
+    it "reads only the two columns it draws, for the instrument and the one it is compared with", :aggregate_failures do
+      built = 0
+      count = ->(*, payload) { built += payload[:record_count] if payload[:class_name] == "Assets::Value" }
+
+      ActiveSupport::Notifications.subscribed(count, "instantiation.active_record") do
+        get chart_instrument_path(stock.symbol, start_date: 3.days.ago.to_date.iso8601, compare_with: "MSFT")
+      end
+
+      expect(built).to eq(0)
+      expect(chart_json[:labels]).to eq(dates.last(2).map(&:iso8601))
+      expect(chart_json[:datasets].map { |d| d[:data].last.to_f })
+        .to match([be_within(1e-9).of(100.0 / 151), be_within(1e-9).of(100.0 / 301)])
+    end
+
     context "with a comparison in the assets' own currencies" do
       before { allow(Currencies::AvailableTargetsService).to receive(:with_coverage).and_call_original }
 
