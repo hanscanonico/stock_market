@@ -1,0 +1,32 @@
+fr:
+  presidents:
+    nav: "La Bourse par président"
+    seo:
+      title: "CAC 40 par président : Chirac, Sarkozy, Hollande, Macron"
+      description: "Le CAC 40 sous chaque président français depuis 1995 et le S&P 500 sous chaque président américain depuis 1929 : variation, rythme annuel, pire baisse."
+    llms_txt:
+      title: "La Bourse sous chaque président"
+      description: "CAC 40 sous chaque président français depuis 1995 et S&P 500 sous chaque président américain depuis 1929 : variation totale, variation par an, pire baisse, et niveau après autant de jours que le président en exercice."
+    title: "La Bourse sous chaque président"
+    intro: "Ce qu'a fait le CAC 40 sous chaque président français depuis 1995, et le S&P 500 sous chaque président américain depuis 1929, à partir de la dernière clôture avant leur arrivée au pouvoir."
+    current_html: "<strong>%{name}, en fonction depuis le %{from} : %{change}</strong>, à la clôture du %{date}."
+    same_day: "Après %{days} jours de mandat, l'indice avait fait mieux dans %{ahead} des %{count} présidences précédentes qui ont duré aussi longtemps."
+    rises: "L'indice était plus haut à la fin de %{rises} des %{count} présidences achevées."
+    pace: "Meilleure variation par an : %{best} (%{best_change}). La pire : %{worst} (%{worst_change})."
+    since: "depuis %{year}"
+    up_to: "%{years}, jusqu'au %{date}"
+    table: "Le %{name} par président, en %"
+    columns:
+      president: "Président"
+      change: "Variation"
+      yearly: "Par an"
+      fall: "Pire baisse"
+      same_day: "Après %{days} jours"
+    notes:
+      sp500: "L'indice compte 500 actions depuis le 4 mars 1957, et 90 avant. New York cotait aussi le samedi jusqu'en 1952, et ces séances manquent à nos cours. Les chiffres de Hoover partent donc de la clôture du vendredi 1er mars 1929."
+      cac40: "Nos clôtures du CAC 40 commencent en mars 1990, pendant le second mandat de François Mitterrand : le tableau commence donc avec son successeur."
+    reading:
+      title: "Bien lire ces tableaux"
+      cause: "Un président ne fixe pas le cours des actions. Le mandat de Nicolas Sarkozy commence deux semaines avant le sommet de 2007, et celui de François Hollande deux semaines avant le point bas de 2012. Le niveau de départ des cours, les bénéfices des entreprises et les taux d'intérêt comptent aussi, et si peu de cas ne prouvent rien sur une personne ou un parti."
+      method: "Chaque chiffre va de la dernière clôture avant l'arrivée d'un président à la dernière clôture avant celle du suivant. La pire baisse part de la clôture la plus haute depuis le début de la présidence et va jusqu'à un creux ultérieur."
+      dividends: "Les dividendes ne sont pas comptés : les actionnaires qui les ont touchés ont fait mieux que ces chiffres."

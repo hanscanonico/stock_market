@@ -98,6 +98,7 @@ module Sitemaps
         "/returns-by-weekday" => [Weekdays::IndexPage, "daily"],
         "/january-barometer" => [JanuaryBarometers::IndexPage, "daily"],
         "/presidential-cycle" => [PresidentialCycles::IndexPage, "daily"],
+        "/stocks-by-president" => [Presidents::IndexPage, "daily"],
         "/cac-40-elections" => [Elections::IndexPage, "daily"],
         "/when-stocks-fall" => [StockFalls::IndexPage, "monthly"] }
     end

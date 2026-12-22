@@ -1,0 +1,29 @@
+<h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<ul class="mt-2">
+  <% president_facts(index).each do |fact| %>
+    <li class="mt-1"><%= fact %></li>
+  <% end %>
+</ul>
+<h3 class="text-base font-semibold mt-6"><%= t("presidents.table", name: index.name) %></h3>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("presidents.table", name: index.name) %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <% [:president, *index.columns].each do |column| %>
+          <th scope="col"><span class="whitespace-normal"><%= t("presidents.columns.#{column}", days: index.days) %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% index.terms.each do |term| %>
+        <tr>
+          <th scope="row"><span class="whitespace-normal"><%= term.name %></span> <span class="period-table-note whitespace-normal"><%= president_years(index, term) %></span></th>
+          <% index.columns.map { |column| term.public_send(column) }.each do |change| %>
+            <td class="<%= article_change_class(change) %>"><%= article_percent(change, unit: false) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="mt-2"><%= t("presidents.notes.#{index.key}") %></p>

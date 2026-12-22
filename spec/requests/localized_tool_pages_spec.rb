@@ -32,6 +32,7 @@ RSpec.describe "French tool and support pages" do
     "/returns-by-weekday" => "/fr/returns-by-weekday",
     "/january-barometer" => "/fr/january-barometer",
     "/presidential-cycle" => "/fr/presidential-cycle",
+    "/stocks-by-president" => "/fr/stocks-by-president",
     "/cac-40-elections" => "/fr/cac-40-elections",
     "/market-milestones" => "/fr/market-milestones",
     "/latest-sessions" => "/fr/latest-sessions",
