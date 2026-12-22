@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe SavedScreener do
+  it_behaves_like "a threshold that fits its column", :saved_screener
+
   describe "validations" do
     it "is valid with a complete threshold-based condition" do
       expect(build(:saved_screener)).to be_valid

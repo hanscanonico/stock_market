@@ -14,6 +14,7 @@ module Indicators
       validate :compare_output_valid_for_kind
       validate :compare_period_valid_for_kind
       validate :exactly_one_right_branch
+      validate :threshold_fits_column if self < ApplicationRecord
     end
 
     private
@@ -71,6 +72,12 @@ module Indicators
       return unless config&.takes_period?
 
       errors.add(:compare_period, :invalid) unless config.selectable_periods.include?(compare_period)
+    end
+
+    def threshold_fits_column
+      return if threshold.nil? || self.class.fits_numeric_column?(:threshold, threshold)
+
+      errors.add(:threshold, :invalid)
     end
 
     def exactly_one_right_branch

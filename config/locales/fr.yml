@@ -1482,6 +1482,8 @@ fr:
               not_alertable: "n'est pas un indicateur avec des alertes disponibles"
             compare_output:
               invalid: "n'est pas une métrique valide pour cet indicateur"
+            threshold:
+              invalid: "doit être un nombre compris entre -999 999 999 999 et 999 999 999 999"
             base:
               ambiguous_right_branch: "doit avoir soit un seuil soit une série de comparaison, pas les deux"
               missing_right_branch: "doit avoir soit un seuil soit une série de comparaison"
@@ -1497,6 +1499,8 @@ fr:
               not_alertable: "n'est pas un indicateur avec des alertes disponibles"
             compare_output:
               invalid: "n'est pas une métrique valide pour cet indicateur"
+            threshold:
+              invalid: "doit être un nombre compris entre -999 999 999 999 et 999 999 999 999"
             base:
               ambiguous_right_branch: "doit avoir soit un seuil soit une série de comparaison, pas les deux"
               missing_right_branch: "doit avoir soit un seuil soit une série de comparaison"

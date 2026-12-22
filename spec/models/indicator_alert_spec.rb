@@ -20,6 +20,8 @@ RSpec.describe IndicatorAlert do
     }
   end
 
+  it_behaves_like "a threshold that fits its column", :indicator_alert
+
   it "is valid with valid attrs" do
     expect(build(:indicator_alert, user: user, asset: asset)).to be_valid
   end
