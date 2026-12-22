@@ -45,6 +45,12 @@
               <%= t("assets.index.empty_state.no_match_category", category: category_display_name(@selected_category)) %>
             <% end %>
           </p>
+          <% if @suggestions.any? %>
+            <section class="search-suggestions" aria-labelledby="search-suggestions-title">
+              <h5 id="search-suggestions-title"><%= t("assets.index.empty_state.suggestions") %></h5>
+              <%= render "shared/instrument_links", assets: @suggestions %>
+            </section>
+          <% end %>
           <%= link_to t("assets.index.empty_state.show_all"), instruments_path, class: "show-all-link", data: { turbo_frame: "assets_content" } %>
         <% else %>
           <h4><%= t("assets.index.empty_state.no_results") %></h4>

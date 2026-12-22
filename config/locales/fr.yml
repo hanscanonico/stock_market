@@ -217,6 +217,7 @@ fr:
         daily_change: "Variation du jour"
       empty_state:
         no_results: "Aucun actif trouvé"
+        suggestions: "Vous cherchiez peut-être"
         no_match_search_category: "Aucun actif ne correspond à votre recherche \"%{query}\" dans %{category}"
         no_match_search: "Aucun actif ne correspond à votre recherche \"%{query}\""
         no_match_category: "Aucun actif dans la catégorie %{category}"

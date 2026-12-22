@@ -16,10 +16,9 @@ module Assets
         symbol = sanitize_sql_like(query.downcase).tr("-", ".")
         name = sanitize_sql_like(fold_name(query))
         matches = where("REPLACE(LOWER(symbol), '-', '.') LIKE ? OR #{FOLDED_NAME} LIKE ?", "%#{symbol}%", "%#{name}%")
-        translated = symbols_translated_as(query)
-        next matches if translated.empty?
-
-        matches.or(where(symbol: translated)).in_order_of(:symbol, translated, filter: false)
+        translated = symbols_named(translated_names, query)
+        matches = matches.or(where(symbol: translated + symbols_named(nicknames, query)))
+        translated.empty? ? matches : matches.in_order_of(:symbol, translated, filter: false)
       }
 
       scope :recently_synced, -> { order(last_synced_at: :desc) }
@@ -31,9 +30,9 @@ module Assets
       end
 
       # Whole word starts only: "or" is gold in French, and also sits inside every "Corporation".
-      def symbols_translated_as(query)
+      def symbols_named(names, query)
         word_start = /\b#{Regexp.escape(fold_name(query))}/
-        translated_names.filter_map { |symbol, name| symbol if fold_name(name).match?(word_start) }
+        names.filter_map { |symbol, name| symbol if fold_name(name).match?(word_start) }
       end
     end
   end

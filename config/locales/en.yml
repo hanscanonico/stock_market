@@ -178,6 +178,7 @@ en:
         daily_change: "Daily Change"
       empty_state:
         no_results: "No assets found"
+        suggestions: "Did you mean"
         no_match_search_category: "No assets match your search \"%{query}\" in %{category}"
         no_match_search: "No assets match your search \"%{query}\""
         no_match_category: "No assets match the %{category} category"
