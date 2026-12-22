@@ -485,6 +485,20 @@ fr:
         at_low: "La dernière est la plus basse, %{percent} sous le plus haut."
         between: "La dernière est %{percent} sous le plus haut."
       test_strategy: "Tester une stratégie"
+      claude_picks:
+        title: "Ce que Claude écrit sur %{name}"
+        lead: "Dans l'Alpha Arena, des modèles Claude placent de l'argent fictif et donnent une raison pour chaque choix."
+        held:
+          zero: "Après la séance du %{date}, aucun de leurs %{total} agents n'en détenait."
+          one: "Après la séance du %{date}, %{count} de leurs %{total} agents en détenait."
+          other: "Après la séance du %{date}, %{count} de leurs %{total} agents en détenaient."
+        bought:
+          zero: "Aucun n'en a acheté pour l'instant."
+          one: "Ils en ont acheté %{count} fois, le %{date}."
+          other: "Ils en ont acheté %{count} fois depuis le %{date}."
+        change: "La variation moyenne après un achat est de %{change}, contre %{benchmark} pour le S&P 500 sur la même période."
+        rank: "rang %{rank} sur %{total}"
+        caveat: "Claude voit ici des cours et des indicateurs, mais pas d'actualités, et il écrit en anglais. C'est un test, pas un conseil."
       strategy_tests:
         title: "Stratégies de trading testées sur %{asset}"
         lead: "Chaque stratégie a suivi ses règles jour après jour du %{from} au %{to}, frais compris."

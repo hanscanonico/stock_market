@@ -20,7 +20,7 @@ module Arena
           WHERE arena_round_id = rounds.id
           HAVING rounds.status = 'settled'
         ) settlement ON TRUE
-        WHERE rounds.id IN (:round_ids)
+        WHERE rounds.id IN (:round_ids) AND (:asset_id IS NULL OR positions.asset_id = :asset_id)
       ), changes AS (
         SELECT purchases.asset_id, purchases.entry_date,
                (after.close / before.close - 1) * 100 AS change,
@@ -55,8 +55,9 @@ module Arena
       ORDER BY COUNT(*) DESC, asset_id
     SQL
 
-    def initialize(round_ids:)
+    def initialize(round_ids:, asset_id: nil)
       @round_ids = round_ids
+      @asset_id = asset_id
     end
 
     def call
@@ -68,8 +69,8 @@ module Arena
     private
 
     def query
-      Assets::Value.sanitize_sql([SQL, { round_ids: @round_ids, newest: newest_benchmark_close,
-                                         benchmark_id: benchmark_id }])
+      Assets::Value.sanitize_sql([SQL, { round_ids: @round_ids, asset_id: @asset_id,
+                                         newest: newest_benchmark_close, benchmark_id: benchmark_id }])
     end
 
     def benchmark_id

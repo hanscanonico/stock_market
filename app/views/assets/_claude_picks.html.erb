@@ -1,0 +1,20 @@
+<%# locals: (picks:) %>
+<section class="asset-claude-picks" aria-labelledby="asset-claude-picks-title">
+  <h2 id="asset-claude-picks-title" class="asset-about-title"><%= picks.title %></h2>
+  <p class="mb-3"><%= claude_picks_summary(picks) %></p>
+  <ul class="asset-claude-quotes">
+    <% picks.quotes.each do |quote| %>
+      <li>
+        <p class="text-xs text-muted mb-2">
+          <%= link_to quote.agent.name, alpha_arena_agent_path(quote.agent.slug), class: "font-semibold" %><br>
+          <%= arena_date(quote.on) %>, <%= t("assets.show.claude_picks.rank", rank: quote.rank, total: quote.total) %>
+        </p>
+        <p class="text-sm m-0" lang="en"><%= quote.reason %></p>
+      </li>
+    <% end %>
+  </ul>
+  <p class="text-sm text-muted">
+    <%= t("assets.show.claude_picks.caveat") %>
+    <%= link_to t("arena.claude.headline"), arena_claude_path %>
+  </p>
+</section>

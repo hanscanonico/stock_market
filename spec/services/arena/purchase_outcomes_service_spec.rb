@@ -69,6 +69,13 @@ RSpec.describe Arena::PurchaseOutcomesService do
       expect(outcomes.map { |row| [row.asset_id, row.bought] }).to eq([[other.id, 2], [stock.id, 1]])
     end
 
+    it "can keep to one asset" do
+      buy(stock)
+      buy(create(:stock, symbol: "NET"))
+
+      expect(described_class.call(round_ids: [round.id], asset_id: stock.id).map(&:asset_id)).to eq([stock.id])
+    end
+
     it "measures nothing past the newest close of the S&P 500, and still counts the purchase" do
       close(stock, 0 => 50, 3 => 55, 4 => 500, 5 => 600)
       buy(stock)
