@@ -6,10 +6,7 @@ module Assetable
   included do
     has_one :asset, as: :assetable, touch: true, dependent: :destroy, inverse_of: :assetable
 
-    delegate :symbol, :name, :description, :currency, :custom_name, :category,
-             :current_price, :current_price_date, :daily_change_percent,
-             :asset_values_count, :last_synced_at, :asset_values, :latest_asset_value,
-             :processed_name, :to_param, to: :asset
+    delegate :asset_values, to: :asset
   end
 
   class_methods do

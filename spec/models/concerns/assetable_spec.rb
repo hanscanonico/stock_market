@@ -3,18 +3,10 @@
 require "rails_helper"
 
 RSpec.describe Assetable do
-  describe "delegation to the shared asset record" do
-    let(:asset) { create(:stock, symbol: "DELG", name: "Delegation Co", currency: "EUR") }
-    let(:assetable) { asset.assetable }
+  it "reads the prices of its asset" do
+    price = create(:stock_value)
 
-    it "delegates shared column readers to the asset" do
-      expect(assetable.symbol).to eq("DELG")
-      expect(assetable.name).to eq("Delegation Co")
-      expect(assetable.currency).to eq("EUR")
-      expect(assetable.category).to eq("stock")
-      expect(assetable.to_param).to eq(asset.to_param)
-      expect(assetable.processed_name).to eq(asset.processed_name)
-    end
+    expect(price.asset.assetable.asset_values).to eq([price])
   end
 
   describe ".category_name" do

@@ -18,17 +18,6 @@ RSpec.shared_examples "an asset subclass" do |factory_name, expected_category|
   end
 
   describe "Asset scopes (filtered by type)" do
-    describe ".recently_synced" do
-      let!(:old)    { create(factory_name, last_synced_at: 2.days.ago) }
-      let!(:recent) { create(factory_name, last_synced_at: 1.hour.ago) }
-
-      it "orders by last_synced_at descending" do
-        result = Asset.by_type(expected_category).recently_synced.where.not(last_synced_at: nil)
-        expect(result.first).to eq(recent)
-        expect(result.second).to eq(old)
-      end
-    end
-
     describe ".search" do
       let!(:asset) { create(factory_name, symbol: "FIND", name: "Findable Asset") }
       let!(:other) { create(factory_name, symbol: "OTHER", name: "Other Asset") }

@@ -20,8 +20,6 @@ module Assets
         matches = matches.or(where(symbol: translated + symbols_named(nicknames, query)))
         translated.empty? ? matches : matches.in_order_of(:symbol, translated, filter: false)
       }
-
-      scope :recently_synced, -> { order(last_synced_at: :desc) }
     end
 
     class_methods do

@@ -19,18 +19,6 @@ RSpec.describe Assets::Stock do
 
   describe "via the Asset model" do
     describe "scopes" do
-      describe ".recently_synced" do
-        let!(:old_stock) { create(:stock, last_synced_at: 2.days.ago) }
-        let!(:recent_stock) { create(:stock, last_synced_at: 1.hour.ago) }
-        let!(:never_synced) { create(:stock, last_synced_at: nil) }
-
-        it "orders by last_synced_at descending" do
-          synced = Asset.recently_synced.where.not(last_synced_at: nil)
-          expect(synced.first).to eq(recent_stock)
-          expect(synced.second).to eq(old_stock)
-        end
-      end
-
       describe ".search" do
         let!(:apple_stock)     { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
         let!(:microsoft_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.") }
