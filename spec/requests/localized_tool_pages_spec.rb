@@ -26,6 +26,7 @@ RSpec.describe "French tool and support pages" do
     "/january-barometer" => "/fr/january-barometer",
     "/presidential-cycle" => "/fr/presidential-cycle",
     "/cac-40-elections" => "/fr/cac-40-elections",
+    "/best-and-worst-days" => "/fr/best-and-worst-days",
     "/when-stocks-fall" => "/fr/when-stocks-fall",
     "/stock-alerts" => "/fr/stock-alerts",
     "/investment_simulations" => "/fr/investment_simulations",

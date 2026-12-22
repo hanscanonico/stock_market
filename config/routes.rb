@@ -63,6 +63,7 @@ Rails.application.routes.draw do
     resources :holding_periods, path: "holding-periods", only: :index
     resources :bear_markets, path: "bear-markets", only: :index
     resources :record_highs, path: "record-highs", only: :index
+    resources :extremes, path: "best-and-worst-days", only: :index
     resources :calendar_months, path: "returns-by-month", only: :index
     resources :january_barometers, path: "january-barometer", only: :index
     resources :presidential_cycles, path: "presidential-cycle", only: :index

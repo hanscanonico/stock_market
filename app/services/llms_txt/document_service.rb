@@ -16,6 +16,7 @@ module LlmsTxt
       "/holding-periods" => "holding_periods.llms_txt",
       "/bear-markets" => "bear_markets.llms_txt",
       "/record-highs" => "record_highs.llms_txt",
+      "/best-and-worst-days" => "extremes.llms_txt",
       "/returns-by-month" => "calendar_months.llms_txt",
       "/january-barometer" => "january_barometers.llms_txt",
       "/presidential-cycle" => "presidential_cycles.llms_txt",
