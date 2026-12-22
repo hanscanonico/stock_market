@@ -85,6 +85,16 @@ RSpec.describe Assets::PerformersService do
     end
   end
 
+  context "with a period that begins on the newest session" do
+    let(:today) { session + 30 }
+
+    it "doesn't compare a close with itself" do
+      stock_with("AAA", now: 120.0)
+
+      expect(period(:month).compared).to eq(0)
+    end
+  end
+
   context "with a new year that has no session yet" do
     let(:session) { Date.new(2026, 12, 31) }
     let(:today) { Date.new(2027, 1, 2) }
@@ -110,6 +120,15 @@ RSpec.describe Assets::PerformersService do
       described_class.call(today: today)
       Assets::Value.where(date: session).update_all(close: 150.0)
       Asset.update_all(current_price: 150.0)
+    end
+
+    it "stores nothing while a sync moves the stocks one by one" do
+      create(:asset_sync_run, category: "stock", status: "running", total_count: 2, finished_at: nil)
+      tomorrow = described_class.call(today: today + 1)
+      Asset.update_all(current_price: 200.0)
+
+      expect([tomorrow, described_class.call(today: today + 1)].map { |result| changes(result.periods.last.best) })
+        .to eq([{ "AAA" => 50.0 }, { "AAA" => 100.0 }])
     end
 
     it "keeps the lists until a sync ends or the day changes", :aggregate_failures do

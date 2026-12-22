@@ -4,10 +4,10 @@ en:
   performers:
     seo:
       title: "Best Performing Stocks of %{year}, and the Worst"
-      description: "The US stocks that rose and fell the most in %{year}, over the past month and over the past year, dividends included. Updated after every session."
+      description: "The US stocks we follow that rose and fell the most in %{year}, over the past month and over the past year, dividends included. Updated after every session."
     llms_txt:
       title: "Best and worst performing US stocks"
-      description: "The US stocks that rose and fell the most this year, over the past month and over the past year, dividends included."
+      description: "The US stocks we follow that rose and fell the most this year, over the past month and over the past year, dividends included."
     title: "Best and worst performing US stocks of %{year}"
     periods:
       year_to_date: "Since the start of %{year}"

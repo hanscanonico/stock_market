@@ -11,6 +11,11 @@ module Assets
       AssetSyncRun.status_completed.where(category: ["stock", nil]).maximum(:finished_at)
     end
 
+    # A run older than STALE_AFTER lost its jobs and will never finish.
+    def self.syncing?
+      AssetSyncRun.status_running.exists?(category: ["stock", nil], created_at: AssetSyncRun::STALE_AFTER.ago..)
+    end
+
     # The date most stocks share, because a few are always ahead or behind.
     def date
       @date ||= us_stocks.where.not(current_price_date: nil).group(:current_price_date).count

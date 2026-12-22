@@ -6,8 +6,9 @@ module Performers
       new
     end
 
-    delegate :session_date, :periods, to: :result
+    delegate :session_date, to: :result
 
+    def periods = result.periods.reject { |period| period.compared.zero? }
     def year = (session_date || Date.current).year
 
     private

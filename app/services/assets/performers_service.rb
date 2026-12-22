@@ -22,7 +22,8 @@ module Assets
     end
 
     def call
-      cache_read("performers", UsSession.last_sync_finished_at&.to_i, @today, @limit, CACHED_SHAPE) do
+      cache_read("performers", UsSession.last_sync_finished_at&.to_i, @today, @limit, CACHED_SHAPE,
+                 skip_store_if: ->(_result) { UsSession.syncing? }) do
         Result.new(session_date: session.date, periods: session.date ? periods : [])
       end
     end

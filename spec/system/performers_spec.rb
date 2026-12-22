@@ -24,14 +24,16 @@ RSpec.describe "Best and worst performing stocks" do
 
       expect(page).to have_css("h1", text: "Best and worst performing US stocks of #{session.year}")
       expect(page).to have_css("section", count: 3)
+      expect(page).to have_text("They are not a forecast.")
       within("#month") do
         expect(page).to have_text("2 stocks compared.")
         expect(page).to have_css("tr", text: /NVDA.*\+722\.4%/m).and have_css("tr", text: /NKE.*-37\.0%/m)
       end
     end
 
-    it "leads to the stock's page" do
-      visit performers_path
+    it "opens from the footer and leads to the stock's page" do
+      visit movers_path
+      within("footer") { click_link "Best performers" }
       within("#year") { click_link "NVDA" }
 
       expect(page).to have_current_path(instrument_path("NVDA"))
@@ -43,6 +45,13 @@ RSpec.describe "Best and worst performing stocks" do
       expect(page).to have_css("h1", text: "Meilleures et pires performances des actions américaines en #{session.year}")
       within("#year") { expect(page).to have_text("2 actions comparées.") }
     end
+  end
+
+  it "leaves out a period that no stock covers", :aggregate_failures do
+    seed_asset_values(create(:stock, symbol: "NEW"), [session - 31, session]) { |date, _i| { close: date == session ? 120.0 : 100.0 } }
+    visit performers_path
+
+    expect(page).to have_css("#month").and have_no_css("#year")
   end
 
   context "with a phone", :js do
