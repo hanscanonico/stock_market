@@ -1,0 +1,39 @@
+<h2 class="text-lg font-semibold mt-6"><%= t("elections.tables.#{table.name}") %></h2>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("elections.tables.#{table.name}") %>">
+  <table class="period-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("elections.election") %></th>
+        <% table.windows.each do |window| %>
+          <th scope="col"><%= t("elections.windows.#{window}.name") %> <span class="period-table-note"><%= t("elections.windows.#{window}.note") %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% table.changes.each do |year, changes| %>
+        <tr>
+          <th scope="row"><%= year %></th>
+          <% changes.each do |change| %>
+            <td class="<%= article_change_class(change) %>"><%= article_percent(change) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row"><%= t("elections.rises") %></th>
+        <% table.windows.each_index do |position| %>
+          <td><%= t("elections.rises_of", rises: table.rises(position), total: table.total(position)) %></td>
+        <% end %>
+      </tr>
+      <% if table.any_day.any? %>
+        <tr>
+          <th scope="row"><%= t("elections.any_day") %></th>
+          <% table.any_day.each do |summary| %>
+            <td><%= whole_percent(summary.rise_share) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tfoot>
+  </table>
+</div>

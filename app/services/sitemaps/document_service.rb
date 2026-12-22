@@ -85,6 +85,7 @@ module Sitemaps
         "/returns-by-month" => [CalendarMonths::IndexPage, "monthly"],
         "/january-barometer" => [JanuaryBarometers::IndexPage, "daily"],
         "/presidential-cycle" => [PresidentialCycles::IndexPage, "daily"],
+        "/cac-40-elections" => [Elections::IndexPage, "daily"],
         "/when-stocks-fall" => [StockFalls::IndexPage, "monthly"] }
     end
 
