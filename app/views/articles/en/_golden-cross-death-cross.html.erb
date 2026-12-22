@@ -2,7 +2,7 @@
   <p class="article-takeaways-title">Key takeaways</p>
   <ul>
     <li>A golden cross is the 50-day simple moving average crossing above the 200-day; a death cross is the 50-day crossing below it.</li>
-    <li>The S&amp;P 500 produced 27 golden crosses and 27 death crosses from 1971 to October 2026: about one golden cross every two years, each followed by a death cross.</li>
+    <li>The S&amp;P 500 produced 27 golden crosses and 27 death crosses from 1971 to October 2026: about one golden cross every two years, with a death cross in between.</li>
     <li>The index was higher 12 months after 24 of the 27 golden crosses, with a median gain of about 13%, against 11% for all days.</li>
     <li>Death crosses were a poor sell signal: the index was higher 12 months later in 20 of 27 cases, and in 17 it never closed more than 10% below the level of the cross over the following year.</li>
     <li>Both signals lag by design: at the median death cross, the index was already about 8.5% below its 52-week high.</li>
@@ -24,6 +24,12 @@
 
 <p>Some traders use exponential averages instead, which react sooner; the conventional definition, and the one tested here, uses simple averages. For the difference between the two, see <%= link_to_article "moving-averages-sma-vs-ema" %>.</p>
 
+<h2>Golden cross or death cross: where markets stand today</h2>
+
+<p>A golden cross stays in force until the next death cross, and the reverse. The closer the two averages are, the sooner the next cross can come.</p>
+
+<%= article_cross_states "^GSPC", "^NDX", "BTC-USD" %>
+
 <h2>How to spot a 50/200-day crossover on a chart</h2>
 
 <p>On any instrument page on VantageLedger, add the SMA from the indicator picker and tick both the 50-day and the 200-day periods. The crossover is the point where the two lines meet.</p>
@@ -38,43 +44,11 @@
 
 <h2>Every golden and death cross of the S&amp;P 500 since 2000</h2>
 
-<p><strong>Method.</strong> We used VantageLedger's daily closes of the <%= link_to_instrument "^GSPC", "S&P 500" %> price index (dividends excluded), starting the averages in January 1970, and recorded every cross from January 1971 to October 2026 with the same SMA calculator our charts use. Returns are measured from the close on the day of the cross to the close 63, 126 and 252 trading days later, roughly 3, 6 and 12 months. Data as of October 23, 2026.</p>
+<p><strong>Method.</strong> We used VantageLedger's daily closes of the <%= link_to_instrument "^GSPC", "S&P 500" %> price index (dividends excluded), and the same simple averages as our charts. Returns are measured from the close on the day of the cross to the close 63, 126 and 252 trading days later, roughly 3, 6 and 12 months. A new cross joins the table the night after it happens.</p>
 
-<div class="article-table-wrap">
-  <table class="article-table">
-    <thead>
-      <tr><th scope="col">Date</th><th scope="col">Signal</th><th scope="col">Close</th><th scope="col">3 months</th><th scope="col">6 months</th><th scope="col">12 months</th></tr>
-    </thead>
-    <tbody>
-      <tr><td>Oct 30, 2000</td><td>Death</td><td>1,399</td><td>−2.3%</td><td>−9.4%</td><td>−21.2%</td></tr>
-      <tr><td>May 14, 2003</td><td>Golden</td><td>939</td><td>+4.8%</td><td>+11.4%</td><td>+16.7%</td></tr>
-      <tr><td>Aug 18, 2004</td><td>Death</td><td>1,095</td><td>+7.3%</td><td>+10.5%</td><td>+11.4%</td></tr>
-      <tr><td>Nov 5, 2004</td><td>Golden</td><td>1,166</td><td>+3.0%</td><td>+1.1%</td><td>+4.6%</td></tr>
-      <tr><td>Jul 19, 2006</td><td>Death</td><td>1,260</td><td>+8.3%</td><td>+13.5%</td><td>+21.8%</td></tr>
-      <tr><td>Sep 12, 2006</td><td>Golden</td><td>1,313</td><td>+7.6%</td><td>+6.0%</td><td>+13.0%</td></tr>
-      <tr><td>Dec 21, 2007</td><td>Death</td><td>1,484</td><td>−9.7%</td><td>−11.5%</td><td>−41.3%</td></tr>
-      <tr><td>Jun 23, 2009</td><td>Golden</td><td>895</td><td>+19.7%</td><td>+24.5%</td><td>+22.0%</td></tr>
-      <tr><td>Jul 2, 2010</td><td>Death</td><td>1,023</td><td>+12.1%</td><td>+23.0%</td><td>+31.0%</td></tr>
-      <tr><td>Oct 22, 2010</td><td>Golden</td><td>1,183</td><td>+9.1%</td><td>+12.9%</td><td>+4.7%</td></tr>
-      <tr><td>Aug 12, 2011</td><td>Death</td><td>1,179</td><td>+5.2%</td><td>+14.7%</td><td>+19.1%</td></tr>
-      <tr><td>Jan 31, 2012</td><td>Golden</td><td>1,312</td><td>+7.1%</td><td>+5.1%</td><td>+15.3%</td></tr>
-      <tr><td>Aug 28, 2015</td><td>Death</td><td>1,989</td><td>+5.1%</td><td>−0.5%</td><td>+9.6%</td></tr>
-      <tr><td>Dec 21, 2015</td><td>Golden</td><td>2,021</td><td>+0.8%</td><td>+3.2%</td><td>+12.3%</td></tr>
-      <tr><td>Jan 11, 2016</td><td>Death</td><td>1,924</td><td>+7.2%</td><td>+11.9%</td><td>+17.9%</td></tr>
-      <tr><td>Apr 25, 2016</td><td>Golden</td><td>2,088</td><td>+3.9%</td><td>+2.6%</td><td>+14.4%</td></tr>
-      <tr><td>Dec 7, 2018</td><td>Death</td><td>2,633</td><td>+6.0%</td><td>+9.6%</td><td>+19.1%</td></tr>
-      <tr><td>Apr 1, 2019</td><td>Golden</td><td>2,867</td><td>+3.4%</td><td>+3.8%</td><td>−9.9%</td></tr>
-      <tr><td>Mar 30, 2020</td><td>Death</td><td>2,627</td><td>+16.2%</td><td>+27.6%</td><td>+50.7%</td></tr>
-      <tr><td>Jul 9, 2020</td><td>Golden</td><td>3,152</td><td>+8.5%</td><td>+20.7%</td><td>+38.6%</td></tr>
-      <tr><td>Mar 14, 2022</td><td>Death</td><td>4,173</td><td>−10.1%</td><td>−5.8%</td><td>−6.7%</td></tr>
-      <tr><td>Feb 2, 2023</td><td>Golden</td><td>4,180</td><td>−2.8%</td><td>+7.1%</td><td>+18.3%</td></tr>
-      <tr><td>Apr 14, 2025</td><td>Death</td><td>5,406</td><td>+15.9%</td><td>+22.9%</td><td>+30.3%</td></tr>
-      <tr><td>Jul 1, 2025</td><td>Golden</td><td>6,198</td><td>+7.9%</td><td>+11.3%</td><td>+20.7%</td></tr>
-    </tbody>
-  </table>
-</div>
+<%= article_average_crosses "^GSPC", since: 2000 %>
 
-<p>The July 2025 golden cross was still in force at the end of our data. Across the full 1971–2026 sample, the summary looks like this:</p>
+<p>Over a longer period, from January 1971 to October 2026, the summary looks like this:</p>
 
 <div class="article-table-wrap">
   <table class="article-table">
@@ -127,7 +101,7 @@
 
 <h2>Golden and death crosses on the Nasdaq 100 and bitcoin</h2>
 
-<p>The same method on the <%= link_to_instrument "^NDX", "Nasdaq 100" %> found 49 crosses from 1987 to October 2026, 13 of them reversed within 63 trading days. Its most recent pair mirrored the S&amp;P 500: a death cross on April 14, 2025, then a golden cross on June 24, 2025.</p>
+<p>The same method on the <%= link_to_instrument "^NDX", "Nasdaq 100" %> found 49 crosses from 1987 to October 2026, 13 of them reversed within 63 trading days. Its pair of 2025 mirrored the S&amp;P 500's: a death cross on April 14, then a golden cross on June 24.</p>
 
 <p><%= link_to_instrument "BTC-USD", "Bitcoin" %> is far noisier. From 2015 to October 2026 it produced 21 crosses, and 6 were reversed within 63 trading days, barely two months for an asset that trades every day. Its death crosses often came very late: in January 2022 bitcoin was already about 36% below its 52-week high at the cross, yet it went on to lose more than half of its value again within the year, while the March 2020 and September 2023 death crosses were followed by gains of more than 100% over the next 12 months. Bitcoin's volatility makes any moving-average signal on it a rough guide at best.</p>
 

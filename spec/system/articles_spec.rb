@@ -7,6 +7,8 @@ RSpec.describe "Articles" do
     driven_by(:rack_test)
   end
 
+  def rows(table) = table.all("tbody tr").map { |row| row.all("th, td").map { |cell| cell.text.squish }.join(" | ") }
+
   it "reaches the articles from the navbar" do
     visit root_path
 
@@ -88,6 +90,37 @@ RSpec.describe "Articles" do
     end
   end
 
+  describe "guide to the golden cross" do
+    let(:sessions) { (Date.new(2024, 1, 1)..).lazy.select(&:on_weekday?).first(400) }
+
+    before do
+      closes = ([100] * 210) + ([110] * 60) + ([120] * 30) + ([50] * 60) + ([55] * 40)
+      { "^GSPC" => "S&P 500", "^FCHI" => "CAC 40" }.each do |symbol, name|
+        seed_asset_values(create(:index, symbol: symbol, name: name), sessions) { |_date, i| { close: closes[i] } }
+      end
+    end
+
+    it "shows where each market stands and every cross with what followed", :aggregate_failures do
+      visit article_path("golden-cross-death-cross")
+      states, crosses = all("figure.article-data").to_a
+
+      expect(rows(states)).to eq(["S&P 500 | Death Mar 10, 2025 | −34.1%"])
+      expect(rows(crosses)).to eq(["Mar 10, 2025 Death at 50 | +10.0 | — | —", "Oct 21, 2024 Golden at 110 | +9.1 | −54.5 | —"])
+      expect(crosses).to have_text("crosses since 2000, on daily closes through July 11, 2025")
+        .and have_text("63, 126, and 252 trading days later")
+    end
+
+    it "adds the CAC 40 in French, first among the markets", :aggregate_failures do
+      visit "/fr/articles/golden-cross-et-death-cross"
+      states, sp500, *, cac40 = all("figure.article-data").to_a
+
+      expect(rows(states)).to eq(["CAC 40 | Death 10/03/2025 | −34,1 %", "S&P 500 | Death 10/03/2025 | −34,1 %"])
+      expect(rows(cac40)).to eq(["10/03/2025 Death à 50 | +10,0 | — | —", "21/10/2024 Golden à 110 | +9,1 | −54,5 | —"])
+      expect(sp500).to have_text("S&P 500 : croisements depuis 2000")
+      expect(cac40).to have_text("CAC 40 : croisements depuis 2010").and have_text("63, 126 et 252 séances plus tard")
+    end
+  end
+
   describe "backtest guide" do
     before do
       dates = (Date.new(2008, 6, 2)..Date.new(2010, 12, 31)).select(&:on_weekday?)
@@ -98,8 +131,6 @@ RSpec.describe "Articles" do
       end
       seed_asset_values(create(:interest_rate, symbol: "^IRX"), dates) { { close: 3.65 } }
     end
-
-    def rows(table) = table.all("tbody tr").map { |row| row.all("th, td").map(&:text).join(" | ") }
 
     it "tests the rules before and after a date, and links to the tool", :aggregate_failures do
       visit "/articles/how-to-backtest-a-trading-strategy"

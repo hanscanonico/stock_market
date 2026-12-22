@@ -10,6 +10,11 @@ RSpec.describe "Guides on a phone", :js do
 
   def overflow = page.evaluate_script("document.documentElement.scrollWidth - document.documentElement.clientWidth")
 
+  # How many pixels of each live table are out of sight.
+  def hidden_widths
+    page.evaluate_script("[...document.querySelectorAll('.article-table-wrap[role=region]')].map(e => e.scrollWidth - e.clientWidth)")
+  end
+
   it "fit a 320 px screen, even with the longest button", :aggregate_failures do
     emulate_width(320)
 
@@ -32,8 +37,24 @@ RSpec.describe "Guides on a phone", :js do
       visit path
 
       expect(page).to have_css(".article-table-wrap[role=region] tbody tr", count: 2)
-      hidden = "(({ scrollWidth, clientWidth }) => scrollWidth - clientWidth)(document.querySelector('.article-table-wrap[role=region]'))"
-      expect(page.evaluate_script(hidden)).to eq(0), path
+      expect(hidden_widths).to eq([0]), path
+    end
+  end
+
+  it "show the whole tables of golden and death crosses on a 320 px screen", :aggregate_failures do
+    sessions = (Date.new(2024, 1, 1)..).lazy.select(&:on_weekday?).first(400)
+    { "^GSPC" => "S&P 500", "^FCHI" => "CAC 40", "^NDX" => "NASDAQ 100" }.each do |symbol, name|
+      seed_asset_values(create(:index, symbol: symbol, name: name), sessions) do |_date, i|
+        { close: i.between?(210, 299) ? 9_100 : 7_000 }
+      end
+    end
+    emulate_width(320)
+
+    { "/articles/golden-cross-death-cross" => 2, "/fr/articles/golden-cross-et-death-cross" => 3 }.each do |path, tables|
+      visit path
+
+      expect(page).to have_css(".article-table-wrap[role=region] tbody tr", minimum: tables)
+      expect(hidden_widths).to be_present.and(all(eq(0))), path
     end
   end
 end

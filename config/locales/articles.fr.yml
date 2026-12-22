@@ -50,6 +50,7 @@ fr:
         currency: "%n %u"
         long_date: "%-d %B %Y"
         short_date: "%-d %B %Y"
+        compact_date: "%d/%m/%Y"
       years:
         one: "1 an"
         other: "%{count} ans"
@@ -110,6 +111,23 @@ fr:
         year_ago: "Un an plus tôt"
         range: "Plage sur 52 semaines"
         caption_html: "Clôtures quotidiennes au %{date}."
+      average_crosses:
+        table: "%{name} : golden cross et death cross"
+        cross: "Croisement"
+        at: "%{cross} à %{close}"
+        after:
+          s63: "% après 3 mois"
+          s126: "% après 6 mois"
+          s252: "% après 12 mois"
+        golden: "Golden"
+        death: "Death"
+        caption_html: "%{name} : croisements depuis %{year}, sur les clôtures quotidiennes jusqu'au %{date}. Les variations vont de la clôture du jour du croisement à la clôture %{horizons} séances plus tard. Un tiret signale un jour qui n'est pas encore arrivé."
+      cross_states:
+        table: "Dernier croisement de chaque marché"
+        market: "Marché"
+        last_cross: "Dernier croisement"
+        gap: "MM50 par rapport à la MM200"
+        caption_html: "Clôtures quotidiennes jusqu'au %{date}."
       vix_years:
         summary: "Depuis %{from}, le VIX s'est établi en moyenne à %{average}, et la volatilité du S&P 500 sur le mois qui a suivi à %{followed}. Le VIX était le plus élevé des deux dans %{share} des cas."
         table: "Le VIX et la volatilité qui a suivi, année par année"
@@ -228,9 +246,9 @@ fr:
         headline: "Backtester une stratégie de trading : la méthode, et pourquoi le meilleur résultat est souvent dû à la chance"
         description: "Les étapes d'un backtest honnête, les erreurs qui l'embellissent, et 32 règles testées sur le S&P 500 : celles qui gagnaient avant 2010, et la suite."
       golden-cross-death-cross:
-        title: "Golden cross et death cross expliqués"
+        title: "Golden cross et death cross : S&P 500 et CAC 40 aujourd'hui"
         headline: "Golden cross et death cross : ce que montrent 55 ans de croisements sur le S&P 500"
-        description: "Ce que sont le golden cross et le death cross, comment repérer le croisement MM50/MM200, leur fiabilité historique et comment être alerté."
+        description: "Le CAC 40 et le S&P 500 sont-ils en golden cross ou en death cross ? Le sens des deux signaux, chaque croisement et ce que l'indice a fait ensuite."
       bollinger-bands:
         title: "Bandes de Bollinger : mode d'emploi"
         headline: "Les bandes de Bollinger expliquées : bandes, %B et squeeze"

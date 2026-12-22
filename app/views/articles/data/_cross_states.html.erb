@@ -1,0 +1,28 @@
+<figure class="article-data">
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.cross_states.table") %>">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.cross_states.market") %></th>
+          <th scope="col"><%= t("articles.data.cross_states.last_cross") %></th>
+          <th scope="col"><%= t("articles.data.cross_states.gap") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.each do |market| %>
+          <tr>
+            <th scope="row"><%= link_to_instrument market.series.symbol, market.series.name %></th>
+            <td>
+              <%= article_cross_label(market.last_cross) %>
+              <span class="article-figure-sub"><%= article_compact_date(market.last_cross.date) %></span>
+            </td>
+            <td><span class="article-figure"><%= article_percent(market.gap) %></span></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.cross_states.caption_html", date: article_date(result.map(&:as_of).max)) %>
+  </figcaption>
+</figure>
