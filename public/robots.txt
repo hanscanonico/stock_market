@@ -17,6 +17,9 @@ Disallow: /fr/instruments/*/indicators
 Disallow: /instruments/*/chart
 Disallow: /fr/instruments/*/chart
 Disallow: /instruments/asset_options
+Disallow: /fr/instruments/asset_options
+Disallow: /investment_simulations/asset_options
+Disallow: /fr/investment_simulations/asset_options
 Disallow: /*?start_date=
 Disallow: /*&start_date=
 Disallow: /*?end_date=
