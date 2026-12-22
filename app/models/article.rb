@@ -113,6 +113,6 @@ class Article
 
   def word_count(locale)
     source = Rails.root.join("app/views/articles/#{locale}/_#{id}.html.erb").read
-    ActionView::Base.full_sanitizer.sanitize(source.gsub(ERB_TAG, " ")).split.size
+    Nokogiri::HTML5.fragment(source.gsub(ERB_TAG, " ")).text.split.size
   end
 end
