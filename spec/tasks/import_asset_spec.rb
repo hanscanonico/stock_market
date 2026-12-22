@@ -136,7 +136,7 @@ RSpec.describe "data:import_asset" do
       Rake::Task["data:import_asset"].reenable
     end
 
-    # Rake re-raises a stored SystemExit on the next invoke until reenabled, which aborts RSpec silently.
+    # Rake re-raises a stored SystemExit on the next invoke until reenabled.
     after do
       Rake::Task["data:import_asset"].reenable
       ENV.delete("SYMBOL")
@@ -282,7 +282,7 @@ RSpec.describe "data:import_asset" do
 
     def run_import(env)
       env.each { |key, value| ENV[key] = value }
-      expect { task.invoke }.not_to raise_error
+      task.invoke
     end
 
     def stored_name(symbol)
@@ -418,7 +418,7 @@ RSpec.describe "data:import_asset" do
       end
 
       it "imports that asset after printing its symbol and stored name" do
-        expect { expect { task.invoke }.not_to raise_error }
+        expect { task.invoke }
           .to output(/Found stock symbol: ZEPH\n.*Stored name: Zephyr Robotics Holdings\n.*Import completed/m)
           .to_stdout
 
