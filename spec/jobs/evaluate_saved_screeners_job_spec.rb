@@ -105,7 +105,7 @@ RSpec.describe EvaluateSavedScreenersJob do
   describe "retry safety" do
     it "skips a screener already stamped today" do
       create_values(asset)
-      matching_screener(last_run_at: 1.hour.ago)
+      matching_screener(last_run_at: Time.current.beginning_of_day)
 
       allow(Indicators::ScreenerScanService).to receive(:call).and_call_original
 
@@ -116,7 +116,7 @@ RSpec.describe EvaluateSavedScreenersJob do
 
     it "processes a screener last stamped before today" do
       create_values(asset)
-      matching_screener(last_run_at: 1.day.ago)
+      matching_screener(last_run_at: Time.current.beginning_of_day - 1.second)
 
       expect { described_class.perform_now }
         .to have_enqueued_mail(SavedScreenerMailer, :new_matches).exactly(:once)
