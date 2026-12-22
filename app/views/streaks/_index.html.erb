@@ -1,0 +1,16 @@
+<h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<% if index.current_units.any? %>
+  <p class="mt-2"><%= t("streaks.now", date: l(index.last_date, format: :session)) %></p>
+  <ul class="mt-2">
+    <% index.current_units.each do |unit, streaks| %>
+      <li class="mt-1">
+        <strong><%= current_streak_text(unit, streaks.current) %></strong>
+        <% if streaks.current.length > 1 %>
+          <%= previous_streak_text(unit, streaks.previous, first_date: index.first_date) %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+<p class="mt-4"><%= t("streaks.longest") %></p>
+<%= render partial: "table", collection: index.units.to_a, as: :unit, locals: { name: index.name } %>

@@ -4,9 +4,9 @@ module Assets
   class ExtremesService
     include Callable
     include ArticleDataQueries
+    include PeriodCloses
 
     KEPT = 10
-    PERIODS = { day: :itself, week: :beginning_of_week, month: :beginning_of_month, year: :beginning_of_year }.freeze
     REBOUND_DAYS = 30
 
     # +date+ is the last session of the period.
@@ -39,9 +39,9 @@ module Assets
     end
 
     def moves(period)
-      ends = @bars.to_h { |date, close| [date.public_send(PERIODS.fetch(period)), [date, close]] }.values
-      ends.pop unless period == :day # only a later close proves that a period is over
-      ends.each_cons(2).map { |(_, before), (date, close)| Move.new(date: date, change: ((close / before) - 1) * 100) }
+      period_closes(@bars, period).each_cons(2).map do |(_, before), (date, close)|
+        Move.new(date: date, change: ((close / before) - 1) * 100)
+      end
     end
 
     def extremes(moves)

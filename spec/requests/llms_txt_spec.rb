@@ -23,7 +23,7 @@ RSpec.describe "llms.txt" do
     get "/llms.txt"
 
     expect(response.body).to include("(#{site}/instruments)", "(#{site}/screeners)", "(#{site}/screeners/oversold-stocks)", "(#{site}/movers)", "(#{site}/stock-splits)", "(#{site}/stock-alerts)",
-                                     "(#{site}/best-performing-stocks)", "(#{site}/most-volatile-stocks)", "(#{site}/markets)", "(#{site}/cac-40-stocks)", "(#{site}/holding-periods)", "(#{site}/bear-markets)", "(#{site}/record-highs)", "(#{site}/best-and-worst-days)", "(#{site}/returns-by-month)", "(#{site}/returns-by-weekday)", "(#{site}/january-barometer)", "(#{site}/presidential-cycle)", "(#{site}/cac-40-elections)", "(#{site}/when-stocks-fall)", "(#{site}/compare)",
+                                     "(#{site}/best-performing-stocks)", "(#{site}/most-volatile-stocks)", "(#{site}/markets)", "(#{site}/cac-40-stocks)", "(#{site}/holding-periods)", "(#{site}/bear-markets)", "(#{site}/record-highs)", "(#{site}/best-and-worst-days)", "(#{site}/winning-and-losing-streaks)", "(#{site}/returns-by-month)", "(#{site}/returns-by-weekday)", "(#{site}/january-barometer)", "(#{site}/presidential-cycle)", "(#{site}/cac-40-elections)", "(#{site}/when-stocks-fall)", "(#{site}/compare)",
                                      "(#{site}/alpha-arena)", "(#{site}/articles)")
   end
 
