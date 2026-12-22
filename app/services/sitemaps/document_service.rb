@@ -99,6 +99,7 @@ module Sitemaps
         "/big-daily-moves" => [DailyMoves::IndexPage, "daily"],
         "/returns-by-month" => [CalendarMonths::IndexPage, "monthly"],
         "/returns-by-quarter" => [Quarters::IndexPage, "daily"],
+        "/sell-in-may" => [HalfYears::IndexPage, "daily"],
         "/returns-by-weekday" => [Weekdays::IndexPage, "daily"],
         "/next-year-returns" => [NextYears::IndexPage, "daily"],
         "/january-barometer" => [JanuaryBarometers::IndexPage, "daily"],

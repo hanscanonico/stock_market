@@ -1,0 +1,36 @@
+fr:
+  half_years:
+    nav: "Sell in May"
+    seo:
+      title: "Sell in May : le CAC 40 de mai à octobre depuis 1990"
+      description: "Le CAC 40 et le S&P 500 de mai à octobre et de novembre à avril, année par année : part de hausses, moyenne et ce que sont devenus 10 000 €."
+    llms_txt:
+      title: "Sell in May : les deux moitiés de l'année, année par année"
+      description: "Ce qu'ont fait le CAC 40 (depuis 1990) et le S&P 500 (depuis 1928) de mai à octobre et de novembre à avril, chaque année : part de hausses, moyenne, et ce que sont devenus 10 000 € investis dans une seule moitié."
+    title: "Sell in May ? La Bourse de mai à octobre, année par année"
+    intro: "« Sell in May and go away » : ce vieux dicton conseille de vendre en mai et de ne revenir qu'à l'automne. Voici ce que chaque indice a fait de mai à octobre et de novembre à avril, chaque année."
+    current_html: "<strong>De %{from} à %{to}, jusqu'à la clôture du %{date} : %{change}</strong>"
+    out: "Rester à l'écart de mai à octobre aurait fait manquer une hausse %{rises} années sur %{total}, et évité une baisse %{falls} fois."
+    recent: "Sur les %{count} dernières années, l'indice a monté %{summers} fois de mai à octobre, et %{winters} fois de novembre à avril."
+    halves_table: "%{name} : les deux moitiés de l'année"
+    rises: "%{rises} sur %{total}"
+    all_year: "%{amount} laissés dans l'indice toute l'année, de fin %{from} à fin %{to}, sont devenus %{grown}."
+    years_title: "Chaque année"
+    years_table: "%{name} : variation de mai à octobre et de novembre à avril, année par année"
+    columns:
+      half: "Moitié"
+      rises: "En hausse"
+      average: "Variation moyenne"
+      grown: "%{amount} sont devenus"
+      year: "Année"
+      summer: "Mai à octobre"
+      winter: "Novembre à avril suivant"
+    empty: "Pas encore assez de clôtures pour comparer les deux moitiés d'une année."
+    notes:
+      sp500: "L'indice compte 500 actions depuis le 4 mars 1957. Avant cette date, les chiffres sont ceux de l'indice de 90 actions qui l'a précédé. New York cotait aussi le samedi jusqu'en 1952, et ces séances manquent dans nos cours. Une moitié dont la dernière séance tombait un samedi s'arrête donc au vendredi."
+      cac40: "Les entreprises françaises versent l'essentiel de leurs dividendes d'avril à juillet. Ils ne sont pas comptés ici, et un indice baisse du montant versé : de mai à octobre, le CAC 40 a donc fait mieux que ce tableau pour qui les a touchés."
+    reading:
+      title: "Bien lire ces tableaux"
+      halves: "La moitié de mai à octobre va de la dernière clôture d'avril à la dernière clôture d'octobre, et celle de novembre à avril va de là à la dernière clôture d'avril. La moitié en cours entre dans les comptes une fois la suivante commencée."
+      amounts: "Les montants valent pour un argent investi dans une seule moitié de chaque année. Ils laissent de côté les dividendes, les intérêts touchés hors de l'indice, les frais et les impôts."
+      tendency: "La moyenne plus faible de mai à octobre est une tendance passée, pas une règle. Beaucoup d'années ont fini en hausse de mai à octobre, et certaines des pires baisses ont eu lieu entre novembre et avril."

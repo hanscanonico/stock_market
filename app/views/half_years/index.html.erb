@@ -1,0 +1,23 @@
+<% set_seo(title: t("half_years.seo.title"), description: t("half_years.seo.description"), canonical: half_years_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1 class="text-2xl font-bold"><%= t("half_years.title") %></h1>
+  <p class="mt-4"><%= t("half_years.intro") %></p>
+  <% if @page.indexes.any? %>
+    <%= render partial: "index", collection: @page.indexes, as: :index %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("half_years.reading.title") %></h2>
+    <% %w[halves amounts tendency].each do |note| %>
+      <p class="mt-2"><%= t("half_years.reading.#{note}") %></p>
+    <% end %>
+    <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+      <li class="mt-1"><%= link_to t("quarters.nav"), quarters_path %></li>
+      <li class="mt-1"><%= link_to t("january_barometers.nav"), january_barometers_path %></li>
+      <li class="mt-1"><%= link_to_article "time-in-the-market-vs-timing-the-market" %></li>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("half_years.empty") %></p>
+  <% end %>
+</div>

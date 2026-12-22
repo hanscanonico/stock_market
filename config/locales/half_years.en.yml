@@ -1,0 +1,36 @@
+en:
+  half_years:
+    nav: "Sell in May"
+    seo:
+      title: "Sell in May and Go Away: Returns by Year Since 1928"
+      description: "The S&P 500 and the CAC 40 from May to October and from November to April, year by year: how often each half rose, and what $10,000 became."
+    llms_txt:
+      title: "Sell in May: the two halves of the year, year by year"
+      description: "What the S&P 500 (since 1928) and the CAC 40 (since 1990) did from May to October and from November to April in every year, how often each half rose, its average, and what $10,000 became in only one of them."
+    title: "Sell in May? Stocks from May to October, year by year"
+    intro: "“Sell in May and go away” is an old saying: sell in May, and come back in the autumn. Here is what each index did from May to October and from November to April, every year."
+    current_html: "<strong>From %{from} to %{to}, up to the close of %{date}: %{change}</strong>"
+    out: "Staying out from May to October would have missed a rise in %{rises} of %{total} years, and avoided a fall in %{falls}."
+    recent: "Over the last %{count} years, the index rose %{summers} times from May to October, and %{winters} times from November to April."
+    halves_table: "%{name}: the two halves of the year"
+    rises: "%{rises} of %{total}"
+    all_year: "%{amount} kept in the index all year round, from the end of %{from} to the end of %{to}, became %{grown}."
+    years_title: "Every year"
+    years_table: "%{name}: change from May to October and from November to April, year by year"
+    columns:
+      half: "Half"
+      rises: "Rose in"
+      average: "Average change"
+      grown: "What %{amount} became"
+      year: "Year"
+      summer: "May to October"
+      winter: "November to April after it"
+    empty: "We don't have enough closing prices to compare the two halves of a year yet."
+    notes:
+      sp500: "The index has held 500 stocks since March 4, 1957. Until then, the figures are those of the index of 90 stocks that came before it. New York also traded on Saturdays until 1952, and our prices lack those sessions. A half whose last session was a Saturday is measured to the Friday before."
+      cac40: "French companies pay most of their dividends from April to July. Dividends aren't counted here, and an index falls by the amount paid, so the CAC 40 did better from May to October for someone who received them than this table says."
+    reading:
+      title: "How to read these tables"
+      halves: "May to October runs from the last close of April to the last close of October, and November to April from there to the last close of April. The half under way joins the counts once the next one has begun."
+      amounts: "The amounts are for money invested in only one half of each year. They leave out dividends, interest earned while out of the index, fees and taxes."
+      tendency: "The weaker average from May to October is a past tendency, not a rule. Many of the years from May to October ended higher, and some of the worst falls came between November and April."
