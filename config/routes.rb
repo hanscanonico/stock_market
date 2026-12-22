@@ -67,6 +67,7 @@ Rails.application.routes.draw do
     resources :record_highs, path: "record-highs", only: :index
     resources :extremes, path: "best-and-worst-days", only: :index
     resources :calendar_months, path: "returns-by-month", only: :index
+    resources :weekdays, path: "returns-by-weekday", only: :index
     resources :january_barometers, path: "january-barometer", only: :index
     resources :presidential_cycles, path: "presidential-cycle", only: :index
     resources :elections, path: "cac-40-elections", only: :index

@@ -19,6 +19,7 @@ module LlmsTxt
       "/record-highs" => "record_highs.llms_txt",
       "/best-and-worst-days" => "extremes.llms_txt",
       "/returns-by-month" => "calendar_months.llms_txt",
+      "/returns-by-weekday" => "weekdays.llms_txt",
       "/january-barometer" => "january_barometers.llms_txt",
       "/presidential-cycle" => "presidential_cycles.llms_txt",
       "/cac-40-elections" => "elections.llms_txt",

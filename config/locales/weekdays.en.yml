@@ -1,0 +1,29 @@
+en:
+  weekdays:
+    nav: "Returns by weekday"
+    seo:
+      title: "S&P 500 Returns by Day of the Week Since 1957"
+      description: "The average change of the S&P 500 and the CAC 40 from Monday to Friday, and how often each day rises: whole history, last 20 years and last 10 years."
+    llms_txt:
+      title: "Stock market returns by day of the week"
+      description: "The average change of the S&P 500 and the CAC 40 on each weekday, and how often each one rises, over the whole history, the last 20 years and the last 10."
+    title: "Stock market returns by day of the week"
+    intro: "The average change of each index from Monday to Friday, from close to close, and how often each day ends higher. The table is worked out again after each session."
+    history: "Since %{year}, its best day on average is %{best} (%{best_average}) and its worst is %{worst} (%{worst_average})."
+    latest: "Over the last %{count} years, the best is %{best} (%{best_average}) and the worst is %{worst} (%{worst_average})."
+    scale: "Since %{year}, the averages of the best and the worst weekday are about %{gap} apart. On any one day, the index moves by %{move} on average, up or down."
+    period: "Sessions from %{from} to %{to}."
+    table: "%{name}: average change and share of rises by day of the week"
+    names: [~, Monday, Tuesday, Wednesday, Thursday, Friday]
+    all_days: "All days"
+    rises: "Under each average, the share of sessions that ended higher."
+    columns:
+      day: "Day"
+      history: "Since"
+      recent: "Last"
+      years: "%{count} years"
+    reading:
+      title: "How to read this table"
+      closes: "A day runs from the previous close to its own, so a Monday also holds what happened over the weekend. Dividends are not counted."
+      averages: "Each figure is an average of hundreds or thousands of sessions that differ widely. The best weekday of one period is often not the best of the next."
+      history: "The S&P 500 is counted from March 4, 1957, when it became an index of 500 stocks. Our CAC 40 closes start in March 1990."

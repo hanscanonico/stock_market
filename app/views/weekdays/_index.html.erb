@@ -1,0 +1,28 @@
+<h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<p class="mt-2">
+  <%= weekday_extremes_text(index.history, "history", year: index.first_date.year) %>
+  <%= weekday_extremes_text(index.latest, "latest", count: Assets::WeekdaysService::RECENT_YEARS.last) %>
+</p>
+<p class="mt-2"><strong><%= t("weekdays.scale", year: index.first_date.year, gap: weekday_average(index.history.gap, signed: false), move: weekday_average(index.usual_move, signed: false)) %></strong></p>
+<p class="mt-2"><%= t("weekdays.period", from: l(index.first_date, format: :session), to: l(index.last_date, format: :session)) %> <%= t("weekdays.rises") %></p>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("weekdays.table", name: index.name) %>">
+  <table class="period-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("weekdays.columns.day") %></th>
+        <th scope="col"><%= t("weekdays.columns.history") %> <span class="period-table-note"><%= index.first_date.year %></span></th>
+        <% Assets::WeekdaysService::RECENT_YEARS.each do |years| %>
+          <th scope="col"><%= t("weekdays.columns.recent") %> <span class="period-table-note"><%= t("weekdays.columns.years", count: years) %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% Assets::WeekdaysService::WEEKDAYS.each do |weekday| %>
+        <%= render "row", label: weekday_name(weekday).capitalize, summaries: index.summaries(weekday) %>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <%= render "row", label: t("weekdays.all_days"), summaries: index.all_days %>
+    </tfoot>
+  </table>
+</div>

@@ -1,0 +1,9 @@
+<tr>
+  <th scope="row"><%= label %></th>
+  <% summaries.each do |changes| %>
+    <td>
+      <span class="<%= article_change_class(changes.average, precision: 2) %>"><%= weekday_average(changes.average) %></span>
+      <span class="period-table-note"><%= whole_percent(changes.rise_share) %></span>
+    </td>
+  <% end %>
+</tr>
