@@ -47,6 +47,31 @@ RSpec.describe "IndicatorAlerts" do
     end
   end
 
+  describe "POST /indicator_alerts with an invalid alert" do
+    let(:invalid_params) do
+      { indicator_alert: { asset_id: create(:stock).id, indicator_kind: "rsi", period: 14, output: "value",
+                           threshold: 70, cooldown_hours: 24 } }
+    end
+    let(:blank_comparator) { "#{IndicatorAlert.human_attribute_name(:comparator)} #{I18n.t('errors.messages.blank')}" }
+
+    before { sign_in user }
+
+    ["text/vnd.turbo-stream.html", "application/json",
+     "text/vnd.turbo-stream.html, text/html, application/xhtml+xml"].each do |accept|
+      context "with Accept: #{accept}" do
+        it "answers the page and its layout as 422 HTML, saving nothing", :aggregate_failures do
+          expect { post indicator_alerts_path, params: invalid_params, headers: { "Accept" => accept } }
+            .not_to change(IndicatorAlert, :count)
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(response.media_type).to eq("text/html")
+          expect(response.parsed_body.at_css("body.site-body nav")).to be_present
+          expect(response.parsed_body.at_css(".alert-error").text).to include(blank_comparator)
+        end
+      end
+    end
+  end
+
   describe "PATCH /indicator_alerts/:id/toggle" do
     before { sign_in user }
 
