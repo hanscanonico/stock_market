@@ -1,0 +1,7 @@
+en:
+  not_found:
+    title: "This page doesn't exist"
+    description: "The address may be mistyped, or the page may have moved. Search for a stock, an index or a fund, or start from one of the pages below."
+    unknown_symbol: "No page for “%{symbol}”"
+    suggestions: "Did you mean one of these?"
+    elsewhere: "Other places to start"

@@ -132,11 +132,15 @@ RSpec.describe "Articles" do
       expect(response.body).to include("<html lang=\"fr\">", "← Retour aux articles")
     end
 
-    it "renders the static 404 page for an unknown slug" do
-      get "/articles/unknown-article"
+    context "with an unknown slug" do
+      include_context "with the error pages visitors see"
 
-      expect(response).to have_http_status(:not_found)
-      expect(response.body).to include("The page you were looking for doesn’t exist")
+      it "says that the page doesn't exist", :aggregate_failures do
+        get "/articles/unknown-article"
+
+        expect(response).to have_http_status(:not_found)
+        expect(response.parsed_body.at_css("h1").text).to eq("This page doesn't exist")
+      end
     end
   end
 

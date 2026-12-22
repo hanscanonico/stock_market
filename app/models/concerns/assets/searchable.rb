@@ -8,7 +8,7 @@ module Assets
       scope :search, lambda { |query|
         return all if query.blank?
 
-        pattern = "%#{query.downcase}%"
+        pattern = "%#{sanitize_sql_like(query.downcase)}%"
         # Share classes are quoted BRK.B and BRK-B depending on the source.
         where("REPLACE(LOWER(symbol), '-', '.') LIKE ? OR LOWER(name) LIKE ?", pattern.tr("-", "."), pattern)
       }
