@@ -34,11 +34,11 @@ module Arena
     def pro_daily_limit = Entitlement::PRO_DAILY_BACKTESTS
     def free_daily_limit = Entitlement::FREE_DAILY_BACKTESTS
 
-    # The template's stored result, which says nothing about the assets chosen here.
+    # The template's stored result on the same assets, if there is one.
     def example
       return @example if defined?(@example)
 
-      @example = (template&.example if rulebook.symbols.empty?)
+      @example = (template&.example(symbol: rulebook.symbols.first) unless rulebook.symbols.many?)
     end
 
     def template_params(template)

@@ -1,13 +1,12 @@
 <% result = @page.result %>
-<% set_seo(title: t("arena.examples.seo.example_title", name: @page.name, from: result.starts_on.year, to: result.ends_on.year),
-           description: "#{@page.pitch} #{arena_example_line(result.backtest)}", noindex: false,
-           canonical: arena_example_url(@page.slug)) %>
+<% set_seo(title: @page.seo_title, description: "#{@page.lead} #{arena_example_line(result.backtest)}", noindex: false,
+           canonical: arena_example_url(**@page.example.path_params)) %>
 
 <div class="container mt-6">
   <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
   <header class="arena-header mb-6">
     <h1 class="arena-title"><%= t("arena.examples.title", name: @page.name) %></h1>
-    <p class="arena-lead"><%= @page.pitch %></p>
+    <p class="arena-lead"><%= @page.lead %></p>
     <p class="text-muted">
       <%= t("arena.backtests.show.window", from: arena_date(result.starts_on), to: arena_date(result.ends_on)) %>
     </p>
@@ -20,19 +19,21 @@
   <%= render "arena/rulebook", rulebook: result.rulebook %>
   <p class="text-sm text-muted"><%= render "arena/settings", settings: result.settings %></p>
 
+  <%= render "arena/examples/singles", singles: @page.singles, template: @page.template if @page.singles.many? %>
+
   <section class="arena-panel arena-offer">
     <div>
       <h2 class="arena-panel-title"><%= t("arena.examples.offer.heading") %></h2>
       <p class="text-muted m-0"><%= t("arena.examples.offer.body") %></p>
     </div>
-    <%= link_to t("arena.examples.offer.button"), new_arena_backtest_path(template: @page.key), class: "btn btn-primary" %>
+    <%= link_to t("arena.examples.offer.button"), new_arena_backtest_path(@page.form_params), class: "btn btn-primary" %>
   </section>
 
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.examples.more") %></h2>
   <ul class="arena-rulebook">
     <li><%= t("arena.examples.guide") %> <%= link_to @page.guide.headline, article_path(@page.guide.slug) %></li>
     <% @page.others.each do |other| %>
-      <li><%= link_to t("arena.examples.title", name: other.name), arena_example_path(other.slug) %></li>
+      <li><%= link_to t("arena.examples.title", name: other.name), arena_example_path(**other.path_params) %></li>
     <% end %>
   </ul>
 </div>

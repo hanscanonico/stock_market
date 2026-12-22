@@ -8,9 +8,20 @@ module ArenaExamplesHelper
       symbol: example.benchmark_symbol, benchmark: arena_money(example.benchmark_value))
   end
 
+  def arena_single_result(result)
+    value = arena_money(result.final_value)
+    path = arena_example_path(**result.example.path_params)
+    shown = result.beat_holding? ? "arena-beat-holding" : nil
+    return tag.span(value, class: shown) if current_page?(path)
+
+    label = "#{result.example.name}: #{value}"
+    label = t("arena.examples.single.winner", result: label) if shown
+    link_to value, path, class: shown, aria: { label: label }
+  end
+
   # A run's own page: the public one for an example.
   def arena_run_path(backtest)
-    return arena_example_path(backtest.template.slug) if backtest.template
+    return arena_example_path(**backtest.example.path_params) if backtest.example
 
     arena_backtest_path(backtest, anchor: "rounds")
   end

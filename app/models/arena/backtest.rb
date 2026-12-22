@@ -21,7 +21,9 @@ module Arena
 
     scope :in_progress, -> { where(status: %w[queued running], updated_at: STALLED_AFTER.ago..) }
     scope :reusable, -> { status_succeeded.or(in_progress) }
-    scope :examples, -> { status_succeeded.where.not(example_key: nil) } # one stored result per RuleTemplate
+    # One stored result per RuleTemplate, and one per Example on a single asset.
+    scope :examples, -> { status_succeeded.where.not(example_key: nil).where(example_symbol: nil) }
+    scope :asset_examples, -> { status_succeeded.where.not(example_symbol: nil) }
     scope :without_series, -> { select(column_names - SERIES) }
     scope :created_since, ->(time) { where(created_at: time..) }
 
@@ -73,9 +75,21 @@ module Arena
       config["frictionless"].present?
     end
 
-    # The ready-made strategy this is the stored result of.
+    # What this is the stored result of, unless it belongs to a user.
+    def example
+      template && Example.new(template: template, symbol: example_symbol)
+    end
+
     def template
       RuleTemplate.find(example_key) if example_key
+    end
+
+    def beat_holding?
+      benchmark_return_pct.present? && total_return_pct > benchmark_return_pct
+    end
+
+    def fell_less?
+      benchmark_max_drawdown_pct.present? && max_drawdown_pct > benchmark_max_drawdown_pct
     end
 
     def benchmark_value

@@ -8,12 +8,14 @@ RSpec.describe Arena::ExampleBacktestsJob do
   it "queues one replay for each example that is missing or old" do
     create(:arena_backtest, :example, example_key: "golden_cross")
     create(:arena_backtest, :example, example_key: "breakout", finished_at: 8.days.ago)
+    create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY")
 
     described_class.perform_now
 
     queued = enqueued_jobs.select { |job| job["job_class"] == "Arena::ExampleBacktestJob" }
-    expect(queued.flat_map { |job| job["arguments"] })
-      .to match_array(Arena::RuleTemplate.all.map(&:key) - ["golden_cross"])
+    expect(queued.pluck("arguments")).to match_array(
+      Arena::RuleTemplate.all.map(&:key).product([nil, *Arena::Example::ASSETS]) - [["golden_cross", nil], %w[breakout SPY]]
+    )
     expect(queued.pluck("queue_name")).to all(eq("backtests"))
   end
 
@@ -33,10 +35,11 @@ RSpec.describe Arena::ExampleBacktestsJob do
     create(:arena_backtest, :example, example_key: "breakout")
     allow(Arena::ExampleBacktestService).to receive(:call)
 
-    %w[breakout golden_cross unknown].each { |key| Arena::ExampleBacktestJob.perform_now(key) }
+    [%w[breakout], %w[golden_cross TSLA], %w[golden_cross SPY]].each { |key| Arena::ExampleBacktestJob.perform_now(*key) }
 
-    expect(Arena::ExampleBacktestService).to have_received(:call).once
-                                                                 .with(template: Arena::RuleTemplate.find("golden_cross"))
+    expect(Arena::ExampleBacktestService).to have_received(:call).once do |example:|
+      expect(example.key).to eq(example_key: "golden_cross", example_symbol: "SPY")
+    end
   end
 
   it "is scheduled every day" do

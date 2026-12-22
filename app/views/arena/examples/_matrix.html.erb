@@ -1,0 +1,33 @@
+<%# locals: (singles:) %>
+<h2 class="text-lg font-semibold mb-3"><%= t("arena.examples.single.heading") %></h2>
+<p class="mb-1"><%= singles.tally %></p>
+<p class="text-sm text-muted mb-3"><%= t("arena.examples.single.legend", stake: arena_money(Arena::Backtest::STAKE)) %></p>
+<div class="assets-table-container mb-6">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.examples.table.strategy") %></th>
+        <% singles.symbols.each do |symbol| %>
+          <th scope="col" class="text-right"><%= t("arena.examples.assets.#{symbol.downcase}.label") %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="arena-benchmark-row">
+        <th scope="row"><%= t("arena.examples.single.holding") %></th>
+        <% singles.symbols.each do |symbol| %>
+          <td class="font-mono text-right"><%= arena_money(singles.holding(symbol)) %></td>
+        <% end %>
+      </tr>
+      <% singles.templates.each do |template| %>
+        <tr class="asset-table-row">
+          <th scope="row"><%= template.name %></th>
+          <% singles.symbols.each do |symbol| %>
+            <% result = singles.result(template, symbol) %>
+            <td class="font-mono text-right"><%= result ? arena_single_result(result) : "—" %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

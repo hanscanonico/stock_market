@@ -31,8 +31,8 @@ module Arena
     def article = Article.find(guide)
 
     # Its stored result, without the long series.
-    def example
-      Backtest.examples.without_series.find_by(example_key: key)
+    def example(symbol: nil)
+      Backtest.status_succeeded.without_series.find_by(example_key: key, example_symbol: symbol)
     end
   end
 end

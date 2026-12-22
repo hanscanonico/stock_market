@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe Arena::ExampleBacktestService do
   include ActiveSupport::Testing::TimeHelpers
 
-  let(:template) { Arena::RuleTemplate.find("crypto_trend") }
+  let(:whole_list) { Arena::Example.find("crypto_trend") }
   let(:days) { (Date.new(2024, 3, 1)..Date.new(2025, 4, 30)).to_a }
 
   before do
@@ -20,7 +20,7 @@ RSpec.describe Arena::ExampleBacktestService do
   def example = Arena::Backtest.examples.find_by(example_key: "crypto_trend")
 
   it "stores what the form proposes to a visitor, owned by nobody", :aggregate_failures do
-    described_class.call(template: template)
+    described_class.call(example: whole_list)
 
     form = Arena::BacktestForm.build(params: { template: "crypto_trend" }, viewer: nil)
     expect(example).to have_attributes(user: nil, horizon: "continuous", benchmark_symbol: "BTC-USD",
@@ -31,10 +31,10 @@ RSpec.describe Arena::ExampleBacktestService do
   end
 
   it "renews the same record, so its address never changes" do
-    described_class.call(template: template)
+    described_class.call(example: whole_list)
     before = example
 
-    travel_to(8.days.from_now) { described_class.call(template: template) }
+    travel_to(8.days.from_now) { described_class.call(example: whole_list) }
 
     expect(Arena::Backtest.count).to eq(1)
     expect(example).to have_attributes(id: before.id, token: before.token)
@@ -43,30 +43,41 @@ RSpec.describe Arena::ExampleBacktestService do
   end
 
   it "keeps the last result if a refresh fails", :aggregate_failures do
-    described_class.call(template: template)
+    described_class.call(example: whole_list)
     before = example.attributes
     allow(Arena::ReplayService).to receive(:call).and_raise("out of memory")
 
-    expect { described_class.call(template: template) }.to raise_error("out of memory")
+    expect { described_class.call(example: whole_list) }.to raise_error("out of memory")
     expect(example.attributes).to eq(before)
   end
 
   it "says which strategy can't run, and why" do
     Assets::Value.delete_all
 
-    expect { described_class.call(template: template) }.to raise_error(ArgumentError, /\Acrypto_trend: /)
+    expect { described_class.call(example: whole_list) }.to raise_error(ArgumentError, /\Acrypto_trend: /)
   end
 
-  describe ".due?" do
-    it "is true without a result, after a week, and once the rules change", :aggregate_failures do
-      expect(described_class).to be_due(template)
+  it "is due without a result, after a week, and once the rules change", :aggregate_failures do
+    expect(whole_list).to be_due
 
-      described_class.call(template: template)
-      expect(described_class).not_to be_due(template)
-      expect(described_class).to be_due(template.with(config: template.config.merge("top_n" => 5)))
+    described_class.call(example: whole_list)
+    expect(whole_list).not_to be_due
+    changed = whole_list.template.with(config: whole_list.template.config.merge("top_n" => 5))
+    expect(Arena::Example.new(template: changed)).to be_due
 
-      example.update!(finished_at: 7.days.ago + 5.minutes)
-      expect(described_class).to be_due(template)
-    end
+    example.update!(finished_at: 7.days.ago + 5.minutes)
+    expect(whole_list).to be_due
+  end
+
+  it "stores the same rules on one asset next to the whole list", :aggregate_failures do
+    on_bitcoin = Arena::Example.find("crypto_trend", "BTC-USD")
+    described_class.call(example: whole_list)
+    2.times { described_class.call(example: on_bitcoin) }
+
+    expect(Arena::Backtest.asset_examples).to contain_exactly(on_bitcoin.result)
+    expect(on_bitcoin).not_to be_due
+    expect(on_bitcoin.result.rounds.first.trades.pluck("symbol")).to all(eq("BTC-USD"))
+    expect(on_bitcoin.result.max_drawdown_pct).to eq(Arena::BacktestPage.for_example(on_bitcoin.result).max_drawdown)
+    expect(example.config).not_to include("symbols")
   end
 end

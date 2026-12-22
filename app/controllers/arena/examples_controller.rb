@@ -8,7 +8,7 @@ module Arena
     end
 
     def show
-      @page = Arena::ExamplePage.build(slug: params.expect(:slug))
+      @page = Arena::ExamplePage.build(slug: params.expect(:slug), asset: request.path_parameters[:asset])
     end
   end
 end

@@ -1,32 +1,59 @@
 # frozen_string_literal: true
 
 module Arena
-  # One ready-made strategy with its stored result.
+  # One example with its stored result.
   class ExamplePage
-    delegate :name, :pitch, :key, :slug, to: :@template
+    attr_reader :example, :result
 
-    attr_reader :result
+    delegate :template, :symbol, to: :example
+    delegate :pitch, :slug, to: :template
 
-    def self.build(slug:)
-      template = RuleTemplate.all.detect { |candidate| candidate.slug == slug }
-      example = template && Backtest.examples.find_by(example_key: template.key)
-      raise ActiveRecord::RecordNotFound unless example
+    def self.build(slug:, asset: nil)
+      example = Example.all.detect { |candidate| candidate.path_params == { slug: slug, asset: asset } }
+      stored = example&.result
+      raise ActiveRecord::RecordNotFound unless stored
 
-      new(template: template, example: example)
+      new(example: example, backtest: stored)
     end
 
-    def initialize(template:, example:)
-      @template = template
-      @result = BacktestPage.for_example(example)
+    def initialize(example:, backtest:)
+      @example = example
+      @result = BacktestPage.for_example(backtest)
     end
 
-    def guide = @template.article
+    delegate :name, to: :example
+
+    def lead
+      symbol ? I18n.t("arena.examples.single.lead", strategy: template.name, asset: example.asset_in_text) : pitch
+    end
+
+    def seo_title
+      I18n.t(symbol ? "single_title" : "example_title", scope: "arena.examples.seo", name: name,
+                                                        from: result.starts_on.year, to: result.ends_on.year)
+    end
+
+    def guide = template.article
 
     def beat_holding? = result.lead&.positive?
 
-    def others
-      stored = Backtest.examples.pluck(:example_key)
-      (RuleTemplate.all - [@template]).select { |template| stored.include?(template.key) }
+    def form_params
+      { template: template.key, config: ({ symbols: [symbol] } if symbol) }.compact
     end
+
+    # The same rules on each single asset.
+    def singles
+      @singles ||= SingleAssetResults.build(templates: [template])
+    end
+
+    # The other strategies on the same list or asset, and an asset's strategy on its whole list.
+    def others
+      stored = Backtest.status_succeeded.where.not(example_key: nil).pluck(:example_key, :example_symbol)
+      candidates = Example.all.select { |other| other.symbol == symbol || other.key == whole_list.key }
+      candidates.select { |other| other.key != example.key && stored.include?(other.key.values) }
+    end
+
+    private
+
+    def whole_list = Example.new(template: template)
   end
 end

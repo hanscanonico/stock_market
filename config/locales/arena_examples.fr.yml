@@ -26,6 +26,25 @@ fr:
         held: "Conserver donnait"
         even_split: "Parts égales"
         since: "Depuis"
+      single:
+        heading: "Les mêmes règles sur un seul actif"
+        name: "%{name} sur %{asset}"
+        lead: "La stratégie « %{strategy} », sur %{asset} uniquement. Le reste du temps, l'argent attend en liquidités."
+        winner: "%{result}, mieux que conserver"
+        tally: "%{total} tests portent sur un seul actif. Mieux que de le conserver\_: %{won}. Plus forte baisse moins profonde\_: %{calmer}."
+        legend: "Ce que sont devenus %{stake}. En vert et en gras : plus qu'en conservant l'actif."
+        asset: "Actif"
+        holding: "Simple conservation"
+        holding_drop: "Plus forte baisse en conservant"
+      assets:
+        spy: { label: "S&P 500 (SPY)", in_text: "le S&P 500 (SPY)" }
+        qqq: { label: "Nasdaq-100 (QQQ)", in_text: "le Nasdaq-100 (QQQ)" }
+        gld: { label: "Or (GLD)", in_text: "l'or (GLD)" }
+        tlt: { label: "Obligations d'État US (TLT)", in_text: "les obligations d'État américaines (TLT)" }
+        btc-usd: { label: "Bitcoin", in_text: "le Bitcoin" }
+        aapl: { label: "Apple", in_text: "Apple" }
+        msft: { label: "Microsoft", in_text: "Microsoft" }
+        nvda: { label: "Nvidia", in_text: "Nvidia" }
       offer:
         heading: "D'autres règles feraient-elles mieux ?"
         body: "Partez de cette stratégie, changez ses règles, sa liste ou ses dates, et lancez-la sur les mêmes prix."
@@ -34,3 +53,4 @@ fr:
         title: "Stratégies de trading face au marché : les tests"
         description: "Croix dorée, RSI, MACD, moyenne à 200 jours : des stratégies connues testées sur jusqu'à dix ans de prix réels, frais compris, face à la simple conservation."
         example_title: "%{name} : backtest de la stratégie, %{from}-%{to}"
+        single_title: "%{name} : backtest, %{from}-%{to}"

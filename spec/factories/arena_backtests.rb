@@ -34,13 +34,20 @@ FactoryBot.define do
       strategy_key { "custom_rules" }
       horizon { "continuous" }
       config do
-        Arena::StrategyRegistry.config_for("custom_rules", Arena::RuleTemplate.find(example_key).config)
+        Arena::StrategyRegistry.config_for("custom_rules", Arena::Example.find(example_key, example_symbol).config)
       end
-      benchmark_symbol { "SPY" }
+      benchmark_symbol { example_symbol || "SPY" }
       ends_on { Date.new(2025, 4, 30) }
       equity { [["2025-03-03", 100_000.0], ["2025-04-30", 112_000.0]] }
       benchmark { [["2025-03-03", 100_000.0], ["2025-04-30", 105_000.0]] }
       benchmark_return_pct { 5 }
+      max_drawdown_pct { -20 }
+      benchmark_max_drawdown_pct { -30 }
+
+      after(:build) do |backtest|
+        symbol = backtest.example_symbol
+        create(:stock, symbol: symbol, asset_values_count: 2) unless symbol.nil? || Asset.exists?(symbol: symbol)
+      end
     end
   end
 end
