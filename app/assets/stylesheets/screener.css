@@ -1,19 +1,19 @@
 .screener-layout {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 300px minmax(0, 1fr);
   gap: var(--space-6);
   align-items: start;
 }
 
 @media (max-width: 768px) {
   .screener-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .screener-form-panel {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--space-5);
 }
@@ -28,7 +28,7 @@
 }
 
 .sort-link--active {
-  color: var(--color-accent);
+  color: var(--accent);
   font-weight: var(--font-weight-semibold);
 }
 
