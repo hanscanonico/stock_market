@@ -61,4 +61,11 @@ RSpec.describe "Accessibility of the tool pages", :js do
     link = find(".gate-notice a", text: I18n.t("gates.signup_link"))
     expect(link.style("text-decoration-line")).to eq("text-decoration-line" => "underline")
   end
+
+  it "marks a link inside a sentence with more than its color, and leaves buttons alone", :aggregate_failures do
+    visit stock_alerts_path
+
+    expect(find_link("See Pro").style("text-decoration-line")).to eq("text-decoration-line" => "underline")
+    expect(find("main a.btn", match: :first).style("text-decoration-line")).to eq("text-decoration-line" => "none")
+  end
 end
