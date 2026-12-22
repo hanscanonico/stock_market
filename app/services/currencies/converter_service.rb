@@ -19,10 +19,7 @@ module Currencies
     def call
       return @asset_values if @source_currency == @target_currency
 
-      fx_rates = load_fx_rates
-      return @asset_values if fx_rates.empty?
-
-      convert_values(fx_rates)
+      convert_values(load_fx_rates)
     end
 
     def self.spot_rate(from:, to:)

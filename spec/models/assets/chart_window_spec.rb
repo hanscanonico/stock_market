@@ -185,6 +185,18 @@ RSpec.describe Assets::ChartWindow do
       end
     end
 
+    context "without a rate left by the time it converts" do
+      it "returns no price, and converts again once the rates are back" do
+        window = load(display_currency: "EUR")
+        rates = fx_pair.asset_values.destroy_all
+
+        expect(window.converted_asset_values).to be_empty
+
+        rates.each { |rate| create(:stock_value, asset: fx_pair, date: rate.date, close: 2.0, open: 2.0, high: 2.0, low: 2.0) }
+        expect(load(display_currency: "EUR").converted_asset_values).not_to be_empty
+      end
+    end
+
     context "when the asset has never been synced" do
       before { stock.update!(last_synced_at: nil) }
 
@@ -252,6 +264,15 @@ RSpec.describe Assets::ChartWindow do
           expect(warmup).not_to be_empty
           warmup.each do |v|
             expect(v.close).to be_within(0.01).of(values.find { |sv| sv.date == v.date }.close / 2.0)
+          end
+        end
+
+        context "with no rate before the window" do
+          before { fx_pair.asset_values.where(date: ...20.days.ago.to_date).delete_all }
+
+          it "returns no row rather than prices in the asset's currency" do
+            expect(window.display_currency).to eq("EUR")
+            expect(window.warmup_values(sma, periods: [20], resolved_params: {})).to be_empty
           end
         end
       end
