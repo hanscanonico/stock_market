@@ -1,0 +1,85 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "January barometer" do
+  # January 2020 rises and the rest of the year falls; January 2021 falls and the rest of the year rises.
+  let(:moves) do
+    { Date.new(2020, 1, 8) => 110.0, Date.new(2020, 1, 9) => 120.0, Date.new(2020, 3, 2) => 108.0,
+      Date.new(2021, 1, 20) => 97.2, Date.new(2021, 3, 1) => 116.64 }
+  end
+
+  before do
+    stub_const("JanuaryBarometers::IndexPage::SP500_SINCE", 2020)
+    stub_const("JanuaryBarometers::IndexPage::CAC40_SINCE", 2020)
+  end
+
+  def seed_indexes(until_date)
+    close = 100.0
+    days = (Date.new(2019, 12, 2)..until_date).reject { |date| date.saturday? || date.sunday? || date.yday == 1 }
+    bars = days.index_with { |date| close = moves.fetch(date, close) }
+    %w[^GSPC ^FCHI].each do |symbol|
+      seed_asset_values(create(:index, symbol: symbol), days) { |date, _i| { open: bars[date], close: bars[date] } }
+    end
+  end
+
+  def names = all("h2 a").map(&:text)
+  def rows = all("tbody tr").map { |row| row.all("th, td").map { |cell| cell.text.squish }.join(" | ") }
+
+  context "without JavaScript" do
+    before { driven_by(:rack_test) }
+
+    it "opens from the footer and shows what followed each start of the year, then every year", :aggregate_failures do
+      seed_indexes(Date.new(2022, 1, 5))
+      visit root_path
+      within("footer") { click_link "January barometer" }
+
+      expect(names).to eq(["S&P 500", "CAC 40"])
+      expect(page).to have_text("2022: the first five sessions are not over yet. Closes up to Jan 5, 2022.")
+      expect(page).to have_text("After a January that rose, the S&P 500 rose from February to December in 0% of years. " \
+                                "After a January that fell, in 100%. Over all years: 50%.")
+      expect(rows.first(6)).to eq(["First 5 sessions up | 1 | 0% | −1.8%", "First 5 sessions down | 0 | — | —",
+                                   "Any year, from session 5 | 2 | 50% | +3.1%", "January up | 1 | 0% | −10.0%",
+                                   "January down | 1 | 100% | +20.0%", "Any year, from February | 2 | 50% | +5.0%"])
+      expect(rows).to include("2022 | — | — | — | —", "2021 | 0.0% | −10.0% | +20.0% | +8.0%", "2020 | +10.0% | +20.0% | −10.0% | +8.0%")
+    end
+
+    it "puts the CAC 40 first in French, with January only", :aggregate_failures do
+      seed_indexes(Date.new(2022, 1, 14))
+      visit "/fr/january-barometer"
+
+      expect(names).to eq(["CAC 40", "S&P 500"])
+      expect(page).to have_text("2022 : le mois de janvier n'est pas terminé. Clôtures jusqu'au 14 janvier 2022.")
+      expect(page).to have_text("2022 : 0,0 % sur les cinq premières séances, le mois de janvier n'est pas terminé.")
+      expect(rows).to include("2021 | −10,0 % | +20,0 % | +8,0 %")
+    end
+
+    it "gives both signs once January is over" do
+      seed_indexes(Date.new(2021, 2, 1))
+      visit "/january-barometer"
+
+      expect(page).to have_text("2021: 0.0% over the first five sessions, −10.0% in January. Closes up to Feb 1, 2021.")
+    end
+
+    it "explains itself before the first prices arrive" do
+      visit "/january-barometer"
+
+      expect(page).to have_text("No closing prices yet.")
+    end
+  end
+
+  context "on a screen 320 px wide", :js do
+    # Selenium reuses one browser across examples, so the viewport must not leak.
+    after { clear_emulated_width }
+
+    it "fits the page and scrolls the wide tables inside their frame", :aggregate_failures do
+      seed_indexes(Date.new(2022, 1, 5))
+      emulate_width(320)
+      visit "/fr/january-barometer"
+
+      expect(page).to have_css(".period-table-container", count: 4)
+      expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
+      expect(page.evaluate_script("(e => e.scrollWidth > e.clientWidth)(document.querySelector('.period-table-container'))")).to be(true)
+    end
+  end
+end

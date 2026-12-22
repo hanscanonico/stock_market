@@ -5,12 +5,11 @@ module Assets
   class CalendarMonthsService
     include Callable
     include ArticleDataQueries
+    include FinishedMonths
 
     RECENT_YEARS = 20
     # The last month of each six-month half.
     HALVES = { november_to_april: 4, may_to_october: 10 }.freeze
-    # At Easter 1997 the CAC 40's last close of March came 4 days before the end of the month.
-    MONTH_END_DAYS = 4
     RALLY_SESSIONS = { december: 5, january: 2 }.freeze
     # No complete window spans more days, from the close before it to its last session.
     RALLY_DAYS = 14
@@ -34,25 +33,18 @@ module Assets
     def compute(asset)
       bars = contiguous_segments(closes_between(asset, nil, Date.current)).last || []
       @sessions = bars.group_by { |date, _| date.beginning_of_month }
-      return if finished_months.size <= 12
+      @closes = month_ends(bars)
+      return if @closes.size <= 12
 
-      Result.new(first_month: finished_months.keys.second, last_month: finished_months.keys.last,
+      Result.new(first_month: @closes.keys.second, last_month: @closes.keys.last,
                  months: (1..12).index_with { |month| row(changes_to(month, 1)) },
                  halves: HALVES.transform_values { |month| row(changes_to(month, 6)) },
                  rallies: rallies)
     end
 
-    # The newest month is left out: only a bar of a later month proves that a month is over.
-    def finished_months
-      @finished_months ||= @sessions.to_a[...-1].filter_map do |month, bars|
-        date, close = bars.last
-        [month, close] if month.end_of_month - date <= MONTH_END_DAYS
-      end.to_h
-    end
-
     def changes_to(last_month, length)
-      finished_months.filter_map do |month, close|
-        before = finished_months[month << length] if month.month == last_month
+      @closes.filter_map do |month, close|
+        before = @closes[month << length] if month.month == last_month
         change(before, close) if before
       end
     end

@@ -1,0 +1,48 @@
+en:
+  january_barometers:
+    nav: "January barometer"
+    seo:
+      title: "January Barometer: S&P 500 Record Since 1953, Year by Year"
+      description: "“As January goes, so goes the year”: what the S&P 500 and the CAC 40 did after a January that rose or fell, and after the first five sessions, for every year."
+    llms_txt:
+      title: "January barometer of the S&P 500 and the CAC 40"
+      description: "First five sessions, January, February to December and full year, for every year, with how often the index rose after an up or a down January."
+    title: "The January barometer, year by year"
+    intro: "A Wall Street saying holds that as January goes, so goes the year, and some already read the first five sessions that way. Here is what each index did from there to the end of the year."
+    latest:
+      year: "%{year}: %{signs}."
+      first_sessions:
+        known: "%{change} over the first five sessions"
+        pending: "the first five sessions are not over yet"
+      january:
+        known: "%{change} in January"
+        pending: "January is not over yet"
+    closes: "Closes up to %{date}."
+    answer: "After a January that rose, the %{name} rose from February to December in %{up} of years. After a January that fell, in %{down}. Over all years: %{any}."
+    record_table: "%{name}: what followed the start of the year"
+    years_table: "%{name}, year by year"
+    columns:
+      start: "Start of the year"
+      years: "Years"
+      rises: "Higher"
+      average: "Average change"
+      to_year_end: "from there to year end"
+      year: "Year"
+      first_sessions: "First 5 sessions"
+      january: "January"
+      rest: "February to December"
+      total: "Full year"
+    rows:
+      first_sessions:
+        up: "First 5 sessions up"
+        down: "First 5 sessions down"
+        any: "Any year, from session 5"
+      january:
+        up: "January up"
+        down: "January down"
+        any: "Any year, from February"
+    reading:
+      title: "How to read these tables"
+      rest: "January is part of the year, so a good January makes a good year more likely by itself. That is why the first tables only count what came after."
+      base: "From February on, these indexes rose in most years, whatever January had done: compare each figure with the row for any year. These are few cases, and the years when the saying was wrong are in the tables below. It does not say what this year will do."
+      prices: "Dividends are not counted. The S&P 500 starts in 1953, because New York traded on Saturdays until 1952 and our prices lack those sessions. For the CAC 40, our prices lack the first session of 1995 and of 2012, so only January is shown."

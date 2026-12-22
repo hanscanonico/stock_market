@@ -77,6 +77,8 @@ module Sitemaps
                                                    lastmod: RecordHighs::IndexPage.build.last_date)
       add_localized_urls(builder, "/returns-by-month", priority: "0.8", changefreq: "monthly",
                                                        lastmod: CalendarMonths::IndexPage.build.last_date)
+      add_localized_urls(builder, "/january-barometer", priority: "0.8", changefreq: "daily",
+                                                        lastmod: JanuaryBarometers::IndexPage.build.last_date)
       add_localized_urls(builder, "/when-stocks-fall", priority: "0.8", changefreq: "monthly",
                                                        lastmod: StockFalls::IndexPage.build.last_month&.end_of_month)
     end

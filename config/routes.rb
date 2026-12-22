@@ -64,6 +64,7 @@ Rails.application.routes.draw do
     resources :bear_markets, path: "bear-markets", only: :index
     resources :record_highs, path: "record-highs", only: :index
     resources :calendar_months, path: "returns-by-month", only: :index
+    resources :january_barometers, path: "january-barometer", only: :index
     resources :stock_falls, path: "when-stocks-fall", only: :index
     resources :performers, path: "best-performing-stocks", only: %i[index show], param: :year,
                            constraints: { year: /\d{4}/ }

@@ -32,4 +32,4 @@ fr:
       tendency: "Ce sont des tendances, et elles bougent : comparez toutes les années aux 20 dernières. Aucun mois n'a monté ou baissé chaque année, et aucun de ces chiffres ne dit ce que fera le prochain."
       extremes: "Un seul mois extrême peut déplacer une moyenne. Le S&P 500 a gagné 39 % en août 1932 et perdu 22 % en octobre 1987. La part des années en hausse y est moins sensible."
       dividends: "Les dividendes ne sont pas comptés, et un indice baisse du montant que ses entreprises versent. Les entreprises françaises versent l'essentiel de leurs dividendes entre avril et juillet, surtout en mai et en juin, ce qui pèse sur le CAC 40 ces mois-là."
-      saturdays: "New York cotait aussi le samedi jusqu'en 1952, et ces séances manquent dans nos cours : un mois terminé un samedi s'arrête donc au vendredi."
+      saturdays: "New York cotait aussi le samedi jusqu'en 1952, et ces séances manquent dans nos cours : un mois dont la dernière séance tombait un samedi s'arrête donc au vendredi."
