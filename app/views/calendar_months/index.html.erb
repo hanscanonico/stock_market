@@ -8,7 +8,7 @@
     <%= render "rallies", indexes: @page.indexes, years: @page.rally_years %>
 
     <h2 class="text-lg font-semibold mt-6"><%= t("calendar_months.reading.title") %></h2>
-    <% %w[tendency extremes dividends].each do |note| %>
+    <% %w[tendency extremes dividends saturdays].each do |note| %>
       <p class="mt-2"><%= t("calendar_months.reading.#{note}") %></p>
     <% end %>
     <ul class="mt-4">

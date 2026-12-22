@@ -18,7 +18,7 @@ module Assets
     WINTERS = 10
 
     Row = Data.define(:all_years, :recent_years)
-    Result = Data.define(:first_month, :last_month, :months, :halves, :rallies, :rally)
+    Result = Data.define(:first_month, :last_month, :months, :halves, :rallies)
 
     def initialize(symbol:)
       @symbol = symbol
@@ -39,7 +39,7 @@ module Assets
       Result.new(first_month: finished_months.keys.second, last_month: finished_months.keys.last,
                  months: (1..12).index_with { |month| row(changes_to(month, 1)) },
                  halves: HALVES.transform_values { |month| row(changes_to(month, 6)) },
-                 rallies: rallies, rally: ChangeSummary.of(rallies.values))
+                 rallies: rallies)
     end
 
     # The newest month is left out: only a bar of a later month proves that a month is over.

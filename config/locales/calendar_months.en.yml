@@ -32,3 +32,4 @@ en:
       tendency: "These are tendencies, and they move: compare all years with the last 20. No month rose every year or fell every year, and none of these figures says what the next one will do."
       extremes: "One extreme month can move an average. The S&P 500 gained 39% in August 1932 and lost 22% in October 1987. The share of years up is less sensitive to them."
       dividends: "Dividends are not counted, and an index falls by the amount its companies pay out. French companies pay most of their dividends between April and July, above all in May and June, which weighs on the CAC 40 in those months."
+      saturdays: "New York also traded on Saturdays until 1952, and our prices lack those sessions: a month that ended on a Saturday is measured to the Friday before."

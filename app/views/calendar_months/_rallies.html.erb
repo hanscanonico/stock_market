@@ -24,13 +24,13 @@
       <tr>
         <th scope="row"><%= t("calendar_months.rallies.rises") %></th>
         <% indexes.each do |index| %>
-          <td><%= whole_percent(index.rally.rise_share) %></td>
+          <td><%= whole_percent(index.rally_over(years).rise_share) %></td>
         <% end %>
       </tr>
       <tr>
         <th scope="row"><%= t("calendar_months.rallies.average") %></th>
         <% indexes.each do |index| %>
-          <td class="<%= article_change_class(index.rally.average) %>"><%= article_percent(index.rally.average) %></td>
+          <td class="<%= article_change_class(index.rally_over(years).average) %>"><%= article_percent(index.rally_over(years).average) %></td>
         <% end %>
       </tr>
     </tfoot>

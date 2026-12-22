@@ -3,12 +3,13 @@
 module CalendarMonths
   class IndexPage
     Index = Data.define(:name, :symbol, :result) do
-      delegate :first_month, :last_month, :months, :halves, :rally, to: :result
+      delegate :first_month, :last_month, :months, :halves, to: :result
 
       def best_month = averages.max_by(&:last).first
       def worst_month = averages.min_by(&:last).first
       def average(month) = averages.fetch(month)
       def rally_in(year) = result.rallies[year]
+      def rally_over(years) = ChangeSummary.of(result.rallies.values_at(*years).compact)
 
       private
 

@@ -50,12 +50,19 @@ RSpec.describe Assets::CalendarMonthsService do
               .merge(january.to_h { |day, close| [Date.new(start + 1, 1, day), close] })
     end
 
-    it "runs from the close before the last five sessions of December to the second of January", :aggregate_failures do
+    it "runs from the close before the last five sessions of December to the second of January" do
       december = { 22 => 90.0, 23 => 100.0, 24 => 1.0, 28 => 1.0, 29 => 1.0, 30 => 1.0, 31 => 1.0 }
       closes(year.merge(turn(december, { 4 => 1.0, 5 => 104.0, 6 => 1.0 })))
 
       expect(result.rallies).to match(2020 => be_within(0.01).of(4))
-      expect(result.rally).to have_attributes(total: 1, rise_share: 100.0)
+    end
+
+    it "keeps the last ten winters only" do
+      sessions = [23, 24, 28, 29, 30, 31].index_with(100.0)
+      turns = (2005..2016).map { |start| turn(sessions, { 4 => 100.0, 5 => 101.0 }, start: start) }
+      closes(month_ends(Date.new(2005, 11, 1), *([100.0] * 140)).merge(*turns))
+
+      expect(result.rallies.keys).to eq((2007..2016).to_a)
     end
 
     it "waits for the second session of January" do
