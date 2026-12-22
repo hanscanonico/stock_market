@@ -731,6 +731,12 @@ fr:
     support: "Support"
     privacy: "Confidentialité"
     alternate_locale: "English version"
+    nav: "Pied de page"
+    groups:
+      markets: "Marchés"
+      history: "Historique des indices"
+      tools: "Outils"
+      site: "VantageLedger"
 
   privacy:
     seo:

@@ -95,7 +95,7 @@ RSpec.describe "Comparisons" do
     it "lists the popular pairs whose assets we follow" do
       get "/compare"
 
-      expect(html.css("ul a").pluck("href")).to eq(["/compare/nvda-vs-amd"])
+      expect(html.css("main ul a").pluck("href")).to eq(["/compare/nvda-vs-amd"])
     end
 
     it "sends a chosen pair to its address" do

@@ -69,4 +69,9 @@
   .support-card {
     padding: var(--space-8) var(--space-6);
   }
+
+  .support-email-btn {
+    font-size: var(--font-size-sm);
+    padding-inline: var(--space-4);
+  }
 }

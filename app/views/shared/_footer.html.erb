@@ -5,33 +5,53 @@
         <span class="footer-logo wordmark">Vantage<span class="wordmark-accent">Ledger</span></span>
         <p class="footer-tagline"><%= t("footer.tagline") %></p>
       </div>
-      <nav class="footer-nav flex flex-wrap gap-4 items-center">
-        <%= link_to t("nav.assets"), instruments_path, class: "footer-link" %>
-        <%= link_to t("nav.movers"), movers_path, class: "footer-link" %>
-        <%= link_to t("nav.performers"), performers_path, class: "footer-link" %>
-        <%= link_to t("cac40_stocks.nav"), cac40_stocks_path, class: "footer-link" %>
-        <%= link_to t("holding_periods.nav"), holding_periods_path, class: "footer-link" %>
-        <%= link_to t("bear_markets.nav"), bear_markets_path, class: "footer-link" %>
-        <%= link_to t("record_highs.nav"), record_highs_path, class: "footer-link" %>
-        <%= link_to t("calendar_months.nav"), calendar_months_path, class: "footer-link" %>
-        <%= link_to t("january_barometers.nav"), january_barometers_path, class: "footer-link" %>
-        <%= link_to t("stock_falls.nav"), stock_falls_path, class: "footer-link" %>
-        <%= link_to t("nav.markets"), markets_path, class: "footer-link" %>
-        <%= link_to t("nav.stock_splits"), stock_splits_path, class: "footer-link" %>
-        <%= link_to t("compare.nav"), comparisons_path, class: "footer-link" %>
-        <%= link_to t("nav.stock_alerts"), stock_alerts_path, class: "footer-link" %>
-        <%= link_to t("nav.investment_simulation"), investment_simulations_path, class: "footer-link" %>
-        <% unless current_user&.pro? %>
-          <%= paywall_link_to t("nav.pricing"), class: "footer-link" %>
-        <% end %>
-        <%= link_to t("footer.about"), about_path, class: "footer-link" %>
-        <%= link_to t("footer.support"), support_path, class: "footer-link" %>
-        <%= link_to t("footer.privacy"), privacy_path, class: "footer-link" %>
-        <button type="button" class="footer-link footer-link-button" data-action="cookie-consent#reopen"><%= t("cookie_consent.settings") %></button>
-        <% if localized_route? %>
-          <%= link_to t("footer.alternate_locale"), alternate_locale_path,
-                      hreflang: alternate_locale, lang: alternate_locale, class: "footer-link" %>
-        <% end %>
+      <nav class="footer-nav" aria-label="<%= t("footer.nav") %>">
+        <div>
+          <p class="footer-heading" id="footer-markets"><%= t("footer.groups.markets") %></p>
+          <ul class="footer-list" aria-labelledby="footer-markets">
+            <li><%= link_to t("nav.assets"), instruments_path, class: "footer-link" %></li>
+            <li><%= link_to t("nav.movers"), movers_path, class: "footer-link" %></li>
+            <li><%= link_to t("nav.performers"), performers_path, class: "footer-link" %></li>
+            <li><%= link_to t("cac40_stocks.nav"), cac40_stocks_path, class: "footer-link" %></li>
+            <li><%= link_to t("nav.markets"), markets_path, class: "footer-link" %></li>
+            <li><%= link_to t("nav.stock_splits"), stock_splits_path, class: "footer-link" %></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading" id="footer-history"><%= t("footer.groups.history") %></p>
+          <ul class="footer-list" aria-labelledby="footer-history">
+            <li><%= link_to t("holding_periods.nav"), holding_periods_path, class: "footer-link" %></li>
+            <li><%= link_to t("calendar_months.nav"), calendar_months_path, class: "footer-link" %></li>
+            <li><%= link_to t("january_barometers.nav"), january_barometers_path, class: "footer-link" %></li>
+            <li><%= link_to t("record_highs.nav"), record_highs_path, class: "footer-link" %></li>
+            <li><%= link_to t("bear_markets.nav"), bear_markets_path, class: "footer-link" %></li>
+            <li><%= link_to t("stock_falls.nav"), stock_falls_path, class: "footer-link" %></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading" id="footer-tools"><%= t("footer.groups.tools") %></p>
+          <ul class="footer-list" aria-labelledby="footer-tools">
+            <li><%= link_to t("nav.investment_simulation"), investment_simulations_path, class: "footer-link" %></li>
+            <li><%= link_to t("compare.nav"), comparisons_path, class: "footer-link" %></li>
+            <li><%= link_to t("nav.stock_alerts"), stock_alerts_path, class: "footer-link" %></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading" id="footer-site"><%= t("footer.groups.site") %></p>
+          <ul class="footer-list" aria-labelledby="footer-site">
+            <% unless current_user&.pro? %>
+              <li><%= paywall_link_to t("nav.pricing"), class: "footer-link" %></li>
+            <% end %>
+            <li><%= link_to t("footer.about"), about_path, class: "footer-link" %></li>
+            <li><%= link_to t("footer.support"), support_path, class: "footer-link" %></li>
+            <li><%= link_to t("footer.privacy"), privacy_path, class: "footer-link" %></li>
+            <li><button type="button" class="footer-link footer-link-button" data-action="cookie-consent#reopen"><%= t("cookie_consent.settings") %></button></li>
+            <% if localized_route? %>
+              <li><%= link_to t("footer.alternate_locale"), alternate_locale_path,
+                              hreflang: alternate_locale, lang: alternate_locale, class: "footer-link" %></li>
+            <% end %>
+          </ul>
+        </div>
       </nav>
     </div>
     <p class="footer-copyright"><%= t("footer.copyright", year: Date.current.year) %></p>
