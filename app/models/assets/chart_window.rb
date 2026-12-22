@@ -114,12 +114,12 @@ module Assets
       sources
     end
 
-    # ConverterService returns its raw input when FX data is missing: never cache that for a full TTL.
+    # Empty without a rate, which the next sync may bring: never cache that for a full TTL.
     def converted_window(owner, values)
       return values if target_currency(owner) == owner.currency
 
       cache_read("currency/converted", owner.cache_fingerprint, owner.currency, target_currency(owner),
-                 start_date, end_date, skip_store_if: ->(result) { result.equal?(values) }) do
+                 start_date, end_date, skip_store_if: :empty?.to_proc) do
         convert(owner, values, from: start_date, to: end_date)
       end
     end

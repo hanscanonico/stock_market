@@ -108,24 +108,24 @@ RSpec.describe Currencies::ConverterService do
     end
 
     context "when no FX pair exists for the conversion" do
-      it "returns the original asset_values unchanged" do
+      it "returns nothing, never prices in the source currency" do
         result = described_class.call(
           asset_values: asset_values, source_currency: "USD", target_currency: "ZZZ",
           start_date: 3.days.ago.to_date, end_date: Date.current
         )
-        expect(result).to eq(asset_values.to_a)
+        expect(result).to be_empty
       end
     end
 
     context "when FX pair exists but has no data" do
       before { create(:foreign_exchange, symbol: "GBPUSD=X", base_currency: "GBP", quote_currency: "USD") }
 
-      it "returns the original asset_values unchanged" do
+      it "returns nothing, never prices in the source currency" do
         result = described_class.call(
           asset_values: asset_values, source_currency: "USD", target_currency: "GBP",
           start_date: 3.days.ago.to_date, end_date: Date.current
         )
-        expect(result).to eq(asset_values.to_a)
+        expect(result).to be_empty
       end
     end
 
