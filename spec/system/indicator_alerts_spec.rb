@@ -51,6 +51,56 @@ RSpec.describe "Indicator Alerts", :js do
     end
   end
 
+  describe "saving after failed saves" do
+    let(:missing_operand) { I18n.t("activerecord.errors.models.indicator_alert.attributes.base.missing_right_branch") }
+    let(:blank_comparator) { "#{I18n.t('activerecord.attributes.indicator_alert.comparator')} #{I18n.t('errors.messages.blank')}" }
+
+    # Turbo scrolls a rendered response to the top, smoothly (html scroll-behavior), so a click mid-scroll misses.
+    def wait_for_scroll_to_top
+      page.document.synchronize do
+        raise Capybara::ExpectationNotMet, "page still scrolling" if page.evaluate_script("window.scrollY").positive?
+      end
+    end
+
+    it "shows only the latest errors each time, then creates the alert", :aggregate_failures do
+      visit new_indicator_alert_path(asset_id: stock.id)
+
+      expect(page).to have_css(".ts-control", text: "AAPL")
+      select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
+      select "50", from: "indicator_alert[period]"
+      select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
+      click_button I18n.t("alerts.form.save")
+
+      expect(page).to have_css(".alert-error", text: missing_operand)
+      expect(page).to have_css(".ts-control", text: "AAPL")
+      wait_for_scroll_to_top
+
+      select I18n.t("alerts.form.select_comparator"), from: "indicator_alert[comparator]"
+      fill_in "indicator_alert[threshold]", with: "100.5"
+      click_button I18n.t("alerts.form.save")
+
+      expect(page).to have_css(".alert-error", text: blank_comparator)
+      expect(page).to have_no_css(".alert-error", text: missing_operand)
+      expect(page).to have_css(".ts-control", text: "AAPL")
+      expect(page).to have_select("indicator_alert[period]", selected: "50")
+      expect(page).to have_field("indicator_alert[threshold]", with: "100.5")
+      wait_for_scroll_to_top
+
+      click_button I18n.t("categories.stock")
+      expect(page).to have_css(".category-pill-active", text: I18n.t("categories.stock"))
+      choose I18n.t("alerts.form.another_series")
+      expect(page).to have_select("indicator_alert[compare_kind]")
+      choose I18n.t("alerts.form.fixed_value")
+      expect(page).to have_field("indicator_alert[threshold]", with: "100.5")
+
+      select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
+      click_button I18n.t("alerts.form.save")
+
+      expect(page).to have_current_path(indicator_alerts_path)
+      expect(page).to have_text("EMA")
+    end
+  end
+
   describe "the indicator picker" do
     it "groups all 48 indicators under their categories, by full name", :aggregate_failures do
       visit new_indicator_alert_path(asset_id: stock.id)

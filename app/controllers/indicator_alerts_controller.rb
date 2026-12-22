@@ -28,10 +28,7 @@ class IndicatorAlertsController < ApplicationController
       redirect_to indicator_alerts_path, notice: t("alerts.flash.created")
     else
       @alertable_configs = alertable_configs
-      respond_to do |format|
-        format.turbo_stream { render :new, status: :unprocessable_content }
-        format.html         { render :new, status: :unprocessable_content }
-      end
+      render :new, status: :unprocessable_content, formats: :html
     end
   end
 
