@@ -49,5 +49,9 @@ RSpec.describe SavedScreenerMailer do
       expect(text).to include("Oversold large caps")
       expect(text).to include("AAPL")
     end
+
+    it "names the matched value" do
+      expect(text).to include("RSI (14): 27.4")
+    end
   end
 end
