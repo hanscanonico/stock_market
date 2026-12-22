@@ -22,7 +22,7 @@ RSpec.describe "llms.txt" do
   it "links the main public sections on the production host" do
     get "/llms.txt"
 
-    expect(response.body).to include("(#{site}/instruments)", "(#{site}/screeners)", "(#{site}/screeners/oversold-stocks)", "(#{site}/movers)",
+    expect(response.body).to include("(#{site}/instruments)", "(#{site}/screeners)", "(#{site}/screeners/oversold-stocks)", "(#{site}/movers)", "(#{site}/stock-splits)",
                                      "(#{site}/alpha-arena)", "(#{site}/articles)")
   end
 

@@ -10,6 +10,7 @@ module LlmsTxt
     SECTIONS = {
       "/instruments" => "seo.instruments",
       "/movers" => "seo.movers",
+      "/stock-splits" => "stock_splits.llms_txt",
       "/screeners" => "seo.screener",
       "/screeners/oversold-stocks" => "seo.oversold",
       "/screeners/overbought-stocks" => "seo.overbought",

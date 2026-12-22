@@ -73,6 +73,7 @@ fr:
       session: "%-d %B %Y"
       default: "%d/%m/%Y"
     month_names: [~, janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+    abbr_month_names: [~, "janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 
   datetime:
     distance_in_words:

@@ -1,0 +1,27 @@
+<% set_seo(title: t("stock_splits.seo.title", year: @page.last_year),
+           description: t("stock_splits.seo.description", first: @page.first_year, last: @page.last_year),
+           canonical: stock_splits_path) %>
+
+<div class="container mt-6">
+  <h1 class="text-2xl font-bold"><%= t("stock_splits.title", first: @page.first_year, last: @page.last_year) %></h1>
+  <% if @page.session_date %>
+    <p class="text-muted text-sm mt-1"><%= t("movers.session", date: l(@page.session_date, format: :session)) %></p>
+    <p class="mt-4"><%= t("stock_splits.meaning") %></p>
+
+    <% @page.events_by_year.each do |year, events| %>
+      <section class="mt-6">
+        <h2 class="text-xl font-semibold mb-3"><%= year %></h2>
+        <% if events.any? %>
+          <%= render "events", events: events, page: @page %>
+        <% else %>
+          <p class="text-muted"><%= t("stock_splits.none", year: year) %></p>
+        <% end %>
+      </section>
+    <% end %>
+
+    <p class="text-muted text-sm mt-6"><%= t("stock_splits.method") %></p>
+    <p class="text-muted text-sm mt-2"><%= t("stock_splits.coverage") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>
