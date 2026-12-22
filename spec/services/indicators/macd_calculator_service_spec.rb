@@ -9,6 +9,8 @@ RSpec.describe Indicators::MacdCalculatorService do
     end
   end
 
+  it_behaves_like "a signal line oscillator", :macd
+
   describe ".call" do
     context "with insufficient data" do
       it "returns all-nil arrays for fewer closes than the slow period" do
