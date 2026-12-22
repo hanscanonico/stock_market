@@ -8,7 +8,9 @@ class MarketDataQualityCheckJob < ApplicationJob
 
   NEW_BAR_WINDOW = 25.hours
   MAX_GAP_DAYS = 31
-  MAX_DAILY_MOVE = 0.5
+  MAX_DAILY_MOVE = BigDecimal("0.5")
+  MAX_UNTRADED_MOVE = BigDecimal("0.1")
+  UNTRADED_CHECKED_TYPES = %w[Assets::Stock Assets::Etf].freeze
   RANGE_TOLERANCE = 0.0001
   LISTED_PER_PROBLEM = 10
   PREVIOUS_BAR = <<~SQL.squish
@@ -21,6 +23,7 @@ class MarketDataQualityCheckJob < ApplicationJob
     ["zero prices", :zero_price?, :day],
     ["closes outside the day's range", :outside_range?, :day],
     ["moves over #{(MAX_DAILY_MOVE * 100).round}% with no split", :unexplained_move?, :day_and_move],
+    ["moves over #{(MAX_UNTRADED_MOVE * 100).round}% on a day with no trades", :untraded_move?, :day_and_move],
     ["gaps over #{MAX_GAP_DAYS} days", :gap?, :gap]
   ].freeze
 
@@ -40,8 +43,9 @@ class MarketDataQualityCheckJob < ApplicationJob
     Assets::Value.joins(:asset).joins(PREVIOUS_BAR)
                  .where(created_at: NEW_BAR_WINDOW.ago.., date: Asset.stale_cutoff..)
                  .order("assets.symbol", :date)
-                 .select("assets.symbol", "asset_values.date", "asset_values.open", "asset_values.high",
-                         "asset_values.low", "asset_values.close", "asset_values.stock_splits",
+                 .select("assets.symbol", "assets.assetable_type", "asset_values.date", "asset_values.open",
+                         "asset_values.high", "asset_values.low", "asset_values.close", "asset_values.volume",
+                         "asset_values.stock_splits",
                          "previous.date AS previous_date", "previous.close AS previous_close")
   end
 
@@ -61,8 +65,16 @@ class MarketDataQualityCheckJob < ApplicationJob
     bar.close > bar.high * (1 + RANGE_TOLERANCE) || bar.close < bar.low * (1 - RANGE_TOLERANCE)
   end
 
-  def unexplained_move?(bar)
-    bar.previous_close.to_f.positive? && bar.stock_splits.zero? && move(bar).abs > MAX_DAILY_MOVE
+  def unexplained_move?(bar) = moved_over?(bar, MAX_DAILY_MOVE)
+
+  # Currencies and rates never report volume, and thin commodities make such moves for real.
+  def untraded_move?(bar)
+    UNTRADED_CHECKED_TYPES.include?(bar.assetable_type) && bar.volume.zero? && bar.high == bar.low &&
+      moved_over?(bar, MAX_UNTRADED_MOVE) && !unexplained_move?(bar)
+  end
+
+  def moved_over?(bar, limit)
+    bar.previous_close&.positive? && bar.stock_splits.zero? && move(bar).abs > limit
   end
 
   def move(bar)
