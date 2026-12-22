@@ -25,7 +25,7 @@
             <tr>
               <th scope="row">
                 <span class="block"><%= tally.name %></span>
-                <span class="block text-xs font-normal"><%= arena_horizon_links(tally.agents) %></span>
+                <span class="arena-horizon-links"><%= arena_horizon_links(tally.agents) %></span>
               </th>
               <td class="font-mono text-right nowrap"><%= t("arena.table.beaten_of", beaten: tally.beaten, count: tally.finished) %></td>
               <td class="font-mono text-right nowrap <%= arena_return_class(tally.average_edge) %>"><%= arena_points(tally.average_edge) %></td>

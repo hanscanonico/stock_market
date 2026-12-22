@@ -90,7 +90,7 @@ module ArenaHelper
     sentences = [t("arena.claude.verdict.#{page.verdict}"),
                  t("arena.claude.record", date: l(page.since, format: :session), count: page.claude.finished,
                                           beaten: page.claude.beaten)]
-    if page.baseline&.rounds&.any?
+    if page.baseline
       sentences << t("arena.claude.baseline", beaten: page.baseline.beaten, finished: page.baseline.finished)
     end
     sentences.join(" ")

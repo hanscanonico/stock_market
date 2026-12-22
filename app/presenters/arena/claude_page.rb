@@ -7,8 +7,9 @@ module Arena
     HORIZON = LeaderboardPage::DEFAULT_HORIZON
     NEWEST = ->(scope, **) { [nil, scope.limit(1).to_a] }
 
-    Tally = Data.define(:agents, :rounds) do
-      def name = StrategyRegistry.label_for(agents.first.strategy_key)
+    # +agents+ are the ones still playing; the rounds of a retired one stay in the record.
+    Tally = Data.define(:strategy_key, :agents, :rounds) do
+      def name = StrategyRegistry.label_for(strategy_key)
       def finished = rounds.size
       def beaten = rounds.count { |round| round.edge_pct.positive? }
       def average_edge = (rounds.sum(&:edge_pct) / finished if rounds.any?)
@@ -17,18 +18,16 @@ module Arena
     def self.build = new
 
     def tallies
-      @tallies ||= [*StrategyRegistry.claude_keys, BASELINE].filter_map do |key|
-        agents = agents_by_strategy[key]
-        Tally.new(agents: agents, rounds: comparable_rounds.values_at(*agents.map(&:id)).flatten.compact) if agents
-      end
+      @tallies ||= [*StrategyRegistry.claude_keys, BASELINE].map { |key| tally(key) }
+                                                            .select { |tally| tally.rounds.any? }
     end
 
     def claude
-      @claude ||= Tally.new(agents: claude_agents, rounds: claude_rounds)
+      @claude ||= Tally.new(strategy_key: nil, agents: claude_agents, rounds: claude_rounds)
     end
 
     def baseline
-      tallies.find { |tally| tally.agents.first.strategy_key == BASELINE }
+      tallies.find { |tally| tally.strategy_key == BASELINE }
     end
 
     def finished? = claude.finished.positive?
@@ -63,27 +62,41 @@ module Arena
 
     private
 
-    def agents_by_strategy
-      @agents_by_strategy ||= Agent.active.listed
-                                   .where(user_id: nil, strategy_key: [*StrategyRegistry.claude_keys, BASELINE])
-                                   .sort_by { |agent| Agent::HORIZONS.index(agent.horizon) }.group_by(&:strategy_key)
+    def tally(key)
+      Tally.new(strategy_key: key, agents: agents.select { |agent| agent.active? && agent.strategy_key == key },
+                rounds: rounds_of(key))
+    end
+
+    def agents
+      @agents ||= Agent.listed.where(user_id: nil, strategy_key: [*StrategyRegistry.claude_keys, BASELINE])
+                       .sort_by { |agent| Agent::HORIZONS.index(agent.horizon) || Agent::HORIZONS.size }
     end
 
     def claude_agents
-      agents_by_strategy.values_at(*StrategyRegistry.claude_keys).flatten.compact
+      @claude_agents ||= StrategyRegistry.claude_keys.flat_map { |key| tally(key).agents }
     end
 
     def claude_rounds
-      comparable_rounds.values_at(*claude_agents.map(&:id)).flatten.compact
+      @claude_rounds ||= StrategyRegistry.claude_keys.flat_map { |key| whole_rounds.fetch(key, []) }
     end
 
-    # { agent_id => its settled rounds }, only those that at least one Claude agent played too.
-    def comparable_rounds
-      @comparable_rounds ||= begin
-        settled = Round.status_settled.where(agent: agents_by_strategy.values.flatten)
-                       .where.not(return_pct: nil).where.not(benchmark_return_pct: nil)
-        played = settled.where(agent: claude_agents).distinct.pluck(:horizon, :ends_on).to_set
-        settled.select { |round| played.include?([round.horizon, round.ends_on]) }.group_by(&:arena_agent_id)
+    # The random agent is held to the rounds that a Claude agent played too.
+    def rounds_of(key)
+      rounds = whole_rounds.fetch(key, [])
+      return rounds unless key == BASELINE
+
+      played = claude_rounds.to_set { |round| [round.horizon, round.ends_on] }
+      rounds.select { |round| played.include?([round.horizon, round.ends_on]) }
+    end
+
+    # { strategy key => its settled rounds }, without those an agent joined after their first day.
+    def whole_rounds
+      @whole_rounds ||= begin
+        keys = agents.to_h { |agent| [agent.id, agent.strategy_key] }
+        Round.status_settled.where(arena_agent_id: keys.keys)
+             .where.not(return_pct: nil).where.not(benchmark_return_pct: nil)
+             .select { |round| round.started_on == Calendar.window_for(round.horizon, round.ends_on)[:started_on] }
+             .group_by { |round| keys.fetch(round.arena_agent_id) }
       end
     end
   end

@@ -5,7 +5,7 @@ en:
       headline: "Can Claude beat the S&P 500?"
       seo:
         title: "Can Claude Beat the S&P 500? Daily AI Trading Results"
-        description: "Three Claude models trade fake money against the S&P 500 and an agent that picks at random. Their record so far, with every trade and the reason for it."
+        description: "Claude models trade fake money against the S&P 500 and an agent that picks at random. Their record so far, with every trade and the reason for it."
       verdict:
         behind: "So far, no."
         level: "So far, about half the time."
@@ -14,11 +14,11 @@ en:
         one: "Since %{date}, the Claude models have finished %{count} round of trading with fake money and beaten the S&P 500 in %{beaten}."
         other: "Since %{date}, the Claude models have finished %{count} rounds of trading with fake money and beaten the S&P 500 in %{beaten}."
       baseline: "In the same rounds, an agent that picks at random beat it in %{beaten} of %{finished}."
-      waiting: "Three Claude models trade fake money against the S&P 500. Their first rounds are still running."
+      waiting: "Claude models trade fake money against the S&P 500. Their first whole rounds are still running."
       table:
         title: "The record so far"
         average_gap: "Average gap"
-        note: "The gap is an agent's return after trading costs minus the S&P 500's over the same days, held through SPY with dividends. Rounds of different lengths overlap, so they aren't independent results. Telling skill from luck takes years."
+        note: "The gap is an agent's return after trading costs minus the S&P 500's over the same days, held through SPY with dividends. Only rounds that an agent played from their first day count. Rounds of different lengths overlap, so they aren't independent results. Telling skill from luck takes years."
       chart: "One-week rounds, one after another"
       decisions:
         title: "What each model decided last"
@@ -31,5 +31,5 @@ en:
           - "Before each day's trades, a model gets a shortlist: the top picks of six rule-based agents and what it already holds. It sees recent returns, RSI, volatility and the distance to the 50-day average. It gets no news and no internet access."
           - "It ranks the list and gives a reason for each pick. The first five are bought in equal parts, and a holding is sold once it falls far enough down the ranking."
           - "All the models get the same instructions, so the contest compares the models and not the prompts."
-        costs: "Every trade pays a commission and fills %{min} to %{max} basis points away from the closing price."
+        costs: "Every trade fills %{min} to %{max} basis points away from the closing price. Crypto and commodity trades also pay a commission."
         guide: "How AI trading agents work, and what a fair test needs"
