@@ -14,12 +14,12 @@ RSpec.describe "January barometer" do
     stub_const("JanuaryBarometers::IndexPage::CAC40_SINCE", 2020)
   end
 
-  def seed_indexes(until_date)
+  def seed_indexes(until_date, without: [])
     close = 100.0
     days = (Date.new(2019, 12, 2)..until_date).reject { |date| date.saturday? || date.sunday? || date.yday == 1 }
-    bars = days.index_with { |date| close = moves.fetch(date, close) }
+    bars = days.index_with { |date| close = moves.fetch(date, close) }.except(*without)
     %w[^GSPC ^FCHI].each do |symbol|
-      seed_asset_values(create(:index, symbol: symbol), days) { |date, _i| { open: bars[date], close: bars[date] } }
+      seed_asset_values(create(:index, symbol: symbol), bars.keys) { |date, _i| { open: bars[date], close: bars[date] } }
     end
   end
 
@@ -41,7 +41,8 @@ RSpec.describe "January barometer" do
       expect(rows.first(6)).to eq(["First 5 sessions up | 1 | 0% | −1.8%", "First 5 sessions down | 0 | — | —",
                                    "Any year, from session 5 | 2 | 50% | +3.1%", "January up | 1 | 0% | −10.0%",
                                    "January down | 1 | 100% | +20.0%", "Any year, from February | 2 | 50% | +5.0%"])
-      expect(rows).to include("2022 | — | — | — | —", "2021 | 0.0% | −10.0% | +20.0% | +8.0%", "2020 | +10.0% | +20.0% | −10.0% | +8.0%")
+      expect(rows.grep(/\A\d{4}/).first(3)).to eq(["2022 | — | — | — | —", "2021 | 0.0% | −10.0% | +20.0% | +8.0%",
+                                                   "2020 | +10.0% | +20.0% | −10.0% | +8.0%"])
     end
 
     it "puts the CAC 40 first in French, with January only", :aggregate_failures do
@@ -49,8 +50,8 @@ RSpec.describe "January barometer" do
       visit "/fr/january-barometer"
 
       expect(names).to eq(["CAC 40", "S&P 500"])
-      expect(page).to have_text("2022 : le mois de janvier n'est pas terminé. Clôtures jusqu'au 14 janvier 2022.")
-      expect(page).to have_text("2022 : 0,0 % sur les cinq premières séances, le mois de janvier n'est pas terminé.")
+      expect(page).to have_text("2022 : le chiffre de janvier arrive avec la première clôture de février. Clôtures jusqu'au 14 janvier 2022.")
+      expect(page).to have_text("2022 : 0,0 % sur les cinq premières séances, le chiffre de janvier arrive avec la première clôture de février.")
       expect(rows).to include("2021 | −10,0 % | +20,0 % | +8,0 %")
     end
 
@@ -59,6 +60,13 @@ RSpec.describe "January barometer" do
       visit "/january-barometer"
 
       expect(page).to have_text("2021: 0.0% over the first five sessions, −10.0% in January. Closes up to Feb 1, 2021.")
+    end
+
+    it "does not announce a sign whose prices are missing" do
+      seed_indexes(Date.new(2021, 2, 1), without: [Date.new(2021, 1, 4), Date.new(2021, 1, 5)])
+      visit "/january-barometer"
+
+      expect(page).to have_text("2021: −10.0% in January. Closes up to Feb 1, 2021.")
     end
 
     it "explains itself before the first prices arrive" do

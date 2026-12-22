@@ -16,7 +16,7 @@ fr:
         pending: "les cinq premières séances ne sont pas terminées"
       january:
         known: "%{change} en janvier"
-        pending: "le mois de janvier n'est pas terminé"
+        pending: "le chiffre de janvier arrive avec la première clôture de février"
     closes: "Clôtures jusqu'au %{date}."
     answer: "Après un mois de janvier en hausse, le %{name} a monté de février à décembre dans %{up} des cas. Après un mois de janvier en baisse, dans %{down} des cas. Toutes années confondues : %{any}."
     record_table: "%{name} : ce qui a suivi le début de l'année"
@@ -44,5 +44,5 @@ fr:
     reading:
       title: "Bien lire ces tableaux"
       rest: "Janvier fait partie de l'année : un bon mois de janvier rend donc à lui seul une bonne année plus probable. C'est pourquoi les premiers tableaux ne comptent que la suite."
-      base: "De février à décembre, ces indices ont monté la plupart des années, quoi qu'ait fait janvier : comparez chaque chiffre à la ligne « toute année ». Les cas sont peu nombreux, et les années où le dicton s'est trompé figurent dans les tableaux ci-dessous. Il ne dit pas ce que fera cette année."
+      base: "De février à décembre, ces indices ont monté la plupart des années, quoi qu'ait fait janvier : comparez chaque chiffre à la ligne « toute année ». Les cas sont peu nombreux, et les années où le dicton s'est trompé figurent dans les tableaux ci-dessous. Ces chiffres ne disent pas ce que fera cette année."
       prices: "Les dividendes ne sont pas comptés. Le S&P 500 commence en 1953, car New York cotait aussi le samedi jusqu'en 1952 et ces séances manquent dans nos cours. Pour le CAC 40, il manque la première séance de 1995 et de 2012 : seul janvier est donc affiché."

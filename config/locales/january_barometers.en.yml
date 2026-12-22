@@ -16,7 +16,7 @@ en:
         pending: "the first five sessions are not over yet"
       january:
         known: "%{change} in January"
-        pending: "January is not over yet"
+        pending: "the figure for January comes with the first close of February"
     closes: "Closes up to %{date}."
     answer: "After a January that rose, the %{name} rose from February to December in %{up} of years. After a January that fell, in %{down}. Over all years: %{any}."
     record_table: "%{name}: what followed the start of the year"
@@ -44,5 +44,5 @@ en:
     reading:
       title: "How to read these tables"
       rest: "January is part of the year, so a good January makes a good year more likely by itself. That is why the first tables only count what came after."
-      base: "From February on, these indexes rose in most years, whatever January had done: compare each figure with the row for any year. These are few cases, and the years when the saying was wrong are in the tables below. It does not say what this year will do."
+      base: "From February on, these indexes rose in most years, whatever January had done: compare each figure with the row for any year. These are few cases, and the years when the saying was wrong are in the tables below. These figures do not say what this year will do."
       prices: "Dividends are not counted. The S&P 500 starts in 1953, because New York traded on Saturdays until 1952 and our prices lack those sessions. For the CAC 40, our prices lack the first session of 1995 and of 2012, so only January is shown."

@@ -5,6 +5,8 @@ module JanuaryBarometers
     # New York traded on Saturdays until 1952, and our prices lack those sessions.
     SP500_SINCE = 1953
     CAC40_SINCE = 1991
+    # The last day of January each sign can end on.
+    SIGN_ENDS = { first_sessions: Assets::JanuaryBarometerService::FIRST_SESSIONS_END, january: 31 }.freeze
 
     Index = Data.define(:name, :symbol, :signs, :result) do
       delegate :last_date, to: :result
@@ -12,6 +14,10 @@ module JanuaryBarometers
       def years = result.years.reverse
       def latest = result.years.last
       def record(sign) = result.public_send(sign)
+      def known_signs = signs.select { |sign| latest.public_send(sign) }
+
+      # A sign still missing after its last possible day lacks prices: it will never come.
+      def pending_sign = (signs - known_signs).find { |sign| last_date <= Date.new(latest.year, 1, SIGN_ENDS[sign]) }
       def answer? = [record(:january).up, record(:january).down].all? { |summary| summary.total.positive? }
     end
 
