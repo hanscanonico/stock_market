@@ -62,6 +62,12 @@ RSpec.describe Sitemaps::DocumentService do
     end
   end
 
+  it "lists each finished year of the best and worst stocks" do
+    create(:asset_sync_run, :completed, category: "stock", finished_at: Time.utc(2027, 1, 1, 4))
+
+    expect(xml).to include("<loc>#{site}/best-performing-stocks/2025</loc>", "<loc>#{site}/fr/best-performing-stocks/2026</loc>")
+  end
+
   it "lists the articles index in both languages" do
     cluster = { "en" => "#{site}/articles", "fr" => "#{site}/fr/articles", "x-default" => "#{site}/articles" }
 

@@ -26,8 +26,6 @@ module Assets
       us_stocks.where(current_price_date: date).where(current_price: MIN_PRICE..)
     end
 
-    private
-
     def us_stocks
       Asset.by_type(:stock).where(currency: "USD")
     end

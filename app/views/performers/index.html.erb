@@ -6,6 +6,9 @@
   <h1 class="text-2xl font-bold"><%= t("performers.title", year: @page.year) %></h1>
   <% if @page.session_date %>
     <p class="text-muted text-sm mt-1"><%= t("movers.session", date: l(@page.session_date, format: :session)) %></p>
+    <% @page.finished_years.each do |year| %>
+      <p class="mt-4"><%= link_to t("performers.year_page.link", year: year), performer_path(year) %></p>
+    <% end %>
 
     <% @page.periods.each do |period| %>
       <section class="mt-6" id="<%= period.key.to_s.dasherize %>">
