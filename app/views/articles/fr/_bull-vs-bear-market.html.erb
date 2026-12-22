@@ -2,8 +2,8 @@
   <p class="article-takeaways-title">À retenir</p>
   <ul>
     <li>Un marché baissier (bear market) est une baisse d'au moins 20 % depuis un record de clôture ; une correction, une baisse de 10 à 20 % ; un marché haussier (bull market), la hausse qui va du creux d'un marché baissier au sommet suivant.</li>
-    <li>D'après notre décompte sur les clôtures quotidiennes du S&amp;P 500, les sept marchés baissiers depuis 1973 ont duré en moyenne environ 15 mois du sommet au creux, pour une baisse moyenne d'environ 39 %.</li>
-    <li>Les six marchés haussiers achevés sur la même période ont duré environ 7 ans en moyenne et rapporté environ 260 % en moyenne : l'indice a passé bien plus de temps à monter qu'à baisser.</li>
+    <li>D'après notre décompte sur les clôtures quotidiennes du S&amp;P 500, les onze marchés baissiers depuis 1954 ont duré en moyenne environ 14 mois du sommet au creux, pour une baisse moyenne d'environ 35 %.</li>
+    <li>Les dix marchés haussiers achevés depuis 1957 ont duré environ 5,4 ans en moyenne et rapporté environ 184 % en moyenne : l'indice a passé bien plus de temps à monter qu'à baisser.</li>
     <li>Les marchés baissiers du bitcoin jouent dans une autre catégorie : environ 83 % en 2018 et environ 77 % en 2022, mesurés de la même façon.</li>
   </ul>
 </div>
@@ -28,17 +28,17 @@
 
 <h2>Correction ou marché baissier ?</h2>
 
-<p>Une <strong>correction</strong> est une baisse de 10 à 20 % depuis un record de clôture. Les corrections sont plus fréquentes et en général plus courtes. Avec la même méthode, le S&amp;P 500 a connu dix corrections parties d'un record entre 1973 et 2025 : en 1983-1984, 1989-1990, 1990, 1997, 1998, 1999, 2015-2016, début 2018, fin 2018 et 2025. Elles ont fait perdre environ 15 % en moyenne, et la correction médiane a mis environ sept mois à retrouver l'ancien sommet.</p>
+<p>Une <strong>correction</strong> est une baisse de 10 à 20 % depuis un record de clôture. Les corrections sont plus fréquentes et en général plus courtes. Avec la même méthode, le S&amp;P 500 a connu treize corrections parties d'un record entre 1954 et 2025 : en 1955, 1959-1960, 1967-1968, 1983-1984, 1989-1990, 1990, 1997, 1998, 1999, 2015-2016, début 2018, fin 2018 et 2025. Elles ont fait perdre environ 14 % en moyenne, et la correction médiane a mis environ sept mois à retrouver l'ancien sommet.</p>
 
-<p>Le tableau ci-dessous recense toutes les baisses d'au moins 10 % du S&amp;P 500 depuis un record de clôture depuis 1973, recalculées chaque jour à partir des clôtures quotidiennes : corrections et marchés baissiers côte à côte.</p>
+<p>Le tableau ci-dessous recense toutes les baisses d'au moins 10 % du S&amp;P 500 depuis un record de clôture depuis 1954, recalculées chaque jour à partir des clôtures quotidiennes : corrections et marchés baissiers côte à côte.</p>
 
-<%= article_drawdowns "^GSPC", since: "1973-01-01", threshold: 10 %>
+<%= article_drawdowns "^GSPC", since: "1954-09-22", threshold: 10 %>
 
 <p>Cette méthode laisse de côté les baisses parties d'un niveau inférieur à l'ancien record, comme la chute d'environ 19 % de 2011, alors que l'indice n'avait pas retrouvé son sommet de 2007. Compter depuis n'importe quel plus haut local ajouterait des épisodes ; compter depuis les records garde une liste cohérente. Pour l'autre méthode, voyez <%= link_to "chaque baisse de 20 % du S&P 500 et du CAC 40, et ce qui a suivi", bear_markets_path %>.</p>
 
 <h2>Combien de temps dure un marché baissier ?</h2>
 
-<p><strong>Méthode.</strong> Nous avons pris les clôtures quotidiennes de l'indice de prix du S&amp;P 500 à partir du record du 11 janvier 1973. Notre historique quotidien manque d'avril 1960 à décembre 1969 : le marché baissier de 1968-1970, dont le sommet tombe dans ce trou, ne peut donc pas être mesuré, et celui de 1973 est le premier, après ce trou, que nous pouvons dater du début à la fin. Un marché baissier va d'un record de clôture à la clôture la plus basse avant un nouveau record, et compte si ce plus bas est au moins 20 % sous le record. Les durées sont en temps calendaire, du sommet au creux ; la reprise est la première clôture au niveau de l'ancien record ou au-dessus.</p>
+<p><strong>Méthode.</strong> Nous avons pris les clôtures quotidiennes de l'indice de prix du S&amp;P 500 à partir du 22 septembre 1954, le jour où il a clôturé pour la première fois au-dessus de son record de 1929. Jusque-là, avec cette méthode, il était resté 25 ans dans un seul long marché baissier. Un marché baissier va d'un record de clôture à la clôture la plus basse avant un nouveau record, et compte si ce plus bas est au moins 20 % sous le record. Les durées sont en temps calendaire, du sommet au creux ; la reprise est la première clôture au niveau de l'ancien record ou au-dessus.</p>
 
 <div class="article-table-wrap">
   <table class="article-table">
@@ -52,6 +52,10 @@
       </tr>
     </thead>
     <tbody>
+      <tr><th scope="row">3 août 1956</th><td>22 oct. 1957</td><td>−21 %</td><td>15 mois</td><td>sept. 1958</td></tr>
+      <tr><th scope="row">12 déc. 1961</th><td>26 juin 1962</td><td>−28 %</td><td>6 mois</td><td>sept. 1963</td></tr>
+      <tr><th scope="row">9 févr. 1966</th><td>7 oct. 1966</td><td>−22 %</td><td>8 mois</td><td>mai 1967</td></tr>
+      <tr><th scope="row">29 nov. 1968</th><td>26 mai 1970</td><td>−36 %</td><td>18 mois</td><td>mars 1972</td></tr>
       <tr><th scope="row">11 janv. 1973</th><td>3 oct. 1974</td><td>−48 %</td><td>21 mois</td><td>juil. 1980</td></tr>
       <tr><th scope="row">28 nov. 1980</th><td>12 août 1982</td><td>−27 %</td><td>20 mois</td><td>nov. 1982</td></tr>
       <tr><th scope="row">25 août 1987</th><td>4 déc. 1987</td><td>−34 %</td><td>3 mois</td><td>juil. 1989</td></tr>
@@ -63,7 +67,7 @@
   </table>
 </div>
 
-<p><strong>Résultats.</strong> Sept marchés baissiers en 53 ans environ, soit à peu près un tous les sept à huit ans. La baisse moyenne a été d'environ 39 % (médiane 34 %), et la chute du sommet au creux a duré environ 15 mois en moyenne (médiane 17). C'est surtout l'amplitude qui compte : de 33 jours en 2020 à deux ans et demi en 2000-2002, et d'environ 25 % à environ 57 % de baisse. Le retour au sommet a pris de six mois (2020) à sept ans et demi (1973).</p>
+<p><strong>Résultats.</strong> Onze marchés baissiers en 72 ans environ, soit à peu près un tous les six à sept ans. La baisse moyenne a été d'environ 35 % (médiane 34 %), et la chute du sommet au creux a duré environ 14 mois en moyenne (médiane 15). C'est surtout l'amplitude qui compte : de 33 jours en 2020 à deux ans et demi en 2000-2002, et d'environ 21 % à environ 57 % de baisse. Le retour au sommet a pris de six mois (2020) à sept ans et demi (1973).</p>
 
 <p>Pour l'histoire de chacun de ces épisodes, lisez <%= link_to_article "stock-market-crashes-history" %>.</p>
 
@@ -82,6 +86,10 @@
       </tr>
     </thead>
     <tbody>
+      <tr><th scope="row">22 oct. 1957</th><td>12 déc. 1961</td><td>+86 %</td><td>4,1 ans</td></tr>
+      <tr><th scope="row">26 juin 1962</th><td>9 févr. 1966</td><td>+80 %</td><td>3,6 ans</td></tr>
+      <tr><th scope="row">7 oct. 1966</th><td>29 nov. 1968</td><td>+48 %</td><td>2,1 ans</td></tr>
+      <tr><th scope="row">26 mai 1970</th><td>11 janv. 1973</td><td>+74 %</td><td>2,6 ans</td></tr>
       <tr><th scope="row">3 oct. 1974</th><td>28 nov. 1980</td><td>+126 %</td><td>6,2 ans</td></tr>
       <tr><th scope="row">12 août 1982</th><td>25 août 1987</td><td>+229 %</td><td>5,0 ans</td></tr>
       <tr><th scope="row">4 déc. 1987</th><td>24 mars 2000</td><td>+582 %</td><td>12,3 ans</td></tr>
@@ -93,7 +101,7 @@
   </table>
 </div>
 
-<p><strong>Résultats.</strong> Les six marchés haussiers achevés ont duré environ 6,9 ans en moyenne (médiane environ 5,6) et rapporté environ 260 % en moyenne (médiane environ 180 %), hors dividendes. En rapprochant les deux tableaux, l'asymétrie saute aux yeux : depuis 1973, le S&amp;P 500 a passé l'essentiel de son temps en marché haussier, et les gains de ces phases ont largement dépassé les pertes des marchés baissiers.</p>
+<p><strong>Résultats.</strong> Les dix marchés haussiers achevés ont duré environ 5,4 ans en moyenne (médiane environ 4,6) et rapporté environ 184 % en moyenne (médiane environ 108 %), hors dividendes. En rapprochant les deux tableaux, l'asymétrie saute aux yeux : depuis 1957, le S&amp;P 500 a passé l'essentiel de son temps en marché haussier, et les gains de ces phases ont largement dépassé les pertes des marchés baissiers.</p>
 
 <p>Les marchés haussiers ne sont pas pour autant rectilignes. Le plus long, de 1987 à 2000, a traversé les baisses de près de 20 % de 1990 et de 1998. Celui qui a commencé en octobre 2022 a encaissé une baisse d'environ 19 % début 2025 sans franchir le seuil.</p>
 
@@ -102,7 +110,7 @@
 <p>Les marchés haussiers et baissiers ci-dessus sont <strong>cycliques</strong> : ils durent des mois ou des années et suivent souvent le cycle économique. On parle aussi de tendances <strong>séculaires</strong>, de longues périodes, souvent une décennie ou plus, durant lesquelles le marché progresse peu ou beaucoup dans l'ensemble.</p>
 
 <ul>
-  <li>De la fin des années 1960 à 1982, on parle souvent de marché baissier séculaire. Dans nos données, le S&amp;P 500 clôturait vers 102 points en août 1982, à peine 10 % au-dessus de son niveau de début janvier 1970, et l'inflation avait mangé bien davantage.</li>
+  <li>De la fin des années 1960 à 1982, on parle souvent de marché baissier séculaire. Dans nos données, le S&amp;P 500 clôturait vers 102 points en août 1982, environ 5 % sous son record de novembre 1968, sans même compter près de quatorze ans d'inflation.</li>
   <li>De 1982 à 2000, un marché haussier séculaire, qui inclut le plus long cycle haussier du tableau, de décembre 1987 à mars 2000.</li>
   <li>De 2000 à 2013, une longue stagnation en prix : le S&amp;P 500 n'a durablement dépassé son record de mars 2000 qu'en 2013, après deux marchés baissiers.</li>
 </ul>
@@ -147,10 +155,10 @@
 <p>À partir d'une clôture au moins 20 % sous le dernier record de clôture. Une baisse de 10 à 20 % est une correction.</p>
 
 <h3>Combien de temps dure un marché baissier en moyenne ?</h3>
-<p>Pour les sept marchés baissiers du S&amp;P 500 depuis 1973, environ 15 mois en moyenne du sommet au creux, d'environ un mois (2020) à environ 31 mois (2000-2002).</p>
+<p>Pour les onze marchés baissiers du S&amp;P 500 depuis 1954, environ 14 mois en moyenne du sommet au creux, d'environ un mois (2020) à environ 31 mois (2000-2002).</p>
 
 <h3>Combien de temps dure un marché haussier en moyenne ?</h3>
-<p>Les six marchés haussiers achevés du S&amp;P 500 depuis 1974 ont duré environ 7 ans en moyenne, de 1,8 an (2020-2022) à 12,3 ans (1987-2000).</p>
+<p>Les dix marchés haussiers achevés du S&amp;P 500 depuis 1957 ont duré environ 5,4 ans en moyenne, de 1,8 an (2020-2022) à 12,3 ans (1987-2000).</p>
 
 <h3>Sommes-nous en marché haussier ou baissier ?</h3>
 <p>Regardez l'écart entre l'indice et son dernier record de clôture : 20 % ou plus en dessous signifie un marché baissier selon la définition usuelle. Le tableau dynamique ci-dessus indique si une baisse est en cours, et la <%= link_to_instrument "^GSPC", "page du S&P 500" %> donne la dernière clôture.</p>
