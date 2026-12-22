@@ -16,4 +16,4 @@ pin "tom-select" # @2.7.0
 pin "chart.js" # @4.6.3
 pin "chartjs-plugin-zoom" # @3.0.2
 pin "@sentry/browser", to: "https://cdn.jsdelivr.net/npm/@sentry/browser@8.55.2/+esm"
-pin "posthog-js", to: "https://cdn.jsdelivr.net/npm/posthog-js@1/+esm"
+pin "posthog-js", to: "https://cdn.jsdelivr.net/npm/posthog-js@1/+esm", preload: false # only after consent
