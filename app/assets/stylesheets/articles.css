@@ -537,6 +537,11 @@
     font-size: var(--font-size-base);
   }
 
+  .article-cta .btn {
+    white-space: normal;
+    line-height: var(--line-height-snug);
+  }
+
   .article-table th,
   .article-table td {
     padding: var(--space-2);
