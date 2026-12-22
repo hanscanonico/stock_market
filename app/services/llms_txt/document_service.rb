@@ -18,6 +18,7 @@ module LlmsTxt
       "/holding-periods" => "holding_periods.llms_txt",
       "/monthly-investing-day" => "purchase_days.llms_txt",
       "/bear-markets" => "bear_markets.llms_txt",
+      "/stock-market-corrections" => "corrections.llms_txt",
       "/intra-year-declines" => "yearly_falls.llms_txt",
       "/record-highs" => "record_highs.llms_txt",
       "/best-and-worst-days" => "extremes.llms_txt",

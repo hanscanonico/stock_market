@@ -1,0 +1,25 @@
+<% set_seo(title: t("corrections.seo.title"), description: t("corrections.seo.description"), canonical: corrections_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1 class="text-2xl font-bold"><%= t("corrections.title") %></h1>
+  <p class="mt-4"><%= t("corrections.intro") %></p>
+  <% if @page.indexes.any? %>
+    <%= render partial: "index", collection: @page.indexes, as: :index %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("corrections.reading.title") %></h2>
+    <p class="mt-2"><%= t("corrections.reading.definition") %></p>
+    <p class="mt-2"><%= t("corrections.reading.guide_html", guide: link_to_article("bull-vs-bear-market", t("corrections.reading.guide"))) %></p>
+    <p class="mt-2"><%= t("corrections.reading.next") %></p>
+    <p class="mt-2"><%= t("corrections.reading.closes") %></p>
+    <p class="mt-2"><%= t("bear_markets.reading.sp500") %></p>
+    <p class="mt-2"><%= t("extremes.reading.cac40") %></p>
+    <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("bear_markets.nav"), bear_markets_path %></li>
+      <li class="mt-1"><%= link_to t("yearly_falls.nav"), yearly_falls_path %></li>
+      <li class="mt-1"><%= link_to t("record_highs.nav"), record_highs_path %></li>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

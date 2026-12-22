@@ -1,0 +1,37 @@
+fr:
+  corrections:
+    nav: "Corrections"
+    seo:
+      title: "Corrections du CAC 40 : chaque baisse de 10 % depuis 1990"
+      description: "Chaque baisse de 10 % ou plus du CAC 40 depuis 1990 et du S&P 500 depuis 1950 : son ampleur, combien ont atteint 20 %, et le temps pour revenir au sommet."
+    llms_txt:
+      title: "Corrections du CAC 40 et du S&P 500"
+      description: "Chaque baisse de 10 % ou plus depuis un sommet : ses dates, sa clôture la plus basse, combien ont atteint 20 %, le temps mis pour revenir au sommet, et si une baisse est en cours."
+    title: "Corrections boursières : chaque baisse de 10 %, et le temps pour remonter"
+    intro: "Chaque fois que le CAC 40 ou le S&P 500 a clôturé 10 % sous un sommet : jusqu'où il est descendu, combien de fois la baisse a atteint 20 %, et combien de temps il a mis à remonter. Tout est recalculé après chaque séance."
+    state:
+      under_way_html: "<strong>La dernière baisse de 10 % n'est pas terminée.</strong> Le %{entered}, l'indice a clôturé pour la première fois 10 % ou plus sous son sommet du %{high}. Sa clôture la plus basse, le %{low}, était à %{depth} de ce sommet. Le %{date}, il en était à %{below}. La baisse sera terminée quand l'indice sera revenu à ce sommet, ou 20 % au-dessus de sa clôture la plus basse."
+      over_html: "<strong>Aucune baisse de 10 % n'est en cours.</strong> Le %{date}, l'indice était à %{below} de sa plus haute clôture depuis la dernière."
+      at_high_html: "<strong>Aucune baisse de 10 % n'est en cours.</strong> Le %{date}, l'indice était à sa plus haute clôture depuis la dernière."
+    count: "Depuis %{year}, l'indice a baissé %{count} fois de 10 % ou plus, soit environ une fois tous les %{interval}. Sur les %{finished} baisses terminées, %{reached} ont atteint 20 %."
+    recovery: "En comptant depuis le sommet, la moitié des baisses arrêtées avant 20 % étaient effacées en %{shorter} environ, et la moitié de celles qui ont atteint 20 % en %{longer} environ."
+    year_after: "Un an après la première clôture 10 % sous le sommet, l'indice était plus haut dans %{rises} cas sur %{total}. Un an après n'importe quel jour, il l'était dans %{usual} des cas."
+    table: "%{name} : chaque baisse de 10 %"
+    columns:
+      entered: "−10 % le"
+      low: "Plus bas"
+      back: "Retour au sommet"
+    high: "sommet : %{date}"
+    not_yet: "Pas encore"
+    months:
+      zero: "Moins d'un mois"
+      one: "1 mois"
+      other: "%{count} mois"
+    years: "%{years} ans"
+    reading:
+      title: "Bien lire ces tableaux"
+      definition: "Une baisse compte à partir du jour où l'indice clôture au moins 10 % sous sa plus haute clôture depuis la fin de la précédente. Elle est terminée quand l'indice clôture au moins 20 % au-dessus de son plus bas, ou revient à son sommet. La page des marchés baissiers applique la même règle à partir de 20 %."
+      guide_html: "%{guide} ne compte qu'à partir des records de clôture et recense donc moins de baisses. En 2011, par exemple, le S&P 500 a perdu 19 % alors qu'il était encore sous son record de 2007 : cette page compte cette baisse, le guide non."
+      guide: "Notre guide des marchés haussiers et baissiers"
+      next: "Le jour où un indice clôture en baisse de 10 %, personne ne sait s'il va s'arrêter là. Ces chiffres décrivent le passé, pas les chances de la prochaine baisse."
+      closes: "Seules les clôtures comptent : un cours plus bas en cours de séance n'est pas retenu, et les dividendes sont laissés de côté. Le temps pour remonter va du sommet à la première clôture au moins aussi haute."

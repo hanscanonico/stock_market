@@ -6,10 +6,10 @@ module Assets
     include Callable
     include ArticleDataQueries
     include ClosesAhead
+    include FallsFromHighs
 
     MONTHS_AFTER = [6, 12, 36].freeze
     ENTRY = 0.8
-    EXIT = 1.2
 
     BearMarket = Data.define(:entered_on, :low_on, :depth, :over, :changes)
     Horizon = Data.define(:rises, :total, :usual_rise_share)
@@ -30,41 +30,17 @@ module Assets
 
     def compute(asset)
       @dates, @closes = closes_since_last_hole(asset, from: @since).transpose
-      found = @dates ? bear_markets : []
+      found = @dates ? falls(to: ENTRY).map { |fall| bear_market(fall) } : []
       return if found.empty?
 
       Result.new(first_date: @dates.first, last_date: @dates.last, bear_markets: found,
                  horizons: MONTHS_AFTER.index_with { |months| horizon(found, months) })
     end
 
-    def bear_markets
-      found = []
-      start = 0
-      while (entry = fall_after(start))
-        over = rise_after(entry)
-        found << bear_market(start, entry, over)
-        break unless over
-
-        start = over
-      end
-      found
-    end
-
-    def fall_after(start)
-      highest = 0
-      (start...@closes.size).find { |index| @closes[index] <= (highest = [highest, @closes[index]].max) * ENTRY }
-    end
-
-    def rise_after(entry)
-      lowest = @closes[entry]
-      (entry...@closes.size).find { |index| @closes[index] >= (lowest = [lowest, @closes[index]].min) * EXIT }
-    end
-
-    def bear_market(start, entry, over)
-      low = (entry..(over || (@closes.size - 1))).min_by { |index| @closes[index] }
-      high = (start..entry).max_by { |index| @closes[index] }
-      BearMarket.new(entered_on: @dates[entry], low_on: @dates[low], depth: change(high, low), over: over.present?,
-                     changes: MONTHS_AFTER.index_with { |months| change_after(entry, months) })
+    def bear_market(fall)
+      BearMarket.new(entered_on: @dates[fall.entry], low_on: @dates[fall.low], depth: change(fall.high, fall.low),
+                     over: fall.over.present?,
+                     changes: MONTHS_AFTER.index_with { |months| change_after(fall.entry, months) })
     end
 
     def horizon(found, months)

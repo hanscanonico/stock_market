@@ -85,6 +85,7 @@ module Sitemaps
         "/holding-periods" => [HoldingPeriods::IndexPage, "monthly"],
         "/monthly-investing-day" => [PurchaseDays::IndexPage, "monthly"],
         "/bear-markets" => [BearMarkets::IndexPage, "daily"],
+        "/stock-market-corrections" => [Corrections::IndexPage, "daily"],
         "/intra-year-declines" => [YearlyFalls::IndexPage, "daily"],
         "/record-highs" => [RecordHighs::IndexPage, "daily"],
         "/best-and-worst-days" => [Extremes::IndexPage, "daily"],
