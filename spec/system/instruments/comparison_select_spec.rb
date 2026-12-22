@@ -64,6 +64,77 @@ RSpec.describe "Instrument comparison select", :js do
     expect(page).to have_css(".ts-control .item", text: "Microsoft Corp.")
   end
 
+  context "with prices that can be shown in euros and pounds too" do
+    before do
+      %w[EUR GBP].each do |base|
+        pair = create(:foreign_exchange, base_currency: base, quote_currency: "USD")
+        seed_asset_values(pair, (1..3).map { |days| days.days.ago.to_date }) { { close: 2.0 } }
+      end
+    end
+
+    def choose_and_clear_a_comparison
+      open_select
+      find(".ts-dropdown .option", text: "Microsoft Corp.").click
+      expect(page).to have_select("Display in:", selected: "— (native currencies)")
+
+      open_select
+      find(".ts-dropdown .option", text: "None").click
+    end
+
+    it "goes back to the instrument's own currency once the comparison is cleared" do
+      visit instrument_path(symbol: stock.symbol)
+      choose_and_clear_a_comparison
+
+      expect(page).to have_select("Display in:", options: ["€ EUR", "£ GBP", "$ USD"], selected: "$ USD")
+    end
+
+    it "goes back to the currency the page is shown in" do
+      visit instrument_path(symbol: stock.symbol, display_currency: "GBP")
+      choose_and_clear_a_comparison
+
+      expect(page).to have_select("Display in:", options: ["€ EUR", "£ GBP", "$ USD"], selected: "£ GBP")
+    end
+
+    def clear_an_applied_comparison(**params)
+      visit instrument_path(symbol: stock.symbol, compare_with: microsoft.symbol, **params)
+      focus_select
+      find(".ts-dropdown .option", text: "None").click
+    end
+
+    it "goes back to the instrument's own currency once an applied comparison is cleared" do
+      clear_an_applied_comparison
+
+      expect(page).to have_select("Display in:", options: ["€ EUR", "£ GBP", "$ USD"], selected: "$ USD")
+    end
+
+    it "stays in the currency of an applied comparison once it is cleared" do
+      clear_an_applied_comparison(comparison_mode: "1", display_currency: "GBP")
+
+      expect(page).to have_select("Display in:", options: ["€ EUR", "£ GBP", "$ USD"], selected: "£ GBP")
+    end
+  end
+
+  context "with an applied comparison that shares only other currencies with the instrument" do
+    before do
+      microsoft.update!(currency: "EUR")
+      %w[CHF GBP].product(%w[USD EUR]).each do |quote, base|
+        pair = create(:foreign_exchange, base_currency: base, quote_currency: quote)
+        seed_asset_values(pair, (1..3).map { |days| days.days.ago.to_date }) { { close: 2.0 } }
+      end
+    end
+
+    it "shows the instrument in its own currency again once the comparison is cleared", :aggregate_failures do
+      visit instrument_path(symbol: stock.symbol, compare_with: microsoft.symbol)
+      expect(page).to have_select("Display in:", options: ["— (native currencies)", "Fr CHF", "£ GBP"])
+
+      focus_select
+      find(".ts-dropdown .option", text: "None").click
+      click_button "Apply"
+
+      expect(page).to have_select("Display in:", selected: "$ USD")
+    end
+  end
+
   it "keeps the active comparison selected once the list has loaded", :aggregate_failures do
     visit instrument_path(symbol: stock.symbol, compare_with: microsoft.symbol)
 

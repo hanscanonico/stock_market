@@ -2,7 +2,8 @@
   <div class="filter-section flex flex-col gap-5">
     <div data-controller="asset-category-filter"
          data-asset-category-filter-options-url-value="<%= asset_options_instruments_path(exclude: @show.asset.symbol) %>"
-         data-asset-category-filter-native-currencies-label-value="<%= t("assets.show.date_filter.native_currencies") %>">
+         data-asset-category-filter-native-currencies-label-value="<%= t("assets.show.date_filter.native_currencies") %>"
+         data-asset-category-filter-currency-value="<%= @show.price_currency %>">
       <%= render "shared/category_filter_pills" %>
       <div class="date-inputs flex items-end flex-wrap gap-6">
       <%= date_input_field form: f, field_name: :start_date, label_text: t("assets.show.date_filter.start_date"), value: @show.start_date %>
