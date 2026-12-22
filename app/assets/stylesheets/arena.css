@@ -285,6 +285,13 @@
   }
 }
 
+@media (max-width: 480px) {
+  .arena-purchases .assets-table th,
+  .arena-purchases .assets-table td {
+    padding-inline: var(--space-2);
+  }
+}
+
 .arena-singles tbody th,
 .arena-singles thead th:first-child {
   position: sticky;

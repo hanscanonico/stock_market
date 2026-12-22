@@ -106,6 +106,20 @@ module ArenaHelper
     sentences.join(" ")
   end
 
+  def arena_purchases_summary(page)
+    record = page.purchases
+    sentences = [t("arena.claude.purchases.count", date: l(record.since, format: :session), count: record.bought),
+                 t("arena.claude.purchases.beaten", count: record.measured, beat: record.beat,
+                                                    share: arena_share(record.beat_pct)),
+                 t("arena.claude.purchases.average", change: arena_pct(record.change),
+                                                     benchmark: arena_pct(record.benchmark))]
+    random = page.random_purchases.beat_pct
+    sentences << t("arena.claude.purchases.random", share: arena_share(random)) if random
+    sentences.join(" ")
+  end
+
+  def arena_share(value) = number_to_percentage(value, precision: 0)
+
   def arena_horizon_links(agents)
     safe_join(agents.map do |agent|
       link_to t("arena.horizons.#{agent.horizon}"), alpha_arena_agent_path(agent.slug), class: "nowrap"

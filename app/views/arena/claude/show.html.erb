@@ -47,6 +47,41 @@
     </section>
   <% end %>
 
+  <% if @page.purchases.measured.positive? %>
+    <section id="purchases" class="mb-6">
+      <h2 class="text-lg font-semibold mb-1"><%= t("arena.claude.purchases.title") %></h2>
+      <p class="mb-3"><%= arena_purchases_summary(@page) %></p>
+      <div class="assets-table-container arena-purchases">
+        <table class="assets-table arena-singles">
+          <thead>
+            <tr>
+              <th><%= t("arena.claude.purchases.instrument") %></th>
+              <th class="text-right"><%= t("arena.claude.purchases.bought") %></th>
+              <th class="text-right"><%= t("arena.claude.purchases.change") %></th>
+              <th class="text-right"><%= t("arena.claude.purchases.benchmark") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @page.favourites.each do |asset, row| %>
+              <tr>
+                <th scope="row">
+                  <%= link_to asset.symbol, instrument_path(symbol: asset.symbol), class: "font-mono" %>
+                  <span class="arena-horizon-links"><%= asset.processed_name %></span>
+                </th>
+                <td class="font-mono text-right nowrap"><%= row.bought %></td>
+                <td class="font-mono text-right nowrap <%= arena_return_class(row.change) %>"><%= arena_pct(row.change) %></td>
+                <td class="font-mono text-right nowrap"><%= arena_pct(row.benchmark) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+      <div class="arena-notes text-xs text-muted mt-4">
+        <p><%= t("arena.claude.purchases.note") %></p>
+      </div>
+    </section>
+  <% end %>
+
   <% if @page.deciders.any? %>
     <section id="decisions" class="mb-6">
       <h2 class="text-lg font-semibold mb-1"><%= t("arena.claude.decisions.title") %></h2>

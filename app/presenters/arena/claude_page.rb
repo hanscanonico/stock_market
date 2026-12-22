@@ -6,6 +6,7 @@ module Arena
     BASELINE = "random_monkey"
     HORIZON = LeaderboardPage::DEFAULT_HORIZON
     NEWEST = ->(scope, **) { [nil, scope.limit(1).to_a] }
+    FAVOURITES = 10
 
     # +agents+ are the ones still playing; the rounds of a retired one stay in the record.
     Tally = Data.define(:strategy_key, :agents, :rounds) do
@@ -43,8 +44,24 @@ module Arena
     def chart
       return @chart if defined?(@chart)
 
-      on = Asset.newest_price_date
-      @chart = on && AiChart.build(horizon: HORIZON, on: on)
+      @chart = priced_on && AiChart.build(horizon: HORIZON, on: priced_on)
+    end
+
+    def purchases
+      @purchases ||= purchases_of(StrategyRegistry.claude_keys)
+    end
+
+    def random_purchases
+      @random_purchases ||= purchases_of([BASELINE])
+    end
+
+    # The assets bought most often, as [asset, row] pairs.
+    def favourites
+      @favourites ||= begin
+        rows = purchases.rows.first(FAVOURITES)
+        assets = Asset.where(id: rows.map(&:asset_id)).index_by(&:id)
+        rows.map { |row| [assets.fetch(row.asset_id), row] }
+      end
     end
 
     # A page per model that has decided something, holding only its newest decision.
@@ -65,6 +82,15 @@ module Arena
     def tally(key)
       Tally.new(strategy_key: key, agents: agents.select { |agent| agent.active? && agent.strategy_key == key },
                 rounds: rounds_of(key))
+    end
+
+    def purchases_of(keys)
+      ids = agents.select { |agent| keys.include?(agent.strategy_key) }.map(&:id)
+      PurchaseRecord.new(PurchaseOutcomesService.call(agent_ids: ids, on: priced_on))
+    end
+
+    def priced_on
+      @priced_on ||= Asset.newest_price_date
     end
 
     def agents

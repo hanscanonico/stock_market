@@ -20,6 +20,21 @@ en:
         average_gap: "Average gap"
         note: "The gap is an agent's return after trading costs minus the S&P 500's over the same days, held through SPY with dividends. Only rounds that an agent played from their first day count. Rounds of different lengths overlap, so they aren't independent results. Telling skill from luck takes years."
       chart: "One-week rounds, one after another"
+      purchases:
+        title: "What Claude buys most"
+        count:
+          one: "Since %{date}, the Claude models have made %{count} purchase."
+          other: "Since %{date}, the Claude models have made %{count} purchases."
+        beaten:
+          one: "%{count} has a later closing price to judge it by, and %{beat} did better than the S&P 500 over the same days (%{share})."
+          other: "%{count} have a later closing price to judge them by, and %{beat} of those did better than the S&P 500 over the same days (%{share})."
+        average: "The average change was %{change}, against %{benchmark} for the S&P 500."
+        random: "For the agent that picks at random, %{share} did better."
+        instrument: "Instrument"
+        bought: "Times bought"
+        change: "Average change"
+        benchmark: "S&P 500, same days"
+        note: "Each change runs from the close on the day of the purchase to the close on the day of the sale, at the end of the round or at the latest session. It includes dividends, leaves out trading costs and is in the instrument's own currency. The models often buy the same instrument on the same day, so these aren't independent results. Past changes don't say what a price will do next."
       decisions:
         title: "What each model decided last"
         lead: "From the one-week rounds. An agent's own page has every decision and every trade."

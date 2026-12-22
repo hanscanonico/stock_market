@@ -40,6 +40,53 @@ RSpec.describe "Arena Claude page" do
     end
   end
 
+  context "with purchases" do
+    let(:stock) { create(:stock, symbol: "PANW") }
+
+    before do
+      close(create(:etf, symbol: "SPY"), 0 => 100, 2 => 101)
+      close(stock, 0 => 50, 2 => 55)
+      [opus, monkey].each { |agent| buy(agent, stock) }
+    end
+
+    def close(asset, closes)
+      closes.each { |day, price| create(:stock_value, asset: asset, date: Date.new(2026, 11, 2) + day, base_price: price) }
+      asset.update!(current_price_date: Date.new(2026, 11, 4))
+    end
+
+    def buy(agent, asset)
+      round = create(:arena_round, agent: agent, horizon: "week", started_on: Date.new(2026, 11, 2),
+                                   ends_on: Date.new(2026, 11, 8))
+      create(:arena_position, round: round, asset: asset, entry_date: Date.new(2026, 11, 2))
+    end
+
+    def section = html.at("#purchases")
+
+    it "lists what Claude bought most and how it did against the S&P 500", :aggregate_failures do
+      get "/alpha-arena/claude"
+
+      expect(section.at("p").text).to eq(
+        "Since Nov 2, 2026, the Claude models have made 1 purchase. 1 has a later closing price to judge it by, and " \
+        "1 did better than the S&P 500 over the same days (100%). The average change was +10.00%, against +1.00% " \
+        "for the S&P 500. For the agent that picks at random, 100% did better."
+      )
+      expect(section.css("tbody tr").map { |row| row.css("td").map(&:text) }).to eq([["1", "+10.00%", "+1.00%"]])
+      expect(section.at("tbody th a")["href"]).to eq("/instruments/PANW")
+    end
+
+    it "says it in French" do
+      get "/fr/alpha-arena/claude"
+
+      expect(section.at("p").text).to start_with("Depuis le 2 novembre 2026, les modèles Claude ont fait 1 achat.")
+    end
+  end
+
+  it "leaves the purchases out until one has a later close" do
+    get "/alpha-arena/claude"
+
+    expect(html.at("#purchases")).to be_nil
+  end
+
   it "stays out of search until a round has finished" do
     get "/alpha-arena/claude"
 
