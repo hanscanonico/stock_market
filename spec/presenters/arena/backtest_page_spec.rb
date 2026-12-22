@@ -148,6 +148,13 @@ RSpec.describe Arena::BacktestPage do
       expect(page_for(backtest, viewer: owner).enter_arena_params).to include(public: "0", frictionless: "1")
     end
 
+    it "hands a free owner's round-based run to a private agent form, as only Pro publishes" do
+      free = create(:user)
+      backtest.update!(user: free, horizon: "two_weeks")
+
+      expect(page_for(backtest, viewer: free).enter_arena_params).to include(public: "0", horizon: "two_weeks")
+    end
+
     it "offers nothing to another viewer" do
       expect(page_for(backtest, viewer: create(:user, :pro)).enter_arena_params).to be_nil
     end

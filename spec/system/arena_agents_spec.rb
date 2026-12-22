@@ -101,6 +101,55 @@ RSpec.describe "Alpha Arena — user agents" do
     end
   end
 
+  describe "running a backtest live" do
+    before { driven_by(:rack_test) }
+
+    def run_live(user)
+      login_as(user, scope: :user)
+      visit arena_backtest_path(create(:arena_backtest, :succeeded, user: user, horizon: "two_weeks").token)
+      click_link I18n.t("arena.backtests.show.enter_arena")
+      fill_in I18n.t("arena.agents.form.name"), with: "Fortnight Rider"
+    end
+
+    it "opens a public agent on the backtest's round length for Pro" do
+      run_live(pro)
+
+      expect(page).to have_checked_field(I18n.t("arena.agents.form.public"))
+      expect(page).to have_select(I18n.t("arena.agents.form.horizon"), selected: I18n.t("arena.horizons.two_weeks"))
+      click_button I18n.t("arena.agents.form.submit")
+
+      expect(pro.arena_agents.sole).to have_attributes(public?: true, horizon: "two_weeks")
+    end
+
+    it "opens the private agent a free user will get" do
+      run_live(free)
+
+      expect(page).to have_checked_field(I18n.t("arena.agents.form.private"))
+      expect(page).to have_no_select(I18n.t("arena.agents.form.horizon"))
+      click_button I18n.t("arena.agents.form.submit")
+
+      expect(free.arena_agents.sole).to have_attributes(public?: false, horizon: "continuous")
+    end
+
+    it "keeps a free user's form private, whatever a link asks" do
+      login_as(free, scope: :user)
+      visit new_arena_agent_path(public: "1", horizon: "month")
+
+      expect(page).to have_checked_field(I18n.t("arena.agents.form.private"))
+      expect(page).to have_no_select(I18n.t("arena.agents.form.horizon"))
+    end
+
+    it "keeps a linked round length through a failed save" do
+      login_as(pro, scope: :user)
+      visit new_arena_agent_path(public: "1", horizon: "two_months")
+      fill_in I18n.t("arena.agents.form.name"), with: " "
+      click_button I18n.t("arena.agents.form.submit")
+
+      expect(page).to have_checked_field(I18n.t("arena.agents.form.public"))
+      expect(page).to have_select(I18n.t("arena.agents.form.horizon"), selected: I18n.t("arena.horizons.two_months"))
+    end
+  end
+
   it "keeps the public leaderboard for Pro" do
     driven_by(:rack_test)
     login_as(free, scope: :user)

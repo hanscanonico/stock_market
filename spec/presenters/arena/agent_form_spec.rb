@@ -81,10 +81,35 @@ RSpec.describe Arena::AgentForm do
     end
   end
 
+  describe "#selected_horizon" do
+    it "opens on a linked round length" do
+      expect(described_class.build(params: { horizon: "month" }).selected_horizon).to eq("month")
+    end
+
+    it "keeps a failed agent's submitted round length, or its own" do
+      agent = build(:arena_agent, :private_agent)
+
+      expect(described_class.build(agent: agent, params: { horizon: "two_months" }).selected_horizon).to eq("two_months")
+      expect(described_class.build(agent: agent, params: {}).selected_horizon).to eq("continuous")
+    end
+
+    it "ignores a round length that is not one" do
+      agent = build(:arena_agent, horizon: "year")
+
+      [nil, "continuous", "fortnight", ["month"], { "a" => "month" }].each do |junk|
+        expect(described_class.build(agent: agent, params: { horizon: junk }).selected_horizon).to eq("year")
+      end
+    end
+  end
+
   describe "#public_selected?" do
-    it "casts the submitted param" do
-      expect(described_class.build(params: { public: "1" }).public_selected?).to be true
-      expect(described_class.build(params: {})).not_to be_public_selected
+    it "casts the submitted param for someone who may publish" do
+      expect(described_class.build(params: { public: "1" }, can_publish: true).public_selected?).to be true
+      expect(described_class.build(params: {}, can_publish: true)).not_to be_public_selected
+    end
+
+    it "stays private for someone who may not publish, whatever the link asks" do
+      expect(described_class.build(params: { public: "1" })).not_to be_public_selected
     end
   end
 

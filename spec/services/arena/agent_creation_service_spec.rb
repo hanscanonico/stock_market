@@ -18,6 +18,13 @@ RSpec.describe Arena::AgentCreationService do
     expect(agent.config["top_n"]).to eq(3)
   end
 
+  it "creates a private agent for a form sent without a visibility" do
+    agent = described_class.call(user: user, params: { name: "My Bot", strategy_key: "momentum_5d", horizon: "week" })
+
+    expect(agent).to be_persisted
+    expect(agent).to have_attributes(public?: false, horizon: "continuous")
+  end
+
   it "creates a public agent with the chosen horizon" do
     agent = described_class.call(
       user: user,
