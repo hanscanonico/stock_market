@@ -103,6 +103,14 @@ RSpec.describe DailyAssetUpdateJob do
             described_class.perform_now(locale: "en", category: category, only_synced: only_synced)
           end.to have_enqueued_job(AssetSyncJob).with("AAPL", "Apple Inc.", "stock", "en", run_id: kind_of(Integer), history: :reread)
         end
+
+        it "leaves out an asset that is no longer tracked" do
+          create(:stock, symbol: "RETIRED", last_synced_at: 3.months.ago)
+
+          described_class.perform_now(category: category, only_synced: only_synced)
+
+          expect(enqueued_jobs.select { |job| job["job_class"] == "AssetSyncJob" }.map { |job| job["arguments"].first }).to eq(["AAPL"])
+        end
       end
 
       context "with a category filter" do
@@ -154,7 +162,7 @@ RSpec.describe DailyAssetUpdateJob do
         let(:only_synced) { true }
 
         before do
-          allow(Asset).to receive(:where).and_raise(StandardError, "DB unavailable")
+          allow(Asset).to receive(:tracked).and_raise(StandardError, "DB unavailable")
         end
 
         it "resets the bulk_update_synced_button so it is not stuck disabled" do

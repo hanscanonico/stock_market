@@ -30,7 +30,7 @@ class DailyAssetUpdateJob < ApplicationJob
 
   def collect_items(category, only_synced)
     if only_synced
-      scope = Asset.where.not(last_synced_at: nil)
+      scope = Asset.tracked.where.not(last_synced_at: nil)
       scope = scope.by_type(category) if category.present?
       scope.to_a
     else
