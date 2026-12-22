@@ -8,11 +8,9 @@ module Indicators
 
     Match = Data.define(:symbol, :name, :value)
     Result = Data.define(:session_date, :matches)
-    # Part of the cache key: an entry stored before a deploy that changes these members can't be read back.
-    CACHED_SHAPE = [Match, Result].map(&:members).freeze
 
     def call
-      cache_read("alert_examples", Assets::UsSession.last_sync_finished_at&.to_i, AlertExample::ALL, CACHED_SHAPE) do
+      cache_read("alert_examples", Assets::UsSession.last_sync_finished_at&.to_i, AlertExample::ALL) do
         session = Assets::UsSession.new
         Result.new(session_date: session.date, matches: session.date ? matches(session) : {})
       end

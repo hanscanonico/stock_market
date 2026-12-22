@@ -11,8 +11,6 @@ module Assets
     REPEAT_DAYS = 7
     Event = Data.define(:symbol, :name, :date, :split, :change_percent)
     Result = Data.define(:session_date, :events)
-    # Part of the cache key: an entry stored before a deploy that changes these members can't be read back.
-    CACHED_SHAPE = [Event, Result, StockSplit].map(&:members).freeze
 
     CLOSE_BEFORE_SQL = Arel.sql(<<~SQL.squish)
       (SELECT before.close FROM asset_values before
@@ -21,7 +19,7 @@ module Assets
     SQL
 
     def call
-      cache_read("stock_splits", UsSession.last_sync_finished_at&.to_i, CACHED_SHAPE) do
+      cache_read("stock_splits", UsSession.last_sync_finished_at&.to_i) do
         Result.new(session_date: session.date, events: session.date ? events : [])
       end
     end

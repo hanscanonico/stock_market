@@ -93,12 +93,6 @@ RSpec.describe Assets::MoversService do
       expect(symbols(:gainers)).to eq(%w[AAA])
     end
 
-    it "leaves alone an entry stored with other members" do
-      stub_const("#{described_class}::CACHED_SHAPE", [%i[symbol]])
-
-      expect(described_class.call.session_date).to eq(session + 3)
-    end
-
     it "ignores another category's sync" do
       create(:asset_sync_run, :completed, category: "crypto")
 

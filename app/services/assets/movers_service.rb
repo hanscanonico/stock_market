@@ -9,15 +9,13 @@ module Assets
     Mover = Data.define(:symbol, :name, :price, :change_percent)
     Ranking = Data.define(:movers, :total)
     Result = Data.define(:session_date, :rankings)
-    # Part of the cache key: an entry stored before a deploy that changes these members can't be read back.
-    CACHED_SHAPE = [Mover, Ranking, Result].map(&:members).freeze
 
     def initialize(limit: 10)
       @limit = limit
     end
 
     def call
-      cache_read("movers", UsSession.last_sync_finished_at&.to_i, @limit, CACHED_SHAPE) do
+      cache_read("movers", UsSession.last_sync_finished_at&.to_i, @limit) do
         Result.new(session_date: session_date, rankings: session_date ? rankings : {})
       end
     end

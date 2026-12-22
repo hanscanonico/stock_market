@@ -13,8 +13,6 @@ module Assets
 
     Period = Data.define(:key, :compared, :best, :worst)
     Result = Data.define(:session_date, :periods)
-    # Part of the cache key: an entry stored before a deploy that changes these members can't be read back.
-    CACHED_SHAPE = [MoversService::Mover, Period, Result].map(&:members).freeze
 
     def initialize(limit: 10, today: Date.current)
       @limit = limit
@@ -22,7 +20,7 @@ module Assets
     end
 
     def call
-      cache_read("performers", UsSession.last_sync_finished_at&.to_i, @today, @limit, CACHED_SHAPE,
+      cache_read("performers", UsSession.last_sync_finished_at&.to_i, @today, @limit,
                  skip_store_if: ->(_result) { UsSession.syncing? }) do
         Result.new(session_date: session.date, periods: session.date ? periods : [])
       end
