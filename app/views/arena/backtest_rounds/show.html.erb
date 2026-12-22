@@ -25,19 +25,19 @@
   </div>
 
   <div class="grid grid-4 gap-4 mb-6">
-    <div class="card p-4">
+    <div class="card">
       <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.agent.starting_cash") %></div>
       <div class="font-mono font-semibold"><%= number_to_currency(round.starting_cash) %></div>
     </div>
-    <div class="card p-4">
+    <div class="card">
       <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.backtests.rounds.final_value") %></div>
       <div class="font-mono font-semibold"><%= number_to_currency(round.final_value) %></div>
     </div>
-    <div class="card p-4">
+    <div class="card">
       <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.backtests.rounds.return") %></div>
       <div class="font-mono font-semibold <%= arena_return_class(round.return_pct&.to_f) %>"><%= number_to_percentage(round.return_pct, precision: 2) %></div>
     </div>
-    <div class="card p-4">
+    <div class="card">
       <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.table.fees") %></div>
       <div class="font-mono font-semibold"><%= number_to_currency(round.fees_paid) %></div>
     </div>

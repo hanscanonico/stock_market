@@ -1,5 +1,5 @@
 <%= form_with url: instrument_path(symbol: @show.asset.symbol), method: :get, class: "date-filter-form", data: { turbo_frame: "asset_content", controller: "quick-select" } do |f| %>
-  <div class="filter-section flex flex-col gap-5">
+  <div class="flex flex-col gap-5">
     <div data-controller="asset-category-filter"
          data-asset-category-filter-options-url-value="<%= asset_options_instruments_path(exclude: @show.asset.symbol) %>"
          data-asset-category-filter-native-currencies-label-value="<%= t("assets.show.date_filter.native_currencies") %>"
