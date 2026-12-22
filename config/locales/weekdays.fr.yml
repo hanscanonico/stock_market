@@ -1,0 +1,29 @@
+fr:
+  weekdays:
+    nav: "Performance par jour de la semaine"
+    seo:
+      title: "CAC 40 : performance par jour de la semaine depuis 1990"
+      description: "La variation moyenne du CAC 40 et du S&P 500 du lundi au vendredi, et la part des séances en hausse : depuis 1990, sur 20 ans et sur 10 ans."
+    llms_txt:
+      title: "Performance de la bourse par jour de la semaine"
+      description: "La variation moyenne du CAC 40 et du S&P 500 chaque jour de la semaine, et la part des séances en hausse, sur tout l'historique, 20 ans et 10 ans."
+    title: "La performance de la bourse par jour de la semaine"
+    intro: "La variation moyenne de chaque indice du lundi au vendredi, de clôture à clôture, et la part des séances en hausse. Le tableau est recalculé après chaque séance."
+    history: "Depuis %{year}, son meilleur jour en moyenne est le %{best} (%{best_average}) et son moins bon le %{worst} (%{worst_average})."
+    latest: "Sur les %{count} dernières années, le meilleur est le %{best} (%{best_average}) et le moins bon le %{worst} (%{worst_average})."
+    scale: "Depuis %{year}, les moyennes du meilleur et du moins bon jour de la semaine sont séparées d'environ %{gap}. D'une séance à l'autre, l'indice bouge de %{move} en moyenne, à la hausse ou à la baisse."
+    period: "Séances du %{from} au %{to}."
+    table: "%{name} : variation moyenne et part de hausses par jour de la semaine"
+    names: [~, lundi, mardi, mercredi, jeudi, vendredi]
+    all_days: "Ensemble"
+    rises: "Sous chaque moyenne, la part des séances en hausse."
+    columns:
+      day: "Jour"
+      history: "Depuis"
+      recent: "Sur"
+      years: "%{count} ans"
+    reading:
+      title: "Bien lire ce tableau"
+      closes: "Une séance va de la clôture précédente à la sienne : le lundi compte donc aussi ce qui s'est passé pendant le week-end. Les dividendes ne sont pas comptés."
+      averages: "Chaque chiffre est la moyenne de centaines ou de milliers de séances très différentes. Le meilleur jour d'une période n'est souvent pas celui de la suivante."
+      history: "Le S&P 500 est compté depuis le 4 mars 1957, quand il est passé à 500 actions. Nos clôtures du CAC 40 commencent en mars 1990."

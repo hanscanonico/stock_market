@@ -86,6 +86,7 @@ module Sitemaps
         "/record-highs" => [RecordHighs::IndexPage, "daily"],
         "/best-and-worst-days" => [Extremes::IndexPage, "daily"],
         "/returns-by-month" => [CalendarMonths::IndexPage, "monthly"],
+        "/returns-by-weekday" => [Weekdays::IndexPage, "daily"],
         "/january-barometer" => [JanuaryBarometers::IndexPage, "daily"],
         "/presidential-cycle" => [PresidentialCycles::IndexPage, "daily"],
         "/cac-40-elections" => [Elections::IndexPage, "daily"],

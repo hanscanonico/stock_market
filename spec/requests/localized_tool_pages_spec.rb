@@ -24,6 +24,7 @@ RSpec.describe "French tool and support pages" do
     "/bear-markets" => "/fr/bear-markets",
     "/record-highs" => "/fr/record-highs",
     "/returns-by-month" => "/fr/returns-by-month",
+    "/returns-by-weekday" => "/fr/returns-by-weekday",
     "/january-barometer" => "/fr/january-barometer",
     "/presidential-cycle" => "/fr/presidential-cycle",
     "/cac-40-elections" => "/fr/cac-40-elections",
