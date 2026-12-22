@@ -122,6 +122,17 @@ RSpec.describe Assets::SyncService do
       end
     end
 
+    { 100.0001 => 1, 100.0002 => 2 }.each do |close, requests|
+      it "makes #{requests} request(s) for an older bar stored at 100.0 and now sent as #{close}" do
+        store_bars(price_row(Date.current - 5, close: 100.0), price_row(Date.current - 4))
+        price_source.add_rows(symbol, [price_row(Date.current - 5, close: close), price_row(Date.current - 4)])
+
+        sync
+
+        expect(price_source.requests.size).to eq(requests)
+      end
+    end
+
     it "keeps the asset, renames it, and leaves its currency and description alone" do
       store_price_on(10.days.ago.to_date)
       price_source.add_rows(symbol, [price_row(Date.current)])
@@ -233,6 +244,12 @@ RSpec.describe Assets::SyncService do
       sync
 
       expect(stored_dates).to eq([good_row[:date]])
+    end
+
+    it "rounds prices half up to the four decimals the columns hold" do
+      price_source.add_rows(symbol, [price_row(good_row[:date], open: 100.00005, high: 110.00004, low: 99.00005, close: 105.00005)])
+
+      expect(sync.asset_values.sole).to have_attributes(open: 100.0001, high: 110.0, low: 99.0001, close: 105.0001)
     end
 
     it "fills a zero open, high and low from the close" do
