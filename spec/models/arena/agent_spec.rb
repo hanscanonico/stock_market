@@ -48,9 +48,15 @@ RSpec.describe Arena::Agent do
       expect(b.slug).to eq("my-bot-2")
     end
 
-    it "avoids reserved route slugs" do
-      agent = create(:user).arena_agents.create!(name: "agents", strategy_key: "momentum_5d", horizon: "continuous")
-      expect(agent.slug).to eq("agents-agent")
+    it "avoids every word a route takes under /alpha-arena", :aggregate_failures do
+      paths = Rails.application.routes.routes.map { |route| route.path.spec.to_s }
+      words = paths.filter_map { |path| path[%r{\A(?:\(/:locale\))?/alpha-arena/(\w[\w-]*)}, 1] }.uniq
+
+      expect(words).to include("agents", "backtests")
+      words.each do |word|
+        agent = create(:user).arena_agents.create!(name: word, strategy_key: "momentum_5d", horizon: "continuous")
+        expect(agent.slug).to eq("#{word}-agent")
+      end
     end
   end
 
