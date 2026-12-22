@@ -1,10 +1,9 @@
 <% return unless user_signed_in? %>
 <% frame_id = watchlist_frame_id(asset) %>
-<% watching = local_assigns.fetch(:watching) { watched?(asset) } %>
 <% item_id = local_assigns.fetch(:item_id) { watchlist_item_id_for(asset) } %>
 
 <%= turbo_frame_tag frame_id do %>
-  <% if watching %>
+  <% if item_id %>
     <%= button_to watchlist_item_path(item_id),
                   method: :delete,
                   class: "watchlist-toggle active",

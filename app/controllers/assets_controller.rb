@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class AssetsController < ApplicationController
-  include WatchlistPreloading
+  include WatchlistLookup
   include IndicatorLoading
   include ChartPreferenceLoading
   include LayoutPreferenceLoading
@@ -35,14 +35,12 @@ class AssetsController < ApplicationController
     @pagy, @assets = pagy(assets, raise_range_error: true)
     @suggestions = @assets.any? ? [] : Assets::SearchSuggestionsService.call(query: @search_query)
     @listing_canonical = root_url(page: (@pagy.page if @pagy.page > 1))
-    load_watched_items
   rescue Pagy::RangeError
     redirect_to instruments_path(index_params)
   end
 
   def show
     @show = Assets::ShowPage.build(window: chart_window)
-    load_watched_items
     @active_indicator_entries = build_active_indicator_entries(@show.asset)
     @pane_configs = build_pane_configs(@active_indicator_entries)
     @block_order = build_block_order

@@ -14,7 +14,7 @@
         <%= render "assets/asset_table_header" %>
         <tbody>
           <% @watchlist_items.each do |item| %>
-            <%= render "assets/asset_row", asset: item.asset, watching: true, item_id: item.id %>
+            <%= render "assets/asset_row", asset: item.asset, item_id: item.id %>
           <% end %>
         </tbody>
       </table>
