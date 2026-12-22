@@ -1,6 +1,6 @@
 <thead>
   <tr>
-    <th class="asset-table-watchlist-header"></th>
+    <th class="asset-table-watchlist-header" aria-label="<%= t("nav.watchlist") %>"></th>
     <% if local_assigns[:order] %>
       <%= symbol_sort_header(order, unsorted_path, turbo_frame) %>
     <% else %>
