@@ -28,6 +28,7 @@ class IndicatorAlertsController < ApplicationController
       redirect_to indicator_alerts_path, notice: t("alerts.flash.created")
     else
       @alertable_configs = alertable_configs
+      @chosen_right_operand = params[:right_operand_type]
       render :new, status: :unprocessable_content, formats: :html
     end
   end

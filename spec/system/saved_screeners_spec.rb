@@ -35,6 +35,51 @@ RSpec.describe "Saved Screeners", :js do
     end
   end
 
+  describe "saving a screen scanned after switching from a series to a fixed value" do
+    it "saves the fixed value alone" do
+      visit screeners_path
+
+      select I18n.t("assets.show.rsi.title"), from: "indicator_kind"
+      select I18n.t("alerts.comparators.is_above"), from: "comparator"
+      choose I18n.t("alerts.form.another_series")
+      select I18n.t("assets.show.sma.title"), from: "compare_kind"
+      choose I18n.t("alerts.form.fixed_value")
+      fill_in "threshold", with: "1"
+      click_button I18n.t("screener.form.scan")
+
+      expect(page).to have_text(I18n.t("screener.results.title"))
+      fill_in "saved_screener[name]", with: "Momentum watch"
+      click_button I18n.t("saved_screeners.form.save")
+
+      expect(page).to have_current_path(saved_screeners_path)
+      expect(SavedScreener.sole).to have_attributes(threshold: 1, compare_kind: nil, compare_period: nil,
+                                                    compare_output: nil)
+    end
+  end
+
+  describe "running a saved screen that compares with a series" do
+    before { create(:saved_screener, :series_comparison, user: user, comparator: "is_above") }
+
+    it "loads the series into the form and scans only the side on show", :aggregate_failures do
+      visit saved_screeners_path
+      click_link I18n.t("saved_screeners.actions.run_now")
+
+      expect(page).to have_checked_field(I18n.t("alerts.form.another_series"))
+      expect(page).to have_select("compare_kind", selected: I18n.t("assets.show.sma.title"))
+      expect(page).to have_select("compare_period", selected: "50")
+      expect(page).to have_field("threshold", disabled: true, visible: :hidden)
+
+      choose I18n.t("alerts.form.fixed_value")
+      fill_in "threshold", with: "1"
+      click_button I18n.t("screener.form.scan")
+
+      within "#screener_results" do
+        expect(page).to have_text(stock.symbol)
+        expect(find_link(I18n.t("screener.results.table.symbol"))[:href]).not_to include("compare_")
+      end
+    end
+  end
+
   describe "managing saved screens" do
     let!(:screener) { create(:saved_screener, :notifying, user: user, name: "Oversold watch") }
 

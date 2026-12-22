@@ -1,5 +1,3 @@
-<% right_operand_type = screener.criteria.compare_kind.present? ? "series" : "threshold" %>
-
 <%= form_with url: screeners_path, method: :get,
               data: {
                 controller: "indicator-alert",
@@ -13,7 +11,7 @@
   <%= render "shared/indicator_criteria_fields",
              f: f,
              configs: screener.alertable_configs,
-             right_operand_type: right_operand_type,
+             right_operand_type: alert_right_operand_type(screener.criteria.compare_kind),
              selected: {
                indicator_kind: screener.criteria.indicator_kind,
                comparator: screener.criteria.comparator.presence || IndicatorAlert::COMPARATORS.first,

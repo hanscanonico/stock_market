@@ -11,6 +11,13 @@ RSpec.describe "Indicator Alerts", :js do
     accept_cookie_consent
   end
 
+  # Turbo scrolls a rendered response to the top, smoothly (html scroll-behavior), so a click mid-scroll misses.
+  def wait_for_scroll_to_top
+    page.document.synchronize do
+      raise Capybara::ExpectationNotMet, "page still scrolling" if page.evaluate_script("window.scrollY").positive?
+    end
+  end
+
   describe "creating a single-metric alert (EMA)" do
     it "redirects to the index and shows the new alert" do
       visit new_indicator_alert_path(asset_id: stock.id)
@@ -55,13 +62,6 @@ RSpec.describe "Indicator Alerts", :js do
     let(:missing_operand) { I18n.t("activerecord.errors.models.indicator_alert.attributes.base.missing_right_branch") }
     let(:blank_comparator) { "#{I18n.t('activerecord.attributes.indicator_alert.comparator')} #{I18n.t('errors.messages.blank')}" }
 
-    # Turbo scrolls a rendered response to the top, smoothly (html scroll-behavior), so a click mid-scroll misses.
-    def wait_for_scroll_to_top
-      page.document.synchronize do
-        raise Capybara::ExpectationNotMet, "page still scrolling" if page.evaluate_script("window.scrollY").positive?
-      end
-    end
-
     it "shows only the latest errors each time, then creates the alert", :aggregate_failures do
       visit new_indicator_alert_path(asset_id: stock.id)
 
@@ -98,6 +98,225 @@ RSpec.describe "Indicator Alerts", :js do
 
       expect(page).to have_current_path(indicator_alerts_path)
       expect(page).to have_text("EMA")
+    end
+  end
+
+  describe "keeping the visitor's choices" do
+    let(:adx) { I18n.t("assets.show.adx.title") }
+
+    def pick_plus_di_crossing_minus_di
+      select adx, from: "indicator_alert[indicator_kind]"
+      select "21", from: "indicator_alert[period]"
+      select I18n.t("alerts.metrics.plus_di"), from: "indicator_alert[output]"
+      select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
+      choose I18n.t("alerts.form.another_series")
+      select adx, from: "indicator_alert[compare_kind]"
+      select "28", from: "indicator_alert[compare_period]"
+      select I18n.t("alerts.metrics.minus_di"), from: "indicator_alert[compare_output]"
+    end
+
+    context "with an asset category clicked after the choices" do
+      before { create(:crypto, symbol: "BTC-USD", name: "Bitcoin") }
+
+      it "keeps every choice through the asset list reload and saves them", :aggregate_failures do
+        visit new_indicator_alert_path(asset_id: stock.id)
+
+        expect(page).to have_css(".ts-control", text: "AAPL")
+        expect(page).to have_css("select[name='indicator_alert[asset_id]'] option", text: "BTC-USD", visible: :all)
+        pick_plus_di_crossing_minus_di
+
+        click_button I18n.t("categories.stock")
+        expect(page).to have_no_css("select[name='indicator_alert[asset_id]'] option", text: "BTC-USD", visible: :all)
+        expect(page).to have_css(".ts-control", text: "AAPL")
+
+        expect(page).to have_select("indicator_alert[period]", selected: "21")
+        expect(page).to have_select("indicator_alert[output]", selected: I18n.t("alerts.metrics.plus_di"))
+        expect(page).to have_select("indicator_alert[compare_period]", selected: "28")
+        expect(page).to have_select("indicator_alert[compare_output]", selected: I18n.t("alerts.metrics.minus_di"))
+
+        click_button I18n.t("alerts.form.save")
+        expect(page).to have_current_path(indicator_alerts_path)
+
+        expect(IndicatorAlert.sole).to have_attributes(
+          asset_id: stock.id, indicator_kind: "adx", period: 21, output: "plus_di",
+          compare_kind: "adx", compare_period: 28, compare_output: "minus_di", threshold: nil
+        )
+      end
+    end
+
+    context "with the page restored by the Back button" do
+      it "keeps every choice", :aggregate_failures do
+        visit new_indicator_alert_path(asset_id: stock.id)
+
+        expect(page).to have_css(".ts-control", text: "AAPL")
+        pick_plus_di_crossing_minus_di
+        click_link I18n.t("common.cancel")
+        expect(page).to have_current_path(indicator_alerts_path)
+
+        page.go_back
+        expect(page).to have_css(".ts-control", text: "AAPL")
+        expect(page).to have_select("indicator_alert[period]", selected: "21")
+        expect(page).to have_select("indicator_alert[output]", selected: I18n.t("alerts.metrics.plus_di"))
+        expect(page).to have_select("indicator_alert[compare_period]", selected: "28")
+        expect(page).to have_select("indicator_alert[compare_output]", selected: I18n.t("alerts.metrics.minus_di"))
+      end
+    end
+
+    context "with another series chosen and a failed save" do
+      it "shows the chosen series again", :aggregate_failures do
+        visit new_indicator_alert_path(asset_id: stock.id)
+
+        expect(page).to have_css(".ts-control", text: "AAPL")
+        select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
+        select "50", from: "indicator_alert[period]"
+        choose I18n.t("alerts.form.another_series")
+        select adx, from: "indicator_alert[compare_kind]"
+        select "21", from: "indicator_alert[compare_period]"
+        select I18n.t("alerts.metrics.minus_di"), from: "indicator_alert[compare_output]"
+        click_button I18n.t("alerts.form.save")
+
+        expect(page).to have_css(".alert-error")
+        wait_for_scroll_to_top
+        expect(page).to have_checked_field(I18n.t("alerts.form.another_series"))
+        expect(page).to have_select("indicator_alert[compare_kind]", selected: adx)
+        expect(page).to have_select("indicator_alert[compare_period]", selected: "21")
+        expect(page).to have_select("indicator_alert[compare_output]", selected: I18n.t("alerts.metrics.minus_di"))
+        expect(page).to have_no_field("indicator_alert[threshold]")
+      end
+    end
+
+    context "with another series chosen but no indicator picked" do
+      it "keeps another series chosen after the failed save", :aggregate_failures do
+        visit new_indicator_alert_path(asset_id: stock.id)
+
+        expect(page).to have_css(".ts-control", text: "AAPL")
+        select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
+        select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
+        choose I18n.t("alerts.form.another_series")
+        click_button I18n.t("alerts.form.save")
+
+        expect(page).to have_css(".alert-error")
+        wait_for_scroll_to_top
+        expect(page).to have_checked_field(I18n.t("alerts.form.another_series"))
+        expect(page).to have_select("indicator_alert[compare_kind]", selected: I18n.t("alerts.form.select_indicator"))
+      end
+    end
+  end
+
+  describe "submitting only the side on show" do
+    let(:adx) { I18n.t("assets.show.adx.title") }
+    let(:missing_operand) { I18n.t("activerecord.errors.models.indicator_alert.attributes.base.missing_right_branch") }
+
+    def start_ema_alert
+      visit new_indicator_alert_path(asset_id: stock.id)
+      expect(page).to have_css(".ts-control", text: "AAPL")
+      select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
+      select "50", from: "indicator_alert[period]"
+    end
+
+    # On a busy machine Chrome can lose a click, so it is made again until the radio is checked.
+    def choose_side(side)
+      label = I18n.t(side, scope: "alerts.form")
+      page.document.synchronize do
+        choose label
+        raise Capybara::ExpectationNotMet, "#{label} not checked" unless find_field(label).checked?
+      end
+    end
+
+    def pick_adx_minus_di
+      select adx, from: "indicator_alert[compare_kind]"
+      select "21", from: "indicator_alert[compare_period]"
+      select I18n.t("alerts.metrics.minus_di"), from: "indicator_alert[compare_output]"
+    end
+
+    # A second failed save brings back the same error, so the first one must go to tell the answers apart.
+    def save_and_expect_missing_operand
+      page.execute_script("document.querySelector('.alert-error')?.remove()")
+      click_button I18n.t("alerts.form.save")
+      expect(page).to have_css(".alert-error", text: missing_operand)
+      wait_for_scroll_to_top
+    end
+
+    context "with a fixed value typed, then another series chosen without an indicator" do
+      it "never saves the hidden value", :aggregate_failures do
+        start_ema_alert
+        fill_in "indicator_alert[threshold]", with: "30"
+        choose_side :another_series
+        save_and_expect_missing_operand
+        expect(page).to have_checked_field(I18n.t("alerts.form.another_series"))
+
+        select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
+        save_and_expect_missing_operand
+        expect(IndicatorAlert.count).to eq(0)
+
+        choose_side :fixed_value
+        fill_in "indicator_alert[threshold]", with: "40"
+        click_button I18n.t("alerts.form.save")
+        expect(page).to have_current_path(indicator_alerts_path)
+        expect(IndicatorAlert.sole).to have_attributes(threshold: 40, compare_kind: nil)
+      end
+    end
+
+    context "with another series picked, then the fixed value chosen and left empty" do
+      it "asks for the fixed value instead of saving the hidden series", :aggregate_failures do
+        start_ema_alert
+        select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
+        choose_side :another_series
+        pick_adx_minus_di
+        choose_side :fixed_value
+        save_and_expect_missing_operand
+        expect(page).to have_checked_field(I18n.t("alerts.form.fixed_value"))
+
+        save_and_expect_missing_operand
+        expect(IndicatorAlert.count).to eq(0)
+
+        fill_in "indicator_alert[threshold]", with: "25"
+        click_button I18n.t("alerts.form.save")
+        expect(page).to have_current_path(indicator_alerts_path)
+        expect(IndicatorAlert.sole).to have_attributes(threshold: 25, compare_kind: nil, compare_period: nil,
+                                                       compare_output: nil)
+      end
+    end
+
+    context "with a fixed value typed and a series picked" do
+      it "keeps both while switching and saves the one on show", :aggregate_failures do
+        start_ema_alert
+        select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
+        fill_in "indicator_alert[threshold]", with: "30"
+        choose_side :another_series
+        pick_adx_minus_di
+        choose_side :fixed_value
+        expect(page).to have_field("indicator_alert[threshold]", with: "30")
+        choose_side :another_series
+        expect(page).to have_select("indicator_alert[compare_kind]", selected: adx)
+        expect(page).to have_select("indicator_alert[compare_output]", selected: I18n.t("alerts.metrics.minus_di"))
+
+        click_button I18n.t("alerts.form.save")
+        expect(page).to have_current_path(indicator_alerts_path)
+        expect(IndicatorAlert.sole).to have_attributes(threshold: nil, compare_kind: "adx", compare_period: 21,
+                                                       compare_output: "minus_di")
+      end
+    end
+
+    context "with the page restored by the Back button" do
+      it "submits the side its radio shows", :aggregate_failures do
+        start_ema_alert
+        select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
+        fill_in "indicator_alert[threshold]", with: "30"
+        choose_side :another_series
+        pick_adx_minus_di
+        click_link I18n.t("common.cancel")
+        expect(page).to have_current_path(indicator_alerts_path)
+
+        page.go_back
+        expect(page).to have_checked_field(I18n.t("alerts.form.another_series"))
+        expect(page).to have_field("indicator_alert[threshold]", disabled: true, visible: :hidden)
+        expect(page).to have_select("indicator_alert[compare_kind]", selected: adx, disabled: false)
+
+        click_button I18n.t("alerts.form.save")
+        expect(page).to have_current_path(indicator_alerts_path)
+        expect(IndicatorAlert.sole).to have_attributes(threshold: nil, compare_kind: "adx", compare_output: "minus_di")
+      end
     end
   end
 
