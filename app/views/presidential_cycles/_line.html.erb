@@ -1,0 +1,9 @@
+<tr>
+  <th scope="row"><%= t("presidential_cycles.positions.#{line.position || "any"}") %></th>
+  <% [line.all_terms, line.recent_terms].each do |summary| %>
+    <td><%= whole_percent(summary.rise_share) %></td>
+  <% end %>
+  <% [line.all_terms, line.recent_terms].each do |summary| %>
+    <td class="<%= article_change_class(summary.average) %>"><%= article_percent(summary.average) %></td>
+  <% end %>
+</tr>

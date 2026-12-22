@@ -23,7 +23,7 @@ RSpec.describe "llms.txt" do
     get "/llms.txt"
 
     expect(response.body).to include("(#{site}/instruments)", "(#{site}/screeners)", "(#{site}/screeners/oversold-stocks)", "(#{site}/movers)", "(#{site}/stock-splits)", "(#{site}/stock-alerts)",
-                                     "(#{site}/best-performing-stocks)", "(#{site}/markets)", "(#{site}/cac-40-stocks)", "(#{site}/holding-periods)", "(#{site}/bear-markets)", "(#{site}/record-highs)", "(#{site}/returns-by-month)", "(#{site}/january-barometer)", "(#{site}/when-stocks-fall)", "(#{site}/compare)",
+                                     "(#{site}/best-performing-stocks)", "(#{site}/markets)", "(#{site}/cac-40-stocks)", "(#{site}/holding-periods)", "(#{site}/bear-markets)", "(#{site}/record-highs)", "(#{site}/returns-by-month)", "(#{site}/january-barometer)", "(#{site}/presidential-cycle)", "(#{site}/when-stocks-fall)", "(#{site}/compare)",
                                      "(#{site}/alpha-arena)", "(#{site}/articles)")
   end
 

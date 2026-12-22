@@ -1,0 +1,43 @@
+en:
+  presidential_cycles:
+    nav: "Presidential cycle"
+    seo:
+      title: "Presidential Cycle: S&P 500 by Year of Term Since 1929"
+      description: "What the S&P 500 did in the first, second, third and fourth year of every US presidential term since 1929: averages, share of years up, and each year's change."
+    llms_txt:
+      title: "S&P 500 by year of the US presidential term"
+      description: "Share of years up and average change for each of the four years of a term, since 1929 and over the last ten full terms, with one row per term."
+    title: "The presidential cycle: the S&P 500 by year of term"
+    intro: "A US presidential term covers four calendar years, and a well-known theory holds that stocks do best in the third. Here is what the S&P 500 did in each of them."
+    now: "%{year} is the %{position} year of the term that began in %{start}, and %{next_year} will be a %{next_position} year."
+    so_far: "The S&P 500 is at %{change} for %{year}, on closes up to %{date}."
+    extremes: "Highest average since 1929: the %{all} year (%{all_average}). Over the last %{count} full terms: the %{recent} year (%{recent_average})."
+    ordinals:
+      "1": "first"
+      "2": "second"
+      "3": "third"
+      "4": "fourth"
+    record: "S&P 500 by year of the term"
+    terms: "S&P 500, term by term"
+    positions:
+      "1": "1st year, after the election"
+      "2": "2nd year, midterm elections"
+      "3": "3rd year"
+      "4": "4th year, election"
+      any: "Any year"
+    columns:
+      position: "Year of the term"
+      rises: "Years up"
+      average: "Average change"
+      all_terms: "since 1929"
+      recent_terms: "last %{count} terms"
+      term: "Term"
+      year_1: "1st year"
+      year_2: "2nd year"
+      year_3: "3rd year"
+      year_4: "4th year"
+    reading:
+      title: "How to read these tables"
+      cases: "There have been only about 25 terms since 1929: one year up or down moves the share of years up by about 4 points, and by 10 points over the last ten full terms. Compare each line with the last one, because the S&P 500 rises in most years anyway."
+      exceptions: "A good average hides bad years: 1931 was a third year, and the index lost 47%. None of these figures says what the next year will do."
+      method: "Each year runs from the last close of one December to the last close of the next, and the first year is the one after the election. Dividends are not counted. New York also traded on Saturdays until 1952, and our prices lack those sessions: a year whose last session was a Saturday is measured to the Friday before."

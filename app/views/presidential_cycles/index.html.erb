@@ -1,0 +1,73 @@
+<% set_seo(title: t("presidential_cycles.seo.title"), description: t("presidential_cycles.seo.description"), canonical: presidential_cycles_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1 class="text-2xl font-bold"><%= t("presidential_cycles.title") %></h1>
+  <p class="mt-4"><%= t("presidential_cycles.intro") %></p>
+  <% if @page.last_date %>
+    <p class="mt-4">
+      <strong><%= presidential_cycle_now_text(@page) %></strong>
+      <% if @page.change_so_far %>
+        <%= t("presidential_cycles.so_far", year: @page.year, change: article_percent(@page.change_so_far), date: l(@page.last_date, format: :session)) %>
+      <% end %>
+    </p>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("presidential_cycles.record") %></h2>
+    <p class="mt-2"><%= presidential_cycle_extremes_text(@page) %></p>
+    <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("presidential_cycles.record") %>">
+      <table class="period-table">
+        <thead>
+          <tr>
+            <th scope="col"><%= t("presidential_cycles.columns.position") %></th>
+            <% %w[rises average].each do |figure| %>
+              <th scope="col"><%= t("presidential_cycles.columns.#{figure}") %> <span class="period-table-note"><%= t("presidential_cycles.columns.all_terms") %></span></th>
+              <th scope="col"><%= t("presidential_cycles.columns.#{figure}") %> <span class="period-table-note"><%= t("presidential_cycles.columns.recent_terms", count: PresidentialCycles::IndexPage::RECENT_TERMS) %></span></th>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody>
+          <%= render partial: "line", collection: @page.lines %>
+        </tbody>
+        <tfoot>
+          <%= render "line", line: @page.any_year %>
+        </tfoot>
+      </table>
+    </div>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("presidential_cycles.reading.title") %></h2>
+    <% %w[cases exceptions method].each do |note| %>
+      <p class="mt-2"><%= t("presidential_cycles.reading.#{note}") %></p>
+    <% end %>
+    <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("january_barometers.nav"), january_barometers_path %></li>
+      <li class="mt-1"><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+      <li class="mt-1"><%= link_to_article "sp-500-historical-returns" %></li>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("presidential_cycles.terms") %></h2>
+    <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("presidential_cycles.terms") %>">
+      <table class="period-table">
+        <thead>
+          <tr>
+            <th scope="col"><%= t("presidential_cycles.columns.term") %></th>
+            <% PresidentialCycles::IndexPage::POSITIONS.each do |position| %>
+              <th scope="col"><%= t("presidential_cycles.columns.year_#{position}") %></th>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody>
+          <% @page.terms.each do |term| %>
+            <tr>
+              <th scope="row"><%= term.first_year %>–<%= term.last_year %></th>
+              <% PresidentialCycles::IndexPage::POSITIONS.each do |position| %>
+                <td class="<%= article_change_class(term.changes[position]) %>"><%= article_percent(term.changes[position]) %></td>
+              <% end %>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

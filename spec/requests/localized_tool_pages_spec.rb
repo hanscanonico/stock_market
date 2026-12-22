@@ -24,6 +24,7 @@ RSpec.describe "French tool and support pages" do
     "/record-highs" => "/fr/record-highs",
     "/returns-by-month" => "/fr/returns-by-month",
     "/january-barometer" => "/fr/january-barometer",
+    "/presidential-cycle" => "/fr/presidential-cycle",
     "/when-stocks-fall" => "/fr/when-stocks-fall",
     "/stock-alerts" => "/fr/stock-alerts",
     "/investment_simulations" => "/fr/investment_simulations",
