@@ -20,4 +20,28 @@ RSpec.describe Screeners::AssetScope do
 
     expect(described_class.for("all")).not_to include(retired)
   end
+
+  describe "a watchlist" do
+    let(:user) { create(:user) }
+    let(:watched) { asset_with_bars_until(Date.current) }
+
+    before do
+      create(:watchlist_item, user: user, asset: watched)
+      create(:watchlist_item, asset: asset_with_bars_until(Date.current))
+    end
+
+    it "scans what the user watches, and nothing another user does" do
+      expect(described_class.for("watchlist", user: user)).to contain_exactly(watched)
+    end
+
+    it "leaves out a retired symbol still on it" do
+      create(:watchlist_item, user: user, asset: asset_with_bars_until(Date.current - 11))
+
+      expect(described_class.for("watchlist", user: user)).to contain_exactly(watched)
+    end
+
+    it "is empty without a user" do
+      expect(described_class.for("watchlist")).to be_empty
+    end
+  end
 end

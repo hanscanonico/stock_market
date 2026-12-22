@@ -23,7 +23,10 @@
             <%= t("screener.scans_remaining", count: screener_scans_remaining) %>
           </p>
         <% end %>
-        <% if @screener.submitted? %>
+        <% if @screener.empty_watchlist? %>
+          <%= render "watchlists/empty" %>
+          <%= render "save_form", screener: @screener if @screener.saved_screener %>
+        <% elsif @screener.submitted? %>
           <% if @scan_limit_reached %>
             <%= render "shared/gate_notice", type: :upgrade, message: t("gates.screener_limit", limit: Entitlement.daily_screener_scan_limit(current_user)) %>
           <% else %>

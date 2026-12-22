@@ -35,6 +35,37 @@ RSpec.describe "Saved Screeners", :js do
     end
   end
 
+  describe "scanning the watchlist" do
+    let(:unwatched) { create(:stock, symbol: "MSFT", name: "Microsoft Corporation") }
+
+    before do
+      seed_asset_values(unwatched, Array.new(20) { |i| (25 - i).days.ago.to_date }) { |_date, i| { close: 100.0 + i } }
+      create(:watchlist_item, user: user, asset: stock)
+    end
+
+    it "goes from the watchlist to its matches, then saves the screen", :aggregate_failures do
+      visit watchlist_path
+      click_link I18n.t("watchlist.scan")
+
+      expect(page).to have_select("category", selected: I18n.t("categories.watchlist"))
+      select I18n.t("assets.show.rsi.title"), from: "indicator_kind"
+      select I18n.t("alerts.comparators.is_above"), from: "comparator"
+      fill_in "threshold", with: "1"
+      click_button I18n.t("screener.form.scan")
+
+      within "#screener_results" do
+        expect(page).to have_link("AAPL")
+        expect(page).to have_no_link("MSFT")
+      end
+
+      fill_in "saved_screener[name]", with: "Momentum in my list"
+      click_button I18n.t("saved_screeners.form.save")
+
+      expect(page).to have_css(".alert-row .badge", text: /#{I18n.t('categories.watchlist')}/i)
+      expect(SavedScreener.sole.category).to eq("watchlist")
+    end
+  end
+
   describe "saving a screen scanned after switching from a series to a fixed value" do
     it "saves the fixed value alone" do
       visit screeners_path

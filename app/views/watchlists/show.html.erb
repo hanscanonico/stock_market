@@ -1,7 +1,12 @@
 <% set_seo(title: t("watchlist.title"), description: t("watchlist.title"), canonical: watchlist_url, noindex: true) %>
 
 <div class="asset-dashboard container">
-  <h1 class="mb-4"><%= t("watchlist.title") %></h1>
+  <div class="asset-dashboard-head">
+    <h1><%= t("watchlist.title") %></h1>
+    <% if @watchlist_items.any? %>
+      <%= link_to t("watchlist.scan"), screeners_path(category: Screeners::AssetScope::WATCHLIST), class: "btn btn-outline btn-sm" %>
+    <% end %>
+  </div>
 
   <% if @watchlist_items.any? %>
     <div class="assets-table-container instrument-list">
@@ -15,9 +20,6 @@
       </table>
     </div>
   <% else %>
-    <div class="empty-state text-center">
-      <p><%= t("watchlist.empty") %></p>
-      <%= link_to t("nav.assets"), instruments_path, class: "btn btn-primary" %>
-    </div>
+    <%= render "watchlists/empty" %>
   <% end %>
 </div>
