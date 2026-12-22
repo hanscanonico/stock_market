@@ -59,6 +59,12 @@ RSpec.describe "Screeners" do
         end
       end
 
+      it "names a period out of range in French" do
+        get screeners_path(locale: :fr), params: { indicator_kind: "ema", period: 0, output: "value", comparator: "is_above", threshold: "1" }
+
+        expect(response.parsed_body.css(".alert-error").map { |alert| alert.text.squish }).to eq(["Période n'est pas valide"])
+      end
+
       context "when the daily limit is reached" do
         before do
           5.times { create(:screener_usage, user: free_user, scan_date: Date.current) }
