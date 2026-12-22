@@ -91,7 +91,7 @@ RSpec.describe Investments::SimulationCalculatorService do
                                       end_date: Date.new(2024, 6, 15), frequency: :yearly)
 
         expect(result).to include(investment_count: 2, total_invested: 200.0, total_shares: 3.0, final_value: 300.0,
-                                  gain_loss: 100.0, gain_loss_percent: 50.0, average_price: 66.67,
+                                  gain_loss: 100.0, gain_loss_percent: 50.0, average_price: be_within(1e-4).of(66.6667),
                                   start_date: Date.new(2023, 6, 1))
       end
     end

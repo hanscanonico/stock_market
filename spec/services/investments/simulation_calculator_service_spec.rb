@@ -238,6 +238,20 @@ RSpec.describe Investments::SimulationCalculatorService do
       end
     end
 
+    context "with closes under a cent" do
+      before do
+        create(:stock_value, asset: stock, date: Date.new(2024, 1, 2), low: 0, close: 0.002)
+        create(:stock_value, asset: stock, date: Date.new(2024, 2, 2), low: 0, close: 0.006)
+      end
+
+      it "keeps the decimals of the average price" do
+        result = described_class.call(asset: stock, amount: amount, start_date: Date.new(2024, 1, 2),
+                                      end_date: Date.new(2024, 2, 15))
+
+        expect(result[:average_price]).to be_within(1e-9).of(0.003)
+      end
+    end
+
     context "with non-positive closes" do
       before do
         seed_asset_values(stock, [Date.new(2024, 1, 2), Date.new(2024, 2, 2), Date.new(2024, 3, 1)]) do |_date, i|
