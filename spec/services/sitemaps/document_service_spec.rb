@@ -111,6 +111,14 @@ RSpec.describe Sitemaps::DocumentService do
 
     before { travel_to(Date.new(2026, 11, 1)) }
 
+    it "dates each year of the markets from its last close and skips a year without prices", :aggregate_failures do
+      create(:stock, symbol: "KO", current_price: 80, current_price_date: Date.new(2026, 12, 21))
+      seed_asset_values(create(:commodity, symbol: "GC=F"), [Date.new(2024, 12, 31), Date.new(2025, 12, 31)])
+
+      expect(lastmod("#{site}/fr/markets/2025")).to eq("2025-12-31")
+      expect(xml).not_to include("/markets/2024", "/markets/2026")
+    end
+
     context "with price history" do
       before do
         create(:stock_value, asset: Asset.find_by!(symbol: "AAPL"), date: Date.new(2026, 10, 29))

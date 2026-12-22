@@ -172,7 +172,7 @@ button.category-pill {
   color: var(--accent);
 }
 
-.asset-table-symbol a.row-link::after {
+:is(.asset-table-symbol, .asset-table-name) a.row-link::after {
   content: "";
   position: absolute;
   inset: 0;

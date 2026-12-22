@@ -1,0 +1,82 @@
+fr:
+  nav:
+    markets: "Marchés de l'année"
+  markets:
+    seo:
+      title: "Performance des marchés en %{year} : actions, or, bitcoin"
+      description: "L'évolution des actions américaines, des 11 secteurs du S&P 500, des obligations, de l'or, du pétrole, du bitcoin et du dollar en %{year}, depuis la dernière clôture de %{before}."
+    llms_txt:
+      title: "Les marchés depuis le début de l'année"
+      description: "L'évolution des actions américaines, des 11 secteurs du S&P 500, des obligations, des matières premières, des cryptomonnaies, des taux américains et du dollar depuis la dernière clôture de l'année précédente, et pour chaque année depuis 2019."
+    title: "Les marchés en %{year}"
+    title_so_far: "Les marchés depuis le début de %{year}"
+    summary: "Performance du S&P 500, dividendes compris : %{stocks}. Obligations américaines : %{bonds}. Or : %{gold}. Bitcoin : %{bitcoin}."
+    dates: "De la clôture du %{first} à celle du %{last}."
+    level: "Clôture"
+    change: "Évolution"
+    points: "%{value} pt"
+    other_years: "Autres années"
+    past: "Ces chiffres décrivent le passé. Ils ne prédisent pas la suite."
+    groups:
+      us_stocks:
+        title: "Actions américaines"
+        note: "Sans les dividendes, sauf sur la ligne qui les mentionne."
+      sectors:
+        title: "Secteurs du S&P 500"
+        note: "Chaque ligne est un fonds américain investi dans un seul secteur, dividendes réinvestis."
+      world:
+        title: "Actions hors des États-Unis"
+        note: "Chaque ligne est un fonds coté en dollars, dividendes réinvestis."
+      bonds:
+        title: "Obligations américaines"
+        note: "Chaque ligne est un fonds coté en dollars, intérêts réinvestis."
+      commodities:
+        title: "Matières premières"
+        note: "Prix en dollars du contrat à terme le plus proche de l'échéance. Un investisseur qui détient ces contrats peut gagner plus ou moins."
+      crypto:
+        title: "Cryptomonnaies"
+        note: "Prix en dollars."
+      yields:
+        title: "Taux des emprunts d'État américains"
+        note: "L'évolution est en points de pourcentage. Le prix des obligations baisse lorsque les taux montent."
+      currencies:
+        title: "Le dollar"
+        note: "Une hausse de l'euro ou de la livre est une baisse du dollar face à cette monnaie."
+    names:
+      "^GSPC": "S&P 500"
+      "^SP500TR": "S&P 500, dividendes compris"
+      "^DJI": "Dow Jones"
+      "^IXIC": "Nasdaq Composite"
+      "^RUT": "Russell 2000, petites entreprises"
+      XLB: "Matériaux"
+      XLC: "Services de communication"
+      XLE: "Énergie"
+      XLF: "Finance"
+      XLI: "Industrie"
+      XLK: "Technologie"
+      XLP: "Consommation de base"
+      XLRE: "Immobilier"
+      XLU: "Services aux collectivités"
+      XLV: "Santé"
+      XLY: "Consommation discrétionnaire"
+      EFA: "Pays développés hors États-Unis et Canada"
+      EEM: "Pays émergents"
+      AGG: "Ensemble des obligations bien notées"
+      SHY: "Emprunts d'État, 1 à 3 ans"
+      TLT: "Emprunts d'État, plus de 20 ans"
+      LQD: "Entreprises bien notées"
+      HYG: "Entreprises à haut rendement"
+      "GC=F": "Or"
+      "SI=F": "Argent"
+      "HG=F": "Cuivre"
+      "CL=F": "Pétrole (WTI)"
+      "NG=F": "Gaz naturel"
+      "BTC-USD": "Bitcoin"
+      "ETH-USD": "Ethereum"
+      "^IRX": "3 mois"
+      "^FVX": "5 ans"
+      "^TNX": "10 ans"
+      "^TYX": "30 ans"
+      "EURUSD=X": "Euro en dollars"
+      "GBPUSD=X": "Livre en dollars"
+      "USDJPY=X": "Dollar en yens"

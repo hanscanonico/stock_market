@@ -1,0 +1,31 @@
+.market-groups {
+  columns: 2;
+  column-gap: var(--space-6);
+}
+
+.market-groups > section {
+  break-inside: avoid;
+  padding-bottom: var(--space-8);
+}
+
+@media (max-width: 1024px) {
+  .market-groups {
+    columns: 1;
+  }
+}
+
+.market-groups .row-link {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.market-groups .row-link:hover {
+  color: var(--accent);
+}
+
+.market-symbol {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--ink-faint);
+}

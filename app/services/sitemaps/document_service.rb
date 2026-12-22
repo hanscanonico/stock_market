@@ -26,6 +26,7 @@ module Sitemaps
         add_localized_urls(builder, "/movers", priority: "0.8", changefreq: "daily",
                                                lastmod: Assets::MoversService.call.session_date)
         add_performers(builder)
+        add_markets(builder)
         add_localized_urls(builder, "/stock-splits", priority: "0.8", changefreq: "daily",
                                                      lastmod: Assets::StockSplitsService.call.session_date)
         add_localized_urls(builder, "/investment_simulations", priority: "0.7", changefreq: "weekly")
@@ -49,6 +50,16 @@ module Sitemaps
       Assets::YearPerformersService.years.each do |year|
         add_localized_urls(builder, "/best-performing-stocks/#{year}", priority: "0.7", changefreq: "daily",
                                                                        lastmod: lastmod)
+      end
+    end
+
+    def add_markets(builder)
+      Markets::YearService.years.each do |year|
+        groups = Markets::YearService.call(year: year)
+        next if groups.empty?
+
+        add_localized_urls(builder, "/markets/#{year}", priority: "0.7", changefreq: "daily",
+                                                        lastmod: groups.map(&:last_date).max)
       end
     end
 

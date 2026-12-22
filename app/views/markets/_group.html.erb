@@ -1,0 +1,33 @@
+<section id="<%= group.key %>">
+  <h2 class="text-lg font-semibold"><%= t("markets.groups.#{group.key}.title") %></h2>
+  <p class="text-muted text-sm mt-1 mb-3">
+    <% if group.dates != @page.dates %><%= market_dates(group.dates) %><% end %>
+    <%= t("markets.groups.#{group.key}.note") %>
+  </p>
+  <div class="assets-table-container stock-list">
+    <table class="assets-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("assets.index.table.name") %></th>
+          <% unless group.funds? %><th scope="col"><%= t("markets.level") %></th><% end %>
+          <th scope="col"><%= t("markets.change") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% group.rows.each do |row| %>
+          <tr class="asset-table-row">
+            <td class="asset-table-name">
+              <%= link_to t("markets.names").fetch(row.symbol.to_sym), instrument_path(row.symbol), class: "row-link" %>
+              <span class="market-symbol"><%= row.symbol %></span>
+            </td>
+            <% unless group.funds? %><td class="asset-table-price"><%= market_level(group, row) %></td><% end %>
+            <td class="asset-table-change">
+              <%= render "markets/change", group: group, row: row %>
+              <% if row.last_date != group.last_date %><span class="asset-table-price-date"><%= l(row.last_date, format: :session) %></span><% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>

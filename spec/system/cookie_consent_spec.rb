@@ -89,8 +89,9 @@ RSpec.describe "Cookie consent", :js do
 
       after { clear_emulated_width }
 
-      it "takes its own space at the end of the page, below every footer link" do
+      it "follows the screen, then takes its own space below the footer", :aggregate_failures do
         expect(page).to have_css(".cookie-banner:not([hidden])")
+        expect(page.evaluate_script("document.querySelector('.cookie-banner').getBoundingClientRect().bottom < window.innerHeight")).to be(true)
         expect(footer_links_under_the_banner).to be_empty
       end
     end
