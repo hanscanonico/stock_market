@@ -16,6 +16,15 @@ RSpec.describe Arena::SingleAssetResults do
     expect(described_class.build.holding("SPY")).to be_nil
   end
 
+  it "counts the tests that held their asset at the last close" do
+    store("golden_cross", "SPY", sides: { "2025-03-05" => "buy" })
+    store("breakout", "SPY", sides: { "2025-03-05" => "buy", "2025-03-20" => "sell" })
+    store("golden_cross", "QQQ", sides: { "2025-03-06" => "buy" })
+    store("breakout", "QQQ")
+
+    expect(described_class.build.holding_tally).to eq("At the last close, 2 of them were invested.")
+  end
+
   it "forgets an asset that is no longer tested" do
     store("golden_cross", "SPY")
     store("breakout", "SPY")

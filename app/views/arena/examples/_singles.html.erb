@@ -1,6 +1,6 @@
 <%# locals: (singles:, template:) %>
 <h2 class="text-lg font-semibold mb-3"><%= t("arena.examples.single.heading") %></h2>
-<p class="mb-3"><%= singles.tally %></p>
+<p class="mb-3"><%= singles.tally %> <%= singles.holding_tally %></p>
 <div class="assets-table-container mb-6">
   <table class="assets-table arena-singles">
     <thead>
@@ -16,7 +16,10 @@
       <% singles.symbols.each do |symbol| %>
         <% result = singles.result(template, symbol) %>
         <tr class="asset-table-row">
-          <th scope="row"><%= t("arena.examples.assets.#{symbol.downcase}.label") %></th>
+          <th scope="row">
+            <%= t("arena.examples.assets.#{symbol.downcase}.label") %>
+            <span class="block text-xs text-muted font-normal"><%= arena_stance(singles.stance(result)) %></span>
+          </th>
           <td class="font-mono text-right"><%= arena_single_result(result) %></td>
           <td class="font-mono text-right"><%= arena_money(result.benchmark_value) %></td>
           <td class="font-mono text-right"><%= arena_pct(result.max_drawdown_pct) %></td>
