@@ -1016,6 +1016,7 @@ button.category-pill {
 .comparison-card {
   border: var(--border-width-1) solid var(--line);
   background: var(--paper-soft);
+  scroll-margin-top: calc(var(--navbar-height) + var(--space-4));
 }
 
 .comparison-row {

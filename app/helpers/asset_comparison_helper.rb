@@ -13,16 +13,17 @@ module AssetComparisonHelper
     "#{currency_unit(currency)}#{format('%+.2f', value)}"
   end
 
+  def comparison_period_text(period)
+    t("assets.show.comparison.period", from: l(period[:from], format: :session), to: l(period[:to], format: :session))
+  end
+
   def comparison_winner_text(stock, comparison_stock, performance_difference)
     return nil if performance_difference.abs <= 0.01
 
-    diff_abs = format("%.2f", performance_difference.abs)
+    winner, loser = performance_difference.positive? ? [stock, comparison_stock] : [comparison_stock, stock]
 
-    if performance_difference.positive?
-      "#{stock.name} outperformed #{comparison_stock.name} by #{diff_abs}%"
-    else
-      "#{comparison_stock.name} outperformed #{stock.name} by #{diff_abs}%"
-    end
+    t("assets.show.comparison.winner", winner: winner.name, loser: loser.name,
+                                       points: format("%.2f", performance_difference.abs))
   end
 
   def show_comparison_winner?(comparison_stats)

@@ -31,11 +31,15 @@ RSpec.describe Assets::ComparisonStatsService do
         )
       end
 
-      it "returns a hash with main, comparison, and difference stats" do
+      it "returns a hash with the period, main, comparison, and difference stats" do
         result = calculator.call
 
         expect(result).to be_a(Hash)
-        expect(result.keys).to contain_exactly(:main, :comparison, :difference)
+        expect(result.keys).to contain_exactly(:period, :main, :comparison, :difference)
+      end
+
+      it "gives the first and last day both assets have a price" do
+        expect(calculator.call[:period]).to eq(from: 10.days.ago.to_date, to: Date.current)
       end
 
       it "calculates main stock stats correctly" do

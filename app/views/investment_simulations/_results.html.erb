@@ -17,7 +17,7 @@
       </button>
     </div>
     <p class="simulation-period">
-      <%= t("investment_simulations.results.from_to", start: @sim.result[:start_date].strftime("%B %Y"), end: @sim.result[:end_date].strftime("%B %Y")) %>
+      <%= t("investment_simulations.results.from_to", start: l(@sim.result[:start_date], format: "%B %Y"), end: l(@sim.result[:end_date], format: "%B %Y")) %>
     </p>
   </div>
   <%= render "result_cards", result: @sim.result, currency: @sim.asset.currency %>
