@@ -166,4 +166,32 @@ RSpec.describe "Screeners" do
       end
     end
   end
+
+  describe "GET /screeners/:slug" do
+    it "is open to visitors and indexable", :aggregate_failures do
+      get "/screeners/overbought-stocks"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("<title>Overbought Stocks: RSI Above 70").and include('hreflang="fr"')
+      expect(response.body).not_to include("noindex")
+    end
+
+    it "never shows a listed RSI as sitting on the threshold", :aggregate_failures do
+      match = Screeners::ReadyScreensService::Match.new(symbol: "V", name: "Visa Inc.", value: 70.0012, price: 300, change_percent: 0.1)
+      result = Screeners::ReadyScreensService::Result.new(session_date: Date.new(2026, 12, 18),
+                                                          matches: { "overbought-stocks" => [match] })
+      allow(Screeners::ReadyScreensService).to receive(:call).and_return(result)
+
+      [screeners_path, "/screeners/overbought-stocks", "/fr/screeners/overbought-stocks"].each do |path|
+        get path
+        expect(response.body).to include(">70.001<")
+      end
+    end
+
+    it "answers 404 for a screen that does not exist" do
+      get "/screeners/unknown-stocks"
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
 end

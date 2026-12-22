@@ -3,6 +3,9 @@
 module Screeners
   class IndexPage
     SORT_OPTIONS = %w[symbol name current_price value].freeze
+    PREVIEW_ROWS = 5
+
+    delegate :session_date, to: :ready_result
 
     def self.build(params:, ability:, user: nil)
       new(params: params, ability: ability, user: user)
@@ -26,6 +29,10 @@ module Screeners
 
     def accessible?
       @ability.can?(:use_screener, :asset)
+    end
+
+    def ready_screens
+      ReadyScreen::ALL.map { |screen| ReadyScreenPage.build(screen: screen, result: ready_result, limit: PREVIEW_ROWS) }
     end
 
     def submitted?
@@ -62,6 +69,10 @@ module Screeners
     end
 
     private
+
+    def ready_result
+      @ready_result ||= ReadyScreensService.call
+    end
 
     def compute_matches
       return [] unless submitted? && accessible? && criteria.valid?

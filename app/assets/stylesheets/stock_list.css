@@ -1,0 +1,19 @@
+.stock-list .asset-table-name {
+  overflow-wrap: anywhere;
+}
+
+.stock-list .asset-table-change {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .stock-list .assets-table th,
+  .stock-list .assets-table td {
+    padding-inline: var(--space-2) 0;
+  }
+
+  .stock-list .assets-table :is(th, td):last-child,
+  .stock-list .asset-table-change span {
+    padding-inline: var(--space-2);
+  }
+}

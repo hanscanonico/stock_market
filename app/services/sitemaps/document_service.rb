@@ -28,6 +28,7 @@ module Sitemaps
         add_localized_urls(builder, "/investment_simulations", priority: "0.7", changefreq: "weekly")
         add_localized_urls(builder, "/alpha-arena/backtests/new", priority: "0.7", changefreq: "weekly")
         add_localized_urls(builder, "/screeners", priority: "0.7", changefreq: "weekly")
+        add_ready_screens(builder)
         add_localized_urls(builder, "/pricing", priority: "0.5", changefreq: "monthly")
         add_url(builder, "#{SITE_URL}/about", priority: "0.3", changefreq: "yearly")
         add_localized_urls(builder, "/support", priority: "0.3", changefreq: "yearly")
@@ -36,6 +37,14 @@ module Sitemaps
         add_instruments(builder)
       end
       builder.target!
+    end
+
+    def add_ready_screens(builder)
+      session_date = Screeners::ReadyScreensService.call.session_date
+      Screeners::ReadyScreen::ALL.each do |screen|
+        add_localized_urls(builder, "/screeners/#{screen.slug}", priority: "0.8", changefreq: "daily",
+                                                                 lastmod: session_date)
+      end
     end
 
     def add_arena(builder)

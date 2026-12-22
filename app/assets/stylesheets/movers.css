@@ -5,28 +5,8 @@
   margin-top: var(--space-6);
 }
 
-.movers-lists .asset-table-name {
-  overflow-wrap: anywhere;
-}
-
-.movers-lists .asset-table-change {
-  white-space: nowrap;
-}
-
 @media (max-width: 1024px) {
   .movers-lists {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 480px) {
-  .movers-lists .assets-table th,
-  .movers-lists .assets-table td {
-    padding-inline: var(--space-2) 0;
-  }
-
-  .movers-lists .assets-table :is(th, td):last-child,
-  .movers-lists .asset-table-change span {
-    padding-inline: var(--space-2);
   }
 }
