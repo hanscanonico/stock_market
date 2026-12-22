@@ -49,8 +49,7 @@ module Assets
     end
 
     def build_cell(window, history, latest)
-      anchor_date  = window[:anchor].call(@today)
-      anchor_close = close_on_or_before(history, anchor_date)
+      anchor_close = close_with_a_later_bar(history, window[:anchor].call(@today))
 
       return { label: window[:label], value: nil, available: false } if anchor_close.nil?
 
@@ -58,9 +57,10 @@ module Assets
       { label: window[:label], value: change, available: true }
     end
 
-    def close_on_or_before(history, target)
-      index = history.bsearch_index { |(date, _close)| date > target } || history.size
-      history[index - 1].last unless index.zero?
+    # Nil on the last bar: its return would be a false 0% for an asset that stopped trading.
+    def close_with_a_later_bar(history, target)
+      next_index = history.bsearch_index { |(date, _close)| date > target }
+      history[next_index - 1].last if next_index&.positive?
     end
   end
 end
