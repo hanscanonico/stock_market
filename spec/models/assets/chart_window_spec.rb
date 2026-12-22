@@ -48,6 +48,14 @@ RSpec.describe Assets::ChartWindow do
     it "loads comparison_asset" do
       expect(load(compare_with: other.symbol).comparison_asset).to eq(other)
     end
+
+    it "compares with the asset a renamed symbol now stands for" do
+      renamed = create(:stock, symbol: "BNY")
+      window = load(compare_with: "BK")
+
+      expect(window.comparison_asset).to eq(renamed)
+      expect(window.compare_with_symbol).to eq("BNY")
+    end
   end
 
   describe "display currency" do
