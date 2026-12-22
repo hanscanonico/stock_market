@@ -52,7 +52,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
     Arena::Backtest.delete_all
 
     visit arena_examples_path
-    expect(page).to have_text("The first results arrive tomorrow.").and have_no_css("table")
+    expect(page).to have_text("The first results are coming soon.").and have_no_css("table")
     expect(page).to have_css("meta[name=robots][content*=noindex]", visible: :all)
 
     visit new_arena_backtest_path

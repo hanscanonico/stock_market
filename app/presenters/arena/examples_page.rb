@@ -15,8 +15,14 @@ module Arena
       @examples = examples
     end
 
-    def winners_count
-      examples.count(&:beat_holding?)
+    def winners_line
+      return I18n.t("arena.examples.none_yet") if examples.empty?
+      return if examples.one?
+
+      winners = examples.count(&:beat_holding?)
+      return I18n.t("arena.examples.all_won", total: winners) if winners == examples.size
+
+      I18n.t("arena.examples.winners", count: winners, total: examples.size)
     end
   end
 end

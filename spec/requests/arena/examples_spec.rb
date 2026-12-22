@@ -17,7 +17,7 @@ RSpec.describe "Arena::Examples" do
   end
 
   it "answers 404 for an unknown strategy and for one without a result", :aggregate_failures do
-    ["/alpha-arena/examples/moon-shot", "/alpha-arena/examples/breakout"].each do |path|
+    ["/alpha-arena/examples/moon-shot", "/alpha-arena/examples/breakout", "/alpha-arena/examples/golden_cross"].each do |path|
       get path
 
       expect(response).to have_http_status(:not_found)

@@ -22,6 +22,22 @@ RSpec.describe Arena::ExampleBacktestsJob do
     expect(Arena::ExampleBacktestJob.new("breakout").concurrency_key).to eq(user_run.concurrency_key)
   end
 
+  it "lets a user's run go before the examples still waiting" do
+    user_run = Arena::BacktestJob.new(create(:arena_backtest))
+
+    expect(Arena::ExampleBacktestJob.new("breakout").priority).to be > user_run.priority.to_i # the lowest goes first
+  end
+
+  it "skips an example renewed while its job was waiting" do
+    create(:arena_backtest, :example, example_key: "breakout")
+    allow(Arena::ExampleBacktestService).to receive(:call)
+
+    %w[breakout golden_cross unknown].each { |key| Arena::ExampleBacktestJob.perform_now(key) }
+
+    expect(Arena::ExampleBacktestService).to have_received(:call).once
+                                                                 .with(template: Arena::RuleTemplate.find("golden_cross"))
+  end
+
   it "is scheduled every day" do
     options = ActiveSupport::ConfigurationFile.parse(Rails.root.join("config/recurring.yml"))
                                               .dig("production", "arena_example_backtests")

@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # Queues each example that is missing, a week old or whose rules changed, as a job of its own so that a user's
-  # run can go in between.
+  # Queues each example that is missing, a week old or whose rules changed.
   class ExampleBacktestsJob < ApplicationJob
     queue_as :maintenance
 

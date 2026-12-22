@@ -8,7 +8,7 @@ module Arena
     attr_reader :result
 
     def self.build(slug:)
-      template = RuleTemplate.find(slug.to_s.underscore)
+      template = RuleTemplate.all.detect { |candidate| candidate.slug == slug }
       example = template && Backtest.examples.find_by(example_key: template.key)
       raise ActiveRecord::RecordNotFound unless example
 

@@ -6,7 +6,7 @@
     <h1 class="arena-title"><%= t("arena.examples.headline") %></h1>
     <p class="arena-lead">
       <%= t("arena.examples.lead", stake: arena_money(Arena::Backtest::STAKE)) %>
-      <%= t(@page.examples.any? ? "arena.examples.winners" : "arena.examples.none_yet", count: @page.winners_count, total: @page.examples.size) %>
+      <%= @page.winners_line %>
     </p>
   </header>
 
