@@ -89,7 +89,7 @@ module Assets
     end
 
     def resolve_comparison
-      @compare_with_symbol = CGI.unescape(@params[:compare_with].to_s)
+      @compare_with_symbol = SymbolsNames::Successors.current(CGI.unescape(@params[:compare_with].to_s))
       return if compare_with_symbol.blank?
 
       @comparison_asset = Asset.find_by_symbol(compare_with_symbol)
