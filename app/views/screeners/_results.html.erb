@@ -39,7 +39,7 @@
                 <span class="badge badge-<%= match[:asset].category %>"><%= category_display_name(match[:asset].category) %></span>
               </td>
               <td class="font-mono text-sm"><%= match[:value]&.round(4) %></td>
-              <td class="font-mono text-sm"><%= format_asset_price(match[:asset].current_price, match[:asset].currency) %></td>
+              <td class="font-mono text-sm"><%= instrument_price(match[:asset], match[:asset].current_price) %></td>
             </tr>
           <% end %>
         </tbody>

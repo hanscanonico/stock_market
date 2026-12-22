@@ -69,7 +69,7 @@
     <h1 class="asset-name"><%= @show.asset.processed_name %></h1>
 
     <% if @show.asset.current_price %>
-      <div class="asset-price"><%= format_asset_price(@show.asset.current_price, @show.asset.currency) %></div>
+      <div class="asset-price"><%= instrument_price(@show.asset, @show.asset.current_price) %></div>
       <% if @show.price_date %>
         <p class="asset-price-meta"><%= t("assets.show.price_meta", date: l(@show.price_date, format: :session)) %></p>
       <% end %>
@@ -78,7 +78,7 @@
     <% if @show.asset_daily_change %>
       <div class="asset-delta <%= @show.delta_css_class %>">
         <span class="asset-delta-pill">
-          <%= @show.delta_arrow %> <%= @show.delta_sign %><%= @show.asset_daily_change %>%
+          <%= @show.delta_arrow %> <%= signed_change(@show.asset_daily_change, points: @show.asset.rate?) %>
         </span>
         <% if @show.delta_date %>
           <span class="asset-delta-meta"><%= t("assets.show.delta_meta_session", date: l(@show.delta_date, format: :session)) %></span>
@@ -89,10 +89,10 @@
     <% if @show.year_range %>
       <p class="asset-price-meta">
         <%= t("assets.show.year_range.#{@show.year_range_closes_key}",
-              low: format_asset_price(@show.year_range.low, @show.asset.currency),
-              high: format_asset_price(@show.year_range.high, @show.asset.currency)) %>
+              low: instrument_price(@show.asset, @show.year_range.low),
+              high: instrument_price(@show.asset, @show.year_range.high)) %>
         <%= t("assets.show.year_range.#{@show.year_range.position}",
-              percent: number_to_percentage(@show.year_range.percent_below_high, precision: 2)) %>
+              percent: year_range_gap(@show.asset, @show.year_range)) %>
       </p>
     <% end %>
 

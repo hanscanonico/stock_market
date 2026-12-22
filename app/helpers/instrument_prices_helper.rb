@@ -1,0 +1,43 @@
+# frozen_string_literal: true
+
+# Writes each kind of instrument in its own unit: rates in percent, indexes in points, pairs down to the pip.
+module InstrumentPricesHelper
+  PAIR_PRECISION = 4
+  # Units too small for four decimals: their pip is the second one.
+  SMALL_UNIT_PRECISION = { "JPY" => 2, "KRW" => 2 }.freeze
+
+  def instrument_price(asset, value, currency: asset.currency)
+    return "—" if value.nil?
+    return pair_price(value, currency) if asset.category == "foreign_exchange"
+    return format_asset_price(value, currency) unless currency == asset.currency
+
+    case asset.category
+    when "interest_rate" then number_to_percentage(value, precision: 2)
+    when "index" then number_with_precision(value, precision: 2, delimiter: ",")
+    else format_asset_price(value, currency)
+    end
+  end
+
+  def instrument_price_change(asset, value, currency: asset.currency)
+    asset.rate? ? signed_change(value, points: true) : instrument_price(asset, value, currency: currency)
+  end
+
+  def signed_change(change, points: false)
+    change = change.round(2)
+    written = change.zero? ? "0.00" : format("%+.2f", change)
+    points ? t("instrument_prices.points", value: written) : "#{written}%"
+  end
+
+  def year_range_gap(asset, range)
+    return t("instrument_prices.points", value: format("%.2f", range.below_high)) if asset.rate?
+
+    number_to_percentage(range.percent_below_high, precision: 2)
+  end
+
+  private
+
+  def pair_price(value, currency)
+    precision = SMALL_UNIT_PRECISION.fetch(currency, PAIR_PRECISION)
+    number_to_currency(value, unit: currency_unit(currency), precision: precision)
+  end
+end

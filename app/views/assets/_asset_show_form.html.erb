@@ -17,7 +17,7 @@
                        { class: "form-select compare-select", data: { controller: "tom-select", tom_select_options_url_value: asset_options_instruments_path(exclude: @show.asset.symbol, format: :json), asset_category_filter_target: "comparisonSelect", action: "change->asset-category-filter#comparisonChanged" } } %>
         <% end %>
       </div>
-      <% if @show.available_currencies.size > 1 %>
+      <% if @show.convertible? %>
         <div class="date-input-group">
           <%= f.label :display_currency, t("assets.show.date_filter.display_currency"), class: "form-label" %>
           <%= f.select :display_currency,

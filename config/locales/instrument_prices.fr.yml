@@ -1,0 +1,11 @@
+fr:
+  instrument_prices:
+    points: "%{value} pt"
+    chart:
+      title: "Cours de %{symbol}"
+      rate_title: "Taux %{symbol}"
+      rate_heading: "Graphique du taux"
+      price_axis: "Cours (%{unit})"
+      rate_axis: "Taux (%)"
+      index_axis: "Points"
+      comparison_axis: "Performance (%)"

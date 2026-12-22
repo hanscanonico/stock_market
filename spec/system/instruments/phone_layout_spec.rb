@@ -83,9 +83,9 @@ RSpec.describe "Instrument page on a phone", :js do
 
   [390, 360, 320].each do |width|
     it "fits the longest prices on a #{width} px wide screen", :aggregate_failures do
-      create(:index, symbol: "^BVSP", name: "Bovespa", currency: "BRL", current_price: 167_388)
+      create(:crypto, symbol: "BTC-USD", name: "Bitcoin", currency: "BRL", current_price: 167_388)
       emulate_width(width)
-      visit instrument_path(symbol: "^BVSP")
+      visit instrument_path(symbol: "BTC-USD")
 
       expect(page).to have_css(".asset-price", text: "R$167,388.00")
       expect(page_scroll_width).to eq(0)

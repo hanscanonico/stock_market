@@ -3,8 +3,8 @@
     <div class="returns-cell">
       <div class="returns-label"><%= cell[:label] %></div>
       <% if cell[:available] %>
-        <div class="returns-value <%= @show.returns_cell_css_class(cell[:value]) %>">
-          <%= @show.formatted_return(cell[:value]) %>
+        <div class="returns-value <%= @show.return_change(cell).negative? ? "neg" : "pos" %>">
+          <%= signed_change(@show.return_change(cell), points: @show.asset.rate?) %>
         </div>
       <% else %>
         <div class="returns-value returns-value-unavailable">—</div>

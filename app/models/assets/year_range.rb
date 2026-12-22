@@ -35,6 +35,7 @@ module Assets
       @close <= low ? :at_low : :between
     end
 
-    def percent_below_high = (high - @close) / high * 100
+    def below_high = high - @close
+    def percent_below_high = below_high / high * 100
   end
 end
