@@ -1,0 +1,39 @@
+fr:
+  purchase_days:
+    nav: "Quel jour du mois investir"
+    seo:
+      title: "Quel jour du mois investir ? Le calcul sur le CAC 40 et le S&P 500"
+      description: "Ce que sont devenus 100 € par mois dans le CAC 40 et 100 $ dans le S&P 500 en 10, 20 et 30 ans selon le jour du mois, et l'écart entre la meilleure et la pire date."
+    llms_txt:
+      title: "Quel jour du mois investir"
+      description: "Ce que sont devenus 100 € par mois dans le CAC 40 et 100 $ dans le S&P 500 en 10, 20 et 30 ans, selon le jour du mois où ils ont été investis."
+    title: "Quel jour du mois investir ?"
+    intro: "Beaucoup de gens investissent la même somme chaque mois. Voici ce que sont devenus 100 € par mois dans le CAC 40 et 100 $ dans le S&P 500 selon le jour du versement, pour chaque date du 1er au 25 et pour la dernière séance du mois."
+    basis:
+      included: "Dividendes réinvestis. Jusqu'au %{date}."
+      excluded: "Hors dividendes. Jusqu'au %{date}."
+    headline: "En %{years} ans, %{paid} investis mois après mois sont devenus %{best} à la meilleure date et %{worst} à la pire : un écart de %{gap}."
+    table: "%{name} : valeur selon le jour d'achat"
+    day: "Jour"
+    years:
+      one: "1 an"
+      other: "%{count} ans"
+    days:
+      "1": "1er"
+      "2": "2"
+      "3": "3"
+      "21": "21"
+      "22": "22"
+      "23": "23"
+      last: "Dernière séance"
+      other: "%{day}"
+    last: "Dernière"
+    on_date: "le %{day}"
+    best: "Meilleure date"
+    worst: "Pire date"
+    reading:
+      title: "Bien lire ces tableaux"
+      purchase: "Sous chaque durée figure la somme investie au total. Le pourcentage est l'écart avec le 1er du mois. L'achat se fait à la clôture du jour, ou à celle de la séance suivante si la Bourse est fermée. Les parts s'achètent en fractions, et les frais et les impôts ne sont pas comptés. Le mois en cours est laissé de côté."
+      early: "Une somme investie en début de mois reste un peu plus longtemps dans l'indice. Quand l'indice monte au fil des ans, cela explique une partie de l'écart. La meilleure date sur une période ne dit rien de la suivante."
+      dividends: "Notre historique quotidien du CAC 40 ne contient pas les dividendes : ses montants sont donc plus bas que ceux d'un fonds qui les réinvestit."
+    simulate: "Essayer avec votre somme et vos dates dans le simulateur"

@@ -69,7 +69,7 @@ dollar-cost-averaging:
   category: strategies
   slugs: { en: dollar-cost-averaging, fr: strategie-dca-investissement-programme }
   published_on: 2026-03-18
-  updated_on: 2026-11-04
+  updated_on: 2026-12-22
   related: [lump-sum-vs-dollar-cost-averaging, time-in-the-market-vs-timing-the-market, invest-100-a-month-in-bitcoin, sp-500-historical-returns]
   instruments: ["^GSPC", "^SP500TR", VOO, BTC-USD]
 

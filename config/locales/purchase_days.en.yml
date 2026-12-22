@@ -1,0 +1,39 @@
+en:
+  purchase_days:
+    nav: "Which day of the month to invest"
+    seo:
+      title: "Which Day of the Month to Invest? S&P 500 and CAC 40 Results"
+      description: "What $100 a month in the S&P 500 and €100 a month in the CAC 40 became over 10, 20 and 30 years, by day of the month, and the gap between the best and worst dates."
+    llms_txt:
+      title: "Which day of the month to invest"
+      description: "What $100 a month in the S&P 500 and €100 a month in the CAC 40 became over 10, 20 and 30 years, by the day of the month it was invested on."
+    title: "Which day of the month to invest?"
+    intro: "Many people invest the same amount every month. Here is what $100 a month in the S&P 500 and €100 a month in the CAC 40 became, by the day it was invested on, for each date from the 1st to the 25th and for the last session of the month."
+    basis:
+      included: "Dividends reinvested. Up to %{date}."
+      excluded: "Without dividends. Up to %{date}."
+    headline: "Over %{years} years, %{paid} invested month by month became %{best} on the best date and %{worst} on the worst: a gap of %{gap}."
+    table: "%{name}: value by day of purchase"
+    day: "Day"
+    years:
+      one: "1 year"
+      other: "%{count} years"
+    days:
+      "1": "1st"
+      "2": "2nd"
+      "3": "3rd"
+      "21": "21st"
+      "22": "22nd"
+      "23": "23rd"
+      last: "Last session"
+      other: "%{day}th"
+    last: "Last"
+    on_date: "%{day}"
+    best: "Best date"
+    worst: "Worst date"
+    reading:
+      title: "How to read these tables"
+      purchase: "Under each number of years is the total invested. The percentage is the gap with the 1st of the month. A purchase is made at the day's close, or at the next session's when the market is closed. Shares can be bought in fractions, and fees and taxes are not counted. The month in progress is left out."
+      early: "Money invested early in the month stays in the index a little longer. When the index rises over the years, that explains part of the gap. The best date over one period says nothing about the next."
+      dividends: "Our daily history of the CAC 40 has no dividends, so its amounts are lower than those of a fund that reinvests them."
+    simulate: "Try it with your own amount and dates in the simulator"

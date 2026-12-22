@@ -1,0 +1,25 @@
+<% set_seo(title: t("purchase_days.seo.title"), description: t("purchase_days.seo.description"),
+           canonical: purchase_days_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1 class="text-2xl font-bold"><%= t("purchase_days.title") %></h1>
+  <p class="mt-4"><%= t("purchase_days.intro") %></p>
+  <% if @page.indexes.any? %>
+    <%= render partial: "index_table", collection: @page.indexes, as: :index %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("purchase_days.reading.title") %></h2>
+    <% %w[purchase early dividends].each do |note| %>
+      <p class="mt-2"><%= t("purchase_days.reading.#{note}") %></p>
+    <% end %>
+    <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("purchase_days.simulate"), investment_simulations_path %></li>
+      <% %w[dollar-cost-averaging lump-sum-vs-dollar-cost-averaging].each do |id| %>
+        <li class="mt-1"><%= link_to_article id %></li>
+      <% end %>
+      <li class="mt-1"><%= link_to t("holding_periods.nav"), holding_periods_path %></li>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

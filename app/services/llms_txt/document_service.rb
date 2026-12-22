@@ -15,6 +15,7 @@ module LlmsTxt
       "/markets" => "markets.llms_txt",
       "/cac-40-stocks" => "cac40_stocks.llms_txt",
       "/holding-periods" => "holding_periods.llms_txt",
+      "/monthly-investing-day" => "purchase_days.llms_txt",
       "/bear-markets" => "bear_markets.llms_txt",
       "/record-highs" => "record_highs.llms_txt",
       "/best-and-worst-days" => "extremes.llms_txt",
