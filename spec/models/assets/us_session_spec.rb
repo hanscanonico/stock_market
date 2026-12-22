@@ -31,4 +31,40 @@ RSpec.describe Assets::UsSession do
 
     expect(described_class.new).to have_attributes(date: nil, stocks: be_empty)
   end
+
+  describe ".last_sync_finished_at" do
+    def finish(category, at) = create(:asset_sync_run, :completed, category: category, finished_at: at)
+
+    it "is the newest end of a run over the stocks, or over every category, which names none", :aggregate_failures do
+      finish("stock", Time.utc(2026, 12, 21, 4))
+      expect(described_class.last_sync_finished_at).to eq(Time.utc(2026, 12, 21, 4))
+
+      finish(nil, Time.utc(2026, 12, 21, 11))
+      expect(described_class.last_sync_finished_at).to eq(Time.utc(2026, 12, 21, 11))
+    end
+
+    it "leaves out the other categories" do
+      finish("stock", Time.utc(2026, 12, 21, 4))
+      finish("crypto", Time.utc(2026, 12, 21, 5))
+
+      expect(described_class.last_sync_finished_at).to eq(Time.utc(2026, 12, 21, 4))
+    end
+  end
+
+  describe ".syncing?" do
+    it "is true during a run over the stocks or over every category", :aggregate_failures do
+      ["stock", nil].each do |category|
+        run = create(:asset_sync_run, category: category)
+        expect(described_class).to be_syncing
+        run.destroy!
+      end
+    end
+
+    it "is false during a run over another category, and for a run that lost its jobs" do
+      create(:asset_sync_run, category: "crypto")
+      create(:asset_sync_run, :stalled, category: "stock")
+
+      expect(described_class).not_to be_syncing
+    end
+  end
 end

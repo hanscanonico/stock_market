@@ -66,6 +66,15 @@ RSpec.describe Assets::YearPerformersService do
     expect(result.best.first).to have_attributes(symbol: "SOLD", change_since: nil)
   end
 
+  it "says nothing of the time since for a stock that stopped trading during the next year" do
+    3.times { |i| stock_with("S#{i}", last: 101.0) }
+    sold = stock_with("SOLD", last: 200.0, now: nil)
+    seed_asset_values(sold, [Date.new(2026, 6, 15)]) { { close: 250.0 } }
+
+    expect(sold.reload.current_price_date).to eq(Date.new(2026, 6, 15))
+    expect(result.best.first).to have_attributes(symbol: "SOLD", change_since: nil)
+  end
+
   it "gives the return of the S&P 500 with dividends over the same days" do
     stock_with("AAA", last: 110.0)
     expect(result.benchmark).to be_nil

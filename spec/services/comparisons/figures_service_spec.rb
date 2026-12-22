@@ -117,6 +117,41 @@ RSpec.describe Comparisons::FiguresService do
     end
   end
 
+  context "with a stock that closed under a cent during the year" do
+    before do
+      [stock, etf].each { |asset| seed_closes(asset, from: Date.new(2024, 1, 2), to: Date.new(2026, 12, 21)) }
+    end
+
+    def year_range_gaps_with_a_close_of(close)
+      stock.asset_values.find_by!(date: Date.new(2026, 7, 10)).update!(close: close)
+      figures(etf, stock).year_range_gaps
+    end
+
+    it "names it for its 52-week distance, which its instrument page leaves out too", :aggregate_failures do
+      expect(year_range_gaps_with_a_close_of(0.0099)).to contain_exactly(have_attributes(asset: stock, year_range: :low))
+      expect(year_range_gaps_with_a_close_of(0.01)).to be_empty
+    end
+  end
+
+  context "with a break in the prices around the start of a period" do
+    def three_months_after_a_break_of(days)
+      [stock, etf].each do |asset|
+        seed_closes(asset, from: Date.new(2025, 1, 2), to: Date.new(2026, 9, 18))
+        seed_closes(asset, from: Date.new(2026, 9, 18) + days, to: Date.new(2026, 12, 21), start: 200.0)
+      end
+      figures(stock, etf).windows.find { |window| window.label == "3M" }
+    end
+
+    it "measures across ten days" do
+      expect(three_months_after_a_break_of(10)).to have_attributes(changes: all(be_positive), gap: nil)
+    end
+
+    it "dashes both columns across eleven" do
+      expect(three_months_after_a_break_of(11))
+        .to have_attributes(changes: [nil, nil], gap: Date.new(2026, 9, 18)..Date.new(2026, 9, 29))
+    end
+  end
+
   context "with a stock whose prices have a hole of five weeks" do
     before do
       [stock, etf].each { |asset| seed_closes(asset, from: Date.new(2019, 1, 2), to: Date.new(2026, 7, 17)) }
