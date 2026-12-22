@@ -28,18 +28,17 @@ module Indicators
     private
 
     def compute_series(all_data)
+      highs = all_data.pluck(:high)
+      lows  = all_data.pluck(:low)
       up_series   = Array.new(all_data.size)
       down_series = Array.new(all_data.size)
 
-      all_data.each_with_index do |_, i|
-        next if i < @period
-
-        window = all_data[(i - @period)..i]
-        # Index 0 = oldest bar, @period = newest bar; Aroon = (position of extreme) / period * 100
-        high_pos = window.each_with_index.max_by { |b, _| b[:high] }.last
-        low_pos  = window.each_with_index.min_by { |b, _| b[:low] }.last
-        up_series[i]   = 100.0 * high_pos / @period
-        down_series[i] = 100.0 * low_pos / @period
+      (@period...all_data.size).each do |i|
+        window_highs = highs[(i - @period)..i]
+        window_lows  = lows[(i - @period)..i]
+        # Position 0 is the oldest bar; a tie goes to the most recent bar, as in TA-Lib.
+        up_series[i]   = 100.0 * window_highs.rindex(window_highs.max) / @period
+        down_series[i] = 100.0 * window_lows.rindex(window_lows.min) / @period
       end
 
       [up_series, down_series]

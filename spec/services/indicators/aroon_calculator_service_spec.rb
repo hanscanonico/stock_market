@@ -64,6 +64,46 @@ RSpec.describe Indicators::AroonCalculatorService do
       end
     end
 
+    context "with the extreme shared by two bars" do
+      let(:period) { 3 }
+
+      context "with today matching the period's oldest high" do
+        it "returns 100 for Aroon Up" do
+          values = build_values([10.0, 8.0, 8.0, 10.0], [5.0, 6.0, 6.0, 7.0])
+          result = described_class.call(asset_values: values, period: period)
+
+          expect(result[:up].last).to be_within(0.01).of(100.0)
+        end
+      end
+
+      context "with today matching the period's oldest low" do
+        it "returns 100 for Aroon Down" do
+          values = build_values([9.0, 9.0, 9.0, 9.0], [5.0, 6.0, 6.0, 5.0])
+          result = described_class.call(asset_values: values, period: period)
+
+          expect(result[:down].last).to be_within(0.01).of(100.0)
+        end
+      end
+
+      context "with the highest high on the two oldest bars" do
+        it "dates Aroon Up from the more recent of them" do
+          values = build_values([10.0, 10.0, 8.0, 7.0], [5.0, 5.5, 6.0, 6.5])
+          result = described_class.call(asset_values: values, period: period)
+
+          expect(result[:up].last).to be_within(0.01).of(100.0 / 3)
+        end
+      end
+
+      context "with the lowest low on the two oldest bars" do
+        it "dates Aroon Down from the more recent of them" do
+          values = build_values([9.0, 8.5, 8.0, 7.5], [5.0, 5.0, 6.0, 7.0])
+          result = described_class.call(asset_values: values, period: period)
+
+          expect(result[:down].last).to be_within(0.01).of(100.0 / 3)
+        end
+      end
+    end
+
     context "with warmup_values" do
       it "returns the same length as asset_values" do
         warmup = build_values(Array.new(25, 100.0), Array.new(25, 90.0))
