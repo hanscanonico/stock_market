@@ -1,0 +1,42 @@
+fr:
+  quarters:
+    nav: "La Bourse par trimestre"
+    seo:
+      title: "CAC 40 par trimestre : toutes les variations depuis 1990"
+      description: "Chaque trimestre du CAC 40 depuis 1990 et du S&P 500 depuis 1950, année par année : part de hausses, moyenne, meilleur, pire et dernier trimestre."
+    llms_txt:
+      title: "Le CAC 40 et le S&P 500 trimestre par trimestre"
+      description: "Variation de chaque trimestre et de chaque année depuis 1990 et 1950, part de hausses, moyenne, meilleur et pire de chaque trimestre de l'année, et dernier trimestre jusqu'à la dernière clôture."
+    title: "Le CAC 40 et le S&P 500 trimestre par trimestre"
+    intro: "La variation de chaque indice à chaque trimestre, année par année, et le trimestre de l'année qui lui a le mieux réussi. Le dernier trimestre est recalculé après chaque séance."
+    name: "T%{number} %{year}"
+    short_name: "T%{number}"
+    ordinals:
+      q1: "premier"
+      q2: "deuxième"
+      q3: "troisième"
+      q4: "quatrième"
+    latest_html: "<strong>%{name}, jusqu'à la clôture du %{date} : %{change}</strong>"
+    rises: "Depuis %{year}, l'indice a progressé lors de %{share} des trimestres complets."
+    averages: "Le %{highest} trimestre a la moyenne la plus haute (%{high}), et le %{lowest} la plus basse (%{low})."
+    extremes: "Meilleur trimestre : %{best} (%{best_change}). Pire : %{worst} (%{worst_change})."
+    seasons_table: "%{name} : hausses, moyenne, meilleur et pire de chaque trimestre"
+    years_title: "Tous les trimestres depuis %{year}, en %"
+    years_table: "%{name} : variation de chaque trimestre et de chaque année, en %"
+    columns:
+      quarter: "Trim."
+      rises: "Hausses"
+      average: "Moyenne"
+      best: "Meilleur"
+      worst: "Pire"
+      year: "Année"
+      whole_year: "Année entière"
+    asterisk: "* Jusqu'à la clôture du %{date}."
+    empty: "Pas encore assez de clôtures pour mesurer un trimestre."
+    notes:
+      sp500: "Le quatrième trimestre du S&P 500 a monté plus souvent que les autres, et il a quand même perdu 23 % en 1987 comme en 2008. L'indice compte 500 actions depuis le 4 mars 1957. Avant cette date, les chiffres sont ceux de l'indice de 90 actions qui l'a précédé."
+      cac40: "Nos clôtures du CAC 40 commencent en mars 1990 : le tableau démarre donc au deuxième trimestre de cette année-là."
+    reading:
+      title: "Bien lire ces tableaux"
+      changes: "Un trimestre va de la dernière clôture du trimestre précédent à sa propre dernière clôture, et une année part de la dernière clôture de l'année d'avant. Le dernier trimestre entre dans les moyennes une fois le suivant commencé."
+      tendency: "Ce sont des tendances, pas une prévision : un trimestre souvent en hausse peut aussi connaître de très fortes baisses."

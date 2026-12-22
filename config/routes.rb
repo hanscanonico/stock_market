@@ -75,6 +75,7 @@ Rails.application.routes.draw do
     resources :streaks, path: "winning-and-losing-streaks", only: :index
     resources :daily_moves, path: "big-daily-moves", only: :index
     resources :calendar_months, path: "returns-by-month", only: :index
+    resources :quarters, path: "returns-by-quarter", only: :index
     resources :weekdays, path: "returns-by-weekday", only: :index
     resources :january_barometers, path: "january-barometer", only: :index
     resources :presidential_cycles, path: "presidential-cycle", only: :index
