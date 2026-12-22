@@ -69,7 +69,7 @@ RSpec.describe Sitemaps::DocumentService do
     expect(xml).not_to include("my-sandbox", "retired-agent")
   end
 
-  %w[/screeners /screeners/oversold-stocks /screeners/overbought-stocks /movers /best-performing-stocks /cac-40-stocks /most-volatile-stocks /index-statistics /holding-periods /monthly-investing-day /bear-markets /stock-market-corrections /intra-year-declines /record-highs /market-milestones /latest-sessions /best-and-worst-days /winning-and-losing-streaks /big-daily-moves /returns-by-month /returns-by-quarter /sell-in-may /returns-by-weekday /next-year-returns /january-barometer /super-bowl-indicator /presidential-cycle /stocks-by-president /cac-40-elections /when-stocks-fall /stock-splits /stock-alerts /investment_simulations /support].each do |path|
+  %w[/screeners /screeners/oversold-stocks /screeners/overbought-stocks /movers /best-performing-stocks /cac-40-stocks /most-volatile-stocks /index-statistics /holding-periods /monthly-investing-results /monthly-investing-day /bear-markets /stock-market-corrections /intra-year-declines /record-highs /market-milestones /latest-sessions /best-and-worst-days /winning-and-losing-streaks /big-daily-moves /returns-by-month /returns-by-quarter /sell-in-may /returns-by-weekday /next-year-returns /january-barometer /super-bowl-indicator /presidential-cycle /stocks-by-president /cac-40-elections /when-stocks-fall /stock-splits /stock-alerts /investment_simulations /support].each do |path|
     it "lists #{path} in both languages" do
       expect(alternates("#{site}#{path}")).to include("fr" => "#{site}/fr#{path}")
       expect(alternates("#{site}/fr#{path}")).to include("en" => "#{site}#{path}")

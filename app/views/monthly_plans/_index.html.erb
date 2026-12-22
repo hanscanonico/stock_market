@@ -1,0 +1,61 @@
+<h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<p class="text-muted text-sm mt-1"><%= t("purchase_days.basis.#{index.dividends}", date: l(index.last_date, format: :session)) %></p>
+<p class="mt-2"><strong><%= monthly_plans_headline(index) %></strong></p>
+<h3 class="text-base font-semibold mt-6"><%= t("monthly_plans.finished.title") %></h3>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("monthly_plans.finished.table", name: index.name) %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("monthly_plans.finished.length") %></th>
+        <% index.periods.each do |period| %>
+          <th scope="col">
+            <%= t("purchase_days.years", count: period.years) %>
+            <span class="period-table-note whitespace-normal"><%= t("monthly_plans.finished.paid", paid: article_money(period.paid, index.currency)) %></span>
+          </th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% %i[worst median best].each do |rank| %>
+        <tr>
+          <th scope="row"><%= t("monthly_plans.finished.#{rank}") %></th>
+          <% index.periods.each do |period| %>
+            <% if rank == :median %>
+              <td><%= article_money(period.median, index.currency) %></td>
+            <% else %>
+              <%= monthly_plan_cell(period.public_send(rank), index.currency) %>
+            <% end %>
+          <% end %>
+        </tr>
+      <% end %>
+      <tr>
+        <th scope="row"><span class="whitespace-normal"><%= t("monthly_plans.finished.losing") %></span></th>
+        <% index.periods.each do |period| %>
+          <td><%= t("monthly_plans.finished.count", count: period.losing, total: period.total) %></td>
+        <% end %>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<h3 class="text-base font-semibold mt-6"><%= t("monthly_plans.starts.title", date: l(index.last_date, format: :session)) %></h3>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("monthly_plans.starts.table", name: index.name) %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <% %w[year paid value gain].each do |column| %>
+          <th scope="col"><span class="whitespace-normal"><%= t("monthly_plans.starts.#{column}") %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% index.starts.each do |start| %>
+        <tr>
+          <th scope="row"><%= start.year %></th>
+          <td><%= article_money(start.paid, index.currency) %></td>
+          <td><%= article_money(start.value, index.currency) %></td>
+          <td class="<%= article_change_class(start.gain) %>"><%= article_percent(start.gain, precision: 0) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

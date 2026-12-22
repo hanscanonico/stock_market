@@ -22,6 +22,7 @@ RSpec.describe "French tool and support pages" do
     "/most-volatile-stocks" => "/fr/most-volatile-stocks",
     "/index-statistics" => "/fr/index-statistics",
     "/holding-periods" => "/fr/holding-periods",
+    "/monthly-investing-results" => "/fr/monthly-investing-results",
     "/monthly-investing-day" => "/fr/monthly-investing-day",
     "/bear-markets" => "/fr/bear-markets",
     "/stock-market-corrections" => "/fr/stock-market-corrections",
