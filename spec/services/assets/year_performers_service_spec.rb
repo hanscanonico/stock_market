@@ -43,6 +43,12 @@ RSpec.describe Assets::YearPerformersService do
     expect(result.median.to_f).to eq(6.0)
   end
 
+  it "rounds the median once, after averaging the two stocks in the middle" do
+    { "A" => 108.55, "B" => 108.65 }.each { |symbol, last| stock_with(symbol, last: last) }
+
+    expect(result.median.to_f).to eq(8.6)
+  end
+
   it "compares only the dollar stocks that traded on both days and ended the year at a dollar or more" do
     stock_with("USD", last: 110.0)
     stock_with("EUR.PA", last: 150.0, currency: "EUR")

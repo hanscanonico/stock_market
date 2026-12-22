@@ -58,20 +58,24 @@ module Assets
     end
 
     def performers
-      @performers ||= begin
+      @performers ||= compared_stocks.map { |stock, first, last| performer(stock, first, last) }
+    end
+
+    def compared_stocks
+      @compared_stocks ||= begin
         first_closes = closes_on(first_date)
         last_closes = closes_on(last_date)
         session.us_stocks.filter_map do |stock|
           first = first_closes[stock.id]
           last = last_closes[stock.id]
-          performer(stock, first, last) if first&.positive? && last && last >= UsSession::MIN_PRICE
+          [stock, first, last] if first&.positive? && last && last >= UsSession::MIN_PRICE
         end
       end
     end
 
     def performer(stock, first, last)
-      Performer.new(symbol: stock.symbol, name: stock.processed_name, change_percent: change(first, last),
-                    change_since: (change(last, stock.current_price) if traded_since?(stock)))
+      Performer.new(symbol: stock.symbol, name: stock.processed_name, change_percent: change(first, last).round(1),
+                    change_since: (change(last, stock.current_price).round(1) if traded_since?(stock)))
     end
 
     def traded_since?(stock)
@@ -83,11 +87,11 @@ module Assets
     end
 
     def change(first, last)
-      PriceChange.new(first_price: first, last_price: last).percent_change.round(1)
+      PriceChange.new(first_price: first, last_price: last).percent_change
     end
 
     def median
-      sorted = performers.map(&:change_percent).sort
+      sorted = compared_stocks.map { |_stock, first, last| change(first, last) }.sort
       middle = sorted[((sorted.size - 1) / 2)..(sorted.size / 2)]
       (middle.sum / middle.size).round(1) if sorted.any?
     end
@@ -95,7 +99,7 @@ module Assets
     def benchmark
       closes = Value.where(asset_id: Asset.where(symbol: BENCHMARK).select(:id), date: [first_date, last_date])
                     .order(:date).pluck(:close)
-      change(*closes) if closes.size == 2
+      change(*closes).round(1) if closes.size == 2
     end
   end
 end
