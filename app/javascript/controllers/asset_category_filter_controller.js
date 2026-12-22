@@ -4,7 +4,8 @@ export default class extends Controller {
   static targets = ["pill", "mainSelect", "comparisonSelect", "currencySelect", "selectFrame"]
   static values = {
     nativeCurrenciesLabel: { type: String, default: "—" },
-    optionsUrl: String
+    optionsUrl: String,
+    currency: String
   }
 
   filter(event) {
@@ -49,7 +50,7 @@ export default class extends Controller {
       select.value = ""
     } else {
       if (blankOption) blankOption.remove()
-      if (select.options.length > 0) select.selectedIndex = 0
+      select.value = this.currencyValue
     }
   }
 }
