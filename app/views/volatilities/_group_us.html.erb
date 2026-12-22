@@ -1,0 +1,10 @@
+<div class="movers-lists">
+  <div>
+    <h3 class="text-lg font-semibold mb-3"><%= t("volatilities.steadiest") %></h3>
+    <%= render "table", rows: group.steadiest %>
+  </div>
+  <div>
+    <h3 class="text-lg font-semibold mb-3"><%= t("volatilities.most_volatile") %></h3>
+    <%= render "table", rows: group.most_volatile %>
+  </div>
+</div>

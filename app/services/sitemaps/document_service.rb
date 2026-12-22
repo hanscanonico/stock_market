@@ -59,6 +59,8 @@ module Sitemaps
       end
       add_localized_urls(builder, "/cac-40-stocks", priority: "0.8", changefreq: "daily",
                                                     lastmod: Cac40Stocks::IndexPage.build.session_date)
+      add_localized_urls(builder, "/most-volatile-stocks", priority: "0.8", changefreq: "daily",
+                                                           lastmod: Volatilities::IndexPage.build.last_date)
     end
 
     def add_markets(builder)
