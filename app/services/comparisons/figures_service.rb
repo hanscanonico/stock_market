@@ -22,7 +22,7 @@ module Comparisons
     end
 
     def call
-      return if shared_dates.empty?
+      return if end_date.nil?
 
       Result.new(end_date: end_date, stale: stale?, later_start: sides.max_by(&:first_date), sides: sides,
                  windows: windows, year_range_gaps: year_range_gaps, chart_data: chart_data)
@@ -31,14 +31,36 @@ module Comparisons
     private
 
     def histories
-      @histories ||= @assets.map { |asset| asset.asset_values.order(:date).pluck(:date, :close).to_h }
+      @histories ||= begin
+        dates = history_start..end_date
+        @assets.map { |asset| asset.asset_values.where(date: dates).order(:date).pluck(:date, :close).to_h }
+      end
+    end
+
+    # The oldest window starts at the last shared session at or before its anchor, which a hole can put years earlier.
+    # Without such a session, no shared one is older than the chart's start.
+    def history_start
+      oldest_anchor = Assets::ReturnsStripService::WINDOWS.map { |window| window[:anchor].call(anchor_base) }.min
+      [last_shared_date(on_or_before: oldest_anchor), chart_start].compact.min
+    end
+
+    def last_shared_date(on_or_before: nil)
+      first, second = @assets
+      scope = first.asset_values.joins("JOIN asset_values partner ON partner.date = asset_values.date")
+                   .where(partner: { asset_id: second.id })
+      scope = scope.where(date: ..on_or_before) if on_or_before
+      scope.order(date: :desc).pick(:date)
     end
 
     def shared_dates
       @shared_dates ||= histories.map(&:keys).reduce(:&)
     end
 
-    def end_date = shared_dates.last
+    def end_date
+      return @end_date if defined?(@end_date)
+
+      @end_date = last_shared_date
+    end
 
     def stale? = end_date < @today - Asset::STALE_AFTER_DAYS
 
@@ -47,9 +69,15 @@ module Comparisons
 
     def sides
       @sides ||= @assets.zip(histories).map do |asset, history|
-        Side.new(asset: asset, close: history[end_date], first_date: history.keys.first, last_date: history.keys.last,
+        first_date, last_date = span(asset)
+        Side.new(asset: asset, close: history[end_date], first_date: first_date, last_date: last_date,
                  year_range: year_range(history))
       end
+    end
+
+    def span(asset)
+      date = Assets::Value.arel_table[:date]
+      asset.asset_values.pick(date.minimum, date.maximum)
     end
 
     def windows
@@ -89,9 +117,10 @@ module Comparisons
       sides.select { |side| side.year_range.is_a?(Symbol) }
     end
 
+    def chart_start = end_date.prev_year(CHART_YEARS)
+
     def chart_data
-      start = end_date.prev_year(CHART_YEARS)
-      dates = shared_dates.select { |date| date >= start }
+      dates = shared_dates.select { |date| date >= chart_start }
       bars = histories.map { |history| dates.map { |date| Bar.new(date, history[date]) } }
       Charts::DataBuilderService.call(asset: @assets.first, asset_values: bars.first,
                                       comparison_asset: @assets.last, comparison_asset_values: bars.last)
