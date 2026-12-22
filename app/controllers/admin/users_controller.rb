@@ -39,7 +39,7 @@ module Admin
         format.turbo_stream do
           render turbo_stream: [
             turbo_stream.remove("user_row_#{@user.id}"),
-            turbo_stream.replace("admin_users_stats", partial: "admin/users/stats", locals: { stats: user_stats }),
+            refreshed_stats,
             toast(message, "success")
           ]
         end
@@ -57,6 +57,10 @@ module Admin
 
     def user_stats
       { total: User.count, pro: User.pro.count, admin: User.admin.count }
+    end
+
+    def refreshed_stats
+      turbo_stream.replace("admin_users_stats", partial: "admin/users/stats", locals: { stats: user_stats })
     end
 
     def toast(message, type)
@@ -82,6 +86,7 @@ module Admin
     def turbo_stream_success
       [
         turbo_stream.replace("user_row_#{@user.id}", partial: "admin/users/user_row", locals: { user: @user }),
+        refreshed_stats,
         toast(t("flash.admin.user_updated", email: @user.email), "success")
       ]
     end

@@ -6,6 +6,11 @@ RSpec.describe "Admin::Users" do
   let(:admin) { create(:user, role: "admin") }
   let!(:target) { create(:user, email: "throwaway@example.com") }
 
+  def refreshed_counts
+    stats = response.parsed_body.at_css('turbo-stream[action="replace"][target="admin_users_stats"] template')
+    stats.css(".stat-value").map { |node| node.text.strip }
+  end
+
   describe "GET /admin/users" do
     before { sign_in admin }
 
@@ -29,6 +34,14 @@ RSpec.describe "Admin::Users" do
 
       row = response.parsed_body.at_css(%(turbo-stream[action="replace"][target="user_row_#{target.id}"] template))
       expect(row.at_css("select[name='user[plan]'] option[selected]").text).to eq(I18n.t("admin.users.plans.pro"))
+    end
+
+    it "refreshes the Total, Pro and Admin counts", :aggregate_failures do
+      patch admin_user_path(target), params: { user: { plan: "pro" } }, as: :turbo_stream
+      expect(refreshed_counts).to eq(%w[2 1 1])
+
+      patch admin_user_path(target), params: { user: { role: "admin" } }, as: :turbo_stream
+      expect(refreshed_counts).to eq(%w[2 1 2])
     end
   end
 
@@ -132,8 +145,7 @@ RSpec.describe "Admin::Users" do
 
         delete admin_user_path(target), as: :turbo_stream
 
-        stats = response.parsed_body.at_css('turbo-stream[action="replace"][target="admin_users_stats"] template')
-        expect(stats.css(".stat-value").map { |node| node.text.strip }).to eq(%w[3 1 2])
+        expect(refreshed_counts).to eq(%w[3 1 2])
       end
 
       it "falls back to a redirect with a flash for a non-Turbo request" do
