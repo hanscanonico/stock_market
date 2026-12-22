@@ -34,11 +34,18 @@ en:
           other: "%{count} of those (%{share}) did better than the S&P 500 over the same days."
         average: "The average change was %{change}, against %{benchmark} for the S&P 500."
         random: "In the same rounds, %{share} of the purchases made at random did better."
+        download: "Download every purchase, with its reason (CSV)"
         instrument: "Instrument"
         bought: "Times bought"
         change: "Average change"
         benchmark: "S&P 500, same days"
         note: "Each change runs from the close on the day of the purchase to the close on the day of the sale, at the end of the round or at the latest session. The average leaves out purchases without a later close. Dividends from stocks and ETFs are included, and trading costs are not. An instrument is measured in its own currency and the S&P 500 in dollars. The models often buy the same instrument on the same day, so these aren't independent results. Past changes don't say what a price will do next."
+      dataset:
+        name: "Purchases by Claude AI models in the Alpha Arena"
+        description: "Every purchase that Claude models have made with fake money since %{date}: the model, the instrument, the day, the reason the model gave, and the change in price afterwards beside the S&P 500 over the same days. Updated every trading day."
+        variables:
+          - "Change in price after a purchase, in percent"
+          - "Change of the S&P 500 (SPY) over the same days, in percent"
       decisions:
         title: "What each model decided last"
         lead: "From the one-week rounds. An agent's own page has every decision and every trade."

@@ -12,6 +12,8 @@ Rails.application.routes.draw do
 
   mount ActionCable.server => "/cable"
 
+  get "alpha-arena/claude/purchases.csv", to: "arena/claude_purchases#index", as: :arena_claude_purchases
+
   resources :saved_screeners, only: %i[index create update destroy]
   # Before the backtests, whose :token would take "new".
   scope "(:locale)", locale: /fr/ do
