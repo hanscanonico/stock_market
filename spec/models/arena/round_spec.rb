@@ -50,28 +50,46 @@ RSpec.describe Arena::Round do
   end
 
   describe ".rank_cohort!" do
-    it "ranks the cohort's settled rounds by descending return" do
-      started_on = Date.current
-      middle = create(:arena_round, :settled, started_on: started_on, return_pct: 5)
-      best = create(:arena_round, :settled, started_on: started_on, return_pct: 12)
-      worst = create(:arena_round, :settled, started_on: started_on, return_pct: -3)
+    let(:ends_on) { Date.current }
 
-      described_class.rank_cohort!(horizon: best.horizon, started_on: started_on)
-
-      expect([best, middle, worst].map { |round| round.reload.rank }).to eq([1, 2, 3])
+    def settled(return_pct, **attributes)
+      create(:arena_round, :settled, started_on: ends_on - 6, ends_on: ends_on, return_pct: return_pct, **attributes)
     end
 
-    it "leaves open rounds and other cohorts unranked" do
-      started_on = Date.current
-      settled = create(:arena_round, :settled, started_on: started_on, return_pct: 5)
-      open_round = create(:arena_round, started_on: started_on)
-      other_cohort = create(:arena_round, :settled, started_on: started_on - 7, return_pct: 9)
+    def ranks(*rounds)
+      described_class.rank_cohort!(horizon: "week", ends_on: ends_on)
+      rounds.map { |round| round.reload.rank }
+    end
 
-      described_class.rank_cohort!(horizon: settled.horizon, started_on: started_on)
+    it "ranks the cohort's settled rounds by descending return" do
+      middle = settled(5)
+      best = settled(12)
+      worst = settled(-3)
 
-      expect(settled.reload.rank).to eq(1)
-      expect(open_round.reload.rank).to be_nil
-      expect(other_cohort.reload.rank).to be_nil
+      expect(ranks(best, middle, worst)).to eq([1, 2, 3])
+    end
+
+    it "ranks a round opened late with the others, by its gap to the benchmark over its own days" do
+      best = settled(4, benchmark_return_pct: -1)
+      late = settled(-1, benchmark_return_pct: -3, started_on: ends_on - 1)
+      last = settled(0, benchmark_return_pct: -1)
+
+      expect(ranks(best, late, last)).to eq([1, 2, 3])
+    end
+
+    it "ranks equal rounds by age" do
+      first = settled(5)
+      second = settled(5)
+
+      expect(ranks(first, second)).to eq([1, 2])
+    end
+
+    it "leaves open rounds, other horizons and other end dates unranked" do
+      others = [create(:arena_round, started_on: ends_on - 6, ends_on: ends_on),
+                settled(9, horizon: "month"),
+                settled(9, started_on: ends_on - 13, ends_on: ends_on - 7)]
+
+      expect(ranks(settled(5), *others)).to eq([1, nil, nil, nil])
     end
   end
 

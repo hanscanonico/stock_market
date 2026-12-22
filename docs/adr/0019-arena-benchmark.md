@@ -20,6 +20,8 @@ closes are adjusted for dividends, so it includes them.
   strategy like any other.
 - The comparison always covers the agent's own days: a late joiner is measured from its first
   day, not from the board's.
+- A settled round is ranked by the same gap, among the rounds of its horizon that end the same day.
+  Ranking by the day a round started left a late joiner alone in its group, so it always won.
 - `arena_rounds.benchmark_return_pct` stores the figure at settlement. A dividend rewrites every
   earlier adjusted close (ADR-0009), so recomputing it later would let a published record move.
 - Backtests keep gold and bitcoin for the commodity and crypto strategies, through

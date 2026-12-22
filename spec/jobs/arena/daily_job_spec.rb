@@ -52,6 +52,23 @@ RSpec.describe Arena::DailyJob do
     end
   end
 
+  context "when an agent joined the round late" do
+    let(:monday) { Date.current.beginning_of_week }
+
+    it "ranks it with the agents that played the whole round" do
+      stock_with_history("SPY", [100, 100, 100, 100], monday - 3)
+      full, late = [monday - 7, monday - 2].map do |started_on|
+        agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "week")
+        create(:arena_round, agent: agent, started_on: started_on, ends_on: monday - 1)
+      end
+      late.update!(cash_balance: 99_000)
+
+      described_class.perform_now
+
+      expect([full, late].map { |round| round.reload.rank }).to eq([1, 2])
+    end
+  end
+
   context "with a continuous (private) agent" do
     it "opens exactly one round that never settles across runs" do
       assets = Array.new(3) { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }
