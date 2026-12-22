@@ -108,6 +108,12 @@ module Assets
       @testable = Arena::UniverseService.assets.exists?(asset.id)
     end
 
+    def strategy_tests
+      return @strategy_tests if defined?(@strategy_tests)
+
+      @strategy_tests = StrategyTests.for(asset)
+    end
+
     def strategy_test_params
       { template: Arena::RuleTemplate.for_one_asset.key, config: { symbols: [asset.symbol] } }
     end

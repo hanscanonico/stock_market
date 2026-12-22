@@ -482,6 +482,14 @@ fr:
       share: "Partager"
       share_copied: "Copié !"
       test_strategy: "Tester une stratégie"
+      strategy_tests:
+        title: "Stratégies de trading testées sur %{asset}"
+        lead: "Chaque stratégie a suivi ses règles jour après jour du %{from} au %{to}, frais compris."
+        tally:
+          zero: "Aucune des %{total} ne fait mieux que la simple conservation."
+          one: "%{count} sur %{total} fait mieux que la simple conservation."
+          other: "%{count} sur %{total} font mieux que la simple conservation."
+        caveat: "Résultats hypothétiques sur des prix passés, qui ne préjugent pas des performances futures."
       comparison:
         title: "Comparaison : %{main} vs %{comparison}"
         period: "Du %{from} au %{to}"

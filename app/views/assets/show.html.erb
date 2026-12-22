@@ -137,6 +137,8 @@
     </section>
   <% end %>
 
+  <%= render "assets/strategy_tests", tests: @show.strategy_tests if @show.strategy_tests %>
+
   <% if @show.guides.any? %>
     <section class="asset-guides" aria-labelledby="asset-guides-title">
       <h2 id="asset-guides-title" class="asset-about-title"><%= t("assets.show.guides.title") %></h2>

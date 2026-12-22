@@ -443,6 +443,14 @@ en:
       share: "Share"
       share_copied: "Copied!"
       test_strategy: "Test a strategy"
+      strategy_tests:
+        title: "Trading strategies tested on %{asset}"
+        lead: "Each strategy followed its rules day by day from %{from} to %{to}, trading costs included."
+        tally:
+          zero: "None of the %{total} beat simply holding."
+          one: "%{count} of the %{total} beat simply holding."
+          other: "%{count} of the %{total} beat simply holding."
+        caveat: "Hypothetical results on past prices, which don't predict future returns."
       comparison:
         title: "Comparison: %{main} vs %{comparison}"
         period: "From %{from} to %{to}"
