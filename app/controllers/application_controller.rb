@@ -39,6 +39,7 @@ class ApplicationController < ActionController::Base
   # client_limit makes Pagy write items= into every pager link, and robots.txt blocks items=.
   def pagy(*, **options)
     options[:client_limit] = nil unless params.key?(options[:limit_key] || Pagy::OPTIONS[:limit_key])
+    Pagy::I18n.locale = I18n.locale
     super(*, **options, raise_range_error: true)
   end
 

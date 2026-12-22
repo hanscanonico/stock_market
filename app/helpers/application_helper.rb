@@ -106,7 +106,7 @@ module ApplicationHelper
     today = Date.current.iso8601
     options = filtered_options(max_period)
     options.map do |option|
-      quick_btn(option[:label],
+      quick_btn(t("periods.#{option[:label]}"),
                 start_date: option[:period].ago.to_date.iso8601,
                 end_date: today)
     end

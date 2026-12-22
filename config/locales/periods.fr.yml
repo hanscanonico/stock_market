@@ -1,0 +1,14 @@
+fr:
+  periods:
+    1W: "1 sem."
+    1M: "1 mois"
+    3M: "3 mois"
+    6M: "6 mois"
+    YTD: "Depuis janv."
+    1Y: "1 an"
+    2Y: "2 ans"
+    3Y: "3 ans"
+    5Y: "5 ans"
+    10Y: "10 ans"
+    20Y: "20 ans"
+    30Y: "30 ans"
