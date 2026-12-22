@@ -14,23 +14,8 @@ module Arena
     end
 
     def call
-      return {} if @asset_ids.empty?
-
-      ranked = Assets::Value
-               .select("asset_id, date, close, volume, " \
-                       "ROW_NUMBER() OVER (PARTITION BY asset_id ORDER BY date DESC) AS rn")
-               .where(asset_id: @asset_ids)
-               .on_or_before(@on)
-
-      rows = Assets::Value.unscoped
-                          .select("ranked.asset_id AS asset_id, ranked.date AS date, ranked.close AS close, " \
-                                  "ranked.volume AS volume")
-                          .from(ranked, :ranked)
-                          .where("ranked.rn <= 3")
-                          .order("ranked.asset_id, ranked.date DESC")
-
-      rows.group_by(&:asset_id).transform_values do |values|
-        current, prior, before_prior = values
+      Assets::Value.trailing_by_asset(@asset_ids, 3, as_of: @on).transform_values do |values|
+        current, prior, before_prior = values.reverse
         PricePoint.new(close: current.close, date: current.date, volume: current.volume, prev_close: prior&.close,
                        prev_date: prior&.date, prev_volume: prior&.volume, prev_prev_close: before_prior&.close)
       end
