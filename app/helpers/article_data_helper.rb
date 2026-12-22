@@ -44,6 +44,8 @@ module ArticleDataHelper
     article_data_block("snapshot", Articles::SnapshotService.call(symbols: symbols), unit: unit)
   end
 
+  def article_vix_years = article_data_block("vix_years", Articles::VixYearsService.call)
+
   def article_level(value, series, unit)
     return "—" if value.nil?
 

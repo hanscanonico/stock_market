@@ -110,6 +110,14 @@ fr:
         year_ago: "Un an plus tôt"
         range: "Plage sur 52 semaines"
         caption_html: "Clôtures quotidiennes au %{date}."
+      vix_years:
+        summary: "Depuis %{from}, le VIX s'est établi en moyenne à %{average}, et la volatilité du S&P 500 sur le mois qui a suivi à %{followed}. Le VIX était le plus élevé des deux dans %{share} des cas."
+        table: "Le VIX et la volatilité qui a suivi, année par année"
+        year: "Année"
+        average: "VIX moyen"
+        followed: "Volatilité qui a suivi"
+        highest: "Plus haut"
+        caption_html: "%{vix} : clôtures quotidiennes jusqu'au %{date}. Le plus haut est la plus haute clôture. Volatilité qui a suivi : pour chaque jour de l'année, l'ampleur des mouvements de l'indice %{index} sur les %{sessions} séances suivantes, en rythme annuel, puis la moyenne de ces jours. Les %{sessions} dernières séances n'ont pas encore de chiffre."
     entries:
       how-to-invest-in-stocks:
         title: "Investir en bourse : le guide pour débuter"

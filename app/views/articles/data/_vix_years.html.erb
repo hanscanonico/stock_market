@@ -1,0 +1,36 @@
+<figure class="article-data">
+  <p class="article-data-summary">
+    <%= t("articles.data.vix_years.summary",
+          from: result.rows.first.year, average: article_number(result.average, precision: 1),
+          followed: article_number(result.followed, precision: 1),
+          share: article_percent(result.higher_share, signed: false, precision: 0)) %>
+  </p>
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.vix_years.table") %>">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.vix_years.year") %></th>
+          <th scope="col"><%= t("articles.data.vix_years.average") %></th>
+          <th scope="col"><%= t("articles.data.vix_years.followed") %></th>
+          <th scope="col"><%= t("articles.data.vix_years.highest") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.rows.reverse_each do |row| %>
+          <tr>
+            <th scope="row"><%= row.year %></th>
+            <td><span class="article-figure"><%= article_number(row.average, precision: 1) %></span></td>
+            <td><span class="article-figure"><%= article_number(row.followed, precision: 1) %></span></td>
+            <td><%= article_number(row.highest) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.vix_years.caption_html",
+          vix: link_to_instrument(result.series.symbol, result.series.name),
+          index: link_to_instrument(result.index.symbol, result.index.name),
+          sessions: Articles::VixYearsService::SESSIONS, date: article_date(result.as_of)) %>
+  </figcaption>
+</figure>

@@ -50,6 +50,28 @@ RSpec.describe "Articles" do
       expect(page).to have_css("figure.article-data table.article-table", text: "S&P 500 with dividends reinvested")
     end
 
+    context "with the VIX and the S&P 500 at the same level for two years" do
+      before do
+        dates = (Date.current.prev_year.beginning_of_year..Date.current).select(&:on_weekday?)
+        { "^VIX" => 20, "^GSPC" => 5_000 }.each do |symbol, close|
+          seed_asset_values(create(:index, symbol: symbol), dates) { { close: close } }
+        end
+      end
+
+      it "sets the VIX of each year beside the volatility that followed, in both languages", :aggregate_failures do
+        year = Date.current.year - 1
+        { article_path("vix-volatility-index") => ["Average VIX", "the VIX has averaged 20.0", "#{year} 20.0 0.0 20.00"],
+          "/fr/articles/indice-vix-volatilite" => ["VIX moyen", "en moyenne à 20,0", "#{year} 20,0 0,0 20,00"] }.each do |path, (heading, summary, row)|
+          visit path
+
+          within(find("th", text: heading).ancestor("figure")) do
+            expect(page).to have_text(summary).and have_text(/100\s?%/)
+            expect(find("tbody tr:last-child").all("th, td").map(&:text).join(" ")).to eq(row)
+          end
+        end
+      end
+    end
+
     it "links the instruments it names and the related articles" do
       visit article_path("sp-500-historical-returns")
 
