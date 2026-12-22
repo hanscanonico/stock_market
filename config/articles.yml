@@ -301,7 +301,7 @@ interest-rates-and-the-stock-market:
   category: macro
   slugs: { en: interest-rates-and-the-stock-market, fr: taux-d-interet-et-bourse }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-22
   related: [treasury-yields-and-the-yield-curve, gold-vs-stocks, bull-vs-bear-market]
   instruments: ["^TNX", "^IRX", "^GSPC", TLT, XLF, XLU]
 

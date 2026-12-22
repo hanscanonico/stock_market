@@ -74,6 +74,43 @@ RSpec.describe "Articles" do
       end
     end
 
+    context "with a year of the S&P 500 after days at two levels of the 10-year yield" do
+      before do
+        dates = Array.new(14) { |month| Date.new(2001, 1, 2) >> month }
+        { "^TNX" => [4, 5.2, *([6] * 11), 5.01], "^GSPC" => [100, 100, *([50] * 10), 90, 120] }.each do |symbol, closes|
+          seed_asset_values(create(:index, symbol: symbol), dates) { |_date, i| { close: closes[i] } }
+        end
+      end
+
+      it "sets the year that followed beside each level, in both languages", :aggregate_failures do
+        { article_path("interest-rates-and-the-stock-market") =>
+            ["On February 2, 2002, the 10-year yield closed at 5.01%. After past days at this level (5% to 6%), the S&P 500 was higher a year later 100% " \
+             "of the time, and its median change was +20.0%. After any day since 2001: 50% and +5.0%.",
+             ["Under 2% 0% — —", "4% to 5% 7% 0% −10.0%", "5% to 6% Latest close 14% 100% +20.0%", "6% to 8% 79% — —", "8% or more 0% — —"]],
+          "/fr/articles/taux-d-interet-et-bourse" =>
+            ["Le 2 février 2002, le taux à 10 ans américain a clôturé à 5,01 %. Après les jours passés à ce niveau (5 à 6 %), le S&P 500 était plus haut " \
+             "un an plus tard dans 100 % des cas, avec une variation médiane de +20,0 %. Après un jour quelconque depuis 2001 : 50 % et +5,0 %.",
+             ["Sous 2 % 0 % — —", "4 à 5 % 7 % 0 % −10,0 %", "5 à 6 % Dernière clôture 14 % 100 % +20,0 %", "6 à 8 % 79 % — —", "8 % ou plus 0 % — —"]] }
+          .each do |path, (summary, rows)|
+            visit path
+
+            within(first("figure", text: summary, normalize_ws: true)) do
+              expect(all("tbody tr").map { |row| row.text.squish }).to include(*rows).and have_attributes(size: 7)
+            end
+          end
+      end
+
+      it "leaves the sentence out at a level no year has followed yet", :aggregate_failures do
+        create(:stock_value, asset: Asset.find_by(symbol: "^TNX"), date: Date.new(2002, 3, 2), close: 8.5)
+        visit article_path("interest-rates-and-the-stock-market")
+
+        within(first("figure", text: "8% or more Latest close", normalize_ws: true)) do
+          expect(page).to have_css("tbody tr", count: 7)
+          expect(page).to have_no_css(".article-data-summary")
+        end
+      end
+    end
+
     it "links the instruments it names and the related articles" do
       visit article_path("sp-500-historical-returns")
 
