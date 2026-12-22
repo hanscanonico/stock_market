@@ -41,7 +41,7 @@ RSpec.describe "Stocks Index" do
       visit instruments_path
 
       expect(page).to have_text("$155.00")
-      expect(page).to have_css(".positive", text: "+3.33%")
+      expect(page).to have_css(".positive", text: "▲ +3.33%")
     end
 
     it "displays negative daily change in red" do
@@ -51,7 +51,7 @@ RSpec.describe "Stocks Index" do
 
       visit instruments_path
 
-      expect(page).to have_css(".negative", text: "-3.33%")
+      expect(page).to have_css(".negative", text: "▼ -3.33%")
     end
 
     context "when no stock values exist" do

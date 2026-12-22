@@ -75,8 +75,30 @@ RSpec.describe Assets::ShowPage do
       end
     end
 
-    it "exposes returns_strip as an array" do
-      expect(build.returns_strip).to be_an(Array)
+    context "with a currency to convert to" do
+      def priced(from, to, asset = create(:stock, currency: "USD"))
+        [[8.days.ago, from], [1.day.ago, to]].each do |date, price|
+          create(:stock_value, asset: asset, date: date, base_price: price, low: price, high: price)
+        end
+        asset.symbol
+      end
+
+      let(:symbol) { priced(100.0, 120.0) }
+
+      before { priced(1.0, 1.25, create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")) }
+
+      it "converts the returns", :aggregate_failures do
+        week = ->(**params) { build(symbol: symbol, **params).returns_strip.find { |cell| cell[:label] == "1W" }[:value] }
+
+        expect(week.call).to be_within(0.001).of(20)
+        expect(week.call(display_currency: "EUR")).to be_within(0.001).of(-4)
+      end
+
+      it "converts both sides of a comparison" do
+        page = build(symbol: symbol, compare_with: priced(100.0, 110.0), display_currency: "EUR", comparison_mode: "1")
+
+        expect(page.comparison_stats).to include(main: be_within(0.001).of(-4), comparison: be_within(0.001).of(-12))
+      end
     end
 
     it "exposes chart_data with one dataset" do

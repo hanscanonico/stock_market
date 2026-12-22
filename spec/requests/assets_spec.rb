@@ -47,6 +47,16 @@ RSpec.describe "Assets" do
       expect(response.body).not_to include("past 24 hours")
     end
 
+    it "marks a rise and a fall with their own arrow, sign and colour", :aggregate_failures do
+      { { close: 209.7 } => ["is-positive", "▲ +4.85%"], { close: 190.3 } => ["is-negative", "▼ -4.85%"] }.each do |bar, shown|
+        asset.asset_values.last.update!(bar)
+        get "/instruments/EA"
+
+        delta = response.parsed_body.at_css(".asset-delta")
+        expect([delta["class"].split.last, delta.at_css(".asset-delta-pill").text.squish]).to eq(shown)
+      end
+    end
+
     it "dates it in French on the French page" do
       get "/fr/instruments/EA"
 
