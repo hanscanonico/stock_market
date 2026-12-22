@@ -177,4 +177,52 @@ RSpec.describe EvaluateSavedScreenersJob do
       expect(bad.reload.last_match_count).to eq(0)
     end
   end
+
+  describe "a screen that can't size its window" do
+    let!(:bad) { matching_screener(indicator_kind: "sma", period: 20, last_run_at: 2.days.ago, last_match_count: 1) }
+    let!(:good) { matching_screener(user: create(:user, :pro)) }
+    let!(:kept_match) do
+      create(:saved_screener_match, saved_screener: bad, asset: asset, first_matched_on: 3.days.ago.to_date,
+                                    last_matched_on: 2.days.ago.to_date)
+    end
+
+    before do
+      create_values(asset)
+      skip_sentry_job_wrapper(described_class, ActionMailer::MailDeliveryJob)
+      allow(Sentry).to receive_messages(initialized?: true, capture_exception: nil)
+      allow(IndicatorConfig::REGISTRY.fetch(:sma)).to receive(:rows_needed).and_raise(NoMethodError)
+    end
+
+    it "still runs the other screens" do
+      described_class.perform_now
+
+      expect(good.matches.sole.asset).to eq(asset)
+      expect(good.reload.last_run_at).to be_present
+    end
+
+    it "leaves its last run and its matches as they were, so the next run tries it again" do
+      expect { described_class.perform_now }
+        .not_to(change { bad.reload.attributes.slice("last_run_at", "last_match_count") })
+      expect(bad.matches).to contain_exactly(kept_match)
+    end
+
+    it "reports the error once" do
+      described_class.perform_now
+
+      error = kind_of(Indicators::ScreenerScanService::UnreadableCriteriaError)
+      expect(Sentry).to have_received(:capture_exception).with(error, extra: { saved_screener_ids: [bad.id] }).once
+    end
+  end
+
+  describe "a database that can't be reached" do
+    before do
+      create_values(asset)
+      matching_screener
+      allow(Assets::Value).to receive(:trailing_by_asset).and_raise(ActiveRecord::ConnectionNotEstablished)
+    end
+
+    it "fails the job so it is retried" do
+      expect { described_class.perform_now }.to raise_error(ActiveRecord::ConnectionNotEstablished)
+    end
+  end
 end

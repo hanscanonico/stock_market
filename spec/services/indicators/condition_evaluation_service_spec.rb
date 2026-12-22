@@ -100,6 +100,66 @@ RSpec.describe Indicators::ConditionEvaluationService do
       end
     end
 
+    context "with a condition that can't size its window" do
+      let(:other) { create(:stock) }
+      let(:lonely) { create(:stock) }
+      let(:broken) { condition(indicator_kind: "sma", period: 3, comparator: "is_above", threshold: 0) }
+      let(:healthy) { condition(indicator_kind: "ema", period: 10, comparator: "is_above", threshold: 100) }
+      let(:pairs) { [[broken, asset], [healthy, asset], [healthy, other], [broken, lonely]] }
+
+      before do
+        [asset, other, lonely].each { |stock| seed_closes(wavy_closes(30), on: stock) }
+        allow(IndicatorConfig::REGISTRY.fetch(:sma)).to receive(:rows_needed).and_raise(NoMethodError, "broken")
+        allow(Rails.logger).to receive(:error)
+      end
+
+      it "can't tell for it on each asset, and answers the others as they answer alone" do
+        alone = described_class.answers([[healthy, asset], [healthy, other]])
+
+        answers = described_class.answers(pairs)
+
+        expect(answers.values_at([broken, asset], [broken, lonely])).to all(be_cant_tell)
+        expect(answers.values_at([healthy, asset], [healthy, other])).to eq(alone.values)
+      end
+
+      it "reports it once per asset" do
+        described_class.answers(pairs)
+
+        expect(Rails.logger).to have_received(:error).with(/sma.*broken/).twice
+        expect(Rails.logger).to have_received(:error).with(/#{asset.symbol} sma/).once
+      end
+
+      it "loads the others' bars in the window they need alone" do
+        allow(Assets::Value).to receive(:trailing_by_asset).and_call_original
+
+        described_class.answers(pairs)
+
+        expect(Assets::Value).to have_received(:trailing_by_asset)
+          .with(contain_exactly(asset.id, other.id), described_class.window_for(Indicators::IndicatorSpec.left(healthy)),
+                as_of: nil)
+      end
+    end
+
+    context "with a condition whose settings can't be read" do
+      let(:broken) { condition }
+
+      before do
+        seed_closes([60, 75])
+        allow(broken).to receive(:params).and_raise(NoMethodError, "unreadable")
+        allow(Rails.logger).to receive(:error)
+      end
+
+      it "can't tell for it, reports it once, and still answers the others" do
+        healthy = condition
+
+        answers = described_class.answers([[broken, asset], [healthy, asset]])
+
+        expect(answers.fetch([broken, asset])).to be_cant_tell
+        expect(answers.fetch([healthy, asset])).to be_holds
+        expect(Rails.logger).to have_received(:error).with(/#{asset.symbol}.*unreadable/).once
+      end
+    end
+
     context "with a comparator that no longer exists" do
       before { seed_closes([60, 75]) }
 
