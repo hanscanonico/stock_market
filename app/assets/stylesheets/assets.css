@@ -445,32 +445,6 @@ button.category-pill {
   .returns-cell:nth-child(n+5) { border-top: var(--border-width-1) solid var(--line); }
 }
 
-/* Old asset-header / asset-info kept as quiet aliases for any partials still using them */
-.asset-header {
-  align-items: flex-start;
-  margin-bottom: var(--space-6);
-  padding: 0;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.asset-info h1 {
-  font-family: var(--font-display);
-  color: var(--ink);
-  margin: 0 0 var(--space-3) 0;
-  font-size: var(--font-size-4xl);
-  font-weight: var(--font-weight-normal);
-  letter-spacing: var(--letter-spacing-display);
-}
-
-.asset-meta {
-  color: var(--ink-muted);
-  font-size: var(--font-size-base);
-  margin: 0;
-}
-
 .chart-container {
   background: var(--paper-soft);
   border: var(--border-width-1) solid var(--line);
@@ -492,11 +466,6 @@ button.category-pill {
   font-family: var(--font-sans);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-semibold);
-}
-
-.chart-controls {
-  display: flex;
-  gap: var(--space-2);
 }
 
 .chart-body {
@@ -581,76 +550,6 @@ button.category-pill {
   background-color: var(--dot-color);
 }
 
-.sma-toggles {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.sma-toggle {
-  cursor: pointer;
-  user-select: none;
-}
-
-.ema-toggles {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.ema-toggle {
-  cursor: pointer;
-  user-select: none;
-}
-
-.rsi-toggles {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.rsi-toggle {
-  cursor: pointer;
-  user-select: none;
-}
-
-.macd-toggles {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.macd-toggle {
-  cursor: pointer;
-  user-select: none;
-}
-
-.bollinger_bands-toggle {
-  cursor: pointer;
-  user-select: none;
-}
-
-.stochastic-toggle {
-  cursor: pointer;
-  user-select: none;
-}
-
-.atr-toggle {
-  cursor: pointer;
-  user-select: none;
-}
-
-.adx-toggle {
-  cursor: pointer;
-  user-select: none;
-}
-
-.cci-toggle {
-  cursor: pointer;
-  user-select: none;
-}
-
-.mfi-toggle {
-  cursor: pointer;
-  user-select: none;
-}
-
 .indicator-param-input {
   width: 5rem;
   padding: var(--space-1) var(--space-2);
@@ -659,23 +558,6 @@ button.category-pill {
   border-radius: var(--radius-sm);
   background: var(--paper-soft);
   color: var(--ink);
-}
-
-.indicator-group {
-  border: var(--border-width-1) solid var(--line);
-  border-radius: var(--card-border-radius);
-  background: var(--paper);
-  padding: var(--space-4);
-  margin-bottom: var(--space-4);
-}
-
-.indicator-group-header {
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  color: var(--ink-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: var(--space-3);
 }
 
 .pane-label {
@@ -1170,21 +1052,12 @@ button.category-pill {
     overflow-x: scroll;
   }
 
-  .asset-header {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
   .chart-title-section {
     flex-direction: column;
     align-items: stretch;
   }
 
   .chart-title-section .btn-group-spaced { flex-wrap: wrap; }
-
-  .chart-controls {
-    justify-content: center;
-  }
 
   .stats-grid {
     grid-template-columns: 1fr;
@@ -1220,8 +1093,7 @@ button.category-pill {
 @media (max-width: 480px) {
   .returns-value { font-size: var(--font-size-xs); }
 
-  .asset-dashboard h1,
-  .asset-info h1 {
+  .asset-dashboard h1 {
     font-size: var(--font-size-3xl);
   }
 

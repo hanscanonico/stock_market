@@ -76,22 +76,6 @@
   border-radius: 0;
 }
 
-.navbar-link.disabled {
-  color: var(--ink-disabled);
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-.navbar-link.disabled:hover {
-  color: var(--ink-disabled);
-  background-color: transparent;
-}
-
-.navbar-user {
-  color: var(--ink-muted);
-  max-width: var(--space-24);
-}
-
 .navbar-dropdown { position: relative; }
 
 .navbar-dropdown-trigger {

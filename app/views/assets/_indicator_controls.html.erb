@@ -26,7 +26,7 @@
       <% if config.period_free? %>
         <%= hidden_field_tag "#{config.kind}_enabled", "1" %>
         <% if config.params.any? %>
-          <div class="<%= config.kind %>-toggles flex items-center flex-wrap gap-3">
+          <div class="flex items-center flex-wrap gap-3">
             <% config.params.each do |key, default| %>
               <label class="flex items-center gap-2">
                 <span class="text-sm font-medium"><%= t("#{config.i18n_namespace}.param_#{key}") %></span>
@@ -39,9 +39,9 @@
           </div>
         <% end %>
       <% else %>
-        <div class="<%= config.kind %>-toggles flex items-center flex-wrap gap-3">
+        <div class="flex items-center flex-wrap gap-3">
           <% config.periods.each do |period| %>
-            <label class="<%= config.kind %>-toggle indicator-chip">
+            <label class="indicator-chip">
               <%= check_box_tag "#{config.kind}_periods[]", period, periods.include?(period) %>
               <span class="indicator-color-dot" style="--dot-color: <%= config.color_for(period) %>"></span>
               <span class="text-sm"><%= t("#{config.i18n_namespace}.period_label", period: period) %></span>

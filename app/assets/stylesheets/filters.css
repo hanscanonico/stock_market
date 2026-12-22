@@ -26,10 +26,6 @@
   min-width: 150px;
 }
 
-.date-label {
-  color: var(--color-gray-700);
-}
-
 .compare-select {
   min-width: var(--space-24);
 }
@@ -86,8 +82,7 @@
     margin-right: 0;
   }
 
-  .date-input,
-  .apply-btn {
+  .date-input {
     width: 100%;
   }
 
