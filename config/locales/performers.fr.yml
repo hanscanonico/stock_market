@@ -1,0 +1,25 @@
+fr:
+  nav:
+    performers: "Meilleures actions"
+  performers:
+    seo:
+      title: "Meilleures actions américaines de %{year}, et les pires"
+      description: "Parmi les actions américaines que nous suivons, celles qui ont le plus monté et le plus baissé en %{year}, sur un mois et sur un an, dividendes compris. Mis à jour après chaque séance."
+    llms_txt:
+      title: "Meilleures et pires performances des actions américaines"
+      description: "Parmi les actions américaines que nous suivons, celles qui ont le plus monté et le plus baissé cette année, sur un mois et sur un an, dividendes compris."
+    title: "Meilleures et pires performances des actions américaines en %{year}"
+    periods:
+      year_to_date: "Depuis le début de %{year}"
+      month: "30 derniers jours"
+      year: "12 derniers mois"
+    compared:
+      one: "%{count} action comparée."
+      other: "%{count} actions comparées."
+    best: "Meilleures performances"
+    worst: "Pires performances"
+    none_rose: "Aucune action n'a monté sur cette période."
+    none_fell: "Aucune action n'a baissé sur cette période."
+    see_all: "Voir les meilleures et les pires performances de l'année"
+    method: "Les classements portent sur les actions cotées aux États-Unis que nous suivons et qui valent au moins 1 $, pas sur tout le marché. Une action entrée en bourse après le début d'une période n'y figure pas. Chaque évolution va de la dernière clôture au premier jour de la période, ou avant, à la clôture ci-dessus, ajustée des divisions et des dividendes : elle comprend donc les dividendes réinvestis."
+    past: "Ces classements décrivent le passé. Ils ne sont pas une prévision."

@@ -9,6 +9,7 @@
       <%= render partial: "list", collection: @page.lists, as: :list %>
     </div>
 
+    <p class="mt-6"><%= link_to t("performers.see_all"), performers_path %></p>
     <p class="text-muted text-sm mt-6"><%= t("movers.method") %></p>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
