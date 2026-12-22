@@ -42,6 +42,7 @@ class AssetsController < ApplicationController
     @show = Assets::ShowPage.build(window: chart_window)
     load_watched_items
     @active_indicator_entries = build_active_indicator_entries(@show.asset)
+    @pane_configs = build_pane_configs(@active_indicator_entries)
     @block_order = build_block_order
   end
 

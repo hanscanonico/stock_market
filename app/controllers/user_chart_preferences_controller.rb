@@ -42,19 +42,22 @@ class UserChartPreferencesController < ApplicationController
     head :ok
   end
 
+  # The received kinds swap among the slots they hold, so the kinds not sent (overlays) keep theirs.
   def reorder
-    positions = Array(params[:positions]).map(&:to_s)
-                                         .select { |k| IndicatorConfig::REGISTRY.key?(k.to_sym) }
-    updated = @preference.enabled_indicators.map do |e|
-      idx = positions.index(e["kind"])
-      idx ? e.merge("position" => idx) : e
-    end
-    @preference.enabled_indicators = updated
+    entries = saved_entries_in_order
+    moved = Array(params[:positions]).map(&:to_s).uniq.filter_map { |kind| entries.find { |e| e["kind"] == kind } }
+    queue = moved.dup
+    reordered = entries.map { |e| moved.include?(e) ? queue.shift : e }
+    @preference.enabled_indicators = reordered.each_with_index.map { |e, i| e.merge("position" => i) }
     @preference.save!
     head :ok
   end
 
   private
+
+  def saved_entries_in_order
+    @preference.enabled_indicators.sort_by.with_index { |e, i| [e["position"].to_i, i] }.uniq { |e| e["kind"] }
+  end
 
   def load_asset
     @asset = Asset.find_by_symbol!(CGI.unescape(params[:symbol].to_s))

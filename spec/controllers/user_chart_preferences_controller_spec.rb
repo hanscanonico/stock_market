@@ -178,6 +178,20 @@ RSpec.describe UserChartPreferencesController do
         patch :reorder, params: { symbol: stock.symbol, positions: %w[rsi macd] }
         expect(response).to have_http_status(:ok)
       end
+
+      context "with an indicator saved twice" do
+        before do
+          rsi = { "kind" => "rsi", "position" => 0, "params" => {} }
+          user.chart_preferences.sole.update!(enabled_indicators: [rsi, rsi, rsi.merge("kind" => "macd")])
+        end
+
+        it "saves each indicator once, in the submitted order" do
+          patch :reorder, params: { symbol: stock.symbol, positions: %w[macd rsi] }
+          expect(user.chart_preferences.sole.enabled_indicators).to eq([
+            { "kind" => "macd", "position" => 0, "params" => {} }, { "kind" => "rsi", "position" => 1, "params" => {} }
+          ])
+        end
+      end
     end
   end
 end

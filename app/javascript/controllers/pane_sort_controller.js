@@ -1,46 +1,42 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["handle"]
   static values = { reorderUrl: String }
 
-  #draggedKind = null
+  #dragged = null
 
   dragstart(event) {
-    this.#draggedKind = event.currentTarget.dataset.kind
+    this.#dragged = event.currentTarget.closest(".indicator-pane")
     event.dataTransfer.effectAllowed = "move"
-    event.dataTransfer.setData("text/plain", this.#draggedKind)
+    event.dataTransfer.setData("text/plain", this.#dragged.dataset.paneKind)
   }
 
   dragover(event) {
+    if (!this.#dragged) return
     event.preventDefault()
     event.dataTransfer.dropEffect = "move"
   }
 
   drop(event) {
+    const target = event.currentTarget
+    if (!this.#dragged || target === this.#dragged || target.hidden) return
     event.preventDefault()
-    const targetKind = event.currentTarget.dataset.kind
-    if (!this.#draggedKind || this.#draggedKind === targetKind) return
 
-    const panes = Array.from(document.querySelectorAll(".indicator-pane[data-pane-kind]"))
-      .filter(p => !p.hidden)
-      .map(p => p.dataset.paneKind)
-
-    const from = panes.indexOf(this.#draggedKind)
-    const to   = panes.indexOf(targetKind)
-    if (from === -1 || to === -1) return
-
-    panes.splice(from, 1)
-    panes.splice(to, 0, this.#draggedKind)
-
-    this.#reorder(panes)
+    const movingDown = this.#dragged.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING
+    movingDown ? target.after(this.#dragged) : target.before(this.#dragged)
+    this.#persist(this.#visibleKinds())
   }
 
   dragend() {
-    this.#draggedKind = null
+    this.#dragged = null
   }
 
-  #reorder(positions) {
+  #visibleKinds() {
+    return Array.from(this.element.querySelectorAll(".indicator-pane:not([hidden])"))
+      .map(pane => pane.dataset.paneKind)
+  }
+
+  #persist(positions) {
     fetch(this.reorderUrlValue, {
       method: "PATCH",
       headers: {
