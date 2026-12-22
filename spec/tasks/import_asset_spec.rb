@@ -16,42 +16,6 @@ RSpec.describe "data:import_asset" do
   end
 
   describe "DRY_RUN functionality" do
-    describe "DRY_RUN parameter parsing" do
-      it "correctly parses DRY_RUN=true" do
-        ENV["DRY_RUN"] = "true"
-        dry_run = ENV.fetch("DRY_RUN", "false").downcase == "true"
-        expect(dry_run).to be true
-        ENV.delete("DRY_RUN")
-      end
-
-      it "correctly parses DRY_RUN=false" do
-        ENV["DRY_RUN"] = "false"
-        dry_run = ENV.fetch("DRY_RUN", "false").downcase == "true"
-        expect(dry_run).to be false
-        ENV.delete("DRY_RUN")
-      end
-
-      context "when DRY_RUN not set" do
-        it "defaults to false" do
-          ENV.delete("DRY_RUN")
-          dry_run = ENV.fetch("DRY_RUN", "false").downcase == "true"
-          expect(dry_run).to be false
-        end
-      end
-
-      it "handles case insensitive DRY_RUN values" do
-        ENV["DRY_RUN"] = "TRUE"
-        dry_run = ENV.fetch("DRY_RUN", "false").downcase == "true"
-        expect(dry_run).to be true
-
-        ENV["DRY_RUN"] = "True"
-        dry_run = ENV.fetch("DRY_RUN", "false").downcase == "true"
-        expect(dry_run).to be true
-
-        ENV.delete("DRY_RUN")
-      end
-    end
-
     describe "DRY_RUN prevents data import" do
       before do
         Asset.find_by_symbol("TEST")&.destroy
@@ -84,6 +48,22 @@ RSpec.describe "data:import_asset" do
           Rake::Task["data:import_asset"].reenable
 
           expect(Asset.count).to eq(initial_count)
+          expect(Asset.find_by_symbol("TEST")).to be_nil
+        end
+      end
+
+      context "with DRY_RUN=TRUE in capitals" do
+        it "previews without importing data the source holds" do
+          price_source.add_rows("TEST", [price_row(Date.new(2024, 1, 2))])
+          ENV["DRY_RUN"] = "TRUE"
+          ENV["SYMBOL"] = "TEST"
+
+          expect do
+            Rake::Task["data:import_asset"].invoke
+          end.to raise_error(SystemExit) { |exit| expect(exit.status).to eq(0) }
+
+          Rake::Task["data:import_asset"].reenable
+
           expect(Asset.find_by_symbol("TEST")).to be_nil
         end
       end
@@ -290,24 +270,237 @@ RSpec.describe "data:import_asset" do
     end
   end
 
+  describe "data:import_asset asset name" do
+    let(:task) { Rake::Task["data:import_asset"] }
+
+    before { task.reenable }
+
+    after do
+      task.reenable
+      %w[COMPANY SYMBOL NAME].each { |key| ENV.delete(key) }
+    end
+
+    def run_import(env)
+      env.each { |key, value| ENV[key] = value }
+      expect { task.invoke }.not_to raise_error
+    end
+
+    def stored_name(symbol)
+      Asset.find_by_symbol(symbol).name
+    end
+
+    context "with a stored asset" do
+      before do
+        create(:stock, symbol: "ZEPH", name: "Zephyr Robotics Holdings")
+        price_source.add_rows("ZEPH", [price_row(Date.new(2024, 1, 2))])
+      end
+
+      it "keeps its name for a COMPANY in another case" do
+        run_import("COMPANY" => "zephyr robotics holdings")
+
+        expect(stored_name("ZEPH")).to eq("Zephyr Robotics Holdings")
+      end
+
+      it "keeps its name for SYMBOL alone" do
+        run_import("SYMBOL" => "ZEPH")
+
+        expect(stored_name("ZEPH")).to eq("Zephyr Robotics Holdings")
+      end
+
+      it "takes the name given in NAME" do
+        run_import("SYMBOL" => "ZEPH", "NAME" => "Zephyr Robotics")
+
+        expect(stored_name("ZEPH")).to eq("Zephyr Robotics")
+      end
+
+      it "uses SYMBOL for a blank COMPANY" do
+        run_import("COMPANY" => "", "SYMBOL" => "ZEPH")
+
+        expect(AssetSyncAttempt.sole.symbol).to eq("ZEPH")
+      end
+
+      it "imports nothing for a blank COMPANY alone" do
+        ENV["COMPANY"] = ""
+
+        expect { task.invoke }.to raise_error(SystemExit) { |exit| expect(exit.status).to eq(1) }
+
+        expect(AssetSyncAttempt.count).to eq(0)
+      end
+    end
+
+    context "with a new asset" do
+      it "names it after the symbol for SYMBOL alone" do
+        price_source.add_rows("NEWCO", [price_row(Date.new(2024, 1, 2))])
+
+        run_import("SYMBOL" => "NEWCO")
+
+        expect(stored_name("NEWCO")).to eq("NEWCO")
+      end
+
+      it "names it after a built-in COMPANY alias" do
+        price_source.add_rows("CAP.PA", [price_row(Date.new(2024, 1, 2))])
+
+        run_import("COMPANY" => "Capgemini")
+
+        expect(stored_name("CAP.PA")).to eq("Capgemini")
+      end
+    end
+  end
+
+  describe "data:import_asset COMPANY lookup" do
+    let(:task) { Rake::Task["data:import_asset"] }
+
+    before { task.reenable }
+
+    after do
+      task.reenable
+      %w[COMPANY NAME].each { |key| ENV.delete(key) }
+    end
+
+    def refused_lines(env)
+      env.each { |key, value| ENV[key] = value }
+      printed = StringIO.new
+      original_stdout = $stdout
+      $stdout = printed
+      expect { task.invoke }.to raise_error(SystemExit) { |exit| expect(exit.status).to eq(1) }
+      expect(AssetSyncAttempt.count).to eq(0)
+      printed.string.lines.map(&:chomp)
+    ensure
+      $stdout = original_stdout
+    end
+
+    context "with the text inside an unrelated name" do
+      before do
+        create(:stock, symbol: "CPT", name: "Camden Property Trust")
+        price_source.add_rows("CPT", [price_row(Date.new(2024, 1, 2))])
+      end
+
+      it "lists that name and imports nothing" do
+        expect(refused_lines("COMPANY" => "AMD"))
+          .to include("CPT  Camden Property Trust", a_string_including("Otherwise use the company's own ticker"))
+        expect(Asset.find_by_symbol("CPT").name).to eq("Camden Property Trust")
+      end
+
+      it "renames nothing given a NAME" do
+        expect(refused_lines("COMPANY" => "AMD", "NAME" => "Advanced Micro Devices Inc."))
+          .to include("CPT  Camden Property Trust")
+        expect(Asset.find_by_symbol("CPT").name).to eq("Camden Property Trust")
+      end
+    end
+
+    context "with more than ten names that contain the text" do
+      before { 11.downto(1) { |n| create(:stock, symbol: "ZR#{n.to_s.rjust(2, '0')}", name: "Zephyr Robotics #{n}") } }
+
+      it "lists the first ten by symbol" do
+        expected = (1..10).map { |n| "ZR#{n.to_s.rjust(2, '0')}  Zephyr Robotics #{n}" }
+
+        expect(refused_lines("COMPANY" => "robotics").grep(/\AZR/)).to eq(expected)
+      end
+    end
+
+    context "with one name that contains the text" do
+      before do
+        create(:stock, symbol: "ZEPH", name: "Zephyr Robotics Holdings")
+        price_source.add_rows("ZEPH", [price_row(Date.new(2024, 1, 2))])
+      end
+
+      it "lists it instead of importing it" do
+        expect(refused_lines("COMPANY" => "Robotics")).to include("ZEPH  Zephyr Robotics Holdings")
+      end
+    end
+
+    context "with the exact name in another case" do
+      before do
+        create(:stock, symbol: "ZEPH", name: "Zephyr Robotics Holdings")
+        create(:stock, symbol: "ZEPH2", name: "Zephyr Robotics Holdings II")
+        price_source.add_rows("ZEPH", [price_row(Date.new(2024, 1, 2))])
+        ENV["COMPANY"] = "zephyr robotics holdings"
+      end
+
+      it "imports that asset after printing its symbol and stored name" do
+        expect { expect { task.invoke }.not_to raise_error }
+          .to output(/Found stock symbol: ZEPH\n.*Stored name: Zephyr Robotics Holdings\n.*Import completed/m)
+          .to_stdout
+
+        expect(AssetSyncAttempt.sole.symbol).to eq("ZEPH")
+      end
+    end
+
+    context "with two assets of the same name" do
+      before do
+        create(:stock, symbol: "ZEPA", name: "Zephyr")
+        create(:stock, symbol: "ZEPB", name: "zephyr")
+      end
+
+      it "lists both and imports neither" do
+        expect(refused_lines("COMPANY" => "Zephyr")).to include("ZEPA  Zephyr", "ZEPB  zephyr")
+      end
+    end
+
+    context "with %, _ or \\ in the text" do
+      before do
+        create(:stock, symbol: "ZEPH", name: "Zephyr Robotics Holdings")
+        create(:stock, symbol: "ABH", name: "AB Holdings")
+      end
+
+      it "matches them only as themselves" do
+        ["%", "Zephy_", "A\\B"].each do |company|
+          task.reenable
+          expect(refused_lines("COMPANY" => company)).to include("❌ Could not find stock symbol for '#{company}'")
+        end
+      end
+    end
+  end
+
   describe "Import Company Logic" do
     describe "Stock symbol detection" do
       it "maps known company names to their symbol" do
         expect(find_stock_symbol("Apple Inc.")).to eq("AAPL")
         expect(find_stock_symbol("Capgemini")).to eq("CAP.PA")
       end
+
+      it "returns nil for an unknown company" do
+        expect(find_stock_symbol("No Such Company")).to be_nil
+      end
     end
 
-    describe "Index determination" do
-      it "determines correct index based on symbol" do
-        index_rules = {
-          /^[A-Z]{1,4}$/ => "NASDAQ",
-          /^[A-Z]{1,4}\.PA$/ => "Euronext Paris",
-          /^[A-Z]{1,4}\.L$/ => "London Stock Exchange"
-        }
+    describe "COMPANY with DRY_RUN=true" do
+      before do
+        create(:stock, symbol: "ZEPH", name: "Zephyr Robotics Holdings")
+        ENV["COMPANY"] = company
+        ENV["DRY_RUN"] = "true"
+      end
 
-        expect("AAPL".match?(index_rules.keys[0])).to be true
-        expect("CAP.PA".match?(index_rules.keys[1])).to be true
+      after do
+        Rake::Task["data:import_asset"].reenable
+        ENV.delete("COMPANY")
+        ENV.delete("DRY_RUN")
+      end
+
+      def run_import
+        Rake::Task["data:import_asset"].invoke
+      end
+
+      context "with a stored company" do
+        let(:company) { "Zephyr Robotics Holdings" }
+
+        it "previews an incremental import of its symbol without importing" do
+          expect do
+            expect { run_import }.to raise_error(SystemExit) { |exit| expect(exit.status).to eq(0) }
+          end.to output(/Found stock symbol: ZEPH.*Mode: incremental/m).to_stdout
+
+          expect(Asset.count).to eq(1)
+        end
+      end
+
+      context "with an unknown company" do
+        let(:company) { "No Such Company" }
+
+        it "says it found no symbol and exits 1" do
+          expect do
+            expect { run_import }.to raise_error(SystemExit) { |exit| expect(exit.status).to eq(1) }
+          end.to output(/Could not find stock symbol for 'No Such Company'/).to_stdout
+        end
       end
     end
   end

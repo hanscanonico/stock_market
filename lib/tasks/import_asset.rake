@@ -29,7 +29,7 @@ COMPANY_SYMBOLS = {
 namespace :data do
   desc "Import asset data - unified task for all import scenarios"
   task import_asset: :environment do
-    company_name = ENV.fetch("COMPANY", nil)
+    company_name = ENV.fetch("COMPANY", nil).presence
     symbol = ENV.fetch("SYMBOL", nil)
     name = ENV.fetch("NAME", nil)
     csv_file = ENV.fetch("CSV_FILE", nil)
@@ -42,12 +42,11 @@ namespace :data do
       puts "=== Automatic Company Import: #{company_name} ==="
       symbol = find_stock_symbol(company_name)
       unless symbol
-        puts "❌ Could not find stock symbol for '#{company_name}'"
-        puts "Please try with a more specific company name or use SYMBOL parameter."
+        report_unmatched_company(company_name)
         exit 1
       end
       puts "✅ Found stock symbol: #{symbol}"
-      name ||= company_name
+      puts "   Stored name: #{Asset.find_by_symbol(symbol)&.name || '(none, new asset)'}"
       mode = determine_import_mode(symbol)
     elsif csv_file
       unless symbol && name
@@ -57,13 +56,13 @@ namespace :data do
       end
       mode = "csv"
     elsif symbol
-      name ||= symbol
       mode = determine_import_mode(symbol)
     else
       show_usage
       exit 1
     end
 
+    name ||= Asset.find_by_symbol(symbol)&.name || company_name || symbol
     description ||= "#{name} (#{symbol})"
 
     if dry_run
@@ -145,12 +144,21 @@ namespace :data do
   def find_stock_symbol(company_name)
     return COMPANY_SYMBOLS[company_name] if COMPANY_SYMBOLS[company_name]
 
-    Asset.asset_classes.each do |klass|
-      existing_asset = klass.find_by("name ILIKE ?", "%#{company_name}%")
-      return existing_asset.symbol if existing_asset
-    end
+    named = Asset.where("LOWER(name) = LOWER(?)", company_name).limit(2).pluck(:symbol)
+    named.first if named.one?
+  end
 
-    nil
+  def report_unmatched_company(company_name)
+    candidates = Asset.where("name ILIKE ?", "%#{Asset.sanitize_sql_like(company_name)}%")
+                      .order(:symbol).limit(10).pluck(:symbol, :name)
+    if candidates.empty?
+      puts "❌ Could not find stock symbol for '#{company_name}'"
+      puts "Run again with SYMBOL=<the company's ticker>."
+    else
+      puts "❌ No single stored asset is named '#{company_name}'. Names that contain it:"
+      candidates.each { |symbol, name| puts "#{symbol}  #{name}" }
+      puts "If one of them is the company, run again with its SYMBOL. Otherwise use the company's own ticker."
+    end
   end
 
   def determine_import_mode(symbol)
