@@ -326,7 +326,7 @@ button.category-pill {
 
 .asset-price {
   font-family: var(--font-mono);
-  font-size: 56px;
+  font-size: min(56px, 13vw);
   font-weight: var(--font-weight-medium);
   letter-spacing: -0.025em;
   line-height: 1;
