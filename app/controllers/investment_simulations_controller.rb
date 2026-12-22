@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
 class InvestmentSimulationsController < ApplicationController
+  include SimulationTracking
+
   before_action :set_sim, only: :index
-  before_action :set_rate_limit_status, only: :index
   before_action :check_simulation_authorization, only: :index, if: -> { @sim.performing_simulation? }
 
   def asset_options
@@ -23,11 +24,6 @@ class InvestmentSimulationsController < ApplicationController
 
   def set_sim
     @sim = Investments::SimulationPage.build(params: index_params, ability: current_ability)
-  end
-
-  def set_rate_limit_status
-    @simulation_limit_reached = simulation_limit_reached?
-    @remaining_simulations = remaining_simulations
   end
 
   def check_simulation_authorization

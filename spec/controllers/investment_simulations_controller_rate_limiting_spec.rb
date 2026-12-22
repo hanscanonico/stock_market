@@ -84,43 +84,6 @@ RSpec.describe InvestmentSimulationsController do
           expect(cookies[:investment_simulation_count]).to be_nil
         end
       end
-
-      context "when under limit" do
-        it "assigns simulation_limit_reached as false" do
-          cookies[:investment_simulation_count] = {
-            count: 3,
-            date: Date.current.to_s
-          }.to_json
-
-          get :index
-
-          expect(assigns(:simulation_limit_reached)).to be(false)
-        end
-      end
-
-      context "when at limit" do
-        it "assigns simulation_limit_reached as true" do
-          cookies[:investment_simulation_count] = {
-            count: 5,
-            date: Date.current.to_s
-          }.to_json
-
-          get :index
-
-          expect(assigns(:simulation_limit_reached)).to be(true)
-        end
-      end
-
-      it "assigns remaining_simulations count" do
-        cookies[:investment_simulation_count] = {
-          count: 3,
-          date: Date.current.to_s
-        }.to_json
-
-        get :index
-
-        expect(assigns(:remaining_simulations)).to eq(2)
-      end
     end
 
     context "rate limiting for logged-in users" do
@@ -156,12 +119,6 @@ RSpec.describe InvestmentSimulationsController do
         }
 
         expect(cookies[:investment_simulation_count]).to be_nil
-      end
-
-      it "assigns simulation_limit_reached as false" do
-        get :index
-
-        expect(assigns(:simulation_limit_reached)).to be(false)
       end
     end
   end

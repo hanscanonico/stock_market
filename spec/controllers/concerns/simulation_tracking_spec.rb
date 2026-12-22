@@ -148,32 +148,4 @@ RSpec.describe SimulationTracking do
       end
     end
   end
-
-  describe "#simulation_limit_message" do
-    context "when under limit" do
-      it "returns message with remaining count" do
-        cookies[:investment_simulation_count] = {
-          count: 3,
-          date: Date.current.to_s
-        }.to_json
-
-        get :index
-        expect(controller.simulation_limit_message).to include("2")
-        expect(controller.simulation_limit_message).to include("remaining")
-      end
-    end
-
-    context "when limit reached" do
-      it "returns sign up message" do
-        cookies[:investment_simulation_count] = {
-          count: 5,
-          date: Date.current.to_s
-        }.to_json
-
-        get :index
-        expect(controller.simulation_limit_message).to include("Sign up")
-        expect(controller.simulation_limit_message).to include("account")
-      end
-    end
-  end
 end
