@@ -6,8 +6,8 @@ RSpec.describe Arena::HealthCheckJob do
   let(:today) { Date.current }
 
   before do
-    # Establishes Assets::Value.maximum(:date) as `today` (the job's clock).
-    create(:stock_value, date: today, base_price: 100)
+    stock = create(:stock)
+    [today - 1, today].each { |date| create(:stock_value, asset: stock, date: date, base_price: 100) } # the job's clock
     skip_sentry_job_wrapper(described_class)
     allow(Sentry).to receive(:initialized?).and_return(true)
     allow(Sentry).to receive(:capture_message)
@@ -53,7 +53,7 @@ RSpec.describe Arena::HealthCheckJob do
 
   context "with no price data yet" do
     it "returns early without alerting" do
-      Assets::Value.delete_all
+      Asset.update_all(current_price_date: nil)
       agent = create(:arena_agent, active: true)
       create(:arena_round, agent: agent, started_on: today - 3, ends_on: today - 2, status: "open")
 

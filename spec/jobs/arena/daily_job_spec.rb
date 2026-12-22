@@ -34,6 +34,22 @@ RSpec.describe Arena::DailyJob do
     expect(round.positions.status_open.count).to eq(2)
   end
 
+  context "with a currency pair already dated on Saturday" do
+    let(:day1) { Date.new(2026, 12, 18) }
+
+    it "trades on Friday, the last day an asset it can hold was priced" do
+      3.times { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }
+      pair = create(:foreign_exchange, symbol: "EURUSD=X")
+      2.times { |n| create(:stock_value, asset: pair, date: day1 + n) }
+      agent = create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 2 })
+
+      described_class.perform_now
+
+      expect(agent.reload.current_round.started_on).to eq(day1)
+      expect(Arena::Trade.distinct.pluck(:executed_on)).to eq([day1])
+    end
+  end
+
   context "when the next week begins" do
     let(:day1) { Date.current - 7 }
 

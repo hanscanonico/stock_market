@@ -40,10 +40,17 @@ module Arena
       def verdict_on(universe, market:, on:)
         return @verdict if @verdict&.for?(market, on)
 
-        states = market.signals(universe, rulebook.rules, on: on)
-        matches = universe.select { |asset| rulebook.buy.all? { |rule| states[[rule, asset]] == :holds } }
+        quoted = quoted_on(universe, market: market, on: on)
+        states = market.signals(quoted, rulebook.rules, on: on)
+        matches = quoted.select { |asset| rulebook.buy.all? { |rule| states[[rule, asset]] == :holds } }
         @verdict = Verdict.new(market: market, on: on, matches: by_strength(matches, market: market, on: on),
-                               sell_ids: universe.select { |asset| sell?(asset, states) }.to_set(&:id))
+                               sell_ids: quoted.select { |asset| sell?(asset, states) }.to_set(&:id))
+      end
+
+      # The Arena's days include crypto weekends, when a stock sold on Friday would be bought back at Friday's close.
+      def quoted_on(universe, market:, on:)
+        windows = market.windows(universe, on: on, rows: 1)
+        universe.select { |asset| windows.fetch(asset).last&.date == on }
       end
 
       # An answer the data can't give never sells.

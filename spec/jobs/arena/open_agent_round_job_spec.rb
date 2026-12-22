@@ -33,6 +33,29 @@ RSpec.describe Arena::OpenAgentRoundJob do
     end
   end
 
+  context "with crypto priced over a weekend its stocks were closed" do
+    let(:friday) { Date.new(2026, 12, 18) }
+    let(:above) do
+      { "indicator_kind" => "price", "comparator" => "is_above", "compare_kind" => "sma", "compare_period" => 20,
+        "compare_output" => "value" }
+    end
+    let(:agent) do
+      config = Arena::StrategyRegistry.config_for("custom_rules", { "symbols" => ["M0"], "top_n" => 1, "buy" => [above] })
+      create(:arena_agent, :private_agent, strategy_key: "custom_rules", config: config)
+    end
+
+    it "opens on Friday, so the agent holds its stock at once" do
+      stock_with_history("M0", [*Array.new(20, 100), 110], friday - 20)
+      coin = create(:crypto, symbol: "BTC-USD")
+      4.times { |n| create(:stock_value, asset: coin, date: friday - 1 + n) }
+
+      described_class.perform_now(agent)
+
+      expect(agent.reload.current_round.started_on).to eq(friday)
+      expect(agent.current_round.positions.status_open.count).to eq(1)
+    end
+  end
+
   context "without market data" do
     it "does not open a round" do
       described_class.perform_now(agent)

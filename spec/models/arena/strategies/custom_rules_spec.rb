@@ -12,9 +12,9 @@ RSpec.describe Arena::Strategies::CustomRules do
   let(:rank_by) { "strongest" }
 
   # Each asset's state for each rule, by symbol; its last month's gain ranks it.
-  def market(states, gains: {})
+  def market(states, gains: {}, closed: [])
     windows = assets.index_with do |asset|
-      [100, 100 + gains.fetch(asset.symbol, 0)].map { |close| Assets::Value.new(close: close) }
+      bars(gain: gains.fetch(asset.symbol, 0), last_on: closed.include?(asset.symbol) ? on - 1 : on)
     end
     instance_double(Arena::StoredMarket).tap do |market|
       allow(market).to receive(:signals) do |universe, rules, **|
@@ -22,6 +22,10 @@ RSpec.describe Arena::Strategies::CustomRules do
       end
       allow(market).to receive(:windows) { |wanted, **| windows.slice(*wanted) }
     end
+  end
+
+  def bars(gain:, last_on:)
+    [Assets::Value.new(close: 100, date: last_on - 1), Assets::Value.new(close: 100 + gain, date: last_on)]
   end
 
   def rank(market, held: [])
@@ -55,6 +59,12 @@ RSpec.describe Arena::Strategies::CustomRules do
     states = { "AAA" => [:cant_tell], "BBB" => [:cant_tell], "CCC" => [:holds] }
 
     expect(rank(market(states), held: %w[AAA])).to eq(%w[AAA CCC])
+  end
+
+  it "neither buys nor sells an asset on a day it has no price" do
+    states = { "AAA" => [:does_not_hold], "BBB" => [:holds], "CCC" => [:holds] }
+
+    expect(rank(market(states, closed: %w[AAA BBB]), held: %w[AAA])).to eq(%w[AAA CCC])
   end
 
   context "with a sell rule" do

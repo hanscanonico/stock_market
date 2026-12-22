@@ -71,6 +71,6 @@ RSpec.describe Arena::ExampleBacktestsJob do
     task = SolidQueue::RecurringTask.from_configuration("arena_example_backtests", **options.symbolize_keys)
 
     expect(task).to be_valid
-    expect(task.next_time_after(Time.utc(2026, 12, 22, 9))).to eq(Time.utc(2026, 12, 23, 8, 15))
+    expect(task.next_time_after(Time.utc(2026, 12, 22, 12))).to eq(Time.utc(2026, 12, 23, 11))
   end
 end

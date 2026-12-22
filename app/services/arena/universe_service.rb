@@ -22,6 +22,11 @@ module Arena
            .where(assetable_type: TRADEABLE_CATEGORIES.map { |category| "Assets::#{category.classify}" })
     end
 
+    # The Arena's day. Currency pairs don't count: the source dates some of Friday's prices Saturday or Sunday.
+    def self.newest_price_date
+      assets.newest_price_date
+    end
+
     # Every asset the agent may ever trade; .call narrows it to as_of, Arena::Replay::Market with .tradeable?.
     def self.candidates(agent)
       category = agent.universe_category

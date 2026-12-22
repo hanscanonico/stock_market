@@ -1,6 +1,6 @@
 # 0012 — Nightly sync schedule and the morning catch-up
 
-- Status: Accepted
+- Status: Accepted; the Arena moved after the catch-up on 2026-12-22
 - Date: 2026-11-21
 
 ## Context
@@ -40,8 +40,14 @@ ETFs later: a few are still two sessions back at 05:00 UTC.
 
 ## Consequences
 
-- The 06:00–07:00 consumers read the previous session for nearly every asset; the few Yahoo publishes
+- The 06:45–07:00 consumers read the previous session for nearly every asset; the few Yahoo publishes
   later are fixed by 10:30 and reach them the next morning.
+- **The Arena runs at 10:45 UTC, after the catch-up** (since 2026-12-22; it ran at 06:00). Yahoo publishes
+  the previous day's crypto closes after the nightly run, so the 06:00 run traded crypto a day late. Its
+  health check runs at 11:15.
+- **The Arena's day is the newest close of an asset it can trade** (`Arena::UniverseService.newest_price_date`).
+  Some currency pairs carry weekend dates, so the newest close of any asset dated Friday's trades Saturday
+  and Sunday, and no run was dated Friday.
 - `MarketDataFreshnessCheckJob` counts only `schedule` runs for its missing and failing alerts, so a
   catch-up run neither hides a missing nightly run nor skews the failure shares; its stalled alert
   covers every run.

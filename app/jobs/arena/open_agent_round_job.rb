@@ -9,7 +9,7 @@ module Arena
     def perform(agent)
       return if agent.current_round
 
-      on = Assets::Value.maximum(:date)
+      on = UniverseService.candidates(agent).newest_price_date # its own: a stock has no close on a crypto weekend
       return if on.nil?
 
       Arena::RoundOpeningService.call(agent: agent, on: on)

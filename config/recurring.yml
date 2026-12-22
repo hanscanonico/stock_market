@@ -64,13 +64,13 @@ production:
     schedule: "0 7 * * *"
   alpha_arena_daily:
     class: Arena::DailyJob
-    schedule: "0 6 * * *"
+    schedule: "45 10 * * *"
   alpha_arena_health_check:
     class: Arena::HealthCheckJob
-    schedule: "30 6 * * *"
+    schedule: "15 11 * * *"
   arena_example_backtests:
     class: Arena::ExampleBacktestsJob
-    schedule: "15 8 * * *"
+    schedule: "0 11 * * *"
   process_outbox_events:
     class: Outbox::ProcessEventsJob
     schedule: every 15 minutes

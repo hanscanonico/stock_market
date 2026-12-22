@@ -9,7 +9,7 @@ module Arena
     queue_as :maintenance
 
     def perform
-      today = Assets::Value.maximum(:date)
+      today = UniverseService.newest_price_date
       return if today.nil?
 
       stuck = Arena::Round.status_open
