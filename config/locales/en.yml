@@ -209,7 +209,7 @@ en:
         title: "Related guides"
       pairs:
         title: "Compare %{symbol}"
-        choose: "Choose another stock or ETF"
+        choose: "Compare with another stock or ETF"
       related:
         title: "Related instruments"
       symbol_label: "Symbol:"

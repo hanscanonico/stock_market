@@ -248,7 +248,7 @@ fr:
         title: "Guides associés"
       pairs:
         title: "Comparer %{symbol}"
-        choose: "Choisir une autre action ou un autre ETF"
+        choose: "Comparer avec une autre action ou un autre ETF"
       related:
         title: "Instruments associés"
       symbol_label: "Symbole :"

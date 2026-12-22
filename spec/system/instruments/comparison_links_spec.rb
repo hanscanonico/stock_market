@@ -17,16 +17,22 @@ RSpec.describe "Comparison links on an instrument page" do
   it "leads from a stock to the popular pairs we can compare it in", :aggregate_failures do
     visit "/instruments/NVDA"
 
-    expect(links).to eq(["NVDA vs AMD", "Choose another stock or ETF"])
+    expect(links).to eq(["NVDA vs AMD", "Compare with another stock or ETF"])
     click_link "NVDA vs AMD"
     expect(page).to have_current_path("/compare/nvda-vs-amd")
+  end
+
+  it "keeps a pair that names the stock second" do
+    visit "/instruments/AMD"
+
+    expect(links.first).to eq("NVDA vs AMD")
   end
 
   it "leads from any US stock to the comparison form, already filled in", :aggregate_failures do
     visit "/fr/instruments/ZTS"
 
     expect(page).to have_css("h2", exact_text: "Comparer ZTS")
-    click_link "Choisir une autre action ou un autre ETF"
+    click_link "Comparer avec une autre action ou un autre ETF"
     expect(page).to have_current_path("/fr/compare?first=ZTS")
     expect(page).to have_select("first", selected: "ZTS — Zoetis Inc.")
   end
