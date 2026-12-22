@@ -66,6 +66,10 @@ module Arena
       @benchmark_row = return_pct && BenchmarkRow.new(since: board_start, return_pct: return_pct)
     end
 
+    def last_result
+      @last_result ||= FinishedRound.recent(selected_horizon, limit: 1).first
+    end
+
     def ai_chart
       return @ai_chart if defined?(@ai_chart)
 

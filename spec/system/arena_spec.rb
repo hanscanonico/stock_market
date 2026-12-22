@@ -75,7 +75,7 @@ RSpec.describe "Alpha Arena" do
       visit alpha_arena_path
 
       aggregate_failures do
-        expect(page).to have_no_text("42.42%")
+        expect(page).to have_no_css("td", text: "42.42%")
         expect(page).to have_text("Avg Return appears once an agent has settled 5 rounds")
       end
     end

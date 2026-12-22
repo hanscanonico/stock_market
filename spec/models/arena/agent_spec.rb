@@ -52,7 +52,7 @@ RSpec.describe Arena::Agent do
       paths = Rails.application.routes.routes.map { |route| route.path.spec.to_s }
       words = paths.filter_map { |path| path[%r{\A(?:\(/:locale\))?/alpha-arena/(\w[\w-]*)}, 1] }.uniq
 
-      expect(words).to include("agents", "backtests")
+      expect(words).to include("agents", "backtests", "results")
       words.each do |word|
         agent = create(:user).arena_agents.create!(name: word, strategy_key: "momentum_5d", horizon: "continuous")
         expect(agent.slug).to eq("#{word}-agent")

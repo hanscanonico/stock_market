@@ -1,0 +1,31 @@
+# frozen_string_literal: true
+
+module Arena
+  class ResultsPage
+    RECENT_ROUNDS = 52
+
+    def self.build(params:)
+      new(params: params)
+    end
+
+    def initialize(params:)
+      @params = params
+    end
+
+    def horizons
+      Arena::Agent::HORIZONS
+    end
+
+    def selected_horizon
+      horizons.find { |horizon| horizon == @params[:horizon] } || LeaderboardPage::DEFAULT_HORIZON
+    end
+
+    def rounds
+      @rounds ||= FinishedRound.recent(selected_horizon, limit: RECENT_ROUNDS)
+    end
+
+    def first_end
+      Arena::Round.status_open.where(horizon: selected_horizon).minimum(:ends_on)
+    end
+  end
+end

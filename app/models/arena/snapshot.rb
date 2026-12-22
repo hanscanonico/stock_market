@@ -7,6 +7,10 @@ module Arena
 
     validates :date, :total_value, presence: true
 
+    def self.last_settlement_date
+      joins(:round).merge(Round.status_settled).maximum(:date)
+    end
+
     # Written daily even on a closed market, so a repeated value means the agent's page did not change.
     def self.last_change_dates(agent_ids)
       with_previous_value = joins(:round).where(arena_rounds: { arena_agent_id: agent_ids }).select(<<~SQL.squish)

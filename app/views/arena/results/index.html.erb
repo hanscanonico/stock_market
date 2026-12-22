@@ -1,0 +1,41 @@
+<% set_seo(title: t("arena.results.seo.title"), description: t("arena.results.seo.description"), canonical: arena_results_url, noindex: false) %>
+
+<div class="container mt-6">
+  <p class="text-sm mb-2"><%= link_to t("arena.agent.back"), alpha_arena_path %></p>
+  <header class="arena-header mb-6">
+    <h1 class="arena-title"><%= t("arena.results.headline") %></h1>
+    <p class="arena-lead"><%= t("arena.results.lead") %></p>
+    <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
+  </header>
+
+  <nav class="arena-tabs" aria-label="<%= t("arena.tabs_label") %>">
+    <% @results.horizons.each do |horizon| %>
+      <%= link_to t("arena.horizons.#{horizon}"), arena_results_path(horizon: horizon),
+                  class: "arena-tab", aria: { current: ("page" if horizon == @results.selected_horizon) } %>
+    <% end %>
+  </nav>
+
+  <% if @results.rounds.empty? %>
+    <p class="text-muted text-center mt-6"><%= arena_no_result_text(@results) %></p>
+  <% else %>
+    <div class="assets-table-container">
+      <table class="assets-table">
+        <thead>
+          <tr>
+            <th><%= t("arena.results.table.round") %></th>
+            <th><%= t("arena.results.table.winner") %></th>
+            <th class="text-right"><%= t("arena.agent.track_record.return") %></th>
+            <th class="text-right"><%= t("arena.benchmark.name") %></th>
+            <th class="text-right"><%= t("arena.table.beaten") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <%= render partial: "arena/results/round", collection: @results.rounds %>
+        </tbody>
+      </table>
+    </div>
+    <div class="arena-notes text-xs text-muted mt-4">
+      <p><%= t("arena.results.note") %></p>
+    </div>
+  <% end %>
+</div>
