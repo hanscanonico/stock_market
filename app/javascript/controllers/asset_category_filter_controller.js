@@ -1,23 +1,15 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["pill", "mainSelect", "comparisonSelect", "currencySelect", "assetInfo", "averagePrice", "selectFrame"]
+  static targets = ["pill", "mainSelect", "comparisonSelect", "currencySelect", "selectFrame"]
   static values = {
-    currentCategory: { type: String, default: "all" },
     nativeCurrenciesLabel: { type: String, default: "—" },
-    assetInfoUrl: String,
     optionsUrl: String
-  }
-
-  connect() {
-    this.loadAssetInfo()
   }
 
   filter(event) {
     event.preventDefault()
     const category = event.currentTarget.dataset.category
-
-    this.currentCategoryValue = category
 
     this.pillTargets.forEach(pill => {
       pill.classList.toggle("category-pill-active", pill.dataset.category === category)
@@ -38,29 +30,6 @@ export default class extends Controller {
       url.searchParams.set("comparison_selected", this.comparisonSelectTarget.value)
     }
     this.selectFrameTarget.src = url.toString()
-  }
-
-  mainAssetChanged() {
-    this.loadAssetInfo()
-  }
-
-  loadAssetInfo() {
-    if (!this.hasAssetInfoTarget || !this.hasAssetInfoUrlValue) return
-
-    const symbol = this.hasMainSelectTarget ? this.mainSelectTarget.value : ""
-    if (symbol) {
-      this.assetInfoTarget.src = `${this.assetInfoUrlValue}?symbol=${encodeURIComponent(symbol)}`
-    } else {
-      this.assetInfoTarget.removeAttribute("src")
-      this.assetInfoTarget.innerHTML = ""
-    }
-  }
-
-  prefillAveragePrice() {
-    if (!this.hasAveragePriceTarget || this.averagePriceTarget.value) return
-
-    const price = this.assetInfoTarget.dataset.defaultPrice
-    if (price) this.averagePriceTarget.value = price
   }
 
   comparisonChanged() {
