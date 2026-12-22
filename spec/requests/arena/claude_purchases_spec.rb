@@ -57,6 +57,16 @@ RSpec.describe "The file of Claude's purchases" do
     expect(lines.sole["reason"]).to eq("'+45% breakout")
   end
 
+  it "is the same file for everyone, as one copy is kept for all", :aggregate_failures do
+    buy(create(:commodity, symbol: "NG=F", name: "Natural Gas"))
+    sign_in create(:user)
+    get "/watchlist"
+    get "/alpha-arena/claude/purchases.csv", headers: { "Accept-Language" => "fr" }
+
+    expect(response.body).to include("Natural Gas")
+    expect(response.headers["Set-Cookie"]).to be_blank
+  end
+
   it "holds only what the Claude agents of the Arena bought" do
     monkey = create(:arena_agent, strategy_key: "random_monkey", horizon: "week")
     unlisted = create(:arena_agent, strategy_key: "claude_haiku", horizon: "continuous", public: false)
