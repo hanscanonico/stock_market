@@ -130,6 +130,13 @@ module Arena
       paginated_decisions.first
     end
 
+    # What the agent then bought and sold that day, by side; empty after a turn without a trade.
+    def trades_after(decision)
+      @decided_trades ||= Trade.where(round: @agent.rounds, executed_on: decisions.map(&:as_of))
+                               .includes(:asset).order(:id).group_by(&:executed_on)
+      @decided_trades.fetch(decision.as_of, []).group_by(&:side)
+    end
+
     private
 
     def marks

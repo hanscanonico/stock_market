@@ -1091,15 +1091,14 @@ fr:
       cash_impact: "Impact trésorerie"
       decisions:
         title: "Journal des décisions"
-        subtitle: "Avant chaque tour de trading, le modèle classe une présélection des choix des analystes maison et de ses positions."
+        subtitle: "Avant chaque tour de trading, le modèle classe une présélection des choix des analystes maison et de ses positions. Il écrit en anglais."
         empty: "Aucune décision pour l'instant. La première sera prise avant le prochain tour de trading de l'agent."
-        picks: "Choix classés"
-        rationale: "Justification"
+        picks: "Choix classés (%{total})"
+        buy_html: "Achat : %{assets}"
+        sell_html: "Vente : %{assets}"
+        no_trade: "Aucune transaction"
         failed_note: "L'appel au modèle a échoué : l'agent n'a effectué aucune transaction ce tour-ci."
         items: "décisions"
-        status:
-          succeeded: "Décidé"
-          failed: "Échec"
     standing:
       alone: "Vaut %{value}, soit %{return} pour l'instant."
       against: "Vaut %{value} : %{return} pour l'instant, contre %{benchmark} pour le S&P 500."

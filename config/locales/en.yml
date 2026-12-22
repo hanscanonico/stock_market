@@ -911,13 +911,12 @@ en:
         title: "Decision log"
         subtitle: "Before each trading turn the model ranks a shortlist of the house analysts' picks plus its holdings."
         empty: "No decisions yet. The first one is made before the agent's next trading turn."
-        picks: "Ranked picks"
-        rationale: "Rationale"
+        picks: "Ranked picks (%{total})"
+        buy_html: "Bought %{assets}"
+        sell_html: "Sold %{assets}"
+        no_trade: "No trade"
         failed_note: "The model call failed, so the agent made no trades this turn."
         items: "decisions"
-        status:
-          succeeded: "Decided"
-          failed: "Failed"
     standing:
       alone: "Worth %{value}, %{return} so far."
       against: "Worth %{value}: %{return} so far, against %{benchmark} for the S&P 500."

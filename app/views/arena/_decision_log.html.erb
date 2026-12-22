@@ -6,32 +6,29 @@
     <p class="text-muted"><%= t("arena.agent.decisions.empty") %></p>
   <% else %>
     <div class="flex flex-col gap-4">
-      <% agent_page.decisions.each do |decision| %>
+      <% agent_page.decisions.each_with_index do |decision, index| %>
         <article class="card p-4">
           <div class="flex flex-between flex-wrap gap-2 mb-2">
-            <span class="font-mono font-semibold"><%= l(decision.as_of, format: :short) %></span>
-            <span class="flex gap-2">
-              <span class="badge badge-secondary font-mono"><%= decision.model %></span>
-              <span class="badge <%= arena_decision_badge_class(decision) %>">
-                <%= t("arena.agent.decisions.status.#{decision.status}") %>
-              </span>
-            </span>
+            <h3 class="font-mono text-base font-semibold m-0"><%= l(decision.as_of, format: :short) %></h3>
+            <span class="text-xs text-muted font-mono"><%= decision.model %></span>
           </div>
 
           <% if decision.status_succeeded? %>
-            <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.agent.decisions.picks") %></div>
-            <ol class="mb-3">
-              <% decision.picks.each do |pick| %>
-                <li class="text-sm">
-                  <%= link_to pick["symbol"], instrument_path(symbol: pick["symbol"]), class: "font-mono font-semibold" %>
-                  <span class="text-secondary">— <%= pick["reason"] %></span>
-                </li>
-              <% end %>
-            </ol>
-            <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.agent.decisions.rationale") %></div>
-            <p class="text-sm leading-relaxed"><%= decision.rationale %></p>
+            <p class="text-sm mb-2"><%= arena_decided_trades(agent_page.trades_after(decision)) %></p>
+            <p class="text-sm text-secondary leading-relaxed mb-2" lang="en"><%= decision.rationale %></p>
+            <details class="arena-picks" <%= "open" if index.zero? %>>
+              <summary><%= t("arena.agent.decisions.picks", total: decision.picks.size) %></summary>
+              <ol class="mb-0">
+                <% decision.picks.each do |pick| %>
+                  <li class="text-sm">
+                    <%= link_to pick["symbol"], instrument_path(symbol: pick["symbol"]), class: "font-mono font-semibold" %>
+                    <span class="text-secondary" lang="en">— <%= pick["reason"] %></span>
+                  </li>
+                <% end %>
+              </ol>
+            </details>
           <% else %>
-            <p class="text-sm text-muted"><%= t("arena.agent.decisions.failed_note") %></p>
+            <p class="text-sm text-muted m-0"><%= t("arena.agent.decisions.failed_note") %></p>
           <% end %>
         </article>
       <% end %>

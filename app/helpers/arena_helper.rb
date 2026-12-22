@@ -83,11 +83,23 @@ module ArenaHelper
     t("arena.rulebook.buys", rules: arena_rule_list(rulebook.buy, "and"))
   end
 
-  def arena_decision_badge_class(decision)
-    decision.status_succeeded? ? "badge-success" : "badge-error"
+  # "Bought WDC · Sold DIS", each with a link.
+  def arena_decided_trades(trades_by_side)
+    return t("arena.agent.decisions.no_trade") if trades_by_side.empty?
+
+    safe_join(Arena::Trade::SIDES.filter_map { |side| arena_side_trades(side, trades_by_side[side]) }, " · ")
   end
 
   private
+
+  def arena_side_trades(side, trades)
+    return if trades.nil?
+
+    links = trades.map(&:asset).uniq.map do |asset|
+      link_to(asset.symbol, instrument_path(symbol: asset.symbol), class: "font-mono font-semibold")
+    end
+    t("arena.agent.decisions.#{side}_html", assets: safe_join(links, ", "))
+  end
 
   def arena_sell_sentence(rulebook)
     return t("arena.rulebook.sells_by_default") if rulebook.sell.empty?
