@@ -3,12 +3,12 @@
 }
 
 .cookie-banner {
-  position: fixed;
+  position: sticky;
   bottom: var(--space-6);
-  left: 50%;
-  transform: translateX(-50%);
+  box-sizing: border-box;
   width: calc(100% - var(--space-8));
   max-width: 860px;
+  margin: var(--space-6) auto;
   background-color: var(--color-gray-900);
   color: var(--paper);
   padding: var(--space-5) var(--space-6);
