@@ -21,6 +21,7 @@ module LlmsTxt
       "/stock-market-corrections" => "corrections.llms_txt",
       "/intra-year-declines" => "yearly_falls.llms_txt",
       "/record-highs" => "record_highs.llms_txt",
+      "/market-milestones" => "milestones.llms_txt",
       "/best-and-worst-days" => "extremes.llms_txt",
       "/winning-and-losing-streaks" => "streaks.llms_txt",
       "/big-daily-moves" => "daily_moves.llms_txt",

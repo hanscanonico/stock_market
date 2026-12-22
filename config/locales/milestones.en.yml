@@ -1,0 +1,31 @@
+en:
+  milestones:
+    nav: "Round-number milestones"
+    seo:
+      title: "When the S&P 500 First Closed Above 5,000, 6,000 and 7,000"
+      description: "The day the S&P 500, the Nasdaq 100, Bitcoin and the CAC 40 first closed above each round number, how long it took, and the last close below it."
+    llms_txt:
+      title: "Round-number milestones of the S&P 500, the Nasdaq 100, Bitcoin and the CAC 40"
+      description: "The first close above each round level, the time since the level before, the last close below it, and how far the next level is."
+    title: "Round-number milestones: the first close above, and the last close below"
+    intro: "When the S&P 500, the Nasdaq 100, Bitcoin and the CAC 40 first closed above each round number, how long it took them from the one before, and the last time they closed below it."
+    next_html: "On %{date}, it closed at <strong>%{close}</strong>. It has never closed above %{level}, which is %{gap} higher."
+    table: "%{name}: first close above each level, and last close below"
+    columns:
+      level: "Level"
+      reached: "First close above"
+      below: "Last close below"
+    points: "%{level} points"
+    after: "after %{duration}"
+    days:
+      zero: "0 days"
+      one: "1 day"
+      other: "%{count} days"
+    never: "Never since"
+    below_now: "Below it now"
+    reading:
+      title: "How to read these tables"
+      closes: "Only closes count, so the press may give an earlier date. The S&P 500 went above 7,000 during the session of January 28, 2026, but it first closed above it on April 15. The time under each date runs from the first close above the level before."
+      below: "The last close below a level shows since when the market has stayed above it. A first close above a round number is rarely the last word: the CAC 40 passed 6,000 in February 2000 and was still closing below it in October 2022."
+      points: "The same number of points is a smaller rise each time. From 1,000 to 2,000 an index doubles, and from 7,000 to 8,000 it gains 14%. Dividends are left out."
+      starts: "Our CAC 40 closes start in March 1990. The index may have passed 2,000 before that, so its table starts at 3,000. Bitcoin trades every day, and its close is the price at midnight UTC."

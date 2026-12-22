@@ -1,0 +1,31 @@
+fr:
+  milestones:
+    nav: "Seuils franchis"
+    seo:
+      title: "CAC 40 : quand a-t-il franchi 6 000, 7 000 et 8 000 points ?"
+      description: "Le jour où le CAC 40, le S&P 500, le Nasdaq 100 et le bitcoin ont clôturé pour la première fois au-dessus de chaque seuil, et leur dernière clôture en dessous."
+    llms_txt:
+      title: "Seuils franchis par le CAC 40, le S&P 500, le Nasdaq 100 et le bitcoin"
+      description: "Première clôture au-dessus de chaque seuil rond, temps écoulé depuis le seuil précédent, dernière clôture en dessous et distance du prochain seuil."
+    title: "Les seuils franchis par le CAC 40, le S&P 500, le Nasdaq 100 et le bitcoin"
+    intro: "Quand chaque marché a clôturé pour la première fois au-dessus de chaque chiffre rond, combien de temps il a mis depuis le précédent, et la dernière fois qu'il a clôturé en dessous."
+    next_html: "Le %{date}, il a clôturé à <strong>%{close}</strong>. Il n'a jamais clôturé au-dessus de %{level}, soit %{gap} plus haut."
+    table: "%{name} : première clôture au-dessus de chaque seuil, et dernière clôture en dessous"
+    columns:
+      level: "Seuil"
+      reached: "Première clôture au-dessus"
+      below: "Dernière clôture en dessous"
+    points: "%{level} points"
+    after: "après %{duration}"
+    days:
+      zero: "0 jour"
+      one: "1 jour"
+      other: "%{count} jours"
+    never: "Jamais depuis"
+    below_now: "En dessous aujourd'hui"
+    reading:
+      title: "Bien lire ces tableaux"
+      closes: "Seules les clôtures comptent, la presse peut donc donner une date plus ancienne. Le S&P 500 a dépassé 7 000 points pendant la séance du 28 janvier 2026, mais n'a clôturé au-dessus que le 15 avril. La durée sous chaque date part de la première clôture au-dessus du seuil précédent."
+      below: "La dernière clôture sous un seuil montre depuis quand le marché se maintient au-dessus. Un seuil franchi l'est rarement pour de bon du premier coup : le CAC 40 a dépassé 6 000 points en février 2000, et il clôturait encore en dessous en octobre 2022."
+      points: "Le même nombre de points représente une hausse de plus en plus petite. De 1 000 à 2 000 points, un indice double ; de 7 000 à 8 000, il gagne 14 %. Les dividendes ne sont pas comptés."
+      starts: "Nos clôtures du CAC 40 commencent en mars 1990. L'indice a pu dépasser 2 000 points avant cette date : son tableau démarre donc à 3 000. Le bitcoin cote tous les jours, et sa clôture est le cours à minuit UTC."
