@@ -15,8 +15,8 @@ RSpec.describe "Footer" do
 
       expect(lists).to eq(
         "Markets" => ["Assets", "Market movers", "Best performers", "CAC 40 stocks", "Markets this year", "Stock splits"],
-        "Index history" => ["Returns by holding period", "Returns by month", "January barometer", "Record highs", "Bear markets",
-                            "When stocks fall"],
+        "Index history" => ["Returns by holding period", "Returns by month", "January barometer", "Presidential cycle",
+                            "Record highs", "Bear markets", "When stocks fall"],
         "Tools" => ["Investment Simulation", "Compare", "Stock alerts"],
         "VantageLedger" => ["Pricing", "About", "Support", "Privacy", "Cookie settings", "Version française"]
       )

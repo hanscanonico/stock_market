@@ -40,9 +40,9 @@ RSpec.describe PresidentialCycles::IndexPage do
   end
 
   it "takes in a term as soon as its fourth year is over" do
-    stub_returns((1981..2028).to_a)
+    stub_returns((1989..2028).to_a)
 
-    expect(page.lines.first.recent_terms).to have_attributes(total: 10, average: 10.0)
+    expect(page.lines.map { |line| line.recent_terms.total }).to eq([10, 10, 10, 10])
   end
 
   it "lists the terms from the newest, with a blank for a year that is missing or not over", :aggregate_failures do

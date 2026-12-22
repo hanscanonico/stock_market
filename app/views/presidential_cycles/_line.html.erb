@@ -1,5 +1,5 @@
 <tr>
-  <th scope="row"><%= t("presidential_cycles.positions.#{line.position || "any"}") %></th>
+  <th scope="row"><%= t("presidential_cycles.positions.#{line.position || 'any'}") %></th>
   <% [line.all_terms, line.recent_terms].each do |summary| %>
     <td><%= whole_percent(summary.rise_share) %></td>
   <% end %>
