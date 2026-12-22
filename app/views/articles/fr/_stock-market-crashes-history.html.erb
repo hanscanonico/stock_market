@@ -2,7 +2,7 @@
   <p class="article-takeaways-title">À retenir</p>
   <ul>
     <li>Le pire krach de l'histoire boursière américaine est celui de 1929-1932 : le S&amp;P 500 a perdu environ 86 % entre septembre 1929 et juin 1932, et n'a retrouvé son sommet de 1929 qu'en septembre 1954.</li>
-    <li>Depuis 1973, le S&amp;P 500 a connu sept baisses d'au moins 20 % depuis un record, d'environ 25 % (2022) à environ 57 % (2007-2009).</li>
+    <li>Depuis 1954, le S&amp;P 500 a connu onze baisses d'au moins 20 % depuis un record, d'environ 21 % (1956-1957) à environ 57 % (2007-2009).</li>
     <li>Le retour au sommet a pris de six mois environ (2020) à plus de sept ans (1973-1974 et 2000-2002) hors dividendes ; les dividendes ont raccourci chacune de ces reprises.</li>
     <li>Les meilleures séances surviennent au cœur des krachs : les huit plus fortes hausses du S&amp;P 500 depuis 1971 ont toutes eu lieu pendant ou juste après les tempêtes de 1987, 2008-2009, 2020 et 2025.</li>
   </ul>
@@ -10,7 +10,7 @@
 
 <p>Chaque génération d'investisseurs traverse au moins un <strong>krach boursier</strong>. L'histoire de ces krachs est le meilleur guide de ce qui peut arriver à un portefeuille : jusqu'où une baisse peut aller, à quelle vitesse elle peut survenir et combien de temps il faut pour revenir à l'équilibre. Elle montre aussi que tous les krachs de l'histoire du S&amp;P 500 ont fini par être effacés, parfois au terme d'une très longue attente.</p>
 
-<p>Les chiffres ci-dessous proviennent des cours de clôture quotidiens du S&amp;P 500 de VantageLedger, qui remontent à décembre 1927 mais présentent un trou d'avril 1960 à décembre 1969. Le tableau dynamique se met à jour avec les nouvelles données ; les dates et pourcentages cités dans le texte sont des faits historiques figés. Les calculs sont en dollars.</p>
+<p>Les chiffres ci-dessous proviennent des cours de clôture quotidiens du S&amp;P 500 de VantageLedger, qui remontent à décembre 1927. Le tableau dynamique se met à jour avec les nouvelles données ; les dates et pourcentages cités dans le texte sont des faits historiques figés. Les calculs sont en dollars.</p>
 
 <h2>Qu'appelle-t-on un krach boursier ?</h2>
 
@@ -23,13 +23,13 @@
 
 <p>Pour les comparer équitablement, on mesure chaque baisse depuis un record de clôture jusqu'à la clôture la plus basse qui suit, puis on compte le temps nécessaire pour clôturer de nouveau au niveau du record. C'est la méthode utilisée pour tous les chiffres de cette page. Une baisse de 10 à 20 % est généralement appelée <strong>correction</strong> ; pour les définitions et la durée typique de chaque phase, lisez <%= link_to_article "bull-vs-bear-market" %>.</p>
 
-<h2>Toutes les baisses de 20 % ou plus du S&amp;P 500 depuis 1971</h2>
+<h2>Toutes les baisses de 20 % ou plus du S&amp;P 500 depuis 1954</h2>
 
-<p>Le tableau ci-dessous est calculé à partir des clôtures quotidiennes. Il recense chaque baisse d'au moins 20 % depuis un record de clôture depuis 1971, avec le sommet, le creux et le premier jour où l'indice a retrouvé son ancien plus haut. Il ne couvre ni les années 1950 ni les années 1960 : comme notre historique quotidien manque d'avril 1960 à décembre 1969, le tableau commence en 1971, et le marché baissier de 1968-1970, dont le sommet tombe dans ce trou, ne peut pas être mesuré.</p>
+<p>Le tableau ci-dessous est calculé à partir des clôtures quotidiennes. Il recense chaque baisse d'au moins 20 % depuis un record de clôture, avec le sommet, le creux et le premier jour où l'indice a retrouvé son ancien plus haut. Il commence le 22 septembre 1954, quand le S&amp;P 500 a clôturé pour la première fois au-dessus de son record de 1929 : jusque-là, toutes les baisses faisaient partie de cette seule longue chute.</p>
 
-<%= article_drawdowns "^GSPC", since: "1971-01-01", threshold: 20 %>
+<%= article_drawdowns "^GSPC", since: "1954-09-22", threshold: 20 %>
 
-<p>Voici les grands épisodes réunis en un seul tableau. Les lignes 1929 et 1957 proviennent de nos clôtures quotidiennes d'avant 1960 ; les autres correspondent au tableau dynamique.</p>
+<p>Voici les grands épisodes réunis en un seul tableau. La ligne 1929 provient des mêmes clôtures quotidiennes ; les autres correspondent au tableau dynamique.</p>
 
 <div class="article-table-wrap">
   <table class="article-table">
@@ -44,6 +44,9 @@
     <tbody>
       <tr><th scope="row">Krach de 1929 et Grande Dépression</th><td>sept. 1929 – juin 1932</td><td>environ 86 %</td><td>sept. 1954</td></tr>
       <tr><th scope="row">Récession de 1957</th><td>août 1956 – oct. 1957</td><td>environ 21 %</td><td>sept. 1958</td></tr>
+      <tr><th scope="row">Marché baissier de 1961-1962</th><td>déc. 1961 – juin 1962</td><td>environ 28 %</td><td>sept. 1963</td></tr>
+      <tr><th scope="row">Marché baissier de 1966</th><td>févr. 1966 – oct. 1966</td><td>environ 22 %</td><td>mai 1967</td></tr>
+      <tr><th scope="row">Marché baissier de 1968-1970</th><td>nov. 1968 – mai 1970</td><td>environ 36 %</td><td>mars 1972</td></tr>
       <tr><th scope="row">Choc pétrolier de 1973-1974</th><td>janv. 1973 – oct. 1974</td><td>environ 48 %</td><td>juil. 1980</td></tr>
       <tr><th scope="row">Choc des taux de 1980-1982</th><td>nov. 1980 – août 1982</td><td>environ 27 %</td><td>nov. 1982</td></tr>
       <tr><th scope="row">Lundi noir de 1987</th><td>août 1987 – déc. 1987</td><td>environ 34 %</td><td>juil. 1989</td></tr>
@@ -54,8 +57,6 @@
     </tbody>
   </table>
 </div>
-
-<p>Les années du trou ont elles aussi connu des marchés baissiers, en 1962, en 1966 et en 1968-1970, qu'aucun des deux tableaux n'inclut.</p>
 
 <h2>Le krach de 1929 et la Grande Dépression</h2>
 
@@ -118,7 +119,7 @@
 <h2>Les leçons qui valent pour tous les krachs</h2>
 
 <ol>
-  <li><strong>Les krachs sont normaux, pas exceptionnels.</strong> Une baisse d'au moins 20 % s'est produite environ tous les sept à huit ans depuis 1973. Mieux vaut en prévoir plusieurs sur une vie d'investisseur.</li>
+  <li><strong>Les krachs sont normaux, pas exceptionnels.</strong> Une baisse d'au moins 20 % s'est produite environ tous les six à sept ans depuis 1954. Mieux vaut en prévoir plusieurs sur une vie d'investisseur.</li>
   <li><strong>L'effet de levier transforme un krach en ruine.</strong> Achats sur marge en 1929, endettement immobilier en 2008 : l'argent emprunté force à vendre au pire moment.</li>
   <li><strong>La valorisation pèse sur la durée de reprise.</strong> Les deux reprises modernes les plus lentes, après 1973 et 2000, ont suivi des périodes de prix très élevés, alors que le marché s'est vite redressé en 2020 et en 2022.</li>
   <li><strong>Diversification et épargne de précaution donnent du temps.</strong> Obligations, fonds euros, liquidités ou actions d'autres pays ne montent pas toujours pendant un krach, mais ils évitent de devoir vendre ses actions au plus bas. Voir <%= link_to_article "asset-allocation-diversification" %>.</li>
@@ -135,10 +136,10 @@
 <p>Pour la bourse américaine, celui de 1929-1932 : le S&amp;P 500 a perdu environ 86 % entre septembre 1929 et juin 1932. La plus forte baisse en une séance reste le lundi noir du 19 octobre 1987, environ 20,5 %.</p>
 
 <h3>Combien de temps faut-il à la bourse pour se remettre d'un krach ?</h3>
-<p>Depuis 1973, de six mois environ (2020) à sept ans et demi (1973-1974) pour que l'indice de prix du S&amp;P 500 retrouve son sommet. Après 1929, il a fallu 25 ans. Les dividendes réinvestis raccourcissent chaque reprise.</p>
+<p>Depuis 1954, de six mois environ (2020) à sept ans et demi (1973-1974) pour que l'indice de prix du S&amp;P 500 retrouve son sommet. Après 1929, il a fallu 25 ans. Les dividendes réinvestis raccourcissent chaque reprise.</p>
 
 <h3>À quelle fréquence la bourse connaît-elle un krach ?</h3>
-<p>Le S&amp;P 500 a connu sept baisses d'au moins 20 % depuis un record depuis 1973, soit environ une tous les sept à huit ans, sans compter les alertes de 19 à 20 % environ en 1990, 1998, 2018 et 2025.</p>
+<p>Le S&amp;P 500 a connu onze baisses d'au moins 20 % depuis un record depuis 1954, soit environ une tous les six à sept ans, sans compter les alertes de 19 à 20 % environ en 1990, 1998, 2018 et 2025.</p>
 
 <h3>Faut-il vendre pendant un krach ?</h3>
 <p>L'histoire ne plaide pas pour une telle règle : les meilleures séances ont souvent suivi de près les pires, et vendre fige la perte. Ajuster son portefeuille dépend de son horizon de placement et du risque que l'on peut supporter, pas des gros titres.</p>

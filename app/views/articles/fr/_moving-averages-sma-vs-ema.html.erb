@@ -93,7 +93,7 @@
 <p>Nous avons testé l'usage le plus célèbre d'une moyenne mobile, « rester investi quand le marché est au-dessus de sa MM200 », sur l'indice de prix du <%= link_to_instrument "^GSPC", "S&P 500" %>. La méthode :</p>
 
 <ul>
-  <li><strong>Données</strong> : les clôtures quotidiennes de ^GSPC sur VantageLedger. Le test commence le 4 janvier 1971, pour que chaque moyenne à 200 jours n'utilise que des données à partir de 1970 (la série n'a pas de données d'avril 1960 à décembre 1969), et se termine le 23 octobre 2026 : 14 071 séances.</li>
+  <li><strong>Données</strong> : les clôtures quotidiennes de ^GSPC sur VantageLedger. Le test commence le 4 janvier 1971, pour que chaque moyenne à 200 jours n'utilise que des données à partir de 1970, et se termine le 23 octobre 2026 : 14 071 séances.</li>
   <li><strong>Signal</strong> : chaque jour, la clôture est-elle au-dessus de la SMA des 200 dernières clôtures, jour compris ?</li>
   <li><strong>Rendement</strong> : la variation entre cette clôture et celle du <em>lendemain</em>, pour que le signal n'utilise jamais une information indisponible à l'époque.</li>
   <li><strong>Annualisation</strong> : la moyenne des rendements logarithmiques quotidiens de chaque groupe, multipliée par 252 séances, reconvertie en pourcentage. En dollars et hors dividendes, sans frais, sans impôts ni rémunération des liquidités.</li>

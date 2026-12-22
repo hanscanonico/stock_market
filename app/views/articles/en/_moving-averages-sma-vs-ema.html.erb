@@ -93,7 +93,7 @@
 <p>We tested the most famous use of a moving average, "stay invested when the market is above its 200-day line", on the <%= link_to_instrument "^GSPC", "S&P 500" %> price index. The method:</p>
 
 <ul>
-  <li><strong>Data</strong>: VantageLedger's daily closes for ^GSPC. The test starts on January 4, 1971, so every 200-day average uses only data from 1970 onward (the series has no data from April 1960 to December 1969), and runs to October 23, 2026: 14,071 sessions.</li>
+  <li><strong>Data</strong>: VantageLedger's daily closes for ^GSPC. The test starts on January 4, 1971, so every 200-day average uses only data from 1970 onward, and runs to October 23, 2026: 14,071 sessions.</li>
   <li><strong>Signal</strong>: on each day, is the close above the 200-day SMA of the last 200 closes, including that day?</li>
   <li><strong>Return</strong>: the change from that close to the <em>next</em> day's close, so the signal never uses information it could not have had.</li>
   <li><strong>Annualizing</strong>: the average daily log return in each group, times 252 trading days, converted back to a percentage. Price only: no dividends, no trading costs, no taxes, no interest on cash.</li>
