@@ -134,6 +134,12 @@ RSpec.describe Arena::Quotes do
       expect([quote.tradeable?("buy"), quote.tradeable?("sell")]).to eq([false, false])
     end
 
+    it "keeps the day's close after a one-day spike, which is the wrong one" do
+      points[eur_stock.id] = point(close: 101, volume: 0, prev_close: 2_000, prev_prev_close: 100)
+
+      expect(quote_for(eur_stock)).to have_attributes(close: 101, reason: "implausible_move")
+    end
+
     it "sells a stale holding at the close before" do
       points[eur_stock.id] = point(close: 129, date: on - 8, volume: 0, prev_close: 100)
 

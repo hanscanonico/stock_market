@@ -62,7 +62,8 @@ module Arena
     # A new price with nothing traded, on a share that traded the day before: nobody could buy or sell at it.
     def untraded_move?(asset, point)
       SHARE_CATEGORIES.include?(asset.category) && point.prev_close.present? && point.prev_volume.to_i.positive? &&
-        point.volume.to_i.zero? && point.close.to_d != point.prev_close.to_d
+        point.volume.to_i.zero? && point.close.to_d != point.prev_close.to_d &&
+        !implausible?(point.close, point.prev_close)
     end
 
     # The previous session repeated, or a close with nothing traded: what Yahoo serves for a halted or delisted stock.

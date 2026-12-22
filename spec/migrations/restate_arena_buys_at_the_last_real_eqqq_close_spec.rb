@@ -28,8 +28,17 @@ RSpec.describe RestateArenaBuysAtTheLastRealEqqqClose do
     expect(position.shares * position.entry_usd_price).to be_within(0.01).of(19_990)
   end
 
-  it "leaves other days and other assets alone" do
-    rows = buy(asset: fund, price: 669.5423, on: day + 30) + buy(asset: create(:stock), price: 669.5423)
+  it "leaves a round that has sold since alone" do
+    rows = buy(asset: fund, price: 669.5423)
+    create(:arena_trade, round: round, asset: fund, side: "sell", shares: 23.35619508, executed_on: day + 1)
+
+    migrate
+
+    expect(rows.map { |row| row.reload.shares }).to all(eq(23.35619508.to_d))
+  end
+
+  it "leaves earlier buys and other assets alone" do
+    rows = buy(asset: fund, price: 669.5423, on: day - 30) + buy(asset: create(:stock), price: 669.5423)
 
     migrate
 
