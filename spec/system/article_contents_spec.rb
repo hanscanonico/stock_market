@@ -13,7 +13,6 @@ RSpec.describe "Links to a section of the same page", :js do
     wait_for_scroll_to(scroll)
   end
 
-  # The page glides (html scroll-behavior), so its position counts once it has stopped there.
   def wait_for_scroll_to(expected)
     page.document.synchronize do
       raise Capybara::ExpectationNotMet, "at #{scroll_position}, not #{expected}" unless scroll_position == expected

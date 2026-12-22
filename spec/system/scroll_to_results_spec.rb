@@ -14,7 +14,7 @@ RSpec.describe "Scrolling to results", :js do
     end
   end
 
-  # The scroll is smooth, and a busy machine makes it pause: wait until the card stays still in its place.
+  # The page scrolls after it has loaded: wait until the card stays still in its place.
   def space_under_the_navbar(selector)
     page.evaluate_async_script(<<~JS)
       const done = arguments[0]
