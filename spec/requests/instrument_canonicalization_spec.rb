@@ -77,7 +77,7 @@ RSpec.describe "Instrument URL canonicalization" do
   end
 
   it "compares with nothing for a symbol PostgreSQL cannot hold" do
-    get "/instruments/CL=F?compare_with=%00"
+    get "/instruments/CL=F?compare_with=%2500"
     expect(response).to have_http_status(:success)
   end
 end
