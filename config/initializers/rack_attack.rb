@@ -29,7 +29,7 @@ module Rack
     # Server-side backstop to the client-controlled cookie limit; the params mirror
     # Investments::SimulationPage#performing_simulation?.
     throttle("simulations/ip", limit: 10, period: 1.minute) do |req|
-      if req.path == "/investment_simulations" && req.get? &&
+      if req.get? && LocalizedPath.for(req.path, I18n.default_locale) == "/investment_simulations" &&
          req.params.values_at("asset_symbol", "amount", "start_date").all?(&:present?)
         req.ip
       end
