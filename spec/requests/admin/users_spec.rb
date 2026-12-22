@@ -89,6 +89,7 @@ RSpec.describe "Admin::Users" do
         end
 
         it "keeps the user and their row, and shows an error toast" do
+          allow(Sentry).to receive(:capture_exception)
           create(:watchlist_item, user: target)
 
           delete admin_user_path(target), as: :turbo_stream
@@ -99,6 +100,8 @@ RSpec.describe "Admin::Users" do
           expect(response.body).not_to include(%(action="remove"))
           expect(response.body).to include("toast-error")
           expect(response.body).to include(I18n.t("flash.admin.user_delete_failed", email: "throwaway@example.com"))
+          expect(Sentry).to have_received(:capture_exception)
+            .with(instance_of(ActiveRecord::InvalidForeignKey), extra: { user_id: target.id })
         end
       end
 
