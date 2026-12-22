@@ -1,6 +1,9 @@
-<%= turbo_stream.remove @saved_screener %>
-<% unless @remaining %>
+<% if @remaining %>
+  <%= turbo_stream.replace @saved_screener do %>
+    <p class="alert-row alert-gone text-muted" tabindex="-1" autofocus><%= t("saved_screeners.flash.deleted") %></p>
+  <% end %>
+<% else %>
   <%= turbo_stream.replace "saved_screeners" do %>
-    <p class="text-muted"><%= t("saved_screeners.index.empty") %></p>
+    <p class="alert-gone text-muted" tabindex="-1" autofocus><%= t("saved_screeners.index.empty") %></p>
   <% end %>
 <% end %>

@@ -17,7 +17,8 @@
     <% if can?(:notify_saved_screener, :asset) %>
       <%= button_to saved_screener_path(saved_screener), method: :patch,
                                                          params: { saved_screener: { notify: !saved_screener.notify } },
-                                                         class: "btn btn-outline btn-sm", data: { turbo_stream: "" } do %>
+                                                         class: "btn btn-outline btn-sm", data: { turbo_stream: "" },
+                                                         autofocus: local_assigns[:pressed] == :notify do %>
         <%= saved_screener.notify? ? t("saved_screeners.actions.disable_email") : t("saved_screeners.actions.enable_email") %>
       <% end %>
     <% else %>
@@ -35,7 +36,8 @@
 
     <%= button_to saved_screener_path(saved_screener), method: :patch,
                                                        params: { saved_screener: { active: !saved_screener.active } },
-                                                       class: "btn btn-outline btn-sm", data: { turbo_stream: "" } do %>
+                                                       class: "btn btn-outline btn-sm", data: { turbo_stream: "" },
+                                                       autofocus: local_assigns[:pressed] == :active do %>
       <%= saved_screener.active? ? t("saved_screeners.actions.pause") : t("saved_screeners.actions.resume") %>
     <% end %>
 

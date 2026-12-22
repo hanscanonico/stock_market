@@ -130,6 +130,24 @@ RSpec.describe "Saved Screeners", :js do
       end
       expect(page).to have_text(I18n.t("saved_screeners.index.empty"))
     end
+
+    it "keeps the keyboard's place on the button pressed, and on what replaces a deleted screen", :aggregate_failures do
+      other = create(:saved_screener, user: user, name: "Other screen")
+      visit saved_screeners_path
+
+      row = "#saved_screener_#{screener.id}"
+      within(row) { find_button(I18n.t("saved_screeners.actions.disable_email")).send_keys(:enter) }
+      expect(page).to have_css("#{row} button:focus", text: I18n.t("saved_screeners.actions.enable_email"))
+
+      within(row) { find_button("Pause").send_keys(:enter) }
+      expect(page).to have_css("#{row} button:focus", text: "Resume")
+
+      accept_confirm { within(row) { find_button("Delete").send_keys(:enter) } }
+      expect(page).to have_css("p.alert-row:focus", text: "Saved screen deleted.")
+
+      accept_confirm { within("#saved_screener_#{other.id}") { find_button("Delete").send_keys(:enter) } }
+      expect(page).to have_css("p:focus", text: I18n.t("saved_screeners.index.empty"))
+    end
   end
 
   describe "running a saved screen" do

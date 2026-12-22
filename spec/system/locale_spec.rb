@@ -75,10 +75,11 @@ RSpec.describe "Locale" do
       expect(page).to have_no_css(".navbar-locale")
     end
 
-    it "switches locale to French" do
+    it "switches locale to French", :aggregate_failures do
       visit edit_user_registration_path
       click_button "FR"
       expect(page).to have_text(I18n.t("account.locale.title", locale: :fr))
+      expect(page).to have_css("label", text: "Mot de passe actuel")
     end
 
     it "persists locale across pages after switching" do

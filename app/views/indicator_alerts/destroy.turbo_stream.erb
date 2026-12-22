@@ -1,6 +1,9 @@
-<%= turbo_stream.remove @indicator_alert %>
-<% unless @remaining %>
+<% if @remaining %>
+  <%= turbo_stream.replace @indicator_alert do %>
+    <p class="alert-row alert-gone text-muted" tabindex="-1" autofocus><%= t("alerts.flash.deleted") %></p>
+  <% end %>
+<% else %>
   <%= turbo_stream.replace "indicator_alerts" do %>
-    <p class="text-muted"><%= t("alerts.index.empty") %></p>
+    <p class="alert-gone text-muted" tabindex="-1" autofocus><%= t("alerts.index.empty") %></p>
   <% end %>
 <% end %>

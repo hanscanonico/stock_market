@@ -8,6 +8,8 @@
                   method: :delete,
                   class: "watchlist-toggle active",
                   title: t("watchlist.remove"),
+                  aria: { label: t("watchlist.remove") },
+                  autofocus: local_assigns[:autofocus],
                   data: { turbo_frame: frame_id } do %>
       ★
     <% end %>
@@ -16,6 +18,8 @@
                   params: { symbol: asset.symbol },
                   class: "watchlist-toggle",
                   title: t("watchlist.add"),
+                  aria: { label: t("watchlist.add") },
+                  autofocus: local_assigns[:autofocus],
                   data: { turbo_frame: frame_id } do %>
       ☆
     <% end %>

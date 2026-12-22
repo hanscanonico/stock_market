@@ -1,3 +1,3 @@
 <%= turbo_stream.replace @indicator_alert do %>
-  <%= render @indicator_alert, current_values: @current_values %>
+  <%= render @indicator_alert, current_values: @current_values, autofocus: true %>
 <% end %>
