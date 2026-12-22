@@ -3,6 +3,17 @@
 require "rails_helper"
 
 RSpec.describe "Admin::Assets" do
+  describe "GET /admin/instruments" do
+    it "links an index to its canonical address" do
+      create(:index, symbol: "^GSPC", custom_name: "S&P 500")
+      sign_in create(:user, role: "admin")
+
+      get admin_instruments_path(category: "index", search: "^GSPC")
+
+      expect(response.parsed_body.at_css("#asset_row_\\^GSPC a")[:href]).to eq("/instruments/%5EGSPC")
+    end
+  end
+
   describe "PATCH /admin/instruments/:symbol" do
     let(:asset) { create(:stock) }
 

@@ -48,6 +48,15 @@ RSpec.describe "A wrong address" do
     expect(response.body).not_to include("<script>alert", "Did you mean")
   end
 
+  it "names the readable part of a symbol holding a null byte", :aggregate_failures do
+    create(:stock, symbol: "AAPL", name: "Apple Inc.")
+
+    get "/instruments/apple%00"
+
+    expect(html.at_css("h1").text).to eq("No page for “apple”")
+    expect(html.at_css("main a[href='/instruments/AAPL']")).to be_present
+  end
+
   it "suggests five assets at most, and reads % and _ as plain characters", :aggregate_failures do
     6.times { |i| create(:stock, symbol: "APP#{i}") }
 

@@ -18,7 +18,7 @@ module Errors
     def symbol
       return @symbol if defined?(@symbol)
 
-      @symbol = Rack::Utils.unescape_path(@path[INSTRUMENT_PATH, :symbol].to_s).scrub("").presence
+      @symbol = Rack::Utils.unescape_path(@path[INSTRUMENT_PATH, :symbol].to_s).scrub("").tr("\0", "").presence
     end
 
     def suggestions

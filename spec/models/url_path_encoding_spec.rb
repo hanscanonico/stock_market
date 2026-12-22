@@ -38,6 +38,14 @@ RSpec.describe UrlPathEncoding do
       end
     end
 
+    context "with a letter outside ASCII" do
+      let(:symbol) { "été" }
+
+      it "encodes its UTF-8 bytes" do
+        expect(encode).to eq("%C3%A9t%C3%A9")
+      end
+    end
+
     context "with - and . (unreserved chars)" do
       let(:symbol) { "BTC-USD" }
 
