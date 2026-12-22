@@ -177,4 +177,54 @@ RSpec.describe MarketDataQualityCheckJob do
       end
     end
   end
+
+  describe "a session with no trades at an unchanged price" do
+    let(:asset) { create(:stock, symbol: "MSFT") }
+
+    def store_idle_session(close: 100.0, **bar)
+      store_bar(yesterday - 1, close: 100.0, stored_at: 2.days.ago)
+      store_bar(yesterday, close: close, volume: 0, **bar)
+      described_class.perform_now
+    end
+
+    it "alerts, since the company may have been bought out" do
+      store_idle_session
+
+      expect_alert("no trades and no move, as after a buyout: MSFT #{yesterday}")
+    end
+
+    {
+      "one share traded" => { volume: 1 },
+      "a price range within the day" => { low: 99.0 },
+      "a small move" => { close: 100.5 }
+    }.each do |condition, bar|
+      context "with #{condition}" do
+        it "stays quiet" do
+          store_idle_session(**bar)
+
+          expect(Sentry).not_to have_received(:capture_message)
+        end
+      end
+    end
+
+    context "with a company already known to be gone" do
+      let(:asset) { create(:stock, symbol: "BIGGQ") }
+
+      it "stays quiet" do
+        store_idle_session
+
+        expect(Sentry).not_to have_received(:capture_message)
+      end
+    end
+
+    context "with a currency pair, which never reports volume" do
+      let(:asset) { create(:foreign_exchange, symbol: "EURUSD=X") }
+
+      it "stays quiet" do
+        store_idle_session
+
+        expect(Sentry).not_to have_received(:capture_message)
+      end
+    end
+  end
 end
