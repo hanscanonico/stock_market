@@ -75,6 +75,29 @@ RSpec.describe InvestmentSimulationsController do
           expect(response).to redirect_to(new_user_session_path)
           expect(flash[:alert]).to include("daily limit")
         end
+
+        it "keeps the simulation for after sign-in up to an address of 1,500 characters", :aggregate_failures do
+          cookies[:investment_simulation_count] = { count: 5, date: Date.current.to_s }.to_json
+          asked_for = { asset_symbol: stock.symbol, amount: "100", start_date: 2.months.ago.to_date.to_s }
+          room = 1500 - investment_simulations_path(asked_for).size
+          longest = asked_for.merge(amount: "100#{' ' * room}")
+
+          get :index, params: longest
+          expect(session["user_return_to"].size).to eq(1500)
+          expect(Rack::Utils.parse_query(URI(session["user_return_to"]).query)).to eq(longest.stringify_keys)
+
+          get :index, params: longest.merge(amount: "100#{' ' * (room + 1)}")
+          expect(session["user_return_to"]).to eq(investment_simulations_path)
+        end
+
+        it "keeps only the simulator's own parameters" do
+          cookies[:investment_simulation_count] = { count: 5, date: Date.current.to_s }.to_json
+          asked_for = { asset_symbol: stock.symbol, amount: "100", start_date: 2.months.ago.to_date.to_s }
+
+          get :index, params: asked_for.merge(utm_source: "news", frequency: { a: "b" })
+
+          expect(session["user_return_to"]).to eq(investment_simulations_path(asked_for))
+        end
       end
 
       context "when just viewing without simulation" do

@@ -3,6 +3,8 @@
 class InvestmentSimulationsController < ApplicationController
   include SimulationTracking
 
+  MAX_RETURN_PATH = 1500 # as in Arena::BacktestsController
+
   before_action :set_sim, only: :index
   before_action :check_simulation_authorization, only: :index, if: -> { @sim.performing_simulation? }
 
@@ -30,8 +32,14 @@ class InvestmentSimulationsController < ApplicationController
     ability = Ability.new(current_user, simulation_count: simulation_count)
     return if ability.can?(:simulate, :investment)
 
+    return_here_after_sign_in
     redirect_to new_user_session_path,
                 alert: I18n.t("flash.admin.simulation_limit", limit: Entitlement::GUEST_DAILY_SIMULATIONS)
+  end
+
+  def return_here_after_sign_in
+    asked_for = investment_simulations_path(index_params)
+    store_location_for(:user, asked_for.size <= MAX_RETURN_PATH ? asked_for : investment_simulations_path)
   end
 
   def index_params
