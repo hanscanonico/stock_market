@@ -2,7 +2,7 @@
   <td class="font-mono"><%= row[:rank] %></td>
   <td class="font-semibold">
     <%= link_to row[:agent].name, alpha_arena_agent_path(row[:agent].slug), data: { turbo_frame: "_top" } %>
-    <span class="arena-pitch block text-xs text-muted font-normal"><%= row[:strategy] %></span>
+    <span class="hidden-mobile block text-xs text-muted font-normal"><%= row[:strategy] %></span>
   </td>
   <td class="font-mono text-right <%= arena_return_class(row[:current_return]) %>"><%= arena_pct(row[:current_return]) %></td>
   <td class="font-mono text-right nowrap <%= arena_return_class(row[:edge]) %>"><%= arena_points(row[:edge]) %></td>

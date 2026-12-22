@@ -299,6 +299,15 @@ RSpec.describe "Alpha Arena" do
       expect(page).to have_select("items", selected: "10")
     end
 
+    it "shows the page size in use, even one typed in the address", :aggregate_failures do
+      12.times { |n| create(:arena_decision, agent: agent, as_of: Date.current - n) }
+
+      visit alpha_arena_agent_path(agent.slug, items: 11)
+
+      expect(page).to have_css("#decision-log article", count: 11)
+      expect(page).to have_select("items", selected: "11", options: %w[10 11 25 50])
+    end
+
     it "pages apart from the trades: its page size leaves theirs alone" do
       round = create(:arena_round, agent: agent, started_on: Date.current)
       3.times { |n| create(:arena_trade, round: round, asset: stock, executed_on: Date.current - n) }
