@@ -1,0 +1,26 @@
+<% set_seo(title: t("quarters.seo.title"), description: t("quarters.seo.description"), canonical: quarters_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1 class="text-2xl font-bold"><%= t("quarters.title") %></h1>
+  <p class="mt-4"><%= t("quarters.intro") %></p>
+  <% if @page.indexes.any? %>
+    <%= render partial: "index", collection: @page.indexes, as: :index %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("quarters.reading.title") %></h2>
+    <% %w[changes tendency].each do |note| %>
+      <p class="mt-2"><%= t("quarters.reading.#{note}") %></p>
+    <% end %>
+    <p class="mt-2"><%= t("calendar_months.reading.dividends") %></p>
+    <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+      <li class="mt-1"><%= link_to t("yearly_falls.nav"), yearly_falls_path %></li>
+      <li class="mt-1"><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
+      <% %w[sp-500-historical-returns cac-40-historical-returns].each do |slug| %>
+        <li class="mt-1"><%= link_to_article slug %></li>
+      <% end %>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("quarters.empty") %></p>
+  <% end %>
+</div>

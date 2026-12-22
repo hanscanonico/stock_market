@@ -1,0 +1,42 @@
+en:
+  quarters:
+    nav: "Returns by quarter"
+    seo:
+      title: "S&P 500 Quarterly Returns by Year Since 1950"
+      description: "Every quarter of the S&P 500 since 1950 and the CAC 40 since 1990, year by year: how often each one rises, the best, the worst and the latest."
+    llms_txt:
+      title: "Quarterly returns of the S&P 500 and the CAC 40"
+      description: "The change of each quarter and year since 1950 and 1990, how often each quarter of the year rises, its average, its best and its worst, and the latest quarter up to the last close."
+    title: "Quarterly returns of the S&P 500 and the CAC 40"
+    intro: "What each index did in every quarter, year by year, and which quarter of the year has been the strongest. The latest quarter is worked out again after each session."
+    name: "Q%{number} %{year}"
+    short_name: "Q%{number}"
+    ordinals:
+      q1: "first"
+      q2: "second"
+      q3: "third"
+      q4: "fourth"
+    latest_html: "<strong>%{name}, up to the close of %{date}: %{change}</strong>"
+    rises: "Since %{year}, the index has risen in %{share} of complete quarters."
+    averages: "The %{highest} quarter has the highest average (%{high}), and the %{lowest} the lowest (%{low})."
+    extremes: "Best quarter: %{best} (%{best_change}). Worst: %{worst} (%{worst_change})."
+    seasons_table: "%{name}: rises, average, best and worst of each quarter"
+    years_title: "Every quarter since %{year}, in %"
+    years_table: "%{name}: change of each quarter and year, in %"
+    columns:
+      quarter: "Quarter"
+      rises: "Rises"
+      average: "Average"
+      best: "Best"
+      worst: "Worst"
+      year: "Year"
+      whole_year: "Whole year"
+    asterisk: "* Up to the close of %{date}."
+    empty: "We don't have enough closing prices to measure a quarter yet."
+    notes:
+      sp500: "The fourth quarter of the S&P 500 has risen more often than the others, and it still lost 23% in both 1987 and 2008. The index has held 500 stocks since March 4, 1957. Until then, the figures are those of the index of 90 stocks that came before it."
+      cac40: "Our CAC 40 closes start in March 1990, so the table starts with the second quarter of that year."
+    reading:
+      title: "How to read these tables"
+      changes: "A quarter runs from the last close of the quarter before to its own last close, and a year from the last close of the year before. The latest quarter joins the averages once the next one has begun."
+      tendency: "These are tendencies, not a forecast: a quarter that usually rises can also bring some of the worst falls."

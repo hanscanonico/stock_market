@@ -1,0 +1,57 @@
+<h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<ul class="mt-2">
+  <% quarter_facts(index).each do |fact| %>
+    <li class="mt-1"><%= fact %></li>
+  <% end %>
+</ul>
+<% if index.seasons.any? %>
+  <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("quarters.seasons_table", name: index.name) %>">
+    <table class="period-table period-table-compact">
+      <thead>
+        <tr>
+          <% %w[quarter rises average best worst].each do |column| %>
+            <th scope="col"><%= t("quarters.columns.#{column}") %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% index.seasons.each do |season| %>
+          <tr>
+            <th scope="row"><%= t("quarters.short_name", number: season.number) %></th>
+            <td><%= whole_percent(season.rise_share) %></td>
+            <td class="<%= article_change_class(season.average) %>"><%= article_percent(season.average) %></td>
+            <% [season.best, season.worst].each do |quarter| %>
+              <td class="<%= article_change_class(quarter.change) %>"><%= article_percent(quarter.change) %> <span class="period-table-note"><%= quarter.year %></span></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+<h3 class="text-base font-semibold mt-6"><%= t("quarters.years_title", year: index.years.last.number) %></h3>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("quarters.years_table", name: index.name) %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("quarters.columns.year") %></th>
+        <% Quarters::IndexPage::NUMBERS.each do |number| %>
+          <th scope="col"><%= t("quarters.short_name", number: number) %></th>
+        <% end %>
+        <th scope="col"><span class="whitespace-normal"><%= t("quarters.columns.whole_year") %></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% index.years.each do |year| %>
+        <tr>
+          <th scope="row"><%= year.number %></th>
+          <% [*year.quarters, year].each do |period| %>
+            <%= quarter_change_cell(period) %>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="text-muted text-sm mt-2"><%= t("quarters.asterisk", date: l(index.last_date, format: :session)) %></p>
+<p class="mt-2"><%= t("quarters.notes.#{index.key}") %></p>
