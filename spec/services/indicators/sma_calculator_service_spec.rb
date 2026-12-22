@@ -64,6 +64,30 @@ RSpec.describe Indicators::SmaCalculatorService do
       end
     end
 
+    context "with stored prices" do
+      it "averages each window exactly" do
+        values = build_values(%w[0.1 0.2 0.3 1000.0001 0.5].map(&:to_d))
+        result = described_class.call(asset_values: values, period: 2).fetch(:value)
+
+        expect(result).to eq([nil, *%w[0.15 0.25 500.15005 500.25005].map(&:to_d)])
+      end
+
+      it "returns nils on a history shorter than the period" do
+        values = build_values([10.to_d, 20.to_d])
+
+        expect(described_class.call(asset_values: values, period: 5).fetch(:value)).to eq([nil, nil])
+      end
+    end
+
+    context "with the floats of an Arena replay" do
+      it "adds each window up on its own, so that a large price leaves no trace" do
+        values = build_values([1e16, 1.0, 1.0, 1.0])
+        result = described_class.call(asset_values: values, period: 2).fetch(:value)
+
+        expect(result.last(2)).to eq([1.0, 1.0])
+      end
+    end
+
     context "with warmup_values" do
       it "produces a non-nil first value given sufficient warmup" do
         warmup = build_values([10, 20, 30])
