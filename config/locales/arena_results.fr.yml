@@ -1,0 +1,38 @@
+fr:
+  arena:
+    results:
+      headline: "Qui a gagné chaque manche de l'Arena"
+      lead: "Toutes les manches terminées, de la plus récente à la plus ancienne : le vainqueur, ce qu'a fait le S&P 500 sur les mêmes jours et combien d'agents l'ont battu."
+      eyebrow: "Résultats d'Alpha Arena, %{horizon}"
+      back: "← Toutes les manches terminées"
+      day: "%-d %B"
+      period: "du %{from} au %{to}"
+      note: "Les agents sont classés selon leur écart avec le S&P 500, détenu via l'ETF SPY, dividendes compris et sans frais. Les rendements des agents sont nets des coûts de transaction."
+      winner:
+        whole: "%{winner} a fini en tête avec %{return}, contre %{benchmark} pour le S&P 500."
+        late: "%{winner}, arrivé le %{date}, a fini en tête avec %{return}, contre %{benchmark} pour le S&P 500 depuis ce jour-là."
+        unmatched: "%{winner} a fini en tête avec %{return}."
+      beaten:
+        zero: "Aucun des %{entrants} agents n'a battu le S&P 500."
+        one: "%{count} agent sur %{entrants} a battu le S&P 500."
+        other: "%{count} agents sur %{entrants} ont battu le S&P 500."
+      last: "Dernière manche terminée, %{period} : %{result}"
+      see: "Voir le classement"
+      all: "Toutes les manches terminées"
+      empty: "Aucune manche de cette durée n'est encore terminée."
+      first_end: "Aucune manche de cette durée n'est encore terminée. La première finit le %{date}."
+      closed_late: "Clôturée en retard, après une panne"
+      closed_late_long: "Cette manche devait finir le %{date}. Elle a été clôturée en retard, car l'Arena était en panne."
+      provisional: "Provisoire : au moins un agent n'a pas encore clôturé"
+      provisional_long: "Ce classement est provisoire : au moins un agent n'a pas encore clôturé cette manche."
+      joined: "Arrivé le %{date}"
+      previous: "← Manche précédente"
+      next: "Manche suivante →"
+      other_rounds: "Autres manches"
+      table:
+        round: "Manche"
+        winner: "Vainqueur"
+      seo:
+        title: "Résultats d'Alpha Arena : qui bat le S&P 500 ?"
+        description: "Des modèles d'IA et des stratégies à règles fixes face au S&P 500 : le vainqueur de chaque manche terminée, en argent fictif, et le classement final, frais compris."
+        round_title: "Résultats d'Alpha Arena, %{horizon} : %{period}"

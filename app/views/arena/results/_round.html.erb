@@ -1,0 +1,19 @@
+<%# locals: (round:) %>
+<tr class="asset-table-row">
+  <td class="arena-period">
+    <%= link_to arena_period(round).upcase_first, arena_finished_round_path(round.horizon, round.ends_on) %>
+    <% if round.closed_late? %>
+      <span class="block text-xs text-muted"><%= t("arena.results.closed_late") %></span>
+    <% end %>
+    <% if round.provisional? %>
+      <span class="block text-xs text-muted"><%= t("arena.results.provisional") %></span>
+    <% end %>
+  </td>
+  <td class="font-semibold">
+    <%= round.winner.agent.name %>
+    <%= render "arena/results/joined", entry: round.winner if round.joined_late?(round.winner) %>
+  </td>
+  <td class="font-mono text-right <%= arena_return_class(round.winner.return_pct) %>"><%= arena_pct(round.winner.return_pct) %></td>
+  <td class="font-mono text-right"><%= arena_pct(round.benchmark_return_pct) %></td>
+  <td class="font-mono text-right nowrap"><%= t("arena.table.beaten_of", beaten: round.beaten_count, count: round.entries.size) %></td>
+</tr>

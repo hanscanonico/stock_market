@@ -1,0 +1,47 @@
+<% set_seo(title: t("arena.results.seo.round_title", horizon: t("arena.horizons.#{@round.horizon}"), period: arena_period(@round)),
+           description: arena_result_summary(@round), noindex: false,
+           canonical: arena_result_url(@round.horizon.dasherize, @round.ends_on.iso8601)) %>
+
+<div class="container mt-6">
+  <p class="text-sm mb-2"><%= link_to t("arena.results.back"), arena_results_path(horizon: @round.horizon) %></p>
+  <header class="arena-header mb-6">
+    <span class="eyebrow"><%= t("arena.results.eyebrow", horizon: t("arena.horizons.#{@round.horizon}")) %></span>
+    <h1 class="arena-title"><%= arena_period(@round).upcase_first %></h1>
+    <p class="arena-lead"><%= arena_result_summary(@round) %></p>
+    <% if @round.closed_late? %>
+      <p class="text-sm"><%= t("arena.results.closed_late_long", date: arena_date(@round.ends_on)) %></p>
+    <% end %>
+    <% if @round.provisional? %>
+      <p class="text-sm"><%= t("arena.results.provisional_long") %></p>
+    <% end %>
+    <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
+  </header>
+
+  <div class="assets-table-container">
+    <table class="assets-table">
+      <thead>
+        <tr>
+          <th><%= t("arena.table.rank") %></th>
+          <th><%= t("arena.table.agent") %></th>
+          <th class="text-right"><%= t("arena.agent.track_record.return") %></th>
+          <th class="text-right"><%= t("arena.benchmark.name") %></th>
+          <th class="text-right"><%= t("arena.table.edge") %></th>
+          <th class="text-right"><%= t("arena.table.fees") %></th>
+          <th class="text-right"><%= t("arena.table.trades") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <%= render partial: "arena/results/entry", collection: @round.entries, locals: { round: @round } %>
+      </tbody>
+    </table>
+  </div>
+  <div class="arena-notes text-xs text-muted mt-4">
+    <p><%= t("arena.results.note") %></p>
+    <p><%= t("arena.benchmark.note") %></p>
+  </div>
+
+  <nav class="flex flex-between flex-wrap gap-4 mt-6 text-sm" aria-label="<%= t("arena.results.other_rounds") %>">
+    <%= arena_round_step(@round, :previous) %>
+    <%= arena_round_step(@round, :next) %>
+  </nav>
+</div>

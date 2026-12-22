@@ -1,0 +1,80 @@
+# frozen_string_literal: true
+
+module Arena
+  # The settled rounds of one horizon that ended together, best first.
+  class FinishedRound
+    # A round closes at the first price after its last day, so a longer wait means the Arena was down.
+    CLOSING_DAYS = 7
+
+    attr_reader :entries, :closed_on
+
+    delegate :horizon, :ends_on, to: :winner
+
+    def self.recent(horizon, limit:)
+      load(horizon, ranked(horizon).distinct.order(ends_on: :desc).limit(limit).pluck(:ends_on))
+    end
+
+    def self.find(horizon, ends_on)
+      load(horizon, ends_on).first || raise(ActiveRecord::RecordNotFound)
+    end
+
+    def self.ranked(horizon)
+      Round.status_settled.where(horizon: horizon).where.not(rank: nil)
+    end
+
+    def self.load(horizon, ends_on)
+      rounds = ranked(horizon).where(ends_on: ends_on)
+      closings = Snapshot.joins(:round).merge(rounds).group("arena_rounds.ends_on").maximum(:date)
+      unsettled = running(horizon).where(ends_on: ends_on).distinct.pluck(:ends_on)
+      rounds.includes(:agent).order(ends_on: :desc, rank: :asc).group_by(&:ends_on).map do |date, entries|
+        new(entries: entries, closed_on: closings.fetch(date, date), provisional: unsettled.include?(date))
+      end
+    end
+    private_class_method :load
+
+    # A retired agent's open round never settles, so it doesn't count.
+    def self.running(horizon)
+      Round.status_open.where(horizon: horizon).joins(:agent).merge(Agent.active)
+    end
+
+    def initialize(entries:, closed_on:, provisional:)
+      @entries = entries
+      @closed_on = closed_on
+      @provisional = provisional
+    end
+
+    # One of its agents has yet to settle, after a failed turn: the standings can still change.
+    def provisional? = @provisional
+
+    def winner
+      entries.first
+    end
+
+    delegate :started_on, :benchmark_return_pct, to: :first_entrant
+
+    # Its S&P 500 return covers the whole round; a late joiner's starts later.
+    def first_entrant
+      @first_entrant ||= entries.min_by(&:started_on)
+    end
+
+    def beaten_count
+      entries.count { |entry| entry.edge_pct&.positive? }
+    end
+
+    def joined_late?(entry)
+      entry.started_on > started_on
+    end
+
+    def closed_late?
+      closed_on > ends_on + CLOSING_DAYS
+    end
+
+    def previous_ends_on
+      self.class.ranked(horizon).where(ends_on: ...ends_on).maximum(:ends_on)
+    end
+
+    def next_ends_on
+      self.class.ranked(horizon).where("ends_on > ?", ends_on).minimum(:ends_on)
+    end
+  end
+end

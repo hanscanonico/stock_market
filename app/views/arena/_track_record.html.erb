@@ -14,7 +14,7 @@
       <tbody>
         <% agent_page.track_record.each do |round| %>
           <tr class="asset-table-row">
-            <td class="font-mono"><%= l(round.started_on, format: :session) %></td>
+            <td class="font-mono"><%= link_to_if round.rank, l(round.started_on, format: :session), arena_finished_round_path(round.horizon, round.ends_on) %></td>
             <td class="font-mono text-right"><%= arena_rank(round, agent_page.cohort_sizes) %></td>
             <td class="font-mono text-right <%= arena_return_class(round.return_pct) %>"><%= arena_pct(round.return_pct) %></td>
             <td class="font-mono text-right"><%= arena_pct(round.benchmark_return_pct) %></td>

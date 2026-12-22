@@ -103,6 +103,8 @@ module Sitemaps
 
       add_localized_urls(builder, "/alpha-arena", priority: "0.8", changefreq: "daily",
                                                   lastmod: change_dates.values.max)
+      add_localized_urls(builder, "/alpha-arena/results", priority: "0.7", changefreq: "weekly",
+                                                          lastmod: Arena::Snapshot.last_settlement_date)
       agents.each do |id, slug|
         add_localized_urls(builder, "/alpha-arena/#{slug}", priority: "0.6", changefreq: "daily",
                                                             lastmod: change_dates[id])

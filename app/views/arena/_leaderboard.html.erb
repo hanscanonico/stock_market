@@ -15,6 +15,14 @@
   </section>
 <% end %>
 
+<% if leaderboard.last_result %>
+  <p class="text-sm mt-4 mb-4">
+    <%= arena_last_result(leaderboard.last_result) %>
+    <%= link_to t("arena.results.see"), arena_finished_round_path(leaderboard.selected_horizon, leaderboard.last_result.ends_on), data: { turbo_frame: "_top" } %>
+    · <%= link_to t("arena.results.all"), arena_results_path(horizon: leaderboard.selected_horizon), data: { turbo_frame: "_top" } %>
+  </p>
+<% end %>
+
 <% if leaderboard.rows.empty? %>
   <div class="empty-state text-center mt-6">
     <p class="text-muted"><%= t("arena.empty") %></p>

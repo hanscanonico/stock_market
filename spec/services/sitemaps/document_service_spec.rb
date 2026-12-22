@@ -41,6 +41,10 @@ RSpec.describe Sitemaps::DocumentService do
     expect(alternates("#{site}/fr/alpha-arena")).to include("en" => "#{site}/alpha-arena")
   end
 
+  it "lists the Arena results in both languages" do
+    expect(alternates("#{site}/alpha-arena/results")).to include("fr" => "#{site}/fr/alpha-arena/results")
+  end
+
   it "lists the pages of public, active agents in both languages" do
     create(:arena_agent, slug: "momentum-day")
 
@@ -202,6 +206,12 @@ RSpec.describe Sitemaps::DocumentService do
       it "omits the date of an agent with no snapshot" do
         expect(locs).to include("#{site}/alpha-arena/new-agent")
         expect(lastmod("#{site}/alpha-arena/new-agent")).to be_nil
+      end
+
+      it "dates the results by the newest settlement, not by the open rounds" do
+        create(:arena_snapshot, round: create(:arena_round, :settled), date: Date.new(2026, 10, 26))
+
+        expect(lastmod("#{site}/alpha-arena/results")).to eq("2026-10-26")
       end
 
       it "dates the leaderboard by the newest change of a listed agent" do
