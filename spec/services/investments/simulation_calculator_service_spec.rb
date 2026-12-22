@@ -196,6 +196,17 @@ RSpec.describe Investments::SimulationCalculatorService do
       end
     end
 
+    context "with bars from long before the start" do
+      it "buys from the start only" do
+        create(:stock_value, asset: stock, date: Date.new(2020, 1, 2), close: 50.0)
+        create(:stock_value, asset: stock, date: Date.new(2024, 3, 1), close: 100.0)
+        result = described_class.call(asset: stock, amount: amount, start_date: Date.new(2024, 3, 1),
+                                      end_date: Date.new(2024, 4, 15))
+
+        expect(result).to include(investment_count: 2, start_date: Date.new(2024, 3, 1))
+      end
+    end
+
     context "with purchases dated before the first bar" do
       before do
         create(:stock_value, asset: stock, date: Date.new(2024, 3, 1), close: 100.0)
@@ -209,6 +220,14 @@ RSpec.describe Investments::SimulationCalculatorService do
         expect(result).to include(investment_count: 2, total_invested: 200.0, total_shares: 2.0, final_value: 200.0,
                                   gain_loss: 0.0, gain_loss_percent: 0.0, average_price: 100.0,
                                   start_date: Date.new(2024, 3, 1))
+      end
+
+      it "tries no month before the one of the first bar" do
+        start = Date.new(1500, 1, 1)
+        allow(start).to receive(:>>).and_call_original
+        described_class.call(asset: stock, amount: amount, start_date: start, end_date: Date.new(2024, 4, 15))
+
+        expect(start).to have_received(:>>).at_most(3).times
       end
 
       context "with every purchase before the first bar" do
