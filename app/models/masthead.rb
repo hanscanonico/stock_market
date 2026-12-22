@@ -9,6 +9,6 @@ class Masthead
   end
 
   def self.for(today: Date.current, market: nil)
-    new(date_label: today.strftime("%d %b %Y").upcase, market_label: market)
+    new(date_label: I18n.l(today, format: "%-d %b %Y").upcase, market_label: market)
   end
 end
