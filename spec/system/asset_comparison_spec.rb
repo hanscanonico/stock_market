@@ -47,6 +47,24 @@ RSpec.describe "Asset Comparison" do
         expect(page).to have_text(I18n.t("assets.show.comparison.performance_difference"))
       end
     end
+
+    it "names the first and last day compared" do
+      visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
+
+      first_day, last_day = [3.days.ago, 1.day.ago].map { |time| I18n.l(time.to_date, format: :session) }
+      expect(page).to have_css("#comparison_card", text: "From #{first_day} to #{last_day}")
+    end
+
+    it "says which asset did better in the language of the page" do
+      Assets::Value.find_by!(asset: stock, date: 1.day.ago.to_date).update!(close: 180.0, high: 181.0)
+
+      visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol, locale: :fr)
+
+      within("#comparison_card") do
+        expect(page).to have_text("Apple Inc. a fait mieux que Microsoft Corp., " \
+                                  "avec 13.33 points de pourcentage d'écart")
+      end
+    end
   end
 
   describe "currency selector" do

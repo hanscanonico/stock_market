@@ -48,14 +48,14 @@ RSpec.describe AssetComparisonHelper do
     context "when main stock outperforms" do
       it "returns winner text" do
         result = helper.comparison_winner_text(stock, comparison_asset, 5.5)
-        expect(result).to eq("Apple Inc. outperformed Microsoft Corp. by 5.50%")
+        expect(result).to eq("Apple Inc. outperformed Microsoft Corp. by 5.50 percentage points")
       end
     end
 
     context "when comparison stock outperforms" do
       it "returns winner text" do
         result = helper.comparison_winner_text(stock, comparison_asset, -3.25)
-        expect(result).to eq("Microsoft Corp. outperformed Apple Inc. by 3.25%")
+        expect(result).to eq("Microsoft Corp. outperformed Apple Inc. by 3.25 percentage points")
       end
     end
 

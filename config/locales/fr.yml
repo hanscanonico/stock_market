@@ -473,7 +473,9 @@ fr:
       share_copied: "Copié !"
       comparison:
         title: "Comparaison : %{main} vs %{comparison}"
+        period: "Du %{from} au %{to}"
         performance_difference: "Différence de performance :"
+        winner: "%{winner} a fait mieux que %{loser}, avec %{points} points de pourcentage d'écart"
         price_difference: "Différence de prix actuelle :"
 
   investment_simulations:
@@ -513,7 +515,7 @@ fr:
       comparison_portfolio_value: "Valeur du portefeuille %{name}"
     results:
       heading: "Résultats de la simulation"
-      from_to: "Du %{start} au %{end}"
+      from_to: "Entre %{start} et %{end}"
       comparison_heading: "Résultats de l'actif de comparaison"
       performance_difference: "Différence de performance"
       return_difference: "Différence de rendement :"

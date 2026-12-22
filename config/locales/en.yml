@@ -434,7 +434,9 @@ en:
       share_copied: "Copied!"
       comparison:
         title: "Comparison: %{main} vs %{comparison}"
+        period: "From %{from} to %{to}"
         performance_difference: "Performance Difference:"
+        winner: "%{winner} outperformed %{loser} by %{points} percentage points"
         price_difference: "Current Price Difference:"
 
   investment_simulations:

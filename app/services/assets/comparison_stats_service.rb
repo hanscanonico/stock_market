@@ -20,6 +20,7 @@ module Assets
       return nil unless first_prices && last_prices
 
       {
+        period: { from: first_date, to: last_date },
         main: calculate_price_stats(first_prices[:main], last_prices[:main]),
         comparison: calculate_price_stats(first_prices[:comparison], last_prices[:comparison]),
         difference: difference_stats(first_prices, last_prices)

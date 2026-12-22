@@ -132,6 +132,24 @@ RSpec.describe "Investment Simulations" do
     end
   end
 
+  describe "the period of the results" do
+    let(:stock) { create(:stock) }
+
+    before do
+      create(:stock_value, asset: stock, date: Date.new(2020, 4, 1), close: 100.0)
+      create(:stock_value, asset: stock, date: Date.new(2020, 8, 3), close: 120.0)
+    end
+
+    { nil => "From April 2020 to August 2020", :fr => "Entre avril 2020 et août 2020" }.each do |locale, period|
+      it "names its months in the language of the page [#{locale || :en}]" do
+        visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, start_date: "2020-04-01",
+                                          end_date: "2020-08-03", locale: locale)
+
+        expect(page).to have_css(".simulation-period", text: period)
+      end
+    end
+  end
+
   describe "the frequency of a run" do
     let(:stock) { create(:stock) }
     let(:frequency_label) { I18n.t("investment_simulations.form.frequency") }
