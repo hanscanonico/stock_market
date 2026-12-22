@@ -45,6 +45,14 @@ RSpec.describe Assets::Stock do
           expect(Asset.search("microsoft")).to include(microsoft_stock)
         end
 
+        it "finds a share class written with a dot or a dash", :aggregate_failures do
+          berkshire = create(:stock, symbol: "BRK-B", name: "Berkshire Hathaway Inc. Class B")
+          lvmh = create(:stock, symbol: "MC.PA", name: "LVMH")
+
+          expect(%w[BRK.B brk-b].map { |query| Asset.search(query) }).to all(contain_exactly(berkshire))
+          expect(%w[MC.PA mc-pa].map { |query| Asset.search(query) }).to all(contain_exactly(lvmh))
+        end
+
         it "returns partial matches" do
           expect(Asset.search("app")).to include(apple_stock)
           expect(Asset.search("micro")).to include(microsoft_stock)
