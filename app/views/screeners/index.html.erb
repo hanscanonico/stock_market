@@ -36,6 +36,13 @@
     <div class="mb-4">
       <%= render "shared/gate_notice", type: :signup, message: t("gates.screener_signup") %>
     </div>
-    <p class="text-muted"><%= t("screener.teaser") %></p>
+    <% if @screener.session_date %>
+      <p class="text-muted text-sm mt-6"><%= t("movers.session", date: l(@screener.session_date, format: :session)) %></p>
+      <div class="flex flex-col gap-6 mt-4">
+        <%= render partial: "ready_screens/preview", collection: @screener.ready_screens, as: :preview %>
+      </div>
+    <% else %>
+      <p class="text-muted mt-6"><%= t("movers.no_prices") %></p>
+    <% end %>
   <% end %>
 </div>

@@ -166,4 +166,20 @@ RSpec.describe "Screeners" do
       end
     end
   end
+
+  describe "GET /screeners/:slug" do
+    it "is open to visitors and indexable", :aggregate_failures do
+      get "/screeners/overbought-stocks"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("<title>Overbought Stocks: RSI Above 70").and include('hreflang="fr"')
+      expect(response.body).not_to include("noindex")
+    end
+
+    it "answers 404 for a screen that does not exist" do
+      get "/screeners/unknown-stocks"
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
 end

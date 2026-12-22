@@ -1,0 +1,32 @@
+# frozen_string_literal: true
+
+module Screeners
+  class ReadyScreenPage
+    delegate :key, :criteria_params, to: :screen
+    delegate :session_date, to: :@result
+
+    attr_reader :screen
+
+    def self.build(screen:, result: ReadyScreensService.call, limit: nil)
+      new(screen: screen, result: result, limit: limit)
+    end
+
+    def initialize(screen:, result:, limit:)
+      @screen = screen
+      @result = result
+      @limit = limit
+    end
+
+    def matches = @limit ? all_matches.first(@limit) : all_matches
+
+    def total = all_matches.size
+
+    def cut_short? = total > matches.size
+
+    def other_screens = ReadyScreen::ALL - [screen]
+
+    private
+
+    def all_matches = @result.matches.fetch(screen.slug, [])
+  end
+end

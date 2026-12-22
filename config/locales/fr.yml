@@ -28,6 +28,12 @@ fr:
     screener:
       title: "Screener d'actifs"
       description: "Scannez tous les actifs selon des conditions d'indicateurs."
+    oversold:
+      title: "Actions survendues : RSI sous 30"
+      description: "Les actions américaines dont le RSI à 14 jours est sous 30 à la dernière clôture, du plus bas au plus haut, avec cours et variation. Gratuit, mis à jour après chaque séance."
+    overbought:
+      title: "Actions surachetées : RSI au-dessus de 70"
+      description: "Les actions américaines dont le RSI à 14 jours dépasse 70 à la dernière clôture, du plus haut au plus bas, avec cours et variation. Gratuit, mis à jour après chaque séance."
     movers:
       title: "Palmarès des actions américaines : hausses et baisses"
       description: "Les plus fortes hausses et baisses des actions américaines à la dernière clôture, et les nouveaux plus hauts et plus bas sur 52 semaines."
@@ -1203,7 +1209,6 @@ fr:
   screener:
     title: "Screener d'actifs"
     subtitle: "Scannez tous les actifs selon des conditions d'indicateurs."
-    teaser: "Scannez chaque actif de l'univers selon votre condition d'indicateur."
     scans_remaining:
       one: "%{count} scan gratuit restant aujourd'hui"
       other: "%{count} scans gratuits restants aujourd'hui"
@@ -1227,6 +1232,29 @@ fr:
         price: "Prix"
       empty: "Aucun actif ne correspond aux critères."
       invalid: "Veuillez corriger les erreurs du formulaire avant de lancer le scan."
+
+  ready_screens:
+    back: "← Screener"
+    value: "RSI (14)"
+    see_all: "Voir les %{count}"
+    guide: "Comprendre le RSI"
+    open: "Ouvrir cette recherche dans le screener pour la modifier"
+    method: "L'indice de force relative (RSI) à 14 jours compare les hausses et les baisses récentes, de 0 à 100. Sous 30, on parle souvent d'action survendue, et au-dessus de 70 d'action surachetée. Il décrit des mouvements passés : une action peut y rester des semaines, et aucun des deux niveaux ne dit où ira le cours. La liste porte sur les actions cotées aux États-Unis que nous suivons et qui valent au moins 1 $, pas sur tout le marché."
+    signup:
+      one: "Une autre condition ? Un compte gratuit passe en revue actions, ETF, cryptos et plus encore avec l'indicateur de votre choix, %{count} fois par jour."
+      other: "Une autre condition ? Un compte gratuit passe en revue actions, ETF, cryptos et plus encore avec l'indicateur de votre choix, %{count} fois par jour."
+    oversold:
+      title: "Actions survendues : RSI sous 30"
+      none: "Aucune action n'a clôturé avec un RSI à 14 jours sous 30."
+      count:
+        one: "%{count} action a clôturé avec un RSI à 14 jours sous 30."
+        other: "%{count} actions ont clôturé avec un RSI à 14 jours sous 30, du plus bas au plus haut."
+    overbought:
+      title: "Actions surachetées : RSI au-dessus de 70"
+      none: "Aucune action n'a clôturé avec un RSI à 14 jours au-dessus de 70."
+      count:
+        one: "%{count} action a clôturé avec un RSI à 14 jours au-dessus de 70."
+        other: "%{count} actions ont clôturé avec un RSI à 14 jours au-dessus de 70, du plus haut au plus bas."
 
   saved_screeners:
     index:

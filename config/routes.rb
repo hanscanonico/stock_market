@@ -53,6 +53,8 @@ Rails.application.routes.draw do
       get :asset_options, on: :collection
     end
     resources :screeners, only: :index
+    resources :ready_screens, path: "screeners", only: :show, param: :slug,
+                              constraints: ->(req) { Screeners::ReadyScreen.find(req.params[:slug]).present? }
     resources :movers, only: :index
     resources :watchlist_items, only: [:create, :destroy]
     get "support", to: "pages#support", as: :support

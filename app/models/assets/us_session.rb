@@ -1,0 +1,30 @@
+# frozen_string_literal: true
+
+module Assets
+  # The US stocks we follow, at the newest session most of them share.
+  class UsSession
+    # Below a dollar, one tick is a double-digit move.
+    MIN_PRICE = 1
+
+    # A sync in progress keeps the last complete lists: it moves the stocks to the new session one by one.
+    def self.last_sync_finished_at
+      AssetSyncRun.status_completed.where(category: ["stock", nil]).maximum(:finished_at)
+    end
+
+    # The date most stocks share, because a few are always ahead or behind.
+    def date
+      @date ||= us_stocks.where.not(current_price_date: nil).group(:current_price_date).count
+                         .max_by { |date, count| [count, date] }&.first
+    end
+
+    def stocks
+      us_stocks.where(current_price_date: date).where(current_price: MIN_PRICE..)
+    end
+
+    private
+
+    def us_stocks
+      Asset.by_type(:stock).where(currency: "USD")
+    end
+  end
+end

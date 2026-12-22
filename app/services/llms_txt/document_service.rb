@@ -11,6 +11,8 @@ module LlmsTxt
       "/instruments" => "seo.instruments",
       "/movers" => "seo.movers",
       "/screeners" => "seo.screener",
+      "/screeners/oversold-stocks" => "seo.oversold",
+      "/screeners/overbought-stocks" => "seo.overbought",
       "/investment_simulations" => "seo.investment_simulation",
       "/alpha-arena" => "seo.alpha_arena",
       "/pricing" => "seo.pricing",

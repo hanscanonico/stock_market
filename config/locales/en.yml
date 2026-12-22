@@ -31,6 +31,12 @@ en:
     screener:
       title: "Asset Screener"
       description: "Scan all assets for indicator conditions."
+    oversold:
+      title: "Oversold Stocks: RSI Below 30"
+      description: "US stocks with a 14-day RSI below 30 at the last close, lowest first, with price and daily change. Free, updated after every session."
+    overbought:
+      title: "Overbought Stocks: RSI Above 70"
+      description: "US stocks with a 14-day RSI above 70 at the last close, highest first, with price and daily change. Free, updated after every session."
     movers:
       title: "Stock Market Movers: Top Gainers and Losers"
       description: "The biggest gains and losses among US stocks at the last close, plus new 52-week highs and lows. Updated after every session."
@@ -1024,7 +1030,6 @@ en:
   screener:
     title: "Asset Screener"
     subtitle: "Scan all assets for indicator conditions."
-    teaser: "Scan every asset in the universe for your chosen indicator condition."
     scans_remaining:
       one: "%{count} free scan left today"
       other: "%{count} free scans left today"
@@ -1048,6 +1053,29 @@ en:
         price: "Price"
       empty: "No assets matched the criteria."
       invalid: "Please fix the form errors before scanning."
+
+  ready_screens:
+    back: "← Screener"
+    value: "RSI (14)"
+    see_all: "See all %{count}"
+    guide: "How the RSI works"
+    open: "Open this screen in the screener to change it"
+    method: "The 14-day relative strength index (RSI) weighs recent gains against recent losses, from 0 to 100. Below 30 is often called oversold, and above 70 overbought. It describes past moves: a stock can stay there for weeks, and neither level says where the price goes next. Covers the US-listed stocks we follow that trade at $1 or more, not the whole market."
+    signup:
+      one: "Want another condition? A free account scans stocks, ETFs, crypto and more with any indicator, %{count} time a day."
+      other: "Want another condition? A free account scans stocks, ETFs, crypto and more with any indicator, %{count} times a day."
+    oversold:
+      title: "Oversold stocks: RSI below 30"
+      none: "No stock closed with a 14-day RSI below 30."
+      count:
+        one: "%{count} stock closed with a 14-day RSI below 30."
+        other: "%{count} stocks closed with a 14-day RSI below 30, lowest first."
+    overbought:
+      title: "Overbought stocks: RSI above 70"
+      none: "No stock closed with a 14-day RSI above 70."
+      count:
+        one: "%{count} stock closed with a 14-day RSI above 70."
+        other: "%{count} stocks closed with a 14-day RSI above 70, highest first."
 
   saved_screeners:
     index:

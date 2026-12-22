@@ -12,35 +12,23 @@ module Assets
     # Part of the cache key: an entry stored before a deploy that changes these members can't be read back.
     CACHED_SHAPE = [Mover, Ranking, Result].map(&:members).freeze
 
-    # Below a dollar, one tick is a double-digit move.
-    MIN_PRICE = 1
-
     def initialize(limit: 10)
       @limit = limit
     end
 
     def call
-      cache_read("movers", last_sync_finished_at&.to_i, @limit, CACHED_SHAPE) do
+      cache_read("movers", UsSession.last_sync_finished_at&.to_i, @limit, CACHED_SHAPE) do
         Result.new(session_date: session_date, rankings: session_date ? rankings : {})
       end
     end
 
     private
 
-    def stocks
-      Asset.by_type(:stock).where(currency: "USD")
+    def session
+      @session ||= UsSession.new
     end
 
-    # A sync in progress keeps the last complete lists: it moves the stocks to the new session one by one.
-    def last_sync_finished_at
-      AssetSyncRun.status_completed.where(category: ["stock", nil]).maximum(:finished_at)
-    end
-
-    # The date most stocks share, because a few are always ahead or behind.
-    def session_date
-      @session_date ||= stocks.where.not(current_price_date: nil).group(:current_price_date).count
-                              .max_by { |date, count| [count, date] }&.first
-    end
+    def session_date = session.date
 
     def rankings
       rising = stocks_in_session.sort_by { |stock| [-stock.daily_change_percent, stock.symbol] }
@@ -63,8 +51,7 @@ module Assets
     end
 
     def stocks_in_session
-      @stocks_in_session ||= stocks.where(current_price_date: session_date).where(current_price: MIN_PRICE..)
-                                   .where.not(daily_change_percent: nil).to_a
+      @stocks_in_session ||= session.stocks.where.not(daily_change_percent: nil).to_a
     end
 
     def new_high?(stock) = stock.current_price > past_year_range(stock).last
