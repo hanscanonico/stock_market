@@ -9,7 +9,8 @@ en:
       description: "Change over the six months before each vote since 1995, in the session after each round, between the rounds, and 1, 6 and 12 months after, next to any other day."
     title: "The CAC 40 before and after French presidential elections"
     intro: "What the CAC 40 did around each presidential election since 1995: over the six months before, in the session after each round, between the two rounds, and up to a year later."
-    upcoming: "The next election is on %{first} and %{second}. Since %{since}, six months before the first round, the CAC 40 is at %{change}, on closes up to %{last}."
+    first_round_format: "%b %-d"
+    upcoming: "The next election is scheduled for %{first} and %{second}. Since %{since}, six months before the first round, the CAC 40 has changed by %{change}, on closes up to %{last}."
     tables:
       around: "Around the vote"
       after: "After the second round"
@@ -22,11 +23,11 @@ en:
       after_1: { name: "1 month", note: "after 2nd round" }
       after_6: { name: "6 months", note: "after 2nd round" }
       after_12: { name: "1 year", note: "after 2nd round" }
-    rises: "Times up"
+    rises: "Index up"
     rises_of: "%{rises} of %{total}"
     any_day: "Up after any day"
     reading:
       title: "How to read these tables"
-      cases: "So few elections are not enough to draw a rule from. For comparison, the last row of the second table shows how often the CAC 40 was up after any ordinary day. None of these figures says what the index will do at the next election."
+      cases: "A handful of elections is not enough to make a rule. For comparison, the last row of the second table shows how often the CAC 40 was up after any ordinary day. None of these figures says what the index will do at the next election."
       context: "The vote is not the only thing at work. The falls that followed the elections of 2002 and 2007 belong to worldwide bear markets, those of 2000 to 2003 and of 2007 to 2009."
       method: "Votes are held on a Sunday, so changes start from the last close before each round. In 1995 the Monday after the second round was a public holiday, and the next session was Tuesday, May 9. Dividends are not counted. Our prices start in 1990, after the election of 1988."

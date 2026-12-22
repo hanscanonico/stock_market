@@ -19,9 +19,9 @@ RSpec.describe Assets::ElectionWindowsService do
   end
 
   it "measures each window from the last close before its round", :aggregate_failures do
-    seed(Date.new(2023, 5, 1), { Date.new(2021, 10, 11) => 80.0, Date.new(2022, 4, 11) => 88.0, Date.new(2022, 4, 22) => 60.0,
-                                 Date.new(2022, 4, 25) => 66.0, Date.new(2022, 5, 23) => 90.0, Date.new(2022, 10, 24) => 30.0,
-                                 Date.new(2023, 4, 24) => 120.0 })
+    seed(Date.new(2023, 5, 1), { Date.new(2021, 10, 11) => 90.0, Date.new(2022, 4, 8) => 80.0, Date.new(2022, 4, 11) => 88.0,
+                                 Date.new(2022, 4, 22) => 60.0, Date.new(2022, 4, 25) => 66.0, Date.new(2022, 5, 23) => 90.0,
+                                 Date.new(2022, 10, 24) => 30.0, Date.new(2023, 4, 24) => 120.0 })
     row = result.rows.first
 
     expect(row).to have_attributes(year: 2022, before: be_within(0.01).of(-20), first_round: be_within(0.01).of(10),
@@ -44,8 +44,8 @@ RSpec.describe Assets::ElectionWindowsService do
     expect(result.rows.first).to have_attributes(between: 0.0, second_round: 0.0, after: { 1 => nil, 6 => nil, 12 => nil })
   end
 
-  it "follows the index in the six months before the next election", :aggregate_failures do
-    seed(Date.new(2022, 1, 3), { Date.new(2021, 10, 8) => 50.0, Date.new(2022, 1, 3) => 55.0 })
+  it "follows the index up to the last close before the next election", :aggregate_failures do
+    seed(Date.new(2022, 4, 8), { Date.new(2021, 10, 8) => 50.0, Date.new(2022, 1, 3) => 55.0 })
 
     expect(result.rows).to be_empty
     expect(result.upcoming).to have_attributes(election: election, since: Date.new(2021, 10, 8), change: be_within(0.01).of(10))

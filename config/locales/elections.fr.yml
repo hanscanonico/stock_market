@@ -9,7 +9,8 @@ fr:
       description: "Variation dans les six mois avant chaque vote depuis 1995, à la séance suivant chaque tour, entre les deux tours, puis 1, 6 et 12 mois après, à côté d'un jour quelconque."
     title: "Le CAC 40 avant et après l'élection présidentielle"
     intro: "Ce qu'a fait le CAC 40 autour de chaque élection présidentielle depuis 1995 : dans les six mois d'avant, à la séance suivant chaque tour, entre les deux tours, puis jusqu'à un an après."
-    upcoming: "La prochaine élection a lieu les %{first} et %{second}. Depuis le %{since}, six mois avant le premier tour, le CAC 40 affiche %{change}, clôtures jusqu'au %{last}."
+    first_round_format: "%-d %B"
+    upcoming: "La prochaine élection est prévue les %{first} et %{second}. Depuis le %{since}, six mois avant le premier tour, le CAC 40 affiche %{change}, clôtures jusqu'au %{last}."
     tables:
       around: "Autour du vote"
       after: "Après le second tour"
@@ -27,6 +28,6 @@ fr:
     any_day: "Après un jour quelconque"
     reading:
       title: "Bien lire ces tableaux"
-      cases: "Si peu d'élections ne suffisent pas à en tirer une règle. Pour comparer, la dernière ligne du second tableau indique combien de fois le CAC 40 était en hausse après un jour quelconque. Aucun de ces chiffres ne dit ce que fera l'indice à la prochaine élection."
+      cases: "Une poignée d'élections ne suffit pas à établir une règle. Pour comparer, la dernière ligne du second tableau indique combien de fois le CAC 40 était en hausse après un jour quelconque. Aucun de ces chiffres ne dit ce que fera l'indice à la prochaine élection."
       context: "Le vote n'est pas seul en cause. Les chutes qui ont suivi les élections de 2002 et de 2007 font partie de marchés baissiers mondiaux, ceux de 2000 à 2003 et de 2007 à 2009."
       method: "Le vote a lieu un dimanche : les variations partent donc de la dernière clôture avant chaque tour. En 1995, le lundi qui a suivi le second tour était férié, et la séance suivante est celle du mardi 9 mai. Les dividendes ne sont pas comptés. Nos cours commencent en 1990, après l'élection de 1988."

@@ -36,8 +36,8 @@ RSpec.describe "CAC 40 around elections" do
       seed_cac40(Date.new(2026, 12, 21))
       visit "/cac-40-elections"
 
-      expect(page).to have_text("The next election is on Apr 18, 2027 and May 2, 2027. Since Oct 16, 2026, six months before the " \
-                                "first round, the CAC 40 is at 0.0%, on closes up to Dec 21, 2026.")
+      expect(page).to have_text("The next election is scheduled for Apr 18 and May 2, 2027. Since Oct 16, 2026, six months before " \
+                                "the first round, the CAC 40 has changed by 0.0%, on closes up to Dec 21, 2026.")
     end
 
     it "explains itself before the first prices arrive" do
