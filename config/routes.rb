@@ -71,6 +71,7 @@ Rails.application.routes.draw do
     resources :yearly_falls, path: "intra-year-declines", only: :index
     resources :record_highs, path: "record-highs", only: :index
     resources :milestones, path: "market-milestones", only: :index
+    resources :latest_sessions, path: "latest-sessions", only: :index
     resources :extremes, path: "best-and-worst-days", only: :index
     resources :streaks, path: "winning-and-losing-streaks", only: :index
     resources :daily_moves, path: "big-daily-moves", only: :index

@@ -11,6 +11,7 @@
       <p class="mt-2"><%= t("extremes.reading.#{note}") %></p>
     <% end %>
     <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("latest_sessions.nav"), latest_sessions_path %></li>
       <li class="mt-1"><%= link_to t("bear_markets.nav"), bear_markets_path %></li>
       <li class="mt-1"><%= link_to t("record_highs.nav"), record_highs_path %></li>
       <li class="mt-1"><%= link_to t("streaks.nav"), streaks_path %></li>

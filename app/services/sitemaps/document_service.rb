@@ -89,6 +89,7 @@ module Sitemaps
         "/intra-year-declines" => [YearlyFalls::IndexPage, "daily"],
         "/record-highs" => [RecordHighs::IndexPage, "daily"],
         "/market-milestones" => [Milestones::IndexPage, "daily"],
+        "/latest-sessions" => [LatestSessions::IndexPage, "daily"],
         "/best-and-worst-days" => [Extremes::IndexPage, "daily"],
         "/winning-and-losing-streaks" => [Streaks::IndexPage, "daily"],
         "/big-daily-moves" => [DailyMoves::IndexPage, "daily"],

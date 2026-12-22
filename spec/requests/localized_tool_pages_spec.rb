@@ -34,6 +34,7 @@ RSpec.describe "French tool and support pages" do
     "/presidential-cycle" => "/fr/presidential-cycle",
     "/cac-40-elections" => "/fr/cac-40-elections",
     "/market-milestones" => "/fr/market-milestones",
+    "/latest-sessions" => "/fr/latest-sessions",
     "/best-and-worst-days" => "/fr/best-and-worst-days",
     "/winning-and-losing-streaks" => "/fr/winning-and-losing-streaks",
     "/big-daily-moves" => "/fr/big-daily-moves",
