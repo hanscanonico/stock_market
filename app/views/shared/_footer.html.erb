@@ -8,6 +8,7 @@
       <nav class="footer-nav flex flex-wrap gap-4 items-center">
         <%= link_to t("nav.assets"), instruments_path, class: "footer-link" %>
         <%= link_to t("nav.movers"), movers_path, class: "footer-link" %>
+        <%= link_to t("nav.stock_splits"), stock_splits_path, class: "footer-link" %>
         <%= link_to t("nav.investment_simulation"), investment_simulations_path, class: "footer-link" %>
         <% unless current_user&.pro? %>
           <%= paywall_link_to t("nav.pricing"), class: "footer-link" %>
