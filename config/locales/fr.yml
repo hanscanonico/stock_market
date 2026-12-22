@@ -550,6 +550,7 @@ fr:
       no_amount: "Veuillez sélectionner un montant d'investissement."
       no_start_date: "Veuillez saisir une date de début."
       start_after_end: "La date de début doit être antérieure à la date de fin."
+      start_in_future: "La date de début ne peut pas être dans le futur."
       no_data: "Aucune donnée de prix disponible pour cet actif sur la période sélectionnée."
     chart:
       cumulative_invested: "Montant investi cumulé"

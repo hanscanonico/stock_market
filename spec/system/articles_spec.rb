@@ -74,6 +74,42 @@ RSpec.describe "Articles" do
       end
     end
 
+    context "with a flat year, then one that starts at 80, falls to 50, reaches 200 and ends at 120" do
+      before do
+        closes = { "2023-01-01" => 80, "2023-03-15" => 50, "2023-06-15" => 200, "2023-12-31" => 120, "2024-01-02" => 10 }
+        sp500.asset_values.delete_all
+        [sp500, create(:index, symbol: "^FCHI", name: "CAC 40", currency: "EUR")].each do |index|
+          seed_asset_values(index, Date.new(2022, 1, 1)..Date.new(2024, 1, 2)) do |date, _i|
+            { close: closes.fetch(date.to_s, 100) }
+          end
+        end
+      end
+
+      it "gives what the same yearly sum became for each moment of purchase, in both languages", :aggregate_failures do
+        visit article_path("time-in-the-market-vs-timing-the-market")
+        within(find("th", text: "Bought").ancestor("figure")) do
+          expect(all("thead th").map(&:text)).to eq(["Bought", "S&P 500 with dividends reinvested", "CAC 40"])
+          expect(rows(find("table"))).to eq(["Paid in | $2,400 | €2,400", "Lowest close | $4,320 | €4,320", "First session | $3,240 | €3,240",
+                                             "Every month | $2,910 | €2,910", "Highest close | $2,160 | €2,160"])
+          expect(page).to have_text("CAC 40: €1,200 a year from 2022 to 2023, valued at the last close of 2023.")
+        end
+
+        visit "/fr/articles/rater-les-meilleurs-jours-en-bourse"
+        within(find("th", text: "Achat").ancestor("figure")) do
+          expect(all("thead th").map(&:text).first(2)).to eq(["Achat", "CAC 40"])
+          expect(rows(find("table")).last).to eq("Au plus haut | 2 160 € | 2 160 $")
+        end
+      end
+    end
+
+    it "leaves out the table of yearly purchases without a full year of prices", :aggregate_failures do
+      sp500.asset_values.where(date: ...Date.current.beginning_of_year).delete_all
+      visit article_path("time-in-the-market-vs-timing-the-market")
+
+      expect(page).to have_css("h2", text: "What if you bought at the worst moment every year?")
+      expect(page).to have_no_css("th", text: "Bought")
+    end
+
     context "with two falls of the S&P 500 and the CAC 40 late in 2024" do
       before do
         sessions = (Date.new(2024, 10, 1)..).lazy.select(&:on_weekday?).first(60)

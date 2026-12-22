@@ -41,6 +41,21 @@ RSpec.describe "Guides on a phone", :js do
     end
   end
 
+  it "show the whole table of yearly purchases on a 320 px screen", :aggregate_failures do
+    dates = (Date.new(2023, 1, 1)..Date.new(2024, 1, 2)).to_a
+    { "^SP500TR" => "S&P 500 with dividends reinvested", "^FCHI" => "CAC 40" }.each do |symbol, name|
+      seed_asset_values(create(:index, symbol: symbol, name: name), dates) { |_date, i| { close: i.zero? ? 1 : 300 } }
+    end
+    emulate_width(320)
+
+    %w[/articles/time-in-the-market-vs-timing-the-market /fr/articles/rater-les-meilleurs-jours-en-bourse].each do |path|
+      visit path
+
+      expect(page).to have_css(".article-table-wrap[role=region] tbody tr", count: 5)
+      expect(hidden_widths).to eq([0]), path
+    end
+  end
+
   it "show the whole tables of RSI readings on a 320 px screen", :aggregate_failures do
     sessions = (Date.new(2024, 10, 1)..).lazy.select(&:on_weekday?).first(110)
     closes = Array.new(30) { |i| 9_100 + (i % 2) } + ([7_000] * 10) + ([9_800] * 70)

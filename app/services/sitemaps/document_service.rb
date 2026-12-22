@@ -87,6 +87,7 @@ module Sitemaps
     def index_history_pages
       { "/index-statistics" => [Statistics::IndexPage, "daily"],
         "/holding-periods" => [HoldingPeriods::IndexPage, "monthly"],
+        "/monthly-investing-results" => [MonthlyPlans::IndexPage, "daily"],
         "/monthly-investing-day" => [PurchaseDays::IndexPage, "monthly"],
         "/bear-markets" => [BearMarkets::IndexPage, "daily"],
         "/stock-market-corrections" => [Corrections::IndexPage, "daily"],
