@@ -12,10 +12,10 @@ class UserChartPreferencesController < ApplicationController
     kind = params[:kind].to_s
     @config = IndicatorConfig::REGISTRY[kind.to_sym]
     return head :unprocessable_content if @config.nil?
-    return head :ok if @preference.enabled_indicators.any? { |e| e["kind"] == kind }
 
-    entry = append_indicator_entry(@config)
-    @frame_src = indicator_frame_src(@config, entry["params"])
+    # Another tab may have saved it since this page was drawn.
+    entry = @preference.enabled_indicators.find { |e| e["kind"] == kind } || append_indicator_entry(@config)
+    @frame_src = indicator_frame_src(@config, entry.fetch("params", {}))
 
     respond_to do |format|
       format.turbo_stream

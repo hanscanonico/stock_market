@@ -37,6 +37,29 @@ RSpec.describe UserChartPreferencesController do
         expect(pref.enabled_indicators.count { |e| e["kind"] == "rsi" }).to eq(1)
       end
 
+      context "with the indicator already saved, from another tab" do
+        render_views
+
+        let(:sma) { { "kind" => "sma", "position" => 0, "params" => { "periods" => [50] } } }
+        let(:rsi) { { "kind" => "rsi", "position" => 1, "params" => { "periods" => [7] } } }
+        let!(:pref) { user.chart_preferences.create!(asset_id: stock.id, enabled_indicators: [sma, rsi]) }
+
+        it "draws it with its saved settings and saves nothing", :aggregate_failures do
+          post :add_indicator, params: { symbol: stock.symbol, kind: "rsi" }, format: :turbo_stream
+
+          expect(response.body).to include('id="indicator-pane-rsi"', 'id="indicator_rsi"')
+          expect(assigns(:frame_src)).to include({ rsi_periods: [7] }.to_query)
+          expect(pref.reload.enabled_indicators).to eq([sma, rsi])
+        end
+
+        it "draws an entry saved without settings at the default period" do
+          pref.update!(enabled_indicators: [sma, rsi.except("params")])
+          post :add_indicator, params: { symbol: stock.symbol, kind: "rsi" }, format: :turbo_stream
+
+          expect(assigns(:frame_src)).to include({ rsi_periods: [14] }.to_query)
+        end
+      end
+
       it "rejects an unknown indicator kind" do
         post :add_indicator, params: { symbol: stock.symbol, kind: "fake_indicator" }, format: :turbo_stream
         expect(response).to have_http_status(:unprocessable_content)

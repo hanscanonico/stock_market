@@ -112,6 +112,19 @@ RSpec.describe "Indicator picker" do
       expect(page).to have_css(".rsi-pane:not([hidden])")
     end
 
+    it "adds an indicator saved from another tab since the page was opened" do
+      visit instrument_path(stock.symbol)
+      user.chart_preferences.create!(
+        asset_id: stock.id,
+        enabled_indicators: [{ "kind" => "rsi", "position" => 0, "params" => { "periods" => [14] } }]
+      )
+      click_button I18n.t("indicator_picker.add_indicator")
+      within(".indicator-picker-dialog") do
+        find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add"))
+      end
+      expect(page).to have_css(".rsi-pane:not([hidden])", count: 1)
+    end
+
     it "removes an indicator via the pane X button" do
       user.chart_preferences.create!(
         asset_id: stock.id,
