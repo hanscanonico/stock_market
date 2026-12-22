@@ -14,6 +14,7 @@ module SearchEngines
 
     # In search engines long before the first announcement, and the protocol leaves such pages to the sitemap.
     ALREADY_FOUND = %r{\A#{Regexp.escape(SeoHelper::SITE_URL)}/(fr/)?(instruments|compare|articles)/}
+    RECENT = 2.weeks
 
     def call
       announced = pages.select { |page| announce?(page) }
@@ -26,7 +27,7 @@ module SearchEngines
     private
 
     def announce?(page)
-      return !page.url.match?(ALREADY_FOUND) if known.empty?
+      return !page.url.match?(ALREADY_FOUND) || page.rewritten_since?(RECENT.ago.to_date) if known.empty?
 
       !known.key?(page.url) || page.rewritten_since?(known[page.url])
     end

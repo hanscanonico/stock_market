@@ -5,12 +5,13 @@ require "rails_helper"
 RSpec.describe SearchEngines::AnnouncePagesJob do
   include ActiveJob::TestHelper
 
-  it "tries again an hour after a refusal" do
-    allow(SearchEngines::AnnouncePagesService).to receive(:call)
-      .and_raise(SearchEngines::IndexNowService::SubmissionError)
+  [SearchEngines::IndexNowService::SubmissionError, ActiveRecord::Deadlocked].each do |error|
+    it "tries again an hour after #{error.name.demodulize}, so no page goes out twice in a row" do
+      allow(SearchEngines::AnnouncePagesService).to receive(:call).and_raise(error)
 
-    in_an_hour = a_value_within(10.minutes).of(1.hour.from_now)
-    expect { described_class.perform_now }.to have_enqueued_job(described_class).on_queue("maintenance").at(in_an_hour)
+      in_an_hour = a_value_within(10.minutes).of(1.hour.from_now)
+      expect { described_class.perform_now }.to have_enqueued_job(described_class).on_queue("maintenance").at(in_an_hour)
+    end
   end
 
   it "is scheduled every day, after the day's prices and Arena results" do

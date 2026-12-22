@@ -14,7 +14,8 @@ module SearchEngines
     KEY = "3a0978e245072c8728e063c3c7b26bbe"
     MAX_URLS = 10_000
     TIMEOUT_SECONDS = 10
-    NETWORK_ERRORS = [SystemCallError, SocketError, IOError, Timeout::Error, OpenSSL::SSL::SSLError].freeze
+    NETWORK_ERRORS = [SystemCallError, SocketError, IOError, Timeout::Error, OpenSSL::SSL::SSLError,
+                      Net::HTTPBadResponse, Net::ProtocolError].freeze
 
     def initialize(urls:)
       @urls = urls

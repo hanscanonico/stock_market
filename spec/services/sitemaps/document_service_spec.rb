@@ -19,6 +19,16 @@ RSpec.describe Sitemaps::DocumentService do
     doc.xpath("//s:url[s:loc='#{loc}']/xhtml:link[@rel='alternate']", ns).to_h { |l| [l["hreflang"], l["href"]] }
   end
 
+  it "keeps its answer until asked for a fresh one", :aggregate_failures do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    described_class.call
+    create(:stock, symbol: "NEWCO")
+
+    expect(described_class.call).not_to include("NEWCO")
+    expect(described_class.call(fresh: true)).to include("NEWCO")
+    expect(described_class.call).to include("NEWCO")
+  end
+
   it "includes static pages" do
     expect(locs).to include("#{site}/", "#{site}/investment_simulations")
   end

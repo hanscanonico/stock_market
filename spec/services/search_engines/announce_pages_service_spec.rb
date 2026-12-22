@@ -30,6 +30,16 @@ RSpec.describe SearchEngines::AnnouncePagesService do
     expect(AnnouncedPage.count).to eq(5)
   end
 
+  it "starts with the guides rewritten lately too, but not with a stock's latest price" do
+    today = Date.current.iso8601
+    sitemap(["/articles/new-guide", today, "monthly"], ["/articles/old-guide", 3.weeks.ago.to_date.iso8601, "monthly"],
+            ["/instruments/AAPL", today, "weekly"])
+
+    announce
+
+    expect(sent).to eq(["#{site}/articles/new-guide"])
+  end
+
   context "with pages already announced" do
     before do
       sitemap(["/movers", "2026-12-21"], ["/articles/rsi-indicator", "2026-11-04", "monthly"], ["/old"])
