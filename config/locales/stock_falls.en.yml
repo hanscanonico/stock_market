@@ -1,0 +1,35 @@
+en:
+  stock_falls:
+    nav: "When stocks fall"
+    seo:
+      title: "What Goes Up When Stocks Fall? Gold, Bonds, Bitcoin"
+      description: "Every month since 2004 when US stocks fell 5% or more, what Treasury bonds, gold, the euro, bitcoin and the CAC 40 did, and their correlation with stocks."
+    llms_txt:
+      title: "What goes up when stocks fall"
+      description: "Every month since December 2004 when US stocks fell 5% or more, with the change of long US Treasuries, gold, the euro, bitcoin and the CAC 40, and their correlation with US stocks over 3 to 20 years."
+    title: "What goes up when stocks fall?"
+    intro: "Every month since December 2004 when US stocks fell 5% or more, and what five other markets did in the same month."
+    headline:
+      one: "This happened once. Gold rose in %{gold}, long US Treasuries in %{treasuries} and bitcoin, whose prices start in 2014, in %{bitcoin}."
+      other: "This happened %{count} times. Gold rose in %{gold}, long US Treasuries in %{treasuries} and bitcoin, whose prices start in 2014, in %{bitcoin}."
+    table: "Months when US stocks fell 5% or more"
+    month: "Month"
+    markets:
+      stocks: "US stocks"
+      treasuries: "Treasuries"
+      gold: "Gold"
+      euro: "Euro"
+      bitcoin: "Bitcoin"
+      cac40: "CAC 40"
+    rose: "Rose"
+    correlation:
+      title: "Do they move with US stocks?"
+      scale: "Correlation sums up how two markets moved together, month by month: 1 means always in step, −1 always opposite, and around 0 there is no regular link."
+      table: "Correlation of monthly moves with US stocks"
+      with_stocks: "With US stocks"
+    reading:
+      title: "How to read these tables"
+      months: "Each change runs from the last close of one month to the last close of the next. A fall won back before the end of the month does not show."
+      change: "These links change. Long US Treasuries rose in most of these months until 2020, then fell along with stocks in 2022, as interest rates climbed."
+      currency: "Everything is in dollars, except the CAC 40, in euros. The euro column is the price of one euro in dollars: when it falls, the dollar gains."
+      funds: "US stocks, Treasuries of 20 years or more and gold are measured through the funds SPY, TLT and GLD, dividends reinvested. The CAC 40 leaves dividends out. A dash means that prices are missing: ours start in September 2014 for bitcoin."

@@ -53,7 +53,7 @@ asset-allocation-diversification:
   category: getting_started
   slugs: { en: asset-allocation-diversification, fr: allocation-d-actifs-diversification }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-22
   related: [portfolio-rebalancing, what-is-an-etf, gold-vs-stocks, treasury-yields-and-the-yield-curve]
   instruments: [VTI, VT, BND, AGG, TLT, GLD, XLRE]
 

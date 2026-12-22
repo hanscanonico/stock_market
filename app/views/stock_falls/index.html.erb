@@ -1,0 +1,29 @@
+<% set_seo(title: t("stock_falls.seo.title"), description: t("stock_falls.seo.description"), canonical: stock_falls_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1 class="text-2xl font-bold"><%= t("stock_falls.title") %></h1>
+  <p class="mt-4"><%= t("stock_falls.intro") %></p>
+  <% if @page.any? %>
+    <p class="text-muted text-sm mt-1"><%= t("holding_periods.until", month: l(@page.last_month, format: "%B %Y")) %></p>
+    <p class="mt-4"><%= t("stock_falls.headline", count: @page.falls.size, **rise_counts(@page.rises)) %></p>
+    <%= render "falls", page: @page %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("stock_falls.correlation.title") %></h2>
+    <p class="mt-2"><%= t("stock_falls.correlation.scale") %></p>
+    <%= render "correlations", page: @page %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("stock_falls.reading.title") %></h2>
+    <% %w[months change currency funds].each do |note| %>
+      <p class="mt-2"><%= t("stock_falls.reading.#{note}") %></p>
+    <% end %>
+    <ul class="mt-4">
+      <% %w[asset-allocation-diversification gold-vs-stocks stock-market-crashes-history].each do |slug| %>
+        <li class="mt-1"><%= link_to_article slug %></li>
+      <% end %>
+      <li class="mt-1"><%= link_to t("bear_markets.title"), bear_markets_path %></li>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

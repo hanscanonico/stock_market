@@ -1,0 +1,35 @@
+fr:
+  stock_falls:
+    nav: "Quand la Bourse baisse"
+    seo:
+      title: "Qu'est-ce qui monte quand la Bourse baisse ? Or, bitcoin…"
+      description: "Chaque mois où les actions américaines ont perdu 5 % ou plus depuis 2004, ce qu'ont fait les obligations, l'or, l'euro, le bitcoin et le CAC 40, et leur corrélation."
+    llms_txt:
+      title: "Ce qui monte quand la Bourse baisse"
+      description: "Chaque mois depuis décembre 2004 où les actions américaines ont perdu 5 % ou plus, avec l'évolution des obligations d'État américaines longues, de l'or, de l'euro, du bitcoin et du CAC 40, et leur corrélation avec les actions américaines sur 3 à 20 ans."
+    title: "Qu'est-ce qui monte quand la Bourse baisse ?"
+    intro: "Chaque mois depuis décembre 2004 où les actions américaines ont perdu 5 % ou plus, et ce qu'ont fait cinq autres marchés ce mois-là."
+    headline:
+      one: "C'est arrivé une seule fois. En hausse ce mois-là : l'or, %{gold} ; les obligations d'État américaines longues, %{treasuries} ; le bitcoin, dont les cours commencent en 2014, %{bitcoin}."
+      other: "C'est arrivé %{count} fois. En hausse ces mois-là : l'or, %{gold} ; les obligations d'État américaines longues, %{treasuries} ; le bitcoin, dont les cours commencent en 2014, %{bitcoin}."
+    table: "Mois où les actions américaines ont perdu 5 % ou plus"
+    month: "Mois"
+    markets:
+      stocks: "Actions US"
+      treasuries: "Obligations US"
+      gold: "Or"
+      euro: "Euro"
+      bitcoin: "Bitcoin"
+      cac40: "CAC 40"
+    rose: "En hausse"
+    correlation:
+      title: "Suivent-ils les actions américaines ?"
+      scale: "La corrélation résume comment deux marchés ont bougé ensemble, mois après mois : 1 veut dire toujours dans le même sens, −1 toujours en sens inverse, et autour de 0 il n'y a pas de lien régulier."
+      table: "Corrélation des variations mensuelles avec les actions américaines"
+      with_stocks: "Avec les actions US"
+    reading:
+      title: "Bien lire ces tableaux"
+      months: "Chaque variation va de la dernière clôture d'un mois à la dernière clôture du mois suivant. Une baisse rattrapée avant la fin du mois n'apparaît pas."
+      change: "Ces liens changent. Les obligations d'État américaines longues ont monté la plupart de ces mois-là jusqu'en 2020, puis ont baissé avec les actions en 2022, quand les taux d'intérêt ont grimpé."
+      currency: "Tout est en dollars, sauf le CAC 40, en euros. La colonne « Euro » donne le prix d'un euro en dollars. Quand l'euro baisse, un placement en dollars perd moins, ou gagne plus, une fois converti en euros."
+      funds: "Les actions américaines, les obligations d'État américaines de 20 ans et plus et l'or sont mesurés par les fonds SPY, TLT et GLD, dividendes réinvestis. Le CAC 40 est sans dividendes. Un tiret signifie que les cours manquent : les nôtres commencent en septembre 2014 pour le bitcoin."
