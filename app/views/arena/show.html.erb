@@ -1,4 +1,4 @@
-<% set_seo(title: t("seo.alpha_arena.agent_title", name: @agent_page.title), description: t("seo.alpha_arena.description"), canonical: alpha_arena_agent_url(@agent_page.agent.slug), noindex: !@agent_page.agent.public?) %>
+<% set_seo(title: t("seo.alpha_arena.agent_title", name: @agent_page.title), description: arena_agent_description(@agent_page), canonical: alpha_arena_agent_url(@agent_page.agent.slug), noindex: !@agent_page.agent.public?) %>
 
 <div class="container mt-6">
   <div class="mb-4">
