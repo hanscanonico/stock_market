@@ -204,4 +204,33 @@ RSpec.describe "Alpha Arena — backtests" do
       expect(page).to have_no_field("config_momentum_5d_lookback")
     end
   end
+
+  describe "the rules in French, whose names are the longest", :js do
+    # Selenium reuses one browser across examples, so the viewport must not leak.
+    after { clear_emulated_width }
+
+    def lines_per_rule(selector)
+      page.evaluate_script(<<~JS)
+        [...document.querySelectorAll("#{selector}")].filter((rule) => rule.checkVisibility()).map((rule) =>
+          new Set([...rule.querySelectorAll("select, input")].filter((el) => el.checkVisibility())
+            .map((el) => Math.round(el.getBoundingClientRect().top))).size)
+      JS
+    end
+
+    it "keeps each rule on one line on a computer" do
+      emulate_width(1280)
+      visit new_arena_backtest_path(locale: :fr, template: "dip_in_uptrend")
+
+      expect(page).to have_select("config[buy][1][period]", selected: "14")
+      expect(lines_per_rule(".arena-rule")).to eq([1, 1, 1])
+    end
+
+    it "keeps the number beside its comparison on a phone" do
+      emulate_width(360)
+      visit new_arena_backtest_path(locale: :fr, template: "dip_in_uptrend")
+
+      expect(page).to have_select("config[buy][1][period]", selected: "14")
+      expect(lines_per_rule(".arena-rule-target").uniq).to eq([1])
+    end
+  end
 end

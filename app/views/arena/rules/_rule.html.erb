@@ -21,16 +21,18 @@
     <%= f.select :comparator, alert_comparator_options,
                  { selected: rule.comparator || "is_above" },
                  class: "form-select", "aria-label": t("alerts.form.comparator") %>
-    <%= f.select :compare_kind,
-                 [[t("alerts.form.fixed_value"), [[t("arena.rulebook.form.number"), ""]]]] +
-                 alert_indicator_options(Arena::Rule.configs, include_price: true),
-                 { selected: rule.compare_kind.to_s },
-                 class: "form-select", "aria-label": t("alerts.form.compare_indicator"),
-                 data: { action: "change->indicator-alert#compareKindChanged",
-                         indicator_alert_target: "compareKindSelect" } %>
-    <span data-indicator-alert-target="thresholdField" <%= "hidden" if rule.compare_kind.present? %>>
-      <%= f.number_field :threshold, step: "any", value: arena_threshold_value(rule), class: "form-input",
-                                     "aria-label": t("alerts.form.threshold_value"), placeholder: "30" %>
+    <span class="arena-rule-target">
+      <%= f.select :compare_kind,
+                   [[t("alerts.form.fixed_value"), [[t("arena.rulebook.form.number"), ""]]]] +
+                   alert_indicator_options(Arena::Rule.configs, include_price: true),
+                   { selected: rule.compare_kind.to_s },
+                   class: "form-select", "aria-label": t("alerts.form.compare_indicator"),
+                   data: { action: "change->indicator-alert#compareKindChanged",
+                           indicator_alert_target: "compareKindSelect" } %>
+      <span data-indicator-alert-target="thresholdField" <%= "hidden" if rule.compare_kind.present? %>>
+        <%= f.number_field :threshold, step: "any", value: arena_threshold_value(rule), class: "form-input",
+                                       "aria-label": t("alerts.form.threshold_value"), placeholder: "30" %>
+      </span>
     </span>
     <span data-indicator-alert-target="comparePeriodField" hidden>
       <%= f.select :compare_period, [rule.compare_period].compact, {}, class: "form-select", "aria-label": t("alerts.form.period"),
