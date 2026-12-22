@@ -27,7 +27,7 @@ module Investments
         total_shares: total_shares,
         average_price: average_price,
         final_price: final_price,
-        start_date: @start_date.to_date,
+        start_date: purchases.first.date,
         end_date: @end_date,
         frequency: @frequency,
         investment_count: investment_count,

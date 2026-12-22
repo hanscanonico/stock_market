@@ -148,6 +148,38 @@ RSpec.describe "Investment Simulations" do
         expect(page).to have_css(".simulation-period", text: period)
       end
     end
+
+    it "starts at the first purchase that had a price" do
+      visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, start_date: "2019-01-01",
+                                        end_date: "2020-08-03")
+
+      expect(page).to have_css(".simulation-period", text: "From April 2020 to August 2020", count: 1)
+    end
+
+    context "with a comparison" do
+      let(:periods) { page.all(".simulation-period").map(&:text) }
+
+      def compare_with(other)
+        visit investment_simulations_path(asset_symbol: stock.symbol, comparison_asset_symbol: other.symbol, amount: 100,
+                                          start_date: "2020-04-01", end_date: "2020-08-03")
+      end
+
+      it "gives the other asset its own period if it has prices from later on" do
+        later = create(:stock)
+        create(:stock_value, asset: later, date: Date.new(2020, 6, 1), close: 50.0)
+        compare_with(later)
+
+        expect(periods).to eq(["From April 2020 to August 2020", "From June 2020 to August 2020"])
+      end
+
+      it "gives one period for two assets bought from the same day" do
+        other = create(:stock)
+        create(:stock_value, asset: other, date: Date.new(2020, 4, 1), close: 50.0)
+        compare_with(other)
+
+        expect(periods).to eq(["From April 2020 to August 2020"])
+      end
+    end
   end
 
   describe "the frequency of a run" do

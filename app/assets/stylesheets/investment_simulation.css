@@ -290,6 +290,10 @@
   font-weight: var(--font-weight-semibold);
 }
 
+.comparison-section .simulation-period {
+  margin-bottom: var(--space-5);
+}
+
 .comparison-difference {
   margin-top: var(--space-6);
   padding: var(--space-5);
