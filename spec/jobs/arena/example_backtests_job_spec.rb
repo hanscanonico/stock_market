@@ -12,8 +12,9 @@ RSpec.describe Arena::ExampleBacktestsJob do
     described_class.perform_now
 
     queued = enqueued_jobs.select { |job| job["job_class"] == "Arena::ExampleBacktestJob" }
-    expect(queued.map { |job| [job["queue_name"], job["arguments"]] })
-      .to contain_exactly(["backtests", ["dip_in_uptrend"]], ["backtests", ["breakout"]], ["backtests", ["crypto_trend"]])
+    expect(queued.flat_map { |job| job["arguments"] })
+      .to match_array(Arena::RuleTemplate.all.map(&:key) - ["golden_cross"])
+    expect(queued.pluck("queue_name")).to all(eq("backtests"))
   end
 
   it "shares the users' limit of one replay at a time" do

@@ -123,7 +123,9 @@ RSpec.describe "Arena::Backtests" do
     end
 
     context "with the form as a browser sends it" do
-      before { create_list(:stock, 10).each { |asset| seed_asset_values(asset, dates) } }
+      before do
+        [*create_list(:stock, 10), *create_list(:etf, 5)].each { |asset| seed_asset_values(asset, dates) }
+      end
 
       def submitted(form)
         fields = form.css("input[name], select[name]").reject do |field|

@@ -986,6 +986,15 @@ fr:
       crypto_trend:
         name: "Tendance crypto"
         pitch: "Des cryptos qui montent et accélèrent. Du cash le reste du temps."
+      rsi_30_70:
+        name: "RSI de 30 à 70"
+        pitch: "Des actions survendues, au RSI sous 30, vendues une fois surachetées, au-dessus de 70."
+      macd_crossover:
+        name: "Croisement du MACD"
+        pitch: "Des actions dont la ligne MACD passe au-dessus de sa ligne de signal, vendues quand elle repasse dessous."
+      200_day_average:
+        name: "Moyenne à 200 jours"
+        pitch: "Des fonds cotés au-dessus de leur moyenne à 200 jours, vendus quand ils passent dessous."
     strategies:
       custom_rules: "Applique les règles d'achat et de vente de son propriétaire."
       oversold_rsi: "Achète les actifs les plus survendus, en pariant sur un rebond après une forte baisse."

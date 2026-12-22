@@ -10,7 +10,8 @@ RSpec.describe "Alpha Arena — tested strategies" do
                              trades: [{ executed_on: "2025-03-03", symbol: "AAPL", side: "buy", shares: "10",
                                         price: "100", cash_delta: "-1000", fee: "1" }])
     end
-    create(:arena_backtest, :example, example_key: "breakout", final_value: 98_000, total_return_pct: -2)
+    create(:arena_backtest, :example, example_key: "breakout", final_value: 98_000, total_return_pct: -2,
+                                      even_split: [["2025-03-03", 100_000.0], ["2025-04-30", 104_000.0]])
   end
 
   it "compares the strategies, then opens one with its rules and its trades", :aggregate_failures do
@@ -18,7 +19,8 @@ RSpec.describe "Alpha Arena — tested strategies" do
     click_link "Do popular trading strategies beat the market?"
 
     expect(page).to have_text("Only 1 of 2 beat simply holding.")
-    expect(all("tbody tr").map(&:text)).to match([/Golden cross.*\$112,000 \$105,000/m, /Breakout.*\$98,000 \$105,000/m])
+    expect(all("tbody tr").map(&:text)).to match([/Golden cross.*\$112,000 \$105,000\s+SPY\s+—/m,
+                                                  /Breakout.*\$98,000 \$105,000\s+SPY\s+\$104,000/m])
 
     click_link "Golden cross"
     expect(page).to have_css("h1", text: "Golden cross: the strategy, tested")
@@ -40,6 +42,11 @@ RSpec.describe "Alpha Arena — tested strategies" do
   end
 
   it "is linked from the guide that explains the strategy" do
+    create(:arena_backtest, :example, example_key: "crypto_trend")
+    create(:arena_backtest, :example, example_key: "macd_crossover")
+    visit article_path(Article.find("macd-indicator").slug)
+    expect(page).to have_link("Crypto trend: the strategy, tested").and have_link("MACD crossover: the strategy, tested")
+
     visit article_path(Article.find("golden-cross-death-cross").slug(:fr), locale: :fr)
 
     click_link "Croix dorée : la stratégie à l'épreuve"
@@ -56,6 +63,6 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_css("meta[name=robots][content*=noindex]", visible: :all)
 
     visit new_arena_backtest_path
-    expect(page).to have_css(".arena-template", count: 4).and have_no_link("See the full result")
+    expect(page).to have_css(".arena-template", count: Arena::RuleTemplate.all.size).and have_no_link("See the full result")
   end
 end

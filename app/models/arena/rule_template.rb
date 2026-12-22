@@ -17,7 +17,7 @@ module Arena
     end
 
     def self.explained_by(article)
-      all.find { |template| template.guide == article.id }
+      all.select { |template| template.guide == article.id }
     end
 
     def name = I18n.t("arena.rule_templates.#{key}.name")
