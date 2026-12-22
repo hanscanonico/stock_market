@@ -10,7 +10,7 @@ fr:
         other: "%{count} sur %{total} ont fait mieux que simplement conserver."
       all_won: "Les %{total} ont fait mieux que simplement conserver."
       none_yet: "Les premiers résultats arrivent bientôt."
-      note: "Les stratégies sur actions sont comparées au S&P 500, détenu via le fonds SPY, et la stratégie crypto au Bitcoin. Les résultats sont renouvelés chaque semaine."
+      note: "Les stratégies sur actions et sur fonds sont comparées au S&P 500, détenu via le fonds SPY, et la stratégie crypto au Bitcoin. « Parts égales » répartit la mise sur tous les actifs que la stratégie pouvait acheter, de nouveau chaque année. Les résultats sont renouvelés chaque semaine."
       title: "%{name} : la stratégie à l'épreuve"
       back: "← Toutes les stratégies testées"
       all: "Toutes les stratégies testées"
@@ -20,10 +20,11 @@ fr:
       rules: "Les règles suivies"
       more: "À lire ensuite"
       guide: "Le guide qui l'explique :"
-      in_article: "La stratégie, testée sur de vrais prix"
+      in_article: "Testées sur de vrais prix"
       table:
         strategy: "Stratégie"
         held: "Conserver donnait"
+        even_split: "Parts égales"
         since: "Depuis"
       offer:
         heading: "D'autres règles feraient-elles mieux ?"
@@ -31,5 +32,5 @@ fr:
         button: "Modifier ses règles"
       seo:
         title: "Stratégies de trading face au marché : les tests"
-        description: "Croix dorée, achat des replis, cassure et tendance crypto, testées sur une dizaine d'années de prix quotidiens réels, frais compris, face à la simple conservation."
+        description: "Croix dorée, RSI, MACD, moyenne à 200 jours : des stratégies connues testées sur jusqu'à dix ans de prix réels, frais compris, face à la simple conservation."
         example_title: "%{name} : backtest de la stratégie, %{from}-%{to}"

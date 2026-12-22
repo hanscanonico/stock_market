@@ -806,6 +806,15 @@ en:
       crypto_trend:
         name: "Crypto trend"
         pitch: "Coins that are rising and gaining speed. Cash the rest of the time."
+      rsi_30_70:
+        name: "RSI 30 to 70"
+        pitch: "Oversold stocks, with an RSI under 30, sold once they are overbought, over 70."
+      macd_crossover:
+        name: "MACD crossover"
+        pitch: "Stocks whose MACD line crosses above its signal line, sold once it falls back below."
+      200_day_average:
+        name: "200-day average"
+        pitch: "Funds priced above their 200-day average, sold once they fall below it."
     strategies:
       custom_rules: "Trades its owner's own buy and sell rules."
       oversold_rsi: "Buys the most oversold assets, betting that sharp drops reverse."

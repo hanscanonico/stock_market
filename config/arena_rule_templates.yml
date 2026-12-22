@@ -69,3 +69,52 @@ crypto_trend:
     compare_kind: macd
     compare_period: 26
     compare_output: signal
+rsi_30_70:
+  guide: rsi-indicator
+  category: stock
+  rank_by: weakest
+  top_n: 5
+  buy:
+  - indicator_kind: rsi
+    period: 14
+    output: value
+    comparator: is_below
+    threshold: 30
+  sell:
+  - indicator_kind: rsi
+    period: 14
+    output: value
+    comparator: is_above
+    threshold: 70
+macd_crossover:
+  guide: macd-indicator
+  category: stock
+  rank_by: strongest
+  top_n: 10
+  buy:
+  - indicator_kind: macd
+    period: 26
+    output: macd
+    comparator: crosses_above
+    compare_kind: macd
+    compare_period: 26
+    compare_output: signal
+  sell:
+  - indicator_kind: macd
+    period: 26
+    output: macd
+    comparator: is_below
+    compare_kind: macd
+    compare_period: 26
+    compare_output: signal
+200_day_average:
+  guide: moving-averages-sma-vs-ema
+  category: etf
+  rank_by: strongest
+  top_n: 5
+  buy:
+  - indicator_kind: price
+    comparator: is_above
+    compare_kind: sma
+    compare_period: 200
+    compare_output: value

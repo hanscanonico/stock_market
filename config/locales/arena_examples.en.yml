@@ -10,7 +10,7 @@ en:
         other: "%{count} of %{total} beat simply holding."
       all_won: "All %{total} beat simply holding."
       none_yet: "The first results are coming soon."
-      note: "Stock strategies are compared with the S&P 500, held through the SPY fund, and the crypto strategy with Bitcoin. Results are renewed every week."
+      note: "Stock and fund strategies are compared with the S&P 500, held through the SPY fund, and the crypto strategy with Bitcoin. \"Equal split\" spreads the stake over every asset the strategy could buy, again each year. Results are renewed every week."
       title: "%{name}: the strategy, tested"
       back: "← All tested strategies"
       all: "All tested strategies"
@@ -20,10 +20,11 @@ en:
       rules: "The rules it followed"
       more: "Read next"
       guide: "The guide behind it:"
-      in_article: "The strategy, tested on real prices"
+      in_article: "Tested on real prices"
       table:
         strategy: "Strategy"
         held: "Holding gave"
+        even_split: "Equal split"
         since: "Since"
       offer:
         heading: "Would other rules do better?"
@@ -31,5 +32,5 @@ en:
         button: "Change its rules"
       seo:
         title: "Do Trading Strategies Beat the Market? Backtests"
-        description: "Golden cross, buy the dip, breakout and crypto trend, each tested on about ten years of real daily prices with trading costs, next to simply holding."
+        description: "Golden cross, RSI, MACD, 200-day average, buy the dip and more, each tested on up to ten years of real daily prices with trading costs, next to simply holding."
         example_title: "%{name} strategy backtest, %{from}-%{to}"

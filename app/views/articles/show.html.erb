@@ -46,13 +46,15 @@
       <%= body.to_html %>
     </div>
 
-    <% if @page.tested_strategy %>
+    <% if @page.tested_strategies.any? %>
       <section class="article-instruments" aria-labelledby="article-tested-title">
         <h2 id="article-tested-title" class="article-aside-title"><%= t("arena.examples.in_article") %></h2>
-        <p>
-          <%= arena_example_line(@page.tested_strategy) %>
-          <%= link_to t("arena.examples.title", name: @page.tested_strategy.template.name), arena_example_path(@page.tested_strategy.template.slug) %>
-        </p>
+        <% @page.tested_strategies.each do |example| %>
+          <p>
+            <%= link_to t("arena.examples.title", name: example.template.name), arena_example_path(example.template.slug) %>.
+            <%= arena_example_line(example) %>
+          </p>
+        <% end %>
       </section>
     <% end %>
 

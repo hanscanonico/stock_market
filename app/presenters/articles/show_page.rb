@@ -35,11 +35,8 @@ module Articles
       @instruments ||= Asset.in_symbol_order(article.instrument_symbols)
     end
 
-    # The result of the ready-made strategy this guide explains, once there is one.
-    def tested_strategy
-      return @tested_strategy if defined?(@tested_strategy)
-
-      @tested_strategy = Arena::RuleTemplate.explained_by(article)&.example
+    def tested_strategies
+      @tested_strategies ||= Arena::RuleTemplate.explained_by(article).filter_map(&:example)
     end
 
     def article_schema
