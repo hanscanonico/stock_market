@@ -23,7 +23,7 @@ module PriceSources
       @path = path
     end
 
-    def name_for(_symbol)
+    def name
       "csv"
     end
 

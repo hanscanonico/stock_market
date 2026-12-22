@@ -3,17 +3,13 @@
 module PriceSources
   # Mirrors Yahoo: an unknown symbol is no data, and only rows on or after `since` come back.
   class InMemory
-    attr_reader :requests
+    attr_reader :name, :requests
 
     def initialize(name: "in_memory")
       @name = name
       @rows = {}
       @errors = {}
       @requests = []
-    end
-
-    def name_for(_symbol)
-      @name
     end
 
     def add_rows(symbol, rows)
