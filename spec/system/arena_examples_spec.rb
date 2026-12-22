@@ -69,6 +69,27 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_link("See the full result", href: "/alpha-arena/examples/golden-cross/btc-usd")
   end
 
+  it "turns the rules on one asset into an alert", :js do
+    example = create(:arena_backtest, :example, example_key: "200_day_average", example_symbol: "SPY")
+    user = create(:user)
+    login_as(user, scope: :user)
+    accept_cookie_consent
+    visit arena_example_path(**example.example.path_params)
+    click_link "Price (close) crosses above SMA (200)"
+
+    expect(page).to have_text("Filled in for you: Price (close) crosses above SMA (200).")
+    expect(find("select[name='indicator_alert[asset_id]']").value).to eq(Asset.find_by(symbol: "SPY").id.to_s)
+    click_button "Save"
+
+    expect(page).to have_current_path(indicator_alerts_path)
+    expect(page).to have_text("Price (close) crosses above SMA (200)")
+    expect(user.indicator_alerts.first).to have_attributes(indicator_kind: "sma", period: 200, comparator: "crosses_below",
+                                                           compare_kind: "price")
+
+    visit arena_example_path(**example.example.path_params)
+    expect(page).to have_link("Price (close) crosses above SMA (200) Pro", href: new_subscription_path)
+  end
+
   it "is linked from the guide that explains the strategy" do
     create(:arena_backtest, :example, example_key: "crypto_trend")
     create(:arena_backtest, :example, example_key: "macd_crossover")

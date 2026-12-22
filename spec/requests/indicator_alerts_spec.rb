@@ -47,6 +47,52 @@ RSpec.describe "IndicatorAlerts" do
     end
   end
 
+  describe "GET /indicator_alerts/new as a visitor" do
+    let(:asset) { create(:stock) }
+    let(:condition) { { indicator_kind: "rsi", period: "14", output: "value", comparator: "crosses_below", threshold: "30.0" } }
+
+    it "asks to sign up, then opens the alert it was about to create", :aggregate_failures do
+      get new_indicator_alert_path(asset_id: asset.id, **condition, repeat: "0", user_id: "1")
+      expect(response).to redirect_to(new_user_registration_path)
+      expect(flash[:notice]).to include("It will be waiting for you.")
+
+      post user_session_path, params: { user: { email: user.email, password: user.password } }
+      expect(response).to redirect_to(new_indicator_alert_path(asset_id: asset.id, **condition))
+    end
+
+    it "opens an empty form after an address too long for the session" do
+      get new_indicator_alert_path(**condition, threshold: "9" * 4500)
+      expect(flash[:notice]).to eq(I18n.t("gates.alerts_signup"))
+
+      post user_session_path, params: { user: { email: user.email, password: user.password } }
+      expect(response).to redirect_to(new_indicator_alert_path)
+    end
+
+    it "asks to sign up for an empty form too" do
+      get new_indicator_alert_path
+
+      expect(response).to redirect_to(new_user_registration_path)
+      expect(flash[:notice]).to eq(I18n.t("gates.alerts_signup"))
+    end
+  end
+
+  describe "GET /indicator_alerts/new with a condition in the address" do
+    let(:condition) { { indicator_kind: "rsi", period: "14", output: "value", comparator: "crosses_below", threshold: "30" } }
+
+    before { sign_in user }
+
+    it "says it in words only if it could be saved", :aggregate_failures do
+      get new_indicator_alert_path(condition)
+      expect(response.body).to include("Filled in for you: RSI (14) crosses below 30.")
+
+      [{ comparator: "bogus" }, { indicator_kind: "foo" }, { period: "13" }, { threshold: "1e400" }, { threshold: "" }].each do |wrong|
+        get new_indicator_alert_path(condition.merge(wrong))
+        expect(response).to have_http_status(:ok)
+        expect(response.body).not_to include("Filled in for you")
+      end
+    end
+  end
+
   describe "POST /indicator_alerts with an invalid alert" do
     let(:invalid_params) do
       { indicator_alert: { asset_id: create(:stock).id, indicator_kind: "rsi", period: 14, output: "value",

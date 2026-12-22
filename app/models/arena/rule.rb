@@ -5,8 +5,6 @@ module Arena
   # on the right; #displayed reads it back the way it was written.
   class Rule < ScreenerCriteria
     FIELDS = %w[indicator_kind period output comparator threshold compare_kind compare_period compare_output].freeze
-    MIRRORED = { "is_above" => "is_below", "is_below" => "is_above",
-                 "crosses_above" => "crosses_below", "crosses_below" => "crosses_above" }.freeze
 
     validate :indicators_settle
     validate :threshold_is_finite
@@ -20,7 +18,7 @@ module Arena
 
     def self.swap(fields)
       { "indicator_kind" => fields["compare_kind"], "period" => fields["compare_period"],
-        "output" => fields["compare_output"], "comparator" => MIRRORED[fields["comparator"]],
+        "output" => fields["compare_output"], "comparator" => Indicators::Comparator.mirrored(fields["comparator"]),
         "compare_kind" => fields["indicator_kind"], "compare_period" => fields["period"],
         "compare_output" => fields["output"] }.compact
     end
@@ -37,6 +35,16 @@ module Arena
     def to_config
       validate # fills in the output of a single-output indicator
       attributes.slice(*FIELDS).merge("threshold" => finite_threshold || threshold_before_type_cast).compact
+    end
+
+    # The condition of an alert for the close where this rule starts to hold, or stops.
+    def alert_when(starts:)
+      side = starts ? comparator : Indicators::Comparator.mirrored(comparator)
+      to_config.merge("comparator" => Indicators::Comparator.crossing(side))
+    end
+
+    def excludes?(other)
+      RuleSide.of(to_config).excludes?(RuleSide.of(other.to_config))
     end
 
     def finite_threshold

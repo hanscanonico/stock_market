@@ -1158,6 +1158,7 @@ en:
     upgrade_link: "Upgrade to Pro"
     signup_link: "Sign up for free"
     alerts_signup: "Create a free account to set up indicator alerts."
+    alert_waiting: "Create a free account to save this alert. It will be waiting for you."
     screener_signup: "Create a free account to use the Asset Screener."
     screener_limit: "You've used your %{limit} free scans for today."
     saved_screener_limit: "You've saved your free screen."
@@ -1301,6 +1302,7 @@ en:
       empty: "No alerts yet. Browse an asset and add your first alert."
     new:
       title: "New Alert"
+      filled_in: "Filled in for you: %{condition}. Check the asset, then save."
     form:
       asset: "Asset"
       asset_placeholder: "Asset ID"
@@ -1323,6 +1325,7 @@ en:
       save: "Save Alert"
       no_asset_selected: "No asset selected. Browse an asset first and click \"Add Alert\"."
       choose_asset: "Choose an asset"
+    measure: "%{name}: %{value}"
     comparators:
       crosses_above: "crosses above"
       crosses_below: "crosses below"
@@ -1394,7 +1397,6 @@ en:
       col_asset: "Asset"
       col_condition: "Condition"
       col_value: "Value"
-      value_label: "Value:"
       manage_link: "Manage alerts"
 
   saved_screener_mailer:
@@ -1408,7 +1410,6 @@ en:
         one: "%{count} new match on “%{name}”"
         other: "%{count} new matches on “%{name}”"
       col_asset: "Asset"
-      col_value: "Value"
       manage_link: "Manage saved screens"
 
   activemodel:

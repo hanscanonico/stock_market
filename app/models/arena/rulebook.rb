@@ -59,12 +59,25 @@ module Arena
       rules.flat_map(&:indicator_specs).map { |spec| Indicators::ConditionEvaluationService.window_for(spec) }.max || 0
     end
 
+    # The alerts that fire on every trade it makes: { buy: ..., sell: ... }. Empty with several buy rules, or an exit
+    # that can hold along with the entry: it would then trade on days no condition starts to hold.
+    def alerts
+      return {} unless buy.one? && sell.all? { |rule| starts_apart?(rule, buy.first) }
+
+      exits = sell.one? ? sell.first.alert_when(starts: true) : (buy.first.alert_when(starts: false) if sell.empty?)
+      { buy: buy.first.alert_when(starts: true), sell: exits }.compact
+    end
+
     def to_config
       { "category" => category, "symbols" => symbols.presence, "rank_by" => rank_by, "buy" => buy.map(&:to_config),
         "sell" => sell.map(&:to_config) }.compact
     end
 
     private
+
+    def starts_apart?(exit, entry)
+      exit.excludes?(entry) || (exit.crosses? && entry.crosses?)
+    end
 
     def buys_something
       errors.add(:base, :no_buy_rule) if buy.empty?

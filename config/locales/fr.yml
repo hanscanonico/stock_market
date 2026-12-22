@@ -812,6 +812,7 @@ fr:
     arena_backtest_limit: "Vous avez utilisé vos backtests gratuits des dernières 24 heures. Pro vous en donne %{count} par jour."
     arena_trade_emails: "L'email envoyé à chaque transaction d'un agent est une fonctionnalité Pro."
     alerts_signup: "Créez un compte gratuit pour configurer des alertes sur indicateurs."
+    alert_waiting: "Créez un compte gratuit pour enregistrer cette alerte. Elle vous attendra."
     screener_signup: "Créez un compte gratuit pour utiliser le Screener d'actifs."
     screener_limit: "Vous avez utilisé vos %{limit} scans gratuits pour aujourd'hui."
     saved_screener_limit: "Vous avez sauvegardé votre screen gratuit."
@@ -1345,6 +1346,7 @@ fr:
       empty: "Aucune alerte. Parcourez un actif pour créer votre première alerte."
     new:
       title: "Nouvelle alerte"
+      filled_in: "Déjà rempli pour vous : %{condition}. Vérifiez l'actif, puis enregistrez."
     form:
       asset: "Actif"
       asset_placeholder: "ID de l'actif"
@@ -1367,6 +1369,7 @@ fr:
       save: "Enregistrer l'alerte"
       no_asset_selected: "Aucun actif sélectionné. Parcourez un actif et cliquez sur \"Ajouter une alerte\"."
       choose_asset: "Choisir un actif"
+    measure: "%{name} : %{value}"
     comparators:
       crosses_above: "croise à la hausse"
       crosses_below: "croise à la baisse"
@@ -1438,7 +1441,6 @@ fr:
       col_asset: "Actif"
       col_condition: "Condition"
       col_value: "Valeur"
-      value_label: "Valeur :"
       manage_link: "Gérer les alertes"
 
   saved_screener_mailer:
@@ -1452,7 +1454,6 @@ fr:
         one: "%{count} nouveau résultat sur « %{name} »"
         other: "%{count} nouveaux résultats sur « %{name} »"
       col_asset: "Actif"
-      col_value: "Valeur"
       manage_link: "Gérer les screens sauvegardés"
 
   cookie_consent:

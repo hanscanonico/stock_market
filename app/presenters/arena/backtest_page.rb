@@ -29,6 +29,14 @@ module Arena
              :rounds_count, :best_round_pct, :worst_round_pct, :fees_paid, :strategy_label, :frictionless?,
              :benchmark_symbol, :benchmark_return_pct, :settings, :rulebook, :continuous?, to: :@backtest
 
+    # { buy: params, sell: params } for the alert form, on a test of one asset.
+    def alerts
+      return {} unless status_succeeded? && rulebook&.symbols&.one?
+
+      asset_id = Asset.where(symbol: rulebook.symbols).pick(:id)
+      asset_id ? rulebook.alerts.transform_values { |condition| condition.merge("asset_id" => asset_id) } : {}
+    end
+
     def owner?
       @viewer.present? && @viewer.id == @backtest.user_id
     end

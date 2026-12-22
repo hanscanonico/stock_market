@@ -33,8 +33,8 @@ RSpec.describe IndicatorAlertMailer do
       expect(html).to include("RSI")
     end
 
-    it "includes the triggered value" do
-      expect(html).to include("72.4")
+    it "names the triggered value" do
+      expect(html).to include("RSI (14): 72.4")
     end
   end
 

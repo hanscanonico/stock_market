@@ -1,7 +1,10 @@
 # frozen_string_literal: true
 
 class IndicatorAlertsController < ApplicationController
-  before_action :authenticate_user!, except: %i[index]
+  MAX_RETURN_PATH = 1500 # as in Arena::BacktestsController
+
+  before_action :authenticate_user!, except: %i[index new]
+  before_action :ask_to_sign_up, only: :new, unless: :user_signed_in?
   before_action :set_alert, only: %i[destroy toggle]
 
   def index
@@ -16,7 +19,7 @@ class IndicatorAlertsController < ApplicationController
   end
 
   def new
-    @indicator_alert = IndicatorAlert.new(asset_id: params[:asset_id])
+    @indicator_alert = IndicatorAlert.new(prefilled_params)
     @alertable_configs = alertable_configs
   end
 
@@ -60,6 +63,20 @@ class IndicatorAlertsController < ApplicationController
   end
 
   private
+
+  # The alert a visitor was about to create is still filled in after signing up or in.
+  def ask_to_sign_up
+    filled_in = new_indicator_alert_path(prefilled_params)
+    kept = filled_in.size <= MAX_RETURN_PATH
+    store_location_for(:user, kept ? filled_in : new_indicator_alert_path)
+    notice = kept && prefilled_params.key?(:indicator_kind) ? "gates.alert_waiting" : "gates.alerts_signup"
+    redirect_to new_user_registration_path, notice: t(notice)
+  end
+
+  def prefilled_params
+    params.permit(:asset_id, :indicator_kind, :period, :output, :comparator, :threshold,
+                  :compare_kind, :compare_period, :compare_output)
+  end
 
   def set_alert
     @indicator_alert = current_user.indicator_alerts.find(params.expect(:id))

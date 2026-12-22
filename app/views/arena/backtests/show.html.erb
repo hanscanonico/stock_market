@@ -51,6 +51,7 @@
     </div>
   <% else %>
     <%= render "arena/backtests/results", page: @page %>
+    <%= render "arena/backtests/alerts", alerts: @page.alerts if @page.alerts.any? %>
   <% end %>
 
   <%= render "arena/offer" unless @page.owner? %>

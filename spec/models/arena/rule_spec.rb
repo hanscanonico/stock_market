@@ -35,6 +35,15 @@ RSpec.describe Arena::Rule do
     end
   end
 
+  it "becomes the alert of the day it starts to hold, or stops", :aggregate_failures do
+    rule = described_class.build(price_above_average)
+    crossing = described_class.build(price_above_average.merge("comparator" => "crosses_above"))
+
+    expect(rule.alert_when(starts: true)).to include("indicator_kind" => "sma", "comparator" => "crosses_below", "compare_kind" => "price")
+    expect(rule.alert_when(starts: false)).to include("comparator" => "crosses_above")
+    expect(crossing.alert_when(starts: true)).to eq(rule.alert_when(starts: true))
+  end
+
   it "refuses an indicator that depends on the whole history" do
     rule = described_class.build("indicator_kind" => "obv", "output" => "value", "comparator" => "is_above",
                                  "threshold" => 0)

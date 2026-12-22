@@ -97,7 +97,7 @@ module ArenaHelper
 
   def arena_rule_list(rules, word)
     joiner = " #{t("arena.rulebook.#{word}")} "
-    rules.map { |rule| alert_condition_summary(rule.displayed) }.join(joiner)
+    rules.map { |rule| alert_condition_summary(rule) }.join(joiner)
   end
 
   def arena_signed(value)

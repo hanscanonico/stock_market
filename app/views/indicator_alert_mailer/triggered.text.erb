@@ -4,7 +4,7 @@
 
 <% @triggered_alerts.each do |entry| %>
 <% alert = entry[:alert] %>
-- <%= alert.asset.symbol %> (<%= alert.asset.processed_name %>): <%= alert_condition_summary(alert) %> — <%= t("indicator_alert_mailer.triggered.value_label") %> <%= entry[:value]&.round(4) %>
+- <%= alert.asset.symbol %> (<%= alert.asset.processed_name %>): <%= alert_condition_summary(alert) %> — <%= alert_measure(alert, entry[:value]) %>
 <% end %>
 
 <%= t("indicator_alert_mailer.triggered.manage_link") %>: <%= indicator_alerts_url %>

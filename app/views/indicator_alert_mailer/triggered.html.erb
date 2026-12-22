@@ -15,7 +15,7 @@
       <tr>
         <td style="padding: 8px; border-bottom: 1px solid #eee;"><%= alert.asset.symbol %> — <%= alert.asset.processed_name %></td>
         <td style="padding: 8px; border-bottom: 1px solid #eee;"><%= alert_condition_summary(alert) %></td>
-        <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: right;"><%= entry[:value]&.round(4) %></td>
+        <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: right;"><%= alert_measure(alert, entry[:value]) %></td>
       </tr>
     <% end %>
   </tbody>

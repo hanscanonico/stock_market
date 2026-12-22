@@ -58,6 +58,30 @@ RSpec.describe Arena::Rulebook do
     end
   end
 
+  describe "#alerts" do
+    let(:overbought) { oversold.merge("comparator" => "is_above", "threshold" => 70) }
+
+    def alerts_of(fields) = described_class.build(fields).alerts.transform_values { |alert| alert.values_at("comparator", "threshold") }
+
+    it "follows its one buy rule and its exit", :aggregate_failures do
+      expect(alerts_of("buy" => [oversold], "sell" => [overbought]))
+        .to eq(buy: ["crosses_below", 35.0], sell: ["crosses_above", 70.0])
+      expect(alerts_of("buy" => [oversold])).to eq(buy: ["crosses_below", 35.0], sell: ["crosses_above", 35.0])
+    end
+
+    it "has none for an exit that can hold along with the entry" do
+      uptrend = { "indicator_kind" => "price", "comparator" => "is_above", "compare_kind" => "sma", "compare_period" => 200,
+                  "compare_output" => "value" }
+
+      expect(described_class.build("buy" => [uptrend], "sell" => [overbought]).alerts).to be_empty
+    end
+
+    it "leaves out what one condition can't tell", :aggregate_failures do
+      expect(alerts_of("buy" => [oversold, overbought])).to be_empty
+      expect(alerts_of("buy" => [oversold], "sell" => [overbought, recovered]).keys).to eq([:buy])
+    end
+  end
+
   it "names the rule that is wrong" do
     expect(errors_for("buy" => [oversold, oversold.merge("period" => "13")])).to eq(["Buy rule 2: Period is invalid."])
   end

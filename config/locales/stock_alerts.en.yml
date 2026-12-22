@@ -24,6 +24,7 @@ en:
       other: "%{count} stocks met it:"
     more: "and %{count} more"
     guide: "How to read it"
+    set: "Set this alert on an asset you follow"
     examples:
       rsi_oversold:
         title: "RSI falls below 30"
@@ -36,7 +37,7 @@ en:
         meaning: "Short-term momentum is improving. It happens often, so expect more emails from this one."
       above_upper_band:
         title: "The price closes above the upper Bollinger Band"
-        meaning: "The close is unusually high for the last 20 days. In an alert, it is written as the band crossing below the price."
+        meaning: "The close is unusually high for the last 20 days. On the alert form, that is the band crossing below the price."
     email_title: "What the email says"
     how_title: "How alerts work"
     how:
