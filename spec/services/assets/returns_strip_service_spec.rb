@@ -90,6 +90,113 @@ RSpec.describe Assets::ReturnsStripService do
       end
     end
 
+    context "with an asset that stopped trading" do
+      before do
+        { today - 100 => 80.0, today - 60 => 100.0, today - 20 => 120.0 }.each do |date, close|
+          create(:stock_value, asset: asset, date: date, close: close, open: close, high: close, low: close)
+        end
+      end
+
+      it "marks a window starting on the last bar unavailable" do
+        week = described_class.call(asset: asset, today: today).find { |c| c[:label] == "1W" }
+        expect(week).to include(available: false, value: nil)
+      end
+
+      it "keeps the windows starting before the last bar" do
+        cells = described_class.call(asset: asset, today: today).index_by { |c| c[:label] }
+        expect(cells["1M"]).to include(available: true, value: be_within(0.001).of(20.0))
+        expect(cells["3M"]).to include(available: true, value: be_within(0.001).of(50.0))
+      end
+
+      context "with a converted currency" do
+        let(:fx_pair) { create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD") }
+
+        before { seed_asset_values(fx_pair, ((today - 120)..today).to_a) }
+
+        it "marks a window starting on the last converted bar unavailable" do
+          cells = described_class.call(asset: asset, source_currency: "USD", target_currency: "EUR", today: today)
+                                 .index_by { |c| c[:label] }
+          expect(cells["1W"]).to include(available: false)
+          expect(cells["1M"]).to include(available: true)
+        end
+      end
+    end
+
+    context "with a bar exactly on a window's start" do
+      def week_return(closes)
+        seed_asset_values(asset, closes.keys) { |date, _i| { close: closes.fetch(date) } }
+        described_class.call(asset: asset, today: today).find { |c| c[:label] == "1W" }
+      end
+
+      it "measures from that bar to a later one" do
+        expect(week_return(today - 10 => 100.0, today - 7 => 120.0, today - 1 => 150.0))
+          .to include(available: true, value: be_within(0.001).of(25.0))
+      end
+
+      it "marks the window unavailable with no later bar" do
+        expect(week_return(today - 10 => 100.0, today - 7 => 120.0)).to include(available: false, value: nil)
+      end
+    end
+
+    context "with a flat price between two bars" do
+      before do
+        create(:stock_value, asset: asset, date: today - 10, close: 100, open: 100, high: 100, low: 100)
+        create(:stock_value, asset: asset, date: today - 1, close: 100, open: 100, high: 100, low: 100)
+      end
+
+      it "reports a real 0% return" do
+        week = described_class.call(asset: asset, today: today).find { |c| c[:label] == "1W" }
+        expect(week).to include(available: true, value: 0.0)
+      end
+    end
+
+    context "with FX rates that end before the asset's last bar" do
+      let(:fx_pair) { create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD") }
+
+      before do
+        seed_asset_values(asset, ((today - 60)..today).to_a) { |_date, i| { close: 100.0 + i } }
+        seed_asset_values(fx_pair, ((today - 60)..(today - 30)).to_a)
+      end
+
+      it "marks windows starting on the last converted bar unavailable" do
+        cells = described_class.call(asset: asset, source_currency: "USD", target_currency: "EUR", today: today)
+                               .index_by { |c| c[:label] }
+        expect(cells["1W"]).to include(available: false)
+        expect(cells["1M"]).to include(available: true)
+      end
+    end
+
+    context "with a trading day before the year's first bar" do
+      let(:today) { Date.new(2026, 1, 2) }
+
+      before do
+        seed_asset_values(asset, (Date.new(2025, 12, 1)..Date.new(2025, 12, 31)).reject { |d| d.saturday? || d.sunday? }) do |_date, i|
+          { close: 100.0 + i }
+        end
+      end
+
+      it "marks YTD unavailable and keeps 1W" do
+        cells = described_class.call(asset: asset, today: today).index_by { |c| c[:label] }
+        expect(cells["YTD"]).to include(available: false)
+        expect(cells["1W"]).to include(available: true, value: be > 0)
+      end
+    end
+
+    context "with a weekend today" do
+      let(:today) { Date.new(2026, 5, 24) }
+
+      before do
+        seed_asset_values(asset, ((today - 30)..today).reject { |d| d.saturday? || d.sunday? }) do |_date, i|
+          { close: 100.0 + i }
+        end
+      end
+
+      it "keeps 1W available" do
+        week = described_class.call(asset: asset, today: today).find { |c| c[:label] == "1W" }
+        expect(week).to include(available: true, value: be > 0)
+      end
+    end
+
     context "when only one value exists" do
       before do
         create(:stock_value, asset: asset, date: today, close: 100,
