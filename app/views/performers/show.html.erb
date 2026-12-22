@@ -1,0 +1,22 @@
+<% set_seo(title: t("performers.year_page.seo_title", year: @page.year),
+           description: t("performers.year_page.seo_description", year: @page.year),
+           canonical: performer_path(@page.year)) %>
+
+<div class="container mt-6">
+  <%= link_to t("performers.year_page.back"), performers_path, class: "asset-breadcrumb" %>
+  <h1 class="text-2xl font-bold mt-4"><%= t("performers.title", year: @page.year) %></h1>
+  <p class="text-muted text-sm mt-1"><%= t("performers.year_page.dates", first: l(@page.first_date, format: :session), last: l(@page.last_date, format: :session)) %></p>
+  <p class="mt-4"><%= t("performers.year_page.summary", count: @page.compared, risen: @page.risen, median: article_percent(@page.median)) %>
+    <% if @page.benchmark %><%= t("performers.year_page.benchmark", change: article_percent(@page.benchmark)) %><% end %></p>
+
+  <div class="movers-lists">
+    <%= render "year_list", title: t("performers.best"), none: t("performers.none_rose"), performers: @page.best, page: @page %>
+    <%= render "year_list", title: t("performers.worst"), none: t("performers.none_fell"), performers: @page.worst, page: @page %>
+  </div>
+
+  <% if @page.since? %>
+    <p class="text-muted text-sm mt-6"><%= t("performers.year_page.since_note", from: l(@page.last_date, format: :session), to: l(@page.session_date, format: :session)) %></p>
+  <% end %>
+  <p class="text-muted text-sm mt-2"><%= t("performers.year_page.method", year: @page.year) %></p>
+  <p class="text-muted text-sm mt-2"><%= t("performers.past") %></p>
+</div>
