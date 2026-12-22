@@ -1,0 +1,27 @@
+<h2 class="text-lg font-semibold mt-6"><%= link_to market.name, instrument_path(market.symbol) %></h2>
+<p class="mt-2"><%= milestone_next_text(market) %></p>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("milestones.table", name: market.name) %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <% %w[level reached below].each do |column| %>
+          <th scope="col"><span class="whitespace-normal"><%= t("milestones.columns.#{column}") %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% market.rows.each do |row| %>
+        <tr>
+          <th scope="row"><%= milestone_level(market, row.level) %></th>
+          <td>
+            <%= l(row.reached_on, format: t("bear_markets.date")) %>
+            <% if row.days %>
+              <span class="period-table-note"><%= t("milestones.after", duration: milestone_wait(row.days)) %></span>
+            <% end %>
+          </td>
+          <td><span class="whitespace-normal"><%= milestone_last_below(market, row) %></span></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

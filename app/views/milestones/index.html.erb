@@ -1,0 +1,25 @@
+<% set_seo(title: t("milestones.seo.title"), description: t("milestones.seo.description"), canonical: milestones_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1 class="text-2xl font-bold"><%= t("milestones.title") %></h1>
+  <p class="mt-4"><%= t("milestones.intro") %></p>
+  <% if @page.markets.any? %>
+    <%= render partial: "market", collection: @page.markets, as: :market %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("milestones.reading.title") %></h2>
+    <% %w[closes below points starts].each do |note| %>
+      <p class="mt-2"><%= t("milestones.reading.#{note}") %></p>
+    <% end %>
+    <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("record_highs.nav"), record_highs_path %></li>
+      <li class="mt-1"><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+      <li class="mt-1"><%= link_to t("corrections.nav"), corrections_path %></li>
+      <% %w[sp-500-historical-returns nasdaq-100-historical-returns cac-40-historical-returns].each do |slug| %>
+        <li class="mt-1"><%= link_to_article slug %></li>
+      <% end %>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>
