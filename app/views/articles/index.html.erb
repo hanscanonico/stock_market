@@ -12,7 +12,7 @@
     <p class="articles-index-intro"><%= t("articles.index.intro") %></p>
     <nav class="articles-topics" aria-label="<%= t("articles.index.topics") %>">
       <% @page.sections.each do |section| %>
-        <%= link_to section.name, "##{section.category.dasherize}", class: "articles-topic" %>
+        <%= link_to section.name, "##{section.category.dasherize}", class: "articles-topic", data: { turbo: false } %>
       <% end %>
     </nav>
   </header>
