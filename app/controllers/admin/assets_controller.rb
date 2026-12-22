@@ -48,7 +48,7 @@ module Admin
       name = params[:name]
       category = params[:category]
 
-      return respond_with_missing_params unless symbol && name && category
+      return head(:bad_request) unless symbol && name && category
 
       AssetSyncJob.perform_later(symbol, name, category, I18n.locale.to_s, announce: true)
       symbol_data = Admin::AssetRow.symbol_data(symbol: symbol, name: name, category: category, asset: nil)
@@ -72,15 +72,6 @@ module Admin
       category ? t(key, category: t("categories.#{category}")) : t(key)
     end
 
-    def respond_with_missing_params
-      respond_to do |format|
-        format.turbo_stream { head :bad_request }
-        format.json do
-          render json: { status: "error", message: t("flash.admin.missing_params") }, status: :bad_request
-        end
-      end
-    end
-
     def respond_with_sync(toast_message, category, only_synced)
       respond_to do |format|
         format.turbo_stream do
@@ -97,7 +88,6 @@ module Admin
             )
           ]
         end
-        format.json { render json: { status: "queued", message: t("flash.admin.sync_job_queued") } }
       end
     end
 
@@ -117,7 +107,6 @@ module Admin
             )
           ]
         end
-        format.json { render json: { status: "queued", message: t("flash.admin.import_job_queued", symbol: symbol) } }
       end
     end
   end

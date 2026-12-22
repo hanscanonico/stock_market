@@ -293,48 +293,31 @@ RSpec.describe Admin::AssetsController do
     describe "POST #sync" do
       it "queues DailyAssetUpdateJob with keyword arguments" do
         expect do
-          post :sync, params: { category: "stock", only_synced: "true" }, format: :json
+          post :sync, params: { category: "stock", only_synced: "true" }, format: :turbo_stream
         end.to have_enqueued_job(DailyAssetUpdateJob)
           .with(locale: I18n.locale.to_s, category: "stock", only_synced: true, source: "admin")
       end
 
       it "queues DailyAssetUpdateJob for every asset without a category filter" do
         expect do
-          post :sync, format: :json
+          post :sync, format: :turbo_stream
         end.to have_enqueued_job(DailyAssetUpdateJob)
           .with(locale: I18n.locale.to_s, category: nil, only_synced: false, source: "admin")
-      end
-
-      it "returns JSON response with status" do
-        post :sync, format: :json
-        expect(response).to have_http_status(:success)
-        json_response = response.parsed_body
-        expect(json_response["status"]).to eq("queued")
-        expect(json_response["message"]).to eq("Asset sync job has been queued")
       end
     end
 
     describe "POST #sync_single" do
       it "queues an announced AssetSyncJob for the symbol" do
         expect do
-          post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }, format: :json
+          post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }, format: :turbo_stream
         end.to have_enqueued_job(AssetSyncJob).with("AAPL", "Apple Inc.", "stock", anything, announce: true)
       end
 
-      it "returns JSON response with status" do
-        post :sync_single, params: { symbol: "AAPL", name: "Apple Inc.", category: "stock" }, format: :json
-        expect(response).to have_http_status(:success)
-        json_response = response.parsed_body
-        expect(json_response["status"]).to eq("queued")
-        expect(json_response["message"]).to include("AAPL")
-      end
-
       context "when missing parameters" do
-        it "returns error" do
-          post :sync_single, params: { symbol: "AAPL" }, format: :json
+        it "answers 400 and queues nothing", :aggregate_failures do
+          expect { post :sync_single, params: { symbol: "AAPL" }, format: :turbo_stream }
+            .not_to have_enqueued_job(AssetSyncJob)
           expect(response).to have_http_status(:bad_request)
-          json_response = response.parsed_body
-          expect(json_response["status"]).to eq("error")
         end
       end
     end
