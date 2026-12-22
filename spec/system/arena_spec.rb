@@ -277,14 +277,42 @@ RSpec.describe "Alpha Arena" do
       end
     end
 
+    it "says what the agent then traded that day, in whichever of its rounds" do
+      disney = create(:stock, symbol: "DIS")
+      [Date.current, Date.current - 1, Date.current - 2].each { |day| create(:arena_decision, agent: agent, as_of: day) }
+      ended = create(:arena_round, agent: agent, started_on: Date.current - 7, status: "settled")
+      create(:arena_trade, round: ended, asset: disney, executed_on: Date.current - 1)
+      round = create(:arena_round, agent: agent, started_on: Date.current)
+      create(:arena_trade, round: round, asset: stock, executed_on: Date.current)
+      create(:arena_trade, round: round, asset: disney, side: "sell", executed_on: Date.current)
+
+      visit alpha_arena_agent_path(agent.slug)
+
+      expect(all("#decision-log article").map { |entry| entry.text[/Bought.*|No trade/] })
+        .to eq(["Bought NVDA · Sold DIS", "Bought DIS", "No trade"])
+    end
+
+    it "folds the picks away, except the newest decision's", :js do
+      2.times do |n|
+        create(:arena_decision, agent: agent, as_of: Date.current - n, rationale: "Call #{n}.",
+                                picks: [{ "symbol" => "NVDA", "asset_id" => stock.id, "reason" => "Reason #{n}." }])
+      end
+
+      visit alpha_arena_agent_path(agent.slug)
+
+      expect(page).to have_text("Call 1.").and have_text("Reason 0.").and have_no_text("Reason 1.")
+      within(all("#decision-log article").last) { find("summary", text: "Ranked picks (1)").click }
+      expect(page).to have_text("Reason 1.")
+    end
+
     it "explains a failed decision" do
       create(:arena_decision, :failed, agent: agent, as_of: Date.current)
 
       visit alpha_arena_agent_path(agent.slug)
 
       within("#decision-log") do
-        expect(page).to have_text(I18n.t("arena.agent.decisions.status.failed"))
         expect(page).to have_text(I18n.t("arena.agent.decisions.failed_note"))
+        expect(page).to have_no_text("No trade")
         expect(page).to have_no_text("overloaded")
       end
     end

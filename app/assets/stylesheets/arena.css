@@ -205,14 +205,16 @@
   display: none;
 }
 
-.arena-rule-more > summary {
+.arena-rule-more > summary,
+.arena-picks > summary {
   width: fit-content;
   color: var(--accent);
   font-size: var(--font-size-sm);
   cursor: pointer;
 }
 
-.arena-rule-more[open] > summary {
+.arena-rule-more[open] > summary,
+.arena-picks[open] > summary {
   margin-bottom: var(--space-2);
 }
 
