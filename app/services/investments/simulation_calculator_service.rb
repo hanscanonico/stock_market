@@ -130,7 +130,7 @@ module Investments
     end
 
     def average_price
-      @average_price ||= (total_invested / shares_held).round(2)
+      @average_price ||= total_invested / shares_held
     end
 
     def chart_data
