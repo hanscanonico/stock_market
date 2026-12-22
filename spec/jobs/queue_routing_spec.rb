@@ -9,10 +9,12 @@ RSpec.describe "Job queue routing" do
     "default" => [FunnelEventJob],
     "critical" => [StripeWebhookJob, Arena::OpenAgentRoundJob, QueueLagWatchdogJob],
     "arena" => [Arena::DailyJob],
-    "imports" => [DailyAssetUpdateJob, AssetSyncJob],
-    "notifications" => [EvaluateIndicatorAlertsJob],
+    "imports" => [DailyAssetUpdateJob, CatchUpAssetUpdateJob, AssetSyncJob],
+    "notifications" => [EvaluateIndicatorAlertsJob, Arena::TradeEmailsJob],
     "maintenance" => [DatabasePrewarmJob, Arena::HealthCheckJob, Outbox::ProcessEventsJob, EvaluateSavedScreenersJob,
-                      MarketDataFreshnessCheckJob, MarketDataQualityCheckJob, Maintenance::RetentionJob]
+                      MarketDataFreshnessCheckJob, MarketDataQualityCheckJob, Maintenance::RetentionJob,
+                      Arena::ExampleBacktestsJob, SearchEngines::AnnouncePagesJob],
+    "backtests" => [Arena::BacktestJob, Arena::ExampleBacktestJob]
   }
 
   lanes.each do |queue, jobs|
@@ -21,6 +23,12 @@ RSpec.describe "Job queue routing" do
         expect(job.new.queue_name).to eq(queue)
       end
     end
+  end
+
+  it "names every job of the app" do
+    jobs = Rails.root.join("app/jobs").then { |root| root.glob("**/*_job.rb").map { it.relative_path_from(root).to_s } }
+
+    expect(lanes.values.flatten.map { |job| "#{job.name.underscore}.rb" }).to match_array(jobs - ["application_job.rb"])
   end
 
   it "routes mailer deliveries to the notifications lane" do
