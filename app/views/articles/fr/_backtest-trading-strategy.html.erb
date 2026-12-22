@@ -1,0 +1,113 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">À retenir</p>
+  <ul>
+    <li>Un backtest rejoue une règle de trading sur les cours passés, pour voir ce qu'elle aurait rapporté. Il peut montrer qu'une idée était mauvaise. Il ne prouve pas qu'elle est bonne.</li>
+    <li>La règle ne doit laisser aucun choix à celui qui la teste, n'utiliser que ce qu'on savait à l'époque, payer des frais, et être comparée à un indice qu'on aurait simplement gardé.</li>
+    <li>Le grand piège est d'essayer beaucoup de règles et de garder la meilleure. Nous en avons testé 32 sur le S&amp;P 500 : 17 ont battu l'indice de 1989 à 2009. De 2010 au 21 décembre 2026, aucune.</li>
+    <li>On peut faire un backtest sans coder : le nôtre prend vos règles, compte les frais et compare le résultat à celui d'un placement gardé sans rien faire.</li>
+  </ul>
+</div>
+
+<p>Un <strong>backtest</strong> répond à une question : si j'avais suivi cette règle dans le passé, combien aurais-je aujourd'hui ? Il faut une règle, un historique de cours et un calcul, et n'importe quel ordinateur donne un résultat en quelques secondes.</p>
+
+<p>Obtenir un résultat fiable est plus difficile. Un backtest peut paraître brillant uniquement à cause de la façon dont il a été fait. Ce guide passe en revue les étapes, puis montre sur les vrais cours du S&amp;P 500 comment un beau résultat s'effondre.</p>
+
+<h2>Comment backtester une stratégie, étape par étape</h2>
+
+<ol>
+  <li><strong>Écrivez la règle avant de regarder les résultats.</strong> Qu'achetez-vous, à quelle condition, pour quel montant, et quand vendez-vous ? « Acheter quand la tendance est bonne » ne se teste pas. « Acheter quand la moyenne à 50 jours est au-dessus de celle à 200 jours, vendre quand elle ne l'est plus », si.</li>
+  <li><strong>Choisissez ce qu'elle peut acheter, et les dates.</strong> Prenez une période qui contient au moins une longue hausse et un marché baissier. Une règle testée seulement sur de bonnes années vous renseigne sur ces années, pas sur la règle.</li>
+  <li><strong>Décidez avec ce qu'on savait à l'époque.</strong> Un signal calculé sur la clôture de lundi ne peut servir, au plus tôt, qu'à la clôture de lundi, et plus sûrement le mardi.</li>
+  <li><strong>Payez chaque ordre.</strong> Comptez les frais du courtier et l'écart entre le cours affiché et le cours obtenu.</li>
+  <li><strong>Comparez avec ne rien faire.</strong> Mettez le résultat à côté d'un indice gardé aux mêmes dates, dividendes compris. Une stratégie qui a rapporté 8 % par an quand l'indice en rapportait 11 n'a pas marché.</li>
+  <li><strong>Regardez le chemin, pas seulement l'arrivée.</strong> Lisez la pire baisse et le nombre d'ordres. Une règle qui a gagné plus, mais perdu la moitié de sa valeur en route, est difficile à suivre jusqu'au bout.</li>
+  <li><strong>Gardez des années de côté.</strong> Construisez la règle sur une partie de l'historique, puis testez-la une seule fois sur la partie que vous n'avez pas regardée.</li>
+</ol>
+
+<p>La dernière étape est facile à sauter. La suite montre ce qui arrive alors.</p>
+
+<h2>Le piège : la meilleure règle du passé</h2>
+
+<p>Nous avons pris 32 règles de tendance simples. Quinze gardent le S&amp;P 500 tant qu'il clôture au-dessus de sa moyenne des 20 à 300 derniers jours. Les 17 autres le gardent tant qu'une moyenne courte est au-dessus d'une plus longue, comme la paire bien connue <%= link_to_article "golden-cross-death-cross", "50 et 200 jours" %>. Quand une règle est sortie de l'indice, elle touche le taux des bons du Trésor américain à 3 mois.</p>
+
+<p>Imaginons que vous ayez fait ce test fin 2009. Dix-sept des 32 règles avaient battu l'indice depuis 1989. La meilleure, la moyenne à 50 jours au-dessus de celle à 250, avait rapporté 11,4 % par an contre 9,0 %. Elle passait moins d'un ordre par an, et une bonne histoire l'expliquait : elle s'était écartée pendant les deux grandes baisses des années 2000. Vous aviez toutes les raisons de la suivre. La colonne « Depuis 2010 » montre la suite.</p>
+
+<%= article_trend_rules split_year: 2010 %>
+
+<p>De janvier 2010 au 21 décembre 2026, aucune des 32 règles n'a battu l'indice. Elles n'ont pourtant pas changé de comportement. Elles sortent du marché après une baisse et y reviennent après une hausse : c'est payant quand les baisses sont longues, comme en 2000 et en 2008, et coûteux quand elles sont courtes, comme en 2020. Cette année-là, la règle qui paraissait la meilleure a vendu deux semaines après le point bas et racheté fin juin, 17 % plus cher.</p>
+
+<p>La dernière colonne montre ce qu'elles ont gardé. Au pire moment, les règles du tableau ont bien moins baissé que l'indice. La différence est réelle, et certains investisseurs la recherchent. Mais ce n'est pas la même chose que gagner plus.</p>
+
+<h2>Changez la date, et la réponse change</h2>
+
+<p>Nous avons choisi 2010 parce que le piège s'y voit bien, ce qui est aussi une façon de tromper le lecteur. Voici donc le même test avec l'historique coupé à d'autres dates.</p>
+
+<%= article_trend_rule_splits %>
+
+<p>Avec une coupure au début de 2000, le résultat s'inverse : aucune règle n'avait battu l'indice depuis 1989, et quelques-unes l'ont battu après la coupure. Après dix ans de forte hausse, vous auriez jeté des règles sur le point de réussir. Sur toute la période, de mars 1989 au 21 décembre 2026, aucune des 32 n'a battu l'indice.</p>
+
+<p>Voilà pourquoi un seul backtest sur une seule période dit si peu de chose. Testez la vôtre sur plusieurs, et méfiez-vous d'une stratégie qui ne marche que sur certaines.</p>
+
+<h2>Pourquoi, à force d'essayer, on finit par trouver une gagnante</h2>
+
+<p>Imaginez 32 règles sans aucune valeur, dont chacune a une chance sur 20 de paraître bonne par hasard. Si elles étaient indépendantes, il y aurait 81 % de chances qu'au moins une paraisse bonne. De vraies règles se ressemblent, donc le chiffre réel est plus bas, mais l'idée reste : plus on essaie, plus le meilleur résultat est beau, même quand rien ne marche.</p>
+
+<p>Des chercheurs l'ont mesuré à grande échelle. Ryan Sullivan, Allan Timmermann et Halbert White ont <%= link_to "testé 7 846 règles de trading", "https://www.fmg.ac.uk/sites/default/files/2020-11/dp303.pdf", target: "_blank", rel: "noopener" %> sur le Dow Jones (étude en anglais). Certaines avaient vraiment marché dans les décennies précédant 1987. Mais la meilleure à cette date, une moyenne mobile à cinq jours, n'a rapporté que 2,8 % par an les dix années suivantes, avant frais, un résultat que le hasard suffit à expliquer. Sur les contrats à terme du S&amp;P 500, de 1984 à 1996, la meilleure règle a rapporté 9,4 % par an. Jugée seule, elle semblait significative. En comptant toutes les règles essayées, elle ne l'était plus.</p>
+
+<p>Modifier les réglages d'une règle jusqu'à ce que le résultat s'améliore revient au même. Chaque réglage essayé est une règle de plus.</p>
+
+<h2>Cinq erreurs qui embellissent un backtest</h2>
+
+<h3>Utiliser l'information du lendemain</h3>
+<p>Acheter au cours d'ouverture de lundi sur un signal calculé à la clôture de lundi est impossible en vrai, et facile à faire par accident dans un tableur. On parle de biais d'anticipation (<em>look-ahead bias</em>), et il peut faire passer une règle sans valeur pour une gagnante.</p>
+
+<h3>Ne tester que les entreprises qui ont survécu</h3>
+<p>Si vous testez sur la liste d'actions d'aujourd'hui, toutes les entreprises qui ont fait faillite ou quitté la cote manquent, et chaque année passée paraît meilleure qu'elle ne l'a été. C'est le biais du survivant. Un indice comme le <%= link_to_instrument "^SP500TR", "S&P 500 dividendes réinvestis" %> n'a pas ce défaut, car il contenait les perdantes pendant qu'elles perdaient.</p>
+
+<h3>Oublier les frais</h3>
+<p>Parmi nos 32 règles, celle qui suit la moyenne à 20 jours a passé 1 113 ordres entre mars 1989 et le 21 décembre 2026. À 0,1 % par ordre, elle a rapporté 2,6 % par an. Sans frais, elle aurait rapporté 5,7 %. L'impôt sur chaque gain réduirait les deux.</p>
+
+<h3>Laisser les dividendes de côté</h3>
+<p>Le S&amp;P 500 dont on donne le cours ne compte pas les dividendes, et le CAC 40 non plus. Comparer votre stratégie à ce chiffre lui donne une avance qu'elle n'a pas gagnée. Le <%= link_to_article "sp-500-historical-returns", "guide sur la performance du S&P 500" %> montre combien cela représente.</p>
+
+<h3>Se fier à une seule date de départ</h3>
+<p>Une stratégie qui détient peu d'actions peut finir à des niveaux très différents si vous la démarrez une semaine plus tard. Quand quelques jours changent beaucoup le résultat, la chance y est pour beaucoup.</p>
+
+<h2>Backtester sans coder sur VantageLedger</h2>
+
+<p>Notre <%= link_to "outil de backtest", new_arena_backtest_path %> applique vos règles jour après jour sur de vrais cours passés, avec 100 000 $ fictifs. Il faut un compte gratuit pour le lancer, qui comprend 3 backtests par jour.</p>
+
+<ol>
+  <li>Choisissez jusqu'à trois conditions d'achat et deux de vente, parmi les indicateurs de nos graphiques : moyennes mobiles, <%= link_to_article "rsi-indicator", "RSI" %>, <%= link_to_article "macd-indicator", "MACD" %>, <%= link_to_article "bollinger-bands", "bandes de Bollinger" %> et bien d'autres. Ou partez d'un des exemples.</li>
+  <li>Choisissez ce que la stratégie peut acheter : toute une liste, comme les actions ou les ETF, ou jusqu'à dix actifs de votre choix.</li>
+  <li>Fixez les dates et lancez le calcul. Chaque ordre paie des frais, sauf si vous les désactivez : 0,05 % sur les actions et les ETF, 0,45 % sur les cryptos.</li>
+</ol>
+
+<p>Le résultat arrive avec trois des vérifications décrites plus haut :</p>
+
+<ul>
+  <li><strong>Ne rien faire :</strong> ce qu'aurait donné une référence gardée aux mêmes dates. Pour les actions, c'est un fonds qui suit le S&amp;P 500, pour les cryptos le bitcoin, et si vous n'avez choisi qu'un seul actif, cet actif.</li>
+  <li><strong>La liste :</strong> ce qu'aurait donné un partage égal entre tout ce que vos règles pouvaient acheter. S'il a fait aussi bien, le mérite revient à la liste, pas aux règles.</li>
+  <li><strong>La chance :</strong> pour un test d'environ un an ou plus, ce que les mêmes règles auraient donné en démarrant jusqu'à 20 séances plus tard. Plus ces résultats sont éloignés les uns des autres, plus la chance a joué.</li>
+</ul>
+
+<p>L'outil a une limite à connaître : il utilise les actifs cotés aujourd'hui, donc les entreprises qui ont fait faillite manquent. La comparaison avec le partage égal neutralise une partie de cet effet, puisque les deux ont le même avantage.</p>
+
+<p class="article-cta"><%= link_to "Backtester une stratégie", new_arena_backtest_path, class: "btn btn-primary" %></p>
+
+<h2 id="faq">Questions fréquentes</h2>
+
+<h3>Un backtest est-il fiable ?</h3>
+<p>Il est fiable pour écarter une idée. Si une règle a perdu de l'argent ou fait moins bien que l'indice pendant des décennies, avec des frais réalistes, il y a peu de raisons d'espérer mieux. Un bon résultat est une preuve plus faible : il peut venir de la période, de la liste d'actifs ou du nombre de règles essayées.</p>
+
+<h3>Combien d'années un backtest doit-il couvrir ?</h3>
+<p>Assez pour contenir plusieurs types de marché. Depuis 2010, le S&amp;P 500 n'a connu aucun marché baissier aussi long que ceux qui ont commencé en 2000 et en 2007 : une règle qui protège des plus longs y paraît inutile, et excellente sur les années 2000. La liste des <%= link_to_article "bull-vs-bear-market", "marchés haussiers et baissiers passés" %> aide à choisir les dates.</p>
+
+<h3>Qu'est-ce que le surajustement ?</h3>
+<p>C'est ajuster une règle jusqu'à ce qu'elle colle au passé, y compris à des accidents qui ne se reproduiront pas. On parle aussi d'<em>overfitting</em>. Une règle qui a beaucoup de conditions et des réglages très précis y est plus exposée qu'une règle simple. La tester sur des années que vous n'avez pas utilisées est le meilleur moyen de le savoir.</p>
+
+<h3>Quelle différence entre un backtest et le paper trading ?</h3>
+<p>Un backtest utilise les cours passés et répond tout de suite. Le paper trading suit la règle à partir d'aujourd'hui avec de l'argent fictif. Il prend des mois, mais personne ne peut ajuster la règle à des cours qui n'existent pas encore.</p>
+
+<h3>Peut-on backtester une stratégie dans Excel ?</h3>
+<p>Oui, pour un seul actif et une règle simple : une ligne par jour, avec la clôture, le signal, la position et la valeur. Décalez la position d'une ligne vers le bas, pour que chaque jour utilise le signal de la veille. Oublier ce décalage est une façon facile d'utiliser l'information du lendemain.</p>

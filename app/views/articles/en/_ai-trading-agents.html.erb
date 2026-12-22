@@ -51,7 +51,7 @@
 
 <h3>Look-ahead bias in backtests</h3>
 
-<p>This is the most important limitation for anyone evaluating an AI trader. A <strong>backtest</strong> replays history and asks what the agent would have done on each past date. A language model, however, was trained on text that includes what happened after many of those dates: which companies boomed, which crashed, when the 2020 and 2022 sell-offs ended. Even if you hide the future prices, the model may recognise the period and act on knowledge it could not have had at the time. That is <strong>data leakage</strong>, and it can make a backtest look far better than reality. The only clean test is one that runs <strong>forward</strong>, deciding before the outcome exists.</p>
+<p>This is the most important limitation for anyone evaluating an AI trader. A <%= link_to_article "backtest-trading-strategy", "backtest" %> replays history and asks what the agent would have done on each past date. A language model, however, was trained on text that includes what happened after many of those dates: which companies boomed, which crashed, when the 2020 and 2022 sell-offs ended. Even if you hide the future prices, the model may recognise the period and act on knowledge it could not have had at the time. That is <strong>data leakage</strong>, and it can make a backtest look far better than reality. The only clean test is one that runs <strong>forward</strong>, deciding before the outcome exists.</p>
 
 <h3>Inconsistency</h3>
 

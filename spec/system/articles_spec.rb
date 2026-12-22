@@ -65,4 +65,40 @@ RSpec.describe "Articles" do
       expect(page).to have_link("← Retour aux articles", href: "/fr/articles")
     end
   end
+
+  describe "backtest guide" do
+    before do
+      dates = (Date.new(2008, 6, 2)..Date.new(2010, 12, 31)).select(&:on_weekday?)
+      cut = dates.index { |date| date.year == 2010 }
+      # Down until the cut, up since: the rules that stayed out win, then lose.
+      seed_asset_values(create(:index, symbol: "^SP500TR"), dates) do |_date, i|
+        { close: 1_000 * (0.999**[i, cut].min) * (1.001**[i - cut, 0].max) }
+      end
+      seed_asset_values(create(:interest_rate, symbol: "^IRX"), dates) { { close: 3.65 } }
+    end
+
+    def rows(table) = table.all("tbody tr").map { |row| row.all("th, td").map(&:text).join(" | ") }
+
+    it "tests the rules before and after a date, and links to the tool", :aggregate_failures do
+      visit "/articles/how-to-backtest-a-trading-strategy"
+      rules, splits = all("figure.article-data").to_a
+
+      expect(rules.all("thead th").map(&:text)).to eq(["Rule", "2009–2009", "Since 2010", "Deepest fall"])
+      expect(rows(rules).first).to match(/\AHolding the index \| −\d+\.\d% \| \+\d+\.\d% \| −\d/)
+      expect(rows(rules).second).to match(/\A\S+ > \d+ days \| \+3\.7% \| \+\d{2}\.\d% \| /)
+      expect(rows(rules).size).to eq(6)
+      expect(rows(splits)).to eq(["2010 | 32 of 32 | 0 of 32"])
+      expect(splits).to have_text("from July 27, 2009 to December 31, 2010")
+      expect(page).to have_link("Backtest a strategy", href: "/alpha-arena/backtests/new")
+    end
+
+    it "is written in French too, and opens from the guide to the golden cross", :aggregate_failures do
+      visit "/fr/articles/golden-cross-et-death-cross"
+      click_link "backtester une stratégie"
+
+      expect(page).to have_current_path("/fr/articles/backtester-une-strategie-de-trading")
+      expect(rows(first("figure.article-data")).second).to match(/\A\S+ > \d+ jours \| \+3,7.% \| \+\d{2},\d.% \| /)
+      expect(all("figure.article-data").last).to have_text("du 27 juillet 2009 au 31 décembre 2010")
+    end
+  end
 end

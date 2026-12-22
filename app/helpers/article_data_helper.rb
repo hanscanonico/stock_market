@@ -3,6 +3,8 @@
 # Live tables for article bodies. Each renders nothing when its series has no usable data, so prose must not depend
 # on a table being present.
 module ArticleDataHelper
+  TREND_RULE_YEARS = [2000, 2003, 2005, 2008, 2010, 2012, 2015].freeze
+
   def article_trailing_returns(*symbols, years: [1, 3, 5, 10, 20, 30])
     article_data_block("trailing_returns", Articles::TrailingReturnsService.call(symbols: symbols, years: years))
   end
@@ -30,6 +32,13 @@ module ArticleDataHelper
     article_data_block("drawdowns", result)
   end
 
+  def article_trend_rules(split_year:)
+    split = trend_rules&.split(split_year)
+    article_data_block("trend_rules", trend_rules, split: split) if split
+  end
+
+  def article_trend_rule_splits = article_data_block("trend_rule_splits", trend_rules)
+
   # +unit+ is :price for quotes in the asset's currency, :percent for yields, :points for index levels like the VIX.
   def article_snapshot(*symbols, unit: :price)
     article_data_block("snapshot", Articles::SnapshotService.call(symbols: symbols), unit: unit)
@@ -55,11 +64,21 @@ module ArticleDataHelper
     t("articles.data.missed_best_days.missed", count: count)
   end
 
+  def article_trend_rule_label(row)
+    return t("articles.data.trend_rules.hold") if row.fast.nil?
+
+    t("articles.data.trend_rules.#{row.on_price? ? 'price' : 'averages'}", fast: row.fast, slow: row.slow)
+  end
+
   def article_recovery_label(episode)
     episode.recovered? ? article_short_date(episode.recovery_date) : t("articles.data.drawdowns.ongoing")
   end
 
   private
+
+  def trend_rules
+    Articles::TrendRulesService.call(symbol: "^SP500TR", cash: "^IRX", years: TREND_RULE_YEARS)
+  end
 
   def article_data_block(name, result, **locals)
     return if result.nil?

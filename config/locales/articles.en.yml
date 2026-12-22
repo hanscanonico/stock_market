@@ -83,6 +83,20 @@ en:
           one: "Missed the best day"
           other: "Missed the %{count} best days"
         caption_html: "%{name}, %{start} to %{end} (%{sessions} sessions), price only. A missed day earns nothing."
+      trend_rules:
+        rule: "Rule"
+        since: "Since %{year}"
+        fall: "Deepest fall"
+        hold: "Holding the index"
+        price: "Price > %{slow} days"
+        averages: "%{fast} > %{slow} days"
+        caption_html: "%{name}: return per year, from %{start} to %{end}. The five rules that earned the most before %{year}, out of %{count}. \"50 > 250 days\" means that the average of the last 50 closes is above the average of the last 250. A rule holds the index while its condition is true, and 3-month Treasury bills the rest of the time. It decides at one close, trades at the next and pays 0.1% each time. The deepest fall covers the whole period."
+      trend_rule_splits:
+        year: "History cut at the start of"
+        before: "Rules that beat the index before"
+        after: "Rules that beat it since"
+        winners: "%{count} of %{total}"
+        caption_html: "The same rules and the same costs, from %{start} to %{end}."
       drawdowns:
         peak: "Peak"
         trough: "Bottom"
@@ -201,6 +215,10 @@ en:
         title: "Moving Averages: SMA vs. EMA Explained"
         headline: "Moving Averages Explained: SMA vs. EMA and How to Use Them"
         description: "Simple vs. exponential moving averages, the 20, 50 and 200-day lines, how to use them for trend and support, and their main limitations."
+      backtest-trading-strategy:
+        title: "How to Backtest a Trading Strategy, Without Code"
+        headline: "How to Backtest a Trading Strategy, and Why the Best Result Is Often Luck"
+        description: "The steps of an honest backtest, the mistakes that flatter it, and 32 trend rules tested on the S&P 500, before and after the year you would have trusted them."
       golden-cross-death-cross:
         title: "Golden Cross and Death Cross Explained"
         headline: "Golden Cross vs. Death Cross: What 55 Years of S&P 500 Crossovers Show"
