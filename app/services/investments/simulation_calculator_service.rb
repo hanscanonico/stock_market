@@ -42,15 +42,7 @@ module Investments
         @amount.positive? &&
         @start_date.present? &&
         @start_date.to_date <= @end_date &&
-        asset_values_available?
-    end
-
-    def asset_values_available?
-      return false unless @asset
-
-      # Read the counter cache rather than the association: Assets::Value is
-      # abstract and querying it directly hits no table.
-      @asset.asset_values_count.to_i.positive?
+        purchases.any?
     end
 
     def monthly?
@@ -81,8 +73,9 @@ module Investments
     end
 
     def purchases
-      @purchases ||= investment_dates.map do |date|
-        Purchase.new(date: date, shares: calculate_shares_for_price(price_for_date(date)))
+      @purchases ||= investment_dates.filter_map do |date|
+        price = price_for_date(date)
+        Purchase.new(date: date, shares: @amount / price) if price&.positive?
       end
     end
 
@@ -115,7 +108,7 @@ module Investments
     end
 
     def final_price
-      @final_price ||= price_for_date(@end_date) || 0.0
+      @final_price ||= price_for_date(@end_date)
     end
 
     def final_value
@@ -127,14 +120,10 @@ module Investments
     end
 
     def gain_loss_percent
-      return 0.0 if total_invested.zero?
-
       @gain_loss_percent ||= ((gain_loss / total_invested) * 100).round(2)
     end
 
     def average_price
-      return 0.0 if shares_held.zero?
-
       @average_price ||= (total_invested / shares_held).round(2)
     end
 
@@ -200,12 +189,6 @@ module Investments
     # A purchase on a non-trading day shows on the next bar; the last bar takes any still pending.
     def settle(pending, through:)
       pending.shift(pending.take_while { |purchase| purchase.date <= through }.size)
-    end
-
-    def calculate_shares_for_price(price)
-      return 0.0 unless price&.positive?
-
-      @amount / price
     end
 
     def build_chart_structure(chart_data)

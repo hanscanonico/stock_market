@@ -33,6 +33,14 @@ RSpec.describe Articles::DcaScenariosService do
     end
   end
 
+  context "with a zero close on the start date" do
+    before { Assets::Value.where(asset: coin, date: Date.new(2024, 3, 25)..).update_all(open: 0, low: 0, close: 0) }
+
+    it "leaves the window out" do
+      expect(described_class.call(symbol: "COIN-USD", amount: 100, start_dates: ["2024-03-25"])).to be_nil
+    end
+  end
+
   context "with a hole in the history after the start date" do
     before { Assets::Value.where(asset: coin, date: Date.new(2024, 2, 1)..Date.new(2024, 3, 15)).delete_all }
 
