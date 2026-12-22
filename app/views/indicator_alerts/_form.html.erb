@@ -24,6 +24,7 @@
                         src: asset_options_indicator_alerts_path(selected: indicator_alert.asset_id),
                         data: { asset_category_filter_target: "selectFrame" } do %>
       <div class="spinner"></div>
+      <%= f.hidden_field :asset_id, id: nil, data: { asset_category_filter_target: "mainSelect" } %>
     <% end %>
   </div>
 
