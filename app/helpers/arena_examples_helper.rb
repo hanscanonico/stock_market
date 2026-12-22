@@ -1,0 +1,17 @@
+# frozen_string_literal: true
+
+module ArenaExamplesHelper
+  def arena_example_line(example)
+    t(example.benchmark_value ? "arena.examples.line" : "arena.examples.line_alone",
+      stake: arena_money(Arena::Backtest::STAKE), value: arena_money(example.final_value),
+      from: arena_date(example.starts_on), to: arena_date(example.ends_on),
+      symbol: example.benchmark_symbol, benchmark: arena_money(example.benchmark_value))
+  end
+
+  # A run's own page: the public one for an example.
+  def arena_run_path(backtest)
+    return arena_example_path(backtest.template.slug) if backtest.template
+
+    arena_backtest_path(backtest, anchor: "rounds")
+  end
+end

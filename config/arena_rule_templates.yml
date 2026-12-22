@@ -1,5 +1,6 @@
 ---
 dip_in_uptrend:
+  guide: rsi-indicator
   category: stock
   rank_by: weakest
   top_n: 5
@@ -21,6 +22,7 @@ dip_in_uptrend:
     comparator: is_above
     threshold: 55
 golden_cross:
+  guide: golden-cross-death-cross
   category: stock
   rank_by: strongest
   top_n: 10
@@ -33,6 +35,7 @@ golden_cross:
     compare_period: 200
     compare_output: value
 breakout:
+  guide: bollinger-bands
   category: stock
   rank_by: strongest
   top_n: 5
@@ -49,6 +52,7 @@ breakout:
     compare_period: 20
     compare_output: middle
 crypto_trend:
+  guide: macd-indicator
   category: crypto
   rank_by: strongest
   top_n: 3

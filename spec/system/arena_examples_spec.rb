@@ -1,0 +1,61 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Alpha Arena — tested strategies" do
+  before do
+    create(:arena_backtest, :example, example_key: "golden_cross").tap do |example|
+      example.rounds.create!(position: 1, started_on: example.starts_on, status: "open", starting_cash: 100_000,
+                             final_value: 112_000, fees_paid: 120, trades_count: 1,
+                             trades: [{ executed_on: "2025-03-03", symbol: "AAPL", side: "buy", shares: "10",
+                                        price: "100", cash_delta: "-1000", fee: "1" }])
+    end
+    create(:arena_backtest, :example, example_key: "breakout", final_value: 98_000, total_return_pct: -2)
+  end
+
+  it "compares the strategies, then opens one with its rules and its trades", :aggregate_failures do
+    visit alpha_arena_path
+    click_link "Do popular trading strategies beat the market?"
+
+    expect(page).to have_text("Only 1 of 2 beat simply holding.")
+    expect(all("tbody tr").map(&:text)).to match([/Golden cross.*\$112,000 \$105,000/m, /Breakout.*\$98,000 \$105,000/m])
+
+    click_link "Golden cross"
+    expect(page).to have_css("h1", text: "Golden cross: the strategy, tested")
+    expect(page).to have_text("$100,000 became $112,000: $7,000 more than holding SPY, which became $105,000.")
+    expect(page).to have_text("Buys when SMA (50) is above SMA (200)")
+    expect(page).to have_link("Breakout: the strategy, tested")
+      .and have_link(Article.find("golden-cross-death-cross").headline)
+    expect(page).to have_no_link("Crypto trend: the strategy, tested")
+
+    click_link "See its 1 trade"
+    expect(page).to have_text("AAPL")
+    click_link "← Back to the backtest"
+    expect(page).to have_current_path("/alpha-arena/examples/golden-cross")
+
+    click_link "Change its rules"
+    expect(page).to have_css(".arena-template[aria-current]", text: "Golden cross")
+    expect(page).to have_text("Golden cross: $100,000 became $112,000 from Mar 3, 2025 to Apr 30, 2025. Holding SPY gave $105,000.")
+    expect(page).to have_link("See the full result", href: "/alpha-arena/examples/golden-cross")
+  end
+
+  it "is linked from the guide that explains the strategy" do
+    visit article_path(Article.find("golden-cross-death-cross").slug(:fr), locale: :fr)
+
+    click_link "Croix dorée : la stratégie à l'épreuve"
+
+    expect(page).to have_current_path("/fr/alpha-arena/examples/golden-cross")
+    expect(page).to have_text("$100,000 sont devenus $112,000")
+  end
+
+  it "stays out of search engines and promises results while there are none", :aggregate_failures do
+    Arena::Backtest.delete_all
+
+    visit arena_examples_path
+    expect(page).to have_text("The first results are coming soon.").and have_no_css("table")
+    expect(page).to have_css("meta[name=robots][content*=noindex]", visible: :all)
+
+    visit new_arena_backtest_path
+    expect(page).to have_css(".arena-template", count: 4).and have_no_link("See the full result")
+  end
+end

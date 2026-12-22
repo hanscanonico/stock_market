@@ -34,6 +34,12 @@ module Arena
     def pro_daily_limit = Entitlement::PRO_DAILY_BACKTESTS
     def free_daily_limit = Entitlement::FREE_DAILY_BACKTESTS
 
+    def example
+      return @example if defined?(@example)
+
+      @example = template&.example
+    end
+
     def templates
       RuleTemplate.all
     end

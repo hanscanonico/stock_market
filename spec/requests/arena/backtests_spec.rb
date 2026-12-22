@@ -204,7 +204,7 @@ RSpec.describe "Arena::Backtests" do
     it "invites anyone else to test their own strategy" do
       get arena_backtest_path(backtest)
 
-      expect(response.parsed_body.at_css(".arena-offer a")["href"]).to eq(new_arena_backtest_path)
+      expect(response.parsed_body.at_css(".arena-offer a.btn")["href"]).to eq(new_arena_backtest_path)
     end
 
     context "with the owner's own rules" do
