@@ -1,0 +1,14 @@
+<h2 class="text-lg font-semibold mt-6" id="statistics-<%= key %>"><%= t("statistics.tables.#{key}") %></h2>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-labelledby="statistics-<%= key %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("statistics.figure") %></th>
+        <% indexes.each do |index| %>
+          <th scope="col"><%= link_to index.name, instrument_path(index.symbol) %> <span class="period-table-note"><%= statistic_date(index.last_date, :day) %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <%= yield %>
+  </table>
+</div>

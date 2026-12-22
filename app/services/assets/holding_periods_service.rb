@@ -12,7 +12,7 @@ module Assets
     Row = Data.define(:years, :total, :losses, :worst, :median, :best) do
       def loss_share = losses * 100.0 / total
     end
-    Result = Data.define(:last_month, :rows)
+    Result = Data.define(:first_month, :last_month, :rows)
 
     # +earlier+ holds the closes of older months; the asset carries them on from the last of these months.
     def initialize(symbol:, years:, earlier: {})
@@ -31,7 +31,7 @@ module Assets
     def compute(asset)
       closes = carried_on(asset ? month_closes(asset) : {})
       rows = @years.filter_map { |years| row(years, periods(closes, years)) }
-      Result.new(last_month: closes.keys.last, rows: rows) if rows.any?
+      Result.new(first_month: closes.keys.first, last_month: closes.keys.last, rows: rows) if rows.any?
     end
 
     # The newest month is left out: only a bar of a later month proves that a month is over.

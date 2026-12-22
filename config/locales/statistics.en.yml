@@ -1,0 +1,56 @@
+en:
+  statistics:
+    nav: "Key figures of the indexes"
+    seo:
+      title: "S&P 500 Statistics: Record, Current Streak and History"
+      description: "The S&P 500 in figures, worked out again after each session: distance from its record, current streak, volatility, worst and best days, bear markets. With the CAC 40."
+    llms_txt:
+      title: "The S&P 500 and the CAC 40 in figures"
+      description: "Where each index stands (distance from its record, current run, change this year, volatility) and the main figures of its history, with links to the detail."
+    title: "The S&P 500 and the CAC 40 in figures"
+    intro: "Where each index stands at its last close, and the figures of its history to set it against. Everything is worked out again after each session."
+    tables:
+      now: "Where they stand"
+      history: "In their history"
+    groups:
+      extremes: "Worst and best"
+      runs: "Longest runs"
+      average: "Average by month"
+    lines:
+      record_gap: "From the record close"
+      current_run: "Run in progress, in days"
+      year_to_date: "Since the start of the year"
+      volatility: "Volatility over a year"
+      worst_day: "Worst day"
+      best_day: "Best day"
+      worst_month: "Worst month"
+      best_month: "Best month"
+      worst_year: "Worst year"
+      best_year: "Best year"
+      longest_falls: "Days of falls in a row"
+      longest_rises: "Days of rises in a row"
+      bear_markets: "Falls of 20% or more"
+      average_worst_month: "Weakest month"
+      average_best_month: "Strongest month"
+      ten_years: "10-year periods that gained, with dividends"
+    days:
+      one: "1 day"
+      other: "%{count} days"
+    rises:
+      one: "1 rise"
+      other: "%{count} rises"
+    falls:
+      one: "1 fall"
+      other: "%{count} falls"
+    since: "since %{year}"
+    unchanged: "Unchanged"
+    figure: "Figure"
+    dates:
+      day: "%b %-d, %Y"
+      month: "%b %Y"
+      year: "%Y"
+    reading:
+      title: "How to read these tables"
+      links: "Each line links to a page that goes further and explains the method. Our histories don't all start in the same year, so a figure is the highest or the lowest since the year shown, not of all time."
+      dividends: "Dividends are not counted, except in the 10-year periods."
+      volatility: "Volatility measures how much the index swings from one day to the next, as a yearly rate."

@@ -20,6 +20,7 @@ RSpec.describe "French tool and support pages" do
     "/stock-splits" => "/fr/stock-splits",
     "/cac-40-stocks" => "/fr/cac-40-stocks",
     "/most-volatile-stocks" => "/fr/most-volatile-stocks",
+    "/index-statistics" => "/fr/index-statistics",
     "/holding-periods" => "/fr/holding-periods",
     "/monthly-investing-day" => "/fr/monthly-investing-day",
     "/bear-markets" => "/fr/bear-markets",

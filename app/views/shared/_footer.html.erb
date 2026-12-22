@@ -21,6 +21,7 @@
         <div>
           <p class="footer-heading" id="footer-history"><%= t("footer.groups.history") %></p>
           <ul class="footer-list" aria-labelledby="footer-history">
+            <li><%= link_to t("statistics.nav"), statistics_path, class: "footer-link" %></li>
             <li><%= link_to t("holding_periods.nav"), holding_periods_path, class: "footer-link" %></li>
             <li><%= link_to t("purchase_days.nav"), purchase_days_path, class: "footer-link" %></li>
             <li><%= link_to t("calendar_months.nav"), calendar_months_path, class: "footer-link" %></li>

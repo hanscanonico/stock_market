@@ -1,0 +1,56 @@
+fr:
+  statistics:
+    nav: "Chiffres clés des indices"
+    seo:
+      title: "CAC 40 : statistiques, record, série en cours et historique"
+      description: "Le CAC 40 en chiffres, recalculés après chaque séance : écart avec son record, série en cours, volatilité, pires et meilleures séances, marchés baissiers. Avec le S&P 500."
+    llms_txt:
+      title: "Le CAC 40 et le S&P 500 en chiffres"
+      description: "Où en est chaque indice (écart avec son record, série en cours, variation de l'année, volatilité) et les grands chiffres de son histoire, avec des liens vers le détail."
+    title: "Le CAC 40 et le S&P 500 en chiffres"
+    intro: "Où en est chaque indice à sa dernière clôture, et les chiffres de son histoire pour le situer. Tout est recalculé après chaque séance."
+    tables:
+      now: "Où ils en sont"
+      history: "Dans leur histoire"
+    groups:
+      extremes: "Pires et meilleures périodes"
+      runs: "Plus longues séries"
+      average: "Moyenne par mois"
+    lines:
+      record_gap: "Écart avec le record"
+      current_run: "Série en cours, en séances"
+      year_to_date: "Depuis le début de l'année"
+      volatility: "Volatilité sur un an"
+      worst_day: "Pire séance"
+      best_day: "Meilleure séance"
+      worst_month: "Pire mois"
+      best_month: "Meilleur mois"
+      worst_year: "Pire année"
+      best_year: "Meilleure année"
+      longest_falls: "Séances de baisse d'affilée"
+      longest_rises: "Séances de hausse d'affilée"
+      bear_markets: "Baisses de 20 % ou plus"
+      average_worst_month: "Mois le plus faible"
+      average_best_month: "Mois le plus fort"
+      ten_years: "Périodes de 10 ans gagnantes, dividendes compris"
+    days:
+      one: "1 séance"
+      other: "%{count} séances"
+    rises:
+      one: "1 hausse"
+      other: "%{count} hausses"
+    falls:
+      one: "1 baisse"
+      other: "%{count} baisses"
+    since: "depuis %{year}"
+    unchanged: "Inchangé"
+    figure: "Chiffre"
+    dates:
+      day: "%-d %b %Y"
+      month: "%b %Y"
+      year: "%Y"
+    reading:
+      title: "Bien lire ces tableaux"
+      links: "Chaque ligne mène à une page qui va plus loin et explique la méthode. Nos historiques ne commencent pas tous la même année : un chiffre est donc le plus haut ou le plus bas depuis l'année indiquée, pas de tous les temps."
+      dividends: "Les dividendes ne sont pas comptés, sauf dans les périodes de 10 ans."
+      volatility: "La volatilité mesure l'ampleur des variations de l'indice d'un jour à l'autre, exprimée sur une base annuelle."
