@@ -55,7 +55,7 @@ module Assets
       return { label: window[:label], value: nil, available: false } if anchor_close.nil?
 
       change = ((latest.last - anchor_close) / anchor_close.to_f) * 100
-      { label: window[:label], value: change, available: true }
+      { label: window[:label], value: change, difference: latest.last - anchor_close, available: true }
     end
 
     # Nil on the last bar: its return would be a false 0% for an asset that stopped trading.

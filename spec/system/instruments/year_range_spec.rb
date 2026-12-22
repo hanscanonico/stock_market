@@ -42,7 +42,7 @@ RSpec.describe "52-week range on an instrument page" do
     seed_asset_values(index, [Date.current - 360, Date.current - 1]) { |_date, i| { close: [5000.0, 6000.0][i] } }
     visit instrument_path("^GSPC")
 
-    expect(page).to have_text("52-week closing range: $5,000.00 to $6,000.00. The last close is the highest.")
+    expect(page).to have_text("52-week closing range: 5,000.00 to 6,000.00. The last close is the highest.")
   end
 
   it "stays silent for a stock with less than a year of closes" do

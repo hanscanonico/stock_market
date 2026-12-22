@@ -1,0 +1,11 @@
+en:
+  instrument_prices:
+    points: "%{value} pt"
+    chart:
+      title: "%{symbol} Price Chart"
+      rate_title: "%{symbol} Rate Chart"
+      rate_heading: "Rate Chart"
+      price_axis: "Price (%{unit})"
+      rate_axis: "Rate (%)"
+      index_axis: "Points"
+      comparison_axis: "Performance (%)"

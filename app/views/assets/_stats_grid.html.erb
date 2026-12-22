@@ -13,19 +13,19 @@
           </div>
           <div class="stat-item">
             <dt><%= t("assets.show.stats.open") %></dt>
-            <dd><%= format_asset_price(latest.open, @show.display_currency) %></dd>
+            <dd><%= instrument_price(@show.asset, latest.open, currency: @show.price_currency) %></dd>
           </div>
           <div class="stat-item">
             <dt><%= t("assets.show.stats.high") %></dt>
-            <dd><%= format_asset_price(latest.high, @show.display_currency) %></dd>
+            <dd><%= instrument_price(@show.asset, latest.high, currency: @show.price_currency) %></dd>
           </div>
           <div class="stat-item">
             <dt><%= t("assets.show.stats.low") %></dt>
-            <dd><%= format_asset_price(latest.low, @show.display_currency) %></dd>
+            <dd><%= instrument_price(@show.asset, latest.low, currency: @show.price_currency) %></dd>
           </div>
           <div class="stat-item">
             <dt><%= t("assets.show.stats.close") %></dt>
-            <dd><%= format_asset_price(latest.close, @show.display_currency) %></dd>
+            <dd><%= instrument_price(@show.asset, latest.close, currency: @show.price_currency) %></dd>
           </div>
           <div class="stat-item">
             <dt><%= t("assets.show.stats.volume") %></dt>
@@ -44,24 +44,26 @@
           <dl class="stat-list">
             <div class="stat-item">
               <dt><%= t("assets.show.stats.first_price") %></dt>
-              <dd><%= format_asset_price(@show.price_stats[:first_price], @show.display_currency) %></dd>
+              <dd><%= instrument_price(@show.asset, @show.price_stats[:first_price], currency: @show.price_currency) %></dd>
             </div>
             <div class="stat-item">
               <dt><%= t("assets.show.stats.last_price") %></dt>
-              <dd><%= format_asset_price(@show.price_stats[:last_price], @show.display_currency) %></dd>
+              <dd><%= instrument_price(@show.asset, @show.price_stats[:last_price], currency: @show.price_currency) %></dd>
             </div>
             <div class="stat-item">
               <dt><%= t("assets.show.stats.change") %></dt>
               <dd class="<%= comparison_value_class(@show.price_stats[:price_change]) %>">
-                <%= format_asset_price(@show.price_stats[:price_change], @show.display_currency) %>
+                <%= instrument_price_change(@show.asset, @show.price_stats[:price_change], currency: @show.price_currency) %>
               </dd>
             </div>
-            <div class="stat-item">
-              <dt><%= t("assets.show.stats.percent_change") %></dt>
-              <dd class="<%= comparison_value_class(@show.price_stats[:percent_change]) %>">
-                <%= format("%.2f", @show.price_stats[:percent_change]) %>%
-              </dd>
-            </div>
+            <% unless @show.asset.rate? %>
+              <div class="stat-item">
+                <dt><%= t("assets.show.stats.percent_change") %></dt>
+                <dd class="<%= comparison_value_class(@show.price_stats[:percent_change]) %>">
+                  <%= format("%.2f", @show.price_stats[:percent_change]) %>%
+                </dd>
+              </div>
+            <% end %>
           </dl>
         <% else %>
           <p><%= t("assets.show.stats.need_data") %></p>

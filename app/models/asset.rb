@@ -66,6 +66,16 @@ class Asset < ApplicationRecord
     )
   end
 
+  def rate? = category == "interest_rate"
+
+  # A rate moves in points: from 4.98% to 5.01% is +0.03 point, not +0.6%.
+  def daily_change
+    return daily_change_percent unless rate?
+
+    latest, prior = asset_values.recent.limit(2).pluck(:close)
+    (latest - prior).round(2) if prior
+  end
+
   def to_param
     symbol
   end

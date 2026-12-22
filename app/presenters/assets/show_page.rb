@@ -7,6 +7,7 @@ module Assets
     SEO_DESCRIPTION_LENGTH = 155
     GUIDES_SHOWN = 4
     DIVIDEND_CATEGORIES = %w[stock etf].freeze
+    OWN_AXES = { "interest_rate" => "rate_axis", "index" => "index_axis" }.freeze
     ELIDING_INITIAL = /\A[aeiouhàâäéèêëîïôöùûü]/i # French "de" → "d'" before a vowel or mute h
 
     def self.build(window:)
@@ -24,10 +25,15 @@ module Assets
 
     def comparison_choices = [comparison_asset].compact
 
+    # A comparison without conversion leaves the display currency empty.
+    def price_currency = display_currency || asset.currency
+
+    def convertible? = !asset.rate? && available_currencies.size > 1
+
     def asset_daily_change
       return @asset_daily_change if defined?(@asset_daily_change)
 
-      @asset_daily_change = asset.daily_change_percent
+      @asset_daily_change = asset.daily_change
     end
 
     def asset_change_positive = asset_daily_change && asset_daily_change >= 0
@@ -71,7 +77,7 @@ module Assets
       return @returns_strip if defined?(@returns_strip)
 
       @returns_strip = Assets::ReturnsStripService.call(
-        asset: asset, source_currency: asset.currency, target_currency: display_currency || asset.currency
+        asset: asset, source_currency: asset.currency, target_currency: price_currency
       )
     end
 
@@ -150,10 +156,6 @@ module Assets
       asset_change_positive ? "▲" : "▼"
     end
 
-    def delta_sign
-      asset_change_positive ? "+" : ""
-    end
-
     def price_date
       asset.current_price_date
     end
@@ -168,24 +170,25 @@ module Assets
       end
     end
 
-    def returns_cell_css_class(value)
-      value >= 0 ? "pos" : "neg"
-    end
+    def chart_heading = I18n.t(asset.rate? ? "instrument_prices.chart.rate_heading" : "assets.show.price_chart")
 
-    def formatted_return(value)
-      format("%+.2f%%", value)
-    end
+    def return_change(cell) = cell[asset.rate? ? :difference : :value].round(2)
 
     private
 
     def chart_title
-      "#{asset.symbol} Price Chart#{" vs #{comparison_asset.symbol}" if comparison_asset}"
+      title = I18n.t("instrument_prices.chart.#{asset.rate? ? 'rate_title' : 'title'}", symbol: asset.symbol)
+      comparison_asset ? "#{title} vs #{comparison_asset.symbol}" : title
     end
 
-    def y_axis_label
-      return "Performance (%)" if comparison_asset
+    # Converted into another currency, an index is an amount of money again.
+    def own_axis = (OWN_AXES[asset.category] if display_currency == asset.currency)
 
-      "Price (#{ApplicationHelper::CURRENCY_UNITS.fetch(display_currency, display_currency)})"
+    def y_axis_label
+      return I18n.t("instrument_prices.chart.comparison_axis") if comparison_asset
+
+      unit = ApplicationHelper::CURRENCY_UNITS.fetch(display_currency, display_currency)
+      I18n.t("instrument_prices.chart.#{own_axis || 'price_axis'}", unit: unit)
     end
   end
 end
