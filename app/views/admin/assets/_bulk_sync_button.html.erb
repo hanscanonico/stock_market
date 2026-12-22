@@ -1,8 +1,7 @@
 <% syncing ||= false %>
 <% only_synced ||= false %>
-<% button_id = only_synced ? "bulk_update_synced_button" : "bulk_sync_button" %>
 <% button_class = only_synced ? "btn btn-primary" : "btn btn-success" %>
-<div id="<%= button_id %>">
+<div id="<%= Admin::BulkSyncButton.dom_id(category: category, only_synced: only_synced) %>">
   <%= button_to sync_admin_instruments_path,
                 method: :post,
                 class: "#{button_class}#{' loading' if syncing}",

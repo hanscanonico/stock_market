@@ -66,10 +66,9 @@ class DailyAssetUpdateJob < ApplicationJob
   end
 
   def broadcast_reset_button(category, only_synced)
-    button_target = only_synced ? "bulk_update_synced_button" : "bulk_sync_button"
     Turbo::StreamsChannel.broadcast_replace_to(
       "assets",
-      target: button_target,
+      target: Admin::BulkSyncButton.dom_id(category: category, only_synced: only_synced),
       partial: "admin/assets/bulk_sync_button",
       locals: { syncing: false, category: category, only_synced: only_synced }
     )
