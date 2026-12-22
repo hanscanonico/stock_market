@@ -5,8 +5,7 @@
                   data: { controller: "auto-submit", action: "change->auto-submit#change" } do |f| %>
       <%= f.select :plan,
                    User.plans.keys.map { |p| [t("admin.users.plans.#{p}"), p] },
-                   {},
-                   selected: user.plan,
+                   { selected: user.plan },
                    class: "form-select form-select-sm" %>
     <% end %>
   </td>
@@ -15,8 +14,7 @@
                   data: { controller: "auto-submit", action: "change->auto-submit#change" } do |f| %>
       <%= f.select :role,
                    User.roles.keys.map { |r| [t("admin.users.roles.#{r}"), r] },
-                   {},
-                   selected: user.role,
+                   { selected: user.role },
                    class: "form-select form-select-sm" %>
     <% end %>
   </td>

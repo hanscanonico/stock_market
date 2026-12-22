@@ -132,6 +132,40 @@ RSpec.describe "Investment Simulations" do
     end
   end
 
+  describe "the frequency of a run" do
+    let(:stock) { create(:stock) }
+    let(:frequency_label) { I18n.t("investment_simulations.form.frequency") }
+
+    before do
+      create(:stock_value, asset: stock, date: Date.new(2022, 3, 1), close: 100.0)
+      create(:stock_value, asset: stock, date: Date.new(2024, 3, 1), close: 120.0)
+    end
+
+    it "stays Yearly for the next run after a yearly run" do
+      visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, frequency: "yearly",
+                                        start_date: "2022-03-01", end_date: "2024-03-01")
+
+      expect(page).to have_select(frequency_label, selected: I18n.t("investment_simulations.form.yearly"))
+
+      fill_in "amount", with: 250
+      click_button I18n.t("investment_simulations.form.calculate")
+
+      total_invested = I18n.t("investment_simulations.results.cards.total_invested")
+      # Yearly buys in March 2022 and 2023; monthly would invest 24 × 250.
+      expect(page).to have_css(".result-card", text: "#{total_invested} $500.00", normalize_ws: true)
+    end
+
+    context "with a frequency the form does not offer" do
+      it "still renders the form" do
+        visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, frequency: "weekly",
+                                          start_date: "2022-03-01", end_date: "2024-03-01")
+
+        expect(page).to have_select(frequency_label, options: [I18n.t("investment_simulations.form.monthly"),
+                                                               I18n.t("investment_simulations.form.yearly")])
+      end
+    end
+  end
+
   describe "simulation limit notice for signed-in users" do
     it "does not show any limit notice" do
       user = create(:user, confirmed_at: Time.current)
