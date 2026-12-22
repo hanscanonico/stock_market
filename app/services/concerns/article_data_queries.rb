@@ -68,6 +68,9 @@ module ArticleDataQueries
     [found_date, close] if found_date && date - found_date <= START_TOLERANCE_DAYS
   end
 
+  # Rounded far below what a close can show, so that an exact 1% isn't lost to binary fractions.
+  def change_percent(before, after) = (((after / before) - 1) * 100).round(9)
+
   def annualized_percent(growth, from, to)
     years = (to - from) / 365.25
     return if years <= 0 || growth <= 0

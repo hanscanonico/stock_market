@@ -14,6 +14,7 @@
       <% %w[cac-40-historical-returns stock-market-crashes-history bull-vs-bear-market].each do |slug| %>
         <li class="mt-1"><%= link_to_article slug %></li>
       <% end %>
+      <li class="mt-1"><%= link_to t("yearly_falls.nav"), yearly_falls_path %></li>
       <li class="mt-1"><%= link_to t("extremes.nav"), extremes_path %></li>
       <li class="mt-1"><%= link_to t("holding_periods.nav"), holding_periods_path %></li>
     </ul>

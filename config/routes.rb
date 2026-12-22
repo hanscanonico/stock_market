@@ -67,6 +67,7 @@ Rails.application.routes.draw do
     resources :holding_periods, path: "holding-periods", only: :index
     resources :purchase_days, path: "monthly-investing-day", only: :index
     resources :bear_markets, path: "bear-markets", only: :index
+    resources :yearly_falls, path: "intra-year-declines", only: :index
     resources :record_highs, path: "record-highs", only: :index
     resources :extremes, path: "best-and-worst-days", only: :index
     resources :streaks, path: "winning-and-losing-streaks", only: :index
