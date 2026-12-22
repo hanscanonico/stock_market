@@ -1,0 +1,41 @@
+.period-table-container {
+  overflow-x: auto;
+  border-block: var(--border-width-1) solid var(--ink);
+  background: var(--paper-soft);
+}
+
+.period-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-xs);
+}
+
+.period-table :is(th, td) {
+  padding: var(--space-2);
+  border-bottom: var(--border-width-1) solid var(--table-border-color);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.period-table td {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.period-table thead th {
+  background: var(--table-header-bg);
+  vertical-align: bottom;
+}
+
+.period-table :is(th, td):first-child {
+  position: sticky;
+  left: 0;
+  background: var(--table-header-bg);
+  text-align: left;
+}
+
+.period-table-note {
+  display: block;
+  color: var(--ink-muted);
+  font-weight: var(--font-weight-normal);
+}

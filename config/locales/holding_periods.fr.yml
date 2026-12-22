@@ -1,0 +1,35 @@
+fr:
+  holding_periods:
+    nav: "Rendement par durée"
+    seo:
+      title: "CAC 40 et S&P 500 : rendement selon la durée, de 1 à 20 ans"
+      description: "Combien de périodes de 1, 5, 10, 15 ou 20 ans sur le CAC 40 et le S&P 500 ont fini en perte depuis 1988, et le pire, le médian et le meilleur rendement par an, dividendes réinvestis."
+    llms_txt:
+      title: "Rendement du CAC 40 et du S&P 500 selon la durée de détention"
+      description: "Part des périodes de 1, 5, 10, 15 et 20 ans terminées en perte depuis 1988, avec le pire, le médian et le meilleur rendement par an, dividendes réinvestis."
+    title: "CAC 40 et S&P 500 : le rendement selon la durée de détention"
+    intro: "Ce que chaque indice a rapporté par an, dividendes réinvestis, à qui l'a gardé de 1 à 20 ans, pour chaque mois de départ possible depuis janvier 1988."
+    until: "Jusqu'à fin %{month}."
+    headline:
+      zero: "Aucune des %{total} périodes de %{years} ans n'a fini en perte. La pire a commencé fin %{start} : %{worst} par an."
+      one: "Une seule des %{total} périodes de %{years} ans a fini en perte. Elle a commencé fin %{start} : %{worst} par an."
+      other: "%{count} des %{total} périodes de %{years} ans ont fini en perte. La pire a commencé fin %{start} : %{worst} par an."
+    table: "%{name} : rendement par an selon la durée de détention"
+    columns:
+      held: "Durée"
+      loss: "En perte"
+      worst: "Pire"
+      median: "Médiane"
+      best: "Meilleure"
+      yearly: "par an"
+    years:
+      one: "%{count} an"
+      other: "%{count} ans"
+    losses: "%{count} sur %{total}"
+    reading:
+      title: "Bien lire ces tableaux"
+      median: "Chaque période va de la fin d'un mois à la fin du même mois, 1, 5, 10, 15 ou 20 ans plus tard. La moitié d'entre elles ont fait mieux que la médiane, l'autre moitié moins bien."
+      overlap: "Les périodes voisines se recouvrent : celles de 20 ans partagent presque toutes les mêmes années. Elles comptent donc pour bien moins de cas indépendants que leur nombre ne le laisse croire. Une part de 0 % décrit ce qui s'est passé depuis 1988, ce n'est pas une règle."
+      costs: "Le CAC 40 est en euros et le S&P 500 en dollars. L'inflation, les impôts et les frais de courtage ne sont pas déduits, et le taux de change n'est pas pris en compte."
+      source: "Pour le CAC 40, les chiffres viennent de l'indice dividendes réinvestis jusqu'en novembre 2015, puis d'un fonds qui le suit, frais déduits. Sur les trois années précédentes, ce fonds a pris environ 0,2 % de retard par an sur l'indice."
+    simulate: "Simuler votre propre investissement mensuel"

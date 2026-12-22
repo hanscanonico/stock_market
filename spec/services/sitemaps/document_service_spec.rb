@@ -55,7 +55,7 @@ RSpec.describe Sitemaps::DocumentService do
     expect(xml).not_to include("my-sandbox", "retired-agent")
   end
 
-  %w[/screeners /screeners/oversold-stocks /screeners/overbought-stocks /movers /best-performing-stocks /cac-40-stocks /stock-splits /stock-alerts /investment_simulations /support].each do |path|
+  %w[/screeners /screeners/oversold-stocks /screeners/overbought-stocks /movers /best-performing-stocks /cac-40-stocks /holding-periods /stock-splits /stock-alerts /investment_simulations /support].each do |path|
     it "lists #{path} in both languages" do
       expect(alternates("#{site}#{path}")).to include("fr" => "#{site}/fr#{path}")
       expect(alternates("#{site}/fr#{path}")).to include("en" => "#{site}#{path}")
@@ -117,6 +117,13 @@ RSpec.describe Sitemaps::DocumentService do
 
       expect(lastmod("#{site}/fr/markets/2025")).to eq("2025-12-31")
       expect(xml).not_to include("/markets/2024", "/markets/2026")
+    end
+
+    it "is the last whole month of the more recent index for the holding periods" do
+      dates = [Date.new(2015, 1, 30), Date.new(2016, 1, 29), Date.new(2016, 2, 1)]
+      seed_asset_values(create(:index, symbol: "^SP500TR"), dates) { { close: 100.0 } }
+
+      expect(lastmod("#{site}/fr/holding-periods")).to eq("2016-01-31")
     end
 
     context "with price history" do

@@ -1,0 +1,35 @@
+en:
+  holding_periods:
+    nav: "Returns by holding period"
+    seo:
+      title: "S&P 500 and CAC 40 Returns by Holding Period, 1 to 20 Years"
+      description: "How often holding the S&P 500 or the CAC 40 for 1, 5, 10, 15 or 20 years ended in a loss since 1988, with the worst, median and best yearly return, dividends reinvested."
+    llms_txt:
+      title: "S&P 500 and CAC 40 returns by holding period"
+      description: "Share of 1, 5, 10, 15 and 20-year periods since 1988 that ended in a loss, with the worst, median and best yearly return, dividends reinvested."
+    title: "S&P 500 and CAC 40: returns by holding period"
+    intro: "What each index returned per year, dividends reinvested, to someone who held it for 1 to 20 years, for every month they could have started since January 1988."
+    until: "Up to the end of %{month}."
+    headline:
+      zero: "None of the %{total} periods of %{years} years ended in a loss. The worst started at the end of %{start}: %{worst} a year."
+      one: "One of the %{total} periods of %{years} years ended in a loss. It started at the end of %{start}: %{worst} a year."
+      other: "%{count} of the %{total} periods of %{years} years ended in a loss. The worst started at the end of %{start}: %{worst} a year."
+    table: "%{name}: yearly return by holding period"
+    columns:
+      held: "Held for"
+      loss: "Ended in a loss"
+      worst: "Worst"
+      median: "Median"
+      best: "Best"
+      yearly: "a year"
+    years:
+      one: "%{count} year"
+      other: "%{count} years"
+    losses: "%{count} of %{total}"
+    reading:
+      title: "How to read these tables"
+      median: "Each period runs from the end of one month to the end of the same month 1, 5, 10, 15 or 20 years later. Half of them did better than the median, half did worse."
+      overlap: "Neighboring periods overlap: those of 20 years nearly all share the same years, so they are far fewer independent cases than their number suggests. A share of 0% describes what happened since 1988, not a rule."
+      costs: "The S&P 500 is in dollars and the CAC 40 in euros. Inflation, taxes and dealing costs are not deducted, and the exchange rate is left out."
+      source: "The CAC 40 figures use the index with dividends reinvested until November 2015, then a fund that tracks it, after its fees. Over the three years before, the fund fell behind the index by about 0.2% a year."
+    simulate: "Simulate your own monthly investment"

@@ -13,6 +13,7 @@ module LlmsTxt
       "/best-performing-stocks" => "performers.llms_txt",
       "/markets" => "markets.llms_txt",
       "/cac-40-stocks" => "cac40_stocks.llms_txt",
+      "/holding-periods" => "holding_periods.llms_txt",
       "/stock-splits" => "stock_splits.llms_txt",
       "/compare" => "seo.compare",
       "/stock-alerts" => "stock_alerts.llms_txt",
