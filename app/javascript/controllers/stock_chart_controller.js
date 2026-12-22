@@ -91,11 +91,10 @@ export default class extends Controller {
     const newType = event.currentTarget.dataset.chartType
     this.typeValue = newType
 
-    this.element.querySelectorAll('.chart-btn').forEach(btn => {
-      btn.classList.remove('active')
+    this.element.querySelectorAll('[data-chart-type]').forEach(btn => {
+      btn.classList.toggle('active', btn === event.currentTarget)
     })
-    event.currentTarget.classList.add('active')
-    
+
     if (this.chart) {
       this.chart.config.type = newType
       this.chart.update()

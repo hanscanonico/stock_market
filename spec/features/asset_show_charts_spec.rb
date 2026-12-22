@@ -29,10 +29,11 @@ RSpec.describe "Asset Show Charts", :js do
     expect(page).to have_css("button[data-action~='quick-select#select']")
   end
 
-  it "marks the bar button as active after clicking it" do
-    click_button I18n.t("shared.chart.bar")
-    bar_btn = find("button[data-chart-type='bar']")
-    expect(bar_btn[:class]).to include("active")
+  it "marks only the chosen chart type", :aggregate_failures do
+    %w[bar line].each do |type|
+      click_button I18n.t("shared.chart.#{type}")
+      expect(all("button.active[data-chart-type]").pluck("data-chart-type")).to eq([type])
+    end
   end
 
   context "when a quick-select button is clicked" do
