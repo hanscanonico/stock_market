@@ -94,6 +94,40 @@ RSpec.describe "Watchlist" do
       end
     end
 
+    describe "stars of the pages that list or show instruments" do
+      before do
+        create(:stock, symbol: "MSFT")
+        create(:watchlist_item, user: user, asset: stock)
+        create(:watchlist_item, asset: Asset.find_by_symbol("MSFT"))
+      end
+
+      it "fills only the star of the asset this user watches on the index", :aggregate_failures do
+        visit instruments_path
+        expect(page).to have_css(".watchlist-toggle", count: 2)
+        expect(page).to have_css(".watchlist-toggle.active", count: 1)
+        expect(find("tr", text: "AAPL")).to have_css(".watchlist-toggle.active")
+      end
+
+      it "reads the watchlist once for all the stars of the index" do
+        queries = []
+        record = ->(*, payload) { queries << payload[:sql] if payload[:sql].include?('FROM "watchlist_items"') }
+        ActiveSupport::Notifications.subscribed(record, "sql.active_record") { visit instruments_path }
+        expect(queries.size).to eq(1)
+      end
+
+      it "removes the asset from the watchlist through its star on the index" do
+        visit instruments_path
+        expect { find(".watchlist-toggle.active").click }.to change { user.watchlist_items.count }.to(0)
+      end
+
+      it "fills the star of a watched asset on its own page", :aggregate_failures do
+        visit instrument_path("AAPL")
+        expect(page).to have_css(".watchlist-toggle.active")
+        visit instrument_path("MSFT")
+        expect(page).to have_css(".watchlist-toggle:not(.active)")
+      end
+    end
+
     describe "removing an asset from watchlist" do
       before do
         create(:watchlist_item, user: user, asset: stock)

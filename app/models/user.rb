@@ -32,14 +32,6 @@ class User < ApplicationRecord
                      .first
   end
 
-  def watching?(asset)
-    watchlist_items.exists?(asset_id: asset_record_id(asset))
-  end
-
-  def watchlist_item_for(asset)
-    watchlist_items.find_by(asset_id: asset_record_id(asset))
-  end
-
   def google_connected?
     google_uid.present?
   end
@@ -59,6 +51,4 @@ class User < ApplicationRecord
   def pro_ends_on
     subscription_cancel_at&.to_date
   end
-
-  include AssetIdentity
 end
