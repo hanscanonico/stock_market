@@ -28,9 +28,9 @@ RSpec.describe Arena::Strategies::CustomRules do
     [Assets::Value.new(close: 100, date: last_on - 1), Assets::Value.new(close: 100 + gain, date: last_on)]
   end
 
-  def rank(market, held: [])
+  def rank(market, held: [], **)
     held_ids = assets.select { |asset| held.include?(asset.symbol) }.map(&:id)
-    strategy.rank(assets, market: market, on: on, held_ids: held_ids).map(&:symbol)
+    strategy.rank(assets, market: market, on: on, held_ids: held_ids, **).map(&:symbol)
   end
 
   it "buys the assets every buy rule holds for, the month's strongest first" do
@@ -65,6 +65,12 @@ RSpec.describe Arena::Strategies::CustomRules do
     states = { "AAA" => [:does_not_hold], "BBB" => [:holds], "CCC" => [:holds] }
 
     expect(rank(market(states, closed: %w[AAA BBB]), held: %w[AAA])).to eq(%w[AAA CCC])
+  end
+
+  it "takes the last close on a round's first day, whatever another round asked about that day" do
+    closed = market({ "AAA" => [:holds], "BBB" => [:holds], "CCC" => [:does_not_hold] }, closed: %w[AAA BBB])
+
+    expect([rank(closed), rank(closed, opening: true), rank(closed)]).to eq([[], %w[AAA BBB], []])
   end
 
   context "with a sell rule" do

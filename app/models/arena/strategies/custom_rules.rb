@@ -7,8 +7,8 @@ module Arena
     class CustomRules < Base
       RANK_ROWS = 21 # a month of trading days, plus the close it is measured from
       # What the rules say on one day whoever holds what: matches best first, and the ids they would sell.
-      Verdict = Data.define(:market, :on, :matches, :sell_ids) do
-        def for?(market, on) = self.market.equal?(market) && self.on == on
+      Verdict = Data.define(:market, :on, :opening, :matches, :sell_ids) do
+        def for?(market, on, opening) = self.market.equal?(market) && self.on == on && self.opening == opening
       end
 
       def window_rows
@@ -24,8 +24,8 @@ module Arena
         free_slots
       end
 
-      def rank(universe, market:, on:, held_ids:)
-        verdict = verdict_on(universe, market: market, on: on)
+      def rank(universe, market:, on:, held_ids:, opening: false)
+        verdict = verdict_on(universe, market: market, on: on, opening: opening)
         kept = universe.select { |asset| held_ids.include?(asset.id) && verdict.sell_ids.exclude?(asset.id) }
         kept + verdict.matches.reject { |asset| held_ids.include?(asset.id) }
       end
@@ -37,17 +37,19 @@ module Arena
       end
 
       # Kept for the day: a backtest's later starts ask again about the same one.
-      def verdict_on(universe, market:, on:)
-        return @verdict if @verdict&.for?(market, on)
+      def verdict_on(universe, market:, on:, opening:)
+        return @verdict if @verdict&.for?(market, on, opening)
 
-        quoted = quoted_on(universe, market: market, on: on)
+        quoted = opening ? universe : quoted_on(universe, market: market, on: on)
         states = market.signals(quoted, rulebook.rules, on: on)
         matches = quoted.select { |asset| rulebook.buy.all? { |rule| states[[rule, asset]] == :holds } }
-        @verdict = Verdict.new(market: market, on: on, matches: by_strength(matches, market: market, on: on),
+        @verdict = Verdict.new(market: market, on: on, opening: opening,
+                               matches: by_strength(matches, market: market, on: on),
                                sell_ids: quoted.select { |asset| sell?(asset, states) }.to_set(&:id))
       end
 
       # The Arena's days include crypto weekends, when a stock sold on Friday would be bought back at Friday's close.
+      # A round's first day keeps the last close, which its benchmark starts from too.
       def quoted_on(universe, market:, on:)
         windows = market.windows(universe, on: on, rows: 1)
         universe.select { |asset| windows.fetch(asset).last&.date == on }

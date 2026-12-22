@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe Arena::HealthCheckJob do
-  let(:today) { Date.current }
+  let(:today) { Date.yesterday } # the last day that is over
 
   before do
     stock = create(:stock)

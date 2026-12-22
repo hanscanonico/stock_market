@@ -15,8 +15,8 @@ ETFs later: a few are still two sessions back at 05:00 UTC.
 ## Decision
 
 - **Each category starts after Yahoo has its previous session, in winter and summer time**, on its own
-  minute, and all finish before the Arena (06:00 UTC), saved screeners (06:45) and alerts (07:00),
-  which keep their times. A stock run takes about 2.5 minutes, the others seconds.
+  minute, and all finish before saved screeners (06:45 UTC) and alerts (07:00), which keep their times.
+  A stock run takes about 2.5 minutes, the others seconds.
 
   | Category | UTC (was) |
   |---|---|
@@ -45,9 +45,10 @@ ETFs later: a few are still two sessions back at 05:00 UTC.
 - **The Arena runs at 10:45 UTC, after the catch-up** (since 2026-12-22; it ran at 06:00). Yahoo publishes
   the previous day's crypto closes after the nightly run, so the 06:00 run traded crypto a day late. Its
   health check runs at 11:15.
-- **The Arena's day is the newest close of an asset it can trade** (`Arena::UniverseService.newest_price_date`).
-  Some currency pairs carry weekend dates, so the newest close of any asset dated Friday's trades Saturday
-  and Sunday, and no run was dated Friday.
+- **The Arena's day is the last one over on which an asset it can trade has a close**
+  (`Arena::UniverseService.newest_price_date`). Some currency pairs carry weekend dates, so the newest close
+  of any asset dated Friday's trades Saturday and Sunday. And the catch-up already brings that day's close for
+  indexes in Asia: with today as the day, stocks would miss the session before.
 - `MarketDataFreshnessCheckJob` counts only `schedule` runs for its missing and failing alerts, so a
   catch-up run neither hides a missing nightly run nor skews the failure shares; its stalled alert
   covers every run.

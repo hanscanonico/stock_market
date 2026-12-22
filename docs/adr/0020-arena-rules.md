@@ -24,7 +24,8 @@ went bust are missing from every past year.
   and sells once any sell rule does. Without sell rules it sells when a buy rule stops being true.
   An answer the data can't give never sells. The ranking only fills free slots, and slots
   without a match stay in cash. An asset is only bought or sold on a day it has a price: the Arena's
-  days include crypto weekends, when the same Friday close would be traded again.
+  days include crypto weekends, when the same Friday close would be traded again. A round's first day is the
+  exception: it buys at the last close, where its benchmark starts too.
 - **Both engines answer the rules.** `StoredMarket#signals` and `Replay::Market#signals` ask the same
   question of the same bars, and the parity spec covers them. Averages that never forget their first
   bar (EMA, MACD, ADX) differ slightly, because the replay reads further back: `rule_spec` holds them
