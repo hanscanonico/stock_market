@@ -1,0 +1,100 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "How markets did in a year" do
+  include ActiveSupport::Testing::TimeHelpers
+
+  before do
+    driven_by(:rack_test)
+    travel_to(Time.utc(2026, 12, 22, 9))
+    create(:asset_sync_run, :completed, category: "stock", finished_at: Time.utc(2026, 12, 22, 4))
+    create(:stock, symbol: "KO", current_price: 80, current_price_date: Date.new(2026, 12, 21))
+    seed(:index, "^SP500TR", 100.0, 117.88, 128.0)
+    seed(:etf, "AGG", 100.0, 107.19, 106.6)
+    seed(:commodity, "GC=F", 2600.0, 4273.6, 3579.5)
+    seed(:interest_rate, "^TNX", 4.57, 4.16, 5.01)
+    seed(:crypto, "BTC-USD", 93_000.0, 87_000.0, 46_100.0, last: Date.new(2026, 12, 20))
+  end
+
+  def seed(factory, symbol, *closes, last: Date.new(2026, 12, 21))
+    dates = [Date.new(2024, 12, 31), Date.new(2025, 12, 31), last]
+    seed_asset_values(create(factory, symbol: symbol), dates) { |_date, i| { close: closes[i] } }
+  end
+
+  it "opens the running year from the footer", :aggregate_failures do
+    visit root_path
+    click_link "Markets this year"
+
+    expect(page).to have_current_path("/markets/2026")
+    expect(page).to have_css("h1", text: "How markets have done in 2026 so far")
+    expect(page).to have_text("From the close of Dec 31, 2025 to the close of Dec 21, 2026.")
+    expect(page).to have_text("The S&P 500 returned +8.6% with dividends, US bonds −0.6%, gold −16.2% and bitcoin −47.0%.")
+  end
+
+  it "shows each group with its own units and dates", :aggregate_failures do
+    visit "/markets/2026"
+
+    within("#commodities") { expect(page).to have_css("tr", text: /Gold\s+GC=F\s+\$3,579\.50\s+▼ −16\.2%/) }
+    within("#yields") { expect(page).to have_css("tr", text: /10 years\s+\^TNX\s+5\.01%\s+▲ \+0\.85 pts/) }
+    within("#bonds") { expect(page).to have_no_text("Close") }
+    within("#crypto") { expect(page).to have_text("to the close of Dec 20, 2026.") }
+    expect(page).to have_no_css("#currencies")
+  end
+
+  it "leads to an asset and to the other years", :aggregate_failures do
+    visit "/markets/2026"
+    click_link "2025"
+
+    expect(page).to have_css("h1", text: "How markets did in 2025")
+    expect(page).to have_text("gold +64.4%")
+    click_link "Gold"
+    expect(page).to have_current_path("/instruments/GC=F")
+  end
+
+  it "reads in French", :aggregate_failures do
+    visit "/fr/markets/2026"
+
+    expect(page).to have_css("h1", text: "Les marchés depuis le début de 2026")
+    expect(page).to have_text("Performance du S&P 500, dividendes compris : +8,6 %. Obligations américaines : −0,6 %. Or : −16,2 %.")
+    expect(page).to have_css("tr", text: /10 ans.*5,01 %.*\+0,85 pt/m)
+  end
+
+  it "has no page for a year without data", :aggregate_failures do
+    [2018, 2027].each do |year|
+      visit "/markets/#{year}"
+
+      expect(page).to have_http_status(:not_found)
+    end
+  end
+
+  context "without a figure for one of the headlines" do
+    before { Assets::Value.where(asset: Asset.find_by_symbol("GC=F")).delete_all }
+
+    it "leaves the sentence out" do
+      visit "/markets/2026"
+
+      expect(page).to have_no_text("The S&P 500 returned")
+    end
+  end
+
+  context "with a phone", :js do
+    before do
+      driven_by(:selenium_chrome_headless)
+      accept_cookie_consent
+    end
+
+    after { clear_emulated_width }
+
+    it "shows every column whole and opens an asset from anywhere on its row", :aggregate_failures do
+      emulate_width(320)
+      visit "/fr/markets/2026"
+
+      expect(page).to have_css("#crypto")
+      hidden = page.evaluate_script("[...document.querySelectorAll('.assets-table-container')].filter((el) => el.scrollWidth > el.clientWidth).length")
+      expect(hidden).to eq(0)
+      page.driver.browser.action.move_to(find("#bonds td.asset-table-change").native).click.perform
+      expect(page).to have_current_path("/fr/instruments/AGG")
+    end
+  end
+end

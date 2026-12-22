@@ -56,6 +56,7 @@ Rails.application.routes.draw do
     resources :ready_screens, path: "screeners", only: :show, param: :slug,
                               constraints: ->(req) { Screeners::ReadyScreen.find(req.params[:slug]).present? }
     resources :movers, only: :index
+    resources :markets, only: %i[index show], param: :year, constraints: { year: /\d{4}/ }
     resources :stock_splits, path: "stock-splits", only: :index
     resources :performers, path: "best-performing-stocks", only: %i[index show], param: :year,
                            constraints: { year: /\d{4}/ }

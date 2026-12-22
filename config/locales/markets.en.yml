@@ -1,0 +1,82 @@
+en:
+  nav:
+    markets: "Markets this year"
+  markets:
+    seo:
+      title: "Market Performance %{year}: Stocks, Bonds, Gold, Bitcoin"
+      description: "How US stocks, the 11 S&P 500 sectors, bonds, gold, oil, bitcoin, Treasury yields and the dollar moved in %{year}, from the last close of %{before}."
+    llms_txt:
+      title: "How markets have done this year"
+      description: "What US stocks, the 11 S&P 500 sectors, bonds, commodities, crypto, Treasury yields and the dollar have done since the last close of the previous year, and in each year since 2019."
+    title: "How markets did in %{year}"
+    title_so_far: "How markets have done in %{year} so far"
+    summary: "The S&P 500 returned %{stocks} with dividends, US bonds %{bonds}, gold %{gold} and bitcoin %{bitcoin}."
+    dates: "From the close of %{first} to the close of %{last}."
+    level: "Close"
+    change: "Change"
+    points: "%{value} pts"
+    other_years: "Other years"
+    past: "These figures describe the past. They are not a forecast."
+    groups:
+      us_stocks:
+        title: "US stocks"
+        note: "Dividends are left out, except on the line that names them."
+      sectors:
+        title: "S&P 500 sectors"
+        note: "Each line is a fund that holds one sector, dividends reinvested."
+      world:
+        title: "Stocks outside the US"
+        note: "Each line is a fund traded in dollars, dividends reinvested."
+      bonds:
+        title: "US bonds"
+        note: "Each line is a fund, with the interest it paid reinvested."
+      commodities:
+        title: "Commodities"
+        note: "Prices of futures contracts, in dollars. The change can include a switch from one contract to the next, so what an investor earned can be higher or lower."
+      crypto:
+        title: "Crypto"
+        note: "Prices in dollars."
+      yields:
+        title: "Treasury yields"
+        note: "The change is in percentage points. Bond prices fall as yields rise."
+      currencies:
+        title: "The dollar"
+        note: "A rise in the euro or the pound is a fall of the dollar against it."
+    names:
+      "^GSPC": "S&P 500"
+      "^SP500TR": "S&P 500 with dividends"
+      "^DJI": "Dow Jones"
+      "^IXIC": "Nasdaq Composite"
+      "^RUT": "Russell 2000, smaller companies"
+      XLB: "Materials"
+      XLC: "Communication services"
+      XLE: "Energy"
+      XLF: "Financials"
+      XLI: "Industrials"
+      XLK: "Technology"
+      XLP: "Consumer staples"
+      XLRE: "Real estate"
+      XLU: "Utilities"
+      XLV: "Health care"
+      XLY: "Consumer discretionary"
+      EFA: "Developed markets outside the US and Canada"
+      EEM: "Emerging markets"
+      AGG: "All investment-grade bonds"
+      SHY: "Treasuries, 1 to 3 years"
+      TLT: "Treasuries, over 20 years"
+      LQD: "Investment-grade corporate bonds"
+      HYG: "High-yield corporate bonds"
+      "GC=F": "Gold"
+      "SI=F": "Silver"
+      "HG=F": "Copper"
+      "CL=F": "Crude oil (WTI)"
+      "NG=F": "Natural gas"
+      "BTC-USD": "Bitcoin"
+      "ETH-USD": "Ethereum"
+      "^IRX": "3 months"
+      "^FVX": "5 years"
+      "^TNX": "10 years"
+      "^TYX": "30 years"
+      "EURUSD=X": "Euro in dollars"
+      "GBPUSD=X": "Pound in dollars"
+      "USDJPY=X": "Dollar in yen"

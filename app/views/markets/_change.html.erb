@@ -1,0 +1,3 @@
+<span class="<%= market_change_class(group, row) %>">
+  <%= row.change.negative? ? "▼" : "▲" %> <%= market_change(group, row) %>
+</span>

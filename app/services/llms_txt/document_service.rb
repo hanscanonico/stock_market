@@ -11,6 +11,7 @@ module LlmsTxt
       "/instruments" => "seo.instruments",
       "/movers" => "seo.movers",
       "/best-performing-stocks" => "performers.llms_txt",
+      "/markets" => "markets.llms_txt",
       "/stock-splits" => "stock_splits.llms_txt",
       "/compare" => "seo.compare",
       "/screeners" => "seo.screener",

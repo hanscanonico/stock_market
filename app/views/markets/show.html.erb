@@ -1,0 +1,21 @@
+<% set_seo(title: t("markets.seo.title", year: @page.year), description: t("markets.seo.description", year: @page.year, before: @page.year - 1),
+           canonical: market_path(@page.year)) %>
+
+<div class="container mt-6">
+  <h1 class="text-2xl font-bold"><%= t(@page.title_key, year: @page.year) %></h1>
+  <p class="text-muted text-sm mt-1"><%= market_dates(@page.dates) %></p>
+  <% if @page.headlines %>
+    <p class="mt-2"><%= t("markets.summary", **@page.headlines.transform_values { |change| article_percent(change) }) %></p>
+  <% end %>
+
+  <div class="market-groups mt-6">
+    <%= render partial: "group", collection: @page.groups, as: :group %>
+  </div>
+
+  <h2 class="text-lg font-semibold mt-8"><%= t("markets.other_years") %></h2>
+  <p class="flex flex-wrap gap-4 mt-2">
+    <% @page.other_years.each do |year| %><%= link_to year, market_path(year) %><% end %>
+  </p>
+  <p class="mt-4"><%= link_to t("performers.see_all"), performers_path %></p>
+  <p class="text-muted text-sm mt-6"><%= t("markets.past") %></p>
+</div>
