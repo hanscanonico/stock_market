@@ -77,6 +77,14 @@
 
 <p>Oversold readings can persist in the same way. On October 7, 2008, the S&amp;P 500's RSI fell below 30 with the index near 996. The index went on to close at 676.53 on March 9, 2009, about 32% lower.</p>
 
+<h2>What is the RSI of the S&amp;P 500 and bitcoin today?</h2>
+
+<p>The table gives the RSI(14) at the last close, and the last day each market closed below 30 or above 70. It is updated after every session.</p>
+
+<%= article_rsi_states "^GSPC", "^NDX", "BTC-USD" %>
+
+<p>Most days fall between the two lines: from 2016 to 2025, the S&amp;P 500 closed beyond one of them about one day in ten.</p>
+
 <h2>What happened after the S&amp;P 500's RSI hit 30 or 70?</h2>
 
 <p>We tested the textbook thresholds on VantageLedger's daily price history of the S&amp;P 500 price index (dividends excluded).</p>
@@ -105,6 +113,14 @@
 <div class="article-callout">
   <p><strong>Read this as history, not a forecast.</strong> 77 episodes over 36 years is a small sample, many of them cluster in the same crises, and the 20- and 60-day windows overlap. The results describe one index in one long bull market; they imply no forecasting power for the next signal, and an individual stock can behave very differently.</p>
 </div>
+
+<h3>Every time the S&amp;P 500's RSI fell below 30 since 2018</h3>
+
+<p>The study above stops at the end of 2025. This table goes on: it lists the first close of each episode since 2018, newest first, and what the index did next. A new episode joins it on the night after it happens.</p>
+
+<%= article_rsi_signals "^GSPC", since: 2018 %>
+
+<p>The dates come in clusters, because the RSI often climbs back over 30 for a few days in the middle of a fall. The same signal can come early or late. On February 25, 2020, the RSI closed at 28.3, and the index was 22% lower 20 sessions later. On March 12, it closed at 25.5, and the index gained 30% in 60 sessions. On the day itself, the RSI didn't tell one case from the other.</p>
 
 <h2>RSI divergences and failure swings</h2>
 

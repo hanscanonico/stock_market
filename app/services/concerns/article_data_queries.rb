@@ -71,6 +71,14 @@ module ArticleDataQueries
   # Rounded far below what a close can show, so that an exact 1% isn't lost to binary fractions.
   def change_percent(before, after) = (((after / before) - 1) * 100).round(9)
 
+  # One change per horizon, in sessions after +session+. Nil where the closes don't reach that far.
+  def changes_after(bars, session, horizons)
+    horizons.map do |sessions|
+      _, later = bars[session + sessions]
+      change_percent(bars[session].last, later) if later
+    end
+  end
+
   def annualized_percent(growth, from, to)
     years = (to - from) / 365.25
     return if years <= 0 || growth <= 0

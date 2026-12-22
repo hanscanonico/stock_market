@@ -74,6 +74,41 @@ RSpec.describe "Articles" do
       end
     end
 
+    context "with two falls of the S&P 500 and the CAC 40 late in 2024" do
+      before do
+        sessions = (Date.new(2024, 10, 1)..).lazy.select(&:on_weekday?).first(60)
+        closes = Array.new(30) { |i| 100 + (i % 2) } + [80] + ([88] * 20) + [60] + ([66] * 8)
+        { "^GSPC" => "S&P 500", "^FCHI" => "CAC 40" }.each do |symbol, name|
+          seed_asset_values(create(:index, symbol: symbol, name: name), sessions) { |_date, i| { close: closes[i] } }
+        end
+      end
+
+      def tables = all(".article-table-wrap[role=region]").map { |table| table.all("tbody tr").map { |row| row.text.squish } }
+
+      it "gives the last RSI of each market, and what followed each close below 30", :aggregate_failures do
+        visit article_path("rsi-indicator")
+        states, signals = tables
+
+        expect(states).to eq(["S&P 500 22.4 Below 30 Dec 23, 2024"])
+        expect(signals).to eq(["Dec 11, 2024 at 60 — —", "Nov 12, 2024 at 80 +10.0 —"])
+      end
+
+      it "leaves the list out for a market that has not closed below 30", :aggregate_failures do
+        Asset.find_by(symbol: "^GSPC").asset_values.where(date: Date.new(2024, 11, 12)..).delete_all
+        visit article_path("rsi-indicator")
+
+        expect(tables).to match([[/\AS&P 500 \d\d\.\d —\z/]])
+      end
+
+      it "adds the CAC 40 in French", :aggregate_failures do
+        visit "/fr/articles/indicateur-rsi"
+        states, *signals = tables
+
+        expect(states).to eq(["CAC 40 22,4 Sous 30 23/12/2024", "S&P 500 22,4 Sous 30 23/12/2024"])
+        expect(signals).to eq([["11/12/2024 à 60 — —", "12/11/2024 à 80 +10,0 —"]] * 2)
+      end
+    end
+
     context "with a year of the S&P 500 after days at two levels of the 10-year yield" do
       before do
         dates = Array.new(14) { |month| Date.new(2001, 1, 2) >> month }

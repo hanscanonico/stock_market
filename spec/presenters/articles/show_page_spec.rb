@@ -20,9 +20,9 @@ RSpec.describe Articles::ShowPage do
     end
 
     it "calls an untouched article published" do
-      untouched = described_class.build(article: Article.find("rsi-indicator"))
+      untouched = Article.all.find { |article| article.updated_on == article.published_on }
 
-      expect(untouched.date_label).to eq("Published")
+      expect(described_class.build(article: untouched).date_label).to eq("Published")
     end
   end
 

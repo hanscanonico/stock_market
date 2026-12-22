@@ -128,6 +128,20 @@ en:
         last_cross: "Last cross"
         gap: "50-day average against the 200-day"
         caption_html: "Daily closes through %{date}."
+      rsi_states:
+        table: "RSI of each market at the last close"
+        market: "Market"
+        value: "RSI (14)"
+        last_extreme: "Last day beyond 30 or 70"
+        oversold: "Below 30"
+        overbought: "Above 70"
+        caption_html: "RSI over 14 sessions, at the last close of each market: %{date} at the latest."
+      rsi_signals:
+        table: "%{name}: first closes with an RSI below 30"
+        date: "First close below 30"
+        at: "at %{close}"
+        after: "% after %{sessions} sessions"
+        caption_html: "%{name}: days since %{year} when the RSI(14) closed below 30 after a close at 30 or more, on daily closes through %{date}. The changes run from that close to the close %{horizons} sessions later, without dividends. A dash marks a day still to come."
       yield_levels:
         summary_html: "On %{date}, the 10-year yield closed at %{level}. After past days at this level (%{band}), the S&amp;P 500 was higher a year later %{share} of the time, and its median change was %{median}. After any day since %{from}: %{all_share} and %{all_median}."
         table: "The S&P 500 a year later, by level of the 10-year Treasury yield"
@@ -244,7 +258,7 @@ en:
       rsi-indicator:
         title: "RSI Indicator: How to Use the Relative Strength Index"
         headline: "RSI Indicator Explained: How to Use the Relative Strength Index"
-        description: "How the RSI is calculated, what overbought and oversold really mean, divergences, the best settings, and how to scan or set alerts on RSI."
+        description: "How the RSI is calculated, what overbought and oversold mean, the RSI of the S&P 500 and bitcoin today, and what followed each fall below 30 since 2018."
       macd-indicator:
         title: "MACD Indicator Explained: Signals and Settings"
         headline: "MACD Indicator Explained: Crossovers, Histogram and Divergence"

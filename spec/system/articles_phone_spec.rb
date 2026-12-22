@@ -41,6 +41,22 @@ RSpec.describe "Guides on a phone", :js do
     end
   end
 
+  it "show the whole tables of RSI readings on a 320 px screen", :aggregate_failures do
+    sessions = (Date.new(2024, 10, 1)..).lazy.select(&:on_weekday?).first(110)
+    closes = Array.new(30) { |i| 9_100 + (i % 2) } + ([7_000] * 10) + ([9_800] * 70)
+    { "^GSPC" => "S&P 500", "^FCHI" => "CAC 40", "^NDX" => "NASDAQ 100" }.each do |symbol, name|
+      seed_asset_values(create(:index, symbol: symbol, name: name), sessions) { |_date, i| { close: closes[i] } }
+    end
+    emulate_width(320)
+
+    { "/articles/rsi-indicator" => 2, "/fr/articles/indicateur-rsi" => 3 }.each do |path, tables|
+      visit path
+
+      expect(page).to have_css(".article-table-wrap[role=region]", count: tables)
+      expect(hidden_widths).to all(eq(0)), path
+    end
+  end
+
   it "show the whole table of yield levels on a 320 px screen", :aggregate_failures do
     dates = Array.new(13) { |month| Date.new(2001, 1, 2) >> month }
     { "^TNX" => 5, "^GSPC" => 100 }.each do |symbol, close|

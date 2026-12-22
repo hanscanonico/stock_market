@@ -1,0 +1,32 @@
+<figure class="article-data">
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.rsi_signals.table", name: result.series.name) %>">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.rsi_signals.date") %></th>
+          <% Articles::RsiSignalsService::HORIZONS.each do |sessions| %>
+            <th scope="col"><%= t("articles.data.rsi_signals.after", sessions: sessions) %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.since(year).reverse_each do |signal| %>
+          <tr>
+            <th scope="row">
+              <%= article_compact_date(signal.date) %>
+              <span class="article-figure-sub"><%= t("articles.data.rsi_signals.at", close: article_number(signal.close, precision: 0)) %></span>
+            </th>
+            <% signal.changes.each do |change| %>
+              <td><span class="article-figure <%= article_change_class(change) %>"><%= article_percent(change, unit: false) %></span></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.rsi_signals.caption_html",
+          name: link_to_instrument(result.series.symbol, result.series.name), year: year, date: article_date(result.as_of),
+          horizons: Articles::RsiSignalsService::HORIZONS.to_sentence) %>
+  </figcaption>
+</figure>

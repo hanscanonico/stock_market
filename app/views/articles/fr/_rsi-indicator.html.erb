@@ -77,6 +77,14 @@
 
 <p>La survente peut durer de la même façon. Le 7 octobre 2008, le RSI du S&amp;P 500 est passé sous 30 avec un indice proche de 996 points. L'indice a ensuite clôturé à 676,53 le 9 mars 2009, environ 32 % plus bas.</p>
 
+<h2>Quel est le RSI du CAC 40, du S&amp;P 500 et du bitcoin aujourd'hui ?</h2>
+
+<p>Le tableau donne le RSI(14) à la dernière clôture, et le dernier jour où chaque marché a clôturé sous 30 ou au-dessus de 70. Il est mis à jour après chaque séance.</p>
+
+<%= article_rsi_states "^FCHI", "^GSPC", "^NDX", "BTC-USD" %>
+
+<p>La plupart des jours se passent entre les deux seuils : de 2016 à 2025, le S&amp;P 500 a clôturé au-delà de l'un d'eux environ un jour sur dix.</p>
+
 <h2>Que s'est-il passé après un RSI du S&amp;P 500 à 30 ou à 70 ?</h2>
 
 <p>Nous avons testé les seuils classiques sur l'historique de cours quotidiens de VantageLedger pour l'indice de prix du S&amp;P 500 (hors dividendes).</p>
@@ -105,6 +113,20 @@
 <div class="article-callout">
   <p><strong>Un constat historique, pas une prévision.</strong> 77 épisodes en 36 ans forment un petit échantillon, beaucoup se concentrent dans les mêmes crises, et les fenêtres de 20 et 60 séances se chevauchent. Ces résultats décrivent un seul indice pendant un long marché haussier ; ils n'impliquent aucun pouvoir prédictif pour le prochain signal, et une action isolée peut se comporter tout autrement.</p>
 </div>
+
+<h3>Tous les passages du RSI du S&amp;P 500 sous 30 depuis 2018</h3>
+
+<p>L'étude ci-dessus s'arrête à la fin de 2025. Ce tableau continue : il liste la première clôture de chaque épisode depuis 2018, du plus récent au plus ancien, et la suite pour l'indice. Un nouvel épisode le rejoint dans la nuit qui suit.</p>
+
+<%= article_rsi_signals "^GSPC", since: 2018 %>
+
+<p>Les dates se suivent souvent de près, car le RSI repasse volontiers au-dessus de 30 pendant quelques jours au milieu d'une baisse. Le même signal peut donc arriver tôt ou tard. Le 25 février 2020, le RSI a clôturé à 28,3, et l'indice était 22&nbsp;% plus bas 20 séances plus tard. Le 12 mars, il a clôturé à 25,5, et l'indice a gagné 30&nbsp;% en 60 séances. Le jour même, le RSI ne permettait pas de distinguer les deux cas.</p>
+
+<h3>Les passages du RSI du CAC 40 sous 30 depuis 2018</h3>
+
+<p>De mars 1990 à la fin de 2025, le RSI du <%= link_to_instrument "^FCHI", "CAC 40" %> est passé 93 fois sous 30. Soixante séances plus tard, l'indice était plus haut dans 63 cas, soit 68&nbsp;%, contre 61&nbsp;% après une séance quelconque. À 20 séances, il était plus bas dans 41 cas, soit 44&nbsp;%.</p>
+
+<%= article_rsi_signals "^FCHI", since: 2018 %>
 
 <h2>Divergences et « failure swings » du RSI</h2>
 
