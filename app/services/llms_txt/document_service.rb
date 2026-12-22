@@ -38,6 +38,7 @@ module LlmsTxt
       "/screeners/overbought-stocks" => "seo.overbought",
       "/investment_simulations" => "seo.investment_simulation",
       "/alpha-arena" => "seo.alpha_arena",
+      "/alpha-arena/claude" => "arena.claude.seo",
       "/alpha-arena/results" => "arena.results.seo",
       "/alpha-arena/examples" => "arena.examples.seo",
       "/pricing" => "seo.pricing",

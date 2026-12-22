@@ -31,7 +31,7 @@ module Arena
 
     before_validation :assign_slug, on: :create, if: -> { slug.blank? && name.present? }
 
-    RESERVED_SLUGS = %w[agents assets backtests examples results new edit].freeze
+    RESERVED_SLUGS = %w[agents assets backtests claude examples results new edit].freeze
 
     def strategy
       @strategy ||= Arena::StrategyRegistry.build(self)

@@ -1,0 +1,82 @@
+<% set_seo(title: t("arena.claude.seo.title"), description: arena_claude_record(@page), canonical: arena_claude_url, noindex: !@page.finished?) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url }, t("arena.claude.headline")) %>
+
+<div class="container mt-6">
+  <p class="text-sm mb-2"><%= link_to t("arena.agent.back"), alpha_arena_path %></p>
+  <header class="arena-header mb-6">
+    <h1 class="arena-title"><%= t("arena.claude.headline") %></h1>
+    <p class="arena-lead"><%= arena_claude_record(@page) %></p>
+    <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
+  </header>
+
+  <% if @page.finished? %>
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.claude.table.title") %></h2>
+    <div class="assets-table-container">
+      <table class="assets-table arena-singles">
+        <thead>
+          <tr>
+            <th><%= t("arena.table.agent") %></th>
+            <th class="text-right"><%= t("arena.table.beaten") %></th>
+            <th class="text-right"><%= t("arena.claude.table.average_gap") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @page.tallies.each do |tally| %>
+            <tr>
+              <th scope="row">
+                <span class="block"><%= tally.name %></span>
+                <span class="arena-horizon-links"><%= arena_horizon_links(tally.agents) %></span>
+              </th>
+              <td class="font-mono text-right nowrap"><%= t("arena.table.beaten_of", beaten: tally.beaten, count: tally.finished) %></td>
+              <td class="font-mono text-right nowrap <%= arena_return_class(tally.average_edge) %>"><%= arena_points(tally.average_edge) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <div class="arena-notes text-xs text-muted mt-4 mb-6">
+      <p><%= t("arena.claude.table.note") %></p>
+    </div>
+  <% end %>
+
+  <% if @page.chart %>
+    <section class="arena-panel">
+      <h2 class="arena-panel-title"><%= t("arena.claude.chart") %></h2>
+      <p class="text-sm text-muted m-0"><%= t("arena.ai_chart.subtitle", date: l(@page.chart.since, format: :session)) %></p>
+      <%= render "arena/line_chart", data: @page.chart.data, options: @page.chart.options, label: t("arena.claude.chart") %>
+    </section>
+  <% end %>
+
+  <% if @page.deciders.any? %>
+    <section id="decisions" class="mb-6">
+      <h2 class="text-lg font-semibold mb-1"><%= t("arena.claude.decisions.title") %></h2>
+      <p class="text-sm text-muted mb-3"><%= t("arena.claude.decisions.lead") %></p>
+      <div class="flex flex-col gap-4">
+        <% @page.deciders.each do |agent_page| %>
+          <% decision = agent_page.decisions.first %>
+          <div>
+            <%= render "arena/decision", agent_page: agent_page, decision: decision, open: false,
+                                         title: "#{agent_page.agent.name}, #{l(decision.as_of, format: :session)}" %>
+            <p class="text-sm px-4 m-0"><%= link_to t("arena.claude.decisions.all", name: agent_page.agent.name), alpha_arena_agent_path(agent_page.agent.slug) %></p>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+
+  <section class="mb-6">
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.claude.how.title") %></h2>
+    <ul class="arena-rulebook">
+      <% t("arena.claude.how.points").each do |point| %>
+        <li><%= point %></li>
+      <% end %>
+      <li><%= t("arena.claude.how.costs", min: @page.slippage_range_bps.first, max: @page.slippage_range_bps.last) %></li>
+    </ul>
+    <p class="text-sm">
+      <%= link_to t("arena.claude.how.guide"), article_path(@page.guide.slug) %>
+      · <%= link_to t("arena.results.all"), arena_results_path %>
+    </p>
+  </section>
+
+  <%= render "arena/offer" %>
+</div>

@@ -12,6 +12,7 @@
     <p class="text-sm text-muted m-0"><%= t("arena.ai_chart.subtitle", date: l(leaderboard.ai_chart.since, format: :session)) %></p>
     <%= render "arena/line_chart", data: leaderboard.ai_chart.data, options: leaderboard.ai_chart.options,
                                    label: t("arena.ai_chart.title") %>
+    <p class="text-sm mt-3 mb-0"><%= link_to t("arena.claude.nav"), arena_claude_path, data: { turbo_frame: "_top" } %></p>
   </section>
 <% end %>
 

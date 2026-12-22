@@ -308,6 +308,17 @@
   text-transform: none;
 }
 
+.arena-horizon-links {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+}
+
+.arena-horizon-links a {
+  display: inline-block;
+  padding-block: var(--space-1);
+}
+
 .arena-singles .arena-benchmark-row th {
   background: inherit;
 }
