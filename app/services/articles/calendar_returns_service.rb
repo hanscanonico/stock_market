@@ -41,7 +41,7 @@ module Articles
       assets = find_assets(symbols)
       return unless assets.size == symbols.size
 
-      cached("calendar_returns", assets, *symbols, @from_year, official) { compute(*assets) }
+      cached("calendar_returns", assets, *symbols, @from_year) { compute(*assets) }
     end
 
     private
