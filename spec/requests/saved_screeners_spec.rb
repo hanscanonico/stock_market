@@ -121,6 +121,16 @@ RSpec.describe "SavedScreeners" do
 
     before { sign_in pro_user }
 
+    context "with a name that is too long" do
+      it "says so in English and in French", :aggregate_failures do
+        post_screen(name: "a" * 81)
+        expect(flash[:alert]).to eq("Name is too long (maximum is 80 characters)")
+
+        post_screen(name: "a" * 81, headers: french)
+        expect(flash[:alert]).to eq("Nom ne doit pas dépasser 80 caractères")
+      end
+    end
+
     context "with a comparator the form does not offer" do
       it "goes back with one error for it in English, saving nothing", :aggregate_failures do
         expect { post_screen(comparator: "bogus") }.not_to change(SavedScreener, :count)

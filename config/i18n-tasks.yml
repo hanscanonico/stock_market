@@ -10,12 +10,17 @@ search:
   exclude:
     - app/assets
 ignore_missing:
-  # English falls back to the date and error formats Rails ships; French overrides them.
-  - "{date,datetime}.*"
-  - "activemodel.errors.models.screener_criteria.*"
-  # llms.txt is English-only; the masthead status is optional.
-  - "seo.llms_txt.*"
-  - "support.array.*" # Rails ships the English
-  - "homepage.market_status"
-  # Article#translate reads articles.yml, not I18n.
-  - "{title,headline,description}"
+  en:
+    # Rails ships the English.
+    - "support.array.*"
+    - "errors.*"
+    - "activerecord.errors.messages.*"
+  all:
+    # English falls back to the date and error formats Rails ships; French overrides them.
+    - "{date,datetime}.*"
+    - "activemodel.errors.models.screener_criteria.*"
+    # llms.txt is English-only; the masthead status is optional.
+    - "seo.llms_txt.*"
+    - "homepage.market_status"
+    # Article#translate reads articles.yml, not I18n.
+    - "{title,headline,description}"

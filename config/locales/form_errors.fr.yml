@@ -1,0 +1,56 @@
+fr:
+  activemodel:
+    attributes:
+      screener_criteria:
+        period: "Période"
+        compare_period: "Période de comparaison"
+  activerecord:
+    attributes:
+      indicator_alert:
+        asset: "Actif"
+        period: "Période"
+        compare_period: "Période de comparaison"
+      saved_screener:
+        period: "Période"
+        compare_period: "Période de comparaison"
+    errors:
+      messages:
+        record_invalid: "La vérification a échoué : %{errors}"
+        restrict_dependent_destroy:
+          has_one: "Suppression impossible : %{record} en dépend"
+          has_many: "Suppression impossible : %{record} en dépendent"
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      accepted: "demande votre accord"
+      blank: "ne peut pas être vide"
+      confirmation: "ne correspond pas à : %{attribute}"
+      empty: "ne peut pas être vide"
+      equal_to: "doit valoir %{count}"
+      even: "doit être un nombre pair"
+      exclusion: "n'est pas disponible"
+      greater_than: "doit dépasser %{count}"
+      greater_than_or_equal_to: "doit valoir au moins %{count}"
+      in: "doit se situer dans %{count}"
+      inclusion: "ne fait pas partie des choix proposés"
+      invalid: "n'est pas valide"
+      less_than: "doit rester sous %{count}"
+      less_than_or_equal_to: "ne doit pas dépasser %{count}"
+      model_invalid: "La vérification a échoué : %{errors}"
+      not_a_number: "doit être un nombre"
+      not_an_integer: "doit être un nombre entier"
+      odd: "doit être un nombre impair"
+      other_than: "ne doit pas valoir %{count}"
+      password_too_long: "compte trop de caractères"
+      present: "doit rester vide"
+      required: "est obligatoire"
+      taken: "existe déjà"
+      too_long:
+        one: "ne doit pas dépasser 1 caractère"
+        other: "ne doit pas dépasser %{count} caractères"
+      too_short:
+        one: "doit compter au moins 1 caractère"
+        other: "doit compter au moins %{count} caractères"
+      wrong_length:
+        one: "doit compter exactement 1 caractère"
+        other: "doit compter exactement %{count} caractères"

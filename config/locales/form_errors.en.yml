@@ -1,0 +1,15 @@
+en:
+  activemodel:
+    attributes:
+      screener_criteria:
+        period: "Period"
+        compare_period: "Comparison period"
+  activerecord:
+    attributes:
+      indicator_alert:
+        asset: "Asset"
+        period: "Period"
+        compare_period: "Comparison period"
+      saved_screener:
+        period: "Period"
+        compare_period: "Comparison period"

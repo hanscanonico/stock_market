@@ -193,6 +193,16 @@ RSpec.describe "IndicatorAlerts" do
 
     before { sign_in user }
 
+    context "without an asset" do
+      it "says so in English and in French", :aggregate_failures do
+        post_alert(asset_id: "")
+        expect(error_messages).to eq(["Asset must exist"])
+
+        post_alert(asset_id: "", headers: french)
+        expect(error_messages).to eq(["Actif est obligatoire"])
+      end
+    end
+
     context "with a comparator the form does not offer" do
       it "answers the form with one error for it in English, saving nothing", :aggregate_failures do
         expect { post_alert(comparator: "bogus") }.not_to change(IndicatorAlert, :count)
