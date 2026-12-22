@@ -1,0 +1,28 @@
+<h3 class="text-base font-semibold mt-6"><%= index.name %></h3>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("daily_moves.tables.years", name: index.name) %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("daily_moves.columns.year") %></th>
+        <% index.recent_years.first.last.each_key do |size| %>
+          <th scope="col"><%= article_percent(size, precision: 0, signed: false) %> <span class="period-table-note"><%= t("daily_moves.columns.or_more") %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% index.recent_years.each do |year, sizes| %>
+        <tr>
+          <th scope="row"><%= year %></th>
+          <% sizes.each_value do |count| %>
+            <td>
+              <strong><%= count.total %></strong>
+              <% if count.total.positive? %>
+                <span class="period-table-note"><%= t("daily_moves.split", rises: count.rises, falls: count.falls) %></span>
+              <% end %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

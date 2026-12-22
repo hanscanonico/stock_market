@@ -1,0 +1,39 @@
+en:
+  daily_moves:
+    nav: "Days of 1%, 2% or more"
+    seo:
+      title: "How Often the S&P 500 Moves 1%, 2% or 3% in a Day, by Year"
+      description: "How many days the S&P 500 rose or fell by 1%, 2% or 3% in each year since 1957, and how often such days come. The same count for the CAC 40 since 1990."
+    llms_txt:
+      title: "Days of 1%, 2% or 3% moves in the S&P 500 and the CAC 40, by year"
+      description: "How many sessions of each year closed at least 1%, 2% or 3% up or down, this year against an average one, and how often such days come."
+    title: "How often the S&P 500 and the CAC 40 move by 1%, 2% or more in a day"
+    intro: "Here is how often each index ends a day at least 1%, 2% or 3% up or down, and how many such days there were in each year. The number changes a lot from one year to the next. Everything is counted again after each session."
+    size: "%{size}% or more"
+    now_html:
+      one: "%{size} in %{year}, up to %{date}: <strong>1 day</strong>. An average year has %{usual}."
+      other: "%{size} in %{year}, up to %{date}: <strong>%{count} days</strong>. An average year has %{usual}."
+    now_alone_html:
+      one: "%{size} in %{year}, up to %{date}: <strong>1 day</strong>."
+      other: "%{size} in %{year}, up to %{date}: <strong>%{count} days</strong>."
+    records: "Most days of %{size} in a year: %{most}, in %{most_year}. Fewest: %{fewest}, last seen in %{fewest_year}."
+    tables:
+      frequency: "%{name}: how often such days come"
+      years: "%{name}: number of days in each year"
+    since: "How often such days have come since %{year}:"
+    by_year: "Number of days in each year"
+    arrows: "Under each number, ↑ counts the rises and ↓ the falls."
+    split: "%{rises} ↑ %{falls} ↓"
+    one_in: "1 in %{count}"
+    columns:
+      size: "Move"
+      rises: "Rises"
+      falls: "Falls"
+      frequency: "How often"
+      days: "in days"
+      or_more: "or more"
+      year: "Year"
+    reading:
+      title: "How to read these tables"
+      closes: "A day's move runs from one close to the next. Swings within a session are not counted, and neither are dividends. A day of 3% also counts among those of 1% and 2%. The exact change decides, before rounding: a rise of 0.999%, often shown as 1.00%, is left out, so another count can differ by a day or two."
+      years: "The average, the highest and the lowest leave out the first year, which our history doesn't cover in full, and the year in progress. A frequency is a rounded average. In practice such days come in groups: one is often followed by another within a week."

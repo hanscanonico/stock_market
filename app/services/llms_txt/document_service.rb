@@ -21,6 +21,7 @@ module LlmsTxt
       "/record-highs" => "record_highs.llms_txt",
       "/best-and-worst-days" => "extremes.llms_txt",
       "/winning-and-losing-streaks" => "streaks.llms_txt",
+      "/big-daily-moves" => "daily_moves.llms_txt",
       "/returns-by-month" => "calendar_months.llms_txt",
       "/returns-by-weekday" => "weekdays.llms_txt",
       "/january-barometer" => "january_barometers.llms_txt",
