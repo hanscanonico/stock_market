@@ -1,0 +1,25 @@
+<% set_seo(title: t("super_bowls.seo.title"), description: t("super_bowls.seo.description"), canonical: super_bowls_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1 class="text-2xl font-bold"><%= t("super_bowls.title") %></h1>
+  <p class="mt-4"><%= t("super_bowls.intro") %></p>
+  <% if @page.last_date %>
+    <%= render "record", page: @page %>
+    <%= render "years", years: @page.years, last_date: @page.last_date %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("super_bowls.reading.title") %></h2>
+    <p class="mt-2"><%= t("super_bowls.reading.origin", right: @page.record.right_at_first, total: @page.record.total) %></p>
+    <% %w[chance prices].each do |note| %>
+      <p class="mt-2"><%= t("super_bowls.reading.#{note}") %></p>
+    <% end %>
+    <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("january_barometers.nav"), january_barometers_path %></li>
+      <li class="mt-1"><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
+      <li class="mt-1"><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+      <li class="mt-1"><%= link_to_article "time-in-the-market-vs-timing-the-market" %></li>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

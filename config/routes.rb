@@ -79,6 +79,7 @@ Rails.application.routes.draw do
     resources :quarters, path: "returns-by-quarter", only: :index
     resources :weekdays, path: "returns-by-weekday", only: :index
     resources :january_barometers, path: "january-barometer", only: :index
+    resources :super_bowls, path: "super-bowl-indicator", only: :index
     resources :presidential_cycles, path: "presidential-cycle", only: :index
     resources :presidents, path: "stocks-by-president", only: :index
     resources :elections, path: "cac-40-elections", only: :index

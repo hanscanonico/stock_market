@@ -1,0 +1,47 @@
+fr:
+  super_bowls:
+    nav: "Indicateur du Super Bowl"
+    seo:
+      title: "Indicateur du Super Bowl : chaque finale et le S&P 500"
+      description: "L'indicateur du Super Bowl vérifié sur chaque finale depuis 1967 : le vainqueur, sa conférence, l'année du S&P 500 et le nombre de fois où la règle a eu raison."
+    llms_txt:
+      title: "L'indicateur du Super Bowl, vérifié sur chaque finale depuis 1967"
+      description: "Le vainqueur de chaque Super Bowl et sa conférence, la variation du S&P 500 cette année-là, et le nombre de fois où la règle a eu raison."
+    title: "L'indicateur du Super Bowl : chaque vainqueur et l'année du S&P 500"
+    intro: "Selon une vieille blague de Wall Street, la Bourse américaine monte quand une équipe de la conférence NFC gagne le Super Bowl, la finale du championnat de football américain, et baisse quand une équipe de l'AFC l'emporte. Voici chaque finale depuis 1967, avec ce qu'a fait le S&P 500 cette année-là."
+    record_html: "La règle a eu raison <strong>%{right} années complètes sur %{total}</strong>. Dire chaque année « la Bourse va monter » aurait été juste %{rises} fois."
+    recent: "Sur les %{total} dernières années complètes, la règle a eu raison %{right} fois, et « la Bourse va monter » %{rises} fois."
+    current:
+      rise: "En %{year}, les %{team} ont gagné pour la %{conference} : la règle annonçait donc %{call}. Au %{date}, le S&P 500 était en hausse de %{change} sur l'année."
+      fall: "En %{year}, les %{team} ont gagné pour la %{conference} : la règle annonçait donc %{call}. Au %{date}, le S&P 500 était en baisse de %{change} sur l'année."
+    calls:
+      nfc: "une hausse"
+      afc: "une baisse"
+    next_game: "Le prochain Super Bowl a lieu le %{date}."
+    conferences:
+      nfc: "NFC"
+      afc: "AFC"
+    record_table: "Le S&P 500 les années où chaque conférence a gagné"
+    sides:
+      nfc: "Victoire NFC"
+      afc: "Victoire AFC"
+      all: "Toutes"
+    years_table: "Chaque vainqueur et l'année du S&P 500"
+    columns:
+      side: "Super Bowl"
+      full_years: "Années complètes"
+      rises: "Années en hausse"
+      average: "Variation moyenne"
+      year: "Année"
+      winner: "Vainqueur"
+      change: "S&P 500"
+      verdict: "La règle a eu"
+    so_far: "au %{date}"
+    verdicts:
+      right: "raison"
+      wrong: "tort"
+    reading:
+      title: "Pourquoi elle a semblé si bonne"
+      origin: "Le journaliste sportif Leonard Koppett a décrit cette règle en 1978. Sa version laissait du côté de la NFC les Pittsburgh Steelers et les Baltimore Colts, d'anciens clubs de la NFL passés dans l'AFC. Vérifiée ainsi sur le S&P 500, elle avait eu raison 10 années sur 11 jusqu'en 1977. L'exception était 1970, où l'indice avait monté de 0,1 %. Sur toutes les années complètes, cette version a eu raison %{right} fois sur %{total}."
+      chance: "Rien ne relie un match de football américain au cours des actions. Les équipes de la NFC ont gagné tous les Super Bowls de 1985 à 1997, et la Bourse a monté 11 de ces 13 années. Avec assez de sports et assez d'années, un résultat finit toujours par sembler suivre la Bourse."
+      prices: "Chaque variation va de la dernière clôture d'une année à celle de l'année suivante, sans les dividendes. Seul son sens compte : 2011 est une baisse, car l'indice a fini l'année 0,04 point plus bas. Avant la fusion de 1970, les deux camps étaient la NFL, notée ici NFC, et l'AFL, notée AFC."
