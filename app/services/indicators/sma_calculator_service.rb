@@ -17,18 +17,18 @@ module Indicators
     private
 
     def value_series
-      warmup_closes = @warmup_values.map(&:close)
-      actual_closes = @asset_values.map(&:close)
-      all_closes = warmup_closes + actual_closes
-      offset = warmup_closes.length
+      closes = (@warmup_values + @asset_values).map(&:close)
+      averages = window_sums(closes).map { |sum| sum / @period.to_f }
 
-      actual_closes.each_with_index.map do |_, i|
-        full_i = i + offset
-        next nil if full_i < @period - 1
+      (Array.new(@period - 1) + averages).first(closes.size).last(@asset_values.size)
+    end
 
-        window = all_closes[(full_i - @period + 1)..full_i]
-        window.sum / @period.to_f
-      end
+    # A running sum is exact on stored prices, but would drift on the floats of an Arena replay.
+    def window_sums(closes)
+      return closes.each_cons(@period).map(&:sum) unless closes.all?(BigDecimal)
+
+      sum = closes.first(@period).sum
+      [sum] + closes.drop(@period).zip(closes).map { |entering, leaving| sum += entering - leaving }
     end
   end
 end
