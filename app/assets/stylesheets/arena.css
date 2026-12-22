@@ -283,7 +283,8 @@
   }
 }
 
-.arena-singles :is(tbody th, thead th:first-child) {
+.arena-singles tbody th,
+.arena-singles thead th:first-child {
   position: sticky;
   left: 0;
   background: var(--paper-soft);

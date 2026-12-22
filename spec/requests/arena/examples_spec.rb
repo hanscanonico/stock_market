@@ -20,6 +20,14 @@ RSpec.describe "Arena::Examples" do
     end
   end
 
+  it "leaves out what holding gave while the tests cover different days" do
+    create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "SPY")
+    create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY", benchmark_return_pct: -12)
+    get "/alpha-arena/examples"
+
+    expect(response.parsed_body.css(".arena-singles .arena-benchmark-row td").map(&:text)).to eq(["—", "$105,000"])
+  end
+
   it "reads the asset from the address only" do
     get "/alpha-arena/examples/golden-cross?asset=btc-usd"
 
