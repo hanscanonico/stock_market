@@ -5,6 +5,7 @@ module Assets
   class BearMarketsService
     include Callable
     include ArticleDataQueries
+    include ClosesAhead
 
     MONTHS_AFTER = [6, 12, 36].freeze
     ENTRY = 0.8
@@ -72,15 +73,5 @@ module Assets
       Horizon.new(rises: changes.count(&:positive?), total: changes.size,
                   usual_rise_share: (usual.count(&:positive?) * 100.0 / usual.size if usual.any?))
     end
-
-    # Nil until the prices reach the end of the window.
-    def change_after(index, months)
-      target = @dates[index] >> months
-      return if target > @dates.last
-
-      change(index, (@dates.bsearch_index { |date| date > target } || @dates.size) - 1)
-    end
-
-    def change(from, to) = ((@closes[to] / @closes[from]) - 1) * 100
   end
 end

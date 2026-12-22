@@ -1,0 +1,22 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe RecordHighsHelper do
+  helper ArticlesHelper
+
+  def outcome(rise_share) = Assets::RecordHighsService::Outcome.new(total: 10, rise_share: rise_share, average: 1.0)
+
+  def index
+    horizons = { 12 => [71.4, 69.6], 60 => [39.0, 72.2] }.transform_values do |record, any_day|
+      Assets::RecordHighsService::Horizon.new(after_record: outcome(record), after_any_day: outcome(any_day))
+    end
+    instance_double(RecordHighs::IndexPage::Index, name: "S&P 500", horizons: horizons)
+  end
+
+  it "answers in a sentence, one and five years after a record" do
+    expect(helper.record_answer_text(index))
+      .to eq("One year after a record, the S&P 500 was higher in 71% of cases, against 70% after any day. " \
+             "Five years after, in 39%, against 72%.")
+  end
+end

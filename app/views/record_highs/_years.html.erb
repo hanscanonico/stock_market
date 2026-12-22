@@ -1,0 +1,23 @@
+<h2 class="text-lg font-semibold mt-6"><%= t("record_highs.by_year") %></h2>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("record_highs.by_year") %>">
+  <table class="period-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("record_highs.columns.year") %></th>
+        <% indexes.each do |index| %>
+          <th scope="col"><%= index.name %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% years.each do |year| %>
+        <tr>
+          <th scope="row"><%= year %></th>
+          <% indexes.each do |index| %>
+            <td><%= index.records_in(year) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

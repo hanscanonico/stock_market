@@ -21,6 +21,7 @@ RSpec.describe "French tool and support pages" do
     "/cac-40-stocks" => "/fr/cac-40-stocks",
     "/holding-periods" => "/fr/holding-periods",
     "/bear-markets" => "/fr/bear-markets",
+    "/record-highs" => "/fr/record-highs",
     "/when-stocks-fall" => "/fr/when-stocks-fall",
     "/stock-alerts" => "/fr/stock-alerts",
     "/investment_simulations" => "/fr/investment_simulations",
