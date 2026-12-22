@@ -35,11 +35,11 @@ module Investments
     end
 
     def asset_symbol
-      @params[:asset_symbol]
+      SymbolsNames::Successors.current(@params[:asset_symbol])
     end
 
     def comparison_asset_symbol
-      @params[:comparison_asset_symbol].presence
+      SymbolsNames::Successors.current(@params[:comparison_asset_symbol].presence)
     end
 
     def quick_select_base_params
