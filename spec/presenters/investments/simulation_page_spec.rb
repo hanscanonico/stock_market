@@ -111,6 +111,24 @@ RSpec.describe Investments::SimulationPage do
     end
   end
 
+  describe "symbols the price source has renamed" do
+    subject(:page) do
+      build_page(asset_symbol: "BK", comparison_asset_symbol: "MMC", amount: "100", start_date: 2.months.ago.to_date.to_s)
+    end
+
+    before do
+      [create(:stock, symbol: "BNY"), create(:stock, symbol: "MRSH")].each do |stock|
+        create(:stock_value, asset: stock, date: 2.months.ago, close: 100.0)
+        create(:stock_value, asset: stock, date: 1.month.ago, close: 110.0)
+      end
+    end
+
+    it "simulates the assets they became", :aggregate_failures do
+      expect(page).to have_attributes(asset_symbol: "BNY", comparison_asset_symbol: "MRSH")
+      expect(page.result).to include(:comparison)
+    end
+  end
+
   describe "a successful simulation" do
     subject(:page) do
       build_page(asset_symbol: stock.symbol, amount: "100", start_date: 2.months.ago.to_date.to_s)
