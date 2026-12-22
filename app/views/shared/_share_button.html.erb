@@ -1,0 +1,7 @@
+<%# locals: (style: "btn-outline") %>
+<button type="button" class="btn <%= style %> btn-sm"
+        data-controller="clipboard"
+        data-clipboard-copied-label="<%= t("shared.share_button.copied") %>"
+        data-action="click->clipboard#copy">
+  <%= t("shared.share_button.label") %>
+</button>

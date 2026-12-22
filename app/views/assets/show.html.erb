@@ -25,12 +25,7 @@
     <%= link_to t("assets.show.back"), instruments_path, class: "asset-breadcrumb" %>
     <div class="asset-topbar-actions">
       <%= render "shared/watchlist_toggle", asset: @show.asset %>
-      <button type="button" class="btn btn-outline btn-sm"
-              data-controller="clipboard"
-              data-clipboard-copied-label="<%= t("assets.show.share_copied") %>"
-              data-action="click->clipboard#copy">
-        <%= t("assets.show.share") %>
-      </button>
+      <%= render "shared/share_button" %>
       <% if @show.testable? %>
         <%= link_to t("assets.show.test_strategy"), new_arena_backtest_path(@show.strategy_test_params), class: "btn btn-outline btn-sm", rel: "nofollow" %>
       <% end %>

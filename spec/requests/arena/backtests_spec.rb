@@ -223,6 +223,19 @@ RSpec.describe "Arena::Backtests" do
       expect(response.body).to include('name="robots" content="noindex')
     end
 
+    it "gives a shared link's preview the result, once there is one", :aggregate_failures do
+      description = -> { response.parsed_body.at("meta[property='og:description']")["content"] }
+
+      get arena_backtest_path(backtest)
+      expect(description.call).to eq("$100,000 became $112,000 from Mar 3, 2025 to Mar 28, 2025. " \
+                                     "A hypothetical backtest on real past prices.")
+      expect(response.parsed_body.at("[data-controller=clipboard]").text.strip).to eq("Share")
+
+      get arena_backtest_path(create(:arena_backtest, user: user))
+      expect(description.call).to start_with("See what $100,000 would have become.")
+      expect(response.parsed_body.at("[data-controller=clipboard]")).to be_nil
+    end
+
     it "offers entering the Arena to its owner only" do
       get arena_backtest_path(backtest)
       expect(response.body).not_to include(I18n.t("arena.backtests.show.enter_arena"))

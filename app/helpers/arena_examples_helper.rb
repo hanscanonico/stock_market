@@ -8,6 +8,13 @@ module ArenaExamplesHelper
       symbol: example.benchmark_symbol, benchmark: arena_money(example.benchmark_value))
   end
 
+  # What the preview of a shared link says: the result, once there is one.
+  def arena_backtest_description(page)
+    return t("arena.backtests.new.intro") unless page.status_succeeded?
+
+    "#{arena_example_line(page.backtest)} #{t('arena.backtests.show.shared_note')}"
+  end
+
   def arena_single_result(result)
     value = arena_money(result.final_value)
     path = arena_example_path(**result.example.path_params)

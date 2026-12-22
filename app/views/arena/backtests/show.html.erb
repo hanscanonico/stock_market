@@ -1,4 +1,4 @@
-<% set_seo(title: t("arena.backtests.show.title", strategy: @page.strategy_label), description: t("arena.backtests.new.intro"), noindex: true) %>
+<% set_seo(title: t("arena.backtests.show.title", strategy: @page.strategy_label), description: arena_backtest_description(@page), noindex: true) %>
 <%= turbo_stream_from @page.backtest if @page.running? %>
 
 <div class="container mt-6">
@@ -34,6 +34,7 @@
       <% if @page.rerun_params %>
         <%= button_to t("arena.backtests.show.rerun"), run_arena_backtest_path, params: @page.rerun_params, class: "btn btn-secondary btn-sm" %>
       <% end %>
+      <%= render "shared/share_button" if @page.status_succeeded? %>
     </div>
   </div>
 
