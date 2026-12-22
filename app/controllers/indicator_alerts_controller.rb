@@ -13,6 +13,7 @@ class IndicatorAlertsController < ApplicationController
     @pagy, @indicator_alerts = pagy(
       current_user.indicator_alerts.includes(:asset).order(created_at: :desc), raise_range_error: true
     )
+    @current_values = IndicatorAlerts::CurrentValues.build(alerts: @indicator_alerts)
     @alertable_configs = alertable_configs
   rescue Pagy::RangeError
     redirect_to indicator_alerts_path
@@ -57,7 +58,7 @@ class IndicatorAlertsController < ApplicationController
     @indicator_alert.update_columns(active: !@indicator_alert.active, updated_at: Time.current)
 
     respond_to do |format|
-      format.turbo_stream
+      format.turbo_stream { @current_values = IndicatorAlerts::CurrentValues.build(alerts: [@indicator_alert]) }
       format.html { redirect_to indicator_alerts_path }
     end
   end

@@ -1,0 +1,6 @@
+en:
+  alert_values:
+    line: "On %{date}: %{sides}"
+    side: "%{name} at %{value}"
+    missing: "%{name} has no value yet"
+    no_prices: "No prices yet"

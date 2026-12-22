@@ -361,14 +361,21 @@ RSpec.describe "Indicator Alerts", :js do
   describe "alert index actions" do
     let!(:alert) { create(:indicator_alert, user: user, asset: stock) }
 
+    before do
+      dates = Array.new(30) { |i| Date.new(2026, 12, 21) - 29 + i }
+      seed_asset_values(stock, dates) { |_date, i| { close: 100 + i } }
+    end
+
     it "toggles an alert paused, then deletes it", :aggregate_failures do
       visit indicator_alerts_path
+      expect(page).to have_text("On Dec 21, 2026: RSI (14) at 100")
 
       # badge-success = active, badge-info = paused
       expect(page).to have_css(".badge-success")
 
       click_button I18n.t("alerts.actions.pause")
       expect(page).to have_css(".badge-info")
+      expect(page).to have_text("On Dec 21, 2026: RSI (14) at 100")
 
       accept_confirm do
         click_button I18n.t("alerts.actions.delete")

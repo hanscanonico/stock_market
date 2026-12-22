@@ -23,6 +23,13 @@ module IndicatorAlertsHelper
     t("alerts.measure", name: alert_left_label(alert), value: value&.round(4))
   end
 
+  def alert_current_values(line)
+    return t("alert_values.no_prices") if line.bar_date.nil?
+
+    sides = line.sides.map { |side| alert_side(side) }
+    t("alert_values.line", date: l(line.bar_date, format: :session), sides: sides.join(", "))
+  end
+
   # Only a condition we could save: the address of the form can hold anything.
   def alert_filled_in?(alert)
     condition = ScreenerCriteria.new(alert.attributes.slice(*ScreenerCriteria.attribute_names))
@@ -66,5 +73,15 @@ module IndicatorAlertsHelper
       [config.kind.to_s, { periods: config.selectable_periods, outputs: outputs }]
     end
     registry.to_json
+  end
+
+  private
+
+  def alert_side(side)
+    name = alert_series_label(side.kind, side.period, side.output)
+    return t("alert_values.missing", name: name) if side.value.nil?
+
+    value = number_with_precision(side.value, precision: 4, strip_insignificant_zeros: true)
+    t("alert_values.side", name: name, value: value)
   end
 end
