@@ -44,16 +44,14 @@ RSpec.describe "Arena::Backtests" do
   end
 
   describe "POST /alpha-arena/backtests" do
-    before do
-      dates = (Date.new(2024, 3, 1)..Date.new(2025, 4, 30)).select(&:on_weekday?)
-      [*create_list(:stock, 10), *create_list(:crypto, 4)].each { |asset| seed_asset_values(asset, dates) }
-    end
-
+    let(:dates) { (Date.new(2024, 3, 1)..Date.new(2025, 4, 30)).select(&:on_weekday?) }
     let(:written) do
       { strategy_key: "custom_rules", horizon: "continuous", starts_on: "2025-03-03",
         config: { top_n: "4", category: "crypto", buy: { "0" => { indicator_kind: "rsi", period: "14", output: "value",
                                                                   comparator: "is_below", threshold: "31" } } } }
     end
+
+    before { create_list(:crypto, 4).each { |asset| seed_asset_values(asset, dates) } }
 
     it "asks a guest to sign up, and brings their strategy back once they are in" do
       expect { post arena_backtests_path, params: written }.not_to change(Arena::Backtest, :count)
@@ -125,6 +123,8 @@ RSpec.describe "Arena::Backtests" do
     end
 
     context "with the form as a browser sends it" do
+      before { create_list(:stock, 10).each { |asset| seed_asset_values(asset, dates) } }
+
       def submitted(form)
         fields = form.css("input[name], select[name]").reject do |field|
           field["type"] == "checkbox" || field.ancestors("fieldset[disabled]").any?
