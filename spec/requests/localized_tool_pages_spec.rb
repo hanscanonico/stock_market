@@ -30,6 +30,7 @@ RSpec.describe "French tool and support pages" do
     "/returns-by-month" => "/fr/returns-by-month",
     "/returns-by-quarter" => "/fr/returns-by-quarter",
     "/returns-by-weekday" => "/fr/returns-by-weekday",
+    "/next-year-returns" => "/fr/next-year-returns",
     "/january-barometer" => "/fr/january-barometer",
     "/super-bowl-indicator" => "/fr/super-bowl-indicator",
     "/presidential-cycle" => "/fr/presidential-cycle",

@@ -70,7 +70,7 @@ module Articles
     def row((previous_date, previous), (date, close), as_of)
       return if (@from_year && date.year < @from_year) || !comparable?(previous_date, date, as_of)
 
-      Row.new(year: date.year, change: ((close / previous) - 1) * 100, ytd: date == as_of && unfinished?(date))
+      Row.new(year: date.year, change: change_percent(previous, close), ytd: date == as_of && unfinished?(date))
     end
 
     def unfinished?(date)

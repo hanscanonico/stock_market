@@ -78,6 +78,7 @@ Rails.application.routes.draw do
     resources :calendar_months, path: "returns-by-month", only: :index
     resources :quarters, path: "returns-by-quarter", only: :index
     resources :weekdays, path: "returns-by-weekday", only: :index
+    resources :next_years, path: "next-year-returns", only: :index
     resources :january_barometers, path: "january-barometer", only: :index
     resources :super_bowls, path: "super-bowl-indicator", only: :index
     resources :presidential_cycles, path: "presidential-cycle", only: :index

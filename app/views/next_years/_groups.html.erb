@@ -1,0 +1,22 @@
+<h3 class="text-base font-semibold mt-6"><%= title %></h3>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= label %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <% [kind, "rises", "average", "worst"].each do |column| %>
+          <th scope="col"><span class="whitespace-normal"><%= t("next_years.columns.#{column}") %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% groups.each do |group| %>
+        <tr>
+          <th scope="row"><span class="whitespace-normal"><%= next_year_group_name(group) %></span></th>
+          <td><%= t("next_years.rises", rises: group.rises, total: group.total) %></td>
+          <td class="<%= article_change_class(group.average) %>"><%= article_percent(group.average) %></td>
+          <td class="<%= article_change_class(group.worst.change) %>"><%= article_percent(group.worst.change) %> <span class="period-table-note"><%= group.worst.year %></span></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

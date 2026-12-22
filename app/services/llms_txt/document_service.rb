@@ -29,6 +29,7 @@ module LlmsTxt
       "/returns-by-month" => "calendar_months.llms_txt",
       "/returns-by-quarter" => "quarters.llms_txt",
       "/returns-by-weekday" => "weekdays.llms_txt",
+      "/next-year-returns" => "next_years.llms_txt",
       "/january-barometer" => "january_barometers.llms_txt",
       "/super-bowl-indicator" => "super_bowls.llms_txt",
       "/presidential-cycle" => "presidential_cycles.llms_txt",

@@ -1,0 +1,36 @@
+<h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<ul class="mt-2">
+  <% next_year_facts(index).each do |fact| %>
+    <li class="mt-1"><%= fact %></li>
+  <% end %>
+</ul>
+<%= render "groups", title: t("next_years.kinds_table"), label: t("next_years.kinds_label", name: index.name),
+                     kind: "that_year", groups: index.kinds_and_any_year %>
+<%= render "groups", title: t("next_years.runs_table"), label: t("next_years.runs_label", name: index.name),
+                     kind: "run", groups: index.runs %>
+<p class="mt-2"><%= t("next_years.first_run", year: index.years.first.year) %></p>
+<h3 class="text-base font-semibold mt-6"><%= t("next_years.years_table") %></h3>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("next_years.years_label", name: index.name) %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <% %w[year change next_year].each do |column| %>
+          <th scope="col"><span class="whitespace-normal"><%= t("next_years.columns.#{column}") %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% index.best_to_worst.each do |year| %>
+        <tr>
+          <th scope="row"><%= year.year %></th>
+          <%= next_year_change_cell(year) %>
+          <%= next_year_change_cell(year.following) %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<% if index.current %>
+  <p class="text-muted text-sm mt-2"><%= t("quarters.asterisk", date: l(index.last_date, format: :session)) %></p>
+<% end %>
+<p class="mt-2"><%= t("next_years.notes.#{index.key}") %></p>

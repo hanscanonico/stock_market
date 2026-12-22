@@ -1,0 +1,71 @@
+fr:
+  next_years:
+    nav: "Après une bonne ou une mauvaise année"
+    seo:
+      title: "CAC 40 : qu'a fait la Bourse après une année de hausse ?"
+      description: "Chaque année du CAC 40 depuis 1991 et du S&P 500 depuis 1928, et ce qu'a fait la suivante, après une forte hausse, une baisse ou plusieurs hausses de suite."
+    llms_txt:
+      title: "La Bourse après une bonne ou une mauvaise année"
+      description: "Combien de fois le CAC 40 (depuis 1991) et le S&P 500 (depuis 1928) ont monté l'année d'après, selon l'ampleur de la hausse ou de la baisse et le nombre de hausses ou de baisses de suite, avec la moyenne, la pire année et chaque année à côté de la suivante."
+    title: "Ce que la Bourse a fait après une bonne ou une mauvaise année"
+    intro: "Après une bonne année, la Bourse continue-t-elle de monter ou redescend-elle ? Voici ce que chaque indice a fait l'année d'après, pour chaque hausse et chaque baisse."
+    kinds:
+      strong: "+20 % ou plus"
+      good: "+10 % à +20 %"
+      small: "0 % à +10 %"
+      weak: "−10 % à 0 %"
+      bad: "Sous −10 %"
+      any: "Toutes"
+    kinds_in_text:
+      strong: "à +20 % ou plus"
+      good: "entre +10 % et +20 %"
+      small: "entre 0 % et +10 %"
+      weak: "entre −10 % et 0 %"
+      bad: "sous −10 %"
+    runs:
+      gains:
+        exact:
+          one: "1 hausse"
+          other: "%{count} hausses de suite"
+        longest: "%{count} hausses de suite ou plus"
+      falls:
+        exact:
+          one: "1 baisse"
+          other: "%{count} baisses de suite"
+        longest: "%{count} baisses de suite ou plus"
+    rises: "%{rises} sur %{total}"
+    facts:
+      so_far_html: "<strong>%{year}, jusqu'à la clôture du %{date} : %{change}</strong>"
+      full_html: "<strong>%{year} : %{change}</strong>"
+      kind: "Après les années passées %{kind}, l'indice a monté l'année suivante %{rises} fois sur %{total}. Après une année quelconque : %{any_rises} fois sur %{any_total}."
+      run:
+        gains:
+          so_far: "Si %{year} finit en hausse, ce sera la %{count}e année de hausse de suite. Après %{group}, l'indice a monté l'année suivante %{rises} fois sur %{total}."
+          full: "%{year} a été la %{count}e année de hausse de suite. Après %{group}, l'indice a monté l'année suivante %{rises} fois sur %{total}."
+        falls:
+          so_far: "Si %{year} finit en baisse, ce sera la %{count}e année de baisse de suite. Après %{group}, l'indice a monté l'année suivante %{rises} fois sur %{total}."
+          full: "%{year} a été la %{count}e année de baisse de suite. Après %{group}, l'indice a monté l'année suivante %{rises} fois sur %{total}."
+    kinds_table: "Après chaque type d'année"
+    kinds_label: "%{name} : l'année qui suit chaque type d'année"
+    runs_table: "Après plusieurs hausses ou baisses de suite"
+    runs_label: "%{name} : l'année qui suit plusieurs hausses ou baisses de suite"
+    years_table: "Chaque année, de la meilleure à la pire, et la suivante"
+    years_label: "%{name} : variation de chaque année et de la suivante"
+    columns:
+      that_year: "Cette année-là"
+      run: "Série"
+      rises: "Hausses l'année d'après"
+      average: "Moyenne l'année d'après"
+      worst: "Pire année d'après"
+      year: "Année"
+      change: "Variation"
+      next_year: "Année d'après"
+    first_run: "Une série qui a pu commencer avant %{year}, notre première année, n'est pas comptée."
+    empty: "Pas encore assez de clôtures pour comparer deux années."
+    notes:
+      sp500: "2011 compte comme une baisse, car l'indice l'a finie 0,04 point plus bas. 1947 a fini là où elle avait commencé : elle arrête donc une série. L'indice compte 500 actions depuis le 4 mars 1957. Avant cette date, les chiffres sont ceux de l'indice de 90 actions qui l'a précédé."
+      cac40: "Nos clôtures du CAC 40 commencent en mars 1990 : 1991 est donc sa première année entière."
+    reading:
+      title: "Bien lire ces tableaux"
+      groups: "La plupart des groupes comptent peu d'années : un ou deux résultats les changent beaucoup, et un écart entre deux groupes peut être dû au hasard. Une année pile à une limite compte dans le groupe du dessus : +10,0 % est dans la ligne de +10 % à +20 %."
+      changes: "Une année va de la dernière clôture de l'année d'avant à sa propre dernière clôture, sans les dividendes. Elle entre dans les comptes une fois l'année suivante terminée."
