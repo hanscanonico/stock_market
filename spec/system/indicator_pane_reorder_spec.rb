@@ -146,6 +146,7 @@ RSpec.describe "Indicator pane reorder", :js do
 
     expect(page).to have_css(".macd-pane:not([hidden]) ~ .rsi-pane:not([hidden])")
     expect(page).to have_css("#indicator-pane-rsi", count: 1, visible: :all)
+    expect(page).to have_css(".rsi-pane + #indicator-active-panes", visible: :all)
     eventually(all(eq([100, 180]))) { x_ranges }
     visit_with_panes("macd", "rsi")
     expect(pane_order).to eq(%w[macd rsi])

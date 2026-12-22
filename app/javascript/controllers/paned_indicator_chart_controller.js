@@ -33,7 +33,7 @@ export default class extends Controller {
     window.removeEventListener("price-chart:zoom-reset", this.#resetHandler)
     window.removeEventListener("price-chart:ready", this.#readyHandler)
     document.body.removeEventListener(this.#datasetsEventName, this.#datasetsHandler)
-    // Still connected means a pane or block drag moved it: keep its chart; price-chart:ready redraws it.
+    // Still connected means a drag moved the pane, or the block around it: keep its chart.
     if (this.#chart && !this.element.isConnected) {
       this.#chart.destroy()
       this.#chart = null

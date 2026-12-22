@@ -1,6 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Near-clone of pane_sort_controller, scoped to .asset-block[data-block-key].
 export default class extends Controller {
   static targets = ["handle"]
   static values = { reorderUrl: String }
