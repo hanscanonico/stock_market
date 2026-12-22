@@ -10,12 +10,16 @@ RSpec.describe "Footer" do
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "groups its links under a title that names each list", :aggregate_failures do
+    it "groups its links under a title that names each list" do
       visit "/support"
 
-      expect(lists.keys).to eq(["Markets", "Index history", "Tools", "VantageLedger"])
-      expect(lists["Index history"]).to include("Returns by month", "Record highs", "Bear markets")
-      expect(lists["VantageLedger"]).to eq(["Pricing", "About", "Support", "Privacy", "Cookie settings", "Version française"])
+      expect(lists).to eq(
+        "Markets" => ["Assets", "Market movers", "Best performers", "CAC 40 stocks", "Markets this year", "Stock splits"],
+        "Index history" => ["Returns by holding period", "Returns by month", "January barometer", "Record highs", "Bear markets",
+                            "When stocks fall"],
+        "Tools" => ["Investment Simulation", "Compare", "Stock alerts"],
+        "VantageLedger" => ["Pricing", "About", "Support", "Privacy", "Cookie settings", "Version française"]
+      )
     end
 
     it "leaves pricing out for a Pro account, in French too", :aggregate_failures do
