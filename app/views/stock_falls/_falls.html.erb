@@ -1,0 +1,31 @@
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("stock_falls.table") %>">
+  <table class="period-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("stock_falls.month") %></th>
+        <% page.columns.each_key do |market| %>
+          <th scope="col"><%= t("stock_falls.markets.#{market}") %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.falls.each do |fall| %>
+        <tr>
+          <th scope="row"><%= l(fall.month, format: "%b %Y") %></th>
+          <% page.columns.each_value do |symbol| %>
+            <td class="<%= article_change_class(fall.changes[symbol]) %>"><%= article_percent(fall.changes[symbol]) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row"><%= t("stock_falls.rose") %></th>
+        <td></td>
+        <% rise_counts(page.rises).each_value do |count| %>
+          <td><%= count %></td>
+        <% end %>
+      </tr>
+    </tfoot>
+  </table>
+</div>

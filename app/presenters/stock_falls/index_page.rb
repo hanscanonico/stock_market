@@ -1,0 +1,37 @@
+# frozen_string_literal: true
+
+module StockFalls
+  class IndexPage
+    STOCKS = "SPY"
+    MARKETS = { treasuries: "TLT", gold: "GLD", euro: "EURUSD=X", bitcoin: "BTC-USD", cac40: "^FCHI" }.freeze
+    # The gold fund's first full month.
+    SINCE = Date.new(2004, 12, 1)
+    YEARS = [3, 5, 10, 20].freeze
+
+    Rises = Data.define(:count, :total)
+
+    def self.build = new
+
+    delegate :last_month, to: :result, allow_nil: true
+
+    def any? = result.present?
+    def columns = { stocks: STOCKS, **MARKETS }
+    def markets = MARKETS
+    def years = YEARS
+    def falls = result.falls.reverse
+    def correlations(symbol) = result.correlations.fetch(symbol)
+
+    def rises
+      @rises ||= MARKETS.transform_values do |symbol|
+        changes = result.falls.filter_map { |fall| fall.changes[symbol]&.round(1) }
+        Rises.new(count: changes.count(&:positive?), total: changes.size)
+      end
+    end
+
+    private
+
+    def result
+      @result ||= Assets::FallingMonthsService.call(symbol: STOCKS, others: MARKETS.values, since: SINCE, years: YEARS)
+    end
+  end
+end

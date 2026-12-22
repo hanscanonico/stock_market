@@ -15,6 +15,7 @@ module LlmsTxt
       "/cac-40-stocks" => "cac40_stocks.llms_txt",
       "/holding-periods" => "holding_periods.llms_txt",
       "/bear-markets" => "bear_markets.llms_txt",
+      "/when-stocks-fall" => "stock_falls.llms_txt",
       "/stock-splits" => "stock_splits.llms_txt",
       "/compare" => "seo.compare",
       "/stock-alerts" => "stock_alerts.llms_txt",
