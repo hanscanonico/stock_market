@@ -47,10 +47,6 @@ class AssetSyncRun < ApplicationRecord
     succeeded_count + failed_count
   end
 
-  def pending_count
-    [total_count - reported_count, 0].max
-  end
-
   def failure_share
     total_count.zero? ? 0.0 : failed_count.fdiv(total_count)
   end

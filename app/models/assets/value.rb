@@ -27,7 +27,6 @@ module Assets
       scope = scope.on_or_before(end_date) if end_date
       scope.chronological
     }
-    scope :latest, -> { order(date: :desc).limit(1) }
 
     # { asset_id => last close on or before +date+ }, leaving out those more than +max_age+ days old.
     def self.closes_at(date, asset_ids:, max_age:)
@@ -73,10 +72,6 @@ module Assets
       return if prior.nil? || prior.close.zero?
 
       ((close - prior.close) / prior.close * 100).round(2)
-    end
-
-    def price_change
-      close - open
     end
 
     private

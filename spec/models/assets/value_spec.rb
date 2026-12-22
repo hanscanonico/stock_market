@@ -67,12 +67,6 @@ RSpec.describe Assets::Value do
       end
     end
 
-    describe ".latest" do
-      it "returns the most recent stock value" do
-        expect(stock.asset_values.latest.first).to eq(new_value)
-      end
-    end
-
     describe ".chronological" do
       it "orders by date ascending" do
         expect(stock.asset_values.chronological).to eq([old_value, new_value])
@@ -263,14 +257,6 @@ RSpec.describe Assets::Value do
 
     it "is nil after a close of zero" do
       expect(stock_value.change_percent_since(build(:stock_value, close: 0))).to be_nil
-    end
-  end
-
-  describe "#price_change" do
-    let(:stock_value) { build(:stock_value, open: 100.0, close: 105.0) }
-
-    it "calculates the price change" do
-      expect(stock_value.price_change).to eq(5.0)
     end
   end
 end
