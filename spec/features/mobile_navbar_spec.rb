@@ -53,6 +53,21 @@ RSpec.describe "Mobile navbar", :js do
     end
   end
 
+  [320, 360].each do |width|
+    context "on a #{width} px phone in French, whose sign-up links are the longest" do
+      before do
+        emulate_phone(width)
+        visit root_path(locale: :fr)
+      end
+
+      it "keeps the menu button on screen", :aggregate_failures do
+        expect(page).to have_link(I18n.t("nav.sign_up", locale: :fr))
+        expect(layout_width).to eq(width)
+        expect(offscreen_navbar_controls).to be_empty
+      end
+    end
+  end
+
   context "with the menu open" do
     before do
       emulate_phone(390)
