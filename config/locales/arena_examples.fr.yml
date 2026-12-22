@@ -29,8 +29,9 @@ fr:
       single:
         heading: "Les mêmes règles sur un seul actif"
         name: "%{name} sur %{asset}"
-        lead: "Les mêmes règles, sur %{asset} uniquement. Le reste du temps, l'argent attend en liquidités."
-        tally: "%{total} tests portent sur un seul actif. Mieux que le conserver\_: %{won}. Plus forte baisse moins profonde\_: %{calmer}."
+        lead: "La stratégie « %{strategy} », sur %{asset} uniquement. Le reste du temps, l'argent attend en liquidités."
+        winner: "%{result}, mieux que conserver"
+        tally: "%{total} tests portent sur un seul actif. Mieux que de le conserver\_: %{won}. Plus forte baisse moins profonde\_: %{calmer}."
         legend: "Ce que sont devenus %{stake}. En vert et en gras : plus qu'en conservant l'actif."
         asset: "Actif"
         holding: "Simple conservation"

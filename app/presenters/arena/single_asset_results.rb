@@ -4,7 +4,7 @@ module Arena
   # The stored results of the ready-made strategies on one asset at a time.
   class SingleAssetResults
     def self.build(templates: RuleTemplate.all)
-      stored = Backtest.asset_examples.without_series.where(example_key: templates.map(&:key))
+      stored = Backtest.asset_examples.without_series.where(example_key: templates.map(&:key), example_symbol: Example::ASSETS)
       new(templates: templates, stored: stored.index_by { |result| [result.example_key, result.example_symbol] })
     end
 
@@ -13,16 +13,17 @@ module Arena
       @stored = stored
     end
 
-    delegate :any?, to: :@stored
+    delegate :many?, to: :@stored
 
     def symbols = Example::ASSETS.select { |symbol| @stored.keys.any? { |_, stored| stored == symbol } }
     def templates = @templates.select { |template| @stored.keys.any? { |stored, _| stored == template.key } }
 
     def result(template, symbol) = @stored[[template.key, symbol]]
 
-    # Runs on one asset cover the same days, so any of them tells what holding it gave.
+    # Nil while a failed refresh leaves the runs on different days, as no single figure is right for all.
     def holding(symbol)
-      @stored.values.find { |result| result.example_symbol == symbol }.benchmark_value
+      values = @stored.values.select { |result| result.example_symbol == symbol }.map(&:benchmark_value).uniq
+      values.first if values.one?
     end
 
     def tally

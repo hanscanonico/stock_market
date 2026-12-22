@@ -29,7 +29,8 @@ en:
       single:
         heading: "The same rules on a single asset"
         name: "%{name} on %{asset}"
-        lead: "The same rules, trading only %{asset}. The money waits in cash the rest of the time."
+        lead: "The “%{strategy}” strategy, trading only %{asset}. The money waits in cash the rest of the time."
+        winner: "%{result}, more than holding"
         tally: "Of %{total} tests on a single asset, %{won} beat simply holding it and %{calmer} had a smaller worst drop."
         legend: "What %{stake} became. In bold green: more than holding the asset."
         asset: "Asset"

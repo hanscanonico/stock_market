@@ -283,10 +283,21 @@
   }
 }
 
-.arena-singles tbody th {
+.arena-singles :is(tbody th, thead th:first-child) {
   position: sticky;
   left: 0;
   background: var(--paper-soft);
+}
+
+.arena-singles thead th:first-child {
+  background: var(--paper-warm);
+}
+
+.arena-singles tbody tr {
+  cursor: default;
+}
+
+.arena-singles tbody th {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: var(--font-size-sm);

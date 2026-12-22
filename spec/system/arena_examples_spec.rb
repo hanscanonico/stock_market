@@ -48,10 +48,13 @@ RSpec.describe "Alpha Arena — tested strategies" do
     create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY")
     visit arena_examples_path
 
+    expect(page).to have_text("Only 1 of 2 beat simply holding.")
     expect(page).to have_text("Of 3 tests on a single asset, 2 beat simply holding it and 2 had a smaller worst drop.")
     expect(all(".arena-singles tr").map(&:text)).to match([/Strategy S&P 500 \(SPY\) Bitcoin/i, /holding \$105,000 \$105,000/,
                                                            /cross \$112,000 \$90,000/, /Breakout \$112,000 —/])
     expect(all(".arena-beat-holding").map(&:text)).to eq(["$112,000", "$112,000"])
+    expect(find("a.arena-beat-holding", match: :first)["aria-label"])
+      .to eq("Golden cross on the S&P 500 (SPY): $112,000, more than holding")
 
     expect(find_link("$90,000")["aria-label"]).to eq("Golden cross on Bitcoin: $90,000")
     click_link "$90,000"

@@ -24,7 +24,7 @@ module Arena
     delegate :name, to: :example
 
     def lead
-      symbol ? I18n.t("arena.examples.single.lead", asset: example.asset_in_text) : pitch
+      symbol ? I18n.t("arena.examples.single.lead", strategy: template.name, asset: example.asset_in_text) : pitch
     end
 
     def seo_title
@@ -47,7 +47,7 @@ module Arena
 
     # The other strategies on the same list or asset, and an asset's strategy on its whole list.
     def others
-      stored = Backtest.status_succeeded.where(example_symbol: [symbol, nil]).pluck(:example_key, :example_symbol)
+      stored = Backtest.status_succeeded.where.not(example_key: nil).pluck(:example_key, :example_symbol)
       candidates = Example.all.select { |other| other.symbol == symbol || other.key == whole_list.key }
       candidates.select { |other| other.key != example.key && stored.include?(other.key.values) }
     end

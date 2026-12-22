@@ -14,7 +14,9 @@ module ArenaExamplesHelper
     shown = result.beat_holding? ? "arena-beat-holding" : nil
     return tag.span(value, class: shown) if current_page?(path)
 
-    link_to value, path, class: shown, aria: { label: "#{result.example.name}: #{value}" }
+    label = "#{result.example.name}: #{value}"
+    label = t("arena.examples.single.winner", result: label) if shown
+    link_to value, path, class: shown, aria: { label: label }
   end
 
   # A run's own page: the public one for an example.

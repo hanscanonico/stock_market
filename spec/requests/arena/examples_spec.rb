@@ -20,6 +20,12 @@ RSpec.describe "Arena::Examples" do
     end
   end
 
+  it "reads the asset from the address only" do
+    get "/alpha-arena/examples/golden-cross?asset=btc-usd"
+
+    expect(response.parsed_body.at_css("h1").text).to eq("Golden cross: the strategy, tested")
+  end
+
   it "answers 404 for an unknown strategy and for one without a result", :aggregate_failures do
     %w[moon-shot breakout golden_cross golden-cross/spy golden-cross/BTC-USD golden-cross/tsla].each do |path|
       get "/alpha-arena/examples/#{path}"

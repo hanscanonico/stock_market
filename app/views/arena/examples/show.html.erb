@@ -19,7 +19,7 @@
   <%= render "arena/rulebook", rulebook: result.rulebook %>
   <p class="text-sm text-muted"><%= render "arena/settings", settings: result.settings %></p>
 
-  <%= render "arena/examples/singles", singles: @page.singles, template: @page.template if @page.singles.any? %>
+  <%= render "arena/examples/singles", singles: @page.singles, template: @page.template if @page.singles.many? %>
 
   <section class="arena-panel arena-offer">
     <div>
