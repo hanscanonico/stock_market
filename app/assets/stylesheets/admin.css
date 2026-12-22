@@ -33,13 +33,6 @@
   border-bottom-color: var(--accent);
 }
 
-.admin-header-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--space-8);
-}
-
 .admin-header h1 {
   font-size: var(--font-size-3xl);
   color: var(--color-gray-800);
@@ -98,10 +91,6 @@
 
 .admin-stocks-table tbody tr:hover {
   background-color: var(--accent-soft);
-}
-
-.admin-stocks-table .stock-symbol {
-  color: var(--accent-hover);
 }
 
 .admin-stocks-table .text-muted {
@@ -225,19 +214,6 @@
 
 .admin-toolbar #bulk_sync_button {
   flex-shrink: 0;
-}
-
-.admin-filters {
-  flex-grow: 0;
-}
-
-.admin-filters .form-group {
-  max-width: 280px;
-  margin-bottom: 0;
-}
-
-.admin-filters .form-select {
-  width: 100%;
 }
 
 .admin-stocks-table .last-synced {
