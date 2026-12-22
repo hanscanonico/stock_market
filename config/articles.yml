@@ -125,7 +125,7 @@ cac-40-historical-returns:
   category: market_history
   slugs: { en: cac-40-historical-returns, fr: performance-cac-40-historique }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-22
   related: [stock-market-indexes-explained, sp-500-historical-returns, msci-world-vs-sp-500, stock-market-crashes-history]
   instruments: ["^FCHI", MC.PA, OR.PA, AIR.PA, SAN.PA, SU.PA, BNP.PA]
 

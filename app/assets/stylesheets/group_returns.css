@@ -1,0 +1,49 @@
+.group-returns th a {
+  color: inherit;
+}
+
+.group-returns th[aria-sort] a {
+  color: var(--ink);
+}
+
+.group-returns th[aria-sort] a::after {
+  content: " ▼";
+}
+
+@media (max-width: 640px) {
+  .group-returns .assets-table tr {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: var(--border-width-1) solid var(--table-border-color);
+  }
+
+  .group-returns .assets-table :is(th, td) {
+    padding: var(--space-2) var(--space-1);
+    border-bottom: 0;
+  }
+
+  .group-returns .assets-table th {
+    letter-spacing: normal;
+    white-space: nowrap;
+  }
+
+  .group-returns .assets-table .asset-table-name {
+    grid-column: span 3;
+    padding-bottom: 0;
+  }
+
+  .group-returns .assets-table td.asset-table-price {
+    justify-self: end;
+    padding: var(--space-2) var(--space-2) 0 0;
+    font-size: var(--font-size-xs);
+    white-space: nowrap;
+  }
+
+  .group-returns .assets-table th:is(.asset-table-name, .asset-table-price) {
+    display: none;
+  }
+
+  .group-returns .asset-table-change :is(.positive, .negative) {
+    padding-inline: var(--space-1);
+  }
+}

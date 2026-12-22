@@ -69,10 +69,6 @@ module Assets
       end
     end
 
-    def closes_at(date)
-      Value.where(asset_id: stocks.map(&:id), date: (date - MAX_START_AGE)..date)
-           .order(:asset_id, date: :desc)
-           .pluck(Arel.sql("DISTINCT ON (asset_id) asset_id"), :close).to_h
-    end
+    def closes_at(date) = Value.closes_at(date, asset_ids: stocks.map(&:id), max_age: MAX_START_AGE)
   end
 end

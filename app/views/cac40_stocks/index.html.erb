@@ -1,0 +1,50 @@
+<% set_seo(title: t("cac40_stocks.seo.title", year: @page.year),
+           description: t("cac40_stocks.seo.description", year: @page.year),
+           canonical: cac40_stocks_path) %>
+
+<div class="container mt-6">
+  <h1 class="text-2xl font-bold"><%= t("cac40_stocks.title", year: @page.year) %></h1>
+  <% if @page.session_date %>
+    <p class="text-muted text-sm mt-1"><%= t("cac40_stocks.session", date: l(@page.session_date, format: :session)) %></p>
+    <% if @page.compared.positive? %>
+      <p class="mt-4">
+        <%= t("cac40_stocks.summary.#{@page.period}", year: @page.year, risen: group_risen(@page), median: article_percent(@page.median)) %>
+      </p>
+    <% end %>
+
+    <div class="assets-table-container stock-list group-returns mt-4">
+      <table class="assets-table">
+        <thead>
+          <tr>
+            <th scope="col" class="asset-table-name"><%= t("assets.index.table.name") %></th>
+            <th scope="col" class="asset-table-price"><%= t("assets.index.table.price") %></th>
+            <% Cac40Stocks::IndexPage::PERIODS.each do |period| %>
+              <%= group_period_header(period, @page) %>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody>
+          <% @page.rows.each do |row| %>
+            <tr class="asset-table-row">
+              <td class="asset-table-name"><%= link_to row.name, instrument_path(row.symbol), class: "row-link" %></td>
+              <td class="asset-table-price"><%= article_money(row.price, row.currency, precision: 2) %></td>
+              <% row.returns.each do |period, change| %>
+                <td class="asset-table-change"><%= group_return(change, period) %></td>
+              <% end %>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="text-muted text-sm mt-6"><%= t("cac40_stocks.method") %></p>
+    <p class="text-muted text-sm mt-2">
+      <%= t("cac40_stocks.members", date: l(@page.checked_on, format: :session)) %>
+      <% if @page.missing_count.positive? %><%= t("cac40_stocks.missing", count: @page.missing_count) %><% end %>
+    </p>
+    <p class="mt-4"><%= link_to t("cac40_stocks.guide"), Article.find("cac-40-historical-returns").path %></p>
+    <p class="text-muted text-sm mt-2"><%= t("performers.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

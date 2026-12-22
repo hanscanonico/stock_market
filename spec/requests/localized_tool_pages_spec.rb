@@ -18,6 +18,7 @@ RSpec.describe "French tool and support pages" do
     "/screeners" => "/fr/screeners",
     "/movers" => "/fr/movers",
     "/stock-splits" => "/fr/stock-splits",
+    "/cac-40-stocks" => "/fr/cac-40-stocks",
     "/stock-alerts" => "/fr/stock-alerts",
     "/investment_simulations" => "/fr/investment_simulations",
     "/support" => "/fr/support",

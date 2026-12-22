@@ -1,0 +1,31 @@
+en:
+  cac40_stocks:
+    nav: "CAC 40 stocks"
+    seo:
+      title: "CAC 40 Stocks: Returns in %{year} and Over 1, 5 and 10 Years"
+      description: "The 40 stocks of France's CAC 40 ranked by return since the start of %{year} and over 1, 5 and 10 years, dividends included. Updated every trading day."
+    llms_txt:
+      title: "Returns of the CAC 40 stocks"
+      description: "The 40 stocks of France's CAC 40 and their return since the start of the year and over 1, 5 and 10 years, dividends included."
+    title: "CAC 40 stocks in %{year}, and over 1, 5 and 10 years"
+    session: "At the close of %{date}. Prices may be delayed."
+    periods:
+      year_to_date: "%{year}"
+      year: "1 year"
+      five_years: "5 years"
+      ten_years: "10 years"
+    sort: "Rank over this period"
+    risen:
+      one: "%{count} of %{total} stocks has risen"
+      other: "%{count} of %{total} stocks have risen"
+    summary:
+      year_to_date: "Since the start of %{year}, %{risen}. Median return: %{median}."
+      year: "In a year, %{risen}. Median return: %{median}."
+      five_years: "In five years, %{risen}. Median return: %{median}."
+      ten_years: "In ten years, %{risen}. Median return: %{median}."
+    method: "Dividends included: prices are adjusted for splits and dividends, so each return assumes that dividends were reinvested, before fees and taxes. The 5- and 10-year figures are totals, not yearly rates, and all are in euros. A dash means that we lack a price for the start of the period."
+    members: "Members of the index as published by Euronext, checked on %{date}."
+    missing:
+      one: "%{count} stock is missing from the table, for lack of a recent price."
+      other: "%{count} stocks are missing from the table, for lack of recent prices."
+    guide: "The CAC 40's history: returns, crashes and what dividends add"

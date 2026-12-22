@@ -1,0 +1,31 @@
+fr:
+  cac40_stocks:
+    nav: "Actions du CAC 40"
+    seo:
+      title: "Actions du CAC 40 : performances %{year}, 1, 5 et 10 ans"
+      description: "Les 40 actions du CAC 40 classées par performance depuis le début de %{year}, sur 1 an, 5 ans et 10 ans, dividendes compris. Mis à jour chaque jour de bourse."
+    llms_txt:
+      title: "Performances des actions du CAC 40"
+      description: "Les 40 actions du CAC 40 et leur performance depuis le début de l'année, sur 1 an, 5 ans et 10 ans, dividendes compris."
+    title: "Les actions du CAC 40 en %{year}, et sur 1, 5 et 10 ans"
+    session: "À la clôture du %{date}. Les cours peuvent être différés."
+    periods:
+      year_to_date: "%{year}"
+      year: "1 an"
+      five_years: "5 ans"
+      ten_years: "10 ans"
+    sort: "Classer sur cette période"
+    risen:
+      one: "%{count} action sur %{total} a monté"
+      other: "%{count} actions sur %{total} ont monté"
+    summary:
+      year_to_date: "Depuis le début de %{year}, %{risen}. Performance médiane : %{median}."
+      year: "En un an, %{risen}. Performance médiane : %{median}."
+      five_years: "En cinq ans, %{risen}. Performance médiane : %{median}."
+      ten_years: "En dix ans, %{risen}. Performance médiane : %{median}."
+    method: "Dividendes compris : les cours sont ajustés des divisions et des dividendes, si bien que chaque performance suppose les dividendes réinvestis, hors frais et impôts. Les chiffres sur 5 et 10 ans sont cumulés, pas annuels. Tous sont calculés sur des cours en euros. Un tiret signifie qu'il nous manque le cours du début de la période."
+    members: "Composition de l'indice publiée par Euronext, vérifiée le %{date}."
+    missing:
+      one: "%{count} action manque au tableau, faute de cours récent."
+      other: "%{count} actions manquent au tableau, faute de cours récents."
+    guide: "L'histoire du CAC 40 : rendements, krachs et poids des dividendes"

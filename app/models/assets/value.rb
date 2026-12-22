@@ -29,6 +29,13 @@ module Assets
     }
     scope :latest, -> { order(date: :desc).limit(1) }
 
+    # { asset_id => last close on or before +date+ }, leaving out those more than +max_age+ days old.
+    def self.closes_at(date, asset_ids:, max_age:)
+      where(asset_id: asset_ids, date: (date - max_age)..date)
+        .order(:asset_id, date: :desc)
+        .pluck(Arel.sql("DISTINCT ON (asset_id) asset_id"), :close).to_h
+    end
+
     # Only the columns indicators and the Arena read; any other raises MissingAttributeError.
     TRAILING_SQL = <<~SQL.squish
       SELECT recent.*
