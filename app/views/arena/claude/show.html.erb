@@ -78,7 +78,9 @@
       </div>
       <div class="arena-notes text-xs text-muted mt-4">
         <p><%= t("arena.claude.purchases.note") %></p>
+        <p><%= link_to t("arena.claude.purchases.download"), arena_claude_purchases_path %></p>
       </div>
+      <%= arena_claude_dataset(@page) %>
     </section>
   <% end %>
 

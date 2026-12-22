@@ -21,6 +21,8 @@ gem "jbuilder"
 
 gem "pg"
 
+gem "csv"
+
 # Pagination [https://github.com/ddnexus/pagy]
 gem "pagy", "~> 43.8"
 
@@ -76,7 +78,6 @@ group :development, :test do
   gem "i18n-tasks", require: false
 
   # RSpec for testing
-  gem "csv"
   gem "factory_bot_rails"
   gem "faker"
   gem "rails-controller-testing"

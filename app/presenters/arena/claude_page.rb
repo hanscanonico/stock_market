@@ -52,6 +52,9 @@ module Arena
       @purchases ||= purchases_in(rounds_with(StrategyRegistry.claude_keys))
     end
 
+    # The rounds whose purchases the page counts.
+    def round_ids = rounds_with(StrategyRegistry.claude_keys).map(&:first)
+
     # Like the record above, held to the rounds that a Claude agent played too.
     def random_purchases
       @random_purchases ||= begin
