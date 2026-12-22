@@ -95,6 +95,25 @@ RSpec.describe Screeners::IndexPage do
 
       expect(page.matches.pluck(:asset)).to eq([zeta, apple])
     end
+
+    it "sorts by the name shown, custom or translated, whatever its case or accents" do
+      names = { "GC=F" => "Gold", "HG=F" => "Copper", "CL=F" => "Crude Oil (WTI)", "GF=F" => "Feeder Cattle",
+                "PL=F" => "Platinum" }
+      assets = names.map { |symbol, name| create(:commodity, symbol: symbol, name: name) }
+      assets << create(:stock, symbol: "EBAY", name: "eBay Inc.")
+      assets << create(:stock, symbol: "ALPH", name: "Alpha Corp", custom_name: "Zeta Holdings")
+      allow(Indicators::ScreenerScanService).to receive(:call).and_return(assets.map { |asset| { asset: asset, value: 1 } })
+      sorted = lambda do
+        build_page(indicator_kind: "rsi", period: "14", output: "value", comparator: "is_above", threshold: "1",
+                   sort: "name").matches.map { |match| match[:asset].processed_name }
+      end
+
+      expect(sorted.call)
+        .to eq(["Copper", "Crude Oil (WTI)", "eBay Inc.", "Feeder Cattle", "Gold", "Platinum", "Zeta Holdings"])
+      expect(I18n.with_locale(:fr, &sorted))
+        .to eq(["Bovins d'engraissement", "Cuivre", "eBay Inc.", "Or", "Pétrole brut WTI", "Platine",
+                "Zeta Holdings"])
+    end
   end
 
   describe "#matches in a watchlist" do

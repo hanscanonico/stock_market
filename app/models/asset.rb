@@ -48,6 +48,8 @@ class Asset < ApplicationRecord
     custom_name.presence || self.class.translated_name(symbol) || name
   end
 
+  def name_sort_key = self.class.fold_name(processed_name)
+
   def currency_or_usd
     currency.presence || "USD"
   end
@@ -112,7 +114,7 @@ class Asset < ApplicationRecord
     end
 
     def in_name_order
-      all.sort_by { |asset| fold_name(asset.processed_name) }
+      all.sort_by(&:name_sort_key)
     end
 
     def find_by_symbol!(sym)

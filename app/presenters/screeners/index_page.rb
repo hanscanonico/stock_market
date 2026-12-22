@@ -102,7 +102,7 @@ module Screeners
     def sort_matches(raw)
       case sort
       when "value"         then raw.sort_by { |m| m[:value].to_f }
-      when "name"          then raw.sort_by { |m| m[:asset].name.to_s }
+      when "name"          then raw.sort_by { |m| m[:asset].name_sort_key }
       when "current_price" then raw.sort_by { |m| m[:asset].current_price.to_f }
       else                      raw.sort_by { |m| m[:asset].symbol.to_s }
       end
