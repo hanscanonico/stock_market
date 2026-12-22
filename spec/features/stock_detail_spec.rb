@@ -6,7 +6,7 @@ RSpec.describe "Stock Detail View" do
   let(:stock) { create(:stock, name: "Apple Inc.", symbol: "AAPL") }
   let!(:stock_value1) { create(:stock_value, asset: stock, date: 3.days.ago, open: 100.0, high: 105.0, low: 95.0, close: 102.0) }
   let!(:stock_value2) { create(:stock_value, asset: stock, date: 2.days.ago, open: 102.0, high: 108.0, low: 100.0, close: 107.0) }
-  let!(:stock_value3) { create(:stock_value, asset: stock, date: 1.day.ago, open: 107.0, high: 115.0, low: 105.0, close: 112.0) }
+  let!(:stock_value3) { create(:stock_value, asset: stock, date: 1.day.ago, open: 107.0, high: 115.0, low: 105.0, close: 112.0, volume: 1_234_567) }
   let(:free_user) { create(:user, confirmed_at: Time.current) }
   let(:pro_user) { create(:user, :pro, confirmed_at: Time.current) }
 
@@ -37,25 +37,20 @@ RSpec.describe "Stock Detail View" do
       expect(page).to have_css("[data-controller='stock-chart']")
     end
 
-    it "displays latest data card" do
+    def figures(card) = find(".stat-card", text: card).all(".stat-item").map { |item| item.text.squish }
+
+    it "displays the newest bar in the latest data card" do
       visit instrument_path(stock)
 
-      expect(page).to have_text("Latest Data")
-      expect(page).to have_text("Open:")
-      expect(page).to have_text("High:")
-      expect(page).to have_text("Low:")
-      expect(page).to have_text("Close:")
-      expect(page).to have_text("Volume:")
+      expect(figures("Latest Data")).to eq(["Date: #{stock_value3.date.iso8601}", "Open: $107.00", "High: $115.00",
+                                            "Low: $105.00", "Close: $112.00", "Volume: 1,234,567"])
     end
 
-    it "displays price statistics card" do
+    it "displays the change over the whole period in the price statistics card" do
       visit instrument_path(stock)
 
-      expect(page).to have_text("Price Statistics")
-      expect(page).to have_text("First Price:")
-      expect(page).to have_text("Last Price:")
-      expect(page).to have_text("Change:")
-      expect(page).to have_text("% Change:")
+      expect(figures("Price Statistics"))
+        .to eq(["First Price: $102.00", "Last Price: $112.00", "Change: $10.00", "% Change: 9.80%"])
     end
   end
 
