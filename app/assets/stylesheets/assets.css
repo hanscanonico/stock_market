@@ -231,7 +231,7 @@ button.category-pill {
 }
 
 .asset-detail {
-  padding: var(--space-5) 0;
+  padding-block: var(--space-5);
   font-family: var(--font-sans);
 }
 
