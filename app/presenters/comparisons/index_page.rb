@@ -14,7 +14,11 @@ module Comparisons
     end
 
     def pair
-      Pair.for(first, second) if first && second && first != second
+      return unless first && second && first != second
+      # No stock or ETF has a slash in its symbol, and the address of a pair can't hold one.
+      raise ActiveRecord::RecordNotFound if "#{first}#{second}".include?("/")
+
+      Pair.for(first, second)
     end
 
     # Why the two choices have no page, as an i18n key. A symbol we don't follow is left to the page's 404.

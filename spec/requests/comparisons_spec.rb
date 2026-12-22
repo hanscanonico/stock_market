@@ -104,6 +104,22 @@ RSpec.describe "Comparisons" do
       expect(response).to redirect_to("/compare/nvda-vs-amd")
     end
 
+    [%w[EUR/USD NVDA], %w[NVDA EUR/USD], %w[A?B#C NVDA]].each do |first, second|
+      it "answers #{first} and #{second} with a 404" do
+        get "/compare", params: { first: first, second: second }
+        follow_redirect! if response.redirect?
+
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+
+    it "sends a symbol that has since changed to the address of its successor" do
+      get "/compare", params: { first: "BK", second: "NVDA" }
+      2.times { follow_redirect! }
+
+      expect(request.path).to eq("/compare/bny-vs-nvda")
+    end
+
     it "explains why two stocks that never traded at the same time have no page", :aggregate_failures do
       seed_closes(create(:stock, symbol: "OLD"), from: Date.new(2019, 1, 2), to: Date.new(2019, 12, 30))
 
