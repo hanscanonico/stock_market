@@ -1,0 +1,5 @@
+# Last closes of the year that the price source lacks. Euronext's report has 2015; its 3- and 5-year rates confirm the rest:
+# live.euronext.com/sites/default/files/statistics/indices/monthly/performance/monthly_performance_report_dec_2015.pdf
+"^FCHI": { 2010-12-31: 3804.78, 2012-12-31: 3641.07, 2015-12-31: 4637.06 }
+"^AEX": { 2010-12-31: 354.57, 2015-12-31: 441.82 }
+"^BFX": { 2010-12-31: 2578.60, 2012-12-31: 2475.81, 2015-12-31: 3700.30 }

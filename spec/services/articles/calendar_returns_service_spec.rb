@@ -55,6 +55,32 @@ RSpec.describe Articles::CalendarReturnsService do
     end
   end
 
+  context "with a last session that the price source lacks" do
+    let(:closes) { { Date.new(2021, 12, 31) => 100.0, Date.new(2022, 12, 30) => 80.0, Date.new(2023, 12, 29) => 100.0 } }
+
+    before { stub_const("OfficialYearEnds::CLOSES", "^TEST" => { Date.new(2022, 12, 31) => 125.0, Date.new(2019, 12, 31) => 50.0 }) }
+
+    it "measures that year and the next from the official close" do
+      rows = described_class.call(symbol: "^TEST").rows
+
+      expect(rows.map { |row| [row.year, row.change.round(1)] }).to eq([[2022, 25.0], [2023, -20.0]])
+    end
+  end
+
+  context "with a cached result" do
+    before do
+      allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+      index.update!(last_synced_at: Time.current, current_price_date: closes.keys.last)
+    end
+
+    it "takes a corrected official close into account at once" do
+      described_class.call(symbol: "^TEST")
+      stub_const("OfficialYearEnds::CLOSES", "^TEST" => { Date.new(2024, 12, 31) => 200.0 })
+
+      expect(described_class.call(symbol: "^TEST").rows.find { |row| row.year == 2024 }.change).to be_within(0.01).of(100)
+    end
+  end
+
   context "with years missing from the history" do
     let(:closes) do
       { Date.new(1959, 12, 31) => 60.0, Date.new(1960, 4, 21) => 55.0, Date.new(1970, 12, 31) => 92.0,
