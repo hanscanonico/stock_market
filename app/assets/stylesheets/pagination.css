@@ -50,35 +50,19 @@
   box-shadow: var(--shadow-md);
 }
 
-.pagy-nav a.current,
-.pagy-nav span.current,
-.pagy a.current,
-.pagy span.current {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--accent-hover);
-  font-weight: var(--font-weight-semibold);
-  box-shadow: var(--shadow-sm);
-  cursor: default;
-  pointer-events: none;
-}
-
-.pagy-nav span.disabled,
-.pagy-nav span.gap,
-.pagy span.disabled,
-.pagy span.gap {
+.pagy a[aria-disabled="true"] {
   background: transparent;
   color: var(--ink-faint);
   border-color: transparent;
   cursor: default;
+  pointer-events: none;
 }
 
-.pagy-nav a.prev,
-.pagy-nav a.next,
-.pagy a.prev,
-.pagy a.next {
+.pagy a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
   font-weight: var(--font-weight-semibold);
-  padding: 0 var(--space-4);
 }
 
 .pagy-items-form {
@@ -192,16 +176,16 @@
   box-shadow: var(--shadow-md);
 }
 
-.admin-panel .pagy-nav a.current,
-.admin-panel .pagy-nav span.current,
-.admin-panel .pagy a.current,
-.admin-panel .pagy span.current {
+.admin-panel .pagy a[aria-disabled="true"] {
+  background: transparent;
+  color: var(--ink-faint);
+  border-color: transparent;
+}
+
+.admin-panel .pagy a[aria-current="page"] {
   background: var(--info);
   color: var(--paper);
   border-color: var(--info-strong);
-  box-shadow: var(--shadow-sm);
-  cursor: default;
-  pointer-events: none;
 }
 
 @media (max-width: 768px) {
