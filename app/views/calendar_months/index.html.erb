@@ -12,6 +12,7 @@
       <p class="mt-2"><%= t("calendar_months.reading.#{note}") %></p>
     <% end %>
     <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("january_barometers.nav"), january_barometers_path %></li>
       <li class="mt-1"><%= link_to t("record_highs.nav"), record_highs_path %></li>
       <li class="mt-1"><%= link_to t("bear_markets.nav"), bear_markets_path %></li>
       <% %w[time-in-the-market-vs-timing-the-market cac-40-historical-returns].each do |slug| %>

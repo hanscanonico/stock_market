@@ -1,0 +1,33 @@
+<h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<p class="mt-2">
+  <strong><%= january_latest_text(index) %></strong>
+  <%= t("january_barometers.closes", date: l(index.last_date, format: :session)) %>
+</p>
+<% if index.answer? %>
+  <p class="mt-2"><%= january_answer_text(index) %></p>
+<% end %>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("january_barometers.record_table", name: index.name) %>">
+  <table class="period-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("january_barometers.columns.start") %></th>
+        <th scope="col"><%= t("january_barometers.columns.years") %></th>
+        <% %w[rises average].each do |figure| %>
+          <th scope="col"><%= t("january_barometers.columns.#{figure}") %> <span class="period-table-note"><%= t("january_barometers.columns.to_year_end") %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <% index.signs.each do |sign| %>
+      <tbody>
+        <% index.record(sign).to_h.each do |direction, summary| %>
+          <tr>
+            <th scope="row"><%= t("january_barometers.rows.#{sign}.#{direction}") %></th>
+            <td><%= summary.total %></td>
+            <td><%= whole_percent(summary.rise_share) %></td>
+            <td class="<%= article_change_class(summary.average) %>"><%= article_percent(summary.average) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    <% end %>
+  </table>
+</div>

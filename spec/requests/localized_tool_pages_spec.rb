@@ -23,6 +23,7 @@ RSpec.describe "French tool and support pages" do
     "/bear-markets" => "/fr/bear-markets",
     "/record-highs" => "/fr/record-highs",
     "/returns-by-month" => "/fr/returns-by-month",
+    "/january-barometer" => "/fr/january-barometer",
     "/when-stocks-fall" => "/fr/when-stocks-fall",
     "/stock-alerts" => "/fr/stock-alerts",
     "/investment_simulations" => "/fr/investment_simulations",
