@@ -133,6 +133,17 @@ RSpec.describe Assets::ChartWindow do
         expect(load.warmup_values(sma, periods: [20], resolved_params: {})).to be_empty
       end
 
+      context "with a setting of any size" do
+        let(:ichimoku) { IndicatorConfig::REGISTRY.fetch(:ichimoku) }
+        let(:huge) { ichimoku.resolve_params("senkou_b" => (10**20).to_s) }
+
+        before { stub_const("IndicatorConfig::MAX_WARMUP_ROWS", 30) }
+
+        it "loads no more rows than the cap" do
+          expect(window.warmup_values(ichimoku, periods: nil, resolved_params: huge).size).to eq(30)
+        end
+      end
+
       context "with a display currency other than the asset's" do
         let(:fx_pair) { create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD") }
         let(:window) { load(start_date: 20.days.ago.to_date.to_s, end_date: Date.current.to_s, display_currency: "EUR") }
@@ -141,6 +152,14 @@ RSpec.describe Assets::ChartWindow do
           seed_asset_values(fx_pair, (1..(history + 10)).map { |i| i.days.ago.to_date }) do
             { close: 2.0, open: 2.0, high: 2.0, low: 2.0 }
           end
+        end
+
+        it "loads no more rows than the cap for a setting of any size" do
+          stub_const("IndicatorConfig::MAX_WARMUP_ROWS", 30)
+          ichimoku = IndicatorConfig::REGISTRY.fetch(:ichimoku)
+          huge = ichimoku.resolve_params("senkou_b" => (10**20).to_s)
+
+          expect(window.warmup_values(ichimoku, periods: nil, resolved_params: huge).size).to eq(30)
         end
 
         it "converts them so the rolling window stays in the display currency" do

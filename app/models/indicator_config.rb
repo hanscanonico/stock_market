@@ -82,7 +82,7 @@ IndicatorConfig = Struct.new(
   # Smoothed series settle over a multiple of their period, so warmup_periods scales with it.
   def warmup_rows(period: nil, params: {})
     period_rows = takes_period? ? (period.to_i * (self[:warmup_periods] || 0)).ceil : 0
-    period_rows + warmup_extra(resolve_params(params))
+    [period_rows + warmup_extra(resolve_params(params)), IndicatorConfig::MAX_WARMUP_ROWS].min
   end
 
   def rows_needed(period: nil, params: {})
@@ -151,6 +151,9 @@ end
 # History the alert job and snapshots load per asset; must cover the longest rows_needed (TEMA 200).
 IndicatorConfig::FULL_WINDOW = 1010
 IndicatorConfig::ROW_BUFFER = 5
+# Above the longest stored daily history (about 22,400 bars since 1927), so a setting that hits it
+# draws what the whole history would.
+IndicatorConfig::MAX_WARMUP_ROWS = 30_000
 
 IndicatorConfig::REGISTRY = IndicatorConfig.build_registry(
   YAML.load_file(Rails.root.join("config/indicators.yml"))

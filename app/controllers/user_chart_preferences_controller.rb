@@ -107,13 +107,16 @@ class UserChartPreferencesController < ApplicationController
 
   def build_indicator_params(config)
     if config.period_free?
-      config.params.keys.each_with_object({}) do |key, out|
-        val = params.dig(:indicator_params, key.to_s)
-        out[key.to_s] = val.present? ? val.to_s : config.params[key].to_s
-      end
+      submitted = submitted_indicator_params(config)
+      config.params.to_h { |key, default| [key.to_s, (submitted[key].presence || default).to_s] }
     else
       periods = Array(params[:periods]).map(&:to_i).select(&:positive?) & config.periods
       { "periods" => periods }
     end
+  end
+
+  def submitted_indicator_params(config)
+    submitted = params[:indicator_params]
+    submitted.is_a?(ActionController::Parameters) ? submitted.permit(*config.params.keys) : {}
   end
 end
