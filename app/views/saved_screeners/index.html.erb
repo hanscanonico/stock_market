@@ -18,6 +18,6 @@
     <div id="saved_screeners">
       <%= render @saved_screeners %>
     </div>
-    <%== pagy_nav(@pagy) if @pagy.pages > 1 %>
+    <%= render "shared/pager", pagy: @pagy, id: "saved-screeners-nav" %>
   <% end %>
 </div>

@@ -13,7 +13,7 @@
       <div id="indicator_alerts">
         <%= render @indicator_alerts %>
       </div>
-      <%== pagy_nav(@pagy) if @pagy.pages > 1 %>
+      <%= render "shared/pager", pagy: @pagy, id: "alerts-nav" %>
     <% end %>
   </div>
 <% else %>

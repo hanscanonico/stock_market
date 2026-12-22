@@ -27,6 +27,44 @@ RSpec.describe "SavedScreeners" do
       expect(response.body).to include(mine.name)
       expect(response.body).not_to include("Someone else")
     end
+
+    context "with one screen more than a page holds" do
+      before do
+        row = build(:saved_screener, user: pro_user, name: "Newer screen")
+              .attributes.except("id", "created_at", "updated_at")
+        SavedScreener.insert_all(Array.new(Pagy::OPTIONS[:limit]) { row })
+        SavedScreener.insert_all([row.merge("name" => "Oldest screen", "created_at" => 1.day.ago)])
+        sign_in pro_user
+      end
+
+      it "links to the second page" do
+        get saved_screeners_path
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include(%(href="#{saved_screeners_path(page: 2)}"))
+        expect(response.body).not_to include("Oldest screen")
+      end
+
+      it "shows the remaining screen on the second page" do
+        get saved_screeners_path(page: 2)
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("Oldest screen")
+      end
+
+      it "shows the second page in French" do
+        get saved_screeners_path(page: 2), headers: { "Accept-Language" => "fr" }
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("Oldest screen", I18n.t("saved_screeners.index.title", locale: :fr))
+      end
+
+      it "sends a page past the last back to the first" do
+        get saved_screeners_path(page: 3)
+
+        expect(response).to redirect_to(saved_screeners_path)
+      end
+    end
   end
 
   describe "POST /saved_screeners" do
