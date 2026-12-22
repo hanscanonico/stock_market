@@ -6,30 +6,42 @@ Rack::Attack.cache.store = Rails.cache
 
 module Rack
   class Attack
+    class Request
+      # Routes accept (/:locale) and (.:format), so one page answers at several paths.
+      def page_path
+        LocalizedPath.for(path, I18n.default_locale).sub(%r{\.[^/.]+\z}, "")
+      end
+
+      # Rails answers HEAD by running the GET action.
+      def reads?(page) = (get? || head?) && page_path == page
+
+      def posts_to?(page) = post? && page_path == page
+    end
+
     throttle("logins/ip", limit: 20, period: 1.minute) do |req|
-      req.ip if req.path == "/users/sign_in" && req.post?
+      req.ip if req.posts_to?("/users/sign_in")
     end
 
     throttle("logins/email", limit: 10, period: 1.minute) do |req|
-      req.params.dig("user", "email")&.downcase&.strip if req.path == "/users/sign_in" && req.post?
+      req.params.dig("user", "email")&.downcase&.strip if req.posts_to?("/users/sign_in")
     end
 
     throttle("signups/ip", limit: 5, period: 1.hour) do |req|
-      req.ip if req.path == "/users" && req.post?
+      req.ip if req.posts_to?("/users")
     end
 
     throttle("password_resets/ip", limit: 5, period: 1.minute) do |req|
-      req.ip if req.path == "/users/password" && req.post?
+      req.ip if req.posts_to?("/users/password")
     end
 
     throttle("consent_choices/ip", limit: 10, period: 1.minute) do |req|
-      req.ip if req.path == "/consent_choices" && req.post?
+      req.ip if req.posts_to?("/consent_choices")
     end
 
     # Server-side backstop to the client-controlled cookie limit; the params mirror
     # Investments::SimulationPage#performing_simulation?.
     throttle("simulations/ip", limit: 10, period: 1.minute) do |req|
-      if req.get? && LocalizedPath.for(req.path, I18n.default_locale) == "/investment_simulations" &&
+      if req.reads?("/investment_simulations") &&
          req.params.values_at("asset_symbol", "amount", "start_date").all?(&:present?)
         req.ip
       end
