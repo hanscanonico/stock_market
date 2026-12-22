@@ -1,0 +1,58 @@
+<% set_seo(title: t("statistics.seo.title"), description: t("statistics.seo.description"), canonical: statistics_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1 class="text-2xl font-bold"><%= t("statistics.title") %></h1>
+  <p class="mt-4"><%= t("statistics.intro") %></p>
+  <% if @page.indexes.any? %>
+    <%= render layout: "table", locals: { key: "now", indexes: @page.indexes } do %>
+      <tbody>
+        <%= statistics_line("record_gap", record_highs_path, @page.indexes) { |index| record_gap_cell(index.records) } %>
+        <%= statistics_line("current_run", streaks_path, @page.indexes) { |index| current_run_cell(index.current_run) } %>
+        <%= statistics_line("year_to_date", markets_path, @page.indexes) { |index| year_to_date_cell(index) } %>
+        <%= statistics_line("volatility", volatilities_path, @page.indexes) { |index| volatility_cell(index.volatility) } %>
+      </tbody>
+    <% end %>
+
+    <%= render layout: "table", locals: { key: "history", indexes: @page.indexes } do %>
+      <tbody>
+        <%= statistics_line("bear_markets", bear_markets_path, @page.indexes) { |index| bear_markets_cell(index.bear_markets) } %>
+        <%= statistics_line("ten_years", holding_periods_path, @page.indexes) { |index| ten_years_cell(index.holding_periods) } %>
+      </tbody>
+      <tbody>
+        <%= statistics_group("extremes", @page.indexes) { |index| index.extremes&.first_date } %>
+        <% %i[day month year].each do |period| %>
+          <% %i[worst best].each do |side| %>
+            <%= statistics_line("#{side}_#{period}", extremes_path, @page.indexes) { |index| extreme_cell(index.extreme(period, side), period) } %>
+          <% end %>
+        <% end %>
+      </tbody>
+      <tbody>
+        <%= statistics_group("runs", @page.indexes) { |index| index.streaks.first_date } %>
+        <% %i[falls rises].each do |direction| %>
+          <%= statistics_line("longest_#{direction}", streaks_path, @page.indexes) { |index| longest_run_cell(index.longest_run(direction)) } %>
+        <% end %>
+      </tbody>
+      <tbody>
+        <%= statistics_group("average", @page.indexes) { |index| index.months&.first_month } %>
+        <% %i[worst_month best_month].each do |side| %>
+          <%= statistics_line("average_#{side}", calendar_months_path, @page.indexes) { |index| average_month_cell(index.months, side) } %>
+        <% end %>
+      </tbody>
+    <% end %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("statistics.reading.title") %></h2>
+    <% %w[links dividends volatility].each do |note| %>
+      <p class="mt-2"><%= t("statistics.reading.#{note}") %></p>
+    <% end %>
+    <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("weekdays.nav"), weekdays_path %></li>
+      <li class="mt-1"><%= link_to t("january_barometers.nav"), january_barometers_path %></li>
+      <li class="mt-1"><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
+      <li class="mt-1"><%= link_to t("elections.nav"), elections_path %></li>
+      <li class="mt-1"><%= link_to t("stock_falls.nav"), stock_falls_path %></li>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

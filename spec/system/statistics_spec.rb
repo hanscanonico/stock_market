@@ -1,0 +1,127 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Key figures of the indexes" do
+  # The last closes of 2024-12 to 2026-11, then two days of a month in progress.
+  def seed(symbol)
+    month_ends = (0..23).map { |months| Date.new(2024, 12, 31) >> months }.map(&:end_of_month)
+    dates = [*month_ends, Date.new(2026, 12, 1), Date.new(2026, 12, 2)]
+    closes = dates.zip([80, *([100] * 12), 110, 120, 90, *([95] * 8), 96, 101]).to_h
+    index = create(:index, symbol: symbol, current_price: 101, current_price_date: Date.new(2026, 12, 2))
+    seed_asset_values(index, closes.keys) { |date, _i| { open: closes[date], close: closes[date] } }
+  end
+
+  def rows(caption)
+    within(:xpath, "//h2[text()='#{caption}']/following-sibling::div[1]") do
+      all("tbody tr").map { |row| row.all("th, td").map { |cell| cell.text.squish }.join(" | ") }
+    end
+  end
+
+  context "without JavaScript" do
+    before do
+      driven_by(:rack_test)
+      seed("^GSPC")
+    end
+
+    it "opens from the footer with the state of the index, then its history", :aggregate_failures do
+      visit "/"
+      within("footer") { click_link "Key figures of the indexes" }
+
+      expect(page).to have_current_path("/index-statistics")
+      expect(rows("Where they stand")).to eq(
+        ["From the record close | −15.8% Feb 28, 2026", "Run in progress, in days | 2 rises +6.3%",
+         "Since the start of the year | +1.0% 2026", "Volatility over a year | —"]
+      )
+      expect(rows("In their history")).to eq(
+        ["Falls of 20% or more | 1 since 2024", "10-year periods that gained, with dividends | —",
+         "Worst and best | since 2024", "Worst day | −25.0% Mar 31, 2026", "Best day | +25.0% Jan 31, 2025",
+         "Worst month | −25.0% Mar 2026", "Best month | +25.0% Jan 2025", "Worst year | —", "Best year | +25.0% 2025",
+         "Longest runs | since 2024", "Days of falls in a row | 1 day Mar 31, 2026", "Days of rises in a row | 2 days Dec 2, 2026",
+         "Average by month | since 2025", "Weakest month | March −12.5%", "Strongest month | January +17.5%"]
+      )
+    end
+
+    it "leads from each figure to the page with the detail", :aggregate_failures do
+      visit "/index-statistics"
+      links = all("tbody th a").pluck(:href)
+
+      expect(links.uniq).to eq(%w[/record-highs /winning-and-losing-streaks /markets /most-volatile-stocks /bear-markets
+                                  /holding-periods /best-and-worst-days /returns-by-month])
+    end
+
+    it "puts the CAC 40 first in French", :aggregate_failures do
+      seed("^FCHI")
+      visit "/fr/index-statistics"
+
+      expect(first("thead").all("th").map { |cell| cell.text.squish }).to eq(["Chiffre", "CAC 40 2 déc. 2026", "S&P 500 2 déc. 2026"])
+      expect(rows("Où ils en sont").first(2)).to eq(["Écart avec le record | −15,8 % 28 févr. 2026 | −15,8 % 28 févr. 2026",
+                                                     "Série en cours, en séances | 2 hausses +6,3 % | 2 hausses +6,3 %"])
+    end
+
+    it "gives the volatility and the 10-year periods once there are enough prices", :aggregate_failures do
+      days = (Date.new(2025, 12, 4)..Date.new(2026, 12, 2)).select(&:on_weekday?)
+      seed_asset_values(create(:index, symbol: "^FCHI", current_price: 120, current_price_date: days.last), days) do |date, i|
+        { open: 100, close: (120 if date == days.last) || (i.even? ? 100 : 101) }
+      end
+      visit "/fr/index-statistics"
+
+      expect(rows("Où ils en sont").last).to eq("Volatilité sur un an | 23,9 % | —")
+      expect(rows("Dans leur histoire")).to include("Périodes de 10 ans gagnantes, dividendes compris | 89 % depuis 1988 | —")
+    end
+  end
+
+  context "after a close without any change" do
+    before { driven_by(:rack_test) }
+
+    it "says so in place of a run" do
+      days = [Date.new(2026, 11, 30), Date.new(2026, 12, 1), Date.new(2026, 12, 2)]
+      index = create(:index, symbol: "^GSPC", current_price: 101, current_price_date: days.last)
+      seed_asset_values(index, days) { |date, _i| { open: 100, close: date == days.first ? 100 : 101 } }
+      visit "/index-statistics"
+
+      expect(rows("Where they stand")).to include("Run in progress, in days | Unchanged")
+    end
+  end
+
+  context "with the S&P 500 counted from different years" do
+    before { driven_by(:rack_test) }
+
+    it "gives the start of each history", :aggregate_failures do
+      days = (Date.new(1955, 1, 3)..Date.new(1959, 1, 9)).select(&:on_weekday?)
+      seed_asset_values(create(:index, symbol: "^GSPC", current_price: 100, current_price_date: days.last), days) do |_date, i|
+        { open: 100, close: 100 + (i % 7) }
+      end
+      visit "/index-statistics"
+
+      expect(rows("In their history")).to include("Worst and best | since 1957", "Longest runs | since 1957",
+                                                  "Average by month | since 1955")
+    end
+  end
+
+  context "before the first prices arrive" do
+    before { driven_by(:rack_test) }
+
+    it "explains itself", :aggregate_failures do
+      visit "/index-statistics"
+
+      expect(page).to have_css("h1", text: "The S&P 500 and the CAC 40 in figures").and have_no_css("table")
+      expect(page).to have_text(I18n.t("movers.no_prices"))
+    end
+  end
+
+  context "on a 320 px screen", :js do
+    before { accept_cookie_consent }
+    after { clear_emulated_width }
+
+    it "shows whole tables", :aggregate_failures do
+      %w[^FCHI ^GSPC].each { |symbol| seed(symbol) }
+      emulate_width(320)
+      visit "/fr/index-statistics"
+
+      expect(page).to have_css(".period-table-container", count: 2)
+      wide = "[...document.querySelectorAll('html, .period-table-container')].filter((e) => e.scrollWidth > e.clientWidth).length"
+      expect(page.evaluate_script(wide)).to eq(0)
+    end
+  end
+end
