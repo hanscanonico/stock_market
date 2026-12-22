@@ -23,9 +23,11 @@ module Arena
 
     scope :beat_benchmark, -> { where("return_pct > benchmark_return_pct") }
 
-    def self.rank_cohort!(horizon:, started_on:)
-      where(horizon: horizon, started_on: started_on, status: "settled")
-        .order(return_pct: :desc)
+    # Against the benchmark over each round's own days, as on the leaderboard, so one opened late is ranked with
+    # the others. Rounds end together but don't all start together.
+    def self.rank_cohort!(horizon:, ends_on:)
+      where(horizon: horizon, ends_on: ends_on, status: "settled")
+        .order(Arel.sql("COALESCE(return_pct - benchmark_return_pct, return_pct) DESC"), :id)
         .each_with_index { |round, index| round.update_column(:rank, index + 1) }
     end
 

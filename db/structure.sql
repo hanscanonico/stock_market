@@ -1961,13 +1961,6 @@ CREATE INDEX index_arena_rounds_on_arena_agent_id_and_started_on ON public.arena
 
 
 --
--- Name: index_arena_rounds_on_horizon_and_started_on_and_return_pct; Type: INDEX; Schema: public; Owner: -
---
-
-CREATE INDEX index_arena_rounds_on_horizon_and_started_on_and_return_pct ON public.arena_rounds USING btree (horizon, started_on, return_pct);
-
-
---
 -- Name: index_arena_rounds_on_horizon_and_status_and_ends_on; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -2511,6 +2504,8 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261222140001'),
+('20261222140000'),
 ('20261222000001'),
 ('20261222000000'),
 ('20261221224500'),
