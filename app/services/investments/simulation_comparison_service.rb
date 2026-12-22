@@ -49,7 +49,7 @@ module Investments
       comparison_by_date = build_comparison_data_map(comparison_chart_data[:labels], comparison_portfolio_values)
       aligned_comparison_data = align_comparison_data(main_data[:labels], comparison_by_date)
 
-      add_comparison_dataset(main_data, aligned_comparison_data, @comparison_asset.name)
+      add_comparison_dataset(main_data, aligned_comparison_data, @comparison_asset.processed_name)
     end
 
     def valid_comparison_data?(comparison_chart_data)

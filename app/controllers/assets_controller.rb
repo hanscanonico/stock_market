@@ -10,7 +10,7 @@ class AssetsController < ApplicationController
   before_action :redirect_encoded_symbol, only: %i[show indicator chart]
 
   def asset_options
-    @filtered_assets = Asset.order(:name).in_category(params[:category]).excluding_symbol(params[:exclude])
+    @filtered_assets = Asset.in_category(params[:category]).excluding_symbol(params[:exclude]).in_name_order
     @selected_symbol = params[:comparison_selected]
 
     respond_to do |format|
@@ -27,9 +27,7 @@ class AssetsController < ApplicationController
     @categories = Asset::CATEGORIES
     @show_home_hero = guest_on_unfiltered_home?
 
-    assets = Asset.order(:symbol)
-    assets = assets.search(@search_query) if @search_query.present?
-    assets = assets.in_category(@selected_category)
+    assets = Asset.search(@search_query).in_category(@selected_category).order(:symbol)
 
     @pagy, @assets = pagy(assets, raise_range_error: true)
     @listing_canonical = root_url(page: (@pagy.page if @pagy.page > 1))

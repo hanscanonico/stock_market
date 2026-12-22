@@ -203,6 +203,7 @@ en:
       about:
         title: "About %{name}"
         title_elided: "About %{name}"
+        title_unnamed: "About"
         disclaimer: "AI-generated summary. May contain inaccuracies. Not investment advice."
       guides:
         title: "Related guides"

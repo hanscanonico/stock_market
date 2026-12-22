@@ -1,13 +1,17 @@
 ---
 "^FVX":
   name: US 5 Year Treasury
+  name_fr: Taux américain à 5 ans
   currency: USD
 "^IRX":
   name: US 3 Month Treasury
+  name_fr: Taux américain à 3 mois
   currency: USD
 "^TNX":
   name: US 10 Year Treasury
+  name_fr: Taux américain à 10 ans
   currency: USD
 "^TYX":
   name: US 30 Year Treasury
+  name_fr: Taux américain à 30 ans
   currency: USD

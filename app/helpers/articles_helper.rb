@@ -67,6 +67,7 @@ module ArticlesHelper
   end
 
   def instrument_names
-    @instrument_names ||= Asset.all_defined_symbols.to_h { |entry| [entry[:symbol], entry[:name]] }
+    @instrument_names ||= Asset.all_defined_symbols.to_h { |entry| entry.values_at(:symbol, :name) }
+                               .merge(Asset.translated_names)
   end
 end

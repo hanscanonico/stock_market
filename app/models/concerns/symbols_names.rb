@@ -30,6 +30,14 @@ module SymbolsNames
       }
     end
 
+    def translated_name(symbol)
+      names_data_for_symbol(symbol)&.dig(:"name_#{I18n.locale}")
+    end
+
+    def translated_names
+      all_symbols_by_category.values.flatten.index_with { |symbol| translated_name(symbol) }.compact
+    end
+
     def fate_for(symbol)
       AssetFate.from_config(names_data_for_symbol(symbol)&.dig(:fate))
     end

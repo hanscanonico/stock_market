@@ -65,6 +65,10 @@ RSpec.describe ArticlesHelper do
     it "falls back to the instrument's defined name" do
       expect(helper.link_to_instrument("^GSPC")).to eq('<a href="/instruments/%5EGSPC">S&amp;P 500</a>')
     end
+
+    it "uses the French name on French pages" do
+      I18n.with_locale(:fr) { expect(helper.link_to_instrument("GC=F")).to eq('<a href="/fr/instruments/GC=F">Or</a>') }
+    end
   end
 
   describe "#article_simulation_path" do

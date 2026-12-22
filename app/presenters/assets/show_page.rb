@@ -82,6 +82,8 @@ module Assets
     end
 
     def about_title
+      return I18n.t("assets.show.about.title_unnamed") if Asset.translated_name(asset.symbol)
+
       name = asset.processed_name
       key = name.match?(ELIDING_INITIAL) ? "assets.show.about.title_elided" : "assets.show.about.title"
       I18n.t(key, name: name)
@@ -107,7 +109,7 @@ module Assets
     def seo_description
       return about_text.squish.truncate(SEO_DESCRIPTION_LENGTH, separator: " ") if about_text
 
-      I18n.t("seo.asset.description", name: asset.name, symbol: asset.symbol)
+      I18n.t("seo.asset.description", name: asset.processed_name, symbol: asset.symbol)
     end
 
     def data_points_count

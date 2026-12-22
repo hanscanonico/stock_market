@@ -30,8 +30,8 @@ module Charts
       comparison_pct = normalize_to_percent(filtered_data[:comparison_prices])
 
       datasets = [
-        build_dataset(label: @asset.name, data: main_pct, type: :main),
-        build_dataset(label: @comparison_asset.name, data: comparison_pct, type: :comparison)
+        build_dataset(label: @asset.processed_name, data: main_pct, type: :main),
+        build_dataset(label: @comparison_asset.processed_name, data: comparison_pct, type: :comparison)
       ]
 
       { labels: labels, datasets: datasets }
@@ -43,7 +43,7 @@ module Charts
 
       border_color = trend_color(prices)
       datasets = [
-        build_dataset(label: @asset.name, data: prices, border_color: border_color)
+        build_dataset(label: @asset.processed_name, data: prices, border_color: border_color)
       ]
 
       { labels: labels, datasets: datasets }

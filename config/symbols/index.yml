@@ -4,9 +4,11 @@ DAX:
   currency: USD
 "^AEX":
   name: AEX Index
+  name_fr: AEX
   currency: EUR
 "^ATX":
   name: ATX Index
+  name_fr: ATX
   currency: EUR
 "^AXJO":
   name: S&P/ASX 200
@@ -22,12 +24,14 @@ DAX:
   currency: INR
 "^BVSP":
   name: Bovespa Index
+  name_fr: Bovespa
   currency: BRL
 "^DJI":
   name: Dow Jones Industrial Average
   currency: USD
 "^FCHI":
   name: CAC 40 Index
+  name_fr: CAC 40
   currency: EUR
 "^GDAXI":
   name: DAX Performance Index
@@ -37,6 +41,7 @@ DAX:
   currency: USD
 "^HSI":
   name: Hang Seng Index
+  name_fr: Hang Seng
   currency: HKD
 "^IBEX":
   name: IBEX 35
@@ -46,6 +51,7 @@ DAX:
   currency: USD
 "^KS11":
   name: KOSPI Composite Index
+  name_fr: KOSPI
   currency: KRW
 "^MXX":
   name: IPC Mexico
@@ -64,9 +70,11 @@ DAX:
   currency: USD
 "^SP500TR":
   name: S&P 500 with dividends reinvested
+  name_fr: S&P 500 dividendes réinvestis
   currency: USD
 "^STI":
   name: Straits Times Index
+  name_fr: Straits Times
   currency: SGD
 "^TRAN":
   name: Dow Jones Transportation Average
@@ -76,6 +84,7 @@ DAX:
   currency: TWD
 "^VIX":
   name: CBOE Volatility Index
+  name_fr: VIX, indice de volatilité
   currency: USD
 "^W5000":
   name: Wilshire 5000 Total Market Index
