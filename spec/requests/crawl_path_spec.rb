@@ -4,8 +4,8 @@ require "rails_helper"
 
 RSpec.describe "Crawl path to instruments" do
   let(:disallowed_patterns) do
-    Rails.public_path.join("robots.txt").readlines(chomp: true)
-         .filter_map { |line| line[/\ADisallow: (.+)/, 1] }
+    RobotsTxtController::RULES.readlines(chomp: true)
+                              .filter_map { |line| line[/\ADisallow: (.+)/, 1] }
   end
   let!(:symbols) { Array.new(30) { |n| create(:stock, symbol: format("CRAWL%02d", n)).symbol } }
 

@@ -63,7 +63,7 @@ RSpec.describe "Asset options selects" do
   end
 
   it "keeps both asset_options paths out of crawlers' reach in both languages" do
-    rules = Rails.public_path.join("robots.txt").readlines(chomp: true)
+    rules = RobotsTxtController::RULES.readlines(chomp: true)
 
     expect(rules).to include("Disallow: /instruments/asset_options", "Disallow: /fr/instruments/asset_options",
                              "Disallow: /investment_simulations/asset_options",

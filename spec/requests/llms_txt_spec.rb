@@ -47,7 +47,7 @@ RSpec.describe "llms.txt" do
   end
 
   it "is not disallowed for crawlers" do
-    disallowed = Rails.public_path.join("robots.txt").read.scan(/^Disallow: (.+)$/).flatten
+    disallowed = RobotsTxtController::RULES.read.scan(/^Disallow: (.+)$/).flatten
 
     expect(disallowed).not_to include(a_string_starting_with("/llms"))
   end

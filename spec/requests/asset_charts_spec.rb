@@ -78,7 +78,7 @@ RSpec.describe "Instrument chart data" do
     end
 
     it "is disallowed in robots.txt for both locales" do
-      rules = Rails.public_path.join("robots.txt").read
+      rules = RobotsTxtController::RULES.read
 
       expect(rules).to include("Disallow: /instruments/*/chart\n", "Disallow: /fr/instruments/*/chart\n")
     end
