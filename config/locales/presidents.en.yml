@@ -1,0 +1,32 @@
+en:
+  presidents:
+    nav: "Stocks by president"
+    seo:
+      title: "Stock Market by President: S&P 500 Since Hoover"
+      description: "What the S&P 500 did under each US president since 1929, and the CAC 40 under each French one since 1995: total change, pace per year and deepest fall."
+    llms_txt:
+      title: "The stock market under each president"
+      description: "S&P 500 under each US president since 1929 and CAC 40 under each French president since 1995: total change, change per year, deepest fall, and where each stood after as many days in office as the current one."
+    title: "The stock market under each president"
+    intro: "What the S&P 500 did under each US president since 1929, and the CAC 40 under each French president since 1995, from the last close before they took office."
+    current_html: "<strong>%{name}, in office since %{from}: %{change}</strong>, at the close of %{date}."
+    same_day: "After %{days} days in office, the index had done better in %{ahead} of the %{count} earlier presidencies that lasted as long."
+    rises: "The index ended higher in %{rises} of the %{count} completed presidencies."
+    pace: "Best change per year: %{best} (%{best_change}). Worst: %{worst} (%{worst_change})."
+    since: "since %{year}"
+    up_to: "%{years}, up to %{date}"
+    table: "%{name} by president, in %"
+    columns:
+      president: "President"
+      change: "Change"
+      yearly: "Per year"
+      fall: "Deepest fall"
+      same_day: "After %{days} days"
+    notes:
+      sp500: "The index has held 500 stocks since March 4, 1957, and 90 before. New York also traded on Saturdays until 1952, and our prices lack those sessions, so Hoover's figures start from the close of Friday, March 1, 1929."
+      cac40: "Our CAC 40 closes start in March 1990, during François Mitterrand's second term, so the table starts with his successor."
+    reading:
+      title: "How to read these tables"
+      cause: "A president doesn't set stock prices. Hoover took office six months before the 1929 peak, and Barack Obama seven weeks before the low of March 2009. The price that stocks start from, company profits and interest rates all count, and so few cases prove nothing about a person or a party."
+      method: "Each figure runs from the last close before a president took office to the last close before the next one did. The deepest fall goes from the highest close of the presidency so far to a later low."
+      dividends: "Dividends are left out, so shareholders who received them did better than these figures."

@@ -80,6 +80,7 @@ Rails.application.routes.draw do
     resources :weekdays, path: "returns-by-weekday", only: :index
     resources :january_barometers, path: "january-barometer", only: :index
     resources :presidential_cycles, path: "presidential-cycle", only: :index
+    resources :presidents, path: "stocks-by-president", only: :index
     resources :elections, path: "cac-40-elections", only: :index
     resources :stock_falls, path: "when-stocks-fall", only: :index
     resources :performers, path: "best-performing-stocks", only: %i[index show], param: :year,
