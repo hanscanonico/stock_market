@@ -25,6 +25,8 @@ module Sitemaps
                                          lastmod: newest_bar_dates.values.compact.max)
         add_localized_urls(builder, "/movers", priority: "0.8", changefreq: "daily",
                                                lastmod: Assets::MoversService.call.session_date)
+        add_localized_urls(builder, "/best-performing-stocks", priority: "0.8", changefreq: "daily",
+                                                               lastmod: Assets::PerformersService.call.session_date)
         add_localized_urls(builder, "/stock-splits", priority: "0.8", changefreq: "daily",
                                                      lastmod: Assets::StockSplitsService.call.session_date)
         add_localized_urls(builder, "/investment_simulations", priority: "0.7", changefreq: "weekly")
