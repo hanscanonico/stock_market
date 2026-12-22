@@ -1129,12 +1129,29 @@ button.category-pill {
 
 .asset-about,
 .asset-strategy-tests,
+.asset-claude-picks,
 .asset-guides,
 .asset-pairs,
 .asset-related {
   margin: var(--space-8) 0 var(--space-6);
   padding-top: var(--space-6);
   border-top: var(--border-width-1) solid var(--line);
+}
+
+.asset-claude-quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-4);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.asset-claude-quotes li {
+  padding: var(--space-4);
+  background: var(--paper-soft);
+  border: var(--border-width-1) solid var(--line);
+  border-radius: var(--radius-default);
 }
 
 .asset-about-title {

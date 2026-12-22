@@ -120,6 +120,12 @@ module Assets
       @strategy_tests = StrategyTests.for(asset)
     end
 
+    def claude_picks
+      return @claude_picks if defined?(@claude_picks)
+
+      @claude_picks = ClaudePicks.for(asset)
+    end
+
     def strategy_test_params
       { template: Arena::RuleTemplate.for_one_asset.key, config: { symbols: [asset.symbol] } }
     end

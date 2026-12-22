@@ -446,6 +446,22 @@ en:
         at_low: "The last close is the lowest, %{percent} below the high."
         between: "The last close is %{percent} below the high."
       test_strategy: "Test a strategy"
+      claude_picks:
+        title: "What Claude last wrote about %{name}"
+        lead: "In the Alpha Arena, Claude models trade fake money. Each agent ranks a short list every trading day, gives a reason for each pick and buys only from the first five."
+        held:
+          zero: "On %{date}, none of their %{total} agents held it."
+          one: "On %{date}, %{count} of their %{total} agents held it."
+          other: "On %{date}, %{count} of their %{total} agents held it."
+        bought:
+          zero: "None has bought it so far."
+          one: "They have bought it once, on %{date}."
+          other: "They have bought it %{count} times since %{date}."
+        change: "Where there is a later close, its price then changed by %{change} on average, against %{benchmark} for the S&P 500 over the same days."
+        currency: "Its price is in %{currency}, and the S&P 500 in dollars."
+        rank: "number %{rank} of %{total} on its list"
+        dropped: "Not on its list since"
+        caveat: "Claude sees prices and indicators here, and no news. This is a test and not advice."
       strategy_tests:
         title: "Trading strategies tested on %{asset}"
         lead: "Each strategy followed its rules day by day from %{from} to %{to}, trading costs included."

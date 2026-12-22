@@ -126,6 +126,7 @@
   <% end %>
 
   <%= render "assets/strategy_tests", tests: @show.strategy_tests if @show.strategy_tests %>
+  <%= render "assets/claude_picks", picks: @show.claude_picks if @show.claude_picks %>
 
   <% if @show.guides.any? %>
     <section class="asset-guides" aria-labelledby="asset-guides-title">

@@ -118,6 +118,24 @@ module ArenaHelper
     sentences.join(" ")
   end
 
+  def claude_picks_summary(picks)
+    record = picks.purchases
+    sentences = [t("assets.show.claude_picks.lead")]
+    if picks.held_on
+      sentences << t("assets.show.claude_picks.held", date: arena_date(picks.held_on), count: picks.held,
+                                                      total: picks.agents_count)
+    end
+    sentences << t("assets.show.claude_picks.bought", count: record.bought,
+                                                      date: record.since && arena_date(record.since))
+    if record.measured.positive?
+      sentences << t("assets.show.claude_picks.change", change: arena_pct(record.change),
+                                                        benchmark: arena_pct(record.benchmark))
+      currency = picks.foreign_currency
+      sentences << t("assets.show.claude_picks.currency", currency: currency) if currency
+    end
+    sentences.join(" ")
+  end
+
   def arena_share(value) = number_to_percentage(value, precision: 0)
 
   def arena_horizon_links(agents)
