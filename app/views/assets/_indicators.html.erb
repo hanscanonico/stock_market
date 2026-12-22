@@ -7,10 +7,9 @@
                                                                            start_date: params[:start_date],
                                                                            end_date: params[:end_date],
                                                                            display_currency: params[:display_currency],
-                                                                           comparison_mode: params[:comparison_mode],
                                                                            **src_params) do %>
     <% end %>
   <% end %>
 </div>
 
-<%= render "indicator_picker" if @show.comparison_asset.blank? %>
+<%= render "indicator_picker" %>
