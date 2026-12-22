@@ -6,7 +6,8 @@ module Arena
     queue_as :maintenance
 
     def perform
-      Example.all.select(&:due?).each { |example| ExampleBacktestJob.perform_later(*example.key.values) }
+      due = Example.all.select(&:due?)
+      ActiveJob.perform_all_later(due.map { |example| ExampleBacktestJob.new(*example.key.values) })
     end
   end
 end

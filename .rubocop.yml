@@ -10,6 +10,7 @@ plugins:
 
 require:
   - ./lib/rubocop/cop/rspec/no_when_in_it
+  - ./lib/rubocop/cop/rails/job_enqueue_in_loop
   - ./lib/rubocop/cop/rails/job_queue_as
   - ./lib/rubocop/cop/rails/presenter_no_writes
   - ./lib/rubocop/cop/rails/service_class_suffix
@@ -31,6 +32,12 @@ Rails/JobQueueAs:
     - "app/jobs/**/*"
   Exclude:
     - "app/jobs/application_job.rb"
+
+Rails/JobEnqueueInLoop:
+  Enabled: true
+  Include:
+    - "app/**/*"
+    - "lib/**/*"
 
 Rails/PresenterNoWrites:
   Enabled: true
