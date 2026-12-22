@@ -13,6 +13,14 @@ module Assets
     RANKED_LAST = "daily_change_percent IS NULL OR current_price_date < sessions.date " \
                   "OR (assetable_type = 'Assets::Stock' AND assets.currency = 'USD' AND current_price < ?)"
 
+    # The figure each row shows: keep in sync with Asset#daily_change.
+    SHOWN_CHANGE = <<~SQL.squish
+      CASE WHEN assetable_type = 'Assets::InterestRate' THEN (
+        SELECT close - LEAD(close) OVER (ORDER BY date DESC)
+        FROM asset_values WHERE asset_id = assets.id ORDER BY date DESC LIMIT 1
+      ) ELSE daily_change_percent END
+    SQL
+
     attr_reader :sort
 
     def initialize(sort)
@@ -22,7 +30,7 @@ module Assets
     def apply(assets)
       return assets.order(:symbol) unless sort
 
-      change = Asset.arel_table[:daily_change_percent].public_send(DIRECTIONS.fetch(sort)).nulls_last
+      change = Arel.sql(SHOWN_CHANGE).public_send(DIRECTIONS.fetch(sort)).nulls_last
       assets.joins(SESSIONS).reorder(Arel.sql(Asset.sanitize_sql([RANKED_LAST, UsSession::MIN_PRICE])), change, :symbol)
     end
 
