@@ -74,7 +74,8 @@ module ApplicationHelper
     return "" unless pagy.options[:available_limits]
 
     current_limit = pagy.limit
-    available_limits = pagy.options[:available_limits]
+    # The address can ask for a size of its own: listed too, so the menu shows the one in use.
+    available_limits = pagy.options[:available_limits] | [current_limit]
     current_params = request.query_parameters.merge(extra_params).except(:page, :items)
 
     form_data = {}
@@ -89,7 +90,7 @@ module ApplicationHelper
         concat safe_join(hidden_fields)
         concat f.label(:items, t("shared.pagination.show_per_page", item_name: item_name), class: "pagy-items-label")
         concat f.select(:items,
-                        options_for_select(available_limits.map { |limit| [limit, limit] }, current_limit),
+                        options_for_select(available_limits.sort, current_limit),
                         {},
                         {
                           class: "pagy-items-select",

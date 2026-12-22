@@ -22,6 +22,12 @@ module ArenaHelper
     value ? number_to_currency(value, precision: 0) : "—"
   end
 
+  def arena_rank(round, cohort_sizes)
+    return "—" if round.rank.nil?
+
+    t("arena.agent.track_record.rank_of", rank: round.rank, count: cohort_sizes[round.ends_on])
+  end
+
   def arena_beaten_note(agent_page)
     return if agent_page.settled_count.zero?
 

@@ -163,6 +163,7 @@ RSpec.describe "Alpha Arena" do
     agent = create(:arena_agent, horizon: "week", strategy_key: "momentum_5d", slug: "chaser")
     create(:arena_round, :settled, agent: agent, started_on: Date.current - 10, rank: 2, return_pct: 4,
                                    benchmark_return_pct: 1.5, final_value: 104_000)
+    create(:arena_round, :settled, horizon: "week", started_on: Date.current - 10, rank: 1, return_pct: 9)
     round = create(:arena_round, agent: agent, started_on: Date.current - 3, cash_balance: 105_000)
     [100_000, 105_000].each_with_index do |value, index|
       create(:arena_snapshot, round: round, date: Date.current - 3 + (index * 3), total_value: value)
@@ -178,7 +179,7 @@ RSpec.describe "Alpha Arena" do
       expect(page).to have_text("Lookback (days): 5")
       expect(page).to have_css(".arena-stat", text: /Current round\s*\+5\.00%/)
       expect(page).to have_css(".arena-stat", text: /vs S&P 500\s*\+3\.00 pts\s*Beat it in 1 of 1 settled round/)
-      expect(find("#track-record tbody tr")).to have_text(/2\s*\+4\.00%\s*\+1\.50%\s*\+2\.50 pts/)
+      expect(find("#track-record tbody tr")).to have_text(/2 of 2\s*\+4\.00%\s*\+1\.50%\s*\+2\.50 pts/)
     end
   end
 
@@ -295,6 +296,16 @@ RSpec.describe "Alpha Arena" do
 
       expect(page).to have_text("Call 0.")
       expect(page).to have_no_text("Call 11.")
+      expect(page).to have_select("items", selected: "10")
+    end
+
+    it "shows the page size in use, even one typed in the address", :aggregate_failures do
+      12.times { |n| create(:arena_decision, agent: agent, as_of: Date.current - n) }
+
+      visit alpha_arena_agent_path(agent.slug, items: 11)
+
+      expect(page).to have_css("#decision-log article", count: 11)
+      expect(page).to have_select("items", selected: "11", options: %w[10 11 25 50])
     end
 
     it "pages apart from the trades: its page size leaves theirs alone" do

@@ -763,6 +763,7 @@ en:
       buy: "Buy rule"
       sell: "Sell rule"
     rulebook:
+      name: "Custom rules"
       any_category: "Everything (stocks, ETFs, indices, crypto, commodities)"
       trades: "Can trade: %{universe}"
       buys: "Buys when %{rules}"
@@ -855,6 +856,8 @@ en:
       track_record:
         title: "Track record"
         round: "Round started"
+        rank: "Rank"
+        rank_of: "%{rank} of %{count}"
         return: "Return"
       positions: "Open positions"
       no_positions: "No open positions."

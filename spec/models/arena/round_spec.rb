@@ -121,6 +121,26 @@ RSpec.describe Arena::Round do
     end
   end
 
+  context "with an agent deleted after its round was ranked" do
+    it "closes the gap in that round's ranks and leaves other rounds alone", :aggregate_failures do
+      ranked = Array.new(3) { |n| create(:arena_round, :settled, horizon: "week", rank: n + 1) }
+      other = create(:arena_round, :settled, horizon: "month", rank: 2)
+
+      ranked.second.agent.destroy!
+
+      expect(ranked.values_at(0, 2).map { |round| round.reload.rank }).to eq([1, 2])
+      expect(other.reload.rank).to eq(2)
+    end
+
+    it "leaves the ranks alone after an unranked round goes" do
+      ranked = create(:arena_round, :settled, horizon: "week", rank: 1)
+
+      create(:arena_round, horizon: "week").agent.destroy!
+
+      expect(ranked.reload.rank).to eq(1)
+    end
+  end
+
   context "with an open round already present" do
     it "forbids a second open round for the same agent" do
       agent = create(:arena_agent)

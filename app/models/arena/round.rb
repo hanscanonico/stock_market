@@ -21,6 +21,9 @@ module Arena
     validates :horizon, :started_on, :starting_cash, :status, presence: true
     validates :ends_on, presence: true, unless: -> { horizon == Arena::Agent::CONTINUOUS }
 
+    # An owner can delete an agent: those ranked behind it move up, so a round's ranks stay 1 to n.
+    after_destroy -> { Round.rank_cohort!(horizon: horizon, ends_on: ends_on) }, if: :rank?
+
     scope :beat_benchmark, -> { where("return_pct > benchmark_return_pct") }
 
     # Against the benchmark over each round's own days, as on the leaderboard, so one opened late is ranked with

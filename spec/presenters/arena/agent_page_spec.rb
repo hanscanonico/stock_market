@@ -14,6 +14,34 @@ RSpec.describe Arena::AgentPage do
     end
   end
 
+  describe "#title" do
+    it "tells apart the same agent on two horizons" do
+      agent = create(:arena_agent, name: "Claude Opus", horizon: "two_weeks")
+
+      expect(described_class.build(slug: agent.slug).title).to eq("Claude Opus (2 Weeks)")
+    end
+
+    it "is the name alone for a private agent, which has no horizon" do
+      agent = create(:arena_agent, :private_agent, name: "My agent")
+
+      expect(described_class.build(slug: agent.slug, viewer: agent.user).title).to eq("My agent")
+    end
+  end
+
+  describe "#cohort_sizes" do
+    it "counts the settled rounds of the agent's horizon that ended with each of its own" do
+      sunday = Date.current.beginning_of_week - 1
+      agent = create(:arena_agent, horizon: "week")
+      create(:arena_round, :settled, agent: agent, ends_on: sunday)
+      create(:arena_round, :settled, agent: agent, ends_on: sunday - 7)
+      create(:arena_round, :settled, horizon: "week", ends_on: sunday)
+      create(:arena_round, :settled, horizon: "month", ends_on: sunday)
+      create(:arena_round, horizon: "week", ends_on: sunday)
+
+      expect(described_class.build(slug: agent.slug).cohort_sizes).to eq(sunday => 2, sunday - 7 => 1)
+    end
+  end
+
   describe "#current_value" do
     context "with no open round" do
       it "returns nil" do

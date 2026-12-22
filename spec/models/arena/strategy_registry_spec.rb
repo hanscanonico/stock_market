@@ -19,6 +19,12 @@ RSpec.describe Arena::StrategyRegistry do
     expect(described_class.keys - described_class.house_keys).to eq(["custom_rules"])
   end
 
+  it "names the users' own rules in the visitor's language, and every other strategy" do
+    expect(described_class.label_for("custom_rules")).to eq("Custom rules")
+    expect(I18n.with_locale(:fr) { described_class.label_for("custom_rules") }).to eq("Règles personnalisées")
+    expect(described_class.house_keys.map { |key| described_class.label_for(key) }).to all(be_present)
+  end
+
   described_class::REGISTRY.each do |key, entry|
     describe "the #{key} entry" do
       it "keeps every default within its bounds" do
