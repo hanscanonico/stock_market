@@ -111,18 +111,6 @@ RSpec.describe Indicators::ParabolicSarCalculatorService do
       end
     end
 
-    context "custom params" do
-      it "accepts custom step and max" do
-        highs = Array.new(30) { |i| 100.0 + i }
-        lows  = Array.new(30) { |i| 95.0 + i }
-        values = build_values(highs: highs, lows: lows)
-
-        expect do
-          described_class.call(asset_values: values, params: { step: 0.01, max: 0.1 }).fetch(:value)
-        end.not_to raise_error
-      end
-    end
-
     context "with warmup values" do
       it "returns the same length as asset_values" do
         warmup = build_values(highs: Array.new(10, 105.0), lows: Array.new(10, 95.0))

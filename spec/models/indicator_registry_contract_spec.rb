@@ -153,6 +153,15 @@ RSpec.describe "Indicator registry contract" do
         expect(result.values).to all(eq([]))
       end
 
+      config.params.each do |setting, default|
+        it "computes other figures with twice its #{setting}" do
+          rows = histories.first.last(300)
+          figures = config.compute(asset_values: rows, params: { setting => default * 2 })
+
+          expect(figures).not_to eq(config.compute(asset_values: rows))
+        end
+      end
+
       it "draws only declared outputs, each line in a colour and each bar in an up and a down colour" do
         config.datasets.each do |dataset|
           expect(config.outputs.keys).to include(dataset.output.to_s)
