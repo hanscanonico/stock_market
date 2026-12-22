@@ -110,6 +110,14 @@ en:
         year_ago: "1 year earlier"
         range: "52-week range"
         caption_html: "Daily closes as of %{date}."
+      vix_years:
+        summary: "Since %{from}, the VIX has averaged %{average}, and the S&P 500's volatility over the month that followed %{followed}. The VIX was the higher of the two on %{share} of days."
+        table: "VIX and the volatility that followed, year by year"
+        year: "Year"
+        average: "Average VIX"
+        followed: "Volatility that followed"
+        highest: "Highest close"
+        caption_html: "%{vix}: daily closes through %{date}. Volatility that followed: for each day of the year, how much the %{index} moved over the next %{sessions} sessions, as a yearly rate, then the average of those days. The last %{sessions} sessions have no figure yet."
     entries:
       how-to-invest-in-stocks:
         title: "How to Invest in Stocks: A Beginner's Guide"

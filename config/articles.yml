@@ -157,7 +157,7 @@ vix-volatility-index:
   category: market_history
   slugs: { en: vix-volatility-index, fr: indice-vix-volatilite }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-22
   related: [stock-market-crashes-history, average-true-range-atr, bollinger-bands, bull-vs-bear-market]
   instruments: ["^VIX", "^GSPC"]
 
