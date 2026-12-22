@@ -18,6 +18,12 @@ module Comparisons
       popular || new(*symbols.sort)
     end
 
+    def self.popular_with(symbol)
+      pairs = Pair::POPULAR.select { |pair| pair.symbols.include?(symbol) }
+      followed = assets.where(symbol: pairs.flat_map(&:symbols)).pluck(:symbol)
+      pairs.select { |pair| (pair.symbols - followed).empty? }
+    end
+
     def symbols = [first, second]
     def assets = self.class.assets.where(symbol: symbols)
 

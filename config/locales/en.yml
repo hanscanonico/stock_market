@@ -207,6 +207,9 @@ en:
         disclaimer: "AI-generated summary. May contain inaccuracies. Not investment advice."
       guides:
         title: "Related guides"
+      pairs:
+        title: "Compare %{symbol}"
+        choose: "Choose another stock or ETF"
       related:
         title: "Related instruments"
       symbol_label: "Symbol:"
