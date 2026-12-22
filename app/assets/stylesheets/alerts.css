@@ -24,3 +24,13 @@
 .alert-row-right {
   flex-shrink: 0;
 }
+
+@media (max-width: 768px) {
+  .alert-row {
+    flex-direction: column;
+  }
+
+  .alert-row-right {
+    flex-wrap: wrap;
+  }
+}
