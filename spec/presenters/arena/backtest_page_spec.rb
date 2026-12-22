@@ -143,6 +143,15 @@ RSpec.describe Arena::BacktestPage do
         .to eq(strategy_key: "momentum_5d", horizon: "week", public: "1", config: { "top_n" => 2, "lookback" => 5 })
     end
 
+    it "hands the chosen assets over in a form the address can carry" do
+      create(:stock, symbol: "NVDA", asset_values_count: 2)
+      rule = { "indicator_kind" => "rsi", "period" => 14, "output" => "value", "comparator" => "is_below", "threshold" => 30.0 }
+      backtest.update!(strategy_key: "custom_rules", config: { "top_n" => 1, "symbols" => ["NVDA"], "buy" => [rule] })
+
+      expect(page_for(backtest, viewer: owner).enter_arena_params[:config])
+        .to include("symbols" => ["NVDA"], "buy" => { "0" => rule })
+    end
+
     it "hands a run without costs to a private agent form, as a public agent pays them" do
       backtest.update!(config: backtest.config.merge("frictionless" => true))
 

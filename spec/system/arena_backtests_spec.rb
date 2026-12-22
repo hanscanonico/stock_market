@@ -63,10 +63,12 @@ RSpec.describe "Alpha Arena — backtests" do
     click_link "Test a strategy"
     expect(page).to have_text("This test runs only on").and have_css(".ts-control .item", text: "(S1)")
 
-    find_by_id("config_symbols-ts-control").send_keys("S2")
+    picker = find_by_id("config_symbols-ts-control")
+    expect(picker["aria-describedby"]).to eq(find("p", text: "Choose up to 10").native.dom_attribute("id"))
+    picker.send_keys("S2")
     find(".ts-dropdown .option", text: "(S2)").click
     expect(page).to have_css(".ts-control .item", count: 2)
-    expect(find_by_id("config_symbols-ts-control").value).to be_empty
+    expect(picker.value).to be_empty
     find(".ts-control .item[data-value='S1'] .remove").click
 
     select "20", from: "config[buy][0][compare_period]"

@@ -14,6 +14,7 @@ export default class extends Controller {
       ...(this.hasOptionsUrlValue && this.loadOnFocusSettings)
     })
     this.keepNativeSelectNamed()
+    this.shareDescription()
   }
 
   disconnect() {
@@ -26,6 +27,11 @@ export default class extends Controller {
   keepNativeSelectNamed() {
     const [label] = this.tomSelect.control_input.labels
     if (label) this.element.setAttribute("aria-labelledby", label.id)
+  }
+
+  shareDescription() {
+    const hint = this.element.getAttribute("aria-describedby")
+    if (hint) this.tomSelect.control_input.setAttribute("aria-describedby", hint)
   }
 
   get severalChoicesSettings() {

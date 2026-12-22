@@ -6,7 +6,7 @@ module Arena
     extend ActiveSupport::Concern
 
     included do
-      validate :rulebook_is_valid
+      validate :rulebook_is_valid, on: :create # a chosen asset may stop trading while a backtest waits
     end
 
     def rulebook

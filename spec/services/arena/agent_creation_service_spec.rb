@@ -42,6 +42,15 @@ RSpec.describe Arena::AgentCreationService do
       described_class.call(user: user, params: { name: "Mine", strategy_key: "custom_rules", public: "0", config: config })
     end
 
+    it "trades only the chosen assets, with no more places than assets" do
+      %w[NVDA MSFT].each { |symbol| create(:stock, symbol: symbol, asset_values_count: 2) }
+      agent = create_with("top_n" => "5", "symbols" => ["NVDA", "", "MSFT"], "buy" => { "0" => rule })
+
+      expect(agent).to be_persisted
+      expect(agent.config).to include("top_n" => 2, "symbols" => %w[MSFT NVDA])
+      expect(Arena::UniverseService.candidates(agent).pluck(:symbol)).to match_array(%w[MSFT NVDA])
+    end
+
     it "keeps the filled rows, wherever they sit in the form" do
       agent = create_with("top_n" => "4", "category" => "crypto",
                           "buy" => { "0" => { "indicator_kind" => "" }, "1" => rule }, "sell" => { "0" => { "indicator_kind" => "" } })
