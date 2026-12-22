@@ -3,6 +3,7 @@
 module Arena
   class AgentPage
     DECISIONS_PER_PAGE = 10
+    DECISION_PAGE_SIZES = [10, 25, 50].freeze
     TRADES_PER_PAGE = 25
     TRACK_RECORD_ROUNDS = 12
     FIRST_PAGE = ->(scope, limit:, **) { [nil, scope.limit(limit).to_a] }
@@ -24,6 +25,11 @@ module Arena
     end
 
     attr_reader :agent, :round
+
+    # An agent's name is the same on every horizon, so a page title needs both.
+    def title
+      @agent.continuous? ? @agent.name : "#{@agent.name} (#{I18n.t("arena.horizons.#{@agent.horizon}")})"
+    end
 
     def strategy_description
       Arena::StrategyRegistry.description_for(@agent.strategy_key)
@@ -75,6 +81,12 @@ module Arena
 
     def track_record
       @track_record ||= settled_rounds.order(started_on: :desc, id: :desc).limit(TRACK_RECORD_ROUNDS).to_a
+    end
+
+    # { ends_on => how many rounds were ranked together }
+    def cohort_sizes
+      @cohort_sizes ||= Round.status_settled.where(horizon: @agent.horizon, ends_on: track_record.map(&:ends_on))
+                             .group(:ends_on).count
     end
 
     def settled_count
@@ -158,8 +170,10 @@ module Arena
     end
 
     def paginated_decisions
-      @paginated_decisions ||=
-        decision_log? ? @paginate.call(@agent.decisions.newest_first, limit: DECISIONS_PER_PAGE) : [nil, []]
+      return [nil, []] unless decision_log?
+
+      @paginated_decisions ||= @paginate.call(@agent.decisions.newest_first, limit: DECISIONS_PER_PAGE,
+                                                                             available_limits: DECISION_PAGE_SIZES)
     end
 
     def paginated_transactions

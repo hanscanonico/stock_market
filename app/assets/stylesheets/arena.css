@@ -245,4 +245,8 @@
   .arena-chart {
     height: 260px;
   }
+
+  .arena-pitch {
+    display: none;
+  }
 }

@@ -30,8 +30,7 @@ module Arena
     LOOKBACK = { min: 1, max: 60 }.freeze
 
     REGISTRY = {
-      custom_rules: Entry.new(klass: Arena::Strategies::CustomRules, label: "Custom Rules", params: { top_n: TOP_N },
-                              ruled: true),
+      custom_rules: Entry.new(klass: Arena::Strategies::CustomRules, params: { top_n: TOP_N }, ruled: true),
       oversold_rsi: Entry.new(
         klass: Arena::Strategies::OversoldRsi, label: "Mean Reverter",
         params: {
@@ -155,7 +154,10 @@ module Arena
       I18n.t("arena.strategies.#{key}")
     end
 
+    # The other strategies have proper names, the same in every language.
     def self.label_for(key)
+      return I18n.t("arena.rulebook.name") if ruled?(key)
+
       REGISTRY[key.to_sym]&.label || key.to_s.titleize
     end
   end

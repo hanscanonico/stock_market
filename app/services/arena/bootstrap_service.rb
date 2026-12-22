@@ -18,7 +18,7 @@ module Arena
       entry = Arena::StrategyRegistry.fetch(strategy_key)
       slug = "#{strategy_key.to_s.dasherize}-#{horizon.dasherize}"
       Arena::Agent.find_or_create_by!(slug: slug) do |agent|
-        agent.name = "#{entry.label} (#{horizon.titleize})"
+        agent.name = entry.label
         agent.strategy_key = strategy_key.to_s
         agent.horizon = horizon
         agent.active = true

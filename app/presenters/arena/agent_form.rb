@@ -16,7 +16,7 @@ module Arena
     attr_reader :agent
 
     def strategy_options
-      Arena::StrategyRegistry.user_selectable.map { |key, entry| [entry.label, key.to_s] }
+      Arena::StrategyRegistry.user_selectable.keys.map { |key| [Arena::StrategyRegistry.label_for(key), key.to_s] }
     end
 
     def template

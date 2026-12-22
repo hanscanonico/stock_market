@@ -25,7 +25,7 @@ RSpec.describe Arena::BootstrapService do
 
     claude = Arena::Agent.where(strategy_key: %w[claude_haiku claude_sonnet claude_opus])
     expect(claude.count).to eq(18)
-    expect(claude.pluck(:name)).to include("Claude Haiku (Two Weeks)", "Claude Sonnet (Week)", "Claude Opus (Year)")
+    expect(claude.pluck(:name)).to include("Claude Haiku", "Claude Sonnet", "Claude Opus")
     expect(claude.find_by(slug: "claude-opus-two-months").strategy.model).to eq("claude-opus-5-5")
   end
 

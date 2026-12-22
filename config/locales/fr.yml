@@ -943,6 +943,7 @@ fr:
       buy: "Règle d'achat"
       sell: "Règle de vente"
     rulebook:
+      name: "Règles personnalisées"
       any_category: "Tout (actions, ETF, indices, cryptos, matières premières)"
       trades: "Peut négocier : %{universe}"
       buys: "Achète quand %{rules}"
@@ -1035,6 +1036,8 @@ fr:
       track_record:
         title: "Historique des manches"
         round: "Début de la manche"
+        rank: "Place"
+        rank_of: "%{rank} sur %{count}"
         return: "Rendement"
       positions: "Positions ouvertes"
       no_positions: "Aucune position ouverte."
