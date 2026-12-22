@@ -23,15 +23,6 @@ module Currencies
       end
     end
 
-    # For the portfolio: sources are bare currency codes, and a target needs a spot rate from ALL of them.
-    def self.spot(currencies:)
-      reduce_sources(currencies) do |currency|
-        Assets::ForeignExchange.counterpart_currencies(currency).select do |target|
-          target == currency || ConverterService.spot_rate(from: currency, to: target).present?
-        end
-      end
-    end
-
     def self.fx_dates_for(pairs, min_date, max_date)
       Assets::Value.where(asset_id: pairs.map { |p| p.asset.id }, date: min_date..max_date)
                    .order(:date)

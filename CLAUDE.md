@@ -120,7 +120,7 @@ end
 - Uses Rails **`delegated_type`** pattern: `Asset` is the shared record (single `assets` table), each type (`Assets::Stock`, `Assets::Crypto`, etc.) has its own slim table with only type-specific columns
 - `Asset` (`app/models/asset.rb`) holds all shared columns: `symbol`, `name`, `description`, `currency`, `current_price`, `last_synced_at`, etc.
 - 7 assetable types: `Assets::Stock` → `stocks`, `Assets::Crypto` → `cryptos`, `Assets::Index` → `indexes`, `Assets::ForeignExchange` → `foreign_exchanges`, `Assets::Commodity` → `commodities`, `Assets::InterestRate` → `interest_rates`, `Assets::Etf` → `etfs`
-- `Assets::Value`, `Holding`, `WatchlistItem` all have a plain `belongs_to :asset` (no polymorphism)
+- `Assets::Value` and `WatchlistItem` have a plain `belongs_to :asset` (no polymorphism)
 - Per-type models include the `Assetable` concern which delegates all shared column access to `asset`
 - `Asset::CATEGORIES` is the canonical list; use `Asset.find_by_symbol`, `Asset.by_type(category)`, `Asset.all_defined_symbols`
 - `ForeignExchange` retains `base_currency` / `quote_currency` on its own table; all other type tables have only `id` + timestamps

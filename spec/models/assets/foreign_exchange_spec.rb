@@ -5,27 +5,6 @@ require "rails_helper"
 RSpec.describe Assets::ForeignExchange do
   it_behaves_like "an asset subclass", :foreign_exchange, "foreign_exchange"
 
-  describe ".counterpart_currencies" do
-    it "returns the currency itself plus every currency reachable through a stored pair, sorted" do
-      create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
-      create(:foreign_exchange, base_currency: "USD", quote_currency: "JPY")
-      create(:foreign_exchange, base_currency: "GBP", quote_currency: "CHF")
-
-      expect(described_class.counterpart_currencies("USD")).to eq(%w[EUR JPY USD])
-    end
-
-    it "returns only the currency itself with no pairs stored" do
-      expect(described_class.counterpart_currencies("USD")).to eq(%w[USD])
-    end
-
-    it "deduplicates a counterpart reachable via both directions" do
-      create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
-      create(:foreign_exchange, base_currency: "USD", quote_currency: "EUR")
-
-      expect(described_class.counterpart_currencies("USD")).to eq(%w[EUR USD])
-    end
-  end
-
   describe ".pair_between" do
     it "returns the pair with inverted=true with the stored pair quoted in the source currency" do
       eur_usd = create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")

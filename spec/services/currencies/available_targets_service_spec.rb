@@ -11,65 +11,6 @@ RSpec.describe Currencies::AvailableTargetsService do
     create(:stock_value, asset: asset, date: date, close: close, open: close, high: close + 0.01, low: close - 0.01)
   end
 
-  describe ".spot" do
-    context "with a single source currency" do
-      before do
-        fx_value(asset: eur_fx, date: Date.current)
-      end
-
-      it "returns currencies that have a spot rate from the source" do
-        result = described_class.spot(currencies: ["USD"])
-        expect(result).to include("USD", "EUR")
-      end
-
-      it "always includes the source currency itself" do
-        result = described_class.spot(currencies: ["USD"])
-        expect(result).to include("USD")
-      end
-
-      it "returns a sorted array" do
-        result = described_class.spot(currencies: ["USD"])
-        expect(result).to eq(result.sort)
-      end
-    end
-
-    context "with multiple source currencies (intersection)" do
-      before do
-        fx_value(asset: eur_fx, date: Date.current, close: 1.1)
-        fx_value(asset: gbp_fx, date: Date.current, close: 1.27)
-      end
-
-      it "returns only currencies reachable from all sources" do
-        result = described_class.spot(currencies: %w[EUR GBP])
-        # EUR reaches {EUR, USD}, GBP reaches {GBP, USD}; no EURGBP pair, so only USD is shared.
-        expect(result).to eq(["USD"])
-      end
-    end
-
-    context "when a source currency has no FX pairs" do
-      it "returns only the source currency itself" do
-        result = described_class.spot(currencies: ["ZZZ"])
-        expect(result).to eq(["ZZZ"])
-      end
-    end
-
-    context "when the source list is empty" do
-      it "returns an empty array" do
-        expect(described_class.spot(currencies: [])).to eq([])
-      end
-    end
-
-    context "when FX pair exists but has no spot rate (no current_price)" do
-      before { eur_fx }
-
-      it "excludes the target with no current price" do
-        allow(Rails.logger).to receive(:warn)
-        result = described_class.spot(currencies: ["USD"])
-        expect(result).not_to include("EUR")
-      end
-    end
-  end
-
   describe ".with_coverage" do
     let(:start_date) { 5.days.ago.to_date }
     let(:end_date)   { 1.day.ago.to_date }
