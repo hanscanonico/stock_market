@@ -36,7 +36,7 @@
       height="400">
     </canvas>
   </div>
-  <% local_assigns.fetch(:pane_configs) { IndicatorConfig::REGISTRY.values.select(&:paned?) }.each do |config| %>
+  <% local_assigns.fetch(:pane_configs, []).each do |config| %>
     <%= render "shared/indicator_pane", config: config, symbol: pane_symbol %>
   <% end %>
   <%= local_assigns[:extra_controls] %>

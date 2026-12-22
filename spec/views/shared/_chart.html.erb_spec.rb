@@ -14,16 +14,6 @@ RSpec.describe "shared/_chart" do
     expect(rendered).to have_css("[data-controller='stock-chart']")
   end
 
-  it "renders paned indicator panes with hidden attribute" do
-    render partial: "shared/chart",
-           locals: { chart_data: chart_data, chart_options: chart_options }
-
-    IndicatorConfig::REGISTRY.values.select(&:paned?).each do |config|
-      klass = "#{config.kind.to_s.dasherize}-pane"
-      expect(rendered).to include("class=\"indicator-pane #{klass}\" hidden")
-    end
-  end
-
   it "inlines the given series with no loading status" do
     render partial: "shared/chart", locals: { chart_data: chart_data, chart_options: chart_options }
 
@@ -46,11 +36,9 @@ RSpec.describe "shared/_chart" do
     end
   end
 
-  context "without a pane_symbol" do
-    it "does not render pane chrome" do
-      render partial: "shared/chart", locals: { chart_data: chart_data, chart_options: chart_options }
+  it "draws no indicator pane on a page that gives none" do
+    render partial: "shared/chart", locals: { chart_data: chart_data, chart_options: chart_options }
 
-      expect(rendered).to have_no_css(".pane-chrome")
-    end
+    expect(rendered).to have_no_css(".indicator-pane", visible: :all)
   end
 end

@@ -2,31 +2,27 @@
      data-controller="paned-indicator-chart"
      data-paned-indicator-chart-kind-value="<%= config.kind %>"
      data-paned-indicator-chart-settings-value="<%= config.pane.to_json %>"
-     <% if local_assigns[:symbol] && user_signed_in? %>
+     <% if user_signed_in? %>
      data-action="dragover->pane-sort#dragover drop->pane-sort#drop"
      <% end %>
      data-pane-kind="<%= config.kind %>">
-  <% if local_assigns[:symbol] %>
-    <div class="pane-chrome">
-      <span class="pane-name pane-label"><%= t("#{config.i18n_namespace}.title") %></span>
-      <div class="pane-chrome-actions">
-        <%= button_to "✕",
-                      chart_preference_remove_indicator_instrument_path(symbol, kind: config.kind),
-                      method: :delete,
-                      class: "pane-chrome-btn pane-remove-btn",
-                      form: { data: { turbo_stream: "" } },
-                      title: t("indicator_picker.remove"),
-                      aria: { label: t("indicator_picker.remove") } %>
-        <% if user_signed_in? %>
-          <span class="pane-drag-handle"
-                draggable="true"
-                aria-label="<%= t("indicator_picker.drag_to_reorder") %>"
-                data-action="dragstart->pane-sort#dragstart dragend->pane-sort#dragend">⠿</span>
-        <% end %>
-      </div>
+  <div class="pane-chrome">
+    <span class="pane-name pane-label"><%= t("#{config.i18n_namespace}.title") %></span>
+    <div class="pane-chrome-actions">
+      <%= button_to "✕",
+                    chart_preference_remove_indicator_instrument_path(symbol, kind: config.kind),
+                    method: :delete,
+                    class: "pane-chrome-btn pane-remove-btn",
+                    form: { data: { turbo_stream: "" } },
+                    title: t("indicator_picker.remove"),
+                    aria: { label: t("indicator_picker.remove") } %>
+      <% if user_signed_in? %>
+        <span class="pane-drag-handle"
+              draggable="true"
+              aria-label="<%= t("indicator_picker.drag_to_reorder") %>"
+              data-action="dragstart->pane-sort#dragstart dragend->pane-sort#dragend">⠿</span>
+      <% end %>
     </div>
-  <% else %>
-    <span class="pane-label"><%= t("#{config.i18n_namespace}.title") %></span>
-  <% end %>
+  </div>
   <canvas data-paned-indicator-chart-target="canvas"></canvas>
 </div>
