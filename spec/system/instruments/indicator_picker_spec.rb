@@ -38,6 +38,21 @@ RSpec.describe "Indicator picker" do
       expect(page).to have_css(".rsi-pane:not([hidden])")
     end
 
+    context "with a French page in the English test browser" do
+      it "adds RSI with French controls" do
+        visit "/fr/instruments/#{stock.symbol}"
+        click_button I18n.t("indicator_picker.add_indicator", locale: :fr)
+        within(".indicator-picker-dialog") do
+          find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add", locale: :fr))
+        end
+
+        within("turbo-frame#indicator_rsi") do
+          french_title = I18n.t("assets.show.rsi.title", locale: :fr)
+          expect(page).to have_css("h6", text: /#{Regexp.escape(french_title)}/i)
+        end
+      end
+    end
+
     it "closes the picker dialog after a successful add", :aggregate_failures do
       visit instrument_path(stock.symbol)
       click_button I18n.t("indicator_picker.add_indicator")

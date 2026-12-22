@@ -12,27 +12,6 @@ Rails.application.routes.draw do
 
   mount ActionCable.server => "/cable"
 
-  # Use /instruments instead of /assets to avoid conflict with asset pipeline
-  resources :instruments, controller: "assets", only: [], param: :symbol, constraints: { symbol: %r{[^/]+} } do
-    member do
-      post   "chart_preference/indicators",       to: "user_chart_preferences#add_indicator",
-                                                  as: :chart_preference_add_indicator
-      patch  "chart_preference/indicators/:kind", to: "user_chart_preferences#update_params",    as: :chart_preference_update_params,
-                                                  constraints: ->(req) { IndicatorConfig::REGISTRY.key?(req.params[:kind]&.to_sym) }
-      delete "chart_preference/indicators/:kind", to: "user_chart_preferences#remove_indicator", as: :chart_preference_remove_indicator,
-                                                  constraints: ->(req) { IndicatorConfig::REGISTRY.key?(req.params[:kind]&.to_sym) }
-      patch  "chart_preference/reorder",          to: "user_chart_preferences#reorder",
-                                                  as: :chart_preference_reorder
-    end
-    collection do
-      get :asset_options
-    end
-  end
-  resources :investment_simulations, only: [] do
-    collection do
-      get :asset_options
-    end
-  end
   resources :saved_screeners, only: %i[index create update destroy]
   # Before the backtests, whose :token would take "new".
   scope "(:locale)", locale: /fr/ do
@@ -46,18 +25,36 @@ Rails.application.routes.draw do
     end
   end
 
+  known_indicator = ->(req) { IndicatorConfig::REGISTRY.key?(req.params[:kind]&.to_sym) }
+
   # English stays unprefixed, so /en is deliberately not a route.
   scope "(:locale)", locale: /fr/ do
+    # Use /instruments instead of /assets to avoid conflict with asset pipeline
     resources :instruments, controller: "assets", only: %i[index show], param: :symbol,
                             constraints: { symbol: %r{[^/]+} } do
-      get "indicators/:kind", to: "assets#indicator", as: :indicator, on: :member,
-                              constraints: ->(req) { IndicatorConfig::REGISTRY.key?(req.params[:kind]&.to_sym) }
+      get :asset_options, on: :collection
+      member do
+        post   "chart_preference/indicators",       to: "user_chart_preferences#add_indicator",
+                                                    as: :chart_preference_add_indicator
+        patch  "chart_preference/indicators/:kind", to: "user_chart_preferences#update_params",
+                                                    as: :chart_preference_update_params,
+                                                    constraints: known_indicator
+        delete "chart_preference/indicators/:kind", to: "user_chart_preferences#remove_indicator",
+                                                    as: :chart_preference_remove_indicator,
+                                                    constraints: known_indicator
+        patch  "chart_preference/reorder",          to: "user_chart_preferences#reorder",
+                                                    as: :chart_preference_reorder
+      end
+      get "indicators/:kind", to: "assets#indicator", as: :indicator, on: :member, constraints: known_indicator
       get "chart", to: "assets#chart", as: :chart, on: :member, defaults: { format: :json }
     end
     resources :articles, only: %i[index show], param: :slug
-    resources :investment_simulations, only: :index
+    resources :investment_simulations, only: :index do
+      get :asset_options, on: :collection
+    end
     resources :screeners, only: :index
     resources :movers, only: :index
+    resources :watchlist_items, only: [:create, :destroy]
     get "support", to: "pages#support", as: :support
     get "alpha-arena",       to: "arena#index", as: :alpha_arena
     get "alpha-arena/:slug", to: "arena#show",  as: :alpha_arena_agent
@@ -76,7 +73,6 @@ Rails.application.routes.draw do
   end
 
   resource :watchlist, only: [:show]
-  resources :watchlist_items, only: [:create, :destroy]
 
   # Global per-user order of the reorderable blocks on the asset show view.
   patch "layout_preference/reorder", to: "user_layout_preferences#reorder", as: :layout_preference_reorder
