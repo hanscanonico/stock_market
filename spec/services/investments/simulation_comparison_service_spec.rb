@@ -148,28 +148,23 @@ RSpec.describe Investments::SimulationComparisonService do
       end
     end
 
-    context "when aligning comparison data" do
-      let!(:main_stock_value1) { create(:stock_value, asset: main_stock, date: start_date, close: 100.0) }
-      let!(:main_stock_value2) { create(:stock_value, asset: main_stock, date: start_date + 6.months, close: 110.0) }
-      let!(:main_stock_value3) { create(:stock_value, asset: main_stock, date: end_date, close: 120.0) }
-      let!(:comparison_stock_value1) { create(:stock_value, asset: comparison_stock, date: start_date, close: 200.0) }
-      let!(:comparison_stock_value2) { create(:stock_value, asset: comparison_stock, date: end_date, close: 240.0) }
+    context "with a day the comparison asset has no price for" do
+      let(:start_date) { Date.new(2024, 3, 1) }
+      let(:end_date) { Date.new(2024, 3, 5) }
 
-      it "aligns comparison data to main data dates" do
-        result = described_class.new(
-          main_result: main_result,
-          comparison_asset: comparison_stock,
-          amount: amount,
-          start_date: start_date,
-          end_date: end_date,
-          frequency: frequency
-        ).call
+      before do
+        { main_stock => { 1 => 100.0, 4 => 110.0, 5 => 120.0 },
+          comparison_stock => { 1 => 200.0, 5 => 240.0 } }.each do |stock, closes|
+          closes.each { |day, close| create(:stock_value, asset: stock, date: Date.new(2024, 3, day), close: close) }
+        end
+      end
 
-        chart_data = result[:chart_data]
-        main_labels = chart_data[:labels]
-        comparison_dataset = chart_data[:datasets].find { |d| d[:label].include?("Microsoft") }
+      it "draws the comparison portfolio's value on its own days and leaves the other empty" do
+        chart_data = described_class.call(main_result: main_result, comparison_asset: comparison_stock, amount: amount,
+                                          start_date: start_date, end_date: end_date, frequency: frequency)[:chart_data]
 
-        expect(comparison_dataset[:data].length).to eq(main_labels.length)
+        expect(chart_data[:labels].size).to eq(3)
+        expect(chart_data[:datasets].last).to include(label: "Microsoft Corp. Portfolio Value", data: [100.0, nil, 120.0])
       end
     end
 
