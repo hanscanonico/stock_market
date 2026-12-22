@@ -1,0 +1,52 @@
+<h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<ul class="mt-2">
+  <% half_year_facts(index).each do |fact| %>
+    <li class="mt-1"><%= fact %></li>
+  <% end %>
+</ul>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("half_years.halves_table", name: index.name) %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <% %w[half rises average].each do |column| %>
+          <th scope="col"><span class="whitespace-normal"><%= t("half_years.columns.#{column}") %></span></th>
+        <% end %>
+        <th scope="col"><span class="whitespace-normal"><%= t("half_years.columns.grown", amount: article_money(HalfYears::IndexPage::AMOUNT, index.currency)) %></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% [index.summers, index.winters].each do |side| %>
+        <tr>
+          <th scope="row"><span class="whitespace-normal"><%= t("calendar_months.halves.#{side.key}") %></span></th>
+          <td><%= t("half_years.rises", rises: side.rises, total: side.total) %></td>
+          <td class="<%= article_change_class(side.average) %>"><%= article_percent(side.average) %></td>
+          <td><%= article_money(side.grown(HalfYears::IndexPage::AMOUNT), index.currency) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="mt-2"><%= half_year_all_year_text(index) %></p>
+<p class="mt-2"><%= t("half_years.notes.#{index.key}") %></p>
+<h3 class="text-base font-semibold mt-6"><%= t("half_years.years_title") %></h3>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("half_years.years_table", name: index.name) %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <% %w[year summer winter].each do |column| %>
+          <th scope="col"><span class="whitespace-normal"><%= t("half_years.columns.#{column}") %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% index.years.each do |year, summer, winter| %>
+        <tr>
+          <th scope="row"><%= year %></th>
+          <%= half_year_change_cell(summer) %>
+          <%= half_year_change_cell(winter) %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="text-muted text-sm mt-2"><%= t("quarters.asterisk", date: l(index.last_date, format: :session)) %></p>

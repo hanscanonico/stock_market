@@ -77,6 +77,7 @@ Rails.application.routes.draw do
     resources :daily_moves, path: "big-daily-moves", only: :index
     resources :calendar_months, path: "returns-by-month", only: :index
     resources :quarters, path: "returns-by-quarter", only: :index
+    resources :half_years, path: "sell-in-may", only: :index
     resources :weekdays, path: "returns-by-weekday", only: :index
     resources :next_years, path: "next-year-returns", only: :index
     resources :january_barometers, path: "january-barometer", only: :index

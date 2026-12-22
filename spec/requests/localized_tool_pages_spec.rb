@@ -29,6 +29,7 @@ RSpec.describe "French tool and support pages" do
     "/record-highs" => "/fr/record-highs",
     "/returns-by-month" => "/fr/returns-by-month",
     "/returns-by-quarter" => "/fr/returns-by-quarter",
+    "/sell-in-may" => "/fr/sell-in-may",
     "/returns-by-weekday" => "/fr/returns-by-weekday",
     "/next-year-returns" => "/fr/next-year-returns",
     "/january-barometer" => "/fr/january-barometer",
