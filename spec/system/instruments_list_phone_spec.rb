@@ -10,6 +10,7 @@ RSpec.describe "Instruments list on a phone", :js do
     priced(create(:stock, symbol: "CRL", name: "Charles River Laboratories International Inc."), 100.0, 123.46)
     priced(create(:index, symbol: "^BVSP", name: "Ibovespa Brasil Sao Paulo", currency: "BRL"), 200_000.0, 205_083.0)
     priced(create(:crypto, symbol: "SUI20947-USD", name: "Sui"), 1.0, 0.9856)
+    priced(create(:stock, symbol: "RUN", name: "Runaway Inc."), 100.0, 323.46)
     emulate_width(360)
   end
 
@@ -18,6 +19,18 @@ RSpec.describe "Instruments list on a phone", :js do
 
   def priced(asset, before, close)
     seed_asset_values(asset, [Date.new(2026, 12, 17), Date.new(2026, 12, 18)]) { |_date, i| { close: [before, close][i] } }
+  end
+
+  def broken_words
+    page.evaluate_script(<<~JS)
+      [...document.querySelectorAll("td.asset-table-name")].flatMap((cell) =>
+        [...cell.firstChild.data.matchAll(/\\S+/g)].filter((word) => {
+          const range = document.createRange();
+          range.setStart(cell.firstChild, word.index);
+          range.setEnd(cell.firstChild, word.index + word[0].length);
+          return range.getClientRects().length > 1;
+        }).map((word) => word[0]))
+    JS
   end
 
   def hidden_width
@@ -29,7 +42,7 @@ RSpec.describe "Instruments list on a phone", :js do
       visit path
 
       expect(page).to have_css("tr", text: "CRL").and have_css(".asset-table-change .positive", text: "+23.46%")
-      expect(page).to have_css(".asset-table-symbol", text: /SUI20947-USD\s+Sui\s+Crypto/)
+      expect(page).to have_css(".asset-table-symbol", text: /\ASUI20947-USD\nSui\nCrypto\z/)
       expect(page).to have_no_css(".badge").and have_no_css(".asset-table-watchlist")
       expect(hidden_width).to eq(0)
     end
@@ -50,13 +63,22 @@ RSpec.describe "Instruments list on a phone", :js do
     end
 
     it "keeps the star in reach and the change on screen, in the list and the watchlist", :aggregate_failures do
-      [instruments_path, watchlist_path].each do |path|
+      [320, 360].product(%w[/instruments /fr/instruments /watchlist]).each do |width, path|
+        emulate_width(width)
         visit path
 
-        expect(page).to have_css(".watchlist-toggle.active", count: 3).and have_css(".asset-table-change .positive", count: 2)
+        expect(page).to have_css(".watchlist-toggle.active", count: 4).and have_css(".asset-table-change .positive", count: 3)
         expect(hidden_width).to eq(0)
       end
     end
+  end
+
+  it "keeps every word of a name whole on a phone held sideways", :aggregate_failures do
+    emulate_width(667)
+    visit "/fr/instruments"
+
+    expect(page).to have_css("td.asset-table-name", text: "Sui")
+    expect(broken_words).to be_empty
   end
 
   it "keeps the category in a column of its own on a wide screen", :aggregate_failures do
