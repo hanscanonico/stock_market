@@ -301,7 +301,7 @@ treasury-yields-and-the-yield-curve:
   category: macro
   slugs: { en: treasury-yields-and-the-yield-curve, fr: rendements-obligataires-courbe-des-taux }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-22
   related: [interest-rates-and-the-stock-market, asset-allocation-diversification, bull-vs-bear-market]
   instruments: ["^IRX", "^FVX", "^TNX", "^TYX", TLT, IEF, SHY]
 
