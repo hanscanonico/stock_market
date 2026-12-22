@@ -29,28 +29,39 @@ module Articles
       end
     end
 
-    def initialize(symbol:, from_year: nil)
+    # +divided_by+ names the exchange rate that restates the closes in another currency.
+    def initialize(symbol:, from_year: nil, divided_by: nil)
       @symbol = symbol
       @from_year = from_year
+      @divided_by = divided_by
     end
 
     def call
-      asset = find_assets([@symbol]).first
-      return unless asset
+      symbols = [@symbol, @divided_by].compact
+      assets = find_assets(symbols)
+      return unless assets.size == symbols.size
 
-      cached("calendar_returns", [asset], @symbol, @from_year) { compute(asset) }
+      cached("calendar_returns", assets, *symbols, @from_year) { compute(*assets) }
     end
 
     private
 
-    def compute(asset)
+    def compute(asset, rate = nil)
       year_ends = asset.asset_values.reorder(Arel.sql("EXTRACT(YEAR FROM date), date DESC"))
                        .pluck(Arel.sql(YEAR_END_SQL), :close).map { |date, close| [date, close.to_f] }
+      year_ends = converted(year_ends, rate) if rate
       return if year_ends.size < 2
 
       as_of = year_ends.last.first
       rows = year_ends.each_cons(2).filter_map { |previous, current| row(previous, current, as_of) }
       Result.new(as_of: as_of, series: series_for(asset), rows: rows) if rows.any?
+    end
+
+    def converted(closes, rate)
+      closes.filter_map do |date, close|
+        _, dollars = close_near(rate, date)
+        [date, close / dollars] if dollars
+      end
     end
 
     def row((previous_date, previous), (date, close), as_of)

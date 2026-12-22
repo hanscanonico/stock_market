@@ -11,6 +11,10 @@ module ArticleDataHelper
     article_data_block("calendar_returns", Articles::CalendarReturnsService.call(symbol: symbol, from_year: from_year))
   end
 
+  def article_euro_returns(symbol)
+    article_data_block("euro_returns", Articles::EuroReturnsService.call(symbol: symbol))
+  end
+
   def article_dca_scenarios(symbol, amount:, start_dates:)
     result = Articles::DcaScenariosService.call(symbol: symbol, amount: amount, start_dates: start_dates)
     article_data_block("dca_scenarios", result)

@@ -61,6 +61,12 @@ fr:
         ytd: "(en cours)"
         summary: "En hausse %{positive} années sur %{total} complètes. Meilleure : %{best_year} (%{best}). Pire : %{worst_year} (%{worst})."
         caption_html: "%{name} : variation d'une clôture de fin d'année à la suivante, jusqu'au %{date}. La dernière année est en cours. Les années incomplètes dans notre historique sont omises."
+      euro_returns:
+        year: "Année"
+        dollars: "En dollars"
+        euros: "En euros"
+        summary: "Moyenne des %{years} années complètes, de %{from} à %{to} : %{dollars} par an en dollars, %{euros} par an en euros."
+        caption_html: "%{name} : variation d'une clôture de fin d'année à la suivante, jusqu'au %{date}. La colonne en euros convertit chaque clôture au cours euro/dollar du même jour. La dernière année est en cours. Hors frais et impôts."
       dca_scenarios:
         start: "Début"
         invested: "Investi"
@@ -146,7 +152,7 @@ fr:
       sp-500-historical-returns:
         title: "Performance historique du S&P 500"
         headline: "Performance historique du S&P 500 : rendements annuels, moyennes et krachs"
-        description: "Rendements du S&P 500 sur 1, 5, 10, 20 et 30 ans actualisés chaque jour, performance année par année, plus grands krachs et apport des dividendes."
+        description: "Rendements du S&P 500 sur 1 à 30 ans actualisés chaque jour, performance année par année en dollars et en euros, plus grands krachs et apport des dividendes."
       nasdaq-100-historical-returns:
         title: "Performance historique du Nasdaq 100"
         headline: "Performance historique du Nasdaq 100 : rendements, krachs et prime tech"

@@ -43,7 +43,7 @@ RSpec.describe Articles::ShowPage do
 
   describe "#article_schema" do
     it "dates the article and names the site as author and publisher" do
-      expect(page.article_schema).to include("datePublished" => "2026-03-18", "dateModified" => "2026-11-04",
+      expect(page.article_schema).to include("datePublished" => "2026-03-18", "dateModified" => Article.find("sp-500-historical-returns").updated_on.iso8601,
                                              "author" => hash_including("name" => "VantageLedger"),
                                              "publisher" => hash_including("logo" => hash_including("@type" => "ImageObject")))
     end

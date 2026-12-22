@@ -70,6 +70,20 @@ RSpec.describe "Articles" do
       )
     end
 
+    it "shows the S&P 500 year by year in dollars and in euros, in both languages", :aggregate_failures do
+      days = [Date.new(2013, 12, 31), Date.new(2014, 12, 31)]
+      seed_asset_values(create(:index, symbol: "^SP500TR"), days) { |_, i| { close: [3315.59, 3769.44][i] } }
+      seed_asset_values(create(:foreign_exchange, symbol: "EURUSD=X"), days) { |_, i| { close: [1.3810, 1.2162][i] } }
+
+      { "/articles/sp-500-historical-returns" => ["In euros", "2014 +13.7% +29.1%"],
+        "/fr/articles/performance-sp500-historique" => ["En euros", "2014 +13,7 % +29,1 %"] }.each do |path, (heading, row)|
+        get path
+        table = response.parsed_body.css("table").find { |element| element.text.include?(heading) }
+
+        expect(table.css("tbody tr").map { |line| line.text.squish }).to eq([row])
+      end
+    end
+
     it "emits FAQPage structured data matching the visible FAQ" do
       get "/articles/rsi-indicator"
 
