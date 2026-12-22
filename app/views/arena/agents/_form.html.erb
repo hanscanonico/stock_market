@@ -49,8 +49,8 @@
   <div class="mb-6" data-arena-agent-form-target="horizonField" <%= "hidden" unless form.public_selected? %>>
     <%= f.label :horizon, t("arena.agents.form.horizon"), class: "form-label" %>
     <%= f.select :horizon, form.horizon_options,
-                 { selected: form.agent.horizon }, class: "form-select",
-                                                   data: { arena_agent_form_target: "horizonSelect" } %>
+                 { selected: form.selected_horizon }, class: "form-select",
+                                                      data: { arena_agent_form_target: "horizonSelect" } %>
   </div>
 
   <%= f.submit t("arena.agents.form.submit"), class: "btn btn-primary" %>

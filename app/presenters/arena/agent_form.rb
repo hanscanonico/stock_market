@@ -3,13 +3,14 @@
 module Arena
   # One input group per strategy; the Stimulus controller toggles them by data-strategy.
   class AgentForm
-    def self.build(agent: nil, params: {})
-      new(agent: agent, params: params)
+    def self.build(agent: nil, params: {}, can_publish: false)
+      new(agent: agent, params: params, can_publish: can_publish)
     end
 
-    def initialize(agent:, params:)
+    def initialize(agent:, params:, can_publish:)
       @agent = agent || Arena::Agent.new
       @params = params
+      @can_publish = can_publish
     end
 
     attr_reader :agent
@@ -39,6 +40,10 @@ module Arena
       Arena::Agent::HORIZONS.map { |h| [I18n.t("arena.horizons.#{h}"), h] }
     end
 
+    def selected_horizon
+      Arena::Agent::HORIZONS.include?(@params[:horizon]) ? @params[:horizon] : agent.horizon
+    end
+
     def selected_strategy_key
       return "custom_rules" if template
 
@@ -65,7 +70,7 @@ module Arena
     end
 
     def public_selected?
-      ActiveModel::Type::Boolean.new.cast(@params[:public])
+      @can_publish && ActiveModel::Type::Boolean.new.cast(@params[:public])
     end
 
     def frictionless_selected?

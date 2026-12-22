@@ -10,7 +10,7 @@ module Arena
     end
 
     def new
-      @form = Arena::AgentForm.build(params: form_params)
+      @form = agent_form
     end
 
     def create
@@ -20,7 +20,7 @@ module Arena
         notice = @agent.continuous? ? t("arena.agents.flash.created_private") : t("arena.agents.flash.created_public")
         redirect_to alpha_arena_agent_path(@agent), notice: notice
       else
-        @form = Arena::AgentForm.build(agent: @agent, params: form_params)
+        @form = agent_form(@agent)
         render :new, status: :unprocessable_content, formats: :html
       end
     end
@@ -47,6 +47,10 @@ module Arena
       return redirect_to arena_agents_path, alert: t("arena.agents.flash.limit", count: limit) if current_user.pro?
 
       redirect_to new_subscription_path, alert: t("gates.arena_agent_limit", count: limit, pro: Entitlement::PRO_ARENA_AGENTS)
+    end
+
+    def agent_form(agent = nil)
+      Arena::AgentForm.build(agent: agent, params: form_params, can_publish: can?(:publish, Arena::Agent))
     end
 
     def form_params

@@ -52,7 +52,7 @@ module Arena
     end
 
     def public?
-      ActiveModel::Type::Boolean.new.cast(@params[:public])
+      ActiveModel::Type::Boolean.new.cast(@params[:public]) || false
     end
 
     def horizon

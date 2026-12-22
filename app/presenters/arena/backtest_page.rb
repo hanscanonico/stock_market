@@ -169,7 +169,8 @@ module Arena
     def enter_arena_params
       return unless enter_arena? && can_create_agent?
 
-      agent_settings.merge(public: continuous? || frictionless? ? "0" : "1")
+      listed = !continuous? && !frictionless? && @ability.can?(:publish, Agent)
+      agent_settings.merge(public: listed ? "1" : "0")
     end
 
     private
