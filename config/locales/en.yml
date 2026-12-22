@@ -1464,6 +1464,8 @@ en:
               not_alertable: "is not an alertable indicator"
             compare_output:
               invalid: "is not a valid metric for this indicator"
+            threshold:
+              invalid: "must be a number between -999,999,999,999 and 999,999,999,999"
             base:
               ambiguous_right_branch: "must have either a threshold or a comparison series, not both"
               missing_right_branch: "must have either a threshold or a comparison series"
@@ -1479,6 +1481,8 @@ en:
               not_alertable: "is not an alertable indicator"
             compare_output:
               invalid: "is not a valid metric for this indicator"
+            threshold:
+              invalid: "must be a number between -999,999,999,999 and 999,999,999,999"
             base:
               ambiguous_right_branch: "must have either a threshold or a comparison series, not both"
               missing_right_branch: "must have either a threshold or a comparison series"
