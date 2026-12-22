@@ -10,12 +10,6 @@ module Assets
       asset_values.on_or_before(date).where("close > 0").order(date: :desc).pick(:close)
     end
 
-    def self.counterpart_currencies(currency)
-      via_quote = where(quote_currency: currency).pluck(:base_currency)
-      via_base  = where(base_currency: currency).pluck(:quote_currency)
-      ([currency] + via_quote + via_base).uniq.compact.sort
-    end
-
     # [pair, inverted]: divide by the rate when inverted (USD→EUR via EURUSD), else multiply (USD→JPY
     # via USDJPY). The pair quoted in +from+ wins, matching .pairs_by_counterpart.
     def self.pair_between(from:, to:)

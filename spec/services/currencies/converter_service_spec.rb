@@ -211,56 +211,6 @@ RSpec.describe Currencies::ConverterService do
     end
   end
 
-  describe ".spot_rate" do
-    context "when from and to are the same" do
-      it "returns 1.0" do
-        expect(described_class.spot_rate(from: "USD", to: "USD")).to eq(1.0)
-      end
-    end
-
-    context "with a direct pair (base=EUR, quote=USD)" do
-      before do
-        create(:stock_value, asset: fx_pair, date: Date.current, close: 1.08, open: 1.07, high: 1.09, low: 1.07)
-      end
-
-      it "returns the current price for EUR→USD" do
-        expect(described_class.spot_rate(from: "EUR", to: "USD")).to be_within(0.001).of(1.08)
-      end
-
-      it "returns the inverse for USD→EUR" do
-        expect(described_class.spot_rate(from: "USD", to: "EUR")).to be_within(0.001).of(1.0 / 1.08)
-      end
-    end
-
-    context "with both pair directions stored" do
-      let(:usd_eur) { create(:foreign_exchange, symbol: "USDEUR=X", base_currency: "USD", quote_currency: "EUR") }
-
-      before do
-        create(:stock_value, asset: fx_pair, date: Date.current, close: 1.08, open: 1.07, high: 1.09, low: 1.07)
-        create(:stock_value, asset: usd_eur, date: Date.current, close: 0.5, open: 0.5, high: 0.5, low: 0.5)
-      end
-
-      it "prefers the pair quoted in the source currency" do
-        expect(described_class.spot_rate(from: "EUR", to: "USD")).to be_within(0.001).of(1.0 / 0.5)
-      end
-
-      it "falls back to the other pair if the preferred one has no price" do
-        usd_eur.asset_values.delete_all
-        usd_eur.update!(current_price: nil)
-
-        expect(described_class.spot_rate(from: "EUR", to: "USD")).to be_within(0.001).of(1.08)
-      end
-    end
-
-    context "when no FX pair exists" do
-      it "returns nil and logs a warning" do
-        allow(Rails.logger).to receive(:warn)
-        expect(described_class.spot_rate(from: "USD", to: "ZZZ")).to be_nil
-        expect(Rails.logger).to have_received(:warn).with(/no FX rate for USD->ZZZ/)
-      end
-    end
-  end
-
   describe ".rates_to" do
     let(:today) { Date.current }
 
@@ -280,13 +230,6 @@ RSpec.describe Currencies::ConverterService do
       expect(rates["EUR"]).to be_within(0.001).of(1.08)
     end
 
-    it "agrees with the spot rate on the newest bar date, as the live Arena reads it" do
-      %w[EUR USD].each do |from|
-        expect(described_class.rates_to("EUR", [from], on: today)[from])
-          .to eq(described_class.spot_rate(from: from, to: "EUR"))
-      end
-    end
-
     it "carries the last earlier bar forward to a date without one" do
       rates = described_class.rates_to("USD", %w[EUR], on: today - 3)
       expect(rates["EUR"]).to be_within(0.001).of(1.10)
@@ -301,6 +244,10 @@ RSpec.describe Currencies::ConverterService do
       let(:usd_eur) { create(:foreign_exchange, symbol: "USDEUR=X", base_currency: "USD", quote_currency: "EUR") }
 
       before { create(:stock_value, asset: usd_eur, date: today, close: 0.5, open: 0.5, high: 0.5, low: 0.5) }
+
+      it "reads that pair once it has one" do
+        expect(described_class.rates_to("USD", %w[EUR], on: today)["EUR"]).to eq(1 / 0.5)
+      end
 
       it "falls back to the other pair" do
         rates = described_class.rates_to("USD", %w[EUR], on: today - 5)
