@@ -167,6 +167,32 @@ RSpec.describe "Screeners" do
     end
   end
 
+  describe "GET /screeners with the column headers" do
+    before do
+      sign_in free_user
+      { "AAA" => 200.0, "ZZZ" => 100.0 }.each do |symbol, first_close|
+        seed_asset_values(create(:stock, symbol: symbol), (1..20).map { |i| (25 - i).days.ago.to_date }) do |_date, i|
+          { close: first_close + i }
+        end
+      end
+    end
+
+    def symbols = response.parsed_body.css(".asset-table-symbol").map { |cell| cell.text.strip }
+    def active_header = response.parsed_body.css(".sort-link--active").map(&:text)
+
+    it "sorts from the first page again, keeping the scan and the rows per page", :aggregate_failures do
+      get screeners_path, params: { indicator_kind: "rsi", period: 14, output: "value", comparator: "is_above",
+                                    threshold: "1", items: 1, page: 2 }
+      expect([symbols, active_header]).to eq([["ZZZ"], ["Symbol"]])
+
+      get response.parsed_body.at_xpath("//a[text()='Price']")[:href]
+      expect([symbols, active_header]).to eq([["ZZZ"], ["Price"]])
+
+      get response.parsed_body.at_xpath("//a[text()='Symbol']")[:href]
+      expect([symbols, active_header]).to eq([["AAA"], ["Symbol"]])
+    end
+  end
+
   describe "GET /screeners for an empty watchlist" do
     before { sign_in free_user }
 
