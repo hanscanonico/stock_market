@@ -35,6 +35,14 @@ RSpec.describe Assets::StockSplitsService do
     expect(events).to contain_exactly(have_attributes(symbol: "KLAC", change_percent: nil))
   end
 
+  it "shows a split filed under two dates once, on the later one", :aggregate_failures do
+    stock("CVNA", { "2026-05-07" => [80, 5], "2026-05-08" => [80, 5] })
+    stock("NVDA", { "2024-06-10" => [80, 10], "2026-06-10" => [80, 10] })
+
+    expect(events.map { |event| [event.symbol, event.date.iso8601] })
+      .to eq([%w[NVDA 2026-06-10], %w[CVNA 2026-05-08], %w[NVDA 2024-06-10]])
+  end
+
   it "covers this year and the two before" do
     stock("OLD", { "2023-12-28" => [80], "2023-12-29" => [80, 2] })
     stock("KEPT", { "2024-01-02" => [80, 2] })

@@ -7,6 +7,8 @@ module Assets
     include CachedRead
 
     YEARS = 3
+    # The source has filed one split under two dates a day apart.
+    REPEAT_DAYS = 7
     Event = Data.define(:symbol, :name, :date, :split, :change_percent)
     Result = Data.define(:session_date, :events)
     # Part of the cache key: an entry stored before a deploy that changes these members can't be read back.
@@ -36,7 +38,13 @@ module Assets
         split = StockSplit.from_ratio(ratio)
         event(stocks.fetch(asset_id), date, split, close: close, close_before: close_before) if split
       end
-      found.sort_by { |event| [-event.date.jd, event.symbol] }
+      found.reject { |event| filed_again?(event, found) }.sort_by { |event| [-event.date.jd, event.symbol] }
+    end
+
+    def filed_again?(event, events)
+      events.any? do |other|
+        [other.symbol, other.split] == [event.symbol, event.split] && (other.date - event.date).between?(1, REPEAT_DAYS)
+      end
     end
 
     def split_bars(asset_ids)
