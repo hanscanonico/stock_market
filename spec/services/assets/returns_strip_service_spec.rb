@@ -168,19 +168,26 @@ RSpec.describe Assets::ReturnsStripService do
       end
     end
 
-    context "with a trading day before the year's first bar" do
-      let(:today) { Date.new(2026, 1, 2) }
-
+    context "with a new year that has no session yet" do
       before do
-        seed_asset_values(asset, (Date.new(2025, 12, 1)..Date.new(2025, 12, 31)).reject { |d| d.saturday? || d.sunday? }) do |_date, i|
-          { close: 100.0 + i }
-        end
+        closes = { Date.new(2024, 12, 31) => 80.0, Date.new(2025, 12, 24) => 90.0, Date.new(2025, 12, 31) => 100.0 }
+        seed_asset_values(asset, closes.keys) { |date, _i| { close: closes[date] } }
       end
 
-      it "marks YTD unavailable and keeps 1W" do
-        cells = described_class.call(asset: asset, today: today).index_by { |c| c[:label] }
-        expect(cells["YTD"]).to include(available: false)
-        expect(cells["1W"]).to include(available: true, value: be > 0)
+      def year_to_date(today)
+        described_class.call(asset: asset, today: today).find { |cell| cell[:label] == "YTD" }
+      end
+
+      it "keeps the year of the newest session, for ten days at most", :aggregate_failures do
+        expect(year_to_date(Date.new(2026, 1, 2))).to include(available: true, value: 25.0)
+        expect(year_to_date(Date.new(2026, 1, 10))).to include(available: true, value: 25.0)
+        expect(year_to_date(Date.new(2026, 1, 11))).to include(available: false, value: nil)
+      end
+
+      it "counts the other periods from today" do
+        week = described_class.call(asset: asset, today: Date.new(2026, 1, 2)).find { |cell| cell[:label] == "1W" }
+
+        expect(week[:value]).to be_within(0.001).of(11.111)
       end
     end
 

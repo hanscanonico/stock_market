@@ -103,6 +103,8 @@ RSpec.describe Assets::PerformersService do
       stock_with("AAA", year_to_date: 80.0, now: 120.0)
 
       expect(changes(period(:year_to_date).best)).to eq("AAA" => 50.0)
+      strip = Assets::ReturnsStripService.call(asset: Asset.find_by_symbol("AAA"), today: today)
+      expect(strip.find { |cell| cell[:label] == "YTD" }[:value]).to eq(50.0)
     end
   end
 

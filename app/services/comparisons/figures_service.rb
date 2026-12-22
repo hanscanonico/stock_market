@@ -82,7 +82,7 @@ module Comparisons
 
     def windows
       Assets::ReturnsStripService::WINDOWS.map do |window|
-        anchor = window[:anchor].call(anchor_base)
+        anchor = Assets::ReturnsStripService.start_of(window, today: anchor_base, session: end_date)
         gap = gap(anchor)
         Window.new(label: window[:label], changes: gap ? [nil, nil] : changes_since(anchor), gap: gap)
       end

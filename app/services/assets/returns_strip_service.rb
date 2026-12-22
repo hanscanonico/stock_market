@@ -17,6 +17,12 @@ module Assets
       { label: "5Y",  anchor: ->(today) { today - 1826 } }
     ].freeze
 
+    # In the first days of January the newest session is still last year's, and so is the year to date.
+    def self.start_of(window, today:, session:)
+      follows_session = window[:label] == "YTD" && session >= today - Asset::STALE_AFTER_DAYS
+      window[:anchor].call(follows_session ? session : today)
+    end
+
     def initialize(asset:, source_currency: nil, target_currency: nil, today: Date.current)
       @asset = asset
       @source_currency = source_currency || asset.currency
@@ -50,7 +56,8 @@ module Assets
     end
 
     def build_cell(window, history, latest)
-      anchor_close = close_with_a_later_bar(history, window[:anchor].call(@today))
+      start = self.class.start_of(window, today: @today, session: latest.first)
+      anchor_close = close_with_a_later_bar(history, start)
 
       return { label: window[:label], value: nil, available: false } if anchor_close.nil?
 
