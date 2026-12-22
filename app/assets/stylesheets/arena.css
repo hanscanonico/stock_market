@@ -184,6 +184,10 @@
   max-width: 100%;
 }
 
+.arena-rule-target > .form-select {
+  min-width: 0;
+}
+
 .arena-backtest-name {
   max-width: 24rem;
   white-space: normal;

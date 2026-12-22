@@ -232,5 +232,22 @@ RSpec.describe "Alpha Arena — backtests" do
       expect(page).to have_select("config[buy][1][period]", selected: "14")
       expect(lines_per_rule(".arena-rule-target").uniq).to eq([1])
     end
+
+    it "stays inside a narrow phone in a browser that sizes each list to its longest option" do
+      emulate_width(320)
+      visit new_arena_backtest_path(locale: :fr, template: "dip_in_uptrend")
+      expect(page).to have_select("config[buy][1][period]", selected: "14")
+
+      page.execute_script(<<~JS)
+        document.head.insertAdjacentHTML("beforeend",
+          "<style>.arena-rule .form-select { field-sizing: fixed !important; max-width: 14.75rem !important }</style>")
+      JS
+
+      expect(page.evaluate_script(<<~JS)).to be_empty
+        [...document.querySelectorAll(".arena-rule")].filter((rule) => rule.checkVisibility()).flatMap((rule) =>
+          [...rule.querySelectorAll("select, input")].filter((el) => el.checkVisibility() &&
+            el.getBoundingClientRect().right > rule.getBoundingClientRect().right + 1).map((el) => el.name))
+      JS
+    end
   end
 end
