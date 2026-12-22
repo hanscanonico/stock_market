@@ -66,8 +66,25 @@ RSpec.describe Indicators::AdxCalculatorService do
     end
 
     context "known-vector test" do
-      it "returns consistent +DI, -DI, ADX for a constant true range" do
-        # All bars with fixed range: TR=10, +DM=0, -DM=0 → +DI=-DI=0, DX=0, ADX=0
+      # Smoothed at bar 6: true range 371/81, +DM 47/27, -DM 26/81. DX of bars 3 to 6: 1/2, 13/17, 17/43, 115/167.
+      it "gives the figures worked out by hand for a rise with pauses" do
+        result = described_class.call(asset_values: build_values([100, 103, 102, 105, 104, 107]), period: 3)
+
+        expect(result.transform_values(&:last))
+          .to match(plus_di: be_within(0.001).of(38.005), minus_di: be_within(0.001).of(7.008),
+                    adx: be_within(0.001).of(59.844))
+      end
+
+      it "reads a steady fall as a trend as strong as a steady rise" do
+        fall, rise = [100.downto(91), 100.upto(109)].map do |closes|
+          described_class.call(asset_values: build_values(closes.to_a), period: 3).transform_values(&:last)
+        end
+
+        expect(fall).to include(adx: 100.0, plus_di: 0.0)
+        expect(rise).to eq(adx: 100.0, plus_di: fall[:minus_di], minus_di: 0.0)
+      end
+
+      it "gives +DI and -DI of 0 and no ADX for bars without a direction" do
         closes = Array.new(30, 100.0)
         highs  = Array.new(30, 105.0)
         lows   = Array.new(30, 95.0)
@@ -77,6 +94,7 @@ RSpec.describe Indicators::AdxCalculatorService do
 
         expect(result[:plus_di].compact).to all(be_within(0.001).of(0.0))
         expect(result[:minus_di].compact).to all(be_within(0.001).of(0.0))
+        expect(result[:adx]).to all(be_nil)
       end
 
       it "returns high +DI and low -DI for a consistently trending up market" do
