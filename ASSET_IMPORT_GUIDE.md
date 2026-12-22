@@ -28,9 +28,9 @@ DRY_RUN=true SYMBOL=AAPL NAME='Apple Inc.' rails data:import_asset
 
 | Variable | Meaning |
 |----------|---------|
-| `COMPANY` | Company name; the task resolves the symbol from a built-in mapping or existing assets |
+| `COMPANY` | Company name; the task resolves the symbol from a built-in mapping, else from the one stored asset with exactly that name, ignoring case. Otherwise it imports nothing, exits 1 and lists up to 10 stored assets whose names contain the text: run it again with `SYMBOL`, taken from the list only if the company is in it |
 | `SYMBOL` | Yahoo Finance symbol (e.g. `AAPL`, `^GSPC`, `BTC-USD`) |
-| `NAME` | Display name (defaults to the symbol) |
+| `NAME` | Display name; renames a stored asset. Without it a stored asset keeps its name, and a new one is named after `COMPANY` or the symbol. `CSV_FILE` still requires it: give the stored name to keep it |
 | `CSV_FILE` | Path to a CSV to import instead of downloading |
 | `MODE` | `auto` (default), `full`, `incremental`, or `csv` |
 | `CATEGORY` | One of `Asset::CATEGORIES` (`stock`, `crypto`, `index`, `foreign_exchange`, `commodity`, `interest_rate`, `etf`); auto-detected when omitted |
