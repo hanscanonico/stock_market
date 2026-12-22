@@ -14,7 +14,7 @@ class SavedScreener < ApplicationRecord
   scope :active, -> { where(active: true) }
   scope :notifying, -> { active.where(notify: true) }
 
-  before_validation :clamp_notify_to_plan
+  before_validation :clamp_notify_to_plan, if: -> { new_record? || notify_changed? }
 
   validates :name, presence: true, length: { maximum: 80 }
   validates :category, inclusion: { in: Asset::CATEGORIES + ["all"] }

@@ -88,6 +88,21 @@ RSpec.describe SavedScreener do
       screener = create(:saved_screener, user: create(:user, :pro), notify: true)
       expect(screener.notify).to be true
     end
+
+    context "with a user who left Pro" do
+      let(:screener) { create(:saved_screener, :notifying).tap { |saved| saved.user.update!(plan: "free") } }
+
+      it "keeps the setting through a rename" do
+        screener.update!(name: "Renamed")
+        expect(screener.reload).to have_attributes(name: "Renamed", notify: true)
+      end
+
+      it "clamps it if switched off, then on again" do
+        screener.update!(notify: false)
+        screener.update!(notify: true)
+        expect(screener.reload.notify).to be false
+      end
+    end
   end
 
   describe "#scan_fingerprint" do
