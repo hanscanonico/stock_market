@@ -3,9 +3,14 @@
 require "rails_helper"
 
 RSpec.describe "Best and worst performing stocks" do
-  let(:session) { Date.current }
+  include ActiveSupport::Testing::TimeHelpers
 
-  before { driven_by(:rack_test) }
+  let(:session) { Date.new(2026, 12, 21) }
+
+  before do
+    driven_by(:rack_test)
+    travel_to(Time.utc(2026, 12, 22, 9))
+  end
 
   def stock_moving(symbol, name, from:, to:)
     dates = [session - 370, session - 365, Date.new(session.year - 1, 12, 31), session - 30, session].uniq.sort

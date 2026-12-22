@@ -3,7 +3,10 @@
 require "rails_helper"
 
 RSpec.describe "Screener on a phone", :js do
+  include ActiveSupport::Testing::TimeHelpers
+
   before do
+    travel_to(Time.utc(2026, 12, 19, 9))
     dates = Array.new(30) { |i| Date.new(2026, 12, 18) - (29 - i) }
     seed_asset_values(create(:stock, symbol: "AAPL", name: "Apple Inc."), dates) { |_date, i| { close: 100.0 - i } }
     login_as(create(:user), scope: :user)

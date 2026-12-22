@@ -3,9 +3,14 @@
 require "rails_helper"
 
 RSpec.describe "Ready-made screens" do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:session_date) { Date.new(2026, 12, 18) }
 
-  before { driven_by(:rack_test) }
+  before do
+    driven_by(:rack_test)
+    travel_to(Time.utc(2026, 12, 19, 9))
+  end
 
   def stock_drifting(symbol, step)
     dates = Array.new(40) { |i| session_date - (39 - i) }
