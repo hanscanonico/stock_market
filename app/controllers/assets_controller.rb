@@ -32,11 +32,9 @@ class AssetsController < ApplicationController
     @list_frame = helpers.current_page?(root_path) ? "_top" : "assets_content"
 
     assets = @list_order.apply(Asset.search(@search_query).in_category(@selected_category))
-    @pagy, @assets = pagy(assets, raise_range_error: true)
+    @pagy, @assets = pagy(assets)
     @suggestions = @assets.any? ? [] : Assets::SearchSuggestionsService.call(query: @search_query)
     @listing_canonical = root_url(page: (@pagy.page if @pagy.page > 1))
-  rescue Pagy::RangeError
-    redirect_to instruments_path(index_params)
   end
 
   def show
