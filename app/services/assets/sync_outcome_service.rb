@@ -49,7 +49,7 @@ module Assets
     def record_attempt(**attributes)
       best_effort do
         AssetSyncAttempt.create!(asset_sync_run_id: @run_id, symbol: @symbol, category: @category,
-                                 attempt_number: @attempt_number, price_source: @price_source.name_for(@symbol),
+                                 attempt_number: @attempt_number, price_source: @price_source.name,
                                  **attributes)
         AssetSyncRun.find(@run_id).record_outcome!(succeeded: attributes[:status] == "succeeded") if @run_id
       end

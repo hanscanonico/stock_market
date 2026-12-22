@@ -13,7 +13,7 @@ class MarketDataFreshnessCheckJob < ApplicationJob
   FAILURE_SHARE_THRESHOLD = 0.2
 
   def perform
-    problems = [stalled_problem, missing_problem, failing_problem, failing_source_problem].compact
+    problems = [stalled_problem, missing_problem, failing_problem].compact
     alert(problems.join("; ")) if problems.any?
   end
 
@@ -37,16 +37,5 @@ class MarketDataFreshnessCheckJob < ApplicationJob
                           .select { |run| run.failure_share > FAILURE_SHARE_THRESHOLD }
                           .map { |run| "##{run.id} (#{run.category}, #{(run.failure_share * 100).round}% failed)" }
     "failing runs #{failing.join(', ')}" if failing.any?
-  end
-
-  # A source serving a share of the assets can fail outright without any run crossing the threshold.
-  def failing_source_problem
-    attempts = AssetSyncAttempt.where(run: AssetSyncRun.scheduled.completed_since(FAILURE_LOOKBACK.ago))
-    failing = attempts.tallies_by_price_source.filter_map do |source, tally|
-      next unless tally[:failed].fdiv(tally[:total]) > FAILURE_SHARE_THRESHOLD
-
-      "#{source} (#{tally[:failed]} of #{tally[:total]} failed)"
-    end
-    "failing price sources #{failing.join(', ')}" if failing.any?
   end
 end

@@ -74,6 +74,6 @@ RSpec.describe PriceSources::CsvFileService do
   end
 
   it "names the file as its source" do
-    expect(described_class.new(path).name_for("AAPL")).to eq("csv")
+    expect(described_class.new(path).name).to eq("csv")
   end
 end

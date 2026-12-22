@@ -190,9 +190,9 @@ RSpec.describe PriceSources::YahooService do
     end
   end
 
-  describe "#name_for" do
-    it "names Yahoo for every symbol, as sync attempts record it" do
-      expect(source.name_for("AAPL")).to eq("yahoo")
+  describe "#name" do
+    it "is what sync attempts record" do
+      expect(source.name).to eq("yahoo")
     end
   end
 end

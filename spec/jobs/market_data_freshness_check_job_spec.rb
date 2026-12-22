@@ -58,52 +58,16 @@ RSpec.describe MarketDataFreshnessCheckJob do
     expect_alert("failing runs ##{run.id} (index, 30% failed)")
   end
 
-  describe "a price source serving a share of the assets" do
-    let(:stock_run) { complete_every_category.find { |run| run.category == "stock" } }
+  it "leaves out failing runs that an admin started, still going or completed before the lookback" do
+    complete_every_category
+    failures = { category: "index", total_count: 10, failed_count: 5 }
+    create(:asset_sync_run, :completed, **failures, source: "admin", finished_at: 1.hour.ago)
+    create(:asset_sync_run, **failures)
+    create(:asset_sync_run, :completed, **failures, finished_at: 25.hours.ago)
 
-    def attempts(count, source, failed: 0)
-      create_list(:asset_sync_attempt, count - failed, run: stock_run, price_source: source)
-      create_list(:asset_sync_attempt, failed, :failed, run: stock_run, price_source: source)
-    end
+    described_class.perform_now
 
-    it "alerts on its failure share above the threshold, though no run's crosses it" do
-      attempts(8, "yfinance")
-      attempts(2, "yahoo", failed: 1)
-
-      described_class.perform_now
-
-      expect_alert("failing price sources yahoo (1 of 2 failed)")
-    end
-
-    it "tolerates a failure share at the threshold" do
-      attempts(5, "yahoo", failed: 1)
-
-      described_class.perform_now
-
-      expect(Sentry).not_to have_received(:capture_message)
-    end
-
-    it "leaves out runs an admin started" do
-      admin_run = create(:asset_sync_run, :completed, source: "admin", category: "stock", finished_at: 1.hour.ago)
-      complete_every_category
-      create(:asset_sync_attempt, :failed, run: admin_run, price_source: "yahoo")
-
-      described_class.perform_now
-
-      expect(Sentry).not_to have_received(:capture_message)
-    end
-
-    it "leaves out runs still going or completed before the lookback" do
-      complete_every_category
-      [create(:asset_sync_run, category: "stock"),
-       create(:asset_sync_run, :completed, category: "stock", finished_at: 25.hours.ago)].each do |run|
-        create(:asset_sync_attempt, :failed, run: run, price_source: "yahoo")
-      end
-
-      described_class.perform_now
-
-      expect(Sentry).not_to have_received(:capture_message)
-    end
+    expect(Sentry).not_to have_received(:capture_message)
   end
 
   it "combines every condition that holds into one alert" do

@@ -25,7 +25,7 @@ module PriceSources
       @http = http
     end
 
-    def name_for(_symbol)
+    def name
       "yahoo"
     end
 
