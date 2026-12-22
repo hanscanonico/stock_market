@@ -142,6 +142,29 @@ RSpec.describe "Alpha Arena — backtests" do
       end
     end
 
+    it "stores no threshold for a row that compares with a series" do
+      visit new_arena_backtest_path
+      within(row(:buy)) do
+        choose_option("alerts.form.indicator", I18n.t("alerts.series.price"))
+        choose_option("alerts.form.comparator", I18n.t("alerts.comparators.is_above"))
+        choose_option("alerts.form.compare_indicator", I18n.t("arena.rulebook.form.number"))
+        control("alerts.form.threshold_value").set(30)
+        choose_option("alerts.form.compare_indicator", I18n.t("assets.show.sma.title"))
+        choose_option("alerts.form.period", "20")
+      end
+      within(row(:buy, 2)) { choose_option("alerts.form.indicator", I18n.t("arena.rulebook.form.choose")) }
+      within(row(:sell)) { choose_option("alerts.form.indicator", I18n.t("arena.rulebook.form.choose")) }
+      fill_in "config_custom_rules_top_n", with: "2"
+      pick_window(Date.new(2025, 2, 24))
+      click_button I18n.t("arena.backtests.form.submit")
+      expect(page).to have_text(I18n.t("arena.backtests.show.running"))
+
+      expect(user.arena_backtests.sole.config["buy"]).to eq(
+        [{ "indicator_kind" => "sma", "period" => 20, "output" => "value", "comparator" => "is_below",
+           "compare_kind" => "price" }]
+      )
+    end
+
     it "starts from an example" do
       visit new_arena_backtest_path
       click_link "Crypto trend"

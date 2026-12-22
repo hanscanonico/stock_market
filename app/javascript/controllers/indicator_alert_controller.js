@@ -17,19 +17,7 @@ export default class extends Controller {
   }
 
   connect() {
-    this.#syncKind()
-    this.#syncCompareKind()
-    this.#syncRightType()
-    // Re-sync after any turbo frame inside the form finishes loading
-    // (the asset picker frame load can trigger a controller reconnect)
-    this.element.addEventListener("turbo:frame-load", this.#onFrameLoad)
-  }
-
-  disconnect() {
-    this.element.removeEventListener("turbo:frame-load", this.#onFrameLoad)
-  }
-
-  #onFrameLoad = () => {
+    this.#keepRestoredChoices()
     this.#syncKind()
     this.#syncCompareKind()
     this.#syncRightType()
@@ -50,6 +38,14 @@ export default class extends Controller {
 
   rightTypeChanged() {
     this.#syncRightType()
+  }
+
+  // A page restored from Turbo's cache (Back button) arrives with the visitor's choices still selected.
+  #keepRestoredChoices() {
+    this.savedPeriodValue = this.periodSelectTarget.value || this.savedPeriodValue
+    this.savedOutputValue = this.outputSelectTarget.value || this.savedOutputValue
+    this.savedComparePeriodValue = this.comparePeriodSelectTarget.value || this.savedComparePeriodValue
+    this.savedCompareOutputValue = this.compareOutputSelectTarget.value || this.savedCompareOutputValue
   }
 
   #registry() {
@@ -93,8 +89,8 @@ export default class extends Controller {
     }
   }
 
-  // For single-output indicators the wrapper div stays hidden but the select
-  // still submits its value (hidden div ≠ disabled).
+  // For single-output indicators the wrapper div stays hidden but the select still submits
+  // its value (hidden div ≠ disabled); only a side not chosen is disabled, by #showSide.
   #populateOutputs(config, select, field, savedValue = "") {
     const outputs = config?.outputs || []
     field.hidden = outputs.length <= 1
@@ -116,7 +112,13 @@ export default class extends Controller {
     const active = this.hasRightTypeRadioTarget
       ? this.rightTypeRadioTargets.find(r => r.checked)?.value || "threshold"
       : this.compareKindSelectTarget.value ? "series" : "threshold"
-    this.thresholdFieldTarget.hidden = active !== "threshold"
-    if (this.hasSeriesFieldTarget) this.seriesFieldTarget.hidden = active !== "series"
+    this.#showSide(this.thresholdFieldTarget, active === "threshold")
+    if (this.hasSeriesFieldTarget) this.#showSide(this.seriesFieldTarget, active === "series")
+  }
+
+  // Disabled as well as hidden, so the side not chosen is not submitted but keeps what was typed.
+  #showSide(field, shown) {
+    field.hidden = !shown
+    field.querySelectorAll("input, select").forEach((control) => { control.disabled = !shown })
   }
 }

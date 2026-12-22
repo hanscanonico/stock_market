@@ -24,6 +24,12 @@ module IndicatorAlertsHelper
     parts.join(" ")
   end
 
+  def alert_right_operand_type(compare_kind, chosen: nil)
+    return chosen if chosen.in?(%w[threshold series])
+
+    compare_kind.present? ? "series" : "threshold"
+  end
+
   def alert_comparator_options
     IndicatorAlert::COMPARATORS.map { |comparator| [t("alerts.comparators.#{comparator}"), comparator] }
   end

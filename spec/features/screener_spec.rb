@@ -54,6 +54,28 @@ RSpec.describe "Asset Screener", :js do
       end
     end
 
+    describe "scanning after a series was picked, then the fixed value chosen" do
+      before do
+        select I18n.t("assets.show.rsi.title"), from: "indicator_kind"
+        select "is above", from: "comparator"
+        choose I18n.t("alerts.form.another_series")
+        select I18n.t("assets.show.sma.title"), from: "compare_kind"
+        choose I18n.t("alerts.form.fixed_value")
+        fill_in "threshold", with: "1"
+        click_button I18n.t("screener.form.scan")
+      end
+
+      it "scans the fixed value alone", :aggregate_failures do
+        within "#screener_results" do
+          expect(page).to have_text(stock_a.symbol)
+          expect(page).to have_no_text(stock_b.symbol)
+          sort_link = find_link(I18n.t("screener.results.table.symbol"))[:href]
+          expect(sort_link).to include("threshold=1")
+          expect(sort_link).not_to include("compare_")
+        end
+      end
+    end
+
     describe "scanning on an indicator that was not reachable before" do
       before do
         select I18n.t("assets.show.donchian_channels.title"), from: "indicator_kind"

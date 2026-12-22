@@ -30,7 +30,7 @@
   <%= render "shared/indicator_criteria_fields",
              f: f,
              configs: alertable_configs,
-             right_operand_type: "threshold",
+             right_operand_type: alert_right_operand_type(indicator_alert.compare_kind, chosen: chosen_right_operand),
              selected: {
                indicator_kind: indicator_alert.indicator_kind,
                comparator: indicator_alert.comparator,
