@@ -42,7 +42,7 @@
 </ol>
 
 <div class="article-callout">
-  <p><strong>Et en euros ?</strong> Un investisseur européen qui achète un ETF S&amp;P 500 coté en euros subit aussi les variations du taux de change euro/dollar. Sur une longue période l'effet reste généralement secondaire par rapport à la performance des actions, mais sur quelques années il peut ajouter ou retrancher plusieurs points.</p>
+  <p><strong>Et en euros ?</strong> Un investisseur européen qui achète un ETF S&amp;P 500 coté en euros, sans couverture de change, subit aussi les variations du taux de change euro/dollar. Sur une longue période, l'effet reste généralement secondaire par rapport à la performance des actions, mais il peut déplacer le résultat d'une seule année de plus de dix points : le <a href="#en-euros" data-turbo="false">tableau en euros</a> le montre année par année.</p>
 </div>
 
 <h2>Ce que signifie vraiment « 10 % par an »</h2>
@@ -70,6 +70,16 @@
 <p>Quelques constantes se dégagent. Les années de baisse sont moins fréquentes que les années de hausse, mais elles ne sont pas rares. Les fortes baisses arrivent en grappes autour des récessions ou des crises financières (1973-1974, 2000-2002, 2008, 2022). Et certaines des meilleures années ont suivi immédiatement les pires, comme 2009 après 2008 ou 2023 après 2022 : c'est précisément ce qu'ont manqué ceux qui ont vendu au plus bas.</p>
 
 <p>Pour la même vue dividendes compris, ouvrez <%= link_to_instrument "^SP500TR", "l'indice S&P 500 dividendes réinvestis" %>, dont l'historique commence en 1988 dans nos données.</p>
+
+<h2 id="en-euros">Rendement du S&amp;P 500 en euros, année par année</h2>
+
+<p>Les tableaux précédents sont en dollars. Depuis la zone euro, sauf si votre fonds est couvert contre le change, votre résultat dépend aussi du cours du dollar : s'il monte face à l'euro, il gonfle vos gains ; s'il baisse, il les rogne. Voici les deux versions côte à côte, dividendes réinvestis, depuis 2004, première année civile complète de notre historique euro/dollar.</p>
+
+<%= article_euro_returns "^SP500TR" %>
+
+<p>L'écart est parfois considérable. En 2014, l'indice a gagné 13,7 % en dollars et 29,1 % en euros, parce que l'euro a perdu environ 12 % face au dollar. En 2017, ce fut l'inverse : 21,8 % en dollars, mais 7,9 % en euros. Ces mouvements se sont en grande partie compensés avec le temps : sur l'ensemble des années complètes, la moyenne annuelle est proche dans les deux monnaies.</p>
+
+<p>Rien ne garantit que ce soit toujours le cas. Sans couverture, un épargnant en euros s'expose à deux choses à la fois : les actions américaines et le dollar.</p>
 
 <h2>Les pires krachs et le temps de reprise</h2>
 

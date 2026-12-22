@@ -1,0 +1,34 @@
+<figure class="article-data">
+  <% if result.full_years.any? %>
+    <p class="article-data-summary">
+      <%= t("articles.data.euro_returns.summary",
+            years: result.full_years.size, from: result.full_years.first.year, to: result.full_years.last.year,
+            dollars: article_percent(result.average(:dollars)), euros: article_percent(result.average(:euros))) %>
+    </p>
+  <% end %>
+  <div class="article-table-wrap">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.euro_returns.year") %></th>
+          <th scope="col"><%= t("articles.data.euro_returns.dollars") %></th>
+          <th scope="col"><%= t("articles.data.euro_returns.euros") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.rows.reverse_each do |row| %>
+          <tr>
+            <th scope="row"><%= article_year_label(row) %></th>
+            <% [row.dollars, row.euros].each do |change| %>
+              <td><span class="article-figure <%= article_change_class(change) %>"><%= article_percent(change) %></span></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.euro_returns.caption_html",
+          name: link_to_instrument(result.series.symbol, result.series.name), date: article_date(result.as_of)) %>
+  </figcaption>
+</figure>

@@ -109,7 +109,7 @@ sp-500-historical-returns:
   category: market_history
   slugs: { en: sp-500-historical-returns, fr: performance-sp500-historique }
   published_on: 2026-03-18
-  updated_on: 2026-11-04
+  updated_on: 2026-12-22
   related: [nasdaq-100-historical-returns, stock-market-crashes-history, dollar-cost-averaging, compound-interest-investing]
   instruments: ["^GSPC", "^SP500TR", VOO, SPY, IVV]
 

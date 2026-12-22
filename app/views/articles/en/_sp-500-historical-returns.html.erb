@@ -67,6 +67,14 @@
 
 <p>If you want the same view including dividends, open the <%= link_to_instrument "^SP500TR", "S&P 500 total-return index" %>, whose history in our data starts in 1988.</p>
 
+<h2 id="in-euros">S&amp;P 500 returns in euros, by year</h2>
+
+<p>If your savings are in euros, your return also depends on the exchange rate, unless your fund hedges it: a rising dollar adds to your gains, a falling one eats into them. Here are both versions side by side with dividends reinvested, starting in 2004, the first full calendar year in our euro/dollar history.</p>
+
+<%= article_euro_returns "^SP500TR" %>
+
+<p>The gap can be large. In 2014 the index gained 13.7% in dollars and 29.1% in euros, because the euro lost about 12% against the dollar. In 2017 it went the other way: 21.8% in dollars, but 7.9% in euros. Over time these swings have largely canceled out, and the average across all the full years is close in the two currencies. Nothing guarantees that it stays that way.</p>
+
 <h2>The worst crashes, and how long recovery took</h2>
 
 <p>The table below lists every decline of 15% or more in the S&amp;P 500 price index since 1971, measured from a record closing high to the lowest close that followed. The last column is the first day the index closed back at its old peak.</p>

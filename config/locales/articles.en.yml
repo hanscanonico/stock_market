@@ -61,6 +61,12 @@ en:
         ytd: "(YTD)"
         summary: "Up in %{positive} of %{total} full years. Best: %{best_year} (%{best}). Worst: %{worst_year} (%{worst})."
         caption_html: "%{name}: change from one year-end close to the next, through %{date}. The latest year is year-to-date. Years with incomplete data in our history are left out."
+      euro_returns:
+        year: "Year"
+        dollars: "In dollars"
+        euros: "In euros"
+        summary: "Average of the %{years} full years from %{from} to %{to}: %{dollars} a year in dollars, %{euros} a year in euros."
+        caption_html: "%{name}: change from one year-end close to the next, through %{date}. The euro column converts each close at that day's euro/dollar rate. The latest year is year-to-date. Before fees and taxes."
       dca_scenarios:
         start: "Start"
         invested: "Invested"
@@ -146,7 +152,7 @@ en:
       sp-500-historical-returns:
         title: "S&P 500 Historical Returns and Annual Performance"
         headline: "S&P 500 Historical Returns: Annual Performance, Averages and Crashes"
-        description: "S&P 500 returns over 1, 5, 10, 20 and 30 years, updated daily, plus every calendar year, the biggest drawdowns and what dividends add."
+        description: "S&P 500 returns over 1 to 30 years, updated daily, every calendar year in dollars and in euros, the biggest drawdowns and what dividends add."
       nasdaq-100-historical-returns:
         title: "Nasdaq 100 Historical Returns and Performance"
         headline: "Nasdaq 100 Historical Returns: Performance, Crashes and the Tech Premium"
