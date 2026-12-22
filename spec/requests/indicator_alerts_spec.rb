@@ -72,6 +72,98 @@ RSpec.describe "IndicatorAlerts" do
     end
   end
 
+  describe "POST /indicator_alerts with odd input" do
+    let(:asset) { create(:stock) }
+    let(:alert_params) do
+      { asset_id: asset.id, indicator_kind: "rsi", period: 14, output: "value",
+        comparator: "is_above", threshold: "70", cooldown_hours: 24 }
+    end
+    let(:french) { { "Accept-Language" => "fr" } }
+
+    def post_alert(headers: {}, **changes)
+      post indicator_alerts_path, params: { indicator_alert: alert_params.merge(changes) }, headers: headers
+    end
+
+    def error_messages
+      response.parsed_body.css(".alert-error li").map { |li| li.text.strip }
+    end
+
+    def threshold_field_value
+      response.parsed_body.at_css("input[name='indicator_alert[threshold]']")["value"]
+    end
+
+    before { sign_in user }
+
+    context "with a comparator the form does not offer" do
+      it "answers the form with one error for it in English, saving nothing", :aggregate_failures do
+        expect { post_alert(comparator: "bogus") }.not_to change(IndicatorAlert, :count)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(error_messages).to eq(["Condition is not one of the choices on offer"])
+      end
+
+      it "names it in French" do
+        post_alert(comparator: "bogus", headers: french)
+
+        expect(error_messages).to eq(["Condition ne fait pas partie des choix proposés"])
+      end
+    end
+
+    context "with a blank comparator" do
+      it "reads the blank error once, in English and in French", :aggregate_failures do
+        post_alert(comparator: "")
+        expect(error_messages).to eq(["Condition can't be blank"])
+
+        post_alert(comparator: "", headers: french)
+        expect(error_messages).to eq(["Condition doit être remplie"])
+      end
+    end
+
+    ["abc", "12abc", "1,5", "NaN", "Infinity", "0x1A"].each do |typed|
+      context "with the threshold #{typed.inspect}" do
+        it "answers the form with one threshold error, saving nothing", :aggregate_failures do
+          expect { post_alert(threshold: typed) }.not_to change(IndicatorAlert, :count)
+
+          expect(response).to have_http_status(:unprocessable_content)
+          expect(error_messages).to eq(["Threshold must be a number, written with a point for decimals (for example 1.5)"])
+          expect(threshold_field_value).to be_nil
+        end
+
+        it "names the error in French" do
+          post_alert(threshold: typed, headers: french)
+
+          expect(error_messages).to eq(["Seuil doit être un nombre, avec un point pour les décimales (par exemple 1.5)"])
+        end
+      end
+    end
+
+    { "1e3" => 1000, " 5 " => 5, "+5" => 5, "1_000" => 1000, "-3.5" => -3.5 }.each do |typed, stored|
+      context "with the threshold #{typed.inspect}" do
+        it "saves #{stored}" do
+          post_alert(threshold: typed)
+
+          expect(IndicatorAlert.last.threshold).to eq(stored)
+        end
+      end
+    end
+
+    context "with a blank threshold and a compared series" do
+      it "saves the alert" do
+        expect { post_alert(threshold: "", compare_kind: "sma", compare_period: 50, compare_output: "value") }
+          .to change(IndicatorAlert, :count).by(1)
+      end
+    end
+
+    context "with a threshold past the column" do
+      it "keeps the range error and the number in the field", :aggregate_failures do
+        post_alert(threshold: "2000000000000")
+
+        expect(error_messages).to eq(["Threshold must be a number between -999,999,999,999 and 999,999,999,999"])
+        expect(BigDecimal(threshold_field_value)).to eq(2_000_000_000_000)
+      end
+    end
+  end
+
   describe "PATCH /indicator_alerts/:id/toggle" do
     before { sign_in user }
 

@@ -9,7 +9,7 @@ class SavedScreener < ApplicationRecord
   belongs_to :user
   has_many :matches, class_name: "SavedScreenerMatch", dependent: :delete_all
 
-  enum :comparator, IndicatorAlert::COMPARATORS.index_with { |c| c }, prefix: false
+  enum :comparator, IndicatorAlert::COMPARATORS.index_with { |c| c }, prefix: false, validate: { allow_nil: true }
 
   scope :active, -> { where(active: true) }
   scope :notifying, -> { active.where(notify: true) }
@@ -20,7 +20,7 @@ class SavedScreener < ApplicationRecord
   validates :category, inclusion: { in: Asset::CATEGORIES + ["all"] }
   validates :indicator_kind, presence: true
   validates :output, presence: true
-  validates :comparator, presence: true, inclusion: { in: IndicatorAlert::COMPARATORS }
+  validates :comparator, presence: true
   validate :below_saved_screener_quota, on: :create
 
   def scan_fingerprint

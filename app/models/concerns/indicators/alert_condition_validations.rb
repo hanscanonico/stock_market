@@ -14,6 +14,7 @@ module Indicators
       validate :compare_output_valid_for_kind
       validate :compare_period_valid_for_kind
       validate :exactly_one_right_branch
+      validates :threshold, numericality: true, allow_nil: true
       validate :threshold_fits_column if self < ApplicationRecord
     end
 
@@ -75,7 +76,7 @@ module Indicators
     end
 
     def threshold_fits_column
-      return if threshold.nil? || self.class.fits_numeric_column?(:threshold, threshold)
+      return if threshold.nil? || errors.include?(:threshold) || self.class.fits_numeric_column?(:threshold, threshold)
 
       errors.add(:threshold, :invalid)
     end

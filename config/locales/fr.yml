@@ -1483,10 +1483,14 @@ fr:
               invalid: "n'est pas une métrique valide pour cet indicateur"
             compare_kind:
               not_alertable: "n'est pas un indicateur avec des alertes disponibles"
+            comparator:
+              blank: "doit être remplie"
+              inclusion: "ne fait pas partie des choix proposés"
             compare_output:
               invalid: "n'est pas une métrique valide pour cet indicateur"
             threshold:
               invalid: "doit être un nombre compris entre -999 999 999 999 et 999 999 999 999"
+              not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
             base:
               ambiguous_right_branch: "doit avoir soit un seuil soit une série de comparaison, pas les deux"
               missing_right_branch: "doit avoir soit un seuil soit une série de comparaison"
@@ -1500,10 +1504,14 @@ fr:
               invalid: "n'est pas une métrique valide pour cet indicateur"
             compare_kind:
               not_alertable: "n'est pas un indicateur avec des alertes disponibles"
+            comparator:
+              blank: "doit être remplie"
+              inclusion: "ne fait pas partie des choix proposés"
             compare_output:
               invalid: "n'est pas une métrique valide pour cet indicateur"
             threshold:
               invalid: "doit être un nombre compris entre -999 999 999 999 et 999 999 999 999"
+              not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
             base:
               ambiguous_right_branch: "doit avoir soit un seuil soit une série de comparaison, pas les deux"
               missing_right_branch: "doit avoir soit un seuil soit une série de comparaison"
@@ -1544,11 +1552,13 @@ fr:
               invalid: "n'est pas une métrique valide pour cet indicateur"
             comparator:
               blank: "doit être remplie"
-              inclusion: "n'est pas une condition valide"
+              inclusion: "ne fait pas partie des choix proposés"
             compare_kind:
               not_alertable: "n'est pas un indicateur avec des alertes disponibles"
             compare_output:
               invalid: "n'est pas une métrique valide pour cet indicateur"
+            threshold:
+              not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
             base:
               ambiguous_right_branch: "doit avoir soit un seuil soit une série de comparaison, pas les deux"
               missing_right_branch: "doit avoir soit un seuil soit une série de comparaison"

@@ -14,7 +14,7 @@ RSpec.shared_examples "a threshold that fits its column" do |factory_name|
   end
 
   it "rejects thresholds the column cannot hold, with the invalid error" do
-    ["1000000000000", "2000000000000", "-2000000000000", "1e400", "999999999999.999999999", "NaN"].each do |threshold|
+    ["1000000000000", "2000000000000", "-2000000000000", "1e400", "999999999999.999999999", BigDecimal("NaN")].each do |threshold|
       record = record_with(threshold)
       expect(record).not_to be_valid
       expect(record.errors.details[:threshold]).to include(error: :invalid), "expected #{threshold} to be rejected"
