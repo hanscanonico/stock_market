@@ -73,6 +73,8 @@ module Sitemaps
                                                       lastmod: HoldingPeriods::IndexPage.build.last_month&.end_of_month)
       add_localized_urls(builder, "/bear-markets", priority: "0.8", changefreq: "daily",
                                                    lastmod: BearMarkets::IndexPage.build.last_date)
+      add_localized_urls(builder, "/record-highs", priority: "0.8", changefreq: "daily",
+                                                   lastmod: RecordHighs::IndexPage.build.last_date)
       add_localized_urls(builder, "/when-stocks-fall", priority: "0.8", changefreq: "monthly",
                                                        lastmod: StockFalls::IndexPage.build.last_month&.end_of_month)
     end

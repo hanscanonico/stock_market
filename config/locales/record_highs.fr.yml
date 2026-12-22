@@ -1,0 +1,39 @@
+fr:
+  record_highs:
+    nav: "Records boursiers"
+    seo:
+      title: "CAC 40 : plus haut historique, et la suite d'un record"
+      description: "Le dernier record de clôture du CAC 40 et du S&P 500, le nombre de records par année, et où en était l'indice 6 mois, 1 an, 3 ans et 5 ans plus tard."
+    llms_txt:
+      title: "Records du CAC 40 et du S&P 500"
+      description: "Dernier record de clôture et sa date, nombre de records par année, et variation de l'indice 6 mois, 1, 3 et 5 ans après un record, comparée à n'importe quel jour."
+    title: "Les records du CAC 40 et du S&P 500, et ce qui a suivi"
+    intro: "La plus haute clôture de chaque indice, la fréquence de ses records, et son niveau quelque temps après. « N'importe quel jour » donne les mêmes chiffres pour tous les jours, record ou non."
+    latest: "Plus haut historique en clôture : %{close} points, le %{date}."
+    at_record: "C'est aussi sa dernière clôture."
+    below: "Sa dernière clôture, %{close} points le %{date}, est inférieure de %{gap}."
+    count:
+      zero: "Il n'a battu aucun record de clôture en %{year}, et %{total} depuis %{from}, soit %{share} des séances."
+      one: "Il a battu un seul record de clôture en %{year}, et %{total} depuis %{from}, soit %{share} des séances."
+      other: "Il a battu %{count} records de clôture en %{year}, et %{total} depuis %{from}, soit %{share} des séances."
+    longest_wait: "Sa plus longue attente entre deux records a duré du %{from} au %{to}."
+    answer: "Un an après un record, le %{name} était plus haut dans %{year} des cas, contre %{any_year} en partant de n'importe quel jour. Cinq ans après, dans %{five_years} des cas, contre %{any_five_years}."
+    table: "%{name} : ce qui a suivi un record de clôture"
+    columns:
+      later: "Délai"
+      rises: "En hausse"
+      average: "Variation moyenne"
+      record: "après un record"
+      any_day: "n'importe quel jour"
+      year: "Année"
+    months:
+      m6: "6 mois"
+      m12: "1 an"
+      m36: "3 ans"
+      m60: "5 ans"
+    by_year: "Records de clôture par année"
+    reading:
+      title: "Bien lire ces tableaux"
+      definition: "Un record est une clôture au-dessus de toutes les précédentes. Les plus hauts atteints en cours de séance ne comptent pas. Nos cours commencent en mars 1990 pour le CAC 40 et en décembre 1927 pour le S&P 500, et leur première année sert seulement à fixer le niveau à battre."
+      runs: "Les records arrivent par séries : ce sont donc bien moins de cas distincts qu'il n'y paraît. Le CAC 40 a battu l'essentiel de ses anciens records entre 1993 et 2000, puis plus aucun jusqu'en novembre 2021. Ses chiffres à cinq ans racontent surtout la longue baisse commencée en 2000."
+      prices: "Les dividendes ne sont pas comptés. « En hausse » est la part des cas où l'indice a fini au-dessus de sa clôture de départ. Un tiret signifie qu'aucun record n'est encore assez ancien."

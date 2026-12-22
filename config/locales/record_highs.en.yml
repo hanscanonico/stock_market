@@ -1,0 +1,39 @@
+en:
+  record_highs:
+    nav: "Record highs"
+    seo:
+      title: "After a Record High: How the S&P 500 and the CAC 40 Did"
+      description: "How often the S&P 500 and the CAC 40 were higher 6 months to 5 years after a record close, next to any day. With each index's latest record and its date."
+    llms_txt:
+      title: "Record highs of the S&P 500 and the CAC 40"
+      description: "Latest record close and its date, records per year, and the index's change 6 months, 1, 3 and 5 years after a record, next to any day."
+    title: "Record highs of the S&P 500 and the CAC 40, and what came next"
+    intro: "The highest close of each index, how often it sets a new record, and where it stood later. “After any day” gives the same figures for every day, record or not."
+    latest: "Highest close: %{close}, on %{date}."
+    at_record: "This is also its latest close."
+    below: "Its latest close, %{close} on %{date}, is %{gap} below."
+    count:
+      zero: "It has not closed at a record in %{year}. Total since %{from}: %{total}, or %{share} of all sessions."
+      one: "It closed at a record once in %{year}. Total since %{from}: %{total}, or %{share} of all sessions."
+      other: "It closed at a record %{count} times in %{year}. Total since %{from}: %{total}, or %{share} of all sessions."
+    longest_wait: "Its longest wait between two records lasted from %{from} to %{to}."
+    answer: "One year after a record, the %{name} was higher in %{year} of cases, against %{any_year} after any day. Five years after, in %{five_years}, against %{any_five_years}."
+    table: "%{name}: what came after a record close"
+    columns:
+      later: "Time later"
+      rises: "Higher"
+      average: "Average change"
+      record: "after a record"
+      any_day: "after any day"
+      year: "Year"
+    months:
+      m6: "6 months"
+      m12: "1 year"
+      m36: "3 years"
+      m60: "5 years"
+    by_year: "Record closes by year"
+    reading:
+      title: "How to read these tables"
+      definition: "A record is a close above every earlier close. Highs reached during a session are not counted. Our prices start in December 1927 for the S&P 500 and in March 1990 for the CAC 40, and their first year only sets the level to beat."
+      runs: "Records come in runs, so these are far fewer separate cases than they seem. The CAC 40 set most of its older records between 1993 and 2000, then none until November 2021: its five-year figures mostly show the long fall that began in 2000."
+      prices: "Dividends are not counted. “Higher” is the share of cases where the index ended above its starting close. A dash means that no record is old enough yet."

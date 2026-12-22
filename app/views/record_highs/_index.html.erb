@@ -1,0 +1,41 @@
+<h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<p class="mt-2">
+  <strong><%= t("record_highs.latest", close: article_number(index.record_close), date: l(index.record_on, format: :session)) %></strong>
+  <%= record_gap_text(index) %>
+</p>
+<p class="mt-2"><%= record_count_text(index) %></p>
+<% if index.longest_wait %>
+  <p class="mt-2">
+    <%= t("record_highs.longest_wait", from: l(index.longest_wait.first, format: :session), to: l(index.longest_wait.last, format: :session)) %>
+  </p>
+<% end %>
+<% if index.five_years_known? %>
+  <p class="mt-2"><%= record_answer_text(index) %></p>
+<% end %>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("record_highs.table", name: index.name) %>">
+  <table class="period-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("record_highs.columns.later") %></th>
+        <% %w[rises average].each do |figure| %>
+          <% %w[record any_day].each do |start| %>
+            <th scope="col"><%= t("record_highs.columns.#{figure}") %> <span class="period-table-note"><%= t("record_highs.columns.#{start}") %></span></th>
+          <% end %>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% index.horizons.each do |months, horizon| %>
+        <tr>
+          <th scope="row"><%= t("record_highs.months.m#{months}") %></th>
+          <% horizon.to_h.each_value do |outcome| %>
+            <td><%= whole_percent(outcome.rise_share) %></td>
+          <% end %>
+          <% horizon.to_h.each_value do |outcome| %>
+            <td class="<%= article_change_class(outcome.average) %>"><%= article_percent(outcome.average) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
