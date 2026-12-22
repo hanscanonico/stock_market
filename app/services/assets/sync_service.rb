@@ -45,7 +45,7 @@ module Assets
       asset = Asset.find_or_initialize_by(symbol: @symbol)
       @newly_created = asset.new_record?
       asset.name = @name
-      asset.description = @description if asset.description.blank?
+      asset.description = @description if @description
       build_assetable(asset) if @newly_created
       asset.save!
       asset
