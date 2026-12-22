@@ -4,8 +4,11 @@ require "rails_helper"
 require Rails.root.join("db/migrate/20261221000001_delete_misfiled_price_bars")
 
 RSpec.describe DeleteMisfiledPriceBars do
-  it "covers every configured day" do
-    configured = SymbolsNames::MisfiledBars::RANGES.transform_values do |days|
+  # Excluded before its first import, so no bar of those days was ever stored.
+  let(:never_stored) { %w[HUBB] }
+
+  it "covers every configured day that was ever stored" do
+    configured = SymbolsNames::MisfiledBars::RANGES.except(*never_stored).transform_values do |days|
       [days.begin&.iso8601 || "-infinity", days.end.iso8601]
     end
 
