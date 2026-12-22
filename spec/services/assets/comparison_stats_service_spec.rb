@@ -45,28 +45,20 @@ RSpec.describe Assets::ComparisonStatsService do
       it "calculates main stock stats correctly" do
         result = calculator.call
 
-        expect(result[:main][:first_price]).to eq(100.0)
-        expect(result[:main][:last_price]).to eq(120.0)
-        expect(result[:main][:change]).to eq(20.0)
-        expect(result[:main][:percent_change]).to eq(20.0)
+        expect(result[:main]).to eq(20.0)
       end
 
       it "calculates comparison stock stats correctly" do
         result = calculator.call
 
-        expect(result[:comparison][:first_price]).to eq(200.0)
-        expect(result[:comparison][:last_price]).to eq(220.0)
-        expect(result[:comparison][:change]).to eq(20.0)
-        expect(result[:comparison][:percent_change]).to eq(10.0)
+        expect(result[:comparison]).to eq(10.0)
       end
 
       it "calculates difference stats correctly" do
         result = calculator.call
 
         # Main: 20%, Comparison: 10%, Difference: 10%
-        expect(result[:difference][:performance]).to eq(10.0)
-        # Main: $120, Comparison: $220, Difference: -$100
-        expect(result[:difference][:price]).to eq(-100.0)
+        expect(result[:difference]).to eq(10.0)
       end
 
       context "when main stock performs worse" do
@@ -88,7 +80,7 @@ RSpec.describe Assets::ComparisonStatsService do
           result = calculator.call
 
           # Main: -10%, Comparison: +10%, Difference: -20%
-          expect(result[:difference][:performance]).to eq(-20.0)
+          expect(result[:difference]).to eq(-20.0)
         end
       end
 
@@ -110,8 +102,8 @@ RSpec.describe Assets::ComparisonStatsService do
         it "calculates negative percent changes" do
           result = calculator.call
 
-          expect(result[:main][:percent_change]).to eq(-20.0)
-          expect(result[:comparison][:percent_change]).to eq(-10.0)
+          expect(result[:main]).to eq(-20.0)
+          expect(result[:comparison]).to eq(-10.0)
         end
       end
     end
@@ -202,7 +194,7 @@ RSpec.describe Assets::ComparisonStatsService do
           )
 
           result = calculator.call
-          expect(result[:main][:percent_change]).to eq(0)
+          expect(result[:main]).to eq(0)
         end
       end
 
@@ -229,9 +221,9 @@ RSpec.describe Assets::ComparisonStatsService do
 
           result = calculator.call
 
-          expect(result[:main][:percent_change]).to eq(0.0)
-          expect(result[:comparison][:percent_change]).to eq(0.0)
-          expect(result[:difference][:performance]).to eq(0.0)
+          expect(result[:main]).to eq(0.0)
+          expect(result[:comparison]).to eq(0.0)
+          expect(result[:difference]).to eq(0.0)
         end
       end
 
@@ -265,15 +257,11 @@ RSpec.describe Assets::ComparisonStatsService do
         it "only compares dates where both stocks have data" do
           result = calculator.call
 
-          expect(result[:main][:first_price]).to eq(100.0)
-          expect(result[:main][:last_price]).to eq(120.0)
-          expect(result[:main][:percent_change]).to eq(20.0)
+          expect(result[:main]).to eq(20.0)
 
-          expect(result[:comparison][:first_price]).to eq(200.0)
-          expect(result[:comparison][:last_price]).to eq(220.0)
-          expect(result[:comparison][:percent_change]).to eq(10.0)
+          expect(result[:comparison]).to eq(10.0)
 
-          expect(result[:difference][:performance]).to eq(10.0)
+          expect(result[:difference]).to eq(10.0)
         end
       end
 

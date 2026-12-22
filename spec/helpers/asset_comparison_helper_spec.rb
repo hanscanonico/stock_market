@@ -58,33 +58,20 @@ RSpec.describe AssetComparisonHelper do
         expect(result).to eq("Microsoft Corp. outperformed Apple Inc. by 3.25 percentage points")
       end
     end
-
-    context "when difference is negligible" do
-      it "returns nil" do
-        result = helper.comparison_winner_text(stock, comparison_asset, 0.005)
-        expect(result).to be_nil
-      end
-    end
   end
 
   describe "#show_comparison_winner?" do
     context "when performance difference is significant" do
       it "returns true" do
-        stats = { difference: { performance: 0.5 } }
+        stats = { difference: 0.5 }
         expect(helper.show_comparison_winner?(stats)).to be true
       end
     end
 
     context "when performance difference is negligible" do
       it "returns false" do
-        stats = { difference: { performance: 0.001 } }
+        stats = { difference: 0.001 }
         expect(helper.show_comparison_winner?(stats)).to be false
-      end
-    end
-
-    context "when stats is nil" do
-      it "returns false" do
-        expect(helper.show_comparison_winner?(nil)).to be false
       end
     end
   end

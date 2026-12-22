@@ -18,8 +18,6 @@ module AssetComparisonHelper
   end
 
   def comparison_winner_text(stock, comparison_stock, performance_difference)
-    return nil if performance_difference.abs <= 0.01
-
     winner, loser = performance_difference.positive? ? [stock, comparison_stock] : [comparison_stock, stock]
 
     t("assets.show.comparison.winner", winner: winner.processed_name, loser: loser.processed_name,
@@ -27,8 +25,6 @@ module AssetComparisonHelper
   end
 
   def show_comparison_winner?(comparison_stats)
-    return false unless comparison_stats
-
-    comparison_stats[:difference][:performance].abs > 0.01
+    comparison_stats[:difference].abs > 0.01
   end
 end
