@@ -3,7 +3,7 @@
 <td>
   <% if symbol_data[:asset_id].present? %>
     <%= link_to (symbol_data[:custom_name].presence || symbol_data[:name]),
-                instrument_path(symbol: ERB::Util.url_encode(symbol_data[:symbol])) %>
+                instrument_path(symbol: symbol_data[:symbol]) %>
   <% else %>
     <%= symbol_data[:custom_name].presence || symbol_data[:name] %>
   <% end %>

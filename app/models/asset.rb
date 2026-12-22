@@ -100,8 +100,9 @@ class Asset < ApplicationRecord
       maximum(:current_price_date)
     end
 
+    # PostgreSQL text can't hold a null byte: the query would raise instead of finding nothing.
     def find_by_symbol(sym)
-      find_by(symbol: sym)
+      find_by(symbol: sym) unless sym.to_s.include?("\0")
     end
 
     def in_symbol_order(symbols)
@@ -109,7 +110,7 @@ class Asset < ApplicationRecord
     end
 
     def find_by_symbol!(sym)
-      find_by!(symbol: sym)
+      find_by_symbol(sym) || raise(ActiveRecord::RecordNotFound, "Couldn't find Asset with symbol #{sym.inspect}")
     end
 
     def asset_classes

@@ -74,7 +74,7 @@ RSpec.describe "Instrument page front-end dependencies", :js do
     before { block_urls("*cdn.jsdelivr.net*") }
 
     it "still paints the price chart and initialises the symbol dropdown", :aggregate_failures do
-      visit instrument_path(symbol: ERB::Util.url_encode(index.symbol))
+      visit instrument_path(symbol: index.symbol)
 
       expect(page).to have_css(".chart-body canvas", wait: 10)
 
@@ -88,7 +88,7 @@ RSpec.describe "Instrument page front-end dependencies", :js do
 
   context "with cdn.jsdelivr.net reachable" do
     it "still sources chart.js and tom-select from the asset pipeline", :aggregate_failures do
-      visit instrument_path(symbol: ERB::Util.url_encode(index.symbol))
+      visit instrument_path(symbol: index.symbol)
 
       expect(page).to have_css(".ts-wrapper", wait: 10)
       expect(wait_for_painted_pixels(".chart-body canvas")).to be > 1000
@@ -119,7 +119,7 @@ RSpec.describe "Instrument page front-end dependencies", :js do
     end
 
     it "warns and leaves the rest of the page working instead of throwing", :aggregate_failures do
-      visit instrument_path(symbol: ERB::Util.url_encode(index.symbol))
+      visit instrument_path(symbol: index.symbol)
 
       # The rest of the page still boots — Stimulus is not taken down with the chart.
       expect(page).to have_css(".ts-wrapper", wait: 10)

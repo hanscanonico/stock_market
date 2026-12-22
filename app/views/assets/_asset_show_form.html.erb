@@ -1,4 +1,4 @@
-<%= form_with url: instrument_path(symbol: ERB::Util.url_encode(@show.asset.symbol)), method: :get, class: "date-filter-form", data: { turbo_frame: "asset_content", controller: "quick-select" } do |f| %>
+<%= form_with url: instrument_path(symbol: @show.asset.symbol), method: :get, class: "date-filter-form", data: { turbo_frame: "asset_content", controller: "quick-select" } do |f| %>
   <div class="filter-section flex flex-col gap-5">
     <div data-controller="asset-category-filter"
          data-asset-category-filter-options-url-value="<%= asset_options_instruments_path(exclude: @show.asset.symbol) %>"

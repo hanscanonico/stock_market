@@ -60,5 +60,24 @@ RSpec.describe "Instrument URL canonicalization" do
       get "/instruments/%5EGSPC"
       expect(response).to have_http_status(:success)
     end
+
+    it "filters the chart from the canonical address, not one encoded twice" do
+      get "/instruments/%5EGSPC"
+      expect(Capybara.string(response.body).find("form.date-filter-form")[:action]).to eq("/instruments/%5EGSPC")
+    end
+  end
+
+  ["%C3%A9t%C3%A9", "%00", "AAPL%00"].each do |symbol|
+    context "with the unknown symbol #{symbol}" do
+      it "answers with the page for wrong addresses, without a redirect" do
+        get "/instruments/#{symbol}"
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+  end
+
+  it "compares with nothing for a symbol PostgreSQL cannot hold" do
+    get "/instruments/CL=F?compare_with=%00"
+    expect(response).to have_http_status(:success)
   end
 end
