@@ -1,0 +1,26 @@
+<figure class="article-data">
+  <div class="article-table-wrap">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.trend_rule_splits.year") %></th>
+          <th scope="col"><%= t("articles.data.trend_rule_splits.before") %></th>
+          <th scope="col"><%= t("articles.data.trend_rule_splits.after") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.splits.each do |split| %>
+          <tr>
+            <th scope="row"><%= split.year %></th>
+            <% %i[before after].each do |side| %>
+              <td><%= t("articles.data.trend_rule_splits.winners", count: split.winners(side), total: split.rows.size) %></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.trend_rule_splits.caption_html", start: article_date(result.start_date), end: article_date(result.as_of)) %>
+  </figcaption>
+</figure>

@@ -83,6 +83,20 @@ fr:
           one: "Meilleure séance ratée"
           other: "%{count} meilleures séances ratées"
         caption_html: "%{name}, du %{start} au %{end} (%{sessions} séances), cours seul. Une séance ratée ne rapporte rien."
+      trend_rules:
+        rule: "Règle"
+        since: "Depuis %{year}"
+        fall: "Pire baisse"
+        hold: "Garder l'indice"
+        price: "Cours > %{slow} jours"
+        averages: "%{fast} > %{slow} jours"
+        caption_html: "%{name} : rendement par an, du %{start} au %{end}. Les cinq règles qui ont le plus rapporté avant %{year}, sur %{count}. « 50 > 250 jours » signifie que la moyenne des 50 dernières clôtures est au-dessus de celle des 250 dernières. Une règle garde l'indice tant que sa condition est vraie, et des bons du Trésor américain à 3 mois le reste du temps. Elle décide à une clôture, passe son ordre à la suivante et paie 0,1 % à chaque fois. La pire baisse porte sur toute la période."
+      trend_rule_splits:
+        year: "Historique coupé au début de"
+        before: "Règles qui ont battu l'indice avant"
+        after: "Règles qui l'ont battu depuis"
+        winners: "%{count} sur %{total}"
+        caption_html: "Les mêmes règles et les mêmes frais, du %{start} au %{end}."
       drawdowns:
         peak: "Sommet"
         trough: "Creux"
@@ -201,6 +215,10 @@ fr:
         title: "Moyennes mobiles : SMA ou EMA ?"
         headline: "Les moyennes mobiles expliquées : SMA, EMA et comment les utiliser"
         description: "Moyenne mobile simple ou exponentielle, les MM20, MM50 et MM200, comment s'en servir pour suivre la tendance, et leurs principales limites."
+      backtest-trading-strategy:
+        title: "Backtester une stratégie de trading sans coder"
+        headline: "Backtester une stratégie de trading : la méthode, et pourquoi le meilleur résultat est souvent dû à la chance"
+        description: "Les étapes d'un backtest honnête, les erreurs qui l'embellissent, et 32 règles testées sur le S&P 500 : celles qui gagnaient avant 2010, et la suite."
       golden-cross-death-cross:
         title: "Golden cross et death cross expliqués"
         headline: "Golden cross et death cross : ce que montrent 55 ans de croisements sur le S&P 500"

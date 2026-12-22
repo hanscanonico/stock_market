@@ -1,0 +1,113 @@
+<div class="article-takeaways">
+  <p class="article-takeaways-title">Key takeaways</p>
+  <ul>
+    <li>A backtest replays a trading rule on past prices, to see what it would have earned. It can show that an idea was bad. It can't prove that an idea is good.</li>
+    <li>The rule must leave no choice to the person testing it, use only what was known at the time, pay trading costs, and be compared with simply holding an index.</li>
+    <li>The main trap is testing many rules and keeping the best one. We tried 32 trend rules on the S&amp;P 500: 17 beat the index from 1989 to 2009. From 2010 to December 21, 2026, none did.</li>
+    <li>You can run a backtest without code: ours takes your rules, charges trading costs and compares the result with doing nothing.</li>
+  </ul>
+</div>
+
+<p>A <strong>backtest</strong> answers one question: if I had followed this rule in the past, what would I have today? You need a rule, a history of prices and a calculation, and any computer gives you a result in seconds.</p>
+
+<p>Getting a result you can trust is harder. A backtest can look brilliant only because of the way it was made. This guide goes through the steps, then shows with real S&amp;P 500 prices how a good-looking result falls apart.</p>
+
+<h2>How to backtest a trading strategy, step by step</h2>
+
+<ol>
+  <li><strong>Write the rule down before you look at the results.</strong> What do you buy, on what condition, how much of it, and when do you sell? "Buy when the trend looks strong" can't be tested. "Buy when the 50-day average is above the 200-day average, sell when it no longer is" can.</li>
+  <li><strong>Choose what it can trade, and the dates.</strong> Pick a period with at least one long rise and one bear market. A rule tested only on good years tells you about those years, not about the rule.</li>
+  <li><strong>Decide with what was known at the time.</strong> A signal computed from Monday's close can only be traded at Monday's close at the very earliest, and more safely on Tuesday.</li>
+  <li><strong>Pay for every trade.</strong> Count the broker's commission and the gap between the price you see and the price you get.</li>
+  <li><strong>Compare with doing nothing.</strong> Put the result next to an index held over the same dates, dividends included. A strategy that made 8% a year while the index made 11% didn't work.</li>
+  <li><strong>Look at the way there, not only at the end.</strong> Read the deepest fall and the number of trades. A rule that made more but lost half its value on the way is hard to keep following.</li>
+  <li><strong>Keep some years aside.</strong> Build the rule on one part of the history, then test it once on the part you haven't looked at.</li>
+</ol>
+
+<p>The last step is easy to skip. The next section shows what happens when you do.</p>
+
+<h2>The trap: the best rule of the past</h2>
+
+<p>We took 32 simple trend rules. Fifteen hold the S&amp;P 500 while it closes above its average of the last 20 to 300 days. The other 17 hold it while a short average is above a longer one, such as the well-known <%= link_to_article "golden-cross-death-cross", "50-day and 200-day pair" %>. When a rule is out of the index, it earns the rate of 3-month Treasury bills.</p>
+
+<p>Suppose you had run this test at the end of 2009. Seventeen of the 32 rules had beaten the index since 1989. The best one, the 50-day average above the 250-day, had made 11.4% a year against 9.0%. It traded less than once a year and there was a sound story behind it: it had stepped aside during the two big falls of the 2000s. You would have had every reason to follow it. The "Since 2010" column shows what came next.</p>
+
+<%= article_trend_rules split_year: 2010 %>
+
+<p>From January 2010 to December 21, 2026, none of the 32 rules beat the index. The rules hadn't stopped doing what they do. They leave the market after it has fallen and come back after it has risen, which pays when falls are long, as in 2000 and 2008, and costs when they are short, as in 2020. That year, the rule that had looked best sold two weeks after the low and bought back at the end of June, 17% higher.</p>
+
+<p>The last column shows what they did keep. The rules above fell far less than the index at their worst. That is a real difference, and some investors want it. It isn't the same thing as earning more.</p>
+
+<h2>Move the date, and the answer moves</h2>
+
+<p>We chose 2010 because it shows the trap well, which is itself a way to fool a reader. So here is the same test with the history cut at other dates.</p>
+
+<%= article_trend_rule_splits %>
+
+<p>With the cut at the start of 2000, the picture is reversed: no rule had beaten the index since 1989, and a few have done so since the cut. After a decade of strong gains, you would have thrown away rules that were about to do well. Over the whole period, from March 1989 to December 21, 2026, none of the 32 beat the index.</p>
+
+<p>This is why one backtest over one period says so little. Run yours over several, and distrust a strategy that only works on some of them.</p>
+
+<h2>Why testing many rules finds a winner</h2>
+
+<p>Imagine 32 rules that are worth nothing, each with a 1 in 20 chance of looking good by luck. If they were independent, the chance that at least one looks good would be 81%. Real rules resemble each other, so the true figure is lower, but the idea holds: the more you try, the better your best result, even when nothing works.</p>
+
+<p>Researchers have measured this on a large scale. Ryan Sullivan, Allan Timmermann and Halbert White <%= link_to "tested 7,846 trading rules", "https://www.fmg.ac.uk/sites/default/files/2020-11/dp303.pdf", target: "_blank", rel: "noopener" %> on the Dow Jones. They found that some had really worked in the decades up to 1986. But the best of them at that date, a five-day moving average, returned only 2.8% a year over the next ten years, before costs, which chance alone could explain. On S&amp;P 500 futures from 1984 to 1996, the best rule made 9.4% a year. Judged alone, it looked significant. Once all the rules tried were counted, it no longer did.</p>
+
+<p>Changing the settings of one rule until the result improves is the same thing. Each setting you try is one more rule.</p>
+
+<h2>Five mistakes that flatter a backtest</h2>
+
+<h3>Using tomorrow's information</h3>
+<p>Buying at Monday's opening price on a signal computed from Monday's close is impossible in real life, and easy to do by accident in a spreadsheet. It's called look-ahead bias, and it can make a useless rule look like a winner.</p>
+
+<h3>Testing only the companies that survived</h3>
+<p>If you test on today's list of stocks, every company that went bankrupt or was dropped is missing, and every past year looks better than it was. This is survivorship bias. An index such as the <%= link_to_instrument "^SP500TR", "S&P 500 with dividends" %> doesn't have this problem, because it held the losers while they were losing.</p>
+
+<h3>Forgetting the costs</h3>
+<p>Of our 32 rules, the one that follows the 20-day average traded 1,113 times between March 1989 and December 21, 2026. At 0.1% a trade, it made 2.6% a year. Without costs, it would have made 5.7%. Taxes on each gain would lower both.</p>
+
+<h3>Ignoring dividends</h3>
+<p>The S&amp;P 500 you see quoted leaves dividends out. Compare your strategy with that figure and you give it a head start it didn't earn. The <%= link_to_article "sp-500-historical-returns", "guide to the S&P 500's returns" %> shows how much that is.</p>
+
+<h3>Trusting one start date</h3>
+<p>A strategy that holds a few stocks can end up in very different places if you start it a week later. When a few days change the result a lot, luck did much of the work.</p>
+
+<h2>How to backtest without code on VantageLedger</h2>
+
+<p>Our <%= link_to "backtest tool", new_arena_backtest_path %> runs your rules day by day over real past prices, with $100,000 of fake money. You need a free account to run it, which includes 3 backtests a day.</p>
+
+<ol>
+  <li>Choose up to three conditions to buy and two to sell, from the same indicators as our charts: moving averages, <%= link_to_article "rsi-indicator", "RSI" %>, <%= link_to_article "macd-indicator", "MACD" %>, <%= link_to_article "bollinger-bands", "Bollinger Bands" %> and many others. Or start from one of the examples.</li>
+  <li>Choose what the strategy can trade: a whole list, such as stocks or ETFs, or up to ten assets you pick yourself.</li>
+  <li>Set the dates and run it. Each trade pays a cost, unless you turn costs off: 0.05% on stocks and ETFs, 0.45% on crypto.</li>
+</ol>
+
+<p>The result comes with three of the checks described above:</p>
+
+<ul>
+  <li><strong>Doing nothing:</strong> what a benchmark held over the same dates would have given. For stocks it's a fund that follows the S&amp;P 500, for crypto it's bitcoin, and if you picked a single asset, it's that asset.</li>
+  <li><strong>The list:</strong> what an equal split across everything your rules could buy would have given. If that did as well, the list did the work, not the rules.</li>
+  <li><strong>Luck:</strong> for tests of about a year or more, what the same rules would have made with a start up to 20 trading days later. The further apart these results are, the more chance played a part.</li>
+</ul>
+
+<p>The tool has one limit you should know about: it uses the assets listed today, so companies that went bust are missing. The comparison with the equal split cancels out part of that effect, since both have the same advantage.</p>
+
+<p class="article-cta"><%= link_to "Backtest a strategy", new_arena_backtest_path, class: "btn btn-primary" %></p>
+
+<h2 id="faq">FAQ</h2>
+
+<h3>Is backtesting reliable?</h3>
+<p>It's reliable for ruling things out. If a rule lost money or trailed the index over decades, with fair costs, there is little reason to expect better. A good result is weaker evidence: it may come from the period, from the list of assets or from the number of rules you tried.</p>
+
+<h3>How many years should a backtest cover?</h3>
+<p>Enough to include several kinds of market. On the S&amp;P 500, the years since 2010 contain no bear market as long as those that began in 2000 and 2007, so a rule that protects against long ones looks useless there and excellent over the 2000s. The list of <%= link_to_article "bull-vs-bear-market", "past bull and bear markets" %> helps you choose dates.</p>
+
+<h3>What is overfitting?</h3>
+<p>Adjusting a rule until it matches the past, including the accidents that won't happen again. A rule with many conditions and very precise settings is more likely to be overfitted than a simple one. Testing it on years you haven't used is the best way to find out.</p>
+
+<h3>What's the difference between a backtest and paper trading?</h3>
+<p>A backtest uses past prices and gives an answer at once. Paper trading follows the rule from today with fake money. It takes months, but nobody can adjust the rule to prices that don't exist yet.</p>
+
+<h3>Can I backtest a strategy in Excel?</h3>
+<p>Yes, for one asset and a simple rule: one line per day, with the close, the signal, the position and the value. Shift the position down by one line, so that each day uses the signal of the day before. Forgetting that shift is an easy way to use tomorrow's information.</p>

@@ -1,0 +1,29 @@
+<figure class="article-data">
+  <div class="article-table-wrap">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.trend_rules.rule") %></th>
+          <th scope="col"><%= result.start_date.year %>–<%= split.year - 1 %></th>
+          <th scope="col"><%= t("articles.data.trend_rules.since", year: split.year) %></th>
+          <th scope="col"><%= t("articles.data.trend_rules.fall") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% [split.hold, *split.best_before(5)].each do |row| %>
+          <tr>
+            <th scope="row"><%= article_trend_rule_label(row) %></th>
+            <% [row.before, row.after, row.fall].each do |value| %>
+              <td><span class="article-figure <%= article_change_class(value) %>"><%= article_percent(value) %></span></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.trend_rules.caption_html",
+          name: link_to_instrument(result.series.symbol, result.series.name), count: split.rows.size, year: split.year,
+          start: article_date(result.start_date), end: article_date(result.as_of)) %>
+  </figcaption>
+</figure>
