@@ -5,6 +5,11 @@ module InvestmentSimulationHelper
     value >= 0 ? "positive" : "negative"
   end
 
+  def simulation_period(result)
+    start_month, end_month = result.values_at(:start_date, :end_date).map { |date| l(date, format: "%B %Y") }
+    t("investment_simulations.results.from_to", start: start_month, end: end_month)
+  end
+
   def formatted_gain_loss(value, currency = "USD")
     sign = value >= 0 ? "+" : ""
     "#{sign}#{format_asset_price(value, currency)}"

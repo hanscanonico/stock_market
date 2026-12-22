@@ -93,6 +93,10 @@ module Investments
       )
     end
 
+    def comparison_starts_apart?
+      result[:comparison][:start_date] != result[:start_date]
+    end
+
     def simulation_error
       return nil unless asset && result.nil?
 

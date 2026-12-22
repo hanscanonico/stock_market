@@ -86,13 +86,13 @@ RSpec.describe Investments::SimulationCalculatorService do
         create(:stock_value, asset: stock, date: Date.new(2024, 3, 1), close: 100.0)
       end
 
-      it "makes only the purchases that have a price" do
+      it "makes only the purchases that have a price, and starts at the first" do
         result = described_class.call(asset: stock, amount: amount, start_date: Date.new(2022, 6, 1),
                                       end_date: Date.new(2024, 6, 15), frequency: :yearly)
 
         expect(result).to include(investment_count: 2, total_invested: 200.0, total_shares: 3.0, final_value: 300.0,
                                   gain_loss: 100.0, gain_loss_percent: 50.0, average_price: 66.67,
-                                  start_date: Date.new(2022, 6, 1))
+                                  start_date: Date.new(2023, 6, 1))
       end
     end
 

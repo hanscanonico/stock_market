@@ -16,14 +16,15 @@
         <%= t("investment_simulations.results.share") %>
       </button>
     </div>
-    <p class="simulation-period">
-      <%= t("investment_simulations.results.from_to", start: l(@sim.result[:start_date], format: "%B %Y"), end: l(@sim.result[:end_date], format: "%B %Y")) %>
-    </p>
+    <p class="simulation-period"><%= simulation_period(@sim.result) %></p>
   </div>
   <%= render "result_cards", result: @sim.result, currency: @sim.asset.currency %>
   <% if @sim.comparison_asset && @sim.result[:comparison] %>
     <div class="comparison-section">
       <h4 class="comparison-title"><%= t("investment_simulations.results.comparison_heading") %></h4>
+      <% if @sim.comparison_starts_apart? %>
+        <p class="simulation-period"><%= simulation_period(@sim.result[:comparison]) %></p>
+      <% end %>
       <%= render "result_cards", result: @sim.result[:comparison], currency: @sim.comparison_asset.currency_or_usd %>
       <div class="comparison-difference">
         <h5><%= t("investment_simulations.results.performance_difference") %></h5>
