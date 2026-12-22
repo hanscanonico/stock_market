@@ -4,7 +4,7 @@ module Arena
   # One test everyone can read: a ready-made strategy on its own list, or on the single asset +symbol+.
   class Example
     ASSETS = %w[SPY QQQ GLD TLT BTC-USD AAPL MSFT NVDA].freeze
-    REFRESH_AFTER = 6.days # the job runs daily, so each result is renewed once a week
+    REFRESH_AFTER = 6.days # the job runs daily, so each list is renewed once a week
 
     attr_reader :template, :symbol
 
@@ -37,7 +37,7 @@ module Arena
     end
 
     def result
-      Backtest.status_succeeded.find_by(key)
+      Backtest.status_succeeded.select("arena_backtests.*").with_last_trade.find_by(key)
     end
 
     def key
@@ -46,8 +46,17 @@ module Arena
 
     def due?
       stored = Backtest.status_succeeded.without_series.find_by(key)
-      stored.nil? || stored.finished_at < REFRESH_AFTER.ago ||
-        stored.config != StrategyRegistry.config_for("custom_rules", config)
+      stored.nil? || outdated?(stored) || stored.config != StrategyRegistry.config_for("custom_rules", config)
+    end
+
+    private
+
+    # One asset replays in seconds, so its result follows every close and can say where the strategy stands.
+    def outdated?(stored)
+      return stored.finished_at < REFRESH_AFTER.ago unless symbol
+
+      newest = Asset.where(symbol: symbol).newest_price_date # the day a renewal runs up to
+      newest.present? && (stored.data_through.nil? || stored.data_through < newest)
     end
   end
 end

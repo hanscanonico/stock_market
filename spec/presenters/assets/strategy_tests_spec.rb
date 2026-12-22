@@ -21,6 +21,16 @@ RSpec.describe Assets::StrategyTests do
     expect(tests.tally).to eq("1 of the 2 beat simply holding.")
   end
 
+  it "says which strategies held the asset at the last close, and from which day", :aggregate_failures do
+    store("golden_cross", 2, sides: { "2025-03-10" => "buy", "2025-04-02" => "sell" })
+    store("breakout", 12, sides: { "2025-04-03" => "buy" })
+    tests = described_class.for(asset)
+
+    expect(tests.rows.map(&:stance)).to eq([Arena::Stance.new(held: true, since: Date.new(2025, 4, 3)), nil,
+                                            Arena::Stance.new(held: false, since: Date.new(2025, 4, 2))])
+    expect(tests.holding_tally).to eq("On the last day, 1 of the 2 held it.")
+  end
+
   it "leaves out a strategy renewed on another day than the rest, before or after", :aggregate_failures do
     store("golden_cross", 2)
     store("breakout", 12)

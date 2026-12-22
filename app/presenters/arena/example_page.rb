@@ -32,6 +32,9 @@ module Arena
                                                         from: result.starts_on.year, to: result.ends_on.year)
     end
 
+    # Only for a single asset: a list can hold several at once.
+    def stance = symbol && Stance.after(result.backtest.last_trade)
+
     def guide = template.article
 
     def beat_holding? = result.lead&.positive?

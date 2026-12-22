@@ -11,6 +11,11 @@ module Arena
     SERIES = %w[equity benchmark even_split late_starts].freeze
     # A worker killed mid-run (deploy, OOM) leaves its row running: past this, it no longer blocks its owner.
     STALLED_AFTER = 3.hours
+    LAST_TRADE_SQL = <<~SQL.squish
+      (SELECT traded.trades -> -1 FROM arena_backtest_rounds traded
+       WHERE traded.arena_backtest_id = arena_backtests.id AND jsonb_array_length(traded.trades) > 0
+       ORDER BY traded.position DESC LIMIT 1) AS last_trade
+    SQL
 
     belongs_to :user, optional: true # an example has none
     has_many :rounds, -> { order(:position) }, class_name: "Arena::BacktestRound", foreign_key: :arena_backtest_id,
@@ -25,6 +30,8 @@ module Arena
     scope :examples, -> { status_succeeded.where.not(example_key: nil).where(example_symbol: nil) }
     scope :asset_examples, -> { status_succeeded.where.not(example_symbol: nil) }
     scope :without_series, -> { select(column_names - SERIES) }
+    # Read with the row: a renewal between two queries would pair the old result with the new trade.
+    scope :with_last_trade, -> { select(LAST_TRADE_SQL) }
     scope :created_since, ->(time) { where(created_at: time..) }
 
     validates :user, presence: true, unless: :example_key?

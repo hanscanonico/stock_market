@@ -29,6 +29,7 @@ FactoryBot.define do
     # The stored result of a ready-made strategy, belonging to nobody.
     trait :example do
       succeeded
+      transient { sides { {} } } # the day of each trade and its side
       user { nil }
       example_key { "golden_cross" }
       strategy_key { "custom_rules" }
@@ -47,6 +48,14 @@ FactoryBot.define do
       after(:build) do |backtest|
         symbol = backtest.example_symbol
         create(:stock, symbol: symbol, asset_values_count: 2) unless symbol.nil? || Asset.exists?(symbol: symbol)
+      end
+
+      after(:create) do |backtest, context|
+        trades = context.sides.map { |day, side| { "executed_on" => day, "side" => side } }
+        next if trades.empty?
+
+        backtest.rounds.create!(position: 1, started_on: backtest.starts_on, status: "open", starting_cash: 100_000,
+                                fees_paid: 0, trades_count: trades.size, trades: trades)
       end
     end
   end

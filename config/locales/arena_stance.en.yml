@@ -1,0 +1,11 @@
+en:
+  arena:
+    stance:
+      short:
+        held: "holding since %{since}"
+        cash: "in cash since %{since}"
+        untraded: "in cash, no trade yet"
+      sentence:
+        held: "At the close of %{on}, this strategy was invested, after buying on %{since}."
+        cash: "At the close of %{on}, this strategy was in cash, after selling on %{since}."
+        untraded: "At the close of %{on}, this strategy was in cash and had not traded yet."

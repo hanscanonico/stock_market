@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # Queues each example that is missing, a week old or whose rules changed.
+  # Queues each example that is missing, outdated or whose rules changed.
   class ExampleBacktestsJob < ApplicationJob
     queue_as :maintenance
 

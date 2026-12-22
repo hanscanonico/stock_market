@@ -3,13 +3,13 @@
 module Assets
   # The ready-made strategies tested on one asset, ranked with simply holding it.
   class StrategyTests
-    Row = Data.define(:name, :example, :value, :drop)
+    Row = Data.define(:name, :example, :value, :drop, :stance)
 
     # Nil unless it is one of the few assets we test them on, with results to compare.
     def self.for(asset)
       return unless Arena::Example::ASSETS.include?(asset.symbol)
 
-      runs = Arena::Backtest.asset_examples.without_series
+      runs = Arena::Backtest.asset_examples.without_series.with_last_trade
                             .where(example_symbol: asset.symbol, example_key: Arena::RuleTemplate.all.map(&:key))
       comparable = same_days(runs.select(&:benchmark_value))
       new(comparable) if comparable.many?
@@ -34,6 +34,11 @@ module Assets
       I18n.t("assets.show.strategy_tests.tally", count: @runs.count(&:beat_holding?), total: @runs.size)
     end
 
+    def holding_tally
+      held = rows.count { |row| row.stance&.held }
+      I18n.t("assets.show.strategy_tests.holding_tally", count: held, total: @runs.size)
+    end
+
     def rows
       [holding, *@runs.map { |run| row(run) }].sort_by { |row| -row.value }
     end
@@ -45,11 +50,12 @@ module Assets
     def holding
       run = @runs.first
       Row.new(name: I18n.t("arena.examples.single.holding"), example: nil, value: run.benchmark_value,
-              drop: run.benchmark_max_drawdown_pct)
+              drop: run.benchmark_max_drawdown_pct, stance: nil)
     end
 
     def row(run)
-      Row.new(name: run.example.template.name, example: run.example, value: run.final_value, drop: run.max_drawdown_pct)
+      Row.new(name: run.example.template.name, example: run.example, value: run.final_value, drop: run.max_drawdown_pct,
+              stance: Arena::Stance.after(run.last_trade))
     end
   end
 end

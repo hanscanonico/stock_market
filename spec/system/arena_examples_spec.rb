@@ -26,6 +26,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_css("h1", text: "Golden cross: the strategy, tested")
     expect(page).to have_text("$100,000 became $112,000: $7,000 more than holding SPY, which became $105,000.")
     expect(page).to have_text("Buys when SMA (50) is above SMA (200)")
+    expect(page).to have_no_text("At the close of")
     expect(page).to have_link("Breakout: the strategy, tested")
       .and have_link(Article.find("golden-cross-death-cross").headline)
     expect(page).to have_no_link("Crypto trend: the strategy, tested")
