@@ -305,6 +305,7 @@ mfi:
   - 14
   - 21
   default_period: 9
+  warmup_extra: 1
   palette:
     9: rgb(239, 68, 68)
     14: rgb(14, 165, 233)
@@ -407,6 +408,7 @@ aroon:
   - 25
   - 50
   default_period: 14
+  warmup_extra: 1
   palette:
     14: rgb(239, 68, 68)
     25: rgb(14, 165, 233)
@@ -537,6 +539,7 @@ roc:
   - 14
   - 25
   default_period: 9
+  warmup_extra: 1
   palette:
     9: rgb(239, 68, 68)
     14: rgb(14, 165, 233)
@@ -962,6 +965,7 @@ chande_momentum_oscillator:
   - 14
   - 20
   default_period: 9
+  warmup_extra: 1
   palette:
     9: rgb(250, 204, 21)
     14: rgb(234, 179, 8)
