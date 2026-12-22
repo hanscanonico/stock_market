@@ -8,6 +8,7 @@ class ApplicationController < ActionController::Base
 
   allow_browser versions: :modern
 
+  prepend_before_action :refuse_null_bytes
   before_action :redirect_www
   before_action :set_sentry_user
   around_action :switch_locale
@@ -17,6 +18,22 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  # PostgreSQL text can't hold a null byte: a query given one raises, and only scanners send them.
+  def refuse_null_bytes
+    raise ActiveRecord::RecordNotFound, "Null byte in the address" if null_byte?(request.path_parameters)
+    return unless null_byte?(request.query_parameters) || null_byte?(request.request_parameters)
+
+    raise ActionController::BadRequest, "Null byte in the parameters"
+  end
+
+  def null_byte?(value)
+    case value
+    when String then value.include?("\0")
+    when Array then value.any? { |item| null_byte?(item) }
+    when Hash then null_byte?(value.to_a)
+    end
+  end
 
   # client_limit makes Pagy write items= into every pager link, and robots.txt blocks items=.
   def pagy(*, **options)

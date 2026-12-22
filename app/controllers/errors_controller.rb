@@ -4,6 +4,8 @@
 class ErrorsController < ApplicationController
   # It would send www visitors to "/404", and browsers would remember it.
   skip_before_action :redirect_www
+  # The request that failed is still the current one here, null byte included.
+  skip_before_action :refuse_null_bytes
 
   def not_found
     @page = Errors::NotFoundPage.build(path: requested_path)
