@@ -58,14 +58,20 @@ module Investments
 
       start = @start_date.to_date
       months = monthly? ? 1 : 12
-      yield start
-      (1..).each do |period|
+      (periods_before_prices(start, months)..).each do |period|
         # From the start, not the previous date, so a day a short month clamped comes back.
         date = start >> (period * months)
-        break if date >= @end_date
+        break if date >= @end_date && period.positive?
 
         yield date
       end
+    end
+
+    # A start centuries before the first price would otherwise try every month in between.
+    def periods_before_prices(start, months)
+      first_bar = asset_values_sorted.first&.date || start
+      months_between = ((first_bar.year - start.year) * 12) + first_bar.month - start.month
+      [months_between / months, 0].max
     end
 
     def investment_count
