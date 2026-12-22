@@ -49,11 +49,7 @@ module Articles
 
     def cross(bars, session, golden:)
       date, close = bars[session]
-      changes = HORIZONS.map do |sessions|
-        _, later = bars[session + sessions]
-        change_percent(close, later) if later
-      end
-      Cross.new(date: date, golden: golden, close: close, changes: changes)
+      Cross.new(date: date, golden: golden, close: close, changes: changes_after(bars, session, HORIZONS))
     end
   end
 end

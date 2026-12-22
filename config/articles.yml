@@ -189,7 +189,7 @@ rsi-indicator:
   category: technical_analysis
   slugs: { en: rsi-indicator, fr: indicateur-rsi }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-22
   related: [stochastic-oscillator, macd-indicator, stock-screener-guide, stock-alerts-technical-indicators]
   instruments: [AAPL, NVDA, TSLA, "^GSPC", BTC-USD]
 

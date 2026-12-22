@@ -128,6 +128,20 @@ fr:
         last_cross: "Dernier croisement"
         gap: "MM50 par rapport à la MM200"
         caption_html: "Clôtures quotidiennes jusqu'au %{date}."
+      rsi_states:
+        table: "RSI de chaque marché à la dernière clôture"
+        market: "Marché"
+        value: "RSI (14)"
+        last_extreme: "Dernier jour au-delà de 30 ou 70"
+        oversold: "Sous 30"
+        overbought: "Au-dessus de 70"
+        caption_html: "RSI sur 14 séances, à la dernière clôture de chaque marché : le %{date} au plus tard."
+      rsi_signals:
+        table: "%{name} : premières clôtures avec un RSI sous 30"
+        date: "Passage sous 30"
+        at: "à %{close}"
+        after: "% après %{sessions} séances"
+        caption_html: "%{name} : jours depuis %{year} où le RSI(14) a clôturé sous 30 après une clôture à 30 ou plus, d'après les clôtures quotidiennes jusqu'au %{date}. Les variations vont de cette clôture à la clôture %{horizons} séances plus tard, sans les dividendes. Un tiret signale un jour qui n'est pas encore arrivé."
       yield_levels:
         summary_html: "Le %{date}, le taux à 10 ans américain a clôturé à %{level}. Après les jours passés à ce niveau (%{band}), le S&amp;P 500 était plus haut un an plus tard dans %{share} des cas, avec une variation médiane de %{median}. Après un jour quelconque depuis %{from} : %{all_share} et %{all_median}."
         table: "Le S&P 500 un an plus tard, selon le niveau du taux à 10 ans américain"
@@ -244,7 +258,7 @@ fr:
       rsi-indicator:
         title: "Indicateur RSI : mode d'emploi complet"
         headline: "L'indicateur RSI expliqué : comment utiliser le Relative Strength Index"
-        description: "Calcul du RSI, sens réel du surachat et de la survente, divergences, meilleurs réglages, et comment filtrer des actifs ou créer des alertes sur le RSI."
+        description: "Calcul du RSI, sens du surachat et de la survente, RSI du CAC 40 et du S&P 500 aujourd'hui, et la suite de chaque passage sous 30 depuis 2018."
       macd-indicator:
         title: "Indicateur MACD : signaux et réglages"
         headline: "L'indicateur MACD expliqué : croisements, histogramme et divergences"

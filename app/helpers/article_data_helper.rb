@@ -56,6 +56,16 @@ module ArticleDataHelper
 
   def article_cross_label(cross) = t("articles.data.average_crosses.#{cross.golden ? 'golden' : 'death'}")
 
+  def article_rsi_states(*symbols)
+    states = symbols.filter_map { |symbol| Articles::RsiSignalsService.call(symbol: symbol) }
+    article_data_block("rsi_states", states.presence)
+  end
+
+  def article_rsi_signals(symbol, since:)
+    result = Articles::RsiSignalsService.call(symbol: symbol)
+    article_data_block("rsi_signals", (result if result&.since(since).present?), year: since)
+  end
+
   def article_vix_years = article_data_block("vix_years", Articles::VixYearsService.call)
 
   def article_yield_levels = article_data_block("yield_levels", Articles::YieldLevelsService.call)
