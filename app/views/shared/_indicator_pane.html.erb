@@ -2,6 +2,9 @@
      data-controller="paned-indicator-chart"
      data-paned-indicator-chart-kind-value="<%= config.kind %>"
      data-paned-indicator-chart-settings-value="<%= config.pane.to_json %>"
+     <% if local_assigns[:symbol] && user_signed_in? %>
+     data-action="dragover->pane-sort#dragover drop->pane-sort#drop"
+     <% end %>
      data-pane-kind="<%= config.kind %>">
   <% if local_assigns[:symbol] %>
     <div class="pane-chrome">
@@ -18,9 +21,7 @@
           <span class="pane-drag-handle"
                 draggable="true"
                 aria-label="<%= t("indicator_picker.drag_to_reorder") %>"
-                data-action="dragstart->pane-sort#dragstart dragover->pane-sort#dragover drop->pane-sort#drop dragend->pane-sort#dragend"
-                data-pane-sort-target="handle"
-                data-kind="<%= config.kind %>">⠿</span>
+                data-action="dragstart->pane-sort#dragstart dragend->pane-sort#dragend">⠿</span>
         <% end %>
       </div>
     </div>

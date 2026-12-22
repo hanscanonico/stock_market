@@ -11,6 +11,35 @@ RSpec.describe "Assets" do
       create(:stock_value, asset: asset, date: Date.new(2026, 8, 10), open: 205.0, close: 209.7)
     end
 
+    describe "indicator panes" do
+      def pane_kinds = response.parsed_body.css(".indicator-pane").pluck("data-pane-kind")
+
+      it "draws them in the registry order for a guest" do
+        get "/instruments/EA"
+
+        expect(pane_kinds).to eq(IndicatorConfig::REGISTRY.values.select(&:paned?).map { |config| config.kind.to_s })
+        expect(response.body).not_to include("pane-sort")
+      end
+
+      context "with a saved order" do
+        let(:user) { create(:user, confirmed_at: Time.current) }
+
+        before do
+          user.chart_preferences.create!(asset_id: asset.id, enabled_indicators: [
+            { "kind" => "macd", "position" => 0, "params" => {} },
+            { "kind" => "rsi", "position" => 1, "params" => {} }
+          ])
+          sign_in user
+        end
+
+        it "draws the saved panes first, in the saved order" do
+          get "/instruments/EA"
+
+          expect(pane_kinds.first(2)).to eq(%w[macd rsi])
+        end
+      end
+    end
+
     it "dates the daily change by its session rather than calling it the past 24 hours" do
       get "/instruments/EA"
 

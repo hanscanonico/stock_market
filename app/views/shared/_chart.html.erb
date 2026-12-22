@@ -1,6 +1,11 @@
 <% chart_url = local_assigns[:chart_url] %>
+<% pane_symbol = local_assigns[:pane_symbol] %>
+<% sortable = pane_symbol && user_signed_in? %>
 <div class="chart-container"
-     data-controller="stock-chart"
+     data-controller="stock-chart<%= " pane-sort" if sortable %>"
+     <% if sortable %>
+     data-pane-sort-reorder-url-value="<%= chart_preference_reorder_instrument_path(pane_symbol) %>"
+     <% end %>
      <% if chart_url %>
      data-stock-chart-url-value="<%= chart_url %>"
      data-stock-chart-error-message-value="<%= t("shared.chart.load_failed") %>"
@@ -31,8 +36,7 @@
       height="400">
     </canvas>
   </div>
-  <% pane_symbol = local_assigns[:pane_symbol] %>
-  <% IndicatorConfig::REGISTRY.values.select(&:paned?).each do |config| %>
+  <% local_assigns.fetch(:pane_configs) { IndicatorConfig::REGISTRY.values.select(&:paned?) }.each do |config| %>
     <%= render "shared/indicator_pane", config: config, symbol: pane_symbol %>
   <% end %>
   <%= local_assigns[:extra_controls] %>

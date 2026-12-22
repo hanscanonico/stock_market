@@ -1,6 +1,4 @@
-<div id="indicator-active-panes" class="indicator-active-panes"
-     data-controller="pane-sort"
-     data-pane-sort-reorder-url-value="<%= chart_preference_reorder_instrument_path(@show.asset.symbol) %>">
+<div id="indicator-active-panes" class="indicator-active-panes">
   <% @active_indicator_entries.each do |entry| %>
     <% config = entry[:config] %>
     <% src_params = indicator_src_params(config, entry[:saved_params]) %>

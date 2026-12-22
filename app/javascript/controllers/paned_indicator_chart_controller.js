@@ -13,7 +13,7 @@ export default class extends Controller {
   #resetHandler = null
   #datasetsHandler = null
   #readyHandler = null
-  #awaitingPriceChart = null
+  #datasets = null
 
   connect() {
     this.#zoomHandler = this.#handlePriceChartZoom.bind(this)
@@ -33,7 +33,8 @@ export default class extends Controller {
     window.removeEventListener("price-chart:zoom-reset", this.#resetHandler)
     window.removeEventListener("price-chart:ready", this.#readyHandler)
     document.body.removeEventListener(this.#datasetsEventName, this.#datasetsHandler)
-    if (this.#chart) {
+    // Still connected means a pane or block drag moved it: keep its chart; price-chart:ready redraws it.
+    if (this.#chart && !this.element.isConnected) {
       this.#chart.destroy()
       this.#chart = null
     }
@@ -58,35 +59,29 @@ export default class extends Controller {
     const request = ++this.#latestRequest
 
     if (datasets.length === 0) {
-      this.#awaitingPriceChart = null
+      this.#datasets = null
       this.element.hidden = true
       return
     }
     if (!(await this.#chartJsLoad)) return
     if (!this.element.isConnected) return
     if (request !== this.#latestRequest) return
-    if (!this.#stockChart()) {
-      this.#awaitingPriceChart = datasets
-      return
-    }
 
-    this.#awaitingPriceChart = null
-    this.#replaceDatasets(datasets)
+    this.#datasets = datasets
+    if (this.#stockChart()) this.#draw()
   }
 
-  // The pane borrows the price chart's labels, so it waits for that chart's data to arrive.
+  // The pane borrows the price chart's labels and x range, so it redraws against every new price chart.
   #handlePriceChartReady() {
-    if (!this.#awaitingPriceChart || !this.#stockChart()) return
-    const datasets = this.#awaitingPriceChart
-    this.#awaitingPriceChart = null
-    this.#replaceDatasets(datasets)
+    if (this.#datasets && this.#stockChart()) this.#draw()
   }
 
   // Synchronous from here: indicator_controller dispatches twice on load, and an
   // await before the `!this.#chart` check would let both build on one canvas.
-  #replaceDatasets(datasets) {
-    const labels = this.#getLabels()
-    const allDatasets = [...this.#referenceDatasets(labels.length), ...datasets]
+  #draw() {
+    const stock = this.#stockChart()
+    const labels = stock.data.labels
+    const allDatasets = [...this.#referenceDatasets(labels.length), ...this.#datasets]
 
     if (!this.#chart) {
       this.#createChart(labels, allDatasets)
@@ -95,6 +90,7 @@ export default class extends Controller {
       this.#chart.data.datasets = allDatasets
       this.#chart.update()
     }
+    this.#zoomTo(stock.scales.x)
 
     this.element.hidden = false
   }
@@ -103,10 +99,6 @@ export default class extends Controller {
     const el = document.querySelector("[data-controller~='stock-chart']")
     if (!el) return null
     return this.application.getControllerForElementAndIdentifier(el, "stock-chart")?.chart || null
-  }
-
-  #getLabels() {
-    return this.#stockChart()?.data?.labels || []
   }
 
   #createChart(labels, datasets) {
@@ -201,10 +193,12 @@ export default class extends Controller {
     }))
   }
 
-  #handlePriceChartZoom({ detail: { min, max } }) {
-    if (this.#chart?.zoomScale) {
-      this.#chart.zoomScale("x", { min, max }, "none")
-    }
+  #handlePriceChartZoom({ detail }) {
+    this.#zoomTo(detail)
+  }
+
+  #zoomTo({ min, max }) {
+    this.#chart?.zoomScale?.("x", { min, max }, "none")
   }
 
   #handlePriceChartZoomReset() {
