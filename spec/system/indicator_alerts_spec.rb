@@ -11,13 +11,6 @@ RSpec.describe "Indicator Alerts", :js do
     accept_cookie_consent
   end
 
-  # Turbo scrolls a rendered response to the top, smoothly (html scroll-behavior), so a click mid-scroll misses.
-  def wait_for_scroll_to_top
-    page.document.synchronize do
-      raise Capybara::ExpectationNotMet, "page still scrolling" if page.evaluate_script("window.scrollY").positive?
-    end
-  end
-
   describe "creating a single-metric alert (EMA)" do
     it "redirects to the index and shows the new alert" do
       visit new_indicator_alert_path(asset_id: stock.id)
@@ -73,7 +66,6 @@ RSpec.describe "Indicator Alerts", :js do
 
       expect(page).to have_css(".alert-error", text: missing_operand)
       expect(page).to have_css(".ts-control", text: "AAPL")
-      wait_for_scroll_to_top
 
       select I18n.t("alerts.form.select_comparator"), from: "indicator_alert[comparator]"
       fill_in "indicator_alert[threshold]", with: "100.5"
@@ -84,7 +76,6 @@ RSpec.describe "Indicator Alerts", :js do
       expect(page).to have_css(".ts-control", text: "AAPL")
       expect(page).to have_select("indicator_alert[period]", selected: "50")
       expect(page).to have_field("indicator_alert[threshold]", with: "100.5")
-      wait_for_scroll_to_top
 
       click_button I18n.t("categories.stock")
       expect(page).to have_css(".category-pill-active", text: I18n.t("categories.stock"))
@@ -176,7 +167,6 @@ RSpec.describe "Indicator Alerts", :js do
         click_button I18n.t("alerts.form.save")
 
         expect(page).to have_css(".alert-error")
-        wait_for_scroll_to_top
         expect(page).to have_checked_field(I18n.t("alerts.form.another_series"))
         expect(page).to have_select("indicator_alert[compare_kind]", selected: adx)
         expect(page).to have_select("indicator_alert[compare_period]", selected: "21")
@@ -196,7 +186,6 @@ RSpec.describe "Indicator Alerts", :js do
         click_button I18n.t("alerts.form.save")
 
         expect(page).to have_css(".alert-error")
-        wait_for_scroll_to_top
         expect(page).to have_checked_field(I18n.t("alerts.form.another_series"))
         expect(page).to have_select("indicator_alert[compare_kind]", selected: I18n.t("alerts.form.select_indicator"))
       end
@@ -234,7 +223,6 @@ RSpec.describe "Indicator Alerts", :js do
       page.execute_script("document.querySelector('.alert-error')?.remove()")
       click_button I18n.t("alerts.form.save")
       expect(page).to have_css(".alert-error", text: missing_operand)
-      wait_for_scroll_to_top
     end
 
     context "with a fixed value typed, then another series chosen without an indicator" do
