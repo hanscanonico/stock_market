@@ -19,6 +19,17 @@ RSpec.describe Arena::ExampleBacktestsJob do
     expect(queued.pluck("queue_name")).to all(eq("backtests"))
   end
 
+  it "renews a single asset's test once a newer close is stored" do
+    create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY", finished_at: 8.days.ago)
+    spy = Asset.find_by!(symbol: "SPY")
+    allow(Arena::Example).to receive(:all).and_return([Arena::Example.find("breakout", "SPY")])
+    spy.asset_values.where("date > ?", Date.new(2025, 4, 30)).delete_all
+    expect { described_class.perform_now }.not_to have_enqueued_job(Arena::ExampleBacktestJob)
+
+    create(:stock_value, asset: spy, date: Date.new(2025, 5, 1))
+    expect { described_class.perform_now }.to have_enqueued_job(Arena::ExampleBacktestJob).with("breakout", "SPY")
+  end
+
   it "shares the users' limit of one replay at a time" do
     user_run = Arena::BacktestJob.new(create(:arena_backtest))
 

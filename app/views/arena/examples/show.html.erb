@@ -10,6 +10,9 @@
     <p class="text-muted">
       <%= t("arena.backtests.show.window", from: arena_date(result.starts_on), to: arena_date(result.ends_on)) %>
     </p>
+    <% if @page.stance %>
+      <p><%= arena_stance_sentence(@page.stance, on: result.data_through) %></p>
+    <% end %>
     <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
   </header>
 

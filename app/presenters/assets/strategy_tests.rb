@@ -3,7 +3,7 @@
 module Assets
   # The ready-made strategies tested on one asset, ranked with simply holding it.
   class StrategyTests
-    Row = Data.define(:name, :example, :value, :drop)
+    Row = Data.define(:name, :example, :value, :drop, :stance)
 
     # Nil unless it is one of the few assets we test them on, with results to compare.
     def self.for(asset)
@@ -34,6 +34,10 @@ module Assets
       I18n.t("assets.show.strategy_tests.tally", count: @runs.count(&:beat_holding?), total: @runs.size)
     end
 
+    def holding_tally
+      I18n.t("assets.show.strategy_tests.holding_tally", count: stances.values.count(&:held), total: @runs.size)
+    end
+
     def rows
       [holding, *@runs.map { |run| row(run) }].sort_by { |row| -row.value }
     end
@@ -45,11 +49,14 @@ module Assets
     def holding
       run = @runs.first
       Row.new(name: I18n.t("arena.examples.single.holding"), example: nil, value: run.benchmark_value,
-              drop: run.benchmark_max_drawdown_pct)
+              drop: run.benchmark_max_drawdown_pct, stance: nil)
     end
 
     def row(run)
-      Row.new(name: run.example.template.name, example: run.example, value: run.final_value, drop: run.max_drawdown_pct)
+      Row.new(name: run.example.template.name, example: run.example, value: run.final_value, drop: run.max_drawdown_pct,
+              stance: stances[run.id])
     end
+
+    def stances = @stances ||= Arena::Stance.of(@runs)
   end
 end

@@ -19,10 +19,27 @@ module ArenaExamplesHelper
     link_to value, path, class: shown, aria: { label: label }
   end
 
+  def arena_stance(stance)
+    t(arena_stance_key(stance), scope: "arena.stance.short", since: stance.since && arena_date(stance.since))
+  end
+
+  def arena_stance_sentence(stance, on:)
+    t(arena_stance_key(stance), scope: "arena.stance.sentence", on: arena_date(on),
+                                since: stance.since && arena_date(stance.since))
+  end
+
   # A run's own page: the public one for an example.
   def arena_run_path(backtest)
     return arena_example_path(**backtest.example.path_params) if backtest.example
 
     arena_backtest_path(backtest, anchor: "rounds")
+  end
+
+  private
+
+  def arena_stance_key(stance)
+    return :untraded unless stance.since
+
+    stance.held ? :held : :cash
   end
 end
