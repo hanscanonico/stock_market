@@ -728,6 +728,8 @@ fr:
       subtitle: "Définissez une condition, par exemple le RSI qui passe sous 30. Nous la vérifions après chaque clôture du marché et vous envoyons un e-mail dès qu'elle est remplie. Le screener trouve les actions qui la remplissent déjà."
       cta: "Créer un compte gratuit"
       no_account: "Sans inscription"
+      claude: "Avec de l'argent fictif, ses modèles ont battu l'indice %{beaten} fois sur %{finished}."
+      claude_waiting: "Ses modèles placent de l'argent fictif chaque jour. Leurs premières manches sont encore en cours."
       leaderboard: "Testez vos règles de trading sur dix ans de prix, puis faites-les tourner au jour le jour avec de l'argent fictif."
       simulation: "Voyez ce qu'un investissement régulier aurait rapporté."
       movers: "Les plus fortes hausses et baisses du jour à Wall Street, et les nouveaux plus hauts sur 52 semaines."

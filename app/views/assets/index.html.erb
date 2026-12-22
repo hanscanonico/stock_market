@@ -10,7 +10,7 @@
 
 <%= render "shared/masthead", market: t("homepage.market_status", default: nil) %>
 
-<%= render "home_hero" if @show_home_hero %>
+<%= render "home_hero", claude: @claude if @show_home_hero %>
 
 <div id="assets-table-anchor" class="asset-dashboard container">
   <%= turbo_frame_tag "assets_content", data: {
