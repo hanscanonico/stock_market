@@ -5,8 +5,8 @@ require "rails_helper"
 RSpec.describe Screeners::IndexPage do
   let(:pro_ability) { Ability.new(create(:user, :pro)) }
 
-  def build_page(ability: pro_ability, **params)
-    described_class.build(params: ActionController::Parameters.new(params), ability: ability)
+  def build_page(ability: pro_ability, user: nil, **params)
+    described_class.build(params: ActionController::Parameters.new(params), ability: ability, user: user)
   end
 
   describe "#submitted?" do
@@ -47,6 +47,7 @@ RSpec.describe Screeners::IndexPage do
     it "defaults to all and rejects unknown categories" do
       expect(build_page.selected_category).to eq("all")
       expect(build_page(category: "stock").selected_category).to eq("stock")
+      expect(build_page(category: "watchlist").selected_category).to eq("watchlist")
       expect(build_page(category: "bogus").selected_category).to eq("all")
     end
   end
@@ -93,6 +94,47 @@ RSpec.describe Screeners::IndexPage do
                         comparator: "crosses_above", threshold: "70", sort: "current_price")
 
       expect(page.matches.pluck(:asset)).to eq([zeta, apple])
+    end
+  end
+
+  describe "#matches in a watchlist" do
+    let(:criteria) { { indicator_kind: "rsi", period: "14", output: "value", comparator: "is_above", threshold: "1" } }
+    let(:apple) { rising_stock("AAPL") }
+    let(:coke) { rising_stock("KO") }
+    let(:owner) { create(:user) }
+    let(:someone_else) { create(:user) }
+
+    # The test store keeps nothing, which would hide a list served to the wrong user.
+    before { allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new) }
+
+    def rising_stock(symbol)
+      create(:stock, symbol: symbol).tap do |stock|
+        seed_asset_values(stock, Array.new(20) { |i| (20 - i).days.ago.to_date }) { |_date, i| { close: 100.0 + i } }
+      end
+    end
+
+    def symbols(user, category: "watchlist")
+      build_page(user: user, category: category, **criteria).matches.map { |match| match[:asset].symbol }
+    end
+
+    it "never serves one user's list to another", :aggregate_failures do
+      create(:watchlist_item, user: owner, asset: apple)
+      create(:watchlist_item, user: someone_else, asset: coke)
+
+      expect(symbols(owner)).to eq(["AAPL"])
+      expect(symbols(someone_else)).to eq(["KO"])
+      expect(symbols(owner, category: "stock")).to eq(%w[AAPL KO])
+    end
+
+    it "follows the list as it changes, without waiting for the cache", :aggregate_failures do
+      item = create(:watchlist_item, user: owner, asset: apple)
+      expect(symbols(owner)).to eq(["AAPL"])
+
+      create(:watchlist_item, user: owner, asset: coke)
+      expect(symbols(owner)).to eq(%w[AAPL KO])
+
+      item.destroy!
+      expect(symbols(owner)).to eq(["KO"])
     end
   end
 

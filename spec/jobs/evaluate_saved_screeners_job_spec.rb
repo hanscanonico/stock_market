@@ -102,6 +102,30 @@ RSpec.describe EvaluateSavedScreenersJob do
     end
   end
 
+  describe "screens of a watchlist" do
+    it "emails each owner about their own assets only", :aggregate_failures do
+      other_asset = create(:stock)
+      [asset, other_asset].each { |stock| create_values(stock) }
+      mine, theirs = [asset, other_asset].map do |stock|
+        matching_screener(user: create(:user, :pro), category: "watchlist").tap do |screener|
+          create(:watchlist_item, user: screener.user, asset: stock)
+        end
+      end
+
+      expect { described_class.perform_now }.to have_enqueued_mail(SavedScreenerMailer, :new_matches).exactly(:twice)
+      expect(mine.matches.map(&:asset)).to eq([asset])
+      expect(theirs.matches.map(&:asset)).to eq([other_asset])
+    end
+
+    it "stamps the run and sends nothing for an empty list", :aggregate_failures do
+      create_values(asset)
+      screener = matching_screener(category: "watchlist")
+
+      expect { described_class.perform_now }.not_to have_enqueued_mail(SavedScreenerMailer, :new_matches)
+      expect(screener.reload).to have_attributes(last_match_count: 0, last_run_at: be_present)
+    end
+  end
+
   describe "a screen its owner deletes during the run" do
     it "costs nobody else their email, and is reported once", :aggregate_failures do
       create_values(asset)

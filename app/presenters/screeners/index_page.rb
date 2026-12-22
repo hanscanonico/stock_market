@@ -44,12 +44,15 @@ module Screeners
     end
 
     def categories
-      Asset::CATEGORIES
+      AssetScope::CHOICES
     end
 
     def selected_category
-      cat = @params[:category].presence || "all"
-      Asset::CATEGORIES.include?(cat) ? cat : "all"
+      AssetScope::CHOICES.include?(@params[:category]) ? @params[:category] : "all"
+    end
+
+    def empty_watchlist?
+      selected_category == AssetScope::WATCHLIST && watchlist_items.none?
     end
 
     def sort
@@ -65,7 +68,7 @@ module Screeners
     end
 
     def scan_fingerprint
-      @scan_fingerprint ||= Screeners::Fingerprint.for(condition: criteria, category: selected_category)
+      @scan_fingerprint ||= Fingerprint.for(condition: criteria, category: selected_category, user: @user)
     end
 
     private
@@ -83,13 +86,18 @@ module Screeners
     def cached_raw_matches
       Rails.cache.fetch(scan_cache_key, expires_in: 5.minutes) do
         Indicators::ScreenerScanService.call(criteria: criteria,
-                                             asset_scope: Screeners::AssetScope.for(selected_category))
+                                             asset_scope: AssetScope.for(selected_category, user: @user))
       end
     end
 
     def scan_cache_key
-      "screener/scan/#{scan_fingerprint}"
+      key = "screener/scan/#{scan_fingerprint}"
+      return key unless selected_category == AssetScope::WATCHLIST
+
+      "#{key}/#{watchlist_items.cache_key_with_version}"
     end
+
+    def watchlist_items = WatchlistItem.where(user: @user)
 
     def sort_matches(raw)
       case sort

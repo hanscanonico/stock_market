@@ -136,6 +136,7 @@ fr:
     empty: "Votre liste est vide. Parcourez les actifs pour en ajouter."
     add: "Ajouter aux favoris"
     remove: "Retirer des favoris"
+    scan: "Scanner mes favoris"
 
 
   subscriptions:
@@ -202,6 +203,7 @@ fr:
     interest_rate: "Taux"
     etf: "ETFs"
     all: "Tous"
+    watchlist: "Mes favoris"
 
   assets:
     index:
@@ -1214,7 +1216,7 @@ fr:
       one: "%{count} scan gratuit restant aujourd'hui"
       other: "%{count} scans gratuits restants aujourd'hui"
     form:
-      category: "Catégorie"
+      assets: "Actifs"
       sort: "Trier par"
       sort_options:
         symbol: "Symbole"

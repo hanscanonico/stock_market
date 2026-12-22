@@ -29,8 +29,7 @@ class EvaluateSavedScreenersJob < ApplicationJob
 
   # A screen that can't be read stays unstamped, its matches kept, so the next run tries it again.
   def scan(screeners)
-    Indicators::ScreenerScanService.call(criteria: screeners.first,
-                                         asset_scope: Screeners::AssetScope.for(screeners.first.category))
+    Indicators::ScreenerScanService.call(criteria: screeners.first, asset_scope: screeners.first.asset_scope)
   rescue Indicators::ScreenerScanService::UnreadableCriteriaError => e
     ids = screeners.map(&:id)
     Rails.logger.error("EvaluateSavedScreenersJob: SavedScreener #{ids.join(', ')} failed: #{e.message}")

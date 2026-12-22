@@ -20,9 +20,8 @@
              } %>
 
   <div class="mb-4">
-    <%= f.label :category, t("screener.form.category"), class: "form-label" %>
+    <%= f.label :category, t("screener.form.assets"), class: "form-label" %>
     <%= f.select :category,
-                 [[t("categories.all").to_s, "all"]] +
                  screener.categories.map { |c| [category_display_name(c), c] },
                  { selected: screener.selected_category },
                  class: "form-select" %>

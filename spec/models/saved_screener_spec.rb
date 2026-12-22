@@ -125,5 +125,14 @@ RSpec.describe SavedScreener do
         expect(stock.scan_fingerprint).not_to eq(all.scan_fingerprint)
       end
     end
+
+    it "is shared across users for a category, never for a watchlist", :aggregate_failures do
+      stocks, watchlists = %w[stock watchlist].map do |category|
+        Array.new(2) { create(:saved_screener, user: create(:user), category: category).scan_fingerprint }
+      end
+
+      expect(stocks.uniq.size).to eq(1)
+      expect(watchlists.uniq.size).to eq(2)
+    end
   end
 end

@@ -98,6 +98,7 @@ en:
     empty: "Your watchlist is empty. Browse assets to add some."
     add: "Add to watchlist"
     remove: "Remove from watchlist"
+    scan: "Scan my watchlist"
 
   subscriptions:
     already_pro: "You are already subscribed to Pro."
@@ -163,6 +164,7 @@ en:
     interest_rate: "Rates"
     etf: "ETFs"
     all: "All"
+    watchlist: "My watchlist"
 
   assets:
     index:
@@ -1034,7 +1036,7 @@ en:
       one: "%{count} free scan left today"
       other: "%{count} free scans left today"
     form:
-      category: "Category"
+      assets: "Assets"
       sort: "Sort by"
       sort_options:
         symbol: "Symbol"

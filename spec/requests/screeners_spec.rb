@@ -167,6 +167,29 @@ RSpec.describe "Screeners" do
     end
   end
 
+  describe "GET /screeners for an empty watchlist" do
+    before { sign_in free_user }
+
+    it "says the list is empty and uses no scan", :aggregate_failures do
+      expect do
+        get screeners_path, params: { indicator_kind: "rsi", period: 14, output: "value",
+                                      comparator: "is_above", threshold: "1", category: "watchlist" }
+      end.not_to change(ScreenerUsage, :count)
+
+      expect(response.body).to include(I18n.t("watchlist.empty"))
+      expect(response.body).not_to include(I18n.t("screener.results.empty"), I18n.t("saved_screeners.form.save"))
+    end
+
+    it "still offers to rename or delete the saved screen that was run", :aggregate_failures do
+      saved = create(:saved_screener, user: free_user, name: "My dips", category: "watchlist")
+
+      get screeners_path, params: { indicator_kind: "rsi", period: 14, output: "value", comparator: "is_below",
+                                    threshold: "30", category: "watchlist", saved_screener_id: saved.id }
+
+      expect(response.body).to include(I18n.t("watchlist.empty"), %(value="My dips"), I18n.t("saved_screeners.form.rename"))
+    end
+  end
+
   describe "GET /screeners with odd input" do
     let(:scan_params) do
       { indicator_kind: "rsi", period: 14, output: "value", comparator: "is_above", threshold: "1" }

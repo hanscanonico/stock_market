@@ -35,7 +35,7 @@
 }
 
 .asset-dashboard {
-  padding: var(--space-5) 0;
+  padding-block: var(--space-5);
   font-family: var(--font-sans);
 }
 
@@ -48,6 +48,19 @@
   letter-spacing: var(--letter-spacing-display);
   line-height: 1.05;
   text-align: left;
+}
+
+.asset-dashboard-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.asset-dashboard-head h1 {
+  margin-bottom: 0;
 }
 
 .category-pills {
