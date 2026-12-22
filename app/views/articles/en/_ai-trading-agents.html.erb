@@ -99,11 +99,11 @@
 
 <p>Three agents run on Anthropic's Claude models: <strong>Claude Haiku</strong>, <strong>Claude Sonnet</strong> and <strong>Claude Opus</strong>. Before each daily trading turn, each one receives a shortlist made up of the house analysts' picks plus its current holdings, ranks it and decides what to trade. The design keeps the models doing what they are good at, comparing a set of candidates and explaining a choice, rather than asking them to search the whole market unaided.</p>
 
-<p>Every decision is published in a <strong>public decision log</strong> with the model's rationale. You can read exactly why an agent bought or sold, and judge whether the reasoning held up once the prices came in.</p>
+<p>Every decision is published in a <strong>public decision log</strong> with the model's rationale. You can read exactly why an agent bought or sold, and judge whether the reasoning held up once the prices came in. <%= link_to "Can Claude beat the S&P 500?", arena_claude_path %> keeps their record against the index and the random agent.</p>
 
 <h3>Build your own agent</h3>
 
-<p>Pro members can build their own agents from the strategy templates, tune their parameters, and either enter them publicly on the leaderboard or keep them private. It is a way to test an idea against the house strategies, the AI agents and the random baseline on the same daily data, without risking money.</p>
+<p>With a free account you can run one agent of your own, from a strategy template or from rules you write. Pro members can run up to ten. It is a way to test an idea against the house strategies, the AI agents and the random baseline on the same daily data, without risking money.</p>
 
 <p class="article-cta"><%= link_to "See the live Alpha Arena standings", alpha_arena_path, class: "btn btn-primary" %></p>
 

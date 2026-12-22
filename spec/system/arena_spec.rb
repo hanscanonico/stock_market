@@ -346,6 +346,20 @@ RSpec.describe "Alpha Arena" do
       expect(page).to have_css("#transactions tbody tr", count: 1)
     end
 
+    it "leads to each model's newest decision from the page on their record" do
+      create(:arena_decision, agent: agent, as_of: Date.current - 1, rationale: "Older call.")
+      create(:arena_decision, agent: agent, as_of: Date.current, rationale: "Chasing semiconductor strength.",
+                              picks: [{ "symbol" => "NVDA", "asset_id" => stock.id, "reason" => "Leads its peers." }])
+
+      visit alpha_arena_path
+      within("footer") { click_link I18n.t("arena.claude.nav") }
+
+      expect(page).to have_css("h1", text: I18n.t("arena.claude.headline"))
+      expect(page).to have_text("Chasing semiconductor strength.").and have_no_text("Older call.")
+      click_link "Everything Claude Opus (Week) decided"
+      expect(page).to have_current_path(alpha_arena_agent_path(agent.slug)).and have_text("Older call.")
+    end
+
     it "is absent from a rule-based agent's page" do
       rules = create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", slug: "momentum-week")
 

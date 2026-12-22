@@ -83,6 +83,25 @@ module ArenaHelper
     t("arena.rulebook.buys", rules: arena_rule_list(rulebook.buy, "and"))
   end
 
+  # The page's answer in a few sentences, also its search description.
+  def arena_claude_record(page)
+    return t("arena.claude.waiting") unless page.finished?
+
+    sentences = [t("arena.claude.verdict.#{page.verdict}"),
+                 t("arena.claude.record", date: l(page.since, format: :session), count: page.claude.finished,
+                                          beaten: page.claude.beaten)]
+    if page.baseline&.rounds&.any?
+      sentences << t("arena.claude.baseline", beaten: page.baseline.beaten, finished: page.baseline.finished)
+    end
+    sentences.join(" ")
+  end
+
+  def arena_horizon_links(agents)
+    safe_join(agents.map do |agent|
+      link_to t("arena.horizons.#{agent.horizon}"), alpha_arena_agent_path(agent.slug), class: "nowrap"
+    end, " · ")
+  end
+
   # "Bought WDC · Sold DIS", each with a link.
   def arena_decided_trades(trades_by_side)
     return t("arena.agent.decisions.no_trade") if trades_by_side.empty?

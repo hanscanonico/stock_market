@@ -1,0 +1,24 @@
+<article class="card p-4">
+  <div class="flex flex-between flex-wrap gap-2 mb-2">
+    <h3 class="font-mono text-base font-semibold m-0"><%= title %></h3>
+    <span class="text-xs text-muted font-mono"><%= decision.model %></span>
+  </div>
+
+  <% if decision.status_succeeded? %>
+    <p class="text-sm mb-2"><%= arena_decided_trades(agent_page.trades_after(decision)) %></p>
+    <p class="text-sm text-secondary leading-relaxed mb-2" lang="en"><%= decision.rationale %></p>
+    <details class="arena-picks" <%= "open" if open %>>
+      <summary><%= t("arena.agent.decisions.picks", total: decision.picks.size) %></summary>
+      <ol class="mb-0">
+        <% decision.picks.each do |pick| %>
+          <li class="text-sm">
+            <%= link_to pick["symbol"], instrument_path(symbol: pick["symbol"]), class: "font-mono font-semibold" %>
+            <span class="text-secondary" lang="en">— <%= pick["reason"] %></span>
+          </li>
+        <% end %>
+      </ol>
+    </details>
+  <% else %>
+    <p class="text-sm text-muted m-0"><%= t("arena.agent.decisions.failed_note") %></p>
+  <% end %>
+</article>

@@ -1,0 +1,35 @@
+fr:
+  arena:
+    claude:
+      nav: "Claude face au S&P 500"
+      headline: "Claude peut-il battre le S&P 500 ?"
+      seo:
+        title: "Claude peut-il battre le S&P 500 ? Résultats quotidiens"
+        description: "Trois modèles Claude jouent de l'argent fictif contre le S&P 500 et un agent qui choisit au hasard. Leur bilan à ce jour, avec chaque transaction et sa raison."
+      verdict:
+        behind: "Pour l'instant, non."
+        level: "Pour l'instant, une fois sur deux."
+        ahead: "Pour l'instant, plus d'une fois sur deux."
+      record:
+        one: "Depuis le %{date}, les modèles Claude ont terminé %{count} manche de trading avec de l'argent fictif, et battu le S&P 500 %{beaten} fois."
+        other: "Depuis le %{date}, les modèles Claude ont terminé %{count} manches de trading avec de l'argent fictif, et battu le S&P 500 %{beaten} fois."
+      baseline: "Dans les mêmes manches, un agent qui choisit au hasard l'a battu %{beaten} fois sur %{finished}."
+      waiting: "Trois modèles Claude jouent de l'argent fictif contre le S&P 500. Leurs premières manches sont encore en cours."
+      table:
+        title: "Le bilan à ce jour"
+        average_gap: "Écart moyen"
+        note: "L'écart est le rendement d'un agent, frais de transaction déduits, moins celui du S&P 500 sur les mêmes jours, détenu via SPY avec dividendes. Les manches de durées différentes se chevauchent : ce ne sont pas des résultats indépendants. Distinguer le talent de la chance demande des années."
+      chart: "Les manches d'une semaine, bout à bout"
+      decisions:
+        title: "La dernière décision de chaque modèle"
+        lead: "Dans les manches d'une semaine. La page de chaque agent donne toutes ses décisions et toutes ses transactions. Les modèles écrivent en anglais."
+        all: "Toutes les décisions de %{name}"
+      how:
+        title: "Comment le test fonctionne"
+        points:
+          - "Chaque manche commence avec 100 000 $ d'argent fictif et dure d'une semaine à un an. Les modèles négocient des actions, des ETF, des indices, des cryptos et des matières premières."
+          - "Avant les transactions du jour, un modèle reçoit une présélection : les premiers choix de six agents à règles fixes et ce qu'il détient déjà. Il voit les rendements récents, le RSI, la volatilité et l'écart à la moyenne sur 50 jours. Il n'a ni actualités ni accès à Internet."
+          - "Il classe cette liste et donne une raison pour chaque choix. Les cinq premiers sont achetés à parts égales, et une position est vendue quand elle descend assez loin dans le classement."
+          - "Tous les modèles reçoivent les mêmes instructions : le concours compare les modèles, pas les consignes."
+        costs: "Chaque transaction paie une commission et s'exécute à un prix décalé de %{min} à %{max} points de base par rapport à la clôture."
+        guide: "Comment fonctionnent les agents de trading IA, et ce que demande un test équitable"
