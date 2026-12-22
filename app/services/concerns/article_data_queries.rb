@@ -28,7 +28,8 @@ module ArticleDataQueries
   end
 
   def cached(namespace, assets, *discriminators, &)
-    cache_read("articles/#{namespace}", combined_fingerprint(assets), *discriminators, skip_store_if: NO_RESULT, &)
+    cache_read("articles/#{namespace}", combined_fingerprint(assets), *discriminators,
+               assets.map { |asset| OfficialYearEnds.closes(asset.symbol) }, skip_store_if: NO_RESULT, &)
   end
 
   def series_for(asset)
@@ -44,8 +45,14 @@ module ArticleDataQueries
     [date, close.to_f] if date
   end
 
+  # The source lacks the last session of some years, which OfficialYearEnds has.
   def closes_between(asset, from, to)
-    asset.asset_values.where(date: from..to).order(:date).pluck(:date, :close).map { |date, close| [date, close.to_f] }
+    closes = asset.asset_values.where(date: from..to).order(:date).pluck(:date, :close)
+                  .to_h { |date, close| [date, close.to_f] }
+    return [] if closes.empty?
+
+    official = OfficialYearEnds.closes(asset.symbol).select { |date, _| date.between?(*closes.keys.minmax) }
+    closes.merge(official).sort
   end
 
   def contiguous_segments(closes)

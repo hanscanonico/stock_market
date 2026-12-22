@@ -51,6 +51,29 @@ RSpec.describe Assets::JanuaryBarometerService do
     expect(result.years.first.january.change).to eq(0)
   end
 
+  context "with a last session that the price source lacks" do
+    before { stub_const("OfficialYearEnds::CLOSES", "^TEST" => { Date.new(2020, 12, 31) => 125.0 }) }
+
+    it "measures that year and the next January from the official close", :aggregate_failures do
+      seed(Date.new(2021, 2, 1), without: [Date.new(2020, 12, 31)])
+
+      expect(result.years.first.total).to be_within(0.01).of(25)
+      expect(result.years.last.january.change).to be_within(0.01).of(-20)
+    end
+
+    it "adds no close before the first one we have" do
+      seed(Date.new(2021, 2, 1), without: weekdays(Date.new(2019, 12, 2), Date.new(2020, 12, 31)))
+
+      expect(result(since: 2021)).to be_nil
+    end
+
+    it "adds no close after the newest one we have" do
+      seed(Date.new(2020, 12, 10))
+
+      expect(result).to have_attributes(last_date: Date.new(2020, 12, 10), years: [have_attributes(total: nil)])
+    end
+  end
+
   it "has no result without an asset or without the close of the year before", :aggregate_failures do
     expect(result).to be_nil
     seed(Date.new(2020, 2, 3))

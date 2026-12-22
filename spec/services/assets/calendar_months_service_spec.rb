@@ -36,6 +36,13 @@ RSpec.describe Assets::CalendarMonthsService do
     expect([6, 7, 3].map { |month| result.months[month].all_years.total }).to eq([0, 0, 1])
   end
 
+  it "takes the official close of a last session that the price source lacks" do
+    stub_const("OfficialYearEnds::CLOSES", "^TEST" => { Date.new(2020, 12, 31) => 125.0 })
+    closes(month_ends(Date.new(2019, 12, 1), *([100.0] * 15)).except(Date.new(2020, 12, 31)).merge(Date.new(2020, 12, 30) => 100.0))
+
+    expect([12, 1].map { |month| result.months[month].all_years.average.round(1) }).to eq([25.0, -10.0])
+  end
+
   it "has no result without an asset or without a year of finished months", :aggregate_failures do
     expect(result).to be_nil
     closes(month_ends(Date.new(2020, 1, 1), *([100.0] * 13)))
