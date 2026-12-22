@@ -445,8 +445,6 @@ en:
         at_high: "The last close is the highest."
         at_low: "The last close is the lowest, %{percent} below the high."
         between: "The last close is %{percent} below the high."
-      share: "Share"
-      share_copied: "Copied!"
       test_strategy: "Test a strategy"
       strategy_tests:
         title: "Trading strategies tested on %{asset}"
@@ -514,8 +512,6 @@ en:
       average_price: "Average Purchase Price:"
       final_price: "Final Price:"
       chart_heading: "Investment Growth Chart"
-      share: "Share"
-      share_copied: "Copied!"
       cards:
         total_invested: "Total Invested"
         final_value: "Final Value"
@@ -745,6 +741,9 @@ en:
       description: "Contact VantageLedger support for help with any issue or question."
 
   shared:
+    share_button:
+      label: "Share"
+      copied: "Copied!"
     time_ago: "%{time} ago"
     pagination:
       show_per_page: "Show %{item_name} per page:"
@@ -1025,6 +1024,7 @@ en:
         title: "%{strategy} backtest"
         window: "%{from} to %{to}"
         frictionless: "No fees"
+        shared_note: "A hypothetical backtest on real past prices."
         enter_arena: "Run it live with fake money"
         rerun: "Re-run with today's prices"
         failed: "This backtest failed. Try again, or pick another window."

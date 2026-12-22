@@ -8,13 +8,7 @@
           vs <%= @sim.comparison_asset.processed_name %> (<%= @sim.comparison_asset.symbol %>)
         <% end %>
       </h3>
-      <button type="button"
-              class="btn btn-secondary btn-sm"
-              data-controller="clipboard"
-              data-clipboard-copied-label="<%= t("investment_simulations.results.share_copied") %>"
-              data-action="click->clipboard#copy">
-        <%= t("investment_simulations.results.share") %>
-      </button>
+      <%= render "shared/share_button", style: "btn-secondary" %>
     </div>
     <p class="simulation-period"><%= simulation_period(@sim.result) %></p>
   </div>

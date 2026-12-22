@@ -484,8 +484,6 @@ fr:
         at_high: "La dernière est la plus haute."
         at_low: "La dernière est la plus basse, %{percent} sous le plus haut."
         between: "La dernière est %{percent} sous le plus haut."
-      share: "Partager"
-      share_copied: "Copié !"
       test_strategy: "Tester une stratégie"
       strategy_tests:
         title: "Stratégies de trading testées sur %{asset}"
@@ -554,8 +552,6 @@ fr:
       average_price: "Prix d'achat moyen :"
       final_price: "Prix final :"
       chart_heading: "Graphique de croissance"
-      share: "Partager"
-      share_copied: "Copié !"
       cards:
         total_invested: "Total investi"
         final_value: "Valeur finale"
@@ -789,6 +785,9 @@ fr:
       description: "Contactez le support VantageLedger pour toute question ou problème."
 
   shared:
+    share_button:
+      label: "Partager"
+      copied: "Copié !"
     time_ago: "il y a %{time}"
     pagination:
       show_per_page: "Afficher %{item_name} par page :"
@@ -1207,6 +1206,7 @@ fr:
         title: "Backtest %{strategy}"
         window: "du %{from} au %{to}"
         frictionless: "Sans frais"
+        shared_note: "Backtest hypothétique, sur de vrais prix passés."
         enter_arena: "Le lancer au jour le jour, en argent fictif"
         rerun: "Relancer avec les prix du jour"
         failed: "Ce backtest a échoué. Réessayez, ou choisissez une autre période."
