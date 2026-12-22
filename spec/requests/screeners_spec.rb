@@ -167,6 +167,61 @@ RSpec.describe "Screeners" do
     end
   end
 
+  describe "GET /screeners with odd input" do
+    let(:scan_params) do
+      { indicator_kind: "rsi", period: 14, output: "value", comparator: "is_above", threshold: "1" }
+    end
+
+    def scan(locale: nil, **changes)
+      get screeners_path(locale: locale), params: scan_params.merge(changes)
+    end
+
+    def error_messages
+      response.parsed_body.css(".alert-error li").map { |li| li.text.strip }
+    end
+
+    before { sign_in free_user }
+
+    context "with a comparator the form does not offer" do
+      it "shows one error for it in English and French, scanning nothing", :aggregate_failures do
+        expect { scan(comparator: "bogus") }.not_to change(ScreenerUsage, :count)
+        expect(response).to have_http_status(:ok)
+        expect(error_messages).to eq(["Condition is not one of the choices on offer"])
+
+        scan(comparator: "bogus", locale: :fr)
+        expect(error_messages).to eq(["Condition ne fait pas partie des choix proposés"])
+      end
+    end
+
+    context "with a blank comparator" do
+      it "reads the blank error once, in English and in French", :aggregate_failures do
+        scan(comparator: "")
+        expect(error_messages).to eq(["Condition can't be blank"])
+
+        scan(comparator: "", locale: :fr)
+        expect(error_messages).to eq(["Condition doit être remplie"])
+      end
+    end
+
+    ["abc", "12abc", "1,5", "NaN", "Infinity"].each do |typed|
+      context "with the threshold #{typed.inspect}" do
+        it "shows one threshold error in English and French, scanning nothing", :aggregate_failures do
+          expect { scan(threshold: typed) }.not_to change(ScreenerUsage, :count)
+          expect(error_messages).to eq(["Threshold must be a number, written with a point for decimals (for example 1.5)"])
+
+          scan(threshold: typed, locale: :fr)
+          expect(error_messages).to eq(["Seuil doit être un nombre, avec un point pour les décimales (par exemple 1.5)"])
+        end
+      end
+    end
+
+    context "with the threshold \"1e3\"" do
+      it "scans" do
+        expect { scan(threshold: "1e3") }.to change(ScreenerUsage, :count).by(1)
+      end
+    end
+  end
+
   describe "GET /screeners/:slug" do
     it "is open to visitors and indexable", :aggregate_failures do
       get "/screeners/overbought-stocks"

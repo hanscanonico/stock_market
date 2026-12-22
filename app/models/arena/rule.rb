@@ -9,7 +9,7 @@ module Arena
                  "crosses_above" => "crosses_below", "crosses_below" => "crosses_above" }.freeze
 
     validate :indicators_settle
-    validate :threshold_is_a_number
+    validate :threshold_is_finite
     validate :price_meets_an_indicator
 
     def self.build(fields)
@@ -36,20 +36,20 @@ module Arena
 
     def to_config
       validate # fills in the output of a single-output indicator
-      attributes.slice(*FIELDS).merge("threshold" => finite_threshold || typed_threshold).compact
+      attributes.slice(*FIELDS).merge("threshold" => finite_threshold || threshold_before_type_cast).compact
     end
 
     def finite_threshold
-      number = Float(typed_threshold, exception: false)
+      number = Float(threshold_before_type_cast, exception: false)
       number if number&.finite?
     end
 
     private
 
-    def typed_threshold = @attributes["threshold"].value_before_type_cast
+    def threshold_is_finite
+      return if threshold_before_type_cast.nil? || finite_threshold || errors.include?(:threshold)
 
-    def threshold_is_a_number
-      errors.add(:threshold, :not_a_number) if typed_threshold && !finite_threshold
+      errors.add(:threshold, :not_a_number)
     end
 
     # Prices run from cents to thousands, so one number can't fit a whole list of assets.

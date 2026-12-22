@@ -9,13 +9,13 @@ class IndicatorAlert < ApplicationRecord
   belongs_to :user
   belongs_to :asset
 
-  enum :comparator, COMPARATORS.index_with { |c| c }, prefix: false
+  enum :comparator, COMPARATORS.index_with { |c| c }, prefix: false, validate: { allow_nil: true }
 
   scope :active, -> { where(active: true) }
 
   validates :indicator_kind, presence: true
   validates :output, presence: true
-  validates :comparator, presence: true, inclusion: { in: COMPARATORS }
+  validates :comparator, presence: true
   validate :below_alert_quota, on: :create
 
   validates :cooldown_hours, numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: 720 }

@@ -44,7 +44,7 @@ RSpec.describe Arena::Rulebook do
     %w[NaN Infinity 1e400 abc].each do |typed|
       config = described_class.build("buy" => [oversold.merge("threshold" => typed)]).to_config
 
-      expect(errors_for(config.as_json)).to eq(["Buy rule 1: Threshold is not a number."])
+      expect(errors_for(config.as_json)).to eq(["Buy rule 1: Threshold must be a number, written with a point for decimals (for example 1.5)."])
     end
   end
 

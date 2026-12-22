@@ -111,6 +111,75 @@ RSpec.describe "SavedScreeners" do
     end
   end
 
+  describe "POST /saved_screeners with odd input" do
+    let(:french) { { "Accept-Language" => "fr" } }
+
+    def post_screen(headers: {}, **changes)
+      post saved_screeners_path, params: { saved_screener: valid_params[:saved_screener].merge(changes) },
+                                 headers: headers.merge("Referer" => screeners_url)
+    end
+
+    before { sign_in pro_user }
+
+    context "with a comparator the form does not offer" do
+      it "goes back with one error for it in English, saving nothing", :aggregate_failures do
+        expect { post_screen(comparator: "bogus") }.not_to change(SavedScreener, :count)
+
+        expect(response).to redirect_to(screeners_url)
+        expect(flash[:alert]).to eq("Condition is not one of the choices on offer")
+      end
+
+      it "names it in French" do
+        post_screen(comparator: "bogus", headers: french)
+
+        expect(flash[:alert]).to eq("Condition ne fait pas partie des choix proposés")
+      end
+    end
+
+    context "with a blank comparator" do
+      it "reads the blank error once, in English and in French", :aggregate_failures do
+        post_screen(comparator: "")
+        expect(flash[:alert]).to eq("Condition can't be blank")
+
+        post_screen(comparator: "", headers: french)
+        expect(flash[:alert]).to eq("Condition doit être remplie")
+      end
+    end
+
+    ["abc", "12abc", "1,5", "NaN", "Infinity"].each do |typed|
+      context "with the threshold #{typed.inspect}" do
+        it "goes back with one threshold error in English and French, saving nothing", :aggregate_failures do
+          expect { post_screen(threshold: typed) }.not_to change(SavedScreener, :count)
+          expect(flash[:alert]).to eq("Threshold must be a number, written with a point for decimals (for example 1.5)")
+
+          post_screen(threshold: typed, headers: french)
+          expect(flash[:alert]).to eq("Seuil doit être un nombre, avec un point pour les décimales (par exemple 1.5)")
+        end
+      end
+    end
+
+    context "with the threshold \"1e3\"" do
+      it "saves 1000" do
+        post_screen(threshold: "1e3")
+
+        expect(SavedScreener.last.threshold).to eq(1000)
+      end
+    end
+  end
+
+  describe "PATCH /saved_screeners/:id with odd condition fields" do
+    it "renames the screen and leaves its condition alone", :aggregate_failures do
+      screener = create(:saved_screener, user: pro_user, name: "Old name", comparator: "is_below", threshold: 30)
+      sign_in pro_user
+
+      patch saved_screener_path(screener), params: { saved_screener: { name: "New name", comparator: "bogus",
+                                                                       threshold: "abc" } }
+
+      expect(response).to redirect_to(saved_screeners_path)
+      expect(screener.reload).to have_attributes(name: "New name", comparator: "is_below", threshold: 30)
+    end
+  end
+
   describe "PATCH /saved_screeners/:id" do
     it "keeps notify off for a free user" do
       screener = create(:saved_screener, user: free_user)
