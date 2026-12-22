@@ -43,6 +43,10 @@ module Arena
       to_config.merge("comparator" => Indicators::Comparator.crossing(side))
     end
 
+    def excludes?(other)
+      RuleSide.of(to_config).excludes?(RuleSide.of(other.to_config))
+    end
+
     def finite_threshold
       number = Float(threshold_before_type_cast, exception: false)
       number if number&.finite?

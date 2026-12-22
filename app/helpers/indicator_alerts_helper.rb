@@ -23,9 +23,11 @@ module IndicatorAlertsHelper
     t("alerts.measure", name: alert_left_label(alert), value: value&.round(4))
   end
 
+  # Only a condition we could save: the address of the form can hold anything.
   def alert_filled_in?(alert)
-    alert.errors.empty? && alert.indicator_kind.present? && alert.comparator.present? &&
-      (alert.threshold.present? || alert.compare_kind.present?)
+    condition = ScreenerCriteria.new(alert.attributes.slice(*ScreenerCriteria.attribute_names))
+    alert.errors.empty? && condition.valid? &&
+      (condition.threshold.nil? || IndicatorAlert.fits_numeric_column?(:threshold, condition.threshold))
   end
 
   def alert_series_label(kind, period, output)
@@ -35,7 +37,7 @@ module IndicatorAlertsHelper
     return kind.to_s unless config
 
     parts = [config.abbr]
-    parts << "(#{period})" if period.present?
+    parts << "(#{period})" if period.present? && config.takes_period?
     parts << t(config.outputs[output.to_s]) if config.outputs.key?(output.to_s) && config.outputs.size > 1
     parts.join(" ")
   end

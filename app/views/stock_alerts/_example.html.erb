@@ -1,7 +1,7 @@
 <li class="stock-alert">
   <h3 class="text-base font-semibold"><%= t("stock_alerts.examples.#{example.key}.title") %></h3>
   <p class="text-secondary text-sm mt-2"><%= t("stock_alerts.examples.#{example.key}.meaning") %> <%= link_to_article example.article, t("stock_alerts.guide") %></p>
-  <p class="text-sm mt-2"><%= link_to t("stock_alerts.set"), new_indicator_alert_path(example.prefill), rel: "nofollow" %></p>
+  <p class="text-sm mt-2"><%= link_to t("stock_alerts.set"), new_indicator_alert_path(example.prefill), rel: "nofollow", data: { turbo_prefetch: false } %></p>
   <% if page.session_date %>
     <p class="text-sm mt-2">
       <strong><%= t("stock_alerts.fired", count: example.total) %></strong>

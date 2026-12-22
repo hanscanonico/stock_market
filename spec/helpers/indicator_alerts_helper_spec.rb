@@ -4,13 +4,18 @@ require "rails_helper"
 
 RSpec.describe IndicatorAlertsHelper do
   describe "#alert_condition_summary" do
-    def summary(**fields) = helper.alert_condition_summary(ScreenerCriteria.new(output: "value", **fields))
+    def summary(**fields) = helper.alert_condition_summary(ScreenerCriteria.new(**fields.reverse_merge(output: "value")))
 
     it "starts with the price an indicator is compared with", :aggregate_failures do
       expect(summary(indicator_kind: "sma", period: 200, comparator: "crosses_below", compare_kind: "price"))
         .to eq("Price (close) crosses above SMA (200)")
       expect(summary(indicator_kind: "sma", period: 200, comparator: "is_above", compare_kind: "price"))
         .to eq("Price (close) is below SMA (200)")
+    end
+
+    it "leaves out a period nobody can choose" do
+      expect(summary(indicator_kind: "macd", period: 26, output: "macd", comparator: "is_above", threshold: 0))
+        .to eq("MACD MACD line is above 0")
     end
 
     it "keeps the order of any other alert" do

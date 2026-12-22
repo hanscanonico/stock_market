@@ -19,6 +19,7 @@ RSpec.describe "A stranger setting an alert from a tested strategy" do
   it "finds it filled in after confirming the account", :aggregate_failures do
     example = create(:arena_backtest, :example, example_key: "200_day_average", example_symbol: "SPY")
     visit arena_example_path(**example.example.path_params)
+    expect(find_link(condition)["data-turbo-prefetch"]).to eq("false")
     click_link condition
 
     expect(page).to have_text("It will be waiting for you.")

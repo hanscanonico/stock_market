@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class IndicatorAlertsController < ApplicationController
+  MAX_RETURN_PATH = 1500 # as in Arena::BacktestsController
+
   before_action :authenticate_user!, except: %i[index new]
   before_action :ask_to_sign_up, only: :new, unless: :user_signed_in?
   before_action :set_alert, only: %i[destroy toggle]
@@ -64,8 +66,10 @@ class IndicatorAlertsController < ApplicationController
 
   # The alert a visitor was about to create is still filled in after signing up or in.
   def ask_to_sign_up
-    store_location_for(:user, new_indicator_alert_path(prefilled_params))
-    notice = prefilled_params.key?(:indicator_kind) ? "gates.alert_waiting" : "gates.alerts_signup"
+    filled_in = new_indicator_alert_path(prefilled_params)
+    kept = filled_in.size <= MAX_RETURN_PATH
+    store_location_for(:user, kept ? filled_in : new_indicator_alert_path)
+    notice = kept && prefilled_params.key?(:indicator_kind) ? "gates.alert_waiting" : "gates.alerts_signup"
     redirect_to new_user_registration_path, notice: t(notice)
   end
 
