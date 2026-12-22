@@ -92,5 +92,13 @@ RSpec.describe Indicators::ScreenerScanService do
         expect(results.map { |r| r[:asset].id }).to eq([rose_then_fell.id])
       end
     end
+
+    context "with a criterion that can't size its window" do
+      before { allow(IndicatorConfig::REGISTRY.fetch(:rsi)).to receive(:rows_needed).and_raise(NoMethodError) }
+
+      it "fails the scan rather than finding nothing" do
+        expect { results }.to raise_error(described_class::UnreadableCriteriaError)
+      end
+    end
   end
 end

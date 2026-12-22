@@ -20,6 +20,10 @@ module Indicators
       [spec.rows_needed, MIN_ROWS].max
     end
 
+    def self.rows_needed(condition)
+      condition.indicator_specs.map { |spec| window_for(spec) }.max
+    end
+
     def initialize(pairs, as_of: nil, &ask)
       @pairs = pairs.to_a
       @as_of = as_of
@@ -46,7 +50,14 @@ module Indicators
     end
 
     def rows_for(asset_pairs)
-      asset_pairs.flat_map { |subject, _| subject.indicator_specs }.map { |spec| self.class.window_for(spec) }.max
+      asset_pairs.filter_map { |subject, _| rows_needed(subject) }.max || MIN_ROWS
+    end
+
+    # A subject that raises here raises again, and is reported, when its bars are read.
+    def rows_needed(subject)
+      self.class.rows_needed(subject)
+    rescue StandardError
+      nil
     end
 
     class Bars
@@ -64,6 +75,9 @@ module Indicators
       def answer(condition)
         left = prev_and_current(IndicatorSpec.left(condition))
         Answer.new(state: state(condition, left, right_side(condition)), bar_date: @bar_date, value: left&.last)
+      rescue StandardError => e
+        report(e, condition.comparator)
+        Answer.new(state: :cant_tell, bar_date: @bar_date, value: nil)
       end
 
       private

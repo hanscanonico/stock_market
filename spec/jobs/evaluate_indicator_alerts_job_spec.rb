@@ -181,6 +181,41 @@ RSpec.describe EvaluateIndicatorAlertsJob do
     end
   end
 
+  describe "an alert that can't size its window" do
+    let(:other_user) { create(:user, :pro) }
+    let(:third_user) { create(:user, :pro) }
+    let(:other_asset) { create(:stock) }
+    let!(:bad_alert) { triggering_alert(indicator_kind: "sma", period: 20) }
+    let!(:good_alert) { triggering_alert(user: other_user) }
+    let!(:elsewhere_alert) { triggering_alert(user: third_user, asset: other_asset) }
+
+    before do
+      create_values(asset)
+      create_values(other_asset)
+      allow(IndicatorConfig::REGISTRY.fetch(:sma)).to receive(:rows_needed).and_raise(NoMethodError)
+    end
+
+    it "doesn't fire it, and still emails the other alerts' owners" do
+      expect { described_class.perform_now }
+        .to have_enqueued_mail(IndicatorAlertMailer, :triggered).twice
+
+      expect(bad_alert.reload.last_triggered_at).to be_nil
+      expect([good_alert, elsewhere_alert].map { |alert| alert.reload.last_triggered_at }).to all(be_present)
+    end
+  end
+
+  describe "a database that can't be reached" do
+    before do
+      create_values(asset)
+      triggering_alert
+      allow(Assets::Value).to receive(:trailing_by_asset).and_raise(ActiveRecord::ConnectionNotEstablished)
+    end
+
+    it "fails the job so it is retried" do
+      expect { described_class.perform_now }.to raise_error(ActiveRecord::ConnectionNotEstablished)
+    end
+  end
+
   describe "an alert whose value is too large to store" do
     let(:stock_owner) { create(:user, :pro) }
     let(:crypto_owner) { create(:user, :pro) }
