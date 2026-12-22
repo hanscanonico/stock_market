@@ -41,14 +41,15 @@ module Articles
       assets = find_assets(symbols)
       return unless assets.size == symbols.size
 
-      cached("calendar_returns", assets, *symbols, @from_year) { compute(*assets) }
+      cached("calendar_returns", assets, *symbols, @from_year, official) { compute(*assets) }
     end
 
     private
 
     def compute(asset, rate = nil)
       year_ends = asset.asset_values.reorder(Arel.sql("EXTRACT(YEAR FROM date), date DESC"))
-                       .pluck(Arel.sql(YEAR_END_SQL), :close).map { |date, close| [date, close.to_f] }
+                       .pluck(Arel.sql(YEAR_END_SQL), :close)
+                       .map { |date, close| official.fetch(date.year, [date, close.to_f]) }
       year_ends = converted(year_ends, rate) if rate
       return if year_ends.size < 2
 
@@ -56,6 +57,8 @@ module Articles
       rows = year_ends.each_cons(2).filter_map { |previous, current| row(previous, current, as_of) }
       Result.new(as_of: as_of, series: series_for(asset), rows: rows) if rows.any?
     end
+
+    def official = @official ||= OfficialYearEnds.for(@symbol)
 
     def converted(closes, rate)
       closes.filter_map do |date, close|
