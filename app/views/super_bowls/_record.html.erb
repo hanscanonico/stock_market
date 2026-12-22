@@ -1,0 +1,31 @@
+<p class="mt-4"><%= t("super_bowls.record_html", right: page.record.right, total: page.record.total, rises: page.record.rises) %></p>
+<% if page.recent %>
+  <p class="mt-2"><%= t("super_bowls.recent", right: page.recent.right, total: page.recent.total, rises: page.recent.rises) %></p>
+<% end %>
+<% if page.current %>
+  <p class="mt-2"><%= super_bowl_current_text(page.current, page.last_date) %></p>
+<% end %>
+<% if page.next_game %>
+  <p class="mt-2"><%= t("super_bowls.next_game", date: l(page.next_game, format: :session)) %></p>
+<% end %>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("super_bowls.record_table") %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <% %w[side full_years rises average].each do |column| %>
+          <th scope="col"><span class="whitespace-normal"><%= t("super_bowls.columns.#{column}") %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.by_winner.each do |side, tally| %>
+        <tr>
+          <th scope="row"><%= t("super_bowls.sides.#{side}") %></th>
+          <td><%= tally.total %></td>
+          <td><%= whole_percent(tally.rise_share) %></td>
+          <td class="<%= article_change_class(tally.average) %>"><%= article_percent(tally.average) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

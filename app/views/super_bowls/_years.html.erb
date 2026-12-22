@@ -1,0 +1,30 @@
+<h2 class="text-lg font-semibold mt-6"><%= t("super_bowls.years_table") %></h2>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("super_bowls.years_table") %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <% %w[year winner change verdict].each do |column| %>
+          <th scope="col"><span class="whitespace-normal"><%= t("super_bowls.columns.#{column}") %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% years.each do |year| %>
+        <tr>
+          <th scope="row"><%= year.year %></th>
+          <td>
+            <span class="whitespace-normal"><%= year.team %></span>
+            <span class="period-table-note"><%= t("super_bowls.conferences.#{year.conference}") %></span>
+          </td>
+          <td>
+            <span class="<%= article_change_class(year.change) %>"><%= article_percent(year.change) %></span>
+            <% if year.ytd %>
+              <span class="period-table-note whitespace-normal"><%= t("super_bowls.so_far", date: l(last_date, format: t("bear_markets.date"))) %></span>
+            <% end %>
+          </td>
+          <td><%= super_bowl_verdict(year) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

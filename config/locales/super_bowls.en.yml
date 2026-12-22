@@ -1,0 +1,47 @@
+en:
+  super_bowls:
+    nav: "Super Bowl indicator"
+    seo:
+      title: "Super Bowl Indicator: Every Winner and S&P 500 Year"
+      description: "The Super Bowl indicator checked on every game since 1967: the winner, its conference, what the S&P 500 did that year and how often the rule was right."
+    llms_txt:
+      title: "The Super Bowl indicator, checked on every game since 1967"
+      description: "The winner of each Super Bowl with its conference, the change of the S&P 500 that year, and how often the rule was right, next to saying “up” every year."
+    title: "The Super Bowl indicator: every winner, and the S&P 500 that year"
+    intro: "An old Wall Street joke says that stocks rise in the years when an NFC team wins the Super Bowl, and fall when an AFC team does. Here is every game since 1967, with what the S&P 500 did that year."
+    record_html: "The rule was right in <strong>%{right} of %{total}</strong> full years. Saying “stocks will rise” every year would have been right in %{rises}."
+    recent: "Over the last %{total} full years, the rule was right in %{right}, and “stocks will rise” in %{rises}."
+    current:
+      rise: "In %{year}, the %{team} won for the %{conference}, so the rule called for %{call}. By %{date}, the S&P 500 was up %{change} for the year."
+      fall: "In %{year}, the %{team} won for the %{conference}, so the rule called for %{call}. By %{date}, the S&P 500 was down %{change} for the year."
+    calls:
+      nfc: "a rise"
+      afc: "a fall"
+    next_game: "The next Super Bowl is on %{date}."
+    conferences:
+      nfc: "NFC"
+      afc: "AFC"
+    record_table: "The S&P 500 in the years that each conference won"
+    sides:
+      nfc: "NFC won"
+      afc: "AFC won"
+      all: "Any year"
+    years_table: "Every winner and the S&P 500 that year"
+    columns:
+      side: "Super Bowl"
+      full_years: "Full years"
+      rises: "Rose in"
+      average: "Average change"
+      year: "Year"
+      winner: "Winner"
+      change: "S&P 500"
+      verdict: "The rule was"
+    so_far: "to %{date}"
+    verdicts:
+      right: "right"
+      wrong: "wrong"
+    reading:
+      title: "Why it looked so good"
+      origin: "The sportswriter Leonard Koppett described the rule in 1978. His version left the Pittsburgh Steelers and the Baltimore Colts, old NFL clubs that had moved to the AFC, on the NFC's side. Checked that way on the S&P 500, it had been right in 10 of the 11 years up to 1977. The exception was 1970, when the index rose by 0.1%. Over all full years, that version was right in %{right} of %{total}."
+      chance: "Nothing links a football game to stock prices. NFC teams won every Super Bowl from 1985 to 1997, and stocks rose in 11 of those 13 years. With enough sports and enough years, some result always seems to match the market."
+      prices: "Each change runs from the last close of one year to the last close of the next, without dividends. Only its direction counts: 2011 is a fall, because the index ended the year 0.04 points lower. Before the 1970 merger, the two sides were the NFL, shown here as NFC, and the AFL, shown as AFC."
