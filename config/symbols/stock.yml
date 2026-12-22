@@ -14,6 +14,9 @@ AAPL:
 ABBV:
   name: AbbVie Inc.
   currency: USD
+ABNB:
+  name: Airbnb Inc.
+  currency: USD
 ABT:
   name: Abbott Laboratories
   currency: USD
@@ -29,11 +32,20 @@ ACN:
 ADBE:
   name: Adobe Inc.
   currency: USD
+ADI:
+  name: Analog Devices Inc.
+  currency: USD
 ADM:
   name: Archer-Daniels-Midland Company
   currency: USD
 ADP:
   name: Automatic Data Processing Inc.
+  currency: USD
+ADSK:
+  name: Autodesk Inc.
+  currency: USD
+AEE:
+  name: Ameren Corporation
   currency: USD
 AEP:
   name: American Electric Power Company Inc.
@@ -50,6 +62,9 @@ AIG:
 AIR.PA:
   name: Airbus SE
   currency: EUR
+AIZ:
+  name: Assurant Inc.
+  currency: USD
 AJG:
   name: Arthur J. Gallagher & Co.
   currency: USD
@@ -116,6 +131,15 @@ APA:
 APD:
   name: Air Products and Chemicals Inc.
   currency: USD
+APH:
+  name: Amphenol Corporation
+  currency: USD
+APO:
+  name: Apollo Global Management Inc.
+  currency: USD
+APP:
+  name: AppLovin Corporation
+  currency: USD
 APTV:
   name: Aptiv PLC
   currency: USD
@@ -124,6 +148,9 @@ ARBK:
   currency: USD
 ARE:
   name: Alexandria Real Estate Equities Inc.
+  currency: USD
+ARES:
+  name: Ares Management Corporation
   currency: USD
 ASML.AS:
   name: ASML Holding N.V.
@@ -173,8 +200,17 @@ BBWI:
 BBY:
   name: Best Buy Co. Inc.
   currency: USD
+BDX:
+  name: Becton, Dickinson and Company
+  currency: USD
+BE:
+  name: Bloom Energy Corporation
+  currency: USD
 BEN:
   name: Franklin Resources Inc.
+  currency: USD
+BF-B:
+  name: Brown-Forman Corporation Class B
   currency: USD
 BG:
   name: Bunge Limited
@@ -224,6 +260,9 @@ BNY:
 BR:
   name: Broadridge Financial Solutions Inc.
   currency: USD
+BRK-B:
+  name: Berkshire Hathaway Inc. Class B
+  currency: USD
 BRO:
   name: Brown & Brown Inc.
   currency: USD
@@ -232,6 +271,9 @@ BSX:
   currency: USD
 BWA:
   name: BorgWarner Inc.
+  currency: USD
+BX:
+  name: Blackstone Inc.
   currency: USD
 BXP:
   name: Boston Properties Inc.
@@ -254,6 +296,9 @@ CAP.PA:
 CARR:
   name: Carrier Global Corporation
   currency: USD
+CASY:
+  name: Casey's General Stores Inc.
+  currency: USD
 CAT:
   name: Caterpillar Inc.
   currency: USD
@@ -269,6 +314,9 @@ CBRE:
 CC:
   name: The Chemours Company
   currency: USD
+CCI:
+  name: Crown Castle Inc.
+  currency: USD
 CCL:
   name: Carnival Corporation & plc
   currency: USD
@@ -281,8 +329,14 @@ CDW:
 CE:
   name: Celanese Corporation
   currency: USD
+CEG:
+  name: Constellation Energy Corporation
+  currency: USD
 CF:
   name: CF Industries Holdings Inc.
+  currency: USD
+CFG:
+  name: Citizens Financial Group Inc.
   currency: USD
 CHD:
   name: Church & Dwight Co. Inc.
@@ -295,6 +349,9 @@ CHTR:
   currency: USD
 CI:
   name: Cigna Corporation
+  currency: USD
+CIEN:
+  name: Ciena Corporation
   currency: USD
 CINF:
   name: Cincinnati Financial Corporation
@@ -332,6 +389,9 @@ CNP:
 COF:
   name: Capital One Financial Corporation
   currency: USD
+COHR:
+  name: Coherent Corp.
+  currency: USD
 COIN:
   name: Coinbase Global Inc.
   currency: USD
@@ -341,8 +401,14 @@ COO:
 COP:
   name: ConocoPhillips
   currency: USD
+COR:
+  name: Cencora Inc.
+  currency: USD
 COST:
   name: Costco Wholesale Corporation
+  currency: USD
+CPAY:
+  name: Corpay Inc.
   currency: USD
 CPB:
   name: Campbell Soup Company
@@ -352,6 +418,9 @@ CPRT:
   currency: USD
 CPT:
   name: Camden Property Trust
+  currency: USD
+CRH:
+  name: CRH plc
   currency: USD
 CRL:
   name: Charles River Laboratories International Inc.
@@ -398,6 +467,9 @@ D:
 DAL:
   name: Delta Air Lines Inc.
   currency: USD
+DASH:
+  name: DoorDash Inc.
+  currency: USD
 DD:
   name: DuPont de Nemours Inc.
   currency: USD
@@ -440,6 +512,9 @@ DLR:
 DLTR:
   name: Dollar Tree Inc.
   currency: USD
+DOC:
+  name: Healthpeak Properties Inc.
+  currency: USD
 DOCN:
   name: DigitalOcean Holdings Inc.
   currency: USD
@@ -479,6 +554,9 @@ DXCM:
 EBAY:
   name: eBay Inc.
   currency: USD
+ECHO:
+  name: EchoStar Corporation
+  currency: USD
 ECL:
   name: Ecolab Inc.
   currency: USD
@@ -487,6 +565,9 @@ ED:
   currency: USD
 EFX:
   name: Equifax Inc.
+  currency: USD
+EG:
+  name: Everest Group Ltd.
   currency: USD
 EIX:
   name: Edison International
@@ -499,6 +580,9 @@ EL.PA:
   currency: EUR
 ELV:
   name: Elevance Health Inc.
+  currency: USD
+EME:
+  name: EMCOR Group Inc.
   currency: USD
 EMN:
   name: Eastman Chemical Company
@@ -527,6 +611,15 @@ EQH:
 EQIX:
   name: Equinix Inc.
   currency: USD
+EQT:
+  name: EQT Corporation
+  currency: USD
+ERIE:
+  name: Erie Indemnity Company
+  currency: USD
+ES:
+  name: Eversource Energy
+  currency: USD
 ESS:
   name: Essex Property Trust Inc.
   currency: USD
@@ -544,6 +637,9 @@ EW:
   currency: USD
 EXC:
   name: Exelon Corporation
+  currency: USD
+EXE:
+  name: Expand Energy Corporation
   currency: USD
 EXPD:
   name: Expeditors International of Washington Inc.
@@ -572,8 +668,14 @@ FDS:
 FDX:
   name: FedEx Corporation
   currency: USD
+FDXF:
+  name: FedEx Freight Holding Company Inc.
+  currency: USD
 FE:
   name: FirstEnergy Corp.
+  currency: USD
+FERG:
+  name: Ferguson Enterprises Inc.
   currency: USD
 FFIV:
   name: F5 Inc.
@@ -584,11 +686,20 @@ FICO:
 FIS:
   name: Fidelity National Information Services Inc.
   currency: USD
+FISV:
+  name: Fiserv Inc.
+  currency: USD
 FITB:
   name: Fifth Third Bancorp
   currency: USD
 FIVE:
   name: Five Below Inc.
+  currency: USD
+FIX:
+  name: Comfort Systems USA Inc.
+  currency: USD
+FLEX:
+  name: Flex Ltd.
   currency: USD
 FMC:
   name: FMC Corporation
@@ -606,7 +717,7 @@ FNMA:
     kind: conservatorship
     year: 2008
 FOX:
-  name: Fox Corporation Class A
+  name: Fox Corporation Class B
   currency: USD
 FOXA:
   name: Fox Corporation Class A
@@ -650,8 +761,14 @@ GDDY:
 GE:
   name: General Electric Company
   currency: USD
+GEHC:
+  name: GE HealthCare Technologies Inc.
+  currency: USD
 GEN:
   name: Gen Digital Inc.
+  currency: USD
+GEV:
+  name: GE Vernova Inc.
   currency: USD
 GF:
   name: The New Germany Fund Inc.
@@ -701,6 +818,9 @@ GRMN:
 GS:
   name: Goldman Sachs Group Inc.
   currency: USD
+GWW:
+  name: W.W. Grainger Inc.
+  currency: USD
 HAL:
   name: Halliburton Company
   currency: USD
@@ -737,6 +857,9 @@ HMC:
 HON:
   name: Honeywell International Inc.
   currency: USD
+HONA:
+  name: Honeywell Aerospace Inc.
+  currency: USD
 HOOD:
   name: Robinhood Markets Inc.
   currency: USD
@@ -758,6 +881,9 @@ HST:
 HSY:
   name: The Hershey Company
   currency: USD
+HUBB:
+  name: Hubbell Incorporated
+  currency: USD
 HUM:
   name: Humana Inc.
   currency: USD
@@ -766,6 +892,9 @@ HUT:
   currency: USD
 HWM:
   name: Howmet Aerospace Inc.
+  currency: USD
+IBKR:
+  name: Interactive Brokers Group Inc.
   currency: USD
 IBM:
   name: International Business Machines Corporation
@@ -827,6 +956,9 @@ J:
 JBHT:
   name: J.B. Hunt Transport Services Inc.
   currency: USD
+JBL:
+  name: Jabil Inc.
+  currency: USD
 JCI:
   name: Johnson Controls International plc
   currency: USD
@@ -865,6 +997,9 @@ KHC:
   currency: USD
 KIM:
   name: Kimco Realty Corporation
+  currency: USD
+KKR:
+  name: KKR & Co. Inc.
   currency: USD
 KLAC:
   name: KLA Corporation
@@ -917,8 +1052,14 @@ LHX:
 LI:
   name: Li Auto Inc.
   currency: USD
+LII:
+  name: Lennox International Inc.
+  currency: USD
 LIN:
   name: Linde plc
+  currency: USD
+LITE:
+  name: Lumentum Holdings Inc.
   currency: USD
 LKNCY:
   name: Luckin Coffee Inc.
@@ -1040,6 +1181,9 @@ ML.PA:
 MLI:
   name: Mueller Industries Inc.
   currency: USD
+MLM:
+  name: Martin Marietta Materials Inc.
+  currency: USD
 MMM:
   name: 3M Company
   currency: USD
@@ -1069,6 +1213,9 @@ MRNA:
   currency: USD
 MRSH:
   name: Marsh & McLennan Companies Inc.
+  currency: USD
+MRVL:
+  name: Marvell Technology Inc.
   currency: USD
 MS:
   name: Morgan Stanley
@@ -1160,6 +1307,12 @@ NVDA:
 NVR:
   name: NVR Inc.
   currency: USD
+NWS:
+  name: News Corporation Class B
+  currency: USD
+NWSA:
+  name: News Corporation Class A
+  currency: USD
 NXPI:
   name: NXP Semiconductors N.V.
   currency: USD
@@ -1202,6 +1355,9 @@ OTIS:
 OXY:
   name: Occidental Petroleum Corporation
   currency: USD
+P:
+  name: Everpure Inc.
+  currency: USD
 PANW:
   name: Palo Alto Networks Inc.
   currency: USD
@@ -1228,6 +1384,9 @@ PEP:
   currency: USD
 PFE:
   name: Pfizer Inc.
+  currency: USD
+PFG:
+  name: Principal Financial Group Inc.
   currency: USD
 PG:
   name: Procter & Gamble Co.
@@ -1264,6 +1423,9 @@ PNR:
   currency: USD
 PNW:
   name: Pinnacle West Capital Corporation
+  currency: USD
+PODD:
+  name: Insulet Corporation
   currency: USD
 POOL:
   name: Pool Corporation
@@ -1307,6 +1469,9 @@ PWR:
 PYPL:
   name: PayPal Holdings Inc.
   currency: USD
+Q:
+  name: Qnity Electronics Inc.
+  currency: USD
 QCOM:
   name: Qualcomm Inc.
   currency: USD
@@ -1315,6 +1480,9 @@ RBLX:
   currency: USD
 RCL:
   name: Royal Caribbean Cruises Ltd.
+  currency: USD
+RDDT:
+  name: Reddit Inc.
   currency: USD
 REG:
   name: Regency Centers Corporation
@@ -1339,6 +1507,9 @@ RIOT:
   currency: USD
 RJF:
   name: Raymond James Financial Inc.
+  currency: USD
+RKT:
+  name: Rocket Companies Inc.
   currency: USD
 RL:
   name: Ralph Lauren Corporation
@@ -1418,11 +1589,23 @@ SIRI:
 SJM:
   name: The J.M. Smucker Company
   currency: USD
+SKYD:
+  name: Skydance Corporation
+  currency: USD
 SLB:
   name: Schlumberger Limited
   currency: USD
+SMCI:
+  name: Super Micro Computer Inc.
+  currency: USD
+SN:
+  name: SharkNinja Inc.
+  currency: USD
 SNA:
   name: Snap-on Incorporated
+  currency: USD
+SNDK:
+  name: Sandisk Corporation
   currency: USD
 SNOW:
   name: Snowflake Inc.
@@ -1435,6 +1618,9 @@ SO:
   currency: USD
 SOFI:
   name: SoFi Technologies Inc.
+  currency: USD
+SOLV:
+  name: Solventum Corporation
   currency: USD
 SONY:
   name: Sony Group Corporation
@@ -1469,6 +1655,9 @@ STZ:
 SU.PA:
   name: Schneider Electric S.E.
   currency: EUR
+SW:
+  name: Smurfit Westrock plc
+  currency: USD
 SW.PA:
   name: Sodexo S.A.
   currency: EUR
@@ -1541,8 +1730,17 @@ TOL:
 TPG:
   name: TPG Inc.
   currency: USD
+TPL:
+  name: Texas Pacific Land Corporation
+  currency: USD
+TPR:
+  name: Tapestry Inc.
+  currency: USD
 TRGP:
   name: Targa Resources Corp.
+  currency: USD
+TRMB:
+  name: Trimble Inc.
   currency: USD
 TROW:
   name: T. Rowe Price Group Inc.
@@ -1573,6 +1771,9 @@ TTD:
   currency: USD
 TTWO:
   name: Take-Two Interactive Software Inc.
+  currency: USD
+TWLO:
+  name: Twilio Inc.
   currency: USD
 TXN:
   name: Texas Instruments Incorporated
@@ -1625,6 +1826,9 @@ V:
 VALE:
   name: Vale S.A.
   currency: USD
+VEEV:
+  name: Veeva Systems Inc.
+  currency: USD
 VFC:
   name: V.F. Corporation
   currency: USD
@@ -1640,6 +1844,9 @@ VIV.PA:
 VLO:
   name: Valero Energy Corporation
   currency: USD
+VLTO:
+  name: Veralto Corporation
+  currency: USD
 VMC:
   name: Vulcan Materials Company
   currency: USD
@@ -1651,6 +1858,9 @@ VRSK:
   currency: USD
 VRSN:
   name: VeriSign Inc.
+  currency: USD
+VRT:
+  name: Vertiv Holdings Co.
   currency: USD
 VRTX:
   name: Vertex Pharmaceuticals Incorporated
@@ -1667,6 +1877,9 @@ VTR:
 VTRS:
   name: Viatris Inc.
   currency: USD
+VYLR:
+  name: Vylor Inc.
+  currency: USD
 VZ:
   name: Verizon Communications Inc.
   currency: USD
@@ -1675,6 +1888,9 @@ WAB:
   currency: USD
 WAT:
   name: Waters Corporation
+  currency: USD
+WDAY:
+  name: Workday Inc.
   currency: USD
 WDC:
   name: Western Digital Corporation
@@ -1706,6 +1922,9 @@ WMT:
 WRB:
   name: W.R. Berkley Corporation
   currency: USD
+WSM:
+  name: Williams-Sonoma Inc.
+  currency: USD
 WST:
   name: West Pharmaceutical Services Inc.
   currency: USD
@@ -1732,6 +1951,9 @@ XRAY:
   currency: USD
 XYL:
   name: Xylem Inc.
+  currency: USD
+XYZ:
+  name: Block Inc.
   currency: USD
 YUM:
   name: Yum! Brands Inc.

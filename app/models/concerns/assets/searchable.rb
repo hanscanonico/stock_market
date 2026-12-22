@@ -8,12 +8,9 @@ module Assets
       scope :search, lambda { |query|
         return all if query.blank?
 
-        sanitized_query = "%#{query.downcase}%"
-        where(
-          "LOWER(symbol) LIKE ? OR LOWER(name) LIKE ?",
-          sanitized_query,
-          sanitized_query
-        )
+        pattern = "%#{query.downcase}%"
+        # Share classes are quoted BRK.B and BRK-B depending on the source.
+        where("REPLACE(LOWER(symbol), '-', '.') LIKE ? OR LOWER(name) LIKE ?", pattern.tr("-", "."), pattern)
       }
 
       scope :recently_synced, -> { order(last_synced_at: :desc) }

@@ -10,5 +10,7 @@ TIA-USD: { through: 2025-03-08 }
 AAVE-USD: { through: 2020-10-02 }
 # Before its 1993 reorganization, at a 27th of the next day's price.
 NVR: { through: 1993-09-30 }
+# Never traded, and at a tenth of the next day's price.
+HUBB: { through: 1994-10-28 }
 # About a hundred times the bars on either side.
 ATO.PA: { from: 2024-11-12, through: 2024-12-05 }

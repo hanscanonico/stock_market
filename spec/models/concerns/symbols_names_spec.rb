@@ -185,6 +185,20 @@ RSpec.describe SymbolsNames do
   end
 
   describe "stock names" do
+    it "writes US share classes with a dash, as the price source does", :aggregate_failures do
+      us_symbols = SymbolsNames::StockNames::NAMES.select { |_symbol, attrs| attrs[:currency] == "USD" }.keys
+
+      expect(us_symbols).to include("BRK-B", "BF-B")
+      expect(us_symbols.grep(/\./)).to be_empty
+    end
+
+    it "names each share class", :aggregate_failures do
+      names = SymbolsNames::StockNames::NAMES.transform_values { |attrs| attrs[:name] }
+
+      expect(names["FOX"]).to eq("Fox Corporation Class B")
+      expect(names.values.tally.select { |_name, count| count > 1 }).to be_empty
+    end
+
     it "keeps the apostrophe in possessive company names" do
       names = SymbolsNames::StockNames::NAMES.transform_values { |attrs| attrs[:name] }
 
