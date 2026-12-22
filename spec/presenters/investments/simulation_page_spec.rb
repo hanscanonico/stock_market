@@ -75,15 +75,21 @@ RSpec.describe Investments::SimulationPage do
 
     it "is :start_after_end for a start date after the end date" do
       page = build_page(asset_symbol: stock.symbol, amount: "100",
-                        start_date: 1.month.from_now.to_date.to_s, end_date: 1.month.ago.to_date.to_s)
+                        start_date: 1.month.ago.to_date.to_s, end_date: 2.months.ago.to_date.to_s)
       expect(page.simulation_error).to eq(:start_after_end)
     end
 
-    it "is :start_after_end for a period that has yet to begin" do
+    it "is :no_data, not a wrong order, for a single day" do
+      page = build_page(asset_symbol: stock.symbol, amount: "100", start_date: Date.current.to_s, end_date: Date.current.to_s)
+      expect(page.simulation_error).to eq(:no_data)
+    end
+
+    it "is :start_in_future for a period that has yet to begin, with or without an end", :aggregate_failures do
       create(:stock_value, asset: stock, date: Date.yesterday, close: 100.0)
-      page = build_page(asset_symbol: stock.symbol, amount: "100",
-                        start_date: 1.month.from_now.to_date.to_s, end_date: 1.year.from_now.to_date.to_s)
-      expect(page.simulation_error).to eq(:start_after_end)
+      [1.year.from_now.to_date.to_s, ""].each do |end_date|
+        page = build_page(asset_symbol: stock.symbol, amount: "100", start_date: Date.tomorrow.to_s, end_date: end_date)
+        expect(page.simulation_error).to eq(:start_in_future)
+      end
     end
 
     it "is :no_data for an asset with no price history in the range" do

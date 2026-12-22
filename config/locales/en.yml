@@ -510,6 +510,7 @@ en:
       no_amount: "Please select an investment amount."
       no_start_date: "Please enter a start date."
       start_after_end: "Start date must be before end date."
+      start_in_future: "Start date can't be in the future."
       no_data: "No price data available for this asset during the selected period."
     chart:
       cumulative_invested: "Cumulative Invested"
