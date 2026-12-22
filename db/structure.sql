@@ -21,6 +21,38 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
+-- Name: announced_pages; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.announced_pages (
+    id bigint NOT NULL,
+    url character varying NOT NULL,
+    changed_on date,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: announced_pages_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.announced_pages_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: announced_pages_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.announced_pages_id_seq OWNED BY public.announced_pages.id;
+
+
+--
 -- Name: ar_internal_metadata; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1341,6 +1373,13 @@ ALTER SEQUENCE public.watchlist_items_id_seq OWNED BY public.watchlist_items.id;
 
 
 --
+-- Name: announced_pages id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.announced_pages ALTER COLUMN id SET DEFAULT nextval('public.announced_pages_id_seq'::regclass);
+
+
+--
 -- Name: arena_agents id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1583,6 +1622,14 @@ ALTER TABLE ONLY public.users ALTER COLUMN id SET DEFAULT nextval('public.users_
 --
 
 ALTER TABLE ONLY public.watchlist_items ALTER COLUMN id SET DEFAULT nextval('public.watchlist_items_id_seq'::regclass);
+
+
+--
+-- Name: announced_pages announced_pages_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.announced_pages
+    ADD CONSTRAINT announced_pages_pkey PRIMARY KEY (id);
 
 
 --
@@ -1879,6 +1926,13 @@ ALTER TABLE ONLY public.users
 
 ALTER TABLE ONLY public.watchlist_items
     ADD CONSTRAINT watchlist_items_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: index_announced_pages_on_url; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_announced_pages_on_url ON public.announced_pages USING btree (url);
 
 
 --
@@ -2516,6 +2570,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261222230000'),
 ('20261222200001'),
 ('20261222200000'),
 ('20261222190000'),

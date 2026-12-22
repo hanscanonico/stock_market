@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require "rails_helper"
-require "socket"
 
 RSpec.describe Funnel::CaptureService do
   let(:event) do
@@ -9,30 +8,11 @@ RSpec.describe Funnel::CaptureService do
       timestamp: "2026-11-01T10:00:00.000000Z", uuid: "0192f0a0-0000-7000-8000-000000000001" }
   end
 
-  # One real socket instead of a stubbed Net::HTTP, so the assertions see what PostHog would receive.
   def with_posthog_responding(status)
-    server = TCPServer.new("127.0.0.1", 0)
-    request = {}
-    thread = Thread.new do
-      client = server.accept
-      request[:line] = client.gets
-      headers = {}
-      while (line = client.gets) && line != "\r\n"
-        name, value = line.chomp.split(": ", 2)
-        headers[name.downcase] = value
-      end
-      request[:headers] = headers
-      request[:body] = client.read(headers.fetch("content-length").to_i)
-      client.write("HTTP/1.1 #{status} Status\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
-      client.close
+    answering_one_request(status) do |url, request|
+      allow(PosthogSettings).to receive_messages(key: "phc_test", host: url)
+      yield request
     end
-
-    allow(PosthogSettings).to receive_messages(key: "phc_test", host: "http://127.0.0.1:#{server.addr[1]}")
-    yield request
-    thread.join(5)
-  ensure
-    thread&.kill
-    server&.close
   end
 
   it "posts the event to the capture endpoint", :aggregate_failures do
@@ -72,10 +52,7 @@ RSpec.describe Funnel::CaptureService do
 
   context "with PostHog unreachable" do
     it "raises a retryable error" do
-      closed_port = TCPServer.open("127.0.0.1", 0).then do |server|
-        server.addr[1].tap { server.close }
-      end
-      allow(PosthogSettings).to receive_messages(key: "phc_test", host: "http://127.0.0.1:#{closed_port}")
+      allow(PosthogSettings).to receive_messages(key: "phc_test", host: unreachable_url)
 
       expect { described_class.call(**event) }.to raise_error(described_class::RetryableError)
     end
