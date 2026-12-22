@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # What the ready-made strategies made, open to everyone and renewed every week.
+  # What the ready-made strategies made, open to everyone.
   class ExamplesController < ApplicationController
     def index
       @page = Arena::ExamplesPage.build

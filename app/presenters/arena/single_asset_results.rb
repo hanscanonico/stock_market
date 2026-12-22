@@ -4,7 +4,8 @@ module Arena
   # The stored results of the ready-made strategies on one asset at a time.
   class SingleAssetResults
     def self.build(templates: RuleTemplate.all)
-      stored = Backtest.asset_examples.without_series.where(example_key: templates.map(&:key), example_symbol: Example::ASSETS)
+      stored = Backtest.asset_examples.without_series.with_last_trade
+                       .where(example_key: templates.map(&:key), example_symbol: Example::ASSETS)
       new(templates: templates, stored: stored.index_by { |result| [result.example_key, result.example_symbol] })
     end
 
@@ -20,6 +21,11 @@ module Arena
 
     def result(template, symbol) = @stored[[template.key, symbol]]
 
+    # Nil for a result the others on its asset have overtaken: its last close isn't theirs.
+    def stance(result)
+      Stance.after(result.last_trade) if result.data_through == newest_days[result.example_symbol]
+    end
+
     # Nil while a failed refresh leaves the runs on different days, as no single figure is right for all.
     def holding(symbol)
       values = @stored.values.select { |result| result.example_symbol == symbol }.map(&:benchmark_value).uniq
@@ -30,6 +36,17 @@ module Arena
       results = @stored.values
       I18n.t("arena.examples.single.tally", total: results.size, won: results.count(&:beat_holding?),
                                             calmer: results.count(&:fell_less?))
+    end
+
+    def holding_tally
+      I18n.t("arena.examples.single.holding_tally", count: @stored.values.count { |result| stance(result)&.held })
+    end
+
+    private
+
+    def newest_days
+      @newest_days ||= @stored.values.group_by(&:example_symbol)
+                              .transform_values { |results| results.filter_map(&:data_through).max }
     end
   end
 end

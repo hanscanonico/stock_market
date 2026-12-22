@@ -43,16 +43,17 @@ RSpec.describe "Alpha Arena — tested strategies" do
   end
 
   it "compares the same rules on one asset at a time, then opens one", :aggregate_failures do
-    create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "SPY")
+    create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "SPY", sides: { "2025-04-01" => "buy" })
     create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "BTC-USD", total_return_pct: -10,
                                       final_value: 90_000, max_drawdown_pct: -40)
     create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY")
     visit arena_examples_path
 
     expect(page).to have_text("Only 1 of 2 beat simply holding.")
-    expect(page).to have_text("Of 3 tests on a single asset, 2 beat simply holding it and 2 had a smaller worst drop.")
+    expect(page).to have_text("Of 3 tests on a single asset, 2 beat simply holding it and 2 had a smaller worst drop. " \
+                              "At the last close, 1 of them held its asset.")
     expect(all(".arena-singles tr").map(&:text)).to match([/Strategy S&P 500 \(SPY\) Bitcoin/i, /holding \$105,000 \$105,000/,
-                                                           /cross \$112,000 \$90,000/, /Breakout \$112,000 —/])
+                                                           /cross \$112,000\s+holding now\s+\$90,000/, /Breakout \$112,000 —/])
     expect(all(".arena-beat-holding").map(&:text)).to eq(["$112,000", "$112,000"])
     expect(find("a.arena-beat-holding", match: :first)["aria-label"])
       .to eq("Golden cross on the S&P 500 (SPY): $112,000, more than holding")
@@ -62,6 +63,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_css("h1", text: "Golden cross on Bitcoin: the strategy, tested")
     expect(page).to have_text("trading only Bitcoin").and have_text("$15,000 less than simply holding BTC-USD")
     expect(find(".arena-singles tr", text: "Bitcoin")).to have_no_link
+    expect(all(".arena-singles tbody th").map(&:text)).to match([/\(SPY\)\s+holding since Apr 1, 2025/, /Bitcoin\s+in cash, no trade yet/])
     expect(page).to have_link("$112,000", href: "/alpha-arena/examples/golden-cross/spy")
     expect(page).to have_link("Golden cross: the strategy, tested").and have_no_link("Breakout on Bitcoin")
 
