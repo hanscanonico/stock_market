@@ -1,0 +1,120 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Comparisons" do
+  include ActiveSupport::Testing::TimeHelpers
+
+  let(:html) { response.parsed_body }
+  let(:site) { SeoHelper::SITE_URL }
+
+  before do
+    travel_to(Date.new(2026, 12, 22))
+    %w[NVDA AMD MSFT BRK-B BNY JPM].each do |symbol|
+      seed_closes(create(:stock, symbol: symbol), from: Date.new(2021, 1, 4), to: Date.new(2026, 12, 21))
+    end
+  end
+
+  describe "a popular pair" do
+    it "is public, indexable and linked to its French twin", :aggregate_failures do
+      get "/compare/nvda-vs-amd"
+
+      expect(response).to have_http_status(:ok)
+      expect(html.at_css("h1").text).to eq("NVDA vs AMD")
+      expect(html.at_css('meta[name="robots"]')).to be_nil
+      expect(html.at_css('link[rel="canonical"]')["href"]).to eq("#{site}/compare/nvda-vs-amd")
+      expect(html.at_css('link[hreflang="fr"]')["href"]).to eq("#{site}/fr/compare/nvda-vs-amd")
+    end
+
+    it "answers in French" do
+      get "/fr/compare/nvda-vs-amd"
+
+      expect(html.at_css("title").text).to eq("NVDA vs AMD : rendements et graphique comparés | VantageLedger")
+    end
+
+    it "puts a header on every row and column", :aggregate_failures do
+      get "/compare/nvda-vs-amd"
+
+      expect(html.css("thead th").map(&:text)).to eq(%w[Figure NVDA AMD])
+      expect(html.css("tbody th").map(&:text)).to include("Close", "1 week", "5 years", "Below the 52-week high")
+    end
+  end
+
+  describe "one address per pair" do
+    {
+      "/compare/amd-vs-nvda" => "/compare/nvda-vs-amd",
+      "/compare/NVDA-vs-AMD" => "/compare/nvda-vs-amd",
+      "/fr/compare/amd-vs-nvda" => "/fr/compare/nvda-vs-amd",
+      "/compare/msft-vs-amd" => "/compare/amd-vs-msft",
+      "/compare/AMD-VS-MSFT" => "/compare/amd-vs-msft",
+      "/compare/jpm-vs-bk" => "/compare/bny-vs-jpm"
+    }.each do |from, to|
+      it "sends #{from} to #{to}" do
+        get from
+
+        expect(response).to redirect_to(to).and have_http_status(:moved_permanently)
+      end
+    end
+
+    it "keeps the dash of a share class and leaves other pairs out of search", :aggregate_failures do
+      get "/compare/brk-b-vs-nvda"
+
+      expect(response).to have_http_status(:ok)
+      expect(html.at_css('meta[name="robots"]')["content"]).to eq("noindex")
+    end
+  end
+
+  describe "a stock with less than a year of prices" do
+    before { seed_closes(create(:stock, symbol: "NEW"), from: Date.new(2026, 6, 1), to: Date.new(2026, 12, 21)) }
+
+    it "blanks the 52-week distance in both columns and says why", :aggregate_failures do
+      get "/compare/new-vs-nvda"
+
+      expect(html.css("tbody tr").last.css("td").map { |cell| cell.text.strip }).to eq(%w[— —])
+      expect(html.text).to include("Our prices for NEW do not cover the whole 52 weeks to Dec 21, 2026")
+    end
+  end
+
+  describe "pairs that do not exist" do
+    before do
+      [create(:stock, symbol: "AIR.PA", currency: "EUR"), create(:etf, symbol: "CSPX.L", currency: "USD"),
+       create(:crypto, symbol: "BTC-USD"), create(:index, symbol: "^GSPC")]
+        .each { |asset| seed_closes(asset, from: Date.new(2021, 1, 4), to: Date.new(2026, 12, 21)) }
+    end
+
+    %w[nvda-vs-zzzz nvda-vs-nvda nvda-vs-air.pa cspx.l-vs-nvda btc-usd-vs-nvda nvda nvda-vs-amd-vs-msft].each do |pair|
+      it "answers /compare/#{pair} with a 404" do
+        get "/compare/#{pair}"
+
+        expect(response).to have_http_status(:not_found)
+      end
+    end
+  end
+
+  describe "the index" do
+    it "lists the popular pairs whose assets we follow" do
+      get "/compare"
+
+      expect(html.css("ul a").pluck("href")).to eq(["/compare/nvda-vs-amd"])
+    end
+
+    it "sends a chosen pair to its address" do
+      get "/compare", params: { first: "AMD", second: "NVDA" }
+
+      expect(response).to redirect_to("/compare/nvda-vs-amd")
+    end
+
+    it "asks again for the same stock twice", :aggregate_failures do
+      get "/compare", params: { first: "AMD", second: "AMD" }
+
+      expect(response).to have_http_status(:ok)
+      expect(html.text).to include("Choose two different stocks or ETFs.")
+    end
+
+    it "is linked from the footer" do
+      get "/compare"
+
+      expect(html.at_css(%(footer a[href="/compare"])).text).to eq("Compare")
+    end
+  end
+end

@@ -126,6 +126,12 @@ RSpec.describe Sitemaps::DocumentService do
         expect(lastmod("#{site}/instruments/MSFT")).to eq("2026-08-24")
       end
 
+      it "dates a popular comparison by the newest session both assets have, and leaves out the rest", :aggregate_failures do
+        expect(lastmod("#{site}/compare/aapl-vs-msft")).to eq("2026-08-24")
+        expect(lastmod("#{site}/fr/compare")).to eq("2026-08-24")
+        expect(locs).not_to include("#{site}/compare/nvda-vs-amd")
+      end
+
       it "dates the home page by the newest price bar of any instrument" do
         expect(lastmod("#{site}/")).to eq("2026-10-30")
         expect(lastmod("#{site}/fr")).to eq("2026-10-30")

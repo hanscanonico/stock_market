@@ -1,0 +1,49 @@
+fr:
+  seo:
+    compare:
+      title: "Comparer deux actions ou ETF américains"
+      description: "Deux actions ou ETF américains côte à côte : dernière clôture, rendement total d'une semaine à cinq ans, écart au plus haut sur 52 semaines et progression depuis le même jour."
+  compare:
+    nav: "Comparer"
+    index:
+      title: "Comparer deux actions ou ETF"
+      dek: "Choisissez deux actions ou ETF américains pour voir leurs rendements, leur écart au plus haut sur 52 semaines et leur progression sur les mêmes jours."
+      first: "Premier"
+      second: "Second"
+      choose: "Choisir une action ou un ETF"
+      submit: "Comparer"
+      same: "Choisissez deux actions ou ETF différents."
+      popular: "Comparaisons populaires"
+    show:
+      seo_title: "%{first} vs %{second} : rendements et graphique comparés"
+      seo_description: "%{first_name} (%{first}) et %{second_name} (%{second}) côte à côte : rendement total d'une semaine à cinq ans, dividendes compris, écart au plus haut sur 52 semaines et progression depuis le même jour."
+      title: "%{first} vs %{second}"
+      dek: "%{first_name} et %{second_name}, sur les mêmes jours."
+      back: "← Toutes les comparaisons"
+      caption: "Chiffres à la clôture du %{date}, rendement total dividendes réinvestis."
+      figure: "Indicateur"
+      close: "Clôture"
+      year_high: "Sous le plus haut sur 52 semaines"
+      at_high: "À son plus haut"
+      method: "Chaque période va de la dernière clôture à sa date de début ou avant, jusqu'à la clôture ci-dessus. Les cours sont ajustés des divisions et des dividendes : chaque rendement inclut les dividendes réinvestis. Trois et cinq ans sont des rendements totaux, pas des moyennes annuelles."
+      chart_heading: "Progression depuis le %{date}"
+      past: "Ces chiffres décrivent le passé. Ils ne sont pas une prévision, et cette page ne dit pas lequel choisir."
+      other: "Comparer deux autres actions ou ETF"
+    chart:
+      title: "%{first} vs %{second}"
+      axis: "Progression (%)"
+    windows:
+      1W: "1 semaine"
+      1M: "1 mois"
+      3M: "3 mois"
+      YTD: "Depuis le 1er janvier"
+      1Y: "1 an"
+      3Y: "3 ans"
+      5Y: "5 ans"
+    notes:
+      ends: "Les deux colonnes s'arrêtent au %{date}, dernière séance commune aux deux."
+      stale: "Le %{date}, dernière séance commune aux deux, remonte à plus de dix jours : chaque période se compte à partir de ce jour."
+      starts: "Nos cours de %{symbol} commencent le %{date} : les périodes qui débutent avant portent un tiret dans les deux colonnes."
+      after_end: "Les périodes qui débutent après le %{date}, dernière séance commune aux deux, portent un tiret dans les deux colonnes."
+      year_range_short: "Nos cours de %{symbol} ne couvrent pas toutes les 52 semaines jusqu'au %{date} : l'écart au plus haut sur 52 semaines porte un tiret dans les deux colonnes."
+      year_range_low: "%{symbol} a clôturé sous un cent au cours de l'année : l'écart au plus haut sur 52 semaines porte un tiret dans les deux colonnes."

@@ -12,6 +12,7 @@ module LlmsTxt
       "/movers" => "seo.movers",
       "/best-performing-stocks" => "performers.llms_txt",
       "/stock-splits" => "stock_splits.llms_txt",
+      "/compare" => "seo.compare",
       "/screeners" => "seo.screener",
       "/screeners/oversold-stocks" => "seo.oversold",
       "/screeners/overbought-stocks" => "seo.overbought",
