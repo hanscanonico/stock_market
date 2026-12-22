@@ -55,6 +55,19 @@ RSpec.describe Outbox::ProcessEventsJob do
     expect(good.reload.processed_at).to be_present
   end
 
+  it "reports a failing event to Sentry" do
+    event = create(:outbox_event, asset: asset)
+    error = StandardError.new("boom")
+    skip_sentry_job_wrapper(described_class)
+    allow(Sentry).to receive(:initialized?).and_return(true)
+    allow(Sentry).to receive(:capture_exception)
+    allow(Indicators::SnapshotProjectionService).to receive(:call).and_raise(error)
+
+    described_class.perform_now
+
+    expect(Sentry).to have_received(:capture_exception).once.with(error, extra: { event_id: event.id })
+  end
+
   it "re-enqueues itself while a full batch remains" do
     stub_const("Outbox::ProcessEventsJob::BATCH_SIZE", 1)
     create(:outbox_event, asset: asset)

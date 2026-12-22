@@ -27,6 +27,16 @@ RSpec.describe QueueLagWatchdogJob do
             level: :error, extra: { "imports" => "2 hours and 10 minutes" })
   end
 
+  it "alerts on a critical job after an hour, without the imports allowance" do
+    enqueue("critical", waiting: 70.minutes)
+
+    described_class.perform_now
+
+    expect(Sentry).to have_received(:capture_message)
+      .with("QueueLagWatchdogJob: ready jobs stopped draining on critical",
+            level: :error, extra: { "critical" => "1 hour and 10 minutes" })
+  end
+
   it "alerts once, listing every lagging queue" do
     enqueue("notifications", waiting: 90.minutes)
     enqueue("critical", waiting: 2.hours)
