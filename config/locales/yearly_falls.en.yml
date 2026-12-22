@@ -1,0 +1,31 @@
+en:
+  yearly_falls:
+    nav: "Worst fall of each year"
+    seo:
+      title: "S&P 500 Intra-Year Declines and Annual Returns by Year"
+      description: "The worst fall of the S&P 500 within each year since 1958, with its dates and how the year ended. The same table for the CAC 40 since 1991."
+    llms_txt:
+      title: "Worst fall within each year for the S&P 500 and the CAC 40"
+      description: "How far each index fell from a high to a later low within each year, when, how the year ended, and how many years with a fall of 10% or more still ended higher."
+    title: "How far stocks fall within each year, and how the year ends"
+    intro: "Stocks fall at some point in every year, even the good ones. Here is the worst fall of each year for the S&P 500 and the CAC 40, from a high to the low that followed, and how the year itself ended. Everything is counted again after each session."
+    formats:
+      day: "%b\u00A0%-d"
+      short_day: "%b\u00A0%-d"
+      day_and_year: "%b\u00A0%-d,\u00A0%Y"
+      short_day_and_year: "%b\u00A0%-d,\u00A0%Y"
+    this_year_html: "In %{year}, up to %{date}, the worst fall is <strong>%{fall}</strong>, from %{from} to %{to}. Since the end of %{previous}: <strong>%{change}</strong>."
+    no_fall_html: "In %{year}, up to %{date}, the index has never closed lower than before. Since the end of %{previous}: <strong>%{change}</strong>."
+    corrections: "The index fell %{size}% or more within %{count} of %{total} full years, and %{higher} of those years still ended higher."
+    usual: "The worst fall reached %{median} or more in half of the full years. The average is %{average}."
+    calmest_and_hardest: "The calmest full year was %{calm_year} (%{calm}) and the hardest %{hard_year} (%{hard})."
+    table: "%{name}: worst fall and change of each year"
+    columns:
+      year: "Year"
+      fall: "Worst fall"
+      change: "Year's change"
+    reading:
+      title: "How to read these tables"
+      fall: "The worst fall runs from a high to the lowest close that followed it in the same year. The last close of the year before counts as a possible high, because the year's change starts from it too."
+      turn: "A fall that lasts beyond December is cut in two: each year shows its own part. The page on bear markets follows the falls of 20% or more from start to end."
+      closes: "Only closes count: a lower price during a session doesn't, and dividends are left out."

@@ -30,13 +30,10 @@ module Assets
       closes = closes_since_last_hole(asset, from: @from)
       return if closes.size < 2
 
-      moves = closes.each_cons(2).map { |(_, before), (date, close)| [date, percent(before, close)] }
+      moves = closes.each_cons(2).map { |(_, before), (date, close)| [date, change_percent(before, close)] }
       Result.new(first_date: closes.first.first, last_date: closes.last.first, sessions: moves.size,
                  sizes: count(moves, SIZES), years: yearly(moves))
     end
-
-    # Rounded far below what a close can show, so that an exact 1% isn't lost to binary fractions.
-    def percent(before, close) = (((close / before) - 1) * 100).round(9)
 
     def yearly(moves) = moves.group_by { |date, _| date.year }.transform_values { |year| count(year, YEARLY_SIZES) }
 

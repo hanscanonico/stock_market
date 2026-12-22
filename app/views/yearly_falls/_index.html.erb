@@ -1,0 +1,31 @@
+<h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<ul class="mt-2">
+  <li class="mt-1"><%= this_year_fall_text(index) %></li>
+  <% if index.full_years.any? %>
+    <li class="mt-1"><%= corrections_text(index) %></li>
+    <li class="mt-1"><%= usual_fall_text(index) %></li>
+    <li class="mt-1"><%= calmest_and_hardest_text(index) %></li>
+  <% end %>
+</ul>
+<% if index.recent_years.any? %>
+  <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("yearly_falls.table", name: index.name) %>">
+    <table class="period-table period-table-compact">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("yearly_falls.columns.year") %></th>
+          <th scope="col"><%= t("yearly_falls.columns.fall") %></th>
+          <th scope="col"><%= t("yearly_falls.columns.change") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% index.recent_years.each do |number, year| %>
+          <tr>
+            <th scope="row"><%= number %></th>
+            <td><%= article_percent(year.fall) %> <span class="period-table-note whitespace-normal"><%= fall_days(year) %></span></td>
+            <td class="<%= article_change_class(year.change) %>"><%= article_percent(year.change) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

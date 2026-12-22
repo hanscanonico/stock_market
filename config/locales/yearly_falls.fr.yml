@@ -1,0 +1,31 @@
+fr:
+  yearly_falls:
+    nav: "Plus forte baisse de chaque année"
+    seo:
+      title: "CAC 40 : la plus forte baisse de chaque année depuis 1991"
+      description: "La plus forte baisse du CAC 40 au cours de chaque année depuis 1991, avec ses dates et la façon dont l'année a fini. Même tableau pour le S&P 500."
+    llms_txt:
+      title: "Plus forte baisse de chaque année pour le CAC 40 et le S&P 500"
+      description: "De combien chaque indice a baissé d'un plus haut à un plus bas au cours de chaque année, à quelles dates, comment l'année a fini, et combien d'années avec une baisse de 10 % ou plus ont quand même fini en hausse."
+    title: "Jusqu'où la Bourse baisse chaque année, et comment l'année finit"
+    intro: "La Bourse baisse à un moment ou à un autre chaque année, même les bonnes. Voici la plus forte baisse de chaque année pour le CAC 40 et le S&P 500, d'un plus haut au plus bas qui l'a suivi, et la façon dont l'année a fini. Tout est recalculé après chaque séance."
+    formats:
+      day: "%-d\u00A0%B"
+      short_day: "%-d\u00A0%b"
+      day_and_year: "%-d\u00A0%B\u00A0%Y"
+      short_day_and_year: "%-d\u00A0%b\u00A0%Y"
+    this_year_html: "En %{year}, au %{date}, la plus forte baisse est de <strong>%{fall}</strong>, du %{from} au %{to}. Depuis fin %{previous} : <strong>%{change}</strong>."
+    no_fall_html: "En %{year}, au %{date}, l'indice n'a encore jamais clôturé plus bas qu'avant. Depuis fin %{previous} : <strong>%{change}</strong>."
+    corrections: "L'indice a baissé de %{size} % ou plus au cours de %{count} des %{total} années complètes, et %{higher} de ces années ont quand même fini en hausse."
+    usual: "La plus forte baisse a atteint %{median} ou plus une année sur deux. La moyenne est de %{average}."
+    calmest_and_hardest: "L'année complète la plus calme est %{calm_year} (%{calm}), la plus dure %{hard_year} (%{hard})."
+    table: "%{name} : plus forte baisse et variation de chaque année"
+    columns:
+      year: "Année"
+      fall: "Plus forte baisse"
+      change: "Sur l'année"
+    reading:
+      title: "Bien lire ces tableaux"
+      fall: "La plus forte baisse va d'un plus haut à la clôture la plus basse qui l'a suivi dans la même année. La dernière clôture de l'année précédente compte comme un plus haut possible, car la variation de l'année part d'elle aussi."
+      turn: "Une baisse qui se prolonge après décembre est coupée en deux : chaque année montre sa part. La page des marchés baissiers suit les baisses de 20 % ou plus du début à la fin."
+      closes: "Seules les clôtures comptent : un cours plus bas en cours de séance n'est pas retenu, et les dividendes sont laissés de côté."
