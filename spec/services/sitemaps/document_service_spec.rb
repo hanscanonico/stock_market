@@ -55,7 +55,7 @@ RSpec.describe Sitemaps::DocumentService do
     expect(xml).not_to include("my-sandbox", "retired-agent")
   end
 
-  %w[/screeners /screeners/oversold-stocks /screeners/overbought-stocks /movers /best-performing-stocks /stock-splits /investment_simulations /support].each do |path|
+  %w[/screeners /screeners/oversold-stocks /screeners/overbought-stocks /movers /best-performing-stocks /stock-splits /stock-alerts /investment_simulations /support].each do |path|
     it "lists #{path} in both languages" do
       expect(alternates("#{site}#{path}")).to include("fr" => "#{site}/fr#{path}")
       expect(alternates("#{site}/fr#{path}")).to include("en" => "#{site}#{path}")

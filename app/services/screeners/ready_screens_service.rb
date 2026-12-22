@@ -26,12 +26,10 @@ module Screeners
     # { slug => [Match] }
     def matches
       criteria = ReadyScreen::ALL.index_with(&:criteria)
-      stocks = session.stocks.to_a
-      answers = Indicators::ConditionEvaluationService.answers(criteria.values.product(stocks))
+      held = session.matches(criteria.values)
 
       criteria.to_h do |screen, condition|
-        held = stocks.select { |stock| answers.fetch([condition, stock]).holds? }
-        [screen.slug, screen.sort(held.map { |stock| match(stock, answers.fetch([condition, stock]).value) })]
+        [screen.slug, screen.sort(held.fetch(condition).map { |stock, value| match(stock, value) })]
       end
     end
 

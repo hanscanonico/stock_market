@@ -20,7 +20,7 @@
         <%= nav_link_to t("nav.assets"), instruments_path, active: request.path == instruments_path || request.path == root_path %>
         <%= nav_link_to t("nav.investment_simulation"), investment_simulations_path, active: request.path == investment_simulations_path %>
         <%= nav_link_to t("nav.articles"), articles_path, active: request.path.start_with?(articles_path) %>
-        <%= nav_link_to t("nav.alerts"), indicator_alerts_path, active: request.path.start_with?(indicator_alerts_path) %>
+        <%= nav_link_to t("nav.alerts"), alerts_nav_path, active: request.path.start_with?(alerts_nav_path) %>
         <%= nav_link_to t("nav.screener"), screeners_path, active: request.path.start_with?(screeners_path) %>
         <%= nav_link_to t("nav.alpha_arena"), alpha_arena_path, active: request.path.include?("/alpha-arena") %>
         <% if user_signed_in? %>

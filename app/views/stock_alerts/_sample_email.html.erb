@@ -1,0 +1,12 @@
+<% match = example.matches.first %>
+<div class="sample-email">
+  <p class="font-semibold"><%= t("indicator_alert_mailer.triggered.subject", count: 1) %></p>
+  <dl class="sample-email-facts text-sm mt-3">
+    <dt><%= t("indicator_alert_mailer.triggered.col_asset") %></dt>
+    <dd><%= match.symbol %> — <%= match.name %></dd>
+    <dt><%= t("indicator_alert_mailer.triggered.col_condition") %></dt>
+    <dd><%= alert_condition_summary(example.condition) %></dd>
+    <dt><%= t("indicator_alert_mailer.triggered.col_value") %></dt>
+    <dd><%= match.value.round(4) %></dd>
+  </dl>
+</div>
