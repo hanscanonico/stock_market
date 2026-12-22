@@ -137,8 +137,15 @@ RSpec.describe Assets::SyncService do
       store_price_on(10.days.ago.to_date)
       price_source.add_rows(symbol, [price_row(Date.current)])
 
-      expect { sync(description: "Ignored") }.not_to change(Asset, :count)
+      expect { sync }.not_to change(Asset, :count)
       expect(asset.reload).to have_attributes(name: "Apple Inc.", currency: "EUR", description: "Kept")
+    end
+
+    it "replaces its description with the one it was handed" do
+      store_price_on(10.days.ago.to_date)
+      price_source.add_rows(symbol, [price_row(Date.current)])
+
+      expect(sync(description: "Makes phones").description).to eq("Makes phones")
     end
 
     context "with its full history asked for" do

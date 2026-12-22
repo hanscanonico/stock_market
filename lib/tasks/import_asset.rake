@@ -26,17 +26,30 @@ COMPANY_SYMBOLS = {
   "NASDAQ" => "^IXIC"
 }.freeze
 
+IMPORT_ACTIONS = {
+  reread: "Re-read from 30 days before the newest stored bar (the full history if it has none, or if the source " \
+          "revised one)",
+  full: "Fetch the full history and replace the stored bars in its date range",
+  merge: "Add or overwrite the rows of %<file>s",
+  new: "Fetch the full history"
+}.freeze
+
 namespace :data do
   desc "Import asset data - unified task for all import scenarios"
   task import_asset: :environment do
-    company_name = ENV.fetch("COMPANY", nil).presence
-    symbol = ENV.fetch("SYMBOL", nil)
-    name = ENV.fetch("NAME", nil)
-    csv_file = ENV.fetch("CSV_FILE", nil)
-    description = ENV.fetch("DESCRIPTION", nil)
-    category = ENV.fetch("CATEGORY", nil)
-    mode = ENV.fetch("MODE", "auto") # auto, full, incremental, csv
-    dry_run = ENV.fetch("DRY_RUN", "false").downcase == "true"
+    company_name, symbol, name, csv_file, description, category =
+      %w[COMPANY SYMBOL NAME CSV_FILE DESCRIPTION CATEGORY].map { |key| ENV.fetch(key, nil).presence }
+    mode = ENV.fetch("MODE", nil).presence || "auto"
+    dry_run = ActiveModel::Type::Boolean.new.cast(ENV.fetch("DRY_RUN", nil))
+
+    refuse("COMPANY goes alone, without SYMBOL or CSV_FILE") if company_name && (symbol || csv_file)
+    refuse("Unknown MODE '#{mode}': use auto or full") unless %w[auto full].include?(mode)
+    refuse("MODE=full re-reads the price source; a CSV_FILE only adds rows") if mode == "full" && csv_file
+    if category && Asset::CATEGORIES.exclude?(category)
+      refuse("Unknown CATEGORY '#{category}': use one of #{Asset::CATEGORIES.join(', ')}")
+    end
+    refuse("CSV_FILE requires SYMBOL and NAME") if csv_file && !(symbol && name)
+    refuse("CSV_FILE #{csv_file} does not exist") if csv_file && !Rails.root.join(csv_file).exist?
 
     if company_name
       puts "=== Automatic Company Import: #{company_name} ==="
@@ -47,64 +60,44 @@ namespace :data do
       end
       puts "✅ Found stock symbol: #{symbol}"
       puts "   Stored name: #{Asset.find_by_symbol(symbol)&.name || '(none, new asset)'}"
-      mode = determine_import_mode(symbol)
-    elsif csv_file
-      unless symbol && name
-        puts "❌ CSV_FILE requires SYMBOL and NAME parameters"
-        puts "Usage: CSV_FILE=file.csv SYMBOL=symbol NAME='Asset Name' rails data:import_asset"
-        exit 1
-      end
-      mode = "csv"
-    elsif symbol
-      mode = determine_import_mode(symbol)
-    else
+    elsif !symbol
       show_usage
       exit 1
     end
 
-    name ||= Asset.find_by_symbol(symbol)&.name || company_name || symbol
-    description ||= "#{name} (#{symbol})"
+    matches = Asset.where("UPPER(symbol) = ?", symbol.upcase)
+    stored = matches.find_by(symbol: symbol) || matches.min_by(&:symbol)
+    symbol = stored&.symbol || symbol.upcase
+    if category && stored && category != stored.category
+      refuse("#{symbol} is stored as a #{stored.category}; CATEGORY only applies to a new asset")
+    end
+    category ||= stored&.category
+    report_stored(stored)
+    name ||= stored&.name || company_name || symbol
+    description ||= "#{name} (#{symbol})" unless stored
+    history = { "auto" => csv_file ? :merge : :reread, "full" => :full }.fetch(mode)
 
     if dry_run
-      detected_category = category || Asset.determine_category(symbol)
       puts "🔍 DRY RUN MODE - Preview only"
       puts "=" * 50
       puts "Asset Details:"
       puts "  Symbol: #{symbol}"
       puts "  Name: #{name}"
-      puts "  Description: #{description}"
-      puts "  Category: #{detected_category} #{category ? '(manual)' : '(auto-detected)'}"
+      puts "  Description: #{description || "#{stored.description.presence || 'none'} (kept)"}"
+      puts "  Category: #{category || "#{Asset.determine_category(symbol)} (auto-detected)"}"
       puts "  Mode: #{mode}"
-      puts "  CSV File: #{csv_file}" if csv_file
       puts ""
       puts "Import Actions:"
-      case mode
-      when "full"
-        puts "  • Download all historical data for #{symbol}"
-        puts "  • Import data to database"
-        puts "  • Create new stock record"
-      when "incremental"
-        puts "  • Download latest data since last import for #{symbol}"
-        puts "  • Import only new data to database"
-        puts "  • Update existing stock record"
-      when "csv"
-        puts "  • Import data from #{csv_file}"
-        puts "  • Create or update stock record"
-      end
+      puts "  • #{stored ? "Update the stored #{symbol}" : 'Create a new asset'}"
+      puts "  • #{format(IMPORT_ACTIONS.fetch(stored || csv_file ? history : :new), file: csv_file)}"
       puts ""
       puts "🔍 Dry run completed - no actual imports performed"
-      puts "To execute the import, remove DRY_RUN=true"
+      puts "To execute the import, remove DRY_RUN"
       exit 0
     end
 
-    case mode
-    when "full", "incremental"
-      puts(mode == "full" ? "🆕 New asset - downloading all historical data..." : "🔄 Fetching latest data...")
-      sync_asset(symbol, name, description, category)
-    when "csv"
-      puts "📊 Importing from CSV file..."
-      run_csv_import(csv_file, symbol, name, description, category)
-    end
+    price_source = csv_file ? PriceSources::CsvFileService.new(Rails.root.join(csv_file)) : Assets::SyncService.price_source
+    sync_asset(symbol, name, description, category, price_source: price_source, history: history)
 
     puts "✅ Import completed successfully!"
     puts "💡 For future updates, run: SYMBOL='#{symbol}' rails data:import_asset"
@@ -115,26 +108,24 @@ namespace :data do
   def show_usage
     puts "Usage options:"
     puts ""
-    puts "1. Company name (auto-detect symbol and mode):"
+    puts "1. Company name (auto-detect symbol), never with SYMBOL or CSV_FILE:"
     puts "   COMPANY='Apple Inc.' rails data:import_asset"
     puts ""
-    puts "2. Direct symbol import:"
+    puts "2. Direct symbol import (any case, matched to the stored symbol):"
     puts "   SYMBOL=AAPL NAME='Apple Inc.' rails data:import_asset"
     puts ""
-    puts "3. CSV file import:"
+    puts "3. CSV file import (adds or overwrites the file's rows):"
     puts "   CSV_FILE=aapl_data.csv SYMBOL=AAPL NAME='Apple Inc.' rails data:import_asset"
     puts ""
-    puts "4. Force full import:"
-    puts "   SYMBOL=AAPL NAME='Apple Inc.' MODE=full rails data:import_asset"
-    puts ""
-    puts "5. Force incremental import:"
-    puts "   SYMBOL=AAPL NAME='Apple Inc.' MODE=incremental rails data:import_asset"
+    puts "4. Re-read the whole history and replace the stored bars (not with CSV_FILE):"
+    puts "   SYMBOL=AAPL MODE=full rails data:import_asset"
     puts ""
     puts "Optional parameters:"
-    puts "  DESCRIPTION='Custom description' - Override description"
+    puts "  MODE=auto|full - auto (default) re-reads recent bars, or the whole history if needed"
+    puts "  DESCRIPTION='Custom description' - Replaces the description (a stored asset keeps its own without it)"
     puts "  CATEGORY='#{Asset::CATEGORIES.join('|')}'"
-    puts "    Override category (auto-detected if not provided)"
-    puts "  DRY_RUN=true - Preview mode (no actual imports)"
+    puts "    Category of a new asset (auto-detected if not provided)"
+    puts "  DRY_RUN=true (or 1) - Preview mode (no actual imports)"
     puts ""
     puts "Dry run examples:"
     puts "  DRY_RUN=true COMPANY='Apple Inc.' rails data:import_asset"
@@ -161,26 +152,19 @@ namespace :data do
     end
   end
 
-  def determine_import_mode(symbol)
-    existing_asset = Asset.find_by_symbol(symbol)
-    if existing_asset
-      puts "📊 Asset already exists in database with #{existing_asset.asset_values.count} records"
-      puts "📅 Latest date: #{existing_asset.latest_asset_value&.date&.strftime('%Y-%m-%d') || 'No data'}"
-      "incremental"
-    else
-      puts "🆕 New asset detected"
-      "full"
-    end
+  def refuse(message)
+    puts "❌ #{message}"
+    exit 1
   end
 
-  def run_csv_import(csv_file, symbol, name, description, category = nil)
-    puts "📊 Importing #{name} (#{symbol}) from #{csv_file}..."
-    sync_asset(symbol, name, description, category,
-               price_source: PriceSources::CsvFileService.new(Rails.root.join(csv_file)), history: :merge)
+  def report_stored(asset)
+    return puts("🆕 New asset detected") unless asset
+
+    puts "📊 Asset already exists in database with #{asset.asset_values.count} records"
+    puts "📅 Latest date: #{asset.latest_asset_value&.date&.strftime('%Y-%m-%d') || 'No data'}"
   end
 
-  def sync_asset(symbol, name, description, category, price_source: Assets::SyncService.price_source,
-                 history: :reread)
+  def sync_asset(symbol, name, description, category, price_source:, history:)
     category ||= Asset.determine_category(symbol)
     outcome = { symbol: symbol, name: name, category: category, price_source: price_source }
     begin

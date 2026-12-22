@@ -11,11 +11,14 @@ Daily updates need no setup. SolidQueue runs the recurring schedule in `config/r
 One unified task covers every scenario. Run it with no parameters to print usage.
 
 ```bash
-# By company name (auto-detects symbol and mode)
+# By company name (auto-detects the symbol)
 COMPANY='Apple Inc.' rails data:import_asset
 
-# By symbol (full import for new assets, incremental for existing ones)
+# By symbol (the full history for a new asset, recent bars for a stored one)
 SYMBOL=AAPL NAME='Apple Inc.' rails data:import_asset
+
+# Re-read the whole history and replace the stored bars
+SYMBOL=AAPL MODE=full rails data:import_asset
 
 # From a CSV file (requires SYMBOL and NAME)
 CSV_FILE=aapl_data.csv SYMBOL=AAPL NAME='Apple Inc.' rails data:import_asset
@@ -28,14 +31,14 @@ DRY_RUN=true SYMBOL=AAPL NAME='Apple Inc.' rails data:import_asset
 
 | Variable | Meaning |
 |----------|---------|
-| `COMPANY` | Company name; the task resolves the symbol from a built-in mapping, else from the one stored asset with exactly that name, ignoring case. Otherwise it imports nothing, exits 1 and lists up to 10 stored assets whose names contain the text: run it again with `SYMBOL`, taken from the list only if the company is in it |
-| `SYMBOL` | Yahoo Finance symbol (e.g. `AAPL`, `^GSPC`, `BTC-USD`) |
+| `COMPANY` | Company name, never together with `SYMBOL` or `CSV_FILE` (the task refuses both); the task resolves the symbol from a built-in mapping, else from the one stored asset with exactly that name, ignoring case. Otherwise it imports nothing, exits 1 and lists up to 10 stored assets whose names contain the text: run it again with `SYMBOL`, taken from the list only if the company is in it |
+| `SYMBOL` | Yahoo Finance symbol (e.g. `AAPL`, `^GSPC`, `BTC-USD`), in any case: the stored symbol it spells exactly, else one it matches ignoring case (the first in byte order, capitals first, if several do); a new asset is stored in capitals |
 | `NAME` | Display name; renames a stored asset. Without it a stored asset keeps its name, and a new one is named after `COMPANY` or the symbol. `CSV_FILE` still requires it: give the stored name to keep it |
-| `CSV_FILE` | Path to a CSV to import instead of downloading |
-| `MODE` | `auto` (default), `full`, `incremental`, or `csv` |
-| `CATEGORY` | One of `Asset::CATEGORIES` (`stock`, `crypto`, `index`, `foreign_exchange`, `commodity`, `interest_rate`, `etf`); auto-detected when omitted |
-| `DESCRIPTION` | Override the auto-generated description |
-| `DRY_RUN` | `true` prints the planned actions without importing |
+| `CSV_FILE` | Path to a CSV to import instead of downloading; it only adds or overwrites rows. A file that does not exist is refused |
+| `MODE` | `auto` (default) re-reads recent bars, or the whole history for a new asset or one the source has revised; `full` re-reads the whole history and replaces the stored bars in its date range, and does not combine with `CSV_FILE`. Any other value is refused |
+| `CATEGORY` | One of `Asset::CATEGORIES` (`stock`, `crypto`, `index`, `foreign_exchange`, `commodity`, `interest_rate`, `etf`); auto-detected when omitted. It only applies to a new asset: one other than a stored asset's own is refused, and so is an unknown one |
+| `DESCRIPTION` | Replaces the description. Without it a stored asset keeps its own, and a new one gets `NAME (SYMBOL)` |
+| `DRY_RUN` | `true` (or `1`) prints the planned actions without importing; it refuses what the real run refuses |
 
 ## What a Fetch Does
 
@@ -62,5 +65,7 @@ Asset.by_type(:crypto)
 ## Notes
 
 - Use Yahoo Finance symbol formats (`^GSPC` for S&P 500, `CAP.PA` for Euronext listings).
-- Prefer incremental mode (the `auto` default picks it for existing assets) — it fetches only new rows and database constraints prevent duplicates.
-- Full imports are for brand-new assets or repairing bad data.
+- `auto` is enough almost always: it already fetches the whole history when the source has revised a stored bar.
+- `auto` fails, exits 1 and records a failed sync for a stored asset whose newest bar is a week old or more when the source has no newer one, so a dead symbol stays stale; `MODE=full` accepts the old bars.
+- `MODE=full` is for repairing one asset's bars; `bin/rails data:refresh_history` does the same for every configured asset.
+- A blank variable counts as not given. Every refusal prints why, exits 1 and writes nothing.
