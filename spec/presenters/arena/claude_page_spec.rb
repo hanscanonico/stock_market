@@ -57,6 +57,42 @@ RSpec.describe Arena::ClaudePage do
     expect([page.tallies, page.baseline]).to eq([[], nil])
   end
 
+  describe "what was bought" do
+    let(:stocks) { create_list(:stock, 10) + create_list(:stock, 2) }
+    let(:round) { create(:arena_round, agent: opus, horizon: "week", started_on: monday, ends_on: monday + 6) }
+
+    before { create(:stock_value, asset: create(:etf, symbol: "SPY"), date: monday) }
+
+    def buy(in_round, asset, times = 1)
+      create_list(:arena_position, times, round: in_round, asset: asset, entry_date: monday)
+    end
+
+    it "lists the ten bought most often, with every one that ties for the last place" do
+      stocks.first(9).each { |stock| buy(round, stock, 3) }
+      stocks[9..10].each { |stock| buy(round, stock, 2) }
+      buy(round, stocks.last)
+
+      expect(page.favourites.map(&:first)).to match_array(stocks.first(11))
+    end
+
+    it "holds the random agent to the rounds a Claude agent played too" do
+      buy(round, stocks.first)
+      [[monday, "open", 2], [monday - 7, "settled", 4]].each do |starts, status, times|
+        buy(create(:arena_round, agent: monkey, horizon: "week", status: status, started_on: starts, ends_on: starts + 6),
+            stocks.first, times)
+      end
+
+      expect(page.random_purchases.bought).to eq(2)
+    end
+
+    it "never counts what a user's agent bought" do
+      own = create(:arena_agent, strategy_key: "random_monkey", horizon: "continuous", user: create(:user), public: false)
+      [round, create(:arena_round, agent: own, horizon: "continuous", ends_on: nil)].each { |each| buy(each, stocks.first) }
+
+      expect([page.purchases.bought, page.random_purchases.bought]).to eq([1, 0])
+    end
+  end
+
   {
     "behind" => [[0, 1], [0, 1], [2, 1]],
     "level" => [[0, 1], [2, 1]],

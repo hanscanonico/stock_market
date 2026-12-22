@@ -40,6 +40,66 @@ RSpec.describe "Arena Claude page" do
     end
   end
 
+  context "with purchases" do
+    let(:rising) { create(:stock, symbol: "PANW") }
+    let(:falling) { create(:stock, symbol: "NET") }
+
+    before do
+      close(create(:etf, symbol: "SPY"), 0 => 100, 2 => 101)
+      close(rising, 0 => 50, 2 => 55)
+      close(falling, 0 => 50, 2 => 40)
+    end
+
+    def close(asset, closes)
+      closes.each { |day, price| create(:stock_value, asset: asset, date: Date.new(2026, 11, 2) + day, base_price: price) }
+      asset.update!(current_price_date: Date.new(2026, 11, 4))
+    end
+
+    def buy(agent, asset)
+      round = create(:arena_round, agent: agent, horizon: "week", started_on: Date.new(2026, 11, 2),
+                                   ends_on: Date.new(2026, 11, 8))
+      create(:arena_position, round: round, asset: asset, entry_date: Date.new(2026, 11, 2))
+    end
+
+    def section = html.at("#purchases")
+
+    it "lists what Claude bought most and how it did against the S&P 500", :aggregate_failures do
+      buy(opus, rising)
+      buy(monkey, falling)
+      get "/alpha-arena/claude"
+
+      expect(section.at("p").text).to eq(
+        "Since Nov 2, 2026, the Claude models have made 1 purchase. 1 has a later closing price to judge it by. " \
+        "1 of those (100%) did better than the S&P 500 over the same days. The average change was +10.00%, against " \
+        "+1.00% for the S&P 500. In the same rounds, 0% of the purchases made at random did better."
+      )
+      expect(section.css("tbody tr").map { |row| row.css("td").map(&:text) }).to eq([["1", "+10.00%", "+1.00%"]])
+      expect(section.at("tbody th a")["href"]).to eq("/instruments/PANW")
+    end
+
+    it "says in French that none did better" do
+      buy(opus, falling)
+      get "/fr/alpha-arena/claude"
+
+      expect(section.at("p").text).to include("ont fait 1 achat.", "Aucun n'a fait mieux que le S&P 500")
+    end
+
+    it "agrees in French with the number that did better" do
+      buy(opus, falling)
+      buy(create(:arena_agent, strategy_key: "claude_haiku", horizon: "week"), rising)
+      get "/fr/alpha-arena/claude"
+
+      expect(section.at("p").text).to include("2 d'entre eux ont déjà", "1 (50%) a fait mieux que le S&P 500")
+    end
+
+    it "leaves the section out until a purchase has a later close" do
+      buy(opus, create(:stock, symbol: "NEW"))
+      get "/alpha-arena/claude"
+
+      expect(section).to be_nil
+    end
+  end
+
   it "stays out of search until a round has finished" do
     get "/alpha-arena/claude"
 
