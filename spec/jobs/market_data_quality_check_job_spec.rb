@@ -51,6 +51,26 @@ RSpec.describe MarketDataQualityCheckJob do
     expect_alert("closes outside the day's range: AAPL #{yesterday}")
   end
 
+  { "above the high" => 100.02, "below the low" => 98.98 }.each do |side, close|
+    it "alerts on a close 0.02% #{side}" do
+      store_bar(yesterday, close: 100.0, low: 99.0).update_columns(close: close)
+
+      described_class.perform_now
+
+      expect_alert("closes outside the day's range: AAPL #{yesterday}")
+    end
+  end
+
+  { "above the high" => 100.005, "below the low" => 98.995 }.each do |side, close|
+    it "accepts a close 0.005% #{side}" do
+      store_bar(yesterday, close: 100.0, low: 99.0).update_columns(close: close)
+
+      described_class.perform_now
+
+      expect(Sentry).not_to have_received(:capture_message)
+    end
+  end
+
   it "alerts on a one-day move over 50% with no split recorded" do
     store_bar(yesterday - 1, close: 100.0, stored_at: 2.days.ago)
     store_bar(yesterday, close: 4.0)
