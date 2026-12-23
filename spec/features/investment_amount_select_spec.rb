@@ -11,6 +11,33 @@ RSpec.describe "Investment Amount Quick Select", :js do
   end
 
   describe "amount quick select rendering" do
+    it "puts the cursor in the field from its label" do
+      visit investment_simulations_path
+      find("label", text: "Investment Amount:").click
+
+      expect(page).to have_css("input[name=amount]:focus")
+    end
+
+    { "/investment_simulations" => "Enter amount", "/fr/investment_simulations" => "Votre montant" }.each do |path, hint|
+      it "shows the whole hint on #{path}, arrows of the field included", :aggregate_failures do
+        visit path
+
+        expect(page).to have_field("amount", placeholder: hint)
+        text, room = page.evaluate_script(<<~JS)
+          (() => {
+            const field = document.querySelector("input[name=amount]"), style = getComputedStyle(field)
+            const pen = document.createElement("canvas").getContext("2d")
+            pen.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`
+            const sides = ["paddingLeft", "paddingRight", "borderLeftWidth", "borderRightWidth"]
+            const arrows = 24
+            return [pen.measureText(field.placeholder).width,
+                    field.offsetWidth - arrows - sides.reduce((sum, side) => sum + parseFloat(style[side]), 0)]
+          })()
+        JS
+        expect(text).to be_between(1, room)
+      end
+    end
+
     it "renders presets, custom input, and container with no amount active by default", :aggregate_failures do
       visit investment_simulations_path
 

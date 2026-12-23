@@ -11,7 +11,7 @@
   <% end %>
   <div class="amount-custom-label">
     <span><%= t("shared.amount.custom") %></span>
-    <input type="number" name="amount"
+    <input type="number" name="amount" id="amount"
            value="<%= current_amount %>"
            data-amount-select-target="input"
            data-action="input->amount-select#clearPresets"
