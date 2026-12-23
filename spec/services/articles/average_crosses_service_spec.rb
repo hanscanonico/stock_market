@@ -30,6 +30,13 @@ RSpec.describe Articles::AverageCrossesService do
       expect(death).to match([be_within(0.001).of(10), nil, nil])
     end
 
+    it "sums up what followed each kind of cross, and any day with both averages", :aggregate_failures do
+      expect(result.first_date).to eq(sessions[199])
+      expect(result.outcomes[:golden].map { |outcome| [outcome.rises, outcome.total] }).to eq([[1, 1], [0, 1], [0, 0]])
+      expect(result.outcomes[:death].map(&:change)).to match([be_within(0.001).of(10), nil, nil])
+      expect(result.outcomes[:any].map { |outcome| [outcome.rises, outcome.total] }).to eq([[75, 138], [0, 75], [0, 0]])
+    end
+
     it "gives the gap between the two averages at the last close", :aggregate_failures do
       expect(result.gap).to be_within(0.001).of(-34.146)
       expect(result.as_of).to eq(sessions.last)

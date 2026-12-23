@@ -29,6 +29,7 @@ RSpec.describe "French tool and support pages" do
     "/bear-markets" => "/fr/bear-markets",
     "/stock-market-corrections" => "/fr/stock-market-corrections",
     "/intra-year-declines" => "/fr/intra-year-declines",
+    "/golden-death-crosses" => "/fr/golden-death-crosses",
     "/record-highs" => "/fr/record-highs",
     "/returns-by-month" => "/fr/returns-by-month",
     "/returns-by-quarter" => "/fr/returns-by-quarter",

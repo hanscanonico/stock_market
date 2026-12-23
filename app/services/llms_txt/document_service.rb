@@ -23,6 +23,7 @@ module LlmsTxt
       "/bear-markets" => "bear_markets.llms_txt",
       "/stock-market-corrections" => "corrections.llms_txt",
       "/intra-year-declines" => "yearly_falls.llms_txt",
+      "/golden-death-crosses" => "average_crosses.llms_txt",
       "/record-highs" => "record_highs.llms_txt",
       "/market-milestones" => "milestones.llms_txt",
       "/latest-sessions" => "latest_sessions.llms_txt",

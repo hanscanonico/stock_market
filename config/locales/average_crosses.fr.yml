@@ -1,0 +1,44 @@
+fr:
+  average_crosses:
+    nav: "Golden et death cross"
+    seo:
+      title: "Golden cross et death cross\_: toutes les dates du CAC 40 et du S&P 500"
+      description: "La date de chaque golden cross et de chaque death cross du CAC 40 depuis 1990, du S&P 500 depuis 1928 et du Nasdaq 100, et ce que l'indice a fait dans l'année suivante."
+    llms_txt:
+      title: "Golden cross et death cross du CAC 40, du S&P 500 et du Nasdaq 100"
+      description: "Chaque croisement des moyennes à 50 et 200 jours\_: sa date, la variation sur 3, 6 et 12 mois à côté de celle qui suit n'importe quel jour, et la variation entre chaque death cross et le golden cross suivant."
+    title: "Tous les golden cross et death cross du CAC 40 et du S&P 500"
+    intro: "Un golden cross (croix dorée) est le jour où la moyenne à 50 jours d'un indice passe au-dessus de sa moyenne à 200 jours. Un death cross (croix de la mort) est le jour où elle passe en dessous. Voici tous ceux du CAC 40, du S&P 500 et du Nasdaq 100, et ce que l'indice a fait ensuite. Tout est recalculé après chaque séance."
+    state:
+      golden_html: "<strong>Le dernier croisement est un golden cross, le %{cross}.</strong> Le %{date}, la moyenne à 50 jours était %{gap} au-dessus de la moyenne à 200 jours."
+      death_html: "<strong>Le dernier croisement est un death cross, le %{cross}.</strong> Le %{date}, la moyenne à 50 jours était %{gap} en dessous de la moyenne à 200 jours."
+    count: "Golden cross depuis %{year}\_: %{golden}. Death cross\_: %{death}."
+    year_after: "Environ un an après un death cross, l'indice était plus haut dans %{death} cas sur %{deaths}. Après un golden cross, il l'était dans %{golden} cas sur %{goldens}, et après n'importe quel jour, dans %{usual} des cas."
+    buy_back: "Dans %{higher} cas sur %{total}, l'indice était plus haut au golden cross suivant qu'au death cross. Vendre au premier et racheter au second revenait donc à payer plus cher."
+    deepest: "La plus forte baisse entre les deux est de %{change}, du death cross du %{death} au golden cross du %{golden}."
+    after:
+      table: "%{name}\_: ce qui a suivi les croisements"
+      since: "Après"
+      s63: "3 mois"
+      s126: "6 mois"
+      s252: "12 mois"
+      golden: "Golden cross"
+      death: "Death cross"
+      any: "N'importe quel jour"
+      cases: "%{rises}/%{total}"
+      legend: "La variation médiane et, en dessous, le nombre de cas où l'indice était plus haut."
+    table: "%{name}\_: chaque death cross et le golden cross qui l'a suivi"
+    columns:
+      death: "Death cross"
+      golden: "Golden cross suivant"
+      change: "Entre les deux"
+    legend: "Sous chaque date, la variation environ un an après le croisement. Un tiret\_: ce jour n'est pas encore arrivé."
+    year_later: "1 an\_: %{change}"
+    alert: "Recevoir un e-mail au prochain croisement"
+    reading:
+      title: "Bien lire ces tableaux"
+      definition: "Les deux moyennes sont des moyennes simples, des 50 et des 200 dernières clôtures. Un croisement est daté de la première clôture qui fait passer la moyenne à 50 jours de l'autre côté de la moyenne à 200 jours."
+      changes: "Les variations vont de la clôture du jour du croisement à la clôture 63, 126 et 252 séances plus tard, soit environ 3, 6 et 12 mois. La médiane est la valeur du milieu\_: la moitié des variations étaient plus fortes. Les dividendes sont laissés de côté."
+      few: "Les croisements sont peu nombreux et les périodes qui les suivent se chevauchent souvent\_: quelques cas différents suffiraient à changer ces chiffres. Ils décrivent le passé, pas les chances après le prochain croisement."
+      guide_html: "%{guide} explique pourquoi le signal arrive tard, et teste une règle qui le suit."
+      guide: "Notre guide du golden cross et du death cross"
