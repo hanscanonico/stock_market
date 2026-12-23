@@ -9,6 +9,11 @@ module PriceChartDatasets
     end
   end
 
+  # The type each dataset is drawn with: its own, or the chart's.
+  def price_chart_types
+    page.evaluate_script("((chart) => chart.data.datasets.map((_, i) => chart.getDatasetMeta(i).type))(#{CHART_JS})")
+  end
+
   def record_page_errors
     page.execute_script(<<~JS)
       window.pageErrors = []

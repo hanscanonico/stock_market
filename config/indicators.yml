@@ -75,11 +75,9 @@ macd:
   datasets:
   - output: macd
     label: "MACD (12,26,9)"
-    style: { type: line }
   - output: signal
     label: "Signal (9)"
     color: rgb(249, 115, 22)
-    style: { type: line }
   - output: histogram
     label: "Histogram"
     bars_by: sign
@@ -662,11 +660,9 @@ ppo:
   datasets:
   - output: ppo
     label: "PPO (12,26,9)"
-    style: { type: line }
   - output: signal
     label: "Signal (9)"
     color: rgb(249, 115, 22)
-    style: { type: line }
   - output: histogram
     label: "Histogram"
     bars_by: sign

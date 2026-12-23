@@ -5,7 +5,7 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
-    LINE_STYLE = { borderWidth: 1.5, pointRadius: 0 }.freeze
+    LINE_STYLE = { type: "line", borderWidth: 1.5, pointRadius: 0 }.freeze
 
     def initialize(config:, asset_values:, warmup_values: [], periods: nil, params: {})
       @config = config
