@@ -16,7 +16,7 @@ en:
         zero: "None of the %{entrants} agents beat the S&P 500."
         one: "%{count} of %{entrants} agents beat the S&P 500."
         other: "%{count} of %{entrants} agents beat the S&P 500."
-      last: "Last finished round, %{period}: %{result}"
+      last: "Last finished round (%{horizon}), %{period}: %{result}"
       see: "See the standings"
       all: "All finished rounds"
       empty: "No round of this length has finished yet."

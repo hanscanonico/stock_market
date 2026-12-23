@@ -20,7 +20,7 @@ RSpec.describe "Alpha Arena — finished rounds" do
 
   it "leads from the leaderboard to a round's final standings", :aggregate_failures do
     visit alpha_arena_path
-    expect(page).to have_text("Last finished round, Dec 14 to Dec 21, 2026: Dog Catcher came first with +8.37%, " \
+    expect(page).to have_text("Last finished round (1 Week), Dec 14 to Dec 21, 2026: Dog Catcher came first with +8.37%, " \
                               "against +5.22% for the S&P 500.")
 
     click_link "See the standings"

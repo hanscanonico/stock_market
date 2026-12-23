@@ -17,7 +17,7 @@ module Arena
     end
 
     def selected_horizon
-      horizons.find { |horizon| horizon == @params[:horizon] } || LeaderboardPage::DEFAULT_HORIZON
+      horizons.find { |horizon| horizon == @params[:horizon] } || Agent::SHORTEST_HORIZON
     end
 
     def rounds

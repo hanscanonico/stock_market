@@ -8,7 +8,7 @@
   </td>
   <td class="font-semibold">
     <%= round.winner.agent.name %>
-    <%= render "arena/results/joined", entry: round.winner if round.joined_late?(round.winner) %>
+    <%= render "arena/results/joined", joined_on: round.winner.started_on if round.joined_late?(round.winner) %>
   </td>
   <td class="font-mono text-right <%= arena_return_class(round.winner.return_pct) %>"><%= arena_pct(round.winner.return_pct) %></td>
   <td class="font-mono text-right"><%= arena_pct(round.benchmark_return_pct) %></td>

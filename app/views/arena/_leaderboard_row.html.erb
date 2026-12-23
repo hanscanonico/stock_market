@@ -3,12 +3,15 @@
   <td class="font-semibold">
     <%= link_to row[:agent].name, alpha_arena_agent_path(row[:agent].slug), data: { turbo_frame: "_top" } %>
     <span class="hidden-mobile block text-xs text-muted font-normal"><%= row[:strategy] %></span>
+    <%= render "arena/results/joined", joined_on: row[:joined_on] if row[:joined_on] %>
   </td>
   <td class="font-mono text-right <%= arena_return_class(row[:current_return]) %>"><%= arena_pct(row[:current_return]) %></td>
   <td class="font-mono text-right nowrap <%= arena_return_class(row[:edge]) %>"><%= arena_points(row[:edge]) %></td>
-  <td class="font-mono text-right nowrap"><%= t("arena.table.beaten_of", beaten: row[:beaten_rounds], count: row[:settled_rounds]) if row[:settled_rounds].positive? %></td>
-  <td class="font-mono text-right <%= arena_return_class(row[:avg_return]) %>"><%= arena_pct(row[:avg_return]) %></td>
-  <td class="font-mono text-right"><%= row[:wins] %></td>
+  <% if finished_rounds %>
+    <td class="font-mono text-right nowrap"><%= t("arena.table.beaten_of", beaten: row[:beaten_rounds], count: row[:settled_rounds]) if row[:settled_rounds].positive? %></td>
+    <td class="font-mono text-right <%= arena_return_class(row[:avg_return]) %>"><%= arena_pct(row[:avg_return]) %></td>
+    <td class="font-mono text-right"><%= row[:wins] %></td>
+  <% end %>
   <td class="font-mono text-right"><%= arena_money(row[:fees_paid]) %></td>
   <td class="font-mono text-right">
     <%= link_to row[:trades_count] ? arena_count(row[:trades_count]) : "—", alpha_arena_agent_path(row[:agent].slug, anchor: "transactions"), data: { turbo_frame: "_top" } %>

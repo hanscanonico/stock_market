@@ -47,7 +47,7 @@ module Arena
     def agent_pages
       @agent_pages ||= begin
         keys = StrategyRegistry.claude_keys
-        Agent.active.listed.where(user_id: nil, strategy_key: keys, horizon: LeaderboardPage::DEFAULT_HORIZON)
+        Agent.active.listed.where(user_id: nil, strategy_key: keys, horizon: Agent::SHORTEST_HORIZON)
              .sort_by { |agent| keys.index(agent.strategy_key) }
              .map { |agent| AgentPage.new(agent: agent, paginate: RECENT) }
       end

@@ -3,7 +3,7 @@
   <td class="font-mono"><%= entry.rank %></td>
   <td class="font-semibold">
     <%= link_to_if entry.agent.active?, entry.agent.name, alpha_arena_agent_path(entry.agent) %>
-    <%= render "arena/results/joined", entry: entry if round.joined_late?(entry) %>
+    <%= render "arena/results/joined", joined_on: entry.started_on if round.joined_late?(entry) %>
   </td>
   <td class="font-mono text-right <%= arena_return_class(entry.return_pct) %>"><%= arena_pct(entry.return_pct) %></td>
   <td class="font-mono text-right"><%= arena_pct(entry.benchmark_return_pct) %></td>

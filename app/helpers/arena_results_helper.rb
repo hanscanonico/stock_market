@@ -21,7 +21,8 @@ module ArenaResultsHelper
   end
 
   def arena_last_result(round)
-    t("arena.results.last", period: arena_period(round), result: arena_winner_sentence(round))
+    t("arena.results.last", horizon: t("arena.horizons.#{round.horizon}"), period: arena_period(round),
+                            result: arena_winner_sentence(round))
   end
 
   # What sets a round apart from a normal one.
