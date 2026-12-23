@@ -24,6 +24,20 @@ RSpec.describe "Investment simulation chart on a phone", :js do
     JS
   end
 
+  it "keeps each figure of the French details apart from its label, inside the card", :aggregate_failures do
+    emulate_width(320)
+    visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, start_date: 1.year.ago.to_date.to_s, locale: :fr)
+
+    rows = page.evaluate_script(<<~JS)
+      [...document.querySelectorAll(".detail-row")].map((row) => {
+        const [label, value] = [...row.children].map((part) => part.getBoundingClientRect())
+        return { gap: value.left - label.right, overflow: row.scrollWidth - row.clientWidth }
+      })
+    JS
+    expect(rows.size).to eq(5)
+    expect(rows).to all(include("gap" => be > 8, "overflow" => be <= 0))
+  end
+
   [390, 360].each do |width|
     context "with a #{width} px wide screen" do
       before { emulate_width(width) }

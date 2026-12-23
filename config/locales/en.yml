@@ -532,6 +532,7 @@ en:
       return_difference: "Return Difference:"
       value_difference: "Value Difference:"
       two_currencies: "These two results are in different currencies. Each return is in its asset's own currency and leaves out exchange-rate changes."
+      futures: "Commodity prices here are those of futures contracts, which expire. To stay invested, a holder replaces each contract with the next one, at another price, and can end up with more or less than this result, sometimes by a lot."
       frequency: "Investment Frequency:"
       investment_count: "Number of Investments:"
       total_shares: "Total Shares:"
