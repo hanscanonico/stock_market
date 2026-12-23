@@ -479,6 +479,9 @@ en:
           zero: "On the last day, none of the %{total} held it."
           one: "On the last day, %{count} of the %{total} held it."
           other: "On the last day, %{count} of the %{total} held it."
+        left_out:
+          one: "%{count} other strategy is left out until its next test, because its last one covers other days."
+          other: "%{count} other strategies are left out until their next test, because their last one covers other days."
         caveat: "Hypothetical results on past prices, which don't predict future returns."
       comparison:
         title: "Comparison: %{main} vs %{comparison}"

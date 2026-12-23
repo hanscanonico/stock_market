@@ -163,7 +163,7 @@ module Sitemaps
     def add_arena_assets(builder)
       Arena::SingleAssetResults.build.compared.each do |symbol, tests|
         add_localized_urls(builder, "/alpha-arena/strategies/#{symbol.downcase}", priority: "0.7", changefreq: "daily",
-                                                                                  lastmod: tests.ends_on)
+                                                                                  lastmod: tests.data_through)
       end
     end
 

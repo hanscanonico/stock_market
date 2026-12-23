@@ -21,6 +21,12 @@ module ArenaAssetStrategiesHelper
                                          value: arena_money(page.best.value), holding: arena_money(page.holding.value))
   end
 
+  def arena_row_win_rate(row) = row.record&.any? ? arena_trades_won(row.record).first : "—"
+
+  def arena_asset_chart_note(page)
+    t(page.best == page.calmest ? "two" : "three", scope: "arena.asset_strategies.chart")
+  end
+
   def arena_calmest_strategy(page)
     t("arena.asset_strategies.calmest", calmest: page.calmest.name, drop: arena_pct(page.calmest.drop),
                                         holding: arena_pct(page.holding.drop))

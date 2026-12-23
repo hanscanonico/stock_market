@@ -28,7 +28,7 @@ RSpec.describe "Arena strategies on one asset" do
   it "opens with the strategy that finished first, for visitors and for search engines", :aggregate_failures do
     get "/alpha-arena/strategies/btc-usd"
 
-    answer = "“Golden cross” finished first of the 2 strategies tested on Bitcoin. It turned $100,000 into $120,000. " \
+    answer = "“Golden cross” finished first of the 2 strategies compared on Bitcoin. It turned $100,000 into $120,000. " \
              "Simply holding made it $105,000."
     expect(text("h1")).to eq("Which trading strategy worked best on Bitcoin?")
     expect(text(".arena-lead")).to eq(answer)
@@ -41,8 +41,8 @@ RSpec.describe "Arena strategies on one asset" do
   it "says so if even the best one made less than holding" do
     get "/alpha-arena/strategies/spy"
 
-    expect(text(".arena-lead")).to eq("“Breakout” finished first of the 3 strategies tested on the S&P 500 (SPY), but behind simply " \
-                                      "holding. It turned $100,000 into $103,000. Holding made it $105,000.")
+    expect(text(".arena-lead")).to eq("“Breakout” finished first of the 3 strategies compared on the S&P 500 (SPY), but didn't beat " \
+                                      "simply holding. It turned $100,000 into $103,000. Holding made it $105,000.")
   end
 
   it "ranks the strategies with simply holding, and draws the first, the calmest and holding", :aggregate_failures do
@@ -76,9 +76,21 @@ RSpec.describe "Arena strategies on one asset" do
   it "tells how the first one did on the other assets that can be compared", :aggregate_failures do
     get "/alpha-arena/strategies/btc-usd"
 
-    expect(response.parsed_body.text).to include("“Golden cross” didn't finish first on any of the other assets we test.")
+    expect(response.parsed_body.text).to include("On the other assets below, “Golden cross” never finished first.")
     expect(rows("Did the winner also win elsewhere?")).to eq([["S&P 500 (SPY)", "Breakout", "2 of 3"]])
     expect(response.parsed_body.css("a[href='/alpha-arena/strategies/spy']")).to be_present
+  end
+
+  it "says which strategies are left out because their test covers other days", :aggregate_failures do
+    store("rsi_30_70", "BTC-USD", 50, ends_on: Date.new(2025, 4, 29))
+    note = "1 other strategy is left out until its next test, because its last one covers other days."
+
+    %w[/alpha-arena/strategies/btc-usd /instruments/BTC-USD].each do |path|
+      get path
+      expect(response.parsed_body.text.squish).to include("1 of the 2 beat simply holding.").and include(note)
+    end
+    get "/alpha-arena/strategies/spy"
+    expect(response.body).not_to include("left out")
   end
 
   it "is translated, and linked from the tests and the asset's own page", :aggregate_failures do

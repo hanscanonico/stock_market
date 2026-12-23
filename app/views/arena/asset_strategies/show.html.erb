@@ -8,7 +8,7 @@
   <header class="arena-header mb-6">
     <h1 class="arena-title"><%= headline %></h1>
     <p class="arena-lead"><%= arena_best_strategy(@page) %></p>
-    <p><%= @page.tests.tally %> <%= arena_calmest_strategy(@page) %></p>
+    <p><%= @page.tests.tally %> <%= arena_calmest_strategy(@page) %> <%= @page.tests.left_out_note %></p>
     <p class="text-muted"><%= t("assets.show.strategy_tests.lead", from: arena_date(@page.starts_on), to: arena_date(@page.ends_on)) %></p>
     <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
     <%= render "shared/share_button" %>
@@ -19,7 +19,7 @@
 
   <section class="arena-panel">
     <h2 class="arena-panel-title"><%= t("arena.backtests.show.equity") %></h2>
-    <p class="text-sm text-muted m-0"><%= t(@page.best == @page.calmest ? "two" : "three", scope: "arena.asset_strategies.chart") %></p>
+    <p class="text-sm text-muted m-0"><%= arena_asset_chart_note(@page) %></p>
     <%= render "arena/line_chart", data: @page.chart_data, options: @page.chart_options, label: t("arena.backtests.show.equity") %>
   </section>
 

@@ -21,8 +21,8 @@
           <td class="font-mono text-right"><%= arena_money(row.value) %></td>
           <td class="font-mono text-right"><%= arena_pct(row.annual_return_pct) %></td>
           <td class="font-mono text-right"><%= arena_pct(row.drop) %></td>
-          <td class="font-mono text-right nowrap"><%= row.record&.any? ? arena_trades_won(row.record).first : "—" %></td>
-          <td class="font-mono text-right"><%= row.example ? arena_share(row.record&.days_invested_pct) || "—" : arena_share(100) %></td>
+          <td class="font-mono text-right nowrap"><%= arena_row_win_rate(row) %></td>
+          <td class="font-mono text-right"><%= arena_share(row.invested_pct) || "—" %></td>
         <% end %>
       <% end %>
     </tbody>
