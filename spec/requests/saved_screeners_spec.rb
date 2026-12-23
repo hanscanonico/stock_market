@@ -30,8 +30,8 @@ RSpec.describe "SavedScreeners" do
 
     context "with one screen more than a page holds" do
       before do
-        row = build(:saved_screener, user: pro_user, name: "Newer screen")
-              .attributes.except("id", "created_at", "updated_at")
+        row = build(:saved_screener, user: pro_user, name: "Newer screen", created_at: Time.current)
+              .attributes.except("id", "updated_at")
         SavedScreener.insert_all(Array.new(Pagy::OPTIONS[:limit]) { row })
         SavedScreener.insert_all([row.merge("name" => "Oldest screen", "created_at" => 1.day.ago)])
         sign_in pro_user
