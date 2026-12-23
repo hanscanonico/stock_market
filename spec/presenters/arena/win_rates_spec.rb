@@ -37,6 +37,16 @@ RSpec.describe Arena::WinRates do
     expect(rates).to have_attributes(extremes: nil, tallies: nil)
   end
 
+  it "names no strategy that shares its win rate, to the percent shown", :aggregate_failures do
+    store("golden_cross", closed_trades_count: 250, winning_trades_count: 182)
+    store("breakout", closed_trades_count: 11, winning_trades_count: 8)
+    store("rsi_30_70", winning_trades_count: 3)
+    expect(rates.extremes).to be_nil
+
+    store("macd_crossover")
+    expect(Arena::SingleAssetResults.build.win_rates.extremes.map(&:example_key)).to eq(%w[macd_crossover rsi_30_70])
+  end
+
   it "has nothing to compare before two strategies have a record" do
     store("golden_cross")
     store("breakout", closed_trades_count: nil)

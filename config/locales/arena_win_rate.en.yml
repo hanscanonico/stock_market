@@ -10,14 +10,14 @@ en:
       scope: "%{strategies} well-known strategies on %{assets} assets, one at a time, from %{from} to %{to}."
       bands:
         heading: "Results by win rate"
-        answer: "In the group that won least often, the median test ended with %{least} of what holding the asset left. In the group that won most often, it ended with %{most}."
+        answer: "In the group that won least often, the median final amount was %{least} of what holding the asset left. In the group that won most often, it was %{most}."
         lowest: "%{to} or less"
-        middle: "%{from} to %{to}"
+        middle: "Over %{from} to %{to}"
         highest: "Over %{from}"
         tests: "Tests"
         beat: "Beat holding"
         kept: "Final amount vs holding"
-        note: "The last two columns are medians: half of the group is above, half below. A final amount of 50% means the strategy ended with half of what simply holding the asset left."
+        note: "The final amount and the time invested are medians, the middle value of each group. A final amount of 50% means the strategy ended with half of what simply holding the asset left."
       one_asset:
         heading: "Win rates on the S&P 500"
       every_test:
@@ -28,9 +28,9 @@ en:
         heading: "Why a high win rate isn't enough"
         size: "A win rate counts the wins, not how much each one brings."
         sizes: "On the S&P 500, “%{strategy}” won %{share} of its trades. Its average win was %{win}, its average loss %{loss}."
-        break_even: "The win rate that breaks even is the average loss divided by the sum of the average win and the average loss. With wins of 2% and losses of 1%, one trade in three is enough. With wins of 1% and losses of 3%, it takes three in four."
+        break_even: "The win rate that breaks even is the size of the average loss divided by the sizes of the average win and the average loss added together. With wins of 2% and losses of 1%, it is about one trade in three. With wins of 1% and losses of 3%, about three in four."
         cash: "Selling at the first gain makes for many small wins, then days or months in cash until the next signal. When the asset rises in the meantime, the strategy misses it. That's why the tables also give the time invested."
-        drops: "Time in cash has a good side too: %{calmer} of these %{total} tests had a smaller worst drop than holding."
+        drops: "The worst drop is another matter: it was smaller than when holding in %{calmer} of these %{total} tests."
       method:
         won: "Each test starts with %{stake} and pays trading costs. A trade is won when the sale brings back more than the purchase cost, with those costs included."
         closed: "A position still open on the last day isn't counted as a trade. Tests with fewer than %{count} closed trades are left out of the groups and totals."

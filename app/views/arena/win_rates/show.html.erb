@@ -18,9 +18,7 @@
   </header>
 
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.win_rate.bands.heading") %></h2>
-  <% if rates.bands.many? %>
-    <p class="mb-3"><%= t("arena.win_rate.bands.answer", least: arena_share(rates.bands.first.kept), most: arena_share(rates.bands.last.kept)) %></p>
-  <% end %>
+  <% if (answer = arena_win_rate_bands_answer(rates.bands)) %><p class="mb-3"><%= answer %></p><% end %>
   <%= render "bands", bands: rates.bands %>
   <p class="text-sm text-muted mb-6"><%= t("arena.win_rate.bands.note") %></p>
 

@@ -9,7 +9,7 @@ module ArenaWinRatesHelper
     [t("arena.trade_record.few", **counts), t("arena.trade_record.few_note", count: record.closed_trades_count)]
   end
 
-  # Nil while every strategy wins as often.
+  # Nil while no strategy stands out at one end.
   def arena_win_rate_extremes(rates)
     most, least = rates.extremes
     return unless most
@@ -29,11 +29,16 @@ module ArenaWinRatesHelper
   # What the strategy that wins least often makes and loses on a trade.
   def arena_win_rate_sizes(rates)
     _, least = rates.extremes
-    return unless least
+    record = least&.trade_record
+    return unless record&.average_win_pct && record.average_loss_pct
 
-    record = least.trade_record
     t("arena.win_rate.why.sizes", strategy: least.template.name, share: arena_share(record.win_rate_pct),
                                   win: arena_pct(record.average_win_pct), loss: arena_pct(record.average_loss_pct))
+  end
+
+  def arena_win_rate_bands_answer(bands)
+    least, most = bands.values_at(0, -1).map { |band| arena_share(band.kept) }
+    t("arena.win_rate.bands.answer", least: least, most: most) if bands.many? && least && most
   end
 
   def arena_win_rate_band(band)

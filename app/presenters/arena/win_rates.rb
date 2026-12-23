@@ -23,10 +23,10 @@ module Arena
                         .sort_by { |result| [-result.trade_record.win_rate_pct, -result.final_value] }
     end
 
-    # Unless they all won as often, to the percent shown.
+    # Unless another strategy won as often as one of them, to the percent shown.
     def extremes
-      most, least = rows.values_at(0, -1)
-      [most, least] if most.trade_record.win_rate_pct.round > least.trade_record.win_rate_pct.round
+      shown = rows.map { |result| result.trade_record.win_rate_pct.round }
+      rows.values_at(0, -1) if shown.values_at(0, -1).all? { |rate| shown.one?(rate) }
     end
 
     # The tests that won more than half of their trades, then the others; nil while either has too few to count.

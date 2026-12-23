@@ -10,14 +10,14 @@ fr:
       scope: "%{strategies} stratégies connues, sur %{assets} actifs pris un par un, du %{from} au %{to}."
       bands:
         heading: "Les résultats selon le taux de réussite"
-        answer: "Dans le groupe qui gagne le moins souvent, le test médian finit avec %{least} de ce que donnait la conservation de l'actif. Dans le groupe qui gagne le plus souvent, il finit avec %{most}."
+        answer: "Dans le groupe qui gagne le moins souvent, le montant final médian atteint %{least} de ce que donnait la conservation de l'actif. Dans le groupe qui gagne le plus souvent, il atteint %{most}."
         lowest: "%{to} ou moins"
-        middle: "De %{from} à %{to}"
+        middle: "Plus de %{from}, jusqu'à %{to}"
         highest: "Plus de %{from}"
         tests: "Tests"
         beat: "Mieux que conserver"
         kept: "Montant final / conservation"
-        note: "Les deux dernières colonnes sont des médianes\_: la moitié du groupe est au-dessus, l'autre au-dessous. Un montant final de 50% signifie que la stratégie finit avec la moitié de ce que donnait la simple conservation."
+        note: "Le montant final et le temps investi sont des médianes, la valeur du milieu de chaque groupe. Un montant final de 50% signifie que la stratégie finit avec la moitié de ce que donnait la simple conservation."
       one_asset:
         heading: "Les taux de réussite sur le S&P 500"
       every_test:
@@ -28,9 +28,9 @@ fr:
         heading: "Pourquoi un taux de réussite élevé ne suffit pas"
         size: "Un taux de réussite compte les gains, pas ce que chacun rapporte."
         sizes: "Sur le S&P 500, «\_%{strategy}\_» a gagné sur %{share} de ses positions revendues. Son gain moyen était de %{win}, sa perte moyenne de %{loss}."
-        break_even: "Le taux de réussite qui équilibre les comptes est la perte moyenne divisée par la somme du gain moyen et de la perte moyenne. Avec des gains de 2% et des pertes de 1%, une transaction gagnante sur trois suffit. Avec des gains de 1% et des pertes de 3%, il en faut trois sur quatre."
+        break_even: "Le taux de réussite qui équilibre les comptes est la taille de la perte moyenne, divisée par la somme des tailles du gain moyen et de la perte moyenne. Avec des gains de 2% et des pertes de 1%, c'est environ une transaction gagnante sur trois. Avec des gains de 1% et des pertes de 3%, environ trois sur quatre."
         cash: "Vendre au premier gain donne beaucoup de petits gains, puis des jours ou des mois en liquidités jusqu'au signal suivant. Si l'actif monte entre-temps, la stratégie n'en profite pas. C'est pourquoi les tableaux donnent aussi le temps investi."
-        drops: "Le temps passé en liquidités a aussi un avantage\_: sur ces %{total} tests, la plus forte baisse a été moins profonde qu'en conservant l'actif dans %{calmer} cas."
+        drops: "Pour la plus forte baisse, c'est une autre histoire\_: elle a été moins profonde qu'en conservant l'actif dans %{calmer} de ces %{total} tests."
       method:
         won: "Chaque test part de %{stake} et paie des frais de transaction. Une transaction est gagnante si la vente rapporte plus que l'achat n'a coûté, ces frais compris."
         closed: "Une position encore ouverte le dernier jour ne compte pas comme une transaction. Les tests qui ont revendu moins de %{count} positions sont laissés hors des groupes et des totaux."

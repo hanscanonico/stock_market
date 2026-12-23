@@ -37,8 +37,8 @@ RSpec.describe "Arena win rates" do
       get arena_win_rate_path
 
       expect(rows("Results by win rate").map { |cells| cells.first(4) })
-        .to eq([["35% or less", "1", "1", "107%"], ["35% to 50%", "1", "1", "107%"], ["Over 70%", "2", "0", "50%"]])
-      expect(response.body).to include("the median test ended with 107% of what holding the asset left")
+        .to eq([["35% or less", "107%", "1", "1"], ["Over 35% to 50%", "107%", "1", "1"], ["Over 70%", "50%", "0", "2"]])
+      expect(response.body).to include("the median final amount was 107% of what holding the asset left")
       expect(rows("Win rates on the S&P 500").map { |cells| cells.values_at(1, 5) })
         .to eq([["—", "$105,000"], ["90%", "$52,500"], ["30%", "$112,000"]])
       expect(rows("The win rate of every test")).to eq([["Golden cross", "3 of 4", "—"], ["RSI 30 to 70", "90%", "80%"],
@@ -56,7 +56,7 @@ RSpec.describe "Arena win rates" do
       get arena_win_rate_path
 
       expect(text(".arena-notes")).to include("“200-day average” won 30% of its trades. Its average win was +17.84%, its average loss -1.39%.")
-      expect(text(".arena-notes")).to include("3 of these 4 tests had a smaller worst drop than holding.")
+      expect(text(".arena-notes")).to include("it was smaller than when holding in 3 of these 4 tests.")
     end
 
     it "is translated, and linked from the tests in the same language", :aggregate_failures do

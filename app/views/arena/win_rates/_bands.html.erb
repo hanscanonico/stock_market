@@ -4,9 +4,9 @@
     <thead>
       <tr>
         <th scope="col"><%= t("arena.trade_record.won") %></th>
-        <th scope="col" class="text-right"><%= t("arena.win_rate.bands.tests") %></th>
-        <th scope="col" class="text-right"><%= t("arena.win_rate.bands.beat") %></th>
         <th scope="col" class="text-right"><%= t("arena.win_rate.bands.kept") %></th>
+        <th scope="col" class="text-right"><%= t("arena.win_rate.bands.beat") %></th>
+        <th scope="col" class="text-right"><%= t("arena.win_rate.bands.tests") %></th>
         <th scope="col" class="text-right"><%= t("arena.trade_record.invested") %></th>
       </tr>
     </thead>
@@ -14,9 +14,9 @@
       <% bands.each do |band| %>
         <tr>
           <th scope="row"><%= arena_win_rate_band(band) %></th>
-          <td class="font-mono text-right"><%= band.total %></td>
+          <td class="font-mono text-right"><%= arena_share(band.kept) || "—" %></td>
           <td class="font-mono text-right"><%= band.won %></td>
-          <td class="font-mono text-right"><%= arena_share(band.kept) %></td>
+          <td class="font-mono text-right"><%= band.total %></td>
           <td class="font-mono text-right"><%= arena_share(band.invested) %></td>
         </tr>
       <% end %>
