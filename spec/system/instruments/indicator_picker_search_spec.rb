@@ -19,6 +19,17 @@ RSpec.describe "Searching the indicator picker", :js do
     expect(dialog).to have_no_text("Rechercher des indicateurs")
   end
 
+  it "finds a French name typed without its accents, or with a curly apostrophe", :aggregate_failures do
+    visit "/fr/instruments/AAPL"
+    click_button I18n.t("indicator_picker.add_indicator", locale: :fr)
+
+    { "ecart" => "Écart-Type", "Écart" => "Écart-Type", "ponderee" => "Moyenne Mobile Pondérée (WMA)",
+      "ligne d’accu" => "Ligne d'Accumulation/Distribution (ADL)" }.each do |typed, name|
+      find("dialog[open]").find_field(type: "search").fill_in(with: typed)
+      expect(page).to have_css(".indicator-picker-row", count: 1, text: name)
+    end
+  end
+
   it "shows only the indicators that match, and all of them again once reopened", :aggregate_failures do
     visit "/instruments/AAPL"
     click_button I18n.t("indicator_picker.add_indicator")

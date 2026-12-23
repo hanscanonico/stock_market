@@ -1,5 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 
+// The same letters for "Écart" and "ecart", and an iPhone types a curly apostrophe.
+const fold = (text) => text.normalize("NFD").replace(/[\p{M}'’]/gu, "").toLowerCase()
+
 export default class extends Controller {
   static targets = ["dialog", "search", "list", "row", "group", "addBtn"]
   static values = { symbol: String }
@@ -30,9 +33,9 @@ export default class extends Controller {
   }
 
   filter() {
-    const q = this.searchTarget.value.trim().toLowerCase()
+    const q = fold(this.searchTarget.value.trim())
     this.rowTargets.forEach(row => {
-      const name = row.dataset.name || ""
+      const name = fold(row.dataset.name || "")
       const abbr = row.dataset.abbr || ""
       row.hidden = q.length > 0 && !name.includes(q) && !abbr.includes(q)
     })
