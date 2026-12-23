@@ -9,7 +9,7 @@ module CorrectionsHelper
             end
     dates = { high: last.high_on, entered: last.entered_on, low: last.low_on, date: index.last_date }
     t("corrections.state.#{state}_html", **dates.transform_values { |date| l(date, format: :session) },
-                                         depth: article_percent(last.depth), below: article_percent(index.below))
+                                         depth: article_percent(last.depth), below: article_gap(index.below))
   end
 
   def correction_count_text(index)

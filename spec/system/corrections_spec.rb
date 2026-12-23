@@ -57,6 +57,13 @@ RSpec.describe "Corrections" do
       expect(rows("CAC 40 : chaque baisse de 10 %")).to eq(["28 févr. 2001 sommet : 31 janv. 2001 | −15,0 % 28 févr. 2001 | 2 mois 31 mars 2001"])
     end
 
+    it "never puts the index at 0.0% from its high" do
+      seed("^GSPC", 100, 85, 100, 110, 109.97)
+      visit "/stock-market-corrections"
+
+      expect(state("S&P 500")).to end_with("On May 31, 2001, the index stood at −0.03% from its highest close since the last one.")
+    end
+
     it "explains itself before the first prices arrive" do
       visit "/stock-market-corrections"
 

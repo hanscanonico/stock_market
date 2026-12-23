@@ -14,7 +14,7 @@ module MilestonesHelper
       market.currency ? text : t("milestones.points", level: text)
     end
     t("milestones.next_html", date: l(market.last_date, format: :session), close: close, level: level,
-                              gap: article_percent(market.gap, signed: false))
+                              gap: article_gap(market.gap, signed: false))
   end
 
   def milestone_wait(days)

@@ -41,6 +41,13 @@ RSpec.describe "Record highs" do
       expect(page).to have_text("Sa plus longue attente entre deux records a duré du 31 janvier 2002 au 28 février 2003.")
     end
 
+    it "never puts the last close 0.0% below the record" do
+      seed_asset_values(Asset.find_by(symbol: "^GSPC"), [Date.new(2003, 3, 31)]) { { open: 109.99, close: 109.99 } }
+      visit "/record-highs"
+
+      expect(page).to have_text("Highest close: 110.00, on Jan 31, 2002. Its latest close, 109.99 on Mar 31, 2003, is 0.01% below.")
+    end
+
     it "opens from the guide on market timing" do
       visit "/fr/articles/rater-les-meilleurs-jours-en-bourse"
       click_link "ce qu'ont fait le CAC 40 et le S&P 500 après chaque record de clôture"

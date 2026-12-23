@@ -5,7 +5,7 @@ module YearlyFallsHelper
     year = index.this_year
     t("yearly_falls.#{year.fall.zero? ? 'no_fall' : 'this_year'}_html",
       year: index.last_date.year, previous: index.last_date.year - 1, date: l(index.last_date, format: :session),
-      fall: article_percent(year.fall), change: article_percent(year.change),
+      fall: article_gap(year.fall), change: article_percent(year.change),
       from: fall_day(year.from, year, "day"), to: fall_day(year.to, year, "day"))
   end
 
