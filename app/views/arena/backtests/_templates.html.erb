@@ -13,7 +13,7 @@
 <% end %>
 <% if form.example %>
   <p class="text-sm mb-6">
-    <strong><%= form.template.name %></strong>: <%= arena_example_line(form.example) %>
+    <strong><%= form.template.name %></strong><%= t("arena.colon") %><%= arena_example_line(form.example) %>
     <%= link_to t("arena.examples.see"), arena_example_path(**form.example.example.path_params) %> · <%= link_to t("arena.examples.all"), arena_examples_path %>
   </p>
 <% end %>

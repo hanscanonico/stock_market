@@ -13,6 +13,7 @@ fr:
       invested: "Temps investi"
       in_cash: "en liquidités les autres jours"
       closed:
+        zero: "%{number} position revendue"
         one: "%{number} position revendue"
         other: "%{number} positions revendues"
       sentence:

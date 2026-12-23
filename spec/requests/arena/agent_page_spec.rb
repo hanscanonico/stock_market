@@ -31,7 +31,7 @@ RSpec.describe "Arena agent page" do
     it "says it in French" do
       get "/fr/alpha-arena/#{agent.slug}"
 
-      expect(description).to include("Manche en cours : +2.36% depuis le 1er décembre 2026, contre -1.00% pour le S&P 500.")
+      expect(description).to include("Manche en cours : +2,36\u00A0% depuis le 1er décembre 2026, contre -1,00\u00A0% pour le S&P 500.")
     end
   end
 

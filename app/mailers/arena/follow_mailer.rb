@@ -2,7 +2,7 @@
 
 module Arena
   class FollowMailer < ApplicationMailer
-    helper :arena_results, :arena_examples
+    helper :arena_numbers, :arena_results, :arena_examples
 
     def moves(user, follow_ids)
       @follows = user.arena_follows.where(id: follow_ids).current

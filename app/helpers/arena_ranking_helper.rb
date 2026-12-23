@@ -9,7 +9,4 @@ module ArenaRankingHelper
                                      total: best.total),
      t("arena.best_strategy.holding", count: best.total - best.beat, total: best.total)].join(" ")
   end
-
-  # An average place, such as "2.6".
-  def arena_place(value) = number_with_precision(value, precision: 1)
 end

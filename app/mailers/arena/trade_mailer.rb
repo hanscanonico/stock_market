@@ -2,7 +2,7 @@
 
 module Arena
   class TradeMailer < ApplicationMailer
-    helper :application, :arena
+    helper :application, :arena, :arena_numbers
 
     def new_trades(user, trade_ids)
       @email = TradeEmail.build(trade_ids: trade_ids)

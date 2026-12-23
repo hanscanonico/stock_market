@@ -149,8 +149,8 @@ RSpec.describe "Alpha Arena — finished rounds" do
 
     visit arena_result_path("week", ends_on + 11, locale: :fr)
     expect(page).to have_css("h1", text: "Du 11 septembre 2026 au 1er janvier 2027")
-    expect(page).to have_text("Latecomer, arrivé le 30 décembre 2026, a fini en tête avec +4.00%, " \
-                              "contre +2.00% pour le S&P 500 depuis ce jour-là.")
+    expect(page).to have_text("Latecomer, arrivé le 30 décembre 2026, a fini en tête avec +4,00 %, " \
+                              "contre +2,00 % pour le S&P 500 depuis ce jour-là.")
 
     visit arena_results_path
     expect(first("tbody tr")).to have_text(/Latecomer\s+Joined on Dec 30, 2026\s+\+4\.00% \+12\.00% 1 of 2/)

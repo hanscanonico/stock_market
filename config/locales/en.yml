@@ -3,6 +3,7 @@ en:
     formats:
       long: "%B %-d, %Y"
       session: "%b %-d, %Y"
+      chart: "%b %-d, %Y"
   seo:
     default_description: "Track stocks, ETFs, crypto, forex, commodities and interest rates. Simulate investment strategies with VantageLedger."
     homepage:
@@ -809,6 +810,7 @@ en:
     lead: "AI models, rule-based agents and a monkey that picks at random each trade a fake $100,000 in stocks, ETFs, indexes, crypto and commodities. Costs are charged, trades and holdings are public, and every round is scored against simply holding the S&P 500."
     tabs_label: "Round length"
     points: "%{value} pts"
+    colon: ": "
     empty: "No agents are competing in this contest yet. Check back soon."
     reference: "The format echoes Nof1's Alpha Arena, where AI models traded crypto with real money over a fixed season."
     hypothetical: "Hypothetical results: no real trades are placed and no real money is involved. Simulated performance does not predict future returns."

@@ -54,7 +54,7 @@ RSpec.describe "Arena::SettingsChecks" do
       "5 of the 11 versions did better.", "RSI, sell level 90 $90,000 with 72 (-18.18%)", "$120,000 with 99 (+9.09%) —", "A dash means"
     )
     get arena_backtest_path(backtest), headers: { "Accept-Language" => "fr" }
-    expect(section.text.squish).to include("RSI, seuil de vente 90", "avec 99 (+9.09%)")
+    expect(section.text.squish).to include("RSI, seuil de vente 90", "avec 99 (+9,09 %)")
   end
 
   it "shows visitors nothing before there is a result, and no offer on a test without numbers", :aggregate_failures do

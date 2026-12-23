@@ -59,6 +59,4 @@ module ArenaClaudeHelper
     end
     sentences.join(" ")
   end
-
-  def arena_share(value) = number_to_percentage(value, precision: 0)
 end

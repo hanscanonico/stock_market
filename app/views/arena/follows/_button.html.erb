@@ -4,10 +4,10 @@
   <%= button_to t("arena.follows.stop"), arena_follow_path(id: follow), method: :delete, class: "btn btn-outline btn-sm" %>
 <% elsif !user_signed_in? %>
   <%# A form, as crawlers don't send them. %>
-  <%= button_to t("arena.follows.start"), new_arena_follow_path, method: :get, class: "btn btn-primary btn-sm",
+  <%= button_to t("arena.follows.start"), new_arena_follow_path, method: :get, class: "btn btn-primary btn-sm arena-follow",
                                                                  params: { strategy: example.template.key, asset: example.symbol } %>
 <% elsif can?(:create, Arena::Follow) %>
-  <%= button_to t("arena.follows.start"), arena_follows_path, class: "btn btn-primary btn-sm",
+  <%= button_to t("arena.follows.start"), arena_follows_path, class: "btn btn-primary btn-sm arena-follow",
                                                               params: { strategy: example.template.key, asset: example.symbol } %>
 <% else %>
   <%= paywall_link_to class: "btn btn-outline btn-sm" do %>

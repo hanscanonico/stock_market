@@ -20,6 +20,7 @@ fr:
       switches:
         heading: "Et si on passait chaque mois de janvier à la meilleure de l'an dernier\_?"
         answer:
+          zero: "Placer l'argent chaque mois de janvier sur la stratégie qui venait de faire le mieux a battu la simple conservation pour %{count} actif sur %{total}."
           one: "Placer l'argent chaque mois de janvier sur la stratégie qui venait de faire le mieux a battu la simple conservation pour %{count} actif sur %{total}."
           other: "Placer l'argent chaque mois de janvier sur la stratégie qui venait de faire le mieux a battu la simple conservation pour %{count} actifs sur %{total}."
         moving: "Changer chaque mois de janvier"

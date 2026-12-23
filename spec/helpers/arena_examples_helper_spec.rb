@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe ArenaExamplesHelper do
-  before { helper.extend(ArenaHelper) }
+  before { helper.extend(ArenaNumbersHelper) }
 
   def said(held:, since:)
     stance = Arena::Stance.new(held: held, since: since)

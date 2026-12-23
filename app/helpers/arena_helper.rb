@@ -1,43 +1,12 @@
 # frozen_string_literal: true
 
 module ArenaHelper
-  def arena_return_class(value)
-    rounded = arena_rounded(value)
-    return "" if rounded.nil? || rounded.zero?
-
-    rounded.negative? ? "text-error" : "text-success"
-  end
-
-  # Signed, so a gain reads as one without its colour.
-  def arena_pct(value)
-    arena_signed(value) { |rounded| number_to_percentage(rounded, precision: 2) }
-  end
-
-  # The gap between two returns, in percentage points.
-  def arena_points(value)
-    arena_signed(value) { |rounded| t("arena.points", value: number_with_precision(rounded, precision: 2)) }
-  end
-
-  def arena_money(value)
-    value ? number_to_currency(value, precision: 0) : "—"
-  end
-
   # Rules that bought nothing in their first weeks end with the same amount whatever the start.
   def arena_late_starts(late)
     low, high = late.values_at(:low, :high).map { |value| arena_money(value) }
     return t("arena.backtests.late_starts_alike", days: late[:days], amount: low) if low == high
 
     t("arena.backtests.late_starts", days: late[:days], low: low, high: high)
-  end
-
-  def arena_count(value) = number_with_delimiter(value, delimiter: t("articles.data.format.delimiter"))
-
-  # A sentence that agrees with +count+ and writes it out as %{number}.
-  def arena_counted(key, count, **) = t(key, count: count, number: arena_count(count), **)
-
-  # Shares and native prices, beside amounts in dollars.
-  def arena_quantity(value)
-    number_with_precision(value, precision: 4, strip_insignificant_zeros: true, delimiter: ",")
   end
 
   def arena_rank(round, cohort_sizes)
@@ -69,7 +38,7 @@ module ArenaHelper
   end
 
   def arena_benchmark_note(page, value)
-    "#{page.benchmark_symbol}: #{arena_pct(value)}" if value
+    [page.benchmark_symbol, arena_pct(value)].join(t("arena.colon")) if value
   end
 
   def arena_category_options
@@ -149,9 +118,7 @@ module ArenaHelper
 
   # One for the limits measured from the price paid, one for the limit measured from the peak.
   def arena_limit_sentences(rulebook)
-    limits = rulebook.limits.transform_values do |percent|
-      number_with_precision(percent, precision: 2, strip_insignificant_zeros: true)
-    end
+    limits = rulebook.limits.transform_values { |percent| arena_quantity(percent, precision: 2) }
     [limits.except(:trailing_stop), limits.slice(:trailing_stop)].compact_blank.map do |group|
       t("arena.rulebook.limits.#{group.keys.join('_and_')}", **group)
     end
@@ -160,17 +127,5 @@ module ArenaHelper
   def arena_rule_list(rules, word)
     joiner = " #{t("arena.rulebook.#{word}")} "
     rules.map { |rule| alert_condition_summary(rule) }.join(joiner)
-  end
-
-  def arena_signed(value)
-    rounded = arena_rounded(value)
-    return "—" if rounded.nil?
-
-    "#{'+' if rounded.positive?}#{yield rounded}"
-  end
-
-  # Adding 0 turns a negative zero into a plain one.
-  def arena_rounded(value)
-    value && (value.round(2) + 0)
   end
 end

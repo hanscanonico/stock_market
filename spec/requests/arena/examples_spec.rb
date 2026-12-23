@@ -24,7 +24,7 @@ RSpec.describe "Arena::Examples" do
     get "/fr/alpha-arena/examples/golden-cross/btc-usd"
 
     expect(response.parsed_body.at_css("meta[name=description]")["content"])
-      .to start_with("$100,000 sont devenus $112,000 du 3 mars 2025 au 30 avril 2025.")
+      .to start_with("100\u202F000\u00A0$ sont devenus 112\u202F000\u00A0$ du 3 mars 2025 au 30 avril 2025.")
     schemas = response.parsed_body.css("script[type='application/ld+json']").map { |script| JSON.parse(script.text) }
     crumbs = schemas.find { |schema| schema["@type"] == "BreadcrumbList" }.fetch("itemListElement")
     expect(crumbs.map { |crumb| crumb.values_at("position", "name", "item") })

@@ -1,3 +1,3 @@
 <% settings.each do |key, value| %>
-  <span class="mr-3"><%= t("arena.agents.form.param_labels.#{key}") %>: <strong><%= value %></strong></span>
+  <span class="mr-3"><%= t("arena.agents.form.param_labels.#{key}") %><%= t("arena.colon") %><strong><%= value %></strong></span>
 <% end %>

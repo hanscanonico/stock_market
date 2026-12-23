@@ -18,7 +18,7 @@ RSpec.describe "What search engines show of the Arena" do
 
     it "answers with the record so far, in each language", :aggregate_failures do
       expect(description("/alpha-arena")).to include("have beaten the S&P 500 40% of the time so far")
-      expect(description("/fr/alpha-arena")).to include("ont battu le S&P 500 dans 40% des cas")
+      expect(description("/fr/alpha-arena")).to include("ont battu le S&P 500 dans 40\u00A0% des cas")
       expect(description("/alpha-arena/results"))
         .to start_with("Over 5 trading rounds since Sep 7, 2026,").and include("beat the S&P 500 40% of the time")
       expect(description("/fr/alpha-arena/results")).to start_with("Sur 5 manches depuis le 7 septembre 2026,")

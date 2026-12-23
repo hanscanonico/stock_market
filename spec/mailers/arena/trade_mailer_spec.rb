@@ -50,6 +50,16 @@ RSpec.describe Arena::TradeMailer do
                       "fake money"))
   end
 
+  it "writes its figures the French way in French", :aggregate_failures do
+    mail = I18n.with_locale(:fr) { mail_for(trades).tap(&:message) }
+
+    [mail.html_part, mail.text_part].each do |part|
+      body = part.body.decoded.dup.force_encoding("UTF-8")
+      expect(body.tr("\u202F\u00A0", " ")).to include("20 000 $", "103 000 $", "+3,00 %")
+      expect(body).not_to match(/\$\d|\d\.\d+%/)
+    end
+  end
+
   it "sends nothing for an agent deleted in the meantime" do
     mail = mail_for(trades)
     agent.destroy!
