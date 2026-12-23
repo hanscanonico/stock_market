@@ -3,40 +3,56 @@
 module Arena
   # A backtest beside the one it was changed from. Tests starting together are read up to the last day both reached.
   class BacktestComparison
-    Side = Data.define(:backtest, :points) do
+    Side = Data.define(:backtest, :last_day, :points) do
       delegate :starts_on, to: :backtest
 
+      def self.build(backtest)
+        points = backtest.equity.map { |date, value| [Date.iso8601(date), value] }
+        new(backtest: backtest, last_day: points.last&.first, points: points)
+      end
+
+      def up_to(day) = with(points: points.select { |date, _| date <= day })
       def final_value = points.last.last
       def annual_return_pct = EquityCurve.annual_return_pct(points)
       def max_drawdown = EquityCurve.max_drawdown_pct(points)
-      def ends_on = points.last.first
+      def reached = points.last.first
     end
 
     attr_reader :before, :after
 
     # Nil without two results to compare.
     def self.build(backtest)
-      pair = [backtest.origin, backtest]
-      new(*pair) if pair.all? { |test| test&.status_succeeded? && test.equity.any? }
+      return if backtest.origin_id.nil? || !backtest.status_succeeded?
+
+      origin = Backtest.status_succeeded.without_series.select(:equity).find_by(id: backtest.origin_id)
+      comparison = new(origin, backtest) if origin
+      comparison if comparison&.sides&.all? { |side| side.points.many? }
     end
 
     def initialize(origin, backtest)
-      curves = [origin, backtest].map { |test| test.equity.map { |date, value| [Date.iso8601(date), value] } }
       @same_start = origin.starts_on == backtest.starts_on
-      last_day = curves.map { |points| points.last.first }.min
-      curves.each { |points| points.select! { |date, _| date <= last_day } } if @same_start
-      @before, @after = [origin, backtest].zip(curves).map { |test, points| Side.new(backtest: test, points: points) }
+      @before, @after = [origin, backtest].map { |test| Side.build(test) }
+      return unless @same_start
+
+      shared = sides.filter_map(&:last_day).min
+      @before, @after = sides.map { |side| side.up_to(shared) }
     end
 
-    def same_start? = @same_start
+    def sides = [before, after]
+    def same_dates? = @same_start && !cut?
+
+    # One test goes on after the last day they share, and the table stops there.
+    def cut? = @same_start && before.last_day != after.last_day
+
+    def annual? = sides.all?(&:annual_return_pct)
 
     # In dollars, over the same days; nil for tests that began on different ones.
     def gap
-      (after.final_value - before.final_value).round if same_start?
+      (after.final_value - before.final_value).round if @same_start
     end
 
     def outcome
-      return :other_dates unless same_start?
+      return annual? ? :other_dates : :other_dates_short unless @same_start
       return :same if gap.zero?
 
       gap.positive? ? :more : :less

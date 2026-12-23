@@ -78,8 +78,11 @@ module Arena
       backtest.errors.empty?
     end
 
+    # Compared from now on with the test the user has just started from.
     def earlier_run(backtest)
-      @user.arena_backtests.reusable.where(fingerprint: backtest.fingerprint).order(:created_at).last
+      run = @user.arena_backtests.reusable.where(fingerprint: backtest.fingerprint).order(:created_at).last
+      run&.update_columns(origin_id: backtest.origin_id) unless [nil, run&.id].include?(backtest.origin_id)
+      run
     end
 
     def within_limits?(backtest)

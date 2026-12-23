@@ -48,6 +48,11 @@ module Arena
       { template: template.key, config: kept.compact_blank.presence }.compact
     end
 
+    # Chosen by the test or agent it starts from, and not traded any more.
+    def lost_symbols
+      @prefill ? rulebook.symbols - chosen_assets.map(&:symbol) : []
+    end
+
     def templates
       RuleTemplate.all
     end

@@ -11,9 +11,9 @@ module ArenaComparisonHelper
 
   def arena_backtest_settings(backtest)
     rules = backtest.rulebook ? arena_rulebook_sentences(backtest.rulebook) : [backtest.strategy_label]
-    settings = backtest.settings.map { |key, value| "#{t("arena.agents.form.param_labels.#{key}")}: #{value}" }
-    restart = backtest.continuous? ? "arena.backtests.form.never" : "arena.horizons.#{backtest.horizon}"
-    [*rules, *settings, "#{t('arena.backtests.form.horizon')}: #{t(restart)}",
+    settings = backtest.settings.map { |key, value| [t("arena.agents.form.param_labels.#{key}"), value] }
+    settings << [t("arena.backtests.index.horizon"), t("arena.horizons.#{backtest.horizon}")]
+    [*rules, *settings.map { |name, value| t("arena.comparison.setting", name: name, value: value) },
      t("arena.comparison.#{backtest.frictionless? ? 'free' : 'paid'}")]
   end
 end
