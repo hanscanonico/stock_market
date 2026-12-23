@@ -2,7 +2,7 @@
   <p class="article-takeaways-title">Key takeaways</p>
   <ul>
     <li>The stochastic oscillator shows where the latest close sits inside the high–low range of the last 14 sessions, on a scale from 0 (at the low) to 100 (at the high).</li>
-    <li>VantageLedger draws the slow stochastic with 14, 3, 3 settings: the raw %K is smoothed over 3 sessions, and %D is a 3-session average of that smoothed %K.</li>
+    <li>VantageLedger draws the slow stochastic: the raw %K is smoothed over 3 sessions, and %D is a 3-session average of that smoothed %K. The chart opens on a 5-session lookback; tick 14 for the standard 14, 3, 3.</li>
     <li>Above 80 means closes are bunched near the top of the recent range, not that the price must fall; in a strong uptrend the stochastic can stay above 80 for weeks.</li>
     <li>The stochastic reacts faster than the 14-day RSI. On October 23, 2026, Apple's slow %K was about 86 while its RSI was about 64.</li>
   </ul>
@@ -59,7 +59,7 @@
   </table>
 </div>
 
-<p>VantageLedger draws the <strong>slow stochastic, 14, 3, 3</strong>: a 14-session lookback, %K smoothed over 3 sessions, and %D averaged over 3 more. In full-stochastic notation that is (14, 3, 3). It needs 18 sessions of data before the first %D value appears. If you compare with another platform, check that it uses the same three numbers; a fast stochastic will look far noisier.</p>
+<p>This guide uses the <strong>slow stochastic, 14, 3, 3</strong>: a 14-session lookback, %K smoothed over 3 sessions, and %D averaged over 3 more. To see it on our chart, tick 14 instead of 5. In full-stochastic notation that is (14, 3, 3). It needs 18 sessions of data before the first %D value appears. If you compare with another platform, check that it uses the same three numbers; a fast stochastic will look far noisier.</p>
 
 <h2>Worked example: Apple on October 23, 2026</h2>
 
@@ -194,7 +194,7 @@
 <h2 id="faq">FAQ</h2>
 
 <h3>What are the best settings for the stochastic oscillator?</h3>
-<p>The standard is 14, 3, 3 (a 14-session lookback with 3-session smoothing on %K and %D), which is what VantageLedger draws. Shorter lookbacks such as 5 make it faster and noisier; longer ones such as 21 make it smoother and slower.</p>
+<p>The standard is 14, 3, 3 (a 14-session lookback with 3-session smoothing on %K and %D). Our chart opens on 5 and also offers 9, 14 and 21. Shorter lookbacks such as 5 make it faster and noisier; longer ones such as 21 make it smoother and slower.</p>
 
 <h3>Is the stochastic better than the RSI?</h3>
 <p>Neither is better in general. The stochastic reacts faster and uses intraday highs and lows, which suits range-bound markets; the RSI moves more slowly and reaches extremes less often, which suits trend analysis.</p>

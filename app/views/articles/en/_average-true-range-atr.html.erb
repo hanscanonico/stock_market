@@ -2,7 +2,7 @@
   <p class="article-takeaways-title">Key takeaways</p>
   <ul>
     <li>The average true range (ATR) measures how far a price typically moves in one session, in dollars or points, including overnight gaps. It says nothing about direction.</li>
-    <li>VantageLedger uses Wilder's original method: a 14-session ATR where each new value is (13 × previous ATR + today's true range) ÷ 14.</li>
+    <li>VantageLedger uses Wilder's original method. Over 14 sessions, each new value is (13 × previous ATR + today's true range) ÷ 14.</li>
     <li>Divide ATR by the price to compare assets. On October 23, 2026, ATR(14) was about 0.95% of the price for the S&amp;P 500, 1.8% for Apple and 3.4% for Tesla.</li>
     <li>A stop placed 2 to 3 ATRs away adapts to each asset's normal noise, and sizing the position so that distance equals a fixed share of your account keeps risk constant across trades.</li>
   </ul>
@@ -34,7 +34,7 @@
 
 <p>The first value is the simple average of the first 14 true ranges; every value after that follows the recursive formula. This is mathematically an exponential moving average with a smoothing factor of 1/14, slower than the usual 14-day EMA (which uses 2/15). A single wild session therefore lifts ATR noticeably but does not dominate it, and its influence fades gradually rather than dropping out after exactly 14 days.</p>
 
-<p>VantageLedger draws ATR(14) in its own pane under the price chart with exactly this method, so the values in this article match the chart. Other lookbacks are common too: 10 for faster tools such as Keltner Channels and Supertrend, 20 or 22 for slower stops.</p>
+<p>VantageLedger draws the ATR in its own pane under the price chart with exactly this method. The pane opens on 7 sessions: tick 14 to see the values of this article. Other lookbacks are common too: 10 for faster tools such as Keltner Channels and Supertrend, 20 or 22 for slower stops.</p>
 
 <h2>What ATR tells you, and what it does not</h2>
 
@@ -200,4 +200,4 @@
 <p>No. ATR measures the size of moves, not their direction. It often rises fastest during sell-offs, because falling markets tend to be more volatile than rising ones.</p>
 
 <h3>What period does VantageLedger use for ATR?</h3>
-<p>The chart's ATR uses 14 sessions with Wilder's smoothing by default. Supertrend and Keltner Channels use their own 10-session ATR.</p>
+<p>The chart's ATR opens on 7 sessions, with Wilder's smoothing. Tick 14 for the usual setting. Supertrend and Keltner Channels use their own 10-session ATR.</p>

@@ -181,7 +181,7 @@ best-technical-indicators:
   category: technical_analysis
   slugs: { en: best-technical-indicators, fr: meilleurs-indicateurs-techniques }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [rsi-indicator, macd-indicator, moving-averages-sma-vs-ema, bollinger-bands, golden-cross-death-cross]
   instruments: [AAPL, NVDA, "^GSPC"]
 
@@ -246,7 +246,7 @@ average-true-range-atr:
   category: technical_analysis
   slugs: { en: average-true-range-atr, fr: indicateur-atr }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [bollinger-bands, adx-indicator, vix-volatility-index]
   instruments: [TSLA, AAPL, BTC-USD]
 
