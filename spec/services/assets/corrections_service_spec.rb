@@ -50,6 +50,13 @@ RSpec.describe Assets::CorrectionsService do
     expect(result.below).to be_within(0.001).of(-5)
   end
 
+  it "forgets the highs before the last fall", :aggregate_failures do
+    seed(month(1), 100, 80, 120, 90, 110, 104.5)
+
+    expect(result.corrections.size).to eq(2)
+    expect(result.below).to be_within(0.001).of(-5)
+  end
+
   it "compares the year after the first close 10% down with the year after any day", :aggregate_failures do
     seed(month(1), *([100, 90] + ([95] * 10)), 99, 81)
 
