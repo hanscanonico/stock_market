@@ -23,7 +23,7 @@ module Assets
       window[:anchor].call(follows_session ? session : today)
     end
 
-    # Such a year to date is the whole of last year, so the pages name that year instead.
+    # A year to date that ends in an earlier year covers that one, so the pages name it instead.
     def self.finished_year(window, today:, session:)
       session.year if window[:label] == "YTD" && session.year < today.year
     end
