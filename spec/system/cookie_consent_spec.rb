@@ -135,6 +135,22 @@ RSpec.describe "Cookie consent", :js do
     end
   end
 
+  describe "answering on a second page" do
+    %w[accept decline].each do |answer|
+      it "keeps the banner hidden on the way back to the first [#{answer}]", :aggregate_failures do
+        visit root_path
+        click_link I18n.t("footer.about")
+        expect(page).to have_css("h1", text: "About VantageLedger")
+        click_button I18n.t("cookie_consent.#{answer}")
+        expect_banner_hidden
+        page.go_back
+        expect(page).to have_no_css("h1", text: "About VantageLedger")
+
+        expect_banner_hidden
+      end
+    end
+  end
+
   describe "withdrawing consent from the footer" do
     it "reopens the banner, and refusing there stops analytics", :aggregate_failures do
       visit root_path

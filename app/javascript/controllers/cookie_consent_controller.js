@@ -4,6 +4,9 @@ export default class extends Controller {
   static targets = ["banner"]
 
   connect() {
+    // Back can show a copy of the page from before the answer, with the banner in it.
+    this.#hideBanner()
+
     const choice = localStorage.getItem("cookie_consent")
     if (choice === "accepted") {
       this.#shareChoiceWithServer(choice)
@@ -55,9 +58,13 @@ export default class extends Controller {
 
   #choose(choice) {
     localStorage.setItem("cookie_consent", choice)
-    this.bannerTarget.setAttribute("hidden", "")
+    this.#hideBanner()
     this.#shareChoiceWithServer(choice)
     this.#countChoice(choice)
+  }
+
+  #hideBanner() {
+    this.bannerTarget.setAttribute("hidden", "")
   }
 
   // Sent without cookies, so the tally cannot be tied to anyone; keepalive lets it outlive refuse()'s reload.

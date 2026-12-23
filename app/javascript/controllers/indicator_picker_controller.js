@@ -4,6 +4,11 @@ export default class extends Controller {
   static targets = ["dialog", "search", "list", "row", "group", "addBtn"]
   static values = { symbol: String }
 
+  // Forward can show a copy of the page with the dialog open but not modal, and showModal() refuses an open dialog.
+  connect() {
+    this.close()
+  }
+
   open() {
     this.dialogTarget.showModal()
     if (this.hasSearchTarget) this.searchTarget.value = ""
