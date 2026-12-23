@@ -19,8 +19,7 @@ RSpec.describe "Saved Screeners", :js do
       visit screeners_path
 
       select I18n.t("assets.show.rsi.title"), from: "indicator_kind"
-      expect(page).to have_select("period")
-      select "14", from: "period"
+      fill_in "period", with: "14"
       select I18n.t("alerts.comparators.is_above"), from: "comparator"
       fill_in "threshold", with: "1"
       click_button I18n.t("screener.form.scan")
@@ -97,7 +96,7 @@ RSpec.describe "Saved Screeners", :js do
 
       expect(page).to have_checked_field(I18n.t("alerts.form.another_series"))
       expect(page).to have_select("compare_kind", selected: I18n.t("assets.show.sma.title"))
-      expect(page).to have_select("compare_period", selected: "50")
+      expect(page).to have_field("compare_period", with: "50")
       expect(page).to have_field("threshold", disabled: true, visible: :hidden)
 
       choose I18n.t("alerts.form.fixed_value")

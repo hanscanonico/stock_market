@@ -130,10 +130,6 @@ RSpec.describe Arena::Rulebook do
       expect(described_class.build("buy" => [uptrend], "sell" => [overbought]).alerts).to be_empty
     end
 
-    it "has none for a period that alerts don't offer" do
-      expect(alerts_of("buy" => [oversold.merge("period" => 13)])).to be_empty
-    end
-
     it "leaves out what one condition can't tell", :aggregate_failures do
       expect(alerts_of("buy" => [oversold, overbought])).to be_empty
       expect(alerts_of("buy" => [oversold], "sell" => [overbought, recovered]).keys).to eq([:buy])

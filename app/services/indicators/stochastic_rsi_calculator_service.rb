@@ -44,7 +44,7 @@ module Indicators
           next if i < @period - 1 || rsi.nil?
 
           window = rsi_values[(i - @period + 1)..i]
-          next if window.any?(&:nil?)
+          next if window.compact.size < @period
 
           min_rsi = window.min
           max_rsi = window.max
@@ -60,7 +60,7 @@ module Indicators
           next if i < len - 1
 
           window = values[(i - len + 1)..i]
-          next if window.any?(&:nil?)
+          next if window.compact.size < len
 
           result[i] = window.sum / len.to_f
         end

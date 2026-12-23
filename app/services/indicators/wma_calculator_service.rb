@@ -15,7 +15,7 @@ module Indicators
 
     def self.compute_wma(window)
       n = window.size
-      numerator = window.each_with_index.sum { |v, i| v * (i + 1) }
+      numerator = (1..n).sum { |weight| window[weight - 1] * weight }
       denominator = (n * (n + 1)) / 2.0
       numerator / denominator
     end

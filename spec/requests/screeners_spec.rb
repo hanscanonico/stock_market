@@ -62,7 +62,7 @@ RSpec.describe "Screeners" do
       it "names a period out of range in French" do
         get screeners_path(locale: :fr), params: { indicator_kind: "ema", period: 0, output: "value", comparator: "is_above", threshold: "1" }
 
-        expect(response.parsed_body.css(".alert-error").map { |alert| alert.text.squish }).to eq(["Période n'est pas valide"])
+        expect(response.parsed_body.css(".alert-error").map { |alert| alert.text.squish }).to eq(["Période doit être un nombre entier entre 2 et 250 pour cet indicateur"])
       end
 
       context "when the daily limit is reached" do

@@ -19,8 +19,8 @@ RSpec.describe "Indicator Alerts", :js do
       expect(page).to have_css("select[name='indicator_alert[asset_id]']")
 
       select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
-      expect(page).to have_select("indicator_alert[period]")
-      select "50", from: "indicator_alert[period]"
+      expect(page).to have_field("indicator_alert[period]", with: "20") # its usual one
+      fill_in "indicator_alert[period]", with: "9"
 
       select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
       fill_in "indicator_alert[threshold]", with: "100"
@@ -28,7 +28,7 @@ RSpec.describe "Indicator Alerts", :js do
       click_button I18n.t("alerts.form.save")
 
       expect(page).to have_current_path(indicator_alerts_path)
-      expect(page).to have_text("EMA")
+      expect(page).to have_text("EMA (9)")
     end
   end
 
@@ -72,7 +72,7 @@ RSpec.describe "Indicator Alerts", :js do
 
       expect(page).to have_css(".ts-control", text: "AAPL")
       select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
-      select "50", from: "indicator_alert[period]"
+      fill_in "indicator_alert[period]", with: "50"
       select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
       click_button I18n.t("alerts.form.save")
 
@@ -86,7 +86,7 @@ RSpec.describe "Indicator Alerts", :js do
       expect(page).to have_css(".alert-error", text: blank_comparator)
       expect(page).to have_no_css(".alert-error", text: missing_operand)
       expect(page).to have_css(".ts-control", text: "AAPL")
-      expect(page).to have_select("indicator_alert[period]", selected: "50")
+      expect(page).to have_field("indicator_alert[period]", with: "50")
       expect(page).to have_field("indicator_alert[threshold]", with: "100.5")
 
       click_button I18n.t("categories.stock")
@@ -109,12 +109,12 @@ RSpec.describe "Indicator Alerts", :js do
 
     def pick_plus_di_crossing_minus_di
       select adx, from: "indicator_alert[indicator_kind]"
-      select "21", from: "indicator_alert[period]"
+      fill_in "indicator_alert[period]", with: "21"
       select I18n.t("alerts.metrics.plus_di"), from: "indicator_alert[output]"
       select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
       choose I18n.t("alerts.form.another_series")
       select adx, from: "indicator_alert[compare_kind]"
-      select "28", from: "indicator_alert[compare_period]"
+      fill_in "indicator_alert[compare_period]", with: "28"
       select I18n.t("alerts.metrics.minus_di"), from: "indicator_alert[compare_output]"
     end
 
@@ -132,9 +132,9 @@ RSpec.describe "Indicator Alerts", :js do
         expect(page).to have_no_css("select[name='indicator_alert[asset_id]'] option", text: "BTC-USD", visible: :all)
         expect(page).to have_css(".ts-control", text: "AAPL")
 
-        expect(page).to have_select("indicator_alert[period]", selected: "21")
+        expect(page).to have_field("indicator_alert[period]", with: "21")
         expect(page).to have_select("indicator_alert[output]", selected: I18n.t("alerts.metrics.plus_di"))
-        expect(page).to have_select("indicator_alert[compare_period]", selected: "28")
+        expect(page).to have_field("indicator_alert[compare_period]", with: "28")
         expect(page).to have_select("indicator_alert[compare_output]", selected: I18n.t("alerts.metrics.minus_di"))
 
         click_button I18n.t("alerts.form.save")
@@ -158,9 +158,9 @@ RSpec.describe "Indicator Alerts", :js do
 
         page.go_back
         expect(page).to have_css(".ts-control", text: "AAPL")
-        expect(page).to have_select("indicator_alert[period]", selected: "21")
+        expect(page).to have_field("indicator_alert[period]", with: "21")
         expect(page).to have_select("indicator_alert[output]", selected: I18n.t("alerts.metrics.plus_di"))
-        expect(page).to have_select("indicator_alert[compare_period]", selected: "28")
+        expect(page).to have_field("indicator_alert[compare_period]", with: "28")
         expect(page).to have_select("indicator_alert[compare_output]", selected: I18n.t("alerts.metrics.minus_di"))
       end
     end
@@ -171,17 +171,17 @@ RSpec.describe "Indicator Alerts", :js do
 
         expect(page).to have_css(".ts-control", text: "AAPL")
         select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
-        select "50", from: "indicator_alert[period]"
+        fill_in "indicator_alert[period]", with: "50"
         choose I18n.t("alerts.form.another_series")
         select adx, from: "indicator_alert[compare_kind]"
-        select "21", from: "indicator_alert[compare_period]"
+        fill_in "indicator_alert[compare_period]", with: "21"
         select I18n.t("alerts.metrics.minus_di"), from: "indicator_alert[compare_output]"
         click_button I18n.t("alerts.form.save")
 
         expect(page).to have_css(".alert-error")
         expect(page).to have_checked_field(I18n.t("alerts.form.another_series"))
         expect(page).to have_select("indicator_alert[compare_kind]", selected: adx)
-        expect(page).to have_select("indicator_alert[compare_period]", selected: "21")
+        expect(page).to have_field("indicator_alert[compare_period]", with: "21")
         expect(page).to have_select("indicator_alert[compare_output]", selected: I18n.t("alerts.metrics.minus_di"))
         expect(page).to have_no_field("indicator_alert[threshold]")
       end
@@ -212,7 +212,7 @@ RSpec.describe "Indicator Alerts", :js do
       visit new_indicator_alert_path(asset_id: stock.id)
       expect(page).to have_css(".ts-control", text: "AAPL")
       select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
-      select "50", from: "indicator_alert[period]"
+      fill_in "indicator_alert[period]", with: "50"
     end
 
     # On a busy machine Chrome can lose a click, so it is made again until the radio is checked.
@@ -226,7 +226,7 @@ RSpec.describe "Indicator Alerts", :js do
 
     def pick_adx_minus_di
       select adx, from: "indicator_alert[compare_kind]"
-      select "21", from: "indicator_alert[compare_period]"
+      fill_in "indicator_alert[compare_period]", with: "21"
       select I18n.t("alerts.metrics.minus_di"), from: "indicator_alert[compare_output]"
     end
 
@@ -347,7 +347,7 @@ RSpec.describe "Indicator Alerts", :js do
       expect(page).to have_css("select[name='indicator_alert[asset_id]']")
 
       select I18n.t("assets.show.adx.title"), from: "indicator_alert[indicator_kind]"
-      select "14", from: "indicator_alert[period]"
+      fill_in "indicator_alert[period]", with: "14"
       select I18n.t("alerts.metrics.plus_di"), from: "indicator_alert[output]"
       select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
       fill_in "indicator_alert[threshold]", with: "25"
@@ -459,8 +459,8 @@ RSpec.describe "Indicator Alerts", :js do
       expect(page).to have_css("select[name='indicator_alert[asset_id]']")
 
       select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
-      expect(page).to have_select("indicator_alert[period]")
-      select "50", from: "indicator_alert[period]"
+      expect(page).to have_field("indicator_alert[period]")
+      fill_in "indicator_alert[period]", with: "50"
       select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
       fill_in "indicator_alert[threshold]", with: "200"
 
