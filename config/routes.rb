@@ -97,6 +97,7 @@ Rails.application.routes.draw do
                                    constraints: { year: /\d{4}/, month: /0[1-9]|1[0-2]/ }
     resources :largest_etf_quarters, path: "largest-etfs/:year", only: :show, param: :quarter,
                                      constraints: { year: /\d{4}/, quarter: /q[1-4]/ }
+    get "us-stocks-in-:currency", to: "currency_returns#index", as: :currency_returns
     resources :market_statistics, path: "market-statistics", only: :index
     resources :statistics, path: "index-statistics", only: :index
     resources :holding_periods, path: "holding-periods", only: :index

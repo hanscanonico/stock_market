@@ -9,7 +9,8 @@ module MarketStatistics
       "/most-volatile-stocks" => "volatilities",
       "/biggest-stock-moves" => "stock_moves",
       "/largest-etfs" => "largest_etfs",
-      "/cac-40-stocks" => "cac40_stocks"
+      "/cac-40-stocks" => "cac40_stocks",
+      "/us-stocks-in-euros" => "currency_returns"
     },
     returns: {
       "/markets" => "markets",

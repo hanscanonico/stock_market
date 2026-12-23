@@ -1,0 +1,18 @@
+.currency-returns-dollars {
+  margin-top: var(--space-1);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+  white-space: nowrap;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 640px) {
+  .group-returns.currency-returns .assets-table tr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .group-returns.currency-returns .assets-table .asset-table-name {
+    grid-column: span 2;
+  }
+}

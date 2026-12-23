@@ -57,6 +57,9 @@ module Sitemaps
     def add_performers(builder)
       lastmod = Assets::PerformersService.call.session_date
       add_localized_urls(builder, "/best-performing-stocks", priority: "0.8", changefreq: "daily", lastmod: lastmod)
+      CurrencyReturns::Page::CURRENCIES.each_key do |currency|
+        add_localized_urls(builder, "/us-stocks-in-#{currency}", priority: "0.8", changefreq: "daily", lastmod: lastmod)
+      end
       ranking = Assets::PeriodPerformersService
       finished = period_addresses(years: ranking.years, months: ranking.months, quarters: ranking.quarters)
       finished.each do |period|

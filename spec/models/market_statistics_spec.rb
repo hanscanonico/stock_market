@@ -8,7 +8,7 @@ RSpec.describe MarketStatistics do
 
   it "holds every public list of the app, except the tools and the Arena" do
     lists = Rails.application.routes.routes.filter_map do |route|
-      path = route.path.spec.to_s.delete_suffix("(.:format)")
+      path = route.path.spec.to_s.delete_suffix("(.:format)").sub("in-:currency", "in-euros")
       path.delete_prefix("(/:locale)") if route.defaults[:action] == "index" && path.start_with?("(/:locale)/")
     end.grep_v(/alpha-arena/)
 
