@@ -32,6 +32,19 @@ module ArticleDataHelper
     article_data_block("yearly_purchases", plans.presence)
   end
 
+  def article_lump_sums(*symbols)
+    indexes = symbols.filter_map { |symbol| Articles::LumpSumsService.call(symbol: symbol) }
+    article_data_block("lump_sums", indexes.presence)
+  end
+
+  # Each decade with the years it covers, since the first and the last one are not whole.
+  def article_lump_sum_decades(indexes)
+    first, last = indexes.flat_map { |index| [index.first_start.year, index.last_start.year] }.minmax
+    indexes.flat_map { |index| index.decades.keys }.uniq.sort.index_with do |decade|
+      [[decade, first].max, [decade + 9, last].min].uniq.join("–")
+    end
+  end
+
   def article_drawdowns(symbol, since:, threshold: 20)
     result = Articles::DrawdownsService.call(symbol: symbol, since: since, threshold: threshold)
     article_data_block("drawdowns", result)

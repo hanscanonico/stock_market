@@ -102,6 +102,32 @@ RSpec.describe "Articles" do
       end
     end
 
+    context "with sixteen months of prices that double in the ninth, or for the CAC 40 in the fifteenth" do
+      before do
+        sp500.asset_values.delete_all
+        months = Array.new(16) { |i| Date.new(2019, 11, 1) >> i }
+        [[sp500, 8], [create(:index, symbol: "^FCHI", name: "CAC 40"), 14]].each do |index, doubled|
+          seed_asset_values(index, months) { |_date, i| { close: i < doubled ? 100 : 200 } }
+        end
+      end
+
+      it "gives how often a lump sum was ahead by decade of start, in both languages", :aggregate_failures do
+        visit article_path("lump-sum-vs-dollar-cost-averaging")
+        within(find("th", text: "Started in").ancestor("figure")) do
+          expect(all("thead th").map(&:text)).to eq(["Started in", "S&P 500 with dividends reinvested", "CAC 40"])
+          expect(rows(find("table"))).to eq(["2019 | 100% | 0%", "2020 | 100% | 50%", "All starts | 100% | 25%", "Starts counted | 4 | 4",
+                                             "Median lead | +45.8% | 0.0%"])
+          expect(page).to have_text("CAC 40: starts from November 2019 to February 2020.")
+        end
+
+        visit "/fr/articles/investir-en-une-fois-ou-dca"
+        within(find("figcaption", text: "départs de novembre 2019 à février 2020", match: :first).ancestor("figure")) do
+          expect(all("thead th").map(&:text).first(2)).to eq(["Départs", "CAC 40"])
+          expect(rows(find("table")).third).to eq("Tous les départs | 25 % | 100 %")
+        end
+      end
+    end
+
     it "leaves out the table of yearly purchases without a full year of prices", :aggregate_failures do
       sp500.asset_values.where(date: ...Date.current.beginning_of_year).delete_all
       visit article_path("time-in-the-market-vs-timing-the-market")

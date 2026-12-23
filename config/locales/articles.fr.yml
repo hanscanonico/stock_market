@@ -86,6 +86,15 @@ fr:
           highest: "Au plus haut"
         caption_html: "%{name} : %{amount} par an de %{from} à %{to}, à la dernière clôture de %{to}."
         costs: "Le S&P 500 compte ses dividendes, pas le CAC 40. Les parts mensuelles sont achetées à la première séance de chaque mois. Les frais et les impôts ne sont pas comptés."
+      lump_sums:
+        table: "Part des départs où l'investissement en une fois a battu 12 parts mensuelles"
+        start: "Départs"
+        all: "Tous les départs"
+        total: "Départs comptés"
+        median_lead: "Avance médiane"
+        basis: "Part des mois de départ où l'investissement en une fois était devant 12 parts mensuelles, un mois après la dernière part. Avance médiane : en pourcentage de la somme."
+        caption_html: "%{name} : départs de %{from} à %{to}."
+        costs: "Le S&P 500 compte ses dividendes, pas le CAC 40. L'argent en attente ne rapporte rien. Les frais et les impôts ne sont pas comptés."
       missed_best_days:
         scenario: "Scénario"
         annualized: "Rendement annuel"

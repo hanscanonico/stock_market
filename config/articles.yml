@@ -77,9 +77,9 @@ lump-sum-vs-dollar-cost-averaging:
   category: strategies
   slugs: { en: lump-sum-vs-dollar-cost-averaging, fr: investir-en-une-fois-ou-dca }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [dollar-cost-averaging, time-in-the-market-vs-timing-the-market, stock-market-crashes-history, sp-500-historical-returns]
-  instruments: ["^SP500TR", "^GSPC", VOO]
+  instruments: ["^SP500TR", "^FCHI", "^GSPC", VOO]
 
 time-in-the-market-vs-timing-the-market:
   category: strategies

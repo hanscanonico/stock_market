@@ -1,0 +1,51 @@
+<figure class="article-data">
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.lump_sums.table") %>">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.lump_sums.start") %></th>
+          <% result.each do |index| %>
+            <th scope="col"><%= index.series.name %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% article_lump_sum_decades(result).each do |decade, years| %>
+          <tr>
+            <th scope="row"><%= years %></th>
+            <% result.each do |index| %>
+              <td><%= article_share(index.decades[decade]&.share) %></td>
+            <% end %>
+          </tr>
+        <% end %>
+        <tr>
+          <th scope="row"><%= t("articles.data.lump_sums.all") %></th>
+          <% result.each do |index| %>
+            <td><span class="article-figure"><%= article_share(index.overall.share) %></span></td>
+          <% end %>
+        </tr>
+        <tr>
+          <th scope="row"><%= t("articles.data.lump_sums.total") %></th>
+          <% result.each do |index| %>
+            <td><%= index.overall.total %></td>
+          <% end %>
+        </tr>
+        <tr>
+          <th scope="row"><%= t("articles.data.lump_sums.median_lead") %></th>
+          <% result.each do |index| %>
+            <td><%= article_percent(index.median_lead) %></td>
+          <% end %>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.lump_sums.basis") %>
+    <% result.each do |index| %>
+      <%= t("articles.data.lump_sums.caption_html",
+            name: link_to_instrument(index.series.symbol, index.series.name),
+            from: l(index.first_start, format: "%B %Y"), to: l(index.last_start, format: "%B %Y")) %>
+    <% end %>
+    <%= t("articles.data.lump_sums.costs") %>
+  </figcaption>
+</figure>
