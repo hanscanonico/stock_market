@@ -5,7 +5,8 @@ class ApplicationController < ActionController::Base
   include AnalyticsConsent
   include SignupAttribution
 
-  allow_browser versions: :modern
+  # Safari 16.4 is the first with import maps. Chrome 109 and Firefox 115 are the last for Windows 7.
+  allow_browser versions: { safari: 16.4, chrome: 109, firefox: 115, opera: 95, ie: false }, unless: :page_preview?
 
   rescue_from Pagy::RangeError, with: :redirect_to_first_page
 
@@ -19,6 +20,11 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  # What Apple Messages, Teams or Google fetch a page with, to show its title or icon, claims to be an old browser.
+  def page_preview?
+    request.user_agent.to_s.match?(/externalhit|preview|google/i)
+  end
 
   # PostgreSQL text can't hold a null byte: a query given one raises, and only scanners send them.
   def refuse_null_bytes
