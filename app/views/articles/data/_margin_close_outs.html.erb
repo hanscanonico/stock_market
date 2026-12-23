@@ -1,0 +1,31 @@
+<figure class="article-data">
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.margin_close_outs.table") %>">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.margin_close_outs.pair") %></th>
+          <% result.first.percents.each_key do |sessions| %>
+            <th scope="col"><%= t("articles.data.margin_close_outs.after", sessions: sessions) %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.each do |row| %>
+          <tr>
+            <th scope="row">
+              <%= link_to_instrument(row.symbol, row.pair) %>
+              <span class="article-figure-sub"><%= t("articles.data.margin_close_outs.leverage", leverage: row.leverage) %></span>
+            </th>
+            <% row.percents.each_value do |percent| %>
+              <td><span class="article-figure"><%= article_share(percent) %></span></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.margin_close_outs.caption_html",
+          year: Articles::MarginCloseOutsService::FROM.year, date: article_date(result.map(&:as_of).max)) %>
+  </figcaption>
+</figure>

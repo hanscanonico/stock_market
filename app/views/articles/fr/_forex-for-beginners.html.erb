@@ -5,6 +5,7 @@
     <li>Un pip correspond à la quatrième décimale pour la plupart des paires (0,0001) et à la deuxième pour les paires en yen (0,01) ; sur un mini-lot de 10 000 € en EUR/USD, un pip vaut 1 dollar.</li>
     <li>Les changes dépendent surtout des écarts de taux d'intérêt, de l'inflation, des flux commerciaux et de l'appétit pour le risque ; en 2022, l'écart de taux entre États-Unis et Japon a contribué à faire passer l'USD/JPY d'environ 115 à 150.</li>
     <li>Le danger principal est l'effet de levier : à 30:1, une variation de 1 % contre vous efface environ 30 % de la marge déposée. Les courtiers régulés dans l'UE doivent publier la part de leurs comptes particuliers perdants, en général majoritaire.</li>
+    <li>De 2010 à 2025, sur quatre paires majeures, plus d'un tiers des positions ouvertes au plafond européen de 30:1 ont perdu en 20 séances la moitié de leur marge, le seuil auquel un courtier de l'UE doit les fermer.</li>
     <li>En Europe, les règles de l'ESMA, reprises par l'AMF en France, limitent le levier des particuliers à 30:1 sur les paires majeures ; aux États-Unis, le Forex de détail relève de la CFTC et de la NFA.</li>
   </ul>
 </div>
@@ -76,7 +77,17 @@
 
 <p>Avec un levier de 30:1, le courtier ne vous demande de déposer en <strong>marge</strong> que 1/30 de la position : 10 850 ÷ 30 ≈ 362 dollars. La même perte de 100 dollars représente alors environ 28 % de votre mise. À 50:1, la marge tombe à environ 217 dollars et la perte en efface près de la moitié. Une variation d'environ 3 % contre une position à 30:1 suffit à anéantir toute la marge.</p>
 
-<p>Les devises bougent régulièrement de cet ordre. Du 11 juillet au 7 août 2024, l'AUD/JPY a perdu environ 14 % d'après les clôtures quotidiennes de VantageLedger. Une position à levier 30:1 aurait perdu toute sa marge avant même le premier quart de cette baisse.</p>
+<p>Les devises peuvent bouger d'autant en quelques jours. Du 11 juillet au 7 août 2024, l'AUD/JPY a perdu environ 14 % d'après les clôtures quotidiennes de VantageLedger. Une position achetée le 11 juillet à 20:1, le plafond européen pour cette paire, aurait perdu la moitié de sa marge dès le 18 juillet et la totalité le 24.</p>
+
+<h3>Combien de temps tient une position à effet de levier ?</h3>
+
+<p>Dans l'UE, un courtier doit fermer les positions en CFD d'un particulier quand son compte ne couvre plus que la moitié de la marge exigée. Le régulateur européen, l'ESMA, a fixé ses plafonds de levier pour que cela arrive à <a href="https://www.esma.europa.eu/sites/default/files/library/esma50-162-215_product_intervention_analysis_cfds.pdf">moins de 5 % des positions gardées au moins un jour</a>. Ses simulations s'arrêtent à cinq jours. Ce tableau va plus loin : il ouvre une position à chaque clôture depuis 2010, une fois à l'achat et une fois à la vente, et compte celles qui avaient perdu la moitié de leur marge à une clôture suivante.</p>
+
+<%= article_margin_close_outs("EURUSD=X" => 30, "GBPUSD=X" => 30, "USDJPY=X" => 30, "USDCHF=X" => 30, "AUDJPY=X" => 20) %>
+
+<p>De 2010 à 2025, moins de 1 % de ces positions avaient perdu la moitié de leur marge après une séance. En 20 séances, soit environ un mois, la part allait de 33 à 38 % selon la paire, et en 60 séances de 57 à 61 %. Avec les cours en séance, ces parts seraient encore plus élevées, car un creux effacé avant la clôture n'est pas compté ici.</p>
+
+<p>Le calcul suppose un compte qui ne contient que la marge d'une seule position ; l'argent laissé sur le compte absorbe une partie de la perte. Plus le levier est fort, plus la durée raccourcit : à 50:1, le plafond américain sur les paires majeures, une variation de 1 % prend la moitié de la marge, contre environ 1,7 % à 30:1.</p>
 
 <div class="article-callout">
   <p><strong>Avertissement.</strong> Le trading de devises et de CFD à effet de levier est très risqué. Les courtiers de l'Union européenne qui proposent des CFD, la forme que prend le plus souvent le Forex pour les particuliers, doivent afficher le pourcentage de comptes de particuliers perdants : consultez ce chiffre sur le site de tout courtier avant d'ouvrir un compte, il dépasse en général la moitié. N'engagez jamais d'argent que vous ne pouvez pas vous permettre de perdre, et ne renforcez jamais une position perdante sur marge.</p>

@@ -137,6 +137,10 @@ module ArticleDataHelper
 
   def article_yield_levels = article_data_block("yield_levels", Articles::YieldLevelsService.call)
 
+  def article_margin_close_outs(leverages)
+    article_data_block("margin_close_outs", Articles::MarginCloseOutsService.call(leverages: leverages))
+  end
+
   def article_yield_band(row)
     key = { row.from => "under", row.to => "over" }.fetch(nil, "between")
     t("articles.data.yield_levels.#{key}", from: row.from, to: row.to)
