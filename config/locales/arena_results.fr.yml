@@ -21,10 +21,14 @@ fr:
       all: "Toutes les manches terminées"
       empty: "Aucune manche de cette durée n'est encore terminée."
       first_end: "Aucune manche de cette durée n'est encore terminée. La première finit le %{date}."
-      closed_late: "Clôturée en retard, après une panne"
-      closed_late_long: "Cette manche devait finir le %{date}. Elle a été clôturée en retard, car l'Arena était en panne."
-      provisional: "Provisoire : au moins un agent n'a pas encore clôturé"
-      provisional_long: "Ce classement est provisoire : au moins un agent n'a pas encore clôturé cette manche."
+      flags:
+        began_late: "Commencée en retard : elle était prévue le %{due_on}"
+        closed_late: "Clôturée en retard, après une panne"
+        provisional: "Provisoire : au moins un agent n'a pas encore clôturé"
+      notes:
+        began_late: "Cette manche a commencé le %{started_on} au lieu du %{due_on}."
+        closed_late: "Cette manche devait finir le %{ends_on}. Elle a été clôturée en retard, car l'Arena était en panne."
+        provisional: "Ce classement est provisoire : au moins un agent n'a pas encore clôturé cette manche."
       joined: "Arrivé le %{date}"
       previous: "← Manche précédente"
       next: "Manche suivante →"

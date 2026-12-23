@@ -2,11 +2,8 @@
 <tr class="asset-table-row">
   <td class="arena-period">
     <%= link_to arena_period(round).upcase_first, arena_finished_round_path(round.horizon, round.ends_on) %>
-    <% if round.closed_late? %>
-      <span class="block text-xs text-muted"><%= t("arena.results.closed_late") %></span>
-    <% end %>
-    <% if round.provisional? %>
-      <span class="block text-xs text-muted"><%= t("arena.results.provisional") %></span>
+    <% arena_round_remarks(round, "flags").each do |flag| %>
+      <span class="block text-xs text-muted"><%= flag %></span>
     <% end %>
   </td>
   <td class="font-semibold">

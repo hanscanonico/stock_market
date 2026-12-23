@@ -130,7 +130,7 @@ module Arena
         keys = agents.to_h { |agent| [agent.id, agent.strategy_key] }
         Round.status_settled.where(arena_agent_id: keys.keys)
              .where.not(return_pct: nil).where.not(benchmark_return_pct: nil)
-             .select { |round| round.started_on == Calendar.window_for(round.horizon, round.ends_on)[:started_on] }
+             .select(&:whole?)
              .group_by { |round| keys.fetch(round.arena_agent_id) }
       end
     end

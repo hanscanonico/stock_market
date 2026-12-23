@@ -61,6 +61,19 @@ RSpec.describe "Alpha Arena — finished rounds" do
     expect(page).to have_no_link("Next round →")
   end
 
+  it "says that a round began late, in the list and on its page", :aggregate_failures do
+    create(:arena_round, :settled, agent: create(:arena_agent, horizon: "three_weeks"), rank: 1, benchmark_return_pct: 0,
+                                   started_on: Date.new(2026, 12, 5), ends_on: Date.new(2026, 12, 6))
+    visit arena_results_path(horizon: "three_weeks")
+    expect(first("tbody tr")).to have_text("Began late: it was due on Nov 16, 2026")
+
+    click_link "Dec 5 to Dec 6, 2026"
+    expect(page).to have_text("This round began on Dec 5, 2026 instead of Nov 16, 2026.")
+
+    visit arena_result_path("week", "2026-12-20")
+    expect(page).to have_no_text("instead of")
+  end
+
   it "reads naturally in French", :aggregate_failures do
     visit arena_result_path("week", "2026-12-20", locale: :fr)
 

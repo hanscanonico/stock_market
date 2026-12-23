@@ -8,11 +8,8 @@
     <span class="eyebrow"><%= t("arena.results.eyebrow", horizon: t("arena.horizons.#{@round.horizon}")) %></span>
     <h1 class="arena-title"><%= arena_period(@round).upcase_first %></h1>
     <p class="arena-lead"><%= arena_result_summary(@round) %></p>
-    <% if @round.closed_late? %>
-      <p class="text-sm"><%= t("arena.results.closed_late_long", date: arena_date(@round.ends_on)) %></p>
-    <% end %>
-    <% if @round.provisional? %>
-      <p class="text-sm"><%= t("arena.results.provisional_long") %></p>
+    <% arena_round_remarks(@round, "notes").each do |note| %>
+      <p class="text-sm"><%= note %></p>
     <% end %>
     <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
   </header>

@@ -21,10 +21,14 @@ en:
       all: "All finished rounds"
       empty: "No round of this length has finished yet."
       first_end: "No round of this length has finished yet. The first one ends on %{date}."
-      closed_late: "Closed late, after an outage"
-      closed_late_long: "This round was due to end on %{date}. It closed late because the Arena was down."
-      provisional: "Provisional: at least one agent has not closed yet"
-      provisional_long: "These standings are provisional: at least one agent has not closed this round yet."
+      flags:
+        began_late: "Began late: it was due on %{due_on}"
+        closed_late: "Closed late, after an outage"
+        provisional: "Provisional: at least one agent has not closed yet"
+      notes:
+        began_late: "This round began on %{started_on} instead of %{due_on}."
+        closed_late: "This round was due to end on %{ends_on}. It closed late because the Arena was down."
+        provisional: "These standings are provisional: at least one agent has not closed this round yet."
       joined: "Joined on %{date}"
       previous: "← Previous round"
       next: "Next round →"

@@ -18,8 +18,7 @@ module ArenaFeedHelper
   end
 
   def arena_feed_result(round)
-    late = t("arena.results.closed_late_long", date: arena_date(round.ends_on)) if round.closed_late?
-    safe_join([arena_result_summary(round), late].compact.map { |text| tag.p(text) })
+    safe_join([arena_result_summary(round), *arena_round_remarks(round, "notes")].map { |text| tag.p(text) })
   end
 
   private
