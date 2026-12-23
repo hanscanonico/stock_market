@@ -1,4 +1,5 @@
-<div id="indicator-active-panes" class="indicator-active-panes">
+<div id="indicator-active-panes" class="indicator-active-panes" data-controller="update-in-place"
+     data-action="input->update-in-place#typing change->update-in-place#changed turbo:before-frame-render->update-in-place#update">
   <% @active_indicator_entries.each do |entry| %>
     <% config = entry[:config] %>
     <%= turbo_frame_tag "indicator_#{config.kind}", src: indicator_frame_src(@show.asset, config, entry[:saved_params]) %>
