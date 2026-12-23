@@ -23,6 +23,11 @@ module Assets
       window[:anchor].call(follows_session ? session : today)
     end
 
+    # A year to date that ends in an earlier year covers that one, so the pages name it instead.
+    def self.finished_year(window, today:, session:)
+      session.year if window[:label] == "YTD" && session.year < today.year
+    end
+
     def initialize(asset:, source_currency: nil, target_currency: nil, today: Date.current)
       @asset = asset
       @source_currency = source_currency || asset.currency
@@ -62,7 +67,8 @@ module Assets
       return { label: window[:label], value: nil, available: false } if anchor_close.nil?
 
       change = ((latest.last - anchor_close) / anchor_close.to_f) * 100
-      { label: window[:label], value: change, difference: latest.last - anchor_close, available: true }
+      { label: window[:label], year: self.class.finished_year(window, today: @today, session: latest.first),
+        value: change, difference: latest.last - anchor_close, available: true }
     end
 
     # Nil on the last bar: its return would be a false 0% for an asset that stopped trading.

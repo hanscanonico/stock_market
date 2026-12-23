@@ -5,6 +5,8 @@ module AssetsHelper
     I18n.t("categories.#{category}", default: category.to_s.titleize)
   end
 
+  def returns_label(cell) = cell[:year] || t("periods.#{cell[:label]}")
+
   def indicator_src_params(config, saved_params)
     kind = config.kind.to_s
     if config.period_free?

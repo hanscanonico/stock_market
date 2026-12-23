@@ -11,7 +11,7 @@ module Comparisons
     Bar = Data.define(:date, :close)
     Side = Data.define(:asset, :close, :first_date, :last_date, :year_range)
     # +gap+ says why both changes are nil: :start, :end, or the range of days without a shared session.
-    Window = Data.define(:label, :changes, :gap)
+    Window = Data.define(:label, :year, :changes, :gap)
     Result = Data.define(:end_date, :stale, :later_start, :sides, :windows, :year_range_gaps, :chart_data) do
       def gaps = windows.filter_map(&:gap).uniq
     end
@@ -84,7 +84,8 @@ module Comparisons
       Assets::ReturnsStripService::WINDOWS.map do |window|
         anchor = Assets::ReturnsStripService.start_of(window, today: anchor_base, session: end_date)
         gap = gap(anchor)
-        Window.new(label: window[:label], changes: gap ? [nil, nil] : changes_since(anchor), gap: gap)
+        year = Assets::ReturnsStripService.finished_year(window, today: @today, session: end_date)
+        Window.new(label: window[:label], year: year, changes: gap ? [nil, nil] : changes_since(anchor), gap: gap)
       end
     end
 

@@ -29,6 +29,7 @@ RSpec.describe Comparisons::FiguresService do
       )
       expect(Date.parse(result.chart_data[:labels].last)).to eq(Date.new(2026, 12, 18))
       expect(result.sides.map(&:last_date)).to eq([Date.new(2026, 12, 21), Date.new(2026, 12, 18)])
+      expect(result.windows.map(&:year)).to all(be_nil)
     end
 
     it "measures the stock's week to that session, not to its own last close" do
@@ -66,7 +67,20 @@ RSpec.describe Comparisons::FiguresService do
       result = figures(stock, etf)
       strip = Assets::ReturnsStripService.call(asset: stock).find { |cell| cell[:label] == "YTD" }
       expect(changes(result, "YTD")).to eq([strip[:value]] * 2).and all(be_positive)
+      expect(result.windows.to_h { |window| [window.label, window.year] }.compact).to eq("YTD" => 2026)
       expect(result.gaps).to eq([:start])
+    end
+  end
+
+  context "with a last shared session two years back" do
+    let(:today) { Date.new(2028, 7, 3) }
+
+    it "names the year that its year to date covers", :aggregate_failures do
+      [stock, etf].each { |asset| seed_closes(asset, from: Date.new(2025, 12, 1), to: Date.new(2026, 3, 13)) }
+      result = figures(stock, etf)
+
+      expect(result.windows.to_h { |window| [window.label, window.year] }.compact).to eq("YTD" => 2026)
+      expect(changes(result, "YTD")).to all(be_positive)
     end
   end
 

@@ -1,6 +1,12 @@
 # frozen_string_literal: true
 
 module ComparisonsHelper
+  def comparison_period(window)
+    return t("compare.windows.finished_year", year: window.year) if window.year
+
+    t("compare.windows.#{window.label}")
+  end
+
   def comparison_change(value)
     tag.span(article_percent(value, precision: 2), class: ["article-figure", article_change_class(value, precision: 2)])
   end
