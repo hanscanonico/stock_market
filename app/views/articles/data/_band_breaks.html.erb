@@ -1,0 +1,28 @@
+<figure class="article-data">
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.band_breaks.table") %>">
+    <table class="article-table article-table-compact article-table-long-labels">
+      <thead>
+        <tr>
+          <% %w[close cases median_first higher median_last].each do |column| %>
+            <th scope="col"><%= t("articles.data.band_breaks.#{column}") %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.outcomes.each do |group, outcome| %>
+          <tr>
+            <th scope="row"><%= t("articles.data.band_breaks.groups.#{group}") %></th>
+            <td><%= article_number(outcome.cases, precision: 0) %></td>
+            <td><%= article_percent(outcome.medians.first) %></td>
+            <td><%= article_share(outcome.share_higher) %></td>
+            <td><%= article_percent(outcome.medians.last) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.band_breaks.caption_html", name: link_to_instrument(result.series.symbol, result.series.name),
+                                                    from: article_date(result.from), to: article_date(result.to)) %>
+  </figcaption>
+</figure>

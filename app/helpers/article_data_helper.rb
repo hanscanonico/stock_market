@@ -77,6 +77,10 @@ module ArticleDataHelper
     article_data_block("us_and_world", Articles::YearlyDuelService.call(first: us_fund, second: world_fund))
   end
 
+  def article_band_breaks(symbol, since:)
+    article_data_block("band_breaks", Articles::BandBreaksService.call(symbol: symbol, since: since))
+  end
+
   def article_duel_leader(row)
     row.leader ? t("articles.data.us_and_world.leaders.#{row.leader}") : "—"
   end

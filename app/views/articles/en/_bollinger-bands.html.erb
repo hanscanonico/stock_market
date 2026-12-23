@@ -98,11 +98,21 @@
 <h2>Mean reversion or breakout: two ways to trade the bands</h2>
 
 <ul>
-  <li><strong>Mean reversion:</strong> buy near or below the lower band and sell near the middle or upper band, betting that price returns to its average. This works best in sideways markets and fails badly in trends, as April 2025 showed for anyone who bought the first close below the lower band.</li>
+  <li><strong>Mean reversion:</strong> buy near or below the lower band and sell near the middle or upper band, betting that price returns to its average. This works best in sideways markets and fails badly in a lasting fall, as the autumn of 2008 showed.</li>
   <li><strong>Breakout:</strong> buy a close above the upper band, especially after a squeeze, betting that expanding volatility marks the start of a trend. This works best when a range resolves into a trend and suffers in choppy markets, where breakouts fail.</li>
 </ul>
 
 <p>Many traders combine the bands with an oscillator. A close below the lower band with a bullish <%= link_to_article "rsi-indicator", "RSI" %> divergence is a stronger mean-reversion setup than a band touch alone. In VantageLedger's fake-money <%= link_to "Alpha Arena", alpha_arena_path %>, one of the rule-based house agents, Breakout Hunter, trades Bollinger breakouts, so you can follow how a breakout approach is traded in public.</p>
+
+<h3>What happened after a close outside the bands?</h3>
+
+<p>The table takes each first close outside the bands and shows where the S&amp;P 500 stood 20 and 60 trading days later. The first row does the same for every session, to show what is ordinary.</p>
+
+<%= article_band_breaks "^GSPC", since: 1990 %>
+
+<p>Over this period, the index did no better after a close above the upper band than after any other day. After a close below the lower band it did somewhat better, but that depends on the years you look at. From 1950 to 2025, it was higher 20 trading days later in 62.6% of those cases, against 61.8% for every session.</p>
+
+<p>The cases also differ widely from one another. The index closed below its lower band on September 29, 2008, and was 23% lower 20 trading days later. It did so again on March 16, 2020, and was 19% higher. The signal was the same on both days. And this is one index, in a market that rose over the long run: it says nothing about a single stock.</p>
 
 <h2>Bollinger Bands vs Keltner Channels</h2>
 

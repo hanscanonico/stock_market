@@ -98,11 +98,21 @@
 <h2>Retour à la moyenne ou cassure : deux façons d'utiliser les bandes</h2>
 
 <ul>
-  <li><strong>Retour à la moyenne :</strong> acheter près ou sous la bande basse, revendre près de la bande centrale ou haute, en pariant sur un retour du cours vers sa moyenne. Cela fonctionne surtout en marché sans tendance et échoue lourdement en tendance, comme l'a montré avril 2025 à ceux qui ont acheté la première clôture sous la bande basse.</li>
+  <li><strong>Retour à la moyenne :</strong> acheter près ou sous la bande basse, revendre près de la bande centrale ou haute, en pariant sur un retour du cours vers sa moyenne. Cela fonctionne surtout en marché sans tendance et échoue lourdement dans une baisse durable, comme l'a montré l'automne 2008.</li>
   <li><strong>Cassure :</strong> acheter une clôture au-dessus de la bande haute, surtout après un squeeze, en pariant que la hausse de la volatilité marque le début d'une tendance. Cela fonctionne quand un trading range débouche sur une tendance, et souffre dans les marchés hachés où les cassures échouent.</li>
 </ul>
 
 <p>Beaucoup de traders combinent les bandes avec un oscillateur. Une clôture sous la bande basse accompagnée d'une divergence haussière du <%= link_to_article "rsi-indicator", "RSI" %> constitue un signal de retour à la moyenne plus solide qu'un simple contact avec la bande. Dans l'<%= link_to "Alpha Arena", alpha_arena_path %> de VantageLedger, où tout se joue en argent fictif, l'un des agents maison à règles, Breakout Hunter, trade les cassures de bandes de Bollinger : vous pouvez suivre en public la façon dont cette approche est appliquée.</p>
+
+<h3>Que s'est-il passé après une clôture hors des bandes ?</h3>
+
+<p>Le tableau retient chaque première clôture hors des bandes et montre où en était le S&amp;P 500 20 et 60 séances plus tard. La première ligne fait de même pour toutes les séances, pour donner le résultat ordinaire.</p>
+
+<%= article_band_breaks "^GSPC", since: 1990 %>
+
+<p>Sur cette période, l'indice n'a pas fait mieux après une clôture au-dessus de la bande haute qu'après n'importe quelle autre séance. Après une clôture sous la bande basse, il a fait un peu mieux, mais cela dépend des années retenues. De 1950 à 2025, il était en hausse 20 séances plus tard dans 62,6 % de ces cas, contre 61,8 % pour l'ensemble des séances.</p>
+
+<p>Les cas sont aussi très différents les uns des autres. L'indice a clôturé sous sa bande basse le 29 septembre 2008, et il était 23 % plus bas 20 séances plus tard. Il l'a refait le 16 mars 2020, et il était 19 % plus haut. Le signal était le même les deux jours. Et il s'agit d'un seul indice, dans un marché qui a monté sur le long terme : cela ne dit rien d'une action en particulier.</p>
 
 <h2>Bandes de Bollinger ou canaux de Keltner ?</h2>
 
