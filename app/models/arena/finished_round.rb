@@ -30,10 +30,11 @@ module Arena
 
     def self.load(horizon, ends_on)
       rounds = ranked(horizon).where(ends_on: ends_on)
-      closings = Snapshot.joins(:round).merge(rounds).group("arena_rounds.ends_on").maximum(:date)
+      valued_on = Snapshot.joins(:round).merge(rounds).distinct.order(:date).pluck("arena_rounds.ends_on", :date)
+                          .group_by(&:first).transform_values { |pairs| pairs.map(&:last) }
       unsettled = running(horizon).where(ends_on: ends_on).distinct.pluck(:ends_on)
       rounds.includes(:agent).order(ends_on: :desc, rank: :asc).group_by(&:ends_on).map do |date, entries|
-        new(entries: entries, closed_on: closings.fetch(date, date), provisional: unsettled.include?(date))
+        new(entries: entries, valued_on: valued_on.fetch(date, [date]), provisional: unsettled.include?(date))
       end
     end
     private_class_method :load
@@ -43,9 +44,10 @@ module Arena
       Round.status_open.where(horizon: horizon).joins(:agent).merge(Agent.active)
     end
 
-    def initialize(entries:, closed_on:, provisional:)
+    def initialize(entries:, valued_on:, provisional:)
       @entries = entries
-      @closed_on = closed_on
+      @valued_on = valued_on
+      @closed_on = valued_on.last
       @provisional = provisional
     end
 
@@ -82,6 +84,13 @@ module Arena
 
     def closed_late?
       closed_on > ends_on + CLOSING_DAYS
+    end
+
+    # One that lasted past the round's end only made it close late.
+    def outage
+      return @outage if defined?(@outage)
+
+      @outage = Outage.longest_in(@valued_on.select { |date| date <= ends_on })
     end
 
     def previous_ends_on

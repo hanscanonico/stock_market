@@ -75,6 +75,12 @@ module Arena
                        FinishedRound.recent(Arena::Agent::SHORTEST_HORIZON, limit: 1).first
     end
 
+    def outage
+      return @outage if defined?(@outage)
+
+      @outage = (Outage.since(board_start) if board_start)
+    end
+
     def picks = @picks ||= StrategyPicks.build
 
     def ai_chart
