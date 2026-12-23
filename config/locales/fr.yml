@@ -1019,8 +1019,8 @@ fr:
         sell: "Vendre quand"
         sell_hint: "Une seule règle suffit. Laissez vide pour vendre quand une règle d'achat cesse d'être vraie."
         another_sell: "Ajouter une règle de vente"
-        limits: "Limite de perte et objectif de gain (facultatif)"
-        limits_hint: "Vérifiés à la clôture de chaque jour : une chute soudaine peut donc coûter plus que la limite de perte. Un actif vendu ainsi n'est pas racheté tant qu'une règle d'achat n'a pas cessé d'être vraie. Avec un objectif de gain et sans règle de vente, seules ces limites font vendre : un actif qui n'atteint ni l'une ni l'autre est conservé."
+        limits: "Stop-loss et objectif de gain (facultatif)"
+        limits_hint: "Vérifiés à la clôture de chaque jour : une chute soudaine peut donc coûter plus que le stop-loss. Un actif vendu ainsi n'est pas racheté tant qu'une règle d'achat n'a pas cessé d'être vraie. Avec un objectif de gain et sans règle de vente, seuls ces deux seuils font vendre : un actif qui n'atteint ni l'un ni l'autre est conservé."
         stop_loss: "Vendre à partir d'une perte de (%)"
         take_profit: "Vendre à partir d'un gain de (%)"
     rule_templates:
@@ -1632,7 +1632,7 @@ fr:
               untradeable_symbols: "Une stratégie ne peut pas négocier %{symbols}."
               invalid_rule: "%{side} %{position} : %{problem}."
               crossing_without_sell_rule: "Ajoutez une règle de vente ou un objectif de gain : un croisement ne dure qu'un jour, la stratégie vendrait donc dès le lendemain."
-              stop_loss_out_of_range: "La limite de perte doit être un nombre entre 1 et 90."
+              stop_loss_out_of_range: "Le stop-loss doit être un nombre entre 1 et 90."
               take_profit_out_of_range: "L'objectif de gain doit être un nombre entre 1 et 1 000."
         screener_criteria:
           attributes:
