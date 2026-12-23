@@ -131,6 +131,7 @@ module Sitemaps
                                                           lastmod: Arena::Snapshot.last_settlement_date)
       add_arena_rounds(builder)
       add_arena_examples(builder)
+      add_arena_assets(builder)
       add_arena_studies(builder)
       agents.each do |id, slug|
         add_localized_urls(builder, "/alpha-arena/#{slug}", priority: "0.6", changefreq: "daily",
@@ -156,6 +157,13 @@ module Sitemaps
         path = "/alpha-arena/examples/#{example.path_params.values.compact.join('/')}"
         add_localized_urls(builder, path, priority: example.symbol ? "0.5" : "0.7", changefreq: "weekly",
                                           lastmod: dates[example.key.values])
+      end
+    end
+
+    def add_arena_assets(builder)
+      Arena::SingleAssetResults.build.compared.each do |symbol, tests|
+        add_localized_urls(builder, "/alpha-arena/strategies/#{symbol.downcase}", priority: "0.7", changefreq: "daily",
+                                                                                  lastmod: tests.data_through)
       end
     end
 

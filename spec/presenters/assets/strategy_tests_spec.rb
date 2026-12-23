@@ -39,7 +39,16 @@ RSpec.describe Assets::StrategyTests do
     [-7, 1].each do |days|
       late.update!(ends_on: Date.new(2025, 4, 30) + days)
       expect(described_class.for(asset).rows.map(&:name)).to eq(["Breakout", "Simply holding", "Golden cross"])
+      expect(described_class.for(asset).left_out_note).to start_with("1 other strategy is left out")
     end
+  end
+
+  it "keeps strategies that made the same in the same order" do
+    store("golden_cross", 12)
+    store("breakout", 12)
+    Arena::Backtest.find_by!(example_key: "breakout").touch
+
+    expect(described_class.for(asset).ranked.map(&:name)).to eq(["Breakout", "Golden cross"])
   end
 
   it "leaves out a run without a benchmark and a strategy we no longer offer" do

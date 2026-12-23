@@ -518,6 +518,9 @@ fr:
           zero: "Le dernier jour, aucune des %{total} n'était investie."
           one: "Le dernier jour, %{count} sur %{total} était investie."
           other: "Le dernier jour, %{count} sur %{total} étaient investies."
+        left_out:
+          one: "%{count} autre stratégie est laissée de côté jusqu'à son prochain test, car le dernier porte sur d'autres jours."
+          other: "%{count} autres stratégies sont laissées de côté jusqu'à leur prochain test, car le dernier porte sur d'autres jours."
         caveat: "Résultats hypothétiques sur des prix passés, qui ne préjugent pas des performances futures."
       comparison:
         title: "Comparaison : %{main} vs %{comparison}"

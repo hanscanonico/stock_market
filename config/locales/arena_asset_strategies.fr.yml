@@ -1,0 +1,25 @@
+fr:
+  arena:
+    asset_strategies:
+      headline: "Quelle stratégie de trading a le mieux marché sur %{asset}\_?"
+      see: "Voir la comparaison complète"
+      best:
+        ahead: "«\_%{best}\_» arrive en tête des %{total} stratégies comparées sur %{asset}\_: %{stake} sont devenus %{value}. La simple conservation donnait %{holding}."
+        behind: "«\_%{best}\_» arrive en tête des %{total} stratégies comparées sur %{asset}, mais ne bat pas la simple conservation\_: %{stake} sont devenus %{value}. Conserver donnait %{holding}."
+      calmest: "Au pire, «\_%{calmest}\_» affiche %{drop} depuis un sommet, la baisse la plus faible du groupe, contre %{holding} en conservant."
+      chart:
+        three: "La stratégie arrivée en tête, celle qui a le moins baissé et la simple conservation."
+        two: "La stratégie arrivée en tête, qui est aussi celle qui a le moins baissé, et la simple conservation."
+      ranking: "Les stratégies, de la meilleure à la moins bonne"
+      elsewhere:
+        heading: "La gagnante gagne-t-elle aussi ailleurs\_?"
+        tally:
+          zero: "Sur les autres actifs ci-dessous, «\_%{best}\_» n'arrive jamais en tête."
+          one: "Sur les autres actifs ci-dessous, «\_%{best}\_» arrive en tête %{count} fois sur %{total}."
+          other: "Sur les autres actifs ci-dessous, «\_%{best}\_» arrive en tête %{count} fois sur %{total}."
+        luck: "Quand plusieurs stratégies sont testées sur un actif, l'une d'elles arrive toujours en tête. Cela seul ne dit pas grand-chose des années à venir."
+        first: "En tête sur cet actif"
+        rank: "Rang de la gagnante"
+      offer: "Partez de la stratégie «\_%{best}\_» sur cet actif, changez ses règles ou ses dates, et lancez-la sur les mêmes prix."
+      instrument: "%{asset}\_: graphique et chiffres clés"
+      seo_title: "Stratégies de trading sur %{asset}\_: %{total} tests comparés"

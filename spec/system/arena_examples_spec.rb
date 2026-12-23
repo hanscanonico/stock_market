@@ -104,6 +104,23 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_link("See the full result", href: "/alpha-arena/examples/golden-cross/btc-usd")
   end
 
+  it "leads from an asset's column to its strategies compared, drawn on a chart", :aggregate_failures, :js do
+    create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "SPY")
+    create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY", total_return_pct: 2, final_value: 102_000,
+                                      max_drawdown_pct: -9)
+    visit arena_examples_path
+    click_link "S&P 500 (SPY)"
+
+    expect(page).to have_css("h1", text: "Which trading strategy worked best on the S&P 500 (SPY)?")
+    expect(all(".arena-singles tbody th").map(&:text)).to match([/Golden cross/, "Simply holding", /Breakout/])
+    expect(page).to have_text("The strategy that finished first, the one that fell the least, and simply holding.")
+    expect(page).to have_css(".arena-chart canvas[style*='display: block']")
+
+    click_link "Change its rules"
+    expect(page).to have_css(".arena-template[aria-current]", text: "Golden cross")
+    expect(page).to have_css("option[value='SPY'][selected]", visible: :all)
+  end
+
   it "shows that winning often isn't making more, then one strategy's record", :aggregate_failures do
     create(:arena_backtest, :example, :often_right, example_key: "rsi_30_70", example_symbol: "SPY", total_return_pct: 2,
                                                     final_value: 102_000)

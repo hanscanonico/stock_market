@@ -36,7 +36,8 @@ module Arena
     def stance = symbol && Stance.after(result.backtest.last_trade)
 
     def guide = template.article
-    def win_rates? = WinRatePage.build.present?
+    def win_rates? = WinRatePage.build(all_singles).present?
+    def compared? = all_singles.compared.key?(symbol)
     def stop_loss_tests? = StopLossPage.build.present?
 
     def beat_holding? = result.lead&.positive?
@@ -63,5 +64,6 @@ module Arena
     private
 
     def whole_list = Example.new(template: template)
+    def all_singles = @all_singles ||= SingleAssetResults.build
   end
 end

@@ -1,0 +1,49 @@
+<% headline = t("arena.asset_strategies.headline", asset: @page.asset_in_text) %>
+<% set_seo(title: arena_asset_strategies_title(@page),
+           description: arena_best_strategy(@page), canonical: arena_asset_strategies_url(@page.symbol.downcase), noindex: false) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
+
+<div class="container mt-6">
+  <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
+  <header class="arena-header mb-6">
+    <h1 class="arena-title"><%= headline %></h1>
+    <p class="arena-lead"><%= arena_best_strategy(@page) %></p>
+    <p><%= @page.tests.tally %> <%= arena_calmest_strategy(@page) %> <%= @page.tests.left_out_note %></p>
+    <p class="text-muted"><%= t("assets.show.strategy_tests.lead", from: arena_date(@page.starts_on), to: arena_date(@page.ends_on)) %></p>
+    <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
+    <%= render "shared/share_button" %>
+  </header>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.asset_strategies.ranking") %></h2>
+  <%= render "ranking", rows: @page.rows %>
+
+  <section class="arena-panel">
+    <h2 class="arena-panel-title"><%= t("arena.backtests.show.equity") %></h2>
+    <p class="text-sm text-muted m-0"><%= arena_asset_chart_note(@page) %></p>
+    <%= render "arena/line_chart", data: @page.chart_data, options: @page.chart_options, label: t("arena.backtests.show.equity") %>
+  </section>
+
+  <% if @page.elsewhere.any? %>
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.asset_strategies.elsewhere.heading") %></h2>
+    <p class="mb-3">
+      <%= t("arena.asset_strategies.elsewhere.tally", count: @page.first_elsewhere, total: @page.elsewhere.size, best: @page.best.name) %>
+      <%= t("arena.asset_strategies.elsewhere.luck") %>
+    </p>
+    <%= render "elsewhere", page: @page %>
+  <% end %>
+
+  <section class="arena-panel arena-offer">
+    <div>
+      <h2 class="arena-panel-title"><%= t("arena.examples.offer.heading") %></h2>
+      <p class="text-muted m-0"><%= t("arena.asset_strategies.offer", best: @page.best.name) %></p>
+    </div>
+    <%= link_to t("arena.examples.offer.button"), new_arena_backtest_path(@page.form_params), class: "btn btn-primary" %>
+  </section>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.examples.more") %></h2>
+  <ul class="arena-rulebook">
+    <li><%= link_to t("arena.asset_strategies.instrument", asset: arena_asset_label(@page.symbol)), instrument_path(@page.symbol) %></li>
+    <% if @page.win_rates? %><li><%= link_to t("arena.win_rate.headline"), arena_win_rate_path %></li><% end %>
+    <% if @page.stop_loss_tests? %><li><%= link_to t("arena.stop_loss.see"), arena_stop_loss_path %></li><% end %>
+  </ul>
+</div>

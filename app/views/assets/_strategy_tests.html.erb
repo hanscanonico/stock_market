@@ -5,6 +5,7 @@
     <%= t("assets.show.strategy_tests.lead", from: arena_date(tests.starts_on), to: arena_date(tests.ends_on)) %>
     <%= tests.tally %>
     <%= tests.holding_tally %>
+    <%= tests.left_out_note %>
   </p>
   <div class="assets-table-container mb-3">
     <table class="assets-table arena-singles">
@@ -33,6 +34,6 @@
   </div>
   <p class="text-sm text-muted">
     <%= t("assets.show.strategy_tests.caveat") %>
-    <%= link_to t("arena.examples.all"), arena_examples_path %>
+    <%= link_to t("arena.asset_strategies.see"), arena_asset_strategies_path(tests.symbol.downcase) %>
   </p>
 </section>

@@ -41,6 +41,12 @@ module Arena
       values.first if values.one?
     end
 
+    # { symbol => its strategies ranked with holding it }, for the assets with enough results.
+    def compared
+      @compared ||= @stored.values.group_by(&:example_symbol)
+                           .transform_values { |results| Assets::StrategyTests.of(results) }.compact
+    end
+
     def win_rates = @win_rates ||= WinRates.new(@stored.values)
 
     def starts_on = @stored.values.map(&:starts_on).min
