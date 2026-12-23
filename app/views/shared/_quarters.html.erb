@@ -1,8 +1,10 @@
-<p class="flex flex-wrap gap-4 mt-1">
-  <span class="text-muted"><%= t("quarters_label") %></span>
-  <% quarters.each do |quarter| %>
-    <%= link_to_unless quarter == current, quarter_and_year(quarter), address.call(quarter) do |name| %>
-      <span aria-current="page"><%= name %></span>
+<% if quarters.any? %>
+  <p class="flex flex-wrap gap-4 mt-1">
+    <span class="text-muted"><%= t("quarters_label") %></span>
+    <% quarters.each do |quarter| %>
+      <%= link_to_unless quarter == current, quarter_and_year(quarter), address.call(quarter) do |name| %>
+        <span aria-current="page"><%= name %></span>
+      <% end %>
     <% end %>
-  <% end %>
-</p>
+  </p>
+<% end %>
