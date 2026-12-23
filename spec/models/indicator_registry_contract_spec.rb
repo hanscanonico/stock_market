@@ -146,6 +146,20 @@ RSpec.describe "Indicator registry contract" do
         end
       end
 
+      unless config.kind == :vwap # anchored to the first bar shown
+        it "computes a window with its earlier bars as inside the whole history" do
+          rows = histories.first.last(700)
+          settings = [{}, config.params.transform_values { |default| default * 2 }].uniq
+
+          periods_for.call(config).product(settings).each do |period, params|
+            whole = config.compute(asset_values: rows, period: period, params: params)
+            window = config.compute(asset_values: rows.last(100), warmup_values: rows.first(600), period: period, params: params)
+
+            expect(window).to eq(whole.transform_values { |figures| figures.last(100) })
+          end
+        end
+      end
+
       it "returns its declared outputs for an empty history" do
         result = config.compute(asset_values: [], period: periods_for.call(config).first)
 
