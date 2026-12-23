@@ -35,6 +35,7 @@ RSpec.describe "Most volatile stocks" do
       expect(page).to have_css("h1", text: "The most volatile stocks, and the steadiest")
       expect(page).to have_text("12 stocks compared over the year to the close of Dec 18, 2026. " \
                                 "The S&P 500: volatility 15.8%, largest fall −1.0%.")
+      expect(find_by_id("cac40")).to have_text("The index itself: volatility 31.5%, largest fall −2.0%.")
       expect(table_rows("us").first).to eq("Stock 0 15.8% −1.0%")
       expect(table_rows("us").map { |row| row[/\d+/].to_i }).to eq([*0..9, *11.downto(2)])
     end

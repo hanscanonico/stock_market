@@ -50,6 +50,13 @@ RSpec.describe "Latest sessions" do
       expect(page).to have_text("up 4.76%. That equaled its record close of Jan 1, 2024.")
     end
 
+    it "calls a close that didn't move unchanged" do
+      seed_market(create(:index, symbol: "^NDX"), [110, 110])
+      visit "/latest-sessions"
+
+      expect(page).to have_text("On Jan 2, 2024, it closed at 110 points, unchanged.")
+    end
+
     it "colors the changes, keeps each date on one line and explains the table", :aggregate_failures do
       visit "/latest-sessions"
 
