@@ -30,6 +30,74 @@ RSpec.describe "Live quotes" do
     expect(next_update).to eq(15)
   end
 
+  describe "the day's chart" do
+    let(:points) { [100.5, 101.0, 102.0].each_with_index.map { |price, i| [(evening - (30 - (i * 5)).minutes).to_i, price] } }
+
+    it "is drawn once there are prices for it, with the day's range", :aggregate_failures do
+      publish(live_quote("AAPL", price: 102.5, points: points, low: 99.5, high: 103.0))
+
+      expect(ask).to include("Day's range: $99.50 to $103.00", "2:15 PM Previous close 4:15 PM")
+      expect(response.parsed_body.at_css(".day-chart.is-positive svg")["aria-label"])
+        .to eq("Price since the opening: from $100.50 at 2:15 PM to $102.50")
+    end
+
+    it "speaks French", :aggregate_failures do
+      publish(live_quote("AAPL", price: 97.0, points: points, low: 96.5, high: 103.0))
+
+      expect(ask("/fr/instruments/AAPL/live-quote")).to include("Entre $96.50 et $103.00 sur la séance", "14:15 Clôture précédente 16:15")
+      expect(response.parsed_body.at_css(".day-chart.is-negative svg")["aria-label"])
+        .to eq("Cours depuis l'ouverture\u00a0: de $100.50 (à 14:15) à $97.00")
+    end
+
+    it "is asked for if the price came for a list, and has its place kept", :aggregate_failures do
+      publish(live_quote("AAPL", points: nil, drawn_at: nil))
+      ask
+
+      expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["AAPL"], day: true).once
+      expect(response.parsed_body.at_css(".day-chart.is-expected")).to be_present
+      expect(next_update).to eq(2)
+    end
+
+    it "is asked for again after five minutes, and stays meanwhile", :aggregate_failures do
+      publish(live_quote("AAPL", points: points, drawn_at: 6.minutes.ago))
+      ask
+
+      expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["AAPL"], day: true).once
+      expect(response.parsed_body.at_css(".day-chart svg")).to be_present
+    end
+
+    it "stays beside the daily close of its session, and leaves with the next one", :aggregate_failures do
+      Asset.find_by_symbol("AAPL").update!(current_price: 102.6, current_price_date: evening.to_date)
+      publish(live_quote("AAPL", price: 102.5, points: points, low: 99.5, high: 103.0))
+      expect(ask).to include("$102.60 Daily close, Dec 23, 2026")
+      expect(response.parsed_body.at_css(".day-chart svg")).to be_present
+      expect(response.body).not_to include("Day's range")
+
+      Asset.find_by_symbol("AAPL").update!(current_price_date: evening.to_date + 1)
+      ask
+      expect(response.parsed_body.at_css(".day-chart")).to be_nil
+    end
+
+    it "has its place kept after the opening, until there are prices enough" do
+      room = [10.minutes, 46.minutes].map do |open_for|
+        publish(live_quote("AAPL", points: points.first(1), opens_at: open_for.ago))
+        ask
+        response.parsed_body.at_css(".day-chart.is-expected").present?
+      end
+
+      expect(room).to eq([true, false])
+    end
+
+    it "is not asked for again and again if there is none", :aggregate_failures do
+      publish(live_quote("AAPL", points: []))
+      ask
+
+      expect(RefreshLiveQuotesJob).not_to have_been_enqueued
+      expect(next_update).to eq(15)
+      expect(response.parsed_body.at_css(".day-chart")).to be_nil
+    end
+  end
+
   it "speaks French at the French address" do
     publish(live_quote("AAPL", price: 97.0))
 
@@ -40,7 +108,7 @@ RSpec.describe "Live quotes" do
   it "asks for a missing quote, shows the daily close meanwhile and comes back soon", :aggregate_failures do
     expect(ask).to include("$100.00 Daily close, Dec 22, 2026")
     expect(next_update).to eq(2)
-    expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["AAPL"]).once
+    expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["AAPL"], day: true).once
   end
 
   it "asks for a newer quote and shows the last one meanwhile", :aggregate_failures do
@@ -71,6 +139,13 @@ RSpec.describe "Live quotes" do
     ask
 
     expect(next_update).to eq(40)
+  end
+
+  it "comes back at once for a price that came during its own request", :aggregate_failures do
+    allow(RefreshLiveQuotesJob).to receive(:perform_later) { publish(live_quote("AAPL")) }
+
+    expect(ask).to include("$100.00 Daily close")
+    expect(next_update).to eq(2)
   end
 
   it "gives a symbol the source doesn't know a minute" do

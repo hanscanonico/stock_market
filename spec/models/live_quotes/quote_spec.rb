@@ -52,6 +52,20 @@ RSpec.describe LiveQuotes::Quote do
     end
   end
 
+  describe "#undrawn?" do
+    def drawn(at, **) = live_quote("AAPL", drawn_at: at, **)
+
+    it "comes five minutes after the day's prices, or if there were none", :aggregate_failures do
+      expect(drawn(4.minutes.ago)).not_to be_undrawn(Time.current)
+      expect(drawn(6.minutes.ago)).to be_undrawn(Time.current)
+      expect(drawn(nil)).to be_undrawn(Time.current)
+    end
+
+    it "never comes for a session that is over" do
+      expect(drawn(3.hours.ago, opens_at: 9.hours.ago, closes_at: 3.hours.ago)).not_to be_undrawn(Time.current)
+    end
+  end
+
   it "tells the time where the asset trades" do
     expect(quote(at: Time.utc(2026, 12, 23, 20, 15)).local_time.to_s).to eq("2026-12-23 15:15:00 -0500")
   end

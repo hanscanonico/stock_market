@@ -83,8 +83,15 @@ RSpec.describe "Live prices in lists" do
 
       expect(updates("/fr/live-prices?symbols=AAPL,TSLA"))
         .to eq("live_price_asset_#{apple.id}" => "$102.50 En direct", "live_change_asset_#{apple.id}" => "▲ +2.50%")
-      expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["TSLA"]).once
+      expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["TSLA"], day: false).once
       expect(response.headers).to include("X-Next-Update" => "2", "X-Robots-Tag" => "noindex")
+    end
+
+    it "is asked for again at once if prices came during the request", :aggregate_failures do
+      allow(RefreshLiveQuotesJob).to receive(:perform_later) { publish(live_quote("AAPL"), live_quote("TSLA")) }
+
+      expect(updates("/live-prices?symbols=AAPL,TSLA")).to be_empty
+      expect(response.headers["X-Next-Update"]).to eq("2")
     end
 
     it "updates every asset that has a price" do
@@ -102,10 +109,18 @@ RSpec.describe "Live prices in lists" do
       expect(response.headers["X-Next-Update"]).to eq("30")
     end
 
+    it "doesn't hurry for a symbol the source doesn't know", :aggregate_failures do
+      publish(live_quote("AAPL"), asked: %w[AAPL TSLA])
+      updates("/live-prices?symbols=AAPL,TSLA")
+
+      expect(RefreshLiveQuotesJob).not_to have_been_enqueued
+      expect(response.headers["X-Next-Update"]).to eq("30")
+    end
+
     it "follows forty assets at most", :aggregate_failures do
       symbols = Array.new(41) { |i| create(:stock, symbol: format("ZZ%02d", i), currency: "USD").symbol }
       updates("/live-prices?symbols=#{symbols.join(',')}")
-      expect(RefreshLiveQuotesJob).to have_been_enqueued.with(match_array(symbols.first(40)))
+      expect(RefreshLiveQuotesJob).to have_been_enqueued.with(match_array(symbols.first(40)), day: false)
 
       get "/instruments?items=100&search=ZZ"
       expect(followed_symbols.size).to eq(40)

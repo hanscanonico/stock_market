@@ -1,0 +1,13 @@
+<% opening, closing = [chart.starts_at, chart.ends_at].map { |at| l(at, format: t("live_quotes.clock")) } %>
+<figure class="day-chart <%= chart.falling? ? "is-negative" : "is-positive" %>">
+  <svg viewBox="0 0 <%= LiveQuotes::DayChart::WIDTH %> <%= LiveQuotes::DayChart::HEIGHT %>" preserveAspectRatio="none" role="img"
+       aria-label="<%= t("live_quotes.day.label", time: opening, first: instrument_price(asset, chart.first_price), last: instrument_price(asset, chart.price)) %>">
+    <line class="day-chart-previous" x1="0" x2="<%= LiveQuotes::DayChart::WIDTH %>" y1="<%= chart.previous_close_height %>" y2="<%= chart.previous_close_height %>" />
+    <polyline class="day-chart-line" points="<%= chart.line %>" />
+  </svg>
+  <figcaption class="day-chart-caption">
+    <span><%= opening %></span>
+    <span class="day-chart-key"><%= t("live_quotes.day.previous") %></span>
+    <span><%= closing %></span>
+  </figcaption>
+</figure>

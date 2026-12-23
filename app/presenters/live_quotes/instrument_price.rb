@@ -35,9 +35,26 @@ module LiveQuotes
       @change = quoted? ? @quote.change(points: asset.rate?).round(2) : asset.daily_change
     end
 
-    def stale? = @quote.nil? || @quote.stale?(@now)
+    def day_chart
+      return @day_chart if defined?(@day_chart)
 
-    def next_update = Board.awaited?(asset.symbol) ? WHEN_AWAITED : pace
+      @day_chart = (DayChart.new(@quote).then { |chart| chart if chart.drawable? } if same_session?)
+    end
+
+    # Room is kept for a chart on its way, so that it doesn't push the page down.
+    def chart_expected?
+      return false if day_chart
+
+      @quote&.drawn_at.nil? ? Board.expected?(asset.symbol) : @quote.just_opened?(@now)
+    end
+
+    def day_range = (@quote if quoted? && @quote.low && @quote.high)
+
+    def stale? = @quote.nil? || @quote.stale?(@now)
+    def undrawn? = @quote.nil? || @quote.undrawn?(@now)
+
+    # A quote that came since this one was read is awaited too.
+    def next_update = (stale? || undrawn?) && Board.expected?(asset.symbol) ? WHEN_AWAITED : pace
 
     def pace
       return WITHOUT_A_QUOTE if @quote.nil?
@@ -46,6 +63,9 @@ module LiveQuotes
     end
 
     private
+
+    # The daily close takes over from the price once it is stored, and its session's chart stays.
+    def same_session? = quoted? || (@quote.present? && local_time.to_date == asset.current_price_date)
 
     def until_the_opening
       wait = (@quote.opens_at - @now).ceil

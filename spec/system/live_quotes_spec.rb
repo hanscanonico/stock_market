@@ -52,6 +52,18 @@ RSpec.describe "Live quotes", :js do
     end
   end
 
+  it "keeps the place of the day's chart until it comes", :aggregate_failures do
+    points = [101.0, 104.0, 102.0].each_with_index.map { |price, i| [(30 - (i * 5)).minutes.ago.to_i, price] }
+    emulate_width(320)
+    visit instrument_path("AAPL")
+    kept = page.evaluate_script("document.querySelector('.day-chart.is-expected').offsetHeight")
+
+    publish(live_quote("AAPL", price: 102.5, points: points))
+    expect(page).to have_css(".day-chart svg")
+    expect(page.evaluate_script("document.querySelector('.day-chart').offsetHeight")).to be_within(1).of(kept)
+    expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
+  end
+
   describe "the markets above the home page" do
     before do
       %w[^GSPC ^IXIC ^DJI ^FCHI].each do |symbol|

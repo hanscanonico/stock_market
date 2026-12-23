@@ -20,7 +20,7 @@ module LiveQuotes
     def stale_symbols = followed.select(&:stale?).map { |price| price.asset.symbol }
 
     def next_update
-      return InstrumentPrice::WHEN_AWAITED if Board.awaited?(*symbols)
+      return InstrumentPrice::WHEN_AWAITED if Board.expected?(*stale_symbols)
 
       followed.map(&:pace).min&.clamp(fastest..)
     end

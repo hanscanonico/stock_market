@@ -21,6 +21,10 @@ fr:
     place: "à %{city}"
     since: "depuis la clôture précédente"
     daily: "Les chiffres ci-dessous reposent sur les clôtures quotidiennes. La dernière est de %{price}, le %{date}."
+    day:
+      range: "Entre %{low} et %{high} sur la séance"
+      previous: "Clôture précédente"
+      label: "Cours depuis l'ouverture : de %{first} (à %{time}) à %{last}"
     cities:
       new_york: "New York"
       london: "Londres"

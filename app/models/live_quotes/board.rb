@@ -26,8 +26,9 @@ module LiveQuotes
       def write(quotes, asked:)
         kept = read(quotes.map(&:symbol))
         newest = quotes.to_h do |quote|
-          latest = [quote, kept[quote.symbol]].compact.max_by(&:at)
-          [key(quote.symbol), latest.with(fetched_at: quote.fetched_at)]
+          known = [quote, kept[quote.symbol]].compact
+          [key(quote.symbol), known.max_by(&:at).with(fetched_at: quote.fetched_at, points: latest_points(known),
+                                                      drawn_at: known.filter_map(&:drawn_at).max)]
         end
         Rails.cache.write_multi(newest, expires_in: KEPT_FOR)
         settle(quotes.map(&:symbol), asked)
@@ -35,17 +36,20 @@ module LiveQuotes
 
       # Each symbol is fetched once at a time, however many people look at it. A lock per symbol would cost the
       # cache four statements each, so two pages asking in the same instant can both be served.
-      def ask_for(symbols)
+      def ask_for(symbols, day: false)
         return if symbols.empty? || paused?
 
         asked = symbols - answers_to(symbols).keys
         return if asked.empty?
 
         mark(asked, "asked", ASKED_FOR)
-        RefreshLiveQuotesJob.perform_later(asked)
+        RefreshLiveQuotesJob.perform_later(asked, day: day)
       end
 
-      def awaited?(*symbols) = answers_to(symbols).value?("asked")
+      # Whether the source can still give a quote for one of these symbols.
+      def expected?(*symbols)
+        symbols.any? && enabled? && !paused? && answers_to(symbols).values.count("unknown") < symbols.size
+      end
 
       def pause(duration) = Rails.cache.write("live_quotes/paused", true, expires_in: duration)
 
@@ -60,6 +64,8 @@ module LiveQuotes
       end
 
       private
+
+      def latest_points(quotes) = quotes.select(&:points).max_by(&:drawn_until)&.points
 
       # A symbol the source left out isn't asked for again at once.
       def settle(answered, asked)
@@ -82,7 +88,7 @@ module LiveQuotes
         Rails.cache.increment("live_quotes/#{counter}/#{minute}", 1, expires_in: 2.minutes).to_i.between?(1, most)
       end
 
-      def key(symbol) = "live_quotes/v1/#{symbol}"
+      def key(symbol) = "live_quotes/v2/#{symbol}"
       def asked_key(symbol) = "live_quotes/asked/#{symbol}"
     end
   end

@@ -50,6 +50,33 @@ RSpec.describe PriceSources::YahooQuotesService do
     expect(quotes("HOLX")).to eq([])
   end
 
+  describe "the day's prices" do
+    let(:day) do
+      { "meta" => meta.merge("regularMarketDayLow" => 340.4, "regularMarketDayHigh" => 343.1), "timestamp" => [1_798_036_200, 1_798_036_500, 1_798_036_800],
+        "indicators" => { "quote" => [{ "close" => [342.0, nil, 343.0] }] } }
+    end
+
+    before { respond_with({ "spark" => { "result" => [{ "symbol" => "AAPL", "response" => [day] }] } }.to_json) }
+
+    it "come every five minutes, without the empty ones", :aggregate_failures do
+      quote = described_class.call(symbols: ["AAPL"], day: true, http: http).sole
+
+      expect(quote).to have_attributes(points: [[1_798_036_200, 342.0], [1_798_036_800, 343.0]], drawn_at: quote.fetched_at)
+      expect(http).to have_received(:get).with(anything, hash_including(params: hash_including(interval: "5m")))
+    end
+
+    it "are in pounds for a share quoted in pence" do
+      day["meta"] = day["meta"].merge("currency" => "GBp")
+      respond_with({ "spark" => { "result" => [{ "symbol" => "SHEL.L", "response" => [day] }] } }.to_json)
+
+      expect(described_class.call(symbols: ["SHEL.L"], day: true, http: http).sole.points.map(&:last)).to eq([3.42, 3.43])
+    end
+
+    it "stay out of a list's quotes" do
+      expect(quotes("AAPL").sole).to have_attributes(points: nil, drawn_at: nil, low: 340.4, high: 343.1)
+    end
+  end
+
   it "never dates a price in the future" do
     answer("AAPL" => meta.merge("regularMarketTime" => 10.minutes.from_now.to_i))
 

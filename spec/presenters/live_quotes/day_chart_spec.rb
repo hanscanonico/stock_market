@@ -1,0 +1,59 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe LiveQuotes::DayChart do
+  include_context "with live quotes"
+
+  let(:opening) { Time.utc(2026, 12, 23, 14, 30) }
+  let(:closing) { opening + 6.5.hours }
+
+  def chart(prices, at: opening + (prices.size * 5).minutes, price: 105.0, from: opening, **)
+    points = prices.each_with_index.map { |close, i| [(from + (i * 5).minutes).to_i, close] }
+    described_class.new(live_quote("AAPL", price: price, at: at, points: points, opens_at: opening, closes_at: closing, **))
+  end
+
+  it "draws the prices over the whole session, and ends at the current one", :aggregate_failures do
+    drawn = chart([100.0, 110.0, 90.0], at: opening + 3.25.hours, previous_close: 100.0)
+
+    expect(drawn.line).to eq("0.0,50.0 3.8,0.0 7.7,100.0 150.0,25.0")
+    expect(drawn).to have_attributes(previous_close_height: 50.0, first_price: 100.0)
+    expect([drawn.starts_at, drawn.ends_at].map(&:to_s)).to eq(["2026-12-23 09:30:00 -0500", "2026-12-23 16:00:00 -0500"])
+  end
+
+  it "keeps the previous close in the box" do
+    expect(chart([101.0, 103.0, 102.0], price: 105.0, previous_close: 110.0)).to have_attributes(previous_close_height: 0.0)
+  end
+
+  it "falls below the previous close", :aggregate_failures do
+    expect(chart([100.0] * 3, price: 99.0, previous_close: 100.0)).to be_falling
+    expect(chart([100.0] * 3, price: 100.0, previous_close: 100.0)).not_to be_falling
+  end
+
+  it "leaves out points after the price it ends at" do
+    expect(chart([100.0, 110.0, 90.0], at: opening + 6.minutes).line.split.size).to eq(3)
+  end
+
+  it "draws a price that hasn't moved" do
+    expect(chart([100.0] * 3, price: 100.0, previous_close: 100.0).line).to end_with(",50")
+  end
+
+  # The source gives the last session's prices with the hours of the next one.
+  it "draws the last session over its own hours before the opening" do
+    last_session = chart([100.0, 101.0, 102.0], from: opening - 1.day, at: opening - 1.day + 6.5.hours)
+
+    expect([last_session.starts_at, last_session.ends_at].map(&:to_s)).to eq(["2026-12-22 09:30:00 -0500", "2026-12-22 16:00:00 -0500"])
+  end
+
+  describe "#drawable?" do
+    it "needs a few prices", :aggregate_failures do
+      expect(chart([100.0, 101.0, 102.0])).to be_drawable
+      expect(chart([100.0, 101.0])).not_to be_drawable
+      expect(chart([])).not_to be_drawable
+    end
+
+    it "is false for the prices of an earlier session" do
+      expect(chart([100.0, 101.0, 102.0], from: opening - 1.day)).not_to be_drawable
+    end
+  end
+end

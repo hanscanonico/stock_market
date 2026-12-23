@@ -25,7 +25,40 @@ RSpec.describe LiveQuotes::Board do
       publish(live_quote("AAPL", price: 101.0, at: 5.minutes.ago))
 
       expect(described_class.read(%w[AAPL])["AAPL"]).to have_attributes(price: 102.0, at: closing.at, fetched_at: Time.current)
-      expect(described_class).not_to be_awaited("AAPL")
+      expect { described_class.ask_for(%w[AAPL]) }.to have_enqueued_job(RefreshLiveQuotesJob)
+    end
+  end
+
+  it "keeps the day's prices after a newer quote for a list", :aggregate_failures do
+    points = [[5.minutes.ago.to_i, 101.0]]
+    publish(live_quote("AAPL", at: 1.minute.ago, points: points, drawn_at: 1.minute.ago.round))
+    publish(live_quote("AAPL", price: 103.0, points: nil, drawn_at: nil))
+    expect(described_class.read(%w[AAPL])["AAPL"]).to have_attributes(price: 103.0, points: points, drawn_at: 1.minute.ago.round)
+
+    publish(live_quote("AAPL", points: [*points, [1.minute.ago.to_i, 102.0]]))
+    publish(live_quote("AAPL", points: points))
+    expect(described_class.read(%w[AAPL])["AAPL"].points.size).to eq(2)
+  end
+
+  describe ".expected?" do
+    before { freeze_time }
+
+    it "is true for a symbol nobody asked for yet, or just now", :aggregate_failures do
+      expect(described_class).to be_expected("AAPL")
+      described_class.ask_for(%w[AAPL])
+      expect(described_class).to be_expected("AAPL")
+    end
+
+    it "is false if the source doesn't know the symbol, during a pause and with the switch off", :aggregate_failures do
+      publish(asked: %w[AAPL])
+      expect(described_class).not_to be_expected("AAPL")
+
+      Flipper.disable(:live_quotes)
+      expect(described_class).not_to be_expected("MSFT")
+
+      Flipper.enable(:live_quotes)
+      described_class.pause(1.minute)
+      expect(described_class).not_to be_expected("MSFT")
     end
   end
 
@@ -45,21 +78,19 @@ RSpec.describe LiveQuotes::Board do
 
     it "asks again once the quote has come", :aggregate_failures do
       described_class.ask_for(%w[AAPL])
-      expect(described_class).to be_awaited("AAPL")
-
       publish(live_quote("AAPL"))
-      expect(described_class).not_to be_awaited("AAPL")
-
       described_class.ask_for(%w[AAPL])
+
       expect(asked).to eq([%w[AAPL], %w[AAPL]])
     end
 
-    it "waits for no symbol of a list once its answer has come", :aggregate_failures do
+    it "expects no more of the symbols a list's answer left out", :aggregate_failures do
       described_class.ask_for(%w[AAPL MSFT GONE])
-      expect(described_class).to be_awaited("MSFT")
-
       publish(live_quote("AAPL"), live_quote("MSFT"), asked: %w[AAPL MSFT GONE])
-      expect(described_class).not_to be_awaited("AAPL", "MSFT", "GONE")
+
+      expect([%w[GONE], %w[MSFT GONE], []].map { |symbols| described_class.expected?(*symbols) }).to eq([false, true, false])
+      described_class.ask_for(%w[AAPL MSFT GONE])
+      expect(asked.last).to eq(%w[AAPL MSFT])
     end
 
     it "asks again after ten seconds without an answer" do
@@ -93,7 +124,7 @@ RSpec.describe LiveQuotes::Board do
       count = 0
       ActiveSupport::Notifications.subscribed(->(*) { count += 1 }, /\Acache_/) do
         described_class.ask_for(symbols)
-        described_class.awaited?(*symbols)
+        described_class.expected?(*symbols)
         publish(*symbols.drop(1).map { |symbol| live_quote(symbol) }, asked: symbols)
       end
       count
