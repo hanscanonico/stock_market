@@ -37,6 +37,7 @@
 
   <%= render "arena/examples/matrix", singles: @page.singles if @page.singles.many? %>
   <% if @page.stop_loss_tests? %><p class="mb-6"><%= link_to t("arena.stop_loss.see"), arena_stop_loss_path %></p><% end %>
+  <% if @page.settings_tests? %><p class="mb-6"><%= link_to t("arena.indicator_settings.see"), arena_indicator_settings_path %></p><% end %>
 
   <%= render "arena/offer" %>
 </div>

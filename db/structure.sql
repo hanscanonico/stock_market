@@ -336,6 +336,44 @@ ALTER SEQUENCE public.arena_rounds_id_seq OWNED BY public.arena_rounds.id;
 
 
 --
+-- Name: arena_setting_results; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.arena_setting_results (
+    id bigint NOT NULL,
+    example_key character varying NOT NULL,
+    example_symbol character varying NOT NULL,
+    indicator character varying,
+    field character varying,
+    value integer,
+    step integer,
+    starts_on date NOT NULL,
+    data_through date NOT NULL,
+    final_value numeric NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: arena_setting_results_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.arena_setting_results_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: arena_setting_results_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.arena_setting_results_id_seq OWNED BY public.arena_setting_results.id;
+
+
+--
 -- Name: arena_snapshots; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1462,6 +1500,13 @@ ALTER TABLE ONLY public.arena_rounds ALTER COLUMN id SET DEFAULT nextval('public
 
 
 --
+-- Name: arena_setting_results id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_setting_results ALTER COLUMN id SET DEFAULT nextval('public.arena_setting_results_id_seq'::regclass);
+
+
+--
 -- Name: arena_snapshots id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1733,6 +1778,14 @@ ALTER TABLE ONLY public.arena_positions
 
 ALTER TABLE ONLY public.arena_rounds
     ADD CONSTRAINT arena_rounds_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: arena_setting_results arena_setting_results_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_setting_results
+    ADD CONSTRAINT arena_setting_results_pkey PRIMARY KEY (id);
 
 
 --
@@ -2100,6 +2153,13 @@ CREATE INDEX index_arena_rounds_on_horizon_and_status_and_ends_on ON public.aren
 --
 
 CREATE UNIQUE INDEX index_arena_rounds_one_open_per_agent ON public.arena_rounds USING btree (arena_agent_id) WHERE ((status)::text = 'open'::text);
+
+
+--
+-- Name: index_arena_setting_results_on_test; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_arena_setting_results_on_test ON public.arena_setting_results USING btree (example_key, example_symbol, indicator, field, value, step) NULLS NOT DISTINCT;
 
 
 --
@@ -2647,6 +2707,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261223120000'),
 ('20261223110000'),
 ('20261223090000'),
 ('20261223080000'),

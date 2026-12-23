@@ -26,6 +26,8 @@
 
   <%= render "arena/backtests/alerts", alerts: result.alerts if result.alerts.any? %>
 
+  <%= render "arena/examples/settings", test: @page.settings if @page.settings %>
+
   <%= render "arena/examples/singles", singles: @page.singles, template: @page.template if @page.singles.many? %>
 
   <section class="arena-panel arena-offer">

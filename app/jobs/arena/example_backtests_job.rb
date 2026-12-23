@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # Queues each example that is missing, outdated or whose rules changed, then the week's stop-loss tests.
+  # Queues each example that is missing, outdated or whose rules changed, then the week's studies.
   class ExampleBacktestsJob < ApplicationJob
     queue_as :maintenance
 
@@ -9,6 +9,7 @@ module Arena
       due = Example.all.select(&:due?)
       ActiveJob.perform_all_later(due.map { |example| ExampleBacktestJob.new(*example.key.values) })
       ActiveJob.perform_all_later(StopLossResult.due_examples.map { |test| StopLossStudyJob.new(*test.key.values) })
+      ActiveJob.perform_all_later(SettingResult.due_examples.map { |test| SettingsStudyJob.new(*test.key.values) })
     end
   end
 end

@@ -14,7 +14,7 @@ RSpec.describe "Job queue routing" do
     "maintenance" => [DatabasePrewarmJob, Arena::HealthCheckJob, Outbox::ProcessEventsJob, EvaluateSavedScreenersJob,
                       MarketDataFreshnessCheckJob, MarketDataQualityCheckJob, Maintenance::RetentionJob,
                       Arena::ExampleBacktestsJob, SearchEngines::AnnouncePagesJob],
-    "backtests" => [Arena::BacktestJob, Arena::ExampleBacktestJob, Arena::StopLossStudyJob]
+    "backtests" => [Arena::BacktestJob, Arena::ExampleBacktestJob, Arena::StopLossStudyJob, Arena::SettingsStudyJob]
   }
 
   lanes.each do |queue, jobs|

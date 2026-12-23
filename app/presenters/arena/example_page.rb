@@ -49,6 +49,9 @@ module Arena
       @singles ||= SingleAssetResults.build(templates: [template])
     end
 
+    # The same test with one of its numbers moved; nil for a list, or until it has been run.
+    def settings = @settings ||= SettingTest.of(example)
+
     # The other strategies on the same list or asset, and an asset's strategy on its whole list.
     def others
       stored = Backtest.status_succeeded.where.not(example_key: nil).pluck(:example_key, :example_symbol)

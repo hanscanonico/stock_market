@@ -5,7 +5,6 @@ module Arena
   class StopLossPage
     SHOWN = 10 # the level the headline and the grid are about, in percent
     ENOUGH = 0.75 # of today's tests: the first run takes minutes, and its first results prove nothing
-    MAX_LAG = 14.days # behind the newest test, or the totals would mix different periods
 
     Pair = Data.define(:stopped, :plain) do
       def change = stopped.became - plain.became
@@ -43,12 +42,8 @@ module Arena
 
     # Nil until enough tests are stored.
     def self.build(kind = :stop_loss)
-      newest = StopLossResult.maximum(:data_through)
-      return if newest.nil?
-
-      expected = StopLossResult.examples.map { |example| example.key.values }
-      tests = StopLossResult.where(data_through: (newest - MAX_LAG)..).complete_tests(kind).slice(*expected)
-      new(kind: kind, tests: tests) if tests.size >= expected.size * ENOUGH
+      tests = StopLossResult.recent.complete_tests(kind)
+      new(kind: kind, tests: tests) if tests.any? && tests.size >= StopLossResult.examples.size * ENOUGH
     end
 
     attr_reader :kind

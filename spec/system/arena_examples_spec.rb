@@ -61,6 +61,19 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_field("Sell once it has lost (%)", with: "10")
   end
 
+  it "leads from the tests to what other settings did to them, then to a form", :aggregate_failures do
+    allow(Arena::SettingResult).to receive(:examples).and_return([Arena::Example.find("rsi_30_70", "SPY")])
+    create(:arena_setting_result, :with_moves, example_key: "rsi_30_70", moved: [100_000, 150_000, 250_000, 300_000] * 3)
+    visit arena_examples_path
+    click_link "Are the usual indicator settings the best ones?", exact: false
+
+    expect(page).to have_css("h1", text: "Are the usual indicator settings the best ones?")
+    expect(page).to have_css("tbody tr", text: /RSI, buy level 30\s+RSI 30 to 70\s+-50.00%\s+with 24/)
+
+    click_link "Test other settings"
+    expect(page).to have_css(".arena-template[aria-current]", text: "RSI 30 to 70")
+  end
+
   it "compares the same rules on one asset at a time, then opens one", :aggregate_failures do
     create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "SPY", sides: { "2025-04-01" => "buy" })
     create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "BTC-USD", total_return_pct: -10,
