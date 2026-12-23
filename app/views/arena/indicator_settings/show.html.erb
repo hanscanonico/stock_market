@@ -1,6 +1,5 @@
 <% headline = t("arena.indicator_settings.headline") %>
-<% verdict = t("arena.indicator_settings.verdict", strategies: @page.strategies_count, total: @page.total, better: @page.better, worse: @page.worse, same: @page.same) %>
-<% set_seo(title: t("arena.indicator_settings.seo.title", total: @page.total), description: verdict,
+<% set_seo(title: t("arena.indicator_settings.seo.title", total: arena_count(@page.total)), description: arena_indicator_settings_answer(@page),
            canonical: arena_indicator_settings_url, noindex: false) %>
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
 
@@ -8,7 +7,7 @@
   <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
   <header class="arena-header mb-6">
     <h1 class="arena-title"><%= headline %></h1>
-    <p class="arena-lead"><%= verdict %></p>
+    <p class="arena-lead"><%= arena_indicator_settings_answer(@page) %></p>
     <p><%= arena_widest_setting(@page.widest) %></p>
     <p class="text-muted">
       <%= t("arena.indicator_settings.scope", assets: @page.assets_count, from: arena_date(@page.starts_on), to: arena_date(@page.data_through)) %>

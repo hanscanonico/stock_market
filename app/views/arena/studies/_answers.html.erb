@@ -1,0 +1,8 @@
+<ul class="arena-answers">
+  <% studies.each do |study, page| %>
+    <li class="card">
+      <h3 class="text-base font-semibold mb-1"><%= arena_study_link(study) %></h3>
+      <p class="text-sm m-0"><%= arena_study_answer(study, page) %></p>
+    </li>
+  <% end %>
+</ul>

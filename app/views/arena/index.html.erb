@@ -34,5 +34,7 @@
     <%= render "strategy_picks", picks: @leaderboard.picks %>
   <% end %>
 
+  <%= render "studies", studies: @leaderboard.studies unless turbo_frame_request? %>
+
   <%= render "arena/offer" %>
 </div>

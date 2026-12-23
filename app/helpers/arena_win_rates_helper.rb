@@ -21,8 +21,8 @@ module ArenaWinRatesHelper
                                  least_value: arena_money(least.final_value))
   end
 
-  def arena_win_rate_tallies(rates)
-    often, seldom = rates.tallies
+  def arena_win_rate_answer(page)
+    often, seldom = page.rates.tallies
     "#{t('arena.win_rate.often', **often)} #{t('arena.win_rate.seldom', **seldom)}"
   end
 

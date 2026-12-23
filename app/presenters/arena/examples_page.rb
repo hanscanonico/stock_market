@@ -22,7 +22,6 @@ module Arena
     end
 
     def studies = @studies ||= Studies.pages(singles)
-    def win_rates = studies["win-rate"]
 
     def seo_description
       return I18n.t("arena.examples.seo.description") unless singles.many?

@@ -1,6 +1,6 @@
 <% rates = @page.rates %>
 <% headline = t("arena.win_rate.headline") %>
-<% set_seo(title: t("arena.win_rate.seo.title", total: rates.total), description: arena_win_rate_tallies(rates),
+<% set_seo(title: t("arena.win_rate.seo.title", total: rates.total), description: arena_win_rate_answer(@page),
            canonical: arena_win_rate_url, noindex: false) %>
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
 
@@ -8,7 +8,7 @@
   <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
   <header class="arena-header mb-6">
     <h1 class="arena-title"><%= headline %></h1>
-    <p class="arena-lead"><%= arena_win_rate_tallies(rates) %></p>
+    <p class="arena-lead"><%= arena_win_rate_answer(@page) %></p>
     <p class="text-muted">
       <%= t("arena.win_rate.scope", strategies: @page.templates.size, assets: @page.symbols.size,
                                     from: arena_date(@page.starts_on), to: arena_date(@page.data_through)) %>

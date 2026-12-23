@@ -1,5 +1,5 @@
 <% headline = t("arena.market_falls.headline") %>
-<% set_seo(title: t("arena.market_falls.seo_title"), description: arena_market_falls_tally(@page),
+<% set_seo(title: t("arena.market_falls.seo_title"), description: arena_market_falls_answer(@page),
            canonical: arena_market_falls_url, noindex: false) %>
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
 
@@ -7,7 +7,7 @@
   <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
   <header class="arena-header mb-6">
     <h1 class="arena-title"><%= headline %></h1>
-    <p class="arena-lead"><%= arena_market_falls_tally(@page) %></p>
+    <p class="arena-lead"><%= arena_market_falls_answer(@page) %></p>
     <p class="text-muted">
       <%= t("arena.market_falls.scope", strategies: @page.rows.size, assets: @page.symbols.size, falls: @page.falls_count,
                                         from: arena_date(@page.starts_on), to: arena_date(@page.data_through)) %>

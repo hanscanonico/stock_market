@@ -266,6 +266,15 @@
   border-color: var(--accent);
 }
 
+.arena-answers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
 .arena-stats:has(+ .arena-stats-date) {
   margin-bottom: var(--space-2);
 }

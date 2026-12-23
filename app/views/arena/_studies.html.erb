@@ -1,0 +1,7 @@
+<% if studies.any? %>
+  <section id="studies" class="mt-6">
+    <h2 class="text-lg font-semibold mb-1"><%= t("arena.studies.front.heading") %></h2>
+    <p class="mb-3"><%= t("arena.studies.front.lead") %> <%= link_to t("arena.studies.front.see"), arena_examples_path %></p>
+    <%= render "arena/studies/answers", studies: studies %>
+  </section>
+<% end %>

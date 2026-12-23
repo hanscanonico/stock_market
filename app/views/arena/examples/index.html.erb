@@ -37,18 +37,12 @@
   <% end %>
 
   <%= render "arena/examples/matrix", singles: @page.singles if @page.singles.many? %>
-  <% if @page.win_rates %>
-    <h2 class="text-lg font-semibold mb-3" id="win-rates"><%= t("arena.win_rate.question") %></h2>
-    <p class="mb-6"><%= arena_win_rate_extremes(@page.win_rates.rates) %> <%= arena_win_rate_tallies(@page.win_rates.rates) %></p>
-  <% end %>
   <% if @page.singles.many? %>
     <%= render "arena/studies/file", study: "single-asset", page: @page.singles, url: arena_examples_url %>
   <% end %>
   <% if @page.studies.any? %>
     <h2 class="text-lg font-semibold mb-3"><%= t("arena.studies.heading") %></h2>
-    <ul class="arena-rulebook mb-6">
-      <% @page.studies.each_key do |study| %><li><%= arena_study_link(study) %></li><% end %>
-    </ul>
+    <%= render "arena/studies/answers", studies: @page.studies %>
   <% end %>
 
   <%= render "arena/offer" %>
