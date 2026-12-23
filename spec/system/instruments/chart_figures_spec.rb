@@ -15,12 +15,12 @@ RSpec.describe "The figures of the charts", :js do
   # One browser serves every example.
   after { page.driver.browser.execute_cdp("Emulation.setLocaleOverride") }
 
-  def figures(canvas)
+  def figures(canvas, day = 0)
     page.evaluate_script(<<~JS)
       (() => {
         const chart = window.Chart?.getChart(document.querySelector("#{canvas}"))
         if (!chart?.data.labels.length) return null
-        chart.tooltip.setActiveElements([{ datasetIndex: 0, index: 0 }], { x: 0, y: 0 })
+        chart.tooltip.setActiveElements([{ datasetIndex: 0, index: #{day} }], { x: 0, y: 0 })
         chart.update()
         return { tooltip: chart.tooltip.body[0].lines[0], ticks: chart.scales.y.ticks.map((tick) => tick.label) }
       })()
@@ -49,6 +49,17 @@ RSpec.describe "The figures of the charts", :js do
 
     expect(page).to have_css(".chart-body canvas")
     eventually(include("tooltip" => end_with(": $1.00"), "ticks" => include("$1.00", "$1.20", "$2.00"))) { figures(".chart-body canvas") }
+  end
+
+  it "give four decimals to the prices under a dollar alone, wherever the price ends" do
+    closes = [338.1432, 0.0377, 0.0, -0.52, -37.63, 1.0, 0.0967]
+    seed_asset_values(create(:commodity, symbol: "CL=F", name: "Oil", currency: "USD"), dates.first(7)) { |_date, day| { close: closes[day] } }
+    visit instrument_path("CL=F")
+
+    expect(page).to have_css(".chart-body canvas")
+    eventually(include("tooltip" => "Oil: $338.14")) { figures(".chart-body canvas") }
+    expect((1..6).map { |day| figures(".chart-body canvas", day)["tooltip"].delete_prefix("Oil: ") })
+      .to eq(%w[$0.0377 $0.00 -$0.5200 -$37.63 $1.00 $0.0967])
   end
 
   it "keep one decimal on the axis of a rate" do

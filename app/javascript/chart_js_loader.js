@@ -10,7 +10,20 @@ export async function loadChartJs() {
 
   window.Chart.defaults.locale = "en-US" // pages write their figures so in both languages
   window.Chart.defaults.scales.linear.ticks.callback = axisLabel
+  window.Chart.defaults.plugins.tooltip.callbacks.label = amountLabel
   return true
+}
+
+// A nonzero amount under one unit in size takes the most decimals of its format, else the least, as in
+// format_asset_price. Without an answer here, Chart.js writes its own line.
+function amountLabel({ chart, dataset, datasetIndex, parsed }) {
+  const { format } = chart.getDatasetMeta(datasetIndex).yScale.options.ticks
+  if (!(format?.minimumFractionDigits < format?.maximumFractionDigits)) return
+
+  const underOne = parsed.y !== 0 && Math.abs(parsed.y) < 1
+  const digits = underOne ? format.maximumFractionDigits : format.minimumFractionDigits
+  const options = { ...format, minimumFractionDigits: digits, maximumFractionDigits: digits }
+  return `${dataset.label}: ${new Intl.NumberFormat(chart.options.locale, options).format(parsed.y)}`
 }
 
 // The format of a money axis has the decimals of the tooltip; the marks need those that tell them apart.
