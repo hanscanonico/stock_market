@@ -15,6 +15,8 @@ module LiveQuotes
       def enabled? = Flipper.enabled?(FEATURE)
 
       def read(symbols)
+        return {} unless enabled?
+
         Rails.cache.read_multi(*symbols.map { |symbol| key(symbol) }).values.index_by(&:symbol)
       end
 

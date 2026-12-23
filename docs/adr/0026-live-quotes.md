@@ -24,6 +24,8 @@ many requests could get the server refused.
   controller renders the last quote from the cache, and asks `RefreshLiveQuotesJob` for one when it is over
   10 seconds old. The native HTTP library stays out of the web process (ADR 0010). With nobody looking,
   nothing is fetched. A hidden tab doesn't ask.
+- **On instrument pages, and in the strip of main markets above the home page.** The strip's six markets
+  take one request, whoever looks. Gold, coins and currencies keep it moving while stock markets are closed.
 - **The import comes first.** Live requests stop while a bulk sync runs, for one minute after a failure and
   for 15 minutes once the source refuses us. There are never more than 30 a minute.
 - **A lane of its own, `quotes`, first in the bulk pool.** A quote is worth nothing after a few seconds, so

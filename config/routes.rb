@@ -66,6 +66,7 @@ Rails.application.routes.draw do
       get "chart", to: "assets#chart", as: :chart, on: :member, defaults: { format: :json }
       get "live-quote", to: "live_quotes#show", as: :live_quote, on: :member, defaults: { format: :turbo_stream }
     end
+    get "live-markets", to: "live_quotes#markets", as: :live_markets, defaults: { format: :turbo_stream }
     resources :articles, only: %i[index show], param: :slug
     resources :investment_simulations, only: :index do
       get :asset_options, on: :collection

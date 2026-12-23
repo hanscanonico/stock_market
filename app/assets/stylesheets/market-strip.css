@@ -1,0 +1,80 @@
+.market-strip {
+  background: var(--paper-soft);
+  border-bottom: var(--border-width-1) solid var(--line);
+}
+
+.market-strip-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+  padding: var(--space-3) 0;
+  list-style: none;
+}
+
+.market-strip-item {
+  display: block;
+  color: var(--ink-muted);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-normal);
+  text-decoration: none;
+}
+
+.market-strip-item:focus-visible {
+  outline: var(--border-width-2) solid var(--accent);
+  outline-offset: var(--border-width-2);
+}
+
+.market-strip-item:hover .market-strip-name {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.market-strip-name {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+  color: var(--ink);
+}
+
+.market-strip-price {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-base);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.market-strip-change {
+  margin-right: var(--space-2);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.market-strip .live-quote-status {
+  white-space: nowrap;
+}
+
+.market-strip .live-quote-status.is-closed::before,
+.market-strip .live-quote-status.is-daily::before {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .market-strip-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .market-strip-list {
+    column-gap: var(--space-2);
+  }
+
+  .market-strip-price {
+    font-size: var(--font-size-tight);
+  }
+
+  .market-strip-change {
+    display: block;
+  }
+}

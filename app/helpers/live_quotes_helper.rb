@@ -2,12 +2,21 @@
 
 module LiveQuotesHelper
   # A stream replaces what is in this element and never the element, so its controller goes on.
-  def live_quote_attributes(asset)
+  def live_quotes_attributes(id, url)
     return {} unless LiveQuotes::Board.enabled?
 
-    { id: "live_quote", data: { controller: "live-quotes", action: "visibilitychange@document->live-quotes#resume",
-                                live_quotes_url_value: live_quote_instrument_path(asset.symbol) } }
+    { id: id, data: { controller: "live-quotes", live_quotes_url_value: url,
+                      action: "visibilitychange@document->live-quotes#resume" } }
   end
+
+  # In the width of a third of a phone.
+  def market_status(live)
+    return t("live_quotes.status.#{live.status}") if live.moving?
+
+    t("live_quotes.status.daily", date: l(live.date, format: t("live_quotes.short_date")))
+  end
+
+  def market_name(asset) = t("live_quotes.markets.#{asset.symbol.gsub(/\W/, '').downcase}")
 
   def live_quote_time(live)
     t("live_quotes.time", date: l(live.local_time.to_date, format: :session), place: live_quote_place(live.zone),

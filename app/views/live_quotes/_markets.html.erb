@@ -1,0 +1,14 @@
+<ul class="market-strip-list">
+  <% markets.prices.each do |live| %>
+    <li>
+      <%= link_to instrument_path(live.asset.symbol), class: "market-strip-item" do %>
+        <span class="market-strip-name"><%= market_name(live.asset) %></span>
+        <span class="market-strip-price"><%= instrument_price(live.asset, live.price) %></span>
+        <% if live.change %>
+          <span class="market-strip-change <%= live.change.negative? ? "negative" : "positive" %>"><%= signed_change(live.change, points: live.asset.rate?) %></span>
+        <% end %>
+        <span class="live-quote-status is-<%= live.status %>"><%= market_status(live) %></span>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

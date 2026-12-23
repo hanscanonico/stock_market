@@ -26,8 +26,7 @@ class AssetsController < ApplicationController
     @search_query = index_params[:search]
     @selected_category = index_params[:category] || "all"
     @categories = Asset::CATEGORIES
-    @show_home_hero = guest_on_unfiltered_home?
-    @claude = Arena::ClaudePage.build if @show_home_hero
+    load_home_page if unfiltered_home?
 
     @list_order = Assets::ListOrder.new(index_params[:sort])
     # The home page's title and hero don't fit a filtered list, so its filters open /instruments whole.
@@ -63,8 +62,14 @@ class AssetsController < ApplicationController
 
   private
 
-  def guest_on_unfiltered_home?
-    !user_signed_in? && helpers.current_page?(root_path) && @search_query.blank? && @selected_category == "all"
+  def load_home_page
+    @markets = LiveQuotes::Markets.build
+    @show_home_hero = !user_signed_in?
+    @claude = Arena::ClaudePage.build if @show_home_hero
+  end
+
+  def unfiltered_home?
+    helpers.current_page?(root_path) && @search_query.blank? && @selected_category == "all"
   end
 
   # /instruments/CL%3DF → /instruments/CL=F, and a retired symbol to its successor. Puma leaves PATH_INFO
