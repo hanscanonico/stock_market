@@ -88,11 +88,11 @@ module Arena
       @submitted_config ||= @params[:config].to_h.with_indifferent_access
     end
 
-    # An example rather than empty rows, until the user has submitted rules of their own. Chosen assets stay.
+    # An example rather than empty rows, until the user has submitted rules of their own. Chosen assets and limits stay.
     def rules_config
       return submitted_config if template.nil? && submitted_config.key?(:buy)
 
-      (template || RuleTemplate.default).config.merge(submitted_config.slice(:symbols))
+      (template || RuleTemplate.default).config.merge(submitted_config.slice(:symbols, *Rulebook::LIMITS.keys))
     end
   end
 end

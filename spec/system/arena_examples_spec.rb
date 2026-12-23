@@ -42,6 +42,25 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_link("See the full result", href: "/alpha-arena/examples/golden-cross")
   end
 
+  it "leads from the tests to what a stop-loss did to them, then to a form with one", :aggregate_failures do
+    allow(Arena::StopLossResult).to receive(:examples).and_return([Arena::Example.find("golden_cross", "SPY")])
+    { nil => 200_000, 5 => 180_000, 10 => 150_000, 20 => 200_000 }.each do |stop_loss, value|
+      create(:arena_stop_loss_result, stop_loss: stop_loss, final_value: value)
+    end
+    visit arena_examples_path
+    click_link "Do stop-losses work?", exact: false
+
+    expect(page).to have_css("h1", text: "Do stop-losses work?")
+    expect(page).to have_css("tbody tr", text: /Golden cross\s+\$150,000\s+vs \$200,000/)
+
+    click_link "Test a stop-loss"
+    expect(page).to have_field("Sell once it has lost (%)", with: "10")
+    expect(page).to have_css(".arena-template[aria-current]", text: "Golden cross")
+    expect(page).to have_no_text("See the full result") # that one has no stop-loss
+    click_link "Breakout"
+    expect(page).to have_field("Sell once it has lost (%)", with: "10")
+  end
+
   it "compares the same rules on one asset at a time, then opens one", :aggregate_failures do
     create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "SPY", sides: { "2025-04-01" => "buy" })
     create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "BTC-USD", total_return_pct: -10,

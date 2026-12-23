@@ -1,0 +1,41 @@
+en:
+  arena:
+    stop_loss:
+      headline: "Do stop-losses work?"
+      verdict: "In %{total} backtests, a %{stop}% stop-loss left more money in %{more}, changed nothing in %{same} and left less in %{less}."
+      scope: "%{strategies} well-known strategies on %{assets} assets, with and without a stop-loss, from %{from} to %{to}."
+      see: "Do stop-losses work? See each strategy with and without one"
+      levels:
+        heading: "Three stop-losses compared"
+        stop: "Stop-loss"
+        pct: "%{stop}%"
+        more: "Left more money"
+        same: "Changed nothing"
+        less: "Left less money"
+        fell_less: "Smaller worst drop"
+        fell_more: "Deeper worst drop"
+        median: "Median change"
+        note: "Number of tests out of %{total}. The median change is measured on the final amount, over the tests that the stop-loss changed."
+      grid:
+        heading: "What a %{stop}% stop-loss did to each test"
+        legend: "What %{stake} became with a %{stop}% stop-loss, then the result without it when that differs. Green means more money than without it, red means less."
+        without: "vs %{amount}"
+        same: "no change"
+      why:
+        heading: "Why a stop-loss often changes nothing, or costs money"
+        exits: "Many strategies already have an exit. One that follows a trend, such as the 200-day average, usually sells before the loss is large enough for the stop-loss to act."
+        rebound: "A stop-loss sells after a fall. If the price recovers, the loss is kept and the rebound is missed. Strategies that buy falls are the most exposed: when they buy, the price has often not finished falling."
+        out: "After a stop-loss, these tests wait for a new buy signal, sometimes for years. With a 10% stop-loss, golden cross sold Apple at about $44 in May 2019, and bought it back at about $148 in September 2022."
+        account: "A stop-loss limits the loss on one purchase, not on the whole account. Several small losses in a row can add up to a deeper drop, so the table counts those too."
+      method:
+        heading: "How these tests work"
+        same: "Both versions of a test start with %{stake}, trade the same asset over the same prices and pay the same fees per trade. Only the stop-loss differs."
+        close: "The stop-loss is checked at each day's close, against the price paid, and sells at that close. After a sudden fall, the loss can be larger than the stop-loss."
+        wait: "After a stop-loss, the strategy waits until one of its buy rules has stopped being true before it buys again. To see how much that matters, we ran the tests once more in December 2026 with a 10% stop-loss that acts only after a buy rule has stopped being true. It left more money in 2 tests, changed nothing in 39 and left less in 15."
+        limits: "These assets are all well known today, and most of them have risen a lot, which favors holding on. A stop-loss that follows the price up, called a trailing stop, was not tested."
+      offer:
+        heading: "Would a stop-loss help your strategy?"
+        body: "Choose your rules, your assets and your stop-loss, then compare the results on real past prices."
+        button: "Test a stop-loss"
+      seo:
+        title: "Do Stop-Losses Work? %{total} Backtests Over 10 Years"

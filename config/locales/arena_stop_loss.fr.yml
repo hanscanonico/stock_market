@@ -1,0 +1,41 @@
+fr:
+  arena:
+    stop_loss:
+      headline: "Le stop-loss est-il efficace ?"
+      verdict: "Sur %{total} tests, un stop-loss à %{stop} % a laissé plus d'argent dans %{more} cas, n'a rien changé dans %{same} et en a laissé moins dans %{less}."
+      scope: "%{strategies} stratégies connues sur %{assets} actifs, avec et sans stop-loss, du %{from} au %{to}."
+      see: "Le stop-loss est-il efficace ? Chaque stratégie avec et sans stop-loss"
+      levels:
+        heading: "Trois niveaux de stop-loss comparés"
+        stop: "Stop-loss"
+        pct: "%{stop} %"
+        more: "Plus d'argent"
+        same: "Aucun effet"
+        less: "Moins d'argent"
+        fell_less: "Baisse maximale réduite"
+        fell_more: "Baisse maximale aggravée"
+        median: "Écart médian"
+        note: "Nombre de tests sur %{total}. L'écart médian porte sur le montant final, parmi les tests que le stop-loss a modifiés."
+      grid:
+        heading: "L'effet d'un stop-loss à %{stop} % sur chaque test"
+        legend: "Ce que %{stake} sont devenus avec un stop-loss à %{stop} %, puis sans lui quand le résultat diffère. En vert, le stop-loss a laissé plus d'argent ; en rouge, moins."
+        without: "contre %{amount}"
+        same: "aucun effet"
+      why:
+        heading: "Pourquoi un stop-loss ne change souvent rien, ou coûte de l'argent"
+        exits: "Beaucoup de stratégies ont déjà une règle de sortie. Celles qui suivent la tendance, comme la moyenne à 200 jours, vendent en général avant que la perte soit assez grande pour déclencher le stop-loss."
+        rebound: "Un stop-loss vend après une baisse. Si le cours remonte, la perte est définitive et le rebond est manqué. Les stratégies qui achètent les baisses sont les plus exposées : au moment de l'achat, le cours n'a souvent pas fini de reculer."
+        out: "Après un stop-loss, ces tests attendent un nouveau signal d'achat, parfois pendant des années. Avec un stop-loss à 10 %, la croix dorée a vendu Apple vers 44 $ en mai 2019, et ne l'a racheté que vers 148 $ en septembre 2022."
+        account: "Un stop-loss limite la perte sur un achat, pas sur l'ensemble du compte. Plusieurs petites pertes de suite peuvent creuser une baisse plus forte : le tableau les compte aussi."
+      method:
+        heading: "Comment ces tests sont faits"
+        same: "Les deux versions d'un test partent de %{stake}, négocient le même actif aux mêmes prix et paient les mêmes frais par transaction. Seul le stop-loss change."
+        close: "Le stop-loss est vérifié à chaque clôture, par rapport au prix d'achat, et la vente se fait à cette clôture. Après une chute soudaine, la perte peut donc dépasser le stop-loss."
+        wait: "Après un stop-loss, la stratégie attend qu'une de ses règles d'achat cesse d'être vraie avant de racheter. Pour mesurer l'effet de cette attente, nous avons refait les tests une fois, en décembre 2026, avec un stop-loss à 10 % qui n'agit qu'une fois cette règle devenue fausse. Il a laissé plus d'argent dans 2 cas, n'a rien changé dans 39 et en a laissé moins dans 15."
+        limits: "Ces actifs sont tous bien connus aujourd'hui et la plupart ont beaucoup monté, ce qui avantage ceux qui conservent. Le stop suiveur, qui monte avec le cours, n'a pas été testé."
+      offer:
+        heading: "Un stop-loss aiderait-il votre stratégie ?"
+        body: "Choisissez vos règles, vos actifs et votre stop-loss, puis comparez les résultats sur de vrais cours passés."
+        button: "Tester un stop-loss"
+      seo:
+        title: "Le stop-loss est-il efficace ? %{total} tests sur 10 ans"

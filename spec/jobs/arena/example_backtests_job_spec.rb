@@ -19,6 +19,18 @@ RSpec.describe Arena::ExampleBacktestsJob do
     expect(queued.pluck("queue_name")).to all(eq("backtests"))
   end
 
+  it "queues the stop-loss tests of single assets that are missing or a week old" do
+    create(:arena_stop_loss_result, example_key: "golden_cross", example_symbol: "SPY", created_at: 5.days.ago)
+    create(:arena_stop_loss_result, example_key: "breakout", example_symbol: "SPY", created_at: 7.days.ago)
+
+    described_class.perform_now
+
+    queued = enqueued_jobs.select { |job| job["job_class"] == "Arena::StopLossStudyJob" }
+    expect(queued.pluck("arguments")).to match_array(
+      Arena::RuleTemplate.all.map(&:key).product(Arena::Example::ASSETS) - [%w[golden_cross SPY]]
+    )
+  end
+
   it "renews a single asset's test once a newer close is stored" do
     create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY", finished_at: 8.days.ago)
     spy = Asset.find_by!(symbol: "SPY")
