@@ -1,0 +1,15 @@
+en:
+  largest_etf_months:
+    seo:
+      title: "Best and Worst ETFs of %{month}: the 100 Largest"
+      description: "The 100 largest US ETFs ranked by return in %{month}, dividends included, how many beat the S&P 500, and what each has done since."
+    title: "The 100 largest US ETFs in %{month}"
+    back: "← The largest ETFs now"
+    ahead:
+      one: "%{count} of %{total} funds beat the S&P 500, whose return was %{benchmark}."
+      other: "%{count} of %{total} funds beat the S&P 500, whose return was %{benchmark}."
+    median: "Median return of the funds: %{median}."
+    method: "Dividends included, for the funds and for the index: each return assumes that dividends were reinvested, before taxes. A fund's own fees are already in its price. Prices are in US dollars."
+    missing:
+      one: "%{count} fund is left out, for lack of a price at every session."
+      other: "%{count} funds are left out, for lack of a price at every session."

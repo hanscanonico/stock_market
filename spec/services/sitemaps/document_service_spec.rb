@@ -96,6 +96,13 @@ RSpec.describe Sitemaps::DocumentService do
     expect(xml).not_to include("/cac-40-stocks/2026/12", "/cac-40-stocks/2024/12")
   end
 
+  it "lists each finished month of the largest funds", :aggregate_failures do
+    create(:etf, symbol: "VOO", current_price_date: Date.new(2026, 12, 22))
+
+    expect(xml).to include("<loc>#{site}/largest-etfs/2025/01</loc>", "<loc>#{site}/fr/largest-etfs/2026/11</loc>")
+    expect(xml).not_to include("/largest-etfs/2026/12", "/largest-etfs/2024/12")
+  end
+
   it "lists the articles index in both languages" do
     cluster = { "en" => "#{site}/articles", "fr" => "#{site}/fr/articles", "x-default" => "#{site}/articles" }
 

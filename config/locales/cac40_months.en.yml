@@ -11,7 +11,6 @@ en:
     index: "The index itself: %{change}, or %{with_dividends} with dividends."
     method: "Dividends included: prices are adjusted for splits and dividends, so each return assumes that dividends were reinvested, before fees and taxes. Prices are in euros."
     fund: "The index's own figure leaves dividends out. The one with dividends is that of a fund that tracks it, after its fees."
-    since: "Since: the change from the close of %{from} to the close of %{to}."
     members: "These are the members of the index today, as published by Euronext and checked on %{date}. Some may not have been in it that month."
     missing:
       one: "%{count} stock is left out, for lack of a price at every session."

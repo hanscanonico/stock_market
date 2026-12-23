@@ -5,6 +5,7 @@ module LargestEtfs
     BENCHMARK = "^SP500TR"
 
     def label(row) = "#{row.name} (#{row.symbol})"
+    def months = @months ||= MonthPage.months
     def benchmark = benchmark_row&.returns&.fetch(period)
 
     # Compared as shown, so that a reader who counts the rows finds the same number.
