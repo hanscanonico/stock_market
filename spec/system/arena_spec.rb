@@ -67,18 +67,27 @@ RSpec.describe "Alpha Arena" do
     end
   end
 
-  context "with an agent that has settled fewer than five rounds" do
-    it "leaves the average return blank and says how many rounds it takes" do
-      agent = create(:arena_agent, horizon: "week", name: "Rookie")
-      create(:arena_round, :settled, agent: agent, rank: 1, return_pct: 42.42)
-
-      visit alpha_arena_path
-
-      aggregate_failures do
-        expect(page).to have_no_css("td", text: "42.42%")
-        expect(page).to have_text("Avg Return appears once an agent has settled 5 rounds")
-      end
+  it "gives average returns once an agent has settled five rounds, and leaves a newer agent's blank", :aggregate_failures do
+    create(:stock_value, asset: create(:etf, symbol: "SPY"), date: Date.current, base_price: 500)
+    veteran = create(:arena_agent, horizon: "week", name: "Veteran")
+    value_round(create(:arena_round, agent: veteran, started_on: Date.current))
+    rookie = create(:arena_agent, horizon: "week", name: "Rookie")
+    [veteran, rookie].product([1, 2, 3, 4]).each do |agent, weeks|
+      create(:arena_round, :settled, agent: agent, started_on: Date.current - (weeks * 7), rank: 1, return_pct: 42.42)
     end
+
+    visit alpha_arena_path
+    expect(page).to have_css("thead th", count: 8)
+    expect(page).to have_css(".arena-benchmark-row td[colspan='5']")
+    expect(page).to have_no_css("tr", text: "42.42%")
+    expect(page).to have_no_text("Avg Return")
+
+    create(:arena_round, :settled, agent: veteran, started_on: Date.current - 35, rank: 1, return_pct: 42.42)
+    visit alpha_arena_path
+    expect(page).to have_css("thead th", count: 9)
+    expect(page).to have_css(".arena-benchmark-row td[colspan='6']")
+    expect(page).to have_css("tr", text: "42.42%", count: 1)
+    expect(page).to have_text("Avg Return appears once an agent has settled 5 rounds")
   end
 
   it "shows a detailed transaction history on the agent page" do
@@ -239,7 +248,7 @@ RSpec.describe "Alpha Arena" do
     aggregate_failures do
       expect(page).to have_css(".arena-tab[aria-current]", text: "1 Month")
       expect(page).to have_css("tbody tr", count: 1, text: /Month Agent.*0 of 1/m)
-      expect(page).to have_css(".assets-table thead th", count: 9)
+      expect(page).to have_css(".assets-table thead th", count: 8)
     end
   end
 

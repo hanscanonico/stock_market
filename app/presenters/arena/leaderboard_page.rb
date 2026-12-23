@@ -41,6 +41,15 @@ module Arena
       rows.any? { |row| row[:settled_rounds].positive? }
     end
 
+    def averages?
+      rows.any? { |row| row[:avg_return] }
+    end
+
+    # The columns after the return, which the S&P 500's row leaves blank.
+    def blank_columns
+      3 + (finished_rounds? ? 2 : 0) + (averages? ? 1 : 0)
+    end
+
     def min_settled_rounds
       MIN_SETTLED_ROUNDS
     end
