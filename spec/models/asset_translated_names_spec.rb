@@ -33,6 +33,10 @@ RSpec.describe Asset do
     expect(in_french { %w[petrole Pétrole].map { |query| described_class.search(query).to_a } }).to eq([[oil], [oil]])
   end
 
+  it "keeps the usual order for a search made only of spaces" do
+    expect(in_french { described_class.search("  ").order(:symbol).to_a }).to eq([abbott, gold])
+  end
+
   it "keeps a search inside its category" do
     expect(in_french { described_class.search("or").in_category("stock").to_a }).to eq([abbott])
   end

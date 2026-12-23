@@ -43,6 +43,16 @@ RSpec.describe Assets::Stock do
           expect(["mcdonalds", "mcdonald's", "mcdonáld"].map { |query| Asset.search(query) }).to all(contain_exactly(mcdonalds))
         end
 
+        it "ignores spaces around the text or doubled inside it", :aggregate_failures do
+          coca_cola = create(:stock, symbol: "KO", name: "The Coca-Cola Company")
+          tko = create(:stock, symbol: "TKO", name: "TKO Group Holdings")
+          alphabet = create(:stock, symbol: "GOOGL", name: "Alphabet Inc. Class A")
+
+          expect(["ko ", " KO"].map { |query| Asset.search(query) }).to all(contain_exactly(coca_cola, tko))
+          expect(["microsoft  corp", "microsoft\u00a0"].map { |query| Asset.search(query) }).to all(contain_exactly(microsoft_stock))
+          expect(Asset.search("google ")).to contain_exactly(alphabet)
+        end
+
         it "finds a company by the name people call it", :aggregate_failures do
           alphabet = create(:stock, symbol: "GOOGL", name: "Alphabet Inc. Class A")
           meta = create(:stock, symbol: "META", name: "Meta Platforms Inc.")
