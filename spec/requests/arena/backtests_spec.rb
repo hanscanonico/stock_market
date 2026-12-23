@@ -27,7 +27,7 @@ RSpec.describe "Arena::Backtests" do
       sign_in create(:user)
       rule = { indicator_kind: "rsi", period: "14", comparator: "is_below", threshold: "NaN" }
       odd = [{ buy: { "0" => rule } }, { buy: rule }, { buy: [{ indicator_kind: "price", threshold: "1e400" }], sell: "rsi" },
-             { buy: { "0" => rule }, stop_loss: "1e400", take_profit: "ten" }]
+             { buy: { "0" => rule }, stop_loss: "1e400", take_profit: "ten", trailing_stop: "-" }]
 
       odd.each do |config|
         get new_arena_backtest_path(strategy_key: "custom_rules", config: config)

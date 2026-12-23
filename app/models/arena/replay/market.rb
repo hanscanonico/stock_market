@@ -46,6 +46,7 @@ module Arena
           @visible -= drop
         end
 
+        def since(date) = @bars[(@bars.bsearch_index { |bar| bar.date >= date } || @visible)...@visible]
         def window(rows) = @bars[[@visible - rows, 0].max...@visible]
         def last = @visible.zero? ? nil : @bars[@visible - 1]
         def prior = @visible < 2 ? nil : @bars[@visible - 2]
@@ -93,6 +94,7 @@ module Arena
         @candidates = UniverseService.candidates(agent).to_a
         @series = @candidates.to_h { |asset| [asset.id, Series.new] }
         @ends_on = ends_on
+        @peaks = {}.compare_by_identity
         @trading_days = Assets::Value.where(date: starts_on..ends_on).distinct.order(:date).pluck(:date)
         @fx = FxRates.new(@candidates.map(&:currency_or_usd).uniq, ends_on: ends_on)
         append(history_before(starts_on))
@@ -133,6 +135,15 @@ module Arena
                                                               prev_volume: series.prior&.volume,
                                                               prev_prev_close: series.before_prior&.close)
         end
+      end
+
+      # Carried from day to day, as the bars kept may no longer reach back to the purchase.
+      def peaks(positions, on:)
+        seek(on)
+        positions.index_with do |position|
+          peak = @peaks[position] || Peak.at_purchase(position)
+          @peaks[position] = peak.raised_by(@series[position.asset_id].since(peak.on), position.asset)
+        end.transform_values(&:close)
       end
 
       def usd_rates(currencies, on:)

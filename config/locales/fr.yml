@@ -1008,6 +1008,7 @@ fr:
         stop_loss: "Vend à la première clôture inférieure d'au moins %{stop_loss} % au prix d'achat"
         take_profit: "Vend à la première clôture supérieure d'au moins %{take_profit} % au prix d'achat"
         stop_loss_and_take_profit: "Vend à la première clôture inférieure d'au moins %{stop_loss} % ou supérieure d'au moins %{take_profit} % au prix d'achat"
+        trailing_stop: "Vend à la première clôture inférieure d'au moins %{trailing_stop} % à son sommet, la plus haute clôture depuis l'achat"
       and: "et"
       or: "ou"
       ranks:
@@ -1028,12 +1029,13 @@ fr:
         buy_hint: "Toutes les règles doivent être vraies à la clôture du jour."
         another_buy: "Ajouter une règle d'achat"
         sell: "Vendre quand"
-        sell_hint: "Une seule règle suffit. Laissez vide pour vendre quand une règle d'achat cesse d'être vraie."
+        sell_hint: "Une seule règle suffit. Sans règle de vente, ni objectif de gain, ni stop suiveur, la vente a lieu quand une règle d'achat cesse d'être vraie."
         another_sell: "Ajouter une règle de vente"
-        limits: "Stop-loss et objectif de gain (facultatif)"
-        limits_hint: "Vérifiés à la clôture de chaque jour : une chute soudaine peut donc coûter plus que le stop-loss. Un actif vendu ainsi n'est pas racheté tant qu'une règle d'achat n'a pas cessé d'être vraie. Avec un objectif de gain et sans règle de vente, seuls ces deux seuils font vendre : un actif qui n'atteint ni l'un ni l'autre est conservé."
+        limits: "Stop-loss, objectif de gain et stop suiveur (facultatif)"
+        limits_hint: "Vérifiés à la clôture de chaque jour : une chute soudaine peut donc coûter plus que le seuil choisi. Le sommet est la plus haute clôture depuis l'achat : un stop suiveur monte donc avec le prix. Un actif vendu ainsi n'est pas racheté tant qu'une règle d'achat n'a pas cessé d'être vraie. Avec un objectif de gain ou un stop suiveur et sans règle de vente, seuls ces seuils font vendre : un actif qui n'en atteint aucun est conservé."
         stop_loss: "Vendre à partir d'une perte de (%)"
         take_profit: "Vendre à partir d'un gain de (%)"
+        trailing_stop: "Vendre à partir d'une baisse depuis le sommet de (%)"
     rule_templates:
       dip_in_uptrend:
         name: "Acheter le repli"
@@ -1640,9 +1642,10 @@ fr:
               too_many_symbols: "Choisissez au plus %{count} actifs."
               untradeable_symbols: "Une stratégie ne peut pas négocier %{symbols}."
               invalid_rule: "%{side} %{position} : %{problem}."
-              crossing_without_sell_rule: "Ajoutez une règle de vente ou un objectif de gain : un croisement ne dure qu'un jour, la stratégie vendrait donc dès le lendemain."
+              crossing_without_sell_rule: "Ajoutez une règle de vente, un objectif de gain ou un stop suiveur : un croisement ne dure qu'un jour, la stratégie vendrait donc dès le lendemain."
               stop_loss_out_of_range: "Le stop-loss doit être un nombre entre 1 et 90."
               take_profit_out_of_range: "L'objectif de gain doit être un nombre entre 1 et 1 000."
+              trailing_stop_out_of_range: "Le stop suiveur doit être un nombre entre 1 et 90."
         screener_criteria:
           attributes:
             indicator_kind:

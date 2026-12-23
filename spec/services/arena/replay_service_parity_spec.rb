@@ -159,7 +159,9 @@ RSpec.describe Arena::ReplayService do
         create(:arena_agent, strategy_key: "custom_rules", horizon: "continuous", public: false, user: create(:user),
                              config: rulebook(buy: trend, sell: [], rank_by: "strongest", category: nil)),
         create(:arena_agent, strategy_key: "custom_rules", horizon: "month",
-                             config: rulebook(buy: trend, sell: [], stop_loss: 4, take_profit: 6))
+                             config: rulebook(buy: trend, sell: [], stop_loss: 4, take_profit: 6)),
+        create(:arena_agent, strategy_key: "custom_rules", horizon: "month",
+                             config: rulebook(buy: trend, sell: [], trailing_stop: 5))
       ]
       advance_live(agents)
       runs = replay_each(agents)

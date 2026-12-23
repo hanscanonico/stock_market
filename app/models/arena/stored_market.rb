@@ -20,8 +20,25 @@ module Arena
       ExecutionPricesService.call(asset_ids: asset_ids, on: on)
     end
 
+    # { position => the highest close since it was bought }
+    def peaks(positions, on:)
+      peaks = positions.index_with { |position| Peak.at_purchase(position) }
+      bars = bars_since(peaks.values.map(&:on).min, positions.map(&:asset_id), on: on)
+      peaks.to_h do |position, peak|
+        since = bars.fetch(position.asset_id, []).drop_while { |bar| bar.date < peak.on }
+        [position, peak.raised_by(since, position.asset).close]
+      end
+    end
+
     def usd_rates(currencies, on:)
       Currencies::ConverterService.rates_to("USD", currencies, on: on)
+    end
+
+    private
+
+    def bars_since(from, asset_ids, on:)
+      Assets::Value.where(asset_id: asset_ids, date: from..on).order(:date)
+                   .select(:asset_id, :date, :close, :volume).group_by(&:asset_id)
     end
   end
 end

@@ -12,18 +12,22 @@ to a strategy is a stop-loss, and a rule can't express one: it depends on the pr
 
 - **Two optional limits**, `stop_loss` (1 to 90%) and `take_profit` (1 to 1,000%), in the rulebook. A
   holding is sold at the first close that far from the close it was bought at, whatever the rules say.
+- **A trailing stop too**, `trailing_stop` (1 to 90%), measured from the highest close since the purchase.
+  Nothing saves that peak: `Arena::Peak` reads it off the bars at each run, as ADR 0024 does for the price paid.
+  A saved one would miss a close stored after its day and keep one that was corrected since, and the two engines
+  would then sell on different days. A move of more than ten times, or without a trade (ADR 0015), sets no peak.
 - **At the day's close, like every Arena trade** (ADR 0003). We store daily bars, and a stop filled at its
   own price inside the day would flatter the result: the price may have opened below it.
 - **What a limit sold rests.** The buy rules often still hold after a stop-loss, and would buy the asset
   back the next day. It waits until they stop holding on a day it has a price. The round keeps the list
   (`resting_asset_ids`), since only the trades of the past, not today's bars, can tell.
-- **A profit target replaces the default exit.** Without a sell rule, a buy rule that stops holding sells.
-  "Buy under an RSI of 30, sell 10% higher" would then sell as the RSI recovers, long before the 10%. With a
-  target and no sell rule, only the limits sell. A stop-loss alone keeps the default, or a gain would never
-  be sold.
+- **A profit target or a trailing stop replaces the default exit.** Without a sell rule, a buy rule that
+  stops holding sells. "Buy under an RSI of 30, sell 10% higher" would then sell as the RSI recovers, long
+  before the 10%. With a target and no sell rule, only the limits sell. A trailing stop is a whole exit too,
+  one that sells a gain as well as a loss. A stop-loss alone keeps the default, or a gain would never be sold.
 - **The rebalancer applies them**, so both engines do (ADR 0013). Entry prices follow splits (ADR 0024), or
   a split would set off every stop-loss.
-- **No alert covers a limit**: it depends on the price the reader paid.
+- **No alert covers a limit**: it depends on when, and at what price, the reader bought.
 
 ## Consequences
 

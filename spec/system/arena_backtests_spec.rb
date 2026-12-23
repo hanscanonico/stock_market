@@ -82,18 +82,20 @@ RSpec.describe "Alpha Arena — backtests" do
     expect(user.arena_backtests.last).to have_attributes(benchmark_symbol: "S2", settings: { "top_n" => 1 })
   end
 
-  it "tests rules with a stop-loss and a profit target, which the result states", :aggregate_failures do
+  it "tests rules with a stop-loss, a profit target and a trailing stop, which the result states", :aggregate_failures do
     open_browser
     visit instrument_path("S1")
     click_link "Test a strategy"
     select "20", from: "config[buy][0][compare_period]"
     fill_in "Sell once it has lost (%)", with: "7.5"
     fill_in "Sell once it has gained (%)", with: "20"
+    fill_in "Sell once it is down from its peak (%)", with: "15"
     pick_window(Date.new(2025, 2, 3))
     click_button I18n.t("arena.backtests.form.submit")
 
     expect(page).to have_text("Sells at the first close at least 7.5% below or 20% above the price paid")
-    expect(user.arena_backtests.last.config).to include("stop_loss" => 7.5, "take_profit" => 20.0)
+      .and have_text("Sells at the first close 15% or more below its peak")
+    expect(user.arena_backtests.last.config).to include("stop_loss" => 7.5, "take_profit" => 20.0, "trailing_stop" => 15.0)
   end
 
   it "changes a finished test, runs it again and shows what the change did", :aggregate_failures do

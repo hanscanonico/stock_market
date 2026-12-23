@@ -133,6 +133,84 @@ RSpec.describe Arena::RebalanceService do
     expect(sides).to eq(["buy"])
   end
 
+  context "with a trailing stop" do
+    let(:limits) { { "trailing_stop" => 10 } }
+
+    it "follows the highest close, never back down, and sells that far below it", :aggregate_failures do
+      { 100 => 0, 95 => 1, 150 => 2, 140 => 3, 135.01 => 4 }.each { |price, day| close_at(price, on: monday + day) }
+      expect(sides).to eq(["buy"])
+
+      close_at(135, on: monday + 7)
+      expect(sides).to eq(%w[buy sell])
+      expect(round.reload.resting_asset_ids).to eq([stock.id])
+    end
+
+    it "sells below the price paid if it never rose" do
+      close_at(100, on: monday)
+      close_at(90, on: monday + 1)
+
+      expect(sides).to eq(%w[buy sell])
+    end
+
+    it "outlasts the buy rule" do
+      close_at(100, on: monday)
+      with_rule("threshold" => 500) { close_at(110, on: monday + 1) }
+
+      expect(sides).to eq(["buy"])
+    end
+
+    it "keeps the peak through a split and a dividend, which restate every earlier close", :aggregate_failures do
+      close_at(100, on: monday)
+      close_at(160, on: monday + 1)
+      stock.asset_values.update_all("close = close / 4")
+      close_at(36.4, on: monday + 2, stock_splits: 4)
+      expect(sides).to eq(["buy"])
+
+      stock.asset_values.update_all("close = close * 0.5")
+      close_at(18.2, on: monday + 3)
+      expect(sides).to eq(["buy"])
+
+      close_at(18, on: monday + 4)
+      expect(sides).to eq(%w[buy sell])
+    end
+
+    it "counts a close stored after its day" do
+      close_at(100, on: monday)
+      described_class.call(round: round, on: monday + 1)
+      create(:stock_value, asset: stock, date: monday + 1, base_price: 150)
+
+      close_at(134, on: monday + 2)
+
+      expect(sides).to eq(%w[buy sell])
+    end
+
+    it "forgets a close that was corrected since" do
+      close_at(100, on: monday)
+      close_at(150, on: monday + 1)
+      stock.asset_values.where(date: monday + 1).update_all(close: 120)
+
+      close_at(134, on: monday + 2)
+
+      expect(sides).to eq(["buy"])
+    end
+
+    it "takes no peak from before the purchase" do
+      stock.asset_values.where(date: monday - 1).update_all(close: 150)
+      close_at(100, on: monday)
+      close_at(95, on: monday + 1)
+
+      expect(sides).to eq(["buy"])
+    end
+
+    it "takes no peak from a price it doesn't trust" do
+      close_at(100, on: monday)
+      close_at(2_000, on: monday + 1)
+      close_at(100, on: monday + 2)
+
+      expect(sides).to eq(["buy"])
+    end
+  end
+
   context "with a profit target and no sell rule" do
     let(:limits) { { "take_profit" => 20 } }
 

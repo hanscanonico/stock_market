@@ -56,6 +56,12 @@ RSpec.describe ArenaHelper do
       expect(sentences(stop_loss: 10, take_profit: 20))
         .to include("Sells at the first close at least 10% below or 20% above the price paid")
     end
+
+    it "says apart that a trailing stop follows the peak" do
+      expect(sentences(stop_loss: 10, trailing_stop: 12.5).last(3).first(2))
+        .to eq(["Sells at the first close 10% or more below the price paid",
+                "Sells at the first close 12.5% or more below its peak, the highest close since it was bought"])
+    end
   end
 
   describe "#arena_return_class" do

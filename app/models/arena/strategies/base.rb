@@ -19,8 +19,11 @@ module Arena
         score(market.windows(universe, on: on, rows: window_rows), on).pluck(:asset)
       end
 
-      # Whether a holding has moved so far from the price paid that it is sold whatever its rank.
+      # Whether a holding has moved so far from the price paid, or from its peak, that it is sold whatever its rank.
       def limit_reached?(**) = false
+
+      # Whether it needs each holding's peak to tell.
+      def trails? = false
 
       # Which of the assets sold at a limit may not be bought back yet.
       def resting_ids(_asset_ids, _universe, **) = []
