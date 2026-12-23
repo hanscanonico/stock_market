@@ -59,7 +59,7 @@ RSpec.describe "Indicator Alerts", :js do
 
       expect(page).to have_css(".alert-error li", count: 3)
       expect(page.all(".alert-error li").map(&:text))
-        .to eq(["Indicator can't be blank", "Condition can't be blank", "A threshold or a comparison indicator is required"])
+        .to eq(["Indicator can't be blank", "Condition can't be blank", "Threshold or comparison indicator can't be blank"])
     end
   end
 

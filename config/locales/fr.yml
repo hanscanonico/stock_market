@@ -1593,8 +1593,8 @@ fr:
               invalid: "doit être un nombre compris entre -999 999 999 999 et 999 999 999 999"
               not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
             base:
-              ambiguous_right_branch: "Choisissez un seuil ou un indicateur de comparaison, pas les deux"
-              missing_right_branch: "Un seuil ou un indicateur de comparaison est obligatoire"
+              ambiguous_right_branch: "Seuil et indicateur de comparaison ne peuvent pas être remplis tous les deux"
+              missing_right_branch: "Seuil ou indicateur de comparaison doit être rempli"
               alert_quota_exceeded: "le plan gratuit autorise seulement %{limit} alerte(s) active(s). Passez à Pro pour des alertes illimitées."
         saved_screener:
           attributes:
@@ -1614,8 +1614,8 @@ fr:
               invalid: "doit être un nombre compris entre -999 999 999 999 et 999 999 999 999"
               not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
             base:
-              ambiguous_right_branch: "Choisissez un seuil ou un indicateur de comparaison, pas les deux"
-              missing_right_branch: "Un seuil ou un indicateur de comparaison est obligatoire"
+              ambiguous_right_branch: "Seuil et indicateur de comparaison ne peuvent pas être remplis tous les deux"
+              missing_right_branch: "Seuil ou indicateur de comparaison doit être rempli"
               saved_screener_quota_exceeded: "votre plan autorise au maximum %{limit} screen(s) sauvegardé(s). Passez à Pro pour en sauvegarder davantage."
         arena/agent:
           attributes:
@@ -1666,8 +1666,8 @@ fr:
             threshold:
               not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
             base:
-              ambiguous_right_branch: "Choisissez un seuil ou un indicateur de comparaison, pas les deux"
-              missing_right_branch: "Un seuil ou un indicateur de comparaison est obligatoire"
+              ambiguous_right_branch: "Seuil et indicateur de comparaison ne peuvent pas être remplis tous les deux"
+              missing_right_branch: "Seuil ou indicateur de comparaison doit être rempli"
     attributes:
       screener_criteria:
         indicator_kind: "Indicateur"

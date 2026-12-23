@@ -1499,8 +1499,8 @@ en:
             threshold:
               not_a_number: "must be a number, written with a point for decimals (for example 1.5)"
             base:
-              ambiguous_right_branch: "Choose a threshold or a comparison indicator, not both"
-              missing_right_branch: "A threshold or a comparison indicator is required"
+              ambiguous_right_branch: "Threshold and comparison indicator can't both be filled in"
+              missing_right_branch: "Threshold or comparison indicator can't be blank"
     attributes:
       screener_criteria:
         indicator_kind: "Indicator"
@@ -1579,8 +1579,8 @@ en:
               invalid: "must be a number between -999,999,999,999 and 999,999,999,999"
               not_a_number: "must be a number, written with a point for decimals (for example 1.5)"
             base:
-              ambiguous_right_branch: "Choose a threshold or a comparison indicator, not both"
-              missing_right_branch: "A threshold or a comparison indicator is required"
+              ambiguous_right_branch: "Threshold and comparison indicator can't both be filled in"
+              missing_right_branch: "Threshold or comparison indicator can't be blank"
               alert_quota_exceeded: "free plan allows only %{limit} active alert(s). Upgrade to Pro for unlimited alerts."
         saved_screener:
           attributes:
@@ -1600,8 +1600,8 @@ en:
               invalid: "must be a number between -999,999,999,999 and 999,999,999,999"
               not_a_number: "must be a number, written with a point for decimals (for example 1.5)"
             base:
-              ambiguous_right_branch: "Choose a threshold or a comparison indicator, not both"
-              missing_right_branch: "A threshold or a comparison indicator is required"
+              ambiguous_right_branch: "Threshold and comparison indicator can't both be filled in"
+              missing_right_branch: "Threshold or comparison indicator can't be blank"
               saved_screener_quota_exceeded: "your plan allows at most %{limit} saved screen(s). Upgrade to Pro to save more."
         arena/agent:
           attributes:
