@@ -117,9 +117,9 @@ nasdaq-100-historical-returns:
   category: market_history
   slugs: { en: nasdaq-100-historical-returns, fr: performance-nasdaq-100-historique }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [sp-500-historical-returns, stock-market-crashes-history, stock-market-indexes-explained]
-  instruments: ["^NDX", "^IXIC", QQQ, EQQQ.L, AAPL, MSFT, NVDA, AMZN]
+  instruments: ["^NDX", "^IXIC", QQQ, TQQQ, EQQQ.L, AAPL, MSFT, NVDA, AMZN]
 
 cac-40-historical-returns:
   category: market_history

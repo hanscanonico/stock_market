@@ -26,6 +26,21 @@ RSpec.describe "Guides on a phone", :js do
     end
   end
 
+  it "show the whole table of a leveraged fund on a 320 px screen", :aggregate_failures do
+    dates = [Date.new(2021, 12, 31), Date.new(2022, 12, 30), Date.new(2023, 12, 29)]
+    { "QQQ" => [100, 67.4, 145], "TQQQ" => [100, 20.9, 62.3] }.each do |symbol, closes|
+      seed_asset_values(create(:etf, symbol: symbol), dates) { |_date, i| { close: closes[i] } }
+    end
+    emulate_width(320)
+
+    %w[/articles/nasdaq-100-historical-returns /fr/articles/performance-nasdaq-100-historique].each do |path|
+      visit path
+
+      expect(page).to have_css(".article-table-wrap[role=region] th", text: /Three times|Triple/)
+      expect(hidden_widths).to eq([0]), path
+    end
+  end
+
   it "show the whole table of the VIX by year on a 320 px screen", :aggregate_failures do
     dates = (Date.new(2025, 11, 3)..Date.new(2026, 1, 30)).select(&:on_weekday?)
     { "^VIX" => 20, "^GSPC" => 5_000 }.each do |symbol, close|

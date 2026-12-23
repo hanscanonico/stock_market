@@ -118,6 +118,13 @@ fr:
           lower: "Sous la bande basse"
           upper: "Au-dessus de la bande haute"
         caption_html: "%{name}, clôtures du %{from} au %{to}, hors dividendes. Bandes à 20 séances et 2 écarts-types. Une première clôture hors des bandes suit une clôture entre les deux. Médiane : la moitié des cas a fait mieux, l'autre moins bien. Les périodes se chevauchent."
+      leveraged_years:
+        table: "Un ETF Nasdaq 100, le triple de sa variation et un ETF x3, année par année"
+        year: "Année"
+        fund: "%{symbol}, en %"
+        multiplied: "Triple, en %"
+        caption: "Triple : la variation de QQQ sur l'année, multipliée par trois. Variation sur chaque année civile complète, en dollars, dividendes réinvestis."
+        summary: "%{leveraged} a terminé sous le triple de %{plain} dans %{short} des %{total} années complètes depuis %{from}."
       yearly_duel:
         year: "Année"
         ahead: "En tête"

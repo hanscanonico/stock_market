@@ -78,6 +78,11 @@ module ArticleDataHelper
                        texts: "articles.data.yearly_duel.#{name}")
   end
 
+  def article_leveraged_years(plain, leveraged, times:)
+    result = Articles::LeveragedYearsService.call(plain: plain, leveraged: leveraged, times: times)
+    article_data_block("leveraged_years", result)
+  end
+
   def article_band_breaks(symbol, since:)
     article_data_block("band_breaks", Articles::BandBreaksService.call(symbol: symbol, since: since))
   end
