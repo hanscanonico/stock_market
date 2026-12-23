@@ -1,0 +1,23 @@
+<%# locals: (page:) %>
+<div class="assets-table-container arena-purchases mb-3" role="region" tabindex="0" aria-label="<%= t("arena.trading_costs.by_strategy.table") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.examples.table.strategy") %></th>
+        <th scope="col" class="text-right"><%= t("arena.trading_costs.by_strategy.orders") %></th>
+        <% Arena::TradingCostsPage::STRATEGY_LEVELS.each do |cost_pct| %>
+          <th scope="col" class="text-right"><%= t("arena.trading_costs.by_strategy.at", cost: arena_cost(cost_pct)) %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.rows.each do |row| %>
+        <tr>
+          <th scope="row"><%= link_to row.template.name, arena_example_path(row.template.slug) %></th>
+          <td class="font-mono text-right"><%= arena_place(row.orders_a_year) %></td>
+          <% row.lost_pcts.each do |lost_pct| %><td class="font-mono text-right"><%= arena_lost(lost_pct) %></td><% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

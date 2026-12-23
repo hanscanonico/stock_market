@@ -12,6 +12,7 @@ RSpec.describe "Arena studies on the front page" do
   def store_everything
     tests.each_with_index do |(key, symbol), index|
       create(:arena_backtest, :example, :often_right, example_key: key, example_symbol: symbol, winning_trades_count: index,
+                                                      sides: { "2024-06-28" => "buy" },
                                                       equity: days.zip([100_000.0, 80_000.0, 90_000.0, 97_000.0, 90_000.0]),
                                                       benchmark: days.zip([100_000.0, 95_000.0, 70_000.0, 110_000.0, 99_000.0]),
                                                       starts_on: Date.new(2022, 12, 30), ends_on: Date.new(2025, 12, 31))
@@ -40,7 +41,7 @@ RSpec.describe "Arena studies on the front page" do
 
       answers = cards
       expect(answers.keys).to eq(Arena::Studies.pages.keys.map { |study| "#{language}/alpha-arena/#{study}" })
-      expect(answers.size).to eq(7)
+      expect(answers.size).to eq(8)
       answers.each do |path, answer|
         get path
         expect(response.parsed_body.at_css(".arena-lead").text.squish).to eq(answer)

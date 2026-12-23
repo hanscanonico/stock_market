@@ -1,0 +1,21 @@
+<%# locals: (page:) %>
+<div class="assets-table-container mb-3" role="region" tabindex="0" aria-label="<%= t("arena.trading_costs.levels.table") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.trading_costs.levels.cost") %></th>
+        <th scope="col" class="text-right"><%= t("arena.trading_costs.levels.lost") %></th>
+        <th scope="col" class="text-right"><%= t("arena.trading_costs.levels.beat") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.levels.each do |level| %>
+        <tr>
+          <th scope="row" class="font-mono"><%= arena_cost(level.cost_pct) %></th>
+          <td class="font-mono text-right"><%= arena_lost(level.lost_pct) %></td>
+          <td class="font-mono text-right nowrap"><%= arena_cases(level.beat, page.total) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

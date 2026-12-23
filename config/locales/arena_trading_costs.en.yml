@@ -1,0 +1,40 @@
+en:
+  arena:
+    trading_costs:
+      headline: "How much do trading costs take from a strategy?"
+      answer: "At %{cost} an order, trading costs would cut the final amount by %{lost} in the typical test. Without any cost, %{free} of %{total} tests would beat simply holding, against %{beat} at %{cost}."
+      scope: "%{strategies} well-known strategies on %{assets} assets, one at a time, from %{from} to %{to}."
+      levels:
+        heading: "What each level of cost takes"
+        table: "Results by cost per order"
+        cost: "Cost per order"
+        lost: "Final money lost"
+        beat: "Beat holding"
+        note: "An order is one purchase or one sale. The money lost is a median: half of the tests lost more, half lost less. Simply holding pays for a single order, its purchase. The tests on the other pages charge %{shares} on shares and funds, %{crypto} on bitcoin and nothing on holding: %{won} of %{total} beat it that way."
+      by_strategy:
+        heading: "The strategies that trade the most lose the most"
+        table: "Money lost to costs, by strategy"
+        orders: "Orders a year"
+        at: "Lost at %{cost}"
+        costliest_html: "The test that lost the most to costs is %{test}, with %{orders} orders at about %{paid} each. It ended at %{final}. Without costs, it would have reached %{free}."
+      yours:
+        heading: "What your own costs would take"
+        legend: "Share of the money lost to costs over %{years} years, if every order moves all of it. If your orders move a tenth of it, read the column for a tenth of your cost: %{large} on a tenth weighs like %{small} on everything."
+        table: "Money lost by number of orders and cost per order"
+        orders: "Orders a year"
+        at: "At %{cost}"
+      counts:
+        heading: "What counts as a cost"
+        spread: "The gap between the buying price and the selling price is a cost, even when the broker charges nothing. Each order pays about half of it."
+        fixed: "A fixed commission weighs more on small orders: $1 is 0.1% of a $1,000 order and 1% of a $100 order."
+        currency: "Buying an asset priced in another currency often adds a conversion fee to each order."
+        taxes: "Taxes come on top and are not counted here."
+      method:
+        charged: "The tests charge %{shares} an order on shares and funds, and %{crypto} on bitcoin. Their orders depend on prices only, so they are the same at any cost: the other levels are worked out from them."
+      offer:
+        heading: "Do your rules survive their costs?"
+        body: "Write your buy and sell rules and test them over ten years, trading costs included."
+      seo_title: "How Much Do Trading Costs Take From a Strategy?"
+      llms_txt:
+        title: "How much do trading costs take from a strategy?"
+        description: "What well-known trading strategies lose over ten years at costs of 0.05% to 1% per order, how many still beat simply holding, and a table for your own number of orders."

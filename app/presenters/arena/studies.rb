@@ -7,6 +7,7 @@ module Arena
       { "best-strategy" => BestStrategyPage.build(singles),
         "signals" => SignalsPage.build(singles),
         "win-rate" => WinRatePage.build(singles),
+        "trading-costs" => TradingCostsPage.build(singles),
         "market-falls" => MarketFallsPage.build(singles),
         "last-years-best" => LastYearsBestPage.build(singles),
         "stop-loss" => StopLossPage.build,
