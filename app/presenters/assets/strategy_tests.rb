@@ -6,11 +6,13 @@ module Assets
     Row = Data.define(:name, :example, :value, :drop, :stance, :record, :annual_return_pct) do
       # The share of days in the asset; nil until a run on it has stored one.
       def invested_pct = example ? record&.days_invested_pct : 100
+
+      def path_params = example&.path_params
     end
 
-    # Nil unless it is one of the few assets we test them on, with results to compare.
+    # Nil without results to compare.
     def self.for(asset)
-      return unless Arena::Example::ASSETS.include?(asset.symbol)
+      return StockStrategyTests.for(asset) unless Arena::Example::ASSETS.include?(asset.symbol)
 
       of(Arena::Backtest.asset_examples.without_series.with_last_trade
                         .where(example_symbol: asset.symbol, example_key: Arena::RuleTemplate.all.map(&:key)))
@@ -37,6 +39,7 @@ module Assets
     def title = I18n.t("assets.show.strategy_tests.title", asset: example.asset_in_text)
 
     def symbol = @runs.first.example_symbol
+    def own_page? = true
     def data_through = @runs.filter_map(&:data_through).max
     def starts_on = @runs.first.starts_on
     def ends_on = @runs.first.ends_on

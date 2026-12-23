@@ -33,4 +33,30 @@ RSpec.describe "Strategies tested on an asset" do
     visit "/instruments/IBM"
     expect(page).to have_no_css(".asset-strategy-tests")
   end
+
+  context "with a stock of the weekly study" do
+    before do
+      create(:stock, symbol: "KO", name: "Coca-Cola")
+      Arena::StockResult.strategies.each { |key| create(:arena_stock_result, example_key: key) }
+    end
+
+    it "ranks every strategy on its page and leads to the study", :aggregate_failures do
+      visit "/instruments/KO"
+
+      within(".asset-strategy-tests") do
+        expect(page).to have_css("h2", text: "Trading strategies tested on Coca-Cola")
+        expect(page).to have_text("from Dec 21, 2016 to Dec 21, 2026, trading costs included. None of the 9 beat simply holding.")
+        expect(find("tr.arena-benchmark-row").text(normalize_ws: true)).to eq("Simply holding $200,000 -30.00%")
+        expect(page).to have_link("Golden cross", href: "/alpha-arena/examples/golden-cross")
+        expect(page).to have_link("See how the same strategies did on every US stock", href: "/alpha-arena/buy-and-hold")
+      end
+    end
+
+    it "speaks French" do
+      visit "/fr/instruments/KO"
+
+      expect(page).to have_link("Voir les résultats des mêmes stratégies sur toutes les actions américaines",
+                                href: "/fr/alpha-arena/buy-and-hold")
+    end
+  end
 end

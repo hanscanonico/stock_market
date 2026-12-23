@@ -55,5 +55,8 @@ module Arena
     def self.file_rows = tests.in_order_of(:example_key, strategies).order(:example_symbol)
 
     def self.strategies = RuleTemplate.all.map(&:key)
+
+    # Compared to the dollar, as shown.
+    def beat_holding? = became > holding_value.round
   end
 end
