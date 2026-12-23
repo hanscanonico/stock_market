@@ -100,7 +100,7 @@ module Assets
     end
 
     def resolve_display_currency
-      requested = @params[:display_currency].to_s.upcase
+      requested = asset.rate? ? "" : @params[:display_currency].to_s.upcase
       return comparison_display_currency(requested) if comparison_asset
       return asset.currency if requested.blank? || requested == asset.currency
 
@@ -142,6 +142,7 @@ module Assets
       bars.pluck(:date, :close).map { |date, close| DailyClose.new(date, close) }
     end
 
-    def target_currency(owner) = display_currency || owner.currency
+    # A rate is a percentage, not an amount of money: an exchange rate means nothing to it.
+    def target_currency(owner) = owner.rate? ? owner.currency : display_currency || owner.currency
   end
 end
