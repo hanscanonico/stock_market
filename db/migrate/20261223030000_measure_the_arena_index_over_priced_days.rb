@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Until November 23, an Arena run traded at the closes of the session before its date, and the S&P 500 was
+# Until November 23, an Arena run mostly traded at the closes of the session before its date, and SPY was
 # measured from the date itself. See docs/adr/0019-arena-benchmark.md.
 class MeasureTheArenaIndexOverPricedDays < ActiveRecord::Migration[8.1]
   DATED_RIGHT_SINCE = "DATE '2026-11-23'"
@@ -31,6 +31,7 @@ class MeasureTheArenaIndexOverPricedDays < ActiveRecord::Migration[8.1]
       )
       UPDATE arena_rounds SET benchmark_return_pct = measured.return_pct, updated_at = CURRENT_TIMESTAMP
       FROM measured WHERE measured.id = arena_rounds.id AND measured.return_pct IS NOT NULL
+        AND arena_rounds.benchmark_return_pct <> ROUND(measured.return_pct, 4)
     SQL
   end
 

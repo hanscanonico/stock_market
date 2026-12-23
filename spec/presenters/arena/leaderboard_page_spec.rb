@@ -163,6 +163,15 @@ RSpec.describe Arena::LeaderboardPage do
       end
     end
 
+    it "measures the S&P 500 from the close that an early round first traded at" do
+      { 18 => 400, 19 => 500 }.each do |day, close|
+        create(:stock_value, asset: Asset.find_by_symbol("SPY"), date: Date.new(2026, 11, day), base_price: close)
+      end
+      open_round("Early", value: 100_000, started_on: Date.new(2026, 11, 19))
+
+      expect(described_class.build(params: {}).benchmark_row.return_pct).to eq(27.5)
+    end
+
     context "without a price for the S&P 500" do
       it "lists the agents alone, with no edge" do
         Asset.find_by_symbol("SPY").asset_values.delete_all

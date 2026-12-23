@@ -36,10 +36,19 @@ RSpec.describe MeasureTheArenaIndexOverPricedDays do
     expect(round.reload.benchmark_return_pct).to eq(round.benchmark_return_pct_on(monday + 7).round(4))
   end
 
-  it "keeps the last day of a round that ended once the dates were right" do
-    round = settled(3, -25, rank: 1, to: 14)
+  it "keeps the last day of a round that ended once the dates were right, and not the day before" do
+    create(:stock_value, asset: spy, date: monday + 13, base_price: 120)
+    ended_right = settled(3, -25, rank: 1, to: 14)
+    ended_early = settled(3, -40, rank: 1, to: 13)
 
-    expect { migrate(:up) }.to change { round.reload.benchmark_return_pct }.to(50)
+    expect { migrate(:up) }.to change { [ended_right, ended_early].map { |round| round.reload.benchmark_return_pct } }
+      .to([50, 80])
+  end
+
+  it "leaves a round without a figure, or whose figure stands, as it was" do
+    rounds = [settled(3, nil, rank: 1), settled(3, 10, rank: 2)]
+
+    expect { migrate(:up) }.not_to(change { rounds.map { |round| round.reload.attributes } })
   end
 
   it "ranks a late joiner again among the agents it ended with" do

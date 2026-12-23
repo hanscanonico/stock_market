@@ -28,6 +28,20 @@ RSpec.describe Arena::AgentPage do
     end
   end
 
+  describe "#chart_data" do
+    it "draws the S&P 500 over the closes that the agent's runs traded at" do
+      thursday = Date.new(2026, 11, 19)
+      round = create(:arena_round, started_on: thursday + 1)
+      spy = create(:etf, symbol: "SPY")
+      { 0 => 100, 1 => 200, 4 => 110 }.each { |day, close| create(:stock_value, asset: spy, date: thursday + day, base_price: close) }
+      [1, 4].each { |day| create(:arena_snapshot, round: round, date: thursday + day, total_value: 100_000) }
+
+      index = described_class.build(slug: round.agent.slug).chart_data[:datasets].last
+
+      expect(index[:data].map(&:to_f)).to eq([100_000, 110_000])
+    end
+  end
+
   describe "#cohort_sizes" do
     it "counts the settled rounds of the agent's horizon that ended with each of its own" do
       sunday = Date.current.beginning_of_week - 1

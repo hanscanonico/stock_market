@@ -120,11 +120,11 @@ RSpec.describe "Alpha Arena — finished rounds" do
   end
 
   it "says which closes the first rounds traded at, on their pages alone", :aggregate_failures do
-    settle(winner, ends: Date.new(2026, 11, 15), rank: 1, return_pct: 4)
+    [22, 29].each { |day| settle(winner, ends: Date.new(2026, 11, day), rank: 1, return_pct: 4) }
 
-    visit arena_result_path("week", "2026-11-15")
-    expect(page).to have_text("Before Nov 23, 2026, agents traded at the closes of the session before each date shown.")
-    visit arena_result_path("week", "2026-12-20")
+    visit arena_result_path("week", "2026-11-22")
+    expect(page).to have_text("Before Nov 23, 2026, most assets were traded and valued at the close of the session before")
+    visit arena_result_path("week", "2026-11-29")
     expect(page).to have_no_text("the session before")
   end
 

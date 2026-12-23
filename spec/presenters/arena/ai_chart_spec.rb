@@ -27,6 +27,18 @@ RSpec.describe Arena::AiChart do
     end
   end
 
+  it "follows the S&P 500 over the closes that early runs traded at" do
+    friday = Date.new(2026, 11, 20)
+    record("claude_opus", "Claude Opus (Week)", from: friday, values: [100_000] * 5)
+    record("random_monkey", "Random Monkey (Week)", from: friday, values: [100_000] * 5)
+    spy = create(:etf, symbol: "SPY")
+    { -1 => 100, 0 => 200, 4 => 110 }.each { |day, close| create(:stock_value, asset: spy, date: friday + day, base_price: close) }
+
+    index = described_class.build(horizon: "week", on: friday + 4).data[:datasets].last
+
+    expect(index[:data].values_at(0, -1)).to eq([0.0, 0.1])
+  end
+
   it "waits for a day no agent missed before drawing" do
     record("claude_opus", "Claude Opus (Week)", from: today - 5, values: [100_000] * 6)
     record("random_monkey", "Random Monkey (Week)", from: today - 8, values: [100_000] * 9)
