@@ -138,6 +138,7 @@ RSpec.describe Sitemaps::DocumentService do
 
       expect(lastmod("#{site}/fr/markets/2025")).to eq("2025-12-31")
       expect(xml).to include("<loc>#{site}/markets/2025/01</loc>", "<loc>#{site}/fr/markets/2025/12</loc>")
+      expect(lastmod("#{site}/markets/2025/01")).to be_nil
       expect(xml).not_to include("/markets/2024", "/markets/2026")
     end
 

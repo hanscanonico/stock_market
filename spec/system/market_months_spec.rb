@@ -68,9 +68,9 @@ RSpec.describe "How markets did in a month" do
   end
 
   it "has no page for other months", :aggregate_failures do
-    seed_asset_values(Asset.find_by_symbol("^SP500TR"), [Date.new(2018, 11, 30), Date.new(2018, 12, 31)]) { { close: 50.0 } }
+    seed_asset_values(Asset.find_by_symbol("^SP500TR"), [Date.new(2018, 11, 30), Date.new(2018, 12, 31), Date.new(2019, 1, 31)]) { { close: 50.0 } }
 
-    %w[2018/12 2027/01 2026/13 2026/1 2020/03].each do |month|
+    %w[2018/12 2027/01 2026/13 2019/1 2020/03].each do |month|
       visit "/markets/#{month}"
 
       expect(page).to have_http_status(:not_found), month

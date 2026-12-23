@@ -76,7 +76,7 @@ RSpec.describe Markets::PeriodService do
   end
 
   it "measures a month from the last close of the month before to its own" do
-    seed(:index, "^GSPC", "2026-10-29" => 90.0, "2026-10-30" => 100.0, "2026-11-16" => 120.0, "2026-11-30" => 96.9, "2026-12-01" => 99.0)
+    seed(:index, "^GSPC", "2026-10-29" => 90.0, "2026-10-30" => 100.0, "2026-11-01" => 80.0, "2026-11-16" => 120.0, "2026-11-30" => 96.9, "2026-12-01" => 99.0)
 
     expect(described_class.call(dates: Date.new(2026, 11).all_month).sole)
       .to have_attributes(dates: { first: Date.new(2026, 10, 30), last: Date.new(2026, 11, 30) },
@@ -89,6 +89,14 @@ RSpec.describe Markets::PeriodService do
     change = ->(dates) { described_class.call(dates: dates).sole.rows.sole.change.round(1) }
 
     expect([Date.new(2026, 10), Date.new(2026, 11), Date.new(2026, 10)].map { |month| change.call(month.all_month) }).to eq([10.0, -10.0, 10.0])
+  end
+
+  it "keeps the figures of January apart from those of its year", :aggregate_failures do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    seed(:index, "^GSPC", "2024-12-31" => 100.0, "2025-01-31" => 104.0, "2025-12-31" => 120.0).update!(last_synced_at: 1.hour.ago)
+
+    expect(described_class.call(dates: Date.new(2025).all_month).sole.rows.sole.close).to eq(104.0)
+    expect(described_class.call(dates: Date.new(2025).all_year).sole.rows.sole.close).to eq(120.0)
   end
 
   describe ".months" do
