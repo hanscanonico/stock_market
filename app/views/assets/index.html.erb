@@ -36,7 +36,7 @@
                turbo_frame: @list_frame %>
 
     <% if @assets.any? %>
-      <div class="assets-table-container instrument-list">
+      <%= tag.div(class: "assets-table-container instrument-list", **live_list_attributes(@list)) do %>
         <table class="assets-table">
           <%= render "assets/asset_table_header",
                      order: @list_order,
@@ -44,12 +44,12 @@
                      unsorted_path: instruments_path(search: @search_query, category: @selected_category),
                      sort_path: instruments_path(search: @search_query, category: @selected_category, sort: @list_order.next_sort) %>
           <tbody>
-            <%= render partial: "asset_row", collection: @assets, as: :asset %>
+            <%= render partial: "asset_row", collection: @list.prices, as: :live %>
           </tbody>
         </table>
-      </div>
+      <% end %>
       <p class="assets-table-note">
-        <%= t("assets.index.price_note") %>
+        <%= list_price_note(@list) %>
         <%= t("assets.index.sort.note") if @list_order.sort %>
       </p>
     <% else %>

@@ -9,16 +9,16 @@
   </div>
 
   <% if @watchlist_items.any? %>
-    <div class="assets-table-container instrument-list">
+    <%= tag.div(class: "assets-table-container instrument-list", **live_list_attributes(@list)) do %>
       <table class="assets-table">
         <%= render "assets/asset_table_header" %>
         <tbody>
-          <% @watchlist_items.each do |item| %>
-            <%= render "assets/asset_row", asset: item.asset, item_id: item.id %>
+          <% @watchlist_items.zip(@list.prices) do |item, live| %>
+            <%= render "assets/asset_row", live: live, item_id: item.id %>
           <% end %>
         </tbody>
       </table>
-    </div>
+    <% end %>
   <% else %>
     <%= render "watchlists/empty" %>
   <% end %>

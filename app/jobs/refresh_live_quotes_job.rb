@@ -13,7 +13,7 @@ class RefreshLiveQuotesJob < ApplicationJob
     return if enqueued_at && enqueued_at < EXPIRES_AFTER.ago
 
     symbols.each_slice(PriceSources::YahooQuotesService::MAX_SYMBOLS) do |slice|
-      break if LiveQuotes::Board.paused? || !LiveQuotes::Board.request_allowed?
+      break if LiveQuotes::Board.paused? || !LiveQuotes::Board.request_allowed?(list: symbols.many?)
 
       LiveQuotes::Board.write(PriceSources::YahooQuotesService.call(symbols: slice), asked: slice)
     end

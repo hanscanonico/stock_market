@@ -1,0 +1,33 @@
+# frozen_string_literal: true
+
+module LiveQuotes
+  # The newest prices of several assets, read and asked for together. Those after MOST keep their daily close.
+  class PriceList
+    MOST = 40
+    # Seconds. A list costs the source up to two requests.
+    WHILE_TRADING = 30
+
+    attr_reader :prices, :symbols
+
+    def initialize(assets, live: true)
+      @symbols = live ? assets.first(MOST).map(&:symbol) : []
+      quotes = Board.read(symbols)
+      @prices = assets.map { |asset| InstrumentPrice.new(asset: asset, quote: quotes[asset.symbol]) }
+    end
+
+    delegate :any?, to: :prices
+
+    def stale_symbols = followed.select(&:stale?).map { |price| price.asset.symbol }
+
+    def next_update
+      return InstrumentPrice::WHEN_AWAITED if Board.awaited?(*symbols)
+
+      followed.map(&:pace).min&.clamp(fastest..)
+    end
+
+    private
+
+    def fastest = WHILE_TRADING
+    def followed = prices.first(symbols.size)
+  end
+end

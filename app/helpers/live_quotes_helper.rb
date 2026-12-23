@@ -9,6 +9,17 @@ module LiveQuotesHelper
                       action: "visibilitychange@document->live-quotes#resume" } }
   end
 
+  def live_list_attributes(list)
+    return {} if list.symbols.empty?
+
+    live_quotes_attributes("live_list", live_prices_path(symbols: list.symbols.join(",")))
+  end
+
+  def list_price_note(list)
+    followed = LiveQuotes::Board.enabled? && list.symbols.any?
+    followed ? t("live_quotes.list_note") : t("assets.index.price_note")
+  end
+
   # In the width of a third of a phone.
   def market_status(live)
     return t("live_quotes.status.#{live.status}") if live.moving?

@@ -15,6 +15,7 @@ en:
       btcusd: "Bitcoin"
       gcf: "Gold"
       eurusdx: "EUR/USD"
+    list_note: "Prices follow the markets while they are open. The others are daily closes, with their date."
     clock: "%-I:%M %p"
     time: "%{date}, %{time} %{place}"
     place: "in %{city}"
