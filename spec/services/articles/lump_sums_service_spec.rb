@@ -30,6 +30,12 @@ RSpec.describe Articles::LumpSumsService do
     expect(result.median_lead).to eq(0)
   end
 
+  it "counts a flat index as a tie, whatever the rounding of its price" do
+    seed([2.75] * 13)
+
+    expect(result.overall.to_h).to eq(ahead: 0, total: 1)
+  end
+
   it "starts in the first month whose first ten days have a close", :aggregate_failures do
     seed([100] * 13, from: Date.new(2019, 2, 1))
     seed_asset_values(index, [Date.new(2019, 1, 11)]) { |_date, _i| { close: 100 } }
