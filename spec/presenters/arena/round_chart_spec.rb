@@ -34,14 +34,27 @@ RSpec.describe Arena::RoundChart do
   it "draws a Claude agent that won once, in its own colour" do
     settle("Claude Opus", "claude_opus", rank: 1, values: every_day(103_000))
 
-    expect(lines.transform_values { |line| line[:borderColor] }).to eq("Claude Opus" => Arena::LineChart.color_for("claude_opus"))
+    expect(chart.data[:datasets].pluck(:label, :borderColor)).to eq([["Claude Opus", Arena::LineChart.color_for("claude_opus")]])
   end
 
-  it "leaves out an agent that joined late" do
+  it "leaves out an agent that joined late", :aggregate_failures do
     settle("Dog Catcher", "dog_of_week", rank: 1, values: every_day(110_000))
     settle("Claude Opus", "claude_opus", rank: 2, starts: first_day + 2, values: every_day(103_000).except(0, 1))
 
     expect(lines.keys).to eq(["Dog Catcher"])
+    expect(chart).not_to be_claude
+  end
+
+  context "with a round from before the runs carried the right date" do
+    let(:first_day) { Date.new(2026, 11, 9) }
+
+    it "follows the S&P 500 from the first day, over the closes that the round traded at" do
+      settle("Dog Catcher", "dog_of_week", rank: 1, values: every_day(110_000).except(0))
+      spy = create(:etf, symbol: "SPY")
+      { -1 => 500, 0 => 100, 6 => 510, 7 => 900 }.each { |day, close| create(:stock_value, asset: spy, date: first_day + day, base_price: close) }
+
+      expect(lines["S&P 500 (SPY)"][:data].values_at(0, -1)).to eq([0.0, 0.02])
+    end
   end
 
   it "keeps the place of the days without a turn", :aggregate_failures do

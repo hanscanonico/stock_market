@@ -39,7 +39,7 @@ RSpec.describe "Alpha Arena — finished rounds" do
 
     visit "/alpha-arena/results/week/2026-12-20"
 
-    expect(page).to have_css(".arena-panel", text: "How the round went")
+    expect(page).to have_css(".arena-panel", text: /How the round went.*for the winner and the agent that picks at random/m)
     expect(page).to have_css(".arena-chart canvas[aria-label='How the round went'][style*='height']")
   end
 
