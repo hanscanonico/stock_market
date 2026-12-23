@@ -6,6 +6,7 @@ module LargestEtfs
 
     def label(row) = "#{row.name} (#{row.symbol})"
     def months = @months ||= PeriodPage.months
+    def quarters = @quarters ||= PeriodPage.quarters
     def years = @years ||= PeriodPage.years
     def benchmark = benchmark_row&.returns&.fetch(period)
 

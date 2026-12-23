@@ -6,7 +6,7 @@ fr:
       description: "Les 40 actions du CAC 40 classées par performance depuis le début de %{year}, sur 1 an, 5 ans et 10 ans, dividendes compris. Mis à jour chaque jour de bourse."
     llms_txt:
       title: "Performances des actions du CAC 40"
-      description: "Les 40 actions du CAC 40 et leur performance depuis le début de l'année, sur 1 an, 5 ans et 10 ans, dividendes compris, et pour chaque mois et chaque année depuis 2025."
+      description: "Les 40 actions du CAC 40 et leur performance depuis le début de l'année, sur 1 an, 5 ans et 10 ans, dividendes compris, et pour chaque mois, chaque trimestre et chaque année depuis 2025."
     title: "Les actions du CAC 40 en %{year}, et sur 1, 5 et 10 ans"
     risen:
       one: "%{count} action sur %{total} a monté"

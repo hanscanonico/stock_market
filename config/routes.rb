@@ -78,10 +78,14 @@ Rails.application.routes.draw do
     resources :cac40_years, path: "cac-40-stocks", only: :show, param: :year, constraints: { year: /\d{4}/ }
     resources :cac40_months, path: "cac-40-stocks/:year", only: :show, param: :month,
                              constraints: { year: /\d{4}/, month: /0[1-9]|1[0-2]/ }
+    resources :cac40_quarters, path: "cac-40-stocks/:year", only: :show, param: :quarter,
+                               constraints: { year: /\d{4}/, quarter: /q[1-4]/ }
     resources :largest_etfs, path: "largest-etfs", only: :index
     resources :largest_etf_years, path: "largest-etfs", only: :show, param: :year, constraints: { year: /\d{4}/ }
     resources :largest_etf_months, path: "largest-etfs/:year", only: :show, param: :month,
                                    constraints: { year: /\d{4}/, month: /0[1-9]|1[0-2]/ }
+    resources :largest_etf_quarters, path: "largest-etfs/:year", only: :show, param: :quarter,
+                                     constraints: { year: /\d{4}/, quarter: /q[1-4]/ }
     resources :statistics, path: "index-statistics", only: :index
     resources :holding_periods, path: "holding-periods", only: :index
     resources :monthly_plans, path: "monthly-investing-results", only: :index

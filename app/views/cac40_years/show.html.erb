@@ -2,4 +2,4 @@
            description: t("cac40_periods.seo.description", period: @page.year),
            canonical: cac40_year_path(@page.year)) %>
 
-<%= render "cac40_stocks/period", page: @page, period: @page.year, column: @page.year, month: nil, years: @page.years - [@page.year] %>
+<%= render "cac40_stocks/period", page: @page, title: t("cac40_periods.title", period: @page.year), column: @page.year, month: nil, quarter: nil, years: @page.years - [@page.year] %>

@@ -6,7 +6,7 @@ en:
       description: "The 100 largest US ETFs ranked by return since the start of %{year} and over 1, 5 and 10 years, dividends included, and how many beat the S&P 500."
     llms_txt:
       title: "Returns of the 100 largest US ETFs"
-      description: "The 100 largest US ETFs, their return since the start of the year and over 1, 5 and 10 years, dividends included, how many beat the S&P 500, and the same for each month and year since 2025."
+      description: "The 100 largest US ETFs, their return since the start of the year and over 1, 5 and 10 years, dividends included, how many beat the S&P 500, and the same for each month, quarter and year since 2025."
     title: "The 100 largest US ETFs in %{year}, and over 1, 5 and 10 years"
     ahead:
       one: "%{count} of %{total} funds has beaten the S&P 500"

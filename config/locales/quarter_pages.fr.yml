@@ -14,3 +14,11 @@ fr:
       seo_description: "Les actions américaines qui ont le plus monté et le plus baissé au %{quarter}, dividendes compris, et la comparaison avec le S&P 500."
       title: "Meilleures et pires performances des actions américaines au %{quarter}"
       link: "Meilleures et pires performances au %{quarter}"
+    cac40:
+      seo_title: "Palmarès du CAC 40 au %{quarter} : meilleures et pires actions"
+      seo_description: "Les 40 actions du CAC 40 classées par performance au %{quarter}, dividendes compris, la comparaison avec l'indice et l'évolution de chacune depuis."
+      title: "Les actions du CAC 40 au %{quarter}"
+    largest_etfs:
+      seo_title: "Meilleurs et pires ETF au %{quarter} : les 100 plus grands"
+      seo_description: "Les 100 plus grands ETF américains classés par performance au %{quarter}, dividendes compris, combien ont battu le S&P 500, et leur évolution depuis."
+      title: "Les 100 plus grands ETF américains au %{quarter}"

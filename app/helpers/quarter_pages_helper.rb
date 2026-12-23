@@ -5,6 +5,8 @@ module QuarterPagesHelper
   def quarter_and_year(quarter) = t("quarters.name", number: quarter.quarter, year: quarter.year)
   def market_quarter_address(quarter) = market_quarter_path(quarter.year, quarter_param(quarter))
   def performer_quarter_address(quarter) = performer_quarter_path(quarter.year, quarter_param(quarter))
+  def cac40_quarter_address(quarter) = cac40_quarter_path(quarter.year, quarter_param(quarter))
+  def largest_etf_quarter_address(quarter) = largest_etf_quarter_path(quarter.year, quarter_param(quarter))
 
   private
 

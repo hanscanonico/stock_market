@@ -6,7 +6,7 @@ en:
       description: "The 40 stocks of France's CAC 40 ranked by return since the start of %{year} and over 1, 5 and 10 years, dividends included. Updated every trading day."
     llms_txt:
       title: "Returns of the CAC 40 stocks"
-      description: "The 40 stocks of France's CAC 40 and their return since the start of the year and over 1, 5 and 10 years, dividends included, and in each month and year since 2025."
+      description: "The 40 stocks of France's CAC 40 and their return since the start of the year and over 1, 5 and 10 years, dividends included, and in each month, quarter and year since 2025."
     title: "CAC 40 stocks in %{year}, and over 1, 5 and 10 years"
     risen:
       one: "%{count} of %{total} stocks has risen"

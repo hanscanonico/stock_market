@@ -98,18 +98,18 @@ RSpec.describe Sitemaps::DocumentService do
     expect(xml).not_to include("/2026/q4", "/best-performing-stocks/2024/q4")
   end
 
-  it "lists each finished year and month of the CAC 40 stocks", :aggregate_failures do
+  it "lists each finished year, quarter and month of the CAC 40 stocks", :aggregate_failures do
     create(:stock, symbol: "OR.PA", currency: "EUR", current_price_date: Date.new(2026, 12, 22))
 
-    expect(xml).to include("<loc>#{site}/cac-40-stocks/2025</loc>", "<loc>#{site}/cac-40-stocks/2025/01</loc>", "<loc>#{site}/fr/cac-40-stocks/2026/11</loc>")
-    expect(xml).not_to include("/cac-40-stocks/2026<", "/cac-40-stocks/2026/12", "/cac-40-stocks/2024")
+    expect(xml).to include("<loc>#{site}/cac-40-stocks/2025</loc>", "<loc>#{site}/fr/cac-40-stocks/2026/q3</loc>", "<loc>#{site}/cac-40-stocks/2025/01</loc>", "<loc>#{site}/fr/cac-40-stocks/2026/11</loc>")
+    expect(xml).not_to include("/cac-40-stocks/2026<", "/cac-40-stocks/2026/12", "/cac-40-stocks/2026/q4", "/cac-40-stocks/2024")
   end
 
-  it "lists each finished year and month of the largest funds", :aggregate_failures do
+  it "lists each finished year, quarter and month of the largest funds", :aggregate_failures do
     create(:etf, symbol: "VOO", current_price_date: Date.new(2026, 12, 22))
 
-    expect(xml).to include("<loc>#{site}/largest-etfs/2025</loc>", "<loc>#{site}/largest-etfs/2025/01</loc>", "<loc>#{site}/fr/largest-etfs/2026/11</loc>")
-    expect(xml).not_to include("/largest-etfs/2026<", "/largest-etfs/2026/12", "/largest-etfs/2024")
+    expect(xml).to include("<loc>#{site}/largest-etfs/2025</loc>", "<loc>#{site}/fr/largest-etfs/2026/q3</loc>", "<loc>#{site}/largest-etfs/2025/01</loc>", "<loc>#{site}/fr/largest-etfs/2026/11</loc>")
+    expect(xml).not_to include("/largest-etfs/2026<", "/largest-etfs/2026/12", "/largest-etfs/2026/q4", "/largest-etfs/2024")
   end
 
   it "lists the articles index in both languages" do

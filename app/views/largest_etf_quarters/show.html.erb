@@ -1,0 +1,5 @@
+<% set_seo(title: t("quarter_pages.largest_etfs.seo_title", quarter: quarter_in_words(@page.first_day)),
+           description: t("quarter_pages.largest_etfs.seo_description", quarter: quarter_in_words(@page.first_day)),
+           canonical: largest_etf_quarter_address(@page.first_day)) %>
+
+<%= render "largest_etfs/period", page: @page, title: t("quarter_pages.largest_etfs.title", quarter: quarter_in_words(@page.first_day)), column: quarter_and_year(@page.first_day), month: nil, quarter: @page.first_day, years: @page.years %>
