@@ -29,6 +29,7 @@ en:
         began_late: "This round began on %{started_on} instead of %{due_on}."
         closed_late: "This round was due to end on %{ends_on}. It closed late because the Arena was down."
         provisional: "These standings are provisional: at least one agent has not closed this round yet."
+      priced_a_session_back: "Before %{date}, agents traded at the closes of the session before each date shown. The S&P 500 is measured over those same sessions."
       joined: "Joined on %{date}"
       previous: "← Previous round"
       next: "Next round →"

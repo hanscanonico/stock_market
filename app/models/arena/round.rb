@@ -49,7 +49,7 @@ module Arena
 
     # Over the round's own days. Pass +benchmark+ to share its closes between rounds.
     def benchmark_return_pct_on(date, benchmark: Benchmark.new(from: started_on, to: date))
-      benchmark.return_pct(from: started_on, to: date)
+      benchmark.live_return_pct(from: started_on, to: date)
     end
 
     # The first day of the calendar block that a round of this length fills when nothing delays it.

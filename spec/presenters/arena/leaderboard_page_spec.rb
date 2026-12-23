@@ -122,7 +122,7 @@ RSpec.describe Arena::LeaderboardPage do
   end
 
   describe "#standings" do
-    let(:today) { Date.new(2026, 11, 20) }
+    let(:today) { Date.new(2026, 12, 11) }
 
     def open_round(name, value:, started_on: today - 4)
       round = create(:arena_round, agent: create(:arena_agent, horizon: "week", name: name), started_on: started_on)

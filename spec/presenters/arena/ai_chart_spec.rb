@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe Arena::AiChart do
-  let(:today) { Date.new(2026, 11, 20) }
+  let(:today) { Date.new(2026, 12, 11) }
 
   def record(strategy_key, name, from:, values:)
     agent = create(:arena_agent, strategy_key: strategy_key, name: name)
