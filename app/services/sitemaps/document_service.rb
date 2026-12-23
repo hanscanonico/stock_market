@@ -162,11 +162,11 @@ module Sitemaps
     end
 
     def add_arena_stop_loss(builder)
-      tested_through = Arena::StopLossResult.maximum(:data_through)
-      return if tested_through.nil?
+      page = Arena::StopLossPage.build
+      return if page.nil?
 
       add_localized_urls(builder, "/alpha-arena/stop-loss", priority: "0.7", changefreq: "weekly",
-                                                            lastmod: tested_through)
+                                                            lastmod: page.data_through)
     end
 
     def add_articles(builder)

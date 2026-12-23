@@ -20,12 +20,12 @@
   </header>
 
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.stop_loss.levels.heading") %></h2>
-  <div class="assets-table-container">
+  <div class="assets-table-container" role="region" tabindex="0" aria-label="<%= t("arena.stop_loss.levels.heading") %>">
     <table class="assets-table arena-singles">
       <thead>
         <tr>
           <th scope="col"><%= t("arena.stop_loss.levels.stop") %></th>
-          <% %w[more same less fell_less median].each do |column| %>
+          <% %w[more same less fell_less fell_more median].each do |column| %>
             <th scope="col" class="text-right"><%= t("arena.stop_loss.levels.#{column}") %></th>
           <% end %>
         </tr>
@@ -34,7 +34,7 @@
         <% @page.levels.each do |level| %>
           <tr>
             <th scope="row"><%= t("arena.stop_loss.levels.pct", stop: level.stop_loss) %></th>
-            <% [level.more, level.same, level.less, level.fell_less].each do |count| %>
+            <% [level.more, level.same, level.less, level.fell_less, level.fell_more].each do |count| %>
               <td class="font-mono text-right"><%= count %></td>
             <% end %>
             <td class="font-mono text-right"><%= arena_pct(level.median_change_pct) %></td>
@@ -47,7 +47,7 @@
 
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.stop_loss.grid.heading", stop: shown.stop_loss) %></h2>
   <p class="text-sm text-muted mb-3"><%= t("arena.stop_loss.grid.legend", stake: arena_money(Arena::Backtest::STAKE), stop: shown.stop_loss) %></p>
-  <div class="assets-table-container mb-6">
+  <div class="assets-table-container mb-6" role="region" tabindex="0" aria-label="<%= t("arena.stop_loss.grid.heading", stop: shown.stop_loss) %>">
     <table class="assets-table arena-singles">
       <thead>
         <tr>
@@ -83,14 +83,14 @@
 
   <div class="arena-notes mb-6">
     <h2 class="text-lg font-semibold mb-3"><%= t("arena.stop_loss.why.heading") %></h2>
-    <% %w[exits rebound protects].each do |point| %>
+    <% %w[exits rebound out account].each do |point| %>
       <p><%= t("arena.stop_loss.why.#{point}") %></p>
     <% end %>
 
     <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.stop_loss.method.heading") %></h2>
     <ul class="arena-rulebook">
       <% %w[same close wait limits].each do |point| %>
-        <li><%= t("arena.stop_loss.method.#{point}") %></li>
+        <li><%= t("arena.stop_loss.method.#{point}", stake: arena_money(Arena::Backtest::STAKE)) %></li>
       <% end %>
     </ul>
   </div>

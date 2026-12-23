@@ -24,7 +24,8 @@ module Arena
     private
 
     def measure(stop_loss, window)
-      run = ReplayService.call(agent: agent(stop_loss), starts_on: window.starts_on, ends_on: window.data_through)
+      run = ReplayService.call(agent: agent(stop_loss), starts_on: window.starts_on, ends_on: window.data_through,
+                               late_starts: false)
       equity = run.equity
       { **@example.key, stop_loss: stop_loss, starts_on: window.starts_on, data_through: run.data_through,
                         final_value: equity.last.last.round(2), max_drawdown_pct: EquityCurve.max_drawdown_pct(equity),

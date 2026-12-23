@@ -4,12 +4,19 @@ module Arena
   # Every stored test with a stop-loss next to the same test without one.
   class StopLossPage
     SHOWN = 10 # the stop-loss the headline and the grid are about, in percent
+    ENOUGH = 0.75 # of today's tests: the first run takes minutes, and its first results prove nothing
+    MAX_LAG = 14.days # behind the newest test, or the totals would mix different periods
 
     Pair = Data.define(:stopped, :plain) do
       def change = stopped.became - plain.became
       def changed? = !change.zero?
       def change_pct = change * 100.0 / plain.became
-      def fell_less? = stopped.max_drawdown_pct.round(1) > plain.max_drawdown_pct.round(1)
+      def fell_less? = drop_change.positive?
+      def fell_more? = drop_change.negative?
+
+      private
+
+      def drop_change = stopped.max_drawdown_pct.round(1) - plain.max_drawdown_pct.round(1)
     end
 
     Level = Data.define(:stop_loss, :pairs) do
@@ -18,6 +25,7 @@ module Arena
       def less = pairs.count { |pair| pair.change.negative? }
       def same = pairs.count { |pair| !pair.changed? }
       def fell_less = pairs.count(&:fell_less?)
+      def fell_more = pairs.count(&:fell_more?)
 
       # Over the tests it changed; nil without any.
       def median_change_pct
@@ -29,12 +37,14 @@ module Arena
       end
     end
 
-    # Nil until a first test is stored.
+    # Nil until enough tests are stored.
     def self.build
-      tests = StopLossResult.all.group_by { |result| [result.example_key, result.example_symbol] }
-      complete = tests.transform_values { |results| results.index_by(&:stop_loss) }
-                      .select { |_, results| [nil, *StopLossResult::LEVELS].all? { |level| results.key?(level) } }
-      new(tests: complete) if complete.any?
+      newest = StopLossResult.maximum(:data_through)
+      return if newest.nil?
+
+      expected = StopLossResult.examples.map { |example| example.key.values }
+      tests = StopLossResult.where(data_through: (newest - MAX_LAG)..).complete_tests.slice(*expected)
+      new(tests: tests) if tests.size >= expected.size * ENOUGH
     end
 
     def initialize(tests:)

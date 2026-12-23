@@ -9,19 +9,20 @@ module Arena
     LATE_BY = [5, 10, 15, 20].freeze # days with prices
     LATE_STARTS_FROM = 250 # a shorter window would lose too much of itself to a late start
 
-    def initialize(agent:, starts_on:, ends_on:)
+    def initialize(agent:, starts_on:, ends_on:, late_starts: true)
       if StrategyRegistry.claude_keys.include?(agent.strategy_key)
         raise ArgumentError, "#{agent.strategy_key} decides through the API and cannot be replayed (ADR 0005)"
       end
 
       @agent = agent
+      @late_starts = late_starts
       @market = Replay::Market.new(agent: agent, starts_on: starts_on, ends_on: ends_on)
     end
 
     def call
       walk = new_walk
       even_split = Replay::EvenSplit.new(market: @market, agent: @agent)
-      late_walks = late_days.index_with { new_walk }
+      late_walks = (@late_starts ? late_days : []).index_with { new_walk }
       days.each do |day|
         walk.visit(day)
         even_split.visit(day)

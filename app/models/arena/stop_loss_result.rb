@@ -14,6 +14,13 @@ module Arena
       examples.reject { |example| renewed.include?(example.key.values) }
     end
 
+    # { [key, symbol] => { stop_loss => result } }, for the tests that have all their results.
+    def self.complete_tests
+      all.group_by { |result| [result.example_key, result.example_symbol] }
+         .transform_values { |results| results.index_by(&:stop_loss) }
+         .select { |_, results| [nil, *LEVELS].all? { |level| results.key?(level) } }
+    end
+
     # Compared to the dollar, as shown.
     def became = final_value.round
   end

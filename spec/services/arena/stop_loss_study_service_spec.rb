@@ -29,10 +29,12 @@ RSpec.describe Arena::StopLossStudyService do
     expect(results[nil].max_drawdown_pct).to be_between(-13, -10)
   end
 
-  it "replaces the last results" do
+  it "replaces its own last results and no others" do
+    other = create(:arena_stop_loss_result, example_symbol: "QQQ")
     2.times { described_class.call(example: example) }
 
-    expect(Arena::StopLossResult.count).to eq(4)
+    expect(Arena::StopLossResult.where(example.key).count).to eq(4)
+    expect(Arena::StopLossResult.exists?(other.id)).to be(true)
   end
 
   it "waits for the example to have a result" do

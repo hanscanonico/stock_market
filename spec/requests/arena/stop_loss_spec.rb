@@ -16,8 +16,10 @@ RSpec.describe "Arena stop-loss tests" do
   end
 
   before do
+    tests = [%w[golden_cross SPY], %w[golden_cross AAPL], %w[breakout SPY], %w[breakout AAPL]]
+    allow(Arena::StopLossResult).to receive(:examples).and_return(tests.map { |test| Arena::Example.find(*test) })
     store("golden_cross", "SPY", without: 200_000, with: [[150_000, -20], [160_000, -25], 200_000])
-    store("golden_cross", "AAPL", without: 100_000, with: [90_000, 130_000, 100_000.4])
+    store("golden_cross", "AAPL", without: 100_000, with: [90_000, [130_000, -35], 100_000.4])
     store("breakout", "SPY", without: 100_000, with: [100_000, 60_000, 100_000])
   end
 
@@ -26,9 +28,10 @@ RSpec.describe "Arena stop-loss tests" do
 
     expect(response.parsed_body.at_css(".arena-lead").text.squish)
       .to eq("In 3 backtests, a 10% stop-loss left more money in 1, changed nothing in 0 and left less in 2.")
-    expect(table_rows(0)).to eq([["5%", "0", "1", "2", "1", "-17.50%"],
-                                 ["10%", "1", "0", "2", "1", "-20.00%"],
-                                 ["20%", "0", "3", "0", "0", "—"]])
+    expect(response.parsed_body.at_css(".arena-lead + p").text).to include("from Dec 21, 2016 to Dec 21, 2026")
+    expect(table_rows(0)).to eq([["5%", "0", "1", "2", "1", "0", "-17.50%"],
+                                 ["10%", "1", "0", "2", "1", "1", "-20.00%"],
+                                 ["20%", "0", "3", "0", "0", "0", "—"]])
     expect(response.body).not_to include('content="noindex')
   end
 
@@ -37,6 +40,18 @@ RSpec.describe "Arena stop-loss tests" do
 
     expect(table_rows(1)).to eq([["Golden cross", "$160,000 vs $200,000", "$130,000 vs $100,000"],
                                  ["Breakout", "$60,000 vs $100,000", "—"]])
+    expect(response.parsed_body.css("table td .text-success").map(&:text)).to eq(["$130,000"])
+    expect(response.parsed_body.css("table td .text-error").map(&:text)).to eq(["$160,000", "$60,000"])
+  end
+
+  it "leaves out tests of a removed strategy or asset, and those too old to compare", :aggregate_failures do
+    store("golden_cross", "TSLA", without: 100_000, with: [1, 1, 1])
+    get arena_stop_loss_path
+    expect(response.body).to include("In 3 backtests")
+
+    Arena::StopLossResult.where(example_key: "breakout").update_all(data_through: Date.new(2026, 12, 1))
+    get arena_stop_loss_path
+    expect(response).to redirect_to(arena_examples_path)
   end
 
   it "leads to a form filled with a stop-loss" do
@@ -55,13 +70,13 @@ RSpec.describe "Arena stop-loss tests" do
     expect(response.parsed_body.css("a[href='/fr/alpha-arena/stop-loss']")).to be_present
   end
 
-  it "leaves out a test without all its results, and sends to the tests until one is complete" do
-    Arena::StopLossResult.where(stop_loss: 20).where.not(example_symbol: "AAPL").delete_all
-    get arena_stop_loss_path
-    expect(response.body).to include("In 1 backtests")
-
-    Arena::StopLossResult.where(stop_loss: 20).delete_all
+  it "waits for most of the tests, and is linked and listed only then", :aggregate_failures do
+    Arena::StopLossResult.where(stop_loss: 20, example_symbol: "AAPL").delete_all
     get arena_stop_loss_path
     expect(response).to redirect_to(arena_examples_path)
+
+    get arena_examples_path
+    expect(response.parsed_body.css("a[href='#{arena_stop_loss_path}']")).to be_empty
+    expect(Sitemaps::DocumentService.call(fresh: true)).not_to include("alpha-arena/stop-loss")
   end
 end

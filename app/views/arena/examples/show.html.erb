@@ -39,7 +39,7 @@
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.examples.more") %></h2>
   <ul class="arena-rulebook">
     <li><%= t("arena.examples.guide") %> <%= link_to @page.guide.headline, article_path(@page.guide.slug) %></li>
-    <li><%= link_to t("arena.stop_loss.see"), arena_stop_loss_path %></li>
+    <% if @page.stop_loss_tests? %><li><%= link_to t("arena.stop_loss.see"), arena_stop_loss_path %></li><% end %>
     <% @page.others.each do |other| %>
       <li><%= link_to t("arena.examples.title", name: other.name), arena_example_path(**other.path_params) %></li>
     <% end %>
