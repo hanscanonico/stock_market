@@ -7,6 +7,7 @@ en:
       scope: "Each number was moved down and up by 10% and 20%, on %{assets} assets, from %{from} to %{to}."
       see: "Are the usual indicator settings the best ones? See what other numbers did"
       step: "%{sign}%{percent}%"
+      percent: "%{value}%"
       indicators:
         sma: "Moving average (SMA)"
         ema: "Exponential moving average (EMA)"
@@ -15,6 +16,9 @@ en:
         period: "%{indicator}, %{value} days"
         buy_level: "%{indicator}, buy level %{value}"
         sell_level: "%{indicator}, sell level %{value}"
+        stop_loss: "Stop-loss, %{value}"
+        take_profit: "Profit target, %{value}"
+        trailing_stop: "Trailing stop, %{value}"
       table:
         heading: "What changing each number did"
         legend: "Median change in the final amount over the %{assets} assets. Under each change, the number it was tested with."

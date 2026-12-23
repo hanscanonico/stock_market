@@ -3,9 +3,17 @@
 module ArenaSettingsHelper
   # A rule's number in words, such as "RSI, 14 days".
   def arena_setting_name(setting)
+    value = arena_setting_number(setting, setting.value)
+    return t("arena.indicator_settings.numbers.#{setting.field}", value: value) if setting.limit?
+
     indicator = t("arena.indicator_settings.indicators.#{setting.indicator}",
                   default: IndicatorConfig::REGISTRY.fetch(setting.indicator.to_sym).abbr)
-    t("arena.indicator_settings.numbers.#{setting.field}", indicator: indicator, value: setting.value)
+    t("arena.indicator_settings.numbers.#{setting.field}", indicator: indicator, value: value)
+  end
+
+  def arena_setting_number(setting, value)
+    number = number_with_precision(value, precision: 10, strip_insignificant_zeros: true)
+    setting.limit? ? t("arena.indicator_settings.percent", value: number) : number
   end
 
   def arena_setting_step(step)
@@ -20,6 +28,11 @@ module ArenaSettingsHelper
   def arena_setting_test_line(test)
     dates = { from: arena_date(test.usual.starts_on), to: arena_date(test.usual.data_through) }
     [t("arena.indicator_settings.example.line", **dates, **arena_setting_amounts(test)),
+     t("arena.indicator_settings.example.better", count: test.better, total: test.total)].join(" ")
+  end
+
+  def arena_settings_check_line(test)
+    [t("arena.settings_check.line", stake: arena_money(Arena::Backtest::STAKE), **arena_setting_amounts(test)),
      t("arena.indicator_settings.example.better", count: test.better, total: test.total)].join(" ")
   end
 

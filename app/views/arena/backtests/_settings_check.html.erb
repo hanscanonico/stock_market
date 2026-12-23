@@ -1,0 +1,35 @@
+<%# locals: (panel:) %>
+<section class="arena-panel" id="numbers">
+  <h2 class="arena-panel-title"><%= t("arena.indicator_settings.example.heading") %></h2>
+  <% case panel.state %>
+  <% when :done %>
+    <p><%= arena_settings_check_line(panel.test) %></p>
+    <%= render "arena/settings_table", test: panel.test, number_label: t("arena.settings_check.number") %>
+    <p class="text-sm text-muted m-0">
+      <%= t("arena.settings_check.note") %>
+      <%= t("arena.settings_check.dash") if panel.test.untried_steps? %>
+    </p>
+  <% when :running %>
+    <div class="flex items-center gap-4" role="status">
+      <span class="spinner"></span>
+      <div>
+        <div class="font-semibold"><%= t("arena.settings_check.running", done: panel.done_count, total: panel.versions_count) %></div>
+        <div class="text-sm text-muted"><%= t("arena.settings_check.running_hint") %></div>
+      </div>
+    </div>
+  <% when :too_long %>
+    <p class="text-muted m-0"><%= t("arena.settings_check.too_long", count: panel.versions_count) %></p>
+  <% else %>
+    <% if panel.interrupted? %>
+      <p class="text-error"><%= t("arena.settings_check.interrupted") %></p>
+    <% end %>
+    <p class="text-muted"><%= t("arena.settings_check.offer", count: panel.versions_count) %></p>
+    <% if panel.allowed? %>
+      <%= button_to t("arena.settings_check.start"), arena_backtest_settings_check_path(panel.token), class: "btn btn-outline btn-sm" %>
+    <% else %>
+      <%= paywall_link_to class: "btn btn-outline btn-sm" do %>
+        <%= t("arena.settings_check.start") %> <span class="badge badge-warning"><%= t("gates.badge_pro") %></span>
+      <% end %>
+    <% end %>
+  <% end %>
+</section>

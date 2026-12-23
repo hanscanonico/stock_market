@@ -2,11 +2,13 @@
 <%= render "arena/backtests/summary", page: page %>
 <%= render "arena/backtests/comparison", comparison: page.comparison if page.comparison %>
 
-<section class="arena-panel">
+<%# Kept through the page's own updates, which would empty the chart. %>
+<%= tag.section class: "arena-panel", id: "equity-#{page.backtest.token}", data: { turbo_permanent: page.live_updates? || nil } do %>
   <h2 class="arena-panel-title"><%= t("arena.backtests.show.equity") %></h2>
   <p class="text-sm text-muted m-0"><%= t("arena.backtests.show.prices_through", date: l(page.data_through, format: :long)) %></p>
   <%= render "arena/line_chart", data: page.chart_data, options: page.chart_options, label: t("arena.backtests.show.equity") %>
-</section>
+<% end %>
 
+<%= render "arena/backtests/settings_check", panel: page.settings_check if page.settings_check %>
 <%= render "arena/backtests/years", page: page %>
 <%= render "arena/backtests/rounds", page: page unless page.continuous? %>

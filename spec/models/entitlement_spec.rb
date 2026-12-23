@@ -178,7 +178,7 @@ RSpec.describe Entitlement do
   end
 
   it "emails trades to pro users, and lets only them publish an agent" do
-    %i[email_arena_trades? publish_arena_agent?].each do |rule|
+    %i[email_arena_trades? publish_arena_agent? check_arena_settings?].each do |rule|
       expect([pro_user, free_user, nil].map { |user| described_class.public_send(rule, user) }).to eq([true, false, false])
     end
   end

@@ -38,10 +38,14 @@
               <span class="arena-horizon-links"><%= link_to row.template.name, arena_example_path(row.template.slug) %></span>
             </th>
             <% Arena::SettingResult::STEPS.each do |step| %>
-              <% change = row.median_change_pct(step) %>
               <td class="font-mono text-right">
-                <span class="<%= arena_return_class(change) %>"><%= arena_pct(change) %></span>
-                <span class="block text-xs text-muted"><%= t("arena.indicator_settings.table.with", value: row.setting.moved(step)) %></span>
+                <% if row.setting.steps.include?(step) %>
+                  <% change = row.median_change_pct(step) %>
+                  <span class="<%= arena_return_class(change) %>"><%= arena_pct(change) %></span>
+                  <span class="block text-xs text-muted">
+                    <%= t("arena.indicator_settings.table.with", value: arena_setting_number(row.setting, row.setting.moved(step))) %>
+                  </span>
+                <% else %>—<% end %>
               </td>
             <% end %>
             <td class="font-mono text-right"><%= t("arena.indicator_settings.table.count", count: row.better, total: row.total) %></td>

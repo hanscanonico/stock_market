@@ -29,6 +29,11 @@ even to look at the form. Nothing brought a user back after their agent was crea
 - **Pro users get an email when an agent trades.** `Arena::TradeEmailsJob` runs after the daily Arena
   job and sends one email per user, with the trades and each agent's standing against the S&P 500.
   No trades, no email. Each agent has its own switch.
+- **Pro users can check the numbers of their own rules.** `Arena::SettingsCheckJob` runs a finished test
+  again with each period, level and exit limit moved by 10 and 20% either way, one number at a time, as the
+  public study of the ready-made strategies does. It works about a minute at a time, so other users' tests
+  go in between, and refuses a test whose versions would take over 30 minutes. A shared result shows the
+  check to everyone.
 - **The stamp moves for everyone.** `arena_agents.trades_emailed_at` advances for free users and for
   switched-off agents too, so upgrading or switching on never sends a backlog. Agents older than the
   feature were stamped by its migration. The plan is checked at

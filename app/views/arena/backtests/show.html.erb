@@ -1,5 +1,6 @@
 <% set_seo(title: t("arena.backtests.show.title", strategy: @page.strategy_label), description: arena_backtest_description(@page), noindex: true) %>
-<%= turbo_stream_from @page.backtest if @page.running? %>
+<% turbo_refreshes_with method: :morph, scroll: :preserve %>
+<%= turbo_stream_from @page.backtest if @page.live_updates? %>
 
 <div class="container mt-6">
   <div class="mb-4">

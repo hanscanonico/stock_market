@@ -39,6 +39,7 @@
         <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.arena", count: @pro_agent_limit) %></li>
         <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.arena_emails") %></li>
         <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.backtests", count: @pro_backtest_limit) %></li>
+        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.arena_check") %></li>
       </ul>
       <%= form_with url: subscription_path, method: :post, data: { turbo: false } do |f| %>
         <%= f.submit t("subscriptions.new.subscribe"), class: "btn btn-primary btn-block" %>

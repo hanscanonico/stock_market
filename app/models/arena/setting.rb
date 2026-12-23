@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module Arena
-  # A number in a rulebook: an indicator's period, or the level it is compared with in a buy or a sell rule.
+  # A number in a rulebook: an indicator's period, the level it is compared with in a buy or a sell rule, or an exit
+  # limit in percent, which has no indicator.
   Setting = Data.define(:indicator, :field, :value) do
     # Where each kind of number stands: in the rules of which sides, then under which key for the indicator's own.
     def self.places
@@ -11,27 +12,61 @@ module Arena
     end
 
     def self.all_in(config)
-      settings = places.flat_map do |field, (sides, numbers)|
+      in_rules = places.flat_map do |field, (sides, numbers)|
         config.values_at(*sides).flatten.compact.product(numbers.to_a).map do |rule, (kind, number)|
-          new(indicator: rule[kind], field: field, value: rule[number])
+          new(indicator: rule[kind], field: field, value: plain(rule[number]))
         end
       end
-      settings.select(&:movable?).uniq
+      limits = Rulebook::LIMITS.keys.map(&:to_s).map { |key| new(indicator: nil, field: key, value: plain(config[key])) }
+      (in_rules + limits).select(&:movable?).uniq
     end
+
+    # Each number with each step it is tested at.
+    def self.versions_in(config)
+      all_in(config).flat_map { |setting| setting.steps.map { |step| [setting, step] } }
+    end
+
+    # 30 and not 30.0.
+    def self.plain(number)
+      number.is_a?(Float) && number == number.to_i ? number.to_i : number
+    end
+
+    def limit? = Rulebook::LIMITS.key?(field.to_sym)
 
     def movable?
-      value.present? && (field != "period" || IndicatorConfig::REGISTRY.fetch(indicator.to_sym).takes_period?)
+      value.present? && value.nonzero? && (field != "period" || indicator_config.takes_period?)
     end
 
-    # +step+ is in percent.
-    def moved(step) = (value * (100 + step) / 100.0).round
+    # An RSI is never above 100: a level moved past the end of the scale would never be reached.
+    def steps = SettingResult::STEPS.select { |step| scale.cover?(moved(step)) }
+
+    # +step+ is in percent. A short period moves by at least one day for 10% and two for 20%.
+    def moved(step)
+      change = value * step / 100.0
+      return value + ((step <=> 0) * change.abs.round.clamp((step.abs / 10)..)) if field == "period"
+
+      number = value + change
+      digits = number.abs >= 10 ? 0 : 2 - Math.log10(number.abs).floor # whole, or three significant digits
+      self.class.plain(number.round(digits))
+    end
 
     def move_in(config, step)
+      return config.merge(field => moved(step)) if limit?
+
       sides, numbers = self.class.places.fetch(field)
       config.merge(sides.index_with { |side| Array(config[side]).map { |rule| move_in_rule(rule, numbers, step) } })
     end
 
     private
+
+    def indicator_config = IndicatorConfig::REGISTRY.fetch(indicator.to_sym)
+
+    def scale
+      return Rulebook::LIMITS.fetch(field.to_sym) if limit?
+      return (1..) if field == "period"
+
+      indicator_config.pane.values_at("yMin", "yMax").then { |low, high| low..high }
+    end
 
     def move_in_rule(rule, numbers, step)
       own = numbers.filter_map { |kind, number| number if rule[kind] == indicator && rule[number] == value }

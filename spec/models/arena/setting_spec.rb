@@ -39,6 +39,35 @@ RSpec.describe Arena::Setting do
     expect(moved["buy"].first).to include("period" => 50, "compare_period" => 220)
   end
 
+  it "finds the levels as they are written and the exit limits, without the ones that cannot move", :aggregate_failures do
+    config = { "buy" => [rule(threshold: 30.0), rule(indicator_kind: "macd", period: 26, threshold: 0.0)],
+               "sell" => [rule(indicator_kind: "sma", period: 20, compare_kind: "price")], "stop_loss" => 7.5 }
+
+    expect(described_class.all_in(config).map { |setting| setting.to_h.values })
+      .to eq([["rsi", "period", 14], ["sma", "period", 20], ["rsi", "buy_level", 30], [nil, "stop_loss", 7.5]])
+    expect(described_class.new(indicator: nil, field: "stop_loss", value: 7.5).move_in(config, 20))
+      .to eq(config.merge("stop_loss" => 9))
+  end
+
+  it "moves a level to a whole number, a short period by whole days and a small level by a fraction", :aggregate_failures do
+    steps = Arena::SettingResult::STEPS
+    period = described_class.new(indicator: "stochastic", field: "period", value: 5)
+    level = described_class.new(indicator: "cmf", field: "buy_level", value: -0.05)
+
+    expect(steps.map { |step| described_class.new(indicator: "rsi", field: "buy_level", value: 35).moved(step) })
+      .to eq([28, 32, 39, 42]) # as the stored results of the public study
+    expect(steps.map { |step| period.moved(step) }).to eq([3, 4, 6, 7])
+    expect(steps.map { |step| level.moved(step) }).to eq([-0.04, -0.045, -0.055, -0.06])
+  end
+
+  it "leaves out a step past the end of the indicator's scale or of what a limit may be", :aggregate_failures do
+    { ["rsi", "sell_level", 90] => [-20, -10, 10], ["williams_r", "buy_level", -90] => [-20, -10, 10],
+      ["cci", "sell_level", 200] => [-20, -10, 10, 20], [nil, "trailing_stop", 80] => [-20, -10, 10],
+      [nil, "stop_loss", 1] => [10, 20] }.each do |(indicator, field, value), steps|
+      expect(described_class.new(indicator: indicator, field: field, value: value).steps).to eq(steps)
+    end
+  end
+
   it "changes every number of the ready-made strategies at every step", :aggregate_failures do
     Arena::RuleTemplate.all.flat_map { |template| described_class.all_in(template.config) }.uniq.each do |setting|
       moved = Arena::SettingResult::STEPS.map { |step| setting.moved(step) }

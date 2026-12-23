@@ -151,6 +151,7 @@ en:
           saved_screeners: "%{count} saved screens with daily new-match emails"
           arena: "%{count} Alpha Arena agents, private or on the public leaderboard"
           arena_emails: "An email each time one of your agents trades"
+          arena_check: "Your backtests run again with other numbers, to see if the result holds up"
           backtests: "%{count} strategy backtests per day"
     success:
       pending: "Your payment is being processed. Pro features will be available shortly."
@@ -1223,6 +1224,7 @@ en:
     arena_public_agent: "Putting your agent on the public leaderboard is a Pro feature."
     arena_backtest_limit: "You've used your free backtests for the last 24 hours. Pro gives you %{count} a day."
     arena_trade_emails: "An email each time an agent trades is a Pro feature."
+    arena_settings_check: "Checking the numbers of your rules is a Pro feature."
 
   indicator_groups:
     trend: "Trend"

@@ -1,0 +1,30 @@
+<%# locals: (test:, number_label: t("arena.indicator_settings.table.number")) %>
+<div class="assets-table-container mb-3" role="region" tabindex="0" aria-label="<%= t("arena.indicator_settings.example.heading") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= number_label %></th>
+        <% Arena::SettingResult::STEPS.each do |step| %>
+          <th scope="col" class="text-right"><%= arena_setting_step(step) %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% test.settings.each do |setting| %>
+        <tr>
+          <th scope="row"><%= arena_setting_name(setting) %></th>
+          <% Arena::SettingResult::STEPS.each do |step| %>
+            <td class="font-mono text-right">
+              <% if test.tried?(setting, step) %>
+                <span class="<%= arena_return_class(test.change(setting, step)) %>"><%= arena_money(test.became(setting, step)) %></span>
+                <span class="block text-xs text-muted">
+                  <%= t("arena.indicator_settings.table.with", value: arena_setting_number(setting, setting.moved(step))) %> (<%= arena_pct(test.change_pct(setting, step)) %>)
+                </span>
+              <% else %>—<% end %>
+            </td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

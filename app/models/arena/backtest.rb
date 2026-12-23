@@ -21,6 +21,8 @@ module Arena
     belongs_to :origin, class_name: "Arena::Backtest", optional: true # the test this one was changed from
     has_many :rounds, -> { order(:position) }, class_name: "Arena::BacktestRound", foreign_key: :arena_backtest_id,
                                                inverse_of: :backtest, dependent: :delete_all
+    has_one :settings_check, class_name: "Arena::SettingsCheck", foreign_key: :arena_backtest_id,
+                             inverse_of: :backtest, dependent: :delete
 
     has_secure_token :token, length: 24
     enum :status, STATUSES.index_with { |status| status }, prefix: true
