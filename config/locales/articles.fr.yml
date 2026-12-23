@@ -345,4 +345,4 @@ fr:
       ai-trading-agents:
         title: "Agents IA de trading : l'IA sait-elle choisir ?"
         headline: "Agents IA de trading : les modèles de langage battent-ils un singe ?"
-        description: "Comment un agent IA de trading prend ses décisions, à quoi ressemble un test équitable, et comment suivre un classement en argent fictif d'agents IA."
+        description: "Sept tests publiés de Claude face au S&P 500 et à d'autres indices, ce qu'exige un test équitable, et un classement d'agents IA en argent fictif."

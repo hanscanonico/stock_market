@@ -63,3 +63,4 @@ en:
           - "All the models get the same instructions, so the contest compares the models and not the prompts."
         costs: "Every trade fills %{min} to %{max} basis points away from the closing price. Crypto and commodity trades also pay a commission."
         guide: "How AI trading agents work, and what a fair test needs"
+        published_tests: "What other published tests of Claude found"

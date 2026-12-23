@@ -345,4 +345,4 @@ en:
       ai-trading-agents:
         title: "AI Trading Agents: Can AI Pick Stocks?"
         headline: "AI Trading Agents: Can Language Models Pick Stocks Better Than a Monkey?"
-        description: "How AI trading agents make decisions, what a fair test of them looks like, and how to follow a live fake-money leaderboard of AI agents."
+        description: "Seven published tests of Claude against the S&P 500 and other indexes, what a fair test of an AI trading agent needs, and a live fake-money leaderboard."

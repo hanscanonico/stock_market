@@ -40,6 +40,29 @@ RSpec.describe "Arena Claude page" do
     end
   end
 
+  context "with the guide's comparison of published tests" do
+    before { finish(opus, 0) }
+
+    def page = response.parsed_body
+
+    def published_tests(path)
+      get path
+      get page.at("a[href$='#published-tests']")["href"]
+      rows = page.css("h2#published-tests ~ figure").first.css("tbody tr")
+      rows.map { |row| [row.at("a")["href"], row.css("td").text.tr(",−", ".-").scan(/[+-]?\d+\.\d/)] }
+    end
+
+    it "leads to the same sources and figures in both languages, beside its own record", :aggregate_failures do
+      english = published_tests("/alpha-arena/claude")
+      expect(page.at("h2#published-tests ~ p a[href='/alpha-arena/claude']").parent.text).to include("So far, no.")
+
+      expect(english.size).to eq(7)
+      expect(published_tests("/fr/alpha-arena/claude")).to eq(english)
+      expect(page.at("h2#published-tests ~ p a[href='/fr/alpha-arena/claude']").parent.text)
+        .to include("Pour l'instant, non.")
+    end
+  end
+
   context "with purchases" do
     let(:rising) { create(:stock, symbol: "PANW") }
     let(:falling) { create(:stock, symbol: "NET") }
