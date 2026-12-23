@@ -40,6 +40,14 @@ RSpec.describe RefreshLiveQuotesJob do
     expect(source).not_to have_received(:call)
   end
 
+  it "leaves an unknown symbol alone, and goes on with the others", :aggregate_failures do
+    allow(source).to receive(:call).with(symbols: %w[HOLX]).and_return([])
+    described_class.perform_now(%w[HOLX])
+    LiveQuotes::Board.ask_for(%w[HOLX AAPL])
+
+    expect(described_class).to have_been_enqueued.with(%w[AAPL]).once
+  end
+
   it "stops at the limit of requests" do
     freeze_time do
       LiveQuotes::Board::REQUESTS_PER_MINUTE.times { LiveQuotes::Board.request_allowed? }

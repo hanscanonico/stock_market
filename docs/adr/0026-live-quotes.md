@@ -27,7 +27,8 @@ many requests could get the server refused.
 - **On instrument pages, and in the strip of main markets above the home page.** The strip's six markets
   take one request, whoever looks. Gold, coins and currencies keep it moving while stock markets are closed.
 - **The import comes first.** Live requests stop while a bulk sync runs, for one minute after a failure and
-  for 15 minutes once the source refuses us. There are never more than 30 a minute.
+  for 15 minutes once the source refuses us. There are never more than 30 a minute. A symbol the source
+  doesn't know is no failure: it is left alone for an hour.
 - **A lane of its own, `quotes`, first in the bulk pool.** A quote is worth nothing after a few seconds, so
   it can't wait behind an import, and a job over 30 seconds old does nothing. At its limit it holds a bulk
   thread for a few seconds a minute.
