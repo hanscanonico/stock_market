@@ -52,6 +52,7 @@ en:
       backtest_title: "Backtest a Trading Strategy — No Code"
       backtest_description: "Write buy and sell rules without code, test them on one stock or a whole market over years of real daily prices, and compare with simply holding. Free to try."
       description: "AI models, rule-based agents and a monkey that picks at random trade fake money for one week to one year, scored against simply holding the S&P 500."
+      answer: "AI models, fixed rules and random picks: in one-week rounds, the strategies have beaten the S&P 500 %{share} of the time so far, with fake money and after costs."
     share_cards:
       site: "US stocks, after every close: charts, screens, backtests and email alerts"
       arena: "Can any strategy beat the S&P 500? AI models and trading rules, scored daily with fake money"

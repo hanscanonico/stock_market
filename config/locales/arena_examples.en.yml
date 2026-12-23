@@ -57,5 +57,6 @@ en:
       seo:
         title: "Do Trading Strategies Beat the Market? Backtests"
         description: "Golden cross, RSI, MACD, 200-day average, buy the dip and more, each tested on up to ten years of real daily prices with trading costs, next to simply holding."
+        answer: "Golden cross, RSI, MACD and more: of %{total} tests on a single asset, over up to ten years, %{won} beat simply holding it and %{calmer} had a smaller worst drop."
         example_title: "%{name} strategy backtest, %{from}-%{to}"
         single_title: "%{name}: backtest, %{from}-%{to}"
