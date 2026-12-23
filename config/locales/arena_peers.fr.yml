@@ -1,0 +1,13 @@
+fr:
+  arena:
+    peers:
+      title: "À côté des stratégies connues"
+      answer:
+        zero: "Aucune des %{total} stratégies connues n'a rapporté plus que ces règles sur %{asset}."
+        one: "Une seule des %{total} stratégies connues a rapporté plus que ces règles sur %{asset}."
+        other: "%{count} des %{total} stratégies connues ont rapporté plus que ces règles sur %{asset}."
+      all_ahead: "Les %{total} stratégies connues ont toutes rapporté plus que ces règles sur %{asset}."
+      own: "Ces règles"
+      note: "Sur les jours couverts par tous les tests, du %{from} au %{to}, frais de transaction compris."
+      under_way: "Certains tests ont commencé plus tôt\_: leur stratégie pouvait déjà détenir l'actif le premier jour."
+      see: "Comparer les stratégies sur %{asset}"

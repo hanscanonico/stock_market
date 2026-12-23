@@ -1,0 +1,30 @@
+<%# locals: (peers:) %>
+<section class="mb-6">
+  <h2 class="text-lg font-semibold mb-2"><%= t("arena.peers.title") %></h2>
+  <p class="mb-3"><%= arena_peers_answer(peers) %></p>
+  <div class="assets-table-container" role="region" tabindex="0" aria-label="<%= t("arena.peers.title") %>">
+    <table class="assets-table arena-singles" id="peers">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("arena.examples.table.strategy") %></th>
+          <th scope="col" class="text-right"><%= t("arena.backtests.summary.became", amount: arena_money(Arena::Backtest::STAKE)) %></th>
+          <th scope="col" class="text-right"><%= t("arena.agent.max_drawdown") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% peers.rows.each do |row| %>
+          <%= tag.tr class: { "arena-benchmark-row" => row.kind == :holding, "arena-own-row" => row.kind == :own } do %>
+            <th scope="row"><%= arena_peer_name(row) %></th>
+            <td class="font-mono text-right"><%= arena_money(row.value) %></td>
+            <td class="font-mono text-right"><%= arena_pct(row.drop) %></td>
+          <% end %>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-muted mt-3">
+    <%= t("arena.peers.note", from: l(peers.from, format: :long), to: l(peers.to, format: :long)) %>
+    <%= t("arena.peers.under_way") if peers.under_way? %>
+    <%= link_to t("arena.peers.see", asset: peers.asset_in_text), arena_asset_strategies_path(peers.symbol.downcase) %>
+  </p>
+</section>

@@ -45,7 +45,7 @@ RSpec.describe Arena::BacktestPage do
         page = page_for(create(:arena_backtest, :succeeded, benchmark_symbol: "SPY", benchmark: []))
 
         expect(page.chart_data[:datasets].size).to eq(1)
-        expect(page.benchmark_note).to eq("SPY has no price on March 03, 2025, so this run has no benchmark.")
+        expect(page.benchmark_note).to eq("SPY has no price on March 3, 2025, so this run has no benchmark.")
       end
     end
   end

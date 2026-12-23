@@ -77,6 +77,19 @@ RSpec.describe "Alpha Arena — backtests" do
     expect(page).to have_css(".arena-chart canvas[data-first]")
   end
 
+  it "leads from a test of one asset to the well-known strategies tested on it", :aggregate_failures do
+    long = { equity: [["2024-01-02", 100_000.0], ["2025-12-31", 120_000.0]], benchmark: [["2024-01-02", 100_000.0], ["2025-12-31", 130_000.0]] }
+    %w[golden_cross breakout rsi_2].each { |key| create(:arena_backtest, :example, example_key: key, example_symbol: "SPY", **long) }
+    config = Arena::StrategyRegistry.config_for("custom_rules", Arena::Example.find("golden_cross", "SPY").config)
+    visit arena_backtest_path(create(:arena_backtest, :own_rules, user: user, config: config, **long))
+
+    within("#peers") do
+      expect(page).to have_css("tbody tr", count: 5).and have_text("These rules $120,000")
+      click_link "Breakout"
+    end
+    expect(page).to have_css("h1", text: "Breakout")
+  end
+
   it "tests a strategy on the assets picked, starting from one asset's page", :aggregate_failures do
     open_browser
     visit instrument_path("S1")

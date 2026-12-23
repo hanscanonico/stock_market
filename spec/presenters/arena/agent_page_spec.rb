@@ -201,7 +201,7 @@ RSpec.describe Arena::AgentPage do
 
         row = described_class.build(slug: agent.slug).positions.first
 
-        expect(row).to include(current_price: 60, unrealized_pnl: 50, price_note: "Priced as of November 02, 2026")
+        expect(row).to include(current_price: 60, unrealized_pnl: 50, price_note: "Priced as of November 2, 2026")
       end
     end
 

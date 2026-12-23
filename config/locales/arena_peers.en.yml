@@ -1,0 +1,13 @@
+en:
+  arena:
+    peers:
+      title: "Next to the well-known strategies"
+      answer:
+        zero: "None of the %{total} well-known strategies made more than these rules on %{asset}."
+        one: "Only %{count} of the %{total} well-known strategies made more than these rules on %{asset}."
+        other: "%{count} of the %{total} well-known strategies made more than these rules on %{asset}."
+      all_ahead: "All %{total} well-known strategies made more than these rules on %{asset}."
+      own: "These rules"
+      note: "Over the days that all the tests cover, from %{from} to %{to}, trading costs included."
+      under_way: "Some tests began earlier, so their strategy may already have held the asset on the first day."
+      see: "Compare the strategies on %{asset}"

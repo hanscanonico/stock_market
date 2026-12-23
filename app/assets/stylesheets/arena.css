@@ -108,6 +108,12 @@
   cursor: default;
 }
 
+.assets-table tr.arena-own-row,
+.assets-table tr.arena-own-row:hover {
+  background: var(--accent-soft);
+  cursor: default;
+}
+
 .assets-table td.arena-benchmark-cell {
   background: var(--paper-sunken);
 }
@@ -338,7 +344,8 @@
   padding-block: var(--space-1);
 }
 
-.arena-singles .arena-benchmark-row th {
+.arena-singles .arena-benchmark-row th,
+.arena-singles .arena-own-row th {
   background: inherit;
 }
 
