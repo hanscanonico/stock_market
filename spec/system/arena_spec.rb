@@ -176,6 +176,7 @@ RSpec.describe "Alpha Arena" do
     create(:arena_round, :on_record, agent: agent, day: Date.current - 10, rank: 2, return_pct: 4,
                                      benchmark_return_pct: 1.5, final_value: 104_000)
     create(:arena_round, :on_record, horizon: "week", day: Date.current - 10, rank: 1, return_pct: 9)
+    create(:arena_round, :on_record, agent: agent, day: Date.current - 17, started_on: (Date.current - 17).end_of_week - 1)
     round = create(:arena_round, agent: agent, started_on: Date.current - 3, cash_balance: 105_000)
     [100_000, 105_000].each_with_index do |value, index|
       create(:arena_snapshot, round: round, date: Date.current - 3 + (index * 3), total_value: value)
@@ -191,7 +192,8 @@ RSpec.describe "Alpha Arena" do
       expect(page).to have_text("Lookback (days): 5")
       expect(page).to have_css(".arena-stat", text: /Current round\s*\+5\.00%/)
       expect(page).to have_css(".arena-stat", text: /vs S&P 500\s*\+3\.00 pts\s*Beat it in 1 of 1 full round/)
-      expect(find("#track-record tbody tr")).to have_text(/2 of 2\s*\+4\.00%\s*\+1\.50%\s*\+2\.50 pts/)
+      expect(all("#track-record tbody tr").map(&:text))
+        .to match([/\d{4} 2 of 2\s*\+4\.00%\s*\+1\.50%\s*\+2\.50 pts/, /Not a full round/])
     end
   end
 

@@ -11,4 +11,5 @@ fr:
       note: "L'écart moyen est le rendement d'une stratégie, coûts de transaction déduits, moins celui du S&P 500 sur les mêmes jours, détenu via l'ETF SPY, dividendes compris. Seules comptent les manches qu'une stratégie a jouées depuis leur premier jour, et elle est listée à partir de %{count} manches. Une stratégie arrivée plus tard en a joué moins. Il faut des années pour distinguer le talent de la chance."
       answer: "Pour l'instant, dans les manches d'une semaine, les stratégies l'ont battu dans %{share} des cas."
       see: "Le bilan de chaque stratégie"
-      whole_rounds: "Le bilan d'un agent ne compte que les manches complètes, celles qu'il a jouées depuis leur premier jour."
+      whole_rounds: "Le bilan d'un agent (S&P battu, Victoires) apparaît après sa première manche complète. Il ne compte que les manches qu'il a jouées depuis leur premier jour."
+      partial: "Manche incomplète"
