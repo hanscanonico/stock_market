@@ -67,6 +67,18 @@ RSpec.describe "How markets did in a year" do
     expect(page).to have_css("#commodities .positive")
   end
 
+  it "gives a change that rounds to zero neither arrow nor colour", :aggregate_failures do
+    { "TLT" => 100.049, "LQD" => 99.951, "HYG" => 100.051, "SHY" => 99.949 }.each { |fund, close| seed(:etf, fund, 100.0, 100.0, close) }
+    { "^FVX" => 4.0049, "^TYX" => 3.9951, "^IRX" => 3.9949 }.each { |rate, close| seed(:interest_rate, rate, 4.0, 4.0, close) }
+    visit "/markets/2026"
+
+    spans = all("#bonds .asset-table-change span, #yields .asset-table-change span").map { |span| [span.text, span[:class]] }
+    expect(spans).to eq([
+      ["▲ +0.1%", "positive"], ["+0.0%", nil], ["0.0%", nil], ["▼ −0.1%", "negative"], ["▼ −0.6%", "negative"],
+      ["▼ −0.01 pts", nil], ["+0.00 pts", nil], ["▲ +0.85 pts", nil], ["+0.00 pts", nil]
+    ])
+  end
+
   context "with exchange rates" do
     before do
       seed(:foreign_exchange, "EURUSD=X", 1.0353, 1.1747, 1.0681)
