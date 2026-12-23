@@ -408,6 +408,31 @@ RSpec.describe "Articles" do
     end
   end
 
+  describe "guide to technical analysis" do
+    let(:friday) { Date.new(2025, 7, 11) }
+    let(:sunday) { Date.new(2025, 7, 13) }
+
+    before { seed_asset_values(create(:crypto, symbol: "BTC-USD", name: "Bitcoin"), [friday, sunday]) { { close: 80 } } }
+
+    it "dates a close older than the table's date, in both languages", :aggregate_failures do
+      seed_asset_values(create(:stock, symbol: "AAPL", name: "Apple"), [friday]) { { close: 50 } }
+
+      visit article_path("technical-analysis-for-beginners")
+      expect(rows(find("figure.article-data"))).to match([start_with("Apple | $50.00 Jul 11, 2025 | "), start_with("Bitcoin | $80.00 | ")])
+      expect(page).to have_text("Daily closes as of July 13, 2025.")
+
+      visit "/fr/articles/analyse-technique-debutant"
+      expect(rows(find("figure.article-data")).first).to start_with("Apple | 50,00 $ 11/07/2025 | ")
+    end
+
+    it "leaves the date to the caption for closes of the same day" do
+      seed_asset_values(create(:stock, symbol: "AAPL", name: "Apple"), [friday, sunday]) { { close: 50 } }
+      visit article_path("technical-analysis-for-beginners")
+
+      expect(rows(find("figure.article-data"))).to match([start_with("Apple | $50.00 | "), start_with("Bitcoin | $80.00 | ")])
+    end
+  end
+
   describe "guide to the golden cross" do
     let(:sessions) { (Date.new(2024, 1, 1)..).lazy.select(&:on_weekday?).first(400) }
 
