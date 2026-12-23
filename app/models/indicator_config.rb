@@ -55,6 +55,14 @@ IndicatorConfig = Struct.new(
     takes_period? ? periods.uniq.sort : []
   end
 
+  # Any period with which the live engine still reads enough bars to agree with a backtest.
+  def workable_periods
+    return unless takes_period?
+
+    bars = IndicatorConfig::FULL_WINDOW - IndicatorConfig::ROW_BUFFER - warmup_extra(resolve_params)
+    2..[(bars / (1 + (self[:warmup_periods] || 0))).floor, IndicatorConfig::MAX_PERIOD].min
+  end
+
   def full_window?
     self[:full_window] || false
   end
@@ -147,6 +155,7 @@ end
 # History the alert job and snapshots load per asset; must cover the longest rows_needed (TEMA 200).
 IndicatorConfig::FULL_WINDOW = 1010
 IndicatorConfig::ROW_BUFFER = 5
+IndicatorConfig::MAX_PERIOD = 250 # a year of sessions
 # Above the longest stored daily history (about 22,400 bars since 1927), so a setting that hits it
 # draws what the whole history would.
 IndicatorConfig::MAX_WARMUP_ROWS = 30_000

@@ -91,7 +91,7 @@ RSpec.describe "Alpha Arena — backtests" do
     expect(picker.value).to be_empty
     find(".ts-control .item[data-value='S1'] .remove").click
 
-    select "20", from: "config[buy][0][compare_period]"
+    fill_in "config[buy][0][compare_period]", with: "20"
     pick_window(Date.new(2025, 2, 3))
     click_button I18n.t("arena.backtests.form.submit")
     expect(page).to have_text("Can trade: S2")
@@ -106,7 +106,7 @@ RSpec.describe "Alpha Arena — backtests" do
     open_browser
     visit instrument_path("S1")
     click_link "Test a strategy"
-    select "20", from: "config[buy][0][compare_period]"
+    fill_in "config[buy][0][compare_period]", with: "20"
     fill_in "Sell once it has lost (%)", with: "7.5"
     fill_in "Sell once it has gained (%)", with: "20"
     fill_in "Sell once it is down from its peak (%)", with: "15"
@@ -200,10 +200,11 @@ RSpec.describe "Alpha Arena — backtests" do
         choose_option("alerts.form.indicator", I18n.t("alerts.series.price"))
         choose_option("alerts.form.comparator", I18n.t("alerts.comparators.is_above"))
         choose_option("alerts.form.compare_indicator", I18n.t("assets.show.sma.title"))
-        choose_option("alerts.form.period", "20")
+        control("alerts.form.period").set(13)
       end
       within(row(:buy, 2)) do
         choose_option("alerts.form.indicator", I18n.t("assets.show.atr.title"))
+        expect(control("alerts.form.period").value).to eq("7") # its usual one
         choose_option("alerts.form.comparator", I18n.t("alerts.comparators.is_above"))
         control("alerts.form.threshold_value").set(0)
       end
@@ -219,7 +220,7 @@ RSpec.describe "Alpha Arena — backtests" do
       backtest = user.arena_backtests.sole
       aggregate_failures do
         expect(backtest).to have_attributes(horizon: "continuous", display_status: "succeeded")
-        expect(backtest.rulebook.buy.map(&:indicator_kind)).to eq(%w[sma atr])
+        expect(backtest.rulebook.buy.map { |rule| [rule.indicator_kind, rule.period] }).to eq([["sma", 13], ["atr", 7]])
         expect(page).to have_text("Buys when Price")
         expect(page).to have_text(I18n.t("arena.backtests.years.title"))
         expect(page).to have_no_css("#rounds")
@@ -234,7 +235,7 @@ RSpec.describe "Alpha Arena — backtests" do
         choose_option("alerts.form.compare_indicator", I18n.t("arena.rulebook.form.number"))
         control("alerts.form.threshold_value").set(30)
         choose_option("alerts.form.compare_indicator", I18n.t("assets.show.sma.title"))
-        choose_option("alerts.form.period", "20")
+        control("alerts.form.period").set(20)
       end
       within(row(:buy, 2)) { choose_option("alerts.form.indicator", I18n.t("arena.rulebook.form.choose")) }
       within(row(:sell)) { choose_option("alerts.form.indicator", I18n.t("arena.rulebook.form.choose")) }
@@ -305,7 +306,7 @@ RSpec.describe "Alpha Arena — backtests" do
       emulate_width(1280)
       visit new_arena_backtest_path(locale: :fr, template: "dip_in_uptrend")
 
-      expect(page).to have_select("config[buy][1][period]", selected: "14")
+      expect(page).to have_field("config[buy][1][period]", with: "14")
       expect(lines_per_rule(".arena-rule")).to eq([1, 1, 1])
     end
 
@@ -313,14 +314,14 @@ RSpec.describe "Alpha Arena — backtests" do
       emulate_width(360)
       visit new_arena_backtest_path(locale: :fr, template: "dip_in_uptrend")
 
-      expect(page).to have_select("config[buy][1][period]", selected: "14")
+      expect(page).to have_field("config[buy][1][period]", with: "14")
       expect(lines_per_rule(".arena-rule-target").uniq).to eq([1])
     end
 
     it "stays inside a narrow phone in a browser that sizes each list to its longest option" do
       emulate_width(320)
       visit new_arena_backtest_path(locale: :fr, template: "dip_in_uptrend")
-      expect(page).to have_select("config[buy][1][period]", selected: "14")
+      expect(page).to have_field("config[buy][1][period]", with: "14")
 
       page.execute_script(<<~JS)
         document.head.insertAdjacentHTML("beforeend",

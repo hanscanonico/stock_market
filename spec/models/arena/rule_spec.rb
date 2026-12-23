@@ -73,10 +73,8 @@ RSpec.describe Arena::Rule do
 
     described_class.configs.each do |config|
       it "#{config.kind} never reads a later bar, and agrees with the live window" do
-        period = config.selectable_periods.max
-        needed = config.rows_needed(period: period)
-
-        config.alert_outputs.each_key do |output|
+        config.workable_periods.to_a.values_at(0, -1).product(config.alert_outputs.keys).uniq.each do |period, output|
+          needed = config.rows_needed(period: period)
           whole = series(config, period, output, bars)
           scale = whole.compact.map(&:abs).max
           [needed + 5, needed + 180, needed + 400].each do |day|

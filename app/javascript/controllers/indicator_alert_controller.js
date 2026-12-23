@@ -72,20 +72,19 @@ export default class extends Controller {
     this.#populateOutputs(config, this.compareOutputSelectTarget, this.compareOutputFieldTarget, this.savedCompareOutputValue)
   }
 
-  #populatePeriods(config, select, field, savedValue = "") {
+  // A select offers only these periods; a number input suggests them and takes any other.
+  #populatePeriods(config, control, field, savedValue = "") {
     const periods = config?.periods || []
     field.hidden = periods.length === 0
 
-    select.replaceChildren()
-    periods.forEach(p => {
-      const opt = document.createElement("option")
-      opt.value = p
-      opt.textContent = p
-      select.appendChild(opt)
-    })
+    const list = control.list || control
+    list.replaceChildren(...periods.map(period => new Option(period, period)))
 
-    if (savedValue && periods.map(String).includes(String(savedValue))) {
-      select.value = savedValue
+    if (control.list) {
+      control.max = config?.max_period || ""
+      control.value = periods.length === 0 ? "" : savedValue || config.default_period
+    } else if (periods.map(String).includes(String(savedValue))) {
+      control.value = savedValue
     }
   }
 

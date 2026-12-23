@@ -46,7 +46,7 @@ module Arena
     end
 
     def options(format, y_axis: {})
-      { responsive: true, maintainAspectRatio: false, locale: I18n.locale.to_s,
+      { responsive: true, maintainAspectRatio: false,
         interaction: { mode: "index", intersect: false },
         scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8, maxRotation: 0, autoSkipPadding: 16 } },
                   y: { ticks: { format: format, maxTicksLimit: 6 } }.merge(y_axis) },

@@ -845,7 +845,7 @@ en:
         choose: "Choose an indicator"
         number: "A number"
         buy: "Buy when"
-        buy_hint: "Every rule must be true at the day's close."
+        buy_hint: "Every rule must be true at the day's close. The number next to an indicator is how many days it covers, from 2 up."
         another_buy: "Add a buy rule"
         sell: "Sell when"
         sell_hint: "Any one rule is enough. Without a sell rule, a profit target or a trailing stop, it sells when a buy rule stops being true."
@@ -1470,6 +1470,10 @@ en:
           attributes:
             indicator_kind:
               never_settles: "depends on the whole price history, so it can't be used in a strategy"
+            period:
+              out_of_range: "must be a whole number between %{min} and %{max} for this indicator"
+            compare_period:
+              out_of_range: "must be a whole number between %{min} and %{max} for this indicator"
             base:
               price_needs_an_indicator: "compare the price with an indicator, such as a moving average, because one number can't fit every asset"
         arena/rulebook:
