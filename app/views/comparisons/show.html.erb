@@ -27,7 +27,7 @@
         </tr>
         <% @page.windows.each do |window| %>
           <tr>
-            <th scope="row"><%= t("compare.windows.#{window.label}") %></th>
+            <th scope="row"><%= comparison_period(window) %></th>
             <% window.changes.each do |change| %>
               <td><%= comparison_change(change) %></td>
             <% end %>

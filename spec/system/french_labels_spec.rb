@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Labels in the language of the page" do
+  include ActiveSupport::Testing::TimeHelpers
+
   before { driven_by(:rack_test) }
 
   def texts(selector) = all(selector).map { |element| element.text.squish }
@@ -23,6 +25,24 @@ RSpec.describe "Labels in the language of the page" do
 
       expect(texts(".returns-label")).to eq(%w[1W 1M 3M YTD 1Y 3Y 5Y])
       expect(texts(".quick-btn")).to eq(%w[1M 3M 6M 1Y 2Y 5Y 10Y 20Y 30Y YTD All])
+    end
+  end
+
+  context "with a new year that has no session yet" do
+    before do
+      travel_to(Date.new(2027, 1, 2))
+      %w[AMD NVDA].each { |symbol| seed_closes(create(:stock, symbol: symbol), from: Date.new(2025, 12, 1), to: Date.new(2026, 12, 31)) }
+    end
+
+    it "names the finished year instead of the year to date", :aggregate_failures do
+      visit "/fr/instruments/AMD"
+      expect(texts(".returns-label")).to eq(["1 sem.", "1 mois", "3 mois", "2026", "1 an", "3 ans", "5 ans"])
+
+      visit "/fr/compare/amd-vs-nvda"
+      expect(texts("tbody th")[1..5]).to eq(["1 semaine", "1 mois", "3 mois", "Depuis le début de 2026", "1 an"])
+
+      visit "/compare/amd-vs-nvda"
+      expect(texts("tbody th")[1..5]).to eq(["1 week", "1 month", "3 months", "Since the start of 2026", "1 year"])
     end
   end
 

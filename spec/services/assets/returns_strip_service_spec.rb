@@ -184,6 +184,14 @@ RSpec.describe Assets::ReturnsStripService do
         expect(year_to_date(Date.new(2026, 1, 11))).to include(available: false, value: nil)
       end
 
+      it "names that finished year, and only on the year to date", :aggregate_failures do
+        years = ->(today) { described_class.call(asset: asset, today: today).to_h { |cell| cell.values_at(:label, :year) }.compact }
+
+        expect(years.call(Date.new(2025, 12, 31))).to eq({})
+        expect(years.call(Date.new(2026, 1, 2))).to eq("YTD" => 2025)
+        expect(years.call(Date.new(2026, 1, 11))).to eq({})
+      end
+
       it "counts the other periods from today" do
         week = described_class.call(asset: asset, today: Date.new(2026, 1, 2)).find { |cell| cell[:label] == "1W" }
 

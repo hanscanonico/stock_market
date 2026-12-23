@@ -38,6 +38,7 @@ fr:
       1M: "1 mois"
       3M: "3 mois"
       YTD: "Depuis le 1er janvier"
+      finished_year: "Depuis le début de %{year}"
       1Y: "1 an"
       3Y: "3 ans"
       5Y: "5 ans"

@@ -66,6 +66,7 @@ RSpec.describe Comparisons::FiguresService do
       result = figures(stock, etf)
       strip = Assets::ReturnsStripService.call(asset: stock).find { |cell| cell[:label] == "YTD" }
       expect(changes(result, "YTD")).to eq([strip[:value]] * 2).and all(be_positive)
+      expect(result.windows.to_h { |window| [window.label, window.year] }.compact).to eq("YTD" => 2026)
       expect(result.gaps).to eq([:start])
     end
   end
