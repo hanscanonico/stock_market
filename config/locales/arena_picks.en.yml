@@ -1,0 +1,13 @@
+en:
+  arena:
+    picks:
+      title: "Which strategy picks best?"
+      best: "So far, %{name}: %{share} of its purchases did better than the S&P 500 over the same days, against %{random} for purchases made at random."
+      none: "So far, none does better than picking at random: %{random} of the random agent's purchases did better than the S&P 500 over the same days."
+      ahead:
+        one: "By that measure, %{count} of the %{total} strategies is ahead of the random agent."
+        other: "By that measure, %{count} of the %{total} strategies are ahead of the random agent."
+      sample: "This covers %{measured} purchases since %{date}, in rounds of every length."
+      strategy: "Strategy"
+      measured: "Purchases"
+      note: "Each purchase is followed from the close on the day it was made to the close on the day of the sale, at the end of the round or at the latest session. Trading costs are not counted here. The gap is the average change minus the S&P 500's (SPY, dividends included), in each instrument's own currency. A purchase that several rounds made over the same days counts once. Purchases often overlap, and strategies that joined later are measured over other days, so small differences mean little. A strategy is listed from %{count} purchases. Past changes don't say what a price will do next."

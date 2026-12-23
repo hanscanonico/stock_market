@@ -70,6 +70,8 @@ module Arena
       @last_result ||= FinishedRound.recent(selected_horizon, limit: 1).first
     end
 
+    def picks = @picks ||= StrategyPicks.build
+
     def ai_chart
       return @ai_chart if defined?(@ai_chart)
 
