@@ -11,6 +11,7 @@ plugins:
 require:
   - ./lib/rubocop/cop/rspec/all_after_compact
   - ./lib/rubocop/cop/rspec/no_when_in_it
+  - ./lib/rubocop/cop/rails/english_date_names
   - ./lib/rubocop/cop/rails/job_enqueue_in_loop
   - ./lib/rubocop/cop/rails/job_queue_as
   - ./lib/rubocop/cop/rails/presenter_no_writes
@@ -38,6 +39,11 @@ Rails/JobQueueAs:
     - "app/jobs/**/*"
   Exclude:
     - "app/jobs/application_job.rb"
+
+Rails/EnglishDateNames:
+  Enabled: true
+  Include:
+    - "app/**/*"
 
 Rails/JobEnqueueInLoop:
   Enabled: true
