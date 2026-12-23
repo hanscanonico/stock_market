@@ -88,6 +88,12 @@ RSpec.describe Articles::CalendarReturnsService do
       index.update!(last_synced_at: Time.current, current_price_date: closes.keys.last)
     end
 
+    it "keeps apart the tables that start in different years" do
+      described_class.call(symbol: "^TEST")
+
+      expect(described_class.call(symbol: "^TEST", from_year: 2024).rows.map(&:year)).to eq([2024, 2025])
+    end
+
     it "takes a corrected official close into account at once" do
       described_class.call(symbol: "^TEST")
       stub_const("OfficialYearEnds::CLOSES", "^TEST" => { Date.new(2024, 12, 31) => 200.0 })

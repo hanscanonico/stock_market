@@ -43,6 +43,21 @@ RSpec.describe Articles::DrawdownsService do
     expect(episodes(threshold: 30).size).to eq(1)
   end
 
+  context "with a cached result" do
+    before do
+      allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+      index.update!(last_synced_at: Time.current)
+      episodes
+    end
+
+    it "keeps apart the declines of another threshold or first day", :aggregate_failures do
+      later = described_class.call(symbol: "^TEST", since: "2020-01-07", threshold: 10).episodes
+
+      expect(episodes(threshold: 30).map(&:peak_date)).to eq([Date.new(2020, 1, 3)])
+      expect(later.map(&:peak_date)).to eq([Date.new(2020, 1, 8)])
+    end
+  end
+
   context "with a hole in the history" do
     let(:closes) do
       { Date.new(2019, 1, 2) => 100.0, Date.new(2019, 1, 3) => 120.0, Date.new(2019, 1, 4) => 80.0,
