@@ -6,7 +6,8 @@
     <% if index.zero? || rule.indicator_kind.present? %>
       <%= render "arena/rules/rule", rule: rule, side: side, index: index %>
     <% else %>
-      <details class="arena-rule-more">
+      <details class="arena-rule-more" data-controller="open-on-invalid"
+               data-action="invalid->open-on-invalid#open:capture">
         <summary><%= t("arena.rulebook.form.another_#{side}") %></summary>
         <%= render "arena/rules/rule", rule: rule, side: side, index: index %>
       </details>

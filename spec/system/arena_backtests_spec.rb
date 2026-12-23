@@ -227,6 +227,26 @@ RSpec.describe "Alpha Arena — backtests" do
       end
     end
 
+    it "points at a number of days it can't take, even in a rule folded away since", :aggregate_failures do
+      visit new_arena_backtest_path
+      within(row(:buy)) { control("alerts.form.period").set("") }
+      click_button I18n.t("arena.backtests.form.submit")
+      expect(page.evaluate_script("document.activeElement.name")).to eq("config[buy][0][compare_period]")
+
+      within(row(:buy)) { control("alerts.form.period").set(20) }
+      find("summary", text: I18n.t("arena.rulebook.form.another_buy"), match: :first).click
+      within(row(:buy, 3)) do
+        choose_option("alerts.form.indicator", I18n.t("assets.show.rsi.title"))
+        control("alerts.form.period").set(112)
+      end
+      find("details[open] > summary").click
+      expect(page).to have_no_css("[aria-label='Buy rule 3']")
+      click_button I18n.t("arena.backtests.form.submit")
+
+      expect(page.evaluate_script("document.activeElement.name")).to eq("config[buy][2][period]")
+      expect(page.evaluate_script("document.activeElement.validity.rangeOverflow")).to be(true)
+    end
+
     it "stores no threshold for a row that compares with a series" do
       visit new_arena_backtest_path
       within(row(:buy)) do

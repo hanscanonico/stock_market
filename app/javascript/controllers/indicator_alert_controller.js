@@ -81,6 +81,7 @@ export default class extends Controller {
     list.replaceChildren(...periods.map(period => new Option(period, period)))
 
     if (control.list) {
+      control.required = periods.length > 0
       control.max = config?.max_period || ""
       control.value = periods.length === 0 ? "" : savedValue || config.default_period
     } else if (periods.map(String).includes(String(savedValue))) {
