@@ -117,6 +117,11 @@ module ArticleDataHelper
 
   def article_cross_label(cross) = t("articles.data.average_crosses.#{cross.golden ? 'golden' : 'death'}")
 
+  def article_adx_crosses(*symbols)
+    markets = symbols.filter_map { |symbol| Articles::AdxCrossesService.call(symbol: symbol) }
+    article_data_block("adx_crosses", markets.presence)
+  end
+
   def article_rsi_states(*symbols)
     states = symbols.filter_map { |symbol| Articles::RsiSignalsService.call(symbol: symbol) }
     article_data_block("rsi_states", states.presence)

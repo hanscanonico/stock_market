@@ -254,9 +254,9 @@ adx-indicator:
   category: technical_analysis
   slugs: { en: adx-indicator, fr: indicateur-adx }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [average-true-range-atr, moving-averages-sma-vs-ema, ichimoku-cloud, stochastic-oscillator]
-  instruments: [NVDA, "^GSPC"]
+  instruments: [NVDA, "^GSPC", BTC-USD]
 
 ichimoku-cloud:
   category: technical_analysis

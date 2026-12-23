@@ -101,7 +101,7 @@
 
 <h2>How to use ADX as a trend filter</h2>
 
-<p>The most reliable way to use ADX is not as a signal but as a switch between two playbooks.</p>
+<p>Many traders use ADX as a switch between two playbooks rather than as a signal.</p>
 
 <ul>
   <li><strong>ADX above 25 and rising:</strong> trend-following rules get a green light. Buy pullbacks in the direction of the stronger DI, follow <%= link_to_article "moving-averages-sma-vs-ema", "moving average" %> crossovers, give positions room with trailing stops.</li>
@@ -112,6 +112,18 @@
 <p>A filter like this can be checked across the market: the screener can list every asset whose ADX is above 25, and an indicator alert can email you the day a specific stock's ADX crosses a level you choose.</p>
 
 <p class="article-cta"><%= link_to "Find trending assets with the screener", screeners_path, class: "btn btn-primary" %></p>
+
+<h2>What happened after ADX rose above 25?</h2>
+
+<p>Suppose a cross above 25 meant that the move goes on. Prices would then climb more often than usual after a cross with +DI on top, and less often after one with −DI on top. This table counts how often four markets were higher 20 sessions later, about a month, beside the share for any day.</p>
+
+<%= article_adx_crosses "^GSPC", "^NDX", "^FCHI", "BTC-USD" %>
+
+<p>On the three stock indexes, the signal said little about the month ahead. From 1990 to 2025, the S&amp;P 500 was higher 20 sessions later in 64% of cases with +DI on top, in 61% with −DI on top, and in 64% after any day. A confirmed downtrend was no warning of a further fall: all three indexes then rose about six times in ten, much as after any day. The widest gap, nine points for the CAC 40 with +DI on top, is within what chance can do with about 60 cases.</p>
+
+<p>Bitcoin followed through more often. From 2014 to 2025, it was higher in 77% of cases with +DI on top and in 37% with −DI on top, against 56% after any day. That rests on 35 cases of each kind, and with so few, chance alone can move a share by 15 points.</p>
+
+<p>ADX is built from past prices, so a reading above 25 describes a trend that has already formed. The count leaves out how far prices moved, and it doesn't test a full trading plan with stops. The guide to the <%= link_to_article "rsi-indicator", "RSI" %> puts that indicator's 30 line to a similar test.</p>
 
 <h2>Trading +DI and −DI crossovers</h2>
 
@@ -154,7 +166,7 @@
 <p>Above 25 is the usual sign of a trend, above 40 a strong one, and below 20 a range-bound market. Whether the trend is up or down depends on which of +DI and −DI is higher.</p>
 
 <h3>Does a high ADX mean the price will go up?</h3>
-<p>No. ADX measures trend strength only. A high ADX with −DI above +DI describes a strong downtrend.</p>
+<p>No. ADX measures trend strength only. A high ADX with −DI above +DI describes a strong downtrend. From 1990 to 2025, the S&amp;P 500 was higher a month after a cross above 25 with +DI on top as often as after any day: 64% of the time.</p>
 
 <h3>What is the best period for the ADX?</h3>
 <p>Wilder's 14 sessions is the standard and what VantageLedger draws by default. Longer periods make the line smoother and slower; shorter ones make it faster and noisier.</p>

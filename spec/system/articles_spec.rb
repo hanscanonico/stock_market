@@ -346,6 +346,27 @@ RSpec.describe "Articles" do
     expect(page).to have_text("TQQQ a terminé sous le triple de QQQ dans 1 des 2 années complètes depuis 2022.")
   end
 
+  it "counts what followed an ADX above 25 on each market, in both languages", :aggregate_failures do
+    seed_adx_crosses(create(:index, symbol: "^GSPC", name: "S&P 500"))
+    seed_adx_crosses(create(:crypto, symbol: "BTC-USD", name: "Bitcoin"), from: Date.new(2015, 1, 2))
+
+    visit article_path("adx-indicator")
+    table = find("th", text: "+DI on top, %").ancestor("table")
+    expect(table.all("thead th").map(&:text)).to eq(["Market", "+DI on top, %", "−DI on top, %", "Any day, %"])
+    expect(rows(table).map(&:squish)).to eq(["S&P 500 since 1990 | 0 1 cross | 100 1 cross | 16",
+                                             "Bitcoin since 2015 | 0 1 cross | 100 1 cross | 16"])
+
+    visit "/fr/articles/#{Article.find('adx-indicator').slug(:fr)}"
+    table = find("th", text: "+DI dominant, en %").ancestor("table")
+    expect(rows(table).last.squish).to eq("Bitcoin depuis 2015 | 0 1 passage | 100 1 passage | 16")
+  end
+
+  it "leaves the ADX table out of the guide without prices" do
+    visit article_path("adx-indicator")
+
+    expect(page).to have_css("h2", text: "What happened after ADX rose above 25?").and have_no_css(".article-data")
+  end
+
   describe "guide to dividends" do
     before do
       months = Array.new(20) { |i| Date.new(2017, 11, 1) >> i }

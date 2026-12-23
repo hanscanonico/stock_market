@@ -221,6 +221,17 @@ fr:
         last_cross: "Dernier croisement"
         gap: "MM50 par rapport à la MM200"
         caption_html: "Clôtures quotidiennes jusqu'au %{date}."
+      adx_crosses:
+        table: "Part des cas où chaque marché était plus haut après un ADX passé au-dessus de 25"
+        market: "Marché"
+        up: "+DI dominant, en %"
+        down: "−DI dominant, en %"
+        any: "Tous les jours, en %"
+        since: "depuis %{year}"
+        cases:
+          one: "%{count} passage"
+          other: "%{count} passages"
+        caption_html: "Part des cas où le marché a clôturé plus haut %{sessions} séances plus tard : après un passage de l'ADX (14) au-dessus de 25, selon la ligne DI dominante, et après n'importe quel jour. Cours quotidiens jusqu'au %{date} au plus tard, hors dividendes."
       rsi_states:
         table: "RSI de chaque marché à la dernière clôture"
         market: "Marché"
