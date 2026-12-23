@@ -3,13 +3,15 @@ fr:
     markets: "Marchés de l'année"
   markets:
     seo:
-      title: "Performance des marchés en %{year} : actions, or, bitcoin"
+      title: "Performance des marchés en %{period} : actions, or, bitcoin"
       description: "L'évolution des actions américaines, des 11 secteurs du S&P 500, des obligations, de l'or, du pétrole, du bitcoin et du dollar en %{year}, depuis la dernière clôture de %{before}."
+      month_description: "L'évolution des actions américaines, des 11 secteurs du S&P 500, des obligations, de l'or, du pétrole, du bitcoin et du dollar en %{month}."
     llms_txt:
       title: "Les marchés depuis le début de l'année"
-      description: "L'évolution des actions américaines, des 11 secteurs du S&P 500, des obligations, des matières premières, des cryptomonnaies, des taux américains et du dollar depuis la dernière clôture de l'année précédente, et pour chaque année depuis 2019."
-    title: "Les marchés en %{year}"
-    title_so_far: "Les marchés depuis le début de %{year}"
+      description: "L'évolution des actions américaines, des 11 secteurs du S&P 500, des obligations, des matières premières, des cryptomonnaies, des taux américains et du dollar depuis la dernière clôture de l'année précédente, et pour chaque année et chaque mois depuis 2019."
+    title: "Les marchés en %{period}"
+    title_so_far: "Les marchés depuis le début de %{period}"
+    back: "← Les marchés en %{year}"
     summary: "Performance du S&P 500, dividendes compris : %{stocks}. Obligations américaines : %{bonds}. Or : %{gold}. Bitcoin : %{bitcoin}."
     dates: "De la clôture du %{first} à celle du %{last}."
     level: "Clôture"

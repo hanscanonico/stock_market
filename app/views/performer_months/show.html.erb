@@ -6,5 +6,6 @@
   <%= link_to t("performers.period_page.back"), performers_path, class: "asset-breadcrumb" %>
   <h1 class="text-2xl font-bold mt-4"><%= t("performers.title", period: month_and_year(@page.month)) %></h1>
   <%= render "performers/period", page: @page, period: month_and_year(@page.month), column: l(@page.month, format: "%b %Y") %>
-  <%= render "performers/months", months: @page.months, current: @page.month %>
+  <p class="mt-4"><%= link_to t("markets.title", period: month_and_year(@page.month)), market_month_address(@page.month) %></p>
+  <%= render "shared/months", months: @page.months, current: @page.month, address: method(:performer_month_address) %>
 </div>

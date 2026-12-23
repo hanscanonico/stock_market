@@ -61,9 +61,9 @@ RSpec.describe "Best and worst stocks of a finished month" do
   end
 
   it "has no page for other months", :aggregate_failures do
-    seed_asset_values(Asset.find_by_symbol("KO"), [Date.new(2024, 11, 29), Date.new(2024, 12, 31)]) { { close: 60.0 } }
+    seed_asset_values(Asset.find_by_symbol("KO"), [Date.new(2024, 11, 29), Date.new(2024, 12, 31), Date.new(2025, 1, 31)]) { { close: 60.0 } }
 
-    %w[2024/12 2027/01 2026/13 2026/00 2026/1].each do |month|
+    %w[2024/12 2027/01 2026/13 2026/00 2025/1].each do |month|
       visit "/best-performing-stocks/#{month}"
 
       expect(page).to have_http_status(:not_found), month

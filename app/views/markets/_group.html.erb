@@ -1,7 +1,7 @@
 <section id="<%= group.key %>">
   <h2 class="text-lg font-semibold"><%= t("markets.groups.#{group.key}.title") %></h2>
   <p class="text-muted text-sm mt-1 mb-3">
-    <% if group.dates != @page.dates %><%= market_dates(group.dates) %><% end %>
+    <% if group.dates != page.dates %><%= market_dates(group.dates) %><% end %>
     <%= t("markets.groups.#{group.key}.note") %>
   </p>
   <div class="assets-table-container stock-list">

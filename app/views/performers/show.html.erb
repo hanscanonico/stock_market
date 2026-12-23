@@ -6,5 +6,5 @@
   <%= link_to t("performers.period_page.back"), performers_path, class: "asset-breadcrumb" %>
   <h1 class="text-2xl font-bold mt-4"><%= t("performers.title", period: @page.year) %></h1>
   <%= render "period", page: @page, period: @page.year, column: @page.year %>
-  <%= render "months", months: @page.months, current: nil %>
+  <%= render "shared/months", months: @page.months, current: nil, address: method(:performer_month_address) %>
 </div>

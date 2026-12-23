@@ -2,10 +2,10 @@
 
 require "rails_helper"
 
-RSpec.describe Markets::YearService do
+RSpec.describe Markets::PeriodService do
   include ActiveSupport::Testing::TimeHelpers
 
-  subject(:groups) { described_class.call(year: 2026).index_by(&:key) }
+  subject(:groups) { described_class.call(dates: Date.new(2026).all_year).index_by(&:key) }
 
   before { travel_to(Time.utc(2026, 12, 22, 9)) }
 
@@ -37,7 +37,7 @@ RSpec.describe Markets::YearService do
   it "stops at the last close of a finished year" do
     seed(:commodity, "GC=F", "2024-12-31" => 100.0, "2025-12-31" => 164.37, "2026-01-02" => 170.0)
 
-    expect(described_class.call(year: 2025).sole.rows.sole).to have_attributes(change: be_within(0.001).of(64.37), close: 164.37)
+    expect(described_class.call(dates: Date.new(2025).all_year).sole.rows.sole).to have_attributes(change: be_within(0.001).of(64.37), close: 164.37)
   end
 
   it "leaves out what has no close at either end of the year", :aggregate_failures do
@@ -55,7 +55,7 @@ RSpec.describe Markets::YearService do
     seed(:etf, "XLK", "2026-12-31" => 100.0)
     seed(:commodity, "GC=F", "2026-12-31" => 100.0)
 
-    changes = described_class.call(year: 2027).to_h { |group| [group.key, group.rows.to_h { |row| [row.symbol, row.change.round(2)] }] }
+    changes = described_class.call(dates: Date.new(2027).all_year).to_h { |group| [group.key, group.rows.to_h { |row| [row.symbol, row.change.round(2)] }] }
 
     expect(changes).to eq(sectors: { "XLE" => 2.0 })
   end
@@ -73,6 +73,39 @@ RSpec.describe Markets::YearService do
 
     %i[en fr].each { |locale| expect(I18n.t("markets.names", locale: locale).keys.map(&:to_s)).to match_array(symbols) }
     expect(symbols - Asset.all_defined_symbols.pluck(:symbol)).to be_empty
+  end
+
+  it "measures a month from the last close of the month before to its own" do
+    seed(:index, "^GSPC", "2026-10-29" => 90.0, "2026-10-30" => 100.0, "2026-11-01" => 80.0, "2026-11-16" => 120.0, "2026-11-30" => 96.9, "2026-12-01" => 99.0)
+
+    expect(described_class.call(dates: Date.new(2026, 11).all_month).sole)
+      .to have_attributes(dates: { first: Date.new(2026, 10, 30), last: Date.new(2026, 11, 30) },
+                          rows: [have_attributes(close: 96.9, change: be_within(0.001).of(-3.1))])
+  end
+
+  it "keeps the figures of each period apart" do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    seed(:index, "^GSPC", "2026-09-30" => 100.0, "2026-10-30" => 110.0, "2026-11-30" => 99.0).update!(last_synced_at: 1.hour.ago)
+    change = ->(dates) { described_class.call(dates: dates).sole.rows.sole.change.round(1) }
+
+    expect([Date.new(2026, 10), Date.new(2026, 11), Date.new(2026, 10)].map { |month| change.call(month.all_month) }).to eq([10.0, -10.0, 10.0])
+  end
+
+  it "keeps the figures of January apart from those of its year", :aggregate_failures do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    seed(:index, "^GSPC", "2024-12-31" => 100.0, "2025-01-31" => 104.0, "2025-12-31" => 120.0).update!(last_synced_at: 1.hour.ago)
+
+    expect(described_class.call(dates: Date.new(2025).all_month).sole.rows.sole.close).to eq(104.0)
+    expect(described_class.call(dates: Date.new(2025).all_year).sole.rows.sole.close).to eq(120.0)
+  end
+
+  describe ".months" do
+    it "lists the finished months since January 2019", :aggregate_failures do
+      expect(described_class.months).to eq([])
+
+      create(:stock, symbol: "KO", current_price: 80, current_price_date: Date.new(2019, 3, 28))
+      expect(described_class.months).to eq([Date.new(2019, 1), Date.new(2019, 2)])
+    end
   end
 
   describe ".years" do

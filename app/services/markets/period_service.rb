@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Markets
-  # What stocks, bonds, commodities, crypto, yields and currencies did over one calendar year.
-  class YearService
+  # What stocks, bonds, commodities, crypto, yields and currencies did over a calendar month or year.
+  class PeriodService
     include Callable
     include CachedRead
 
@@ -19,7 +19,7 @@ module Markets
       currencies: %w[EURUSD=X GBPUSD=X USDJPY=X]
     }.freeze
     FUNDS = %i[sectors world bonds].freeze
-    # The last session of a year is at most this many days before January 1.
+    # The last session of a period is at most this many days before the next one.
     HOLIDAY_DAYS = 7
 
     Row = Data.define(:symbol, :first_date, :last_date, :close, :change)
@@ -36,12 +36,17 @@ module Markets
 
     def self.finished?(year) = year <= Assets::UsSession.new.last_finished_year.to_i
 
-    def initialize(year:)
-      @year = year
+    def self.months
+      last_month = Assets::UsSession.new.last_finished_month
+      last_month ? (Date.new(FIRST_YEAR)..last_month).select { |date| date.day == 1 } : []
+    end
+
+    def initialize(dates:)
+      @dates = dates
     end
 
     def call
-      cache_read("market_year", fingerprint, @year, GROUPS, skip_store_if: :empty?.to_proc) do
+      cache_read("market_period", fingerprint, @dates.begin, @dates.end, GROUPS, skip_store_if: :empty?.to_proc) do
         GROUPS.filter_map { |key, symbols| group(key, symbols) }
       end
     end
@@ -80,17 +85,15 @@ module Markets
     end
 
     def first_closes
-      @first_closes ||= newest_closes((new_year - HOLIDAY_DAYS)...new_year)
+      @first_closes ||= newest_closes((@dates.begin - HOLIDAY_DAYS)...@dates.begin)
     end
 
     def last_closes
       @last_closes ||= begin
-        last_day = [new_year.end_of_year, Date.current].min
-        newest_closes([new_year, last_day - Asset::STALE_AFTER_DAYS].max..last_day)
+        last_day = [@dates.end, Date.current].min
+        newest_closes([@dates.begin, last_day - Asset::STALE_AFTER_DAYS].max..last_day)
       end
     end
-
-    def new_year = Date.new(@year, 1, 1)
 
     def newest_closes(dates)
       Assets::Value.where(asset_id: assets.values.map(&:id), date: dates)

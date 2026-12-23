@@ -237,7 +237,7 @@ RSpec.describe Assets::ReturnsStripService do
         ytd = described_class.call(asset: asset, today: today).find { |cell| cell[:label] == "YTD" }
 
         expect(ytd[:value]).to be_within(1e-9).of(21)
-        expect(Markets::YearService.call(year: 2026).sole.rows.sole.change).to be_within(1e-9).of(ytd[:value])
+        expect(Markets::PeriodService.call(dates: Date.new(2026).all_year).sole.rows.sole.change).to be_within(1e-9).of(ytd[:value])
       end
     end
 
