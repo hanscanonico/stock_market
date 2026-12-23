@@ -1224,6 +1224,7 @@ en:
     title: "Add Indicator"
     add_indicator: "Add Indicator"
     search_placeholder: "Search indicators..."
+    no_volume: "We have little or no trading volume for this asset over this period, so these indicators can't be drawn."
     add: "Add"
     remove: "Remove"
     edit_params: "Edit parameters"

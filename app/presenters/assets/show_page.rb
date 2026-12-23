@@ -6,6 +6,7 @@ module Assets
 
     SEO_DESCRIPTION_LENGTH = 155
     GUIDES_SHOWN = 4
+    VOLUME_SHARE = 0.02
     DIVIDEND_CATEGORIES = %w[stock etf].freeze
     OWN_AXES = { "interest_rate" => "rate_axis", "index" => "index_axis" }.freeze
     ELIDING_INITIAL = /\A[aeiouhàâäéèêëîïôöùûü]/i # French "de" → "d'" before a vowel or mute h
@@ -80,6 +81,9 @@ module Assets
 
       @price_stats ||= Assets::Value.price_stats(converted_asset_values)
     end
+
+    # Not "any": rates have a few stray volumes in 2005, and some indexes had real ones until their source stopped.
+    def volume? = asset_values.count { |value| value.volume.positive? } > asset_values.size * VOLUME_SHARE
 
     def returns_strip
       return @returns_strip if defined?(@returns_strip)

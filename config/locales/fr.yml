@@ -858,6 +858,7 @@ fr:
     title: "Ajouter un indicateur"
     add_indicator: "Ajouter un indicateur"
     search_placeholder: "Rechercher des indicateurs..."
+    no_volume: "Nous n'avons pas ou presque pas de volume d'échanges pour cet actif sur cette période : ces indicateurs ne peuvent pas être tracés."
     add: "Ajouter"
     remove: "Supprimer"
     edit_params: "Modifier les paramètres"

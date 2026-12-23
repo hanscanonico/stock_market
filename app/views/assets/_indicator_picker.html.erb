@@ -27,8 +27,12 @@
         <% IndicatorConfig.grouped_configs.each do |group, configs| %>
           <div class="indicator-picker-group" data-indicator-picker-target="group">
             <p class="indicator-picker-group-label"><%= t("indicator_groups.#{group}") %></p>
-            <% configs.each do |config| %>
-              <%= render "indicator_picker_row", config: config %>
+            <% if group == :volume && !@show.volume? %>
+              <p class="text-sm text-muted px-2"
+                 data-indicator-picker-target="row"
+                 data-name="<%= indicator_search_words(configs) %>"><%= t("indicator_picker.no_volume") %></p>
+            <% else %>
+              <%= render partial: "indicator_picker_row", collection: configs, as: :config %>
             <% end %>
           </div>
         <% end %>
