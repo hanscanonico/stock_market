@@ -1497,6 +1497,7 @@ en:
         strategy_key: "Strategy"
         horizon: "Round length"
       user:
+        current_password: "Current password"
         password: "Password"
         password_confirmation: "Password confirmation"
       indicator_alert:

@@ -11,6 +11,11 @@
   border-bottom: none;
 }
 
+.alert-gone:focus-visible {
+  outline: var(--border-width-2) solid var(--accent);
+  outline-offset: var(--border-width-2);
+}
+
 .alert-row-left {
   display: flex;
   flex-direction: column;

@@ -141,5 +141,23 @@ RSpec.describe "Watchlist" do
         end.to change(WatchlistItem, :count).by(-1)
       end
     end
+
+    describe "the star from the keyboard", :js do
+      before do
+        driven_by(Capybara.javascript_driver)
+        login_as(user, scope: :user)
+      end
+
+      it "keeps the focus and says what it does next", :aggregate_failures do
+        stock
+        visit instruments_path
+
+        find_button("Add to watchlist").send_keys(:enter)
+        expect(page).to have_css(".watchlist-toggle.active:focus[aria-label='Remove from watchlist']")
+
+        find_button("Remove from watchlist").send_keys(:enter)
+        expect(page).to have_css(".watchlist-toggle:not(.active):focus[aria-label='Add to watchlist']")
+      end
+    end
   end
 end

@@ -25,7 +25,7 @@ class SavedScreenersController < ApplicationController
     @saved_screener.update_columns(toggle_attributes) if toggle_attributes.any?
 
     respond_to do |format|
-      format.turbo_stream
+      format.turbo_stream { @pressed = toggle_attributes.keys.first }
       format.html { redirect_to saved_screeners_path }
     end
   end

@@ -382,6 +382,40 @@ RSpec.describe "Indicator Alerts", :js do
       end
       expect(page).to have_text(I18n.t("alerts.index.empty"))
     end
+
+    context "with two alerts and only a keyboard" do
+      let(:user) { create(:user, :pro) }
+
+      before { create(:indicator_alert, user: user, asset: create(:stock, symbol: "MSFT"), active: false) }
+
+      it "keeps the focus after a pause, and on what replaces a deleted alert", :aggregate_failures do
+        visit indicator_alerts_path
+
+        find_button("Pause").send_keys(:enter)
+        expect(page).to have_css("#indicator_alert_#{alert.id} button:focus", text: "Resume")
+
+        accept_confirm { within("#indicator_alert_#{alert.id}") { find_button("Delete").send_keys(:enter) } }
+        expect(page).to have_css("p.alert-row:focus", text: "Alert deleted.")
+        expect(page).to have_no_text("AAPL")
+
+        accept_confirm { find_button("Delete").send_keys(:enter) }
+        expect(page).to have_css("p:focus", text: I18n.t("alerts.index.empty"))
+        expect(page).to have_no_text("Alert deleted.")
+      end
+
+      it "starts at the top of the list again after the Back button", :aggregate_failures do
+        visit indicator_alerts_path
+        find_button("Pause").send_keys(:enter)
+        expect(page).to have_css("button:focus", text: "Resume")
+        click_link "New Alert"
+        expect(page).to have_current_path(new_indicator_alert_path)
+
+        page.go_back
+        expect(page).to have_button("Resume", count: 2)
+        expect(page).to have_no_css("[autofocus]")
+        expect(page).to have_no_css("button:focus")
+      end
+    end
   end
 
   describe "guest visitor" do

@@ -16,7 +16,7 @@
     </span>
 
     <%= button_to toggle_indicator_alert_path(indicator_alert), method: :patch, class: "btn btn-outline btn-sm",
-                                                                data: { turbo_stream: "" } do %>
+                                                                autofocus: local_assigns[:autofocus], data: { turbo_stream: "" } do %>
       <%= indicator_alert.active? ? t("alerts.actions.pause") : t("alerts.actions.resume") %>
     <% end %>
 

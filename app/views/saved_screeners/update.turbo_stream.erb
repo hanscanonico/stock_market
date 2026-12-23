@@ -1,1 +1,3 @@
-<%= turbo_stream.replace @saved_screener %>
+<%= turbo_stream.replace @saved_screener do %>
+  <%= render @saved_screener, pressed: @pressed %>
+<% end %>
