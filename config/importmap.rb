@@ -7,7 +7,6 @@ pin "chart_js_loader"
 pin "@hotwired/turbo-rails", to: "turbo.min.js"
 pin "@hotwired/stimulus", to: "stimulus.min.js"
 pin "@hotwired/stimulus-loading", to: "stimulus-loading.js"
-pin "@rails/actioncable", to: "actioncable.esm.js"
 pin_all_from "app/javascript/controllers", under: "controllers"
 
 # Self-hosted (vendor/javascript): cdn.jsdelivr.net is throttled/unreachable in
