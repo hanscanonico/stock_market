@@ -16,8 +16,8 @@ module InvestmentSimulationHelper
   end
 
   def formatted_return_percent(value)
-    sign = value >= 0 ? "+" : ""
-    "#{sign}#{format('%.2f', value)}%"
+    # A loss that rounds to zero stays a negative zero, which prints with its minus sign.
+    format("%+.2f%%", value.zero? ? 0 : value)
   end
 
   def return_difference(main_result, comparison_result)
