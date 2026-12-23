@@ -14,8 +14,8 @@ RSpec.describe "Arena agent page" do
       { Date.new(2026, 12, 1) => 100, Date.new(2026, 12, 18) => 99 }.each do |date, close|
         create(:stock_value, asset: spy, date: date, base_price: close)
       end
-      create(:arena_round, agent: agent, horizon: "month", started_on: Date.new(2026, 12, 1), starting_cash: 100_000,
-                           cash_balance: 102_360)
+      value_round(create(:arena_round, agent: agent, horizon: "month", started_on: Date.new(2026, 12, 1),
+                                       starting_cash: 100_000, cash_balance: 102_360))
     end
 
     it "says in search how the round stands against the S&P 500" do
@@ -39,6 +39,7 @@ RSpec.describe "Arena agent page" do
     held = { round: create(:arena_round, agent: agent, horizon: "month"), shares: 143_827.0591,
              asset: create(:stock_value, asset: create(:crypto, symbol: "DOGE-USD")).asset }
     create(:arena_position, **held)
+    value_round(held[:round])
     create(:arena_trade, **held, executed_on: Date.new(2026, 12, 7))
 
     get "/alpha-arena/#{agent.slug}"

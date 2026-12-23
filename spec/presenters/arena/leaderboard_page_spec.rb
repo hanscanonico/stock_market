@@ -84,7 +84,7 @@ RSpec.describe Arena::LeaderboardPage do
   end
 
   describe "#rows" do
-    it "ranks agents of the selected horizon by live unrealized return" do
+    it "ranks agents of the selected horizon by their return so far" do
       winner = create(:arena_agent, horizon: "week", name: "Winner")
       loser  = create(:arena_agent, horizon: "week", name: "Loser")
       create(:arena_agent, horizon: "month", name: "Monthly")
@@ -98,25 +98,13 @@ RSpec.describe Arena::LeaderboardPage do
       create(:arena_position, round: win_round, asset: up, shares: 1000)    # 110_000 → +10%
       lose_round = create(:arena_round, agent: loser, cash_balance: 0, starting_cash: 100_000)
       create(:arena_position, round: lose_round, asset: down, shares: 1000) # 90_000 → -10%
+      [win_round, lose_round].each { |round| value_round(round) }
 
       page = described_class.build(params: { horizon: "week" })
 
       expect(page.rows.pluck(:agent)).to eq([winner, loser])
       expect(page.rows.first[:rank]).to eq(1)
       expect(page.rows.first[:current_return]).to eq(10.0)
-    end
-
-    it "reads the daily snapshot instead of valuing the basket live" do
-      create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current) # sets latest_date
-      agent = create(:arena_agent, horizon: "week", name: "Snapshotted")
-      round = create(:arena_round, agent: agent, starting_cash: 100_000)
-      create(:arena_snapshot, round: round, date: Date.current, total_value: 123_000)
-
-      expect(Arena::ValuationService).not_to receive(:call)
-
-      row = described_class.build(params: { horizon: "week" }).rows.first
-
-      expect(row[:current_return]).to eq(23.0)
     end
 
     it "counts wins and averages settled returns per agent" do
@@ -198,6 +186,24 @@ RSpec.describe Arena::LeaderboardPage do
         expect(names(page)).to eq(["Late", "Early", "S&P 500"])
         expect(page.rows.to_h { |row| [row[:agent].name, row[:joined_on]] }).to eq("Early" => nil, "Late" => today - 1)
       end
+    end
+
+    it "measures the S&P 500 up to the last turn, though its next close is already in", :aggregate_failures do
+      open_round("Early", value: 103_000)
+      create(:stock_value, asset: Asset.find_by_symbol("SPY"), date: today + 1, base_price: 600)
+      page = described_class.build(params: {})
+
+      expect(page.benchmark_row.return_pct).to eq(2.0)
+      expect(page.rows.sole).to include(current_return: 3.0, edge: 1.0)
+    end
+
+    it "measures an agent that missed the last turn up to its own" do
+      open_round("Early", value: 103_000)
+      behind = create(:arena_round, agent: create(:arena_agent, horizon: "week", name: "Behind"), started_on: today - 4)
+      create(:arena_snapshot, round: behind, date: today - 1, total_value: 103_000)
+
+      expect(described_class.build(params: {}).rows.to_h { |row| [row[:agent].name, row[:edge]] })
+        .to eq("Early" => 1.0, "Behind" => -1.0)
     end
 
     it "measures the S&P 500 from the close that an early round first traded at" do

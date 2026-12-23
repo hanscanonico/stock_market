@@ -10,6 +10,7 @@ RSpec.describe "Arena agent detail page" do
     create(:stock_value, asset: stock, date: Date.current, base_price: 150)
     round = create(:arena_round, agent: agent, cash_balance: 10_000, starting_cash: 100_000)
     create(:arena_position, round: round, asset: stock, shares: 10, entry_price: 100)
+    value_round(round)
   end
 
   it "shows the agent name, round metadata, and open positions" do
