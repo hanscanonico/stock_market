@@ -42,6 +42,30 @@ RSpec.describe "Asset Comparison" do
       end
     end
 
+    it "gives no minus sign to a fall too small to show", :aggregate_failures do
+      Assets::Value.find_by!(asset: stock, date: 1.day.ago.to_date).update!(close: 149.995, low: 148.0)
+      Assets::Value.find_by!(asset: comparison_stock, date: 1.day.ago.to_date).update!(close: 300.0, low: 298.0)
+
+      visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
+
+      expect(find(".stat-item", text: "% Change:")).to have_text("% Change: 0.00%", normalize_ws: true)
+      within("#comparison_card") do
+        figures = all(".comparison-item, .comparison-stat-item").map { |item| item.text.squish }
+        expect(figures).to eq(["Apple Inc. +0.00%", "Microsoft Corp. +0.00%", "Performance Difference: +0.00%"])
+        expect(page).to have_no_css(".negative")
+      end
+    end
+
+    it "rounds a half up in the statistics as on the card", :aggregate_failures do
+      Assets::Value.find_by!(asset: stock, date: 3.days.ago.to_date).update!(close: 200.0, high: 200.0)
+      Assets::Value.find_by!(asset: stock, date: 1.day.ago.to_date).update!(close: 202.01, high: 203.0)
+
+      visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
+
+      expect(find(".stat-item", text: "% Change:")).to have_text("% Change: 1.01%", normalize_ws: true)
+      expect(find_by_id("comparison_card")).to have_text("Apple Inc. +1.01%", normalize_ws: true)
+    end
+
     it "names the first and last day compared" do
       visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
 

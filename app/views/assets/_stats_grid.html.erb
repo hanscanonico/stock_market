@@ -60,7 +60,7 @@
               <div class="stat-item">
                 <dt><%= t("assets.show.stats.percent_change") %></dt>
                 <dd class="<%= comparison_value_class(@show.price_stats[:percent_change]) %>">
-                  <%= format("%.2f", @show.price_stats[:percent_change]) %>%
+                  <%= number_to_percentage(@show.price_stats[:percent_change], precision: 2) %>
                 </dd>
               </div>
             <% end %>
