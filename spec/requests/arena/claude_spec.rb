@@ -48,15 +48,16 @@ RSpec.describe "Arena Claude page" do
     def published_tests(path)
       get path
       get page.at("a[href$='#published-tests']")["href"]
-      rows = page.css("h2#published-tests ~ figure").first.css("tbody tr")
-      rows.map { |row| [row.at("a")["href"], row.css("td").text.tr(",−", ".-").scan(/[+-]?\d+\.\d/)] }
+      section = page.at("h2#published-tests").xpath("following-sibling::*").take_while { |node| node.name != "h2" }
+      { sources: section.flat_map { |node| node.css("a[href^=http]").pluck("href") },
+        figures: section.map(&:text).join(" ").tr(",−", ".-").scan(/[+-]?\d+\.\d(?=[[:space:]]?%)/) }
     end
 
     it "leads to the same sources and figures in both languages, beside its own record", :aggregate_failures do
       english = published_tests("/alpha-arena/claude")
       expect(page.at("h2#published-tests ~ p a[href='/alpha-arena/claude']").parent.text).to include("So far, no.")
 
-      expect(english.size).to eq(7)
+      expect(english[:sources].size).to eq(9)
       expect(published_tests("/fr/alpha-arena/claude")).to eq(english)
       expect(page.at("h2#published-tests ~ p a[href='/fr/alpha-arena/claude']").parent.text)
         .to include("Pour l'instant, non.")

@@ -6,7 +6,7 @@
     <li>Backtests of language models are unreliable because the models were trained on text written after many of the dates being tested, so they may already "know" what happened.</li>
     <li>A fair test runs forward in time, charges fees and slippage, compares against buy-and-hold and a random baseline, lasts long enough, and publishes every decision.</li>
     <li>Short-term rankings are mostly noise: over a week or a month, a random portfolio can top a leaderboard.</li>
-    <li>Of seven published tests of Claude as a stock picker, six had it ahead of its index, but the live ones were short and the two academic replays found little or no skill at choosing stocks.</li>
+    <li>Of seven published tests of Claude as a stock picker, six had it ahead of its index, but the live ones were short, and the two that replayed past markets found little or no skill at choosing stocks.</li>
   </ul>
 </div>
 
@@ -75,7 +75,7 @@
 
 <h2 id="published-tests">What published tests have found</h2>
 
-<p>Several teams have let Claude pick stocks and published the result. The table holds the tests that we could read at the source, that give their dates, and that compare Claude with an index over the same days. We read them on December 23, 2026 and copied their figures without auditing them.</p>
+<p>Several teams have let Claude pick stocks and published the result. The table holds the tests that we could read at the source or in a press report, that give their dates, and that compare Claude with an index over the same days. We read them on December 23, 2026 and copied their figures without auditing them.</p>
 
 <figure class="article-data">
   <div class="article-table-wrap" role="region" tabindex="0" aria-label="Published tests of Claude as a stock picker">
@@ -126,24 +126,24 @@
       </tbody>
     </table>
   </div>
-  <figcaption class="article-data-caption">The index is the S&amp;P 500, or the CSI 300 for the Chinese stocks. A replay runs the model through past dates; the other five decided as the days went by.</figcaption>
+  <figcaption class="article-data-caption">The index is the S&amp;P 500, or the CSI 300 for the Chinese stocks. A replay runs the model through past dates; in the other five, it decided as the days went by.</figcaption>
 </figure>
 
 <p>Each result comes with limits that its headline number hides:</p>
 
 <ul>
   <li><strong>Rallies arena.</strong> Nine AI models each run a portfolio, and on December 22 they stood anywhere from +64.7% (GPT) to −30.6% (Qwen). With a spread that wide, luck alone could put a few far ahead. The arena's page doesn't say how costs are charged or whether the money is real. The two figures in the table come from the Claude portfolio's own note that day.</li>
-  <li><strong>The Claude Portfolio.</strong> People set the strategy and controlled the process; Claude supplied research and ideas. Investors had about $27 million copying its trades. About two months in, <a href="https://beincrypto.com/grok-vs-claude-stock-trading-comparison/">it was behind</a>: +2.6% against +8.3%.</li>
+  <li><strong>The Claude Portfolio.</strong> Press reports disagree on who decides. Finance Magnates, our source for the table, says that people set the strategy and controlled the process, with Claude supplying research and ideas. BeInCrypto says that every decision runs through Claude, and has it start in April. Investors had about $27 million copying its trades. About two months in, <a href="https://beincrypto.com/grok-vs-claude-stock-trading-comparison/">it was behind</a>: +2.6% against +8.3%.</li>
   <li><strong>AI Stock Challenge.</strong> Paper money, six models, from +30.2% (GPT-5) to −29.2% (Gemini 3.1 Pro). Its home page gives −1.3% for the index where Claude's page gives +0.3%.</li>
   <li><strong>First Page Sage.</strong> Eighteen days of paper trading. Its own conclusion is that "no AI agent beat the S&amp;P 500 by a meaningful margin".</li>
   <li><strong>FrontierPicks.</strong> Six weeks, with rules that changed on November 23. The site calls its lead "well inside what luck alone moves a record this young".</li>
-  <li><strong>US replay.</strong> Three Claude models, one run each with the company names hidden. They saw each headline only after it was published, and paid trading costs. Across 91 runs of six models, none showed a significant edge once its exposure to the market and to styles of stock was taken out. In the same study's replay of 2020, one Claude model did beat the index, with +25.4% against +17.2%.</li>
+  <li><strong>US replay.</strong> Three Claude models, one run each with the company names hidden. They saw each headline only after it was published, and paid trading costs. Across 91 runs of six models, none showed a significant edge once its exposure to the market and to styles of stock was taken out. The study also replayed two years that the models know from their training. As the market fell in 2022, all three did better than the index by holding less stock. In 2020, one of them beat it, with +25.4% against +17.2%.</li>
   <li><strong>Chinese replay.</strong> Five of the ten models beat the index. Claude Opus 4.7 came first for choosing stocks, but that part of its return was close to zero: most of the gain came from the market and the style of shares it held.</li>
 </ul>
 
-<p>Claude finished ahead of its index in six of the seven. That is weaker evidence than it looks. The five live tests lasted between 18 days and about 13 months, a winning test is more likely to be published than a losing one, and the two studies that separate choosing stocks from riding the market found little or no skill at choosing.</p>
+<p>Claude finished ahead of its index in six of the seven. That is weaker evidence than it looks. The five live tests lasted between 18 days and about 13 months, a winning test is more likely to be published than a losing one, and the two replays, which separate choosing stocks from riding the market, found little or no skill at choosing. Both replays are arXiv preprints, which go online without peer review.</p>
 
-<p>The most favourable study we read doesn't name its model. Researchers at Peking University had <a href="https://arxiv.org/abs/2601.11958">"a leading US AI model"</a> rate the Russell 1000 stocks from April 2025 to January 2026. The twenty it liked best returned about 50%, against roughly 26% for the index. The authors call their draft preliminary.</p>
+<p>The most favourable study we read doesn't name its model. Researchers at Peking University had <a href="https://arxiv.org/abs/2601.11958">"a leading US AI model"</a> rate the Russell 1000 stocks from April 2025 to January 2026. The twenty it liked best returned about 50%, against roughly 26% for the index. Part of that edge remained once the market and the style of shares were taken out. The authors put trading costs at less than a tenth of the daily edge, and call their draft preliminary.</p>
 
 <p>Our own test charges costs, starts every agent again at $100,000 each round, and runs a random agent beside Claude. <%= article_claude_record %> <%= link_to "Can Claude beat the S&P 500?", arena_claude_path %> lists every round.</p>
 
@@ -201,7 +201,7 @@
 <p>No method, AI or human, predicts prices reliably. Language models can analyse data and explain decisions, but they have no access to information the market has not already seen, and short-term price moves are largely unpredictable.</p>
 
 <h3>Can Claude beat the S&amp;P 500?</h3>
-<p>Most published tests put it ahead over a few weeks to about a year, which is too short to tell skill from luck. The two academic replays that separate choosing stocks from riding the market found little or no skill at choosing.</p>
+<p>Most published tests put it ahead over a few weeks to about a year, which is too short to tell skill from luck. Two of them replayed past markets and separated choosing stocks from riding the market: they found little or no skill at choosing.</p>
 
 <h3>Are AI trading bots profitable?</h3>
 <p>Some will be over any given period, by chance alone. The question is whether a bot beats buy-and-hold after fees over a long, forward-tested period, which most published claims do not demonstrate.</p>
