@@ -43,4 +43,13 @@ RSpec.describe Arena::WinRates do
 
     expect(rates).not_to be_any
   end
+
+  it "groups the tests by win rate, with what the median one left next to holding", :aggregate_failures do
+    [[10, 5], [3, 110], [5, -47.5], [5, 5]].zip(%w[golden_cross breakout rsi_30_70 macd_crossover]) do |(won, made), key|
+      store(key, winning_trades_count: won, total_return_pct: made, benchmark_return_pct: 5, days_invested_pct: won * 10)
+    end
+
+    expect(rates.bands.map { |band| band.to_h.values }).to eq([[0, 35, 1, 1, 200, 30], [35, 50, 2, 0, 75, 50],
+                                                               [70, 100, 1, 0, 100, 100]])
+  end
 end

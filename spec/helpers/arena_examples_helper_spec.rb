@@ -34,7 +34,7 @@ RSpec.describe ArenaExamplesHelper do
                              average_loss_pct: -1, days_invested_pct: nil)
     end
 
-    expect(helper.arena_win_rate(few)).to eq(["3 of 4", "closed trades, too few for a rate"])
-    expect(helper.arena_win_rate(enough)).to eq(["75%", "900 of 1,200 closed trades"])
+    expect(helper.arena_trades_won(few)).to eq(["3 of 4", "closed trades, too few for a rate"])
+    expect(helper.arena_trades_won(enough)).to eq(["75%", "900 of 1,200 closed trades"])
   end
 end

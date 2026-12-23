@@ -36,6 +36,7 @@ module Arena
     def stance = symbol && Stance.after(result.backtest.last_trade)
 
     def guide = template.article
+    def win_rates? = WinRatePage.build.present?
     def stop_loss_tests? = StopLossPage.build.present?
 
     def beat_holding? = result.lead&.positive?

@@ -1,0 +1,44 @@
+fr:
+  arena:
+    win_rate:
+      headline: "Gagner plus souvent rapporte-t-il plus\_?"
+      question: "Gagner plus souvent rapporte-t-il plus\_?"
+      see: "Voir le taux de réussite de chaque test"
+      extremes: "Sur le S&P 500, «\_%{most}\_» gagne le plus souvent\_: %{most_share} de ses transactions. Cette stratégie a transformé %{stake} en %{most_value}. «\_%{least}\_» gagne le moins souvent, dans %{least_share} des cas, et finit avec %{least_value}."
+      often: "Sur les %{total} tests d'un seul actif qui gagnent plus d'une transaction sur deux, la simple conservation est battue %{won} fois."
+      seldom: "Sur les %{total} autres, elle est battue %{won} fois."
+      scope: "%{strategies} stratégies connues, sur %{assets} actifs pris un par un, du %{from} au %{to}."
+      bands:
+        heading: "Les résultats selon le taux de réussite"
+        answer: "Dans le groupe qui gagne le moins souvent, le test médian finit avec %{least} de ce que donnait la conservation de l'actif. Dans le groupe qui gagne le plus souvent, il finit avec %{most}."
+        lowest: "%{to} ou moins"
+        middle: "De %{from} à %{to}"
+        highest: "Plus de %{from}"
+        tests: "Tests"
+        beat: "Mieux que conserver"
+        kept: "Montant final / conservation"
+        note: "Les deux dernières colonnes sont des médianes\_: la moitié du groupe est au-dessus, l'autre au-dessous. Un montant final de 50% signifie que la stratégie finit avec la moitié de ce que donnait la simple conservation."
+      one_asset:
+        heading: "Les taux de réussite sur le S&P 500"
+      every_test:
+        heading: "Le taux de réussite de chaque test"
+        legend: "La part de transactions gagnantes. En vert et en gras\_: le test fait aussi mieux que la simple conservation de l'actif. Sous %{count} positions revendues, le compte remplace le taux."
+        winner: "%{result}, et mieux que conserver"
+      why:
+        heading: "Pourquoi un taux de réussite élevé ne suffit pas"
+        size: "Un taux de réussite compte les gains, pas ce que chacun rapporte."
+        sizes: "Sur le S&P 500, «\_%{strategy}\_» a gagné sur %{share} de ses positions revendues. Son gain moyen était de %{win}, sa perte moyenne de %{loss}."
+        break_even: "Le taux de réussite qui équilibre les comptes est la perte moyenne divisée par la somme du gain moyen et de la perte moyenne. Avec des gains de 2% et des pertes de 1%, une transaction gagnante sur trois suffit. Avec des gains de 1% et des pertes de 3%, il en faut trois sur quatre."
+        cash: "Vendre au premier gain donne beaucoup de petits gains, puis des jours ou des mois en liquidités jusqu'au signal suivant. Si l'actif monte entre-temps, la stratégie n'en profite pas. C'est pourquoi les tableaux donnent aussi le temps investi."
+        drops: "Le temps passé en liquidités a aussi un avantage\_: sur ces %{total} tests, la plus forte baisse a été moins profonde qu'en conservant l'actif dans %{calmer} cas."
+      method:
+        won: "Chaque test part de %{stake} et paie des frais de transaction. Une transaction est gagnante si la vente rapporte plus que l'achat n'a coûté, ces frais compris."
+        closed: "Une position encore ouverte le dernier jour ne compte pas comme une transaction. Les tests qui ont revendu moins de %{count} positions sont laissés hors des groupes et des totaux."
+      offer:
+        heading: "Combien de fois vos règles auraient-elles gagné\_?"
+        body: "Écrivez vos règles d'achat et de vente, choisissez vos actifs, et voyez le taux de réussite à côté de ce qu'il a rapporté."
+      seo:
+        title: "Taux de réussite en trading\_: %{total} tests comparés"
+      llms_txt:
+        title: "Gagner plus souvent rapporte-t-il plus\_?"
+        description: "Taux de réussite, gain et perte moyens et temps investi de stratégies de trading connues, chacune testée sur un actif à la fois pendant dix ans au plus, à côté de la simple conservation."
