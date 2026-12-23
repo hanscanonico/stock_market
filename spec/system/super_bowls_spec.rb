@@ -44,7 +44,7 @@ RSpec.describe "Super Bowl indicator" do
     end
 
     it "sets the last twenty full years apart in a long history" do
-      seed((1966..2025).index_by { |year| "#{year}-12-30" })
+      seed((1966..2025).index_by { |year| "#{year}-12-31" })
       visit "/super-bowl-indicator"
 
       expect(page).to have_text("Over the last 20 full years, the rule was right in 9, and “stocks will rise” in 20.")

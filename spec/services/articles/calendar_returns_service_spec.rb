@@ -55,6 +55,21 @@ RSpec.describe Articles::CalendarReturnsService do
     end
   end
 
+  context "with a year that has just ended" do
+    { "2026-12-30" => ["2027-01-01", true], "2026-12-31" => ["2027-01-01", false],
+      "2022-12-29" => ["2023-01-01", true], "2022-12-30" => ["2023-01-01", false] }.each do |last_close, (today, running)|
+      context "with a last close on #{last_close}" do
+        let(:closes) { { Date.new(Date.parse(last_close).year - 1, 12, 31) => 100.0, Date.parse(last_close) => 110.0 } }
+
+        it "#{running ? 'waits for the close of' : 'is full at the close of'} its last weekday" do
+          travel_to(Date.parse(today))
+
+          expect(described_class.call(symbol: "^TEST").rows.sole.ytd).to be(running)
+        end
+      end
+    end
+  end
+
   context "with a last session that the price source lacks" do
     let(:closes) { { Date.new(2021, 12, 31) => 100.0, Date.new(2022, 12, 30) => 80.0, Date.new(2023, 12, 29) => 100.0 } }
 

@@ -9,7 +9,7 @@ RSpec.describe SuperBowls::IndexPage do
 
   # The last close of each year, one point above the one before.
   def seed_year_ends(years)
-    dates = years.map { |year| Date.new(year, 12, 30) }
+    dates = years.map { |year| Date.new(year, 12, 31) }
     seed_asset_values(create(:index, symbol: "^GSPC"), dates) { |_date, i| { close: 100 + i } }
   end
 
@@ -36,7 +36,7 @@ RSpec.describe SuperBowls::IndexPage do
   end
 
   it "never counts a flat year as a rise" do
-    seed_asset_values(create(:index, symbol: "^GSPC"), (2023..2026).map { |year| Date.new(year, 12, 30) }) { { close: 100 } }
+    seed_asset_values(create(:index, symbol: "^GSPC"), (2023..2026).map { |year| Date.new(year, 12, 31) }) { { close: 100 } }
 
     # The team of 2024 came from the AFC, so the rule called for a fall.
     expect(page.record).to have_attributes(total: 3, rises: 0, right: 1)

@@ -62,8 +62,8 @@ module Articles
 
     def converted(closes, rate)
       closes.filter_map do |date, close|
-        _, dollars = close_near(rate, date)
-        [date, close / dollars] if dollars
+        quoted_on, dollars = close_near(rate, date)
+        [quoted_on, close / dollars] if dollars
       end
     end
 
@@ -73,9 +73,8 @@ module Articles
       Row.new(year: date.year, change: change_percent(previous, close), ytd: date == as_of && unfinished?(date))
     end
 
-    def unfinished?(date)
-      date.year == Date.current.year || !year_end?(date)
-    end
+    # On January 1 some assets still wait for the last close of the year.
+    def unfinished?(date) = date < date.end_of_year.next_day.prev_weekday
 
     # A hole in the history leaves a year without its December close; such a year is dropped, never guessed.
     def comparable?(previous_date, date, as_of)
