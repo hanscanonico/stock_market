@@ -68,6 +68,17 @@ RSpec.describe Markets::PeriodService do
     expect(changes(:sectors)).to eq([["XLE", 39.0], ["XLK", 18.0]])
   end
 
+  it "ignores the lone weekend quotes of a currency", :aggregate_failures do
+    travel_to(Time.utc(2027, 3, 2, 9))
+    seed(:foreign_exchange, "EURUSD=X", "2027-01-29" => 1.10, "2027-02-26" => 1.21)
+    seed(:foreign_exchange, "GBPUSD=X", "2027-01-29" => 1.20, "2027-01-30" => 1.30, "2027-02-26" => 1.26, "2027-02-27" => 1.40)
+    seed(:foreign_exchange, "USDJPY=X", "2027-01-29" => 150.0, "2027-01-31" => 160.0, "2027-02-26" => 153.0, "2027-02-28" => 170.0)
+    currencies = described_class.call(dates: Date.new(2027, 2).all_month).sole
+
+    expect(currencies.rows.map { |row| [row.symbol, row.change.round(2)] }).to eq([["EURUSD=X", 10.0], ["GBPUSD=X", 5.0], ["USDJPY=X", 2.0]])
+    expect(currencies.dates).to eq(first: Date.new(2027, 1, 29), last: Date.new(2027, 2, 26))
+  end
+
   it "names every asset it lists in both languages, and lists only assets we follow", :aggregate_failures do
     symbols = described_class::GROUPS.values.flatten
 

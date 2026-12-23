@@ -90,8 +90,11 @@ module Markets
       end
     end
 
+    # The source gives currencies a lone quote on some weekends, not the same ones for every pair.
     def newest_closes(dates)
+      weekend_traded = assets.values_at(*GROUPS[:crypto]).compact
       Assets::Value.where(asset_id: assets.values.map(&:id), date: dates)
+                   .where("EXTRACT(ISODOW FROM date) < 6 OR asset_id IN (?)", weekend_traded)
                    .select("DISTINCT ON (asset_id) asset_id, date, close")
                    .reorder(:asset_id, date: :desc)
                    .index_by(&:asset_id)
