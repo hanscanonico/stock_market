@@ -241,17 +241,21 @@ RSpec.describe "Alpha Arena" do
   end
 
   it "shows a first round without empty columns, with the day each latecomer joined and the last finished week" do
-    create(:arena_round, agent: create(:arena_agent, horizon: "year", name: "Founder"), started_on: Date.current - 100)
+    create(:arena_round, agent: create(:arena_agent, horizon: "year", name: "Founder"), started_on: Date.current - 20)
     create(:arena_round, agent: create(:arena_agent, horizon: "year", name: "Newcomer"), started_on: Date.current - 9)
     create(:arena_round, :settled, horizon: "week", started_on: Date.current - 10, rank: 1)
-    create(:stock_value, asset: create(:etf, symbol: "SPY"), date: Date.current - 100, base_price: 500)
+    spy = create(:etf, symbol: "SPY")
+    [20, 0].each { |days| create(:stock_value, asset: spy, date: Date.current - days, base_price: 500) }
 
     visit alpha_arena_path(horizon: "year")
 
     aggregate_failures do
       expect(page).to have_css(".assets-table thead th", count: 6)
+      expect(page).to have_css(".arena-benchmark-row td[colspan='3']")
+      expect(page).to have_no_text("Avg Return")
       expect(page).to have_css("tr", text: /Newcomer.*Joined on/m)
       expect(page).to have_no_css("tr", text: /Founder.*Joined on/m)
+      expect(page).to have_text("Last finished round (1 Week), ")
       expect(page).to have_link(I18n.t("arena.results.see"), href: %r{/week/})
     end
   end

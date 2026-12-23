@@ -88,8 +88,9 @@ module Arena
     # Of the horizons with a finished round, the one under way for longest: a round that has just begun shows little
     # but the cost of its first trades.
     def opening_horizon
-      starts = Arena::Round.status_open.joins(:agent).merge(Arena::Agent.active.listed)
-                           .where(horizon: FinishedRound.horizons).group(:horizon).minimum(:started_on)
+      finished = FinishedRound.ranked(HORIZONS).select(:horizon)
+      starts = Arena::Round.status_open.where(horizon: finished).joins(:agent).merge(Arena::Agent.active.listed)
+                           .group(:horizon).minimum(:started_on)
       starts.min_by { |horizon, started_on| [started_on, -HORIZONS.index(horizon)] }&.first || Arena::Agent::SHORTEST_HORIZON
     end
 
