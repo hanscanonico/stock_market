@@ -46,6 +46,24 @@ RSpec.describe "Navbar Dropdown", :js do
     end
   end
 
+  describe "coming back to a page left with the menu open" do
+    # The address changes before the page does, so only the heading tells which page is there.
+    it "shows the menu closed", :aggregate_failures do
+      visit root_path
+      click_link I18n.t("nav.screener")
+      expect(page).to have_css("h1", text: I18n.t("nav.screener"))
+      find(".navbar-dropdown-trigger").click
+      find(".navbar-dropdown-menu:not([hidden])")
+      page.go_back
+      expect(page).to have_no_css("h1", text: I18n.t("nav.screener"))
+      page.go_forward
+      expect(page).to have_css("h1", text: I18n.t("nav.screener"))
+
+      expect(page).to have_css(".navbar-dropdown-menu[hidden]", visible: :hidden)
+      expect(page).to have_css(".navbar-dropdown-trigger[aria-expanded='false']")
+    end
+  end
+
   describe "menu content" do
     it "shows the user email, account link, and sign out button", :aggregate_failures do
       visit root_path
