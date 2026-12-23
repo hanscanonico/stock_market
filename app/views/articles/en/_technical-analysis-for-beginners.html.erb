@@ -174,14 +174,16 @@
 <ul>
   <li><strong>Read real charts.</strong> Every <%= link_to "instrument page", instruments_path %> shows the full daily price history with around 47 indicators you can overlay, from moving averages and RSI to Ichimoku and Heikin Ashi. Start with a well-known chart such as <%= link_to_instrument "AAPL", "Apple" %> or the <%= link_to_instrument "^GSPC", "S&P 500" %> and apply the checklist above.</li>
   <li><strong>Scan for setups.</strong> The <%= link_to "stock screener", screeners_path %> finds every asset where one indicator condition is true, for example RSI below 30 or the price crossing above its 50-day average. The <%= link_to_article "stock-screener-guide" %> walks through it.</li>
-  <li><strong>Let alerts watch for you.</strong> <%= link_to "Indicator alerts", indicator_alerts_path %> email you once a day when a condition is met, so you are not staring at charts. See <%= link_to_article "stock-alerts-technical-indicators" %>.</li>
+  <li><strong>Let alerts watch for you.</strong> <%= link_to_alerts "Indicator alerts" %> email you once a day when a condition is met, so you are not staring at charts. See <%= link_to_article "stock-alerts-technical-indicators" %>.</li>
   <li><strong>Test a rule on past prices.</strong> A backtest shows what your rule would have done, costs included. Read <%= link_to_article "backtest-trading-strategy" %> first, because a good result is easy to get and easy to misread.</li>
   <li><strong>Watch ideas traded with fake money.</strong> In <%= link_to "Alpha Arena", alpha_arena_path %>, rule-based agents such as an RSI mean-reverter and a Bollinger breakout hunter compete with $100,000 in simulated money per round, alongside AI agents with public decision logs.</li>
 </ul>
 
 <p>Keep a written journal of each analysis: the date, what you saw, what you decided and what happened. After 30 or 40 entries, you will know far more about which signals suit you than any article can tell you.</p>
 
-<p class="article-cta"><%= link_to "Open a chart and practice", instruments_path, class: "btn btn-primary" %></p>
+<p>For a first journal entry, take the last five years of the S&amp;P 500 with the 200-day average and the 14-day RSI, and work through the checklist.</p>
+
+<p class="article-cta"><%= link_to "Practice on the S&P 500 chart", instrument_path(symbol: "^GSPC", sma_periods: [200], rsi_periods: [14], start_date: 5.years.ago.to_date), rel: "nofollow", class: "btn btn-primary" %></p>
 
 <h2 id="faq">FAQ</h2>
 

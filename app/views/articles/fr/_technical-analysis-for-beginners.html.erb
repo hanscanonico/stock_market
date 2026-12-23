@@ -174,14 +174,16 @@
 <ul>
   <li><strong>Lire de vrais graphiques.</strong> Chaque <%= link_to "page d'instrument", instruments_path %> affiche tout l'historique quotidien avec environ 47 indicateurs superposables, des moyennes mobiles et du RSI jusqu'à Ichimoku et Heikin Ashi. Commencez par un graphique connu, <%= link_to_instrument "AAPL", "Apple" %> ou le <%= link_to_instrument "^GSPC", "S&P 500" %>, et appliquez la grille ci-dessus.</li>
   <li><strong>Chercher des configurations.</strong> Le <%= link_to "screener", screeners_path %> repère tous les actifs qui remplissent une condition d'indicateur, par exemple un RSI sous 30 ou un cours qui franchit sa moyenne à 50 jours. Le <%= link_to_article "stock-screener-guide" %> en détaille l'usage.</li>
-  <li><strong>Laisser les alertes surveiller.</strong> Les <%= link_to "alertes sur indicateurs", indicator_alerts_path %> vous envoient un e-mail une fois par jour quand une condition est remplie, sans rester devant les écrans. Voir <%= link_to_article "stock-alerts-technical-indicators" %>.</li>
+  <li><strong>Laisser les alertes surveiller.</strong> Les <%= link_to_alerts "alertes sur indicateurs" %> vous envoient un e-mail une fois par jour quand une condition est remplie, sans rester devant les écrans. Voir <%= link_to_article "stock-alerts-technical-indicators" %>.</li>
   <li><strong>Tester une règle sur le passé.</strong> Un backtest montre ce que votre règle aurait donné, frais compris. Lisez d'abord <%= link_to_article "backtest-trading-strategy" %>, car un beau résultat est facile à obtenir et facile à mal lire.</li>
   <li><strong>Voir des idées appliquées en argent fictif.</strong> Dans l'<%= link_to "Alpha Arena", alpha_arena_path %>, des agents à règles fixes, comme un acheteur de RSI survendu ou un chasseur de cassures de Bollinger, s'affrontent avec 100 000 $ fictifs par manche, aux côtés d'agents IA dont le journal de décisions est public.</li>
 </ul>
 
 <p>Tenez un journal écrit de chaque analyse : la date, ce que vous avez vu, ce que vous avez décidé et ce qui s'est passé. Au bout de 30 ou 40 entrées, vous saurez bien mieux qu'avec n'importe quel article quels signaux vous conviennent.</p>
 
-<p class="article-cta"><%= link_to "Ouvrir un graphique et s'exercer", instruments_path, class: "btn btn-primary" %></p>
+<p>Pour une première entrée du journal, prenez les cinq dernières années du S&amp;P 500 avec la moyenne à 200 jours et le RSI 14, puis suivez la grille point par point.</p>
+
+<p class="article-cta"><%= link_to "S'exercer sur le graphique du S&P 500", instrument_path(symbol: "^GSPC", sma_periods: [200], rsi_periods: [14], start_date: 5.years.ago.to_date), rel: "nofollow", class: "btn btn-primary" %></p>
 
 <h2 id="faq">FAQ</h2>
 

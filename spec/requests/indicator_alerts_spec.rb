@@ -115,6 +115,7 @@ RSpec.describe "IndicatorAlerts" do
 
     it "opens the member's own alerts once signed in" do
       get indicator_alerts_path
+      follow_redirect!
       sign_in_through_the_form
 
       expect(response).to redirect_to(indicator_alerts_path)
@@ -122,6 +123,7 @@ RSpec.describe "IndicatorAlerts" do
 
     it "forgets a link that was only hovered" do
       get indicator_alerts_path, headers: { "X-Sec-Purpose" => "prefetch" }
+      get response.location, headers: { "X-Sec-Purpose" => "prefetch" }
       sign_in_through_the_form
 
       expect(response).to redirect_to(root_path)
@@ -129,7 +131,7 @@ RSpec.describe "IndicatorAlerts" do
 
     it "leaves an alert that is waiting where it was", :aggregate_failures do
       get new_indicator_alert_path(indicator_kind: "rsi")
-      get indicator_alerts_path
+      get stock_alerts_path
       sign_in_through_the_form
 
       expect(response).to redirect_to(new_indicator_alert_path(indicator_kind: "rsi"))

@@ -132,7 +132,9 @@
 
 <p>Le même calcul joue dans l'autre sens : quand les taux baissent, ce sont les obligations longues qui montent le plus, ce qui explique qu'elles aient souvent amorti les portefeuilles d'actions pendant les récessions. Ce rôle, et la place à leur donner, sont traités dans <%= link_to_article "asset-allocation-diversification" %>.</p>
 
-<p class="article-cta"><%= link_to "Comparer les taux sur un graphique", instruments_path(category: "interest_rate"), class: "btn btn-primary" %></p>
+<p>Pour suivre la pente de la courbe, placez sur un même graphique les deux taux qui la mesurent : le 10 ans et le 3 mois, depuis 2000. La courbe est inversée partout où la ligne du 3 mois passe au-dessus de celle du 10 ans, et les chiffres sous le graphique donnent l'écart entre les deux au premier et au dernier jour.</p>
+
+<p class="article-cta"><%= link_to "Comparer les deux taux sur un graphique", instrument_path(symbol: "^TNX", compare_with: "^IRX", start_date: "2000-01-01"), class: "btn btn-primary" %></p>
 
 <h2 id="faq">Questions fréquentes</h2>
 
