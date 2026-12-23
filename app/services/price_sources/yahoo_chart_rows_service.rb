@@ -24,7 +24,7 @@ module PriceSources
       bars = sessions
       return [] if bars.empty?
 
-      rows = adjusted(bars).reject { |row| no_data?(row) }
+      rows = adjusted(with_quoted_close(bars)).reject { |row| no_data?(row) }
       return [] if rows.empty?
 
       finished_sessions(rows).map { |row| stored(in_major_units(row)) }
@@ -173,6 +173,21 @@ module PriceSources
       return bars unless bars.size > 1 && bars[-1][:date] == bars[-2][:date]
 
       bars[0...-2] + [bars[-1]]
+    end
+
+    # Yahoo can leave a session's close out of its bar for a day or two and give it in the quote alone (ADR 0009).
+    def with_quoted_close(bars)
+      price, stamp = @meta.values_at("regularMarketPrice", "regularMarketTime")
+      return bars unless price.is_a?(Numeric) && stamp.is_a?(Numeric)
+
+      session = zone.at(stamp).to_date
+      bars.map do |bar|
+        bar[:date] == session && only_close_missing?(bar) ? bar.merge(close: price.to_f, adjclose: price.to_f) : bar
+      end
+    end
+
+    def only_close_missing?(bar)
+      bar[:close].nil? && bar.values_at(:open, :high, :low).all?
     end
 
     def adjusted(bars)

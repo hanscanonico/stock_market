@@ -136,6 +136,56 @@ RSpec.describe PriceSources::YahooChartRowsService do
         expect(described_class.call(foreign, now: saturday).sole[:dividends]).to eq(0.42)
       end
 
+      describe "a bar sent without its close" do
+        let(:meta) { super().merge("regularMarketPrice" => 341.54, "regularMarketTime" => Time.utc(2026, 11, 6, 21).to_i) }
+        let(:friday) { bar(Time.utc(2026, 11, 6, 14, 30), 345.0) }
+
+        def rows_without_close(bars, now: saturday)
+          answer = chart(bars)
+          answer["indicators"]["quote"][0]["close"] = [*bars[..-2].pluck(:close), nil]
+          answer["indicators"]["adjclose"][0]["adjclose"] = [*bars[..-2].pluck(:adjclose), nil]
+          yield answer if block_given?
+          described_class.call(answer, now: now)
+        end
+
+        it "takes the last regular price of the same session, and leaves the other bars alone" do
+          rows = rows_without_close([bar(Time.utc(2026, 11, 5, 14, 30), 340.0, adjclose: 339.0), friday])
+          expect(rows.map { |row| row.values_at(:date, :open, :close) })
+            .to eq([[Date.new(2026, 11, 5), 339.0, 339.0], [Date.new(2026, 11, 6), 345.0, 341.54]])
+        end
+
+        it "converts the quoted price from pence too" do
+          meta["currency"] = "GBp"
+          expect(rows_without_close([friday]).sole.values_at(:open, :close)).to eq([3.45, 3.4154])
+        end
+
+        it "stays without a close if the last price is from another session" do
+          meta["regularMarketTime"] = Time.utc(2026, 11, 5, 21).to_i
+          expect(rows_without_close([friday]).sole).to include(open: nil, close: nil, volume: 1000)
+        end
+
+        it "stays without a close if the answer has no last price" do
+          meta.delete("regularMarketPrice")
+          expect(rows_without_close([friday]).sole).to include(open: nil, close: nil, volume: 1000)
+        end
+
+        it "makes no bar from the last price alone" do
+          rows = rows_without_close([bar(Time.utc(2026, 11, 5, 14, 30), 340.0), friday.merge(volume: nil)]) do |answer|
+            %w[open high low].each { |field| answer["indicators"]["quote"][0][field][-1] = nil }
+          end
+          expect(rows.sole[:date]).to eq(Date.new(2026, 11, 5))
+        end
+
+        it "still leaves out the session while it trades" do
+          noon = Time.utc(2026, 11, 6, 17)
+          meta.merge!("regularMarketTime" => noon.to_i, "currentTradingPeriod" => {
+            "regular" => { "start" => Time.utc(2026, 11, 6, 14, 30).to_i, "end" => Time.utc(2026, 11, 6, 21).to_i }
+          })
+          expect(rows_without_close([bar(Time.utc(2026, 11, 5, 14, 30), 340.0), friday], now: noon + 60).pluck(:date))
+            .to eq([Date.new(2026, 11, 5)])
+        end
+      end
+
       it "leaves out prices an infinite adjusted close would make" do
         rows = described_class.call(chart([bar(Time.utc(2026, 11, 5, 14, 30), 100.0, adjclose: Float::INFINITY)]),
                                     now: saturday)
