@@ -37,7 +37,7 @@
     </span>
     <span data-indicator-alert-target="comparePeriodField" hidden>
       <%= f.number_field :compare_period, value: rule.compare_period, min: 2, step: 1, list: "config_#{side}_#{index}_compare_periods", class: "form-input",
-                                  "aria-label": t("alerts.form.period"), data: { indicator_alert_target: "comparePeriodSelect" } %>
+                                          "aria-label": t("alerts.form.period"), data: { indicator_alert_target: "comparePeriodSelect" } %>
       <datalist id="config_<%= side %>_<%= index %>_compare_periods"></datalist>
     </span>
     <span data-indicator-alert-target="compareOutputField" hidden>
