@@ -572,7 +572,7 @@ fr:
       return_difference: "Différence de rendement :"
       value_difference: "Différence de valeur :"
       two_currencies: "Ces deux résultats sont dans des devises différentes. Chaque rendement est dans la devise de l'actif, sans les variations de change."
-      futures: "Les cours des matières premières sont ceux de contrats à terme, qui expirent. Pour rester investi, un détenteur remplace chaque contrat par le suivant, à un autre prix, et peut obtenir plus ou moins que ce résultat, parfois de beaucoup."
+      futures: "Les cours des matières premières affichés ici sont ceux de contrats à terme, qui arrivent à échéance. Pour rester investi, un détenteur remplace chaque contrat par le suivant, à un autre prix, et peut obtenir plus ou moins que ce résultat, parfois de beaucoup."
       frequency: "Fréquence :"
       investment_count: "Nombre d'investissements :"
       total_shares: "Total des parts :"
