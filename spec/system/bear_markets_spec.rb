@@ -38,7 +38,7 @@ RSpec.describe "Bear markets" do
 
     it "opens from the guides on the CAC 40 and on bear markets", :aggregate_failures do
       { "performance-cac-40-historique" => "marchés baissiers du CAC 40",
-        "marche-haussier-vs-baissier" => "chaque baisse de 20 % du S&P 500 et du CAC 40, et ce qui a suivi" }.each do |slug, link|
+        "marche-haussier-vs-baissier" => "chaque baisse de 20\u00a0% du S&P 500 et du CAC 40, et ce qui a suivi" }.each do |slug, link|
         visit "/fr/articles/#{slug}"
         click_link link
         expect(page).to have_current_path("/fr/bear-markets")

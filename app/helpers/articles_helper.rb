@@ -9,7 +9,7 @@ module ArticlesHelper
 
   def link_to_article(id, text = nil, **)
     article = Article.find(id)
-    link_to(text || article.title, article_path(slug: article.slug), **)
+    link_to(FrenchSpacing.keep(text || article.title), article_path(slug: article.slug), **)
   end
 
   def link_to_instrument(symbol, text = nil, **)

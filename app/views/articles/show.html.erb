@@ -19,8 +19,8 @@
   <article>
     <header class="article-header">
       <p class="eyebrow"><%= link_to @page.category_name, articles_path(anchor: @page.category.dasherize) %></p>
-      <h1 class="article-title"><%= @page.headline %></h1>
-      <p class="article-dek"><%= @page.description %></p>
+      <h1 class="article-title"><%= FrenchSpacing.keep(@page.headline) %></h1>
+      <p class="article-dek"><%= FrenchSpacing.keep(@page.description) %></p>
       <p class="article-meta">
         <span><%= @page.date_label %> <%= article_date(@page.updated_on) %></span>
         <span aria-hidden="true">·</span>
@@ -73,8 +73,8 @@
       <ul class="article-related-list">
         <% @page.related.each do |related| %>
           <li class="article-related-item">
-            <%= link_to related.title, article_path(related.slug), class: "article-related-link" %>
-            <p class="article-related-description"><%= related.description %></p>
+            <%= link_to_article related.id, class: "article-related-link" %>
+            <p class="article-related-description"><%= FrenchSpacing.keep(related.description) %></p>
           </li>
         <% end %>
       </ul>
