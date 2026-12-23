@@ -59,12 +59,44 @@ RSpec.describe "Guides that say on which period the chart opens an indicator" do
     read("stochastic-oscillator", :en)
     expect_sentences("It opens on a #{stochastic}-session lookback; tick 14 and untick #{stochastic} for the standard 14, 3, 3.",
                      "To see it on our chart, tick 14 and untick #{stochastic}.",
-                     "On our chart it opens on #{stochastic} and also offers 9, 14 and 21.")
+                     "On our chart, the stochastic opens on #{stochastic} and also offers 9, 14 and 21.")
 
     read("stochastic-oscillator", :fr)
     expect_sentences("Il s'ouvre sur une fenêtre de #{stochastic} séances ; cochez 14 et décochez #{stochastic} pour le standard 14, 3, 3.",
                      "Pour le voir sur notre graphique, cochez 14 et décochez #{stochastic}.",
-                     "Sur notre graphique, il s'ouvre sur #{stochastic} et propose aussi 9, 14 et 21.")
+                     "Sur notre graphique, le stochastique s'ouvre sur #{stochastic} et propose aussi 9, 14 et 21.")
+  end
+
+  it "says which periods to tick for the volume indicators", :aggregate_failures do
+    mfi, cmf, force_index = %i[mfi cmf force_index].map { |kind| opens_on(kind) }
+
+    read("volume-indicators-obv-mfi-cmf", :en)
+    expect_sentences("The usual setting is 14 sessions, with lines at 80 and 20", "usually smoothed with a 13-period EMA",
+                     "tick 14 and untick #{mfi} for the MFI, tick 20 and untick #{cmf} for the CMF, " \
+                     "and tick 13 and untick #{force_index} for the Force Index.")
+
+    read("volume-indicators-obv-mfi-cmf", :fr)
+    expect_sentences("Le réglage habituel est de 14 séances, avec des lignes à 80 et 20", "généralement lissé sur une moyenne exponentielle à 13",
+                     "cochez 14 et décochez #{mfi} pour le MFI, cochez 20 et décochez #{cmf} pour le CMF, " \
+                     "puis cochez 13 et décochez #{force_index} pour le Force Index.")
+  end
+
+  it "says which periods to tick for a golden cross", :aggregate_failures do
+    read("golden-cross-death-cross", :en)
+    expect_sentences("add the SMA from the indicator picker, tick 50 and 200, and untick #{opens_on(:sma)}.")
+
+    read("golden-cross-death-cross", :fr)
+    expect_sentences("ajoutez la SMA depuis le sélecteur d'indicateurs, cochez 50 et 200, puis décochez #{opens_on(:sma)}.")
+  end
+
+  it "says how to see the RSI on another period", :aggregate_failures do
+    rsi = opens_on(:rsi)
+
+    read("rsi-indicator", :en)
+    expect_sentences("It opens on #{rsi} sessions; to see it on 9, 21 or 25, tick that period and untick #{rsi}.")
+
+    read("rsi-indicator", :fr)
+    expect_sentences("sur #{rsi} séances. Pour le voir sur 9, 21 ou 25, cochez cette période et décochez #{rsi}.")
   end
 
   it "says on which period the chart opens the Aroon", :aggregate_failures do
@@ -76,8 +108,10 @@ RSpec.describe "Guides that say on which period the chart opens an indicator" do
   end
 
   it "tells the reader to tick only periods that the chart offers", :aggregate_failures do
-    { sma: 50, ema: 50, stochastic: 14, atr: 14, williams_r: 14, roc: 14, mfi: 14, bollinger_bands: 20, cmf: 20, cci: 20, aroon: 25 }
+    { sma: 50, ema: 50, stochastic: 14, atr: 14, williams_r: 14, roc: 14, mfi: 14, bollinger_bands: 20, cmf: 20, cci: 20, aroon: 25, force_index: 13 }
       .each { |kind, period| expect(IndicatorConfig::REGISTRY.fetch(kind).periods).to include(period), kind.to_s }
+    expect(IndicatorConfig::REGISTRY.fetch(:sma).periods).to include(200)
+    expect(IndicatorConfig::REGISTRY.fetch(:rsi).periods).to eq([9, 14, 21, 25])
     expect(IndicatorConfig::REGISTRY.fetch(:stochastic).periods).to eq([5, 9, 14, 21])
     expect(IndicatorConfig::REGISTRY.fetch(:bollinger_bands).periods).to eq([10, 20, 50])
   end
