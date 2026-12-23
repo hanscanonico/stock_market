@@ -5,7 +5,7 @@ require "rails_helper"
 # A class no stylesheet knows fails silently: ".card" was on 16 elements for months without a style.
 RSpec.describe "CSS classes" do
   # Only there for the specs to find an element.
-  let(:hooks) { %w[about-corrections asset-block-body asset-blocks asset-fate pane-name] }
+  let(:hooks) { %w[about-corrections asset-block-body asset-blocks asset-fate pane-name pane-remove-btn] }
 
   let(:defined_classes) do
     Rails.root.glob("app/assets/stylesheets/*.css").flat_map do |file|
