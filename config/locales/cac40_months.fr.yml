@@ -1,0 +1,18 @@
+fr:
+  cac40_months:
+    seo:
+      title: "Palmarès du CAC 40 en %{month} : meilleures et pires actions"
+      description: "Les 40 actions du CAC 40 classées par performance en %{month}, dividendes compris, la comparaison avec l'indice et l'évolution de chacune depuis."
+    title: "Les actions du CAC 40 en %{month}"
+    back: "← Les actions du CAC 40 aujourd'hui"
+    summary:
+      one: "%{count} action sur %{total} a monté. Performance médiane : %{median}."
+      other: "%{count} actions sur %{total} ont monté. Performance médiane : %{median}."
+    index: "L'indice lui-même : %{change}, ou %{with_dividends} avec les dividendes."
+    method: "Dividendes compris : les cours sont ajustés des divisions et des dividendes, si bien que chaque performance suppose les dividendes réinvestis, hors frais et impôts. Les cours sont en euros."
+    fund: "Le chiffre de l'indice ne compte pas les dividendes. Celui qui les compte est la performance d'un fonds qui le suit, frais déduits."
+    since: "Depuis : l'évolution de la clôture du %{from} à celle du %{to}."
+    members: "Ce sont les membres actuels de l'indice, d'après la liste publiée par Euronext et vérifiée le %{date}. Certains n'en faisaient peut-être pas partie ce mois-là."
+    missing:
+      one: "%{count} action est écartée, faute d'un cours à chaque séance."
+      other: "%{count} actions sont écartées, faute d'un cours à chaque séance."

@@ -65,6 +65,9 @@ module Sitemaps
       end
       add_localized_urls(builder, "/cac-40-stocks", priority: "0.8", changefreq: "daily",
                                                     lastmod: Cac40Stocks::IndexPage.build.session_date)
+      Cac40Stocks::MonthPage.months.each do |month|
+        add_localized_urls(builder, "/cac-40-stocks/#{month.strftime('%Y/%m')}", priority: "0.6", changefreq: "monthly")
+      end
       add_localized_urls(builder, "/largest-etfs", priority: "0.8", changefreq: "daily",
                                                    lastmod: LargestEtfs::IndexPage.build.session_date)
       add_localized_urls(builder, "/most-volatile-stocks", priority: "0.8", changefreq: "daily",

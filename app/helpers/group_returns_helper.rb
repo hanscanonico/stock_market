@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 module GroupReturnsHelper
-  def group_return(change, period)
+  def group_return(change, period) = coloured_return(change, precision: group_precision(period))
+
+  def coloured_return(change, precision: 1)
     return "—" if change.nil?
 
-    tag.span(group_percent(change, period), class: group_return_class(change.round(group_precision(period))))
+    tag.span(article_percent(change, precision: precision), class: group_return_class(change.round(precision)))
   end
 
   def group_percent(change, period) = article_percent(change, precision: group_precision(period))

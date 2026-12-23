@@ -1,0 +1,19 @@
+# frozen_string_literal: true
+
+module Assets
+  # For a session with a `date`: which calendar months it has completed.
+  module SessionMonths
+    # Most closes arrive hours after the first ones. When a month's last weekday is a holiday, the next session ends it.
+    def last_finished_month
+      return unless date
+
+      next_month = date.next_month.beginning_of_month
+      date >= next_month.prev_weekday ? date.beginning_of_month : date.prev_month.beginning_of_month
+    end
+
+    def finished_months(since:)
+      last_month = last_finished_month
+      last_month ? (since..last_month).select { |day| day.day == 1 } : []
+    end
+  end
+end
