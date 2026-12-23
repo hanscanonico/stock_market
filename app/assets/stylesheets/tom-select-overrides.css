@@ -1,8 +1,4 @@
 .ts-wrapper {
-  --ts-color-bg: var(--paper-soft);
-  --ts-color-border: var(--line-strong);
-  --ts-color-text: var(--ink);
-  --ts-radius: var(--radius-default);
   width: 100%;
   border: none;
   padding: 0;

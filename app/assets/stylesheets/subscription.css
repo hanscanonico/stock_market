@@ -87,13 +87,6 @@
   border-bottom: none;
 }
 
-.pricing-current-plan {
-  text-align: center;
-  color: var(--ink-muted);
-  font-size: var(--font-size-sm);
-  padding: var(--space-2) 0;
-}
-
 .pricing-check {
   color: var(--positive);
   font-weight: var(--font-weight-bold);
