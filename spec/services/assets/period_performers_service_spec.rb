@@ -145,6 +145,16 @@ RSpec.describe Assets::PeriodPerformersService do
     expect(changes(result.best)).to eq("A" => 10.0, "B" => 20.0, "C" => 30.0)
   end
 
+  it "keeps the lists of each period apart" do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    create(:asset_sync_run, :completed, category: "stock", finished_at: 1.day.ago)
+    closes = [100.0, 110.0, 99.0]
+    seed_asset_values(create(:stock, symbol: "AAA"), [Date.new(2026, 9, 30), Date.new(2026, 10, 30), Date.new(2026, 11, 30)]) { |_date, i| { close: closes[i] } }
+    median = ->(month) { described_class.call(dates: month.all_month).median.to_f }
+
+    expect([Date.new(2026, 10), Date.new(2026, 11), Date.new(2026, 10)].map(&median)).to eq([10.0, -10.0, 10.0])
+  end
+
   context "without a price for that year" do
     it "has no result" do
       expect(result).to be_nil

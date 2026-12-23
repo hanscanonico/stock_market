@@ -83,6 +83,14 @@ RSpec.describe Markets::PeriodService do
                           rows: [have_attributes(close: 96.9, change: be_within(0.001).of(-3.1))])
   end
 
+  it "keeps the figures of each period apart" do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    seed(:index, "^GSPC", "2026-09-30" => 100.0, "2026-10-30" => 110.0, "2026-11-30" => 99.0).update!(last_synced_at: 1.hour.ago)
+    change = ->(dates) { described_class.call(dates: dates).sole.rows.sole.change.round(1) }
+
+    expect([Date.new(2026, 10), Date.new(2026, 11), Date.new(2026, 10)].map { |month| change.call(month.all_month) }).to eq([10.0, -10.0, 10.0])
+  end
+
   describe ".months" do
     it "lists the finished months since January 2019", :aggregate_failures do
       expect(described_class.months).to eq([])
