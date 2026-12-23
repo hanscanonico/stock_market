@@ -39,6 +39,10 @@ RSpec.describe InvestmentSimulationHelper do
     it "formats negative return without extra sign" do
       expect(helper.formatted_return_percent(-10.25)).to eq("-10.25%")
     end
+
+    it "writes a loss rounded to zero as zero" do
+      expect(helper.formatted_return_percent(-0.004.round(2))).to eq("+0.00%")
+    end
   end
 
   describe "#return_difference" do

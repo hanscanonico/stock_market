@@ -236,6 +236,20 @@ RSpec.describe "Investment Simulations" do
     end
   end
 
+  describe "a loss too small for the return to show" do
+    it "gives the loss, and a return of zero", :aggregate_failures do
+      asset = create(:stock)
+      create(:stock_value, asset: asset, date: Date.new(2024, 3, 1), close: 100.0)
+      create(:stock_value, asset: asset, date: Date.new(2024, 3, 20), close: 99.996)
+
+      visit investment_simulations_path(asset_symbol: asset.symbol, amount: 1000, frequency: "monthly",
+                                        start_date: "2024-03-01", end_date: "2024-03-20")
+
+      expect(page).to have_css(".result-card", text: "Gain / Loss -$0.0400", normalize_ws: true)
+      expect(page).to have_css(".result-card", text: "Return +0.00%", normalize_ws: true)
+    end
+  end
+
   describe "the frequency of a run" do
     let(:stock) { create(:stock) }
     let(:frequency_label) { I18n.t("investment_simulations.form.frequency") }
