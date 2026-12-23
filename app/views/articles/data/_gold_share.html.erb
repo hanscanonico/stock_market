@@ -1,0 +1,12 @@
+<figure class="article-data">
+  <%= render "articles/data/mix_table", label: t("articles.data.gold_share.table"), rows: result.rows,
+                                        mixes: [t("articles.data.gold_share.stocks_alone"), t("articles.data.gold_share.with_gold")] %>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.gold_share.caption_html",
+          stocks: link_to_instrument(result.stocks.symbol, result.stocks.symbol),
+          gold: link_to_instrument(result.gold.symbol, result.gold.symbol), last: result.last_year) %>
+  </figcaption>
+</figure>
+<p>
+  <%= t("articles.data.gold_share.summary", starts: result.rows.size, smaller: result.smaller_falls, higher: result.higher_returns) %>
+</p>

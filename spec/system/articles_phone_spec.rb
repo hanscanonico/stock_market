@@ -71,17 +71,20 @@ RSpec.describe "Guides on a phone", :js do
     end
   end
 
-  it "show the whole table of rebalanced mixes on a 320 px screen", :aggregate_failures do
+  it "show the whole tables of rebalanced mixes and of gold's share on a 320 px screen", :aggregate_failures do
     months = Array.new(62) { |i| (Date.new(2018, 12, 1) >> i).end_of_month }
     seed_asset_values(create(:etf, symbol: "SPY"), months) { |date, i| { close: date.year == 2019 ? 100 : 100 * (1.02**i) } }
-    seed_asset_values(create(:etf, symbol: "AGG"), months) { |_date, _i| { close: 100 } }
+    %w[AGG GLD].each { |symbol| seed_asset_values(create(:etf, symbol: symbol), months) { |_date, _i| { close: 100 } } }
     emulate_width(320)
 
-    %w[/articles/portfolio-rebalancing /fr/articles/reequilibrer-son-portefeuille].each do |path|
+    %w[/articles/portfolio-rebalancing /fr/articles/reequilibrer-son-portefeuille
+       /articles/gold-vs-stocks /fr/articles/or-vs-actions].each do |path|
       visit path
 
-      expect(page).to have_css(".article-table-wrap[role=region] tbody td", count: 4)
-      expect(hidden_widths).to eq([0]), path
+      expect(page).to have_css("colgroup + thead + tbody td", count: 4)
+      expect(page.evaluate_script(<<~JS)).to eq(0), path
+        (wrap => wrap.scrollWidth - wrap.clientWidth)(document.querySelector("colgroup").closest(".article-table-wrap"))
+      JS
     end
   end
 

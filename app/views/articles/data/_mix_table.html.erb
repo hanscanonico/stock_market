@@ -1,0 +1,31 @@
+<div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= label %>">
+  <table class="article-table">
+    <colgroup></colgroup>
+    <colgroup span="2"></colgroup>
+    <colgroup span="2"></colgroup>
+    <thead>
+      <tr>
+        <th scope="col" rowspan="2"><%= t("articles.data.mix_table.start") %></th>
+        <th scope="colgroup" colspan="2"><%= t("articles.data.mix_table.return") %></th>
+        <th scope="colgroup" colspan="2"><%= t("articles.data.mix_table.fall") %></th>
+      </tr>
+      <tr>
+        <% (mixes * 2).each do |mix| %>
+          <th scope="col"><%= mix %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% rows.each do |row| %>
+        <tr>
+          <th scope="row"><%= row.year %></th>
+          <% [:yearly_return, :worst_fall].each do |figure| %>
+            <% row.mixes.each do |mix| %>
+              <td><%= article_percent(mix.public_send(figure), signed: false, unit: false) %></td>
+            <% end %>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
