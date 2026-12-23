@@ -230,7 +230,7 @@ bollinger-bands:
   category: technical_analysis
   slugs: { en: bollinger-bands, fr: bandes-de-bollinger }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [average-true-range-atr, rsi-indicator, moving-averages-sma-vs-ema, vix-volatility-index]
   instruments: [AAPL, TSLA, "^GSPC"]
 

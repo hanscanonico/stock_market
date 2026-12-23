@@ -551,4 +551,8 @@
   .article-table-compact td {
     padding-inline: var(--space-1);
   }
+
+  .article-table-long-labels tbody th {
+    white-space: normal;
+  }
 }

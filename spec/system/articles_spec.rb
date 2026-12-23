@@ -277,6 +277,23 @@ RSpec.describe "Articles" do
     expect(page).to have_text("Le départ typique a mis 1,0 ans.")
   end
 
+  it "shows what followed a close outside the Bollinger Bands, in both languages", :aggregate_failures do
+    sessions = (Date.new(1989, 11, 1)..).lazy.select(&:on_weekday?).first(230)
+    seed_asset_values(create(:index, symbol: "^GSPC", name: "S&P 500"), sessions) do |_date, i|
+      { close: { 60 => 90, 100 => 110, 120 => 101 }.fetch(i, 100 + (i % 2)) }
+    end
+
+    visit article_path("bollinger-bands")
+    table = find("th", text: "Higher after 20 days").ancestor("table")
+    expect(rows(table)).to eq(["Every session | 127 | 0.0% | 2% | 0.0%", "Below the lower band | 1 | +11.1% | 100% | +12.2%",
+                               "Above the upper band | 1 | −8.2% | 0% | −9.1%"])
+    expect(page).to have_text("S&P 500, closes from January 1, 1990 to")
+
+    visit "/fr/articles/bandes-de-bollinger"
+    table = find("th", text: "En hausse à 20 séances").ancestor("table")
+    expect(rows(table).second).to eq("Sous la bande basse | 1 | +11,1 % | 100 % | +12,2 %")
+  end
+
   it "sets US stocks beside the rest of the world for each full year, in both languages", :aggregate_failures do
     dates = [Date.new(2021, 12, 31), Date.new(2022, 12, 30), Date.new(2023, 12, 29), Date.new(2024, 6, 3)]
     { "SPY" => [100, 110, 99, 120], "EFA" => [100, 120, 90, 130] }.each do |symbol, closes|

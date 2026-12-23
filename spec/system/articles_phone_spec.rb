@@ -88,6 +88,24 @@ RSpec.describe "Guides on a phone", :js do
     end
   end
 
+  it "show the whole table of closes outside the Bollinger Bands on a 320 px screen", :aggregate_failures do
+    sessions = (Date.new(1989, 11, 1)..).lazy.select(&:on_weekday?).first(1200)
+    closes = Array.new(1200) { |i| 100 + (i % 2) }
+    closes[60] = 96
+    closes[200] = 105
+    seed_asset_values(create(:index, symbol: "^GSPC", name: "S&P 500"), sessions) { |_date, i| { close: closes[i] } }
+    emulate_width(320)
+
+    %w[/articles/bollinger-bands /fr/articles/bandes-de-bollinger].each do |path|
+      visit path
+
+      expect(page).to have_css(".article-table-long-labels tbody th", count: 3)
+      expect(page.evaluate_script(<<~JS)).to eq(0), path
+        (wrap => wrap.scrollWidth - wrap.clientWidth)(document.querySelector(".article-table-long-labels").parentElement)
+      JS
+    end
+  end
+
   it "show the whole table of US stocks and the world on a 320 px screen", :aggregate_failures do
     %w[SPY EFA].each_with_index do |symbol, fund|
       year_ends = (2001..2003).map { |year| Date.new(year, 12, 31) }
