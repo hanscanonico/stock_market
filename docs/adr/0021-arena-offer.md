@@ -32,8 +32,9 @@ even to look at the form. Nothing brought a user back after their agent was crea
 - **Anyone with an account can follow a ready-made strategy's test on one asset.** `Arena::FollowEmailsJob`
   runs at 12:00 UTC, once the tests are renewed, and sends one email per user with the strategies that bought
   or sold. The free plan covers one, like alerts, so a visitor who tests nothing of their own has a reason to
-  sign up; Pro has no limit. A follow stores the position its user last knew (`held`), not a date: a renewal
-  replays ten years and can move old trades, and only a change of position is news.
+  sign up; Pro has no limit, and a user back on the free plan gets the oldest one's emails only. A renewal
+  replays ten years and can move old trades, so a follow stores the position its user last knew (`held`) and
+  the last day it covered (`seen_through`): only a change of position made after that day is news.
 - **Pro users can check the numbers of their own rules.** `Arena::SettingsCheckJob` runs a finished test
   again with each period, level and exit limit moved by 10 and 20% either way, one number at a time, as the
   public study of the ready-made strategies does. It works about a minute at a time, so other users' tests

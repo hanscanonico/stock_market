@@ -3,8 +3,8 @@
 <ul style="padding-left: 20px;">
   <% @follows.each do |follow| %>
     <li style="margin-bottom: 8px;">
-      <%= link_to follow.news, arena_example_url(**follow.example.path_params) %>
-      <span style="color: #5A5752; font-size: 14px;">(<%= arena_stance(follow.stance) %>)</span>
+      <%= link_to follow.news, arena_example_url(**follow.example.path_params) %>,
+      <%= arena_stance(follow.stance) %>
     </li>
   <% end %>
 </ul>

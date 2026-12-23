@@ -175,6 +175,16 @@ RSpec.describe Entitlement do
       create(:arena_agent, :private_agent, user: owner)
       expect(described_class.arena_agent_quota_left?(owner)).to be(false)
     end
+
+    it "lets a free user follow one tested strategy and a pro user any number", :aggregate_failures do
+      expect([free_user, pro_user].map { |user| described_class.arena_follow_limit(user) }).to eq([1, nil])
+
+      create(:arena_backtest, :example, example_symbol: "SPY")
+      owner = create(:user)
+      expect(described_class.arena_follow_quota_left?(owner)).to be(true)
+      create(:arena_follow, user: owner)
+      expect(described_class.arena_follow_quota_left?(owner)).to be(false)
+    end
   end
 
   it "emails trades to pro users, and lets only them publish an agent" do

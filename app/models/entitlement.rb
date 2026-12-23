@@ -59,7 +59,7 @@ module Entitlement
   end
 
   def arena_follow_quota_left?(user)
-    within_limit?(arena_follow_limit(user), user.arena_follows.count)
+    within_limit?(arena_follow_limit(user), user.arena_follows.current.size)
   end
 
   def daily_backtest_limit(user)

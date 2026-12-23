@@ -12,7 +12,8 @@ module Arena
     private
 
     def email(user)
-      moved = user.arena_follows.select(&:claim_move!)
+      active = Follow.active_for(user)
+      moved = user.arena_follows.select(&:claim_move!) & active
       FollowMailer.moves(user, moved.map(&:id)).deliver_later if moved.any?
     rescue StandardError => e
       Rails.logger.error("Arena::FollowEmailsJob: user #{user.id} failed: #{e.message}")

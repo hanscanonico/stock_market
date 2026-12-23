@@ -1,7 +1,7 @@
 <%# locals: (example:, follow:) %>
 <% if follow %>
-  <span class="text-sm"><%= t("arena.follows.following") %></span>
-  <%= button_to t("arena.follows.stop"), arena_follow_path(follow), method: :delete, class: "btn btn-outline btn-sm" %>
+  <span class="text-sm"><%= arena_follow_note(follow) %></span>
+  <%= button_to t("arena.follows.stop"), arena_follow_path(id: follow), method: :delete, class: "btn btn-outline btn-sm" %>
 <% elsif !user_signed_in? %>
   <%# A form, as crawlers don't send them. %>
   <%= button_to t("arena.follows.start"), new_arena_follow_path, method: :get, class: "btn btn-primary btn-sm",

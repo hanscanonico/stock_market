@@ -60,7 +60,8 @@ RSpec.describe Ability do
       [:create_saved_screener, :asset] => { guest: false, free: true, pro: true },
       [:notify_saved_screener, :asset] => { guest: false, free: false, pro: true },
       [:create, Arena::Agent] => { guest: false, free: true, pro: true },
-      [:publish, Arena::Agent] => { guest: false, free: false, pro: true }
+      [:publish, Arena::Agent] => { guest: false, free: false, pro: true },
+      [:create, Arena::Follow] => { guest: false, free: true, pro: true }
     }.each do |(action, subject), expected|
       expected.each do |plan, allowed|
         it "#{allowed ? 'lets' : 'refuses'} a #{plan} #{action} #{subject}" do

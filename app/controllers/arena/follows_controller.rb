@@ -10,8 +10,8 @@ module Arena
     def new = redirect_to(test_path)
 
     def create
-      follow = current_user.arena_follows.find_or_initialize_by(@example.key)
-      if follow.persisted? || follow.save
+      follow = current_user.arena_follows.find_or_create_by(@example.key)
+      if follow.persisted?
         Funnel::ActivateService.call(user: current_user, via: "arena_follow")
         redirect_to test_path, notice: t("arena.follows.started")
       else

@@ -3,15 +3,18 @@ en:
     follows:
       start: "Email me when it buys or sells"
       following: "We email you when it buys or sells."
+      paused:
+        one: "Emails paused: the free plan covers %{count} strategy."
+        other: "Emails paused: the free plan covers %{count} strategies."
       stop: "Stop these emails"
       started: "Done. We'll email you the next time it buys or sells."
-      stopped: "You won't get these emails any more."
+      stopped: "You won't get these emails anymore."
       news:
         bought: "“%{strategy}” bought %{asset}"
         sold: "“%{strategy}” sold %{asset}"
       list:
         heading: "Strategies you follow"
-        lead: "We email you when one of these tests buys or sells, around 12:00 UTC on the day after."
+        lead: "We email you when one of these tests buys or sells, the next day around 12:00 UTC."
         empty: "You can get an email each time a tested strategy buys or sells."
         see: "See what the strategies hold today"
     follow_mailer:

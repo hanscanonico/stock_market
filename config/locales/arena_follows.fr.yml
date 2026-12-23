@@ -3,6 +3,9 @@ fr:
     follows:
       start: "Recevoir un e-mail à chaque achat ou vente"
       following: "Vous recevez un e-mail quand elle achète ou vend."
+      paused:
+        one: "E-mails en pause\_: le plan gratuit couvre %{count} stratégie."
+        other: "E-mails en pause\_: le plan gratuit couvre %{count} stratégies."
       stop: "Arrêter ces e-mails"
       started: "C'est fait. Vous recevrez un e-mail au prochain achat ou à la prochaine vente."
       stopped: "Vous ne recevrez plus ces e-mails."
@@ -11,7 +14,7 @@ fr:
         sold: "«\_%{strategy}\_» a vendu %{asset}"
       list:
         heading: "Stratégies que vous suivez"
-        lead: "Vous recevez un e-mail quand un de ces tests achète ou vend, vers 12h00 UTC le lendemain."
+        lead: "Vous recevez un e-mail quand l'un de ces tests achète ou vend, le lendemain vers 12h00 UTC."
         empty: "Vous pouvez recevoir un e-mail à chaque achat ou vente d'une stratégie testée."
         see: "Voir ce que les stratégies détiennent aujourd'hui"
     follow_mailer:

@@ -9,11 +9,12 @@
       <div class="alert-row">
         <div class="alert-row-left">
           <%= link_to follow.example.name, arena_example_path(**follow.example.path_params), class: "font-semibold" %>
-          <% if (stance = follow.stance) %><span class="text-sm text-muted"><%= arena_stance(stance) %></span><% end %>
+          <span class="text-sm text-muted"><%= arena_follow_state(follow) %></span>
         </div>
         <div class="alert-row-right">
-          <%= button_to t("arena.follows.stop"), arena_follow_path(follow), method: :delete, class: "btn btn-outline btn-sm",
-                                                                            aria: { label: "#{t('arena.follows.stop')}: #{follow.example.name}" } %>
+          <%= button_to t("arena.follows.stop"), arena_follow_path(id: follow),
+                        method: :delete, class: "btn btn-outline btn-sm",
+                        aria: { label: "#{t('arena.follows.stop')}: #{follow.example.name}" } %>
         </div>
       </div>
     <% end %>

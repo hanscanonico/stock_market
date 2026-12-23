@@ -18,6 +18,14 @@ RSpec.describe "Following a tested strategy" do
     expect(response).to redirect_to(test_path)
   end
 
+  it "keeps a visitor of the French page in French" do
+    get new_arena_follow_path(params.merge(locale: :fr))
+    expect(flash[:notice]).to include("Créez un compte gratuit")
+
+    post user_session_path, params: { user: { email: user.email, password: user.password } }
+    expect(response).to redirect_to("/fr#{test_path}")
+  end
+
   it "refuses to start emails for a visitor" do
     expect { post arena_follows_path(params) }.not_to change(Arena::Follow, :count)
   end
@@ -34,6 +42,30 @@ RSpec.describe "Following a tested strategy" do
 
       expect(user.arena_follows.sole).to have_attributes(example_key: "golden_cross", example_symbol: "SPY")
       expect(user.reload.activated_at).to be_present
+    end
+
+    it "answers a French page in French", :aggregate_failures do
+      post arena_follows_path(params.merge(locale: :fr))
+      expect(response).to redirect_to("/fr#{test_path}")
+      expect(flash[:notice]).to start_with("C'est fait.")
+
+      delete arena_follow_path(id: user.arena_follows.sole, locale: :fr), headers: { "Referer" => "http://www.example.com/fr#{test_path}" }
+      expect(response).to redirect_to("http://www.example.com/fr#{test_path}")
+      expect(flash[:notice]).to eq("Vous ne recevrez plus ces e-mails.")
+    end
+
+    it "says which emails are paused once the user is back on the free plan", :aggregate_failures do
+      create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY")
+      user.update!(plan: :pro)
+      %w[golden_cross breakout].each { |key| create(:arena_follow, user: user, example_key: key) }
+      user.update!(plan: :free)
+
+      get indicator_alerts_path
+      expect(response.body.scan("Emails paused: the free plan covers 1 strategy.").size).to eq(1)
+      get "/alpha-arena/examples/breakout/spy"
+      expect(response.body).to include("Emails paused")
+      get test_path
+      expect(response.body).to include("We email you when it buys or sells.")
     end
 
     it "keeps the free plan to one strategy", :aggregate_failures do
@@ -53,14 +85,14 @@ RSpec.describe "Following a tested strategy" do
     end
 
     it "leaves another user's emails alone", :aggregate_failures do
-      delete arena_follow_path(theirs = create(:arena_follow))
+      delete arena_follow_path(id: theirs = create(:arena_follow))
 
       expect(response).to have_http_status(:not_found)
       expect(theirs.reload).to be_present
     end
 
     it "stops the user's own", :aggregate_failures do
-      delete arena_follow_path(create(:arena_follow, user: user))
+      delete arena_follow_path(id: create(:arena_follow, user: user))
       expect(response).to redirect_to(indicator_alerts_path)
       expect(user.arena_follows).to be_empty
     end

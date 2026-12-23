@@ -7,6 +7,7 @@ class CreateArenaFollows < ActiveRecord::Migration[8.1]
       t.string :example_key, null: false
       t.string :example_symbol, null: false
       t.boolean :held, null: false, default: false
+      t.date :seen_through, null: false
       t.timestamps
     end
     add_index :arena_follows, %i[user_id example_key example_symbol], unique: true

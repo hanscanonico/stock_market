@@ -10,7 +10,7 @@ RSpec.describe Arena::FollowEmailsJob do
   def follow(owner, key, held: false)
     test = Arena::Backtest.find_by(example_key: key) ||
            create(:arena_backtest, :example, example_key: key, example_symbol: "SPY", sides: { "2025-04-30" => "buy" })
-    create(:arena_follow, user: owner, example_key: key).tap { |row| row.update_columns(held: held) }
+    create(:arena_follow, user: owner, example_key: key).tap { |row| row.update_columns(held: held, seen_through: "2025-04-29") }
     test
   end
 
@@ -32,6 +32,17 @@ RSpec.describe Arena::FollowEmailsJob do
     expect(several.subject).to eq("2 strategies you follow bought or sold")
     expect(several.text_part.decoded).to include("Golden cross", "Breakout")
     expect(several.text_part.decoded).not_to include("RSI")
+    expect(deliver).to be_empty
+  end
+
+  it "emails a user back on the free plan about the oldest strategy only, and never about the old moves of the rest",
+     :aggregate_failures do
+    follow(user, "golden_cross")
+    follow(user, "breakout")
+    user.update!(plan: :free)
+
+    expect(deliver.map(&:subject)).to eq(["“Golden cross” bought the S&P 500 (SPY)"])
+    user.update!(plan: :pro)
     expect(deliver).to be_empty
   end
 
