@@ -6,6 +6,9 @@ class MarketsController < ApplicationController
   end
 
   def show
-    @page = Markets::YearPage.build(year: params[:year].to_i)
+    year = params[:year].to_i
+    return redirect_to markets_path if Markets::YearPage.awaiting_first_session?(year)
+
+    @page = Markets::YearPage.build(year: year)
   end
 end
