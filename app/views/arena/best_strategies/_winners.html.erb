@@ -1,0 +1,24 @@
+<%# locals: (winners:) %>
+<div class="assets-table-container mb-3" role="region" tabindex="0" aria-label="<%= t("arena.best_strategy.winners.heading") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.examples.single.asset") %></th>
+        <th scope="col"><%= t("arena.best_strategy.winners.best") %></th>
+        <th scope="col" class="text-right"><%= t("arena.best_strategy.ranking.annual") %></th>
+        <th scope="col" class="text-right"><%= t("arena.examples.single.holding") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% winners.each do |winner| %>
+        <tr>
+          <th scope="row"><%= link_to arena_asset_label(winner.symbol), arena_asset_strategies_path(winner.symbol.downcase) %></th>
+          <td><%= link_to winner.test.name, arena_example_path(**winner.test.example.path_params) %></td>
+          <td class="font-mono text-right"><%= tag.span(arena_pct(winner.test.annual_return_pct), class: ("arena-beat-holding" if winner.beat_holding?)) %></td>
+          <td class="font-mono text-right"><%= arena_pct(winner.holding.annual_return_pct) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="text-sm text-muted mb-6"><%= t("arena.best_strategy.winners.note") %></p>

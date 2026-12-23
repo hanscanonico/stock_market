@@ -1,0 +1,50 @@
+<% headline = t("arena.best_strategy.headline") %>
+<% set_seo(title: t("arena.best_strategy.seo_title", strategies: @page.rows.size, assets: @page.assets_count),
+           description: arena_ranking_answer(@page), canonical: arena_best_strategy_url, noindex: false) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
+
+<div class="container mt-6">
+  <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
+  <header class="arena-header mb-6">
+    <h1 class="arena-title"><%= headline %></h1>
+    <p class="arena-lead"><%= arena_ranking_answer(@page) %></p>
+    <p class="text-muted">
+      <%= t("arena.best_strategy.scope", strategies: @page.rows.size, assets: @page.assets_count,
+                                         from: arena_date(@page.starts_on), to: arena_date(@page.data_through)) %>
+    </p>
+    <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
+    <%= render "shared/share_button" %>
+  </header>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.best_strategy.ranking.heading") %></h2>
+  <%= render "ranking", page: @page %>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.best_strategy.habits.heading") %></h2>
+  <%= render "habits", page: @page %>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.best_strategy.winners.heading") %></h2>
+  <%= render "winners", winners: @page.winners %>
+
+  <div class="arena-notes mb-6">
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.best_strategy.why.heading") %></h2>
+    <% if @page.rewarded_time? %>
+      <% %w[trend dips].each do |point| %><p><%= t("arena.best_strategy.why.#{point}") %></p><% end %>
+    <% end %>
+    <p><%= t("arena.best_strategy.why.turn") %></p>
+    <p><%= t("arena.best_strategy.why.next") %> <%= link_to t("arena.last_years_best.headline"), arena_last_years_best_path %></p>
+
+    <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.stop_loss.method.heading") %></h2>
+    <ul class="arena-rulebook">
+      <% %w[rank together].each do |point| %><li><%= t("arena.best_strategy.method.#{point}") %></li><% end %>
+      <li><%= t("arena.stop_loss.method.limits") %></li>
+    </ul>
+  </div>
+
+  <section class="arena-panel arena-offer">
+    <div>
+      <h2 class="arena-panel-title"><%= t("arena.best_strategy.offer.heading") %></h2>
+      <p class="text-muted m-0"><%= t("arena.best_strategy.offer.body") %></p>
+    </div>
+    <%= link_to t("arena.cta.try"), new_arena_backtest_path, class: "btn btn-primary" %>
+  </section>
+</div>
