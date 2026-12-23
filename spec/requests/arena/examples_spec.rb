@@ -33,6 +33,20 @@ RSpec.describe "Arena::Examples" do
               [3, "Croix dorée sur le Bitcoin", nil]])
   end
 
+  it "adds to its description how often the strategy won, once it has sold enough", :aggregate_failures do
+    create(:arena_backtest, :example, :often_right, example_key: "breakout", example_symbol: "SPY")
+    create(:arena_backtest, :example, :often_right, example_key: "breakout", days_invested_pct: nil)
+    create(:arena_backtest, :example, :often_right, example_key: "rsi_30_70", closed_trades_count: 4, winning_trades_count: 4)
+    ends = { "breakout/spy" => "Holding SPY gave $105,000. The strategy won 90% of its 10 closed trades and was invested 20% of the time.",
+             "breakout" => "Holding SPY gave $105,000. The strategy won 90% of its 10 closed trades.",
+             "rsi-30-70" => Arena::RuleTemplate.find("rsi_30_70").pitch }
+
+    ends.each do |path, ending|
+      get "/alpha-arena/examples/#{path}"
+      expect(response.parsed_body.at_css("meta[name=description]")["content"]).to end_with(ending)
+    end
+  end
+
   it "leaves out what holding gave while the tests cover different days" do
     create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "SPY")
     create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY", benchmark_return_pct: -12)

@@ -1,5 +1,5 @@
 <% result = @page.result %>
-<% set_seo(title: @page.seo_title, description: "#{arena_example_line(result.backtest)} #{@page.lead}", noindex: false,
+<% set_seo(title: @page.seo_title, description: arena_example_description(@page), noindex: false,
            canonical: arena_example_url(**@page.example.path_params)) %>
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, @page.name) %>
 

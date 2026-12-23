@@ -8,6 +8,12 @@ module ArenaExamplesHelper
       symbol: example.benchmark_symbol, benchmark: arena_money(example.benchmark_value))
   end
 
+  # The result, then how often the strategy was right, or what it is while a rate would mislead.
+  def arena_example_description(page)
+    detail = arena_win_rate_sentence(page.result.trade_record) || page.lead
+    "#{arena_example_line(page.result.backtest)} #{detail}"
+  end
+
   # What the preview of a shared link says: the result, once there is one.
   def arena_backtest_description(page)
     return t("arena.backtests.new.intro") unless page.status_succeeded?
@@ -69,6 +75,15 @@ module ArenaExamplesHelper
   end
 
   private
+
+  def arena_win_rate_sentence(record)
+    return unless record&.enough?
+
+    t(record.days_invested_pct ? "single" : "list", scope: "arena.trade_record.sentence",
+                                                    share: arena_share(record.win_rate_pct),
+                                                    closed: arena_count(record.closed_trades_count),
+                                                    invested: arena_share(record.days_invested_pct))
+  end
 
   def arena_win_rate_extremes(most, least)
     t("arena.trade_record.answer", stake: arena_money(Arena::Backtest::STAKE),
