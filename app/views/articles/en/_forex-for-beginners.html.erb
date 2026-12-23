@@ -5,6 +5,7 @@
     <li>A pip is the fourth decimal place for most pairs (0.0001) and the second for yen pairs (0.01); on a 10,000-unit mini lot of EUR/USD, one pip is worth $1.</li>
     <li>Exchange rates are driven mainly by interest-rate differences, inflation, trade flows and global risk appetite; in 2022 the gap between US and Japanese rates helped push USD/JPY from about 115 to 150.</li>
     <li>Leverage is the main danger: at 30:1, a 1% move against you wipes out about 30% of the margin you posted. EU-regulated brokers must publish the share of their retail accounts that lose money, and it is typically a majority.</li>
+    <li>From 2010 to 2025, on four major pairs, more than a third of positions opened at the EU limit of 30:1 lost, within 20 sessions, half their margin: the point at which EU brokers must close them.</li>
     <li>In the US, retail forex is overseen by the CFTC and NFA; in Europe, ESMA rules cap leverage for retail clients at 30:1 on major pairs.</li>
   </ul>
 </div>
@@ -76,7 +77,17 @@
 
 <p>With leverage of 30:1, the broker asks you to post only 1/30 of the position as <strong>margin</strong>: $10,850 ÷ 30 ≈ $362. The same 100-pip loss of $100 is now about 28% of the money you put up. At 50:1, the margin is about $217 and the loss is nearly half of it. A move of about 3% against a 30:1 position wipes out the whole margin.</p>
 
-<p>Currencies routinely move that much. From July 11 to August 7, 2024, AUD/JPY fell about 14% in VantageLedger's daily closes. A position leveraged 30:1 would have lost its entire margin before a quarter of that fall had played out.</p>
+<p>Currencies can move that much within days. From July 11 to August 7, 2024, AUD/JPY fell about 14% in VantageLedger's daily closes. A position bought on July 11 at 20:1, the EU limit for that pair, would have lost half its margin by July 18 and, without the automatic close-out described below, all of it by July 24.</p>
+
+<h3>How long does a leveraged position last?</h3>
+
+<p>In the EU, a broker must close one or more of a retail client's CFD positions once the account is down to half the margin they require. The regulator, ESMA, designed its leverage limits so that this would happen to <a href="https://www.esma.europa.eu/sites/default/files/library/esma50-162-215_product_intervention_analysis_cfds.pdf">fewer than 5% of positions open for at least a day</a>. Its simulations stop at five days. This table goes further: it opens a position at every daily close since 2010, once as a buyer and once as a seller, and counts how many had lost half their margin at a later close.</p>
+
+<%= article_margin_close_outs("EURUSD=X" => 30, "GBPUSD=X" => 30, "USDJPY=X" => 30, "USDCHF=X" => 30, "AUDJPY=X" => 20) %>
+
+<p>From 2010 to 2025, fewer than 1% of these positions had lost half their margin after one session. Within 20 sessions, about a month, the share was between 33% and 38% depending on the pair, and within 60 sessions between 57% and 61%. Prices during the day would only raise these shares, because a dip that reverses before the close isn't counted here.</p>
+
+<p>The count assumes an account that holds nothing but the margin of one position; money left on the account absorbs part of the loss. At a higher leverage, a position lasts less long: at 50:1, the US limit on major pairs, a 1% move takes half the margin, against about 1.7% at 30:1.</p>
 
 <div class="article-callout">
   <p><strong>Risk warning.</strong> Leveraged forex and CFD trading is high risk. Brokers in the European Union that offer CFDs, the form most retail forex takes there, must display the percentage of their retail client accounts that lose money; check that figure on any broker's website before opening an account, because it is usually above half. Never trade money you cannot afford to lose, and never add to a losing position to "average down" on margin.</p>

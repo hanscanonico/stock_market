@@ -464,6 +464,30 @@ RSpec.describe "Articles" do
     end
   end
 
+  describe "forex guide" do
+    before do
+      sessions = (Date.new(2010, 1, 1)..Date.new(2010, 4, 30)).select(&:on_weekday?).first(66)
+      { "EURUSD=X" => %w[EUR USD], "AUDJPY=X" => %w[AUD JPY] }.each do |symbol, (base, quote)|
+        exchange = create(:assets_foreign_exchange, base_currency: base, quote_currency: quote)
+        pair = create(:asset, symbol: symbol, assetable: exchange)
+        # Down 1.7% for one session: half the margin at 30:1, a third of it at 20:1.
+        seed_asset_values(pair, sessions) { |_date, i| { close: i == 10 ? 98.3 : 100 } }
+      end
+    end
+
+    it "counts the leveraged positions that lost half their margin, in both languages", :aggregate_failures do
+      { "/articles/forex-for-beginners" => ["5 sessions", ["EUR/USD at 30:1 | 5% | 12% | 50%", "AUD/JPY at 20:1 | 0% | 0% | 0%"], "since 2010"],
+        "/fr/articles/forex-debutant" => ["5 séances", ["EUR/USD à 30:1 | 5 % | 12 % | 50 %", "AUD/JPY à 20:1 | 0 % | 0 % | 0 %"], "depuis 2010"] }
+        .each do |path, (heading, lines, since)|
+        visit path
+        figure = find("th", text: heading, match: :first).ancestor("figure")
+
+        expect(rows(figure.find("table"))).to eq(lines)
+        expect(figure).to have_css("figcaption", text: since)
+      end
+    end
+  end
+
   describe "backtest guide" do
     before do
       dates = (Date.new(2008, 6, 2)..Date.new(2010, 12, 31)).select(&:on_weekday?)

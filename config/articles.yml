@@ -318,7 +318,7 @@ forex-for-beginners:
   category: macro
   slugs: { en: forex-for-beginners, fr: forex-debutant }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [interest-rates-and-the-stock-market, technical-analysis-for-beginners, how-to-read-stock-charts]
   instruments: [EURUSD=X, GBPUSD=X, USDJPY=X, USDCHF=X, AUDJPY=X]
 

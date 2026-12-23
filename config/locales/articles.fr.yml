@@ -221,6 +221,12 @@ fr:
         last_cross: "Dernier croisement"
         gap: "MM50 par rapport à la MM200"
         caption_html: "Clôtures quotidiennes jusqu'au %{date}."
+      margin_close_outs:
+        table: "Part des positions à effet de levier qui avaient perdu la moitié de leur marge, par paire"
+        pair: "Paire"
+        after: "%{sessions} séances"
+        leverage: "à %{leverage}:1"
+        caption_html: "Part des positions qui avaient perdu la moitié de leur marge à au moins une clôture en 5, 20 et 60 séances. Positions ouvertes à chaque clôture depuis %{year}, pour moitié à l'achat et pour moitié à la vente. Clôtures quotidiennes jusqu'au %{date}, hors spread et intérêts de portage."
       cross_outcomes:
         market: "Marché"
         any: "Tous les jours, en %"

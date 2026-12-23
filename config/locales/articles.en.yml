@@ -221,6 +221,12 @@ en:
         last_cross: "Last cross"
         gap: "50-day average against the 200-day"
         caption_html: "Daily closes through %{date}."
+      margin_close_outs:
+        table: "Share of leveraged positions that had lost half their margin, by pair"
+        pair: "Pair"
+        after: "%{sessions} sessions"
+        leverage: "at %{leverage}:1"
+        caption_html: "Share of positions that had lost half their margin at one daily close or more within 5, 20 and 60 sessions. Positions opened at every close since %{year}, half of them bought and half sold. Daily closes through %{date}, without the spread or overnight interest."
       cross_outcomes:
         market: "Market"
         any: "Any day, %"
