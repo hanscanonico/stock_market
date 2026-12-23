@@ -16,15 +16,25 @@ fr:
       unconfirmed: "Vous devez confirmer votre adresse email avant de continuer."
     mailer:
       confirmation_instructions:
-        subject: "Instructions de confirmation"
+        subject: "Confirmez votre adresse e-mail"
+        intro: "Confirmez que %{email} est bien votre adresse pour l'utiliser sur VantageLedger."
+        action: "Confirmer mon adresse e-mail"
+        not_you: "Si vous n'avez rien demandé, ignorez cet e-mail."
       reset_password_instructions:
-        subject: "Instructions de réinitialisation du mot de passe"
+        subject: "Choisissez un nouveau mot de passe"
+        intro: "Quelqu'un a demandé un lien pour choisir un nouveau mot de passe pour %{email} sur VantageLedger."
+        action: "Choisir un nouveau mot de passe"
+        lifetime:
+          one: "Le lien est valable %{count} heure."
+          other: "Le lien est valable %{count} heures."
+        not_you: "Si vous n'avez rien demandé, ignorez cet e-mail\_: rien ne change tant que le lien n'est pas utilisé."
       unlock_instructions:
-        subject: "Instructions de déverrouillage"
-      email_changed:
-        subject: "Email modifié"
-      password_change:
-        subject: "Mot de passe modifié"
+        subject: "Débloquez votre compte"
+        intro: "Le compte VantageLedger de %{email} a été bloqué après trop de tentatives de connexion échouées."
+        action: "Débloquer mon compte"
+        by_itself:
+          one: "Sans le lien, il se débloque tout seul au bout de %{count} heure."
+          other: "Sans le lien, il se débloque tout seul au bout de %{count} heures."
     omniauth_callbacks:
       failure: "Impossible de vous authentifier depuis %{kind} car \"%{reason}\"."
       success: "Authentifié avec succès depuis le compte %{kind}."

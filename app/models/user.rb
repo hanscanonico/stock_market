@@ -12,6 +12,7 @@ class User < ApplicationRecord
   GRACE_STATUSES = %w[active trialing past_due].freeze
 
   validates :role, inclusion: { in: roles.keys }
+  validates :locale, inclusion: { in: I18n.available_locales.map(&:to_s) }, allow_nil: true
 
   has_many :watchlist_items, dependent: :destroy
   has_many :chart_preferences, class_name: "UserChartPreference", dependent: :destroy

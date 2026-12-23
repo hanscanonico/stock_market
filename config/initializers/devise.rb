@@ -2,6 +2,7 @@
 
 Devise.setup do |config|
   config.mailer_sender = 'VantageLedger <noreply@vantage-ledger.com>'
+  config.parent_mailer = "ApplicationMailer"
 
   require 'devise/orm/active_record'
 

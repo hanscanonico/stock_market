@@ -19,7 +19,7 @@ module Users
 
     def build_resource(hash = {})
       super
-      resource.assign_attributes(signup_source.user_attributes)
+      resource.assign_attributes(locale: I18n.locale, **signup_source.user_attributes)
     end
 
     def signup_form_stamp = SignupBotTrap.stamp
