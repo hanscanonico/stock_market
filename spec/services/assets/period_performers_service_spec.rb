@@ -129,6 +129,22 @@ RSpec.describe Assets::PeriodPerformersService do
     expect(symbols.call).to eq(%w[BBB AAA])
   end
 
+  it "keeps a month apart from the year that starts with it", :aggregate_failures do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    create(:asset_sync_run, :completed, category: "stock", finished_at: 1.day.ago)
+    seed_asset_values(stock_with("AAA", last: 150.0), [Date.new(2025, 1, 31)]) { { close: 110.0 } }
+
+    expect(described_class.call(dates: Date.new(2025).all_month).median.to_f).to eq(10.0)
+    expect(result.median.to_f).to eq(50.0)
+  end
+
+  it "keeps the other stocks beside one that has a price on an extra day" do
+    { "A" => 110.0, "B" => 120.0, "C" => 130.0 }.each { |symbol, last| stock_with(symbol, last: last) }
+    seed_asset_values(Asset.find_by(symbol: "C"), [Date.new(2025, 7, 4)]) { { close: 100.0 } }
+
+    expect(changes(result.best)).to eq("A" => 10.0, "B" => 20.0, "C" => 30.0)
+  end
+
   context "without a price for that year" do
     it "has no result" do
       expect(result).to be_nil
