@@ -145,6 +145,12 @@ RSpec.describe UserChartPreferencesController do
         expect(sma_entry["params"]["periods"]).to contain_exactly(20, 50)
       end
 
+      it "leaves out a period we don't offer" do
+        patch :update_params, params: { symbol: stock.symbol, kind: "sma", sma_periods: %w[7 50 all] }
+
+        expect(user.chart_preferences.sole.enabled_indicators.sole["params"]).to eq("periods" => [50])
+      end
+
       it "leads to the frame drawn with them, in the page's window" do
         patch :update_params, params: { symbol: stock.symbol, kind: "sma", sma_periods: [50], start_date: "2026-01-02" }
 
