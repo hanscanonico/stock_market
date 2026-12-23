@@ -82,6 +82,15 @@ RSpec.describe "SEO Meta Tags" do
       expect(crumbs.map { |crumb| crumb.values_at("@type", "position") }).to eq([1, 2, 3].map { |n| ["ListItem", n] })
       expect(crumbs.last["name"]).to include("(#{stock.symbol})")
     end
+
+    it "starts the French breadcrumb with the site's name" do
+      visit "/fr/instruments/#{stock.symbol}"
+
+      json_ld_data = page.all('script[type="application/ld+json"]', visible: :all).map { |s| JSON.parse(s.text(:all)) }
+      crumbs = json_ld_data.find { |schema| schema["@type"] == "BreadcrumbList" }.fetch("itemListElement")
+
+      expect(crumbs.first(2).pluck("name")).to eq(%w[VantageLedger Actifs])
+    end
   end
 
   describe "article show page" do

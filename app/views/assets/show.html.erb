@@ -10,7 +10,7 @@
       "url" => instrument_url(@show.asset.symbol),
       "description" => @show.seo_description
     }) %>
-<%= breadcrumb_json_ld({ "Home" => root_url, t("nav.assets") => instruments_url },
+<%= breadcrumb_json_ld({ SeoHelper::SITE_NAME => root_url, t("nav.assets") => instruments_url },
                        "#{@show.asset.processed_name} (#{@show.asset.symbol})") %>
 
 <%= render "shared/masthead" %>
