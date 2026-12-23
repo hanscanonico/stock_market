@@ -96,6 +96,29 @@ RSpec.describe "Alpha Arena — backtests" do
     expect(user.arena_backtests.last.config).to include("stop_loss" => 7.5, "take_profit" => 20.0)
   end
 
+  it "changes a finished test, runs it again and shows what the change did", :aggregate_failures do
+    open_browser
+    run_backtest
+    expect(page).to have_text(I18n.t("arena.backtests.show.running"))
+    perform_enqueued_jobs
+    visit current_path
+
+    click_link "Change it and test again"
+    expect(page).to have_text("Your result will be compared with the test you started from.")
+    expect(page).to have_select(I18n.t("arena.backtests.form.horizon"), selected: I18n.t("arena.horizons.week"))
+    expect(page).to have_field("config_momentum_5d_top_n", with: "2")
+    fill_in "config_momentum_5d_top_n", with: "1"
+    click_button I18n.t("arena.backtests.form.submit")
+    expect(page).to have_text(I18n.t("arena.backtests.show.running"))
+    perform_enqueued_jobs
+    visit current_path
+
+    expect(page).to have_text(/this test had \$[\d,]+ (more|less) than the one you started from/)
+    expect(page).to have_css(".arena-comparison tr", text: /Settings.*: 2.*: 1/)
+    click_link "Before"
+    expect(page).to have_no_css(".arena-comparison")
+  end
+
   it "links to backtests from the Arena" do
     driven_by(:rack_test)
     login_as(user, scope: :user)

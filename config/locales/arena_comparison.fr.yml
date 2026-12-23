@@ -1,0 +1,18 @@
+fr:
+  arena:
+    comparison:
+      change: "Modifier et retester"
+      form_note_html: "Changez ce que vous voulez ci-dessous. Le résultat sera comparé avec %{test}."
+      your_start: "le test de départ"
+      title: "L'effet de vos changements"
+      before: "Avant"
+      after: "Ce test"
+      changed: "Réglages"
+      paid: "Frais de transaction payés"
+      free: "Sans frais de transaction"
+      outcome:
+        more: "Au %{date}, ce test avait %{gap} de plus que le test de départ."
+        less: "Au %{date}, ce test avait %{gap} de moins que le test de départ."
+        same: "Au %{date}, les deux tests avaient le même montant."
+        other_dates: "Les deux tests ne commencent pas le même jour : comparez les rendements annuels plutôt que les montants."
+      luck: "Quand on essaie beaucoup de versions sur les mêmes années, la meilleure doit une part de son résultat à la chance. Avant de vous y fier, testez-la sur des années que vous n'avez pas utilisées."

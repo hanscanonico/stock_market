@@ -1,0 +1,54 @@
+<%# locals: (comparison:) %>
+<% sides = [comparison.before, comparison.after] %>
+<% changes = arena_changed_settings(comparison) %>
+<section class="mb-6">
+  <h2 class="text-lg font-semibold mb-2"><%= t("arena.comparison.title") %></h2>
+  <p class="mb-3">
+    <%= t(comparison.outcome, scope: "arena.comparison.outcome", gap: arena_money(comparison.gap&.abs),
+                              date: l(comparison.after.ends_on, format: :long)) %>
+  </p>
+  <div class="assets-table-container">
+    <table class="assets-table arena-singles arena-comparison">
+      <thead>
+        <tr>
+          <th></th>
+          <th scope="col" class="text-right"><%= link_to t("arena.comparison.before"), arena_backtest_path(comparison.before.backtest) %></th>
+          <th scope="col" class="text-right"><%= t("arena.comparison.after") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if changes.any?(&:any?) %>
+          <tr>
+            <th scope="row"><%= t("arena.comparison.changed") %></th>
+            <% changes.each do |settings| %>
+              <td class="text-right"><%= settings.any? ? safe_join(settings, tag.br) : "—" %></td>
+            <% end %>
+          </tr>
+        <% end %>
+        <% unless comparison.same_start? %>
+          <tr>
+            <th scope="row"><%= t("arena.backtests.index.window") %></th>
+            <% sides.each do |side| %>
+              <td class="font-mono text-right"><%= l(side.starts_on) %> → <%= l(side.ends_on) %></td>
+            <% end %>
+          </tr>
+        <% end %>
+        <tr>
+          <th scope="row"><%= t("arena.backtests.summary.became", amount: arena_money(Arena::Backtest::STAKE)) %></th>
+          <% sides.each do |side| %><td class="font-mono text-right"><%= arena_money(side.final_value) %></td><% end %>
+        </tr>
+        <% if sides.all?(&:annual_return_pct) %>
+          <tr>
+            <th scope="row"><%= t("arena.backtests.summary.per_year") %></th>
+            <% sides.each do |side| %><td class="font-mono text-right"><%= arena_pct(side.annual_return_pct) %></td><% end %>
+          </tr>
+        <% end %>
+        <tr>
+          <th scope="row"><%= t("arena.agent.max_drawdown") %></th>
+          <% sides.each do |side| %><td class="font-mono text-right"><%= arena_pct(side.max_drawdown) %></td><% end %>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-sm text-muted mt-3"><%= t("arena.comparison.luck") %></p>
+</section>

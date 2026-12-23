@@ -18,6 +18,7 @@ module Arena
     SQL
 
     belongs_to :user, optional: true # an example has none
+    belongs_to :origin, class_name: "Arena::Backtest", optional: true # the test this one was changed from
     has_many :rounds, -> { order(:position) }, class_name: "Arena::BacktestRound", foreign_key: :arena_backtest_id,
                                                inverse_of: :backtest, dependent: :delete_all
 

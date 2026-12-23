@@ -1,0 +1,18 @@
+en:
+  arena:
+    comparison:
+      change: "Change it and test again"
+      form_note_html: "Change anything below. Your result will be compared with %{test}."
+      your_start: "the test you started from"
+      title: "What your changes did"
+      before: "Before"
+      after: "This test"
+      changed: "Settings"
+      paid: "Trading costs paid"
+      free: "No trading costs"
+      outcome:
+        more: "By %{date}, this test had %{gap} more than the one you started from."
+        less: "By %{date}, this test had %{gap} less than the one you started from."
+        same: "By %{date}, both tests had the same amount."
+        other_dates: "The two tests start on different days, so compare the returns per year rather than the amounts."
+      luck: "Among many versions tried on the same years, the best one is partly lucky. Before trusting it, test it on years you haven't used."

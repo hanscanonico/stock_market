@@ -31,6 +31,9 @@
           <%= t("arena.backtests.show.enter_arena") %> <span class="badge badge-warning"><%= t("gates.badge_pro") %></span>
         <% end %>
       <% end %>
+      <% unless @page.running? %>
+        <%= link_to t("arena.comparison.change"), new_arena_backtest_path(from: @page.backtest.token), class: "btn btn-outline btn-sm", rel: "nofollow" %>
+      <% end %>
       <% if @page.rerun_params %>
         <%= button_to t("arena.backtests.show.rerun"), run_arena_backtest_path, params: @page.rerun_params, class: "btn btn-secondary btn-sm" %>
       <% end %>

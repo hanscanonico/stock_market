@@ -37,6 +37,13 @@ module Arena
       asset_id ? rulebook.alerts.transform_values { |condition| condition.merge("asset_id" => asset_id) } : {}
     end
 
+    # For its owner only: the other test may never have been shared.
+    def comparison
+      return @comparison if defined?(@comparison)
+
+      @comparison = (BacktestComparison.build(@backtest) if owner?)
+    end
+
     def owner?
       @viewer.present? && @viewer.id == @backtest.user_id
     end

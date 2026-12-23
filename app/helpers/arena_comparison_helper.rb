@@ -1,0 +1,19 @@
+# frozen_string_literal: true
+
+module ArenaComparisonHelper
+  # [before, after]: the settings that only one of the two backtests has.
+  def arena_changed_settings(comparison)
+    before, after = [comparison.before, comparison.after].map { |side| arena_backtest_settings(side.backtest) }
+    [before - after, after - before]
+  end
+
+  private
+
+  def arena_backtest_settings(backtest)
+    rules = backtest.rulebook ? arena_rulebook_sentences(backtest.rulebook) : [backtest.strategy_label]
+    settings = backtest.settings.map { |key, value| "#{t("arena.agents.form.param_labels.#{key}")}: #{value}" }
+    restart = backtest.continuous? ? "arena.backtests.form.never" : "arena.horizons.#{backtest.horizon}"
+    [*rules, *settings, "#{t('arena.backtests.form.horizon')}: #{t(restart)}",
+     t("arena.comparison.#{backtest.frictionless? ? 'free' : 'paid'}")]
+  end
+end

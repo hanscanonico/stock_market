@@ -185,6 +185,7 @@ CREATE TABLE public.arena_backtests (
     example_symbol character varying,
     max_drawdown_pct numeric,
     benchmark_max_drawdown_pct numeric,
+    origin_id bigint,
     CONSTRAINT arena_backtests_owned_or_example CHECK (((user_id IS NOT NULL) OR (example_key IS NOT NULL)))
 );
 
@@ -2031,6 +2032,13 @@ CREATE UNIQUE INDEX index_arena_backtests_on_example_key_and_example_symbol ON p
 
 
 --
+-- Name: index_arena_backtests_on_origin_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_backtests_on_origin_id ON public.arena_backtests USING btree (origin_id);
+
+
+--
 -- Name: index_arena_backtests_on_token; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -2576,6 +2584,14 @@ ALTER TABLE ONLY public.user_layout_preferences
 
 
 --
+-- Name: arena_backtests fk_rails_a357b8c4cd; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_backtests
+    ADD CONSTRAINT fk_rails_a357b8c4cd FOREIGN KEY (origin_id) REFERENCES public.arena_backtests(id) ON DELETE SET NULL;
+
+
+--
 -- Name: saved_screeners fk_rails_c34d4f809a; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2630,6 +2646,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261223090000'),
 ('20261223080000'),
 ('20261223070000'),
 ('20261223060000'),
