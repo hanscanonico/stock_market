@@ -37,14 +37,18 @@ RSpec.describe "Asset Show Charts", :js do
   end
 
   context "when a quick-select button is clicked" do
-    it "updates the date inputs" do
-      form = find("form.date-filter-form")
-      original_value = form.find_field(name: "start_date").value
+    it "fills the form with the dates of its period" do
+      within("form.date-filter-form") do
+        button = within(".quick-filters") { click_button "3M" }
 
-      first("button[data-action~='quick-select#select']").click
+        expect(page).to have_field("start_date", with: button["data-start-date"])
+        expect(page).to have_field("end_date", with: button["data-end-date"])
 
-      new_value = find("form.date-filter-form input[name='start_date']").value
-      expect(new_value).not_to eq(original_value)
+        within(".quick-filters") { click_button "All" }
+
+        expect(page).to have_field("start_date", with: "")
+        expect(page).to have_field("end_date", with: "")
+      end
     end
   end
 
