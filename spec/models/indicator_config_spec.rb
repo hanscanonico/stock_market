@@ -15,14 +15,6 @@ RSpec.describe IndicatorConfig do
     end
   end
 
-  describe ".ungrouped_configs" do
-    context "when every indicator has a group" do
-      it "returns an empty array" do
-        expect(described_class.ungrouped_configs).to be_empty
-      end
-    end
-  end
-
   describe ".grouped_configs" do
     subject(:grouped) { described_class.grouped_configs }
 

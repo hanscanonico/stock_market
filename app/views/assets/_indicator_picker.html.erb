@@ -32,14 +32,6 @@
             <% end %>
           </div>
         <% end %>
-
-        <% if IndicatorConfig.ungrouped_configs.any? %>
-          <div class="indicator-picker-group" data-indicator-picker-target="group">
-            <% IndicatorConfig.ungrouped_configs.each do |config| %>
-              <%= render "indicator_picker_row", config: config %>
-            <% end %>
-          </div>
-        <% end %>
       </div>
     </div>
   </dialog>
