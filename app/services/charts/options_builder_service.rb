@@ -13,10 +13,10 @@ module Charts
     SLATE_FILL      = "rgba(44, 82, 130, 0.18)"
     FILL_OPACITY    = 0.18
 
-    def initialize(type: :stock_price, title: nil, y_axis_label: nil, begin_at_zero: false, enable_zoom: true)
-      @type = type
+    def initialize(title:, y_axis_label:, number_format:, begin_at_zero: false, enable_zoom: true)
       @title = title
-      @y_axis_label = y_axis_label || default_y_axis_label
+      @y_axis_label = y_axis_label
+      @number_format = number_format
       @begin_at_zero = begin_at_zero
       @enable_zoom = enable_zoom
     end
@@ -65,7 +65,8 @@ module Charts
           display: true,
           text: @y_axis_label
         },
-        beginAtZero: @begin_at_zero
+        beginAtZero: @begin_at_zero,
+        ticks: { format: @number_format }
       }
     end
 
@@ -82,7 +83,7 @@ module Charts
     def title_options
       {
         display: true,
-        text: @title || default_title
+        text: @title
       }
     end
 
@@ -124,24 +125,6 @@ module Charts
           x: { min: "original", max: "original" }
         }
       }
-    end
-
-    def default_title
-      case @type
-      when :investment_simulation
-        "Investment Growth Over Time"
-      else
-        "Stock Price Chart"
-      end
-    end
-
-    def default_y_axis_label
-      case @type
-      when :investment_simulation
-        "Amount ($)"
-      else
-        "Price ($)"
-      end
     end
 
     class << self

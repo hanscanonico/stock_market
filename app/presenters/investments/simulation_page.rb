@@ -87,9 +87,9 @@ module Investments
       return nil unless chart_data
 
       @chart_options ||= Charts::OptionsBuilderService.call(
-        type: :investment_simulation,
         title: chart_title,
         y_axis_label: I18n.t("investment_simulations.chart.amount_axis", unit: currency_units.join(" / ")),
+        number_format: two_currencies? ? Charts::NumberFormat::PLAIN : Charts::NumberFormat.money(asset.currency_or_usd),
         begin_at_zero: true,
         enable_zoom: false
       )
