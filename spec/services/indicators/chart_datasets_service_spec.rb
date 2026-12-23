@@ -21,6 +21,25 @@ RSpec.describe Indicators::ChartDatasetsService do
     allow(IndicatorConfig::REGISTRY.fetch(kind).calculator).to receive(:call).and_return(series)
   end
 
+  describe "the length of the numbers sent" do
+    it "is cut to 6 decimals, or 12 below 1, on lines and bars alike", :aggregate_failures do
+      stub_series(:macd, macd: [nil, 64.46700507614213, -1234.56789012345], signal: [0.0, -0.0000123456789012345, 1.0000004],
+                         histogram: [nil, 64.46700507614213, 0.0000123456789012345])
+
+      macd, signal, histogram = render(:macd, [1, 2, 3], periods: [26]).pluck(:data)
+
+      expect(macd).to eq([nil, 64.467005, -1234.56789])
+      expect(signal).to eq([0.0, -0.000012345679, 1.0])
+      expect(histogram).to eq([nil, 64.467005, 0.000012345679])
+    end
+
+    it "does not change the colour of a bar" do
+      stub_series(:awesome_oscillator, value: [5.0000002, 5.0000001, 5.0000003])
+
+      expect(render(:awesome_oscillator, [1, 2, 3]).sole[:backgroundColor].uniq.size).to eq(2)
+    end
+  end
+
   describe "a histogram coloured by sign" do
     it "paints bars at or above zero up and below zero down, keeping gaps up" do
       stub_series(:macd, macd: [nil, 1.0, 1.0], signal: [nil, 1.0, 1.0], histogram: [nil, 0.0, -0.5])
