@@ -140,6 +140,14 @@ RSpec.describe Arena::Rulebook do
     expect(errors_for("buy" => [oversold, oversold.merge("period" => "13")])).to eq(["Buy rule 2: Period is invalid."])
   end
 
+  it "joins what a rule lacks into one sentence, in English and in French", :aggregate_failures do
+    unfinished = { "buy" => [{ "indicator_kind" => "rsi", "period" => "14" }] }
+
+    expect(errors_for(unfinished)).to eq(["Buy rule 1: Condition can't be blank and Threshold or comparison indicator can't be blank."])
+    expect(I18n.with_locale(:fr) { errors_for(unfinished) })
+      .to eq(["Règle d'achat 1 : Condition doit être remplie et Seuil ou indicateur de comparaison doit être rempli."])
+  end
+
   it "asks for an indicator to compare the price with, not a number" do
     price = { "indicator_kind" => "price", "comparator" => "is_above", "threshold" => "100" }
 

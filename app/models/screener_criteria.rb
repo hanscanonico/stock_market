@@ -16,9 +16,7 @@ class ScreenerCriteria
   attribute :compare_period, :integer
   attribute :compare_output
 
-  validates :indicator_kind, presence: true
-  validates :output, presence: true
-  validates :comparator, presence: true, inclusion: { in: IndicatorAlert::COMPARATORS, allow_blank: true }
+  validates :comparator, inclusion: { in: IndicatorAlert::COMPARATORS, allow_blank: true }
 
   def threshold_before_type_cast = @attributes["threshold"].value_before_type_cast
 

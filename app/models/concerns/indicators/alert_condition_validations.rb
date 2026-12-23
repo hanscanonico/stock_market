@@ -7,9 +7,12 @@ module Indicators
     included do
       before_validation :auto_set_single_output
 
+      validates :indicator_kind, presence: true
       validate :indicator_kind_is_alertable
+      validates :output, presence: true
       validate :output_valid_for_kind
       validate :period_valid_for_kind
+      validates :comparator, presence: true
       validate :compare_kind_is_alertable
       validate :compare_output_valid_for_kind
       validate :compare_period_valid_for_kind
@@ -30,12 +33,16 @@ module Indicators
     end
 
     def indicator_kind_is_alertable
-      return if IndicatorConfig::REGISTRY.key?(indicator_kind&.to_sym)
+      return if indicator_kind.blank? || IndicatorConfig::REGISTRY.key?(indicator_kind.to_sym)
 
       errors.add(:indicator_kind, :not_alertable)
     end
 
+    # The forms offer metrics only once an indicator is chosen.
     def output_valid_for_kind
+      return errors.delete(:output) if indicator_kind.blank?
+      return if output.blank?
+
       config = IndicatorConfig::REGISTRY[indicator_kind&.to_sym]
       return unless config
 

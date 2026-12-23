@@ -1486,21 +1486,21 @@ en:
         screener_criteria:
           attributes:
             indicator_kind:
-              not_alertable: "is not an alertable indicator"
+              not_alertable: "is not one of the choices on offer"
             output:
               blank: "can't be blank"
               invalid: "is not a valid metric for this indicator"
             comparator:
               inclusion: "is not one of the choices on offer"
             compare_kind:
-              not_alertable: "is not an alertable indicator"
+              not_alertable: "is not one of the choices on offer"
             compare_output:
               invalid: "is not a valid metric for this indicator"
             threshold:
               not_a_number: "must be a number, written with a point for decimals (for example 1.5)"
             base:
-              ambiguous_right_branch: "must have either a threshold or a comparison series, not both"
-              missing_right_branch: "must have either a threshold or a comparison series"
+              ambiguous_right_branch: "Threshold and comparison indicator can't both be filled in"
+              missing_right_branch: "Threshold or comparison indicator can't be blank"
     attributes:
       screener_criteria:
         indicator_kind: "Indicator"
@@ -1564,12 +1564,12 @@ en:
         indicator_alert:
           attributes:
             indicator_kind:
-              not_alertable: "is not an alertable indicator"
+              not_alertable: "is not one of the choices on offer"
             output:
               blank: "can't be blank"
               invalid: "is not a valid metric for this indicator"
             compare_kind:
-              not_alertable: "is not an alertable indicator"
+              not_alertable: "is not one of the choices on offer"
             comparator:
               blank: "can't be blank"
               inclusion: "is not one of the choices on offer"
@@ -1579,18 +1579,18 @@ en:
               invalid: "must be a number between -999,999,999,999 and 999,999,999,999"
               not_a_number: "must be a number, written with a point for decimals (for example 1.5)"
             base:
-              ambiguous_right_branch: "must have either a threshold or a comparison series, not both"
-              missing_right_branch: "must have either a threshold or a comparison series"
+              ambiguous_right_branch: "Threshold and comparison indicator can't both be filled in"
+              missing_right_branch: "Threshold or comparison indicator can't be blank"
               alert_quota_exceeded: "free plan allows only %{limit} active alert(s). Upgrade to Pro for unlimited alerts."
         saved_screener:
           attributes:
             indicator_kind:
-              not_alertable: "is not an alertable indicator"
+              not_alertable: "is not one of the choices on offer"
             output:
               blank: "can't be blank"
               invalid: "is not a valid metric for this indicator"
             compare_kind:
-              not_alertable: "is not an alertable indicator"
+              not_alertable: "is not one of the choices on offer"
             comparator:
               blank: "can't be blank"
               inclusion: "is not one of the choices on offer"
@@ -1600,8 +1600,8 @@ en:
               invalid: "must be a number between -999,999,999,999 and 999,999,999,999"
               not_a_number: "must be a number, written with a point for decimals (for example 1.5)"
             base:
-              ambiguous_right_branch: "must have either a threshold or a comparison series, not both"
-              missing_right_branch: "must have either a threshold or a comparison series"
+              ambiguous_right_branch: "Threshold and comparison indicator can't both be filled in"
+              missing_right_branch: "Threshold or comparison indicator can't be blank"
               saved_screener_quota_exceeded: "your plan allows at most %{limit} saved screen(s). Upgrade to Pro to save more."
         arena/agent:
           attributes:

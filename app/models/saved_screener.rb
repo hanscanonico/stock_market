@@ -18,9 +18,6 @@ class SavedScreener < ApplicationRecord
 
   validates :name, presence: true, length: { maximum: 80 }
   validates :category, inclusion: { in: Screeners::AssetScope::CHOICES }
-  validates :indicator_kind, presence: true
-  validates :output, presence: true
-  validates :comparator, presence: true
   validate :below_saved_screener_quota, on: :create
 
   def scan_fingerprint
