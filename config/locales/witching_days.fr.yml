@@ -1,0 +1,41 @@
+fr:
+  witching_days:
+    nav: "Journées des quatre sorcières"
+    seo:
+      title: "Quatre sorcières %{year} : dates et historique du CAC 40"
+      description: "Les dates des quatre sorcières en %{year}, et ce qu'a fait le CAC 40 à chaque échéance depuis 2005 : le jour même, les cinq séances suivantes et les volumes."
+    llms_txt:
+      title: "Journées des quatre sorcières"
+      description: "Les prochaines échéances trimestrielles à Paris et à New York, et l'évolution du CAC 40 et du S&P 500 à chacune d'elles, avec les volumes échangés."
+    title: "Les journées des quatre sorcières, une par une"
+    intro: "Quatre fois par an, les contrats à terme et les options sur actions et sur indices expirent le même jour\u00a0: le troisième vendredi de mars, juin, septembre et décembre. En Bourse, on parle de journée des quatre sorcières."
+    answer: "Depuis %{year}, le %{index} a monté lors de %{share} de ces %{total} journées, contre %{any} de toutes les séances. Sur les cinq séances suivantes, il a monté dans %{after} des cas, contre %{any_after}."
+    latest: "Dans les années %{decade}, ces parts sont de %{share} et de %{after}."
+    busier: "Les échanges ont été plus nourris\u00a0: le volume a été typiquement de %{volume} fois le niveau habituel."
+    upcoming:
+      title: "Les prochaines dates"
+      new_york: "New York, %{year}\u00a0: %{dates}"
+      paris: "Paris, %{year}\u00a0: %{dates}"
+      note: "Quand la Bourse est fermée ce vendredi-là, les contrats expirent le jeudi."
+    decades:
+      title: "%{index} les jours d'échéance, par décennie"
+      note: "Variation moyenne et, en dessous, part des jours où l'indice a monté. Clôtures jusqu'au %{date}."
+      name: "Années %{decade}"
+      days:
+        one: "1 jour"
+        other: "%{count} jours"
+      any: "Toute séance"
+    list:
+      title: "%{index} à chaque échéance depuis %{year}"
+    columns:
+      years: "Période"
+      date: "Date"
+      day: "ce jour-là"
+      after: "+5 séances"
+      volume: "Volume"
+      volume_note: "/ habituel"
+    reading:
+      title: "Bien lire ces tableaux"
+      volume: "Le volume est comparé à la moyenne des 20 séances précédentes\u00a0: 2,0× veut dire deux fois plus d'échanges. Pour une décennie, c'est la médiane. Il grimpe parce que les opérateurs soldent ou renouvellent leurs contrats, et parce que le CAC 40 et le S&P 500 appliquent leurs changements trimestriels après la clôture du troisième vendredi. Un tiret signale qu'il n'y a pas de volume à comparer."
+      names: "Les quatre sorcières sont les contrats à terme sur indices, les options sur indices, les options sur actions et les contrats à terme sur actions. À New York, on parle plutôt de trois sorcières."
+      method: "La variation du jour va de la clôture précédente à celle du jour d'échéance. Les cinq séances suivantes partent de cette clôture. Les dividendes ne sont pas comptés. Paris commence en 2005, première année complète dont nous avons les volumes. Une décennie compte au plus 40 de ces journées\u00a0: quelques grands mouvements suffisent à faire sa moyenne. Ces chiffres décrivent le passé, et ne disent pas comment se passera la prochaine échéance."

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe Assets::DecisionDaysService do
+RSpec.describe Assets::EventDaysService do
   include ActiveSupport::Testing::TimeHelpers
 
   let(:decision) { Date.new(2026, 9, 16) }

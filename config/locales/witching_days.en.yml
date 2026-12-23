@@ -1,0 +1,41 @@
+en:
+  witching_days:
+    nav: "Triple witching days"
+    seo:
+      title: "Triple Witching %{year}: Dates and S&P 500 History Since 1990"
+      description: "Triple witching dates for %{year}, and what the S&P 500 did on every quarterly expiry: the move that day, the next five sessions and the trading volume."
+    llms_txt:
+      title: "Triple witching days"
+      description: "The next quarterly expiry dates of futures and options in New York and Paris, and how the S&P 500 and the CAC 40 moved and traded on each one."
+    title: "Triple witching days, one by one"
+    intro: "Four times a year, futures and options on stocks and on indexes expire on the same day: the third Friday of March, June, September and December. Traders call it triple witching, or quadruple witching."
+    answer: "Since %{year}, the %{index} rose on %{share} of these %{total} days, against %{any} of all sessions. Over the next five sessions, it rose %{after} of the time, against %{any_after}."
+    latest: "In the %{decade}s, those shares are %{share} and %{after}."
+    busier: "Trading was heavier: the volume was typically %{volume} times the usual level."
+    upcoming:
+      title: "The next dates"
+      new_york: "New York, %{year}: %{dates}"
+      paris: "Paris, %{year}: %{dates}"
+      note: "When the exchange is closed on that Friday, the contracts expire on Thursday."
+    decades:
+      title: "%{index} on expiry days, by decade"
+      note: "Average change and, below it, how often the index rose. Closes up to %{date}."
+      name: "%{decade}s"
+      days:
+        one: "1 day"
+        other: "%{count} days"
+      any: "Any session"
+    list:
+      title: "%{index} on each expiry day since %{year}"
+    columns:
+      years: "Years"
+      date: "Date"
+      day: "that day"
+      after: "+5 sessions"
+      volume: "Volume"
+      volume_note: "vs usual"
+    reading:
+      title: "How to read these tables"
+      volume: "The volume is compared with the average of the 20 sessions before: 2.0× means twice as much trading. For a decade, it is the median. It rises because traders close or renew their contracts, and because the S&P 500 and the CAC 40 apply their quarterly changes after the close of the third Friday. A dash means there is no volume to compare."
+      names: "“Triple” counts index futures, index options and stock options. “Quadruple” adds futures on single stocks, which still trade in Paris."
+      method: "The change of the day runs from the close before to the close of the expiry day. The next five sessions start from that close. Dividends are not counted. Paris starts in 2005, the first full year for which we hold its volumes. A decade holds 40 of these days at most, so its average can come from a few large moves. These figures describe the past, and don't say how the next expiry will go."

@@ -2,7 +2,7 @@
 
 module Assets
   # How an index moved on given days and over the sessions that followed, with a bond yield beside it if asked.
-  class DecisionDaysService
+  class EventDaysService
     include Callable
     include ArticleDataQueries
 
