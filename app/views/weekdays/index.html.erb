@@ -12,6 +12,7 @@
     <% end %>
     <ul class="mt-4">
       <li class="mt-1"><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+      <li class="mt-1"><%= link_to t("month_turns.nav"), month_turns_path %></li>
       <li class="mt-1"><%= link_to t("extremes.nav"), extremes_path %></li>
       <% %w[time-in-the-market-vs-timing-the-market dollar-cost-averaging].each do |slug| %>
         <li class="mt-1"><%= link_to_article slug %></li>

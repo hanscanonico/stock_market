@@ -108,6 +108,7 @@ Rails.application.routes.draw do
     resources :quarters, path: "returns-by-quarter", only: :index
     resources :half_years, path: "sell-in-may", only: :index
     resources :weekdays, path: "returns-by-weekday", only: :index
+    resources :month_turns, path: "turn-of-the-month", only: :index
     resources :next_years, path: "next-year-returns", only: :index
     resources :january_barometers, path: "january-barometer", only: :index
     resources :january_effects, path: "january-effect", only: :index

@@ -34,6 +34,7 @@ module LlmsTxt
       "/returns-by-quarter" => "quarters.llms_txt",
       "/sell-in-may" => "half_years.llms_txt",
       "/returns-by-weekday" => "weekdays.llms_txt",
+      "/turn-of-the-month" => "month_turns.llms_txt",
       "/next-year-returns" => "next_years.llms_txt",
       "/january-barometer" => "january_barometers.llms_txt",
       "/january-effect" => "january_effects.llms_txt",
