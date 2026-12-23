@@ -47,6 +47,9 @@ module Arena
                            .transform_values { |results| Assets::StrategyTests.of(results) }.compact
     end
 
+    # Holding's worst drop over the assets; nil without one.
+    def deepest_fall_pct = @stored.values.filter_map(&:benchmark_max_drawdown_pct).min
+
     def win_rates = @win_rates ||= WinRates.new(@stored.values)
 
     def starts_on = @stored.values.map(&:starts_on).min

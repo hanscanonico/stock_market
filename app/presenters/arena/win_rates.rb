@@ -48,13 +48,8 @@ module Arena
     def tally(results) = { total: results.size, won: results.count(&:beat_holding?) }
 
     def band(from, to, results)
-      Band.new(from: from, to: to, **tally(results), kept: median(results.filter_map(&:share_of_holding_pct)),
-               invested: median(results.filter_map { |result| result.trade_record.days_invested_pct }))
-    end
-
-    def median(values)
-      middle = values.sort.values_at((values.size - 1) / 2, values.size / 2)
-      middle.sum / 2 if values.any?
+      Band.new(from: from, to: to, **tally(results), kept: Median.of(results.filter_map(&:share_of_holding_pct)),
+               invested: Median.of(results.filter_map { |result| result.trade_record.days_invested_pct }))
     end
   end
 end

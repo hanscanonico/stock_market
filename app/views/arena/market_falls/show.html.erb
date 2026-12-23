@@ -1,0 +1,51 @@
+<% headline = t("arena.market_falls.headline") %>
+<% set_seo(title: t("arena.market_falls.seo_title"), description: arena_market_falls_tally(@page),
+           canonical: arena_market_falls_url, noindex: false) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
+
+<div class="container mt-6">
+  <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
+  <header class="arena-header mb-6">
+    <h1 class="arena-title"><%= headline %></h1>
+    <p class="arena-lead"><%= arena_market_falls_tally(@page) %></p>
+    <p class="text-muted">
+      <%= t("arena.market_falls.scope", strategies: @page.rows.size, assets: @page.symbols.size, falls: @page.falls_count,
+                                        from: arena_date(@page.starts_on), to: arena_date(@page.data_through)) %>
+    </p>
+    <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
+    <%= render "shared/share_button" %>
+  </header>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.market_falls.by_strategy.heading", at_least: arena_share(Arena::MarketFallsPage::DEEP)) %></h2>
+  <%= render "by_strategy", page: @page %>
+  <p class="text-sm text-muted mb-6"><%= t("arena.market_falls.by_strategy.note") %></p>
+
+  <% if @page.falls.any? %>
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.market_falls.one_by_one.heading", at_least: arena_share(Arena::MarketFallsPage::SHALLOW)) %></h2>
+    <p class="text-sm text-muted mb-3"><%= t("arena.market_falls.one_by_one.legend") %></p>
+    <%= render "one_by_one", page: @page %>
+  <% end %>
+
+  <div class="arena-notes mb-6">
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.market_falls.why.heading") %></h2>
+    <p><%= t("arena.market_falls.why.late") %></p>
+    <p><%= t("arena.market_falls.why.cash") %></p>
+    <p><%= t("arena.market_falls.why.whole", **@page.counts) %></p>
+
+    <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.stop_loss.method.heading") %></h2>
+    <ul class="arena-rulebook">
+      <li><%= t("arena.market_falls.method.fall") %></li>
+      <li><%= t("arena.market_falls.method.together") %></li>
+      <li><%= t("arena.market_falls.method.costs") %></li>
+      <li><%= t("arena.stop_loss.method.limits") %></li>
+    </ul>
+  </div>
+
+  <section class="arena-panel arena-offer">
+    <div>
+      <h2 class="arena-panel-title"><%= t("arena.market_falls.offer.heading") %></h2>
+      <p class="text-muted m-0"><%= t("arena.market_falls.offer.body") %></p>
+    </div>
+    <%= link_to t("arena.cta.try"), new_arena_backtest_path, class: "btn btn-primary" %>
+  </section>
+</div>

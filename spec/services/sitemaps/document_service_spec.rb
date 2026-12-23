@@ -261,6 +261,12 @@ RSpec.describe Sitemaps::DocumentService do
         expect(lastmod("#{site}/fr/alpha-arena/win-rate")).to eq("2026-10-30")
       end
 
+      it "dates the falls by the newest price of the tests" do
+        create(:arena_backtest, :example, example_symbol: "SPY", data_through: Date.new(2026, 10, 30))
+
+        expect(lastmod("#{site}/fr/alpha-arena/market-falls")).to eq("2026-10-30")
+      end
+
       it "dates the tests of other settings by their newest price" do
         allow(Arena::SettingResult).to receive(:examples).and_return([Arena::Example.find("200_day_average", "SPY")])
         create(:arena_setting_result, :with_moves, data_through: Date.new(2026, 10, 30))

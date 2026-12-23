@@ -37,6 +37,7 @@ module Arena
 
     def guide = template.article
     def win_rates? = WinRatePage.build(all_singles).present?
+    def market_falls? = MarketFallsPage.build(all_singles).present?
     def compared? = all_singles.compared.key?(symbol)
     def stop_loss_tests? = StopLossPage.build.present?
 

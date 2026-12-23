@@ -1,0 +1,7 @@
+<%# locals: (outcome:) %>
+<td class="font-mono text-right nowrap">
+  <%= outcome ? arena_pct(outcome.change_pct) : "—" %>
+  <% if outcome&.back_pct %>
+    <span class="block text-xs text-muted"><%= t("arena.market_falls.one_by_one.then", change: arena_pct(outcome.back_pct)) %></span>
+  <% end %>
+</td>
