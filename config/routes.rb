@@ -70,6 +70,8 @@ Rails.application.routes.draw do
     resources :markets, only: %i[index show], param: :year, constraints: { year: /\d{4}/ } do
       resources :months, path: "", only: :show, param: :month, controller: "market_months",
                          constraints: { month: /0[1-9]|1[0-2]/ }
+      resources :quarters, path: "", only: :show, param: :quarter, controller: "market_quarters",
+                           constraints: { quarter: /q[1-4]/ }
     end
     resources :stock_splits, path: "stock-splits", only: :index
     resources :cac40_stocks, path: "cac-40-stocks", only: :index
@@ -106,6 +108,8 @@ Rails.application.routes.draw do
                            constraints: { year: /\d{4}/ } do
       resources :months, path: "", only: :show, param: :month, controller: "performer_months",
                          constraints: { month: /0[1-9]|1[0-2]/ }
+      resources :quarters, path: "", only: :show, param: :quarter, controller: "performer_quarters",
+                           constraints: { quarter: /q[1-4]/ }
     end
     resources :volatilities, path: "most-volatile-stocks", only: :index
     resources :comparisons, path: "compare", only: %i[index show], param: :pair, constraints: { pair: %r{[^/]+} }

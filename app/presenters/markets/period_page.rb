@@ -1,9 +1,12 @@
 # frozen_string_literal: true
 
 module Markets
-  # What the pages of a month and of a year share.
+  # What the pages of a month, of a quarter and of a year share. Each names its `year` and its `period`.
   class PeriodPage
     HEADLINES = { stocks: "^SP500TR", bonds: "AGG", gold: "GC=F", bitcoin: "BTC-USD" }.freeze
+
+    def months = PeriodService.months.select { |month| month.year == year }
+    def quarters = @quarters ||= PeriodService.quarters
 
     def groups = @groups ||= PeriodService.call(dates: period)
 

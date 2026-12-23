@@ -4,6 +4,8 @@ module Markets
   class MonthPage < PeriodPage
     attr_reader :month
 
+    delegate :year, to: :month
+
     def self.build(month:)
       new(month: month)
     end
@@ -18,8 +20,6 @@ module Markets
       @month = month
       raise ActiveRecord::RecordNotFound if months.exclude?(month) || groups.empty?
     end
-
-    def months = @months ||= PeriodService.months.select { |other| other.year == month.year }
 
     def ranked_stocks? = Assets::PeriodPerformersService.months.include?(month)
 

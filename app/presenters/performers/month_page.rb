@@ -20,8 +20,6 @@ module Performers
       raise ActiveRecord::RecordNotFound unless months.include?(month) && result
     end
 
-    def months = @months ||= Assets::PeriodPerformersService.months
-
     private
 
     def dates = month.all_month

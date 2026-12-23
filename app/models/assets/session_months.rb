@@ -15,5 +15,10 @@ module Assets
       last_month = last_finished_month
       last_month ? (since..last_month).select { |day| day.day == 1 } : []
     end
+
+    # Each quarter is named by its first day, like a month. `since` is the first day of a quarter.
+    def finished_quarters(since:)
+      finished_months(since: since).select { |month| (month.month % 3).zero? }.map(&:beginning_of_quarter)
+    end
   end
 end

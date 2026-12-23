@@ -57,6 +57,20 @@ RSpec.describe Assets::UsSession do
     end
   end
 
+  describe "#finished_quarters" do
+    it "names each quarter by its first day, once its last month is finished", :aggregate_failures do
+      stock = priced("AAPL", on: Date.new(2026, 9, 29))
+      expect(described_class.new.finished_quarters(since: Date.new(2026, 1, 1))).to eq([Date.new(2026, 1, 1), Date.new(2026, 4, 1)])
+
+      stock.update!(current_price_date: Date.new(2026, 9, 30))
+      expect(described_class.new.finished_quarters(since: Date.new(2026, 4, 1))).to eq([Date.new(2026, 4, 1), Date.new(2026, 7, 1)])
+    end
+
+    it "is empty before the first prices" do
+      expect(described_class.new.finished_quarters(since: Date.new(2026, 1, 1))).to eq([])
+    end
+  end
+
   describe "#last_finished_year" do
     it "is the year whose last weekday has reached most stocks", :aggregate_failures do
       { "2026-12-30" => 2025, "2026-12-31" => 2026, "2027-01-04" => 2026, "2022-12-29" => 2021, "2022-12-30" => 2022 }

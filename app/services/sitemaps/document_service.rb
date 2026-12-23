@@ -57,71 +57,50 @@ module Sitemaps
     def add_performers(builder)
       lastmod = Assets::PerformersService.call.session_date
       add_localized_urls(builder, "/best-performing-stocks", priority: "0.8", changefreq: "daily", lastmod: lastmod)
-      finished = Assets::PeriodPerformersService.years.map(&:to_s) +
-                 Assets::PeriodPerformersService.months.map { |month| month.strftime("%Y/%m") }
+      ranking = Assets::PeriodPerformersService
+      finished = ranking.years.map(&:to_s) + period_addresses(months: ranking.months, quarters: ranking.quarters)
       finished.each do |period|
         add_localized_urls(builder, "/best-performing-stocks/#{period}", priority: "0.7", changefreq: "daily",
                                                                          lastmod: lastmod)
       end
       add_localized_urls(builder, "/cac-40-stocks", priority: "0.8", changefreq: "daily",
                                                     lastmod: Cac40Stocks::IndexPage.build.session_date)
-      add_months(builder, "/cac-40-stocks", Cac40Stocks::MonthPage.months)
+      add_periods(builder, "/cac-40-stocks", months: Cac40Stocks::MonthPage.months)
       add_localized_urls(builder, "/largest-etfs", priority: "0.8", changefreq: "daily",
                                                    lastmod: LargestEtfs::IndexPage.build.session_date)
-      add_months(builder, "/largest-etfs", LargestEtfs::MonthPage.months)
+      add_periods(builder, "/largest-etfs", months: LargestEtfs::MonthPage.months)
       add_localized_urls(builder, "/most-volatile-stocks", priority: "0.8", changefreq: "daily",
                                                            lastmod: Volatilities::IndexPage.build.last_date)
     end
 
     def add_markets(builder)
+      months = Markets::PeriodService.months.group_by(&:year)
+      quarters = Markets::PeriodService.quarters.group_by(&:year)
       Markets::PeriodService.years.each do |year|
         groups = Markets::PeriodService.call(dates: Date.new(year).all_year)
         next if groups.empty?
 
         add_localized_urls(builder, "/markets/#{year}", priority: "0.7", changefreq: "daily",
                                                         lastmod: groups.map(&:last_date).max)
-        add_months(builder, "/markets", Markets::PeriodService.months.select { |month| month.year == year })
+        add_periods(builder, "/markets", months: months.fetch(year, []), quarters: quarters.fetch(year, []))
       end
       add_index_history(builder)
     end
 
-    def add_months(builder, path, months)
-      months.each do |month|
-        add_localized_urls(builder, "#{path}/#{month.strftime('%Y/%m')}", priority: "0.6", changefreq: "monthly")
+    def add_periods(builder, path, months:, quarters: [])
+      period_addresses(months: months, quarters: quarters).each do |address|
+        add_localized_urls(builder, "#{path}/#{address}", priority: "0.6", changefreq: "monthly")
       end
+    end
+
+    def period_addresses(months:, quarters:)
+      months.map { |month| month.strftime("%Y/%m") } + quarters.map { |quarter| "#{quarter.year}/q#{quarter.quarter}" }
     end
 
     def add_index_history(builder)
-      index_history_pages.each do |path, (page, changefreq)|
+      HistoryPages.by_path.each do |path, (page, changefreq)|
         add_localized_urls(builder, path, priority: "0.8", changefreq: changefreq, lastmod: page.build.last_date)
       end
-    end
-
-    def index_history_pages
-      { "/index-statistics" => [Statistics::IndexPage, "daily"],
-        "/holding-periods" => [HoldingPeriods::IndexPage, "monthly"],
-        "/monthly-investing-results" => [MonthlyPlans::IndexPage, "daily"],
-        "/monthly-investing-day" => [PurchaseDays::IndexPage, "monthly"],
-        "/bear-markets" => [BearMarkets::IndexPage, "daily"],
-        "/stock-market-corrections" => [Corrections::IndexPage, "daily"],
-        "/intra-year-declines" => [YearlyFalls::IndexPage, "daily"],
-        "/record-highs" => [RecordHighs::IndexPage, "daily"],
-        "/market-milestones" => [Milestones::IndexPage, "daily"],
-        "/latest-sessions" => [LatestSessions::IndexPage, "daily"],
-        "/best-and-worst-days" => [Extremes::IndexPage, "daily"],
-        "/winning-and-losing-streaks" => [Streaks::IndexPage, "daily"],
-        "/big-daily-moves" => [DailyMoves::IndexPage, "daily"],
-        "/returns-by-month" => [CalendarMonths::IndexPage, "monthly"],
-        "/returns-by-quarter" => [Quarters::IndexPage, "daily"],
-        "/sell-in-may" => [HalfYears::IndexPage, "daily"],
-        "/returns-by-weekday" => [Weekdays::IndexPage, "daily"],
-        "/next-year-returns" => [NextYears::IndexPage, "daily"],
-        "/january-barometer" => [JanuaryBarometers::IndexPage, "daily"],
-        "/super-bowl-indicator" => [SuperBowls::IndexPage, "daily"],
-        "/presidential-cycle" => [PresidentialCycles::IndexPage, "daily"],
-        "/stocks-by-president" => [Presidents::IndexPage, "daily"],
-        "/cac-40-elections" => [Elections::IndexPage, "daily"],
-        "/when-stocks-fall" => [StockFalls::IndexPage, "monthly"] }
     end
 
     def add_ready_screens(builder)
