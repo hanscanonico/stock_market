@@ -132,13 +132,13 @@ RSpec.describe "Alpha Arena — tested strategies" do
                                                     winning_trades_count: 5)
     visit arena_examples_path
 
-    expect(page).to have_text("“RSI 30 to 70” won most often: 90% of its trades. It turned $100,000 into $102,000. " \
-                              "“200-day average” won least often, 30% of the time, and ended with $112,000.")
-    expect(page).to have_text("Of the 2 tests on a single asset that won more than half of their trades, 1 beat simply " \
-                              "holding it. Of the 2 that won half or less, 2 did.")
+    expect(page).to have_css(".arena-answers", text: "Of the 2 tests on a single asset that won more than half of their " \
+                                                     "trades, 1 beat simply holding it. Of the 2 that won half or less, 2 did.")
     click_link "Does a high win rate make more money?"
 
     expect(page).to have_css("h1", text: "Does a high win rate make more money?")
+    expect(page).to have_text("“RSI 30 to 70” won most often: 90% of its trades. It turned $100,000 into $102,000. " \
+                              "“200-day average” won least often, 30% of the time, and ended with $112,000.")
     expect(page).to have_css(".arena-benchmark-row", text: /Simply holding — — — 100% \$105,000/)
     click_link "$102,000"
 

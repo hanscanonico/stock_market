@@ -2,6 +2,10 @@ en:
   arena:
     studies:
       heading: "What all these tests show"
+      front:
+        heading: "What ten years of tests show"
+        lead: "We tested well-known trading strategies over the past ten years, one asset at a time."
+        see: "See every test"
       download: "Download every result (CSV)"
       single-asset:
         name: "Trading strategies backtested on one asset at a time"

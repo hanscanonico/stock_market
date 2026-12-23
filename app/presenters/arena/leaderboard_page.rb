@@ -92,6 +92,8 @@ module Arena
 
     def picks = @picks ||= StrategyPicks.build
 
+    def studies = Studies.pages
+
     # Of the shortest rounds, which are the most numerous and follow one another.
     def record = @record ||= StrategyRecord.build(Arena::Agent::SHORTEST_HORIZON)
 

@@ -1,16 +1,14 @@
 <% shown = @page.shown %>
 <% headline = t("arena.stop_loss.headline") %>
 <% set_seo(title: t("arena.stop_loss.seo.title", total: shown.total), canonical: arena_stop_loss_url, noindex: false,
-           description: t("arena.stop_loss.verdict", stop: shown.percent, total: shown.total, more: shown.more, same: shown.same, less: shown.less)) %>
+           description: arena_stop_loss_answer(@page)) %>
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
 
 <div class="container mt-6">
   <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
   <header class="arena-header mb-6">
     <h1 class="arena-title"><%= headline %></h1>
-    <p class="arena-lead">
-      <%= t("arena.stop_loss.verdict", stop: shown.percent, total: shown.total, more: shown.more, same: shown.same, less: shown.less) %>
-    </p>
+    <p class="arena-lead"><%= arena_stop_loss_answer(@page) %></p>
     <p class="text-muted">
       <%= t("arena.stop_loss.scope", strategies: @page.templates.size, assets: @page.symbols.size,
                                      from: arena_date(@page.starts_on), to: arena_date(@page.data_through)) %>

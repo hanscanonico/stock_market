@@ -1,5 +1,5 @@
 <% headline = t("arena.last_years_best.headline") %>
-<% set_seo(title: t("arena.last_years_best.seo_title"), description: arena_last_years_best_tally(@page),
+<% set_seo(title: t("arena.last_years_best.seo_title"), description: arena_last_years_best_answer(@page),
            canonical: arena_last_years_best_url, noindex: false) %>
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
 
@@ -7,7 +7,7 @@
   <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
   <header class="arena-header mb-6">
     <h1 class="arena-title"><%= headline %></h1>
-    <p class="arena-lead"><%= arena_last_years_best_tally(@page) %></p>
+    <p class="arena-lead"><%= arena_last_years_best_answer(@page) %></p>
     <p><%= t("arena.last_years_best.beat", beat: @page.beat, total: @page.total, last_third: @page.last_third) %></p>
     <p class="text-muted">
       <%= t("arena.last_years_best.scope", strategies: @page.templates.size, assets: @page.symbols.size, from: @page.first_year, to: @page.last_year) %>

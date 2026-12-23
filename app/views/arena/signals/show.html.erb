@@ -1,13 +1,13 @@
 <% headline = t("arena.signals.headline") %>
 <% set_seo(title: t("arena.signals.seo_title", count: @page.templates.size), canonical: arena_signals_url, noindex: false,
-           description: "#{arena_signals_tally(@page)} #{arena_signals_week(@page)}") %>
+           description: "#{arena_signals_answer(@page)} #{arena_signals_week(@page)}") %>
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
 
 <div class="container mt-6">
   <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
   <header class="arena-header mb-6">
     <h1 class="arena-title"><%= headline %></h1>
-    <p class="arena-lead"><%= arena_signals_tally(@page) %></p>
+    <p class="arena-lead"><%= arena_signals_answer(@page) %></p>
     <p class="text-muted"><%= t("arena.signals.scope", strategies: @page.templates.size, assets: @page.symbols.size) %></p>
     <p class="text-sm text-muted"><%= t("arena.signals.not_advice") %></p>
     <%= render "shared/share_button" %>

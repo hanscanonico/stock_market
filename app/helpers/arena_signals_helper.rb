@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module ArenaSignalsHelper
-  def arena_signals_tally(page)
+  def arena_signals_answer(page)
     share = { 0 => "none", page.total => "all" }.fetch(page.held, "some")
     t(share, scope: "arena.signals.tally", date: arena_date(page.data_through), count: page.held, total: page.total)
   end

@@ -2,7 +2,7 @@
 
 module ArenaRankingHelper
   # The best strategy, then on how many assets holding made more: neither goes without the other.
-  def arena_ranking_answer(page)
+  def arena_best_strategy_answer(page)
     best = page.best
     [t("arena.best_strategy.answer", strategy: best.template.name, place: arena_place(best.average_place),
                                      of: page.rows.size, first: Arena::BestStrategyPage::TOP, top: best.in_top,

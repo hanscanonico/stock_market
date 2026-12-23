@@ -1,13 +1,13 @@
 <% headline = t("arena.best_strategy.headline") %>
 <% set_seo(title: t("arena.best_strategy.seo_title", strategies: @page.rows.size, assets: @page.assets_count),
-           description: arena_ranking_answer(@page), canonical: arena_best_strategy_url, noindex: false) %>
+           description: arena_best_strategy_answer(@page), canonical: arena_best_strategy_url, noindex: false) %>
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
 
 <div class="container mt-6">
   <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
   <header class="arena-header mb-6">
     <h1 class="arena-title"><%= headline %></h1>
-    <p class="arena-lead"><%= arena_ranking_answer(@page) %></p>
+    <p class="arena-lead"><%= arena_best_strategy_answer(@page) %></p>
     <p class="text-muted">
       <%= t("arena.best_strategy.scope", strategies: @page.rows.size, assets: @page.assets_count,
                                          from: arena_date(@page.starts_on), to: arena_date(@page.data_through)) %>

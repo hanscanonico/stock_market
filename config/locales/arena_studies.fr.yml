@@ -2,6 +2,10 @@ fr:
   arena:
     studies:
       heading: "Ce que montrent tous ces tests"
+      front:
+        heading: "Ce que montrent dix ans de tests"
+        lead: "Nous avons testé des stratégies de trading connues sur les dix dernières années, un actif à la fois."
+        see: "Voir tous les tests"
       download: "Télécharger tous les résultats (CSV)"
       single-asset:
         name: "Stratégies de trading testées sur un seul actif à la fois"

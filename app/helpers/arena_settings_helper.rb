@@ -1,6 +1,12 @@
 # frozen_string_literal: true
 
 module ArenaSettingsHelper
+  def arena_indicator_settings_answer(page)
+    tally = { total: page.total, better: page.better, worse: page.worse, same: page.same }
+    tally.transform_values! { |count| arena_count(count) }
+    t("arena.indicator_settings.verdict", strategies: page.strategies_count, **tally)
+  end
+
   # A rule's number in words, such as "RSI, 14 days".
   def arena_setting_name(setting)
     value = arena_setting_number(setting, setting.value)

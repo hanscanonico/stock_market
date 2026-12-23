@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module ArenaMarketFallsHelper
-  def arena_market_falls_tally(page)
+  def arena_market_falls_answer(page)
     t("arena.market_falls.tally", at_least: arena_share(Arena::MarketFallsPage::DEEP), less: arena_count(page.less),
                                   total: arena_count(page.total), ahead: arena_count(page.ahead),
                                   backs: arena_count(page.backs))
