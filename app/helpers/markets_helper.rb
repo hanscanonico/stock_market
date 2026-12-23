@@ -20,16 +20,18 @@ module MarketsHelper
   end
 
   # A rise in yields is good news for savers and bad news for bondholders, so it takes no colour.
-  def market_change_class(group, row)
-    return if group.key == :yields
-
-    row.change.negative? ? "negative" : "positive"
+  def market_change(group, row)
+    yields = group.key == :yields
+    shown = row.change.round(yields ? 2 : 1)
+    arrow, colour = { -1 => %w[▼ negative], 1 => %w[▲ positive] }[shown <=> 0]
+    figure = yields ? market_points(row.change, shown) : article_percent(row.change)
+    tag.span([arrow, figure].compact.join(" "), class: (colour unless yields))
   end
 
-  def market_change(group, row)
-    return article_percent(row.change) unless group.key == :yields
+  private
 
-    sign = row.change.negative? ? ArticlesHelper::MINUS : "+"
-    t("markets.points", value: "#{sign}#{article_number(row.change.abs)}")
+  def market_points(change, shown)
+    sign = shown.negative? ? ArticlesHelper::MINUS : "+"
+    t("markets.points", value: "#{sign}#{article_number(change.abs)}")
   end
 end

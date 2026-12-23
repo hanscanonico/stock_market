@@ -22,7 +22,7 @@
             </td>
             <% unless group.funds? %><td class="asset-table-price"><%= market_level(group, row) %></td><% end %>
             <td class="asset-table-change">
-              <%= render "markets/change", group: group, row: row %>
+              <%= market_change(group, row) %>
               <% if row.last_date != group.last_date %><span class="asset-table-price-date"><%= l(row.last_date, format: :session) %></span><% end %>
             </td>
           </tr>
