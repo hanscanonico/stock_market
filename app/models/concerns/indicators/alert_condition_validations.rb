@@ -9,7 +9,7 @@ module Indicators
 
       validates :indicator_kind, presence: true
       validate :indicator_kind_is_alertable
-      validates :output, presence: true, if: -> { indicator_kind.present? }
+      validates :output, presence: true
       validate :output_valid_for_kind
       validate :period_valid_for_kind
       validates :comparator, presence: true
@@ -38,7 +38,9 @@ module Indicators
       errors.add(:indicator_kind, :not_alertable)
     end
 
+    # The forms offer metrics only once an indicator is chosen.
     def output_valid_for_kind
+      return errors.delete(:output) if indicator_kind.blank?
       return if output.blank?
 
       config = IndicatorConfig::REGISTRY[indicator_kind&.to_sym]
