@@ -994,9 +994,9 @@ fr:
       sells: "Vend quand %{rules}"
       sells_by_default: "Vend quand une règle d'achat cesse d'être vraie"
       limits:
-        stop_loss: "Vend à une clôture inférieure de %{stop_loss} % au prix d'achat"
-        take_profit: "Vend à une clôture supérieure de %{take_profit} % au prix d'achat"
-        stop_loss_and_take_profit: "Vend à une clôture inférieure de %{stop_loss} % ou supérieure de %{take_profit} % au prix d'achat"
+        stop_loss: "Vend à la première clôture inférieure d'au moins %{stop_loss} % au prix d'achat"
+        take_profit: "Vend à la première clôture supérieure d'au moins %{take_profit} % au prix d'achat"
+        stop_loss_and_take_profit: "Vend à la première clôture inférieure d'au moins %{stop_loss} % ou supérieure d'au moins %{take_profit} % au prix d'achat"
       and: "et"
       or: "ou"
       ranks:
@@ -1020,9 +1020,9 @@ fr:
         sell_hint: "Une seule règle suffit. Laissez vide pour vendre quand une règle d'achat cesse d'être vraie."
         another_sell: "Ajouter une règle de vente"
         limits: "Limite de perte et objectif de gain (facultatif)"
-        limits_hint: "Vérifiés à la clôture de chaque jour : une chute soudaine peut donc coûter plus que la limite de perte. Un actif vendu ainsi n'est pas racheté tant qu'une règle d'achat n'a pas cessé d'être vraie. Avec un objectif de gain et sans règle de vente, seules ces limites font vendre."
-        stop_loss: "Vendre après une perte de (%)"
-        take_profit: "Vendre après un gain de (%)"
+        limits_hint: "Vérifiés à la clôture de chaque jour : une chute soudaine peut donc coûter plus que la limite de perte. Un actif vendu ainsi n'est pas racheté tant qu'une règle d'achat n'a pas cessé d'être vraie. Avec un objectif de gain et sans règle de vente, seules ces limites font vendre : un actif qui n'atteint ni l'une ni l'autre est conservé."
+        stop_loss: "Vendre à partir d'une perte de (%)"
+        take_profit: "Vendre à partir d'un gain de (%)"
     rule_templates:
       dip_in_uptrend:
         name: "Acheter le repli"

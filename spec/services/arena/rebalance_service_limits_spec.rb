@@ -23,9 +23,9 @@ RSpec.describe Arena::RebalanceService do
     described_class.call(round: round, on: on)
   end
 
-  # The buy rule holds above 20 and not above 500.
-  def with_threshold(threshold)
-    agent.update_column(:config, config.merge("buy" => [rising.merge("threshold" => threshold)]))
+  # The buy rule holds above 20 and not above 500, and has no answer over 200 days.
+  def with_rule(changes)
+    agent.update_column(:config, config.merge("buy" => [rising.merge(changes)]))
     round.reload
     yield
   ensure
@@ -51,11 +51,56 @@ RSpec.describe Arena::RebalanceService do
     expect(sides).to eq(%w[buy sell])
     expect(round.reload.resting_asset_ids).to eq([stock.id])
 
-    with_threshold(500) { close_at(85, on: monday + 3) }
+    with_rule("threshold" => 500) { close_at(85, on: monday + 3) }
     expect(round.reload.resting_asset_ids).to be_empty
 
     close_at(85, on: monday + 4)
     expect(sides).to eq(%w[buy sell buy])
+  end
+
+  it "keeps resting on a day the buy rule can't answer" do
+    close_at(100, on: monday)
+    close_at(80, on: monday + 1)
+
+    with_rule("period" => 200) { close_at(85, on: monday + 2) }
+
+    expect(round.reload.resting_asset_ids).to eq([stock.id])
+  end
+
+  context "with a stock quoted in euros" do
+    let(:rate) do
+      create(:asset, symbol: "EURUSD=X", currency: "USD",
+                     assetable: build(:assets_foreign_exchange, base_currency: "EUR", quote_currency: "USD"))
+    end
+
+    def rate_at(price, on:)
+      create(:stock_value, asset: rate, date: on, open: price, high: price, low: price, close: price)
+    end
+
+    before do
+      stock.update!(currency: "EUR")
+      rate_at(1.2, on: monday)
+      close_at(100, on: monday)
+    end
+
+    it "measures the loss in euros, whatever the exchange rate does" do
+      rate_at(0.9, on: monday + 1)
+
+      close_at(100, on: monday + 1)
+
+      expect(sides).to eq(["buy"])
+    end
+
+    it "waits for an exchange rate to sell at", :aggregate_failures do
+      rate.asset_values.delete_all
+      close_at(80, on: monday + 1)
+      expect(sides).to eq(["buy"])
+      expect(round.reload.resting_asset_ids).to be_empty
+
+      rate_at(1.2, on: monday + 2)
+      close_at(80, on: monday + 2)
+      expect(sides).to eq(%w[buy sell])
+    end
   end
 
   it "keeps resting over a day without a price" do
@@ -93,7 +138,7 @@ RSpec.describe Arena::RebalanceService do
 
     it "outlasts the buy rule and sells at the target", :aggregate_failures do
       close_at(100, on: monday)
-      with_threshold(500) do
+      with_rule("threshold" => 500) do
         close_at(119, on: monday + 1)
         expect(sides).to eq(["buy"])
 

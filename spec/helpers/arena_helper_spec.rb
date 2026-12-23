@@ -32,6 +32,24 @@ RSpec.describe ArenaHelper do
     end
   end
 
+  describe "#arena_rulebook_sentences" do
+    let(:rule) { { "indicator_kind" => "rsi", "period" => 14, "comparator" => "is_below", "threshold" => 30 } }
+
+    def sentences(**limits)
+      helper.arena_rulebook_sentences(Arena::Rulebook.build("buy" => [rule], **limits.stringify_keys))
+    end
+
+    it "says at what loss and gain it sells, next to the default exit or in place of it", :aggregate_failures do
+      default = "Sells when a buy rule stops being true"
+      expect(sentences).to include(default).and have_attributes(size: 4)
+      expect(sentences(stop_loss: 7.5)).to include(default, "Sells at the first close 7.5% or more below the price paid")
+      expect(sentences(take_profit: 1000)).to include("Sells at the first close 1000% or more above the price paid")
+      expect(sentences(take_profit: 20)).not_to include(default)
+      expect(sentences(stop_loss: 10, take_profit: 20))
+        .to include("Sells at the first close at least 10% below or 20% above the price paid")
+    end
+  end
+
   describe "#arena_return_class" do
     it "colours what the reader sees, so a value shown as zero has no colour" do
       expect([1, -1, -0.001, nil].map { |value| helper.arena_return_class(value) })

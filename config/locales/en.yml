@@ -812,9 +812,9 @@ en:
       sells: "Sells when %{rules}"
       sells_by_default: "Sells when a buy rule stops being true"
       limits:
-        stop_loss: "Sells at a close %{stop_loss}% below the price paid"
-        take_profit: "Sells at a close %{take_profit}% above the price paid"
-        stop_loss_and_take_profit: "Sells at a close %{stop_loss}% below or %{take_profit}% above the price paid"
+        stop_loss: "Sells at the first close %{stop_loss}% or more below the price paid"
+        take_profit: "Sells at the first close %{take_profit}% or more above the price paid"
+        stop_loss_and_take_profit: "Sells at the first close at least %{stop_loss}% below or %{take_profit}% above the price paid"
       and: "and"
       or: "or"
       ranks:
@@ -838,7 +838,7 @@ en:
         sell_hint: "Any one rule is enough. Leave this empty to sell when a buy rule stops being true."
         another_sell: "Add a sell rule"
         limits: "Stop-loss and profit target (optional)"
-        limits_hint: "Checked at each day's close, so a sudden fall can cost more than the stop-loss. What a limit sells isn't bought again until a buy rule has stopped being true. With a profit target and no sell rule, only these limits sell."
+        limits_hint: "Checked at each day's close, so a sudden fall can cost more than the stop-loss. What a limit sells isn't bought again until a buy rule has stopped being true. With a profit target and no sell rule, only these limits sell: an asset that reaches neither is kept."
         stop_loss: "Sell once it has lost (%)"
         take_profit: "Sell once it has gained (%)"
     rule_templates:

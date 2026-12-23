@@ -37,7 +37,8 @@ module Arena
 
     # What isn't a number stays as typed, for the form to show with its error.
     def self.percent(value)
-      Float(value, exception: false) || value.presence
+      number = Float(value.to_s.tr(",", "."), exception: false)
+      number&.finite? ? number : value.presence
     end
     private_class_method :percent
 

@@ -49,6 +49,15 @@ RSpec.describe Arena::Rulebook do
                 "The profit target must be a number between 1 and 1,000."])
     end
 
+    it "takes the ends of each range and nothing past them, a comma for the decimal mark, and no infinity" do
+      { "stop_loss" => %w[1 90 7,5], "take_profit" => %w[1 1000] }.each do |limit, values|
+        values.each { |value| expect(errors_for("buy" => [oversold], limit => value)).to be_empty, "#{limit} #{value}" }
+      end
+      { "stop_loss" => %w[0.99 90.01 -5 1e400 NaN], "take_profit" => %w[0.99 1000.5 -1e400] }.each do |limit, values|
+        values.each { |value| expect(errors_for("buy" => [oversold], limit => value).size).to eq(1), "#{limit} #{value}" }
+      end
+    end
+
     it "lets a crossing buy without a sell rule, given a target to sell at" do
       crossing = oversold.merge("comparator" => "crosses_below")
 

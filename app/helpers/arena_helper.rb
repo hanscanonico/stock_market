@@ -140,7 +140,9 @@ module ArenaHelper
   end
 
   def arena_limits_sentence(rulebook)
-    limits = Arena::Rulebook::LIMITS.keys.index_with { |limit| arena_plain_number(rulebook.public_send(limit)) }.compact
+    limits = Arena::Rulebook::LIMITS.keys.index_with do |limit|
+      number_with_precision(rulebook.public_send(limit), precision: 2, strip_insignificant_zeros: true)
+    end.compact
     t("arena.rulebook.limits.#{limits.keys.join('_and_')}", **limits) if limits.any?
   end
 

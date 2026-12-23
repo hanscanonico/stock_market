@@ -92,7 +92,7 @@ RSpec.describe "Alpha Arena — backtests" do
     pick_window(Date.new(2025, 2, 3))
     click_button I18n.t("arena.backtests.form.submit")
 
-    expect(page).to have_text("Sells at a close 7.5% below or 20% above the price paid")
+    expect(page).to have_text("Sells at the first close at least 7.5% below or 20% above the price paid")
     expect(user.arena_backtests.last.config).to include("stop_loss" => 7.5, "take_profit" => 20.0)
   end
 
