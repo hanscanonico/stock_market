@@ -1,5 +1,9 @@
 fr:
   arena:
+    feed:
+      title: "Alpha Arena : les décisions de Claude, et qui bat le S&P 500"
+      day: "Ce que Claude a décidé le %{date}"
+      follow: "Suivre l'Arena dans un lecteur de flux"
     claude:
       nav: "Claude face au S&P 500"
       headline: "Claude peut-il battre le S&P 500 ?"

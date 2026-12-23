@@ -1,5 +1,9 @@
 en:
   arena:
+    feed:
+      title: "Alpha Arena: what Claude decides, and who beats the S&P 500"
+      day: "What Claude decided on %{date}"
+      follow: "Follow the Arena in a feed reader"
     claude:
       nav: "Claude vs the S&P 500"
       headline: "Can Claude beat the S&P 500?"

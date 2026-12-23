@@ -61,6 +61,10 @@ module Arena
       entries.count { |entry| entry.edge_pct&.positive? }
     end
 
+    def updated_at
+      entries.map(&:updated_at).max
+    end
+
     def joined_late?(entry)
       entry.started_on > started_on
     end

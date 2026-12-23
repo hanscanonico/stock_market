@@ -31,7 +31,9 @@ module Arena
     def self.rank_cohort!(horizon:, ends_on:)
       where(horizon: horizon, ends_on: ends_on, status: "settled")
         .order(Arel.sql("COALESCE(return_pct - benchmark_return_pct, return_pct) DESC"), :id)
-        .each_with_index { |round, index| round.update_column(:rank, index + 1) }
+        .each.with_index(1) do |round, rank|
+          round.update_columns(rank: rank, updated_at: Time.current) unless round.rank == rank
+        end
     end
 
     def self.opening_attributes(horizon:, on:)
