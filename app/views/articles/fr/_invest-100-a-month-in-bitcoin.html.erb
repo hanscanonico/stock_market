@@ -3,13 +3,14 @@
   <ul>
     <li>Même lancé au sommet de décembre 2017, un achat de 100 $ par mois en Bitcoin valait environ 2,7 fois les sommes versées en novembre 2020, quand le Bitcoin a retrouvé ce record ; le tableau actualisé ci-dessous montre où en est chaque plan aujourd'hui.</li>
     <li>Le chemin a été brutal : un an après ce départ au sommet, le plan valait environ 500 $ pour 1 200 $ investis, une perte d'environ 58 %.</li>
-    <li>Le Bitcoin a perdu plus de 75 % depuis un record à deux reprises depuis 2017, et plus de 50 % après son record d'octobre 2025.</li>
+    <li>Le Bitcoin a perdu plus de 75 % depuis un record à deux reprises depuis 2017, et environ 66 % entre son record d'octobre 2025 et le 5 décembre 2026.</li>
+    <li>L'écart avec la bourse peut se retourner vite : en octobre 2026, les quatre plans ci-dessous devançaient les mêmes plans sur le S&amp;P 500 ; six semaines plus tard, les deux plus récents étaient derrière.</li>
     <li>Les simulations sont faites en dollars : en euros, le résultat diffère selon l'évolution du taux de change euro/dollar entre chaque achat et la date finale.</li>
     <li>Écarts de prix et frais des plateformes pèsent nettement plus sur de petits achats mensuels de crypto que sur un ETF indiciel.</li>
   </ul>
 </div>
 
-<p>Et si vous aviez investi <strong>100 € par mois dans le Bitcoin</strong> ? Précision d'emblée : le Bitcoin se cote en dollars, et toutes les simulations de cette page portent donc sur <strong>100 $ par mois</strong>, pas 100 € ; l'effet du change euro/dollar est expliqué plus bas. La réponse courte : depuis presque n'importe quelle date de son histoire, y compris les deux pires, l'achat mensuel a fini par dépasser largement les sommes versées. La réponse longue : il aurait fallu continuer d'acheter pendant des chutes de plus de 75 %, pendant lesquelles votre compte est resté en perte des années durant.</p>
+<p>Et si vous aviez investi <strong>100 € par mois dans le Bitcoin</strong> ? Précision d'emblée : le Bitcoin se cote en dollars, et toutes les simulations de cette page portent donc sur <strong>100 $ par mois</strong>, pas 100 € ; l'effet du change euro/dollar est expliqué plus bas. La réponse courte : tout dépend de la date de départ. Les plans lancés aux records de 2017 et de 2021 ont largement dépassé les sommes versées une fois ces records retrouvés, à condition d'avoir continué d'acheter pendant des chutes de plus de 75 % et de longues périodes de perte. Les départs plus récents ont moins bien tourné : à la clôture du 21 décembre 2026, un plan lancé le premier jour de n'importe quel mois depuis septembre 2022 valait moins que les sommes versées.</p>
 
 <p>Les tableaux, fondés sur le cours en dollars (<%= link_to_instrument "BTC-USD", "BTC-USD" %>), sont calculés à partir des cours de clôture quotidiens de VantageLedger, se mettent à jour à chaque nouvelle donnée et utilisent le même moteur que le simulateur : 100 $ investis le même jour chaque mois, conservés jusqu'à la dernière clôture, avant frais et impôts.</p>
 
@@ -20,6 +21,8 @@
 <%= article_dca_scenarios "BTC-USD", amount: 100, start_dates: %w[2015-01-01 2017-12-16 2020-01-01 2021-11-08] %>
 
 <p>Deux constats. Le départ le plus ancien écrase les autres, parce que les premières années achetaient du Bitcoin à quelques centaines de dollars. Et même les deux départs au sommet, les pires moments imaginables, étaient largement gagnants lorsque le Bitcoin a retrouvé chaque ancien record : environ 9 700 $ pour 3 600 $ versés en novembre 2020, et environ 6 800 $ pour 2 800 $ versés en mars 2024. Les achats mensuels ont continué d'accumuler des bitcoins pendant les krachs intermédiaires.</p>
+
+<p>Une telle avance peut aussi se perdre. Le 5 décembre 2026, après une chute d'environ 66 % depuis le dernier record, le plan lancé en novembre 2021 valait un peu moins que les sommes versées, cinq ans après son départ.</p>
 
 <h2>Et en euros ?</h2>
 
@@ -33,7 +36,7 @@
 
 <%= article_dca_scenarios "^SP500TR", amount: 100, start_dates: %w[2015-01-01 2017-12-16 2020-01-01 2021-11-08] %>
 
-<p>Comparez les deux tableaux ligne par ligne. En octobre 2026, les plans en Bitcoin étaient devant pour chacune de ces dates de départ, très largement pour les plus anciennes, mais avec un actif aussi volatil l'écart peut changer fortement en quelques mois. C'est l'historique, pas une prévision. La comparaison masque aussi ce qui compte le plus pour un investisseur réel : ce qu'il a fallu endurer. La pire baisse du S&amp;P 500 sur la période, environ 34 % début 2020, a été effacée en quelques mois. Celles du Bitcoin ont été plus de deux fois plus profondes et ont duré des années. Pour l'historique de long terme de l'indice, lisez <%= link_to_article "sp-500-historical-returns" %>.</p>
+<p>Comparez les deux tableaux ligne par ligne. La réponse dépend du jour où l'on regarde. Le 23 octobre 2026, les plans en Bitcoin étaient devant pour les quatre dates de départ. Six semaines plus tard, à la clôture du 5 décembre, ceux de janvier 2020 et de novembre 2021 étaient derrière le S&amp;P 500. C'est l'historique, pas une prévision. La comparaison masque aussi ce qui compte le plus pour un investisseur réel : ce qu'il a fallu endurer. La pire baisse du S&amp;P 500 sur la période, environ 34 % début 2020, a été effacée en quelques mois. Les deux pires baisses du Bitcoin ont été plus de deux fois plus profondes, et il a fallu deux à trois ans pour les effacer. Pour l'historique de long terme de l'indice, lisez <%= link_to_article "sp-500-historical-returns" %>.</p>
 
 <p class="article-cta"><%= link_to "Comparer Bitcoin et S&P 500 dans le simulateur", article_simulation_path("BTC-USD", amount: 100, start_date: "2017-12-16", compare_with: "^SP500TR"), class: "btn btn-primary" %></p>
 
@@ -46,7 +49,7 @@
 <ul>
   <li><strong>2017-2018 :</strong> d'environ 19 500 $ le 16 décembre 2017 à environ 3 200 $ le 15 décembre 2018, soit une chute d'environ 83 %. L'ancien record n'a été retrouvé que fin novembre 2020.</li>
   <li><strong>2021-2022 :</strong> d'environ 67 600 $ le 8 novembre 2021 à environ 15 800 $ le 21 novembre 2022, environ 77 %, record retrouvé en mars 2024.</li>
-  <li><strong>2025-2026 :</strong> après un record de clôture d'environ 124 800 $ le 6 octobre 2025, le Bitcoin avait perdu plus de 50 % en juin 2026.</li>
+  <li><strong>2025-2026 :</strong> après un record de clôture d'environ 124 800 $ le 6 octobre 2025, le Bitcoin a clôturé vers 43 000 $ le 5 décembre 2026, environ 66 % plus bas.</li>
 </ul>
 
 <p>La pire chute du S&amp;P 500 de l'ère moderne, en 2007-2009, a été d'environ 57 %. Le Bitcoin a fait pire plusieurs fois en une décennie. D'autres cryptos ont fait pire encore : l'<%= link_to_instrument "ETH-USD", "Ethereum" %> a perdu environ 94 % entre son sommet de janvier 2018 et son plus bas de décembre 2018.</p>
@@ -55,7 +58,7 @@
 
 <p>L'achat mensuel amortit un krach, il n'empêche pas les pertes. En démarrant 100 $ par mois au sommet de décembre 2017, vous auriez versé 1 200 $ en décembre 2018, pour une valeur d'environ 500 $, soit 58 % de perte. Le compte est repassé sous les sommes versées lors de la chute de mars 2020 et n'est resté durablement au-dessus qu'à partir du printemps 2020.</p>
 
-<p>Démarrer au sommet de novembre 2021 a donné un scénario proche : au plus bas de la mi-juin 2022, les 800 $ versés valaient environ 370 $, une perte de 54 %, et le compte repassait encore sous les sommes versées en octobre 2023, près de deux ans après le départ.</p>
+<p>Démarrer au sommet de novembre 2021 a donné un scénario proche : au plus bas de la mi-juin 2022, les 800 $ versés valaient environ 370 $, une perte de 54 %, et le compte repassait encore sous les sommes versées en octobre 2023, près de deux ans après le départ. Il l'a fait de nouveau en décembre 2026.</p>
 
 <h2>Volatilité : la réalité d'un portefeuille à -75 %</h2>
 
@@ -93,13 +96,13 @@
 <h2 id="faq">Questions fréquentes</h2>
 
 <h3>Combien aurais-je si j'avais investi 100 € par mois en Bitcoin ?</h3>
-<p>Tout dépend de la date de départ, et du taux de change euro/dollar. Le tableau actualisé en haut de page donne la valeur actuelle en dollars de 100 $ par mois depuis 2015, depuis les sommets de décembre 2017 et novembre 2021, et depuis 2020. Chacun de ces plans a passé des mois sous les sommes versées, et des années pour les deux départs au sommet, avant de les dépasser largement.</p>
+<p>Tout dépend de la date de départ, et du taux de change euro/dollar. Le tableau actualisé en haut de page donne la valeur actuelle en dollars de 100 $ par mois depuis 2015, depuis les sommets de décembre 2017 et novembre 2021, et depuis 2020. Chacun de ces plans a passé des mois sous les sommes versées, environ un an et demi au total pour les deux départs au sommet, avant de les dépasser largement. Celui de novembre 2021 est repassé dessous le 5 décembre 2026.</p>
 
 <h3>Le DCA sur le Bitcoin est-il une bonne idée ?</h3>
-<p>Il supprime la tâche impossible de choisir le bon moment et s'est historiquement remis même des pires dates de départ. Il ne réduit pas le risque de l'actif : un plan peut rester 50 % ou plus sous les sommes versées pendant un an ou davantage.</p>
+<p>Il supprime la tâche impossible de choisir le bon moment, et les plans lancés aux sommets de 2017 et de 2021 se sont redressés une fois l'ancien record retrouvé. Rien ne garantit que les suivants en feront autant. Il ne réduit pas le risque de l'actif : les deux plans sont tombés, à un moment, plus de 50 % sous les sommes versées, et celui de 2017 est resté dans le rouge pendant près de 17 mois.</p>
 
 <h3>Quel a été le pire moment pour commencer à acheter du Bitcoin ?</h3>
-<p>Les records de décembre 2017 et de novembre 2021, suivis chacun d'une chute d'environ 80 %. Les plans mensuels lancés à ces dates étaient lourdement négatifs en moins d'un an et ont mis environ deux ans ou plus à rester au-dessus des sommes versées.</p>
+<p>Les records de décembre 2017 et de novembre 2021, suivis chacun d'une chute d'environ 80 %. Les plans mensuels lancés à ces dates étaient lourdement négatifs en moins d'un an, et il a fallu environ deux ans ou plus pour qu'ils cessent de repasser sous les sommes versées. Celui de 2021 y est retombé le 5 décembre 2026. Les départs des mois précédant le record d'octobre 2025 ont mal tourné aussi : un plan lancé en décembre 2024 perdait environ 46 % à la clôture du 21 décembre 2026.</p>
 
 <h3>Faut-il choisir le Bitcoin ou le S&amp;P 500 ?</h3>
 <p>Ce sont deux paris différents. Le S&amp;P 500 donne une part des bénéfices de centaines d'entreprises ; le prix du Bitcoin ne dépend que de la demande. Beaucoup d'investisseurs qui en détiennent le gardent comme petit satellite à côté d'un cœur diversifié, pas comme substitut.</p>

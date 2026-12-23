@@ -141,7 +141,7 @@ bull-vs-bear-market:
   category: market_history
   slugs: { en: bull-vs-bear-market, fr: marche-haussier-vs-baissier }
   published_on: 2026-11-04
-  updated_on: 2026-12-22
+  updated_on: 2026-12-23
   related: [stock-market-crashes-history, vix-volatility-index, time-in-the-market-vs-timing-the-market, portfolio-rebalancing]
   instruments: ["^GSPC", "^NDX", BTC-USD]
 
@@ -286,7 +286,7 @@ invest-100-a-month-in-bitcoin:
   category: crypto
   slugs: { en: invest-100-a-month-in-bitcoin, fr: investir-100-euros-mois-bitcoin }
   published_on: 2026-03-18
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [dollar-cost-averaging, bitcoin-halving, cryptocurrency-for-beginners]
   instruments: [BTC-USD, ETH-USD, "^SP500TR"]
 
@@ -294,7 +294,7 @@ bitcoin-halving:
   category: crypto
   slugs: { en: bitcoin-halving, fr: halving-bitcoin }
   published_on: 2026-11-04
-  updated_on: 2026-12-04
+  updated_on: 2026-12-23
   related: [cryptocurrency-for-beginners, invest-100-a-month-in-bitcoin, bull-vs-bear-market]
   instruments: [BTC-USD]
 
