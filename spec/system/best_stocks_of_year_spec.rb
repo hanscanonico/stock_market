@@ -17,7 +17,7 @@ RSpec.describe "Best and worst stocks of a finished year" do
   end
 
   def stock_closing(symbol, name, *closes)
-    seed_asset_values(create(:stock, symbol: symbol, name: name), dates) { |_date, i| { close: closes[i] } }
+    seed_asset_values(create(:stock, symbol: symbol, name: name), dates.first(closes.size)) { |_date, i| { close: closes[i] } }
   end
 
   it "opens from the page of the running year", :aggregate_failures do
@@ -31,6 +31,13 @@ RSpec.describe "Best and worst stocks of a finished year" do
     expect(page).to have_css("tr", text: /TTD.*-67\.7%.*-59\.7%/m)
     expect(page).to have_text("the change from the close of Dec 31, 2025 to the close of Dec 21, 2026")
     expect(page).to have_text("They are not a forecast.")
+  end
+
+  it "leaves a dash for a stock that stopped trading after that year" do
+    stock_closing("WBD", "Warner Bros. Discovery Inc.", 10.57, 28.82)
+    visit "/best-performing-stocks/2025"
+
+    expect(page).to have_css("tr", text: /WBD\s+Warner Bros\. Discovery Inc\..*\+172\.7%\s+—\z/m)
   end
 
   it "reads in French", :aggregate_failures do
