@@ -8,8 +8,9 @@
         · <%= live_quote_time(live) %>
       </p>
       <%= render "live_quotes/change", asset: asset, change: live.change, since: t("live_quotes.since") %>
-      <% if (day = live.day_range) %>
-        <p class="asset-price-meta"><%= t("live_quotes.day.range", low: instrument_price(asset, day.low), high: instrument_price(asset, day.high)) %></p>
+      <% if live.day_range %>
+        <% low, high = live.day_range.map { |price| instrument_price(asset, price) } %>
+        <p class="asset-price-meta"><%= t("live_quotes.day.range", low: low, high: high) %></p>
       <% end %>
       <% if asset.current_price_date %>
         <p class="asset-price-meta">
