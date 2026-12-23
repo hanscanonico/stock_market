@@ -23,6 +23,7 @@ module Sitemaps
         "/returns-by-weekday" => [Weekdays::IndexPage, "daily"],
         "/next-year-returns" => [NextYears::IndexPage, "daily"],
         "/january-barometer" => [JanuaryBarometers::IndexPage, "daily"],
+        "/january-effect" => [JanuaryEffects::IndexPage, "daily"],
         "/super-bowl-indicator" => [SuperBowls::IndexPage, "daily"],
         "/presidential-cycle" => [PresidentialCycles::IndexPage, "daily"],
         "/stocks-by-president" => [Presidents::IndexPage, "daily"],

@@ -107,6 +107,7 @@ Rails.application.routes.draw do
     resources :weekdays, path: "returns-by-weekday", only: :index
     resources :next_years, path: "next-year-returns", only: :index
     resources :january_barometers, path: "january-barometer", only: :index
+    resources :january_effects, path: "january-effect", only: :index
     resources :super_bowls, path: "super-bowl-indicator", only: :index
     resources :presidential_cycles, path: "presidential-cycle", only: :index
     resources :presidents, path: "stocks-by-president", only: :index
