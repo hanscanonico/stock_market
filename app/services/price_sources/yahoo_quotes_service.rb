@@ -22,7 +22,7 @@ module PriceSources
       params = { symbols: @symbols.join(","), range: "1d", interval: "1d" }
       response = @http.get(SPARK_URL, params: params, timeout: TIMEOUT)
       raise RateLimitedError, "live quotes: too many requests" if response.status == 429
-      raise FetchError, "live quotes: Yahoo answered #{response.status}" unless response.status == 200
+      raise FetchError, "live quotes: Yahoo answered #{response.status}" unless [200, 404].include?(response.status)
 
       @now = Time.current
       results(response.body).filter_map { |result| quote(result) }
@@ -31,8 +31,10 @@ module PriceSources
     private
 
     def results(body)
-      JSON.parse(body, symbolize_names: true) => { spark: { result: Array => found } }
-      found
+      case JSON.parse(body, symbolize_names: true)
+      in { spark: { result: Array => found } } then found
+      in { spark: { error: { code: "Not Found" } } } then [] # a 404, for symbols that are all unknown
+      end
     rescue JSON::ParserError, NoMatchingPatternError
       raise FetchError, "live quotes: unreadable answer"
     end

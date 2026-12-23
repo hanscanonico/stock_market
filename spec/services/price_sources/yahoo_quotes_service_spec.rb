@@ -43,6 +43,13 @@ RSpec.describe PriceSources::YahooQuotesService do
       .with(described_class::SPARK_URL, params: { symbols: "^GSPC,AAPL", range: "1d", interval: "1d" }, timeout: 5).once
   end
 
+  it "finds nothing for symbols that are all unknown" do
+    error = { code: "Not Found", description: "No data found for spark symbols" }
+    respond_with({ spark: { result: nil, error: error } }.to_json, status: 404)
+
+    expect(quotes("HOLX")).to eq([])
+  end
+
   it "never dates a price in the future" do
     answer("AAPL" => meta.merge("regularMarketTime" => 10.minutes.from_now.to_i))
 
