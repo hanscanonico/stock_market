@@ -49,6 +49,17 @@ RSpec.describe "Best and worst stocks of a finished quarter" do
     expect(page).to have_no_link("Q4 2025")
   end
 
+  it "gives a year no line of quarters before its first one ends", :aggregate_failures do
+    travel_to(Time.utc(2027, 2, 2, 9))
+    Asset.find_each { |stock| seed_asset_values(stock, [Date.new(2026, 12, 31), Date.new(2027, 1, 29)]) { { close: 90.0 } } }
+    visit performers_path
+
+    within("nav[aria-labelledby=months]") do
+      expect(page).to have_text("2027 January 2026 January February", normalize_ws: true)
+      expect(page).to have_text("December Quarters Q1 2026 Q2 2026 Q3 2026 Q4 2026", normalize_ws: true)
+    end
+  end
+
   it "reads in French", :aggregate_failures do
     visit "/fr/best-performing-stocks/2026/q1"
 
