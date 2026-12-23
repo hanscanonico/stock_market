@@ -5,6 +5,7 @@ module Arena
   # outside any round lock (docs/adr/0005-claude-arena-decisions.md).
   class DailyJob < ApplicationJob
     queue_as :arena
+    limits_concurrency key: "arena_daily", duration: 1.hour # the health check's rerun waits for a slow run
 
     def perform
       today = UniverseService.newest_price_date

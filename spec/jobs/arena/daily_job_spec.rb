@@ -34,6 +34,15 @@ RSpec.describe Arena::DailyJob do
     expect(round.positions.status_open.count).to eq(2)
   end
 
+  it "changes nothing on a second run of the same day" do
+    3.times { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }
+    create_list(:arena_agent, 2, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 2 })
+    described_class.perform_now
+    books = -> { [Arena::Round, Arena::Position, Arena::Trade, Arena::Snapshot].map { |model| model.order(:id).map(&:attributes) } }
+
+    expect { described_class.perform_now }.not_to(change { books.call.map { |rows| rows.map { |row| row.except("updated_at") } } })
+  end
+
   context "with a currency pair already dated on Saturday" do
     let(:day1) { Date.new(2026, 12, 18) }
 
