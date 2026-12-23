@@ -108,6 +108,25 @@ RSpec.describe "Mobile navbar", :js do
     end
   end
 
+  # Turbo copies the page as the answer arrives, before its turbo:before-cache event.
+  context "with a page filtered while the menu was open" do
+    before { emulate_phone(390) }
+
+    it "comes back with the menu closed" do
+      visit instrument_path(create(:stock).symbol)
+      wait_for_turbo do
+        page.execute_script(<<~JS)
+          document.querySelector(".date-filter-form [type=submit]").click()
+          document.querySelector("button[aria-controls='navbar-links']").click()
+        JS
+      end
+      wait_for_turbo { page.go_back }
+
+      expect(menu_toggle["aria-expanded"]).to eq("false")
+      expect(page).to have_no_link(I18n.t("nav.screener"))
+    end
+  end
+
   context "with a signed-in user on a phone" do
     before do
       login_as(create(:user, confirmed_at: Time.current), scope: :user)

@@ -4,6 +4,10 @@ export default class extends Controller {
   static targets = ["toggle"]
   static classes = ["open"]
 
+  connect() {
+    this.close()
+  }
+
   get isOpen() {
     return this.element.classList.contains(this.openClass)
   }

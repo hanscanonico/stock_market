@@ -16,16 +16,6 @@ RSpec.describe "Asset pickers on a page Back returns to", :js do
     find("##{from} + .ts-wrapper .option", text: name).click
   end
 
-  # The address changes before the page does.
-  def wait_for_turbo
-    page.execute_script(<<~JS)
-      delete document.documentElement.dataset.loaded
-      addEventListener("turbo:load", () => { document.documentElement.dataset.loaded = "" }, { once: true })
-    JS
-    yield
-    expect(page).to have_css("html[data-loaded]")
-  end
-
   def leave_and_come_back
     within(".footer-nav") { click_link I18n.t("footer.support") }
     expect(page).to have_no_css(".ts-wrapper")
