@@ -7,9 +7,14 @@ module SeoHelper
   SITE_URL = "https://vantage-ledger.com"
   LOGO_PATH = "/icon.png"
 
+  # public/share/<card>-<locale>.png, 1200 by 630. Browsers keep public files for a year: rename a card to change it.
+  def self.share_card_url(card)
+    "#{SITE_URL}/share/#{card}-#{I18n.locale}.png"
+  end
+
   # +alternates+ ({ hreflang => url }) is for pages whose twins differ by more than the /fr prefix, such as
   # articles with a slug per locale. +article+ ({ published_time:, modified_time:, section: }) marks an article.
-  def set_seo(title:, description:, canonical: nil, noindex: false, alternates: nil, article: nil)
+  def set_seo(title:, description:, canonical: nil, noindex: false, alternates: nil, article: nil, share_card: nil)
     full_title = "#{title} | #{SITE_NAME}"
     content_for(:title, full_title)
 
@@ -18,6 +23,7 @@ module SeoHelper
 
     content_for(:head) do
       tags = seo_meta_tags(full_title, description, canonical_url, og_type: article ? "article" : "website")
+      tags.concat(share_card_tags(share_card || section_share_card))
       tags.concat(article_meta_tags(**article)) if article
       tags.concat(locale_alternate_tags(canonical_url, alternates)) if alternates || localized_route?
       tags << tag.meta(name: "robots", content: "noindex") if noindex
@@ -77,15 +83,16 @@ module SeoHelper
       tag.meta(property: "og:locale", content: OG_LOCALES.fetch(I18n.locale)),
       tag.meta(name: "twitter:card", content: "summary_large_image"),
       tag.meta(name: "twitter:title", content: full_title),
-      tag.meta(name: "twitter:description", content: description),
-      *share_card_tags
+      tag.meta(name: "twitter:description", content: description)
     ]
   end
 
-  # public/share/<card>-<locale>.png, 1200 by 630. Browsers keep public files for a year: rename a card to change it.
-  def share_card_tags
-    card = controller_path.split("/").first == "arena" ? "arena" : "site"
-    url = "#{SITE_URL}/share/#{card}-#{I18n.locale}.png"
+  def section_share_card
+    controller_path.split("/").first == "arena" ? "arena" : "site"
+  end
+
+  def share_card_tags(card)
+    url = SeoHelper.share_card_url(card)
     [
       tag.meta(property: "og:image", content: url),
       tag.meta(property: "og:image:width", content: 1200),

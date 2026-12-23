@@ -3,7 +3,8 @@
      description: @page.description,
      canonical: @page.canonical_url,
      alternates: @page.alternate_urls,
-     article: @page.seo_article_meta
+     article: @page.seo_article_meta,
+     share_card: @page.share_card
    ) %>
 <%= json_ld(@page.article_schema) %>
 <%= json_ld(@page.breadcrumb_schema) %>

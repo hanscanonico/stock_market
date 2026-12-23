@@ -47,7 +47,7 @@ fr:
       arena: "Une stratégie peut-elle battre le S&P 500 ? Modèles d'IA et règles de trading, notés chaque jour en argent fictif"
     alpha_arena:
       title: "Une stratégie peut-elle battre le S&P 500 ? Alpha Arena"
-      agent_title: "%{name} : transactions et résultats face au S&P 500"
+      agent_title: "%{name} : résultats face au S&P 500"
       agent_result: "Manche en cours : %{return} depuis le %{date}, contre %{benchmark} pour le S&P 500."
       agent_note: "Argent fictif, chaque transaction est affichée."
       backtest_title: "Outil de backtest gratuit pour vos stratégies de trading"

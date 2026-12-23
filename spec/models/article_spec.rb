@@ -41,6 +41,12 @@ RSpec.describe Article do
       expect(symbols.reject { |symbol| defined_symbols.include?(symbol) }).to be_empty
     end
 
+    it "gives every article a share picture that exists in every locale" do
+      cards = described_class.all.map(&:share_card).uniq.product(locales).map { |card, locale| "share/#{card}-#{locale}.png" }
+
+      expect(cards.reject { |card| Rails.public_path.join(card).exist? }).to be_empty
+    end
+
     it "never dates an update before publication" do
       expect(described_class.all.select { |article| article.updated_on < article.published_on }.map(&:id)).to be_empty
     end

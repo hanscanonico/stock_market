@@ -21,7 +21,7 @@ RSpec.describe "Arena agent page" do
     it "says in search how the round stands against the S&P 500" do
       get "/alpha-arena/#{agent.slug}"
 
-      expect(html.at("title").text).to eq("Momentum Rider (1 Month): Trades and Results vs the S&P 500 | VantageLedger")
+      expect(html.at("title").text).to eq("Momentum Rider (1 Month): Results vs the S&P 500 | VantageLedger")
       expect(description).to eq(
         "Buys the strongest recent performers, betting that trends continue. This round: +2.36% since Dec 1, 2026, " \
         "against -1.00% for the S&P 500. Fake money, with every trade shown."

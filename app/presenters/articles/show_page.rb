@@ -9,7 +9,7 @@ module Articles
     attr_reader :article
 
     delegate :title, :headline, :description, :category, :category_name, :published_on, :updated_on,
-             :reading_minutes, :related, :alternate_urls, to: :article
+             :reading_minutes, :related, :alternate_urls, :share_card, to: :article
 
     def self.build(article:)
       new(article: article)
@@ -51,7 +51,7 @@ module Articles
         "dateModified" => updated_on.iso8601,
         "inLanguage" => I18n.locale.to_s,
         "articleSection" => category_name,
-        "image" => LOGO_URL,
+        "image" => SeoHelper.share_card_url(share_card),
         "author" => ORGANIZATION,
         "publisher" => ORGANIZATION.merge("logo" => { "@type" => "ImageObject", "url" => LOGO_URL })
       }
