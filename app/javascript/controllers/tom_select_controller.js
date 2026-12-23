@@ -6,6 +6,7 @@ export default class extends Controller {
   static values = { optionsUrl: String, maxItems: Number, removeLabel: String }
 
   connect() {
+    this.clearStoredCopy()
     this.tomSelect = new window.TomSelect(this.element, {
       create: false,
       allowEmptyOption: true,
@@ -20,7 +21,29 @@ export default class extends Controller {
   disconnect() {
     this.abortController?.abort()
     this.optionsRequest = null
+    const chosen = Array.from(this.element.selectedOptions)
     this.tomSelect?.destroy()
+    this.choose(chosen)
+  }
+
+  // Back can show a copy of the page that Turbo made with Tom Select still in it, but without its listeners.
+  clearStoredCopy() {
+    const copy = this.element.nextElementSibling
+    if (!copy?.matches(".ts-wrapper")) return
+
+    const values = Array.from(copy.querySelectorAll(".item"), (item) => item.dataset.value)
+    this.choose(Array.from(this.element.options).filter((option) => values.includes(option.value)))
+    copy.remove()
+    this.element.classList.remove("tomselected", "ts-hidden-accessible")
+    this.element.removeAttribute("tabindex")
+  }
+
+  // destroy() puts back the options the page came with, without the choice or the option loaded for it.
+  choose(chosen) {
+    const values = chosen.map((option) => option.value)
+    const present = Array.from(this.element.options, (option) => option.value)
+    this.element.append(...chosen.filter((option) => !present.includes(option.value)))
+    for (const option of this.element.options) option.selected = values.includes(option.value)
   }
 
   // Tom Select takes the label for its own input, but the browser still focuses this select if it is required and empty.
