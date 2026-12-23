@@ -85,17 +85,29 @@
 <ul>
   <li><strong>In an uptrend</strong>, overbought readings confirm strength. Dips of %K toward 20–30 that then turn up are the moments trend followers watch.</li>
   <li><strong>In a downtrend</strong>, oversold readings confirm weakness, and bounces toward 70–80 that roll over matter more.</li>
-  <li><strong>In a sideways range</strong>, the classic "sell above 80, buy below 20" reading works best, because the price keeps reverting inside the range.</li>
+  <li><strong>In a sideways range</strong>, the classic "sell above 80, buy below 20" reading makes the most sense: for as long as the range holds, the price keeps coming back inside it.</li>
 </ul>
 
 <p>Deciding which of the three regimes you are in is a job for a trend tool. The <%= link_to_article "adx-indicator", "ADX" %> is built for exactly that, and a simple <%= link_to_article "moving-averages-sma-vs-ema", "200-day moving average" %> does a rough version of it.</p>
+
+<h2>What happened after it passed 80 or 20?</h2>
+
+<p>If a rise above 80 were a sell signal, prices would climb less often than usual in the weeks after it. If a fall below 20 were a buy signal, they would climb more often. This table counts how often four markets were higher 20 sessions later, beside the share for any day. That is about a month for the indexes and 20 days for Bitcoin, which trades every day.</p>
+
+<%= article_stochastic_crosses "^GSPC", "^NDX", "^FCHI", "BTC-USD" %>
+
+<p>Neither line said much about the weeks ahead. From 1990 to 2025, the S&amp;P 500 was higher 20 sessions later in 67% of cases after a rise above 80, in 64% after a fall below 20, and in 64% after any day. After a rise above 80, all four markets were higher about as often as after any day, or a little more often. The widest gap, four points for the CAC 40 after a fall below 20, is within what chance can do with about 330 cases.</p>
+
+<p>Overbought is not even unusual. Over those years, the slow %K of the S&amp;P 500 was above 80 on 38% of days and below 20 on 12%. An index that climbs over the years spends a lot of time near the top of its recent range.</p>
+
+<p>The count leaves out how far prices moved, and it doesn't test a full trading plan with a trend filter and stops. The guides to the <%= link_to_article "rsi-indicator", "RSI" %> and the <%= link_to_article "adx-indicator", "ADX" %> put the lines of those indicators to a similar test.</p>
 
 <h2>How to trade %K and %D crossovers</h2>
 
 <p>A <strong>bullish crossover</strong> happens when %K crosses above %D; a <strong>bearish crossover</strong> when it crosses below. Even on a slow stochastic these crossings are frequent, so traders filter them:</p>
 
 <ol>
-  <li><strong>Location.</strong> A bullish cross below 20 or a bearish cross above 80 carries more weight than one in the middle of the scale.</li>
+  <li><strong>Location.</strong> Many traders give more weight to a bullish cross below 20 or a bearish cross above 80 than to one in the middle of the scale.</li>
   <li><strong>Trend direction.</strong> Take crossovers in the direction of the larger trend and ignore the others.</li>
   <li><strong>Confirmation.</strong> Wait for the price itself to act, for example a close above the prior session's high after a bullish cross.</li>
 </ol>
@@ -188,7 +200,7 @@
 <p>Neither is better in general. The stochastic reacts faster and uses intraday highs and lows, which suits range-bound markets; the RSI moves more slowly and reaches extremes less often, which suits trend analysis.</p>
 
 <h3>What does it mean when %K crosses above %D?</h3>
-<p>It means short-term momentum has turned up relative to its recent average. The signal carries more weight below 20 and in the direction of the larger trend.</p>
+<p>It means short-term momentum has turned up relative to its recent average. Many traders give it more weight below 20 and in the direction of the larger trend.</p>
 
 <h3>Can the stochastic stay overbought for a long time?</h3>
-<p>Yes. In strong uptrends it can stay above 80 for weeks, because the price keeps closing near new highs. That is a sign of strength, not an automatic sell signal.</p>
+<p>Yes. In strong uptrends it can stay above 80 for weeks, because the price keeps closing near new highs. That is a sign of strength, not an automatic sell signal: from 1990 to 2025, the S&amp;P 500 was higher 20 sessions after 67% of its rises above 80, against 64% after any day.</p>

@@ -347,8 +347,8 @@ RSpec.describe "Articles" do
   end
 
   it "counts what followed an ADX above 25 on each market, in both languages", :aggregate_failures do
-    seed_adx_crosses(create(:index, symbol: "^GSPC", name: "S&P 500"))
-    last_day = seed_adx_crosses(create(:crypto, symbol: "BTC-USD", name: "Bitcoin"), from: Date.new(2015, 1, 2)).last
+    seed_crosses(create(:index, symbol: "^GSPC", name: "S&P 500"))
+    last_day = seed_crosses(create(:crypto, symbol: "BTC-USD", name: "Bitcoin"), from: Date.new(2015, 1, 2)).last
 
     visit article_path("adx-indicator")
     table = find("th", text: "+DI on top, %").ancestor("table")
@@ -362,10 +362,26 @@ RSpec.describe "Articles" do
     expect(rows(table).last.squish).to eq("Bitcoin depuis 2015 | 0 1 passage | 100 1 passage | 16")
   end
 
-  it "leaves the ADX table out of the guide without prices" do
-    visit article_path("adx-indicator")
+  it "counts what followed a stochastic beyond 80 and 20, in both languages", :aggregate_failures do
+    seed_crosses(create(:index, symbol: "^FCHI", name: "CAC 40"))
 
+    visit article_path("stochastic-oscillator")
+    table = find("th", text: "Rise above 80, %").ancestor("table")
+    expect(table.all("thead th").map(&:text)).to eq(["Market", "Rise above 80, %", "Fall below 20, %", "Any day, %"])
+    expect(rows(table).map(&:squish)).to eq(["CAC 40 since 1990 | 50 2 crosses | 0 2 crosses | 15"])
+    expect(table.ancestor("figure")).to have_css("figcaption", text: "slow %K (14, 3) rose above 80 or fell below 20")
+
+    visit "/fr/articles/#{Article.find('stochastic-oscillator').slug(:fr)}"
+    table = find("th", text: "Passage sous 20, en %").ancestor("table")
+    expect(rows(table).map(&:squish)).to eq(["CAC 40 depuis 1990 | 50 2 passages | 0 2 passages | 15"])
+  end
+
+  it "leaves the tables of what followed out of the guides without prices", :aggregate_failures do
+    visit article_path("adx-indicator")
     expect(page).to have_css("h2", text: "What happened after ADX rose above 25?").and have_no_css(".article-data")
+
+    visit article_path("stochastic-oscillator")
+    expect(page).to have_css("h2", text: "What happened after it passed 80 or 20?").and have_no_css(".article-data")
   end
 
   describe "guide to dividends" do

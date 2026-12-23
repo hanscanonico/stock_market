@@ -1,0 +1,36 @@
+<figure class="article-data">
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.cross_outcomes.#{indicator}.table") %>">
+    <table class="article-table article-table-long-labels">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.cross_outcomes.market") %></th>
+          <% result.first.crosses.each_key do |kind| %>
+            <th scope="col"><%= t("articles.data.cross_outcomes.#{indicator}.#{kind}") %></th>
+          <% end %>
+          <th scope="col"><%= t("articles.data.cross_outcomes.any") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.each do |market| %>
+          <tr>
+            <th scope="row">
+              <%= link_to_instrument market.series.symbol, market.series.name %>
+              <span class="article-figure-sub"><%= t("articles.data.cross_outcomes.since", year: market.since) %></span>
+            </th>
+            <% market.crosses.each_value do |share| %>
+              <td>
+                <span class="article-figure"><%= article_number(share.percent, precision: 0) %></span>
+                <span class="article-figure-sub"><%= t("articles.data.cross_outcomes.cases", count: share.cases) %></span>
+              </td>
+            <% end %>
+            <td><span class="article-figure"><%= article_number(market.any.percent, precision: 0) %></span></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.cross_outcomes.#{indicator}.caption_html",
+          sessions: CrossOutcomes::SESSIONS, date: article_date(result.map(&:as_of).max)) %>
+  </figcaption>
+</figure>

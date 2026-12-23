@@ -26,16 +26,17 @@ RSpec.describe "Guides on a phone", :js do
     end
   end
 
-  it "show the whole table of what followed an ADX above 25 on a 320 px screen", :aggregate_failures do
+  it "show the whole table of what followed each signal of an indicator on a 320 px screen", :aggregate_failures do
     { "^NDX" => "NASDAQ 100", "^FCHI" => "CAC 40 Index" }.each do |symbol, name|
-      seed_adx_crosses(create(:index, symbol: symbol, name: name))
+      seed_crosses(create(:index, symbol: symbol, name: name))
     end
     emulate_width(320)
 
-    %w[/articles/adx-indicator /fr/articles/indicateur-adx].each do |path|
+    { "/articles/adx-indicator" => "+DI", "/fr/articles/indicateur-adx" => "+DI",
+      "/articles/stochastic-oscillator" => "80", "/fr/articles/oscillateur-stochastique" => "80" }.each do |path, header|
       visit path
 
-      expect(page).to have_css(".article-table-wrap[role=region] th", text: /\+DI/)
+      expect(page).to have_css(".article-table-wrap[role=region] th", text: header)
       expect(hidden_widths).to eq([0]), path
     end
   end
