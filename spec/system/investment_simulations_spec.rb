@@ -263,6 +263,53 @@ RSpec.describe "Investment Simulations" do
     end
   end
 
+  describe "a commodity" do
+    let(:gold) { create(:commodity, symbol: "GC=F", name: "Gold") }
+    let(:stock) { create(:stock, symbol: "AAPL") }
+    let(:contracts) { "Commodity prices here are those of futures contracts, which expire." }
+
+    before { [gold, stock].each { |asset| seed_asset_values(asset, [Date.new(2026, 1, 2), Date.new(2026, 2, 2)]) { { close: 100.0 } } } }
+
+    def simulate(asset, **) = visit(investment_simulations_path(asset_symbol: asset.symbol, amount: 100, start_date: "2026-01-01", end_date: "2026-02-28", **))
+
+    it "comes with a note on what its holders really earn, on either side of a comparison", :aggregate_failures do
+      simulate(gold)
+      expect(page).to have_text("#{contracts} To stay invested, a holder replaces each contract with the next one, at another price, " \
+                                "and can end up with more or less than this result, sometimes by a lot.")
+      simulate(stock, comparison_asset_symbol: gold.symbol)
+      expect(page).to have_text(contracts, count: 1)
+      simulate(gold, locale: :fr)
+      expect(page).to have_text("Les cours des matières premières affichés ici sont ceux de contrats à terme, qui arrivent à échéance. " \
+                                "Pour rester investi, un détenteur remplace chaque contrat par le suivant, à un autre prix, " \
+                                "et peut obtenir plus ou moins que ce résultat, parfois de beaucoup.")
+    end
+
+    it "keeps each French colon beside its label, on narrow screens too", :aggregate_failures do
+      simulate(stock, comparison_asset_symbol: gold.symbol, locale: :fr)
+
+      labels = page.all(".difference-label, .detail-label").map { |label| label.native.text }
+      expect(labels.size).to eq(7)
+      expect(labels).to all(end_with("\u00a0:"))
+    end
+
+    it "leaves the other results without one", :aggregate_failures do
+      simulate(stock)
+
+      expect(page).to have_css(".simulation-results-card")
+      expect(page).to have_no_text(contracts)
+    end
+
+    context "without a price in the period" do
+      it "has no note beside the asset simulated alone", :aggregate_failures do
+        gold.asset_values.delete_all
+        simulate(stock, comparison_asset_symbol: gold.symbol)
+
+        expect(page).to have_css(".simulation-results-card")
+        expect(page).to have_no_text(contracts)
+      end
+    end
+  end
+
   describe "an asset nobody can buy" do
     let(:rate) { create(:interest_rate, symbol: "^TNX", name: "US 10 Year Treasury") }
 

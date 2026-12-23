@@ -99,6 +99,10 @@ module Investments
 
     def two_currencies? = compared? && asset.currency_or_usd != comparison_asset.currency_or_usd
 
+    def futures?
+      [asset, (comparison_asset if compared?)].compact.any? { |shown| shown.category == "commodity" }
+    end
+
     def unbuyable_asset
       [asset, comparison_asset].compact.find { |chosen| assets.exclude?(chosen) }
     end

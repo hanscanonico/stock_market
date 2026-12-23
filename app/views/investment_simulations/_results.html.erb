@@ -43,24 +43,27 @@
       </div>
     </div>
   <% end %>
+  <% if @sim.futures? %>
+    <p class="text-sm text-muted my-4"><%= t("investment_simulations.results.futures") %></p>
+  <% end %>
   <div class="results-details flex flex-col gap-3">
-    <div class="detail-row flex flex-between items-center">
+    <div class="detail-row flex flex-between items-center gap-3">
       <span class="detail-label font-semibold"><%= t("investment_simulations.results.frequency") %></span>
       <span class="detail-value font-semibold"><%= t("investment_simulations.form.#{@sim.result[:frequency]}") %></span>
     </div>
-    <div class="detail-row flex flex-between items-center">
+    <div class="detail-row flex flex-between items-center gap-3">
       <span class="detail-label font-semibold"><%= t("investment_simulations.results.investment_count") %></span>
       <span class="detail-value font-semibold"><%= number_with_delimiter(@sim.result[:investment_count]) %></span>
     </div>
-    <div class="detail-row flex flex-between items-center">
+    <div class="detail-row flex flex-between items-center gap-3">
       <span class="detail-label font-semibold"><%= t("investment_simulations.results.total_shares") %></span>
       <span class="detail-value font-semibold"><%= number_with_delimiter(@sim.result[:total_shares].round(4)) %></span>
     </div>
-    <div class="detail-row flex flex-between items-center">
+    <div class="detail-row flex flex-between items-center gap-3">
       <span class="detail-label font-semibold"><%= t("investment_simulations.results.average_price") %></span>
       <span class="detail-value font-semibold"><%= instrument_price(@sim.asset, @sim.result[:average_price]) %></span>
     </div>
-    <div class="detail-row flex flex-between items-center">
+    <div class="detail-row flex flex-between items-center gap-3">
       <span class="detail-label font-semibold"><%= t("investment_simulations.results.final_price") %></span>
       <span class="detail-value font-semibold"><%= instrument_price(@sim.asset, @sim.result[:final_price]) %></span>
     </div>
