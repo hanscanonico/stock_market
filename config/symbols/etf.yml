@@ -12,7 +12,8 @@ QQQ:
   name: Invesco QQQ Trust
   currency: USD
 VTI:
-  name: Vanguard Total Stock Market ETF
+  name: Vanguard Morningstar Total Stock Market ETF
+  aka: Vanguard Total Stock Market ETF
   currency: USD
 IWM:
   name: iShares Russell 2000 ETF
@@ -24,10 +25,12 @@ SCHB:
   name: Schwab US Broad Market ETF
   currency: USD
 VV:
-  name: Vanguard Large-Cap ETF
+  name: Vanguard Morningstar Large-Cap ETF
+  aka: Vanguard Large-Cap ETF
   currency: USD
 MGC:
-  name: Vanguard Mega Cap ETF
+  name: Vanguard Morningstar Mega Cap ETF
+  aka: Vanguard Mega Cap ETF
   currency: USD
 EFA:
   name: iShares MSCI EAFE ETF
@@ -145,6 +148,193 @@ DVY:
   currency: USD
 VYM:
   name: Vanguard High Dividend Yield ETF
+  currency: USD
+VUG:
+  name: Vanguard Morningstar Growth ETF
+  aka: Vanguard Growth ETF
+  currency: USD
+VTV:
+  name: Vanguard Morningstar Value ETF
+  aka: Vanguard Value ETF
+  currency: USD
+SPYM:
+  name: State Street SPDR Portfolio S&P 500 ETF
+  aka: SPLG
+  currency: USD
+VXUS:
+  name: Vanguard Total International Stock ETF
+  currency: USD
+IEMG:
+  name: iShares Core MSCI Emerging Markets ETF
+  currency: USD
+VGT:
+  name: Vanguard Information Technology ETF
+  currency: USD
+IJH:
+  name: iShares Core S&P Mid-Cap ETF
+  currency: USD
+IWF:
+  name: iShares Russell 1000 Growth ETF
+  currency: USD
+QQQM:
+  name: Invesco NASDAQ 100 ETF
+  currency: USD
+VO:
+  name: Vanguard Morningstar Mid-Cap ETF
+  aka: Vanguard Mid-Cap ETF
+  currency: USD
+RSP:
+  name: Invesco S&P 500 Equal Weight ETF
+  currency: USD
+IJR:
+  name: iShares Core S&P Small Cap ETF
+  currency: USD
+ITOT:
+  name: iShares Core S&P Total U.S. Stock Market ETF
+  currency: USD
+BNDX:
+  name: Vanguard Total International Bond ETF
+  currency: USD
+IWD:
+  name: iShares Russell 1000 Value ETF
+  currency: USD
+VB:
+  name: Vanguard Morningstar Small-Cap ETF
+  aka: Vanguard Small-Cap ETF
+  currency: USD
+IVW:
+  name: iShares S&P 500 Growth ETF
+  currency: USD
+SCHX:
+  name: Schwab U.S. Large-Cap ETF
+  currency: USD
+SCHF:
+  name: Schwab International Equity ETF
+  currency: USD
+VEU:
+  name: Vanguard FTSE All-World ex-US Index Fund
+  currency: USD
+SMH:
+  name: VanEck Semiconductor ETF
+  currency: USD
+SCHG:
+  name: Schwab U.S. Large-Cap Growth ETF
+  currency: USD
+SPYG:
+  name: State Street SPDR Portfolio S&P 500 Growth ETF
+  currency: USD
+IWR:
+  name: iShares Russell Midcap ETF
+  currency: USD
+IXUS:
+  name: iShares Core MSCI Total International Stock ETF
+  currency: USD
+DFAC:
+  name: Dimensional U.S. Core Equity 2 ETF
+  currency: USD
+VTEB:
+  name: Vanguard Tax-Exempt Bond ETF
+  currency: USD
+MUB:
+  name: iShares National Muni Bond ETF
+  currency: USD
+IUSB:
+  name: iShares Core Total USD Bond Market ETF
+  currency: USD
+IWB:
+  name: iShares Russell 1000 ETF
+  currency: USD
+IVE:
+  name: iShares S&P 500 Value ETF
+  currency: USD
+SOXX:
+  name: iShares Semiconductor ETF
+  currency: USD
+VONG:
+  name: Vanguard Russell 1000 Growth ETF
+  currency: USD
+QUAL:
+  name: iShares MSCI USA Quality Factor ETF
+  currency: USD
+DGRO:
+  name: iShares Core Dividend Growth ETF
+  currency: USD
+VGIT:
+  name: Vanguard Intermediate-Term Treasury ETF
+  currency: USD
+JEPQ:
+  name: JPMorgan NASDAQ Equity Premium Income ETF
+  currency: USD
+DYNF:
+  name: iShares U.S. Equity Factor Rotation Active ETF
+  currency: USD
+SPDW:
+  name: State Street SPDR Portfolio Developed World ex-US ETF
+  currency: USD
+VNQ:
+  name: Vanguard Real Estate ETF
+  currency: USD
+CGDV:
+  name: Capital Group Dividend Value ETF
+  currency: USD
+GOVT:
+  name: iShares U.S. Treasury Bond ETF
+  currency: USD
+SPYV:
+  name: State Street SPDR Portfolio S&P 500 Value ETF
+  currency: USD
+VBR:
+  name: Vanguard Morningstar Small-Cap Value ETF
+  aka: Vanguard Small-Cap Value ETF
+  currency: USD
+MBB:
+  name: iShares MBS ETF
+  currency: USD
+IUSG:
+  name: iShares Core S&P U.S. Growth ETF
+  currency: USD
+IDEV:
+  name: iShares Core MSCI International Developed Markets ETF
+  currency: USD
+IBIT:
+  name: iShares Bitcoin Trust ETF
+  currency: USD
+MGK:
+  name: Vanguard Morningstar Mega Cap Growth ETF
+  aka: Vanguard Mega Cap Growth ETF
+  currency: USD
+VXF:
+  name: Vanguard Extended Market ETF
+  currency: USD
+AVUV:
+  name: Avantis U.S. Small Cap Value ETF
+  currency: USD
+EFV:
+  name: iShares MSCI EAFE Value ETF
+  currency: USD
+FBND:
+  name: Fidelity Total Bond ETF
+  currency: USD
+VGK:
+  name: Vanguard FTSE Europe ETF
+  currency: USD
+BIV:
+  name: Vanguard Intermediate-Term Bond ETF
+  currency: USD
+GLDM:
+  name: SPDR Gold MiniShares Trust
+  currency: USD
+FNDX:
+  name: Schwab Fundamental U.S. Large Company ETF
+  currency: USD
+VOOG:
+  name: Vanguard S&P 500 Growth ETF
+  currency: USD
+IUSV:
+  name: iShares Core S&P US Value ETF
+  currency: USD
+USHY:
+  name: iShares Broad USD High Yield Corporate Bond ETF
   currency: USD
 IWDA.AS:
   name: iShares Core MSCI World UCITS ETF
