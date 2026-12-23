@@ -39,7 +39,7 @@
           <ul class="footer-list" aria-labelledby="footer-tools">
             <li><%= link_to t("nav.investment_simulation"), investment_simulations_path, class: "footer-link" %></li>
             <li><%= link_to t("compare.nav"), comparisons_path, class: "footer-link" %></li>
-            <li><%= link_to t("nav.stock_alerts"), stock_alerts_path, class: "footer-link" %></li>
+            <li><%= link_to t("nav.stock_alerts"), stock_alerts_path, class: "footer-link", data: { turbo_prefetch: false } %></li>
             <li><%= link_to t("market_dates.nav"), market_dates_path, class: "footer-link" %></li>
             <li><%= link_to t("arena.examples.nav"), arena_examples_path, class: "footer-link" %></li>
             <li><%= link_to t("arena.claude.nav"), arena_claude_path, class: "footer-link" %></li>

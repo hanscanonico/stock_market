@@ -40,22 +40,30 @@ RSpec.describe "Guides that lead to alerts and charts" do
     expect(alert_links_by_guide(:fr).values).to all(eq(["/indicator_alerts"]))
   end
 
-  it "opens a member's own alerts once signed in, with a mouse too", :js do
-    driven_by(:selenium_chrome_headless)
-    accept_cookie_consent
-    user = create(:user)
+  context "with a mouse, which loads a link before the click", :js do
+    before do
+      driven_by(:selenium_chrome_headless)
+      accept_cookie_consent
+      read("rsi-indicator", :en)
+    end
 
-    read("rsi-indicator", :en)
-    find_link("indicator alerts page").hover
-    sleep 0.3 # Turbo loads a hovered link after 0.1 s
-    click_link "indicator alerts page"
-    expect(page).to have_css("h1", text: I18n.t("stock_alerts.title"))
-    within(".navbar") { click_link I18n.t("nav.sign_in") }
-    fill_in "user[email]", with: user.email
-    fill_in "user[password]", with: user.password
-    within("main") { click_button I18n.t("nav.sign_in") }
+    { "a guide" => ["article", "indicator alerts page"], "the footer" => ["footer", "Stock alerts"] }.each do |place, (area, label)|
+      it "opens a member's own alerts once signed in, from #{place}" do
+        user = create(:user)
+        within(area) do
+          find_link(label).hover
+          sleep 0.3 # Turbo loads a hovered link after 0.1 s
+          click_link label
+        end
+        expect(page).to have_css("h1", text: I18n.t("stock_alerts.title"))
+        within(".navbar") { click_link I18n.t("nav.sign_in") }
+        fill_in "user[email]", with: user.email
+        fill_in "user[password]", with: user.password
+        within("main") { click_button I18n.t("nav.sign_in") }
 
-    expect(page).to have_current_path(indicator_alerts_path)
+        expect(page).to have_current_path(indicator_alerts_path)
+      end
+    end
   end
 
   context "with prices for the two yields" do
