@@ -4,13 +4,13 @@ module Indicators
   # The US stocks that would have set off each example alert at the last session.
   class AlertExamplesService
     include Callable
-    include CachedRead
+    include CachedUntilStockSync
 
     Match = Data.define(:symbol, :name, :value)
     Result = Data.define(:session_date, :matches)
 
     def call
-      cache_read("alert_examples", Assets::UsSession.last_sync_finished_at&.to_i, AlertExample::ALL) do
+      cache_until_stock_sync("alert_examples", AlertExample::ALL) do
         session = Assets::UsSession.new
         Result.new(session_date: session.date, matches: session.date ? matches(session) : {})
       end

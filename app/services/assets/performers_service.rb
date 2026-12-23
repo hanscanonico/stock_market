@@ -4,7 +4,7 @@ module Assets
   # The US stocks we follow that rose and fell the most since the start of the year, in a month and in a year.
   class PerformersService
     include Callable
-    include CachedRead
+    include CachedUntilStockSync
 
     # Labels of ReturnsStripService::WINDOWS, so that a stock shows the same return here and on its own page.
     PERIODS = { year_to_date: "YTD", month: "1M", year: "1Y" }.freeze
@@ -20,8 +20,7 @@ module Assets
     end
 
     def call
-      cache_read("performers", UsSession.last_sync_finished_at&.to_i, @today, @limit,
-                 skip_store_if: ->(_result) { UsSession.syncing? }) do
+      cache_until_stock_sync("performers", @today, @limit) do
         Result.new(session_date: session.date, periods: session.date ? periods : [])
       end
     end

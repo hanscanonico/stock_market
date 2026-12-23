@@ -4,7 +4,7 @@ module Assets
   # The splits of the US stocks we follow, this year and the two before, newest first.
   class StockSplitsService
     include Callable
-    include CachedRead
+    include CachedUntilStockSync
 
     YEARS = 3
     # The source has filed one split under two dates a day apart.
@@ -19,7 +19,7 @@ module Assets
     SQL
 
     def call
-      cache_read("stock_splits", UsSession.last_sync_finished_at&.to_i) do
+      cache_until_stock_sync("stock_splits") do
         Result.new(session_date: session.date, events: session.date ? events : [])
       end
     end

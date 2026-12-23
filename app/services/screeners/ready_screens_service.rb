@@ -4,13 +4,13 @@ module Screeners
   # Every ready-made screen's matches among US stocks at the last session, read in one pass over their bars.
   class ReadyScreensService
     include Callable
-    include CachedRead
+    include CachedUntilStockSync
 
     Match = Data.define(:symbol, :name, :value, :price, :change_percent)
     Result = Data.define(:session_date, :matches)
 
     def call
-      cache_read("ready_screens", Assets::UsSession.last_sync_finished_at&.to_i, ReadyScreen::ALL) do
+      cache_until_stock_sync("ready_screens", ReadyScreen::ALL) do
         Result.new(session_date: session.date, matches: session.date ? matches : {})
       end
     end

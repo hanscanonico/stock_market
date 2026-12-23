@@ -63,4 +63,6 @@ RSpec.describe Screeners::ReadyScreensService do
   it "has no matches before the first prices" do
     expect(described_class.call).to have_attributes(session_date: nil, matches: {})
   end
+
+  it_behaves_like "a list left uncached during a stock sync"
 end

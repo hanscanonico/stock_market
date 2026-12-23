@@ -4,7 +4,7 @@ module Assets
   # How much each asset swung over the year that ends at a session, the steadiest first.
   class VolatilityService
     include Callable
-    include CachedRead
+    include CachedUntilStockSync
 
     SESSIONS_PER_YEAR = 252
     # Fewer means that the asset started trading during the year, or that closes are missing.
@@ -36,8 +36,7 @@ module Assets
     def call
       return [] if @assets.empty?
 
-      cache_read("volatility", UsSession.last_sync_finished_at&.to_i, @date, @assets.keys.sort,
-                 skip_store_if: ->(rows) { rows.empty? || UsSession.syncing? }) { rows }
+      cache_until_stock_sync("volatility", @date, @assets.keys.sort, skip_store_if: :empty?.to_proc) { rows }
     end
 
     private

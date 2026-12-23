@@ -76,4 +76,6 @@ RSpec.describe Assets::StockSplitsService do
   it "has no splits before the first prices" do
     expect(described_class.call).to have_attributes(session_date: nil, events: [])
   end
+
+  it_behaves_like "a list left uncached during a stock sync"
 end

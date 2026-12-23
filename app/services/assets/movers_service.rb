@@ -4,7 +4,7 @@ module Assets
   # The day's biggest moves among US stocks, and the closes that beat every other close of the past year.
   class MoversService
     include Callable
-    include CachedRead
+    include CachedUntilStockSync
 
     Mover = Data.define(:symbol, :name, :price, :change_percent)
     Ranking = Data.define(:movers, :total)
@@ -15,7 +15,7 @@ module Assets
     end
 
     def call
-      cache_read("movers", UsSession.last_sync_finished_at&.to_i, @limit) do
+      cache_until_stock_sync("movers", @limit) do
         Result.new(session_date: session_date, rankings: session_date ? rankings : {})
       end
     end

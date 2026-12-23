@@ -145,4 +145,6 @@ RSpec.describe Assets::MoversService do
 
     expect(described_class.call).to have_attributes(session_date: nil, rankings: {})
   end
+
+  it_behaves_like "a list left uncached during a stock sync"
 end
