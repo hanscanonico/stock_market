@@ -1,0 +1,36 @@
+<div class="container container-narrow mt-6">
+  <h1 class="text-2xl font-bold"><%= t("#{bank}.title") %></h1>
+  <p class="mt-4"><%= t("#{bank}.intro") %></p>
+  <% if page.meetings.any? %>
+    <p class="mt-4"><strong><%= t("rate_decisions.record", index: page.index_name, total: page.record.total, year: page.first_year, rises: whole_percent(page.record.rise_share), any_rises: whole_percent(page.any_day.rise_share), average: rate_day_change(page.record.average), any_average: rate_day_change(page.any_day.average)) %></strong></p>
+    <% if page.upcoming.any? %>
+      <p class="mt-4"><%= t("rate_decisions.next", date: l(page.upcoming.first, format: :session)) %></p>
+    <% end %>
+
+    <%= render "rate_decisions/groups", groups: page.groups, last_date: page.last_date, index_name: page.index_name %>
+    <%= render "rate_decisions/meetings", page: page %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("rate_decisions.reading") %></h2>
+    <% t("#{bank}.reading").each_value do |note| %>
+      <p class="mt-2"><%= note %></p>
+    <% end %>
+
+    <% if page.upcoming.any? %>
+      <h2 class="text-lg font-semibold mt-6"><%= t("rate_decisions.calendar") %></h2>
+      <p class="mt-2"><%= t("#{bank}.calendar_note") %></p>
+      <ul class="mt-2">
+        <% page.upcoming.each do |date| %>
+          <li class="mt-1"><%= l(date, format: :session) %></li>
+        <% end %>
+      </ul>
+    <% end %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("rate_decisions.more") %></h2>
+    <ul class="mt-2">
+      <%= yield %>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

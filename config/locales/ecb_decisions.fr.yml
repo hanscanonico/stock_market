@@ -1,0 +1,18 @@
+fr:
+  ecb_decisions:
+    nav: "Décisions de la BCE"
+    seo:
+      title: "CAC 40 et décisions de la BCE : chaque réunion depuis 2015"
+      description: "Ce qu'a fait le CAC 40 le jour de chaque décision de la BCE depuis 2015, puis cinq séances plus tard, avec le taux de dépôt : hausses, statu quo, baisses."
+    llms_txt:
+      title: "Le CAC 40 les jours de décision de la BCE"
+      description: "Chaque décision de la Banque centrale européenne depuis 2015 avec le taux de dépôt, la variation du CAC 40 ce jour-là et sur les cinq séances suivantes, et les moyennes selon que le taux monte, reste stable ou baisse."
+    title: "Le CAC 40 à chaque décision de la BCE"
+    intro: "La Banque centrale européenne (BCE) décide de ses taux d'intérêt huit fois par an. Pour chaque décision depuis 2015, cette page montre le taux de dépôt, ce qu'a fait le CAC 40 ce jour-là, puis l'évolution de l'indice sur les cinq séances suivantes."
+    reading:
+      session: "La décision tombe à 14 h 15 à Paris (13 h 45 avant juillet 2022), et la Bourse de Paris clôture à 17 h 30. La variation du jour va d'une clôture à l'autre\u00a0: elle compte donc aussi ce qui s'est passé avant l'annonce."
+      expected: "Ce qui fait bouger les cours, c'est l'écart entre la décision et ce qu'attendaient les investisseurs, et ce que la BCE dit des mois à venir. Une hausse de taux que tout le monde attendait peut s'accompagner d'une hausse des actions, et une baisse de taux d'une chute."
+      rate: "La BCE fixe trois taux. Cette page suit le taux de dépôt, celui que touchent les banques sur l'argent qu'elles lui laissent pour la nuit, ou qu'elles paient quand il est négatif, car c'est avec lui que la BCE conduit sa politique. Un taux inchangé peut s'accompagner d'une autre annonce\u00a0: le 22 janvier 2015, la BCE a lancé un vaste programme d'achats d'obligations."
+      few: "Une seule séance peut peser lourd dans une moyenne\u00a0: le 12 mars 2020, l'indice a perdu 12\u00a0% alors que la pandémie s'étendait, un jour où le taux n'a pas bougé. Ces chiffres décrivent le passé et ne disent pas comment la prochaine décision sera accueillie."
+      method: "Les dividendes ne sont pas comptés. Les décisions et leurs dates viennent de la BCE. Les mesures annoncées entre deux réunions, comme les achats d'obligations du 18 mars 2020, ne sont pas reprises."
+    calendar_note: "Ce sont les dates du calendrier de la BCE."

@@ -23,16 +23,9 @@ RSpec.describe FedMeetings do
   end
 
   it "tells a hike, a hold and a cut from the range before", :aggregate_failures do
-    expect(decision("2015-01-28")).to have_attributes(kind: :held, lower: 0.0, upper: 0.25)
-    expect(decision("2015-12-16")).to have_attributes(kind: :raised, lower: 0.25, upper: 0.5)
-    expect(decision("2020-03-15")).to have_attributes(kind: :cut, lower: 0.0, upper: 0.25)
-    expect(decision("2026-12-09")).to have_attributes(kind: :raised, lower: 4.0, upper: 4.25)
-  end
-
-  it "says nothing of a decision that isn't known yet, nor of the one after it", :aggregate_failures do
-    waiting = described_class::Decision.new(date: Date.new(2027, 1, 27), upper: nil, previous: 4.25)
-
-    expect(waiting.kind).to be_nil
-    expect(waiting.with(upper: 4.25, previous: nil).kind).to be_nil
+    expect(decision("2015-01-28")).to have_attributes(kind: :held, rate: 0.25)
+    expect(decision("2015-12-16")).to have_attributes(kind: :raised, rate: 0.5)
+    expect(decision("2020-03-15")).to have_attributes(kind: :cut, rate: 0.25)
+    expect(decision("2026-12-09")).to have_attributes(kind: :raised, rate: 4.25)
   end
 end

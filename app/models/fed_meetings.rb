@@ -2,15 +2,10 @@
 
 # Every Federal Reserve decision on its policy rate since 2015, from the calendars on federalreserve.gov.
 module FedMeetings
-  # +upper+ is the top of the target range, in percent. Nil until the decision is known and entered below.
-  Decision = Data.define(:date, :upper, :previous) do
-    def lower = upper - RANGE_WIDTH
-    def kind = ({ 1 => :raised, 0 => :held, -1 => :cut }.fetch(upper <=> previous) if upper && previous)
-  end
-
   RANGE_WIDTH = 0.25
   UPPER_BEFORE_2015 = 0.25
 
+  # The top of the range set on each day, in percent. Nil until the decision is known and entered here.
   # October 2027 is missing on purpose: the Fed lists that meeting as one on its strategy.
   UPPER_BOUNDS = {
     2015 => { "01-28" => 0.25, "03-18" => 0.25, "04-29" => 0.25, "06-17" => 0.25,
@@ -41,9 +36,5 @@ module FedMeetings
               "07-28" => nil, "09-15" => nil, "11-17" => nil }
   }.freeze
 
-  ALL = UPPER_BOUNDS.flat_map { |year, meetings| meetings.map { |day, upper| [Date.iso8601("#{year}-#{day}"), upper] } }
-                    .then { |rows| [[nil, UPPER_BEFORE_2015], *rows] }
-                    .each_cons(2)
-                    .map { |(_, previous), (date, upper)| Decision.new(date: date, upper: upper, previous: previous) }
-                    .freeze
+  ALL = RateDecision.list(UPPER_BOUNDS, before: UPPER_BEFORE_2015)
 end

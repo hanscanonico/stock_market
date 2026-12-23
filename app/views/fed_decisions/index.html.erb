@@ -1,42 +1,10 @@
 <% set_seo(title: t("fed_decisions.seo.title"), description: t("fed_decisions.seo.description"), canonical: fed_decisions_path) %>
 
-<div class="container container-narrow mt-6">
-  <h1 class="text-2xl font-bold"><%= t("fed_decisions.title") %></h1>
-  <p class="mt-4"><%= t("fed_decisions.intro") %></p>
-  <% if @page.meetings.any? %>
-    <p class="mt-4"><strong><%= t("fed_decisions.record", total: @page.record.total, year: @page.first_year, rises: whole_percent(@page.record.rise_share), any_rises: whole_percent(@page.any_day.rise_share), average: fed_change(@page.record.average), any_average: fed_change(@page.any_day.average)) %></strong></p>
-    <% if @page.upcoming.any? %>
-      <p class="mt-4"><%= t("fed_decisions.next", date: l(@page.upcoming.first, format: :session)) %></p>
-    <% end %>
-
-    <%= render "groups", groups: @page.groups, last_date: @page.last_date %>
-    <%= render "meetings", years: @page.years %>
-
-    <h2 class="text-lg font-semibold mt-6"><%= t("fed_decisions.reading.title") %></h2>
-    <% %w[session expected few march method].each do |note| %>
-      <p class="mt-2"><%= t("fed_decisions.reading.#{note}") %></p>
-    <% end %>
-
-    <% if @page.upcoming.any? %>
-      <h2 class="text-lg font-semibold mt-6"><%= t("fed_decisions.calendar.title") %></h2>
-      <p class="mt-2"><%= t("fed_decisions.calendar.note") %></p>
-      <ul class="mt-2">
-        <% @page.upcoming.each do |date| %>
-          <li class="mt-1"><%= l(date, format: :session) %></li>
-        <% end %>
-      </ul>
-    <% end %>
-
-    <h2 class="text-lg font-semibold mt-6"><%= t("fed_decisions.more") %></h2>
-    <ul class="mt-2">
-      <li class="mt-1"><%= link_to_article "interest-rates-and-the-stock-market" %></li>
-      <li class="mt-1"><%= link_to_article "treasury-yields-and-the-yield-curve" %></li>
-      <li class="mt-1"><%= link_to t("latest_sessions.nav"), latest_sessions_path %></li>
-      <li class="mt-1"><%= link_to t("daily_moves.nav"), daily_moves_path %></li>
-      <li class="mt-1"><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
-    </ul>
-    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
-  <% else %>
-    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
-  <% end %>
-</div>
+<%= render layout: "rate_decisions/page", locals: { page: @page, bank: "fed_decisions" } do %>
+  <li class="mt-1"><%= link_to t("ecb_decisions.nav"), ecb_decisions_path %></li>
+  <li class="mt-1"><%= link_to_article "interest-rates-and-the-stock-market" %></li>
+  <li class="mt-1"><%= link_to_article "treasury-yields-and-the-yield-curve" %></li>
+  <li class="mt-1"><%= link_to t("latest_sessions.nav"), latest_sessions_path %></li>
+  <li class="mt-1"><%= link_to t("daily_moves.nav"), daily_moves_path %></li>
+  <li class="mt-1"><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
+<% end %>

@@ -1,0 +1,33 @@
+<h2 class="text-lg font-semibold mt-6"><%= t("rate_decisions.meetings") %></h2>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("rate_decisions.meetings") %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("rate_decisions.columns.decision") %></th>
+        <th scope="col"><%= page.index_name %> <span class="period-table-note"><%= t("rate_decisions.columns.day_note") %></span></th>
+        <th scope="col"><%= page.index_name %> <span class="period-table-note"><%= t("rate_decisions.columns.after_note") %></span></th>
+        <% if page.yields? %>
+          <th scope="col"><%= t("rate_decisions.columns.yield") %> <span class="period-table-note"><%= t("rate_decisions.columns.yield_note") %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <% page.years.each do |year, meetings| %>
+      <tbody>
+        <tr>
+          <th scope="rowgroup" colspan="<%= page.yields? ? 4 : 3 %>"><%= year %></th>
+        </tr>
+        <% meetings.each do |meeting| %>
+          <tr>
+            <th scope="row"><%= l(meeting.date, format: :day) %> <span class="period-table-note"><%= rate_decision_text(meeting.decision, page.range_width) %></span></th>
+            <% [meeting.day, meeting.after].each do |change| %>
+              <td class="<%= article_change_class(change, precision: 2) %>"><%= rate_day_change(change) %></td>
+            <% end %>
+            <% if page.yields? %>
+              <td><%= rate_day_change(meeting.yield_change, unit: false) %></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    <% end %>
+  </table>
+</div>
