@@ -53,6 +53,21 @@ RSpec.describe "Indicator picker" do
       end
     end
 
+    it "is closed on the way back to a page left with it open", :aggregate_failures do
+      visit root_path
+      page.execute_script("Turbo.visit(arguments[0])", instrument_path(stock.symbol))
+      click_button I18n.t("indicator_picker.add_indicator")
+      expect(page).to have_css(".indicator-picker-dialog:modal")
+      page.go_back
+      expect(page).to have_no_css(".indicator-picker-btn")
+      page.go_forward
+      expect(page).to have_css(".indicator-picker-btn")
+
+      expect(page).to have_no_css(".indicator-picker-dialog[open]")
+      click_button I18n.t("indicator_picker.add_indicator")
+      expect(page).to have_css(".indicator-picker-dialog:modal")
+    end
+
     it "closes the picker dialog after a successful add", :aggregate_failures do
       visit instrument_path(stock.symbol)
       click_button I18n.t("indicator_picker.add_indicator")
