@@ -19,7 +19,7 @@
       </tr>
       <% page.rows.each do |row| %>
         <tr>
-          <th scope="row"><%= link_to row.template.name, arena_example_path(row.template.slug, Arena::MarketFallsPage::SYMBOL.downcase) %></th>
+          <th scope="row"><%= link_to row.template.name, arena_example_path(row.template.slug, page.asset_slug) %></th>
           <% page.falls.each do |fall| %>
             <%= render "changes", outcome: page.outcome(row.template, fall) %>
           <% end %>

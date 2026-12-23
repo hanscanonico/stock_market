@@ -19,12 +19,14 @@ module Arena
       end
     end
 
-    def self.change(from, to) = (to - from) * 100.0 / from
+    # Rounded as displayed: a strategy that stays invested differs from holding by float noise only.
+    def self.change(from, to) = ((to - from) * 100.0 / from).round(2)
 
-    # Each new high with the closes below it.
+    # Each new high with the closes below it. A flat price counts once: weekends repeat the close of Friday.
     def self.stretches(points)
+      changing = points.chunk_while { |before, after| before.last == after.last }.map(&:first)
       high = nil
-      points.each_with_object([]) do |point, found|
+      changing.each_with_object([]) do |point, found|
         next found.last << point if high && point.last < high
 
         high = point.last

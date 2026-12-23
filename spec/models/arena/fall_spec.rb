@@ -16,6 +16,10 @@ RSpec.describe Arena::Fall do
     expect(falls(100.0, 70.0, 100.0, 110.0).first).to have_attributes(back_on: 2, back_pct: 0.0)
   end
 
+  it "starts on the first day of a flat high, as weekends repeat the close of Friday" do
+    expect(falls(90.0, 100.0, 100.0, 100.0, 70.0).first).to have_attributes(high_on: 1, low_on: 4)
+  end
+
   it "has no end while the high isn't reached again" do
     expect(falls(100.0, 70.0, 99.0).first).to have_attributes(low_on: 1, back_on: nil, back_pct: nil)
   end

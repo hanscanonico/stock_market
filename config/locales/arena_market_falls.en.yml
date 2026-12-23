@@ -27,7 +27,7 @@ en:
         cash: "Strategies that are rarely invested lose less mostly because their money waits in cash. It also waits there while prices rise."
         whole: "Over the whole period, %{won} of the %{total} tests on a single asset beat simply holding."
       method:
-        fall: "A fall runs from the highest close since the test began to the lowest close before that high is reached again. Dividends are included, so a fund is back at its high sooner than its price alone shows."
+        fall: "A fall runs from the highest close since the test began to the lowest close before that high is reached again. One still under way runs to its lowest close so far. Dividends are included, so a fund is back at its high sooner than its price alone shows."
         together: "Several assets often fall at the same time, so these cases are not independent."
         costs: "Each strategy pays trading costs, and its cash earns nothing."
       offer:

@@ -30,7 +30,7 @@
     <h2 class="text-lg font-semibold mb-3"><%= t("arena.market_falls.why.heading") %></h2>
     <p><%= t("arena.market_falls.why.late") %></p>
     <p><%= t("arena.market_falls.why.cash") %></p>
-    <p><%= t("arena.market_falls.why.whole", **@page.counts.slice(:won, :total)) %></p>
+    <p><%= t("arena.market_falls.why.whole", **@page.counts) %></p>
 
     <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.stop_loss.method.heading") %></h2>
     <ul class="arena-rulebook">

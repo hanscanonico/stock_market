@@ -39,9 +39,9 @@ RSpec.describe "Arena market falls" do
     it "compares each strategy with holding, from the smallest fall to the largest" do
       get arena_market_falls_path
 
-      expect(rows("Results by strategy")).to eq([["Breakout", "-4.00%", "2 of 2", "+2.00%", "1 of 2"],
-                                                 ["Golden cross", "-26.00%", "0 of 1", "-10.00%", "0 of 1"],
-                                                 ["Simply holding", "-25.00%", "—", "+2.00%", "—"]])
+      expect(rows("Results by strategy")).to eq([["Simply holding", "-25.00%", "—", "+2.00%", "—"],
+                                                 ["Breakout", "-4.00%", "2 of 2", "+2.00%", "1 of 2"],
+                                                 ["Golden cross", "-26.00%", "0 of 1", "-10.00%", "0 of 1"]])
     end
 
     it "shows the S&P 500's falls one by one, newest first", :aggregate_failures do
@@ -57,9 +57,9 @@ RSpec.describe "Arena market falls" do
     it "speaks French" do
       get arena_market_falls_path(locale: :fr)
 
-      expect(text(".arena-lead")).to eq("Dans les chutes de 20% ou plus, les stratégies perdent moins que la simple conservation dans " \
-                                        "2 cas sur 3. Quand le prix a retrouvé son ancien sommet, elles font mieux que la " \
-                                        "conservation dans 1 cas sur 3.")
+      expect(text(".arena-lead")).to eq("Dans les chutes de 20% ou plus, les stratégies ont moins perdu que la simple conservation " \
+                                        "dans 2 cas sur 3. Une fois le prix revenu à son ancien sommet, elles faisaient mieux " \
+                                        "qu'elle dans 1 cas sur 3.")
     end
 
     it "is linked from the tested strategies, each test and each asset", :aggregate_failures do
@@ -68,6 +68,23 @@ RSpec.describe "Arena market falls" do
         expect(response.body).to include(%(href="#{arena_market_falls_path}"))
       end
     end
+  end
+
+  it "doesn't count a strategy that stayed invested as better than holding, whatever the rounding noise" do
+    store("golden_cross", "SPY", [100_000.0, 75_000.000004, 102_000.000004, 110_000.0, 99_000.0])
+    get arena_market_falls_path
+
+    expect(rows("Results by strategy").last).to eq(["Golden cross", "-25.00%", "0 of 1", "+2.00%", "0 of 1"])
+  end
+
+  it "measures every test over the newest one's falls, without the ones an older test doesn't cover", :aggregate_failures do
+    store("golden_cross", "SPY", [100_000.0, 80_000.0, 90_000.0, 97_000.0, 90_000.0])
+    create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY",
+                                      equity: days.first(2).zip([100_000.0, 95_000.0]), benchmark: days.first(2).zip(holding))
+    get arena_market_falls_path
+
+    expect(rows("Results by strategy").map(&:first)).to eq(["Simply holding", "Golden cross"])
+    expect(response.body).not_to include("Mar 2025 to Mar 2025 <span class=\"block font-normal\">not back yet")
   end
 
   context "without a deep fall" do

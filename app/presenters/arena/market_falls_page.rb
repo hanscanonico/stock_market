@@ -39,6 +39,7 @@ module Arena
     # The falls of SYMBOL, newest first.
     def falls = @falls ||= one_asset.map(&:fall).uniq(&:high_on).sort_by(&:high_on).reverse
     def outcome(template, fall) = by_fall[[template.key, fall.high_on]]
+    def asset_slug = SYMBOL.downcase
 
     private
 

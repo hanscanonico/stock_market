@@ -11,6 +11,13 @@
       </tr>
     </thead>
     <tbody>
+      <tr class="arena-benchmark-row">
+        <th scope="row"><%= t("arena.examples.single.holding") %></th>
+        <td class="font-mono text-right"><%= arena_pct(page.holding_change_pct) %></td>
+        <td class="font-mono text-right">—</td>
+        <td class="font-mono text-right"><%= arena_pct(page.holding_back_pct) %></td>
+        <td class="font-mono text-right">—</td>
+      </tr>
       <% page.rows.each do |row| %>
         <tr>
           <th scope="row"><%= link_to row.template.name, arena_example_path(row.template.slug) %></th>
@@ -20,13 +27,6 @@
           <td class="font-mono text-right nowrap"><%= arena_cases(row.ahead, row.backs) %></td>
         </tr>
       <% end %>
-      <tr class="arena-benchmark-row">
-        <th scope="row"><%= t("arena.examples.single.holding") %></th>
-        <td class="font-mono text-right"><%= arena_pct(page.holding_change_pct) %></td>
-        <td class="font-mono text-right">—</td>
-        <td class="font-mono text-right"><%= arena_pct(page.holding_back_pct) %></td>
-        <td class="font-mono text-right">—</td>
-      </tr>
     </tbody>
   </table>
 </div>
