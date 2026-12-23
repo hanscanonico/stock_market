@@ -240,6 +240,7 @@ fr:
         show_all: "Afficher tous les actifs"
         no_data: "Vous devez d'abord importer des données d'actifs."
       search:
+        label: "Rechercher un actif par symbole ou nom"
         placeholder: "Rechercher par symbole ou nom..."
         clear: "Effacer"
         submit: "Rechercher"

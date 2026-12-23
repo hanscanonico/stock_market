@@ -218,7 +218,7 @@ button.category-pill {
   margin-top: var(--space-10);
 }
 
-.empty-state h4 {
+.empty-state h2 {
   color: var(--color-gray-700);
   margin-bottom: var(--space-4);
   font-size: var(--font-size-2xl);

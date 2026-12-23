@@ -22,14 +22,14 @@ RSpec.describe "Suggestions for a search that finds nothing" do
     it "offers the asset a category filter leaves out", :aggregate_failures do
       visit "/instruments?search=nvidia&category=crypto"
 
-      expect(page).to have_css("h4", text: "No assets found")
+      expect(page).to have_css("h2", text: "No assets found")
       expect(page).to have_link("NVIDIA Corporation", href: "/instruments/NVDA")
     end
 
     it "says nothing more for a word like no other", :aggregate_failures do
       visit "/instruments?search=qwerty"
 
-      expect(page).to have_css("h4", text: "No assets found")
+      expect(page).to have_css("h2", text: "No assets found")
       expect(page).to have_no_text("Did you mean")
     end
   end
