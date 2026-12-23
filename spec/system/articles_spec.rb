@@ -328,6 +328,24 @@ RSpec.describe "Articles" do
     expect(page).to have_text(/S&P 500\W+SPY\b.*quipondéré\W+RSP\b/)
   end
 
+  it "sets TQQQ beside three times QQQ, in both languages", :aggregate_failures do
+    dates = [Date.new(2021, 12, 31), Date.new(2022, 12, 30), Date.new(2023, 12, 29)]
+    { "QQQ" => [100, 80, 100], "TQQQ" => [100, 50, 80] }.each do |symbol, closes|
+      seed_asset_values(create(:etf, symbol: symbol), dates) { |_date, i| { close: closes[i] } }
+    end
+
+    visit article_path("nasdaq-100-historical-returns")
+    table = find("th", text: "Three times, %").ancestor("table")
+    expect(rows(table)).to eq(["2023 | +25.0 | +75.0 | +60.0", "2022 | −20.0 | −60.0 | −50.0"])
+    expect(table.all("thead th").map(&:text)).to eq(["Year", "QQQ, %", "Three times, %", "TQQQ, %"])
+    expect(page).to have_text("TQQQ ended below three times QQQ in 1 of the 2 full years since 2022.")
+
+    visit "/fr/articles/#{Article.find('nasdaq-100-historical-returns').slug(:fr)}"
+    table = find("th", text: "Triple, en %").ancestor("table")
+    expect(rows(table).last).to eq("2022 | −20,0 | −60,0 | −50,0")
+    expect(page).to have_text("TQQQ a terminé sous le triple de QQQ dans 1 des 2 années complètes depuis 2022.")
+  end
+
   describe "guide to dividends" do
     before do
       months = Array.new(20) { |i| Date.new(2017, 11, 1) >> i }

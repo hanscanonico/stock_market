@@ -118,6 +118,13 @@ en:
           lower: "Below the lower band"
           upper: "Above the upper band"
         caption_html: "%{name}, closes from %{from} to %{to}, without dividends. Bands of 20 days and 2 standard deviations. A first close outside follows a close between the bands. Median: half of the cases did better, half did worse. Days are trading days, and the periods overlap."
+      leveraged_years:
+        table: "A Nasdaq 100 fund, three times its change, and a 3x fund, year by year"
+        year: "Year"
+        fund: "%{symbol}, %"
+        multiplied: "Three times, %"
+        caption: "Three times: QQQ's change over the year, multiplied by three. Change over each full calendar year, dividends reinvested."
+        summary: "%{leveraged} ended below three times %{plain} in %{short} of the %{total} full years since %{from}."
       yearly_duel:
         year: "Year"
         ahead: "Ahead"

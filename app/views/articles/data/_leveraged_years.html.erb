@@ -1,0 +1,29 @@
+<figure class="article-data">
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.leveraged_years.table") %>">
+    <table class="article-table article-table-compact">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.leveraged_years.year") %></th>
+          <th scope="col"><%= t("articles.data.leveraged_years.fund", symbol: result.plain.symbol) %></th>
+          <th scope="col"><%= t("articles.data.leveraged_years.multiplied") %></th>
+          <th scope="col"><%= t("articles.data.leveraged_years.fund", symbol: result.leveraged.symbol) %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.rows.reverse_each do |row| %>
+          <tr>
+            <th scope="row"><%= row.year %></th>
+            <td><%= article_percent(row.plain, unit: false) %></td>
+            <td><%= article_percent(row.multiplied, unit: false) %></td>
+            <td><%= article_percent(row.leveraged, unit: false) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption"><%= t("articles.data.leveraged_years.caption") %></figcaption>
+</figure>
+<p>
+  <%= t("articles.data.leveraged_years.summary", leveraged: result.leveraged.symbol, plain: result.plain.symbol,
+                                                 short: result.short_count, total: result.rows.size, from: result.rows.first.year) %>
+</p>

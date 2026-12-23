@@ -5,6 +5,7 @@
     <li>Cette prime s'est payée par des krachs bien plus profonds : entre son sommet de mars 2000 et son creux d'octobre 2002, le Nasdaq 100 a perdu environ 83 % et n'a retrouvé son record qu'en novembre 2015, plus de 15 ans après.</li>
     <li>Il a aussi chuté d'environ 54 % en 2007-2008 et d'environ 36 % entre novembre 2021 et décembre 2022, contre environ 25 % pour le S&amp;P 500 en 2022.</li>
     <li>Sa meilleure année civile est 1999 (+102 %), sa pire 2008 (−42 %) : aucun grand indice diversifié ne connaît de tels écarts.</li>
+    <li>Un fonds qui vise chaque jour le triple de l'indice ne rapporte pas le triple sur un an : en 2018, QQQ a fini presque stable et TQQQ a perdu environ 20 %.</li>
   </ul>
 </div>
 
@@ -105,6 +106,16 @@
 <p>Les frais courants de ces ETF tournent en général autour de 0,2 % à 0,3 % par an ; vérifiez-les dans le DIC du fonds. Un ETF Nasdaq 100 se justifie si vous voulez délibérément surpondérer les grandes valeurs de croissance et pouvez supporter des baisses de 35 % à 80 %. Ce n'est pas un bon socle de portefeuille : pas de financières, peu de petites sociétés, aucune diversification géographique. Les versions à effet de levier (x2, x3 au quotidien) peuvent perdre presque tout lors d'une baisse comme celle de 2000 ou de 2022. Si vous débutez, commencez par <%= link_to_article "what-is-an-etf" %>.</p>
 
 <p>Pour comparer le Nasdaq 100 et le S&amp;P 500 sur la période de votre choix, ouvrez le <%= link_to_instrument "^NDX", "graphique du Nasdaq 100" %> et ajoutez le S&amp;P 500 en comparaison. Pour l'historique du marché américain dans son ensemble, voyez <%= link_to_article "sp-500-historical-returns" %>.</p>
+
+<h2>Un ETF Nasdaq 100 x3 rapporte-t-il trois fois l'indice ?</h2>
+
+<p>Sur une journée, à peu près. Sur un an, il peut finir loin du compte, dans un sens comme dans l'autre. <%= link_to_instrument "TQQQ", "ProShares UltraPro QQQ (TQQQ)" %> vise chaque jour le triple de la variation du Nasdaq 100, avant frais, puis repart le lendemain de sa nouvelle valeur. Comme QQQ, c'est un fonds américain auquel un particulier résidant en France n'a généralement pas accès, mais son historique montre ce que donne un levier remis à zéro chaque jour. Ce tableau le compare à QQQ, fonds classique sur le même indice, pour chaque année complète depuis 2011, la première que TQQQ couvre en entier.</p>
+
+<%= article_leveraged_years "QQQ", "TQQQ", times: 3 %>
+
+<p>Le chemin compte autant que l'arrivée. En 2017, l'indice est monté presque sans accroc : chaque hausse était triplée sur un montant plus élevé, et TQQQ a dépassé le triple. En 2018, il a joué au yo-yo : QQQ a fini l'année presque à son point de départ, et TQQQ a perdu environ 20 %. En 2022, le triple de la perte de QQQ n'aurait presque rien laissé. Mais chaque baisse était triplée sur un montant plus faible, et TQQQ a perdu environ 79 %.</p>
+
+<p>Sur plusieurs années, l'écart peut aussi jouer dans les deux sens. De fin 2015 à fin 2025, TQQQ a gagné environ 2 220 %, contre environ 490 % pour QQQ. De fin 2021 à fin 2025, il a gagné environ 33 %, contre environ 58 %. En décembre 2022, il avait perdu environ 82 % depuis son record de novembre 2021, qu'il n'a retrouvé qu'en décembre 2024, un an après QQQ. <%= link_to "La page du fonds", "https://www.proshares.com/our-etfs/leveraged-and-inverse/tqqq", target: "_blank", rel: "noopener" %> prévient elle-même que l'écart avec le triple peut être important dès qu'on dépasse la journée. <%= link_to "La FINRA", "https://www.finra.org/investors/insights/lowdown-leveraged-and-inverse-exchange-traded-products", target: "_blank", rel: "noopener" %>, qui surveille les courtiers américains, rappelle qu'on peut perdre de l'argent même quand l'indice a monté.</p>
 
 <h2 id="faq">Questions fréquentes</h2>
 
