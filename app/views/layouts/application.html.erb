@@ -27,11 +27,11 @@
       <% end %>
     <% end %>
     <%= yield :head %>
-    <%= json_ld({ "@context" => "https://schema.org", "@type" => "Organization", "name" => SeoHelper::SITE_NAME, "url" => SeoHelper::SITE_URL }) %>
+    <%= json_ld({ "@context" => "https://schema.org", "@type" => "Organization", "name" => SeoHelper::SITE_NAME, "url" => SeoHelper::SITE_URL, "logo" => SeoHelper::LOGO_URL }) %>
     <%= json_ld({ "@context" => "https://schema.org", "@type" => "WebSite", "name" => SeoHelper::SITE_NAME, "url" => SeoHelper::SITE_URL, "potentialAction" => { "@type" => "SearchAction", "target" => "#{SeoHelper::SITE_URL}/instruments?search={q}", "query-input" => "required name=q" } }) %>
-    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="<%= SeoHelper::LOGO_PATH %>" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>

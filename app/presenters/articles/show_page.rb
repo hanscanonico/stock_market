@@ -3,7 +3,6 @@
 module Articles
   class ShowPage
     SITE_URL = SeoHelper::SITE_URL
-    LOGO_URL = "#{SITE_URL}#{SeoHelper::LOGO_PATH}".freeze
     ORGANIZATION = { "@type" => "Organization", "name" => SeoHelper::SITE_NAME, "url" => SITE_URL }.freeze
 
     attr_reader :article
@@ -53,7 +52,7 @@ module Articles
         "articleSection" => category_name,
         "image" => SeoHelper.share_card_url(share_card),
         "author" => ORGANIZATION,
-        "publisher" => ORGANIZATION.merge("logo" => { "@type" => "ImageObject", "url" => LOGO_URL })
+        "publisher" => ORGANIZATION.merge("logo" => { "@type" => "ImageObject", "url" => SeoHelper::LOGO_URL })
       }
     end
 
