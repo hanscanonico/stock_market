@@ -100,15 +100,14 @@ RSpec.describe Assets::YearPerformersService do
   end
 
   describe ".years" do
-    def synced_at(time) = create(:asset_sync_run, :completed, category: "stock", finished_at: time)
-
-    it "opens a year once a sync has finished after its end", :aggregate_failures do
+    it "opens a year once most stocks have its last session", :aggregate_failures do
       expect(described_class.years).to eq([])
 
-      synced_at(Time.utc(2026, 12, 31, 4))
+      stocks = Array.new(3) { |i| create(:stock, symbol: "S#{i}", current_price_date: Date.new(2026, 12, 30)) }
+      stocks.first.update!(current_price_date: Date.new(2026, 12, 31))
       expect(described_class.years).to eq([2025])
 
-      synced_at(Time.utc(2027, 1, 1, 4))
+      stocks.second.update!(current_price_date: Date.new(2026, 12, 31))
       expect(described_class.years).to eq([2025, 2026])
     end
   end

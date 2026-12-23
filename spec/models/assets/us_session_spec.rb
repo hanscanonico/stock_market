@@ -32,6 +32,23 @@ RSpec.describe Assets::UsSession do
     expect(described_class.new).to have_attributes(date: nil, stocks: be_empty)
   end
 
+  describe "#last_finished_year" do
+    it "is the year whose last weekday has reached most stocks", :aggregate_failures do
+      { "2026-12-30" => 2025, "2026-12-31" => 2026, "2027-01-04" => 2026, "2022-12-29" => 2021, "2022-12-30" => 2022 }
+        .each do |day, year|
+          Asset.delete_all
+          2.times { |i| priced("S#{i}", on: Date.parse(day)) }
+          priced("AHEAD", on: Date.parse(day).next_weekday)
+
+          expect(described_class.new.last_finished_year).to eq(year), day
+        end
+    end
+
+    it "is nil before the first prices" do
+      expect(described_class.new.last_finished_year).to be_nil
+    end
+  end
+
   describe ".last_sync_finished_at" do
     def finish(category, at) = create(:asset_sync_run, :completed, category: category, finished_at: at)
 

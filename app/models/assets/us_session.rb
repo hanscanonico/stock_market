@@ -22,6 +22,13 @@ module Assets
                          .max_by { |date, count| [count, date] }&.first
     end
 
+    # Most closes arrive hours after the first ones. The exchange opens on every year's last weekday.
+    def last_finished_year
+      return unless date
+
+      date >= Date.new(date.year + 1, 1, 1).prev_weekday ? date.year : date.year - 1
+    end
+
     def stocks
       us_stocks.where(current_price_date: date).where(current_price: MIN_PRICE..)
     end
