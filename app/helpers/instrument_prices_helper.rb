@@ -39,10 +39,11 @@ module InstrumentPricesHelper
     number_to_percentage(range.percent_below_high, precision: 2)
   end
 
+  def pair_precision(currency) = SMALL_UNIT_PRECISION.fetch(currency, PAIR_PRECISION)
+
   private
 
   def pair_price(value, currency)
-    precision = SMALL_UNIT_PRECISION.fetch(currency, PAIR_PRECISION)
-    number_to_currency(value, unit: currency_unit(currency), precision: precision)
+    number_to_currency(value, unit: currency_unit(currency), precision: pair_precision(currency))
   end
 end

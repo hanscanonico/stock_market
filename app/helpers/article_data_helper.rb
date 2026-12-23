@@ -98,7 +98,7 @@ module ArticleDataHelper
 
   def article_trend_rule_splits = article_data_block("trend_rule_splits", trend_rules)
 
-  # +unit+ is :price for quotes in the asset's currency, :percent for yields, :points for index levels like the VIX.
+  # +unit+ is :price for quotes in the asset's currency, :pair for currencies, :percent for yields, :points for indexes.
   def article_snapshot(*symbols, unit: :price)
     article_data_block("snapshot", Articles::SnapshotService.call(symbols: symbols), unit: unit)
   end
@@ -142,6 +142,7 @@ module ArticleDataHelper
     case unit
     when :percent then "#{article_number(value)}#{t('articles.data.format.percent_unit')}"
     when :points then article_number(value)
+    when :pair then article_number(value, precision: pair_precision(series.currency))
     else article_money(value, series.currency, precision: 2)
     end
   end

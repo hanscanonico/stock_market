@@ -84,6 +84,21 @@ RSpec.describe "Articles" do
       end
     end
 
+    it "writes the pairs of the forex guide down to the pip, in both languages", :aggregate_failures do
+      days = [Date.new(2025, 6, 1), Date.new(2026, 6, 1)]
+      { "EURUSD=X" => ["USD", [1.0481, 1.0681]], "USDJPY=X" => ["JPY", [160.33, 160.35]] }.each do |symbol, (currency, closes)|
+        pair = create(:foreign_exchange, symbol: symbol, currency: currency)
+        seed_asset_values(pair, days) { |_, i| { close: closes[i] } }
+      end
+
+      { "/articles/forex-for-beginners" => ["1.0681 1.0481 1.0481 – 1.0681", "160.35 160.33 160.33 – 160.35"],
+        "/fr/articles/forex-debutant" => ["1,0681 1,0481 1,0481 – 1,0681", "160,35 160,33 160,33 – 160,35"] }.each do |path, levels|
+        get path
+
+        expect(response.parsed_body.css(".article-data tbody tr").map { |row| row.css("td").map(&:text).join(" ") }).to eq(levels)
+      end
+    end
+
     it "emits FAQPage structured data matching the visible FAQ" do
       get "/articles/rsi-indicator"
 
