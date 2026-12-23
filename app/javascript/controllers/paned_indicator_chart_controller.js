@@ -16,6 +16,8 @@ export default class extends Controller {
   #datasets = null
 
   connect() {
+    // A dragged pane reconnects with its chart.
+    if (!this.#chart) this.element.hidden = true
     this.#zoomHandler = this.#handlePriceChartZoom.bind(this)
     this.#resetHandler = this.#handlePriceChartZoomReset.bind(this)
     this.#datasetsHandler = this.#handleDatasetsChanged.bind(this)

@@ -6,6 +6,7 @@ export default class extends Controller {
   static values = {
     data: Object,
     url: String,
+    loadingMessage: String,
     errorMessage: String,
     type: String,
     options: Object
@@ -15,6 +16,7 @@ export default class extends Controller {
   #dataRequest = null
 
   async connect() {
+    this.#showStatus(this.loadingMessageValue)
     const request = this.#dataRequest = new AbortController()
     const [chartJsLoaded, data] = await Promise.all([loadChartJs(), this.#loadData(request.signal)])
     if (request.signal.aborted || !this.element.isConnected) return
@@ -57,9 +59,14 @@ export default class extends Controller {
   }
 
   #showError() {
+    this.#showStatus(this.errorMessageValue, { failed: true })
+  }
+
+  #showStatus(message, { failed = false } = {}) {
     if (!this.hasStatusTarget) return
-    this.statusTarget.textContent = this.errorMessageValue
-    this.statusTarget.classList.add("is-error")
+    this.statusTarget.textContent = message
+    this.statusTarget.classList.toggle("is-error", failed)
+    this.statusTarget.hidden = false
   }
 
   async loadZoomPlugin() {

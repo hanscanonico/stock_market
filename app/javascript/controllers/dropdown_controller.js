@@ -6,6 +6,7 @@ export default class extends Controller {
   connect() {
     this.boundClose = this.close.bind(this)
     this.boundKeydown = this.keydown.bind(this)
+    this.close()
   }
 
   disconnect() {

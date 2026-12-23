@@ -72,9 +72,39 @@ RSpec.describe "Instrument price chart loading", :js do
   end
 
   context "with the chart request failing" do
-    it "replaces the loading status with an error message" do
+    def block_chart_requests
       page.driver.browser.execute_cdp("Network.enable")
       page.driver.browser.execute_cdp("Network.setBlockedURLs", urls: ["*/instruments/AAPL/chart"])
+    end
+
+    def leave_and_come_back
+      wait_for_turbo { within(".footer-nav") { click_link I18n.t("footer.support") } }
+      yield
+      wait_for_turbo { page.go_back }
+    end
+
+    it "shows the status again on each way back to the page", :aggregate_failures do
+      visit instrument_path(symbol: stock.symbol)
+      expect(page).to have_no_css(".chart-status", wait: 10)
+
+      leave_and_come_back { block_chart_requests }
+      expect(page).to have_css(".chart-status.is-error", text: I18n.t("shared.chart.load_failed"), wait: 10)
+
+      leave_and_come_back { page.execute_script("window.fetch = () => new Promise(() => {})") }
+      expect(page).to have_css(".chart-status:not(.is-error)", text: I18n.t("shared.chart.loading"))
+    end
+
+    it "hides an indicator's pane on the way back, as it has no chart to line up with", :aggregate_failures do
+      visit instrument_path(symbol: stock.symbol, rsi_periods: [14])
+      expect(page).to have_css(".rsi-pane:not([hidden]) canvas", wait: 10)
+
+      leave_and_come_back { block_chart_requests }
+      expect(page).to have_css(".chart-status.is-error", wait: 10)
+      expect(page).to have_no_css(".rsi-pane")
+    end
+
+    it "replaces the loading status with an error message" do
+      block_chart_requests
       visit instrument_path(symbol: stock.symbol)
 
       expect(page).to have_css(".chart-status.is-error", text: I18n.t("shared.chart.load_failed"), wait: 10)

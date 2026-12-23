@@ -46,6 +46,23 @@ RSpec.describe "Navbar Dropdown", :js do
     end
   end
 
+  # Turbo copies the page as the answer arrives, before its turbo:before-cache event.
+  describe "coming back to a page filtered with the menu open" do
+    it "shows the menu closed", :aggregate_failures do
+      visit instrument_path(create(:stock).symbol)
+      wait_for_turbo do
+        page.execute_script(<<~JS)
+          document.querySelector(".date-filter-form [type=submit]").click()
+          document.querySelector(".navbar-dropdown-trigger").click()
+        JS
+      end
+      wait_for_turbo { page.go_back }
+
+      expect(page).to have_css(".navbar-dropdown-menu[hidden]", visible: :hidden)
+      expect(page).to have_css(".navbar-dropdown-trigger[aria-expanded='false']")
+    end
+  end
+
   describe "coming back to a page left with the menu open" do
     # The address changes before the page does, so only the heading tells which page is there.
     it "shows the menu closed", :aggregate_failures do

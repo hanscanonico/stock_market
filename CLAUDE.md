@@ -223,6 +223,7 @@ Use Stimulus only for **client-side behavior** that doesn't need a server round-
 - Small DOM interactions: character counters, toggling classes, clipboard copy
 - Wiring Turbo components together (triggering a frame refresh on a timer or input event)
 - Use lifecycle callbacks (`connect`, `disconnect`, `targetConnected`) to initialize/teardown libs
+- On Back and Forward, Turbo shows a copy of the page as it was left and runs `connect()` on it. A controller that changes the page (text, `hidden`, `open`, a library's markup) sets it right in `connect()`, and keeps the choices the visitor made in its fields. A frame that advances the history copies the page before `turbo:before-cache`, so that event is too late. Cover it with `page.go_back` in the system spec
 
 **Stimulus controllers must stay small and focused** — one responsibility per controller.
 

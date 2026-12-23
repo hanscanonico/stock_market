@@ -8,6 +8,7 @@
      <% end %>
      <% if chart_url %>
      data-stock-chart-url-value="<%= chart_url %>"
+     data-stock-chart-loading-message-value="<%= t("shared.chart.loading") %>"
      data-stock-chart-error-message-value="<%= t("shared.chart.load_failed") %>"
      <% else %>
      data-stock-chart-data-value="<%= local_assigns[:chart_data].to_json %>"
