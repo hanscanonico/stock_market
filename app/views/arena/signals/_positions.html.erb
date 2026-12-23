@@ -11,7 +11,7 @@
       <tr class="arena-benchmark-row">
         <th scope="row"><%= t("arena.signals.positions.held") %></th>
         <% page.symbols.each do |symbol| %>
-          <td class="font-mono text-right nowrap"><%= arena_signals_held_on(page, symbol) %></td>
+          <td class="font-mono text-right nowrap"><%= t("arena.signals.positions.share", held: page.held_on(symbol), total: page.total_on(symbol)) %></td>
         <% end %>
       </tr>
       <% page.templates.each do |template| %>

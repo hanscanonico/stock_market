@@ -4,14 +4,16 @@ en:
       headline: "Trading signals today: which strategies are invested?"
       date: "%b %-d, %Y"
       tally:
-        one: "With prices up to %{date}, %{count} of the %{total} tests is invested. The others are in cash."
-        other: "With prices up to %{date}, %{count} of the %{total} tests are invested. The others are in cash."
-      week: "In the last %{days} days, %{bought} bought and %{sold} sold."
+        none: "With prices up to %{date}, all %{total} tests are in cash."
+        all: "With prices up to %{date}, all %{total} tests are invested."
+        some:
+          one: "With prices up to %{date}, %{count} of the %{total} tests is invested. The others are in cash."
+          other: "With prices up to %{date}, %{count} of the %{total} tests are invested. The others are in cash."
+      week: "Tests that bought in the last %{days} days: %{bought}. Tests that sold: %{sold}."
       scope: "%{strategies} well-known strategies on %{assets} assets, each tested on one asset at a time with fake money. Updated once a day."
       not_advice: "These are tests, not advice to buy or sell."
       changes:
         heading: "Latest signals"
-        table: "Latest trades"
         day: "Date"
         trade: "Trade"
         bought: "Bought %{asset}"
@@ -23,14 +25,18 @@ en:
         cash: "In cash"
         since: "since %{date}"
         untraded: "no trade yet"
+        share: "%{held} of %{total}"
+        label: "%{state}: %{test}"
       worth:
         heading: "What are these signals worth?"
         record: "Over their whole test, %{won} of the %{total} made more than simply holding the asset, and %{calmer} had a smaller worst drop."
         late: "A strategy that follows the trend buys after the price has risen and sells after it has fallen. Its signals come late by design."
       method:
         trades: "Each test checks its rules at every close and trades at that close, with trading costs."
-        last: "A strategy that traded several times in the last days counts once, with its last trade."
-      offer: "Open a strategy to get an email when one of its rules is met. Or write your own rules and test them on past prices."
+        last: "A strategy that traded several times in the last %{days} days counts once, with its last trade."
+      offer:
+        heading: "Follow a strategy by email"
+        body: "Open a strategy to get an email when one of its rules is met. Or write your own rules and test them on past prices."
       seo_title: "Trading Signals Today: %{count} Strategies on SPY, QQQ, Gold and Bitcoin"
       llms_txt:
         title: "Trading signals today: which strategies are invested?"

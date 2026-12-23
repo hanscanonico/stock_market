@@ -1,5 +1,5 @@
 <%# locals: (changes:) %>
-<div class="assets-table-container mb-6" role="region" tabindex="0" aria-label="<%= t("arena.signals.changes.table") %>">
+<div class="assets-table-container mb-6" role="region" tabindex="0" aria-label="<%= t("arena.signals.changes.heading") %>">
   <table class="assets-table">
     <thead>
       <tr>
@@ -12,8 +12,11 @@
       <% changes.each do |position| %>
         <tr>
           <td class="nowrap"><%= l(position.since, format: t("arena.signals.date")) %></td>
-          <td><%= t("arena.signals.changes.#{position.held ? 'bought' : 'sold'}", asset: arena_asset_label(position.example_symbol)) %></td>
-          <td><%= link_to position.example.template.name, arena_example_path(**position.example.path_params) %></td>
+          <td><%= t("arena.signals.changes.#{position.trade}", asset: arena_asset_label(position.example_symbol)) %></td>
+          <td>
+            <%= link_to position.example.template.name, arena_example_path(**position.example.path_params),
+                        aria: { label: position.example.name } %>
+          </td>
         </tr>
       <% end %>
     </tbody>

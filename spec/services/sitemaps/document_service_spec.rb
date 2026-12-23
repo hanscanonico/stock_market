@@ -262,6 +262,7 @@ RSpec.describe Sitemaps::DocumentService do
       end
 
       it "dates the strategies' positions by the newest price of the tests" do
+        travel_to Time.utc(2026, 10, 31, 12)
         %w[golden_cross breakout].each do |key|
           create(:arena_backtest, :example, example_key: key, example_symbol: "SPY", data_through: Date.new(2026, 10, 30))
         end

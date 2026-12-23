@@ -8,19 +8,20 @@ module Arena
     Position = Data.define(:result, :stance) do
       delegate :held, :since, to: :stance
       delegate :example, :example_symbol, to: :result
+
+      def state = held ? "invested" : "cash"
+      def trade = held ? "bought" : "sold"
     end
 
-    # Nil until several tests are up to date.
+    # Nil until several tests are up to date, and once their prices are too old to call today's.
     def self.build(singles = SingleAssetResults.build)
       page = new(singles)
-      page if page.positions.many?
+      page if page.positions.many? && page.data_through > RECENT_DAYS.days.ago.to_date
     end
 
     def initialize(singles)
       @singles = singles
     end
-
-    delegate :symbols, :templates, :data_through, :counts, to: :@singles
 
     # Without the tests that a failed renewal left behind.
     def positions
@@ -30,9 +31,15 @@ module Arena
       end
     end
 
+    def symbols = @singles.symbols & positions.map(&:example_symbol)
+    def templates = @singles.templates.select { |template| symbols.any? { |symbol| position(template, symbol) } }
     def position(template, symbol) = by_key[[template.key, symbol]]
-    def held(among = positions) = among.count(&:held)
-    def positions_on(symbol) = positions.select { |position| position.example_symbol == symbol }
+    def data_through = positions.map { |position| position.result.data_through }.max
+
+    def total = positions.size
+    def held = positions.count(&:held)
+    def held_on(symbol) = on(symbol).count(&:held)
+    def total_on(symbol) = on(symbol).size
 
     # The positions taken or left in the last days, newest first.
     def changes
@@ -40,8 +47,16 @@ module Arena
                             .sort_by.with_index { |position, index| [-position.since.jd, index] }
     end
 
+    def bought = changes.count(&:held)
+    def sold = changes.size - bought
+
+    # Over their whole test, not these days.
+    def won = positions.count { |position| position.result.beat_holding? }
+    def calmer = positions.count { |position| position.result.fell_less? }
+
     private
 
+    def on(symbol) = positions.select { |position| position.example_symbol == symbol }
     def by_key = @by_key ||= positions.index_by { |position| position.result.values_at(:example_key, :example_symbol) }
   end
 end

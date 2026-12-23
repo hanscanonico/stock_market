@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Arena signals" do
+  include ActiveSupport::Testing::TimeHelpers
+
   def store(key, symbol, sides = {}, **fields)
     create(:arena_backtest, :example, example_key: key, example_symbol: symbol, sides: sides, **fields)
   end
@@ -12,6 +14,8 @@ RSpec.describe "Arena signals" do
   def rows(label)
     response.parsed_body.css("[aria-label='#{label}'] tbody tr").map { |row| row.css("th, td").map { |cell| cell.text.squish } }
   end
+
+  before { travel_to Time.utc(2025, 5, 1, 12) }
 
   context "with several tests" do
     before do
@@ -27,7 +31,7 @@ RSpec.describe "Arena signals" do
       tally = "With prices up to Apr 30, 2025, 2 of the 4 tests are invested. The others are in cash."
       expect(text(".arena-lead")).to eq(tally)
       expect(response.parsed_body.at_css("meta[name=description]")["content"])
-        .to eq("#{tally} In the last 7 days, 1 bought and 1 sold.")
+        .to eq("#{tally} Tests that bought in the last 7 days: 1. Tests that sold: 1.")
       expect(response.body).to include("3 well-known strategies on 2 assets", "not advice to buy or sell")
       expect(response.body).not_to include('content="noindex')
     end
@@ -35,8 +39,8 @@ RSpec.describe "Arena signals" do
     it "lists the last week's trades, newest first, each strategy once" do
       get arena_signals_path
 
-      expect(rows("Latest trades")).to eq([["Apr 30, 2025", "Bought Nasdaq-100 (QQQ)", "Breakout"],
-                                           ["Apr 24, 2025", "Sold S&P 500 (SPY)", "Breakout"]])
+      expect(rows("Latest signals")).to eq([["Apr 30, 2025", "Bought Nasdaq-100 (QQQ)", "Breakout"],
+                                            ["Apr 24, 2025", "Sold S&P 500 (SPY)", "Breakout"]])
     end
 
     it "shows what each strategy holds, with the day it bought or sold" do
@@ -49,11 +53,15 @@ RSpec.describe "Arena signals" do
                             ["RSI 30 to 70", "—", "In cash no trade yet"])
     end
 
-    it "leaves out a test that a failed renewal left behind" do
-      store("golden_cross", "QQQ", { "2025-04-01" => "buy" }, data_through: Date.new(2025, 4, 29))
+    it "leaves a test that a failed renewal left behind out of every count", :aggregate_failures do
+      behind = { data_through: Date.new(2025, 4, 29) }
+      store("golden_cross", "QQQ", { "2025-04-01" => "buy" }, **behind)
+      store("macd_crossover", "QQQ", { "2025-04-01" => "buy" }, **behind)
       get arena_signals_path
 
+      expect(rows("What each strategy holds").map(&:first)).not_to include("MACD crossover")
       expect(rows("What each strategy holds")).to include(["Golden cross", "Invested since Apr 1, 2025", "—"])
+      expect(response.body).to include("2 of the 4 tests are invested", "3 well-known strategies on 2 assets", "4 of the 4 made more")
     end
 
     it "speaks French", :aggregate_failures do
@@ -61,7 +69,7 @@ RSpec.describe "Arena signals" do
 
       expect(text(".arena-lead")).to eq("Avec les prix arrêtés au 30 avril 2025, 2 tests sur 4 sont investis. " \
                                         "Les autres sont en liquidités.")
-      expect(rows("Dernières transactions").first).to eq(["30 avr. 2025", "Achat : Nasdaq-100 (QQQ)", "Cassure"])
+      expect(rows("Derniers signaux").first).to eq(["30 avr. 2025", "Achat : Nasdaq-100 (QQQ)", "Cassure"])
     end
 
     it "is linked from the tested strategies, each test and each asset", :aggregate_failures do
@@ -77,8 +85,8 @@ RSpec.describe "Arena signals" do
     store("breakout", "SPY", { "2025-04-23" => "sell" })
     get arena_signals_path
 
-    expect(response.body).to include("In the last 7 days, 0 bought and 0 sold.")
-    expect(rows("Latest trades")).to be_empty
+    expect(response.body).to include("Tests that bought in the last 7 days: 0. Tests that sold: 0.")
+    expect(response.parsed_body.css("table").size).to eq(1)
   end
 
   it "sends visitors to the tested strategies until there are several tests, without a link back", :aggregate_failures do
