@@ -65,6 +65,22 @@ RSpec.describe "Sorting the instrument list by daily change" do
       expect(symbols).to eq(%w[BTC-USD LATE-USD])
     end
 
+    it "sorts rates on the points they show", :aggregate_failures do
+      { "SHORT" => [1, 1.03], "LONG" => [4, 4.05], "FALLING" => [2, 1.99] }.each do |symbol, closes|
+        rate = create(:interest_rate, symbol: symbol)
+        [Date.new(2026, 12, 18), Date.new(2026, 12, 21)].zip(closes) do |date, close|
+          create(:stock_value, asset: rate, date: date, close: close, low: 0)
+        end
+      end
+      visit "/instruments?category=interest_rate&sort=rises"
+      expect(all(".asset-table-change").map { |cell| cell.text.squish }).to eq(["▲ +0.05 pt", "▲ +0.03 pt", "▼ -0.01 pt"])
+
+      visit "/instruments?sort=rises"
+      expect(symbols).to eq(%w[FUND CCC AAA LONG SHORT FALLING BBB])
+      visit "/instruments?sort=falls"
+      expect(symbols).to eq(%w[BBB FALLING SHORT LONG AAA CCC FUND])
+    end
+
     it "keeps the order on the ways out of a search", :aggregate_failures do
       ["Clear", "Show all assets"].each do |way_out|
         visit "/instruments?category=stock&sort=rises&search=AAA"
