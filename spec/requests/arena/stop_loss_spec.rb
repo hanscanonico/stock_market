@@ -64,7 +64,7 @@ RSpec.describe "Arena stop-loss tests" do
 
   it "answers in French, and is linked from the tests" do
     get "/fr/alpha-arena/stop-loss"
-    expect(response.parsed_body.at_css("h1").text).to eq("Le stop-loss est-il efficace ?")
+    expect(response.parsed_body.at_css("h1").text).to eq("Le stop-loss est-il efficace\u00a0?")
 
     get "/fr/alpha-arena/examples"
     expect(response.parsed_body.css("a[href='/fr/alpha-arena/stop-loss']")).to be_present

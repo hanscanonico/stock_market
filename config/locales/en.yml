@@ -1079,6 +1079,7 @@ en:
         skipped:
           one: "%{number} trade was skipped for a missing or implausible price."
           other: "%{number} trades were skipped for a missing or implausible price."
+      late_starts_alike: "Started up to %{days} days later, the same rules ended with %{amount} every time."
       late_starts: "Started up to %{days} days later, the same rules ended between %{low} and %{high}. The wider that range, the more the result owes to luck."
       even_split:
         beaten: "It also beat an equal split across every asset on its list, renewed each year, which gave %{value}. That matters: the list holds only assets that survived to today, and both had that advantage."

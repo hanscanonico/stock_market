@@ -13,7 +13,7 @@
 <% end %>
 <% if (late = page.late_starts) %>
   <p class="arena-verdict-check">
-    <%= t("arena.backtests.late_starts", days: late[:days], low: arena_money(late[:low]), high: arena_money(late[:high])) %>
+    <%= arena_late_starts(late) %>
   </p>
 <% end %>
 
