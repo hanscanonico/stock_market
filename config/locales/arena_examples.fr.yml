@@ -44,12 +44,20 @@ fr:
       assets:
         spy: { label: "S&P 500 (SPY)", in_text: "le S&P 500 (SPY)" }
         qqq: { label: "Nasdaq-100 (QQQ)", in_text: "le Nasdaq-100 (QQQ)" }
+        iwm: { label: "Russell 2000 (IWM)", in_text: "le Russell 2000 (IWM)" }
         gld: { label: "Or (GLD)", in_text: "l'or (GLD)" }
+        slv: { label: "Argent métal (SLV)", in_text: "l'argent métal (SLV)" }
         tlt: { label: "Obligations d'État US (TLT)", in_text: "les obligations d'État américaines (TLT)" }
         btc-usd: { label: "Bitcoin", in_text: "le Bitcoin" }
         aapl: { label: "Apple", in_text: "Apple" }
         msft: { label: "Microsoft", in_text: "Microsoft" }
         nvda: { label: "Nvidia", in_text: "Nvidia" }
+        amzn: { label: "Amazon", in_text: "Amazon" }
+        googl: { label: "Alphabet (Google)", in_text: "Alphabet (Google)" }
+        meta: { label: "Meta", in_text: "Meta" }
+        tsla: { label: "Tesla", in_text: "Tesla" }
+        amd: { label: "AMD", in_text: "AMD" }
+        intc: { label: "Intel", in_text: "Intel" }
       offer:
         heading: "D'autres règles feraient-elles mieux ?"
         body: "Partez de cette stratégie, changez ses règles, sa liste ou ses dates, et lancez-la sur les mêmes prix."

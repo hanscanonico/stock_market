@@ -13,12 +13,12 @@
     <%= render "shared/share_button" %>
   </header>
 
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.signals.positions.heading") %></h2>
+  <%= render "positions", page: @page %>
+
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.signals.changes.heading") %></h2>
   <p class="mb-3"><%= arena_signals_week(@page) %></p>
   <%= render "changes", changes: @page.changes if @page.changes.any? %>
-
-  <h2 class="text-lg font-semibold mb-3"><%= t("arena.signals.positions.heading") %></h2>
-  <%= render "positions", page: @page %>
 
   <div class="arena-notes mb-6">
     <h2 class="text-lg font-semibold mb-3"><%= t("arena.signals.worth.heading") %></h2>

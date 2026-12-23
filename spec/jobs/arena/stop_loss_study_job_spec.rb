@@ -30,7 +30,7 @@ RSpec.describe Arena::StopLossStudyJob do
     create(:arena_stop_loss_result, :with_limits, created_at: 1.day.ago)
 
     described_class.perform_now("golden_cross", "SPY")
-    described_class.perform_now("golden_cross", "TSLA")
+    described_class.perform_now("golden_cross", "KO")
 
     expect(Arena::StopLossStudyService).not_to have_received(:call)
   end

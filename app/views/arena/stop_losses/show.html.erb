@@ -28,17 +28,17 @@
     <table class="assets-table arena-singles">
       <thead>
         <tr>
-          <th scope="col"><%= t("arena.examples.table.strategy") %></th>
-          <% @page.symbols.each do |symbol| %>
-            <th scope="col" class="text-right"><%= t("arena.examples.assets.#{symbol.downcase}.label") %></th>
+          <th scope="col"><%= t("arena.examples.single.asset") %></th>
+          <% @page.templates.each do |template| %>
+            <th scope="col" class="text-right"><%= link_to template.name, arena_example_path(template.slug) %></th>
           <% end %>
         </tr>
       </thead>
       <tbody>
-        <% @page.templates.each do |template| %>
+        <% @page.symbols.each do |symbol| %>
           <tr>
-            <th scope="row"><%= link_to template.name, arena_example_path(template.slug) %></th>
-            <% @page.symbols.each do |symbol| %>
+            <th scope="row"><%= arena_asset_label(symbol) %></th>
+            <% @page.templates.each do |template| %>
               <% pair = @page.pair(template.key, symbol) %>
               <td class="font-mono text-right">
                 <% if pair&.changed? %>

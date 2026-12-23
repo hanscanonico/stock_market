@@ -17,9 +17,11 @@ module ArenaSignalsHelper
             aria: { label: t("arena.signals.positions.label", state: state, test: position.example.name) }
   end
 
-  def arena_signal_since(position)
+  # The year only when it isn't the one of the prices.
+  def arena_signal_since(position, data_through)
     return t("arena.signals.positions.untraded") unless position.since
 
-    t("arena.signals.positions.since", date: l(position.since, format: t("arena.signals.date")))
+    format = position.since.year == data_through.year ? "day" : "date"
+    t("arena.signals.positions.since", date: l(position.since, format: t(format, scope: "arena.signals")))
   end
 end

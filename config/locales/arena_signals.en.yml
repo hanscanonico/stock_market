@@ -3,6 +3,7 @@ en:
     signals:
       headline: "Trading signals today: which strategies are invested?"
       date: "%b %-d, %Y"
+      day: "%b %-d"
       tally:
         none: "With prices up to %{date}, all %{total} tests are in cash."
         all: "With prices up to %{date}, all %{total} tests are invested."
@@ -40,4 +41,4 @@ en:
       seo_title: "Trading Signals Today: %{count} Strategies on SPY, QQQ, Gold and Bitcoin"
       llms_txt:
         title: "Trading signals today: which strategies are invested?"
-        description: "What well-known trading strategies hold now on the S&P 500, the Nasdaq-100, gold, US Treasuries, Bitcoin, Apple, Microsoft and Nvidia, since when, and their trades of the last days. Updated once a day."
+        description: "What well-known trading strategies hold now on the S&P 500, the Nasdaq-100, gold, US Treasuries, Bitcoin and large US stocks such as Apple, Nvidia and Tesla, since when, and their trades of the last days. Updated once a day."

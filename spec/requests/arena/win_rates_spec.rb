@@ -41,8 +41,8 @@ RSpec.describe "Arena win rates" do
       expect(response.body).to include("the median final amount was 107% of what holding the asset left")
       expect(rows("Win rates on the S&P 500").map { |cells| cells.values_at(1, 5) })
         .to eq([["—", "$105,000"], ["90%", "$52,500"], ["30%", "$112,000"]])
-      expect(rows("The win rate of every test")).to eq([["Golden cross", "3 of 4", "—"], ["RSI 30 to 70", "90%", "80%"],
-                                                        ["200-day average", "30%", "50%"]])
+      expect(rows("The win rate of every test")).to eq([["S&P 500 (SPY)", "3 of 4", "90%", "30%"],
+                                                        ["Nasdaq-100 (QQQ)", "—", "80%", "50%"]])
     end
 
     it "marks the tests that beat holding, in words too" do

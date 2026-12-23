@@ -28,8 +28,8 @@ fr:
         count: "%{count} sur %{total}"
       why:
         heading: "Ce qu'il faut en retenir"
-        periods: "La durée d'une moyenne est surtout une habitude. Quand nous avons fait ces tests, en décembre 2026, changer le nombre de jours d'une moyenne mobile ou des bandes de Bollinger a laissé plus d'argent 157 fois et moins 150 fois. Pour la moyenne à 200 jours, celle que tout le monde regarde, c'était 62 fois plus et 53 fois moins."
-        levels: "Les seuils du RSI ont eu un effet plus net. Dans les mêmes tests, vendre à un seuil plus haut a laissé plus d'argent 28 fois sur 32, et acheter à un seuil plus haut, donc après une baisse plus légère, 30 fois sur 48. Dans les deux cas, la stratégie reste investie plus longtemps, et la plupart de ces actifs ont monté sur la période. Cela en dit plus sur les actifs que sur le RSI."
+        periods: "La durée d'une moyenne est surtout une habitude. Quand nous avons fait ces tests, en décembre 2026, changer le nombre de jours d'une moyenne mobile ou des bandes de Bollinger a laissé plus d'argent 332 fois et moins 289 fois. Pour la moyenne à 200 jours, celle que tout le monde regarde, c'était 130 fois plus et 107 fois moins."
+        levels: "Les seuils du RSI ont eu un effet plus net. Dans les mêmes tests, vendre à un seuil plus haut a laissé plus d'argent 53 fois sur 64, et acheter à un seuil plus haut, donc après une baisse plus légère, 67 fois sur 96. Dans les deux cas, la stratégie reste investie plus longtemps, et la plupart de ces actifs ont monté sur la période. Cela en dit plus sur les actifs que sur le RSI."
         past: "Le meilleur nombre n'est connu qu'à la fin. En essayer beaucoup jusqu'à ce que l'un d'eux paraisse bon s'appelle le surajustement : il colle au passé, et rien ne dit qu'il collera à l'avenir."
         robust: "Cherchez donc une stratégie dont le résultat tient quand ses nombres bougent un peu. Si 14 jours fonctionnent et 15 non, le bon résultat était sans doute dû à la chance."
       method:

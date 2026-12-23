@@ -28,8 +28,8 @@ en:
         count: "%{count} of %{total}"
       why:
         heading: "What to take from it"
-        periods: "The length of an average is mostly a habit. When we ran these tests in December 2026, changing the days of a moving average or of Bollinger Bands left more money 157 times and less 150 times. For the 200-day average, the one everybody watches, it was 62 times more and 53 times less."
-        levels: "The levels of the RSI made a clearer difference. In the same tests, selling at a higher level left more money 28 times out of 32, and buying at a higher level, so after a smaller fall, 30 times out of 48. Both keep the strategy invested for longer, and most of these assets rose over the period. That says more about the assets than about the RSI."
+        periods: "The length of an average is mostly a habit. When we ran these tests in December 2026, changing the days of a moving average or of Bollinger Bands left more money 332 times and less 289 times. For the 200-day average, the one everybody watches, it was 130 times more and 107 times less."
+        levels: "The levels of the RSI made a clearer difference. In the same tests, selling at a higher level left more money 53 times out of 64, and buying at a higher level, so after a smaller fall, 67 times out of 96. Both keep the strategy invested for longer, and most of these assets rose over the period. That says more about the assets than about the RSI."
         past: "The number that did best was only known at the end. Trying many until one looks good is called overfitting: it fits the past, and nothing says it will fit the future."
         robust: "So look for a strategy whose result holds up when its numbers move a little. If 14 days work and 15 don't, the good result was probably luck."
       method:

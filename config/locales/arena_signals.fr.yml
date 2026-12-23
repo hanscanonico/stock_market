@@ -3,6 +3,7 @@ fr:
     signals:
       headline: "Signaux de trading du jour\_: quelles stratégies sont investies\_?"
       date: "%-d %b %Y"
+      day: "%-d %b"
       tally:
         none: "Avec les prix arrêtés au %{date}, les %{total} tests sont en liquidités."
         all: "Avec les prix arrêtés au %{date}, les %{total} tests sont investis."
@@ -40,4 +41,4 @@ fr:
       seo_title: "Signaux de trading du jour\_: %{count} stratégies sur le S&P 500, l'or et le Bitcoin"
       llms_txt:
         title: "Signaux de trading du jour\_: quelles stratégies sont investies\_?"
-        description: "Ce que des stratégies de trading connues détiennent en ce moment sur le S&P 500, le Nasdaq-100, l'or, les obligations d'État américaines, le Bitcoin, Apple, Microsoft et Nvidia, depuis quand, et leurs transactions des derniers jours. Mis à jour une fois par jour."
+        description: "Ce que des stratégies de trading connues détiennent en ce moment sur le S&P 500, le Nasdaq-100, l'or, les obligations d'État américaines, le Bitcoin et de grandes actions américaines comme Apple, Nvidia et Tesla, depuis quand, et leurs transactions des derniers jours. Mis à jour une fois par jour."

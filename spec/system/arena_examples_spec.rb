@@ -51,7 +51,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
     click_link "Do stop-losses work?", exact: false
 
     expect(page).to have_css("h1", text: "Do stop-losses work?")
-    expect(page).to have_css("tbody tr", text: /Golden cross\s+\$150,000\s+vs \$200,000/)
+    expect(page).to have_css("tbody tr", text: /S&P 500 \(SPY\)\s+\$150,000\s+vs \$200,000/)
 
     click_link "Test a stop-loss"
     expect(page).to have_field("Sell once it has lost (%)", with: "10")
@@ -84,8 +84,9 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_text("Only 1 of 2 beat simply holding.")
     expect(page).to have_text("Of 3 tests on a single asset, 2 beat simply holding it and 2 had a smaller worst drop. " \
                               "At the last close, 1 of them held its asset.")
-    expect(all(".arena-singles tr").map(&:text)).to match([/Strategy S&P 500 \(SPY\) Bitcoin/i, /holding \$105,000 \$105,000/,
-                                                           /cross \$112,000\s+holding now\s+\$90,000/, /Breakout \$112,000 —/])
+    expect(all(".arena-singles tr").map(&:text)).to match([/Asset Simply holding Golden cross Breakout/i,
+                                                           /\(SPY\) \$105,000 \$112,000\s+holding now\s+\$112,000/,
+                                                           /Bitcoin \$105,000 \$90,000\s+—/])
     expect(all(".arena-beat-holding").map(&:text)).to eq(["$112,000", "$112,000"])
     expect(find("a.arena-beat-holding", match: :first)["aria-label"])
       .to eq("Golden cross on the S&P 500 (SPY): $112,000, more than holding")
@@ -104,7 +105,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_link("See the full result", href: "/alpha-arena/examples/golden-cross/btc-usd")
   end
 
-  it "leads from an asset's column to its strategies compared, drawn on a chart", :aggregate_failures, :js do
+  it "leads from an asset's line to its strategies compared, drawn on a chart", :aggregate_failures, :js do
     create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "SPY")
     create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY", total_return_pct: 2, final_value: 102_000,
                                       max_drawdown_pct: -9)

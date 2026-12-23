@@ -42,14 +42,14 @@ RSpec.describe "Arena stop-loss tests" do
   it "shows each test with and without the 10% one, and a gap where none is stored" do
     get arena_stop_loss_path
 
-    expect(table_rows(1)).to eq([["Golden cross", "$160,000 vs $200,000", "$130,000 vs $100,000"],
-                                 ["Breakout", "$60,000 vs $100,000", "—"]])
+    expect(table_rows(1)).to eq([["S&P 500 (SPY)", "$160,000 vs $200,000", "$60,000 vs $100,000"],
+                                 ["Apple", "$130,000 vs $100,000", "—"]])
     expect(response.parsed_body.css("table td .text-success").map(&:text)).to eq(["$130,000"])
     expect(response.parsed_body.css("table td .text-error").map(&:text)).to eq(["$160,000", "$60,000"])
   end
 
   it "leaves out tests of a removed strategy or asset, and those too old to compare", :aggregate_failures do
-    store("golden_cross", "TSLA", without: 100_000, with: [1, 1, 1])
+    store("golden_cross", "KO", without: 100_000, with: [1, 1, 1])
     get arena_stop_loss_path
     expect(response.body).to include("In 3 backtests")
 

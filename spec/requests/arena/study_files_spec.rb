@@ -33,7 +33,7 @@ RSpec.describe "The files of the Arena's studies" do
 
   it "gives each number tested, and leaves out a removed asset", :aggregate_failures do
     create(:arena_setting_result, :with_moves, moved: [100_000, 220_000, 190_000, 180_000])
-    create(:arena_setting_result, example_symbol: "TSLA")
+    create(:arena_setting_result, example_symbol: "KO")
 
     expect(lines("indicator-settings").map { |line| line.values_at("number", "usual_value", "tested_value", "change_pct", "final_amount") })
       .to eq([[nil, nil, nil, nil, "200000.0"], %w[period 200 160 -20 100000.0], %w[period 200 180 -10 220000.0],
