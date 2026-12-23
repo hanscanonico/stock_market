@@ -20,7 +20,7 @@ RSpec.describe Indicators::KeltnerChannelsCalculatorService do
         lows   = Array.new(30) { |i| 95 + (i % 5) }
         closes = Array.new(30) { |i| 100 + (i % 5) }
         values = build_values(highs, lows, closes)
-        result = described_class.call(asset_values: values, params: { ema_period: 5, atr_period: 3 })
+        result = described_class.call(asset_values: values, params: { ema_period: 5, atr_period: 3, multiplier: 2.0 })
 
         expect(result.values.map(&:size)).to all(eq(30))
       end
@@ -30,7 +30,7 @@ RSpec.describe Indicators::KeltnerChannelsCalculatorService do
         lows   = Array.new(30) { |i| 95 + (i % 5) }
         closes = Array.new(30) { |i| 100 + (i % 5) }
         values = build_values(highs, lows, closes)
-        result = described_class.call(asset_values: values, params: { ema_period: 20, atr_period: 10 })
+        result = described_class.call(asset_values: values, params: { ema_period: 20, atr_period: 10, multiplier: 2.0 })
 
         expect(result[:middle].first(19)).to all(be_nil)
       end

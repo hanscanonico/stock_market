@@ -5,11 +5,11 @@ module Indicators
     include Callable
     include ExponentialSmoothing
 
-    def initialize(asset_values:, warmup_values: [], params: {})
+    def initialize(asset_values:, params:, warmup_values: [])
       @asset_values  = asset_values
       @warmup_values = warmup_values
-      @period        = params.fetch(:period, 10).to_i
-      @smooth        = params.fetch(:smooth, 10).to_i
+      @period        = params.fetch(:period)
+      @smooth        = params.fetch(:smooth)
     end
 
     def call

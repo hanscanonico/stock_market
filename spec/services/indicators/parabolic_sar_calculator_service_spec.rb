@@ -4,6 +4,8 @@ require "rails_helper"
 
 RSpec.describe Indicators::ParabolicSarCalculatorService do
   describe ".call" do
+    let(:params) { { step: 0.02, max: 0.2 } }
+
     def build_values(highs:, lows:)
       highs.zip(lows).map do |h, l|
         instance_double(Assets::Value, high: h.to_f, low: l.to_f)
@@ -12,14 +14,14 @@ RSpec.describe Indicators::ParabolicSarCalculatorService do
 
     context "with insufficient data" do
       it "returns all nils for empty input" do
-        result = described_class.call(asset_values: []).fetch(:value)
+        result = described_class.call(asset_values: [], params: params).fetch(:value)
 
         expect(result).to eq([])
       end
 
       it "returns a single value for a single bar" do
         values = build_values(highs: [105], lows: [95])
-        result = described_class.call(asset_values: values).fetch(:value)
+        result = described_class.call(asset_values: values, params: params).fetch(:value)
 
         expect(result.length).to eq(1)
       end
@@ -34,13 +36,13 @@ RSpec.describe Indicators::ParabolicSarCalculatorService do
       end
 
       it "returns the same length as input" do
-        result = described_class.call(asset_values: values).fetch(:value)
+        result = described_class.call(asset_values: values, params: params).fetch(:value)
 
         expect(result.length).to eq(30)
       end
 
       it "returns numeric values for all bars" do
-        result = described_class.call(asset_values: values).fetch(:value)
+        result = described_class.call(asset_values: values, params: params).fetch(:value)
 
         expect(result).to all(be_a(Numeric))
       end
@@ -51,7 +53,7 @@ RSpec.describe Indicators::ParabolicSarCalculatorService do
         highs = (1..20).map { |i| 100.0 + i }
         lows  = (1..20).map { |i| 95.0 + i }
         values = build_values(highs: highs, lows: lows)
-        result = described_class.call(asset_values: values).fetch(:value)
+        result = described_class.call(asset_values: values, params: params).fetch(:value)
 
         last_sar = result.last
         last_low = lows.last
@@ -64,7 +66,7 @@ RSpec.describe Indicators::ParabolicSarCalculatorService do
         highs = (1..20).map { |i| 200.0 - i }
         lows  = (1..20).map { |i| 195.0 - i }
         values = build_values(highs: highs, lows: lows)
-        result = described_class.call(asset_values: values).fetch(:value)
+        result = described_class.call(asset_values: values, params: params).fetch(:value)
 
         last_sar = result.last
         last_high = highs.last
@@ -75,7 +77,7 @@ RSpec.describe Indicators::ParabolicSarCalculatorService do
     context "with a trend that reverses down and then up" do
       let(:highs) { [102, 104, 106, 108, 110, 109, 103, 101, 102, 103, 100, 97, 99, 106, 108, 110, 111] }
       let(:lows)  { [98, 100, 102, 104, 106, 104, 97, 96, 97, 98, 94, 92, 95, 101, 104, 106, 107] }
-      let(:result) { described_class.call(asset_values: build_values(highs: highs, lows: lows)).fetch(:value) }
+      let(:result) { described_class.call(asset_values: build_values(highs: highs, lows: lows), params: params).fetch(:value) }
 
       it "starts the downtrend at the uptrend's highest high" do
         expect(result[6]).to eq(110.0)
@@ -100,14 +102,14 @@ RSpec.describe Indicators::ParabolicSarCalculatorService do
       it "starts the downtrend above that bar's high" do
         values = build_values(highs: [102, 104, 106, 108, 110, 112], lows: [98, 100, 102, 104, 106, 95])
 
-        expect(described_class.call(asset_values: values).fetch(:value).last).to eq(112.0)
+        expect(described_class.call(asset_values: values, params: params).fetch(:value).last).to eq(112.0)
       end
 
       it "starts the uptrend below that bar's low" do
         values = build_values(highs: [102, 104, 106, 108, 110, 109, 103, 101, 102, 103, 100, 97, 107],
                               lows: [98, 100, 102, 104, 106, 104, 97, 96, 97, 98, 94, 92, 90])
 
-        expect(described_class.call(asset_values: values).fetch(:value).last).to eq(90.0)
+        expect(described_class.call(asset_values: values, params: params).fetch(:value).last).to eq(90.0)
       end
     end
 
@@ -116,7 +118,7 @@ RSpec.describe Indicators::ParabolicSarCalculatorService do
         warmup = build_values(highs: Array.new(10, 105.0), lows: Array.new(10, 95.0))
         values = build_values(highs: Array.new(5, 106.0), lows: Array.new(5, 96.0))
 
-        result = described_class.call(asset_values: values, warmup_values: warmup).fetch(:value)
+        result = described_class.call(asset_values: values, warmup_values: warmup, params: params).fetch(:value)
 
         expect(result.length).to eq(5)
       end

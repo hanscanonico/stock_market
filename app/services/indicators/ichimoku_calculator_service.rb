@@ -4,16 +4,12 @@ module Indicators
   class IchimokuCalculatorService
     include Callable
 
-    DEFAULT_TENKAN  = 9
-    DEFAULT_KIJUN   = 26
-    DEFAULT_SENKOU_B = 52
-
-    def initialize(asset_values:, warmup_values: [], params: {})
+    def initialize(asset_values:, params:, warmup_values: [])
       @asset_values = asset_values
       @warmup_values = warmup_values
-      @tenkan   = params.fetch(:tenkan, DEFAULT_TENKAN).to_i
-      @kijun    = params.fetch(:kijun, DEFAULT_KIJUN).to_i
-      @senkou_b = params.fetch(:senkou_b, DEFAULT_SENKOU_B).to_i
+      @tenkan   = params.fetch(:tenkan)
+      @kijun    = params.fetch(:kijun)
+      @senkou_b = params.fetch(:senkou_b)
     end
 
     def call

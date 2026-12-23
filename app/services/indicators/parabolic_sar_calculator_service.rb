@@ -4,16 +4,13 @@ module Indicators
   class ParabolicSarCalculatorService
     include Callable
 
-    DEFAULT_STEP = 0.02
-    DEFAULT_MAX  = 0.2
-
     State = Struct.new(:bullish, :ep, :af, keyword_init: true)
 
-    def initialize(asset_values:, warmup_values: [], params: {})
+    def initialize(asset_values:, params:, warmup_values: [])
       @asset_values = asset_values
       @warmup_values = warmup_values
-      @step = params.fetch(:step, DEFAULT_STEP).to_f
-      @max  = params.fetch(:max, DEFAULT_MAX).to_f
+      @step = params.fetch(:step)
+      @max  = params.fetch(:max)
     end
 
     def call

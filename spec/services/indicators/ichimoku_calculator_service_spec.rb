@@ -4,6 +4,8 @@ require "rails_helper"
 
 RSpec.describe Indicators::IchimokuCalculatorService do
   describe ".call" do
+    let(:params) { { tenkan: 9, kijun: 26, senkou_b: 52 } }
+
     def build_values(highs:, lows:, closes: nil)
       closes ||= highs.zip(lows).map { |h, l| (h + l) / 2.0 }
       highs.zip(lows, closes).map do |h, l, c|
@@ -13,7 +15,7 @@ RSpec.describe Indicators::IchimokuCalculatorService do
 
     context "with empty input" do
       it "returns nil-filled hash matching the result shape" do
-        result = described_class.call(asset_values: [])
+        result = described_class.call(asset_values: [], params: params)
 
         expect(result.keys).to contain_exactly(:tenkan, :kijun, :senkou_a, :senkou_b, :chikou)
         expect(result[:tenkan]).to eq([])
@@ -29,7 +31,7 @@ RSpec.describe Indicators::IchimokuCalculatorService do
       end
 
       it "returns arrays of the correct length" do
-        result = described_class.call(asset_values: values)
+        result = described_class.call(asset_values: values, params: params)
 
         expect(result[:tenkan].length).to eq(n)
         expect(result[:kijun].length).to eq(n)
@@ -39,7 +41,7 @@ RSpec.describe Indicators::IchimokuCalculatorService do
       end
 
       it "returns nil for tenkan before tenkan_period bars" do
-        result = described_class.call(asset_values: values, params: { tenkan: 9, kijun: 26, senkou_b: 52 })
+        result = described_class.call(asset_values: values, params: params)
 
         expect(result[:tenkan].first(8)).to all(be_nil)
       end
@@ -64,7 +66,7 @@ RSpec.describe Indicators::IchimokuCalculatorService do
         warmup = build_values(highs: Array.new(52, 100.0), lows: Array.new(52, 95.0))
         values = build_values(highs: Array.new(n, 102.0), lows: Array.new(n, 97.0))
 
-        result = described_class.call(asset_values: values, warmup_values: warmup)
+        result = described_class.call(asset_values: values, warmup_values: warmup, params: params)
 
         expect(result[:tenkan].length).to eq(n)
         expect(result[:kijun].length).to eq(n)
