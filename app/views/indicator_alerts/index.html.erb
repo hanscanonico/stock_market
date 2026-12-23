@@ -1,27 +1,17 @@
-<% set_seo(title: user_signed_in? ? t("alerts.index.title") : t("seo.alerts.title"), description: t("seo.alerts.description"), canonical: indicator_alerts_url, noindex: user_signed_in?) %>
+<% set_seo(title: t("alerts.index.title"), description: t("seo.alerts.description"), canonical: indicator_alerts_url, noindex: true) %>
 
-<% if user_signed_in? %>
-  <div class="container mt-6">
-    <div class="flex flex-between items-center mb-4">
-      <h1 class="text-2xl font-semibold"><%= t("alerts.index.title") %></h1>
-      <%= link_to t("alerts.index.new_alert"), new_indicator_alert_path, class: "btn btn-primary btn-sm" %>
-    </div>
+<div class="container mt-6">
+  <div class="flex flex-between items-center mb-4">
+    <h1 class="text-2xl font-semibold"><%= t("alerts.index.title") %></h1>
+    <%= link_to t("alerts.index.new_alert"), new_indicator_alert_path, class: "btn btn-primary btn-sm" %>
+  </div>
 
-    <% if @indicator_alerts.empty? %>
-      <p class="text-muted"><%= t("alerts.index.empty") %></p>
-    <% else %>
-      <div id="indicator_alerts">
-        <%= render @indicator_alerts, current_values: @current_values %>
-      </div>
-      <%= render "shared/pager", pagy: @pagy, id: "alerts-nav" %>
-    <% end %>
-  </div>
-<% else %>
-  <div class="container mt-6">
-    <div class="mb-6">
-      <h1 class="text-2xl font-bold"><%= t("alerts.guest.heading") %></h1>
-      <p class="text-muted mt-2"><%= t("alerts.guest.intro") %></p>
+  <% if @indicator_alerts.empty? %>
+    <p class="text-muted"><%= t("alerts.index.empty") %></p>
+  <% else %>
+    <div id="indicator_alerts">
+      <%= render @indicator_alerts, current_values: @current_values %>
     </div>
-    <%= render "shared/gate_notice", type: :signup, message: t("gates.alerts_signup") %>
-  </div>
-<% end %>
+    <%= render "shared/pager", pagy: @pagy, id: "alerts-nav" %>
+  <% end %>
+</div>

@@ -23,7 +23,6 @@ fr:
       etf: "%{name} (%{symbol}) — cours de clôture, performance historique et données pour cet ETF."
     simulation_intro: "Simulez une stratégie d'investissement programmé (DCA) sur n'importe quel actif. Saisissez votre montant mensuel et la période souhaitée pour visualiser la croissance potentielle sur la base de données historiques réelles."
     alerts:
-      title: "Alertes sur Indicateurs"
       description: "Configurez des alertes automatiques sur des indicateurs techniques comme le RSI, le MACD et les moyennes mobiles."
     screener:
       title: "Screener d'actifs"
@@ -1373,9 +1372,6 @@ fr:
       deleted: "Screen sauvegardé supprimé."
 
   alerts:
-    guest:
-      heading: "Alertes sur Indicateurs"
-      intro: "Recevez des notifications par e-mail lorsque des indicateurs techniques atteignent vos conditions cibles. Configurez des alertes sur le RSI, le MACD, les moyennes mobiles, les Bandes de Bollinger et bien plus encore."
     index:
       title: "Mes alertes"
       description: "Gérez vos alertes d'indicateurs."

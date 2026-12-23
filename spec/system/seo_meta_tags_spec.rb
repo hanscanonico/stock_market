@@ -131,9 +131,10 @@ RSpec.describe "SEO Meta Tags" do
 
   describe "indicator alerts page" do
     it "renders the site name once in the title" do
+      login_as(create(:user), scope: :user)
       visit indicator_alerts_path
 
-      expect(page.title.scan("VantageLedger").size).to eq(1)
+      expect(page.title).to eq("My Alerts | VantageLedger")
     end
   end
 

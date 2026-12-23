@@ -4,12 +4,11 @@ class IndicatorAlertsController < ApplicationController
   MAX_RETURN_PATH = 1500 # as in Arena::BacktestsController
 
   before_action :authenticate_user!, except: %i[index new]
+  before_action :show_what_alerts_do, only: :index, unless: :user_signed_in?
   before_action :ask_to_sign_up, only: :new, unless: :user_signed_in?
   before_action :set_alert, only: %i[destroy toggle]
 
   def index
-    return unless user_signed_in?
-
     @pagy, @indicator_alerts = pagy(current_user.indicator_alerts.includes(:asset).order(created_at: :desc))
     @current_values = IndicatorAlerts::CurrentValues.build(alerts: @indicator_alerts)
     @alertable_configs = alertable_configs
@@ -60,6 +59,11 @@ class IndicatorAlertsController < ApplicationController
   end
 
   private
+
+  def show_what_alerts_do
+    store_location_for(:user, indicator_alerts_path) if session[stored_location_key_for(:user)].blank?
+    redirect_to stock_alerts_path
+  end
 
   # The alert a visitor was about to create is still filled in after signing up or in.
   def ask_to_sign_up
