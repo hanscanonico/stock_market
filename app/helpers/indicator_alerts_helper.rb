@@ -70,7 +70,8 @@ module IndicatorAlertsHelper
   def alert_registry_json(alertable_configs)
     registry = alertable_configs.to_h do |config|
       outputs = config.alert_outputs.map { |key, i18n_key| [t(i18n_key), key] }
-      [config.kind.to_s, { periods: config.selectable_periods, outputs: outputs }]
+      [config.kind.to_s, { periods: config.selectable_periods, outputs: outputs,
+                           default_period: config.default_period, max_period: config.workable_periods&.max }]
     end
     registry.to_json
   end

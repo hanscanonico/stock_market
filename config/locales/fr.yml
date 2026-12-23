@@ -1029,7 +1029,7 @@ fr:
         choose: "Choisir un indicateur"
         number: "Un nombre"
         buy: "Acheter quand"
-        buy_hint: "Toutes les règles doivent être vraies à la clôture du jour."
+        buy_hint: "Toutes les règles doivent être vraies à la clôture du jour. Le nombre à côté d'un indicateur est sa durée en jours, à partir de 2."
         another_buy: "Ajouter une règle d'achat"
         sell: "Vendre quand"
         sell_hint: "Une seule règle suffit. Sans règle de vente, ni objectif de gain, ni stop suiveur, la vente a lieu quand une règle d'achat cesse d'être vraie."
@@ -1636,6 +1636,10 @@ fr:
           attributes:
             indicator_kind:
               never_settles: "dépend de tout l'historique des cours et ne peut pas servir dans une stratégie"
+            period:
+              out_of_range: "doit être un nombre entier entre %{min} et %{max} pour cet indicateur"
+            compare_period:
+              out_of_range: "doit être un nombre entier entre %{min} et %{max} pour cet indicateur"
             base:
               price_needs_an_indicator: "comparez le prix à un indicateur, comme une moyenne mobile, car un seul nombre ne convient pas à tous les actifs"
         arena/rulebook:

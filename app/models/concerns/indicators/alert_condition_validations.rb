@@ -53,7 +53,7 @@ module Indicators
       config = IndicatorConfig::REGISTRY[indicator_kind&.to_sym]
       return unless config&.takes_period?
 
-      errors.add(:period, :invalid) unless config.selectable_periods.include?(period)
+      check_period(:period, config)
     end
 
     def compare_kind_is_alertable
@@ -79,7 +79,11 @@ module Indicators
       config = IndicatorConfig::REGISTRY[compare_kind.to_sym]
       return unless config&.takes_period?
 
-      errors.add(:compare_period, :invalid) unless config.selectable_periods.include?(compare_period)
+      check_period(:compare_period, config)
+    end
+
+    def check_period(attribute, config)
+      errors.add(attribute, :invalid) unless config.selectable_periods.include?(public_send(attribute))
     end
 
     def threshold_fits_column

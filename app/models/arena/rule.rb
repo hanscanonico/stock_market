@@ -52,7 +52,18 @@ module Arena
       number if number&.finite?
     end
 
+    # Alerts keep to the periods on offer.
+    def alertable? = ScreenerCriteria.new(to_config).valid?
+
     private
+
+    # Nothing is precomputed for the Arena, so its rules may use periods that the alerts and the screener don't offer.
+    def check_period(attribute, config)
+      periods = config.workable_periods
+      return if periods.cover?(public_send(attribute))
+
+      errors.add(attribute, :out_of_range, min: periods.min, max: periods.max)
+    end
 
     def threshold_is_finite
       return if threshold_before_type_cast.nil? || finite_threshold || errors.include?(:threshold)

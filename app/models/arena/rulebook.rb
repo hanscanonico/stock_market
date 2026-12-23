@@ -93,7 +93,7 @@ module Arena
     # The alerts that fire on every trade it makes: { buy: ..., sell: ... }. Empty with several buy rules, or an exit
     # that can hold along with the entry: it would then trade on days no condition starts to hold.
     def alerts
-      return {} unless buy.one? && sell.all? { |rule| starts_apart?(rule, buy.first) }
+      return {} unless buy.one? && rules.all?(&:alertable?) && sell.all? { |rule| starts_apart?(rule, buy.first) }
 
       { buy: buy.first.alert_when(starts: true), sell: exit_alert }.compact
     end

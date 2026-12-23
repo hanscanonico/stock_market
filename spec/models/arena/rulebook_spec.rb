@@ -130,6 +130,10 @@ RSpec.describe Arena::Rulebook do
       expect(described_class.build("buy" => [uptrend], "sell" => [overbought]).alerts).to be_empty
     end
 
+    it "has none for a period that alerts don't offer" do
+      expect(alerts_of("buy" => [oversold.merge("period" => 13)])).to be_empty
+    end
+
     it "leaves out what one condition can't tell", :aggregate_failures do
       expect(alerts_of("buy" => [oversold, overbought])).to be_empty
       expect(alerts_of("buy" => [oversold], "sell" => [overbought, recovered]).keys).to eq([:buy])
@@ -137,7 +141,18 @@ RSpec.describe Arena::Rulebook do
   end
 
   it "names the rule that is wrong" do
-    expect(errors_for("buy" => [oversold, oversold.merge("period" => "13")])).to eq(["Buy rule 2: Period is invalid."])
+    expect(errors_for("buy" => [oversold, oversold.merge("period" => "112")]))
+      .to eq(["Buy rule 2: Period must be a whole number between 2 and 111 for this indicator."])
+  end
+
+  it "takes any number of days on either side of a comparison, up to what each indicator needs to settle", :aggregate_failures do
+    cross = { "indicator_kind" => "ema", "period" => 9, "output" => "value", "comparator" => "crosses_above",
+              "compare_kind" => "ema", "compare_period" => 21, "compare_output" => "value" }
+
+    expect(errors_for("buy" => [cross], "sell" => [oversold.merge("period" => 2)])).to be_empty
+    expect(errors_for("buy" => [cross.merge("period" => 1, "compare_period" => 251)], "take_profit" => 10))
+      .to eq(["Buy rule 1: Period must be a whole number between 2 and 250 for this indicator and " \
+              "Comparison period must be a whole number between 2 and 250 for this indicator."])
   end
 
   it "joins what a rule lacks into one sentence, in English and in French", :aggregate_failures do

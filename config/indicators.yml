@@ -693,7 +693,8 @@ dpo:
     10: rgb(239, 68, 68)
     20: rgb(14, 165, 233)
     50: rgb(168, 85, 247)
-  warmup_extra: 26
+  warmup_periods: 0.5 # it looks half a period back
+  warmup_extra: 1
   paned: true
   pane:
     zeroLine: true
