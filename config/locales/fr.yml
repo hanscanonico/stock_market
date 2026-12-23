@@ -475,6 +475,11 @@ fr:
         quick_select: "Sélection rapide :"
         display_currency: "Afficher en :"
         native_currencies: "— (devises natives)"
+      no_chart:
+        other_period: "Nous n'avons aucun prix pour %{symbol} sur cette période. Nos prix vont du %{first} au %{last}, jours de cotation uniquement."
+        reversed: "La date de début est après la date de fin : il n'y a rien à tracer."
+        never_priced: "Nous n'avons pas encore de prix pour %{name}."
+        show_all: "Afficher tous les prix"
       delta_meta_session: "le %{date}"
       price_meta: "Clôture du %{date} · possiblement différée"
       year_range:

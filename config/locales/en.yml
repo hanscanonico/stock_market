@@ -436,6 +436,11 @@ en:
         quick_select: "Quick Select:"
         display_currency: "Display in:"
         native_currencies: "— (native currencies)"
+      no_chart:
+        other_period: "We have no price for %{symbol} in this period. Our prices run from %{first} to %{last}, on trading days only."
+        reversed: "The start date is after the end date, so there is nothing to draw."
+        never_priced: "We have no price for %{name} yet."
+        show_all: "Show all prices"
       delta_meta_session: "on %{date}"
       price_meta: "Daily close, %{date} · may be delayed"
       year_range:
