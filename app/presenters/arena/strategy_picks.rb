@@ -38,7 +38,7 @@ module Arena
     private
 
     def outcomes
-      StrategyOutcomesService.call(round_ids: Round.where(arena_agent_id: agents.map(&:id)).ids)
+      StrategyOutcomesService.call(rounds: Round.where(arena_agent_id: agents.map(&:id)))
     end
 
     def agent_of(strategy_key)
