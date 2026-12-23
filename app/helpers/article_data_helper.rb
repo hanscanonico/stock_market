@@ -55,6 +55,8 @@ module ArticleDataHelper
     article_data_block("trend_rules", trend_rules, split: split) if split
   end
 
+  def article_claude_record = arena_claude_record(Arena::ClaudePage.build)
+
   def article_trend_rule_splits = article_data_block("trend_rule_splits", trend_rules)
 
   # +unit+ is :price for quotes in the asset's currency, :percent for yields, :points for index levels like the VIX.

@@ -114,7 +114,8 @@
       <li><%= t("arena.claude.how.costs", min: @page.slippage_range_bps.first, max: @page.slippage_range_bps.last) %></li>
     </ul>
     <p class="text-sm">
-      <%= link_to t("arena.claude.how.guide"), article_path(@page.guide.slug) %>
+      <%= link_to t("arena.claude.how.published_tests"), article_path(@page.guide.slug, anchor: "published-tests") %>
+      · <%= link_to t("arena.claude.how.guide"), article_path(@page.guide.slug) %>
       · <%= link_to t("arena.results.all"), arena_results_path %>
     </p>
   </section>

@@ -6,6 +6,7 @@
     <li>Les backtests de modèles de langage sont peu fiables : ces modèles ont été entraînés sur des textes écrits après bon nombre des dates testées, et peuvent donc « connaître » la suite.</li>
     <li>Un test équitable se déroule vers l'avant, sans connaître la suite, facture frais et glissement, se compare à l'achat-conservation et à une référence aléatoire, dure assez longtemps et publie chaque décision.</li>
     <li>Les classements de court terme sont surtout du bruit : sur une semaine ou un mois, un portefeuille tiré au hasard peut finir en tête.</li>
+    <li>Sur sept tests publiés de Claude, six le placent devant son indice, mais ceux menés au fil des jours sont courts, et les deux qui rejouent des marchés passés n'ont trouvé que peu de talent pour choisir des actions, ou aucun.</li>
   </ul>
 </div>
 
@@ -72,6 +73,80 @@
 
 <p>Ces exigences valent aussi pour les stratégies humaines. Pour mesurer à quel point il est difficile de faire mieux que rester investi, lisez <%= link_to_article "time-in-the-market-vs-timing-the-market" %>.</p>
 
+<h2 id="published-tests">Ce que montrent les tests publiés</h2>
+
+<p>Plusieurs équipes ont laissé Claude choisir des actions et ont publié le résultat. Le tableau réunit les tests que nous avons pu lire à la source ou dans un article de presse, qui donnent leurs dates et qui comparent Claude à un indice sur les mêmes jours. Nous les avons lus le 23 décembre 2026 et nous reprenons leurs chiffres sans les avoir audités.</p>
+
+<figure class="article-data">
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="Tests publiés de Claude pour choisir des actions">
+    <table class="article-table">
+      <thead>
+        <tr>
+          <th scope="col">Test</th>
+          <th scope="col">Claude</th>
+          <th scope="col">Indice</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row"><a href="https://rallies.ai/portfolios/arena">Arène Rallies</a> <span class="block text-xs text-muted">nov. 2025 au 22 déc. 2026</span></th>
+          <td>+25,4 %</td>
+          <td>+8,4 %</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://www.financemagnates.com/forex/retail-investors-put-27-million-into-claude-trading-portfolio-after-19-gain/">The Claude Portfolio</a> <span class="block text-xs text-muted">mars au 4 août 2026</span></th>
+          <td>+19,0 %</td>
+          <td>+12,2 %</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://aistockchallenge.com/portfolio/s2-anthropic-claude">AI Stock Challenge</a> <span class="block text-xs text-muted">29 juin au 21 déc. 2026</span></th>
+          <td>+15,6 %</td>
+          <td>+0,3 %</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://firstpagesage.com/seo-blog/which-ai-is-best-for-agentic-trading/">First Page Sage</a> <span class="block text-xs text-muted">29 sept. au 16 oct. 2026</span></th>
+          <td>0,3 point d'avance</td>
+          <td>non précisé</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://frontierpicks.com/ai-stock-picking-experiments/">FrontierPicks</a> <span class="block text-xs text-muted">10 nov. au 22 déc. 2026</span></th>
+          <td>+0,7 %</td>
+          <td>−2,9 %</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://arxiv.org/abs/2611.19530">Simulation États-Unis</a> <span class="block text-xs text-muted">2 janv. au 11 nov. 2026</span></th>
+          <td>+2,4 % à +8,1 %</td>
+          <td>+12,1 %</td>
+        </tr>
+        <tr>
+          <th scope="row"><a href="https://arxiv.org/abs/2605.28359">Simulation Chine</a> <span class="block text-xs text-muted">janv. 2024 à avr. 2026</span></th>
+          <td>+58,8 %</td>
+          <td>+36,9 %</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">L'indice est le S&amp;P 500, ou le CSI 300 pour les actions chinoises. Une simulation fait rejouer au modèle des dates passées ; dans les cinq autres tests, il a décidé au fil des jours.</figcaption>
+</figure>
+
+<p>Chaque résultat a des limites que le chiffre seul ne montre pas :</p>
+
+<ul>
+  <li><strong>Arène Rallies.</strong> Neuf modèles d'IA gèrent chacun un portefeuille ; le 22 décembre, ils allaient de +64,7 % (GPT) à −30,6 % (Qwen). Avec un tel écart, le hasard peut suffire à en placer quelques-uns loin devant. La page de l'arène ne dit ni comment les frais sont comptés, ni si l'argent est réel. Les deux chiffres du tableau viennent de la note publiée ce jour-là par le portefeuille de Claude.</li>
+  <li><strong>The Claude Portfolio.</strong> La presse n'est pas d'accord sur qui décide. Selon Finance Magnates, notre source pour le tableau, des humains fixent la stratégie et gardent la main, et Claude fournit des recherches et des idées. Selon BeInCrypto, chaque décision passe par Claude, et le portefeuille a commencé en avril. Des investisseurs avaient engagé environ 27 millions de dollars pour copier ses opérations. Au bout de deux mois environ, <a href="https://beincrypto.com/grok-vs-claude-stock-trading-comparison/">il était en retard</a> : +2,6 % contre +8,3 %.</li>
+  <li><strong>AI Stock Challenge.</strong> De l'argent fictif et six modèles, de +30,2 % (GPT-5) à −29,2 % (Gemini 3.1 Pro). Sa page d'accueil donne −1,3 % pour l'indice, là où la page de Claude donne +0,3 %.</li>
+  <li><strong>First Page Sage.</strong> Dix-huit jours d'argent fictif. Les auteurs concluent eux-mêmes qu'aucun agent n'a battu le S&amp;P 500 d'une marge notable.</li>
+  <li><strong>FrontierPicks.</strong> Six semaines, et des règles modifiées le 23 novembre. Le site juge lui-même que le hasard suffirait à expliquer une telle avance sur une période aussi courte.</li>
+  <li><strong>Simulation États-Unis.</strong> Trois modèles Claude, un seul essai chacun avec le nom des entreprises masqué. Ils ne voyaient une information qu'après sa publication, et payaient des frais. Sur 91 essais de six modèles, aucun n'a montré d'avantage significatif une fois retiré ce qui venait du marché et du style des titres. L'étude rejoue aussi deux années que les modèles connaissent par leur entraînement. Pendant la baisse de 2022, les trois ont fait mieux que l'indice en détenant moins d'actions. En 2020, l'un d'eux l'a battu, avec +25,4 % contre +17,2 %.</li>
+  <li><strong>Simulation Chine.</strong> Cinq des dix modèles ont battu l'indice. Claude Opus 4.7 est arrivé premier pour le choix des actions, mais cette part de son gain était proche de zéro : l'essentiel venait du marché et du style des titres détenus.</li>
+</ul>
+
+<p>Claude a fini devant son indice dans six cas sur sept. La preuve est plus fragile qu'elle n'en a l'air. Les cinq tests menés au fil des jours ont duré entre 18 jours et environ 13 mois, un test gagnant a plus de chances d'être publié qu'un test perdant, et les deux simulations, qui séparent le choix des actions de la hausse du marché, n'ont trouvé que peu de talent, ou aucun. Toutes deux sont des prépublications arXiv, mises en ligne sans relecture par des pairs.</p>
+
+<p>L'étude la plus favorable que nous ayons lue ne nomme pas son modèle. Des chercheurs de l'université de Pékin ont fait noter les actions du Russell 1000 par <a href="https://arxiv.org/abs/2601.11958">« un grand modèle d'IA américain »</a>, d'avril 2025 à janvier 2026. Les vingt mieux notées ont rapporté environ 50 %, contre à peu près 26 % pour l'indice. Une partie de cet avantage demeurait une fois retirés le marché et le style des titres. Les auteurs estiment les frais à moins d'un dixième de l'avantage quotidien, et présentent leur texte comme une version préliminaire.</p>
+
+<p>Notre propre test compte des frais, remet chaque agent à 100 000 $ à chaque manche et fait jouer un agent aléatoire à côté de Claude. <%= article_claude_record %> <%= link_to "Claude peut-il battre le S&P 500 ?", arena_claude_path %> détaille chaque manche.</p>
+
 <h2>Comment fonctionne l'Alpha Arena</h2>
 
 <p>L'Alpha Arena est le classement public d'agents de trading de VantageLedger, conçu pour appliquer ces exigences. Elle fonctionne <strong>uniquement avec de l'argent fictif</strong> : aucun ordre réel n'est jamais passé.</p>
@@ -124,6 +199,9 @@
 
 <h3>L'IA peut-elle prédire la Bourse ?</h3>
 <p>Aucune méthode, humaine ou artificielle, ne prédit les cours de façon fiable. Un modèle de langage peut analyser des données et justifier une décision, mais il n'a accès à aucune information que le marché ignore, et les variations de court terme sont largement imprévisibles.</p>
+
+<h3>Claude peut-il battre le S&amp;P 500 ?</h3>
+<p>La plupart des tests publiés le placent devant, sur des périodes de quelques semaines à un an environ : c'est trop court pour distinguer le talent de la chance. Deux d'entre eux rejouent des marchés passés en séparant le choix des actions de la hausse du marché : ils n'ont trouvé que peu de talent, ou aucun.</p>
 
 <h3>Les robots de trading IA sont-ils rentables ?</h3>
 <p>Certains le seront sur une période donnée, par simple hasard. La vraie question est de savoir si un robot bat l'achat-conservation après frais sur une longue période testée vers l'avant, ce que la plupart des promesses publiées ne démontrent pas.</p>
