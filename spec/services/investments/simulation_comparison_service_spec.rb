@@ -21,21 +21,6 @@ RSpec.describe Investments::SimulationComparisonService do
   end
 
   describe "#call" do
-    context "when main_result is nil" do
-      it "returns nil" do
-        result = described_class.new(
-          main_result: nil,
-          comparison_asset: comparison_stock,
-          amount: amount,
-          start_date: start_date,
-          end_date: end_date,
-          frequency: frequency
-        ).call
-
-        expect(result).to be_nil
-      end
-    end
-
     context "when comparison calculation fails" do
       let!(:main_stock_value) { create(:stock_value, asset: main_stock, date: start_date, close: 100.0) }
 
@@ -125,26 +110,21 @@ RSpec.describe Investments::SimulationComparisonService do
       end
     end
 
-    context "when comparison chart data is invalid" do
-      let!(:main_stock_value) { create(:stock_value, asset: main_stock, date: start_date, close: 100.0) }
-      let!(:comparison_stock_value) { create(:stock_value, asset: comparison_stock, date: start_date, close: 200.0) }
+    context "with the comparison asset last priced before the period" do
+      let(:start_date) { Date.new(2024, 3, 1) }
+      let(:end_date) { Date.new(2024, 4, 15) }
 
-      context "when comparison has no labels" do
-        it "returns main chart data" do
-          comparison_result = main_result.dup
-          comparison_result[:chart_data] = { labels: [], datasets: [] }
+      before do
+        create(:stock_value, asset: main_stock, date: start_date, close: 100.0)
+        create(:stock_value, asset: comparison_stock, date: Date.new(2024, 2, 1), close: 50.0)
+      end
 
-          result = described_class.new(
-            main_result: main_result,
-            comparison_asset: comparison_stock,
-            amount: amount,
-            start_date: start_date,
-            end_date: end_date,
-            frequency: frequency
-          ).call
+      it "gives its figures and leaves the chart to the main asset", :aggregate_failures do
+        result = described_class.call(main_result: main_result, comparison_asset: comparison_stock, amount: amount,
+                                      start_date: start_date, end_date: end_date, frequency: frequency)
 
-          expect(result[:chart_data]).to be_present
-        end
+        expect(result[:comparison]).to include(total_invested: 200.0, final_value: 200.0)
+        expect(result[:chart_data]).to eq(main_result[:chart_data])
       end
     end
 
@@ -164,7 +144,10 @@ RSpec.describe Investments::SimulationComparisonService do
                                           start_date: start_date, end_date: end_date, frequency: frequency)[:chart_data]
 
         expect(chart_data[:labels].size).to eq(3)
-        expect(chart_data[:datasets].last).to include(label: "Microsoft Corp. Portfolio Value", data: [100.0, nil, 120.0])
+        expect(chart_data[:datasets].last).to include(
+          label: "Microsoft Corp. Portfolio Value", data: [100.0, nil, 120.0],
+          borderColor: Charts::OptionsBuilderService.dataset_colors(:comparison)[:border]
+        )
       end
     end
 

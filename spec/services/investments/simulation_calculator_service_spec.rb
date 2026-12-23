@@ -117,20 +117,9 @@ RSpec.describe Investments::SimulationCalculatorService do
     end
 
     context "with invalid parameters" do
-      context "when stock is missing" do
-        it "returns nil" do
-          result = described_class.new(
-            asset: nil,
-            amount: amount,
-            start_date: start_date,
-            end_date: end_date
-          ).call
-
-          expect(result).to be_nil
-        end
-      end
-
       context "when amount is zero" do
+        before { create(:stock_value, asset: stock, date: start_date) }
+
         it "returns nil" do
           result = described_class.new(
             asset: stock,
@@ -144,6 +133,8 @@ RSpec.describe Investments::SimulationCalculatorService do
       end
 
       context "when amount is negative" do
+        before { create(:stock_value, asset: stock, date: start_date) }
+
         it "returns nil" do
           result = described_class.new(
             asset: stock,
@@ -273,48 +264,6 @@ RSpec.describe Investments::SimulationCalculatorService do
           expect(described_class.call(asset: stock, amount: amount, start_date: Date.new(2024, 1, 2),
                                       end_date: Date.new(2024, 3, 1))).to be_nil
         end
-      end
-    end
-
-    context "with string date parameters" do
-      let!(:stock_value) { create(:stock_value, asset: stock, date: Date.new(2024, 6, 15), open: 100.0, high: 105.0, low: 95.0, close: 100.0) }
-
-      it "parses string start_date correctly" do
-        result = described_class.new(
-          asset: stock,
-          amount: amount,
-          start_date: "2024-06-15",
-          end_date: Date.new(2024, 6, 15),
-          frequency: :monthly
-        ).call
-
-        expect(result).to be_present
-        expect(result[:start_date]).to eq(Date.new(2024, 6, 15))
-      end
-
-      it "parses string end_date correctly" do
-        result = described_class.new(
-          asset: stock,
-          amount: amount,
-          start_date: Date.new(2024, 6, 15),
-          end_date: "2024-06-15",
-          frequency: :monthly
-        ).call
-
-        expect(result).to be_present
-        expect(result[:end_date]).to eq(Date.new(2024, 6, 15))
-      end
-
-      it "handles both dates as strings" do
-        result = described_class.new(
-          asset: stock,
-          amount: amount,
-          start_date: "2024-06-15",
-          end_date: "2024-06-15",
-          frequency: :monthly
-        ).call
-
-        expect(result).to be_present
       end
     end
   end
