@@ -159,6 +159,16 @@ RSpec.describe PriceSources::YahooChartRowsService do
           expect(rows_without_close([friday]).sole.values_at(:open, :close)).to eq([3.45, 3.4154])
         end
 
+        it "reads the day of the last price in the exchange's zone" do
+          meta["regularMarketTime"] = Time.utc(2026, 11, 7, 1, 4).to_i
+          expect(rows_without_close([friday], now: saturday + 1.day).sole[:close]).to eq(341.54)
+        end
+
+        it "stays without a close if the last price is far from the day's range, as before a split" do
+          meta["regularMarketPrice"] = 690.0
+          expect(rows_without_close([friday]).sole).to include(open: nil, close: nil, volume: 1000)
+        end
+
         it "stays without a close if the last price is from another session" do
           meta["regularMarketTime"] = Time.utc(2026, 11, 5, 21).to_i
           expect(rows_without_close([friday]).sole).to include(open: nil, close: nil, volume: 1000)

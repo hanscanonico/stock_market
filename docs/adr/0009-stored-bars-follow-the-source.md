@@ -51,8 +51,8 @@ ticker: `SB` "Sugar" was Safe Bulkers, `CL` "Crude Oil" was Colgate-Palmolive.
   for a thin future (`CT=F`, `KC=F`) or a currency pair can sit outside its range.
 - **A close from the quote** (added 2026-12-23). Yahoo can send a finished session's bar with its open, high, low
   and volume but no close, for a day or two and for every US share at once (2026-12-15 and 2026-12-22). Its last
-  regular price, in the same answer, is then the close, if it is dated that session. The bar is
-  rewritten once Yahoo completes it, like any other. An index often comes without any price that day and stays a
+  regular price, in the same answer, is then the close, if it is dated that session and within 2% of the day's
+  range. The bar is rewritten once Yahoo completes it, like any other. An index often comes without any price that day and stays a
   session behind.
 - **Quality check.** `MarketDataQualityCheckJob` (06:20 UTC) alerts on zero
   prices and closes outside the day's range (which the sync never stores, so
