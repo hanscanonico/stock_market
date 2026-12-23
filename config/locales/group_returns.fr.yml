@@ -7,4 +7,4 @@ fr:
       five_years: "5 ans"
       ten_years: "10 ans"
     sort: "Classer sur cette période"
-    since: "Depuis : l'évolution de la clôture du %{from} à celle du %{to}."
+    since: "Depuis\u00a0: l'évolution de la clôture du %{from} à celle du %{to}."

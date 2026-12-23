@@ -49,9 +49,17 @@ RSpec.describe "Largest ETFs of a finished month" do
     expect(page).to have_css("h1", text: "Les 100 plus grands ETF américains en novembre 2026")
     expect(page).to have_text("Performance médiane des fonds : −3,0 %.").and have_no_text("ont battu")
     expect(page).to have_link(href: "/fr/articles/qu-est-ce-qu-un-etf")
+    expect(page.html).to include("Performance médiane des fonds\u00a0:", "Depuis\u00a0:")
     expect(page).to have_link("Octobre", href: "/fr/largest-etfs/2026/10")
     expect(page).to have_link("Vanguard S&P 500 ETF (VOO)", href: "/fr/instruments/VOO")
     expect(page).to have_link("← Les plus grands ETF aujourd'hui", href: "/fr/largest-etfs")
+  end
+
+  it "says nothing of funds left out on a month that has them all" do
+    stub_const("LargestUsEtfs::SYMBOLS", %w[VOO XLK TLT])
+    visit "/largest-etfs/2026/11"
+
+    expect(page).to have_css("tbody tr", count: 3).and have_no_text("left out")
   end
 
   it "sends the running month to the page of the running year" do
