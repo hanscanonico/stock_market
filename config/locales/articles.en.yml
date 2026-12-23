@@ -86,6 +86,15 @@ en:
           highest: "Highest close"
         caption_html: "%{name}: %{amount} a year from %{from} to %{to}, valued at the last close of %{to}."
         costs: "The S&P 500 includes its dividends, the CAC 40 doesn't. Monthly parts are bought on the first session of each month. Fees and taxes are not counted."
+      lump_sums:
+        table: "How often a lump sum beat 12 monthly parts, by starting month"
+        start: "Started in"
+        all: "All starts"
+        total: "Starts counted"
+        median_lead: "Median lead"
+        basis: "Share of starting months in which the lump sum was ahead of 12 monthly parts, one month after the last part. Median lead: in percent of the sum."
+        caption_html: "%{name}: starts from %{from} to %{to}."
+        costs: "The S&P 500 includes its dividends, the CAC 40 doesn't. Waiting cash earns nothing. Fees and taxes are not counted."
       missed_best_days:
         scenario: "Scenario"
         annualized: "Annual return"

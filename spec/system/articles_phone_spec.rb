@@ -56,6 +56,21 @@ RSpec.describe "Guides on a phone", :js do
     end
   end
 
+  it "show the whole table of lump sums on a 320 px screen", :aggregate_failures do
+    months = Array.new(40 * 12) { |i| Date.new(1986, 1, 1) >> i }
+    { "^SP500TR" => "S&P 500 with dividends reinvested", "^FCHI" => "CAC 40" }.each do |symbol, name|
+      seed_asset_values(create(:index, symbol: symbol, name: name), months) { |_date, i| { close: 100 + i } }
+    end
+    emulate_width(320)
+
+    %w[/articles/lump-sum-vs-dollar-cost-averaging /fr/articles/investir-en-une-fois-ou-dca].each do |path|
+      visit path
+
+      expect(page).to have_css(".article-table-wrap[role=region] th", text: /1986–1989|2020–2024/, count: 2).and have_css("td", text: "100", minimum: 10)
+      expect(hidden_widths.first).to eq(0), path
+    end
+  end
+
   it "show the whole tables of RSI readings on a 320 px screen", :aggregate_failures do
     sessions = (Date.new(2024, 10, 1)..).lazy.select(&:on_weekday?).first(110)
     closes = Array.new(30) { |i| 9_100 + (i % 2) } + ([7_000] * 10) + ([9_800] * 70)
