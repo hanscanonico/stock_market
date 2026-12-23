@@ -4,21 +4,23 @@ require "rails_helper"
 
 RSpec.describe Arena::HoldingsService do
   let(:monday) { Date.new(2026, 11, 30) }
-  let(:round) { create(:arena_round, started_on: monday, ends_on: monday.end_of_month, cash_balance: 0) }
+  let(:friday) { monday - 3 }
+  let(:round) { create(:arena_round, agent: agent, started_on: monday, ends_on: monday.end_of_month, cash_balance: 0) }
+  let(:agent) { create(:arena_agent, strategy_key: "momentum_5d", config: { "top_n" => 1 }) }
   let(:stock) { create(:stock, symbol: "NVDA") }
 
   def store(asset, closes)
     closes.each { |date, close| create(:stock_value, asset: asset, date: date, base_price: close) }
   end
 
-  def hold(asset, price:, on: monday)
+  def hold(asset, price:, priced_on: monday)
     create(:arena_position, round: round, asset: asset, shares: 10, entry_price: price, entry_usd_price: price,
-                            entry_date: on)
+                            entry_date: monday, entry_priced_on: priced_on)
   end
 
   def holding = described_class.call(round: round).sole
 
-  def value_on(date) = Arena::ValuationService.call(round: round, on: date)
+  def split(on:, ratio: 4) = stock.asset_values.find_by!(date: on).update!(stock_splits: ratio)
 
   it "leaves a holding alone while the close it was bought at stands" do
     store(stock, monday => 400, monday + 1 => 404)
@@ -28,29 +30,61 @@ RSpec.describe Arena::HoldingsService do
     expect(holding).not_to be_changed
   end
 
-  context "with a four-for-one split since, which divides the stored closes before it" do
+  context "with a purchase filled at Friday's close, Monday's being stored after the run" do
     before do
-      store(stock, monday => 100, monday + 1 => 101)
-      hold(stock, price: 400)
+      store(stock, ((friday - 9)..friday).index_with(100))
+      round.update!(cash_balance: 100_000)
+      Arena::RebalanceService.call(round: round, on: monday)
+      store(stock, monday => 103)
     end
 
-    it "holds four times the shares at a quarter of the price", :aggregate_failures do
-      expect(holding).to have_attributes(shares: 40, entry_price: 100, entry_usd_price: 100)
-      expect(value_on(monday + 1)).to eq(4_040)
+    it "follows Friday's close, not the day of the purchase", :aggregate_failures do
+      expect(round.positions.sole).to have_attributes(entry_date: monday, entry_priced_on: friday, entry_price: 100)
+      expect(holding).not_to be_changed
+
+      stock.asset_values.update_all("close = close / 2")
+      expect(holding.entry_price).to eq(50)
+    end
+  end
+
+  context "with a four-for-one split since, which divides the stored closes before it" do
+    let(:bought) { hold(stock, price: 400) }
+
+    before do
+      store(stock, ((monday - 10)..monday).index_with { |_date| 100 }.merge(monday + 1 => 101))
+      split(on: monday + 1)
+      bought
     end
 
-    it "gives the same answer however often it is asked, as nothing is saved" do
-      2.times { described_class.call(round: round) }
-
-      expect(holding.shares).to eq(40)
-      expect(round.positions.sole).to have_attributes(shares: 10, entry_price: 400)
+    it "holds four times the shares at a quarter of the price, and saves nothing", :aggregate_failures do
+      2.times { expect(holding).to have_attributes(shares: 40, entry_price: 100, entry_usd_price: 100) }
+      expect(bought.reload).to have_attributes(shares: 10, entry_price: 400)
     end
 
-    it "sells every share it now holds" do
-      Arena::RoundLedger.new(round).sell(holding, price: 101, proceeds: 4_040, fee: 0, on: monday + 1)
+    it "is valued and settled at what the new shares are worth" do
+      expect(Arena::ValuationService.call(round: round, on: monday + 1)).to eq(4_040)
 
-      expect(round.positions.sole).to have_attributes(status: "closed", shares: 40, entry_price: 100)
-      expect(round.trades.sole).to have_attributes(side: "sell", shares: 40, cash_delta: 4_040)
+      Arena::RoundSettlementService.call(round: round, settle_on: monday + 1)
+      expect(round.reload.final_value).to eq(4_040)
+    end
+
+    it "is sold with every share it now holds" do
+      faster = create(:stock, symbol: "FAST")
+      store(faster, ((monday - 10)..(monday + 1)).each_with_index.to_h { |date, i| [date, 100 + (i * 10)] })
+
+      Arena::RebalanceService.call(round: round, on: monday + 1)
+
+      expect(round.trades.side_sell.sole).to have_attributes(asset: stock, shares: 40, price: 101)
+      expect(bought.reload).to have_attributes(status: "closed", shares: 40, entry_price: 100)
+    end
+
+    it "is shown to Claude at the new entry price" do
+      claude = create(:arena_agent, strategy_key: "claude_haiku", horizon: "year")
+      round.update!(agent: claude, horizon: "year", ends_on: Date.new(2026, 12, 31))
+
+      brief = Arena::DecisionBriefService.call(agent: claude, as_of: monday + 1)
+
+      expect(brief.payload["candidates"].sole["holding"]).to include("entry_price" => 100.0, "unrealized_return" => 0.01)
     end
   end
 
@@ -58,32 +92,27 @@ RSpec.describe Arena::HoldingsService do
     store(stock, monday => 98, monday + 1 => 98)
     hold(stock, price: 100)
 
-    expect(value_on(monday + 1)).to be_within(0.01).of(1_000)
+    expect(Arena::ValuationService.call(round: round, on: monday + 1)).to be_within(0.01).of(1_000)
   end
 
-  it "follows a close the source corrected, rather than keep a gain nobody made" do
-    store(stock, monday => 154.4, monday + 1 => 154.4)
-    hold(stock, price: 149.96)
+  it "doesn't follow a close that neither a split nor a dividend explains, such as pence for pounds" do
+    hold(stock, price: 4000)
+    store(stock, monday => 40)
+    expect(holding).not_to be_changed
 
-    expect(value_on(monday + 1)).to be_within(0.01).of(1_499.6)
+    stock.asset_values.sole.update_columns(close: 0)
+    expect(holding).not_to be_changed
   end
 
-  it "reads the last close before a purchase made on a weekend" do
-    store(stock, monday - 3 => 50, monday => 52)
-    hold(stock, price: 100, on: monday - 1)
+  it "keeps the purchase as it was without that day's close, or without knowing the day" do
+    store(stock, friday => 100, monday + 1 => 100)
+    hold(stock, price: 120).then { |position| expect(holding).to eq(position).and have_attributes(entry_price: 120) }
 
-    expect(holding.entry_price).to eq(50)
+    round.positions.sole.update!(entry_priced_on: nil, entry_date: friday)
+    expect(holding.entry_price).to eq(120)
   end
 
-  it "reads the session before for a purchase of the first weeks, which was made at its close" do
-    early = Date.new(2026, 11, 12)
-    store(stock, early - 1 => 80, early => 90)
-    hold(stock, price: 160, on: early)
-
-    expect(holding).to have_attributes(shares: 20, entry_price: 80)
-  end
-
-  it "leaves a coin alone, which never splits" do
+  it "leaves a coin alone, whose close still moves after a purchase made during its day" do
     coin = create(:crypto, symbol: "BTC-USD")
     store(coin, monday => 47_000)
     hold(coin, price: 46_000)
@@ -91,10 +120,11 @@ RSpec.describe Arena::HoldingsService do
     expect(holding.entry_price).to eq(46_000)
   end
 
-  it "keeps the purchase as it was without a stored close that day" do
-    store(stock, monday + 1 => 100)
-    hold(stock, price: 400)
+  it "lists the holdings in the order they were bought" do
+    assets = %w[ZM AMD NVDA].map { |symbol| create(:stock, symbol: symbol) }
+    positions = assets.map { |asset| hold(asset, price: 100) }
+    positions.first.touch
 
-    expect(holding).to have_attributes(shares: 10, entry_price: 400)
+    expect(described_class.call(round: round)).to eq(positions)
   end
 end

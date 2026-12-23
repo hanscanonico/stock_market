@@ -23,9 +23,9 @@ module Arena
                            cash_delta: proceeds, fee: fee, executed_on: on)
     end
 
-    def buy(asset, shares:, price:, usd_price:, cost:, fee:, weight:, on:)
+    def buy(asset, shares:, price:, usd_price:, cost:, fee:, weight:, on:, priced_on:)
       @round.positions.create!(asset: asset, shares: shares, entry_price: price, entry_usd_price: usd_price,
-                               entry_date: on, weight: weight, status: "open")
+                               entry_date: on, entry_priced_on: priced_on, weight: weight, status: "open")
       @round.record_trade!(asset: asset, side: "buy", shares: shares, price: price,
                            cash_delta: -cost, fee: fee, executed_on: on)
     end

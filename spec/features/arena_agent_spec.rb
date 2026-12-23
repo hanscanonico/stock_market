@@ -28,13 +28,20 @@ RSpec.describe "Arena agent detail page" do
       bought_on = Date.current - 3
       stock = create(:stock, symbol: "SPLT", currency: "USD")
       create(:stock_value, asset: stock, date: bought_on, base_price: 100)
+      create(:stock_value, asset: stock, date: bought_on + 1, base_price: 110, stock_splits: 2)
       create(:arena_position, round: agent.current_round, asset: stock, shares: 7, entry_price: 200,
-                              entry_date: bought_on)
+                              entry_date: bought_on, entry_priced_on: bought_on)
+      note = "Quantities and entry prices are adjusted for splits"
 
       visit alpha_arena_agent_path("momentum-rider")
 
       expect(find("tr", text: "SPLT")).to have_text("14").and have_text("$100.00")
-      expect(page).to have_text("Quantities and entry prices account for splits")
+      expect(page).to have_text(note)
+
+      stock.asset_values.update_all("close = close * 2, stock_splits = 0")
+      visit alpha_arena_agent_path("momentum-rider")
+      expect(find("tr", text: "SPLT")).to have_text("$200.00")
+      expect(page).to have_no_text(note)
     end
   end
 

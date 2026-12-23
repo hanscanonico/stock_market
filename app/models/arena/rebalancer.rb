@@ -133,7 +133,7 @@ module Arena
 
         result = FeeSchedule.buy(cash: per, close: quote.usd_close, fees: fees_for(asset))
         @ledger.buy(asset, shares: result.shares, price: quote.close, usd_price: quote.usd_close, cost: result.cost,
-                           fee: result.fee, weight: weight, on: @on)
+                           fee: result.fee, weight: weight, on: @on, priced_on: quote.date)
       end
     end
 

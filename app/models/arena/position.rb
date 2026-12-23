@@ -2,7 +2,7 @@
 
 module Arena
   # entry_price/exit_price are in the asset's native currency; entry_usd_price is what the ledger paid per
-  # share in USD, net of fee. Current USD value is computed at valuation time.
+  # share in USD, net of fee. entry_priced_on is the day of that close, which can be before entry_date.
   class Position < ApplicationRecord
     STATUSES = %w[open closed].freeze
 
