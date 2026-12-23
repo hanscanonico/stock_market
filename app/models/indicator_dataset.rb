@@ -19,6 +19,7 @@ IndicatorDataset = Data.define(:output, :label, :color, :style, :bars_by, :bar_c
   end
 
   def bars? = !bars_by.nil?
+  def compares_bars? = bars_by == "change"
 
   def bar_colors_for(data)
     IndicatorDataset::BAR_RULES.fetch(bars_by).call(data).map { |up| bar_colors.fetch(up ? :up : :down) }
