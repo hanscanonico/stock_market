@@ -22,6 +22,16 @@ module ArenaHelper
     value ? number_to_currency(value, precision: 0) : "—"
   end
 
+  def arena_count(value) = number_with_delimiter(value, delimiter: t("articles.data.format.delimiter"))
+
+  # A sentence that agrees with +count+ and writes it out as %{number}.
+  def arena_counted(key, count, **) = t(key, count: count, number: arena_count(count), **)
+
+  # Shares and native prices, beside amounts in dollars.
+  def arena_quantity(value)
+    number_with_precision(value, precision: 4, strip_insignificant_zeros: true, delimiter: ",")
+  end
+
   def arena_rank(round, cohort_sizes)
     return "—" if round.rank.nil?
 

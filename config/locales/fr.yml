@@ -1243,14 +1243,14 @@ fr:
         per_year: "Par an"
         costs: "Frais de transaction"
         trades:
-          one: "%{count} transaction"
-          other: "%{count} transactions"
+          one: "%{number} transaction"
+          other: "%{number} transactions"
         benchmark: "%{symbol} acheté et conservé (sans frais)"
         no_benchmark: "%{symbol} n'a pas de prix le %{date} : ce backtest n'a donc pas de référence."
         average: "Manche moyenne"
         skipped:
-          one: "%{count} transaction a été ignorée faute de prix ou pour un prix invraisemblable."
-          other: "%{count} transactions ont été ignorées faute de prix ou pour un prix invraisemblable."
+          one: "%{number} transaction a été ignorée faute de prix ou pour un prix invraisemblable."
+          other: "%{number} transactions ont été ignorées faute de prix ou pour un prix invraisemblable."
       late_starts: "Avec un départ jusqu'à %{days} jours plus tard, les mêmes règles finissent entre %{low} et %{high}. Plus l'écart est grand, plus le résultat doit à la chance."
       even_split:
         beaten: "Cette stratégie fait aussi mieux qu'une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, qui donne %{value}. C'est important : la liste ne contient que des actifs encore cotés aujourd'hui, et les deux ont eu cet avantage."
@@ -1267,7 +1267,7 @@ fr:
         gap: "Écart"
         trades:
           one: "Voir sa transaction"
-          other: "Voir les %{count} transactions"
+          other: "Voir les %{number} transactions"
       rounds:
         title: "Manches"
         final_value: "Valeur finale"

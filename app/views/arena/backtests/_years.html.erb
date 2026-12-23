@@ -26,5 +26,5 @@
   </table>
 </div>
 <% if page.continuous? && page.trades_count.positive? %>
-  <p class="mt-4 mb-6"><%= link_to t("arena.backtests.years.trades", count: page.trades_count), arena_backtest_round_path(page.backtest, 1) %></p>
+  <p class="mt-4 mb-6"><%= link_to arena_counted("arena.backtests.years.trades", page.trades_count), arena_backtest_round_path(page.backtest, 1) %></p>
 <% end %>

@@ -11,6 +11,6 @@
   <td class="font-mono text-right"><%= row[:wins] %></td>
   <td class="font-mono text-right"><%= arena_money(row[:fees_paid]) %></td>
   <td class="font-mono text-right">
-    <%= link_to row[:trades_count] || "—", alpha_arena_agent_path(row[:agent].slug, anchor: "transactions"), data: { turbo_frame: "_top" } %>
+    <%= link_to row[:trades_count] ? arena_count(row[:trades_count]) : "—", alpha_arena_agent_path(row[:agent].slug, anchor: "transactions"), data: { turbo_frame: "_top" } %>
   </td>
 </tr>

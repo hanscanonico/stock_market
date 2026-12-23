@@ -27,15 +27,15 @@ en:
       purchases:
         title: "What Claude buys most"
         count:
-          one: "Since %{date}, the Claude models have made %{count} purchase."
-          other: "Since %{date}, the Claude models have made %{count} purchases."
+          one: "Since %{date}, the Claude models have made %{number} purchase."
+          other: "Since %{date}, the Claude models have made %{number} purchases."
         measured:
-          one: "%{count} has a later closing price to judge it by."
-          other: "%{count} have a later closing price to judge them by."
+          one: "%{number} has a later closing price to judge it by."
+          other: "%{number} have a later closing price to judge them by."
         beat:
           zero: "None of those did better than the S&P 500 over the same days."
-          one: "%{count} of those (%{share}) did better than the S&P 500 over the same days."
-          other: "%{count} of those (%{share}) did better than the S&P 500 over the same days."
+          one: "%{number} of those (%{share}) did better than the S&P 500 over the same days."
+          other: "%{number} of those (%{share}) did better than the S&P 500 over the same days."
         average: "The average change was %{change}, against %{benchmark} for the S&P 500."
         random: "In the same rounds, %{share} of the purchases made at random did better."
         download: "Download every purchase, with its reason (CSV)"

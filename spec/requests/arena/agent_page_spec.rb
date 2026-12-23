@@ -35,6 +35,19 @@ RSpec.describe "Arena agent page" do
     end
   end
 
+  it "writes large quantities with separators, and the year of each trade", :aggregate_failures do
+    held = { round: create(:arena_round, agent: agent, horizon: "month"), shares: 143_827.0591,
+             asset: create(:stock_value, asset: create(:crypto, symbol: "DOGE-USD")).asset }
+    create(:arena_position, **held)
+    create(:arena_trade, **held, executed_on: Date.new(2026, 12, 7))
+
+    get "/alpha-arena/#{agent.slug}"
+
+    cells = html.css("td").map { |cell| cell.text.strip }
+    expect(cells).to include("Dec 7, 2026")
+    expect(cells.count("143,827.0591")).to eq(2)
+  end
+
   it "gives the strategy alone before a first round" do
     get "/alpha-arena/#{agent.slug}"
 

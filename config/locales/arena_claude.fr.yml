@@ -27,15 +27,15 @@ fr:
       purchases:
         title: "Ce que Claude achète le plus"
         count:
-          one: "Depuis le %{date}, les modèles Claude ont fait %{count} achat."
-          other: "Depuis le %{date}, les modèles Claude ont fait %{count} achats."
+          one: "Depuis le %{date}, les modèles Claude ont fait %{number} achat."
+          other: "Depuis le %{date}, les modèles Claude ont fait %{number} achats."
         measured:
-          one: "%{count} achat a déjà un cours de clôture ultérieur qui permet de le juger."
-          other: "%{count} d'entre eux ont déjà un cours de clôture ultérieur qui permet de les juger."
+          one: "%{number} achat a déjà un cours de clôture ultérieur qui permet de le juger."
+          other: "%{number} d'entre eux ont déjà un cours de clôture ultérieur qui permet de les juger."
         beat:
           zero: "Aucun n'a fait mieux que le S&P 500 sur la même période."
-          one: "%{count} (%{share}) a fait mieux que le S&P 500 sur la même période."
-          other: "%{count} (%{share}) ont fait mieux que le S&P 500 sur la même période."
+          one: "%{number} (%{share}) a fait mieux que le S&P 500 sur la même période."
+          other: "%{number} (%{share}) ont fait mieux que le S&P 500 sur la même période."
         average: "La variation moyenne est de %{change}, contre %{benchmark} pour le S&P 500."
         random: "Dans les mêmes manches, %{share} des achats faits au hasard ont fait mieux."
         download: "Télécharger tous les achats, avec leur raison (CSV, en anglais)"
