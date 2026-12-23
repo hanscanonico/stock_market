@@ -50,7 +50,7 @@ module Arena
       entries.first
     end
 
-    delegate :started_on, :benchmark_return_pct, to: :first_entrant
+    delegate :started_on, :due_on, :benchmark_return_pct, to: :first_entrant
 
     # Its S&P 500 return covers the whole round; a late joiner's starts later.
     def first_entrant
@@ -68,6 +68,9 @@ module Arena
     def joined_late?(entry)
       entry.started_on > started_on
     end
+
+    # Its first agents joined after the round was due to begin: the Arena had just opened, or had been down.
+    def began_late? = !first_entrant.whole?
 
     def closed_late?
       closed_on > ends_on + CLOSING_DAYS

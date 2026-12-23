@@ -52,6 +52,11 @@ module Arena
       benchmark.return_pct(from: started_on, to: date)
     end
 
+    # The first day of the calendar block that a round of this length fills when nothing delays it.
+    def due_on = Calendar.window_for(horizon, ends_on)[:started_on]
+
+    def whole? = started_on == due_on
+
     def edge_pct
       return_pct - benchmark_return_pct if return_pct && benchmark_return_pct
     end

@@ -42,6 +42,14 @@ RSpec.describe Arena::FinishedRound do
       expect(described_class.find("week", ends_on)).to be_closed_late
     end
 
+    it "knows a round that nobody played from the day it was due", :aggregate_failures do
+      settle(rank: 1, starts: ends_on - 2)
+      expect(described_class.find("week", ends_on)).to have_attributes(began_late?: true, due_on: ends_on - 6)
+
+      settle(rank: 2)
+      expect(described_class.find("week", ends_on)).not_to be_began_late
+    end
+
     it "counts nobody ahead of a missing benchmark" do
       settle(rank: 1, benchmark_return_pct: nil)
 

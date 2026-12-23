@@ -24,6 +24,19 @@ module ArenaResultsHelper
     t("arena.results.last", period: arena_period(round), result: arena_winner_sentence(round))
   end
 
+  # What sets a round apart from a normal one.
+  def arena_round_flags(round)
+    { began_late: round.began_late?, closed_late: round.closed_late?, provisional: round.provisional? }
+      .filter_map { |flag, applies| flag if applies }
+  end
+
+  # In a few words for the list of rounds (+flags+), or in full sentences (+notes+).
+  def arena_round_remarks(round, scope)
+    dates = { started_on: arena_date(round.started_on), due_on: arena_date(round.due_on),
+              ends_on: arena_date(round.ends_on) }
+    arena_round_flags(round).map { |flag| t(flag, scope: "arena.results.#{scope}", **dates) }
+  end
+
   def arena_no_result_text(results)
     return t("arena.results.empty") if results.first_end.nil?
 
