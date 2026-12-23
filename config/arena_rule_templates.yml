@@ -86,6 +86,41 @@ rsi_30_70:
     output: value
     comparator: is_above
     threshold: 70
+rsi_2:
+  guide: rsi-indicator
+  category: stock
+  rank_by: weakest
+  top_n: 5
+  buy:
+  - indicator_kind: price
+    comparator: is_above
+    compare_kind: sma
+    compare_period: 200
+    compare_output: value
+  - indicator_kind: rsi
+    period: 2
+    output: value
+    comparator: is_below
+    threshold: 10
+  sell:
+  - indicator_kind: price
+    comparator: is_above
+    compare_kind: sma
+    compare_period: 5
+    compare_output: value
+ema_9_21:
+  guide: moving-averages-sma-vs-ema
+  category: stock
+  rank_by: strongest
+  top_n: 10
+  buy:
+  - indicator_kind: ema
+    period: 9
+    output: value
+    comparator: is_above
+    compare_kind: ema
+    compare_period: 21
+    compare_output: value
 macd_crossover:
   guide: macd-indicator
   category: stock

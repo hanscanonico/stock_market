@@ -28,15 +28,15 @@ fr:
         count: "%{count} sur %{total}"
       why:
         heading: "Ce qu'il faut en retenir"
-        periods: "La durée d'une moyenne est surtout une habitude. Quand nous avons fait ces tests, en décembre 2026, changer le nombre de jours d'une moyenne mobile ou des bandes de Bollinger a laissé plus d'argent 91 fois et moins 89 fois. Pour la moyenne à 200 jours, celle que tout le monde regarde, c'était 41 fois plus et 43 fois moins."
-        levels: "Les seuils du RSI ont eu un effet plus net. Dans les mêmes tests, vendre à un seuil plus haut a laissé plus d'argent 28 fois sur 32, et acheter à un seuil plus haut, donc après une baisse plus légère, 20 fois sur 32. Dans les deux cas, la stratégie reste investie plus longtemps, et la plupart de ces actifs ont monté sur la période. Cela en dit plus sur les actifs que sur le RSI."
+        periods: "La durée d'une moyenne est surtout une habitude. Quand nous avons fait ces tests, en décembre 2026, changer le nombre de jours d'une moyenne mobile ou des bandes de Bollinger a laissé plus d'argent 157 fois et moins 150 fois. Pour la moyenne à 200 jours, celle que tout le monde regarde, c'était 62 fois plus et 53 fois moins."
+        levels: "Les seuils du RSI ont eu un effet plus net. Dans les mêmes tests, vendre à un seuil plus haut a laissé plus d'argent 28 fois sur 32, et acheter à un seuil plus haut, donc après une baisse plus légère, 30 fois sur 48. Dans les deux cas, la stratégie reste investie plus longtemps, et la plupart de ces actifs ont monté sur la période. Cela en dit plus sur les actifs que sur le RSI."
         past: "Le meilleur nombre n'est connu qu'à la fin. En essayer beaucoup jusqu'à ce que l'un d'eux paraisse bon s'appelle le surajustement : il colle au passé, et rien ne dit qu'il collera à l'avenir."
         robust: "Cherchez donc une stratégie dont le résultat tient quand ses nombres bougent un peu. Si 14 jours fonctionnent et 15 non, le bon résultat était sans doute dû à la chance."
       method:
         heading: "Comment ces tests sont faits"
         same: "Toutes les versions partent de %{stake}, négocient le même actif aux mêmes prix et paient les mêmes frais par transaction. Un seul nombre change."
         both: "Une durée utilisée à l'achat comme à la vente change des deux côtés, comme les 14 jours du RSI."
-        rounded: "Les nombres sont arrondis : 10 % de moins que 14 jours donnent 13 jours."
+        rounded: "Les nombres sont arrondis : 10 % de moins que 14 jours donnent 13 jours. Un tiret marque une version impossible\u00a0: un RSI demande au moins 2 jours."
         macd: "Les 12, 26 et 9 jours de notre MACD sont fixes. Le croisement du MACD n'y figure donc pas, et seule la moyenne de la stratégie « tendance crypto » change."
       offer:
         heading: "Vos propres nombres tiennent-ils la route ?"

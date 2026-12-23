@@ -1055,6 +1055,12 @@ fr:
       rsi_30_70:
         name: "RSI de 30 à 70"
         pitch: "Des actions survendues, au RSI sous 30, vendues une fois surachetées, au-dessus de 70."
+      rsi_2:
+        name: "RSI à 2 jours"
+        pitch: "Des actions en tendance haussière de fond qui viennent de baisser un jour ou deux, vendues dès qu'elles repassent leur moyenne à 5 jours."
+      ema_9_21:
+        name: "Croisement des EMA 9 et 21"
+        pitch: "Des actions dont la moyenne exponentielle à 9 jours dépasse celle à 21 jours."
       macd_crossover:
         name: "Croisement du MACD"
         pitch: "Des actions dont la ligne MACD passe au-dessus de sa ligne de signal, vendues quand elle repasse dessous."

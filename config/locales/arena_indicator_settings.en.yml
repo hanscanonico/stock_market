@@ -28,15 +28,15 @@ en:
         count: "%{count} of %{total}"
       why:
         heading: "What to take from it"
-        periods: "The length of an average is mostly a habit. When we ran these tests in December 2026, changing the days of a moving average or of Bollinger Bands left more money 91 times and less 89 times. For the 200-day average, the one everybody watches, it was 41 times more and 43 times less."
-        levels: "The levels of the RSI made a clearer difference. In the same tests, selling at a higher level left more money 28 times out of 32, and buying at a higher level, so after a smaller fall, 20 times out of 32. Both keep the strategy invested for longer, and most of these assets rose over the period. That says more about the assets than about the RSI."
+        periods: "The length of an average is mostly a habit. When we ran these tests in December 2026, changing the days of a moving average or of Bollinger Bands left more money 157 times and less 150 times. For the 200-day average, the one everybody watches, it was 62 times more and 53 times less."
+        levels: "The levels of the RSI made a clearer difference. In the same tests, selling at a higher level left more money 28 times out of 32, and buying at a higher level, so after a smaller fall, 30 times out of 48. Both keep the strategy invested for longer, and most of these assets rose over the period. That says more about the assets than about the RSI."
         past: "The number that did best was only known at the end. Trying many until one looks good is called overfitting: it fits the past, and nothing says it will fit the future."
         robust: "So look for a strategy whose result holds up when its numbers move a little. If 14 days work and 15 don't, the good result was probably luck."
       method:
         heading: "How these tests work"
         same: "Every version starts with %{stake}, trades the same asset over the same prices and pays the same fees per trade. Only one number changes."
         both: "A period used in both the buy and the sell rules changes in both, such as the 14 days of the RSI."
-        rounded: "The numbers are rounded: 10% below 14 days is 13 days."
+        rounded: "The numbers are rounded: 10% below 14 days is 13 days. A dash marks a version that can't exist: an RSI needs at least 2 days."
         macd: "The 12, 26 and 9 days of our MACD are fixed. So the MACD crossover isn't here, and only the average of the crypto trend strategy changes."
       offer:
         heading: "Do your own numbers hold up?"

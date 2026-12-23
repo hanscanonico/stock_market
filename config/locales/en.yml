@@ -871,6 +871,12 @@ en:
       rsi_30_70:
         name: "RSI 30 to 70"
         pitch: "Oversold stocks, with an RSI under 30, sold once they are overbought, over 70."
+      rsi_2:
+        name: "2-day RSI"
+        pitch: "Stocks in a long-term uptrend that just fell for a day or two, sold once back above their 5-day average."
+      ema_9_21:
+        name: "9/21 EMA crossover"
+        pitch: "Stocks whose 9-day exponential average is above their 21-day one."
       macd_crossover:
         name: "MACD crossover"
         pitch: "Stocks whose MACD line crosses above its signal line, sold once it falls back below."
