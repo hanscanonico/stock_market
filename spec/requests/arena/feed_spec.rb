@@ -46,6 +46,13 @@ RSpec.describe "The Arena's feed" do
     expect(response.headers["Set-Cookie"]).to be_blank
   end
 
+  it "takes its language from the path alone, as the pages do", :aggregate_failures do
+    ["xx", "", "fr", ["fr"], { a: "fr" }].each do |locale|
+      expect(texts("/feed/@lang", feed(params: { locale: locale }))).to eq(["en"])
+    end
+    expect(texts("/feed/@lang", feed("/fr/alpha-arena/feed.atom", params: { locale: "en" }))).to eq(["fr"])
+  end
+
   it "tells what each model decided on a day, with whole addresses", :aggregate_failures do
     create(:arena_trade, round: round, asset: create(:index, symbol: "^IXIC"), side: "buy", executed_on: monday)
     [round, round_of("claude_haiku", name: "Claude Haiku")].each do |played|

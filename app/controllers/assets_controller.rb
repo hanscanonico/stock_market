@@ -10,8 +10,9 @@ class AssetsController < ApplicationController
   before_action :redirect_encoded_symbol, only: %i[show indicator chart]
 
   def asset_options
-    @filtered_assets = Asset.in_category(params[:category]).excluding_symbol(params[:exclude]).in_name_order
-    @selected_symbol = params[:comparison_selected]
+    asked = params.permit(:category, :exclude, :comparison_selected)
+    @filtered_assets = Asset.in_category(asked[:category]).excluding_symbol(asked[:exclude]).in_name_order
+    @selected_symbol = asked[:comparison_selected]
 
     respond_to do |format|
       format.html { render partial: "comparison_select", layout: false }

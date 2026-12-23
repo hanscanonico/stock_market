@@ -26,6 +26,16 @@ RSpec.describe "Asset options selects" do
       expect(response.body).to include("BTC")
       expect(response.body).not_to include("AAPL")
     end
+
+    it "ignores a value sent as a list or a hash", :aggregate_failures do
+      [["AAPL"], { a: "AAPL" }].each do |value|
+        get asset_options_instruments_path(category: value, exclude: value, comparison_selected: value)
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("AAPL").and include("BTC")
+        expect(response.body).not_to include("selected")
+      end
+    end
   end
 
   describe "GET /instruments/asset_options.json" do
