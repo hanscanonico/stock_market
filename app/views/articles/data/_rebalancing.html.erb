@@ -1,0 +1,43 @@
+<figure class="article-data">
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.rebalancing.table") %>">
+    <table class="article-table">
+      <colgroup></colgroup>
+      <colgroup span="2"></colgroup>
+      <colgroup span="2"></colgroup>
+      <thead>
+        <tr>
+          <th scope="col" rowspan="2"><%= t("articles.data.rebalancing.start") %></th>
+          <th scope="colgroup" colspan="2"><%= t("articles.data.rebalancing.return") %></th>
+          <th scope="colgroup" colspan="2"><%= t("articles.data.rebalancing.fall") %></th>
+        </tr>
+        <tr>
+          <% 2.times do %>
+            <th scope="col"><%= t("articles.data.rebalancing.yearly") %></th>
+            <th scope="col"><%= t("articles.data.rebalancing.never") %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.rows.each do |row| %>
+          <tr>
+            <th scope="row"><%= row.year %></th>
+            <% [:yearly_return, :worst_fall].each do |figure| %>
+              <% [row.rebalanced, row.untouched].each do |mix| %>
+                <td><%= article_percent(mix.public_send(figure), signed: false, unit: false) %></td>
+              <% end %>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.rebalancing.caption_html",
+          stocks: link_to_instrument(result.stocks.symbol, result.stocks.symbol),
+          bonds: link_to_instrument(result.bonds.symbol, result.bonds.symbol), last: result.last_year) %>
+  </figcaption>
+</figure>
+<p>
+  <%= t("articles.data.rebalancing.summary", starts: result.rows.size, higher: result.higher_returns, deeper: result.deeper_falls,
+                                             first: result.rows.first.year, last: result.last_year, stocks: article_share(result.final_stocks)) %>
+</p>

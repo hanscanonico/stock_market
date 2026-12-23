@@ -95,6 +95,15 @@ en:
         basis: "Share of starting months in which the lump sum was ahead of 12 monthly parts, one month after the last part. Median lead: in percent of the sum."
         caption_html: "%{name}: starts from %{from} to %{to}."
         costs: "The S&P 500 includes its dividends, the CAC 40 doesn't. Waiting cash earns nothing. Fees and taxes are not counted."
+      rebalancing:
+        table: "A 60/40 mix rebalanced yearly or never, by starting year"
+        start: "Start"
+        return: "Return per year, %"
+        fall: "Worst fall, %"
+        yearly: "Rebal\u00ADanced"
+        never: "Left alone"
+        caption_html: "60%% %{stocks} and 40%% %{bonds}, bought at the last close before the starting year and held to the last close of %{last}. Rebalanced: put back to 60/40 at each year's last close. Left alone: never touched. Worst fall: from a high to a later low, on daily closes. In dollars, distributions reinvested. Fees and taxes are not counted."
+        summary: "The mix left alone returned more from %{higher} of the %{starts} starts, and its worst fall was deeper from %{deeper} of them. Started in %{first} and never touched, it held %{stocks} stocks at the end of %{last}."
       missed_best_days:
         scenario: "Scenario"
         annualized: "Annual return"

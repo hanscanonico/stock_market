@@ -41,9 +41,17 @@
 
 <p>D'après les clôtures quotidiennes de VantageLedger, 100 000 $ répartis en 60/40 entre <%= link_to_instrument "VTI", "VTI" %> et <%= link_to_instrument "BND", "BND" %> le 21 octobre 2016 et jamais touchés valaient environ 283 000 $ fin octobre 2026, distributions réinvesties, mais avec environ 84 % d'actions. Le même portefeuille ramené à 60/40 chaque mois d'octobre finissait à environ 247 000 $. Les montants exacts varient de quelques milliers de dollars selon le jour de départ ; la dérive, elle, ne change pas.</p>
 
-<p>La version rééquilibrée a moins rapporté parce que les actions ont continué de battre les obligations : le rééquilibrage a vendu le gagnant année après année. C'est l'arbitrage, en toute honnêteté. En échange des 36 000 $ de plus, l'investisseur passif détenait un portefeuille au risque proche d'un 85/15, bien loin du 60/40 qu'il avait choisi, qui aurait beaucoup plus souffert d'un krach. Le tableau ci-dessous montre à quel point les briques de base ont évolué différemment selon les périodes (en dollars) :</p>
+<p>La version rééquilibrée a moins rapporté parce que les actions ont continué de battre les obligations : le rééquilibrage a vendu le gagnant année après année. C'est l'arbitrage, en toute honnêteté. En échange des 36 000 $ de plus, l'investisseur passif détenait un portefeuille au risque proche d'un 85/15, bien loin du 60/40 qu'il avait choisi, et qui souffrirait désormais beaucoup plus d'un krach. Le tableau ci-dessous montre à quel point les briques de base ont évolué différemment selon les périodes (en dollars) :</p>
 
 <%= article_trailing_returns "VTI", "BND", "GLD", years: [1, 3, 5, 10] %>
+
+<h2>Était-ce payant de rééquilibrer chaque année ?</h2>
+
+<p>Dix ans, c'est un seul départ parmi d'autres. Ce tableau prend toutes les années de départ depuis 2004, avec un fonds d'actions américaines et un fonds d'obligations américaines :</p>
+
+<%= article_rebalancing stocks: "SPY", bonds: "AGG" %>
+
+<p>Les actions ont battu les obligations sur ces années : les alléger a donc coûté du rendement. Le risque plus faible, lui, a mis du temps à se voir. Pour les départs de 2005 à 2008, la version rééquilibrée a davantage baissé pendant la crise de 2008-2009 : elle avait racheté des actions fin 2008, avant leur creux de mars 2009. Rééquilibrer empêche les actions de prendre toute la place après des années de hausse, mais n'amortit pas chaque baisse.</p>
 
 <h2>Rééquilibrer après un krach : acheter quand c'est le plus dur</h2>
 

@@ -45,6 +45,10 @@ module ArticleDataHelper
     end
   end
 
+  def article_rebalancing(stocks:, bonds:)
+    article_data_block("rebalancing", Articles::RebalancingService.call(stocks: stocks, bonds: bonds))
+  end
+
   def article_drawdowns(symbol, since:, threshold: 20)
     result = Articles::DrawdownsService.call(symbol: symbol, since: since, threshold: threshold)
     article_data_block("drawdowns", result)

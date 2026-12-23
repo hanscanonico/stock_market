@@ -71,6 +71,20 @@ RSpec.describe "Guides on a phone", :js do
     end
   end
 
+  it "show the whole table of rebalanced mixes on a 320 px screen", :aggregate_failures do
+    months = Array.new(62) { |i| (Date.new(2018, 12, 1) >> i).end_of_month }
+    seed_asset_values(create(:etf, symbol: "SPY"), months) { |date, i| { close: date.year == 2019 ? 100 : 100 * (1.02**i) } }
+    seed_asset_values(create(:etf, symbol: "AGG"), months) { |_date, _i| { close: 100 } }
+    emulate_width(320)
+
+    %w[/articles/portfolio-rebalancing /fr/articles/reequilibrer-son-portefeuille].each do |path|
+      visit path
+
+      expect(page).to have_css(".article-table-wrap[role=region] tbody td", count: 4)
+      expect(hidden_widths).to eq([0]), path
+    end
+  end
+
   it "show the whole tables of RSI readings on a 320 px screen", :aggregate_failures do
     sessions = (Date.new(2024, 10, 1)..).lazy.select(&:on_weekday?).first(110)
     closes = Array.new(30) { |i| 9_100 + (i % 2) } + ([7_000] * 10) + ([9_800] * 70)
