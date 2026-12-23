@@ -36,6 +36,7 @@
   <% end %>
 
   <%= render "arena/examples/matrix", singles: @page.singles if @page.singles.many? %>
+  <p class="mb-6"><%= link_to t("arena.stop_loss.see"), arena_stop_loss_path %></p>
 
   <%= render "arena/offer" %>
 </div>

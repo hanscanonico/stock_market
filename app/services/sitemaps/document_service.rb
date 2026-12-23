@@ -133,6 +133,7 @@ module Sitemaps
                                                           lastmod: Arena::Snapshot.last_settlement_date)
       add_arena_rounds(builder)
       add_arena_examples(builder)
+      add_arena_stop_loss(builder)
       agents.each do |id, slug|
         add_localized_urls(builder, "/alpha-arena/#{slug}", priority: "0.6", changefreq: "daily",
                                                             lastmod: change_dates[id])
@@ -158,6 +159,14 @@ module Sitemaps
         add_localized_urls(builder, path, priority: example.symbol ? "0.5" : "0.7", changefreq: "weekly",
                                           lastmod: dates[example.key.values])
       end
+    end
+
+    def add_arena_stop_loss(builder)
+      tested_through = Arena::StopLossResult.maximum(:data_through)
+      return if tested_through.nil?
+
+      add_localized_urls(builder, "/alpha-arena/stop-loss", priority: "0.7", changefreq: "weekly",
+                                                            lastmod: tested_through)
     end
 
     def add_articles(builder)
