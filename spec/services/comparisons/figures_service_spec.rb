@@ -57,6 +57,19 @@ RSpec.describe Comparisons::FiguresService do
     end
   end
 
+  context "with a new year that has no session yet" do
+    let(:today) { Date.new(2027, 1, 2) }
+
+    it "keeps the year of the newest session, like the instrument page", :aggregate_failures do
+      [stock, etf].each { |asset| seed_closes(asset, from: Date.new(2025, 12, 1), to: Date.new(2026, 12, 31)) }
+
+      result = figures(stock, etf)
+      strip = Assets::ReturnsStripService.call(asset: stock).find { |cell| cell[:label] == "YTD" }
+      expect(changes(result, "YTD")).to eq([strip[:value]] * 2).and all(be_positive)
+      expect(result.gaps).to eq([:start])
+    end
+  end
+
   context "with a stock younger than its partner" do
     before do
       seed_closes(etf, from: Date.new(2019, 1, 2), to: Date.new(2026, 12, 21))
