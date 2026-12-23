@@ -59,7 +59,7 @@
 
 <p class="article-formula">MFI = 100 − 100 ÷ (1 + Positive flow ÷ Negative flow)</p>
 
-<p>VantageLedger draws MFI(14) with lines at 80 and 20, the usual overbought and oversold levels (some traders prefer 90 and 10 for fewer, stronger signals). Because heavy-volume days count more, MFI can diverge from the RSI when a move happens on unusually light or heavy trading.</p>
+<p>The usual setting is 14 sessions, with lines at 80 and 20 for overbought and oversold (some traders prefer 90 and 10 for fewer, stronger signals). Because heavy-volume days count more, MFI can diverge from the RSI when a move happens on unusually light or heavy trading.</p>
 
 <p>Readings are read like the RSI. Nvidia's MFI was about 83 on October 6, 2026, above the 80 line on the day of its price high, and had fallen to about 27 by October 23. As with any oscillator, an overbought MFI in a strong uptrend can persist; it describes buying pressure, not a top.</p>
 
@@ -87,9 +87,11 @@
   <li><strong>Accumulation/Distribution Line (ADL):</strong> the running total of CMF's money flow volume, without the 20-day window. Like OBV, its level is arbitrary; read its direction.</li>
   <li><strong>Chaikin Oscillator:</strong> the 3-day exponential moving average of the ADL minus its 10-day EMA. It measures the momentum of accumulation rather than its level.</li>
   <li><strong>Klinger Volume Oscillator:</strong> Stephen Klinger's measure of "volume force", the difference between its 34- and 55-period EMAs, with a 13-period signal line. It is designed to catch longer-term money flow trends.</li>
-  <li><strong>Force Index:</strong> Alexander Elder's (Close − Previous close) × Volume, smoothed with a 13-period EMA by default. It combines the size of the move, its direction and the volume behind it.</li>
+  <li><strong>Force Index:</strong> Alexander Elder's (Close − Previous close) × Volume, usually smoothed with a 13-period EMA. It combines the size of the move, its direction and the volume behind it.</li>
   <li><strong>VWAP:</strong> the volume-weighted average price, Σ(Typical price × Volume) ÷ Σ Volume. Day traders compute it on intraday bars and reset it every session. On VantageLedger's daily chart, it is accumulated from the first bar visible on the chart, so it works as an <em>anchored</em> VWAP: the average price paid, weighted by volume, since the start of the range you are viewing. Change the date range and the line changes too.</li>
 </ul>
+
+<p>Our chart opens the MFI, the CMF and the Force Index on a shorter period, and draws every period you tick. To match this guide, tick 14 and untick 9 for the MFI, tick 20 and untick 10 for the CMF, and tick 13 and untick 9 for the Force Index.</p>
 
 <h2>Volume caveats: indexes, ETFs and crypto</h2>
 

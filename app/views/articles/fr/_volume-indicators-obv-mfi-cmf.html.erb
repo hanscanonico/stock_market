@@ -59,7 +59,7 @@
 
 <p class="article-formula">MFI = 100 − 100 ÷ (1 + Flux positif ÷ Flux négatif)</p>
 
-<p>VantageLedger trace le MFI 14 avec des lignes à 80 et 20, les seuils habituels de surachat et de survente (certains préfèrent 90 et 10 pour des signaux plus rares et plus marqués). Comme les séances à gros volume pèsent davantage, le MFI peut s'écarter du RSI quand un mouvement se fait sur des échanges inhabituellement faibles ou lourds.</p>
+<p>Le réglage habituel est de 14 séances, avec des lignes à 80 et 20 pour le surachat et la survente (certains préfèrent 90 et 10 pour des signaux plus rares et plus marqués). Comme les séances à gros volume pèsent davantage, le MFI peut s'écarter du RSI quand un mouvement se fait sur des échanges inhabituellement faibles ou lourds.</p>
 
 <p>On le lit comme le RSI. Le MFI de Nvidia valait environ 83 le 6 octobre 2026, au-dessus de 80 le jour de son sommet de cours, et était retombé vers 27 le 23 octobre. Comme pour tout oscillateur, un MFI en surachat peut durer dans une forte tendance haussière : il décrit une pression acheteuse, pas un sommet.</p>
 
@@ -87,9 +87,11 @@
   <li><strong>Accumulation/Distribution Line (ADL) :</strong> le cumul du volume de flux du CMF, sans fenêtre de 20 jours. Comme l'OBV, son niveau est arbitraire.</li>
   <li><strong>Oscillateur de Chaikin :</strong> la moyenne mobile exponentielle à 3 jours de l'ADL moins sa moyenne exponentielle à 10 jours. Il mesure la dynamique de l'accumulation plutôt que son niveau.</li>
   <li><strong>Oscillateur de Klinger :</strong> la mesure de « force du volume » de Stephen Klinger, différence entre ses moyennes exponentielles à 34 et 55 périodes, avec une ligne de signal à 13 périodes. Il vise les tendances de flux de plus long terme.</li>
-  <li><strong>Force Index :</strong> l'indicateur d'Alexander Elder, (Clôture − Clôture de la veille) × Volume, lissé par défaut sur une moyenne exponentielle à 13 périodes. Il combine l'ampleur du mouvement, son sens et le volume qui l'accompagne.</li>
+  <li><strong>Force Index :</strong> l'indicateur d'Alexander Elder, (Clôture − Clôture de la veille) × Volume, généralement lissé sur une moyenne exponentielle à 13 périodes. Il combine l'ampleur du mouvement, son sens et le volume qui l'accompagne.</li>
   <li><strong>VWAP :</strong> le prix moyen pondéré par les volumes, Σ(Prix typique × Volume) ÷ Σ Volume. Les day traders le calculent en intraday et le remettent à zéro chaque séance. Sur le graphique quotidien de VantageLedger, il est cumulé depuis la première barre visible : c'est donc un VWAP <em>ancré</em>, le prix moyen payé, pondéré par les volumes, depuis le début de la période affichée. Changez de période et la courbe change aussi.</li>
 </ul>
+
+<p>Notre graphique ouvre le MFI, le CMF et le Force Index sur une période plus courte, et trace toutes celles que vous cochez. Pour suivre ce guide, cochez 14 et décochez 9 pour le MFI, cochez 20 et décochez 10 pour le CMF, puis cochez 13 et décochez 9 pour le Force Index.</p>
 
 <h2>Les limites du volume : indices, ETF et cryptos</h2>
 

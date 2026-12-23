@@ -181,7 +181,7 @@ best-technical-indicators:
   category: technical_analysis
   slugs: { en: best-technical-indicators, fr: meilleurs-indicateurs-techniques }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [rsi-indicator, macd-indicator, moving-averages-sma-vs-ema, bollinger-bands, golden-cross-death-cross]
   instruments: [AAPL, NVDA, "^GSPC"]
 
@@ -189,7 +189,7 @@ rsi-indicator:
   category: technical_analysis
   slugs: { en: rsi-indicator, fr: indicateur-rsi }
   published_on: 2026-11-04
-  updated_on: 2026-12-22
+  updated_on: 2026-12-23
   related: [stochastic-oscillator, macd-indicator, stock-screener-guide, stock-alerts-technical-indicators]
   instruments: [AAPL, NVDA, TSLA, "^GSPC", BTC-USD]
 
@@ -222,7 +222,7 @@ golden-cross-death-cross:
   category: technical_analysis
   slugs: { en: golden-cross-death-cross, fr: golden-cross-et-death-cross }
   published_on: 2026-11-04
-  updated_on: 2026-12-22
+  updated_on: 2026-12-23
   related: [moving-averages-sma-vs-ema, macd-indicator, bull-vs-bear-market]
   instruments: ["^GSPC", "^NDX", BTC-USD]
 
@@ -246,7 +246,7 @@ average-true-range-atr:
   category: technical_analysis
   slugs: { en: average-true-range-atr, fr: indicateur-atr }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [bollinger-bands, adx-indicator, vix-volatility-index]
   instruments: [TSLA, AAPL, BTC-USD]
 
@@ -270,7 +270,7 @@ volume-indicators-obv-mfi-cmf:
   category: technical_analysis
   slugs: { en: volume-indicators-obv-mfi-cmf, fr: indicateurs-de-volume-obv-mfi-cmf }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [how-to-read-stock-charts, rsi-indicator, best-technical-indicators, stock-alerts-technical-indicators]
   instruments: [AAPL, NVDA, SPY]
 

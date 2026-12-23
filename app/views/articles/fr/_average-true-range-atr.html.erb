@@ -2,7 +2,7 @@
   <p class="article-takeaways-title">À retenir</p>
   <ul>
     <li>L'ATR (Average True Range) mesure l'amplitude typique d'une séance, en dollars, en euros ou en points, écarts d'ouverture compris. Il ne dit rien de la direction.</li>
-    <li>VantageLedger applique la méthode d'origine de Wilder : un ATR sur 14 séances, où chaque nouvelle valeur vaut (13 × ATR précédent + true range du jour) ÷ 14.</li>
+    <li>VantageLedger applique la méthode d'origine de Wilder. Sur 14 séances, chaque nouvelle valeur vaut (13 × ATR précédent + true range du jour) ÷ 14.</li>
     <li>Pour comparer des actifs, on divise l'ATR par le cours. Le 23 octobre 2026, l'ATR 14 représentait environ 0,95 % du cours pour le S&amp;P 500, 1,8 % pour Apple et 3,4 % pour Tesla.</li>
     <li>Un stop placé à 2 ou 3 ATR s'adapte au bruit normal de chaque actif, et dimensionner la position pour que cette distance corresponde à une part fixe du capital maintient un risque constant d'une opération à l'autre.</li>
   </ul>
@@ -34,7 +34,7 @@
 
 <p>La première valeur est la moyenne simple des 14 premiers true ranges ; les suivantes appliquent la formule récursive. Mathématiquement, c'est une moyenne mobile exponentielle de coefficient 1/14, plus lente que la moyenne exponentielle 14 jours habituelle (coefficient 2/15). Une séance extrême fait donc nettement monter l'ATR sans le dominer, et son influence s'estompe progressivement au lieu de disparaître d'un coup au bout de 14 jours.</p>
 
-<p>VantageLedger trace l'ATR 14 dans un panneau sous le graphique de cours, exactement selon cette méthode : les valeurs de cet article correspondent donc au graphique. D'autres périodes sont courantes : 10 pour des outils plus réactifs comme les canaux de Keltner et le Supertrend, 20 ou 22 pour des stops plus lents.</p>
+<p>VantageLedger trace l'ATR dans un panneau sous le graphique de cours, exactement selon cette méthode. Le panneau s'ouvre sur 7 séances : cochez 14 et décochez 7 pour retrouver les valeurs de cet article. D'autres périodes sont courantes : 10 pour des outils plus réactifs comme les canaux de Keltner et le Supertrend, 20 ou 22 pour des stops plus lents.</p>
 
 <h2>Ce que l'ATR dit, et ce qu'il ne dit pas</h2>
 
@@ -200,4 +200,4 @@
 <p>Non. L'ATR mesure l'ampleur des mouvements, pas leur sens. Il monte souvent le plus vite pendant les baisses, car les marchés baissiers sont généralement plus volatils que les marchés haussiers.</p>
 
 <h3>Quelle période VantageLedger utilise-t-il pour l'ATR ?</h3>
-<p>Par défaut, l'ATR du graphique est calculé sur 14 séances avec le lissage de Wilder. Le Supertrend et les canaux de Keltner utilisent leur propre ATR sur 10 séances.</p>
+<p>L'ATR du graphique s'ouvre sur 7 séances, avec le lissage de Wilder. Cochez 14 et décochez 7 pour le réglage habituel. Le Supertrend et les canaux de Keltner utilisent leur propre ATR sur 10 séances.</p>
