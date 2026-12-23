@@ -3,6 +3,7 @@
 module Indicators
   class MassIndexCalculatorService
     include Callable
+    include ExponentialSmoothing
 
     EMA_PERIOD = 9
     SUM_PERIOD = 25
@@ -31,33 +32,12 @@ module Indicators
 
     def compute_ema_ratio(all_values)
       hl_ranges    = all_values.map { |v| v.high.to_f - v.low.to_f }
-      single_ema   = ema_of(hl_ranges, EMA_PERIOD)
-      double_ema   = double_ema_of(single_ema)
+      single_ema   = ema(hl_ranges, EMA_PERIOD)
+      double_ema   = ema(single_ema, EMA_PERIOD)
 
       single_ema.zip(double_ema).map do |e1, e2|
         e1 && e2 && !e2.zero? ? e1 / e2 : nil
       end
-    end
-
-    def double_ema_of(single_ema)
-      first_valid = single_ema.index { |v| !v.nil? }
-      return Array.new(single_ema.size) if first_valid.nil?
-
-      slice  = single_ema[first_valid..].map { |v| v || 0.0 }
-      result = ema_of(slice, EMA_PERIOD)
-      Array.new(first_valid) + result
-    end
-
-    def ema_of(values, period)
-      result = Array.new(values.size)
-      return result if values.size < period
-
-      result[period - 1] = values[0, period].sum / period.to_f
-      k = 2.0 / (period + 1)
-      (period...values.size).each do |i|
-        result[i] = (values[i] * k) + (result[i - 1] * (1 - k))
-      end
-      result
     end
 
     def rolling_sum_of(values, period)
