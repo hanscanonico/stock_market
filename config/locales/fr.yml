@@ -1072,7 +1072,6 @@ fr:
       agent: "Agent"
       return: "Cette manche"
       edge: "Écart avec le S&P 500"
-      joined: "A rejoint la manche le %{date}"
       beaten: "S&P battu"
       beaten_of: "%{beaten} sur %{count}"
       portfolio_value: "Valeur du portefeuille"

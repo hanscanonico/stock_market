@@ -890,7 +890,6 @@ en:
       agent: "Agent"
       return: "This round"
       edge: "vs S&P 500"
-      joined: "Joined on %{date}"
       beaten: "Beat the S&P"
       beaten_of: "%{beaten} of %{count}"
       portfolio_value: "Portfolio Value"
