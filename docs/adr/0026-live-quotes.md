@@ -39,6 +39,9 @@ many requests could get the server refused.
 - **A price never goes back in time.** The source answers from several caches, each up to 5 minutes old, so
   a later answer can hold an older price. The newest one is kept, and is forgotten half an hour after the
   last request for it.
+- **The movers page adds the whole market's movers** from the opening until the nightly sync has stored the
+  session. They come from the source's ready rankings, three requests at most once a minute, and most of
+  the companies have no page here. `LiveQuotes::MoversBoard` keeps them.
 - **Lists follow their first 40 assets**, every 30 seconds, for two requests at most. A list ranked by the
   day's change keeps the daily closes it is ranked by.
 - **An instrument page draws the current session.** Its request asks for prices every 5 minutes instead of

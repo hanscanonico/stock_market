@@ -41,3 +41,25 @@ en:
       mexico_city: "Mexico City"
       kolkata: "Kolkata"
       riyadh: "Riyadh"
+    movers:
+      title: "The latest session, across the US market"
+      scope: "US-listed companies worth over about $2 billion. The biggest gains and losses are among shares at $5 or more. A symbol in bold has its page here."
+      expected: "Today's movers are on their way."
+      company: "Company"
+      volume: "%{shares} shares"
+      volume_format: "%n%u"
+      volume_units:
+        unit: ""
+        thousand: "K"
+        million: "M"
+        billion: "B"
+      lists:
+        gainers:
+          title: "Biggest gains"
+          none: "No company is up by more than 3% so far."
+        losers:
+          title: "Biggest losses"
+          none: "No company is down by more than 2.5% so far."
+        most_traded:
+          title: "Most traded"
+          none: "No company has traded over 5 million shares so far."

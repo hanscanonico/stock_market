@@ -1,0 +1,139 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "The market's movers of the day" do
+  include ActiveJob::TestHelper
+  include ActiveSupport::Testing::TimeHelpers
+
+  include_context "with live quotes"
+
+  # A Wednesday, at 3:24 PM in New York.
+  let(:now) { Time.utc(2026, 12, 23, 20, 24) }
+
+  before do
+    travel_to now
+    seed_asset_values(create(:stock, symbol: "NVDA", name: "Nvidia"), [Date.new(2026, 12, 21), Date.new(2026, 12, 22)]) { |_, i| { close: 100.0 + i } }
+  end
+
+  def publish_movers(**) = LiveQuotes::MoversBoard.write(market_movers(**))
+  def page = response.parsed_body
+  def texts(place) = page.css(place).map { |found| found.text.squish }
+
+  def poll(path = "/live-movers")
+    get path, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+  end
+
+  context "with a session that isn't stored yet" do
+    before do
+      publish_movers(gainers: [market_mover("SA", price: 24.65, change_percent: 14.5446)], losers: [market_mover("WIX", change_percent: -6.739)],
+                     most_traded: [market_mover("NVDA", price: 140.81, change_percent: 4.36, volume: 196_558_036)])
+    end
+
+    it "shows them above our own closes, with their time", :aggregate_failures do
+      get "/movers"
+
+      expect(texts("#live_movers p").first).to eq("Live · Dec 23, 2026, 3:24 PM in New York")
+      expect(texts("#today-gainers tbody tr")).to eq(["SA SA Inc. $24.65 +14.54%"])
+      expect(texts("#today-losers tbody tr")).to eq(["WIX WIX Inc. $10.00 -6.74%"])
+      expect(texts("#today-most-traded tbody tr")).to eq(["NVDA NVDA Inc. $140.81 197M shares +4.36%"])
+      expect(texts("#gainers tbody tr").sole).to include("NVDA").and include("+1.0%")
+    end
+
+    it "leads to the companies that have a page, and only to them" do
+      get "/movers"
+
+      expect(page.css("#live_movers a").pluck("href")).to eq(["/instruments/NVDA"])
+    end
+
+    it "speaks French" do
+      get "/fr/movers"
+
+      expect(texts("#today-most-traded tbody tr").sole).to include("197 M titres")
+      expect(texts("#live_movers h2")).to eq(["La dernière séance, sur tout le marché américain"])
+    end
+
+    it "comes back every minute, and asks for newer ones only then", :aggregate_failures do
+      poll
+      expect(response.headers).to include("X-Next-Update" => "60", "X-Robots-Tag" => "noindex")
+      expect(RefreshMarketMoversJob).not_to have_been_enqueued
+
+      travel 1.minute
+      poll
+      expect(response.body).to include("today-gainers")
+      expect(response.headers["X-Next-Update"]).to eq("2")
+      expect(RefreshMarketMoversJob).to have_been_enqueued.once
+    end
+
+    it "leaves the page to our own closes once they cover the session" do
+      seed_asset_values(Asset.find_by_symbol("NVDA"), [Date.new(2026, 12, 23)]) { { close: 105.0 } }
+      get "/movers"
+
+      expect(page.at_css("#live_movers").text).to be_blank
+    end
+  end
+
+  it "comes back at once for movers that came during its own request", :aggregate_failures do
+    allow(RefreshMarketMoversJob).to receive(:perform_later) { publish_movers(gainers: [market_mover("SA")]) }
+    poll
+
+    expect(response.body).not_to include("today-gainers")
+    expect(response.headers["X-Next-Update"]).to eq("2")
+  end
+
+  it "gives an answer without movers a minute" do
+    allow(RefreshMarketMoversJob).to receive(:perform_later) { publish_movers }
+    poll
+
+    expect(response.headers["X-Next-Update"]).to eq("60")
+  end
+
+  it "says which list is still empty" do
+    publish_movers(gainers: [market_mover("SA")])
+    get "/movers"
+
+    expect(texts("#today-losers p")).to eq(["No company is down by more than 2.5% so far."])
+  end
+
+  it "waits longer once the market has closed", :aggregate_failures do
+    publish_movers(gainers: [market_mover("SA")], trading: false)
+    get "/movers"
+    expect(texts("#live_movers p").first).to start_with("Market closed")
+
+    poll
+    expect(response.headers["X-Next-Update"]).to eq("300")
+  end
+
+  it "calls late prices delayed" do
+    publish_movers(gainers: [market_mover("SA", at: 16.minutes.ago)])
+    get "/movers"
+
+    expect(texts("#live_movers p").first).to eq("Delayed · Dec 23, 2026, 3:08 PM in New York")
+  end
+
+  describe "the room kept for them" do
+    def expected?
+      get "/movers"
+      page.at_css(".movers-expected").present?
+    end
+
+    it "is there once the session has opened", :aggregate_failures do
+      expect(expected?).to be(true)
+
+      travel_to Time.utc(2026, 12, 23, 14, 29)
+      expect(expected?).to be(false)
+    end
+
+    it "is gone on a weekend, during a pause and with the feature switched off", :aggregate_failures do
+      travel_to(Time.utc(2026, 12, 26, 20)) { expect(expected?).to be(false) }
+
+      LiveQuotes::Board.pause(1.minute)
+      expect(expected?).to be(false)
+
+      travel 2.minutes
+      Flipper.disable(:live_quotes)
+      expect(expected?).to be(false)
+      expect(page.at_css("[data-controller='live-quotes']")).to be_nil
+    end
+  end
+end

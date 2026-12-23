@@ -70,6 +70,7 @@ Rails.application.routes.draw do
     end
     get "live-markets", to: "live_quotes#markets", as: :live_markets, defaults: { format: :turbo_stream }
     get "live-prices", to: "live_quotes#list", as: :live_prices, defaults: { format: :turbo_stream }
+    get "live-movers", to: "live_quotes#movers", as: :live_movers, defaults: { format: :turbo_stream }
     resources :articles, only: %i[index show], param: :slug
     resources :investment_simulations, only: :index do
       get :asset_options, on: :collection

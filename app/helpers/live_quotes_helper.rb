@@ -29,9 +29,15 @@ module LiveQuotesHelper
 
   def market_name(asset) = t("live_quotes.markets.#{asset.symbol.gsub(/\W/, '').downcase}")
 
-  def live_quote_time(live)
-    t("live_quotes.time", date: l(live.local_time.to_date, format: :session), place: live_quote_place(live.zone),
-                          time: l(live.local_time, format: t("live_quotes.clock")))
+  def live_quote_time(local_time)
+    t("live_quotes.time", date: l(local_time.to_date, format: :session),
+                          time: l(local_time, format: t("live_quotes.clock")),
+                          place: live_quote_place(local_time.time_zone.tzinfo.name))
+  end
+
+  # 196,558,036 shares are "197M", or "197 M" in French.
+  def short_volume(shares)
+    number_to_human(shares, units: :"live_quotes.movers.volume_units", format: t("live_quotes.movers.volume_format"))
   end
 
   def daily_change_date(asset)

@@ -9,17 +9,19 @@ class RefreshLiveQuotesJob < ApplicationJob
 
   queue_as :quotes
 
-  def perform(symbols, day: false)
-    return if enqueued_at && enqueued_at < EXPIRES_AFTER.ago
+  before_perform { throw :abort if enqueued_at && enqueued_at < EXPIRES_AFTER.ago }
 
+  rescue_from PriceSources::FetchError do |error|
+    refused = error.is_a?(PriceSources::LiveRequest::RateLimitedError)
+    LiveQuotes::Board.pause(refused ? PAUSE_ONCE_REFUSED : PAUSE)
+    logger.warn("#{self.class.name}: #{error.message}")
+  end
+
+  def perform(symbols, day: false)
     symbols.each_slice(PriceSources::YahooQuotesService::MAX_SYMBOLS) do |slice|
       break if LiveQuotes::Board.paused? || !LiveQuotes::Board.request_allowed?(list: symbols.many?)
 
       LiveQuotes::Board.write(PriceSources::YahooQuotesService.call(symbols: slice, day: day), asked: slice)
     end
-  rescue PriceSources::FetchError => e
-    refused = e.is_a?(PriceSources::YahooQuotesService::RateLimitedError)
-    LiveQuotes::Board.pause(refused ? PAUSE_ONCE_REFUSED : PAUSE)
-    logger.warn("RefreshLiveQuotesJob: #{e.message}")
   end
 end

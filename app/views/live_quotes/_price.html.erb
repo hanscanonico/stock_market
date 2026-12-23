@@ -5,7 +5,7 @@
       <div class="asset-price"><%= instrument_price(asset, live.price) %></div>
       <p class="asset-price-meta">
         <span class="live-quote-status is-<%= live.status %>"><%= t("live_quotes.status.#{live.status}") %></span>
-        · <%= live_quote_time(live) %>
+        · <%= live_quote_time(live.local_time) %>
       </p>
       <%= render "live_quotes/change", asset: asset, change: live.change, since: t("live_quotes.since") %>
       <% if live.day_range %>

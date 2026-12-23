@@ -12,5 +12,15 @@ RSpec.shared_context "with live quotes" do
                           opens_at: 1.hour.ago, closes_at: 1.hour.from_now, fetched_at: Time.current, points: points, drawn_at: drawn_at, **attributes)
   end
 
+  def market_mover(symbol, at: Time.current, **attributes)
+    LiveQuotes::MarketMovers::Mover.new(symbol: symbol, name: "#{symbol} Inc.", price: 10.0, change_percent: 5.0,
+                                        volume: 6_000_000, at: at, **attributes)
+  end
+
+  def market_movers(gainers: [], losers: [], most_traded: [], trading: true)
+    LiveQuotes::MarketMovers.new(lists: { gainers: gainers, losers: losers, most_traded: most_traded },
+                                 trading: trading, fetched_at: Time.current)
+  end
+
   def publish(*quotes, asked: quotes.map(&:symbol)) = LiveQuotes::Board.write(quotes, asked: asked)
 end
