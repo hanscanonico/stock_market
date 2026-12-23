@@ -41,6 +41,9 @@
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.examples.more") %></h2>
   <ul class="arena-rulebook">
     <li><%= t("arena.examples.guide") %> <%= link_to @page.guide.headline, article_path(@page.guide.slug) %></li>
+    <% if @page.compared? %>
+      <li><%= link_to t("arena.asset_strategies.headline", asset: @page.example.asset_in_text), arena_asset_strategies_path(@page.symbol.downcase) %></li>
+    <% end %>
     <% if @page.win_rates? %><li><%= link_to t("arena.win_rate.headline"), arena_win_rate_path %></li><% end %>
     <% if @page.stop_loss_tests? %><li><%= link_to t("arena.stop_loss.see"), arena_stop_loss_path %></li><% end %>
     <% @page.others.each do |other| %>

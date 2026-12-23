@@ -8,7 +8,7 @@
       <tr>
         <th scope="col"><%= t("arena.examples.table.strategy") %></th>
         <% singles.symbols.each do |symbol| %>
-          <th scope="col" class="text-right"><%= t("arena.examples.assets.#{symbol.downcase}.label") %></th>
+          <th scope="col" class="text-right"><%= arena_asset_heading(symbol, singles) %></th>
         <% end %>
       </tr>
     </thead>

@@ -11,7 +11,7 @@ module Arena
       @singles = singles
     end
 
-    delegate :symbols, :templates, :result, :starts_on, :data_through, to: :@singles
+    delegate :symbols, :templates, :result, :compared, :starts_on, :data_through, to: :@singles
 
     def rates = @singles.win_rates
     def holding = @singles.holding(WinRates::SYMBOL)

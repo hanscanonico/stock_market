@@ -1,0 +1,25 @@
+en:
+  arena:
+    asset_strategies:
+      headline: "Which trading strategy worked best on %{asset}?"
+      see: "See the full comparison"
+      best:
+        ahead: "“%{best}” finished first of the %{total} strategies tested on %{asset}. It turned %{stake} into %{value}. Simply holding made it %{holding}."
+        behind: "“%{best}” finished first of the %{total} strategies tested on %{asset}, but behind simply holding. It turned %{stake} into %{value}. Holding made it %{holding}."
+      calmest: "No strategy fell less than “%{calmest}”: %{drop} at worst, against %{holding} when holding."
+      chart:
+        three: "The strategy that finished first, the one that fell the least, and simply holding."
+        two: "The strategy that finished first, which also fell the least, and simply holding."
+      ranking: "The strategies, from best to worst"
+      elsewhere:
+        heading: "Did the winner also win elsewhere?"
+        tally:
+          zero: "“%{best}” didn't finish first on any of the other assets we test."
+          one: "“%{best}” also finished first on %{count} of the %{total} other assets we test."
+          other: "“%{best}” also finished first on %{count} of the %{total} other assets we test."
+        luck: "With several strategies on one asset, one always finishes first. That alone says little about the years to come."
+        first: "First there"
+        rank: "“%{best}” there"
+      offer: "Start from “%{best}” on this asset, change its rules or its dates, and run it on the same prices."
+      instrument: "%{asset}: chart and key figures"
+      seo_title: "%{label} Trading Strategies: %{total} Backtests Compared"
