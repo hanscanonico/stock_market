@@ -21,8 +21,10 @@ backtests.
 - **A holding is restated from that close.** `Arena::HoldingsService` compares the price paid with the
   close stored for that day now, and scales the shares and the entry price so that the money spent stays
   the same. One ratio covers splits and dividends, and a close the source corrects.
-- **Only a ratio that makes sense counts.** Once the stored splits are taken out, it must lie between a
-  half and two. Otherwise the bar is a bad one, such as pence for pounds, and the holding stays as bought.
+- **Only a close that its neighbours confirm counts.** Another close within a week must be within about a
+  quarter of it. Otherwise the bar is a bad one, such as pence for pounds, and the holding stays as bought.
+  Stored splits can't tell: a Paris share's history is rescaled during the session its split takes effect,
+  a day before the split itself is stored.
 - **It is computed at each reading and not saved**, so it can't be applied twice and mends itself with the
   bar. The sale saves the shares sold.
 - **Every reader goes through it**: rebalancing, snapshots, settlement, Claude's brief and the agent page.

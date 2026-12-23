@@ -20,8 +20,6 @@ RSpec.describe Arena::HoldingsService do
 
   def holding = described_class.call(round: round).sole
 
-  def split(on:, ratio: 4) = stock.asset_values.find_by!(date: on).update!(stock_splits: ratio)
-
   it "leaves a holding alone while the close it was bought at stands" do
     store(stock, monday => 400, monday + 1 => 404)
     hold(stock, price: 400)
@@ -52,7 +50,6 @@ RSpec.describe Arena::HoldingsService do
 
     before do
       store(stock, ((monday - 10)..monday).index_with { |_date| 100 }.merge(monday + 1 => 101))
-      split(on: monday + 1)
       bought
     end
 
@@ -95,13 +92,23 @@ RSpec.describe Arena::HoldingsService do
     expect(Arena::ValuationService.call(round: round, on: monday + 1)).to be_within(0.01).of(1_000)
   end
 
-  it "doesn't follow a close that neither a split nor a dividend explains, such as pence for pounds" do
+  it "doesn't follow a close far from all those around it, such as pence for pounds" do
+    store(stock, friday => 4000, monday => 40, monday + 1 => 4100)
     hold(stock, price: 4000)
-    store(stock, monday => 40)
     expect(holding).not_to be_changed
 
-    stock.asset_values.sole.update_columns(close: 0)
+    stock.asset_values.where(date: ..monday).update_all(close: 0)
     expect(holding).not_to be_changed
+  end
+
+  it "follows a history rescaled on both sides of the purchase, or on the only side stored" do
+    store(stock, monday => 100, monday + 1 => 130, monday + 2 => 124)
+    hold(stock, price: 400)
+    expect(holding.entry_price).to eq(100)
+
+    stock.asset_values.where(date: (monday + 1)..).delete_all
+    store(stock, friday => 85)
+    expect(holding.entry_price).to eq(100)
   end
 
   it "keeps the purchase as it was without that day's close, or without knowing the day" do
