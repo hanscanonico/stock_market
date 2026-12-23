@@ -29,6 +29,14 @@ RSpec.describe Arena::ExitLimitStudyService do
     expect(results[nil].max_drawdown_pct).to be_between(-13, -10)
   end
 
+  it "sells once the target is reached, then waits, and changes nothing below it", :aggregate_failures do
+    described_class.call(example: example)
+
+    expect(results[[:take_profit, 10]].final_value).to be_between(109_900, 111_000)
+    expect(results[[:take_profit, 10]].final_value).to be < results[nil].final_value
+    expect(results[[:take_profit, 20]].final_value).to eq(results[nil].final_value)
+  end
+
   it "adds a trailing stop to the strategy's own exit, which would otherwise give way to it", :aggregate_failures do
     sells = []
     allow(Arena::ReplayService).to receive(:call).and_wrap_original do |replay, **run|

@@ -14,6 +14,8 @@ RSpec.describe "The files of the Arena's studies" do
   end
 
   it "gives each test with and without a stop, strategies in the pages' order", :aggregate_failures do
+    allow(Arena::ExitLimitResult).to receive(:examples)
+      .and_return(%w[golden_cross breakout].map { |key| Arena::Example.find(key, "SPY") })
     create(:arena_exit_limit_result, :with_limits, example_key: "breakout", final_value: 117_450.25)
     create(:arena_exit_limit_result, :with_limits, example_key: "golden_cross")
 

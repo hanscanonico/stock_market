@@ -10,6 +10,13 @@ RSpec.describe "Arena profit target tests" do
     end
   end
 
+  def store_stops
+    levels = Arena::ExitLimitResult::LEVELS.fetch(:stop_loss)
+    [%w[golden_cross SPY], %w[golden_cross AAPL], %w[breakout SPY]].product(levels).each do |(key, symbol), level|
+      create(:arena_exit_limit_result, example_key: key, example_symbol: symbol, stop_loss: level)
+    end
+  end
+
   def table_rows(index)
     response.parsed_body.css("table")[index].css("tbody tr").map { |row| row.css("th, td").map { |cell| cell.text.squish } }
   end
@@ -54,7 +61,7 @@ RSpec.describe "Arena profit target tests" do
   end
 
   it "gives its own file, without the stops", :aggregate_failures do
-    create(:arena_exit_limit_result, example_key: "breakout", stop_loss: 5)
+    store_stops
     get "/alpha-arena/take-profit.csv"
 
     lines = CSV.parse(response.body, headers: true)
@@ -62,7 +69,7 @@ RSpec.describe "Arena profit target tests" do
     expect(lines.pluck("take_profit_pct").tally).to eq(nil => 3, "10" => 3, "20" => 3, "50" => 3)
 
     get "/alpha-arena/stop-loss.csv"
-    expect(CSV.parse(response.body, headers: true).pluck("stop_loss_pct").tally).to eq(nil => 3, "5" => 1)
+    expect(CSV.parse(response.body, headers: true).pluck("stop_loss_pct").tally).to eq(nil => 3, "5" => 3, "10" => 3, "20" => 3)
   end
 
   it "is in French too, with its figures" do
@@ -73,12 +80,18 @@ RSpec.describe "Arena profit target tests" do
              "laissé moins dans 1.")
   end
 
+  it "keeps the file back with the page while the first run has too few tests", :aggregate_failures do
+    allow(Arena::ExitLimitResult).to receive(:examples).and_return(Arena::Example.all.select(&:symbol))
+
+    get arena_take_profit_path
+    expect(response).to redirect_to(arena_examples_path)
+    get "/alpha-arena/take-profit.csv"
+    expect(response).to have_http_status(:not_found)
+  end
+
   it "waits for its own tests, without holding back the stop-losses", :aggregate_failures do
     Arena::ExitLimitResult.where.not(take_profit: nil).delete_all
-    levels = Arena::ExitLimitResult::LEVELS.fetch(:stop_loss)
-    [%w[golden_cross SPY], %w[golden_cross AAPL], %w[breakout SPY]].product(levels).each do |(key, symbol), level|
-      create(:arena_exit_limit_result, example_key: key, example_symbol: symbol, stop_loss: level)
-    end
+    store_stops
 
     get arena_take_profit_path
     expect(response).to redirect_to(arena_examples_path)
