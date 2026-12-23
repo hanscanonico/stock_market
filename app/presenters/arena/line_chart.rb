@@ -12,8 +12,10 @@ module Arena
       "claude_opus" => "#0F7A4D", "claude_sonnet" => "#3572C6", "claude_haiku" => "#C27A12",
       "random_monkey" => "#9A4FA8"
     }.freeze
-    MONEY = { style: "currency", currency: "USD", maximumFractionDigits: 0 }.freeze
+    MONEY = { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }.freeze
     PERCENT = { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }.freeze
+
+    LOCALES = { en: "en-US", fr: "fr-FR" }.freeze
 
     module_function
 
@@ -25,7 +27,7 @@ module Arena
     def every_day(dates) = (dates.min..dates.max).to_a
 
     def payload(dates, lines)
-      { labels: dates.map { |date| I18n.l(date, format: :session) }, datasets: lines }
+      { labels: dates.map { |date| I18n.l(date, format: :chart) }, datasets: lines }
     end
 
     def line(label, points, color: AGENT_COLOR)
@@ -46,7 +48,7 @@ module Arena
     end
 
     def options(format, y_axis: {})
-      { responsive: true, maintainAspectRatio: false,
+      { responsive: true, maintainAspectRatio: false, locale: LOCALES.fetch(I18n.locale),
         interaction: { mode: "index", intersect: false },
         scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8, maxRotation: 0, autoSkipPadding: 16 } },
                   y: { ticks: { format: format, maxTicksLimit: 6 } }.merge(y_axis) },

@@ -81,16 +81,16 @@
                 </td>
                 <td class="text-sm"><%= row[:asset].processed_name %></td>
                 <td class="font-mono text-sm text-right"><%= arena_quantity(row[:shares]) %></td>
-                <td class="font-mono text-sm text-right"><%= format_asset_price(row[:position].entry_price, row[:asset].currency_or_usd) %></td>
-                <td class="font-mono text-sm text-right"><%= row[:entry_fee] ? number_to_currency(row[:entry_fee]) : "—" %></td>
+                <td class="font-mono text-sm text-right"><%= arena_price(row[:position].entry_price, row[:asset].currency_or_usd) %></td>
+                <td class="font-mono text-sm text-right"><%= arena_money(row[:entry_fee], precision: 2) %></td>
                 <td class="font-mono text-sm text-right">
-                  <%= format_asset_price(row[:current_price], row[:asset].currency_or_usd) %>
+                  <%= arena_price(row[:current_price], row[:asset].currency_or_usd) %>
                   <% if row[:price_note] %>
                     <div class="text-xs text-muted font-normal"><%= row[:price_note] %></div>
                   <% end %>
                 </td>
                 <td class="font-mono text-sm text-right <%= arena_return_class(row[:unrealized_pnl]&.to_f) %>">
-                  <%= row[:unrealized_pnl] ? number_to_currency(row[:unrealized_pnl]) : "—" %>
+                  <%= arena_money(row[:unrealized_pnl], precision: 2) %>
                 </td>
               </tr>
             <% end %>
@@ -134,10 +134,10 @@
                     <%= link_to trade.asset.symbol, instrument_path(symbol: trade.asset.symbol) %>
                   </td>
                   <td class="font-mono text-sm text-right"><%= arena_quantity(trade.shares) %></td>
-                  <td class="font-mono text-sm text-right"><%= format_asset_price(trade.price, trade.asset.currency_or_usd) %></td>
-                  <td class="font-mono text-sm text-right"><%= number_to_currency(trade.fee) %></td>
+                  <td class="font-mono text-sm text-right"><%= arena_price(trade.price, trade.asset.currency_or_usd) %></td>
+                  <td class="font-mono text-sm text-right"><%= arena_money(trade.fee, precision: 2) %></td>
                   <td class="font-mono text-sm text-right <%= arena_return_class(trade.cash_delta.to_f) %>">
-                    <%= number_to_currency(trade.cash_delta) %>
+                    <%= arena_money(trade.cash_delta, precision: 2) %>
                   </td>
                 </tr>
               <% end %>

@@ -12,7 +12,7 @@ module ArenaSettingsHelper
   end
 
   def arena_setting_number(setting, value)
-    number = number_with_precision(value, precision: 10, strip_insignificant_zeros: true)
+    number = arena_quantity(value, precision: 10)
     setting.limit? ? t("arena.indicator_settings.percent", value: number) : number
   end
 

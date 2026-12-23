@@ -118,6 +118,10 @@
   background: var(--paper-sunken);
 }
 
+.arena-follow {
+  white-space: normal; /* its French text is wider than a small phone */
+}
+
 .arena-notes {
   max-width: 46rem;
 }

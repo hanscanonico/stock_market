@@ -5,6 +5,7 @@ fr:
       best: "Pour l'instant, %{name} : %{share} de ses achats ont fait mieux que le S&P 500 sur les mêmes jours, contre %{random} pour des achats au hasard."
       none: "Pour l'instant, aucune ne fait mieux que le hasard : %{random} des achats de l'agent aléatoire ont fait mieux que le S&P 500 sur les mêmes jours."
       ahead:
+        zero: "Selon cette mesure, %{count} stratégie sur %{total} devance l'agent aléatoire."
         one: "Selon cette mesure, %{count} stratégie sur %{total} devance l'agent aléatoire."
         other: "Selon cette mesure, %{count} stratégies sur %{total} devancent l'agent aléatoire."
       sample: "Le calcul porte sur %{measured} achats depuis le %{date}, dans des manches de toutes les durées."

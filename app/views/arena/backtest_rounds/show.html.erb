@@ -27,19 +27,19 @@
   <div class="grid grid-4 gap-4 mb-6">
     <div class="card">
       <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.agent.starting_cash") %></div>
-      <div class="font-mono font-semibold"><%= number_to_currency(round.starting_cash) %></div>
+      <div class="font-mono font-semibold"><%= arena_money(round.starting_cash, precision: 2) %></div>
     </div>
     <div class="card">
       <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.backtests.rounds.final_value") %></div>
-      <div class="font-mono font-semibold"><%= number_to_currency(round.final_value) %></div>
+      <div class="font-mono font-semibold"><%= arena_money(round.final_value, precision: 2) %></div>
     </div>
     <div class="card">
       <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.backtests.rounds.return") %></div>
-      <div class="font-mono font-semibold <%= arena_return_class(round.return_pct&.to_f) %>"><%= number_to_percentage(round.return_pct, precision: 2) %></div>
+      <div class="font-mono font-semibold <%= arena_return_class(round.return_pct&.to_f) %>"><%= arena_pct(round.return_pct) %></div>
     </div>
     <div class="card">
       <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.table.fees") %></div>
-      <div class="font-mono font-semibold"><%= number_to_currency(round.fees_paid) %></div>
+      <div class="font-mono font-semibold"><%= arena_money(round.fees_paid, precision: 2) %></div>
     </div>
   </div>
 
@@ -68,8 +68,8 @@
               <td><%= t("arena.agent.#{trade.side}") %></td>
               <td class="font-mono text-sm text-right"><%= arena_quantity(trade.shares) %></td>
               <td class="font-mono text-sm text-right"><%= arena_quantity(trade.price) %></td>
-              <td class="font-mono text-sm text-right"><%= number_to_currency(trade.fee) %></td>
-              <td class="font-mono text-sm text-right <%= arena_return_class(trade.cash_delta.to_f) %>"><%= number_to_currency(trade.cash_delta) %></td>
+              <td class="font-mono text-sm text-right"><%= arena_money(trade.fee, precision: 2) %></td>
+              <td class="font-mono text-sm text-right <%= arena_return_class(trade.cash_delta.to_f) %>"><%= arena_money(trade.cash_delta, precision: 2) %></td>
             </tr>
           <% end %>
         </tbody>

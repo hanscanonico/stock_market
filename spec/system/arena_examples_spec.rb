@@ -178,7 +178,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
     click_link "Croix dorée\u00a0: la stratégie à l'épreuve"
 
     expect(page).to have_current_path("/fr/alpha-arena/examples/golden-cross")
-    expect(page).to have_text("$100,000 sont devenus $112,000")
+    expect(page).to have_text("100 000 $ sont devenus 112 000 $", normalize_ws: true)
   end
 
   it "stays out of search engines and promises results while there are none", :aggregate_failures do

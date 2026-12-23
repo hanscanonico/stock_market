@@ -57,7 +57,7 @@ RSpec.describe "Arena market falls" do
     it "speaks French" do
       get arena_market_falls_path(locale: :fr)
 
-      expect(text(".arena-lead")).to eq("Dans les chutes de 20% ou plus, les stratégies ont moins perdu que la simple conservation " \
+      expect(text(".arena-lead")).to eq("Dans les chutes de 20 % ou plus, les stratégies ont moins perdu que la simple conservation " \
                                         "dans 2 cas sur 3. Une fois le prix revenu à son ancien sommet, elles faisaient mieux " \
                                         "qu'elle dans 1 cas sur 3.")
     end

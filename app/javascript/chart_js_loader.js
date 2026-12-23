@@ -8,7 +8,7 @@ export async function loadChartJs() {
   }
   if (typeof window.Chart === "undefined") return false
 
-  window.Chart.defaults.locale = "en-US" // pages write their figures so in both languages
+  window.Chart.defaults.locale = "en-US" // as most pages write their figures in both languages; the Arena sets its own
   window.Chart.defaults.scales.linear.ticks.callback = axisLabel
   window.Chart.defaults.plugins.tooltip.callbacks.label = amountLabel
   return true

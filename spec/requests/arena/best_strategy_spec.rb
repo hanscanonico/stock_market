@@ -76,7 +76,7 @@ RSpec.describe "Arena best strategy" do
     it "speaks French", :aggregate_failures do
       get arena_best_strategy_path(locale: :fr)
 
-      expect(text(".arena-lead")).to eq("« Croix dorée » arrive en tête de 4 stratégies. Sa place moyenne est de 1.7, et elle a fini " \
+      expect(text(".arena-lead")).to eq("« Croix dorée » arrive en tête de 4 stratégies. Sa place moyenne est de 1,7, et elle a fini " \
                                         "parmi les 3 premières sur 3 des 3 actifs. La simple conservation a tout de même " \
                                         "rapporté plus sur 2 actifs sur 3.")
     end

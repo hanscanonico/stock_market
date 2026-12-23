@@ -113,7 +113,7 @@ RSpec.describe "Arena Claude page" do
       buy(create(:arena_agent, strategy_key: "claude_haiku", horizon: "week"), rising)
       get "/fr/alpha-arena/claude"
 
-      expect(section.at("p").text).to include("2 d'entre eux ont déjà", "1 (50%) a fait mieux que le S&P 500")
+      expect(section.at("p").text).to include("2 d'entre eux ont déjà", "1 (50\u00A0%) a fait mieux que le S&P 500")
     end
 
     it "leaves the section out until a purchase has a later close" do

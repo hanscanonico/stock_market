@@ -12,13 +12,13 @@
   </td>
   <td class="font-mono text-sm text-right <%= arena_return_class(row[:current_return]) %>">
     <% if row[:current_return] %>
-      <%= number_to_percentage(row[:current_return], precision: 2) %>
+      <%= arena_pct(row[:current_return]) %>
     <% else %>
       <span class="text-muted"><%= t("arena.agents.index.not_started") %></span>
     <% end %>
   </td>
   <td class="font-mono text-sm text-right">
-    <%= row[:current_value] ? number_to_currency(row[:current_value]) : "—" %>
+    <%= arena_money(row[:current_value], precision: 2) %>
   </td>
   <td>
     <% if row[:email_switch] %>
