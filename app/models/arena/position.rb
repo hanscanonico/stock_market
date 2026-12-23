@@ -12,5 +12,12 @@ module Arena
     enum :status, STATUSES.index_with { |s| s }, prefix: true
 
     validates :shares, :entry_price, :entry_date, :status, presence: true
+
+    # The same money at another entry price, as after a split: twice the shares at half the price. Not saved.
+    def restate(close)
+      ratio = entry_price / close
+      assign_attributes(shares: shares * ratio, entry_price: close,
+                        entry_usd_price: entry_usd_price && (entry_usd_price / ratio))
+    end
   end
 end

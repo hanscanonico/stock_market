@@ -139,8 +139,10 @@ RSpec.describe "Alpha Arena" do
                           assetable: build(:assets_foreign_exchange, base_currency: "USD", quote_currency: "CNY"))
     create(:stock_value, asset: pair, date: Date.current, base_price: 6.67)
     round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
-    create(:arena_position, round: round, asset: pair, shares: 19_980.02, entry_price: 6.8, entry_usd_price: 1)
-    create(:arena_trade, round: round, asset: pair, shares: 19_980.02, price: 6.8, fee: 19.98, cash_delta: -20_000)
+    position = create(:arena_position, round: round, asset: pair, shares: 19_980.02, entry_price: 6.8,
+                                       entry_usd_price: 1)
+    create(:arena_trade, round: round, asset: pair, shares: 19_980.02, price: 6.8, fee: 19.98, cash_delta: -20_000,
+                         executed_on: position.entry_date)
 
     visit alpha_arena_agent_path(agent.slug)
 

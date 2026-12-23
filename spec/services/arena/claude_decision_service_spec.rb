@@ -93,12 +93,12 @@ RSpec.describe Arena::ClaudeDecisionService do
     it "shortlists a held position no analyst flags, with its entry price" do
       stale = stock_with_history("OLDY", 90, through: as_of - 20)
       round = create(:arena_round, agent: agent, started_on: as_of.beginning_of_week, ends_on: as_of.end_of_week)
-      create(:arena_position, round: round, asset: stale, entry_price: 100, entry_date: as_of.beginning_of_week)
+      create(:arena_position, round: round, asset: stale, entry_price: 90, entry_date: as_of.beginning_of_week)
 
       decision = described_class.call(agent: agent, as_of: as_of, client: client)
 
       oldy_row = decision.input_payload["candidates"].find { |row| row["symbol"] == "OLDY" }
-      expect(oldy_row).to include("flagged_by" => [], "holding" => include("entry_price" => 100.0))
+      expect(oldy_row).to include("flagged_by" => [], "holding" => include("entry_price" => 90.0))
       expect(decision.input_payload.dig("portfolio", "opening_new_round")).to be(false)
     end
   end

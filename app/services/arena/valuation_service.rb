@@ -10,8 +10,8 @@ module Arena
     end
 
     def call
-      positions = @round.positions.status_open.includes(:asset).to_a
-      Valuation.new(market: StoredMarket.new, on: @on).total(positions, cash: @round.cash_balance)
+      Valuation.new(market: StoredMarket.new, on: @on)
+               .total(HoldingsService.call(round: @round), cash: @round.cash_balance)
     end
   end
 end

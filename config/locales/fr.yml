@@ -1097,6 +1097,7 @@ fr:
         return: "Rendement"
       positions: "Positions ouvertes"
       no_positions: "Aucune position ouverte."
+      positions_note: "Les quantités et les prix d'entrée tiennent compte des divisions d'actions, des dividendes et des cours corrigés depuis chaque achat."
       quantity: "Quantité"
       fees: "Frais"
       entry_price: "Prix d'entrée"

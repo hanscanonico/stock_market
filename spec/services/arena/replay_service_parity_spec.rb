@@ -8,6 +8,8 @@ RSpec.describe Arena::ReplayService do
   let(:ends_on) { Date.new(2025, 3, 14) }
   let(:history_from) { Date.new(2024, 8, 1) }
 
+  before { stub_const("Arena::PricedDay::DATED_RIGHT_SINCE", history_from) }
+
   def walk(seed, dates, start: 100.0, drift: 0.0)
     rng = Random.new(seed)
     close = start

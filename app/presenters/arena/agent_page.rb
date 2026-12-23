@@ -141,7 +141,7 @@ module Arena
 
     def marks
       @marks ||= Arena::Valuation.new(market: Arena::StoredMarket.new, on: @latest)
-                                 .marks(@round.positions.status_open.includes(:asset).to_a)
+                                 .marks(HoldingsService.call(round: @round))
     end
 
     def equity

@@ -23,6 +23,21 @@ RSpec.describe "Arena agent detail page" do
     expect(page).to have_css("td.font-mono", text: "10")
   end
 
+  context "with a holding whose stock has split two for one since" do
+    it "shows the shares it holds now, and says why they aren't those of the purchase" do
+      bought_on = Date.current - 3
+      stock = create(:stock, symbol: "SPLT", currency: "USD")
+      create(:stock_value, asset: stock, date: bought_on, base_price: 100)
+      create(:arena_position, round: agent.current_round, asset: stock, shares: 7, entry_price: 200,
+                              entry_date: bought_on)
+
+      visit alpha_arena_agent_path("momentum-rider")
+
+      expect(find("tr", text: "SPLT")).to have_text("14").and have_text("$100.00")
+      expect(page).to have_text("Quantities and entry prices account for splits")
+    end
+  end
+
   it "links back to the leaderboard" do
     visit alpha_arena_agent_path("momentum-rider")
     click_link I18n.t("arena.agent.back")

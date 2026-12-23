@@ -10,7 +10,7 @@ module Arena
     end
 
     def open_positions
-      @round.positions.status_open.includes(:asset).order(:id).to_a # cash rounds per trade, so sell order counts
+      HoldingsService.call(round: @round)
     end
 
     def cash

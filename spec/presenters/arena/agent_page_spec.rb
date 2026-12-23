@@ -113,7 +113,8 @@ RSpec.describe Arena::AgentPage do
       round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
       position = create(:arena_position, round: round, asset: stock, shares: 10, entry_price: 100,
                                          entry_usd_price: 100)
-      create(:arena_trade, round: round, asset: stock, shares: 10, price: 100, fee: 0.5, cash_delta: -1000.5)
+      create(:arena_trade, round: round, asset: stock, shares: 10, price: 100, fee: 0.5, cash_delta: -1000.5,
+                           executed_on: position.entry_date)
 
       rows = described_class.build(slug: agent.slug).positions
 
@@ -136,8 +137,10 @@ RSpec.describe Arena::AgentPage do
                               assetable: build(:assets_foreign_exchange, base_currency: "EUR", quote_currency: "USD"))
         create(:stock_value, asset: pair, date: Date.current, open: 1.2, high: 1.2, low: 1.2, close: 1.2)
         round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
-        create(:arena_position, round: round, asset: stock, shares: 10, entry_price: 100, entry_usd_price: 110)
-        create(:arena_trade, round: round, asset: stock, shares: 10, price: 100, fee: 0.55, cash_delta: -1100.55)
+        position = create(:arena_position, round: round, asset: stock, shares: 10, entry_price: 100,
+                                           entry_usd_price: 110)
+        create(:arena_trade, round: round, asset: stock, shares: 10, price: 100, fee: 0.55, cash_delta: -1100.55,
+                             executed_on: position.entry_date)
 
         row = described_class.build(slug: agent.slug).positions.first
 
@@ -154,9 +157,10 @@ RSpec.describe Arena::AgentPage do
                               assetable: build(:assets_foreign_exchange, base_currency: "USD", quote_currency: "CNY"))
         create(:stock_value, asset: pair, date: Date.current, base_price: 7)
         round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
-        create(:arena_position, round: round, asset: pair, shares: 19_980.02, entry_price: 6.8, entry_usd_price: 1)
+        position = create(:arena_position, round: round, asset: pair, shares: 19_980.02, entry_price: 6.8,
+                                           entry_usd_price: 1)
         create(:arena_trade, round: round, asset: pair, shares: 19_980.02, price: 6.8, fee: 19.98,
-                             cash_delta: -20_000)
+                             cash_delta: -20_000, executed_on: position.entry_date)
 
         row = described_class.build(slug: agent.slug).positions.first
 
