@@ -1,4 +1,4 @@
-<% set_seo(title: t("arena.results.seo.title"), description: t("arena.results.seo.description"), canonical: arena_results_url, noindex: false) %>
+<% set_seo(title: t("arena.results.seo.title"), description: arena_results_description(@results.record), canonical: arena_results_url, noindex: false) %>
 <% arena_feed_discovery %>
 
 <div class="container mt-6">

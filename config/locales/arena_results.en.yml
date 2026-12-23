@@ -47,4 +47,5 @@ en:
       seo:
         title: "Alpha Arena Results: Who Beat the S&P 500?"
         description: "AI models and rule-based strategies against the S&P 500: the winner of every finished paper-trading round, with final standings after costs."
+        answer: "Over %{rounds} trading rounds since %{date}, strategies run by AI models, fixed rules and chance beat the S&P 500 %{share} of the time. See who won each round, after costs."
         round_title: "Alpha Arena Results, %{horizon}: %{period}"

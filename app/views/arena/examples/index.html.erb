@@ -1,4 +1,4 @@
-<% set_seo(title: t("arena.examples.seo.title"), description: t("arena.examples.seo.description"), canonical: arena_examples_url, noindex: @page.examples.empty?) %>
+<% set_seo(title: t("arena.examples.seo.title"), description: @page.seo_description, canonical: arena_examples_url, noindex: @page.examples.empty?) %>
 
 <div class="container mt-6">
   <p class="text-sm mb-2"><%= link_to t("arena.agent.back"), alpha_arena_path %></p>

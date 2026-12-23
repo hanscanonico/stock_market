@@ -57,5 +57,6 @@ fr:
       seo:
         title: "Stratégies de trading face au marché : les tests"
         description: "Croix dorée, RSI, MACD, moyenne à 200 jours : des stratégies connues testées sur jusqu'à dix ans de prix réels, frais compris, face à la simple conservation."
+        answer: "Croix dorée, RSI, MACD et d'autres\_: sur %{total} tests d'un seul actif, jusqu'à dix ans de prix réels, %{won} battent la simple conservation et %{calmer} ont limité la plus forte baisse."
         example_title: "%{name} : backtest de la stratégie, %{from}-%{to}"
         single_title: "%{name} : backtest, %{from}-%{to}"

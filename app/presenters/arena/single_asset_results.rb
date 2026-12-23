@@ -32,11 +32,12 @@ module Arena
       values.first if values.one?
     end
 
-    def tally
+    def counts
       results = @stored.values
-      I18n.t("arena.examples.single.tally", total: results.size, won: results.count(&:beat_holding?),
-                                            calmer: results.count(&:fell_less?))
+      { total: results.size, won: results.count(&:beat_holding?), calmer: results.count(&:fell_less?) }
     end
+
+    def tally = I18n.t("arena.examples.single.tally", **counts)
 
     def holding_tally
       I18n.t("arena.examples.single.holding_tally", count: @stored.values.count { |result| stance(result)&.held })

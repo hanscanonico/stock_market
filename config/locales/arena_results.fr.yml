@@ -47,4 +47,5 @@ fr:
       seo:
         title: "Résultats d'Alpha Arena : qui bat le S&P 500 ?"
         description: "Des modèles d'IA et des stratégies à règles fixes face au S&P 500 : le vainqueur de chaque manche terminée, en argent fictif, et le classement final, frais compris."
+        answer: "Sur %{rounds} manches depuis le %{date}, les stratégies (IA, règles fixes ou hasard) ont battu le S&P 500 dans %{share} des cas. Le vainqueur de chaque manche, frais compris."
         round_title: "Résultats d'Alpha Arena, %{horizon} : %{period}"

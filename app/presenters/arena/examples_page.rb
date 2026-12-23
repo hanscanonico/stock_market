@@ -24,6 +24,12 @@ module Arena
     def stop_loss_tests? = StopLossPage.build.present?
     def settings_tests? = IndicatorSettingsPage.build.present?
 
+    def seo_description
+      return I18n.t("arena.examples.seo.description") unless singles.many?
+
+      I18n.t("arena.examples.seo.answer", **singles.counts)
+    end
+
     def winners_line
       return I18n.t("arena.examples.none_yet") if examples.empty?
       return if examples.one?
