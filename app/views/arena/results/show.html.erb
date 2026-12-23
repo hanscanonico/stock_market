@@ -35,6 +35,9 @@
   <div class="arena-notes text-xs text-muted mt-4">
     <p><%= t("arena.results.note") %></p>
     <p><%= t("arena.benchmark.note") %></p>
+    <% if @round.priced_a_session_back? %>
+      <p><%= t("arena.results.priced_a_session_back", date: arena_date(Arena::PricedDay::DATED_RIGHT_SINCE)) %></p>
+    <% end %>
   </div>
 
   <nav class="flex flex-between flex-wrap gap-4 mt-6 text-sm" aria-label="<%= t("arena.results.other_rounds") %>">

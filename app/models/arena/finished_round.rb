@@ -63,6 +63,8 @@ module Arena
       @first_entrant ||= entries.min_by(&:started_on)
     end
 
+    def priced_a_session_back? = started_on < PricedDay::DATED_RIGHT_SINCE
+
     def beaten_count
       entries.count { |entry| entry.edge_pct&.positive? }
     end

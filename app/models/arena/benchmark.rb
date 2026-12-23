@@ -29,6 +29,11 @@ module Arena
       new(symbol: symbol, from: dates.first, to: dates.last).series(dates, stake: stake)
     end
 
+    # The same beside a live agent, over the closes that its runs traded at.
+    def self.live_series(dates)
+      dates.zip(series(dates.map { |date| PricedDay.for(date) }).map(&:last)).select(&:last)
+    end
+
     def initialize(from:, to:, symbol: SYMBOL)
       bars = Assets::Value.joins(:asset).where(assets: { symbol: symbol }, date: (from - CARRY_DAYS)..to)
                           .where("close > 0").order(:date).pluck(:date, :close, "assets.currency")
@@ -40,6 +45,8 @@ module Arena
       exit = close_on(to)
       Backtest.return_pct(exit, entry) if entry && exit
     end
+
+    def live_return_pct(from:, to:) = return_pct(from: PricedDay.for(from), to: PricedDay.for(to))
 
     def series(dates, stake:)
       closes = dates.map { |date| close_on(date) }

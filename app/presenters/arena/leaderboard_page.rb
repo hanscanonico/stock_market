@@ -62,7 +62,7 @@ module Arena
     def benchmark_row
       return @benchmark_row if defined?(@benchmark_row)
 
-      return_pct = benchmark&.return_pct(from: board_start, to: latest_date)
+      return_pct = benchmark&.live_return_pct(from: board_start, to: latest_date)
       @benchmark_row = return_pct && BenchmarkRow.new(since: board_start, return_pct: return_pct)
     end
 

@@ -56,7 +56,7 @@ module Arena
     end
 
     def benchmark_line
-      series = Benchmark.series(dates)
+      series = Benchmark.live_series(dates)
       [LineChart.benchmark(I18n.t("arena.benchmark.name"), growth(series.to_h))] if series.any?
     end
   end

@@ -69,7 +69,7 @@ module Arena
 
     def chart_data
       dates = equity.map(&:first)
-      benchmark = Benchmark.series(dates)
+      benchmark = Benchmark.live_series(dates)
       lines = [LineChart.line(@agent.name, money(equity))]
       lines << LineChart.benchmark(I18n.t("arena.benchmark.name"), money(benchmark)) if benchmark.any?
       LineChart.payload(dates, lines)

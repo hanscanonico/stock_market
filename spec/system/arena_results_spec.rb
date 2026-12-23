@@ -119,6 +119,15 @@ RSpec.describe "Alpha Arena — finished rounds" do
     expect(page).to have_text("These standings are provisional")
   end
 
+  it "says which closes the first rounds traded at, on their pages alone", :aggregate_failures do
+    [22, 29].each { |day| settle(winner, ends: Date.new(2026, 11, day), rank: 1, return_pct: 4) }
+
+    visit arena_result_path("week", "2026-11-22")
+    expect(page).to have_text("Before Nov 23, 2026, most assets were traded and valued at the close of the session before")
+    visit arena_result_path("week", "2026-11-29")
+    expect(page).to have_no_text("the session before")
+  end
+
   it "names a retired agent without a link to its page", :aggregate_failures do
     winner.update!(active: false)
 

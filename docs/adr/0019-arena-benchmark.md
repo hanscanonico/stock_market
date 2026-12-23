@@ -34,5 +34,12 @@ closes are adjusted for dividends, so it includes them.
 - Rounds settled before this date were backfilled from the closes stored at migration time.
 - Rounds settled before 2026-12-22 were ranked again, once, by the gap among rounds that end
   together. Their returns didn't move, only some ranks and wins.
+- Before 2026-11-23 a run traded and valued stocks, futures and crypto, most of every book, at the closes
+  of the session before the date it carries. SPY was measured from that date, so agent and index covered
+  different days. `Arena::PricedDay` maps a run's date to the day of those closes, and the 162 settled
+  rounds that began before then were measured again, once, on 2026-12-23. No return, trade or rank moved.
+  From 2026-11-09 on, indexes and ETFs already had their own day's close, so for a round that held them
+  the two still differ by a session on that part. Allowing for it changes who beat SPY in no round.
+- Since 2026-12-22 a run carries the date of the newest closes it has, not one from the calendar.
 - A round settled while SPY has no price keeps no benchmark return. It counts as not beaten, and
   is ranked by its own return.

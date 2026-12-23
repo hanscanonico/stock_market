@@ -122,7 +122,7 @@ RSpec.describe Arena::LeaderboardPage do
   end
 
   describe "#standings" do
-    let(:today) { Date.new(2026, 11, 20) }
+    let(:today) { Date.new(2026, 12, 11) }
 
     def open_round(name, value:, started_on: today - 4)
       round = create(:arena_round, agent: create(:arena_agent, horizon: "week", name: name), started_on: started_on)
@@ -161,6 +161,15 @@ RSpec.describe Arena::LeaderboardPage do
         expect(page.rows.to_h { |row| [row[:agent].name, row[:edge]] }).to eq("Early" => 1.0, "Late" => 1.9231)
         expect(names(page)).to eq(["Late", "Early", "S&P 500"])
       end
+    end
+
+    it "measures the S&P 500 from the close that an early round first traded at" do
+      { 18 => 400, 19 => 500 }.each do |day, close|
+        create(:stock_value, asset: Asset.find_by_symbol("SPY"), date: Date.new(2026, 11, day), base_price: close)
+      end
+      open_round("Early", value: 100_000, started_on: Date.new(2026, 11, 19))
+
+      expect(described_class.build(params: {}).benchmark_row.return_pct).to eq(27.5)
     end
 
     context "without a price for the S&P 500" do

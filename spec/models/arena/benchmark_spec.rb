@@ -89,6 +89,26 @@ RSpec.describe Arena::Benchmark do
     end
   end
 
+  describe "live runs, dated a day after their closes until November 22, 2026" do
+    let(:dates) { [Date.new(2026, 11, 20), Date.new(2026, 11, 23), Date.new(2026, 11, 24)] }
+
+    before { spy_closes("2026-11-19" => 100, "2026-11-20" => 200, "2026-11-23" => 110, "2026-11-24" => 120) }
+
+    it "values the index at those closes, beside the dates of the runs" do
+      expect(described_class.live_series(dates)).to eq(dates.zip([100_000, 110_000, 120_000]))
+    end
+
+    it "measures its return between them" do
+      benchmark = described_class.new(from: dates.first, to: dates.last)
+
+      expect(benchmark.live_return_pct(from: dates.first, to: dates.last)).to eq(20)
+    end
+
+    it "is empty without a price" do
+      expect(described_class.live_series([Date.new(2025, 3, 3)])).to eq([])
+    end
+  end
+
   describe "#return_pct" do
     subject(:benchmark) { described_class.new(from: dates.first, to: dates.last) }
 

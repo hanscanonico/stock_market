@@ -29,6 +29,7 @@ fr:
         began_late: "Cette manche a commencé le %{started_on} au lieu du %{due_on}."
         closed_late: "Cette manche devait finir le %{ends_on}. Elle a été clôturée en retard, car l'Arena était en panne."
         provisional: "Ce classement est provisoire : au moins un agent n'a pas encore clôturé cette manche."
+      priced_a_session_back: "Avant le %{date}, la plupart des actifs étaient échangés et évalués à la clôture de la séance qui précède chaque date affichée. Le S&P 500 est mesuré entre ces mêmes clôtures."
       joined: "Arrivé le %{date}"
       previous: "← Manche précédente"
       next: "Manche suivante →"

@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe Arena::AiChart do
-  let(:today) { Date.new(2026, 11, 20) }
+  let(:today) { Date.new(2026, 12, 11) }
 
   def record(strategy_key, name, from:, values:)
     agent = create(:arena_agent, strategy_key: strategy_key, name: name)
@@ -25,6 +25,18 @@ RSpec.describe Arena::AiChart do
       expect(chart.since).to eq(today - 4)
       expect(lines).to eq("Claude Opus" => [0.0, 0.04], "Random Monkey" => [0.0, -0.1], "S&P 500 (SPY)" => [0.0, 0.02])
     end
+  end
+
+  it "follows the S&P 500 over the closes that early runs traded at" do
+    friday = Date.new(2026, 11, 20)
+    record("claude_opus", "Claude Opus (Week)", from: friday, values: [100_000] * 5)
+    record("random_monkey", "Random Monkey (Week)", from: friday, values: [100_000] * 5)
+    spy = create(:etf, symbol: "SPY")
+    { -1 => 100, 0 => 200, 4 => 110 }.each { |day, close| create(:stock_value, asset: spy, date: friday + day, base_price: close) }
+
+    index = described_class.build(horizon: "week", on: friday + 4).data[:datasets].last
+
+    expect(index[:data].values_at(0, -1)).to eq([0.0, 0.1])
   end
 
   it "waits for a day no agent missed before drawing" do
