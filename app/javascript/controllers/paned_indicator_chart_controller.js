@@ -106,7 +106,8 @@ export default class extends Controller {
   #createChart(labels, datasets) {
     const stock = this.#stockChart()
     const rightPad = stock?.chartArea ? Math.max(0, stock.width - stock.chartArea.right) : 4
-    const { type = "line", yMin, yMax } = this.settingsValue
+    const { type = "line", yMin, yMax, yTickValues } = this.settingsValue
+    const placesMarks = yTickValues && [yMin, yMax].every(Number.isFinite)
 
     const ctx = this.canvasTarget.getContext("2d")
     this.#chart = new window.Chart(ctx, {
@@ -137,6 +138,10 @@ export default class extends Controller {
             },
             ...(yMin !== undefined && { min: yMin }),
             ...(yMax !== undefined && { max: yMax }),
+            // Chart.js would offer round steps, such as 0, 20, 40, and the callback can only take marks away.
+            ...(placesMarks && {
+              afterBuildTicks: (scale) => { scale.ticks = yTickValues.map((value) => ({ value })) }
+            }),
             ticks: this.#tickOptions(),
             grid: { color: this.#gridColor() }
           }

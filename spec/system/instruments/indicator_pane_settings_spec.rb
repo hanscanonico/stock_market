@@ -31,9 +31,6 @@ RSpec.describe "Indicator pane settings", :js do
           yMin: y.min ?? null,
           yMax: y.max ?? null,
           maxTicksLimit: y.ticks.maxTicksLimit ?? null,
-          shownTicks: [-100, 0, 10, 30, 50, 70, 100].filter((v) => (
-            y.ticks.callback.call(chart.scales.y, v, 0, [{ value: v }]) !== null
-          )),
           referenceLines: chart.data.datasets.map((d) => d.label).filter((l) => l?.startsWith("_ref")),
           gridAtZero: typeof y.grid.color === "function" ? gridAt(0) : y.grid.color,
           gridAtSeventy: typeof y.grid.color === "function" ? gridAt(70) : y.grid.color
@@ -42,17 +39,24 @@ RSpec.describe "Indicator pane settings", :js do
     JS
   end
 
+  def marks_of(kind)
+    canvas = find(".indicator-pane[data-pane-kind='#{kind}'] canvas") do |found|
+      page.evaluate_script("Chart.getChart(arguments[0])?.height > 0", found)
+    end
+    page.evaluate_script("Chart.getChart(arguments[0]).scales.y.ticks.map(({ label }) => label)", canvas)
+  end
+
   it "draws a config-less pane as an unbounded line with no reference lines" do
     expect(rendered_pane("atr", atr_periods: [14])).to include(
       "type" => "line", "yMin" => nil, "yMax" => nil, "maxTicksLimit" => 4,
-      "shownTicks" => [-100, 0, 10, 30, 50, 70, 100],
       "referenceLines" => [], "gridAtZero" => "rgba(0,0,0,0.05)"
     )
+    expect(marks_of("atr").size).to be > 1
   end
 
-  it "draws a band pane with its y range, ticks and band lines" do
+  it "draws a band pane with its y range and band lines" do
     expect(rendered_pane("rsi", rsi_periods: [14])).to include(
-      "type" => "line", "yMin" => 0, "yMax" => 100, "shownTicks" => [0, 30, 50, 70, 100],
+      "type" => "line", "yMin" => 0, "yMax" => 100,
       "referenceLines" => %w[_ref70 _ref30], "gridAtSeventy" => "rgba(150,150,150,0.4)"
     )
   end
@@ -62,5 +66,24 @@ RSpec.describe "Indicator pane settings", :js do
       "type" => "bar", "yMin" => nil, "yMax" => nil, "referenceLines" => %w[_ref0],
       "gridAtZero" => "rgba(100,100,100,0.4)"
     )
+  end
+
+  it "labels every mark of the panes with a fixed range" do
+    panes = IndicatorConfig::REGISTRY.values.select { |config| config.pane.key?("yMin") }
+    enabled = panes.to_h do |config|
+      config.takes_period? ? ["#{config.kind}_periods", [config.default_period]] : ["#{config.kind}_enabled", 1]
+    end
+
+    visit instrument_path(symbol: stock.symbol, **enabled)
+
+    panes.each do |config|
+      expect(marks_of(config.kind)).to eq(config.pane.fetch("yTickValues")), "#{config.kind} shows other marks"
+    end
+  end
+
+  it "labels only the marks within reach on a pane whose range follows the data" do
+    visit instrument_path(symbol: stock.symbol, cci_periods: [14])
+
+    expect(marks_of("cci")).to eq([-100, 0, 100])
   end
 end
