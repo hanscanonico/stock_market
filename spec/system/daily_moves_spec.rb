@@ -55,6 +55,7 @@ RSpec.describe "Days of 1%, 2% or more" do
       expect(summaries.first).to eq(["1 % ou plus en 2026, au 2 janvier 2026 : 1 séance.", "2 % ou plus en 2026, au 2 janvier 2026 : 1 séance."])
       expect(rows("CAC 40 : fréquence de ces séances").last).to eq("5 % ou plus | 0 | 0 | —")
       expect(rows("S&P 500 : fréquence de ces séances").last).to eq("5 % ou plus | 0 | 1 | 1 sur 1 001")
+      expect(page).to have_link(href: "/fr/biggest-stock-moves", count: 2)
     end
   end
 

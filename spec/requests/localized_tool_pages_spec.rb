@@ -21,6 +21,7 @@ RSpec.describe "French tool and support pages" do
     "/cac-40-stocks" => "/fr/cac-40-stocks",
     "/largest-etfs" => "/fr/largest-etfs",
     "/most-volatile-stocks" => "/fr/most-volatile-stocks",
+    "/biggest-stock-moves" => "/fr/biggest-stock-moves",
     "/index-statistics" => "/fr/index-statistics",
     "/holding-periods" => "/fr/holding-periods",
     "/monthly-investing-results" => "/fr/monthly-investing-results",
