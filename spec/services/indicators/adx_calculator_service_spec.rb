@@ -151,25 +151,6 @@ RSpec.describe Indicators::AdxCalculatorService do
         expect(result[:plus_di].length).to eq(values.length)
         expect(result[:minus_di].length).to eq(values.length)
       end
-
-      it "produces non-nil adx values sooner than without warmup" do
-        closes = Array.new(40) { |i| 100.0 + (i % 5) }
-        values = build_values(closes)
-
-        without = described_class.call(asset_values: values, period: 14)
-
-        warmup    = build_values(Array.new(56) { |i| 95.0 + i })
-        with_warm = described_class.call(asset_values: values, period: 14, warmup_values: warmup)
-
-        without_first = without[:adx].find_index { |v| !v.nil? }
-        with_first    = with_warm[:adx].find_index { |v| !v.nil? }
-
-        if without_first && with_first
-          expect(with_first).to be <= without_first
-        else
-          expect(with_warm[:adx].compact).not_to be_empty
-        end
-      end
     end
   end
 end

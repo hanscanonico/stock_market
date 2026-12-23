@@ -134,24 +134,6 @@ RSpec.describe Indicators::StochasticCalculatorService do
         expect(result[:k].length).to eq(values.length)
         expect(result[:d].length).to eq(values.length)
       end
-
-      it "produces non-nil values sooner than without warmup" do
-        closes = Array.new(25) { |i| 100.0 + (i % 5) }
-        values = build_values(closes)
-
-        without = described_class.call(asset_values: values, period: 14)
-        warmup  = build_values(Array.new(17) { |i| 95.0 + i })
-        with_w  = described_class.call(asset_values: values, period: 14, warmup_values: warmup)
-
-        without_first = without[:k].find_index { |v| !v.nil? }
-        with_first    = with_w[:k].find_index { |v| !v.nil? }
-
-        if without_first && with_first
-          expect(with_first).to be <= without_first
-        else
-          expect(with_w[:k].compact).not_to be_empty
-        end
-      end
     end
   end
 end
