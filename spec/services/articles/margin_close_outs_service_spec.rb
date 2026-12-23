@@ -20,6 +20,12 @@ RSpec.describe Articles::MarginCloseOutsService do
     expect(result.sole.percents[60]).to be_within(0.001).of(50)
   end
 
+  it "counts a loss that comes on the last session of the horizon" do
+    seed("EURUSD=X", dipping_on: 60)
+
+    expect(result.sole.percents[60]).to be_within(0.001).of(50)
+  end
+
   it "measures each pair at its own leverage, in the order asked for", :aggregate_failures do
     seed("AUDJPY=X")
     seed("EURUSD=X")
