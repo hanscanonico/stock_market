@@ -3,8 +3,6 @@
 module Arena
   # Every number of the ready-made strategies, moved a little, over all the assets they are tested on.
   class IndicatorSettingsPage
-    ENOUGH = 0.75 # of today's tests: the first run takes minutes, and its first results prove nothing
-
     # One number of one strategy, over the assets.
     Row = Data.define(:template, :setting, :tests) do
       def total = tests.size * setting.steps.size
@@ -16,7 +14,7 @@ module Arena
     # Nil until enough tests are stored.
     def self.build
       tests = SettingResult.recent.setting_tests
-      new(tests: tests) if tests.any? && tests.size >= SettingResult.examples.size * ENOUGH
+      new(tests: tests) if SettingResult.enough?(tests)
     end
 
     def initialize(tests:)

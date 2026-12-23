@@ -108,6 +108,10 @@
   cursor: default;
 }
 
+.assets-table td.arena-benchmark-cell {
+  background: var(--paper-sunken);
+}
+
 .arena-notes {
   max-width: 46rem;
 }

@@ -43,6 +43,8 @@ RSpec.describe "Arena win rates" do
         .to eq([["—", "$105,000"], ["90%", "$52,500"], ["30%", "$112,000"]])
       expect(rows("The win rate of every test")).to eq([["S&P 500 (SPY)", "3 of 4", "90%", "30%"],
                                                         ["Nasdaq-100 (QQQ)", "—", "80%", "50%"]])
+      expect(response.parsed_body.css("[aria-label='The win rate of every test'] thead th").map { |cell| cell.text.squish })
+        .to eq(["Asset", "Golden cross", "RSI 30 to 70", "200-day average"])
     end
 
     it "marks the tests that beat holding, in words too" do

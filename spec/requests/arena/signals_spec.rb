@@ -54,6 +54,7 @@ RSpec.describe "Arena signals" do
         .to eq([["S&P 500 (SPY)", "1 of 2", "Invested since Dec 2, 2024", "In cash since Apr 24", "—"],
                 ["Nasdaq-100 (QQQ)", "1 of 2", "—", "Invested since Apr 30", "In cash no trade yet"]])
       expect(columns("What each strategy holds")).to eq(["Asset", "Invested", "Golden cross", "Breakout", "RSI 30 to 70"])
+      expect(response.parsed_body.css("[role=region]").pluck("aria-label")).to start_with("What each strategy holds", "Latest signals")
     end
 
     it "leaves a test that a failed renewal left behind out of every count", :aggregate_failures do

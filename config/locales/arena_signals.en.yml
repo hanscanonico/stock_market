@@ -38,7 +38,7 @@ en:
       offer:
         heading: "Follow a strategy by email"
         body: "Open a strategy on one asset to get an email each time it buys or sells. Or write your own rules and test them on past prices."
-      seo_title: "Trading Signals Today: %{count} Strategies on SPY, QQQ, Gold and Bitcoin"
+      seo_title: "Trading Signals Today: %{count} Strategies on Stocks, Gold and Bitcoin"
       llms_txt:
         title: "Trading signals today: which strategies are invested?"
-        description: "What well-known trading strategies hold now on the S&P 500, the Nasdaq-100, gold, US Treasuries, Bitcoin and large US stocks such as Apple, Nvidia and Tesla, since when, and their trades of the last days. Updated once a day."
+        description: "What well-known trading strategies hold now on the S&P 500, the Nasdaq-100, the Russell 2000, gold, silver, US Treasuries, Bitcoin and large US stocks such as Apple, Nvidia and Tesla, since when, and their trades of the last days. Updated once a day."

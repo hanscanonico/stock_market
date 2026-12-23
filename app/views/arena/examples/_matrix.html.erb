@@ -15,7 +15,7 @@
       <% singles.symbols.each do |symbol| %>
         <tr class="asset-table-row">
           <th scope="row"><%= arena_asset_heading(symbol, singles) %></th>
-          <td class="font-mono text-right"><%= arena_money(singles.holding(symbol)) %></td>
+          <td class="font-mono text-right arena-benchmark-cell"><%= arena_money(singles.holding(symbol)) %></td>
           <% singles.templates.each do |template| %>
             <% result = singles.result(template, symbol) %>
             <td class="font-mono text-right">

@@ -38,7 +38,7 @@ fr:
       offer:
         heading: "Suivre une stratégie par e-mail"
         body: "Ouvrez une stratégie sur un actif pour recevoir un e-mail à chaque achat ou vente. Ou écrivez vos propres règles et testez-les sur les prix passés."
-      seo_title: "Signaux de trading du jour\_: %{count} stratégies sur le S&P 500, l'or et le Bitcoin"
+      seo_title: "Signaux de trading du jour\_: %{count} stratégies sur les actions, l'or et le Bitcoin"
       llms_txt:
         title: "Signaux de trading du jour\_: quelles stratégies sont investies\_?"
-        description: "Ce que des stratégies de trading connues détiennent en ce moment sur le S&P 500, le Nasdaq-100, l'or, les obligations d'État américaines, le Bitcoin et de grandes actions américaines comme Apple, Nvidia et Tesla, depuis quand, et leurs transactions des derniers jours. Mis à jour une fois par jour."
+        description: "Ce que des stratégies de trading connues détiennent en ce moment sur le S&P 500, le Nasdaq-100, le Russell 2000, l'or, l'argent, les obligations d'État américaines, le Bitcoin et de grandes actions américaines comme Apple, Nvidia et Tesla, depuis quand, et leurs transactions des derniers jours. Mis à jour une fois par jour."
