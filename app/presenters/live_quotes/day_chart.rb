@@ -18,6 +18,7 @@ module LiveQuotes
       prices.size > FEWEST_POINTS && at_exchange(@quote.drawn_until).to_date == @quote.local_time.to_date
     end
 
+    def prices = points.map(&:last)
     def line = points.map { |at, price| "#{across(at)},#{height_of(price)}" }.join(" ")
     def previous_close_height = height_of(previous_close)
     def first_price = prices.first
@@ -32,8 +33,6 @@ module LiveQuotes
     def points
       @points ||= @quote.points.to_a.select { |at, _| at < @quote.at.to_i } << [@quote.at.to_i, @quote.price]
     end
-
-    def prices = points.map(&:last)
 
     # The whole session, so the line grows towards the closing time. Before the opening, the source still
     # gives the last session with the hours of the next one.

@@ -41,6 +41,15 @@ RSpec.describe "Live quotes" do
         .to eq("Price since the opening: from $100.50 at 2:15 PM to $102.50")
     end
 
+    it "lies within the day's range, even if the source started that over since" do
+      ranges = [[102.4, 102.6], [99.5, 101.0]].map do |low, high|
+        publish(live_quote("AAPL", price: 102.5, points: points, low: low, high: high))
+        ask[/Day's range: \S+ to \S+/]
+      end
+
+      expect(ranges).to eq(["Day's range: $100.50 to $102.60", "Day's range: $99.50 to $102.50"])
+    end
+
     it "speaks French", :aggregate_failures do
       publish(live_quote("AAPL", price: 97.0, points: points, low: 96.5, high: 103.0))
 

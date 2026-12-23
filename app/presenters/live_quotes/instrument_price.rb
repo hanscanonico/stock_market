@@ -48,7 +48,8 @@ module LiveQuotes
       @quote&.drawn_at.nil? ? Board.expected?(asset.symbol) : @quote.just_opened?(@now)
     end
 
-    def day_range = (@quote if quoted? && @quote.low && @quote.high)
+    # The source starts a currency's low and high over at 22:00 UTC, two hours before the end of its session.
+    def day_range = ([@quote.low, @quote.high, *day_chart&.prices].minmax if quoted? && @quote.low && @quote.high)
 
     def stale? = @quote.nil? || @quote.stale?(@now)
     def undrawn? = @quote.nil? || @quote.undrawn?(@now)
