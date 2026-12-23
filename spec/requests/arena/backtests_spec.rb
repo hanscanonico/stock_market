@@ -353,7 +353,7 @@ RSpec.describe "Arena::Backtests" do
                                             equity: [["2025-03-03", 100_000.0], ["2025-03-28", 112_000.0]], **attributes)
       end
 
-      def table = response.parsed_body.css(".arena-comparison tr").map { |row| row.css("th, td").map { |cell| cell.text.squish } }
+      def table = response.parsed_body.css("#comparison tr").map { |row| row.css("th, td").map { |cell| cell.text.squish } }
 
       let(:origin) { finished_test }
       let(:backtest) do

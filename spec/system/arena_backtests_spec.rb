@@ -114,9 +114,9 @@ RSpec.describe "Alpha Arena — backtests" do
     visit current_path
 
     expect(page).to have_text(/this test had \$[\d,]+ (more|less) than the one you started from/)
-    expect(page).to have_css(".arena-comparison tr", text: /Settings.*: 2.*: 1/)
+    expect(page).to have_css("#comparison tr", text: /Settings.*: 2.*: 1/)
     click_link "Before"
-    expect(page).to have_no_css(".arena-comparison")
+    expect(page).to have_no_css("#comparison")
   end
 
   it "links to backtests from the Arena" do
