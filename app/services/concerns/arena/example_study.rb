@@ -12,10 +12,10 @@ module Arena
       @window = Backtest.status_succeeded.without_series.find_by(@example.key)
     end
 
-    def replay(config)
+    def replay(config, starts_on: window.starts_on, ends_on: window.data_through)
       agent = Agent.new(strategy_key: "custom_rules", horizon: Agent::CONTINUOUS, public: true,
                         config: StrategyRegistry.config_for("custom_rules", config))
-      ReplayService.call(agent: agent, starts_on: window.starts_on, ends_on: window.data_through, late_starts: false)
+      ReplayService.call(agent: agent, starts_on: starts_on, ends_on: ends_on, late_starts: false)
     end
 
     def row(run, **fields)

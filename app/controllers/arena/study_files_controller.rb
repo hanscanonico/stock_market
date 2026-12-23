@@ -6,7 +6,8 @@ module Arena
   class StudyFilesController < ActionController::API
     RESULTS = { "stop-loss" => ExitLimitFile.new(kinds: %i[stop_loss trailing_stop]),
                 "take-profit" => ExitLimitFile.new(kinds: %i[take_profit]),
-                "indicator-settings" => SettingResult, "single-asset" => SingleAssetResults }.freeze
+                "indicator-settings" => SettingResult, "single-asset" => SingleAssetResults,
+                "buy-and-hold" => StockResult }.freeze
 
     def show
       results = RESULTS.fetch(params[:study])

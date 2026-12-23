@@ -1,0 +1,44 @@
+en:
+  arena:
+    buy_and_hold:
+      headline: "Do trading strategies beat buy and hold?"
+      answer: "On %{stocks} US stocks over ten years, %{strategies} well-known strategies made more than simply holding in %{beat} of the %{total} tests."
+      scope: "One stock at a time, from %{from} to %{to}. These are all the stocks we follow that trade in the US and have at least eleven years of prices."
+      groups:
+        heading: "It depends on what the stock did"
+        stocks: "Stocks"
+        beat: "Tests where a strategy made more"
+        lost: "Lost money"
+        gained: "Less than doubled the money"
+        doubled: "Made 2 to 4 times the money"
+        soared: "Made 4 times the money or more"
+        note: "Nobody knows in advance which line a stock will end up on."
+      strategies:
+        heading: "Strategy by strategy"
+        beat: "Made more than holding"
+        median: "Typical final amount"
+        average: "Average final amount"
+        lost: "Lost money"
+        calmer: "Smaller worst drop"
+        invested: "Time invested"
+        note: "What %{stake} became on each stock. Typical means that half of the stocks ended higher and half lower. The average is what %{stake} split equally between all the stocks would have become. The time invested is the typical one too, and the other columns are shares of the stocks."
+      why:
+        heading: "Why holding is hard to beat"
+        few: "A few stocks make a large part of the gain. The best %{top} of the %{stocks} brought %{share} of what holding all of them made. A strategy that sells along the way often misses part of such a rise."
+        cash: "Between two trades, the money waits in cash. Meanwhile most stocks climbed: %{rose} of them ended the period higher."
+        unbeaten: "On %{unbeaten} of the %{stocks} stocks, none of the %{strategies} strategies made more than holding."
+      calmer:
+        heading: "What a strategy did better"
+        body: "It softened the falls. The worst drop was smaller than with simply holding in %{share} of the tests. The price of that calm was usually a smaller final amount."
+      method:
+        same: "Each test starts with %{stake} on a single stock and trades at the daily close, at a cost of %{cost} an order. Holding buys on the first day and pays nothing."
+        missing: "Only stocks that still trade today are tested. Companies that went bankrupt or were bought are missing. The strategies did best on the stocks that fell, so without the bankrupt ones this list is a little too kind to holding."
+        interest: "The money waiting in cash earns nothing. With interest, the strategies that are often out of the market would have ended a little higher."
+        taxes: "Taxes are left out. Selling often can mean paying them sooner."
+      offer:
+        heading: "Which stock do you have in mind?"
+        body: "Choose it, pick one of these strategies or write your own rules, and see what they would have made next to simply holding."
+      seo_title: "Do Trading Strategies Beat Buy and Hold? %{stocks} Stocks Tested"
+      llms_txt:
+        title: "Do trading strategies beat buy and hold?"
+        description: "Well-known trading strategies tested over ten years on every US stock with enough prices: how often each made more than simply holding, the typical and average final amount, and the share of tests with a smaller worst drop."

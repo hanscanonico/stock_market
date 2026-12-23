@@ -43,6 +43,13 @@ RSpec.describe Arena::ExampleBacktestsJob do
     )
   end
 
+  it "queues the US stocks that are due" do
+    allow(Arena::StockResult).to receive(:due_symbols).and_return(%w[KO PEP])
+
+    expect { described_class.perform_now }
+      .to have_enqueued_job(Arena::StockStudyJob).with("KO").and have_enqueued_job(Arena::StockStudyJob).with("PEP")
+  end
+
   it "renews a single asset's test once a newer close is stored" do
     create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY", finished_at: 8.days.ago)
     spy = Asset.find_by!(symbol: "SPY")

@@ -92,7 +92,10 @@ RSpec.describe "The files of the Arena's studies" do
     allow(Arena::SettingResult).to receive(:examples).and_return([Arena::Example.find("200_day_average", "SPY")])
     allow(Arena::ExitLimitResult).to receive(:examples).and_return([Arena::Example.find("golden_cross", "SPY")])
 
-    %w[stop-loss indicator-settings].product(["", "/fr"]).each do |study, locale|
+    allow(Arena::StockResult).to receive(:stocks).and_return([:one])
+    Arena::StockResult.strategies.each { |key| create(:arena_stock_result, example_key: key, starts_on: Date.new(2016, 12, 21)) }
+
+    %w[stop-loss indicator-settings buy-and-hold].product(["", "/fr"]).each do |study, locale|
       get "#{locale}/alpha-arena/#{study}"
 
       expect(response.parsed_body.at("a[href='/alpha-arena/#{study}.csv']")).to be_present

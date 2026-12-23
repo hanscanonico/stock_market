@@ -1,0 +1,49 @@
+<% headline = t("arena.buy_and_hold.headline") %>
+<% set_seo(title: t("arena.buy_and_hold.seo_title", stocks: @page.stocks, strategies: @page.strategies), noindex: false,
+           description: arena_buy_and_hold_answer(@page), canonical: arena_buy_and_hold_url) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
+
+<div class="container mt-6">
+  <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
+  <header class="arena-header mb-6">
+    <h1 class="arena-title"><%= headline %></h1>
+    <p class="arena-lead"><%= arena_buy_and_hold_answer(@page) %></p>
+    <p class="text-muted">
+      <%= t("arena.buy_and_hold.scope", from: arena_date(@page.starts_on), to: arena_date(@page.data_through)) %>
+    </p>
+    <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
+    <%= render "shared/share_button" %>
+  </header>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.buy_and_hold.groups.heading") %></h2>
+  <%= render "groups", page: @page %>
+  <p class="text-sm text-muted mb-6"><%= t("arena.buy_and_hold.groups.note") %></p>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.buy_and_hold.strategies.heading") %></h2>
+  <%= render "strategies", page: @page %>
+  <p class="text-sm text-muted mb-6"><%= t("arena.buy_and_hold.strategies.note", stake: arena_money(Arena::Backtest::STAKE)) %></p>
+  <%= render "arena/studies/file", study: "buy-and-hold", page: @page, url: arena_buy_and_hold_url %>
+
+  <div class="arena-notes mb-6">
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.buy_and_hold.why.heading") %></h2>
+    <% arena_buy_and_hold_reasons(@page).each do |reason| %><p><%= reason %></p><% end %>
+
+    <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.buy_and_hold.calmer.heading") %></h2>
+    <p><%= t("arena.buy_and_hold.calmer.body", share: arena_share(@page.fell_less_pct)) %></p>
+
+    <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.stop_loss.method.heading") %></h2>
+    <ul class="arena-rulebook">
+      <% %w[same missing interest taxes].each do |point| %>
+        <li><%= t("arena.buy_and_hold.method.#{point}", stake: arena_money(Arena::Backtest::STAKE), cost: arena_charged("stock")) %></li>
+      <% end %>
+    </ul>
+  </div>
+
+  <section class="arena-panel arena-offer">
+    <div>
+      <h2 class="arena-panel-title"><%= t("arena.buy_and_hold.offer.heading") %></h2>
+      <p class="text-muted m-0"><%= t("arena.buy_and_hold.offer.body") %></p>
+    </div>
+    <%= link_to t("arena.cta.try"), new_arena_backtest_path, class: "btn btn-primary" %>
+  </section>
+</div>
