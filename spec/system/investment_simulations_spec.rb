@@ -250,6 +250,25 @@ RSpec.describe "Investment Simulations" do
     end
   end
 
+  describe "the average and last prices" do
+    def prices_of(asset, first:, last:)
+      { Date.new(2024, 3, 1) => first, Date.new(2024, 4, 1) => last }.each do |date, price|
+        create(:stock_value, asset: asset, date: date, open: price, high: price, low: price, close: price)
+      end
+      visit investment_simulations_path(asset_symbol: asset.symbol, amount: 100, start_date: "2024-03-01",
+                                        end_date: "2024-04-02", frequency: "monthly")
+      all(".detail-row").last(2).map { |row| row.find(".detail-value").text }
+    end
+
+    it "are written in the unit of the instrument", :aggregate_failures do
+      expect(prices_of(create(:foreign_exchange, currency: "USD"), first: 1.0831, last: 1.0712))
+        .to eq(["$1.0771", "$1.0712"])
+      expect(prices_of(create(:index, currency: "EUR"), first: 8000, last: 8221.56)).to eq(["8,109.27", "8,221.56"])
+      expect(prices_of(create(:interest_rate, currency: "USD"), first: 4, last: 5)).to eq(["4.44%", "5.00%"])
+      expect(prices_of(create(:stock, currency: "EUR"), first: 100, last: 110)).to eq(["€104.76", "€110.00"])
+    end
+  end
+
   describe "the frequency of a run" do
     let(:stock) { create(:stock) }
     let(:frequency_label) { I18n.t("investment_simulations.form.frequency") }
