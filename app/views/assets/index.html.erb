@@ -15,7 +15,7 @@
 <div id="assets-table-anchor" class="asset-dashboard container">
   <%= turbo_frame_tag "assets_content", data: {
         turbo_action: "advance", controller: "keep-focus",
-        action: "submit->keep-focus#remember turbo:before-frame-render->keep-focus#remember turbo:frame-render->keep-focus#restore"
+        action: "submit->keep-focus#remember turbo:before-frame-render->keep-focus#keep"
       } do %>
     <div class="search-container">
       <%= render "search" %>

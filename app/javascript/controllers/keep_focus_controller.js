@@ -10,12 +10,25 @@ export default class extends Controller {
     if (focused !== document.body) this.focused = this.element.contains(focused) ? focused : null
   }
 
+  // Not on turbo:frame-render: it comes some 100 ms later, when the visitor may already be typing elsewhere.
+  keep({ detail }) {
+    const { render } = detail
+    detail.render = (...frames) => {
+      this.remember()
+      render(...frames)
+      this.restore()
+    }
+  }
+
   restore() {
     if (!this.focused) return
 
     const element = document.getElementById(this.focused.id) ?? this.fallbackTargets[0]
-    this.focused = null
     element?.focus({ preventScroll: true })
-    if (element?.type === "text") element.setSelectionRange(element.value.length, element.value.length)
+    if (element?.type === "text") {
+      element.value = this.focused.value
+      element.setSelectionRange(element.value.length, element.value.length)
+    }
+    this.focused = null
   }
 }
