@@ -1,0 +1,55 @@
+<% set_seo(title: t("market_dates.seo.title", year: @page.year), description: t("market_dates.seo.description", year: @page.year), canonical: market_dates_path) %>
+<div class="container-narrow py-6">
+  <h1 class="text-2xl font-bold"><%= t("market_dates.title") %></h1>
+  <p class="mt-4"><%= t("market_dates.intro") %></p>
+  <% if @page.next_event %>
+    <p class="mt-4"><strong><%= next_market_date(@page.next_event) %></strong></p>
+  <% end %>
+
+  <h2 class="text-lg font-semibold mt-6"><%= t("market_dates.calendar.title") %></h2>
+  <p class="mt-2"><%= t("market_dates.calendar.text") %></p>
+  <div class="flex flex-wrap gap-2 mt-4">
+    <%= link_to t("market_dates.calendar.follow"), market_date_file_url(protocol: "webcal"), class: "btn btn-primary" %>
+    <%= link_to t("market_dates.calendar.download"), market_date_file_path, class: "btn btn-secondary", data: { turbo: false } %>
+  </div>
+  <p class="mt-4"><%= t("market_dates.calendar.google") %> <span class="code inline-block mt-2"><%= market_date_file_url %></span></p>
+
+  <% if @page.events.any? %>
+    <h2 class="text-lg font-semibold mt-6"><%= t("market_dates.list") %></h2>
+    <% @page.incomplete_years.each do |year| %>
+      <p class="mt-2"><%= t("market_dates.incomplete", year: year) %></p>
+    <% end %>
+    <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("market_dates.list") %>">
+      <table class="period-table period-table-compact">
+        <thead>
+          <tr>
+            <% [:date, *@page.cities].each do |column| %>
+              <th scope="col"><%= t("market_dates.columns.#{column}") %></th>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody>
+          <% @page.years.each do |year, events| %>
+            <tr><th scope="rowgroup" colspan="3"><%= year %></th></tr>
+            <% events.each do |event| %>
+              <tr>
+                <th scope="row">
+                  <%= l(event.date, format: :day) %>
+                  <span class="period-table-note"><%= link_to t("market_dates.events.#{event.kind}"), LocalizedPath.for(event.page, I18n.locale) %></span>
+                </th>
+                <% @page.cities.each do |city| %>
+                  <td><%= market_hour(event, city) %></td>
+                <% end %>
+              </tr>
+            <% end %>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+
+  <h2 class="text-lg font-semibold mt-6"><%= t("market_dates.about.title") %></h2>
+  <% %w[banks clocks expiries].each do |note| %>
+    <p class="mt-2"><%= t("market_dates.about.#{note}") %></p>
+  <% end %>
+</div>

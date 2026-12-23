@@ -1,0 +1,43 @@
+fr:
+  market_dates:
+    nav: "Dates de marché"
+    seo:
+      title: "Calendrier %{year} : réunions Fed, BCE et quatre sorcières"
+      description: "Les prochaines décisions de la BCE et de la Fed et les journées des quatre sorcières de %{year}, avec l'heure de Paris, et un agenda à ajouter au téléphone."
+    llms_txt:
+      title: "Dates de la Fed, de la BCE et des quatre sorcières"
+      description: "Les prochaines décisions de taux de la Fed et de la Banque centrale européenne et les échéances trimestrielles à New York et à Paris, avec l'heure dans les deux villes et un fichier d'agenda (.ics) à suivre ou à télécharger."
+    title: "Dates de la Fed, de la BCE et des quatre sorcières"
+    intro: "Les décisions de taux et les échéances trimestrielles sont connues des mois à l'avance. Voici les prochaines, avec l'heure à New York et à Paris."
+    next:
+      hour: "%{event}, le %{date}, à %{paris} à Paris et %{new_york} à New York\u00a0: c'est la prochaine date."
+      day: "%{event}, le %{date}\u00a0: c'est la prochaine date."
+    calendar:
+      title: "Ajoutez-les à votre agenda"
+      text: "Suivez l'agenda, et les nouvelles dates s'ajoutent d'elles-mêmes au vôtre\u00a0: le bouton ouvre l'app Calendrier d'un iPhone, d'un iPad ou d'un Mac. Le fichier est une copie que tout agenda peut importer, sans mise à jour ensuite. Chaque date renvoie à ce qu'a fait le CAC 40 ou le S&P 500 lors des précédentes."
+      follow: "Suivre l'agenda"
+      download: "Télécharger le fichier"
+      google: "Dans Google Agenda, sur ordinateur, cliquez sur le signe plus à côté de «\u00a0Autres agendas\u00a0», puis sur «\u00a0À partir de l'URL\u00a0», et collez cette adresse\u00a0:"
+    list: "Les prochaines dates"
+    incomplete: "Certaines dates de la Fed ou de la BCE pour %{year} ne sont pas encore ici."
+    columns:
+      date: "Date"
+      new_york: "New York"
+      paris: "Paris"
+    all_day: "Jour entier"
+    hour_format: "%H:%M"
+    events:
+      fed: "Décision de la Fed"
+      ecb: "Décision de la BCE"
+      expiry: "Quatre sorcières"
+      expiry_new_york: "Quatre sorcières, New York"
+      expiry_paris: "Quatre sorcières, Paris"
+    file:
+      name: "Dates de marché (VantageLedger)"
+      past: "Ce qui s'est passé lors des précédentes\u00a0: %{url}"
+    about:
+      title: "À propos de ces dates"
+      banks: "Les dates des décisions viennent des calendriers de la Fed et de la BCE. La Fed confirme chacune des siennes à la réunion précédente. Les réunions qu'elle présente comme portant sur sa stratégie, comme celle d'octobre 2027, ne sont pas ici."
+      clocks: "New York et Paris ne changent pas d'heure le même jour. Pendant deux ou trois semaines en mars et une semaine à partir de fin octobre, cinq heures les séparent au lieu de six."
+      expiries: "Lors d'une journée des quatre sorcières, les contrats à terme et les options sur actions et sur indices expirent ensemble. Les deux villes peuvent avoir des jours différents\u00a0: quand une Bourse est fermée le troisième vendredi, l'échéance passe au jeudi."
+    link: "Ajouter ces dates à votre agenda"
