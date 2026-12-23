@@ -65,11 +65,10 @@ module Sitemaps
       end
       add_localized_urls(builder, "/cac-40-stocks", priority: "0.8", changefreq: "daily",
                                                     lastmod: Cac40Stocks::IndexPage.build.session_date)
-      Cac40Stocks::MonthPage.months.each do |month|
-        add_localized_urls(builder, "/cac-40-stocks/#{month.strftime('%Y/%m')}", priority: "0.6", changefreq: "monthly")
-      end
+      add_months(builder, "/cac-40-stocks", Cac40Stocks::MonthPage.months)
       add_localized_urls(builder, "/largest-etfs", priority: "0.8", changefreq: "daily",
                                                    lastmod: LargestEtfs::IndexPage.build.session_date)
+      add_months(builder, "/largest-etfs", LargestEtfs::MonthPage.months)
       add_localized_urls(builder, "/most-volatile-stocks", priority: "0.8", changefreq: "daily",
                                                            lastmod: Volatilities::IndexPage.build.last_date)
     end
@@ -81,14 +80,14 @@ module Sitemaps
 
         add_localized_urls(builder, "/markets/#{year}", priority: "0.7", changefreq: "daily",
                                                         lastmod: groups.map(&:last_date).max)
-        add_market_months(builder, year)
+        add_months(builder, "/markets", Markets::PeriodService.months.select { |month| month.year == year })
       end
       add_index_history(builder)
     end
 
-    def add_market_months(builder, year)
-      Markets::PeriodService.months.select { |month| month.year == year }.each do |month|
-        add_localized_urls(builder, "/markets/#{month.strftime('%Y/%m')}", priority: "0.6", changefreq: "monthly")
+    def add_months(builder, path, months)
+      months.each do |month|
+        add_localized_urls(builder, "#{path}/#{month.strftime('%Y/%m')}", priority: "0.6", changefreq: "monthly")
       end
     end
 

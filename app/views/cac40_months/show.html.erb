@@ -13,31 +13,12 @@
     <% end %>
   </p>
 
-  <div class="assets-table-container stock-list mt-4">
-    <table class="assets-table">
-      <thead>
-        <tr>
-          <th scope="col"><%= t("assets.index.table.name") %></th>
-          <th scope="col"><%= l(@page.month, format: "%b %Y") %></th>
-          <% if @page.since? %><th scope="col"><%= t("performers.period_page.since") %></th><% end %>
-        </tr>
-      </thead>
-      <tbody>
-        <% @page.performers.each do |performer| %>
-          <tr class="asset-table-row">
-            <td class="asset-table-name"><%= link_to performer.name, instrument_path(performer.symbol), class: "row-link" %></td>
-            <td class="asset-table-change"><%= coloured_return(performer.change_percent) %></td>
-            <% if @page.since? %><td class="asset-table-change"><%= coloured_return(performer.change_since) %></td><% end %>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
-  </div>
+  <%= render "group_returns/month_table", page: @page %>
 
   <p class="text-muted text-sm mt-6">
     <%= t("cac40_months.method") %>
     <% if @page.index_change_with_dividends %><%= t("cac40_months.fund") %><% end %>
-    <% if @page.since? %><%= t("cac40_months.since", from: l(@page.last_date, format: :session), to: l(@page.session_date, format: :session)) %><% end %>
+    <%= month_page_since(@page) %>
   </p>
   <p class="text-muted text-sm mt-2">
     <%= t("cac40_months.members", date: l(@page.checked_on, format: :session)) %>

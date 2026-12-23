@@ -1,0 +1,20 @@
+<div class="assets-table-container stock-list mt-4">
+  <table class="assets-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("assets.index.table.name") %></th>
+        <th scope="col"><%= l(page.month, format: "%b %Y") %></th>
+        <% if page.since? %><th scope="col"><%= t("performers.period_page.since") %></th><% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.performers.each do |performer| %>
+        <tr class="asset-table-row">
+          <td class="asset-table-name"><%= link_to page.label(performer), instrument_path(performer.symbol), class: "row-link" %></td>
+          <td class="asset-table-change"><%= coloured_return(performer.change_percent) %></td>
+          <% if page.since? %><td class="asset-table-change"><%= coloured_return(performer.change_since) %></td><% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

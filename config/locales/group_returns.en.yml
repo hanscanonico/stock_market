@@ -7,3 +7,4 @@ en:
       five_years: "5 years"
       ten_years: "10 years"
     sort: "Rank over this period"
+    since: "Since: the change from the close of %{from} to the close of %{to}."
