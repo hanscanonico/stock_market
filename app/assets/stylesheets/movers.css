@@ -34,6 +34,10 @@
   cursor: auto;
 }
 
+.movers-today .row-link {
+  text-decoration: underline;
+}
+
 .mover-symbol {
   font-family: var(--font-mono);
 }

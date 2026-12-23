@@ -719,6 +719,7 @@ en:
 
   movers:
     title: "Market movers"
+    followed: "The US stocks we follow, at the last close"
     session: "US stocks at the close of %{date}. Prices may be delayed."
     first_shown: "Showing the first %{count}."
     change: "Change"

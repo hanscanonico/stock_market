@@ -29,6 +29,12 @@ RSpec.describe LiveQuotes::MoversBoard do
     end
   end
 
+  it "keeps an empty answer" do
+    write
+
+    expect(described_class.read.symbols).to eq([])
+  end
+
   it "asks once, until the answer has come", :aggregate_failures do
     2.times { described_class.ask }
     expect(RefreshMarketMoversJob).to have_been_enqueued.once

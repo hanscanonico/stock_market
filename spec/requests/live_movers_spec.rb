@@ -58,7 +58,11 @@ RSpec.describe "The market's movers of the day" do
       expect(response.headers).to include("X-Next-Update" => "60", "X-Robots-Tag" => "noindex")
       expect(RefreshMarketMoversJob).not_to have_been_enqueued
 
-      travel 1.minute
+      travel 49.seconds
+      poll
+      expect(RefreshMarketMoversJob).not_to have_been_enqueued
+
+      travel 11.seconds
       poll
       expect(response.body).to include("today-gainers")
       expect(response.headers["X-Next-Update"]).to eq("2")
@@ -81,11 +85,47 @@ RSpec.describe "The market's movers of the day" do
     expect(response.headers["X-Next-Update"]).to eq("2")
   end
 
-  it "gives an answer without movers a minute" do
-    allow(RefreshMarketMoversJob).to receive(:perform_later) { publish_movers }
-    poll
+  context "with an answer that holds no movers" do
+    before { publish_movers(trading: false) }
 
-    expect(response.headers["X-Next-Update"]).to eq("60")
+    it "asks again a minute later, and not before", :aggregate_failures do
+      poll
+      expect(response.headers["X-Next-Update"]).to eq("60")
+      expect(RefreshMarketMoversJob).not_to have_been_enqueued
+
+      travel 1.minute
+      poll
+      expect(RefreshMarketMoversJob).to have_been_enqueued.once
+    end
+
+    it "leaves the page to our own closes" do
+      get "/movers"
+
+      expect(page.at_css("#live_movers").text).to be_blank
+    end
+  end
+
+  describe "a session our own closes cover" do
+    def asked_at?(time)
+      travel_to time
+      clear_enqueued_jobs
+      poll
+      expect(response.headers["X-Next-Update"]).to eq(enqueued_jobs.any? ? "2" : "300")
+      enqueued_jobs.any?
+    end
+
+    before { seed_asset_values(Asset.find_by_symbol("NVDA"), [Date.new(2026, 12, 23)]) { { close: 105.0 } } }
+
+    it "asks for nothing from the evening to the next opening", :aggregate_failures do
+      expect(asked_at?(Time.utc(2026, 12, 24, 4))).to be(false)
+      expect(asked_at?(Time.utc(2026, 12, 24, 14, 29))).to be(false)
+      expect(asked_at?(Time.utc(2026, 12, 24, 14, 30))).to be(true)
+    end
+
+    it "asks on a weekend only for a Friday that isn't stored", :aggregate_failures do
+      expect(asked_at?(Time.utc(2026, 12, 20, 15))).to be(false)
+      expect(asked_at?(Time.utc(2026, 12, 27, 15))).to be(true)
+    end
   end
 
   it "says which list is still empty" do
@@ -124,9 +164,7 @@ RSpec.describe "The market's movers of the day" do
       expect(expected?).to be(false)
     end
 
-    it "is gone on a weekend, during a pause and with the feature switched off", :aggregate_failures do
-      travel_to(Time.utc(2026, 12, 26, 20)) { expect(expected?).to be(false) }
-
+    it "is gone during a pause and with the feature switched off", :aggregate_failures do
       LiveQuotes::Board.pause(1.minute)
       expect(expected?).to be(false)
 

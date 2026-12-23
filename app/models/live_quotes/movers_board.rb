@@ -9,12 +9,11 @@ module LiveQuotes
     class << self
       def read = (Rails.cache.read(KEY) if Board.enabled?)
 
+      # An empty answer is kept too, so that nobody asks again at once.
       def write(movers)
-        Rails.cache.delete(ASKED_KEY)
-        return if movers.symbols.empty?
-
-        newest = [movers, read].compact.max_by(&:at)
+        newest = [movers, read].compact.max_by { |known| known.at.to_i }
         Rails.cache.write(KEY, newest.with(fetched_at: movers.fetched_at), expires_in: Board::KEPT_FOR)
+        Rails.cache.delete(ASKED_KEY)
       end
 
       def ask

@@ -758,6 +758,7 @@ fr:
 
   movers:
     title: "Palmarès des actions américaines"
+    followed: "Les actions américaines que nous suivons, à la dernière clôture"
     session: "Cours à la clôture du %{date}, possiblement différés."
     first_shown: "Voici les %{count} premières."
     change: "Variation"
