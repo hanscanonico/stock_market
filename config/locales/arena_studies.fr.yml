@@ -1,6 +1,7 @@
 fr:
   arena:
     studies:
+      heading: "Ce que montrent tous ces tests"
       download: "Télécharger tous les résultats (CSV)"
       single-asset:
         name: "Stratégies de trading testées sur un seul actif à la fois"

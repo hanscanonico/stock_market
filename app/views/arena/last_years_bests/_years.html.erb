@@ -1,0 +1,26 @@
+<%# locals: (years:) %>
+<div class="assets-table-container mb-3" role="region" tabindex="0" aria-label="<%= t("arena.last_years_best.years.heading") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.last_years_best.years.year") %></th>
+        <th scope="col" class="text-right"><%= t("arena.last_years_best.years.first") %></th>
+        <th scope="col" class="text-right"><%= t("arena.last_years_best.years.beat") %></th>
+        <th scope="col" class="text-right"><%= t("arena.last_years_best.years.best") %></th>
+        <th scope="col" class="text-right"><%= t("arena.examples.single.holding") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% years.each do |year| %>
+        <tr>
+          <th scope="row"><%= year.year %></th>
+          <td class="font-mono text-right nowrap"><%= arena_cases(year.first, year.total) %></td>
+          <td class="font-mono text-right nowrap"><%= arena_cases(year.beat, year.total) %></td>
+          <td class="font-mono text-right"><%= arena_pct(year.return_pct) %></td>
+          <td class="font-mono text-right"><%= arena_pct(year.holding_pct) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="text-sm text-muted mb-6"><%= t("arena.last_years_best.years.note") %></p>

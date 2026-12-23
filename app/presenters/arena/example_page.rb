@@ -40,11 +40,8 @@ module Arena
     def follow = @viewer&.arena_follows&.find_by(example.key)
 
     def guide = template.article
-    def win_rates? = WinRatePage.build(all_singles).present?
-    def signals? = SignalsPage.build(all_singles).present?
-    def market_falls? = MarketFallsPage.build(all_singles).present?
+    def studies = Studies.pages(all_singles)
     def compared? = all_singles.compared.key?(symbol)
-    def stop_loss_tests? = StopLossPage.build.present?
 
     def beat_holding? = result.lead&.positive?
 

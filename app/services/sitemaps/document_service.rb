@@ -168,11 +168,7 @@ module Sitemaps
     end
 
     def add_arena_studies(builder)
-      { "signals" => Arena::SignalsPage.build,
-        "stop-loss" => Arena::StopLossPage.build,
-        "indicator-settings" => Arena::IndicatorSettingsPage.build,
-        "win-rate" => Arena::WinRatePage.build,
-        "market-falls" => Arena::MarketFallsPage.build }.compact.each do |path, page|
+      Arena::Studies.pages.each do |path, page|
         add_localized_urls(builder, "/alpha-arena/#{path}", priority: "0.7", changefreq: "weekly",
                                                             lastmod: page.data_through)
       end

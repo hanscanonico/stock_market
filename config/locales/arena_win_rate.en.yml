@@ -3,7 +3,6 @@ en:
     win_rate:
       headline: "Does a high win rate make more money?"
       question: "Do strategies that win more often make more money?"
-      see: "See the win rate of every test"
       extremes: "On the S&P 500, “%{most}” won most often: %{most_share} of its trades. It turned %{stake} into %{most_value}. “%{least}” won least often, %{least_share} of the time, and ended with %{least_value}."
       often: "Of the %{total} tests on a single asset that won more than half of their trades, %{won} beat simply holding it."
       seldom: "Of the %{total} that won half or less, %{won} did."

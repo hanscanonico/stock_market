@@ -4,7 +4,6 @@ en:
       headline: "Do stop-losses work?"
       verdict: "In %{total} backtests, a %{stop}% stop-loss left more money in %{more}, changed nothing in %{same} and left less in %{less}."
       scope: "%{strategies} well-known strategies on %{assets} assets, with and without a stop-loss, from %{from} to %{to}."
-      see: "Do stop-losses work? See each strategy with and without one"
       levels:
         heading: "Three stop-losses compared"
         stop_loss: "Stop-loss"

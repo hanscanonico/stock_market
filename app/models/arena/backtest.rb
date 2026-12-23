@@ -33,6 +33,7 @@ module Arena
     # One stored result per RuleTemplate, and one per Example on a single asset.
     scope :examples, -> { status_succeeded.where.not(example_key: nil).where(example_symbol: nil) }
     scope :asset_examples, -> { status_succeeded.where.not(example_symbol: nil) }
+    scope :single_asset_tests, -> { asset_examples.where(example_key: RuleTemplate.all.map(&:key), example_symbol: Example::ASSETS) }
     scope :without_series, -> { select(column_names - SERIES) }
     # Read with the row: a renewal between two queries would pair the old result with the new trade.
     scope :with_last_trade, -> { select(LAST_TRADE_SQL) }
@@ -53,6 +54,9 @@ module Arena
     def self.fingerprint_for(strategy_key:, horizon:, config:, starts_on:, ends_on:, data_through:)
       Digest::SHA256.hexdigest([strategy_key, horizon, config.to_h.sort, starts_on, ends_on, data_through].to_json)
     end
+
+    # Moves once one of the relation's tests is renewed.
+    def self.renewal_fingerprint = Digest::SHA256.hexdigest(order(:id).pluck(:id, :finished_at).to_json)
 
     def agent
       Agent.new(strategy_key: strategy_key, horizon: horizon, config: config, public: true)

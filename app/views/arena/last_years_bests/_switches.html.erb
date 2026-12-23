@@ -1,0 +1,24 @@
+<%# locals: (page:) %>
+<div class="assets-table-container mb-3" role="region" tabindex="0" aria-label="<%= t("arena.last_years_best.switches.heading") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.examples.single.asset") %></th>
+        <th scope="col" class="text-right"><%= t("arena.last_years_best.switches.moving") %></th>
+        <th scope="col" class="text-right"><%= t("arena.examples.single.holding") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.switches.each do |switch| %>
+        <tr>
+          <th scope="row"><%= arena_asset_label(switch.symbol) %></th>
+          <td class="font-mono text-right"><%= tag.span(arena_money(switch.value), class: ("arena-beat-holding" if switch.ahead?)) %></td>
+          <td class="font-mono text-right"><%= arena_money(switch.held) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="text-sm text-muted mb-6">
+  <%= t("arena.last_years_best.switches.note", stake: arena_money(Arena::Backtest::STAKE), from: page.first_year + 1, to: page.last_year) %>
+</p>

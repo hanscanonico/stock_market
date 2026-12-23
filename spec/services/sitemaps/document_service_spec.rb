@@ -276,6 +276,15 @@ RSpec.describe Sitemaps::DocumentService do
         expect(lastmod("#{site}/fr/alpha-arena/market-falls")).to eq("2026-10-30")
       end
 
+      it "has the page about last year's best once the tests cover two full years", :aggregate_failures do
+        years = { starts_on: Date.new(2023, 10, 30), ends_on: Date.new(2026, 10, 30) }
+        create(:arena_backtest, :example, example_symbol: "SPY", **years)
+        expect(described_class.call).not_to include("last-years-best")
+
+        create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY", **years)
+        expect(lastmod("#{site}/alpha-arena/last-years-best")).to eq("2026-10-30")
+      end
+
       it "dates the tests of other settings by their newest price" do
         allow(Arena::SettingResult).to receive(:examples).and_return([Arena::Example.find("200_day_average", "SPY")])
         create(:arena_setting_result, :with_moves, data_through: Date.new(2026, 10, 30))
