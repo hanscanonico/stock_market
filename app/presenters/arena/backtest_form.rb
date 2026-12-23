@@ -17,11 +17,13 @@ module Arena
       @viewer = viewer
       @backtest = backtest || Arena::Backtest.new
       @latest = Asset.newest_price_date || Date.current
-      @prefill = prefill_agent(params[:agent], viewer)
+      @origin = Arena::Backtest.without_series.find_by(token: params[:from]) if params[:from].present?
+      @earlier = @origin if params[:strategy_key].blank? # what was just submitted wins over it
+      @prefill = prefill_agent(params[:agent], viewer) || @earlier
       @strategy_fields = AgentForm.build(params: params.to_h.symbolize_keys.merge(prefill_params))
     end
 
-    attr_reader :backtest, :latest
+    attr_reader :backtest, :latest, :origin
 
     def errors
       @backtest.errors.full_messages
@@ -46,6 +48,11 @@ module Arena
       { template: template.key, config: kept.compact_blank.presence }.compact
     end
 
+    # Chosen by the test or agent it starts from, and not traded any more.
+    def lost_symbols
+      @prefill ? rulebook.symbols - chosen_assets.map(&:symbol) : []
+    end
+
     def templates
       RuleTemplate.all
     end
@@ -61,14 +68,15 @@ module Arena
 
     # Never before the strategy can run, so an example or a refused date is right on the next click.
     def starts_on
-      asked = @params[:starts_on].blank? ? latest << (12 * DEFAULT_YEARS) : Date.iso8601(@params[:starts_on].to_s)
+      asked = @params[:starts_on].presence || @earlier&.starts_on
+      asked = asked ? Date.iso8601(asked.to_s) : latest << (12 * DEFAULT_YEARS)
       [asked, first_runnable_day].compact.max.iso8601
     rescue Date::Error
       @params[:starts_on]
     end
 
     def ends_on
-      @params[:ends_on].presence || latest.iso8601
+      @params[:ends_on].presence || (@earlier unless @earlier&.through_latest)&.ends_on&.iso8601 || latest.iso8601
     end
 
     private

@@ -53,12 +53,12 @@ module Arena
     end
 
     def prefill_params
-      params.permit(:agent, :template, :strategy_key, :horizon, :starts_on, :ends_on, :frictionless,
+      params.permit(:agent, :template, :from, :strategy_key, :horizon, :starts_on, :ends_on, :frictionless,
                     config: Arena::StrategyRegistry.permitted_config)
     end
 
     def form_params
-      params.permit(:strategy_key, :horizon, :starts_on, :ends_on, :frictionless,
+      params.permit(:from, :strategy_key, :horizon, :starts_on, :ends_on, :frictionless,
                     config: Arena::StrategyRegistry.permitted_config)
     end
   end

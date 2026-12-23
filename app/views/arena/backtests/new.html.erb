@@ -28,9 +28,20 @@
     </div>
   <% end %>
 
-  <%= render "arena/backtests/templates", form: @form %>
+  <% if @form.origin %>
+    <p class="alert alert-info mb-4">
+      <%= t("arena.comparison.form_note_html", test: link_to(t("arena.comparison.your_start"), arena_backtest_path(@form.origin))) %>
+    </p>
+  <% else %>
+    <%= render "arena/backtests/templates", form: @form %>
+  <% end %>
+
+  <% if @form.lost_symbols.any? %>
+    <p class="alert alert-warning mb-4"><%= t("arena.comparison.lost_assets", symbols: @form.lost_symbols.to_sentence) %></p>
+  <% end %>
 
   <%= form_with url: run_arena_backtest_path, method: :post, data: { controller: "arena-agent-form" } do |f| %>
+    <%= hidden_field_tag :from, @form.origin.token, id: nil if @form.origin %>
     <%= render "arena/agents/strategy_fields", f: f, form: @form %>
 
     <div class="grid grid-2 gap-4 mb-4">

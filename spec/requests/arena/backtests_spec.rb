@@ -144,6 +144,38 @@ RSpec.describe "Arena::Backtests" do
       expect(response.location).to include("/fr/alpha-arena/backtests/new?")
     end
 
+    it "remembers the test it was changed from, through signing up too", :aggregate_failures do
+      origin = create(:arena_backtest, :succeeded)
+      post arena_backtests_path, params: written.merge(from: origin.token)
+      expect(session["user_return_to"]).to include("from=#{origin.token}")
+
+      sign_in user
+      post arena_backtests_path, params: written.merge(from: origin.token)
+      expect(user.arena_backtests.last.origin).to eq(origin)
+    end
+
+    it "keeps what was just written over the test it started from, once refused", :aggregate_failures do
+      origin = create(:arena_backtest, :succeeded, horizon: "week")
+      sign_in user
+      post arena_backtests_path, params: written.merge(from: origin.token, starts_on: "2025-04-25")
+
+      expect(response).to have_http_status(:unprocessable_content)
+      form = response.parsed_body.at_css("form[action='#{arena_backtests_path}']")
+      expect(form.at_css("select[name=strategy_key] option[selected]")["value"]).to eq("custom_rules")
+      expect(form.at_css("input[name=from]")["value"]).to eq(origin.token)
+    end
+
+    it "compares an earlier run asked for again with the test just started from" do
+      sign_in user
+      post arena_backtests_path, params: written
+      earlier = user.arena_backtests.sole.tap { |run| run.update!(status: "succeeded") }
+      origin = create(:arena_backtest, :succeeded, user: user)
+      [origin, earlier].each { |start| post arena_backtests_path, params: written.merge(from: start.token) }
+
+      expect(response).to redirect_to(arena_backtest_path(earlier))
+      expect(earlier.reload.origin).to eq(origin)
+    end
+
     it "keeps a guest's chosen assets through signing up" do
       symbols = Asset.by_type("crypto").limit(2).pluck(:symbol).sort
       post arena_backtests_path, params: written.deep_merge(config: { symbols: symbols, top_n: "2" })
@@ -307,6 +339,129 @@ RSpec.describe "Arena::Backtests" do
 
         expect(submitted_config(response.parsed_body.at_css("form[action='#{arena_backtests_path}']"))).to eq(config)
       end
+    end
+
+    context "with a test changed from another" do
+      def rules(**changes)
+        fields = Arena::RuleTemplate.find("dip_in_uptrend").config.merge(changes.stringify_keys)
+        Arena::StrategyRegistry.config_for("custom_rules", fields)
+      end
+
+      def finished_test(**attributes)
+        create(:arena_backtest, :succeeded, user: user, strategy_key: "custom_rules", horizon: "continuous", config: rules,
+                                            ends_on: Date.new(2025, 4, 30),
+                                            equity: [["2025-03-03", 100_000.0], ["2025-03-28", 112_000.0]], **attributes)
+      end
+
+      def table = response.parsed_body.css("#comparison tr").map { |row| row.css("th, td").map { |cell| cell.text.squish } }
+
+      let(:origin) { finished_test }
+      let(:backtest) do
+        finished_test(origin: origin, config: rules(stop_loss: 10),
+                      equity: [["2025-03-03", 100_000.0], ["2025-03-27", 80_000.0], ["2025-03-28", 90_000.0], ["2025-04-30", 95_000.0]])
+      end
+
+      it "shows its owner what changed and what that did, up to the last day of both", :aggregate_failures do
+        sign_in user
+        get arena_backtest_path(backtest)
+
+        expect(response.body).to include("By March 28, 2025, this test had $22,000 less than the one you started from.")
+          .and include("The table stops on that day")
+        expect(table).to eq([["", "Before", "This test"],
+                             ["Settings", "—", "Sells at the first close 10% or more below the price paid"],
+                             ["Window", "2025-03-03 → 2025-03-28", "2025-03-03 → 2025-04-30"],
+                             ["$100,000 became", "$112,000", "$90,000"],
+                             ["Worst drop from a high", "0.00%", "-20.00%"]])
+      end
+
+      it "keeps the other test from anyone else" do
+        get arena_backtest_path(backtest)
+
+        expect(response.body).not_to include(arena_backtest_path(origin))
+      end
+
+      it "doesn't compare amounts between different start days" do
+        origin.update!(starts_on: Date.new(2025, 2, 3), equity: [["2025-02-03", 100_000.0], ["2025-03-28", 112_000.0]])
+        sign_in user
+        get arena_backtest_path(backtest)
+
+        expect(response.body).to include("The two tests cover different dates")
+        expect(table).to include(["Window", "2025-02-03 → 2025-03-28", "2025-03-03 → 2025-04-30"])
+      end
+
+      it "points to the returns per year between long tests that began on different days" do
+        years = ->(from) { { starts_on: Date.new(from, 1, 3), equity: [["#{from}-01-03", 100_000.0], ["2025-04-30", 150_000.0]] } }
+        origin.update!(years.call(2022))
+        backtest.update!(years.call(2023))
+        sign_in user
+        get arena_backtest_path(backtest)
+
+        expect(response.body).to include("compare the returns per year rather than the amounts")
+        expect(table.map(&:first)).to include("Per year")
+      end
+
+      it "names the rounds and the fees that changed, and no dates over the same days", :aggregate_failures do
+        backtest.update!(horizon: "month", config: rules.merge("frictionless" => true), equity: origin.equity)
+        sign_in user
+        get arena_backtest_path(backtest)
+
+        expect(response.body).to include("both tests had the same amount")
+        expect(response.body).not_to include("The table stops on that day")
+        expect(table[1]).to eq(["Settings", "Rounds: No resetTrading costs paid", "Rounds: 1 MonthNo trading costs"])
+        expect(table.map(&:first)).not_to include("Window")
+      end
+
+      it "compares nothing with a test that has no result, or is gone", :aggregate_failures do
+        [{ status: "failed" }, { status: "succeeded", equity: [["2025-04-30", 100_000.0]] }].each do |state|
+          origin.update!(state)
+          sign_in user
+          get arena_backtest_path(backtest)
+          expect(response).to have_http_status(:ok)
+          expect(table).to be_empty
+        end
+
+        origin.destroy!
+        get arena_backtest_path(backtest)
+        expect(response).to have_http_status(:ok)
+      end
+    end
+
+    it "offers no change while the test is running" do
+      get arena_backtest_path(create(:arena_backtest, status: "running"))
+
+      expect(response.parsed_body.css("a[href*='from=']")).to be_empty
+    end
+
+    it "opens the form up to the newest prices for a test that ran to them, without fees if it had none", :aggregate_failures do
+      seed_asset_values(create(:stock), [Date.new(2025, 1, 2), Date.new(2025, 4, 30)])
+      backtest.update!(through_latest: true, config: backtest.config.merge("frictionless" => true))
+      get new_arena_backtest_path(from: backtest.token)
+
+      expect(response.parsed_body.at_css("input[name=ends_on]")["value"]).to eq("2025-04-30")
+      expect(response.parsed_body.at_css("input[name=frictionless]")["checked"]).to be_present
+      expect(response.parsed_body.css(".arena-template")).to be_empty
+    end
+
+    it "names the chosen assets that can't be traded any more" do
+      create(:stock, symbol: "AAPL", asset_values_count: 2)
+      rules = Arena::RuleTemplate.find("golden_cross").config.merge("symbols" => %w[AAPL GONE])
+      backtest.update!(strategy_key: "custom_rules", config: Arena::StrategyRegistry.config_for("custom_rules", rules))
+      get new_arena_backtest_path(from: backtest.token)
+
+      expect(response.body).to include("No longer traded, so left out: GONE.")
+    end
+
+    it "opens the form filled in with the test's settings and dates, for anyone", :aggregate_failures do
+      seed_asset_values(create(:stock), [Date.new(2025, 1, 2), Date.new(2025, 4, 30)])
+      get arena_backtest_path(backtest)
+      get response.parsed_body.at_css("a[href*='backtests/new?from=']")["href"]
+
+      form = response.parsed_body.at_css("form[action='#{arena_backtests_path}']")
+      expect(form.at_css("input[name=from]")["value"]).to eq(backtest.token)
+      expect(form.at_css("select[name=strategy_key] option[selected]")["value"]).to eq("momentum_5d")
+      expect(form.at_css("#config_momentum_5d_top_n")["value"]).to eq("2")
+      expect(form.at_css("select[name=horizon] option[selected]")["value"]).to eq("week")
+      expect(%w[starts_on ends_on].map { |name| form.at_css("input[name=#{name}]")["value"] }).to eq(%w[2025-03-03 2025-03-28])
     end
 
     it "answers 404 for an unknown token" do

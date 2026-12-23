@@ -36,12 +36,16 @@ module Arena
       strategy_key = @params[:strategy_key].to_s
       config = StrategyRegistry.config_for(strategy_key, @params[:config] || {}, frictionless: @params[:frictionless])
       backtest = @user.arena_backtests.new(strategy_key: strategy_key, horizon: @params[:horizon].to_s, config: config,
-                                           starts_on: date_param(:starts_on))
+                                           starts_on: date_param(:starts_on), origin: origin)
       assign_window_end(backtest) if StrategyRegistry.replayable?(strategy_key)
       backtest.fingerprint = Backtest.fingerprint_for(**backtest.attributes.symbolize_keys.slice(
         :strategy_key, :horizon, :config, :starts_on, :ends_on, :data_through
       ))
       backtest
+    end
+
+    def origin
+      Backtest.without_series.find_by(token: @params[:from].to_s) if @params[:from].present?
     end
 
     # The newest bar of the strategy's own universe: a narrow one such as Gold Bug's ends at its own last session.
@@ -74,8 +78,11 @@ module Arena
       backtest.errors.empty?
     end
 
+    # Compared from now on with the test the user has just started from.
     def earlier_run(backtest)
-      @user.arena_backtests.reusable.where(fingerprint: backtest.fingerprint).order(:created_at).last
+      run = @user.arena_backtests.reusable.where(fingerprint: backtest.fingerprint).order(:created_at).last
+      run&.update_columns(origin_id: backtest.origin_id) unless [nil, run&.id].include?(backtest.origin_id)
+      run
     end
 
     def within_limits?(backtest)

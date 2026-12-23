@@ -1,5 +1,6 @@
 <%# locals: (page:) %>
 <%= render "arena/backtests/summary", page: page %>
+<%= render "arena/backtests/comparison", comparison: page.comparison if page.comparison %>
 
 <section class="arena-panel">
   <h2 class="arena-panel-title"><%= t("arena.backtests.show.equity") %></h2>
