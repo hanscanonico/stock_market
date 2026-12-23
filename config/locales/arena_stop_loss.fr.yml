@@ -4,7 +4,6 @@ fr:
       headline: "Le stop-loss est-il efficace ?"
       verdict: "Sur %{total} tests, un stop-loss à %{stop} % a laissé plus d'argent dans %{more} cas, n'a rien changé dans %{same} et en a laissé moins dans %{less}."
       scope: "%{strategies} stratégies connues sur %{assets} actifs, avec et sans stop-loss, du %{from} au %{to}."
-      see: "Le stop-loss est-il efficace ? Chaque stratégie avec et sans stop-loss"
       levels:
         heading: "Trois niveaux de stop-loss comparés"
         stop_loss: "Stop-loss"

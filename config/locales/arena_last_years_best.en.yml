@@ -1,0 +1,41 @@
+en:
+  arena:
+    last_years_best:
+      headline: "Does last year's best strategy win again?"
+      tally: "In %{first} of %{total} cases, the strategy that did best on an asset one year came first again the next. One picked at random would have managed about %{chance}."
+      beat: "It made more than simply holding the asset in %{beat} of the %{total} cases, and finished in the last third of the ranking in %{last_third}."
+      scope: "%{strategies} well-known strategies on %{assets} assets, one at a time, over the full years from %{from} to %{to}."
+      places:
+        heading: "Where last year's best finished"
+        place: "Place the next year"
+        cases: "Cases"
+        share: "Share"
+      years:
+        heading: "Year by year"
+        year: "Year"
+        first: "First again"
+        beat: "Beat holding"
+        best: "Last year's best"
+        note: "The returns are medians, the middle values over the assets."
+      switches:
+        heading: "What if you moved to last year's best every January?"
+        answer: "Moving the money each January to the strategy that had just done best beat simply holding on %{count} of the %{total} assets."
+        moving: "Moving every January"
+        note: "What %{stake} became from the start of %{from} to the end of %{to}. Moving costs nothing here, which flatters it."
+      why:
+        heading: "Why the winner changes"
+        market: "Each strategy suits one kind of market. One that follows trends does well in a long rise. One that buys dips does well when prices go up and down. The next year is often of another kind."
+        luck: "One strategy always comes first, even when none is better than the others. Part of its lead is luck, and luck doesn't carry over to the next year."
+        judge: "So one good year says little. Look at several years and several assets, at the worst drop, and at whether the result holds when the rules change a little."
+      method:
+        case: "A case is one asset over two years in a row. We rank the strategies by their return in the first year, trading costs included, then look at where the best one finished in the second."
+        years: "Only full calendar years count, so the current one isn't here."
+        ties: "When several strategies tied for first, we split the money equally between them and rank the result. Strategies level in the second year share the better place."
+        together: "Many of these assets move together, so the cases are not independent."
+      offer:
+        heading: "Does your strategy hold up from year to year?"
+        body: "Write your rules, test them on up to ten years of prices, and compare each year with simply holding."
+      seo_title: "Does Last Year's Best Trading Strategy Win Again?"
+      llms_txt:
+        title: "Does last year's best trading strategy win again?"
+        description: "How often the strategy that did best on an asset one year came first again the next, where it finished otherwise, and what moving to it every January would have made next to simply holding."

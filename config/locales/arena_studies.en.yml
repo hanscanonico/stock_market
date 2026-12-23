@@ -1,6 +1,7 @@
 en:
   arena:
     studies:
+      heading: "What all these tests show"
       download: "Download every result (CSV)"
       single-asset:
         name: "Trading strategies backtested on one asset at a time"

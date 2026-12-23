@@ -1,0 +1,43 @@
+fr:
+  arena:
+    last_years_best:
+      headline: "La meilleure stratégie de l'an dernier gagne-t-elle encore\_?"
+      tally: "La meilleure stratégie d'une année sur un actif a encore fini première l'année suivante dans %{first} cas sur %{total}. Une stratégie tirée au sort y serait arrivée environ %{chance} fois."
+      beat: "Elle a fait mieux que la simple conservation de l'actif dans %{beat} cas sur %{total}, et a fini %{last_third} fois dans le dernier tiers du classement."
+      scope: "%{strategies} stratégies connues, testées sur %{assets} actifs pris un par un, pour les années complètes de %{from} à %{to}."
+      places:
+        heading: "Où a fini la meilleure de l'an dernier"
+        place: "Place l'année suivante"
+        cases: "Cas"
+        share: "Part"
+      years:
+        heading: "Année par année"
+        year: "Année"
+        first: "Encore première"
+        beat: "Mieux que la conservation"
+        best: "Meilleure de l'an dernier"
+        note: "Les rendements sont des médianes, les valeurs du milieu parmi les actifs."
+      switches:
+        heading: "Et si on passait chaque mois de janvier à la meilleure de l'an dernier\_?"
+        answer:
+          one: "Placer l'argent chaque mois de janvier sur la stratégie qui venait de faire le mieux a battu la simple conservation pour %{count} actif sur %{total}."
+          other: "Placer l'argent chaque mois de janvier sur la stratégie qui venait de faire le mieux a battu la simple conservation pour %{count} actifs sur %{total}."
+        moving: "Changer chaque mois de janvier"
+        note: "Ce que sont devenus %{stake} du début de %{from} à la fin de %{to}. Changer de stratégie ne coûte rien ici, ce qui embellit le résultat."
+      why:
+        heading: "Pourquoi la gagnante change"
+        market: "Chaque stratégie convient à un type de marché. Celle qui suit la tendance réussit pendant une longue hausse. Celle qui achète les replis réussit quand les prix montent et descendent. L'année suivante est souvent d'un autre type."
+        luck: "Une stratégie finit toujours première, même quand aucune n'est meilleure que les autres. Une partie de son avance vient de la chance, et la chance ne se reporte pas d'une année sur l'autre."
+        judge: "Une seule bonne année ne dit donc pas grand-chose. Regardez plusieurs années et plusieurs actifs, la plus forte baisse, et si le résultat tient quand les règles changent un peu."
+      method:
+        case: "Un cas, c'est un actif sur deux années de suite. Nous classons les stratégies selon leur rendement la première année, frais de transaction compris, puis nous regardons où la meilleure a fini la seconde."
+        years: "Seules les années civiles complètes comptent\_: l'année en cours n'y est donc pas."
+        ties: "Quand plusieurs stratégies finissent premières à égalité, nous répartissons l'argent entre elles et classons le résultat. Des stratégies au même rendement la seconde année partagent la meilleure place."
+        together: "Beaucoup de ces actifs évoluent ensemble\_: les cas ne sont donc pas indépendants."
+      offer:
+        heading: "Votre stratégie tient-elle d'une année à l'autre\_?"
+        body: "Écrivez vos règles, testez-les sur jusqu'à dix ans de prix, et comparez chaque année à la simple conservation."
+      seo_title: "La meilleure stratégie de trading gagne-t-elle deux ans de suite\_?"
+      llms_txt:
+        title: "La meilleure stratégie de trading de l'an dernier gagne-t-elle encore\_?"
+        description: "Combien de fois la meilleure stratégie d'une année sur un actif a encore fini première l'année suivante, où elle a fini sinon, et ce qu'aurait rapporté le passage à cette stratégie chaque mois de janvier, à côté de la simple conservation."

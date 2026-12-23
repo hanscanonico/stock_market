@@ -1,0 +1,21 @@
+<%# locals: (places:) %>
+<div class="assets-table-container mb-6" role="region" tabindex="0" aria-label="<%= t("arena.last_years_best.places.heading") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.last_years_best.places.place") %></th>
+        <th scope="col" class="text-right"><%= t("arena.last_years_best.places.cases") %></th>
+        <th scope="col" class="text-right"><%= t("arena.last_years_best.places.share") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% places.each do |place| %>
+        <tr>
+          <th scope="row"><%= place.number %></th>
+          <td class="font-mono text-right"><%= place.count %></td>
+          <td class="font-mono text-right"><%= arena_share(place.share_pct) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

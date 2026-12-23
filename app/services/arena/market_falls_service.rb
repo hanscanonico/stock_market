@@ -15,12 +15,11 @@ module Arena
     def initialize(at_least:, symbols: Example::ASSETS)
       @at_least = at_least
       @symbols = symbols
-      @tests = Backtest.asset_examples.where(example_key: RuleTemplate.all.map(&:key), example_symbol: symbols)
+      @tests = Backtest.single_asset_tests.where(example_symbol: symbols)
     end
 
     def call
-      renewed = @tests.order(:id).pluck(:id, :finished_at)
-      cache_read("arena/market_falls", Digest::SHA256.hexdigest(renewed.to_json), @at_least) { outcomes }
+      cache_read("arena/market_falls", @tests.renewal_fingerprint, @at_least) { outcomes }
     end
 
     private

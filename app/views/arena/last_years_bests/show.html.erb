@@ -1,0 +1,47 @@
+<% headline = t("arena.last_years_best.headline") %>
+<% set_seo(title: t("arena.last_years_best.seo_title"), description: arena_last_years_best_tally(@page),
+           canonical: arena_last_years_best_url, noindex: false) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
+
+<div class="container mt-6">
+  <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
+  <header class="arena-header mb-6">
+    <h1 class="arena-title"><%= headline %></h1>
+    <p class="arena-lead"><%= arena_last_years_best_tally(@page) %></p>
+    <p><%= t("arena.last_years_best.beat", beat: @page.beat, total: @page.total, last_third: @page.last_third) %></p>
+    <p class="text-muted">
+      <%= t("arena.last_years_best.scope", strategies: @page.templates.size, assets: @page.symbols.size, from: @page.first_year, to: @page.last_year) %>
+    </p>
+    <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
+    <%= render "shared/share_button" %>
+  </header>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.last_years_best.places.heading") %></h2>
+  <%= render "places", places: @page.places %>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.last_years_best.years.heading") %></h2>
+  <%= render "years", years: @page.years %>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.last_years_best.switches.heading") %></h2>
+  <p class="mb-3"><%= t("arena.last_years_best.switches.answer", count: @page.switches_ahead, total: @page.switches.size) %></p>
+  <%= render "switches", page: @page %>
+
+  <div class="arena-notes mb-6">
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.last_years_best.why.heading") %></h2>
+    <% %w[market luck judge].each do |point| %><p><%= t("arena.last_years_best.why.#{point}") %></p><% end %>
+
+    <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.stop_loss.method.heading") %></h2>
+    <ul class="arena-rulebook">
+      <% %w[case years ties together].each do |point| %><li><%= t("arena.last_years_best.method.#{point}") %></li><% end %>
+      <li><%= t("arena.stop_loss.method.limits") %></li>
+    </ul>
+  </div>
+
+  <section class="arena-panel arena-offer">
+    <div>
+      <h2 class="arena-panel-title"><%= t("arena.last_years_best.offer.heading") %></h2>
+      <p class="text-muted m-0"><%= t("arena.last_years_best.offer.body") %></p>
+    </div>
+    <%= link_to t("arena.cta.try"), new_arena_backtest_path, class: "btn btn-primary" %>
+  </section>
+</div>

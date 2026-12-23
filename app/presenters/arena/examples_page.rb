@@ -21,11 +21,8 @@ module Arena
       @singles ||= SingleAssetResults.build
     end
 
-    def win_rates = @win_rates ||= WinRatePage.build(singles)
-    def signals? = SignalsPage.build(singles).present?
-    def market_falls? = MarketFallsPage.build(singles).present?
-    def stop_loss_tests? = StopLossPage.build.present?
-    def settings_tests? = IndicatorSettingsPage.build.present?
+    def studies = @studies ||= Studies.pages(singles)
+    def win_rates = studies["win-rate"]
 
     def seo_description
       return I18n.t("arena.examples.seo.description") unless singles.many?
