@@ -13,7 +13,8 @@ Rails.application.routes.draw do
   mount ActionCable.server => "/cable"
 
   get "alpha-arena/claude/purchases.csv", to: "arena/claude_purchases#index", as: :arena_claude_purchases
-  get "alpha-arena/:study.csv", to: "arena/study_files#show", as: :arena_study_file, study: /stop-loss|indicator-settings/
+  get "alpha-arena/:study.csv", to: "arena/study_files#show", as: :arena_study_file,
+                                study: /stop-loss|indicator-settings/
 
   resources :saved_screeners, only: %i[index create update destroy]
   # Before the backtests, whose :token would take "new".
@@ -30,6 +31,7 @@ Rails.application.routes.draw do
     resources :agents, only: %i[index new create update destroy]
     resources :backtests, only: %i[index show], param: :token do
       resources :rounds, only: :show, param: :position, controller: "backtest_rounds"
+      resource :settings_check, only: :create
     end
   end
 
@@ -99,15 +101,17 @@ Rails.application.routes.draw do
     resources :comparisons, path: "compare", only: %i[index show], param: :pair, constraints: { pair: %r{[^/]+} }
     resources :watchlist_items, only: [:create, :destroy]
     get "support", to: "pages#support", as: :support
-    get "alpha-arena",       to: "arena#index", as: :alpha_arena
+    get "alpha-arena", to: "arena#index", as: :alpha_arena
     get "alpha-arena/feed.atom", to: "arena/feeds#show", as: :arena_feed, format: false, defaults: { format: "atom" }
     get "alpha-arena/claude",  to: "arena/claude#show", as: :arena_claude
     get "alpha-arena/results", to: "arena/results#index", as: :arena_results
     get "alpha-arena/results/:horizon/:ends_on", to: "arena/results#show", as: :arena_result
-    get "alpha-arena/:slug", to: "arena#show",  as: :alpha_arena_agent
+    get "alpha-arena/:slug", to: "arena#show", as: :alpha_arena_agent
     get "pricing",           to: "subscriptions#new", as: :new_subscription
     post "subscription",     to: "subscriptions#create", as: :subscription
-    get "subscription/new",  to: redirect { |params, _| LocalizedPath.for("/pricing", params[:locale] || I18n.default_locale) }
+    get "subscription/new",  to: redirect { |params, _|
+      LocalizedPath.for("/pricing", params[:locale] || I18n.default_locale)
+    }
     root "assets#index"
   end
   resources :indicator_alerts, only: %i[index new create destroy] do

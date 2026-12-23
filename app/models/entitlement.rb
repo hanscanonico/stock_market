@@ -61,6 +61,8 @@ module Entitlement
 
   def publish_arena_agent?(user) = pro?(user)
 
+  def check_arena_settings?(user) = pro?(user)
+
   def within_limit?(limit, used)
     limit.nil? || used < limit
   end

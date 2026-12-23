@@ -26,6 +26,21 @@ FactoryBot.define do
       equity { [["2025-03-03", 100_000.0], ["2025-03-28", 112_000.0]] }
     end
 
+    # A user's own rules, tested in ten seconds: buy under an RSI of 30, sell above 90.
+    trait :own_rules do
+      succeeded
+      strategy_key { "custom_rules" }
+      horizon { "continuous" }
+      ends_on { Date.new(2025, 4, 30) }
+      started_at { finished_at - 10 }
+      config do
+        rule = { "indicator_kind" => "rsi", "period" => 14, "output" => "value" }
+        rules = { "category" => "stock", "buy" => [rule.merge("comparator" => "is_below", "threshold" => 30)],
+                  "sell" => [rule.merge("comparator" => "is_above", "threshold" => 90)] }
+        Arena::StrategyRegistry.config_for("custom_rules", rules)
+      end
+    end
+
     # The stored result of a ready-made strategy, belonging to nobody.
     trait :example do
       succeeded

@@ -374,6 +374,39 @@ ALTER SEQUENCE public.arena_setting_results_id_seq OWNED BY public.arena_setting
 
 
 --
+-- Name: arena_settings_checks; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.arena_settings_checks (
+    id bigint NOT NULL,
+    arena_backtest_id bigint NOT NULL,
+    status character varying DEFAULT 'running'::character varying NOT NULL,
+    runs jsonb DEFAULT '[]'::jsonb NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: arena_settings_checks_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.arena_settings_checks_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: arena_settings_checks_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.arena_settings_checks_id_seq OWNED BY public.arena_settings_checks.id;
+
+
+--
 -- Name: arena_snapshots; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1507,6 +1540,13 @@ ALTER TABLE ONLY public.arena_setting_results ALTER COLUMN id SET DEFAULT nextva
 
 
 --
+-- Name: arena_settings_checks id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_settings_checks ALTER COLUMN id SET DEFAULT nextval('public.arena_settings_checks_id_seq'::regclass);
+
+
+--
 -- Name: arena_snapshots id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1786,6 +1826,14 @@ ALTER TABLE ONLY public.arena_rounds
 
 ALTER TABLE ONLY public.arena_setting_results
     ADD CONSTRAINT arena_setting_results_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: arena_settings_checks arena_settings_checks_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_settings_checks
+    ADD CONSTRAINT arena_settings_checks_pkey PRIMARY KEY (id);
 
 
 --
@@ -2160,6 +2208,13 @@ CREATE UNIQUE INDEX index_arena_rounds_one_open_per_agent ON public.arena_rounds
 --
 
 CREATE UNIQUE INDEX index_arena_setting_results_on_test ON public.arena_setting_results USING btree (example_key, example_symbol, indicator, field, value, step) NULLS NOT DISTINCT;
+
+
+--
+-- Name: index_arena_settings_checks_on_arena_backtest_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_arena_settings_checks_on_arena_backtest_id ON public.arena_settings_checks USING btree (arena_backtest_id);
 
 
 --
@@ -2693,6 +2748,14 @@ ALTER TABLE ONLY public.user_chart_preferences
 
 
 --
+-- Name: arena_settings_checks fk_rails_f042b05410; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_settings_checks
+    ADD CONSTRAINT fk_rails_f042b05410 FOREIGN KEY (arena_backtest_id) REFERENCES public.arena_backtests(id) ON DELETE CASCADE;
+
+
+--
 -- Name: arena_trades fk_rails_f744737b71; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2707,6 +2770,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261223140000'),
 ('20261223120000'),
 ('20261223110000'),
 ('20261223090000'),

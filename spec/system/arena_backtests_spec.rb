@@ -57,6 +57,26 @@ RSpec.describe "Alpha Arena — backtests" do
     expect(page).to have_text(I18n.t("arena.agent.buy"))
   end
 
+  it "runs a Pro user's test again with other numbers, and shows what each one gave", :aggregate_failures do
+    user.update!(plan: "pro")
+    backtest = create(:arena_backtest, :own_rules, user: user, starts_on: Date.new(2025, 2, 3), ends_on: Date.new(2025, 3, 28))
+    open_browser
+    visit arena_backtest_path(backtest)
+
+    click_button I18n.t("arena.settings_check.start")
+    expect(page).to have_text("0 of 12 runs done")
+    page.execute_script("document.querySelector('.arena-chart canvas').dataset.first = 'yes'; scrollTo(0, 500)")
+
+    perform_enqueued_jobs
+    within("#numbers") do
+      expect(page).to have_css("tbody tr", count: 3)
+      expect(page).to have_text("RSI, buy level 30")
+      expect(page).to have_text("with 36")
+    end
+    expect(page.evaluate_script("scrollY")).to eq(500) # the reader stays where they were
+    expect(page).to have_css(".arena-chart canvas[data-first]")
+  end
+
   it "tests a strategy on the assets picked, starting from one asset's page", :aggregate_failures do
     open_browser
     visit instrument_path("S1")

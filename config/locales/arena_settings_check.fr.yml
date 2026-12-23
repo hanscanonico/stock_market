@@ -1,0 +1,14 @@
+fr:
+  arena:
+    settings_check:
+      offer: "Nous pouvons relancer ce test %{count} fois : une fois tel quel, puis avec un seul nombre de vos règles changé de 10 ou 20\u00a0% à chaque fois. Si de petits changements ruinent le résultat, il était sans doute dû à la chance."
+      start: "Vérifier mes nombres"
+      refused: "Cette vérification ne peut pas démarrer maintenant. Si une autre est en cours, attendez qu'elle se termine."
+      running: "%{done} tests faits sur %{total}"
+      running_hint: "Vous pouvez quitter cette page et revenir plus tard."
+      interrupted: "La dernière vérification s'est arrêtée avant la fin. Vous pouvez la relancer."
+      too_long: "Nous pourrions relancer ce test %{count} fois avec des nombres un peu différents, mais ce serait trop long avec autant d'actifs. Essayez avec quelques actifs de votre choix."
+      line: "Avec ses propres nombres, la stratégie a transformé %{stake} en %{usual}. Avec un seul nombre changé, elle a fini entre %{lowest} et %{highest}."
+      number: "Nombre des règles"
+      note: "Toutes les versions ont été relancées, l'original compris\u00a0: son montant peut donc différer un peu de celui du haut de la page. Ne passez pas simplement au meilleur nombre\u00a0: personne ne pouvait savoir lequel c'était avant la fin de la période."
+      dash: "Un tiret signale un nombre qui sortirait des valeurs possibles."

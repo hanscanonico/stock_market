@@ -7,6 +7,7 @@ fr:
       scope: "Chaque nombre a été baissé et augmenté de 10 % et de 20 %, sur %{assets} actifs, du %{from} au %{to}."
       see: "Les réglages habituels des indicateurs sont-ils les meilleurs ? Voir ce que donnent d'autres nombres"
       step: "%{sign}%{percent} %"
+      percent: "%{value}\u00a0%"
       indicators:
         sma: "Moyenne mobile (SMA)"
         ema: "Moyenne mobile exponentielle (EMA)"
@@ -15,6 +16,9 @@ fr:
         period: "%{indicator}, %{value} jours"
         buy_level: "%{indicator}, seuil d'achat %{value}"
         sell_level: "%{indicator}, seuil de vente %{value}"
+        stop_loss: "Stop-loss, %{value}"
+        take_profit: "Objectif de gain, %{value}"
+        trailing_stop: "Stop suiveur, %{value}"
       table:
         heading: "L'effet de chaque nombre"
         legend: "Variation médiane du montant final sur les %{assets} actifs. Sous chaque variation, le nombre testé."

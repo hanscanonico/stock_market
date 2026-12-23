@@ -7,8 +7,8 @@ module Arena
 
     # One number of one strategy, over the assets.
     Row = Data.define(:template, :setting, :tests) do
-      def total = tests.size * SettingResult::STEPS.size
-      def better = SettingResult::STEPS.sum { |step| tests.count { |test| test.change(setting, step).positive? } }
+      def total = tests.size * setting.steps.size
+      def better = setting.steps.sum { |step| tests.count { |test| test.change(setting, step).positive? } }
 
       def median_change_pct(step)
         changes = tests.map { |test| test.change_pct(setting, step) }.sort

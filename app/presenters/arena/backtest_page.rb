@@ -158,6 +158,14 @@ module Arena
       LineChart.options(LineChart::MONEY, y_axis: { type: "logarithmic" }) # compounding spans decades
     end
 
+    def settings_check
+      return @settings_check if defined?(@settings_check)
+
+      @settings_check = SettingsCheckPanel.build(backtest: @backtest, owner: owner?, ability: @ability)
+    end
+
+    def live_updates? = running? || settings_check&.running?
+
     def rounds
       paginated_rounds.last
     end

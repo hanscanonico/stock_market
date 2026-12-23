@@ -1,32 +1,6 @@
 <%# locals: (test:) %>
 <h2 class="text-lg font-semibold mb-3"><%= t("arena.indicator_settings.example.heading") %></h2>
 <p class="mb-3"><%= arena_setting_test_line(test) %></p>
-<div class="assets-table-container mb-3" role="region" tabindex="0" aria-label="<%= t("arena.indicator_settings.example.heading") %>">
-  <table class="assets-table arena-singles">
-    <thead>
-      <tr>
-        <th scope="col"><%= t("arena.indicator_settings.table.number") %></th>
-        <% Arena::SettingResult::STEPS.each do |step| %>
-          <th scope="col" class="text-right"><%= arena_setting_step(step) %></th>
-        <% end %>
-      </tr>
-    </thead>
-    <tbody>
-      <% test.settings.each do |setting| %>
-        <tr>
-          <th scope="row"><%= arena_setting_name(setting) %></th>
-          <% Arena::SettingResult::STEPS.each do |step| %>
-            <td class="font-mono text-right">
-              <span class="<%= arena_return_class(test.change(setting, step)) %>"><%= arena_money(test.became(setting, step)) %></span>
-              <span class="block text-xs text-muted">
-                <%= t("arena.indicator_settings.table.with", value: setting.moved(step)) %> (<%= arena_pct(test.change_pct(setting, step)) %>)
-              </span>
-            </td>
-          <% end %>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-</div>
+<%= render "arena/settings_table", test: test %>
 <p class="text-xs text-muted mb-3"><%= t("arena.indicator_settings.example.note") %></p>
 <p class="mb-6"><%= link_to t("arena.indicator_settings.see"), arena_indicator_settings_path %></p>

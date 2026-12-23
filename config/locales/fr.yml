@@ -190,6 +190,7 @@ fr:
           saved_screeners: "%{count} screens sauvegardés avec email quotidien des nouveaux résultats"
           arena: "%{count} agents Alpha Arena, privés ou au classement public"
           arena_emails: "Un email à chaque transaction de vos agents"
+          arena_check: "Vos backtests relancés avec d'autres nombres, pour voir si le résultat tient"
           backtests: "%{count} backtests de stratégies par jour"
     success:
       pending: "Votre paiement est en cours de traitement. Les fonctionnalités Pro seront disponibles sous peu."
@@ -849,6 +850,7 @@ fr:
     arena_public_agent: "Mettre votre agent au classement public est une fonctionnalité Pro."
     arena_backtest_limit: "Vous avez utilisé vos backtests gratuits des dernières 24 heures. Pro vous en donne %{count} par jour."
     arena_trade_emails: "L'email envoyé à chaque transaction d'un agent est une fonctionnalité Pro."
+    arena_settings_check: "La vérification des nombres de vos règles est une fonctionnalité Pro."
     alerts_signup: "Créez un compte gratuit pour configurer des alertes sur indicateurs."
     alert_waiting: "Créez un compte gratuit pour enregistrer cette alerte. Elle vous attendra."
     screener_signup: "Créez un compte gratuit pour utiliser le Screener d'actifs."

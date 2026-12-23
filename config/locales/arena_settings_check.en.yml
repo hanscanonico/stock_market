@@ -1,0 +1,14 @@
+en:
+  arena:
+    settings_check:
+      offer: "We can run this test %{count} more times: once as it is, then with one number of your rules moved by 10 or 20% each time. If small changes ruin the result, it was probably luck."
+      start: "Check my numbers"
+      refused: "This check can't start now. If you have another one running, wait until it ends."
+      running: "%{done} of %{total} runs done"
+      running_hint: "You can leave this page and come back later."
+      interrupted: "The last check stopped before the end. You can start it again."
+      too_long: "We could run this test %{count} more times with slightly different numbers, but it would take too long with this many assets. Try it with a few assets of your choice."
+      line: "With its own numbers, the strategy turned %{stake} into %{usual}. With one number changed, it ended between %{lowest} and %{highest}."
+      number: "Number in the rules"
+      note: "Every version was run again, the original included, so its amount can differ a little from the one at the top of the page. Don't just switch to the best number: nobody could know which one it was before these years were over."
+      dash: "A dash means the number would leave its possible range."
