@@ -1,0 +1,30 @@
+fr:
+  rate_decisions:
+    record: "Le %{index} a monté lors de %{rises} des %{total} jours de décision depuis %{year}, contre %{any_rises} de toutes les séances. Sa variation moyenne a été de %{average}, contre %{any_average}."
+    next: "La prochaine décision est attendue le %{date}."
+    columns:
+      decision: "Décision"
+      day_note: "ce jour-là"
+      after_note: "+5 séances"
+      yield: "10 ans"
+      yield_note: "taux, pts"
+    groups:
+      title: "Hausses, statu quo et baisses comparés"
+      note: "Variation moyenne et, en dessous, part des cas où l'indice a monté. Clôtures jusqu'au %{date}."
+      raised: "Taux relevé"
+      held: "Taux inchangé"
+      cut: "Taux baissé"
+      any: "Toute séance"
+      times:
+        one: "1 séance"
+        other: "%{number} séances"
+      up: "%{share}"
+    meetings: "Toutes les décisions, de la plus récente à la plus ancienne"
+    decided:
+      raised: "Relevé à %{rate}"
+      held: "Maintenu à %{rate}"
+      cut: "Baissé à %{rate}"
+    unknown: "Décision pas encore ajoutée"
+    reading: "Bien lire ces chiffres"
+    calendar: "Les prochaines décisions"
+    more: "En savoir plus sur les taux et la Bourse"

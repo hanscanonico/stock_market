@@ -1,0 +1,18 @@
+en:
+  ecb_decisions:
+    nav: "ECB decision days"
+    seo:
+      title: "CAC 40 on ECB Decision Days: Every Meeting Since 2015"
+      description: "What the CAC 40 did on the day of each ECB rate decision since 2015 and over the next five sessions, with the deposit rate: hikes, holds and cuts compared."
+    llms_txt:
+      title: "CAC 40 on ECB decision days"
+      description: "Every European Central Bank rate decision since 2015 with the deposit rate, the change of the CAC 40 that day and over the next five sessions, and averages for hikes, holds and cuts."
+    title: "How the CAC 40 moved on each ECB decision"
+    intro: "The European Central Bank (ECB) decides on its interest rates eight times a year. For each decision since 2015, this page shows the deposit rate, what the CAC 40 did that day, and how the index moved over the next five sessions."
+    reading:
+      session: "The decision comes out at 2:15 p.m. in Paris (1:45 p.m. before July 2022), and Paris closes at 5:30 p.m. The change of the day runs from one close to the next, so it also counts what happened before the announcement."
+      expected: "What moves prices is the gap between the decision and what investors expected, along with what the ECB says about the months ahead. A hike that everyone saw coming can go with a rise in stocks, and a cut with a fall."
+      rate: "The ECB sets three rates. This page follows the deposit rate, which banks earn on the money they leave with it overnight, or pay when it is below zero, because the ECB steers its policy with that one. An unchanged rate can come with other news: on January 22, 2015, the ECB announced a large program of bond purchases."
+      few: "A single day can weigh heavily on an average: on March 12, 2020, the index lost 12% as the pandemic spread, on a day when the rate didn't change. These figures describe the past, and don't say how the next decision will be received."
+      method: "Dividends are not counted. The decisions and their dates come from the ECB. Measures announced between two meetings, such as the bond purchases of March 18, 2020, are left out."
+    calendar_note: "These are the dates on the ECB's calendar."

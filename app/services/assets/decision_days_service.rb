@@ -1,36 +1,35 @@
 # frozen_string_literal: true
 
 module Assets
-  # How the S&P 500 and the 10-year Treasury yield moved on given days, and the index over the sessions that followed.
+  # How an index moved on given days and over the sessions that followed, with a bond yield beside it if asked.
   class DecisionDaysService
     include Callable
     include ArticleDataQueries
 
-    INDEX = "^GSPC"
-    YIELD = "^TNX"
     SESSIONS_AFTER = 5
 
     # Changes of the index in percent, of the yield in points. Nil where the closes don't reach.
     Row = Data.define(:day, :after, :yield_change)
     Result = Data.define(:last_date, :rows, :any_day, :any_after)
 
-    def initialize(dates:)
+    def initialize(dates:, index:, bond_yield: nil)
       @dates = dates
+      @symbols = [index, bond_yield].compact
     end
 
     def call
-      index, treasury = [INDEX, YIELD].map { |symbol| find_assets([symbol]).first }
-      cached("decision_days", [index, treasury].compact, @dates) { compute(index, treasury) } if index
+      index, bond_yield = @symbols.map { |symbol| find_assets([symbol]).first }
+      cached("decision_days", [index, bond_yield].compact, @dates) { compute(index, bond_yield) } if index
     end
 
     private
 
-    def compute(index, treasury)
+    def compute(index, bond_yield)
       from = @dates.min - START_TOLERANCE_DAYS
       @bars = closes_since_last_hole(index, from: from)
       return if @bars.size < 2
 
-      @yields = treasury ? closes_between(treasury, from, Date.current).to_h : {}
+      @yields = bond_yield ? closes_between(bond_yield, from, Date.current).to_h : {}
       sessions = (1...@bars.size)
       Result.new(last_date: @bars.last.first, rows: @dates.index_with { |date| row(date) }.compact,
                  any_day: ChangeSummary.of(sessions.map { |session| day_change(session) }),

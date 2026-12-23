@@ -34,6 +34,7 @@ RSpec.describe "S&P 500 on Fed decision days" do
       expect(page).to have_text("The S&P 500 rose on 33% of the 3 decision days since 2026, against 1% of all sessions. " \
                                 "Its average change was +0.33%, against −0.04%.")
       expect(page).to have_text("The next decision is due on Jan 27, 2027.")
+      within("main") { expect(page).to have_link("ECB decision days", href: "/ecb-decision-days") }
       expect(table_rows(0)).to eq(["Rate raised 2 sessions +0.50% 50% up −2.00% 0% up", "Rate unchanged 1 session 0.00% 0% up 0.00% 0% up",
                                    "Any session 80 sessions −0.04% 1% up −0.20% 3% up"])
       expect(table_rows(1)).to eq(["2026", "Dec 9 Raised to 4.00–4.25% +2.00% −4.00% −0.07", "Oct 28 Kept at 3.75–4.00% 0.00% 0.00% 0.00",
@@ -54,8 +55,8 @@ RSpec.describe "S&P 500 on Fed decision days" do
 
     it "shows the moves of a decision before its outcome is added, and leaves it out of the comparison", :aggregate_failures do
       travel_to(Time.utc(2027, 1, 28, 9))
-      stub_const("FedMeetings::ALL", [FedMeetings::Decision.new(date: Date.new(2026, 12, 9), upper: 4.25, previous: 4.0),
-                                      FedMeetings::Decision.new(date: Date.new(2027, 1, 27), upper: nil, previous: 4.25)])
+      stub_const("FedMeetings::ALL", [RateDecision.new(date: Date.new(2026, 12, 9), rate: 4.25, previous: 4.0),
+                                      RateDecision.new(date: Date.new(2027, 1, 27), rate: nil, previous: 4.25)])
       seed_prices(Date.new(2027, 1, 27))
       visit "/fed-decision-days"
 

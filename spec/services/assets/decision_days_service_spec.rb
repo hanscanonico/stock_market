@@ -16,7 +16,7 @@ RSpec.describe Assets::DecisionDaysService do
     seed_asset_values(asset, days) { |_date, i| { close: closes[i] } }
   end
 
-  def call(*dates) = described_class.call(dates: dates.presence || [decision])
+  def call(*dates) = described_class.call(dates: dates.presence || [decision], index: "^GSPC", bond_yield: "^TNX")
 
   it "compares the close of the day with the one before, then with the fifth after", :aggregate_failures do
     seed(index, Date.new(2026, 9, 14), [100.0, 200.0, 190.0, 1.0, 2.0, 3.0, 4.0, 209.0, 5.0])

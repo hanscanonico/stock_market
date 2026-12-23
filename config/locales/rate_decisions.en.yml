@@ -1,0 +1,30 @@
+en:
+  rate_decisions:
+    record: "The %{index} rose on %{rises} of the %{total} decision days since %{year}, against %{any_rises} of all sessions. Its average change was %{average}, against %{any_average}."
+    next: "The next decision is due on %{date}."
+    columns:
+      decision: "Decision"
+      day_note: "that day"
+      after_note: "+5 sessions"
+      yield: "10-year"
+      yield_note: "yield, pts"
+    groups:
+      title: "Hikes, holds and cuts compared"
+      note: "Average change, and how often the index rose. Closes up to %{date}."
+      raised: "Rate raised"
+      held: "Rate unchanged"
+      cut: "Rate cut"
+      any: "Any session"
+      times:
+        one: "1 session"
+        other: "%{number} sessions"
+      up: "%{share} up"
+    meetings: "Every decision, newest first"
+    decided:
+      raised: "Raised to %{rate}"
+      held: "Kept at %{rate}"
+      cut: "Cut to %{rate}"
+    unknown: "Decision not added yet"
+    reading: "How to read these figures"
+    calendar: "The next decisions"
+    more: "More on rates and the market"

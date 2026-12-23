@@ -40,6 +40,7 @@ module LlmsTxt
       "/stocks-by-president" => "presidents.llms_txt",
       "/cac-40-elections" => "elections.llms_txt",
       "/fed-decision-days" => "fed_decisions.llms_txt",
+      "/ecb-decision-days" => "ecb_decisions.llms_txt",
       "/when-stocks-fall" => "stock_falls.llms_txt",
       "/stock-splits" => "stock_splits.llms_txt",
       "/compare" => "seo.compare",
