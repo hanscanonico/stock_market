@@ -138,7 +138,7 @@ RSpec.describe "Alpha Arena" do
       visit alpha_arena_agent_path(agent.slug)
 
       aggregate_failures do
-        expect(find("tr", text: "GONE")).to have_text("Priced as of November 02, 2026")
+        expect(find("tr", text: "GONE")).to have_text("Priced as of November 2, 2026")
         expect(find("tr", text: "FRESH")).to have_no_text("Priced as of")
       end
     end

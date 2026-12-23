@@ -1,6 +1,7 @@
 en:
   date:
     formats:
+      long: "%B %-d, %Y"
       session: "%b %-d, %Y"
   seo:
     default_description: "Track stocks, ETFs, crypto, forex, commodities and interest rates. Simulate investment strategies with VantageLedger."

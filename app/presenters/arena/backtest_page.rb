@@ -44,6 +44,13 @@ module Arena
       @comparison = (BacktestComparison.build(@backtest) if owner?)
     end
 
+    # Also for whoever was sent the link: the ready-made tests are public.
+    def peers
+      return @peers if defined?(@peers)
+
+      @peers = BacktestPeers.build(@backtest)
+    end
+
     def owner?
       @viewer.present? && @viewer.id == @backtest.user_id
     end

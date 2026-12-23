@@ -9,6 +9,7 @@
   <%= render "arena/line_chart", data: page.chart_data, options: page.chart_options, label: t("arena.backtests.show.equity") %>
 <% end %>
 
+<%= render "arena/backtests/peers", peers: page.peers if page.peers %>
 <%= render "arena/backtests/settings_check", panel: page.settings_check if page.settings_check %>
 <%= render "arena/backtests/years", page: page %>
 <%= render "arena/backtests/rounds", page: page unless page.continuous? %>
