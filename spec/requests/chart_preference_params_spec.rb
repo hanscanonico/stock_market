@@ -20,15 +20,16 @@ RSpec.describe "Saving indicator settings" do
 
   {
     "missing" => {},
-    "a string" => { indicator_params: "senkou_b" },
-    "a list" => { indicator_params: %w[60 30] },
-    "a nested hash" => { indicator_params: { senkou_b: { value: "60" } } }
+    "a string" => { ichimoku_params: "senkou_b" },
+    "a list" => { ichimoku_params: %w[60 30] },
+    "a nested hash" => { ichimoku_params: { senkou_b: { value: "60" } } },
+    "zero, below zero and a word" => { ichimoku_params: { tenkan: "0", kijun: "-5", senkou_b: "abc" } }
   }.each do |shape, body|
-    context "with indicator_params #{shape}" do
+    context "with settings that are #{shape}" do
       it "saves the defaults" do
         patch chart_preference_update_params_instrument_path(stock.symbol, kind: "ichimoku"), params: body
 
-        expect(response).to have_http_status(:ok)
+        expect(response).to have_http_status(:see_other)
         expect(saved_params).to eq(defaults)
       end
     end
@@ -36,8 +37,40 @@ RSpec.describe "Saving indicator settings" do
 
   it "saves the submitted values" do
     patch chart_preference_update_params_instrument_path(stock.symbol, kind: "ichimoku"),
-          params: { indicator_params: { senkou_b: "60" } }
+          params: { ichimoku_params: { senkou_b: "60" } }
 
     expect(saved_params).to eq(defaults.merge("senkou_b" => "60"))
+  end
+
+  it "draws the frame with them, for a symbol that needs encoding too", :aggregate_failures do
+    index = create(:index, symbol: "^GSPC")
+    patch chart_preference_update_params_instrument_path("^GSPC", kind: "ichimoku"), params: { ichimoku_params: { senkou_b: "60" } }
+    follow_redirect!
+
+    expect(response.parsed_body.at_css("#indicator_ichimoku [name='ichimoku_params[senkou_b]']")["value"]).to eq("60")
+    expect(user.chart_preferences.find_by(asset_id: index.id)).to be_nil
+  end
+
+  it "keeps what another indicator's form saves in the same instant", :aggregate_failures do
+    preference = user.chart_preferences.sole
+    preference.update!(enabled_indicators: preference.enabled_indicators + [{ "kind" => "sma", "position" => 1, "params" => { "periods" => [20] } }])
+    allow(IndicatorConfig::REGISTRY[:ichimoku]).to receive(:resolve_params).and_wrap_original do |resolve, *submitted|
+      preference.enabled_indicators.last["params"] = { "periods" => [20, 50] }
+      preference.save!
+      resolve.call(*submitted)
+    end
+
+    patch chart_preference_update_params_instrument_path(stock.symbol, kind: "ichimoku"), params: { ichimoku_params: { senkou_b: "60" } }
+    expect(saved_params["senkou_b"]).to eq("60")
+    expect(preference.reload.enabled_indicators.last["params"]).to eq("periods" => [20, 50])
+  end
+
+  it "leaves a guest's settings to the page's address", :aggregate_failures do
+    sign_out user
+    get indicator_instrument_path(stock.symbol, kind: "ichimoku", ichimoku_enabled: "1")
+    form = response.parsed_body.at_css("form[data-controller='auto-submit']")
+
+    expect(form["method"]).to eq("get")
+    expect(form["action"]).to eq(indicator_instrument_path(stock.symbol, kind: "ichimoku"))
   end
 end

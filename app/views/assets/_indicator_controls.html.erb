@@ -15,8 +15,7 @@
                     title: t("indicator_picker.remove"),
                     aria: { label: t("indicator_picker.remove") } %>
     </div>
-    <%= form_with url: indicator_instrument_path(asset.symbol, kind: config.kind),
-                  method: :get,
+    <%= form_with **indicator_form_options(asset, config),
                   data: { turbo_frame: "indicator_#{config.kind}", controller: "auto-submit", action: "change->auto-submit#change" } do %>
       <%= hidden_field_tag :start_date, params[:start_date], id: nil if params[:start_date].present? %>
       <%= hidden_field_tag :end_date, params[:end_date], id: nil if params[:end_date].present? %>

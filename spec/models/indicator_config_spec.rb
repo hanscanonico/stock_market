@@ -138,6 +138,15 @@ RSpec.describe IndicatorConfig do
       expect(ichimoku.resolve_params({ "tenkan" => "", "kijun" => " " })).to include(tenkan: 9, kijun: 26)
     end
 
+    it "gives a value that can't be drawn its declared default", :aggregate_failures do
+      expect(ichimoku.resolve_params({ "tenkan" => "0", "kijun" => "-5", "senkou_b" => "abc" })).to eq(ichimoku.resolve_params)
+      expect(IndicatorConfig::REGISTRY[:parabolic_sar].resolve_params({ "step" => "-0.5" })).to include(step: 0.02)
+    end
+
+    it "caps a value past any history" do
+      expect(ichimoku.resolve_params({ "tenkan" => "9" * 30 })).to include(tenkan: 30_000)
+    end
+
     it "casts string-keyed values to the declared types" do
       expect(ichimoku.resolve_params({ "tenkan" => "7" })).to include(tenkan: 7)
       expect(IndicatorConfig::REGISTRY[:parabolic_sar].resolve_params({ "step" => "0.05" })).to include(step: 0.05)

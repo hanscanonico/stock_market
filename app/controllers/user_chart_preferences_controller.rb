@@ -32,14 +32,11 @@ class UserChartPreferencesController < ApplicationController
     end
   end
 
+  # The form that sends them sits in the indicator's frame, which is then drawn from its own address.
   def update_params
-    kind = @config.kind.to_s
-    new_params = build_indicator_params(@config)
-    @preference.enabled_indicators = @preference.enabled_indicators.map do |e|
-      e["kind"] == kind ? e.merge("params" => new_params) : e
-    end
-    @preference.save!
-    head :ok
+    settings = submitted_settings
+    save_settings(settings)
+    redirect_to helpers.indicator_frame_src(@asset, @config, settings), status: :see_other
   end
 
   # The received kinds swap among the slots they hold, so the kinds not sent (overlays) keep theirs.
@@ -93,18 +90,24 @@ class UserChartPreferencesController < ApplicationController
     end
   end
 
-  def build_indicator_params(config)
-    if config.period_free?
-      submitted = submitted_indicator_params(config)
-      config.params.to_h { |key, default| [key.to_s, (submitted[key].presence || default).to_s] }
-    else
-      periods = Array(params[:periods]).map(&:to_i).select(&:positive?) & config.periods
-      { "periods" => periods }
+  # Every indicator of the page has its own form, and two of them can be sent at once.
+  def save_settings(settings)
+    @preference.with_lock do
+      entry = @preference.enabled_indicators.find { |e| e["kind"] == @config.kind.to_s }
+      next if entry.nil?
+
+      entry["params"] = settings
+      @preference.save!
     end
   end
 
-  def submitted_indicator_params(config)
-    submitted = params[:indicator_params]
-    submitted.is_a?(ActionController::Parameters) ? submitted.permit(*config.params.keys) : {}
+  def submitted_settings
+    return { "periods" => @config.periods & submitted_periods } unless @config.period_free?
+
+    submitted = params["#{@config.kind}_params"]
+    submitted = submitted.is_a?(ActionController::Parameters) ? submitted.permit(*@config.params.keys) : {}
+    @config.resolve_params(submitted).to_h { |key, value| [key.to_s, value.to_s] }
   end
+
+  def submitted_periods = params.permit("#{@config.kind}_periods" => []).values.flatten.map(&:to_i)
 end

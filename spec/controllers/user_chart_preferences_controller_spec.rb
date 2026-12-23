@@ -139,15 +139,18 @@ RSpec.describe UserChartPreferencesController do
       end
 
       it "persists all authorized periods" do
-        patch :update_params, params: { symbol: stock.symbol, kind: "sma", periods: [20, 50] }
+        patch :update_params, params: { symbol: stock.symbol, kind: "sma", sma_periods: [20, 50] }
         sma_entry = user.chart_preferences.find_by(asset_id: stock.id)
                         .enabled_indicators.find { |e| e["kind"] == "sma" }
         expect(sma_entry["params"]["periods"]).to contain_exactly(20, 50)
       end
 
-      it "returns ok" do
-        patch :update_params, params: { symbol: stock.symbol, kind: "sma", periods: [50] }
-        expect(response).to have_http_status(:ok)
+      it "leads to the frame drawn with them, in the page's window" do
+        patch :update_params, params: { symbol: stock.symbol, kind: "sma", sma_periods: [50], start_date: "2026-01-02" }
+
+        expect(response).to redirect_to(
+          indicator_instrument_path(stock.symbol, kind: "sma", start_date: "2026-01-02", sma_periods: [50])
+        )
       end
     end
 
@@ -162,7 +165,7 @@ RSpec.describe UserChartPreferencesController do
       end
 
       it "persists all authorized periods" do
-        patch :update_params, params: { symbol: stock.symbol, kind: "sma", periods: [20, 50] }
+        patch :update_params, params: { symbol: stock.symbol, kind: "sma", sma_periods: [20, 50] }
         sma_entry = pro_user.chart_preferences.find_by(asset_id: stock.id)
                             .enabled_indicators.find { |e| e["kind"] == "sma" }
         expect(sma_entry["params"]["periods"]).to contain_exactly(20, 50)

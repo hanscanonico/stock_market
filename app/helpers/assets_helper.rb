@@ -16,6 +16,13 @@ module AssetsHelper
     indicator_instrument_path(asset.symbol, kind: config.kind, **window, **indicator_src_params(config, saved_params))
   end
 
+  # A member's settings are saved before they are drawn.
+  def indicator_form_options(asset, config)
+    return { url: indicator_instrument_path(asset.symbol, kind: config.kind), method: :get } unless user_signed_in?
+
+    { url: chart_preference_update_params_instrument_path(asset.symbol, kind: config.kind), method: :patch }
+  end
+
   private
 
   def indicator_src_params(config, saved_params)

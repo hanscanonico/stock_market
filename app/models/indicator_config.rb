@@ -104,7 +104,8 @@ IndicatorConfig = Struct.new(
   private
 
   def coerce_param(value, default)
-    default.is_a?(Integer) ? value.to_i : value.to_f
+    number = default.is_a?(Integer) ? value.to_i : value.to_f
+    number.positive? ? [number, IndicatorConfig::MAX_WARMUP_ROWS].min : default
   end
 end
 
