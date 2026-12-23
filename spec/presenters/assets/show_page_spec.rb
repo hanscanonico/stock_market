@@ -149,6 +149,19 @@ RSpec.describe Assets::ShowPage do
         .to eq(["Price (¥)", money("JPY", 2)])
     end
 
+    it "keep the decimals of the currency a pair is converted into" do
+      seed_asset_values(create(:foreign_exchange, symbol: "USDJPY=X", base_currency: "USD", quote_currency: "JPY"), [Date.new(2026, 1, 5)]) { { close: 160.0 } }
+
+      expect(written_as(create(:foreign_exchange, symbol: "EURUSD=X", currency: "USD"), 1.0707, display_currency: "JPY"))
+        .to eq(["Price (¥)", money("JPY", 2)])
+    end
+
+    it "stay points for an index whose compared asset has no price" do
+      create(:stock, symbol: "MSFT")
+
+      expect(written_as(create(:index, symbol: "^GSPC", currency: "USD"), 7318.07, compare_with: "MSFT")).to eq(["Points", {}])
+    end
+
     it "are points for an index and percentages for a rate", :aggregate_failures do
       expect(written_as(create(:index, symbol: "^GSPC", currency: "USD"), 7318.07)).to eq(["Points", {}])
       expect(written_as(create(:interest_rate, symbol: "^TNX", currency: "USD"), 5.01)).to eq(["Rate (%)", Charts::NumberFormat::PERCENT])

@@ -59,8 +59,8 @@ module Charts
     end
 
     def normalize_to_percent(prices)
-      first_price = prices.first
-      return prices.map { nil } if first_price.nil? || first_price.zero?
+      first_price = prices.first.to_f
+      return prices.map { nil } if first_price.zero?
 
       changes = prices.map { |price| ((price.to_f / first_price) - 1) * 100 }
       changes.map { |change| change.round(2) + 0.0 } # adding zero turns -0.0, which reads "-0%", into 0.0
