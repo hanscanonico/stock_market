@@ -20,8 +20,7 @@ export default class extends Controller {
     if (this.panedValue) {
       this.dispatch(`${this.kindValue}-datasets-changed`, {
         detail: { datasets: this.datasetsValue },
-        target: document.body,
-        bubbles: true,
+        target: window,
         cancelable: false
       })
     } else if (this.hasStockChartOutlet) {
