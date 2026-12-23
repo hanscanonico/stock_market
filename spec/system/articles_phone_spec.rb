@@ -88,6 +88,21 @@ RSpec.describe "Guides on a phone", :js do
     end
   end
 
+  it "show the whole table of US stocks and the world on a 320 px screen", :aggregate_failures do
+    %w[SPY EFA].each_with_index do |symbol, fund|
+      year_ends = (2001..2003).map { |year| Date.new(year, 12, 31) }
+      seed_asset_values(create(:etf, symbol: symbol), year_ends) { |_date, i| { close: 100 + (40 * i) + (fund * i * i) } }
+    end
+    emulate_width(320)
+
+    %w[/articles/msci-world-vs-sp-500 /fr/articles/msci-world-ou-sp-500].each do |path|
+      visit path
+
+      expect(page).to have_css(".article-table-wrap[role=region] tbody th", count: 2)
+      expect(hidden_widths).to eq([0]), path
+    end
+  end
+
   it "show the whole table of doubling times on a 320 px screen", :aggregate_failures do
     months = Array.new(26 * 12) { |i| Date.new(1988, 1, 1) >> i }
     index = create(:index, symbol: "^SP500TR", name: "S&P 500 with dividends reinvested")

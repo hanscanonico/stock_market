@@ -101,9 +101,9 @@ msci-world-vs-sp-500:
   category: strategies
   slugs: { en: msci-world-vs-sp-500, fr: msci-world-ou-sp-500 }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [what-is-an-etf, sp-500-historical-returns, stock-market-indexes-explained, asset-allocation-diversification, how-to-invest-in-stocks]
-  instruments: ["^GSPC", VOO, VT, ACWI, EFA, IWDA.AS, SWRD.L, VWCE.DE, CSPX.L]
+  instruments: ["^GSPC", SPY, VOO, VT, ACWI, EFA, IWDA.AS, SWRD.L, VWCE.DE, CSPX.L]
 
 sp-500-historical-returns:
   category: market_history
