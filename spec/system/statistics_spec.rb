@@ -71,6 +71,23 @@ RSpec.describe "Key figures of the indexes" do
     end
   end
 
+  context "with a year that ended on falls, read before the next one opens" do
+    include ActiveSupport::Testing::TimeHelpers
+
+    before { driven_by(:rack_test) }
+
+    it "counts the falls and names the finished year" do
+      travel_to(Time.utc(2027, 1, 2, 9))
+      closes = { Date.new(2025, 12, 31) => 125, Date.new(2026, 12, 28) => 115, Date.new(2026, 12, 29) => 120,
+                 Date.new(2026, 12, 30) => 110, Date.new(2026, 12, 31) => 100 }
+      index = create(:index, symbol: "^GSPC", current_price: 100, current_price_date: closes.keys.last)
+      seed_asset_values(index, closes.keys) { |date, _i| { open: closes[date], close: closes[date] } }
+      visit "/index-statistics"
+
+      expect(rows("Where they stand")).to include("Run in progress, in days | 2 falls −16.7%", "Since the start of the year | −20.0% 2026")
+    end
+  end
+
   context "after a close without any change" do
     before { driven_by(:rack_test) }
 
