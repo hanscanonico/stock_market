@@ -8,16 +8,17 @@ module Arena
     delegate :template, :symbol, to: :example
     delegate :pitch, :slug, to: :template
 
-    def self.build(slug:, asset: nil)
+    def self.build(slug:, asset: nil, viewer: nil)
       example = Example.all.detect { |candidate| candidate.path_params == { slug: slug, asset: asset } }
       stored = example&.result
       raise ActiveRecord::RecordNotFound unless stored
 
-      new(example: example, backtest: stored)
+      new(example: example, backtest: stored, viewer: viewer)
     end
 
-    def initialize(example:, backtest:)
+    def initialize(example:, backtest:, viewer: nil)
       @example = example
+      @viewer = viewer
       @result = BacktestPage.for_example(backtest)
     end
 
@@ -34,6 +35,9 @@ module Arena
 
     # Only for a single asset: a list can hold several at once.
     def stance = symbol && Stance.after(result.backtest.last_trade)
+
+    # The visitor's own, if they get the emails.
+    def follow = @viewer&.arena_follows&.find_by(example.key)
 
     def guide = template.article
     def win_rates? = WinRatePage.build(all_singles).present?

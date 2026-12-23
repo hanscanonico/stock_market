@@ -1,0 +1,13 @@
+<p><%= t("arena.follow_mailer.moves.intro", count: @follows.size) %></p>
+
+<ul style="padding-left: 20px;">
+  <% @follows.each do |follow| %>
+    <li style="margin-bottom: 8px;">
+      <%= link_to follow.news, arena_example_url(**follow.example.path_params) %>,
+      <%= arena_stance(follow.stance) %>
+    </li>
+  <% end %>
+</ul>
+
+<p style="margin-top: 24px; color: #5A5752; font-size: 14px;"><%= t("arena.follow_mailer.moves.hypothetical") %></p>
+<p><%= link_to t("arena.follow_mailer.moves.manage_link"), indicator_alerts_url(anchor: "follows") %></p>

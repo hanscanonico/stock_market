@@ -1,0 +1,22 @@
+<%# locals: (follows:) %>
+<section class="mt-8" id="follows">
+  <h2 class="text-xl font-semibold mb-3"><%= t("arena.follows.list.heading") %></h2>
+  <% if follows.empty? %>
+    <p class="text-muted"><%= t("arena.follows.list.empty") %> <%= link_to t("arena.follows.list.see"), arena_signals_path %></p>
+  <% else %>
+    <p class="text-muted mb-3"><%= t("arena.follows.list.lead") %></p>
+    <% follows.each do |follow| %>
+      <div class="alert-row">
+        <div class="alert-row-left">
+          <%= link_to follow.example.name, arena_example_path(**follow.example.path_params), class: "font-semibold" %>
+          <span class="text-sm text-muted"><%= arena_follow_state(follow) %></span>
+        </div>
+        <div class="alert-row-right">
+          <%= button_to t("arena.follows.stop"), arena_follow_path(id: follow),
+                        method: :delete, class: "btn btn-outline btn-sm",
+                        aria: { label: "#{t('arena.follows.stop')}: #{follow.example.name}" } %>
+        </div>
+      </div>
+    <% end %>
+  <% end %>
+</section>

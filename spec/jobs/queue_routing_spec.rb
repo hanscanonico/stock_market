@@ -10,7 +10,7 @@ RSpec.describe "Job queue routing" do
     "critical" => [StripeWebhookJob, Arena::OpenAgentRoundJob, QueueLagWatchdogJob],
     "arena" => [Arena::DailyJob],
     "imports" => [DailyAssetUpdateJob, CatchUpAssetUpdateJob, AssetSyncJob],
-    "notifications" => [EvaluateIndicatorAlertsJob, Arena::TradeEmailsJob],
+    "notifications" => [EvaluateIndicatorAlertsJob, Arena::TradeEmailsJob, Arena::FollowEmailsJob],
     "maintenance" => [DatabasePrewarmJob, Arena::HealthCheckJob, Outbox::ProcessEventsJob, EvaluateSavedScreenersJob,
                       MarketDataFreshnessCheckJob, MarketDataQualityCheckJob, Maintenance::RetentionJob,
                       Arena::ExampleBacktestsJob, SearchEngines::AnnouncePagesJob],

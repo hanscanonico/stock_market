@@ -19,6 +19,7 @@ class SubscriptionsController < ApplicationController
     @pro_saved_screener_limit = Entitlement::PRO_SAVED_SCREENERS
     @free_agent_limit = Entitlement::FREE_ARENA_AGENTS
     @pro_agent_limit = Entitlement::PRO_ARENA_AGENTS
+    @free_follow_limit = Entitlement::FREE_ARENA_FOLLOWS
     @free_backtest_limit = Entitlement::FREE_DAILY_BACKTESTS
     @pro_backtest_limit = Entitlement::PRO_DAILY_BACKTESTS
   end

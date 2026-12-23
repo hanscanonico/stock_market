@@ -36,7 +36,7 @@ en:
         last: "A strategy that traded several times in the last %{days} days counts once, with its last trade."
       offer:
         heading: "Follow a strategy by email"
-        body: "Open a strategy to get an email when one of its rules is met. Or write your own rules and test them on past prices."
+        body: "Open a strategy on one asset to get an email each time it buys or sells. Or write your own rules and test them on past prices."
       seo_title: "Trading Signals Today: %{count} Strategies on SPY, QQQ, Gold and Bitcoin"
       llms_txt:
         title: "Trading signals today: which strategies are invested?"

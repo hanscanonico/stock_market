@@ -1,0 +1,36 @@
+en:
+  arena:
+    follows:
+      start: "Email me when it buys or sells"
+      following: "We email you when it buys or sells."
+      paused:
+        one: "Emails paused: the free plan covers %{count} strategy."
+        other: "Emails paused: the free plan covers %{count} strategies."
+      stop: "Stop these emails"
+      started: "Done. We'll email you the next time it buys or sells."
+      stopped: "You won't get these emails anymore."
+      news:
+        bought: "“%{strategy}” bought %{asset}"
+        sold: "“%{strategy}” sold %{asset}"
+      list:
+        heading: "Strategies you follow"
+        lead: "We email you when one of these tests buys or sells, the next day around 12:00 UTC."
+        empty: "You can get an email each time a tested strategy buys or sells."
+        see: "See what the strategies hold today"
+    follow_mailer:
+      moves:
+        subject: "%{count} strategies you follow bought or sold"
+        intro:
+          one: "A strategy you follow made a trade in its test:"
+          other: "%{count} strategies you follow made a trade in their test:"
+        hypothetical: "These tests use fake money. This isn't advice to buy or sell."
+        manage_link: "Choose which strategies you follow"
+  activerecord:
+    errors:
+      models:
+        arena/follow:
+          attributes:
+            base:
+              follow_quota_exceeded:
+                one: "The free plan covers %{count} strategy at a time. Stop its emails first, or go Pro to follow as many as you like."
+                other: "The free plan covers %{count} strategies at a time. Stop one first, or go Pro to follow as many as you like."

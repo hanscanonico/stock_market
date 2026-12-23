@@ -34,6 +34,7 @@ class Ability
     can :create_saved_screener, :asset if Entitlement.saved_screener_quota_left?(user)
     can :notify_saved_screener, :asset if Entitlement.notify_saved_screener?(user)
     can :create, Arena::Agent if Entitlement.arena_agent_quota_left?(user)
+    can :create, Arena::Follow if Entitlement.arena_follow_quota_left?(user)
     can :publish, Arena::Agent if Entitlement.publish_arena_agent?(user)
     can :check_settings, Arena::Backtest, user_id: user.id if Entitlement.check_arena_settings?(user)
   end
