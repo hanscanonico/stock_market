@@ -141,7 +141,7 @@ RSpec.describe "Articles" do
           expect(rows(find("table"))).to eq(["2019 | 2.3 | 0.0 | 30.0 | 37.5"])
           expect(page).to have_text("60% SPY and 40% AGG").and have_text("held to the last close of 2023")
         end
-        expect(page).to have_text("The mix left alone returned more from 0 of these 1 starts, and its worst fall was deeper from 1 of them. " \
+        expect(page).to have_text("The mix left alone returned more from 0 of the 1 starts, and its worst fall was deeper from 1 of them. " \
                                   "Started in 2019 and never touched, it held 60% stocks at the end of 2023.")
 
         visit "/fr/articles/reequilibrer-son-portefeuille"
