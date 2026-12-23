@@ -9,8 +9,8 @@
           <tr>
             <th scope="col"><%= t("assets.index.table.symbol") %></th>
             <th scope="col"><%= t("assets.index.table.name") %></th>
-            <th scope="col"><%= page.year %></th>
-            <% if page.since? %><th scope="col"><%= t("performers.year_page.since") %></th><% end %>
+            <th scope="col"><%= column %></th>
+            <% if page.since? %><th scope="col"><%= t("performers.period_page.since") %></th><% end %>
           </tr>
         </thead>
         <tbody>

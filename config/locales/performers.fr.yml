@@ -8,7 +8,10 @@ fr:
     llms_txt:
       title: "Meilleures et pires performances des actions américaines"
       description: "Parmi les actions américaines que nous suivons, celles qui ont le plus monté et le plus baissé cette année, sur un mois et sur un an, dividendes compris."
-    title: "Meilleures et pires performances des actions américaines en %{year}"
+    title: "Meilleures et pires performances des actions américaines en %{period}"
+    month_link: "Meilleures et pires performances en %{month}"
+    year_link: "Meilleures et pires performances de %{year}, sur l'année entière"
+    month_by_month: "Mois par mois"
     periods:
       year_to_date: "Depuis le début de %{year}"
       month: "30 derniers jours"
@@ -22,10 +25,9 @@ fr:
     none_fell: "Aucune action n'a baissé sur cette période."
     see_all: "Voir les meilleures et les pires performances de l'année"
     method: "Les classements portent sur les actions cotées aux États-Unis que nous suivons et qui valent au moins 1 $, pas sur tout le marché. Une action entrée en bourse après le début d'une période n'y figure pas. Chaque évolution va de la dernière clôture au premier jour de la période, ou avant, à la clôture ci-dessus, ajustée des divisions et des dividendes : elle comprend donc les dividendes réinvestis."
-    year_page:
-      seo_title: "Les 20 meilleures actions américaines de %{year}, et les 20 pires"
-      seo_description: "Parmi les actions américaines que nous suivons, celles qui ont le plus monté et le plus baissé en %{year}, dividendes compris, combien ont monté, et la comparaison avec le S&P 500."
-      link: "Meilleures et pires performances de %{year}, sur l'année entière"
+    period_page:
+      seo_title: "Les 20 meilleures actions américaines en %{period}, et les 20 pires"
+      seo_description: "Les actions américaines qui ont le plus monté et le plus baissé en %{period}, dividendes compris, et la comparaison avec le S&P 500."
       back: "← Meilleures et pires performances du moment"
       dates: "De la clôture du %{first} à celle du %{last}, dividendes compris."
       summary:
@@ -34,5 +36,5 @@ fr:
       benchmark: "Le S&P 500 a rapporté %{change}."
       since: "Depuis"
       since_note: "Depuis : l'évolution de la clôture du %{from} à celle du %{to}. Un tiret signifie que l'action n'est plus cotée, ou n'a pas de cours ce jour-là."
-      method: "Les classements portent sur les actions cotées aux États-Unis que nous suivons aujourd'hui et qui ont fini %{year} à 1 $ ou plus, pas sur tout le marché. Une action entrée en bourse ou retirée de la cote en %{year} n'y figure pas. Les cours sont ajustés des divisions et des dividendes : chaque évolution comprend donc les dividendes réinvestis."
+      method: "Les classements portent sur les actions cotées aux États-Unis que nous suivons aujourd'hui et qui valaient au moins 1 $ à la fin de cette période, pas sur tout le marché. Une action entrée en bourse ou retirée de la cote entre-temps n'y figure pas, ni celle à qui il manque le cours d'une séance. Les cours sont ajustés des divisions et des dividendes : chaque évolution comprend donc les dividendes réinvestis."
     past: "Ces classements décrivent le passé. Ils ne sont pas une prévision."
