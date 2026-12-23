@@ -8,6 +8,8 @@ module Arena
     KINDS = %i[stop_loss trailing_stop].freeze
     LEVELS = [5, 10, 20].freeze # in percent
     LIMITS = KINDS.product(LEVELS).freeze
+    FILE_COLUMNS = { "stop_loss_pct" => :stop_loss, "trailing_stop_pct" => :trailing_stop,
+                     "worst_drop_pct" => :max_drawdown_pct }.freeze
 
     def self.due_examples
       done = KINDS.map { |kind| renewed.complete_tests(kind).keys }.reduce(:&)

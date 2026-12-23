@@ -6,6 +6,8 @@ module Arena
     include StudyResult
 
     STEPS = [-20, -10, 10, 20].freeze # in percent
+    FILE_COLUMNS = { "indicator" => :indicator, "number" => :field, "usual_value" => :value,
+                     "tested_value" => :tested_value, "change_pct" => :step }.freeze
 
     def self.examples = super.select { |example| Setting.all_in(example.config).any? }
 
@@ -20,6 +22,7 @@ module Arena
       examples.filter_map { |example| SettingTest.build(example, stored[example.key.values]) }
     end
 
+    def tested_value = setting&.moved(step)
     def setting = step && Setting.new(indicator: indicator, field: field, value: value)
   end
 end
