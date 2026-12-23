@@ -36,13 +36,16 @@ module Indicators
       return bar_dataset(dataset, label, data) if dataset.bars?
 
       color = dataset.color || @config.color_for(period)
-      build_dataset(label: label, data: in_window(data), border_color: color).merge(LINE_STYLE, dataset.style)
+      build_dataset(label: label, data: points(data), border_color: color).merge(LINE_STYLE, dataset.style)
     end
 
     def bar_dataset(dataset, label, data)
-      { label: label, type: "bar", data: in_window(data),
+      { label: label, type: "bar", data: points(data),
         backgroundColor: in_window(dataset.bar_colors_for(data)), borderWidth: 0 }
     end
+
+    # Unrounded, the download is half as large again. Shares worth a hundredth of a cent need 12 decimals.
+    def points(series) = in_window(series).map { |value| value&.round(value.abs < 1 ? 12 : 6) }
 
     def in_window(series) = series.drop(previous_bar.size)
   end
