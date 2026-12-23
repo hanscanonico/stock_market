@@ -192,6 +192,14 @@ RSpec.describe Assets::ReturnsStripService do
         expect(years.call(Date.new(2026, 1, 11))).to eq({})
       end
 
+      it "names no year once the new one has a session, even days ago", :aggregate_failures do
+        seed_asset_values(asset, [Date.new(2026, 1, 5)]) { |_date, _i| { close: 110 } }
+        ytd = year_to_date(Date.new(2026, 1, 8))
+
+        expect(ytd[:value]).to be_within(1e-9).of(10)
+        expect(ytd[:year]).to be_nil
+      end
+
       it "counts the other periods from today" do
         week = described_class.call(asset: asset, today: Date.new(2026, 1, 2)).find { |cell| cell[:label] == "1W" }
 
