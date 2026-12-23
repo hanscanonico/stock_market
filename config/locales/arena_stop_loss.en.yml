@@ -40,9 +40,9 @@ en:
         heading: "How these tests work"
         same: "Both versions of a test start with %{stake}, trade the same asset over the same prices and pay the same fees per trade. Only the stop-loss differs."
         close: "The stop-loss is checked at each day's close, against the price paid, and sells at that close. After a sudden fall, the loss can be larger than the stop-loss."
-        wait: "After a stop-loss, the strategy waits until one of its buy rules has stopped being true before it buys again. To see how much that matters, we ran the tests once more in December 2026 with a 10% stop-loss that acts only after a buy rule has stopped being true. It left more money in 2 tests, changed nothing in 39 and left less in 15."
+        wait: "After a stop-loss, the strategy waits until one of its buy rules has stopped being true before it buys again. To see how much that matters, we ran our first 56 tests once more in December 2026 with a 10% stop-loss that acts only after a buy rule has stopped being true. It left more money in 2 tests, changed nothing in 39 and left less in 15."
         limits: "These assets are all well known today, and most of them have risen a lot, which favors holding on."
-        start: "The start day matters more for one result than for the totals. In December 2026 we ran the tests from five start days spread over four weeks: a 10% stop-loss left less money in 21 to 24 tests of 56, and a 10% trailing stop in 31 each time. A single result can still change a lot, because a purchase made a few days earlier, at a lower price, may never set off the stop-loss."
+        start: "The start day matters more for one result than for the totals. In December 2026 we ran our first 56 tests from five start days spread over four weeks: a 10% stop-loss left less money in 21 to 24 of them, and a 10% trailing stop in 31 each time. A single result can still change a lot, because a purchase made a few days earlier, at a lower price, may never set off the stop-loss."
         trailing: "The trailing stop is tested the same way: added to the strategy's own exits, checked at each day's close, and followed by the same wait."
       offer:
         heading: "Would a stop-loss help your strategy?"

@@ -4,7 +4,6 @@ module Arena
   # Every stored test with a stop-loss, or a trailing stop, next to the same test without one.
   class StopLossPage
     SHOWN = 10 # the level the headline and the grid are about, in percent
-    ENOUGH = 0.75 # of today's tests: the first run takes minutes, and its first results prove nothing
 
     Pair = Data.define(:stopped, :plain) do
       def change = stopped.became - plain.became
@@ -37,7 +36,7 @@ module Arena
     # Nil until enough tests are stored.
     def self.build(kind = :stop_loss)
       tests = StopLossResult.recent.complete_tests(kind)
-      new(kind: kind, tests: tests) if tests.any? && tests.size >= StopLossResult.examples.size * ENOUGH
+      new(kind: kind, tests: tests) if StopLossResult.enough?(tests)
     end
 
     attr_reader :kind

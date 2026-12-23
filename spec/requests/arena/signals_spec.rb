@@ -17,9 +17,13 @@ RSpec.describe "Arena signals" do
 
   before { travel_to Time.utc(2025, 5, 1, 12) }
 
+  def columns(label)
+    response.parsed_body.css("[aria-label='#{label}'] thead th").map { |cell| cell.text.squish }
+  end
+
   context "with several tests" do
     before do
-      store("golden_cross", "SPY", { "2025-04-01" => "buy" })
+      store("golden_cross", "SPY", { "2024-12-02" => "buy" })
       store("breakout", "SPY", { "2025-04-23" => "buy", "2025-04-24" => "sell" })
       store("breakout", "QQQ", { "2025-04-01" => "sell", "2025-04-30" => "buy" })
       store("rsi_30_70", "QQQ")
@@ -47,10 +51,10 @@ RSpec.describe "Arena signals" do
       get arena_signals_path
 
       expect(rows("What each strategy holds"))
-        .to contain_exactly(["Invested", "1 of 2", "1 of 2"],
-                            ["Golden cross", "Invested since Apr 1, 2025", "—"],
-                            ["Breakout", "In cash since Apr 24, 2025", "Invested since Apr 30, 2025"],
-                            ["RSI 30 to 70", "—", "In cash no trade yet"])
+        .to eq([["S&P 500 (SPY)", "1 of 2", "Invested since Dec 2, 2024", "In cash since Apr 24", "—"],
+                ["Nasdaq-100 (QQQ)", "1 of 2", "—", "Invested since Apr 30", "In cash no trade yet"]])
+      expect(columns("What each strategy holds")).to eq(["Asset", "Invested", "Golden cross", "Breakout", "RSI 30 to 70"])
+      expect(response.parsed_body.css("[role=region]").pluck("aria-label")).to start_with("What each strategy holds", "Latest signals")
     end
 
     it "leaves a test that a failed renewal left behind out of every count", :aggregate_failures do
@@ -59,8 +63,8 @@ RSpec.describe "Arena signals" do
       store("macd_crossover", "QQQ", { "2025-04-01" => "buy" }, **behind)
       get arena_signals_path
 
-      expect(rows("What each strategy holds").map(&:first)).not_to include("MACD crossover")
-      expect(rows("What each strategy holds")).to include(["Golden cross", "Invested since Apr 1, 2025", "—"])
+      expect(columns("What each strategy holds")).not_to include("MACD crossover")
+      expect(rows("What each strategy holds").last).to start_with("Nasdaq-100 (QQQ)", "1 of 2", "—")
       expect(response.body).to include("2 of the 4 tests are invested", "3 well-known strategies on 2 assets", "4 of the 4 made more")
     end
 

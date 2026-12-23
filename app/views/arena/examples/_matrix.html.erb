@@ -6,23 +6,17 @@
   <table class="assets-table arena-singles">
     <thead>
       <tr>
-        <th scope="col"><%= t("arena.examples.table.strategy") %></th>
-        <% singles.symbols.each do |symbol| %>
-          <th scope="col" class="text-right"><%= arena_asset_heading(symbol, singles) %></th>
-        <% end %>
+        <th scope="col"><%= t("arena.examples.single.asset") %></th>
+        <th scope="col" class="text-right"><%= t("arena.examples.single.holding") %></th>
+        <% singles.templates.each do |template| %><th scope="col" class="text-right"><%= template.name %></th><% end %>
       </tr>
     </thead>
     <tbody>
-      <tr class="arena-benchmark-row">
-        <th scope="row"><%= t("arena.examples.single.holding") %></th>
-        <% singles.symbols.each do |symbol| %>
-          <td class="font-mono text-right"><%= arena_money(singles.holding(symbol)) %></td>
-        <% end %>
-      </tr>
-      <% singles.templates.each do |template| %>
+      <% singles.symbols.each do |symbol| %>
         <tr class="asset-table-row">
-          <th scope="row"><%= template.name %></th>
-          <% singles.symbols.each do |symbol| %>
+          <th scope="row"><%= arena_asset_heading(symbol, singles) %></th>
+          <td class="font-mono text-right arena-benchmark-cell"><%= arena_money(singles.holding(symbol)) %></td>
+          <% singles.templates.each do |template| %>
             <% result = singles.result(template, symbol) %>
             <td class="font-mono text-right">
               <%= result ? arena_single_result(result) : "—" %>

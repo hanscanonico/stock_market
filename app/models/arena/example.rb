@@ -3,7 +3,8 @@
 module Arena
   # One test everyone can read: a ready-made strategy on its own list, or on the single asset +symbol+.
   class Example
-    ASSETS = %w[SPY QQQ GLD TLT BTC-USD AAPL MSFT NVDA].freeze
+    # Each has prices from well before ten years ago, so all the strategies start on the same day on it.
+    ASSETS = %w[SPY QQQ IWM GLD SLV TLT BTC-USD AAPL MSFT NVDA AMZN GOOGL META TSLA AMD INTC].freeze
     REFRESH_AFTER = 6.days # the job runs daily, so each list is renewed once a week
 
     attr_reader :template, :symbol

@@ -29,7 +29,7 @@ RSpec.describe Arena::SettingsStudyJob do
   it "skips a test renewed while its job was waiting, one without numbers, and one that no longer exists" do
     create(:arena_setting_result, :with_moves, created_at: 1.day.ago)
 
-    [%w[200_day_average SPY], %w[macd_crossover SPY], %w[200_day_average TSLA]].each { |key| described_class.perform_now(*key) }
+    [%w[200_day_average SPY], %w[macd_crossover SPY], %w[200_day_average KO]].each { |key| described_class.perform_now(*key) }
 
     expect(Arena::SettingsStudyService).not_to have_received(:call)
   end

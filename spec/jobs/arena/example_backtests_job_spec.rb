@@ -82,7 +82,7 @@ RSpec.describe Arena::ExampleBacktestsJob do
     create(:arena_backtest, :example, example_key: "breakout")
     allow(Arena::ExampleBacktestService).to receive(:call)
 
-    [%w[breakout], %w[golden_cross TSLA], %w[golden_cross SPY]].each { |key| Arena::ExampleBacktestJob.perform_now(*key) }
+    [%w[breakout], %w[golden_cross KO], %w[golden_cross SPY]].each { |key| Arena::ExampleBacktestJob.perform_now(*key) }
 
     expect(Arena::ExampleBacktestService).to have_received(:call).once do |example:|
       expect(example.key).to eq(example_key: "golden_cross", example_symbol: "SPY")

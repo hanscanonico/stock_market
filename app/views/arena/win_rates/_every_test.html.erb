@@ -3,17 +3,15 @@
   <table class="assets-table arena-singles">
     <thead>
       <tr>
-        <th scope="col"><%= t("arena.examples.table.strategy") %></th>
-        <% page.symbols.each do |symbol| %>
-          <th scope="col" class="text-right"><%= arena_asset_heading(symbol, page) %></th>
-        <% end %>
+        <th scope="col"><%= t("arena.examples.single.asset") %></th>
+        <% page.templates.each do |template| %><th scope="col" class="text-right"><%= template.name %></th><% end %>
       </tr>
     </thead>
     <tbody>
-      <% page.templates.each do |template| %>
+      <% page.symbols.each do |symbol| %>
         <tr>
-          <th scope="row"><%= template.name %></th>
-          <% page.symbols.each do |symbol| %>
+          <th scope="row"><%= arena_asset_heading(symbol, page) %></th>
+          <% page.templates.each do |template| %>
             <td class="font-mono text-right nowrap"><%= arena_test_win_rate(page.result(template, symbol)) %></td>
           <% end %>
         </tr>
