@@ -43,8 +43,12 @@ ETFs later: a few are still two sessions back at 05:00 UTC.
 - The 06:45–07:00 consumers read the previous session for nearly every asset; the few Yahoo publishes
   later are fixed by 10:30 and reach them the next morning.
 - **The Arena runs at 10:45 UTC, after the catch-up** (since 2026-12-22; it ran at 06:00). Yahoo publishes
-  the previous day's crypto closes after the nightly run, so the 06:00 run traded crypto a day late. Its
-  health check runs at 11:15.
+  the previous day's crypto closes after the nightly run, so the 06:00 run traded crypto a day late.
+- **The Arena's health check, at 11:15, runs the day again when an active agent has no value for it.** The run
+  takes about five minutes in working hours, when deploys happen. Solid Queue starts no recurring task that came
+  due while the app was down. A run cut short goes back to the queue if its worker stops cleanly, but is marked
+  failed and not retried if it is killed first. Running a day twice is safe: decisions, trades and daily values
+  are unique per day.
 - **The Arena's day is the last one over on which an asset it can trade has a close**
   (`Arena::UniverseService.newest_price_date`). Some currency pairs carry weekend dates, so the newest close
   of any asset dated Friday's trades Saturday and Sunday. And the catch-up already brings that day's close for

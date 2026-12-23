@@ -34,6 +34,26 @@ RSpec.describe Arena::DailyJob do
     expect(round.positions.status_open.count).to eq(2)
   end
 
+  context "with a day in the middle of a round" do
+    let(:day1) { Date.new(2026, 12, 17) }
+
+    it "changes nothing on a second run of a day that traded", :aggregate_failures do
+      stocks = Array.new(3) { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 6.days) }
+      create_list(:arena_agent, 2, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 1 })
+      described_class.perform_now
+      [150, 100, 90].each_with_index { |close, n| create(:stock_value, asset: stocks[n], date: day1, base_price: close) }
+      described_class.perform_now
+      books = lambda do
+        [Arena::Round, Arena::Position, Arena::Trade, Arena::Snapshot].map do |model|
+          model.order(:id).map { |row| row.attributes.except("updated_at") }
+        end
+      end
+
+      expect(Arena::Trade.where(executed_on: day1).group(:side).count).to eq("buy" => 2, "sell" => 2)
+      expect { described_class.perform_now }.not_to(change { books.call })
+    end
+  end
+
   context "with a currency pair already dated on Saturday" do
     let(:day1) { Date.new(2026, 12, 18) }
 

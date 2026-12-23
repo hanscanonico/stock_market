@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Arena
-  # Alerts on rounds still open past ends_on (June 2026: 9 rounds stuck two weeks, silently). Deactivated
-  # agents never settle their last round, and continuous rounds (ends_on nil) never settle at all.
+  # A deploy at the wrong moment stops the daily run or skips it (docs/adr/0012-nightly-sync-schedule.md): a day
+  # some agent has no value for is run again. Deactivated agents have no turns and never settle their last round.
   class HealthCheckJob < ApplicationJob
     include HealthAlerting
 
@@ -16,6 +16,18 @@ module Arena
                           .joins(:agent).merge(Arena::Agent.active)
                           .where(ends_on: ...today).count
       alert("#{stuck} rounds still open past ends_on") if stuck.positive?
+      run_again(today)
+    end
+
+    private
+
+    def run_again(today)
+      valued = Arena::Round.status_open.joins(:snapshots).where(arena_snapshots: { date: today })
+      missed = Arena::Agent.active.where.not(id: valued.select(:arena_agent_id)).count
+      return if missed.zero?
+
+      alert("#{missed} agents have no value for #{today}, running the day again")
+      Arena::DailyJob.perform_later
     end
   end
 end
