@@ -24,11 +24,6 @@ module Assets
                          .max_by { |date, count| [count, date] }&.first
     end
 
-    # The exchange opens on every year's last weekday.
-    def last_finished_year
-      last_finished_month&.then { |month| month.next_month.year - 1 }
-    end
-
     def stocks
       us_stocks.where(current_price_date: date).where(current_price: MIN_PRICE..)
     end

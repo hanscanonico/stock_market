@@ -1,0 +1,5 @@
+<% set_seo(title: t("largest_etf_periods.seo.title", period: @page.year),
+           description: t("largest_etf_periods.seo.description", period: @page.year),
+           canonical: largest_etf_year_path(@page.year)) %>
+
+<%= render "largest_etfs/period", page: @page, period: @page.year, column: @page.year, month: nil, years: @page.years - [@page.year] %>

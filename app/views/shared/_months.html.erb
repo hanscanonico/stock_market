@@ -2,7 +2,7 @@
   <nav class="mt-6" aria-labelledby="months">
     <h2 class="text-xl font-semibold" id="months"><%= t("month_by_month") %></h2>
     <% months.group_by(&:year).reverse_each do |year, months_of_year| %>
-      <h3 class="text-base font-semibold mt-3"><%= year %></h3>
+      <h3 class="text-base font-semibold mt-3"><%= link_to_if local_assigns[:years]&.include?(year), year, local_assigns[:year_address]&.call(year) %></h3>
       <p class="flex flex-wrap gap-4 mt-1">
         <% months_of_year.each do |month| %>
           <%= link_to_unless month == current, l(month, format: "%B").upcase_first, address.call(month) do |name| %>
