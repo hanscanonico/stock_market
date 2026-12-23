@@ -20,8 +20,8 @@ RSpec.describe Arena::ExampleBacktestsJob do
   end
 
   it "queues the stop-loss tests of single assets that are missing or a week old" do
-    create(:arena_stop_loss_result, example_key: "golden_cross", example_symbol: "SPY", created_at: 5.days.ago)
-    create(:arena_stop_loss_result, example_key: "breakout", example_symbol: "SPY", created_at: 7.days.ago)
+    create(:arena_stop_loss_result, :with_limits, example_key: "golden_cross", created_at: 5.days.ago)
+    create(:arena_stop_loss_result, :with_limits, example_key: "breakout", created_at: 7.days.ago)
 
     described_class.perform_now
 

@@ -9,7 +9,7 @@ RSpec.describe Arena::StopLossStudyJob do
 
   it "runs a test that was never run, or not for a week", :aggregate_failures do
     described_class.perform_now("golden_cross", "SPY")
-    create(:arena_stop_loss_result, created_at: 7.days.ago)
+    create(:arena_stop_loss_result, :with_limits, created_at: 7.days.ago)
     described_class.perform_now("golden_cross", "SPY")
 
     expect(Arena::StopLossStudyService).to have_received(:call).twice do |example:|
@@ -17,8 +17,17 @@ RSpec.describe Arena::StopLossStudyJob do
     end
   end
 
+  it "runs a recent test that lacks one of the limits" do
+    create(:arena_stop_loss_result, :with_limits, created_at: 1.day.ago)
+    Arena::StopLossResult.find_by(trailing_stop: 5).destroy!
+
+    described_class.perform_now("golden_cross", "SPY")
+
+    expect(Arena::StopLossStudyService).to have_received(:call).once
+  end
+
   it "skips a test renewed while its job was waiting, and one that no longer exists" do
-    create(:arena_stop_loss_result, created_at: 1.day.ago)
+    create(:arena_stop_loss_result, :with_limits, created_at: 1.day.ago)
 
     described_class.perform_now("golden_cross", "SPY")
     described_class.perform_now("golden_cross", "TSLA")

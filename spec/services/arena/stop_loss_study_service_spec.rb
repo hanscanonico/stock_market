@@ -6,9 +6,9 @@ RSpec.describe Arena::StopLossStudyService do
   let(:example) { Arena::Example.find("200_day_average", "SPY") }
   let(:days) { (Date.new(2024, 1, 1)..Date.new(2025, 4, 30)).select(&:on_weekday?) }
 
-  def results = Arena::StopLossResult.where(example.key).index_by(&:stop_loss)
+  def results = Arena::StopLossResult.where(example.key).index_by(&:limit)
 
-  # Rises, then falls 12% in three days, still above its 200-day average, and recovers.
+  # Rises, then falls 12% in a day, still above its 200-day average, and recovers.
   before do
     seed_asset_values(create(:etf, symbol: "SPY"), days) do |date, i|
       close = 100 + (i * 0.5)
@@ -19,21 +19,35 @@ RSpec.describe Arena::StopLossStudyService do
                                       starts_on: Date.new(2025, 1, 6), data_through: Date.new(2025, 4, 30))
   end
 
-  it "stores the test without a stop-loss and with each one, over the example's own days", :aggregate_failures do
+  it "stores the test without a limit and with each one, over the example's own days", :aggregate_failures do
     described_class.call(example: example)
 
-    expect(results.keys).to contain_exactly(nil, 5, 10, 20)
+    expect(results.keys).to contain_exactly(nil, *Arena::StopLossResult::LIMITS)
     expect(results.values).to all(have_attributes(starts_on: Date.new(2025, 1, 6), data_through: Date.new(2025, 4, 30)))
-    expect(results[20].final_value).to eq(results[nil].final_value)
-    expect(results[5].final_value).to be < results[nil].final_value
+    expect(results[[:stop_loss, 20]].final_value).to eq(results[nil].final_value)
+    expect(results[[:stop_loss, 5]].final_value).to be < results[nil].final_value
     expect(results[nil].max_drawdown_pct).to be_between(-13, -10)
+  end
+
+  it "adds a trailing stop to the strategy's own exit, which would otherwise give way to it", :aggregate_failures do
+    sells = []
+    allow(Arena::ReplayService).to receive(:call).and_wrap_original do |replay, **run|
+      sells << run[:agent].rulebook.sell.map { |rule| rule.displayed.comparator }
+      replay.call(**run)
+    end
+
+    described_class.call(example: example)
+
+    expect(sells).to eq([["is_below"]] * 7)
+    expect(results[[:trailing_stop, 20]].final_value).to eq(results[nil].final_value)
+    expect(results[[:trailing_stop, 10]].final_value).to be < results[nil].final_value
   end
 
   it "replaces its own last results and no others" do
     other = create(:arena_stop_loss_result, example_symbol: "QQQ")
     2.times { described_class.call(example: example) }
 
-    expect(Arena::StopLossResult.where(example.key).count).to eq(4)
+    expect(Arena::StopLossResult.where(example.key).count).to eq(7)
     expect(Arena::StopLossResult.exists?(other.id)).to be(true)
   end
 

@@ -35,6 +35,15 @@ module ArenaExamplesHelper
                                 since: stance.since && arena_date(stance.since))
   end
 
+  # The test a trailing stop changed the most, one way or the other; nil if it never did.
+  def arena_stop_extreme(extreme, pair)
+    return unless pair
+
+    t("arena.stop_loss.trailing.#{extreme}_html",
+      test: link_to(pair.example.name, arena_example_path(**pair.example.path_params)),
+      stopped: arena_money(pair.stopped.became), plain: arena_money(pair.plain.became))
+  end
+
   # A run's own page: the public one for an example.
   def arena_run_path(backtest)
     return arena_example_path(**backtest.example.path_params) if backtest.example

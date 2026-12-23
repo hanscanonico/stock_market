@@ -1,7 +1,7 @@
 <% shown = @page.shown %>
 <% headline = t("arena.stop_loss.headline") %>
 <% set_seo(title: t("arena.stop_loss.seo.title", total: shown.total), canonical: arena_stop_loss_url, noindex: false,
-           description: t("arena.stop_loss.verdict", stop: shown.stop_loss, total: shown.total, more: shown.more, same: shown.same, less: shown.less)) %>
+           description: t("arena.stop_loss.verdict", stop: shown.percent, total: shown.total, more: shown.more, same: shown.same, less: shown.less)) %>
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
 
 <div class="container mt-6">
@@ -9,7 +9,7 @@
   <header class="arena-header mb-6">
     <h1 class="arena-title"><%= headline %></h1>
     <p class="arena-lead">
-      <%= t("arena.stop_loss.verdict", stop: shown.stop_loss, total: shown.total, more: shown.more, same: shown.same, less: shown.less) %>
+      <%= t("arena.stop_loss.verdict", stop: shown.percent, total: shown.total, more: shown.more, same: shown.same, less: shown.less) %>
     </p>
     <p class="text-muted">
       <%= t("arena.stop_loss.scope", strategies: @page.templates.size, assets: @page.symbols.size,
@@ -20,34 +20,11 @@
   </header>
 
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.stop_loss.levels.heading") %></h2>
-  <div class="assets-table-container" role="region" tabindex="0" aria-label="<%= t("arena.stop_loss.levels.heading") %>">
-    <table class="assets-table arena-singles">
-      <thead>
-        <tr>
-          <th scope="col"><%= t("arena.stop_loss.levels.stop") %></th>
-          <% %w[more same less fell_less fell_more median].each do |column| %>
-            <th scope="col" class="text-right"><%= t("arena.stop_loss.levels.#{column}") %></th>
-          <% end %>
-        </tr>
-      </thead>
-      <tbody>
-        <% @page.levels.each do |level| %>
-          <tr>
-            <th scope="row"><%= t("arena.stop_loss.levels.pct", stop: level.stop_loss) %></th>
-            <% [level.more, level.same, level.less, level.fell_less, level.fell_more].each do |count| %>
-              <td class="font-mono text-right"><%= count %></td>
-            <% end %>
-            <td class="font-mono text-right"><%= arena_pct(level.median_change_pct) %></td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
-  </div>
-  <p class="text-xs text-muted mt-4 mb-6"><%= t("arena.stop_loss.levels.note", total: shown.total) %></p>
+  <%= render "levels", page: @page, heading: t("arena.stop_loss.levels.heading") %>
 
-  <h2 class="text-lg font-semibold mb-3"><%= t("arena.stop_loss.grid.heading", stop: shown.stop_loss) %></h2>
-  <p class="text-sm text-muted mb-3"><%= t("arena.stop_loss.grid.legend", stake: arena_money(Arena::Backtest::STAKE), stop: shown.stop_loss) %></p>
-  <div class="assets-table-container mb-6" role="region" tabindex="0" aria-label="<%= t("arena.stop_loss.grid.heading", stop: shown.stop_loss) %>">
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.stop_loss.grid.heading", stop: shown.percent) %></h2>
+  <p class="text-sm text-muted mb-3"><%= t("arena.stop_loss.grid.legend", stake: arena_money(Arena::Backtest::STAKE), stop: shown.percent) %></p>
+  <div class="assets-table-container mb-6" role="region" tabindex="0" aria-label="<%= t("arena.stop_loss.grid.heading", stop: shown.percent) %>">
     <table class="assets-table arena-singles">
       <thead>
         <tr>
@@ -81,6 +58,8 @@
     </table>
   </div>
 
+  <%= render "trailing", page: @page.trailing if @page.trailing %>
+
   <div class="arena-notes mb-6">
     <h2 class="text-lg font-semibold mb-3"><%= t("arena.stop_loss.why.heading") %></h2>
     <% %w[exits rebound out account].each do |point| %>
@@ -89,7 +68,7 @@
 
     <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.stop_loss.method.heading") %></h2>
     <ul class="arena-rulebook">
-      <% %w[same close wait limits].each do |point| %>
+      <% @page.method_points.each do |point| %>
         <li><%= t("arena.stop_loss.method.#{point}", stake: arena_money(Arena::Backtest::STAKE)) %></li>
       <% end %>
     </ul>

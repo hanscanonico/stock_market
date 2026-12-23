@@ -1,0 +1,25 @@
+<%# locals: (page:, heading:) %>
+<div class="assets-table-container" role="region" tabindex="0" aria-label="<%= heading %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.stop_loss.levels.#{page.kind}") %></th>
+        <% %w[more same less fell_less fell_more median].each do |column| %>
+          <th scope="col" class="text-right"><%= t("arena.stop_loss.levels.#{column}") %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.levels.each do |level| %>
+        <tr>
+          <th scope="row"><%= t("arena.stop_loss.levels.pct", stop: level.percent) %></th>
+          <% [level.more, level.same, level.less, level.fell_less, level.fell_more].each do |count| %>
+            <td class="font-mono text-right"><%= count %></td>
+          <% end %>
+          <td class="font-mono text-right"><%= arena_pct(level.median_change_pct) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="text-xs text-muted mt-4 mb-6"><%= t("arena.stop_loss.levels.note", total: page.shown.total) %></p>

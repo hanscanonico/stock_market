@@ -7,7 +7,8 @@ en:
       see: "Do stop-losses work? See each strategy with and without one"
       levels:
         heading: "Three stop-losses compared"
-        stop: "Stop-loss"
+        stop_loss: "Stop-loss"
+        trailing_stop: "Trailing stop"
         pct: "%{stop}%"
         more: "Left more money"
         same: "Changed nothing"
@@ -15,12 +16,20 @@ en:
         fell_less: "Smaller worst drop"
         fell_more: "Deeper worst drop"
         median: "Median change"
-        note: "Number of tests out of %{total}. The median change is measured on the final amount, over the tests that the stop-loss changed."
+        note: "Number of tests out of %{total}. The median change is measured on the final amount, over the tests whose result changed."
       grid:
         heading: "What a %{stop}% stop-loss did to each test"
         legend: "What %{stake} became with a %{stop}% stop-loss, then the result without it when that differs. Green means more money than without it, red means less."
         without: "vs %{amount}"
         same: "no change"
+      trailing:
+        heading: "Do trailing stops work better?"
+        compared: "Three trailing stops compared"
+        what: "A trailing stop rises with the price. It sells once the price closes a set percentage below its highest close since the purchase, not below the price paid."
+        verdict: "In %{total} backtests, a %{stop}% trailing stop left more money in %{more}, changed nothing in %{same} and left less in %{less}. The worst drop was smaller in %{fell_less}."
+        costliest_html: "The costliest case was %{test}: %{stopped} at the end, against %{plain} without the trailing stop."
+        most_helpful_html: "The best was %{test}: %{stopped}, against %{plain} without it."
+        why: "It sells more often than a stop-loss, because an asset can be far above the price paid and still be below its peak. That protects a gain, but the normal dips of a long rise set it off too, and the strategy then waits for a new buy signal while the price goes on rising."
       why:
         heading: "Why a stop-loss often changes nothing, or costs money"
         exits: "Many strategies already have an exit. One that follows a trend, such as the 200-day average, usually sells before the loss is large enough for the stop-loss to act."
@@ -32,10 +41,12 @@ en:
         same: "Both versions of a test start with %{stake}, trade the same asset over the same prices and pay the same fees per trade. Only the stop-loss differs."
         close: "The stop-loss is checked at each day's close, against the price paid, and sells at that close. After a sudden fall, the loss can be larger than the stop-loss."
         wait: "After a stop-loss, the strategy waits until one of its buy rules has stopped being true before it buys again. To see how much that matters, we ran the tests once more in December 2026 with a 10% stop-loss that acts only after a buy rule has stopped being true. It left more money in 2 tests, changed nothing in 39 and left less in 15."
-        limits: "These assets are all well known today, and most of them have risen a lot, which favors holding on. A stop-loss that follows the price up, called a trailing stop, was not tested."
+        limits: "These assets are all well known today, and most of them have risen a lot, which favors holding on."
+        start: "The start day matters more for one result than for the totals. In December 2026 we ran the tests from five start days spread over four weeks: a 10% stop-loss left less money in 21 to 24 tests of 56, and a 10% trailing stop in 31 each time. A single result can still change a lot, because a purchase made a few days earlier, at a lower price, may never set off the stop-loss."
+        trailing: "The trailing stop is tested the same way: added to the strategy's own exits, checked at each day's close, and followed by the same wait."
       offer:
         heading: "Would a stop-loss help your strategy?"
-        body: "Choose your rules, your assets and your stop-loss, then compare the results on real past prices."
+        body: "Choose your rules, your assets and your stop-loss or trailing stop, then compare the results on real past prices."
         button: "Test a stop-loss"
       seo:
         title: "Do Stop-Losses Work? %{total} Backtests Over 10 Years"
