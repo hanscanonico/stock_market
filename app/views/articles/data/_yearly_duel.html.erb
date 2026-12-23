@@ -1,0 +1,31 @@
+<figure class="article-data">
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("table", scope: texts) %>">
+    <table class="article-table article-table-compact">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.yearly_duel.year") %></th>
+          <th scope="col"><%= t("first", scope: texts) %></th>
+          <th scope="col"><%= t("second", scope: texts) %></th>
+          <th scope="col"><%= t("articles.data.yearly_duel.ahead") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.rows.reverse_each do |row| %>
+          <tr>
+            <th scope="row"><%= row.year %></th>
+            <td><%= article_percent(row.first, unit: false) %></td>
+            <td><%= article_percent(row.second, unit: false) %></td>
+            <td><%= row.leader ? t("leaders.#{row.leader}", scope: texts) : "—" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("caption_html", scope: texts, first: link_to_instrument(result.first.symbol, result.first.symbol),
+                          second: link_to_instrument(result.second.symbol, result.second.symbol)) %>
+  </figcaption>
+</figure>
+<p>
+  <%= t("summary", scope: texts, ahead: result.second_ahead, total: result.rows.size, from: result.rows.first.year) %>
+</p>

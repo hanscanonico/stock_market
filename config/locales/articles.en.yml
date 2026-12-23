@@ -118,17 +118,27 @@ en:
           lower: "Below the lower band"
           upper: "Above the upper band"
         caption_html: "%{name}, closes from %{from} to %{to}, without dividends. Bands of 20 days and 2 standard deviations. A first close outside follows a close between the bands. Median: half of the cases did better, half did worse. Days are trading days, and the periods overlap."
-      us_and_world:
-        table: "US stocks and the rest of the developed world, year by year"
+      yearly_duel:
         year: "Year"
-        us: "US, %"
-        world: "Rest of the world, %"
         ahead: "Ahead"
-        leaders:
-          first: "US"
-          second: "Rest"
-        caption_html: "US: %{us}, an S&P 500 fund. Rest of the world: %{world}, developed markets outside the US and Canada. Change over each full calendar year, in dollars, dividends reinvested."
-        summary: "The rest of the developed world was ahead in %{ahead} of the %{total} full years since %{from}."
+        us_and_world:
+          table: "US stocks and the rest of the developed world, year by year"
+          first: "US, %"
+          second: "Rest of the world, %"
+          leaders:
+            first: "US"
+            second: "Rest"
+          caption_html: "US: %{first}, an S&P 500 fund. Rest of the world: %{second}, developed markets outside the US and Canada. Change over each full calendar year, in dollars, dividends reinvested."
+          summary: "The rest of the developed world was ahead in %{ahead} of the %{total} full years since %{from}."
+        equal_weight:
+          table: "The S&P 500 and its equal-weight version, year by year"
+          first: "S&P 500, %"
+          second: "Equal weight, %"
+          leaders:
+            first: "S&P 500"
+            second: "Equal weight"
+          caption_html: "S&P 500: %{first}, a fund that weighs companies by size. Equal weight: %{second}, a fund on the S&P 500 Equal Weight Index. Change over each full calendar year, dividends reinvested."
+          summary: "The equal-weight fund was ahead in %{ahead} of the %{total} full years since %{from}."
       mix_table:
         start: "Start"
         return: "Return per year, %"

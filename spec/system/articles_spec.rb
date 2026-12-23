@@ -310,6 +310,24 @@ RSpec.describe "Articles" do
     expect(rows(table).first).to eq("2023 | −10,0 | −25,0 | É.-U.")
   end
 
+  it "sets the S&P 500 beside its equal-weight version, in both languages", :aggregate_failures do
+    dates = [Date.new(2021, 12, 31), Date.new(2022, 12, 30), Date.new(2023, 12, 29)]
+    { "SPY" => [100, 80, 100], "RSP" => [100, 90, 99] }.each do |symbol, closes|
+      seed_asset_values(create(:etf, symbol: symbol), dates) { |_date, i| { close: closes[i] } }
+    end
+
+    visit article_path("stock-market-indexes-explained")
+    table = find("th", text: "Equal weight, %").ancestor("table")
+    expect(rows(table)).to eq(["2023 | +25.0 | +10.0 | S&P 500", "2022 | −20.0 | −10.0 | Equal weight"])
+    expect(page).to have_text("The equal-weight fund was ahead in 1 of the 2 full years since 2022.")
+      .and have_text("S&P 500: SPY, a fund that weighs companies by size. Equal weight: RSP, a fund on the S&P 500 Equal Weight Index")
+
+    visit "/fr/articles/#{Article.find('stock-market-indexes-explained').slug(:fr)}"
+    table = find("th", text: "Équipondéré, en %").ancestor("table")
+    expect(rows(table).last).to eq("2022 | −20,0 | −10,0 | Équipondéré")
+    expect(page).to have_text(/S&P 500\W+SPY\b.*quipondéré\W+RSP\b/)
+  end
+
   describe "guide to dividends" do
     before do
       months = Array.new(20) { |i| Date.new(2017, 11, 1) >> i }

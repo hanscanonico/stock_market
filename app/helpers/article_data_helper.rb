@@ -73,16 +73,13 @@ module ArticleDataHelper
     article_data_block("fund_falls", Articles::FundFallsService.call(index: index, funds: funds, since: since))
   end
 
-  def article_us_and_world(us_fund, world_fund)
-    article_data_block("us_and_world", Articles::YearlyDuelService.call(first: us_fund, second: world_fund))
+  def article_yearly_duel(name, first, second)
+    article_data_block("yearly_duel", Articles::YearlyDuelService.call(first: first, second: second),
+                       texts: "articles.data.yearly_duel.#{name}")
   end
 
   def article_band_breaks(symbol, since:)
     article_data_block("band_breaks", Articles::BandBreaksService.call(symbol: symbol, since: since))
-  end
-
-  def article_duel_leader(row)
-    row.leader ? t("articles.data.us_and_world.leaders.#{row.leader}") : "—"
   end
 
   def article_fall_years(fall) = fall.minmax.map(&:year).uniq.join("–")
