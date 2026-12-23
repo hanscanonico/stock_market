@@ -3,7 +3,6 @@
 module Arena
   class LeaderboardPage
     HORIZONS = Arena::Agent::HORIZONS
-    DEFAULT_HORIZON = "week"
     MIN_SETTLED_ROUNDS = 5
 
     NO_RECORD = { settled_rounds: 0, beaten_rounds: 0, avg_return: nil }.freeze
@@ -34,8 +33,12 @@ module Arena
     end
 
     def selected_horizon
-      horizon = @params[:horizon].presence
-      HORIZONS.include?(horizon) ? horizon : DEFAULT_HORIZON
+      @selected_horizon ||= HORIZONS.find { |horizon| horizon == @params[:horizon] } || longest_running_horizon
+    end
+
+    # Before a horizon's first round has finished, its columns about finished rounds would all be empty.
+    def finished_rounds?
+      rows.any? { |row| row[:settled_rounds].positive? }
     end
 
     def min_settled_rounds
@@ -66,8 +69,10 @@ module Arena
       @benchmark_row = return_pct && BenchmarkRow.new(since: board_start, return_pct: return_pct)
     end
 
+    # From the week on a board whose first round is still running.
     def last_result
-      @last_result ||= FinishedRound.recent(selected_horizon, limit: 1).first
+      @last_result ||= FinishedRound.recent(selected_horizon, limit: 1).first ||
+                       FinishedRound.recent(Arena::Agent::SHORTEST_HORIZON, limit: 1).first
     end
 
     def picks = @picks ||= StrategyPicks.build
@@ -79,6 +84,13 @@ module Arena
     end
 
     private
+
+    # A round that has just begun shows little but the cost of its first trades.
+    def longest_running_horizon
+      starts = Arena::Round.status_open.joins(:agent).merge(Arena::Agent.active.listed)
+                           .where(horizon: HORIZONS).group(:horizon).minimum(:started_on)
+      starts.min_by { |horizon, started_on| [started_on, -HORIZONS.index(horizon)] }&.first || Arena::Agent::SHORTEST_HORIZON
+    end
 
     # By the gap to the S&P 500 over each agent's own days, so one that joined late is ranked on equal terms.
     def build_rows
@@ -130,6 +142,7 @@ module Arena
         strategy: Arena::StrategyRegistry.description_for(agent.strategy_key),
         current_return: current_return,
         edge: benchmark_return && (current_return - benchmark_return),
+        joined_on: (round.started_on if round && round.started_on > board_start),
         wins: wins.fetch(agent.id, 0),
         fees_paid: round&.fees_paid,
         trades_count: round&.trades_count,

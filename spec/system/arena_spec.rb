@@ -223,17 +223,29 @@ RSpec.describe "Alpha Arena" do
     expect(page).to have_link("3", href: alpha_arena_agent_path(agent.slug, anchor: "transactions"))
   end
 
-  it "opens on the one-week board" do
-    create(:arena_agent, horizon: "two_weeks", name: "Fortnight Agent")
-    create(:arena_agent, horizon: "week", name: "Week Agent")
+  it "opens on the board that has run longest, and keeps the columns on finished rounds for the boards that have some" do
+    create(:arena_round, agent: create(:arena_agent, horizon: "year", name: "Year Agent"), started_on: Date.current - 100)
+    create(:arena_round, agent: create(:arena_agent, horizon: "year", name: "Newcomer"), started_on: Date.current - 9)
+    week = create(:arena_agent, horizon: "week", name: "Week Agent")
+    create(:arena_round, :settled, agent: week, started_on: Date.current - 10, rank: 1)
+    create(:arena_round, agent: week, started_on: Date.current - 3)
+    create(:stock_value, asset: create(:etf, symbol: "SPY"), date: Date.current - 100, base_price: 500)
 
     visit alpha_arena_path
 
     aggregate_failures do
-      expect(page).to have_css(".arena-tab[aria-current]", text: "1 Week")
-      expect(page).to have_text("Week Agent")
-      expect(page).to have_no_text("Fortnight Agent")
+      expect(page).to have_css(".arena-tab[aria-current]", text: "1 Year")
+      expect(page).to have_css("tr", text: /Newcomer.*Joined on/m)
+      expect(page).to have_no_css("tr", text: /Year Agent.*Joined on/m)
+      expect(page).to have_css(".assets-table thead th", count: 6)
+      expect(page).to have_link(I18n.t("arena.results.see"), href: %r{/week/})
+      expect(page).to have_no_css("tr", text: "Week Agent")
     end
+
+    click_link "1 Week"
+
+    expect(page).to have_css("tr", text: "Week Agent")
+    expect(page).to have_css(".assets-table thead th", count: 9)
   end
 
   it "switches horizon via the tabs" do

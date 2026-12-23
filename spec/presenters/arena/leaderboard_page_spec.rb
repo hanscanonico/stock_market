@@ -8,12 +8,39 @@ RSpec.describe Arena::LeaderboardPage do
   end
 
   describe "#selected_horizon" do
-    it "defaults to the week horizon" do
-      expect(described_class.build(params: {}).selected_horizon).to eq("week")
+    def open_round(horizon, started_on, **agent)
+      create(:arena_round, agent: create(:arena_agent, horizon: horizon, **agent), started_on: started_on)
     end
 
-    it "falls back to the week horizon for an invalid value" do
-      expect(described_class.build(params: { horizon: "decade" }).selected_horizon).to eq("week")
+    def opening_horizon(params = {}) = described_class.build(params: params).selected_horizon
+
+    it "opens on the round that has run longest" do
+      open_round("week", Date.new(2026, 12, 21))
+      open_round("month", Date.new(2026, 12, 1))
+      open_round("year", Date.new(2026, 12, 14))
+
+      expect(opening_horizon).to eq("month")
+      expect(opening_horizon(horizon: "decade")).to eq("month")
+      expect(opening_horizon(horizon: "week")).to eq("week")
+    end
+
+    it "opens on the longest of the rounds that began the same day" do
+      %w[month year two_months].each { |horizon| open_round(horizon, Date.new(2027, 1, 1)) }
+
+      expect(opening_horizon).to eq("year")
+    end
+
+    it "leaves out the rounds that its boards don't show" do
+      open_round("week", Date.new(2026, 12, 21))
+      open_round("year", Date.new(2026, 1, 1), active: false)
+      create(:arena_round, agent: create(:arena_agent, :private_agent), started_on: Date.new(2026, 1, 1))
+      create(:arena_round, :settled, agent: create(:arena_agent, horizon: "two_weeks"), started_on: Date.new(2026, 1, 1))
+
+      expect(opening_horizon).to eq("week")
+    end
+
+    it "opens on the week before any round has begun" do
+      expect(opening_horizon).to eq("week")
     end
   end
 
@@ -160,6 +187,7 @@ RSpec.describe Arena::LeaderboardPage do
       aggregate_failures do
         expect(page.rows.to_h { |row| [row[:agent].name, row[:edge]] }).to eq("Early" => 1.0, "Late" => 1.9231)
         expect(names(page)).to eq(["Late", "Early", "S&P 500"])
+        expect(page.rows.to_h { |row| [row[:agent].name, row[:joined_on]] }).to eq("Early" => nil, "Late" => today - 1)
       end
     end
 

@@ -6,6 +6,7 @@ module Arena
     include Ruled
 
     HORIZONS = %w[week two_weeks three_weeks month two_months year].freeze # competitive (leaderboard) horizons
+    SHORTEST_HORIZON = HORIZONS.first # and so the one with the most finished rounds
     CONTINUOUS = "continuous" # private sandbox mode (no settlement)
     ALL_HORIZONS = (HORIZONS + [CONTINUOUS]).freeze
 

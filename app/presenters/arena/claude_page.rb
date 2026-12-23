@@ -4,7 +4,7 @@ module Arena
   # The Claude agents' record against the S&P 500, beside the agent that picks at random in the same rounds.
   class ClaudePage
     BASELINE = "random_monkey"
-    HORIZON = LeaderboardPage::DEFAULT_HORIZON
+    HORIZON = Agent::SHORTEST_HORIZON
     NEWEST = ->(scope, **) { [nil, scope.limit(1).to_a] }
     FAVOURITES = 10
 
