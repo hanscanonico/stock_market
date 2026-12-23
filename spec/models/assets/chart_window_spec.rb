@@ -311,9 +311,9 @@ RSpec.describe Assets::ChartWindow do
         end
       end
 
-      def blank_outputs(config)
+      def blank_outputs(config, settings = {})
         periods = config.period_free? ? nil : config.periods
-        params = config.resolve_params
+        params = config.resolve_params(settings)
         series = config.compute(asset_values: window.asset_values.to_a, period: periods&.max, params: params,
                                 warmup_values: window.warmup_values(config, periods: periods, resolved_params: params))
         config.alert_outputs.keys.select { |name| series.fetch(name.to_sym).first.nil? }
@@ -323,6 +323,13 @@ RSpec.describe Assets::ChartWindow do
         blanks = IndicatorConfig::REGISTRY.transform_values { |config| blank_outputs(config) }
 
         expect(blanks.compact_blank).to be_empty
+      end
+
+      it "has a value on every Ichimoku line but Chikou, whichever setting is the longest" do
+        ichimoku = IndicatorConfig::REGISTRY.fetch(:ichimoku)
+        settings = [{ "tenkan" => 100 }, { "kijun" => 60 }, { "senkou_b" => 100 }]
+
+        expect(settings.flat_map { |changed| blank_outputs(ichimoku, changed) }).to be_empty
       end
     end
 
