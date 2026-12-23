@@ -10,7 +10,7 @@
       <%= button_to "✕",
                     chart_preference_remove_indicator_instrument_path(asset.symbol, kind: config.kind),
                     method: :delete,
-                    class: "indicator-controls-remove-btn",
+                    class: "pane-chrome-btn indicator-controls-remove-btn",
                     form: { data: { turbo_stream: "" } },
                     title: t("indicator_picker.remove"),
                     aria: { label: t("indicator_picker.remove") } %>

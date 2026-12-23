@@ -562,14 +562,10 @@ button.category-pill {
 }
 
 .pane-label {
-  position: absolute;
-  top: var(--space-2);
-  left: var(--space-3);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
   color: var(--ink-muted);
   pointer-events: none;
-  z-index: 1;
 }
 
 .asset-block {
@@ -601,10 +597,14 @@ button.category-pill {
 }
 
 .indicator-pane {
-  position: relative;
   border-top: var(--border-width-1) solid var(--line);
-  padding: var(--space-4) var(--space-8);
+  padding-bottom: var(--space-4);
+}
+
+.pane-canvas {
+  position: relative;
   height: var(--indicator-pane-height);
+  margin: 0 var(--space-8);
 }
 
 .indicator-pane canvas {
@@ -613,21 +613,11 @@ button.category-pill {
 }
 
 .pane-chrome {
-  display: none;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  padding: var(--space-1) var(--space-3);
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  z-index: 2;
-  background: transparent;
-}
-
-.indicator-pane:not([hidden]):hover .pane-chrome,
-.indicator-pane:not([hidden]):focus-within .pane-chrome {
-  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) 0;
 }
 
 .pane-chrome-actions {
@@ -651,6 +641,11 @@ button.category-pill {
 .pane-chrome-btn:hover {
   color: var(--ink);
   background: var(--paper);
+}
+
+.indicator-controls-remove-btn {
+  font-size: var(--font-size-sm);
+  padding: var(--space-2);
 }
 
 .pane-drag-handle {

@@ -158,9 +158,21 @@ RSpec.describe "Indicator picker" do
       visit instrument_path(stock.symbol)
       expect(page).to have_css(".rsi-pane:not([hidden])")
 
-      find(".rsi-pane").hover
       find(".rsi-pane .pane-remove-btn").click
       expect(page).to have_no_css(".rsi-pane:not([hidden])")
+    end
+
+    it "names each indicator chart without a mouse over it, clear of its buttons", :aggregate_failures do
+      user.chart_preferences.create!(
+        asset_id: stock.id,
+        enabled_indicators: [{ "kind" => "rsi", "position" => 0, "params" => { "periods" => [14] } }]
+      )
+      visit instrument_path(stock.symbol)
+
+      name = find(".rsi-pane .pane-name", text: "Relative Strength Index (RSI)")
+      expect(find(".rsi-pane .pane-remove-btn").rect.x).to be > name.rect.x + name.rect.width
+      row = find(".rsi-pane .pane-chrome").rect
+      expect(find(".rsi-pane canvas").rect.y).to be >= row.y + row.height
     end
 
     it "uses different preferences per asset" do
