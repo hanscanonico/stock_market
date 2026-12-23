@@ -132,7 +132,9 @@
 
 <p>The same arithmetic helps on the way down: when yields fall, long bonds rally hardest, which is why they have often cushioned stock portfolios in recessions. That role, and how to size it, is covered in <%= link_to_article "asset-allocation-diversification" %>.</p>
 
-<p class="article-cta"><%= link_to "Compare Treasury yields on a chart", instruments_path(category: "interest_rate"), class: "btn btn-primary" %></p>
+<p>To follow the slope of the curve, put the two yields that measure it on one chart: the 10-year and the 3-month, since 2000. The curve is inverted wherever the 3-month line runs above the 10-year line, and the figures below the chart give the gap between them on the first and the last day.</p>
+
+<p class="article-cta"><%= link_to "Compare the two yields on a chart", instrument_path(symbol: "^TNX", compare_with: "^IRX", start_date: "2000-01-01"), class: "btn btn-primary" %></p>
 
 <h2 id="faq">FAQ</h2>
 

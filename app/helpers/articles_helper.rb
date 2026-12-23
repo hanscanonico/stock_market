@@ -16,6 +16,9 @@ module ArticlesHelper
     link_to(text || instrument_names.fetch(symbol, symbol), instrument_path(symbol: symbol), **)
   end
 
+  # Loaded on hover, the page would not know it was visited, and signing in would not lead back to the alerts.
+  def link_to_alerts(text, **) = link_to(text, alerts_nav_path, data: { turbo_prefetch: false }, **)
+
   def article_simulation_path(symbol, amount:, start_date:, compare_with: nil)
     params = { asset_symbol: symbol, amount: amount, start_date: start_date, frequency: "monthly",
                comparison_asset_symbol: compare_with }
