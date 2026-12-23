@@ -12,6 +12,7 @@ module Arena
     # sell may fill at a frozen bar's close (docs/adr/0017-stale-holdings-exit.md).
     Quote = Data.define(:close, :date, :usd_close, :reason, :point) do
       def trusted? = reason.nil?
+      def priced_on?(day) = point&.date == day
       def tradeable?(side) = trusted? || (side == "sell" && reason == "frozen_price")
     end
 

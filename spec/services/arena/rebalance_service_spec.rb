@@ -347,6 +347,57 @@ RSpec.describe Arena::RebalanceService do
     end
   end
 
+  context "with shares whose market is closed on the day" do
+    let(:friday) { Date.new(2026, 12, 18) }
+    let(:saturday) { friday + 1 }
+    let(:round) { create(:arena_round, agent: agent, started_on: friday - 4, ends_on: friday + 2) }
+    let(:agent) { create(:arena_agent, strategy_key: "momentum_5d", config: { "top_n" => 2 }) }
+    let!(:fallen_share) { priced(create(:stock, symbol: "FELL"), 80, until_day: friday) }
+    let!(:fallen_coin) { priced(create(:crypto, symbol: "FELL-USD"), 80, until_day: saturday) }
+    let!(:best_share) { priced(create(:stock, symbol: "BEST"), 200, until_day: friday) }
+    let!(:good_coin) { priced(create(:crypto, symbol: "GOOD-USD"), 150, until_day: saturday) }
+
+    def priced(asset, last_close, until_day:)
+      ((until_day - 6)..until_day).each do |date|
+        create(:stock_value, asset: asset, date: date, base_price: date == until_day ? last_close : 100)
+      end
+      asset
+    end
+
+    def trades = round.trades.order(:id).map { |trade| [trade.side, trade.asset, trade.executed_on] }
+
+    it "sells only what is open, and waits for the best pick instead of taking the next one" do
+      [fallen_share, fallen_coin].each { |asset| create(:arena_position, round: round, asset: asset) }
+
+      described_class.call(round: round, on: saturday)
+
+      expect(trades).to eq([["sell", fallen_coin, saturday]])
+      expect(round.positions.status_open.map(&:asset)).to eq([fallen_share])
+    end
+
+    it "keeps a closed pick's share of the cash until its market opens", :aggregate_failures do
+      described_class.call(round: round, on: saturday)
+
+      expect(trades).to eq([["buy", good_coin, saturday]])
+      expect(round.reload.cash_balance).to eq(50_000)
+
+      monday = friday + 3
+      [best_share, good_coin].each { |asset| create(:stock_value, asset: asset, date: monday, base_price: 200) }
+      described_class.call(round: round, on: monday)
+
+      expect(trades.last).to eq(["buy", best_share, monday])
+      expect(round.reload.cash_balance).to eq(0)
+    end
+
+    it "trades at the last close on a round's first day" do
+      round.update!(started_on: saturday)
+
+      described_class.call(round: round, on: saturday)
+
+      expect(trades).to eq([["buy", best_share, saturday], ["buy", good_coin, saturday]])
+    end
+  end
+
   # With a non-zero hysteresis band (year horizon → band 5, top_n 5 → tolerance
   # top 10) a held position is only sold once it slips past the tolerated rank.
   context "with hysteresis (year horizon, sticky membership)" do

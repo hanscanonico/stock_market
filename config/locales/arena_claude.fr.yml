@@ -59,7 +59,7 @@ fr:
         points:
           - "Chaque manche commence avec 100 000 $ d'argent fictif et dure d'une semaine à un an. Les modèles négocient des actions, des ETF, des indices, des cryptos et des matières premières."
           - "Avant les transactions du jour, un modèle reçoit une présélection : les premiers choix de six agents à règles fixes et ce qu'il détient déjà. Il voit les rendements récents, le RSI, la volatilité et l'écart à la moyenne sur 50 jours. Il n'a ni actualités ni accès à Internet."
-          - "Il classe cette liste et donne une raison pour chaque choix. Les cinq premiers sont achetés à parts égales, et une position est vendue quand elle descend assez loin dans le classement."
+          - "Il classe cette liste et donne une raison pour chaque choix. Les cinq premiers sont achetés à parts égales, et une position est vendue quand elle descend assez loin dans le classement. Rien ne s'échange un jour où son marché est fermé, sauf à l'ouverture d'une manche."
           - "Tous les modèles reçoivent les mêmes instructions : le concours compare les modèles, pas les consignes."
         costs: "Chaque transaction s'exécute à un prix décalé de %{min} à %{max} points de base par rapport à la clôture. Celles sur les cryptos et les matières premières paient aussi une commission."
         guide: "Comment fonctionnent les agents de trading IA, et ce que demande un test équitable"

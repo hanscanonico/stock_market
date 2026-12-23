@@ -19,8 +19,7 @@ module Arena
     private
 
     def request_claude_decisions(today)
-      due = Arena::Agent.active.where(strategy_key: Arena::StrategyRegistry.claude_keys)
-                        .select { |agent| agent.trades_on?(today) }
+      due = claude_agents_due(today)
       due.each_with_index do |agent, i|
         Arena::ClaudeDecisionService.call(agent: agent, as_of: today)
       rescue Arena::ClaudeDecisionService::AccountUnavailableError => e
@@ -28,6 +27,14 @@ module Arena
       rescue StandardError => e
         report(e, agent, today)
       end
+    end
+
+    # Their shortlist is almost all shares and futures: on a weekend there is nothing to decide between two rounds.
+    def claude_agents_due(today)
+      agents = Arena::Agent.active.where(strategy_key: Arena::StrategyRegistry.claude_keys)
+      return agents.select { |agent| agent.trades_on?(today) } if UniverseService.shares_priced_on?(today)
+
+      agents.select { |agent| agent.opens_round_on?(today) }
     end
 
     def report_account_unavailable(error, held, today)

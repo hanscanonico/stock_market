@@ -18,6 +18,8 @@ module Arena
       On later rebalances a holding is kept while it stays within your first top_n + hysteresis_band picks and
       sold otherwise. Every buy and sell pays the commission and slippage listed in fees_bps for its category,
       so turnover costs return.
+      An asset whose last_close_date is before the decision date has a closed market that day: it is neither
+      bought nor sold, unless opening_new_round is true.
       Rank at most max_picks symbols, best first, using only symbols from the candidates list.
       Give each pick a one-sentence reason grounded in the features, and an overall rationale of at most three
       sentences.
