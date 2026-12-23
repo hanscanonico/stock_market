@@ -18,8 +18,8 @@ RSpec.describe Arena::RebalanceService do
     ((monday - 30)..(monday - 1)).each { |date| create(:stock_value, asset: stock, date: date, base_price: 100) }
   end
 
-  def close_at(price, on:)
-    create(:stock_value, asset: stock, date: on, base_price: price)
+  def close_at(price, on:, **)
+    create(:stock_value, asset: stock, date: on, base_price: price, **)
     described_class.call(round: round, on: on)
   end
 
@@ -128,7 +128,7 @@ RSpec.describe Arena::RebalanceService do
     close_at(100, on: monday)
     stock.asset_values.update_all("close = close / 4")
 
-    close_at(25, on: monday + 1)
+    close_at(25, on: monday + 1, stock_splits: 4)
 
     expect(sides).to eq(["buy"])
   end
