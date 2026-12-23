@@ -69,6 +69,17 @@ RSpec.describe "Indicator chart panes" do
     panes.each { |row| expect(page).to have_css(".#{row[:pane]}-pane[hidden]", visible: :hidden) }
   end
 
+  it "goes away without an error on a page whose body is gone" do
+    seed_bars
+    visit instrument_path(symbol: stock.symbol, rsi_periods: [14])
+    expect(page).to have_css(".rsi-pane:not([hidden])")
+    record_page_errors
+
+    page.evaluate_async_script("document.body.remove(); setTimeout(arguments[0], 200)")
+
+    expect(page_errors).to be_empty
+  end
+
   panes.each do |row|
     it "renders the #{row[:label]} pane's canvas once enabled", :aggregate_failures do
       seed_bars(**row.slice(:weeks_ago, :count, :high_mod, :low_mod))

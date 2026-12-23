@@ -25,7 +25,7 @@ export default class extends Controller {
     window.addEventListener("price-chart:zoom", this.#zoomHandler)
     window.addEventListener("price-chart:zoom-reset", this.#resetHandler)
     window.addEventListener("price-chart:ready", this.#readyHandler)
-    document.body.addEventListener(this.#datasetsEventName, this.#datasetsHandler)
+    window.addEventListener(this.#datasetsEventName, this.#datasetsHandler)
     // Attach listeners before awaiting Chart.js — indicator_controller dispatches on its own connect.
     this.#chartJsLoad = this.#loadChartJs()
   }
@@ -34,7 +34,7 @@ export default class extends Controller {
     window.removeEventListener("price-chart:zoom", this.#zoomHandler)
     window.removeEventListener("price-chart:zoom-reset", this.#resetHandler)
     window.removeEventListener("price-chart:ready", this.#readyHandler)
-    document.body.removeEventListener(this.#datasetsEventName, this.#datasetsHandler)
+    window.removeEventListener(this.#datasetsEventName, this.#datasetsHandler)
     // Still connected means a drag moved the pane, or the block around it: keep its chart.
     if (this.#chart && !this.element.isConnected) {
       this.#chart.destroy()
