@@ -6,11 +6,11 @@ module Indicators
 
     State = Struct.new(:prev_fub, :prev_flb, :trend, keyword_init: true)
 
-    def initialize(asset_values:, warmup_values: [], params: {})
+    def initialize(asset_values:, params:, warmup_values: [])
       @asset_values = asset_values
       @warmup_values = warmup_values
-      @atr_period = params.fetch(:atr_period, 10).to_i
-      @multiplier = params.fetch(:multiplier, 3.0).to_f
+      @atr_period = params.fetch(:atr_period)
+      @multiplier = params.fetch(:multiplier)
     end
 
     def call

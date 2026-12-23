@@ -20,7 +20,7 @@ IndicatorConfig = Struct.new(
   :default_period,
   keyword_init: true
 ) do
-  def warmup_extra(resolved_params = {})
+  def warmup_extra(resolved_params)
     raw = self[:warmup_extra] || 0
     raw.respond_to?(:call) ? raw.call(resolved_params) : raw
   end
@@ -112,9 +112,9 @@ class << IndicatorConfig
   # warmup_extra values that depend on resolved params can't be expressed in
   # YAML, so they stay here keyed by indicator kind.
   WARMUP_LAMBDAS = {
-    ichimoku: ->(p) { p.fetch(:senkou_b, 52).to_i + p.fetch(:kijun, 26).to_i - 1 },
-    keltner_channels: ->(p) { (p.fetch(:ema_period, 20).to_i * 2) + p.fetch(:atr_period, 10).to_i - 2 },
-    supertrend: ->(p) { p.fetch(:atr_period, 10).to_i * 7 } # ATR settles over about 6-7 of its periods
+    ichimoku: ->(p) { p.fetch(:senkou_b) + p.fetch(:kijun) - 1 },
+    keltner_channels: ->(p) { (p.fetch(:ema_period) * 2) + p.fetch(:atr_period) - 2 },
+    supertrend: ->(p) { p.fetch(:atr_period) * 7 } # ATR settles over about 6-7 of its periods
   }.freeze
 
   def build_registry(definitions)

@@ -7,12 +7,12 @@ module Indicators
 
     OUTPUTS = %i[middle upper lower].freeze
 
-    def initialize(asset_values:, warmup_values: [], params: {})
+    def initialize(asset_values:, params:, warmup_values: [])
       @asset_values = asset_values
       @warmup_values = warmup_values
-      @ema_period  = params.fetch(:ema_period, 20).to_i
-      @atr_period  = params.fetch(:atr_period, 10).to_i
-      @multiplier  = params.fetch(:multiplier, 2.0).to_f
+      @ema_period  = params.fetch(:ema_period)
+      @atr_period  = params.fetch(:atr_period)
+      @multiplier  = params.fetch(:multiplier)
     end
 
     def call
