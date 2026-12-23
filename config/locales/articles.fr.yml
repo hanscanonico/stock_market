@@ -95,6 +95,15 @@ fr:
         basis: "Part des mois de départ où l'investissement en une fois était devant 12 parts mensuelles, un mois après la dernière part. Avance médiane : en pourcentage de la somme."
         caption_html: "%{name} : départs de %{from} à %{to}."
         costs: "Le S&P 500 compte ses dividendes, pas le CAC 40. L'argent en attente ne rapporte rien. Les frais et les impôts ne sont pas comptés."
+      rebalancing:
+        table: "Une répartition 60/40 rééquilibrée chaque année ou jamais, par année de départ"
+        start: "Départ"
+        return: "Rendement par an, en %"
+        fall: "Pire baisse, en %"
+        yearly: "Annuel"
+        never: "Jamais"
+        caption_html: "60 %% de %{stocks} et 40 %% de %{bonds}, achetés à la dernière clôture avant l'année de départ et gardés jusqu'à la dernière clôture de %{last}. Annuel : ramené à 60/40 à la dernière clôture de chaque année. Jamais : laissé tel quel. Pire baisse : d'un sommet à un creux suivant, en clôtures quotidiennes. En dollars, distributions réinvesties. Les frais et les impôts ne sont pas comptés."
+        summary: "La répartition laissée telle quelle a rapporté davantage pour %{higher} de ces %{starts} départs, et sa pire baisse a été plus forte pour %{deeper} d'entre eux. Commencée en %{first} et jamais touchée, elle comptait %{stocks} d'actions fin %{last}."
       missed_best_days:
         scenario: "Scénario"
         annualized: "Rendement annuel"

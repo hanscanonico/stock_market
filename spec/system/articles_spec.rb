@@ -128,6 +128,27 @@ RSpec.describe "Articles" do
       end
     end
 
+    context "with stocks that double in 2019, fall back in 2020 and stay there, beside flat bonds" do
+      before do
+        months = Array.new(62) { |i| (Date.new(2018, 12, 1) >> i).end_of_month }
+        seed_asset_values(create(:etf, symbol: "SPY"), months) { |date, _i| { close: date.year == 2019 ? 200 : 100 } }
+        seed_asset_values(create(:etf, symbol: "AGG"), months) { |_date, _i| { close: 100 } }
+      end
+
+      it "compares a yearly rebalanced mix with one left alone, in both languages", :aggregate_failures do
+        visit article_path("portfolio-rebalancing")
+        within(find("th", text: "Return per year, %").ancestor("figure")) do
+          expect(rows(find("table"))).to eq(["2019 | 2.3 | 0.0 | 30.0 | 37.5"])
+          expect(page).to have_text("60% SPY and 40% AGG").and have_text("held to the last close of 2023")
+        end
+        expect(page).to have_text("The mix left alone returned more from 0 of these 1 starts, and its worst fall was deeper from 1 of them. " \
+                                  "Started in 2019 and never touched, it held 60% stocks at the end of 2023.")
+
+        visit "/fr/articles/reequilibrer-son-portefeuille"
+        expect(rows(find("th", text: "Rendement par an").ancestor("table"))).to eq(["2019 | 2,3 | 0,0 | 30,0 | 37,5"])
+      end
+    end
+
     it "leaves out the table of yearly purchases without a full year of prices", :aggregate_failures do
       sp500.asset_values.where(date: ...Date.current.beginning_of_year).delete_all
       visit article_path("time-in-the-market-vs-timing-the-market")

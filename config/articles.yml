@@ -93,7 +93,7 @@ portfolio-rebalancing:
   category: strategies
   slugs: { en: portfolio-rebalancing, fr: reequilibrer-son-portefeuille }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [asset-allocation-diversification, dollar-cost-averaging, time-in-the-market-vs-timing-the-market, gold-vs-stocks]
   instruments: [VTI, VT, BND, AGG, GLD]
 
