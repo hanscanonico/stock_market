@@ -1,0 +1,49 @@
+fr:
+  fed_decisions:
+    nav: "Décisions de la Fed"
+    seo:
+      title: "S&P 500 et décisions de la Fed : chaque réunion depuis 2015"
+      description: "Ce qu'ont fait le S&P 500 et le taux américain à 10 ans le jour de chaque décision de la Fed depuis 2015, puis l'indice cinq séances plus tard."
+    llms_txt:
+      title: "Le S&P 500 les jours de décision de la Fed"
+      description: "Chaque décision de la Fed depuis 2015 avec la nouvelle fourchette, la variation du S&P 500 et du taux à 10 ans ce jour-là, l'indice sur les cinq séances suivantes, et les moyennes selon que le taux monte, reste stable ou baisse."
+    title: "Le S&P 500 à chaque décision de la Fed"
+    intro: "La Réserve fédérale américaine (Fed) décide de son taux directeur environ huit fois par an. Pour chaque décision depuis 2015, cette page montre ce qu'ont fait le S&P 500 et le taux américain à 10 ans ce jour-là, puis l'évolution de l'indice sur les cinq séances suivantes."
+    record: "Le S&P 500 a monté lors de %{rises} des %{total} jours de décision depuis %{year}, contre %{any_rises} de toutes les séances. Sa variation moyenne a été de %{average}, contre %{any_average}."
+    next: "La prochaine décision est attendue le %{date}."
+    columns:
+      decision: "Décision"
+      day: "S&P 500"
+      day_note: "ce jour-là"
+      after: "S&P 500"
+      after_note: "+5 séances"
+      yield: "10 ans"
+      yield_note: "taux, pts"
+    groups:
+      title: "Hausses, statu quo et baisses comparés"
+      note: "Variation moyenne et, en dessous, part des cas où l'indice a monté. Clôtures jusqu'au %{date}."
+      raised: "Taux relevé"
+      held: "Taux inchangé"
+      cut: "Taux baissé"
+      any: "Toute séance"
+      times:
+        one: "1 séance"
+        other: "%{number} séances"
+      up: "%{share}"
+    meetings: "Toutes les décisions, de la plus récente à la plus ancienne"
+    decided:
+      raised: "Relevé à %{lower}–\u2060%{upper} %"
+      held: "Maintenu à %{lower}–\u2060%{upper} %"
+      cut: "Baissé à %{lower}–\u2060%{upper} %"
+    unknown: "Décision pas encore ajoutée"
+    reading:
+      title: "Bien lire ces chiffres"
+      session: "Les décisions prévues au calendrier tombent à 14 h à New York, deux heures avant la clôture. La variation du jour va d'une clôture à l'autre : elle compte donc aussi ce qui s'est passé avant l'annonce."
+      expected: "Ce qui fait bouger les cours, c'est l'écart entre la décision et ce qu'attendaient les investisseurs, et ce que la Fed dit des mois à venir. Une hausse de taux que tout le monde attendait peut s'accompagner d'une hausse des actions, et une baisse de taux d'une chute."
+      few: "Les baisses de taux sont rares, et une seule séance peut peser lourd dans leur moyenne : le 16 mars 2020, l'indice a perdu 12 % alors que la pandémie s'étendait. Ces chiffres décrivent le passé et ne disent pas comment la prochaine décision sera accueillie."
+      march: "Les deux baisses de mars 2020 ont été décidées hors calendrier. Celle annoncée le dimanche 15 mars est comptée à la séance du lundi."
+      method: "Les dividendes ne sont pas comptés. Le taux varie en points de pourcentage : de 4,00 % à 4,10 %, cela fait +0,10. Les décisions et leurs dates viennent du calendrier de la Réserve fédérale."
+    calendar:
+      title: "Les prochaines décisions"
+      note: "Ce sont les dates du calendrier de la Fed. Chacune est confirmée à la réunion précédente. La Fed présente celle des 26 et 27 octobre 2027 comme une réunion sur sa stratégie\u00a0: elle n'est donc pas comptée ici."
+    more: "En savoir plus sur les taux et la Bourse"
