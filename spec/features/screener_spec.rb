@@ -54,6 +54,19 @@ RSpec.describe "Asset Screener", :js do
       end
     end
 
+    it "colours the heading the matches are sorted by, and no other", :aggregate_failures do
+      visit screeners_path(indicator_kind: "rsi", period: 14, output: "value", comparator: "is_above", threshold: 1, sort: "value")
+      expect(page).to have_css(".sort-link", count: 4)
+      sorted, others = page.evaluate_script(<<~JS)
+        [".sort-link--active", ".sort-link:not(.sort-link--active)"].map((links) =>
+          [...document.querySelectorAll(links)].map((link) => getComputedStyle(link).color))
+      JS
+
+      expect(sorted.size).to eq(1)
+      expect(others.uniq.size).to eq(1)
+      expect(others).not_to include(sorted.first)
+    end
+
     describe "scanning after a series was picked, then the fixed value chosen" do
       before do
         select I18n.t("assets.show.rsi.title"), from: "indicator_kind"
