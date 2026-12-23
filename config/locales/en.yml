@@ -140,6 +140,9 @@ en:
           arena:
             one: "%{count} private Alpha Arena agent trading fake money by your rules"
             other: "%{count} private Alpha Arena agents trading fake money by your rules"
+          arena_follows:
+            one: "An email each time a tested strategy buys or sells, for %{count} strategy"
+            other: "An email each time a tested strategy buys or sells, for %{count} strategies"
           backtests:
             one: "%{count} strategy backtest per day"
             other: "%{count} strategy backtests per day"
@@ -152,6 +155,7 @@ en:
           saved_screeners: "%{count} saved screens with daily new-match emails"
           arena: "%{count} Alpha Arena agents, private or on the public leaderboard"
           arena_emails: "An email each time one of your agents trades"
+          arena_follows: "An email each time a tested strategy buys or sells, for as many as you like"
           arena_check: "Your backtests run again with other numbers, to see if the result holds up"
           backtests: "%{count} strategy backtests per day"
     success:
@@ -1228,6 +1232,7 @@ en:
     arena_agent_limit:
       one: "Your free plan runs %{count} live agent. Pro runs %{pro} and emails you their trades."
       other: "Your free plan runs %{count} live agents. Pro runs %{pro} and emails you their trades."
+    arena_follow_signup: "Create a free account to get these emails. You'll come back to this strategy to switch them on."
     arena_backtest_signup: "Create a free account to run your backtest. Your strategy will be waiting for you."
     subscription_signup: "Create a free account first. You can subscribe to Pro as soon as you sign in."
     arena_backtest_signup_only: "Create a free account to run your backtest."

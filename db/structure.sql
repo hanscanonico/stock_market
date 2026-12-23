@@ -256,6 +256,40 @@ ALTER SEQUENCE public.arena_decisions_id_seq OWNED BY public.arena_decisions.id;
 
 
 --
+-- Name: arena_follows; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.arena_follows (
+    id bigint NOT NULL,
+    user_id bigint NOT NULL,
+    example_key character varying NOT NULL,
+    example_symbol character varying NOT NULL,
+    held boolean DEFAULT false NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: arena_follows_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.arena_follows_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: arena_follows_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.arena_follows_id_seq OWNED BY public.arena_follows.id;
+
+
+--
 -- Name: arena_positions; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1524,6 +1558,13 @@ ALTER TABLE ONLY public.arena_decisions ALTER COLUMN id SET DEFAULT nextval('pub
 
 
 --
+-- Name: arena_follows id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_follows ALTER COLUMN id SET DEFAULT nextval('public.arena_follows_id_seq'::regclass);
+
+
+--
 -- Name: arena_positions id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1810,6 +1851,14 @@ ALTER TABLE ONLY public.arena_decisions
 
 
 --
+-- Name: arena_follows arena_follows_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_follows
+    ADD CONSTRAINT arena_follows_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: arena_positions arena_positions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2087,6 +2136,13 @@ ALTER TABLE ONLY public.users
 
 ALTER TABLE ONLY public.watchlist_items
     ADD CONSTRAINT watchlist_items_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: idx_on_user_id_example_key_example_symbol_9aaf4d9bd6; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX idx_on_user_id_example_key_example_symbol_9aaf4d9bd6 ON public.arena_follows USING btree (user_id, example_key, example_symbol);
 
 
 --
@@ -2753,6 +2809,14 @@ ALTER TABLE ONLY public.user_chart_preferences
 
 
 --
+-- Name: arena_follows fk_rails_e2f8fcf056; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_follows
+    ADD CONSTRAINT fk_rails_e2f8fcf056 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
 -- Name: arena_settings_checks fk_rails_f042b05410; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2775,6 +2839,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261223190000'),
 ('20261223170001'),
 ('20261223170000'),
 ('20261223140000'),

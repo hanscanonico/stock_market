@@ -29,6 +29,11 @@ even to look at the form. Nothing brought a user back after their agent was crea
 - **Pro users get an email when an agent trades.** `Arena::TradeEmailsJob` runs after the daily Arena
   job and sends one email per user, with the trades and each agent's standing against the S&P 500.
   No trades, no email. Each agent has its own switch.
+- **Anyone with an account can follow a ready-made strategy's test on one asset.** `Arena::FollowEmailsJob`
+  runs at 12:00 UTC, once the tests are renewed, and sends one email per user with the strategies that bought
+  or sold. The free plan covers one, like alerts, so a visitor who tests nothing of their own has a reason to
+  sign up; Pro has no limit. A follow stores the position its user last knew (`held`), not a date: a renewal
+  replays ten years and can move old trades, and only a change of position is news.
 - **Pro users can check the numbers of their own rules.** `Arena::SettingsCheckJob` runs a finished test
   again with each period, level and exit limit moved by 10 and 20% either way, one number at a time, as the
   public study of the ready-made strategies does. It works about a minute at a time, so other users' tests
@@ -48,4 +53,5 @@ even to look at the form. Nothing brought a user back after their agent was crea
   that email is lost rather than sent twice, and the others still go out.
 - A visitor's strategy waits in the session cookie, which fits about four rules. A longer one is not
   kept, and the sign-up notice then doesn't promise it.
-- The emails report what a user's own rules did with fake money. They never suggest a trade.
+- The emails report what a user's own rules did with fake money. They never suggest a trade. Those
+  about a followed strategy report its test in the same way.

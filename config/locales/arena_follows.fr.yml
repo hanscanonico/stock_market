@@ -1,0 +1,33 @@
+fr:
+  arena:
+    follows:
+      start: "Recevoir un e-mail à chaque achat ou vente"
+      following: "Vous recevez un e-mail quand elle achète ou vend."
+      stop: "Arrêter ces e-mails"
+      started: "C'est fait. Vous recevrez un e-mail au prochain achat ou à la prochaine vente."
+      stopped: "Vous ne recevrez plus ces e-mails."
+      news:
+        bought: "«\_%{strategy}\_» a acheté %{asset}"
+        sold: "«\_%{strategy}\_» a vendu %{asset}"
+      list:
+        heading: "Stratégies que vous suivez"
+        lead: "Vous recevez un e-mail quand un de ces tests achète ou vend, vers 12h00 UTC le lendemain."
+        empty: "Vous pouvez recevoir un e-mail à chaque achat ou vente d'une stratégie testée."
+        see: "Voir ce que les stratégies détiennent aujourd'hui"
+    follow_mailer:
+      moves:
+        subject: "%{count} stratégies que vous suivez ont acheté ou vendu"
+        intro:
+          one: "Une stratégie que vous suivez a passé un ordre dans son test\_:"
+          other: "%{count} stratégies que vous suivez ont passé un ordre dans leur test\_:"
+        hypothetical: "Ces tests utilisent de l'argent fictif. Ce n'est pas un conseil d'achat ou de vente."
+        manage_link: "Choisir les stratégies que vous suivez"
+  activerecord:
+    errors:
+      models:
+        arena/follow:
+          attributes:
+            base:
+              follow_quota_exceeded:
+                one: "Le plan gratuit couvre %{count} stratégie à la fois. Arrêtez d'abord ses e-mails, ou passez à Pro pour en suivre autant que vous voulez."
+                other: "Le plan gratuit couvre %{count} stratégies à la fois. Arrêtez-en d'abord une, ou passez à Pro pour en suivre autant que vous voulez."

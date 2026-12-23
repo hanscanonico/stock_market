@@ -12,6 +12,7 @@ class IndicatorAlertsController < ApplicationController
     @pagy, @indicator_alerts = pagy(current_user.indicator_alerts.includes(:asset).order(created_at: :desc))
     @current_values = IndicatorAlerts::CurrentValues.build(alerts: @indicator_alerts)
     @alertable_configs = alertable_configs
+    @follows = current_user.arena_follows.current
   end
 
   def new

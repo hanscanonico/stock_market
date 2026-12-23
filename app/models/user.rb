@@ -20,6 +20,7 @@ class User < ApplicationRecord
   has_many :screener_usages, dependent: :delete_all
   has_many :arena_agents, class_name: "Arena::Agent", dependent: :destroy
   has_many :arena_backtests, class_name: "Arena::Backtest", dependent: :destroy
+  has_many :arena_follows, class_name: "Arena::Follow", dependent: :destroy
   has_one :layout_preference, class_name: "UserLayoutPreference", dependent: :destroy
 
   def ordered_block_keys

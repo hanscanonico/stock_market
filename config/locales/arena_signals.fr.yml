@@ -36,7 +36,7 @@ fr:
         last: "Une stratégie qui a passé plusieurs ordres au cours des %{days} derniers jours compte une fois, avec le dernier."
       offer:
         heading: "Suivre une stratégie par e-mail"
-        body: "Ouvrez une stratégie pour recevoir un e-mail quand une de ses règles est remplie. Ou écrivez vos propres règles et testez-les sur les prix passés."
+        body: "Ouvrez une stratégie sur un actif pour recevoir un e-mail à chaque achat ou vente. Ou écrivez vos propres règles et testez-les sur les prix passés."
       seo_title: "Signaux de trading du jour\_: %{count} stratégies sur le S&P 500, l'or et le Bitcoin"
       llms_txt:
         title: "Signaux de trading du jour\_: quelles stratégies sont investies\_?"

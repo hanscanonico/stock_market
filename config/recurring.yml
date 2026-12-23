@@ -71,6 +71,9 @@ production:
   arena_example_backtests:
     class: Arena::ExampleBacktestsJob
     schedule: "0 11 * * *"
+  arena_follow_emails:
+    class: Arena::FollowEmailsJob
+    schedule: "0 12 * * *"
   announce_pages:
     class: SearchEngines::AnnouncePagesJob
     schedule: "30 12 * * *"

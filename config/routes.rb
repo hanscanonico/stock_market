@@ -33,6 +33,7 @@ Rails.application.routes.draw do
   end
   namespace :arena, path: "alpha-arena" do
     resources :agents, only: %i[index new create update destroy]
+    resources :follows, only: %i[new create destroy]
     resources :backtests, only: %i[index show], param: :token do
       resources :rounds, only: :show, param: :position, controller: "backtest_rounds"
       resource :settings_check, only: :create

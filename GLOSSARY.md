@@ -43,5 +43,5 @@
 ## Growth
 
 - **Funnel event**: one of the six steps a user takes from signup to subscription, sent to PostHog by the server through `Funnel::TrackService`, and only with their consent. See ADR-0008.
-- **Activation**: a user's first watchlist item, alert or saved screen, whichever comes first. This is an interim definition, to be tested against "portfolio saved and first digest opened" once a portfolio exists.
+- **Activation**: a user's first watchlist item, alert, saved screen or followed strategy, whichever comes first. This is an interim definition, to be tested against "portfolio saved and first digest opened" once a portfolio exists.
 - **Paywall view**: a signed-in free user opening the pricing page, `/pricing`.

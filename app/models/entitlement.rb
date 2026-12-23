@@ -8,6 +8,7 @@ module Entitlement
   FREE_DAILY_SCREENER_SCANS = 5
   FREE_ARENA_AGENTS = 1
   PRO_ARENA_AGENTS = 10
+  FREE_ARENA_FOLLOWS = 1
   FREE_DAILY_BACKTESTS = 3
   PRO_DAILY_BACKTESTS = 20
   GUEST_DAILY_SIMULATIONS = 5
@@ -51,6 +52,14 @@ module Entitlement
 
   def arena_agent_quota_left?(user)
     within_limit?(arena_agent_limit(user), user.arena_agents.count)
+  end
+
+  def arena_follow_limit(user)
+    pro?(user) ? nil : FREE_ARENA_FOLLOWS
+  end
+
+  def arena_follow_quota_left?(user)
+    within_limit?(arena_follow_limit(user), user.arena_follows.count)
   end
 
   def daily_backtest_limit(user)

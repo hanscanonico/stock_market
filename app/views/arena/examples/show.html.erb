@@ -15,7 +15,10 @@
       <p><%= arena_stance_sentence(@page.stance, on: result.data_through) %></p>
     <% end %>
     <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
-    <%= render "shared/share_button" %>
+    <div class="flex flex-wrap items-center gap-2">
+      <%= render "arena/follows/button", example: @page.example, follow: @page.follow if @page.stance %>
+      <%= render "shared/share_button" %>
+    </div>
   </header>
 
   <%= render "arena/backtests/results", page: result %>

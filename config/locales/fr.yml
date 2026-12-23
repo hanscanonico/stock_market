@@ -179,6 +179,9 @@ fr:
           arena:
             one: "%{count} agent Alpha Arena privé qui suit vos règles avec de l'argent fictif"
             other: "%{count} agents Alpha Arena privés qui suivent vos règles avec de l'argent fictif"
+          arena_follows:
+            one: "Un email à chaque achat ou vente d'une stratégie testée, pour %{count} stratégie"
+            other: "Un email à chaque achat ou vente d'une stratégie testée, pour %{count} stratégies"
           backtests:
             one: "%{count} backtest de stratégie par jour"
             other: "%{count} backtests de stratégies par jour"
@@ -191,6 +194,7 @@ fr:
           saved_screeners: "%{count} screens sauvegardés avec email quotidien des nouveaux résultats"
           arena: "%{count} agents Alpha Arena, privés ou au classement public"
           arena_emails: "Un email à chaque transaction de vos agents"
+          arena_follows: "Un email à chaque achat ou vente d'une stratégie testée, pour autant de stratégies que vous voulez"
           arena_check: "Vos backtests relancés avec d'autres nombres, pour voir si le résultat tient"
           backtests: "%{count} backtests de stratégies par jour"
     success:
@@ -848,6 +852,7 @@ fr:
     arena_agent_limit:
       one: "Votre plan gratuit fait tourner %{count} agent. Pro en fait tourner %{pro} et vous envoie leurs transactions par email."
       other: "Votre plan gratuit fait tourner %{count} agents. Pro en fait tourner %{pro} et vous envoie leurs transactions par email."
+    arena_follow_signup: "Créez un compte gratuit pour recevoir ces e-mails. Vous reviendrez à cette stratégie pour les activer."
     arena_backtest_signup: "Créez un compte gratuit pour lancer votre backtest. Votre stratégie vous attendra."
     subscription_signup: "Créez d'abord un compte gratuit. Vous pourrez vous abonner à Pro dès votre connexion."
     arena_backtest_signup_only: "Créez un compte gratuit pour lancer votre backtest."
