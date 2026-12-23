@@ -7,6 +7,10 @@ module AssetsHelper
 
   def returns_label(cell) = cell[:year] || t("periods.#{cell[:label]}")
 
+  def indicator_search_words(configs)
+    configs.map { |config| "#{t("#{config.i18n_namespace}.title")} #{config.abbr}" }.join(" ").downcase
+  end
+
   def indicator_src_params(config, saved_params)
     kind = config.kind.to_s
     if config.period_free?

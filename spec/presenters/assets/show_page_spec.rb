@@ -111,6 +111,37 @@ RSpec.describe Assets::ShowPage do
     end
   end
 
+  describe "volume" do
+    let(:index) { create(:index, symbol: "^IBEX") }
+    let(:sessions) { (0...100).map { |n| Date.new(2026, 1, 1) + n } }
+
+    def volume_on_first(count) = seed_asset_values(index, sessions) { |_, i| { volume: i < count ? 900 : 0 } }
+
+    it "is there for an asset that trades" do
+      expect(build.volume?).to be(true)
+    end
+
+    it "is missing for an asset without any" do
+      volume_on_first(0)
+      expect(build(symbol: "^IBEX").volume?).to be(false)
+    end
+
+    it "is missing with a few stray days" do
+      volume_on_first(2)
+      expect(build(symbol: "^IBEX").volume?).to be(false)
+    end
+
+    it "is there for the years before a source stopped sending it, and missing after", :aggregate_failures do
+      volume_on_first(3)
+      expect(build(symbol: "^IBEX").volume?).to be(true)
+      expect(build(symbol: "^IBEX", start_date: "2026-01-04").volume?).to be(false)
+    end
+
+    it "is missing for a period without prices" do
+      expect(build(end_date: "1950-01-01").volume?).to be(false)
+    end
+  end
+
   describe "date filtering" do
     it "filters asset_values by start_date and end_date" do
       presenter = build(start_date: 2.days.ago.to_date.to_s, end_date: Date.current.to_s)

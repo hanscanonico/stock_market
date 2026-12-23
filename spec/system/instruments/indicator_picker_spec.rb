@@ -21,12 +21,37 @@ RSpec.describe "Indicator picker" do
       expect(page).to have_no_css(".indicator-pane:not([hidden])")
       expect(page).to have_button(I18n.t("indicator_picker.add_indicator"))
     end
+
+    it "says why a currency pair has no volume indicators to add", :aggregate_failures do
+      seed_asset_values(create(:foreign_exchange, symbol: "EURUSD=X"), [2.days.ago.to_date, 1.day.ago.to_date]) { { volume: 0 } }
+
+      visit instrument_path("EURUSD=X")
+      volume = find(".indicator-picker-group", text: "Volume", visible: :all)
+      expect(volume).to have_text(:all, "We have little or no trading volume for this asset over this period, so these indicators can't be drawn.")
+      expect(volume).to have_no_css(".indicator-picker-row", visible: :all)
+
+      visit instrument_path(stock.symbol)
+      expect(page).to have_css("[data-abbr='obv']", visible: :all)
+      expect(page).to have_no_text(:all, "little or no trading volume")
+    end
   end
 
   context "as an anonymous user with JS", :js do
     before do
       driven_by(:selenium_chrome_headless)
       accept_cookie_consent
+    end
+
+    it "says why a volume indicator is missing to a visitor who searches for it", :aggregate_failures do
+      seed_asset_values(create(:foreign_exchange, symbol: "EURUSD=X"), [2.days.ago.to_date, 1.day.ago.to_date]) { { volume: 0 } }
+      visit instrument_path("EURUSD=X")
+      click_button I18n.t("indicator_picker.add_indicator")
+
+      fill_in I18n.t("indicator_picker.search_placeholder"), with: "obv"
+      expect(page).to have_text("We have little or no trading volume").and have_no_css(".indicator-picker-row")
+
+      fill_in I18n.t("indicator_picker.search_placeholder"), with: "rsi"
+      expect(page).to have_css(".indicator-picker-row", text: "Relative Strength Index").and have_no_text("no trading volume")
     end
 
     it "adds RSI from the picker" do
