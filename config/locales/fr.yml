@@ -1409,8 +1409,7 @@ fr:
       asset_placeholder: "ID de l'actif"
       indicator: "Indicateur"
       select_indicator: "Choisir un indicateur"
-      period: "Période"
-      select_period: "Choisir une période"
+      period: "Période (jours)"
       metric: "Métrique"
       select_metric: "Choisir une métrique"
       comparator: "Condition"
@@ -1642,10 +1641,6 @@ fr:
           attributes:
             indicator_kind:
               never_settles: "dépend de tout l'historique des cours et ne peut pas servir dans une stratégie"
-            period:
-              out_of_range: "doit être un nombre entier entre %{min} et %{max} pour cet indicateur"
-            compare_period:
-              out_of_range: "doit être un nombre entier entre %{min} et %{max} pour cet indicateur"
             base:
               price_needs_an_indicator: "comparez le prix à un indicateur, comme une moyenne mobile, car un seul nombre ne convient pas à tous les actifs"
         arena/rulebook:
@@ -1686,3 +1681,7 @@ fr:
         threshold: "Seuil"
         compare_kind: "Indicateur de comparaison"
         compare_output: "Métrique de comparaison"
+
+  errors:
+    messages:
+      period_out_of_range: "doit être un nombre entier entre %{min} et %{max} pour cet indicateur"

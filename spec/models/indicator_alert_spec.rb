@@ -218,7 +218,7 @@ RSpec.describe IndicatorAlert do
 
     it "still claims an alert whose stored condition no longer validates" do
       alert = create(:indicator_alert, user: user, asset: asset, repeat: true)
-      alert.update_columns(indicator_kind: "sma", period: 5)
+      alert.update_columns(indicator_kind: "sma", period: 1)
 
       expect(alert.reload.claim_trigger!(answer(72.5))).to be(true)
       expect(alert.reload.last_value).to eq(72.5)

@@ -1,4 +1,4 @@
-<%# The period/output/compare_* selects start empty; the `indicator-alert` Stimulus
+<%# The period/output/compare_* fields start empty; the `indicator-alert` Stimulus
     controller fills them from the saved values on the <form>. %>
 
 <div class="mb-4">
@@ -14,10 +14,9 @@
 
 <div class="mb-4" data-indicator-alert-target="periodField" hidden>
   <%= f.label :period, t("alerts.form.period"), class: "form-label" %>
-  <%= f.select :period, [],
-               { include_blank: t("alerts.form.select_period") },
-               class: "form-select",
-               data: { indicator_alert_target: "periodSelect" } %>
+  <%= f.number_field :period, min: 2, step: 1, list: "usual_periods", class: "form-input",
+                              data: { indicator_alert_target: "periodInput" } %>
+  <datalist id="usual_periods"></datalist>
 </div>
 
 <div class="mb-4" data-indicator-alert-target="outputField" hidden>
@@ -76,10 +75,9 @@
     </div>
     <div class="mb-3" data-indicator-alert-target="comparePeriodField" hidden>
       <%= f.label :compare_period, t("alerts.form.period"), class: "form-label" %>
-      <%= f.select :compare_period, [],
-                   { include_blank: t("alerts.form.select_period") },
-                   class: "form-select",
-                   data: { indicator_alert_target: "comparePeriodSelect" } %>
+      <%= f.number_field :compare_period, min: 2, step: 1, list: "usual_compare_periods", class: "form-input",
+                                          data: { indicator_alert_target: "comparePeriodInput" } %>
+      <datalist id="usual_compare_periods"></datalist>
     </div>
     <div class="mb-3" data-indicator-alert-target="compareOutputField" hidden>
       <%= f.label :compare_output, t("alerts.form.metric"), class: "form-label" %>

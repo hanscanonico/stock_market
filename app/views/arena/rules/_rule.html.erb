@@ -12,7 +12,7 @@
                  data: { action: "change->indicator-alert#kindChanged", indicator_alert_target: "kindSelect" } %>
     <span data-indicator-alert-target="periodField" hidden>
       <%= f.number_field :period, value: rule.period, min: 2, step: 1, list: "config_#{side}_#{index}_periods", class: "form-input",
-                                  "aria-label": t("alerts.form.period"), data: { indicator_alert_target: "periodSelect" } %>
+                                  "aria-label": t("alerts.form.period"), data: { indicator_alert_target: "periodInput" } %>
       <datalist id="config_<%= side %>_<%= index %>_periods"></datalist>
     </span>
     <span data-indicator-alert-target="outputField" hidden>
@@ -37,7 +37,7 @@
     </span>
     <span data-indicator-alert-target="comparePeriodField" hidden>
       <%= f.number_field :compare_period, value: rule.compare_period, min: 2, step: 1, list: "config_#{side}_#{index}_compare_periods", class: "form-input",
-                                          "aria-label": t("alerts.form.period"), data: { indicator_alert_target: "comparePeriodSelect" } %>
+                                          "aria-label": t("alerts.form.period"), data: { indicator_alert_target: "comparePeriodInput" } %>
       <datalist id="config_<%= side %>_<%= index %>_compare_periods"></datalist>
     </span>
     <span data-indicator-alert-target="compareOutputField" hidden>

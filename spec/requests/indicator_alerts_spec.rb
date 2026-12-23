@@ -176,7 +176,7 @@ RSpec.describe "IndicatorAlerts" do
       get new_indicator_alert_path(condition)
       expect(response.body).to include("Filled in for you: RSI (14) crosses below 30.")
 
-      [{ comparator: "bogus" }, { indicator_kind: "foo" }, { period: "13" }, { threshold: "1e400" }, { threshold: "" }].each do |wrong|
+      [{ comparator: "bogus" }, { indicator_kind: "foo" }, { period: "1" }, { threshold: "1e400" }, { threshold: "" }].each do |wrong|
         get new_indicator_alert_path(condition.merge(wrong))
         expect(response).to have_http_status(:ok)
         expect(response.body).not_to include("Filled in for you")
@@ -316,7 +316,7 @@ RSpec.describe "IndicatorAlerts" do
 
     it "pauses an alert whose stored condition no longer validates" do
       alert = create(:indicator_alert, user: user)
-      alert.update_columns(indicator_kind: "sma", period: 5)
+      alert.update_columns(indicator_kind: "sma", period: 1)
 
       patch toggle_indicator_alert_path(alert)
 

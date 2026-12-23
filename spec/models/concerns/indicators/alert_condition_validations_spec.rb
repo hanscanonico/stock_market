@@ -84,18 +84,20 @@ RSpec.describe Indicators::AlertConditionValidations do
   end
 
   describe "period_valid_for_kind" do
-    it "rejects a missing period on an indicator that takes one" do
-      alert = build(:indicator_alert, indicator_kind: "sma", period: nil, output: "value")
+    it "takes any number of days that the bars it reads can settle", :aggregate_failures do
+      [2, 9, 250].each { |period| expect(build(:indicator_alert, indicator_kind: "sma", period: period)).to be_valid }
 
-      expect(alert).not_to be_valid
-      expect(alert.errors).to be_added(:period, :invalid)
+      [nil, 0, 1, 251].each do |period|
+        alert = build(:indicator_alert, indicator_kind: "sma", period: period)
+        expect(alert).not_to be_valid
+        expect(alert.errors.full_messages).to eq(["Period must be a whole number between 2 and 250 for this indicator"])
+      end
     end
 
-    it "rejects a period the indicator does not declare" do
-      alert = build(:indicator_alert, indicator_kind: "sma", period: 5, output: "value")
-
-      expect(alert).not_to be_valid
-      expect(alert.errors).to be_added(:period, :invalid)
+    it "still takes every period that the charts offer" do
+      IndicatorConfig::REGISTRY.each_value.select(&:takes_period?).each do |config|
+        expect(config.selectable_periods).to all(satisfy { |period| config.workable_periods.cover?(period) })
+      end
     end
 
     it "ignores the period of an indicator with a fixed period" do
@@ -134,7 +136,7 @@ RSpec.describe Indicators::AlertConditionValidations do
                                                           compare_output: "value")
 
       expect(alert).not_to be_valid
-      expect(alert.errors).to be_added(:compare_period, :invalid)
+      expect(alert.errors).to be_added(:compare_period, :period_out_of_range, min: 2, max: 250)
     end
 
     it "rejects a compare_output that is not a metric of the compare indicator" do

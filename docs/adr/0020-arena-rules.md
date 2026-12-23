@@ -20,11 +20,11 @@ went bust are missing from every past year.
   category and a ranking, in the agent's or backtest's `config`. Each `Arena::Rule` is the same
   condition the alerts and the screener use (`ScreenerCriteria`), so an indicator behaves the same
   everywhere. No code or formula is ever evaluated.
-- **A period can be any number of days**, not only the ones that charts, alerts and the screener offer: the
-  2-day RSI and the 9- and 21-day averages are strategies people know. The Arena computes its indicators
-  from the bars each time, so nothing has to be stored for a new period. `IndicatorConfig#workable_periods`
-  stops where the live engine's 1,010 bars no longer settle the indicator (111 days for the RSI, 250 at
-  most). A rule on another period gets no alert suggestion, since alerts keep to the usual ones.
+- **A period can be any number of days**, not only the ones that the charts offer: the 2-day RSI and the
+  9- and 21-day averages are strategies people know. The Arena, the alerts and the screener compute their
+  indicators from the bars each time, so nothing has to be stored for a new period.
+  `IndicatorConfig#workable_periods` stops where the 1,010 bars they read no longer settle the indicator
+  (111 days for the RSI, 250 at most).
 - **One strategy class runs them all.** `Strategies::CustomRules` buys when every buy rule holds
   and sells once any sell rule does. Without sell rules it sells when a buy rule stops being true.
   An answer the data can't give never sells. The ranking only fills free slots, and slots

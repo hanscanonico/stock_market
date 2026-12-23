@@ -2,9 +2,9 @@ import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
   static targets = [
-    "kindSelect", "periodField", "periodSelect", "outputField", "outputSelect",
+    "kindSelect", "periodField", "periodInput", "outputField", "outputSelect",
     "rightTypeRadio", "thresholdField", "seriesField",
-    "compareKindSelect", "comparePeriodField", "comparePeriodSelect",
+    "compareKindSelect", "comparePeriodField", "comparePeriodInput",
     "compareOutputField", "compareOutputSelect",
     "registry"
   ]
@@ -42,9 +42,9 @@ export default class extends Controller {
 
   // A page restored from Turbo's cache (Back button) arrives with the visitor's choices still selected.
   #keepRestoredChoices() {
-    this.savedPeriodValue = this.periodSelectTarget.value || this.savedPeriodValue
+    this.savedPeriodValue = this.periodInputTarget.value || this.savedPeriodValue
     this.savedOutputValue = this.outputSelectTarget.value || this.savedOutputValue
-    this.savedComparePeriodValue = this.comparePeriodSelectTarget.value || this.savedComparePeriodValue
+    this.savedComparePeriodValue = this.comparePeriodInputTarget.value || this.savedComparePeriodValue
     this.savedCompareOutputValue = this.compareOutputSelectTarget.value || this.savedCompareOutputValue
   }
 
@@ -60,7 +60,7 @@ export default class extends Controller {
     const kind = this.kindSelectTarget.value
     const config = this.#registry()[kind]
 
-    this.#populatePeriods(config, this.periodSelectTarget, this.periodFieldTarget, this.savedPeriodValue)
+    this.#populatePeriods(config, this.periodInputTarget, this.periodFieldTarget, this.savedPeriodValue)
     this.#populateOutputs(config, this.outputSelectTarget, this.outputFieldTarget, this.savedOutputValue)
   }
 
@@ -68,25 +68,20 @@ export default class extends Controller {
     const kind = this.compareKindSelectTarget.value
     const config = kind === "price" ? null : this.#registry()[kind]
 
-    this.#populatePeriods(config, this.comparePeriodSelectTarget, this.comparePeriodFieldTarget, this.savedComparePeriodValue)
+    this.#populatePeriods(config, this.comparePeriodInputTarget, this.comparePeriodFieldTarget, this.savedComparePeriodValue)
     this.#populateOutputs(config, this.compareOutputSelectTarget, this.compareOutputFieldTarget, this.savedCompareOutputValue)
   }
 
-  // A select offers only these periods; a number input suggests them and takes any other.
-  #populatePeriods(config, control, field, savedValue = "") {
+  // The usual periods are suggestions: the field takes any the indicator can be computed for.
+  #populatePeriods(config, input, field, savedValue = "") {
     const periods = config?.periods || []
-    field.hidden = periods.length === 0
+    const taken = periods.length > 0
+    field.hidden = !taken
 
-    const list = control.list || control
-    list.replaceChildren(...periods.map(period => new Option(period, period)))
-
-    if (control.list) {
-      control.required = periods.length > 0
-      control.max = config?.max_period || ""
-      control.value = periods.length === 0 ? "" : savedValue || config.default_period
-    } else if (periods.map(String).includes(String(savedValue))) {
-      control.value = savedValue
-    }
+    input.list.replaceChildren(...periods.map(period => new Option(period, period)))
+    input.required = taken
+    input.max = config?.max_period || ""
+    input.value = taken ? savedValue || config.default_period : ""
   }
 
   // For single-output indicators the wrapper div stays hidden but the select still submits

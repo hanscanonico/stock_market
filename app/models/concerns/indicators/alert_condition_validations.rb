@@ -83,7 +83,10 @@ module Indicators
     end
 
     def check_period(attribute, config)
-      errors.add(attribute, :invalid) unless config.selectable_periods.include?(public_send(attribute))
+      periods = config.workable_periods
+      return if periods.cover?(public_send(attribute))
+
+      errors.add(attribute, :period_out_of_range, min: periods.min, max: periods.max)
     end
 
     def threshold_fits_column
