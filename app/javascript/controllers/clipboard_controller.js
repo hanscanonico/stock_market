@@ -1,11 +1,21 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
+  static values = { label: String, copiedLabel: String }
+
+  // Turbo can bring back a copy of the page made while the button said "Copied!".
+  connect() {
+    this.reset()
+  }
+
   copy() {
     navigator.clipboard.writeText(window.location.href).then(() => {
-      const original = this.element.textContent
-      this.element.textContent = this.element.dataset.clipboardCopiedLabel
-      setTimeout(() => { this.element.textContent = original }, 2000)
+      this.element.textContent = this.copiedLabelValue
+      setTimeout(() => this.reset(), 2000)
     })
+  }
+
+  reset() {
+    this.element.textContent = this.labelValue
   }
 }
