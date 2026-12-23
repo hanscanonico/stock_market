@@ -3,7 +3,7 @@
 # French writes the first of a month "1er mars", which strftime has no directive for.
 module FrenchFirstOfMonth
   # The month is a name already here: I18n puts it in before strftime runs.
-  DAY_BEFORE_MONTH_NAME = /%-d(?= \p{L})/
+  DAY_BEFORE_MONTH_NAME = /%-d(?=[[:space:]]\p{L})/
 
   protected
 
