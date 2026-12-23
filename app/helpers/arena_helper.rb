@@ -99,20 +99,21 @@ module ArenaHelper
     end, " · ")
   end
 
-  # "Bought WDC · Sold DIS", each with a link.
-  def arena_decided_trades(trades_by_side)
+  # "Bought WDC · Sold DIS", each with a link. A text read away from the site needs whole addresses.
+  def arena_decided_trades(trades_by_side, only_path: true)
     return t("arena.agent.decisions.no_trade") if trades_by_side.empty?
 
-    safe_join(Arena::Trade::SIDES.filter_map { |side| arena_side_trades(side, trades_by_side[side]) }, " · ")
+    safe_join(Arena::Trade::SIDES.filter_map { |side| arena_side_trades(side, trades_by_side[side], only_path) }, " · ")
   end
 
   private
 
-  def arena_side_trades(side, trades)
+  def arena_side_trades(side, trades, only_path)
     return if trades.nil?
 
     links = trades.map(&:asset).uniq.map do |asset|
-      link_to(asset.symbol, instrument_path(symbol: asset.symbol), class: "font-mono font-semibold")
+      link_to(asset.symbol, instrument_url(symbol: asset.symbol, only_path: only_path),
+              class: "font-mono font-semibold")
     end
     t("arena.agent.decisions.#{side}_html", assets: safe_join(links, ", "))
   end

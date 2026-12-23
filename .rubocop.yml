@@ -177,9 +177,11 @@ Rails/Output:
 
 # Stripe posts unauthenticated, session-less requests; the webhook endpoint
 # inherits ActionController::Base so it carries none of ApplicationController's
-# Devise/CanCanCan/CSRF stack.
+# Devise/CanCanCan/CSRF stack. The Arena's feed is one answer shared between
+# visitors, so it must not read or renew anyone's session.
 Rails/ApplicationController:
   Exclude:
+    - 'app/controllers/arena/feeds_controller.rb'
     - 'app/controllers/stripe_webhooks_controller.rb'
 
 Rails/DynamicFindBy:
