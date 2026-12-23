@@ -7,7 +7,6 @@
   flex-wrap: wrap;
 }
 
-.pagy-nav,
 .pagy {
   display: flex;
   align-items: center;
@@ -16,10 +15,7 @@
   justify-content: center;
 }
 
-.pagy-nav a,
-.pagy-nav span,
-.pagy a,
-.pagy span {
+.pagy a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -34,14 +30,12 @@
   border: var(--border-width-2) solid transparent;
 }
 
-.pagy-nav a,
 .pagy a {
   background: var(--paper-soft);
   color: var(--accent);
   border-color: var(--line);
 }
 
-.pagy-nav a:hover,
 .pagy a:hover {
   background: var(--accent);
   color: var(--paper);
@@ -145,29 +139,23 @@
   flex-wrap: wrap;
 }
 
-.admin-panel .pagy-nav,
 .admin-panel .pagy {
   gap: var(--space-1);
 }
 
-.admin-panel .pagy-nav a,
-.admin-panel .pagy-nav span,
-.admin-panel .pagy a,
-.admin-panel .pagy span {
+.admin-panel .pagy a {
   min-width: var(--space-10);
   height: var(--space-10);
   font-size: var(--font-size-sm);
   border-radius: var(--radius-default);
 }
 
-.admin-panel .pagy-nav a,
 .admin-panel .pagy a {
   background: var(--paper-soft);
   color: var(--info);
   border-color: var(--color-gray-200);
 }
 
-.admin-panel .pagy-nav a:hover,
 .admin-panel .pagy a:hover {
   background: var(--info);
   color: var(--paper);
@@ -195,14 +183,8 @@
     margin: var(--space-5) 0;
   }
 
-  .pagy-nav a,
-  .pagy-nav span,
   .pagy a,
-  .pagy span,
-  .admin-panel .pagy-nav a,
-  .admin-panel .pagy-nav span,
-  .admin-panel .pagy a,
-  .admin-panel .pagy span {
+  .admin-panel .pagy a {
     min-width: 36px;
     height: 36px;
     padding: 0 var(--space-3);
@@ -216,14 +198,8 @@
 }
 
 @media (max-width: 480px) {
-  .pagy-nav a,
-  .pagy-nav span,
   .pagy a,
-  .pagy span,
-  .admin-panel .pagy-nav a,
-  .admin-panel .pagy-nav span,
-  .admin-panel .pagy a,
-  .admin-panel .pagy span {
+  .admin-panel .pagy a {
     min-width: 32px;
     height: 32px;
     padding: 0 var(--space-2);
