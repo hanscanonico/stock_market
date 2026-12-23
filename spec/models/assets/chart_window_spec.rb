@@ -115,6 +115,29 @@ RSpec.describe Assets::ChartWindow do
       end
     end
 
+    context "with an interest rate" do
+      let(:rate) { create(:interest_rate, symbol: "^TNX", currency: "USD") }
+      let(:in_euros) { { display_currency: "EUR", comparison_mode: "1" } }
+
+      before do
+        (1..5).each { |i| create(:stock_value, asset: rate, date: i.days.ago.to_date, open: 4.0, high: 4.0, low: 4.0, close: 4.0) }
+        fx_pair.asset_values.find_by!(date: 1.day.ago.to_date).update!(close: 4.0, high: 4.0)
+      end
+
+      it "converts the stock and leaves the rate it is compared with in percent", :aggregate_failures do
+        window = load(compare_with: rate.symbol, **in_euros)
+
+        expect(window.converted_comparison_values.map(&:close)).to all(eq(4.0))
+        expect(window.converted_asset_values.last.close).to eq(values.max_by(&:date).close / 4)
+        expect(window.chart_data[:datasets].last[:data]).to all(eq(0.0))
+      end
+
+      it "takes no currency on the page of the rate", :aggregate_failures do
+        expect(load(symbol: rate.symbol, **in_euros).display_currency).to eq("USD")
+        expect(load(symbol: rate.symbol, compare_with: stock.symbol, **in_euros).display_currency).to be_nil
+      end
+    end
+
     describe "coverage of the exchange rates" do
       before { allow(Currencies::AvailableTargetsService).to receive(:with_coverage).and_call_original }
 
