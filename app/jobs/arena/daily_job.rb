@@ -29,7 +29,7 @@ module Arena
       end
     end
 
-    # Their shortlist is almost all shares and futures: on a weekend there is nothing to decide between two rounds.
+    # Coins are under a fifth of their shortlist, and between two rounds nothing else trades on a weekend.
     def claude_agents_due(today)
       agents = Arena::Agent.active.where(strategy_key: Arena::StrategyRegistry.claude_keys)
       return agents.select { |agent| agent.trades_on?(today) } if UniverseService.shares_priced_on?(today)

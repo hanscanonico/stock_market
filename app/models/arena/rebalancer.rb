@@ -6,6 +6,7 @@ module Arena
   class Rebalancer
     Skip = Struct.new(:asset, :side, :reason, :point, keyword_init: true)
     StaleExit = Struct.new(:asset, :quote, keyword_init: true)
+    MAX_WEEKDAYS_WAITED = 1 # a holiday; past it a feed has more likely stopped (docs/adr/0023-closed-markets.md)
 
     def initialize(agent:, ledger:, market:, on:, on_skip:, on_stale_exit:)
       @agent = agent
@@ -28,7 +29,6 @@ module Arena
       ranked = ranked_assets(held)
       leaving = held.reject { |position| ranked.include?(position.asset) }
       wanted = ranked.first(top_n) - held.map(&:asset)
-      quote_all(leaving.map(&:asset) + wanted)
 
       to_sell = leaving.reject { |position| closed_today?(position.asset) }
       sell(to_sell)
@@ -76,10 +76,18 @@ module Arena
       @universe ||= @market.universe(@agent, on: @on)
     end
 
-    # Best first: the ideal book is the first top_n, and a holding may slip through the horizon's band.
+    # Best first: the ideal book is the first top_n, and a holding may slip through the horizon's band. Quoted twice
+    # as deep, so that the next pick can take the place of one whose prices stopped.
     def ranked_assets(held)
-      @agent.strategy.rank(universe, market: @market, on: @on, held_ids: held.map(&:asset_id), opening: opening?)
-            .first(top_n + Arena::Calendar.hysteresis_band(@agent.horizon))
+      depth = top_n + Arena::Calendar.hysteresis_band(@agent.horizon)
+      ranking = @agent.strategy.rank(universe, market: @market, on: @on, held_ids: held.map(&:asset_id),
+                                               opening: opening?).first(depth * 2)
+      quote_all(held.map(&:asset) + ranking)
+      ranking.reject { |asset| prices_stopped?(asset) }.first(depth)
+    end
+
+    def prices_stopped?(asset)
+      @quotes.fetch(asset.id).weekdays_missed(@on) > MAX_WEEKDAYS_WAITED
     end
 
     # A pick whose market is closed keeps its place and its share of the cash until it opens.

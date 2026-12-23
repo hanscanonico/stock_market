@@ -29,7 +29,7 @@ module Arena
     end
 
     def self.shares_priced_on?(day)
-      assets.by_type("stock").exists?(current_price_date: day)
+      Assets::Value.exists?(date: day, asset_id: assets.by_type("stock").select(:id))
     end
 
     # Every asset the agent may ever trade; .call narrows it to as_of, Arena::Replay::Market with .tradeable?.

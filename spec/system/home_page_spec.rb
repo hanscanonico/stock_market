@@ -52,7 +52,7 @@ RSpec.describe "Home page" do
     it "gives no answer about Claude before its first finished round" do
       visit root_path
 
-      expect(page).to have_css(".home-hero", text: "Its models trade fake money every day. Their first rounds are still running.")
+      expect(page).to have_css(".home-hero", text: "Its models trade fake money every trading day. Their first rounds are still running.")
     end
 
     it "reaches the investment simulation without an account" do

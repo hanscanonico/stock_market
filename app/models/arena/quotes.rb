@@ -13,6 +13,7 @@ module Arena
     Quote = Data.define(:close, :date, :usd_close, :reason, :point) do
       def trusted? = reason.nil?
       def priced_on?(day) = point&.date == day
+      def weekdays_missed(day) = point ? (point.date.tomorrow..day).count(&:on_weekday?) : 0
       def tradeable?(side) = trusted? || (side == "sell" && reason == "frozen_price")
     end
 

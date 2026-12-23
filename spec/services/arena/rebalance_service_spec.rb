@@ -396,6 +396,72 @@ RSpec.describe Arena::RebalanceService do
 
       expect(trades).to eq([["buy", best_share, saturday], ["buy", good_coin, saturday]])
     end
+
+    context "with a user's own rules, which otherwise keep to days with a price" do
+      let(:above_fifty) do
+        { "indicator_kind" => "sma", "period" => 20, "output" => "value", "comparator" => "is_above", "threshold" => 50 }
+      end
+      let(:agent) do
+        create(:arena_agent, strategy_key: "custom_rules",
+                             config: { "top_n" => 2, "symbols" => %w[BEST], "buy" => [above_fifty], "sell" => [],
+                                       "rank_by" => "strongest" })
+      end
+
+      it "trades at the last close on a round's first day" do
+        ((friday - 26)..(friday - 7)).each { |date| create(:stock_value, asset: best_share, date: date) }
+        round.update!(started_on: saturday)
+
+        described_class.call(round: round, on: saturday)
+
+        expect(trades).to eq([["buy", best_share, saturday]])
+      end
+    end
+
+    context "with the best pick's prices stopped while other shares go on" do
+      let(:monday) { friday + 3 }
+      let!(:next_share) { priced(create(:stock, symbol: "NEXT"), 130, until_day: friday) }
+
+      before do
+        [monday, monday + 1].each do |date|
+          { good_coin => 150, next_share => 130 }.each do |asset, close|
+            create(:stock_value, asset: asset, date: date, base_price: close)
+          end
+        end
+      end
+
+      it "waits for it one weekday, then gives its place to the next pick", :aggregate_failures do
+        described_class.call(round: round, on: monday)
+        expect(trades).to eq([["buy", good_coin, monday]])
+
+        described_class.call(round: round, on: monday + 1)
+        expect(trades.last).to eq(["buy", next_share, monday + 1])
+      end
+
+      it "passes over it on a round's first day too" do
+        round.update!(started_on: monday + 1)
+
+        described_class.call(round: round, on: monday + 1)
+
+        expect(round.positions.map(&:asset)).to contain_exactly(good_coin, next_share)
+      end
+
+      it "keeps a holding of it, which has no price to sell at" do
+        create(:arena_position, round: round, asset: best_share)
+
+        described_class.call(round: round, on: monday + 1)
+
+        expect(round.positions.status_open.map(&:asset)).to include(best_share)
+      end
+    end
+
+    it "buys nothing for a book with more holdings than its size, while their market is closed" do
+      [fallen_share, *create_list(:stock, 2)].each do |share|
+        priced(share, 80, until_day: friday) unless share == fallen_share
+        create(:arena_position, round: round, asset: share)
+      end
+
+      expect { described_class.call(round: round, on: saturday) }.not_to(change { round.trades.count })
+    end
   end
 
   # With a non-zero hysteresis band (year horizon → band 5, top_n 5 → tolerance

@@ -730,7 +730,7 @@ fr:
       cta: "Créer un compte gratuit"
       no_account: "Sans inscription"
       claude: "Avec de l'argent fictif, ses modèles ont battu l'indice %{beaten} fois sur %{finished}."
-      claude_waiting: "Ses modèles placent de l'argent fictif chaque jour. Leurs premières manches sont encore en cours."
+      claude_waiting: "Ses modèles placent de l'argent fictif chaque jour de bourse. Leurs premières manches sont encore en cours."
       leaderboard: "Testez vos règles de trading sur dix ans de prix, puis faites-les tourner au jour le jour avec de l'argent fictif."
       simulation: "Voyez ce qu'un investissement régulier aurait rapporté."
       movers: "Les plus fortes hausses et baisses du jour à Wall Street, et les nouveaux plus hauts sur 52 semaines."
@@ -975,7 +975,7 @@ fr:
     reference: "Le format rappelle l'Alpha Arena de Nof1, où des modèles d'IA échangeaient des cryptos avec de l'argent réel sur une saison limitée."
     hypothetical: "Résultats hypothétiques : aucune transaction réelle n'est passée et aucun argent réel n'est engagé. Une performance simulée ne présage pas des rendements futurs."
     min_sample: "Le rendement moyen s'affiche une fois que l'agent a terminé %{count} manches."
-    slippage: "Les rendements sont nets des coûts de transaction. Les frais payés incluent la commission et le glissement : les achats s'exécutent au-dessus de la clôture du jour et les ventes en dessous, de %{min} à %{max} points de base selon la classe d'actifs. Rien ne s'échange un jour où son marché est fermé, sauf à l'ouverture d'une manche."
+    slippage: "Les rendements sont nets des coûts de transaction. Les frais payés incluent la commission et le glissement : les achats s'exécutent au-dessus de la clôture du jour et les ventes en dessous, de %{min} à %{max} points de base selon la classe d'actifs. Un actif n'est ni acheté ni vendu un jour où son marché est fermé, sauf le premier jour d'une manche."
     benchmark:
       name: "S&P 500 (SPY)"
       since: "Acheté et conservé depuis le %{date}"
