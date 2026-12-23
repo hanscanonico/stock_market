@@ -9,3 +9,6 @@ fr:
       rate_axis: "Taux (%)"
       index_axis: "Points"
       comparison_axis: "Performance (%)"
+    comparison:
+      gap: "Écart : %{main} − %{comparison}"
+      since: "%{change} depuis le %{date}"

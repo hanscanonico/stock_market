@@ -5,39 +5,7 @@
       <p class="text-muted text-sm"><%= comparison_period_text(@show.comparison_stats[:period]) %></p>
     </div>
     <div class="stat-body">
-      <div class="comparison-row grid grid-2 gap-5">
-        <div class="comparison-item">
-          <div class="comparison-label"><strong><%= @show.asset.processed_name %></strong></div>
-          <div class="comparison-value">
-            <%= comparison_card_change(@show.comparison_stats[:main]) %>
-          </div>
-        </div>
-        <div class="comparison-item">
-          <div class="comparison-label"><strong><%= @show.comparison_asset.processed_name %></strong></div>
-          <div class="comparison-value">
-            <%= comparison_card_change(@show.comparison_stats[:comparison]) %>
-          </div>
-        </div>
-      </div>
-
-      <div class="divider divider-gradient"></div>
-
-      <div class="comparison-stats">
-        <div class="comparison-stat-item flex flex-between items-center">
-          <div class="comparison-stat-label"><%= t("assets.show.comparison.performance_difference") %></div>
-          <div class="comparison-stat-value">
-            <%= comparison_card_change(@show.comparison_stats[:difference]) %>
-          </div>
-        </div>
-      </div>
-
-      <% if show_comparison_winner?(@show.comparison_stats) %>
-        <div class="comparison-winner">
-          <strong>
-            <%= comparison_winner_text(@show.asset, @show.comparison_asset, @show.comparison_stats[:difference]) %>
-          </strong>
-        </div>
-      <% end %>
+      <%= render @show.comparing_rates? ? "rate_comparison" : "performance_comparison" %>
     </div>
   </div>
 <% end %>

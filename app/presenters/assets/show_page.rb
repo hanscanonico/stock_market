@@ -67,6 +67,14 @@ module Assets
       )
     end
 
+    def comparing_rates? = asset.rate? && comparison_asset&.rate?
+
+    def rate_comparison
+      @rate_comparison ||= Assets::RateComparison.new(
+        main_values: asset_values, comparison_values: comparison_asset_values
+      )
+    end
+
     def price_stats
       return unless converted_asset_values.size > 1
 
@@ -191,7 +199,7 @@ module Assets
     def own_axis = (OWN_AXES[asset.category] if display_currency == asset.currency)
 
     def y_axis_label
-      return I18n.t("instrument_prices.chart.comparison_axis") if comparison_asset
+      return I18n.t("instrument_prices.chart.#{comparing_rates? ? 'rate_axis' : 'comparison_axis'}") if comparison_asset
 
       unit = ApplicationHelper::CURRENCY_UNITS.fetch(display_currency, display_currency)
       I18n.t("instrument_prices.chart.#{own_axis || 'price_axis'}", unit: unit)

@@ -28,6 +28,11 @@ module InstrumentPricesHelper
     points ? t("instrument_prices.points", value: written) : "#{written}%"
   end
 
+  def rate_change_since(change, date)
+    t("instrument_prices.comparison.since", change: signed_change(change, points: true),
+                                            date: l(date, format: :session))
+  end
+
   # A fall that rounds to zero stays a negative zero, which prints as "-0.0".
   def signed_percent(change)
     "#{'+' if change >= 0}#{change.zero? ? change.abs : change}%"
