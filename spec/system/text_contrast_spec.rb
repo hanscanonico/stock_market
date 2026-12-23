@@ -51,4 +51,22 @@ RSpec.describe "Text contrast", :js do
       expect(contrast_of("main .form-input[placeholder]", part: "::placeholder")).to be >= ColorContrast::AA_TEXT, path
     end
   end
+
+  # Browsers differ here: Chrome's own hint color passes, and Safari's doesn't.
+  it "leaves no hint in the browser's own color", :aggregate_failures do
+    { investment_simulations_path => ".custom-amount-input",
+      instrument_path(symbol: stock.symbol) => ".indicator-picker-search-input" }.each do |path, field|
+      visit path
+
+      expect(page).to have_css(field, visible: :all)
+      hint, faint = page.evaluate_script(<<~JS)
+        (() => {
+          const sample = document.body.appendChild(document.createElement("i"))
+          sample.style.color = "var(--ink-faint)"
+          return [getComputedStyle(document.querySelector("#{field}"), "::placeholder"), getComputedStyle(sample)].map((style) => style.color)
+        })()
+      JS
+      expect(hint).to eq(faint), path
+    end
+  end
 end

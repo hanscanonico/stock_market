@@ -5,6 +5,11 @@ body {
   padding: 0;
 }
 
+/* Safari's own hint color is 2.3 to 1 on white. */
+::placeholder {
+  color: var(--ink-faint);
+}
+
 /* Overrides .alert from 04-components.css */
 body > .alert {
   border-radius: 0;
