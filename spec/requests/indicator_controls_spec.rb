@@ -22,6 +22,17 @@ RSpec.describe "Indicator controls" do
     ])
   end
 
+  it "draws with the default of a field the visitor emptied, and shows it" do
+    IndicatorConfig::REGISTRY.values.select { |config| config.params.any? }.each do |config|
+      get indicator_instrument_path(stock.symbol, kind: config.kind),
+          params: { "#{config.kind}_enabled" => "1", "#{config.kind}_params" => config.params.transform_values { "" } }
+
+      expect(response).to have_http_status(:ok), config.kind.to_s
+      shown = response.parsed_body.css(".indicator-param-input").pluck("value")
+      expect(shown).to eq(config.params.values.map(&:to_s)), config.kind.to_s
+    end
+  end
+
   context "with a setting larger than any stored history" do
     let(:huge) { (10**20).to_s }
     let(:settings) do
