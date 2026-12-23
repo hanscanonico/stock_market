@@ -6,10 +6,10 @@ module AssetListHelper
 
   def symbol_sort_header(order, path, turbo_frame)
     column = t("assets.index.table.symbol")
-    return tag.th(column) unless order.sort
+    return tag.th(column, scope: "col") unless order.sort
 
     tag.th(sort_link(column, path, id: "sort-by-symbol", title: t("assets.index.sort.symbol", column: column),
-                                   data: { turbo_frame: turbo_frame }))
+                                   data: { turbo_frame: turbo_frame }), scope: "col")
   end
 
   def change_sort_header(order, path, turbo_frame)
@@ -18,7 +18,7 @@ module AssetListHelper
     link = sort_link(safe_join([column, mark], " "), path,
                      id: "sort-by-change", title: t("assets.index.sort.#{order.next_sort}", column: column),
                      data: { turbo_frame: turbo_frame, keep_focus_target: "fallback" })
-    tag.th(link, aria: { sort: ARIA_SORTS.fetch(order.sort, "none") })
+    tag.th(link, scope: "col", aria: { sort: ARIA_SORTS.fetch(order.sort, "none") })
   end
 
   private

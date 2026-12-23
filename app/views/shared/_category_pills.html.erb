@@ -3,6 +3,7 @@
               url_helper.call("all"),
               id: "category-pill-all",
               class: "category-pill #{'category-pill-active' if selected_category == 'all'}",
+              aria: { current: ("true" if selected_category == "all") },
               data: { turbo_frame: turbo_frame } %>
 
   <% categories.each do |category| %>
@@ -10,6 +11,7 @@
                 url_helper.call(category),
                 id: "category-pill-#{category}",
                 class: "category-pill #{'category-pill-active' if selected_category == category}",
+                aria: { current: ("true" if selected_category == category) },
                 data: { turbo_frame: turbo_frame } %>
   <% end %>
 </div>

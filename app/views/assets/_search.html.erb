@@ -5,6 +5,7 @@
     <%= f.text_field :search,
                      value: @search_query,
                      placeholder: t("assets.index.search.placeholder"),
+                     aria: { label: t("assets.index.search.label") },
                      class: "form-input search-input",
                      autocomplete: "off" %>
     <% if @search_query.present? %>

@@ -36,7 +36,7 @@ RSpec.describe "Navbar Dropdown", :js do
 
       find(".navbar-dropdown-trigger").click
       find(".navbar-dropdown-menu:not([hidden])")
-      find("body").click
+      find("h1").click
       expect(page).to have_css(".navbar-dropdown-menu[hidden]", visible: :hidden)
 
       find(".navbar-dropdown-trigger").click

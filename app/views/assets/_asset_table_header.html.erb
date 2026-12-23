@@ -1,18 +1,18 @@
 <thead>
   <tr>
-    <th class="asset-table-watchlist-header" aria-label="<%= t("nav.watchlist") %>"></th>
+    <th scope="col" class="asset-table-watchlist-header" aria-label="<%= t("nav.watchlist") %>"></th>
     <% if local_assigns[:order] %>
       <%= symbol_sort_header(order, unsorted_path, turbo_frame) %>
     <% else %>
-      <th><%= t("assets.index.table.symbol") %></th>
+      <th scope="col"><%= t("assets.index.table.symbol") %></th>
     <% end %>
-    <th class="asset-table-name-header"><%= t("assets.index.table.name") %></th>
-    <th class="asset-table-category"><%= t("assets.index.table.category") %></th>
-    <th><%= t("assets.index.table.price") %></th>
+    <th scope="col" class="asset-table-name-header"><%= t("assets.index.table.name") %></th>
+    <th scope="col" class="asset-table-category"><%= t("assets.index.table.category") %></th>
+    <th scope="col"><%= t("assets.index.table.price") %></th>
     <% if local_assigns[:order] %>
       <%= change_sort_header(order, sort_path, turbo_frame) %>
     <% else %>
-      <th><%= t("assets.index.table.daily_change") %></th>
+      <th scope="col"><%= t("assets.index.table.daily_change") %></th>
     <% end %>
   </tr>
 </thead>

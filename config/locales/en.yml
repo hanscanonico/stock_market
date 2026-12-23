@@ -202,6 +202,7 @@ en:
         show_all: "Show all assets"
         no_data: "You need to import some asset data first."
       search:
+        label: "Search for an asset by symbol or name"
         placeholder: "Search by symbol or name..."
         clear: "Clear"
         submit: "Search"
