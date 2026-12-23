@@ -31,9 +31,14 @@ module SearchEngines
       response = post(urls)
       return if response.is_a?(Net::HTTPSuccess)
 
-      raise SubmissionError, "IndexNow answered #{response.code} for #{urls.size} pages"
+      raise SubmissionError, "IndexNow answered #{response.code} for #{urls.size} pages: #{reason(response)}"
     rescue *NETWORK_ERRORS => e
       raise SubmissionError, "IndexNow unreachable: #{e.class}"
+    end
+
+    # A 403 is a wrong key as much as a site still being verified: only the body tells them apart.
+    def reason(response)
+      response.body.to_s.dup.force_encoding(Encoding::UTF_8).scrub.squish.truncate(200)
     end
 
     def post(urls)
