@@ -276,6 +276,15 @@ RSpec.describe Sitemaps::DocumentService do
         expect(lastmod("#{site}/fr/alpha-arena/market-falls")).to eq("2026-10-30")
       end
 
+      it "dates the trading costs by the newest price of the tests" do
+        %w[golden_cross breakout].each do |key|
+          create(:arena_backtest, :example, example_key: key, example_symbol: "SPY", data_through: Date.new(2026, 10, 30),
+                                            sides: { "2025-04-30" => "buy" })
+        end
+
+        expect(lastmod("#{site}/fr/alpha-arena/trading-costs")).to eq("2026-10-30")
+      end
+
       it "has the ranking of the strategies once three assets have several", :aggregate_failures do
         pairs = %w[SPY QQQ GLD].product(%w[golden_cross breakout rsi_2 rsi_30_70])
         pairs.first(8).each { |symbol, key| create(:arena_backtest, :example, example_symbol: symbol, example_key: key) }

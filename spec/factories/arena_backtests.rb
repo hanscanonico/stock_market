@@ -75,7 +75,7 @@ FactoryBot.define do
       end
 
       after(:create) do |backtest, context|
-        trades = context.sides.map { |day, side| { "executed_on" => day, "side" => side } }
+        trades = context.sides.map { |day, side| { "executed_on" => day, "side" => side, "cash_delta" => "10000", "fee" => "5" } }
         next if trades.empty?
 
         backtest.rounds.create!(position: 1, started_on: backtest.starts_on, status: "open", starting_cash: 100_000,

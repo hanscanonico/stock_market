@@ -1,0 +1,40 @@
+fr:
+  arena:
+    trading_costs:
+      headline: "Que coûtent les frais de transaction à une stratégie\_?"
+      answer: "À %{cost} par ordre, les frais réduiraient la somme finale de %{lost} dans un test typique. Sans aucuns frais, %{free} tests sur %{total} battraient la simple conservation, contre %{beat} à %{cost}."
+      scope: "%{strategies} stratégies connues, sur %{assets} actifs pris un par un, du %{from} au %{to}."
+      levels:
+        heading: "Ce que prend chaque niveau de frais"
+        table: "Résultats selon les frais par ordre"
+        cost: "Frais par ordre"
+        lost: "Somme finale perdue"
+        beat: "Battent la conservation"
+        note: "Un ordre est un achat ou une vente. La somme perdue est une médiane\_: la moitié des tests ont perdu davantage, l'autre moitié moins. La simple conservation ne paie qu'un ordre, son achat. Les tests des autres pages comptent %{shares} sur les actions et les fonds, %{crypto} sur le bitcoin et rien sur la conservation\_: %{won} sur %{total} la battent ainsi."
+      by_strategy:
+        heading: "Les stratégies qui passent le plus d'ordres perdent le plus"
+        table: "Somme perdue en frais, par stratégie"
+        orders: "Ordres par an"
+        at: "Perdu à %{cost}"
+        costliest_html: "Le test qui a le plus perdu en frais\_: %{test}, avec %{orders} ordres à environ %{paid} chacun. Il a fini à %{final}. Sans frais, il aurait atteint %{free}."
+      yours:
+        heading: "Ce que vos propres frais prendraient"
+        legend: "Part de l'argent perdue en frais sur %{years} ans, si chaque ordre porte sur la totalité. Si vos ordres portent sur un dixième, lisez la colonne d'un dixième de vos frais\_: %{large} sur un dixième pèsent comme %{small} sur la totalité."
+        table: "Argent perdu selon le nombre d'ordres et les frais par ordre"
+        orders: "Ordres par an"
+        at: "À %{cost}"
+      counts:
+        heading: "Ce qui compte comme des frais"
+        spread: "L'écart entre le prix d'achat et le prix de vente est un coût, même quand le courtier ne facture rien. Chaque ordre en paie environ la moitié."
+        fixed: "Une commission fixe pèse plus sur les petits ordres\_: 1\_$ représente 0,1\_% d'un ordre de 1\_000\_$ et 1\_% d'un ordre de 100\_$."
+        currency: "Acheter un actif coté dans une autre devise ajoute souvent des frais de change à chaque ordre."
+        taxes: "Les impôts viennent en plus et ne sont pas comptés ici."
+      method:
+        charged: "Les tests comptent %{shares} par ordre sur les actions et les fonds, et %{crypto} sur le bitcoin. Leurs ordres ne dépendent que des prix\_: ils sont les mêmes quels que soient les frais, et les autres niveaux sont calculés à partir d'eux."
+      offer:
+        heading: "Vos règles résistent-elles à leurs frais\_?"
+        body: "Écrivez vos règles d'achat et de vente et testez-les sur dix ans, frais de transaction compris."
+      seo_title: "Frais de transaction\_: combien coûtent-ils à une stratégie\_?"
+      llms_txt:
+        title: "Que coûtent les frais de transaction à une stratégie\_?"
+        description: "Ce que des stratégies de trading connues perdent sur dix ans avec des frais de 0,05\_% à 1\_% par ordre, combien battent encore la simple conservation, et un tableau pour votre propre nombre d'ordres."
