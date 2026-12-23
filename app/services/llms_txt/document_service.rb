@@ -57,6 +57,7 @@ module LlmsTxt
       "/alpha-arena/results" => "arena.results.seo",
       "/alpha-arena/examples" => "arena.examples.seo",
       "/alpha-arena/win-rate" => "arena.win_rate.llms_txt",
+      "/alpha-arena/signals" => "arena.signals.llms_txt",
       "/alpha-arena/market-falls" => "arena.market_falls.llms_txt",
       "/pricing" => "seo.pricing",
       "/articles" => "articles.index"

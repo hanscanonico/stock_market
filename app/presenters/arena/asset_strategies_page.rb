@@ -55,6 +55,7 @@ module Arena
     def form_params = { template: best.example.template.key, config: { symbols: [symbol] } }
 
     def win_rates? = WinRatePage.build(@singles).present?
+    def signals? = SignalsPage.build(@singles).present?
     def market_falls? = MarketFallsPage.build(@singles).present?
     def stop_loss_tests? = StopLossPage.build.present?
 

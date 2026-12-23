@@ -168,7 +168,8 @@ module Sitemaps
     end
 
     def add_arena_studies(builder)
-      { "stop-loss" => Arena::StopLossPage.build,
+      { "signals" => Arena::SignalsPage.build,
+        "stop-loss" => Arena::StopLossPage.build,
         "indicator-settings" => Arena::IndicatorSettingsPage.build,
         "win-rate" => Arena::WinRatePage.build,
         "market-falls" => Arena::MarketFallsPage.build }.compact.each do |path, page|
