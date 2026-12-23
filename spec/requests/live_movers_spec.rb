@@ -123,8 +123,10 @@ RSpec.describe "The market's movers of the day" do
     end
 
     it "asks on a weekend only for a Friday that isn't stored", :aggregate_failures do
-      expect(asked_at?(Time.utc(2026, 12, 20, 15))).to be(false)
-      expect(asked_at?(Time.utc(2026, 12, 27, 15))).to be(true)
+      expect(asked_at?(Time.utc(2027, 1, 9, 15))).to be(true)
+
+      seed_asset_values(Asset.find_by_symbol("NVDA"), [Date.new(2027, 1, 8)]) { { close: 106.0 } }
+      expect(asked_at?(Time.utc(2027, 1, 9, 15, 1))).to be(false)
     end
   end
 
