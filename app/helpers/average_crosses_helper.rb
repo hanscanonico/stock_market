@@ -4,7 +4,7 @@ module AverageCrossesHelper
   def cross_state_text(index)
     t("average_crosses.state.#{index.last_cross.golden ? 'golden' : 'death'}_html",
       cross: l(index.last_cross.date, format: :session), date: l(index.as_of, format: :session),
-      gap: article_percent(index.gap.abs, signed: false))
+      gap: cross_gap_text(index.gap.abs))
   end
 
   def cross_summary_texts(index)
@@ -21,6 +21,11 @@ module AverageCrossesHelper
   end
 
   private
+
+  # Often under 0.05% on the day of a cross, when "0.0% above" would say nothing.
+  def cross_gap_text(gap)
+    gap < 0.1 ? t("average_crosses.small_gap") : article_percent(gap, signed: false)
+  end
 
   def cross_year_after_text(outcomes)
     golden, death, any = outcomes.values_at(:golden, :death, :any).map(&:last)

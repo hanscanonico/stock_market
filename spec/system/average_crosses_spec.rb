@@ -3,11 +3,11 @@
 require "rails_helper"
 
 RSpec.describe "Golden and death crosses" do
-  let(:sessions) { (Date.new(2022, 1, 3)..).lazy.select(&:on_weekday?).first(650) }
-
   # Flat, a step up, a crash, then a new high.
-  def seed(symbol)
-    closes = ([100] * 210) + ([110] * 90) + ([50] * 160) + ([130] * 190)
+  let(:cycle) { ([100] * 210) + ([110] * 90) + ([50] * 160) + ([130] * 190) }
+
+  def seed(symbol, closes = cycle)
+    sessions = (Date.new(2022, 1, 3)..).lazy.select(&:on_weekday?).first(closes.size)
     seed_asset_values(create(:index, symbol: symbol), sessions) { |_date, i| { open: closes[i], close: closes[i] } }
   end
 
@@ -30,8 +30,8 @@ RSpec.describe "Golden and death crosses" do
       expect(page).to have_current_path("/golden-death-crosses")
       expect(state("S&P 500")).to start_with("The last cross was a golden cross, on ")
       expect(summary("S&P 500")).to include("Golden crosses since 2022: 2. Death crosses: 1.",
-                                            "In 1 of 1 cases, the index was higher at the next golden cross than at the death cross. " \
-                                            "Selling on the first and buying back on the second meant paying more.")
+                                            "In 1 of 1 cases, the index was higher at the next golden cross than at the death cross: " \
+                                            "each time, selling on the first and buying back on the second meant paying more.")
       expect(rows("S&P 500: what followed the crosses").map { |row| row.split(" | ").first }).to eq(["Golden cross", "Death cross", "Any day"])
       expect(rows("S&P 500: every death cross and the golden cross that followed").size).to eq(2)
     end
@@ -42,6 +42,13 @@ RSpec.describe "Golden and death crosses" do
 
       expect(all("h2").first(2).map(&:text)).to eq(["CAC 40", "S&P 500"])
       expect(state("CAC 40")).to start_with("Le dernier croisement est un golden cross, le ")
+    end
+
+    it "says that the averages are close on the day of a cross, rather than 0.0% apart" do
+      seed("^GSPC", ([100] * 210) + [102])
+      visit "/golden-death-crosses"
+
+      expect(state("S&P 500")).to end_with("the 50-day average was less than 0.1% above the 200-day average.")
     end
 
     it "explains itself before the first prices arrive" do
