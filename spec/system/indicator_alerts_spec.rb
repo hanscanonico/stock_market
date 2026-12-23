@@ -424,12 +424,17 @@ RSpec.describe "Indicator Alerts", :js do
       visit indicator_alerts_path
     end
 
-    it "sees the signup CTA and Alerts nav link but no New Alert button", :aggregate_failures do
-      within ".navbar-nav" do
-        expect(page).to have_link(I18n.t("nav.alerts"))
-      end
-      expect(page).to have_text(I18n.t("gates.alerts_signup"))
-      expect(page).to have_no_link(I18n.t("alerts.index.new_alert"))
+    it "sees what alerts do, and lands on their own after signing in", :aggregate_failures do
+      expect(page).to have_current_path(stock_alerts_path)
+      expect(page).to have_css(".stock-alert", text: "RSI falls below 30")
+
+      within(".navbar") { click_link I18n.t("nav.sign_in") }
+      fill_in "user[email]", with: user.email
+      fill_in "user[password]", with: user.password
+      within("main") { click_button I18n.t("nav.sign_in") }
+
+      expect(page).to have_current_path(indicator_alerts_path)
+      expect(page).to have_css("h1", text: I18n.t("alerts.index.title"))
     end
   end
 

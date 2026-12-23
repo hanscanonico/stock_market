@@ -26,7 +26,6 @@ en:
       etf: "%{name} (%{symbol}) — end-of-day price, historical performance, and data for this ETF."
     simulation_intro: "Simulate a dollar-cost averaging (DCA) strategy on any asset. Enter your monthly amount and period to see projected growth based on real historical data."
     alerts:
-      title: "Indicator Alerts"
       description: "Set automated alerts on technical indicators like RSI, MACD, and moving averages. Get notified when your conditions are met."
     screener:
       title: "Asset Screener"
@@ -1329,9 +1328,6 @@ en:
         current_password: "Your current password"
 
   alerts:
-    guest:
-      heading: "Indicator Alerts"
-      intro: "Get notified by email when technical indicators hit your target conditions. Set alerts on RSI, MACD, moving averages, Bollinger Bands, and more — across stocks, crypto, ETFs, and other assets."
     index:
       title: "My Alerts"
       description: "Manage your indicator alerts."

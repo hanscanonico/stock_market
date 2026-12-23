@@ -100,6 +100,42 @@ RSpec.describe "IndicatorAlerts" do
     end
   end
 
+  describe "GET /indicator_alerts as a visitor" do
+    def sign_in_through_the_form
+      post user_session_path, params: { user: { email: user.email, password: user.password } }
+    end
+
+    it "shows what alerts do, in the visitor's language", :aggregate_failures do
+      get indicator_alerts_path
+      expect(response).to have_http_status(:found).and redirect_to("/stock-alerts")
+
+      get indicator_alerts_path, headers: { "Accept-Language" => "fr" }
+      expect(response).to redirect_to("/fr/stock-alerts")
+    end
+
+    it "opens the member's own alerts once signed in" do
+      get indicator_alerts_path
+      sign_in_through_the_form
+
+      expect(response).to redirect_to(indicator_alerts_path)
+    end
+
+    it "forgets a link that was only hovered" do
+      get indicator_alerts_path, headers: { "X-Sec-Purpose" => "prefetch" }
+      sign_in_through_the_form
+
+      expect(response).to redirect_to(root_path)
+    end
+
+    it "leaves an alert that is waiting where it was", :aggregate_failures do
+      get new_indicator_alert_path(indicator_kind: "rsi")
+      get indicator_alerts_path
+      sign_in_through_the_form
+
+      expect(response).to redirect_to(new_indicator_alert_path(indicator_kind: "rsi"))
+    end
+  end
+
   describe "GET /indicator_alerts/new as a visitor" do
     let(:asset) { create(:stock) }
     let(:condition) { { indicator_kind: "rsi", period: "14", output: "value", comparator: "crosses_below", threshold: "30.0" } }
