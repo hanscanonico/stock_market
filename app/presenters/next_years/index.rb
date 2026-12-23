@@ -34,7 +34,7 @@ module NextYears
 
     private
 
-    def nearly_over? = last_date.beginning_of_month == Date.new(Date.current.prev_weekday.year, 12)
+    def nearly_over? = last_date.month == 12 && last_date > Date.current.prev_month
 
     def groups(keys, &)
       by_key = finished.group_by(&)

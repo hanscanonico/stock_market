@@ -62,8 +62,8 @@ module Articles
 
     def converted(closes, rate)
       closes.filter_map do |date, close|
-        _, dollars = close_near(rate, date)
-        [date, close / dollars] if dollars
+        quoted_on, dollars = close_near(rate, date)
+        [quoted_on, close / dollars] if dollars
       end
     end
 

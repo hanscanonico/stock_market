@@ -34,6 +34,15 @@ RSpec.describe Articles::EuroReturnsService do
     expect(result.average(:euros)).to be_within(0.001).of(10.0)
   end
 
+  context "with the year's last close in dollars but not yet its euro rate" do
+    let(:closes) { { Date.new(2025, 12, 31) => 100.0, Date.new(2026, 12, 31) => 110.0 } }
+    let(:rates) { { Date.new(2025, 12, 31) => 1.0, Date.new(2026, 12, 30) => 1.1 } }
+
+    it "keeps the year open" do
+      expect(described_class.call(symbol: "^TEST").rows.map { |row| [row.year, row.ytd] }).to eq([[2026, true]])
+    end
+  end
+
   context "with a year the dollar series can't measure" do
     let(:closes) { { Date.new(2022, 12, 30) => 110.0, Date.new(2023, 12, 29) => 121.0, Date.new(2024, 6, 3) => 130.0, Date.new(2025, 6, 30) => 133.1 } }
     let(:rates) { { Date.new(2022, 12, 30) => 1.0, Date.new(2023, 12, 29) => 1.25, Date.new(2024, 6, 3) => 1.1 } }
