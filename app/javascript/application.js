@@ -1,6 +1,11 @@
 import "@hotwired/turbo-rails"
 import "controllers"
 
+// Turbo focuses the first autofocus element of a page it restores, long after a stream put it there.
+document.addEventListener("turbo:before-cache", () => {
+  document.querySelectorAll("[autofocus]").forEach((element) => element.removeAttribute("autofocus"))
+})
+
 const dsn = document.querySelector('meta[name="sentry-dsn"]')?.content
 const env = document.querySelector('meta[name="sentry-environment"]')?.content
 if (dsn && env === "production") {
