@@ -5,7 +5,8 @@ module SeoHelper
 
   SITE_NAME = "VantageLedger"
   SITE_URL = "https://vantage-ledger.com"
-  LOGO_PATH = "/icon.png"
+  LOGO_PATH = "/icon.png?v=2" # browsers keep public files for a year: raise v to change it
+  LOGO_URL = "#{SITE_URL}#{LOGO_PATH}".freeze
 
   # public/share/<card>-<locale>.png, 1200 by 630. Browsers keep public files for a year: rename a card to change it.
   def self.share_card_url(card)
