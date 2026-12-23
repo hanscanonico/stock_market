@@ -133,6 +133,33 @@ RSpec.describe "Subscriptions" do
         end
       end
 
+      describe "the subscription a Stripe customer already has" do
+        def checkout_with_a_subscription(status)
+          sign_in create(:user, :with_stripe)
+          allow(Stripe::Subscription).to receive(:list).and_return(double(data: [double(status: status)]))
+          allow(Stripe::Checkout::Session).to receive(:create).and_return(double(url: "https://checkout.stripe.com/x"))
+          post subscription_path
+        end
+
+        %w[active trialing past_due unpaid incomplete].each do |status|
+          it "blocks a second one while it is #{status}", :aggregate_failures do
+            checkout_with_a_subscription(status)
+
+            expect(response).to redirect_to(edit_user_registration_path)
+            expect(Stripe::Checkout::Session).not_to have_received(:create)
+            expect(Stripe::Subscription).to have_received(:list).with(hash_including(status: "all"))
+          end
+        end
+
+        %w[canceled incomplete_expired].each do |status|
+          it "leaves the way to a new one once it is #{status}" do
+            checkout_with_a_subscription(status)
+
+            expect(response).to redirect_to("https://checkout.stripe.com/x")
+          end
+        end
+      end
+
       context "when user has a stripe_customer_id but no live subscriptions" do
         let(:user) { create(:user, :with_stripe) }
 
