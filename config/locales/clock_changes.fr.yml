@@ -1,0 +1,44 @@
+fr:
+  clock_changes:
+    nav: "Changements d'heure"
+    seo:
+      title: "Changement d'heure %{year} et Bourse : horaires et CAC 40"
+      description: "Les semaines où Wall Street ouvre à 14 h 30 à Paris, et ce qu'ont fait le CAC 40 et le S&P 500 après chaque changement d'heure depuis 1990."
+    llms_txt:
+      title: "Le changement d'heure et la Bourse"
+      description: "Le CAC 40 et le S&P 500 lors de la première séance après chaque passage à l'heure d'été ou d'hiver depuis 1990, avec les moyennes, et les prochaines semaines où New York et Paris ouvrent à une heure inhabituelle l'une pour l'autre."
+    title: "Le changement d'heure et la Bourse"
+    intro: "Deux fois par an, l'heure change, et on dit que la Bourse baisse le lundi suivant. Cette page vérifie chaque changement depuis 1990. Elle donne aussi les semaines où New York et Paris ouvrent à une heure inhabituelle l'une pour l'autre."
+    answer:
+      spring: "Depuis %{year}, la variation moyenne du %{index} lors de la première séance après le passage à l'heure d'été a été de %{spring}, contre %{any} pour une séance quelconque."
+      fall: "Depuis %{year}, la variation moyenne du %{index} lors de la première séance après le passage à l'heure d'hiver a été de %{fall}, contre %{any} pour une séance quelconque."
+      both: "Depuis %{year}, la variation moyenne du %{index} lors de la première séance a été de %{spring} après le passage à l'heure d'été et de %{fall} après le passage à l'heure d'hiver, contre %{any} pour une séance quelconque."
+    worst: "Sans la pire séance de chaque sorte (%{spring_worst}, %{fall_worst}), les moyennes sont de %{spring} et %{fall}."
+    worst_change: "%{month}\u00a0: %{change}"
+    hours:
+      title: "Les horaires autour des prochains changements"
+      note: "La Bourse de New York est ouverte de 9:30 à 16:00 et celle de Paris de 9:00 à 17:30, chacune à son heure. Les deux villes ne changent pas d'heure le même jour\u00a0: entre les deux dates, chacune ouvre avec une heure de décalage pour l'autre."
+      dates: "Dates"
+      new_york: ["New York", "heure de Paris"]
+      paris: ["Paris", "heure de New York"]
+      gap: "Du %{from} au %{to}"
+      usual: "Le reste de l'année"
+      until: "à %{hour}"
+    seasons:
+      title: "%{index} après un changement d'heure"
+      note: "Variation moyenne lors de la première séance après le changement et, en dessous, part des hausses. La dernière colonne laisse de côté la pire séance, après le changement de la date indiquée. Clôtures jusqu'au %{date}."
+      columns: ["Passage", "Moyenne", "Sans la pire"]
+      spring: "Heure d'été"
+      fall: "Heure d'hiver"
+      days:
+        one: "%{count} séance"
+        other: "%{count} séances"
+      any: "Toute séance"
+    years:
+      title: "%{index} après chaque changement d'heure"
+      columns: ["Année", "Heure d'été", "Heure d'hiver"]
+    reading:
+      title: "Bien lire ces tableaux"
+      studies: "En 2000, une étude de Kamstra, Kramer et Levi a relevé de fortes baisses après ces week-ends aux États-Unis, au Canada et au Royaume-Uni, et y a vu l'effet du changement de rythme de sommeil. En 2010, Gregory-Allen, Jacobsen et Marquering ont examiné 22 marchés et n'ont pas trouvé d'effet constant."
+      few: "Il n'y a qu'un changement de chaque sorte par an\u00a0: un seul krach déplace la moyenne. Ces chiffres décrivent le passé et ne disent pas ce que donnera le prochain changement."
+      session: "La date indiquée est le dimanche du changement, et le chiffre est la variation de l'indice lors de la séance suivante. Quand le lundi est férié, comme le lundi de Pâques à Paris, c'est la séance d'après qui compte. Les dividendes ne sont pas comptés."

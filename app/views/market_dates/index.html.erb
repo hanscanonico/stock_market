@@ -52,4 +52,5 @@
   <% %w[banks clocks expiries].each do |note| %>
     <p class="mt-2"><%= t("market_dates.about.#{note}") %></p>
   <% end %>
+  <p class="mt-2"><%= link_to t("clock_changes.hours.title"), clock_changes_path %></p>
 </div>

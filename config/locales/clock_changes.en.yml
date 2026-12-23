@@ -1,0 +1,44 @@
+en:
+  clock_changes:
+    nav: "Clock changes"
+    seo:
+      title: "Daylight Saving Time and Stocks: Results Since 1990"
+      description: "What the S&P 500 and the CAC 40 did after each clock change since 1990, and the weeks when New York and Paris trade at unusual hours for each other."
+    llms_txt:
+      title: "Clock changes and the stock market"
+      description: "The S&P 500 and the CAC 40 on the first session after each change to and from daylight saving time since 1990, with the averages, and the coming weeks when New York and Paris open at unusual hours for each other."
+    title: "Clock changes and the stock market"
+    intro: "Twice a year the clocks change, and stocks are said to fall on the Monday after. This page checks every change since 1990. It also gives the weeks when New York and Paris trade at unusual hours for each other."
+    answer:
+      spring: "Since %{year}, the average change of the %{index} on the first session after the clocks go forward was %{spring}, against %{any} on any session."
+      fall: "Since %{year}, the average change of the %{index} on the first session after the clocks go back was %{fall}, against %{any} on any session."
+      both: "Since %{year}, the average change of the %{index} on the first session after the clocks go forward was %{spring}, and %{fall} after they go back, against %{any} on any session."
+    worst: "Without the worst session of each kind (%{spring_worst}, %{fall_worst}), the averages are %{spring} and %{fall}."
+    worst_change: "%{month}: %{change}"
+    hours:
+      title: "Trading hours around the next changes"
+      note: "New York trades from 9:30 AM to 4:00 PM and Paris from 9:00 AM to 5:30 PM, each on its own clock. The two cities don't change their clocks on the same day, so in between, each one opens an hour off for the other."
+      dates: "Dates"
+      new_york: ["New York", "Paris time"]
+      paris: ["Paris", "New York time"]
+      gap: "%{from} to %{to}"
+      usual: "Rest of the year"
+      until: "to %{hour}"
+    seasons:
+      title: "%{index} after a clock change"
+      note: "Average change on the first session after the change and, below it, how often the index rose. The last column leaves out the worst session, after the change of the date shown. Closes up to %{date}."
+      columns: ["Change", "Average", "Without the worst"]
+      spring: "Spring, clocks go forward"
+      fall: "Fall, clocks go back"
+      days:
+        one: "%{count} session"
+        other: "%{count} sessions"
+      any: "Any session"
+    years:
+      title: "%{index} after each clock change"
+      columns: ["Year", "Spring", "Fall"]
+    reading:
+      title: "How to read these tables"
+      studies: "In 2000, a study by Kamstra, Kramer and Levi found large falls after these weekends in the US, Canada and the UK, and suggested that the change in sleep was the cause. In 2010, Gregory-Allen, Jacobsen and Marquering looked at 22 markets and found no consistent effect."
+      few: "There is only one change of each kind a year, so a single crash moves the average. These figures describe the past, and don't say what the next change will bring."
+      session: "The date shown is the Sunday of the change, and the figure is the change of the index on its next session. When the Monday is a holiday, such as Easter Monday in Paris, the session after it counts. Dividends are not counted."
