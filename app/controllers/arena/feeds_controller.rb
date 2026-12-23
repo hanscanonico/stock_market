@@ -15,7 +15,7 @@ module Arena
     private
 
     def switch_locale(&)
-      I18n.with_locale(params[:locale] || I18n.default_locale, &)
+      I18n.with_locale(request.path_parameters[:locale] || I18n.default_locale, &)
     end
   end
 end
