@@ -1,0 +1,43 @@
+en:
+  market_dates:
+    nav: "Market dates"
+    seo:
+      title: "Fed, ECB and Triple Witching Dates %{year}: Calendar to Add"
+      description: "The next Fed and ECB rate decisions and triple witching days of %{year}, with the hour in New York and in Paris, and a calendar to add to your phone."
+    llms_txt:
+      title: "Fed, ECB and triple witching dates"
+      description: "The coming rate decisions of the Fed and the European Central Bank and the quarterly expiry days in New York and Paris, with hours in both cities and a calendar file (.ics) to follow or download."
+    title: "Fed, ECB and triple witching dates"
+    intro: "Rate decisions and quarterly expiries are known months ahead. Here are the next ones, with the hour in New York and in Paris."
+    next:
+      hour: "Next: %{event}, %{date}, at %{new_york} in New York and %{paris} in Paris."
+      day: "Next: %{event}, %{date}."
+    calendar:
+      title: "Add them to your calendar"
+      text: "Follow the calendar, and new dates are added to yours by themselves: the button opens the Calendar app of an iPhone, an iPad or a Mac. The file is a copy that any calendar can import, without later updates. Each date links to what the S&P 500 or the CAC 40 did on the past ones."
+      follow: "Follow the calendar"
+      download: "Download the file"
+      google: "In Google Calendar on a computer, click the plus sign next to “Other calendars”, then “From URL”, and paste this address:"
+    list: "The next dates"
+    incomplete: "Some dates of the Fed or the ECB for %{year} aren't here yet."
+    columns:
+      date: "Date"
+      new_york: "New York"
+      paris: "Paris"
+    all_day: "All day"
+    hour_format: "%-I:%M %p"
+    events:
+      fed: "Fed decision"
+      ecb: "ECB decision"
+      expiry: "Triple witching"
+      expiry_new_york: "Triple witching, New York"
+      expiry_paris: "Triple witching, Paris"
+    file:
+      name: "Market dates (VantageLedger)"
+      past: "What happened on the past ones: %{url}"
+    about:
+      title: "About these dates"
+      banks: "The dates of the decisions come from the calendars of the Fed and the ECB. The Fed confirms each of its dates at the meeting before. Meetings that it lists as being on its strategy, such as the one of October 2027, aren't here."
+      clocks: "New York and Paris don't change their clocks on the same day. For two or three weeks in March and one week from the end of October, they are five hours apart and not six."
+      expiries: "On a triple witching day, futures and options on stocks and on indexes expire together. The two cities can have different days, because an exchange that is closed on the third Friday moves the expiry to Thursday."
+    link: "Add these dates to your calendar"

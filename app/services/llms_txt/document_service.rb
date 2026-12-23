@@ -49,6 +49,7 @@ module LlmsTxt
       "/stock-splits" => "stock_splits.llms_txt",
       "/compare" => "seo.compare",
       "/stock-alerts" => "stock_alerts.llms_txt",
+      "/market-dates" => "market_dates.llms_txt",
       "/screeners" => "seo.screener",
       "/screeners/oversold-stocks" => "seo.oversold",
       "/screeners/overbought-stocks" => "seo.overbought",

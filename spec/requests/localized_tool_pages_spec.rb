@@ -40,6 +40,7 @@ RSpec.describe "French tool and support pages" do
     "/january-barometer" => "/fr/january-barometer",
     "/january-effect" => "/fr/january-effect",
     "/triple-witching-days" => "/fr/triple-witching-days",
+    "/market-dates" => "/fr/market-dates",
     "/super-bowl-indicator" => "/fr/super-bowl-indicator",
     "/presidential-cycle" => "/fr/presidential-cycle",
     "/stocks-by-president" => "/fr/stocks-by-president",

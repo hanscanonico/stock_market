@@ -115,6 +115,8 @@ Rails.application.routes.draw do
     resources :january_barometers, path: "january-barometer", only: :index
     resources :january_effects, path: "january-effect", only: :index
     resources :witching_days, path: "triple-witching-days", only: :index
+    get "market-dates.ics", to: "market_date_files#show", as: :market_date_file, format: false
+    resources :market_dates, path: "market-dates", only: :index
     resources :super_bowls, path: "super-bowl-indicator", only: :index
     resources :presidential_cycles, path: "presidential-cycle", only: :index
     resources :presidents, path: "stocks-by-president", only: :index
