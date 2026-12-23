@@ -236,6 +236,37 @@ RSpec.describe "Investment Simulations" do
     end
   end
 
+  describe "the figures of two assets" do
+    let(:winner) { stock_going_from_100_to(150) }
+    let(:loser) { stock_going_from_100_to(80) }
+
+    def stock_going_from_100_to(close)
+      create(:stock, currency: "USD").tap do |asset|
+        seed_asset_values(asset, [Date.new(2026, 1, 2), Date.new(2026, 1, 30)]) { |_, i| { close: i.zero? ? 100.0 : close } }
+      end
+    end
+
+    def compare(main, other)
+      visit investment_simulations_path(asset_symbol: main.symbol, comparison_asset_symbol: other.symbol, amount: 1000,
+                                        start_date: "2026-01-02", end_date: "2026-01-30")
+    end
+
+    def shown(selector) = page.all(selector).map(&:text)
+
+    it "are each asset's own, then what the first one made more than the second", :aggregate_failures do
+      compare(winner, loser)
+
+      expect(shown(".result-value")).to eq(["$1,000.00", "$1,500.00", "+$500.00", "+50.00%", "$1,000.00", "$800.00", "-$200.00", "-20.00%"])
+      expect(shown(".difference-value.positive")).to eq(["+70.00%", "+$700.00"])
+    end
+
+    it "give a negative difference for a first asset that did worse" do
+      compare(loser, winner)
+
+      expect(shown(".difference-value.negative")).to eq(["-70.00%", "-$700.00"])
+    end
+  end
+
   describe "two assets in different currencies" do
     let(:french) { create(:stock, symbol: "MC.PA", currency: "EUR") }
     let(:american) { create(:stock, symbol: "AAPL", currency: "USD") }
