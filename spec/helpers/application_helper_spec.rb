@@ -22,27 +22,35 @@ RSpec.describe ApplicationHelper do
   end
 
   describe "#quick_select_buttons" do
-    it "generates all quick select buttons" do
-      result = helper.quick_select_buttons
+    include ActiveSupport::Testing::TimeHelpers
 
-      expect(result).to include("1M")
-      expect(result).to include("3M")
-      expect(result).to include("6M")
-      expect(result).to include("1Y")
-      expect(result).to include("2Y")
-      expect(result).to include("5Y")
-      expect(result).to include("10Y")
-      expect(result).to include("20Y")
-      expect(result).to include("30Y")
-      expect(result).to include("YTD")
-      expect(result).to include("All")
+    def buttons_on(date)
+      travel_to date.in_time_zone.noon
+      Nokogiri::HTML.fragment(helper.quick_select_buttons).css("button")
     end
 
-    it "includes start_date and end_date data attributes" do
-      result = helper.quick_select_buttons
+    # Between them, the two days tell a calendar period from a count of days, but for 20Y: always 7,305 until 2100.
+    it "starts each button on the first day of its period" do
+      starts = [Date.new(2026, 3, 31), Date.new(2028, 10, 15)].map do |date|
+        buttons_on(date).to_h { |button| [button.text, button["data-start-date"]] }
+      end
 
-      expect(result).to include("data-start-date=")
-      expect(result).to include("data-end-date=")
+      expect(starts).to eq(
+        [
+          { "1M" => "2026-02-28", "3M" => "2025-12-31", "6M" => "2025-09-30", "1Y" => "2025-03-31",
+            "2Y" => "2024-03-31", "5Y" => "2021-03-31", "10Y" => "2016-03-31", "20Y" => "2006-03-31",
+            "30Y" => "1996-03-31", "YTD" => "2026-01-01", "All" => "" },
+          { "1M" => "2028-09-15", "3M" => "2028-07-15", "6M" => "2028-04-15", "1Y" => "2027-10-15",
+            "2Y" => "2026-10-15", "5Y" => "2023-10-15", "10Y" => "2018-10-15", "20Y" => "2008-10-15",
+            "30Y" => "1998-10-15", "YTD" => "2028-01-01", "All" => "" }
+        ]
+      )
+    end
+
+    it "ends every button today, but All" do
+      ends = buttons_on(Date.new(2026, 3, 31)).pluck("data-end-date")
+
+      expect(ends).to eq((["2026-03-31"] * 10) + [""])
     end
 
     it "generates buttons with type button" do
@@ -61,12 +69,6 @@ RSpec.describe ApplicationHelper do
       result = helper.quick_select_buttons
 
       expect(result).to include('class="quick-btn"')
-    end
-
-    it "includes All button with empty date attributes" do
-      result = helper.quick_select_buttons
-
-      expect(result).to include(">All</button>")
     end
   end
 
@@ -89,22 +91,6 @@ RSpec.describe ApplicationHelper do
         label_text: "Start Date:",
         field_value: Date.current
       )
-    end
-  end
-
-  describe "QUICK_SELECT_OPTIONS" do
-    it "contains all expected periods" do
-      labels = ApplicationHelper::QUICK_SELECT_OPTIONS.pluck(:label)
-
-      expect(labels).to eq(%w[1M 3M 6M 1Y 2Y 5Y 10Y 20Y 30Y])
-    end
-
-    it "has correct period durations" do
-      options = ApplicationHelper::QUICK_SELECT_OPTIONS
-
-      expect(options.find { |o| o[:label] == "1M" }[:period]).to eq(1.month)
-      expect(options.find { |o| o[:label] == "1Y" }[:period]).to eq(1.year)
-      expect(options.find { |o| o[:label] == "10Y" }[:period]).to eq(10.years)
     end
   end
 
