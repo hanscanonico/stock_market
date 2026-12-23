@@ -1,0 +1,7 @@
+<%# locals: (cross:) %>
+<% if cross %>
+  <%= l(cross.date, format: t("bear_markets.date")) %>
+  <span class="period-table-note"><%= t("average_crosses.year_later", change: article_percent(cross.changes.last)) %></span>
+<% else %>
+  —
+<% end %>

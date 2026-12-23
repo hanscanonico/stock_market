@@ -1,0 +1,45 @@
+en:
+  average_crosses:
+    nav: "Golden and death crosses"
+    seo:
+      title: "Every Golden Cross and Death Cross of the S&P 500 Since 1928"
+      description: "The date of every golden cross and death cross of the S&P 500 since 1928, the Nasdaq 100 and the CAC 40, and what each index did over the next year."
+    llms_txt:
+      title: "Golden and death crosses of the S&P 500, the Nasdaq 100 and the CAC 40"
+      description: "Every cross of the 50-day and 200-day averages: its date, the change over the next 3, 6 and 12 months beside the change after any day, and the change from each death cross to the next golden cross."
+    title: "Every golden cross and death cross of the S&P 500 since 1928"
+    intro: "A golden cross is the day an index's 50-day average rises above its 200-day average. A death cross is the day it falls below. Here is every one for the S&P 500, the Nasdaq 100 and the CAC 40, and what the index did next. Updated after each session."
+    state:
+      golden_html: "<strong>The last cross was a golden cross, on %{cross}.</strong> On %{date}, the 50-day average was %{gap} above the 200-day average."
+      death_html: "<strong>The last cross was a death cross, on %{cross}.</strong> On %{date}, the 50-day average was %{gap} below the 200-day average."
+    small_gap: "less than 0.1%"
+    count: "Golden crosses since %{year}: %{golden}. Death crosses: %{death}."
+    year_after: "About a year after a death cross, the index was higher in %{death} of %{deaths} cases. After a golden cross, it was higher in %{golden} of %{goldens}, and after any day, %{usual} of the time."
+    buy_back: "In %{higher} of %{total} cases, the index was higher at the next golden cross than at the death cross: each time, selling on the first and buying back on the second meant paying more."
+    deepest: "Selling helped most at the death cross of %{death}: the index was %{change} lower at the golden cross of %{golden}."
+    after:
+      table: "%{name}: what followed the crosses"
+      since: "After"
+      s63: "3 months"
+      s126: "6 months"
+      s252: "12 months"
+      golden: "Golden cross"
+      death: "Death cross"
+      any: "Any day"
+      cases: "%{rises} of %{total}"
+      legend: "The median change, and below it how often the index was higher."
+    table: "%{name}: every death cross and the golden cross that followed"
+    columns:
+      death: "Death cross"
+      golden: "Next golden cross"
+      change: "Between the two"
+    legend: "Under each date, the change about a year after the cross. A dash means that this day hasn't come yet, or came before our first prices."
+    year_later: "1 year: %{change}"
+    alert: "Get an email at the next cross"
+    reading:
+      title: "How to read these tables"
+      definition: "Both averages are simple averages, of the last 50 and the last 200 closes. A cross is dated by the first close that puts the 50-day average on the other side of the 200-day average."
+      changes: "The changes run from the close on the day of the cross to the close 63, 126 and 252 sessions later, about 3, 6 and 12 months. The median is the middle value: half of the changes were above it, half below. Dividends are left out."
+      few: "There are few crosses, and the periods after them often overlap, so a handful of different cases would change these figures. They describe the past, not the odds after the next cross."
+      guide_html: "%{guide} explains why the signal comes late, and tests a rule that follows it."
+      guide: "Our guide to the golden cross and the death cross"

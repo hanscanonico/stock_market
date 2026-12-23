@@ -11,6 +11,7 @@ module Sitemaps
         "/bear-markets" => [BearMarkets::IndexPage, "daily"],
         "/stock-market-corrections" => [Corrections::IndexPage, "daily"],
         "/intra-year-declines" => [YearlyFalls::IndexPage, "daily"],
+        "/golden-death-crosses" => [AverageCrosses::IndexPage, "daily"],
         "/record-highs" => [RecordHighs::IndexPage, "daily"],
         "/market-milestones" => [Milestones::IndexPage, "daily"],
         "/latest-sessions" => [LatestSessions::IndexPage, "daily"],

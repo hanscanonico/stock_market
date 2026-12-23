@@ -1,0 +1,52 @@
+# frozen_string_literal: true
+
+module AverageCrossesHelper
+  def cross_state_text(index)
+    t("average_crosses.state.#{index.last_cross.golden ? 'golden' : 'death'}_html",
+      cross: l(index.last_cross.date, format: :session), date: l(index.as_of, format: :session),
+      gap: cross_gap_text(index.gap.abs))
+  end
+
+  def cross_summary_texts(index)
+    [t("average_crosses.count", year: index.first_date.year, golden: index.count(golden: true),
+                                death: index.count(golden: false)),
+     cross_year_after_text(index.outcomes), cross_buy_back_text(index), cross_deepest_text(index.deepest)].compact
+  end
+
+  def cross_outcome_note(kind, outcome)
+    return if outcome.total.zero?
+    return cross_rise_share(outcome) if kind == :any
+
+    t("average_crosses.after.cases", rises: outcome.rises, total: outcome.total)
+  end
+
+  private
+
+  # Often under 0.05% on the day of a cross, when "0.0% above" would say nothing.
+  def cross_gap_text(gap)
+    gap < 0.1 ? t("average_crosses.small_gap") : article_percent(gap, signed: false)
+  end
+
+  def cross_year_after_text(outcomes)
+    golden, death, any = outcomes.values_at(:golden, :death, :any).map(&:last)
+    return if [golden, death].any? { |outcome| outcome.total.zero? }
+
+    t("average_crosses.year_after", death: death.rises, deaths: death.total,
+                                    golden: golden.rises, goldens: golden.total, usual: cross_rise_share(any))
+  end
+
+  def cross_buy_back_text(index)
+    changes = index.finished.map(&:change)
+    t("average_crosses.buy_back", higher: changes.count(&:positive?), total: changes.size) if changes.any?
+  end
+
+  def cross_deepest_text(spell)
+    return unless spell&.change&.negative?
+
+    t("average_crosses.deepest", change: article_percent(spell.change.abs, signed: false),
+                                 death: l(spell.death.date, format: :session),
+                                 golden: l(spell.golden.date, format: :session))
+  end
+
+  def cross_rise_share(outcome) = article_percent(outcome.rises * 100.0 / outcome.total, signed: false, precision: 0)
+end

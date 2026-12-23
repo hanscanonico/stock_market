@@ -96,6 +96,7 @@ Rails.application.routes.draw do
     resources :bear_markets, path: "bear-markets", only: :index
     resources :corrections, path: "stock-market-corrections", only: :index
     resources :yearly_falls, path: "intra-year-declines", only: :index
+    resources :average_crosses, path: "golden-death-crosses", only: :index
     resources :record_highs, path: "record-highs", only: :index
     resources :milestones, path: "market-milestones", only: :index
     resources :latest_sessions, path: "latest-sessions", only: :index

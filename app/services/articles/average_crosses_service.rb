@@ -12,8 +12,11 @@ module Articles
     HORIZONS = [63, 126, 252].freeze
 
     Cross = Data.define(:date, :golden, :close, :changes)
+    # What followed over one horizon: the median change, and how many times the asset was higher.
+    Outcome = Data.define(:change, :rises, :total)
     # +gap+ is how far the fast average stands from the slow one at the last close, in percent.
-    Result = Data.define(:as_of, :series, :gap, :crosses) do
+    # +outcomes+ has one per horizon after a :golden cross, a :death cross and :any day since +first_date+.
+    Result = Data.define(:first_date, :as_of, :series, :gap, :crosses, :outcomes) do
       def last_cross = crosses.last
       def since(year) = crosses.select { |cross| cross.date.year >= year }
     end
@@ -37,7 +40,22 @@ module Articles
       end
       return if crosses.empty?
 
-      Result.new(as_of: bars.last.first, series: series_for(asset), gap: gaps.last, crosses: crosses)
+      Result.new(first_date: bars[SLOW - 1].first, as_of: bars.last.first, series: series_for(asset), gap: gaps.last,
+                 crosses: crosses, outcomes: outcomes(crosses, bars.drop(SLOW - 1).map(&:last)))
+    end
+
+    def outcomes(crosses, closes)
+      golden, death = crosses.partition(&:golden).map do |found|
+        HORIZONS.each_index.map { |index| outcome(found.filter_map { |cross| cross.changes[index] }) }
+      end
+      any = HORIZONS.map do |sessions|
+        outcome(closes.zip(closes.drop(sessions)).filter_map { |from, to| change_percent(from, to) if to })
+      end
+      { golden: golden, death: death, any: any }
+    end
+
+    def outcome(changes)
+      Outcome.new(change: (median(changes) if changes.any?), rises: changes.count(&:positive?), total: changes.size)
     end
 
     def gaps(closes)
