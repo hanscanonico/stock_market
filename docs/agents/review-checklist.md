@@ -21,6 +21,12 @@ Check every item that touches the diff, and report a finding only when the diff 
   vacuously. Doubles must point at real classes.
 - **Copy.** New user-facing text exists in both `en` and `fr`, and the French reads as written by a
   French speaker, not as a word-for-word translation. Copy never names Yahoo.
+- **Cached results.** If a change makes a block given to `cache_read`, `cached` or
+  `cache_until_stock_sync` return a different value for the same key (a figure, a colour, a dataset
+  option), it also moves the key: bump `CachedRead::CACHE_VERSION` or rename the block's namespace.
+  Otherwise pages keep the old value until the next sync, for up to 25 hours, and no spec sees it.
+  Adding, removing or renaming a member of a cached `Data` needs neither: an entry stored with the old
+  members is read as a miss.
 - **Decisions.** If a change contradicts an ADR in `docs/adr/`, either the ADR is amended in the
   same PR or the change is wrong. A lasting architectural choice gets a new ADR.
 
