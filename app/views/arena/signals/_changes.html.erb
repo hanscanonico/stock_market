@@ -1,0 +1,21 @@
+<%# locals: (changes:) %>
+<div class="assets-table-container mb-6" role="region" tabindex="0" aria-label="<%= t("arena.signals.changes.table") %>">
+  <table class="assets-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.signals.changes.day") %></th>
+        <th scope="col"><%= t("arena.signals.changes.trade") %></th>
+        <th scope="col"><%= t("arena.examples.table.strategy") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% changes.each do |position| %>
+        <tr>
+          <td class="nowrap"><%= l(position.since, format: t("arena.signals.date")) %></td>
+          <td><%= t("arena.signals.changes.#{position.held ? 'bought' : 'sold'}", asset: arena_asset_label(position.example_symbol)) %></td>
+          <td><%= link_to position.example.template.name, arena_example_path(**position.example.path_params) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

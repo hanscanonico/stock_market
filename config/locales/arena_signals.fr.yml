@@ -1,0 +1,37 @@
+fr:
+  arena:
+    signals:
+      headline: "Signaux de trading du jour\_: quelles stratégies sont investies\_?"
+      date: "%-d %b %Y"
+      tally:
+        one: "Avec les prix arrêtés au %{date}, %{count} test sur %{total} est investi. Les autres sont en liquidités."
+        other: "Avec les prix arrêtés au %{date}, %{count} tests sur %{total} sont investis. Les autres sont en liquidités."
+      week: "Au cours des %{days} derniers jours, achats\_: %{bought}, ventes\_: %{sold}."
+      scope: "%{strategies} stratégies connues sur %{assets} actifs, chacune testée sur un seul actif à la fois avec de l'argent fictif. Mis à jour une fois par jour."
+      not_advice: "Ce sont des tests, pas des conseils d'achat ou de vente."
+      changes:
+        heading: "Derniers signaux"
+        table: "Dernières transactions"
+        day: "Date"
+        trade: "Transaction"
+        bought: "Achat\_: %{asset}"
+        sold: "Vente\_: %{asset}"
+      positions:
+        heading: "Ce que chaque stratégie détient"
+        held: "Investies"
+        invested: "Investie"
+        cash: "En liquidités"
+        since: "depuis le %{date}"
+        untraded: "aucun ordre passé"
+      worth:
+        heading: "Que valent ces signaux\_?"
+        record: "Sur toute la durée des tests, %{won} sur %{total} ont rapporté plus que la simple conservation de l'actif, et %{calmer} ont eu une plus forte baisse moins profonde."
+        late: "Une stratégie qui suit la tendance achète après une hausse et vend après une baisse. Ses signaux arrivent donc toujours avec un peu de retard."
+      method:
+        trades: "Chaque test vérifie ses règles à chaque clôture et achète ou vend à cette clôture, frais de transaction compris."
+        last: "Une stratégie qui a passé plusieurs ordres ces derniers jours compte une fois, avec le dernier."
+      offer: "Ouvrez une stratégie pour recevoir un e-mail quand une de ses règles est remplie. Ou écrivez vos propres règles et testez-les sur les prix passés."
+      seo_title: "Signaux de trading du jour\_: %{count} stratégies sur le S&P 500, l'or et le Bitcoin"
+      llms_txt:
+        title: "Signaux de trading du jour\_: quelles stratégies sont investies\_?"
+        description: "Ce que des stratégies de trading connues détiennent en ce moment sur le S&P 500, le Nasdaq-100, l'or, les obligations d'État américaines, le Bitcoin, Apple, Microsoft et Nvidia, depuis quand, et leurs transactions des derniers jours. Mis à jour une fois par jour."

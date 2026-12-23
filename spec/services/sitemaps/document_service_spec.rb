@@ -261,6 +261,14 @@ RSpec.describe Sitemaps::DocumentService do
         expect(lastmod("#{site}/fr/alpha-arena/win-rate")).to eq("2026-10-30")
       end
 
+      it "dates the strategies' positions by the newest price of the tests" do
+        %w[golden_cross breakout].each do |key|
+          create(:arena_backtest, :example, example_key: key, example_symbol: "SPY", data_through: Date.new(2026, 10, 30))
+        end
+
+        expect(lastmod("#{site}/fr/alpha-arena/signals")).to eq("2026-10-30")
+      end
+
       it "dates the falls by the newest price of the tests" do
         create(:arena_backtest, :example, example_symbol: "SPY", data_through: Date.new(2026, 10, 30))
 

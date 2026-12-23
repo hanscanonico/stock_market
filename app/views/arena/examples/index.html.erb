@@ -45,6 +45,7 @@
   <% if @page.singles.many? %>
     <%= render "arena/studies/file", study: "single-asset", page: @page.singles, url: arena_examples_url %>
   <% end %>
+  <% if @page.signals? %><p class="mb-6"><%= link_to t("arena.signals.headline"), arena_signals_path %></p><% end %>
   <% if @page.market_falls? %><p class="mb-6"><%= link_to t("arena.market_falls.headline"), arena_market_falls_path %></p><% end %>
   <% if @page.stop_loss_tests? %><p class="mb-6"><%= link_to t("arena.stop_loss.see"), arena_stop_loss_path %></p><% end %>
   <% if @page.settings_tests? %><p class="mb-6"><%= link_to t("arena.indicator_settings.see"), arena_indicator_settings_path %></p><% end %>
