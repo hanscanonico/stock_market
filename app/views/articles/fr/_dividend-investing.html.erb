@@ -99,15 +99,15 @@
 
 <h2>Les fonds à dividendes baissent-ils moins dans un krach ?</h2>
 
-<p>Pas toujours. Le tableau prend chaque baisse d'au moins 15 % du S&amp;P 500 depuis 2007 et montre l'évolution de chaque fonds entre les deux mêmes jours. Un tiret signale un fonds qui n'existait pas encore.</p>
+<p>Pas toujours. Le tableau retient chaque fois que le S&amp;P 500 a clôturé au moins 15 % sous son record précédent depuis 2007, et montre l'évolution de chaque fonds entre les deux mêmes jours. Les baisses de 2010 et de 2011 n'y sont pas, car l'indice n'avait pas encore retrouvé son record de 2007. Un tiret signale que nous n'avons pas de cours du fonds à ces dates : SCHD a été lancé en 2011 et JEPI en 2020.</p>
 
 <%= article_fund_falls "SCHD", "VYM", "VIG", "DVY", "JEPI", index: "^SP500TR", since: "2007-01-01" %>
 
-<p>Cela dépend beaucoup de ce qui provoque la baisse. En 2007-2009, les banques et les assureurs étaient en première ligne : <%= link_to_instrument "XLF", "XLF" %>, un fonds d'actions financières américaines, a perdu plus des quatre cinquièmes de sa valeur entre ces deux jours. DVY, qui détient souvent beaucoup de valeurs financières, a baissé plus que l'indice, et VYM aussi. Tous deux ont encore fait moins bien que lui début 2020.</p>
+<p>Cela dépend beaucoup de ce qui provoque la baisse. En 2007–2009, les banques et les assureurs étaient en première ligne : <%= link_to_instrument "XLF", "XLF" %>, un fonds d'actions financières américaines, a perdu plus des quatre cinquièmes de sa valeur entre ces deux jours. DVY, qui détient souvent beaucoup de valeurs financières, a baissé plus que l'indice, et VYM aussi. Tous deux ont encore fait moins bien que lui début 2020.</p>
 
 <p>En 2022, c'est l'inverse. Les valeurs technologiques ont perdu environ un tiers (<%= link_to_instrument "XLK", "XLK" %>), celles de l'énergie ont monté (<%= link_to_instrument "XLE", "XLE" %>), et tous les fonds du tableau ont moins baissé que l'indice.</p>
 
-<p>VIG, qui choisit des sociétés dont le dividende augmente chaque année et écarte les plus gros rendements, a moins baissé que l'indice en 2007-2009 et en 2020 aussi. Mais les fortes baisses sont rares : ce bilan reste court, et SCHD et JEPI n'existaient pas pendant la pire.</p>
+<p>VIG, qui choisit des sociétés dont le dividende augmente chaque année et écarte les plus gros rendements, a moins baissé que l'indice en 2007–2009 et en 2020 aussi. Mais les fortes baisses sont rares : ce bilan reste court, et SCHD et JEPI n'existaient pas pendant la pire.</p>
 
 <h2>Comment sont imposés les dividendes en France ?</h2>
 

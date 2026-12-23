@@ -110,7 +110,7 @@ fr:
         fund: "Fonds"
         change: "Variation du sommet au creux, en %"
         index: "Indice"
-        caption: "Indice : %{index}. Toutes ses baisses d'au moins %{threshold} %%, de sa plus haute clôture à sa plus basse, en clôtures quotidiennes jusqu'au %{date}. Chaque fonds est mesuré entre les deux mêmes jours, distributions réinvesties."
+        caption: "Indice : %{index}. Chaque fois qu'il a clôturé au moins %{threshold} %% sous son record précédent : variation entre ce record et la clôture la plus basse avant le suivant, en clôtures quotidiennes jusqu'au %{date}. Chaque fonds est mesuré entre les deux mêmes jours, distributions réinvesties."
       rebalancing:
         table: "Une répartition 60/40 rééquilibrée chaque année ou jamais, par année de départ"
         yearly: "Rééqui\u00ADlibrée"

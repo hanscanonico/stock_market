@@ -110,7 +110,7 @@ en:
         fund: "Fund"
         change: "Change from the high to the low, %"
         index: "Index"
-        caption: "Index: %{index}. Every fall of %{threshold}%% or more, from its highest close to its lowest, on daily closes through %{date}. Each fund is measured between the same two days, payouts reinvested."
+        caption: "Index: %{index}. Each time it closed %{threshold}%% or more below its previous record: the change from that record to the lowest close before the next one, on daily closes through %{date}. Each fund is measured between the same two days, payouts reinvested."
       rebalancing:
         table: "A 60/40 mix rebalanced yearly or never, by starting year"
         yearly: "Rebal\u00ADanced"
