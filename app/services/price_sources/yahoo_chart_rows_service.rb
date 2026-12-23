@@ -12,6 +12,7 @@ module PriceSources
     DATA_FIELDS = (PRICE_FIELDS + %i[volume dividends stock_splits]).freeze
     QUOTE_FIELDS = %w[open high low close volume].freeze
     DAY = 86_400
+    QUOTE_MARGIN = 0.02
 
     def initialize(result, now:, since: nil)
       @result = result
@@ -24,7 +25,7 @@ module PriceSources
       bars = sessions
       return [] if bars.empty?
 
-      rows = adjusted(bars).reject { |row| no_data?(row) }
+      rows = adjusted(with_quoted_close(bars)).reject { |row| no_data?(row) }
       return [] if rows.empty?
 
       finished_sessions(rows).map { |row| stored(in_major_units(row)) }
@@ -173,6 +174,25 @@ module PriceSources
       return bars unless bars.size > 1 && bars[-1][:date] == bars[-2][:date]
 
       bars[0...-2] + [bars[-1]]
+    end
+
+    # Yahoo can leave a session's close out of its bar for a day or two and give it in the quote alone (ADR 0009).
+    def with_quoted_close(bars)
+      price, stamp = @meta.values_at("regularMarketPrice", "regularMarketTime")
+      return bars unless price.is_a?(Numeric) && stamp.is_a?(Numeric)
+
+      session = zone.at(stamp).to_date
+      bars.map do |bar|
+        next bar unless bar[:date] == session && completes?(bar, price)
+
+        bar.merge(close: price.to_f, adjclose: price.to_f)
+      end
+    end
+
+    # The margin absorbs rounding, and a price from before a split falls outside it.
+    def completes?(bar, price)
+      bar[:close].nil? && bar.values_at(:open, :high, :low).all? &&
+        price.between?(bar[:low] * (1 - QUOTE_MARGIN), bar[:high] * (1 + QUOTE_MARGIN))
     end
 
     def adjusted(bars)
