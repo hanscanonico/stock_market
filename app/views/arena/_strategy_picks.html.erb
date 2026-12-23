@@ -1,0 +1,32 @@
+<section id="picks" class="mt-6">
+  <h2 class="text-lg font-semibold mb-1"><%= t("arena.picks.title") %></h2>
+  <p class="arena-lead mb-3"><%= arena_picks_summary(picks) %></p>
+  <div class="assets-table-container arena-purchases">
+    <table class="assets-table arena-singles">
+      <thead>
+        <tr>
+          <th><%= t("arena.picks.strategy") %></th>
+          <th class="text-right"><%= t("arena.picks.measured") %></th>
+          <th class="text-right"><%= t("arena.table.beaten") %></th>
+          <th class="text-right"><%= t("arena.claude.table.average_gap") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% picks.rows.each do |row| %>
+          <tr class="<%= "arena-benchmark-row" if row.baseline? %>">
+            <th scope="row">
+              <%= link_to_if row.agent, row.name, row.agent && alpha_arena_agent_path(row.agent.slug) %>
+              <span class="hidden-mobile block text-xs text-muted font-normal"><%= row.description %></span>
+            </th>
+            <td class="font-mono text-right nowrap"><%= arena_count(row.measured) %></td>
+            <td class="font-mono text-right nowrap"><%= arena_share(row.beat_pct) %></td>
+            <td class="font-mono text-right nowrap <%= arena_return_class(row.gap) %>"><%= arena_points(row.gap) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <div class="arena-notes text-xs text-muted mt-4">
+    <p><%= t("arena.picks.note", count: picks.class::MIN_MEASURED) %></p>
+  </div>
+</section>
