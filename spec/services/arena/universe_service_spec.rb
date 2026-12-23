@@ -37,6 +37,29 @@ RSpec.describe Arena::UniverseService do
     expect(described_class.call(agent: agent, as_of: today)).not_to include(gone)
   end
 
+  context "with a fund that trades only by name" do
+    let(:cash_fund) { create(:etf, symbol: "CASHY") }
+
+    before do
+      flagged = { name: "Cash Fund", currency: "USD", arena: "by_name" }
+      stub_const("SymbolsNames::EtfNames::NAMES", SymbolsNames::EtfNames::NAMES.merge("CASHY" => flagged))
+      [today - 1, today].each { |date| create(:stock_value, asset: cash_fund, date: date) }
+    end
+
+    it "leaves it out of what a strategy picks from, in the whole market or its category", :aggregate_failures do
+      etfs = Arena::Agent.new(strategy_key: "custom_rules", config: { "category" => "etf" })
+
+      expect(described_class.call(agent: agent, as_of: today)).not_to include(cash_fund)
+      expect(described_class.call(agent: etfs, as_of: today)).not_to include(cash_fund)
+    end
+
+    it "opens it to an agent that names it" do
+      named = Arena::Agent.new(strategy_key: "custom_rules", config: { "symbols" => ["CASHY"] })
+
+      expect(described_class.call(agent: named, as_of: today)).to eq([cash_fund])
+    end
+  end
+
   context "with a company bought out for cash" do
     let(:bought) { create(:stock, symbol: "GONE") }
 

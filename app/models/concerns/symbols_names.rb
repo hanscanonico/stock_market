@@ -51,6 +51,11 @@ module SymbolsNames
       all_symbols_by_category.values.flatten.select { |symbol| fate_for(symbol) }
     end
 
+    # Left out of what an Arena strategy picks from, and open to an agent that names them (docs/adr/0022).
+    def symbols_traded_by_name_only
+      all_symbols_by_category.values.flatten.select { |symbol| names_data_for_symbol(symbol)[:arena] == "by_name" }
+    end
+
     def currency_for_symbol(symbol)
       data = names_data_for_symbol(symbol)
       return { currency: "USD" } if data.nil?

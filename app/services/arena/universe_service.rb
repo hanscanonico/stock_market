@@ -33,7 +33,7 @@ module Arena
       category = agent.universe_category
       symbols = agent.universe_symbols
       scope = category.present? ? assets.by_type(category) : assets
-      scope = scope.where(symbol: symbols) if symbols.any?
+      scope = symbols.any? ? scope.where(symbol: symbols) : scope.where.not(symbol: Asset.symbols_traded_by_name_only)
       scope.order(:id)
     end
 

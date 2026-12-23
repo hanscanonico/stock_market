@@ -27,3 +27,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0019](0019-arena-benchmark.md) | The Arena is scored against the S&P 500, held through SPY | Accepted |
 | [0020](0020-arena-rules.md) | A user's strategy is a rulebook, and its backtest shows what luck did | Accepted |
 | [0021](0021-arena-offer.md) | The first Arena agent is free, and Pro sells more agents and trade emails | Accepted |
+| [0022](0022-funds-traded-by-name.md) | Some funds trade in the Arena only by name | Accepted |

@@ -184,6 +184,12 @@ RSpec.describe SymbolsNames do
     end
   end
 
+  it "knows one way for a symbol to trade in the Arena besides the usual one" do
+    values = Asset::NAMES_MODULES.values.flat_map { |names| names::NAMES.values.pluck(:arena) }.compact
+
+    expect(values - ["by_name"]).to be_empty
+  end
+
   describe "stock names" do
     it "writes US share classes with a dash, as the price source does", :aggregate_failures do
       us_symbols = SymbolsNames::StockNames::NAMES.select { |_symbol, attrs| attrs[:currency] == "USD" }.keys
