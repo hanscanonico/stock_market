@@ -9,8 +9,8 @@ module Indicators
     def initialize(asset_values:, params:, warmup_values: [])
       @asset_values = asset_values
       @warmup_values = warmup_values
-      @step = params.fetch(:step)
-      @max  = params.fetch(:max)
+      @max  = [params.fetch(:max), 0.0].max
+      @step = params.fetch(:step).clamp(0.0, @max)
     end
 
     def call

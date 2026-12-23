@@ -4,7 +4,7 @@
 # series moving without the asset's fingerprint.
 module CachedRead
   # Bump when a cached value's meaning changes, not only its shape (e.g. a corrected indicator formula).
-  CACHE_VERSION = "v5"
+  CACHE_VERSION = "v6"
   DEFAULT_TTL = 25.hours
 
   private

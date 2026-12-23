@@ -113,6 +113,27 @@ RSpec.describe Indicators::ParabolicSarCalculatorService do
       end
     end
 
+    context "with settings outside the range of the formula" do
+      let(:values) do
+        build_values(highs: [100, 100, 100, 100, 100, 99, 90, 90, 90], lows: [90, 98, 98, 98, 98, 80, 85, 85, 85])
+      end
+
+      it "starts the rising and the falling stop at the maximum, for a step above it" do
+        result = described_class.call(asset_values: values, params: { step: 0.05, max: 0.02 }).fetch(:value)
+
+        expected = [90.0, 90.0, 90.0, 90.2, 90.396, 100.0, 100.0, 99.6, 99.208]
+        expect(result).to match(expected.map { |value| be_within(1e-6).of(value) })
+      end
+
+      it "holds the stop still for a negative step or maximum" do
+        results = [{ step: -0.02, max: 0.2 }, { step: 0.02, max: -1.0 }].map do |params|
+          described_class.call(asset_values: values, params: params).fetch(:value)
+        end
+
+        expect(results).to all(eq(([90.0] * 5) + ([100.0] * 4)))
+      end
+    end
+
     context "with warmup values" do
       it "returns the same length as asset_values" do
         warmup = build_values(highs: Array.new(10, 105.0), lows: Array.new(10, 95.0))
