@@ -12,7 +12,7 @@ RSpec.describe "IndicatorAlerts" do
       let(:oldest_asset) { create(:stock, symbol: "OLDEST") }
 
       before do
-        row = build(:indicator_alert, user: user, asset: create(:stock)).attributes.except("id", "created_at", "updated_at")
+        row = build(:indicator_alert, user: user, asset: create(:stock), created_at: Time.current).attributes.except("id", "updated_at")
         IndicatorAlert.insert_all(Array.new(Pagy::OPTIONS[:limit]) { row })
         IndicatorAlert.insert_all([row.merge("asset_id" => oldest_asset.id, "created_at" => 1.day.ago)])
       end

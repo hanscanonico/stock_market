@@ -105,6 +105,7 @@ end
 - Shared example groups live in `spec/support/shared_examples/` (auto-loaded)
 - Use factory `:stock_value` (not `:asset_value`) to create `Assets::Value` records; associate via `asset:` param
 - Any new Stimulus controller must ship with a `js: true` system spec covering its user-visible behavior
+- A spec that reads the clock passes on any day: a Monday, January 1, the last day of a month. Try it with `CLOCK_AT=<coming date> bundle exec rspec -r ./spec/clock_at.rb <files>`, or set the date with `travel_to`
 - Never use "when" in `it` descriptions — move the condition into a wrapping `context` block instead (RSpec/NoWhenInIt)
 
 ## Domain Notes
