@@ -348,13 +348,14 @@ RSpec.describe "Articles" do
 
   it "counts what followed an ADX above 25 on each market, in both languages", :aggregate_failures do
     seed_adx_crosses(create(:index, symbol: "^GSPC", name: "S&P 500"))
-    seed_adx_crosses(create(:crypto, symbol: "BTC-USD", name: "Bitcoin"), from: Date.new(2015, 1, 2))
+    last_day = seed_adx_crosses(create(:crypto, symbol: "BTC-USD", name: "Bitcoin"), from: Date.new(2015, 1, 2)).last
 
     visit article_path("adx-indicator")
     table = find("th", text: "+DI on top, %").ancestor("table")
     expect(table.all("thead th").map(&:text)).to eq(["Market", "+DI on top, %", "−DI on top, %", "Any day, %"])
     expect(rows(table).map(&:squish)).to eq(["S&P 500 since 1990 | 0 1 cross | 100 1 cross | 16",
                                              "Bitcoin since 2015 | 0 1 cross | 100 1 cross | 16"])
+    expect(table.ancestor("figure")).to have_css("figcaption", text: "Daily prices through #{I18n.l(last_day, format: :long)}")
 
     visit "/fr/articles/#{Article.find('adx-indicator').slug(:fr)}"
     table = find("th", text: "+DI dominant, en %").ancestor("table")
