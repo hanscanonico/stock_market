@@ -8,10 +8,4 @@ module Assetable
 
     delegate :asset_values, to: :asset
   end
-
-  class_methods do
-    def category_name
-      raise NotImplementedError, "#{name} must implement .category_name"
-    end
-  end
 end

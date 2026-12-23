@@ -84,7 +84,7 @@ namespace :data do
       puts "  Symbol: #{symbol}"
       puts "  Name: #{name}"
       puts "  Description: #{description || "#{stored.description.presence || 'none'} (kept)"}"
-      puts "  Category: #{category || "#{Asset.determine_category(symbol)} (auto-detected)"}"
+      puts "  Category: #{category || "#{Asset.category_for_symbol(symbol)} (auto-detected)"}"
       puts "  Mode: #{mode}"
       puts ""
       puts "Import Actions:"
@@ -165,7 +165,7 @@ namespace :data do
   end
 
   def sync_asset(symbol, name, description, category, price_source:, history:)
-    category ||= Asset.determine_category(symbol)
+    category ||= Asset.category_for_symbol(symbol)
     outcome = { symbol: symbol, name: name, category: category, price_source: price_source }
     begin
       asset = Assets::SyncService.call(symbol: symbol, name: name, category: category, description: description,

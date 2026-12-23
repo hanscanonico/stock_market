@@ -164,7 +164,7 @@ RSpec.describe "data:import_asset" do
       expect(attempt).to be_status_failed
       expect(attempt.error_class).to eq(error_class)
       expect(attempt.error_message).to include(message)
-      expect(attempt.category).to eq(Asset.determine_category(symbol))
+      expect(attempt.category).to eq(Asset.category_for_symbol(symbol))
     end
 
     describe "sync path" do

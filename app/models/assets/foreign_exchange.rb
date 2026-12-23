@@ -4,8 +4,6 @@ module Assets
   class ForeignExchange < ApplicationRecord
     include Assetable
 
-    def self.category_name = "foreign_exchange"
-
     def close_on(date)
       asset_values.on_or_before(date).where("close > 0").order(date: :desc).pick(:close)
     end

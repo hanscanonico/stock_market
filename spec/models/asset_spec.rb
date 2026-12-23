@@ -19,21 +19,16 @@ RSpec.describe Asset do
     end
   end
 
-  describe ".categories" do
-    it "returns every category name" do
-      expect(described_class.categories).to match_array(Asset::CATEGORIES)
+  describe "CATEGORIES" do
+    it "names every asset type" do
+      expect(described_class::CATEGORIES.map { |category| described_class.model_class_for_category(category).name })
+        .to match_array(described_class.assetable_types)
     end
 
     it "gives every category at least one symbol of its own, so no category tab is empty" do
       owned = described_class.all_defined_symbols.map { |entry| described_class.category_for_symbol(entry[:symbol]) }.uniq
 
       expect(owned).to match_array(Asset::CATEGORIES)
-    end
-  end
-
-  describe ".asset_classes" do
-    it "returns one asset class per category" do
-      expect(described_class.asset_classes).to contain_exactly(Assets::Stock, Assets::Crypto, Assets::Index, Assets::ForeignExchange, Assets::Commodity, Assets::InterestRate, Assets::Etf)
     end
   end
 

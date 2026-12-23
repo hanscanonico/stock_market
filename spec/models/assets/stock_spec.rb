@@ -11,12 +11,6 @@ RSpec.describe Assets::Stock do
     end
   end
 
-  describe ".category_name" do
-    it "returns 'stock'" do
-      expect(described_class.category_name).to eq("stock")
-    end
-  end
-
   describe "via the Asset model" do
     describe "scopes" do
       describe ".search" do

@@ -3,12 +3,6 @@
 RSpec.shared_examples "an asset subclass" do |factory_name, expected_category|
   subject { build(factory_name) }
 
-  describe ".category_name" do
-    it "returns the correct category string" do
-      expect(described_class.category_name).to eq(expected_category)
-    end
-  end
-
   describe "#category" do
     let(:asset) { build(factory_name) }
 

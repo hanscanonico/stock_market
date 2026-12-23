@@ -130,21 +130,8 @@ class Asset < ApplicationRecord
       find_by_symbol(sym) || raise(ActiveRecord::RecordNotFound, "Couldn't find Asset with symbol #{sym.inspect}")
     end
 
-    def asset_classes
-      [Assets::Stock, Assets::Crypto, Assets::Index, Assets::ForeignExchange,
-       Assets::Commodity, Assets::InterestRate, Assets::Etf]
-    end
-
-    def categories
-      CATEGORIES
-    end
-
-    def model_class_for_category(cat)
-      asset_classes.find { |klass| klass.category_name == cat.to_s }
-    end
-
-    def determine_category(symbol)
-      category_for_symbol(symbol)
+    def model_class_for_category(category)
+      "Assets::#{category.to_s.classify}".constantize if CATEGORIES.include?(category.to_s)
     end
 
     def all_defined_symbols
@@ -157,7 +144,6 @@ class Asset < ApplicationRecord
           result << {
             symbol: symbol,
             name: data[:name],
-            currency: data[:currency] || data[:quote_currency],
             category: category.to_s
           }
         end
