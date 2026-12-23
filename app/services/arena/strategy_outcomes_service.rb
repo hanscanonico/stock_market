@@ -4,6 +4,7 @@ module Arena
   # What the purchases of each strategy did in some rounds against the S&P 500, added up from PurchaseChanges.
   class StrategyOutcomesService
     include Callable
+    include CachedRead
 
     # Only a purchase whose asset has closed again since is measured, and once however many rounds repeat it over the
     # same days: strategies repeat theirs unequally. The gap is an average, in percentage points.
@@ -22,12 +23,15 @@ module Arena
       GROUP BY strategy_key
     SQL
 
-    def initialize(round_ids:)
-      @changes = PurchaseChanges.new(round_ids: round_ids)
+    # A round's updated_at moves with each of its trades and when it settles.
+    def initialize(rounds:)
+      @rounds = rounds.order(:id).pluck(:id, :updated_at)
     end
 
     def call
-      @changes.rows(BY_STRATEGY).map { |values| Row.new(*values) }
+      cache_read("arena/strategy_outcomes", Asset.maximum(:last_synced_at)&.to_f, @rounds) do
+        PurchaseChanges.new(round_ids: @rounds.map(&:first)).rows(BY_STRATEGY).map { |values| Row.new(*values) }
+      end
     end
   end
 end
