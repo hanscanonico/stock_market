@@ -43,7 +43,7 @@ RSpec.describe "Locale" do
 
     it "falls back to English for unsupported language" do
       page.driver.header("Accept-Language", "de-DE,de;q=0.9")
-      visit root_path
+      visit about_path
       expect(page).to have_text(I18n.t("nav.assets", locale: :en))
     end
 

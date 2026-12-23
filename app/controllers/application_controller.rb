@@ -72,12 +72,10 @@ class ApplicationController < ActionController::Base
     I18n.available_locales.include?(locale) ? locale : I18n.default_locale
   end
 
+  # "de-FR, en;q=0.9" asks for German, then English: the FR is a country.
   def locale_from_browser
-    header = request.env["HTTP_ACCEPT_LANGUAGE"].to_s
-    header.scan(/[a-z]{2}/i).each do |lang|
-      locale = lang.downcase.to_sym
-      return locale if I18n.available_locales.include?(locale)
-    end
-    nil
+    entries = request.env["HTTP_ACCEPT_LANGUAGE"].to_s.split(",")
+    languages = entries.filter_map { |entry| entry[/\A\s*([a-z]+)/i, 1]&.downcase&.to_sym }
+    (languages & I18n.available_locales).first
   end
 end
