@@ -17,6 +17,19 @@ RSpec.describe "Best and worst performing stocks" do
     seed_asset_values(create(:stock, symbol: symbol, name: name), dates) { |date, _i| { close: date == session ? to : from } }
   end
 
+  context "with no session yet in the new year" do
+    let(:session) { Date.new(2026, 12, 31) }
+
+    it "still names the year it ranks", :aggregate_failures do
+      travel_to(Time.utc(2027, 1, 2, 9))
+      stock_moving("NVDA", "Nvidia", from: 100.0, to: 120.0)
+      visit "/best-performing-stocks"
+
+      expect(page).to have_css("h1", text: "Best and worst performing US stocks of 2026")
+      expect(page).to have_css("#year-to-date tr", text: /NVDA.*\+20\.0%/m)
+    end
+  end
+
   context "with a priced session" do
     before do
       stock_moving("NVDA", "Nvidia", from: 100.0, to: 822.4)

@@ -36,6 +36,14 @@ RSpec.describe "CAC 40 stocks" do
                                 "Renault S.A. €120.00 −25.0% −25.0% +140% −40%"])
     end
 
+    it "still names the finished year before the first session of the next", :aggregate_failures do
+      travel_to(Time.zone.local(2027, 1, 2, 12))
+      visit cac40_stocks_path
+
+      expect(page).to have_css("h1", text: "CAC 40 stocks in 2026, and over 1, 5 and 10 years")
+      expect(table_rows.first).to start_with("L'Oréal S.A. €120.00 +20.0%")
+    end
+
     it "ranks over another period, with the stocks it can't measure last", :aggregate_failures do
       visit cac40_stocks_path
       click_link "5 years"
