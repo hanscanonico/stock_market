@@ -2,7 +2,7 @@ fr:
   arena:
     alerts:
       heading: "Recevez un e-mail le moment venu"
-      limits: "Aucune alerte ne couvre ces deux seuils : ils dépendent du prix d'achat."
+      limits: "Aucune alerte ne couvre ces seuils : ils dépendent du prix d'achat."
       body: "Nous vérifions chaque clôture et vous écrivons tôt le lendemain matin si la condition est remplie. Une alerte ne sait pas ce que la stratégie détient : elle peut arriver plus souvent que ses ordres."
       free:
         one: "Votre première alerte est gratuite."
