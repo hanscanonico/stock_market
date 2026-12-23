@@ -8,7 +8,6 @@ module Assets
     GUIDES_SHOWN = 4
     VOLUME_SHARE = 0.02
     DIVIDEND_CATEGORIES = %w[stock etf].freeze
-    NARROW_RANGE = 0.1
     OWN_AXES = { "interest_rate" => "rate_axis", "index" => "index_axis" }.freeze
     ELIDING_INITIAL = /\A[aeiouhàâäéèêëîïôöùûü]/i # French "de" → "d'" before a vowel or mute h
 
@@ -236,16 +235,13 @@ module Assets
     end
 
     def price_decimals
-      return 2..(fine_prices? ? ApplicationHelper::SUB_DOLLAR_PRECISION : 2) unless asset.category == "foreign_exchange"
-
-      digits = InstrumentPricesHelper::SMALL_UNIT_PRECISION.fetch(price_currency, InstrumentPricesHelper::PAIR_PRECISION)
-      digits..digits
-    end
-
-    # Under one unit, or where two decimals would write neighbouring marks of the axis alike.
-    def fine_prices?
-      closes = converted_asset_values.map(&:close)
-      closes.any? && (closes.last < 1 || closes.max - closes.min < NARROW_RANGE)
+      if asset.category == "foreign_exchange"
+        digits = InstrumentPricesHelper::SMALL_UNIT_PRECISION.fetch(price_currency, InstrumentPricesHelper::PAIR_PRECISION)
+        digits..digits
+      else
+        last_close = converted_asset_values.last&.close
+        2..(last_close && last_close < 1 ? ApplicationHelper::SUB_DOLLAR_PRECISION : 2)
+      end
     end
   end
 end

@@ -119,7 +119,7 @@ RSpec.describe Assets::ShowPage do
     end
 
     def money(currency, least = 2, most = least)
-      { style: "currency", currency: currency, minimumFractionDigits: least, maximumFractionDigits: most, trailingZeroDisplay: "stripIfInteger" }
+      { style: "currency", currency: currency, minimumFractionDigits: least, maximumFractionDigits: most }
     end
 
     it "are prices in the currency of the asset", :aggregate_failures do
@@ -127,10 +127,15 @@ RSpec.describe Assets::ShowPage do
       expect(written_as(create(:stock, symbol: "AAPL2", currency: "USD"), 0.12, 338.14)).to eq(["Price ($)", money("USD")])
     end
 
-    it "have four decimals under one unit, or while the price barely moves", :aggregate_failures do
+    it "have up to four decimals under one unit" do
       expect(written_as(create(:crypto, symbol: "DOGE-USD", currency: "USD"), 1.2, 0.0967)).to eq(["Price ($)", money("USD", 2, 4)])
-      expect(written_as(create(:etf, symbol: "SGOV", currency: "USD"), 100.3, 100.26)).to eq(["Price ($)", money("USD", 2, 4)])
-      expect(written_as(create(:etf, symbol: "SHY", currency: "USD"), 82.3, 82.4)).to eq(["Price ($)", money("USD")])
+    end
+
+    it "follow the currency the prices are converted into", :aggregate_failures do
+      seed_asset_values(create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD"), [Date.new(2026, 1, 5)]) { { close: 1.25 } }
+
+      expect(written_as(create(:stock, symbol: "NEAR", currency: "USD"), 1.2, display_currency: "EUR")).to eq(["Price (€)", money("EUR", 2, 4)])
+      expect(written_as(create(:index, symbol: "^NDX", currency: "USD"), 100.0, display_currency: "EUR")).to eq(["Price (€)", money("EUR")])
     end
 
     it "are ready for an asset without a price yet" do

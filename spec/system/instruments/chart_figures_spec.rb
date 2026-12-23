@@ -34,6 +34,31 @@ RSpec.describe "The figures of the charts", :js do
     eventually(include("tooltip" => "Apple Inc.: $1,338.14", "ticks" => include("$1,400"))) { figures(".chart-body canvas") }
   end
 
+  it "never give two marks of the axis the same label, however close they are", :aggregate_failures do
+    fund = create(:etf, symbol: "BIL", currency: "USD")
+    seed_asset_values(fund, dates) { |_date, day| { close: 91.57 + (day * 0.0005) } }
+    visit instrument_path(fund.symbol)
+
+    eventually(include("tooltip" => end_with(": $91.57"), "ticks" => include("$91.570", "$91.580"))) { figures(".chart-body canvas") }
+    expect(figures(".chart-body canvas")["ticks"].tally.values).to all(eq(1))
+  end
+
+  it "write the cents of an amount in full on a narrow axis" do
+    seed_asset_values(create(:stock, symbol: "NARROW", currency: "USD"), dates) { |_date, day| { close: 1.0 + (day * 0.05) } }
+    visit instrument_path("NARROW")
+
+    expect(page).to have_css(".chart-body canvas")
+    eventually(include("tooltip" => end_with(": $1.00"), "ticks" => include("$1.00", "$1.20", "$2.00"))) { figures(".chart-body canvas") }
+  end
+
+  it "keep one decimal on the axis of a rate" do
+    seed_asset_values(create(:interest_rate, symbol: "^TNX"), dates) { |_date, day| { close: 4.0 + (day * 0.05) } }
+    visit instrument_path("^TNX")
+
+    expect(page).to have_css(".chart-body canvas")
+    eventually(include("tooltip" => end_with(": 4%"), "ticks" => include("4.0%", "4.2%"))) { figures(".chart-body canvas") }
+  end
+
   it "are percentages in a comparison" do
     other = create(:stock, symbol: "MSFT", name: "Microsoft", currency: "USD")
     seed_asset_values(other, dates) { |_date, day| { close: 300.0 - day } }
