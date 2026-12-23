@@ -34,6 +34,7 @@ to a strategy is a stop-loss, and a rule can't express one: it depends on the pr
 - A new round starts with nothing resting, even for an asset the last one sold at a limit.
 - With a target and no stop-loss, a holding that never gains enough is never sold. The form says so.
 - A halted share, whose close only repeats, isn't sold at a limit. It leaves when it goes stale (ADR 0017).
-- The ready-made strategies are tested on each single asset with stop-losses of 5, 10 and 20%, once a week, for
-  the public page `/alpha-arena/stop-loss`. `Arena::StopLossStudyService` replays the test without one too:
-  prices are restated between two runs, and a stop-loss that never acts must show no change.
+- The ready-made strategies are tested on each single asset with stop-losses and trailing stops of 5, 10 and
+  20%, once a week, for the public page `/alpha-arena/stop-loss`. `Arena::StopLossStudyService` replays the test
+  without one too: prices are restated between two runs, and a limit that never acts must show no change. It
+  writes out each strategy's default exit as a sell rule, or a trailing stop would replace it.

@@ -5,9 +5,13 @@ require "rails_helper"
 RSpec.describe "Arena stop-loss tests" do
   def store(key, symbol, without:, with:, drop: -30)
     create(:arena_stop_loss_result, example_key: key, example_symbol: symbol, final_value: without, max_drawdown_pct: drop)
-    Arena::StopLossResult::LEVELS.zip(with) do |level, (value, level_drop)|
-      create(:arena_stop_loss_result, example_key: key, example_symbol: symbol, stop_loss: level, final_value: value,
-                                      max_drawdown_pct: level_drop || drop)
+    store_limits(:stop_loss, key, symbol, with, drop: drop)
+  end
+
+  def store_limits(kind, key, symbol, results, drop: -30)
+    Arena::StopLossResult::LEVELS.zip(results) do |level, (value, level_drop)|
+      create(:arena_stop_loss_result, example_key: key, example_symbol: symbol, final_value: value,
+                                      max_drawdown_pct: level_drop || drop, **{ kind => level })
     end
   end
 
@@ -52,6 +56,36 @@ RSpec.describe "Arena stop-loss tests" do
     Arena::StopLossResult.where(example_key: "breakout").update_all(data_through: Date.new(2026, 12, 1))
     get arena_stop_loss_path
     expect(response).to redirect_to(arena_examples_path)
+  end
+
+  context "with the same tests run with a trailing stop" do
+    before do
+      store_limits(:trailing_stop, "golden_cross", "SPY", [100_000, [50_000, -20], 200_000])
+      store_limits(:trailing_stop, "golden_cross", "AAPL", [90_000, 110_000, 100_000])
+    end
+
+    it "says nothing until most of them are stored" do
+      get arena_stop_loss_path
+
+      expect(response.body).not_to match(/Do trailing stops work better|trailing stop is tested|trailing stop in 31/)
+    end
+
+    it "counts what they did apart, and names the tests they changed the most", :aggregate_failures do
+      store_limits(:trailing_stop, "breakout", "SPY", [100_000, 100_000, 100_000])
+      get arena_stop_loss_path
+
+      expect(response.parsed_body.at_css(".arena-lead").text).to include("a 10% stop-loss left more money in 1")
+      section = response.parsed_body.at_css("#trailing-stop + .arena-notes")
+      expect(section.text.squish)
+        .to include("In 3 backtests, a 10% trailing stop left more money in 1, changed nothing in 1 and left less in 1. " \
+                    "The worst drop was smaller in 1. The costliest case was Golden cross on the S&P 500 (SPY): $50,000 at " \
+                    "the end, against $200,000 without the trailing stop. The best was Golden cross on Apple: $110,000, " \
+                    "against $100,000 without it.")
+      expect(section.css("a").pluck("href")).to eq(%w[spy aapl].map { |asset| "/alpha-arena/examples/golden-cross/#{asset}" })
+      expect(table_rows(2)).to eq([["5%", "0", "1", "2", "0", "0", "-30.00%"],
+                                   ["10%", "1", "1", "1", "1", "0", "-32.50%"],
+                                   ["20%", "0", "3", "0", "0", "0", "—"]])
+    end
   end
 
   it "leads to a form filled with a stop-loss" do

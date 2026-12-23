@@ -381,7 +381,8 @@ CREATE TABLE public.arena_stop_loss_results (
     data_through date NOT NULL,
     final_value numeric NOT NULL,
     max_drawdown_pct numeric NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL
+    created_at timestamp(6) without time zone NOT NULL,
+    trailing_stop integer
 );
 
 
@@ -2112,7 +2113,7 @@ CREATE UNIQUE INDEX index_arena_snapshots_on_arena_round_id_and_date ON public.a
 -- Name: index_arena_stop_loss_results_on_test; Type: INDEX; Schema: public; Owner: -
 --
 
-CREATE UNIQUE INDEX index_arena_stop_loss_results_on_test ON public.arena_stop_loss_results USING btree (example_key, example_symbol, stop_loss) NULLS NOT DISTINCT;
+CREATE UNIQUE INDEX index_arena_stop_loss_results_on_test ON public.arena_stop_loss_results USING btree (example_key, example_symbol, stop_loss, trailing_stop) NULLS NOT DISTINCT;
 
 
 --
@@ -2646,6 +2647,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261223110000'),
 ('20261223090000'),
 ('20261223080000'),
 ('20261223070000'),
