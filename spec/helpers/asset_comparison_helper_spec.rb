@@ -17,17 +17,21 @@ RSpec.describe AssetComparisonHelper do
     end
   end
 
-  describe "#formatted_percent_change" do
-    it "formats positive values with plus sign" do
-      expect(helper.formatted_percent_change(10.5)).to eq("+10.50")
+  describe "#comparison_card_change" do
+    it "signs a change and colours it by its sign, zero counting as a rise", :aggregate_failures do
+      expect(helper.comparison_card_change(10.5)).to eq('<span class="positive">+10.50%</span>')
+      expect(helper.comparison_card_change(-5.3)).to eq('<span class="negative">-5.30%</span>')
+      expect(helper.comparison_card_change(0)).to eq('<span class="positive">+0.00%</span>')
     end
 
-    it "formats negative values with minus sign" do
-      expect(helper.formatted_percent_change(-5.3)).to eq("-5.30")
+    it "treats a fall too small to show as zero", :aggregate_failures do
+      expect(helper.comparison_card_change(BigDecimal("-0.004"))).to eq('<span class="positive">+0.00%</span>')
+      expect(helper.comparison_card_change(BigDecimal("-0.006"))).to eq('<span class="negative">-0.01%</span>')
     end
 
-    it "formats zero with plus sign" do
-      expect(helper.formatted_percent_change(0)).to eq("+0.00")
+    it "rounds a half away from zero", :aggregate_failures do
+      expect(helper.comparison_card_change(BigDecimal("1.005"))).to include("+1.01%")
+      expect(helper.comparison_card_change(BigDecimal("-1.005"))).to include("-1.01%")
     end
   end
 

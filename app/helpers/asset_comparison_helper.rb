@@ -5,8 +5,10 @@ module AssetComparisonHelper
     value >= 0 ? "positive" : "negative"
   end
 
-  def formatted_percent_change(value)
-    format("%+.2f", value)
+  # Rounded first, so that a fall too small to show has neither a minus sign nor the colour of a fall.
+  def comparison_card_change(value)
+    change = value.round(2)
+    tag.span("#{format('%+.2f', change.zero? ? 0 : change)}%", class: comparison_value_class(change))
   end
 
   def formatted_price_difference(value, currency = "USD")
