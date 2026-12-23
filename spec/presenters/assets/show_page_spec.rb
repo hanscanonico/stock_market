@@ -111,6 +111,57 @@ RSpec.describe Assets::ShowPage do
     end
   end
 
+  describe "the figures of the chart" do
+    def written_as(asset, *closes, **)
+      seed_asset_values(asset, closes.each_index.map { |day| Date.new(2026, 1, 5) + day }) { |_, day| { close: closes[day] } }
+      page = described_class.build(window: Assets::ChartWindow.resolve(params: { symbol: asset.symbol, ** }))
+      page.chart_options[:scales][:y].then { |scale| [scale[:title][:text], scale[:ticks][:format]] }
+    end
+
+    def money(currency, least = 2, most = least)
+      { style: "currency", currency: currency, minimumFractionDigits: least, maximumFractionDigits: most, trailingZeroDisplay: "stripIfInteger" }
+    end
+
+    it "are prices in the currency of the asset", :aggregate_failures do
+      expect(written_as(create(:stock, symbol: "MC.PA", currency: "EUR"), 338.14, 340.0)).to eq(["Price (€)", money("EUR")])
+      expect(written_as(create(:stock, symbol: "AAPL2", currency: "USD"), 0.12, 338.14)).to eq(["Price ($)", money("USD")])
+    end
+
+    it "have four decimals under one unit, or while the price barely moves", :aggregate_failures do
+      expect(written_as(create(:crypto, symbol: "DOGE-USD", currency: "USD"), 1.2, 0.0967)).to eq(["Price ($)", money("USD", 2, 4)])
+      expect(written_as(create(:etf, symbol: "SGOV", currency: "USD"), 100.3, 100.26)).to eq(["Price ($)", money("USD", 2, 4)])
+      expect(written_as(create(:etf, symbol: "SHY", currency: "USD"), 82.3, 82.4)).to eq(["Price ($)", money("USD")])
+    end
+
+    it "are ready for an asset without a price yet" do
+      expect(written_as(create(:stock, symbol: "NEW", currency: "USD"))).to eq(["Price ($)", money("USD")])
+    end
+
+    it "keep the decimals a currency pair is quoted with", :aggregate_failures do
+      expect(written_as(create(:foreign_exchange, symbol: "EURUSD=X", currency: "USD"), 1.0707))
+        .to eq(["Price ($)", money("USD", 4)])
+      expect(written_as(create(:foreign_exchange, symbol: "USDJPY=X", currency: "JPY"), 161.69))
+        .to eq(["Price (¥)", money("JPY", 2)])
+    end
+
+    it "are points for an index and percentages for a rate", :aggregate_failures do
+      expect(written_as(create(:index, symbol: "^GSPC", currency: "USD"), 7318.07)).to eq(["Points", {}])
+      expect(written_as(create(:interest_rate, symbol: "^TNX", currency: "USD"), 5.01)).to eq(["Rate (%)", Charts::NumberFormat::PERCENT])
+    end
+
+    it "are changes in percent beside another asset, and prices where that one has none", :aggregate_failures do
+      other = create(:stock, symbol: "MSFT")
+      create(:stock_value, asset: other, date: Date.new(2026, 1, 5), close: 300.0)
+      asset = create(:stock, symbol: "NEW", currency: "USD")
+
+      expect(written_as(asset, 100.0, 104.0, compare_with: "MSFT")).to eq(["Performance (%)", Charts::NumberFormat::PERCENT])
+      other.asset_values.delete_all
+      expect(described_class.build(window: Assets::ChartWindow.resolve(params: { symbol: "NEW", compare_with: "MSFT" })).chart_options)
+        .to include(plugins: hash_including(title: hash_including(text: "NEW Price Chart")),
+                    scales: hash_including(y: hash_including(title: hash_including(text: "Price ($)"), ticks: { format: money("USD") })))
+    end
+  end
+
   describe "volume" do
     let(:index) { create(:index, symbol: "^IBEX") }
     let(:sessions) { (0...100).map { |n| Date.new(2026, 1, 1) + n } }

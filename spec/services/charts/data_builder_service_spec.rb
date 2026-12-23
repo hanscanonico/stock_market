@@ -77,6 +77,13 @@ RSpec.describe Charts::DataBuilderService do
         expect(result[:datasets].second[:label]).to eq("Microsoft Corp.")
       end
 
+      it "gives a fall that rounds to zero as a plain zero" do
+        falls = [100_000.0, 99_999.9].map.with_index { |close, day| build(:stock_value, asset: stock, date: Date.new(2026, 1, 5) + day, close: close) }
+        result = described_class.call(asset: stock, asset_values: falls, comparison_asset: comparison_stock, comparison_asset_values: falls)
+
+        expect(result[:datasets].first[:data].map(&:to_s)).to eq(%w[0.0 0.0])
+      end
+
       it "only includes dates where both stocks have values" do
         main_values = [
           create(:stock_value, asset: stock, date: 3.days.ago, close: 150.0),
@@ -100,9 +107,9 @@ RSpec.describe Charts::DataBuilderService do
                                        1.day.ago.to_date.strftime("%Y-%m-%d")])
         # Normalized: first common date = 0%, second = % change from first
         expect(result[:datasets].first[:data].first).to be_within(0.001).of(0.0)
-        expect(result[:datasets].first[:data].second).to be_within(0.001).of(((152.0 / 151.0) - 1) * 100)
+        expect(result[:datasets].first[:data].second).to eq(0.66)
         expect(result[:datasets].second[:data].first).to be_within(0.001).of(0.0)
-        expect(result[:datasets].second[:data].second).to be_within(0.001).of(((302.0 / 301.0) - 1) * 100)
+        expect(result[:datasets].second[:data].second).to eq(0.33)
       end
 
       it "normalizes both datasets to 0% on the first common date" do

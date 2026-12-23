@@ -4,130 +4,33 @@ require "rails_helper"
 
 RSpec.describe Charts::OptionsBuilderService do
   describe ".call" do
-    context "when type is :stock_price" do
-      it "builds chart options with stock price defaults" do
-        result = described_class.call(type: :stock_price)
+    def build(**) = described_class.call(title: "AAPL", y_axis_label: "Price ($)", number_format: { style: "unit" }, **)
 
-        expect(result).to be_a(Hash)
-        expect(result[:responsive]).to be true
-        expect(result[:maintainAspectRatio]).to be false
-        expect(result[:interaction]).to eq(intersect: false, mode: "index")
-        expect(result[:scales][:y][:title][:text]).to eq("Price ($)")
-        expect(result[:scales][:y][:beginAtZero]).to be false
-        expect(result[:plugins][:zoom]).to be_present
-      end
-
-      it "draws the chart without an opening animation" do
-        expect(described_class.call(type: :stock_price)[:animation]).to be(false)
-      end
-
-      context "with a title" do
-        it "uses custom title" do
-          result = described_class.call(type: :stock_price, title: "Custom Title")
-
-          expect(result[:plugins][:title][:text]).to eq("Custom Title")
-        end
-      end
-
-      context "with a y_axis_label" do
-        it "uses custom y_axis_label" do
-          result = described_class.call(type: :stock_price, y_axis_label: "Custom Label")
-
-          expect(result[:scales][:y][:title][:text]).to eq("Custom Label")
-        end
-      end
-
-      context "when enable_zoom is false" do
-        it "disables zoom" do
-          result = described_class.call(type: :stock_price, enable_zoom: false)
-
-          expect(result[:plugins][:zoom]).to be_nil
-        end
-      end
+    it "fills its container, without an opening animation", :aggregate_failures do
+      expect(build).to include(responsive: true, maintainAspectRatio: false, animation: false,
+                               interaction: { intersect: false, mode: "index" })
+      expect(build[:plugins]).to include(legend: { display: true, position: "top" }, tooltip: { mode: "index", intersect: false })
     end
 
-    context "when type is :investment_simulation" do
-      it "builds chart options with investment simulation defaults" do
-        result = described_class.call(type: :investment_simulation)
-
-        expect(result).to be_a(Hash)
-        expect(result[:responsive]).to be true
-        expect(result[:maintainAspectRatio]).to be false
-        expect(result[:scales][:y][:title][:text]).to eq("Amount ($)")
-        expect(result[:scales][:y][:beginAtZero]).to be false
-        expect(result[:plugins][:title][:text]).to eq("Investment Growth Over Time")
-      end
-
-      context "with a title" do
-        it "uses custom title" do
-          result = described_class.call(type: :investment_simulation, title: "Custom Investment Title")
-
-          expect(result[:plugins][:title][:text]).to eq("Custom Investment Title")
-        end
-      end
-
-      it "enables zoom by default" do
-        result = described_class.call(type: :investment_simulation)
-
-        expect(result[:plugins][:zoom]).to be_present
-      end
-
-      context "when explicitly requested" do
-        it "enables zoom" do
-          result = described_class.call(type: :investment_simulation, enable_zoom: true)
-
-          expect(result[:plugins][:zoom]).to be_present
-        end
-      end
+    it "names the chart and its axes", :aggregate_failures do
+      expect(build[:plugins][:title][:text]).to eq("AAPL")
+      expect(build[:scales].transform_values { |scale| scale[:title][:text] }).to eq(x: "Date", y: "Price ($)")
     end
 
-    context "with zoom enabled" do
-      it "includes zoom plugin options" do
-        result = described_class.call(type: :stock_price, enable_zoom: true)
-
-        zoom_options = result[:plugins][:zoom]
-        expect(zoom_options[:zoom][:wheel][:enabled]).to be true
-        expect(zoom_options[:zoom][:wheel][:speed]).to eq(0.1)
-        expect(zoom_options[:zoom][:pinch][:enabled]).to be true
-        expect(zoom_options[:zoom][:mode]).to eq("x")
-        expect(zoom_options[:pan][:enabled]).to be true
-        expect(zoom_options[:pan][:mode]).to eq("x")
-        expect(zoom_options[:limits][:x]).to eq(min: "original", max: "original")
-      end
+    it "writes the figures of the vertical axis in the format given" do
+      expect(build[:scales][:y][:ticks]).to eq(format: { style: "unit" })
     end
 
-    context "with scales configuration" do
-      it "includes x-axis scale options" do
-        result = described_class.call(type: :stock_price)
-
-        expect(result[:scales][:x][:display]).to be true
-        expect(result[:scales][:x][:title][:display]).to be true
-        expect(result[:scales][:x][:title][:text]).to eq("Date")
-      end
-
-      it "respects begin_at_zero parameter" do
-        result_zero = described_class.call(type: :stock_price, begin_at_zero: true)
-        result_no_zero = described_class.call(type: :stock_price, begin_at_zero: false)
-
-        expect(result_zero[:scales][:y][:beginAtZero]).to be true
-        expect(result_no_zero[:scales][:y][:beginAtZero]).to be false
-      end
+    it "starts at zero only on request" do
+      expect([build, build(begin_at_zero: true)].map { |options| options[:scales][:y][:beginAtZero] }).to eq([false, true])
     end
 
-    context "with plugins configuration" do
-      it "includes legend options" do
-        result = described_class.call(type: :stock_price)
+    it "zooms and pans along the dates, unless told not to", :aggregate_failures do
+      zoom = build[:plugins][:zoom]
 
-        expect(result[:plugins][:legend][:display]).to be true
-        expect(result[:plugins][:legend][:position]).to eq("top")
-      end
-
-      it "includes tooltip options" do
-        result = described_class.call(type: :stock_price)
-
-        expect(result[:plugins][:tooltip][:mode]).to eq("index")
-        expect(result[:plugins][:tooltip][:intersect]).to be false
-      end
+      expect(zoom[:zoom]).to include(wheel: { enabled: true, speed: 0.1 }, pinch: { enabled: true }, mode: "x")
+      expect(zoom).to include(pan: { enabled: true, mode: "x", threshold: 5 }, limits: { x: { min: "original", max: "original" } })
+      expect(build(enable_zoom: false)[:plugins]).not_to have_key(:zoom)
     end
   end
 

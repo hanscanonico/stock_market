@@ -6,5 +6,8 @@ export async function loadChartJs() {
   } catch {
     return false
   }
-  return typeof window.Chart !== "undefined"
+  if (typeof window.Chart === "undefined") return false
+
+  window.Chart.defaults.locale = "en-US" // pages write their figures so in both languages
+  return true
 }

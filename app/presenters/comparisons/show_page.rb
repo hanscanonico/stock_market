@@ -29,7 +29,8 @@ module Comparisons
 
     def chart_options
       options = Charts::OptionsBuilderService.call(title: I18n.t("compare.chart.title", **heading_values),
-                                                   y_axis_label: I18n.t("compare.chart.axis"))
+                                                   y_axis_label: I18n.t("compare.chart.axis"),
+                                                   number_format: Charts::NumberFormat::PERCENT)
       options.merge(elements: { point: { radius: 0 } })
     end
 

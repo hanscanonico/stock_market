@@ -23,6 +23,10 @@ RSpec.describe Comparisons::ShowPage do
       expect(page("AMD", "NVDA").assets).to eq([nvda, amd])
     end
 
+    it "draws percentages" do
+      expect(page("NVDA", "AMD").chart_options.dig(:scales, :y, :ticks, :format)).to eq(style: "unit", unit: "percent")
+    end
+
     it "refuses the same symbol twice, an unknown one, and anything but a US stock or ETF", :aggregate_failures do
       [create(:stock, symbol: "AIR.PA", currency: "EUR"), create(:stock, symbol: "EURO", currency: "EUR"), create(:etf, symbol: "CSPX.L", currency: "USD"),
        create(:crypto, symbol: "BTC-USD"), create(:index, symbol: "^GSPC")]

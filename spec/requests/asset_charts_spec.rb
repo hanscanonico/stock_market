@@ -56,8 +56,7 @@ RSpec.describe "Instrument chart data" do
 
       expect(built).to eq(0)
       expect(chart_json[:labels]).to eq(dates.last(2).map(&:iso8601))
-      expect(chart_json[:datasets].map { |d| d[:data].last.to_f })
-        .to match([be_within(1e-9).of(100.0 / 151), be_within(1e-9).of(100.0 / 301)])
+      expect(chart_json[:datasets].map { |d| d[:data].last }).to eq(%w[0.66 0.33])
     end
 
     context "with a comparison in the assets' own currencies" do

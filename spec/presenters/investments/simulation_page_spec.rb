@@ -98,6 +98,12 @@ RSpec.describe Investments::SimulationPage do
       expect(axis_of(american, create(:stock, symbol: "NEW", currency: "EUR"))).to eq("Amount ($)")
     end
 
+    it "comes with every figure, unless there are two", :aggregate_failures do
+      formats = [options_for(french), options_for(french, american)].map { |options| options.dig(:scales, :y, :ticks, :format) }
+
+      expect(formats).to match([include(style: "currency", currency: "EUR"), {}])
+    end
+
     it "stands under a title in the language of the page, naming the assets drawn", :aggregate_failures do
       expect(title_of(french, american)).to eq("Investment Growth Over Time - Louis Vuitton vs Apple")
       expect(title_of(american, create(:stock, symbol: "NEW"))).to eq("Investment Growth Over Time")

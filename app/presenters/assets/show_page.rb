@@ -8,6 +8,7 @@ module Assets
     GUIDES_SHOWN = 4
     VOLUME_SHARE = 0.02
     DIVIDEND_CATEGORIES = %w[stock etf].freeze
+    NARROW_RANGE = 0.1
     OWN_AXES = { "interest_rate" => "rate_axis", "index" => "index_axis" }.freeze
     ELIDING_INITIAL = /\A[aeiouhàâäéèêëîïôöùûü]/i # French "de" → "d'" before a vowel or mute h
 
@@ -56,7 +57,7 @@ module Assets
 
     def chart_options
       @chart_options ||= Charts::OptionsBuilderService.call(
-        type: :stock_price, title: chart_title, y_axis_label: y_axis_label, begin_at_zero: false, enable_zoom: true
+        title: chart_title, y_axis_label: y_axis_label, number_format: number_format
       )
     end
 
@@ -211,17 +212,40 @@ module Assets
 
     def chart_title
       title = I18n.t("instrument_prices.chart.#{asset.rate? ? 'rate_title' : 'title'}", symbol: asset.symbol)
-      comparison_asset ? "#{title} vs #{comparison_asset.symbol}" : title
+      compared? ? "#{title} vs #{comparison_asset.symbol}" : title
     end
 
+    # Without a price of the other asset in the period, the chart draws this one alone.
+    def compared? = comparison_asset && comparison_asset_values.present?
+
     # Converted into another currency, an index is an amount of money again.
-    def own_axis = (OWN_AXES[asset.category] if display_currency == asset.currency)
+    def own_axis = (OWN_AXES[asset.category] if price_currency == asset.currency)
 
     def y_axis_label
-      return I18n.t("instrument_prices.chart.#{comparing_rates? ? 'rate_axis' : 'comparison_axis'}") if comparison_asset
+      return I18n.t("instrument_prices.chart.#{comparing_rates? ? 'rate_axis' : 'comparison_axis'}") if compared?
 
-      unit = ApplicationHelper::CURRENCY_UNITS.fetch(display_currency, display_currency)
+      unit = ApplicationHelper::CURRENCY_UNITS.fetch(price_currency, price_currency)
       I18n.t("instrument_prices.chart.#{own_axis || 'price_axis'}", unit: unit)
+    end
+
+    def number_format
+      return Charts::NumberFormat::PERCENT if compared? || asset.rate?
+      return Charts::NumberFormat::PLAIN if own_axis
+
+      Charts::NumberFormat.money(price_currency || "USD", decimals: price_decimals)
+    end
+
+    def price_decimals
+      return 2..(fine_prices? ? ApplicationHelper::SUB_DOLLAR_PRECISION : 2) unless asset.category == "foreign_exchange"
+
+      digits = InstrumentPricesHelper::SMALL_UNIT_PRECISION.fetch(price_currency, InstrumentPricesHelper::PAIR_PRECISION)
+      digits..digits
+    end
+
+    # Under one unit, or where two decimals would write neighbouring marks of the axis alike.
+    def fine_prices?
+      closes = converted_asset_values.map(&:close)
+      closes.any? && (closes.last < 1 || closes.max - closes.min < NARROW_RANGE)
     end
   end
 end
