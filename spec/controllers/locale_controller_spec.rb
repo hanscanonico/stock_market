@@ -16,9 +16,9 @@ RSpec.describe LocaleController do
 
       before { sign_in user }
 
-      it "sets locale in session for valid locale" do
+      it "remembers the language on the account" do
         post :update, params: { locale: :fr }
-        expect(session[:locale]).to eq(:fr)
+        expect(user.reload.locale).to eq("fr")
       end
 
       it "redirects back" do
@@ -27,9 +27,9 @@ RSpec.describe LocaleController do
         expect(response).to redirect_to(edit_user_registration_path)
       end
 
-      it "does not set session for invalid locale" do
+      it "ignores a language the site doesn't have" do
         post :update, params: { locale: :de }
-        expect(session[:locale]).to be_nil
+        expect(user.reload.locale).to be_nil
       end
     end
   end

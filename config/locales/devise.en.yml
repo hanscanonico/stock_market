@@ -18,15 +18,25 @@ en:
       unconfirmed: "You have to confirm your email address before continuing."
     mailer:
       confirmation_instructions:
-        subject: "Confirmation instructions"
+        subject: "Confirm your email address"
+        intro: "Confirm that %{email} is your address to use it on VantageLedger."
+        action: "Confirm my email address"
+        not_you: "If you didn't ask for this, ignore this email."
       reset_password_instructions:
-        subject: "Reset password instructions"
+        subject: "Choose a new password"
+        intro: "Someone asked for a link to choose a new password for %{email} on VantageLedger."
+        action: "Choose a new password"
+        lifetime:
+          one: "The link works for %{count} hour."
+          other: "The link works for %{count} hours."
+        not_you: "If you didn't ask for this, ignore this email: nothing changes until the link is used."
       unlock_instructions:
-        subject: "Unlock instructions"
-      email_changed:
-        subject: "Email Changed"
-      password_change:
-        subject: "Password Changed"
+        subject: "Unlock your account"
+        intro: "The VantageLedger account of %{email} has been locked after too many failed sign-in attempts."
+        action: "Unlock my account"
+        by_itself:
+          one: "Without the link, it unlocks by itself after %{count} hour."
+          other: "Without the link, it unlocks by itself after %{count} hours."
     omniauth_callbacks:
       failure: "Could not authenticate you from %{kind} because \"%{reason}\"."
       success: "Successfully authenticated from %{kind} account."

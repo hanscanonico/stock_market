@@ -14,6 +14,7 @@ class ApplicationController < ActionController::Base
   before_action :redirect_www
   before_action :set_sentry_user
   around_action :switch_locale
+  before_action :remember_language
 
   def default_url_options
     LocalizedPath.url_options
@@ -74,8 +75,14 @@ class ApplicationController < ActionController::Base
   def request_locale
     return request.path_parameters[:locale]&.to_sym || I18n.default_locale if LocalizedPath.route?(request)
 
-    locale = (session[:locale]&.to_sym if user_signed_in?) || locale_from_browser
-    I18n.available_locales.include?(locale) ? locale : I18n.default_locale
+    current_user&.locale || locale_from_browser || I18n.default_locale
+  end
+
+  # Accounts opened before users.locale, or with Google. On a public page, the address chose the language.
+  def remember_language
+    return if LocalizedPath.route?(request) || current_user.nil? || current_user.locale
+
+    current_user.update!(locale: locale_from_browser)
   end
 
   # "de-FR, en;q=0.9" asks for German, then English: the FR is a country.

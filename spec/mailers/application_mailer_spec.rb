@@ -1,0 +1,60 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe ApplicationMailer do
+  let(:asset) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
+
+  def emails_to(user)
+    alert = create(:indicator_alert, user:, asset:)
+    screener = create(:saved_screener, :notifying, user:)
+    [IndicatorAlertMailer.triggered(user, [{ alert:, value: 72.4 }]),
+     SavedScreenerMailer.new_matches(user, [{ screener:, matches: [{ asset:, value: 27.4 }] }]),
+     Devise.mailer.confirmation_instructions(user, "token"),
+     Devise.mailer.reset_password_instructions(user, "token"),
+     Devise.mailer.unlock_instructions(user, "token")]
+  end
+
+  def subjects_for(locale)
+    emails_to(create(:user, :pro, locale:)).map(&:subject)
+  end
+
+  it "writes every email in the language of the account, whatever language the sender runs in", :aggregate_failures do
+    english = I18n.with_locale(:fr) { subjects_for("en") }
+    french = subjects_for("fr")
+
+    expect(english.last(3)).to eq(["Confirm your email address", "Choose a new password", "Unlock your account"])
+    expect(french.last(3))
+      .to eq(["Confirmez votre adresse e-mail", "Choisissez un nouveau mot de passe", "Débloquez votre compte"])
+    expect(french & english).to be_empty
+  end
+
+  it "links to the pages in that language and says which one it is", :aggregate_failures do
+    html = emails_to(create(:user, :pro, locale: "fr")).second.html_part.decoded
+
+    expect(html).to include('<html lang="fr">', "/fr/instruments/AAPL")
+  end
+
+  it "lets an email take options by name" do
+    mailer = Class.new(described_class) do
+      def self.name = "ProbeMailer"
+      def greet(user, word:) = mail(to: user.email, subject: "#{word} #{I18n.locale}", body: "")
+    end
+
+    expect(mailer.greet(create(:user, locale: "fr"), word: "Salut").subject).to eq("Salut fr")
+  end
+
+  it "uses the language of the page for an account that has none yet" do
+    expect(I18n.with_locale(:fr) { subjects_for(nil) }).to eq(subjects_for("fr"))
+  end
+
+  { "en" => ["Someone asked for a link", "works for 6 hours"],
+    "fr" => ["Quelqu'un a demandé un lien", "est valable 6 heures"] }.each do |locale, texts|
+    it "says how long a password link works (#{locale})" do
+      email = Devise.mailer.reset_password_instructions(create(:user, locale:), "token")
+
+      expect(CGI.unescapeHTML(email.body.decoded.dup.force_encoding("UTF-8")))
+        .to include(*texts, "/users/password/edit?reset_password_token=token")
+    end
+  end
+end
