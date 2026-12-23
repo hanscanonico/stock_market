@@ -56,22 +56,8 @@
 
     <h1 class="asset-name"><%= @show.asset.processed_name %></h1>
 
-    <% if @show.asset.current_price %>
-      <div class="asset-price"><%= instrument_price(@show.asset, @show.asset.current_price) %></div>
-      <% if @show.price_date %>
-        <p class="asset-price-meta"><%= t("assets.show.price_meta", date: l(@show.price_date, format: :session)) %></p>
-      <% end %>
-    <% end %>
-
-    <% if @show.asset_daily_change %>
-      <div class="asset-delta <%= @show.delta_css_class %>">
-        <span class="asset-delta-pill">
-          <%= @show.delta_arrow %> <%= signed_change(@show.asset_daily_change, points: @show.asset.rate?) %>
-        </span>
-        <% if @show.delta_date %>
-          <span class="asset-delta-meta"><%= t("assets.show.delta_meta_session", date: l(@show.delta_date, format: :session)) %></span>
-        <% end %>
-      </div>
+    <%= tag.div(**live_quote_attributes(@show.asset)) do %>
+      <%= render "live_quotes/price", live: @show.live_price %>
     <% end %>
 
     <% if @show.year_range %>

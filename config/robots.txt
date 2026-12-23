@@ -18,6 +18,8 @@ Disallow: /instruments/*/indicators
 Disallow: /fr/instruments/*/indicators
 Disallow: /instruments/*/chart
 Disallow: /fr/instruments/*/chart
+Disallow: /instruments/*/live-quote
+Disallow: /fr/instruments/*/live-quote
 Disallow: /instruments/asset_options
 Disallow: /fr/instruments/asset_options
 Disallow: /investment_simulations/asset_options

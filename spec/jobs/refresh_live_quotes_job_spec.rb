@@ -1,0 +1,64 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe RefreshLiveQuotesJob do
+  include ActiveJob::TestHelper
+  include ActiveSupport::Testing::TimeHelpers
+
+  include_context "with live quotes"
+
+  let(:source) { PriceSources::YahooQuotesService }
+
+  before { allow(source).to receive(:call) { |symbols:| symbols.map { |symbol| live_quote(symbol) } } }
+
+  def shown(*symbols) = LiveQuotes::Board.read(symbols).keys
+
+  it "stores the quotes" do
+    described_class.perform_now(%w[AAPL MSFT])
+
+    expect(shown("AAPL", "MSFT")).to eq(%w[AAPL MSFT])
+  end
+
+  it "asks for twenty symbols at a time" do
+    described_class.perform_now(("A".."Z").to_a)
+
+    expect(source).to have_received(:call).twice
+  end
+
+  it "skips a request that waited so long that nobody needs it" do
+    described_class.perform_later(%w[AAPL])
+    travel(31.seconds) { perform_enqueued_jobs }
+
+    expect(source).not_to have_received(:call)
+  end
+
+  it "skips the request during an import" do
+    create(:asset_sync_run, status: "running")
+    described_class.perform_now(%w[AAPL])
+
+    expect(source).not_to have_received(:call)
+  end
+
+  it "stops at the limit of requests" do
+    freeze_time do
+      LiveQuotes::Board::REQUESTS_PER_MINUTE.times { LiveQuotes::Board.request_allowed? }
+      described_class.perform_now(%w[AAPL])
+    end
+
+    expect(source).not_to have_received(:call)
+  end
+
+  {
+    "a minute after a failure" => [PriceSources::FetchError, 1.minute],
+    "a quarter of an hour once refused" => [PriceSources::YahooQuotesService::RateLimitedError, 15.minutes]
+  }.each do |pause, (error, duration)|
+    it "stops for #{pause}", :aggregate_failures do
+      allow(source).to receive(:call).and_raise(error, "no")
+      described_class.perform_now(%w[AAPL])
+
+      travel(duration - 1.second) { expect(LiveQuotes::Board).to be_paused }
+      travel(duration + 1.second) { expect(LiveQuotes::Board).not_to be_paused }
+    end
+  end
+end

@@ -23,6 +23,14 @@ RSpec.describe "robots.txt" do
     end
   end
 
+  # A crawler that runs the page's script would use up the requests kept for visitors.
+  it "keeps crawlers off the live prices, in both languages" do
+    get "/robots.txt"
+
+    expect(response.body.scan(/^Disallow: (.+)$/).flatten)
+      .to include(live_quote_instrument_path("*"), live_quote_instrument_path("*", locale: :fr))
+  end
+
   it "has no copy under public/, which would answer first" do
     expect(Rails.public_path.join("robots.txt")).not_to exist
   end

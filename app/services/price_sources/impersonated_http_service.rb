@@ -19,21 +19,21 @@ module PriceSources
       EthonImpersonate::Curl.version
     end
 
-    def get(url, params:)
+    def get(url, params:, timeout: TIMEOUT)
       raise RefusedError, "no live request under RAILS_ENV=test: #{url}" if Rails.env.test?
 
       require "ethon_impersonate"
-      perform(url, params)
+      perform(url, params, timeout)
     end
 
     private
 
-    def perform(url, params)
+    def perform(url, params, timeout)
       easy = EthonImpersonate::Easy.new
       raise FetchError, "#{url}: libcurl-impersonate refused #{BROWSER}" unless easy.impersonate(BROWSER).zero?
 
-      easy.http_request(url, :get, params: params, accept_encoding: ACCEPT_ENCODING, timeout: TIMEOUT,
-                                   connecttimeout: CONNECT_TIMEOUT)
+      easy.http_request(url, :get, params: params, accept_encoding: ACCEPT_ENCODING, timeout: timeout,
+                                   connecttimeout: [CONNECT_TIMEOUT, timeout].min)
       code = easy.perform
       raise FetchError, "#{url}: #{EthonImpersonate::Curl.easy_strerror(code)}" unless code == :ok
 

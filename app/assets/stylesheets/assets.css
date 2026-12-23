@@ -352,6 +352,25 @@ button.category-pill {
   color: var(--ink-faint);
 }
 
+.live-quote-status::before {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
+  margin-right: var(--space-1);
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+
+.live-quote-status.is-live {
+  font-weight: var(--font-weight-semibold);
+  color: var(--positive);
+}
+
+.live-quote-status.is-live::before {
+  background: var(--positive);
+}
+
 .asset-table-price-date {
   display: block;
   font-family: var(--font-sans);

@@ -1,0 +1,50 @@
+# 0026 — Live quotes are for display, and fetched only for a page somebody looks at
+
+- Status: Accepted
+- Date: 2026-12-23
+
+## Context
+
+Every price on the site was a daily close, up to a day old while markets are open. The owner asked for
+prices close to real time.
+
+The price source (ADR 0010) also gives current prices. Measured on 2026-12-23 with New York open, through
+the app's own client: US shares, ETFs and indexes were 1 to 5 seconds old, coins 7, currencies under a
+minute, gold 10 minutes, the VIX and US rates 15. One request takes up to 20 symbols and answers in under
+half a second.
+
+That source also feeds the nightly import, which the Arena, the alerts and every statistic depend on. Too
+many requests could get the server refused.
+
+## Decision
+
+- **Display only.** A `LiveQuotes::Quote` lives in `Rails.cache` and is never stored as a bar. The Arena,
+  the alerts, the screeners and the statistics still work on daily closes.
+- **The page asks, the cache answers, a job fetches.** An open page asks our server every 15 seconds. The
+  controller renders the last quote from the cache, and asks `RefreshLiveQuotesJob` for one when it is over
+  10 seconds old. The native HTTP library stays out of the web process (ADR 0010). With nobody looking,
+  nothing is fetched. A hidden tab doesn't ask.
+- **The import comes first.** Live requests stop while a bulk sync runs, for one minute after a failure and
+  for 15 minutes once the source refuses us. There are never more than 30 a minute.
+- **A lane of its own, `quotes`, first in the bulk pool.** A quote is worth nothing after a few seconds, so
+  it can't wait behind an import, and a job over 30 seconds old does nothing. At its limit it holds a bulk
+  thread for a few seconds a minute.
+- **The page says how old a price is.** It shows the time of the price, in the city of its exchange, and
+  "Live" only for one under 2 minutes old. Others are "Delayed", or "Market closed". The last daily close
+  stays below, since the figures under it use it. Once the nightly sync has stored the session, the daily
+  close takes over again.
+- **A price never goes back in time.** The source answers from several caches, each up to 5 minutes old, so
+  a later answer can hold an older price. The newest one is kept, and is forgotten half an hour after the
+  last request for it.
+- **A switch**, the Flipper feature `live_quotes`, takes it off every page without a deploy (ADR 0011).
+
+## Consequences
+
+- The words "live" and "real time" stay banned from every other text of the site
+  (`spec/requests/data_freshness_claims_spec.rb`).
+- A price can differ from the daily close stored later, which the source may still correct (ADR 0009).
+- The source's terms bar commercial use (ADR 0010). Showing its current prices is more exposed to that than
+  showing daily closes. A licensed source would replace `PriceSources::YahooQuotesService` alone.
+- In development, jobs run inside the web server. There, a job started by a French page can change the
+  language of a page being rendered at the same time: Action View wraps the `I18n` configuration, and the
+  job's thread inherits that wrapper. Production runs jobs in processes of their own.
