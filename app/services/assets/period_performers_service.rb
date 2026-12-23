@@ -1,29 +1,34 @@
 # frozen_string_literal: true
 
 module Assets
-  # The US stocks we follow that rose and fell the most over a finished year, and what each has done since.
-  class YearPerformersService
+  # The US stocks we follow that rose and fell the most over a finished month or year, and what each has done since.
+  class PeriodPerformersService
     include Callable
     include CachedUntilStockSync
 
-    # Companies bought or delisted before we listed our stocks are missing, so an older year would flatter.
-    FIRST_YEAR = 2025
+    # Companies bought or delisted before we listed our stocks are missing, so an older period would flatter.
+    FIRST_MONTH = Date.new(2025, 1, 1)
     BENCHMARK = "^SP500TR"
-    # The last session of a year is at most this many days before January 1.
+    # The last session of a period is at most this many days before the next one.
     HOLIDAY_DAYS = 7
 
     Performer = Data.define(:symbol, :name, :change_percent, :change_since)
     Result = Data.define(:first_date, :last_date, :session_date, :compared, :risen, :median, :benchmark, :best, :worst)
 
-    def self.years = (FIRST_YEAR..UsSession.new.last_finished_year.to_i).to_a
+    def self.years = (FIRST_MONTH.year..UsSession.new.last_finished_year.to_i).to_a
 
-    def initialize(year:, limit: 20)
-      @year = year
+    def self.months
+      last_month = UsSession.new.last_finished_month
+      last_month ? (FIRST_MONTH..last_month).select { |date| date.day == 1 } : []
+    end
+
+    def initialize(dates:, limit: 20)
+      @dates = dates
       @limit = limit
     end
 
     def call
-      cache_until_stock_sync("year_performers", @year, @limit) do
+      cache_until_stock_sync("period_performers", @dates.begin, @dates.end, @limit) do
         result if first_date && last_date
       end
     end
@@ -44,8 +49,8 @@ module Assets
       @session ||= UsSession.new
     end
 
-    def first_date = @first_date ||= last_session_before(Date.new(@year, 1, 1))
-    def last_date = @last_date ||= last_session_before(Date.new(@year + 1, 1, 1))
+    def first_date = @first_date ||= last_session_before(@dates.begin)
+    def last_date = @last_date ||= last_session_before(@dates.end + 1)
 
     def last_session_before(date)
       Value.where(asset_id: session.us_stocks.select(:id), date: (date - HOLIDAY_DAYS)...date).maximum(:date)
@@ -59,12 +64,19 @@ module Assets
       @compared_stocks ||= begin
         first_closes = closes_on(first_date)
         last_closes = closes_on(last_date)
-        session.us_stocks.filter_map do |stock|
+        session.us_stocks.where(id: ids_without_gap).filter_map do |stock|
           first = first_closes[stock.id]
           last = last_closes[stock.id]
           [stock, first, last] if first&.positive? && last && last >= UsSession::MIN_PRICE
         end
       end
+    end
+
+    # A gap can hide a merger or a split that only the closes after it are adjusted for.
+    def ids_without_gap
+      bars = Value.where(asset_id: session.us_stocks.select(:id), date: first_date..last_date).group(:asset_id).count
+      usual = bars.values.tally.max_by { |count, stocks| [stocks, count] }&.first
+      bars.select { |_id, count| count >= usual }.keys
     end
 
     def performer(stock, first, last)

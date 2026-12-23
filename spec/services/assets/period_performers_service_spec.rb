@@ -2,11 +2,11 @@
 
 require "rails_helper"
 
-RSpec.describe Assets::YearPerformersService do
+RSpec.describe Assets::PeriodPerformersService do
   let(:first_day) { Date.new(2024, 12, 31) }
   let(:last_day) { Date.new(2025, 12, 31) }
   let(:session) { Date.new(2026, 12, 21) }
-  let(:result) { described_class.call(year: 2025) }
+  let(:result) { described_class.call(dates: Date.new(2025).all_year) }
 
   def stock_with(symbol, first: 100.0, last: 100.0, now: 100.0, **attributes)
     closes = { first_day => first, last_day => last, session => now }.compact
@@ -33,7 +33,7 @@ RSpec.describe Assets::YearPerformersService do
 
     expect(result.best.map(&:symbol)).to eq(%w[TOP UPA UPB])
     expect(result.worst.map(&:symbol)).to eq(%w[END LOWA LOWB])
-    expect(described_class.call(year: 2025, limit: 1).best.map(&:symbol)).to eq(%w[TOP])
+    expect(described_class.call(dates: Date.new(2025).all_year, limit: 1).best.map(&:symbol)).to eq(%w[TOP])
   end
 
   it "counts the stocks that rose and takes the middle return", :aggregate_failures do
@@ -59,6 +59,25 @@ RSpec.describe Assets::YearPerformersService do
     expect(result).to have_attributes(compared: 1, best: [have_attributes(symbol: "USD")])
   end
 
+  it "leaves out a stock without a price for one of the sessions" do
+    whole = stock_with("WHOLE", last: 110.0)
+    other = stock_with("OTHER", last: 120.0)
+    stock_with("MERGED", last: 36.0)
+    [whole, other].each { |stock| seed_asset_values(stock, [Date.new(2025, 7, 15)]) { { close: 105.0 } } }
+
+    expect(result).to have_attributes(compared: 2, worst: be_empty)
+  end
+
+  it "measures a month from the last close of the month before to its own" do
+    closes = { Date.new(2026, 10, 29) => 10.0, Date.new(2026, 10, 30) => 50.0, Date.new(2026, 11, 2) => 80.0,
+               Date.new(2026, 11, 30) => 75.0, Date.new(2026, 12, 1) => 90.0 }
+    seed_asset_values(create(:stock, symbol: "AAA"), closes.keys) { |date, _i| { close: closes[date] } }
+
+    expect(described_class.call(dates: Date.new(2026, 11).all_month))
+      .to have_attributes(first_date: Date.new(2026, 10, 30), last_date: Date.new(2026, 11, 30), session_date: Date.new(2026, 12, 1),
+                          best: [have_attributes(symbol: "AAA", change_percent: 50, change_since: 20)])
+  end
+
   it "says nothing of the time since for a stock that no longer trades" do
     3.times { |i| stock_with("S#{i}", last: 101.0) }
     stock_with("SOLD", last: 200.0, now: nil)
@@ -80,7 +99,7 @@ RSpec.describe Assets::YearPerformersService do
     expect(result.benchmark).to be_nil
 
     seed_asset_values(create(:index, symbol: "^SP500TR"), [first_day, last_day]) { |_date, i| { close: [200.0, 235.8][i] } }
-    expect(described_class.call(year: 2025).benchmark.to_f).to eq(17.9)
+    expect(described_class.call(dates: Date.new(2025).all_year).benchmark.to_f).to eq(17.9)
   end
 
   context "with a year whose last session is the newest one" do
@@ -97,7 +116,7 @@ RSpec.describe Assets::YearPerformersService do
     allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
     create(:asset_sync_run, :completed, category: "stock", finished_at: 1.day.ago)
     run = create(:asset_sync_run, category: "stock")
-    symbols = -> { described_class.call(year: 2025).best.map(&:symbol) }
+    symbols = -> { described_class.call(dates: Date.new(2025).all_year).best.map(&:symbol) }
 
     stock_with("AAA", last: 110.0)
     expect(symbols.call).to eq(%w[AAA])
@@ -113,6 +132,15 @@ RSpec.describe Assets::YearPerformersService do
   context "without a price for that year" do
     it "has no result" do
       expect(result).to be_nil
+    end
+  end
+
+  describe ".months" do
+    it "lists the finished months since January 2025", :aggregate_failures do
+      expect(described_class.months).to eq([])
+
+      create(:stock, current_price_date: Date.new(2025, 3, 28))
+      expect(described_class.months).to eq([Date.new(2025, 1), Date.new(2025, 2)])
     end
   end
 

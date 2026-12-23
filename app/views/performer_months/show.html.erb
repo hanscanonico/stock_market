@@ -1,0 +1,10 @@
+<% set_seo(title: t("performers.period_page.seo_title", period: month_and_year(@page.month)),
+           description: t("performers.period_page.seo_description", period: month_and_year(@page.month)),
+           canonical: performer_month_address(@page.month)) %>
+
+<div class="container mt-6">
+  <%= link_to t("performers.period_page.back"), performers_path, class: "asset-breadcrumb" %>
+  <h1 class="text-2xl font-bold mt-4"><%= t("performers.title", period: month_and_year(@page.month)) %></h1>
+  <%= render "performers/period", page: @page, period: month_and_year(@page.month), column: l(@page.month, format: "%b %Y") %>
+  <%= render "performers/months", months: @page.months, current: @page.month %>
+</div>

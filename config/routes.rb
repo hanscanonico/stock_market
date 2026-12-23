@@ -96,7 +96,10 @@ Rails.application.routes.draw do
     resources :elections, path: "cac-40-elections", only: :index
     resources :stock_falls, path: "when-stocks-fall", only: :index
     resources :performers, path: "best-performing-stocks", only: %i[index show], param: :year,
-                           constraints: { year: /\d{4}/ }
+                           constraints: { year: /\d{4}/ } do
+      resources :months, path: "", only: :show, param: :month, controller: "performer_months",
+                         constraints: { month: /0[1-9]|1[0-2]/ }
+    end
     resources :volatilities, path: "most-volatile-stocks", only: :index
     resources :comparisons, path: "compare", only: %i[index show], param: :pair, constraints: { pair: %r{[^/]+} }
     resources :watchlist_items, only: [:create, :destroy]

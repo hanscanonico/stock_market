@@ -57,9 +57,11 @@ module Sitemaps
     def add_performers(builder)
       lastmod = Assets::PerformersService.call.session_date
       add_localized_urls(builder, "/best-performing-stocks", priority: "0.8", changefreq: "daily", lastmod: lastmod)
-      Assets::YearPerformersService.years.each do |year|
-        add_localized_urls(builder, "/best-performing-stocks/#{year}", priority: "0.7", changefreq: "daily",
-                                                                       lastmod: lastmod)
+      finished = Assets::PeriodPerformersService.years.map(&:to_s) +
+                 Assets::PeriodPerformersService.months.map { |month| month.strftime("%Y/%m") }
+      finished.each do |period|
+        add_localized_urls(builder, "/best-performing-stocks/#{period}", priority: "0.7", changefreq: "daily",
+                                                                         lastmod: lastmod)
       end
       add_localized_urls(builder, "/cac-40-stocks", priority: "0.8", changefreq: "daily",
                                                     lastmod: Cac40Stocks::IndexPage.build.session_date)

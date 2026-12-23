@@ -3,11 +3,14 @@
            canonical: performers_path) %>
 
 <div class="container mt-6">
-  <h1 class="text-2xl font-bold"><%= t("performers.title", year: @page.year) %></h1>
+  <h1 class="text-2xl font-bold"><%= t("performers.title", period: @page.year) %></h1>
   <% if @page.session_date %>
     <p class="text-muted text-sm mt-1"><%= t("movers.session", date: l(@page.session_date, format: :session)) %></p>
+    <% if @page.months.any? %>
+      <p class="mt-4"><%= link_to t("performers.month_link", month: month_and_year(@page.months.last)), performer_month_address(@page.months.last) %></p>
+    <% end %>
     <% @page.finished_years.each do |year| %>
-      <p class="mt-4"><%= link_to t("performers.year_page.link", year: year), performer_path(year) %></p>
+      <p class="mt-2"><%= link_to t("performers.year_link", year: year), performer_path(year) %></p>
     <% end %>
 
     <% @page.periods.each do |period| %>
@@ -23,6 +26,7 @@
 
     <p class="text-muted text-sm mt-6"><%= t("performers.method") %></p>
     <p class="text-muted text-sm mt-2"><%= t("performers.past") %></p>
+    <%= render "months", months: @page.months, current: nil %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

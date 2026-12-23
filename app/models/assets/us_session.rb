@@ -22,11 +22,17 @@ module Assets
                          .max_by { |date, count| [count, date] }&.first
     end
 
-    # Most closes arrive hours after the first ones. The exchange opens on every year's last weekday.
-    def last_finished_year
+    # Most closes arrive hours after the first ones. When a month's last weekday is a holiday, the next session ends it.
+    def last_finished_month
       return unless date
 
-      date >= Date.new(date.year + 1, 1, 1).prev_weekday ? date.year : date.year - 1
+      next_month = date.next_month.beginning_of_month
+      date >= next_month.prev_weekday ? date.beginning_of_month : date.prev_month.beginning_of_month
+    end
+
+    # The exchange opens on every year's last weekday.
+    def last_finished_year
+      last_finished_month&.then { |month| month.next_month.year - 1 }
     end
 
     def stocks

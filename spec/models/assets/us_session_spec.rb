@@ -32,6 +32,31 @@ RSpec.describe Assets::UsSession do
     expect(described_class.new).to have_attributes(date: nil, stocks: be_empty)
   end
 
+  describe "#last_finished_month" do
+    it "is the month whose last weekday has reached most stocks", :aggregate_failures do
+      { "2026-11-27" => "2026-10-01", "2026-11-30" => "2026-11-01", "2026-12-01" => "2026-11-01", "2027-01-04" => "2026-12-01",
+        "2026-05-29" => "2026-05-01" }.each do |day, month|
+        Asset.delete_all
+        2.times { |i| priced("S#{i}", on: Date.parse(day)) }
+        priced("AHEAD", on: Date.parse(day).next_month)
+
+        expect(described_class.new.last_finished_month).to eq(Date.parse(month)), day
+      end
+    end
+
+    it "waits for the next session after a month whose last weekday is a holiday", :aggregate_failures do
+      stock = priced("AAPL", on: Date.new(2027, 5, 28))
+      expect(described_class.new.last_finished_month).to eq(Date.new(2027, 4, 1))
+
+      stock.update!(current_price_date: Date.new(2027, 6, 1))
+      expect(described_class.new.last_finished_month).to eq(Date.new(2027, 5, 1))
+    end
+
+    it "is nil before the first prices" do
+      expect(described_class.new.last_finished_month).to be_nil
+    end
+  end
+
   describe "#last_finished_year" do
     it "is the year whose last weekday has reached most stocks", :aggregate_failures do
       { "2026-12-30" => 2025, "2026-12-31" => 2026, "2027-01-04" => 2026, "2022-12-29" => 2021, "2022-12-30" => 2022 }
