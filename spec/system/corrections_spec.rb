@@ -47,7 +47,7 @@ RSpec.describe "Corrections" do
       seed("^GSPC", 100, 85, 100)
       seed("^FCHI", 100, 85, 100, 110, 99.5)
       visit "/fr/articles/marche-haussier-vs-baissier"
-      click_link "chaque baisse de 10 % des deux indices"
+      click_link "chaque baisse de 10\u00a0% des deux indices"
 
       expect(page).to have_current_path("/fr/stock-market-corrections")
       expect(all("h2 a").map(&:text)).to eq(["CAC 40", "S&P 500"])

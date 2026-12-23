@@ -79,4 +79,29 @@ RSpec.describe ArticleBody do
       expect(body.faq).to be_empty
     end
   end
+
+  context "with a French article" do
+    around { |example| I18n.with_locale(:fr) { example.run } }
+
+    let(:html) do
+      <<~HTML
+        <div class="article-takeaways"><p>Rendement : 14,5 %</p></div>
+        <h2>Et le <em>RSI</em> ?</h2>
+        <p title="a : b">Croix « dorée » &amp; 60 000 $ <a href="/x">ici</a> ; fin</p>
+        <script type="application/json">{"a" : 1}</script>
+        <h2 id="faq">FAQ</h2><h3>Un signal ?</h3><p>Non : jamais.</p>
+      HTML
+    end
+
+    it "keeps each sign beside its word, in the text only", :aggregate_failures do
+      expect(body.takeaways_html).to include("Rendement&nbsp;: 14,5&nbsp;%")
+      expect(body.to_html).to include("<em>RSI</em>&nbsp;?", '<a href="/x">ici</a>&nbsp;; fin',
+                                      '<p title="a : b">Croix «&nbsp;dorée&nbsp;» &amp; 60&nbsp;000&nbsp;$ ', '{"a" : 1}')
+    end
+
+    it "does so in the table of contents, and changes no address or structured data", :aggregate_failures do
+      expect(body.headings.first).to have_attributes(id: "et-le-rsi", text: "Et le RSI\u00A0?")
+      expect(body.faq.sole).to have_attributes(question: "Un signal ?", answer: "Non : jamais.")
+    end
+  end
 end

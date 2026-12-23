@@ -118,8 +118,8 @@
       <ul class="article-related-list">
         <% @show.guides.each do |article| %>
           <li class="article-related-item">
-            <%= link_to article.title, article_path(slug: article.slug), class: "article-related-link" %>
-            <p class="article-related-description"><%= article.description %></p>
+            <%= link_to_article article.id, class: "article-related-link" %>
+            <p class="article-related-description"><%= FrenchSpacing.keep(article.description) %></p>
           </li>
         <% end %>
       </ul>

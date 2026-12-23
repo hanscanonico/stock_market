@@ -14,6 +14,7 @@ class ArticleBody
     @takeaways = @fragment.at_css(".article-takeaways")&.remove
     @headings = anchor_headings
     @faq = faq_questions
+    [@fragment, @takeaways].compact.each { |part| keep_french_spaces(part) }
   end
 
   def table_of_contents?
@@ -39,11 +40,15 @@ class ArticleBody
 
   private
 
+  def keep_french_spaces(part)
+    part.xpath(".//text()[not(ancestor::script)]").each { |node| node.content = FrenchSpacing.keep(node.content) }
+  end
+
   def anchor_headings
     taken = Set.new
     @fragment.css("h2").map do |node|
       node["id"] = unique_id(node["id"].presence || node.text.parameterize.presence || "section", taken)
-      Heading.new(id: node["id"], text: node.text.squish)
+      Heading.new(id: node["id"], text: FrenchSpacing.keep(node.text.squish))
     end
   end
 
