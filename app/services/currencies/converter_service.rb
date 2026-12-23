@@ -8,12 +8,10 @@ module Currencies
 
     ConvertedValue = Struct.new(:date, :open, :high, :low, :close, :volume, keyword_init: true)
 
-    def initialize(asset_values:, source_currency:, target_currency:, start_date:, end_date:)
+    def initialize(asset_values:, source_currency:, target_currency:)
       @asset_values    = asset_values
       @source_currency = source_currency.to_s.upcase
       @target_currency = target_currency.to_s.upcase
-      @start_date      = start_date
-      @end_date        = end_date
     end
 
     def call
@@ -71,10 +69,10 @@ module Currencies
 
     def load_fx_rates
       pair, invert = Assets::ForeignExchange.pair_between(from: @source_currency, to: @target_currency)
-      return {} unless pair
+      first_date, last_date = @asset_values.map(&:date).minmax
+      return {} unless pair && first_date
 
-      fetch_start = @start_date ? @start_date - FORWARD_FILL_WINDOW : nil
-      pair.asset_values.by_date_range(fetch_start, @end_date)
+      pair.asset_values.by_date_range(first_date - FORWARD_FILL_WINDOW, last_date)
           .each_with_object({}) do |v, h|
             rate = v.close.to_f
             h[v.date] = invert ? (1.0 / rate) : rate unless rate.zero?

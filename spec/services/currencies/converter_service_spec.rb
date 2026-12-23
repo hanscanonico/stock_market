@@ -16,8 +16,7 @@ RSpec.describe Currencies::ConverterService do
     context "when source and target currencies are the same" do
       it "returns the original asset_values unchanged" do
         result = described_class.call(
-          asset_values: asset_values, source_currency: "USD", target_currency: "USD",
-          start_date: 3.days.ago.to_date, end_date: Date.current
+          asset_values: asset_values, source_currency: "USD", target_currency: "USD"
         )
         expect(result).to eq(asset_values.to_a)
       end
@@ -32,8 +31,7 @@ RSpec.describe Currencies::ConverterService do
 
       it "converts close prices by dividing by the FX rate" do
         result = described_class.call(
-          asset_values: asset_values, source_currency: "USD", target_currency: "EUR",
-          start_date: 3.days.ago.to_date, end_date: Date.current
+          asset_values: asset_values, source_currency: "USD", target_currency: "EUR"
         )
         expect(result.map(&:close)).to contain_exactly(
           be_within(0.001).of(100.0 / 1.1),
@@ -44,8 +42,7 @@ RSpec.describe Currencies::ConverterService do
 
       it "also converts open, high, low" do
         result = described_class.call(
-          asset_values: asset_values, source_currency: "USD", target_currency: "EUR",
-          start_date: 3.days.ago.to_date, end_date: Date.current
+          asset_values: asset_values, source_currency: "USD", target_currency: "EUR"
         )
         first = result.first
         expect(first.open).to  be_within(0.001).of(98.0  / 1.1)
@@ -55,8 +52,7 @@ RSpec.describe Currencies::ConverterService do
 
       it "preserves original dates and volume" do
         result = described_class.call(
-          asset_values: asset_values, source_currency: "USD", target_currency: "EUR",
-          start_date: 3.days.ago.to_date, end_date: Date.current
+          asset_values: asset_values, source_currency: "USD", target_currency: "EUR"
         )
         expect(result.map(&:date)).to eq(asset_values.map(&:date))
         expect(result.map(&:volume)).to eq(asset_values.map(&:volume))
@@ -64,8 +60,7 @@ RSpec.describe Currencies::ConverterService do
 
       it "returns ConvertedValue structs" do
         result = described_class.call(
-          asset_values: asset_values, source_currency: "USD", target_currency: "EUR",
-          start_date: 3.days.ago.to_date, end_date: Date.current
+          asset_values: asset_values, source_currency: "USD", target_currency: "EUR"
         )
         expect(result.first).to be_a(Currencies::ConverterService::ConvertedValue)
       end
@@ -82,8 +77,7 @@ RSpec.describe Currencies::ConverterService do
 
       it "converts close prices by multiplying by the FX rate" do
         result = described_class.call(
-          asset_values: asset_values, source_currency: "USD", target_currency: "JPY",
-          start_date: 3.days.ago.to_date, end_date: Date.current
+          asset_values: asset_values, source_currency: "USD", target_currency: "JPY"
         )
         expect(result.first.close).to be_within(0.01).of(100.0 * 150.0)
         expect(result.second.close).to be_within(0.01).of(110.0 * 152.0)
@@ -99,19 +93,39 @@ RSpec.describe Currencies::ConverterService do
 
       it "forward-fills the most recent available rate for missing dates" do
         result = described_class.call(
-          asset_values: asset_values, source_currency: "USD", target_currency: "EUR",
-          start_date: 3.days.ago.to_date, end_date: Date.current
+          asset_values: asset_values, source_currency: "USD", target_currency: "EUR"
         )
         expect(result.first.close).to be_within(0.001).of(100.0 / 1.1)
         expect(result.last.close).to  be_within(0.001).of(120.0 / 1.1)
       end
     end
 
+    context "with a single rate, 14 days before the first bar" do
+      before do
+        create(:stock_value, asset: fx_pair, date: 17.days.ago.to_date, close: 1.1, open: 1.09, high: 1.11, low: 1.08)
+      end
+
+      it "converts that bar and drops the later ones" do
+        result = described_class.call(asset_values: asset_values, source_currency: "USD", target_currency: "EUR")
+
+        expect(result.map(&:date)).to eq([sv1.date])
+      end
+    end
+
+    context "without any bar" do
+      before { fx_pair }
+
+      it "returns nothing" do
+        result = described_class.call(asset_values: [], source_currency: "USD", target_currency: "EUR")
+
+        expect(result).to eq([])
+      end
+    end
+
     context "when no FX pair exists for the conversion" do
       it "returns nothing, never prices in the source currency" do
         result = described_class.call(
-          asset_values: asset_values, source_currency: "USD", target_currency: "ZZZ",
-          start_date: 3.days.ago.to_date, end_date: Date.current
+          asset_values: asset_values, source_currency: "USD", target_currency: "ZZZ"
         )
         expect(result).to be_empty
       end
@@ -122,8 +136,7 @@ RSpec.describe Currencies::ConverterService do
 
       it "returns nothing, never prices in the source currency" do
         result = described_class.call(
-          asset_values: asset_values, source_currency: "USD", target_currency: "GBP",
-          start_date: 3.days.ago.to_date, end_date: Date.current
+          asset_values: asset_values, source_currency: "USD", target_currency: "GBP"
         )
         expect(result).to be_empty
       end
@@ -138,8 +151,7 @@ RSpec.describe Currencies::ConverterService do
       it "drops rows without FX coverage and returns only the covered row" do
         allow(Rails.logger).to receive(:warn)
         result = described_class.call(
-          asset_values: asset_values, source_currency: "USD", target_currency: "EUR",
-          start_date: 3.days.ago.to_date, end_date: Date.current
+          asset_values: asset_values, source_currency: "USD", target_currency: "EUR"
         )
         expect(result.size).to eq(1)
         expect(result.first.date).to eq(1.day.ago.to_date)
@@ -148,8 +160,7 @@ RSpec.describe Currencies::ConverterService do
       it "logs a warning with dropped count and first converted date" do
         allow(Rails.logger).to receive(:warn)
         described_class.call(
-          asset_values: asset_values, source_currency: "USD", target_currency: "EUR",
-          start_date: 3.days.ago.to_date, end_date: Date.current
+          asset_values: asset_values, source_currency: "USD", target_currency: "EUR"
         )
         expect(Rails.logger).to have_received(:warn).with(
           /dropped 2 rows.*starts at #{1.day.ago.to_date}/
@@ -184,8 +195,7 @@ RSpec.describe Currencies::ConverterService do
       it "does not fire a separate SELECT assets.* query to load the FX pair's asset" do
         assert_no_asset_reverse_lookups do
           described_class.call(
-            asset_values: asset_values, source_currency: "USD", target_currency: "EUR",
-            start_date: 3.days.ago.to_date, end_date: Date.current
+            asset_values: asset_values, source_currency: "USD", target_currency: "EUR"
           )
         end
       end
@@ -203,8 +213,7 @@ RSpec.describe Currencies::ConverterService do
       it "does not fire a separate SELECT assets.* query to load the FX pair's asset" do
         assert_no_asset_reverse_lookups do
           described_class.call(
-            asset_values: asset_values, source_currency: "USD", target_currency: "JPY",
-            start_date: 3.days.ago.to_date, end_date: Date.current
+            asset_values: asset_values, source_currency: "USD", target_currency: "JPY"
           )
         end
       end

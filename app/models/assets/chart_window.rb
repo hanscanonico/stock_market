@@ -70,10 +70,7 @@ module Assets
       count = warmup_count(config, periods, resolved_params)
       return [] unless start_date && count.positive?
 
-      rows = asset.asset_values.before(start_date).recent.limit(count).reverse
-      return rows if rows.empty?
-
-      convert(asset, rows, from: rows.first.date, to: rows.last.date)
+      convert(asset, asset.asset_values.before(start_date).recent.limit(count).reverse)
     end
 
     private
@@ -123,16 +120,16 @@ module Assets
 
       cache_read("currency/converted", owner.cache_fingerprint, owner.currency, target_currency(owner),
                  start_date, end_date, skip_store_if: :empty?.to_proc) do
-        convert(owner, values, from: start_date, to: end_date)
+        convert(owner, values)
       end
     end
 
-    def convert(owner, values, from:, to:)
+    def convert(owner, values)
       target = target_currency(owner)
       return values if target == owner.currency
 
       Currencies::ConverterService.call(asset_values: values, source_currency: owner.currency,
-                                        target_currency: target, start_date: from, end_date: to)
+                                        target_currency: target)
     end
 
     # The price chart reads two columns: building a full record for every day takes over three times as long.
