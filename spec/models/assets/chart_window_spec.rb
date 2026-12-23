@@ -132,6 +132,26 @@ RSpec.describe Assets::ChartWindow do
         expect(window.chart_data[:datasets].last[:data]).to all(eq(0.0))
       end
 
+      context "with a stock whose currency has a pair the dollar lacks" do
+        let(:french) { create(:stock, symbol: "MC.PA", currency: "EUR") }
+
+        before do
+          krone = create(:foreign_exchange, symbol: "EURDKK=X", name: "EUR/DKK", base_currency: "EUR", quote_currency: "DKK")
+          [french, krone].each { |asset| create(:stock_value, asset: asset, date: 1.day.ago.to_date) }
+        end
+
+        it "keeps that currency next to the rate, which is not converted", :aggregate_failures do
+          window = load(symbol: french.symbol, compare_with: rate.symbol, display_currency: "DKK", comparison_mode: "1")
+
+          expect(window.available_currencies).to eq(%w[DKK EUR USD])
+          expect(window.display_currency).to eq("DKK")
+        end
+
+        it "leaves it out next to a stock in dollars, which is" do
+          expect(load(symbol: french.symbol, compare_with: stock.symbol).available_currencies).to eq(%w[EUR USD])
+        end
+      end
+
       it "takes no currency on the page of the rate", :aggregate_failures do
         expect(load(symbol: rate.symbol, **in_euros).display_currency).to eq("USD")
         expect(load(symbol: rate.symbol, compare_with: stock.symbol, **in_euros).display_currency).to be_nil

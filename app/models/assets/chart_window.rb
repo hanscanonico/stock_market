@@ -110,8 +110,9 @@ module Assets
 
     def currency_sources
       sources = [{ currency: asset.currency, asset_values: asset_values }]
-      sources << { currency: comparison_asset.currency, asset_values: comparison_asset_values } if comparison_asset
-      sources
+      return sources if comparison_asset.nil? || comparison_asset.rate?
+
+      sources << { currency: comparison_asset.currency, asset_values: comparison_asset_values }
     end
 
     # Empty without a rate, which the next sync may bring: never cache that for a full TTL.
