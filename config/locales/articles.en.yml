@@ -95,6 +95,17 @@ en:
         basis: "Share of starting months in which the lump sum was ahead of 12 monthly parts, one month after the last part. Median lead: in percent of the sum."
         caption_html: "%{name}: starts from %{from} to %{to}."
         costs: "The S&P 500 includes its dividends, the CAC 40 doesn't. Waiting cash earns nothing. Fees and taxes are not counted."
+      doubling_times:
+        table: "Years the index took to double, by starting month"
+        start: "Started in"
+        years: "Years to double"
+        fastest: "Fastest"
+        typical: "Typical"
+        slowest: "Slowest"
+        unfinished: "Not yet"
+        all: "All starts"
+        caption_html: "%{name}: from the first close of each month to the first one at twice that level, on daily closes through %{date}. Typical: half of the starts took less, and those that haven't doubled count as longer. A dash means that fewer than half have doubled. Slowest: among the starts that have doubled. Not yet: number of starts that haven't. Fees and taxes are not counted."
+        summary: "Over the whole period, the index returned %{rate} a year, for which the rule of 72 gives %{rule} years. The typical start took %{typical}."
       mix_table:
         start: "Start"
         return: "Return per year, %"

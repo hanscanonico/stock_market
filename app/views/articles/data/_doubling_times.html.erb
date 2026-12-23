@@ -1,0 +1,41 @@
+<figure class="article-data">
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.doubling_times.table") %>">
+    <table class="article-table article-table-compact">
+      <colgroup></colgroup>
+      <colgroup span="3"></colgroup>
+      <colgroup></colgroup>
+      <thead>
+        <tr>
+          <th scope="col" rowspan="2"><%= t("articles.data.doubling_times.start") %></th>
+          <th scope="colgroup" colspan="3"><%= t("articles.data.doubling_times.years") %></th>
+          <th scope="col" rowspan="2"><%= t("articles.data.doubling_times.unfinished") %></th>
+        </tr>
+        <tr>
+          <% %w[fastest typical slowest].each do |figure| %>
+            <th scope="col"><%= t("articles.data.doubling_times.#{figure}") %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% article_doubling_rows(result).each do |label, spread| %>
+          <tr>
+            <th scope="row"><%= label %></th>
+            <% [spread.fastest, spread.typical, spread.slowest].each do |years| %>
+              <td><%= article_number(years, precision: 1) %></td>
+            <% end %>
+            <td><%= spread.unfinished %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.doubling_times.caption_html", name: link_to_instrument(result.series.symbol, result.series.name),
+                                                       date: article_date(result.as_of)) %>
+  </figcaption>
+</figure>
+<p>
+  <%= t("articles.data.doubling_times.summary", rate: article_percent(result.yearly_return, signed: false),
+                                                rule: article_number(result.rule_years, precision: 1),
+                                                typical: article_number(result.overall.typical, precision: 1)) %>
+</p>

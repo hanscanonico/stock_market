@@ -261,6 +261,21 @@ RSpec.describe "Articles" do
     end
   end
 
+  it "shows how long the S&P 500 took to double by decade of start, in both languages", :aggregate_failures do
+    months = Array.new(26) { |i| Date.new(2018, 12, 1) >> i }
+    index = create(:index, symbol: "^SP500TR", name: "S&P 500 with dividends reinvested")
+    seed_asset_values(index, months) { |date, _i| { close: { 2018 => 100, 2019 => 150, 2020 => 200 }.fetch(date.year, 121) } }
+
+    visit article_path("compound-interest-investing")
+    table = find("th", text: "Years to double").ancestor("table")
+    expect(rows(table)).to eq(["2018–2019 | 1.1 | — | 1.1 | 12", "2020–2021 | — | — | — | 13", "All starts | 1.1 | — | 1.1 | 25"])
+    expect(page).to have_text("the index returned 9.6% a year, for which the rule of 72 gives 7.5 years")
+
+    visit "/fr/articles/interets-composes-investissement"
+    table = find("th", text: "Années pour doubler").ancestor("table")
+    expect(rows(table).last).to eq("Tous | 1,1 | — | 1,1 | 25")
+  end
+
   describe "guide to dividends" do
     before do
       months = Array.new(20) { |i| Date.new(2017, 11, 1) >> i }

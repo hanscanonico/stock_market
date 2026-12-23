@@ -32,12 +32,6 @@ module Articles
                  overall: score(leads.values), decades: decades(leads), median_lead: median(leads.values))
     end
 
-    # The first month is left out when the history starts after its first days.
-    def month_starts(bars)
-      starts = bars.uniq { |date, _| date.beginning_of_month }
-      starts.first && starts.first.first.day > START_TOLERANCE_DAYS ? starts.drop(1) : starts
-    end
-
     # In percent of the sum, once the last part has been invested for a month.
     def leads(starts)
       starts.each_cons(PARTS + 1).to_h do |window|
@@ -51,12 +45,6 @@ module Articles
 
     def decades(leads)
       leads.group_by { |date, _| date.year / 10 * 10 }.transform_values { |pairs| score(pairs.map(&:last)) }
-    end
-
-    def median(values)
-      sorted = values.sort
-      middle = sorted.size / 2
-      sorted.size.odd? ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2
     end
   end
 end

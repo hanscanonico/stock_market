@@ -40,9 +40,20 @@ module ArticleDataHelper
   # Each decade with the years it covers, since the first and the last one are not whole.
   def article_lump_sum_decades(indexes)
     first, last = indexes.flat_map { |index| [index.first_start.year, index.last_start.year] }.minmax
-    indexes.flat_map { |index| index.decades.keys }.uniq.sort.index_with do |decade|
-      [[decade, first].max, [decade + 9, last].min].uniq.join("–")
-    end
+    decades = indexes.flat_map { |index| index.decades.keys }.uniq.sort
+    decades.index_with { |decade| article_decade(decade, first, last) }
+  end
+
+  def article_decade(decade, first, last) = [[decade, first].max, [decade + 9, last].min].uniq.join("–")
+
+  def article_doubling_times(symbol)
+    article_data_block("doubling_times", Articles::DoublingTimesService.call(symbol: symbol))
+  end
+
+  def article_doubling_rows(result)
+    first, last = [result.first_start, result.as_of].map(&:year)
+    result.decades.transform_keys { |decade| article_decade(decade, first, last) }
+          .merge(t("articles.data.doubling_times.all") => result.overall)
   end
 
   def article_rebalancing(stocks:, bonds:)
