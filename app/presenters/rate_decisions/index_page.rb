@@ -45,7 +45,7 @@ module RateDecisions
     def result
       return @result if defined?(@result)
 
-      @result = Assets::DecisionDaysService.call(dates: decisions.map(&:date), **symbols)
+      @result = Assets::EventDaysService.call(dates: decisions.map(&:date), **symbols)
     end
   end
 end

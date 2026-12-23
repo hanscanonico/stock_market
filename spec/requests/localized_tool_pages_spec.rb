@@ -37,6 +37,7 @@ RSpec.describe "French tool and support pages" do
     "/next-year-returns" => "/fr/next-year-returns",
     "/january-barometer" => "/fr/january-barometer",
     "/january-effect" => "/fr/january-effect",
+    "/triple-witching-days" => "/fr/triple-witching-days",
     "/super-bowl-indicator" => "/fr/super-bowl-indicator",
     "/presidential-cycle" => "/fr/presidential-cycle",
     "/stocks-by-president" => "/fr/stocks-by-president",

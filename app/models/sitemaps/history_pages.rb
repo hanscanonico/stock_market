@@ -24,6 +24,7 @@ module Sitemaps
         "/next-year-returns" => [NextYears::IndexPage, "daily"],
         "/january-barometer" => [JanuaryBarometers::IndexPage, "daily"],
         "/january-effect" => [JanuaryEffects::IndexPage, "daily"],
+        "/triple-witching-days" => [WitchingDays::IndexPage, "daily"],
         "/super-bowl-indicator" => [SuperBowls::IndexPage, "daily"],
         "/presidential-cycle" => [PresidentialCycles::IndexPage, "daily"],
         "/stocks-by-president" => [Presidents::IndexPage, "daily"],

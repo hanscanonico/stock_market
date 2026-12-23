@@ -36,6 +36,7 @@ module LlmsTxt
       "/next-year-returns" => "next_years.llms_txt",
       "/january-barometer" => "january_barometers.llms_txt",
       "/january-effect" => "january_effects.llms_txt",
+      "/triple-witching-days" => "witching_days.llms_txt",
       "/super-bowl-indicator" => "super_bowls.llms_txt",
       "/presidential-cycle" => "presidential_cycles.llms_txt",
       "/stocks-by-president" => "presidents.llms_txt",

@@ -1,0 +1,14 @@
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= label %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <th scope="col"><%= first_column %></th>
+        <% %w[day after].each do |column| %>
+          <th scope="col"><%= index_name %> <span class="period-table-note"><%= t("witching_days.columns.#{column}") %></span></th>
+        <% end %>
+        <th scope="col"><%= t("witching_days.columns.volume") %> <span class="period-table-note"><%= t("witching_days.columns.volume_note") %></span></th>
+      </tr>
+    </thead>
+    <tbody><%= yield %></tbody>
+  </table>
+</div>
