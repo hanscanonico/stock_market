@@ -118,23 +118,19 @@ RSpec.describe Assets::ShowPage do
       page.chart_options[:scales][:y].then { |scale| [scale[:title][:text], scale[:ticks][:format]] }
     end
 
-    def money(currency, least = 2, most = least)
+    def money(currency, least = 2, most = 4)
       { style: "currency", currency: currency, minimumFractionDigits: least, maximumFractionDigits: most }
     end
 
-    it "are prices in the currency of the asset", :aggregate_failures do
+    it "are prices in the currency of the asset, with four decimals for those under one unit", :aggregate_failures do
       expect(written_as(create(:stock, symbol: "MC.PA", currency: "EUR"), 338.14, 340.0)).to eq(["Price (€)", money("EUR")])
       expect(written_as(create(:stock, symbol: "AAPL2", currency: "USD"), 0.12, 338.14)).to eq(["Price ($)", money("USD")])
-    end
-
-    it "have up to four decimals under one unit" do
-      expect(written_as(create(:crypto, symbol: "DOGE-USD", currency: "USD"), 1.2, 0.0967)).to eq(["Price ($)", money("USD", 2, 4)])
     end
 
     it "follow the currency the prices are converted into", :aggregate_failures do
       seed_asset_values(create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD"), [Date.new(2026, 1, 5)]) { { close: 1.25 } }
 
-      expect(written_as(create(:stock, symbol: "NEAR", currency: "USD"), 1.2, display_currency: "EUR")).to eq(["Price (€)", money("EUR", 2, 4)])
+      expect(written_as(create(:stock, symbol: "NEAR", currency: "USD"), 1.2, display_currency: "EUR")).to eq(["Price (€)", money("EUR")])
       expect(written_as(create(:index, symbol: "^NDX", currency: "USD"), 100.0, display_currency: "EUR")).to eq(["Price (€)", money("EUR")])
     end
 
@@ -144,16 +140,16 @@ RSpec.describe Assets::ShowPage do
 
     it "keep the decimals a currency pair is quoted with", :aggregate_failures do
       expect(written_as(create(:foreign_exchange, symbol: "EURUSD=X", currency: "USD"), 1.0707))
-        .to eq(["Price ($)", money("USD", 4)])
+        .to eq(["Price ($)", money("USD", 4, 4)])
       expect(written_as(create(:foreign_exchange, symbol: "USDJPY=X", currency: "JPY"), 161.69))
-        .to eq(["Price (¥)", money("JPY", 2)])
+        .to eq(["Price (¥)", money("JPY", 2, 2)])
     end
 
     it "keep the decimals of the currency a pair is converted into" do
       seed_asset_values(create(:foreign_exchange, symbol: "USDJPY=X", base_currency: "USD", quote_currency: "JPY"), [Date.new(2026, 1, 5)]) { { close: 160.0 } }
 
       expect(written_as(create(:foreign_exchange, symbol: "EURUSD=X", currency: "USD"), 1.0707, display_currency: "JPY"))
-        .to eq(["Price (¥)", money("JPY", 2)])
+        .to eq(["Price (¥)", money("JPY", 2, 2)])
     end
 
     it "stay points for an index whose compared asset has no price" do

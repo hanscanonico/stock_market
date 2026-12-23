@@ -235,13 +235,10 @@ module Assets
     end
 
     def price_decimals
-      if asset.category == "foreign_exchange"
-        digits = InstrumentPricesHelper::SMALL_UNIT_PRECISION.fetch(price_currency, InstrumentPricesHelper::PAIR_PRECISION)
-        digits..digits
-      else
-        last_close = converted_asset_values.last&.close
-        2..(last_close && last_close < 1 ? ApplicationHelper::SUB_DOLLAR_PRECISION : 2)
-      end
+      return 2..ApplicationHelper::SUB_DOLLAR_PRECISION unless asset.category == "foreign_exchange"
+
+      digits = InstrumentPricesHelper::SMALL_UNIT_PRECISION.fetch(price_currency, InstrumentPricesHelper::PAIR_PRECISION)
+      digits..digits
     end
   end
 end
