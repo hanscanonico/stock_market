@@ -14,10 +14,16 @@ RSpec.describe Arena::LeaderboardPage do
 
     def opening_horizon(params = {}) = described_class.build(params: params).selected_horizon
 
-    it "opens on the round that has run longest" do
+    def finish_a_round(*horizons)
+      horizons.each { |horizon| create(:arena_round, :settled, horizon: horizon, rank: 1, started_on: Date.new(2026, 1, 1)) }
+    end
+
+    it "opens on the round that has run longest, among the horizons with a finished one" do
+      finish_a_round("week", "month", "two_weeks")
       open_round("week", Date.new(2026, 12, 21))
       open_round("month", Date.new(2026, 12, 1))
-      open_round("year", Date.new(2026, 12, 14))
+      open_round("two_weeks", Date.new(2026, 12, 14))
+      open_round("year", Date.new(2026, 7, 9))
 
       expect(opening_horizon).to eq("month")
       expect(opening_horizon(horizon: "decade")).to eq("month")
@@ -25,21 +31,24 @@ RSpec.describe Arena::LeaderboardPage do
     end
 
     it "opens on the longest of the rounds that began the same day" do
+      finish_a_round("month", "year", "two_months")
       %w[month year two_months].each { |horizon| open_round(horizon, Date.new(2027, 1, 1)) }
 
       expect(opening_horizon).to eq("year")
     end
 
     it "leaves out the rounds that its boards don't show" do
+      finish_a_round("week", "year", "two_weeks")
       open_round("week", Date.new(2026, 12, 21))
       open_round("year", Date.new(2026, 1, 1), active: false)
       create(:arena_round, agent: create(:arena_agent, :private_agent), started_on: Date.new(2026, 1, 1))
-      create(:arena_round, :settled, agent: create(:arena_agent, horizon: "two_weeks"), started_on: Date.new(2026, 1, 1))
 
       expect(opening_horizon).to eq("week")
     end
 
-    it "opens on the week before any round has begun" do
+    it "opens on the week before any round has finished" do
+      open_round("month", Date.new(2026, 12, 1))
+
       expect(opening_horizon).to eq("week")
     end
   end

@@ -33,7 +33,7 @@ module Arena
     end
 
     def selected_horizon
-      @selected_horizon ||= HORIZONS.find { |horizon| horizon == @params[:horizon] } || longest_running_horizon
+      @selected_horizon ||= HORIZONS.find { |horizon| horizon == @params[:horizon] } || opening_horizon
     end
 
     # Before a horizon's first round has finished, its columns about finished rounds would all be empty.
@@ -85,10 +85,11 @@ module Arena
 
     private
 
-    # A round that has just begun shows little but the cost of its first trades.
-    def longest_running_horizon
+    # Of the horizons with a finished round, the one under way for longest: a round that has just begun shows little
+    # but the cost of its first trades.
+    def opening_horizon
       starts = Arena::Round.status_open.joins(:agent).merge(Arena::Agent.active.listed)
-                           .where(horizon: HORIZONS).group(:horizon).minimum(:started_on)
+                           .where(horizon: FinishedRound.horizons).group(:horizon).minimum(:started_on)
       starts.min_by { |horizon, started_on| [started_on, -HORIZONS.index(horizon)] }&.first || Arena::Agent::SHORTEST_HORIZON
     end
 
