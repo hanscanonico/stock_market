@@ -1,5 +1,5 @@
-<% set_seo(title: t("largest_etf_periods.seo.title", period: month_and_year(@page.month)),
-           description: t("largest_etf_periods.seo.description", period: month_and_year(@page.month)),
-           canonical: largest_etf_month_address(@page.month)) %>
+<% set_seo(title: t("largest_etf_periods.seo.title", period: month_and_year(@page.first_day)),
+           description: t("largest_etf_periods.seo.description", period: month_and_year(@page.first_day)),
+           canonical: largest_etf_month_address(@page.first_day)) %>
 
-<%= render "largest_etfs/period", page: @page, period: month_and_year(@page.month), column: l(@page.month, format: "%b %Y"), month: @page.month, years: @page.years %>
+<%= render "largest_etfs/period", page: @page, title: t("largest_etf_periods.title", period: month_and_year(@page.first_day)), column: l(@page.first_day, format: "%b %Y"), month: @page.first_day, quarter: nil, years: @page.years %>

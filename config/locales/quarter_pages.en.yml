@@ -14,3 +14,11 @@ en:
       seo_description: "The US stocks we follow that rose and fell the most in %{quarter}, dividends included, how many rose, and how they compare with the S&P 500."
       title: "Best and worst performing US stocks of %{quarter}"
       link: "Best and worst performing stocks of %{quarter}"
+    cac40:
+      seo_title: "CAC 40 Stocks in %{quarter}: Best and Worst Performers"
+      seo_description: "The 40 stocks of France's CAC 40 ranked by return in %{quarter}, dividends included, compared with the index, and what each has done since."
+      title: "CAC 40 stocks in %{quarter}"
+    largest_etfs:
+      seo_title: "Best and Worst ETFs of %{quarter}: the 100 Largest"
+      seo_description: "The 100 largest US ETFs ranked by return in %{quarter}, dividends included, how many beat the S&P 500, and what each has done since."
+      title: "The 100 largest US ETFs in %{quarter}"

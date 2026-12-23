@@ -65,10 +65,10 @@ module Sitemaps
       end
       add_localized_urls(builder, "/cac-40-stocks", priority: "0.8", changefreq: "daily",
                                                     lastmod: Cac40Stocks::IndexPage.build.session_date)
-      add_periods(builder, "/cac-40-stocks", years: Cac40Stocks::PeriodPage.years, months: Cac40Stocks::PeriodPage.months)
+      add_group_periods(builder, "/cac-40-stocks", Cac40Stocks::PeriodPage)
       add_localized_urls(builder, "/largest-etfs", priority: "0.8", changefreq: "daily",
                                                    lastmod: LargestEtfs::IndexPage.build.session_date)
-      add_periods(builder, "/largest-etfs", years: LargestEtfs::PeriodPage.years, months: LargestEtfs::PeriodPage.months)
+      add_group_periods(builder, "/largest-etfs", LargestEtfs::PeriodPage)
       add_localized_urls(builder, "/most-volatile-stocks", priority: "0.8", changefreq: "daily",
                                                            lastmod: Volatilities::IndexPage.build.last_date)
     end
@@ -85,6 +85,10 @@ module Sitemaps
         add_periods(builder, "/markets", months: months.fetch(year, []), quarters: quarters.fetch(year, []))
       end
       add_index_history(builder)
+    end
+
+    def add_group_periods(builder, path, page)
+      add_periods(builder, path, years: page.years, quarters: page.quarters, months: page.months)
     end
 
     def add_periods(builder, path, **periods)

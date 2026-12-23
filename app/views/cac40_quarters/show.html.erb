@@ -1,0 +1,5 @@
+<% set_seo(title: t("quarter_pages.cac40.seo_title", quarter: quarter_in_words(@page.first_day)),
+           description: t("quarter_pages.cac40.seo_description", quarter: quarter_in_words(@page.first_day)),
+           canonical: cac40_quarter_address(@page.first_day)) %>
+
+<%= render "cac40_stocks/period", page: @page, title: t("quarter_pages.cac40.title", quarter: quarter_in_words(@page.first_day)), column: quarter_and_year(@page.first_day), month: nil, quarter: @page.first_day, years: @page.years %>

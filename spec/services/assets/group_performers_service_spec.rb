@@ -56,15 +56,15 @@ RSpec.describe Assets::GroupPerformersService do
     expect(other.median.to_f).to eq(30.0)
   end
 
-  it "keeps a month apart from the year that starts with it", :aggregate_failures do
+  it "keeps a month apart from the quarter and the year that start with it", :aggregate_failures do
     allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
     asset = stock("UP.PA", 150.0, 150.0, 150.0, 150.0)
     asset.update!(last_synced_at: 1.day.ago)
-    closes = [100.0, 110.0, 130.0]
-    seed_asset_values(asset, [Date.new(2024, 12, 31), Date.new(2025, 1, 31), Date.new(2025, 12, 31)]) { |_date, i| { close: closes[i] } }
+    closes = [100.0, 110.0, 120.0, 130.0]
+    seed_asset_values(asset, [Date.new(2024, 12, 31), Date.new(2025, 1, 31), Date.new(2025, 3, 31), Date.new(2025, 12, 31)]) { |_date, i| { close: closes[i] } }
     median = ->(dates) { described_class.call(symbols: %w[UP.PA], benchmarks: %w[^FCHI CAC.PA], dates: dates).median.to_f }
 
-    expect([Date.new(2025).all_month, Date.new(2025).all_year].map(&median)).to eq([10.0, 30.0])
+    expect([Date.new(2025).all_month, Date.new(2025).all_quarter, Date.new(2025).all_year].map(&median)).to eq([10.0, 20.0, 30.0])
   end
 
   it "stores nothing while one of the assets was never synced", :aggregate_failures do

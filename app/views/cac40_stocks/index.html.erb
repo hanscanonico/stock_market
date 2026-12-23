@@ -24,7 +24,7 @@
     </p>
     <p class="mt-4"><%= link_to t("cac40_stocks.guide"), Article.find("cac-40-historical-returns").path %></p>
     <p class="text-muted text-sm mt-2"><%= t("performers.past") %></p>
-    <%= render "shared/months", months: @page.months, current: nil, address: method(:cac40_month_address), years: @page.years, year_address: method(:cac40_year_path) %>
+    <%= render "shared/months", months: @page.months, current: nil, address: method(:cac40_month_address), years: @page.years, year_address: method(:cac40_year_path), quarters: @page.quarters, current_quarter: nil, quarter_address: method(:cac40_quarter_address) %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>
