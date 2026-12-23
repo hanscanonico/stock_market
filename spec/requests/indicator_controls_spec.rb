@@ -33,6 +33,15 @@ RSpec.describe "Indicator controls" do
     end
   end
 
+  it "draws an indicator with the dates and currency of the page, leaving out one that is no text" do
+    get instrument_path(stock.symbol), params: { start_date: "2026-01-01", end_date: { a: "b" }, display_currency: "USD",
+                                                 compare_with: "MSFT", sma_periods: ["50"] }
+
+    frame = URI(response.parsed_body.at_css("#indicator_sma")["src"])
+    expect(Rack::Utils.parse_nested_query(frame.query))
+      .to eq("start_date" => "2026-01-01", "display_currency" => "USD", "sma_periods" => ["50"])
+  end
+
   context "with a setting larger than any stored history" do
     let(:huge) { (10**20).to_s }
     let(:settings) do

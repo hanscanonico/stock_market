@@ -11,6 +11,13 @@ module AssetsHelper
     configs.map { |config| "#{t("#{config.i18n_namespace}.title")} #{config.abbr}" }.join(" ").downcase
   end
 
+  def indicator_frame_src(asset, config, saved_params)
+    window = params.permit(:start_date, :end_date, :display_currency).to_h.symbolize_keys
+    indicator_instrument_path(asset.symbol, kind: config.kind, **window, **indicator_src_params(config, saved_params))
+  end
+
+  private
+
   def indicator_src_params(config, saved_params)
     kind = config.kind.to_s
     if config.period_free?

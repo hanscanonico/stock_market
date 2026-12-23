@@ -1,14 +1,7 @@
 <div id="indicator-active-panes" class="indicator-active-panes">
   <% @active_indicator_entries.each do |entry| %>
     <% config = entry[:config] %>
-    <% src_params = indicator_src_params(config, entry[:saved_params]) %>
-    <%= turbo_frame_tag "indicator_#{config.kind}",
-                        src: indicator_instrument_path(@show.asset.symbol, kind: config.kind,
-                                                                           start_date: params[:start_date],
-                                                                           end_date: params[:end_date],
-                                                                           display_currency: params[:display_currency],
-                                                                           **src_params) do %>
-    <% end %>
+    <%= turbo_frame_tag "indicator_#{config.kind}", src: indicator_frame_src(@show.asset, config, entry[:saved_params]) %>
   <% end %>
 </div>
 

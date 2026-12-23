@@ -15,7 +15,7 @@ class UserChartPreferencesController < ApplicationController
 
     # Another tab may have saved it since this page was drawn.
     entry = @preference.enabled_indicators.find { |e| e["kind"] == kind } || append_indicator_entry(@config)
-    @frame_src = indicator_frame_src(@config, entry.fetch("params", {}))
+    @frame_src = helpers.indicator_frame_src(@asset, @config, entry.fetch("params", {}))
 
     respond_to do |format|
       format.turbo_stream
@@ -83,17 +83,6 @@ class UserChartPreferencesController < ApplicationController
     @preference.enabled_indicators = @preference.enabled_indicators + [entry]
     @preference.save!
     entry
-  end
-
-  def indicator_frame_src(config, saved_params)
-    indicator_instrument_path(
-      @asset.symbol,
-      kind: config.kind,
-      start_date: params[:start_date],
-      end_date: params[:end_date],
-      display_currency: params[:display_currency],
-      **helpers.indicator_src_params(config, saved_params)
-    )
   end
 
   def default_params_for(config)
