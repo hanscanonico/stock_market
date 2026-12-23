@@ -88,6 +88,23 @@ RSpec.describe "Guides on a phone", :js do
     end
   end
 
+  it "show the whole table of dividend funds in crashes on a 320 px screen", :aggregate_failures do
+    months = Array.new(5 * 12) { |i| Date.new(2009, 12, 1) >> i }
+    { "^SP500TR" => :index, "SCHD" => :etf, "JEPI" => :etf }.each do |symbol, type|
+      seed_asset_values(create(type, symbol: symbol), months) { |date, _i| { close: date.month < 7 ? date.year : 50 } }
+    end
+    emulate_width(320)
+
+    %w[/articles/dividend-investing /fr/articles/investir-dans-les-dividendes].each do |path|
+      visit path
+
+      expect(page).to have_css(".article-table-compact tbody tr", count: 3).and have_css("thead th", text: /\A20\d\d\z/, count: 5)
+      expect(page.evaluate_script(<<~JS)).to eq(0), path
+        (wrap => wrap.scrollWidth - wrap.clientWidth)(document.querySelector(".article-table-compact").parentElement)
+      JS
+    end
+  end
+
   it "show the whole tables of RSI readings on a 320 px screen", :aggregate_failures do
     sessions = (Date.new(2024, 10, 1)..).lazy.select(&:on_weekday?).first(110)
     closes = Array.new(30) { |i| 9_100 + (i % 2) } + ([7_000] * 10) + ([9_800] * 70)

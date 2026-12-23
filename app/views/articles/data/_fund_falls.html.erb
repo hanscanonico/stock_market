@@ -1,0 +1,33 @@
+<figure class="article-data">
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.fund_falls.table") %>">
+    <table class="article-table article-table-compact">
+      <colgroup></colgroup>
+      <colgroup span="<%= result.falls.size %>"></colgroup>
+      <thead>
+        <tr>
+          <th scope="col" rowspan="2"><%= t("articles.data.fund_falls.fund") %></th>
+          <th scope="colgroup" colspan="<%= result.falls.size %>"><%= t("articles.data.fund_falls.change") %></th>
+        </tr>
+        <tr>
+          <% result.falls.each do |fall| %>
+            <th scope="col"><%= article_fall_years(fall) %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% [result.index, *result.funds].each do |line| %>
+          <tr>
+            <th scope="row"><%= link_to_instrument line.series.symbol, article_fund_label(line, result.index) %></th>
+            <% line.changes.each do |change| %>
+              <td><%= article_percent(change, precision: 0, unit: false) %></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.fund_falls.caption", index: result.index.series.name, threshold: result.threshold,
+                                              date: l(result.as_of, format: t("articles.data.format.long_date"))) %>
+  </figcaption>
+</figure>

@@ -97,6 +97,18 @@
 
 <p class="article-cta"><%= link_to "Compare SCHD with the S&P 500 in the simulator", article_simulation_path("SCHD", amount: 200, start_date: "2012-01-01", compare_with: "VOO"), class: "btn btn-primary" %></p>
 
+<h2>Do dividend funds fall less in a crash?</h2>
+
+<p>Not always. The table takes every fall of 15% or more in the S&amp;P 500 since 2007 and shows how each fund did between the same two days. A dash means that the fund did not exist yet.</p>
+
+<%= article_fund_falls "SCHD", "VYM", "VIG", "DVY", "JEPI", index: "^SP500TR", since: "2007-01-01" %>
+
+<p>Much depends on what drives the fall. In 2007–2009, banks and insurers were at the center of it: <%= link_to_instrument "XLF", "XLF" %>, a fund of US financial companies, lost more than four fifths of its value between those two days. DVY, which tends to hold many financial stocks, fell further than the index, and so did VYM. Both did it again in early 2020.</p>
+
+<p>In 2022 it was the other way round. Technology stocks lost about a third (<%= link_to_instrument "XLK", "XLK" %>), energy stocks rose (<%= link_to_instrument "XLE", "XLE" %>), and every fund in the table fell less than the index.</p>
+
+<p>VIG, which picks companies that keep raising their dividend and leaves out the highest yields, fell less than the index in 2007–2009 and in 2020 too. Large falls are rare, though, so this is a short record, and SCHD and JEPI did not exist during the worst one.</p>
+
 <h2>How are dividends taxed in the US?</h2>
 
 <p>In a taxable account, US dividends fall into two groups:</p>
