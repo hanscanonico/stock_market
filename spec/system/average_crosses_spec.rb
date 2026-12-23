@@ -22,10 +22,10 @@ RSpec.describe "Golden and death crosses" do
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "opens from the footer with the last cross, what followed and each pair", :aggregate_failures do
+    it "opens from the list of statistics with the last cross, what followed and each pair", :aggregate_failures do
       seed("^GSPC")
-      visit root_path
-      within("footer") { click_link "Golden and death crosses" }
+      visit "/market-statistics"
+      within("main") { click_link "Golden and death crosses" }
 
       expect(page).to have_current_path("/golden-death-crosses")
       expect(state("S&P 500")).to start_with("The last cross was a golden cross, on ")

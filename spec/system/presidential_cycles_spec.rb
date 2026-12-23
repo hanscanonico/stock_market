@@ -20,10 +20,10 @@ RSpec.describe "Presidential cycle" do
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "opens from the footer and shows each year of a term, then every term", :aggregate_failures do
+    it "opens from the list of statistics and shows each year of a term, then every term", :aggregate_failures do
       seed_index
-      visit root_path
-      within("footer") { click_link "Presidential cycle" }
+      visit "/market-statistics"
+      within("main") { click_link "Presidential cycle" }
 
       expect(page).to have_text("2026 is the second year of the term that began in 2025, and 2027 will be a third year. " \
                                 "The S&P 500 is at +5.0% for 2026, on closes up to Dec 21, 2026.")

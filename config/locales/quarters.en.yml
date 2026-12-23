@@ -6,7 +6,7 @@ en:
       description: "Every quarter of the S&P 500 since 1950 and the CAC 40 since 1990, year by year: how often each one rises, the best, the worst and the latest."
     llms_txt:
       title: "Quarterly returns of the S&P 500 and the CAC 40"
-      description: "The change of each quarter and year since 1950 and 1990, how often each quarter of the year rises, its average, its best and its worst, and the latest quarter up to the last close."
+      description: "The S&P 500 since 1950 and the CAC 40 since 1990, quarter by quarter: how often each quarter of the year rises, its average, its best and its worst, and the latest one up to the last close."
     title: "Quarterly returns of the S&P 500 and the CAC 40"
     intro: "What each index did in every quarter, year by year, and which quarter of the year has been the strongest. The latest quarter is worked out again after each session."
     name: "Q%{number} %{year}"

@@ -20,9 +20,9 @@ RSpec.describe "Round-number milestones" do
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "opens from the footer and dates each level of each market", :aggregate_failures do
-      visit root_path
-      within("footer") { click_link "Round-number milestones" }
+    it "opens from the list of statistics and dates each level of each market", :aggregate_failures do
+      visit "/market-statistics"
+      within("main") { click_link "Round-number milestones" }
 
       expect(names).to eq(["S&P 500", "Nasdaq 100", "Bitcoin", "CAC 40"])
       expect(page).to have_text("On Apr 22, 2024, it closed at 2,100 points. It has never closed above 3,000 points, which is 42.9% higher.")

@@ -27,10 +27,10 @@ RSpec.describe "Triple witching days" do
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "opens from the footer with the next dates and each past one", :aggregate_failures do
+    it "opens from the list of statistics with the next dates and each past one", :aggregate_failures do
       seed_both
-      visit root_path
-      within("footer") { click_link "Triple witching days" }
+      visit "/market-statistics"
+      within("main") { click_link "Triple witching days" }
 
       expect(page).to have_current_path("/triple-witching-days")
       expect(page).to have_title(/\ATriple Witching 2027: Dates/)

@@ -6,7 +6,7 @@ en:
       description: "What $100 a month in the S&P 500 became from every starting year since 1988, dividends included, and how the best and worst 10, 20 and 30-year plans ended."
     llms_txt:
       title: "What $100 a month in the S&P 500 became"
-      description: "Results of investing $100 on the first session of every month in the S&P 500 (dividends included, since 1988) and €100 in the CAC 40 (since 1990): worst, middle and best of every finished plan of 10, 20 and 30 years, and the value today from each starting year."
+      description: "What $100 a month in the S&P 500 (since 1988, dividends included) and €100 in the CAC 40 (since 1990) became, over every period of 10, 20 and 30 years and from each starting year to today."
     title: "$100 a month in the S&P 500: what it became"
     intro: "These tables show what the same amount invested on the first session of every month became. They use past closing prices, not an assumed rate of return."
     headline: "%{amount} a month for %{years} years is %{paid} paid in. One such plan starts every month. Of the %{total} that have finished, as many ended above %{median} as below it, and %{losing} ended with less than was paid in. The worst, from %{from} to %{to}, ended at %{worst}."

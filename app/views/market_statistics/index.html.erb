@@ -1,0 +1,26 @@
+<% set_seo(title: t("market_statistics.seo.title"), description: t("market_statistics.seo.description", count: @page.count), canonical: market_statistics_path) %>
+<div class="container article-page">
+  <header class="articles-index-header">
+    <h1 class="articles-index-title"><%= t("market_statistics.title") %></h1>
+    <p class="articles-index-intro"><%= t("market_statistics.intro", count: @page.count) %></p>
+    <nav class="articles-topics" aria-label="<%= t("market_statistics.topics") %>">
+      <% @page.sections.each do |section| %>
+        <%= link_to section.name, "##{section.key}", class: "articles-topic", data: { turbo: false } %>
+      <% end %>
+    </nav>
+  </header>
+
+  <% @page.sections.each do |section| %>
+    <section id="<%= section.key %>" class="articles-section">
+      <h2 class="articles-section-title"><%= section.name %></h2>
+      <div class="articles-grid">
+        <% section.pages.each do |page| %>
+          <article class="article-card">
+            <h3 class="article-card-title"><%= link_to page.name, page.path, class: "article-card-link" %></h3>
+            <p class="article-card-description"><%= page.description %></p>
+          </article>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
+</div>

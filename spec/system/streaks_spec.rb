@@ -22,9 +22,9 @@ RSpec.describe "Winning and losing streaks" do
       seed("^GSPC", "1957-03-01" => 10, "1957-03-04" => 100, "1957-03-05" => 95, "1957-03-06" => 90)
     end
 
-    it "opens from the footer on the CAC 40 in French, with the runs in progress first", :aggregate_failures do
-      visit "/fr"
-      within("footer") { click_link "Séries de hausses et de baisses" }
+    it "opens from the list of statistics on the CAC 40 in French, with the runs in progress first", :aggregate_failures do
+      visit "/fr/market-statistics"
+      within("main") { click_link "Séries de hausses et de baisses" }
 
       expect(page).to have_current_path("/fr/winning-and-losing-streaks")
       expect(first("h2").text).to eq("CAC 40")

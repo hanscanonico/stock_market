@@ -32,10 +32,10 @@ RSpec.describe "Turn of the month" do
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "opens from the footer with the answer, each decade and each year", :aggregate_failures do
+    it "opens from the list of statistics with the answer, each decade and each year", :aggregate_failures do
       %w[^GSPC ^FCHI].each { |symbol| seed_prices(symbol) }
-      visit root_path
-      within("footer") { click_link "Turn of the month" }
+      visit "/market-statistics"
+      within("main") { click_link "Turn of the month" }
 
       expect(page).to have_current_path("/turn-of-the-month")
       expect(page).to have_text("Since 2025, the average change of the S&P 500 was +1.00% on these sessions, against −0.05% on the others.")

@@ -6,7 +6,7 @@ fr:
       description: "« Tel janvier, telle année » : ce qu'ont fait le CAC 40 et le S&P 500 de février à décembre après un mois de janvier en hausse ou en baisse, année par année."
     llms_txt:
       title: "Baromètre de janvier du CAC 40 et du S&P 500"
-      description: "Cinq premières séances, janvier, février à décembre et année entière, pour chaque année, et combien de fois l'indice a monté après un mois de janvier en hausse ou en baisse."
+      description: "Janvier donne-t-il le ton de l'année\u00a0? Les cinq premières séances, janvier et la suite de chaque année, et combien de fois l'indice a monté après un mois de janvier en hausse ou en baisse."
     title: "Le baromètre de janvier, année par année"
     intro: "Un dicton de Wall Street veut que l'année entière suive le mois de janvier, et certains lisent déjà ainsi les cinq premières séances. Voici ce que chaque indice a fait de là jusqu'à la fin de l'année."
     latest:

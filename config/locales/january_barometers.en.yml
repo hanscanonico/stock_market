@@ -6,7 +6,7 @@ en:
       description: "“As January goes, so goes the year”: what the S&P 500 and the CAC 40 did after a January that rose or fell, and after the first five sessions, for every year."
     llms_txt:
       title: "January barometer of the S&P 500 and the CAC 40"
-      description: "First five sessions, January, February to December and full year, for every year, with how often the index rose after an up or a down January."
+      description: "Whether January sets the tone for the year: the first five sessions, January and the rest of every year, and how often the index rose after an up or a down January."
     title: "The January barometer, year by year"
     intro: "A Wall Street saying holds that as January goes, so goes the year, and some already read the first five sessions that way. Here is what each index did from there to the end of the year."
     latest:

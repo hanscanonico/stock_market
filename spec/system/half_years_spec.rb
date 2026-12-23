@@ -26,9 +26,9 @@ RSpec.describe "Sell in May" do
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "opens from the footer and gives both halves of every year", :aggregate_failures do
-      visit root_path
-      within("footer") { click_link "Sell in May" }
+    it "opens from the list of statistics and gives both halves of every year", :aggregate_failures do
+      visit "/market-statistics"
+      within("main") { click_link "Sell in May" }
 
       expect(names).to eq(["S&P 500", "CAC 40"])
       expect(page).to have_text("From November 2024 to April 2025, up to the close of Jan 15, 2025: +4.0%")

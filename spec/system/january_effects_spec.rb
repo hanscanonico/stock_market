@@ -19,11 +19,11 @@ RSpec.describe "January effect" do
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "opens from the footer with the answer, each month and each January", :aggregate_failures do
+    it "opens from the list of statistics with the answer, each month and each January", :aggregate_failures do
       travel_to(Time.utc(2026, 12, 23, 9))
       seed_prices(Date.new(2026, 11, 30))
-      visit root_path
-      within("footer") { click_link "January effect" }
+      visit "/market-statistics"
+      within("main") { click_link "January effect" }
 
       expect(page).to have_current_path("/january-effect")
       expect(page).to have_css("h1", text: "The January effect, year by year", exact_text: true)
