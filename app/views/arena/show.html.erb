@@ -42,7 +42,12 @@
     <% if @agent_page.chart? %>
       <section class="arena-panel">
         <h2 class="arena-panel-title"><%= t("arena.agent.equity") %></h2>
-        <p class="text-sm text-muted m-0"><%= t("arena.agent.equity_note") %></p>
+        <p class="text-sm text-muted m-0">
+          <%= t("arena.agent.equity_note") %>
+          <% if @agent_page.outage %>
+            <%= arena_outage_note(@agent_page.outage) %>
+          <% end %>
+        </p>
         <%= render "arena/line_chart", data: @agent_page.chart_data, options: @agent_page.chart_options, label: t("arena.agent.equity") %>
       </section>
     <% end %>

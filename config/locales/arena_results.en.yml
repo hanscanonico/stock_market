@@ -23,10 +23,12 @@ en:
       first_end: "No round of this length has finished yet. The first one ends on %{date}."
       flags:
         began_late: "Began late: it was due on %{due_on}"
+        paused: "Paused for %{days} days by an outage"
         closed_late: "Closed late, after an outage"
         provisional: "Provisional: at least one agent has not closed yet"
       notes:
         began_late: "This round began on %{started_on} instead of %{due_on}."
+        paused: "The Arena was down from %{from} to %{to}: no agent could trade, and each one kept what it held."
         closed_late: "This round was due to end on %{ends_on}. It closed late because the Arena was down."
         provisional: "These standings are provisional: at least one agent has not closed this round yet."
       priced_a_session_back: "Before %{date}, most assets were traded and valued at the close of the session before each date shown. The S&P 500 is measured between those same closes."

@@ -27,15 +27,19 @@ module ArenaResultsHelper
 
   # What sets a round apart from a normal one.
   def arena_round_flags(round)
-    { began_late: round.began_late?, closed_late: round.closed_late?, provisional: round.provisional? }
-      .filter_map { |flag, applies| flag if applies }
+    { began_late: round.began_late?, paused: round.outage, closed_late: round.closed_late?,
+      provisional: round.provisional? }.select { |_flag, applies| applies }.keys
   end
 
   # In a few words for the list of rounds (+flags+), or in full sentences (+notes+).
   def arena_round_remarks(round, scope)
     dates = { started_on: arena_date(round.started_on), due_on: arena_date(round.due_on),
-              ends_on: arena_date(round.ends_on) }
+              ends_on: arena_date(round.ends_on), **arena_outage_dates(round.outage) }
     arena_round_flags(round).map { |flag| t(flag, scope: "arena.results.#{scope}", **dates) }
+  end
+
+  def arena_outage_note(outage)
+    t("arena.results.notes.paused", **arena_outage_dates(outage))
   end
 
   def arena_no_result_text(results)
@@ -52,6 +56,12 @@ module ArenaResultsHelper
   end
 
   private
+
+  def arena_outage_dates(outage)
+    return {} if outage.nil?
+
+    { from: arena_date(outage.from), to: arena_date(outage.to), days: outage.days }
+  end
 
   # A late joiner is compared from its own first day, which the sentence has to say.
   def arena_winner_sentence(round)

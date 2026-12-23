@@ -33,6 +33,30 @@ RSpec.describe "Alpha Arena — finished rounds" do
                                                   /2 Crypto Degen\s+Joined on Dec 18, 2026/])
   end
 
+  it "says so on every page of a round that an outage interrupted", :aggregate_failures do
+    year = create(:arena_agent, horizon: "year", name: "Year Agent", slug: "year-agent")
+    settled = create(:arena_round, :settled, agent: year, started_on: Date.new(2025, 1, 1), ends_on: Date.new(2025, 12, 31), rank: 1)
+    running = create(:arena_round, agent: year, started_on: Date.new(2026, 1, 1), ends_on: Date.new(2026, 12, 31))
+    [settled, running].product(%w[07-11 07-12 09-07 09-08]).each do |round, day|
+      create(:arena_snapshot, round: round, date: Date.parse("#{round.started_on.year}-#{day}"))
+    end
+
+    visit arena_results_path(horizon: "year")
+    expect(page).to have_css("tbody tr", text: "Paused for 56 days by an outage")
+
+    visit "/alpha-arena/results/year/2025-12-31"
+    expect(page).to have_text("The Arena was down from Jul 13, 2025 to Sep 6, 2025: no agent could trade")
+
+    visit alpha_arena_path(horizon: "year")
+    expect(page).to have_text("The Arena was down from Jul 13, 2026 to Sep 6, 2026: no agent could trade")
+
+    click_link "Year Agent"
+    expect(page).to have_css(".arena-panel", text: "The Arena was down from")
+
+    visit alpha_arena_path(horizon: "week")
+    expect(page).to have_no_text("The Arena was down")
+  end
+
   it "lists the finished rounds of a horizon, or the day the first one ends", :aggregate_failures do
     first_end = 9.days.from_now.to_date
     create(:arena_round, horizon: "year", ends_on: first_end)
