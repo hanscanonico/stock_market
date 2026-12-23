@@ -124,6 +124,22 @@ RSpec.describe Assets::ReturnsStripService do
       end
     end
 
+    context "with a converted bar dated after today" do
+      let(:fx_pair) { create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD") }
+
+      before do
+        seed_asset_values(asset, [today - 10, today + 2]) { { close: 100.0 } }
+        rates = { today - 10 => 1.0, today => 1.1, today + 2 => 2.0 }
+        seed_asset_values(fx_pair, rates.keys) { |date, _i| { close: rates.fetch(date) } }
+      end
+
+      it "prices it at the rate of its own day" do
+        cells = described_class.call(asset: asset, source_currency: "USD", target_currency: "EUR", today: today)
+
+        expect(cells.find { |cell| cell[:label] == "1W" }[:value]).to be_within(0.001).of(-50.0)
+      end
+    end
+
     context "with a bar exactly on a window's start" do
       def week_return(closes)
         seed_asset_values(asset, closes.keys) { |date, _i| { close: closes.fetch(date) } }

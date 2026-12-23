@@ -52,9 +52,7 @@ module Assets
                              converted = Currencies::ConverterService.call(
                                asset_values: @asset.asset_values.order(date: :asc),
                                source_currency: @source_currency,
-                               target_currency: @target_currency,
-                               start_date: nil,
-                               end_date: @today
+                               target_currency: @target_currency
                              )
                              converted.map { |v| [v.date, v.close] }
                            end
