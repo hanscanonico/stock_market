@@ -8,6 +8,8 @@ module LiveQuotes
     ASKED_FOR = 10.seconds
     UNKNOWN_FOR = 1.hour
     REQUESTS_PER_MINUTE = 30
+    # Lists cost the most requests, and must not use up those of the pages about one asset.
+    LIST_REQUESTS_PER_MINUTE = 20
     # The nightly imports drain within 7 minutes; a run that never ends must not stop the quotes for good.
     IMPORT_WINDOW = 20.minutes
 
@@ -23,24 +25,27 @@ module LiveQuotes
       # The source answers from several caches, so a later answer can hold an older price.
       def write(quotes, asked:)
         kept = read(quotes.map(&:symbol))
-        quotes.each do |quote|
-          newest = [quote, kept[quote.symbol]].compact.max_by(&:at)
-          Rails.cache.write(key(quote.symbol), newest.with(fetched_at: quote.fetched_at), expires_in: KEPT_FOR)
+        newest = quotes.to_h do |quote|
+          latest = [quote, kept[quote.symbol]].compact.max_by(&:at)
+          [key(quote.symbol), latest.with(fetched_at: quote.fetched_at)]
         end
+        Rails.cache.write_multi(newest, expires_in: KEPT_FOR)
         settle(quotes.map(&:symbol), asked)
       end
 
-      # Each symbol is fetched once at a time, however many people look at it.
+      # Each symbol is fetched once at a time, however many people look at it. A lock per symbol would cost the
+      # cache four statements each, so two pages asking in the same instant can both be served.
       def ask_for(symbols)
-        return if paused?
+        return if symbols.empty? || paused?
 
-        asked = symbols.select do |symbol|
-          Rails.cache.write(asked_key(symbol), "asked", unless_exist: true, expires_in: ASKED_FOR)
-        end
-        RefreshLiveQuotesJob.perform_later(asked) if asked.any?
+        asked = symbols - answers_to(symbols).keys
+        return if asked.empty?
+
+        mark(asked, "asked", ASKED_FOR)
+        RefreshLiveQuotesJob.perform_later(asked)
       end
 
-      def awaited?(symbol) = Rails.cache.read(asked_key(symbol)) == "asked"
+      def awaited?(*symbols) = answers_to(symbols).value?("asked")
 
       def pause(duration) = Rails.cache.write("live_quotes/paused", true, expires_in: duration)
 
@@ -50,18 +55,31 @@ module LiveQuotes
           AssetSyncRun.status_running.exists?(created_at: IMPORT_WINDOW.ago..)
       end
 
-      def request_allowed?
-        minute = Time.current.to_i / 60
-        Rails.cache.increment("live_quotes/requests/#{minute}", 1, expires_in: 2.minutes).to_i
-             .between?(1, REQUESTS_PER_MINUTE)
+      def request_allowed?(list: false)
+        (!list || within?(LIST_REQUESTS_PER_MINUTE, "list_requests")) && within?(REQUESTS_PER_MINUTE, "requests")
       end
 
       private
 
       # A symbol the source left out isn't asked for again at once.
       def settle(answered, asked)
-        (asked & answered).each { |symbol| Rails.cache.delete(asked_key(symbol)) }
-        (asked - answered).each { |symbol| Rails.cache.write(asked_key(symbol), "unknown", expires_in: UNKNOWN_FOR) }
+        Rails.cache.delete_multi((asked & answered).map { |symbol| asked_key(symbol) })
+        mark(asked - answered, "unknown", UNKNOWN_FOR)
+      end
+
+      def mark(symbols, answer, duration)
+        Rails.cache.write_multi(symbols.to_h { |symbol| [asked_key(symbol), answer] }, expires_in: duration)
+      end
+
+      # { symbol => "asked" or "unknown" }
+      def answers_to(symbols)
+        keys = symbols.index_by { |symbol| asked_key(symbol) }
+        Rails.cache.read_multi(*keys.keys).transform_keys(keys)
+      end
+
+      def within?(most, counter)
+        minute = Time.current.to_i / 60
+        Rails.cache.increment("live_quotes/#{counter}/#{minute}", 1, expires_in: 2.minutes).to_i.between?(1, most)
       end
 
       def key(symbol) = "live_quotes/v1/#{symbol}"

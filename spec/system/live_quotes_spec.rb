@@ -104,4 +104,30 @@ RSpec.describe "Live quotes", :js do
       end
     end
   end
+
+  it "follows the prices of a list, and leaves the other rows alone", :aggregate_failures do
+    create(:stock, symbol: "MSFT", name: "Microsoft", currency: "USD", current_price: 200, current_price_date: 2.days.ago.to_date)
+    visit instruments_path
+    expect(page).to have_css(".asset-table-row", text: "$100.00")
+
+    publish(live_quote("AAPL", price: 102.5))
+    come_back_to_the_page
+    expect(page).to have_css(".asset-table-row", text: "$102.50\nLive").and have_css(".asset-table-change", text: "+2.50%")
+    expect(page).to have_css(".asset-table-row", text: "$200.00\nClose")
+  end
+
+  it "keeps the text somebody selected in a row that didn't change" do
+    create(:stock, symbol: "MSFT", name: "Microsoft", currency: "USD", current_price: 200, current_price_date: 2.days.ago.to_date)
+    publish(live_quote("AAPL", price: 101.0), live_quote("MSFT", price: 205.0))
+    visit instruments_path
+    page.execute_script(<<~JS)
+      const price = [...document.querySelectorAll(".asset-table-price")].find(cell => cell.textContent.includes("205"))
+      getSelection().selectAllChildren(price)
+    JS
+
+    publish(live_quote("AAPL", price: 102.5), live_quote("MSFT", price: 205.0))
+    come_back_to_the_page
+    expect(page).to have_css(".asset-table-row", text: "$102.50")
+    expect(page.evaluate_script("getSelection().toString()")).to include("$205.00")
+  end
 end

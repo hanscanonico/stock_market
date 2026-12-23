@@ -34,6 +34,8 @@ class AssetsController < ApplicationController
 
     assets = @list_order.apply(Asset.search(@search_query).in_category(@selected_category))
     @pagy, @assets = pagy(assets)
+    # Ranked by the change of the last close, so the rows show that one.
+    @list = LiveQuotes::PriceList.new(@assets, live: @list_order.sort.nil?)
     @suggestions = @assets.any? ? [] : Assets::SearchSuggestionsService.call(query: @search_query)
     @listing_canonical = root_url(page: (@pagy.page if @pagy.page > 1))
   end

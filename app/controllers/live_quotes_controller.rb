@@ -11,11 +11,21 @@ class LiveQuotesController < ApplicationController
 
   def markets
     @markets = LiveQuotes::Markets.build
-    LiveQuotes::Board.ask_for(@markets.stale_symbols)
-    answer_until(@markets.next_update)
+    answer_with(@markets)
+  end
+
+  def list
+    symbols = params.expect(:symbols).split(",").first(LiveQuotes::PriceList::MOST)
+    @list = LiveQuotes::PriceList.new(Asset.where(symbol: symbols))
+    answer_with(@list)
   end
 
   private
+
+  def answer_with(list)
+    LiveQuotes::Board.ask_for(list.stale_symbols)
+    answer_until(list.next_update)
+  end
 
   def answer_until(seconds)
     response.headers["X-Next-Update"] = seconds.to_s

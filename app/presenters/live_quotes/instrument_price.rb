@@ -37,8 +37,9 @@ module LiveQuotes
 
     def stale? = @quote.nil? || @quote.stale?(@now)
 
-    def next_update
-      return WHEN_AWAITED if Board.awaited?(asset.symbol)
+    def next_update = Board.awaited?(asset.symbol) ? WHEN_AWAITED : pace
+
+    def pace
       return WITHOUT_A_QUOTE if @quote.nil?
 
       @quote.trading?(@now) ? WHILE_TRADING : until_the_opening

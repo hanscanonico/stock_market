@@ -48,6 +48,17 @@ RSpec.describe RefreshLiveQuotesJob do
     expect(described_class).to have_been_enqueued.with(%w[AAPL]).once
   end
 
+  it "stops earlier for a list than for one symbol", :aggregate_failures do
+    freeze_time do
+      LiveQuotes::Board::LIST_REQUESTS_PER_MINUTE.times { LiveQuotes::Board.request_allowed?(list: true) }
+      described_class.perform_now(%w[AAPL MSFT])
+      expect(source).not_to have_received(:call)
+
+      described_class.perform_now(%w[AAPL])
+      expect(source).to have_received(:call).once
+    end
+  end
+
   it "stops at the limit of requests" do
     freeze_time do
       LiveQuotes::Board::REQUESTS_PER_MINUTE.times { LiveQuotes::Board.request_allowed? }

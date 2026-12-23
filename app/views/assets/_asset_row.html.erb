@@ -1,3 +1,4 @@
+<% asset = live.asset %>
 <tr class="asset-table-row">
   <td class="asset-table-watchlist">
     <%= render "shared/watchlist_toggle", asset: asset, **local_assigns.slice(:item_id) %>
@@ -15,21 +16,6 @@
       <%= category_display_name(asset.category) %>
     </span>
   </td>
-  <td class="asset-table-price">
-    <% if asset.current_price %>
-      <%= instrument_price(asset, asset.current_price) %>
-      <% if asset.current_price_date %>
-        <span class="asset-table-price-date"><%= t("assets.index.price_close", date: l(asset.current_price_date, format: :session)) %></span>
-      <% end %>
-    <% else %>
-      <span class="text-muted">—</span>
-    <% end %>
-  </td>
-  <td class="asset-table-change">
-    <% if (change = asset.daily_change) %>
-      <%= render "assets/daily_change", change: change, points: asset.rate? %>
-    <% else %>
-      <span class="text-muted">—</span>
-    <% end %>
-  </td>
+  <td class="asset-table-price" id="<%= dom_id(asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></td>
+  <td class="asset-table-change" id="<%= dom_id(asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></td>
 </tr>

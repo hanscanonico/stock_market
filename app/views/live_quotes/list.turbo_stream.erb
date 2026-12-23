@@ -1,0 +1,4 @@
+<% @list.prices.select(&:quoted?).each do |live| %>
+  <%= turbo_stream.update dom_id(live.asset, :live_price), method: :morph, partial: "live_quotes/row_price", locals: { live: live } %>
+  <%= turbo_stream.update dom_id(live.asset, :live_change), method: :morph, partial: "live_quotes/row_change", locals: { live: live } %>
+<% end %>

@@ -15,6 +15,7 @@ fr:
       btcusd: "Bitcoin"
       gcf: "Or"
       eurusdx: "EUR/USD"
+    list_note: "Les prix suivent les marchés pendant leur ouverture. Les autres sont des clôtures quotidiennes, avec leur date."
     clock: "%H:%M"
     time: "%{date}, %{time} %{place}"
     place: "à %{city}"
