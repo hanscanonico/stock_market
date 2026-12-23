@@ -19,8 +19,8 @@ module Arena
 
     def initialize(agent:, paginate: FIRST_PAGE)
       @agent = agent
-      @round  = agent.current_round
-      @latest = Asset.newest_price_date
+      @round = agent.current_round
+      @standing = Standing.of([@round])[@round.id] if @round
       @paginate = paginate
     end
 
@@ -41,18 +41,14 @@ module Arena
       Arena::StrategyRegistry.settings_for(@agent.strategy_key, @agent.config)
     end
 
-    def current_value
-      Arena::Valuation.sum(marks, cash: @round.cash_balance) if @round && @latest
-    end
-
-    def current_return
-      @round&.return_pct_at(current_value)
-    end
+    def valued_on = @standing&.on
+    def current_value = @standing&.value
+    def current_return = @standing&.return_pct
 
     def benchmark_return
       return @benchmark_return if defined?(@benchmark_return)
 
-      @benchmark_return = (@round.benchmark_return_pct_on(@latest) if current_return)
+      @benchmark_return = @standing&.benchmark_return_pct
     end
 
     def edge
@@ -104,7 +100,7 @@ module Arena
     end
 
     def positions
-      return [] unless @round && @latest
+      return [] unless @standing
 
       @positions ||= begin
         fees = buy_fees(marks.map { |mark| mark.position.asset_id })
@@ -148,7 +144,7 @@ module Arena
     private
 
     def marks
-      @marks ||= Arena::Valuation.new(market: Arena::StoredMarket.new, on: @latest)
+      @marks ||= Arena::Valuation.new(market: Arena::StoredMarket.new, on: valued_on)
                                  .marks(holdings)
     end
 

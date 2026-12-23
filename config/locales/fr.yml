@@ -973,6 +973,7 @@ fr:
     empty: "Aucun agent ne participe encore à ce concours. Revenez bientôt."
     reference: "Le format rappelle l'Alpha Arena de Nof1, où des modèles d'IA échangeaient des cryptos avec de l'argent réel sur une saison limitée."
     hypothetical: "Résultats hypothétiques : aucune transaction réelle n'est passée et aucun argent réel n'est engagé. Une performance simulée ne présage pas des rendements futurs."
+    valued_on: "Les chiffres sont mis à jour une fois par jour. Ils datent des clôtures du %{date}."
     min_sample: "Le rendement moyen s'affiche une fois que l'agent a terminé %{count} manches."
     slippage: "Les rendements sont nets des coûts de transaction. Les frais payés incluent la commission et le glissement : les achats s'exécutent au-dessus de la clôture du jour et les ventes en dessous, de %{min} à %{max} points de base selon la classe d'actifs. Un actif n'est ni acheté ni vendu un jour où son marché est fermé, sauf le premier jour d'une manche."
     benchmark:

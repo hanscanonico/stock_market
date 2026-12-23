@@ -104,6 +104,7 @@ RSpec.describe "Alpha Arena" do
     create(:stock_value, asset: stock, date: Date.current, base_price: 100)
     round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
     create(:arena_position, round: round, asset: stock, shares: 10)
+    value_round(round)
 
     visit alpha_arena_agent_path(agent.slug)
 
@@ -123,6 +124,7 @@ RSpec.describe "Alpha Arena" do
       round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
       create(:arena_position, round: round, asset: fresh, shares: 10)
       create(:arena_position, round: round, asset: gone, shares: 10)
+      value_round(round)
 
       visit alpha_arena_agent_path(agent.slug)
 
@@ -141,6 +143,7 @@ RSpec.describe "Alpha Arena" do
     round = create(:arena_round, agent: agent, cash_balance: 0, starting_cash: 100_000)
     create(:arena_position, round: round, asset: pair, shares: 19_980.02, entry_price: 6.8, entry_usd_price: 1)
     create(:arena_trade, round: round, asset: pair, shares: 19_980.02, price: 6.8, fee: 19.98, cash_delta: -20_000)
+    value_round(round)
 
     visit alpha_arena_agent_path(agent.slug)
 
@@ -246,6 +249,7 @@ RSpec.describe "Alpha Arena" do
     create(:arena_round, :settled, horizon: "week", started_on: Date.current - 10, rank: 1)
     spy = create(:etf, symbol: "SPY")
     [20, 0].each { |days| create(:stock_value, asset: spy, date: Date.current - days, base_price: 500) }
+    Arena::Round.status_open.each { |round| value_round(round) }
 
     visit alpha_arena_path(horizon: "year")
 

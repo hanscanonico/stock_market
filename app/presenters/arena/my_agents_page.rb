@@ -30,37 +30,27 @@ module Arena
     end
 
     def rows
-      @rows ||= agents.map { |agent| row_for(agent) }
+      @rows ||= begin
+        rounds = agents.index_with(&:current_round)
+        standings = Standing.of(rounds.values.compact)
+        rounds.map { |agent, round| row_for(agent, standings[round&.id]) }
+      end
     end
 
     private
 
-    def row_for(agent)
-      round = agent.current_round
-      value = portfolio_value(round)
+    def row_for(agent, standing)
       {
         agent: agent,
         email_switch: (email_switch(agent) if Entitlement.email_arena_trades?(@user)),
         label: Arena::StrategyRegistry.label_for(agent.strategy_key),
-        current_value: value,
-        current_return: round&.return_pct_at(value)
+        current_value: standing&.value,
+        current_return: standing&.return_pct
       }
     end
 
     def email_switch(agent)
       { action: agent.email_trades? ? "turn_off" : "turn_on", email_trades: !agent.email_trades? }
-    end
-
-    def portfolio_value(round)
-      return nil if round.nil? || latest_date.nil?
-
-      Arena::ValuationService.call(round: round, on: latest_date)
-    end
-
-    def latest_date
-      return @latest_date if defined?(@latest_date)
-
-      @latest_date = Asset.newest_price_date
     end
   end
 end

@@ -18,7 +18,10 @@ RSpec.describe Arena::TradeMailer do
     end
   end
 
-  def mail_for(trades) = described_class.new_trades(user, trades.map(&:id))
+  def mail_for(trades)
+    value_round(round)
+    described_class.new_trades(user, trades.map(&:id))
+  end
 
   it "says in the subject what the agent did" do
     expect(mail_for(trades).subject).to eq("Dip Buyer bought NVDA and sold KO")

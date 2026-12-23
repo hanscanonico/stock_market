@@ -29,12 +29,14 @@ RSpec.describe Arena::MyAgentsPage do
     end
 
     context "with an open round holding a position" do
-      it "computes the live value and return percentage" do
+      it "gives its value and return after its last turn" do
         agent = create(:arena_agent, :owned, user: user, strategy_key: "momentum_5d")
         stock = create(:stock, symbol: "MYA", currency: "USD")
-        create(:stock_value, asset: stock, date: Date.current, base_price: 200)
+        create(:stock_value, asset: stock, date: Date.yesterday, base_price: 200)
         round = create(:arena_round, agent: agent, cash_balance: 5_000, starting_cash: 100_000)
         create(:arena_position, round: round, asset: stock, shares: 10)
+        value_round(round)
+        create(:stock_value, asset: stock, date: Date.current, base_price: 300)
 
         row = described_class.build(user: user).rows.first
 
