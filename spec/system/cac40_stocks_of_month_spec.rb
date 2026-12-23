@@ -43,13 +43,15 @@ RSpec.describe "CAC 40 stocks of a finished month" do
     expect(page).to have_current_path("/cac-40-stocks")
   end
 
-  it "reads in French", :aggregate_failures do
+  it "reads in French, without the index while the prices of its fund are missing", :aggregate_failures do
+    seed_asset_values(create(:index, symbol: "^FCHI"), sessions) { { close: 8000.0 } }
     visit "/fr/cac-40-stocks/2026/11"
 
     expect(page).to have_title(/\APalmarès du CAC 40 en novembre 2026 : meilleures et pires actions/)
     expect(page).to have_css("h1", text: "Les actions du CAC 40 en novembre 2026")
     expect(page).to have_text("1 action sur 3 a monté.").and have_text("Ce sont les membres actuels de l'indice")
     expect(page).to have_no_text(/indice lui-même|un fonds qui le suit/)
+    expect(page.html).to include("Performance médiane\u00a0:", "Depuis\u00a0:")
     expect(page).to have_link("Octobre", href: "/fr/cac-40-stocks/2026/10")
     expect(page).to have_link("Sanofi S.A.", href: "/fr/instruments/SAN.PA")
   end

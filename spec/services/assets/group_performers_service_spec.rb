@@ -56,6 +56,16 @@ RSpec.describe Assets::GroupPerformersService do
     expect(other.median.to_f).to eq(30.0)
   end
 
+  it "stores nothing while one of the assets was never synced", :aggregate_failures do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    stock("UP.PA", 100.0, 110.0, 99.0).update!(last_synced_at: 2.hours.ago)
+    down = stock("DOWN.PA", 100.0, 110.0, 99.0)
+    expect(call.performers.size).to eq(2)
+
+    down.asset_values.find_by(date: sessions[2]).update!(close: 88.0)
+    expect(call.performers.last.change_percent.to_f).to eq(-20.0)
+  end
+
   it "adds the index fund once its own prices arrive, after those of the stocks", :aggregate_failures do
     allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
     stock("UP.PA", 100.0, 110.0, 99.0).update!(last_synced_at: 2.hours.ago)
