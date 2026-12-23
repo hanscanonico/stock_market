@@ -18,6 +18,12 @@ module Arena
       load(horizon, ends_on).first || raise(ActiveRecord::RecordNotFound)
     end
 
+    # { [horizon, ends_on] => the day its last agent closed } for every round that has a page.
+    def self.closing_dates
+      Snapshot.joins(:round).merge(ranked(Agent::HORIZONS)).group("arena_rounds.horizon", "arena_rounds.ends_on")
+              .maximum(:date)
+    end
+
     def self.ranked(horizon)
       Round.status_settled.where(horizon: horizon).where.not(rank: nil)
     end

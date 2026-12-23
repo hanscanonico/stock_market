@@ -224,6 +224,23 @@ RSpec.describe Sitemaps::DocumentService do
         expect(lastmod("#{site}/alpha-arena/results")).to eq("2026-10-26")
       end
 
+      it "lists each finished round once, dated by the day its last agent closed", :aggregate_failures do
+        [Date.new(2026, 10, 12), Date.new(2026, 10, 13)].each_with_index do |closed_on, index|
+          round = create(:arena_round, :settled, horizon: "two_weeks", ends_on: Date.new(2026, 10, 11), rank: index + 1)
+          create(:arena_snapshot, round: round, date: closed_on)
+        end
+
+        expect(lastmod("#{site}/alpha-arena/results/two-weeks/2026-10-11")).to eq("2026-10-13")
+        expect(locs.grep(%r{/results/.+})).to eq(["#{site}/alpha-arena/results/two-weeks/2026-10-11",
+                                                  "#{site}/fr/alpha-arena/results/two-weeks/2026-10-11"])
+      end
+
+      it "leaves out a round that nobody was ranked in, since it has no page" do
+        create(:arena_snapshot, round: create(:arena_round, :settled, rank: nil), date: Date.new(2026, 10, 12))
+
+        expect(locs.grep(%r{/results/.+})).to be_empty
+      end
+
       it "dates the leaderboard by the newest change of a listed agent" do
         expect(lastmod("#{site}/alpha-arena")).to eq("2026-10-31")
       end

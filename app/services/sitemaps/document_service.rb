@@ -129,10 +129,18 @@ module Sitemaps
                                                          lastmod: change_dates.values.max)
       add_localized_urls(builder, "/alpha-arena/results", priority: "0.7", changefreq: "weekly",
                                                           lastmod: Arena::Snapshot.last_settlement_date)
+      add_arena_rounds(builder)
       add_arena_examples(builder)
       agents.each do |id, slug|
         add_localized_urls(builder, "/alpha-arena/#{slug}", priority: "0.6", changefreq: "daily",
                                                             lastmod: change_dates[id])
+      end
+    end
+
+    def add_arena_rounds(builder)
+      Arena::FinishedRound.closing_dates.each do |(horizon, ends_on), date|
+        add_localized_urls(builder, "/alpha-arena/results/#{horizon.dasherize}/#{ends_on.iso8601}",
+                           priority: "0.5", changefreq: "yearly", lastmod: date)
       end
     end
 
