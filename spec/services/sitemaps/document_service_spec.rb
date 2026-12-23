@@ -89,6 +89,13 @@ RSpec.describe Sitemaps::DocumentService do
     expect(xml).not_to include("/best-performing-stocks/2026/12", "/best-performing-stocks/2024/12")
   end
 
+  it "lists each finished month of the CAC 40 stocks", :aggregate_failures do
+    create(:stock, symbol: "OR.PA", currency: "EUR", current_price_date: Date.new(2026, 12, 22))
+
+    expect(xml).to include("<loc>#{site}/cac-40-stocks/2025/01</loc>", "<loc>#{site}/fr/cac-40-stocks/2026/11</loc>")
+    expect(xml).not_to include("/cac-40-stocks/2026/12", "/cac-40-stocks/2024/12")
+  end
+
   it "lists the articles index in both languages" do
     cluster = { "en" => "#{site}/articles", "fr" => "#{site}/fr/articles", "x-default" => "#{site}/articles" }
 

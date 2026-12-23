@@ -23,6 +23,12 @@ module CachedRead
     end
   end
 
+  # Moves when any of the assets is synced. nil, so nothing is stored, while one of them never was.
+  def shared_fingerprint(assets)
+    prints = assets.map(&:cache_fingerprint)
+    Digest::SHA256.hexdigest(prints.sort.join("+")) if prints.any? && prints.all?
+  end
+
   # Marshal raises a TypeError, which Rails lets through, on a Data stored before a deploy changed its members.
   def read_entry(key)
     Rails.cache.read(key)

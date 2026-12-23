@@ -36,10 +36,7 @@ module Markets
 
     def self.finished?(year) = year <= Assets::UsSession.new.last_finished_year.to_i
 
-    def self.months
-      last_month = Assets::UsSession.new.last_finished_month
-      last_month ? (Date.new(FIRST_YEAR)..last_month).select { |date| date.day == 1 } : []
-    end
+    def self.months = Assets::UsSession.new.finished_months(since: Date.new(FIRST_YEAR))
 
     def initialize(dates:)
       @dates = dates
@@ -57,10 +54,7 @@ module Markets
       @assets ||= Asset.where(symbol: GROUPS.values.flatten).index_by(&:symbol)
     end
 
-    def fingerprint
-      prints = assets.values.map(&:cache_fingerprint)
-      Digest::SHA256.hexdigest(prints.sort.join("+")) if prints.any? && prints.all?
-    end
+    def fingerprint = shared_fingerprint(assets.values)
 
     def group(key, symbols)
       rows = symbols.filter_map { |symbol| row(symbol, key) }

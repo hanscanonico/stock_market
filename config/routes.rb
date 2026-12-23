@@ -73,6 +73,8 @@ Rails.application.routes.draw do
     end
     resources :stock_splits, path: "stock-splits", only: :index
     resources :cac40_stocks, path: "cac-40-stocks", only: :index
+    resources :cac40_months, path: "cac-40-stocks/:year", only: :show, param: :month,
+                             constraints: { year: /\d{4}/, month: /0[1-9]|1[0-2]/ }
     resources :largest_etfs, path: "largest-etfs", only: :index
     resources :statistics, path: "index-statistics", only: :index
     resources :holding_periods, path: "holding-periods", only: :index

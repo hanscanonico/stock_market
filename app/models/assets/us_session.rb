@@ -3,6 +3,8 @@
 module Assets
   # The US stocks we follow, at the newest session most of them share.
   class UsSession
+    include SessionMonths
+
     # Below a dollar, one tick is a double-digit move.
     MIN_PRICE = 1
 
@@ -20,14 +22,6 @@ module Assets
     def date
       @date ||= us_stocks.where.not(current_price_date: nil).group(:current_price_date).count
                          .max_by { |date, count| [count, date] }&.first
-    end
-
-    # Most closes arrive hours after the first ones. When a month's last weekday is a holiday, the next session ends it.
-    def last_finished_month
-      return unless date
-
-      next_month = date.next_month.beginning_of_month
-      date >= next_month.prev_weekday ? date.beginning_of_month : date.prev_month.beginning_of_month
     end
 
     # The exchange opens on every year's last weekday.

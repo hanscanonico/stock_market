@@ -1,0 +1,48 @@
+<% set_seo(title: t("cac40_months.seo.title", month: month_and_year(@page.month)),
+           description: t("cac40_months.seo.description", month: month_and_year(@page.month)),
+           canonical: cac40_month_address(@page.month)) %>
+
+<div class="container mt-6">
+  <%= link_to t("cac40_months.back"), cac40_stocks_path, class: "asset-breadcrumb" %>
+  <h1 class="text-2xl font-bold mt-4"><%= t("cac40_months.title", month: month_and_year(@page.month)) %></h1>
+  <p class="text-muted text-sm mt-1"><%= t("performers.period_page.dates", first: l(@page.first_date, format: :session), last: l(@page.last_date, format: :session)) %></p>
+  <p class="mt-4">
+    <%= t("cac40_months.summary", count: @page.risen, total: @page.compared, median: article_percent(@page.median)) %>
+    <% if @page.index_change && @page.index_change_with_dividends %>
+      <%= t("cac40_months.index", change: article_percent(@page.index_change), with_dividends: article_percent(@page.index_change_with_dividends)) %>
+    <% end %>
+  </p>
+
+  <div class="assets-table-container stock-list mt-4">
+    <table class="assets-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("assets.index.table.name") %></th>
+          <th scope="col"><%= l(@page.month, format: "%b %Y") %></th>
+          <% if @page.since? %><th scope="col"><%= t("performers.period_page.since") %></th><% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% @page.performers.each do |performer| %>
+          <tr class="asset-table-row">
+            <td class="asset-table-name"><%= link_to performer.name, instrument_path(performer.symbol), class: "row-link" %></td>
+            <td class="asset-table-change"><%= coloured_return(performer.change_percent) %></td>
+            <% if @page.since? %><td class="asset-table-change"><%= coloured_return(performer.change_since) %></td><% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="text-muted text-sm mt-6">
+    <%= t("cac40_months.method") %>
+    <% if @page.index_change_with_dividends %><%= t("cac40_months.fund") %><% end %>
+    <% if @page.since? %><%= t("cac40_months.since", from: l(@page.last_date, format: :session), to: l(@page.session_date, format: :session)) %><% end %>
+  </p>
+  <p class="text-muted text-sm mt-2">
+    <%= t("cac40_months.members", date: l(@page.checked_on, format: :session)) %>
+    <% if @page.missing_count.positive? %><%= t("cac40_months.missing", count: @page.missing_count) %><% end %>
+  </p>
+  <p class="text-muted text-sm mt-2"><%= t("performers.past") %></p>
+  <%= render "shared/months", months: @page.months, current: @page.month, address: method(:cac40_month_address) %>
+</div>

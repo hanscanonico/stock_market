@@ -3,6 +3,8 @@
 module Assets
   # The stocks of a group that still trade, at the newest session they have all closed.
   class GroupSession
+    include SessionMonths
+
     # A stock further behind the others has stopped trading, or its prices have stopped coming.
     MAX_LAG = 5
 
