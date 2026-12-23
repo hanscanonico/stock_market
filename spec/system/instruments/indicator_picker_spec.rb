@@ -38,6 +38,16 @@ RSpec.describe "Indicator picker" do
       expect(page).to have_css(".rsi-pane:not([hidden])")
     end
 
+    it "keeps an average a line over a bar chart, and back", :aggregate_failures do
+      visit instrument_path(stock.symbol, sma_periods: [20])
+      expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20")
+
+      { "bar" => %w[bar line], "line" => %w[line line] }.each do |type, drawn|
+        click_button I18n.t("shared.chart.#{type}")
+        expect(price_chart_types).to eq(drawn)
+      end
+    end
+
     context "with a French page in the English test browser" do
       it "adds RSI with French controls" do
         visit "/fr/instruments/#{stock.symbol}"
