@@ -59,6 +59,14 @@ RSpec.describe NextYears::IndexPage do
       expect(index.finished.map(&:year)).to eq([2024])
     end
 
+    it "still looks at that year on January 1, while its last close is missing", :aggregate_failures do
+      travel_to(Date.new(2027, 1, 1))
+      seed([-5, 5, 5], first: 2023, last: Date.new(2026, 12, 30))
+
+      expect([index.watched.year, index.current.year]).to eq([2026, 2026])
+      expect(index.finished.map(&:year)).to eq([2024])
+    end
+
     it "looks at the last full year until then", :aggregate_failures do
       travel_to(Date.new(2026, 12, 1))
       seed([-5, 5, 5], first: 2023, last: Date.new(2026, 11, 30))
