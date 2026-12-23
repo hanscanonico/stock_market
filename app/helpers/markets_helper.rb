@@ -4,6 +4,8 @@ module MarketsHelper
   # Pairs such as EUR/USD move in the fourth decimal; the yen is quoted in units of about a hundred.
   PAIR_PRECISION = 4
 
+  def market_month_address(month) = market_month_path(month.year, month.strftime("%m"))
+
   def market_dates(dates)
     t("markets.dates", **dates.transform_values { |date| l(date, format: :session) })
   end

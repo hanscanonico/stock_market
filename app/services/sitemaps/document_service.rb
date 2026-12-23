@@ -72,14 +72,21 @@ module Sitemaps
     end
 
     def add_markets(builder)
-      Markets::YearService.years.each do |year|
-        groups = Markets::YearService.call(year: year)
+      Markets::PeriodService.years.each do |year|
+        groups = Markets::PeriodService.call(dates: Date.new(year).all_year)
         next if groups.empty?
 
         add_localized_urls(builder, "/markets/#{year}", priority: "0.7", changefreq: "daily",
                                                         lastmod: groups.map(&:last_date).max)
+        add_market_months(builder, year)
       end
       add_index_history(builder)
+    end
+
+    def add_market_months(builder, year)
+      Markets::PeriodService.months.select { |month| month.year == year }.each do |month|
+        add_localized_urls(builder, "/markets/#{month.strftime('%Y/%m')}", priority: "0.6", changefreq: "monthly")
+      end
     end
 
     def add_index_history(builder)
