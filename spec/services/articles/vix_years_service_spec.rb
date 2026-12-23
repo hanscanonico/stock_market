@@ -3,11 +3,16 @@
 require "rails_helper"
 
 RSpec.describe Articles::VixYearsService do
-  let(:last_year) { Date.current.year - 1 }
+  include ActiveSupport::Testing::TimeHelpers
+
+  let(:last_year) { 2025 }
   let(:sessions) { (Date.new(last_year, 11, 2)..Date.new(last_year + 1, 1, 8)).select(&:on_weekday?) }
   # The index stays flat for a month, then moves by 2% every day.
   let(:closes) { sessions.map.with_index { |_, i| i <= 25 ? 100.0 : 100 * (1.02**(i - 25)) } }
   let(:levels) { sessions.map.with_index { |_, i| { 5 => 45.0 }.fetch(i, i < 10 ? 10.0 : 30.0) } }
+
+  # The service reads no close dated after today.
+  before { travel_to(sessions.last) }
 
   def seed(symbol, values, dates = sessions)
     closes = dates.zip(values).to_h
