@@ -53,6 +53,21 @@ RSpec.describe "Best and worst stocks of a finished year" do
     expect(page).to have_current_path("/best-performing-stocks")
   end
 
+  it "waits on January 1 until most stocks have the last close of the year", :aggregate_failures do
+    travel_to(Time.utc(2027, 1, 1, 6))
+    create(:asset_sync_run, :completed, category: "stock", finished_at: Time.utc(2027, 1, 1, 4))
+    stocks = Asset.where(symbol: %w[PL TTD KO]).order(:symbol).to_a
+    last_close = ->(stock) { seed_asset_values(stock, [Date.new(2026, 12, 31)]) { { close: 120.0 } } }
+    last_close.call(stocks.first)
+    visit "/best-performing-stocks/2026"
+    expect(page).to have_current_path("/best-performing-stocks")
+
+    stocks.drop(1).each(&last_close)
+    visit "/best-performing-stocks/2026"
+    expect(page).to have_css("h1", text: "Best and worst performing US stocks of 2026")
+    expect(page).to have_text("3 stocks compared")
+  end
+
   it "has no page for the years before and the years to come", :aggregate_failures do
     [2024, 2027].each do |year|
       visit "/best-performing-stocks/#{year}"

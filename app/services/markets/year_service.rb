@@ -34,11 +34,7 @@ module Markets
       latest_year ? (FIRST_YEAR..latest_year).to_a : []
     end
 
-    # A year is finished once a sync that ran after it has brought its last session.
-    def self.finished?(year)
-      synced_year = Assets::UsSession.last_sync_finished_at&.year
-      synced_year.present? && synced_year > year
-    end
+    def self.finished?(year) = year <= Assets::UsSession.new.last_finished_year.to_i
 
     def initialize(year:)
       @year = year

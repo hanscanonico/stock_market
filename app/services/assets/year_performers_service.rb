@@ -15,10 +15,7 @@ module Assets
     Performer = Data.define(:symbol, :name, :change_percent, :change_since)
     Result = Data.define(:first_date, :last_date, :session_date, :compared, :risen, :median, :benchmark, :best, :worst)
 
-    # A year is finished once a sync that ran after it has brought its last session.
-    def self.years
-      (FIRST_YEAR...(UsSession.last_sync_finished_at&.year || FIRST_YEAR)).to_a
-    end
+    def self.years = (FIRST_YEAR..UsSession.new.last_finished_year.to_i).to_a
 
     def initialize(year:, limit: 20)
       @year = year

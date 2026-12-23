@@ -77,7 +77,7 @@ RSpec.describe Sitemaps::DocumentService do
   end
 
   it "lists each finished year of the best and worst stocks" do
-    create(:asset_sync_run, :completed, category: "stock", finished_at: Time.utc(2027, 1, 1, 4))
+    create(:stock, current_price_date: Date.new(2026, 12, 31))
 
     expect(xml).to include("<loc>#{site}/best-performing-stocks/2025</loc>", "<loc>#{site}/fr/best-performing-stocks/2026</loc>")
   end

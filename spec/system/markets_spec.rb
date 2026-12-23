@@ -32,6 +32,19 @@ RSpec.describe "How markets did in a year" do
     expect(page).to have_text("The S&P 500 returned +8.6% with dividends, US bonds −0.6%, gold −16.2% and bitcoin −47.0%.")
   end
 
+  it "calls the year finished once most stocks have its last session", :aggregate_failures do
+    travel_to(Time.utc(2027, 1, 1, 6))
+    create(:asset_sync_run, :completed, category: "stock", finished_at: Time.utc(2027, 1, 1, 4))
+    ko = Asset.find_by!(symbol: "KO")
+    { Date.new(2026, 12, 30) => "How markets have done in 2026 so far",
+      Date.new(2026, 12, 31) => "How markets did in 2026" }.each do |session, title|
+      ko.update!(current_price_date: session)
+      visit "/markets/2026"
+
+      expect(page).to have_css("h1", text: title)
+    end
+  end
+
   it "shows each group with its own units and dates", :aggregate_failures do
     visit "/markets/2026"
 
