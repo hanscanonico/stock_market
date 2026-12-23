@@ -102,7 +102,7 @@ module ArenaHelper
     [t("arena.rulebook.trades", universe: arena_rulebook_universe(rulebook)),
      arena_buy_sentence(rulebook),
      arena_sell_sentence(rulebook),
-     arena_limits_sentence(rulebook),
+     *arena_limit_sentences(rulebook),
      (t("arena.rulebook.ranks.#{rulebook.rank_by}") unless rulebook.symbols.one?)].compact
   end
 
@@ -147,11 +147,14 @@ module ArenaHelper
     t("arena.rulebook.sells", rules: arena_rule_list(rulebook.sell, "or")) if rulebook.sell.any?
   end
 
-  def arena_limits_sentence(rulebook)
-    limits = Arena::Rulebook::LIMITS.keys.index_with do |limit|
-      number_with_precision(rulebook.public_send(limit), precision: 2, strip_insignificant_zeros: true)
-    end.compact
-    t("arena.rulebook.limits.#{limits.keys.join('_and_')}", **limits) if limits.any?
+  # One for the limits measured from the price paid, one for the limit measured from the peak.
+  def arena_limit_sentences(rulebook)
+    limits = rulebook.limits.transform_values do |percent|
+      number_with_precision(percent, precision: 2, strip_insignificant_zeros: true)
+    end
+    [limits.except(:trailing_stop), limits.slice(:trailing_stop)].compact_blank.map do |group|
+      t("arena.rulebook.limits.#{group.keys.join('_and_')}", **group)
+    end
   end
 
   def arena_rule_list(rules, word)

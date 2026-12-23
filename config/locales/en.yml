@@ -815,6 +815,7 @@ en:
         stop_loss: "Sells at the first close %{stop_loss}% or more below the price paid"
         take_profit: "Sells at the first close %{take_profit}% or more above the price paid"
         stop_loss_and_take_profit: "Sells at the first close at least %{stop_loss}% below or %{take_profit}% above the price paid"
+        trailing_stop: "Sells at the first close %{trailing_stop}% or more below its peak, the highest close since it was bought"
       and: "and"
       or: "or"
       ranks:
@@ -837,10 +838,11 @@ en:
         sell: "Sell when"
         sell_hint: "Any one rule is enough. Leave this empty to sell when a buy rule stops being true."
         another_sell: "Add a sell rule"
-        limits: "Stop-loss and profit target (optional)"
-        limits_hint: "Checked at each day's close, so a sudden fall can cost more than the stop-loss. What a limit sells isn't bought again until a buy rule has stopped being true. With a profit target and no sell rule, only these limits sell: an asset that reaches neither is kept."
+        limits: "Stop-loss, profit target and trailing stop (optional)"
+        limits_hint: "Checked at each day's close, so a sudden fall can cost more than the limit you set. The peak is the highest close since the purchase, so a trailing stop rises with the price. What a limit sells isn't bought again until a buy rule has stopped being true. With a profit target or a trailing stop and no sell rule, only these limits sell: an asset that reaches none of them is kept."
         stop_loss: "Sell once it has lost (%)"
         take_profit: "Sell once it has gained (%)"
+        trailing_stop: "Sell once it is down from its peak (%)"
     rule_templates:
       dip_in_uptrend:
         name: "Buy the dip"
@@ -1467,6 +1469,7 @@ en:
               crossing_without_sell_rule: "Add a sell rule or a profit target: a crossing lasts only one day, so this strategy would sell the next day."
               stop_loss_out_of_range: "The stop-loss must be a number between 1 and 90."
               take_profit_out_of_range: "The profit target must be a number between 1 and 1,000."
+              trailing_stop_out_of_range: "The trailing stop must be a number between 1 and 90."
         screener_criteria:
           attributes:
             indicator_kind:

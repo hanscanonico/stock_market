@@ -24,6 +24,12 @@ module Arena
       @round.update!(resting_asset_ids: asset_ids) unless asset_ids == resting_ids
     end
 
+    # Writes the peak alone: the shares and entry price in memory may be restated (docs/adr/0024).
+    def track_peak(position, close)
+      position.raise_peak(close)
+      position.update_columns(peak_ratio: position.peak_ratio) if position.peak_ratio_changed?
+    end
+
     def sell(position, price:, proceeds:, fee:, on:)
       position.update!(status: "closed", exit_price: price, exit_date: on)
       @round.record_trade!(asset: position.asset, side: "sell", shares: position.shares, price: price,

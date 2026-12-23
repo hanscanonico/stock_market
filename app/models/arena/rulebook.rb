@@ -11,7 +11,8 @@ module Arena
     MAX_SYMBOLS = 10
     CATEGORIES = UniverseService::TRADEABLE_CATEGORIES
     RANKINGS = %w[strongest weakest].freeze
-    LIMITS = { stop_loss: 1..90, take_profit: 1..1000 }.freeze # in percent of the price paid
+    # In percent: of the price paid, or of the highest close since then for the trailing stop.
+    LIMITS = { stop_loss: 1..90, take_profit: 1..1000, trailing_stop: 1..90 }.freeze
     FIELDS = [:category, :rank_by, *LIMITS.keys, { symbols: [], buy: Rule::FIELDS, sell: Rule::FIELDS }].freeze
 
     attr_reader :category, :symbols, :rank_by, :buy, :sell, *LIMITS.keys
@@ -53,7 +54,7 @@ module Arena
     end
     private_class_method :rules
 
-    def initialize(category:, symbols:, rank_by:, buy:, sell:, stop_loss: nil, take_profit: nil)
+    def initialize(category:, symbols:, rank_by:, buy:, sell:, stop_loss: nil, take_profit: nil, trailing_stop: nil)
       @category = category if symbols.empty?
       @symbols = symbols
       @rank_by = rank_by
@@ -61,19 +62,23 @@ module Arena
       @sell = sell
       @stop_loss = stop_loss
       @take_profit = take_profit
+      @trailing_stop = trailing_stop
     end
 
-    # Without a sell rule, a buy rule that stops holding sells, unless a profit target says when to.
+    # Without a sell rule, a buy rule that stops holding sells, unless a limit that can sell at a gain says when to.
     def sells_by_default?
-      sell.empty? && take_profit.nil?
+      sell.empty? && take_profit.nil? && !trails?
     end
 
-    def limits?
-      LIMITS.keys.any? { |limit| public_send(limit) }
+    def limits
+      LIMITS.keys.index_with { |limit| public_send(limit) }.compact
     end
 
-    def limit_reached?(paid:, close:)
-      (stop_loss.present? && close <= paid * (1 - (stop_loss.to_d / 100))) ||
+    def trails? = trailing_stop.present?
+
+    # +peak+ is the highest close since the purchase.
+    def limit_reached?(paid:, close:, peak:)
+      fallen?(close, from: paid, by: stop_loss) || fallen?(close, from: peak, by: trailing_stop) ||
         (take_profit.present? && close >= paid * (1 + (take_profit.to_d / 100)))
     end
 
@@ -95,10 +100,14 @@ module Arena
 
     def to_config
       { "category" => category, "symbols" => symbols.presence, "rank_by" => rank_by, "buy" => buy.map(&:to_config),
-        "sell" => sell.map(&:to_config), "stop_loss" => stop_loss, "take_profit" => take_profit }.compact
+        "sell" => sell.map(&:to_config), **limits.stringify_keys }.compact
     end
 
     private
+
+    def fallen?(close, from:, by:)
+      by.present? && close <= from * (1 - (by.to_d / 100))
+    end
 
     def exit_alert
       return sell.first.alert_when(starts: true) if sell.one?

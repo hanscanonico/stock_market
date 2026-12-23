@@ -55,7 +55,7 @@
     </div>
   <% else %>
     <%= render "arena/backtests/results", page: @page %>
-    <%= render "arena/backtests/alerts", alerts: @page.alerts, limits: @page.rulebook.limits? if @page.alerts.any? %>
+    <%= render "arena/backtests/alerts", alerts: @page.alerts, limits: @page.rulebook.limits.any? if @page.alerts.any? %>
   <% end %>
 
   <%= render "arena/offer" unless @page.owner? %>

@@ -36,15 +36,15 @@ module Arena
     def pro_daily_limit = Entitlement::PRO_DAILY_BACKTESTS
     def free_daily_limit = Entitlement::FREE_DAILY_BACKTESTS
 
-    # The template's stored result on the same assets, if there is one. None has a stop-loss or a profit target.
+    # The template's stored result on the same assets, if there is one. None has a limit such as a stop-loss.
     def example
-      return @example if defined?(@example)
+      return if rulebook.symbols.many? || rulebook.limits.any?
 
-      @example = (template&.example(symbol: rulebook.symbols.first) unless rulebook.symbols.many? || rulebook.limits?)
+      @example ||= template&.example(symbol: rulebook.symbols.first)
     end
 
     def template_params(template)
-      kept = { symbols: rulebook.symbols, stop_loss: rulebook.stop_loss, take_profit: rulebook.take_profit }
+      kept = { symbols: rulebook.symbols, **rulebook.limits }
       { template: template.key, config: kept.compact_blank.presence }.compact
     end
 

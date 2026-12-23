@@ -30,7 +30,7 @@ module Arena
         kept + verdict.matches.reject { |asset| held_ids.include?(asset.id) }
       end
 
-      delegate :limit_reached?, to: :rulebook
+      delegate :limit_reached?, :trails?, to: :rulebook
 
       # Until a buy rule stops holding on a day it has a price, or they would buy it back the day after the sale.
       def resting_ids(asset_ids, universe, market:, on:)

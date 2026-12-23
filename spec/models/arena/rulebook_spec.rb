@@ -39,7 +39,7 @@ RSpec.describe Arena::Rulebook do
 
     it "is reached at a close that far from the price paid, on either side", :aggregate_failures do
       { 89.99 => true, 90 => true, 90.01 => false, 125.49 => false, 125.5 => true }.each do |close, reached|
-        expect(book.limit_reached?(paid: 100.to_d, close: close.to_d)).to be(reached), "at #{close}"
+        expect(book.limit_reached?(paid: 100.to_d, close: close.to_d, peak: 200.to_d)).to be(reached), "at #{close}"
       end
     end
 
@@ -63,6 +63,18 @@ RSpec.describe Arena::Rulebook do
 
       expect(errors_for("buy" => [crossing], "take_profit" => "10")).to be_empty
       expect(errors_for("buy" => [crossing], "stop_loss" => "10")).to include(/a crossing lasts only one day/)
+    end
+
+    it "takes a trailing stop as a way out for a crossing, measured from the peak alone", :aggregate_failures do
+      trailing = described_class.build("buy" => [oversold.merge("comparator" => "crosses_below")], "trailing_stop" => "10")
+
+      expect(trailing).to be_valid
+      expect(trailing.to_config).to include("trailing_stop" => 10.0)
+      { 180 => true, 180.01 => false }.each do |close, reached|
+        expect(trailing.limit_reached?(paid: 100.to_d, close: close.to_d, peak: 200.to_d)).to be(reached), "at #{close}"
+      end
+      expect(errors_for("buy" => [oversold], "trailing_stop" => "91"))
+        .to eq(["The trailing stop must be a number between 1 and 90."])
     end
 
     it "has no exit alert with only a target to sell at, as a limit depends on the price paid" do

@@ -27,7 +27,7 @@ module Arena
 
     def follow_ranking(held)
       quote_all(held.map(&:asset))
-      stopped, kept = held.partition { |position| limit_reached?(position) }
+      stopped, kept = held.partition { |position| priced_today?(position) && limit_reached?(position) }
       rest(stopped)
       ranked = ranked_assets(kept)
       leaving = held.reject { |position| ranked.include?(position.asset) }
@@ -44,10 +44,14 @@ module Arena
       @quotes.merge!(Quotes.new(market: @market, on: @on).for(missing)) if missing.any?
     end
 
+    def priced_today?(position)
+      @quotes.fetch(position.asset_id).trusted? && !closed_today?(position.asset)
+    end
+
     def limit_reached?(position)
-      quote = @quotes.fetch(position.asset_id)
-      quote.trusted? && !closed_today?(position.asset) &&
-        @agent.strategy.limit_reached?(paid: position.entry_price, close: quote.close)
+      close = @quotes.fetch(position.asset_id).close
+      @ledger.track_peak(position, close) if @agent.strategy.trails?
+      @agent.strategy.limit_reached?(paid: position.entry_price, close: close, peak: position.peak_close)
     end
 
     # docs/adr/0025-exit-limits.md
