@@ -2,11 +2,12 @@
 
 require "rails_helper"
 
-# Prices import once a day (config/recurring.yml), so public copy must not promise anything fresher.
+# Prices import once a day (config/recurring.yml), so public copy must not promise anything fresher. Only the live
+# price has fresher words, in live_quotes.*.yml, and it shows them with the time of the price (ADR 0026).
 RSpec.describe "Data freshness claims" do
   let(:overclaim) { /real[- ]?time|temps[- ]r[ée]el|\ben direct\b|\blive (?:prices?|exchange rates?|quotes?|data)\b/i }
 
-  Rails.root.glob("config/locales/*.yml").each do |locale_file|
+  Rails.root.glob("config/locales/*.yml").reject { it.basename.to_s.start_with?("live_quotes.") }.each do |locale_file|
     it "keeps #{locale_file.basename} free of real-time wording" do
       expect(locale_file.read).not_to match(overclaim)
     end

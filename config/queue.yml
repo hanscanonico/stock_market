@@ -1,5 +1,5 @@
 # Pool 1 serves critical alone so bulk lanes can never hold its thread; backtests get a pool of their own so a
-# 20-minute replay never holds a bulk thread. Lanes: docs/adr/0001-market-data-freshness.md, 0013 for backtests.
+# 20-minute replay never holds a bulk thread. Lanes: ADR 0001, 0013 for backtests, 0026 for quotes.
 default: &default
   dispatchers:
     - polling_interval: 1
@@ -9,7 +9,7 @@ default: &default
       threads: 1
       processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
       polling_interval: 0.1
-    - queues: [notifications, imports, maintenance, default, arena]
+    - queues: [quotes, notifications, imports, maintenance, default, arena]
       threads: <%= ENV.fetch("IMPORT_CONCURRENCY", 2) %>
       processes: <%= ENV.fetch("JOB_CONCURRENCY", 1) %>
       polling_interval: 0.5

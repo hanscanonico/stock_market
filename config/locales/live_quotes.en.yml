@@ -1,0 +1,27 @@
+en:
+  live_quotes:
+    status:
+      live: "Live"
+      delayed: "Delayed"
+      closed: "Market closed"
+    clock: "%-I:%M %p"
+    time: "%{date}, %{time} %{place}"
+    place: "in %{city}"
+    since: "since the previous close"
+    daily: "The figures below use daily closes. The latest is %{price}, on %{date}."
+    cities:
+      new_york: "New York"
+      london: "London"
+      brussels: "Brussels"
+      copenhagen: "Copenhagen"
+      lisbon: "Lisbon"
+      athens: "Athens"
+      vienna: "Vienna"
+      warsaw: "Warsaw"
+      hong_kong: "Hong Kong"
+      singapore: "Singapore"
+      seoul: "Seoul"
+      sao_paulo: "São Paulo"
+      mexico_city: "Mexico City"
+      kolkata: "Kolkata"
+      riyadh: "Riyadh"

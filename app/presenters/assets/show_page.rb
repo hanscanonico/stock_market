@@ -31,13 +31,7 @@ module Assets
 
     def convertible? = !asset.rate? && available_currencies.size > 1
 
-    def asset_daily_change
-      return @asset_daily_change if defined?(@asset_daily_change)
-
-      @asset_daily_change = asset.daily_change
-    end
-
-    def asset_change_positive = asset_daily_change && asset_daily_change >= 0
+    def live_price = LiveQuotes::InstrumentPrice.build(asset: asset)
 
     def year_range
       return @year_range if defined?(@year_range)
@@ -176,19 +170,6 @@ module Assets
     def data_points_count
       asset_values.size
     end
-
-    def delta_css_class
-      asset_change_positive ? "is-positive" : "is-negative"
-    end
-
-    def delta_arrow
-      asset_change_positive ? "▲" : "▼"
-    end
-
-    def price_date
-      asset.current_price_date
-    end
-    alias delta_date price_date
 
     # Lets the view skip empty draggable wrappers (e.g. no returns data, or no active comparison).
     def block_visible?(key)
