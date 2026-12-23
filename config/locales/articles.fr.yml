@@ -118,17 +118,27 @@ fr:
           lower: "Sous la bande basse"
           upper: "Au-dessus de la bande haute"
         caption_html: "%{name}, clôtures du %{from} au %{to}, hors dividendes. Bandes à 20 séances et 2 écarts-types. Une première clôture hors des bandes suit une clôture entre les deux. Médiane : la moitié des cas a fait mieux, l'autre moins bien. Les périodes se chevauchent."
-      us_and_world:
-        table: "Les actions américaines et le reste du monde développé, année par année"
+      yearly_duel:
         year: "Année"
-        us: "États-Unis, en %"
-        world: "Reste du monde, en %"
         ahead: "En tête"
-        leaders:
-          first: "É.-U."
-          second: "Reste"
-        caption_html: "États-Unis : %{us}, un ETF S&P 500. Reste du monde : %{world}, les marchés développés hors États-Unis et Canada. Variation sur chaque année civile complète, en dollars, dividendes réinvestis."
-        summary: "Le reste du monde développé a fait mieux dans %{ahead} des %{total} années complètes depuis %{from}."
+        us_and_world:
+          table: "Les actions américaines et le reste du monde développé, année par année"
+          first: "États-Unis, en %"
+          second: "Reste du monde, en %"
+          leaders:
+            first: "É.-U."
+            second: "Reste"
+          caption_html: "États-Unis : %{first}, un ETF S&P 500. Reste du monde : %{second}, les marchés développés hors États-Unis et Canada. Variation sur chaque année civile complète, en dollars, dividendes réinvestis."
+          summary: "Le reste du monde développé a fait mieux dans %{ahead} des %{total} années complètes depuis %{from}."
+        equal_weight:
+          table: "Le S&P 500 et sa version équipondérée, année par année"
+          first: "S&P 500, en %"
+          second: "Équipondéré, en %"
+          leaders:
+            first: "S&P 500"
+            second: "Équipondéré"
+          caption_html: "S&P 500 : %{first}, un ETF où chaque société pèse selon sa taille. Équipondéré : %{second}, un ETF sur l'indice S&P 500 Equal Weight. Variation sur chaque année civile complète, en dollars, dividendes réinvestis."
+          summary: "L'ETF équipondéré a fait mieux dans %{ahead} des %{total} années complètes depuis %{from}."
       mix_table:
         start: "Départ"
         return: "Rendement par an, en %"

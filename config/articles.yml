@@ -29,9 +29,9 @@ stock-market-indexes-explained:
   category: getting_started
   slugs: { en: stock-market-indexes-explained, fr: indices-boursiers-expliques }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [sp-500-historical-returns, nasdaq-100-historical-returns, cac-40-historical-returns, what-is-an-etf]
-  instruments: ["^GSPC", "^DJI", "^IXIC", "^NDX", "^RUT", "^W5000", "^FCHI", "^GDAXI"]
+  instruments: ["^GSPC", "^DJI", "^IXIC", "^NDX", "^RUT", "^W5000", "^FCHI", "^GDAXI", SPY, RSP]
 
 compound-interest-investing:
   category: getting_started

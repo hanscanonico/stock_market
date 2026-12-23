@@ -106,14 +106,15 @@ RSpec.describe "Guides on a phone", :js do
     end
   end
 
-  it "show the whole table of US stocks and the world on a 320 px screen", :aggregate_failures do
-    %w[SPY EFA].each_with_index do |symbol, fund|
+  it "show both tables that set two funds side by side whole on a 320 px screen", :aggregate_failures do
+    %w[SPY EFA RSP].each_with_index do |symbol, fund|
       year_ends = (2001..2003).map { |year| Date.new(year, 12, 31) }
       seed_asset_values(create(:etf, symbol: symbol), year_ends) { |_date, i| { close: 100 + (40 * i) + (fund * i * i) } }
     end
     emulate_width(320)
 
-    %w[/articles/msci-world-vs-sp-500 /fr/articles/msci-world-ou-sp-500].each do |path|
+    %w[/articles/msci-world-vs-sp-500 /fr/articles/msci-world-ou-sp-500
+       /articles/stock-market-indexes-explained /fr/articles/indices-boursiers-expliques].each do |path|
       visit path
 
       expect(page).to have_css(".article-table-wrap[role=region] tbody th", count: 2)
