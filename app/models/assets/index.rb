@@ -5,7 +5,5 @@ module Assets
     include Assetable
 
     self.table_name = "indexes"
-
-    def self.category_name = "index"
   end
 end
