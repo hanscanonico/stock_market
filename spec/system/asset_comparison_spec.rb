@@ -85,6 +85,70 @@ RSpec.describe "Asset Comparison" do
     end
   end
 
+  describe "two interest rates" do
+    let(:ten_years) { create(:interest_rate, symbol: "^TNX", name: "US 10 Year Treasury") }
+    let(:three_months) { create(:interest_rate, symbol: "^IRX", name: "US 3 Month Treasury") }
+    let(:days) { [Date.new(2022, 1, 3), Date.new(2024, 1, 3), Date.new(2026, 12, 22)] }
+
+    before do
+      seed_asset_values(ten_years, days) { |_, i| { close: [1.63, 3.91, 5.01][i] } }
+      seed_asset_values(three_months, days) { |_, i| { close: [0.05, 5.23, 4.33][i] } }
+    end
+
+    def card_lines
+      all("#comparison_card .comparison-item, #comparison_card .comparison-stat-item").map { |item| item.text.squish }
+    end
+
+    def drawn_against(symbol, main: "^TNX")
+      visit chart_instrument_path(symbol: main, compare_with: symbol)
+      JSON.parse(page.text)["datasets"].map { |set| set["data"].map { |value| value.to_f.round(2) } }
+    end
+
+    it "gives each rate and the gap between them, not a performance", :aggregate_failures do
+      visit instrument_path(symbol: "^TNX", compare_with: "^IRX")
+
+      expect(card_lines).to eq(["US 10 Year Treasury 5.01% +3.38 pt since Jan 3, 2022",
+                                "US 3 Month Treasury 4.33% +4.28 pt since Jan 3, 2022",
+                                "Jan 3, 2022 +1.58 pt", "Dec 22, 2026 +0.68 pt"])
+      expect(find_by_id("comparison_card")).to have_text("Gap: US 10 Year Treasury − US 3 Month Treasury")
+      expect(page).to have_no_text("outperformed")
+    end
+
+    it "starts from the first day asked for, in French too" do
+      visit instrument_path(symbol: "^TNX", compare_with: "^IRX", start_date: "2024-01-01", locale: :fr)
+
+      expect(card_lines).to eq(["Taux américain à 10 ans 5.01% +1.10 pt depuis le 3 janvier 2024",
+                                "Taux américain à 3 mois 4.33% -0.90 pt depuis le 3 janvier 2024",
+                                "3 janvier 2024 -1.32 pt", "22 décembre 2026 +0.68 pt"])
+    end
+
+    it "draws both at their own level, on an axis in percent", :aggregate_failures do
+      visit instrument_path(symbol: "^TNX", compare_with: "^IRX")
+      expect(page.html).to include("Rate (%)")
+      expect(page.html).not_to include("Performance (%)")
+
+      expect(drawn_against("^IRX")).to eq([[1.63, 3.91, 5.01], [0.05, 5.23, 4.33]])
+    end
+
+    it "still compares a stock and a rate by their change", :aggregate_failures do
+      seed_asset_values(create(:stock, symbol: "KO"), days) { |_, i| { close: [100, 150, 200][i] } }
+      visit instrument_path(symbol: "KO", compare_with: "^TNX")
+
+      expect(page.html).to include("Performance (%)")
+      expect(card_lines.last).to start_with("Performance Difference:")
+      expect(drawn_against("^TNX", main: "KO")).to eq([[0, 50, 100], [0, 139.88, 207.36]])
+    end
+
+    it "still compares a rate and a stock by their change", :aggregate_failures do
+      seed_asset_values(create(:stock, symbol: "KO"), days) { |_, i| { close: [100, 150, 200][i] } }
+      visit instrument_path(symbol: "^TNX", compare_with: "KO")
+
+      expect(page.html).to include("Performance (%)")
+      expect(card_lines.last).to start_with("Performance Difference:")
+      expect(drawn_against("KO")).to eq([[0, 139.88, 207.36], [0, 50, 100]])
+    end
+  end
+
   describe "currency selector" do
     let(:pro_user) { create(:user, :pro, confirmed_at: Time.current) }
 

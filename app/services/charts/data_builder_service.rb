@@ -26,12 +26,10 @@ module Charts
       filtered_data = filter_to_common_dates
       labels = filtered_data[:dates].map { |date| date.strftime("%Y-%m-%d") }
 
-      main_pct       = normalize_to_percent(filtered_data[:main_prices])
-      comparison_pct = normalize_to_percent(filtered_data[:comparison_prices])
-
       datasets = [
-        build_dataset(label: @asset.processed_name, data: main_pct, type: :main),
-        build_dataset(label: @comparison_asset.processed_name, data: comparison_pct, type: :comparison)
+        build_dataset(label: @asset.processed_name, data: comparable(filtered_data[:main_prices]), type: :main),
+        build_dataset(label: @comparison_asset.processed_name, data: comparable(filtered_data[:comparison_prices]),
+                      type: :comparison)
       ]
 
       { labels: labels, datasets: datasets }
@@ -53,6 +51,11 @@ module Charts
       return nil unless prices.size >= 2 && prices.first && prices.last
 
       Charts::OptionsBuilderService.trend_colors(prices.last >= prices.first)[:border]
+    end
+
+    # Two rates already share a unit, and a rate that starts near zero would grow by thousands of percent.
+    def comparable(prices)
+      @asset.rate? && @comparison_asset.rate? ? prices : normalize_to_percent(prices)
     end
 
     def normalize_to_percent(prices)
