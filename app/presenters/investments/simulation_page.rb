@@ -55,8 +55,10 @@ module Investments
       asset_symbol.present? && amount.present? && start_date.present?
     end
 
+    def categories = Asset::CATEGORIES - %w[interest_rate]
+
     def assets
-      @assets ||= Asset.in_name_order
+      @assets ||= Asset.buyable.in_name_order
     end
 
     def asset
@@ -74,7 +76,7 @@ module Investments
     def result
       return @result if defined?(@result)
 
-      @result = asset ? run_simulation : nil
+      @result = asset && !unbuyable_asset ? run_simulation : nil
     end
 
     def chart_data
@@ -87,10 +89,18 @@ module Investments
       @chart_options ||= Charts::OptionsBuilderService.call(
         type: :investment_simulation,
         title: chart_title,
-        y_axis_label: "Amount ($)",
+        y_axis_label: I18n.t("investment_simulations.chart.amount_axis", unit: currency_units.join(" / ")),
         begin_at_zero: true,
         enable_zoom: false
       )
+    end
+
+    def compared? = result[:comparison].present?
+
+    def two_currencies? = compared? && asset.currency_or_usd != comparison_asset.currency_or_usd
+
+    def unbuyable_asset
+      [asset, comparison_asset].compact.find { |chosen| assets.exclude?(chosen) }
     end
 
     def comparison_starts_apart?
@@ -120,13 +130,20 @@ module Investments
       end
     end
 
+    def currency_units
+      [asset, (comparison_asset if two_currencies?)].compact.map do |shown|
+        ApplicationHelper::CURRENCY_UNITS.fetch(shown.currency_or_usd, shown.currency_or_usd)
+      end
+    end
+
     def chart_title
-      title = "Investment Growth Over Time"
-      title += " - #{asset.processed_name} vs #{comparison_asset.processed_name}" if comparison_asset
+      title = I18n.t("investment_simulations.chart.title")
+      title += " - #{asset.processed_name} vs #{comparison_asset.processed_name}" if compared?
       title
     end
 
     def simulation_error_reason
+      return unbuyable_reason if unbuyable_asset
       return :no_amount unless amount.present? && amount.positive?
       return :no_start_date if start_date.blank?
       return :start_in_future if start_date.future?
@@ -134,6 +151,8 @@ module Investments
 
       :no_data
     end
+
+    def unbuyable_reason = unbuyable_asset.category == "interest_rate" ? :rate : :not_buyable
 
     def parse_date(value)
       return nil if value.blank?
