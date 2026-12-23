@@ -10,9 +10,8 @@ module Investments
     def initialize(asset:, amount:, start_date:, end_date: nil, frequency: :monthly)
       @asset = asset
       @amount = amount.to_f
-      @start_date = start_date.is_a?(String) ? Date.parse(start_date) : start_date
+      @start_date = start_date
       @end_date = end_date || Date.current
-      @end_date = @end_date.is_a?(String) ? Date.parse(@end_date) : @end_date
       @frequency = frequency.to_sym
     end
 
@@ -38,10 +37,9 @@ module Investments
     private
 
     def valid?
-      @asset.present? &&
-        @amount.positive? &&
+      @amount.positive? &&
         @start_date.present? &&
-        @start_date.to_date <= @end_date &&
+        @start_date <= @end_date &&
         purchases.any?
     end
 
@@ -56,11 +54,10 @@ module Investments
     def investment_dates
       return to_enum(:investment_dates) unless block_given?
 
-      start = @start_date.to_date
       months = monthly? ? 1 : 12
-      (periods_before_prices(start, months)..).each do |period|
+      (periods_before_prices(months)..).each do |period|
         # From the start, not the previous date, so a day a short month clamped comes back.
-        date = start >> (period * months)
+        date = @start_date >> (period * months)
         break if date >= @end_date && period.positive?
 
         yield date
@@ -68,9 +65,9 @@ module Investments
     end
 
     # A start centuries before the first price would otherwise try every month in between.
-    def periods_before_prices(start, months)
-      first_bar = asset_values_sorted.first&.date || start
-      months_between = ((first_bar.year - start.year) * 12) + first_bar.month - start.month
+    def periods_before_prices(months)
+      first_bar = asset_values_sorted.first&.date || @start_date
+      months_between = ((first_bar.year - @start_date.year) * 12) + first_bar.month - @start_date.month
       [months_between / months, 0].max
     end
 
@@ -146,7 +143,7 @@ module Investments
 
     def load_asset_values_for_chart
       @asset.asset_values
-            .by_date_range(@start_date.to_date, @end_date)
+            .by_date_range(@start_date, @end_date)
             .to_a
     end
 
