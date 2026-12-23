@@ -35,18 +35,11 @@ module ArenaClaudeHelper
     sentences.join(" ")
   end
 
-  # Describes the file to Google Dataset Search.
   def arena_claude_dataset(page)
-    json_ld("@context" => "https://schema.org", "@type" => "Dataset",
-            "name" => t("arena.claude.dataset.name"),
-            "description" => t("arena.claude.dataset.description", date: arena_date(page.purchases.since)),
-            "url" => arena_claude_url,
-            "creator" => { "@type" => "Organization", "name" => SeoHelper::SITE_NAME, "url" => SeoHelper::SITE_URL },
-            "isAccessibleForFree" => true,
-            "temporalCoverage" => "#{page.purchases.since.iso8601}/..",
-            "variableMeasured" => t("arena.claude.dataset.variables"),
-            "distribution" => [{ "@type" => "DataDownload", "encodingFormat" => "text/csv",
-                                 "contentUrl" => arena_claude_purchases_url }])
+    since = page.purchases.since
+    dataset_json_ld(name: t("arena.claude.dataset.name"), url: arena_claude_url, file_url: arena_claude_purchases_url,
+                    description: t("arena.claude.dataset.description", date: arena_date(since)),
+                    coverage: "#{since.iso8601}/..", variables: t("arena.claude.dataset.variables"))
   end
 
   def claude_picks_summary(picks)

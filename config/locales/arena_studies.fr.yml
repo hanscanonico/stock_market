@@ -1,0 +1,15 @@
+fr:
+  arena:
+    studies:
+      download: "Télécharger tous les résultats (CSV)"
+      stop-loss:
+        name: "Stratégies de trading testées avec et sans stop-loss"
+        description: "Ce que sont devenus %{stake} en dix ans dans des stratégies de trading connues, sur un actif à la fois (%{symbols}) : sans stop, avec un stop-loss à 5, 10 et 20 %, et avec un stop suiveur à 5, 10 et 20 %. Frais de transaction compris. Renouvelé chaque semaine."
+        variables:
+          - "Montant final, en dollars américains"
+          - "Plus forte baisse depuis un sommet, en pourcentage"
+      indicator-settings:
+        name: "Stratégies de trading testées avec d'autres réglages d'indicateurs"
+        description: "Ce que sont devenus %{stake} en dix ans dans des stratégies de trading connues, sur un actif à la fois (%{symbols}) : avec la durée ou le seuil habituel de chaque indicateur, puis avec ce nombre changé de 10 et 20 %. Frais de transaction compris. Renouvelé chaque semaine."
+        variables:
+          - "Montant final, en dollars américains"

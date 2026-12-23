@@ -1,0 +1,7 @@
+<%# locals: (study:, page:, url:) %>
+<p class="text-sm mb-6"><%= link_to t("arena.studies.download"), arena_study_file_path(study) %></p>
+<%= dataset_json_ld(name: t("arena.studies.#{study}.name"), url: url, file_url: arena_study_file_url(study),
+                    description: t("arena.studies.#{study}.description", stake: arena_money(Arena::Backtest::STAKE),
+                                                                         symbols: Arena::Example::ASSETS.to_sentence),
+                    coverage: "#{page.starts_on.iso8601}/#{page.data_through.iso8601}",
+                    variables: t("arena.studies.#{study}.variables")) %>
