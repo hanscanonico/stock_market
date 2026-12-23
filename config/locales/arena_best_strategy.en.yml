@@ -1,0 +1,44 @@
+en:
+  arena:
+    best_strategy:
+      headline: "Which trading strategy works best?"
+      answer: "“%{strategy}” did best of %{of} strategies. Its average place was %{place}, and it finished in the top %{first} on %{top} of %{total} assets."
+      holding:
+        zero: "It also made more than simply holding the asset on every asset."
+        one: "Simply holding the asset made more on %{count} of the %{total}."
+        other: "Simply holding the asset still made more on %{count} of the %{total}."
+      scope: "%{strategies} well-known strategies on %{assets} assets, one at a time, from %{from} to %{to}."
+      ranking:
+        heading: "The ranking"
+        place: "Average place"
+        top: "In the top %{count}"
+        annual: "Return per year"
+        beat: "Beat holding"
+        note: "The return per year is the median, the middle value over the assets, after trading costs."
+      habits:
+        heading: "What sets the best apart"
+        answer: "The top %{count} were invested %{first} of the time. For the last %{count}, it was %{last}."
+        invested: "Time invested"
+        won: "Trades won"
+        drop: "Worst drop"
+        note: "These figures are medians over the assets, in the order of the ranking. The trades won leave out tests with fewer than %{count} closed trades."
+      winners:
+        heading: "The best strategy on each asset"
+        best: "Best strategy"
+        note: "The return per year of the best strategy and of simply holding the asset. In bold green: the strategy made more."
+      why:
+        heading: "Why they finish in this order"
+        trend: "A strategy that follows the trend buys late and sells late, but it stays in while the price climbs. Most of these assets climbed a lot over the period, so time in the market counted the most."
+        dips: "A strategy that buys dips and sells at the first rebound wins most of its trades. It also spends most of its time in cash, where the money doesn't grow."
+        turn: "On an asset that falls or goes nowhere, the order can turn around."
+        next: "The best over ten years isn't always the best the following year."
+      method:
+        rank: "On each asset, we rank the strategies by the amount they ended with, trading costs included. The ranking averages those places, so every asset counts the same. Strategies that ended level share the better place."
+        together: "Many of these assets move together, so a few more or a few others could change the order."
+      offer:
+        heading: "Can your rules do better?"
+        body: "Write your buy and sell rules, choose your assets, and compare them with simply holding."
+      seo_title: "Which Trading Strategy Works Best? %{strategies} Ranked on %{assets} Assets"
+      llms_txt:
+        title: "Which trading strategy works best?"
+        description: "Well-known trading strategies ranked over the same assets and years: average place, return per year, time invested, trades won and worst drop, next to simply holding, and the best strategy on each asset."

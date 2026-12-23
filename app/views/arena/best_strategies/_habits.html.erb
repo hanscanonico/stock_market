@@ -1,0 +1,35 @@
+<%# locals: (page:) %>
+<% if (shares = page.invested_shares) %>
+  <p class="mb-3">
+    <%= t("arena.best_strategy.habits.answer", count: Arena::BestStrategyPage::TOP, **shares.transform_values { |share| arena_share(share) }) %>
+  </p>
+<% end %>
+<div class="assets-table-container mb-3" role="region" tabindex="0" aria-label="<%= t("arena.best_strategy.habits.heading") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.examples.table.strategy") %></th>
+        <th scope="col" class="text-right"><%= t("arena.best_strategy.habits.invested") %></th>
+        <th scope="col" class="text-right"><%= t("arena.best_strategy.habits.won") %></th>
+        <th scope="col" class="text-right"><%= t("arena.best_strategy.habits.drop") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="arena-benchmark-row">
+        <th scope="row"><%= t("arena.examples.single.holding") %></th>
+        <td class="font-mono text-right"><%= arena_share(100) %></td>
+        <td class="font-mono text-right">—</td>
+        <td class="font-mono text-right"><%= arena_pct(page.holding_drop_pct) %></td>
+      </tr>
+      <% page.rows.each do |row| %>
+        <tr>
+          <th scope="row"><%= row.template.name %></th>
+          <td class="font-mono text-right"><%= arena_share(row.invested_pct) || "—" %></td>
+          <td class="font-mono text-right"><%= arena_share(row.win_rate_pct) || "—" %></td>
+          <td class="font-mono text-right"><%= arena_pct(row.drop_pct) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="text-sm text-muted mb-6"><%= t("arena.best_strategy.habits.note", count: Arena::Backtest::MIN_CLOSED_TRADES) %></p>

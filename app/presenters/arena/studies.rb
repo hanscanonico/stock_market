@@ -4,7 +4,8 @@ module Arena
   # The pages that compare every single-asset test, by the last part of their address, without those not ready yet.
   module Studies
     def self.pages(singles = SingleAssetResults.build)
-      { "signals" => SignalsPage.build(singles),
+      { "best-strategy" => BestStrategyPage.build(singles),
+        "signals" => SignalsPage.build(singles),
         "win-rate" => WinRatePage.build(singles),
         "market-falls" => MarketFallsPage.build(singles),
         "last-years-best" => LastYearsBestPage.build(singles),

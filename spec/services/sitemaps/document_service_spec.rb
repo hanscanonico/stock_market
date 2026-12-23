@@ -276,6 +276,15 @@ RSpec.describe Sitemaps::DocumentService do
         expect(lastmod("#{site}/fr/alpha-arena/market-falls")).to eq("2026-10-30")
       end
 
+      it "has the ranking of the strategies once three assets have several", :aggregate_failures do
+        pairs = %w[SPY QQQ GLD].product(%w[golden_cross breakout rsi_2 rsi_30_70])
+        pairs.first(8).each { |symbol, key| create(:arena_backtest, :example, example_symbol: symbol, example_key: key) }
+        expect(described_class.call).not_to include("best-strategy")
+
+        pairs.last(4).each { |symbol, key| create(:arena_backtest, :example, example_symbol: symbol, example_key: key) }
+        expect(lastmod("#{site}/alpha-arena/best-strategy")).to eq("2025-04-30")
+      end
+
       it "has the page about last year's best once the tests cover two full years", :aggregate_failures do
         years = { starts_on: Date.new(2023, 10, 30), ends_on: Date.new(2026, 10, 30) }
         create(:arena_backtest, :example, example_symbol: "SPY", **years)

@@ -1,0 +1,44 @@
+fr:
+  arena:
+    best_strategy:
+      headline: "Quelle est la meilleure stratégie de trading\_?"
+      answer: "«\_%{strategy}\_» arrive en tête de %{of} stratégies. Sa place moyenne est de %{place}, et elle a fini parmi les %{first} premières sur %{top} des %{total} actifs."
+      holding:
+        zero: "Elle a aussi rapporté plus que la simple conservation sur chaque actif."
+        one: "La simple conservation a rapporté plus sur %{count} actif sur %{total}."
+        other: "La simple conservation a tout de même rapporté plus sur %{count} actifs sur %{total}."
+      scope: "%{strategies} stratégies connues, sur %{assets} actifs pris un par un, du %{from} au %{to}."
+      ranking:
+        heading: "Le classement"
+        place: "Place moyenne"
+        top: "Dans les %{count} premières"
+        annual: "Rendement annuel"
+        beat: "Mieux que la conservation"
+        note: "Le rendement annuel est la médiane, la valeur du milieu parmi les actifs, après frais de transaction."
+      habits:
+        heading: "Ce qui distingue les meilleures"
+        answer: "Les %{count} premières étaient investies %{first} du temps. Pour les %{count} dernières, c'était %{last}."
+        invested: "Temps investi"
+        won: "Transactions gagnantes"
+        drop: "Plus forte baisse"
+        note: "Ces chiffres sont des médianes parmi les actifs, dans l'ordre du classement. Les transactions gagnantes laissent de côté les tests qui ont revendu moins de %{count} positions."
+      winners:
+        heading: "La meilleure stratégie sur chaque actif"
+        best: "Meilleure stratégie"
+        note: "Le rendement annuel de la meilleure stratégie et de la simple conservation de l'actif. En vert et en gras\_: la stratégie a rapporté plus."
+      why:
+        heading: "Pourquoi elles finissent dans cet ordre"
+        trend: "Une stratégie qui suit la tendance achète tard et vend tard, mais elle reste investie pendant que le prix monte. La plupart de ces actifs ont beaucoup monté sur la période\_: c'est donc le temps passé sur le marché qui a le plus compté."
+        dips: "Une stratégie qui achète les replis et vend au premier rebond gagne la plupart de ses transactions. Elle passe aussi l'essentiel de son temps hors du marché, où l'argent ne rapporte rien."
+        turn: "Sur un actif qui baisse ou stagne, l'ordre peut s'inverser."
+        next: "La meilleure sur dix ans n'est pas toujours la meilleure de l'année suivante."
+      method:
+        rank: "Sur chaque actif, nous classons les stratégies selon le montant final, frais de transaction compris. Le classement fait la moyenne de ces places\_: chaque actif compte donc autant. Des stratégies au même montant partagent la meilleure place."
+        together: "Beaucoup de ces actifs évoluent ensemble\_: quelques actifs de plus, ou d'autres, pourraient changer l'ordre."
+      offer:
+        heading: "Vos règles font-elles mieux\_?"
+        body: "Écrivez vos règles d'achat et de vente, choisissez vos actifs, et comparez-les à la simple conservation."
+      seo_title: "Meilleure stratégie de trading\_: %{strategies} stratégies classées sur %{assets} actifs"
+      llms_txt:
+        title: "Quelle est la meilleure stratégie de trading\_?"
+        description: "Des stratégies de trading connues, classées sur les mêmes actifs et les mêmes années\_: place moyenne, rendement annuel, temps investi, transactions gagnantes et plus forte baisse, à côté de la simple conservation, et la meilleure stratégie sur chaque actif."
