@@ -12,14 +12,17 @@ RSpec.describe "Text contrast", :js do
   end
 
   # The surface is the nearest ancestor that paints a background.
-  def contrast_of(selector)
+  def contrast_of(selector, part: nil)
     text, surface = page.evaluate_script(<<~JS)
       (() => {
         const channels = (color) => color.match(/[\\d.]+/g).map(Number)
         const text = document.querySelector("#{selector}")
         let surface = text
         while (channels(getComputedStyle(surface).backgroundColor)[3] === 0) surface = surface.parentElement
-        return [getComputedStyle(text).color, getComputedStyle(surface).backgroundColor].map((c) => channels(c).slice(0, 3))
+        const ink = getComputedStyle(text, #{part.to_json})
+        const [color, paper] = [ink.color, getComputedStyle(surface).backgroundColor].map(channels)
+        const alpha = (color[3] ?? 1) * ink.opacity
+        return [paper.map((channel, i) => (alpha * color[i]) + ((1 - alpha) * channel)), paper].map((c) => c.slice(0, 3))
       })()
     JS
     ColorContrast.ratio(text, surface)
@@ -38,5 +41,14 @@ RSpec.describe "Text contrast", :js do
 
     expect(page).to have_css(".asset-table-price-date")
     expect(contrast_of(".asset-table-price-date")).to be >= ColorContrast::AA_TEXT
+  end
+
+  it "keeps the hints inside empty fields readable", :aggregate_failures do
+    [root_path, new_user_session_path].each do |path|
+      visit path
+
+      expect(page).to have_css("main .form-input[placeholder]")
+      expect(contrast_of("main .form-input[placeholder]", part: "::placeholder")).to be >= ColorContrast::AA_TEXT, path
+    end
   end
 end
