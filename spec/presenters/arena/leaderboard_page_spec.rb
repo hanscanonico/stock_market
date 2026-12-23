@@ -111,7 +111,7 @@ RSpec.describe Arena::LeaderboardPage do
       create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current)
       champion = create(:arena_agent, horizon: "week", name: "Champion")
       [[1, 8.0], [1, 4.0], [3, 0.0], [2, 6.0], [4, 2.0]].each do |rank, return_pct|
-        create(:arena_round, :settled, agent: champion, rank: rank, return_pct: return_pct)
+        create(:arena_round, :on_record, agent: champion, rank: rank, return_pct: return_pct)
       end
 
       row = described_class.build(params: { horizon: "week" }).rows.first
@@ -122,20 +122,22 @@ RSpec.describe Arena::LeaderboardPage do
     it "withholds the average return of an agent with fewer than five settled rounds" do
       create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current)
       rookie = create(:arena_agent, horizon: "week", name: "Rookie")
-      [9.0, 7.0, 5.0, 3.0].each { |return_pct| create(:arena_round, :settled, agent: rookie, rank: 1, return_pct: return_pct) }
+      [9.0, 7.0, 5.0, 3.0].each { |return_pct| create(:arena_round, :on_record, agent: rookie, rank: 1, return_pct: return_pct) }
 
       row = described_class.build(params: { horizon: "week" }).rows.first
 
       expect(row).to include(wins: 4, avg_return: nil)
     end
 
-    it "counts the settled rounds that beat the S&P 500" do
+    it "counts the full rounds that beat the S&P 500", :aggregate_failures do
       agent = create(:arena_agent, horizon: "week")
       [[5.0, 2.0], [-1.0, -3.0], [1.0, 4.0], [6.0, nil]].each do |return_pct, benchmark_pct|
-        create(:arena_round, :settled, agent: agent, return_pct: return_pct, benchmark_return_pct: benchmark_pct)
+        create(:arena_round, :on_record, agent: agent, return_pct: return_pct, benchmark_return_pct: benchmark_pct)
       end
+      create(:arena_round, :on_record, agent: agent, day: Date.new(2026, 11, 4), started_on: Date.new(2026, 11, 4), rank: 1)
 
-      expect(described_class.build(params: { horizon: "week" }).rows.first).to include(beaten_rounds: 2, settled_rounds: 4)
+      expect(described_class.build(params: { horizon: "week" }).rows.first)
+        .to include(beaten_rounds: 2, settled_rounds: 3, wins: 0)
     end
 
     it "issues a constant number of queries regardless of agent count" do

@@ -2,9 +2,9 @@
 
 module ArenaRecordHelper
   def arena_record_summary(record)
-    sentences = [t("arena.record.total", strategies: record.tallies.size, finished: arena_count(record.finished),
-                                         beaten: arena_count(record.beaten), date: arena_date(record.since)),
-                 t("arena.record.ahead", count: record.ahead.size)]
+    sentences = [t("arena.record.total", date: arena_date(record.since), rounds: record.rounds_count,
+                                         share: arena_share(record.beaten_pct)),
+                 t("arena.record.ahead", count: record.ahead.size, strategies: record.tallies.size)]
     if record.baseline
       sentences << t("arena.record.random", beaten: record.baseline.beaten, finished: record.baseline.finished)
     end
@@ -12,6 +12,6 @@ module ArenaRecordHelper
   end
 
   def arena_record_answer(record)
-    t("arena.record.answer", beaten: arena_count(record.beaten), finished: arena_count(record.finished))
+    t("arena.record.answer", share: arena_share(record.beaten_pct))
   end
 end

@@ -40,13 +40,18 @@ RSpec.describe "Alpha Arena — finished rounds" do
       settle(gold, ends: ends_on - (7 * week), rank: 2, return_pct: 5)
     end
     visit alpha_arena_path
-    expect(page).to have_text("the strategies have beaten it in 6 of the 12 one-week rounds")
+    expect(page).to have_text("in one-week rounds, the strategies have beaten it 55% of the time")
 
     click_link "Each strategy's record"
 
-    expect(page).to have_text("Since Nov 2, 2026, the 2 strategies have played 12 rounds of this length")
+    expect(page).to have_text("Since Nov 2, 2026, 6 rounds of this length have finished. Over those rounds, the strategies " \
+                              "beat the S&P 500 55% of the time. Only one of the 2 beat it in more than half")
     expect(all("#record tbody tr").map(&:text)).to match([/Momentum Rider/, /Gold Bug 0 of 5 -0\.22 pts 0/])
     expect(page).to have_css("h2", text: "Every finished round, newest first")
+
+    click_link "1 Month"
+
+    expect(page).to have_no_css("#record")
   end
 
   it "draws how a round went, day by day", :js do

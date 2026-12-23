@@ -118,10 +118,7 @@ module Arena
     def whole_rounds
       @whole_rounds ||= begin
         keys = agents.to_h { |agent| [agent.id, agent.strategy_key] }
-        Round.status_settled.where(arena_agent_id: keys.keys)
-             .where.not(return_pct: nil).where.not(benchmark_return_pct: nil)
-             .select(&:whole?)
-             .group_by { |round| keys.fetch(round.arena_agent_id) }
+        Round.where(arena_agent_id: keys.keys).on_record.group_by { |round| keys.fetch(round.arena_agent_id) }
       end
     end
   end

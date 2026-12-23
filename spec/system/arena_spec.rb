@@ -73,7 +73,7 @@ RSpec.describe "Alpha Arena" do
     value_round(create(:arena_round, agent: veteran, started_on: Date.current))
     rookie = create(:arena_agent, horizon: "week", name: "Rookie")
     [veteran, rookie].product([1, 2, 3, 4]).each do |agent, weeks|
-      create(:arena_round, :settled, agent: agent, started_on: Date.current - (weeks * 7), rank: 1, return_pct: 42.42)
+      create(:arena_round, :on_record, agent: agent, day: Date.current - (weeks * 7), rank: 1, return_pct: 42.42)
     end
 
     visit alpha_arena_path
@@ -82,12 +82,12 @@ RSpec.describe "Alpha Arena" do
     expect(page).to have_no_css("tr", text: "42.42%")
     expect(page).to have_no_text("Avg Return")
 
-    create(:arena_round, :settled, agent: veteran, started_on: Date.current - 35, rank: 1, return_pct: 42.42)
+    create(:arena_round, :on_record, agent: veteran, day: Date.current - 35, rank: 1, return_pct: 42.42)
     visit alpha_arena_path
     expect(page).to have_css("thead th", count: 9)
     expect(page).to have_css(".arena-benchmark-row td[colspan='6']")
     expect(page).to have_css("tr", text: "42.42%", count: 1)
-    expect(page).to have_text("Avg Return appears once an agent has settled 5 rounds")
+    expect(page).to have_text("Avg Return appears once an agent has finished 5 full rounds")
   end
 
   it "shows a detailed transaction history on the agent page" do
@@ -173,9 +173,9 @@ RSpec.describe "Alpha Arena" do
 
   it "shows an agent's rule, its edge over the S&P 500 and its settled rounds" do
     agent = create(:arena_agent, horizon: "week", strategy_key: "momentum_5d", slug: "chaser")
-    create(:arena_round, :settled, agent: agent, started_on: Date.current - 10, rank: 2, return_pct: 4,
-                                   benchmark_return_pct: 1.5, final_value: 104_000)
-    create(:arena_round, :settled, horizon: "week", started_on: Date.current - 10, rank: 1, return_pct: 9)
+    create(:arena_round, :on_record, agent: agent, day: Date.current - 10, rank: 2, return_pct: 4,
+                                     benchmark_return_pct: 1.5, final_value: 104_000)
+    create(:arena_round, :on_record, horizon: "week", day: Date.current - 10, rank: 1, return_pct: 9)
     round = create(:arena_round, agent: agent, started_on: Date.current - 3, cash_balance: 105_000)
     [100_000, 105_000].each_with_index do |value, index|
       create(:arena_snapshot, round: round, date: Date.current - 3 + (index * 3), total_value: value)
@@ -190,7 +190,7 @@ RSpec.describe "Alpha Arena" do
       expect(page).to have_text("Buys the strongest recent performers")
       expect(page).to have_text("Lookback (days): 5")
       expect(page).to have_css(".arena-stat", text: /Current round\s*\+5\.00%/)
-      expect(page).to have_css(".arena-stat", text: /vs S&P 500\s*\+3\.00 pts\s*Beat it in 1 of 1 settled round/)
+      expect(page).to have_css(".arena-stat", text: /vs S&P 500\s*\+3\.00 pts\s*Beat it in 1 of 1 full round/)
       expect(find("#track-record tbody tr")).to have_text(/2 of 2\s*\+4\.00%\s*\+1\.50%\s*\+2\.50 pts/)
     end
   end
@@ -238,7 +238,7 @@ RSpec.describe "Alpha Arena" do
   it "opens on the board that has run longest, of those with a finished round" do
     { "week" => 3, "month" => 20 }.each do |horizon, days|
       agent = create(:arena_agent, horizon: horizon, name: "#{horizon.capitalize} Agent")
-      create(:arena_round, :settled, agent: agent, started_on: Date.current - 60, rank: 1)
+      create(:arena_round, :on_record, agent: agent, day: Date.current - 60, rank: 1, return_pct: 0)
       create(:arena_round, agent: agent, started_on: Date.current - days)
     end
     create(:arena_round, agent: create(:arena_agent, horizon: "year", name: "Year Agent"), started_on: Date.current - 100)

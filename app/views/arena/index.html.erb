@@ -7,7 +7,7 @@
       <span class="eyebrow"><%= t("arena.title") %></span>
       <h1 class="arena-title"><%= t("arena.headline") %></h1>
       <p class="arena-lead"><%= t("arena.lead") %></p>
-      <% if @leaderboard.record.any? %>
+      <% if !turbo_frame_request? && @leaderboard.record.any? %>
         <p>
           <%= arena_record_answer(@leaderboard.record) %>
           <%= link_to t("arena.record.see"), arena_results_path(horizon: Arena::Agent::SHORTEST_HORIZON, anchor: "record") %>

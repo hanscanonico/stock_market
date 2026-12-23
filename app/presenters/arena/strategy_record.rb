@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # How often each house strategy beat the S&P 500, over rounds of one length: those follow one another. It counts
-  # rounds as the leaderboard does, so the two pages agree.
+  # How often each house strategy beat the S&P 500, over rounds of one length: those follow one another.
   class StrategyRecord
     BASELINE = "random_monkey"
     MIN_ROUNDS = LeaderboardPage::MIN_SETTLED_ROUNDS
@@ -24,8 +23,8 @@ module Arena
 
     def baseline = tallies.find { |tally| tally.strategy_key == BASELINE }
     def ahead = tallies.select { |tally| tally.beaten * 2 > tally.finished }
-    def finished = tallies.sum(&:finished)
-    def beaten = tallies.sum(&:beaten)
+    def beaten_pct = tallies.sum(&:beaten) * 100.0 / tallies.sum(&:finished)
+    def rounds_count = tallies.flat_map(&:rounds).uniq(&:ends_on).size
     def since = tallies.map(&:since).min
 
     private
@@ -36,9 +35,7 @@ module Arena
     end
 
     def rounds
-      @rounds ||= Round.status_settled.where(arena_agent_id: agents.map(&:id))
-                       .where.not(return_pct: nil).where.not(benchmark_return_pct: nil)
-                       .group_by(&:arena_agent_id)
+      @rounds ||= Round.where(arena_agent_id: agents.map(&:id)).on_record.group_by(&:arena_agent_id)
     end
 
     def agents
