@@ -50,17 +50,19 @@ RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile
 # Final stage for app image
 FROM base
 
-# Copy built artifacts: gems, application
+RUN groupadd --system --gid 1000 rails && \
+    useradd rails --uid 1000 --gid 1000 --create-home --shell /bin/bash
+
+# Copy built artifacts: gems, application. A chown of tmp afterwards would store its 17,000 cache files twice.
 COPY --from=build "${BUNDLE_PATH}" "${BUNDLE_PATH}"
-COPY --from=build /rails /rails
+COPY --from=build --exclude=tmp /rails /rails
+COPY --from=build --chown=rails:rails /rails/tmp /rails/tmp
 
 # A native HTTP library that can't load fails the build, before bin/deploy replaces the running app (ADR 0010).
 RUN bundle exec ruby -e 'require "ethon_impersonate"; puts EthonImpersonate::Curl.version'
 
 # Run and own only the runtime files as a non-root user for security
-RUN groupadd --system --gid 1000 rails && \
-    useradd rails --uid 1000 --gid 1000 --create-home --shell /bin/bash && \
-    chown -R rails:rails db log storage tmp public
+RUN chown -R rails:rails db log storage public
 USER 1000:1000
 
 # Entrypoint prepares the database.
