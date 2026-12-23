@@ -24,7 +24,7 @@
     <%= render "leaderboard", leaderboard: @leaderboard %>
   <% end %>
 
-  <% if @leaderboard.picks.any? %>
+  <% if !turbo_frame_request? && @leaderboard.picks.any? %>
     <%= render "strategy_picks", picks: @leaderboard.picks %>
   <% end %>
 

@@ -12,7 +12,9 @@ module Arena
 
       def name = StrategyRegistry.label_for(strategy_key)
       def description = StrategyRegistry.description_for(strategy_key)
-      def beat_pct = beat * 100.0 / measured
+
+      # Rounded as the page shows it: a lead that rounding hides is no lead.
+      def beat_pct = (beat * 100.0 / measured).round
       def baseline? = strategy_key == BASELINE
     end
 

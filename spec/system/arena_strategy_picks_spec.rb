@@ -26,7 +26,7 @@ RSpec.describe "Alpha Arena — which strategy picks best" do
   end
 
   context "with a strategy ahead of the random agent" do
-    before { buy("all_weather", rising, rising) }
+    before { buy("all_weather", rising, asset(:stock, "MSFT", 50, 55)) }
 
     it "names it under the leaderboard and leads to its agent", :aggregate_failures do
       visit alpha_arena_path
@@ -51,12 +51,12 @@ RSpec.describe "Alpha Arena — which strategy picks best" do
   end
 
   context "with every strategy behind it" do
-    before { buy("all_weather", falling, falling) }
+    before { buy("all_weather", falling, asset(:stock, "MSFT", 50, 45)) }
 
-    it "says that picking at random comes first" do
+    it "says that none does better than picking at random" do
       visit alpha_arena_path
 
-      expect(find_by_id("picks")).to have_text("So far, none of them: with 50% of its purchases")
+      expect(find_by_id("picks")).to have_text("So far, none does better than picking at random: 50% of the random")
         .and have_no_text("ahead of the random agent")
     end
   end

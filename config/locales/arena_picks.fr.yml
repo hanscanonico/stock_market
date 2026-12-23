@@ -3,11 +3,11 @@ fr:
     picks:
       title: "Quelle stratégie choisit le mieux ?"
       best: "Pour l'instant, %{name} : %{share} de ses achats ont fait mieux que le S&P 500 sur les mêmes jours, contre %{random} pour des achats au hasard."
-      none: "Pour l'instant, aucune : avec %{random} d'achats qui ont fait mieux que le S&P 500 sur les mêmes jours, l'agent qui choisit au hasard arrive en tête."
+      none: "Pour l'instant, aucune ne fait mieux que le hasard : %{random} des achats de l'agent aléatoire ont fait mieux que le S&P 500 sur les mêmes jours."
       ahead:
         one: "Selon cette mesure, %{count} stratégie sur %{total} devance l'agent aléatoire."
         other: "Selon cette mesure, %{count} stratégies sur %{total} devancent l'agent aléatoire."
       sample: "Le calcul porte sur %{measured} achats depuis le %{date}, dans des manches de toutes les durées."
       strategy: "Stratégie"
       measured: "Achats"
-      note: "Chaque achat est suivi de la clôture du jour où il a été fait à celle du jour de la vente, à la fin de la manche ou à la dernière séance. Les frais ne sont pas comptés ici. L'écart est la variation moyenne moins celle du S&P 500 (SPY, dividendes compris), dans la devise de chaque instrument. Un même achat apparaît souvent dans plusieurs manches, et les stratégies arrivées plus tard sont mesurées sur d'autres jours : les petites différences ne veulent pas dire grand-chose. Une stratégie est listée à partir de %{count} achats. Les variations passées ne disent rien des suivantes."
+      note: "Chaque achat est suivi de la clôture du jour où il a été fait à celle du jour de la vente, à la fin de la manche ou à la dernière séance. Les frais ne sont pas comptés ici. L'écart est la variation moyenne moins celle du S&P 500 (SPY, dividendes compris), dans la devise de chaque instrument. Un achat fait par plusieurs manches sur les mêmes jours ne compte qu'une fois. Les achats se chevauchent souvent, et les stratégies arrivées plus tard sont mesurées sur d'autres jours : les petites différences ne veulent pas dire grand-chose. Une stratégie est listée à partir de %{count} achats. Les variations passées ne disent rien des suivantes."
