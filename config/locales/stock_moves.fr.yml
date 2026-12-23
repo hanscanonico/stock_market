@@ -12,7 +12,8 @@ fr:
     falls: "Plus fortes baisses"
     rises: "Plus fortes hausses"
     day: "Ce jour"
-    none: "Aucune action n'a varié de %{percent} % ou plus."
+    none_fell: "Aucune action n'a baissé de %{percent} % ou plus."
+    none_rose: "Aucune action n'a monté de %{percent} % ou plus."
     since_note: "Depuis\u00a0: l'évolution entre la clôture de ce jour-là et celle du %{date}. Un tiret signifie que l'action n'a pas de cours ce dernier jour, ou que la variation date de ce jour même."
     method:
       one: "Ce classement couvre les actions cotées aux États-Unis que nous suivons (%{count} en %{year}), pas tout le marché\u00a0: une autre entreprise peut donc avoir varié davantage. Les cours sont ajustés des divisions d'actions et des dividendes. Une variation compte à partir de %{percent} %, avec au moins %{millions} millions de dollars d'actions échangées ce jour-là et la veille."

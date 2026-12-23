@@ -5,8 +5,8 @@
     <p class="mt-4"><%= t("stock_moves.intro", year: page.year, percent: page.large_percent, falls: page.large_falls, rises: page.large_rises) %></p>
 
     <div class="movers-lists">
-      <%= render "stock_moves/list", title: t("stock_moves.falls"), moves: page.falls, page: page %>
-      <%= render "stock_moves/list", title: t("stock_moves.rises"), moves: page.rises, page: page %>
+      <%= render "stock_moves/list", title: t("stock_moves.falls"), moves: page.falls, none: t("stock_moves.none_fell", percent: page.min_percent) %>
+      <%= render "stock_moves/list", title: t("stock_moves.rises"), moves: page.rises, none: t("stock_moves.none_rose", percent: page.min_percent) %>
     </div>
 
     <p class="text-muted text-sm mt-6"><%= t("stock_moves.since_note", date: l(page.session_date, format: :session)) %></p>

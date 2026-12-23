@@ -12,7 +12,8 @@ en:
     falls: "Largest falls"
     rises: "Largest rises"
     day: "That day"
-    none: "No stock moved by %{percent}% or more."
+    none_fell: "No stock fell by %{percent}% or more."
+    none_rose: "No stock rose by %{percent}% or more."
     since_note: "Since: the change from the close of that day to the close of %{date}. A dash means that the stock has no price for that last day, or that the move is from that same day."
     method:
       one: "Covers the US-listed stocks we follow (%{count} in %{year}), not the whole market, so another company can have moved more. Prices are adjusted for splits and dividends. A move counts from %{percent}%, with $%{millions} million or more of shares traded that day and the day before."

@@ -1,7 +1,7 @@
 <div>
   <h2 class="text-lg font-semibold mb-3"><%= title %></h2>
   <% if moves.empty? %>
-    <p class="text-muted text-sm"><%= t("stock_moves.none", percent: page.min_percent) %></p>
+    <p class="text-muted text-sm"><%= none %></p>
   <% else %>
     <div class="assets-table-container stock-list">
       <table class="assets-table">

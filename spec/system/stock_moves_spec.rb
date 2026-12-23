@@ -34,7 +34,7 @@ RSpec.describe "Biggest one-day stock moves" do
     click_link "The biggest one-day moves of US stocks in 2025"
     expect(page).to have_current_path("/biggest-stock-moves/2025")
     expect(rows("Largest falls")).to eq(["Super Micro Computer, Inc. SMCI · Jul 1 −30.0% −16.0%"])
-    expect(page).to have_text("No stock moved by 10% or more.")
+    expect(page).to have_text("Largest rises No stock rose by 10% or more.", normalize_ws: true)
     expect(page).to have_no_link("The biggest one-day moves of US stocks in 2025")
     click_link "← The latest moves"
     expect(page).to have_current_path("/biggest-stock-moves")
@@ -51,6 +51,18 @@ RSpec.describe "Biggest one-day stock moves" do
     expect(page).to have_css("h1", text: "Les plus fortes variations d'actions américaines en un jour en 2026", exact_text: true)
     expect(page.html).to include("en 2026\u00a0: 1. Hausses de 20 % ou plus\u00a0: 2.")
     expect(rows("Plus fortes hausses").first).to eq("Moderna, Inc. MRNA · 19 août +177,0 % −7,5 %")
+  end
+
+  it "says that no stock fell in a year with rises alone", :aggregate_failures do
+    travel_to(Time.utc(2027, 1, 5, 9))
+    Asset.find_each { |stock| seed_asset_values(stock, [Date.new(2026, 12, 31), Date.new(2027, 1, 4)]) { |_date, i| { close: [30.0, 39.0][i], volume: 1_000_000 } } }
+    visit "/biggest-stock-moves"
+
+    expect(page).to have_text("Largest falls No stock fell by 10% or more. Largest rises", normalize_ws: true)
+    expect(rows("Largest rises").size).to eq(3)
+
+    visit "/fr/biggest-stock-moves"
+    expect(page).to have_text("Plus fortes baisses Aucune action n'a baissé de 10 % ou plus. Plus fortes hausses", normalize_ws: true)
   end
 
   it "has a page for each finished year since 2025", :aggregate_failures do
