@@ -97,6 +97,9 @@ RSpec.describe Arena::HoldingsService do
     hold(stock, price: 4000)
     expect(holding).not_to be_changed
 
+    stock.asset_values.find_by!(date: monday).update_columns(close: 400_000)
+    expect(holding).not_to be_changed
+
     stock.asset_values.where(date: ..monday).update_all(close: 0)
     expect(holding).not_to be_changed
   end
