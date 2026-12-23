@@ -1061,14 +1061,14 @@ en:
         per_year: "Per year"
         costs: "Trading costs"
         trades:
-          one: "%{count} trade"
-          other: "%{count} trades"
+          one: "%{number} trade"
+          other: "%{number} trades"
         benchmark: "%{symbol} buy and hold (no fees)"
         no_benchmark: "%{symbol} has no price on %{date}, so this run has no benchmark."
         average: "Average round"
         skipped:
-          one: "%{count} trade was skipped for a missing or implausible price."
-          other: "%{count} trades were skipped for a missing or implausible price."
+          one: "%{number} trade was skipped for a missing or implausible price."
+          other: "%{number} trades were skipped for a missing or implausible price."
       late_starts: "Started up to %{days} days later, the same rules ended between %{low} and %{high}. The wider that range, the more the result owes to luck."
       even_split:
         beaten: "It also beat an equal split across every asset on its list, renewed each year, which gave %{value}. That matters: the list holds only assets that survived to today, and both had that advantage."
@@ -1084,8 +1084,8 @@ en:
         strategy: "Strategy"
         gap: "Difference"
         trades:
-          one: "See its %{count} trade"
-          other: "See all %{count} trades"
+          one: "See its %{number} trade"
+          other: "See all %{number} trades"
       rounds:
         title: "Rounds"
         final_value: "Final value"

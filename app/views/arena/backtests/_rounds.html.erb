@@ -23,7 +23,7 @@
           </td>
           <td class="font-mono text-sm text-right"><%= number_to_currency(round.final_value) %></td>
           <td class="font-mono text-sm text-right <%= arena_return_class(round.return_pct&.to_f) %>"><%= number_to_percentage(round.return_pct, precision: 2) %></td>
-          <td class="font-mono text-sm text-right"><%= round.trades_count %></td>
+          <td class="font-mono text-sm text-right"><%= arena_count(round.trades_count) %></td>
         </tr>
       <% end %>
     </tbody>

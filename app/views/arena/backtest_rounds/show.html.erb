@@ -66,8 +66,8 @@
               <td class="font-mono text-sm"><%= l(trade.executed_on) %></td>
               <td class="font-mono font-semibold"><%= link_to trade.symbol, instrument_path(symbol: trade.symbol) %></td>
               <td><%= t("arena.agent.#{trade.side}") %></td>
-              <td class="font-mono text-sm text-right"><%= number_with_precision(trade.shares, precision: 4, strip_insignificant_zeros: true) %></td>
-              <td class="font-mono text-sm text-right"><%= number_with_precision(trade.price, precision: 4, strip_insignificant_zeros: true) %></td>
+              <td class="font-mono text-sm text-right"><%= arena_quantity(trade.shares) %></td>
+              <td class="font-mono text-sm text-right"><%= arena_quantity(trade.price) %></td>
               <td class="font-mono text-sm text-right"><%= number_to_currency(trade.fee) %></td>
               <td class="font-mono text-sm text-right <%= arena_return_class(trade.cash_delta.to_f) %>"><%= number_to_currency(trade.cash_delta) %></td>
             </tr>

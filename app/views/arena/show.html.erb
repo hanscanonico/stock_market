@@ -72,7 +72,7 @@
                   <%= link_to row[:asset].symbol, instrument_path(symbol: row[:asset].symbol) %>
                 </td>
                 <td class="text-sm"><%= row[:asset].processed_name %></td>
-                <td class="font-mono text-sm text-right"><%= number_with_precision(row[:shares], precision: 4, strip_insignificant_zeros: true) %></td>
+                <td class="font-mono text-sm text-right"><%= arena_quantity(row[:shares]) %></td>
                 <td class="font-mono text-sm text-right"><%= format_asset_price(row[:position].entry_price, row[:asset].currency_or_usd) %></td>
                 <td class="font-mono text-sm text-right"><%= row[:entry_fee] ? number_to_currency(row[:entry_fee]) : "—" %></td>
                 <td class="font-mono text-sm text-right">
@@ -113,7 +113,7 @@
             <tbody>
               <% @agent_page.transactions.each do |trade| %>
                 <tr class="asset-table-row">
-                  <td class="font-mono text-sm"><%= l(trade.executed_on, format: :short) %></td>
+                  <td class="font-mono text-sm nowrap"><%= l(trade.executed_on, format: :session) %></td>
                   <td>
                     <span class="badge <%= trade.side_buy? ? "badge-success" : "badge-error" %>">
                       <%= t("arena.agent.#{trade.side}") %>
@@ -122,7 +122,7 @@
                   <td class="font-mono font-semibold">
                     <%= link_to trade.asset.symbol, instrument_path(symbol: trade.asset.symbol) %>
                   </td>
-                  <td class="font-mono text-sm text-right"><%= number_with_precision(trade.shares, precision: 4, strip_insignificant_zeros: true) %></td>
+                  <td class="font-mono text-sm text-right"><%= arena_quantity(trade.shares) %></td>
                   <td class="font-mono text-sm text-right"><%= format_asset_price(trade.price, trade.asset.currency_or_usd) %></td>
                   <td class="font-mono text-sm text-right"><%= number_to_currency(trade.fee) %></td>
                   <td class="font-mono text-sm text-right <%= arena_return_class(trade.cash_delta.to_f) %>">

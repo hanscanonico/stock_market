@@ -36,12 +36,12 @@
   <%= render "arena/stat", label: t("arena.agent.max_drawdown"), value: arena_pct(page.max_drawdown),
                            note: arena_benchmark_note(page, page.benchmark_max_drawdown) %>
   <%= render "arena/stat", label: t("arena.backtests.summary.costs"), value: arena_money(page.fees_paid),
-                           note: t("arena.backtests.summary.trades", count: page.trades_count) %>
+                           note: arena_counted("arena.backtests.summary.trades", page.trades_count) %>
 </div>
 
 <% unless page.continuous? %>
   <div class="arena-stats">
-    <%= render "arena/stat", label: t("arena.backtests.summary.rounds"), value: number_with_delimiter(page.rounds_count),
+    <%= render "arena/stat", label: t("arena.backtests.summary.rounds"), value: arena_count(page.rounds_count),
                              note: (t("arena.backtests.summary.win_rate", rate: number_to_percentage(page.win_rate_pct, precision: 0)) if page.averages?) %>
     <%= render "arena/stat", label: t("arena.backtests.summary.best"), value: arena_pct(page.best_round_pct),
                              tone: arena_return_class(page.best_round_pct) %>
@@ -57,5 +57,5 @@
   <p class="text-sm text-muted mb-6"><%= page.benchmark_note %></p>
 <% end %>
 <% if page.skipped_trades.positive? %>
-  <p class="text-sm text-muted mb-6"><%= t("arena.backtests.summary.skipped", count: page.skipped_trades) %></p>
+  <p class="text-sm text-muted mb-6"><%= arena_counted("arena.backtests.summary.skipped", page.skipped_trades) %></p>
 <% end %>

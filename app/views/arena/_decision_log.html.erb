@@ -8,7 +8,7 @@
     <div class="flex flex-col gap-4">
       <% agent_page.decisions.each_with_index do |decision, index| %>
         <%= render "arena/decision", agent_page: agent_page, decision: decision, open: index.zero?,
-                                     title: l(decision.as_of, format: :short) %>
+                                     title: l(decision.as_of, format: :session) %>
       <% end %>
     </div>
 

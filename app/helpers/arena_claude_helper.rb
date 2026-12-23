@@ -25,9 +25,9 @@ module ArenaClaudeHelper
 
   def arena_purchases_summary(page)
     record = page.purchases
-    sentences = [t("arena.claude.purchases.count", date: l(record.since, format: :session), count: record.bought),
-                 t("arena.claude.purchases.measured", count: record.measured),
-                 t("arena.claude.purchases.beat", count: record.beat, share: arena_share(record.beat_pct)),
+    sentences = [arena_counted("arena.claude.purchases.count", record.bought, date: l(record.since, format: :session)),
+                 arena_counted("arena.claude.purchases.measured", record.measured),
+                 arena_counted("arena.claude.purchases.beat", record.beat, share: arena_share(record.beat_pct)),
                  t("arena.claude.purchases.average", change: arena_pct(record.change),
                                                      benchmark: arena_pct(record.benchmark))]
     random = page.random_purchases.beat_pct

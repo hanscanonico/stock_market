@@ -6,8 +6,6 @@ module ArenaPicksHelper
     [*arena_picks_verdict(picks), sample].join(" ")
   end
 
-  def arena_count(value) = number_with_delimiter(value, delimiter: t("articles.data.format.delimiter"))
-
   private
 
   def arena_picks_verdict(picks)
