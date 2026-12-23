@@ -252,6 +252,14 @@
   border-color: var(--accent);
 }
 
+.arena-stats:has(+ .arena-stats-date) {
+  margin-bottom: var(--space-2);
+}
+
+.arena-stats-date {
+  margin: 0 0 var(--space-6);
+}
+
 .arena-verdict-check:has(+ .arena-stats) {
   margin-bottom: var(--space-6);
 }
