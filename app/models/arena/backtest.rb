@@ -11,6 +11,7 @@ module Arena
     SERIES = %w[equity benchmark even_split late_starts].freeze
     # A worker killed mid-run (deploy, OOM) leaves its row running: past this, it no longer blocks its owner.
     STALLED_AFTER = 3.hours
+    MIN_CLOSED_TRADES = 5 # for a win rate and averages
     LAST_TRADE_SQL = <<~SQL.squish
       (SELECT traded.trades -> -1 FROM arena_backtest_rounds traded
        WHERE traded.arena_backtest_id = arena_backtests.id AND jsonb_array_length(traded.trades) > 0
@@ -104,6 +105,11 @@ module Arena
 
     def benchmark_value
       benchmark_return_pct && (STAKE * (1 + (benchmark_return_pct / 100)))
+    end
+
+    # Nil for a run in rounds of a fixed length.
+    def trade_record
+      TradeRecord.new(**slice(*TradeRecord.members).symbolize_keys) if closed_trades_count
     end
 
     def years

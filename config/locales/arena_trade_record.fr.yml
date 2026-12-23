@@ -1,0 +1,22 @@
+fr:
+  arena:
+    trade_record:
+      won: "Transactions gagnantes"
+      won_of: "%{won} sur %{closed} positions revendues"
+      few: "%{won} sur %{closed}"
+      few_note:
+        one: "position revendue, trop peu pour un taux"
+        other: "positions revendues, trop peu pour un taux"
+      average_win: "Gain moyen"
+      average_loss: "Perte moyenne"
+      after_costs: "frais compris"
+      invested: "Temps investi"
+      in_cash: "en liquidités les autres jours"
+      closed:
+        one: "%{number} position revendue"
+        other: "%{number} positions revendues"
+      heading: "Gagner plus souvent rapporte-t-il plus\_?"
+      answer: "Sur le S&P 500, «\_%{most}\_» gagne le plus souvent\_: %{most_share} de ses transactions. Cette stratégie a transformé %{stake} en %{most_value}. «\_%{least}\_» gagne le moins souvent, dans %{least_share} des cas, et finit avec %{least_value}."
+      often: "Sur les %{total} tests d'un seul actif qui gagnent plus d'une transaction sur deux, la simple conservation est battue %{won} fois."
+      seldom: "Sur les %{total} autres, elle est battue %{won} fois."
+      note: "Le tableau porte sur le S&P 500 (SPY), frais compris. Les tests qui ont revendu moins de %{count} positions sont laissés de côté, ici comme dans les comptes ci-dessus. Le taux de réussite dit combien de fois, pas combien. La taille des gains et des pertes compte aussi, comme les jours passés en liquidités pendant que le marché monte."

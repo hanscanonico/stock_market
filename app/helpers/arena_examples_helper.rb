@@ -26,6 +26,23 @@ module ArenaExamplesHelper
     link_to value, path, class: shown, aria: { label: label }
   end
 
+  # "73%" and what it counts, or "3 of 4" while a rate would mislead.
+  def arena_win_rate(record)
+    counts = { won: arena_count(record.winning_trades_count), closed: arena_count(record.closed_trades_count) }
+    return [arena_share(record.win_rate_pct), t("arena.trade_record.won_of", **counts)] if record.enough?
+
+    [t("arena.trade_record.few", **counts), t("arena.trade_record.few_note", count: record.closed_trades_count)]
+  end
+
+  def arena_win_rates_answer(rates)
+    most, least = rates.extremes
+    often, seldom = rates.tallies
+    sentences = []
+    sentences << arena_win_rate_extremes(most, least) if most
+    sentences.push(t("arena.trade_record.often", **often), t("arena.trade_record.seldom", **seldom)) if often
+    sentences.join(" ")
+  end
+
   def arena_stance(stance)
     t(arena_stance_key(stance), scope: "arena.stance.short", since: stance.since && arena_date(stance.since))
   end
@@ -52,6 +69,14 @@ module ArenaExamplesHelper
   end
 
   private
+
+  def arena_win_rate_extremes(most, least)
+    t("arena.trade_record.answer", stake: arena_money(Arena::Backtest::STAKE),
+                                   most: most.template.name, most_share: arena_share(most.trade_record.win_rate_pct),
+                                   most_value: arena_money(most.final_value), least: least.template.name,
+                                   least_share: arena_share(least.trade_record.win_rate_pct),
+                                   least_value: arena_money(least.final_value))
+  end
 
   def arena_stance_key(stance)
     return :untraded unless stance.since

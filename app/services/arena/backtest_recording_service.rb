@@ -32,7 +32,7 @@ module Arena
 
     def summary
       { data_through: @run.data_through, skips: @run.skips, fees_paid: @run.rounds.sum(&:fees_paid) }
-        .merge(equity_summary, round_summary, benchmark_summary, even_split_summary)
+        .merge(equity_summary, round_summary, benchmark_summary, even_split_summary, trade_summary)
     end
 
     def benchmark_summary
@@ -58,6 +58,14 @@ module Arena
       final_value = equity.last&.last
       { equity: series_json(equity), final_value: final_value&.round(2),
         total_return_pct: Backtest.return_pct(final_value), max_drawdown_pct: EquityCurve.max_drawdown_pct(equity) }
+    end
+
+    # A round of a fixed length ends without selling what it holds: only a run without rounds has a record.
+    def trade_summary
+      return TradeRecord.members.index_with(nil) unless @backtest.continuous? && @run.rounds.any?
+
+      days = @run.equity.map(&:first).minmax if @backtest.universe_symbols.one?
+      TradeRecord.of(@run.rounds.flat_map(&:trades), days: days).to_h
     end
 
     def round_summary

@@ -27,6 +27,7 @@ RSpec.describe Arena::BacktestJob do
     expect(backtest).to have_attributes(rounds_count: 3, data_through: Date.new(2025, 3, 28))
     first_day_fees = backtest.rounds.first.trades.select { |t| t["executed_on"] == "2025-03-03" }.sum { |t| t["fee"].to_d }
     expect(backtest.equity.first).to eq(["2025-03-03", (100_000 - first_day_fees).round(2).to_f])
+    expect(backtest.trade_record).to be_nil
   end
 
   it "values an equal split of the strategy's list over the same window" do

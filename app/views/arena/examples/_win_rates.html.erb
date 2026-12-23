@@ -1,0 +1,40 @@
+<%# locals: (rates:, holding:) %>
+<h2 class="text-lg font-semibold mb-3" id="win-rates"><%= t("arena.trade_record.heading") %></h2>
+<% if (answer = arena_win_rates_answer(rates).presence) %><p class="mb-1"><%= answer %></p><% end %>
+<p class="text-sm text-muted mb-3"><%= t("arena.trade_record.note", count: Arena::Backtest::MIN_CLOSED_TRADES) %></p>
+<div class="assets-table-container mb-6">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.examples.table.strategy") %></th>
+        <th scope="col" class="text-right"><%= t("arena.trade_record.won") %></th>
+        <th scope="col" class="text-right"><%= t("arena.trade_record.average_win") %></th>
+        <th scope="col" class="text-right"><%= t("arena.trade_record.average_loss") %></th>
+        <th scope="col" class="text-right"><%= t("arena.trade_record.invested") %></th>
+        <th scope="col" class="text-right"><%= t("arena.backtests.summary.became", amount: arena_money(Arena::Backtest::STAKE)) %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="arena-benchmark-row">
+        <th scope="row"><%= t("arena.examples.single.holding") %></th>
+        <% 3.times do %><td class="font-mono text-right">—</td><% end %>
+        <td class="font-mono text-right"><%= arena_share(100) %></td>
+        <td class="font-mono text-right"><%= arena_money(holding) %></td>
+      </tr>
+      <% rates.rows.each do |result| %>
+        <% record = result.trade_record %>
+        <tr class="asset-table-row">
+          <th scope="row">
+            <%= result.template.name %>
+            <span class="block text-xs text-muted font-normal"><%= arena_counted("arena.trade_record.closed", record.closed_trades_count) %></span>
+          </th>
+          <td class="font-mono text-right"><%= arena_share(record.win_rate_pct) %></td>
+          <td class="font-mono text-right"><%= arena_pct(record.average_win_pct) %></td>
+          <td class="font-mono text-right"><%= arena_pct(record.average_loss_pct) %></td>
+          <td class="font-mono text-right"><%= arena_share(record.days_invested_pct) %></td>
+          <td class="font-mono text-right"><%= arena_single_result(result) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

@@ -41,6 +41,15 @@ FactoryBot.define do
       end
     end
 
+    # Nine of its ten trades won: enough for a win rate and averages.
+    trait :often_right do
+      closed_trades_count { 10 }
+      winning_trades_count { 9 }
+      average_win_pct { 1.5 }
+      average_loss_pct { -8 }
+      days_invested_pct { 20 }
+    end
+
     # The stored result of a ready-made strategy, belonging to nobody.
     trait :example do
       succeeded
