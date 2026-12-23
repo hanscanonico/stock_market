@@ -1,0 +1,39 @@
+en:
+  arena:
+    market_falls:
+      headline: "Do trading strategies protect you when the market falls?"
+      tally: "In falls of %{at_least} or more, the strategies lost less than holding in %{less} of %{total} cases. When the price was back at its old high, they were ahead of holding in %{ahead} of %{backs}."
+      scope: "%{strategies} well-known strategies on %{assets} assets, one at a time, from %{from} to %{to}. Falls found: %{falls}."
+      by_strategy:
+        heading: "Each strategy in falls of %{at_least} or more"
+        table: "Results by strategy"
+        change: "Change in the fall"
+        less: "Lost less than holding"
+        back: "Change once back at the high"
+        ahead: "Ahead of holding by then"
+        note: "A case is one strategy in one fall. The changes are medians, the middle values, counted from the day of the high. A strategy that is ahead once the price is back at that high did better than holding over the whole fall and recovery."
+      one_by_one:
+        heading: "The S&P 500's falls of %{at_least} or more"
+        table: "Falls of the S&P 500"
+        legend: "First the change from the high to the low. Below it, the change from the high to the day the price was back there."
+        month: "%b %Y"
+        dates: "%{from} to %{to}"
+        back: "back %{date}"
+        under_way: "not back yet"
+        then: "then %{change}"
+      why:
+        heading: "Why losing less isn't the whole story"
+        late: "A strategy that follows a moving average sells after the price has fallen for a while, and buys back after it has risen for a while. In a fast fall, it can sell near the low and miss the start of the rise."
+        cash: "Strategies that are rarely invested lose less mostly because their money waits in cash. It also waits there while prices rise."
+        whole: "Over the whole period, %{won} of the %{total} tests on a single asset beat simply holding."
+      method:
+        fall: "A fall runs from the highest close since the test began to the lowest close before that high is reached again. Dividends are included, so a fund is back at its high sooner than its price alone shows."
+        together: "Several assets often fall at the same time, so these cases are not independent."
+        costs: "Each strategy pays trading costs, and its cash earns nothing."
+      offer:
+        heading: "How would your rules have done in these falls?"
+        body: "Write your buy and sell rules, choose your assets, and compare the worst drops."
+      seo_title: "Do Trading Strategies Protect You in a Bear Market?"
+      llms_txt:
+        title: "Do trading strategies protect you when the market falls?"
+        description: "What well-known trading strategies lost in each fall of 20% or more of the assets they are tested on, next to holding, and where they stood once the price was back at its high."

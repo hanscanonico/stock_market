@@ -31,13 +31,7 @@ module Arena
       def most_helpful = pairs.select { |pair| pair.change.positive? }.max_by(&:change)
 
       # Over the tests it changed; nil without any.
-      def median_change_pct
-        changes = pairs.select(&:changed?).map(&:change_pct).sort
-        middle = changes.size / 2
-        return unless changes.any?
-
-        changes.size.odd? ? changes[middle] : changes[(middle - 1)..middle].sum / 2
-      end
+      def median_change_pct = Median.of(pairs.select(&:changed?).map(&:change_pct))
     end
 
     # Nil until enough tests are stored.

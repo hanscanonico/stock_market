@@ -1,0 +1,39 @@
+fr:
+  arena:
+    market_falls:
+      headline: "Les stratégies de trading protègent-elles quand le marché chute\_?"
+      tally: "Dans les chutes de %{at_least} ou plus, les stratégies perdent moins que la simple conservation dans %{less} cas sur %{total}. Quand le prix a retrouvé son ancien sommet, elles font mieux que la conservation dans %{ahead} cas sur %{backs}."
+      scope: "%{strategies} stratégies connues, sur %{assets} actifs pris un par un, du %{from} au %{to}. Chutes relevées\_: %{falls}."
+      by_strategy:
+        heading: "Chaque stratégie dans les chutes de %{at_least} ou plus"
+        table: "Résultats par stratégie"
+        change: "Variation pendant la chute"
+        less: "Perd moins que conserver"
+        back: "Variation une fois le sommet retrouvé"
+        ahead: "Mieux que conserver à ce moment"
+        note: "Un cas, c'est une stratégie dans une chute. Les variations sont des médianes, les valeurs du milieu, comptées depuis le jour du sommet. Une stratégie devant à la date où le prix retrouve ce sommet a fait mieux que la conservation sur l'ensemble de la chute et de la remontée."
+      one_by_one:
+        heading: "Les chutes de %{at_least} ou plus du S&P 500"
+        table: "Chutes du S&P 500"
+        legend: "D'abord la variation entre le sommet et le point bas. En dessous, la variation entre le sommet et le jour où le prix l'a retrouvé."
+        month: "%b %Y"
+        dates: "%{from} à %{to}"
+        back: "retrouvé en %{date}"
+        under_way: "pas retrouvé"
+        then: "puis %{change}"
+      why:
+        heading: "Pourquoi perdre moins ne suffit pas"
+        late: "Une stratégie qui suit une moyenne mobile vend quand le prix baisse déjà depuis un moment, et rachète quand il monte déjà depuis un moment. Dans une chute rapide, elle peut vendre près du point bas et manquer le début de la remontée."
+        cash: "Les stratégies rarement investies perdent moins surtout parce que leur argent attend en liquidités. Il y attend aussi pendant les hausses."
+        whole: "Sur toute la période, la simple conservation est battue %{won} fois sur les %{total} tests d'un seul actif."
+      method:
+        fall: "Une chute va de la clôture la plus haute depuis le début du test à la plus basse avant que ce sommet soit retrouvé. Les dividendes sont compris\_: un fonds retrouve donc son sommet plus tôt que ne le montre son seul prix."
+        together: "Plusieurs actifs chutent souvent en même temps\_: ces cas ne sont donc pas indépendants."
+        costs: "Chaque stratégie paie des frais de transaction, et ses liquidités ne rapportent rien."
+      offer:
+        heading: "Qu'auraient fait vos règles dans ces chutes\_?"
+        body: "Écrivez vos règles d'achat et de vente, choisissez vos actifs, et comparez les plus fortes baisses."
+      seo_title: "Stratégies de trading\_: protègent-elles en marché baissier\_?"
+      llms_txt:
+        title: "Les stratégies de trading protègent-elles quand le marché chute\_?"
+        description: "Ce que des stratégies de trading connues ont perdu dans chaque chute de 20% ou plus des actifs testés, à côté de la simple conservation, et où elles en étaient au retour du prix à son sommet."

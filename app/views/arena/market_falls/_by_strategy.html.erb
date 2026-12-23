@@ -1,0 +1,32 @@
+<%# locals: (page:) %>
+<div class="assets-table-container mb-3" role="region" tabindex="0" aria-label="<%= t("arena.market_falls.by_strategy.table") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.examples.table.strategy") %></th>
+        <th scope="col" class="text-right"><%= t("arena.market_falls.by_strategy.change") %></th>
+        <th scope="col" class="text-right"><%= t("arena.market_falls.by_strategy.less") %></th>
+        <th scope="col" class="text-right"><%= t("arena.market_falls.by_strategy.back") %></th>
+        <th scope="col" class="text-right"><%= t("arena.market_falls.by_strategy.ahead") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.rows.each do |row| %>
+        <tr>
+          <th scope="row"><%= link_to row.template.name, arena_example_path(row.template.slug) %></th>
+          <td class="font-mono text-right"><%= arena_pct(row.change_pct) %></td>
+          <td class="font-mono text-right nowrap"><%= arena_cases(row.less, row.total) %></td>
+          <td class="font-mono text-right"><%= arena_pct(row.back_pct) %></td>
+          <td class="font-mono text-right nowrap"><%= arena_cases(row.ahead, row.backs) %></td>
+        </tr>
+      <% end %>
+      <tr class="arena-benchmark-row">
+        <th scope="row"><%= t("arena.examples.single.holding") %></th>
+        <td class="font-mono text-right"><%= arena_pct(page.holding_change_pct) %></td>
+        <td class="font-mono text-right">—</td>
+        <td class="font-mono text-right"><%= arena_pct(page.holding_back_pct) %></td>
+        <td class="font-mono text-right">—</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

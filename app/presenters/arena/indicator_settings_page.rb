@@ -10,11 +10,7 @@ module Arena
       def total = tests.size * setting.steps.size
       def better = setting.steps.sum { |step| tests.count { |test| test.change(setting, step).positive? } }
 
-      def median_change_pct(step)
-        changes = tests.map { |test| test.change_pct(setting, step) }.sort
-        middle = changes.size / 2
-        changes.size.odd? ? changes[middle] : changes[(middle - 1)..middle].sum / 2
-      end
+      def median_change_pct(step) = Median.of(tests.map { |test| test.change_pct(setting, step) })
     end
 
     # Nil until enough tests are stored.

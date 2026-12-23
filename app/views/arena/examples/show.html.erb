@@ -45,6 +45,7 @@
       <li><%= link_to t("arena.asset_strategies.headline", asset: @page.example.asset_in_text), arena_asset_strategies_path(@page.symbol.downcase) %></li>
     <% end %>
     <% if @page.win_rates? %><li><%= link_to t("arena.win_rate.headline"), arena_win_rate_path %></li><% end %>
+    <% if @page.market_falls? %><li><%= link_to t("arena.market_falls.headline"), arena_market_falls_path %></li><% end %>
     <% if @page.stop_loss_tests? %><li><%= link_to t("arena.stop_loss.see"), arena_stop_loss_path %></li><% end %>
     <% @page.others.each do |other| %>
       <li><%= link_to t("arena.examples.title", name: other.name), arena_example_path(**other.path_params) %></li>

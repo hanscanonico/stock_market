@@ -26,6 +26,7 @@ Rails.application.routes.draw do
     get "alpha-arena/stop-loss",      to: "arena/stop_losses#show", as: :arena_stop_loss
     get "alpha-arena/indicator-settings", to: "arena/indicator_settings#show", as: :arena_indicator_settings
     get "alpha-arena/win-rate",       to: "arena/win_rates#show", as: :arena_win_rate
+    get "alpha-arena/market-falls", to: "arena/market_falls#show", as: :arena_market_falls
     get "alpha-arena/strategies/:asset", to: "arena/asset_strategies#show", as: :arena_asset_strategies
     get "alpha-arena/examples/:slug(/:asset)", to: "arena/examples#show", as: :arena_example
   end

@@ -1,0 +1,30 @@
+<%# locals: (page:) %>
+<div class="assets-table-container mb-6" role="region" tabindex="0" aria-label="<%= t("arena.market_falls.one_by_one.table") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.examples.table.strategy") %></th>
+        <% page.falls.each do |fall| %>
+          <th scope="col" class="text-right">
+            <%= arena_fall_dates(fall) %>
+            <span class="block font-normal"><%= arena_fall_end(fall) %></span>
+          </th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="arena-benchmark-row">
+        <th scope="row"><%= t("arena.examples.single.holding") %></th>
+        <% page.falls.each do |fall| %><%= render "changes", outcome: fall %><% end %>
+      </tr>
+      <% page.rows.each do |row| %>
+        <tr>
+          <th scope="row"><%= link_to row.template.name, arena_example_path(row.template.slug, Arena::MarketFallsPage::SYMBOL.downcase) %></th>
+          <% page.falls.each do |fall| %>
+            <%= render "changes", outcome: page.outcome(row.template, fall) %>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
