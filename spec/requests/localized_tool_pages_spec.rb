@@ -35,6 +35,7 @@ RSpec.describe "French tool and support pages" do
     "/returns-by-quarter" => "/fr/returns-by-quarter",
     "/sell-in-may" => "/fr/sell-in-may",
     "/returns-by-weekday" => "/fr/returns-by-weekday",
+    "/turn-of-the-month" => "/fr/turn-of-the-month",
     "/next-year-returns" => "/fr/next-year-returns",
     "/january-barometer" => "/fr/january-barometer",
     "/january-effect" => "/fr/january-effect",

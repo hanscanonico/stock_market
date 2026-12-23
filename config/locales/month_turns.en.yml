@@ -1,0 +1,35 @@
+en:
+  month_turns:
+    nav: "Turn of the month"
+    seo:
+      title: "Turn of the Month Effect: S&P 500 Results Since 1950"
+      description: "How the S&P 500 did around the turn of each month since 1950, on the last session and the first three of the next, against other days, year by year."
+    llms_txt:
+      title: "Turn of the month effect"
+      description: "The S&P 500 since 1950 and the CAC 40 since 1990: the last session of each month and the first three of the next, against all other sessions, by decade and by year."
+    title: "The turn of the month, year by year"
+    intro: "Studies found that stocks did better around the turn of each month than on other days. This page compares the last session of each month and the first three of the next with all the others."
+    answer: "Since %{year}, the average change of the %{index} was %{turns} on these sessions, against %{others} on the others."
+    latest: "In the %{decade}s, it was %{turns} against %{others}."
+    total: "End to end, these %{turn_count} sessions add up to %{turns}, and the %{other_count} others to %{others}."
+    decade: "%{decade}s"
+    whole: "All years"
+    decades:
+      title: "%{index} by decade"
+      note: "Average change of a session and, below it, how often the index rose. Up to the end of %{month}."
+    years:
+      title: "%{index} year by year"
+      note: "What each group of sessions made over the year, end to end, up to the end of %{month}. On average, a session around the turn did better than another one in %{ahead} of %{total} years."
+    columns:
+      period: "Years"
+      year: "Year"
+      turns: "Turn of the month"
+      others: "Other sessions"
+      average: "average"
+      total: "over the year"
+    reading:
+      title: "How to read these tables"
+      sessions: "A month has about 21 sessions: 4 around its turn and 17 others. A month is counted once it is over, because its last session isn't known before. A change runs from one close to the next, without dividends."
+      origin: "A study of 1988 found this effect in US stocks, with the same four sessions. One explanation is that salaries and pensions are paid, and partly invested, around those days. Later studies disagree on the cause, and the tables show how much the effect varies."
+      costs: "Holding stocks for these sessions alone would mean buying and selling 12 times a year. The figures leave out what that costs in fees and taxes. They describe the past, and don't say what the next months will bring."
+      method: "The S&P 500 has held 500 stocks since March 1957, and 90 before. New York also traded on Saturdays until 1952, and our prices lack those sessions. Our prices of the CAC 40 start in March 1990."
