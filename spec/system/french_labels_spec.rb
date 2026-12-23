@@ -46,6 +46,18 @@ RSpec.describe "Labels in the language of the page" do
     end
   end
 
+  context "with a visitor whose browser is in French" do
+    before { page.driver.header("Accept-Language", "fr") }
+
+    it "labels the sign-in and sign-up fields in French", :aggregate_failures do
+      visit new_user_session_path
+      expect(texts("main label")).to eq(["Email", "Mot de passe", "Rester connecté"])
+
+      visit new_user_registration_path
+      expect(texts("main label")).to include("Email", "Mot de passe", "Confirmation du mot de passe")
+    end
+  end
+
   context "with a list of several pages" do
     before { create_list(:stock, 2) }
 

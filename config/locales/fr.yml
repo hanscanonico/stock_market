@@ -1500,6 +1500,7 @@ fr:
         current_password: "Mot de passe actuel"
         password: "Mot de passe"
         password_confirmation: "Confirmation du mot de passe"
+        remember_me: "Rester connecté"
       indicator_alert:
         indicator_kind: "Indicateur"
         output: "Métrique"
