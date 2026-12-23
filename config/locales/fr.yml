@@ -1578,12 +1578,12 @@ fr:
         indicator_alert:
           attributes:
             indicator_kind:
-              not_alertable: "n'est pas un indicateur avec des alertes disponibles"
+              not_alertable: "ne fait pas partie des choix proposés"
             output:
               blank: "doit être remplie"
               invalid: "n'est pas une métrique valide pour cet indicateur"
             compare_kind:
-              not_alertable: "n'est pas un indicateur avec des alertes disponibles"
+              not_alertable: "ne fait pas partie des choix proposés"
             comparator:
               blank: "doit être remplie"
               inclusion: "ne fait pas partie des choix proposés"
@@ -1593,18 +1593,18 @@ fr:
               invalid: "doit être un nombre compris entre -999 999 999 999 et 999 999 999 999"
               not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
             base:
-              ambiguous_right_branch: "doit avoir soit un seuil soit une série de comparaison, pas les deux"
-              missing_right_branch: "doit avoir soit un seuil soit une série de comparaison"
+              ambiguous_right_branch: "Choisissez un seuil ou un indicateur de comparaison, pas les deux"
+              missing_right_branch: "Un seuil ou un indicateur de comparaison est obligatoire"
               alert_quota_exceeded: "le plan gratuit autorise seulement %{limit} alerte(s) active(s). Passez à Pro pour des alertes illimitées."
         saved_screener:
           attributes:
             indicator_kind:
-              not_alertable: "n'est pas un indicateur avec des alertes disponibles"
+              not_alertable: "ne fait pas partie des choix proposés"
             output:
               blank: "doit être remplie"
               invalid: "n'est pas une métrique valide pour cet indicateur"
             compare_kind:
-              not_alertable: "n'est pas un indicateur avec des alertes disponibles"
+              not_alertable: "ne fait pas partie des choix proposés"
             comparator:
               blank: "doit être remplie"
               inclusion: "ne fait pas partie des choix proposés"
@@ -1614,8 +1614,8 @@ fr:
               invalid: "doit être un nombre compris entre -999 999 999 999 et 999 999 999 999"
               not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
             base:
-              ambiguous_right_branch: "doit avoir soit un seuil soit une série de comparaison, pas les deux"
-              missing_right_branch: "doit avoir soit un seuil soit une série de comparaison"
+              ambiguous_right_branch: "Choisissez un seuil ou un indicateur de comparaison, pas les deux"
+              missing_right_branch: "Un seuil ou un indicateur de comparaison est obligatoire"
               saved_screener_quota_exceeded: "votre plan autorise au maximum %{limit} screen(s) sauvegardé(s). Passez à Pro pour en sauvegarder davantage."
         arena/agent:
           attributes:
@@ -1652,7 +1652,7 @@ fr:
         screener_criteria:
           attributes:
             indicator_kind:
-              not_alertable: "n'est pas un indicateur avec des alertes disponibles"
+              not_alertable: "ne fait pas partie des choix proposés"
             output:
               blank: "doit être remplie"
               invalid: "n'est pas une métrique valide pour cet indicateur"
@@ -1660,14 +1660,14 @@ fr:
               blank: "doit être remplie"
               inclusion: "ne fait pas partie des choix proposés"
             compare_kind:
-              not_alertable: "n'est pas un indicateur avec des alertes disponibles"
+              not_alertable: "ne fait pas partie des choix proposés"
             compare_output:
               invalid: "n'est pas une métrique valide pour cet indicateur"
             threshold:
               not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
             base:
-              ambiguous_right_branch: "doit avoir soit un seuil soit une série de comparaison, pas les deux"
-              missing_right_branch: "doit avoir soit un seuil soit une série de comparaison"
+              ambiguous_right_branch: "Choisissez un seuil ou un indicateur de comparaison, pas les deux"
+              missing_right_branch: "Un seuil ou un indicateur de comparaison est obligatoire"
     attributes:
       screener_criteria:
         indicator_kind: "Indicateur"

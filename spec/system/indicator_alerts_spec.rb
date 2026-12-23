@@ -51,6 +51,18 @@ RSpec.describe "Indicator Alerts", :js do
     end
   end
 
+  describe "saving an empty form" do
+    it "asks once for each missing choice, in the order of the form" do
+      visit new_indicator_alert_path(asset_id: stock.id)
+      expect(page).to have_css(".ts-control", text: "AAPL")
+      click_button I18n.t("alerts.form.save")
+
+      expect(page).to have_css(".alert-error li", count: 3)
+      expect(page.all(".alert-error li").map(&:text))
+        .to eq(["Indicator can't be blank", "Condition can't be blank", "A threshold or a comparison indicator is required"])
+    end
+  end
+
   describe "saving after failed saves" do
     let(:missing_operand) { I18n.t("activerecord.errors.models.indicator_alert.attributes.base.missing_right_branch") }
     let(:blank_comparator) { "#{I18n.t('activerecord.attributes.indicator_alert.comparator')} #{I18n.t('errors.messages.blank')}" }

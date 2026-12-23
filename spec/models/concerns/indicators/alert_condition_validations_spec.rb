@@ -20,6 +20,27 @@ RSpec.describe Indicators::AlertConditionValidations do
     end
   end
 
+  describe "what is left out" do
+    def messages(**attributes)
+      build(:indicator_alert, **attributes).tap(&:valid?).errors.full_messages
+    end
+
+    it "names each missing choice once, in the order of the form" do
+      expect(messages(indicator_kind: "", period: nil, output: "", comparator: nil, threshold: nil))
+        .to eq(["Indicator can't be blank", "Condition can't be blank", "A threshold or a comparison indicator is required"])
+    end
+
+    it "says so in French too" do
+      expect(I18n.with_locale(:fr) { messages(indicator_kind: nil, output: nil, comparator: nil, threshold: nil) })
+        .to eq(["Indicateur ne peut pas être vide", "Condition doit être remplie",
+                "Un seuil ou un indicateur de comparaison est obligatoire"])
+    end
+
+    it "asks once for the metric of an indicator that has several" do
+      expect(messages(indicator_kind: "macd", period: nil, output: "")).to eq(["Metric can't be blank"])
+    end
+  end
+
   describe "indicator_kind_is_alertable" do
     it "rejects an indicator outside the registry" do
       alert = build(:indicator_alert, indicator_kind: "not_an_indicator", output: "value")
