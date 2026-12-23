@@ -39,7 +39,7 @@ RSpec.describe Indicators::ChandeMomentumOscillatorCalculatorService do
         values = build_values(closes)
         result = described_class.call(asset_values: values, period: 14).fetch(:value)
 
-        expect(result.compact).to all(be_between(-100, 100))
+        expect(result.compact).to be_present.and all(be_between(-100, 100))
       end
 
       it "returns the same length as asset_values" do
@@ -71,7 +71,7 @@ RSpec.describe Indicators::ChandeMomentumOscillatorCalculatorService do
         values = build_values(Array.new(20, 100.0))
         result = described_class.call(asset_values: values, period: 14).fetch(:value)
 
-        expect(result.compact).to all(eq(0.0))
+        expect(result.compact).to be_present.and all(eq(0.0))
       end
     end
   end

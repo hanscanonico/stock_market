@@ -54,14 +54,14 @@ RSpec.describe Indicators::AdxCalculatorService do
       it "returns adx values between 0 and 100" do
         result = described_class.call(asset_values: values, period: 14)
 
-        expect(result[:adx].compact).to all(be_between(0, 100))
+        expect(result[:adx].compact).to be_present.and all(be_between(0, 100))
       end
 
       it "returns plus_di and minus_di values between 0 and 100" do
         result = described_class.call(asset_values: values, period: 14)
 
-        expect(result[:plus_di].compact).to all(be_between(0, 100))
-        expect(result[:minus_di].compact).to all(be_between(0, 100))
+        expect(result[:plus_di].compact).to be_present.and all(be_between(0, 100))
+        expect(result[:minus_di].compact).to be_present.and all(be_between(0, 100))
       end
     end
 
@@ -92,8 +92,8 @@ RSpec.describe Indicators::AdxCalculatorService do
 
         result = described_class.call(asset_values: values, period: 5)
 
-        expect(result[:plus_di].compact).to all(be_within(0.001).of(0.0))
-        expect(result[:minus_di].compact).to all(be_within(0.001).of(0.0))
+        expect(result[:plus_di].compact).to be_present.and all(be_within(0.001).of(0.0))
+        expect(result[:minus_di].compact).to be_present.and all(be_within(0.001).of(0.0))
         expect(result[:adx]).to all(be_nil)
       end
 

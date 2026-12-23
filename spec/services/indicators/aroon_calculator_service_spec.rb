@@ -37,8 +37,8 @@ RSpec.describe Indicators::AroonCalculatorService do
         values = build_values(highs, lows)
         result = described_class.call(asset_values: values, period: 14)
 
-        expect(result[:up].compact).to all(be_between(0, 100))
-        expect(result[:down].compact).to all(be_between(0, 100))
+        expect(result[:up].compact).to be_present.and all(be_between(0, 100))
+        expect(result[:down].compact).to be_present.and all(be_between(0, 100))
       end
     end
 

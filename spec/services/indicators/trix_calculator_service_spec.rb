@@ -29,7 +29,7 @@ RSpec.describe Indicators::TrixCalculatorService do
         values = build_values([100.0] * 30)
         result = described_class.call(asset_values: values, period: 3).fetch(:value)
 
-        expect(result.compact.all? { |v| v.abs < 0.0001 }).to be true
+        expect(result.compact).to be_present.and all(be_within(0.0001).of(0.0))
       end
 
       it "produces positive values on a steadily rising series" do

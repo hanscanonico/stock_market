@@ -9,12 +9,18 @@ plugins:
   - rubocop-rspec_rails
 
 require:
+  - ./lib/rubocop/cop/rspec/all_after_compact
   - ./lib/rubocop/cop/rspec/no_when_in_it
   - ./lib/rubocop/cop/rails/job_enqueue_in_loop
   - ./lib/rubocop/cop/rails/job_queue_as
   - ./lib/rubocop/cop/rails/presenter_no_writes
   - ./lib/rubocop/cop/rails/service_class_suffix
   - ./lib/rubocop/cop/style/comment_block_length
+
+RSpec/AllAfterCompact:
+  Enabled: true
+  Include:
+    - "spec/**/*"
 
 RSpec/NoWhenInIt:
   Enabled: true
