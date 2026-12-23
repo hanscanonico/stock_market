@@ -4,7 +4,7 @@
     <div class="flex flex-between items-center flex-wrap gap-2">
       <h3>
         <%= @sim.asset.processed_name %> (<%= @sim.asset.symbol %>)
-        <% if @sim.comparison_asset && @sim.result[:comparison] %>
+        <% if @sim.compared? %>
           vs <%= @sim.comparison_asset.processed_name %> (<%= @sim.comparison_asset.symbol %>)
         <% end %>
       </h3>
@@ -13,7 +13,7 @@
     <p class="simulation-period"><%= simulation_period(@sim.result) %></p>
   </div>
   <%= render "result_cards", result: @sim.result, currency: @sim.asset.currency %>
-  <% if @sim.comparison_asset && @sim.result[:comparison] %>
+  <% if @sim.compared? %>
     <div class="comparison-section">
       <h4 class="comparison-title"><%= t("investment_simulations.results.comparison_heading") %></h4>
       <% if @sim.comparison_starts_apart? %>
@@ -29,12 +29,16 @@
               <%= formatted_return_difference(@sim.result, @sim.result[:comparison]) %>
             </span>
           </div>
-          <div class="difference-item flex flex-between items-center">
-            <span class="difference-label"><%= t("investment_simulations.results.value_difference") %></span>
-            <span class="difference-value <%= value_difference_class(@sim.result, @sim.result[:comparison]) %>">
-              <%= formatted_value_difference(@sim.result, @sim.result[:comparison], @sim.asset.currency) %>
-            </span>
-          </div>
+          <% if @sim.two_currencies? %>
+            <p class="text-sm text-muted m-0"><%= t("investment_simulations.results.two_currencies") %></p>
+          <% else %>
+            <div class="difference-item flex flex-between items-center">
+              <span class="difference-label"><%= t("investment_simulations.results.value_difference") %></span>
+              <span class="difference-value <%= value_difference_class(@sim.result, @sim.result[:comparison]) %>">
+                <%= formatted_value_difference(@sim.result, @sim.result[:comparison], @sim.asset.currency) %>
+              </span>
+            </div>
+          <% end %>
         </div>
       </div>
     </div>

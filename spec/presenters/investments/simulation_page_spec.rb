@@ -56,6 +56,55 @@ RSpec.describe Investments::SimulationPage do
     end
   end
 
+  describe "assets nobody can buy" do
+    let(:stock) { create(:stock, symbol: "AAPL") }
+    let(:plan) { { amount: "100", start_date: "2026-01-01" } }
+
+    before { [stock, create(:interest_rate, symbol: "^TNX"), create(:index, symbol: "^VIX"), create(:index, symbol: "^GSPC")].each { |asset| create(:stock_value, asset: asset, date: Date.new(2026, 1, 2)) } }
+
+    it "are left out of the lists", :aggregate_failures do
+      expect(build_page.assets.map(&:symbol)).to contain_exactly("AAPL", "^GSPC")
+      expect(build_page.categories).to eq(%w[stock crypto index foreign_exchange commodity etf])
+    end
+
+    it "give an error in place of a result, on either side", :aggregate_failures do
+      rate = build_page(**plan, asset_symbol: "^TNX", comparison_asset_symbol: "AAPL")
+      volatility = build_page(**plan, asset_symbol: "AAPL", comparison_asset_symbol: "^VIX")
+
+      expect([rate.result, rate.simulation_error, rate.unbuyable_asset.symbol]).to eq([nil, :rate, "^TNX"])
+      expect([volatility.result, volatility.simulation_error, volatility.unbuyable_asset.symbol]).to eq([nil, :not_buyable, "^VIX"])
+      expect(build_page(**plan, asset_symbol: "AAPL", comparison_asset_symbol: "^GSPC").simulation_error).to be_nil
+    end
+  end
+
+  describe "the unit of the amounts" do
+    let(:french) { create(:stock, symbol: "MC.PA", name: "Louis Vuitton", currency: "EUR") }
+    let(:american) { create(:stock, symbol: "AAPL", name: "Apple", currency: "USD") }
+
+    before { [french, american].each { |asset| create(:stock_value, asset: asset, date: Date.new(2026, 1, 2)) } }
+
+    def options_for(asset, compared_with = nil)
+      build_page(asset_symbol: asset.symbol, comparison_asset_symbol: compared_with&.symbol, amount: "100", start_date: "2026-01-01").chart_options
+    end
+
+    def axis_of(...) = options_for(...).dig(:scales, :y, :title, :text)
+
+    def title_of(...) = options_for(...).dig(:plugins, :title, :text)
+
+    it "is the currency of the asset, or both", :aggregate_failures do
+      expect(axis_of(american)).to eq("Amount ($)")
+      expect(axis_of(french)).to eq("Amount (€)")
+      expect(axis_of(french, american)).to eq("Amount (€ / $)")
+      expect(axis_of(american, create(:stock, symbol: "NEW", currency: "EUR"))).to eq("Amount ($)")
+    end
+
+    it "stands under a title in the language of the page, naming the assets drawn", :aggregate_failures do
+      expect(title_of(french, american)).to eq("Investment Growth Over Time - Louis Vuitton vs Apple")
+      expect(title_of(american, create(:stock, symbol: "NEW"))).to eq("Investment Growth Over Time")
+      expect(I18n.with_locale(:fr) { title_of(french, american) }).to eq("Évolution de l'investissement - Louis Vuitton vs Apple")
+    end
+  end
+
   describe "#simulation_error" do
     let(:stock) { create(:stock, symbol: "ERR") }
 

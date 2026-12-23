@@ -7,6 +7,7 @@ class Asset < ApplicationRecord
   CATEGORIES = %w[stock crypto index foreign_exchange commodity interest_rate etf].freeze
   STALE_AFTER_DAYS = 10
   WEEKEND_TRADED_CATEGORIES = %w[crypto].freeze
+  VOLATILITY_INDEX = "^VIX"
 
   NAMES_MODULES = {
     stock: SymbolsNames::StockNames,
@@ -34,6 +35,8 @@ class Asset < ApplicationRecord
   scope :by_type, ->(t) { where(assetable_type: "Assets::#{t.to_s.classify}") }
   scope :in_category, ->(category) { category.present? && category.to_s != "all" ? by_type(category) : all }
   scope :excluding_symbol, ->(symbol) { symbol.present? ? where.not(symbol: symbol) : all }
+  # The values of the others are measures: a yield or a volatility is not a price to buy at.
+  scope :buyable, -> { where.not(assetable_type: "Assets::InterestRate").where.not(symbol: VOLATILITY_INDEX) }
   scope :recently_priced, -> { where(current_price_date: stale_cutoff..) }
   scope :stale, -> { where(current_price_date: ...stale_cutoff) }
   # An asset that has left the category lists in config/symbols/ keeps its page but is no longer synced.

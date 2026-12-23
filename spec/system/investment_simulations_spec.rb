@@ -236,6 +236,62 @@ RSpec.describe "Investment Simulations" do
     end
   end
 
+  describe "two assets in different currencies" do
+    let(:french) { create(:stock, symbol: "MC.PA", currency: "EUR") }
+    let(:american) { create(:stock, symbol: "AAPL", currency: "USD") }
+
+    before { [french, american].each { |asset| create(:stock_value, asset: asset, date: Date.new(2026, 1, 2), close: 50) } }
+
+    def compare(main, other, **)
+      visit investment_simulations_path(asset_symbol: main.symbol, comparison_asset_symbol: other.symbol, amount: 100, start_date: "2026-01-01", **)
+    end
+
+    it "gives no difference in value, and says why in the language of the page", :aggregate_failures do
+      compare(french, american)
+      expect(page).to have_text("Return Difference:").and have_text("These two results are in different currencies.").and have_no_text("Value Difference:")
+
+      compare(french, american, locale: :fr)
+      expect(page).to have_text("Différence de rendement").and have_text("Chaque rendement est dans la devise de l'actif, sans les variations de change.").and have_no_text("Différence de valeur")
+    end
+
+    it "keeps the difference in value of two assets in one currency", :aggregate_failures do
+      other = create(:stock, symbol: "MSFT", currency: "USD")
+      create(:stock_value, asset: other, date: Date.new(2026, 1, 2), close: 50)
+      compare(american, other)
+
+      expect(page).to have_text("Value Difference:").and have_no_text("different currencies")
+    end
+  end
+
+  describe "an asset nobody can buy" do
+    let(:rate) { create(:interest_rate, symbol: "^TNX", name: "US 10 Year Treasury") }
+
+    before { create(:stock_value, asset: rate, date: Date.new(2026, 1, 2), close: 42) }
+
+    it "is not offered, and an address naming it says why", :aggregate_failures do
+      visit investment_simulations_path(asset_symbol: rate.symbol, amount: 100, start_date: "2026-01-01")
+
+      expect(page).to have_css(".alert-error", text: "^TNX is the yield of the US 10 Year Treasury: a rate, not a price")
+      expect(page).to have_no_css(".simulation-results-card").and have_no_css("option[value='^TNX']", visible: :all)
+      expect(page).to have_css("[data-category='index']").and have_no_css("[data-category='interest_rate']")
+    end
+
+    it "gets the reason that fits it, in the language of the page", :aggregate_failures do
+      create(:index, symbol: "^VIX", name: "CBOE Volatility Index")
+      visit investment_simulations_path(asset_symbol: "^VIX", amount: 100, start_date: "2026-01-01")
+      expect(page).to have_css(".alert-error", text: "CBOE Volatility Index (^VIX) isn't a price anyone can buy at")
+
+      visit investment_simulations_path(asset_symbol: rate.symbol, amount: 100, start_date: "2026-01-01", locale: :fr)
+      expect(page).to have_css(".alert-error", text: "^TNX (Taux américain à 10 ans) est un taux, pas un prix")
+    end
+
+    it "is not offered in the list of a category either" do
+      visit asset_options_investment_simulations_path(category: "interest_rate")
+
+      expect(page).to have_no_css("option[value='^TNX']", visible: :all)
+    end
+  end
+
   describe "a loss too small for the return to show" do
     it "gives the loss, and a return of zero", :aggregate_failures do
       asset = create(:stock)
@@ -264,7 +320,6 @@ RSpec.describe "Investment Simulations" do
       expect(prices_of(create(:foreign_exchange, currency: "USD"), first: 1.0831, last: 1.0712))
         .to eq(["$1.0771", "$1.0712"])
       expect(prices_of(create(:index, currency: "EUR"), first: 8000, last: 8221.56)).to eq(["8,109.27", "8,221.56"])
-      expect(prices_of(create(:interest_rate, currency: "USD"), first: 4, last: 5)).to eq(["4.44%", "5.00%"])
       expect(prices_of(create(:stock, currency: "EUR"), first: 100, last: 110)).to eq(["€104.76", "€110.00"])
     end
   end
