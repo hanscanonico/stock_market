@@ -50,6 +50,14 @@ RSpec.describe PriceSources::YahooQuotesService do
     expect(quotes("HOLX")).to eq([])
   end
 
+  it "takes any other refusal for a failure", :aggregate_failures do
+    respond_with({ spark: { result: nil, error: { code: "Bad Request" } } }.to_json, status: 404)
+    expect { quotes("AAPL") }.to raise_error(PriceSources::FetchError, /unreadable/)
+
+    answer(status: 500)
+    expect { quotes("AAPL") }.to raise_error(PriceSources::FetchError, /500/)
+  end
+
   describe "the day's prices" do
     let(:day) do
       { "meta" => meta.merge("regularMarketDayLow" => 340.4, "regularMarketDayHigh" => 343.1), "timestamp" => [1_798_036_200, 1_798_036_500, 1_798_036_800],

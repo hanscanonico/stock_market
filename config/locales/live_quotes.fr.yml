@@ -41,3 +41,25 @@ fr:
       mexico_city: "Mexico"
       kolkata: "Calcutta"
       riyadh: "Riyad"
+    movers:
+      title: "La dernière séance, sur tout le marché américain"
+      scope: "Sociétés cotées aux États-Unis qui valent plus de 2 milliards de dollars environ. Les plus fortes hausses et baisses portent sur les actions à 5 $ ou plus. Un symbole souligné a sa page ici."
+      expected: "Recherche du palmarès du jour…"
+      company: "Société"
+      volume: "%{shares} titres"
+      volume_format: "%n %u"
+      volume_units:
+        unit: ""
+        thousand: "k"
+        million: "M"
+        billion: "Md"
+      lists:
+        gainers:
+          title: "Plus fortes hausses"
+          none: "Aucune société ne gagne plus de 3 % pour l'instant."
+        losers:
+          title: "Plus fortes baisses"
+          none: "Aucune société ne perd plus de 2,5 % pour l'instant."
+        most_traded:
+          title: "Les plus échangées"
+          none: "Aucune société n'a dépassé 5 millions de titres échangés pour l'instant."

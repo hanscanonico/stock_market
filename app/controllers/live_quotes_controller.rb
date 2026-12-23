@@ -20,6 +20,12 @@ class LiveQuotesController < ApplicationController
     answer_with(@list)
   end
 
+  def movers
+    @today = Movers::IndexPage.build.today
+    LiveQuotes::MoversBoard.ask if @today.stale?
+    answer_until(@today.next_update)
+  end
+
   private
 
   def answer_with(list)

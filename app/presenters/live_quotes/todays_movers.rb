@@ -1,0 +1,52 @@
+# frozen_string_literal: true
+
+module LiveQuotes
+  # The whole market's movers, from the opening until the nightly sync has stored the session.
+  class TodaysMovers
+    # Seconds
+    WHILE_TRADING = 60
+
+    delegate :lists, :local_time, to: :@movers
+
+    def initialize(last_session:)
+      @last_session = last_session
+      @movers = MoversBoard.read
+      @now = Time.current
+    end
+
+    def shown? = @movers.present? && @movers.any? && newer?(local_time.to_date)
+
+    # Room is kept for movers on their way, so that they don't push the page down.
+    def expected? = @movers.nil? && wanted? && Board.enabled? && !Board.paused?
+
+    def status = @movers.status(@now)
+
+    # Nothing is asked for a session that our own closes cover.
+    def wanted? = newer?(latest_session)
+
+    def stale? = wanted? && (@movers.nil? || @movers.stale?(@now))
+    def page?(mover) = symbols_with_a_page.include?(mover.symbol)
+
+    def next_update
+      return InstrumentPrice::WHEN_AWAITED if MoversBoard.awaited? || answered_meanwhile?
+
+      wanted? && !@movers&.closed? ? WHILE_TRADING : InstrumentPrice::WHEN_CLOSED
+    end
+
+    private
+
+    def answered_meanwhile? = stale? && MoversBoard.read != @movers
+
+    def symbols_with_a_page
+      @symbols_with_a_page ||= Asset.where(symbol: @movers.symbols).pluck(:symbol).to_set
+    end
+
+    def newer?(date) = @last_session.nil? || date > @last_session
+
+    # The day of the last opening, holidays aside.
+    def latest_session
+      day = (@now.in_time_zone(MarketMovers::ZONE) - MarketMovers::OPENING).to_date
+      day.on_weekday? ? day : day.prev_weekday
+    end
+  end
+end

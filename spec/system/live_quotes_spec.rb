@@ -128,6 +128,40 @@ RSpec.describe "Live quotes", :js do
     expect(page).to have_css(".asset-table-row", text: "$200.00\nClose")
   end
 
+  context "with the market's movers of the day" do
+    let(:weekday) { Time.current.on_weekday? ? Time.current : Time.current.prev_weekday }
+
+    before do
+      movers = Array.new(10) { |i| market_mover("MOVR#{i}", name: "Global Movers Holding Corporation #{i}", price: 1234.56, volume: 196_558_036, at: weekday) }
+      LiveQuotes::MoversBoard.write(market_movers(gainers: movers, losers: movers, most_traded: movers))
+    end
+
+    %w[/movers /fr/movers].each do |path|
+      it "fits them on a 320 px phone at #{path}", :aggregate_failures do
+        emulate_width(320)
+        visit path
+
+        expect(page).to have_css("#today-most-traded tbody tr", count: 10)
+        expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
+        expect(page.evaluate_script(<<~JS)).to be(true)
+          [...document.querySelectorAll(".movers-today .assets-table-container")].every(box => box.scrollWidth <= box.clientWidth) &&
+            [...document.querySelectorAll(".movers-today .asset-table-symbol")].every(company => company.clientWidth >= 90)
+        JS
+      ensure
+        clear_emulated_width
+      end
+    end
+
+    it "follows them" do
+      visit movers_path
+      expect(page).to have_css("#today-gainers", text: "MOVR0")
+
+      LiveQuotes::MoversBoard.write(market_movers(gainers: [market_mover("NEWEST", at: weekday)]))
+      come_back_to_the_page
+      expect(page).to have_css("#today-gainers tbody tr", count: 1, text: "NEWEST")
+    end
+  end
+
   it "keeps the text somebody selected in a row that didn't change" do
     create(:stock, symbol: "MSFT", name: "Microsoft", currency: "USD", current_price: 200, current_price_date: 2.days.ago.to_date)
     publish(live_quote("AAPL", price: 101.0), live_quote("MSFT", price: 205.0))
