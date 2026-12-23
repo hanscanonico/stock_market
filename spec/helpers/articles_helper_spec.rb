@@ -29,6 +29,18 @@ RSpec.describe ArticlesHelper do
     end
   end
 
+  describe "#article_gap" do
+    it "takes as many decimals as it needs not to read as zero", :aggregate_failures do
+      expect([12.345, 0.05, 0.031, -0.0082, -0.0044, 0.000004].map { |gap| helper.article_gap(gap) })
+        .to eq(["+12.3%", "+0.1%", "+0.03%", "−0.01%", "−0.004%", "+0.000004%"])
+      expect(helper.article_gap(0.031, signed: false)).to eq("0.03%")
+    end
+
+    it "keeps one decimal for zero" do
+      expect(helper.article_gap(0.0)).to eq("0.0%")
+    end
+  end
+
   describe "#article_money" do
     it "formats amounts in the asset's currency" do
       expect(helper.article_money(64_400)).to eq("$64,400")

@@ -21,7 +21,7 @@
         <% index.recent_years.each do |number, year| %>
           <tr>
             <th scope="row"><%= number %></th>
-            <td><%= article_percent(year.fall) %> <span class="period-table-note whitespace-normal"><%= fall_days(year) %></span></td>
+            <td><%= article_gap(year.fall) %> <span class="period-table-note whitespace-normal"><%= fall_days(year) %></span></td>
             <td class="<%= article_change_class(year.change) %>"><%= article_percent(year.change) %></td>
           </tr>
         <% end %>

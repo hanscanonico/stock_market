@@ -39,6 +39,14 @@ RSpec.describe "Worst fall of each year" do
       expect(all("tbody tr").map { |row| row.all("td").last[:class] }).to eq(["article-down", "article-up", "article-up", "", "article-up"])
     end
 
+    it "never gives a fall of 0.0%", :aggregate_failures do
+      seed("^GSPC", 2025 => [100], 2026 => [110, 109.99, 111])
+      visit "/intra-year-declines"
+
+      expect(summaries.first.first).to start_with("In 2026, up to Mar 4, 2026, the worst fall is −0.01%, from Jan 2 to Jan 5.")
+      expect(rows("S&P 500: worst fall and change of each year").first).to eq("2026 | −0.01% Jan 2 – Jan 5 | +11.0%")
+    end
+
     it "opens from the list of statistics on the CAC 40 in French, for a year without any fall yet", :aggregate_failures do
       seed("^GSPC", 2025 => [100], 2026 => [90])
       seed("^FCHI", 2025 => [100], 2026 => [101, 105])

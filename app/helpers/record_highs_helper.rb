@@ -5,7 +5,7 @@ module RecordHighsHelper
     return t("record_highs.at_record") if index.at_record?
 
     t("record_highs.below", close: article_number(index.last_close), date: l(index.last_date, format: :session),
-                            gap: article_percent(-index.below_record, signed: false))
+                            gap: article_gap(-index.below_record, signed: false))
   end
 
   def record_count_text(index)

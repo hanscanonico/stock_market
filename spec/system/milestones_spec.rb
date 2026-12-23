@@ -33,6 +33,13 @@ RSpec.describe "Round-number milestones" do
                             ["3,000 | Jan 22, 2024 | Feb 12, 2024"]])
     end
 
+    it "never puts the next level 0.0% higher" do
+      seed_asset_values(Asset.find_by(symbol: "^NDX"), [Date.new(2024, 2, 12)]) { { close: 9_998 } }
+      visit "/market-milestones"
+
+      expect(page).to have_text("which is 0.02% higher.")
+    end
+
     it "puts the CAC 40 first in French", :aggregate_failures do
       visit "/fr/market-milestones"
 

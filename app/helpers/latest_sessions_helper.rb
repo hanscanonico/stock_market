@@ -14,7 +14,7 @@ module LatestSessionsHelper
     date = l(market.record_on, format: :session)
     return t("latest_sessions.equals_record", date: date) if market.equals_record?
 
-    t("latest_sessions.below_record", gap: article_percent(market.below_record.abs, signed: false), date: date)
+    t("latest_sessions.below_record", gap: article_gap(market.below_record.abs, signed: false), date: date)
   end
 
   def session_comparisons(market, session)
