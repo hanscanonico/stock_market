@@ -35,11 +35,39 @@ RSpec.describe "How markets did in a year" do
   it "shows each group with its own units and dates", :aggregate_failures do
     visit "/markets/2026"
 
+    within("#us_stocks") { expect(page).to have_css("tr", text: /\^SP500TR\s+128\.\d+\s+▲ \+8\.6%/) }
     within("#commodities") { expect(page).to have_css("tr", text: /Gold\s+GC=F\s+\$3,579\.50\s+▼ −16\.2%/) }
+    expect(page).to have_css("#commodities .negative", text: "▼ −16.2%")
     within("#yields") { expect(page).to have_css("tr", text: /10 years\s+\^TNX\s+5\.01%\s+▲ \+0\.85 pts/) }
     within("#bonds") { expect(page).to have_no_text("Close") }
     within("#crypto") { expect(page).to have_text("to the close of Dec 20, 2026.") }
     expect(page).to have_no_css("#currencies")
+  end
+
+  it "writes the fall of a yield in points, without the colour of a loss", :aggregate_failures do
+    visit "/markets/2025"
+
+    within("#yields") do
+      expect(page).to have_css("tr", text: /10 years\s+\^TNX\s+4\.16%\s+▼ −0\.41 pts/)
+      expect(page).to have_no_css(".negative")
+    end
+    expect(page).to have_css("#commodities .positive")
+  end
+
+  context "with exchange rates" do
+    before do
+      seed(:foreign_exchange, "EURUSD=X", 1.0353, 1.1747, 1.0681)
+      seed(:foreign_exchange, "USDJPY=X", 157.2, 156.7, 161.69)
+    end
+
+    it "writes them as rates, to the fourth decimal for a pair near one", :aggregate_failures do
+      visit "/markets/2026"
+
+      within("#currencies") do
+        expect(page).to have_css("tr", text: /USDJPY=X\s+161\.69\s+▲ \+3\.2%/)
+        expect(page).to have_css("tr", text: /EURUSD=X\s+1\.0681\s+▼ −9\.1%/)
+      end
+    end
   end
 
   it "leads to an asset and to the other years", :aggregate_failures do
