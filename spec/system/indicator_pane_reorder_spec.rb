@@ -99,6 +99,10 @@ RSpec.describe "Indicator pane reorder", :js do
     eventually(eq("macd" => 0, "rsi" => 1)) { saved_positions }
   end
 
+  def drag_block(from:, to:)
+    drag(".asset-block[data-block-key='#{from}'] .asset-block-handle", onto: ".asset-block[data-block-key='#{to}'] .asset-block-body")
+  end
+
   it "keeps the panes in line with the price chart through zooms and drags" do
     save_indicators("macd", "rsi")
     visit_with_panes("macd", "rsi")
@@ -111,9 +115,12 @@ RSpec.describe "Indicator pane reorder", :js do
     eventually(eq("rsi" => 0, "macd" => 1)) { saved_positions }
     expect(x_ranges).to all(eq([100, 180]))
 
-    drag(".asset-block[data-block-key='stats'] .asset-block-handle",
-         onto: ".asset-block[data-block-key='filter'] .asset-block-body")
+    drag_block(from: "stats", to: "filter")
     eventually(be_present) { user.reload.layout_preference }
+    drag_block(from: "chart", to: "chart")
+    expect(x_ranges).to all(eq([100, 180]))
+
+    drag_block(from: "chart", to: "filter")
     eventually(all(eq(full_range))) { x_ranges }
   end
 
