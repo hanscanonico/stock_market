@@ -111,6 +111,33 @@ RSpec.describe "SavedScreeners" do
     end
   end
 
+  describe "a screen on two lines of one indicator" do
+    let(:lines) { { indicator_kind: "macd", period: 26, output: "signal", comparator: "is_below", threshold: nil, compare_kind: "macd", compare_period: 26, compare_output: "macd" } }
+    let(:dates) { Array.new(200) { |i| Date.new(2026, 12, 21) - 199 + i } }
+
+    before do
+      sign_in pro_user
+      seed_asset_values(create(:stock, symbol: "FASTER"), dates) { |_date, i| { close: 100 + ((i**2) / 100.0) } }
+      seed_asset_values(create(:stock, symbol: "SLOWER"), dates) { |_date, i| { close: 1000 - ((i**2) / 100.0) } }
+    end
+
+    it "is run on both lines" do
+      create(:saved_screener, user: pro_user, **lines)
+      get saved_screeners_path
+      get response.parsed_body.at_xpath("//a[text()='Run now']")["href"]
+
+      expect(response.parsed_body.css(".asset-table-symbol").map { |cell| cell.text.strip }).to eq(["FASTER"])
+    end
+
+    it "is saved with both lines" do
+      get screeners_path(lines.compact)
+      fields = response.parsed_body.css("input[type=hidden][name^='saved_screener']").to_h { |field| [field["name"], field["value"]] }
+      post saved_screeners_path, params: { **fields, "saved_screener[name]" => "MACD above its signal" }
+
+      expect(SavedScreener.sole).to have_attributes(lines)
+    end
+  end
+
   describe "POST /saved_screeners with odd input" do
     let(:french) { { "Accept-Language" => "fr" } }
 
