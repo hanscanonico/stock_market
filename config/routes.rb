@@ -118,6 +118,8 @@ Rails.application.routes.draw do
       resources :quarters, path: "", only: :show, param: :quarter, controller: "performer_quarters",
                            constraints: { quarter: /q[1-4]/ }
     end
+    resources :stock_moves, path: "biggest-stock-moves", only: %i[index show], param: :year,
+                            constraints: { year: /\d{4}/ }
     resources :volatilities, path: "most-volatile-stocks", only: :index
     resources :comparisons, path: "compare", only: %i[index show], param: :pair, constraints: { pair: %r{[^/]+} }
     resources :watchlist_items, only: [:create, :destroy]

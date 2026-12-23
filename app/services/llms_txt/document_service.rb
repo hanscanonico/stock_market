@@ -12,6 +12,7 @@ module LlmsTxt
       "/movers" => "seo.movers",
       "/best-performing-stocks" => "performers.llms_txt",
       "/most-volatile-stocks" => "volatilities.llms_txt",
+      "/biggest-stock-moves" => "stock_moves.llms_txt",
       "/markets" => "markets.llms_txt",
       "/cac-40-stocks" => "cac40_stocks.llms_txt",
       "/largest-etfs" => "largest_etfs.llms_txt",

@@ -69,7 +69,7 @@ RSpec.describe Sitemaps::DocumentService do
     expect(xml).not_to include("my-sandbox", "retired-agent")
   end
 
-  %w[/screeners /screeners/oversold-stocks /screeners/overbought-stocks /movers /best-performing-stocks /cac-40-stocks /largest-etfs /most-volatile-stocks /index-statistics /holding-periods /monthly-investing-results /monthly-investing-day /bear-markets /stock-market-corrections /intra-year-declines /record-highs /market-milestones /latest-sessions /best-and-worst-days /winning-and-losing-streaks /big-daily-moves /returns-by-month /returns-by-quarter /sell-in-may /returns-by-weekday /next-year-returns /january-barometer /super-bowl-indicator /presidential-cycle /stocks-by-president /cac-40-elections /when-stocks-fall /stock-splits /stock-alerts /investment_simulations /support].each do |path|
+  %w[/screeners /screeners/oversold-stocks /screeners/overbought-stocks /movers /best-performing-stocks /cac-40-stocks /largest-etfs /most-volatile-stocks /biggest-stock-moves /index-statistics /holding-periods /monthly-investing-results /monthly-investing-day /bear-markets /stock-market-corrections /intra-year-declines /record-highs /market-milestones /latest-sessions /best-and-worst-days /winning-and-losing-streaks /big-daily-moves /returns-by-month /returns-by-quarter /sell-in-may /returns-by-weekday /next-year-returns /january-barometer /super-bowl-indicator /presidential-cycle /stocks-by-president /cac-40-elections /when-stocks-fall /stock-splits /stock-alerts /investment_simulations /support].each do |path|
     it "lists #{path} in both languages" do
       expect(alternates("#{site}#{path}")).to include("fr" => "#{site}/fr#{path}")
       expect(alternates("#{site}/fr#{path}")).to include("en" => "#{site}#{path}")
@@ -110,6 +110,13 @@ RSpec.describe Sitemaps::DocumentService do
 
     expect(xml).to include("<loc>#{site}/largest-etfs/2025</loc>", "<loc>#{site}/fr/largest-etfs/2026/q3</loc>", "<loc>#{site}/largest-etfs/2025/01</loc>", "<loc>#{site}/fr/largest-etfs/2026/11</loc>")
     expect(xml).not_to include("/largest-etfs/2026<", "/largest-etfs/2026/12", "/largest-etfs/2026/q4", "/largest-etfs/2024")
+  end
+
+  it "lists each finished year of the biggest one-day moves", :aggregate_failures do
+    create(:stock, current_price_date: Date.new(2026, 12, 22))
+
+    expect(xml).to include("<loc>#{site}/biggest-stock-moves/2025</loc>", "<loc>#{site}/fr/biggest-stock-moves/2025</loc>")
+    expect(xml).not_to include("/biggest-stock-moves/2026", "/biggest-stock-moves/2024")
   end
 
   it "lists the articles index in both languages" do

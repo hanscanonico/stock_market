@@ -71,6 +71,9 @@ module Sitemaps
       add_group_periods(builder, "/largest-etfs", LargestEtfs::PeriodPage)
       add_localized_urls(builder, "/most-volatile-stocks", priority: "0.8", changefreq: "daily",
                                                            lastmod: Volatilities::IndexPage.build.last_date)
+      add_localized_urls(builder, "/biggest-stock-moves", priority: "0.8", changefreq: "daily",
+                                                          lastmod: StockMoves::YearPage.running.session_date)
+      add_periods(builder, "/biggest-stock-moves", years: StockMoves::YearPage.finished_years)
     end
 
     def add_markets(builder)
@@ -97,7 +100,7 @@ module Sitemaps
       end
     end
 
-    def period_addresses(months:, quarters: [], years: [])
+    def period_addresses(months: [], quarters: [], years: [])
       years.map(&:to_s) + months.map { |month| month.strftime("%Y/%m") } +
         quarters.map { |quarter| "#{quarter.year}/q#{quarter.quarter}" }
     end

@@ -1,0 +1,30 @@
+<div>
+  <h2 class="text-lg font-semibold mb-3"><%= title %></h2>
+  <% if moves.empty? %>
+    <p class="text-muted text-sm"><%= t("stock_moves.none", percent: page.min_percent) %></p>
+  <% else %>
+    <div class="assets-table-container stock-list">
+      <table class="assets-table">
+        <thead>
+          <tr>
+            <th scope="col"><%= t("assets.index.table.name") %></th>
+            <th scope="col"><%= t("stock_moves.day") %></th>
+            <th scope="col"><%= t("performers.period_page.since") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% moves.each do |move| %>
+            <tr class="asset-table-row">
+              <td class="asset-table-name">
+                <%= link_to move.name, instrument_path(move.symbol), class: "row-link" %>
+                <span class="market-symbol"><%= move.symbol %> · <%= l(move.date, format: :day) %></span>
+              </td>
+              <td class="asset-table-change"><%= coloured_return(move.change_percent) %></td>
+              <td class="asset-table-change"><%= coloured_return(move.change_since) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>

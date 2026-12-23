@@ -1,0 +1,28 @@
+<div class="container mt-6">
+  <%= link_to t("stock_moves.back"), stock_moves_path, class: "asset-breadcrumb" if local_assigns[:finished] %>
+  <h1 class="<%= class_names("text-2xl font-bold", "mt-4" => local_assigns[:finished]) %>"><%= t("stock_moves.title", year: page.year) %></h1>
+  <% if page.session_date %>
+    <p class="mt-4"><%= t("stock_moves.intro", year: page.year, percent: page.large_percent, falls: page.large_falls, rises: page.large_rises) %></p>
+
+    <div class="movers-lists">
+      <%= render "stock_moves/list", title: t("stock_moves.falls"), moves: page.falls, page: page %>
+      <%= render "stock_moves/list", title: t("stock_moves.rises"), moves: page.rises, page: page %>
+    </div>
+
+    <p class="text-muted text-sm mt-6"><%= t("stock_moves.since_note", date: l(page.session_date, format: :session)) %></p>
+    <p class="text-muted text-sm mt-2"><%= t("stock_moves.method", count: page.compared, year: page.year, percent: page.min_percent, millions: page.min_traded_millions) %></p>
+    <p class="text-muted text-sm mt-2"><%= t("performers.past") %></p>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("stock_moves.related") %></h2>
+    <ul class="mt-2">
+      <% page.other_years.each do |year| %>
+        <li class="mt-1"><%= link_to t("stock_moves.title", year: year), stock_move_path(year) %></li>
+      <% end %>
+      <li class="mt-1"><%= link_to t("nav.performers"), performers_path %></li>
+      <li class="mt-1"><%= link_to t("volatilities.nav"), volatilities_path %></li>
+      <li class="mt-1"><%= link_to t("daily_moves.nav"), daily_moves_path %></li>
+    </ul>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

@@ -1,0 +1,21 @@
+en:
+  stock_moves:
+    nav: "Biggest one-day stock moves"
+    seo:
+      title: "Biggest One-Day Stock Moves of %{year}: Falls and Rises"
+      description: "The 20 largest one-day falls and the 20 largest one-day rises of US stocks in %{year}, the date of each, and what the stock has done since."
+    llms_txt:
+      title: "Biggest one-day moves of US stocks"
+      description: "The 20 largest falls and the 20 largest rises of US stocks from one close to the next, this year and in each year since 2025, with the date of each and the change since."
+    title: "The biggest one-day moves of US stocks in %{year}"
+    intro: "Falls of %{percent}% or more from one close to the next in %{year}: %{falls}. Rises of %{percent}% or more: %{rises}. The largest are below, with what each stock has done since."
+    falls: "Largest falls"
+    rises: "Largest rises"
+    day: "That day"
+    none: "No stock moved by %{percent}% or more."
+    since_note: "Since: the change from the close of that day to the close of %{date}. A dash means that the stock has no price for that last day, or that the move is from that same day."
+    method:
+      one: "Covers the US-listed stocks we follow (%{count} in %{year}), not the whole market, so another company can have moved more. Prices are adjusted for splits and dividends. A move counts from %{percent}%, with $%{millions} million or more of shares traded that day and the day before."
+      other: "Covers the US-listed stocks we follow (%{count} in %{year}), not the whole market, so another company can have moved more. Prices are adjusted for splits and dividends. A move counts from %{percent}%, with $%{millions} million or more of shares traded that day and the day before."
+    back: "← The latest moves"
+    related: "See also"

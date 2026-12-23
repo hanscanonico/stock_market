@@ -1,0 +1,3 @@
+<% set_seo(title: t("stock_moves.seo.title", year: @page.year), description: t("stock_moves.seo.description", year: @page.year), canonical: stock_move_path(@page.year)) %>
+
+<%= render "year", page: @page, finished: true %>
