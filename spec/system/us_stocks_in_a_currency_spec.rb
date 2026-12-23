@@ -1,0 +1,102 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "US stocks in a currency" do
+  include ActiveSupport::Testing::TimeHelpers
+
+  before do
+    travel_to(Time.zone.local(2026, 12, 20, 12))
+    asset_with(:foreign_exchange, "EURUSD=X", "Euro", [1.28, 1.25, 1.0], base_currency: "EUR", quote_currency: "USD")
+    asset_with(:foreign_exchange, "USDCAD=X", "Canada", [1.25, 1.6, 1.2], base_currency: "USD", quote_currency: "CAD")
+    asset_with(:stock, "MSFT", "Microsoft Corporation", [80, 100, 90])
+    asset_with(:stock, "NVDA", "NVIDIA Corporation", [40, 50, 60])
+    asset_with(:stock, "NKE", "Nike Inc.", [100, 100, 50])
+  end
+
+  def asset_with(type, symbol, name, closes, **)
+    asset = create(type, symbol: symbol, name: name, currency: "USD", **)
+    dates = [Date.new(2025, 12, 19), Date.new(2025, 12, 31), Date.new(2026, 12, 18)]
+    seed_asset_values(asset, dates) { |_date, i| { close: closes[i] } }
+    asset.update!(current_price: closes.last, current_price_date: dates.last)
+  end
+
+  def table_rows = all("tbody tr").map { |row| row.text.squish }
+
+  context "without JavaScript" do
+    before { driven_by(:rack_test) }
+
+    it "ranks them by their return in euros, beside the one in dollars", :aggregate_failures do
+      visit "/market-statistics"
+      click_link "US stocks in your currency"
+
+      expect(page).to have_css("h1", text: "US stocks in euros: their returns in 2026")
+      expect(table_rows).to eq(["NVIDIA Corporation €60.00 +50.0% +20.0% in $ +92.0% +50.0% in $ —",
+                                "Microsoft Corporation €90.00 +12.5% −10.0% in $ +44.0% +12.5% in $ —",
+                                "Nike Inc. €50.00 −37.5% −50.0% in $ −36.0% −50.0% in $ —"])
+      expect(page).to have_text("Since the start of 2026, the US dollar has gained 25.0% against the euro. The median return of these " \
+                                "3 stocks is +12.5% in euros, and −10.0% in US dollars. 1 of them fell in US dollars but rose in euros.")
+      expect(page).to have_text("At the last close, one US dollar was worth €1.0000.")
+    end
+
+    it "counts the stocks whose gain a weaker dollar took away", :aggregate_failures do
+      visit "/us-stocks-in-canadian-dollars"
+
+      expect(page).to have_text("the US dollar has lost 25.0% against the Canadian dollar")
+      expect(page).to have_text("1 of them rose in US dollars but fell in Canadian dollars.")
+    end
+
+    it "ranks over another period and leads to the other currencies", :aggregate_failures do
+      visit "/us-stocks-in-canadian-dollars"
+      expect(page).to have_css("nav a[aria-current]", text: "Statistics")
+      click_link "1 year"
+
+      expect(page).to have_current_path("/us-stocks-in-canadian-dollars?period=year")
+      expect(page).to have_text("Over the past year, the US dollar has lost 4.0% against the Canadian dollar.")
+      expect(page).to have_css("link[rel=canonical][href$='/us-stocks-in-canadian-dollars']", visible: :all)
+      within("nav[aria-label=Currency]") do
+        expect(page).to have_css("[aria-current=page]", text: "Canadian dollars", count: 1)
+        click_link "Euros"
+      end
+      expect(page).to have_current_path("/us-stocks-in-euros?period=year")
+    end
+
+    it "reads in French, and its links stay in French", :aggregate_failures do
+      visit "/fr/us-stocks-in-euros"
+
+      expect(page).to have_css("h1", text: /Les actions américaines en euros.: leurs performances en 2026/)
+      expect(page).to have_text(/le dollar américain a gagné 25,0.% face à l'euro/)
+      expect(page).to have_text("L'une d'entre elles a reculé en dollars américains, mais progressé en euros.")
+      expect(page).to have_link("Livres sterling", href: "/fr/us-stocks-in-pounds").and have_link("NVIDIA Corporation", href: "/fr/instruments/NVDA")
+    end
+
+    it "says so of a dollar that hardly moved, and counts nothing then" do
+      Assets::Value.where(asset: Asset.find_by_symbol("EURUSD=X")).update_all(close: 1.25)
+      visit "/us-stocks-in-euros"
+
+      expect(page).to have_css("p", exact_text: "Since the start of 2026, the US dollar has hardly moved against the euro. " \
+                                                "The median return of these 3 stocks is −10.0% in euros, and −10.0% in US dollars.")
+    end
+
+    it "says so without prices" do
+      Asset.by_type(:stock).update_all(current_price_date: nil)
+      visit "/us-stocks-in-euros"
+
+      expect(page).to have_text("US stocks in euros: their returns in 2026").and have_no_css("table")
+    end
+
+    it "is not found for another currency" do
+      expect(page.driver.get("/us-stocks-in-shells").status).to eq(404)
+    end
+  end
+
+  it "fits a 320 px phone, price and three periods in view", :aggregate_failures, :js do
+    emulate_width(320)
+    visit "/us-stocks-in-canadian-dollars"
+
+    expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
+    expect(page.evaluate_script("Math.max(...[...document.querySelectorAll('.currency-returns td')].map(cell => cell.getBoundingClientRect().right))")).to be <= 304
+  ensure
+    clear_emulated_width
+  end
+end

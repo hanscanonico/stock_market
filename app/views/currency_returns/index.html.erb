@@ -1,0 +1,38 @@
+<% inside = t("currency_returns.in.#{@page.currency}") %>
+<% set_seo(title: t("currency_returns.seo.title", year: @page.year, in: t("currency_returns.in_title.#{@page.currency}")),
+           description: t("currency_returns.seo.description", year: @page.year, in: inside),
+           canonical: currency_returns_path(@page.currency)) %>
+
+<div class="container mt-6">
+  <h1 class="text-2xl font-bold"><%= t("currency_returns.title", year: @page.year, in: inside) %></h1>
+  <nav class="flex flex-wrap gap-4 mt-2" aria-label="<%= t("currency_returns.currencies") %>">
+    <% CurrencyReturns::Page::CURRENCIES.each_key do |currency| %>
+      <%= link_to_unless currency == @page.currency, t("currency_returns.names.#{currency}"), currency_returns_path(currency, period: @page.chosen_period) do |name| %>
+        <span class="font-semibold" aria-current="page"><%= name %></span>
+      <% end %>
+    <% end %>
+  </nav>
+  <% if @page.compared.positive? %>
+    <p class="text-muted text-sm mt-3"><%= t("group_returns.session", date: l(@page.session_date, format: :session)) %></p>
+    <p class="mt-4">
+      <%= t("currency_returns.summary.#{@page.period}", year: @page.year,
+                                                        dollar: t("currency_returns.dollar.#{@page.dollar_direction}",
+                                                                  change: group_percent(@page.dollar_change.abs, @page.period).delete_prefix("+"),
+                                                                  against: t("currency_returns.against.#{@page.currency}"))) %>
+      <%= t("currency_returns.median", count: @page.compared, in: inside,
+                                       median: group_percent(@page.median, @page.period),
+                                       dollars: group_percent(@page.dollar_median, @page.period)) %>
+      <% if @page.dollar_direction != :steady %>
+        <%= t("currency_returns.turned.#{@page.dollar_direction}", count: @page.turned, in: inside) %>
+      <% end %>
+    </p>
+
+    <%= render "table", page: @page %>
+
+    <p class="text-muted text-sm mt-6"><%= t("currency_returns.method", rate: article_money(@page.rate, @page.code, precision: 4)) %></p>
+    <p class="text-muted text-sm mt-2"><%= t("currency_returns.reading") %></p>
+    <p class="text-muted text-sm mt-2"><%= t("performers.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

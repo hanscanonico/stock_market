@@ -1,0 +1,62 @@
+en:
+  currency_returns:
+    nav: "US stocks in your currency"
+    seo:
+      title: "US Stocks %{in}: %{year} Returns of the 100 Most Traded"
+      description: "The 100 most traded US stocks: price and return %{in} in %{year}, over 1 year and over 5 years, beside the return in US dollars."
+    llms_txt:
+      title: "US stocks in euros, pounds and other currencies"
+      description: "The 100 most traded US stocks, with their price and their return this year, over 1 year and over 5 years in euros, pounds, Canadian dollars, Australian dollars, Swiss francs or rupees, beside the return in US dollars."
+    title: "US stocks %{in}: their returns in %{year}"
+    names:
+      euros: "Euros"
+      pounds: "Pounds"
+      canadian-dollars: "Canadian dollars"
+      australian-dollars: "Australian dollars"
+      swiss-francs: "Swiss francs"
+      rupees: "Indian rupees"
+    in:
+      euros: "in euros"
+      pounds: "in pounds"
+      canadian-dollars: "in Canadian dollars"
+      australian-dollars: "in Australian dollars"
+      swiss-francs: "in Swiss francs"
+      rupees: "in Indian rupees"
+    in_title:
+      euros: "in Euros"
+      pounds: "in Pounds"
+      canadian-dollars: "in Canadian Dollars"
+      australian-dollars: "in Australian Dollars"
+      swiss-francs: "in Swiss Francs"
+      rupees: "in Indian Rupees"
+    against:
+      euros: "against the euro"
+      pounds: "against the pound"
+      canadian-dollars: "against the Canadian dollar"
+      australian-dollars: "against the Australian dollar"
+      swiss-francs: "against the Swiss franc"
+      rupees: "against the rupee"
+    dollar:
+      gained: "the US dollar has gained %{change} %{against}"
+      lost: "the US dollar has lost %{change} %{against}"
+      steady: "the US dollar has hardly moved %{against}"
+    summary:
+      year_to_date: "Since the start of %{year}, %{dollar}."
+      year: "Over the past year, %{dollar}."
+      five_years: "Over the past five years, %{dollar}."
+    median:
+      one: "This stock has returned %{median} %{in}, and %{dollars} in US dollars."
+      other: "The median return of these %{count} stocks is %{median} %{in}, and %{dollars} in US dollars."
+    turned:
+      gained:
+        zero: "None of them fell in US dollars and rose %{in}."
+        one: "%{count} of them fell in US dollars but rose %{in}."
+        other: "%{count} of them fell in US dollars but rose %{in}."
+      lost:
+        zero: "None of them rose in US dollars and fell %{in}."
+        one: "%{count} of them rose in US dollars but fell %{in}."
+        other: "%{count} of them rose in US dollars but fell %{in}."
+    dollars: "%{percent} in $"
+    method: "The smaller figure under each return is the return in US dollars. These are the US stocks that traded for the most money over the past three months. Closing prices are converted at the exchange rate of the same day. At the last close, one US dollar was worth %{rate}. Dividends are included, as if reinvested, before fees, taxes and what a broker charges to change money. The 5-year figures are totals, not yearly rates. A dash means that we lack a price for the start of the period."
+    reading: "These stocks are priced in US dollars, so a stronger dollar adds to what they return in another currency, and a weaker one takes from it. The list is today's: stocks that did well are traded more, so the past looks better here than it was."
+    currencies: "Currency"
