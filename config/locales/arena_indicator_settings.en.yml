@@ -1,0 +1,50 @@
+en:
+  arena:
+    indicator_settings:
+      headline: "Are the usual indicator settings the best ones?"
+      verdict: "We changed one number at a time in %{strategies} well-known strategies. Of %{total} versions, %{better} ended with more money than the original, %{worse} with less and %{same} with the same amount."
+      widest_html: "One number can change a result a lot: %{test} ended at %{usual}, and between %{lowest} and %{highest} once one of its numbers was changed."
+      scope: "Each number was moved down and up by 10% and 20%, on %{assets} assets, from %{from} to %{to}."
+      see: "Are the usual indicator settings the best ones? See what other numbers did"
+      step: "%{sign}%{percent}%"
+      indicators:
+        sma: "Moving average (SMA)"
+        ema: "Exponential moving average (EMA)"
+        bollinger_bands: "Bollinger Bands"
+      numbers:
+        period: "%{indicator}, %{value} days"
+        buy_level: "%{indicator}, buy level %{value}"
+        sell_level: "%{indicator}, sell level %{value}"
+      table:
+        heading: "What changing each number did"
+        legend: "Median change in the final amount over the %{assets} assets. Under each change, the number it was tested with."
+        number: "Usual number"
+        better: "Left more money"
+        with: "with %{value}"
+        count: "%{count} of %{total}"
+      why:
+        heading: "What to take from it"
+        periods: "The length of an average is mostly a habit. When we ran these tests in December 2026, changing the days of a moving average or of Bollinger Bands left more money 91 times and less 89 times. For the 200-day average, the one everybody watches, it was 41 times more and 43 times less."
+        levels: "The levels of the RSI made a clearer difference. In the same tests, selling at a higher level left more money 28 times out of 32, and buying at a higher level, so after a smaller fall, 20 times out of 32. Both keep the strategy invested for longer, and most of these assets rose over the period. That says more about the assets than about the RSI."
+        past: "The number that did best was only known at the end. Trying many until one looks good is called overfitting: it fits the past, and nothing says it will fit the future."
+        robust: "So look for a strategy whose result holds up when its numbers move a little. If 14 days work and 15 don't, the good result was probably luck."
+      method:
+        heading: "How these tests work"
+        same: "Every version starts with %{stake}, trades the same asset over the same prices and pays the same fees per trade. Only one number changes."
+        both: "A period used in both the buy and the sell rules changes in both, such as the 14 days of the RSI."
+        rounded: "The numbers are rounded: 10% below 14 days is 13 days."
+        macd: "The 12, 26 and 9 days of our MACD are fixed. So the MACD crossover isn't here, and only the average of the crypto trend strategy changes."
+      offer:
+        heading: "Do your own numbers hold up?"
+        body: "Choose your rules and your assets, then change a number and compare the results on real past prices."
+        button: "Test other settings"
+      example:
+        heading: "What if its numbers were a little different?"
+        line: "From %{from} to %{to}, this strategy ended at %{usual}. Changing one number by 10 or 20% gave between %{lowest} and %{highest}."
+        better:
+          zero: "None of the %{total} versions did better."
+          one: "Only 1 of the %{total} versions did better."
+          other: "%{count} of the %{total} versions did better."
+        note: "The percentage compares each version with the original. These versions are run again once a week, so the original's amount can differ a little from the one at the top of the page."
+      seo:
+        title: "Best RSI and Moving Average Settings? %{total} Backtests"

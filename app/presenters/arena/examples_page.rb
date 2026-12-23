@@ -22,6 +22,7 @@ module Arena
     end
 
     def stop_loss_tests? = StopLossPage.build.present?
+    def settings_tests? = IndicatorSettingsPage.build.present?
 
     def winners_line
       return I18n.t("arena.examples.none_yet") if examples.empty?

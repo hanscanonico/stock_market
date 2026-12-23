@@ -1,0 +1,75 @@
+<% headline = t("arena.indicator_settings.headline") %>
+<% verdict = t("arena.indicator_settings.verdict", strategies: @page.strategies_count, total: @page.total, better: @page.better, worse: @page.worse, same: @page.same) %>
+<% set_seo(title: t("arena.indicator_settings.seo.title", total: @page.total), description: verdict,
+           canonical: arena_indicator_settings_url, noindex: false) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
+
+<div class="container mt-6">
+  <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
+  <header class="arena-header mb-6">
+    <h1 class="arena-title"><%= headline %></h1>
+    <p class="arena-lead"><%= verdict %></p>
+    <p><%= arena_widest_setting(@page.widest) %></p>
+    <p class="text-muted">
+      <%= t("arena.indicator_settings.scope", assets: @page.assets_count, from: arena_date(@page.starts_on), to: arena_date(@page.data_through)) %>
+    </p>
+    <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
+    <%= render "shared/share_button" %>
+  </header>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.indicator_settings.table.heading") %></h2>
+  <p class="text-sm text-muted mb-3"><%= t("arena.indicator_settings.table.legend", assets: @page.assets_count) %></p>
+  <div class="assets-table-container mb-6" role="region" tabindex="0" aria-label="<%= t("arena.indicator_settings.table.heading") %>">
+    <table class="assets-table arena-singles">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("arena.indicator_settings.table.number") %></th>
+          <% Arena::SettingResult::STEPS.each do |step| %>
+            <th scope="col" class="text-right"><%= arena_setting_step(step) %></th>
+          <% end %>
+          <th scope="col" class="text-right"><%= t("arena.indicator_settings.table.better") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @page.rows.each do |row| %>
+          <tr>
+            <th scope="row">
+              <%= arena_setting_name(row.setting) %>
+              <span class="arena-horizon-links"><%= link_to row.template.name, arena_example_path(row.template.slug) %></span>
+            </th>
+            <% Arena::SettingResult::STEPS.each do |step| %>
+              <% change = row.median_change_pct(step) %>
+              <td class="font-mono text-right">
+                <span class="<%= arena_return_class(change) %>"><%= arena_pct(change) %></span>
+                <span class="block text-xs text-muted"><%= t("arena.indicator_settings.table.with", value: row.setting.moved(step)) %></span>
+              </td>
+            <% end %>
+            <td class="font-mono text-right"><%= t("arena.indicator_settings.table.count", count: row.better, total: row.total) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="arena-notes mb-6">
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.indicator_settings.why.heading") %></h2>
+    <% %w[periods levels past robust].each do |point| %>
+      <p><%= t("arena.indicator_settings.why.#{point}") %></p>
+    <% end %>
+
+    <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.indicator_settings.method.heading") %></h2>
+    <ul class="arena-rulebook">
+      <% %w[same both rounded macd].each do |point| %>
+        <li><%= t("arena.indicator_settings.method.#{point}", stake: arena_money(Arena::Backtest::STAKE)) %></li>
+      <% end %>
+    </ul>
+  </div>
+
+  <section class="arena-panel arena-offer">
+    <div>
+      <h2 class="arena-panel-title"><%= t("arena.indicator_settings.offer.heading") %></h2>
+      <p class="text-muted m-0"><%= t("arena.indicator_settings.offer.body") %></p>
+    </div>
+    <%= link_to t("arena.indicator_settings.offer.button"), new_arena_backtest_path(@page.form_params), class: "btn btn-primary" %>
+  </section>
+</div>

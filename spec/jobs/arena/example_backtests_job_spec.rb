@@ -31,6 +31,18 @@ RSpec.describe Arena::ExampleBacktestsJob do
     )
   end
 
+  it "queues the tests of other numbers that are missing or a week old, for the strategies that have some" do
+    create(:arena_setting_result, :with_moves, example_symbol: "SPY", created_at: 5.days.ago)
+    create(:arena_setting_result, :with_moves, example_symbol: "QQQ", created_at: 7.days.ago)
+
+    described_class.perform_now
+
+    queued = enqueued_jobs.select { |job| job["job_class"] == "Arena::SettingsStudyJob" }
+    expect(queued.pluck("arguments")).to match_array(
+      (Arena::RuleTemplate.all.map(&:key) - %w[macd_crossover]).product(Arena::Example::ASSETS) - [%w[200_day_average SPY]]
+    )
+  end
+
   it "renews a single asset's test once a newer close is stored" do
     create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY", finished_at: 8.days.ago)
     spy = Asset.find_by!(symbol: "SPY")

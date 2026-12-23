@@ -1,0 +1,31 @@
+# frozen_string_literal: true
+
+module ArenaSettingsHelper
+  # A rule's number in words, such as "RSI, 14 days".
+  def arena_setting_name(setting)
+    indicator = t("arena.indicator_settings.indicators.#{setting.indicator}",
+                  default: IndicatorConfig::REGISTRY.fetch(setting.indicator.to_sym).abbr)
+    t("arena.indicator_settings.numbers.#{setting.field}", indicator: indicator, value: setting.value)
+  end
+
+  def arena_setting_step(step)
+    t("arena.indicator_settings.step", sign: step.negative? ? "-" : "+", percent: step.abs)
+  end
+
+  def arena_widest_setting(test)
+    t("arena.indicator_settings.widest_html",
+      test: link_to(test.example.name, arena_example_path(**test.example.path_params)), **arena_setting_amounts(test))
+  end
+
+  def arena_setting_test_line(test)
+    dates = { from: arena_date(test.usual.starts_on), to: arena_date(test.usual.data_through) }
+    [t("arena.indicator_settings.example.line", **dates, **arena_setting_amounts(test)),
+     t("arena.indicator_settings.example.better", count: test.better, total: test.total)].join(" ")
+  end
+
+  private
+
+  def arena_setting_amounts(test)
+    { usual: arena_money(test.usual.became), lowest: arena_money(test.lowest), highest: arena_money(test.highest) }
+  end
+end

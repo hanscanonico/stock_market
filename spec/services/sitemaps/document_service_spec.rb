@@ -204,6 +204,13 @@ RSpec.describe Sitemaps::DocumentService do
         expect(lastmod("#{site}/fr/alpha-arena/stop-loss")).to eq("2026-10-30")
       end
 
+      it "dates the tests of other settings by their newest price" do
+        allow(Arena::SettingResult).to receive(:examples).and_return([Arena::Example.find("200_day_average", "SPY")])
+        create(:arena_setting_result, :with_moves, data_through: Date.new(2026, 10, 30))
+
+        expect(lastmod("#{site}/fr/alpha-arena/indicator-settings")).to eq("2026-10-30")
+      end
+
       it "ignores snapshots that repeat the previous value, as they do on a closed market" do
         round = create(:arena_round, agent: create(:arena_agent, slug: "stock-agent"))
         create(:arena_snapshot, round:, date: Date.new(2026, 10, 29), total_value: 100_000)

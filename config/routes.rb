@@ -22,6 +22,7 @@ Rails.application.routes.draw do
     get "alpha-arena/assets",         to: "arena/assets#index", as: :arena_assets
     get "alpha-arena/examples",       to: "arena/examples#index", as: :arena_examples
     get "alpha-arena/stop-loss",      to: "arena/stop_losses#show", as: :arena_stop_loss
+    get "alpha-arena/indicator-settings", to: "arena/indicator_settings#show", as: :arena_indicator_settings
     get "alpha-arena/examples/:slug(/:asset)", to: "arena/examples#show", as: :arena_example
   end
   namespace :arena, path: "alpha-arena" do
