@@ -21,6 +21,10 @@ en:
     place: "in %{city}"
     since: "since the previous close"
     daily: "The figures below use daily closes. The latest is %{price}, on %{date}."
+    day:
+      range: "Day's range: %{low} to %{high}"
+      previous: "Previous close"
+      label: "Price since the opening: from %{first} at %{time} to %{last}"
     cities:
       new_york: "New York"
       london: "London"

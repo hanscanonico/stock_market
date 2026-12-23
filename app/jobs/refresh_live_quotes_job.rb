@@ -9,13 +9,13 @@ class RefreshLiveQuotesJob < ApplicationJob
 
   queue_as :quotes
 
-  def perform(symbols)
+  def perform(symbols, day: false)
     return if enqueued_at && enqueued_at < EXPIRES_AFTER.ago
 
     symbols.each_slice(PriceSources::YahooQuotesService::MAX_SYMBOLS) do |slice|
       break if LiveQuotes::Board.paused? || !LiveQuotes::Board.request_allowed?(list: symbols.many?)
 
-      LiveQuotes::Board.write(PriceSources::YahooQuotesService.call(symbols: slice), asked: slice)
+      LiveQuotes::Board.write(PriceSources::YahooQuotesService.call(symbols: slice, day: day), asked: slice)
     end
   rescue PriceSources::FetchError => e
     refused = e.is_a?(PriceSources::YahooQuotesService::RateLimitedError)

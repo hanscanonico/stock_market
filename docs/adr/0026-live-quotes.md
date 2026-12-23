@@ -41,6 +41,10 @@ many requests could get the server refused.
   last request for it.
 - **Lists follow their first 40 assets**, every 30 seconds, for two requests at most. A list ranked by the
   day's change keeps the daily closes it is ranked by.
+- **An instrument page draws the current session.** Its request asks for prices every 5 minutes instead of
+  one a day, and the same answer gives both the price and the line. The points are fetched again once they
+  are 5 minutes old, and the line always ends at the current price. The session's line stays beside its
+  daily close until the next session.
 - **A switch**, the Flipper feature `live_quotes`, takes it off every page without a deploy (ADR 0011).
 
 ## Consequences

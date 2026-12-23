@@ -5,7 +5,7 @@ class LiveQuotesController < ApplicationController
 
   def show
     @live = LiveQuotes::InstrumentPrice.build(asset: Asset.find_by!(symbol: params.expect(:symbol)))
-    LiveQuotes::Board.ask_for([@live.asset.symbol]) if @live.stale?
+    LiveQuotes::Board.ask_for([@live.asset.symbol], day: true) if @live.stale? || @live.undrawn?
     answer_until(@live.next_update)
   end
 

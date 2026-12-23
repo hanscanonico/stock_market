@@ -40,7 +40,7 @@ RSpec.describe "Live markets" do
     publish(live_quote("^GSPC"))
     strip
 
-    expect(RefreshLiveQuotesJob).to have_been_enqueued.with(symbols - ["^GSPC"]).once
+    expect(RefreshLiveQuotesJob).to have_been_enqueued.with(symbols - ["^GSPC"], day: false).once
     expect(response.headers).to include("X-Next-Update" => "2", "X-Robots-Tag" => "noindex")
   end
 

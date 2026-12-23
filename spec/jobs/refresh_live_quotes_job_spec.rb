@@ -10,7 +10,7 @@ RSpec.describe RefreshLiveQuotesJob do
 
   let(:source) { PriceSources::YahooQuotesService }
 
-  before { allow(source).to receive(:call) { |symbols:| symbols.map { |symbol| live_quote(symbol) } } }
+  before { allow(source).to receive(:call) { |symbols:, **| symbols.map { |symbol| live_quote(symbol) } } }
 
   def shown(*symbols) = LiveQuotes::Board.read(symbols).keys
 
@@ -18,6 +18,12 @@ RSpec.describe RefreshLiveQuotesJob do
     described_class.perform_now(%w[AAPL MSFT])
 
     expect(shown("AAPL", "MSFT")).to eq(%w[AAPL MSFT])
+  end
+
+  it "asks for the day's prices for a page that draws them" do
+    described_class.perform_now(%w[AAPL], day: true)
+
+    expect(source).to have_received(:call).with(symbols: %w[AAPL], day: true)
   end
 
   it "asks for twenty symbols at a time" do
@@ -41,11 +47,11 @@ RSpec.describe RefreshLiveQuotesJob do
   end
 
   it "leaves an unknown symbol alone, and goes on with the others", :aggregate_failures do
-    allow(source).to receive(:call).with(symbols: %w[HOLX]).and_return([])
+    allow(source).to receive(:call).with(symbols: %w[HOLX], day: false).and_return([])
     described_class.perform_now(%w[HOLX])
     LiveQuotes::Board.ask_for(%w[HOLX AAPL])
 
-    expect(described_class).to have_been_enqueued.with(%w[AAPL]).once
+    expect(described_class).to have_been_enqueued.with(%w[AAPL], day: false).once
   end
 
   it "stops earlier for a list than for one symbol", :aggregate_failures do

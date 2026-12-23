@@ -1,24 +1,36 @@
 <% asset = live.asset %>
-<% if live.quoted? %>
-  <div class="asset-price"><%= instrument_price(asset, live.price) %></div>
-  <p class="asset-price-meta">
-    <span class="live-quote-status is-<%= live.status %>"><%= t("live_quotes.status.#{live.status}") %></span>
-    · <%= live_quote_time(live) %>
-  </p>
-  <%= render "live_quotes/change", asset: asset, change: live.change, since: t("live_quotes.since") %>
-  <% if asset.current_price_date %>
-    <p class="asset-price-meta">
-      <%= t("live_quotes.daily", date: l(asset.current_price_date, format: :session), price: instrument_price(asset, asset.current_price)) %>
-    </p>
-  <% end %>
-<% else %>
-  <% if asset.current_price %>
-    <div class="asset-price"><%= instrument_price(asset, live.price) %></div>
-    <% if asset.current_price_date %>
-      <p class="asset-price-meta"><%= t("assets.show.price_meta", date: l(asset.current_price_date, format: :session)) %></p>
+<div class="price-and-chart">
+  <div>
+    <% if live.quoted? %>
+      <div class="asset-price"><%= instrument_price(asset, live.price) %></div>
+      <p class="asset-price-meta">
+        <span class="live-quote-status is-<%= live.status %>"><%= t("live_quotes.status.#{live.status}") %></span>
+        · <%= live_quote_time(live) %>
+      </p>
+      <%= render "live_quotes/change", asset: asset, change: live.change, since: t("live_quotes.since") %>
+      <% if (day = live.day_range) %>
+        <p class="asset-price-meta"><%= t("live_quotes.day.range", low: instrument_price(asset, day.low), high: instrument_price(asset, day.high)) %></p>
+      <% end %>
+      <% if asset.current_price_date %>
+        <p class="asset-price-meta">
+          <%= t("live_quotes.daily", date: l(asset.current_price_date, format: :session), price: instrument_price(asset, asset.current_price)) %>
+        </p>
+      <% end %>
+    <% else %>
+      <% if asset.current_price %>
+        <div class="asset-price"><%= instrument_price(asset, live.price) %></div>
+        <% if asset.current_price_date %>
+          <p class="asset-price-meta"><%= t("assets.show.price_meta", date: l(asset.current_price_date, format: :session)) %></p>
+        <% end %>
+      <% end %>
+      <% if live.change %>
+        <%= render "live_quotes/change", asset: asset, change: live.change, since: daily_change_date(asset) %>
+      <% end %>
     <% end %>
+  </div>
+  <% if (chart = live.day_chart) %>
+    <%= render "live_quotes/day_chart", asset: asset, chart: chart %>
+  <% elsif live.chart_expected? %>
+    <div class="day-chart is-expected"></div>
   <% end %>
-  <% if live.change %>
-    <%= render "live_quotes/change", asset: asset, change: live.change, since: daily_change_date(asset) %>
-  <% end %>
-<% end %>
+</div>
