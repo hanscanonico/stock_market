@@ -21,6 +21,10 @@ en:
       all: "All finished rounds"
       empty: "No round of this length has finished yet."
       first_end: "No round of this length has finished yet. The first one ends on %{date}."
+      chart:
+        title: "How the round went"
+        with_claude: "Return since the first day, after trading costs, for the winner, the best Claude agent and the agent that picks at random. Every agent is in the table below."
+        without_claude: "Return since the first day, after trading costs, for the winner and the agent that picks at random. Every agent is in the table below."
       flags:
         began_late: "Began late: it was due on %{due_on}"
         paused: "Paused for %{days} days by an outage"

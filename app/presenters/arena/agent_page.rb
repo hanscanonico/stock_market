@@ -70,10 +70,10 @@ module Arena
     end
 
     def chart_data
-      dates = equity.map(&:first)
+      dates = LineChart.every_day(equity.map(&:first))
       benchmark = Benchmark.live_series(dates)
-      lines = [LineChart.line(@agent.name, money(equity))]
-      lines << LineChart.benchmark(I18n.t("arena.benchmark.name"), money(benchmark)) if benchmark.any?
+      lines = [LineChart.line(@agent.name, money(equity, dates))]
+      lines << LineChart.benchmark(I18n.t("arena.benchmark.name"), money(benchmark, dates)) if benchmark.any?
       LineChart.payload(dates, lines)
     end
 
@@ -154,8 +154,9 @@ module Arena
       @equity ||= EquityCurve.by_agent([@agent.id]).fetch(@agent.id, [])
     end
 
-    def money(points)
-      points.map { |_, value| value.to_f.round(2) }
+    def money(points, dates)
+      values = points.to_h
+      dates.map { |date| values[date]&.to_f&.round(2) }
     end
 
     def settled_rounds

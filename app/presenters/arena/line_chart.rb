@@ -7,6 +7,7 @@ module Arena
     BENCHMARK_COLOR = "#5A5752" # --ink-muted
     EVEN_SPLIT_COLOR = "#C27A12"
     AGENT_COLOR = Charts::OptionsBuilderService::EMERALD
+    WINNER_COLOR = "#0A0A0A" # --ink: no other hue stays apart from all of the set
     STRATEGY_COLORS = {
       "claude_opus" => "#0F7A4D", "claude_sonnet" => "#3572C6", "claude_haiku" => "#C27A12",
       "random_monkey" => "#9A4FA8"
@@ -20,6 +21,9 @@ module Arena
       STRATEGY_COLORS.fetch(strategy_key, AGENT_COLOR)
     end
 
+    # The axis gives each label the same width, so days without a value have to keep their place.
+    def every_day(dates) = (dates.min..dates.max).to_a
+
     def payload(dates, lines)
       { labels: dates.map { |date| I18n.l(date, format: :session) }, datasets: lines }
     end
@@ -27,6 +31,10 @@ module Arena
     def line(label, points, color: AGENT_COLOR)
       { label: label, data: points, borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 0,
         pointHoverRadius: 4, spanGaps: true }
+    end
+
+    def winner(agent, points)
+      line(agent.name, points, color: STRATEGY_COLORS.fetch(agent.strategy_key, WINNER_COLOR)).merge(borderWidth: 3)
     end
 
     def benchmark(label, points)

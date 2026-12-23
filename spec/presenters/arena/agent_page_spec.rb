@@ -29,16 +29,17 @@ RSpec.describe Arena::AgentPage do
   end
 
   describe "#chart_data" do
-    it "draws the S&P 500 over the closes that the agent's runs traded at" do
+    it "draws the S&P 500 over the closes that the agent's runs traded at, days without a turn included", :aggregate_failures do
       thursday = Date.new(2026, 11, 19)
       round = create(:arena_round, started_on: thursday + 1)
       spy = create(:etf, symbol: "SPY")
       { 0 => 100, 1 => 200, 4 => 110 }.each { |day, close| create(:stock_value, asset: spy, date: thursday + day, base_price: close) }
       [1, 4].each { |day| create(:arena_snapshot, round: round, date: thursday + day, total_value: 100_000) }
 
-      index = described_class.build(slug: round.agent.slug).chart_data[:datasets].last
+      agent, index = described_class.build(slug: round.agent.slug).chart_data[:datasets]
 
-      expect(index[:data].map(&:to_f)).to eq([100_000, 110_000])
+      expect(index[:data].values_at(0, -1)).to eq([100_000, 110_000])
+      expect(agent[:data]).to eq([100_000, nil, nil, 100_000])
     end
   end
 
