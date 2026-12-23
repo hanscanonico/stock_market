@@ -43,6 +43,42 @@ RSpec.describe Indicators::ChartDatasetsService do
       down = "rgba(239, 68, 68, 0.7)"
       expect(colors).to eq([up, up, up, up, down, up])
     end
+
+    context "with bars before the window" do
+      let(:config) { IndicatorConfig::REGISTRY.fetch(:awesome_oscillator) }
+      let(:history) { bars(Array.new(50) { |i| 100.0 + i } + Array.new(10) { |i| 150.0 - (i * 3) }) }
+
+      def chart_from(first)
+        described_class.call(config: config, asset_values: history.drop(first),
+                             warmup_values: history.take(first).last(config.warmup_rows)).sole
+      end
+
+      it "compares the first bar with the one before it", :aggregate_failures do
+        chart = chart_from(55)
+        a_bar_earlier = chart_from(54)
+
+        expect(chart[:data].size).to eq(5)
+        expect(chart[:data]).to eq(a_bar_earlier[:data].drop(1))
+        expect(chart[:data].first).to be < a_bar_earlier[:data].first
+        expect(chart[:backgroundColor]).to eq(["rgba(239, 68, 68, 0.7)"] * 5)
+      end
+
+      it "draws a line of the same indicator over the same bars" do
+        line = config.datasets.sole.with(bars_by: nil, color: "rgb(0, 0, 0)")
+        both = config.dup.tap { |copy| copy.datasets = [*config.datasets, line] }
+        bar, drawn = described_class.call(config: both, asset_values: history.drop(55), warmup_values: history.take(55))
+
+        expect(drawn[:data]).to eq(bar[:data])
+      end
+
+      it "leaves an indicator without such bars to start at the window" do
+        vwap = IndicatorConfig::REGISTRY.fetch(:vwap)
+        window = history.drop(55)
+
+        expect(described_class.call(config: vwap, asset_values: window, warmup_values: history.take(55)))
+          .to eq(described_class.call(config: vwap, asset_values: window))
+      end
+    end
   end
 
   describe "labels" do

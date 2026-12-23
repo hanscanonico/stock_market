@@ -556,7 +556,7 @@ awesome_oscillator:
   datasets:
   - bars_by: change
     bar_colors: { up: "rgba(34, 197, 94, 0.7)", down: "rgba(239, 68, 68, 0.7)" }
-  warmup_extra: 33
+  warmup_extra: 34 # one more than the first value needs, to colour its bar
   paned: true
   pane:
     type: bar
