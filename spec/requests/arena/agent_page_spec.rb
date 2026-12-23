@@ -35,6 +35,23 @@ RSpec.describe "Arena agent page" do
     end
   end
 
+  it "stands where the leaderboard puts it, while the next day's closes arrive", :aggregate_failures do
+    day = Date.new(2026, 12, 21)
+    held = create(:stock, symbol: "HELD", currency: "USD")
+    create(:stock_value, asset: held, date: day, base_price: 110)
+    round = create(:arena_round, agent: agent, horizon: "month", started_on: day - 20, starting_cash: 100_000, cash_balance: 0)
+    create(:arena_position, round: round, asset: held, shares: 1000)
+    value_round(round)
+    create(:stock_value, asset: held, date: day + 1, base_price: 150)
+
+    ["/alpha-arena?horizon=month", "/alpha-arena/#{agent.slug}"].each do |path|
+      get path
+
+      expect(html.text).to include("+10.00%", "These are from the closes of Dec 21, 2026.")
+      expect(html.text).not_to include("+50.00%")
+    end
+  end
+
   it "writes large quantities with separators, and the year of each trade", :aggregate_failures do
     held = { round: create(:arena_round, agent: agent, horizon: "month"), shares: 143_827.0591,
              asset: create(:stock_value, asset: create(:crypto, symbol: "DOGE-USD")).asset }

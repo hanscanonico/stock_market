@@ -38,6 +38,9 @@
       <%= render "arena/stat", label: t("arena.agent.max_drawdown"), value: arena_pct(@agent_page.max_drawdown),
                                note: t("arena.agent.all_rounds") %>
     </div>
+    <% if @agent_page.valued_on %>
+      <p class="text-xs text-muted mt-0 mb-4"><%= t("arena.valued_on", date: arena_date(@agent_page.valued_on)) %></p>
+    <% end %>
 
     <% if @agent_page.chart? %>
       <section class="arena-panel">
