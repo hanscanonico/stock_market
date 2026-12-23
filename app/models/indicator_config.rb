@@ -108,7 +108,7 @@ class << IndicatorConfig
   # warmup_extra values that depend on resolved params can't be expressed in
   # YAML, so they stay here keyed by indicator kind.
   WARMUP_LAMBDAS = {
-    ichimoku: ->(p) { p.fetch(:senkou_b) + p.fetch(:kijun) - 1 },
+    ichimoku: ->(p) { p.fetch_values(:tenkan, :kijun, :senkou_b).max + p.fetch(:kijun) - 1 },
     keltner_channels: ->(p) { (p.fetch(:ema_period) * 2) + p.fetch(:atr_period) - 2 },
     supertrend: ->(p) { p.fetch(:atr_period) * 7 } # ATR settles over about 6-7 of its periods
   }.freeze
