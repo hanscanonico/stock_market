@@ -39,6 +39,8 @@ RSpec.describe "Alpha Arena — finished rounds" do
       settle(winner, ends: ends_on - (7 * week), rank: 1, return_pct: 6)
       settle(gold, ends: ends_on - (7 * week), rank: 2, return_pct: 5)
     end
+    month = create(:arena_round, :on_record, agent: create(:arena_agent, horizon: "month"), rank: 1)
+    create(:arena_snapshot, round: month, date: month.ends_on)
     visit alpha_arena_path
     expect(page).to have_text("in one-week rounds, the strategies have beaten it 55% of the time")
 
@@ -51,6 +53,7 @@ RSpec.describe "Alpha Arena — finished rounds" do
 
     click_link "1 Month"
 
+    expect(page).to have_css("h2", text: "Every finished round, newest first")
     expect(page).to have_no_css("#record")
   end
 

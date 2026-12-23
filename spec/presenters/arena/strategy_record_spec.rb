@@ -8,10 +8,10 @@ RSpec.describe Arena::StrategyRecord do
   let(:monday) { Date.new(2026, 9, 7) }
 
   # +gaps+ are the points by which each round, one per week, ended ahead of the S&P 500 or behind it.
-  def played(strategy, *gaps, horizon: "week", **agent)
+  def played(strategy, *gaps, horizon: "week", from: monday, **agent)
     agent = create(:arena_agent, strategy_key: strategy, horizon: horizon, **agent)
     gaps.each_with_index do |gap, week|
-      create(:arena_round, :on_record, agent: agent, day: monday + (7 * week), return_pct: 1 + gap, rank: gap == 9 ? 1 : 2)
+      create(:arena_round, :on_record, agent: agent, day: from + (7 * week), return_pct: 1 + gap, rank: gap == 9 ? 1 : 2)
     end
     agent
   end
@@ -19,11 +19,11 @@ RSpec.describe Arena::StrategyRecord do
   it "ranks the strategies by the share of rounds that beat the S&P 500, then by the average gap", :aggregate_failures do
     played("goldbug", 1, 1, 1, -1, -1)
     played("dog_of_week", 9, 9, 1, -1, -1)
-    played("random_monkey", 1, 1, 1, 1, -1, -1, -1, -1)
+    played("random_monkey", 1, 1, 1, 1, -1, -1, -1, -1, from: monday - 21)
 
     expect(record.tallies.map { |tally| [tally.name, tally.beaten, tally.finished, tally.average_edge, tally.wins] })
       .to eq([["Dog Catcher", 3, 5, 3.4, 2], ["Gold Bug", 3, 5, 0.2, 0], ["Random Monkey", 4, 8, 0, 0]])
-    expect(record).to have_attributes(beaten_pct: 1000.0 / 18, rounds_count: 8, since: monday)
+    expect(record).to have_attributes(beaten_pct: 1000.0 / 18, rounds_count: 8, since: monday - 21)
     expect(record.ahead.map(&:strategy_key)).to eq(%w[dog_of_week goldbug])
     expect(record.baseline.beaten).to eq(4)
   end
