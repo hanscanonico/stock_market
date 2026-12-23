@@ -1,0 +1,31 @@
+fr:
+  january_effects:
+    nav: "Effet janvier"
+    seo:
+      title: "Effet janvier : petites et grandes valeurs depuis 1988"
+      description: "Les petites entreprises font-elles mieux que les grandes en janvier ? Le Russell 2000 face au S&P 500 chaque mois de janvier depuis 1988, et mois par mois."
+    llms_txt:
+      title: "Effet janvier : petites entreprises contre grandes"
+      description: "Le Russell 2000 face au S&P 500 chaque mois de janvier depuis 1988, la fréquence à laquelle les petites entreprises ont fait mieux, et l'écart moyen pour chaque mois de l'année."
+    title: "L'effet janvier, année par année"
+    intro: "On dit que les petites entreprises font mieux que les grandes en janvier. Cette page compare le Russell 2000, un indice de petites entreprises américaines, au S&P 500, un indice de grandes entreprises."
+    answer: "Depuis %{year}, les petites entreprises ont fait mieux lors de %{ahead} mois de janvier sur %{total}. L'écart moyen a été de %{gap} point."
+    extremes: "Face aux grandes, leur meilleur mois en moyenne a été %{best} (%{best_gap} point), et le pire %{worst} (%{worst_gap} point)."
+    running: "Janvier %{year}, jusqu'à la clôture du %{date}\u00a0: %{small} pour le Russell 2000, %{large} pour le S&P 500."
+    months: "Variation moyenne de chaque mois"
+    months_note: "Jusqu'à fin %{month}. Sous chaque écart, la part des années où les petites entreprises ont fait mieux."
+    years: "Tous les mois de janvier, du plus récent au plus ancien"
+    columns:
+      month: "Mois"
+      year: "Janvier"
+      small: "Russell 2000"
+      small_note: "petites"
+      large: "S&P 500"
+      large_note: "grandes"
+      gap: "Écart"
+      gap_note: "points"
+    reading:
+      title: "Bien lire ces tableaux"
+      gap: "L'écart est la variation du Russell 2000 moins celle du S&P 500, en points de pourcentage."
+      origin: "Des chercheurs ont décrit ces bons mois de janvier en 1976, sur des cours new-yorkais remontant à 1904, puis les ont reliés aux petites entreprises au début des années 1980. Une explication est fiscale\u00a0: les investisseurs vendent leurs titres perdants en décembre, ce qui pèse sur les plus petits, puis rachètent en janvier. Les études plus récentes ne s'accordent pas sur son affaiblissement."
+      method: "Chaque variation va de la dernière clôture d'un mois à la dernière clôture du suivant, sans les dividendes. Nos cours du Russell 2000 commencent en septembre 1987. Ces chiffres décrivent le passé et ne disent pas ce que donnera le prochain mois de janvier."

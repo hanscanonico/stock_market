@@ -1,0 +1,31 @@
+en:
+  january_effects:
+    nav: "January effect"
+    seo:
+      title: "January Effect: Small vs Large Stocks Every Year Since 1988"
+      description: "Do small companies beat large ones in January? The Russell 2000 against the S&P 500 in every January since 1988, with the gap, and the average for each month."
+    llms_txt:
+      title: "January effect: small companies against large ones"
+      description: "The Russell 2000 against the S&P 500 in every January since 1988, how often small companies were ahead, and the average gap in each month of the calendar."
+    title: "The January effect, year by year"
+    intro: "Small companies are said to do better than large ones in January. This page compares the Russell 2000, an index of small US companies, with the S&P 500, an index of large ones."
+    answer: "Since %{year}, small companies did better in %{ahead} of %{total} Januaries. The average gap was %{gap} points."
+    extremes: "Against large companies, their best month on average was %{best} (%{best_gap} points) and their worst was %{worst} (%{worst_gap})."
+    running: "January %{year}, up to the close of %{date}: %{small} for the Russell 2000, %{large} for the S&P 500."
+    months: "Average change in each month"
+    months_note: "Up to the end of %{month}. Under each gap: the share of years when small companies did better."
+    years: "Every January, newest first"
+    columns:
+      month: "Month"
+      year: "January"
+      small: "Russell 2000"
+      small_note: "small"
+      large: "S&P 500"
+      large_note: "large"
+      gap: "Gap"
+      gap_note: "points"
+    reading:
+      title: "How to read these tables"
+      gap: "The gap is the change of the Russell 2000 minus that of the S&P 500, in percentage points."
+      origin: "Researchers described strong Januaries in 1976, on New York prices going back to 1904, and tied them to small companies in the early 1980s. One explanation is tax: investors sell their losing stocks in December, which weighs on the smallest ones, then buy again in January. Later studies disagree on whether it has faded."
+      method: "Each change runs from the last close of a month to the last close of the next, without dividends. Our prices of the Russell 2000 start in September 1987. These figures describe the past, and don't say what the next January will bring."
