@@ -3,6 +3,7 @@
 module Indicators
   class ChaikinVolatilityCalculatorService
     include Callable
+    include ExponentialSmoothing
 
     def initialize(asset_values:, warmup_values: [], params: {})
       @asset_values  = asset_values
@@ -23,22 +24,10 @@ module Indicators
       return Array.new(@asset_values.size) if all_values.size < @smooth + @period
 
       hl_ranges  = all_values.map { |v| v.high.to_f - v.low.to_f }
-      ema_series = compute_ema(hl_ranges, @smooth)
+      ema_series = ema(hl_ranges, @smooth)
       cv_all     = compute_cv(ema_series)
 
       Array.new(@asset_values.size) { |i| cv_all[i + offset] }
-    end
-
-    def compute_ema(data, period)
-      k   = 2.0 / (period + 1)
-      ema = Array.new(data.size)
-      ema[period - 1] = data[0, period].sum / period.to_f
-
-      (period...data.size).each do |j|
-        ema[j] = (data[j] * k) + (ema[j - 1] * (1 - k))
-      end
-
-      ema
     end
 
     def compute_cv(ema_series)

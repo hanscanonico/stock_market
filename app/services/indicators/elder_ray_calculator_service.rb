@@ -3,6 +3,7 @@
 module Indicators
   class ElderRayCalculatorService
     include Callable
+    include ExponentialSmoothing
 
     def initialize(asset_values:, period:, warmup_values: [])
       @asset_values  = asset_values
@@ -14,7 +15,7 @@ module Indicators
       all_values = @warmup_values + @asset_values
       return empty_result if all_values.size < @period
 
-      ema_all = compute_ema(all_values.map { |v| v.close.to_f })
+      ema_all = ema(all_values.map { |v| v.close.to_f }, @period)
       compute_powers(all_values, ema_all)
     end
 
@@ -34,18 +35,6 @@ module Indicators
         bull_power: Array.new(size) { |i| bull_all[i + offset] },
         bear_power: Array.new(size) { |i| bear_all[i + offset] }
       }
-    end
-
-    def compute_ema(closes)
-      result = Array.new(closes.size)
-      return result if closes.size < @period
-
-      result[@period - 1] = closes[0, @period].sum / @period.to_f
-      k = 2.0 / (@period + 1)
-      (@period...closes.size).each do |i|
-        result[i] = (closes[i] * k) + (result[i - 1] * (1 - k))
-      end
-      result
     end
   end
 end

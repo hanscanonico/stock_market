@@ -3,6 +3,7 @@
 module Indicators
   class DemaCalculatorService
     include Callable
+    include ExponentialSmoothing
 
     def initialize(asset_values:, period:, warmup_values: [])
       @asset_values = asset_values
@@ -24,8 +25,8 @@ module Indicators
 
       return actual_closes.map { nil } if all_closes.size < @period
 
-      ema1 = compute_ema_series(all_closes)
-      ema2 = compute_ema_series(ema1)
+      ema1 = ema(all_closes, @period)
+      ema2 = ema(ema1, @period)
 
       Array.new(actual_closes.size) { |idx| combine(ema1, ema2, idx + offset) }
     end
@@ -36,39 +37,6 @@ module Indicators
       return nil if e1.nil? || e2.nil?
 
       (2 * e1) - e2
-    end
-
-    def compute_ema_series(values)
-      mult = 2.0 / (@period + 1)
-      ema = Array.new(values.size)
-      seed = ema_seed(values)
-      return ema unless seed
-
-      start, seed_val = seed
-      ema[start] = seed_val
-      ema_iterate(ema, values, start, mult)
-      ema
-    end
-
-    def ema_seed(values)
-      first = values.each_index.find { |i| !values[i].nil? }
-      return unless first
-
-      start = first + @period - 1
-      return if start >= values.size
-
-      window = values[first..start].compact
-      return if window.size < @period
-
-      [start, window.sum / @period.to_f]
-    end
-
-    def ema_iterate(ema, values, start, mult)
-      ((start + 1)...values.size).each do |j|
-        next if values[j].nil? || ema[j - 1].nil?
-
-        ema[j] = (values[j] * mult) + (ema[j - 1] * (1 - mult))
-      end
     end
   end
 end

@@ -3,6 +3,7 @@
 module Indicators
   class ChaikinOscillatorCalculatorService
     include Callable
+    include ExponentialSmoothing
 
     FAST_PERIOD = 3
     SLOW_PERIOD = 10
@@ -25,8 +26,8 @@ module Indicators
       return Array.new(@asset_values.size) if all_values.size < SLOW_PERIOD
 
       adl_series = compute_adl(all_values)
-      fast_ema   = compute_ema(adl_series, FAST_PERIOD)
-      slow_ema   = compute_ema(adl_series, SLOW_PERIOD)
+      fast_ema   = ema(adl_series, FAST_PERIOD)
+      slow_ema   = ema(adl_series, SLOW_PERIOD)
 
       osc_all = fast_ema.zip(slow_ema).map do |f, s|
         next nil if f.nil? || s.nil?
@@ -49,18 +50,6 @@ module Indicators
         cumulative += clv * vol
         cumulative
       end
-    end
-
-    def compute_ema(series, period)
-      result = Array.new(series.size)
-      return result if series.size < period
-
-      result[period - 1] = series[0, period].sum / period.to_f
-      k = 2.0 / (period + 1)
-      (period...series.size).each do |i|
-        result[i] = (series[i] * k) + (result[i - 1] * (1 - k))
-      end
-      result
     end
   end
 end

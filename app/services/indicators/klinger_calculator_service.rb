@@ -3,6 +3,7 @@
 module Indicators
   class KlingerCalculatorService
     include Callable
+    include ExponentialSmoothing
 
     # Investopedia standard: fast=34, slow=55, signal=13
     EMA_FAST   = 34
@@ -20,8 +21,8 @@ module Indicators
       return nil_result(size) if all_values.size < EMA_SLOW
 
       vf      = compute_volume_force(all_values)
-      ko_line = ema_of(vf, EMA_FAST).zip(ema_of(vf, EMA_SLOW)).map { |f, s| f && s ? f - s : nil }
-      sig     = compute_signal(ko_line)
+      ko_line = ema(vf, EMA_FAST).zip(ema(vf, EMA_SLOW)).map { |f, s| f && s ? f - s : nil }
+      sig     = ema(ko_line, EMA_SIGNAL)
 
       offset = @warmup_values.length
       { ko: ko_line[offset..].first(size), signal: sig[offset..].first(size) }
@@ -63,28 +64,6 @@ module Indicators
           cum[i] = trend[i] == trend[i - 1] ? cum[i - 1] + v : dm_vals[i - 1] + v
         end
       end
-    end
-
-    def ema_of(values, period)
-      result = Array.new(values.size)
-      return result if values.size < period
-
-      result[period - 1] = values[0, period].sum / period.to_f
-      k = 2.0 / (period + 1)
-      (period...values.size).each do |i|
-        result[i] = (values[i] * k) + (result[i - 1] * (1 - k))
-      end
-      result
-    end
-
-    def compute_signal(ko_line)
-      first_valid = ko_line.index { |v| !v.nil? }
-      return Array.new(ko_line.size) if first_valid.nil?
-
-      ko_slice = ko_line[first_valid..].map { |v| v || 0.0 }
-      return Array.new(ko_line.size) if ko_slice.size < EMA_SIGNAL
-
-      Array.new(first_valid) + ema_of(ko_slice, EMA_SIGNAL)
     end
   end
 end
