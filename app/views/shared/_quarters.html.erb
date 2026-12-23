@@ -1,0 +1,7 @@
+<p class="flex flex-wrap gap-4 mt-1">
+  <% quarters.each do |quarter| %>
+    <%= link_to_unless quarter == current, quarter_and_year(quarter), address.call(quarter) do |name| %>
+      <span aria-current="page"><%= name %></span>
+    <% end %>
+  <% end %>
+</p>

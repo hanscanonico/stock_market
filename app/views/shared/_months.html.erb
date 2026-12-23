@@ -10,6 +10,7 @@
           <% end %>
         <% end %>
       </p>
+      <%= render "shared/quarters", quarters: quarters.select { |quarter| quarter.year == year }, current: current_quarter, address: quarter_address if local_assigns[:quarters].present? %>
     <% end %>
   </nav>
 <% end %>

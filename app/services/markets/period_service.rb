@@ -37,6 +37,7 @@ module Markets
     def self.finished?(year) = year <= Assets::UsSession.new.last_finished_year.to_i
 
     def self.months = Assets::UsSession.new.finished_months(since: Date.new(FIRST_YEAR))
+    def self.quarters = Assets::UsSession.new.finished_quarters(since: Date.new(FIRST_YEAR))
 
     def initialize(dates:)
       @dates = dates

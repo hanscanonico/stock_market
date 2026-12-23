@@ -8,7 +8,7 @@ en:
       month_description: "How US stocks, the 11 S&P 500 sectors, bonds, gold, oil, bitcoin, Treasury yields and the dollar moved in %{month}, from month end to month end."
     llms_txt:
       title: "How markets have done this year"
-      description: "What US stocks, the 11 S&P 500 sectors, bonds, commodities, crypto, Treasury yields and the dollar have done since the last close of the previous year, and in each year and month since 2019."
+      description: "What US stocks, the 11 S&P 500 sectors, bonds, commodities, crypto, Treasury yields and the dollar have done since the last close of the previous year, and in each year, quarter and month since 2019."
     title: "How markets did in %{period}"
     title_so_far: "How markets have done in %{period} so far"
     back: "← Markets in %{year}"

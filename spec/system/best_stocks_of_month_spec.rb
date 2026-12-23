@@ -43,7 +43,7 @@ RSpec.describe "Best and worst stocks of a finished month" do
     visit "/best-performing-stocks/2026"
 
     expect(page).to have_link("December", href: "/best-performing-stocks/2026/12")
-    expect(page).to have_css("nav[aria-labelledby=months] a", count: 12)
+    expect(page).to have_css("nav[aria-labelledby=months] a", count: 16)
   end
 
   it "reads in French", :aggregate_failures do

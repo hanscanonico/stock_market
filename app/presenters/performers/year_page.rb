@@ -20,7 +20,7 @@ module Performers
       raise ActiveRecord::RecordNotFound unless Assets::PeriodPerformersService.years.include?(year) && result
     end
 
-    def months = Assets::PeriodPerformersService.months.select { |month| month.year == year }
+    def months = super.select { |month| month.year == year }
 
     private
 

@@ -1,0 +1,15 @@
+<% set_seo(title: t("quarter_pages.markets.seo_title", quarter: quarter_in_words(@page.quarter)),
+           description: t("quarter_pages.markets.seo_description", quarter: quarter_in_words(@page.quarter)),
+           canonical: market_quarter_address(@page.quarter)) %>
+
+<div class="container mt-6">
+  <%= link_to t("markets.back", year: @page.year), market_path(@page.year), class: "asset-breadcrumb" %>
+  <h1 class="text-2xl font-bold mt-4"><%= t("quarter_pages.markets.title", quarter: quarter_in_words(@page.quarter)) %></h1>
+  <%= render "markets/period", page: @page %>
+
+  <% if @page.ranked_stocks? %>
+    <p><%= link_to t("quarter_pages.stocks.link", quarter: quarter_in_words(@page.quarter)), performer_quarter_address(@page.quarter) %></p>
+  <% end %>
+  <%= render "shared/months", months: @page.months, current: nil, address: method(:market_month_address), quarters: @page.quarters, current_quarter: @page.quarter, quarter_address: method(:market_quarter_address) %>
+  <p class="text-muted text-sm mt-6"><%= t("markets.past") %></p>
+</div>

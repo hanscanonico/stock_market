@@ -1,0 +1,33 @@
+# frozen_string_literal: true
+
+module Sitemaps
+  # Each path, the page that knows its last date, and how often that date changes.
+  module HistoryPages
+    def self.by_path
+      { "/index-statistics" => [Statistics::IndexPage, "daily"],
+        "/holding-periods" => [HoldingPeriods::IndexPage, "monthly"],
+        "/monthly-investing-results" => [MonthlyPlans::IndexPage, "daily"],
+        "/monthly-investing-day" => [PurchaseDays::IndexPage, "monthly"],
+        "/bear-markets" => [BearMarkets::IndexPage, "daily"],
+        "/stock-market-corrections" => [Corrections::IndexPage, "daily"],
+        "/intra-year-declines" => [YearlyFalls::IndexPage, "daily"],
+        "/record-highs" => [RecordHighs::IndexPage, "daily"],
+        "/market-milestones" => [Milestones::IndexPage, "daily"],
+        "/latest-sessions" => [LatestSessions::IndexPage, "daily"],
+        "/best-and-worst-days" => [Extremes::IndexPage, "daily"],
+        "/winning-and-losing-streaks" => [Streaks::IndexPage, "daily"],
+        "/big-daily-moves" => [DailyMoves::IndexPage, "daily"],
+        "/returns-by-month" => [CalendarMonths::IndexPage, "monthly"],
+        "/returns-by-quarter" => [Quarters::IndexPage, "daily"],
+        "/sell-in-may" => [HalfYears::IndexPage, "daily"],
+        "/returns-by-weekday" => [Weekdays::IndexPage, "daily"],
+        "/next-year-returns" => [NextYears::IndexPage, "daily"],
+        "/january-barometer" => [JanuaryBarometers::IndexPage, "daily"],
+        "/super-bowl-indicator" => [SuperBowls::IndexPage, "daily"],
+        "/presidential-cycle" => [PresidentialCycles::IndexPage, "daily"],
+        "/stocks-by-president" => [Presidents::IndexPage, "daily"],
+        "/cac-40-elections" => [Elections::IndexPage, "daily"],
+        "/when-stocks-fall" => [StockFalls::IndexPage, "monthly"] }
+    end
+  end
+end

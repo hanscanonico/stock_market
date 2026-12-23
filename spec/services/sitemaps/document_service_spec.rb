@@ -89,6 +89,15 @@ RSpec.describe Sitemaps::DocumentService do
     expect(xml).not_to include("/best-performing-stocks/2026/12", "/best-performing-stocks/2024/12")
   end
 
+  it "lists each finished quarter of the stocks and of the markets", :aggregate_failures do
+    create(:stock, current_price_date: Date.new(2026, 12, 22))
+    seed_asset_values(create(:index, symbol: "^SP500TR"), [Date.new(2025, 12, 31), Date.new(2026, 12, 22)])
+
+    expect(xml).to include("<loc>#{site}/best-performing-stocks/2025/q1</loc>", "<loc>#{site}/fr/best-performing-stocks/2026/q3</loc>",
+                           "<loc>#{site}/markets/2026/q1</loc>", "<loc>#{site}/fr/markets/2026/q3</loc>")
+    expect(xml).not_to include("/2026/q4", "/best-performing-stocks/2024/q4")
+  end
+
   it "lists each finished month of the CAC 40 stocks", :aggregate_failures do
     create(:stock, symbol: "OR.PA", currency: "EUR", current_price_date: Date.new(2026, 12, 22))
 

@@ -24,8 +24,6 @@ module Markets
 
     def other_years = years.reverse - [year]
 
-    def months = PeriodService.months.select { |month| month.year == year }
-
     private
 
     def period = Date.new(year).all_year

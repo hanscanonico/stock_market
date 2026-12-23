@@ -14,6 +14,7 @@ module Assets
 
     def self.years = (FIRST_MONTH.year..UsSession.new.last_finished_year.to_i).to_a
     def self.months = UsSession.new.finished_months(since: FIRST_MONTH)
+    def self.quarters = UsSession.new.finished_quarters(since: FIRST_MONTH)
 
     def initialize(dates:, limit: 20)
       @dates = dates
