@@ -37,7 +37,6 @@ module SeoHelper
     content_tag(:script, json, type: "application/ld+json")
   end
 
-  # The page's parents as { name => url }, then its own name.
   # Describes a file of ours to Google Dataset Search. +coverage+ is the period, as two dates around a slash.
   def dataset_json_ld(name:, description:, url:, file_url:, coverage:, variables:)
     json_ld("@context" => "https://schema.org", "@type" => "Dataset",
@@ -47,6 +46,7 @@ module SeoHelper
             "distribution" => [{ "@type" => "DataDownload", "encodingFormat" => "text/csv", "contentUrl" => file_url }])
   end
 
+  # The page's parents as { name => url }, then its own name.
   def breadcrumb_json_ld(parents, current)
     items = [*parents.map { |name, url| { "name" => name, "item" => url } }, { "name" => current }]
     json_ld("@context" => "https://schema.org", "@type" => "BreadcrumbList",

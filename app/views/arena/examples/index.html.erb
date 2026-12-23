@@ -1,4 +1,5 @@
 <% set_seo(title: t("arena.examples.seo.title"), description: @page.seo_description, canonical: arena_examples_url, noindex: @page.examples.empty?) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url }, t("arena.examples.headline")) %>
 
 <div class="container mt-6">
   <p class="text-sm mb-2"><%= link_to t("arena.agent.back"), alpha_arena_path %></p>
@@ -38,6 +39,9 @@
   <%= render "arena/examples/matrix", singles: @page.singles if @page.singles.many? %>
   <% if @page.singles.win_rates.any? %>
     <%= render "arena/examples/win_rates", rates: @page.singles.win_rates, holding: @page.singles.holding(Arena::WinRates::SYMBOL) %>
+  <% end %>
+  <% if @page.singles.many? %>
+    <%= render "arena/studies/file", study: "single-asset", page: @page.singles, url: arena_examples_url %>
   <% end %>
   <% if @page.stop_loss_tests? %><p class="mb-6"><%= link_to t("arena.stop_loss.see"), arena_stop_loss_path %></p><% end %>
   <% if @page.settings_tests? %><p class="mb-6"><%= link_to t("arena.indicator_settings.see"), arena_indicator_settings_path %></p><% end %>

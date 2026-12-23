@@ -1,4 +1,5 @@
 <% set_seo(title: t("arena.results.seo.title"), description: arena_results_description(@results.record), canonical: arena_results_url, noindex: false) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url }, t("arena.results.headline")) %>
 <% arena_feed_discovery %>
 
 <div class="container mt-6">
