@@ -101,12 +101,8 @@ IndicatorConfig = Struct.new(
 end
 
 class << IndicatorConfig
-  def ungrouped_configs
-    IndicatorConfig::REGISTRY.values.select { |c| c.group.nil? }
-  end
-
   def grouped_configs
-    IndicatorConfig::REGISTRY.values.reject { |c| c.group.nil? }.group_by(&:group)
+    IndicatorConfig::REGISTRY.values.group_by(&:group)
   end
 
   # warmup_extra values that depend on resolved params can't be expressed in
@@ -131,7 +127,7 @@ class << IndicatorConfig
     new(
       **attrs.slice(*VERBATIM_KEYS).transform_keys(&:to_sym),
       kind: kind,
-      group: attrs["group"]&.to_sym,
+      group: attrs.fetch("group").to_sym,
       calculator: attrs.fetch("calculator").constantize,
       outputs: attrs.fetch("outputs"),
       lagging_outputs: attrs["lagging_outputs"] || [],
