@@ -41,6 +41,20 @@ RSpec.describe "The files of the Arena's studies" do
     expect(lines("indicator-settings").first).to include("strategy" => "200-day average", "symbol" => "SPY")
   end
 
+  it "gives each test on a single asset with its record and what holding made", :aggregate_failures do
+    create(:arena_backtest, :example, :often_right, example_key: "breakout", example_symbol: "SPY")
+    create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "QQQ")
+    create(:arena_backtest, :example, example_key: "golden_cross")
+
+    expect(lines("single-asset").map { |line| line.values_at("strategy", "symbol", "winning_trades") })
+      .to eq([["Golden cross", "QQQ", nil], %w[Breakout SPY 9]])
+    expect(lines("single-asset").last).to include(
+      "closed_trades" => "10", "average_win_pct" => "1.5", "average_loss_pct" => "-8.0", "days_invested_pct" => "20.0",
+      "trading_costs" => "120.0", "worst_drop_pct" => "-20.0", "holding_worst_drop_pct" => "-30.0",
+      "holding_final_amount" => "105000.0", "from" => "2025-03-03", "to" => "2025-04-30", "final_amount" => "112000.0"
+    )
+  end
+
   it "is the same file for everyone, as one copy is kept for all", :aggregate_failures do
     create(:arena_setting_result, :with_moves)
     sign_in create(:user)
@@ -56,6 +70,18 @@ RSpec.describe "The files of the Arena's studies" do
     expect(response).to have_http_status(:not_found)
     expect(response.headers["Cache-Control"]).not_to include("public")
     expect(Rails.application.routes.recognize_path("/alpha-arena/examples.csv")).not_to include(controller: "arena/study_files")
+  end
+
+  it "is linked and described beside the strategies' tests, in both languages", :aggregate_failures do
+    %w[golden_cross breakout].each { |key| create(:arena_backtest, :example, example_key: key, example_symbol: "SPY") }
+
+    ["", "/fr"].each do |locale|
+      get "#{locale}/alpha-arena/examples"
+
+      expect(response.parsed_body.at("a[href='/alpha-arena/single-asset.csv']")).to be_present
+      expect(dataset).to include("temporalCoverage" => "2025-03-03/2025-04-30")
+      expect(dataset["distribution"].sole["contentUrl"]).to end_with("/alpha-arena/single-asset.csv")
+    end
   end
 
   it "is linked and described on each study's page, in both languages", :aggregate_failures do

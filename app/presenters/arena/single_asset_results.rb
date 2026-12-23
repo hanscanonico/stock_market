@@ -3,6 +3,14 @@
 module Arena
   # The stored results of the ready-made strategies on one asset at a time.
   class SingleAssetResults
+    FILE_COLUMNS = { "closed_trades" => :closed_trades_count, "winning_trades" => :winning_trades_count,
+                     "average_win_pct" => :average_win_pct, "average_loss_pct" => :average_loss_pct,
+                     "days_invested_pct" => :days_invested_pct, "trading_costs" => :fees_paid,
+                     "worst_drop_pct" => :max_drawdown_pct, "holding_worst_drop_pct" => :benchmark_max_drawdown_pct,
+                     "holding_final_amount" => :benchmark_value }.freeze
+
+    def self.file_rows = build.rows
+
     def self.build(templates: RuleTemplate.all)
       stored = Backtest.asset_examples.without_series.with_last_trade
                        .where(example_key: templates.map(&:key), example_symbol: Example::ASSETS)
@@ -20,6 +28,7 @@ module Arena
     def templates = @templates.select { |template| @stored.keys.any? { |stored, _| stored == template.key } }
 
     def result(template, symbol) = @stored[[template.key, symbol]]
+    def rows = templates.flat_map { |template| symbols.filter_map { |symbol| result(template, symbol) } }
 
     # Nil for a result the others on its asset have overtaken: its last close isn't theirs.
     def stance(result)
@@ -33,6 +42,9 @@ module Arena
     end
 
     def win_rates = @win_rates ||= WinRates.new(@stored.values)
+
+    def starts_on = @stored.values.map(&:starts_on).min
+    def data_through = @stored.values.map(&:data_through).max
 
     def counts
       results = @stored.values

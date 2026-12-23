@@ -2,6 +2,16 @@ fr:
   arena:
     studies:
       download: "Télécharger tous les résultats (CSV)"
+      single-asset:
+        name: "Stratégies de trading testées sur un seul actif à la fois"
+        description: "Ce que sont devenus %{stake} en dix ans dans des stratégies de trading connues, sur un actif à la fois (%{symbols}), à côté de la simple conservation. Chaque ligne donne aussi les positions revendues et celles qui ont gagné, le gain et la perte moyens, la part de jours investis, les frais et la plus forte baisse. Frais de transaction compris. Renouvelé après chaque clôture."
+        variables:
+          - "Montant final, en dollars américains"
+          - "Montant final de la simple conservation, en dollars américains"
+          - "Positions revendues et positions gagnantes"
+          - "Gain moyen et perte moyenne, en pourcentage"
+          - "Part de jours investis, en pourcentage"
+          - "Plus forte baisse depuis un sommet, en pourcentage"
       stop-loss:
         name: "Stratégies de trading testées avec et sans stop-loss"
         description: "Ce que sont devenus %{stake} en dix ans dans des stratégies de trading connues, sur un actif à la fois (%{symbols}) : sans stop, avec un stop-loss à 5, 10 et 20 %, et avec un stop suiveur à 5, 10 et 20 %. Frais de transaction compris. Renouvelé chaque semaine."

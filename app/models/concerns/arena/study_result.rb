@@ -22,6 +22,9 @@ module Arena
         newest ? where(data_through: (newest - MAX_LAG)..) : none
       end
 
+      # In the order of the ready-made strategies.
+      def file_rows = recent.order(:id).tests.values.flatten
+
       def renewed = where(created_at: RENEW_AFTER.ago..)
     end
 

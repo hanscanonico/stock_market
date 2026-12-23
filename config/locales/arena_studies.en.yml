@@ -2,6 +2,16 @@ en:
   arena:
     studies:
       download: "Download every result (CSV)"
+      single-asset:
+        name: "Trading strategies backtested on one asset at a time"
+        description: "What %{stake} became over ten years in well-known trading strategies, each on one asset at a time (%{symbols}), next to simply holding it. Each line also gives the closed trades and how many won, the average win and loss, the share of days invested, the trading costs and the worst drop. Trading fees are included. Renewed after every close."
+        variables:
+          - "Final amount, in US dollars"
+          - "Final amount from simply holding the asset, in US dollars"
+          - "Closed trades and winning trades"
+          - "Average win and average loss, in percent"
+          - "Share of days invested, in percent"
+          - "Worst drop from a high, in percent"
       stop-loss:
         name: "Trading strategies backtested with and without a stop-loss"
         description: "What %{stake} became over ten years in well-known trading strategies, each on one asset at a time (%{symbols}): without a stop, with a stop-loss of 5, 10 and 20%, and with a trailing stop of 5, 10 and 20%. Trading fees are included. Renewed every week."
