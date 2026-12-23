@@ -3,6 +3,7 @@
 module Indicators
   class KamaCalculatorService
     include Callable
+    include WindowSums
 
     FAST_K = (2.0 / (2 + 1))
     SLOW_K = (2.0 / (30 + 1))
@@ -32,20 +33,17 @@ module Indicators
     end
 
     def compute_kama(closes)
+      volatilities = window_sums(closes.each_cons(2).map { |before, after| (after - before).abs }, @period)
       kama = Array.new(closes.size)
       kama[@period - 1] = closes[@period - 1]
-      (@period...closes.size).each { |i| kama[i] = next_kama(closes, kama, i) }
+      volatilities.each.with_index(@period) do |volatility, i|
+        kama[i] = kama[i - 1] + (smoothing_constant(closes, i, volatility) * (closes[i] - kama[i - 1]))
+      end
       kama
     end
 
-    def next_kama(closes, kama, idx)
-      sc = smoothing_constant(closes, idx)
-      kama[idx - 1] + (sc * (closes[idx] - kama[idx - 1]))
-    end
-
-    def smoothing_constant(closes, idx)
-      direction  = (closes[idx] - closes[idx - @period]).abs
-      volatility = (0...@period).sum { |j| (closes[idx - j] - closes[idx - j - 1]).abs }
+    def smoothing_constant(closes, idx, volatility)
+      direction = (closes[idx] - closes[idx - @period]).abs
       er = volatility.zero? ? 0.0 : direction / volatility
       ((er * (FAST_K - SLOW_K)) + SLOW_K)**2
     end

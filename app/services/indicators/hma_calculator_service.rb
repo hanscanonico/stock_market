@@ -47,7 +47,7 @@ module Indicators
         next if i < period - 1
 
         window = values[(i - period + 1)..i]
-        next if window.any?(&:nil?)
+        next if window.compact.size < period
 
         result[i] = WmaCalculatorService.compute_wma(window)
       end
