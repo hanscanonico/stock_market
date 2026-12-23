@@ -818,8 +818,8 @@ fr:
       loading: "Chargement du graphique…"
       load_failed: "Le graphique n'a pas pu être chargé. Rechargez la page pour réessayer."
     amount:
-      custom: "Personnalisé :"
-      enter_amount: "Saisir un montant"
+      custom: "Autre :"
+      enter_amount: "Votre montant"
     quick_select:
       ytd: "Depuis le 1er janv."
       all: "Tout"
