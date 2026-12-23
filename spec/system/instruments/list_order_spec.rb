@@ -175,6 +175,33 @@ RSpec.describe "Sorting the instrument list by daily change" do
       expect(page).to have_css("#category-pill-etf.category-pill-active:focus")
     end
 
+    it "keeps the search typed while the new list loads", :aggregate_failures do
+      visit "/instruments"
+      execute_script(<<~JS)
+        addEventListener("turbo:before-fetch-request", (event) => {
+          event.preventDefault()
+          window.answer = event.detail.resume
+        }, { once: true })
+      JS
+      find_link("Daily Change, largest rises first").send_keys(:enter)
+      fill_in "search", with: "fun"
+      execute_script("answer()")
+      expect(page).to have_css("th[aria-sort='descending']").and have_field("search", with: "fun", focused: true)
+
+      page.active_element.send_keys("d", :enter)
+      expect(page).to have_css(".search-results-header", text: "fund")
+    end
+
+    it "leaves the focus in the search field once the new list shows", :aggregate_failures do
+      visit "/instruments"
+      execute_script(<<~JS)
+        const field = () => document.getElementById("search")
+        addEventListener("turbo:frame-render", () => field().focus(), { capture: true, once: true })
+      JS
+      click_sort "Daily Change, largest rises first"
+      expect(page).to have_css("th[aria-sort='descending']").and have_field("search", focused: true)
+    end
+
     it "searches in alphabetical order once the order is taken off", :aggregate_failures do
       visit "/instruments?sort=rises"
       click_sort "Symbol, alphabetical order"
