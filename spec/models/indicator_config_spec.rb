@@ -134,6 +134,10 @@ RSpec.describe IndicatorConfig do
       expect(ichimoku.resolve_params).to eq({ tenkan: 9, kijun: 26, senkou_b: 52 })
     end
 
+    it "gives an emptied setting its declared default" do
+      expect(ichimoku.resolve_params({ "tenkan" => "", "kijun" => " " })).to include(tenkan: 9, kijun: 26)
+    end
+
     it "casts string-keyed values to the declared types" do
       expect(ichimoku.resolve_params({ "tenkan" => "7" })).to include(tenkan: 7)
       expect(IndicatorConfig::REGISTRY[:parabolic_sar].resolve_params({ "step" => "0.05" })).to include(step: 0.05)
