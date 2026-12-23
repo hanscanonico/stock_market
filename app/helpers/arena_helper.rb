@@ -22,6 +22,14 @@ module ArenaHelper
     value ? number_to_currency(value, precision: 0) : "—"
   end
 
+  # Rules that bought nothing in their first weeks end with the same amount whatever the start.
+  def arena_late_starts(late)
+    low, high = late.values_at(:low, :high).map { |value| arena_money(value) }
+    return t("arena.backtests.late_starts_alike", days: late[:days], amount: low) if low == high
+
+    t("arena.backtests.late_starts", days: late[:days], low: low, high: high)
+  end
+
   def arena_count(value) = number_with_delimiter(value, delimiter: t("articles.data.format.delimiter"))
 
   # A sentence that agrees with +count+ and writes it out as %{number}.

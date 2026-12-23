@@ -120,7 +120,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
 
     visit article_path(Article.find("golden-cross-death-cross").slug(:fr), locale: :fr)
 
-    click_link "Croix dorée : la stratégie à l'épreuve"
+    click_link "Croix dorée\u00a0: la stratégie à l'épreuve"
 
     expect(page).to have_current_path("/fr/alpha-arena/examples/golden-cross")
     expect(page).to have_text("$100,000 sont devenus $112,000")

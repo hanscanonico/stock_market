@@ -2,7 +2,7 @@ fr:
   arena:
     examples:
       nav: "Stratégies testées"
-      headline: "Face au marché, que valent les stratégies de trading connues ?"
+      headline: "Face au marché, que valent les stratégies de trading connues ?"
       lead: "Chaque stratégie est partie de %{stake}, a suivi ses règles jour après jour sur de vrais prix passés et a payé des frais de transaction."
       winners:
         zero: "Aucune des %{total} n'a fait mieux que simplement conserver."
@@ -10,8 +10,8 @@ fr:
         other: "%{count} sur %{total} ont fait mieux que simplement conserver."
       all_won: "Les %{total} ont fait mieux que simplement conserver."
       none_yet: "Les premiers résultats arrivent bientôt."
-      note: "Les stratégies sur actions et sur fonds sont comparées au S&P 500, détenu via le fonds SPY, et la stratégie crypto au Bitcoin. « Parts égales » répartit la mise sur tous les actifs que la stratégie pouvait acheter, de nouveau chaque année. Ces résultats sont renouvelés chaque semaine."
-      title: "%{name} : la stratégie à l'épreuve"
+      note: "Les stratégies sur actions et sur fonds sont comparées au S&P 500, détenu via le fonds SPY, et la stratégie crypto au Bitcoin. « Parts égales » répartit la mise sur tous les actifs que la stratégie pouvait acheter, de nouveau chaque année. Ces résultats sont renouvelés chaque semaine."
+      title: "%{name} : la stratégie à l'épreuve"
       back: "← Toutes les stratégies testées"
       all: "Toutes les stratégies testées"
       line: "%{stake} sont devenus %{value} du %{from} au %{to}. Conserver %{symbol} donnait %{benchmark}."
@@ -29,7 +29,7 @@ fr:
       single:
         heading: "Les mêmes règles sur un seul actif"
         name: "%{name} sur %{asset}"
-        lead: "La stratégie « %{strategy} », sur %{asset} uniquement. Le reste du temps, l'argent attend en liquidités."
+        lead: "La stratégie « %{strategy} », sur %{asset} uniquement. Le reste du temps, l'argent attend en liquidités."
         winner: "%{result}, mieux que conserver"
         tally: "%{total} tests portent sur un seul actif. Mieux que de le conserver\_: %{won}. Plus forte baisse moins profonde\_: %{calmer}."
         holding_tally:
@@ -37,7 +37,7 @@ fr:
           one: "À la dernière clôture, %{count} était en position."
           other: "À la dernière clôture, %{count} étaient en position."
         holding_now: "en\_position"
-        legend: "Ce que sont devenus %{stake}, mis à jour après chaque clôture. En vert et en gras : plus qu'en conservant l'actif. « En position » : la stratégie détenait l'actif à la dernière clôture. Les autres étaient en liquidités."
+        legend: "Ce que sont devenus %{stake}, mis à jour après chaque clôture. En vert et en gras : plus qu'en conservant l'actif. « En position » : la stratégie détenait l'actif à la dernière clôture. Les autres étaient en liquidités."
         asset: "Actif"
         holding: "Simple conservation"
         holding_drop: "Plus forte baisse en conservant"
@@ -51,11 +51,11 @@ fr:
         msft: { label: "Microsoft", in_text: "Microsoft" }
         nvda: { label: "Nvidia", in_text: "Nvidia" }
       offer:
-        heading: "D'autres règles feraient-elles mieux ?"
+        heading: "D'autres règles feraient-elles mieux ?"
         body: "Partez de cette stratégie, changez ses règles, sa liste ou ses dates, et lancez-la sur les mêmes prix."
         button: "Modifier ses règles"
       seo:
-        title: "Stratégies de trading face au marché : les tests"
-        description: "Croix dorée, RSI, MACD, moyenne à 200 jours : des stratégies connues testées sur jusqu'à dix ans de prix réels, frais compris, face à la simple conservation."
-        example_title: "%{name} : backtest de la stratégie, %{from}-%{to}"
-        single_title: "%{name} : backtest, %{from}-%{to}"
+        title: "Stratégies de trading face au marché : les tests"
+        description: "Croix dorée, RSI, MACD, moyenne à 200 jours : des stratégies connues testées sur jusqu'à dix ans de prix réels, frais compris, face à la simple conservation."
+        example_title: "%{name} : backtest de la stratégie, %{from}-%{to}"
+        single_title: "%{name} : backtest, %{from}-%{to}"
