@@ -6,7 +6,7 @@ class Article
   WORDS_PER_MINUTE = 230
   ERB_TAG = /<%.*?%>/m
 
-  attr_reader :id, :category, :slugs, :published_on, :updated_on, :instrument_symbols
+  attr_reader :id, :category, :slugs, :published_on, :updated_on, :instrument_symbols, :share_card
 
   class << self
     def all
@@ -49,7 +49,7 @@ class Article
     end
   end
 
-  def initialize(id:, category:, slugs:, published_on:, updated_on:, related: [], instruments: [])
+  def initialize(id:, category:, slugs:, published_on:, updated_on:, related: [], instruments: [], share_card: "site")
     @id = id
     @category = category
     @slugs = slugs.transform_keys(&:to_s).freeze
@@ -57,6 +57,7 @@ class Article
     @updated_on = updated_on
     @related_ids = related.freeze
     @instrument_symbols = instruments.freeze
+    @share_card = share_card
   end
 
   def slug(locale = I18n.locale)

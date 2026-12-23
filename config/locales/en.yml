@@ -47,7 +47,7 @@ en:
       description: "Start free, or get Pro for $9 a month: more Alpha Arena agents, an email when they trade, more strategy backtests, and unlimited alerts and screener scans."
     alpha_arena:
       title: "Can Any Strategy Beat the S&P 500? Alpha Arena"
-      agent_title: "%{name}: Trades and Results vs the S&P 500"
+      agent_title: "%{name}: Results vs the S&P 500"
       agent_result: "This round: %{return} since %{date}, against %{benchmark} for the S&P 500."
       agent_note: "Fake money, with every trade shown."
       backtest_title: "Backtest a Trading Strategy — No Code"

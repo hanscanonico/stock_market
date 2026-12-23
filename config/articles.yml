@@ -211,6 +211,7 @@ moving-averages-sma-vs-ema:
 
 backtest-trading-strategy:
   category: technical_analysis
+  share_card: arena
   slugs: { en: how-to-backtest-a-trading-strategy, fr: backtester-une-strategie-de-trading }
   published_on: 2026-12-22
   updated_on: 2026-12-22
@@ -339,6 +340,7 @@ stock-alerts-technical-indicators:
 
 ai-trading-agents:
   category: tools
+  share_card: arena
   slugs: { en: ai-trading-agents, fr: agents-ia-trading }
   published_on: 2026-11-04
   updated_on: 2026-12-23
