@@ -30,3 +30,17 @@
   <%= render "arena/rules/side", form: form, side: :buy %>
   <%= render "arena/rules/side", form: form, side: :sell %>
 </div>
+<div class="mb-5">
+  <h3 class="text-base font-semibold m-0"><%= t("arena.rulebook.form.limits") %></h3>
+  <p id="config_limits_hint" class="text-sm text-muted mt-1 mb-3"><%= t("arena.rulebook.form.limits_hint") %></p>
+  <div class="grid grid-2 gap-4">
+    <% Arena::Rulebook::LIMITS.each do |limit, range| %>
+      <div>
+        <%= label_tag "config_#{limit}", t("arena.rulebook.form.#{limit}"), class: "form-label" %>
+        <%= number_field_tag "config[#{limit}]", arena_plain_number(form.rulebook.public_send(limit)),
+                             id: "config_#{limit}", in: range, step: "any", class: "form-input",
+                             aria: { describedby: "config_limits_hint" } %>
+      </div>
+    <% end %>
+  </div>
+</div>

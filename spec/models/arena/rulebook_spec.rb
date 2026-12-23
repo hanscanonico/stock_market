@@ -29,6 +29,48 @@ RSpec.describe Arena::Rulebook do
     expect(errors_for("sell" => [recovered])).to eq(["Add at least one buy rule."])
   end
 
+  context "with a stop-loss and a profit target" do
+    let(:book) { described_class.build("buy" => [oversold], "stop_loss" => "10", "take_profit" => "25.5") }
+
+    it "keeps them as numbers, and leaves them out of a book without any" do
+      expect(book.to_config).to include("stop_loss" => 10.0, "take_profit" => 25.5)
+      expect(described_class.build("buy" => [oversold], "stop_loss" => "").to_config.keys).to eq(%w[rank_by buy sell])
+    end
+
+    it "is reached at a close that far from the price paid, on either side", :aggregate_failures do
+      { 89.99 => true, 90 => true, 90.01 => false, 125.49 => false, 125.5 => true }.each do |close, reached|
+        expect(book.limit_reached?(paid: 100.to_d, close: close.to_d)).to be(reached), "at #{close}"
+      end
+    end
+
+    it "refuses what no holding could reach, or what isn't a number" do
+      expect(errors_for("buy" => [oversold], "stop_loss" => "100", "take_profit" => "ten"))
+        .to eq(["The stop-loss must be a number between 1 and 90.",
+                "The profit target must be a number between 1 and 1,000."])
+    end
+
+    it "takes the ends of each range and nothing past them, a comma for the decimal mark, and no infinity" do
+      { "stop_loss" => %w[1 90 7,5], "take_profit" => %w[1 1000] }.each do |limit, values|
+        values.each { |value| expect(errors_for("buy" => [oversold], limit => value)).to be_empty, "#{limit} #{value}" }
+      end
+      { "stop_loss" => %w[0.99 90.01 -5 1e400 NaN], "take_profit" => %w[0.99 1000.5 -1e400] }.each do |limit, values|
+        values.each { |value| expect(errors_for("buy" => [oversold], limit => value).size).to eq(1), "#{limit} #{value}" }
+      end
+    end
+
+    it "lets a crossing buy without a sell rule, given a target to sell at" do
+      crossing = oversold.merge("comparator" => "crosses_below")
+
+      expect(errors_for("buy" => [crossing], "take_profit" => "10")).to be_empty
+      expect(errors_for("buy" => [crossing], "stop_loss" => "10")).to include(/a crossing lasts only one day/)
+    end
+
+    it "has no exit alert with only a target to sell at, as a limit depends on the price paid" do
+      expect(book.alerts.keys).to eq([:buy])
+      expect(described_class.build("buy" => [oversold], "stop_loss" => "10").alerts.keys).to eq(%i[buy sell])
+    end
+  end
+
   context "with chosen assets" do
     before { %w[MSFT NVDA].each { |symbol| create(:stock, symbol: symbol, asset_values_count: 2) } }
 

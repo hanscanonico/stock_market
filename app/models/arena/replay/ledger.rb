@@ -21,6 +21,12 @@ module Arena
         (@round.cash_balance || 0).to_d
       end
 
+      def resting_ids = @round.resting_asset_ids
+
+      def rest(asset_ids)
+        @round.resting_asset_ids = asset_ids
+      end
+
       def sell(position, price:, proceeds:, fee:, on:)
         position.assign_attributes(status: "closed", exit_price: price, exit_date: on)
         @open_positions.delete(position)

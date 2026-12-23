@@ -2,6 +2,7 @@ en:
   arena:
     alerts:
       heading: "Get an email when it happens"
+      limits: "No alert covers these limits: they depend on the price paid."
       body: "We check every close and email you early the next morning if the condition was met. An alert doesn't know what the strategy holds, so it can come more often than the strategy trades."
       free:
         one: "Your first alert is free."

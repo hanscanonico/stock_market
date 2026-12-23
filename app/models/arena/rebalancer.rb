@@ -26,7 +26,10 @@ module Arena
     private
 
     def follow_ranking(held)
-      ranked = ranked_assets(held)
+      quote_all(held.map(&:asset))
+      stopped, kept = held.partition { |position| limit_reached?(position) }
+      rest(stopped)
+      ranked = ranked_assets(kept)
       leaving = held.reject { |position| ranked.include?(position.asset) }
       wanted = ranked.first(top_n) - held.map(&:asset)
 
@@ -36,7 +39,21 @@ module Arena
     end
 
     def quote_all(assets)
-      @quotes = Quotes.new(market: @market, on: @on).for(assets.uniq(&:id))
+      @quotes ||= {}
+      missing = assets.uniq(&:id).reject { |asset| @quotes.key?(asset.id) }
+      @quotes.merge!(Quotes.new(market: @market, on: @on).for(missing)) if missing.any?
+    end
+
+    def limit_reached?(position)
+      quote = @quotes.fetch(position.asset_id)
+      quote.trusted? && !closed_today?(position.asset) &&
+        @agent.strategy.limit_reached?(paid: position.entry_price, close: quote.close)
+    end
+
+    # docs/adr/0025-exit-limits.md
+    def rest(stopped)
+      asset_ids = @ledger.resting_ids | stopped.map(&:asset_id)
+      @ledger.rest(@agent.strategy.resting_ids(asset_ids, universe, market: @market, on: @on))
     end
 
     # No fee: docs/adr/0016-cash-takeovers.md.
@@ -81,8 +98,9 @@ module Arena
     def ranked_assets(held)
       depth = top_n + Arena::Calendar.hysteresis_band(@agent.horizon)
       ranking = @agent.strategy.rank(universe, market: @market, on: @on, held_ids: held.map(&:asset_id),
-                                               opening: opening?).first(depth * 2)
-      quote_all(held.map(&:asset) + ranking)
+                                               opening: opening?)
+                      .reject { |asset| @ledger.resting_ids.include?(asset.id) }.first(depth * 2)
+      quote_all(ranking)
       ranking.reject { |asset| prices_stopped?(asset) }.first(depth)
     end
 

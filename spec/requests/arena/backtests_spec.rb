@@ -26,7 +26,8 @@ RSpec.describe "Arena::Backtests" do
     it "still renders for rules no form would send" do
       sign_in create(:user)
       rule = { indicator_kind: "rsi", period: "14", comparator: "is_below", threshold: "NaN" }
-      odd = [{ buy: { "0" => rule } }, { buy: rule }, { buy: [{ indicator_kind: "price", threshold: "1e400" }], sell: "rsi" }]
+      odd = [{ buy: { "0" => rule } }, { buy: rule }, { buy: [{ indicator_kind: "price", threshold: "1e400" }], sell: "rsi" },
+             { buy: { "0" => rule }, stop_loss: "1e400", take_profit: "ten" }]
 
       odd.each do |config|
         get new_arena_backtest_path(strategy_key: "custom_rules", config: config)
@@ -263,7 +264,8 @@ RSpec.describe "Arena::Backtests" do
 
     context "with the owner's own rules" do
       let(:config) do
-        Arena::StrategyRegistry.config_for("custom_rules", Arena::RuleTemplate.find("dip_in_uptrend").config)
+        rules = Arena::RuleTemplate.find("dip_in_uptrend").config
+        Arena::StrategyRegistry.config_for("custom_rules", rules.merge("stop_loss" => 7.5, "take_profit" => 20))
       end
       let(:backtest) do
         create(:arena_backtest, :succeeded, user: user, strategy_key: "custom_rules", horizon: "continuous", config: config,
@@ -285,6 +287,18 @@ RSpec.describe "Arena::Backtests" do
         get response.parsed_body.at_css("a[href^='#{new_arena_agent_path}?']")["href"]
 
         expect(submitted_config(response.parsed_body.at_css("form[action='#{arena_agents_path}']"))).to eq(config)
+      end
+
+      it "says that the alerts it offers leave the limits out", :aggregate_failures do
+        create(:stock, symbol: "S1")
+        rules = Arena::RuleTemplate.find("rsi_30_70").config.merge("symbols" => ["S1"])
+        { rules => be(false), rules.merge("stop_loss" => 10) => be(true) }.each do |fields, shown|
+          backtest.update!(config: Arena::StrategyRegistry.config_for("custom_rules", fields))
+          get arena_backtest_path(backtest)
+
+          expect(response.body).to include("Get an email when it happens")
+          expect(response.body.include?("No alert covers these limits")).to shown
+        end
       end
 
       it "sends every rule again to run it over newer prices" do
