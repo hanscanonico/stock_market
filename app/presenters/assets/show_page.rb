@@ -60,6 +60,17 @@ module Assets
       )
     end
 
+    def why_no_chart
+      return if asset_values.any?
+      return I18n.t("assets.show.no_chart.never_priced", name: asset.processed_name) unless ever_priced?
+      return I18n.t("assets.show.no_chart.reversed") if start_date && end_date && start_date > end_date
+
+      first, last = priced_between.map { |date| I18n.l(date, format: :session) }
+      I18n.t("assets.show.no_chart.other_period", symbol: asset.symbol, first: first, last: last)
+    end
+
+    def ever_priced? = priced_between.any?
+
     def comparison_stats
       return unless comparison_asset && converted_comparison_values.present?
 
@@ -193,6 +204,10 @@ module Assets
     def return_change(cell) = cell[asset.rate? ? :difference : :value].round(2)
 
     private
+
+    def priced_between
+      @priced_between ||= asset.asset_values.pick("MIN(date)", "MAX(date)").compact
+    end
 
     def chart_title
       title = I18n.t("instrument_prices.chart.#{asset.rate? ? 'rate_title' : 'title'}", symbol: asset.symbol)

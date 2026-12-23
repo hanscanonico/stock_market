@@ -1,2 +1,12 @@
-<% sma_content = render("indicators") if @show.comparison_asset.blank? %>
-<%= render "shared/chart", chart_url: chart_instrument_path(@show.asset.symbol, **@show.chart_params), chart_options: @show.chart_options, show_type_buttons: true, title: @show.chart_heading, extra_controls: sma_content, pane_symbol: @show.asset.symbol, pane_configs: @pane_configs %>
+<% if @show.why_no_chart %>
+  <p class="alert alert-info">
+    <%= @show.why_no_chart %>
+    <% if @show.ever_priced? %>
+      <%= link_to t("assets.show.no_chart.show_all"),
+                  instrument_path(@show.asset.symbol, params: request.query_parameters.except("start_date", "end_date")) %>
+    <% end %>
+  </p>
+<% else %>
+  <% sma_content = render("indicators") if @show.comparison_asset.blank? %>
+  <%= render "shared/chart", chart_url: chart_instrument_path(@show.asset.symbol, **@show.chart_params), chart_options: @show.chart_options, show_type_buttons: true, title: @show.chart_heading, extra_controls: sma_content, pane_symbol: @show.asset.symbol, pane_configs: @pane_configs %>
+<% end %>
