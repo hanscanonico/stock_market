@@ -29,8 +29,13 @@ RSpec.describe Articles::MissedBestDaysService do
     expect(rows.map { |row| row.final_value.round(2) }).to eq([1155.0, 1050.0, 1000.0])
   end
 
-  it "annualizes each scenario over the window" do
-    expect(call.rows.last.annualized).to be_within(0.01).of(0.0)
+  context "with a window of two years" do
+    let(:dates) { (as_of.years_ago(2)..as_of).select(&:on_weekday?) }
+
+    it "gives each scenario's growth per year" do
+      # Growths of 1.155, 1.05 and 1 over the two years.
+      expect(call(years: 2).rows.map { |row| row.annualized.round(2) }).to eq([7.47, 2.47, 0.0])
+    end
   end
 
   context "with a window longer than the history" do

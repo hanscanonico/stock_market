@@ -19,6 +19,7 @@ RSpec.describe Articles::DcaScenariosService do
     expect(row.investments).to eq(3)
     expect(row.invested).to eq(300)
     expect(row.value.to_f).to be_within(0.01).of(((100 / 10.0) + (100 / 20.0) + (100 / 30.0)) * 40)
+    expect(row.gain_percent.to_f).to be_within(0.01).of(144.44) # 733.33 for 300
   end
 
   it "skips start dates before the history begins" do
