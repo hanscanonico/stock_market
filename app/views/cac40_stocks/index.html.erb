@@ -5,37 +5,14 @@
 <div class="container mt-6">
   <h1 class="text-2xl font-bold"><%= t("cac40_stocks.title", year: @page.year) %></h1>
   <% if @page.session_date %>
-    <p class="text-muted text-sm mt-1"><%= t("cac40_stocks.session", date: l(@page.session_date, format: :session)) %></p>
+    <p class="text-muted text-sm mt-1"><%= t("group_returns.session", date: l(@page.session_date, format: :session)) %></p>
     <% if @page.compared.positive? %>
       <p class="mt-4">
-        <%= t("cac40_stocks.summary.#{@page.period}", year: @page.year, risen: group_risen(@page), median: article_percent(@page.median)) %>
+        <%= t("cac40_stocks.summary.#{@page.period}", year: @page.year, risen: t("cac40_stocks.risen", count: @page.risen, total: @page.compared), median: article_percent(@page.median)) %>
       </p>
     <% end %>
 
-    <div class="assets-table-container stock-list group-returns mt-4">
-      <table class="assets-table">
-        <thead>
-          <tr>
-            <th scope="col" class="asset-table-name"><%= t("assets.index.table.name") %></th>
-            <th scope="col" class="asset-table-price"><%= t("assets.index.table.price") %></th>
-            <% Cac40Stocks::IndexPage::PERIODS.each do |period| %>
-              <%= group_period_header(period, @page) %>
-            <% end %>
-          </tr>
-        </thead>
-        <tbody>
-          <% @page.rows.each do |row| %>
-            <tr class="asset-table-row">
-              <td class="asset-table-name"><%= link_to row.name, instrument_path(row.symbol), class: "row-link" %></td>
-              <td class="asset-table-price"><%= article_money(row.price, row.currency, precision: 2) %></td>
-              <% row.returns.each do |period, change| %>
-                <td class="asset-table-change"><%= group_return(change, period) %></td>
-              <% end %>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
-    </div>
+    <%= render "group_returns/table", page: @page %>
 
     <p class="text-muted text-sm mt-6"><%= t("cac40_stocks.method") %></p>
     <p class="text-muted text-sm mt-2">

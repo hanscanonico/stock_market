@@ -1,0 +1,24 @@
+en:
+  largest_etfs:
+    nav: "Largest ETFs"
+    seo:
+      title: "Best-Performing ETFs in %{year}: the 100 Largest"
+      description: "The 100 largest US ETFs ranked by return since the start of %{year} and over 1, 5 and 10 years, dividends included, and how many beat the S&P 500."
+    llms_txt:
+      title: "Returns of the 100 largest US ETFs"
+      description: "The 100 largest US ETFs, their return since the start of the year and over 1, 5 and 10 years, dividends included, and how many beat the S&P 500."
+    title: "The 100 largest US ETFs in %{year}, and over 1, 5 and 10 years"
+    ahead:
+      one: "%{count} of %{total} funds has beaten the S&P 500"
+      other: "%{count} of %{total} funds have beaten the S&P 500"
+    summary:
+      year_to_date: "Since the start of %{year}, %{ahead}, whose return is %{benchmark}. Median return of the funds: %{median}."
+      year: "Over the past year, %{ahead}, whose return is %{benchmark}. Median return of the funds: %{median}."
+      five_years: "Over the past five years, %{ahead}, whose return is %{benchmark}. Median return of the funds: %{median}."
+      ten_years: "Over the past ten years, %{ahead}, whose return is %{benchmark}. Median return of the funds: %{median}."
+    method: "Dividends included, for the funds and for the index: each return assumes that dividends were reinvested, before taxes. A fund's own fees are already in its price. The 5- and 10-year figures are totals, not yearly rates, and all are in US dollars. A dash means that we lack a price for the start of the period, usually because the fund is younger."
+    reading: "These are the largest funds today. A fund that does well grows, so the list leaves out many that did badly, and the past looks better here than it was. It also mixes stock, bond, gold, bitcoin and cash funds, whose risks differ widely. TQQQ aims for three times the Nasdaq-100's move each day, up or down."
+    members: "The 100 largest by assets, as listed by StockAnalysis on %{date}."
+    missing:
+      one: "%{count} fund is missing from the table, for lack of a recent price."
+      other: "%{count} funds are missing from the table, for lack of recent prices."
