@@ -2,7 +2,7 @@ fr:
   arena:
     results:
       headline: "Qui a gagné chaque manche de l'Arena"
-      lead: "Toutes les manches terminées, de la plus récente à la plus ancienne : le vainqueur, ce qu'a fait le S&P 500 sur les mêmes jours et combien d'agents l'ont battu."
+      lead: "Le vainqueur de chaque manche terminée, ce qu'a fait le S&P 500 sur les mêmes jours et combien d'agents l'ont battu."
       eyebrow: "Résultats d'Alpha Arena, %{horizon}"
       back: "← Toutes les manches terminées"
       day: "%-d %B"
@@ -19,6 +19,7 @@ fr:
       last: "Dernière manche terminée (%{horizon}), %{period} : %{result}"
       see: "Voir le classement"
       all: "Toutes les manches terminées"
+      rounds: "Toutes les manches, de la plus récente à la plus ancienne"
       empty: "Aucune manche de cette durée n'est encore terminée."
       first_end: "Aucune manche de cette durée n'est encore terminée. La première finit le %{date}."
       chart:

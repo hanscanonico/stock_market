@@ -1,0 +1,13 @@
+en:
+  arena:
+    record:
+      title: "How often each strategy beat the S&P 500"
+      total: "Since %{date}, the %{strategies} strategies have played %{finished} rounds of this length between them and beaten the S&P 500 in %{beaten}."
+      ahead:
+        zero: "No strategy beat it in more than half of its rounds."
+        one: "Only one strategy beat it in more than half of its rounds."
+        other: "%{count} strategies beat it in more than half of their rounds."
+      random: "The one that picks at random beat it in %{beaten} of %{finished}."
+      note: "The average gap is a strategy's return after trading costs minus the S&P 500's over the same days, held through SPY with dividends. A round joined late is compared from the day the strategy joined. A strategy is listed from %{count} finished rounds. Those that arrived later are measured over other weeks, and a few months of rounds can't tell skill from luck."
+      answer: "So far, the strategies have beaten it in %{beaten} of the %{finished} one-week rounds they have played between them."
+      see: "Each strategy's record"

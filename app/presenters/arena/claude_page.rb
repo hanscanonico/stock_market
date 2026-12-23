@@ -8,14 +8,6 @@ module Arena
     NEWEST = ->(scope, **) { [nil, scope.limit(1).to_a] }
     FAVOURITES = 10
 
-    # +agents+ are the ones still playing; the rounds of a retired one stay in the record.
-    Tally = Data.define(:strategy_key, :agents, :rounds) do
-      def name = StrategyRegistry.label_for(strategy_key)
-      def finished = rounds.size
-      def beaten = rounds.count { |round| round.edge_pct.positive? }
-      def average_edge = (rounds.sum(&:edge_pct) / finished if rounds.any?)
-    end
-
     def self.build = new
 
     def tallies
@@ -33,9 +25,7 @@ module Arena
 
     def finished? = claude.finished.positive?
 
-    def since
-      claude_rounds.map(&:started_on).min
-    end
+    delegate :since, to: :claude
 
     def verdict
       %w[level ahead behind][(claude.beaten * 2) <=> claude.finished]

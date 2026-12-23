@@ -24,6 +24,10 @@ module Arena
       @rounds ||= FinishedRound.recent(selected_horizon, limit: RECENT_ROUNDS)
     end
 
+    def record
+      @record ||= StrategyRecord.build(selected_horizon)
+    end
+
     def first_end
       FinishedRound.running(selected_horizon).where(ends_on: Date.current..).minimum(:ends_on)
     end
