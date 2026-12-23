@@ -235,9 +235,9 @@ RSpec.describe Sitemaps::DocumentService do
       end
 
       it "dates the stop-loss tests by their newest price" do
-        allow(Arena::StopLossResult).to receive(:examples).and_return([Arena::Example.find("golden_cross", "SPY")])
-        [nil, *Arena::StopLossResult::LEVELS].each do |stop_loss|
-          create(:arena_stop_loss_result, stop_loss: stop_loss, data_through: Date.new(2026, 10, 30))
+        allow(Arena::ExitLimitResult).to receive(:examples).and_return([Arena::Example.find("golden_cross", "SPY")])
+        [nil, *Arena::ExitLimitResult::LEVELS[:stop_loss]].each do |stop_loss|
+          create(:arena_exit_limit_result, stop_loss: stop_loss, data_through: Date.new(2026, 10, 30))
         end
 
         expect(lastmod("#{site}/fr/alpha-arena/stop-loss")).to eq("2026-10-30")

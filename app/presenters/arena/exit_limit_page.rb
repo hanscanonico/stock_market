@@ -1,12 +1,13 @@
 # frozen_string_literal: true
 
 module Arena
-  # Every stored test with a stop-loss, or a trailing stop, next to the same test without one.
-  class StopLossPage
-    SHOWN = 10 # the level the headline and the grid are about, in percent
+  # Every stored test with one kind of limit, next to the same test without it.
+  class ExitLimitPage
+    # The level that the headline and the grid are about, in percent.
+    SHOWN = { stop_loss: 10, trailing_stop: 10, take_profit: 20 }.freeze
 
-    Pair = Data.define(:stopped, :plain) do
-      def change = stopped.became - plain.became
+    Pair = Data.define(:limited, :plain) do
+      def change = limited.became - plain.became
       def changed? = !change.zero?
       def change_pct = change * 100.0 / plain.became
       def example = Example.find(plain.example_key, plain.example_symbol)
@@ -15,7 +16,7 @@ module Arena
 
       private
 
-      def drop_change = stopped.max_drawdown_pct.round(1) - plain.max_drawdown_pct.round(1)
+      def drop_change = limited.max_drawdown_pct.round(1) - plain.max_drawdown_pct.round(1)
     end
 
     Level = Data.define(:percent, :pairs) do
@@ -34,9 +35,9 @@ module Arena
     end
 
     # Nil until enough tests are stored.
-    def self.build(kind = :stop_loss)
-      tests = StopLossResult.recent.complete_tests(kind)
-      new(kind: kind, tests: tests) if StopLossResult.enough?(tests)
+    def self.build(kind)
+      tests = ExitLimitResult.recent.complete_tests(kind)
+      new(kind: kind, tests: tests) if ExitLimitResult.enough?(tests)
     end
 
     attr_reader :kind
@@ -52,19 +53,19 @@ module Arena
     end
 
     def levels
-      @levels ||= StopLossResult::LEVELS.map do |level|
+      @levels ||= ExitLimitResult::LEVELS.fetch(kind).map do |level|
         Level.new(percent: level, pairs: @tests.keys.map { |key, symbol| pair(key, symbol, level) })
       end
     end
 
-    def shown = levels.find { |level| level.percent == SHOWN }
+    def shown = levels.find { |level| level.percent == SHOWN.fetch(kind) }
 
     def symbols = Example::ASSETS.select { |symbol| @tests.keys.any? { |_, tested| tested == symbol } }
     def templates = RuleTemplate.all.select { |template| @tests.keys.any? { |key, _| key == template.key } }
 
-    def pair(key, symbol, level = SHOWN)
+    def pair(key, symbol, level = SHOWN.fetch(kind))
       results = @tests[[key, symbol]]
-      results && Pair.new(stopped: results.fetch([kind, level]), plain: results.fetch(nil))
+      results && Pair.new(limited: results.fetch([kind, level]), plain: results.fetch(nil))
     end
 
     def starts_on = @tests.values.map { |results| results.fetch(nil).starts_on }.min
@@ -74,7 +75,9 @@ module Arena
       ["same", "close", "wait", *(%w[trailing start] if trailing), "limits"]
     end
 
-    # The best-known strategy that a stop-loss can change, already filled in.
-    def form_params = { template: "golden_cross", config: { stop_loss: SHOWN } }
+    # A strategy already filled in. A profit target needs one with a sell rule, or it would replace the exit.
+    def form_params
+      { template: kind == :take_profit ? "breakout" : "golden_cross", config: { kind => SHOWN.fetch(kind) } }
+    end
   end
 end

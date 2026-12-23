@@ -1,0 +1,30 @@
+en:
+  arena:
+    take_profit:
+      headline: "Should you take profits early?"
+      verdict: "In %{total} backtests, selling at a %{level}% gain left more money in %{more}, changed nothing in %{same} and left less in %{less}."
+      scope: "%{strategies} well-known strategies on %{assets} assets, with and without a profit target, from %{from} to %{to}."
+      levels: "Three profit targets compared"
+      costliest_html: "The costliest case was %{test}: %{limited} at the end, against %{plain} without the target."
+      most_helpful_html: "The best was %{test}: %{limited}, against %{plain} without it."
+      grid:
+        heading: "What a %{level}% profit target did to each test"
+        legend: "What %{stake} became with a %{level}% profit target, then the result without it when that differs. Green means more money than without it, red means less."
+      why:
+        heading: "Why selling a winner early often costs money"
+        rises: "A few long rises make most of the money. A profit target ends all of them at about the same gain, while the losses stay as large as before."
+        out: "After a sale at the target, these tests wait for a new buy signal and miss the rest of the rise. With a 20% target, golden cross bought bitcoin at about $865 in December 2016 and sold it twelve days later at about $1,044. Without a target, it held until March 2018 and sold at about $6,891."
+        often: "It hardly makes a strategy win more often. In December 2026, 43.6% of the trades in 144 tests closed at a gain with a 20% target, against 43.1% without one."
+        calmer: "What a target can do is make the ride calmer, because the money is in cash more often. At %{level}%, the worst drop was smaller in %{fell_less} of the %{total} tests."
+      method:
+        same: "Both versions of a test start with %{stake}, trade the same asset over the same prices and pay the same fees per trade. The strategy keeps its own exit: only the profit target differs."
+        close: "The target is checked at each day's close, against the price paid, and sells at that close. After a sudden rise, the gain can be larger than the target."
+        wait: "After a sale at the target, the strategy waits until one of its buy rules has stopped being true before it buys again. Without that wait, a strategy that follows a trend would buy back the next day."
+      offer:
+        heading: "Would a profit target help your strategy?"
+        body: "Choose your rules, your assets and your profit target, then compare the results on real past prices."
+        button: "Test a profit target"
+      seo_title: "Take Profit or Let Winners Run? %{total} Backtests"
+      llms_txt:
+        title: "Should you take profits early?"
+        description: "Well-known trading strategies tested over ten years with and without a profit target of 10, 20 and 50%: how often selling at a gain left more money, and what it did to the worst drop."

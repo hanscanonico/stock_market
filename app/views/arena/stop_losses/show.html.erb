@@ -18,43 +18,9 @@
   </header>
 
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.stop_loss.levels.heading") %></h2>
-  <%= render "levels", page: @page, heading: t("arena.stop_loss.levels.heading") %>
+  <%= render "arena/exit_limits/levels", page: @page, heading: t("arena.stop_loss.levels.heading") %>
 
-  <h2 class="text-lg font-semibold mb-3"><%= t("arena.stop_loss.grid.heading", stop: shown.percent) %></h2>
-  <p class="text-sm text-muted mb-3"><%= t("arena.stop_loss.grid.legend", stake: arena_money(Arena::Backtest::STAKE), stop: shown.percent) %></p>
-  <div class="assets-table-container mb-6" role="region" tabindex="0" aria-label="<%= t("arena.stop_loss.grid.heading", stop: shown.percent) %>">
-    <table class="assets-table arena-singles">
-      <thead>
-        <tr>
-          <th scope="col"><%= t("arena.examples.single.asset") %></th>
-          <% @page.templates.each do |template| %>
-            <th scope="col" class="text-right"><%= link_to template.name, arena_example_path(template.slug) %></th>
-          <% end %>
-        </tr>
-      </thead>
-      <tbody>
-        <% @page.symbols.each do |symbol| %>
-          <tr>
-            <th scope="row"><%= arena_asset_label(symbol) %></th>
-            <% @page.templates.each do |template| %>
-              <% pair = @page.pair(template.key, symbol) %>
-              <td class="font-mono text-right">
-                <% if pair&.changed? %>
-                  <span class="<%= arena_return_class(pair.change) %>"><%= arena_money(pair.stopped.became) %></span>
-                  <span class="block text-xs text-muted"><%= t("arena.stop_loss.grid.without", amount: arena_money(pair.plain.became)) %></span>
-                <% elsif pair %>
-                  <%= arena_money(pair.stopped.became) %>
-                  <span class="block text-xs text-muted"><%= t("arena.stop_loss.grid.same") %></span>
-                <% else %>
-                  —
-                <% end %>
-              </td>
-            <% end %>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
-  </div>
+  <%= render "arena/exit_limits/grid", page: @page %>
 
   <%= render "arena/studies/file", study: "stop-loss", page: @page, url: arena_stop_loss_url %>
 

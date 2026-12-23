@@ -10,7 +10,8 @@ module Arena
         "trading-costs" => TradingCostsPage.build(singles),
         "market-falls" => MarketFallsPage.build(singles),
         "last-years-best" => LastYearsBestPage.build(singles),
-        "stop-loss" => StopLossPage.build,
+        "stop-loss" => ExitLimitPage.build(:stop_loss),
+        "take-profit" => ExitLimitPage.build(:take_profit),
         "indicator-settings" => IndicatorSettingsPage.build }.compact
     end
   end

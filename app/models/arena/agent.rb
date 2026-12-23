@@ -32,7 +32,7 @@ module Arena
 
     before_validation :assign_slug, on: :create, if: -> { slug.blank? && name.present? }
 
-    RESERVED_SLUGS = %w[agents assets backtests claude examples stop-loss indicator-settings
+    RESERVED_SLUGS = %w[agents assets backtests claude examples stop-loss take-profit indicator-settings
                         win-rate strategies market-falls last-years-best best-strategy signals trading-costs
                         follows feed results new edit].freeze
 

@@ -2,11 +2,11 @@
 
 require "rails_helper"
 
-RSpec.describe Arena::StopLossStudyService do
+RSpec.describe Arena::ExitLimitStudyService do
   let(:example) { Arena::Example.find("200_day_average", "SPY") }
   let(:days) { (Date.new(2024, 1, 1)..Date.new(2025, 4, 30)).select(&:on_weekday?) }
 
-  def results = Arena::StopLossResult.where(example.key).index_by(&:limit)
+  def results = Arena::ExitLimitResult.where(example.key).index_by(&:limit)
 
   # Rises, then falls 12% in a day, still above its 200-day average, and recovers.
   before do
@@ -22,7 +22,7 @@ RSpec.describe Arena::StopLossStudyService do
   it "stores the test without a limit and with each one, over the example's own days", :aggregate_failures do
     described_class.call(example: example)
 
-    expect(results.keys).to contain_exactly(nil, *Arena::StopLossResult::LIMITS)
+    expect(results.keys).to contain_exactly(nil, *Arena::ExitLimitResult::LIMITS)
     expect(results.values).to all(have_attributes(starts_on: Date.new(2025, 1, 6), data_through: Date.new(2025, 4, 30)))
     expect(results[[:stop_loss, 20]].final_value).to eq(results[nil].final_value)
     expect(results[[:stop_loss, 5]].final_value).to be < results[nil].final_value
@@ -38,22 +38,22 @@ RSpec.describe Arena::StopLossStudyService do
 
     described_class.call(example: example)
 
-    expect(sells).to eq([["is_below"]] * 7)
+    expect(sells).to eq([["is_below"]] * 10)
     expect(results[[:trailing_stop, 20]].final_value).to eq(results[nil].final_value)
     expect(results[[:trailing_stop, 10]].final_value).to be < results[nil].final_value
   end
 
   it "replaces its own last results and no others" do
-    other = create(:arena_stop_loss_result, example_symbol: "QQQ")
+    other = create(:arena_exit_limit_result, example_symbol: "QQQ")
     2.times { described_class.call(example: example) }
 
-    expect(Arena::StopLossResult.where(example.key).count).to eq(7)
-    expect(Arena::StopLossResult.exists?(other.id)).to be(true)
+    expect(Arena::ExitLimitResult.where(example.key).count).to eq(10)
+    expect(Arena::ExitLimitResult.exists?(other.id)).to be(true)
   end
 
   it "waits for the example to have a result" do
     Arena::Backtest.delete_all
 
-    expect { described_class.call(example: example) }.not_to change(Arena::StopLossResult, :count)
+    expect { described_class.call(example: example) }.not_to change(Arena::ExitLimitResult, :count)
   end
 end

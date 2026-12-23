@@ -1,14 +1,11 @@
 <%# locals: (page:) %>
-<% shown = page.shown %>
 <h2 id="trailing-stop" class="text-lg font-semibold mb-3"><%= t("arena.stop_loss.trailing.heading") %></h2>
 <div class="arena-notes mb-3">
   <p><%= t("arena.stop_loss.trailing.what") %></p>
   <p>
-    <%= t("arena.stop_loss.trailing.verdict", stop: shown.percent, total: shown.total, more: shown.more, same: shown.same, less: shown.less, fell_less: shown.fell_less) %>
-    <% %i[costliest most_helpful].each do |extreme| %>
-      <%= arena_stop_extreme(extreme, shown.public_send(extreme)) %>
-    <% end %>
+    <%= arena_limit_verdict("arena.stop_loss.trailing.verdict", page.shown) %>
+    <%= arena_limit_extremes("arena.stop_loss.trailing", page.shown) %>
   </p>
   <p><%= t("arena.stop_loss.trailing.why") %></p>
 </div>
-<%= render "levels", page: page, heading: t("arena.stop_loss.trailing.compared") %>
+<%= render "arena/exit_limits/levels", page: page, heading: t("arena.stop_loss.trailing.compared") %>

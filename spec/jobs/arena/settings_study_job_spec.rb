@@ -36,7 +36,7 @@ RSpec.describe Arena::SettingsStudyJob do
 
   it "shares the limit of one replay at a time, after the stop-loss tests" do
     job = described_class.new("200_day_average", "SPY")
-    stop_loss = Arena::StopLossStudyJob.new("200_day_average", "SPY")
+    stop_loss = Arena::ExitLimitStudyJob.new("200_day_average", "SPY")
 
     expect(job.concurrency_key).to eq(stop_loss.concurrency_key)
     expect(job.priority).to be > stop_loss.priority # the lowest goes first

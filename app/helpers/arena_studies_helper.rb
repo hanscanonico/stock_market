@@ -11,9 +11,22 @@ module ArenaStudiesHelper
     public_send("arena_#{study.underscore}_answer", page)
   end
 
-  def arena_stop_loss_answer(page)
-    shown = page.shown
-    t("arena.stop_loss.verdict", stop: shown.percent, total: shown.total, more: shown.more, same: shown.same,
-                                 less: shown.less)
+  def arena_stop_loss_answer(page) = arena_limit_verdict("arena.stop_loss.verdict", page.shown)
+  def arena_take_profit_answer(page) = arena_limit_verdict("arena.take_profit.verdict", page.shown)
+
+  def arena_limit_verdict(key, shown)
+    t(key, level: shown.percent, total: shown.total, more: shown.more, same: shown.same, less: shown.less,
+           fell_less: shown.fell_less)
+  end
+
+  # The tests a limit changed the most, one way and the other, for those it did change.
+  def arena_limit_extremes(scope, shown)
+    sentences = %i[costliest most_helpful].filter_map do |extreme|
+      pair = shown.public_send(extreme)
+      pair && t("#{scope}.#{extreme}_html",
+                test: link_to(pair.example.name, arena_example_path(**pair.example.path_params)),
+                limited: arena_money(pair.limited.became), plain: arena_money(pair.plain.became))
+    end
+    safe_join(sentences, " ")
   end
 end

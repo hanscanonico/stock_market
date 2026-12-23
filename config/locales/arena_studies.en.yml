@@ -23,6 +23,12 @@ en:
         variables:
           - "Final amount, in US dollars"
           - "Worst drop from a high, in percent"
+      take-profit:
+        name: "Trading strategies backtested with and without a profit target"
+        description: "What %{stake} became over ten years in well-known trading strategies, each on one asset at a time (%{symbols}): without a profit target, and with one of 10, 20 and 50%. Trading fees are included. Renewed every week."
+        variables:
+          - "Final amount, in US dollars"
+          - "Worst drop from a high, in percent"
       indicator-settings:
         name: "Trading strategies backtested with other indicator settings"
         description: "What %{stake} became over ten years in well-known trading strategies, each on one asset at a time (%{symbols}): with the usual period or level of each indicator, and with that number moved by 10 and 20%. Trading fees are included. Renewed every week."

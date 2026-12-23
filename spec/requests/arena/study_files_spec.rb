@@ -14,8 +14,8 @@ RSpec.describe "The files of the Arena's studies" do
   end
 
   it "gives each test with and without a stop, strategies in the pages' order", :aggregate_failures do
-    create(:arena_stop_loss_result, :with_limits, example_key: "breakout", final_value: 117_450.25)
-    create(:arena_stop_loss_result, :with_limits, example_key: "golden_cross")
+    create(:arena_exit_limit_result, :with_limits, example_key: "breakout", final_value: 117_450.25)
+    create(:arena_exit_limit_result, :with_limits, example_key: "golden_cross")
 
     expect(lines("stop-loss").size).to eq(14)
     expect(lines("stop-loss").pluck("strategy").uniq).to eq(["Golden cross", "Breakout"])
@@ -86,9 +86,9 @@ RSpec.describe "The files of the Arena's studies" do
 
   it "is linked and described on each study's page, in both languages", :aggregate_failures do
     create(:arena_setting_result, :with_moves)
-    create(:arena_stop_loss_result, :with_limits)
+    create(:arena_exit_limit_result, :with_limits)
     allow(Arena::SettingResult).to receive(:examples).and_return([Arena::Example.find("200_day_average", "SPY")])
-    allow(Arena::StopLossResult).to receive(:examples).and_return([Arena::Example.find("golden_cross", "SPY")])
+    allow(Arena::ExitLimitResult).to receive(:examples).and_return([Arena::Example.find("golden_cross", "SPY")])
 
     %w[stop-loss indicator-settings].product(["", "/fr"]).each do |study, locale|
       get "#{locale}/alpha-arena/#{study}"
