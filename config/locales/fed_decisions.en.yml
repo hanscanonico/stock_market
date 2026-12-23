@@ -1,0 +1,49 @@
+en:
+  fed_decisions:
+    nav: "Fed decision days"
+    seo:
+      title: "S&P 500 on Fed Decision Days: Every Meeting Since 2015"
+      description: "What the S&P 500 and the 10-year Treasury yield did on the day of each Fed rate decision since 2015, and the index five sessions later: hikes, holds and cuts."
+    llms_txt:
+      title: "S&P 500 on Fed decision days"
+      description: "Every Fed rate decision since 2015 with the new range, the change of the S&P 500 and of the 10-year yield that day, the index over the next five sessions, and averages for hikes, holds and cuts."
+    title: "How the S&P 500 moved on each Fed decision"
+    intro: "The Federal Reserve decides on its policy rate about eight times a year. For each decision since 2015, this page shows what the S&P 500 and the 10-year Treasury yield did that day, and how the index moved over the next five sessions."
+    record: "The S&P 500 rose on %{rises} of the %{total} decision days since %{year}, against %{any_rises} of all sessions. Its average change was %{average}, against %{any_average}."
+    next: "The next decision is due on %{date}."
+    columns:
+      decision: "Decision"
+      day: "S&P 500"
+      day_note: "that day"
+      after: "S&P 500"
+      after_note: "+5 sessions"
+      yield: "10-year"
+      yield_note: "yield, pts"
+    groups:
+      title: "Hikes, holds and cuts compared"
+      note: "Average change, and how often the index rose. Closes up to %{date}."
+      raised: "Rate raised"
+      held: "Rate unchanged"
+      cut: "Rate cut"
+      any: "Any session"
+      times:
+        one: "1 session"
+        other: "%{number} sessions"
+      up: "%{share} up"
+    meetings: "Every decision, newest first"
+    decided:
+      raised: "Raised to %{lower}–\u2060%{upper}%"
+      held: "Kept at %{lower}–\u2060%{upper}%"
+      cut: "Cut to %{lower}–\u2060%{upper}%"
+    unknown: "Decision not added yet"
+    reading:
+      title: "How to read these figures"
+      session: "Scheduled decisions come out at 2 p.m. in New York, two hours before the close. The change of the day runs from one close to the next, so it also counts what happened before the announcement."
+      expected: "What moves prices is the gap between the decision and what investors expected, along with what the Fed says about the months ahead. A hike that everyone saw coming can go with a rise in stocks, and a cut with a fall."
+      few: "Cuts are rare, so a single day can weigh heavily on their average: on March 16, 2020, the index lost 12% as the pandemic spread. These figures describe the past, and don't say how the next decision will be received."
+      march: "The two cuts of March 2020 were decided outside the calendar. The one announced on Sunday, March 15 is counted on Monday's session."
+      method: "Dividends are not counted. The yield moves in percentage points: from 4.00% to 4.10% is +0.10. The decisions and their dates come from the Federal Reserve's own calendar."
+    calendar:
+      title: "The next decisions"
+      note: "These are the dates on the Fed's calendar. Each one is confirmed at the meeting before. The Fed lists October 26 and 27, 2027 as a meeting on its strategy, so it isn't counted here."
+    more: "More on rates and the market"

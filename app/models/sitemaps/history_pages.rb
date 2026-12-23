@@ -27,6 +27,7 @@ module Sitemaps
         "/presidential-cycle" => [PresidentialCycles::IndexPage, "daily"],
         "/stocks-by-president" => [Presidents::IndexPage, "daily"],
         "/cac-40-elections" => [Elections::IndexPage, "daily"],
+        "/fed-decision-days" => [FedDecisions::IndexPage, "daily"],
         "/when-stocks-fall" => [StockFalls::IndexPage, "monthly"] }
     end
   end

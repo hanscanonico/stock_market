@@ -110,6 +110,7 @@ Rails.application.routes.draw do
     resources :presidential_cycles, path: "presidential-cycle", only: :index
     resources :presidents, path: "stocks-by-president", only: :index
     resources :elections, path: "cac-40-elections", only: :index
+    resources :fed_decisions, path: "fed-decision-days", only: :index
     resources :stock_falls, path: "when-stocks-fall", only: :index
     resources :performers, path: "best-performing-stocks", only: %i[index show], param: :year,
                            constraints: { year: /\d{4}/ } do
