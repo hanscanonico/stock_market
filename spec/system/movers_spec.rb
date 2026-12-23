@@ -80,6 +80,15 @@ RSpec.describe "Market movers" do
     end
   end
 
+  it "counts every stock, and says so once a list stops at the first ten", :aggregate_failures do
+    11.times { |i| stock_moving("UP#{i}", "Riser #{i}", from: 100.0, to: 101.0 + i) }
+    10.times { |i| stock_moving("DN#{i}", "Faller #{i}", from: 100.0, to: 99.0 - i) }
+    visit movers_path
+
+    within("#gainers") { expect(page).to have_text("11 stocks rose. Showing the first 10.").and have_css("tbody tr", count: 10) }
+    within("#losers") { expect(page).to have_text("10 stocks fell.").and have_no_text("Showing").and have_css("tbody tr", count: 10) }
+  end
+
   it "says which lists are empty" do
     stock_moving("AAPL", "Apple Inc.", from: 100.0, to: 110.0, year_ago: 200.0)
     visit movers_path
