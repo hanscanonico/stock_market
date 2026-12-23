@@ -180,7 +180,7 @@ RSpec.describe SymbolsNames do
 
     it "defines EtfNames::NAMES" do
       expect(SymbolsNames::EtfNames::NAMES).to be_a(Hash)
-      expect(SymbolsNames::EtfNames::NAMES["SPY"]).to eq({ name: "SPDR S&P 500 ETF Trust", currency: "USD" })
+      expect(SymbolsNames::EtfNames::NAMES["SPY"]).to eq({ name: "State Street SPDR S&P 500 ETF Trust", currency: "USD" })
     end
   end
 
