@@ -173,6 +173,33 @@ RSpec.describe Arena::DailyJob do
       expect(Arena::ClaudeDecisionService).not_to have_received(:call)
     end
 
+    context "with coins priced on Saturday and shares closed since Friday" do
+      let(:day1) { Date.new(2026, 12, 18) }
+      let(:saturday) { day1 + 1 }
+      let(:claude) { create(:arena_agent, strategy_key: "claude_opus", horizon: "year") }
+
+      before do
+        coin = create(:crypto, symbol: "BTC-USD")
+        [day1, saturday].each { |date| create(:stock_value, asset: coin, date: date) }
+      end
+
+      it "leaves a Claude agent with its book" do
+        create(:arena_round, agent: claude, started_on: day1 - 1, ends_on: day1.end_of_year)
+
+        described_class.perform_now
+
+        expect(Arena::ClaudeDecisionService).not_to have_received(:call)
+      end
+
+      it "still asks one whose round opens" do
+        claude
+
+        described_class.perform_now
+
+        expect(Arena::ClaudeDecisionService).to have_received(:call).with(agent: claude, as_of: saturday)
+      end
+    end
+
     it "requests a decision for a Claude agent due to rebalance" do
       claude = create(:arena_agent, strategy_key: "claude_opus", horizon: "year")
       create(:arena_round, agent: claude, started_on: day1 - 1, ends_on: (day1 - 1).end_of_year)

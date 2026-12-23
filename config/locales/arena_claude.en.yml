@@ -58,8 +58,8 @@ en:
         title: "How the test works"
         points:
           - "Each round starts with $100,000 of fake money and lasts from one week to one year. The models trade stocks, ETFs, indexes, crypto and commodities."
-          - "Before each day's trades, a model gets a shortlist: the top picks of six rule-based agents and what it already holds. It sees recent returns, RSI, volatility and the distance to the 50-day average. It gets no news and no internet access."
-          - "It ranks the list and gives a reason for each pick. The first five are bought in equal parts, and a holding is sold once it falls far enough down the ranking."
+          - "On each trading day, and when a round opens, a model gets a shortlist: the top picks of six rule-based agents and what it already holds. It sees recent returns, RSI, volatility and the distance to the 50-day average. It gets no news and no internet access."
+          - "It ranks the list and gives a reason for each pick. The first five are bought in equal parts, and a holding is sold once it falls far enough down the ranking. An asset isn't bought or sold on a day its market is closed, except on a round's first day."
           - "All the models get the same instructions, so the contest compares the models and not the prompts."
         costs: "Every trade fills %{min} to %{max} basis points away from the closing price. Crypto and commodity trades also pay a commission."
         guide: "How AI trading agents work, and what a fair test needs"

@@ -6,6 +6,7 @@ module Arena
   class Rebalancer
     Skip = Struct.new(:asset, :side, :reason, :point, keyword_init: true)
     StaleExit = Struct.new(:asset, :quote, keyword_init: true)
+    MAX_WEEKDAYS_WAITED = 1 # a holiday; past it a feed has more likely stopped (docs/adr/0023-closed-markets.md)
 
     def initialize(agent:, ledger:, market:, on:, on_skip:, on_stale_exit:)
       @agent = agent
@@ -19,14 +20,20 @@ module Arena
     def call
       cash_out(@ledger.open_positions.select { |position| AssetTakeover.closed(position.asset.symbol, on: @on) })
       exit_stale(@ledger.open_positions)
-
-      to_sell, to_buy, cash_parts = plan
-      quote_all(to_sell.map(&:asset) + to_buy)
-      sell(to_sell)
-      buy(to_buy, cash_parts)
+      follow_ranking(@ledger.open_positions)
     end
 
     private
+
+    def follow_ranking(held)
+      ranked = ranked_assets(held)
+      leaving = held.reject { |position| ranked.include?(position.asset) }
+      wanted = ranked.first(top_n) - held.map(&:asset)
+
+      to_sell = leaving.reject { |position| closed_today?(position.asset) }
+      sell(to_sell)
+      refill(wanted, free_slots: [top_n - held.size + to_sell.size, 0].max)
+    end
 
     def quote_all(assets)
       @quotes = Quotes.new(market: @market, on: @on).for(assets.uniq(&:id))
@@ -69,25 +76,33 @@ module Arena
       @universe ||= @market.universe(@agent, on: @on)
     end
 
-    def plan
-      top_n = @agent.strategy.top_n
-      open_positions = @ledger.open_positions
-      ranked = ranked_assets(top_n + Arena::Calendar.hysteresis_band(@agent.horizon), open_positions)
-      target_ids = ranked.first(top_n).map(&:id) # the ideal book
-      tolerated_ids = ranked.map(&:id)           # top_n + band: keep if already held
-
-      to_sell = open_positions.reject { |position| tolerated_ids.include?(position.asset_id) }
-      kept_ids = open_positions.map(&:asset_id) - to_sell.map(&:asset_id)
-      free_slots = [top_n - kept_ids.size, 0].max
-      to_buy_ids = (target_ids - kept_ids).first(free_slots)
-
-      [to_sell, ranked.select { |asset| to_buy_ids.include?(asset.id) },
-       @agent.strategy.cash_parts(buys: to_buy_ids.size, free_slots: free_slots)]
+    # Best first: the ideal book is the first top_n, and a holding may slip through the horizon's band. Quoted twice
+    # as deep, so that the next pick can take the place of one whose prices stopped.
+    def ranked_assets(held)
+      depth = top_n + Arena::Calendar.hysteresis_band(@agent.horizon)
+      ranking = @agent.strategy.rank(universe, market: @market, on: @on, held_ids: held.map(&:asset_id),
+                                               opening: opening?).first(depth * 2)
+      quote_all(held.map(&:asset) + ranking)
+      ranking.reject { |asset| prices_stopped?(asset) }.first(depth)
     end
 
-    def ranked_assets(depth, open_positions)
-      @agent.strategy.rank(universe, market: @market, on: @on, held_ids: open_positions.map(&:asset_id),
-                                     opening: @ledger.round.started_on == @on).first(depth)
+    def prices_stopped?(asset)
+      @quotes.fetch(asset.id).weekdays_missed(@on) > MAX_WEEKDAYS_WAITED
+    end
+
+    # A pick whose market is closed keeps its place and its share of the cash until it opens.
+    def refill(wanted, free_slots:)
+      picks = wanted.first(free_slots)
+      buy(picks.reject { |asset| closed_today?(asset) },
+          @agent.strategy.cash_parts(buys: picks.size, free_slots: free_slots))
+    end
+
+    def top_n = @agent.strategy.top_n
+    def opening? = @ledger.round.started_on == @on
+
+    # No bar of its own that day. A round's first day trades at the last close: docs/adr/0023-closed-markets.md.
+    def closed_today?(asset)
+      !opening? && !@quotes.fetch(asset.id).priced_on?(@on)
     end
 
     def sell(positions)
@@ -111,7 +126,7 @@ module Arena
       per = cash / cash_parts
       # Equal-weight across the whole top_n book, not just this run's buys — an
       # incremental refill is still one slot of a top_n-name book, not 100%.
-      weight = (1.0 / @agent.strategy.top_n).round(4)
+      weight = (1.0 / top_n).round(4)
       assets.each do |asset|
         quote = tradeable_quote(asset, side: "buy")
         next if quote.nil?

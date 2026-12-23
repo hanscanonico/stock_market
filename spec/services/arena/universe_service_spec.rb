@@ -37,6 +37,28 @@ RSpec.describe Arena::UniverseService do
     expect(described_class.call(agent: agent, as_of: today)).not_to include(gone)
   end
 
+  describe ".shares_priced_on?" do
+    let(:day) { Date.new(2026, 11, 26) }
+
+    before { [day - 1, day + 1].each { |date| create(:stock_value, asset: create(:stock), date: date) } }
+
+    def two_bars(asset) = [day - 1, day].each { |date| create(:stock_value, asset: asset, date: date) }
+
+    it "is false on a day with bars for coins and none for shares" do
+      two_bars(create(:crypto))
+
+      expect(described_class.shares_priced_on?(day)).to be(false)
+    end
+
+    it "is true on a day one exchange trades, even once later bars are in" do
+      paris = create(:stock, symbol: "AC.PA")
+      two_bars(paris)
+      create(:stock_value, asset: paris, date: day + 1)
+
+      expect(described_class.shares_priced_on?(day)).to be(true)
+    end
+  end
+
   context "with a fund that trades only by name" do
     let(:cash_fund) { create(:etf, symbol: "CASHY") }
 

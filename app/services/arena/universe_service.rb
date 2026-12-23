@@ -28,6 +28,10 @@ module Arena
       assets.where(current_price_date: ...Date.current).newest_price_date
     end
 
+    def self.shares_priced_on?(day)
+      Assets::Value.exists?(date: day, asset_id: assets.by_type("stock").select(:id))
+    end
+
     # Every asset the agent may ever trade; .call narrows it to as_of, Arena::Replay::Market with .tradeable?.
     def self.candidates(agent)
       category = agent.universe_category
