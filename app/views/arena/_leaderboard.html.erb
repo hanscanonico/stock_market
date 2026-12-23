@@ -43,7 +43,9 @@
           <th class="text-right"><%= t("arena.table.edge") %></th>
           <% if leaderboard.finished_rounds? %>
             <th class="text-right"><%= t("arena.table.beaten") %></th>
-            <th class="text-right"><%= t("arena.table.avg_return") %></th>
+            <% if leaderboard.averages? %>
+              <th class="text-right"><%= t("arena.table.avg_return") %></th>
+            <% end %>
             <th class="text-right"><%= t("arena.table.wins") %></th>
           <% end %>
           <th class="text-right"><%= t("arena.table.fees") %></th>
@@ -53,9 +55,9 @@
       <tbody>
         <% leaderboard.standings.each do |row| %>
           <% if row == leaderboard.benchmark_row %>
-            <%= render "arena/benchmark_row", row: row, finished_rounds: leaderboard.finished_rounds? %>
+            <%= render "arena/benchmark_row", row: row, leaderboard: leaderboard %>
           <% else %>
-            <%= render "arena/leaderboard_row", row: row, finished_rounds: leaderboard.finished_rounds? %>
+            <%= render "arena/leaderboard_row", row: row, leaderboard: leaderboard %>
           <% end %>
         <% end %>
       </tbody>
@@ -67,7 +69,7 @@
     <% end %>
     <p><%= t("arena.benchmark.note") %></p>
     <p><%= t("arena.slippage", min: leaderboard.slippage_range_bps.first, max: leaderboard.slippage_range_bps.last) %></p>
-    <% if leaderboard.finished_rounds? %>
+    <% if leaderboard.averages? %>
       <p><%= t("arena.min_sample", count: leaderboard.min_settled_rounds) %></p>
     <% end %>
     <p><%= t("arena.reference") %></p>

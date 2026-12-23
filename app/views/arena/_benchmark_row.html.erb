@@ -5,5 +5,5 @@
     <span class="block text-xs text-muted font-normal"><%= t("arena.benchmark.since", date: l(row.since, format: :session)) %></span>
   </td>
   <td class="font-mono text-right <%= arena_return_class(row.return_pct) %>"><%= arena_pct(row.return_pct) %></td>
-  <td colspan="<%= finished_rounds ? 6 : 3 %>"></td>
+  <td colspan="<%= leaderboard.blank_columns %>"></td>
 </tr>
