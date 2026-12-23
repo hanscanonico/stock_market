@@ -22,7 +22,7 @@ module Arena
       # Whether a holding has moved so far from the price paid, or from its peak, that it is sold whatever its rank.
       def limit_reached?(**) = false
 
-      # Whether the engine keeps each holding's peak.
+      # Whether it needs each holding's peak to tell.
       def trails? = false
 
       # Which of the assets sold at a limit may not be bought back yet.

@@ -174,6 +174,34 @@ RSpec.describe Arena::RebalanceService do
       expect(sides).to eq(%w[buy sell])
     end
 
+    it "counts a close stored after its day" do
+      close_at(100, on: monday)
+      described_class.call(round: round, on: monday + 1)
+      create(:stock_value, asset: stock, date: monday + 1, base_price: 150)
+
+      close_at(134, on: monday + 2)
+
+      expect(sides).to eq(%w[buy sell])
+    end
+
+    it "forgets a close that was corrected since" do
+      close_at(100, on: monday)
+      close_at(150, on: monday + 1)
+      stock.asset_values.where(date: monday + 1).update_all(close: 120)
+
+      close_at(134, on: monday + 2)
+
+      expect(sides).to eq(["buy"])
+    end
+
+    it "takes no peak from before the purchase" do
+      stock.asset_values.where(date: monday - 1).update_all(close: 150)
+      close_at(100, on: monday)
+      close_at(95, on: monday + 1)
+
+      expect(sides).to eq(["buy"])
+    end
+
     it "takes no peak from a price it doesn't trust" do
       close_at(100, on: monday)
       close_at(2_000, on: monday + 1)

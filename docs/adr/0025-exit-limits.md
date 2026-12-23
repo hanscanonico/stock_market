@@ -13,8 +13,9 @@ to a strategy is a stop-loss, and a rule can't express one: it depends on the pr
 - **Two optional limits**, `stop_loss` (1 to 90%) and `take_profit` (1 to 1,000%), in the rulebook. A
   holding is sold at the first close that far from the close it was bought at, whatever the rules say.
 - **A trailing stop too**, `trailing_stop` (1 to 90%), measured from the highest close since the purchase.
-  The rebalancer raises that peak on each day it trusts the price, so a bad bar can't set it. A position keeps
-  it as a ratio to the price paid (`peak_ratio`), which splits and dividends don't change (ADR 0024).
+  Nothing saves that peak: `Arena::Peak` reads it off the bars at each run, as ADR 0024 does for the price paid.
+  A saved one would miss a close stored after its day and keep one that was corrected since, and the two engines
+  would then sell on different days. A move of more than ten times, or without a trade (ADR 0015), sets no peak.
 - **At the day's close, like every Arena trade** (ADR 0003). We store daily bars, and a stop filled at its
   own price inside the day would flatter the result: the price may have opened below it.
 - **What a limit sold rests.** The buy rules often still hold after a stop-loss, and would buy the asset

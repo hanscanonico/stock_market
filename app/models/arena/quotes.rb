@@ -17,6 +17,26 @@ module Arena
       def tradeable?(side) = trusted? || (side == "sell" && reason == "frozen_price")
     end
 
+    # A new price with nothing traded, on a share that traded the day before: nobody could buy or sell at it.
+    def self.untraded_move?(asset, point)
+      SHARE_CATEGORIES.include?(asset.category) && point.prev_close.present? && point.prev_volume.to_i.positive? &&
+        point.volume.to_i.zero? && point.close.to_d != point.prev_close.to_d &&
+        !implausible?(point.close, point.prev_close)
+    end
+
+    def self.implausible?(close, reference)
+      return false if reference.blank? || reference.to_d <= 0
+
+      !(close.to_d / reference.to_d).between?(MIN_DAILY_MOVE_RATIO, MAX_DAILY_MOVE_RATIO)
+    end
+
+    # Whether a bar, judged by the one before it, is a price someone could have traded at.
+    def self.believable?(asset, bar, prior)
+      point = ExecutionPricesService::PricePoint.new(close: bar.close, volume: bar.volume,
+                                                     prev_close: prior&.close, prev_volume: prior&.volume)
+      !untraded_move?(asset, point) && !implausible?(bar.close, prior&.close)
+    end
+
     def initialize(market:, on:)
       @market = market
       @on = on
@@ -46,7 +66,7 @@ module Arena
         return Quote.new(close: nil, date: nil, usd_close: nil, reason: "missing_price", point: point)
       end
 
-      close, date, reason = usable_close(point, untraded: untraded_move?(asset, point))
+      close, date, reason = usable_close(point, untraded: self.class.untraded_move?(asset, point))
       reason ||= "missing_fx_rate" if rate.nil?
       Quote.new(close: close, date: date, usd_close: rate && (close.to_d * rate.to_d), reason: reason, point: point)
     end
@@ -55,17 +75,10 @@ module Arena
       close, date = untraded ? [point.prev_close, point.prev_date] : plausible_close(point)
       reason = if point.date < @on - MAX_STALENESS_DAYS then "stale_price"
                elsif untraded then "untraded_move"
-               elsif implausible?(point.close, point.prev_close) then "implausible_move"
+               elsif self.class.implausible?(point.close, point.prev_close) then "implausible_move"
                elsif frozen?(point) then "frozen_price"
                end
       [close, date, reason]
-    end
-
-    # A new price with nothing traded, on a share that traded the day before: nobody could buy or sell at it.
-    def untraded_move?(asset, point)
-      SHARE_CATEGORIES.include?(asset.category) && point.prev_close.present? && point.prev_volume.to_i.positive? &&
-        point.volume.to_i.zero? && point.close.to_d != point.prev_close.to_d &&
-        !implausible?(point.close, point.prev_close)
     end
 
     # The previous session repeated, or a close with nothing traded: what Yahoo serves for a halted or delisted stock.
@@ -77,7 +90,7 @@ module Arena
 
     # A jump the newest bar undoes was the bad bar, so the newest close stands; otherwise the newest is the bad one.
     def plausible_close(point)
-      if !implausible?(point.close, point.prev_close) || undoes_spike?(point)
+      if !self.class.implausible?(point.close, point.prev_close) || undoes_spike?(point)
         [point.close, point.date]
       else
         [point.prev_close, point.prev_date]
@@ -85,13 +98,7 @@ module Arena
     end
 
     def undoes_spike?(point)
-      point.prev_prev_close.present? && !implausible?(point.close, point.prev_prev_close)
-    end
-
-    def implausible?(close, reference)
-      return false if reference.blank? || reference.to_d <= 0
-
-      !(close.to_d / reference.to_d).between?(MIN_DAILY_MOVE_RATIO, MAX_DAILY_MOVE_RATIO)
+      point.prev_prev_close.present? && !self.class.implausible?(point.close, point.prev_prev_close)
     end
   end
 end

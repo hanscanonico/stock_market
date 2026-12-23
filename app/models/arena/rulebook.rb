@@ -76,8 +76,8 @@ module Arena
 
     def trails? = trailing_stop.present?
 
-    # +peak+ is the highest close since the purchase.
-    def limit_reached?(paid:, close:, peak:)
+    # +peak+ is the highest close since the purchase, which only a trailing stop reads.
+    def limit_reached?(paid:, close:, peak: nil)
       fallen?(close, from: paid, by: stop_loss) || fallen?(close, from: peak, by: trailing_stop) ||
         (take_profit.present? && close >= paid * (1 + (take_profit.to_d / 100)))
     end

@@ -13,15 +13,6 @@ module Arena
 
     validates :shares, :entry_price, :entry_date, :status, presence: true
 
-    # The highest close since it was bought, kept as a ratio to the price paid: no split or dividend changes that.
-    def peak_close
-      (entry_price * (peak_ratio || 1)).round(4) # a close's own precision
-    end
-
-    def raise_peak(close)
-      self.peak_ratio = close / entry_price if close > peak_close
-    end
-
     # The same money at another entry price, as after a split: twice the shares at half the price. Not saved.
     def restate(close)
       ratio = entry_price / close

@@ -27,8 +27,6 @@ module Arena
         @round.resting_asset_ids = asset_ids
       end
 
-      def track_peak(position, close) = position.raise_peak(close)
-
       def sell(position, price:, proceeds:, fee:, on:)
         position.assign_attributes(status: "closed", exit_price: price, exit_date: on)
         @open_positions.delete(position)
