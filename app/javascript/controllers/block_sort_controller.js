@@ -1,15 +1,14 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = ["handle"]
   static values = { reorderUrl: String }
 
-  #draggedKey = null
+  #dragged = null
 
   dragstart(event) {
-    this.#draggedKey = event.currentTarget.dataset.key
+    this.#dragged = event.currentTarget.closest(".asset-block")
     event.dataTransfer.effectAllowed = "move"
-    event.dataTransfer.setData("text/plain", this.#draggedKey)
+    event.dataTransfer.setData("text/plain", this.#dragged.dataset.blockKey)
   }
 
   dragover(event) {
@@ -19,37 +18,22 @@ export default class extends Controller {
 
   drop(event) {
     event.preventDefault()
-    const targetKey = event.currentTarget.closest(".asset-block[data-block-key]")?.dataset.blockKey
-    if (!this.#draggedKey || !targetKey || this.#draggedKey === targetKey) return
+    const target = event.currentTarget.closest(".asset-block")
+    if (!this.#dragged || target === this.#dragged) return
 
-    const keys = this.#blockKeys()
-    const from = keys.indexOf(this.#draggedKey)
-    const to = keys.indexOf(targetKey)
-    if (from === -1 || to === -1) return
-
-    keys.splice(from, 1)
-    keys.splice(to, 0, this.#draggedKey)
-
-    this.#applyOrder(keys)
-    this.#persist(keys)
+    // Only the dragged block may move: a chart taken out of the page and put back is drawn again, unzoomed.
+    const movingDown = this.#dragged.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING
+    movingDown ? target.after(this.#dragged) : target.before(this.#dragged)
+    this.#persist(this.#blockKeys())
   }
 
   dragend() {
-    this.#draggedKey = null
+    this.#dragged = null
   }
 
   #blockKeys() {
-    return Array.from(this.element.querySelectorAll(".asset-block[data-block-key]"))
+    return Array.from(this.element.querySelectorAll(".asset-block"))
       .map(block => block.dataset.blockKey)
-  }
-
-  // Move blocks in the DOM to match the new order so the change is visible
-  // immediately, before the save round-trips.
-  #applyOrder(keys) {
-    keys.forEach(key => {
-      const block = this.element.querySelector(`.asset-block[data-block-key="${key}"]`)
-      if (block) this.element.appendChild(block)
-    })
   }
 
   #persist(positions) {

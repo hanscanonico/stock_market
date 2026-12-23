@@ -53,6 +53,19 @@ RSpec.describe "Asset block reorder" do
     expect(persisted.index("stats")).to be < persisted.index("filter")
   end
 
+  it "puts the dragged block in the place of the one it is dropped on, down and up", :aggregate_failures, :js do
+    visit instrument_path(symbol: stock.symbol)
+    expect(block_order).to eq(%w[returns filter chart stats])
+
+    drag_block(from: "returns", to: "chart")
+    eventually(eq(%w[filter chart returns comparison stats])) { user.reload.layout_preference&.block_order }
+    expect(block_order).to eq(%w[filter chart returns stats])
+
+    drag_block(from: "stats", to: "filter")
+    eventually(eq(%w[stats filter chart comparison returns])) { user.reload.layout_preference.block_order }
+    expect(block_order).to eq(%w[stats filter chart returns])
+  end
+
   context "with an overlay on the price chart" do
     before do
       seed_asset_values(stock, (4..60).map { |n| n.days.ago.to_date }) { |_date, i| { close: 100.0 + i } }
@@ -61,13 +74,13 @@ RSpec.describe "Asset block reorder" do
       )
     end
 
-    it "rebuilds the price chart with the overlay drawn once", :aggregate_failures, :js do
+    it "rebuilds a dragged price chart with the overlay drawn once", :aggregate_failures, :js do
       visit instrument_path(symbol: stock.symbol)
       expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20")
       chart_before_drag = price_chart_id
       record_page_errors
 
-      drag_block(from: "stats", to: "filter")
+      drag_block(from: "chart", to: "filter")
 
       expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20").on_a_chart_other_than(chart_before_drag)
       expect(page_errors).to be_empty

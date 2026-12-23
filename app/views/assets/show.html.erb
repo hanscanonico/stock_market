@@ -100,9 +100,7 @@
             <span class="asset-block-handle"
                   draggable="true"
                   aria-label="<%= t("assets.show.reorder_block") %>"
-                  data-action="dragstart->block-sort#dragstart dragend->block-sort#dragend"
-                  data-block-sort-target="handle"
-                  data-key="<%= key %>">⠿</span>
+                  data-action="dragstart->block-sort#dragstart dragend->block-sort#dragend">⠿</span>
           <% end %>
           <div class="asset-block-body"
                data-action="dragover->block-sort#dragover drop->block-sort#drop">
