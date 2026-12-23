@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Arena
-  # A user's own strategy: buy while every buy rule holds, sell once any sell rule does. It trades a category, every
-  # asset, or only +symbols+. See docs/adr/0020-arena-rules.md.
+  # A user's own strategy: buy while every buy rule holds, sell once any sell rule does or a limit is reached. It
+  # trades a category, every asset, or only +symbols+. See docs/adr/0020-arena-rules.md and 0025-exit-limits.md.
   class Rulebook
     include ActiveModel::Validations
 
@@ -11,9 +11,10 @@ module Arena
     MAX_SYMBOLS = 10
     CATEGORIES = UniverseService::TRADEABLE_CATEGORIES
     RANKINGS = %w[strongest weakest].freeze
-    FIELDS = [:category, :rank_by, { symbols: [], buy: Rule::FIELDS, sell: Rule::FIELDS }].freeze
+    LIMITS = { stop_loss: 1..90, take_profit: 1..1000 }.freeze # in percent of the price paid
+    FIELDS = [:category, :rank_by, *LIMITS.keys, { symbols: [], buy: Rule::FIELDS, sell: Rule::FIELDS }].freeze
 
-    attr_reader :category, :symbols, :rank_by, :buy, :sell
+    attr_reader :category, :symbols, :rank_by, :buy, :sell, *LIMITS.keys
 
     validates :category, inclusion: { in: CATEGORIES }, allow_nil: true
     validates :rank_by, inclusion: { in: RANKINGS }
@@ -23,14 +24,22 @@ module Arena
     validate :rules_are_valid
     validate :symbols_can_be_traded
     validate :crossing_has_a_sell_rule
+    validate :limits_can_be_reached
 
     # +fields+ is a submitted form or a saved config; rows left empty are dropped.
     def self.build(fields)
       fields = fields.to_h.stringify_keys
       new(category: fields["category"].presence, symbols: symbols(fields["symbols"]),
           rank_by: fields["rank_by"].presence || RANKINGS.first,
-          buy: rules(fields["buy"]), sell: rules(fields["sell"]))
+          buy: rules(fields["buy"]), sell: rules(fields["sell"]),
+          **LIMITS.keys.index_with { |limit| percent(fields[limit.to_s]) })
     end
+
+    # What isn't a number stays as typed, for the form to show with its error.
+    def self.percent(value)
+      Float(value, exception: false) || value.presence
+    end
+    private_class_method :percent
 
     def self.symbols(chosen)
       Array(chosen).map(&:to_s).compact_blank.map { |symbol| SymbolsNames::Successors.current(symbol) }.uniq.sort
@@ -43,12 +52,28 @@ module Arena
     end
     private_class_method :rules
 
-    def initialize(category:, symbols:, rank_by:, buy:, sell:)
+    def initialize(category:, symbols:, rank_by:, buy:, sell:, stop_loss: nil, take_profit: nil)
       @category = category if symbols.empty?
       @symbols = symbols
       @rank_by = rank_by
       @buy = buy
       @sell = sell
+      @stop_loss = stop_loss
+      @take_profit = take_profit
+    end
+
+    # Without a sell rule, a buy rule that stops holding sells, unless a profit target says when to.
+    def sells_by_default?
+      sell.empty? && take_profit.nil?
+    end
+
+    def limits?
+      LIMITS.keys.any? { |limit| public_send(limit) }
+    end
+
+    def limit_reached?(paid:, close:)
+      (stop_loss.present? && close <= paid * (1 - (stop_loss.to_d / 100))) ||
+        (take_profit.present? && close >= paid * (1 + (take_profit.to_d / 100)))
     end
 
     def rules
@@ -64,16 +89,21 @@ module Arena
     def alerts
       return {} unless buy.one? && sell.all? { |rule| starts_apart?(rule, buy.first) }
 
-      exits = sell.one? ? sell.first.alert_when(starts: true) : (buy.first.alert_when(starts: false) if sell.empty?)
-      { buy: buy.first.alert_when(starts: true), sell: exits }.compact
+      { buy: buy.first.alert_when(starts: true), sell: exit_alert }.compact
     end
 
     def to_config
       { "category" => category, "symbols" => symbols.presence, "rank_by" => rank_by, "buy" => buy.map(&:to_config),
-        "sell" => sell.map(&:to_config) }.compact
+        "sell" => sell.map(&:to_config), "stop_loss" => stop_loss, "take_profit" => take_profit }.compact
     end
 
     private
+
+    def exit_alert
+      return sell.first.alert_when(starts: true) if sell.one?
+
+      buy.first.alert_when(starts: false) if sells_by_default?
+    end
 
     def starts_apart?(exit, entry)
       exit.excludes?(entry) || (exit.crosses? && entry.crosses?)
@@ -102,9 +132,18 @@ module Arena
       errors.add(:base, :untradeable_symbols, symbols: refused.to_sentence) if refused.any?
     end
 
+    def limits_can_be_reached
+      LIMITS.each do |limit, range|
+        value = public_send(limit)
+        errors.add(:base, :"#{limit}_out_of_range") unless value.nil? || (value.is_a?(Float) && range.cover?(value))
+      end
+    end
+
     # A crossing holds for one day, so without a sell rule the next day would sell.
     def crossing_has_a_sell_rule
-      errors.add(:base, :crossing_without_sell_rule) if sell.empty? && buy.any? { |rule| rule.valid? && rule.crosses? }
+      return unless sells_by_default? && buy.any? { |rule| rule.valid? && rule.crosses? }
+
+      errors.add(:base, :crossing_without_sell_rule)
     end
   end
 end

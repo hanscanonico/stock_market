@@ -19,6 +19,12 @@ module Arena
         score(market.windows(universe, on: on, rows: window_rows), on).pluck(:asset)
       end
 
+      # Whether a holding has moved so far from the price paid that it is sold whatever its rank.
+      def limit_reached?(**) = false
+
+      # Which of the assets sold at a limit may not be bought back yet.
+      def resting_ids(_asset_ids, _universe, **) = []
+
       # What a replay loads of each bar besides its date.
       def bar_columns
         %i[close volume]

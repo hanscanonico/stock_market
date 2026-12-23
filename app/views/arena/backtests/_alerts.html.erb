@@ -1,4 +1,4 @@
-<%# locals: (alerts:) %>
+<%# locals: (alerts:, limits: false) %>
 <section class="arena-panel">
   <h2 class="arena-panel-title"><%= t("arena.alerts.heading") %></h2>
   <p class="text-muted">
@@ -21,4 +21,7 @@
       </li>
     <% end %>
   </ul>
+  <% if limits %>
+    <p class="text-sm text-muted mt-3"><%= t("arena.alerts.limits") %></p>
+  <% end %>
 </section>

@@ -81,8 +81,12 @@ module ArenaHelper
 
   # For a number input, which reads neither a French comma nor a needless ".0" well.
   def arena_threshold_value(rule)
-    number = rule.finite_threshold
-    number && number == number.to_i ? number.to_i : number
+    arena_plain_number(rule.finite_threshold)
+  end
+
+  # 10 and not 10.0; a text that isn't a number comes back as typed.
+  def arena_plain_number(value)
+    value.is_a?(Float) && value == value.to_i ? value.to_i : value
   end
 
   # "Trades stocks. Buys when ... and ..." for the pages that show a user's own strategy.
@@ -90,6 +94,7 @@ module ArenaHelper
     [t("arena.rulebook.trades", universe: arena_rulebook_universe(rulebook)),
      arena_buy_sentence(rulebook),
      arena_sell_sentence(rulebook),
+     arena_limits_sentence(rulebook),
      (t("arena.rulebook.ranks.#{rulebook.rank_by}") unless rulebook.symbols.one?)].compact
   end
 
@@ -129,9 +134,14 @@ module ArenaHelper
   end
 
   def arena_sell_sentence(rulebook)
-    return t("arena.rulebook.sells_by_default") if rulebook.sell.empty?
+    return t("arena.rulebook.sells_by_default") if rulebook.sells_by_default?
 
-    t("arena.rulebook.sells", rules: arena_rule_list(rulebook.sell, "or"))
+    t("arena.rulebook.sells", rules: arena_rule_list(rulebook.sell, "or")) if rulebook.sell.any?
+  end
+
+  def arena_limits_sentence(rulebook)
+    limits = Arena::Rulebook::LIMITS.keys.index_with { |limit| arena_plain_number(rulebook.public_send(limit)) }.compact
+    t("arena.rulebook.limits.#{limits.keys.join('_and_')}", **limits) if limits.any?
   end
 
   def arena_rule_list(rules, word)

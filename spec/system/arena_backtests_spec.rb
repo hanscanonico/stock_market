@@ -82,6 +82,20 @@ RSpec.describe "Alpha Arena — backtests" do
     expect(user.arena_backtests.last).to have_attributes(benchmark_symbol: "S2", settings: { "top_n" => 1 })
   end
 
+  it "tests rules with a stop-loss and a profit target, which the result states", :aggregate_failures do
+    open_browser
+    visit instrument_path("S1")
+    click_link "Test a strategy"
+    select "20", from: "config[buy][0][compare_period]"
+    fill_in "Sell once it has lost (%)", with: "7.5"
+    fill_in "Sell once it has gained (%)", with: "20"
+    pick_window(Date.new(2025, 2, 3))
+    click_button I18n.t("arena.backtests.form.submit")
+
+    expect(page).to have_text("Sells at a close 7.5% below or 20% above the price paid")
+    expect(user.arena_backtests.last.config).to include("stop_loss" => 7.5, "take_profit" => 20.0)
+  end
+
   it "links to backtests from the Arena" do
     driven_by(:rack_test)
     login_as(user, scope: :user)

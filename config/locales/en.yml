@@ -811,6 +811,10 @@ en:
       buys: "Buys when %{rules}"
       sells: "Sells when %{rules}"
       sells_by_default: "Sells when a buy rule stops being true"
+      limits:
+        stop_loss: "Sells at a close %{stop_loss}% below the price paid"
+        take_profit: "Sells at a close %{take_profit}% above the price paid"
+        stop_loss_and_take_profit: "Sells at a close %{stop_loss}% below or %{take_profit}% above the price paid"
       and: "and"
       or: "or"
       ranks:
@@ -833,6 +837,10 @@ en:
         sell: "Sell when"
         sell_hint: "Any one rule is enough. Leave this empty to sell when a buy rule stops being true."
         another_sell: "Add a sell rule"
+        limits: "Stop-loss and profit target (optional)"
+        limits_hint: "Checked at each day's close, so a sudden fall can cost more than the stop-loss. What a limit sells isn't bought again until a buy rule has stopped being true. With a profit target and no sell rule, only these limits sell."
+        stop_loss: "Sell once it has lost (%)"
+        take_profit: "Sell once it has gained (%)"
     rule_templates:
       dip_in_uptrend:
         name: "Buy the dip"
@@ -1457,7 +1465,9 @@ en:
               too_many_symbols: "Choose at most %{count} assets."
               untradeable_symbols: "A strategy can't trade %{symbols}."
               invalid_rule: "%{side} %{position}: %{problem}."
-              crossing_without_sell_rule: "Add a sell rule: a crossing lasts only one day, so this strategy would sell the next day."
+              crossing_without_sell_rule: "Add a sell rule or a profit target: a crossing lasts only one day, so this strategy would sell the next day."
+              stop_loss_out_of_range: "The stop-loss must be a number between 1 and 90."
+              take_profit_out_of_range: "The profit target must be a number between 1 and 1,000."
         screener_criteria:
           attributes:
             indicator_kind:

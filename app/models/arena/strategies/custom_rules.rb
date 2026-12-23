@@ -7,7 +7,7 @@ module Arena
     class CustomRules < Base
       RANK_ROWS = 21 # a month of trading days, plus the close it is measured from
       # What the rules say on one day whoever holds what: matches best first, and the ids they would sell.
-      Verdict = Data.define(:market, :on, :opening, :matches, :sell_ids) do
+      Verdict = Data.define(:market, :on, :opening, :quoted, :matches, :sell_ids) do
         def for?(market, on, opening) = self.market.equal?(market) && self.on == on && self.opening == opening
       end
 
@@ -30,6 +30,16 @@ module Arena
         kept + verdict.matches.reject { |asset| held_ids.include?(asset.id) }
       end
 
+      delegate :limit_reached?, to: :rulebook
+
+      # Until its buy rules stop holding on a day it has a price, or they would buy it back the day after the sale.
+      def resting_ids(asset_ids, universe, market:, on:)
+        return [] if asset_ids.empty?
+
+        verdict = verdict_on(universe, market: market, on: on, opening: false)
+        asset_ids - (verdict.quoted - verdict.matches).map(&:id)
+      end
+
       private
 
       def rulebook
@@ -43,7 +53,7 @@ module Arena
         quoted = opening ? universe : quoted_on(universe, market: market, on: on)
         states = market.signals(quoted, rulebook.rules, on: on)
         matches = quoted.select { |asset| rulebook.buy.all? { |rule| states[[rule, asset]] == :holds } }
-        @verdict = Verdict.new(market: market, on: on, opening: opening,
+        @verdict = Verdict.new(market: market, on: on, opening: opening, quoted: quoted,
                                matches: by_strength(matches, market: market, on: on),
                                sell_ids: quoted.select { |asset| sell?(asset, states) }.to_set(&:id))
       end
@@ -57,7 +67,7 @@ module Arena
 
       # An answer the data can't give never sells.
       def sell?(asset, states)
-        return rulebook.sell.any? { |rule| states[[rule, asset]] == :holds } if rulebook.sell.any?
+        return rulebook.sell.any? { |rule| states[[rule, asset]] == :holds } unless rulebook.sells_by_default?
 
         rulebook.buy.any? { |rule| states[[rule, asset]] == :does_not_hold }
       end

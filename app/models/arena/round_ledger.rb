@@ -17,6 +17,13 @@ module Arena
       (@round.cash_balance || 0).to_d
     end
 
+    # Assets sold at a limit, not to be bought back yet: docs/adr/0025-exit-limits.md.
+    def resting_ids = @round.resting_asset_ids
+
+    def rest(asset_ids)
+      @round.update!(resting_asset_ids: asset_ids) unless asset_ids == resting_ids
+    end
+
     def sell(position, price:, proceeds:, fee:, on:)
       position.update!(status: "closed", exit_price: price, exit_date: on)
       @round.record_trade!(asset: position.asset, side: "sell", shares: position.shares, price: price,
