@@ -53,6 +53,12 @@ RSpec.describe "The market's movers of the day" do
       expect(texts("#live_movers h2")).to eq(["La dernière séance, sur tout le marché américain"])
     end
 
+    it "changes the lists in place, so that the link in use keeps the focus" do
+      poll
+
+      expect(page.at_css("turbo-stream[target='live_movers']")["method"]).to eq("morph")
+    end
+
     it "comes back every minute, and asks for newer ones only then", :aggregate_failures do
       poll
       expect(response.headers).to include("X-Next-Update" => "60", "X-Robots-Tag" => "noindex")
