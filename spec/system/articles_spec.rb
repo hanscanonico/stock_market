@@ -262,18 +262,19 @@ RSpec.describe "Articles" do
   end
 
   it "shows how long the S&P 500 took to double by decade of start, in both languages", :aggregate_failures do
-    months = Array.new(26) { |i| Date.new(2018, 12, 1) >> i }
+    months = Array.new(24) { |i| Date.new(2018, 12, 1) >> i }
     index = create(:index, symbol: "^SP500TR", name: "S&P 500 with dividends reinvested")
-    seed_asset_values(index, months) { |date, _i| { close: { 2018 => 100, 2019 => 150, 2020 => 200 }.fetch(date.year, 121) } }
+    seed_asset_values(index, months) { |date, i| { close: { 13 => 200, 23 => 121 }.fetch(i, date.year < 2020 ? 100 : 150) } }
 
     visit article_path("compound-interest-investing")
     table = find("th", text: "Years to double").ancestor("table")
-    expect(rows(table)).to eq(["2018–2019 | 1.1 | — | 1.1 | 12", "2020–2021 | — | — | — | 13", "All starts | 1.1 | — | 1.1 | 25"])
-    expect(page).to have_text("the index returned 9.6% a year, for which the rule of 72 gives 7.5 years")
+    expect(rows(table)).to eq(["2018–2019 | 0.1 | 0.6 | 1.1 | 0", "2020 | — | — | — | 11", "All starts | 0.1 | 1.0 | 1.1 | 11"])
+    expect(page).to have_text("the index returned 10.4% a year, for which the rule of 72 gives 6.9 years. The typical start took 1.0 years.")
 
     visit "/fr/articles/interets-composes-investissement"
     table = find("th", text: "Années pour doubler").ancestor("table")
-    expect(rows(table).last).to eq("Tous | 1,1 | — | 1,1 | 25")
+    expect(rows(table).last).to eq("Tous | 0,1 | 1,0 | 1,1 | 11")
+    expect(page).to have_text("Le départ typique a mis 1,0 ans.")
   end
 
   describe "guide to dividends" do

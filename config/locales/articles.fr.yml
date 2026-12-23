@@ -104,7 +104,7 @@ fr:
         slowest: "Le plus lent"
         unfinished: "Pas encore"
         all: "Tous"
-        caption_html: "%{name} : de la première clôture de chaque mois à la première clôture au double, en clôtures quotidiennes jusqu'au %{date}. Typique : la moitié des départs a mis moins longtemps, et ceux qui n'ont pas encore doublé comptent comme plus longs. Un tiret : moins de la moitié a doublé. Le plus lent : parmi les départs qui ont doublé. Pas encore : nombre de ceux qui n'ont pas doublé. Les frais et les impôts ne sont pas comptés."
+        caption_html: "%{name} : de la première clôture de chaque mois à la première clôture au double, en clôtures quotidiennes jusqu'au %{date}. Typique : la moitié des départs a mis moins longtemps, et ceux qui n'ont pas encore doublé comptent comme plus longs. Un tiret : au moins la moitié n'a pas encore doublé. Le plus lent : parmi les départs qui ont doublé. Pas encore : nombre de ceux qui n'ont pas doublé. Les frais et les impôts ne sont pas comptés."
         summary: "Sur toute la période, l'indice a rapporté %{rate} par an, soit %{rule} ans selon la règle de 72. Le départ typique a mis %{typical} ans."
       mix_table:
         start: "Départ"

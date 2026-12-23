@@ -6,7 +6,7 @@ module Articles
     include Callable
     include ArticleDataQueries
 
-    # Years, or nil for +typical+ while fewer than half of the starts have doubled.
+    # Years, or nil for +typical+ until more than half of the starts have doubled.
     Spread = Data.define(:fastest, :typical, :slowest, :unfinished)
     Result = Data.define(:series, :first_start, :as_of, :yearly_return, :overall, :decades) do
       def rule_years = 72 / yearly_return
@@ -26,11 +26,11 @@ module Articles
     def compute(asset)
       bars = closes_since_last_hole(asset)
       waits = month_starts(bars).to_h { |start| [start.first, wait(bars, start)] }
-      return unless waits.values.any?(&:finite?)
+      overall = spread(waits.values) if waits.any?
+      return unless overall&.typical
 
-      Result.new(series: series_for(asset), first_start: waits.keys.first, as_of: bars.last.first,
-                 yearly_return: yearly_return(bars, waits.keys.first), overall: spread(waits.values),
-                 decades: decades(waits))
+      Result.new(series: series_for(asset), first_start: waits.keys.first, as_of: bars.last.first, overall: overall,
+                 yearly_return: yearly_return(bars, waits.keys.first), decades: decades(waits))
     end
 
     def decades(waits)
