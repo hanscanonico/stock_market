@@ -85,17 +85,29 @@
 <ul>
   <li><strong>En tendance haussière</strong>, le surachat confirme la force. Les replis du %K vers 20–30 suivis d'un rebond sont les moments que surveillent les suiveurs de tendance.</li>
   <li><strong>En tendance baissière</strong>, la survente confirme la faiblesse, et ce sont les rebonds vers 70–80 qui échouent qui comptent.</li>
-  <li><strong>Dans un marché sans tendance</strong>, la lecture classique « vendre au-dessus de 80, acheter sous 20 » fonctionne le mieux, car le cours revient sans cesse dans sa fourchette.</li>
+  <li><strong>Dans un marché sans tendance</strong>, la lecture classique « vendre au-dessus de 80, acheter sous 20 » est la plus logique : tant que la fourchette tient, le cours finit par y revenir.</li>
 </ul>
 
 <p>Savoir dans lequel de ces trois régimes on se trouve est le travail d'un indicateur de tendance. L'<%= link_to_article "adx-indicator", "ADX" %> est conçu pour cela, et une simple <%= link_to_article "moving-averages-sma-vs-ema", "moyenne mobile à 200 jours" %> en donne une version grossière.</p>
+
+<h2>Que s'est-il passé après un passage au-dessus de 80 ou sous 20 ?</h2>
+
+<p>Si un passage au-dessus de 80 était un signal de vente, les cours monteraient ensuite moins souvent que d'habitude. Si un passage sous 20 était un signal d'achat, ils monteraient plus souvent. Ce tableau compte combien de fois quatre marchés étaient plus hauts 20 séances plus tard, à côté de la part observée tous jours confondus. Cela fait environ un mois pour les indices et 20 jours pour le bitcoin, coté tous les jours.</p>
+
+<%= article_stochastic_crosses "^FCHI", "^GSPC", "^NDX", "BTC-USD" %>
+
+<p>Aucun des deux seuils n'a dit grand-chose des semaines suivantes. De 1990 à 2025, le CAC 40 était plus haut 20 séances plus tard dans 57 % des cas après un passage au-dessus de 80, dans 61 % après un passage sous 20, et dans 57 % des cas tous jours confondus. Les quatre points gagnés sous 20 sont l'écart le plus large des quatre marchés, et le hasard peut en produire autant sur quelque 330 cas. Après un passage au-dessus de 80, les quatre marchés ont monté à peu près aussi souvent que d'habitude, ou un peu plus.</p>
+
+<p>Le surachat n'a d'ailleurs rien d'exceptionnel. Sur la même période, le %K lent du CAC 40 dépassait 80 près d'une séance sur trois et passait sous 20 dans 15 % des séances. Un indice qui monte au fil des années passe beaucoup de temps en haut de sa fourchette récente.</p>
+
+<p>Ce décompte ne dit rien de l'ampleur des mouvements et ne teste pas une stratégie complète, avec un filtre de tendance et des stops. Les guides du <%= link_to_article "rsi-indicator", "RSI" %> et de l'<%= link_to_article "adx-indicator", "ADX" %> soumettent les seuils de ces indicateurs à un test du même genre.</p>
 
 <h2>Comment utiliser les croisements %K / %D ?</h2>
 
 <p>Un <strong>croisement haussier</strong> se produit quand le %K passe au-dessus du %D ; un <strong>croisement baissier</strong>, quand il passe en dessous. Même sur un stochastique lent, ces croisements sont fréquents, d'où la nécessité de les filtrer :</p>
 
 <ol>
-  <li><strong>L'emplacement.</strong> Un croisement haussier sous 20 ou baissier au-dessus de 80 pèse plus lourd qu'un croisement au milieu de l'échelle.</li>
+  <li><strong>L'emplacement.</strong> Beaucoup de traders accordent plus de poids à un croisement haussier sous 20 ou baissier au-dessus de 80 qu'à un croisement au milieu de l'échelle.</li>
   <li><strong>Le sens de la tendance.</strong> Ne retenir que les croisements dans le sens de la tendance de fond.</li>
   <li><strong>La confirmation.</strong> Attendre que le cours agisse lui-même, par exemple une clôture au-dessus du plus haut de la veille après un croisement haussier.</li>
 </ol>
@@ -188,7 +200,7 @@
 <p>Aucun n'est meilleur dans l'absolu. Le stochastique réagit plus vite et tient compte des plus hauts et plus bas de séance, ce qui convient aux marchés sans tendance ; le RSI bouge plus lentement et atteint moins souvent les extrêmes, ce qui convient à l'analyse de tendance.</p>
 
 <h3>Que signifie un %K qui croise le %D à la hausse ?</h3>
-<p>Le momentum de court terme repart à la hausse par rapport à sa moyenne récente. Le signal pèse davantage sous 20 et dans le sens de la tendance de fond.</p>
+<p>Le momentum de court terme repart à la hausse par rapport à sa moyenne récente. Beaucoup de traders lui accordent plus de poids sous 20 et dans le sens de la tendance de fond.</p>
 
 <h3>Le stochastique peut-il rester longtemps en surachat ?</h3>
-<p>Oui. Dans une forte tendance haussière, il peut rester au-dessus de 80 pendant des semaines, car le cours continue de clôturer près de ses plus hauts. C'est un signe de force, pas un signal de vente automatique.</p>
+<p>Oui. Dans une forte tendance haussière, il peut rester au-dessus de 80 pendant des semaines, car le cours continue de clôturer près de ses plus hauts. C'est un signe de force, pas un signal de vente automatique : de 1990 à 2025, le CAC 40 était plus haut 20 séances plus tard dans 57 % des cas après un passage au-dessus de 80, la même part que tous jours confondus.</p>

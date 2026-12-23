@@ -221,17 +221,23 @@ en:
         last_cross: "Last cross"
         gap: "50-day average against the 200-day"
         caption_html: "Daily closes through %{date}."
-      adx_crosses:
-        table: "How often each market was higher after its ADX rose above 25"
+      cross_outcomes:
         market: "Market"
-        up: "+DI on top, %"
-        down: "−DI on top, %"
         any: "Any day, %"
         since: "since %{year}"
         cases:
           one: "%{count} cross"
           other: "%{count} crosses"
-        caption_html: "Share of cases in which the market closed higher %{sessions} sessions later: after its ADX(14) rose above 25 with +DI or −DI on top, and after any day. Daily prices through %{date} at the latest, without dividends."
+        adx:
+          table: "How often each market was higher after its ADX rose above 25"
+          up: "+DI on top, %"
+          down: "−DI on top, %"
+          caption_html: "Share of cases in which the market closed higher %{sessions} sessions later: after its ADX(14) rose above 25 with +DI or −DI on top, and after any day. Daily prices through %{date} at the latest, without dividends."
+        stochastic:
+          table: "How often each market was higher after its stochastic rose above 80 or fell below 20"
+          overbought: "Rise above 80, %"
+          oversold: "Fall below 20, %"
+          caption_html: "Share of cases in which the market closed higher %{sessions} sessions later: after its slow %K (14, 3) rose above 80 or fell below 20, and after any day. Daily prices through %{date} at the latest, without dividends."
       rsi_states:
         table: "RSI of each market at the last close"
         market: "Market"

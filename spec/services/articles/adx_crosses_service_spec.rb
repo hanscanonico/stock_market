@@ -9,26 +9,26 @@ RSpec.describe Articles::AdxCrossesService do
 
   context "with a rise that turns back, then a fall that turns back" do
     it "counts one cross in each direction, and what followed", :aggregate_failures do
-      days = seed_adx_crosses(index)
+      days = seed_crosses(index)
 
-      expect(result.up).to have_attributes(cases: 1, percent: 0)
-      expect(result.down).to have_attributes(cases: 1, percent: 100)
+      expect(result.crosses[:up]).to have_attributes(cases: 1, percent: 0)
+      expect(result.crosses[:down]).to have_attributes(cases: 1, percent: 100)
       expect(result).to have_attributes(since: 1990, as_of: days.last)
     end
 
     it "leaves out the years before 1990", :aggregate_failures do
-      days = seed_adx_crosses(index, from: Date.new(1988, 12, 19))
+      days = seed_crosses(index, from: Date.new(1988, 12, 19))
       expect(days.last).to eq(Date.new(1989, 12, 29))
-      seed_adx_crosses(index)
+      seed_crosses(index)
 
-      expect(result).to have_attributes(since: 1990, up: have_attributes(cases: 1))
+      expect(result).to have_attributes(since: 1990, crosses: include(up: have_attributes(cases: 1)))
     end
 
     it "starts again after a hole in the history" do
-      seed_adx_crosses(index)
-      seed_adx_crosses(index, from: Date.new(1992, 1, 2))
+      seed_crosses(index)
+      seed_crosses(index, from: Date.new(1992, 1, 2))
 
-      expect(result).to have_attributes(since: 1992, up: have_attributes(cases: 1))
+      expect(result).to have_attributes(since: 1992, crosses: include(up: have_attributes(cases: 1)))
     end
   end
 
@@ -50,8 +50,8 @@ RSpec.describe Articles::AdxCrossesService do
       closes[23] = 101
       seed(closes)
 
-      expect(result.up).to have_attributes(cases: 1, percent: 100)
-      expect(result.down).to have_attributes(cases: 1, percent: 0)
+      expect(result.crosses[:up]).to have_attributes(cases: 1, percent: 100)
+      expect(result.crosses[:down]).to have_attributes(cases: 1, percent: 0)
       expect(result.any).to have_attributes(cases: 39, percent: be_within(0.001).of(100.0 / 39))
     end
 
@@ -69,7 +69,7 @@ RSpec.describe Articles::AdxCrossesService do
             ([30] * 3) + ([10] * 57), ([10] * 3) + ([30] * 57))
       seed(closes)
 
-      expect([result.up, result.down].map(&:cases)).to eq([1, 2])
+      expect(result.crosses.transform_values(&:cases)).to eq(up: 1, down: 2)
     end
 
     it "has no result until both directions have a case" do

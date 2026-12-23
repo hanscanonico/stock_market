@@ -117,9 +117,10 @@ module ArticleDataHelper
 
   def article_cross_label(cross) = t("articles.data.average_crosses.#{cross.golden ? 'golden' : 'death'}")
 
-  def article_adx_crosses(*symbols)
-    markets = symbols.filter_map { |symbol| Articles::AdxCrossesService.call(symbol: symbol) }
-    article_data_block("adx_crosses", markets.presence)
+  def article_adx_crosses(*symbols) = article_cross_outcomes("adx", Articles::AdxCrossesService, symbols)
+
+  def article_stochastic_crosses(*symbols)
+    article_cross_outcomes("stochastic", Articles::StochasticCrossesService, symbols)
   end
 
   def article_rsi_states(*symbols)
@@ -178,6 +179,11 @@ module ArticleDataHelper
 
   def trend_rules
     Articles::TrendRulesService.call(symbol: "^SP500TR", cash: "^IRX", years: TREND_RULE_YEARS)
+  end
+
+  def article_cross_outcomes(indicator, service, symbols)
+    markets = symbols.filter_map { |symbol| service.call(symbol: symbol) }
+    article_data_block("cross_outcomes", markets.presence, indicator: indicator)
   end
 
   def article_data_block(name, result, **locals)
