@@ -8,13 +8,6 @@ en:
       title: "Returns of the CAC 40 stocks"
       description: "The 40 stocks of France's CAC 40 and their return since the start of the year and over 1, 5 and 10 years, dividends included."
     title: "CAC 40 stocks in %{year}, and over 1, 5 and 10 years"
-    session: "At the close of %{date}. Prices may be delayed."
-    periods:
-      year_to_date: "%{year}"
-      year: "1 year"
-      five_years: "5 years"
-      ten_years: "10 years"
-    sort: "Rank over this period"
     risen:
       one: "%{count} of %{total} stocks has risen"
       other: "%{count} of %{total} stocks have risen"

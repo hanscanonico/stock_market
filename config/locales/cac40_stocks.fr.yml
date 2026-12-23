@@ -8,13 +8,6 @@ fr:
       title: "Performances des actions du CAC 40"
       description: "Les 40 actions du CAC 40 et leur performance depuis le début de l'année, sur 1 an, 5 ans et 10 ans, dividendes compris."
     title: "Les actions du CAC 40 en %{year}, et sur 1, 5 et 10 ans"
-    session: "À la clôture du %{date}. Les cours peuvent être différés."
-    periods:
-      year_to_date: "%{year}"
-      year: "1 an"
-      five_years: "5 ans"
-      ten_years: "10 ans"
-    sort: "Classer sur cette période"
     risen:
       one: "%{count} action sur %{total} a monté"
       other: "%{count} actions sur %{total} ont monté"

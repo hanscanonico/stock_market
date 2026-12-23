@@ -65,6 +65,7 @@ Rails.application.routes.draw do
     resources :markets, only: %i[index show], param: :year, constraints: { year: /\d{4}/ }
     resources :stock_splits, path: "stock-splits", only: :index
     resources :cac40_stocks, path: "cac-40-stocks", only: :index
+    resources :largest_etfs, path: "largest-etfs", only: :index
     resources :statistics, path: "index-statistics", only: :index
     resources :holding_periods, path: "holding-periods", only: :index
     resources :monthly_plans, path: "monthly-investing-results", only: :index

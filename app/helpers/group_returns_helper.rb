@@ -1,0 +1,28 @@
+# frozen_string_literal: true
+
+module GroupReturnsHelper
+  def group_return(change, period)
+    return "—" if change.nil?
+
+    tag.span(group_percent(change, period), class: group_return_class(change.round(group_precision(period))))
+  end
+
+  def group_percent(change, period) = article_percent(change, precision: group_precision(period))
+
+  def group_period_header(period, page)
+    label = t("group_returns.periods.#{period}", year: page.year)
+    path = url_for(period: (period unless period == page.class::PERIODS.first))
+    sort = "descending" if period == page.period
+    tag.th(link_to(label, path, title: t("group_returns.sort")), scope: "col", aria: { sort: sort })
+  end
+
+  private
+
+  def group_precision(period) = GroupReturns::IndexPage::PRECISIONS.fetch(period)
+
+  def group_return_class(shown)
+    return if shown.zero?
+
+    shown.negative? ? "negative" : "positive"
+  end
+end

@@ -1,0 +1,24 @@
+<div class="assets-table-container stock-list group-returns mt-4">
+  <table class="assets-table">
+    <thead>
+      <tr>
+        <th scope="col" class="asset-table-name"><%= t("assets.index.table.name") %></th>
+        <th scope="col" class="asset-table-price"><%= t("assets.index.table.price") %></th>
+        <% page.class::PERIODS.each do |period| %>
+          <%= group_period_header(period, page) %>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.rows.each do |row| %>
+        <tr class="asset-table-row">
+          <td class="asset-table-name"><%= link_to page.label(row), instrument_path(row.symbol), class: "row-link" %></td>
+          <td class="asset-table-price"><%= article_money(row.price, row.currency, precision: 2) %></td>
+          <% row.returns.each do |period, change| %>
+            <td class="asset-table-change"><%= group_return(change, period) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,24 @@
+fr:
+  largest_etfs:
+    nav: "Plus grands ETF"
+    seo:
+      title: "Meilleurs ETF américains en %{year} : les 100 plus grands"
+      description: "Les 100 plus grands ETF américains classés par performance en %{year}, sur 1 an, 5 ans et 10 ans, dividendes compris, et combien ont battu le S&P 500."
+    llms_txt:
+      title: "Performances des 100 plus grands ETF américains"
+      description: "Les 100 plus grands ETF américains, leur performance depuis le début de l'année, sur 1 an, 5 ans et 10 ans, dividendes compris, et combien battent le S&P 500."
+    title: "Les 100 plus grands ETF américains en %{year}, et sur 1, 5 et 10 ans"
+    ahead:
+      one: "%{count} fonds sur %{total} a battu le S&P 500"
+      other: "%{count} fonds sur %{total} ont battu le S&P 500"
+    summary:
+      year_to_date: "Depuis le début de %{year}, %{ahead}, dont la performance est de %{benchmark}. Performance médiane des fonds : %{median}."
+      year: "En un an, %{ahead}, dont la performance est de %{benchmark}. Performance médiane des fonds : %{median}."
+      five_years: "En cinq ans, %{ahead}, dont la performance est de %{benchmark}. Performance médiane des fonds : %{median}."
+      ten_years: "En dix ans, %{ahead}, dont la performance est de %{benchmark}. Performance médiane des fonds : %{median}."
+    method: "Dividendes compris, pour les fonds comme pour l'indice : chaque performance suppose les dividendes réinvestis, avant impôts. Les frais propres à chaque fonds sont déjà dans son cours. Les chiffres sur 5 et 10 ans sont cumulés, pas annuels. Tous sont en dollars. Un tiret signifie qu'il nous manque le cours du début de la période, le plus souvent parce que le fonds est plus récent."
+    reading: "Ce sont les plus grands fonds d'aujourd'hui. Un fonds qui réussit grossit, si bien que la liste en oublie beaucoup qui ont mal fini, et le passé y paraît meilleur qu'il ne l'a été. Elle mêle aussi des fonds d'actions, d'obligations, d'or, de bitcoin et monétaires, dont les risques n'ont rien de comparable. TQQQ vise trois fois la variation quotidienne du Nasdaq 100, à la hausse comme à la baisse. Les particuliers européens ne peuvent en général pas acheter ces fonds américains : notre guide des ETF explique pourquoi."
+    members: "Les 100 plus grands par encours, selon la liste de StockAnalysis au %{date}."
+    missing:
+      one: "%{count} fonds manque au tableau, faute de cours récent."
+      other: "%{count} fonds manquent au tableau, faute de cours récents."

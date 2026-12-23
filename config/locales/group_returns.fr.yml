@@ -1,0 +1,9 @@
+fr:
+  group_returns:
+    session: "À la clôture du %{date}. Les cours peuvent être différés."
+    periods:
+      year_to_date: "%{year}"
+      year: "1 an"
+      five_years: "5 ans"
+      ten_years: "10 ans"
+    sort: "Classer sur cette période"

@@ -1,0 +1,9 @@
+en:
+  group_returns:
+    session: "At the close of %{date}. Prices may be delayed."
+    periods:
+      year_to_date: "%{year}"
+      year: "1 year"
+      five_years: "5 years"
+      ten_years: "10 years"
+    sort: "Rank over this period"

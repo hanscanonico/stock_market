@@ -14,6 +14,7 @@ module LlmsTxt
       "/most-volatile-stocks" => "volatilities.llms_txt",
       "/markets" => "markets.llms_txt",
       "/cac-40-stocks" => "cac40_stocks.llms_txt",
+      "/largest-etfs" => "largest_etfs.llms_txt",
       "/index-statistics" => "statistics.llms_txt",
       "/holding-periods" => "holding_periods.llms_txt",
       "/monthly-investing-results" => "monthly_plans.llms_txt",
