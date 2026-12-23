@@ -1,28 +1,5 @@
-<% set_seo(title: t("largest_etf_months.seo.title", month: month_and_year(@page.month)),
-           description: t("largest_etf_months.seo.description", month: month_and_year(@page.month)),
+<% set_seo(title: t("largest_etf_periods.seo.title", period: month_and_year(@page.month)),
+           description: t("largest_etf_periods.seo.description", period: month_and_year(@page.month)),
            canonical: largest_etf_month_address(@page.month)) %>
 
-<div class="container mt-6">
-  <%= link_to t("largest_etf_months.back"), largest_etfs_path, class: "asset-breadcrumb" %>
-  <h1 class="text-2xl font-bold mt-4"><%= t("largest_etf_months.title", month: month_and_year(@page.month)) %></h1>
-  <p class="text-muted text-sm mt-1"><%= t("performers.period_page.dates", first: l(@page.first_date, format: :session), last: l(@page.last_date, format: :session)) %></p>
-  <p class="mt-4">
-    <% if @page.benchmark %><%= t("largest_etf_months.ahead", count: @page.ahead, total: @page.compared, benchmark: article_percent(@page.benchmark)) %><% end %>
-    <%= t("largest_etf_months.median", median: article_percent(@page.median)) %>
-  </p>
-
-  <%= render "group_returns/month_table", page: @page %>
-
-  <p class="text-muted text-sm mt-6">
-    <%= t("largest_etf_months.method") %>
-    <%= month_page_since(@page) %>
-  </p>
-  <p class="text-muted text-sm mt-2"><%= t("largest_etfs.reading") %></p>
-  <p class="text-muted text-sm mt-2">
-    <%= t("largest_etfs.members", date: l(@page.checked_on, format: :session)) %>
-    <% if @page.missing_count.positive? %><%= t("largest_etf_months.missing", count: @page.missing_count) %><% end %>
-  </p>
-  <p class="mt-4"><%= link_to_article "what-is-an-etf" %></p>
-  <p class="text-muted text-sm mt-2"><%= t("performers.past") %></p>
-  <%= render "shared/months", months: @page.months, current: @page.month, address: method(:largest_etf_month_address) %>
-</div>
+<%= render "largest_etfs/period", page: @page, period: month_and_year(@page.month), column: l(@page.month, format: "%b %Y"), month: @page.month, years: @page.years %>

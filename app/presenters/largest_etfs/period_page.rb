@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 module LargestEtfs
-  class MonthPage < GroupReturns::MonthPage
-    MEMBERS = LargestUsEtfs
-    BENCHMARKS = [IndexPage::BENCHMARK].freeze
+  class PeriodPage < GroupReturns::PeriodPage
+    def self.members = LargestUsEtfs
+    def self.benchmarks = [IndexPage::BENCHMARK]
 
     def label(performer) = "#{performer.name} (#{performer.symbol})"
     def benchmark = result.benchmarks[IndexPage::BENCHMARK]

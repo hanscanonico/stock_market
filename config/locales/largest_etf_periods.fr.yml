@@ -1,9 +1,9 @@
 fr:
-  largest_etf_months:
+  largest_etf_periods:
     seo:
-      title: "Meilleurs et pires ETF en %{month} : les 100 plus grands"
-      description: "Les 100 plus grands ETF américains classés par performance en %{month}, dividendes compris, combien ont battu le S&P 500, et leur évolution depuis."
-    title: "Les 100 plus grands ETF américains en %{month}"
+      title: "Meilleurs et pires ETF en %{period} : les 100 plus grands"
+      description: "Les 100 plus grands ETF américains classés par performance en %{period}, dividendes compris, combien ont battu le S&P 500, et leur évolution depuis."
+    title: "Les 100 plus grands ETF américains en %{period}"
     back: "← Les plus grands ETF aujourd'hui"
     ahead:
       one: "%{count} fonds sur %{total} a battu le S&P 500, dont la performance a été de %{benchmark}."

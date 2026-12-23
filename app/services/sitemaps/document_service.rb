@@ -58,17 +58,17 @@ module Sitemaps
       lastmod = Assets::PerformersService.call.session_date
       add_localized_urls(builder, "/best-performing-stocks", priority: "0.8", changefreq: "daily", lastmod: lastmod)
       ranking = Assets::PeriodPerformersService
-      finished = ranking.years.map(&:to_s) + period_addresses(months: ranking.months, quarters: ranking.quarters)
+      finished = period_addresses(years: ranking.years, months: ranking.months, quarters: ranking.quarters)
       finished.each do |period|
         add_localized_urls(builder, "/best-performing-stocks/#{period}", priority: "0.7", changefreq: "daily",
                                                                          lastmod: lastmod)
       end
       add_localized_urls(builder, "/cac-40-stocks", priority: "0.8", changefreq: "daily",
                                                     lastmod: Cac40Stocks::IndexPage.build.session_date)
-      add_periods(builder, "/cac-40-stocks", months: Cac40Stocks::MonthPage.months)
+      add_periods(builder, "/cac-40-stocks", years: Cac40Stocks::PeriodPage.years, months: Cac40Stocks::PeriodPage.months)
       add_localized_urls(builder, "/largest-etfs", priority: "0.8", changefreq: "daily",
                                                    lastmod: LargestEtfs::IndexPage.build.session_date)
-      add_periods(builder, "/largest-etfs", months: LargestEtfs::MonthPage.months)
+      add_periods(builder, "/largest-etfs", years: LargestEtfs::PeriodPage.years, months: LargestEtfs::PeriodPage.months)
       add_localized_urls(builder, "/most-volatile-stocks", priority: "0.8", changefreq: "daily",
                                                            lastmod: Volatilities::IndexPage.build.last_date)
     end
@@ -87,14 +87,15 @@ module Sitemaps
       add_index_history(builder)
     end
 
-    def add_periods(builder, path, months:, quarters: [])
-      period_addresses(months: months, quarters: quarters).each do |address|
+    def add_periods(builder, path, **periods)
+      period_addresses(**periods).each do |address|
         add_localized_urls(builder, "#{path}/#{address}", priority: "0.6", changefreq: "monthly")
       end
     end
 
-    def period_addresses(months:, quarters:)
-      months.map { |month| month.strftime("%Y/%m") } + quarters.map { |quarter| "#{quarter.year}/q#{quarter.quarter}" }
+    def period_addresses(months:, quarters: [], years: [])
+      years.map(&:to_s) + months.map { |month| month.strftime("%Y/%m") } +
+        quarters.map { |quarter| "#{quarter.year}/q#{quarter.quarter}" }
     end
 
     def add_index_history(builder)

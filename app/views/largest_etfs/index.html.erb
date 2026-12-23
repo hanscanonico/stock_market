@@ -6,6 +6,9 @@
   <h1 class="text-2xl font-bold"><%= t("largest_etfs.title", year: @page.year) %></h1>
   <% if @page.session_date %>
     <p class="text-muted text-sm mt-1"><%= t("group_returns.session", date: l(@page.session_date, format: :session)) %></p>
+    <% @page.years.each do |year| %>
+      <p class="mt-2"><%= link_to t("largest_etf_periods.title", period: year), largest_etf_year_path(year) %></p>
+    <% end %>
     <% if @page.benchmark && @page.compared.positive? %>
       <p class="mt-4">
         <%= t("largest_etfs.summary.#{@page.period}", year: @page.year,
@@ -25,7 +28,7 @@
     </p>
     <p class="mt-4"><%= link_to_article "what-is-an-etf" %></p>
     <p class="text-muted text-sm mt-2"><%= t("performers.past") %></p>
-    <%= render "shared/months", months: @page.months, current: nil, address: method(:largest_etf_month_address) %>
+    <%= render "shared/months", months: @page.months, current: nil, address: method(:largest_etf_month_address), years: @page.years, year_address: method(:largest_etf_year_path) %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

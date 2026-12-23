@@ -11,6 +11,11 @@ module Assets
       date >= next_month.prev_weekday ? date.beginning_of_month : date.prev_month.beginning_of_month
     end
 
+    # Both exchanges, New York and Paris, open on every year's last weekday.
+    def last_finished_year
+      last_finished_month&.then { |month| month.next_month.year - 1 }
+    end
+
     def finished_months(since:)
       last_month = last_finished_month
       last_month ? (since..last_month).select { |day| day.day == 1 } : []
