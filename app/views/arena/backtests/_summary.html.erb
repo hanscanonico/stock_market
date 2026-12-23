@@ -39,6 +39,8 @@
                            note: arena_counted("arena.backtests.summary.trades", page.trades_count) %>
 </div>
 
+<%= render "arena/backtests/trade_record", record: page.trade_record if page.trade_record&.any? %>
+
 <% unless page.continuous? %>
   <div class="arena-stats">
     <%= render "arena/stat", label: t("arena.backtests.summary.rounds"), value: arena_count(page.rounds_count),

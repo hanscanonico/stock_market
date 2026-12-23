@@ -26,4 +26,15 @@ RSpec.describe ArenaExamplesHelper do
     expect(said(held: false, since: nil))
       .to eq(["in cash, no trade yet", "At the close of Apr 30, 2025, this strategy was in cash and had not traded yet."])
   end
+
+  it "gives a win rate from five closed trades on, and the plain count before", :aggregate_failures do
+    helper.extend(ArenaClaudeHelper)
+    few, enough = [[4, 3], [1200, 900]].map do |closed, won|
+      Arena::TradeRecord.new(closed_trades_count: closed, winning_trades_count: won, average_win_pct: 1,
+                             average_loss_pct: -1, days_invested_pct: nil)
+    end
+
+    expect(helper.arena_win_rate(few)).to eq(["3 of 4", "closed trades, too few for a rate"])
+    expect(helper.arena_win_rate(enough)).to eq(["75%", "900 of 1,200 closed trades"])
+  end
 end

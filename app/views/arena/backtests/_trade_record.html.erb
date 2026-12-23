@@ -1,0 +1,15 @@
+<%# locals: (record:) %>
+<% rate, counted = arena_win_rate(record) %>
+<div class="arena-stats">
+  <%= render "arena/stat", label: t("arena.trade_record.won"), value: rate, note: counted %>
+  <% if record.enough? %>
+    <%= render "arena/stat", label: t("arena.trade_record.average_win"), value: arena_pct(record.average_win_pct),
+                             note: t("arena.trade_record.after_costs") %>
+    <%= render "arena/stat", label: t("arena.trade_record.average_loss"), value: arena_pct(record.average_loss_pct),
+                             note: t("arena.trade_record.after_costs") %>
+  <% end %>
+  <% if record.days_invested_pct %>
+    <%= render "arena/stat", label: t("arena.trade_record.invested"), value: arena_share(record.days_invested_pct),
+                             note: t("arena.trade_record.in_cash") %>
+  <% end %>
+</div>

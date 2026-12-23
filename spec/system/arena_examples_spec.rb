@@ -104,6 +104,29 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_link("See the full result", href: "/alpha-arena/examples/golden-cross/btc-usd")
   end
 
+  it "shows that winning often isn't making more, then one strategy's record", :aggregate_failures do
+    create(:arena_backtest, :example, :often_right, example_key: "rsi_30_70", example_symbol: "SPY", total_return_pct: 2,
+                                                    final_value: 102_000)
+    create(:arena_backtest, :example, :often_right, example_key: "rsi_30_70", example_symbol: "QQQ")
+    create(:arena_backtest, :example, :often_right, example_key: "200_day_average", example_symbol: "SPY",
+                                                    winning_trades_count: 3)
+    create(:arena_backtest, :example, :often_right, example_key: "200_day_average", example_symbol: "QQQ",
+                                                    winning_trades_count: 5)
+    visit arena_examples_path
+
+    expect(page).to have_text("“RSI 30 to 70” won most often: 90% of its trades. It turned $100,000 into $102,000. " \
+                              "“200-day average” won least often, 30% of the time, and ended with $112,000.")
+    expect(page).to have_text("Of the 2 tests on a single asset that won more than half of their trades, 1 beat simply " \
+                              "holding it. Of the 2 that won half or less, 2 did.")
+    within("#win-rates ~ .assets-table-container") do
+      expect(page).to have_css(".arena-benchmark-row", text: /Simply holding — — — 100% \$105,000/)
+      click_link "$102,000"
+    end
+
+    expect(all(".arena-stat").map(&:text))
+      .to include(/winning trades\s+90%\s+9 of 10 closed trades/i, /average loss\s+-8\.00%/i, /time invested\s+20%/i)
+  end
+
   it "turns the rules on one asset into an alert", :js do
     example = create(:arena_backtest, :example, example_key: "200_day_average", example_symbol: "SPY")
     user = create(:user)

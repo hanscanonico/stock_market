@@ -51,6 +51,18 @@ RSpec.describe Arena::ExampleBacktestService do
     expect(example.attributes).to eq(before)
   end
 
+  it "keeps no record of the trades a new run no longer has", :aggregate_failures do
+    described_class.call(example: whole_list)
+    stored = example
+    expect(stored.trade_record).to be_any
+
+    split = instance_double(Arena::Replay::EvenSplit, points: [], size: 0)
+    empty = Arena::Replay::Run.new(rounds: [], skips: {}, data_through: days.last, even_split: split, late_starts: [])
+    Arena::BacktestRecordingService.call(backtest: stored, run: empty)
+
+    expect(stored.reload.trade_record).to be_nil
+  end
+
   it "says which strategy can't run, and why" do
     Assets::Value.delete_all
 
@@ -76,7 +88,10 @@ RSpec.describe Arena::ExampleBacktestService do
 
     expect(Arena::Backtest.asset_examples).to contain_exactly(on_bitcoin.result)
     expect(on_bitcoin).not_to be_due
-    expect(on_bitcoin.result.rounds.first.trades.pluck("symbol")).to all(eq("BTC-USD"))
+    trades = on_bitcoin.result.rounds.first.trades
+    expect(trades.pluck("symbol")).to all(eq("BTC-USD"))
+    expect(on_bitcoin.result.trade_record).to have_attributes(closed_trades_count: trades.pluck("side").count("sell"),
+                                                              days_invested_pct: be_between(1, 99))
     expect(on_bitcoin.result.max_drawdown_pct).to eq(Arena::BacktestPage.for_example(on_bitcoin.result).max_drawdown)
     expect(example.config).not_to include("symbols")
   end

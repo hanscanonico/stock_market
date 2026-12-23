@@ -1,0 +1,22 @@
+en:
+  arena:
+    trade_record:
+      won: "Winning trades"
+      won_of: "%{won} of %{closed} closed trades"
+      few: "%{won} of %{closed}"
+      few_note:
+        one: "closed trade, too few for a rate"
+        other: "closed trades, too few for a rate"
+      average_win: "Average win"
+      average_loss: "Average loss"
+      after_costs: "after costs"
+      invested: "Time invested"
+      in_cash: "in cash on the other days"
+      closed:
+        one: "%{number} closed trade"
+        other: "%{number} closed trades"
+      heading: "Do strategies that win more often make more money?"
+      answer: "On the S&P 500, “%{most}” won most often: %{most_share} of its trades. It turned %{stake} into %{most_value}. “%{least}” won least often, %{least_share} of the time, and ended with %{least_value}."
+      often: "Of the %{total} tests on a single asset that won more than half of their trades, %{won} beat simply holding it."
+      seldom: "Of the %{total} that won half or less, %{won} did."
+      note: "The table is for the S&P 500 (SPY), after costs. Tests with fewer than %{count} closed trades are left out here and in the counts above. A win rate says how often, not how much. The size of the wins and losses counts too, and so do the days spent in cash while the market rises."

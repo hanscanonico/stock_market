@@ -32,6 +32,8 @@ module Arena
       values.first if values.one?
     end
 
+    def win_rates = @win_rates ||= WinRates.new(@stored.values)
+
     def counts
       results = @stored.values
       { total: results.size, won: results.count(&:beat_holding?), calmer: results.count(&:fell_less?) }
