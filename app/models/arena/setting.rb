@@ -63,7 +63,7 @@ module Arena
 
     def scale
       return Rulebook::LIMITS.fetch(field.to_sym) if limit?
-      return (1..) if field == "period"
+      return indicator_config.workable_periods if field == "period"
 
       indicator_config.pane.values_at("yMin", "yMax").then { |low, high| low..high }
     end

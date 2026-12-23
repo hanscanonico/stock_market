@@ -60,9 +60,10 @@ RSpec.describe Arena::Setting do
     expect(steps.map { |step| level.moved(step) }).to eq([-0.04, -0.045, -0.055, -0.06])
   end
 
-  it "leaves out a step past the end of the indicator's scale or of what a limit may be", :aggregate_failures do
+  it "leaves out a step past the end of the indicator's scale or of what a period or a limit may be", :aggregate_failures do
     { ["rsi", "sell_level", 90] => [-20, -10, 10], ["williams_r", "buy_level", -90] => [-20, -10, 10],
-      ["cci", "sell_level", 200] => [-20, -10, 10, 20], [nil, "trailing_stop", 80] => [-20, -10, 10],
+      ["cci", "sell_level", 200] => [-20, -10, 10, 20], ["rsi", "period", 2] => [10, 20],
+      ["sma", "period", 230] => [-20, -10], [nil, "trailing_stop", 80] => [-20, -10, 10],
       [nil, "stop_loss", 1] => [10, 20] }.each do |(indicator, field, value), steps|
       expect(described_class.new(indicator: indicator, field: field, value: value).steps).to eq(steps)
     end
