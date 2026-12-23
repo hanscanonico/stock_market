@@ -45,6 +45,7 @@ RSpec.describe "Arena::Backtests" do
       form = response.parsed_body
       expect(form.css("select[name='config[symbols][]'] option[selected]").pluck("value")).to eq(["NVDA"])
       expect(form.css(".arena-template").pluck("href")).to all(include("#{CGI.escape('config[symbols][]')}=NVDA"))
+      expect(form.css(".arena-template").pluck("rel")).to all(eq("nofollow"))
       expect(form.text).to include("This test runs only on Nvidia (NVDA).")
       expect(form.text).not_to include("See the full result")
     end

@@ -2,7 +2,7 @@
 <div class="arena-templates mb-4">
   <% form.templates.each do |template| %>
     <%= link_to new_arena_backtest_path(form.template_params(template)),
-                class: "arena-template", aria: { current: ("true" if template == form.template) } do %>
+                class: "arena-template", rel: "nofollow", aria: { current: ("true" if template == form.template) } do %>
       <strong><%= template.name %></strong>
       <span class="text-sm text-muted hidden-mobile"><%= template.pitch %></span>
     <% end %>
