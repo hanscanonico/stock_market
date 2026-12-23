@@ -1,0 +1,29 @@
+<section id="record" class="mb-6">
+  <h2 class="text-lg font-semibold mb-1"><%= t("arena.record.title") %></h2>
+  <p class="mb-3"><%= arena_record_summary(record) %></p>
+  <div class="assets-table-container arena-purchases">
+    <table class="assets-table arena-singles">
+      <thead>
+        <tr>
+          <th><%= t("arena.picks.strategy") %></th>
+          <th class="text-right"><%= t("arena.table.beaten") %></th>
+          <th class="text-right"><%= t("arena.claude.table.average_gap") %></th>
+          <th class="text-right"><%= t("arena.table.wins") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% record.tallies.each do |tally| %>
+          <tr class="<%= "arena-benchmark-row" if tally == record.baseline %>">
+            <th scope="row"><%= link_to_if tally.agents.any?, tally.name, tally.agents.any? && alpha_arena_agent_path(tally.agents.first.slug) %></th>
+            <td class="font-mono text-right nowrap"><%= t("arena.table.beaten_of", beaten: tally.beaten, count: tally.finished) %></td>
+            <td class="font-mono text-right nowrap <%= arena_return_class(tally.average_edge) %>"><%= arena_points(tally.average_edge) %></td>
+            <td class="font-mono text-right"><%= tally.wins %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <div class="arena-notes text-xs text-muted mt-4">
+    <p><%= t("arena.record.note", count: record.class::MIN_ROUNDS) %></p>
+  </div>
+</section>

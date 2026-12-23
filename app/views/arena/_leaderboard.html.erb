@@ -69,6 +69,7 @@
     <% end %>
     <p><%= t("arena.benchmark.note") %></p>
     <p><%= t("arena.slippage", min: leaderboard.slippage_range_bps.first, max: leaderboard.slippage_range_bps.last) %></p>
+    <p><%= t("arena.record.whole_rounds") %></p>
     <% if leaderboard.averages? %>
       <p><%= t("arena.min_sample", count: leaderboard.min_settled_rounds) %></p>
     <% end %>

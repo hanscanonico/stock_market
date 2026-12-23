@@ -3,6 +3,25 @@
 require "rails_helper"
 
 RSpec.describe Arena::Round do
+  describe ".on_record" do
+    let(:agent) { create(:arena_agent, horizon: "month") }
+
+    it "keeps the finished rounds that were played from their first day, in the order asked for" do
+      full = [2, 1].map { |ago| create(:arena_round, :on_record, agent: agent, day: Date.new(2026, 12, 1) << ago) }
+      create(:arena_round, :on_record, agent: agent, day: Date.new(2026, 9, 1), started_on: Date.new(2026, 9, 7))
+      create(:arena_round, :on_record, agent: agent, day: Date.new(2026, 8, 1), benchmark_return_pct: nil)
+      create(:arena_round, agent: agent, started_on: Date.new(2026, 12, 1), ends_on: Date.new(2026, 12, 31))
+
+      expect(agent.rounds.order(started_on: :desc).on_record).to eq(full.reverse)
+    end
+
+    it "is empty until a round has finished" do
+      create(:arena_round, agent: agent)
+
+      expect(described_class.on_record.group(:arena_agent_id).count).to eq({})
+    end
+  end
+
   describe "#settle!" do
     it "records the return net of starting cash and marks the round settled" do
       round = create(:arena_round, starting_cash: 100_000)

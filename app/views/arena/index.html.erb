@@ -7,6 +7,12 @@
       <span class="eyebrow"><%= t("arena.title") %></span>
       <h1 class="arena-title"><%= t("arena.headline") %></h1>
       <p class="arena-lead"><%= t("arena.lead") %></p>
+      <% if !turbo_frame_request? && @leaderboard.record.any? %>
+        <p>
+          <%= arena_record_answer(@leaderboard.record) %>
+          <%= link_to t("arena.record.see"), arena_results_path(horizon: Arena::Agent::SHORTEST_HORIZON, anchor: "record") %>
+        </p>
+      <% end %>
       <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
     </header>
     <div class="flex gap-2 items-center">

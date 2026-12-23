@@ -5,7 +5,7 @@ module Arena
     HORIZONS = Arena::Agent::HORIZONS
     MIN_SETTLED_ROUNDS = 5
 
-    NO_RECORD = { settled_rounds: 0, beaten_rounds: 0, avg_return: nil }.freeze
+    NO_RECORD = { settled_rounds: 0, beaten_rounds: 0, avg_return: nil, wins: 0 }.freeze
     BenchmarkRow = Data.define(:since, :return_pct)
 
     def self.build(params:, viewer: nil, ability: Ability.new(viewer))
@@ -92,6 +92,9 @@ module Arena
 
     def picks = @picks ||= StrategyPicks.build
 
+    # Of the shortest rounds, which are the most numerous and follow one another.
+    def record = @record ||= StrategyRecord.build(Arena::Agent::SHORTEST_HORIZON)
+
     def ai_chart
       return @ai_chart if defined?(@ai_chart)
 
@@ -131,17 +134,15 @@ module Arena
       @open_rounds ||= Arena::Round.where(arena_agent_id: agents.map(&:id), status: "open").index_by(&:arena_agent_id)
     end
 
-    def wins
-      @wins ||= Arena::Round.where(arena_agent_id: agents.map(&:id), rank: 1).group(:arena_agent_id).count
-    end
-
     def records
       @records ||= begin
-        settled = Arena::Round.status_settled.where(arena_agent_id: agents.map(&:id)).group(:arena_agent_id)
+        settled = Arena::Round.where(arena_agent_id: agents.map(&:id)).on_record.group(:arena_agent_id)
         averages = settled.having("COUNT(*) >= ?", MIN_SETTLED_ROUNDS).average(:return_pct)
         beaten = settled.beat_benchmark.count
+        wins = settled.where(rank: 1).count
         settled.count.to_h do |id, count|
-          [id, { settled_rounds: count, beaten_rounds: beaten.fetch(id, 0), avg_return: averages[id] }]
+          [id, { settled_rounds: count, beaten_rounds: beaten.fetch(id, 0), avg_return: averages[id],
+                 wins: wins.fetch(id, 0) }]
         end
       end
     end
@@ -162,7 +163,6 @@ module Arena
         current_return: current_return,
         edge: benchmark_return && (current_return - benchmark_return),
         joined_on: (round.started_on if round && round.started_on > board_start),
-        wins: wins.fetch(agent.id, 0),
         fees_paid: round&.fees_paid,
         trades_count: round&.trades_count,
         **records.fetch(agent.id, NO_RECORD)

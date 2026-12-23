@@ -792,7 +792,7 @@ en:
     reference: "The format echoes Nof1's Alpha Arena, where AI models traded crypto with real money over a fixed season."
     hypothetical: "Hypothetical results: no real trades are placed and no real money is involved. Simulated performance does not predict future returns."
     valued_on: "Figures are updated once a day. These are from the closes of %{date}."
-    min_sample: "Avg Return appears once an agent has settled %{count} rounds."
+    min_sample: "Avg Return appears once an agent has finished %{count} full rounds."
     slippage: "Returns are net of trading costs. Fees Paid counts commission plus slippage: buys fill above the daily close and sells below it, by %{min} to %{max} basis points depending on the asset class. An asset isn't bought or sold on a day its market is closed, except on a round's first day."
     benchmark:
       name: "S&P 500 (SPY)"
@@ -907,8 +907,8 @@ en:
       since: "Since %{date}"
       same_days: "Over the same days"
       beaten:
-        one: "Beat it in %{count} of %{settled} settled rounds"
-        other: "Beat it in %{count} of %{settled} settled rounds"
+        one: "Beat it in %{count} of %{settled} full rounds"
+        other: "Beat it in %{count} of %{settled} full rounds"
       portfolio_value: "Portfolio value"
       cash_and_costs: "%{cash} in cash, %{costs} paid in costs"
       max_drawdown: "Worst drop from a high"

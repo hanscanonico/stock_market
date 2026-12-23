@@ -55,14 +55,6 @@ module Arena
       opens_round_on?(date) || Arena::Calendar.rebalance_due?(horizon, current_round.started_on, date)
     end
 
-    def wins
-      rounds.where(rank: 1).count
-    end
-
-    def average_return
-      rounds.where(status: "settled").average(:return_pct)
-    end
-
     def fee_schedule_for(category)
       return Arena::FeeSchedule::FRICTIONLESS if config["frictionless"]
 

@@ -2,7 +2,7 @@ en:
   arena:
     results:
       headline: "Who won each round of the Arena"
-      lead: "Every finished round, newest first: the winner, what the S&P 500 made over the same days, and how many agents beat it."
+      lead: "The winner of every finished round, what the S&P 500 made over the same days, and how many agents beat it."
       eyebrow: "Alpha Arena results, %{horizon}"
       back: "← All finished rounds"
       day: "%b %-d"
@@ -19,6 +19,7 @@ en:
       last: "Last finished round (%{horizon}), %{period}: %{result}"
       see: "See the standings"
       all: "All finished rounds"
+      rounds: "Every finished round, newest first"
       empty: "No round of this length has finished yet."
       first_end: "No round of this length has finished yet. The first one ends on %{date}."
       chart:

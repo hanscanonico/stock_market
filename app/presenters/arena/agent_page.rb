@@ -92,11 +92,11 @@ module Arena
     end
 
     def settled_count
-      @settled_count ||= settled_rounds.count
+      @settled_count ||= settled_rounds.on_record.count
     end
 
     def beaten_count
-      @beaten_count ||= settled_rounds.beat_benchmark.count
+      @beaten_count ||= settled_rounds.on_record.beat_benchmark.count
     end
 
     def positions

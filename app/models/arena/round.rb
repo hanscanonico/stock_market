@@ -26,6 +26,17 @@ module Arena
 
     scope :beat_benchmark, -> { where("return_pct > benchmark_return_pct") }
 
+    # The finished rounds that every page counts in a record: only those played from the first day of their calendar
+    # block, or a week that began late would count as a full one.
+    def self.on_record
+      finished = status_settled.where.not(return_pct: nil).where.not(benchmark_return_pct: nil)
+      windows = finished.unscope(:order, :limit, :offset, :group).distinct.pluck(:horizon, :ends_on)
+      first_days = windows.map do |horizon, ends_on|
+        [horizon, Calendar.window_for(horizon, ends_on)[:started_on]]
+      end
+      first_days.empty? ? none : finished.where(%i[horizon started_on] => first_days)
+    end
+
     # Against the benchmark over each round's own days, as on the leaderboard, so one opened late is ranked with
     # the others. Rounds end together but don't all start together.
     def self.rank_cohort!(horizon:, ends_on:)

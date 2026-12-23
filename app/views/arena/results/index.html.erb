@@ -19,6 +19,9 @@
   <% if @results.rounds.empty? %>
     <p class="text-muted text-center mt-6"><%= arena_no_result_text(@results) %></p>
   <% else %>
+    <%= render "arena/results/record", record: @results.record if @results.record.any? %>
+
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.results.rounds") %></h2>
     <div class="assets-table-container">
       <table class="assets-table">
         <thead>
