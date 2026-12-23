@@ -176,6 +176,25 @@ RSpec.describe "Saved Screeners", :js do
     end
   end
 
+  describe "running a screen saved on the watchlist" do
+    before do
+      unwatched = create(:stock, symbol: "MSFT")
+      20.times { |i| create(:stock_value, asset: unwatched, date: (25 - i).days.ago, close: 100.0 + (i * 2.0)) }
+      create(:watchlist_item, user: user, asset: stock)
+      create(:saved_screener, user: user, category: "watchlist", comparator: "is_above", threshold: 1)
+    end
+
+    it "scans the watchlist alone", :aggregate_failures do
+      visit saved_screeners_path
+      click_link I18n.t("saved_screeners.actions.run_now")
+
+      within("#screener_results") do
+        expect(page).to have_text("AAPL")
+        expect(page).to have_no_text("MSFT")
+      end
+    end
+  end
+
   describe "free user at the saved-screen quota" do
     let(:user) { create(:user) }
     let!(:screener) { create(:saved_screener, user: user, name: "My only screen") }
