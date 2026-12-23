@@ -107,7 +107,7 @@ RSpec.describe "IndicatorAlerts" do
 
     it "shows what alerts do, in the visitor's language", :aggregate_failures do
       get indicator_alerts_path
-      expect(response).to redirect_to("/stock-alerts")
+      expect(response).to have_http_status(:found).and redirect_to("/stock-alerts")
 
       get indicator_alerts_path, headers: { "Accept-Language" => "fr" }
       expect(response).to redirect_to("/fr/stock-alerts")
@@ -118,6 +118,13 @@ RSpec.describe "IndicatorAlerts" do
       sign_in_through_the_form
 
       expect(response).to redirect_to(indicator_alerts_path)
+    end
+
+    it "forgets a link that was only hovered" do
+      get indicator_alerts_path, headers: { "X-Sec-Purpose" => "prefetch" }
+      sign_in_through_the_form
+
+      expect(response).to redirect_to(root_path)
     end
 
     it "leaves an alert that is waiting where it was", :aggregate_failures do
