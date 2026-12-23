@@ -94,6 +94,14 @@
 
 <p>C'est pourquoi les portefeuilles diversifiés qui intègrent de l'or en détiennent généralement une part modeste et la rééquilibrent : alléger après une forte hausse, renforcer après une chute. Une forte allocation à l'or rend la performance de long terme dépendante d'un seul actif sans revenu. Pour articuler les différentes briques, lisez <%= link_to_article "asset-allocation-diversification" %>, et pour le côté actions de la comparaison, <%= link_to_article "sp-500-historical-returns" %>.</p>
 
+<h3>Qu'auraient changé 10 % d'or ?</h3>
+
+<p>Ce tableau prend toutes les années de départ depuis 2005, première année complète de GLD, et compare les actions américaines seules à une répartition de neuf dixièmes d'actions et un dixième d'or. Ces 10 % servent d'exemple pour mesurer, pas d'objectif.</p>
+
+<%= article_gold_share stocks: "SPY", gold: "GLD" %>
+
+<p>Trois réserves. Ces départs ne sont pas autant d'essais distincts : beaucoup partagent le même krach, comme celui du début de 2020. L'historique de GLD comprend les fortes hausses de l'or de 2005 à 2011 et de 2024-2025, ce qui avantage la répartition ; de 1980 au début des années 2000, l'or a reculé pendant que les actions se multipliaient. Et un dixième d'or amortit un krach sans l'éviter : commencée en 2005, 2006 ou 2007, la répartition a tout de même perdu environ la moitié de sa valeur entre son sommet de 2007 et mars 2009.</p>
+
 <p>Pour comparer des achats mensuels d'or et de S&amp;P 500 depuis 2005, lancez la comparaison dans le simulateur.</p>
 
 <p class="article-cta"><%= link_to "Comparer l'or et le S&P 500 dans le simulateur", article_simulation_path("GLD", amount: 200, start_date: "2005-01-01", compare_with: "^SP500TR"), class: "btn btn-primary" %></p>

@@ -95,11 +95,18 @@ fr:
         basis: "Part des mois de départ où l'investissement en une fois était devant 12 parts mensuelles, un mois après la dernière part. Avance médiane : en pourcentage de la somme."
         caption_html: "%{name} : départs de %{from} à %{to}."
         costs: "Le S&P 500 compte ses dividendes, pas le CAC 40. L'argent en attente ne rapporte rien. Les frais et les impôts ne sont pas comptés."
-      rebalancing:
-        table: "Une répartition 60/40 rééquilibrée chaque année ou jamais, par année de départ"
+      mix_table:
         start: "Départ"
         return: "Rendement par an, en %"
         fall: "Pire baisse, en %"
+      gold_share:
+        table: "Actions américaines seules ou avec 10 % d'or, par année de départ"
+        stocks_alone: "Actions seules"
+        with_gold: "10 % d'or"
+        caption_html: "Actions seules : %{stocks}. 10 %% d'or : 90 %% de %{stocks} et 10 %% de %{gold}, ramenés à 90/10 à la dernière clôture de chaque année. Achat à la dernière clôture avant l'année de départ, conservation jusqu'à la dernière clôture de %{last}. Pire baisse : d'un sommet à un creux suivant, en clôtures quotidiennes. En dollars, dividendes réinvestis. Les frais de transaction et les impôts ne sont pas comptés."
+        summary: "Avec 10 %% d'or, la pire baisse a été moins forte pour %{smaller} des %{starts} départs, et le rendement plus élevé pour %{higher} d'entre eux."
+      rebalancing:
+        table: "Une répartition 60/40 rééquilibrée chaque année ou jamais, par année de départ"
         yearly: "Rééqui\u00ADlibrée"
         never: "Telle quelle"
         caption_html: "60 %% de %{stocks} et 40 %% de %{bonds}, achetés à la dernière clôture avant l'année de départ et gardés jusqu'à la dernière clôture de %{last}. Rééquilibrée : ramenée à 60/40 à la dernière clôture de chaque année. Telle quelle : jamais touchée. Pire baisse : d'un sommet à un creux suivant, en clôtures quotidiennes. En dollars, distributions réinvesties. Les frais et les impôts ne sont pas comptés."

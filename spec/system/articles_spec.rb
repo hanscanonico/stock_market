@@ -7,6 +7,7 @@ RSpec.describe "Articles" do
     driven_by(:rack_test)
   end
 
+  def headings(table) = table.all("thead tr:last-child th").map { |cell| cell.text.delete("\u00AD") }.first(2)
   def rows(table) = table.all("tbody tr").map { |row| row.all("th, td").map { |cell| cell.text.squish }.join(" | ") }
 
   it "reaches the articles from the navbar" do
@@ -138,14 +139,29 @@ RSpec.describe "Articles" do
       it "compares a yearly rebalanced mix with one left alone, in both languages", :aggregate_failures do
         visit article_path("portfolio-rebalancing")
         within(find("th", text: "Return per year, %").ancestor("figure")) do
+          expect(headings(find("table"))).to eq(["Rebalanced", "Left alone"])
           expect(rows(find("table"))).to eq(["2019 | 2.3 | 0.0 | 30.0 | 37.5"])
           expect(page).to have_text("60% SPY and 40% AGG").and have_text("held to the last close of 2023")
         end
-        expect(page).to have_text("The mix left alone returned more from 0 of the 1 starts, and its worst fall was deeper from 1 of them. " \
+        expect(page).to have_text("The mix left alone returned more in 0 of the 1 starts, and its worst fall was deeper in 1 of them. " \
                                   "Started in 2019 and never touched, it held 60% stocks at the end of 2023.")
 
         visit "/fr/articles/reequilibrer-son-portefeuille"
         expect(rows(find("th", text: "Rendement par an").ancestor("table"))).to eq(["2019 | 2,3 | 0,0 | 30,0 | 37,5"])
+      end
+
+      it "compares stocks alone with a tenth in gold, in both languages", :aggregate_failures do
+        Asset.find_by!(symbol: "AGG").update!(symbol: "GLD")
+        visit article_path("gold-vs-stocks")
+        within(find("th", text: "Worst fall, %").ancestor("figure")) do
+          expect(headings(find("table"))).to eq(["Stocks only", "10% gold"])
+          expect(rows(find("table"))).to eq(["2019 | 0.0 | 0.9 | 50.0 | 45.0"])
+          expect(page).to have_text("90% SPY and 10% GLD").and have_text("held to the last close of 2023")
+        end
+        expect(page).to have_text("With 10% in gold, the worst fall was smaller in 1 of the 1 starts, and the return was higher in 1 of them.")
+
+        visit "/fr/articles/or-vs-actions"
+        expect(rows(find("th", text: "Pire baisse").ancestor("table"))).to eq(["2019 | 0,0 | 0,9 | 50,0 | 45,0"])
       end
     end
 

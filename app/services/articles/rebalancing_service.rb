@@ -4,14 +4,13 @@ module Articles
   # A 60/40 mix put back to its target at each year's last close, against the same mix left alone.
   class RebalancingService
     include Callable
-    include ArticleDataQueries
-    include FinishedMonths
+    include YearlyMixes
 
     STOCKS = 0.6
-    MIN_YEARS = 5
 
-    Mix = Data.define(:yearly_return, :worst_fall)
-    Row = Data.define(:year, :rebalanced, :untouched)
+    Row = Data.define(:year, :rebalanced, :untouched) do
+      def mixes = [rebalanced, untouched]
+    end
     Result = Data.define(:stocks, :bonds, :last_year, :rows, :final_stocks) do
       def higher_returns = rows.count { |row| row.untouched.yearly_return > row.rebalanced.yearly_return }
 
@@ -30,57 +29,21 @@ module Articles
     private
 
     def compute(assets)
-      years = full_years(shared_days(assets))
-      starts = years.keys[..-MIN_YEARS]
-      return if starts.blank?
+      starts = years_held_by_start(assets)
+      return if starts.empty?
 
-      Result.new(stocks: series_for(assets.first), bonds: series_for(assets.last), last_year: years.keys.last,
-                 rows: starts.map { |year| row(years.select { |later, _| later >= year }) },
-                 final_stocks: final_stocks(years.values))
+      longest = starts.values.first
+      Result.new(stocks: series_for(assets.first), bonds: series_for(assets.last), last_year: longest.keys.last,
+                 rows: starts.map { |year, years| row(year, years) }, final_stocks: final_stocks(longest))
     end
 
-    def shared_days(assets)
-      stocks, bonds = assets.map { |asset| closes_since_last_hole(asset).to_h }
-      days = stocks.filter_map { |date, close| [date, [close, bonds[date]]] if bonds.key?(date) }
-      contiguous_segments(days).last || []
-    end
-
-    # Each year's days, from the last close of the year before. Only the last run of years without a gap.
-    def full_years(days)
-      ends = month_ends(days).keys.select { |month| month.month == 12 }.map(&:year)
-      run = ends.slice_when { |year, following| following > year + 1 }.to_a.last || []
-      by_year = days.group_by { |date, _| date.year }
-      run.each_cons(2).to_h { |before, year| [year, [by_year[before].last, *by_year[year]]] }
-    end
-
-    def row(years)
-      Row.new(year: years.keys.first, rebalanced: mix(rebalanced(years.values), years.size),
-              untouched: mix(growth(years.values.flatten(1)), years.size))
-    end
-
-    def rebalanced(years)
-      value = 1.0
-      years.flat_map { |days| growth(days).map { |change| value * change }.tap { |values| value = values.last } }
-    end
-
-    # What a mix bought at the first close is worth each day.
-    def growth(days)
-      stock, bond = days.first.last
-      days.map { |_, (stock_now, bond_now)| (STOCKS * stock_now / stock) + ((1 - STOCKS) * bond_now / bond) }
-    end
-
-    def mix(values, years)
-      Mix.new(yearly_return: change_percent(1, values.last**(1.0 / years)), worst_fall: worst_fall(values))
-    end
-
-    def worst_fall(values)
-      peak = 0
-      values.map { |value| -change_percent(peak = [peak, value].max, value) }.max
+    def row(year, years)
+      Row.new(year: year, rebalanced: rebalanced(years, STOCKS), untouched: untouched(years, STOCKS))
     end
 
     def final_stocks(years)
-      days = years.flatten(1)
-      100 * STOCKS * days.last.last.first / days.first.last.first / growth(days).last
+      days = years.values.flatten(1)
+      100 * STOCKS * days.last.last.first / days.first.last.first / growth(days, STOCKS).last
     end
   end
 end

@@ -95,15 +95,22 @@ en:
         basis: "Share of starting months in which the lump sum was ahead of 12 monthly parts, one month after the last part. Median lead: in percent of the sum."
         caption_html: "%{name}: starts from %{from} to %{to}."
         costs: "The S&P 500 includes its dividends, the CAC 40 doesn't. Waiting cash earns nothing. Fees and taxes are not counted."
-      rebalancing:
-        table: "A 60/40 mix rebalanced yearly or never, by starting year"
+      mix_table:
         start: "Start"
         return: "Return per year, %"
         fall: "Worst fall, %"
+      gold_share:
+        table: "US stocks alone or with 10% gold, by starting year"
+        stocks_alone: "Stocks only"
+        with_gold: "10% gold"
+        caption_html: "Stocks only: %{stocks}. 10%% gold: 90%% %{stocks} and 10%% %{gold}, put back to 90/10 at each year's last close. Bought at the last close before the starting year and held to the last close of %{last}. Worst fall: from a high to a later low, on daily closes. In dollars, dividends reinvested. Trading costs and taxes are not counted."
+        summary: "With 10%% in gold, the worst fall was smaller in %{smaller} of the %{starts} starts, and the return was higher in %{higher} of them."
+      rebalancing:
+        table: "A 60/40 mix rebalanced yearly or never, by starting year"
         yearly: "Rebal\u00ADanced"
         never: "Left alone"
         caption_html: "60%% %{stocks} and 40%% %{bonds}, bought at the last close before the starting year and held to the last close of %{last}. Rebalanced: put back to 60/40 at each year's last close. Left alone: never touched. Worst fall: from a high to a later low, on daily closes. In dollars, distributions reinvested. Fees and taxes are not counted."
-        summary: "The mix left alone returned more from %{higher} of the %{starts} starts, and its worst fall was deeper from %{deeper} of them. Started in %{first} and never touched, it held %{stocks} stocks at the end of %{last}."
+        summary: "The mix left alone returned more in %{higher} of the %{starts} starts, and its worst fall was deeper in %{deeper} of them. Started in %{first} and never touched, it held %{stocks} stocks at the end of %{last}."
       missed_best_days:
         scenario: "Scenario"
         annualized: "Annual return"

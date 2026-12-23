@@ -95,6 +95,14 @@
 
 <p>That is why diversified portfolios that include gold usually hold a modest slice and rebalance it: selling some gold after it has surged and adding after it has slumped. A large gold allocation makes long-run returns depend on a single asset with no income. For how the pieces fit together, read <%= link_to_article "asset-allocation-diversification" %>, and for the stock side of the comparison, <%= link_to_article "sp-500-historical-returns" %>.</p>
 
+<h3>What would 10% in gold have changed?</h3>
+
+<p>This table takes every starting year since 2005, GLD's first full year, and compares US stocks alone with a mix of nine tenths in stocks and one tenth in gold. The 10% is an example to measure with, not a target.</p>
+
+<%= article_gold_share stocks: "SPY", gold: "GLD" %>
+
+<p>Three limits to keep in mind. These starts are not separate tests: many share the same crash, such as that of early 2020. GLD's history includes gold's strong runs of 2005 to 2011 and 2024–25, which flatters the mix; from 1980 to the early 2000s, gold lost ground while stocks multiplied. And a tenth in gold softens a crash without preventing it: started in 2005, 2006 or 2007, the mix still lost about half of its value from its 2007 high to March 2009.</p>
+
 <p>To see how monthly purchases of gold would have compared with the S&amp;P 500 since 2005, run the comparison in the simulator.</p>
 
 <p class="article-cta"><%= link_to "Compare gold and the S&P 500 in the simulator", article_simulation_path("GLD", amount: 200, start_date: "2005-01-01", compare_with: "^SP500TR"), class: "btn btn-primary" %></p>
