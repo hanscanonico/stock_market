@@ -12,6 +12,11 @@ RSpec.shared_context "with live quotes" do
                           opens_at: 1.hour.ago, closes_at: 1.hour.from_now, fetched_at: Time.current, points: points, drawn_at: drawn_at, **attributes)
   end
 
+  # The last trade in New York before the opening or after the close of December 23.
+  def extended_hours(session = nil, **trade)
+    LiveQuotes::ExtendedHours.new(opens_at: Time.utc(2026, 12, 23, 9), closes_at: Time.utc(2026, 12, 24, 1), session: session, **trade)
+  end
+
   def market_mover(symbol, at: Time.current, **attributes)
     LiveQuotes::MarketMovers::Mover.new(symbol: symbol, name: "#{symbol} Inc.", price: 10.0, change_percent: 5.0,
                                         volume: 6_000_000, at: at, **attributes)

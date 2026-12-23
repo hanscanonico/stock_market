@@ -29,6 +29,10 @@ en:
       at_low: "Now at or below the low, %{percent} below the high."
       between: "Now %{percent} below the high."
     chart_periods: "Period of the chart"
+    extended:
+      before: "Pre-market"
+      after: "After hours"
+      change: "%{change} from the close"
     day:
       name: "1 day"
       range: "Day's range: %{low} to %{high}"

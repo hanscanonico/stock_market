@@ -16,9 +16,9 @@ module PriceSources
       zone = ActiveSupport::TimeZone[@meta[:exchangeTimezoneName].to_s]
       return unless zone && prices.values.all? { |price| price&.positive? } && times.values.all?
 
-      LiveQuotes::Quote.new(symbol: symbol, zone: zone.name, fetched_at: @now, points: points, drawn_at: (@now if @day),
-                            low: in_units(@meta[:regularMarketDayLow]), high: in_units(@meta[:regularMarketDayHigh]),
-                            **prices, **times)
+      LiveQuotes::Quote.new(symbol: symbol, zone: zone.name, fetched_at: @now, points: points, extended: extended,
+                            drawn_at: (@now if @day), low: in_units(@meta[:regularMarketDayLow]),
+                            high: in_units(@meta[:regularMarketDayHigh]), **prices, **times)
     end
 
     def week(symbol) = LiveQuotes::Week.new(symbol: symbol, points: trades, fetched_at: @now)
@@ -63,11 +63,34 @@ module PriceSources
     def coin? = @meta[:exchangeTimezoneName] == "UTC"
 
     # The single point of an answer without the day is the current price.
-    def points = (trades if @day)
+    def points = (trades.reject { |at, _| extended_session(at) } if @day)
 
     def trades
       closes = @answer.dig(:indicators, :quote, 0, :close).to_a
-      @answer[:timestamp].to_a.zip(closes).filter_map { |at, close| [at, in_units(close)] if close }
+      @trades ||= @answer[:timestamp].to_a.zip(closes).filter_map { |at, close| [at, in_units(close)] if close }
+    end
+
+    def extended
+      return unless @day && extended_periods.any?
+
+      opening, closing = @meta[:currentTradingPeriod].values_at(:pre, :post)
+      hours = LiveQuotes::ExtendedHours.new(opens_at: Time.zone.at(opening[:start]),
+                                            closes_at: Time.zone.at(closing[:end]))
+      at, price = trades.last
+      session = at && extended_session(at)
+      session ? hours.with(at: Time.zone.at(at), price: price, session: session) : hours
+    end
+
+    def extended_session(at)
+      extended_periods.find { |_, periods| periods.any? { |period| (period[:start]...period[:end]).cover?(at) } }&.first
+    end
+
+    # Only for symbols that trade outside the session; the periods of others come as a plain list.
+    def extended_periods
+      periods = @meta[:tradingPeriods]
+      return {} unless periods.is_a?(Hash)
+
+      @extended_periods ||= { before: periods[:pre].to_a.flatten, after: periods[:post].to_a.flatten }
     end
 
     def in_units(price) = price && (price / unit)

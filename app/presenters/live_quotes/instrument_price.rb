@@ -6,6 +6,7 @@ module LiveQuotes
     # Seconds. Four quotes in five are there one second after they were asked for.
     WHEN_AWAITED = 1
     WHILE_TRADING = 15
+    WHILE_EXTENDED = 60
     WITHOUT_A_QUOTE = 60
     WHEN_CLOSED = 300
     # Between a share's last close here and the source's previous one: our closes only learn of a split at night.
@@ -78,6 +79,14 @@ module LiveQuotes
       ([@quote.low, @quote.high, *day_chart&.prices].minmax if quoted? && @quote.low&.positive? && @quote.high)
     end
 
+    # The last trade before the opening or after the close, if the session hasn't had a price since.
+    def extended
+      hours = @quote.extended if same_session?
+      hours if hours&.at && hours.at > @quote.at
+    end
+
+    def extended_change = (((extended.price / @quote.price) - 1) * 100).round(2)
+
     def stale? = @quote.nil? || @quote.stale?(@now)
     def undrawn? = @quote.nil? || @quote.undrawn?(@now)
     def week_awaited? = period == :week && WeekBoard.awaited?(asset.symbol)
@@ -88,8 +97,9 @@ module LiveQuotes
 
     def pace
       return WITHOUT_A_QUOTE if @quote.nil?
+      return WHILE_TRADING if @quote.trading?(@now)
 
-      @quote.trading?(@now) ? WHILE_TRADING : until_the_opening
+      @quote.extended_trading?(@now) ? WHILE_EXTENDED : until_the_opening
     end
 
     private
