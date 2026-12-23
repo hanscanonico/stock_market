@@ -22,16 +22,7 @@
   min-width: 0;
 }
 
-.sort-link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.sort-link--active {
+.screener-results .sort-link--active {
   color: var(--accent);
   font-weight: var(--font-weight-semibold);
-}
-
-.sort-link:hover {
-  text-decoration: underline;
 }
