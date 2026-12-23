@@ -88,6 +88,20 @@ RSpec.describe "Guides on a phone", :js do
     end
   end
 
+  it "show the whole table of doubling times on a 320 px screen", :aggregate_failures do
+    months = Array.new(26 * 12) { |i| Date.new(1988, 1, 1) >> i }
+    index = create(:index, symbol: "^SP500TR", name: "S&P 500 with dividends reinvested")
+    seed_asset_values(index, months) { |_date, i| { close: 100 * (1.005**i) } }
+    emulate_width(320)
+
+    %w[/articles/compound-interest-investing /fr/articles/interets-composes-investissement].each do |path|
+      visit path
+
+      expect(page).to have_css(".article-table-wrap[role=region] tbody th", count: 5)
+      expect(hidden_widths).to eq([0]), path
+    end
+  end
+
   it "show the whole table of dividend funds in crashes on a 320 px screen", :aggregate_failures do
     months = Array.new(74) { |i| Date.new(2009, 11, 1) >> i }
     closes = months.map { |date| date.year > 2010 && date.month < 7 ? date.year : 50 }

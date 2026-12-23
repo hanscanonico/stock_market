@@ -37,7 +37,7 @@ compound-interest-investing:
   category: getting_started
   slugs: { en: compound-interest-investing, fr: interets-composes-investissement }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [dollar-cost-averaging, dividend-investing, sp-500-historical-returns, time-in-the-market-vs-timing-the-market, index-funds-vs-etfs-vs-mutual-funds]
   instruments: ["^SP500TR", "^GSPC", VOO]
 

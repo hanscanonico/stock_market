@@ -63,9 +63,21 @@ module ArticleDataQueries
     closes.slice_when { |(before, _), (after, _)| after - before > DATA_GAP_DAYS }.to_a
   end
 
+  # The first month is left out when the history starts after its first days.
+  def month_starts(bars)
+    starts = bars.uniq { |date, _| date.beginning_of_month }
+    starts.first && starts.first.first.day > START_TOLERANCE_DAYS ? starts.drop(1) : starts
+  end
+
   def close_near(asset, date)
     found_date, close = close_on_or_before(asset, date)
     [found_date, close] if found_date && date - found_date <= START_TOLERANCE_DAYS
+  end
+
+  def median(values)
+    sorted = values.sort
+    middle = sorted.size / 2
+    sorted.size.odd? ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2
   end
 
   # Rounded far below what a close can show, so that an exact 1% isn't lost to binary fractions.
