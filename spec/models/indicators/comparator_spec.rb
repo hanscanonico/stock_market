@@ -26,4 +26,22 @@ RSpec.describe Indicators::Comparator do
       expect(described_class.fetch("is_above")).not_to be_crossing
     end
   end
+
+  describe "#met?" do
+    def met?(name, from:, to:, threshold: 50.0)
+      described_class.fetch(name).met?(prev_left: from, curr_left: to, prev_right: threshold, curr_right: threshold)
+    end
+
+    it "counts a crossing as the value leaves the threshold, not as it reaches it", :aggregate_failures do
+      expect(met?("crosses_above", from: 49.0, to: 50.0)).to be(false)
+      expect(met?("crosses_above", from: 50.0, to: 51.0)).to be(true)
+      expect(met?("crosses_below", from: 51.0, to: 50.0)).to be(false)
+      expect(met?("crosses_below", from: 50.0, to: 49.0)).to be(true)
+    end
+
+    it "takes a value on the threshold as neither above nor below it", :aggregate_failures do
+      expect(met?("is_above", from: 51.0, to: 50.0)).to be(false)
+      expect(met?("is_below", from: 49.0, to: 50.0)).to be(false)
+    end
+  end
 end
