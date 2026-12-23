@@ -51,4 +51,57 @@ RSpec.describe "Live quotes", :js do
       expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
     end
   end
+
+  describe "the markets above the home page" do
+    before do
+      %w[^GSPC ^IXIC ^DJI ^FCHI].each do |symbol|
+        create(:index, symbol: symbol, currency: "USD", current_price: 24_745.98, daily_change_percent: -10.42,
+                       current_price_date: Date.new(2026, 8, 28))
+      end
+      create(:crypto, symbol: "BTC-USD", currency: "USD", current_price: 104_321.25, daily_change_percent: 1.5,
+                      current_price_date: Date.new(2026, 8, 28))
+    end
+
+    it "follow their prices, and lead to each market", :aggregate_failures do
+      visit root_path
+      expect(page).to have_css(".market-strip-item", text: "S&P 500\n24,745.98")
+
+      publish(live_quote("^GSPC", price: 7_364.28, previous_close: 7_318.07))
+      come_back_to_the_page
+      find(".market-strip-item", text: "7,364.28").click
+      expect(page).to have_css(".asset-price", text: "7,364.28")
+    end
+
+    it "leave the keyboard where it was", :aggregate_failures do
+      visit root_path
+      page.execute_script("document.querySelector('.market-strip-item[href$=\"BTC-USD\"]').focus()")
+      publish(live_quote("BTC-USD", price: 105_000.0))
+      come_back_to_the_page
+
+      expect(page).to have_css(".market-strip-item", text: "$105,000.00")
+      expect(page.evaluate_script("document.activeElement.innerText")).to start_with("Bitcoin")
+    end
+
+    %w[/ /fr].each do |path|
+      it "fit a 320 px phone at #{path}", :aggregate_failures do
+        publish(live_quote("^GSPC", price: 7_364.28, previous_close: 7_318.07))
+        emulate_width(320)
+        visit path
+
+        expect(page).to have_css(".market-strip-item .market-strip-change", count: 4)
+        expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
+        expect(page.evaluate_script(<<~JS)).to be(true)
+          [...document.querySelectorAll(".market-strip-item span")].every(span => {
+            const range = document.createRange()
+            range.selectNodeContents(span)
+            return range.getBoundingClientRect().right <= span.closest("li").getBoundingClientRect().right + 1
+          })
+        JS
+        expect(page.evaluate_script(<<~JS)).to be(true)
+          [...document.querySelectorAll(".market-strip-change")].every(change =>
+            change.nextElementSibling.getBoundingClientRect().top >= change.getBoundingClientRect().bottom)
+        JS
+      end
+    end
+  end
 end

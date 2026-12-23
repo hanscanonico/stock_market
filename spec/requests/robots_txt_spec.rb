@@ -28,7 +28,8 @@ RSpec.describe "robots.txt" do
     get "/robots.txt"
 
     expect(response.body.scan(/^Disallow: (.+)$/).flatten)
-      .to include(live_quote_instrument_path("*"), live_quote_instrument_path("*", locale: :fr))
+      .to include(live_quote_instrument_path("*"), live_quote_instrument_path("*", locale: :fr),
+                  live_markets_path, live_markets_path(locale: :fr))
   end
 
   it "has no copy under public/, which would answer first" do

@@ -10,6 +10,14 @@
 
 <%= render "shared/masthead", market: t("homepage.market_status", default: nil) %>
 
+<% if @markets&.any? %>
+  <section class="market-strip" aria-label="<%= t("live_quotes.markets.title") %>">
+    <%= tag.div(class: "container", **live_quotes_attributes("live_markets", live_markets_path)) do %>
+      <%= render "live_quotes/markets", markets: @markets %>
+    <% end %>
+  </section>
+<% end %>
+
 <%= render "home_hero", claude: @claude if @show_home_hero %>
 
 <div id="assets-table-anchor" class="asset-dashboard container">

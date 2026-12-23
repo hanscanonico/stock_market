@@ -1,5 +1,5 @@
 <% asset = live.asset %>
-<% if live.shown? %>
+<% if live.quoted? %>
   <div class="asset-price"><%= instrument_price(asset, live.price) %></div>
   <p class="asset-price-meta">
     <span class="live-quote-status is-<%= live.status %>"><%= t("live_quotes.status.#{live.status}") %></span>
@@ -13,12 +13,12 @@
   <% end %>
 <% else %>
   <% if asset.current_price %>
-    <div class="asset-price"><%= instrument_price(asset, asset.current_price) %></div>
+    <div class="asset-price"><%= instrument_price(asset, live.price) %></div>
     <% if asset.current_price_date %>
       <p class="asset-price-meta"><%= t("assets.show.price_meta", date: l(asset.current_price_date, format: :session)) %></p>
     <% end %>
   <% end %>
-  <% if (change = asset.daily_change) %>
-    <%= render "live_quotes/change", asset: asset, change: change, since: daily_change_date(asset) %>
+  <% if live.change %>
+    <%= render "live_quotes/change", asset: asset, change: live.change, since: daily_change_date(asset) %>
   <% end %>
 <% end %>

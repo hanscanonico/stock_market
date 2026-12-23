@@ -56,7 +56,7 @@
 
     <h1 class="asset-name"><%= @show.asset.processed_name %></h1>
 
-    <%= tag.div(**live_quote_attributes(@show.asset)) do %>
+    <%= tag.div(**live_quotes_attributes("live_quote", live_quote_instrument_path(@show.asset.symbol))) do %>
       <%= render "live_quotes/price", live: @show.live_price %>
     <% end %>
 

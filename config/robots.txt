@@ -20,6 +20,8 @@ Disallow: /instruments/*/chart
 Disallow: /fr/instruments/*/chart
 Disallow: /instruments/*/live-quote
 Disallow: /fr/instruments/*/live-quote
+Disallow: /live-markets
+Disallow: /fr/live-markets
 Disallow: /instruments/asset_options
 Disallow: /fr/instruments/asset_options
 Disallow: /investment_simulations/asset_options
