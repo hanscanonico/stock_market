@@ -546,4 +546,9 @@
   .article-table td {
     padding: var(--space-2);
   }
+
+  .article-table-compact th,
+  .article-table-compact td {
+    padding-inline: var(--space-1);
+  }
 }

@@ -45,7 +45,7 @@ dividend-investing:
   category: getting_started
   slugs: { en: dividend-investing, fr: investir-dans-les-dividendes }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-23
   related: [compound-interest-investing, what-is-an-etf, sp-500-historical-returns]
   instruments: ["^SP500TR", "^GSPC", SCHD, VYM, VIG, DVY, JEPI, KO, JNJ, PG]
 

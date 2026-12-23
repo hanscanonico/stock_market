@@ -261,6 +261,30 @@ RSpec.describe "Articles" do
     end
   end
 
+  describe "guide to dividends" do
+    before do
+      months = Array.new(20) { |i| Date.new(2017, 11, 1) >> i }
+      index = create(:index, symbol: "^SP500TR", name: "S&P 500 with dividends reinvested")
+      seed_asset_values(index, months) { |_date, i| { close: { 0 => 90, 4 => 70, 14 => 60 }.fetch(i, 100) } }
+      seed_asset_values(create(:etf, symbol: "VYM"), months) { |_date, i| { close: { 4 => 60.4, 14 => 105 }.fetch(i, 100) } }
+      seed_asset_values(create(:etf, symbol: "JEPI"), months.last(8)) { |_date, i| { close: i == 2 ? 80 : 100 } }
+    end
+
+    it "shows what each fund did in the index's large falls, in both languages", :aggregate_failures do
+      visit article_path("dividend-investing")
+      within(find("th", text: "Change from the high to the low, %").ancestor("figure")) do
+        expect(all("thead tr:last-child th").map(&:text)).to eq(["2018", "2018–2019"])
+        expect(rows(find("table"))).to eq(["Index | −30 | −40", "VYM | −40 | +5", "JEPI | — | −20"])
+        expect(page).to have_text("Index: S&P 500 with dividends reinvested. Each time it closed 15% or more below its previous record")
+          .and have_text("on daily closes through June 1, 2019")
+      end
+
+      visit "/fr/articles/investir-dans-les-dividendes"
+      table = find("th", text: "Variation du sommet au creux").ancestor("table")
+      expect(rows(table)).to eq(["Indice | −30 | −40", "VYM | −40 | +5", "JEPI | — | −20"])
+    end
+  end
+
   describe "guide to the golden cross" do
     let(:sessions) { (Date.new(2024, 1, 1)..).lazy.select(&:on_weekday?).first(400) }
 

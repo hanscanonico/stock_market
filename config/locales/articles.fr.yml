@@ -105,6 +105,12 @@ fr:
         with_gold: "10 % d'or"
         caption_html: "Actions seules : %{stocks}. 10 %% d'or : 90 %% de %{stocks} et 10 %% de %{gold}, ramenés à 90/10 à la dernière clôture de chaque année. Achat à la dernière clôture avant l'année de départ, conservation jusqu'à la dernière clôture de %{last}. Pire baisse : d'un sommet à un creux suivant, en clôtures quotidiennes. En dollars, dividendes réinvestis. Les frais de transaction et les impôts ne sont pas comptés."
         summary: "Avec 10 %% d'or, la pire baisse a été moins forte pour %{smaller} des %{starts} départs, et le rendement plus élevé pour %{higher} d'entre eux."
+      fund_falls:
+        table: "Les fonds à dividendes dans chaque forte baisse de l'indice"
+        fund: "Fonds"
+        change: "Variation du sommet au creux, en %"
+        index: "Indice"
+        caption: "Indice : %{index}. Chaque fois qu'il a clôturé au moins %{threshold} %% sous son record précédent : variation entre ce record et la clôture la plus basse avant le suivant, en clôtures quotidiennes jusqu'au %{date}. Chaque fonds est mesuré entre les deux mêmes jours, distributions réinvesties."
       rebalancing:
         table: "Une répartition 60/40 rééquilibrée chaque année ou jamais, par année de départ"
         yearly: "Rééqui\u00ADlibrée"

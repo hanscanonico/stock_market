@@ -58,6 +58,14 @@ module ArticleDataHelper
     article_data_block("drawdowns", result)
   end
 
+  def article_fund_falls(*funds, index:, since:)
+    article_data_block("fund_falls", Articles::FundFallsService.call(index: index, funds: funds, since: since))
+  end
+
+  def article_fall_years(fall) = fall.minmax.map(&:year).uniq.join("–")
+
+  def article_fund_label(line, index) = line == index ? t("articles.data.fund_falls.index") : line.series.symbol
+
   def article_trend_rules(split_year:)
     split = trend_rules&.split(split_year)
     article_data_block("trend_rules", trend_rules, split: split) if split
