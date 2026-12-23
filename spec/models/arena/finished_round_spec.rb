@@ -47,7 +47,8 @@ RSpec.describe Arena::FinishedRound do
       [30, 29, 10, 9, 0].each { |day| create(:arena_snapshot, round: round, date: ends_on - day) }
       expect(described_class.find("week", ends_on).outage).to eq(Arena::Outage.new(from: ends_on - 28, to: ends_on - 11))
 
-      settle(rank: 1, ends: ends_on - 90, closes: ends_on - 40)
+      late = settle(rank: 1, ends: ends_on - 90, closes: ends_on - 40)
+      create(:arena_snapshot, round: late, date: ends_on - 91)
       expect(described_class.find("week", ends_on - 90)).to have_attributes(outage: nil, closed_late?: true)
     end
 

@@ -67,7 +67,11 @@ module Arena
       equity.size > 1
     end
 
-    def outage = Outage.longest_in(equity.map(&:first))
+    def outage
+      return @outage if defined?(@outage)
+
+      @outage = (Outage.since(equity.first.first) if equity.any?)
+    end
 
     def chart_data
       dates = equity.map(&:first)

@@ -88,7 +88,9 @@ module Arena
 
     # One that lasted past the round's end only made it close late.
     def outage
-      @outage ||= Outage.longest_in(@valued_on.select { |date| date <= ends_on })
+      return @outage if defined?(@outage)
+
+      @outage = Outage.longest_in(@valued_on.select { |date| date <= ends_on })
     end
 
     def previous_ends_on

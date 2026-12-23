@@ -23,7 +23,7 @@ fr:
       first_end: "Aucune manche de cette durée n'est encore terminée. La première finit le %{date}."
       flags:
         began_late: "Commencée en retard : elle était prévue le %{due_on}"
-        paused: "Interrompue %{days} jours par une panne"
+        paused: "Interrompue pendant %{days} jours par une panne"
         closed_late: "Clôturée en retard, après une panne"
         provisional: "Provisoire : au moins un agent n'a pas encore clôturé"
       notes:

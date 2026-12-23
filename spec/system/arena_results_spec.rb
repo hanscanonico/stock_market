@@ -40,6 +40,8 @@ RSpec.describe "Alpha Arena — finished rounds" do
     [settled, running].product(%w[07-11 07-12 09-07 09-08]).each do |round, day|
       create(:arena_snapshot, round: round, date: Date.parse("#{round.started_on.year}-#{day}"))
     end
+    late = create(:arena_round, agent: create(:arena_agent, horizon: "year"), started_on: Date.new(2026, 10, 28))
+    create(:arena_snapshot, round: late, date: Date.new(2026, 10, 28))
 
     visit arena_results_path(horizon: "year")
     expect(page).to have_css("tbody tr", text: "Paused for 56 days by an outage")
