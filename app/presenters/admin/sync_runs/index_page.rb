@@ -5,6 +5,7 @@ module Admin
     # Summary strip only; the paginated run list is built in the controller.
     class IndexPage
       STALE_THRESHOLD = 25.hours
+      FAILURE_COUNT_WINDOW = 24.hours
       RECENT_FAILURES_LIMIT = 15
       STALE_ASSETS_LIMIT = 20
 
@@ -18,6 +19,10 @@ module Admin
 
       def recent_failures
         @recent_failures ||= AssetSyncAttempt.status_failed.recent.limit(RECENT_FAILURES_LIMIT).includes(:asset).to_a
+      end
+
+      def recent_failure_count
+        @recent_failure_count ||= AssetSyncAttempt.status_failed.where(created_at: FAILURE_COUNT_WINDOW.ago..).count
       end
 
       def stale_assets

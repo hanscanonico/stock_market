@@ -673,6 +673,7 @@ fr:
         summary:
           stalled: "Exécutions bloquées"
           recent_failures: "Échecs récents"
+          failures_hint: "au cours des dernières 24h"
           stale_assets: "Actifs périmés"
           stale_hint: "non synchronisés depuis plus de 25h"
         projection:

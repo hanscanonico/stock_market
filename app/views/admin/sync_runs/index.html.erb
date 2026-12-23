@@ -12,7 +12,8 @@
     </div>
     <div class="card">
       <div class="text-sm text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.summary.recent_failures") %></div>
-      <div class="text-3xl font-bold <%= "text-error" if @page.recent_failures.any? %>"><%= @page.recent_failures.size %></div>
+      <div class="text-3xl font-bold <%= "text-error" if @page.recent_failure_count.positive? %>"><%= @page.recent_failure_count %></div>
+      <div class="text-xs text-muted"><%= t("admin.sync_runs.index.summary.failures_hint") %></div>
     </div>
     <div class="card">
       <div class="text-sm text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.summary.stale_assets") %></div>

@@ -633,6 +633,7 @@ en:
         summary:
           stalled: "Stalled runs"
           recent_failures: "Recent failures"
+          failures_hint: "in the last 24h"
           stale_assets: "Stale assets"
           stale_hint: "not synced in over 25h"
         projection:
