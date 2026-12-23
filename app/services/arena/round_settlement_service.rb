@@ -11,8 +11,7 @@ module Arena
     end
 
     def call
-      positions = @round.positions.status_open.includes(:asset).to_a
-      marks = Valuation.new(market: StoredMarket.new, on: @settle_on).marks(positions)
+      marks = Valuation.new(market: StoredMarket.new, on: @settle_on).marks(HoldingsService.call(round: @round))
       benchmark_return_pct = @round.benchmark_return_pct_on(@settle_on)
       # Settlement and its closing snapshot commit together under the round lock,
       # so a crash can't leave a settled round without its final equity point.

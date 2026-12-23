@@ -29,3 +29,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0021](0021-arena-offer.md) | The first Arena agent is free, and Pro sells more agents and trade emails | Accepted |
 | [0022](0022-funds-traded-by-name.md) | Some funds trade in the Arena only by name | Accepted |
 | [0023](0023-closed-markets.md) | The Arena trades an asset only on a day it has a price | Accepted |
+| [0024](0024-holdings-follow-the-bars.md) | An Arena holding follows the stored bars | Accepted |

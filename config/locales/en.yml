@@ -915,6 +915,7 @@ en:
         return: "Return"
       positions: "Open positions"
       no_positions: "No open positions."
+      positions_restated: "Quantities and entry prices are adjusted for splits and reinvested dividends since each purchase."
       quantity: "Quantity"
       fees: "Fees"
       entry_price: "Entry price"

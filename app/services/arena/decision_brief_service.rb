@@ -131,7 +131,7 @@ module Arena
 
     # A round that opens today starts flat: settlement liquidates the previous book first.
     def open_positions
-      @open_positions ||= opening? ? [] : round.positions.status_open.includes(:asset).to_a
+      @open_positions ||= opening? ? [] : HoldingsService.call(round: round)
     end
 
     def held_assets

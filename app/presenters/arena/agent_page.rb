@@ -106,6 +106,8 @@ module Arena
       end
     end
 
+    def positions_restated? = holdings.any?(&:shares_changed?)
+
     def transactions
       paginated_transactions.last
     end
@@ -141,8 +143,10 @@ module Arena
 
     def marks
       @marks ||= Arena::Valuation.new(market: Arena::StoredMarket.new, on: @latest)
-                                 .marks(@round.positions.status_open.includes(:asset).to_a)
+                                 .marks(holdings)
     end
+
+    def holdings = @holdings ||= HoldingsService.call(round: @round)
 
     def equity
       @equity ||= EquityCurve.by_agent([@agent.id]).fetch(@agent.id, [])
