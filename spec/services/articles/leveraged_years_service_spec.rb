@@ -5,7 +5,6 @@ require "rails_helper"
 RSpec.describe Articles::LeveragedYearsService do
   subject(:result) { described_class.call(plain: "QQQ", leveraged: "TQQQ", times: 3) }
 
-  # One close at the end of each year since 2019.
   def seed(symbol, closes)
     year_ends = closes.each_index.map { |i| Date.new(2019 + i, 12, 31) }
     seed_asset_values(create(:etf, symbol: symbol), year_ends) { |_date, i| { close: closes[i] } }
