@@ -93,6 +93,23 @@ RSpec.describe Assets::YearPerformersService do
     end
   end
 
+  it "stores nothing while a stock sync runs, then keeps the lists", :aggregate_failures do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    create(:asset_sync_run, :completed, category: "stock", finished_at: 1.day.ago)
+    run = create(:asset_sync_run, category: "stock")
+    symbols = -> { described_class.call(year: 2025).best.map(&:symbol) }
+
+    stock_with("AAA", last: 110.0)
+    expect(symbols.call).to eq(%w[AAA])
+    stock_with("BBB", last: 120.0)
+    expect(symbols.call).to eq(%w[BBB AAA])
+
+    run.update!(status: :completed, finished_at: 1.hour.ago)
+    symbols.call
+    stock_with("CCC", last: 130.0)
+    expect(symbols.call).to eq(%w[BBB AAA])
+  end
+
   context "without a price for that year" do
     it "has no result" do
       expect(result).to be_nil

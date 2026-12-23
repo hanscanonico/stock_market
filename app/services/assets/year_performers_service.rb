@@ -4,7 +4,7 @@ module Assets
   # The US stocks we follow that rose and fell the most over a finished year, and what each has done since.
   class YearPerformersService
     include Callable
-    include CachedRead
+    include CachedUntilStockSync
 
     # Companies bought or delisted before we listed our stocks are missing, so an older year would flatter.
     FIRST_YEAR = 2025
@@ -23,8 +23,7 @@ module Assets
     end
 
     def call
-      cache_read("year_performers", UsSession.last_sync_finished_at&.to_i, @year, @limit,
-                 skip_store_if: ->(_result) { UsSession.syncing? }) do
+      cache_until_stock_sync("year_performers", @year, @limit) do
         result if first_date && last_date
       end
     end

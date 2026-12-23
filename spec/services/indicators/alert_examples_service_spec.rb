@@ -49,7 +49,21 @@ RSpec.describe Indicators::AlertExamplesService do
     end
   end
 
+  it "reads the bars once per finished sync", :aggregate_failures do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    stock_ending_with("DROP", -15.0)
+    create(:asset_sync_run, :completed, category: "stock", finished_at: 1.hour.ago)
+    described_class.call
+    stock_ending_with("FELL", -15.0)
+
+    expect(symbols(:rsi_oversold)).to eq(%w[DROP])
+    create(:asset_sync_run, :completed, category: "stock", finished_at: Time.current)
+    expect(symbols(:rsi_oversold)).to eq(%w[DROP FELL])
+  end
+
   it "has no matches before the first prices" do
     expect(described_class.call).to have_attributes(session_date: nil, matches: {})
   end
+
+  it_behaves_like "a list left uncached during a stock sync"
 end
