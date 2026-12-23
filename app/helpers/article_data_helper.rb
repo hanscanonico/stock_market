@@ -73,6 +73,14 @@ module ArticleDataHelper
     article_data_block("fund_falls", Articles::FundFallsService.call(index: index, funds: funds, since: since))
   end
 
+  def article_us_and_world(us_fund, world_fund)
+    article_data_block("us_and_world", Articles::YearlyDuelService.call(first: us_fund, second: world_fund))
+  end
+
+  def article_duel_leader(row)
+    row.leader ? t("articles.data.us_and_world.leaders.#{row.leader}") : "—"
+  end
+
   def article_fall_years(fall) = fall.minmax.map(&:year).uniq.join("–")
 
   def article_fund_label(line, index) = line == index ? t("articles.data.fund_falls.index") : line.series.symbol

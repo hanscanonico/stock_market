@@ -277,6 +277,22 @@ RSpec.describe "Articles" do
     expect(page).to have_text("Le départ typique a mis 1,0 ans.")
   end
 
+  it "sets US stocks beside the rest of the world for each full year, in both languages", :aggregate_failures do
+    dates = [Date.new(2021, 12, 31), Date.new(2022, 12, 30), Date.new(2023, 12, 29), Date.new(2024, 6, 3)]
+    { "SPY" => [100, 110, 99, 120], "EFA" => [100, 120, 90, 130] }.each do |symbol, closes|
+      seed_asset_values(create(:etf, symbol: symbol), dates) { |_date, i| { close: closes[i] } }
+    end
+
+    visit article_path("msci-world-vs-sp-500")
+    table = find("th", text: "Rest of the world, %").ancestor("table")
+    expect(rows(table)).to eq(["2023 | −10.0 | −25.0 | US", "2022 | +10.0 | +20.0 | Rest"])
+    expect(page).to have_text("The rest of the developed world was ahead in 1 of the 2 full years since 2022.")
+
+    visit "/fr/articles/#{Article.find('msci-world-vs-sp-500').slug(:fr)}"
+    table = find("th", text: "Reste du monde").ancestor("table")
+    expect(rows(table).first).to eq("2023 | −10,0 | −25,0 | É.-U.")
+  end
+
   describe "guide to dividends" do
     before do
       months = Array.new(20) { |i| Date.new(2017, 11, 1) >> i }

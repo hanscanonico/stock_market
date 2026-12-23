@@ -106,6 +106,17 @@ fr:
         all: "Tous"
         caption_html: "%{name} : de la première clôture de chaque mois à la première clôture au double, en clôtures quotidiennes jusqu'au %{date}. Typique : la moitié des départs a mis moins longtemps, et ceux qui n'ont pas encore doublé comptent comme plus longs. Un tiret : au moins la moitié n'a pas encore doublé. Le plus lent : parmi les départs qui ont doublé. Pas encore : nombre de ceux qui n'ont pas doublé. Les frais et les impôts ne sont pas comptés."
         summary: "Sur toute la période, l'indice a rapporté %{rate} par an, soit %{rule} ans selon la règle de 72. Le départ typique a mis %{typical} ans."
+      us_and_world:
+        table: "Les actions américaines et le reste du monde développé, année par année"
+        year: "Année"
+        us: "États-Unis, en %"
+        world: "Reste du monde, en %"
+        ahead: "En tête"
+        leaders:
+          first: "É.-U."
+          second: "Reste"
+        caption_html: "États-Unis : %{us}, un ETF S&P 500. Reste du monde : %{world}, les marchés développés hors États-Unis et Canada. Variation sur chaque année civile complète, en dollars, dividendes réinvestis."
+        summary: "Le reste du monde développé a fait mieux dans %{ahead} des %{total} années complètes depuis %{from}."
       mix_table:
         start: "Départ"
         return: "Rendement par an, en %"

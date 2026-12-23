@@ -106,6 +106,17 @@ en:
         all: "All starts"
         caption_html: "%{name}: from the first close of each month to the first one at twice that level, on daily closes through %{date}. Typical: half of the starts took less, and those that haven't doubled count as longer. A dash means that at least half haven't doubled yet. Slowest: among the starts that have doubled. Not yet: number of starts that haven't. Fees and taxes are not counted."
         summary: "Over the whole period, the index returned %{rate} a year, for which the rule of 72 gives %{rule} years. The typical start took %{typical} years."
+      us_and_world:
+        table: "US stocks and the rest of the developed world, year by year"
+        year: "Year"
+        us: "US, %"
+        world: "Rest of the world, %"
+        ahead: "Ahead"
+        leaders:
+          first: "US"
+          second: "Rest"
+        caption_html: "US: %{us}, an S&P 500 fund. Rest of the world: %{world}, developed markets outside the US and Canada. Change over each full calendar year, in dollars, dividends reinvested."
+        summary: "The rest of the developed world was ahead in %{ahead} of the %{total} full years since %{from}."
       mix_table:
         start: "Start"
         return: "Return per year, %"
