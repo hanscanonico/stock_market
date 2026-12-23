@@ -33,6 +33,16 @@ RSpec.describe "Alpha Arena — finished rounds" do
                                                   /2 Crypto Degen\s+Joined on Dec 18, 2026/])
   end
 
+  it "draws how a round went, day by day", :js do
+    round = Arena::Round.find_by!(ends_on: ends_on, rank: 1)
+    (0..6).each { |day| create(:arena_snapshot, round: round, date: ends_on - day) }
+
+    visit "/alpha-arena/results/week/2026-12-20"
+
+    expect(page).to have_css(".arena-panel", text: "How the round went")
+    expect(page).to have_css(".arena-chart canvas[aria-label='How the round went'][style*='height']")
+  end
+
   it "says so on every page of a round that an outage interrupted", :aggregate_failures do
     year = create(:arena_agent, horizon: "year", name: "Year Agent", slug: "year-agent")
     settled = create(:arena_round, :settled, agent: year, started_on: Date.new(2025, 1, 1), ends_on: Date.new(2025, 12, 31), rank: 1)

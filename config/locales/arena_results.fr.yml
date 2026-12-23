@@ -21,6 +21,9 @@ fr:
       all: "Toutes les manches terminées"
       empty: "Aucune manche de cette durée n'est encore terminée."
       first_end: "Aucune manche de cette durée n'est encore terminée. La première finit le %{date}."
+      chart:
+        title: "Le déroulé de la manche"
+        subtitle: "Rendement depuis le premier jour, coûts de transaction déduits, pour le vainqueur, le meilleur agent Claude et l'agent qui choisit au hasard. Tous les agents sont dans le tableau ci-dessous."
       flags:
         began_late: "Commencée en retard : elle était prévue le %{due_on}"
         paused: "Interrompue pendant %{days} jours par une panne"

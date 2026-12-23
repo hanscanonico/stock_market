@@ -8,6 +8,7 @@ module Arena
 
     def show
       @round = Arena::FinishedRound.find(params.expect(:horizon).underscore, params.expect(:ends_on))
+      @chart = Arena::RoundChart.build(@round)
     end
   end
 end
