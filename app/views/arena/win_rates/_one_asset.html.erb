@@ -1,8 +1,5 @@
-<%# locals: (rates:, holding:) %>
-<h2 class="text-lg font-semibold mb-3" id="win-rates"><%= t("arena.trade_record.heading") %></h2>
-<% if (answer = arena_win_rates_answer(rates).presence) %><p class="mb-1"><%= answer %></p><% end %>
-<p class="text-sm text-muted mb-3"><%= t("arena.trade_record.note", count: Arena::Backtest::MIN_CLOSED_TRADES) %></p>
-<div class="assets-table-container mb-6">
+<%# locals: (rows:, holding:) %>
+<div class="assets-table-container mb-6" role="region" tabindex="0" aria-label="<%= t("arena.win_rate.one_asset.heading") %>">
   <table class="assets-table arena-singles">
     <thead>
       <tr>
@@ -21,7 +18,7 @@
         <td class="font-mono text-right"><%= arena_share(100) %></td>
         <td class="font-mono text-right"><%= arena_money(holding) %></td>
       </tr>
-      <% rates.rows.each do |result| %>
+      <% rows.each do |result| %>
         <% record = result.trade_record %>
         <tr class="asset-table-row">
           <th scope="row">

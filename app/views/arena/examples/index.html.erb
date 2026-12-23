@@ -37,8 +37,10 @@
   <% end %>
 
   <%= render "arena/examples/matrix", singles: @page.singles if @page.singles.many? %>
-  <% if @page.singles.win_rates.any? %>
-    <%= render "arena/examples/win_rates", rates: @page.singles.win_rates, holding: @page.singles.holding(Arena::WinRates::SYMBOL) %>
+  <% if @page.win_rates %>
+    <h2 class="text-lg font-semibold mb-3" id="win-rates"><%= t("arena.win_rate.question") %></h2>
+    <p class="mb-3"><%= arena_win_rate_extremes(@page.win_rates.rates) %> <%= arena_win_rate_tallies(@page.win_rates.rates) %></p>
+    <p class="mb-6"><%= link_to t("arena.win_rate.see"), arena_win_rate_path %></p>
   <% end %>
   <% if @page.singles.many? %>
     <%= render "arena/studies/file", study: "single-asset", page: @page.singles, url: arena_examples_url %>

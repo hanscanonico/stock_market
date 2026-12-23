@@ -1,5 +1,5 @@
 <%# locals: (record:) %>
-<% rate, counted = arena_win_rate(record) %>
+<% rate, counted = arena_trades_won(record) %>
 <div class="arena-stats">
   <%= render "arena/stat", label: t("arena.trade_record.won"), value: rate, note: counted %>
   <% if record.enough? %>

@@ -112,6 +112,11 @@ module Arena
       TradeRecord.new(**slice(*TradeRecord.members).symbolize_keys) if closed_trades_count
     end
 
+    # The final amount, in percent of what holding left.
+    def share_of_holding_pct
+      benchmark_return_pct && ((100 + total_return_pct) * 100 / (100 + benchmark_return_pct))
+    end
+
     def years
       ((ends_on - starts_on) / 365.25).round(1)
     end

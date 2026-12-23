@@ -50,6 +50,7 @@ module LlmsTxt
       "/alpha-arena/claude" => "arena.claude.seo",
       "/alpha-arena/results" => "arena.results.seo",
       "/alpha-arena/examples" => "arena.examples.seo",
+      "/alpha-arena/win-rate" => "arena.win_rate.llms_txt",
       "/pricing" => "seo.pricing",
       "/articles" => "articles.index"
     }.freeze

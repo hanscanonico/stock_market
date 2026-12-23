@@ -236,6 +236,15 @@ RSpec.describe Sitemaps::DocumentService do
         expect(lastmod("#{site}/fr/alpha-arena/stop-loss")).to eq("2026-10-30")
       end
 
+      it "dates the win rates by the newest price of the tests" do
+        { "golden_cross" => 9, "breakout" => 8, "rsi_30_70" => 2, "macd_crossover" => 3 }.each do |key, won|
+          create(:arena_backtest, :example, :often_right, example_key: key, example_symbol: "SPY", winning_trades_count: won,
+                                                          data_through: Date.new(2026, 10, 30))
+        end
+
+        expect(lastmod("#{site}/fr/alpha-arena/win-rate")).to eq("2026-10-30")
+      end
+
       it "dates the tests of other settings by their newest price" do
         allow(Arena::SettingResult).to receive(:examples).and_return([Arena::Example.find("200_day_average", "SPY")])
         create(:arena_setting_result, :with_moves, data_through: Date.new(2026, 10, 30))

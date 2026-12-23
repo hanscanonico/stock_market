@@ -1,0 +1,44 @@
+en:
+  arena:
+    win_rate:
+      headline: "Does a high win rate make more money?"
+      question: "Do strategies that win more often make more money?"
+      see: "See the win rate of every test"
+      extremes: "On the S&P 500, “%{most}” won most often: %{most_share} of its trades. It turned %{stake} into %{most_value}. “%{least}” won least often, %{least_share} of the time, and ended with %{least_value}."
+      often: "Of the %{total} tests on a single asset that won more than half of their trades, %{won} beat simply holding it."
+      seldom: "Of the %{total} that won half or less, %{won} did."
+      scope: "%{strategies} well-known strategies on %{assets} assets, one at a time, from %{from} to %{to}."
+      bands:
+        heading: "Results by win rate"
+        answer: "In the group that won least often, the median final amount was %{least} of what holding the asset left. In the group that won most often, it was %{most}."
+        lowest: "%{to} or less"
+        middle: "Over %{from} to %{to}"
+        highest: "Over %{from}"
+        tests: "Tests"
+        beat: "Beat holding"
+        kept: "Final amount vs holding"
+        note: "The final amount and the time invested are medians, the middle value of each group. A final amount of 50% means the strategy ended with half of what simply holding the asset left."
+      one_asset:
+        heading: "Win rates on the S&P 500"
+      every_test:
+        heading: "The win rate of every test"
+        legend: "The share of winning trades. In bold green: the test also beat simply holding the asset. Under %{count} closed trades, the count is shown instead of a rate."
+        winner: "%{result}, and it beat holding"
+      why:
+        heading: "Why a high win rate isn't enough"
+        size: "A win rate counts the wins, not how much each one brings."
+        sizes: "On the S&P 500, “%{strategy}” won %{share} of its trades. Its average win was %{win}, its average loss %{loss}."
+        break_even: "The win rate that breaks even is the size of the average loss divided by the sizes of the average win and the average loss added together. With wins of 2% and losses of 1%, it is about one trade in three. With wins of 1% and losses of 3%, about three in four."
+        cash: "Selling at the first gain makes for many small wins, then days or months in cash until the next signal. When the asset rises in the meantime, the strategy misses it. That's why the tables also give the time invested."
+        drops: "The worst drop is another matter: it was smaller than when holding in %{calmer} of these %{total} tests."
+      method:
+        won: "Each test starts with %{stake} and pays trading costs. A trade is won when the sale brings back more than the purchase cost, with those costs included."
+        closed: "A position still open on the last day isn't counted as a trade. Tests with fewer than %{count} closed trades are left out of the groups and totals."
+      offer:
+        heading: "How often would your rules have won?"
+        body: "Write your buy and sell rules, choose your assets, and see the win rate next to what it was worth."
+      seo:
+        title: "High Win Rate, More Profit? %{total} Backtests Compared"
+      llms_txt:
+        title: "Does a high win rate make more money?"
+        description: "Win rate, average win and loss and time invested of well-known trading strategies, each tested on one asset at a time over up to ten years, next to what simply holding made."

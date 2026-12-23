@@ -118,10 +118,11 @@ RSpec.describe "Alpha Arena — tested strategies" do
                               "“200-day average” won least often, 30% of the time, and ended with $112,000.")
     expect(page).to have_text("Of the 2 tests on a single asset that won more than half of their trades, 1 beat simply " \
                               "holding it. Of the 2 that won half or less, 2 did.")
-    within("#win-rates ~ .assets-table-container") do
-      expect(page).to have_css(".arena-benchmark-row", text: /Simply holding — — — 100% \$105,000/)
-      click_link "$102,000"
-    end
+    click_link "See the win rate of every test"
+
+    expect(page).to have_css("h1", text: "Does a high win rate make more money?")
+    expect(page).to have_css(".arena-benchmark-row", text: /Simply holding — — — 100% \$105,000/)
+    click_link "$102,000"
 
     expect(all(".arena-stat").map(&:text))
       .to include(/winning trades\s+90%\s+9 of 10 closed trades/i, /average loss\s+-8\.00%/i, /time invested\s+20%/i)
