@@ -5,8 +5,8 @@ require "rails_helper"
 RSpec.describe SearchEngines::IndexNowService do
   let(:urls) { ["https://vantage-ledger.com/record-highs", "https://vantage-ledger.com/fr/record-highs"] }
 
-  def answering(status)
-    answering_one_request(status) do |url, request|
+  def answering(status, body: "")
+    answering_one_request(status, body: body) do |url, request|
       stub_const("#{described_class}::ENDPOINT", "#{url}/indexnow")
       yield request
     end
@@ -31,6 +31,13 @@ RSpec.describe SearchEngines::IndexNowService do
     stub_const("#{described_class}::ENDPOINT", "#{unreachable_url}/indexnow")
 
     expect { described_class.call(urls: []) }.not_to raise_error
+  end
+
+  it "gives the reason of a refusal" do
+    answering(403, body: %({"code":"NotVerified",\n "message":"Wait \xC3\xA9\xFF"})) do
+      expect { described_class.call(urls: urls) }
+        .to raise_error(described_class::SubmissionError, %(IndexNow answered 403 for 2 pages: {"code":"NotVerified", "message":"Wait é\uFFFD"}))
+    end
   end
 
   it "raises for a refusal or an unreachable service", :aggregate_failures do
