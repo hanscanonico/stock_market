@@ -23,37 +23,15 @@
         <div>
           <p class="footer-heading" id="footer-history"><%= t("footer.groups.history") %></p>
           <ul class="footer-list" aria-labelledby="footer-history">
+            <li><%= link_to t("market_statistics.all"), market_statistics_path, class: "footer-link" %></li>
             <li><%= link_to t("statistics.nav"), statistics_path, class: "footer-link" %></li>
             <li><%= link_to t("holding_periods.nav"), holding_periods_path, class: "footer-link" %></li>
-            <li><%= link_to t("monthly_plans.nav"), monthly_plans_path, class: "footer-link" %></li>
-            <li><%= link_to t("purchase_days.nav"), purchase_days_path, class: "footer-link" %></li>
             <li><%= link_to t("calendar_months.nav"), calendar_months_path, class: "footer-link" %></li>
-            <li><%= link_to t("quarters.nav"), quarters_path, class: "footer-link" %></li>
-            <li><%= link_to t("half_years.nav"), half_years_path, class: "footer-link" %></li>
-            <li><%= link_to t("weekdays.nav"), weekdays_path, class: "footer-link" %></li>
-            <li><%= link_to t("month_turns.nav"), month_turns_path, class: "footer-link" %></li>
-            <li><%= link_to t("next_years.nav"), next_years_path, class: "footer-link" %></li>
-            <li><%= link_to t("january_barometers.nav"), january_barometers_path, class: "footer-link" %></li>
-            <li><%= link_to t("january_effects.nav"), january_effects_path, class: "footer-link" %></li>
-            <li><%= link_to t("super_bowls.nav"), super_bowls_path, class: "footer-link" %></li>
-            <li><%= link_to t("presidential_cycles.nav"), presidential_cycles_path, class: "footer-link" %></li>
-            <li><%= link_to t("presidents.nav"), presidents_path, class: "footer-link" %></li>
-            <li><%= link_to t("elections.nav"), elections_path, class: "footer-link" %></li>
             <li><%= link_to t("fed_decisions.nav"), fed_decisions_path, class: "footer-link" %></li>
-            <li><%= link_to t("ecb_decisions.nav"), ecb_decisions_path, class: "footer-link" %></li>
-            <li><%= link_to t("witching_days.nav"), witching_days_path, class: "footer-link" %></li>
-            <li><%= link_to t("clock_changes.nav"), clock_changes_path, class: "footer-link" %></li>
             <li><%= link_to t("record_highs.nav"), record_highs_path, class: "footer-link" %></li>
-            <li><%= link_to t("milestones.nav"), milestones_path, class: "footer-link" %></li>
-            <li><%= link_to t("latest_sessions.nav"), latest_sessions_path, class: "footer-link" %></li>
             <li><%= link_to t("extremes.nav"), extremes_path, class: "footer-link" %></li>
-            <li><%= link_to t("streaks.nav"), streaks_path, class: "footer-link" %></li>
-            <li><%= link_to t("daily_moves.nav"), daily_moves_path, class: "footer-link" %></li>
             <li><%= link_to t("bear_markets.nav"), bear_markets_path, class: "footer-link" %></li>
             <li><%= link_to t("corrections.nav"), corrections_path, class: "footer-link" %></li>
-            <li><%= link_to t("yearly_falls.nav"), yearly_falls_path, class: "footer-link" %></li>
-            <li><%= link_to t("average_crosses.nav"), average_crosses_path, class: "footer-link" %></li>
-            <li><%= link_to t("stock_falls.nav"), stock_falls_path, class: "footer-link" %></li>
           </ul>
         </div>
         <div>

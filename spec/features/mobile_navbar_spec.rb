@@ -88,7 +88,7 @@ RSpec.describe "Mobile navbar", :js do
 
       menu_toggle.click
       find_link(I18n.t("nav.screener"))
-      find("main").click
+      find(".footer-tagline").click
       expect(page).to have_no_link(I18n.t("nav.screener"))
     end
 
@@ -146,15 +146,30 @@ RSpec.describe "Mobile navbar", :js do
     end
   end
 
+  context "without an account, around the collapse breakpoint" do
+    { 1075 => 1, 1101 => 0 }.each do |width, menu_buttons|
+      it "stays inside a #{width} px screen, in both languages", :aggregate_failures do
+        emulate_screen(width)
+
+        I18n.available_locales.each do |locale|
+          visit LocalizedPath.for("/", locale)
+          expect(page).to have_css("button[aria-controls='navbar-links']", count: menu_buttons)
+          expect(layout_width).to eq(content_width)
+          expect(offscreen_navbar_controls).to be_empty
+        end
+      end
+    end
+  end
+
   context "with a signed-in user just above the collapse breakpoint" do
     before do
       login_as(create(:user, confirmed_at: Time.current), scope: :user)
-      emulate_screen(1025)
+      emulate_screen(1101)
       visit root_path
     end
 
     it "fits every link on one row", :aggregate_failures do
-      expect(viewport_width).to eq(1025)
+      expect(viewport_width).to eq(1101)
       expect(layout_width).to eq(content_width)
       expect(page).to have_link(I18n.t("nav.watchlist"))
       expect(page).to have_no_css("button[aria-controls='navbar-links']")

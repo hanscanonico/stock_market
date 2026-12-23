@@ -23,9 +23,9 @@ RSpec.describe "When stocks fall" do
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "opens from the footer and shows what each market did in those months", :aggregate_failures do
-      visit root_path
-      within("footer") { click_link "When stocks fall" }
+    it "opens from the list of statistics and shows what each market did in those months", :aggregate_failures do
+      visit "/market-statistics"
+      within("main") { click_link "When stocks fall" }
 
       expect(page).to have_text("Up to the end of March 2005.")
       expect(page).to have_text("This happened 2 times. Gold rose in 1 of 2, long US Treasuries in 1 of 2 and bitcoin, whose prices start in 2014, in 0 of 0.")

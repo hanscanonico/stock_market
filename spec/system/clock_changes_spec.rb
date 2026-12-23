@@ -31,11 +31,11 @@ RSpec.describe "Clock changes" do
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "opens from the footer with the answer, the hours, the averages and each year", :aggregate_failures do
+    it "opens from the list of statistics with the answer, the hours, the averages and each year", :aggregate_failures do
       seed_new_york
       seed_paris
-      visit root_path
-      within("footer") { click_link "Clock changes" }
+      visit "/market-statistics"
+      within("main") { click_link "Clock changes" }
 
       expect(page).to have_current_path("/clock-changes")
       expect(page).to have_title(/\ADaylight Saving Time and Stocks: Results Since 1990/)

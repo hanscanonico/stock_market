@@ -1,0 +1,20 @@
+en:
+  market_statistics:
+    nav: "Statistics"
+    all: "All statistics"
+    seo:
+      title: "Stock Market Statistics: Returns, Records and Falls"
+      description: "%{count} pages of figures on the S&P 500, the CAC 40 and US stocks: returns by month and by year, bear markets, records, Fed days and rankings."
+    llms_txt:
+      title: "Stock market statistics"
+      description: "Every page of figures on the site, by group: rankings, returns, the calendar, events, falls, records and daily moves."
+    title: "Stock market statistics"
+    intro: "%{count} pages of figures on the S&P 500, the CAC 40, US stocks and funds. They are worked out from daily closing prices and updated as new ones come in."
+    topics: "Groups of statistics"
+    groups:
+      rankings: "Rankings of stocks and funds"
+      returns: "Returns"
+      calendar: "Months, days and seasons"
+      events: "Central banks, elections and other events"
+      falls: "Falls"
+      records: "Records, trends and daily moves"

@@ -1,0 +1,64 @@
+# frozen_string_literal: true
+
+# The pages of figures, by group: each path with the scope of its texts.
+module MarketStatistics
+  GROUPS = {
+    rankings: {
+      "/movers" => "movers",
+      "/best-performing-stocks" => "performers",
+      "/most-volatile-stocks" => "volatilities",
+      "/biggest-stock-moves" => "stock_moves",
+      "/largest-etfs" => "largest_etfs",
+      "/cac-40-stocks" => "cac40_stocks"
+    },
+    returns: {
+      "/markets" => "markets",
+      "/index-statistics" => "statistics",
+      "/holding-periods" => "holding_periods",
+      "/monthly-investing-results" => "monthly_plans",
+      "/monthly-investing-day" => "purchase_days",
+      "/next-year-returns" => "next_years"
+    },
+    calendar: {
+      "/returns-by-month" => "calendar_months",
+      "/returns-by-quarter" => "quarters",
+      "/sell-in-may" => "half_years",
+      "/returns-by-weekday" => "weekdays",
+      "/turn-of-the-month" => "month_turns",
+      "/january-barometer" => "january_barometers",
+      "/january-effect" => "january_effects"
+    },
+    events: {
+      "/market-dates" => "market_dates",
+      "/fed-decision-days" => "fed_decisions",
+      "/ecb-decision-days" => "ecb_decisions",
+      "/triple-witching-days" => "witching_days",
+      "/clock-changes" => "clock_changes",
+      "/presidential-cycle" => "presidential_cycles",
+      "/stocks-by-president" => "presidents",
+      "/cac-40-elections" => "elections",
+      "/super-bowl-indicator" => "super_bowls",
+      "/stock-splits" => "stock_splits"
+    },
+    falls: {
+      "/bear-markets" => "bear_markets",
+      "/stock-market-corrections" => "corrections",
+      "/intra-year-declines" => "yearly_falls",
+      "/when-stocks-fall" => "stock_falls"
+    },
+    records: {
+      "/record-highs" => "record_highs",
+      "/market-milestones" => "milestones",
+      "/golden-death-crosses" => "average_crosses",
+      "/latest-sessions" => "latest_sessions",
+      "/best-and-worst-days" => "extremes",
+      "/winning-and-losing-streaks" => "streaks",
+      "/big-daily-moves" => "daily_moves"
+    }
+  }.freeze
+
+  PAGES = GROUPS.values.reduce(:merge).freeze
+
+  def self.name_of(scope) = I18n.t("#{scope}.nav", default: :"nav.#{scope}")
+  def self.description_of(scope) = I18n.t("#{scope}.llms_txt.description", default: :"seo.#{scope}.description")
+end

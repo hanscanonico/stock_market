@@ -23,9 +23,9 @@ RSpec.describe "What $100 a month became" do
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "opens from the footer and gives every finished plan and every starting year", :aggregate_failures do
-      visit root_path
-      within("footer") { click_link "What $100 a month became" }
+    it "opens from the list of statistics and gives every finished plan and every starting year", :aggregate_failures do
+      visit "/market-statistics"
+      within("main") { click_link "What $100 a month became" }
 
       expect(names).to eq(["S&P 500", "CAC 40"])
       expect(page).to have_text("$100 a month for 10 years is $12,000 paid in. One such plan starts every month. " \

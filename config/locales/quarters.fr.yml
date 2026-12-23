@@ -6,7 +6,7 @@ fr:
       description: "Chaque trimestre du CAC 40 depuis 1990 et du S&P 500 depuis 1950, année par année : part de hausses, moyenne, meilleur, pire et dernier trimestre."
     llms_txt:
       title: "Le CAC 40 et le S&P 500 trimestre par trimestre"
-      description: "Variation de chaque trimestre et de chaque année depuis 1990 et 1950, part de hausses, moyenne, meilleur et pire de chaque trimestre de l'année, et dernier trimestre jusqu'à la dernière clôture."
+      description: "Le CAC 40 depuis 1990 et le S&P 500 depuis 1950, trimestre par trimestre\u00a0: combien de fois chacun a monté, sa moyenne, son meilleur et son pire résultat, et le plus récent jusqu'à la dernière clôture."
     title: "Le CAC 40 et le S&P 500 trimestre par trimestre"
     intro: "La variation de chaque indice à chaque trimestre, année par année, et le trimestre de l'année qui lui a le mieux réussi. Le dernier trimestre est recalculé après chaque séance."
     name: "T%{number} %{year}"

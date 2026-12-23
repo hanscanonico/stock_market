@@ -22,9 +22,9 @@ RSpec.describe "CAC 40 on ECB decision days" do
       seed_prices
     end
 
-    it "opens from the footer and gives the deposit rate with each move", :aggregate_failures do
-      visit root_path
-      within("footer") { click_link "ECB decision days" }
+    it "opens from the list of statistics and gives the deposit rate with each move", :aggregate_failures do
+      visit "/market-statistics"
+      within("main") { click_link "ECB decision days" }
 
       expect(page).to have_current_path("/ecb-decision-days")
       expect(page).to have_css("h1", text: "How the CAC 40 moved on each ECB decision", exact_text: true)

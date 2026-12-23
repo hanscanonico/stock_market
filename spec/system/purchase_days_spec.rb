@@ -32,8 +32,8 @@ RSpec.describe "Which day of the month to invest" do
 
     it "puts the CAC 40 first in French, in euros and without dividends", :aggregate_failures do
       %w[^SP500TR ^FCHI].each { |symbol| seed(symbol) }
-      visit "/fr"
-      within("footer") { click_link "Quel jour du mois investir" }
+      visit "/fr/market-statistics"
+      within("main") { click_link "Quel jour du mois investir" }
 
       expect(page).to have_current_path("/fr/monthly-investing-day")
       expect(all("h2 a").map(&:text)).to eq(["CAC 40", "S&P 500"])

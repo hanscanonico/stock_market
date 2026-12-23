@@ -27,9 +27,9 @@ RSpec.describe "The year after a good or a bad year" do
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "opens from the footer and says what followed years like this one", :aggregate_failures do
-      visit root_path
-      within("footer") { click_link "After a good or a bad year" }
+    it "opens from the list of statistics and says what followed years like this one", :aggregate_failures do
+      visit "/market-statistics"
+      within("main") { click_link "After a good or a bad year" }
 
       expect(names).to eq(["S&P 500", "CAC 40"])
       expect(facts).to eq(["2026, up to the close of Dec 21, 2026: +7.0%",

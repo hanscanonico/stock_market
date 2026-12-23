@@ -8,7 +8,7 @@ fr:
       month_description: "L'évolution des actions américaines, des 11 secteurs du S&P 500, des obligations, de l'or, du pétrole, du bitcoin et du dollar en %{month}."
     llms_txt:
       title: "Les marchés depuis le début de l'année"
-      description: "L'évolution des actions américaines, des 11 secteurs du S&P 500, des obligations, des matières premières, des cryptomonnaies, des taux américains et du dollar depuis la dernière clôture de l'année précédente, et pour chaque année, chaque trimestre et chaque mois depuis 2019."
+      description: "L'évolution cette année des actions américaines et de leurs 11 secteurs, des obligations, des matières premières, des cryptomonnaies, des taux américains et du dollar, et celle de chaque année, trimestre et mois depuis 2019."
     title: "Les marchés en %{period}"
     title_so_far: "Les marchés depuis le début de %{period}"
     back: "← Les marchés en %{year}"

@@ -20,10 +20,10 @@ RSpec.describe "CAC 40 around elections" do
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "opens from the footer and shows each election, then how often the index rose", :aggregate_failures do
+    it "opens from the list of statistics and shows each election, then how often the index rose", :aggregate_failures do
       seed_cac40(Date.new(2022, 11, 1))
-      visit "/fr"
-      within("footer") { click_link "Élection présidentielle" }
+      visit "/fr/market-statistics"
+      within("main") { click_link "Élection présidentielle" }
 
       expect(page).to have_current_path("/fr/cac-40-elections")
       expect(rows.values_at(0, 1, 2, 3)).to eq(["2022 | 0,0 % | +10,0 % | +10,0 % | −20,0 %", "En hausse | 0 sur 1 | 1 sur 1 | 1 sur 1 | 0 sur 1",

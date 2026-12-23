@@ -19,9 +19,9 @@ RSpec.describe "Returns by weekday" do
       seed("^GSPC", "1957-03-01", [10, 100, 101, 101, 101, 101, 95.95])
     end
 
-    it "opens from the footer on the CAC 40 in French", :aggregate_failures do
-      visit "/fr"
-      within("footer") { click_link "Performance par jour de la semaine" }
+    it "opens from the list of statistics on the CAC 40 in French", :aggregate_failures do
+      visit "/fr/market-statistics"
+      within("main") { click_link "Performance par jour de la semaine" }
 
       expect(page).to have_current_path("/fr/returns-by-weekday")
       expect(first("h2").text).to eq("CAC 40")
@@ -38,8 +38,8 @@ RSpec.describe "Returns by weekday" do
     end
 
     it "opens on the S&P 500 in English, from the day it held 500 stocks", :aggregate_failures do
-      visit "/returns-by-month"
-      click_link "Returns by weekday", match: :first
+      visit "/market-statistics"
+      within("main") { click_link "Returns by weekday" }
 
       expect(first("h2").text).to eq("S&P 500")
       expect(page).to have_text("Since 1957, its best day on average is Tuesday (+1.00%) and its worst is Monday (−5.00%).")

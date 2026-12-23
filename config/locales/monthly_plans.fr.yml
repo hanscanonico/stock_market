@@ -6,7 +6,7 @@ fr:
       description: "Ce que 100 € par mois dans le CAC 40 et 100 $ dans le S&P 500 sont devenus selon l'année de départ, avec le pire et le meilleur résultat sur 10, 20 et 30 ans."
     llms_txt:
       title: "Ce que 100 € par mois en Bourse sont devenus"
-      description: "Résultats d'un achat de 100 € à la première séance de chaque mois dans le CAC 40 (depuis 1990) et de 100 $ dans le S&P 500 (dividendes compris, depuis 1988) : pire, milieu et meilleur de tous les plans terminés de 10, 20 et 30 ans, et valeur actuelle selon l'année de départ."
+      description: "Ce que sont devenus 100\u00a0€ par mois dans le CAC 40 (depuis 1990) et 100\u00a0$ dans le S&P 500 (depuis 1988, dividendes compris), sur toutes les périodes de 10, 20 et 30 ans et depuis chaque année de départ."
     title: "100 € par mois en Bourse : ce qu'ils sont devenus"
     intro: "Ces tableaux montrent ce qu'est devenue une même somme investie à la première séance de chaque mois. Ils partent des cours passés, pas d'un rendement supposé."
     headline: "%{amount} par mois pendant %{years} ans, c'est %{paid} versés. Un plan de ce type commence chaque mois. Sur les %{total} déjà terminés, autant ont fini au-dessus de %{median} qu'en dessous, et %{losing} ont fini sous la somme versée. Le pire, de %{from} à %{to}, a fini à %{worst}."

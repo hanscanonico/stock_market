@@ -39,11 +39,11 @@ RSpec.describe "Worst fall of each year" do
       expect(all("tbody tr").map { |row| row.all("td").last[:class] }).to eq(["article-down", "article-up", "article-up", "", "article-up"])
     end
 
-    it "opens from the footer on the CAC 40 in French, for a year without any fall yet", :aggregate_failures do
+    it "opens from the list of statistics on the CAC 40 in French, for a year without any fall yet", :aggregate_failures do
       seed("^GSPC", 2025 => [100], 2026 => [90])
       seed("^FCHI", 2025 => [100], 2026 => [101, 105])
-      visit "/fr"
-      within("footer") { click_link "Plus forte baisse de chaque année" }
+      visit "/fr/market-statistics"
+      within("main") { click_link "Plus forte baisse de chaque année" }
 
       expect(all("h2").first(2).map(&:text)).to eq(["CAC 40", "S&P 500"])
       expect(summaries).to eq([["En 2026, au 4 mars 2026, l'indice n'a encore jamais clôturé plus bas qu'avant. Depuis fin 2025 : +5,0 %."],

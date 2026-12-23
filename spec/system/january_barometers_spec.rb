@@ -29,10 +29,10 @@ RSpec.describe "January barometer" do
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "opens from the footer and shows what followed each start of the year, then every year", :aggregate_failures do
+    it "opens from the list of statistics and shows what followed each start of the year, then every year", :aggregate_failures do
       seed_indexes(Date.new(2022, 1, 5))
-      visit root_path
-      within("footer") { click_link "January barometer" }
+      visit "/market-statistics"
+      within("main") { click_link "January barometer" }
 
       expect(names).to eq(["S&P 500", "CAC 40"])
       expect(page).to have_text("2022: the first five sessions are not over yet. Closes up to Jan 5, 2022.")

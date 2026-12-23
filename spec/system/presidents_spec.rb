@@ -28,9 +28,9 @@ RSpec.describe "Stocks by president" do
       travel_to(Date.new(2026, 12, 2))
     end
 
-    it "opens from the footer and compares each president with the current one at the same day", :aggregate_failures do
-      visit root_path
-      within("footer") { click_link "Stocks by president" }
+    it "opens from the list of statistics and compares each president with the current one at the same day", :aggregate_failures do
+      visit "/market-statistics"
+      within("main") { click_link "Stocks by president" }
 
       expect(names).to eq(["S&P 500", "CAC 40"])
       expect(page).to have_text("Donald Trump, in office since Jan 20, 2025: +40.0%, at the close of Dec 1, 2026.")

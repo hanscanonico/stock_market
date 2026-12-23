@@ -26,9 +26,9 @@ RSpec.describe "Returns by quarter" do
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "opens from the footer and gives every quarter and what each one usually does", :aggregate_failures do
-      visit root_path
-      within("footer") { click_link "Returns by quarter" }
+    it "opens from the list of statistics and gives every quarter and what each one usually does", :aggregate_failures do
+      visit "/market-statistics"
+      within("main") { click_link "Returns by quarter" }
 
       expect(names).to eq(["S&P 500", "CAC 40"])
       expect(page).to have_text("Q1 2025, up to the close of Jan 15, 2025: +4.0%")

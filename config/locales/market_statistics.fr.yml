@@ -1,0 +1,20 @@
+fr:
+  market_statistics:
+    nav: "Statistiques"
+    all: "Toutes les statistiques"
+    seo:
+      title: "Statistiques de la Bourse : performances, records, baisses"
+      description: "%{count} pages de chiffres sur le CAC 40, le S&P 500 et les actions : performances par mois et par année, marchés baissiers, records et palmarès."
+    llms_txt:
+      title: "Statistiques de la Bourse"
+      description: "Toutes les pages de chiffres du site, par groupe : palmarès, performances, calendrier, événements, baisses, records et séances."
+    title: "Statistiques de la Bourse"
+    intro: "%{count} pages de chiffres sur le CAC 40, le S&P 500, les actions et les fonds. Ces chiffres sont calculés à partir des cours de clôture et mis à jour avec les nouveaux."
+    topics: "Groupes de statistiques"
+    groups:
+      rankings: "Classements d'actions et de fonds"
+      returns: "Performances"
+      calendar: "Mois, jours et saisons"
+      events: "Banques centrales, élections et autres événements"
+      falls: "Baisses"
+      records: "Records, tendances et séances"

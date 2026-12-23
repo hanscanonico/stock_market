@@ -23,10 +23,10 @@ RSpec.describe "Super Bowl indicator" do
       travel_to(Date.new(2026, 12, 2))
     end
 
-    it "opens from the footer and checks the rule on every year", :aggregate_failures do
+    it "opens from the list of statistics and checks the rule on every year", :aggregate_failures do
       seed(closes)
-      visit root_path
-      within("footer") { click_link "Super Bowl indicator" }
+      visit "/market-statistics"
+      within("main") { click_link "Super Bowl indicator" }
 
       expect(page).to have_text("The rule was right in 2 of 5 full years. Saying “stocks will rise” every year would have been right in 3.")
       expect(page).to have_text("In 2026, the Seattle Seahawks won for the NFC, so the rule called for a rise. " \
