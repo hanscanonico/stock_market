@@ -2,13 +2,14 @@ fr:
   arena:
     stop_loss:
       headline: "Le stop-loss est-il efficace ?"
-      verdict: "Sur %{total} tests, un stop-loss à %{stop} % a laissé plus d'argent dans %{more} cas, n'a rien changé dans %{same} et en a laissé moins dans %{less}."
+      verdict: "Sur %{total} tests, un stop-loss à %{level} % a laissé plus d'argent dans %{more} cas, n'a rien changé dans %{same} et en a laissé moins dans %{less}."
       scope: "%{strategies} stratégies connues sur %{assets} actifs, avec et sans stop-loss, du %{from} au %{to}."
       levels:
         heading: "Trois niveaux de stop-loss comparés"
         stop_loss: "Stop-loss"
         trailing_stop: "Stop suiveur"
-        pct: "%{stop} %"
+        take_profit: "Objectif de gain"
+        pct: "%{level} %"
         more: "Plus d'argent"
         same: "Aucun effet"
         less: "Moins d'argent"
@@ -17,17 +18,17 @@ fr:
         median: "Écart médian"
         note: "Nombre de tests sur %{total}. L'écart médian porte sur le montant final, parmi les tests dont le résultat a changé."
       grid:
-        heading: "L'effet d'un stop-loss à %{stop} % sur chaque test"
-        legend: "Ce que %{stake} sont devenus avec un stop-loss à %{stop} %, puis sans lui quand le résultat diffère. En vert, le stop-loss a laissé plus d'argent ; en rouge, moins."
+        heading: "L'effet d'un stop-loss à %{level} % sur chaque test"
+        legend: "Ce que %{stake} sont devenus avec un stop-loss à %{level} %, puis sans lui quand le résultat diffère. En vert, le stop-loss a laissé plus d'argent ; en rouge, moins."
         without: "contre %{amount}"
         same: "aucun effet"
       trailing:
         heading: "Un stop suiveur fait-il mieux ?"
         compared: "Trois niveaux de stop suiveur comparés"
         what: "Un stop suiveur monte avec le cours. Il vend quand le cours clôture un certain pourcentage sous sa plus haute clôture depuis l'achat, et non sous le prix d'achat."
-        verdict: "Sur %{total} tests, un stop suiveur à %{stop} % a laissé plus d'argent dans %{more} cas, n'a rien changé dans %{same} et en a laissé moins dans %{less}. La baisse maximale a été réduite dans %{fell_less} cas."
-        costliest_html: "Le cas le plus coûteux : %{test}, avec %{stopped} à la fin contre %{plain} sans stop suiveur."
-        most_helpful_html: "Le plus favorable : %{test}, avec %{stopped} contre %{plain} sans lui."
+        verdict: "Sur %{total} tests, un stop suiveur à %{level} % a laissé plus d'argent dans %{more} cas, n'a rien changé dans %{same} et en a laissé moins dans %{less}. La baisse maximale a été réduite dans %{fell_less} cas."
+        costliest_html: "Le cas le plus coûteux : %{test}, avec %{limited} à la fin contre %{plain} sans stop suiveur."
+        most_helpful_html: "Le plus favorable : %{test}, avec %{limited} contre %{plain} sans lui."
         why: "Il vend plus souvent qu'un stop-loss, car un actif peut être bien au-dessus de son prix d'achat et pourtant sous son sommet. Il protège ainsi un gain, mais les replis normaux d'une longue hausse le déclenchent aussi, et la stratégie attend alors un nouveau signal d'achat pendant que le cours continue de monter."
       why:
         heading: "Pourquoi un stop-loss ne change souvent rien, ou coûte de l'argent"

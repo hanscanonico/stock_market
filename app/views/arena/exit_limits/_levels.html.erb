@@ -12,7 +12,7 @@
     <tbody>
       <% page.levels.each do |level| %>
         <tr>
-          <th scope="row"><%= t("arena.stop_loss.levels.pct", stop: level.percent) %></th>
+          <th scope="row"><%= t("arena.stop_loss.levels.pct", level: level.percent) %></th>
           <% [level.more, level.same, level.less, level.fell_less, level.fell_more].each do |count| %>
             <td class="font-mono text-right"><%= count %></td>
           <% end %>

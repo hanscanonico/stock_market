@@ -28,6 +28,7 @@ module Arena
 
       # In the order of the ready-made strategies.
       def file_rows = recent.order(:id).tests.values.flatten
+      def file_columns = self::FILE_COLUMNS
 
       def renewed = where(created_at: RENEW_AFTER.ago..)
     end

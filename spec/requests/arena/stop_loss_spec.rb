@@ -4,14 +4,14 @@ require "rails_helper"
 
 RSpec.describe "Arena stop-loss tests" do
   def store(key, symbol, without:, with:, drop: -30)
-    create(:arena_stop_loss_result, example_key: key, example_symbol: symbol, final_value: without, max_drawdown_pct: drop)
+    create(:arena_exit_limit_result, example_key: key, example_symbol: symbol, final_value: without, max_drawdown_pct: drop)
     store_limits(:stop_loss, key, symbol, with, drop: drop)
   end
 
   def store_limits(kind, key, symbol, results, drop: -30)
-    Arena::StopLossResult::LEVELS.zip(results) do |level, (value, level_drop)|
-      create(:arena_stop_loss_result, example_key: key, example_symbol: symbol, final_value: value,
-                                      max_drawdown_pct: level_drop || drop, **{ kind => level })
+    Arena::ExitLimitResult::LEVELS.fetch(kind).zip(results) do |level, (value, level_drop)|
+      create(:arena_exit_limit_result, example_key: key, example_symbol: symbol, final_value: value,
+                                       max_drawdown_pct: level_drop || drop, **{ kind => level })
     end
   end
 
@@ -21,7 +21,7 @@ RSpec.describe "Arena stop-loss tests" do
 
   before do
     tests = [%w[golden_cross SPY], %w[golden_cross AAPL], %w[breakout SPY], %w[breakout AAPL]]
-    allow(Arena::StopLossResult).to receive(:examples).and_return(tests.map { |test| Arena::Example.find(*test) })
+    allow(Arena::ExitLimitResult).to receive(:examples).and_return(tests.map { |test| Arena::Example.find(*test) })
     store("golden_cross", "SPY", without: 200_000, with: [[150_000, -20], [160_000, -25], 200_000])
     store("golden_cross", "AAPL", without: 100_000, with: [90_000, [130_000, -35], 100_000.4])
     store("breakout", "SPY", without: 100_000, with: [100_000, 60_000, 100_000])
@@ -54,14 +54,14 @@ RSpec.describe "Arena stop-loss tests" do
     get arena_stop_loss_path
     expect(response.body).to include("In 3 backtests")
 
-    Arena::StopLossResult.where(example_key: "breakout").update_all(data_through: Date.new(2026, 12, 1))
+    Arena::ExitLimitResult.where(example_key: "breakout").update_all(data_through: Date.new(2026, 12, 1))
     get arena_stop_loss_path
     expect(response).to redirect_to(arena_examples_path)
   end
 
   it "stays while a longer list of assets waits for its tests" do
     stub_const("Arena::StudyResult::PLENTY", 3)
-    allow(Arena::StopLossResult).to receive(:examples).and_return(Arena::Example.all.select(&:symbol))
+    allow(Arena::ExitLimitResult).to receive(:examples).and_return(Arena::Example.all.select(&:symbol))
     get arena_stop_loss_path
 
     expect(response).to have_http_status(:ok)
@@ -114,7 +114,7 @@ RSpec.describe "Arena stop-loss tests" do
   end
 
   it "waits for most of the tests, and is linked and listed only then", :aggregate_failures do
-    Arena::StopLossResult.where(stop_loss: 20, example_symbol: "AAPL").delete_all
+    Arena::ExitLimitResult.where(stop_loss: 20, example_symbol: "AAPL").delete_all
     get arena_stop_loss_path
     expect(response).to redirect_to(arena_examples_path)
 

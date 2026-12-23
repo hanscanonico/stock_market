@@ -23,6 +23,12 @@ fr:
         variables:
           - "Montant final, en dollars américains"
           - "Plus forte baisse depuis un sommet, en pourcentage"
+      take-profit:
+        name: "Stratégies de trading testées avec et sans objectif de gain"
+        description: "Ce que sont devenus %{stake} en dix ans dans des stratégies de trading connues, sur un actif à la fois (%{symbols})\_: sans objectif de gain, puis avec un objectif de 10, 20 et 50\_%. Frais de transaction compris. Renouvelé chaque semaine."
+        variables:
+          - "Montant final, en dollars américains"
+          - "Plus forte baisse depuis un sommet, en pourcentage"
       indicator-settings:
         name: "Stratégies de trading testées avec d'autres réglages d'indicateurs"
         description: "Ce que sont devenus %{stake} en dix ans dans des stratégies de trading connues, sur un actif à la fois (%{symbols}) : avec la durée ou le seuil habituel de chaque indicateur, puis avec ce nombre changé de 10 et 20 %. Frais de transaction compris. Renouvelé chaque semaine."

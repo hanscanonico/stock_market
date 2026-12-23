@@ -26,6 +26,7 @@ module LlmsTxt
       "/alpha-arena/win-rate" => "arena.win_rate.llms_txt",
       "/alpha-arena/signals" => "arena.signals.llms_txt",
       "/alpha-arena/trading-costs" => "arena.trading_costs.llms_txt",
+      "/alpha-arena/take-profit" => "arena.take_profit.llms_txt",
       "/alpha-arena/market-falls" => "arena.market_falls.llms_txt",
       "/alpha-arena/last-years-best" => "arena.last_years_best.llms_txt",
       "/pricing" => "seo.pricing",

@@ -2,13 +2,14 @@ en:
   arena:
     stop_loss:
       headline: "Do stop-losses work?"
-      verdict: "In %{total} backtests, a %{stop}% stop-loss left more money in %{more}, changed nothing in %{same} and left less in %{less}."
+      verdict: "In %{total} backtests, a %{level}% stop-loss left more money in %{more}, changed nothing in %{same} and left less in %{less}."
       scope: "%{strategies} well-known strategies on %{assets} assets, with and without a stop-loss, from %{from} to %{to}."
       levels:
         heading: "Three stop-losses compared"
         stop_loss: "Stop-loss"
         trailing_stop: "Trailing stop"
-        pct: "%{stop}%"
+        take_profit: "Profit target"
+        pct: "%{level}%"
         more: "Left more money"
         same: "Changed nothing"
         less: "Left less money"
@@ -17,17 +18,17 @@ en:
         median: "Median change"
         note: "Number of tests out of %{total}. The median change is measured on the final amount, over the tests whose result changed."
       grid:
-        heading: "What a %{stop}% stop-loss did to each test"
-        legend: "What %{stake} became with a %{stop}% stop-loss, then the result without it when that differs. Green means more money than without it, red means less."
+        heading: "What a %{level}% stop-loss did to each test"
+        legend: "What %{stake} became with a %{level}% stop-loss, then the result without it when that differs. Green means more money than without it, red means less."
         without: "vs %{amount}"
         same: "no change"
       trailing:
         heading: "Do trailing stops work better?"
         compared: "Three trailing stops compared"
         what: "A trailing stop rises with the price. It sells once the price closes a set percentage below its highest close since the purchase, not below the price paid."
-        verdict: "In %{total} backtests, a %{stop}% trailing stop left more money in %{more}, changed nothing in %{same} and left less in %{less}. The worst drop was smaller in %{fell_less}."
-        costliest_html: "The costliest case was %{test}: %{stopped} at the end, against %{plain} without the trailing stop."
-        most_helpful_html: "The best was %{test}: %{stopped}, against %{plain} without it."
+        verdict: "In %{total} backtests, a %{level}% trailing stop left more money in %{more}, changed nothing in %{same} and left less in %{less}. The worst drop was smaller in %{fell_less}."
+        costliest_html: "The costliest case was %{test}: %{limited} at the end, against %{plain} without the trailing stop."
+        most_helpful_html: "The best was %{test}: %{limited}, against %{plain} without it."
         why: "It sells more often than a stop-loss, because an asset can be far above the price paid and still be below its peak. That protects a gain, but the normal dips of a long rise set it off too, and the strategy then waits for a new buy signal while the price goes on rising."
       why:
         heading: "Why a stop-loss often changes nothing, or costs money"

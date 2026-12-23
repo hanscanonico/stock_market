@@ -43,9 +43,9 @@ RSpec.describe "Alpha Arena — tested strategies" do
   end
 
   it "leads from the tests to what a stop-loss did to them, then to a form with one", :aggregate_failures do
-    allow(Arena::StopLossResult).to receive(:examples).and_return([Arena::Example.find("golden_cross", "SPY")])
+    allow(Arena::ExitLimitResult).to receive(:examples).and_return([Arena::Example.find("golden_cross", "SPY")])
     { nil => 200_000, 5 => 180_000, 10 => 150_000, 20 => 200_000 }.each do |stop_loss, value|
-      create(:arena_stop_loss_result, stop_loss: stop_loss, final_value: value)
+      create(:arena_exit_limit_result, stop_loss: stop_loss, final_value: value)
     end
     visit arena_examples_path
     click_link "Do stop-losses work?", exact: false

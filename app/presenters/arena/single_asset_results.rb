@@ -10,6 +10,7 @@ module Arena
                      "holding_final_amount" => :benchmark_value }.freeze
 
     def self.file_rows = build.rows
+    def self.file_columns = FILE_COLUMNS
 
     def self.build(templates: RuleTemplate.all)
       stored = Backtest.asset_examples.without_series.with_last_trade

@@ -20,12 +20,12 @@ RSpec.describe Arena::ExampleBacktestsJob do
   end
 
   it "queues the stop-loss tests of single assets that are missing or a week old" do
-    create(:arena_stop_loss_result, :with_limits, example_key: "golden_cross", created_at: 5.days.ago)
-    create(:arena_stop_loss_result, :with_limits, example_key: "breakout", created_at: 7.days.ago)
+    create(:arena_exit_limit_result, :with_limits, example_key: "golden_cross", created_at: 5.days.ago)
+    create(:arena_exit_limit_result, :with_limits, example_key: "breakout", created_at: 7.days.ago)
 
     described_class.perform_now
 
-    queued = enqueued_jobs.select { |job| job["job_class"] == "Arena::StopLossStudyJob" }
+    queued = enqueued_jobs.select { |job| job["job_class"] == "Arena::ExitLimitStudyJob" }
     expect(queued.pluck("arguments")).to match_array(
       Arena::RuleTemplate.all.map(&:key).product(Arena::Example::ASSETS) - [%w[golden_cross SPY]]
     )

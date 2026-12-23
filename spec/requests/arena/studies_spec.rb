@@ -16,9 +16,9 @@ RSpec.describe "Arena studies on the front page" do
                                                       equity: days.zip([100_000.0, 80_000.0, 90_000.0, 97_000.0, 90_000.0]),
                                                       benchmark: days.zip([100_000.0, 95_000.0, 70_000.0, 110_000.0, 99_000.0]),
                                                       starts_on: Date.new(2022, 12, 30), ends_on: Date.new(2025, 12, 31))
-      create(:arena_stop_loss_result, example_key: key, example_symbol: symbol)
-      Arena::StopLossResult::LEVELS.each do |level|
-        create(:arena_stop_loss_result, example_key: key, example_symbol: symbol, stop_loss: level)
+      create(:arena_exit_limit_result, example_key: key, example_symbol: symbol)
+      Arena::ExitLimitResult::LIMITS.each do |limit|
+        create(:arena_exit_limit_result, example_key: key, example_symbol: symbol, **[limit].to_h)
       end
       create(:arena_setting_result, :with_moves, example_key: key, example_symbol: symbol, moved: moved)
     end
@@ -31,7 +31,7 @@ RSpec.describe "Arena studies on the front page" do
   before do
     travel_to(Time.utc(2026, 1, 2, 12))
     examples = tests.map { |test| Arena::Example.find(*test) }
-    [Arena::StopLossResult, Arena::SettingResult].each { |study| allow(study).to receive(:examples).and_return(examples) }
+    [Arena::ExitLimitResult, Arena::SettingResult].each { |study| allow(study).to receive(:examples).and_return(examples) }
   end
 
   ["", "/fr"].each do |language|
@@ -41,7 +41,7 @@ RSpec.describe "Arena studies on the front page" do
 
       answers = cards
       expect(answers.keys).to eq(Arena::Studies.pages.keys.map { |study| "#{language}/alpha-arena/#{study}" })
-      expect(answers.size).to eq(8)
+      expect(answers.size).to eq(9)
       answers.each do |path, answer|
         get path
         expect(response.parsed_body.at_css(".arena-lead").text.squish).to eq(answer)

@@ -1,0 +1,30 @@
+fr:
+  arena:
+    take_profit:
+      headline: "Faut-il prendre ses bénéfices rapidement\_?"
+      verdict: "Sur %{total} tests, vendre dès %{level}\_% de gain a laissé plus d'argent dans %{more} cas, n'a rien changé dans %{same} et en a laissé moins dans %{less}."
+      scope: "%{strategies} stratégies connues sur %{assets} actifs, avec et sans objectif de gain, du %{from} au %{to}."
+      levels: "Trois objectifs de gain comparés"
+      costliest_html: "Le cas le plus coûteux\_: %{test}, avec %{limited} à la fin contre %{plain} sans objectif."
+      most_helpful_html: "Le plus favorable\_: %{test}, avec %{limited} contre %{plain} sans lui."
+      grid:
+        heading: "Ce qu'un objectif de gain de %{level}\_% a changé dans chaque test"
+        legend: "Ce que sont devenus %{stake} avec un objectif de gain de %{level}\_%, puis le résultat sans lui quand il diffère. En vert, plus d'argent que sans lui\_; en rouge, moins."
+      why:
+        heading: "Pourquoi vendre tôt une position gagnante coûte souvent de l'argent"
+        rises: "Quelques longues hausses rapportent l'essentiel de l'argent. Un objectif de gain les arrête toutes à peu près au même niveau, alors que les pertes restent aussi grandes qu'avant."
+        out: "Après une vente à l'objectif, ces tests attendent un nouveau signal d'achat et manquent la suite de la hausse. Dans nos tests de décembre 2026, la croix dorée a acheté le bitcoin fin 2016. Avec un objectif de 20\_%, elle l'a revendu moins de deux semaines plus tard. Sans objectif, elle l'a gardé jusqu'en mars 2018 et l'a vendu plus de sept fois son prix d'achat."
+        often: "Un objectif n'augmente guère la part des transactions gagnantes. Dans nos 144 tests de décembre 2026, 43,6\_% des transactions se sont terminées par un gain avec un objectif de 20\_%, contre 43,1\_% sans objectif."
+        calmer: "Un objectif peut en revanche rendre le parcours plus calme, car l'argent est plus souvent en liquidités. À %{level}\_%, la baisse maximale a été réduite dans %{fell_less} des %{total} tests."
+      method:
+        same: "Les deux versions d'un test partent de %{stake}, négocient le même actif aux mêmes prix et paient les mêmes frais par transaction. La stratégie garde sa propre règle de sortie\_: seul l'objectif de gain change."
+        close: "L'objectif est vérifié à chaque clôture, par rapport au prix d'achat, et la vente se fait à cette clôture. Après une hausse soudaine, le gain peut donc dépasser l'objectif."
+        wait: "Après une vente à l'objectif, la stratégie attend qu'une de ses règles d'achat cesse d'être vraie avant de racheter. Sans cette attente, une stratégie qui suit la tendance rachèterait dès le lendemain."
+      offer:
+        heading: "Un objectif de gain aiderait-il votre stratégie\_?"
+        body: "Choisissez vos règles, vos actifs et votre objectif de gain, puis comparez les résultats sur de vrais cours passés."
+        button: "Tester un objectif de gain"
+      seo_title: "Prendre ses bénéfices ou laisser courir ses gains\_? %{total} tests"
+      llms_txt:
+        title: "Faut-il prendre ses bénéfices rapidement\_?"
+        description: "Des stratégies de trading connues testées sur dix ans avec et sans objectif de gain de 10, 20 et 50\_%\_: combien de fois vendre sur un gain a laissé plus d'argent, et l'effet sur la baisse maximale."

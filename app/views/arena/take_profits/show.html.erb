@@ -1,0 +1,50 @@
+<% shown = @page.shown %>
+<% headline = t("arena.take_profit.headline") %>
+<% set_seo(title: t("arena.take_profit.seo_title", total: shown.total), canonical: arena_take_profit_url, noindex: false,
+           description: arena_take_profit_answer(@page)) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
+
+<div class="container mt-6">
+  <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
+  <header class="arena-header mb-6">
+    <h1 class="arena-title"><%= headline %></h1>
+    <p class="arena-lead"><%= arena_take_profit_answer(@page) %></p>
+    <p class="text-muted">
+      <%= t("arena.take_profit.scope", strategies: @page.templates.size, assets: @page.symbols.size,
+                                       from: arena_date(@page.starts_on), to: arena_date(@page.data_through)) %>
+    </p>
+    <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
+    <%= render "shared/share_button" %>
+  </header>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.take_profit.levels") %></h2>
+  <%= render "arena/exit_limits/levels", page: @page, heading: t("arena.take_profit.levels") %>
+  <p class="mb-6"><%= arena_limit_extremes("arena.take_profit", shown) %></p>
+
+  <%= render "arena/exit_limits/grid", page: @page %>
+  <%= render "arena/studies/file", study: "take-profit", page: @page, url: arena_take_profit_url %>
+
+  <div class="arena-notes mb-6">
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.take_profit.why.heading") %></h2>
+    <% %w[rises out often].each do |point| %>
+      <p><%= t("arena.take_profit.why.#{point}") %></p>
+    <% end %>
+    <p><%= arena_limit_verdict("arena.take_profit.why.calmer", shown) %></p>
+
+    <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.stop_loss.method.heading") %></h2>
+    <ul class="arena-rulebook">
+      <% %w[same close wait].each do |point| %>
+        <li><%= t("arena.take_profit.method.#{point}", stake: arena_money(Arena::Backtest::STAKE)) %></li>
+      <% end %>
+      <li><%= t("arena.stop_loss.method.limits") %></li>
+    </ul>
+  </div>
+
+  <section class="arena-panel arena-offer">
+    <div>
+      <h2 class="arena-panel-title"><%= t("arena.take_profit.offer.heading") %></h2>
+      <p class="text-muted m-0"><%= t("arena.take_profit.offer.body") %></p>
+    </div>
+    <%= link_to t("arena.take_profit.offer.button"), new_arena_backtest_path(@page.form_params), class: "btn btn-primary" %>
+  </section>
+</div>
