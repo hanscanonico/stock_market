@@ -68,6 +68,18 @@ RSpec.describe Articles::TrendRulesService do
     end
   end
 
+  context "with a jump two days after the signal to buy" do
+    let(:signal) { described_class::WARMUP + 20 }
+
+    before { seed { |i| i < signal ? 100 : { signal => 101, signal + 1 => 101 }.fetch(i, 150) } }
+
+    it "earns that jump, because it bought at the close before" do
+      cut = dates.rindex { |date| date.year < 2022 }
+
+      expect(rule(1, 20).before).to be_within(0.0001).of(yearly((0.999**2) * 150 / 101, start, dates[cut]))
+    end
+  end
+
   context "with a fall the day after the signal to sell" do
     let(:drop) { described_class::WARMUP + 20 }
 
