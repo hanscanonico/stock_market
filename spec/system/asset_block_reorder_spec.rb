@@ -66,6 +66,28 @@ RSpec.describe "Asset block reorder" do
     expect(block_order).to eq(%w[stats filter chart returns])
   end
 
+  context "with the chart placed above the filter" do
+    before do
+      euro = create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
+      seed_asset_values(euro, (1..3).map { |n| n.days.ago.to_date })
+      user.create_layout_preference!(block_order: %w[chart filter returns comparison stats])
+      user.chart_preferences.create!(
+        asset_id: stock.id, enabled_indicators: [{ "kind" => "sma", "position" => 0, "params" => { "periods" => [20] } }]
+      )
+    end
+
+    it "still leads from each label of the filter to its field", :aggregate_failures, :js do
+      visit instrument_path(symbol: stock.symbol, start_date: 3.days.ago.to_date, end_date: 1.day.ago.to_date, display_currency: "USD")
+      expect(page).to have_css(".sma-controls")
+      expect(block_order.first(2)).to eq(%w[chart filter])
+
+      { "Start Date:" => "start_date", "End Date:" => "end_date", "Display in:" => "display_currency" }.each do |label, name|
+        find("label", text: label).click
+        expect(page).to have_css(".date-filter-form [name='#{name}']:focus"), label
+      end
+    end
+  end
+
   context "with an overlay on the price chart" do
     before do
       seed_asset_values(stock, (4..60).map { |n| n.days.ago.to_date }) { |_date, i| { close: 100.0 + i } }
