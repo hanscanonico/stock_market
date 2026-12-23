@@ -15,6 +15,9 @@ en:
       closed:
         one: "%{number} closed trade"
         other: "%{number} closed trades"
+      sentence:
+        single: "The strategy won %{share} of its %{closed} closed trades and was invested %{invested} of the time."
+        list: "The strategy won %{share} of its %{closed} closed trades."
       heading: "Do strategies that win more often make more money?"
       answer: "On the S&P 500, “%{most}” won most often: %{most_share} of its trades. It turned %{stake} into %{most_value}. “%{least}” won least often, %{least_share} of the time, and ended with %{least_value}."
       often: "Of the %{total} tests on a single asset that won more than half of their trades, %{won} beat simply holding it."
