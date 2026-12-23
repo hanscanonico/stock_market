@@ -31,7 +31,16 @@ RSpec.describe "Instrument comparison select", :js do
     page.execute_script("document.getElementById('compare_with-ts-control').focus()")
   end
 
-  def type_in_select(text) = find_by_id("compare_with-ts-control").send_keys(text)
+  def type_in_select(*keys) = find_by_id("compare_with-ts-control").send_keys(*keys)
+
+  # A comparison page scrolls itself to its results, which can move an option from under a click.
+  def clear_with_the_keyboard
+    focus_select
+    expect(page).to have_css(".ts-dropdown .option", text: "Bitcoin")
+    type_in_select("None")
+    expect(page).to have_css(".ts-dropdown .option.active", text: "None")
+    type_in_select(:enter)
+  end
 
   it "fetches the options once, on focus, and searches them", :aggregate_failures do
     visit instrument_path(symbol: stock.symbol)
@@ -97,8 +106,7 @@ RSpec.describe "Instrument comparison select", :js do
 
     def clear_an_applied_comparison(**params)
       visit instrument_path(symbol: stock.symbol, compare_with: microsoft.symbol, **params)
-      focus_select
-      find(".ts-dropdown .option", text: "None").click
+      clear_with_the_keyboard
     end
 
     it "goes back to the instrument's own currency once an applied comparison is cleared" do
@@ -127,9 +135,8 @@ RSpec.describe "Instrument comparison select", :js do
       visit instrument_path(symbol: stock.symbol, compare_with: microsoft.symbol)
       expect(page).to have_select("Display in:", options: ["— (native currencies)", "Fr CHF", "£ GBP"])
 
-      focus_select
-      find(".ts-dropdown .option", text: "None").click
-      click_button "Apply"
+      clear_with_the_keyboard
+      find_button("Apply").send_keys(:enter)
 
       expect(page).to have_select("Display in:", selected: "$ USD")
     end
