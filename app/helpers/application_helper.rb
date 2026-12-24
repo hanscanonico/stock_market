@@ -21,6 +21,10 @@ module ApplicationHelper
     Devise.omniauth_configs.key?(:google_oauth2)
   end
 
+  def chart_library_preload_tags
+    javascript_module_preload_tag(asset_path("chart.js.js"), asset_path("chartjs-plugin-zoom.js"))
+  end
+
   def currency_unit(currency_code)
     CURRENCY_UNITS.fetch(currency_code.to_s.upcase, currency_code.to_s)
   end
