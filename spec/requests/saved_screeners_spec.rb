@@ -32,8 +32,8 @@ RSpec.describe "SavedScreeners" do
       before do
         row = build(:saved_screener, user: pro_user, name: "Newer screen", created_at: Time.current)
               .attributes.except("id", "updated_at")
-        SavedScreener.insert_all(Array.new(Pagy::OPTIONS[:limit]) { row })
-        SavedScreener.insert_all([row.merge("name" => "Oldest screen", "created_at" => 1.day.ago)])
+        oldest_row = row.merge("name" => "Oldest screen", "created_at" => 1.day.ago)
+        SavedScreener.insert_all(Array.new(Pagy::OPTIONS[:limit]) { row }.insert(1, oldest_row))
         sign_in pro_user
       end
 

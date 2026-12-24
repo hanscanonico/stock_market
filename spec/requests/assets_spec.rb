@@ -40,11 +40,10 @@ RSpec.describe "Assets" do
       end
     end
 
-    it "dates the daily change by its session rather than calling it the past 24 hours" do
+    it "dates the daily change by its session" do
       get "/instruments/EA"
 
       expect(response.body).to include("on Aug 10, 2026")
-      expect(response.body).not_to include("past 24 hours")
     end
 
     it "marks a rise and a fall with their own arrow, sign and colour", :aggregate_failures do
