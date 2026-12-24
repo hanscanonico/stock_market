@@ -35,13 +35,13 @@ RSpec.describe Sectors::YearLeaders do
   end
 
   it "counts how often each beat the index the year after, as shown, and how often the best came first again", :aggregate_failures do
-    index(10, 20, 5, 9)
-    seed("XLE", [30, -5, 5.04, 40])
-    seed("XLK", [15, 25, 24, 16])
-    seed("XLU", [-7, 21, 2, 4])
+    index(8, 10, 20, 5, 9, first: 2022)
+    seed("XLE", [35, 30, -5, 5.04, 40], first: 2022)
+    seed("XLK", [1, 9, 25, 24, 16], first: 2022)
+    seed("XLU", [2, -7, 21, 2, 4], first: 2022)
 
-    expect(history).to have_attributes(any?: true, best_ahead_after: 1, worst_ahead_after: 1, best_again: 1)
-    expect(history.followed.map(&:year)).to eq([2024, 2023])
+    expect(history).to have_attributes(any?: true, best_ahead_after: 2, worst_ahead_after: 1, best_again: 2)
+    expect(history.followed.map(&:year)).to eq([2024, 2023, 2022])
   end
 
   it "counts a sector from its fund's first full year", :aggregate_failures do

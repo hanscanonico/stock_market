@@ -87,6 +87,7 @@ RSpec.describe "S&P 500 sectors" do
     after { clear_emulated_width }
 
     it "fits both tables", :aggregate_failures do
+      Asset.find_by!(symbol: "XLE").update!(symbol: "XLC")
       emulate_width(320)
       ["/sp-500-sectors", "/fr/sp-500-sectors"].each do |path|
         visit path
