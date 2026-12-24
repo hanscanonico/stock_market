@@ -1,20 +1,21 @@
 # frozen_string_literal: true
 
 module Screeners
-  # The stocks that have come to match a ready-made screen since the last close, among those that were near.
+  # The assets that have come to match a screen since the last close, among those that were near.
   class NewMatches
     EVERY = 5.minutes
     # What one request holds: each group has its minute, or the round would take the requests of the other lists.
     GROUP = PriceSources::YahooQuotesService::MAX_SYMBOLS
-    # Asked for alone until they show that the session has started. Several, as one can be halted or unknown.
+    # Asked for alone until they show that their market's session has started. Several, as one can be halted or unknown.
     PROBES = 10
     WHEN_AWAITED = 3
 
-    # +symbols+ start with the nearest.
-    def self.build(screen:, symbols:) = new(screen, symbols)
+    # +symbols+ start with the nearest. +order+ sorts the rows, which go by symbol without it.
+    def self.build(criteria:, symbols:, &order) = new(criteria, symbols, order)
 
-    def initialize(screen, symbols)
-      @screen = screen
+    def initialize(criteria, symbols, order)
+      @criteria = criteria
+      @order = order || ->(rows) { rows.sort_by(&:symbol) }
       @symbols = LiveQuotes::Board.enabled? ? symbols : []
       @quotes = LiveQuotes::Board.read(@symbols)
       @extended_hours = false
@@ -30,14 +31,14 @@ module Screeners
     end
 
     def rows
-      @rows ||= @screen.sort(prices.filter_map { |live| row(live) if values_now.for(live.asset)&.holds })
+      @rows ||= @order.call(prices.filter_map { |live| row(live) if values_now.for(live.asset)&.holds })
     end
 
-    # Whether the session has prices that the stored closes don't have yet.
-    def started? = probes.any?(&:day_in_progress)
+    # Whether a session has prices that the stored closes don't have yet.
+    def started? = started.any?
 
     def stale_symbols
-      asked = started? ? due | unsettled(rows.map(&:live).select(&:stale?)) : probes.select(&:stale?)
+      asked = due | unsettled(followed.select(&:stale?)) | (probes - started.flatten).select(&:stale?)
       asked.map { |live| live.asset.symbol }
     end
 
@@ -48,10 +49,17 @@ module Screeners
       probes.map(&:pace).min.clamp(LiveQuotes::PriceList::WHILE_TRADING..)
     end
 
+    def values_now = @values_now ||= ValuesNow.build(criteria: @criteria, list: self)
+
     private
 
-    def probes = prices.first(PROBES)
-    def values_now = @values_now ||= ValuesNow.build(criteria: @screen.criteria, list: self)
+    # Assets of one kind and one currency trade at the same hours.
+    def markets = @markets ||= prices.group_by { |live| [live.asset.assetable_type, live.asset.currency] }.values
+    def started = @started ||= markets.select { |market| market.first(PROBES).any?(&:day_in_progress) }
+    def probes = markets.flat_map { |market| market.first(PROBES) }
+
+    # One request at most, as a rise of the whole market can bring many matches. The others wait for their group's turn.
+    def followed = rows.first(GROUP).map(&:live)
 
     def row(live)
       ReadyScreenPage::Row.new(symbol: live.asset.symbol, name: live.asset.processed_name,
@@ -59,7 +67,7 @@ module Screeners
     end
 
     def due
-      unsettled(prices.each_slice(GROUP).with_index.flat_map do |group, turn|
+      unsettled(started.flatten.each_slice(GROUP).with_index.flat_map do |group, turn|
         group.select { |live| before?(turn_started_at(turn), live) }
       end)
     end

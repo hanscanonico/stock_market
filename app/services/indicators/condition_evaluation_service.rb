@@ -4,13 +4,18 @@ module Indicators
   # Answers conditions and reads series on each asset's evaluated bar (GLOSSARY.md), loading bars in bulk.
   class ConditionEvaluationService
     ROWS_PER_QUERY = 20_000
-    # A crossing reads the bar before the evaluated one.
-    MIN_ROWS = 2
+    # A crossing reads the bar before the evaluated one, and a distance the usual move of the last few days.
+    MIN_ROWS = IndicatorConfig::ROW_BUFFER
 
     # +as_of+ reads the bars a past day could see. +newest+ holds a day still in progress for some assets,
     # { asset id => bar }, read after the bars of the days before it.
     def self.answers(condition_asset_pairs, as_of: nil, newest: {})
       new(condition_asset_pairs, as_of: as_of, newest: newest) { |bars, condition| bars.answer(condition) }.call
+    end
+
+    # Each answer with the condition's distance, see Bars#distance.
+    def self.answers_with_distances(condition_asset_pairs)
+      new(condition_asset_pairs) { |bars, condition| [bars.answer(condition), bars.distance(condition)] }.call
     end
 
     def self.readings(spec_asset_pairs, as_of: nil, newest: {})
@@ -86,7 +91,32 @@ module Indicators
         Answer.new(state: :cant_tell, bar_date: @bar_date, value: nil)
       end
 
+      # How many of its usual daily moves the gap between both sides is wide: a unit that suits any indicator. Nil on
+      # the side the condition asks for.
+      def distance(condition)
+        gaps = recent_gaps(condition)
+        level = Comparator.fetch(Comparator.level(condition.comparator))
+        return if gaps.size < 2 || level.met?(curr_left: gaps.last, curr_right: 0)
+
+        moves = gaps.each_cons(2).map { |before, after| (after - before).abs }
+        gaps.last.abs * moves.size / moves.sum if moves.sum.positive?
+      rescue StandardError => e
+        report(e, condition.comparator)
+        nil
+      end
+
       private
+
+      # Ends at the evaluated bar, or is empty.
+      def recent_gaps(condition)
+        left, right = [IndicatorSpec.left(condition), IndicatorSpec.compare(condition)].compact.map { recent(it) }
+        right ||= Array.new(MIN_ROWS, condition.threshold)
+        return [] if [left, right].any? { |side| side.last.nil? }
+
+        left.reverse.zip(right.reverse).take_while(&:all?).map { |values| values.map(&:to_f).reduce(:-) }.reverse
+      end
+
+      def recent(spec) = Array(series(spec)).last(MIN_ROWS)
 
       def right_side(condition)
         return [condition.threshold.to_f] * 2 if condition.threshold.present?

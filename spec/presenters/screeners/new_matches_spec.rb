@@ -22,7 +22,11 @@ RSpec.describe Screeners::NewMatches do
 
   def last_close = Asset.find_by_symbol("NEAR").current_price
   def quote(symbol, fall: 0, **) = publish(live_quote(symbol, price: last_close - fall, previous_close: last_close, **))
-  def new_matches = described_class.build(screen: Screeners::ReadyScreen.find("oversold-stocks"), symbols: symbols)
+
+  def new_matches
+    screen = Screeners::ReadyScreen.find("oversold-stocks")
+    described_class.build(criteria: screen.criteria, symbols: symbols) { |rows| screen.sort(rows) }
+  end
 
   it "holds the stocks that match at the current price, the furthest first", :aggregate_failures do
     { "NEAR" => 1, "MID" => 15, "FAR" => 20 }.each { |symbol, fall| quote(symbol, fall: fall) }
@@ -74,6 +78,30 @@ RSpec.describe Screeners::NewMatches do
 
     travel_to(30.seconds.from_now)
     expect(new_matches.stale_symbols).to eq(%w[MID])
+  end
+
+  it "leaves the matches past one request to their group's turn", :aggregate_failures do
+    stub_const("#{described_class}::GROUP", 2)
+    travel_to(Time.utc(2026, 12, 23, 17, 2, 10))
+    symbols.each_with_index { |symbol, i| quote(symbol, fall: 15 + i) }
+
+    travel_to(30.seconds.from_now)
+    expect(new_matches.rows.map(&:symbol)).to eq(%w[LAST FAR MID NEAR])
+    expect(new_matches.stale_symbols).to eq(%w[LAST FAR])
+  end
+
+  it "looks at each market on its own", :aggregate_failures do
+    stub_const("#{described_class}::PROBES", 1)
+    create(:crypto, symbol: "COIN", currency: "USD", current_price: 100, current_price_date: Date.new(2026, 12, 22))
+    both = -> { described_class.build(criteria: Screeners::ReadyScreen.find("oversold-stocks").criteria, symbols: [*symbols, "COIN"]) }
+    expect(both.call).to have_attributes(started?: false, stale_symbols: %w[NEAR COIN])
+
+    quote("NEAR", at: 1.day.ago, opens_at: 1.hour.from_now, closes_at: 8.hours.from_now)
+    publish(live_quote("COIN", price: 101.0, previous_close: 100.0, zone: "UTC",
+                               opens_at: Time.current.beginning_of_day, closes_at: Time.current.end_of_day))
+    travel_to(6.minutes.from_now)
+    expect(both.call).to be_started
+    expect(both.call.stale_symbols).to eq(%w[COIN])
   end
 
   it "asks for none once the last prices of the session are in", :aggregate_failures do

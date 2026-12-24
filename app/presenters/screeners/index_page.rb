@@ -36,7 +36,10 @@ module Screeners
     # A list ranked by price keeps the closes it is ranked by.
     def price_list(results) = LiveQuotes::PriceList.new(results.pluck(:asset), live: sort != "current_price")
 
-    def values_now(list) = ValuesNow.build(criteria: criteria, list: list)
+    # +results+ are the matches of one page.
+    def live_scan(results)
+      LiveScan.new(criteria: criteria, list: price_list(results), near: criteria.valid? ? scan.near : [])
+    end
 
     # What a page of matches asks for its refreshes with.
     def live_params = @params.to_h.symbolize_keys.except(:sort, :saved_screener_id).compact_blank
@@ -82,18 +85,18 @@ module Screeners
     def compute_matches
       return [] unless submitted? && accessible? && criteria.valid?
 
-      sort_matches(cached_raw_matches)
+      sort_matches(scan.matches)
     end
 
-    def cached_raw_matches
-      Rails.cache.fetch(scan_cache_key, expires_in: 5.minutes) do
+    def scan
+      @scan ||= Rails.cache.fetch(scan_cache_key, expires_in: 5.minutes) do
         Indicators::ScreenerScanService.call(criteria: criteria,
                                              asset_scope: AssetScope.for(selected_category, user: @user))
       end
     end
 
     def scan_cache_key
-      key = "screener/scan/#{scan_fingerprint}"
+      key = "screener/scan/v2/#{scan_fingerprint}"
       return key unless selected_category == AssetScope::WATCHLIST
 
       "#{key}/#{watchlist_items.cache_key_with_version}"

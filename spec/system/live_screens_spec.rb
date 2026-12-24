@@ -20,6 +20,15 @@ RSpec.describe "The matches of a screen at the current price", :js do
 
   def match = find(".asset-table-row", text: "DOWN")
 
+  # An RSI near 45: a fall of 15 brings it below 30.
+  def undecided_stock(symbol)
+    close = 175.0
+    create(:stock, symbol: symbol, name: "#{symbol.capitalize} Inc.", currency: "USD").tap do |stock|
+      seed_asset_values(stock, Array.new(40) { |i| Date.new(2026, 12, 22) - 39 + i }) { |_date, i| { close: close += (i % 4).zero? ? 2.5 : -1.0 } }
+      stock.refresh_price_cache!
+    end
+  end
+
   def price_moves_to(price)
     publish(live_quote("DOWN", price: price, previous_close: 61.0))
     page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
@@ -44,10 +53,7 @@ RSpec.describe "The matches of a screen at the current price", :js do
   end
 
   it "are joined by the stocks that come to match, on a 320 px phone in French", :aggregate_failures do
-    late = create(:stock, symbol: "LATE", name: "Late Inc.", currency: "USD")
-    close = 175.0
-    seed_asset_values(late, Array.new(40) { |i| Date.new(2026, 12, 22) - 39 + i }) { |_date, i| { close: close += (i % 4).zero? ? 2.5 : -1.0 } }
-    late.refresh_price_cache!
+    late = undecided_stock("LATE")
     emulate_width(320)
     visit "/fr/screeners/oversold-stocks"
     expect(find_by_id("new_matches")).to have_text("Affichées pendant l'ouverture de New York").and have_no_text("LATE")
@@ -59,6 +65,23 @@ RSpec.describe "The matches of a screen at the current price", :js do
     click_link "Voir celle qui s'y ajoute depuis"
     expect(page).to have_css("#new_matches:target")
     expect(page.evaluate_script("document.querySelector('#new_matches h2').getBoundingClientRect().top")).to be > 61
+  end
+
+  it "are joined by the assets that come to match in a member's scan, on a 320 px phone in French", :aggregate_failures do
+    late = undecided_stock("LATE")
+    emulate_width(320)
+    login_as(create(:user, locale: "fr"), scope: :user)
+    visit screeners_path(locale: :fr, category: "stock", indicator_kind: "rsi", period: 14, output: "value",
+                         comparator: "is_below", threshold: 30)
+    expect(match).to have_text("$61.00")
+    expect(find_by_id("new_matches")).to have_text("Affichés pendant l'ouverture de leurs marchés").and have_no_text("LATE")
+
+    publish(live_quote("LATE", price: late.current_price - 15, previous_close: late.current_price))
+    price_moves_to(63.05)
+    expect(find_by_id("new_matches")).to have_css(".asset-table-row", text: "LATE")
+    expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
+    click_link "Voir celui qui s'y ajoute depuis"
+    expect(page).to have_css("#new_matches:target").and have_css(".asset-table-row", text: "DOWN")
   end
 
   it "follow the price in a member's scan, on a 320 px phone in French", :aggregate_failures do

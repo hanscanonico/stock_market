@@ -39,7 +39,10 @@ module Screeners
 
     def values_now = @values_now ||= ValuesNow.build(criteria: screen.criteria, list: list)
 
-    def new_matches = @new_matches ||= NewMatches.build(screen: screen, symbols: @result.near.fetch(screen.slug, []))
+    def new_matches
+      near = @result.near.fetch(screen.slug, [])
+      @new_matches ||= NewMatches.build(criteria: screen.criteria, symbols: near) { |rows| screen.sort(rows) }
+    end
 
     # Those whose prices the page shows first, which its note describes.
     def noted_list = list.symbols.any? ? list : new_matches

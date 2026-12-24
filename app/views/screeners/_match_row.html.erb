@@ -1,0 +1,17 @@
+<%# locals: (live:, value:) %>
+<tr class="asset-table-row">
+  <td class="asset-table-symbol">
+    <%= link_to live.asset.symbol, instrument_path(symbol: live.asset.symbol), class: "row-link", data: { turbo_frame: "_top" } %>
+    <span class="asset-table-phone-details">
+      <span class="asset-table-name"><%= live.asset.processed_name %></span>
+      <span class="asset-table-phone-category"><%= category_display_name(live.asset.category) %></span>
+    </span>
+  </td>
+  <td class="asset-table-name"><%= live.asset.processed_name %></td>
+  <td class="asset-table-category">
+    <span class="badge badge-<%= live.asset.category %>"><%= category_display_name(live.asset.category) %></span>
+  </td>
+  <td class="font-mono text-sm"><%= value %></td>
+  <td class="asset-table-price" id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></td>
+  <td class="asset-table-change" id="<%= dom_id(live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></td>
+</tr>

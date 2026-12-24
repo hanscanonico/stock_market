@@ -14,10 +14,10 @@ module ScreenersHelper
      (t("screen_values.rsi_note") if values_now&.followed?)].compact.join(" ")
   end
 
-  def new_matches_link(new_matches)
+  def new_matches_link(new_matches, text: "new_matches.link")
     return if new_matches.rows.empty?
 
-    link_to t("new_matches.link", count: new_matches.rows.size), "#new_matches", data: { turbo: false }
+    link_to t(text, count: new_matches.rows.size), "#new_matches", data: { turbo: false }
   end
 
   def no_new_matches(new_matches) = t(new_matches.started? ? "new_matches.none" : "new_matches.closed")
@@ -27,10 +27,17 @@ module ScreenersHelper
     [list_price_note(list), t(note, date: l(results.pluck(:bar_date).max, format: :session))].join(" ")
   end
 
-  def live_screen_attributes(list, criteria)
-    asked = { symbols: list.symbols.join(","), **criteria }
-    live_list_attributes(list, url: path_with_criteria(live_screen_path, asked))
+  def live_scan_attributes(scan, criteria)
+    asked = { symbols: scan.list.symbols, near: scan.new_matches.symbols }.transform_values { it.join(",") }
+    live_list_attributes(scan, url: path_with_criteria(live_screen_path, asked.merge(criteria)))
   end
+
+  # The value of the last close, and under it the one at the current price.
+  def match_value(match, values_now)
+    safe_join([match[:value]&.round(4), screen_value_now_tag(match[:asset], values_now)], " ")
+  end
+
+  def screen_value(now) = number_with_precision(now.value, precision: now.digits)
 
   # The route helpers would take an indicator's own settings, under :params, for parameters of the address.
   def path_with_criteria(path, criteria) = "#{path}?#{criteria.to_query}"
@@ -43,7 +50,6 @@ module ScreenersHelper
   def screen_value_now(now)
     return if now.nil?
 
-    t(now.holds ? "screen_values.now" : "screen_values.no_longer",
-      value: number_with_precision(now.value, precision: now.digits))
+    t(now.holds ? "screen_values.now" : "screen_values.no_longer", value: screen_value(now))
   end
 end

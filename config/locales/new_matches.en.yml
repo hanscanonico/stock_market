@@ -11,3 +11,14 @@ en:
     watched:
       one: "During the session, we check every five minutes the stock whose RSI was closest."
       other: "During the session, we look for them every five minutes among the %{count} stocks whose RSI was closest."
+    scan:
+      title: "New since the last close"
+      link:
+        one: "See the new one since then"
+        other: "See the %{count} new ones since then"
+      body: "Assets that meet your condition at the current price but didn't at the last close."
+      watched:
+        one: "During the session, we check every five minutes the one that was closest."
+        other: "During the session, we look for them every five minutes among the %{count} that were closest."
+      none: "None at the moment."
+      closed: "Shown while their markets are open, and until their closes are in."

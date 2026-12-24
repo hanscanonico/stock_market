@@ -47,12 +47,14 @@ class LiveQuotesController < ApplicationController
     answer_with(@previews)
   end
 
-  # The matches of a member's scan, with what its indicator becomes at those prices.
+  # The matches of a member's scan, with what its indicator becomes at those prices, and those that joined them.
   def screen
-    @list = asked_list(extended_hours: true)
+    @list = LiveQuotes::PriceList.new(Asset.where(symbol: listed(:symbols, LiveQuotes::PriceList::MOST)))
     criteria = asked_criteria
-    @values_now = Screeners::ValuesNow.build(criteria: criteria, list: @list) if criteria
-    answer_with(@list)
+    near = listed(:near, Indicators::ScreenerScanService::NEAR)
+    @scan = Screeners::LiveScan.new(criteria: criteria, list: @list, near: near) if criteria
+    @values_now = @scan&.values_now
+    answer_with(@scan || @list)
   end
 
   def indexes
@@ -84,6 +86,8 @@ class LiveQuotesController < ApplicationController
   end
 
   private
+
+  def listed(name, most) = params[name].to_s.split(",").first(most)
 
   def asked_list(**)
     symbols = params.expect(:symbols).split(",").first(LiveQuotes::PriceList::MOST)
