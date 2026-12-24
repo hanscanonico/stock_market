@@ -1443,8 +1443,8 @@ fr:
       choose_asset: "Choisir un actif"
     measure: "%{name}\_: %{value}"
     comparators:
-      crosses_above: "croise à la hausse"
-      crosses_below: "croise à la baisse"
+      crosses_above: "passe au-dessus de"
+      crosses_below: "passe en dessous de"
       is_above: "est au-dessus de"
       is_below: "est en dessous de"
     series:
