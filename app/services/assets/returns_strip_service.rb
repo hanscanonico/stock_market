@@ -28,8 +28,10 @@ module Assets
       session.year if window[:label] == "YTD" && session.year < today.year
     end
 
-    def initialize(asset:, source_currency: nil, target_currency: nil, today: Date.current)
+    # +newest+ is the date and price of a session whose close isn't stored yet.
+    def initialize(asset:, source_currency: nil, target_currency: nil, newest: nil, today: Date.current)
       @asset = asset
+      @newest = newest
       @source_currency = source_currency || asset.currency
       @target_currency = target_currency || @source_currency
       @today = today
@@ -39,6 +41,7 @@ module Assets
       history = ordered_history
       return nil if history.empty?
 
+      history << @newest if @newest && @newest.first > history.last.first
       latest = history.last
       WINDOWS.map { |window| build_cell(window, history, latest) }
     end
@@ -47,15 +50,22 @@ module Assets
 
     def ordered_history
       @ordered_history ||= if @source_currency == @target_currency
-                             @asset.asset_values.order(date: :asc).pluck(:date, :close)
+                             needed_values.pluck(:date, :close)
                            else
                              converted = Currencies::ConverterService.call(
-                               asset_values: @asset.asset_values.order(date: :asc),
+                               asset_values: needed_values,
                                source_currency: @source_currency,
                                target_currency: @target_currency
                              )
                              converted.map { |v| [v.date, v.close] }
                            end
+    end
+
+    # The S&P 500 has a century of closes, and an open page asks every 15 seconds.
+    def needed_values
+      earliest = WINDOWS.map { |window| window[:anchor].call(@today) }.min
+      first_needed = @asset.asset_values.where(date: ..earliest).maximum(:date) || earliest
+      @asset.asset_values.where(date: first_needed..).order(date: :asc)
     end
 
     def build_cell(window, history, latest)

@@ -8,6 +8,8 @@ module LiveQuotes
     WHILE_TRADING = 15
     WITHOUT_A_QUOTE = 60
     WHEN_CLOSED = 300
+    # Between our last close and the source's previous one. A split of today falls outside: our closes change at night.
+    SAME_SCALE = 0.85..1.15
 
     attr_reader :asset, :period
 
@@ -35,6 +37,21 @@ module LiveQuotes
     def status = quoted? ? @quote.status(@now) : :daily
     def moving? = %i[live delayed].include?(status)
     def date = quoted? ? local_time.to_date : asset.current_price_date
+
+    # Over a week or more, and against the closes of the year.
+    def returns_strip
+      @returns_strip ||= Assets::ReturnsStripService.call(asset: asset, newest: ([date, price] if ahead_of_closes?))
+    end
+
+    def year_range
+      return @year_range if defined?(@year_range)
+
+      @year_range = Assets::YearRange.for(asset, price: (price if ahead_of_closes?))
+    end
+
+    def ahead_of_closes?
+      quoted? && asset.current_price && SAME_SCALE.cover?(@quote.previous_close / asset.current_price)
+    end
 
     def change
       return @change if defined?(@change)

@@ -1,14 +1,3 @@
-<div class="returns-strip" style="--cols: <%= @show.returns_strip.size %>;">
-  <% @show.returns_strip.each do |cell| %>
-    <div class="returns-cell">
-      <div class="returns-label"><%= returns_label(cell) %></div>
-      <% if cell[:available] %>
-        <div class="returns-value <%= @show.return_change(cell).negative? ? "neg" : "pos" %>">
-          <%= signed_change(@show.return_change(cell), points: @show.asset.rate?) %>
-        </div>
-      <% else %>
-        <div class="returns-value returns-value-unavailable">—</div>
-      <% end %>
-    </div>
-  <% end %>
-</div>
+<%= tag.div(class: "returns-strip", id: ("live_returns" unless @show.converted?), style: "--cols: #{@show.returns_strip.size};") do %>
+  <%= render "assets/returns_cells", cells: @show.returns_strip, points: @show.asset.rate? %>
+<% end %>

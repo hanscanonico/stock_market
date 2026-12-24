@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module Assets
-  # The lowest and highest close of the year up to an asset's last bar.
+  # The lowest and highest close of the year up to an asset's last bar, and where its last close stands, or a
+  # newer price.
   class YearRange
     LOOKBACK_DAYS = 365
     # A newcomer's first weeks would all be "one-year" highs or lows.
@@ -11,7 +12,7 @@ module Assets
 
     attr_reader :low, :high
 
-    def self.for(asset)
+    def self.for(asset, price: nil)
       last_date = asset.current_price_date
       return if last_date.nil? || last_date < Asset.stale_cutoff
 
@@ -20,7 +21,7 @@ module Assets
                                    .pick(bar[:date].minimum, bar[:close].minimum, bar[:close].maximum)
       return if first_date.nil? || first_date > last_date - MIN_HISTORY_DAYS || low < MIN_CLOSE
 
-      new(low: low, high: high, close: asset.current_price)
+      new(low: low, high: high, close: price || asset.current_price)
     end
 
     def initialize(low:, high:, close:)

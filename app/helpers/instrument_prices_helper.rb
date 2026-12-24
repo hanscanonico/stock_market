@@ -38,6 +38,8 @@ module InstrumentPricesHelper
     "#{'+' if change >= 0}#{change.zero? ? change.abs : change}%"
   end
 
+  def year_range_closes_key(asset) = asset.traded_by_ticker? ? :adjusted_closes : :closes
+
   def year_range_gap(asset, range)
     return t("instrument_prices.points", value: format("%.2f", range.below_high)) if asset.rate?
 
