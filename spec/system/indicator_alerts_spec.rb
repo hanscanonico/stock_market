@@ -59,10 +59,10 @@ RSpec.describe "Indicator Alerts", :js do
       expect(page).to have_css(".ts-control", text: "AAPL")
       select I18n.t("assets.show.mfi.title"), from: "indicator_alert[indicator_kind]"
       expect(page).to have_no_field(choice)
-      expect(page).to have_text("needs the whole day, such as its volume")
+      expect(page).to have_text("needs the whole day")
 
       select I18n.t("assets.show.rsi.title"), from: "indicator_alert[indicator_kind]"
-      expect(page).to have_no_text("needs the whole day, such as its volume")
+      expect(page).to have_no_text("needs the whole day")
       check choice
       select I18n.t("alerts.comparators.crosses_below"), from: "indicator_alert[comparator]"
       fill_in "indicator_alert[threshold]", with: "30"

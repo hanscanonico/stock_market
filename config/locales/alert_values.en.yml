@@ -11,7 +11,7 @@ en:
     session:
       choice: "Also check during the session, every five minutes"
       hint: "At the current price, as if the day ended there. The day can still close on the other side."
-      closes_only: "This indicator needs the whole day, such as its volume, so the alert is checked once the day has closed."
+      closes_only: "This indicator needs the whole day, for its volume or the size of its moves, so the alert is checked once the day has closed."
       asked: "Also checked during the session"
       line: "At %{price} (%{time}): %{sides}"
   indicator_alert_mailer:
@@ -26,5 +26,5 @@ en:
         indicator_alert:
           attributes:
             base:
-              needs_the_whole_day: "This indicator needs the whole day, such as its volume, so it can't be checked during the session."
+              needs_the_whole_day: "This indicator needs the whole day, for its volume or the size of its moves, so it can't be checked during the session."
               needs_the_range: "This indicator needs the day's high and low, which we only have during the session for stocks, ETFs, indices and crypto."

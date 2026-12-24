@@ -45,7 +45,7 @@ en:
     how_title: "How alerts work"
     how:
       price: "A price alert is checked every five minutes. The email says when the price was made, since some prices reach us 15 minutes late. The alert goes off once. A price reached only between two checks counts too for stocks, ETFs, indices and crypto, and can be missed for the others."
-      daily: "An indicator alert is checked on daily closing prices, once each close is in. The email leaves early the next morning, New York time. If you ask for it in the form, it is also checked during the session, every five minutes. Indicators that use the day's volume wait for the close."
+      daily: "An indicator alert is checked on daily closing prices, once each close is in. The email leaves early the next morning, New York time. If you ask for it in the form, it is also checked during the session, every five minutes. Indicators that use the day's volume, or measure how far prices moved that day, wait for the close."
       once: "An indicator alert can stop after its first email or repeat. If it repeats, you choose how long it stays quiet between two emails, from 24 hours to 30 days."
       assets: "You can set one on any instrument we follow: stocks, ETFs, indices, crypto, currencies, commodities and interest rates."
       limits: "An alert tells you that a condition was met, not what the price will do next. It doesn't buy or sell anything."

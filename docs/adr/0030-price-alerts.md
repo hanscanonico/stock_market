@@ -42,8 +42,8 @@ while an alert waits.
 ## Consequences
 
 - A currency's, a commodity's or a rate's price touched only between two checks is missed. The pages say so.
-- A price touched and left between the alert and the first check after it is missed, and that day's high or low then says
-  nothing more. The current price still does.
+- A price touched and left before the first check that has a price made since the alert, and the day's high and low, is
+  missed, and those say nothing more that day. The current price still does.
 - A wrong high or low in the source's data sets an alert off.
 - Indicator alerts are checked on daily closes, and during the session on request (ADR 0032). The alerts page gives
   the value that a close at the current price would give, for indicators that can read a day in progress (ADR 0032).

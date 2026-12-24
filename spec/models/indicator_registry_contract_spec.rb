@@ -107,13 +107,16 @@ RSpec.describe "Indicator registry contract" do
     false
   end
 
+  # They follow the size of the day's range, always too small before the close (ADR 0032).
+  measures_of_the_range = %i[atr mass_index chaikin_volatility elder_ray]
+
   IndicatorConfig::REGISTRY.each_value do |config|
     it "says what #{config.kind} needs to read a day in progress" do
       days = histories.flat_map { |bars| (0..4).map { |back| bars[..-(back + 1)].last(400) } }
       needs = { "price" => %i[close], "range" => %i[close high low] }
               .find { |_need, fields| days.all? { |bars| read_from.call(config, bars, fields) } }&.first
 
-      expect(config.day_so_far).to eq(needs)
+      expect(config.day_so_far).to eq(measures_of_the_range.include?(config.kind) ? nil : needs)
     end
   end
 

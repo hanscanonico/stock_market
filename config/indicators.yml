@@ -166,7 +166,6 @@ stochastic:
   group: momentum
 atr:
   abbr: ATR
-  day_so_far: range
   calculator: Indicators::AtrCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -812,7 +811,6 @@ force_index:
   group: volume
 mass_index:
   abbr: MI
-  day_so_far: range
   calculator: Indicators::MassIndexCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -885,7 +883,6 @@ standard_deviation:
   group: volatility
 chaikin_volatility:
   abbr: ChaikinVol
-  day_so_far: range
   calculator: Indicators::ChaikinVolatilityCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -1038,7 +1035,6 @@ chaikin_oscillator:
   group: volume
 elder_ray:
   abbr: Elder Ray
-  day_so_far: range
   calculator: Indicators::ElderRayCalculatorService
   outputs:
     bull_power: alerts.metrics.bull_power

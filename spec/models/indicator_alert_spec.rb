@@ -41,7 +41,7 @@ RSpec.describe IndicatorAlert do
   end
 
   describe "the check during the session" do
-    let(:whole_day) { "This indicator needs the whole day, such as its volume, so it can't be checked during the session." }
+    let(:whole_day) { "This indicator needs the whole day, for its volume or the size of its moves, so it can't be checked during the session." }
 
     def on(category, **) = build(:indicator_alert, asset: build(category), during_session: true, **)
 
@@ -57,9 +57,9 @@ RSpec.describe IndicatorAlert do
     end
 
     it "takes those that need the day's high and low where they come with the price", :aggregate_failures do
-      %i[stock etf index crypto].each { |category| expect(on(category, indicator_kind: "atr")).to be_valid }
+      %i[stock etf index crypto].each { |category| expect(on(category, indicator_kind: "cci")).to be_valid }
 
-      euro = on(:foreign_exchange, indicator_kind: "atr")
+      euro = on(:foreign_exchange, indicator_kind: "cci")
       expect(euro).not_to be_valid
       expect(euro.errors[:base].sole).to start_with("This indicator needs the day's high and low, which we only have")
       expect(on(:foreign_exchange)).to be_valid

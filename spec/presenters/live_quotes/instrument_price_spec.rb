@@ -104,6 +104,8 @@ RSpec.describe LiveQuotes::InstrumentPrice do
       range = { at: monday, last_close: friday, low: 99.5, high: 104.0 }
 
       expect(day_in_progress(create(:stock), **range)).to have_attributes(low: 99.5, high: BigDecimal("104.1235"))
+      expect(day_in_progress(create(:stock), **range, low: 104.2, high: 104.3))
+        .to have_attributes(low: BigDecimal("104.1235"), high: 104.3)
       expect(day_in_progress(create(:commodity), **range, previous_close: 100.0)).to have_attributes(low: nil, high: nil)
     end
 

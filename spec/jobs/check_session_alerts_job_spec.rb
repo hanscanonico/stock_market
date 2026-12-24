@@ -42,6 +42,7 @@ RSpec.describe CheckSessionAlertsJob do
 
   it "reads the day's high and low, from ten minutes after the opening", :aggregate_failures do
     alert = crossing(indicator_kind: "donchian_channels", output: "upper", threshold: 124)
+    crossing(indicator_kind: "donchian_channels", output: "lower", comparator: "crosses_below", threshold: 50)
     quoted_at(120.0, low: 99.0, high: 125.0, opens_at: 9.minutes.ago)
     expect { described_class.perform_now }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
 
