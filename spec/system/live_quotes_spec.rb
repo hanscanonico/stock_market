@@ -3,9 +3,13 @@
 require "rails_helper"
 
 RSpec.describe "Live quotes", :js do
+  include ActiveSupport::Testing::TimeHelpers
+
   include_context "with live quotes"
 
   before do
+    # Just after midnight in New York, prices a few minutes old are those of the day before.
+    travel_to(Time.utc(2026, 12, 23, 17))
     create(:stock, symbol: "AAPL", name: "Apple", currency: "USD", current_price: 100, current_price_date: 2.days.ago.to_date)
   end
 
@@ -21,6 +25,7 @@ RSpec.describe "Live quotes", :js do
     publish(live_quote("AAPL", price: 102.5))
     expect(page).to have_css(".asset-price", text: "$102.50").and have_css(".live-quote-status", text: "Live")
 
+    travel(1.second)
     publish(live_quote("AAPL", price: 97.25))
     come_back_to_the_page
     expect(page).to have_css(".asset-price", text: "$97.25").and have_css(".is-negative", text: "▼ -2.75%")
@@ -100,6 +105,7 @@ RSpec.describe "Live quotes", :js do
     expect(page.evaluate_script("document.activeElement.innerText")).to eq("5 days")
     expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
 
+    travel(1.second)
     publish(live_quote("AAPL", price: 107.0))
     come_back_to_the_page
     expect(page).to have_css(".asset-price", text: "$107.00").and have_css(".day-chart-caption", text: "First price shown")
@@ -214,6 +220,7 @@ RSpec.describe "Live quotes", :js do
       getSelection().selectAllChildren(price)
     JS
 
+    travel(1.second)
     publish(live_quote("AAPL", price: 102.5), live_quote("MSFT", price: 205.0))
     come_back_to_the_page
     expect(page).to have_css(".asset-table-row", text: "$102.50")
