@@ -278,6 +278,8 @@ RSpec.describe PriceSources::YahooQuotesService do
     "an index in Brussels on Christmas Eve" => ["Europe/Brussels", "2026-12-24 09:00", "2026-12-24 17:40", Time.utc(2026, 12, 24, 13, 5)],
     "an index in Madrid on New Year's Eve" => ["Europe/Madrid", "2026-12-31 09:00", "2026-12-31 17:30", Time.utc(2026, 12, 31, 13)],
     "a share in Frankfurt on December 30" => ["Europe/Berlin", "2026-12-30 09:00", "2026-12-30 17:30", Time.utc(2026, 12, 30, 13)],
+    "an index in Toronto on Christmas Eve" => ["America/Toronto", "2026-12-24 09:30", "2026-12-24 16:00", Time.utc(2026, 12, 24, 18)],
+    "an index in Toronto on New Year's Eve" => ["America/Toronto", "2026-12-31 09:30", "2026-12-31 16:00", Time.utc(2026, 12, 31, 21)],
     "a share on a Friday" => ["America/New_York", "2026-12-18 09:30", "2026-12-18 16:00", Time.utc(2026, 12, 18, 21)]
   }.each do |instrument, (zone, opening, ending, closing)|
     it "knows the end of the session for #{instrument}" do

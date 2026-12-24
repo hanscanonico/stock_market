@@ -5,12 +5,12 @@ module PriceSources
   class YahooQuoteAnswer
     NEW_YORK = ActiveSupport::TimeZone["America/New_York"]
     # [month, day] of the sessions that end early each year, and when. The source gives them their usual end, but knows
-    # those of London and New York.
+    # those of London, New York and Hong Kong.
     EVES = [[12, 24], [12, 31]].freeze
     EARLY_CLOSES = {
       "Europe/Paris" => [EVES, 14.hours + 5.minutes], "Europe/Amsterdam" => [EVES, 14.hours + 5.minutes],
       "Europe/Brussels" => [EVES, 14.hours + 5.minutes], "Europe/Madrid" => [EVES, 14.hours],
-      "Europe/Berlin" => [[[12, 30]], 14.hours]
+      "Europe/Berlin" => [[[12, 30]], 14.hours], "America/Toronto" => [[[12, 24]], 13.hours]
     }.freeze
 
     def initialize(answer, day: false)
