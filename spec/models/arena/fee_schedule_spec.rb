@@ -39,6 +39,13 @@ RSpec.describe Arena::FeeSchedule do
   end
 
   describe ".sell" do
+    it "takes each category's own costs out of a sale worth 10,000" do
+      costs = { "stock" => 5, "etf" => 5, "index" => 5, "crypto" => 44.95, "foreign_exchange" => 10, "commodity" => 14.995 }
+
+      expect(costs.keys.index_with { |category| described_class.sell(shares: 100, close: 100, fees: described_class.for(category)).fee })
+        .to eq(costs)
+    end
+
     it "returns proceeds below the raw notional due to slippage and commission" do
       result = described_class.sell(shares: 100, close: 100, fees: described_class.for("crypto"))
 
