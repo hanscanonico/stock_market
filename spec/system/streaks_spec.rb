@@ -47,6 +47,20 @@ RSpec.describe "Winning and losing streaks" do
     end
   end
 
+  context "with a run too small for one decimal" do
+    before { driven_by(:rack_test) }
+
+    it "gives it the decimals it needs, in both languages", :aggregate_failures do
+      seed("^GSPC", "2026-12-01" => 6978.6, "2026-12-02" => 6978.3)
+
+      { "/winning-and-losing-streaks" => "1 falling day, on Dec 2, 2026 (−0.004%).",
+        "/fr/winning-and-losing-streaks" => "1 séance de baisse, le 2 décembre 2026 (−0,004 %)." }.each do |path, run|
+        visit path
+        expect(runs.first).to start_with(run)
+      end
+    end
+  end
+
   context "before the first prices arrive" do
     before { driven_by(:rack_test) }
 

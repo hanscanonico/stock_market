@@ -5,7 +5,7 @@ module LatestSessionsHelper
     session = market.last
     t("latest_sessions.last.#{session_direction(session)}_html",
       count: market.run, date: l(session.date, format: :session), close: session_close(market, session.close),
-      change: article_percent(session.change.abs, signed: false, precision: 2))
+      change: article_gap(session.change.abs, signed: false, precision: 2))
   end
 
   def session_record_text(market)

@@ -5,7 +5,7 @@ module StreaksHelper
 
   def current_streak_text(unit, streak)
     t("streaks.current.#{unit}.#{streak.rising? ? 'rises' : 'falls'}",
-      count: streak.length, date: written_streak_date(streak, unit), change: article_percent(streak.change))
+      count: streak.length, date: written_streak_date(streak, unit), change: article_gap(streak.change))
   end
 
   def previous_streak_text(unit, streak, first_date:)

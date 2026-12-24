@@ -39,6 +39,10 @@ RSpec.describe ArticlesHelper do
     it "keeps one decimal for zero" do
       expect(helper.article_gap(0.0)).to eq("0.0%")
     end
+
+    it "starts from the decimals it is given" do
+      expect([12.345, 0.031, -0.0044, 0.0].map { |gap| helper.article_gap(gap, precision: 2) }).to eq(["+12.35%", "+0.03%", "−0.004%", "0.00%"])
+    end
   end
 
   describe "#article_money" do

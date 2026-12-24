@@ -64,6 +64,14 @@ RSpec.describe "Latest sessions" do
       expect(page).to have_text("down 0.03%. It was then 0.03% below its record close of Jan 1, 2024.")
     end
 
+    it "never calls a rise or a fall 0.00%", :aggregate_failures do
+      seed_market(create(:index, symbol: "^NDX"), [6978.6, 6978.3])
+      visit "/latest-sessions"
+
+      expect(page).to have_text("down 0.004%. It was then 0.004% below its record close of Jan 1, 2024.")
+      expect(rows(1).first).to start_with("Jan 2, 2024 | −0.004% 6,978 points")
+    end
+
     it "colors the changes, keeps each date on one line and explains the table", :aggregate_failures do
       visit "/latest-sessions"
 
