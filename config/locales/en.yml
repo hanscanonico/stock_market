@@ -490,6 +490,7 @@ en:
           one: "%{count} other strategy is left out until its next test, because its last one covers other days."
           other: "%{count} other strategies are left out until their next test, because their last one covers other days."
         caveat: "Hypothetical results on past prices, which don't predict future returns."
+        every_stock: "See how the same strategies did on every US stock"
       comparison:
         title: "Comparison: %{main} vs %{comparison}"
         period: "From %{from} to %{to}"

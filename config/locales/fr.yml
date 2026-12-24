@@ -528,6 +528,7 @@ fr:
           one: "%{count} autre stratégie est laissée de côté jusqu'à son prochain test, car le dernier porte sur d'autres jours."
           other: "%{count} autres stratégies sont laissées de côté jusqu'à leur prochain test, car le dernier porte sur d'autres jours."
         caveat: "Résultats hypothétiques sur des prix passés, qui ne préjugent pas des performances futures."
+        every_stock: "Voir les résultats des mêmes stratégies sur toutes les actions américaines"
       comparison:
         title: "Comparaison : %{main} vs %{comparison}"
         period: "Du %{from} au %{to}"

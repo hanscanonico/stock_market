@@ -18,9 +18,9 @@
       </thead>
       <tbody>
         <% tests.rows.each do |row| %>
-          <%= tag.tr class: ("arena-benchmark-row" unless row.example) do %>
+          <%= tag.tr class: ("arena-benchmark-row" unless row.path_params) do %>
             <th scope="row">
-              <%= link_to_if row.example, row.name, row.example && arena_example_path(**row.example.path_params) %>
+              <%= link_to_if row.path_params, row.name, row.path_params && arena_example_path(**row.path_params) %>
               <% if row.stance %>
                 <span class="block text-xs text-muted font-normal"><%= arena_stance(row.stance) %></span>
               <% end %>
@@ -34,6 +34,10 @@
   </div>
   <p class="text-sm text-muted">
     <%= t("assets.show.strategy_tests.caveat") %>
-    <%= link_to t("arena.asset_strategies.see"), arena_asset_strategies_path(tests.symbol.downcase) %>
+    <% if tests.own_page? %>
+      <%= link_to t("arena.asset_strategies.see"), arena_asset_strategies_path(tests.symbol.downcase) %>
+    <% else %>
+      <%= link_to t("assets.show.strategy_tests.every_stock"), arena_buy_and_hold_path %>
+    <% end %>
   </p>
 </section>
