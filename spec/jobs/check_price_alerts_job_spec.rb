@@ -18,6 +18,8 @@ RSpec.describe CheckPriceAlertsJob do
     expect { 2.times { described_class.perform_now } }
       .to have_enqueued_mail(PriceAlertMailer, :reached).with(users.first, mine.map(&:id)).once
       .and have_enqueued_mail(PriceAlertMailer, :reached).with(users.last, [theirs.id]).once
+      .and have_enqueued_job(PushAlertsJob).with(users.first, mine.map(&:id), kind: "price").once
+      .and have_enqueued_job(PushAlertsJob).with(users.last, [theirs.id], kind: "price").once
     expect([*mine, theirs].map { |alert| alert.reload.notified_at }).to all(be_present)
   end
 

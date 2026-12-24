@@ -201,6 +201,10 @@ Rails.application.routes.draw do
     patch :toggle, on: :member
   end
 
+  resource :push_subscription, only: %i[create destroy]
+  # At the root, or it wouldn't cover the whole site.
+  get "service-worker", to: "rails/pwa#service_worker", as: :service_worker
+
   resource :watchlist, only: [:show]
   resource :watchlist_emails, path: "watchlist/emails", only: :update
 

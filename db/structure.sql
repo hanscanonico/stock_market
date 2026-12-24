@@ -1278,6 +1278,40 @@ ALTER SEQUENCE public.price_alerts_id_seq OWNED BY public.price_alerts.id;
 
 
 --
+-- Name: push_subscriptions; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.push_subscriptions (
+    id bigint NOT NULL,
+    user_id bigint NOT NULL,
+    endpoint character varying NOT NULL,
+    p256dh character varying NOT NULL,
+    auth character varying NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: push_subscriptions_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.push_subscriptions_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: push_subscriptions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.push_subscriptions_id_seq OWNED BY public.push_subscriptions.id;
+
+
+--
 -- Name: saved_screener_matches; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1851,6 +1885,13 @@ ALTER TABLE ONLY public.price_alerts ALTER COLUMN id SET DEFAULT nextval('public
 
 
 --
+-- Name: push_subscriptions id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.push_subscriptions ALTER COLUMN id SET DEFAULT nextval('public.push_subscriptions_id_seq'::regclass);
+
+
+--
 -- Name: saved_screener_matches id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -2183,6 +2224,14 @@ ALTER TABLE ONLY public.outbox_events
 
 ALTER TABLE ONLY public.price_alerts
     ADD CONSTRAINT price_alerts_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: push_subscriptions push_subscriptions_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.push_subscriptions
+    ADD CONSTRAINT push_subscriptions_pkey PRIMARY KEY (id);
 
 
 --
@@ -2630,6 +2679,20 @@ CREATE INDEX index_price_alerts_on_user_id ON public.price_alerts USING btree (u
 
 
 --
+-- Name: index_push_subscriptions_on_endpoint; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_push_subscriptions_on_endpoint ON public.push_subscriptions USING btree (endpoint);
+
+
+--
+-- Name: index_push_subscriptions_on_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_push_subscriptions_on_user_id ON public.push_subscriptions USING btree (user_id);
+
+
+--
 -- Name: index_saved_screener_matches_on_asset_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -2802,6 +2865,14 @@ ALTER TABLE ONLY public.asset_values
 
 ALTER TABLE ONLY public.arena_backtest_rounds
     ADD CONSTRAINT fk_rails_331a38765f FOREIGN KEY (arena_backtest_id) REFERENCES public.arena_backtests(id) ON DELETE CASCADE;
+
+
+--
+-- Name: push_subscriptions fk_rails_43d43720fc; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.push_subscriptions
+    ADD CONSTRAINT fk_rails_43d43720fc FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
 --
@@ -3003,6 +3074,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261224210000'),
 ('20261224190000'),
 ('20261224170000'),
 ('20261224143000'),

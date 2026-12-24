@@ -5,8 +5,13 @@ class EvaluateIndicatorAlertsJob < ApplicationJob
 
   def perform
     alerts = IndicatorAlert.active.where(asset: Asset.recently_priced).includes(:user, :asset)
-    IndicatorAlerts::FireService.call(alerts).group_by(&:user).each do |user, fired|
-      IndicatorAlertMailer.triggered(user, fired.map(&:id)).deliver_later
-    end
+    IndicatorAlerts::FireService.call(alerts).group_by(&:user).each { |user, fired| announce(user, fired.map(&:id)) }
+  end
+
+  private
+
+  def announce(user, alert_ids)
+    IndicatorAlertMailer.triggered(user, alert_ids).deliver_later
+    PushAlertsJob.perform_later(user, alert_ids, kind: "indicator")
   end
 end

@@ -2,6 +2,7 @@
 
 <div class="container mt-6">
   <h1 class="text-2xl font-semibold"><%= t("alerts.index.title") %></h1>
+  <%= render "push_subscriptions/device" %>
 
   <%= tag.div(**live_alerts_attributes(@indicator_alerts, @list)) do %>
     <section class="mt-6" id="price-alerts">
