@@ -44,7 +44,7 @@ en:
     email_title: "What the email says"
     how_title: "How alerts work"
     how:
-      price: "A price alert is checked every five minutes. The email says when the price was made, since some prices reach us 15 minutes late. The alert goes off once, and a price reached only between two checks can be missed."
+      price: "A price alert is checked every five minutes. The email says when the price was made, since some prices reach us 15 minutes late. The alert goes off once. A price reached only between two checks counts too for stocks, ETFs, indices and crypto, and can be missed for the others."
       daily: "An indicator alert is checked on daily closing prices, once each close is in. The email leaves early the next morning, New York time. If you ask for it in the form, an alert on the RSI, the MACD or a moving average is also checked during the session, every five minutes."
       once: "An indicator alert can stop after its first email or repeat. If it repeats, you choose how long it stays quiet between two emails, from 24 hours to 30 days."
       assets: "You can set one on any instrument we follow: stocks, ETFs, indices, crypto, currencies, commodities and interest rates."

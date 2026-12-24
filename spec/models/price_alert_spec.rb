@@ -3,7 +3,10 @@
 require "rails_helper"
 
 RSpec.describe PriceAlert do
-  def price_now(current) = instance_double(LiveQuotes::InstrumentPrice, price: current, date: Date.current, moving?: true)
+  def price_now(current)
+    instance_double(LiveQuotes::InstrumentPrice, price: current, date: Date.current, moving?: true, seen_lately?: true, low_and_high: nil)
+  end
+
   def armed(price, from:) = build(:price_alert, price: price).tap { |alert| alert.arm(price_now(from)) }
 
   it "waits for a rise or a fall depending on where the price is", :aggregate_failures do

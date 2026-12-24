@@ -76,6 +76,9 @@ class Asset < ApplicationRecord
 
   def traded_on_an_exchange? = traded_by_ticker? || category == "index"
 
+  # Whether the source's day is the one of our closes, which end at other hours for currencies and futures.
+  def day_is_session? = traded_on_an_exchange? || category == "crypto"
+
   # A rate moves in points: from 4.98% to 5.01% is +0.03 point, not +0.6%.
   def daily_change
     return daily_change_percent unless rate?

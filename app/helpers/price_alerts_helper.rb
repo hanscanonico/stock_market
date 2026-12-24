@@ -30,7 +30,10 @@ module PriceAlertsHelper
   def price_alert_moment(alert)
     return t("price_alerts.at_the_close", date: l(alert.reached_on, format: :session)) if alert.reached_at.nil?
 
-    live_quote_time(alert.reached_at.in_time_zone(alert.reached_zone))
+    time = live_quote_time(alert.reached_at.in_time_zone(alert.reached_zone))
+    return time if alert.price_at_check.nil?
+
+    t("price_alerts.touched.#{alert.direction}", time: time, price: instrument_price(alert.asset, alert.price_at_check))
   end
 
   def price_alerts_subject(alerts)

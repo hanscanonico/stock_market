@@ -10,5 +10,6 @@ FactoryBot.define do
     armed_at  { Time.current }
     scale_on  { Date.current }
     closes_from { scale_on }
+    range_from { closes_from&.next_day }
   end
 end

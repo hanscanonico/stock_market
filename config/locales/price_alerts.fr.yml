@@ -1,7 +1,7 @@
 fr:
   price_alerts:
     heading: "Prix à atteindre"
-    how: "Nous regardons le prix toutes les cinq minutes et vous écrivons dès qu'il est atteint. Un prix atteint seulement entre deux passages peut nous échapper."
+    how: "Nous regardons le prix toutes les cinq minutes et vous écrivons dès qu'il est atteint. Un prix atteint seulement entre deux passages compte aussi pour les actions, les ETF, les indices et la crypto. Pour les autres actifs, il peut nous échapper."
     reached: "Atteint"
     new:
       title: "Nouvelle alerte de prix"
@@ -17,6 +17,9 @@ fr:
       rise: "En hausse à %{price}"
       fall: "En baisse à %{price}"
     at_the_close: "à la clôture du %{date}"
+    touched:
+      rise: "le plus haut du jour, vu le %{time}, le prix étant revenu à %{price}"
+      fall: "le plus bas du jour, vu le %{time}, le prix étant revenu à %{price}"
     flash:
       rise: "Alerte activée. Nous vous écrirons quand %{name} montera à %{price}."
       fall: "Alerte activée. Nous vous écrirons quand %{name} descendra à %{price}."
