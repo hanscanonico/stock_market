@@ -24,7 +24,7 @@ fr:
         held_by: "Détenu par"
         change: "Depuis l'achat"
         sold: "Ce tableau laisse de côté tout ce que Claude a déjà vendu : il en dit donc moins que le bilan ci-dessus."
-        note: "La variation va de la clôture du jour de l'achat à la dernière clôture, en moyenne sur les agents qui détiennent l'instrument aujourd'hui. La moyenne laisse de côté un achat sans clôture ultérieure, et un tiret indique qu'il n'y en a pas d'autre. Les dividendes des actions et des ETF sont comptés, pas les frais de transaction. Un instrument est mesuré dans sa devise et le S&P 500 en dollars. Un agent repart avec de nouveaux achats à chaque manche : il peut donc détenir un instrument depuis plus longtemps."
+        note: "La variation va de la clôture du jour de l'achat à la dernière clôture, en moyenne sur les agents qui détiennent l'instrument aujourd'hui. La moyenne laisse de côté un achat sans clôture ultérieure, et un tiret indique que tous les achats datent de la dernière clôture. Les dividendes des actions et des ETF sont comptés, pas les frais de transaction. Un instrument est mesuré dans sa devise et le S&P 500 en dollars. Un agent repart avec de nouveaux achats à chaque manche : il peut donc détenir un instrument depuis plus longtemps."
       trades:
         title: "Ce qui a changé le %{date}"
         bought: "Achats"

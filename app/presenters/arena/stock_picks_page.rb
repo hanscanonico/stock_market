@@ -24,7 +24,7 @@ module Arena
     # Nil while no Claude agent holds anything.
     def self.build
       page = new
-      page if page.holdings.any?
+      page if page.held_on && page.holdings.any?
     end
 
     # The most widely held first, then the best since it was bought.
@@ -93,13 +93,14 @@ module Arena
       @positions ||= Position.status_open.where(round: open_rounds).includes(:asset, round: :agent).to_a
     end
 
-    # What was held as the last day of trades began, by the rounds that it ended too: each round alive on a day has its
-    # snapshot, and a settled one keeps its positions open.
+    # What was held as the last day of trades began, in the round that each agent played until then: one that ended
+    # since keeps its last positions open.
     def positions_before
       @positions_before ||= begin
-        alive = Snapshot.where(date: traded_on).select(:arena_round_id)
-        Position.where(round: Round.where(agent: agents, id: alive), entry_date: ...traded_on,
-                       exit_date: [nil, traded_on..]).includes(:asset, round: :agent).to_a
+        rounds = Round.where(agent: agents, started_on: ...traded_on).select("DISTINCT ON (arena_agent_id) id")
+                      .order(:arena_agent_id, started_on: :desc)
+        Position.where(arena_round_id: rounds, entry_date: ...traded_on, exit_date: [nil, traded_on..])
+                .includes(:asset, round: :agent).to_a
       end
     end
 

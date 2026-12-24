@@ -88,6 +88,16 @@ RSpec.describe "Arena stock picks page" do
       expect(notes).to eq(["Palo Alto Networks (PANW) Claude Haiku (1 Month), Nov 4, 2026 ranked first"])
     end
 
+    it "tells nothing of an older sale, nor of an agent that has yet to play that day" do
+      sonnet = claude("sonnet", "two_weeks")
+      buy(sonnet, rising)
+      create(:arena_position, round: round_of(sonnet), asset: falling, entry_date: monday, exit_date: monday + 1, status: "closed")
+      round_of(sonnet).snapshots.destroy_all
+      get "/alpha-arena/stock-picks"
+
+      expect(html.css(".arena-traded dd").map { |cell| cell.text.squish }).to eq(%w[PANW NET])
+    end
+
     it "gives no reason from an answer that failed, or that came before the day's trades" do
       create(:arena_decision, agent: opus, as_of: monday + 3, picks: opus.decisions.last.picks)
       haiku.decisions.last.update!(status: "failed")
@@ -127,6 +137,7 @@ RSpec.describe "Arena stock picks page" do
       ended = round_of(opus)
       [rising, falling, kept].each { |asset| buy(opus, asset) }
       ended.update!(status: "settled")
+      ended.snapshots.destroy_all # as if it had ended the day before
       opened = create(:arena_round, agent: opus, started_on: monday + 2, ends_on: monday + 9)
       create(:arena_snapshot, round: opened, date: monday + 2)
       opus.reload
