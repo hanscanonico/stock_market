@@ -611,7 +611,7 @@ dema:
     50: rgb(234, 88, 12)
     100: rgb(34, 197, 94)
     200: rgb(14, 165, 233)
-  warmup_periods: 3
+  warmup_periods: 4
   group: moving_average
 tema:
   abbr: TEMA
@@ -890,7 +890,7 @@ heikin_ashi:
   - output: ha_close
     label: "HA Close"
     color: rgb(59, 130, 246)
-  warmup_extra: 1
+  warmup_extra: 20
   paned: false
   group: price_representation
 pivot_points:
@@ -951,6 +951,8 @@ kama:
     20: rgb(251, 146, 60)
     30: rgb(234, 88, 12)
   warmup_periods: 5
+  # In a sideways market the starting value fades by only 0.4% a day, whatever the period.
+  warmup_extra: 100
   group: moving_average
 chande_momentum_oscillator:
   abbr: CMO

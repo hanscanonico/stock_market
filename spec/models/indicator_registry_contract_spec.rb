@@ -41,6 +41,27 @@ RSpec.describe "Indicator registry contract" do
 
   periods_for = ->(config) { config.takes_period? ? config.selectable_periods : [nil] }
 
+  crossing_pairs = lambda do |config|
+    outputs = config.alert_outputs.keys.map(&:to_sym)
+    outputs.combination(2).to_a + (config.paned? ? [] : outputs.map { |output| [:price, output] })
+  end
+
+  # Over the last 100 days, how many crossings the declared rows miss or invent, and how many there are.
+  crossings_moved = lambda do |config, period, bars|
+    figures = ->(rows) { config.compute(asset_values: rows, period: period).merge(price: rows.map(&:close)) }
+    crossed = lambda do |series, (first, second), last|
+      before, after = [last - 1, last].map { |day| [series[first][day], series[second][day]] }
+      (before.first > before.last) != (after.first > after.last) if [*before, *after].all?
+    end
+    whole = figures.call(bars)
+
+    results = ((bars.size - 100)...bars.size).flat_map do |last|
+      short = figures.call(bars[..last].last(config.rows_needed(period: period)))
+      crossing_pairs.call(config).map { |pair| [crossed.call(whole, pair, last), crossed.call(short, pair, -1)] }
+    end
+    [results.count { |expected, found| expected != found }, results.count(&:first)]
+  end
+
   pane_problems = lambda do |settings|
     band, ticks = settings.values_at("band", "yTickValues")
     y_min, y_max = settings.values_at("yMin", "yMax")
@@ -231,6 +252,20 @@ RSpec.describe "Indicator registry contract" do
             expect(drift).to be <= (scale * 0.01), "#{name} (period #{period.inspect}) drifts by #{drift} on scale #{scale}"
           end
         end
+      end
+
+      # An alert compares two series, so a drift too small to see can still move the day they cross.
+      # Elder Ray's bull power, from the high, is never under its bear power, from the low.
+      next if crossing_pairs.call(config).empty? || config.kind == :elder_ray
+
+      it "puts 97 in 100 of its crossings, with the price or between its own lines, on the right day" do
+        counts = periods_for.call(config).product(histories).map do |period, bars|
+          crossings_moved.call(config, period, bars)
+        end
+        wrong, crossings = counts.transpose.map(&:sum)
+
+        expect(crossings).to be_positive
+        expect(wrong).to be <= (crossings * 0.03), "#{wrong} of #{crossings} crossings fall on another day"
       end
     end
   end

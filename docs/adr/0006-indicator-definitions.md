@@ -33,6 +33,9 @@ could disagree with the chart beside it or never match.
   its full-history value, measured against the output's typical size because a share of the value
   itself explodes where a series crosses zero. Smoothed indicators settle over a multiple of their
   period, so they declare `warmup_periods`; `warmup_extra` covers fixed lookbacks.
+- **Crossings are held too** (added 2026-12-24). A drift under 1% can still move the day two lines cross, which is
+  what an alert or a screen reports. So at `rows_needed`, at most 3% of an indicator's crossings on the contract
+  spec's histories, with the price or between its own lines, may fall on another day than with the whole history.
 - **Every condition reads a series from its own `rows_needed` window** ending at the evaluated bar,
   for alerts, screens and snapshots alike, so the same series has one value on a bar whoever asks.
   `FULL_WINDOW` is 1010 rows, the cap: TEMA(200) needs 1005 to settle. OBV, ADL and VWAP accumulate
@@ -56,6 +59,11 @@ on 713 real assets with at least 2000 rows, leaving out LUNC-USD, whose stored p
 105 left 1, and 110 or more left none; 130 keeps a margin above that. Other bars still miss: over the
 last 250 bars of the same assets, 135 rows left 116 of 178,250 over 1% (0.065%, on 11 assets, worst
 20%), and over 50 seeds of each contract-spec history, 13 of 475,000 (worst 16%).
+
+Crossings were measured on 713 real assets with 2050 rows, over their last 15 days, counting those missed and those
+invented. With the earlier warmups, Heikin-Ashi's open against its close had 267 wrong for 2,951 true crossings, the
+price against KAMA 175 for 3,619, against Double EMA (20 and 50) 70 for 2,832 and against the middle Keltner line 77
+for 1,354. With the present ones they have 0, 0, 19 and 10.
 
 ## Consequences
 
