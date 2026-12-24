@@ -6,6 +6,16 @@ document.addEventListener("turbo:before-cache", () => {
   document.querySelectorAll("[autofocus]").forEach((element) => element.removeAttribute("autofocus"))
 })
 
+// A frame redirected to another page, such as sign-in, would only say "Content missing". An error stays in its frame.
+document.addEventListener("turbo:frame-missing", (event) => {
+  const { response, visit } = event.detail
+  if (!response.redirected) return
+
+  event.preventDefault()
+  // Not the response itself: a frame's answer comes without the layout.
+  visit(response.url)
+})
+
 const dsn = document.querySelector('meta[name="sentry-dsn"]')?.content
 const env = document.querySelector('meta[name="sentry-environment"]')?.content
 if (dsn && env === "production") {
