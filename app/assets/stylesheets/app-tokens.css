@@ -5,8 +5,17 @@
   --category-index:     #5B21B6;
   --category-commodity: #9C7A29;
 
+  --navbar-links-height:   44px;
+  --header-height:         var(--navbar-height); /* the bar and, on wide screens, the row of links that scrolls away */
   --indicator-pane-height: 120px;
   --price-chart-height:    400px;
+}
+
+@media (min-width: 769px) {
+  :root {
+    --navbar-height: 64px;
+    --header-height: calc(var(--navbar-height) + var(--navbar-links-height));
+  }
 }
 
 /* Numeric runs — domain aliases for the design system's .mono utility */

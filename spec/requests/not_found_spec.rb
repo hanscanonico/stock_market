@@ -10,7 +10,7 @@ RSpec.describe "A wrong address" do
 
     expect(response).to have_http_status(:not_found)
     expect(html.at_css("h1").text).to eq("This page doesn't exist")
-    expect(html.at_css("nav.navbar a[href='/articles']")).to be_present
+    expect(html.at_css(".navbar a[href='/articles']")).to be_present
     expect(html.at_css("meta[name=robots]")["content"]).to eq("noindex")
   end
 

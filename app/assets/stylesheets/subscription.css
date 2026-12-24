@@ -1,5 +1,5 @@
 .pricing-page {
-  min-height: calc(100vh - var(--navbar-height));
+  min-height: calc(100vh - var(--header-height));
   padding: var(--space-12) var(--space-5);
   background: var(--paper);
 }

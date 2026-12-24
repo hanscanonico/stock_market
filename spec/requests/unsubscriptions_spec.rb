@@ -11,6 +11,12 @@ RSpec.describe "Stopping an email from the email" do
   # As Gmail's own button does: no session, no CSRF token.
   def one_click(kind) = post(path(kind), params: { "List-Unsubscribe" => "One-Click" })
 
+  it "asks first, under the bar of the site" do
+    get path("indicator_alerts")
+
+    expect(response.parsed_body.at_css("header.navbar-bar a.navbar-logo")[:href]).to eq(root_path)
+  end
+
   it "pauses every alert of that user only", :aggregate_failures do
     mine = create_list(:indicator_alert, 2, user: user)
     theirs = create(:indicator_alert, user: other)

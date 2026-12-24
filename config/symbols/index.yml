@@ -44,6 +44,7 @@ DAX:
   currency: EUR
 "^GSPC":
   name: S&P 500
+  aka: SP500
   currency: USD
 "^GSPTSE":
   name: S&P/TSX Composite Index

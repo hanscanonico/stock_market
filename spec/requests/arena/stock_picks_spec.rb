@@ -70,7 +70,7 @@ RSpec.describe "Arena stock picks page" do
       expect(text(".arena-lead")).to eq(lead)
       expect(html.at("meta[name=description]")["content"]).to eq(lead)
       expect(text(".assets-table-container + p")).to include("leaves out everything Claude has already sold")
-      expect(text("header")).to include("33% of their purchases did better than the S&P 500 over the same days, out of 3")
+      expect(text(".arena-header")).to include("33% of their purchases did better than the S&P 500 over the same days, out of 3")
     end
 
     it "measures only the purchases still held, and leaves out an agent that sold" do
@@ -185,7 +185,7 @@ RSpec.describe "Arena stock picks page" do
       get "/alpha-arena/stock-picks"
 
       expect(rows).to eq([["PANW Palo Alto Networks", "1 of 1 Opus", "—", "—"]])
-      expect(text("header")).to include("It is too early to say")
+      expect(text(".arena-header")).to include("It is too early to say")
     end
   end
 

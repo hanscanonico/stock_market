@@ -12,6 +12,7 @@ module Assets
       scope :search, lambda { |query|
         query = query.to_s.squish
         return all if query.empty?
+        return none if fold_name(query).empty?
 
         # Share classes are quoted BRK.B and BRK-B depending on the source.
         symbol = sanitize_sql_like(query.downcase).tr("-", ".")

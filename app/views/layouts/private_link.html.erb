@@ -9,13 +9,13 @@
     <%= stylesheet_link_tag :app %>
   </head>
   <body class="site-body">
-    <nav class="navbar">
-      <div class="navbar-container container flex items-center">
+    <header class="navbar-bar">
+      <div class="navbar-container container">
         <%= link_to root_path, class: "navbar-logo wordmark" do %>
           <span class="navbar-logo-text">Vantage<span class="wordmark-accent">Ledger</span></span>
         <% end %>
       </div>
-    </nav>
+    </header>
     <main class="site-main"><%= yield %></main>
   </body>
 </html>

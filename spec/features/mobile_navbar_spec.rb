@@ -60,10 +60,15 @@ RSpec.describe "Mobile navbar", :js do
         visit root_path(locale: :fr)
       end
 
-      it "keeps the menu button on screen", :aggregate_failures do
+      it "keeps the menu button on screen, with the sign-in link in the menu", :aggregate_failures do
         expect(page).to have_link(I18n.t("nav.sign_up", locale: :fr))
+        expect(page).to have_no_link(I18n.t("nav.sign_in", locale: :fr))
         expect(layout_width).to eq(width)
         expect(offscreen_navbar_controls).to be_empty
+
+        menu_toggle.click
+        click_link I18n.t("nav.sign_in", locale: :fr)
+        expect(page).to have_current_path(new_user_session_path)
       end
     end
   end
@@ -172,7 +177,7 @@ RSpec.describe "Mobile navbar", :js do
   end
 
   context "without an account, around the collapse breakpoint" do
-    { 1075 => 1, 1101 => 0 }.each do |width, menu_buttons|
+    { 768 => 1, 769 => 0 }.each do |width, menu_buttons|
       it "stays inside a #{width} px screen, in both languages", :aggregate_failures do
         emulate_screen(width)
 
@@ -189,12 +194,12 @@ RSpec.describe "Mobile navbar", :js do
   context "with a signed-in user just above the collapse breakpoint" do
     before do
       login_as(create(:user, confirmed_at: Time.current), scope: :user)
-      emulate_screen(1101)
+      emulate_screen(769)
       visit root_path
     end
 
     it "fits every link on one row", :aggregate_failures do
-      expect(viewport_width).to eq(1101)
+      expect(viewport_width).to eq(769)
       expect(layout_width).to eq(content_width)
       expect(page).to have_link(I18n.t("nav.watchlist"))
       expect(page).to have_no_css("button[aria-controls='navbar-links']")

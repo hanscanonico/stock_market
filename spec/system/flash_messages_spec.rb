@@ -37,7 +37,7 @@ RSpec.describe "Flash messages" do
     end
 
     def read_a_guide_and_come_back
-      wait_for_turbo { find("nav.navbar a[href='#{articles_path}']").click }
+      wait_for_turbo { find(".navbar a[href='#{articles_path}']").click }
       expect(page).to have_current_path(articles_path)
       wait_for_turbo { page.go_back }
     end

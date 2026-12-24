@@ -55,6 +55,7 @@ Rails.application.routes.draw do
 
   # English stays unprefixed, so /en is deliberately not a route.
   scope "(:locale)", locale: /fr/ do
+    resource :search, only: :show
     # Use /instruments instead of /assets to avoid conflict with asset pipeline
     resources :instruments, controller: "assets", only: %i[index show], param: :symbol,
                             constraints: { symbol: %r{[^/]+} } do

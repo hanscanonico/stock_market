@@ -7,7 +7,8 @@ module Assets
 
     LIMIT = 3
     LENGTHS = (4..40) # shorter text is close to everything, and distances get slow on longer text
-    FILLER_WORDS = %w[and et vs the company corporation corp inc].freeze
+    FILLER_WORDS = %w[and et vs the of de du company corporation corp inc
+                      stock stocks share shares price action actions cours bourse prix].freeze
 
     Candidate = Data.define(:symbol, :words) do
       def every_word?(others) = others.all? { |other| words.any? { |word| word.start_with?(other) } }

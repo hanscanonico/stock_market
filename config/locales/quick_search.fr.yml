@@ -1,0 +1,19 @@
+fr:
+  quick_search:
+    open: "Rechercher"
+    label: "Rechercher par nom ou symbole"
+    placeholder: "Chercher une action, un indice, une crypto…"
+    suggestions: "Suggestions"
+    none: "Aucun résultat pour « %{query} »"
+    all: "Voir les %{count} résultats pour « %{query} »"
+    status:
+      one: "%{count} suggestion"
+      other: "%{count} suggestions"
+    categories:
+      stock: "Action"
+      index: "Indice"
+      crypto: "Crypto"
+      foreign_exchange: "Devises"
+      commodity: "Matière première"
+      interest_rate: "Taux"
+      etf: "ETF"

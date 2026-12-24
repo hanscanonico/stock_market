@@ -22,7 +22,7 @@ RSpec.describe "Scrolling to results", :js do
       let last = -1, still = 0
       const timer = setInterval(() => {
         const space = document.querySelector("#{selector}").getBoundingClientRect().top -
-                      document.querySelector(".navbar").getBoundingClientRect().bottom
+                      document.querySelector(".navbar-bar").getBoundingClientRect().bottom
         still = window.scrollY === last && space >= 0 && space <= 40 ? still + 1 : 0
         last = window.scrollY
         if (still < 5 && Date.now() < deadline) return

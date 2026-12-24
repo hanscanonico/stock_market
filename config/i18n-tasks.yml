@@ -19,8 +19,7 @@ ignore_missing:
     # English falls back to the date and error formats Rails ships; French overrides them.
     - "{date,datetime}.*"
     - "activemodel.errors.models.screener_criteria.*"
-    # llms.txt is English-only; the masthead status is optional.
+    # llms.txt is English-only.
     - "seo.llms_txt.*"
-    - "homepage.market_status"
     # Article#translate reads articles.yml, not I18n.
     - "{title,headline,description}"
