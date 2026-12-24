@@ -90,12 +90,50 @@ RSpec.describe MarketDataQualityCheckJob do
   end
 
   it "alerts on a new bar more than 31 days after the one before it" do
-    store_bar(yesterday - 40, close: 100.0, stored_at: 2.days.ago)
+    store_bar(yesterday - 32, close: 100.0, stored_at: 2.days.ago)
     store_bar(yesterday, close: 101.0)
 
     described_class.perform_now
 
-    expect_alert("gaps over 31 days: AAPL #{yesterday - 40} to #{yesterday}")
+    expect_alert("gaps over 31 days: AAPL #{yesterday - 32} to #{yesterday}")
+  end
+
+  it "accepts a new bar 31 days after the one before it" do
+    store_bar(yesterday - 31, close: 100.0, stored_at: 2.days.ago)
+    store_bar(yesterday, close: 101.0)
+
+    described_class.perform_now
+
+    expect(Sentry).not_to have_received(:capture_message)
+  end
+
+  it "reports a bar in the check that follows its sync, and not again the next morning" do
+    store_bar(yesterday - 1, close: 100.0, open: 0.0, low: 0.0, stored_at: yesterday.in_time_zone.change(hour: 5, min: 30))
+
+    [yesterday, Date.current].each do |day|
+      travel_to(day.in_time_zone.change(hour: 6, min: 20)) { described_class.perform_now }
+    end
+
+    expect_alert("zero prices: AAPL #{yesterday - 1}")
+  end
+
+  it "reports a bar stored right after yesterday's check" do
+    store_bar(yesterday - 1, close: 100.0, open: 0.0, low: 0.0, stored_at: yesterday.in_time_zone.change(hour: 6, min: 21))
+
+    travel_to(Date.current.in_time_zone.change(hour: 6, min: 20)) { described_class.perform_now }
+
+    expect_alert("zero prices: AAPL #{yesterday - 1}")
+  end
+
+  { 10 => "", 11 => ", 1 more" }.each do |count, ending|
+    it "lists ten bars at most (#{count} with a problem)" do
+      symbols = Array.new(count) { |i| format("ZERO%02d", i) }
+      symbols.each { |symbol| create(:stock_value, asset: create(:stock, symbol: symbol), date: yesterday, open: 0.0, low: 0.0) }
+
+      described_class.perform_now
+
+      expect_alert("zero prices: #{symbols.first(10).map { |symbol| "#{symbol} #{yesterday}" }.join(', ')}#{ending}")
+    end
   end
 
   it "leaves the old history a first import brings alone" do

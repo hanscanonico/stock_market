@@ -6,7 +6,8 @@ class MarketDataQualityCheckJob < ApplicationJob
 
   queue_as :maintenance
 
-  NEW_BAR_WINDOW = 25.hours
+  # Over a day, yet short of the day before's 05:30 commodity sync (check at 06:20), or its bars are read twice.
+  NEW_BAR_WINDOW = 24.5.hours
   MAX_GAP_DAYS = 31
   MAX_DAILY_MOVE = BigDecimal("0.5")
   MAX_UNTRADED_MOVE = BigDecimal("0.1")
