@@ -38,7 +38,7 @@ RSpec.describe "Record days of a stock" do
     expect(page).to have_css("link[rel=canonical][href$='/best-and-worst-days/TSLA']", visible: :all)
     expect(page).to have_text("From #{day(dates.first)} to #{day(dates.last)}.")
     expect(page).to have_css("#record_days_summary", exact_text: "Its worst day was #{day(fall)} (−20.0%) and its best was #{day(rise)} (+50.0%). " \
-                                                                 "The S&P 500 fell too on one of its 2 worst days.")
+                                                                 "The S&P 500 fell too on one of the 2 worst days below.")
     expect(page).to have_text("Over the past 12 months, its worst day was #{day(fall)} (−20.0%) and its best was #{day(rise)} (+50.0%).")
     expect(page).to have_link("Tesla (TSLA): price and chart", href: "/instruments/TSLA")
     expect(rows(:worst)).to eq([[day(fall), "−20.0%", "−2.0%", "+50.0%"], [day(second_fall), "−10.0%", "+2.0%", "—"]])
@@ -57,7 +57,7 @@ RSpec.describe "Record days of a stock" do
     Asset.find_by_symbol("^GSPC").asset_values.find_by!(date: fall).update!(close: 5000.0)
     visit "/best-and-worst-days/TSLA"
 
-    expect(page).to have_text("The S&P 500 fell on none of its 2 worst days.")
+    expect(page).to have_text("The S&P 500 fell on none of the 2 worst days below.")
   end
 
   it "leads from a day to what the other markets did", :aggregate_failures do
@@ -75,10 +75,11 @@ RSpec.describe "Record days of a stock" do
 
     expect(page).to have_css("h1", text: /\AAction LVMH.: ses plus fortes baisses et hausses en une séance\z/)
     expect(page).to have_css("th", text: "CAC 40")
-    expect(page).to have_text(/Le CAC 40 a baissé aussi lors d'une de ses 2 pires séances\./)
+    expect(page).to have_text(/Le CAC 40 a baissé aussi lors d'une des 2 pires séances ci-dessous\./)
     expect(rows(:worst).first).to match([I18n.l(fall, format: "%-d %b %Y", locale: :fr), /\A−20,0.%\z/, /\A−1,3.%\z/, /\A\+50,0.%\z/])
     expect(find("[aria-labelledby=worst]")).to have_no_link
     expect(page).to have_text("Les cours sont ajustés des divisions d'actions et des dividendes.").and have_text("sur les 21 séances qui ont suivi")
+    expect(page).to have_text("celles qui ne se sont jamais remises d'une telle baisse n'y figurent pas.").and have_text("Le premier jour de cotation ne compte pas")
   end
 
   it "says so if the market fell each time" do

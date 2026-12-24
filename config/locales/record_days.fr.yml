@@ -8,11 +8,11 @@ fr:
     summary: "Sa pire séance : le %{worst_date} (%{worst}). Sa meilleure : le %{best_date} (%{best})."
     with_market_always:
       one: "Le %{market} a baissé aussi ce jour-là."
-      other: "Le %{market} a baissé aussi lors de chacune de ses %{count} pires séances."
+      other: "Le %{market} a baissé aussi lors de chacune des %{count} pires séances ci-dessous."
     with_market:
-      zero: "Le %{market} n'a baissé lors d'aucune de ses %{total} pires séances."
-      one: "Le %{market} a baissé aussi lors d'une de ses %{total} pires séances."
-      other: "Le %{market} a baissé aussi lors de %{count} de ses %{total} pires séances."
+      zero: "Le %{market} n'a baissé lors d'aucune des %{total} pires séances ci-dessous."
+      one: "Le %{market} a baissé aussi lors d'une des %{total} pires séances ci-dessous."
+      other: "Le %{market} a baissé aussi lors de %{count} des %{total} pires séances ci-dessous."
     instrument: "%{name} (%{symbol}) : cours et graphique"
     tables:
       worst:
