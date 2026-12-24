@@ -37,6 +37,13 @@ RSpec.describe "Assets" do
 
           expect(pane_kinds.first(2)).to eq(%w[macd rsi])
         end
+
+        it "adds those of the address, as a guide's link has them, once each" do
+          get "/instruments/EA", params: { rsi_periods: [14], sma_periods: [200] }
+
+          expect(response.parsed_body.css("turbo-frame[id^=indicator_]").pluck("id"))
+            .to eq(%w[indicator_macd indicator_rsi indicator_sma])
+        end
       end
     end
 
