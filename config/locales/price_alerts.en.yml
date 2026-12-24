@@ -1,0 +1,51 @@
+en:
+  price_alerts:
+    heading: "Prices to reach"
+    how: "We look at the price every five minutes while its market is open, and email you once it is reached. A price reached between two looks can be missed."
+    reached: "Reached"
+    new:
+      title: "New price alert"
+      lead: "Type a price above today's to hear about a rise, or below it to hear about a fall. The alert goes off once."
+      indicator: "Set an alert on an indicator instead, such as the RSI falling below 30"
+    form:
+      price: "Price to reach"
+      hint: "In the asset's own currency, with a point for decimals."
+    starting_point:
+      now: "%{name} is at %{price}."
+      close: "%{name} was at %{price} at the close of %{date}."
+    condition:
+      rise: "rises to %{price}"
+      fall: "falls to %{price}"
+    outcome:
+      rise: "Rose to %{price}"
+      fall: "Fell to %{price}"
+    at_the_close: "at the close of %{date}"
+    flash:
+      waiting: "Alert on. We'll email you when %{name} %{condition}."
+      paused: "Alert paused."
+  price_alert_mailer:
+    reached:
+      subject:
+        one: "%{symbols}: %{outcome}"
+        other: "%{count} prices reached: %{symbols}"
+      intro:
+        one: "A price you were waiting for has been reached:"
+        other: "%{count} prices you were waiting for have been reached:"
+      asked: "You asked to hear when it %{condition}."
+      once: "A price alert goes off once. Set a new one to go on waiting."
+  activerecord:
+    attributes:
+      price_alert:
+        asset: "Asset"
+        price: "Price"
+    errors:
+      models:
+        price_alert:
+          attributes:
+            price:
+              not_a_number: "must be a number, written with a point for decimals (for example 1.5)"
+              greater_than: "must be above zero"
+              invalid: "is too large"
+            base:
+              already_there: "Choose a price above or below the current one. If this asset has no price yet, it can't have an alert."
+              alert_quota_exceeded: "free plan allows only %{limit} active alert(s). Upgrade to Pro for unlimited alerts."

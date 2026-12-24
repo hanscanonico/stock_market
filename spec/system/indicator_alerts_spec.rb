@@ -420,7 +420,7 @@ RSpec.describe "Indicator Alerts", :js do
         visit indicator_alerts_path
         find_button("Pause").send_keys(:enter)
         expect(page).to have_css("button:focus", text: "Resume")
-        click_link "New Alert"
+        click_link "New indicator alert"
         expect(page).to have_current_path(new_indicator_alert_path)
 
         page.go_back

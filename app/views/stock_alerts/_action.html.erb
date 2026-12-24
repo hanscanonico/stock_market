@@ -1,5 +1,6 @@
 <% if user_signed_in? %>
-  <%= link_to t("stock_alerts.create"), new_indicator_alert_path, class: "btn btn-primary" %>
+  <%= link_to t("stock_alerts.create_price"), new_price_alert_path, class: "btn btn-primary" %>
+  <%= link_to t("alert_values.new"), new_indicator_alert_path, class: "btn btn-outline" %>
 <% else %>
   <%= link_to t("stock_alerts.sign_up"), new_user_registration_path, class: "btn btn-primary" %>
 <% end %>

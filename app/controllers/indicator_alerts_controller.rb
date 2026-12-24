@@ -13,7 +13,8 @@ class IndicatorAlertsController < ApplicationController
   def index
     @pagy, @indicator_alerts = pagy(current_user.indicator_alerts.includes(:asset).order(created_at: :desc))
     @current_values = IndicatorAlerts::CurrentValues.build(alerts: @indicator_alerts)
-    @list = LiveQuotes::PriceList.new(@indicator_alerts.map(&:asset).uniq)
+    @price_alerts = current_user.price_alerts.includes(:asset).newest_first
+    @list = LiveQuotes::PriceList.new([*@price_alerts, *@indicator_alerts].map(&:asset).uniq)
     @follows = current_user.arena_follows.current
     ask_as_the_page_opens { ask_for_list(@list) }
   end
@@ -39,6 +40,7 @@ class IndicatorAlertsController < ApplicationController
   def asset_options
     @filtered_assets = Asset.in_category(params[:category]).in_name_order
     @selected_id = params[:selected].presence
+    @form = params[:form] == "price_alert" ? "price_alert" : "indicator_alert"
     render partial: "asset_select", layout: false
   end
 

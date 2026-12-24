@@ -1231,6 +1231,47 @@ ALTER SEQUENCE public.outbox_events_id_seq OWNED BY public.outbox_events.id;
 
 
 --
+-- Name: price_alerts; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.price_alerts (
+    id bigint NOT NULL,
+    user_id bigint NOT NULL,
+    asset_id bigint NOT NULL,
+    direction character varying NOT NULL,
+    price numeric(20,8) NOT NULL,
+    active boolean DEFAULT true NOT NULL,
+    armed_at timestamp(6) without time zone NOT NULL,
+    scale_on date NOT NULL,
+    reached_price numeric(20,8),
+    reached_on date,
+    reached_at timestamp(6) without time zone,
+    reached_zone character varying,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: price_alerts_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.price_alerts_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: price_alerts_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.price_alerts_id_seq OWNED BY public.price_alerts.id;
+
+
+--
 -- Name: saved_screener_matches; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1795,6 +1836,13 @@ ALTER TABLE ONLY public.outbox_events ALTER COLUMN id SET DEFAULT nextval('publi
 
 
 --
+-- Name: price_alerts id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.price_alerts ALTER COLUMN id SET DEFAULT nextval('public.price_alerts_id_seq'::regclass);
+
+
+--
 -- Name: saved_screener_matches id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -2119,6 +2167,14 @@ ALTER TABLE ONLY public.interest_rates
 
 ALTER TABLE ONLY public.outbox_events
     ADD CONSTRAINT outbox_events_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: price_alerts price_alerts_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.price_alerts
+    ADD CONSTRAINT price_alerts_pkey PRIMARY KEY (id);
 
 
 --
@@ -2552,6 +2608,20 @@ CREATE INDEX index_outbox_events_unprocessed ON public.outbox_events USING btree
 
 
 --
+-- Name: index_price_alerts_on_asset_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_price_alerts_on_asset_id ON public.price_alerts USING btree (asset_id);
+
+
+--
+-- Name: index_price_alerts_on_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_price_alerts_on_user_id ON public.price_alerts USING btree (user_id);
+
+
+--
 -- Name: index_saved_screener_matches_on_asset_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -2735,6 +2805,14 @@ ALTER TABLE ONLY public.screener_usages
 
 
 --
+-- Name: price_alerts fk_rails_49aac91261; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.price_alerts
+    ADD CONSTRAINT fk_rails_49aac91261 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
 -- Name: watchlist_items fk_rails_4ca66e42c4; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2863,6 +2941,14 @@ ALTER TABLE ONLY public.indicator_alerts
 
 
 --
+-- Name: price_alerts fk_rails_d4fe0edd99; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.price_alerts
+    ADD CONSTRAINT fk_rails_d4fe0edd99 FOREIGN KEY (asset_id) REFERENCES public.assets(id);
+
+
+--
 -- Name: saved_screener_matches fk_rails_dcf721a802; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2909,6 +2995,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261224110000'),
 ('20261224070001'),
 ('20261224070000'),
 ('20261224040000'),

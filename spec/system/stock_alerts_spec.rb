@@ -74,7 +74,7 @@ RSpec.describe "The page about stock alerts" do
     login_as create(:user), scope: :user
     visit "/stock-alerts"
     expect(page).to have_css("nav.navbar a[href='/indicator_alerts']", text: "Alerts")
-    within("main") { click_link "Create an alert", match: :first }
+    within("main") { click_link "New indicator alert", match: :first }
 
     expect(page).to have_current_path(new_indicator_alert_path)
 

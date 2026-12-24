@@ -26,7 +26,7 @@ many requests could get the server refused.
 - **The page asks, the cache answers, a job fetches.** An open page asks our server every 15 seconds. The
   controller renders the last quote from the cache, and asks `RefreshLiveQuotesJob` for one when it is over
   10 seconds old. The native HTTP library stays out of the web process (ADR 0010). With nobody looking,
-  nothing is fetched.
+  nothing is fetched, except for price alerts (ADR 0030).
 - **A browser that opens a page has its prices asked for at once**, before the page's scripts run: most visits
   are the first in half an hour, and find no quote. Browsers send `Sec-Fetch-Dest: document` for a page.
   Crawlers don't, and would use up the requests. The page then asks again every second until they are there. If

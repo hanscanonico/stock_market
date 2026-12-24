@@ -4,19 +4,19 @@ en:
   stock_alerts:
     seo:
       title: "Stock Alerts by Email: RSI, MACD, Bollinger Bands"
-      description: "Get an email when a stock's RSI crosses 30 or 70, or when MACD crosses its signal line. %{count} indicators, checked every day after the close. One alert is free."
+      description: "Get an email when a stock reaches your price, or when its RSI crosses 30 or 70. Prices checked every five minutes, %{count} indicators after each close. One alert is free."
     llms_txt:
       title: "Stock alerts by email"
-      description: "Email alerts on technical indicators such as RSI, MACD and Bollinger Bands, checked after each daily close, with the US stocks that met four classic alerts at the last close."
+      description: "Email alerts on a price to reach, checked every five minutes, and on technical indicators such as RSI, MACD and Bollinger Bands, checked after each daily close, with the US stocks that met four classic alerts at the last close."
     title: "Stock alerts by email"
-    intro: "Pick a stock and a condition on a technical indicator, such as the RSI falling below 30. We check it every day after the close and email you when it is met, so you don't have to open the chart."
-    create: "Create an alert"
+    intro: "Pick a stock and a price, such as $200, or a condition on a technical indicator, such as the RSI falling below 30. We email you when it is met, so you don't have to open the chart."
+    create_price: "Set a price alert"
     sign_up: "Create a free account"
     price:
       one: "A free account has %{count} active alert. Pro has no limit."
       other: "A free account has %{count} active alerts. Pro has no limit."
     pro: "See Pro"
-    examples_title: "Four classic alerts"
+    examples_title: "Four classic indicator alerts"
     examples_intro: "With the US stocks that met each one at the close of %{date}, and not at the close before."
     fired:
       zero: "No stock we follow met it."
@@ -41,9 +41,10 @@ en:
     email_title: "What the email says"
     how_title: "How alerts work"
     how:
-      daily: "Alerts are checked on daily closing prices, once each close is in. The email leaves early the next morning, New York time. A move during the day doesn't set one off."
-      once: "An alert can stop after its first email or repeat. If it repeats, you choose how long it stays quiet between two emails, from 24 hours to 30 days."
+      price: "A price alert is checked every five minutes while the market is open. The email says when the price was made, since some prices reach us 15 minutes late. The alert goes off once, and a price reached only between two checks can be missed."
+      daily: "An indicator alert is checked on daily closing prices, once each close is in. The email leaves early the next morning, New York time. A move during the day doesn't set one off."
+      once: "An indicator alert can stop after its first email or repeat. If it repeats, you choose how long it stays quiet between two emails, from 24 hours to 30 days."
       assets: "You can set one on any instrument we follow: stocks, ETFs, indices, crypto, currencies, commodities and interest rates."
-      limits: "An alert watches an indicator, not a fixed price such as $200. It tells you that a condition was met, not what the price will do next."
+      limits: "An alert tells you that a condition was met, not what the price will do next. It doesn't buy or sell anything."
     how_guide: "Which alerts are worth setting, and how to avoid too many emails"
     indicators_title: "The %{count} indicators you can watch"

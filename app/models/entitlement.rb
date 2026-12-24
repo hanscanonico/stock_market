@@ -37,7 +37,7 @@ module Entitlement
   end
 
   def alert_quota_left?(user)
-    within_limit?(active_alert_limit(user), user.indicator_alerts.active.count)
+    within_limit?(active_alert_limit(user), user.indicator_alerts.active.count + user.price_alerts.active.count)
   end
 
   def saved_screener_quota_left?(user)

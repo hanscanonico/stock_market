@@ -1,0 +1,74 @@
+# frozen_string_literal: true
+
+# Listed with the indicator alerts, on their page.
+class PriceAlertsController < ApplicationController
+  include QuoteRequests
+
+  before_action :ask_to_sign_up, only: :new, unless: :user_signed_in?
+  before_action :authenticate_user!
+  before_action(only: :destroy) { find_alert(current_user.price_alerts) }
+  before_action(only: :toggle) { find_alert(current_user.price_alerts.waiting) }
+
+  def new
+    @price_alert = PriceAlert.new(params.permit(:asset_id, :price))
+    @live = newest_price
+    ask_as_the_page_opens { ask_for_instrument(@live) } if @live
+  end
+
+  def create
+    @price_alert = current_user.price_alerts.build(params.expect(price_alert: %i[asset_id price]))
+    @live = newest_price
+    @price_alert.arm(@live)
+
+    if @price_alert.save
+      Funnel::ActivateService.call(user: current_user, via: "price_alert")
+      redirect_to indicator_alerts_path, notice: waiting_notice
+    else
+      render :new, status: :unprocessable_content
+    end
+  end
+
+  def destroy
+    @price_alert.destroy!
+    redirect_to indicator_alerts_path, notice: t("alerts.flash.deleted"), status: :see_other
+  end
+
+  def toggle
+    if @price_alert.active?
+      @price_alert.update_columns(active: false, updated_at: Time.current)
+      redirect_to indicator_alerts_path, notice: t("price_alerts.flash.paused"), status: :see_other
+    else
+      resume
+    end
+  end
+
+  private
+
+  def resume
+    @price_alert.arm(newest_price)
+    if @price_alert.save
+      redirect_to indicator_alerts_path, notice: waiting_notice, status: :see_other
+    else
+      redirect_to indicator_alerts_path, alert: @price_alert.errors.full_messages.to_sentence, status: :see_other
+    end
+  end
+
+  def find_alert(alerts)
+    @price_alert = alerts.find(params.expect(:id))
+  end
+
+  def newest_price
+    @price_alert.asset && LiveQuotes::InstrumentPrice.build(asset: @price_alert.asset)
+  end
+
+  def waiting_notice
+    t("price_alerts.flash.waiting", name: @price_alert.asset.processed_name,
+                                    condition: helpers.price_alert_condition(@price_alert))
+  end
+
+  # The alert is still filled in after signing up or in.
+  def ask_to_sign_up
+    store_location_for(:user, new_price_alert_path(params.permit(:asset_id, :price)))
+    redirect_to new_user_registration_path, notice: t("gates.alert_waiting")
+  end
+end

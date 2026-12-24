@@ -1,0 +1,29 @@
+<%= form_with model: price_alert do |f| %>
+  <% if price_alert.errors.any? %>
+    <div class="alert alert-error mb-4">
+      <ul>
+        <% price_alert.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= render "indicator_alerts/asset_field", f: f, asset_id: price_alert.asset_id %>
+
+  <% if live&.price %>
+    <p class="text-sm mb-4"><%= price_alert_starting_point(live) %></p>
+  <% end %>
+
+  <div class="mb-6">
+    <%= f.label :price, t("price_alerts.form.price"), class: "form-label" %>
+    <%= f.number_field :price, step: "any", min: 0, required: true, inputmode: "decimal", class: "form-input",
+                               value: price_alert_typed_price(price_alert), aria: { describedby: "price_alert_price_hint" } %>
+    <p id="price_alert_price_hint" class="text-muted text-sm mt-1"><%= t("price_alerts.form.hint") %></p>
+  </div>
+
+  <div class="flex gap-3">
+    <%= f.submit t("alerts.form.save"), class: "btn btn-primary" %>
+    <%= link_to t("common.cancel"), indicator_alerts_path, class: "btn btn-outline" %>
+  </div>
+<% end %>
