@@ -71,6 +71,18 @@ RSpec.describe "Back after a part of the page changed the address", :js do
     expect(page).to have_no_css("[data-stock-chart-url-value*='start_date=2024']")
   end
 
+  it "shows each period of the Arena at its own address", :aggregate_failures do
+    visit alpha_arena_path
+    ["2 Months", "1 Year"].each { |period| wait_for_turbo { click_link period, exact: true } }
+    expect(page).to have_current_path(alpha_arena_path(horizon: "year"))
+
+    { "2 Months" => alpha_arena_path(horizon: "two_months"), "1 Week" => alpha_arena_path }.each do |period, address|
+      go_back
+      expect(page).to have_current_path(address)
+      expect(page).to have_css(".arena-tab[aria-current]", exact_text: period)
+    end
+  end
+
   it "shows the results of each amount at its own address" do
     visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: "2024-03-01", end_date: "2024-04-15")
     [250, 700].each do |amount|

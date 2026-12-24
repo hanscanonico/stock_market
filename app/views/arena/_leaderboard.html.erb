@@ -2,7 +2,7 @@
   <% leaderboard.horizons.each do |horizon| %>
     <%= link_to t("arena.horizons.#{horizon}"), alpha_arena_path(horizon: horizon),
                 class: "arena-tab", aria: { current: ("page" if horizon == leaderboard.selected_horizon) },
-                data: { turbo_frame: "arena_leaderboard", turbo_action: "advance" } %>
+                data: { turbo_frame: "arena_leaderboard" } %>
   <% end %>
 </nav>
 
