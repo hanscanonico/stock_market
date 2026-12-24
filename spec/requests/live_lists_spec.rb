@@ -28,6 +28,8 @@ RSpec.describe "Live prices in lists" do
     end
   end
 
+  def main_text = response.parsed_body.at_css("main").text.squish
+
   def followed_symbols
     address = response.parsed_body.at_css("#live_list")&.[]("data-live-quotes-url-value")
     address && Rack::Utils.parse_query(URI(address).query)["symbols"].split(",")
@@ -181,6 +183,17 @@ RSpec.describe "Live prices in lists" do
         updates("/live-prices?symbols=AAPL")
 
         expect(RefreshLiveQuotesJob).to have_been_enqueued.with(%w[AAPL], day: false)
+      end
+
+      it "is announced above a list that shows it, not above the alerts", :aggregate_failures do
+        user = create(:user)
+        create(:price_alert, user: user, asset: Asset.find_by_symbol("AAPL"))
+        sign_in user
+
+        get "/instruments"
+        expect(main_text).to include("daily closes, with their date or a later trade outside trading hours.")
+        get "/indicator_alerts"
+        expect(main_text).to include("daily closes, with their date.")
       end
 
       it "stays out of a list that only follows the session, which waits longer", :aggregate_failures do
