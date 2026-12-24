@@ -2,7 +2,7 @@ fr:
   seo:
     compare:
       title: "Comparer deux actions ou ETF américains"
-      description: "Deux actions ou ETF américains côte à côte : dernière clôture, rendement total d'une semaine à cinq ans, écart au plus haut sur 52 semaines et progression depuis le même jour."
+      description: "Deux actions ou ETF américains côte à côte : cours actuel, rendement total d'une semaine à cinq ans, écart au plus haut sur 52 semaines et progression depuis le même jour."
   compare:
     nav: "Comparer"
     index:
@@ -21,9 +21,12 @@ fr:
       title: "%{first} vs %{second}"
       dek: "%{first_name} et %{second_name}, sur les mêmes jours."
       back: "← Toutes les comparaisons"
-      caption: "Chiffres à la clôture du %{date}, rendement total dividendes réinvestis."
+      at_close: "Chiffres à la clôture du %{date}, rendement total dividendes réinvestis."
       figure: "Mesure"
+      price: "Cours"
+      since: "Depuis la clôture précédente"
       close: "Clôture"
+      table: "%{first} et %{second} : cours actuel, et rendements jusqu'à la clôture du %{date}"
       year_high: "Sous le plus haut sur 52 semaines"
       at_high: "À son plus haut"
       method: "Chaque période part de la dernière séance commune aux deux, à sa date de début ou juste avant, et va jusqu'à la clôture ci-dessus. Les cours sont ajustés des divisions et des dividendes : chaque rendement inclut les dividendes réinvestis. Trois et cinq ans sont des rendements totaux, pas des moyennes annuelles."
@@ -43,7 +46,7 @@ fr:
       3Y: "3 ans"
       5Y: "5 ans"
     notes:
-      ends: "Les deux colonnes s'arrêtent au %{date}, dernière séance commune aux deux."
+      ends: "Les rendements des deux s'arrêtent au %{date}, dernière séance commune aux deux."
       stale: "Le %{date}, dernière séance commune aux deux, remonte à plus de dix jours : chaque période se compte à partir de ce jour."
       starts: "Nos cours de %{symbol} commencent le %{date} : les périodes qui débutent avant portent un tiret dans les deux colonnes."
       after_end: "Les périodes qui débutent à partir du %{date}, dernière séance commune aux deux, portent un tiret dans les deux colonnes."

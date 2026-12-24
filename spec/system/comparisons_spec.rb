@@ -51,6 +51,22 @@ RSpec.describe "Comparing two stocks" do
       )).to be(true)
     end
 
+    context "with current prices" do
+      include_context "with live quotes"
+
+      it "follows both, and fits a 320 px phone in French", :aggregate_failures do
+        emulate_width(320)
+        visit "/fr/compare/nvda-vs-amd"
+        expect(page).to have_text("Depuis la clôture précédente")
+
+        publish(live_quote("NVDA", price: 4_834.72, previous_close: 4_301.5), live_quote("AMD", price: 97.25))
+
+        expect(page).to have_css("td", text: "$4,834.72").and have_css("td .negative", text: "▼ -2.75%")
+        expect(page.evaluate_script("document.querySelector('.article-table-wrap').scrollWidth")).to be <= 288
+        expect(page.evaluate_script("document.querySelector('td .positive').offsetHeight")).to be < 30
+      end
+    end
+
     it "chooses with the searchable selects" do
       visit comparisons_path
       pick(0, "NVDA — NVIDIA Corporation")

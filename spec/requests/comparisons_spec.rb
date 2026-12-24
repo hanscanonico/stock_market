@@ -36,7 +36,7 @@ RSpec.describe "Comparisons" do
       get "/compare/nvda-vs-amd"
 
       expect(html.css("thead th").map(&:text)).to eq(%w[Figure NVDA AMD])
-      expect(html.css("tbody th").map(&:text)).to include("Close", "1 week", "5 years", "Below the 52-week high")
+      expect(html.css("tbody th").map(&:text)).to include("Price", "Since the previous close", "Close", "1 week", "5 years", "Below the 52-week high")
     end
   end
 
@@ -83,6 +83,58 @@ RSpec.describe "Comparisons" do
       )
       expect(rows["1 week"].map { |cell| cell.at_css("span")["class"] })
         .to eq(["article-figure article-up", "article-figure article-down"])
+    end
+  end
+
+  describe "the current prices" do
+    include_context "with live quotes"
+
+    def rows(group) = html.css("tbody")[group].css("tr").map { |row| row.css("th, td").map { |cell| cell.text.squish } }
+
+    before do
+      travel_to Time.utc(2026, 12, 22, 20, 15)
+      Asset.find_by!(symbol: "NVDA").update!(current_price: 200, current_price_date: Date.new(2026, 12, 21), daily_change_percent: -1.5)
+      publish(live_quote("AMD", price: 102.5))
+    end
+
+    it "stand apart from the figures of the last close, each with its own date", :aggregate_failures do
+      get "/compare/nvda-vs-amd"
+
+      expect(rows(0)).to eq([["Price", "$200.00 Close Dec 21, 2026", "$102.50 Live"],
+                             ["Since the previous close", "▼ -1.50%", "▲ +2.50%"]])
+      expect(rows(1).first(2)).to match([["Figures at the close of Dec 21, 2026, total return with dividends reinvested."],
+                                         ["Close", /\A\$1\d\d\.\d\d\z/, /\A\$1\d\d\.\d\d\z/]])
+      expect(html.at_css("tbody:last-child th")["scope"]).to eq("rowgroup")
+      expect(html.at_css(".compare-table")["aria-label"])
+        .to eq("NVDA and AMD: current price, and returns to the close of Dec 21, 2026")
+    end
+
+    it "don't pass for the end of the returns, which is that of the last session in common", :aggregate_failures do
+      late = create(:stock, symbol: "LATE", current_price: 50, current_price_date: Date.new(2026, 12, 18))
+      seed_closes(late, from: Date.new(2020, 1, 2), to: Date.new(2026, 12, 18), start: 40.0)
+      Asset.find_by!(symbol: "NVDA").update!(current_price: 999)
+      get "/compare/late-vs-nvda"
+
+      expect(rows(0).first.last).to eq("$999.00 Close Dec 21, 2026")
+      expect(rows(1).second.last).not_to eq("$999.00")
+      expect(html.text).to include("The returns of both end on Dec 18, 2026, the last session the two have in common.")
+
+      get "/fr/compare/late-vs-nvda"
+      expect(response.parsed_body.text).to include("Les rendements des deux s'arrêtent au 18 décembre 2026")
+    end
+
+    it "are asked for again by the page, in the reader's language" do
+      get "/fr/compare/nvda-vs-amd"
+
+      expect(html.at_css("#live_list")["data-live-quotes-url-value"]).to eq("/fr/live-prices?symbols=NVDA%2CAMD")
+    end
+
+    it "are the last closes with the feature switched off", :aggregate_failures do
+      Flipper.disable(:live_quotes)
+      get "/compare/nvda-vs-amd"
+
+      expect(rows(0).first).to include("$200.00 Close Dec 21, 2026")
+      expect(html.at_css("#live_list")).to be_nil
     end
   end
 
