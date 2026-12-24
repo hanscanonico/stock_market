@@ -1,0 +1,32 @@
+en:
+  record_days:
+    back: "← Best and worst days of the indexes"
+    title: "%{name} stock: its biggest one-day drops and gains"
+    seo:
+      title: "%{name} Stock: Biggest One-Day Drops and Gains Since %{year}"
+      description: "The worst and best days of %{name} stock (%{symbol}) since %{year}, what the %{market} did each time, and what the stock did over the month that followed."
+    summary: "Its worst day was %{worst_date} (%{worst}) and its best was %{best_date} (%{best})."
+    with_market_always:
+      one: "The %{market} fell too that day."
+      other: "The %{market} fell too on each of the %{count} worst days below."
+    with_market:
+      zero: "The %{market} fell on none of the %{total} worst days below."
+      one: "The %{market} fell too on one of the %{total} worst days below."
+      other: "The %{market} fell too on %{count} of the %{total} worst days below."
+    instrument: "%{name} (%{symbol}): price and chart"
+    tables:
+      worst:
+        one: "Its worst day"
+        other: "Its %{count} worst days"
+      best:
+        one: "Its best day"
+        other: "Its %{count} best days"
+    columns:
+      day: "Day"
+      after: "Month after"
+    reading:
+      closes: "A day runs from one close to the next, so swings within a session are not counted. Prices are adjusted for splits and dividends."
+      after: "The month after is the change of the stock over the %{sessions} sessions that followed that close. A dash means that they are not over yet. These companies were chosen because they are well known today, so those that never recovered from such a fall are missing."
+      first: "A stock's first day on the market is left out, because it has no close before it. A gain needs to be larger than a fall to make up for it: after −20%, a stock is back where it was at +25%."
+    others: "The same for other stocks"
+    from_indexes: "The same for well-known stocks"
