@@ -31,6 +31,18 @@ RSpec.describe "Live quotes", :js do
     expect(page).to have_css(".asset-price", text: "$97.25").and have_css(".is-negative", text: "▼ -2.75%")
   end
 
+  it "moves the returns and the place in the yearly range with the price", :aggregate_failures do
+    apple = Asset.find_by!(symbol: "AAPL")
+    seed_asset_values(apple, [360, 200, 8, 1].map { |age| Date.current - age }) { |_date, i| { close: [60.0, 125.0, 80.0, 100.0][i] } }
+    apple.refresh_price_cache!
+    visit instrument_path("AAPL")
+    expect(page).to have_css(".returns-cell", text: /1W\s+\+25\.00%/i).and have_text("The last close is 20.00% below the high.")
+
+    publish(live_quote("AAPL", price: 75.0))
+    come_back_to_the_page
+    expect(page).to have_css(".returns-cell", text: /1W\s+-6\.25%/i).and have_text("Now 40.00% below the high.")
+  end
+
   it "stops asking once the page is left", :aggregate_failures do
     visit instrument_path("AAPL")
     expect(page).to have_css(".asset-price", text: "$100.00")

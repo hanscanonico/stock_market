@@ -7,7 +7,6 @@ module Assets
     SEO_DESCRIPTION_LENGTH = 155
     GUIDES_SHOWN = 4
     VOLUME_SHARE = 0.02
-    DIVIDEND_CATEGORIES = %w[stock etf].freeze
     OWN_AXES = { "interest_rate" => "rate_axis", "index" => "index_axis" }.freeze
     ELIDING_INITIAL = /\A[aeiouhàâäéèêëîïôöùûü]/i # French "de" → "d'" before a vowel or mute h
 
@@ -32,16 +31,6 @@ module Assets
     def convertible? = !asset.rate? && available_currencies.size > 1
 
     def live_price = @live_price ||= LiveQuotes::InstrumentPrice.build(asset: asset)
-
-    def year_range
-      return @year_range if defined?(@year_range)
-
-      @year_range = Assets::YearRange.for(asset)
-    end
-
-    def year_range_closes_key
-      DIVIDEND_CATEGORIES.include?(asset.category) ? :adjusted_closes : :closes
-    end
 
     def currency_options
       options = available_currencies.map { |c| ["#{ApplicationHelper::CURRENCY_UNITS.fetch(c, c)} #{c}", c] }
@@ -90,10 +79,13 @@ module Assets
     # Not "any": rates have a few stray volumes in 2005, and some indexes had real ones until their source stopped.
     def volume? = @window.traded_bar_count > @window.bar_count * VOLUME_SHARE
 
-    def returns_strip
-      return @returns_strip if defined?(@returns_strip)
+    def converted? = price_currency != asset.currency
 
-      @returns_strip = Assets::ReturnsStripService.call(
+    # There is no current exchange rate to convert the current price with.
+    def returns_strip
+      return live_price.returns_strip unless converted?
+
+      @returns_strip ||= Assets::ReturnsStripService.call(
         asset: asset, source_currency: asset.currency, target_currency: price_currency
       )
     end
@@ -179,8 +171,6 @@ module Assets
     end
 
     def chart_heading = I18n.t(asset.rate? ? "instrument_prices.chart.rate_heading" : "assets.show.price_chart")
-
-    def return_change(cell) = cell[asset.rate? ? :difference : :value].round(2)
 
     private
 

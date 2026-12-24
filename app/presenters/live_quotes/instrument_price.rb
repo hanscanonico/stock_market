@@ -8,6 +8,8 @@ module LiveQuotes
     WHILE_TRADING = 15
     WITHOUT_A_QUOTE = 60
     WHEN_CLOSED = 300
+    # Between a share's last close here and the source's previous one: our closes only learn of a split at night.
+    SAME_SCALE = 0.85..1.15
 
     attr_reader :asset, :period
 
@@ -35,6 +37,18 @@ module LiveQuotes
     def status = quoted? ? @quote.status(@now) : :daily
     def moving? = %i[live delayed].include?(status)
     def date = quoted? ? local_time.to_date : asset.current_price_date
+
+    def returns_strip
+      @returns_strip ||= Assets::ReturnsStripService.call(asset: asset, newest: ([date, price] if ahead_of_closes?))
+    end
+
+    def year_range
+      return @year_range if defined?(@year_range)
+
+      @year_range = Assets::YearRange.for(asset, price: (price if ahead_of_closes?))
+    end
+
+    def ahead_of_closes? = quoted? && asset.current_price.present? && !split_today?
 
     def change
       return @change if defined?(@change)
@@ -79,6 +93,10 @@ module LiveQuotes
     end
 
     private
+
+    def split_today?
+      asset.traded_by_ticker? && !SAME_SCALE.cover?(@quote.previous_close / asset.current_price)
+    end
 
     # The daily close takes over from the price once it is stored, and its session's chart stays.
     def same_session? = quoted? || (@quote.present? && local_time.to_date == asset.current_price_date)

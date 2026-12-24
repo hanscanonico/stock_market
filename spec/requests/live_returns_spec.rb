@@ -1,0 +1,130 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Returns and yearly range beside a live price" do
+  include ActiveSupport::Testing::TimeHelpers
+
+  include_context "with live quotes"
+
+  let!(:apple) { create(:stock, symbol: "AAPL", name: "Apple", currency: "USD") }
+
+  # 100 on December 22, after 80 a week before and between 60 and 120 over the year.
+  before do
+    travel_to(Time.utc(2026, 12, 23, 20, 15))
+    closes = { "2025-12-20" => 60.0, "2025-12-31" => 120.0, "2026-11-20" => 100.0, "2026-12-16" => 80.0, "2026-12-22" => 100.0 }
+    seed_asset_values(apple, closes.keys.map(&:to_date)) { |_date, i| { close: closes.values[i] } }
+    apple.refresh_price_cache!
+  end
+
+  # The content of a stream's template is out of reach of a plain search.
+  def returns
+    page.css(".returns-cell").to_h { |cell| cell.text.split.then { |label, *value| [label, value.join(" ")] } }
+  end
+
+  def page = Nokogiri::HTML5.fragment(response.body.gsub(%r{</?template>}, ""))
+  def range = response.body[/52-week closing range[^<]*?high\./m].squish.sub(/.*\$120\.00\. /, "")
+
+  def open_page(path = "/instruments/AAPL") = get(path)
+
+  def refresh(symbol = "AAPL")
+    get("/instruments/#{symbol}/live-quote", headers: { "Accept" => "text/vnd.turbo-stream.html" })
+  end
+
+  it "follow it on the page and in its refreshes", :aggregate_failures do
+    publish(live_quote("AAPL", price: 90.0, previous_close: 100.0))
+
+    %i[open_page refresh].each do |ask|
+      send(ask)
+      expect(returns).to include("1W" => "+12.50%", "1M" => "-10.00%", "YTD" => "-25.00%", "3Y" => "—")
+      expect(range).to eq("Now 25.00% below the high.")
+    end
+    expect(response.body).to include('method="morph"', 'target="live_returns"')
+  end
+
+  it "stay on the last close without a price, or once that session is stored", :aggregate_failures do
+    open_page
+    expect(returns).to include("1W" => "+25.00%", "YTD" => "-16.67%")
+    expect(range).to eq("The last close is 16.67% below the high.")
+
+    publish(live_quote("AAPL", price: 90.0, at: 1.day.ago))
+    open_page
+    expect(returns).to include("1W" => "+25.00%")
+    expect(range).to eq("The last close is 16.67% below the high.")
+  end
+
+  it "stay on the last close on the day of a split, which our closes don't know yet", :aggregate_failures do
+    publish(live_quote("AAPL", price: 51.0, previous_close: 50.0))
+    open_page
+
+    expect(returns).to include("1W" => "+25.00%")
+    expect(range).to eq("The last close is 16.67% below the high.")
+  end
+
+  it "count a rate in points", :aggregate_failures do
+    rate = create(:interest_rate, symbol: "^IRX", name: "13-week bill", currency: "USD")
+    seed_asset_values(rate, [Date.new(2026, 12, 15), Date.new(2026, 12, 21)]) { |_date, i| { close: [0.05, 0.02][i] } }
+    rate.refresh_price_cache!
+    publish(live_quote("^IRX", price: 0.03, previous_close: 0.02))
+    open_page("/instruments/%5EIRX")
+    expect(returns).to include("1W" => "-0.02 pt")
+    refresh("%5EIRX")
+    expect(returns).to include("1W" => "-0.02 pt")
+  end
+
+  it "are left out for a newcomer without any close", :aggregate_failures do
+    create(:stock, symbol: "NEWCO", current_price: nil, current_price_date: nil)
+    publish(live_quote("NEWCO"))
+    open_page("/instruments/NEWCO")
+
+    expect(response).to have_http_status(:ok)
+    expect(returns).to be_empty
+  end
+
+  it "follow a coin that moved a lot since the last close we have", :aggregate_failures do
+    coin = create(:crypto, symbol: "SOL-USD", name: "Solana", currency: "USD")
+    seed_asset_values(coin, [Date.new(2026, 12, 14), Date.new(2026, 12, 21)]) { |_date, i| { close: [80.0, 100.0][i] } }
+    coin.refresh_price_cache!
+    publish(live_quote("SOL-USD", price: 60.0, previous_close: 70.0))
+    open_page("/instruments/SOL-USD")
+
+    expect(returns).to include("1W" => "-25.00%")
+  end
+
+  it "say so once the price leaves the range", :aggregate_failures do
+    { 121.0 => "Now at or above the high.", 55.0 => "Now at or below the low, 54.17% below the high." }.each do |price, words|
+      publish(live_quote("AAPL", price: price))
+      open_page
+      expect(range).to eq(words)
+    end
+  end
+
+  it "keep the last close in another currency, for want of a current rate", :aggregate_failures do
+    euro = create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD")
+    seed_asset_values(euro, (Date.new(2025, 12, 15)..Date.new(2026, 12, 22)).to_a) { { close: 1.25 } }
+    publish(live_quote("AAPL", price: 90.0))
+    open_page("/instruments/AAPL?display_currency=EUR")
+
+    expect(returns).to include("1W" => "+25.00%")
+    expect(page.at_css("#live_returns")).to be_nil
+    expect(page.text).to include("Returns in EUR, up to the close of Dec 22, 2026.")
+  end
+
+  it "date the converted ones from their own last close", :aggregate_failures do
+    euro = create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD")
+    seed_asset_values(euro, (Date.new(2025, 12, 15)..Date.new(2026, 12, 22)).to_a) { { close: 1.25 } }
+
+    [nil, Date.new(2026, 12, 23)].each do |cached|
+      apple.update!(current_price_date: cached)
+      open_page("/instruments/AAPL?display_currency=EUR")
+      expect(page.text).to include("Returns in EUR, up to the close of Dec 22, 2026.")
+    end
+  end
+
+  it "speak French" do
+    publish(live_quote("AAPL", price: 90.0))
+    open_page("/fr/instruments/AAPL")
+
+    expect(response.body).to include("Actuellement 25.00% sous le plus haut.")
+  end
+end

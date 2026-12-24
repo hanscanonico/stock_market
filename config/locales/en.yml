@@ -453,6 +453,7 @@ en:
         show_all: "Show all prices"
       delta_meta_session: "on %{date}"
       price_meta: "Daily close, %{date} · may be delayed"
+      converted_returns: "Returns in %{currency}, up to the close of %{date}."
       year_range:
         closes: "52-week closing range: %{low} to %{high}."
         adjusted_closes: "52-week closing range, adjusted for dividends and splits: %{low} to %{high}."

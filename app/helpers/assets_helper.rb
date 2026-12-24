@@ -6,6 +6,7 @@ module AssetsHelper
   end
 
   def returns_label(cell) = cell[:year] || t("periods.#{cell[:label]}")
+  def return_change(cell, points:) = cell[points ? :difference : :value].round(2)
 
   def indicator_search_words(configs)
     configs.map { |config| "#{t("#{config.i18n_namespace}.title")} #{config.abbr}" }.join(" ").downcase

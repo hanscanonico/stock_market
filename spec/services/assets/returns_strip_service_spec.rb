@@ -48,6 +48,25 @@ RSpec.describe Assets::ReturnsStripService do
       end
     end
 
+    context "with a price newer than the last close" do
+      let(:closes) { { "2021-05-20" => 50.0, "2026-05-15" => 80.0, "2026-05-25" => 100.0 } }
+
+      before { seed_asset_values(asset, closes.keys.map(&:to_date)) { |_date, i| { close: closes.values[i] } } }
+
+      def value_of(label, **newer)
+        described_class.call(asset: asset, today: today, **newer).find { |cell| cell[:label] == label }[:value]
+      end
+
+      it "ends the returns there, the one that started before a long gap too", :aggregate_failures do
+        expect([value_of("1W"), value_of("5Y")]).to eq([25.0, 100.0])
+        expect([value_of("1W", newest: [today, 120.0]), value_of("5Y", newest: [today, 120.0])]).to eq([50.0, 140.0])
+      end
+
+      it "leaves aside one that isn't newer" do
+        expect(value_of("1W", newest: [today - 1, 120.0])).to eq(25.0)
+      end
+    end
+
     context "when target_currency differs from source_currency" do
       # EURUSD is USD per EUR, so USD→EUR divides by the rate: a rising EURUSD makes converted closes fall.
       let(:fx_pair) { create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD") }
