@@ -11,7 +11,11 @@
       <div class="date-input-group">
         <%= f.label :compare_with, t("assets.show.date_filter.compare_with"), class: "form-label" %>
         <%= turbo_frame_tag "asset_comparison_select",
-                            data: { asset_category_filter_target: "selectFrame" } do %>
+                            data: {
+                              asset_category_filter_target: "selectFrame",
+                              action: "turbo:before-frame-render->asset-category-filter#rememberChoices " \
+                                      "turbo:frame-load->asset-category-filter#announceLostChoices"
+                            } do %>
           <%= f.select :compare_with,
                        options_from_collection_for_select(@show.comparison_choices, :symbol, :processed_name, @show.compare_with_symbol),
                        { include_blank: t("assets.show.date_filter.none") },

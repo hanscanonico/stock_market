@@ -104,6 +104,24 @@ RSpec.describe "Instrument comparison select", :js do
       expect(page).to have_select("Display in:", options: ["€ EUR", "£ GBP", "$ USD"], selected: "£ GBP")
     end
 
+    it "goes back to the currency the page is shown in once a category leaves the comparison out" do
+      visit instrument_path(symbol: stock.symbol, display_currency: "GBP")
+      open_select
+      find(".ts-dropdown .option", text: "Microsoft Corp.").click
+      expect(page).to have_select("Display in:", selected: "— (native currencies)")
+      click_button "Crypto"
+
+      expect(page).to have_select("Display in:", options: ["€ EUR", "£ GBP", "$ USD"], selected: "£ GBP")
+    end
+
+    it "stays in the chosen currency once a category keeps the comparison", :aggregate_failures do
+      visit instrument_path(symbol: stock.symbol, compare_with: microsoft.symbol, comparison_mode: "1", display_currency: "GBP")
+      click_button "Stocks"
+
+      expect(page).to have_css("#asset_comparison_select[src*='category=stock'][complete]")
+      expect(page).to have_select("Display in:", selected: "£ GBP")
+    end
+
     def clear_an_applied_comparison(**params)
       visit instrument_path(symbol: stock.symbol, compare_with: microsoft.symbol, **params)
       clear_with_the_keyboard
