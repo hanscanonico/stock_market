@@ -27,6 +27,9 @@ many requests could get the server refused.
   controller renders the last quote from the cache, and asks `RefreshLiveQuotesJob` for one when it is over
   10 seconds old. The native HTTP library stays out of the web process (ADR 0010). With nobody looking,
   nothing is fetched, except for price alerts (ADR 0030).
+- **The day's change is measured from the last session's close.** The source's `chartPreviousClose` is two sessions
+  old for about one index in three, the S&P 500 included. Its `fulldayPrice` less `fulldayChange` is exact, as
+  long as both describe the session: for shares they follow the extended hours, and for coins the last 24 hours.
 - **A browser that opens a page has its prices asked for at once**, before the page's scripts run: most visits
   are the first in half an hour, and find no quote. Browsers send `Sec-Fetch-Dest: document` for a page.
   Crawlers don't, and would use up the requests. The page then asks again every second until they are there. If
