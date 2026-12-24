@@ -41,7 +41,7 @@ RSpec.describe "Live markets" do
     strip
 
     expect(RefreshLiveQuotesJob).to have_been_enqueued.with(symbols - ["^GSPC"], day: false).once
-    expect(response.headers).to include("X-Next-Update" => "2", "X-Robots-Tag" => "noindex")
+    expect(response.headers).to include("X-Next-Update" => "1", "X-Robots-Tag" => "noindex")
   end
 
   it "asks for nothing while its prices are fresh", :aggregate_failures do

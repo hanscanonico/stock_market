@@ -19,8 +19,7 @@ module LiveQuotes
 
     def stale_symbols = followed.select(&:stale?).map { |price| price.asset.symbol }
 
-    # While a quote is on its way, rows without one are left out: the page keeps what it shows for the two
-    # seconds it takes.
+    # While a quote is on its way, rows without one are left out: the page keeps what it shows until it comes.
     def known_prices
       awaited, known = followed.partition(&:without_quote?)
       Board.expected?(*awaited.map { |price| price.asset.symbol }) ? known : followed

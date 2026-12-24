@@ -28,7 +28,7 @@ RSpec.describe "Five days of prices" do
 
     ask(period: "week")
     expect(RefreshWeekPricesJob).to have_been_enqueued.with("AAPL").once
-    expect(response.headers["X-Next-Update"]).to eq("2")
+    expect(response.headers["X-Next-Update"]).to eq("1")
     expect(html.at_css(".day-chart.is-expected").text).to be_empty
   end
 

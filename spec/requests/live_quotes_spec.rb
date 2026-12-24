@@ -70,7 +70,7 @@ RSpec.describe "Live quotes" do
 
       expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["AAPL"], day: true).once
       expect(response.parsed_body.at_css(".day-chart.is-expected")).to be_present
-      expect(next_update).to eq(2)
+      expect(next_update).to eq(1)
     end
 
     it "is asked for again after five minutes, and stays meanwhile", :aggregate_failures do
@@ -122,7 +122,7 @@ RSpec.describe "Live quotes" do
 
   it "asks for a missing quote, shows the daily close meanwhile and comes back soon", :aggregate_failures do
     expect(ask).to include("$100.00 Daily close, Dec 22, 2026")
-    expect(next_update).to eq(2)
+    expect(next_update).to eq(1)
     expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["AAPL"], day: true).once
   end
 
@@ -131,7 +131,7 @@ RSpec.describe "Live quotes" do
     travel(11.seconds)
 
     expect(ask).to include("$110.00 Live")
-    expect(next_update).to eq(2)
+    expect(next_update).to eq(1)
     expect(RefreshLiveQuotesJob).to have_been_enqueued.once
   end
 
@@ -160,7 +160,7 @@ RSpec.describe "Live quotes" do
     allow(RefreshLiveQuotesJob).to receive(:perform_later) { publish(live_quote("AAPL")) }
 
     expect(ask).to include("$100.00 Daily close")
-    expect(next_update).to eq(2)
+    expect(next_update).to eq(1)
   end
 
   it "gives a symbol the source doesn't know a minute" do
