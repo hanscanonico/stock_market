@@ -9,6 +9,11 @@ module ArenaHelper
     t("arena.backtests.late_starts", days: late[:days], low: low, high: high)
   end
 
+  # Browsers may end a line after any hyphen: "peut-" then "elle". Only for texts of ours, whose words are short.
+  def whole_words(text)
+    safe_join(text.split(/(\S+-\S+)/).map.with_index { |part, i| i.odd? ? tag.span(part, class: "nowrap") : part })
+  end
+
   def arena_rank(round, cohort_sizes)
     return "—" if round.rank.nil?
 

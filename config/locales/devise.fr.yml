@@ -1,9 +1,9 @@
 fr:
   devise:
     confirmations:
-      confirmed: "Votre adresse email a été confirmée avec succès."
-      send_instructions: "Vous allez recevoir un email avec les instructions pour confirmer votre adresse email dans quelques minutes."
-      send_paranoid_instructions: "Si votre adresse email existe dans notre base de données, vous allez recevoir un email avec les instructions pour confirmer votre adresse email dans quelques minutes."
+      confirmed: "Votre adresse e-mail a été confirmée avec succès."
+      send_instructions: "Vous allez recevoir un e-mail avec les instructions pour confirmer votre adresse e-mail dans quelques minutes."
+      send_paranoid_instructions: "Si votre adresse e-mail existe dans notre base de données, vous allez recevoir un e-mail avec les instructions pour confirmer votre adresse e-mail dans quelques minutes."
     failure:
       already_authenticated: "Vous êtes déjà connecté."
       inactive: "Votre compte n'est pas encore activé."
@@ -13,7 +13,7 @@ fr:
       not_found_in_database: "%{authentication_keys} ou mot de passe invalide."
       timeout: "Votre session a expiré. Veuillez vous reconnecter pour continuer."
       unauthenticated: "Vous devez vous connecter ou vous inscrire pour continuer."
-      unconfirmed: "Vous devez confirmer votre adresse email avant de continuer."
+      unconfirmed: "Vous devez confirmer votre adresse e-mail avant de continuer."
     mailer:
       confirmation_instructions:
         subject: "Confirmez votre adresse e-mail"
@@ -42,12 +42,12 @@ fr:
       email_taken: "Un compte avec cet e-mail se connecte déjà avec un mot de passe. Connectez-vous avec votre mot de passe ; vous pourrez ensuite connecter %{kind} depuis la page de votre compte."
       disconnect_requested: "Nous vous avons envoyé un lien par e-mail pour choisir un mot de passe. %{kind} reste connecté tant que vous ne l’avez pas utilisé."
       uid_taken: "Ce compte %{kind} est déjà connecté à un autre utilisateur."
-      unverified_email: "%{kind} n’a pas vérifié cette adresse email, nous ne pouvons donc pas vous connecter avec."
-      invalid: "Impossible de créer un compte à partir de votre profil %{kind}. Inscrivez-vous plutôt avec votre email."
+      unverified_email: "%{kind} n’a pas vérifié cette adresse e-mail, nous ne pouvons donc pas vous connecter avec."
+      invalid: "Impossible de créer un compte à partir de votre profil %{kind}. Inscrivez-vous plutôt avec votre e-mail."
     passwords:
-      no_token: "Vous ne pouvez pas accéder à cette page sans venir d'un email de réinitialisation de mot de passe. Si vous venez d'un email de réinitialisation, veuillez utiliser l'URL complète fournie."
-      send_instructions: "Vous allez recevoir un email avec les instructions pour réinitialiser votre mot de passe dans quelques minutes."
-      send_paranoid_instructions: "Si votre adresse email existe dans notre base de données, vous allez recevoir un lien de récupération de mot de passe dans quelques minutes."
+      no_token: "Vous ne pouvez pas accéder à cette page sans venir d'un e-mail de réinitialisation de mot de passe. Si vous venez d'un e-mail de réinitialisation, veuillez utiliser l'URL complète fournie."
+      send_instructions: "Vous allez recevoir un e-mail avec les instructions pour réinitialiser votre mot de passe dans quelques minutes."
+      send_paranoid_instructions: "Si votre adresse e-mail existe dans notre base de données, vous allez recevoir un lien de récupération de mot de passe dans quelques minutes."
       updated: "Votre mot de passe a été modifié avec succès. Vous êtes maintenant connecté."
       updated_not_active: "Votre mot de passe a été modifié avec succès."
     registrations:
@@ -55,8 +55,8 @@ fr:
       signed_up: "Bienvenue ! Votre inscription a été effectuée avec succès."
       signed_up_but_inactive: "Votre inscription a été effectuée avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé."
       signed_up_but_locked: "Votre inscription a été effectuée avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé."
-      signed_up_but_unconfirmed: "Un message contenant un lien de confirmation a été envoyé à votre adresse email. Veuillez suivre ce lien pour activer votre compte. Si vous ne le voyez pas, vérifiez votre dossier spam."
-      update_needs_confirmation: "Votre compte a été mis à jour avec succès, mais nous devons vérifier votre nouvelle adresse email. Veuillez consulter votre email et suivre le lien de confirmation."
+      signed_up_but_unconfirmed: "Un message contenant un lien de confirmation a été envoyé à votre adresse e-mail. Veuillez suivre ce lien pour activer votre compte. Si vous ne le voyez pas, vérifiez votre dossier spam."
+      update_needs_confirmation: "Votre compte a été mis à jour avec succès, mais nous devons vérifier votre nouvelle adresse e-mail. Veuillez consulter votre e-mail et suivre le lien de confirmation."
       updated: "Votre compte a été mis à jour avec succès."
       updated_but_not_signed_in: "Votre compte a été mis à jour avec succès, mais comme votre mot de passe a été modifié, vous devez vous reconnecter."
     sessions:
@@ -64,8 +64,8 @@ fr:
       signed_out: "Déconnecté avec succès."
       already_signed_out: "Déconnecté avec succès."
     unlocks:
-      send_instructions: "Vous allez recevoir un email avec les instructions pour déverrouiller votre compte dans quelques minutes."
-      send_paranoid_instructions: "Si votre compte existe, vous allez recevoir un email avec les instructions pour le déverrouiller dans quelques minutes."
+      send_instructions: "Vous allez recevoir un e-mail avec les instructions pour déverrouiller votre compte dans quelques minutes."
+      send_paranoid_instructions: "Si votre compte existe, vous allez recevoir un e-mail avec les instructions pour le déverrouiller dans quelques minutes."
       unlocked: "Votre compte a été déverrouillé avec succès. Veuillez vous connecter pour continuer."
   errors:
     messages:

@@ -37,10 +37,10 @@ fr:
       title: "Palmarès des actions américaines : hausses et baisses"
       description: "Les plus fortes hausses et baisses des actions américaines à la dernière clôture, et les nouveaux plus hauts et plus bas sur 52 semaines."
     saved_screeners:
-      description: "Gérez vos screens sauvegardés et vos emails quotidiens de nouveaux résultats."
+      description: "Gérez vos screeners enregistrés et vos e-mails quotidiens de nouveaux résultats."
     pricing:
       title: "Tarifs : plans Gratuit et Pro"
-      description: "Commencez gratuitement, ou passez à Pro pour 9 $ par mois : plus d'agents Alpha Arena, un email à chacune de leurs transactions, plus de backtests, alertes et scans illimités."
+      description: "Commencez gratuitement, ou passez à Pro pour 9 $ par mois : plus d'agents Alpha Arena, un e-mail à chacune de leurs transactions, plus de backtests, alertes et scans illimités."
     share_cards:
       site: "Les marchés, après chaque clôture : graphiques, screener, backtests et alertes e-mail"
       arena: "Une stratégie peut-elle battre le S&P 500 ? Modèles d'IA et règles de trading, notés chaque jour en argent fictif"
@@ -152,7 +152,7 @@ fr:
     portal_failed: "Impossible d'ouvrir le portail de facturation. Veuillez réessayer dans un instant."
     new:
       title: "Choisissez votre plan"
-      subtitle: "Commencez gratuitement. Passez à Pro pour plus d'agents, d'alertes et d'emails."
+      subtitle: "Commencez gratuitement. Passez à Pro pour plus d'agents, d'alertes et de backtests."
       current_plan: "Plan actuel"
       subscribe: "S'abonner à Pro →"
       create_account: "Créer un compte gratuit"
@@ -175,15 +175,15 @@ fr:
             one: "%{count} scan gratuit du Screener par jour"
             other: "%{count} scans gratuits du Screener par jour"
           saved_screeners:
-            one: "%{count} screen sauvegardé"
-            other: "%{count} screens sauvegardés"
+            one: "%{count} screener enregistré"
+            other: "%{count} screeners enregistrés"
           arena:
             one: "%{count} agent Alpha Arena privé qui suit vos règles avec de l'argent fictif"
             other: "%{count} agents Alpha Arena privés qui suivent vos règles avec de l'argent fictif"
           arena_follows:
-            one: "Un email à chaque achat ou vente d'une stratégie testée, pour %{count} stratégie"
-            other: "Un email à chaque achat ou vente d'une stratégie testée, pour %{count} stratégies"
-          claude_emails: "Un email quand Claude achète ou vend dans l'Alpha Arena"
+            one: "Un e-mail à chaque achat ou vente d'une stratégie testée, pour %{count} stratégie"
+            other: "Un e-mail à chaque achat ou vente d'une stratégie testée, pour %{count} stratégies"
+          claude_emails: "Un e-mail quand Claude achète ou vend dans l'Alpha Arena"
           backtests:
             one: "%{count} backtest de stratégie par jour"
             other: "%{count} backtests de stratégies par jour"
@@ -193,10 +193,10 @@ fr:
         features:
           alerts: "Alertes d'indicateurs illimitées"
           screener: "Scans du Screener illimités"
-          saved_screeners: "%{count} screens sauvegardés avec email quotidien des nouveaux résultats"
+          saved_screeners: "%{count} screeners enregistrés, avec un e-mail quotidien des nouveaux résultats"
           arena: "%{count} agents Alpha Arena, privés ou au classement public"
-          arena_emails: "Un email à chaque transaction de vos agents"
-          arena_follows: "Un email à chaque achat ou vente d'une stratégie testée, pour autant de stratégies que vous voulez"
+          arena_emails: "Un e-mail à chaque transaction de vos agents"
+          arena_follows: "Un e-mail à chaque achat ou vente d'une stratégie testée, pour autant de stratégies que vous voulez"
           arena_check: "Vos backtests relancés avec d'autres nombres, pour voir si le résultat tient"
           backtests: "%{count} backtests de stratégies par jour"
     success:
@@ -649,7 +649,7 @@ fr:
         title: "Panneau admin - Utilisateurs"
         heading: "Panneau admin"
         table:
-          email: "Email"
+          email: "E-mail"
           plan: "Plan"
           role: "Rôle"
           confirmed: "Confirmé"
@@ -855,22 +855,22 @@ fr:
     upgrade_link: "Passer à Pro"
     signup_link: "Créer un compte gratuit"
     arena_agent_limit:
-      one: "Votre plan gratuit fait tourner %{count} agent. Pro en fait tourner %{pro} et vous envoie leurs transactions par email."
-      other: "Votre plan gratuit fait tourner %{count} agents. Pro en fait tourner %{pro} et vous envoie leurs transactions par email."
+      one: "Votre plan gratuit fait tourner %{count} agent. Pro en fait tourner %{pro} et vous envoie leurs transactions par e-mail."
+      other: "Votre plan gratuit fait tourner %{count} agents. Pro en fait tourner %{pro} et vous envoie leurs transactions par e-mail."
     arena_follow_signup: "Créez un compte gratuit pour recevoir ces e-mails. Vous reviendrez à cette stratégie pour les activer."
     arena_backtest_signup: "Créez un compte gratuit pour lancer votre backtest. Votre stratégie vous attendra."
     subscription_signup: "Créez d'abord un compte gratuit. Vous pourrez vous abonner à Pro dès votre connexion."
     arena_backtest_signup_only: "Créez un compte gratuit pour lancer votre backtest."
     arena_public_agent: "Mettre votre agent au classement public est une fonctionnalité Pro."
     arena_backtest_limit: "Vous avez utilisé vos backtests gratuits des dernières 24 heures. Pro vous en donne %{count} par jour."
-    arena_trade_emails: "L'email envoyé à chaque transaction d'un agent est une fonctionnalité Pro."
+    arena_trade_emails: "L'e-mail envoyé à chaque transaction d'un agent est une fonctionnalité Pro."
     arena_settings_check: "La vérification des nombres de vos règles est une fonctionnalité Pro."
     alerts_signup: "Créez un compte gratuit pour configurer des alertes sur indicateurs."
     alert_waiting: "Créez un compte gratuit pour enregistrer cette alerte. Elle vous attendra."
     screener_signup: "Créez un compte gratuit pour utiliser le Screener d'actifs."
     screener_limit: "Vous avez utilisé vos %{limit} scans gratuits pour aujourd'hui."
-    saved_screener_limit: "Vous avez sauvegardé votre screen gratuit."
-    saved_screener_notify: "L'email quotidien des nouveaux résultats est une fonctionnalité Pro."
+    saved_screener_limit: "Vous avez enregistré votre screener gratuit."
+    saved_screener_notify: "L'e-mail quotidien des nouveaux résultats est une fonctionnalité Pro."
 
   indicator_groups:
     trend: "Tendance"
@@ -936,7 +936,7 @@ fr:
         password_hint: "(%{length} caractères minimum)"
         password_placeholder: "Créer un mot de passe"
         password_confirmation_placeholder: "Confirmer votre mot de passe"
-        spam_notice: "Vérifiez votre dossier spam si vous ne recevez pas l'email de confirmation dans les prochaines minutes."
+        spam_notice: "Vérifiez votre dossier spam si vous ne recevez pas l'e-mail de confirmation dans les prochaines minutes."
       edit:
         title: "Paramètres du compte"
         subtitle: "Gérez les détails de votre compte"
@@ -960,7 +960,7 @@ fr:
     passwords:
       new:
         title: "Réinitialiser le mot de passe"
-        subtitle: "Entrez votre email pour recevoir les instructions"
+        subtitle: "Entrez votre e-mail pour recevoir les instructions"
         submit: "Envoyer les instructions"
         back: "← Retour à la connexion"
       edit:
@@ -974,13 +974,13 @@ fr:
     confirmations:
       new:
         title: "Renvoyer la confirmation"
-        subtitle: "Entrez votre email pour recevoir les instructions de confirmation"
+        subtitle: "Entrez votre e-mail pour recevoir les instructions de confirmation"
         submit: "Renvoyer les instructions de confirmation"
         back: "← Retour à la connexion"
     unlocks:
       new:
         title: "Renvoyer les instructions de déverrouillage"
-        subtitle: "Entrez votre email pour recevoir les instructions de déverrouillage"
+        subtitle: "Entrez votre e-mail pour recevoir les instructions de déverrouillage"
         submit: "Renvoyer les instructions de déverrouillage"
         back: "← Retour à la connexion"
     shared:
@@ -1183,7 +1183,7 @@ fr:
         assets: "%{count} actifs"
         intro: "Voici ce que vos agents de l'Alpha Arena ont fait à la dernière clôture."
         hypothetical: "Vos agents utilisent de l'argent fictif et suivent les règles que vous leur avez données. Ceci n'est pas un conseil en investissement."
-        manage_link: "Gérer vos agents et ces emails"
+        manage_link: "Gérer vos agents et ces e-mails"
     cta:
       heading: "Votre stratégie bat-elle le S&P 500 ?"
       body: "Écrivez vos règles ou partez d'un exemple, et voyez ce que 100 000\_$ seraient devenus en dix ans. Faites-la ensuite tourner au jour le jour avec de l'argent fictif avant de risquer le vôtre."
@@ -1201,12 +1201,12 @@ fr:
         delete_confirm: "Supprimer cet agent ? Cette action est irréversible."
         not_started: "Démarre au prochain tour quotidien"
         used: "Agents actifs : %{used} sur %{limit}"
-        emails: "Emails de transactions"
+        emails: "E-mails de transactions"
         emails_turn_on: "Activer"
         emails_turn_off: "Désactiver"
         emails_pro: "Pro"
-        emails_turn_on_label: "Activer les emails de transactions de %{agent}"
-        emails_turn_off_label: "Désactiver les emails de transactions de %{agent}"
+        emails_turn_on_label: "Activer les e-mails de transactions de %{agent}"
+        emails_turn_off_label: "Désactiver les e-mails de transactions de %{agent}"
       new:
         title: "Nouvel agent"
         back: "← Retour à mes agents"
@@ -1231,8 +1231,8 @@ fr:
         created_private: "Votre agent est actif et commencera à trader dans un instant."
         created_public: "Votre agent rejoindra le classement au prochain tour quotidien."
         deleted: "Agent supprimé."
-        emails_on: "Vous recevrez un email à chaque transaction de cet agent."
-        emails_off: "Plus d'emails pour cet agent."
+        emails_on: "Vous recevrez un e-mail à chaque transaction de cet agent."
+        emails_off: "Plus d'e-mails pour cet agent."
         limit: "Vous faites déjà tourner %{count} agents, le maximum du plan Pro. Supprimez-en un pour faire de la place."
     backtests:
       back: "← Mes backtests"
@@ -1383,34 +1383,34 @@ fr:
 
   saved_screeners:
     index:
-      title: "Screens sauvegardés"
-      new_screen: "Nouveau screen"
-      empty: "Vous n'avez encore sauvegardé aucun screen. Configurez-en un dans le Screener puis sauvegardez-le."
+      title: "Screeners enregistrés"
+      new_screen: "Nouveau screener"
+      empty: "Vous n'avez encore enregistré aucun screener. Réglez-en un sur la page Screener, puis enregistrez-le."
     form:
-      name_placeholder: "Nommez ce screen"
-      save: "Sauvegarder ce screen"
+      name_placeholder: "Nommez ce screener"
+      save: "Enregistrer ce screener"
       rename: "Renommer"
-      saved_hint: "Ce screen est sauvegardé et relancé chaque nuit. Renommez-le ou supprimez-le ici."
-      free_hint: "Les screens sauvegardés sont relancés chaque nuit. Passez à Pro pour recevoir les nouveaux résultats par email."
-      quota_reached: "Vous avez atteint la limite de %{limit} screens sauvegardés. Supprimez-en un pour en sauvegarder un autre."
-    daily_email_badge: "Email quotidien"
-    notify_pro_gate: "Recevoir les nouveaux résultats par email — Pro"
+      saved_hint: "Ce screener est enregistré et relancé chaque nuit. Renommez-le ou supprimez-le ici."
+      free_hint: "Les screeners enregistrés sont relancés chaque nuit. Passez à Pro pour recevoir les nouveaux résultats par e-mail."
+      quota_reached: "Vous avez atteint la limite de %{limit} screeners enregistrés. Supprimez-en un pour en enregistrer un autre."
+    daily_email_badge: "E-mail quotidien"
+    notify_pro_gate: "Recevoir les nouveaux résultats par e-mail — Pro"
     last_run: "dernier scan il y a %{time} · %{count} résultats"
     status:
       active: "Actif"
       paused: "En pause"
     actions:
-      enable_email: "Activer l'email quotidien"
-      disable_email: "Désactiver l'email quotidien"
+      enable_email: "Activer l'e-mail quotidien"
+      disable_email: "Désactiver l'e-mail quotidien"
       pause: "Mettre en pause"
       resume: "Réactiver"
       run_now: "Lancer maintenant"
       delete: "Supprimer"
-      confirm_delete: "Supprimer ce screen sauvegardé ?"
+      confirm_delete: "Supprimer ce screener enregistré ?"
     flash:
-      created: "Screen sauvegardé. Il sera relancé chaque nuit."
-      renamed: "Screen sauvegardé renommé."
-      deleted: "Screen sauvegardé supprimé."
+      created: "Screener enregistré. Il sera relancé chaque nuit."
+      renamed: "Screener renommé."
+      deleted: "Screener supprimé."
 
   alerts:
     index:
@@ -1516,14 +1516,14 @@ fr:
   saved_screener_mailer:
     new_matches:
       subject:
-        one: "1 nouveau résultat sur vos screens sauvegardés"
-        other: "%{count} nouveaux résultats sur vos screens sauvegardés"
-      intro: "Le scan de cette nuit a trouvé de nouveaux résultats sur vos screens sauvegardés\_:"
+        one: "1 nouveau résultat sur vos screeners enregistrés"
+        other: "%{count} nouveaux résultats sur vos screeners enregistrés"
+      intro: "Le scan de cette nuit a trouvé de nouveaux résultats sur vos screeners enregistrés\_:"
       section_title:
         one: "%{count} nouveau résultat sur «\_%{name}\_»"
         other: "%{count} nouveaux résultats sur «\_%{name}\_»"
       col_asset: "Actif"
-      manage_link: "Gérer les screens sauvegardés"
+      manage_link: "Gérer les screeners enregistrés"
 
   cookie_consent:
     message: "Nous utilisons des cookies analytiques (Google Analytics et PostHog, avec enregistrement de session, textes et saisies masqués) pour améliorer le site. En acceptant, vos données d'usage sont partagées avec ces services."
@@ -1540,6 +1540,7 @@ fr:
         horizon: "Durée des manches"
       user:
         current_password: "Mot de passe actuel"
+        email: "E-mail"
         password: "Mot de passe"
         password_confirmation: "Confirmation du mot de passe"
         remember_me: "Rester connecté"
@@ -1579,10 +1580,10 @@ fr:
         user:
           attributes:
             email:
-              blank: "L'email ne peut pas être vide"
-              taken: "Cet email est déjà utilisé"
-              invalid: "L'adresse email est invalide"
-              not_found: "Aucun compte associé à cet email"
+              blank: "L'e-mail ne peut pas être vide"
+              taken: "Cet e-mail est déjà utilisé"
+              invalid: "L'adresse e-mail est invalide"
+              not_found: "Aucun compte associé à cet e-mail"
             password:
               blank: "Le mot de passe ne peut pas être vide"
               too_short: "Le mot de passe est trop court (minimum %{count} caractères)"
@@ -1634,7 +1635,7 @@ fr:
             base:
               ambiguous_right_branch: "Seuil et indicateur de comparaison ne peuvent pas être remplis tous les deux"
               missing_right_branch: "Seuil ou indicateur de comparaison doit être rempli"
-              saved_screener_quota_exceeded: "votre plan autorise au maximum %{limit} screen(s) sauvegardé(s). Passez à Pro pour en sauvegarder davantage."
+              saved_screener_quota_exceeded: "votre plan autorise au maximum %{limit} screener(s) enregistré(s). Passez à Pro pour en enregistrer davantage."
         arena/agent:
           attributes:
             base:

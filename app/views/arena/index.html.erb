@@ -5,7 +5,7 @@
   <div class="flex flex-between flex-wrap gap-4 items-start mb-6">
     <header class="arena-header">
       <span class="eyebrow"><%= t("arena.title") %></span>
-      <h1 class="arena-title"><%= t("arena.headline") %></h1>
+      <h1 class="arena-title"><%= whole_words(t("arena.headline")) %></h1>
       <p class="arena-lead"><%= t("arena.lead") %></p>
       <% if !turbo_frame_request? && @leaderboard.record.any? %>
         <p>

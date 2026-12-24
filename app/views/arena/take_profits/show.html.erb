@@ -7,7 +7,7 @@
 <div class="container mt-6">
   <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
   <header class="arena-header mb-6">
-    <h1 class="arena-title"><%= headline %></h1>
+    <h1 class="arena-title"><%= whole_words(headline) %></h1>
     <p class="arena-lead"><%= arena_take_profit_answer(@page) %></p>
     <p class="text-muted">
       <%= t("arena.take_profit.scope", strategies: @page.templates.size, assets: @page.symbols.size,

@@ -6,7 +6,7 @@
 <div class="container mt-6">
   <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
   <header class="arena-header mb-6">
-    <h1 class="arena-title"><%= t("arena.examples.title", name: @page.name) %></h1>
+    <h1 class="arena-title"><%= whole_words(t("arena.examples.title", name: @page.name)) %></h1>
     <p class="arena-lead"><%= @page.lead %></p>
     <p class="text-muted">
       <%= t("arena.backtests.show.window", from: arena_date(result.starts_on), to: arena_date(result.ends_on)) %>

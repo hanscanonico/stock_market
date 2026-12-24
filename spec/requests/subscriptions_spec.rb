@@ -14,11 +14,12 @@ RSpec.describe "Subscriptions" do
       before { sign_out :user }
 
       it "shows both plans and the price, in either language, open to search engines" do
-        { "/pricing" => "Create a free account", "/fr/pricing" => "Créer un compte gratuit" }.each do |path, call|
+        { "/pricing" => ["$0/month", "$9/month", "Create a free account"],
+          "/fr/pricing" => ["0 $/mois", "9 $/mois", "Créer un compte gratuit"] }.each do |path, texts|
           get path
 
           expect(response).to have_http_status(:ok)
-          expect(response.body).to include("$9", call)
+          expect(response.parsed_body.text.tr("\u00a0", " ")).to include(*texts)
           expect(response.body).not_to include('content="noindex')
           expect(response.parsed_body.at_css("link[rel=canonical]")["href"]).to end_with(path)
         end
