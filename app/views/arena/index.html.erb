@@ -26,7 +26,7 @@
     </div>
   </div>
 
-  <%= turbo_frame_tag "arena_leaderboard" do %>
+  <%= turbo_frame_tag "arena_leaderboard", data: { turbo_action: "advance" } do %>
     <%= render "leaderboard", leaderboard: @leaderboard %>
   <% end %>
 
