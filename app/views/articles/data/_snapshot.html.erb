@@ -1,4 +1,4 @@
-<figure class="article-data">
+<%= tag.figure class: "article-data", **live_snapshot_attributes(list) do %>
   <div class="article-table-wrap">
     <table class="article-table">
       <thead>
@@ -11,9 +11,11 @@
       </thead>
       <tbody>
         <% result.rows.each do |row| %>
+          <% live = latest.fetch(row.series.symbol) %>
+          <% unit = article_unit(live.asset) %>
           <tr>
-            <th scope="row"><%= link_to_instrument row.series.symbol, row.series.name %></th>
-            <td><span class="article-figure"><%= article_level(row.close, row.series, unit) %></span><% if row.date != result.as_of %> <span class="article-figure-sub"><%= article_compact_date(row.date) %></span><% end %></td>
+            <th scope="row" class="article-name-wraps"><%= link_to_instrument row.series.symbol, row.series.name %></th>
+            <td id="<%= dom_id(live.asset, :live_snapshot) %>"><%= render "articles/data/snapshot_latest", live: live %></td>
             <td><%= article_level(row.year_ago, row.series, unit) %></td>
             <td><%= article_level(row.low, row.series, unit) %> – <%= article_level(row.high, row.series, unit) %></td>
           </tr>
@@ -22,6 +24,6 @@
     </table>
   </div>
   <figcaption class="article-data-caption">
-    <%= t("articles.data.snapshot.caption_html", date: article_date(result.as_of)) %>
+    <%= t("articles.data.snapshot.#{LiveQuotes::Board.enabled? ? 'live_caption_html' : 'caption_html'}", date: article_date(result.as_of)) %>
   </figcaption>
-</figure>
+<% end %>

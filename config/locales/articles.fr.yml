@@ -200,10 +200,11 @@ fr:
         caption_html: "Baisses de %{threshold} % ou plus de %{name} depuis un plus haut historique, sur cours de clôture quotidiens jusqu'au %{date}. La reprise correspond à la première clôture revenue au sommet précédent. Les périodes avec des trous dans notre historique sont ignorées."
       snapshot:
         instrument: "Instrument"
-        latest: "Dernière clôture"
+        latest: "Dernier niveau"
         year_ago: "Un an plus tôt"
         range: "Plage sur 52 semaines"
         caption_html: "Clôtures quotidiennes au %{date}."
+        live_caption_html: "Les derniers niveaux suivent les marchés pendant leur ouverture. Les autres chiffres sont des clôtures quotidiennes au %{date}."
       average_crosses:
         table: "%{name} : golden cross et death cross"
         cross: "Croisement"

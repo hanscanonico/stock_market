@@ -1,0 +1,3 @@
+<% @list.known_prices.each do |live| %>
+  <%= turbo_stream.update dom_id(live.asset, :live_snapshot), method: :morph, partial: "articles/data/snapshot_latest", locals: { live: live } %>
+<% end %>

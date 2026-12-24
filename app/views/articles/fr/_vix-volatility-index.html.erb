@@ -37,9 +37,9 @@
 
 <h2>Le VIX aujourd'hui</h2>
 
-<p>Le tableau ci-dessous montre la dernière clôture du VIX et celle du S&amp;P 500, avec leur niveau un an plus tôt et leur fourchette sur 52 semaines.</p>
+<p>Le tableau ci-dessous montre le dernier niveau du VIX et celui du S&amp;P 500, avec leur niveau un an plus tôt et leur fourchette sur 52 semaines.</p>
 
-<%= article_snapshot "^VIX", "^GSPC", unit: :points %>
+<%= article_snapshot "^VIX", "^GSPC" %>
 
 <p>La fourchette sur 52 semaines en dit souvent plus que le dernier chiffre. Un VIX resté toute l'année entre 13 et 20 ne décrit pas le même marché qu'un VIX passé par 50 quelques mois plus tôt, même si les deux clôturent aujourd'hui à 18. Vous pouvez afficher le <%= link_to_instrument "^GSPC", "S&P 500" %> sur le même graphique pour voir leurs mouvements en miroir.</p>
 

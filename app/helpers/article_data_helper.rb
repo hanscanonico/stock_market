@@ -100,9 +100,19 @@ module ArticleDataHelper
 
   def article_trend_rule_splits = article_data_block("trend_rule_splits", trend_rules)
 
-  # +unit+ is :price for quotes in the asset's currency, :pair for currencies, :percent for yields, :points for indexes.
-  def article_snapshot(*symbols, unit: :price)
-    article_data_block("snapshot", Articles::SnapshotService.call(symbols: symbols), unit: unit)
+  # The latest figures follow the session.
+  def article_snapshot(*symbols)
+    list = LiveQuotes::PriceList.new(Asset.where(symbol: symbols), extended_hours: false)
+    article_data_block("snapshot", Articles::SnapshotService.call(symbols: symbols),
+                       list: list, latest: list.prices.index_by { |live| live.asset.symbol })
+  end
+
+  def live_snapshot_attributes(list)
+    live_quotes_attributes("live_snapshot", live_snapshot_path(symbols: list.symbols.join(",")))
+  end
+
+  def article_unit(asset)
+    { "index" => :points, "interest_rate" => :percent, "foreign_exchange" => :pair }.fetch(asset.category, :price)
   end
 
   def article_average_crosses(symbol, since:)

@@ -47,6 +47,12 @@ class LiveQuotesController < ApplicationController
     answer_with(@now)
   end
 
+  # The table of a guide, in the guide's own number format.
+  def snapshot
+    @list = asked_list(extended_hours: false)
+    answer_with(@list)
+  end
+
   def current_markets
     @page = CurrentMarkets::IndexPage.build
     answer_with(@page.list)

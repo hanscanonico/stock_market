@@ -1,0 +1,2 @@
+<span class="article-figure"><%= article_level(live.price, live.asset, article_unit(live.asset)) %></span>
+<span class="asset-table-price-date article-figure-state<%= " live-quote-status is-#{live.status}" if live.moving? %>"><%= market_status(live) %></span>

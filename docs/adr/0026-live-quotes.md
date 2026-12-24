@@ -91,6 +91,8 @@ many requests could get the server refused.
   futures' price as the index closed: the source's own starts from the last settlement, and still counts the session
   just after it. The source moves to the next contract around the Monday before each quarter's third Friday, a jump
   of about 1% that isn't a move, so `LiveQuotes::IndexFutures` leaves them out from the Thursday before to that day.
+- **The guides' tables of latest figures follow the session** and nothing outside it, because the figures beside them are
+  daily closes. They have their own address: guides write numbers in each language's way, lists don't.
 - **A page left open doesn't keep its member signed in.** Its requests don't count as activity, and once the session
   has ended they get no redirect: Devise would send the member to their address after signing in again.
 - **A switch**, the Flipper feature `live_quotes`, takes it off every page without a deploy (ADR 0011).
