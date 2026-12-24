@@ -139,15 +139,43 @@ RSpec.describe UserChartPreferencesController do
       end
 
       it "persists all authorized periods" do
-        patch :update_params, params: { symbol: stock.symbol, kind: "sma", periods: [20, 50] }
+        patch :update_params, params: { symbol: stock.symbol, kind: "sma", sma_periods: [20, 50] }
         sma_entry = user.chart_preferences.find_by(asset_id: stock.id)
                         .enabled_indicators.find { |e| e["kind"] == "sma" }
         expect(sma_entry["params"]["periods"]).to contain_exactly(20, 50)
       end
 
-      it "returns ok" do
-        patch :update_params, params: { symbol: stock.symbol, kind: "sma", periods: [50] }
-        expect(response).to have_http_status(:ok)
+      it "leaves out a period we don't offer" do
+        patch :update_params, params: { symbol: stock.symbol, kind: "sma", sma_periods: %w[7 50 all] }
+
+        expect(user.chart_preferences.sole.enabled_indicators.sole["params"]).to eq("periods" => [50])
+      end
+
+      it "leads to the frame drawn with them, in the page's window" do
+        patch :update_params, params: { symbol: stock.symbol, kind: "sma", sma_periods: [50], start_date: "2026-01-02" }
+
+        expect(response).to redirect_to(
+          indicator_instrument_path(stock.symbol, kind: "sma", start_date: "2026-01-02", sma_periods: [50])
+        )
+      end
+    end
+
+    context "with a token older than the session, once error reporting has read the member" do
+      before { allow(Sentry).to receive_messages(initialized?: true, set_user: nil) }
+
+      around do |example|
+        ActionController::Base.allow_forgery_protection = true
+        example.run
+      ensure
+        ActionController::Base.allow_forgery_protection = false
+      end
+
+      it "leaves the member remembered in every browser" do
+        user.remember_me!
+        sign_in user
+        patch :update_params, params: { symbol: stock.symbol, kind: "sma", sma_periods: [20], authenticity_token: "old" }
+
+        expect(user.reload.remember_created_at).to be_present
       end
     end
 
@@ -162,7 +190,7 @@ RSpec.describe UserChartPreferencesController do
       end
 
       it "persists all authorized periods" do
-        patch :update_params, params: { symbol: stock.symbol, kind: "sma", periods: [20, 50] }
+        patch :update_params, params: { symbol: stock.symbol, kind: "sma", sma_periods: [20, 50] }
         sma_entry = pro_user.chart_preferences.find_by(asset_id: stock.id)
                             .enabled_indicators.find { |e| e["kind"] == "sma" }
         expect(sma_entry["params"]["periods"]).to contain_exactly(20, 50)

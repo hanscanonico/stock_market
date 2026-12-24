@@ -41,6 +41,8 @@ class AssetsController < ApplicationController
   end
 
   def show
+    # A copy kept by the browser would bring back the settings a member has since changed.
+    no_store if user_signed_in?
     @show = Assets::ShowPage.build(window: chart_window)
     @active_indicator_entries = build_active_indicator_entries(@show.asset)
     @pane_configs = build_pane_configs(@active_indicator_entries)
