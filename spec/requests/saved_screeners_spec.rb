@@ -126,7 +126,7 @@ RSpec.describe "SavedScreeners" do
       get saved_screeners_path
       get response.parsed_body.at_xpath("//a[text()='Run now']")["href"]
 
-      expect(response.parsed_body.css(".asset-table-symbol").map { |cell| cell.text.strip }).to eq(["FASTER"])
+      expect(response.parsed_body.css(".asset-table-symbol .row-link").map(&:text)).to eq(["FASTER"])
     end
 
     it "is saved with both lines" do
