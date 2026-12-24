@@ -46,6 +46,7 @@ module LiveQuotesHelper
                                                change: signed_change(live.change, points: asset.rate?),
                                                name: asset.traded_by_ticker? ? asset.symbol : asset.processed_name)
     tag.span(hidden: true, data: { controller: "tab-price", tab_price_text_value: text, live_quotes_target: "tabPrice",
+                                   tab_price_refreshed_at_value: Time.current.to_f,
                                    action: "visibilitychange@document->tab-price#swap" })
   end
 
