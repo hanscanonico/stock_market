@@ -4,10 +4,10 @@ en:
   stock_alerts:
     seo:
       title: "Stock Alerts by Email: RSI, MACD, Bollinger Bands"
-      description: "Get an email when a stock reaches your price, or when its RSI crosses 30 or 70. Prices checked every five minutes, %{count} indicators after each close. One alert is free."
+      description: "Email alerts on a stock's price or its RSI, checked every five minutes during the session, and on %{count} indicators after each close. One alert is free."
     llms_txt:
       title: "Stock alerts by email"
-      description: "Email alerts on a price to reach, checked every five minutes, and on technical indicators such as RSI, MACD and Bollinger Bands, checked after each daily close, with the US stocks that met four classic alerts at the last close."
+      description: "Email alerts on a price to reach, checked every five minutes, and on technical indicators such as RSI, MACD and Bollinger Bands, checked after each daily close and, for some, during the session, with the US stocks that met four classic alerts at the last close."
     title: "Stock alerts by email"
     intro: "Pick a stock and a price, such as $200, or a condition on a technical indicator, such as the RSI falling below 30. We email you when it is met, so you don't have to open the chart."
     create_price: "Set a price alert"
