@@ -49,14 +49,16 @@ module LiveQuotes
       def pause(duration) = Rails.cache.write("live_quotes/paused", true, expires_in: duration)
 
       # The imports, and the Arena's trades after them, need the same source more than the pages do.
-      def paused?
-        Rails.cache.exist?("live_quotes/paused") ||
-          AssetSyncRun.status_running.exists?(created_at: IMPORT_WINDOW.ago..)
-      end
+      def paused? = Rails.cache.exist?("live_quotes/paused") || importing?
+
+      def importing? = AssetSyncRun.status_running.exists?(created_at: IMPORT_WINDOW.ago..)
 
       def request_allowed?(list: false)
         (!list || within?(LIST_REQUESTS_PER_MINUTE, "list_requests")) && within?(REQUESTS_PER_MINUTE, "requests")
       end
+
+      # Room for +requests+ more this minute, without taking it.
+      def full?(requests: 2) = Rails.cache.read(counter_key("requests")).to_i + requests > REQUESTS_PER_MINUTE
 
       private
 
@@ -77,9 +79,10 @@ module LiveQuotes
       end
 
       def within?(most, counter)
-        minute = Time.current.to_i / 60
-        Rails.cache.increment("live_quotes/#{counter}/#{minute}", 1, expires_in: 2.minutes).to_i.between?(1, most)
+        Rails.cache.increment(counter_key(counter), 1, expires_in: 2.minutes).to_i.between?(1, most)
       end
+
+      def counter_key(counter) = "live_quotes/#{counter}/#{Time.current.to_i / 60}"
 
       def key(symbol) = "live_quotes/v4/#{symbol}"
       def asked_key(symbol) = "live_quotes/asked/#{symbol}"

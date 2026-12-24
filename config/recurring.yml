@@ -76,6 +76,9 @@ production:
   arena_upcoming_trade_emails:
     class: Arena::UpcomingTradeEmailsJob
     schedule: "33,48 * * * *"
+  live_quotes_check:
+    class: LiveQuotesCheckJob
+    schedule: "13,28,43,58 * * * *"
   evaluate_saved_screeners:
     class: EvaluateSavedScreenersJob
     schedule: "55 10 * * *"
