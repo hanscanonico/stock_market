@@ -126,7 +126,7 @@ RSpec.describe "Comparisons" do
     it "are asked for again by the page, in the reader's language" do
       get "/fr/compare/nvda-vs-amd"
 
-      expect(html.at_css("#live_list")["data-live-quotes-url-value"]).to eq("/fr/live-prices?symbols=NVDA%2CAMD")
+      expect(html.at_css("#live_list")["data-live-quotes-url-value"]).to eq("/fr/live-prices?compared=true&symbols=NVDA%2CAMD")
     end
 
     it "are the last closes with the feature switched off", :aggregate_failures do
@@ -135,6 +135,47 @@ RSpec.describe "Comparisons" do
 
       expect(rows(0).first).to include("$200.00 Close Dec 21, 2026")
       expect(html.at_css("#live_list")).to be_nil
+      expect(html.at_css("#pair_chart").element_children).to be_empty
+    end
+
+    describe "drawn over the day" do
+      include ActiveJob::TestHelper
+
+      def quote(symbol, price) = live_quote(symbol, price: price, points: [30, 20, 10].map { |minutes| [minutes.minutes.ago.to_i, 100.0] })
+      def names = response.parsed_body.css(".pair-chart-names li").map { |name| name.text.squish }
+
+      def ask(symbols = "NVDA,AMD")
+        get "/live-prices?compared=true&symbols=#{symbols}", headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      end
+
+      it "come with their page and with each answer, in the order of the page", :aggregate_failures do
+        publish(quote("AMD", 102.5), quote("NVDA", 97.0))
+        get "/compare/nvda-vs-amd"
+        expect(names).to eq(["NVDA -3.00%", "AMD +2.50%"])
+
+        ask
+        expect(names).to eq(["NVDA -3.00%", "AMD +2.50%"])
+        expect(response.parsed_body.css(".day-line")).to be_empty
+      end
+
+      it "show a dash for a share that hasn't traded yet" do
+        late = live_quote("AMD", price: 102.5, points: [20, 15, 10].map { |minutes| [minutes.minutes.ago.to_i, 100.0] })
+        publish(late, quote("NVDA", 97.0))
+        ask
+
+        readings = JSON.parse(response.parsed_body.at_css(".pair-chart")["data-chart-reading-points-value"])
+        expect(readings.first.last).to eq("2:45 PM · NVDA 0.00% · AMD —")
+      end
+
+      it "are asked for, and the page keeps what it shows until they come", :aggregate_failures do
+        get "/compare/jpm-vs-msft", headers: { "Sec-Fetch-Dest" => "document" }
+        expect(RefreshLiveQuotesJob).to have_been_enqueued.with(contain_exactly("JPM", "MSFT"), day: true)
+        expect(html.at_css(".pair-chart-room [aria-hidden=true]")["class"]).to include("pair-chart-awaited")
+
+        ask("JPM,MSFT")
+        expect(response.headers["X-Next-Update"]).to eq("1")
+        expect(response.body).not_to include("pair_chart")
+      end
     end
   end
 

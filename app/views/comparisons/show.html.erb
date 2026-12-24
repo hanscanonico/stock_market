@@ -66,6 +66,8 @@
     <% end %>
   </div>
 
+  <div id="pair_chart"><%= render "live_quotes/pair_chart", chart: @page.price_list.pair_chart %></div>
+
   <h2 class="text-xl font-semibold mt-6 mb-3"><%= t("compare.show.chart_heading", date: l(@page.chart_start, format: :session)) %></h2>
   <%= render "shared/chart", chart_data: @page.chart_data, chart_options: @page.chart_options %>
 

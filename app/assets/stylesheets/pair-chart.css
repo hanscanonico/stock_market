@@ -1,0 +1,72 @@
+.pair-chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.5rem;
+  max-width: none;
+}
+
+.pair-chart svg {
+  height: 160px;
+}
+
+/* The colours of the longer chart of both, in Charts::OptionsBuilderService. */
+.pair-chart .day-chart-line {
+  stroke: var(--accent);
+}
+
+.pair-chart .day-chart-line + .day-chart-line {
+  stroke: var(--info);
+}
+
+.pair-chart .day-chart-mark::after {
+  display: none;
+}
+
+.pair-chart-names {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Two lines of text, LiveQuotes::PairChart::LABEL_HEIGHT % of the chart. */
+.pair-chart-names li {
+  --down: 0%;
+
+  position: absolute;
+  top: var(--down);
+  left: var(--space-2);
+  display: grid;
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight);
+  transform: translateY(-50%);
+}
+
+.pair-chart-name {
+  font-weight: var(--font-weight-semibold);
+  color: var(--accent);
+}
+
+.pair-chart-names li + li .pair-chart-name {
+  color: var(--info);
+}
+
+/* The title above the sentence, the chart and its caption below: nothing moves once they come. */
+.pair-chart-room {
+  padding-block: 32px 180px;
+}
+
+/* Takes as many lines as it will above the chart. */
+.pair-chart-awaited {
+  visibility: hidden;
+}
+
+/* What the reader of the chart says takes two lines here. */
+@media (max-width: 360px) {
+  .pair-chart .day-chart-caption {
+    min-height: 36px;
+  }
+
+  .pair-chart-room {
+    padding-bottom: 198px;
+  }
+}

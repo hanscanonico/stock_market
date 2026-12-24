@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Comparing two stocks" do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:last_session) { Date.current.prev_occurring(:friday) }
 
   before do
@@ -64,6 +66,39 @@ RSpec.describe "Comparing two stocks" do
         expect(page).to have_css("td", text: "$4,834.72").and have_css("td .negative", text: "▼ -2.75%")
         expect(page.evaluate_script("document.querySelector('.article-table-wrap').scrollWidth")).to be <= 288
         expect(page.evaluate_script("document.querySelector('td .positive').offsetHeight")).to be < 30
+      end
+
+      it "draws the session of both, says it to the keyboard and follows the prices", :aggregate_failures do
+        travel_to Time.utc(2026, 12, 23, 17)
+        Asset.update_all(current_price_date: Date.new(2026, 12, 22))
+        emulate_width(320)
+        visit comparison_path("nvda-vs-amd")
+        expect(page).to have_css(".pair-chart-room").and have_no_text("Change of each since")
+        room = height_of("#pair_chart")
+
+        publish_session(nvda: 102.5, amd: 97.25)
+        expect(page).to have_css("h2", text: "Session of Dec 23, 2026")
+        expect(find(".pair-chart-names").text.squish).to eq("NVDA +2.50% AMD -2.75%")
+        expect(height_of("#pair_chart")).to be_within(1).of(room)
+        find(".pair-chart .day-chart-slider", visible: :all).send_keys(:left)
+        expect(page).to have_css(".pair-chart .day-chart-reading", text: "11:50 AM · NVDA +1.00% · AMD -1.00%")
+        expect(height_of("#pair_chart")).to be_within(1).of(room)
+        expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
+
+        travel(1.second)
+        publish_session(nvda: 103.0, amd: 97.25)
+        page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
+        expect(page).to have_css(".pair-chart-names", text: "+3.00%")
+      end
+
+      def height_of(selector) = page.evaluate_script("document.querySelector('#{selector}').offsetHeight")
+
+      def publish_session(prices)
+        times = [30, 20, 10].map { |minutes| minutes.minutes.ago.to_i }
+        publish(*prices.map do |symbol, price|
+          before = price > 100 ? 101.0 : 99.0
+          live_quote(symbol.to_s.upcase, price: price, points: times.map { |at| [at, before] }, opens_at: 2.5.hours.ago, closes_at: 4.hours.from_now)
+        end)
       end
     end
 

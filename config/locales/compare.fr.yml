@@ -33,6 +33,12 @@ fr:
       chart_heading: "Progression depuis le %{date}"
       past: "Ces chiffres décrivent le passé. Ils ne sont pas une prévision, et cette page ne dit pas lequel choisir."
       other: "Comparer deux autres actions ou ETF"
+    day:
+      heading: "Séance du %{date}"
+      scale: "Variation de chaque titre depuis sa clôture précédente, à l'heure de New York."
+      label: "Variations de %{start} à %{finish}, en pour cent"
+      read: "Heure et variations sur le graphique"
+      missing: "Les courbes du jour commencent après quelques minutes de cotation."
     chart:
       title: "%{first} vs %{second}"
       axis: "Progression (%)"

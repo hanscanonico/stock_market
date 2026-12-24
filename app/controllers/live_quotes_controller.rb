@@ -22,7 +22,8 @@ class LiveQuotesController < ApplicationController
   end
 
   def list
-    @list = asked_list(extended_hours: params[:extended_hours] != "false", drawn: params[:drawn] == "true")
+    @list = asked_list(extended_hours: params[:extended_hours] != "false", drawn: params[:drawn] == "true",
+                       compared: params[:compared] == "true")
     answer_with(@list)
   end
 
@@ -96,7 +97,7 @@ class LiveQuotesController < ApplicationController
 
   def asked_list(**)
     symbols = params.expect(:symbols).split(",").first(LiveQuotes::PriceList::MOST)
-    LiveQuotes::PriceList.new(Asset.where(symbol: symbols), **)
+    LiveQuotes::PriceList.new(Asset.where(symbol: symbols).in_order_of(:symbol, symbols), **)
   end
 
   # Only for a member who has run this scan.

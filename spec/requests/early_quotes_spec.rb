@@ -30,7 +30,7 @@ RSpec.describe "Prices asked for as a page opens" do
     "/instruments/AAPL" => [["RefreshLiveQuotesJob", %w[AAPL], true]],
     "/" => [["RefreshLiveQuotesJob", %w[AAPL MSFT ^GSPC], true]],
     "/instruments?category=stock" => [["RefreshLiveQuotesJob", %w[AAPL MSFT], false]],
-    "/compare/aapl-vs-msft" => [["RefreshLiveQuotesJob", %w[AAPL MSFT], false]],
+    "/compare/aapl-vs-msft" => [["RefreshLiveQuotesJob", %w[AAPL MSFT], true]],
     "/markets-today" => [["RefreshLiveQuotesJob", %w[^GSPC], true]],
     "/movers" => [["RefreshMarketMoversJob", [], nil]],
     "/alpha-arena" => [["RefreshLiveQuotesJob", %w[AAPL], false]],

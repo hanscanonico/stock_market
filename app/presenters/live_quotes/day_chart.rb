@@ -33,7 +33,9 @@ module LiveQuotes
         at_exchange(@quote.drawn_until).to_date == @quote.local_time.to_date
     end
 
+    def date = @quote.local_time.to_date
     def prices = points.map(&:last)
+    def changes = points.map { |at, price| [at, ((price / previous_close) - 1) * 100] }
     def line = through(points)
 
     def sketch

@@ -33,6 +33,12 @@ en:
       chart_heading: "Growth since %{date}"
       past: "These figures describe the past. They are not a forecast, and this page does not say which one to choose."
       other: "Compare two other stocks or ETFs"
+    day:
+      heading: "Session of %{date}"
+      scale: "Change of each since its previous close, in New York time."
+      label: "Changes from %{start} to %{finish}, in percent"
+      read: "Time and changes on the chart"
+      missing: "The day's lines start after a few minutes of trading."
     chart:
       title: "%{first} vs %{second}"
       axis: "Growth (%)"
