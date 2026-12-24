@@ -41,6 +41,7 @@ module Arena
     def stocks = counts[1]
     def beat_pct = counts[2] * 100.0 / total
     def strategies = RuleTemplate.all.size
+    def pairs = StrategyPair::ALL
     def starts_on = period.first
     def data_through = period.last
 

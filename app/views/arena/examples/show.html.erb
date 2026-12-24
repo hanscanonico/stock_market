@@ -49,6 +49,7 @@
     <% if @page.compared? %>
       <li><%= link_to t("arena.asset_strategies.headline", asset: @page.example.asset_in_text), arena_asset_strategies_path(@page.symbol.downcase) %></li>
     <% end %>
+    <%= render "arena/strategy_pairs/links", pairs: @page.pairs %>
     <% @page.studies.each_key do |study| %><li><%= arena_study_link(study) %></li><% end %>
     <% @page.others.each do |other| %>
       <li><%= link_to t("arena.examples.title", name: other.name), arena_example_path(**other.path_params) %></li>

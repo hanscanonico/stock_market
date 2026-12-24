@@ -15,7 +15,14 @@ RSpec.describe IndicatorAlertsHelper do
 
     it "leaves out a period nobody can choose" do
       expect(summary(indicator_kind: "macd", period: 26, output: "macd", comparator: "is_above", threshold: 0))
-        .to eq("MACD MACD line is above 0")
+        .to eq("MACD line is above 0")
+    end
+
+    it "names an indicator once, with its period", :aggregate_failures do
+      expect(summary(indicator_kind: "adx", period: 14, output: "adx", comparator: "is_above", threshold: 25))
+        .to eq("ADX (14) is above 25")
+      expect(summary(indicator_kind: "macd", output: "signal", comparator: "is_above", threshold: 0))
+        .to eq("MACD Signal is above 0")
     end
 
     it "keeps the order of any other alert" do

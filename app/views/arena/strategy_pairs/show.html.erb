@@ -1,0 +1,68 @@
+<% headline = t("arena.compare.headline", pair: @page.name) %>
+<% set_seo(title: t("arena.compare.seo_title", pair: @page.name, stocks: @page.stocks), noindex: false,
+           description: arena_compare_answer(@page), canonical: arena_strategy_pair_url(@page.pair)) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
+
+<div class="container mt-6">
+  <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
+  <header class="arena-header mb-6">
+    <h1 class="arena-title"><%= headline %></h1>
+    <p class="arena-lead"><%= arena_compare_answer(@page) %></p>
+    <p class="text-muted">
+      <%= t("arena.buy_and_hold.scope", from: arena_date(@page.starts_on), to: arena_date(@page.data_through)) %>
+    </p>
+    <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
+    <%= render "shared/share_button" %>
+  </header>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.compare.metrics.heading") %></h2>
+  <%= render "metrics", page: @page %>
+  <p class="text-sm text-muted mb-6"><%= t("arena.compare.metrics.note", stake: arena_money(Arena::Backtest::STAKE)) %></p>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.compare.groups.heading") %></h2>
+  <%= render "groups", page: @page %>
+  <p class="text-sm text-muted mb-6"><%= t("arena.compare.groups.note") %> <%= t("arena.buy_and_hold.groups.note") %></p>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.compare.widest.heading") %></h2>
+  <div class="grid grid-2 gap-4 mb-6">
+    <% @page.widest.zip(@page.templates).each do |stocks, winner| %>
+      <%= render "widest", stocks: stocks, winner: winner, templates: @page.templates if stocks.any? %>
+    <% end %>
+  </div>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.compare.rules") %></h2>
+  <div class="grid grid-2 gap-4 mb-6">
+    <% @page.templates.each do |template| %>
+      <div>
+        <h3 class="text-base font-semibold"><%= link_to template.name, arena_example_path(template.slug) %></h3>
+        <ul class="arena-rulebook">
+          <% arena_template_rules(template).each do |rule| %><li><%= rule %></li><% end %>
+        </ul>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="arena-notes mb-6">
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.stop_loss.method.heading") %></h2>
+    <ul class="arena-rulebook">
+      <li><%= t("arena.buy_and_hold.method.same", stake: arena_money(Arena::Backtest::STAKE), cost: arena_charged("stock")) %></li>
+      <% %w[interest missing taxes].each do |point| %>
+        <li><%= t("arena.buy_and_hold.method.#{point}") %></li>
+      <% end %>
+    </ul>
+  </div>
+
+  <section class="arena-panel arena-offer">
+    <div>
+      <h2 class="arena-panel-title"><%= t("arena.buy_and_hold.offer.heading") %></h2>
+      <p class="text-muted m-0"><%= t("arena.buy_and_hold.offer.body") %></p>
+    </div>
+    <%= link_to t("arena.cta.try"), new_arena_backtest_path, class: "btn btn-primary" %>
+  </section>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.compare.others") %></h2>
+  <ul class="arena-rulebook">
+    <li><%= arena_study_link("buy-and-hold") %></li>
+    <%= render "arena/strategy_pairs/links", pairs: @page.others %>
+  </ul>
+</div>

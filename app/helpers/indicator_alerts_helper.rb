@@ -43,10 +43,10 @@ module IndicatorAlertsHelper
     config = IndicatorConfig::REGISTRY[kind&.to_sym]
     return kind.to_s unless config
 
-    parts = [config.abbr]
-    parts << "(#{period})" if period.present? && config.takes_period?
-    parts << t(config.outputs[output.to_s]) if config.outputs.key?(output.to_s) && config.outputs.size > 1
-    parts.join(" ")
+    name = alert_output_name(config, output)
+    days = "(#{period})" if period.present? && config.takes_period?
+    # "MACD line", not "MACD MACD line".
+    (name&.include?(config.abbr) ? [name, days] : [config.abbr, days, name]).compact.join(" ")
   end
 
   def alert_right_operand_type(compare_kind, chosen: nil)
@@ -77,6 +77,11 @@ module IndicatorAlertsHelper
   end
 
   private
+
+  # Only where an indicator draws several lines.
+  def alert_output_name(config, output)
+    t(config.outputs[output.to_s]) if config.outputs.size > 1 && config.outputs.key?(output.to_s)
+  end
 
   def alert_side(side)
     name = alert_series_label(side.kind, side.period, side.output)

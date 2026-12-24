@@ -1,0 +1,22 @@
+<%# locals: (page:) %>
+<div class="assets-table-container mb-3" role="region" tabindex="0" aria-label="<%= t("arena.compare.metrics.heading") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.compare.metrics.measure") %></th>
+        <% page.templates.each do |template| %><th scope="col" class="text-right"><%= template.name %></th><% end %>
+        <th scope="col" class="text-right"><%= t("arena.examples.single.holding") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.metrics.each do |metric| %>
+        <tr>
+          <th scope="row"><%= t("arena.compare.metrics.#{metric.name}") %></th>
+          <% metric.values.each do |value| %>
+            <td class="font-mono text-right"><%= arena_compare_value(value, metric.unit) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

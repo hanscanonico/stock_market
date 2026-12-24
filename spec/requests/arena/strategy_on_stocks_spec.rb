@@ -47,6 +47,14 @@ RSpec.describe "Arena strategy on every US stock" do
     )
   end
 
+  it "leaves out a stock whose symbol changed since its test" do
+    Asset.find_by(symbol: "PEP").update!(symbol: "PEPX")
+    allow(Arena::StockResult).to receive(:stocks).and_return(Asset.where(symbol: %w[KO MCD NVDA]))
+    get "/alpha-arena/examples/golden-cross"
+
+    expect(lists["Where it helped the most"].map(&:first)).to eq(["KO Inc."])
+  end
+
   it "leaves out a list without any stock" do
     Arena::StockResult.update_all(final_value: 50_000)
     get "/alpha-arena/examples/golden-cross"

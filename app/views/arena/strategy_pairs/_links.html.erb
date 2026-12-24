@@ -1,0 +1,4 @@
+<%# locals: (pairs:) %>
+<% pairs.each do |pair| %>
+  <li><%= link_to t("arena.compare.headline", pair: pair.name), arena_strategy_pair_path(pair) %></li>
+<% end %>

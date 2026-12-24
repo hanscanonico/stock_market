@@ -61,6 +61,9 @@ module Arena
       @stocks = (StrategyOnStocks.build(template) unless symbol)
     end
 
+    # The pages that set it against another strategy, drawn from the same study.
+    def pairs = stocks ? StrategyPair.with(template) : []
+
     # The same test with one of its numbers moved; nil for a list, or until it has been run.
     def settings = @settings ||= SettingTest.of(example)
 
