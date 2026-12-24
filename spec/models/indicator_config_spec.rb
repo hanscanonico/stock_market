@@ -209,6 +209,13 @@ RSpec.describe IndicatorConfig do
       expect(config.rows_needed(params: { "atr_period" => "20" })).to be > config.rows_needed
     end
 
+    it "waits for the slower of the Keltner channels' two averages" do
+      config = IndicatorConfig::REGISTRY[:keltner_channels]
+
+      expect(config.warmup_rows(params: { "ema_period" => "50", "atr_period" => "10" })).to eq(200)
+      expect(config.warmup_rows(params: { "ema_period" => "20", "atr_period" => "30" })).to eq(240)
+    end
+
     it "never exceeds the full window" do
       config = IndicatorConfig::REGISTRY[:ichimoku]
 

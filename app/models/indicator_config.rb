@@ -118,7 +118,7 @@ class << IndicatorConfig
   # YAML, so they stay here keyed by indicator kind.
   WARMUP_LAMBDAS = {
     ichimoku: ->(p) { p.fetch_values(:tenkan, :kijun, :senkou_b).max + p.fetch(:kijun) - 1 },
-    keltner_channels: ->(p) { (p.fetch(:ema_period) * 2) + p.fetch(:atr_period) - 2 },
+    keltner_channels: ->(p) { [p.fetch(:ema_period) * 4, p.fetch(:atr_period) * 8].max },
     supertrend: ->(p) { p.fetch(:atr_period) * 7 } # ATR settles over about 6-7 of its periods
   }.freeze
 
