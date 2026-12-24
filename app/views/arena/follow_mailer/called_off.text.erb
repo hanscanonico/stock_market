@@ -1,0 +1,6 @@
+<%= t(".intro", count: @follows.size) %>
+<% @follows.each do |follow| %>
+- <%= follow.cancellation %>, <%= arena_stance(follow.stance) %><%= t("arena.colon") %><%= arena_example_url(**follow.example.path_params) %>
+<% end %>
+
+<%= render "arena/follow_mailer/footer" %>

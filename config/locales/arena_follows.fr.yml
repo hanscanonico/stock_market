@@ -12,9 +12,12 @@ fr:
       news:
         bought: "«\_%{strategy}\_» a acheté %{asset}"
         sold: "«\_%{strategy}\_» a vendu %{asset}"
+        would_buy: "«\_%{strategy}\_» est sur le point d'acheter %{asset}"
+        would_sell: "«\_%{strategy}\_» est sur le point de vendre %{asset}"
+        called_off: "«\_%{strategy}\_» n'a finalement pas passé d'ordre sur %{asset}"
       list:
         heading: "Stratégies que vous suivez"
-        lead: "Vous recevez un e-mail quand l'un de ces tests achète ou vend, le lendemain vers 12h00 UTC."
+        lead: "Vous recevez un e-mail quand l'un de ces tests achète ou vend\_: moins d'une demi-heure avant la clôture si le prix en décide déjà, sinon le lendemain vers 12h00 UTC."
         empty: "Vous pouvez recevoir un e-mail à chaque achat ou vente d'une stratégie testée."
         see: "Voir ce que les stratégies détiennent aujourd'hui"
     follow_mailer:
@@ -23,6 +26,19 @@ fr:
         intro:
           one: "Une stratégie que vous suivez a passé un ordre dans son test\_:"
           other: "%{count} stratégies que vous suivez ont passé un ordre dans leur test\_:"
+      upcoming:
+        subject: "%{count} stratégies que vous suivez sont sur le point de passer un ordre"
+        intro:
+          one: "Une stratégie que vous suivez passerait un ordre dans son test si la journée se terminait à ce prix\_:"
+          other: "%{count} stratégies que vous suivez passeraient un ordre dans leur test si la journée se terminait à ces prix\_:"
+        price: "%{price} le %{time}"
+        close: "La clôture a lieu dans moins d'une demi-heure, et le prix peut encore changer. Si un test ne passe pas d'ordre à la clôture, vous recevrez un e-mail le lendemain vers 12h00 UTC."
+      called_off:
+        subject: "%{count} stratégies que vous suivez n'ont finalement pas passé d'ordre"
+        intro:
+          one: "Nous vous avions annoncé avant la clôture un ordre de cette stratégie. Le prix a changé, et son test ne l'a pas passé\_:"
+          other: "Nous vous avions annoncé avant la clôture un ordre de ces stratégies. Le prix a changé, et leurs tests ne l'ont pas passé\_:"
+      footer:
         hypothetical: "Ces tests utilisent de l'argent fictif. Ce n'est pas un conseil d'achat ou de vente."
         manage_link: "Choisir les stratégies que vous suivez"
   activerecord:

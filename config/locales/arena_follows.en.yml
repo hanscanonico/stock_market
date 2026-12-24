@@ -12,9 +12,12 @@ en:
       news:
         bought: "“%{strategy}” bought %{asset}"
         sold: "“%{strategy}” sold %{asset}"
+        would_buy: "“%{strategy}” is about to buy %{asset}"
+        would_sell: "“%{strategy}” is about to sell %{asset}"
+        called_off: "“%{strategy}” didn't trade %{asset} after all"
       list:
         heading: "Strategies you follow"
-        lead: "We email you when one of these tests buys or sells, the next day around 12:00 UTC."
+        lead: "We email you when one of these tests buys or sells: less than half an hour before the close if the price already decides it, otherwise the next day around 12:00 UTC."
         empty: "You can get an email each time a tested strategy buys or sells."
         see: "See what the strategies hold today"
     follow_mailer:
@@ -23,6 +26,19 @@ en:
         intro:
           one: "A strategy you follow made a trade in its test:"
           other: "%{count} strategies you follow made a trade in their test:"
+      upcoming:
+        subject: "%{count} strategies you follow are about to trade"
+        intro:
+          one: "A strategy you follow would trade in its test if the day ended at this price:"
+          other: "%{count} strategies you follow would trade in their test if the day ended at these prices:"
+        price: "%{price} on %{time}"
+        close: "The close is less than half an hour away, and the price can still change. If a test doesn't trade at the close, we'll email you the next day around 12:00 UTC."
+      called_off:
+        subject: "%{count} strategies you follow didn't trade after all"
+        intro:
+          one: "We told you before the close that this strategy was about to trade. The price changed, and its test didn't:"
+          other: "We told you before the close that these strategies were about to trade. The price changed, and their tests didn't:"
+      footer:
         hypothetical: "These tests use fake money. This isn't advice to buy or sell."
         manage_link: "Choose which strategies you follow"
   activerecord:

@@ -1,0 +1,13 @@
+<p><%= t(".intro", count: @follows.size) %></p>
+
+<ul style="padding-left: 20px;">
+  <% @follows.each do |follow| %>
+    <li style="margin-bottom: 8px;">
+      <%= link_to follow.announcement, arena_example_url(**follow.example.path_params) %><br>
+      <%= arena_announced_price(@prices[follow.id], follow.example.symbol) %>
+    </li>
+  <% end %>
+</ul>
+
+<p><%= t(".close") %></p>
+<%= render "arena/follow_mailer/footer" %>

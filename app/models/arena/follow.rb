@@ -26,26 +26,42 @@ module Arena
     def stance = test&.then { |stored| Stance.after(stored.last_trade) }
 
     # "Golden cross" sold the Nasdaq-100 (QQQ)
-    def news
-      I18n.t(held ? "bought" : "sold", scope: "arena.follows.news", strategy: example.template.name,
-                                       asset: example.asset_in_text)
-    end
+    def news = headline(held ? "bought" : "sold")
+    def announcement = headline(held ? "would_sell" : "would_buy")
+    def cancellation = headline("called_off")
 
-    # Under the row's lock, so two runs can't both tell the same trade. A renewal can also move old trades:
-    # a position that changed on a day already seen is noted, but isn't news.
-    def claim_move!
+    # Whether the trade of this close is still to be announced (ADR 0032). A follow that hasn't had the news of the
+    # last close, +after+, may hold the other position: it waits for the next email.
+    def unannounced?(day, after:) = announced_on != day && seen_through == after
+
+    def announced!(day) = update_columns(announced_on: day, updated_at: Time.current)
+
+    # What the newest run of the test has to tell, once: :moved, :called_off, or nil.
+    def claim_news!
       with_lock do
         stored = test if example
-        next false unless stored
+        next unless stored
 
         position = Stance.after(stored.last_trade)
-        moved = position.held != held && (position.since || seen_through) > seen_through
+        news = news_of(position, stored.data_through)
         update_columns(held: position.held, seen_through: stored.data_through, updated_at: Time.current)
-        moved
+        news
       end
     end
 
     private
+
+    # A renewal can also move old trades: a position that changed on a day already seen isn't news.
+    def news_of(position, through)
+      traded_on = position.since || seen_through
+      return (:moved unless traded_on == announced_on) if position.held != held && traded_on > seen_through
+
+      :called_off if announced_on&.between?(seen_through + 1, through) && traded_on < announced_on
+    end
+
+    def headline(key)
+      I18n.t(key, scope: "arena.follows.news", strategy: example.template.name, asset: example.asset_in_text)
+    end
 
     def test
       Backtest.asset_examples.without_series.with_last_trade.find_by(slice(:example_key, :example_symbol))

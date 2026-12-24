@@ -72,6 +72,10 @@ production:
   check_session_alerts:
     class: CheckSessionAlertsJob
     schedule: "4-59/5 * * * *"
+  # Markets close on the hour, so this runs 27 and 12 minutes before, between the checks above.
+  arena_upcoming_trade_emails:
+    class: Arena::UpcomingTradeEmailsJob
+    schedule: "33,48 * * * *"
   evaluate_saved_screeners:
     class: EvaluateSavedScreenersJob
     schedule: "55 10 * * *"

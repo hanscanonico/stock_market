@@ -13,4 +13,9 @@ module ArenaFollowsHelper
 
     follow.stance&.then { |stance| arena_stance(stance) }
   end
+
+  def arena_announced_price(trade, symbol)
+    price = instrument_price(Asset.find_by_symbol(symbol), trade[:price])
+    t("arena.follow_mailer.upcoming.price", price: price, time: live_quote_time(trade[:at]))
+  end
 end

@@ -53,13 +53,51 @@ RSpec.describe Arena::Follow do
   it "claims each change of position once", :aggregate_failures do
     test = store(sides: { "2025-04-01" => "buy" })
     follow = create(:arena_follow, user: user)
-    expect(follow.claim_move!).to be(false)
+    expect(follow.claim_news!).to be_nil
 
     trade(test, "2025-04-30", "sell")
-    expect(follow.claim_move!).to be(true)
+    expect(follow.claim_news!).to eq(:moved)
     expect(follow.reload).not_to be_held
     expect(follow.news).to eq("“Golden cross” sold the S&P 500 (SPY)")
-    expect(follow.claim_move!).to be(false)
+    expect(follow.claim_news!).to be_nil
+  end
+
+  context "with a sale announced before the close" do
+    let!(:test) { store(sides: { "2025-04-01" => "buy" }) }
+    let(:follow) { create(:arena_follow, user: user) }
+
+    before { follow.announced!(Date.new(2025, 4, 29)) }
+
+    it "announces a close once, and the next one only after the news of the first", :aggregate_failures do
+      expect(follow).not_to be_unannounced(Date.new(2025, 4, 29), after: Date.new(2025, 4, 28))
+      expect(follow).not_to be_unannounced(Date.new(2025, 4, 30), after: Date.new(2025, 4, 29))
+
+      trade(test, "2025-04-29", "sell")
+      follow.claim_news!
+      expect(follow).to be_unannounced(Date.new(2025, 4, 30), after: Date.new(2025, 4, 29))
+    end
+
+    it "doesn't tell again a trade made at that close", :aggregate_failures do
+      trade(test, "2025-04-29", "sell")
+
+      expect(follow.claim_news!).to be_nil
+      expect(follow.reload).not_to be_held
+    end
+
+    it "tells once that the test didn't trade, after it ran on that close", :aggregate_failures do
+      expect(follow.claim_news!).to be_nil
+      test.update!(data_through: "2025-04-29")
+
+      expect(follow.claim_news!).to eq(:called_off)
+      expect(follow.cancellation).to eq("“Golden cross” didn't trade the S&P 500 (SPY) after all")
+      expect(follow.claim_news!).to be_nil
+    end
+
+    it "tells a trade made at a later close" do
+      trade(test, "2025-04-30", "sell")
+
+      expect(follow.claim_news!).to eq(:moved)
+    end
   end
 
   it "says nothing of a strategy that sold and bought back in between" do
@@ -68,7 +106,7 @@ RSpec.describe Arena::Follow do
     trade(test, "2025-04-29", "sell")
     trade(test, "2025-04-30", "buy")
 
-    expect(follow.claim_move!).to be(false)
+    expect(follow.claim_news!).to be_nil
   end
 
   it "notes an old position that a renewal changed, without calling it news", :aggregate_failures do
@@ -76,7 +114,7 @@ RSpec.describe Arena::Follow do
     follow = create(:arena_follow, user: user)
     test.rounds.first.update!(trades: [{ "executed_on" => "2025-04-10", "side" => "sell" }])
 
-    expect(follow.claim_move!).to be(false)
+    expect(follow.claim_news!).to be_nil
     expect(follow.reload).not_to be_held
   end
 
@@ -84,10 +122,10 @@ RSpec.describe Arena::Follow do
     test = store(sides: { "2025-04-01" => "buy" })
     follow = create(:arena_follow, user: user)
     test.update_columns(status: "failed")
-    expect(follow.claim_move!).to be(false)
+    expect(follow.claim_news!).to be_nil
 
     follow.update_columns(example_key: "retired")
-    expect(follow.claim_move!).to be(false)
+    expect(follow.claim_news!).to be_nil
     expect(user.arena_follows.current).to be_empty
   end
 end

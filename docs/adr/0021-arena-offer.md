@@ -30,11 +30,12 @@ even to look at the form. Nothing brought a user back after their agent was crea
   job and sends one email per user, with the trades and each agent's standing against the S&P 500.
   No trades, no email. Each agent has its own switch.
 - **Anyone with an account can follow a ready-made strategy's test on one asset.** `Arena::FollowEmailsJob`
-  runs at 12:00 UTC, once the tests are renewed, and sends one email per user with the strategies that bought
-  or sold. The free plan covers one, like alerts, so a visitor who tests nothing of their own has a reason to
-  sign up; Pro has no limit, and a user back on the free plan gets the oldest one's emails only. A renewal
-  replays ten years and can move old trades, so a follow stores the position its user last knew (`held`) and
-  the last day it covered (`seen_through`): only a change of position made after that day is news.
+  runs at 12:00 UTC, once the tests are renewed, and sends one email per user with the strategies that
+  bought or sold, unless an email already said so before the close (ADR 0032). The free plan covers one,
+  like alerts, so a visitor who tests nothing of their own has a reason to sign up; Pro has no limit, and a
+  user back on the free plan gets the oldest one's emails only. A renewal replays ten years and can move old
+  trades, so a follow stores the position its user last knew (`held`) and the last day it covered
+  (`seen_through`): only a change of position made after that day is news.
 - **Anyone with an account can get an email of what Claude bought and sold.** `Arena::ClaudeEmailsJob` runs at
   12:00 UTC and tells the last day of trades, with the reasons that the models gave. It is free, since the page
   it starts from, `/alpha-arena/stock-picks`, is public. `users.claude_emails_through` holds the last day told.
