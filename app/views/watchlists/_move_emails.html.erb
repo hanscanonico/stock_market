@@ -1,0 +1,7 @@
+<%# locals: () %>
+<%= form_with url: watchlist_emails_path, method: :patch, class: "flex flex-wrap items-center gap-2" do |form| %>
+  <%= form.label :percent, t("watchlist.moves.label"), class: "text-sm" %>
+  <%= form.select :percent, options_for_select(watchlist_move_options, current_user.watchlist_move_percent), {}, class: "form-select watchlist-moves-select" %>
+  <%= form.submit t("watchlist.moves.save"), class: "btn btn-outline btn-sm" %>
+<% end %>
+<p class="text-muted text-sm mt-1"><%= t("watchlist.moves.how") %></p>

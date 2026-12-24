@@ -27,3 +27,7 @@
 .asset-table-watchlist-header {
   width: 2.5rem;
 }
+
+.watchlist-moves-select {
+  width: auto;
+}

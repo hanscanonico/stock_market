@@ -11,7 +11,7 @@ while an alert waits.
 
 ## Decision
 
-- **A job asks for prices nobody is looking at**, the one exception to ADR 0026. `CheckPriceAlertsJob` runs every
+- **A job asks for prices nobody is looking at**, an exception to ADR 0026 that ADR 0031 shares. `CheckPriceAlertsJob` runs every
   five minutes on the `quotes` lane and asks only for the assets with an active price alert, once each, 20 a request.
   It obeys the same limits and pauses as the pages, and takes at most 5 of the lists' 20 requests a minute: past 100
   assets, those longest without a price go first.

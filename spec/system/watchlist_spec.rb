@@ -56,6 +56,18 @@ RSpec.describe "Watchlist" do
           expect(page).to have_text("Apple Inc.")
         end
 
+        it "asks for an email about big moves, then for none", :aggregate_failures do
+          visit watchlist_path
+          select "5% or more in a day", from: "Email me about big moves"
+          click_button "Save"
+          expect(page).to have_text("We'll email you when an asset on your watchlist moves 5% or more in a day.")
+          expect(page).to have_select("Email me about big moves", selected: "5% or more in a day")
+
+          select "No email", from: "Email me about big moves"
+          click_button "Save"
+          expect(page).to have_text("No emails about your watchlist.")
+        end
+
         it "shows filled star toggle for watched asset" do
           visit watchlist_path
           expect(page).to have_css(".watchlist-toggle.active")

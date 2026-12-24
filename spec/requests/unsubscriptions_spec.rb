@@ -55,6 +55,15 @@ RSpec.describe "Stopping an email from the email" do
     expect(alert.reload).to be_active
   end
 
+  it "stops the emails about a watchlist, and keeps the watchlist", :aggregate_failures do
+    [user, other].each { |owner| owner.update!(watchlist_move_percent: 5) }
+    item = create(:watchlist_item, user: user)
+    one_click("watchlist_moves")
+
+    expect([user, other].map { |owner| owner.reload.watchlist_move_percent }).to eq([nil, 5])
+    expect(user.watchlist_items).to eq([item])
+  end
+
   context "with the checks on forms that production makes" do
     around do |example|
       ActionController::Base.allow_forgery_protection = true
@@ -95,7 +104,7 @@ RSpec.describe "Stopping an email from the email" do
     end
 
     expect(links).to eq([indicator_alerts_path, saved_screeners_path, arena_examples_path, arena_agents_path,
-                         arena_stock_picks_path])
+                         arena_stock_picks_path, watchlist_path])
   end
 
   it "speaks the language of the account", :aggregate_failures do

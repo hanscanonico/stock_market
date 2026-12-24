@@ -5,14 +5,11 @@ module PriceAlerts
   class CheckService
     include Callable
 
-    # Symbols a run: five requests, out of the 20 a minute that all lists share.
-    MOST = 100
-
     def call
       alerts = PriceAlert.waiting.includes(:asset).to_a
       follow_splits(alerts)
       active = alerts.select(&:active?)
-      prices = newest_prices(active.map(&:asset).uniq)
+      prices = LiveQuotes::NewestPricesService.call(active.map(&:asset).uniq)
       active.select { |alert| claim(alert, prices.fetch(alert.asset_id)) }
     end
 
@@ -33,22 +30,6 @@ module PriceAlerts
     def splits_since(date, asset_ids)
       Assets::Value.splits.where(asset_id: asset_ids, date: date..)
                    .order(:date).pluck(:asset_id, :date, :stock_splits).group_by(&:first)
-    end
-
-    # { asset id => LiveQuotes::InstrumentPrice }
-    def newest_prices(assets)
-      symbols = assets.map(&:symbol)
-      refresh(symbols)
-      quotes = LiveQuotes::Board.read(symbols)
-      assets.to_h { |asset| [asset.id, LiveQuotes::InstrumentPrice.new(asset: asset, quote: quotes[asset.symbol])] }
-    end
-
-    # Those longest without a price first, so that each one has its turn.
-    def refresh(symbols)
-      quotes = LiveQuotes::Board.read(symbols)
-      wanted = symbols.select { |symbol| quotes[symbol] ? quotes[symbol].stale?(Time.current) : LiveQuotes::Board.expected?(symbol) }
-      oldest = wanted.sort_by { |symbol| quotes[symbol]&.fetched_at.to_f }.first(MOST)
-      RefreshLiveQuotesJob.perform_now(oldest) if LiveQuotes::Board.expected?(*oldest)
     end
 
     def claim(alert, live)

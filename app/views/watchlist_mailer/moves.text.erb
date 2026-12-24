@@ -1,0 +1,11 @@
+<%= t("watchlist_mailer.moves.intro", count: @moves.size) %>
+
+<% @moves.each do |move| %>
+- <%= move[:asset].processed_name %> (<%= move[:asset].symbol %>)
+  <%= watchlist_move_line(move) %>
+  <%= instrument_url(move[:asset].symbol) %>
+
+<% end %>
+<%= t("watchlist_mailer.moves.asked", percent: @percent) %>
+
+<%= t("watchlist_mailer.moves.manage_link") %><%= t("arena.colon") %><%= watchlist_url %>

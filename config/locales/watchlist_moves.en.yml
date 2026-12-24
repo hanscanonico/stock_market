@@ -1,0 +1,27 @@
+en:
+  watchlist:
+    moves:
+      heading: "Big moves on your watchlist"
+      label: "Email me about big moves"
+      never: "No email"
+      choice: "%{percent}% or more in a day"
+      save: "Save"
+      how: "We look at the prices every five minutes while markets are open, and email you at most once a day about each asset. Interest rates are left out."
+      started: "Done. We'll email you when an asset on your watchlist moves %{percent}% or more in a day."
+      stopped: "Done. No emails about your watchlist."
+  watchlist_mailer:
+    moves:
+      subject:
+        one: "%{symbols}: %{change} since the last close"
+        other: "%{count} big moves on your watchlist: %{symbols}"
+      intro:
+        one: "An asset on your watchlist made a big move:"
+        other: "%{count} assets on your watchlist made a big move:"
+      line: "%{price}, %{change} since the last close (%{time})"
+      asked: "You asked to hear about moves of %{percent}% or more. We email you at most once a day about each asset."
+      manage_link: "Your watchlist"
+  recurring_emails:
+    watchlist_moves:
+      question: "Stop the emails about your watchlist?"
+      what: "You keep your watchlist, without an email when an asset makes a big move."
+      again: "Back to your watchlist"

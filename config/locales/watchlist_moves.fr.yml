@@ -1,0 +1,27 @@
+fr:
+  watchlist:
+    moves:
+      heading: "Fortes variations de vos favoris"
+      label: "M'écrire en cas de forte variation"
+      never: "Pas d'e-mail"
+      choice: "%{percent} % ou plus dans la journée"
+      save: "Enregistrer"
+      how: "Nous regardons les prix toutes les cinq minutes quand les marchés sont ouverts, et vous écrivons au plus une fois par jour pour chaque actif. Les taux d'intérêt ne sont pas concernés."
+      started: "C'est fait. Nous vous écrirons quand un de vos favoris variera de %{percent} % ou plus dans la journée."
+      stopped: "C'est fait. Aucun e-mail sur vos favoris."
+  watchlist_mailer:
+    moves:
+      subject:
+        one: "%{symbols} : %{change} depuis la dernière clôture"
+        other: "%{count} fortes variations parmi vos favoris : %{symbols}"
+      intro:
+        one: "Un de vos favoris a fortement varié :"
+        other: "%{count} de vos favoris ont fortement varié :"
+      line: "%{price}, %{change} depuis la dernière clôture (%{time})"
+      asked: "Vous avez demandé à être prévenu des variations de %{percent} % ou plus. Nous vous écrivons au plus une fois par jour pour chaque actif."
+      manage_link: "Vos favoris"
+  recurring_emails:
+    watchlist_moves:
+      question: "Arrêter les e-mails sur vos favoris ?"
+      what: "Vous gardez vos favoris, sans e-mail quand l'un d'eux varie fortement."
+      again: "Revenir à vos favoris"

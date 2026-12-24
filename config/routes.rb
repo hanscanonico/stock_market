@@ -189,6 +189,7 @@ Rails.application.routes.draw do
   end
 
   resource :watchlist, only: [:show]
+  resource :watchlist_emails, path: "watchlist/emails", only: :update
 
   # Global per-user order of the reorderable blocks on the asset show view.
   patch "layout_preference/reorder", to: "user_layout_preferences#reorder", as: :layout_preference_reorder

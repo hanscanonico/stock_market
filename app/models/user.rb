@@ -11,8 +11,12 @@ class User < ApplicationRecord
   # Statuses that preserve Pro entitlement during Stripe's normal dunning window.
   GRACE_STATUSES = %w[active trialing past_due].freeze
 
+  # In percent of the last close: the moves of a watched asset that a user can ask to hear about.
+  WATCHLIST_MOVES = [3, 5, 10].freeze
+
   validates :role, inclusion: { in: roles.keys }
   validates :locale, inclusion: { in: I18n.available_locales.map(&:to_s) }, allow_nil: true
+  validates :watchlist_move_percent, inclusion: { in: WATCHLIST_MOVES }, allow_nil: true
 
   has_many :watchlist_items, dependent: :destroy
   has_many :chart_preferences, class_name: "UserChartPreference", dependent: :destroy

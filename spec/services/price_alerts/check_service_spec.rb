@@ -128,29 +128,6 @@ RSpec.describe PriceAlerts::CheckService do
     end
   end
 
-  describe "more assets than a run asks for" do
-    before { stub_const("#{described_class}::MOST", 1) }
-
-    it "asks first for the one longest without a price", :aggregate_failures do
-      %w[AAA BBB].each { |symbol| alert_on(share(symbol), 150) }
-      asked = []
-      allow(PriceSources::YahooQuotesService).to receive(:call) do |symbols:, **|
-        asked.concat(symbols)
-        symbols.map { |symbol| live_quote(symbol, price: 101.0) }
-      end
-      3.times { described_class.call && travel(5.minutes) }
-
-      expect(asked).to eq(%w[AAA BBB AAA])
-    end
-
-    it "doesn't spend its turn on a symbol the source doesn't know" do
-      %w[GONE GOOD].each { |symbol| alert_on(share(symbol), 150) }
-      2.times { described_class.call }
-
-      expect(PriceSources::YahooQuotesService).to have_received(:call).with(symbols: ["GOOD"], day: false)
-    end
-  end
-
   it "goes on after an alert that fails" do
     broken, fine = [105, 106].map { |price| alert_on(apple, price) }
     source_gives(live_quote("AAPL", price: 110.0))

@@ -129,7 +129,7 @@ en:
             one: "%{count} technical chart indicator"
             other: "%{count} technical chart indicators"
           simulations: "Unlimited investment simulations"
-          watchlist: "Personal watchlist"
+          watchlist: "Personal watchlist, with an email about its big moves"
           alerts:
             one: "%{count} active alert, on a price or an indicator"
             other: "%{count} active alerts, on a price or an indicator"
