@@ -11,7 +11,7 @@ RSpec.describe "Job queue routing" do
     "arena" => [Arena::DailyJob],
     "imports" => [DailyAssetUpdateJob, CatchUpAssetUpdateJob, AssetSyncJob],
     "notifications" => [EvaluateIndicatorAlertsJob, Arena::TradeEmailsJob, Arena::FollowEmailsJob,
-                        Arena::ClaudeEmailsJob],
+                        Arena::ClaudeEmailsJob, EmailDeliveryJob],
     "maintenance" => [DatabasePrewarmJob, Arena::HealthCheckJob, Outbox::ProcessEventsJob, EvaluateSavedScreenersJob,
                       MarketDataFreshnessCheckJob, MarketDataQualityCheckJob, Maintenance::RetentionJob,
                       Arena::ExampleBacktestsJob, SearchEngines::AnnouncePagesJob],

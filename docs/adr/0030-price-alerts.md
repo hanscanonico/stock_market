@@ -20,6 +20,9 @@ while an alert waits.
 - **It goes off once.** The row is claimed under a lock, so two overlapping checks can't both take it. The email is
   queued next, and the row marked after that (`notified_at`): a run that dies in between is made up for by the next
   one, at worst with a second email. Going on waiting means setting a new alert.
+- **An email the mail server can't take for a moment is sent again**, for over an hour (`EmailDeliveryJob`, for every
+  email sent from a job). Each email has one key for all its attempts, which Resend uses to send it once. A refusal for
+  good stays a failed job.
 - **The email gives the price's own time.** The source sends some prices 10 to 15 minutes late, such as the VIX and
   US rates. A price made before the alert was set doesn't count.
 - **A price touched between two checks counts**, by the day's high or low that comes with each current price. The email

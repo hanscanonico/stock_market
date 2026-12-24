@@ -133,7 +133,7 @@ RSpec.describe EvaluateSavedScreenersJob do
       allow(Indicators::ScreenerScanService).to receive(:call).and_wrap_original do |scan, **options|
         scan.call(**options).tap { deleted.delete if options[:criteria] == deleted }
       end
-      skip_sentry_job_wrapper(described_class, ActionMailer::MailDeliveryJob)
+      skip_sentry_job_wrapper(described_class, EmailDeliveryJob)
       allow(Sentry).to receive_messages(initialized?: true, capture_exception: nil)
 
       expect { described_class.perform_now }.to have_enqueued_mail(SavedScreenerMailer, :new_matches).exactly(:twice)
@@ -243,7 +243,7 @@ RSpec.describe EvaluateSavedScreenersJob do
 
     before do
       create_values(asset)
-      skip_sentry_job_wrapper(described_class, ActionMailer::MailDeliveryJob)
+      skip_sentry_job_wrapper(described_class, EmailDeliveryJob)
       allow(Sentry).to receive_messages(initialized?: true, capture_exception: nil)
       allow(IndicatorConfig::REGISTRY.fetch(:sma)).to receive(:rows_needed).and_raise(NoMethodError)
     end
