@@ -16,7 +16,7 @@
       } do %>
     <%= render "form" %>
     <% if @sim.result %>
-      <%= render "results" %>
+      <%= tag.div(**live_simulation_attributes(@sim)) { render "results" } %>
     <% end %>
   <% end %>
 </div>

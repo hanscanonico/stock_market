@@ -12,33 +12,18 @@
     </div>
     <p class="simulation-period"><%= simulation_period(@sim.result) %></p>
   </div>
-  <%= render "result_cards", result: @sim.result, currency: @sim.asset.currency %>
+  <div id="simulation_figures"><%= render "result_cards", result: @sim.result, currency: @sim.asset.currency %></div>
   <% if @sim.compared? %>
     <div class="comparison-section">
       <h4 class="comparison-title"><%= t("investment_simulations.results.comparison_heading") %></h4>
       <% if @sim.comparison_starts_apart? %>
         <p class="simulation-period"><%= simulation_period(@sim.result[:comparison]) %></p>
       <% end %>
-      <%= render "result_cards", result: @sim.result[:comparison], currency: @sim.comparison_asset.currency_or_usd %>
+      <div id="simulation_comparison_figures"><%= render "result_cards", result: @sim.result[:comparison], currency: @sim.comparison_asset.currency_or_usd %></div>
       <div class="comparison-difference">
         <h5><%= t("investment_simulations.results.performance_difference") %></h5>
-        <div class="flex flex-col gap-3">
-          <div class="difference-item flex flex-between items-center">
-            <span class="difference-label"><%= t("investment_simulations.results.return_difference") %></span>
-            <span class="difference-value <%= return_difference_class(@sim.result, @sim.result[:comparison]) %>">
-              <%= formatted_return_difference(@sim.result, @sim.result[:comparison]) %>
-            </span>
-          </div>
-          <% if @sim.two_currencies? %>
-            <p class="text-sm text-muted m-0"><%= t("investment_simulations.results.two_currencies") %></p>
-          <% else %>
-            <div class="difference-item flex flex-between items-center">
-              <span class="difference-label"><%= t("investment_simulations.results.value_difference") %></span>
-              <span class="difference-value <%= value_difference_class(@sim.result, @sim.result[:comparison]) %>">
-                <%= formatted_value_difference(@sim.result, @sim.result[:comparison], @sim.asset.currency) %>
-              </span>
-            </div>
-          <% end %>
+        <div class="flex flex-col gap-3" id="simulation_differences">
+          <%= render "differences", result: @sim.result, currency: (@sim.asset.currency unless @sim.two_currencies?) %>
         </div>
       </div>
     </div>
@@ -65,7 +50,9 @@
     </div>
     <div class="detail-row flex flex-between items-center gap-3">
       <span class="detail-label font-semibold"><%= t("investment_simulations.results.final_price") %></span>
-      <span class="detail-value font-semibold"><%= instrument_price(@sim.asset, @sim.result[:final_price]) %></span>
+      <span class="detail-value font-semibold" id="simulation_final_price">
+        <%= render "final_price", asset: @sim.asset, price: @sim.result[:final_price], live: @sim.live_price %>
+      </span>
     </div>
   </div>
 </div>

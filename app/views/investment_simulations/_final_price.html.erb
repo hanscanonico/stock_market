@@ -1,0 +1,6 @@
+<%# On the day of a split the shares keep their last close, whose scale is not that of the current price. %>
+<% if live&.price == price %>
+  <%= render "live_quotes/row_price", live: live %>
+<% else %>
+  <%= instrument_price(asset, price) %>
+<% end %>

@@ -34,6 +34,12 @@ class LiveQuotesController < ApplicationController
     answer_with(@page.list)
   end
 
+  # Without an answer the page keeps its figures and stops asking.
+  def simulation
+    @simulation = Investments::LiveSimulation.from(params.expect(:holdings))
+    @simulation ? answer_with(@simulation.live_prices) : head(:no_content)
+  end
+
   def movers
     @today = Movers::IndexPage.build.today
     ask_for_movers(@today)

@@ -69,6 +69,17 @@ module Investments
       @result = asset && !unbuyable_asset ? run_simulation : nil
     end
 
+    # Those of a simulation that runs up to today. An earlier end keeps its close.
+    def live_prices
+      @live_prices ||= LiveQuotes::PriceList.new(runs_to_today? ? [asset, comparison_asset].compact.uniq : [])
+    end
+
+    def live_price = live_prices.price_of(asset)
+
+    def holdings
+      LiveSimulation.sign([[asset, result], ([comparison_asset, result[:comparison]] if compared?)].compact)
+    end
+
     def chart_data
       result&.dig(:chart_data)
     end
@@ -111,17 +122,26 @@ module Investments
 
     def run_simulation
       main_result = Investments::SimulationCalculatorService.call(
-        asset: asset, amount: amount, start_date: start_date, end_date: end_date, frequency: frequency
+        asset: asset, amount: amount, start_date: start_date, end_date: end_date, frequency: frequency,
+        current_price: current_price_of(asset)
       )
 
       if comparison_asset && main_result
         Investments::SimulationComparisonService.call(
           main_result: main_result, comparison_asset: comparison_asset,
-          amount: amount, start_date: start_date, end_date: end_date, frequency: frequency
+          amount: amount, start_date: start_date, end_date: end_date, frequency: frequency,
+          current_price: current_price_of(comparison_asset)
         )
       else
         main_result
       end
+    end
+
+    def runs_to_today? = end_date.nil? || end_date == Date.current
+
+    def current_price_of(shown)
+      live = live_prices.price_of(shown)
+      live.price if live&.ahead_of_closes?
     end
 
     def currency_units

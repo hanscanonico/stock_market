@@ -7,22 +7,22 @@ module Investments
 
     Purchase = Data.define(:date, :shares)
 
-    def initialize(asset:, amount:, start_date:, end_date: nil, frequency: :monthly)
+    # +current_price+ values a simulation that runs up to today, in place of its last close.
+    def initialize(asset:, amount:, start_date:, end_date: nil, frequency: :monthly, current_price: nil)
       @asset = asset
       @amount = amount.to_f
       @start_date = start_date
       @end_date = end_date || Date.current
       @frequency = frequency.to_sym
+      @current_price = current_price
     end
 
     def call
       return nil unless valid?
 
       {
-        total_invested: total_invested,
-        final_value: final_value,
-        gain_loss: gain_loss,
-        gain_loss_percent: gain_loss_percent,
+        **position.figures,
+        position: position,
         total_shares: total_shares,
         average_price: average_price,
         final_price: final_price,
@@ -111,19 +111,11 @@ module Investments
     end
 
     def final_price
-      @final_price ||= price_for_date(@end_date)
+      @final_price ||= @current_price || price_for_date(@end_date)
     end
 
-    def final_value
-      @final_value ||= (shares_held * final_price).round(2)
-    end
-
-    def gain_loss
-      @gain_loss ||= (final_value - total_invested).round(2)
-    end
-
-    def gain_loss_percent
-      @gain_loss_percent ||= ((gain_loss / total_invested) * 100).round(2)
+    def position
+      @position ||= Position.new(invested: total_invested, shares: shares_held, price: final_price)
     end
 
     def average_price

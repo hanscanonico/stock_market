@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 class InvestmentSimulationsController < ApplicationController
+  include QuoteRequests
   include SimulationTracking
 
   MAX_RETURN_PATH = 1500 # as in Arena::BacktestsController
@@ -19,7 +20,10 @@ class InvestmentSimulationsController < ApplicationController
   end
 
   def index
-    increment_simulation_count if @sim.result.present? && !user_signed_in?
+    return if @sim.result.blank?
+
+    increment_simulation_count unless user_signed_in?
+    ask_as_the_page_opens { ask_for_list(@sim.live_prices) }
   end
 
   private
