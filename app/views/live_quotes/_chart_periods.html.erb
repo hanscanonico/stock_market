@@ -8,9 +8,8 @@
     <% end %>
   </div>
   <% if live.period == :week && live.chart %>
-    <% change = live.chart.change(points: live.asset.rate?) %>
-    <span class="<%= change.negative? ? "negative" : "positive" %>">
-      <%= t("live_quotes.week.change", change: signed_change(change, points: live.asset.rate?)) %>
+    <span class="<%= change_direction(live.chart.change) %>">
+      <%= t("live_quotes.week.change", change: signed_change(live.chart.change, points: live.asset.rate?)) %>
     </span>
   <% end %>
 </div>

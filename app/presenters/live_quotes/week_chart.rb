@@ -4,16 +4,17 @@ module LiveQuotes
   # The line of a price over five days of trading. Its points are evenly spaced: nights and weekends take no room.
   # The close the source gives for the day before can be another day's, so changes start from the first price.
   class WeekChart < DayChart
-    def initialize(quote, week)
+    def initialize(quote, week, points: false)
       super(quote)
       @week = week
+      @in_points = points
     end
 
     def period = :week
     def edges = :short_date
     def drawable? = prices.size > FEWEST_POINTS
     def previous_close = first_price
-    def change(points: false) = (points ? price - first_price : ((price / first_price) - 1) * 100).round(2)
+    def change = (@in_points ? price - first_price : ((price / first_price) - 1) * 100).round(2)
 
     # Where every day but the first begins.
     def day_starts

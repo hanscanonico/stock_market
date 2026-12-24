@@ -47,6 +47,16 @@ RSpec.describe "Markets today" do
     expect(html.text).to include("Prices follow the markets while they are open.")
   end
 
+  it "gives no direction to a change too small to be written, nor to its line", :aggregate_failures do
+    drawn = [[60, 4.996], [40, 5.004], [20, 4.998]].map { |ago, rate| [ago.minutes.ago.to_i, rate] }
+    publish(live_quote("^TNX", price: 4.997, previous_close: 5.0, points: drawn))
+    get "/markets-today"
+
+    expect(rows("yields")).to eq([["10 years ^TNX", "5.00% Live", "0.00 pt"]])
+    expect(html.at_css("#yields .asset-table-change .unchanged")).to be_present
+    expect(html.at_css("#yields .day-chart-line")["class"]).to eq("day-chart-line is-unchanged")
+  end
+
   it "puts the best sector of the day first, and one without a change last" do
     Asset.find_by!(symbol: "XLK").update!(daily_change_percent: nil)
     Asset.find_by!(symbol: "XLU").update!(daily_change_percent: -0.8)

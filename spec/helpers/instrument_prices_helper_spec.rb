@@ -30,6 +30,8 @@ RSpec.describe InstrumentPricesHelper do
   it "leaves the sign out of a change too small to show", :aggregate_failures do
     expect(helper.signed_change(-0.003, points: true)).to eq("0.00 pt")
     expect(helper.signed_change(0.004)).to eq("0.00%")
+    expect([0.004, -0.004, 0.005, -0.005].map { [helper.change_direction(it), helper.change_arrow(it)] })
+      .to eq([["unchanged", nil], ["unchanged", nil], ["positive", "▲"], ["negative", "▼"]])
   end
 
   it "signs a percentage and keeps its decimals, zero counting as a rise" do

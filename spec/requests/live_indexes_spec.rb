@@ -46,6 +46,13 @@ RSpec.describe "Where the indexes stand now" do
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
   end
 
+  it "gives no direction to an index that stands where it closed", :aggregate_failures do
+    publish(live_quote("^GSPC", price: 11_400.2, previous_close: 11_400.0), live_quote("^FCHI", price: 11_880.0, previous_close: 11_400.0))
+
+    expect(ask).to include("11,400.20 Live 0.00% 5.0% below the record close of Dec 21, 2026")
+    expect(response.body.scan(/class="(positive|unchanged)"/).flatten).to contain_exactly("positive", "unchanged")
+  end
+
   it "opens at the current price in French" do
     publish(live_quote("^GSPC", price: 12_000.0, previous_close: 11_400.0), live_quote("^FCHI", price: 11_880.0, previous_close: 11_400.0))
     get "/fr/record-highs"

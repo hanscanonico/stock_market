@@ -102,6 +102,14 @@ RSpec.describe "Live quotes" do
       end
     end
 
+    it "keeps the colour of the change beside it once the close is stored", :aggregate_failures do
+      apple.update!(current_price: 100.02, current_price_date: evening.to_date, daily_change_percent: 0.02)
+      publish(live_quote("AAPL", price: 99.97, previous_close: 100.0, points: points))
+
+      expect(ask).to include("▲ +0.02%")
+      expect(response.parsed_body.at_css(".day-chart")["class"].split).to include("is-positive")
+    end
+
     it "has its place kept after the opening, until there are prices enough" do
       room = [10.minutes, 46.minutes].map do |open_for|
         publish(live_quote("AAPL", points: points.first(1), opens_at: open_for.ago))

@@ -28,6 +28,8 @@ RSpec.describe "Live markets" do
 
     expect(strip).to eq(["S&P 500 102.50 +2.50% Live", "Nasdaq 100.00 +1.50% Close Dec 22", "Dow Jones 100.00 0.00% Close Dec 23",
                          "Bitcoin $100.00 +1.50% Close Dec 22", "Gold $97.00 -3.00% Delayed", "EUR/USD $100.0000 +1.50% Close Dec 22"])
+    expect(response.parsed_body.css(".market-strip-change").map { it["class"].split.last })
+      .to eq(%w[positive positive unchanged positive negative positive])
   end
 
   it "puts Paris first in French" do

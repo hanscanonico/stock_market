@@ -46,7 +46,7 @@ RSpec.describe "The unit of each kind of instrument" do
     seed(:interest_rate, "^TNX", "USD", base: 4.988, high: 4.99, before_last: 4.988, last: 4.985)
     visit "/instruments/%5ETNX"
 
-    expect(hero).to include("▲ 0.00 pt")
+    expect(find(".asset-delta.is-unchanged")).to have_text("0.00 pt", exact: false).and have_no_text("▲")
     expect(returns.last).to eq("0.00 pt")
     expect(page).to have_no_css(".returns-value.neg")
   end

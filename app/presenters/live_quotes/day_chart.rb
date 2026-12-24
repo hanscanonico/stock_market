@@ -7,13 +7,19 @@ module LiveQuotes
     HEIGHT = 100
     FEWEST_POINTS = 3
     SHORTEST = 10.minutes
+    # A share of the price: the height of the box is never less, so that a calm day looks calm.
+    LEAST_RANGE = 0.004
     # Small charts have room for the low and the high of every half-hour.
     SKETCHED = 6
 
+    attr_reader :change
+
     delegate :previous_close, :price, to: :@quote
 
-    def initialize(quote)
+    # +change+ is the one written beside the chart: once the close is stored, no longer the quote's own.
+    def initialize(quote, change: 0)
       @quote = quote
+      @change = change
     end
 
     def period = :day
@@ -42,7 +48,6 @@ module LiveQuotes
 
     def previous_close_height = height_of(previous_close)
     def first_price = prices.first
-    def falling? = price < previous_close
     def starts_at = at_exchange(span.begin)
     def ends_at = at_exchange(span.end)
 
@@ -65,10 +70,17 @@ module LiveQuotes
     def across(at) = ((at - span.begin) * WIDTH / (span.end - span.begin).to_f).clamp(0, WIDTH).round(1)
 
     def height_of(price)
-      low, high = [*prices, previous_close].minmax
-      return HEIGHT / 2 if low == high
+      return HEIGHT / 2 if heights.begin == heights.end
 
-      ((high - price) * HEIGHT / (high - low)).round(1)
+      ((heights.end - price) * HEIGHT / (heights.end - heights.begin)).round(1)
+    end
+
+    def heights
+      @heights ||= begin
+        low, high = [*prices, previous_close].minmax
+        room = [((previous_close.abs * LEAST_RANGE) - (high - low)) / 2, 0].max
+        (low - room)..(high + room)
+      end
     end
   end
 end

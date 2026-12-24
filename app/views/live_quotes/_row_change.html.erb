@@ -1,6 +1,6 @@
 <% if (change = live.change) %>
-  <span class="<%= change.negative? ? "negative" : "positive" %>">
-    <%= change.negative? ? "▼" : "▲" %> <%= signed_change(change, points: live.asset.rate?) %>
+  <span class="<%= change_direction(change) %>">
+    <%= change_arrow(change) %> <%= signed_change(change, points: live.asset.rate?) %>
   </span>
 <% else %>
   <span class="text-muted">—</span>

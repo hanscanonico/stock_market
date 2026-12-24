@@ -40,9 +40,12 @@ RSpec.describe LiveQuotes::DayChart do
     expect(chart([101.0, 103.0, 102.0], price: 105.0, previous_close: 110.0)).to have_attributes(previous_close_height: 0.0)
   end
 
-  it "falls below the previous close", :aggregate_failures do
-    expect(chart([100.0] * 3, price: 99.0, previous_close: 100.0)).to be_falling
-    expect(chart([100.0] * 3, price: 100.0, previous_close: 100.0)).not_to be_falling
+  it "keeps a calm day in the middle of its box, and fills it from a move of 0.4%", :aggregate_failures do
+    calm = chart([5.0, 5.002, 4.998], price: 5.0, previous_close: 5.0)
+    expect(calm.line.split.map { it.split(",").last }).to eq(%w[50.0 40.0 60.0 50.0])
+    expect(calm).to have_attributes(previous_close_height: 50.0)
+
+    expect(chart([100.0, 100.4, 100.1], price: 100.2, previous_close: 100.0).line.split.map { it.split(",").last }).to eq(%w[100.0 0.0 75.0 50.0])
   end
 
   it "leaves out points after the price it ends at" do
@@ -50,7 +53,7 @@ RSpec.describe LiveQuotes::DayChart do
   end
 
   it "draws a price that hasn't moved" do
-    expect(chart([100.0] * 3, price: 100.0, previous_close: 100.0).line).to end_with(",50")
+    expect(chart([100.0] * 3, price: 100.0, previous_close: 100.0).line).to end_with(",50.0")
   end
 
   # The source gives the last session's prices with the hours of the next one.

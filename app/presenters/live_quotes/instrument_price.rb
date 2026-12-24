@@ -74,10 +74,10 @@ module LiveQuotes
     def day_chart
       return @day_chart if defined?(@day_chart)
 
-      @day_chart = (DayChart.new(@quote).then { |chart| chart if chart.drawable? } if same_session?)
+      @day_chart = (drawable(DayChart.new(@quote, change: change || 0)) if same_session?)
     end
 
-    def week_chart = (WeekChart.new(@quote, @week).then { |chart| chart if chart.drawable? } if @quote && @week)
+    def week_chart = (drawable(WeekChart.new(@quote, @week, points: asset.rate?)) if @quote && @week)
     def chart = @chart ||= period == :week ? week_chart : day_chart
 
     # Room is kept for a chart on its way, so that it doesn't push the page down.
@@ -128,6 +128,8 @@ module LiveQuotes
 
       quoted? ? day_in_progress.present? : date.present? && date >= Asset.stale_cutoff
     end
+
+    def drawable(chart) = (chart if chart.drawable?)
 
     def split_today?
       asset.traded_by_ticker? && !SAME_SCALE.cover?(@quote.previous_close / asset.current_price)
