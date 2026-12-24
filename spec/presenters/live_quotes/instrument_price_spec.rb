@@ -7,6 +7,31 @@ RSpec.describe LiveQuotes::InstrumentPrice do
 
   include_context "with live quotes"
 
+  describe "#day_chart" do
+    let(:evening) { Time.utc(2026, 12, 23, 21) }
+
+    # By the source the price fell from 125 to 100, and by our closes, adjusted for a huge dividend, it rose from 80.
+    def dashed_close(asset, days: [Date.new(2026, 12, 22), Date.new(2026, 12, 23)])
+      travel_to(evening + 7.hours)
+      seed_asset_values(asset, days) { |_date, i| { close: [80.0, 100.0][i] } }
+      asset.refresh_price_cache!
+      points = [3, 2, 1].map { |hours| [(evening - hours.hours).to_i, 100.0 + hours] }
+      quote = live_quote(asset.symbol, price: 100.0, previous_close: 125.0, points: points, at: evening,
+                                       opens_at: evening - 6.5.hours, closes_at: evening)
+      described_class.new(asset: asset, quote: quote).day_chart.previous_close
+    end
+
+    it "has its dashed line where the stored change of a share or a fund puts it", :aggregate_failures do
+      expect(dashed_close(create(:stock))).to eq(80)
+      expect(dashed_close(create(:etf))).to eq(80)
+    end
+
+    it "keeps the source's previous close until ours is stored, and for what pays no dividend", :aggregate_failures do
+      expect(dashed_close(create(:stock), days: [Date.new(2026, 12, 22)])).to eq(125)
+      expect(dashed_close(create(:foreign_exchange))).to eq(125)
+    end
+  end
+
   describe "#day_in_progress" do
     def day_in_progress(asset, at:, last_close:, previous_close: 100.0, zone: "America/New_York")
       travel_to(at)
