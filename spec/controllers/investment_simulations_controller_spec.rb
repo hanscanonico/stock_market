@@ -24,12 +24,6 @@ RSpec.describe InvestmentSimulationsController do
       expect(assigns(:sim).frequency).to eq("monthly")
     end
 
-    it "sets quick_select_base_params" do
-      get :index
-
-      expect(assigns(:sim).quick_select_base_params).to be_a(Hash)
-    end
-
     context "without stock_id" do
       it "does not assign stock or result" do
         get :index

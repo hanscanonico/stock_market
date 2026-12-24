@@ -27,9 +27,10 @@ module Charts
       labels = filtered_data[:dates].map { |date| date.strftime("%Y-%m-%d") }
 
       datasets = [
-        build_dataset(label: @asset.processed_name, data: comparable(filtered_data[:main_prices]), type: :main),
+        build_dataset(label: @asset.processed_name, data: comparable(filtered_data[:main_prices]),
+                      border_color: OptionsBuilderService::EMERALD),
         build_dataset(label: @comparison_asset.processed_name, data: comparable(filtered_data[:comparison_prices]),
-                      type: :comparison)
+                      border_color: OptionsBuilderService::SLATE)
       ]
 
       { labels: labels, datasets: datasets }
@@ -39,18 +40,14 @@ module Charts
       labels = @asset_values.map { |v| v.date.strftime("%Y-%m-%d") }
       prices = @asset_values.map(&:close)
 
-      border_color = trend_color(prices)
-      datasets = [
-        build_dataset(label: @asset.processed_name, data: prices, border_color: border_color)
-      ]
+      datasets = [build_dataset(label: @asset.processed_name, data: prices, border_color: trend_color(prices))]
 
       { labels: labels, datasets: datasets }
     end
 
     def trend_color(prices)
-      return nil unless prices.size >= 2 && prices.first && prices.last
-
-      Charts::OptionsBuilderService.trend_colors(prices.last >= prices.first)[:border]
+      falling = prices.any? && prices.last < prices.first
+      falling ? OptionsBuilderService::TERRACOTTA : OptionsBuilderService::EMERALD
     end
 
     # Two rates already share a unit, and a rate that starts near zero would grow by thousands of percent.

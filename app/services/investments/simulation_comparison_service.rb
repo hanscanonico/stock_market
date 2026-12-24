@@ -39,7 +39,7 @@ module Investments
       build_dataset(
         label: I18n.t("investment_simulations.chart.comparison_portfolio_value", name: name),
         data: data,
-        border_color: Charts::OptionsBuilderService.dataset_colors(:comparison)[:border]
+        border_color: Charts::OptionsBuilderService::SLATE
       )
     end
   end

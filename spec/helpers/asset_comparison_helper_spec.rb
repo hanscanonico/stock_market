@@ -35,16 +35,6 @@ RSpec.describe AssetComparisonHelper do
     end
   end
 
-  describe "#formatted_price_difference" do
-    it "formats positive price difference" do
-      expect(helper.formatted_price_difference(25.50)).to eq("$+25.50")
-    end
-
-    it "formats negative price difference" do
-      expect(helper.formatted_price_difference(-10.25)).to eq("$-10.25")
-    end
-  end
-
   describe "#comparison_winner_text" do
     let(:stock) { build(:stock, name: "Apple Inc.") }
     let(:comparison_asset) { build(:stock, name: "Microsoft Corp.") }

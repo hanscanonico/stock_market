@@ -11,10 +11,6 @@ module AssetComparisonHelper
     tag.span("#{format('%+.2f', change.zero? ? 0 : change)}%", class: comparison_value_class(change))
   end
 
-  def formatted_price_difference(value, currency = "USD")
-    "#{currency_unit(currency)}#{format('%+.2f', value)}"
-  end
-
   def comparison_period_text(period)
     t("assets.show.comparison.period", from: l(period[:from], format: :session), to: l(period[:to], format: :session))
   end

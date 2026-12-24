@@ -12,7 +12,6 @@ class SavedScreener < ApplicationRecord
   enum :comparator, IndicatorAlert::COMPARATORS.index_with { |c| c }, prefix: false, validate: { allow_nil: true }
 
   scope :active, -> { where(active: true) }
-  scope :notifying, -> { active.where(notify: true) }
 
   before_validation :clamp_notify_to_plan, if: -> { new_record? || notify_changed? }
 

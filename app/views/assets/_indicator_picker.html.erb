@@ -1,5 +1,4 @@
-<div data-controller="indicator-picker"
-     data-indicator-picker-symbol-value="<%= @show.asset.symbol %>">
+<div data-controller="indicator-picker">
   <button type="button" class="btn btn-outline btn-sm indicator-picker-btn"
           data-action="click->indicator-picker#open">
     + <%= t("indicator_picker.add_indicator") %>
@@ -23,7 +22,7 @@
                data-action="input->indicator-picker#filter">
       </div>
 
-      <div class="indicator-picker-list" data-indicator-picker-target="list">
+      <div class="indicator-picker-list">
         <% IndicatorConfig.grouped_configs.each do |group, configs| %>
           <div class="indicator-picker-group" data-indicator-picker-target="group">
             <p class="indicator-picker-group-label"><%= t("indicator_groups.#{group}") %></p>
