@@ -1,0 +1,33 @@
+<p class="text-xs text-muted text-right mb-1"><%= arena_valued_on(page) %></p>
+<div class="assets-table-container arena-compact">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th><%= t("arena.claude.purchases.instrument") %></th>
+        <th class="text-right"><%= t("arena.stock_picks.holdings.held_by") %></th>
+        <th class="text-right"><%= t("arena.stock_picks.holdings.change") %></th>
+        <th class="text-right"><%= t("arena.claude.purchases.benchmark") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.holdings.each do |holding| %>
+        <tr>
+          <th scope="row">
+            <%= link_to holding.asset.symbol, instrument_path(symbol: holding.asset.symbol), class: "font-mono" %>
+            <span class="arena-horizon-links"><%= holding.asset.processed_name %></span>
+          </th>
+          <td class="text-right">
+            <span class="font-mono nowrap"><%= t("arena.table.beaten_of", beaten: holding.held_by, count: page.agents_count) %></span>
+            <span class="arena-horizon-links text-muted"><%= holding.models.join(", ") %></span>
+          </td>
+          <td class="font-mono text-right nowrap <%= arena_return_class(holding.change) %>"><%= arena_pct(holding.change) %></td>
+          <td class="font-mono text-right nowrap"><%= arena_pct(holding.benchmark) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="text-sm mt-4 mb-2"><%= t("arena.stock_picks.holdings.sold") %></p>
+<div class="arena-notes text-xs text-muted">
+  <p><%= arena_prices_note(page) %> <%= t("arena.stock_picks.holdings.note") %></p>
+</div>

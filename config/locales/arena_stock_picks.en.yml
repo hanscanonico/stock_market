@@ -24,7 +24,7 @@ en:
         held_by: "Held by"
         change: "Since bought"
         sold: "This table leaves out everything Claude has already sold, so it says less than the record above."
-        note: "The change runs from the close on the day of the purchase to the latest close, averaged over the agents that hold the instrument now. The average leaves out a purchase without a later close, and a dash means that every purchase was made at the latest close. Dividends from stocks and ETFs are included, and trading costs are not. An instrument is measured in its own currency and the S&P 500 in dollars. An agent starts again with new purchases at each round, so it may have held an instrument for longer."
+        note: "The change runs from the close on the day of the purchase to the prices dated above the table, averaged over the agents that hold the instrument now. The average leaves out a purchase without a later close, and a dash means that there is none yet. Dividends from stocks and ETFs are included, and trading costs are not. An instrument is measured in its own currency and the S&P 500 in dollars. An agent starts again with new purchases at each round, so it may have held an instrument for longer."
       trades:
         title: "What changed on %{date}"
         bought: "Bought"

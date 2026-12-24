@@ -34,6 +34,13 @@ module Arena
                              .sort_by { |held| [-held.held_by, -(held.change || -Float::INFINITY), held.asset.symbol] }
     end
 
+    # How the prices of the moment change the table.
+    def live
+      @live ||= LivePurchases.new(positions.map(&:asset).uniq)
+    end
+
+    def valued_on = live.last_close_on
+
     def held_on
       @held_on ||= Snapshot.where(round: open_rounds).maximum(:date)
     end
@@ -91,7 +98,8 @@ module Arena
     end
 
     def rows
-      @rows ||= PurchaseOutcomesService.call(round_ids: open_rounds.ids, still_held: true).index_by(&:asset_id)
+      @rows ||= PurchaseOutcomesService.call(round_ids: open_rounds.ids, still_held: true)
+                                       .map { |row| live.carry_on(row) }.index_by(&:asset_id)
     end
 
     def positions
