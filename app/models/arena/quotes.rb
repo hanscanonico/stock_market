@@ -37,6 +37,25 @@ module Arena
       !untraded_move?(asset, point) && !implausible?(bar.close, prior&.close)
     end
 
+    # The close valuation reads for the newest bar of +point+, and the date of the bar it comes from.
+    def self.valued_close(asset, point)
+      untraded_move?(asset, point) ? [point.prev_close, point.prev_date] : plausible_close(point)
+    end
+
+    # A jump the newest bar undoes was the bad bar, so the newest close stands; otherwise the newest is the bad one.
+    def self.plausible_close(point)
+      if !implausible?(point.close, point.prev_close) || undoes_spike?(point)
+        [point.close, point.date]
+      else
+        [point.prev_close, point.prev_date]
+      end
+    end
+
+    def self.undoes_spike?(point)
+      point.prev_prev_close.present? && !implausible?(point.close, point.prev_prev_close)
+    end
+    private_class_method :plausible_close, :undoes_spike?
+
     def initialize(market:, on:)
       @market = market
       @on = on
@@ -66,19 +85,18 @@ module Arena
         return Quote.new(close: nil, date: nil, usd_close: nil, reason: "missing_price", point: point)
       end
 
-      close, date, reason = usable_close(point, untraded: self.class.untraded_move?(asset, point))
+      close, date = self.class.valued_close(asset, point)
+      reason = refusal(point, untraded: self.class.untraded_move?(asset, point))
       reason ||= "missing_fx_rate" if rate.nil?
       Quote.new(close: close, date: date, usd_close: rate && (close.to_d * rate.to_d), reason: reason, point: point)
     end
 
-    def usable_close(point, untraded:)
-      close, date = untraded ? [point.prev_close, point.prev_date] : plausible_close(point)
-      reason = if point.date < @on - MAX_STALENESS_DAYS then "stale_price"
-               elsif untraded then "untraded_move"
-               elsif self.class.implausible?(point.close, point.prev_close) then "implausible_move"
-               elsif frozen?(point) then "frozen_price"
-               end
-      [close, date, reason]
+    def refusal(point, untraded:)
+      if point.date < @on - MAX_STALENESS_DAYS then "stale_price"
+      elsif untraded then "untraded_move"
+      elsif self.class.implausible?(point.close, point.prev_close) then "implausible_move"
+      elsif frozen?(point) then "frozen_price"
+      end
     end
 
     # The previous session repeated, or a close with nothing traded: what Yahoo serves for a halted or delisted stock.
@@ -86,19 +104,6 @@ module Arena
       volume = point.volume.to_i
       point.prev_close.present? && point.close.to_d == point.prev_close.to_d &&
         (volume.zero? || volume == point.prev_volume.to_i)
-    end
-
-    # A jump the newest bar undoes was the bad bar, so the newest close stands; otherwise the newest is the bad one.
-    def plausible_close(point)
-      if !self.class.implausible?(point.close, point.prev_close) || undoes_spike?(point)
-        [point.close, point.date]
-      else
-        [point.prev_close, point.prev_date]
-      end
-    end
-
-    def undoes_spike?(point)
-      point.prev_prev_close.present? && !self.class.implausible?(point.close, point.prev_prev_close)
     end
   end
 end
