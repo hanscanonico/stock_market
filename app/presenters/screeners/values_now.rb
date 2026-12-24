@@ -10,7 +10,8 @@ module Screeners
 
     def initialize(criteria, list)
       @criteria = criteria
-      @followed = list.symbols.any? && LiveQuotes::Board.enabled? && criteria.price_alone?
+      @followed = list.symbols.any? && LiveQuotes::Board.enabled? &&
+                  list.prices.any? { |live| criteria.readable_in_session_of?(live.asset) }
       @days = followed? ? days_in_progress(list) : {}
     end
 
@@ -24,7 +25,10 @@ module Screeners
 
     private
 
-    def days_in_progress(list) = list.prices.to_h { |live| [live.asset, live.day_in_progress] }.compact
+    def days_in_progress(list)
+      list.prices.to_h { |live| [live.asset, live.day_in_progress] }.compact
+          .select { |_asset, day| @criteria.readable_from?(day) }
+    end
 
     def answers
       @answers ||= begin

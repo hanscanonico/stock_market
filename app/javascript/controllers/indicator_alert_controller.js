@@ -6,7 +6,7 @@ export default class extends Controller {
     "rightTypeRadio", "thresholdField", "seriesField",
     "compareKindSelect", "comparePeriodField", "comparePeriodInput",
     "compareOutputField", "compareOutputSelect",
-    "sessionField", "closesOnly",
+    "sessionField", "closesOnly", "rangeOnly",
     "registry"
   ]
 
@@ -114,14 +114,17 @@ export default class extends Controller {
     this.#syncSession()
   }
 
-  // The check during the session is offered to indicators that can do with a price.
+  // The check during the session is offered to indicators that can read a day in progress.
   #syncSession() {
     if (!this.hasSessionFieldTarget) return
 
-    const sides = [this.kindSelectTarget, this.compareKindSelectTarget].filter(select => select.value && !select.disabled)
-    const offered = sides.every(({ value }) => value === "price" || this.#registry()[value].price_alone)
+    const configs = [this.kindSelectTarget, this.compareKindSelectTarget]
+      .filter(({ value, disabled }) => value && value !== "price" && !disabled)
+      .map(({ value }) => this.#registry()[value])
+    const offered = configs.every(config => config.reads_days_in_progress)
     this.#showSide(this.sessionFieldTarget, offered)
     this.closesOnlyTarget.hidden = offered
+    this.rangeOnlyTarget.hidden = !configs.some(config => config.needs_range)
   }
 
   // Disabled as well as hidden, so the side not chosen is not submitted but keeps what was typed.

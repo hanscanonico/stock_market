@@ -85,10 +85,10 @@ RSpec.describe LiveQuotes::InstrumentPrice do
   end
 
   describe "#day_in_progress" do
-    def day_in_progress(asset, at:, last_close:, previous_close: 100.0, zone: "America/New_York")
+    def day_in_progress(asset, at:, last_close:, previous_close: 100.0, zone: "America/New_York", **)
       travel_to(at)
       asset.update!(current_price: 100, current_price_date: last_close)
-      quote = live_quote(asset.symbol, price: 104.123456, previous_close: previous_close, zone: zone)
+      quote = live_quote(asset.symbol, price: 104.123456, previous_close: previous_close, zone: zone, **)
       described_class.new(asset: asset, quote: quote).day_in_progress
     end
 
@@ -98,6 +98,15 @@ RSpec.describe LiveQuotes::InstrumentPrice do
     it "is today's bar at the price of the moment, as a close would be stored" do
       expect(day_in_progress(create(:stock), at: monday, last_close: friday))
         .to eq(Assets::Value::Bar.new(date: Date.new(2026, 12, 14), close: BigDecimal("104.1235")))
+    end
+
+    it "has the day's low and high, no nearer than the price, for an asset whose own they are", :aggregate_failures do
+      range = { at: monday, last_close: friday, low: 99.5, high: 104.0 }
+
+      expect(day_in_progress(create(:stock), **range)).to have_attributes(low: 99.5, high: BigDecimal("104.1235"))
+      expect(day_in_progress(create(:stock), **range, low: 104.2, high: 104.3))
+        .to have_attributes(low: BigDecimal("104.1235"), high: 104.3)
+      expect(day_in_progress(create(:commodity), **range, previous_close: 100.0)).to have_attributes(low: nil, high: nil)
     end
 
     it "waits for the close of the day before", :aggregate_failures do

@@ -108,7 +108,7 @@ module IndicatorAlertsHelper
       outputs = config.alert_outputs.map { |key, i18n_key| [t(i18n_key), key] }
       [config.kind.to_s, { periods: config.selectable_periods, outputs: outputs,
                            default_period: config.default_period, max_period: config.workable_periods&.max,
-                           price_alone: config.price_alone? }]
+                           reads_days_in_progress: config.reads_days_in_progress?, needs_range: config.needs_range? }]
     end
     registry.to_json
   end

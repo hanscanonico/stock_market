@@ -238,7 +238,7 @@ stochastic-oscillator:
   category: technical_analysis
   slugs: { en: stochastic-oscillator, fr: oscillateur-stochastique }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-24
   related: [rsi-indicator, macd-indicator, best-technical-indicators]
   instruments: [AAPL, "^GSPC", BTC-USD]
 

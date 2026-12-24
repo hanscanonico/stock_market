@@ -99,19 +99,24 @@ RSpec.describe "Indicator registry contract" do
 
   last_values = ->(config, rows) { config.compute(asset_values: rows, period: periods_for.call(config).first).transform_values(&:last) }
 
-  # What stands for a day still in progress is its price, with nothing else (IndicatorAlerts::ValuesNow).
-  as_a_price_alone = lambda do |config, bars|
-    price = bar.new(date: bars.last.date, close: bars.last.close)
-    last_values.call(config, [*bars[..-2], price]) == last_values.call(config, bars)
+  # What stands for a day still in progress is its price, with its high and low or with nothing else.
+  read_from = lambda do |config, bars, fields|
+    day = bar.new(date: bars.last.date, **bars.last.to_h.slice(*fields))
+    last_values.call(config, [*bars[..-2], day]) == last_values.call(config, bars)
   rescue NoMethodError, TypeError, ArgumentError
     false
   end
 
-  IndicatorConfig::REGISTRY.each_value do |config|
-    it "says whether #{config.kind} can read a day in progress from its price" do
-      days = histories.flat_map { |bars| (0..4).map { |back| bars[..-(back + 1)].last(400) } }
+  # They follow the size of the day's range, always too small before the close (ADR 0032).
+  measures_of_the_range = %i[atr mass_index chaikin_volatility elder_ray keltner_channels]
 
-      expect(config.price_alone?).to be(days.all? { |bars| as_a_price_alone.call(config, bars) })
+  IndicatorConfig::REGISTRY.each_value do |config|
+    it "says what #{config.kind} needs to read a day in progress" do
+      days = histories.flat_map { |bars| (0..4).map { |back| bars[..-(back + 1)].last(400) } }
+      needs = { "price" => %i[close], "range" => %i[close high low] }
+              .find { |_need, fields| days.all? { |bars| read_from.call(config, bars, fields) } }&.first
+
+      expect(config.day_so_far).to eq(measures_of_the_range.include?(config.kind) ? nil : needs)
     end
   end
 

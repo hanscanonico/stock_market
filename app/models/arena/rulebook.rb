@@ -92,8 +92,8 @@ module Arena
       @rules ||= buy + sell
     end
 
-    # Whether a price is all it takes to read the rules.
-    def price_alone? = rules.all?(&:price_alone?)
+    # Whether +bar+, that of a day in progress, holds what the rules read.
+    def readable_from?(bar) = rules.all? { |rule| rule.readable_from?(bar) }
 
     def rows_needed
       rules.flat_map(&:indicator_specs).map { |spec| Indicators::ConditionEvaluationService.window_for(spec) }.max || 0

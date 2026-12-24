@@ -2,7 +2,7 @@
 sma:
   abbr: SMA
   calculator: Indicators::SmaCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     value: alerts.metrics.value
   periods:
@@ -20,7 +20,7 @@ sma:
 ema:
   abbr: EMA
   calculator: Indicators::EmaCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     value: alerts.metrics.value
   periods:
@@ -39,7 +39,7 @@ ema:
 rsi:
   abbr: RSI
   calculator: Indicators::RsiCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     value: alerts.metrics.value
   periods:
@@ -71,7 +71,7 @@ rsi:
 macd:
   abbr: MACD
   calculator: Indicators::MacdCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     macd: alerts.metrics.macd_line
     signal: alerts.metrics.signal
@@ -101,7 +101,7 @@ macd:
 bollinger_bands:
   abbr: BB
   calculator: Indicators::BollingerBandsCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     middle: alerts.metrics.band_middle
     upper: alerts.metrics.band_upper
@@ -127,6 +127,7 @@ bollinger_bands:
   group: volatility
 stochastic:
   abbr: Stoch
+  day_so_far: range
   calculator: Indicators::StochasticCalculatorService
   outputs:
     k: alerts.metrics.stoch_k
@@ -184,6 +185,7 @@ atr:
   group: volatility
 adx:
   abbr: ADX
+  day_so_far: range
   calculator: Indicators::AdxCalculatorService
   outputs:
     adx: alerts.metrics.adx_line
@@ -214,6 +216,7 @@ adx:
   group: trend
 parabolic_sar:
   abbr: PSAR
+  day_so_far: range
   calculator: Indicators::ParabolicSarCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -228,6 +231,7 @@ parabolic_sar:
     max: 0.2
 ichimoku:
   abbr: Ichimoku
+  day_so_far: range
   calculator: Indicators::IchimokuCalculatorService
   outputs:
     tenkan: alerts.metrics.tenkan
@@ -264,6 +268,7 @@ ichimoku:
     senkou_b: 52
 cci:
   abbr: CCI
+  day_so_far: range
   calculator: Indicators::CciCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -329,6 +334,7 @@ mfi:
   group: volume
 williams_r:
   abbr: "%R"
+  day_so_far: range
   calculator: Indicators::WilliamsRCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -396,6 +402,7 @@ keltner_channels:
     multiplier: 2.0
 aroon:
   abbr: Aroon
+  day_so_far: range
   calculator: Indicators::AroonCalculatorService
   outputs:
     up: alerts.metrics.aroon_up
@@ -433,7 +440,7 @@ aroon:
 stochastic_rsi:
   abbr: StochRSI
   calculator: Indicators::StochasticRsiCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     k: alerts.metrics.stoch_k
     d: alerts.metrics.stoch_d
@@ -469,6 +476,7 @@ stochastic_rsi:
   group: momentum
 supertrend:
   abbr: Supertrend
+  day_so_far: range
   calculator: Indicators::SupertrendCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -482,6 +490,7 @@ supertrend:
     multiplier: 3.0
 donchian_channels:
   abbr: DC
+  day_so_far: range
   calculator: Indicators::DonchianChannelsCalculatorService
   outputs:
     upper: alerts.metrics.band_upper
@@ -536,7 +545,7 @@ cmf:
 roc:
   abbr: ROC
   calculator: Indicators::RocCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     value: alerts.metrics.value
   periods:
@@ -555,6 +564,7 @@ roc:
   group: momentum
 awesome_oscillator:
   abbr: AO
+  day_so_far: range
   calculator: Indicators::AwesomeOscillatorCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -570,7 +580,7 @@ awesome_oscillator:
 wma:
   abbr: WMA
   calculator: Indicators::WmaCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     value: alerts.metrics.value
   periods:
@@ -588,7 +598,7 @@ wma:
 hma:
   abbr: HMA
   calculator: Indicators::HmaCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     value: alerts.metrics.value
   periods:
@@ -607,7 +617,7 @@ hma:
 dema:
   abbr: DEMA
   calculator: Indicators::DemaCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     value: alerts.metrics.value
   periods:
@@ -626,7 +636,7 @@ dema:
 tema:
   abbr: TEMA
   calculator: Indicators::TemaCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     value: alerts.metrics.value
   periods:
@@ -645,7 +655,7 @@ tema:
 trix:
   abbr: TRIX
   calculator: Indicators::TrixCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     value: alerts.metrics.value
   periods:
@@ -665,7 +675,7 @@ trix:
 ppo:
   abbr: PPO
   calculator: Indicators::PpoCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     ppo: alerts.metrics.ppo_line
     signal: alerts.metrics.signal
@@ -695,7 +705,7 @@ ppo:
 dpo:
   abbr: DPO
   calculator: Indicators::DpoCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     value: alerts.metrics.value
   periods:
@@ -716,7 +726,7 @@ dpo:
 tsi:
   abbr: TSI
   calculator: Indicators::TsiCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     value: alerts.metrics.value
   datasets:
@@ -729,6 +739,7 @@ tsi:
   group: momentum
 ultimate_oscillator:
   abbr: UO
+  day_so_far: range
   calculator: Indicators::UltimateOscillatorCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -752,6 +763,7 @@ ultimate_oscillator:
   group: momentum
 fisher_transform:
   abbr: Fisher
+  day_so_far: range
   calculator: Indicators::FisherTransformCalculatorService
   outputs:
     value: alerts.metrics.value
@@ -809,6 +821,7 @@ mass_index:
   group: trend
 vortex:
   abbr: Vortex
+  day_so_far: range
   calculator: Indicators::VortexCalculatorService
   outputs:
     vi_plus: alerts.metrics.vi_plus
@@ -853,7 +866,7 @@ klinger:
 standard_deviation:
   abbr: StdDev
   calculator: Indicators::StandardDeviationCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     value: alerts.metrics.value
   periods:
@@ -885,7 +898,7 @@ chaikin_volatility:
 coppock_curve:
   abbr: Coppock
   calculator: Indicators::CoppockCurveCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     value: alerts.metrics.value
   datasets:
@@ -913,7 +926,7 @@ heikin_ashi:
 pivot_points:
   abbr: PP
   calculator: Indicators::PivotPointsCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     p: alerts.metrics.pivot
     r1: alerts.metrics.r1
@@ -957,7 +970,7 @@ pivot_points:
 kama:
   abbr: KAMA
   calculator: Indicators::KamaCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     value: alerts.metrics.value
   periods:
@@ -976,7 +989,7 @@ kama:
 chande_momentum_oscillator:
   abbr: CMO
   calculator: Indicators::ChandeMomentumOscillatorCalculatorService
-  price_alone: true
+  day_so_far: price
   outputs:
     value: alerts.metrics.value
   periods:
@@ -993,6 +1006,7 @@ chande_momentum_oscillator:
   group: momentum
 choppiness_index:
   abbr: CHOP
+  day_so_far: range
   calculator: Indicators::ChoppinessIndexCalculatorService
   outputs:
     value: alerts.metrics.value

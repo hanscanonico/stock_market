@@ -33,7 +33,10 @@
       <%= f.check_box :during_session, class: "form-checkbox", aria: { describedby: "during_session_hint" } %>
       <%= t("alert_values.session.choice") %>
     </label>
-    <p id="during_session_hint" class="text-muted text-sm mt-1"><%= t("alert_values.session.hint") %></p>
+    <p id="during_session_hint" class="text-muted text-sm mt-1">
+      <%= t("alert_values.session.hint") %>
+      <span data-indicator-alert-target="rangeOnly" hidden><%= t("alert_values.session.range_only") %></span>
+    </p>
   </div>
   <p class="text-muted text-sm mb-4" data-indicator-alert-target="closesOnly" hidden><%= t("alert_values.session.closes_only") %></p>
 

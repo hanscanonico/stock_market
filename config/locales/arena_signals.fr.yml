@@ -37,7 +37,7 @@ fr:
         nothing: "Aucun test"
         on_asset_html: "%{asset}\_: %{tests}"
         note: "Certains prix ont 15 minutes de retard. Un test n'achète ou ne vend qu'au prix de clôture du jour."
-        waiting: "Vérifiées une fois par jour seulement, car il leur faut le plus haut et le plus bas du jour\_: %{strategies}."
+        waiting: "Pas encore vérifiées, faute du plus haut et du plus bas du jour\_: %{strategies}."
       changes:
         heading: "Derniers signaux"
         day: "Date"

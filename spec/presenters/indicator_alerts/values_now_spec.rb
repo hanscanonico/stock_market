@@ -25,7 +25,7 @@ RSpec.describe IndicatorAlerts::ValuesNow do
     alerts.map { |given| now.for(given)&.sides&.map(&:value) }
   end
 
-  def quoted_at(price) = publish(live_quote("AAPL", price: price, previous_close: closes.last))
+  def quoted_at(price, **) = publish(live_quote("AAPL", price: price, previous_close: closes.last, **))
 
   it "gives the values that a close at the current price would give", :aggregate_failures do
     rsi = alert(indicator_kind: "rsi", period: 14, threshold: 30)
@@ -44,6 +44,15 @@ RSpec.describe IndicatorAlerts::ValuesNow do
 
     expect(values(alert(indicator_kind: "mfi", period: 14, threshold: 20))).to eq([nil])
     expect(values(alert(indicator_kind: "sma", period: 20, threshold: nil, compare_kind: "vwap", compare_output: "value"))).to eq([nil])
+  end
+
+  it "gives the value that the day's high and low make, and nothing without them", :aggregate_failures do
+    lowest = alert(indicator_kind: "donchian_channels", period: 20, output: "lower", threshold: 50)
+    quoted_at(97.5)
+    expect(values(lowest)).to eq([nil])
+
+    quoted_at(97.5, low: 71.25, high: 98.0)
+    expect(values(lowest)).to eq([[71.25]])
   end
 
   it "says nothing without a price newer than the last close, nor on the day of a split", :aggregate_failures do

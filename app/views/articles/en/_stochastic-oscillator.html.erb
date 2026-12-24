@@ -187,7 +187,7 @@
   <li><strong>Using it alone.</strong> The stochastic has no notion of trend. Pair it with a trend filter and a stop based on volatility, such as the <%= link_to_article "average-true-range-atr", "average true range" %>.</li>
 </ul>
 
-<p>You can scan every asset for a stochastic condition, such as %K crossing above %D or %K below 20, with the screener, and get an email when it happens on a single stock with an indicator alert. Both work on end-of-day data.</p>
+<p>You can scan every asset for a stochastic condition, such as %K crossing above %D or %K below 20, with the screener, and get an email when it happens on a single stock with an indicator alert. Both work on daily closes. During the session, the screener also gives each match's value at the current price, and an alert can check the condition if you ask.</p>
 
 <p class="article-cta"><%= link_to "Scan for stochastic signals", screeners_path, class: "btn btn-primary" %></p>
 

@@ -40,6 +40,19 @@ RSpec.describe CheckSessionAlertsJob do
     expect(waiting.reload.last_triggered_at).to be_nil
   end
 
+  it "reads the day's high and low, from ten minutes after the opening", :aggregate_failures do
+    alert = crossing(indicator_kind: "donchian_channels", output: "upper", threshold: 124)
+    crossing(indicator_kind: "donchian_channels", output: "lower", comparator: "crosses_below", threshold: 50)
+    quoted_at(120.0, low: 99.0, high: 125.0, opens_at: 9.minutes.ago)
+    expect { described_class.perform_now }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+
+    quoted_at(120.0, low: 99.0, high: 125.0, opens_at: 10.minutes.ago)
+    price = { asset_id: asset.id, price: 120.0, low: 99.0, high: 125.0, at: Time.current.in_time_zone("America/New_York") }
+    expect { described_class.perform_now }
+      .to have_enqueued_mail(IndicatorAlertMailer, :triggered).with(user, [alert], [price])
+    expect(alert.reload.last_value).to eq(125)
+  end
+
   it "leaves the close of the same day nothing to add" do
     crossing(cooldown_hours: 1)
     quoted_at(120.0)

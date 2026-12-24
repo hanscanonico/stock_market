@@ -37,7 +37,7 @@ en:
         nothing: "None"
         on_asset_html: "%{asset}: %{tests}"
         note: "Some prices come 15 minutes late. A test only trades at the closing price of the day."
-        waiting: "Checked once a day only, as they need the day's high and low: %{strategies}."
+        waiting: "Not checked yet, as the day's high and low aren't in: %{strategies}."
       changes:
         heading: "Latest signals"
         day: "Date"

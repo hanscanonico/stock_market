@@ -41,12 +41,20 @@ RSpec.describe Arena::SignalsNow do
     expect(keys(now.selling)).to eq("SPY" => %w[ema_9_21])
   end
 
-  it "leaves out a strategy that needs more than a price, and names it", :aggregate_failures do
+  it "names a strategy that waits for the day's high and low", :aggregate_failures do
     store("supertrend", "SPY", { "2026-12-01" => "buy" })
     price_of("SPY", 50.0)
 
     expect(now.checked.map { |position| position.result.example_key }).to match_array(%w[breakout rsi_30_70])
     expect(now.waiting.map(&:key)).to eq(%w[supertrend])
+  end
+
+  it "reads the day's high and low once they are there", :aggregate_failures do
+    store("supertrend", "SPY", { "2026-12-01" => "buy" })
+    price_of("SPY", 50.0, low: 49.0, high: 101.0)
+
+    expect(keys(now.selling)["SPY"]).to include("supertrend")
+    expect(now.waiting).to be_empty
   end
 
   it "leaves out an asset without a price of the day" do

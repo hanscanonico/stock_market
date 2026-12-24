@@ -3,7 +3,7 @@ en:
     alerts:
       heading: "Get an email when it happens"
       limits: "No alert covers these limits: they depend on when it was bought."
-      body: "We check every close and email you early the next morning if the condition was met. For the RSI, the MACD or a moving average, you can also ask us to check during the session. An alert doesn't know what the strategy holds, so it can come more often than the strategy trades."
+      body: "We check every close and email you early the next morning if the condition was met. For most indicators, you can also ask us to check during the session. An alert doesn't know what the strategy holds, so it can come more often than the strategy trades."
       free:
         one: "Your first alert is free."
         other: "Your first %{count} alerts are free."
