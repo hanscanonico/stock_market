@@ -38,12 +38,12 @@
     <p><%= t("arena.win_rate.why.size") %> <%= arena_win_rate_sizes(rates) %></p>
     <p><%= t("arena.win_rate.why.break_even") %></p>
     <p><%= t("arena.win_rate.why.cash") %></p>
-    <p><%= t("arena.win_rate.why.drops", calmer: arena_count(@page.widest.calmer), total: arena_count(@page.widest.total)) %></p>
+    <p><%= arena_win_rate_drops(@page) %></p>
 
     <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.stop_loss.method.heading") %></h2>
     <ul class="arena-rulebook">
       <li><%= t("arena.win_rate.method.won", stake: arena_money(Arena::Backtest::STAKE)) %></li>
-      <li><%= t("arena.win_rate.method.closed", count: Arena::Backtest::MIN_CLOSED_TRADES) %></li>
+      <li><%= arena_win_rate_left_out(@page) %></li>
       <% if @page.on_stocks %><li><%= t("arena.buy_and_hold.method.missing") %></li><% end %>
       <li><%= t("arena.stop_loss.method.limits") %></li>
     </ul>

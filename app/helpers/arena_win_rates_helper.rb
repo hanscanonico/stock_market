@@ -45,6 +45,16 @@ module ArenaWinRatesHelper
                                          seldom: arena_share(rates.seldom.beat_pct))
   end
 
+  def arena_win_rate_drops(page)
+    t(page.on_stocks ? "arena.win_rate.on_stocks.drops" : "arena.win_rate.why.drops",
+      calmer: arena_count(page.widest.calmer), total: arena_count(page.widest.total))
+  end
+
+  def arena_win_rate_left_out(page)
+    t(page.on_stocks ? "arena.win_rate.on_stocks.closed" : "arena.win_rate.method.closed",
+      count: Arena::Backtest::MIN_CLOSED_TRADES)
+  end
+
   def arena_win_rate_losses(rates)
     t("arena.win_rate.on_stocks.lost", often: arena_share(rates.often.lost_pct),
                                        seldom: arena_share(rates.seldom.lost_pct))

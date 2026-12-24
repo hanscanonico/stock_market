@@ -17,10 +17,12 @@ en:
         kept: "Final amount vs holding"
         note: "The final amount and the time invested are medians, the middle value of each group. A final amount of 50% means the strategy ended with half of what simply holding the asset left."
       on_stocks:
-        answer: "On %{stocks} US stocks, strategies that won more than half of their trades made more than simply holding the stock in %{often} of the tests. The others did in %{seldom}."
-        scope: "%{strategies} well-known strategies, one asset at a time: first on %{stocks} US stocks, then on %{assets} assets of every kind, such as the S&P 500, gold and bitcoin."
+        answer: "On %{stocks} US stocks, strategies made more than simply holding in %{often} of the tests where they won more than half of their trades, and in %{seldom} of the others."
+        scope: "%{strategies} well-known strategies, one asset at a time: first on %{stocks} US stocks, then on %{assets} well-known assets such as the S&P 500, gold and bitcoin."
         lost: "%{often} of the tests that won more than half of their trades lost money, against %{seldom} of the others."
         note: "The winning trades are counted over every trade closed on these stocks. The typical final amount is what %{stake} became: half of the stocks ended higher, half lower."
+        drops: "The worst drop is another matter: it was smaller than when holding in %{calmer} of the %{total} tests on US stocks."
+        closed: "A position still open on the last day isn't counted as a trade. Tests with fewer than %{count} closed trades are left out of the groups and totals, but not of the table by strategy."
       one_asset:
         heading: "Win rates on the S&P 500"
       every_test:
