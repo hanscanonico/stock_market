@@ -8,6 +8,7 @@ RSpec.describe "Prices asked for as a page opens" do
   include_context "with live quotes"
 
   let(:opening) { { "Sec-Fetch-Dest" => "document" } }
+  let(:live_addresses) { %w[/instruments/AAPL/live-quote?period=week /live-prices?symbols=AAPL /live-movers /live-arena] }
 
   before do
     %w[AAPL MSFT].each { |symbol| seed_closes(create(:stock, symbol: symbol), from: 3.weeks.ago.to_date, to: 3.days.ago.to_date) }
@@ -55,6 +56,32 @@ RSpec.describe "Prices asked for as a page opens" do
       expect(response).to have_http_status(:ok)
       expect(Sentry).to have_received(:capture_exception).with(failure)
     end
+  end
+
+  {
+    "PerplexityBot" => "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
+    "Baidu" => "Mozilla/5.0 (compatible; Baiduspider-render/2.0; +http://www.baidu.com/search/spider.html)",
+    "GoogleOther" => "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) " \
+                     "Chrome/150.0.0.0 Mobile Safari/537.36 (compatible; GoogleOther)"
+  }.each do |name, user_agent|
+    it "asks for none for #{name}, even with a browser's headers or its scripts", :aggregate_failures do
+      get "/instruments/AAPL", headers: opening.merge("User-Agent" => user_agent)
+      expect(response).to have_http_status(:ok)
+
+      live_addresses.each do |path|
+        get path, headers: { "User-Agent" => user_agent }
+        expect(response).to have_http_status(:no_content)
+        expect(response.headers).not_to include("X-Next-Update")
+      end
+      expect(asked).to be_empty
+    end
+  end
+
+  it "asks for those of a page opened on a phone whose brand ends like a crawler's name" do
+    cubot = "Mozilla/5.0 (Linux; Android 11; CUBOT X50) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36"
+    get "/instruments/AAPL", headers: opening.merge("User-Agent" => cubot)
+
+    expect(asked).to eq([["RefreshLiveQuotesJob", %w[AAPL], true]])
   end
 
   it "asks for those of a watchlist" do

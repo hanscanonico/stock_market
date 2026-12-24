@@ -34,9 +34,12 @@ many requests could get the server refused.
   long as both describe the session: for shares they follow the extended hours, and for coins the last 24 hours.
 - **A browser that opens a page has its prices asked for at once**, before the page's scripts run: most visits
   are the first in half an hour, and find no quote. Browsers send `Sec-Fetch-Dest: document` for a page.
-  Crawlers don't, and would use up the requests. The page then asks again every second until they are there. If
-  this first request fails, the page is served all the same. A script that copies a browser's headers isn't
-  told apart: the limits below cover it.
+  The page then asks again every second until they are there. If this first request fails, the page is served
+  all the same.
+- **Crawlers never have a price fetched.** They would use up the requests: on December 24 one of them opened a
+  hundred instruments in two minutes, with a browser's headers. They are told apart by the name they give
+  (`CrawlerDetection`). Those that run a page's scripts get an empty answer, and the page keeps the prices it was
+  served with. A script that hides its name isn't told apart: the limits below cover it.
 - **A hidden tab doesn't ask**, except an instrument page whose price moves: its tab shows the price instead
   of the title, fetched once a minute for an hour.
 - **On instrument pages, in the lists, beside alerts, on comparison pages, above the history of the indexes, in

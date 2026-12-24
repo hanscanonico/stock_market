@@ -2,6 +2,8 @@
 
 # Pages ask for current prices once their scripts run. Asking as a browser opens the page has them ready by then.
 module QuoteRequests
+  include CrawlerDetection
+
   private
 
   # The page does without if the queue is down.
@@ -11,10 +13,9 @@ module QuoteRequests
     Sentry.capture_exception(e)
   end
 
-  # Crawlers don't send the first header, and would use up the requests (ADR 0026). The second one marks a page
-  # loaded in case somebody opens it.
+  # Crawlers would use up the requests (ADR 0026). The second header marks a page loaded in case somebody opens it.
   def opened_by_a_browser?
-    request.headers["Sec-Fetch-Dest"] == "document" && request.headers["Sec-Purpose"].blank?
+    request.headers["Sec-Fetch-Dest"] == "document" && request.headers["Sec-Purpose"].blank? && !crawler?
   end
 
   # The day's prices come in the same request, and only make its answer heavier.
