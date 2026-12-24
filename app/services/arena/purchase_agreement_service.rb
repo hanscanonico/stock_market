@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # What some rounds bought, by how many strategies bought the same asset on the same day.
+  # What some rounds bought, by how many strategies held the asset once the day's trades were done.
   class PurchaseAgreementService
     include Callable
 
@@ -13,15 +13,20 @@ module Arena
     BY_MODELS = <<~SQL.squish
       SELECT models, COUNT(*), COUNT(*) FILTER (WHERE change > benchmark), AVG(change), AVG(benchmark)
       FROM (
-        SELECT COUNT(DISTINCT agents.strategy_key) AS models,
-               AVG(change) FILTER (WHERE benchmark IS NOT NULL) AS change,
+        SELECT asset_id, entry_date AS day, AVG(change) FILTER (WHERE benchmark IS NOT NULL) AS change,
                AVG(benchmark) FILTER (WHERE change IS NOT NULL) AS benchmark
         FROM changes
-        JOIN arena_rounds rounds ON rounds.id = changes.arena_round_id
-        JOIN arena_agents agents ON agents.id = rounds.arena_agent_id
-        GROUP BY changes.asset_id, changes.entry_date
+        GROUP BY asset_id, entry_date
         HAVING COUNT(change - benchmark) > 0
       ) cases
+      CROSS JOIN LATERAL (
+        SELECT COUNT(DISTINCT agents.strategy_key) AS models
+        FROM changes held
+        JOIN arena_rounds rounds ON rounds.id = held.arena_round_id
+        JOIN arena_agents agents ON agents.id = rounds.arena_agent_id
+        WHERE held.asset_id = cases.asset_id
+          AND (held.entry_date = day OR (held.entry_date < day AND held.out_on > day))
+      ) holders
       GROUP BY models
       ORDER BY models
     SQL

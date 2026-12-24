@@ -24,8 +24,9 @@ RSpec.describe Arena::PurchaseAgreement do
   end
 
   it "tells a gap that chance explains from one that it hardly does", :aggregate_failures do
-    expect(agreement(row(1, 60, 157), row(3, 22, 55))).to be_within_chance
-    expect(agreement(row(1, 60, 157), row(3, 30, 55))).not_to be_within_chance
+    expect(agreement(row(1, 60, 157), row(3, 29, 55))).to be_within_chance # 1.9 standard errors
+    expect(agreement(row(1, 60, 157), row(3, 30, 55))).not_to be_within_chance # 2.1
+    expect(agreement(row(1, 60, 157), row(3, 11, 55))).not_to be_within_chance
     expect(agreement(row(1, 0, 20), row(3, 0, 20))).to be_within_chance
     expect(agreement(row(1, 0, 20), row(3, 20, 20))).not_to be_within_chance
   end

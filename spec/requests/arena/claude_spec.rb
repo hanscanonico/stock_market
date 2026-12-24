@@ -136,23 +136,22 @@ RSpec.describe "Arena Claude page" do
     expect(create(:arena_agent, name: "Claude", slug: nil).slug).to eq("claude-agent")
   end
 
-  context "with enough cases bought by one model and by all of them" do
+  context "with enough cases held by one model and by all of them" do
     let(:first_day) { Date.new(2026, 9, 1) }
+    let(:rounds) do
+      Arena::StrategyRegistry.claude_keys.map do |key|
+        create(:arena_round, agent: create(:arena_agent, strategy_key: key, horizon: "month"))
+      end
+    end
+    let(:up) { create(:stock, symbol: "PANW") }
+    let(:down) { create(:stock, symbol: "NET") }
 
     before do
       spy = create(:etf, symbol: "SPY")
-      shared, alone = %w[PANW NET].map { |symbol| create(:stock, symbol: symbol) }
       (0..20).each do |day|
         close(spy, day, 100)
-        close(shared, day, 50 + day)
-        close(alone, day, 50 - day)
-      end
-      rounds = Arena::StrategyRegistry.claude_keys.map do |key|
-        create(:arena_round, agent: create(:arena_agent, strategy_key: key, horizon: "month"))
-      end
-      20.times do |day|
-        rounds.each { |round| buy(shared, day, round) }
-        buy(alone, day, rounds.first)
+        close(up, day, 50 + day)
+        close(down, day, 50 - day)
       end
     end
 
@@ -160,32 +159,71 @@ RSpec.describe "Arena Claude page" do
       create(:stock_value, asset: asset, date: first_day + day, base_price: price)
     end
 
-    def buy(asset, day, round)
-      create(:arena_position, round: round, asset: asset, entry_date: first_day + day, entry_price: 1)
+    # Each position lasts a day, so nobody still holds it at the next purchase.
+    def buy(asset, day, by:)
+      by.each do |round|
+        create(:arena_position, round: round, asset: asset, entry_date: first_day + day, entry_price: 1, status: "closed",
+                                exit_date: first_day + day + 1, exit_price: 1)
+      end
     end
 
     def rows = html.css("#agreement tbody tr").map { |row| row.text.squish }
 
-    it "compares them", :aggregate_failures do
-      get "/alpha-arena/claude"
-      expect(html.at("#agreement p").text).to eq(
-        "When all 3 models bought the same instrument on the same day, it went on to do better than the S&P 500 in 100% " \
-        "of cases. When only one model bought it, the share was 0%."
-      )
-      expect(rows).to match([start_with("1 model 20 0% -"), start_with("All 3 models 20 100% +")])
+    context "with every shared purchase ahead of the index and no other" do
+      before do
+        20.times do |day|
+          buy(up, day, by: rounds)
+          buy(down, day, by: rounds.first(1))
+        end
+      end
+
+      it "gives both shares, and does not call the gap chance", :aggregate_failures do
+        get "/alpha-arena/claude"
+
+        expect(html.at("#agreement p").text).to eq(
+          "When a Claude model bought an instrument and all 3 models held it that evening, it went on to do better than " \
+          "the S&P 500 in 100% of cases. When no other model held it, the share was 0%."
+        )
+        expect(rows).to match([start_with("1 model 20 0% -"), start_with("All 3 models 20 100% +")])
+      end
+
+      it "stays silent with fewer than twenty cases" do
+        Arena::Position.where(entry_date: first_day).delete_all
+
+        get "/alpha-arena/claude"
+        expect(html.at("#agreement")).to be_nil
+      end
     end
 
-    it "compares them in French", :aggregate_failures do
-      get "/fr/alpha-arena/claude"
-      expect(html.at("#agreement h2").text).to eq("Les modèles font-ils mieux quand ils sont d'accord\u00a0?")
-      expect(rows).to match([start_with("1 modèle 20"), start_with("Les 3 modèles 20")])
-    end
+    context "with the same share of both ahead of the index" do
+      before do
+        10.times do |day|
+          [up, down].each do |asset|
+            buy(asset, day, by: rounds)
+            buy(asset, day + 10, by: rounds.first(1))
+          end
+        end
+      end
 
-    it "stays silent with fewer" do
-      Arena::Position.where(entry_date: first_day).delete_all
+      it "says that chance could explain it" do
+        get "/alpha-arena/claude"
 
-      get "/alpha-arena/claude"
-      expect(html.at("#agreement")).to be_nil
+        expect(html.at("#agreement p").text).to end_with(
+          "in 50% of cases. When no other model held it, the share was 50%. So far, agreeing makes no difference that " \
+          "chance couldn't explain."
+        )
+      end
+
+      it "speaks French", :aggregate_failures do
+        get "/fr/alpha-arena/claude"
+
+        expect(html.at("#agreement h2").text).to eq("Les modèles font-ils mieux quand ils sont d'accord\u00a0?")
+        expect(html.at("#agreement p").text).to end_with(
+          "dans 50\u00a0% des cas. Quand aucun autre modèle ne le détenait, cette part est de 50\u00a0%. Pour l'instant, " \
+          "leur accord ne change rien que le hasard ne puisse expliquer."
+        )
+        expect(rows).to match([start_with("1 modèle 20"), start_with("Les 3 modèles 20")])
+      end
     end
   end
 end

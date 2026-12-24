@@ -49,7 +49,32 @@ RSpec.describe Arena::PurchaseAgreementService do
     buy(stock, by: :opus, day: 1)
     %i[haiku sonnet opus].each { |model| buy(other, by: model) }
 
-    expect(rows.map { |row| [row.models, row.cases, row.beat] }).to eq([[1, 2, 0], [3, 1, 1]])
+    expect(rows.map { |row| [row.models, row.cases, row.beat] }).to eq([[1, 1, 0], [2, 1, 0], [3, 1, 1]])
+  end
+
+  it "counts a model that already held the asset, and not one that had sold it", :aggregate_failures do
+    buy(stock, by: :haiku)
+    buy(stock, by: :sonnet, sold: 1)
+    buy(stock, by: :opus, day: 1)
+
+    # Day 0: Haiku and Sonnet. Day 1: Opus buys, Haiku holds, Sonnet sells.
+    expect(rows.sole).to have_attributes(models: 2, cases: 2)
+  end
+
+  it "does not count a model whose round ended before that day" do
+    create(:arena_snapshot, round: rounds.fetch("claude_haiku").first, date: monday)
+    rounds.fetch("claude_haiku").first.update!(status: "settled")
+    buy(stock, by: :haiku)
+    buy(stock, by: :opus, day: 1)
+
+    expect(rows.sole).to have_attributes(models: 1, cases: 1, change: be_within(0.01).of(-18.18))
+  end
+
+  it "counts a model whose own purchase has no later close" do
+    buy(stock, by: :haiku)
+    buy(stock, by: :sonnet, sold: 0)
+
+    expect(rows.sole).to have_attributes(models: 2, cases: 1, change: -10)
   end
 
   it "leaves out a case without a later close" do

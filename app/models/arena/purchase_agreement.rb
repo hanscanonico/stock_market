@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # Whether +models+ strategies did better with what they all bought on the same day than with what one bought alone,
+  # Whether purchases did better when all +models+ strategies held the asset that day than when only the buyer did,
   # from the rows of PurchaseAgreementService.
   class PurchaseAgreement
     ENOUGH_CASES = 20
