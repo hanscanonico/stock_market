@@ -25,5 +25,6 @@ RSpec.describe "Screener on a phone", :js do
     expect(page).to have_css(".screener-results", text: "AAPL")
     expect(right_edge(".screener-form-panel")).to be <= 320
     expect(right_edge(".screener-results")).to be <= 320
+    expect(right_edge(".screener-results tbody td:last-child")).to be <= 320
   end
 end

@@ -30,7 +30,7 @@
           <% if @scan_limit_reached %>
             <%= render "shared/gate_notice", type: :upgrade, message: t("gates.screener_limit", limit: Entitlement.daily_screener_scan_limit(current_user)) %>
           <% else %>
-            <%= render "results", results: @results || [], pagy: @pagy, screener: @screener %>
+            <%= render "results", results: @results || [], list: @list, pagy: @pagy, screener: @screener %>
           <% end %>
         <% end %>
       <% end %>
@@ -40,10 +40,10 @@
       <%= render "shared/gate_notice", type: :signup, message: t("gates.screener_signup") %>
     </div>
     <% if @screener.session_date %>
-      <p class="text-muted text-sm mt-6"><%= t("movers.session", date: l(@screener.session_date, format: :session)) %></p>
-      <div class="flex flex-col gap-6 mt-4">
-        <%= render partial: "ready_screens/preview", collection: @screener.ready_screens, as: :preview %>
-      </div>
+      <p class="text-muted text-sm mt-6"><%= ready_screens_note(@screener.session_date, @list) %></p>
+      <%= tag.div(class: "flex flex-col gap-6 mt-4", **live_list_attributes(@list)) do %>
+        <%= render partial: "ready_screens/preview", collection: @screener.ready_screens, as: :preview, locals: { list: @list } %>
+      <% end %>
       <%= render "ready_screens/method" %>
     <% else %>
       <p class="text-muted mt-6"><%= t("movers.no_prices") %></p>

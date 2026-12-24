@@ -34,10 +34,10 @@ en:
       description: "Scan all assets for indicator conditions."
     oversold:
       title: "Oversold Stocks: RSI Below 30"
-      description: "US stocks with a 14-day RSI below 30 at the last close, lowest first, with price and daily change. Free, updated after every session."
+      description: "US stocks with a 14-day RSI below 30 at the last close, lowest first, with current price and daily change. Free, with a new list after every session."
     overbought:
       title: "Overbought Stocks: RSI Above 70"
-      description: "US stocks with a 14-day RSI above 70 at the last close, highest first, with price and daily change. Free, updated after every session."
+      description: "US stocks with a 14-day RSI above 70 at the last close, highest first, with current price and daily change. Free, with a new list after every session."
     movers:
       title: "Stock Market Movers: Top Gainers and Losers"
       description: "The biggest gains and losses among US stocks at the last close, plus new 52-week highs and lows. Updated after every session."
@@ -1175,11 +1175,14 @@ en:
         category: "Category"
         value: "Value"
         price: "Price"
+        change: "Change"
+      at_the_close: "Matches and values are those of the last close."
       empty: "No assets matched the criteria."
       invalid: "Please fix the form errors before scanning."
 
   ready_screens:
     back: "← Screener"
+    session: "US stocks at the close of %{date}."
     value: "RSI (14)"
     see_all: "See all %{count}"
     guide: "How the RSI works"

@@ -6,11 +6,11 @@ module Screeners
     include Callable
     include CachedUntilStockSync
 
-    Match = Data.define(:symbol, :name, :value, :price, :change_percent)
+    Match = Data.define(:symbol, :name, :value)
     Result = Data.define(:session_date, :matches)
 
     def call
-      cache_until_stock_sync("ready_screens", ReadyScreen::ALL) do
+      cache_until_stock_sync("ready_screen_matches", ReadyScreen::ALL) do
         Result.new(session_date: session.date, matches: session.date ? matches : {})
       end
     end
@@ -31,9 +31,6 @@ module Screeners
       end
     end
 
-    def match(stock, value)
-      Match.new(symbol: stock.symbol, name: stock.processed_name, value: value, price: stock.current_price,
-                change_percent: stock.daily_change_percent)
-    end
+    def match(stock, value) = Match.new(symbol: stock.symbol, name: stock.processed_name, value: value)
   end
 end

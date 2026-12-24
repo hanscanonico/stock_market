@@ -1,22 +1,25 @@
-<div class="assets-table-container stock-list">
+<div class="assets-table-container instrument-list">
   <table class="assets-table">
     <thead>
       <tr>
         <th scope="col"><%= t("assets.index.table.symbol") %></th>
-        <th scope="col"><%= t("assets.index.table.name") %></th>
+        <th scope="col" class="asset-table-name-header"><%= t("assets.index.table.name") %></th>
         <th scope="col"><%= t("ready_screens.value") %></th>
-        <th scope="col" class="hidden-mobile"><%= t("assets.index.table.price") %></th>
+        <th scope="col"><%= t("assets.index.table.price") %></th>
         <th scope="col"><%= t("movers.change") %></th>
       </tr>
     </thead>
     <tbody>
-      <% page.matches.each do |match| %>
+      <% page.priced_matches(list).each do |match, live| %>
         <tr class="asset-table-row">
-          <td class="asset-table-symbol"><%= link_to match.symbol, instrument_path(match.symbol), class: "row-link" %></td>
+          <td class="asset-table-symbol">
+            <%= link_to match.symbol, instrument_path(match.symbol), class: "row-link" %>
+            <span class="asset-table-phone-details"><span class="asset-table-name"><%= match.name %></span></span>
+          </td>
           <td class="asset-table-name"><%= match.name %></td>
           <td class="font-mono text-sm"><%= number_with_precision(match.value, precision: page.screen.precision_for(match.value)) %></td>
-          <td class="asset-table-price hidden-mobile"><%= format_asset_price(match.price, "USD") %></td>
-          <td class="asset-table-change"><%= render "assets/daily_change", change: match.change_percent if match.change_percent %></td>
+          <td class="asset-table-price" id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></td>
+          <td class="asset-table-change" id="<%= dom_id(live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></td>
         </tr>
       <% end %>
     </tbody>

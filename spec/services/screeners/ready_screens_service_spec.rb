@@ -36,8 +36,7 @@ RSpec.describe Screeners::ReadyScreensService do
                                                  period: 14, params: {}, output: "value").last
 
     expect(described_class.call.matches["oversold-stocks"].sole)
-      .to have_attributes(value: be_within(0.01).of(rsi), price: stock.reload.current_price,
-                          change_percent: stock.daily_change_percent)
+      .to have_attributes(symbol: "TURNED", value: be_within(0.01).of(rsi))
   end
 
   it "leaves out stocks missing from the session" do
