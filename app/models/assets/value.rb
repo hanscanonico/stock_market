@@ -35,12 +35,13 @@ module Assets
         .pluck(Arel.sql("DISTINCT ON (asset_id) asset_id"), :close).to_h
     end
 
-    # Only the columns indicators and the Arena read; any other raises MissingAttributeError.
+    # Only the columns indicators and the Arena read, and no records: a screen can read 750,000 bars.
+    TrailingBar = Struct.new(:id, :asset_id, :date, :open, :high, :low, :close, :volume)
     TRAILING_SQL = <<~SQL.squish
       SELECT recent.*
       FROM unnest(ARRAY[:asset_ids]::bigint[]) AS wanted(asset_id)
       CROSS JOIN LATERAL (
-        SELECT id, asset_id, date, open, high, low, close, volume
+        SELECT #{TrailingBar.members.join(', ')}
         FROM asset_values
         WHERE asset_values.asset_id = wanted.asset_id AND asset_values.date <= COALESCE(CAST(:as_of AS date), 'infinity')
         ORDER BY asset_values.date DESC
@@ -53,7 +54,9 @@ module Assets
     def self.trailing_by_asset(asset_ids, count, as_of: nil)
       return {} if asset_ids.empty? || count.zero?
 
-      find_by_sql([TRAILING_SQL, { asset_ids: asset_ids, count: count, as_of: as_of }]).group_by(&:asset_id)
+      sql = sanitize_sql([TRAILING_SQL, { asset_ids: asset_ids, count: count, as_of: as_of }])
+      rows = with_connection { |connection| connection.select_rows(sql, "#{name} Load") }
+      rows.map { |row| TrailingBar.new(*row) }.group_by(&:asset_id)
     end
 
     def self.price_stats(values)

@@ -106,6 +106,14 @@ RSpec.describe Assets::Value do
 
         expect(result[stock.id].map(&:id)).to eq([old_value.id, middle_value.id])
       end
+
+      it "reads each figure as the record does, down to its type" do
+        middle_value.update!(open: 10.1, high: 12.34, low: 9.87, close: 11.0, volume: 123)
+
+        bar = described_class.trailing_by_asset([stock.id], 1, as_of: middle_value.date)[stock.id].first
+
+        expect(bar.to_h.values).to match(middle_value.reload.slice(*bar.members).values.map { |figure| eql(figure) })
+      end
     end
 
     describe ".by_date_range" do
