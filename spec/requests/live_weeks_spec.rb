@@ -37,6 +37,8 @@ RSpec.describe "Five days of prices" do
     ask(period: "week")
 
     expect(html.at_css(".day-chart-line")["points"]).to eq("0.0,66.7 60.0,50.0 120.0,0.0 180.0,100.0 240.0,83.3 300.0,25.0")
+    expect(html.at_css(".day-chart-previous")["y1"]).to eq("66.7")
+    expect(html.at_css(".day-chart")["class"]).to include("is-positive")
     expect(html.css(".day-chart-day").pluck("x1")).to eq(["180.0"])
     expect(html.at_css(".day-chart-caption").text.squish).to eq("Dec 22 First price shown Dec 23")
     expect(html.at_css(".chart-periods .positive").text.squish).to eq("+2.50% over 5 days")
