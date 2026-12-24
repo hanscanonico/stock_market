@@ -1,7 +1,7 @@
 en:
   price_alerts:
     heading: "Prices to reach"
-    how: "We look at the price every five minutes while its market is open, and email you once it is reached. A price reached between two looks can be missed."
+    how: "We look at the price every five minutes and email you once it is reached. A price reached only between two looks can be missed."
     reached: "Reached"
     new:
       title: "New price alert"
@@ -10,9 +10,6 @@ en:
     form:
       price: "Price to reach"
       hint: "In the asset's own currency, with a point for decimals."
-    starting_point:
-      now: "%{name} is at %{price}."
-      close: "%{name} was at %{price} at the close of %{date}."
     condition:
       rise: "rises to %{price}"
       fall: "falls to %{price}"
@@ -21,7 +18,8 @@ en:
       fall: "Fell to %{price}"
     at_the_close: "at the close of %{date}"
     flash:
-      waiting: "Alert on. We'll email you when %{name} %{condition}."
+      rise: "Alert on. We'll email you when %{name} rises to %{price}."
+      fall: "Alert on. We'll email you when %{name} falls to %{price}."
       paused: "Alert paused."
   price_alert_mailer:
     reached:
@@ -31,7 +29,7 @@ en:
       intro:
         one: "A price you were waiting for has been reached:"
         other: "%{count} prices you were waiting for have been reached:"
-      asked: "You asked to hear when it %{condition}."
+      asked: "You were waiting for %{price}."
       once: "A price alert goes off once. Set a new one to go on waiting."
   activerecord:
     attributes:

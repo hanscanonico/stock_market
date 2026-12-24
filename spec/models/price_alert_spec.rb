@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe PriceAlert do
-  def price_now(current) = instance_double(LiveQuotes::InstrumentPrice, price: current, date: Date.current)
+  def price_now(current) = instance_double(LiveQuotes::InstrumentPrice, price: current, date: Date.current, moving?: true)
   def armed(price, from:) = build(:price_alert, price: price).tap { |alert| alert.arm(price_now(from)) }
 
   it "waits for a rise or a fall depending on where the price is", :aggregate_failures do
@@ -50,7 +50,7 @@ RSpec.describe PriceAlert do
   end
 
   it "goes off once, even for two checks at the same time", :aggregate_failures do
-    alert = create(:price_alert, armed_at: 2.days.ago)
+    alert = create(:price_alert, armed_at: 2.days.ago, scale_on: 2.days.ago)
     alert.asset.update!(current_price: 111, current_price_date: Date.current)
     live = LiveQuotes::InstrumentPrice.new(asset: alert.asset, quote: nil)
     other = described_class.find(alert.id)

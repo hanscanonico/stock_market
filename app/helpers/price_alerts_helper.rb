@@ -3,23 +3,16 @@
 module PriceAlertsHelper
   SYMBOLS_IN_SUBJECT = 3
 
+  def price_alert_price(alert) = instrument_price(alert.asset, alert.price)
+
   def price_alert_condition(alert)
-    t("price_alerts.condition.#{alert.direction}", price: instrument_price(alert.asset, alert.price))
+    t("price_alerts.condition.#{alert.direction}", price: price_alert_price(alert))
   end
 
   def price_alert_status(alert)
     return t("price_alerts.reached") if alert.reached?
 
     alert.active? ? t("alerts.status.active") : t("alerts.status.paused")
-  end
-
-  # What a typed price is above or below.
-  def price_alert_starting_point(live)
-    price = instrument_price(live.asset, live.price)
-    return t("price_alerts.starting_point.now", name: live.asset.processed_name, price: price) if live.moving?
-
-    t("price_alerts.starting_point.close", name: live.asset.processed_name, price: price,
-                                           date: l(live.date, format: :session))
   end
 
   # A number field shows nothing for a text, and 350.0 for 350.

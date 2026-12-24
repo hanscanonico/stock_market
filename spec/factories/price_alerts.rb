@@ -9,5 +9,6 @@ FactoryBot.define do
     direction { "rise" }
     armed_at  { Time.current }
     scale_on  { Date.current }
+    closes_from { scale_on }
   end
 end

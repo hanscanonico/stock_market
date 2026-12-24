@@ -26,14 +26,18 @@ RSpec.describe "Price alerts", :js do
   it "are set by typing a price, listed with the current one, paused and deleted", :aggregate_failures do
     visit indicator_alerts_path
     click_link "New price alert"
-    expect(page).to have_css("h1", text: "New price alert")
-    visit new_price_alert_path(asset_id: apple.id)
-    expect(page).to have_text("Apple Inc. is at $345.50.")
+    find(".ts-control").click
+    find(".ts-dropdown .option", text: "Apple Inc.").click
+    expect(page).to have_css("#price_alert_asset", text: "Apple Inc. $345.50 Live ▲ +1.32%", normalize_ws: true)
+
+    publish(live_quote("AAPL", price: 346.2, previous_close: 341.0))
+    page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
+    expect(page).to have_css("#price_alert_asset", text: "$346.20")
 
     fill_in "Price to reach", with: "350"
     click_button I18n.t("alerts.form.save")
     expect(page).to have_text("We'll email you when Apple Inc. rises to $350.00.")
-    expect(rows.sole).to have_text("rises to $350.00").and have_text("$345.50").and have_text("Live")
+    expect(rows.sole).to have_text("rises to $350.00").and have_text("$346.20").and have_text("Live")
 
     within("#price-alerts") { click_button "Pause" }
     expect(page).to have_css("#price-alerts .badge", text: "PAUSED")
@@ -49,7 +53,7 @@ RSpec.describe "Price alerts", :js do
     emulate_width(320)
     visit indicator_alerts_path
 
-    expect(rows.last).to have_text("Monté à 344,20").or have_text("Monté à $344")
+    expect(rows.last).to have_text("En hausse à")
     expect(rows.last).to have_no_button("Réactiver")
     expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
 

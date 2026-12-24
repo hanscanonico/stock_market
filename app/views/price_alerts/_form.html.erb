@@ -1,4 +1,4 @@
-<%= form_with model: price_alert do |f| %>
+<%= form_with model: price_alert, data: { controller: "chosen-asset", chosen_asset_url_value: new_price_alert_path, action: "change->chosen-asset#show" } do |f| %>
   <% if price_alert.errors.any? %>
     <div class="alert alert-error mb-4">
       <ul>
@@ -11,8 +11,8 @@
 
   <%= render "indicator_alerts/asset_field", f: f, asset_id: price_alert.asset_id %>
 
-  <% if live&.price %>
-    <p class="text-sm mb-4"><%= price_alert_starting_point(live) %></p>
+  <%= turbo_frame_tag "price_alert_asset", data: { chosen_asset_target: "frame" } do %>
+    <%= render partial: "asset_price", collection: list.prices, as: :live, locals: { list: list } %>
   <% end %>
 
   <div class="mb-6">

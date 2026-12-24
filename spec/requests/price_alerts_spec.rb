@@ -39,7 +39,7 @@ RSpec.describe "Price alerts" do
     it "asks for the price of the asset it is about as the form opens", :aggregate_failures do
       get new_price_alert_path(asset_id: apple.id), headers: { "Sec-Fetch-Dest" => "document" }
 
-      expect(page_text).to include("Apple Inc. was at $341.00 at the close of Dec 22, 2026.")
+      expect(page_text).to include("Apple Inc. $341.00 Close Dec 22, 2026")
       expect(enqueued_jobs.map { |job| job["arguments"].first }).to eq([["AAPL"]])
     end
 
@@ -100,6 +100,25 @@ RSpec.describe "Price alerts" do
         expect(response).to have_http_status(:not_found)
         expect(theirs.reload).to be_active
       end
+    end
+  end
+
+  describe "resuming an indicator alert" do
+    let(:paused) { create(:indicator_alert, user: user).tap { |alert| alert.update_columns(active: false) } }
+
+    it "keeps to the free plan's one alert, of either kind", :aggregate_failures do
+      paused
+      set("350")
+      patch toggle_indicator_alert_path(paused), as: :turbo_stream
+
+      expect(response).to redirect_to(indicator_alerts_path)
+      expect(flash[:alert]).to start_with("free plan allows only 1 active alert(s)")
+      expect(paused.reload).not_to be_active
+    end
+
+    it "works within it" do
+      patch toggle_indicator_alert_path(paused), as: :turbo_stream
+      expect(paused.reload).to be_active
     end
   end
 

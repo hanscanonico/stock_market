@@ -1243,10 +1243,12 @@ CREATE TABLE public.price_alerts (
     active boolean DEFAULT true NOT NULL,
     armed_at timestamp(6) without time zone NOT NULL,
     scale_on date NOT NULL,
+    closes_from date NOT NULL,
     reached_price numeric(20,8),
     reached_on date,
     reached_at timestamp(6) without time zone,
     reached_zone character varying,
+    notified_at timestamp(6) without time zone,
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );

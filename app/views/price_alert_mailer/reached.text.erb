@@ -3,7 +3,7 @@
 <% @alerts.each do |alert| %>
 - <%= alert.asset.processed_name %> (<%= alert.asset.symbol %>)
   <%= price_alert_outcome(alert) %>, <%= price_alert_moment(alert) %>
-  <%= t("price_alert_mailer.reached.asked", condition: price_alert_condition(alert)) %>
+  <%= t("price_alert_mailer.reached.asked", price: price_alert_price(alert)) %>
   <%= instrument_url(alert.asset.symbol) %>
 
 <% end %>

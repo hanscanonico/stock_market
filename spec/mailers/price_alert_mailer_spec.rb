@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe PriceAlertMailer do
   let(:locale) { "en" }
   let(:user) { create(:user, :pro, email: "trader@example.com", locale: locale) }
-  let(:mail) { described_class.reached(user, alerts) }
+  let(:mail) { described_class.reached(user, alerts.map(&:id)) }
   let(:bodies) { [Nokogiri::HTML(mail.html_part.decoded).text, mail.text_part.decoded].map(&:squish) }
   let(:alerts) { [reached(symbol: "AAPL", name: "Apple Inc.")] }
 
@@ -19,10 +19,16 @@ RSpec.describe PriceAlertMailer do
     expect(mail.to).to eq(["trader@example.com"])
     expect(mail.subject).to eq("AAPL: Rose to $351.20")
     expect(bodies).to all(include("A price you were waiting for has been reached:", "Apple Inc. (AAPL)", "Rose to $351.20",
-                                  "Dec 23, 2026, 10:35 AM in New York", "You asked to hear when it rises to $350.00.",
+                                  "Dec 23, 2026, 10:35 AM in New York", "You were waiting for $350.00.",
                                   "A price alert goes off once."))
     expect(mail["List-Unsubscribe"].value).to include("/unsubscribe")
     expect(mail.html_part.decoded).to include('/instruments/AAPL"')
+  end
+
+  it "leaves out an alert deleted since, and isn't sent without any", :aggregate_failures do
+    gone = reached(symbol: "MSFT", name: "Microsoft").tap(&:destroy!)
+    expect(described_class.reached(user, [gone.id, alerts.first.id]).subject).to eq("AAPL: Rose to $351.20")
+    expect { described_class.reached(user, [gone.id]).deliver_now }.not_to(change { ActionMailer::Base.deliveries.size })
   end
 
   context "with a daily close" do

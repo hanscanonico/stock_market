@@ -27,7 +27,7 @@ class IndicatorAlertsController < ApplicationController
   def create
     @indicator_alert = current_user.indicator_alerts.build(indicator_alert_params)
 
-    if @indicator_alert.save
+    if current_user.with_lock { @indicator_alert.save }
       Funnel::ActivateService.call(user: current_user, via: "indicator_alert")
       redirect_to indicator_alerts_path, notice: t("alerts.flash.created")
     else
@@ -55,8 +55,8 @@ class IndicatorAlertsController < ApplicationController
   end
 
   def toggle
-    # update_columns: a toggle must not be blocked by condition validations (e.g. a removed period).
-    @indicator_alert.update_columns(active: !@indicator_alert.active, updated_at: Time.current)
+    switched = current_user.with_lock { switch }
+    return redirect_to(indicator_alerts_path, alert: limit_reached, status: :see_other) unless switched
 
     respond_to do |format|
       format.turbo_stream
@@ -65,6 +65,18 @@ class IndicatorAlertsController < ApplicationController
   end
 
   private
+
+  # update_columns: a toggle must not be blocked by condition validations (e.g. a removed period).
+  def switch
+    return false unless @indicator_alert.active? || Entitlement.alert_quota_left?(current_user)
+
+    @indicator_alert.update_columns(active: !@indicator_alert.active, updated_at: Time.current)
+  end
+
+  def limit_reached
+    @indicator_alert.errors.add(:base, :alert_quota_exceeded, limit: Entitlement.active_alert_limit(current_user))
+    @indicator_alert.errors.full_messages.to_sentence
+  end
 
   def show_what_alerts_do = redirect_to(stock_alerts_path)
 

@@ -9,6 +9,7 @@ class PriceAlert < ApplicationRecord
 
   scope :active, -> { where(active: true) }
   scope :waiting, -> { where(reached_on: nil) }
+  scope :to_announce, -> { where.not(reached_on: nil).where(notified_at: nil) }
   scope :newest_first, -> { order(active: :desc, created_at: :desc, id: :desc) }
 
   validates :price, numericality: { greater_than: 0 }
@@ -20,7 +21,8 @@ class PriceAlert < ApplicationRecord
   def arm(live)
     from = live&.price
     direction = (price > from ? "rise" : "fall") if price && from && price != from
-    assign_attributes(active: true, armed_at: Time.current, scale_on: live&.date, direction: direction)
+    assign_attributes(active: true, armed_at: Time.current, direction: direction, closes_from: next_close_on(live))
+    self.scale_on ||= live&.date
   end
 
   def reached? = reached_on.present?
@@ -31,16 +33,21 @@ class PriceAlert < ApplicationRecord
     rise? ? live.price >= price : live.price <= price
   end
 
-  # Re-checked under the row lock, so overlapping runs can't send two emails.
+  # Read again under the row lock, so overlapping runs can't claim it twice.
   def claim!(live)
     return false unless reached_by?(live)
 
-    with_lock { active? && update_columns(active: false, **reached_attributes(live), updated_at: Time.current) }
+    with_lock do
+      active? && reached_by?(live) &&
+        update_columns(active: false, **reached_attributes(live), updated_at: Time.current)
+    end
   end
 
-  # The price was typed beside one of +scale_on+: each later split divides it once.
+  # Read again under the row lock, so overlapping runs divide the price once.
   def rescale!(ratio, on:)
-    update_columns(price: price / ratio, scale_on: on, updated_at: Time.current)
+    with_lock do
+      update_columns(price: price / ratio, scale_on: on, updated_at: Time.current) if scale_on < on
+    end
   end
 
   private
@@ -56,7 +63,14 @@ class PriceAlert < ApplicationRecord
   def since_armed?(live)
     return live.ahead_of_closes? && live.local_time > armed_at if live.quoted?
 
-    live.date.present? && live.date >= armed_at.to_date
+    live.date.present? && live.date >= closes_from
+  end
+
+  # The close of a session says something new only to somebody who typed a price during it.
+  def next_close_on(live)
+    return if live&.date.nil?
+
+    live.moving? ? live.date : live.date + 1
   end
 
   def price_fits_column
@@ -64,7 +78,7 @@ class PriceAlert < ApplicationRecord
   end
 
   def somewhere_to_go
-    errors.add(:base, :already_there) if direction.nil? && price&.positive?
+    errors.add(:base, :already_there) if price&.positive? && [direction, scale_on].any?(&:nil?)
   end
 
   def below_alert_quota

@@ -23,7 +23,7 @@ RSpec.describe PriceAlerts::CheckService do
   end
 
   def alert_on(asset, price, **)
-    build(:price_alert, asset: asset, price: price, armed_at: 1.hour.ago, scale_on: tuesday, **)
+    build(:price_alert, asset: asset, price: price, armed_at: 1.hour.ago, scale_on: tuesday, closes_from: tuesday + 1, **)
       .tap { |alert| alert.update!(direction: price > 100 ? "rise" : "fall") }
   end
 
@@ -103,14 +103,60 @@ RSpec.describe PriceAlerts::CheckService do
     end
   end
 
-  it "goes on after an alert that fails", :aggregate_failures do
+  describe "a daily close" do
+    # Half past five in the afternoon in New York: the session closed at 104, an hour and a half ago.
+    def alert_after_the_session(price)
+      travel_to(Time.utc(2026, 12, 23, 22, 30))
+      closed = live_quote("AAPL", price: 104.0, at: Time.utc(2026, 12, 23, 21), closes_at: Time.utc(2026, 12, 23, 21))
+      build(:price_alert, asset: apple, price: price, scale_on: nil)
+        .tap { |alert| alert.arm(LiveQuotes::InstrumentPrice.new(asset: apple, quote: closed)) }.tap(&:save!)
+    end
+
+    def store_close(date, close)
+      LiveQuotes::Board.pause(1.hour)
+      seed_asset_values(apple, [date]) { { close: close } }
+      apple.refresh_price_cache!
+    end
+
+    it "doesn't count if its session was over as the alert was set, and the next one does", :aggregate_failures do
+      alert = alert_after_the_session(104.05)
+      store_close(tuesday + 1, 104.1)
+      expect(described_class.call).to be_empty
+
+      store_close(tuesday + 2, 104.2)
+      expect(described_class.call).to eq([alert])
+    end
+  end
+
+  describe "more assets than a run asks for" do
+    before { stub_const("#{described_class}::MOST", 1) }
+
+    it "asks first for the one longest without a price", :aggregate_failures do
+      %w[AAA BBB].each { |symbol| alert_on(share(symbol), 150) }
+      asked = []
+      allow(PriceSources::YahooQuotesService).to receive(:call) do |symbols:, **|
+        asked.concat(symbols)
+        symbols.map { |symbol| live_quote(symbol, price: 101.0) }
+      end
+      3.times { described_class.call && travel(5.minutes) }
+
+      expect(asked).to eq(%w[AAA BBB AAA])
+    end
+
+    it "doesn't spend its turn on a symbol the source doesn't know" do
+      %w[GONE GOOD].each { |symbol| alert_on(share(symbol), 150) }
+      2.times { described_class.call }
+
+      expect(PriceSources::YahooQuotesService).to have_received(:call).with(symbols: ["GOOD"], day: false)
+    end
+  end
+
+  it "goes on after an alert that fails" do
     broken, fine = [105, 106].map { |price| alert_on(apple, price) }
     source_gives(live_quote("AAPL", price: 110.0))
-    allow(PriceAlert).to receive(:active).and_return(double_of([broken, fine]))
+    allow(PriceAlert).to receive(:waiting).and_return(instance_double(ActiveRecord::Relation, includes: [broken, fine]))
     allow(broken).to receive(:claim!).and_raise(ActiveRecord::LockWaitTimeout)
 
     expect(described_class.call).to eq([fine])
   end
-
-  def double_of(alerts) = instance_double(ActiveRecord::Relation, includes: alerts)
 end

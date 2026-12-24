@@ -11,19 +11,19 @@ class PriceAlertsController < ApplicationController
 
   def new
     @price_alert = PriceAlert.new(params.permit(:asset_id, :price))
-    @live = newest_price
-    ask_as_the_page_opens { ask_for_instrument(@live) } if @live
+    @list = chosen_asset
+    ask_as_the_page_opens { ask_for_list(@list) }
   end
 
   def create
     @price_alert = current_user.price_alerts.build(params.expect(price_alert: %i[asset_id price]))
-    @live = newest_price
-    @price_alert.arm(@live)
+    @price_alert.arm(newest_price)
 
-    if @price_alert.save
+    if save
       Funnel::ActivateService.call(user: current_user, via: "price_alert")
       redirect_to indicator_alerts_path, notice: waiting_notice
     else
+      @list = chosen_asset
       render :new, status: :unprocessable_content
     end
   end
@@ -46,12 +46,17 @@ class PriceAlertsController < ApplicationController
 
   def resume
     @price_alert.arm(newest_price)
-    if @price_alert.save
+    if save
       redirect_to indicator_alerts_path, notice: waiting_notice, status: :see_other
     else
       redirect_to indicator_alerts_path, alert: @price_alert.errors.full_messages.to_sentence, status: :see_other
     end
   end
+
+  # Two requests at once must not both fit under the free plan's limit.
+  def save = current_user.with_lock { @price_alert.save }
+
+  def chosen_asset = LiveQuotes::PriceList.new([@price_alert.asset].compact)
 
   def find_alert(alerts)
     @price_alert = alerts.find(params.expect(:id))
@@ -62,8 +67,8 @@ class PriceAlertsController < ApplicationController
   end
 
   def waiting_notice
-    t("price_alerts.flash.waiting", name: @price_alert.asset.processed_name,
-                                    condition: helpers.price_alert_condition(@price_alert))
+    t("price_alerts.flash.#{@price_alert.direction}", name: @price_alert.asset.processed_name,
+                                                      price: helpers.price_alert_price(@price_alert))
   end
 
   # The alert is still filled in after signing up or in.
