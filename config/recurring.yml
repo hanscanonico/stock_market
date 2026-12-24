@@ -74,6 +74,9 @@ production:
   arena_follow_emails:
     class: Arena::FollowEmailsJob
     schedule: "0 12 * * *"
+  arena_claude_emails:
+    class: Arena::ClaudeEmailsJob
+    schedule: "0 12 * * *"
   announce_pages:
     class: SearchEngines::AnnouncePagesJob
     schedule: "30 12 * * *"

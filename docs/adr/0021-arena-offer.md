@@ -35,6 +35,10 @@ even to look at the form. Nothing brought a user back after their agent was crea
   sign up; Pro has no limit, and a user back on the free plan gets the oldest one's emails only. A renewal
   replays ten years and can move old trades, so a follow stores the position its user last knew (`held`) and
   the last day it covered (`seen_through`): only a change of position made after that day is news.
+- **Anyone with an account can get an email of what Claude bought and sold.** `Arena::ClaudeEmailsJob` runs at
+  12:00 UTC and tells the last day of trades, with the reasons that the models gave. It is free, since the page
+  it starts from, `/alpha-arena/stock-picks`, is public. `users.claude_emails_through` holds the last day told.
+  Only the last day is ever told: one missed by an outage is not sent later.
 - **Pro users can check the numbers of their own rules.** `Arena::SettingsCheckJob` runs a finished test
   again with each period, level and exit limit moved by 10 and 20% either way, one number at a time, as the
   public study of the ready-made strategies does. It works about a minute at a time, so other users' tests

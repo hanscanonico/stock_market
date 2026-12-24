@@ -1,0 +1,27 @@
+<%= t("arena.claude_mailer.moves.intro", date: arena_date(@email.traded_on)) %>
+<% if @email.purchases.any? %>
+
+<%= t("arena.stock_picks.trades.bought") %>
+<% if @email.reasons? %>
+<%= t("arena.claude_mailer.moves.reasons") %>
+<% end %>
+<% @email.purchases.each do |purchase| %>
+- <%= arena_asset_name(purchase.asset) %>, <%= t("arena.claude_mailer.moves.agents", count: purchase.agents) %>
+<% if purchase.reason %>
+  <%= purchase.reason %>
+<% end %>
+<% end %>
+<% end %>
+<% if @email.sales.any? %>
+
+<%= t("arena.stock_picks.trades.sold") %>
+<% @email.sales.each do |asset, agents| %>
+- <%= arena_asset_name(asset) %>, <%= t("arena.claude_mailer.moves.agents", count: agents.size) %>
+<% end %>
+<% end %>
+
+<%= arena_stock_picks_record(@email.record) %>
+<%= t("arena.claude_mailer.moves.see") %><%= t("arena.colon") %><%= arena_stock_picks_url %>
+
+<%= t("arena.claude_mailer.moves.hypothetical") %>
+<%= t("arena.claude_emails.stop") %><%= t("arena.colon") %><%= indicator_alerts_url(anchor: "claude-emails") %>

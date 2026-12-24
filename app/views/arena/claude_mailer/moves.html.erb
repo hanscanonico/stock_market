@@ -1,0 +1,34 @@
+<p><%= t("arena.claude_mailer.moves.intro", date: arena_date(@email.traded_on)) %></p>
+
+<% if @email.purchases.any? %>
+  <h3 style="margin-bottom: 4px;"><%= t("arena.stock_picks.trades.bought") %></h3>
+  <% if @email.reasons? %>
+    <p style="margin: 0; color: #5A5752; font-size: 14px;"><%= t("arena.claude_mailer.moves.reasons") %></p>
+  <% end %>
+  <ul style="padding-left: 20px;">
+    <% @email.purchases.each do |purchase| %>
+      <li style="margin-bottom: 8px;">
+        <%= link_to arena_asset_name(purchase.asset), instrument_url(symbol: purchase.asset.symbol) %>,
+        <%= t("arena.claude_mailer.moves.agents", count: purchase.agents) %>
+        <% if purchase.reason %><br><span style="color: #5A5752; font-size: 14px;"><%= purchase.reason %></span><% end %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<% if @email.sales.any? %>
+  <h3 style="margin-bottom: 4px;"><%= t("arena.stock_picks.trades.sold") %></h3>
+  <ul style="padding-left: 20px;">
+    <% @email.sales.each do |asset, agents| %>
+      <li style="margin-bottom: 8px;">
+        <%= link_to arena_asset_name(asset), instrument_url(symbol: asset.symbol) %>,
+        <%= t("arena.claude_mailer.moves.agents", count: agents.size) %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
+
+<p><%= arena_stock_picks_record(@email.record) %></p>
+<p><%= link_to t("arena.claude_mailer.moves.see"), arena_stock_picks_url %></p>
+<p style="margin-top: 24px; color: #5A5752; font-size: 14px;"><%= t("arena.claude_mailer.moves.hypothetical") %></p>
+<p><%= link_to t("arena.claude_emails.stop"), indicator_alerts_url(anchor: "claude-emails") %></p>

@@ -134,6 +134,8 @@ RSpec.describe "Arena stock picks page" do
     let(:kept) { create(:stock, symbol: "KO") }
 
     before do
+      older = create(:arena_round, agent: opus, started_on: monday - 7, ends_on: monday - 1, status: "settled")
+      create(:arena_position, round: older, asset: create(:stock, symbol: "OLD"), entry_date: monday - 7)
       ended = round_of(opus)
       [rising, falling, kept].each { |asset| buy(opus, asset) }
       ended.update!(status: "settled")

@@ -34,6 +34,9 @@ class User < ApplicationRecord
                      .first
   end
 
+  # The date is the last day of trades already sent, or passed when the emails were switched on.
+  def claude_emails? = claude_emails_through.present?
+
   def google_connected?
     google_uid.present?
   end

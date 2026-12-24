@@ -1,0 +1,24 @@
+fr:
+  arena:
+    claude_emails:
+      heading: "Ce que Claude achète et vend"
+      start: "Recevoir un e-mail quand Claude achète ou vend"
+      following: "Vous recevez un e-mail quand Claude achète ou vend."
+      stop: "Arrêter ces e-mails"
+      started: "C'est fait. Vous recevrez un e-mail vers 12h00 UTC les jours où Claude achète ou vend."
+      stopped: "Vous ne recevrez plus ces e-mails."
+      signup: "Créez un compte gratuit pour recevoir ces e-mails. Vous reviendrez sur cette page pour les activer."
+    claude_mailer:
+      moves:
+        bought: "Claude a acheté %{assets}"
+        sold: "Claude a vendu %{assets}"
+        more:
+          one: "%{assets} et %{count} autre"
+          other: "%{assets} et %{count} autres"
+        intro: "Ce que les agents Claude de l'Alpha Arena ont fait le %{date}, avec de l'argent fictif :"
+        reasons: "Sous chaque instrument, la raison donnée en anglais par l'un de ses acheteurs."
+        agents:
+          one: "%{count} agent"
+          other: "%{count} agents"
+        see: "Voir tout ce que Claude détient"
+        hypothetical: "C'est un test public avec de l'argent fictif. Ce n'est pas un conseil d'achat ou de vente."
