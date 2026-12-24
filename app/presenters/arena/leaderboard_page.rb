@@ -156,7 +156,7 @@ module Arena
 
     # { round_id => standing }
     def places
-      @places ||= standings_at_the_close.merge(live.standings)
+      @places ||= standings_at_the_close.merge(live.standings.slice(*standings_at_the_close.keys))
     end
 
     def standings_at_the_close

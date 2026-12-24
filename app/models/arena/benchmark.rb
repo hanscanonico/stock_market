@@ -48,7 +48,6 @@ module Arena
 
     def live_return_pct(from:, to:) = return_pct(from: PricedDay.for(from), to: PricedDay.for(to))
 
-    # Up to a price of the moment.
     def return_to(price, from:)
       entry = close_on(PricedDay.for(from))
       Backtest.return_pct(price, entry) if entry && price

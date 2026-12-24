@@ -26,7 +26,7 @@ module ArenaHelper
     t("arena.valued.close", date: arena_date(page.valued_on)) if page.valued_on
   end
 
-  def arena_prices_note = LiveQuotes::Board.enabled? ? t("arena.valued.follows") : t("arena.valued.daily")
+  def arena_prices_note(page) = page.live.known? ? t("arena.valued.follows") : t("arena.valued.daily")
 
   def arena_beaten_note(agent_page)
     return if agent_page.settled_count.zero?
@@ -36,9 +36,8 @@ module ArenaHelper
 
   # What a search result says of an agent: its strategy, then its round against the S&P 500.
   def arena_agent_description(agent_page)
-    if agent_page.edge
-      result = t("seo.alpha_arena.agent_result", return: arena_pct(agent_page.current_return),
-                                                 benchmark: arena_pct(agent_page.benchmark_return),
+    if (figures = agent_page.result_at_the_close&.map { |figure| arena_pct(figure) })
+      result = t("seo.alpha_arena.agent_result", return: figures.first, benchmark: figures.last,
                                                  date: l(agent_page.round.started_on, format: :session))
     end
     [agent_page.strategy_description, result, t("seo.alpha_arena.agent_note")].compact.join(" ")

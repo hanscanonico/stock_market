@@ -54,6 +54,14 @@ module Arena
       @benchmark_return = @standing&.benchmark_return_pct
     end
 
+    # For search engines, which keep what they read for weeks: [return, S&P 500's] at the last turn.
+    def result_at_the_close
+      return unless @last_turn
+
+      benchmark = live.known? ? @last_turn.benchmark_return_pct : benchmark_return
+      [@last_turn.return_pct, benchmark] if benchmark
+    end
+
     def edge
       benchmark_return && (current_return - benchmark_return)
     end

@@ -17,14 +17,14 @@ RSpec.describe "Arena at current prices" do
     it "ranks the agents by their last turn until the prices come, then by them", :aggregate_failures do
       get "/alpha-arena"
       expect(board).to eq(["1 Steady", "S&P 500", "2 Bold"])
-      expect(response.body).to include("Closing prices of Dec 22, 2026", "Returns and values follow current prices")
+      expect(response.body).to include("Closing prices of Dec 22, 2026", "Figures are updated once a day.")
       expect(response.parsed_body.at_css("#live_arena")["data-live-quotes-url-value"]).to eq("/live-arena?horizon=week")
 
       publish_board
       ask("/live-arena?horizon=week")
       expect(board).to eq(["1 Bold", "S&P 500", "2 Steady"])
       expect(texts("tbody td:nth-child(3)")).to eq(["+20.00%", "+1.00%", "-1.00%"])
-      expect(response.body).to include("Prices of Dec 23, 2026, 12:00 PM in New York")
+      expect(response.body).to include("Prices of Dec 23, 2026, 12:00 PM in New York", "Returns and values follow current prices")
       expect(next_update).to eq(60)
     end
 
@@ -68,7 +68,18 @@ RSpec.describe "Arena at current prices" do
       get "/alpha-arena/bold"
 
       expect(texts(".arena-stat-value").first(4)).to eq(["+1.00%", "+2.00%", "-1.00 pts", "$101,000"])
-      expect(texts(".arena-stats-date").sole).to start_with("Closing prices of Dec 22, 2026. Returns and values follow")
+      expect(texts(".arena-stats-date").sole).to eq("Closing prices of Dec 22, 2026. Figures are updated once a day.")
+    end
+
+    it "describes the last turn to search engines, whatever the page shows", :aggregate_failures do
+      publish_board
+      get "/alpha-arena/bold"
+
+      expect(texts(".arena-stat-value").first).to eq("+20.00%")
+
+      description = response.parsed_body.at_css("meta[name=description]")["content"]
+      expect(description).to include("+1.00%", "+2.00%")
+      expect(description).not_to include("20.00%")
     end
 
     it "keeps a private agent to its owner", :aggregate_failures do

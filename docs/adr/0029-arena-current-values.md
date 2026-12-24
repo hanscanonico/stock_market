@@ -22,15 +22,18 @@ whichever are there would mix two days. And a figure shown next to the index mus
 - **SPY moves too.** The gap to the index compares the agent and SPY at the same moment, each from the round's first
   day.
 - **Ranks follow.** The leaderboard is ordered by that gap, so a refresh redraws its rows in their new order.
-- **A round past its last day stays at its last turn.** It is settled at the closes of that day, on the next turn,
-  and a later price would show a result it won't have.
+- **A round follows prices until it is settled.** The turn that opens the next round settles it, at the closes of the
+  first day after its last one: Monday's, for a round that ends on a Sunday. So that day's prices count.
 - **The trust rules of ADR 0015 hold.** A position whose close is carried isn't given a newer price. On the day of a
   split, a share stays at its last close (ADR 0026). Exchange rates are those of the last close.
-- **Once a minute.** All open rounds hold about 75 instruments together, which is four requests, out of the 20 a
-  minute that lists may use.
+- **Once a minute, whoever looks.** A price under 45 seconds old isn't asked for again. All open rounds hold about 75
+  instruments together, which is four requests, out of the 20 a minute that lists may use. A board of more than 100
+  instruments stays at its last turn.
+- **Search engines read the closes.** The description of an agent's page gives the figures of the last turn.
 
 ## Consequences
 
 - An agent's value can differ from the one its next turn records, which uses the closes.
 - The charts end at the last turn, so their last point can differ from the figures above them.
 - A page opened while nobody else looks shows the last turn for a second or two.
+- On the day a share goes ex-dividend, its value dips by the dividend until the next import adjusts the closes before it.

@@ -76,12 +76,42 @@ RSpec.describe Arena::LiveStandings do
       .to eq(bold.id => 30.0, steady.id => -10.0)
   end
 
-  it "doesn't count what comes after a round's last day", :aggregate_failures do
+  it "counts the day after a round's last one, whose closes will settle it", :aggregate_failures do
     publish_board
     bold.update!(ends_on: tuesday)
 
-    expect(described_class.new([bold, steady]).standings.keys).to eq([steady.id])
-    expect(described_class.new([bold])).to have_attributes(known?: false, awaited?: false, stale_symbols: [], next_update: 300)
+    expect(Arena::Calendar.step("week", monday, monday + 6)).not_to eq(:roll)
+    expect(Arena::Calendar.step("week", monday, monday + 7)).to eq(:roll)
+    expect(returns).to include(bold.id => 20.0)
+  end
+
+  it "has nothing to wait for without a round" do
+    expect(described_class.new([])).to have_attributes(known?: false, awaited?: false, stale_symbols: [], next_update: 300)
+  end
+
+  it "is asked for again at once if the prices came while it was being read", :aggregate_failures do
+    expect(live).not_to be_known
+    publish_board
+
+    expect(live).to have_attributes(awaited?: true, next_update: 1)
+    expect(described_class.new([bold, steady])).to have_attributes(known?: true, awaited?: false)
+  end
+
+  it "asks for a price once a minute, however many people look", :aggregate_failures do
+    publish_board
+    travel(20.seconds)
+    expect(described_class.new([bold, steady])).to have_attributes(stale_symbols: [], next_update: 60)
+
+    travel(40.seconds)
+    expect(described_class.new([bold, steady]).stale_symbols).to match_array(%w[BOLD STDY SPY])
+  end
+
+  it "leaves a board with too many instruments at its last turn", :aggregate_failures do
+    stub_const("#{described_class}::MOST", 2)
+    expect(live).to have_attributes(known?: false, awaited?: false, stale_symbols: [], next_update: 300)
+
+    publish_board
+    expect(described_class.new([bold, steady])).to have_attributes(known?: false, awaited?: false, standings: {})
   end
 
   it "asks once a minute while a market is open, and less often otherwise" do

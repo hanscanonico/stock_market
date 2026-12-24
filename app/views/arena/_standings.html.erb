@@ -31,7 +31,7 @@
   </table>
 </div>
 <div class="arena-notes text-xs text-muted mt-4">
-  <p><%= arena_prices_note %></p>
+  <p><%= arena_prices_note(leaderboard) %></p>
   <p><%= t("arena.benchmark.note") %></p>
   <p><%= t("arena.slippage", min: leaderboard.slippage_range_bps.first, max: leaderboard.slippage_range_bps.last) %></p>
   <p><%= t("arena.record.whole_rounds") %></p>

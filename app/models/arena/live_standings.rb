@@ -3,24 +3,31 @@
 module Arena
   # Open rounds and the S&P 500 at their newest prices, for display only. See docs/adr/0029-arena-current-values.md.
   class LiveStandings
-    # Seconds. A board costs the source up to four requests.
+    # Seconds.
     WHILE_TRADING = 60
+    # Under WHILE_TRADING, so that a page's next question renews its prices and another reader's doesn't.
+    FRESH_FOR = 45.seconds
+    # Five requests to the source, out of the 20 a minute that all lists share.
+    MOST = 100
     ZONE = "America/New_York"
 
-    # A round past its last day waits for its final closes: later prices don't count for it.
     def initialize(rounds)
-      @rounds = rounds.reject { |round| round.ends_on&.past? }
+      @rounds = rounds
     end
 
     # Agents and index are compared at one moment, so nothing is shown until all their prices are there.
     def known?
       return @known if defined?(@known)
 
-      @known = benchmark_quoted? && (missing.empty? || !(awaited? || LiveQuotes::Board.paused?))
+      @known = benchmark_quoted? && !crowded? && (missing.empty? || !(awaited? || LiveQuotes::Board.paused?))
     end
 
-    # The page keeps what it shows until these prices come.
-    def awaited? = @rounds.any? && LiveQuotes::Board.expected?(*missing)
+    # The page keeps what it shows until these prices come, or if they came while it was being drawn.
+    def awaited?
+      return false if benchmark.nil? || crowded?
+
+      missing.empty? ? !known? : LiveQuotes::Board.expected?(*missing)
+    end
 
     # { round id => standing }
     def standings
@@ -35,12 +42,17 @@ module Arena
 
     def newest_at = prices.each_value.reject(&:without_quote?).map(&:local_time).max.in_time_zone(ZONE)
 
-    def stale_symbols = prices.each_value.select(&:stale?).map { |live| live.asset.symbol }
+    def stale_symbols
+      return [] if crowded?
+
+      prices.each_value.select(&:stale?).map { |live| live.asset.symbol }.reject { |symbol| fetched_lately?(symbol) }
+    end
 
     def next_update
-      return LiveQuotes::InstrumentPrice::WHEN_AWAITED if LiveQuotes::Board.expected?(*stale_symbols)
+      return LiveQuotes::InstrumentPrice::WHEN_CLOSED if @rounds.empty? || crowded?
+      return LiveQuotes::InstrumentPrice::WHEN_AWAITED if awaited? || LiveQuotes::Board.expected?(*stale_symbols)
 
-      prices.each_value.map(&:pace).min&.clamp(WHILE_TRADING..) || LiveQuotes::InstrumentPrice::WHEN_CLOSED
+      prices.each_value.map(&:pace).min.clamp(WHILE_TRADING..)
     end
 
     private
@@ -48,16 +60,22 @@ module Arena
     # Most pages are opened with no price at hand, by a robot more often than not: one read settles those.
     def benchmark_quoted? = @rounds.any? && LiveQuotes::Board.read([Benchmark::SYMBOL]).any? && benchmark.present?
 
+    def crowded? = prices.size > MOST
+
+    def fetched_lately?(symbol) = quotes[symbol]&.fetched_at&.after?(FRESH_FOR.ago)
+
     def missing = prices.each_value.select(&:without_quote?).map { |live| live.asset.symbol }
 
     # { asset id => its newest price }
     def prices
-      @prices ||= begin
-        assets = [*holdings.map(&:asset), benchmark].compact.uniq(&:id)
-        quotes = LiveQuotes::Board.read(assets.map(&:symbol))
-        assets.to_h { |asset| [asset.id, LiveQuotes::InstrumentPrice.new(asset: asset, quote: quotes[asset.symbol])] }
+      @prices ||= assets.to_h do |asset|
+        [asset.id, LiveQuotes::InstrumentPrice.new(asset: asset, quote: quotes[asset.symbol])]
       end
     end
+
+    def quotes = @quotes ||= LiveQuotes::Board.read(assets.map(&:symbol))
+
+    def assets = @assets ||= [*holdings.map(&:asset), benchmark].compact.uniq(&:id)
 
     def benchmark
       return @benchmark if defined?(@benchmark)
