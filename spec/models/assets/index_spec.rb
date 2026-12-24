@@ -21,6 +21,11 @@ RSpec.describe Assets::Index do
       end
     end
 
+    it "quotes each index in the currency of its market" do
+      expect(names.slice("^FTSE", "^N225", "^STOXX50E", "^GSPTSE").transform_values { |index| index[:currency] })
+        .to eq("^FTSE" => "GBP", "^N225" => "JPY", "^STOXX50E" => "EUR", "^GSPTSE" => "CAD")
+    end
+
     it "finds the indexes of London, Tokyo, the euro area and Toronto by what people call them", :aggregate_failures do
       searches = { "^FTSE" => ["ftse", "footsie", "uk 100"], "^N225" => ["nikkei", "japan 225"],
                    "^STOXX50E" => ["euro stoxx", "eurostoxx"], "^GSPTSE" => %w[tsx toronto] }
