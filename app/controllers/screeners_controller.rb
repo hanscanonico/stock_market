@@ -25,9 +25,9 @@ class ScreenersController < ApplicationController
 
   def show_results
     @pagy, @results = pagy(@screener.matches)
-    @list = @screener.price_list(@results)
+    @scan = @screener.live_scan(@results)
     record_screener_scan(@screener.scan_fingerprint) if @screener.criteria.valid?
-    ask_as_the_page_opens { ask_for_list(@list) }
+    ask_as_the_page_opens { ask_for_list(@scan) }
   end
 
   def screener_params

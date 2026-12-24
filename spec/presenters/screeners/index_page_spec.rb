@@ -87,7 +87,7 @@ RSpec.describe Screeners::IndexPage do
       apple = create(:stock, symbol: "AAA", name: "Apple", current_price: 50)
       zeta = create(:stock, symbol: "ZZZ", name: "Zeta", current_price: 10)
       allow(Indicators::ScreenerScanService).to receive(:call).and_return(
-        [{ asset: apple, value: 2 }, { asset: zeta, value: 1 }]
+        Indicators::ScreenerScanService::Result.new(matches: [{ asset: apple, value: 2 }, { asset: zeta, value: 1 }])
       )
 
       page = build_page(indicator_kind: "rsi", period: "14", output: "value",
@@ -102,7 +102,8 @@ RSpec.describe Screeners::IndexPage do
       assets = names.map { |symbol, name| create(:commodity, symbol: symbol, name: name) }
       assets << create(:stock, symbol: "EBAY", name: "eBay Inc.")
       assets << create(:stock, symbol: "ALPH", name: "Alpha Corp", custom_name: "Zeta Holdings")
-      allow(Indicators::ScreenerScanService).to receive(:call).and_return(assets.map { |asset| { asset: asset, value: 1 } })
+      allow(Indicators::ScreenerScanService).to receive(:call)
+        .and_return(Indicators::ScreenerScanService::Result.new(matches: assets.map { |asset| { asset: asset, value: 1 } }))
       sorted = lambda do
         build_page(indicator_kind: "rsi", period: "14", output: "value", comparator: "is_above", threshold: "1",
                    sort: "name").matches.map { |match| match[:asset].processed_name }

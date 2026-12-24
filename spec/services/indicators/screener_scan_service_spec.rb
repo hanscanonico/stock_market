@@ -34,7 +34,7 @@ RSpec.describe Indicators::ScreenerScanService do
 
   describe ".call" do
     subject(:results) do
-      described_class.call(criteria: criteria, asset_scope: Asset.where(id: [stock_a.id, stock_b.id, stock_c.id]))
+      described_class.call(criteria: criteria, asset_scope: Asset.where(id: [stock_a.id, stock_b.id, stock_c.id])).matches
     end
 
     it "returns only assets whose series meets the condition" do
@@ -53,10 +53,6 @@ RSpec.describe Indicators::ScreenerScanService do
       expect(match[:value]).to be_a(Numeric)
     end
 
-    it "returns an array" do
-      expect(results).to be_an(Array)
-    end
-
     context "with a compare series that needs more history than the subject" do
       let(:criteria) do
         ScreenerCriteria.new(indicator_kind: "sma", period: 20, output: "value", comparator: "is_above",
@@ -69,7 +65,7 @@ RSpec.describe Indicators::ScreenerScanService do
       end
 
       it "loads enough rows for both sides" do
-        results = described_class.call(criteria: criteria, asset_scope: Asset.where(id: long_history.id))
+        results = described_class.call(criteria: criteria, asset_scope: Asset.where(id: long_history.id)).matches
 
         expect(results.map { |r| r[:asset].id }).to eq([long_history.id])
       end
@@ -87,7 +83,7 @@ RSpec.describe Indicators::ScreenerScanService do
       end
 
       it "sees the volume accumulated before the latest bars" do
-        results = described_class.call(criteria: criteria, asset_scope: Asset.where(id: rose_then_fell.id))
+        results = described_class.call(criteria: criteria, asset_scope: Asset.where(id: rose_then_fell.id)).matches
 
         expect(results.map { |r| r[:asset].id }).to eq([rose_then_fell.id])
       end
@@ -99,6 +95,41 @@ RSpec.describe Indicators::ScreenerScanService do
       it "fails the scan rather than finding nothing" do
         expect { results }.to raise_error(described_class::UnreadableCriteriaError)
       end
+    end
+  end
+
+  describe "those that could come to match during a session" do
+    def asset(category, closes)
+      create(category).tap { |made| seed_asset_values(made, Array.new(closes.size) { |i| (closes.size - i).days.ago.to_date }) { |_, i| { close: closes[i] } } }
+    end
+
+    def near(**condition)
+      criteria = ScreenerCriteria.new(indicator_kind: "price", output: "value", comparator: "is_above", threshold: 100, **condition)
+      described_class.call(criteria: criteria, asset_scope: Asset.all).near
+    end
+
+    before { [stock_a, stock_b, stock_c].each(&:destroy!) }
+
+    it "are ranked by the days that their usual move takes to the condition", :aggregate_failures do
+      calm = asset(:stock, [98.1, 98.0, 98.1, 98.0, 98.1])
+      wild = asset(:stock, [80.0, 90.0, 80.0, 90.0, 80.0])
+      asset(:stock, [99.0, 98.0, 99.0, 98.0, 101.0])
+      asset(:stock, [99.0] * 5)
+
+      expect(near).to eq([wild.symbol, calm.symbol])
+      expect(near(comparator: "crosses_above")).to eq([wild.symbol, calm.symbol])
+      stub_const("#{described_class}::NEAR", 1)
+      expect(near).to eq([wild.symbol])
+    end
+
+    it "leave out the assets whose high and low an indicator needs but the source can't give", :aggregate_failures do
+      closes = Array.new(40) { |i| 90.0 + (i % 3) }
+      stock = asset(:stock, closes)
+      euro = asset(:foreign_exchange, closes)
+
+      expect(near(indicator_kind: "williams_r", period: 14, threshold: 0)).to eq([stock.symbol])
+      expect(near(indicator_kind: "sma", period: 14)).to contain_exactly(stock.symbol, euro.symbol)
+      expect(near(indicator_kind: "mfi", period: 14)).to be_empty
     end
   end
 end

@@ -11,3 +11,11 @@ fr:
     watched:
       one: "Pendant la séance, nous regardons toutes les cinq minutes l'action dont le RSI en était le plus proche."
       other: "Pendant la séance, nous les cherchons toutes les cinq minutes parmi les %{count} actions dont le RSI en était le plus proche."
+    scan:
+      title: "Nouveaux depuis la dernière clôture"
+      body: "Les actifs qui remplissent votre condition au prix actuel, mais pas à la dernière clôture."
+      watched:
+        one: "Pendant la séance, nous regardons toutes les cinq minutes celui qui en était le plus proche."
+        other: "Pendant la séance, nous les cherchons toutes les cinq minutes parmi les %{count} qui en étaient les plus proches."
+      none: "Aucun pour le moment."
+      closed: "Affichés pendant l'ouverture de leurs marchés, et jusqu'à l'arrivée de leurs clôtures."

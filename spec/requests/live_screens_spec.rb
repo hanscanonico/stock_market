@@ -258,6 +258,26 @@ RSpec.describe "Screens at current prices" do
       expect(Rack::Utils.parse_nested_query(URI(followed).query)["params"]).to eq("atr_period" => "5", "multiplier" => "2")
     end
 
+    it "adds those that come to match during the session, for any condition", :aggregate_failures do
+      last_close = undecided_stock("LATE").current_price
+      get "/screeners", params: { **oversold, comparator: "crosses_above", threshold: 60, category: "stock" }
+      address = followed
+      expect(rows).to be_empty
+      expect(Rack::Utils.parse_query(URI(address).query)).to include("near" => "LATE", "symbols" => "")
+      expect(new_matches).to include("New since the last close", "Shown while their markets are open")
+
+      publish(live_quote("LATE", price: last_close + 1, previous_close: last_close))
+      get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      expect(new_matches).to include("we check every five minutes the one that was closest", "None at the moment.")
+
+      publish(live_quote("LATE", price: last_close + 15, previous_close: last_close))
+      get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      expect(new_matches).to match(/LATE LATE Inc\. .*Stocks 6\d\.\d\d \$#{last_close + 15}0 Live ▲/)
+
+      get address.sub("threshold=", "threshold=1"), headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      expect(response.body).not_to include("new_matches")
+    end
+
     it "keeps the closes once ranked by price", :aggregate_failures do
       publish(live_quote("DOWN", price: 60.39, previous_close: 61.0))
       get "/screeners", params: { **oversold, sort: "current_price" }

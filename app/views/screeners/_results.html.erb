@@ -6,64 +6,51 @@
       <% end %>
     </ul>
   </div>
-<% elsif results.any? %>
-  <div class="screener-results mt-6">
-    <h2 class="text-lg font-semibold mb-3">
-      <%= t("screener.results.title") %>
-      <span class="badge badge-info ml-2"><%= pagy.count %></span>
-    </h2>
+<% else %>
+  <%= tag.div(class: "screener-results mt-6", **live_scan_attributes(scan, screener.live_params)) do %>
+    <% if results.any? %>
+      <h2 class="text-lg font-semibold mb-3">
+        <%= t("screener.results.title") %>
+        <span class="badge badge-info ml-2"><%= pagy.count %></span>
+      </h2>
 
-    <%= render "save_form", screener: screener %>
+      <%= render "save_form", screener: screener %>
 
-    <p class="text-muted text-sm mt-3 mb-3"><%= screen_results_note(results, list, values_now) %></p>
-    <%= tag.div(class: "assets-table-container instrument-list", **live_screen_attributes(list, screener.live_params)) do %>
-      <table class="assets-table">
-        <thead>
-          <tr>
-            <th><%= sort_header_link(t("screener.results.table.symbol"), "symbol", screener) %></th>
-            <th class="asset-table-name-header"><%= sort_header_link(t("screener.results.table.name"), "name", screener) %></th>
-            <th class="asset-table-category"><%= t("screener.results.table.category") %></th>
-            <th><%= sort_header_link(t("screener.results.table.value"), "value", screener) %></th>
-            <th><%= sort_header_link(t("screener.results.table.price"), "current_price", screener) %></th>
-            <th><%= t("screener.results.table.change") %></th>
-          </tr>
-        </thead>
-        <tbody>
-          <% screener.priced_results(results, list).each do |match, live| %>
-            <tr class="asset-table-row">
-              <td class="asset-table-symbol">
-                <%= link_to match[:asset].symbol, instrument_path(symbol: match[:asset].symbol),
-                            class: "row-link",
-                            data: { turbo_frame: "_top" } %>
-                <span class="asset-table-phone-details">
-                  <span class="asset-table-name"><%= match[:asset].processed_name %></span>
-                  <span class="asset-table-phone-category"><%= category_display_name(match[:asset].category) %></span>
-                </span>
-              </td>
-              <td class="asset-table-name"><%= match[:asset].processed_name %></td>
-              <td class="asset-table-category">
-                <span class="badge badge-<%= match[:asset].category %>"><%= category_display_name(match[:asset].category) %></span>
-              </td>
-              <td class="font-mono text-sm"><%= match[:value]&.round(4) %> <%= screen_value_now_tag(live.asset, values_now) %></td>
-              <td class="asset-table-price" id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></td>
-              <td class="asset-table-change" id="<%= dom_id(live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></td>
+      <p class="text-muted text-sm mt-3 mb-3"><%= screen_results_note(results, scan.list, scan.values_now) %></p>
+      <div class="assets-table-container instrument-list">
+        <table class="assets-table">
+          <thead>
+            <tr>
+              <th><%= sort_header_link(t("screener.results.table.symbol"), "symbol", screener) %></th>
+              <th class="asset-table-name-header"><%= sort_header_link(t("screener.results.table.name"), "name", screener) %></th>
+              <th class="asset-table-category"><%= t("screener.results.table.category") %></th>
+              <th><%= sort_header_link(t("screener.results.table.value"), "value", screener) %></th>
+              <th><%= sort_header_link(t("screener.results.table.price"), "current_price", screener) %></th>
+              <th><%= t("screener.results.table.change") %></th>
             </tr>
-          <% end %>
-        </tbody>
-      </table>
-    <% end %>
+          </thead>
+          <tbody>
+            <% screener.priced_results(results, scan.list).each do |match, live| %>
+              <%= render "screeners/match_row", live: live, value: match_value(match, scan.values_now) %>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
 
-    <% if pagy %>
       <%= render "shared/pagination",
                  pagy: pagy,
                  item_name: t("screener.results.items"),
                  extra_params: {},
                  turbo_frame: "screener_results" %>
+    <% else %>
+      <div class="empty-state text-center">
+        <p class="text-muted"><%= t("screener.results.empty") %></p>
+      </div>
+      <%= render "save_form", screener: screener %>
     <% end %>
-  </div>
-<% else %>
-  <div class="empty-state text-center mt-6">
-    <p class="text-muted"><%= t("screener.results.empty") %></p>
-  </div>
-  <%= render "save_form", screener: screener %>
+
+    <% if scan.new_matches.symbols.any? %>
+      <section class="screener-new-matches mt-6" id="new_matches"><%= render "screeners/new_matches", new_matches: scan.new_matches %></section>
+    <% end %>
+  <% end %>
 <% end %>
