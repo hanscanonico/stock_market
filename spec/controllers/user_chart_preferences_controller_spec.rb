@@ -160,6 +160,25 @@ RSpec.describe UserChartPreferencesController do
       end
     end
 
+    context "with a token older than the session, once error reporting has read the member" do
+      before { allow(Sentry).to receive_messages(initialized?: true, set_user: nil) }
+
+      around do |example|
+        ActionController::Base.allow_forgery_protection = true
+        example.run
+      ensure
+        ActionController::Base.allow_forgery_protection = false
+      end
+
+      it "leaves the member remembered in every browser" do
+        user.remember_me!
+        sign_in user
+        patch :update_params, params: { symbol: stock.symbol, kind: "sma", sma_periods: [20], authenticity_token: "old" }
+
+        expect(user.reload.remember_created_at).to be_present
+      end
+    end
+
     context "when signed in as a pro user" do
       let(:pro_user) { create(:user, plan: :pro) }
 

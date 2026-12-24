@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 class UserChartPreferencesController < ApplicationController
-  # A page can outlive its session: its forms then work as a guest's do, instead of raising. First, so that
-  # nothing has read the session yet.
+  # A page can outlive its session: its forms then work as a guest's do, instead of raising. Checked first,
+  # because Devise makes every browser forget a member who was read before.
   protect_from_forgery with: :null_session, prepend: true
 
   # An order only persists through a saved preference; keep in sync with the guest-hidden drag handle in
