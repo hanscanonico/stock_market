@@ -31,10 +31,7 @@ module GroupReturns
 
     def compared = changes.size
 
-    def median
-      middle = changes.sort[((compared - 1) / 2)..(compared / 2)]
-      middle.sum / middle.size
-    end
+    def median = Median.of(changes)
 
     private
 

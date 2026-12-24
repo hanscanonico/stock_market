@@ -33,8 +33,8 @@ module CurrencyReturns
     end
 
     def compared = changes.size
-    def median = middle(changes.map(&:converted))
-    def dollar_median = middle(changes.map(&:dollars))
+    def median = Median.of(changes.map(&:converted))
+    def dollar_median = Median.of(changes.map(&:dollars))
     def dollar_change = result.dollar_changes[period]
     def dollar_direction = { 0 => :steady, 1 => :gained, -1 => :lost }.fetch(shown(dollar_change) <=> 0)
 
@@ -49,10 +49,5 @@ module CurrencyReturns
     def result = @result ||= Assets::CurrencyReturnsService.call(currency: code)
     def changes = @changes ||= result.rows.filter_map { |row| row.returns[period] }
     def shown(change) = change.round(PRECISIONS.fetch(period))
-
-    def middle(values)
-      sorted = values.sort
-      (sorted[(sorted.size - 1) / 2] + sorted[sorted.size / 2]) / 2
-    end
   end
 end

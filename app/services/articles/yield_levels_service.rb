@@ -48,11 +48,10 @@ module Articles
     end
 
     def outcome(days)
-      changes = days.filter_map(&:last).sort
+      changes = days.filter_map(&:last)
       return { rise_share: nil, median: nil } if changes.empty?
 
-      { rise_share: 100.0 * changes.count(&:positive?) / changes.size,
-        median: changes.values_at((changes.size - 1) / 2, changes.size / 2).sum / 2 }
+      { rise_share: 100.0 * changes.count(&:positive?) / changes.size, median: Median.of(changes) }
     end
   end
 end

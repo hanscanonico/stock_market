@@ -57,7 +57,7 @@ module Articles
 
     def outcome(bars, sessions)
       by_horizon = sessions.map { |session| changes_after(bars, session, HORIZONS) }.transpose
-      Outcome.new(cases: sessions.size, medians: by_horizon.map { |changes| median(changes) },
+      Outcome.new(cases: sessions.size, medians: by_horizon.map { |changes| Median.of(changes) },
                   share_higher: 100.0 * by_horizon.first.count(&:positive?) / sessions.size)
     end
   end

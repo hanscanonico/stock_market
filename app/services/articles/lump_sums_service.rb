@@ -29,7 +29,7 @@ module Articles
       return if leads.empty?
 
       Result.new(series: series_for(asset), first_start: leads.keys.first, last_start: leads.keys.last,
-                 overall: score(leads.values), decades: decades(leads), median_lead: median(leads.values))
+                 overall: score(leads.values), decades: decades(leads), median_lead: Median.of(leads.values))
     end
 
     # In percent of the sum, once the last part has been invested for a month.

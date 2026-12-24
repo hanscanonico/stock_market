@@ -14,7 +14,7 @@ module YearlyFalls
       def corrections = full_years.values.select { |year| year.fall <= -CORRECTION }
       def corrections_ended_higher = corrections.count { |year| year.change.positive? }
       def average_fall = falls.sum / falls.size
-      def median_fall = falls.sort.values_at((falls.size - 1) / 2, falls.size / 2).sum / 2
+      def median_fall = Median.of(falls)
       def calmest = full_years.max_by { |_, year| year.fall }
       def hardest = full_years.min_by { |_, year| year.fall }
 

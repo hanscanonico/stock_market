@@ -54,7 +54,7 @@ module Assets
 
       losing = plans.count { |plan| plan.value < years * 12 * AMOUNT }
       Period.new(years: years, total: plans.size, losing: losing, worst: plans.first, best: plans.last,
-                 median: median(plans.map(&:value)))
+                 median: Median.of(plans.map(&:value)))
     end
 
     # Valued at the last close of their last month.
@@ -74,10 +74,5 @@ module Assets
     end
 
     def shares(index, length) = @bought[index + length] - @bought[index]
-
-    def median(sorted)
-      middle = sorted.size / 2
-      sorted.size.odd? ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2
-    end
   end
 end

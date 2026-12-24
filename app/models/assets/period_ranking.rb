@@ -25,11 +25,7 @@ module Assets
 
     def risen = performers.count { |performer| performer.change_percent.positive? }
 
-    def median
-      sorted = changes.values.sort
-      middle = sorted[((sorted.size - 1) / 2)..(sorted.size / 2)]
-      (middle.sum / middle.size).round(1) if sorted.any?
-    end
+    def median = Median.of(changes.values)&.round(1)
 
     # nil without a close on both days.
     def return_of(symbol)

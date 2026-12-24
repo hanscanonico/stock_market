@@ -55,7 +55,7 @@ module Articles
     end
 
     def outcome(changes)
-      Outcome.new(change: (median(changes) if changes.any?), rises: changes.count(&:positive?), total: changes.size)
+      Outcome.new(change: Median.of(changes), rises: changes.count(&:positive?), total: changes.size)
     end
 
     def gaps(closes)

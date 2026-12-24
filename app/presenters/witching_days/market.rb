@@ -35,11 +35,7 @@ module WitchingDays
 
     def summary(group, decade: nil)
       Group.new(decade: decade, day: ChangeSummary.of(group.map(&:change)),
-                after: ChangeSummary.of(group.filter_map(&:after)), volume: median(group.filter_map(&:volume).sort))
-    end
-
-    def median(volumes)
-      (volumes[(volumes.size - 1) / 2] + volumes[volumes.size / 2]) / 2 if volumes.any?
+                after: ChangeSummary.of(group.filter_map(&:after)), volume: Median.of(group.filter_map(&:volume)))
     end
   end
 end
