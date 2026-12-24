@@ -5,13 +5,8 @@ module Investments
   class LiveSimulation
     include SimulationFigures
 
-    Holding = Data.define(:symbol, :invested, :shares, :closes_until) do
+    Holding = Data.define(:symbol, :invested, :shares, :splits) do
       def position_at(price) = Position.new(invested: invested.to_d, shares: shares.to_d, price: price)
-
-      def split_since?(asset)
-        asset.current_price_date > Date.iso8601(closes_until) &&
-          asset.asset_values.splits.exists?(date: Date.iso8601(closes_until).next_day..)
-      end
     end
 
     def self.verifier = Rails.application.message_verifier("live_simulation")
@@ -20,11 +15,11 @@ module Investments
     def self.sign(results)
       verifier.generate(results.map do |asset, result|
         position = result[:position]
-        [asset.symbol, position.invested.to_s, position.shares.to_s, asset.current_price_date&.iso8601]
+        [asset.symbol, position.invested.to_s, position.shares.to_s, asset.asset_values.splits.count]
       end)
     end
 
-    # Nil once a share is no longer what it was.
+    # Nil once a split is stored, whatever its day: a share is no longer what it was.
     def self.build(signed)
       holdings = verifier.verified(signed)&.map { |values| Holding.new(*values) }
       new(holdings).then { |simulation| simulation if simulation.still_held? } if holdings
@@ -40,7 +35,7 @@ module Investments
 
     def still_held?
       @holdings.zip(@assets).all? do |holding, asset|
-        asset&.current_price_date && holding.closes_until && !holding.split_since?(asset)
+        asset&.current_price && asset.asset_values.splits.count == holding.splits
       end
     end
 

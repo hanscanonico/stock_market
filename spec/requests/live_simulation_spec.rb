@@ -128,6 +128,13 @@ RSpec.describe "A simulation at the current price" do
     end
   end
 
+  it "stops after a split that the source reports late, on a day already stored" do
+    simulate
+    Asset.find_by(symbol: "AAPL").asset_values.find_by(date: last_close).update!(stock_splits: 2)
+
+    expect(update(followed)).to be_empty
+  end
+
   it "stops without the asset, or without its last close", :aggregate_failures do
     simulate(comparison_asset_symbol: "MSFT")
     address = followed
