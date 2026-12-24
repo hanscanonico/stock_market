@@ -21,6 +21,15 @@ module AverageCrosses
 
       def finished = spells.select(&:finished?)
       def deepest = finished.min_by(&:change)
+
+      # The cross that a day in progress makes if it ends at its current price.
+      def cross_now(live)
+        return unless live&.day_in_progress
+
+        golden = result.gap_at(live.price.to_f).positive?
+        (golden ? :golden : :death) if golden != result.gap.positive?
+      end
+
       def count(golden:) = result.crosses.count { |cross| cross.golden == golden }
     end
 

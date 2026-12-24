@@ -58,6 +58,28 @@ RSpec.describe "Golden and death crosses" do
     end
   end
 
+  context "with the page open during a session", :js do
+    include ActiveSupport::Testing::TimeHelpers
+
+    include_context "with live quotes"
+
+    before do
+      accept_cookie_consent
+      travel_to(Time.utc(2026, 12, 23, 17))
+    end
+
+    it "announces the cross that the current price makes" do
+      closes = ([100] * 340) + ([101] * 10)
+      sessions = 0.step.lazy.map { |back| Date.new(2026, 12, 22) - back }.select(&:on_weekday?).first(closes.size).reverse
+      seed_asset_values(create(:index, symbol: "^GSPC"), sessions) { |_date, i| { open: closes[i], close: closes[i] } }
+      visit "/golden-death-crosses"
+      expect(page).to have_css("[id^=index_now_]", text: "101.00").and have_no_text("a death cross if the session ends there")
+
+      publish(live_quote("^GSPC", price: 88.0, previous_close: 101.0))
+      expect(page).to have_text("the 50-day average falls below the 200-day average: a death cross if the session ends there.")
+    end
+  end
+
   context "on a 320 px screen", :js do
     before { accept_cookie_consent }
 

@@ -7,6 +7,10 @@ module AverageCrossesHelper
       gap: cross_gap_text(index.gap.abs))
   end
 
+  def cross_now_text(cross, live)
+    t("average_crosses.now.#{cross}#{'_so_far' if live.moving?}", date: l(live.date, format: :session))
+  end
+
   def cross_summary_texts(index)
     [t("average_crosses.count", year: index.first_date.year, golden: index.count(golden: true),
                                 death: index.count(golden: false)),

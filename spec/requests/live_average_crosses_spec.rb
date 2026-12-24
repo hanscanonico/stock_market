@@ -1,0 +1,110 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "The golden cross page at the current prices" do
+  include ActiveJob::TestHelper
+  include ActiveSupport::Testing::TimeHelpers
+
+  include_context "with live quotes"
+
+  let(:last_close) { Date.new(2026, 12, 22) }
+
+  before { travel_to(Time.utc(2026, 12, 23, 17)) }
+
+  # With the last ten closes at +level+, 101 or 99, one at 90 or 110 would undo the last cross.
+  def seed(level, symbol: "^GSPC", name: "S&P 500", closes: ([level] * 20) + ([100] * 320) + ([level] * 10))
+    days = 0.step.lazy.map { |back| last_close - back }.select(&:on_weekday?).first(closes.size).reverse
+    seed_asset_values(create(:index, symbol: symbol, name: name), days) { |_date, i| { open: closes[i], close: closes[i] } }
+  end
+
+  def quote(price, symbol: "^GSPC", **) = publish(live_quote(symbol, price: price, previous_close: 101.0, **))
+
+  def answer(path = live_average_crosses_path)
+    get path, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    response.parsed_body.css("turbo-stream").to_h { |stream| [stream["target"], stream.at_css("template").text.squish] }
+  end
+
+  def crosses(...) = answer(...).select { |target, _| target.start_with?("cross_now_") }.values
+
+  it "opens at the last closes, and asks for the current prices", :aggregate_failures do
+    seed(101)
+    get "/golden-death-crosses", headers: { "Sec-Fetch-Dest" => "document" }
+
+    page = response.parsed_body
+    expect(page.at_css("[id^=index_now_]").text.squish).to start_with("101.00 Close Dec 22, 2026")
+    expect(page.at_css("[id^=cross_now_]").text).to be_blank
+    expect(page.at_css("#live_indexes")["data-live-quotes-url-value"]).to eq("/live-indexes/averages")
+    expect(enqueued_jobs.sole["arguments"].first).to eq(["^GSPC"])
+  end
+
+  it "says that the current price makes a death cross", :aggregate_failures do
+    seed(101)
+    quote(89.9)
+
+    expect(answer.values).to match([start_with("89.90 Live"),
+                                    "At the current price, the 50-day average falls below the 200-day average: " \
+                                    "a death cross if the session ends there."])
+    expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
+  end
+
+  it "says nothing of a price that leaves the averages in their order" do
+    seed(101)
+    quote(90.1)
+
+    expect(crosses).to eq([""])
+  end
+
+  it "doesn't count the last close as that of a new day", :aggregate_failures do
+    seed(98, closes: ([100] * 250) + ([104] * 60) + ([98] * 25))
+    get "/golden-death-crosses"
+    expect(response.parsed_body.at_css("[id^=cross_now_]").text).to be_blank
+
+    quote(98.0)
+    expect(crosses.sole).to include("a death cross if the session ends there")
+  end
+
+  it "waits for the close of a day that is missing before it judges the next one" do
+    seed(101)
+    travel_to(Time.utc(2026, 12, 24, 17))
+    publish(live_quote("^GSPC", price: 89.9, previous_close: 95.0))
+
+    expect(crosses).to eq([""])
+  end
+
+  it "shows a golden cross in French as the page opens" do
+    seed(99, symbol: "^FCHI", name: "CAC 40")
+    quote(110.1, symbol: "^FCHI")
+    get "/fr/golden-death-crosses"
+
+    expect(response.parsed_body.at_css("[id^=cross_now_]").text.squish)
+      .to match(/\AAu cours actuel, la moyenne à 50 jours passe au-dessus de la moyenne à 200 jours\s: un golden cross si la séance se termine là\.\z/)
+  end
+
+  it "dates the cross once the session is over" do
+    seed(101)
+    quote(89.9, opens_at: Time.utc(2026, 12, 23, 14, 30), closes_at: Time.utc(2026, 12, 23, 16))
+
+    expect(crosses.sole).to start_with("Death cross on Dec 23, 2026: at that session's last price, the 50-day average fell below")
+  end
+
+  it "leaves the cross to the tables once its close is stored", :aggregate_failures do
+    seed(101)
+    seed_asset_values(Asset.find_by!(symbol: "^GSPC"), [last_close + 1]) { { open: 89.9, close: 89.9 } }
+    quote(89.9)
+    get "/golden-death-crosses"
+
+    expect(response.parsed_body.at_css("[id^=cross_now_]").text).to be_blank
+    expect(response.body).to include("The last cross was a death cross, on Dec 23, 2026.")
+  end
+
+  it "has nothing to follow with the switch off", :aggregate_failures do
+    seed(101)
+    Flipper.disable(:live_quotes)
+    get "/golden-death-crosses"
+    expect(response.parsed_body.at_css("#live_indexes")).to be_nil
+
+    answer
+    expect(response).to have_http_status(:not_found)
+  end
+end

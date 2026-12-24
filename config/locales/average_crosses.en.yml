@@ -12,6 +12,11 @@ en:
     state:
       golden_html: "<strong>The last cross was a golden cross, on %{cross}.</strong> On %{date}, the 50-day average was %{gap} above the 200-day average."
       death_html: "<strong>The last cross was a death cross, on %{cross}.</strong> On %{date}, the 50-day average was %{gap} below the 200-day average."
+    now:
+      golden_so_far: "At the current price, the 50-day average rises above the 200-day average: a golden cross if the session ends there."
+      death_so_far: "At the current price, the 50-day average falls below the 200-day average: a death cross if the session ends there."
+      golden: "Golden cross on %{date}: at that session's last price, the 50-day average rose above the 200-day average. The tables below will count it once the close is in, overnight."
+      death: "Death cross on %{date}: at that session's last price, the 50-day average fell below the 200-day average. The tables below will count it once the close is in, overnight."
     small_gap: "less than 0.1%"
     count: "Golden crosses since %{year}: %{golden}. Death crosses: %{death}."
     year_after: "About a year after a death cross, the index was higher in %{death} of %{deaths} cases. After a golden cross, it was higher in %{golden} of %{goldens}, and after any day, %{usual} of the time."
