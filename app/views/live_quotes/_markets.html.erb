@@ -9,7 +9,7 @@
           <% if live.change %>
             <span class="market-strip-change <%= change_direction(live.change) %>"><%= signed_change(live.change, points: live.asset.rate?) %></span>
           <% end %>
-          <span class="live-quote-status is-<%= live.status %>"><%= market_status(live) %></span>
+          <span class="live-quote-status is-<%= shown_status(live.status) %>"><%= market_status(live) %></span>
         </span>
       <% end %>
     </li>

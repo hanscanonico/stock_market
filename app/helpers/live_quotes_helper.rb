@@ -1,12 +1,14 @@
 # frozen_string_literal: true
 
 module LiveQuotesHelper
+  LIVE_QUOTES_RESUMED_BY = %w[visibilitychange@document live-pause:change@window storage@window].freeze
+
   # A stream replaces what is in this element and never the element, so its controller goes on.
   def live_quotes_attributes(id, url)
     return {} unless LiveQuotes::Board.enabled?
 
     { id: id, data: { controller: "live-quotes", live_quotes_url_value: url,
-                      action: "visibilitychange@document->live-quotes#resume" } }
+                      action: LIVE_QUOTES_RESUMED_BY.map { |event| "#{event}->live-quotes#resume" }.join(" ") } }
   end
 
   def instrument_quotes_attributes(asset)
@@ -50,9 +52,14 @@ module LiveQuotesHelper
     list.extended_hours ? t("live_quotes.list_note") : t("live_quotes.session_list_note")
   end
 
+  # Sent by live_quotes_controller.js with each request of a page that its reader has paused.
+  def prices_paused? = request.headers["X-Prices-Paused"].present?
+
+  def shown_status(status) = prices_paused? && %i[live delayed].include?(status) ? :paused : status
+
   # In the width of a third of a phone.
   def market_status(live)
-    return t("live_quotes.status.#{live.status}") if live.moving?
+    return t("live_quotes.status.#{shown_status(live.status)}") if live.moving?
     return "#{t('live_quotes.futures')} #{signed_change(live.extended_change)}" if live.extended_today&.futures?
 
     t("live_quotes.status.daily", date: l(live.date, format: t("live_quotes.short_date")))
@@ -66,7 +73,7 @@ module LiveQuotesHelper
 
   # For the title of the page's tab, while another one is on screen.
   def tab_price(live)
-    return unless live.moving? && live.change
+    return unless live.moving? && live.change && !prices_paused?
 
     asset = live.asset
     text = t("live_quotes.tab.#{live.status}", price: instrument_price(asset, live.price),

@@ -15,7 +15,10 @@
     <%= tag.div(class: "container", **live_quotes_attributes("live_markets", live_markets_path)) do %>
       <%= render "live_quotes/markets", markets: @markets %>
     <% end %>
-    <div class="container pb-3 text-sm"><%= link_to t("current_markets.all"), current_markets_path %></div>
+    <div class="container pb-3 text-sm text-muted flex flex-wrap items-center gap-4">
+      <%= link_to t("current_markets.all"), current_markets_path %>
+      <%= render "live_quotes/pause" %>
+    </div>
   </section>
 <% end %>
 

@@ -25,7 +25,7 @@ RSpec.describe "Live quotes" do
   it "shows the live price beside the daily close", :aggregate_failures do
     publish(live_quote("AAPL", price: 102.5))
 
-    expect(ask).to eq("$102.50 Live · Dec 23, 2026, 3:15 PM in New York ▲ +2.50% since the previous close " \
+    expect(ask).to eq("$102.50 Live · Dec 23, 2026, 3:15 PM in New York Pause updates ▲ +2.50% since the previous close " \
                       "The statistics and the indicators below use daily closes. The latest is $100.00, on Dec 22, 2026.")
     expect(next_update).to eq(15)
   end
@@ -307,7 +307,7 @@ RSpec.describe "Live quotes" do
     publish(live_quote("AAPL", price: 97.0))
 
     expect(ask("/fr/instruments/AAPL/live-quote"))
-      .to include("En direct · 23 décembre 2026, 15:15 à New York ▼ -3.00% depuis la clôture précédente")
+      .to include("En direct · 23 décembre 2026, 15:15 à New York Arrêter l'actualisation ▼ -3.00% depuis la clôture précédente")
   end
 
   it "asks for a missing quote, shows the daily close meanwhile and comes back soon", :aggregate_failures do

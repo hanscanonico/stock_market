@@ -4,8 +4,9 @@
 <% if today.shown? %>
   <h2 class="text-xl font-semibold mt-6"><%= t("live_quotes.movers.title") %></h2>
   <p class="text-muted text-sm mt-1">
-    <span class="live-quote-status is-<%= today.status %>"><%= t("live_quotes.status.#{today.status}") %></span>
+    <span class="live-quote-status is-<%= shown_status(today.status) %>"><%= t("live_quotes.status.#{shown_status(today.status)}") %></span>
     · <%= live_quote_time(today.local_time) %>
+    <%= render "live_quotes/pause" %>
   </p>
   <div class="movers-today">
     <% today.lists.each do |key, movers| %>

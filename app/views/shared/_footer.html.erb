@@ -57,6 +57,7 @@
             <li><%= link_to t("footer.support"), support_path, class: "footer-link" %></li>
             <li><%= link_to t("footer.privacy"), privacy_path, class: "footer-link" %></li>
             <li><button type="button" class="footer-link footer-link-button" data-action="cookie-consent#reopen"><%= t("cookie_consent.settings") %></button></li>
+            <li class="footer-live-pause" hidden><%= render "live_quotes/pause" %></li>
             <% if localized_route? %>
               <li><%= link_to t("footer.alternate_locale"), alternate_locale_path,
                               hreflang: alternate_locale, lang: alternate_locale, class: "footer-link",
