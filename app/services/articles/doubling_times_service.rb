@@ -46,7 +46,7 @@ module Articles
 
     def spread(waits)
       done = waits.select(&:finite?)
-      typical = median(waits)
+      typical = Median.of(waits)
       Spread.new(fastest: done.min, slowest: done.max, unfinished: waits.size - done.size,
                  typical: typical.finite? ? typical : nil)
     end

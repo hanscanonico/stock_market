@@ -74,12 +74,6 @@ module ArticleDataQueries
     [found_date, close] if found_date && date - found_date <= START_TOLERANCE_DAYS
   end
 
-  def median(values)
-    sorted = values.sort
-    middle = sorted.size / 2
-    sorted.size.odd? ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2
-  end
-
   # Rounded far below what a close can show, so that an exact 1% isn't lost to binary fractions.
   def change_percent(before, after) = (((after / before) - 1) * 100).round(9)
 

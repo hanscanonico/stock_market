@@ -61,11 +61,7 @@ module Assets
 
       ranked = periods.sort_by(&:yearly)
       Row.new(years: years, total: ranked.size, losses: ranked.count { |period| period.yearly.negative? },
-              worst: ranked.first, median: median(ranked.map(&:yearly)), best: ranked.last)
-    end
-
-    def median(sorted)
-      (sorted[(sorted.size - 1) / 2] + sorted[sorted.size / 2]) / 2
+              worst: ranked.first, median: Median.of(ranked.map(&:yearly)), best: ranked.last)
     end
   end
 end
