@@ -1,6 +1,6 @@
 <% if notice.present? %>
-  <div class="alert alert-success text-center" role="status" aria-live="polite"><%= notice %></div>
+  <div class="alert alert-success text-center" role="status" aria-live="polite" data-controller="shown-once"><%= notice %></div>
 <% end %>
 <% if alert.present? %>
-  <div class="alert alert-error text-center" role="alert"><%= alert %></div>
+  <div class="alert alert-error text-center" role="alert" data-controller="shown-once"><%= alert %></div>
 <% end %>
