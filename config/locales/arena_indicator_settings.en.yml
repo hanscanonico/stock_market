@@ -37,7 +37,7 @@ en:
         same: "Every version starts with %{stake}, trades the same asset over the same prices and pays the same fees per trade. Only one number changes."
         both: "A period used in both the buy and the sell rules changes in both, such as the 14 days of the RSI."
         rounded: "The numbers are rounded: 10% below 14 days is 13 days. A dash marks a version that can't exist: an RSI needs at least 2 days."
-        macd: "The 12, 26 and 9 days of our MACD are fixed. So the MACD crossover isn't here, and only the average of the crypto trend strategy changes."
+        macd: "The 12, 26 and 9 days of our MACD are fixed, and so are the numbers of our Supertrend and of our Ichimoku cloud. So these three strategies aren't here, and only the average of the crypto trend strategy changes."
       offer:
         heading: "Do your own numbers hold up?"
         body: "Choose your rules and your assets, then change a number and compare the results on real past prices."

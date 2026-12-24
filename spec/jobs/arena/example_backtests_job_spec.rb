@@ -39,7 +39,8 @@ RSpec.describe Arena::ExampleBacktestsJob do
 
     queued = enqueued_jobs.select { |job| job["job_class"] == "Arena::SettingsStudyJob" }
     expect(queued.pluck("arguments")).to match_array(
-      (Arena::RuleTemplate.all.map(&:key) - %w[macd_crossover]).product(Arena::Example::ASSETS) - [%w[200_day_average SPY]]
+      (Arena::RuleTemplate.all.map(&:key) - %w[macd_crossover supertrend ichimoku_cloud]).product(Arena::Example::ASSETS) -
+        [%w[200_day_average SPY]]
     )
   end
 

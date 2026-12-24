@@ -12,7 +12,7 @@ RSpec.describe "robots.txt" do
     expect(response.headers["Cache-Control"]).to eq("max-age=3600, public")
   end
 
-  # Each instrument fills the form in its own way, times nine strategies and two languages.
+  # Each instrument fills the form in its own way, times every strategy and two languages.
   it "keeps crawlers to the empty backtest form in both languages", :aggregate_failures do
     get "/robots.txt"
     blocked = response.body.scan(/^Disallow: (.+)$/).flatten

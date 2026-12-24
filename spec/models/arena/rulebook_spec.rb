@@ -210,10 +210,12 @@ RSpec.describe Arena::Rulebook do
       end
 
       it "names #{key} in both languages" do
-        texts = I18n.available_locales.flat_map { |locale| I18n.with_locale(locale) { [template.name, template.pitch] } }
+        names, pitches = I18n.available_locales.map { |locale| I18n.with_locale(locale) { [template.name, template.pitch] } }
+                             .transpose
 
-        expect(texts).to all(be_present)
-        expect(texts.uniq).to eq(texts)
+        expect(names + pitches).to all(be_present)
+        expect(pitches.uniq).to eq(pitches)
+        expect(names.uniq).to eq(names) unless key == "supertrend" # the same word in French
       end
     end
   end

@@ -37,7 +37,7 @@ fr:
         same: "Toutes les versions partent de %{stake}, négocient le même actif aux mêmes prix et paient les mêmes frais par transaction. Un seul nombre change."
         both: "Une durée utilisée à l'achat comme à la vente change des deux côtés, comme les 14 jours du RSI."
         rounded: "Les nombres sont arrondis : 10 % de moins que 14 jours donnent 13 jours. Un tiret marque une version impossible\u00a0: un RSI demande au moins 2 jours."
-        macd: "Les 12, 26 et 9 jours de notre MACD sont fixes. Le croisement du MACD n'y figure donc pas, et seule la moyenne de la stratégie « tendance crypto » change."
+        macd: "Les 12, 26 et 9 jours de notre MACD sont fixes, tout comme les nombres de notre Supertrend et de notre nuage Ichimoku. Ces trois stratégies n'y figurent donc pas, et seule la moyenne de la stratégie « tendance crypto » change."
       offer:
         heading: "Vos propres nombres tiennent-ils la route ?"
         body: "Choisissez vos règles et vos actifs, puis changez un nombre et comparez les résultats sur de vrais cours passés."

@@ -1076,6 +1076,12 @@ fr:
       ema_9_21:
         name: "Croisement des EMA 9 et 21"
         pitch: "Des actions dont la moyenne exponentielle à 9 jours dépasse celle à 21 jours."
+      supertrend:
+        name: "Supertrend"
+        pitch: "Des actions qui clôturent au-dessus de leur ligne Supertrend, vendues quand elles clôturent dessous."
+      ichimoku_cloud:
+        name: "Nuage Ichimoku"
+        pitch: "Des actions qui clôturent au-dessus de leur nuage Ichimoku, vendues quand elles y retombent."
       macd_crossover:
         name: "Croisement du MACD"
         pitch: "Des actions dont la ligne MACD passe au-dessus de sa ligne de signal, vendues quand elle repasse dessous."

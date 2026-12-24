@@ -20,7 +20,7 @@ RSpec.describe Assets::StockStrategyTests do
     expect(tests.rows.last).to have_attributes(name: "Golden cross", value: 90_000, drop: -20,
                                                path_params: { slug: "golden-cross" })
     expect(tests.rows.second).to have_attributes(value: 200_000, drop: -30, path_params: nil)
-    expect(tests.tally).to eq("1 of the 9 beat simply holding.")
+    expect(tests.tally).to eq("1 of the #{Arena::StockResult.strategies.size} beat simply holding.")
   end
 
   it "gives the days of the tests and the stock's name", :aggregate_failures do
@@ -33,7 +33,7 @@ RSpec.describe Assets::StockStrategyTests do
   it "does not count a strategy that made the same to the dollar" do
     store(breakout: 200_000.4)
 
-    expect(tests.tally).to eq("None of the 9 beat simply holding.")
+    expect(tests.tally).to eq("None of the #{Arena::StockResult.strategies.size} beat simply holding.")
   end
 
   it "waits for every strategy" do

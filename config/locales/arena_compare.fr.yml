@@ -33,3 +33,5 @@ fr:
         golden-cross-vs-ema-crossover: "Croix dorée ou croisement des EMA"
         macd-vs-ema-crossover: "MACD ou croisement des EMA"
         2-day-rsi-vs-14-day-rsi: "RSI à 2 jours ou RSI de 30 à 70"
+        supertrend-vs-macd: "Supertrend ou MACD"
+        supertrend-vs-ichimoku-cloud: "Supertrend ou nuage Ichimoku"

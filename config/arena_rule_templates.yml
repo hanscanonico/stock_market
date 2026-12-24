@@ -1,4 +1,6 @@
 ---
+# A new entry hides the pages of Arena::StockResult until most US stocks have a result for it: deploy it just before
+# the 11:00 UTC run.
 dip_in_uptrend:
   guide: rsi-indicator
   category: stock
@@ -121,6 +123,30 @@ ema_9_21:
     compare_kind: ema
     compare_period: 21
     compare_output: value
+supertrend:
+  guide: average-true-range-atr
+  category: stock
+  rank_by: strongest
+  top_n: 10
+  buy:
+  - indicator_kind: price
+    comparator: is_above
+    compare_kind: supertrend
+    compare_output: value
+ichimoku_cloud:
+  guide: ichimoku-cloud
+  category: stock
+  rank_by: strongest
+  top_n: 10
+  buy:
+  - indicator_kind: price
+    comparator: is_above
+    compare_kind: ichimoku
+    compare_output: senkou_a
+  - indicator_kind: price
+    comparator: is_above
+    compare_kind: ichimoku
+    compare_output: senkou_b
 macd_crossover:
   guide: macd-indicator
   category: stock

@@ -462,7 +462,7 @@ stochastic_rsi:
     - 100
   group: momentum
 supertrend:
-  abbr: ST
+  abbr: Supertrend
   calculator: Indicators::SupertrendCalculatorService
   outputs:
     value: alerts.metrics.value

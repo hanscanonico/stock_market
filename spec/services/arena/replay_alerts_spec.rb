@@ -8,7 +8,7 @@ RSpec.describe "Alerts that follow a tested strategy" do
     create(:stock, symbol: "WAVE").tap do |stock|
       seed_asset_values(stock, days) do |_date, i|
         close = 150 + (30 * Math.sin(i / 20.0)) + (12 * Math.sin(i / 7.0)) + (5 * Math.sin(i / 2.3))
-        { open: close, close: close }
+        { open: close, close: close, high: close + 1, low: close - 1 }
       end
     end
   end
