@@ -9,10 +9,10 @@ RSpec.describe EvaluateIndicatorAlertsJob do
   let(:asset) { create(:stock) }
 
   # 30 steadily-rising bars — RSI(14) will be > 50 for the final data points
-  def create_values(asset, count: 30)
+  def create_values(asset, count: 30, last_day: Date.yesterday)
     count.times do |i|
       create(:stock_value, asset: asset,
-                           date: (count - i).days.ago.to_date,
+                           date: last_day - (count - 1 - i),
                            close: 50.0 + i,
                            open: 49.5 + i,
                            high: 51.0 + i,
@@ -48,6 +48,27 @@ RSpec.describe EvaluateIndicatorAlertsJob do
       described_class.perform_now
 
       expect(alert.reload.last_triggered_at).to eq(now)
+    end
+  end
+
+  describe "an instrument whose prices stopped" do
+    it "doesn't fire on a last bar older than 10 days, and keeps the alert for the next one", :aggregate_failures do
+      create_values(asset, last_day: Date.current - 11)
+      alert = triggering_alert(repeat: false)
+
+      expect { described_class.perform_now }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+      expect(alert.reload).to be_active
+
+      create(:stock_value, asset: asset, date: Date.current, close: 90.0)
+
+      expect { described_class.perform_now }.to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+    end
+
+    it "still fires on a last bar 10 days old" do
+      create_values(asset, last_day: Date.current - 10)
+      triggering_alert
+
+      expect { described_class.perform_now }.to have_enqueued_mail(IndicatorAlertMailer, :triggered)
     end
   end
 
