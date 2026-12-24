@@ -67,6 +67,9 @@ module LiveQuotes
       Assets::Value.bar_ending_at(price, on: date, low: low, high: high)
     end
 
+    # Unrounded, as our tables count the day once its close is stored.
+    def change_in_progress = (@quote.change if day_in_progress)
+
     def change
       return @change if defined?(@change)
 

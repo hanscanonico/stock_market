@@ -19,7 +19,7 @@ RSpec.describe "Days of 1%, 2% or more" do
     within("[aria-label='#{caption}']") { all("tbody tr").map { |row| row.all("th, td").map { |cell| cell.text.squish }.join(" | ") } }
   end
 
-  def summaries = all("h2 + ul").map { |list| list.all("li").map { |item| item.text.squish } }
+  def summaries = all("h2 ~ ul:has(+ p)").first(all("h2 a").size).map { |list| list.all("li").map { |item| item.text.squish } }
 
   context "without JavaScript" do
     before do

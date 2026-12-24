@@ -16,6 +16,12 @@ en:
     now_alone_html:
       one: "%{size} in %{year}, up to %{date}: <strong>1 day</strong>."
       other: "%{size} in %{year}, up to %{date}: <strong>%{count} days</strong>."
+    today_so_far:
+      one: "With this change, %{year} would have its first day of %{size}."
+      other: "With this change, %{year} would have %{count} days of %{size}."
+    today:
+      one: "With this change, %{year} has its first day of %{size}. The figures below will count it once the close is in, overnight."
+      other: "With this change, %{year} has %{count} days of %{size}. The figures below will count it once the close is in, overnight."
     records: "Most days of %{size} in a year: %{most}, in %{most_year}. Fewest: %{fewest}, last seen in %{fewest_year}."
     tables:
       frequency: "%{name}: how often such days come"

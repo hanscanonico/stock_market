@@ -2,6 +2,8 @@
 
 module AverageCrosses
   class IndexPage
+    STUDY = "averages"
+
     # From a death cross to the next golden cross. The history can start with a golden cross and end on a death cross.
     Spell = Data.define(:death, :golden) do
       def change = finished? ? ((golden.close / death.close) - 1) * 100 : nil

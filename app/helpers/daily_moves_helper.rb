@@ -9,6 +9,10 @@ module DailyMovesHelper
                                  date: l(index.last_date, format: :session), usual: index.usual(size)&.round)
   end
 
+  def day_now_text(live, size, count)
+    t("daily_moves.today#{'_so_far' if live.moving?}", count: count, size: daily_move_size(size), year: live.date.year)
+  end
+
   def move_records_text(index, size)
     most_year, most = index.most(size)
     fewest_year, fewest = index.fewest(size)

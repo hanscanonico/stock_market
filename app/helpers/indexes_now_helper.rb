@@ -14,6 +14,11 @@ module IndexesNowHelper
     article_money(live.price, live.asset.currency_or_usd, precision: 2)
   end
 
+  def index_largest_since(live) = largest_since(live) { |change| article_percent(change, precision: 2) }
+
+  # The statistics of a page as its indexes stand now.
+  def study_now_partial(page) = "#{page.class.module_parent_name.underscore}/now"
+
   def from_record_text(level)
     gap = level.from_record
     side = { -1 => "below", 0 => "level", 1 => "above" }.fetch(gap <=> 0)
