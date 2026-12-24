@@ -193,11 +193,13 @@
 
 <p>Chaque page d'instrument propose un graphique gratuit avec tout l'historique quotidien. Ajoutez le RSI depuis le sélecteur d'indicateurs : il s'affiche dans son propre panneau avec les lignes 70 et 30, sur 14 séances. Pour le voir sur 9, 21 ou 25, cochez cette période et décochez 14. Essayez sur le <%= link_to_instrument "^GSPC", "S&P 500" %> autour d'avril 2025 : le RSI de l'indice tombe vers 21 pendant la chute liée aux droits de douane, puis remonte au-dessus de 45 en une seule séance.</p>
 
-<p>Pour repérer les actifs en survente dans toute la base plutôt que graphique par graphique, utilisez le screener : choisissez la condition « RSI 14 sous 30 » et il renvoie tous les actifs qui la remplissent à la dernière clôture. Il nécessite un compte gratuit. Notre <%= link_to_article "stock-screener-guide", "guide du screener" %> détaille d'autres exemples.</p>
+<p>Deux listes vous évitent de regarder les graphiques un par un, sans compte : les actions américaines que nous suivons et qui ont clôturé avec un RSI <%= link_to "sous 30", ready_screen_path("oversold-stocks") %> et celles <%= link_to "au-dessus de 70", ready_screen_path("overbought-stocks") %>. Pendant la séance, elles donnent le RSI au prix actuel et ajoutent des actions qui ont franchi le seuil depuis la clôture.</p>
 
-<p class="article-cta"><%= link_to "Chercher les RSI sous 30", screeners_path, class: "btn btn-primary" %></p>
+<p class="article-cta"><%= link_to "Voir les actions survendues", ready_screen_path("oversold-stocks"), class: "btn btn-primary" %></p>
 
-<p>Si vous suivez un actif en particulier, une alerte sur indicateur vous envoie un e-mail quand son RSI franchit le niveau choisi, par exemple quand le RSI du bitcoin passe sous 30. Les alertes sont vérifiées à chaque clôture quotidienne. Consultez <%= link_to_article "stock-alerts-technical-indicators" %> pour des idées de réglages, ou créez-en une depuis la <%= link_to_alerts "page des alertes" %>. Dans l'<%= link_to "Alpha Arena", alpha_arena_path %>, où tout se joue en argent fictif, l'un des agents maison, Mean Reverter, achète les valeurs en survente sur le RSI : vous pouvez voir l'idée appliquée en public.</p>
+<p>Pour un autre seuil, une autre période ou d'autres actifs, utilisez le <%= link_to "screener", screeners_path %> : choisissez la condition, par exemple « RSI 9 sous 20 », et il renvoie tous les actifs qui la remplissent à la dernière clôture. Il nécessite un compte gratuit. Notre <%= link_to_article "stock-screener-guide", "guide du screener" %> détaille d'autres exemples.</p>
+
+<p>Si vous suivez un actif en particulier, une alerte sur indicateur vous envoie un e-mail quand son RSI franchit le niveau choisi, par exemple quand le RSI du bitcoin passe sous 30. Les alertes sont vérifiées à chaque clôture quotidienne, et pendant la séance si vous le demandez. Consultez <%= link_to_article "stock-alerts-technical-indicators" %> pour des idées de réglages, ou créez-en une depuis la <%= link_to_alerts "page des alertes" %>. Dans l'<%= link_to "Alpha Arena", alpha_arena_path %>, où tout se joue en argent fictif, l'un des agents maison, Mean Reverter, achète les valeurs en survente sur le RSI : vous pouvez voir l'idée appliquée en public.</p>
 
 <h2 id="faq">Questions fréquentes</h2>
 

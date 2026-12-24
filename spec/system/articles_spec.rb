@@ -30,6 +30,14 @@ RSpec.describe "Articles" do
 
       expect(page).to have_css("h1", text: "RSI Indicator Explained")
     end
+
+    it "leads a visitor from the guide to the RSI to the stocks below 30", :aggregate_failures do
+      visit "/articles/rsi-indicator"
+      expect(page).to have_link("above 70", href: "/screeners/overbought-stocks")
+
+      click_link "See the oversold stocks"
+      expect(page).to have_css("h1", text: "Oversold stocks: RSI below 30")
+    end
   end
 
   describe "article page" do
