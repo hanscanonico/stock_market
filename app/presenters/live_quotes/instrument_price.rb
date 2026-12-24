@@ -11,6 +11,8 @@ module LiveQuotes
     WHEN_CLOSED = 300
     # Between a share's last close here and the source's previous one: our closes only learn of a split at night.
     SAME_SCALE = 0.85..1.15
+    # The source's previous close of a share or an index is within 0.1% of the one we stored.
+    SAME_CLOSE = 0.999..1.001
 
     attr_reader :asset, :period
 
@@ -53,8 +55,8 @@ module LiveQuotes
 
     def ahead_of_closes? = quoted? && asset.current_price.present? && !split_today?
 
-    # Today's bar if it ended at the current price, or nil once that price is a stored close.
-    def day_in_progress = (Assets::Value.bar_ending_at(price, on: date) if ahead_of_closes?)
+    # Today's bar if it ended at the current price. Nil until the day before is stored, during the night.
+    def day_in_progress = (Assets::Value.bar_ending_at(price, on: date) if ahead_of_closes? && day_before_stored?)
 
     def change
       return @change if defined?(@change)
@@ -114,6 +116,14 @@ module LiveQuotes
 
     def split_today?
       asset.traded_by_ticker? && !SAME_SCALE.cover?(@quote.previous_close / asset.current_price)
+    end
+
+    # The calendar doesn't know the holidays, after which the last close we stored is still the source's previous one.
+    def day_before_stored?
+      return false if asset.current_price_date.nil?
+
+      asset.current_price_date.to_date >= Asset.last_session_date(asset.category, on: date) ||
+        (asset.traded_on_an_exchange? && SAME_CLOSE.cover?(@quote.previous_close / asset.current_price))
     end
 
     # The daily close takes over from the price once it is stored, and its session's chart stays.

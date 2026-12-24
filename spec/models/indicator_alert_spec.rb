@@ -135,6 +135,15 @@ RSpec.describe IndicatorAlert do
       end
     end
 
+    context "with checks during the session" do
+      it "counts the hours", :aggregate_failures do
+        alert = described_class.new(cooldown_hours: 24, last_triggered_at: Time.zone.local(2026, 12, 14, 23, 54), during_session: true)
+
+        travel_to(Time.zone.local(2026, 12, 15, 23, 49)) { expect(alert).to be_in_cooldown }
+        travel_to(Time.zone.local(2026, 12, 15, 23, 54)) { expect(alert).not_to be_in_cooldown }
+      end
+    end
+
     context "with a cooldown of several whole days" do
       it "holds through the next day for 48 h" do
         expect(cooldown_at(Time.zone.local(2026, 12, 15, 23, 0), cooldown_hours: 48)).to be(true)

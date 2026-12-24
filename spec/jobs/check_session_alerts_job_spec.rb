@@ -51,6 +51,36 @@ RSpec.describe CheckSessionAlertsJob do
     expect { EvaluateIndicatorAlertsJob.perform_now }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
   end
 
+  context "with a market open around the clock" do
+    let(:coin) { create(:crypto, symbol: "BTC-USD", currency: "USD") }
+
+    before { seed_asset_values(coin, Array.new(30) { |i| today - 30 + i }) { { close: 100 } } }
+
+    def check(time, close: nil)
+      travel_to(time)
+      seed_asset_values(coin, [time.to_date - 1]) { { close: close } } if close
+      coin.refresh_price_cache!
+      publish(live_quote("BTC-USD", price: 120.0, previous_close: 100.0, zone: "UTC",
+                                    opens_at: time.beginning_of_day, closes_at: time.end_of_day))
+      described_class.perform_now
+    end
+
+    it "leaves the cooldown its hours across midnight", :aggregate_failures do
+      alert = crossing(asset: coin, comparator: "is_above")
+      expect { check(Time.utc(2026, 12, 23, 23, 54)) }.to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+      expect { check(Time.utc(2026, 12, 24, 4, 19), close: 120) }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+      expect { check(Time.utc(2026, 12, 24, 23, 54)) }.to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+      expect(alert.reload.last_triggered_bar_on).to eq(Date.new(2026, 12, 24))
+    end
+
+    it "waits for the close of the day before", :aggregate_failures do
+      alert = crossing(asset: coin, comparator: "is_above")
+      expect { check(Time.utc(2026, 12, 24, 0, 4)) }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+      expect(alert.reload.last_triggered_at).to be_nil
+      expect { check(Time.utc(2026, 12, 24, 4, 19), close: 100) }.to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+    end
+  end
+
   it "leaves the others to the daily closes", :aggregate_failures do
     crossing(during_session: false)
     crossing(active: false)
