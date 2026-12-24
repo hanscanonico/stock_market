@@ -94,10 +94,12 @@ RSpec.describe "Price alerts" do
       expect(alert.reload).to have_attributes(active: true, direction: "fall", armed_at: Time.current)
     end
 
-    it "leaves an alert that went off as it is" do
+    it "leaves an alert that went off as it is", :aggregate_failures do
       alert.update_columns(active: false, reached_on: Date.current, reached_price: 350)
       patch toggle_price_alert_path(alert)
 
+      expect(response).to redirect_to(indicator_alerts_path)
+      expect(flash).to be_empty
       expect(alert.reload).not_to be_active
     end
 
