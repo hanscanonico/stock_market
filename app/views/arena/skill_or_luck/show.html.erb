@@ -1,0 +1,66 @@
+<% headline = t("arena.skill_or_luck.headline") %>
+<% set_seo(title: t("arena.skill_or_luck.seo_title", total: arena_count(@page.total)), description: arena_skill_or_luck_answer(@page),
+           canonical: arena_skill_or_luck_url, noindex: false) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
+
+<div class="container mt-6">
+  <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
+  <header class="arena-header mb-6">
+    <h1 class="arena-title"><%= whole_words(headline) %></h1>
+    <p class="arena-lead"><%= arena_skill_or_luck_answer(@page) %></p>
+    <p class="text-muted">
+      <%= t("arena.skill_or_luck.scope", strategies: @page.by_strategy.size, assets: @page.by_asset.size,
+                                         from: arena_date(@page.starts_on), to: arena_date(@page.data_through),
+                                         draws: arena_count(Arena::RandomDatesService::DRAWS)) %>
+    </p>
+    <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
+    <%= render "shared/share_button" %>
+  </header>
+
+  <% if @page.rare.any? %>
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.skill_or_luck.rare.heading") %></h2>
+    <%= render "rare", tests: @page.rare %>
+    <% if (asset = @page.busiest_asset) %>
+      <p class="mb-6"><%= t("arena.skill_or_luck.rare.same_asset", count: asset[:count], total: @page.rare.size, asset: arena_asset_label(asset[:symbol])) %></p>
+    <% end %>
+  <% end %>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.skill_or_luck.by_strategy") %></h2>
+  <%= render "groups", groups: @page.by_strategy, label: t("arena.skill_or_luck.by_strategy"), first: t("arena.examples.table.strategy") do |template| %>
+    <%= link_to template.name, arena_example_path(template.slug) %>
+  <% end %>
+  <% if @page.leader %><p><%= arena_first_by_dates(@page.leader, strategies: @page.by_strategy.size) %></p><% end %>
+  <p class="text-sm text-muted mb-6"><%= t("arena.skill_or_luck.groups.note") %></p>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.skill_or_luck.by_asset") %></h2>
+  <%= render "groups", groups: @page.by_asset, label: t("arena.skill_or_luck.by_asset"), first: t("arena.examples.single.asset") do |symbol| %>
+    <%= arena_asset_heading(symbol, @page) %>
+  <% end %>
+
+  <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.skill_or_luck.every_test.heading") %></h2>
+  <p class="text-sm text-muted mb-3"><%= t("arena.skill_or_luck.every_test.legend", count: Arena::Backtest::MIN_CLOSED_TRADES) %></p>
+  <%= render "every_test", page: @page %>
+  <p class="text-sm mb-6"><%= link_to t("arena.studies.download"), arena_study_file_path("single-asset") %></p>
+
+  <div class="arena-notes mb-6">
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.skill_or_luck.why.heading") %></h2>
+    <p><%= t("arena.skill_or_luck.why.same") %></p>
+    <p><%= t("arena.skill_or_luck.why.many") %></p>
+    <p><%= t("arena.skill_or_luck.why.holding") %></p>
+
+    <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.stop_loss.method.heading") %></h2>
+    <ul class="arena-rulebook">
+      <li><%= t("arena.skill_or_luck.method.dates") %></li>
+      <li><%= t("arena.skill_or_luck.method.together") %></li>
+      <li><%= t("arena.stop_loss.method.limits") %></li>
+    </ul>
+  </div>
+
+  <section class="arena-panel arena-offer">
+    <div>
+      <h2 class="arena-panel-title"><%= t("arena.skill_or_luck.offer.heading") %></h2>
+      <p class="text-muted m-0"><%= t("arena.skill_or_luck.offer.body") %></p>
+    </div>
+    <%= link_to t("arena.cta.try"), new_arena_backtest_path, class: "btn btn-primary" %>
+  </section>
+</div>

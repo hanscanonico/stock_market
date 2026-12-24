@@ -294,6 +294,16 @@ RSpec.describe Sitemaps::DocumentService do
         expect(lastmod("#{site}/alpha-arena/best-strategy")).to eq("2025-04-30")
       end
 
+      it "has the comparison with random dates once twenty tests have it", :aggregate_failures do
+        tests = %w[SPY QQQ GLD TLT].product(%w[golden_cross breakout rsi_2 rsi_30_70 macd_crossover]).map do |symbol, key|
+          create(:arena_backtest, :example, example_symbol: symbol, example_key: key)
+        end
+        expect(described_class.call).not_to include("skill-or-luck")
+
+        tests.each { |test| test.update!(random_beaten_pct: 40) }
+        expect(lastmod("#{site}/fr/alpha-arena/skill-or-luck")).to eq("2025-04-30")
+      end
+
       it "has the page about last year's best once the tests cover two full years", :aggregate_failures do
         years = { starts_on: Date.new(2023, 10, 30), ends_on: Date.new(2026, 10, 30) }
         create(:arena_backtest, :example, example_symbol: "SPY", **years)

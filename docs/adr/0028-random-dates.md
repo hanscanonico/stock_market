@@ -27,3 +27,7 @@ than the asset even when it picks its days well.
 
 - A result near the limit can move to the other side when the test is renewed.
 - A test that is always invested leaves no day to move its trades to, and gets no comparison.
+- `/alpha-arena/skill-or-luck` counts the rare tests against one in twenty. Tests that share an asset or a strategy
+  are lucky together, so it says "more than luck" only two standard errors above, with those tests counted as linked
+  (clustered by asset, then by strategy). In a simulation of linked tests, luck alone crossed the plain threshold up
+  to 15% of the time, and this one less than 1%.

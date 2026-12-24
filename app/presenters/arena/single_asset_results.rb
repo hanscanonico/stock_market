@@ -7,7 +7,9 @@ module Arena
                      "average_win_pct" => :average_win_pct, "average_loss_pct" => :average_loss_pct,
                      "days_invested_pct" => :days_invested_pct, "trading_costs" => :fees_paid,
                      "worst_drop_pct" => :max_drawdown_pct, "holding_worst_drop_pct" => :benchmark_max_drawdown_pct,
-                     "holding_final_amount" => :benchmark_value }.freeze
+                     "holding_final_amount" => :benchmark_value,
+                     "random_dates_beaten_pct" => :random_beaten_pct,
+                     "random_dates_middle_amount" => :random_median_value }.freeze
 
     def self.file_rows = build.rows
     def self.file_columns = FILE_COLUMNS

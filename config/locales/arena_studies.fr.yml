@@ -9,7 +9,7 @@ fr:
       download: "Télécharger tous les résultats (CSV)"
       single-asset:
         name: "Stratégies de trading testées sur un seul actif à la fois"
-        description: "Ce que sont devenus %{stake} en dix ans dans des stratégies de trading connues, sur un actif à la fois (%{symbols}), à côté de la simple conservation. Chaque ligne donne aussi les positions revendues et celles qui ont gagné, le gain et la perte moyens, la part de jours investis, les frais et la plus forte baisse. Frais de transaction compris. Renouvelé après chaque clôture."
+        description: "Ce que sont devenus %{stake} en dix ans dans des stratégies de trading connues, sur un actif à la fois (%{symbols}), à côté de la simple conservation. Chaque ligne donne aussi les positions revendues et celles qui ont gagné, le gain et la perte moyens, la part de jours investis, les frais, la plus forte baisse, et la comparaison avec les mêmes achats et ventes à des dates tirées au hasard. Frais de transaction compris. Renouvelé après chaque clôture."
         variables:
           - "Montant final, en dollars américains"
           - "Montant final de la simple conservation, en dollars américains"
@@ -17,6 +17,8 @@ fr:
           - "Gain moyen et perte moyenne, en pourcentage"
           - "Part de jours investis, en pourcentage"
           - "Plus forte baisse depuis un sommet, en pourcentage"
+          - "Part des dates au hasard battues, en pourcentage"
+          - "Montant final du milieu à des dates au hasard, en dollars américains"
       buy-and-hold:
         name: "Stratégies de trading testées sur chaque action américaine qui a onze ans de cours"
         description: "Ce que sont devenus %{stake} en dix ans dans des stratégies de trading connues, sur une action américaine à la fois, à côté de la simple conservation de l'action. Chaque ligne donne aussi les positions revendues et celles qui ont gagné, la part de jours investis et la plus forte baisse. Frais de transaction compris. Renouvelé chaque semaine."
