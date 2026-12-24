@@ -169,6 +169,23 @@ RSpec.describe Assets::ChartWindow do
         expect(Currencies::AvailableTargetsService).to have_received(:with_coverage).once
       end
 
+      it "needs a rate on every day of the asset, and of the one it is compared with", :aggregate_failures do
+        other = create(:stock, symbol: "MSFT")
+        [60.days.ago, 1.day.ago].each { |day| create(:stock_value, asset: other, date: day) }
+
+        expect(load(symbol: "MSFT").available_currencies).to eq(%w[USD])
+        expect(load(compare_with: "MSFT").available_currencies).to eq(%w[USD])
+        expect(load(start_date: 30.days.ago.to_date.to_s, compare_with: "MSFT").available_currencies).to eq(%w[EUR USD])
+      end
+
+      it "takes the days of a comparison from the bars it reads anyway" do
+        create(:stock_value, asset: create(:stock, symbol: "MSFT"), date: 1.day.ago)
+        window = load(compare_with: "MSFT")
+        window.available_currencies
+
+        expect(count_queries { [window.asset_values, window.comparison_asset_values] }).to eq(0)
+      end
+
       it "is checked for a request in another currency" do
         load(display_currency: "EUR")
 

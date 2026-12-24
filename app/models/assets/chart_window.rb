@@ -28,6 +28,17 @@ module Assets
 
     def comparison_asset_values = @comparison_asset_values&.load
 
+    # Counted by the database: a long history has over 20,000 bars, and the page shows two of them.
+    def bar_count = bar_counts.first
+    def traded_bar_count = bar_counts.last
+
+    def first_and_last_bars
+      @first_and_last_bars ||= begin
+        bars = target_currency(asset) == asset.currency ? @asset_values : converted_asset_values
+        [bars.first, bars.last].compact.uniq
+      end
+    end
+
     def available_currencies
       @available_currencies ||= Currencies::AvailableTargetsService.with_coverage(sources: currency_sources)
     end
@@ -108,12 +119,21 @@ module Assets
       requested if @params[:comparison_mode] == "1" && requested.present? && available_currencies.include?(requested)
     end
 
+    def bar_counts
+      @bar_counts ||= @asset_values.unscope(:order).pick(
+        Arel.sql("COUNT(*)"), Arel.sql("COUNT(*) FILTER (WHERE volume > 0)")
+      )
+    end
+
     def currency_sources
-      sources = [{ currency: asset.currency, asset_values: asset_values }]
+      sources = [{ currency: asset.currency, dates: dates_of(@asset_values) }]
       return sources if comparison_asset.nil? || comparison_asset.rate?
 
-      sources << { currency: comparison_asset.currency, asset_values: comparison_asset_values }
+      sources << { currency: comparison_asset.currency, dates: dates_of(@comparison_asset_values) }
     end
+
+    # A comparison reads every bar of both assets, so their dates need no query of their own.
+    def dates_of(bars) = comparison_asset ? bars.map(&:date) : bars.pluck(:date)
 
     # Empty without a rate, which the next sync may bring: never cache that for a full TTL.
     def converted_window(owner, values)

@@ -55,7 +55,7 @@ module Assets
     end
 
     def why_no_chart
-      return if asset_values.any?
+      return if @window.bar_count.positive?
       return I18n.t("assets.show.no_chart.never_priced", name: asset.processed_name) unless ever_priced?
       return I18n.t("assets.show.no_chart.reversed") if start_date && end_date && start_date > end_date
 
@@ -81,14 +81,14 @@ module Assets
       )
     end
 
-    def price_stats
-      return unless converted_asset_values.size > 1
+    def latest_bar = @window.first_and_last_bars.last
 
-      @price_stats ||= Assets::Value.price_stats(converted_asset_values)
+    def price_stats
+      @price_stats ||= Assets::Value.price_stats(@window.first_and_last_bars)
     end
 
     # Not "any": rates have a few stray volumes in 2005, and some indexes had real ones until their source stopped.
-    def volume? = asset_values.count { |value| value.volume.positive? } > asset_values.size * VOLUME_SHARE
+    def volume? = @window.traded_bar_count > @window.bar_count * VOLUME_SHARE
 
     def returns_strip
       return @returns_strip if defined?(@returns_strip)
@@ -167,9 +167,7 @@ module Assets
       I18n.t("seo.asset.description", name: asset.processed_name, symbol: asset.symbol)
     end
 
-    def data_points_count
-      asset_values.size
-    end
+    def data_points_count = @window.bar_count
 
     # Lets the view skip empty draggable wrappers (e.g. no returns data, or no active comparison).
     def block_visible?(key)

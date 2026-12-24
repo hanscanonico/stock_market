@@ -1,11 +1,11 @@
-<% if @show.converted_asset_values.any? %>
+<% if @show.latest_bar %>
   <div class="stats-grid">
     <div class="stat-card">
       <div class="stat-header">
         <h6 class="stat-title"><%= t("assets.show.stats.latest_data") %></h6>
       </div>
       <div class="stat-body">
-        <% latest = @show.converted_asset_values.last %>
+        <% latest = @show.latest_bar %>
         <dl class="stat-list">
           <div class="stat-item">
             <dt><%= t("assets.show.stats.date") %></dt>
