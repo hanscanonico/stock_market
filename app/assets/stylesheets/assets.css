@@ -555,44 +555,42 @@ button.category-pill {
   color: var(--ink-muted);
 }
 
-.asset-hero-caption {
-  margin: var(--space-3) 0 0;
-  font-family: var(--font-mono);
-  font-size: var(--font-size-2xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-/* --cols is set per render */
+/* What the asset returned over each period, and the period of the chart below. */
 .returns-strip {
-  --cols: 7;
-  margin: var(--space-5) 0 var(--space-6);
   display: grid;
-  grid-template-columns: repeat(var(--cols), 1fr);
-  background: var(--paper-soft);
-  border: var(--border-width-1) solid var(--line-strong);
-  border-radius: var(--radius-default);
-  overflow: hidden;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--border-width-1);
+  background: var(--line);
+  border-bottom: var(--border-width-1) solid var(--line);
 }
 
 .returns-cell {
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-1);
+  background: var(--paper-soft);
   text-align: center;
-  border-right: var(--border-width-1) solid var(--line);
+  text-decoration: none;
 }
 
-.returns-cell:last-child {
-  border-right: none;
-}
+a.returns-cell:hover { background: var(--paper-warm); }
+
+a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2)); }
+
+.returns-cell[aria-current] { box-shadow: inset 0 calc(-1 * var(--border-width-3)) 0 var(--ink); }
+
+.returns-label,
+.returns-value,
+.returns-since { display: block; }
 
 .returns-label {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-micro);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
   margin-bottom: var(--space-1);
+  color: var(--ink-muted);
+  font-size: var(--font-size-xs);
+}
+
+.returns-cell[aria-current] .returns-label {
+  color: var(--ink);
+  font-weight: var(--font-weight-semibold);
 }
 
 .returns-value {
@@ -604,13 +602,24 @@ button.category-pill {
 
 .returns-value-unavailable { color: var(--ink-disabled); font-weight: var(--font-weight-normal); }
 
-@media (max-width: 768px) {
+.returns-since {
+  color: var(--ink);
+  font-size: var(--font-size-tight);
+}
+
+.returns-note {
+  margin: 0;
+  padding: var(--space-3) var(--space-5);
+  border-bottom: var(--border-width-1) solid var(--line);
+  color: var(--ink-muted);
+  font-size: var(--font-size-tight);
+}
+
+@media (max-width: 900px) {
   .returns-strip {
-    grid-template-columns: repeat(4, 1fr) !important;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
-  .returns-cell { padding: var(--space-3) var(--space-1); }
-  .returns-cell:nth-child(4) { border-right: none; }
-  .returns-cell:nth-child(n+5) { border-top: var(--border-width-1) solid var(--line); }
 }
 
 .chart-container {
@@ -619,6 +628,13 @@ button.category-pill {
   border-radius: var(--radius-md);
   box-shadow: none;
   margin-bottom: var(--space-6);
+}
+
+/* The card itself clips nothing: the list of assets to compare opens past its bottom edge. */
+.chart-container > :first-child {
+  --corner: calc(var(--radius-md) - var(--border-width-1));
+
+  border-radius: var(--corner) var(--corner) 0 0;
   overflow: hidden;
 }
 
@@ -661,6 +677,35 @@ button.category-pill {
   font-size: var(--font-size-sm);
   text-align: center;
 }
+
+/* Words about a chart that comes at once would only flash. */
+.chart-status:not(.is-error) { animation: chart-status-waits var(--transition-slower); }
+
+@keyframes chart-status-waits {
+  from, to { visibility: hidden; }
+}
+
+.chart-missing {
+  margin: 0;
+  padding: var(--space-10) var(--space-5);
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+/* Another period is on its way. */
+#asset_content[busy] .chart-body canvas { opacity: 0.4; }
+
+.chart-settings { border-top: var(--border-width-1) solid var(--line); }
+
+.chart-settings > summary {
+  padding: var(--space-3) var(--space-5);
+  color: var(--accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.chart-settings > summary:hover { color: var(--accent-hover); }
 
 .chart-status[hidden] {
   display: none;
@@ -741,8 +786,8 @@ button.category-pill {
 
 .asset-block-handle {
   position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
+  top: 0;
+  right: 0;
   z-index: 1;
   cursor: grab;
   color: var(--ink-muted);
@@ -1237,7 +1282,10 @@ button.category-pill {
 }
 
 @media (max-width: 480px) {
-  .returns-value { font-size: var(--font-size-xs); }
+  .returns-cell { padding-inline: 0; }
+
+  .returns-value,
+  .returns-since { font-size: var(--font-size-xs); }
 
   .asset-dashboard h1 {
     font-size: var(--font-size-3xl);

@@ -187,7 +187,7 @@ RSpec.describe Assets::ChartWindow do
       end
 
       it "is checked for a request in another currency" do
-        load(display_currency: "EUR")
+        load(display_currency: "EUR").display_currency
 
         expect(Currencies::AvailableTargetsService).to have_received(:with_coverage)
       end
@@ -270,7 +270,7 @@ RSpec.describe Assets::ChartWindow do
 
     context "without a rate left by the time it converts" do
       it "returns no price, and converts again once the rates are back" do
-        window = load(display_currency: "EUR")
+        window = load(display_currency: "EUR").tap(&:display_currency)
         rates = fx_pair.asset_values.destroy_all
 
         expect(window.converted_asset_values).to be_empty

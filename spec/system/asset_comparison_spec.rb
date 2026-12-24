@@ -105,7 +105,7 @@ RSpec.describe "Asset Comparison" do
     end
 
     it "gives each rate and the gap between them, not a performance", :aggregate_failures do
-      visit instrument_path(symbol: "^TNX", compare_with: "^IRX")
+      visit instrument_path(symbol: "^TNX", compare_with: "^IRX", range: "all")
 
       expect(card_lines).to eq(["US 10 Year Treasury 5.01% +3.38 pt since Jan 3, 2022",
                                 "US 3 Month Treasury 4.33% +4.28 pt since Jan 3, 2022",
@@ -201,6 +201,7 @@ RSpec.describe "Asset Comparison" do
         end
 
         visit instrument_path(symbol: stock.symbol)
+        open_chart_settings
 
         expect(page).to have_select(:display_currency)
         within("select#display_currency, select[name='display_currency']") do

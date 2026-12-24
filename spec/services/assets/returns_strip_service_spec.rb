@@ -31,14 +31,20 @@ RSpec.describe Assets::ReturnsStripService do
       it "returns a cell for every WINDOW" do
         cells = described_class.call(asset: asset, today: today)
         labels = cells.map { |cell| cell.fetch(:label) }
-        expect(labels).to eq(%w[1W 1M 3M YTD 1Y 3Y 5Y])
+        expect(labels).to eq(%w[1W 1M 3M 6M YTD 1Y 3Y 5Y 10Y])
       end
 
-      it "marks 1W/1M/3M/YTD/1Y/3Y available, 5Y unavailable" do
-        cells = described_class.call(asset: asset, today: today).index_by { |c| c[:label] }
-        %w[1W 1M 3M YTD 1Y 3Y].each { |label| expect(cells[label][:available]).to be true }
-        expect(cells["5Y"][:available]).to be false
-        expect(cells["5Y"][:value]).to be_nil
+      it "leaves out the returns that would start before the first close", :aggregate_failures do
+        available, missing = described_class.call(asset: asset, today: today).partition { |cell| cell[:available] }
+        expect(available.pluck(:label)).to eq(%w[1W 1M 3M 6M YTD 1Y 3Y])
+        expect(missing.pluck(:label)).to eq(%w[5Y 10Y])
+        expect(missing.pluck(:value, :from)).to all(eq([nil, nil]))
+      end
+
+      it "says which close each return counts from" do
+        from = described_class.call(asset: asset, today: today).to_h { |cell| cell.values_at(:label, :from) }
+        expect(from).to include("1W" => Date.new(2026, 5, 19), "6M" => Date.new(2025, 11, 25),
+                                "YTD" => Date.new(2025, 12, 31), "1Y" => Date.new(2025, 5, 26))
       end
 
       it "computes positive 1Y growth" do

@@ -15,8 +15,8 @@ RSpec.describe Comparisons::ShowPage do
 
   describe ".build" do
     before do
-      seed_closes(nvda, from: Date.new(2020, 1, 2), to: Date.new(2026, 12, 21))
-      seed_closes(amd, from: Date.new(2020, 1, 2), to: Date.new(2026, 12, 21))
+      seed_closes(nvda, from: Date.new(2016, 1, 4), to: Date.new(2026, 12, 21))
+      seed_closes(amd, from: Date.new(2016, 1, 4), to: Date.new(2026, 12, 21))
     end
 
     it "orders the assets as the pair's address does" do
@@ -40,8 +40,8 @@ RSpec.describe Comparisons::ShowPage do
 
   context "with two stocks that share every session" do
     before do
-      seed_closes(nvda, from: Date.new(2020, 1, 2), to: Date.new(2026, 12, 21))
-      seed_closes(amd, from: Date.new(2020, 1, 2), to: Date.new(2026, 12, 21))
+      seed_closes(nvda, from: Date.new(2016, 1, 4), to: Date.new(2026, 12, 21))
+      seed_closes(amd, from: Date.new(2016, 1, 4), to: Date.new(2026, 12, 21))
     end
 
     it "explains nothing" do
@@ -51,8 +51,8 @@ RSpec.describe Comparisons::ShowPage do
 
   context "with an ETF a session behind" do
     before do
-      seed_closes(nvda, from: Date.new(2020, 1, 2), to: Date.new(2026, 12, 21))
-      seed_closes(create(:etf, symbol: "SPY"), from: Date.new(2020, 1, 2), to: Date.new(2026, 12, 18))
+      seed_closes(nvda, from: Date.new(2016, 1, 4), to: Date.new(2026, 12, 21))
+      seed_closes(create(:etf, symbol: "SPY"), from: Date.new(2016, 1, 4), to: Date.new(2026, 12, 18))
     end
 
     it "says where both columns end" do
@@ -62,7 +62,7 @@ RSpec.describe Comparisons::ShowPage do
 
   context "with a younger stock" do
     before do
-      seed_closes(nvda, from: Date.new(2020, 1, 2), to: Date.new(2026, 12, 21))
+      seed_closes(nvda, from: Date.new(2016, 1, 4), to: Date.new(2026, 12, 21))
       seed_closes(amd, from: Date.new(2026, 2, 2), to: Date.new(2026, 12, 21))
     end
 
@@ -76,8 +76,8 @@ RSpec.describe Comparisons::ShowPage do
 
   context "with a stock that stopped trading" do
     before do
-      seed_closes(nvda, from: Date.new(2020, 1, 2), to: Date.new(2026, 12, 21))
-      seed_closes(amd, from: Date.new(2020, 1, 2), to: Date.new(2026, 3, 23))
+      seed_closes(nvda, from: Date.new(2016, 1, 4), to: Date.new(2026, 12, 21))
+      seed_closes(amd, from: Date.new(2016, 1, 4), to: Date.new(2026, 3, 23))
     end
 
     it "says where both columns end and that periods count back from there" do
@@ -88,7 +88,7 @@ RSpec.describe Comparisons::ShowPage do
   context "with a hole in one stock's prices" do
     before do
       [nvda, amd].each do |asset|
-        seed_closes(asset, from: Date.new(2020, 1, 2), to: Date.new(2026, 11, 16))
+        seed_closes(asset, from: Date.new(2016, 1, 4), to: Date.new(2026, 11, 16))
         seed_closes(asset, from: Date.new(2026, 12, 16), to: Date.new(2026, 12, 21))
       end
       seed_closes(nvda, from: Date.new(2026, 11, 17), to: Date.new(2026, 12, 15))
@@ -101,8 +101,8 @@ RSpec.describe Comparisons::ShowPage do
 
   context "with a shared session over a week old" do
     before do
-      seed_closes(nvda, from: Date.new(2020, 1, 2), to: Date.new(2026, 12, 14))
-      seed_closes(amd, from: Date.new(2020, 1, 2), to: Date.new(2026, 12, 14))
+      seed_closes(nvda, from: Date.new(2016, 1, 4), to: Date.new(2026, 12, 14))
+      seed_closes(amd, from: Date.new(2016, 1, 4), to: Date.new(2026, 12, 14))
     end
 
     it "says why the week is blank" do
@@ -111,7 +111,7 @@ RSpec.describe Comparisons::ShowPage do
   end
 
   context "with a shared session exactly a week old" do
-    before { [nvda, amd].each { |asset| seed_closes(asset, from: Date.new(2020, 1, 2), to: Date.new(2026, 12, 15)) } }
+    before { [nvda, amd].each { |asset| seed_closes(asset, from: Date.new(2016, 1, 4), to: Date.new(2026, 12, 15)) } }
 
     it "says that the week beginning that day is blank" do
       expect(page("NVDA", "AMD").notes).to eq([[:after_end, { date: "Dec 15, 2026" }]])
@@ -130,7 +130,7 @@ RSpec.describe Comparisons::ShowPage do
 
   context "with two stocks that never traded on the same day" do
     before do
-      seed_closes(nvda, from: Date.new(2020, 1, 2), to: Date.new(2021, 1, 4))
+      seed_closes(nvda, from: Date.new(2016, 1, 4), to: Date.new(2021, 1, 4))
       seed_closes(amd, from: Date.new(2022, 1, 3), to: Date.new(2026, 12, 21))
     end
 

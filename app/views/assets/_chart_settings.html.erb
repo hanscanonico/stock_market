@@ -1,0 +1,4 @@
+<%= tag.details class: "chart-settings", open: @show.settings_in_use? do %>
+  <summary><%= @show.settings_title %></summary>
+  <%= render "asset_show_form" %>
+<% end %>

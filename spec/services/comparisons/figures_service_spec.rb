@@ -181,7 +181,7 @@ RSpec.describe Comparisons::FiguresService do
 
   context "with a stock whose prices have a hole of five weeks" do
     before do
-      [stock, etf].each { |asset| seed_closes(asset, from: Date.new(2019, 1, 2), to: Date.new(2026, 7, 17)) }
+      [stock, etf].each { |asset| seed_closes(asset, from: Date.new(2016, 1, 4), to: Date.new(2026, 7, 17)) }
       seed_closes(etf, from: Date.new(2026, 7, 20), to: Date.new(2026, 12, 21), start: 300.0)
       seed_asset_values(stock, [Date.new(2026, 8, 21)]) { { close: 150.0 } }
     end

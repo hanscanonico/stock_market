@@ -62,8 +62,9 @@ RSpec.describe "Instrument URL canonicalization" do
     end
 
     it "filters the chart from the canonical address, not one encoded twice" do
+      create(:stock_value, asset: index_stock)
       get "/instruments/%5EGSPC"
-      expect(Capybara.string(response.body).find("form.date-filter-form")[:action]).to eq("/instruments/%5EGSPC")
+      expect(response.parsed_body.at_css("form.date-filter-form")[:action]).to eq("/instruments/%5EGSPC")
     end
   end
 

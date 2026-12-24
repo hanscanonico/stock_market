@@ -27,6 +27,7 @@ RSpec.describe "Accessibility of the tool pages", :js do
 
   it "keeps the comparison select named after a category pill replaces it" do
     visit instrument_path(symbol: stock.symbol)
+    open_chart_settings
     click_button "Crypto"
 
     expect(page).to have_select("compare_with", visible: :all,

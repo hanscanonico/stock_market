@@ -45,7 +45,7 @@ class AssetsController < ApplicationController
   def show
     # A copy kept by the browser would bring back the settings a member has since changed.
     no_store if user_signed_in?
-    @show = Assets::ShowPage.build(window: chart_window)
+    @show = Assets::ShowPage.build(window: chart_window, range: params[:range] || Assets::ChartRange::DEFAULT)
     ask_as_the_page_opens { ask_for_instrument(@show.live_price) }
     @active_indicator_entries = build_active_indicator_entries(@show.asset)
     @pane_configs = build_pane_configs(@active_indicator_entries)

@@ -59,6 +59,7 @@ RSpec.describe "Back after a part of the page changed the address", :js do
 
   it "charts each period at its own address", :aggregate_failures do
     visit instrument_path("AAPL")
+    open_chart_settings
     %w[2024-03-10 2024-03-20].each do |date|
       page.execute_script("document.querySelector('[name=start_date]').value = '#{date}'")
       wait_for_turbo { click_button I18n.t("assets.show.date_filter.apply") }

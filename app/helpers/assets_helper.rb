@@ -8,12 +8,25 @@ module AssetsHelper
   def returns_label(cell) = cell[:year] || t("periods.#{cell[:label]}")
   def return_change(cell, points:) = cell[points ? :difference : :value].round(2)
 
+  # Four figures at most: a phone has no room for "+228.25%", and ten years of a stock can come to +25,000%.
+  def written_return(change, points:)
+    return signed_change(change, points: points) if points || change < 100
+
+    "+#{number_with_precision(change, precision: change < 1000 ? 1 : 0, delimiter: ',')}%"
+  end
+
+  # Whatever else the visitor chose stays: a comparison, a currency, indicators.
+  def chart_range_path(asset, range)
+    kept = request.query_parameters.except("start_date", "end_date", "commit").compact_blank
+    instrument_path(asset.symbol, params: kept.merge("range" => range))
+  end
+
   def indicator_search_words(configs)
     configs.map { |config| "#{t("#{config.i18n_namespace}.title")} #{config.abbr}" }.join(" ").downcase
   end
 
-  def indicator_frame_src(asset, config, saved_params)
-    window = params.permit(:start_date, :end_date, :display_currency).to_h.symbolize_keys
+  def indicator_frame_src(asset, config, saved_params, window: nil)
+    window ||= params.permit(:start_date, :end_date, :display_currency).to_h.symbolize_keys
     indicator_instrument_path(asset.symbol, kind: config.kind, **window, **indicator_src_params(config, saved_params))
   end
 

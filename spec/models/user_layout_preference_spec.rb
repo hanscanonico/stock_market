@@ -13,33 +13,33 @@ RSpec.describe UserLayoutPreference do
     end
 
     it "keeps the saved order for known keys" do
-      preference = user.build_layout_preference(block_order: %w[stats chart filter comparison returns])
+      preference = user.build_layout_preference(block_order: %w[stats chart comparison])
 
-      expect(preference.ordered_keys).to eq(%w[stats chart filter comparison returns])
+      expect(preference.ordered_keys).to eq(%w[stats chart comparison])
     end
 
     it "appends new canonical keys missing from the saved order at the end" do
-      preference = user.build_layout_preference(block_order: %w[chart returns])
+      preference = user.build_layout_preference(block_order: %w[stats])
 
-      expect(preference.ordered_keys).to eq(%w[chart returns filter comparison stats])
+      expect(preference.ordered_keys).to eq(%w[stats chart comparison])
     end
 
-    it "drops unknown keys from the saved order" do
-      preference = user.build_layout_preference(block_order: %w[chart legacy_block returns])
+    it "drops the blocks that no longer exist from the saved order" do
+      preference = user.build_layout_preference(block_order: %w[returns stats filter chart comparison])
 
-      expect(preference.ordered_keys).to eq(%w[chart returns filter comparison stats])
+      expect(preference.ordered_keys).to eq(%w[stats chart comparison])
     end
 
     it "deduplicates repeated keys" do
-      preference = user.build_layout_preference(block_order: %w[chart chart returns])
+      preference = user.build_layout_preference(block_order: %w[stats stats chart])
 
-      expect(preference.ordered_keys).to eq(%w[chart returns filter comparison stats])
+      expect(preference.ordered_keys).to eq(%w[stats chart comparison])
     end
   end
 
   describe "validations" do
     it "accepts an array of known keys" do
-      preference = user.build_layout_preference(block_order: %w[chart returns])
+      preference = user.build_layout_preference(block_order: %w[stats chart])
 
       expect(preference).to be_valid
     end

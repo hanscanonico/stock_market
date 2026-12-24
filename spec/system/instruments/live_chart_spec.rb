@@ -81,7 +81,7 @@ RSpec.describe "The chart of daily closes and the live price", :js do
 
   it "redraws a very long history once a minute at most", :aggregate_failures do
     seed_asset_values(apple, (Date.new(2012, 12, 1)..Date.new(2026, 10, 31)).to_a) { { close: 50.0 } }
-    visit instrument_path("AAPL")
+    visit instrument_path("AAPL", range: "all")
     expect_chart(shown: 5135)
     publish(live_quote("AAPL", price: 104.5))
     refresh

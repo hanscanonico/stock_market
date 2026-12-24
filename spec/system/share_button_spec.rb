@@ -39,6 +39,7 @@ RSpec.describe "Share button", :js do
   it "says Share again on the way back to the dates of an instrument page changed right after a click" do
     seed_asset_values(create(:stock, symbol: "NKE"), [2.days.ago.to_date, 1.day.ago.to_date]) { { close: 50.0 } }
     visit instrument_path("NKE")
+    open_chart_settings
     click_button "Share"
     expect(page).to have_button("Copied!")
     page.execute_script("addEventListener('turbo:load', () => { document.documentElement.dataset.loaded = '' })")

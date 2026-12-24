@@ -19,6 +19,7 @@ RSpec.describe "Asset Show Category Filter", :js do
 
   def visit_stock_show
     visit instrument_path(symbol: stock1.symbol)
+    open_chart_settings
   end
 
   describe "category pills rendering" do
@@ -26,7 +27,7 @@ RSpec.describe "Asset Show Category Filter", :js do
       visit_stock_show
 
       expect(page).to have_css(".category-pills")
-      expect(page).to have_button("All")
+      expect(page).to have_button("All", exact: true)
       expect(page).to have_button("Stocks")
       expect(page).to have_button("Crypto")
       expect(page).to have_button("Indices")
@@ -36,7 +37,7 @@ RSpec.describe "Asset Show Category Filter", :js do
       end
 
       pills = find(".category-pills")
-      compare_select = find("select.compare-select", visible: :any)
+      compare_select = find("select[name=compare_with]", visible: :any)
       expect(pills).to be_present
       expect(compare_select).to be_present
     end
@@ -47,22 +48,22 @@ RSpec.describe "Asset Show Category Filter", :js do
       visit_stock_show
 
       click_button "Stocks"
-      expect(page).to have_css("select.compare-select option", text: "Microsoft Corp.")
-      expect(page).to have_no_css("select.compare-select option", text: "Bitcoin")
-      expect(page).to have_no_css("select.compare-select option", text: "Ethereum")
-      expect(page).to have_no_css("select.compare-select option", text: "S&P 500")
+      expect(page).to have_css("select[name=compare_with] option", text: "Microsoft Corp.")
+      expect(page).to have_no_css("select[name=compare_with] option", text: "Bitcoin")
+      expect(page).to have_no_css("select[name=compare_with] option", text: "Ethereum")
+      expect(page).to have_no_css("select[name=compare_with] option", text: "S&P 500")
 
       click_button "Crypto"
-      expect(page).to have_css("select.compare-select option", text: "Bitcoin")
-      expect(page).to have_css("select.compare-select option", text: "Ethereum")
-      expect(page).to have_no_css("select.compare-select option", text: "Microsoft Corp.")
-      expect(page).to have_no_css("select.compare-select option", text: "S&P 500")
+      expect(page).to have_css("select[name=compare_with] option", text: "Bitcoin")
+      expect(page).to have_css("select[name=compare_with] option", text: "Ethereum")
+      expect(page).to have_no_css("select[name=compare_with] option", text: "Microsoft Corp.")
+      expect(page).to have_no_css("select[name=compare_with] option", text: "S&P 500")
 
       within(".category-pills") { click_button "All" }
-      expect(page).to have_css("select.compare-select option", text: "Microsoft Corp.")
-      expect(page).to have_css("select.compare-select option", text: "Bitcoin")
-      expect(page).to have_css("select.compare-select option", text: "Ethereum")
-      expect(page).to have_css("select.compare-select option", text: "S&P 500")
+      expect(page).to have_css("select[name=compare_with] option", text: "Microsoft Corp.")
+      expect(page).to have_css("select[name=compare_with] option", text: "Bitcoin")
+      expect(page).to have_css("select[name=compare_with] option", text: "Ethereum")
+      expect(page).to have_css("select[name=compare_with] option", text: "S&P 500")
     end
   end
 
@@ -97,14 +98,14 @@ RSpec.describe "Asset Show Category Filter", :js do
       find(".ts-dropdown .option", text: "Microsoft Corp.").click
 
       click_button "Stocks"
-      expect(page).to have_css("select.compare-select option", text: "Nvidia Corp.")
-      expect(page).to have_no_css("select.compare-select option", text: "Bitcoin")
-      expect(find("select.compare-select").value).to eq("MSFT")
+      expect(page).to have_css("select[name=compare_with] option", text: "Nvidia Corp.")
+      expect(page).to have_no_css("select[name=compare_with] option", text: "Bitcoin")
+      expect(find("select[name=compare_with]").value).to eq("MSFT")
 
       click_button "Crypto"
-      expect(page).to have_css("select.compare-select option", text: "Bitcoin")
-      expect(page).to have_no_css("select.compare-select option", text: "Microsoft Corp.")
-      expect(find("select.compare-select").value).to eq("")
+      expect(page).to have_css("select[name=compare_with] option", text: "Bitcoin")
+      expect(page).to have_no_css("select[name=compare_with] option", text: "Microsoft Corp.")
+      expect(find("select[name=compare_with]").value).to eq("")
     end
   end
 end

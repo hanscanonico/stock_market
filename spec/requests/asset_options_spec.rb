@@ -96,27 +96,27 @@ RSpec.describe "Asset options selects" do
   describe "the comparison select on GET /instruments/:symbol" do
     let!(:msft) { create(:stock, symbol: "MSFT", name: "Microsoft") }
 
-    it "leaves the other assets out of the select's initial HTML", :aggregate_failures do
+    before { create(:stock_value, asset: stock) }
+
+    def comparison_select = response.parsed_body.at_css("select#compare_with")
+
+    it "leaves the other assets out of the select's initial HTML" do
       get instrument_path(symbol: stock.symbol)
 
-      select = Capybara.string(response.body).find("select#compare_with")
-      expect(select).to have_no_text("Bitcoin")
-      expect(select).to have_no_text("Microsoft")
+      expect(comparison_select.css("option").map(&:text)).to eq(["None"])
     end
 
     it "points the select at the JSON options, excluding the page's own asset" do
       get instrument_path(symbol: stock.symbol)
 
-      select = Capybara.string(response.body).find("select#compare_with")
-      expect(select["data-tom-select-options-url-value"])
+      expect(comparison_select["data-tom-select-options-url-value"])
         .to eq(asset_options_instruments_path(format: :json, exclude: stock.symbol))
     end
 
     it "keeps only the active comparison in the initial HTML", :aggregate_failures do
       get instrument_path(symbol: stock.symbol, compare_with: msft.symbol)
 
-      select = Capybara.string(response.body).find("select#compare_with")
-      expect(select.find("option[selected]").text).to eq("Microsoft")
+      expect(comparison_select.at_css("option[selected]").text).to eq("Microsoft")
       expect(response.body).not_to include("Bitcoin")
     end
   end

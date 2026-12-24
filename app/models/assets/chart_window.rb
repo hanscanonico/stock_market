@@ -8,7 +8,7 @@ module Assets
     DailyClose = Data.define(:date, :close)
     private_constant :DailyClose
 
-    attr_reader :asset, :start_date, :end_date, :compare_with_symbol, :comparison_asset, :display_currency
+    attr_reader :asset, :start_date, :end_date, :compare_with_symbol, :comparison_asset
 
     def self.resolve(params:)
       new(params: params)
@@ -21,6 +21,17 @@ module Assets
       @end_date = parse_date(params[:end_date])
       @stored = asset.asset_values.by_date_range(start_date, end_date)
       resolve_comparison
+    end
+
+    def starting(date) = self.class.new(params: @params.to_h.merge(start_date: date.iso8601))
+
+    # The form sends its dates even if they are empty.
+    def dates_asked? = @params.key?(:start_date) || @params.key?(:end_date)
+
+    # Not before it is needed: the currencies on offer depend on every date of the window.
+    def display_currency
+      return @display_currency if defined?(@display_currency)
+
       @display_currency = resolve_display_currency
     end
 

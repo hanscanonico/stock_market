@@ -14,13 +14,13 @@ RSpec.describe "Data freshness claims" do
   end
 
   describe "rendered pages" do
-    before { create(:stock, symbol: "AAPL", name: "Apple") }
+    before { seed_asset_values(create(:stock, symbol: "AAPL", name: "Apple"), [2.days.ago.to_date, 1.day.ago.to_date]) }
 
     {
       "/" => /daily closing prices/,
       "/fr" => /cours de clôture quotidiens/,
-      "/instruments/AAPL" => /current price/,
-      "/fr/instruments/AAPL" => /prix actuel/,
+      "/instruments/AAPL" => /Daily close, .+ · may be delayed/,
+      "/fr/instruments/AAPL" => /Clôture du .+ · possiblement différée/,
       "/about" => /computed on our servers from daily closes/
     }.each do |path, honest_wording|
       it "states the data cadence on #{path}" do

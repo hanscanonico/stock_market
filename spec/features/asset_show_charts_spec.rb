@@ -13,7 +13,7 @@ RSpec.describe "Asset Show Charts", :js do
     visit instrument_path(symbol: stock.symbol)
   end
 
-  it "renders the price chart, type toggles, hidden panes, and quick-select controls", :aggregate_failures do
+  it "renders the price chart, type toggles and hidden panes", :aggregate_failures do
     expect(page).to have_css("[data-controller~='stock-chart'] canvas[data-stock-chart-target='canvas']")
     container = find("[data-controller~='stock-chart']")
     expect(container["data-stock-chart-url-value"]).to eq(chart_instrument_path(stock.symbol))
@@ -24,31 +24,12 @@ RSpec.describe "Asset Show Charts", :js do
 
     expect(page).to have_css(".macd-pane[hidden]", visible: :hidden)
     expect(page).to have_css(".rsi-pane[hidden]", visible: :hidden)
-
-    expect(page).to have_css(".quick-filters")
-    expect(page).to have_css("button[data-action~='quick-select#select']")
   end
 
   it "marks only the chosen chart type", :aggregate_failures do
     %w[bar line].each do |type|
       click_button I18n.t("shared.chart.#{type}")
       expect(all("button.active[data-chart-type]").pluck("data-chart-type")).to eq([type])
-    end
-  end
-
-  context "when a quick-select button is clicked" do
-    it "fills the form with the dates of its period" do
-      within("form.date-filter-form") do
-        button = within(".quick-filters") { click_button "3M" }
-
-        expect(page).to have_field("start_date", with: button["data-start-date"])
-        expect(page).to have_field("end_date", with: button["data-end-date"])
-
-        within(".quick-filters") { click_button "All" }
-
-        expect(page).to have_field("start_date", with: "")
-        expect(page).to have_field("end_date", with: "")
-      end
     end
   end
 

@@ -18,14 +18,13 @@ RSpec.describe Assets::ShowPage do
 
   def grid(page)
     latest = page.latest_bar
-    { count: page.data_points_count, stats: page.price_stats,
+    { stats: page.price_stats,
       latest: latest && [latest.date, latest.open, latest.high, latest.low, latest.close, latest.volume] }
   end
 
   describe "the figures of the stats grid" do
     it "reads the first and last bars of the window" do
       expect(grid(build(start_date: "2026-03-02", end_date: "2026-03-05"))).to match(
-        count: 4,
         latest: [Date.new(2026, 3, 5), 105, 115, 95, 105.5, 5_000],
         stats: { first_price: 102.5, last_price: 105.5, price_change: 3,
                  percent_change: a_value_within(1e-9).of(3 / 102.5 * 100) }
@@ -34,14 +33,14 @@ RSpec.describe Assets::ShowPage do
 
     context "with an empty window" do
       it "has no bar and no statistics" do
-        expect(grid(build(start_date: "2027-01-01"))).to eq(count: 0, latest: nil, stats: nil)
+        expect(grid(build(start_date: "2027-01-01"))).to eq(latest: nil, stats: nil)
       end
     end
 
     context "with a one-bar window" do
       it "shows the bar without statistics" do
         expect(grid(build(start_date: "2026-03-04", end_date: "2026-03-04"))).to eq(
-          count: 1, latest: [Date.new(2026, 3, 4), 104, 114, 94, 104.5, 4_000], stats: nil
+          latest: [Date.new(2026, 3, 4), 104, 114, 94, 104.5, 4_000], stats: nil
         )
       end
     end
@@ -57,7 +56,7 @@ RSpec.describe Assets::ShowPage do
       it "converts the bars it shows" do
         page = build(display_currency: "EUR")
 
-        expect(grid(page)).to include(count: 6, latest: [Date.new(2026, 3, 6), 53, 58, 48, 53.25, 6_000])
+        expect(grid(page)).to include(latest: [Date.new(2026, 3, 6), 53, 58, 48, 53.25, 6_000])
         expect(page.price_stats).to include(first_price: 50.75, last_price: 53.25)
       end
     end
@@ -70,13 +69,13 @@ RSpec.describe Assets::ShowPage do
 
       it "keeps the figures of the main asset" do
         expect(grid(build(compare_with: "MSFT"))).to include(
-          count: 6, latest: [Date.new(2026, 3, 6), 106, 116, 96, 106.5, 6_000]
+          latest: [Date.new(2026, 3, 6), 106, 116, 96, 106.5, 6_000]
         )
       end
 
       it "has no statistics for a one-bar window" do
         expect(grid(build(compare_with: "MSFT", start_date: "2026-03-02", end_date: "2026-03-02"))).to eq(
-          count: 1, latest: [Date.new(2026, 3, 2), 102, 112, 92, 102.5, 2_000], stats: nil
+          latest: [Date.new(2026, 3, 2), 102, 112, 92, 102.5, 2_000], stats: nil
         )
       end
     end

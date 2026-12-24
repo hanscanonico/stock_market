@@ -82,6 +82,7 @@ RSpec.describe "Instrument page front-end dependencies", :js do
       expect(wait_for_painted_pixels(".chart-body canvas")).to be > 1000
 
       # tom-select swaps the <select> for .ts-wrapper only if its module loaded.
+      open_chart_settings
       expect(page).to have_css(".ts-wrapper", wait: 10)
     end
   end
@@ -90,6 +91,7 @@ RSpec.describe "Instrument page front-end dependencies", :js do
     it "still sources chart.js and tom-select from the asset pipeline", :aggregate_failures do
       visit instrument_path(symbol: index.symbol)
 
+      open_chart_settings
       expect(page).to have_css(".ts-wrapper", wait: 10)
       expect(wait_for_painted_pixels(".chart-body canvas")).to be > 1000
 
@@ -122,6 +124,7 @@ RSpec.describe "Instrument page front-end dependencies", :js do
       visit instrument_path(symbol: index.symbol)
 
       # The rest of the page still boots — Stimulus is not taken down with the chart.
+      open_chart_settings
       expect(page).to have_css(".ts-wrapper", wait: 10)
 
       # The guard warns instead of throwing an uncaught TypeError from createChart.

@@ -37,49 +37,43 @@ RSpec.describe "Asset block reorder" do
   it "reorders blocks by drag and persists across reloads", :js do
     visit instrument_path(symbol: stock.symbol)
     expect(page).to have_css(".asset-block[data-block-key='stats']")
-    original = block_order
-    expect(original.index("filter")).to be < original.index("stats")
+    expect(block_order).to eq(%w[chart stats])
 
-    drag_block(from: "stats", to: "filter")
-
-    expect(page).to have_css(".asset-blocks")
-    reordered = block_order
-    expect(reordered.index("stats")).to be < reordered.index("filter")
+    drag_block(from: "stats", to: "chart")
+    expect(block_order).to eq(%w[stats chart])
 
     # The saved order survives a reload (rendered server-side from the preference).
     eventually(be_present) { user.reload.layout_preference }
     visit instrument_path(symbol: stock.symbol)
-    persisted = block_order
-    expect(persisted.index("stats")).to be < persisted.index("filter")
+    expect(block_order).to eq(%w[stats chart])
   end
 
   it "puts the dragged block in the place of the one it is dropped on, down and up", :aggregate_failures, :js do
-    visit instrument_path(symbol: stock.symbol)
-    expect(block_order).to eq(%w[returns filter chart stats])
+    seed_asset_values(create(:stock, symbol: "MSFT"), [2.days.ago.to_date, 1.day.ago.to_date]) { |_date, i| { close: 300.0 + i } }
+    visit instrument_path(symbol: stock.symbol, compare_with: "MSFT")
+    expect(block_order).to eq(%w[chart comparison stats])
 
-    drag_block(from: "returns", to: "chart")
-    eventually(eq(%w[filter chart returns comparison stats])) { user.reload.layout_preference&.block_order }
-    expect(block_order).to eq(%w[filter chart returns stats])
+    drag_block(from: "chart", to: "comparison")
+    eventually(eq(%w[comparison chart stats])) { user.reload.layout_preference&.block_order }
+    expect(block_order).to eq(%w[comparison chart stats])
 
-    drag_block(from: "stats", to: "filter")
-    eventually(eq(%w[stats filter chart comparison returns])) { user.reload.layout_preference.block_order }
-    expect(block_order).to eq(%w[stats filter chart returns])
+    drag_block(from: "stats", to: "comparison")
+    eventually(eq(%w[stats comparison chart])) { user.reload.layout_preference.block_order }
+    expect(block_order).to eq(%w[stats comparison chart])
   end
 
-  context "with the chart placed above the filter" do
+  context "with the settings of an indicator above those of the chart" do
     before do
       euro = create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
       seed_asset_values(euro, (1..3).map { |n| n.days.ago.to_date })
-      user.create_layout_preference!(block_order: %w[chart filter returns comparison stats])
       user.chart_preferences.create!(
         asset_id: stock.id, enabled_indicators: [{ "kind" => "sma", "position" => 0, "params" => { "periods" => [20] } }]
       )
     end
 
-    it "still leads from each label of the filter to its field", :aggregate_failures, :js do
+    it "still leads from each label of the chart's settings to its field", :aggregate_failures, :js do
       visit instrument_path(symbol: stock.symbol, start_date: 3.days.ago.to_date, end_date: 1.day.ago.to_date, display_currency: "USD")
       expect(page).to have_css(".sma-controls")
-      expect(block_order.first(2)).to eq(%w[chart filter])
 
       { "Start Date:" => "start_date", "End Date:" => "end_date", "Display in:" => "display_currency" }.each do |label, name|
         find("label", text: label).click
@@ -102,7 +96,7 @@ RSpec.describe "Asset block reorder" do
       chart_before_drag = price_chart_id
       record_page_errors
 
-      drag_block(from: "chart", to: "filter")
+      drag_block(from: "chart", to: "stats")
 
       expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20").on_a_chart_other_than(chart_before_drag)
       expect(page_errors).to be_empty

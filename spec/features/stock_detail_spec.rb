@@ -18,13 +18,6 @@ RSpec.describe "Stock Detail View" do
       expect(page).to have_text("AAPL")
     end
 
-    it "displays data point count" do
-      visit instrument_path(stock)
-
-      expect(page).to have_text("Data Points")
-      expect(page).to have_text("3")
-    end
-
     it "has back to stocks link" do
       visit instrument_path(stock)
 
@@ -57,27 +50,17 @@ RSpec.describe "Stock Detail View" do
   describe "date filtering" do
     it "displays date filter form" do
       visit instrument_path(stock)
+      open_chart_settings
 
       expect(page).to have_field("start_date")
       expect(page).to have_field("end_date")
       expect(page).to have_button("Apply")
     end
 
-    it "displays quick select buttons" do
-      login_as(free_user, scope: :user)
-      visit instrument_path(stock)
-
-      expect(page).to have_text("Quick Select:")
-      expect(page).to have_button("1M")
-      expect(page).to have_button("3M")
-      expect(page).to have_button("YTD")
-      expect(page).to have_button("All")
-    end
-
     it "filters data by date range" do
       visit instrument_path(stock, start_date: 2.days.ago.to_date, end_date: 1.day.ago.to_date)
 
-      expect(page).to have_text("2")
+      expect(page).to have_text("First Price: $107.00")
     end
   end
 
@@ -94,16 +77,19 @@ RSpec.describe "Stock Detail View" do
 
       it "displays the display currency selector" do
         visit instrument_path(stock)
+        open_chart_settings
         expect(page).to have_field("display_currency")
       end
 
       it "pre-selects the asset's native currency by default" do
         visit instrument_path(stock)
+        open_chart_settings
         expect(page).to have_select("display_currency", selected: "$ USD")
       end
 
       it "shows reachable currencies in the dropdown" do
         visit instrument_path(stock)
+        open_chart_settings
         expect(page).to have_select("display_currency", with_options: ["€ EUR"])
       end
     end
@@ -111,7 +97,8 @@ RSpec.describe "Stock Detail View" do
     context "when no FX pairs are available" do
       it "does not display the currency selector" do
         visit instrument_path(stock)
-        expect(page).to have_no_field("display_currency")
+        open_chart_settings
+        expect(page).to have_field("start_date").and have_no_field("display_currency")
       end
     end
   end
@@ -126,6 +113,7 @@ RSpec.describe "Stock Detail View" do
 
     it "displays comparison dropdown" do
       visit instrument_path(stock)
+      open_chart_settings
 
       expect(page).to have_field("compare_with")
     end

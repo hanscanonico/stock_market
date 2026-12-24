@@ -13,18 +13,21 @@ RSpec.describe "Plan-gated asset features" do
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
   let!(:comparison_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.", currency: "USD") }
 
-  context "as a guest" do
-    it "shows full history quick-select buttons" do
-      visit instrument_path(symbol: stock.symbol)
+  shared_examples "a chart of the full history" do
+    it "goes back to the first price" do
+      create(:stock_value, asset: stock, date: 40.years.ago.to_date, close: 1.0, open: 1.0, high: 1.0, low: 1.0)
+      visit instrument_path(symbol: stock.symbol, range: "all")
 
-      expect(page).to have_button("1Y")
-      expect(page).to have_button("2Y")
-      expect(page).to have_button("5Y")
-      expect(page).to have_button("All")
+      expect(page).to have_text("First Price: $1.00")
     end
+  end
+
+  context "as a guest" do
+    it_behaves_like "a chart of the full history"
 
     it "shows the comparison selector" do
       visit instrument_path(symbol: stock.symbol)
+      open_chart_settings
 
       expect(page).to have_select(:compare_with)
     end
@@ -38,6 +41,7 @@ RSpec.describe "Plan-gated asset features" do
         end
 
         visit instrument_path(symbol: stock.symbol)
+        open_chart_settings
 
         expect(page).to have_select(:display_currency)
       end
@@ -49,17 +53,11 @@ RSpec.describe "Plan-gated asset features" do
 
     before { login_as(free_user, scope: :user) }
 
-    it "shows full history quick-select buttons" do
-      visit instrument_path(symbol: stock.symbol)
-
-      expect(page).to have_button("1Y")
-      expect(page).to have_button("2Y")
-      expect(page).to have_button("5Y")
-      expect(page).to have_button("All")
-    end
+    it_behaves_like "a chart of the full history"
 
     it "shows the comparison selector" do
       visit instrument_path(symbol: stock.symbol)
+      open_chart_settings
 
       expect(page).to have_select(:compare_with)
     end
@@ -72,6 +70,7 @@ RSpec.describe "Plan-gated asset features" do
       end
 
       visit instrument_path(symbol: stock.symbol)
+      open_chart_settings
 
       expect(page).to have_select(:display_currency)
     end
@@ -90,19 +89,16 @@ RSpec.describe "Plan-gated asset features" do
       end
 
       visit instrument_path(symbol: stock.symbol)
+      open_chart_settings
 
       expect(page).to have_select(:display_currency)
     end
 
-    it "shows full history quick-select buttons" do
-      visit instrument_path(symbol: stock.symbol)
-
-      expect(page).to have_button("5Y")
-      expect(page).to have_button("All")
-    end
+    it_behaves_like "a chart of the full history"
 
     it "shows the comparison selector" do
       visit instrument_path(symbol: stock.symbol)
+      open_chart_settings
 
       expect(page).to have_select(:compare_with)
     end

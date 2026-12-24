@@ -2,7 +2,7 @@
   <%= select_tag "compare_with",
                  options_from_collection_for_select(@filtered_assets, :symbol, :processed_name, @selected_symbol),
                  include_blank: t("assets.show.date_filter.none"),
-                 class: "form-select compare-select",
+                 class: "form-select",
                  data: {
                    controller: "tom-select",
                    asset_category_filter_target: "comparisonSelect",

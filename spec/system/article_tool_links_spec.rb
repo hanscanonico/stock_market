@@ -89,7 +89,7 @@ RSpec.describe "Guides that lead to alerts and charts" do
   context "with prices of the S&P 500" do
     before do
       travel_to Time.zone.local(2026, 12, 23, 12)
-      seed_asset_values(create(:index, symbol: "^GSPC"), [Date.new(2026, 12, 21), Date.new(2026, 12, 22)])
+      seed_asset_values(create(:index, symbol: "^GSPC"), [Date.new(2021, 12, 20), Date.new(2026, 12, 21), Date.new(2026, 12, 22)])
     end
 
     it "opens its last five years with the average and the RSI the guide names", :aggregate_failures do
@@ -99,7 +99,7 @@ RSpec.describe "Guides that lead to alerts and charts" do
         expect(button[:rel]).to eq("nofollow")
         button.click
 
-        expect(page).to have_field("start_date", with: "2021-12-23")
+        expect(page).to have_css(".returns-strip [aria-current]", text: /\A5 ?(Y|ans)/)
         expect(all("turbo-frame[id^='indicator_'][src]").map { |frame| CGI.unescape(frame[:src])[/\w+_periods.*?(?=&)/] })
           .to contain_exactly("sma_periods[]=200", "rsi_periods[]=14")
       end

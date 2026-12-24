@@ -13,10 +13,6 @@
 <%= breadcrumb_json_ld({ SeoHelper::SITE_NAME => root_url, t("nav.assets") => instruments_url },
                        "#{@show.asset.processed_name} (#{@show.asset.symbol})") %>
 
-<%= render "shared/seo_banner",
-           key: "asset_seo_banner_dismissed",
-           text: t("seo.asset_intro.#{@show.asset.category}", name: @show.asset.processed_name, symbol: @show.asset.symbol) %>
-
 <div class="asset-detail container">
 
   <div class="asset-topbar">
@@ -57,10 +53,6 @@
     <%= tag.div(**instrument_quotes_attributes(@show.asset)) do %>
       <%= render "live_quotes/price", live: @show.live_price %>
     <% end %>
-
-    <p class="asset-hero-caption">
-      <%= t("assets.show.data_points") %> <%= @show.data_points_count %>
-    </p>
   </div>
 
   <%= turbo_frame_tag "asset_content", data: {

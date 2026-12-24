@@ -83,7 +83,7 @@ RSpec.describe "Indicator picker" do
 
         within("turbo-frame#indicator_rsi") do
           french_title = I18n.t("assets.show.rsi.title", locale: :fr)
-          expect(page).to have_css("h6", text: /#{Regexp.escape(french_title)}/i)
+          expect(page).to have_css("h3", text: /#{Regexp.escape(french_title)}/i)
         end
       end
     end

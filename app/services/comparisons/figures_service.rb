@@ -38,10 +38,9 @@ module Comparisons
     end
 
     # The oldest window starts at the last shared session at or before its anchor, which a hole can put years earlier.
-    # Without such a session, no shared one is older than the chart's start.
     def history_start
       oldest_anchor = Assets::ReturnsStripService::WINDOWS.map { |window| window[:anchor].call(anchor_base) }.min
-      [last_shared_date(on_or_before: oldest_anchor), chart_start].compact.min
+      last_shared_date(on_or_before: oldest_anchor) || oldest_anchor
     end
 
     def last_shared_date(on_or_before: nil)

@@ -10,8 +10,11 @@ module Assets
     OWN_AXES = { "interest_rate" => "rate_axis", "index" => "index_axis" }.freeze
     ELIDING_INITIAL = /\A[aeiouhàâäéèêëîïôöùûü]/i # French "de" → "d'" before a vowel or mute h
 
-    def self.build(window:)
-      new(window: window)
+    attr_reader :range
+
+    # Dates of the visitor's own count more than the +range+, a key of ChartRange.
+    def self.build(window:, range: nil)
+      new(window: window, range: range)
     end
 
     def_delegators :@window, :asset, :asset_values, :start_date, :end_date,
@@ -19,8 +22,9 @@ module Assets
                    :display_currency, :available_currencies,
                    :converted_asset_values, :converted_comparison_values, :chart_data, :chart_params
 
-    def initialize(window:)
-      @window = window
+    def initialize(window:, range: nil)
+      @window = @asked = window
+      open_on(range) if range && start_date.nil? && end_date.nil?
     end
 
     def comparison_choices = [comparison_asset].compact
@@ -95,6 +99,13 @@ module Assets
       )
     end
 
+    # A stock that stopped trading long ago has none left to show.
+    def returns? = Array(returns_strip).pluck(:available).any?
+
+    # A converted return stays out of reach of the live updates, which have no exchange rate for it.
+    def return_id(cell) = "#{'live_' unless converted?}return_#{cell[:key]}"
+    def current_range?(key) = range&.key == key
+
     def about_text
       return @about_text if defined?(@about_text)
 
@@ -166,20 +177,25 @@ module Assets
       I18n.t("seo.asset.description", name: asset.processed_name, symbol: asset.symbol)
     end
 
-    def data_points_count = @window.bar_count
+    # Lets the view skip an empty draggable wrapper.
+    def block_visible?(key) = key != "comparison" || comparison_stats.present?
 
-    # Lets the view skip empty draggable wrappers (e.g. no returns data, or no active comparison).
-    def block_visible?(key)
-      case key.to_s
-      when "returns" then returns_strip.present?
-      when "comparison" then comparison_asset.present? && comparison_asset_values.present? && comparison_stats.present?
-      else true
-      end
-    end
+    def indicator_params = chart_params.slice(:start_date, :end_date, :display_currency)
+
+    # Those of a period stay out of the form, which would take them for the visitor's own.
+    def chosen_dates = [@asked.start_date, @asked.end_date]
+    def settings_in_use? = @asked.dates_asked? || comparison_asset.present? || converted?
+    def settings_title = I18n.t("assets.show.chart_settings.#{convertible? ? 'with_currency' : 'title'}")
+    def first_year = priced_between.first.year
 
     def chart_heading = I18n.t(asset.rate? ? "instrument_prices.chart.rate_heading" : "assets.show.price_chart")
 
     private
+
+    def open_on(range)
+      @range = ChartRange.new(range, returns: live_price.returns_strip)
+      @window = @window.starting(@range.start_date) if @range.start_date
+    end
 
     def priced_between
       @priced_between ||= asset.asset_values.pick("MIN(date)", "MAX(date)").compact

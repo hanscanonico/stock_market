@@ -10,12 +10,17 @@ RSpec.describe "Labels in the language of the page" do
   def texts(selector) = all(selector).map { |element| element.text.squish }
 
   context "with an instrument that has a price" do
-    before { seed_asset_values(create(:stock, symbol: "AAPL"), [Date.new(2026, 12, 17), Date.new(2026, 12, 18)]) }
+    before do
+      seed_asset_values(create(:stock, symbol: "AAPL"), [Date.new(2026, 12, 17), Date.new(2026, 12, 18)])
+      login_as(create(:user), scope: :user)
+    end
 
     it "names the periods in French", :aggregate_failures do
       visit "/fr/instruments/AAPL"
 
-      expect(texts(".returns-label")).to eq(["1 sem.", "1 mois", "3 mois", "Depuis janv.", "1 an", "3 ans", "5 ans"])
+      expect(texts(".returns-label")).to eq(["1 sem.", "1 mois", "3 mois", "6 mois", "1er janv.", "1 an", "3 ans", "5 ans", "10 ans", "Tout"])
+
+      visit "/fr/investment_simulations"
       expect(texts(".quick-btn")).to eq(["1 mois", "3 mois", "6 mois", "1 an", "2 ans", "5 ans", "10 ans", "20 ans", "30 ans",
                                          "Depuis le 1er janv.", "Tout"])
     end
@@ -23,7 +28,9 @@ RSpec.describe "Labels in the language of the page" do
     it "keeps the short periods in English", :aggregate_failures do
       visit "/instruments/AAPL"
 
-      expect(texts(".returns-label")).to eq(%w[1W 1M 3M YTD 1Y 3Y 5Y])
+      expect(texts(".returns-label")).to eq(%w[1W 1M 3M 6M YTD 1Y 3Y 5Y 10Y All])
+
+      visit "/investment_simulations"
       expect(texts(".quick-btn")).to eq(%w[1M 3M 6M 1Y 2Y 5Y 10Y 20Y 30Y YTD All])
     end
   end
@@ -36,13 +43,13 @@ RSpec.describe "Labels in the language of the page" do
 
     it "names the finished year instead of the year to date", :aggregate_failures do
       visit "/fr/instruments/AMD"
-      expect(texts(".returns-label")).to eq(["1 sem.", "1 mois", "3 mois", "2026", "1 an", "3 ans", "5 ans"])
+      expect(texts(".returns-label")).to eq(["1 sem.", "1 mois", "3 mois", "6 mois", "2026", "1 an", "3 ans", "5 ans", "10 ans", "Tout"])
 
       visit "/fr/compare/amd-vs-nvda"
-      expect(texts("tbody:last-child th")[2..6]).to eq(["1 semaine", "1 mois", "3 mois", "Depuis le début de 2026", "1 an"])
+      expect(texts("tbody:last-child th")[2..7]).to eq(["1 semaine", "1 mois", "3 mois", "6 mois", "Depuis le début de 2026", "1 an"])
 
       visit "/compare/amd-vs-nvda"
-      expect(texts("tbody:last-child th")[2..6]).to eq(["1 week", "1 month", "3 months", "Since the start of 2026", "1 year"])
+      expect(texts("tbody:last-child th")[2..7]).to eq(["1 week", "1 month", "3 months", "6 months", "Since the start of 2026", "1 year"])
     end
   end
 

@@ -10,9 +10,9 @@
                 method: :post,
                 data: { turbo_stream: "", action: "turbo:submit-end->indicator-picker#submitEnd" } do |f| %>
     <%= f.hidden_field :kind, value: config.kind, id: nil %>
-    <%= f.hidden_field :display_currency, value: params[:display_currency], id: nil %>
-    <%= f.hidden_field :start_date, value: params[:start_date], id: nil %>
-    <%= f.hidden_field :end_date, value: params[:end_date], id: nil %>
+    <% @show.indicator_params.each do |name, value| %>
+      <%= f.hidden_field name, value: value, id: nil %>
+    <% end %>
     <%= f.button t("indicator_picker.add"), class: "btn btn-sm btn-primary indicator-picker-add-btn",
                                             data: { "indicator-picker-target": "addBtn", kind: config.kind } %>
   <% end %>

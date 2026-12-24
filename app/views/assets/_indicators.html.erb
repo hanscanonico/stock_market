@@ -2,7 +2,7 @@
      data-action="input->update-in-place#typing change->update-in-place#changed turbo:before-frame-render->update-in-place#update">
   <% @active_indicator_entries.each do |entry| %>
     <% config = entry[:config] %>
-    <%= turbo_frame_tag "indicator_#{config.kind}", src: indicator_frame_src(@show.asset, config, entry[:saved_params]) %>
+    <%= turbo_frame_tag "indicator_#{config.kind}", src: indicator_frame_src(@show.asset, config, entry[:saved_params], window: @show.indicator_params) %>
   <% end %>
 </div>
 

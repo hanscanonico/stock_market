@@ -2,7 +2,7 @@ en:
   seo:
     compare:
       title: "Compare Two US Stocks or ETFs"
-      description: "Put two US stocks or ETFs side by side: current price, total return from one week to five years, distance below the 52-week high, and growth since the same day."
+      description: "Put two US stocks or ETFs side by side: current price, total return from one week to ten years, distance below the 52-week high, and growth since the same day."
   compare:
     nav: "Compare"
     index:
@@ -17,7 +17,7 @@ en:
       popular: "Popular comparisons"
     show:
       seo_title: "%{first} vs %{second}: Returns and Chart Compared"
-      seo_description: "%{first_name} (%{first}) and %{second_name} (%{second}) side by side: total return from one week to five years, dividends included, distance below the 52-week high, and growth since the same day."
+      seo_description: "%{first_name} (%{first}) and %{second_name} (%{second}) side by side: total return from one week to ten years, dividends included, distance below the 52-week high, and growth since the same day."
       title: "%{first} vs %{second}"
       dek: "%{first_name} and %{second_name}, over the same days."
       back: "← All comparisons"
@@ -29,7 +29,7 @@ en:
       table: "%{first} and %{second}: current price, and returns to the close of %{date}"
       year_high: "Below the 52-week high"
       at_high: "At its high"
-      method: "Each period runs from the last session the two have in common on or before its start day, to the close above. Closes are adjusted for splits and dividends, so each return includes dividends reinvested. Three and five years are total returns, not yearly averages."
+      method: "Each period runs from the last session the two have in common on or before its start day, to the close above. Closes are adjusted for splits and dividends, so each return includes dividends reinvested. Beyond one year, they are total returns, not yearly averages."
       chart_heading: "Growth since %{date}"
       past: "These figures describe the past. They are not a forecast, and this page does not say which one to choose."
       other: "Compare two other stocks or ETFs"
@@ -46,11 +46,13 @@ en:
       1W: "1 week"
       1M: "1 month"
       3M: "3 months"
+      6M: "6 months"
       YTD: "Year to date"
       finished_year: "Since the start of %{year}"
       1Y: "1 year"
       3Y: "3 years"
       5Y: "5 years"
+      10Y: "10 years"
     notes:
       ends: "The returns of both end on %{date}, the last session the two have in common."
       stale: "%{date}, the last session the two have in common, is more than ten days ago, so every period counts back from that day."
