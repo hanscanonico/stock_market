@@ -1,0 +1,97 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "The price of a dollar instrument in euros" do
+  include ActiveSupport::Testing::TimeHelpers
+
+  include_context "with live quotes"
+
+  let(:apple) { create(:stock, symbol: "AAPL", currency: "USD", current_price: 214.06, current_price_date: Date.new(2026, 12, 22)) }
+
+  before do
+    driven_by(:rack_test)
+    travel_to(Time.utc(2026, 12, 23, 17))
+    create(:foreign_exchange, symbol: "EURUSD=X", currency: "USD", current_price: 1.0703, current_price_date: Date.new(2026, 12, 22))
+  end
+
+  def rate(price, **) = live_quote("EURUSD=X", price: price, previous_close: 1.07, zone: "UTC", **)
+
+  it "stands under the last close on French pages alone, at the rate it names", :aggregate_failures do
+    visit "/fr/instruments/#{apple.symbol}"
+    expect(page).to have_css(".asset-price-local", exact_text: "soit €200.00").and have_css(".asset-price-rate", exact_text: "(€1 = $1.0703)")
+
+    visit "/instruments/AAPL"
+    expect(page).to have_css(".asset-price", text: "$214.06").and have_no_css(".asset-price-local")
+  end
+
+  it "takes the current price and the current rate, with or without a daily one" do
+    Asset.find_by!(symbol: "EURUSD=X").update!(current_price: nil, current_price_date: nil)
+    publish(live_quote(apple.symbol, price: 210.0, previous_close: 214.0), rate(1.05))
+    visit "/fr/instruments/AAPL"
+
+    expect(page).to have_css(".asset-price-local", exact_text: "soit €200.00").and have_css(".asset-price-rate", text: "$1.0500")
+  end
+
+  it "keeps Friday's last rate for the weekend, once the daily price of that day is stored" do
+    travel_to(Time.utc(2026, 12, 19, 12))
+    apple.update!(current_price_date: Date.new(2026, 12, 18))
+    Asset.find_by!(symbol: "EURUSD=X").update!(current_price: 1.0733, current_price_date: Date.new(2026, 12, 18))
+    friday = Time.utc(2026, 12, 18, 21, 59)
+    publish(rate(1.0703, at: friday, opens_at: friday.beginning_of_day, closes_at: friday))
+    visit "/fr/instruments/AAPL"
+
+    expect(page).to have_css(".asset-price-local", exact_text: "soit €200.00").and have_css(".asset-price-rate", text: "$1.0703")
+  end
+
+  it "is given for a coin and for gold, and not for what isn't in dollars or in money", :aggregate_failures do
+    { "BTC-USD" => :crypto, "GC=F" => :commodity, "VOO" => :etf }.each do |symbol, type|
+      create(type, symbol: symbol, currency: "USD", current_price: 107_030, current_price_date: Date.new(2026, 12, 22))
+      visit "/fr/instruments/#{symbol}"
+      expect(page).to have_css(".asset-price-local", exact_text: "soit €100,000.00"), symbol
+    end
+
+    { "MC.PA" => [:stock, "EUR"], "^GSPC" => [:index, "USD"], "^TNX" => [:interest_rate, "USD"], "GBPUSD=X" => [:foreign_exchange, "USD"] }.each do |symbol, (type, currency)|
+      create(type, symbol: symbol, currency: currency, current_price: 5, current_price_date: Date.new(2026, 12, 22))
+      visit "/fr/instruments/#{CGI.escape(symbol)}"
+      expect(page).to have_css(".asset-price")
+      expect(page).to have_no_css(".asset-price-local"), symbol
+    end
+  end
+
+  it "is left out if the price or the rate is old, or without a rate", :aggregate_failures do
+    old = create(:stock, symbol: "TWTR", currency: "USD", current_price: 53.7, current_price_date: Date.new(2022, 10, 27))
+    visit "/fr/instruments/#{old.symbol}"
+    expect(page).to have_css(".asset-price", text: "$53.70").and have_no_css(".asset-price-local")
+
+    pair = Asset.find_by!(symbol: "EURUSD=X")
+    [-> { pair.update!(current_price: nil) }, -> { pair.update!(current_price: 1.07, current_price_date: Date.new(2026, 11, 1)) }, -> { pair.destroy! }].each do |change|
+      change.call
+      visit "/fr/instruments/#{apple.symbol}"
+      expect(page).to have_css(".asset-price", text: "$214.06").and have_no_css(".asset-price-local")
+    end
+  end
+
+  context "with a phone", :js do
+    before do
+      driven_by(:selenium_chrome_headless)
+      accept_cookie_consent
+      emulate_width(320)
+    end
+
+    after { clear_emulated_width }
+
+    it "follows the price and the rate", :aggregate_failures do
+      publish(live_quote(apple.symbol, price: 214.06, previous_close: 210.0), rate(1.0703))
+      visit "/fr/instruments/AAPL"
+      expect(page).to have_css(".asset-price-local", exact_text: "soit €200.00")
+      expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
+
+      travel 1.second
+      publish(live_quote("AAPL", price: 220.0, previous_close: 210.0), rate(1.1))
+      page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
+      expect(page).to have_css(".asset-price-local", exact_text: "soit €200.00").and have_css(".asset-price-rate", text: "$1.1000")
+      expect(page).to have_css(".asset-price", text: "$220.00")
+    end
+  end
+end
