@@ -2,11 +2,10 @@
 
 class LiveQuotesController < ApplicationController
   include QuoteRequests
+  include OpenPageRequests
 
-  # A page left open is no sign of its reader: its requests check that the session is still good, without extending it.
-  prepend_before_action { request.env["devise.skip_trackable"] = true }
   before_action { head :not_found unless LiveQuotes::Board.enabled? }
-  before_action(only: :alerts) { head :no_content unless user_signed_in? }
+  before_action :members_only, only: :alerts
 
   def show
     asset = Asset.find_by!(symbol: params.expect(:symbol))

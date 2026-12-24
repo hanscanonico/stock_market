@@ -17,7 +17,9 @@ module IndicatorAlerts
     private
 
     def day_in_progress(live)
-      Assets::Value::Bar.new(date: live.date, close: live.price.to_d) if live&.ahead_of_closes?
+      return unless live&.ahead_of_closes?
+
+      Assets::Value::Bar.new(date: live.date, close: Assets::Value.type_for_attribute(:close).cast(live.price))
     end
   end
 end

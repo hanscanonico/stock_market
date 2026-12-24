@@ -4,9 +4,10 @@ module Arena
   # The Arena's pages ask here for their figures at current prices.
   class LiveStandingsController < ApplicationController
     include QuoteRequests
+    include OpenPageRequests
 
     before_action { head :not_found unless LiveQuotes::Board.enabled? }
-    before_action :authenticate_user!, only: :mine
+    before_action :members_only, only: :mine
 
     def board
       @leaderboard = LeaderboardPage.build(params: params.permit(:horizon))

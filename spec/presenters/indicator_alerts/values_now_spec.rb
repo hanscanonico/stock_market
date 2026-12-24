@@ -30,11 +30,11 @@ RSpec.describe IndicatorAlerts::ValuesNow do
   it "gives the values that a close at the current price would give", :aggregate_failures do
     rsi = alert(indicator_kind: "rsi", period: 14, threshold: 30)
     cross = alert(indicator_kind: "ema", period: 20, threshold: nil, compare_kind: "price", compare_output: "value")
-    quoted_at(97.5)
+    quoted_at(97.123456)
     now = values(rsi, cross)
 
-    expect(now.last.first).to eq(97.5)
-    seed_asset_values(asset, [today]) { { close: 97.5 } }
+    expect(now.last.first).to eq(97.1235)
+    seed_asset_values(asset, [today]) { { close: 97.123456 } }
     stored = IndicatorAlerts::CurrentValues.build(alerts: [rsi, cross])
     expect(now).to eq([rsi, cross].map { |given| stored.for(given).sides.map(&:value) })
   end
