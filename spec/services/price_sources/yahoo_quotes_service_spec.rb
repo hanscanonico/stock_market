@@ -102,6 +102,55 @@ RSpec.describe PriceSources::YahooQuotesService do
     expect(coin.status(5.minutes.from_now)).to eq(:delayed)
   end
 
+  {
+    "gold on a Friday" => ["America/New_York", "2026-12-18 00:00", "2026-12-18 23:59", Time.utc(2026, 12, 18, 22, 30)],
+    "gold on a Thursday" => ["America/New_York", "2026-12-17 00:00", "2026-12-17 23:59", Time.utc(2026, 12, 18, 5)],
+    "a currency on a Friday" => ["Europe/London", "2026-12-18 00:00", "2026-12-18 23:59", Time.utc(2026, 12, 18, 22, 30)],
+    "a currency on a Friday between the clock changes of New York and London" =>
+      ["Europe/London", "2026-03-13 00:00", "2026-03-13 23:59", Time.utc(2026, 3, 13, 21, 30)],
+    "a currency on a Monday" => ["Europe/London", "2026-12-21 00:00", "2026-12-21 23:59", Time.utc(2026, 12, 22)],
+    "a coin on a Friday" => ["UTC", "2026-12-18 00:00", "2026-12-18 23:59", Time.utc(2026, 12, 19)],
+    "a coin on a Saturday" => ["UTC", "2026-12-19 00:00", "2026-12-19 23:59", Time.utc(2026, 12, 20)],
+    "a share on a Friday" => ["America/New_York", "2026-12-18 09:30", "2026-12-18 16:00", Time.utc(2026, 12, 18, 21)]
+  }.each do |instrument, (zone, opening, ending, closing)|
+    it "knows the end of the session for #{instrument}" do
+      start, finish = [opening, ending].map { ActiveSupport::TimeZone[zone].parse(it).to_i }
+      answer("GC=F" => meta.merge("exchangeTimezoneName" => zone, "currentTradingPeriod" => { "regular" => { "start" => start, "end" => finish } }))
+
+      expect(quotes("GC=F").sole.closes_at).to eq(closing)
+    end
+  end
+
+  describe "a Friday evening" do
+    def friday(symbol, zone, last)
+      opening = ActiveSupport::TimeZone[zone].local(2026, 11, 6)
+      day = { "meta" => meta.merge("exchangeTimezoneName" => zone, "regularMarketTime" => last.to_i,
+                                   "currentTradingPeriod" => { "regular" => { "start" => opening.to_i, "end" => (opening + 1.day).to_i - 60 } }),
+              "timestamp" => (opening.to_i..last.to_i).step(300).to_a }
+      day["indicators"] = { "quote" => [{ "close" => day["timestamp"].map { 342.0 } }] }
+      respond_with({ "spark" => { "result" => [{ "symbol" => symbol, "response" => [day] }] } }.to_json)
+      travel_to last + 1.second
+      described_class.call(symbols: [symbol], day: true, http: http).sole
+    end
+
+    it "closes gold an hour after its last price", :aggregate_failures do
+      gold = friday("GC=F", "America/New_York", Time.utc(2026, 11, 6, 21, 59, 59))
+
+      expect(gold.status(Time.utc(2026, 11, 6, 22, 59))).to eq(:delayed)
+      expect(gold.status(Time.utc(2026, 11, 6, 23, 1))).to eq(:closed)
+      expect(gold).not_to be_trading(Time.utc(2026, 11, 6, 23, 1))
+    end
+
+    it "keeps a currency live, and its line on the chart, until its last price", :aggregate_failures do
+      euro = friday("EURUSD=X", "Europe/London", Time.utc(2026, 11, 6, 22, 29, 32))
+      places = LiveQuotes::DayChart.new(euro).line.split.map { it.split(",").first.to_f }
+
+      expect(euro.status(Time.utc(2026, 11, 6, 22, 30))).to eq(:live)
+      expect(places).to eq(places.uniq.sort)
+      expect(euro.status(Time.utc(2026, 11, 6, 23, 1))).to eq(:closed)
+    end
+  end
+
   it "turns pence into pounds" do
     answer("SHEL.L" => meta.merge("currency" => "GBp", "regularMarketPrice" => 2754.5, "chartPreviousClose" => 2700.0))
 

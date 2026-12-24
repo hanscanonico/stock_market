@@ -3,6 +3,8 @@
 module PriceSources
   # What the source says of one symbol's current session, turned into our units and times.
   class YahooQuoteAnswer
+    NEW_YORK = ActiveSupport::TimeZone["America/New_York"]
+
     def initialize(answer, day: false)
       @answer = answer
       @meta = answer[:meta] || {}
@@ -27,13 +29,23 @@ module PriceSources
 
     # A price stamped ahead of our clock would hold off every later one.
     def times
-      session = @meta.dig(:currentTradingPeriod, :regular) || {}
+      opening, ending = (@meta.dig(:currentTradingPeriod, :regular) || {}).values_at(:start, :end)
+      ending = closing(opening, ending) if opening && ending
       { at: @meta[:regularMarketTime]&.clamp(..@now.to_i),
-        opens_at: session[:start], closes_at: closing(session[:end]) }.transform_values { it && Time.zone.at(it) }
+        opens_at: opening, closes_at: ending }.transform_values { it && Time.zone.at(it) }
     end
 
-    # Coins and currencies trade round the clock, in sessions said to end at 23:59.
-    def closing(seconds) = seconds && (seconds % 3600 == 59 * 60 ? seconds + 60 : seconds)
+    # Coins, currencies and futures have sessions said to end at 23:59.
+    def closing(opening, ending)
+      ending += 60 if ending % 3600 == 59 * 60
+      coin? ? ending : [ending, week_end(opening)].min
+    end
+
+    # On Fridays futures stop by 5 p.m. in New York, and the source's last currency prices come before 5:30.
+    def week_end(opening) = (NEW_YORK.at(opening).beginning_of_week(:saturday) + 1.week - 6.5.hours).to_i
+
+    # The only ones the source gives in UTC.
+    def coin? = @meta[:exchangeTimezoneName] == "UTC"
 
     # The single point of an answer without the day is the current price.
     def points
