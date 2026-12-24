@@ -121,6 +121,17 @@ RSpec.describe "How markets did in a year" do
     end
   end
 
+  context "with the new year begun, before its first session" do
+    it "sends the new year to the page of the last one", :aggregate_failures do
+      travel_to(Time.utc(2027, 1, 2, 9))
+      visit "/markets/2027"
+      expect(page).to have_current_path("/markets/2026")
+
+      visit "/fr/markets/2027"
+      expect(page).to have_current_path("/fr/markets/2026")
+    end
+  end
+
   context "without a figure for one of the headlines" do
     before { Assets::Value.where(asset: Asset.find_by_symbol("GC=F")).delete_all }
 

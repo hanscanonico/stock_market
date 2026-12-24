@@ -12,6 +12,10 @@ module Markets
       PeriodService.years.last or raise ActiveRecord::RecordNotFound
     end
 
+    def self.awaiting_first_session?(year)
+      year.between?(PeriodService::FIRST_YEAR, Date.current.year) && PeriodService.years.exclude?(year)
+    end
+
     def initialize(year:)
       super()
       @year = year
