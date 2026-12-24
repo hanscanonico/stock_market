@@ -26,6 +26,12 @@ RSpec.describe "Alpha Arena on a phone", :js do
     JS
   end
 
+  def record_tests
+    [nil, "SPY", "BTC-USD"].product(%w[golden_cross breakout]) do |symbol, key|
+      create(:arena_backtest, :example, example_key: key, example_symbol: symbol)
+    end
+  end
+
   {
     nil => { gain: "$37,832.16", paid: /1,419.5931 at \$466.61/, trade: /Buy 1,419.5931 at \$466.61/ },
     "fr" => { gain: /37.832,16.\$/, paid: /1.419,5931 à 466,61.\$/, trade: /Achat de 1.419,5931 à 466,61.\$/ }
@@ -73,6 +79,25 @@ RSpec.describe "Alpha Arena on a phone", :js do
         expect(cut_off).to eq([0])
         expect(columns_shown).to eq([[4]])
       end
+    end
+
+    it "fits the tests of the strategies, with the asset's own drop beside the strategy's (#{locale || 'en'})", :aggregate_failures do
+      record_tests
+      emulate_width(390)
+
+      visit arena_examples_path(locale: locale)
+      expect(cut_off.first).to eq(0)
+      expect(columns_shown.first).to eq([4])
+
+      visit arena_example_path("golden-cross", locale: locale)
+      expect(page).to have_css(".arena-singles td", text: locale ? /-20,00.%\s*actif.: -30,00.%/ : /-20.00%\s*asset: -30.00%/)
+      expect(cut_off).to all(eq(0))
+      expect(columns_shown).to all(eq([4]))
+
+      visit arena_asset_strategies_path("spy", locale: locale)
+      expect(page).to have_css(".arena-benchmark-row")
+      expect(cut_off).to all(eq(0))
+      expect(columns_shown).to all(eq([3]))
     end
   end
 end

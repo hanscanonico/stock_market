@@ -5,7 +5,7 @@
 <div class="grid grid-2 gap-4 mb-3">
   <% { best: stocks.best, worst: stocks.worst }.each do |list, rows| %>
     <% next if rows.empty? %>
-    <div class="assets-table-container">
+    <div class="assets-table-container arena-compact">
       <table class="assets-table arena-singles">
         <caption class="text-left font-semibold p-3"><%= t("arena.buy_and_hold.strategy.#{list}") %></caption>
         <thead>
