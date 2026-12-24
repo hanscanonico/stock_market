@@ -18,7 +18,7 @@
             <td>
               <% if move %>
                 <span class="<%= article_change_class(move.change) %>"><%= article_percent(move.change) %></span>
-                <span class="period-table-note"><%= extreme_date(move, unit) %></span>
+                <span class="period-table-note"><%= extreme_date(move, unit, symbol) %></span>
               <% else %>
                 —
               <% end %>

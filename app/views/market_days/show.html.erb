@@ -1,0 +1,34 @@
+<% set_seo(title: t("market_days.seo.title", date: market_day_date(@page.day)),
+           description: market_day_description(@page),
+           canonical: market_day_address(@page.day), noindex: @page.index_alone?) %>
+
+<div class="container mt-6">
+  <% if @page.month %>
+    <%= link_to t("markets.back", year: month_and_year(@page.month)), market_month_address(@page.month), class: "asset-breadcrumb" %>
+  <% elsif @page.running_year %>
+    <%= link_to t("markets.back", year: @page.running_year), market_path(@page.running_year), class: "asset-breadcrumb" %>
+  <% end %>
+  <h1 class="text-2xl font-bold mt-4"><%= t("market_days.title", date: market_day_in_words(@page.day)) %></h1>
+  <p class="text-muted text-sm mt-1"><%= market_page_dates(@page) %></p>
+  <p class="mt-2" id="market_headlines"><%= market_day_summary(@page) %></p>
+  <nav class="flex flex-wrap gap-4 mt-4" aria-label="<%= t("market_days.others") %>">
+    <% if @page.previous %><%= link_to "← #{market_day_in_words(@page.previous)}", market_day_address(@page.previous), rel: "prev nofollow" %><% end %>
+    <% if @page.following %><%= link_to "#{market_day_in_words(@page.following)} →", market_day_address(@page.following), rel: "next nofollow" %><% end %>
+  </nav>
+  <%= render "market_days/form", day: @page.day %>
+
+  <div class="market-groups mt-6">
+    <%= render partial: "markets/group", collection: @page.groups, as: :group, locals: { page: @page } %>
+  </div>
+
+  <% if (moves = @page.stock_moves) %>
+    <div class="movers-lists">
+      <%= render "stock_moves/list", title: t("market_days.rises"), moves: moves.rises, none: t("performers.none_rose") %>
+      <%= render "stock_moves/list", title: t("market_days.falls"), moves: moves.falls, none: t("performers.none_fell") %>
+    </div>
+    <p class="text-muted text-sm mt-4"><%= t("stock_moves.since_note", date: l(moves.session_date, format: :session)) %></p>
+    <p class="text-muted text-sm mt-2"><%= t("market_days.method", count: moves.compared, millions: Assets::OneDayMovesService::MIN_TRADED / 1_000_000) %></p>
+  <% end %>
+
+  <p class="text-muted text-sm mt-6"><%= t("markets.past") %></p>
+</div>

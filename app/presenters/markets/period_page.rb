@@ -10,6 +10,9 @@ module Markets
 
     def groups = now ? now.groups : closes
 
+    # Decimals of a change: over one day, most are too small for one.
+    def precision = 1
+
     # The current prices, for a year under way.
     def now = nil
 

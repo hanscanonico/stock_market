@@ -75,3 +75,7 @@
     display: block;
   }
 }
+
+.market-day-form .form-input {
+  width: auto;
+}

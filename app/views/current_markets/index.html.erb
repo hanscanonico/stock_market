@@ -13,7 +13,8 @@
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>
 
-  <p class="flex flex-wrap gap-4 mt-2">
+  <%= render "market_days/form" %>
+  <p class="flex flex-wrap gap-4 mt-6">
     <%= link_to t("nav.movers"), movers_path %>
     <%= link_to t("nav.markets"), markets_path %>
   </p>

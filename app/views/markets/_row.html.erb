@@ -1,4 +1,4 @@
-<%# locals: (row:, group:, now:) %>
+<%# locals: (row:, group:, now:, precision: 1) %>
 <tr class="asset-table-row" id="<%= row.symbol.parameterize(separator: "_") %>_row">
   <td class="asset-table-name">
     <%= link_to t("markets.names").fetch(row.symbol.to_sym), instrument_path(row.symbol), class: "row-link" %>
@@ -15,7 +15,7 @@
     </td>
   <% end %>
   <td class="asset-table-change">
-    <%= market_change(group, row) %>
+    <%= market_change(group, row, precision: precision) %>
     <% if now.nil? && row.last_date != group.last_date %><span class="asset-table-price-date"><%= l(row.last_date, format: :session) %></span><% end %>
   </td>
 </tr>

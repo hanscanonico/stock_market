@@ -1,6 +1,13 @@
 # frozen_string_literal: true
 
 module LatestSessionsHelper
+  NEW_YORK_INDEXES = %w[^GSPC ^NDX].freeze
+
+  def session_day(market, session)
+    date = l(session.date, format: t("bear_markets.date"))
+    NEW_YORK_INDEXES.include?(market.symbol) ? link_to(date, market_day_address(session.date)) : date
+  end
+
   def latest_session_text(market)
     session = market.last
     t("latest_sessions.last.#{session_direction(session)}_html",
