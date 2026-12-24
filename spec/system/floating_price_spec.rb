@@ -15,6 +15,14 @@ RSpec.describe "The floating window of a price", :js do
 
   def open_floating_window = window_opened_by { click_button "Floating window" }
 
+  # Two, as the first may have left before.
+  def asks_again?
+    asked = page.evaluate_script("window.questions")
+    page.document.synchronize { page.evaluate_script("window.questions") >= asked + 2 || raise(Capybara::ExpectationNotMet) }
+  rescue Capybara::ExpectationNotMet
+    false
+  end
+
   def refresh_out_of_sight
     page.execute_script(<<~JS)
       Object.defineProperty(document, "hidden", { value: true, configurable: true })
@@ -34,6 +42,38 @@ RSpec.describe "The floating window of a price", :js do
     publish(live_quote("AAPL", price: 97.25))
     refresh_out_of_sight
     within_window(floating) { expect(page).to have_css(".asset-price", text: "$97.25").and have_text("▼ -2.75%") }
+  end
+
+  it "dates the price of a day that is over", :aggregate_failures do
+    travel_to(Time.utc(2026, 12, 26, 12))
+    Asset.find_by_symbol("AAPL").update!(current_price_date: Date.new(2026, 12, 24), daily_change_percent: 1.5)
+    visit instrument_path("AAPL")
+
+    within_window(open_floating_window) do
+      expect(page.text.squish).to eq("Apple $100.00 Daily close, Dec 24, 2026 · may be delayed ▲ +1.50%")
+    end
+  end
+
+  it "shows the last trade outside the session" do
+    travel_to(Time.utc(2026, 12, 23, 22))
+    publish(live_quote("AAPL", price: 102.5, at: 1.hour.ago, opens_at: 7.hours.ago, closes_at: 1.hour.ago,
+                               extended: extended_hours(:after, at: 1.minute.ago, price: 103.0)))
+    visit instrument_path("AAPL")
+
+    within_window(open_floating_window) { expect(page).to have_css(".extended-hours", text: "After hours $103.00") }
+  end
+
+  it "gives the price in the title an hour from the moment it is closed", :aggregate_failures do
+    visit instrument_path("AAPL")
+    floating = open_floating_window
+    page.execute_script("const wait = window.setTimeout; window.setTimeout = (run, ms) => wait(run, ms / 100)")
+    refresh_out_of_sight
+    page.execute_script("const now = Date.now; Date.now = () => now() + 3_600_000; window.questions = 0")
+    page.execute_script("const ask = window.fetch; window.fetch = (...all) => { window.questions++; return ask(...all) }")
+    expect(asks_again?).to be(true)
+
+    floating.close
+    expect(asks_again?).to be(true)
   end
 
   it "closes with its page", :aggregate_failures do

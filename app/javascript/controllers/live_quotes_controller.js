@@ -40,6 +40,7 @@ export default class extends Controller {
 
   async update() {
     if (document.documentElement.hasAttribute("data-turbo-preview")) return
+    if (!this.outOfSight) this.leftAt = Date.now()
     if (this.outOfSight && !this.followed) return
 
     const seconds = await this.ask()

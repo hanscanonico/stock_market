@@ -18,14 +18,10 @@
 }
 
 .floating-price .asset-price {
-  font-size: 32px;
+  font-size: var(--font-size-3xl);
 }
 
-.floating-price .price-and-chart {
-  grid-template-columns: 1fr;
-}
-
-.floating-price .asset-price-meta:not(:has(.live-quote-status), .extended-hours),
+.floating-price .asset-price-meta:not(.asset-price-time, .extended-hours),
 .floating-price :is(.asset-tags, .asset-delta-meta, .asset-hero-caption, .chart-periods, .day-chart-slider, .day-chart-mark, .day-chart-caption) {
   display: none;
 }
