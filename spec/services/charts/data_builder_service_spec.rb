@@ -35,6 +35,15 @@ RSpec.describe Charts::DataBuilderService do
         end
       end
 
+      context "with a last price equal to the first" do
+        it "colors the line emerald" do
+          flat = [150.0, 140.0, 150.0].map.with_index { |close, day| build(:stock_value, asset: stock, date: Date.new(2026, 1, 5) + day, close: close) }
+          result = described_class.call(asset: stock, asset_values: flat)
+
+          expect(result[:datasets].first[:borderColor]).to eq(Charts::OptionsBuilderService::EMERALD)
+        end
+      end
+
       context "with a downward trend" do
         let(:asset_values) do
           [
@@ -78,7 +87,7 @@ RSpec.describe Charts::DataBuilderService do
       end
 
       it "gives a fall that rounds to zero as a plain zero" do
-        falls = [100_000.0, 99_999.9].map.with_index { |close, day| build(:stock_value, asset: stock, date: Date.new(2026, 1, 5) + day, close: close) }
+        falls = [100_000.0, 99_996.0].map.with_index { |close, day| build(:stock_value, asset: stock, date: Date.new(2026, 1, 5) + day, close: close) }
         result = described_class.call(asset: stock, asset_values: falls, comparison_asset: comparison_stock, comparison_asset_values: falls)
 
         expect(result[:datasets].first[:data].map(&:to_s)).to eq(%w[0.0 0.0])
