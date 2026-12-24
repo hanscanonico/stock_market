@@ -24,6 +24,6 @@
     </table>
   </div>
   <figcaption class="article-data-caption">
-    <%= t("articles.data.snapshot.#{LiveQuotes::Board.enabled? ? "live_caption_html" : "caption_html"}", date: article_date(result.as_of)) %>
+    <%= t("articles.data.snapshot.#{LiveQuotes::Board.enabled? ? 'live_caption_html' : 'caption_html'}", date: article_date(result.as_of)) %>
   </figcaption>
 <% end %>
