@@ -30,8 +30,10 @@ export default class extends Controller {
     if (this.shown !== undefined) this.show(Math.min(this.shown, this.pointsValue.length - 1))
   }
 
+  // The arrow keys start from the latest price, wherever the pointer was.
   clear() {
     this.shown = undefined
+    this.moveSlider(this.pointsValue.length - 1)
     this.element.classList.remove("is-read")
   }
 
@@ -40,9 +42,13 @@ export default class extends Controller {
     this.shown = index
     this.markTarget.style.left = `${across}%`
     this.markTarget.style.setProperty("--down", `${down}%`)
-    this.sliderTarget.value = index
-    this.sliderTarget.setAttribute("aria-valuetext", text)
+    this.moveSlider(index)
     this.readingTarget.textContent = text
     this.element.classList.add("is-read")
+  }
+
+  moveSlider(index) {
+    this.sliderTarget.value = index
+    this.sliderTarget.setAttribute("aria-valuetext", this.pointsValue[index][2])
   }
 }

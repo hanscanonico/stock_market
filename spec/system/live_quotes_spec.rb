@@ -170,7 +170,7 @@ RSpec.describe "Live quotes", :js do
     it "gives the time and the price under the pointer, through a refresh too", :aggregate_failures do
       move_to(points.second)
       expect_caption(reading(points.second))
-      expect(page).to have_css(".day-chart-mark")
+      expect(page).to have_css(".day-chart-mark").and have_no_css(".day-chart-key")
 
       publish(live_quote("AAPL", price: 107.0, points: points))
       come_back_to_the_page
@@ -186,12 +186,15 @@ RSpec.describe "Live quotes", :js do
       touch("pointerdown")
       touch("pointerleave")
       expect_caption(reading(points.second))
+      expect(find(".day-chart-box").style("touch-action")).to eq("touch-action" => "pan-y")
 
       touch("pointerdown", "h1")
       expect_caption("Previous close")
     end
 
     it "is read with the arrow keys, and aloud", :aggregate_failures do
+      move_to(points.second)
+      find("h1").hover
       find_button("5 days").send_keys(:tab)
       expect_caption("$102.50")
       page.driver.browser.action.send_keys(:arrow_left).perform
