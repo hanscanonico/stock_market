@@ -82,7 +82,7 @@ pinned.each do |package, version|
 
   # Keep the `# @version` comment (what `bin/importmap outdated`/`audit` read) in
   # step with the manifest.
-  pin_pattern = /^(pin "#{Regexp.escape(package)}").*? # @[\w.-]+$/
+  pin_pattern = /^(pin "#{Regexp.escape(package)}".*?) # @[\w.-]+$/
   unless importmap.match?(pin_pattern)
     abort "bin/vendor_js: no '# @version' pin comment found for #{package} in config/importmap.rb"
   end

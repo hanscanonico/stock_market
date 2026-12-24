@@ -1,6 +1,7 @@
 <% chart_url = local_assigns[:chart_url] %>
 <% pane_symbol = local_assigns[:pane_symbol] %>
 <% sortable = pane_symbol && user_signed_in? %>
+<%= chart_library_preload_tags %>
 <div class="chart-container"
      data-controller="stock-chart<%= " pane-sort" if sortable %>"
      <% if sortable %>
