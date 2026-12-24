@@ -29,12 +29,10 @@
       <% if @show.testable? %>
         <%= link_to t("assets.show.test_strategy"), new_arena_backtest_path(@show.strategy_test_params), class: "btn btn-outline btn-sm", rel: "nofollow" %>
       <% end %>
-      <% if user_signed_in? %>
-        <% if can?(:create_indicator_alert, :asset) %>
-          <%= link_to t("alerts.actions.add_alert"), new_indicator_alert_path(asset_id: @show.asset.id), class: "btn btn-outline btn-sm" %>
-        <% else %>
-          <%= paywall_link_to t("alerts.actions.upgrade_for_alerts"), class: "btn btn-outline btn-sm" %>
-        <% end %>
+      <% if !user_signed_in? || can?(:create_indicator_alert, :asset) %>
+        <%= link_to t("alerts.actions.add_alert"), new_price_alert_path(asset_id: @show.asset.id), class: "btn btn-outline btn-sm", rel: "nofollow", data: { turbo_prefetch: false } %>
+      <% else %>
+        <%= paywall_link_to t("alerts.actions.upgrade_for_alerts"), class: "btn btn-outline btn-sm" %>
       <% end %>
     </div>
   </div>

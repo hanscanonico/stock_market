@@ -1,0 +1,12 @@
+<%= t("price_alert_mailer.reached.intro", count: @alerts.size) %>
+
+<% @alerts.each do |alert| %>
+- <%= alert.asset.processed_name %> (<%= alert.asset.symbol %>)
+  <%= price_alert_outcome(alert) %>, <%= price_alert_moment(alert) %>
+  <%= t("price_alert_mailer.reached.asked", price: price_alert_price(alert)) %>
+  <%= instrument_url(alert.asset.symbol) %>
+
+<% end %>
+<%= t("price_alert_mailer.reached.once") %>
+
+<%= t("indicator_alert_mailer.triggered.manage_link") %><%= t("arena.colon") %><%= indicator_alerts_url %>

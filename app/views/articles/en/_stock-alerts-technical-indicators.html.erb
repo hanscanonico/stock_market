@@ -132,18 +132,20 @@
   <li><strong>Review the list every few months</strong> and remove alerts on assets you no longer follow.</li>
 </ol>
 
-<h2>How indicator alerts work on VantageLedger</h2>
+<h2>How alerts work on VantageLedger</h2>
 
-<p>On VantageLedger you create an alert from an asset's page with the "Add Alert" button, then choose the indicator, its period, the output to watch where the indicator has several (MACD line, signal or histogram, for example), the condition, and either a fixed threshold or another series, including "Price (close)".</p>
+<p>For a price, choose an asset and type the price to reach: above today's to hear about a rise, below it to hear about a fall. The price is checked every five minutes, and the alert goes off once.</p>
+
+<p>The "Add Alert" button on an asset's page opens the form for a price, which links to the one for an indicator. There you choose the indicator, its period, the output to watch where the indicator has several (MACD line, signal or histogram, for example), the condition, and either a fixed threshold or another series, including "Price (close)".</p>
 
 <ul>
   <li><strong>Email delivery.</strong> When the condition is met, you get an email.</li>
-  <li><strong>Checked on each daily close.</strong> Alerts are evaluated on end-of-day data, not during the trading session. A crossing means the latest close is on the other side of the reference from the previous close.</li>
-  <li><strong>One-off or repeating.</strong> An alert can fire once, or repeat after a cooldown you set in hours.</li>
-  <li><strong>Plans.</strong> The free plan includes 1 active alert; Pro has no limit. You can pause and resume alerts at any time.</li>
+  <li><strong>Checked on each daily close.</strong> Indicator alerts are evaluated on end-of-day data, not during the trading session. A crossing means the latest close is on the other side of the reference from the previous close.</li>
+  <li><strong>One-off or repeating.</strong> An indicator alert can fire once, or repeat after a cooldown you set in hours.</li>
+  <li><strong>Plans.</strong> The free plan includes 1 active alert, on a price or an indicator; Pro has no limit. You can pause and resume alerts at any time.</li>
 </ul>
 
-<p>Because checks run on daily closes, these alerts suit swing traders and long-term investors who want to know about a change in trend within a day, not traders who need to react within minutes.</p>
+<p>Because their checks run on daily closes, indicator alerts suit swing traders and long-term investors who want to know about a change in trend within a day, not traders who need to react within minutes.</p>
 
 <p class="article-cta"><%= link_to "Create a free account to set your first alert", new_user_registration_path, class: "btn btn-primary" %></p>
 
@@ -162,7 +164,7 @@
 <p>The standard levels are 30 for oversold and 70 for overbought, on a 14-day RSI. Use "crosses below 30" or "crosses above 70" so the alert fires when the reading enters the zone rather than every day it stays there.</p>
 
 <h3>Are indicator alerts real-time?</h3>
-<p>On VantageLedger, no. Alerts are checked on each daily close and arrive by email, which suits daily-chart signals like moving-average crosses.</p>
+<p>On VantageLedger, no. Indicator alerts are checked on each daily close and arrive by email, which suits daily-chart signals like moving-average crosses. Price alerts are checked every five minutes during the session, and some prices reach us 15 minutes late.</p>
 
 <h3>How many alerts should I set?</h3>
 <p>Few enough that you read every one. A handful of crossing alerts on assets you actually follow is more useful than dozens you ignore.</p>

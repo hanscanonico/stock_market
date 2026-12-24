@@ -4,19 +4,19 @@ fr:
   stock_alerts:
     seo:
       title: "Alertes bourse par e-mail : RSI, MACD, bandes de Bollinger"
-      description: "Recevez un e-mail quand le RSI d'une action franchit 30 ou 70, ou quand le MACD croise sa ligne de signal. %{count} indicateurs, vérifiés chaque jour après la clôture. Une alerte est gratuite."
+      description: "Recevez un e-mail quand une action atteint votre prix, ou quand son RSI franchit 30 ou 70. Prix vérifiés toutes les cinq minutes, %{count} indicateurs après chaque clôture. Une alerte est gratuite."
     llms_txt:
       title: "Alertes bourse par e-mail"
-      description: "Alertes par e-mail sur des indicateurs techniques comme le RSI, le MACD et les bandes de Bollinger, vérifiées après chaque clôture, avec les actions américaines qui remplissaient quatre conditions classiques à la dernière clôture."
+      description: "Alertes par e-mail sur un prix à atteindre, vérifié toutes les cinq minutes, et sur des indicateurs techniques comme le RSI, le MACD et les bandes de Bollinger, vérifiés après chaque clôture, avec les actions américaines qui remplissaient quatre conditions classiques à la dernière clôture."
     title: "Alertes bourse par e-mail"
-    intro: "Choisissez une action et une condition sur un indicateur technique, par exemple le RSI qui passe sous 30. Nous la vérifions chaque jour après la clôture et vous envoyons un e-mail quand elle est remplie. Plus besoin d'ouvrir le graphique."
-    create: "Créer une alerte"
+    intro: "Choisissez une action et un prix, par exemple 200\_$, ou une condition sur un indicateur technique, par exemple le RSI qui passe sous 30. Nous vous envoyons un e-mail quand elle est remplie. Plus besoin d'ouvrir le graphique."
+    create_price: "Créer une alerte de prix"
     sign_up: "Créer un compte gratuit"
     price:
       one: "Un compte gratuit a droit à %{count} alerte active. Avec Pro, il n'y a pas de limite."
       other: "Un compte gratuit a droit à %{count} alertes actives. Avec Pro, il n'y a pas de limite."
     pro: "Voir Pro"
-    examples_title: "Quatre alertes classiques"
+    examples_title: "Quatre alertes classiques sur indicateur"
     examples_intro: "Pour chacune, les actions américaines qui la remplissaient à la clôture du %{date}, et non à la précédente."
     fired:
       zero: "Aucune des actions que nous suivons ne la remplissait."
@@ -41,9 +41,10 @@ fr:
     email_title: "Ce que dit l'e-mail"
     how_title: "Comment fonctionnent les alertes"
     how:
-      daily: "Les alertes sont vérifiées sur les cours de clôture, dès que chaque clôture est connue. L'e-mail part le lendemain, avant l'ouverture de Wall Street. Un mouvement en cours de séance ne les déclenche pas."
-      once: "Une alerte peut s'arrêter après son premier e-mail ou se répéter. Dans ce cas, vous choisissez combien de temps elle reste silencieuse entre deux e-mails, de 24 heures à 30 jours."
+      price: "Une alerte de prix est vérifiée toutes les cinq minutes. L'e-mail donne l'heure du prix, car certains nous parviennent avec 15 minutes de retard. L'alerte se déclenche une fois, et un prix atteint seulement entre deux vérifications peut nous échapper."
+      daily: "Une alerte sur indicateur est vérifiée sur les cours de clôture, dès que chaque clôture est connue. L'e-mail part le lendemain, avant l'ouverture de Wall Street. Un mouvement en cours de séance ne la déclenche pas."
+      once: "Une alerte sur indicateur peut s'arrêter après son premier e-mail ou se répéter. Dans ce cas, vous choisissez combien de temps elle reste silencieuse entre deux e-mails, de 24 heures à 30 jours."
       assets: "Vous pouvez en créer une sur tous les instruments que nous suivons : actions, ETF, indices, cryptos, devises, matières premières et taux d'intérêt."
-      limits: "Une alerte surveille un indicateur, pas un prix fixe comme 200 $. Elle vous dit qu'une condition est remplie, pas ce que le cours fera ensuite."
+      limits: "Une alerte vous dit qu'une condition est remplie, pas ce que le cours fera ensuite. Elle n'achète et ne vend rien."
     how_guide: "Quelles alertes valent la peine, et comment éviter trop d'e-mails"
     indicators_title: "Les %{count} indicateurs que vous pouvez surveiller"

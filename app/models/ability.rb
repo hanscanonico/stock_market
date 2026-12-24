@@ -27,6 +27,7 @@ class Ability
     can :use_screener, :asset
     can :manage, WatchlistItem, user_id: user.id
     can :manage, IndicatorAlert, user_id: user.id
+    can :manage, PriceAlert, user_id: user.id
     can :manage, SavedScreener, user_id: user.id
 
     can :create, Arena::Backtest

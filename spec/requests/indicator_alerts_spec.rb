@@ -101,7 +101,7 @@ RSpec.describe "IndicatorAlerts" do
         prices = response.parsed_body.css(".alert-row .asset-table-price, .alert-row .asset-table-change")
         expect(prices.map { |price| price.text.squish }).to eq(["$131.58 Live", "▲ +2.00%"] * 2)
         expect(prices.pluck("id").uniq.size).to eq(4)
-        expect(response.body).to include("Alerts are checked on daily closes, not during the session.",
+        expect(response.body).to include("Checked on daily closes, not during the session.",
                                          'data-live-quotes-url-value="/live-prices?symbols=AAPL"')
         expect(lines).to all(eq("On Dec 21, 2026: SMA (20) at 119.5"))
       end

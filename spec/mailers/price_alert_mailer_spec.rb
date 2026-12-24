@@ -1,0 +1,51 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe PriceAlertMailer do
+  let(:locale) { "en" }
+  let(:user) { create(:user, :pro, email: "trader@example.com", locale: locale) }
+  let(:mail) { described_class.reached(user, alerts.map(&:id)) }
+  let(:bodies) { [Nokogiri::HTML(mail.html_part.decoded).text, mail.text_part.decoded].map(&:squish) }
+  let(:alerts) { [reached(symbol: "AAPL", name: "Apple Inc.")] }
+
+  def reached(symbol:, name:, **)
+    create(:price_alert, user: user, asset: create(:stock, symbol: symbol, name: name, currency: "USD"), price: 350,
+                         active: false, reached_price: 351.2, reached_on: Date.new(2026, 12, 23),
+                         reached_at: Time.utc(2026, 12, 23, 15, 35), reached_zone: "America/New_York", **)
+  end
+
+  it "gives the price, its time, what was asked, and a way to stop", :aggregate_failures do
+    expect(mail.to).to eq(["trader@example.com"])
+    expect(mail.subject).to eq("AAPL: Rose to $351.20")
+    expect(bodies).to all(include("A price you were waiting for has been reached:", "Apple Inc. (AAPL)", "Rose to $351.20",
+                                  "Dec 23, 2026, 10:35 AM in New York", "You were waiting for $350.00.",
+                                  "A price alert goes off once."))
+    expect(mail["List-Unsubscribe"].value).to include("/unsubscribe")
+    expect(mail.html_part.decoded).to include('/instruments/AAPL"')
+  end
+
+  it "leaves out an alert deleted since, and isn't sent without any", :aggregate_failures do
+    gone = reached(symbol: "MSFT", name: "Microsoft").tap(&:destroy!)
+    expect(described_class.reached(user, [gone.id, alerts.first.id]).subject).to eq("AAPL: Rose to $351.20")
+    expect { described_class.reached(user, [gone.id]).deliver_now }.not_to(change { ActionMailer::Base.deliveries.size })
+  end
+
+  context "with a daily close" do
+    let(:alerts) { [reached(symbol: "AAPL", name: "Apple Inc.", direction: "fall", reached_at: nil, reached_zone: nil)] }
+
+    it "says so" do
+      expect(bodies).to all(include("Fell to $351.20, at the close of Dec 23, 2026"))
+    end
+  end
+
+  context "with several, in French" do
+    let(:locale) { "fr" }
+    let(:alerts) { %w[A B C D].map { |symbol| reached(symbol: symbol, name: "#{symbol} Inc.") } }
+
+    it "counts them and names three", :aggregate_failures do
+      expect(mail.subject).to eq("4 prix atteints\u00a0: A, B, C…")
+      expect(bodies).to all(include("4 prix que vous attendiez ont été atteints", "D Inc. (D)", "23 décembre 2026"))
+    end
+  end
+end

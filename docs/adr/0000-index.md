@@ -35,3 +35,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0027](0027-one-click-unsubscribe.md) | Recurring emails stop without signing in | Accepted |
 | [0028](0028-random-dates.md) | A test on one asset is compared with its own trades on random dates | Accepted |
 | [0029](0029-arena-current-values.md) | The Arena shows current values, and trades and scores on daily closes | Accepted |
+| [0030](0030-price-alerts.md) | Price alerts are checked every five minutes and go off once | Accepted |

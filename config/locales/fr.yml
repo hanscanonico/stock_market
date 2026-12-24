@@ -23,7 +23,7 @@ fr:
       etf: "%{name} (%{symbol}) — cours de clôture, performance historique et données pour cet ETF."
     simulation_intro: "Simulez une stratégie d'investissement programmé (DCA) sur n'importe quel actif. Saisissez votre montant mensuel et la période souhaitée pour visualiser la croissance potentielle sur la base de données historiques réelles."
     alerts:
-      description: "Configurez des alertes automatiques sur des indicateurs techniques comme le RSI, le MACD et les moyennes mobiles."
+      description: "Recevez un e-mail quand un actif atteint votre prix, ou quand un indicateur comme le RSI, le MACD ou une moyenne mobile remplit votre condition."
     screener:
       title: "Screener d'actifs"
       description: "Scannez tous les actifs selon des conditions d'indicateurs."
@@ -169,8 +169,8 @@ fr:
           simulations: "Simulations d'investissement illimitées"
           watchlist: "Liste de suivi personnelle"
           alerts:
-            one: "%{count} alerte d'indicateur active"
-            other: "%{count} alertes d'indicateur actives"
+            one: "%{count} alerte active, sur un prix ou un indicateur"
+            other: "%{count} alertes actives, sur un prix ou un indicateur"
           screener:
             one: "%{count} scan gratuit du Screener par jour"
             other: "%{count} scans gratuits du Screener par jour"
@@ -191,7 +191,7 @@ fr:
         name: "Pro"
         tagline: "Tout le plan Gratuit, plus :"
         features:
-          alerts: "Alertes d'indicateurs illimitées"
+          alerts: "Alertes de prix et sur indicateur illimitées"
           screener: "Scans du Screener illimités"
           saved_screeners: "%{count} screeners enregistrés, avec un e-mail quotidien des nouveaux résultats"
           arena: "%{count} agents Alpha Arena, privés ou au classement public"
@@ -866,7 +866,7 @@ fr:
     arena_backtest_limit: "Vous avez utilisé vos backtests gratuits des dernières 24 heures. Pro vous en donne %{count} par jour."
     arena_trade_emails: "L'e-mail envoyé à chaque transaction d'un agent est une fonctionnalité Pro."
     arena_settings_check: "La vérification des nombres de vos règles est une fonctionnalité Pro."
-    alerts_signup: "Créez un compte gratuit pour configurer des alertes sur indicateurs."
+    alerts_signup: "Créez un compte gratuit pour configurer des alertes."
     alert_waiting: "Créez un compte gratuit pour enregistrer cette alerte. Elle vous attendra."
     screener_signup: "Créez un compte gratuit pour utiliser le Screener d'actifs."
     screener_limit: "Vous avez utilisé vos %{limit} scans gratuits pour aujourd'hui."
@@ -1425,7 +1425,6 @@ fr:
     index:
       title: "Mes alertes"
       description: "Gérez vos alertes d'indicateurs."
-      new_alert: "Nouvelle alerte"
       empty: "Aucune alerte. Parcourez un actif pour créer votre première alerte."
     new:
       title: "Nouvelle alerte"

@@ -12,7 +12,7 @@ module RecurringEmails
 
     def call
       case @kind
-      when "indicator_alerts" then switch(@user.indicator_alerts, active: false)
+      when "indicator_alerts" then [@user.indicator_alerts, @user.price_alerts].each { switch(it, active: false) }
       when "saved_screeners" then switch(@user.saved_screeners, notify: false)
       when "arena_follows" then @user.arena_follows.destroy_all
       when "arena_trades" then switch(@user.arena_agents, email_trades: false)

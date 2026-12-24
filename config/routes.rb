@@ -182,6 +182,10 @@ Rails.application.routes.draw do
     end
   end
 
+  resources :price_alerts, only: %i[new create destroy] do
+    patch :toggle, on: :member
+  end
+
   resource :watchlist, only: [:show]
 
   # Global per-user order of the reorderable blocks on the asset show view.

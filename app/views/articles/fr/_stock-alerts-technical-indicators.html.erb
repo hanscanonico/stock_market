@@ -134,16 +134,18 @@
 
 <h2>Comment fonctionnent les alertes sur VantageLedger</h2>
 
-<p>Sur VantageLedger, une alerte se crée depuis la page d'un actif avec le bouton « Ajouter une alerte ». Vous choisissez l'indicateur, sa période, la sortie à surveiller quand l'indicateur en a plusieurs (ligne MACD, signal ou histogramme par exemple), la condition, puis un seuil fixe ou une autre série, y compris « Prix (clôture) ».</p>
+<p>Pour un prix, choisissez un actif et indiquez le prix à atteindre : au-dessus de celui du jour pour être prévenu d'une hausse, en dessous pour une baisse. Le prix est vérifié toutes les cinq minutes, et l'alerte se déclenche une fois.</p>
+
+<p>Le bouton « Ajouter une alerte », sur la page d'un actif, ouvre le formulaire pour un prix, qui mène à celui pour un indicateur. Vous y choisissez l'indicateur, sa période, la sortie à surveiller quand l'indicateur en a plusieurs (ligne MACD, signal ou histogramme par exemple), la condition, puis un seuil fixe ou une autre série, y compris « Prix (clôture) ».</p>
 
 <ul>
   <li><strong>Par e-mail.</strong> Quand la condition est remplie, vous recevez un e-mail.</li>
-  <li><strong>Une vérification à chaque clôture quotidienne.</strong> Les alertes sont évaluées sur les données de fin de journée, pas pendant la séance. Un croisement signifie que la dernière clôture est de l'autre côté de la référence par rapport à la clôture précédente.</li>
-  <li><strong>Ponctuelle ou répétée.</strong> Une alerte peut se déclencher une seule fois, ou se répéter après un délai que vous fixez en heures.</li>
-  <li><strong>Offres.</strong> L'offre gratuite comprend 1 alerte active ; l'offre Pro n'a pas de limite. Vous pouvez mettre une alerte en pause et la réactiver à tout moment.</li>
+  <li><strong>Une vérification à chaque clôture quotidienne.</strong> Les alertes sur indicateur sont évaluées sur les données de fin de journée, pas pendant la séance. Un croisement signifie que la dernière clôture est de l'autre côté de la référence par rapport à la clôture précédente.</li>
+  <li><strong>Ponctuelle ou répétée.</strong> Une alerte sur indicateur peut se déclencher une seule fois, ou se répéter après un délai que vous fixez en heures.</li>
+  <li><strong>Offres.</strong> L'offre gratuite comprend 1 alerte active, sur un prix ou un indicateur ; l'offre Pro n'a pas de limite. Vous pouvez mettre une alerte en pause et la réactiver à tout moment.</li>
 </ul>
 
-<p>Comme les vérifications se font sur les clôtures quotidiennes, ces alertes conviennent aux investisseurs de moyen et long terme qui veulent apprendre un changement de tendance dans la journée, pas aux traders qui doivent réagir en quelques minutes.</p>
+<p>Comme leurs vérifications se font sur les clôtures quotidiennes, les alertes sur indicateur conviennent aux investisseurs de moyen et long terme qui veulent apprendre un changement de tendance dans la journée, pas aux traders qui doivent réagir en quelques minutes.</p>
 
 <p class="article-cta"><%= link_to "Créer un compte gratuit pour votre première alerte", new_user_registration_path, class: "btn btn-primary" %></p>
 
@@ -162,7 +164,7 @@
 <p>Les seuils classiques sont 30 pour la survente et 70 pour le surachat, sur un RSI à 14 jours. Choisissez « passe en dessous de 30 » ou « passe au-dessus de 70 » pour être prévenu à l'entrée dans la zone plutôt que chaque jour où le RSI y reste.</p>
 
 <h3>Les alertes sur indicateurs sont-elles en temps réel ?</h3>
-<p>Sur VantageLedger, non. Elles sont vérifiées à chaque clôture quotidienne et arrivent par e-mail, ce qui convient aux signaux de graphiques quotidiens comme les croisements de moyennes mobiles.</p>
+<p>Sur VantageLedger, non. Elles sont vérifiées à chaque clôture quotidienne et arrivent par e-mail, ce qui convient aux signaux de graphiques quotidiens comme les croisements de moyennes mobiles. Les alertes de prix sont vérifiées toutes les cinq minutes pendant la séance, et certains prix nous parviennent avec 15 minutes de retard.</p>
 
 <h3>Combien d'alertes faut-il créer ?</h3>
 <p>Assez peu pour toutes les lire. Quelques alertes de croisement sur des titres que vous suivez vraiment valent mieux que des dizaines que vous ignorez.</p>

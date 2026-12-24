@@ -1,6 +1,8 @@
 fr:
   alert_values:
-    checked: "Les alertes sont vérifiées sur les clôtures quotidiennes, pas pendant la séance."
+    heading: "Alertes sur indicateur"
+    new: "Nouvelle alerte sur indicateur"
+    checked: "Vérifiées sur les clôtures quotidiennes, pas pendant la séance."
     line: "Au %{date}\_: %{sides}"
     side: "%{name} à %{value}"
     missing: "%{name} n'a pas encore de valeur"

@@ -1,0 +1,49 @@
+fr:
+  price_alerts:
+    heading: "Prix à atteindre"
+    how: "Nous regardons le prix toutes les cinq minutes et vous écrivons dès qu'il est atteint. Un prix atteint seulement entre deux passages peut nous échapper."
+    reached: "Atteint"
+    new:
+      title: "Nouvelle alerte de prix"
+      lead: "Indiquez un prix au-dessus de celui du jour pour être prévenu d'une hausse, ou en dessous pour une baisse. L'alerte se déclenche une fois."
+      indicator: "Créer plutôt une alerte sur un indicateur, comme le RSI qui passe sous 30"
+    form:
+      price: "Prix à atteindre"
+      hint: "Dans la devise de l'actif, avec un point pour les décimales."
+    condition:
+      rise: "monte à %{price}"
+      fall: "descend à %{price}"
+    outcome:
+      rise: "En hausse à %{price}"
+      fall: "En baisse à %{price}"
+    at_the_close: "à la clôture du %{date}"
+    flash:
+      rise: "Alerte activée. Nous vous écrirons quand %{name} montera à %{price}."
+      fall: "Alerte activée. Nous vous écrirons quand %{name} descendra à %{price}."
+      paused: "Alerte en pause."
+  price_alert_mailer:
+    reached:
+      subject:
+        one: "%{symbols}\_: %{outcome}"
+        other: "%{count} prix atteints\_: %{symbols}"
+      intro:
+        one: "Un prix que vous attendiez a été atteint\_:"
+        other: "%{count} prix que vous attendiez ont été atteints\_:"
+      asked: "Vous attendiez %{price}."
+      once: "Une alerte de prix se déclenche une fois. Créez-en une nouvelle pour continuer à attendre."
+  activerecord:
+    attributes:
+      price_alert:
+        asset: "Actif"
+        price: "Prix"
+    errors:
+      models:
+        price_alert:
+          attributes:
+            price:
+              not_a_number: "doit être un nombre, écrit avec un point pour les décimales (par exemple 1.5)"
+              greater_than: "doit être supérieur à zéro"
+              invalid: "est trop grand"
+            base:
+              already_there: "Choisissez un prix au-dessus ou en dessous du prix actuel. Un actif qui n'a pas encore de prix ne peut pas avoir d'alerte."
+              alert_quota_exceeded: "le plan gratuit autorise seulement %{limit} alerte(s) active(s). Passez à Pro pour des alertes illimitées."

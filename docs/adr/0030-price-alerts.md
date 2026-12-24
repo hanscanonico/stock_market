@@ -1,0 +1,36 @@
+# 0030 — Price alerts are checked every five minutes and go off once
+
+- Status: Accepted
+- Date: 2026-12-24
+
+## Context
+
+An alert could only watch an indicator, on daily closes. "Tell me when Apple passes $350" had no answer, although
+ADR 0026 brought current prices. That record fetches a price only for a page somebody looks at, and nobody looks
+while an alert waits.
+
+## Decision
+
+- **A job asks for prices nobody is looking at**, the one exception to ADR 0026. `CheckPriceAlertsJob` runs every
+  five minutes on the `quotes` lane and asks only for the assets with an active price alert, once each, 20 a request.
+  It obeys the same limits and pauses as the pages, and takes at most 5 of the lists' 20 requests a minute: past 100
+  assets, those longest without a price go first.
+- **A price above the current one waits for a rise, one below it for a fall.** The user types one number,
+  beside the current price of the asset they chose.
+- **It goes off once.** The row is claimed under a lock, so two overlapping checks can't both take it. The email is
+  queued next, and the row marked after that (`notified_at`): a run that dies in between is made up for by the next
+  one, at worst with a second email. Going on waiting means setting a new alert.
+- **The email gives the price's own time.** The source sends some prices 10 to 15 minutes late, such as the VIX and
+  US rates. A price made before the alert was set doesn't count.
+- **The daily close stands in** while the source gives no current price, if it is newer than the price the alert was
+  set beside. The close of the same session counts only for an alert set during it.
+- **A split moves the price to the new scale**, once for each split after the day the price was typed. On the day of
+  the split, before our closes know of it, nothing goes off.
+- **Both kinds of alert share one limit** on the free plan, one unsubscribe link and one page.
+
+## Consequences
+
+- A price touched only between two checks is missed. The pages and the form say so.
+- Indicator alerts stay on daily closes: their values are defined on them (ADR 0006).
+- With the `live_quotes` switch off, price alerts follow daily closes, whatever the texts say.
+- A split that the source leaves out of its bars sets the alert off wrongly.

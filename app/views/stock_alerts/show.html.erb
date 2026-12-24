@@ -27,7 +27,7 @@
   <section class="mt-6">
     <h2 class="text-xl font-semibold"><%= t("stock_alerts.how_title") %></h2>
     <ul class="mt-3">
-      <% %w[daily once assets limits].each do |fact| %>
+      <% %w[price daily once assets limits].each do |fact| %>
         <li class="mt-2"><%= t("stock_alerts.how.#{fact}") %></li>
       <% end %>
     </ul>

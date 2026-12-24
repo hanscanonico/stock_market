@@ -15,18 +15,7 @@
     </div>
   <% end %>
 
-  <div class="mb-4"
-       data-controller="asset-category-filter"
-       data-asset-category-filter-options-url-value="<%= asset_options_indicator_alerts_path %>">
-    <%= f.label :asset_id, t("alerts.form.asset"), class: "form-label" %>
-    <%= render "shared/category_filter_pills" %>
-    <%= turbo_frame_tag "indicator_alert_asset_select",
-                        src: asset_options_indicator_alerts_path(selected: indicator_alert.asset_id),
-                        data: { asset_category_filter_target: "selectFrame" } do %>
-      <div class="spinner"></div>
-      <%= f.hidden_field :asset_id, id: nil, data: { asset_category_filter_target: "mainSelect" } %>
-    <% end %>
-  </div>
+  <%= render "asset_field", f: f, asset_id: indicator_alert.asset_id %>
 
   <%= render "shared/indicator_criteria_fields",
              f: f,

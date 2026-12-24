@@ -1,0 +1,17 @@
+<p><%= t("price_alert_mailer.reached.intro", count: @alerts.size) %></p>
+
+<ul style="padding-left: 20px;">
+  <% @alerts.each do |alert| %>
+    <li style="margin-bottom: 16px;">
+      <strong><%= link_to "#{alert.asset.processed_name} (#{alert.asset.symbol})", instrument_url(alert.asset.symbol) %></strong><br>
+      <%= price_alert_outcome(alert) %>, <%= price_alert_moment(alert) %><br>
+      <span style="color: #5A5752; font-size: 14px;"><%= t("price_alert_mailer.reached.asked", price: price_alert_price(alert)) %></span>
+    </li>
+  <% end %>
+</ul>
+
+<p><%= t("price_alert_mailer.reached.once") %></p>
+
+<p style="margin-top: 24px;">
+  <%= link_to t("indicator_alert_mailer.triggered.manage_link"), indicator_alerts_url %>
+</p>
