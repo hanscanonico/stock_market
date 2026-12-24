@@ -1409,8 +1409,8 @@ fr:
       confirm_delete: "Supprimer ce screener enregistré ?"
     flash:
       created: "Screener enregistré. Il sera relancé chaque nuit."
-      renamed: "Screener renommé."
-      deleted: "Screener supprimé."
+      renamed: "Screener enregistré renommé."
+      deleted: "Screener enregistré supprimé."
 
   alerts:
     index:

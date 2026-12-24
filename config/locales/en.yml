@@ -114,7 +114,7 @@ en:
     portal_failed: "We couldn't open the billing portal. Please try again in a moment."
     new:
       title: "Choose your plan"
-      subtitle: "Start free. Go Pro when you want more agents, alerts and emails."
+      subtitle: "Start free. Go Pro when you want more agents, alerts and backtests."
       current_plan: "Current plan"
       subscribe: "Subscribe to Pro →"
       create_account: "Create a free account"
