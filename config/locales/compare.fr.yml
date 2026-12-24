@@ -39,9 +39,6 @@ fr:
       label: "Variations de %{start} à %{finish}, en pour cent"
       read: "Heure et variations sur le graphique"
       missing: "Les courbes du jour commencent après quelques minutes de cotation."
-    chart:
-      title: "%{first} vs %{second}"
-      axis: "Progression (%)"
     windows:
       1W: "1 semaine"
       1M: "1 mois"

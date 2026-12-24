@@ -72,31 +72,27 @@ RSpec.describe Investments::SimulationPage do
 
     before { [french, american].each { |asset| create(:stock_value, asset: asset, date: Date.new(2026, 1, 2)) } }
 
-    def options_for(asset, compared_with = nil)
-      build_page(asset_symbol: asset.symbol, comparison_asset_symbol: compared_with&.symbol, amount: "100", start_date: "2026-01-01").chart_options
-    end
-
-    def axis_of(...) = options_for(...).dig(:scales, :y, :title, :text)
-
-    def title_of(...) = options_for(...).dig(:plugins, :title, :text)
-
-    it "is the currency of the asset, or both", :aggregate_failures do
-      expect(axis_of(american)).to eq("Amount ($)")
-      expect(axis_of(french)).to eq("Amount (€)")
-      expect(axis_of(french, american)).to eq("Amount (€ / $)")
-      expect(axis_of(american, create(:stock, symbol: "NEW", currency: "EUR"))).to eq("Amount ($)")
+    def page_for(asset, compared_with = nil)
+      build_page(asset_symbol: asset.symbol, comparison_asset_symbol: compared_with&.symbol, amount: "100", start_date: "2026-01-01")
     end
 
     it "comes with every figure, unless there are two", :aggregate_failures do
-      formats = [options_for(french), options_for(french, american)].map { |options| options.dig(:scales, :y, :ticks, :format) }
+      formats = [page_for(french), page_for(french, american)].map { |page| page.chart_options.dig(:scales, :y, :ticks, :format) }
 
       expect(formats).to match([include(style: "currency", currency: "EUR"), {}])
     end
 
-    it "stands under a title in the language of the page, naming the assets drawn", :aggregate_failures do
-      expect(title_of(french, american)).to eq("Investment Growth Over Time - Louis Vuitton vs Apple")
-      expect(title_of(american, create(:stock, symbol: "NEW"))).to eq("Investment Growth Over Time")
-      expect(I18n.with_locale(:fr) { title_of(french, american) }).to eq("Évolution de l'investissement - Louis Vuitton vs Apple")
+    it "is told for each asset if there are two", :aggregate_failures do
+      expect(page_for(french, american).chart_units).to eq("Louis Vuitton in €, Apple in $")
+      expect(I18n.with_locale(:fr) { page_for(french, american).chart_units }).to eq("Louis Vuitton en €, Apple en $")
+      expect(page_for(american).chart_units).to be_nil
+      expect(page_for(american, create(:stock, symbol: "NEW", currency: "EUR")).chart_units).to be_nil
+    end
+
+    it "goes with a chart that names the assets drawn, in the language of the page", :aggregate_failures do
+      expect(page_for(french, american).chart_label).to eq("Investment Growth Over Time - Louis Vuitton vs Apple")
+      expect(page_for(american, create(:stock, symbol: "NEW")).chart_label).to eq("Investment Growth Over Time")
+      expect(I18n.with_locale(:fr) { page_for(french, american).chart_label }).to eq("Évolution de l'investissement - Louis Vuitton vs Apple")
     end
   end
 
@@ -208,7 +204,7 @@ RSpec.describe Investments::SimulationPage do
       expect(page.result).to be_present
       expect(page.simulation_error).to be_nil
       expect(page.chart_data[:labels]).to be_an(Array)
-      expect(page.chart_options[:plugins][:title][:text]).to include("Investment Growth")
+      expect(page.chart_options).to be_present
     end
 
     it "runs the simulation only once across repeated reads (memoized)" do

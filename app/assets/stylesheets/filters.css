@@ -16,6 +16,8 @@
 
 .date-inputs > .form-group { flex: 0 1 180px; }
 
+.date-inputs .form-select { min-width: max-content; }
+
 .quick-filters {
   padding-top: var(--space-4);
   border-top: var(--border-width-1) solid var(--paper-sunken);

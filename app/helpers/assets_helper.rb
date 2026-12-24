@@ -21,6 +21,12 @@ module AssetsHelper
     instrument_path(asset.symbol, params: kept.merge("range" => range))
   end
 
+  def chart_source(show)
+    return { chart_data: show.chart_data } if show.chart_in_page?
+
+    { chart_url: chart_instrument_path(show.asset.symbol, **show.chart_params) }
+  end
+
   def indicator_search_words(configs)
     configs.map { |config| "#{t("#{config.i18n_namespace}.title")} #{config.abbr}" }.join(" ").downcase
   end

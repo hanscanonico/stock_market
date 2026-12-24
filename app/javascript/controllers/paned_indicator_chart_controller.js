@@ -1,5 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
-import { indicatorLabel, loadChartJs } from "chart_js_loader"
+import { indicatorLabel, paneAxisLabel } from "chart_figures"
+import { loadChartJs } from "chart_js_loader"
 
 // Settings come from the indicator's `pane` entry in config/indicators.yml; fed by indicator_controller.js events.
 export default class extends Controller {
@@ -114,10 +115,6 @@ export default class extends Controller {
       type,
       data: { labels, datasets },
       options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        animation: false,
-        interaction: { mode: "index", intersect: false },
         layout: { padding: { right: rightPad } },
         plugins: {
           legend: { display: false },
@@ -125,14 +122,10 @@ export default class extends Controller {
             // A bar is hovered even where it has no value, as in the warmup, and Chart.js would write 0.
             filter: (item) => !item.dataset.label?.startsWith("_ref") && item.parsed.y !== null,
             callbacks: { label: indicatorLabel }
-          },
-          zoom: {
-            pan: { enabled: false },
-            zoom: { wheel: { enabled: false }, pinch: { enabled: false } }
           }
         },
         scales: {
-          x: type === "bar" ? { display: false, offset: false } : { display: false },
+          x: { display: false, offset: false },
           y: {
             afterFit: (scale) => {
               const stockChart = this.#stockChart()
@@ -144,38 +137,20 @@ export default class extends Controller {
             ...(placesMarks && {
               afterBuildTicks: (scale) => { scale.ticks = yTickValues.map((value) => ({ value })) }
             }),
-            ticks: this.#tickOptions(),
-            grid: { color: this.#gridColor() }
+            ticks: this.#tickOptions()
           }
         }
       }
     })
   }
 
-  // Chart.js requires literal color values; CSS custom properties are not supported here
   #tickOptions() {
-    const base = { color: "rgba(0,0,0,0.5)", font: { size: 10 } }
-    const { yTickValues, zeroLine } = this.settingsValue
-    if (yTickValues) {
-      return { ...base, callback: (val) => yTickValues.includes(val) ? val : null }
-    }
-    if (zeroLine) return base
-    return { ...base, maxTicksLimit: 4 }
-  }
+    const { yTickValues } = this.settingsValue
+    const font = { size: 10 }
+    if (yTickValues) return { font, callback: (val) => yTickValues.includes(val) ? val : null }
 
-  #gridColor() {
-    const { band, zeroLine } = this.settingsValue
-    if (band) {
-      return (context) => {
-        const val = context.tick?.value
-        if (val === band.upper || val === band.lower) return "rgba(150,150,150,0.4)"
-        return "rgba(0,0,0,0.05)"
-      }
-    }
-    if (zeroLine) {
-      return (context) => context.tick?.value === 0 ? "rgba(100,100,100,0.4)" : "rgba(0,0,0,0.05)"
-    }
-    return "rgba(0,0,0,0.05)"
+    // With 6 at most, some ranges would get a single mark.
+    return { font, callback: paneAxisLabel, maxTicksLimit: 7 }
   }
 
   #referenceDatasets(length) {
@@ -195,10 +170,7 @@ export default class extends Controller {
       data: Array(length).fill(value),
       borderColor: color,
       borderWidth: 1,
-      borderDash: [4, 4],
-      pointRadius: 0,
-      tension: 0,
-      fill: false
+      borderDash: [4, 4]
     }))
   }
 

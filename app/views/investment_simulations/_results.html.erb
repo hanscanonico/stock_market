@@ -59,6 +59,9 @@
 <% if @sim.chart_data && @sim.chart_data[:labels].any? %>
   <div class="simulation-chart-card">
     <h2><%= t("investment_simulations.results.chart_heading") %></h2>
-    <%= render "shared/chart", chart_data: @sim.chart_data, chart_options: @sim.chart_options %>
+    <% if @sim.chart_units %>
+      <p class="text-sm text-muted"><%= @sim.chart_units %></p>
+    <% end %>
+    <%= render "shared/chart", chart_data: @sim.chart_data, chart_options: @sim.chart_options, chart_label: @sim.chart_label %>
   </div>
 <% end %>

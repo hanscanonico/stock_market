@@ -62,6 +62,11 @@ RSpec.describe "Indicator pane reorder", :js do
     JS
   end
 
+  def slide_price_chart(pixels)
+    canvas = find(".chart-body canvas").native
+    page.driver.browser.action.move_to(canvas).click_and_hold.move_by(pixels / 2, 0).move_by(pixels / 2, 0).release.perform
+  end
+
   def saved_positions = user.chart_preferences.sole.reload.enabled_indicators.to_h { |e| [e["kind"], e["position"]] }
 
   def visit_with_panes(*kinds)
@@ -122,6 +127,20 @@ RSpec.describe "Indicator pane reorder", :js do
 
     drag_block(from: "chart", to: "stats")
     eventually(all(eq(full_range))) { x_ranges }
+  end
+
+  it "keeps the panes in line with the price chart after it is slid sideways", :aggregate_failures do
+    save_indicators("macd", "rsi")
+    visit_with_panes("macd", "rsi")
+    zoom_price_chart(100, 180)
+    eventually(all(eq([100, 180]))) { x_ranges }
+
+    slide_price_chart(200)
+
+    first_day, last_day = x_ranges.first
+    expect(first_day).to be < 100
+    expect(last_day - first_day).to eq(80)
+    eventually(all(eq([first_day, last_day]))) { x_ranges }
   end
 
   it "keeps the overlays' controls in their order after a pane drag", :aggregate_failures do

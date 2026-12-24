@@ -66,10 +66,9 @@ RSpec.describe "Back after a part of the page changed the address", :js do
     end
 
     go_back
-    expect(page).to have_css("[data-stock-chart-url-value*='start_date=2024-03-10']")
+    expect(page).to have_css("[data-stock-chart-data-value*='[\"2024-03-10\"']")
     go_back
-    expect(page).to have_css("[data-stock-chart-url-value]")
-    expect(page).to have_no_css("[data-stock-chart-url-value*='start_date=2024']")
+    expect(page).to have_css("[data-stock-chart-data-value*='[\"2024-03-01\"']")
   end
 
   it "shows each period of the Arena at its own address", :aggregate_failures do

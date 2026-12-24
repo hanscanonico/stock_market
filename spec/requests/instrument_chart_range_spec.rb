@@ -13,7 +13,7 @@ RSpec.describe "Period of an instrument's chart" do
 
   def open_page(**params) = get("/instruments/AAPL", params: params)
   def page = response.parsed_body
-  def chart_days = Rack::Utils.parse_query(URI(page.at_css("[data-stock-chart-url-value]")["data-stock-chart-url-value"]).query)
+  def first_day = JSON.parse(page.at_css("[data-stock-chart-data-value]")["data-stock-chart-data-value"])["labels"].first
   def current = page.css(".returns-strip [aria-current] .returns-label").map(&:text)
   def range_link(label) = page.css("a.returns-cell").find { |cell| cell.at_css(".returns-label").text == label }
   def statistics = page.css(".stats-grid .stat-body").last.text.squish
@@ -31,7 +31,7 @@ RSpec.describe "Period of an instrument's chart" do
 
       expect(current).to eq(["1Y"])
       expect(range_link("1Y").text.squish).to eq("1Y +25.00%")
-      expect(chart_days).to eq("start_date" => "2025-12-23")
+      expect(first_day).to eq("2025-12-23")
       expect(statistics).to include("First Price: $80.00", "% Change: 25.00%")
     end
 
@@ -39,7 +39,7 @@ RSpec.describe "Period of an instrument's chart" do
       open_page(range: "10y")
 
       expect(current).to eq(["10Y"])
-      expect(chart_days).to eq("start_date" => "2016-12-22")
+      expect(first_day).to eq("2016-12-22")
       expect(statistics).to include("% Change: 400.00%")
       expect(range_link("10Y").at_css(".returns-value").text).to eq("+400.0%")
       expect(page.css(".indicator-picker-row input[name=start_date]").pluck("value").uniq).to eq(["2016-12-22"])
@@ -50,7 +50,7 @@ RSpec.describe "Period of an instrument's chart" do
 
       expect(current).to eq(["All"])
       expect(range_link("All").text.squish).to eq("All since 2014")
-      expect(chart_days).to be_empty
+      expect(first_day).to eq("2014-12-22")
       expect(statistics).to include("First Price: $10.00")
     end
 
@@ -66,7 +66,7 @@ RSpec.describe "Period of an instrument's chart" do
       open_page(range: "5y", start_date: "2025-12-31")
 
       expect(current).to be_empty
-      expect(chart_days).to eq("start_date" => "2025-12-31")
+      expect(first_day).to eq("2025-12-31")
       expect(settings["open"]).to be_present
       expect([chosen("start_date"), chosen("range")]).to eq(["2025-12-31", nil])
     end
@@ -98,7 +98,7 @@ RSpec.describe "Period of an instrument's chart" do
       open_page
 
       expect(current).to eq(["All"])
-      expect(chart_days).to be_empty
+      expect(first_day).to eq("2026-10-01")
       expect(page.css("a.returns-cell .returns-label").map(&:text)).to eq(%w[1W 1M All])
       expect(page.css("span.returns-cell").map { |cell| cell.text.squish }).to include("1Y —")
     end
@@ -122,7 +122,7 @@ RSpec.describe "Period of an instrument's chart" do
       open_page(range: "ytd")
 
       expect(current).to eq(["2026"])
-      expect(chart_days).to eq("start_date" => "2025-12-31")
+      expect(first_day).to eq("2025-12-31")
     end
   end
 

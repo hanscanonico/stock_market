@@ -68,7 +68,6 @@ fr:
       short: "%d/%m/%Y"
       long: "%-d %B %Y"
       session: "%-d %B %Y"
-      chart: "%-d %b %Y"
       default: "%d/%m/%Y"
     day_names: [dimanche, lundi, mardi, mercredi, jeudi, vendredi, samedi]
     month_names: [~, janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
@@ -265,7 +264,6 @@ fr:
       related:
         title: "Instruments associés"
       symbol_label: "Symbole :"
-      price_chart: "Graphique des prix"
       reorder_block: "Glisser pour réordonner"
       sma:
         title: "Moyennes Mobiles (SMA)"
@@ -571,7 +569,7 @@ fr:
       no_data: "Aucune donnée de prix disponible pour cet actif sur la période sélectionnée."
     chart:
       title: "Évolution de l'investissement"
-      amount_axis: "Montant (%{unit})"
+      unit: "%{name} en %{unit}"
       cumulative_invested: "Montant investi cumulé"
       portfolio_value: "Valeur du portefeuille"
       comparison_portfolio_value: "Valeur du portefeuille %{name}"
@@ -838,8 +836,7 @@ fr:
     chart:
       line: "Ligne"
       bar: "Barres"
-      reset_zoom: "Réinitialiser le zoom"
-      price_chart: "Graphique des prix"
+      reset_zoom: "Annuler le zoom"
       loading: "Chargement du graphique…"
       load_failed: "Le graphique n'a pas pu être chargé. Rechargez la page pour réessayer."
     amount:

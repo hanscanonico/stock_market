@@ -52,13 +52,6 @@ RSpec.describe AssetsController do
         expect(chart_data[:datasets].first[:data]).to eq([150.0, 151.0, 152.0])
       end
 
-      it "sets chart title without comparison" do
-        get :show, params: { symbol: stock.symbol }
-
-        title = assigns(:show).chart_options[:plugins][:title][:text]
-        expect(title).to eq("AAPL Price Chart")
-      end
-
       it "assigns the returns strip" do
         get :show, params: { symbol: stock.symbol }
 
@@ -106,12 +99,6 @@ RSpec.describe AssetsController do
       it "defaults display_currency to nil" do
         get :show, params: { symbol: stock.symbol, compare_with: comparison_asset.symbol }
         expect(assigns(:show).display_currency).to be_nil
-      end
-
-      it "sets chart title with comparison" do
-        get :show, params: { symbol: stock.symbol, compare_with: comparison_asset.symbol }
-        title = assigns(:show).chart_options[:plugins][:title][:text]
-        expect(title).to eq("AAPL Price Chart vs MSFT")
       end
 
       it "handles missing comparison data gracefully" do

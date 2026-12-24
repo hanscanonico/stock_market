@@ -98,11 +98,19 @@ RSpec.describe "Instrument chart data" do
   end
 
   describe "GET /instruments/:symbol" do
-    it "points the chart at the endpoint with the page's own params instead of inlining the series",
-       :aggregate_failures do
+    def chart
       get instrument_path(stock.symbol, start_date: dates.second.iso8601, compare_with: "MSFT")
+      response.parsed_body.at_css("[data-controller~='stock-chart']")
+    end
 
-      chart = response.parsed_body.at_css("[data-controller~='stock-chart']")
+    it "sends the days of a short period with the page", :aggregate_failures do
+      expect(JSON.parse(chart["data-stock-chart-data-value"])["labels"].first).to eq(dates.second.iso8601)
+      expect(chart["data-stock-chart-url-value"]).to be_nil
+    end
+
+    it "points the chart of a longer one at the endpoint, with the page's own params", :aggregate_failures do
+      stub_const("Assets::ShowPage::DAYS_IN_PAGE", 1)
+
       expect(chart["data-stock-chart-data-value"]).to be_nil
       expect(chart["data-stock-chart-url-value"])
         .to eq(chart_instrument_path(stock.symbol, start_date: dates.second.iso8601, compare_with: "MSFT"))

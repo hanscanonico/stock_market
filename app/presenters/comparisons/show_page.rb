@@ -23,17 +23,13 @@ module Comparisons
 
     def price_list = @price_list ||= LiveQuotes::PriceList.new(assets, compared: true)
     def heading_values = { first: pair.first, second: pair.second }
+    def title = I18n.t("compare.show.title", **heading_values)
 
     def seo_values
       { **heading_values, first_name: assets.first.processed_name, second_name: assets.last.processed_name }
     end
 
-    def chart_options
-      options = Charts::OptionsBuilderService.call(title: I18n.t("compare.chart.title", **heading_values),
-                                                   y_axis_label: I18n.t("compare.chart.axis"),
-                                                   number_format: Charts::NumberFormat::PERCENT)
-      options.merge(elements: { point: { radius: 0 } })
-    end
+    def chart_options = Charts::OptionsBuilderService.call(number_format: Charts::NumberFormat::PERCENT)
 
     def chart_start = Date.parse(chart_data[:labels].first)
 

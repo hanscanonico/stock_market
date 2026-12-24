@@ -9,9 +9,20 @@ module PriceChartDatasets
     end
   end
 
+  def read_price_chart(script) = page.evaluate_script("((chart) => #{script})(#{CHART_JS})")
+
   # The type each dataset is drawn with: its own, or the chart's.
-  def price_chart_types
-    page.evaluate_script("((chart) => chart.data.datasets.map((_, i) => chart.getDatasetMeta(i).type))(#{CHART_JS})")
+  def price_chart_types = read_price_chart("chart.data.datasets.map((_, i) => chart.getDatasetMeta(i).type)")
+
+  def name_under_the_pointer(day)
+    read_price_chart(<<~JS)
+      {
+        const index = chart.data.labels.indexOf("#{day}")
+        chart.tooltip.setActiveElements([], { x: 0, y: 0 })
+        chart.tooltip.setActiveElements([{ datasetIndex: 0, index }], { x: 0, y: 0 })
+        return chart.tooltip.title[0]
+      }
+    JS
   end
 
   def record_page_errors

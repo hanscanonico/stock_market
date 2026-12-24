@@ -124,8 +124,7 @@ RSpec.describe "Asset Comparison" do
 
     it "draws both at their own level, on an axis in percent", :aggregate_failures do
       visit instrument_path(symbol: "^TNX", compare_with: "^IRX")
-      expect(page.html).to include("Rate (%)")
-      expect(page.html).not_to include("Performance (%)")
+      expect(page).to have_css(".chart-title", text: "^TNX vs ^IRX, rates in %")
 
       expect(drawn_against("^IRX")).to eq([[1.63, 3.91, 5.01], [0.05, 5.23, 4.33]])
     end
@@ -134,7 +133,7 @@ RSpec.describe "Asset Comparison" do
       seed_asset_values(create(:stock, symbol: "KO"), days) { |_, i| { close: [100, 150, 200][i] } }
       visit instrument_path(symbol: "KO", compare_with: "^TNX")
 
-      expect(page.html).to include("Performance (%)")
+      expect(page).to have_css(".chart-title", text: "change in %")
       expect(card_lines.last).to start_with("Performance Difference:")
       expect(drawn_against("^TNX", main: "KO")).to eq([[0, 50, 100], [0, 139.88, 207.36]])
     end
@@ -143,7 +142,7 @@ RSpec.describe "Asset Comparison" do
       seed_asset_values(create(:stock, symbol: "KO"), days) { |_, i| { close: [100, 150, 200][i] } }
       visit instrument_path(symbol: "^TNX", compare_with: "KO")
 
-      expect(page.html).to include("Performance (%)")
+      expect(page).to have_css(".chart-title", text: "change in %")
       expect(card_lines.last).to start_with("Performance Difference:")
       expect(drawn_against("KO")).to eq([[0, 139.88, 207.36], [0, 50, 100]])
     end

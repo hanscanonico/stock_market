@@ -45,7 +45,7 @@ en:
       between: "Now %{percent} below the high."
     chart_periods: "Period of the chart"
     read: "Time and price on the chart"
-    day_in_progress: "%{date}, day in progress"
+    day_in_progress: "day in progress"
     extended:
       before: "Pre-market"
       after: "After hours"

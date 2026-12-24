@@ -97,18 +97,13 @@ RSpec.describe Assets::ShowPage do
     it "exposes chart_data with one dataset" do
       expect(build.chart_data[:datasets].length).to eq(1)
     end
-
-    it "exposes chart_options with the stock title" do
-      title = build.chart_options[:plugins][:title][:text]
-      expect(title).to eq("AAPL Price Chart")
-    end
   end
 
   describe "the figures of the chart" do
     def written_as(asset, *closes, **)
       seed_asset_values(asset, closes.each_index.map { |day| Date.new(2026, 1, 5) + day }) { |_, day| { close: closes[day] } }
       page = described_class.build(window: Assets::ChartWindow.resolve(params: { symbol: asset.symbol, ** }))
-      page.chart_options[:scales][:y].then { |scale| [scale[:title][:text], scale[:ticks][:format]] }
+      page.chart_options.dig(:scales, :y, :ticks, :format)
     end
 
     def money(currency, least = 2, most = 4)
@@ -116,44 +111,44 @@ RSpec.describe Assets::ShowPage do
     end
 
     it "are prices in the currency of the asset, with four decimals for those under one unit", :aggregate_failures do
-      expect(written_as(create(:stock, symbol: "MC.PA", currency: "EUR"), 338.14, 340.0)).to eq(["Price (€)", money("EUR")])
-      expect(written_as(create(:stock, symbol: "AAPL2", currency: "USD"), 0.12, 338.14)).to eq(["Price ($)", money("USD")])
+      expect(written_as(create(:stock, symbol: "MC.PA", currency: "EUR"), 338.14, 340.0)).to eq(money("EUR"))
+      expect(written_as(create(:stock, symbol: "AAPL2", currency: "USD"), 0.12, 338.14)).to eq(money("USD"))
     end
 
     it "follow the currency the prices are converted into", :aggregate_failures do
       seed_asset_values(create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD"), [Date.new(2026, 1, 5)]) { { close: 1.25 } }
 
-      expect(written_as(create(:stock, symbol: "NEAR", currency: "USD"), 1.2, display_currency: "EUR")).to eq(["Price (€)", money("EUR")])
-      expect(written_as(create(:index, symbol: "^NDX", currency: "USD"), 100.0, display_currency: "EUR")).to eq(["Price (€)", money("EUR")])
+      expect(written_as(create(:stock, symbol: "NEAR", currency: "USD"), 1.2, display_currency: "EUR")).to eq(money("EUR"))
+      expect(written_as(create(:index, symbol: "^NDX", currency: "USD"), 100.0, display_currency: "EUR")).to eq(money("EUR"))
     end
 
     it "are ready for an asset without a price yet" do
-      expect(written_as(create(:stock, symbol: "NEW", currency: "USD"))).to eq(["Price ($)", money("USD")])
+      expect(written_as(create(:stock, symbol: "NEW", currency: "USD"))).to eq(money("USD"))
     end
 
     it "keep the decimals a currency pair is quoted with", :aggregate_failures do
       expect(written_as(create(:foreign_exchange, symbol: "EURUSD=X", currency: "USD"), 1.0707))
-        .to eq(["Price ($)", money("USD", 4, 4)])
+        .to eq(money("USD", 4, 4))
       expect(written_as(create(:foreign_exchange, symbol: "USDJPY=X", currency: "JPY"), 161.69))
-        .to eq(["Price (¥)", money("JPY", 2, 2)])
+        .to eq(money("JPY", 2, 2))
     end
 
     it "keep the decimals of the currency a pair is converted into" do
       seed_asset_values(create(:foreign_exchange, symbol: "USDJPY=X", base_currency: "USD", quote_currency: "JPY"), [Date.new(2026, 1, 5)]) { { close: 160.0 } }
 
       expect(written_as(create(:foreign_exchange, symbol: "EURUSD=X", currency: "USD"), 1.0707, display_currency: "JPY"))
-        .to eq(["Price (¥)", money("JPY", 2, 2)])
+        .to eq(money("JPY", 2, 2))
     end
 
     it "stay points for an index whose compared asset has no price" do
       create(:stock, symbol: "MSFT")
 
-      expect(written_as(create(:index, symbol: "^GSPC", currency: "USD"), 7318.07, compare_with: "MSFT")).to eq(["Points", {}])
+      expect(written_as(create(:index, symbol: "^GSPC", currency: "USD"), 7318.07, compare_with: "MSFT")).to eq({})
     end
 
     it "are points for an index and percentages for a rate", :aggregate_failures do
-      expect(written_as(create(:index, symbol: "^GSPC", currency: "USD"), 7318.07)).to eq(["Points", {}])
-      expect(written_as(create(:interest_rate, symbol: "^TNX", currency: "USD"), 5.01)).to eq(["Rate (%)", Charts::NumberFormat::PERCENT])
+      expect(written_as(create(:index, symbol: "^GSPC", currency: "USD"), 7318.07)).to eq({})
+      expect(written_as(create(:interest_rate, symbol: "^TNX", currency: "USD"), 5.01)).to eq(Charts::NumberFormat::PERCENT)
     end
 
     it "are changes in percent beside another asset, and prices where that one has none", :aggregate_failures do
@@ -161,11 +156,56 @@ RSpec.describe Assets::ShowPage do
       create(:stock_value, asset: other, date: Date.new(2026, 1, 5), close: 300.0)
       asset = create(:stock, symbol: "NEW", currency: "USD")
 
-      expect(written_as(asset, 100.0, 104.0, compare_with: "MSFT")).to eq(["Performance (%)", Charts::NumberFormat::PERCENT])
+      expect(written_as(asset, 100.0, 104.0, compare_with: "MSFT")).to eq(Charts::NumberFormat::PERCENT)
       other.asset_values.delete_all
-      expect(described_class.build(window: Assets::ChartWindow.resolve(params: { symbol: "NEW", compare_with: "MSFT" })).chart_options)
-        .to include(plugins: hash_including(title: hash_including(text: "NEW Price Chart")),
-                    scales: hash_including(y: hash_including(title: hash_including(text: "Price ($)"), ticks: { format: money("USD") })))
+      alone = described_class.build(window: Assets::ChartWindow.resolve(params: { symbol: "NEW", compare_with: "MSFT" }))
+      expect(alone.chart_options.dig(:scales, :y, :ticks, :format)).to eq(money("USD"))
+      expect(alone.chart_heading).to eq("Price Chart")
+    end
+  end
+
+  describe "the words over the chart" do
+    def words(asset, **)
+      seed_asset_values(asset, [Date.new(2026, 1, 5)]) { { close: 5.0 } }
+      page = described_class.build(window: Assets::ChartWindow.resolve(params: { symbol: asset.symbol, ** }))
+      [page.chart_heading, page.chart_label]
+    end
+
+    let(:rate) { create(:interest_rate, symbol: "^TNX", currency: "USD") }
+    let(:index) { create(:index, symbol: "^GSPC", currency: "USD") }
+
+    it "say what is drawn, with the symbol for a visitor who can't see it", :aggregate_failures do
+      expect(words(create(:stock, symbol: "NEW"))).to eq(["Price Chart", "NEW Price Chart"])
+      expect(words(rate)).to eq(["Rate Chart", "^TNX Rate Chart"])
+      expect(words(index)).to eq(["Index Level, in Points", "^GSPC Level, in Points"])
+    end
+
+    it "call an index converted into another currency a price" do
+      seed_asset_values(create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD"), [Date.new(2026, 1, 5)]) { { close: 1.25 } }
+
+      expect(words(index, display_currency: "EUR").first).to eq("Price Chart")
+    end
+
+    it "name both sides of a comparison", :aggregate_failures do
+      [create(:stock, symbol: "MSFT"), create(:interest_rate, symbol: "^FVX", currency: "USD")].each { |other| words(other) }
+
+      expect(words(create(:stock, symbol: "NEW"), compare_with: "MSFT").uniq).to eq(["NEW vs MSFT, change in %"])
+      expect(words(rate, compare_with: "^FVX").uniq).to eq(["^TNX vs ^FVX, rates in %"])
+      expect(I18n.with_locale(:fr) { words(rate, compare_with: "^FVX").uniq }).to eq(["^TNX et ^FVX, taux en\u00A0%"])
+    end
+  end
+
+  describe "the days sent with the page" do
+    def in_page?(days)
+      asset = create(:stock, symbol: "D#{days}")
+      seed_asset_values(asset, Array.new(days) { |day| Date.new(2026, 1, 5) + day }) { { close: 5.0 } }
+      described_class.build(window: Assets::ChartWindow.resolve(params: { symbol: asset.symbol, range: "all" })).chart_in_page?
+    end
+
+    it "are those of a short period, for a chart drawn without a second request" do
+      stub_const("#{described_class}::DAYS_IN_PAGE", 3)
+
+      expect([3, 4].map { |days| in_page?(days) }).to eq([true, false])
     end
   end
 
@@ -238,11 +278,6 @@ RSpec.describe Assets::ShowPage do
 
     it "loads comparison_asset_values" do
       expect(build(compare_with: other.symbol).comparison_asset_values.count).to eq(2)
-    end
-
-    it "includes comparison symbol in chart title" do
-      title = build(compare_with: other.symbol).chart_options[:plugins][:title][:text]
-      expect(title).to eq("AAPL Price Chart vs MSFT")
     end
 
     context "with an unknown compare_with symbol" do

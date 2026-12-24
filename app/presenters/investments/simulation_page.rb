@@ -89,12 +89,26 @@ module Investments
       return nil unless chart_data
 
       @chart_options ||= Charts::OptionsBuilderService.call(
-        title: chart_title,
-        y_axis_label: I18n.t("investment_simulations.chart.amount_axis", unit: currency_units.join(" / ")),
         number_format: two_currencies? ? Charts::NumberFormat::PLAIN : Charts::NumberFormat.money(asset.currency_or_usd),
         begin_at_zero: true,
         enable_zoom: false
       )
+    end
+
+    def chart_label
+      label = I18n.t("investment_simulations.chart.title")
+      compared? ? "#{label} - #{asset.processed_name} vs #{comparison_asset.processed_name}" : label
+    end
+
+    # The axis has no unit for two currencies.
+    def chart_units
+      return unless two_currencies?
+
+      units = [asset, comparison_asset].map do |shown|
+        I18n.t("investment_simulations.chart.unit",
+               name: shown.processed_name, unit: ApplicationController.helpers.currency_unit(shown.currency_or_usd))
+      end
+      units.join(", ")
     end
 
     def futures?
@@ -139,18 +153,6 @@ module Investments
     def current_price_of(shown)
       live = live_prices.price_of(shown)
       live.price if live&.ahead_of_closes?
-    end
-
-    def currency_units
-      [asset, (comparison_asset if two_currencies?)].compact.map do |shown|
-        ApplicationHelper::CURRENCY_UNITS.fetch(shown.currency_or_usd, shown.currency_or_usd)
-      end
-    end
-
-    def chart_title
-      title = I18n.t("investment_simulations.chart.title")
-      title += " - #{asset.processed_name} vs #{comparison_asset.processed_name}" if compared?
-      title
     end
 
     def simulation_error_reason

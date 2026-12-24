@@ -2,13 +2,17 @@ fr:
   instrument_prices:
     points: "%{value} pt"
     chart:
-      title: "Cours de %{symbol}"
-      rate_title: "Taux %{symbol}"
-      rate_heading: "Graphique du taux"
-      price_axis: "Cours (%{unit})"
-      rate_axis: "Taux (%)"
-      index_axis: "Points"
-      comparison_axis: "Performance (%)"
+      price:
+        heading: "Graphique des prix"
+        label: "%{symbol}, graphique des prix"
+      rate:
+        heading: "Graphique du taux"
+        label: "Taux %{symbol}"
+      index:
+        heading: "Niveau de l'indice, en points"
+        label: "%{symbol}, niveau en points"
+      compared: "%{first} et %{second}, variation en %"
+      rates_compared: "%{first} et %{second}, taux en %"
     comparison:
       gap: "Écart : %{main} − %{comparison}"
       since: "%{change} depuis le %{date}"

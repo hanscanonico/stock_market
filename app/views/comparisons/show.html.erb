@@ -4,7 +4,7 @@
 
 <div class="container-narrow mt-6 mb-6">
   <%= link_to t("compare.show.back"), comparisons_path, class: "asset-breadcrumb" %>
-  <h1 class="text-3xl font-bold mt-4"><%= t("compare.show.title", **@page.heading_values) %></h1>
+  <h1 class="text-3xl font-bold mt-4"><%= @page.title %></h1>
   <p class="text-secondary mt-2"><%= t("compare.show.dek", **@page.seo_values) %></p>
 
   <%= tag.div(class: "article-table-wrap mt-6", **live_list_attributes(@page.price_list)) do %>
@@ -69,7 +69,7 @@
   <div id="pair_chart"><%= render "live_quotes/pair_chart", chart: @page.price_list.pair_chart %></div>
 
   <h2 class="text-xl font-semibold mt-6 mb-3"><%= t("compare.show.chart_heading", date: l(@page.chart_start, format: :session)) %></h2>
-  <%= render "shared/chart", chart_data: @page.chart_data, chart_options: @page.chart_options %>
+  <%= render "shared/chart", chart_data: @page.chart_data, chart_options: @page.chart_options, chart_label: @page.title %>
 
   <p class="text-sm text-muted mt-4"><%= t("compare.show.past") %></p>
   <p class="mt-4"><%= link_to t("compare.show.other"), comparisons_path %></p>

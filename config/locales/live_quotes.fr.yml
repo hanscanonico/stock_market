@@ -45,7 +45,7 @@ fr:
       between: "Actuellement %{percent} sous le plus haut."
     chart_periods: "Période du graphique"
     read: "Heure et cours sur le graphique"
-    day_in_progress: "%{date}, journée en cours"
+    day_in_progress: "journée en cours"
     extended:
       before: "Avant l'ouverture"
       after: "Après la clôture"

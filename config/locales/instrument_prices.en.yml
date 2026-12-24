@@ -2,13 +2,17 @@ en:
   instrument_prices:
     points: "%{value} pt"
     chart:
-      title: "%{symbol} Price Chart"
-      rate_title: "%{symbol} Rate Chart"
-      rate_heading: "Rate Chart"
-      price_axis: "Price (%{unit})"
-      rate_axis: "Rate (%)"
-      index_axis: "Points"
-      comparison_axis: "Performance (%)"
+      price:
+        heading: "Price Chart"
+        label: "%{symbol} Price Chart"
+      rate:
+        heading: "Rate Chart"
+        label: "%{symbol} Rate Chart"
+      index:
+        heading: "Index Level, in Points"
+        label: "%{symbol} Level, in Points"
+      compared: "%{first} vs %{second}, change in %"
+      rates_compared: "%{first} vs %{second}, rates in %"
     comparison:
       gap: "Gap: %{main} − %{comparison}"
       since: "%{change} since %{date}"
