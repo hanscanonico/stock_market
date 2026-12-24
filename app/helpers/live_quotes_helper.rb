@@ -77,10 +77,11 @@ module LiveQuotesHelper
     t("live_quotes.status.daily", date: l(live.date, format: t("live_quotes.short_date")))
   end
 
-  def largest_since(live)
+  # The block writes the change of the last day as large, if not in the instruments' own format.
+  def largest_since(live, &)
     since = live.largest_since
     move = "#{live.change.negative? ? 'fall' : 'rise'}#{'_so_far' if live.moving?}"
-    t("live_quotes.largest.#{move}", since: since.change ? largest_day(since) : first_month(since))
+    t("live_quotes.largest.#{move}", since: since.change ? largest_day(since, &) : first_month(since))
   end
 
   # For the title of the page's tab, while another one is on screen.
@@ -122,7 +123,8 @@ module LiveQuotesHelper
   private
 
   def largest_day(since)
-    t("live_quotes.largest.day", date: l(since.date, format: :session), change: signed_change(since.change))
+    change = block_given? ? yield(since.change) : signed_change(since.change)
+    t("live_quotes.largest.day", date: l(since.date, format: :session), change: change)
   end
 
   def first_month(since)

@@ -1,4 +1,5 @@
 <h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
 <ul class="mt-2">
   <% [1, 2].each do |size| %>
     <li class="mt-1"><%= this_year_moves_text(index, size) %></li>

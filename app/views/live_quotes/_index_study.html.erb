@@ -1,0 +1,5 @@
+<%# locals: (page:, index:, now:) %>
+<%= render "live_quotes/index_now", index: index, now: now %>
+<% if (level = now.level_of(index.symbol)) %>
+  <div id="<%= dom_id(level.asset, :study_now) %>"><%= render study_now_partial(page), index: index, live: level.live %></div>
+<% end %>

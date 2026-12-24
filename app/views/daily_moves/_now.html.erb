@@ -1,0 +1,7 @@
+<%# locals: (index:, live:) %>
+<% if live.largest_since %>
+  <p class="mt-2"><%= index_largest_since(live) %></p>
+<% end %>
+<% if (size, count = index.day_now(live)) %>
+  <p class="mt-2"><strong><%= day_now_text(live, size, count) %></strong></p>
+<% end %>

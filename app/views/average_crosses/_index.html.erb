@@ -1,8 +1,5 @@
 <h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
-<%= render "live_quotes/index_now", index: index, now: @now %>
-<% if (level = @now.level_of(index.symbol)) %>
-  <div id="<%= dom_id(level.asset, :cross_now) %>"><%= render "average_crosses/cross_now", index: index, live: level.live %></div>
-<% end %>
+<%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
 <p class="mt-2"><%= cross_state_text(index) %></p>
 <ul class="mt-2">
   <% cross_summary_texts(index).each do |text| %>

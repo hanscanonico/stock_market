@@ -18,6 +18,12 @@ fr:
       zero: "%{size} en %{year}, au %{date} : <strong>aucune séance</strong>."
       one: "%{size} en %{year}, au %{date} : <strong>1 séance</strong>."
       other: "%{size} en %{year}, au %{date} : <strong>%{count} séances</strong>."
+    today_so_far:
+      one: "Avec cette variation, %{year} aurait sa première séance à %{size}."
+      other: "Avec cette variation, %{year} compterait %{count} séances à %{size}."
+    today:
+      one: "Avec cette variation, %{year} a sa première séance à %{size}. Les chiffres ci-dessous en tiendront compte dans la nuit, une fois la clôture enregistrée."
+      other: "Avec cette variation, %{year} compte %{count} séances à %{size}. Les chiffres ci-dessous en tiendront compte dans la nuit, une fois la clôture enregistrée."
     records: "Le plus de séances de %{size} en une année : %{most}, en %{most_year}. Le moins : %{fewest}, la dernière fois en %{fewest_year}."
     tables:
       frequency: "%{name} : fréquence de ces séances"

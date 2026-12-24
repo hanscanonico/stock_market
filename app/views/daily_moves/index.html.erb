@@ -1,6 +1,6 @@
 <% set_seo(title: t("daily_moves.seo.title"), description: t("daily_moves.seo.description"), canonical: daily_moves_path) %>
 
-<div class="container container-narrow mt-6">
+<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1 class="text-2xl font-bold"><%= t("daily_moves.title") %></h1>
   <p class="mt-4"><%= t("daily_moves.intro") %></p>
   <% if @page.indexes.any? %>
@@ -27,4 +27,4 @@
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>
-</div>
+<% end %>

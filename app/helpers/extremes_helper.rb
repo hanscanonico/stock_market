@@ -3,6 +3,10 @@
 module ExtremesHelper
   def extreme_date(move, unit) = l(move.date, format: t("extremes.dates.#{unit}"))
 
+  def rank_now_text(index, live, side, rank)
+    t("extremes.today#{'_so_far' if live.moving?}.#{side}", rank: rank, year: index.first_date.year)
+  end
+
   def extreme_past_year_text(index)
     moves = { worst: index.worst_day, best: index.best_day }
     t("extremes.past_year", **moves.transform_values { |move| article_percent(move.change) },

@@ -1,4 +1,5 @@
 <h2 class="text-lg font-semibold mt-6"><%= index.name %></h2>
+<%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
 <p class="mt-2"><%= t("extremes.since", from: l(index.first_date, format: :session), to: l(index.last_date, format: :session)) %></p>
 <% if index.worst_day && index.best_day %>
   <p class="mt-2"><%= extreme_past_year_text(index) %></p>

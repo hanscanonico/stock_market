@@ -5,6 +5,9 @@ class LiveQuotesController < ApplicationController
   include OpenPageRequests
   include ScreenerTracking
 
+  INDEX_STUDIES = [AverageCrosses::IndexPage, DailyMoves::IndexPage, Extremes::IndexPage]
+                  .index_by { |page| page::STUDY }.freeze
+
   before_action { head :not_found unless LiveQuotes::Board.enabled? }
   before_action :members_only, only: :alerts
 
@@ -63,8 +66,9 @@ class LiveQuotesController < ApplicationController
     answer_with(@now)
   end
 
-  def average_crosses
-    @page = AverageCrosses::IndexPage.build
+  # With what the current prices would change in the page's own figures.
+  def index_study
+    @page = INDEX_STUDIES.fetch(params.expect(:study)).build
     @now = LiveQuotes::IndexesNow.new(@page.indexes.map(&:symbol))
     answer_with(@now)
   end
