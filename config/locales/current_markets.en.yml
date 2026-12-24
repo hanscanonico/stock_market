@@ -10,6 +10,7 @@ en:
     title: "Markets today"
     changes: "Each change is since the previous close, the dashed line of the small charts."
     all: "All the markets today"
+    home_screen: "Want these prices one tap away? Add this site to your home screen, from the share or options menu of your browser. Its icon opens this page."
     groups:
       us_indexes:
         title: "US indexes"

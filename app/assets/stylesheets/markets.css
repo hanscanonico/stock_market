@@ -53,3 +53,14 @@
     height: 18px;
   }
 }
+
+/* For a phone's browser, and not for the page opened from its home screen. */
+.home-screen-hint {
+  display: none;
+}
+
+@media (display-mode: browser) and (hover: none) and (pointer: coarse) {
+  .home-screen-hint {
+    display: block;
+  }
+}
