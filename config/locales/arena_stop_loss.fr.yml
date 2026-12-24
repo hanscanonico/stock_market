@@ -48,5 +48,8 @@ fr:
         heading: "Un stop-loss aiderait-il votre stratégie ?"
         body: "Choisissez vos règles, vos actifs et votre stop-loss ou votre stop suiveur, puis comparez les résultats sur de vrais cours passés."
         button: "Tester un stop-loss"
+      llms_txt:
+        title: "Les stop-loss sont-ils utiles\_? Les mêmes stratégies avec et sans"
+        description: "Des stratégies connues, relancées sur dix ans de vrais cours quotidiens avec un stop-loss ou un stop suiveur de 5\_%, 10\_% et 20\_%\_: combien de fois il a laissé plus d'argent, moins d'argent ou une pire chute plus petite. Tous les résultats en fichier CSV."
       seo:
         title: "Le stop-loss est-il efficace ? %{total} tests sur 10 ans"

@@ -116,6 +116,14 @@
 
 <p>Le <%= link_to_article "volume-indicators-obv-mfi-cmf", "guide de l'OBV, du MFI et du CMF" %> les compare en détail.</p>
 
+<h2>Les indicateurs techniques battent-ils le marché ? Ce que montrent nos tests</h2>
+
+<p>Sur le S&amp;P 500, pas dans nos tests. Nous avons testé onze stratégies connues, dont la croix dorée, le RSI 30/70, le croisement du MACD, le Supertrend et le nuage Ichimoku, sur le seul fonds SPY pendant les dix ans allant jusqu'à décembre 2026, frais de transaction compris. <strong>Aucune des onze n'a rapporté plus que la simple détention du fonds.</strong> Garder le fonds a transformé 100 000 $ en 380 000 $ environ. La plus proche, la moyenne à 200 jours, en a fait environ 266 000 $.</p>
+
+<p>Elles ont surtout limité les dégâts. Pour dix des onze, la plus forte baisse a été moins profonde que celle du fonds : 21 % pour la moyenne à 200 jours, contre 34 % en gardant le fonds. Être en liquidités n'aide que si c'est pendant une chute : la croix dorée, investie 84 % des jours, a baissé autant que le fonds. Le constat est proche sur seize actifs testés un par un, de l'or à Nvidia : sur 176 tests, 14 ont battu la simple détention et 163 ont eu une plus forte baisse moins profonde. Appliquées à une longue liste d'actions, la plupart de ces stratégies ont fait mieux que garder SPY, mais cette liste ne contient que des entreprises encore cotées aujourd'hui. Ce sont les prix passés d'actifs bien connus aujourd'hui : ils ne prouvent rien pour l'avenir. <%= link_to "Voir chaque stratégie et ses transactions", arena_examples_path %>, ou <%= link_to "leur classement sur les seize actifs", arena_best_strategy_path %>.</p>
+
+<p>Nous avons aussi déplacé les transactions de chaque stratégie à des dates tirées au hasard, 1 000 fois. Pris ensemble, les tests ne montrent pas que ces stratégies choisissent mieux leurs jours que le hasard. <%= link_to "Voir ce que chacune donne face à des dates au hasard", arena_skill_or_luck_path %>.</p>
+
 <h2>Comment combiner les indicateurs sans redondance ?</h2>
 
 <p>La règle est simple : <strong>un indicateur par rôle, chacun répondant à une question différente.</strong> Un ensemble équilibré ressemble à ceci :</p>
@@ -158,7 +166,7 @@
 <p>Aucun n'est fiable au sens où il prédirait les cours. Chacun fonctionne dans certaines conditions et échoue dans d'autres : les indicateurs de tendance en tendance, les oscillateurs en range. Jugez un indicateur sur son adéquation à votre horizon et à vos règles, testé sur de nombreux trades.</p>
 
 <h3>Quels indicateurs pour un investisseur de long terme ?</h3>
-<p>Une moyenne mobile à 200 jours pour la tendance de fond suffit en général, éventuellement avec un coup d'œil mensuel au RSI pour éviter d'acheter en pleine euphorie. Un investisseur qui alimente son PEA chaque mois tire peu de profit des oscillateurs rapides.</p>
+<p>Une moyenne mobile à 200 jours pour la tendance de fond suffit en général, éventuellement avec un coup d'œil mensuel au RSI pour éviter d'acheter en pleine euphorie. Un investisseur qui alimente son PEA chaque mois tire peu de profit des oscillateurs rapides. Voyez cette moyenne comme un moyen de limiter les chutes : sur le fonds SPY, elle a rapporté moins que la simple détention dans nos tests.</p>
 
 <h3>Combien d'indicateurs utiliser en même temps ?</h3>
 <p>Deux à quatre, chacun d'une famille différente. Au-delà, l'information ajoutée est faible et les signaux contradictoires deviennent probables.</p>

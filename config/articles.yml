@@ -181,7 +181,7 @@ best-technical-indicators:
   category: technical_analysis
   slugs: { en: best-technical-indicators, fr: meilleurs-indicateurs-techniques }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-24
   related: [rsi-indicator, macd-indicator, moving-averages-sma-vs-ema, bollinger-bands, golden-cross-death-cross]
   instruments: [AAPL, NVDA, "^GSPC"]
 
@@ -189,7 +189,7 @@ rsi-indicator:
   category: technical_analysis
   slugs: { en: rsi-indicator, fr: indicateur-rsi }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-24
   related: [stochastic-oscillator, macd-indicator, stock-screener-guide, stock-alerts-technical-indicators]
   instruments: [AAPL, NVDA, TSLA, "^GSPC", BTC-USD]
 
@@ -205,7 +205,7 @@ moving-averages-sma-vs-ema:
   category: technical_analysis
   slugs: { en: moving-averages-sma-vs-ema, fr: moyennes-mobiles-sma-ema }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-24
   related: [golden-cross-death-cross, macd-indicator, bollinger-bands, technical-analysis-for-beginners]
   instruments: ["^GSPC", AAPL, QQQ]
 
@@ -214,7 +214,7 @@ backtest-trading-strategy:
   share_card: arena
   slugs: { en: how-to-backtest-a-trading-strategy, fr: backtester-une-strategie-de-trading }
   published_on: 2026-12-22
-  updated_on: 2026-12-22
+  updated_on: 2026-12-24
   related: [golden-cross-death-cross, moving-averages-sma-vs-ema, ai-trading-agents, time-in-the-market-vs-timing-the-market]
   instruments: ["^SP500TR", "^GSPC", "^IRX"]
 
