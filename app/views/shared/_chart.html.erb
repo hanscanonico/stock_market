@@ -9,10 +9,10 @@
      <% if chart_url %>
      data-stock-chart-url-value="<%= chart_url %>"
      data-stock-chart-loading-message-value="<%= t("shared.chart.loading") %>"
-     data-stock-chart-error-message-value="<%= t("shared.chart.load_failed") %>"
      <% else %>
      data-stock-chart-data-value="<%= local_assigns[:chart_data].to_json %>"
      <% end %>
+     data-stock-chart-error-message-value="<%= t("shared.chart.load_failed") %>"
      data-stock-chart-type-value="line"
      data-stock-chart-options-value="<%= chart_options.to_json %>">
   <% if local_assigns.fetch(:show_type_buttons, false) %>
@@ -28,9 +28,8 @@
     </div>
   <% end %>
   <div class="chart-body">
-    <% if chart_url %>
-      <p class="chart-status" role="status" data-stock-chart-target="status"><%= t("shared.chart.loading") %></p>
-    <% end %>
+    <%= tag.p chart_url && t("shared.chart.loading"), class: "chart-status", role: "status", hidden: !chart_url,
+                                                      data: { stock_chart_target: "status" } %>
     <canvas
       data-stock-chart-target="canvas"
       width="800"

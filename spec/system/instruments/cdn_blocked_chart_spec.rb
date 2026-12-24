@@ -129,6 +129,14 @@ RSpec.describe "Instrument page front-end dependencies", :js do
       expect(messages).to include(a_string_matching(/stock-chart: Chart.js failed to load/))
       expect(messages).not_to include(a_string_matching(/TypeError|is not a constructor/))
     end
+
+    it "says so on a page whose chart comes with its data" do
+      visit investment_simulations_path(asset_symbol: index.symbol, amount: 100, frequency: "monthly",
+                                        start_date: 50.days.ago.to_date, end_date: Date.current)
+
+      expect(page).to have_css(".simulation-chart-card .chart-status.is-error",
+                               text: I18n.t("shared.chart.load_failed"), wait: 10)
+    end
   end
 
   # Hook the console in-page (before any app script) rather than via a driver-wide

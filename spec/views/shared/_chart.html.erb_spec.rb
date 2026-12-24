@@ -14,11 +14,13 @@ RSpec.describe "shared/_chart" do
     expect(rendered).to have_css("[data-controller='stock-chart']")
   end
 
-  it "inlines the given series with no loading status" do
+  it "inlines the given series with no loading status", :aggregate_failures do
     render partial: "shared/chart", locals: { chart_data: chart_data, chart_options: chart_options }
 
     expect(rendered).to have_css("[data-stock-chart-data-value='#{chart_data.to_json}']")
     expect(rendered).to have_no_css("[data-stock-chart-target='status']")
+    expect(rendered).to have_no_css("[data-stock-chart-loading-message-value]")
+    expect(rendered).to have_no_text(t("shared.chart.loading"))
   end
 
   context "with a chart_url" do
@@ -32,7 +34,7 @@ RSpec.describe "shared/_chart" do
     end
 
     it "renders a loading status" do
-      expect(rendered).to have_css("[data-stock-chart-target='status']", text: t("shared.chart.loading"))
+      expect(rendered).to have_css("[role='status'][data-stock-chart-target='status']", text: t("shared.chart.loading"))
     end
   end
 
