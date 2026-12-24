@@ -90,6 +90,7 @@ Rails.application.routes.draw do
     get "live-movers", to: "live_quotes#movers", as: :live_movers, defaults: { format: :turbo_stream }
     get "live-arena", to: "arena/live_standings#board", as: :live_arena, defaults: { format: :turbo_stream }
     get "live-arena/:slug", to: "arena/live_standings#show", as: :live_arena_agent, defaults: { format: :turbo_stream }
+    get "live-signals", to: "arena/live_standings#signals", as: :live_signals, defaults: { format: :turbo_stream }
     get "live-stock-picks", to: "arena/live_standings#picks", as: :live_stock_picks, defaults: { format: :turbo_stream }
     resources :articles, only: %i[index show], param: :slug
     resources :investment_simulations, only: :index do

@@ -33,6 +33,13 @@ module Arena
       answer_with(@page.live)
     end
 
+    def signals
+      @page = SignalsPage.build
+      return head(:not_found) if @page.nil?
+
+      answer_with(@page.now)
+    end
+
     private
 
     def answer_with(live)

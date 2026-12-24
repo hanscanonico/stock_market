@@ -11,8 +11,22 @@ fr:
           one: "Avec les prix arrêtés au %{date}, %{count} test sur %{total} est investi. Les autres sont en liquidités."
           other: "Avec les prix arrêtés au %{date}, %{count} tests sur %{total} sont investis. Les autres sont en liquidités."
       week: "Au cours des %{days} derniers jours, achats\_: %{bought}, ventes\_: %{sold}."
-      scope: "%{strategies} stratégies connues sur %{assets} actifs, chacune testée sur un seul actif à la fois avec de l'argent fictif. Mis à jour une fois par jour."
+      scope: "%{strategies} stratégies connues sur %{assets} actifs, chacune testée sur un seul actif à la fois avec de l'argent fictif. Ce qu'elles détiennent est mis à jour une fois par jour."
       not_advice: "Ce sont des tests, pas des conseils d'achat ou de vente."
+      now:
+        heading: "Aux derniers prix"
+        tally:
+          none: "Depuis la dernière mise à jour, %{total} tests ont un nouveau prix. À ce prix, aucun n'achèterait ni ne vendrait."
+          some:
+            one: "Depuis la dernière mise à jour, %{total} tests ont un nouveau prix. À ce prix, %{count} achèterait ou vendrait."
+            other: "Depuis la dernière mise à jour, %{total} tests ont un nouveau prix. À ce prix, %{count} achèteraient ou vendraient."
+        no_price: "Il n'y a pas encore de nouveau prix à vérifier."
+        would_buy: "Achats"
+        would_sell: "Ventes"
+        nothing: "Aucun test"
+        on_asset_html: "%{asset}\_: %{tests}"
+        note: "Certains prix ont 15 minutes de retard. Un test n'achète ou ne vend qu'au prix de clôture du jour."
+        waiting: "Vérifiées une fois par jour seulement, car il leur faut le plus haut et le plus bas du jour\_: %{strategies}."
       changes:
         heading: "Derniers signaux"
         day: "Date"

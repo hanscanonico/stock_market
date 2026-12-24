@@ -11,8 +11,22 @@ en:
           one: "With prices up to %{date}, %{count} of the %{total} tests is invested. The others are in cash."
           other: "With prices up to %{date}, %{count} of the %{total} tests are invested. The others are in cash."
       week: "Tests that bought in the last %{days} days: %{bought}. Tests that sold: %{sold}."
-      scope: "%{strategies} well-known strategies on %{assets} assets, each tested on one asset at a time with fake money. Updated once a day."
+      scope: "%{strategies} well-known strategies on %{assets} assets, each tested on one asset at a time with fake money. What they hold is updated once a day."
       not_advice: "These are tests, not advice to buy or sell."
+      now:
+        heading: "At the newest prices"
+        tally:
+          none: "Since the last update, %{total} tests have a new price. None of them would buy or sell at that price."
+          some:
+            one: "Since the last update, %{total} tests have a new price. At that price, %{count} would buy or sell."
+            other: "Since the last update, %{total} tests have a new price. At that price, %{count} would buy or sell."
+        no_price: "There is no new price to check yet."
+        would_buy: "Would buy"
+        would_sell: "Would sell"
+        nothing: "None"
+        on_asset_html: "%{asset}: %{tests}"
+        note: "Some prices come 15 minutes late. A test only trades at the closing price of the day."
+        waiting: "Checked once a day only, as they need the day's high and low: %{strategies}."
       changes:
         heading: "Latest signals"
         day: "Date"

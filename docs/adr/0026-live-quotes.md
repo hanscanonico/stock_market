@@ -82,6 +82,11 @@ many requests could get the server refused.
   at the current price, and say when the match no longer is one. A crossing counts as the level it led to. Only
   indicators that need nothing but a price have such a value. A stock that starts to match during the session isn't
   among a member's results: finding it takes the price of every stock.
+- **The Arena's signals page says which tests would trade at the newest prices.** `Arena::SignalsNow` reads the rules
+  of each ready-made strategy with the current price as the day's close. Over the 250 sessions before this decision,
+  given each day's close, it found 1,471 of the 1,474 trades the tests made, and 3 that they didn't. The strategies
+  that need the day's high and low wait for its bar. Between the morning import and the tests' own run, around
+  11:05 UTC, the page reads the close they are about to use.
 - **The ready-made screens add the stocks that come to match during the session**, among the 100 whose RSI was nearest
   to the threshold at the close. Over the 60 sessions before this decision, they held 91 to 94% of the stocks that
   crossed it the next day. An open page asks for them every five minutes, twenty in each minute so that the other

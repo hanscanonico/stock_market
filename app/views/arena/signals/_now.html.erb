@@ -1,0 +1,13 @@
+<%# locals: (now:) %>
+<% if now.checked.any? %>
+  <p><%= arena_signals_now(now) %></p>
+  <dl class="arena-traded">
+    <dt><%= t("arena.signals.now.would_buy") %></dt>
+    <dd><%= arena_signals_by_asset(now.buying) %></dd>
+    <dt><%= t("arena.signals.now.would_sell") %></dt>
+    <dd><%= arena_signals_by_asset(now.selling) %></dd>
+  </dl>
+<% else %>
+  <p><%= t("arena.signals.now.no_price") %></p>
+<% end %>
+<p class="text-xs text-muted"><%= arena_signals_now_note(now) %></p>

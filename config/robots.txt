@@ -42,6 +42,8 @@ Disallow: /live-movers
 Disallow: /fr/live-movers
 Disallow: /live-arena
 Disallow: /fr/live-arena
+Disallow: /live-signals
+Disallow: /fr/live-signals
 Disallow: /live-stock-picks
 Disallow: /fr/live-stock-picks
 Disallow: /instruments/asset_options

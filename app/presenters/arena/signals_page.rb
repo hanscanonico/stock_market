@@ -50,6 +50,9 @@ module Arena
     def bought = changes.count(&:held)
     def sold = changes.size - bought
 
+    # Nil with current prices switched off.
+    def now = @now ||= (SignalsNow.new(positions) if LiveQuotes::Board.enabled?)
+
     # Over their whole test, not these days.
     def won = positions.count { |position| position.result.beat_holding? }
     def calmer = positions.count { |position| position.result.fell_less? }
