@@ -6,7 +6,7 @@ module IndicatorAlerts
     SYMBOLS_IN_SUBJECT = 3
     Item = Data.define(:alert, :values) do
       delegate :asset, to: :alert
-      def paused? = !alert.active?
+      def finished? = !alert.repeat? && !alert.active?
     end
 
     def self.build(alerts:) = new(alerts)

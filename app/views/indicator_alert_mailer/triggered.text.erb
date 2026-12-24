@@ -4,7 +4,7 @@
 - <%= item.asset.processed_name %> (<%= item.asset.symbol %>)
   <%= alert_condition_summary(item.alert) %>
   <%= alert_current_values(item.values) %>
-<% if item.paused? %>
+<% if item.finished? %>
   <%= t("indicator_alert_mailer.triggered.paused") %>
 <% end %>
   <%= instrument_url(item.asset.symbol) %>

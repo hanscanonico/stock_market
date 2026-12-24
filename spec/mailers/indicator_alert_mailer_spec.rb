@@ -48,6 +48,14 @@ RSpec.describe IndicatorAlertMailer do
     end
   end
 
+  context "with a repeating alert its owner paused before the email left" do
+    let(:alerts) { [price_alert(apple, active: false)] }
+
+    it "says nothing of it" do
+      expect(html).not_to include("paused")
+    end
+  end
+
   context "with several alerts" do
     let(:others) { %w[KO PEP MCD].map { |symbol| create(:stock, symbol: symbol) } }
 

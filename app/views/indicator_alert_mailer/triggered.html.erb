@@ -6,7 +6,7 @@
       <strong><%= link_to "#{item.asset.processed_name} (#{item.asset.symbol})", instrument_url(item.asset.symbol) %></strong><br>
       <%= alert_condition_summary(item.alert) %><br>
       <span style="color: #5A5752; font-size: 14px;"><%= alert_current_values(item.values) %></span>
-      <% if item.paused? %><br><%= t("indicator_alert_mailer.triggered.paused") %><% end %>
+      <% if item.finished? %><br><%= t("indicator_alert_mailer.triggered.paused") %><% end %>
     </li>
   <% end %>
 </ul>
