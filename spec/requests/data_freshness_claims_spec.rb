@@ -2,8 +2,8 @@
 
 require "rails_helper"
 
-# Prices import once a day (config/recurring.yml), so public copy must not promise anything fresher. Only the live
-# price has fresher words, in live_quotes.*.yml, and it shows them with the time of the price (ADR 0026).
+# Everything but the price itself is computed from closes imported once a day, and a current price can be 15 minutes
+# late. Only live_quotes.*.yml has fresher words, and shows them with the time of the price (ADR 0026).
 RSpec.describe "Data freshness claims" do
   let(:overclaim) { /real[- ]?time|temps[- ]r[ée]el|\ben direct\b|\blive (?:prices?|exchange rates?|quotes?|data)\b/i }
 
@@ -19,8 +19,9 @@ RSpec.describe "Data freshness claims" do
     {
       "/" => /daily closing prices/,
       "/fr" => /cours de clôture quotidiens/,
-      "/instruments/AAPL" => /end-of-day price/,
-      "/fr/instruments/AAPL" => /cours de clôture/
+      "/instruments/AAPL" => /current price/,
+      "/fr/instruments/AAPL" => /prix actuel/,
+      "/about" => /computed on our servers from daily closes/
     }.each do |path, honest_wording|
       it "states the data cadence on #{path}" do
         get path

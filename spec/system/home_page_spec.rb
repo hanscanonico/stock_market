@@ -150,7 +150,7 @@ RSpec.describe "Home page" do
       visit "/fr"
 
       expect(page).to have_title("Alertes e-mail et screener pour les marchés financiers | VantageLedger", exact: true)
-      expect(page).to have_css("meta[name='description'][content*='une action remplit']", visible: :all)
+      expect(page).to have_css("meta[name='description'][content*='une action atteint votre prix']", visible: :all)
       within(".site-footer") { expect(page).to have_text("marchés financiers") }
     end
   end

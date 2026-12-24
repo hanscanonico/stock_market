@@ -8,10 +8,10 @@ en:
     default_description: "Track stocks, ETFs, crypto, forex, commodities and interest rates. Simulate investment strategies with VantageLedger."
     homepage:
       title: "Email alerts and screens for US stocks"
-      description: "Get an email when a US stock meets your conditions: RSI, MACD, moving averages and more. Alerts and screens on daily closing prices."
+      description: "Get an email when a US stock reaches your price, or meets a condition on its RSI, MACD or moving averages. Indicators and screens use daily closing prices."
     instruments:
       title: "Financial Instruments"
-      description: "Browse stocks, ETFs, crypto, indices, forex, commodities and interest rates with prices updated daily."
+      description: "Browse stocks, ETFs, crypto, indices, forex, commodities and interest rates, with current prices while markets are open."
     asset:
       title: "%{name} (%{symbol}) - Price & Chart"
       description: "%{name} (%{symbol}) price chart, historical data, and statistics."
@@ -19,13 +19,13 @@ en:
       title: "Investment Simulation"
       description: "Simulate dollar-cost averaging on stocks, crypto, and more."
     asset_intro:
-      stock: "%{name} (%{symbol}) — end-of-day price, historical chart, and key statistics for this stock."
-      crypto: "%{name} (%{symbol}) — daily price, historical chart, and performance data for this cryptocurrency."
+      stock: "%{name} (%{symbol}) — current price, historical chart, and key statistics for this stock."
+      crypto: "%{name} (%{symbol}) — current price, historical chart, and performance data for this cryptocurrency."
       index: "%{name} (%{symbol}) — track this market index with historical data and performance charts."
-      foreign_exchange: "%{name} (%{symbol}) — daily exchange rate, historical chart, and statistics for this currency pair."
-      commodity: "%{name} (%{symbol}) — daily price, historical chart, and market data for this commodity."
-      interest_rate: "%{name} (%{symbol}) — rate updated daily, historical trend, and chart for this interest rate."
-      etf: "%{name} (%{symbol}) — end-of-day price, historical performance, and data for this ETF."
+      foreign_exchange: "%{name} (%{symbol}) — current exchange rate, historical chart, and statistics for this currency pair."
+      commodity: "%{name} (%{symbol}) — current price, historical chart, and market data for this commodity."
+      interest_rate: "%{name} (%{symbol}) — current rate, historical trend, and chart for this interest rate."
+      etf: "%{name} (%{symbol}) — current price, historical performance, and data for this ETF."
     simulation_intro: "Simulate a dollar-cost averaging (DCA) strategy on any asset. Enter your monthly amount and period to see projected growth based on real historical data."
     alerts:
       description: "Get an email when an asset reaches your price, or when an indicator such as RSI, MACD or a moving average meets your condition."
@@ -59,7 +59,7 @@ en:
       site: "US stocks, after every close: charts, screens, backtests and email alerts"
       arena: "Can any strategy beat the S&P 500? AI models and trading rules, scored daily with fake money"
     llms_txt:
-      summary: "VantageLedger tracks stocks, ETFs, crypto, indices, forex, commodities and interest rates on daily closing prices, with technical indicator charts, screeners, email alerts, DCA simulations, a fake-money trading-agent leaderboard and free data-backed investing guides in English and French."
+      summary: "VantageLedger tracks stocks, ETFs, crypto, indices, forex, commodities and interest rates, with current prices while markets are open, technical indicator charts on daily closes, screeners, email alerts, DCA simulations, a fake-money trading-agent leaderboard and free data-backed investing guides in English and French."
       sections: "Main sections"
       articles: "Investing guides"
       french_articles: "Investing guides in French"
@@ -711,7 +711,7 @@ en:
   homepage:
     hero:
       headline: "Get an email when a US stock meets your conditions"
-      subtitle: "Set a condition, like RSI crossing below 30. We check it after every market close and email you when it's met. The screener finds the stocks that already meet it."
+      subtitle: "Set a price to reach, which we check every five minutes, or a condition such as the RSI falling below 30, which we check after every market close. The screener finds the stocks that already meet one."
       cta: "Create a free account"
       no_account: "No account needed"
       claude: "Trading fake money, its models beat the index in %{beaten} of %{finished} rounds."
