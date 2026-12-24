@@ -10,7 +10,7 @@ class CheckSessionAlertsJob < ApplicationJob
         low, high = live.low_and_high
         { asset_id: alert.asset_id, price: live.price, low: low, high: high, at: live.local_time }.compact
       end
-      IndicatorAlertMailer.triggered(user, fired.map(&:first), prices).deliver_later
+      IndicatorAlertMailer.triggered(user, fired.map { |alert, _live| alert.id }, prices).deliver_later
     end
   end
 end

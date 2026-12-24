@@ -72,6 +72,19 @@ RSpec.describe IndicatorAlertMailer do
     end
   end
 
+  context "with an alert deleted before the email left" do
+    let(:kept) { price_alert(create(:stock, symbol: "KO")) }
+
+    it "tells of the others, or isn't sent", :aggregate_failures do
+      ids = [alerts.first.id, kept.id]
+      alerts.first.destroy!
+      expect(described_class.triggered(user, ids).subject).to eq("KO: SMA (3) is below 2,000.5")
+
+      kept.destroy!
+      expect(described_class.triggered(user, ids).message).to be_a(ActionMailer::Base::NullMail)
+    end
+  end
+
   context "with an alert set to go off once" do
     let(:alerts) { [price_alert(apple, repeat: false, active: false)] }
 

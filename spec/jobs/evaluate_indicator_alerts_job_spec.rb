@@ -90,7 +90,7 @@ RSpec.describe EvaluateIndicatorAlertsJob do
     end
 
     it "emails about the close that came late, and not again about the others", :aggregate_failures do
-      expect(ActionMailer::MailDeliveryJob).to have_been_enqueued.once
+      expect(EmailDeliveryJob).to have_been_enqueued.once
       create(:stock_value, asset: late_asset, date: Date.yesterday, close: 90.0, open: 89.5, high: 91.0, low: 89.0)
 
       expect { described_class.perform_now }.to have_enqueued_mail(IndicatorAlertMailer, :triggered).once.with(late_owner, anything)
@@ -225,7 +225,7 @@ RSpec.describe EvaluateIndicatorAlertsJob do
     it "doesn't fire it, and still emails the other alert's owner" do
       expect { described_class.perform_now }
         .to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
-        .with(other_user, [good_alert])
+        .with(other_user, [good_alert.id])
 
       expect(bad_alert.reload.last_triggered_at).to be_nil
     end
@@ -290,9 +290,9 @@ RSpec.describe EvaluateIndicatorAlertsJob do
     it "fires and emails both owners" do
       expect { described_class.perform_now }
         .to have_enqueued_mail(IndicatorAlertMailer, :triggered)
-        .with(stock_owner, [rsi_alert])
+        .with(stock_owner, [rsi_alert.id])
         .and have_enqueued_mail(IndicatorAlertMailer, :triggered)
-        .with(crypto_owner, [force_alert])
+        .with(crypto_owner, [force_alert.id])
     end
 
     it "marks the oversized alert as fired with no stored value" do
@@ -310,7 +310,7 @@ RSpec.describe EvaluateIndicatorAlertsJob do
 
     before do
       create_values(asset)
-      skip_sentry_job_wrapper(described_class, ActionMailer::MailDeliveryJob)
+      skip_sentry_job_wrapper(described_class, EmailDeliveryJob)
       allow(Sentry).to receive_messages(initialized?: true, capture_exception: nil)
       allow(Indicators::ConditionEvaluationService).to receive(:answers).and_wrap_original do |original, pairs|
         loaded = pairs.map(&:first).find { |alert| alert == bad_alert }
@@ -322,7 +322,7 @@ RSpec.describe EvaluateIndicatorAlertsJob do
     it "still fires and emails the other alerts" do
       expect { described_class.perform_now }
         .to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
-        .with(other_user, [good_alert])
+        .with(other_user, [good_alert.id])
     end
 
     it "reports the error to Sentry" do
