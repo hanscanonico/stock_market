@@ -18,11 +18,15 @@ module SeoHelper
     "#{SITE_URL}#{SHARE_CARD_PATHS.fetch("#{card}-#{I18n.locale}")}"
   end
 
+  # For pages that search engines don't list. The others say more, through set_seo.
+  def page_title(title)
+    "#{title} | #{SITE_NAME}".tap { |full_title| content_for(:title, full_title) }
+  end
+
   # +alternates+ ({ hreflang => url }) is for pages whose twins differ by more than the /fr prefix, such as
   # articles with a slug per locale. +article+ ({ published_time:, modified_time:, section: }) marks an article.
   def set_seo(title:, description:, canonical: nil, noindex: false, alternates: nil, article: nil, share_card: nil)
-    full_title = "#{title} | #{SITE_NAME}"
-    content_for(:title, full_title)
+    full_title = page_title(title)
 
     canonical_url = absolute_canonical(canonical)
     provide(:alternate_locale_path, URI(alternates.fetch(alternate_locale.to_s)).path) if alternates

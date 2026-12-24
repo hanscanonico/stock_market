@@ -154,10 +154,12 @@ en:
           arena_check: "Your backtests run again with other numbers, to see if the result holds up"
           backtests: "%{count} strategy backtests per day"
     success:
+      title: "Your Pro plan"
       pending: "Your payment is being processed. Pro features will be available shortly."
       confirmed: "Welcome to Pro! All features are now unlocked."
       back: "Go to the app"
     cancel:
+      title: "Checkout cancelled"
       message: "Checkout cancelled. You can upgrade anytime."
 
   categories:
