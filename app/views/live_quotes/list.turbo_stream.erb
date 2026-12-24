@@ -1,1 +1,4 @@
 <%= render "live_quotes/list_rows", list: @list %>
+<% if (chart = @list.pair_chart) && !chart.awaited? %>
+  <%= turbo_stream.update "pair_chart", method: :morph, partial: "live_quotes/pair_chart", locals: { chart: chart } %>
+<% end %>

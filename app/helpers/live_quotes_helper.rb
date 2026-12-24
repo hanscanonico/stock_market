@@ -25,6 +25,7 @@ module LiveQuotesHelper
     options = { symbols: list.symbols.join(",") }
     options[:extended_hours] = false unless list.extended_hours
     options[:drawn] = true if list.drawn
+    options[:compared] = true if list.compared
     options
   end
 
@@ -44,6 +45,17 @@ module LiveQuotesHelper
       [across.round(1), down.round(1),
        "#{l(at, format: t("live_quotes.#{chart.period}.moment"))} · #{instrument_price(asset, price)}"]
     end
+  end
+
+  # The dot of a single line has no place on two.
+  def pair_readings(chart)
+    chart.readings.map do |across, at, changes|
+      [across.round(1), 0, [l(at, format: t("live_quotes.day.moment")), *pair_changes(chart, changes)].join(" · ")]
+    end
+  end
+
+  def pair_changes(chart, changes)
+    chart.lines.zip(changes).map { |line, change| "#{line.symbol} #{signed_change(change)}" }
   end
 
   def list_price_note(list)
