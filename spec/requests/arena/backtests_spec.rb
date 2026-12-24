@@ -257,6 +257,42 @@ RSpec.describe "Arena::Backtests" do
       expect(response.body).to include('name="robots" content="noindex')
     end
 
+    context "with rounds" do
+      let(:backtest) { create(:arena_backtest, :succeeded, starts_on: Date.new(2025, 3, 5), rounds_count: 2) }
+
+      def results(settled:, language: "en")
+        %w[2025-03-05 2025-03-10 2025-03-17 2025-03-24].each.with_index(1) do |day, position|
+          backtest.rounds.create!(position: position, started_on: day, ends_on: Date.iso8601(day).end_of_week, final_value: 101_000,
+                                  status: position <= settled ? "settled" : "open", starting_cash: 100_000, return_pct: 1,
+                                  fees_paid: 0, trades_count: 0, trades: [])
+        end
+        get arena_backtest_path(backtest), headers: { "Accept-Language" => language }
+        page = response.parsed_body
+        [page.css(".arena-stat").map { |stat| stat.text.squish }, page.css("#rounds tbody tr").map { |row| row.css("td")[1].text.squish }]
+      end
+
+      it "names full rounds and marks the first one, once left out of the figures", :aggregate_failures do
+        figures, rows = results(settled: 3)
+
+        expect(figures).to include("Full rounds 2")
+        expect(rows.map { |row| row.end_with?("Not a full round") }).to eq([true, false, false, false])
+      end
+
+      it "says so in French" do
+        figures, rows = results(settled: 3, language: "fr")
+
+        expect(figures).to include("Manches complètes 2")
+        expect(rows.first).to end_with("Manche incomplète")
+      end
+
+      it "names settled rounds and marks none with every one of them in the figures", :aggregate_failures do
+        figures, rows = results(settled: 2)
+
+        expect(figures).to include("Settled rounds 2")
+        expect(rows.join).not_to include("full round")
+      end
+    end
+
     it "gives a shared link's preview the result, once there is one", :aggregate_failures do
       description = -> { response.parsed_body.at("meta[property='og:description']")["content"] }
 

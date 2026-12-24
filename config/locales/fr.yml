@@ -1290,6 +1290,7 @@ fr:
       summary:
         became: "Ce que sont devenus %{amount}"
         rounds: "Manches clôturées"
+        full_rounds: "Manches complètes"
         win_rate: "%{rate} des manches gagnantes"
         best: "Meilleure manche"
         worst: "Pire manche"

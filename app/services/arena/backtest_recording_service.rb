@@ -11,11 +11,12 @@ module Arena
     end
 
     def call
+      results = summary
       Backtest.transaction do
         @backtest.rounds.delete_all
         BacktestRound.insert_all!(round_rows) if @run.rounds.any?
         @backtest.rounds.reset # delete_all left it loaded and empty, and the random dates read the new trades
-        @backtest.update!(summary.merge(status: "succeeded", finished_at: Time.current))
+        @backtest.update!(results.merge(status: "succeeded", finished_at: Time.current))
         @backtest.update!(RandomDatesService.call(@backtest)&.to_h || RandomDates.members.index_with(nil))
       end
     end
@@ -71,9 +72,20 @@ module Arena
     end
 
     def round_summary
-      returns = @run.settled_rounds.map(&:return_pct)
+      returns = counted_rounds.map(&:return_pct)
       { rounds_count: returns.size, winning_rounds_count: returns.count(&:positive?), best_round_pct: returns.max,
         worst_round_pct: returns.min, average_round_pct: returns.empty? ? nil : returns.sum / returns.size }
+    end
+
+    # Only the first round can open after its block's first trading day; later ones open on it.
+    def counted_rounds
+      settled = @run.settled_rounds
+      settled.first && cut_at_start?(settled.first) ? settled.drop(1) : settled
+    end
+
+    def cut_at_start?(round)
+      block_start = Calendar.window_for(round.horizon, round.started_on)[:started_on]
+      Replay::Market.trading_days(block_start...round.started_on).exists?
     end
   end
 end

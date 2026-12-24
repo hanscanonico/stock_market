@@ -43,7 +43,8 @@
 
 <% unless page.continuous? %>
   <div class="arena-stats">
-    <%= render "arena/stat", label: t("arena.backtests.summary.rounds"), value: arena_count(page.rounds_count),
+    <%= render "arena/stat", label: page.round_left_out? ? t("arena.backtests.summary.full_rounds") : t("arena.backtests.summary.rounds"),
+                             value: arena_count(page.rounds_count),
                              note: (t("arena.backtests.summary.win_rate", rate: arena_share(page.win_rate_pct)) if page.averages?) %>
     <%= render "arena/stat", label: t("arena.backtests.summary.best"), value: arena_pct(page.best_round_pct),
                              tone: arena_return_class(page.best_round_pct) %>

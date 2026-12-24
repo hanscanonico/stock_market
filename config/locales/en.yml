@@ -1105,6 +1105,7 @@ en:
       summary:
         became: "%{amount} became"
         rounds: "Settled rounds"
+        full_rounds: "Full rounds"
         win_rate: "%{rate} of rounds won"
         best: "Best round"
         worst: "Worst round"

@@ -18,6 +18,7 @@
           <td class="text-sm">
             <%= arena_period(round).upcase_first %>
             <% unless round.status_settled? %><span class="badge badge-warning"><%= t("arena.backtests.rounds.open") %></span><% end %>
+            <% if page.left_out?(round) %><span class="block text-xs text-muted"><%= t("arena.record.partial") %></span><% end %>
           </td>
           <td class="font-mono text-sm text-right"><%= arena_money(round.final_value, precision: 2) %></td>
           <td class="font-mono text-sm text-right <%= arena_return_class(round.return_pct&.to_f) %>"><%= arena_pct(round.return_pct) %></td>
