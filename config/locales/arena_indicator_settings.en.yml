@@ -50,5 +50,8 @@ en:
           one: "Only 1 of the %{total} versions did better."
           other: "%{count} of the %{total} versions did better."
         note: "The percentage compares each version with the original. These versions are run again once a week, so the original's amount can differ a little from the one at the top of the page."
+      llms_txt:
+        title: "Are the usual RSI and moving average settings the best ones?"
+        description: "Well-known trading strategies, each run again over ten years of real daily prices with one number moved by 10% or 20%, such as the days of an average or the levels of the RSI: how often it left more money than the usual number. Every result as a CSV file."
       seo:
         title: "Best RSI and Moving Average Settings? %{total} Backtests"

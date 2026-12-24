@@ -136,6 +136,8 @@
 <h3>For crossovers</h3>
 <p>A shorter average crossing a longer one signals a change in trend. The best-known is the 50-day crossing above the 200-day, the <strong>golden cross</strong>, and its opposite, the <strong>death cross</strong>; see <%= link_to_article "golden-cross-death-cross" %>. Crossovers between two averages are slower than price-versus-average signals but produce fewer whipsaws.</p>
 
+<p>Short-term traders often use a faster pair, the 9-day and 21-day EMAs. We tested it on sixteen well-known assets over the ten years to December 2026, holding each one only while its 9-day EMA was above its 21-day EMA. It made more than simply holding on one of the sixteen, bitcoin, but its worst drop was smaller on fourteen. <%= link_to "See the 9/21 EMA crossover test", arena_example_path("ema-9-21") %>.</p>
+
 <p>You can track any of these without watching the chart: the <%= link_to "screener", screeners_path %> lists every asset where, for example, the 50-day SMA has just crossed above the 200-day, and an <%= link_to_alerts "indicator alert" %> can email you when it happens on a chosen asset.</p>
 
 <p class="article-cta"><%= link_to "Find moving-average crossovers", screeners_path, class: "btn btn-primary" %></p>
@@ -158,7 +160,7 @@
 <ul>
   <li><strong>Whipsaws in sideways markets.</strong> When prices range, they cross the average back and forth. Of the 186 times the S&amp;P 500 closed below its 200-day SMA between 1971 and October 2026, 111 lasted five sessions or fewer before it closed back above. Some traders require a close a few percent beyond the line, or two consecutive closes, before acting.</li>
   <li><strong>Lag at turning points.</strong> A long average confirms a new trend only after a sizable part of the move has happened.</li>
-  <li><strong>Optimizing the period.</strong> Searching for the "best" period on past data (say, a 163-day EMA) almost always finds one that worked historically and fails afterwards.</li>
+  <li><strong>Optimizing the period.</strong> Searching for the "best" period on past data (say, a 163-day EMA) almost always finds one that worked historically and fails afterwards. In our own tests on sixteen assets over ten years, changing the 200 days to 160, 180, 220 or 240 left more money 130 times and less 107 times (<%= link_to "see each setting", arena_indicator_settings_path %>).</li>
   <li><strong>Ignoring the slope.</strong> Price above a falling 200-day average is a weaker signal than price above a rising one.</li>
 </ul>
 

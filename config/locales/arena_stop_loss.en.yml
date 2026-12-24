@@ -48,5 +48,8 @@ en:
         heading: "Would a stop-loss help your strategy?"
         body: "Choose your rules, your assets and your stop-loss or trailing stop, then compare the results on real past prices."
         button: "Test a stop-loss"
+      llms_txt:
+        title: "Do stop-losses work? The same strategies with and without one"
+        description: "Well-known trading strategies, each run again over ten years of real daily prices with a stop-loss or a trailing stop of 5%, 10% and 20%: how often it left more money, less money or a smaller worst drop. Every result as a CSV file."
       seo:
         title: "Do Stop-Losses Work? %{total} Backtests Over 10 Years"

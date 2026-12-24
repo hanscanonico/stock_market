@@ -136,6 +136,8 @@
 <h3>Pour les croisements</h3>
 <p>Une moyenne courte qui croise une moyenne longue signale un changement de tendance. Le plus connu est le passage de la MM50 au-dessus de la MM200, le <strong>golden cross</strong>, et son inverse, le <strong>death cross</strong> ; voir <%= link_to_article "golden-cross-death-cross" %>. Les croisements entre deux moyennes sont plus lents que les croisements cours/moyenne, mais produisent moins de faux signaux.</p>
 
+<p>Les traders de court terme utilisent souvent une paire plus rapide, les EMA à 9 et 21 jours. Nous l'avons testée sur seize actifs connus et sur les dix ans allant jusqu'à décembre 2026, en ne détenant chacun que lorsque son EMA à 9 jours dépassait son EMA à 21 jours. Elle a rapporté plus que la simple détention sur un seul des seize, le bitcoin, mais sa pire chute a été plus petite sur quatorze. <%= link_to "Voir le test du croisement des EMA 9 et 21", arena_example_path("ema-9-21") %>.</p>
+
 <p>Vous pouvez suivre tout cela sans surveiller les graphiques : le <%= link_to "screener", screeners_path %> liste tous les actifs dont, par exemple, la SMA 50 vient de passer au-dessus de la SMA 200, et une <%= link_to_alerts "alerte sur indicateur" %> peut vous prévenir par e-mail quand cela se produit sur un actif choisi.</p>
 
 <p class="article-cta"><%= link_to "Trouver les croisements de moyennes mobiles", screeners_path, class: "btn btn-primary" %></p>
@@ -158,7 +160,7 @@
 <ul>
   <li><strong>Les faux signaux en range.</strong> Quand les cours évoluent sans tendance, ils traversent la moyenne dans les deux sens. Sur les 186 passages du S&amp;P 500 sous sa SMA 200 entre 1971 et octobre 2026, 111 ont duré cinq séances ou moins avant une nouvelle clôture au-dessus. Certains traders exigent une clôture à quelques pour cent au-delà de la ligne, ou deux clôtures consécutives, avant d'agir.</li>
   <li><strong>Le retard aux retournements.</strong> Une moyenne longue ne confirme une nouvelle tendance qu'une fois une bonne partie du mouvement réalisée.</li>
-  <li><strong>L'optimisation de la période.</strong> Chercher la « meilleure » période sur le passé (une EMA 163 jours, par exemple) trouve presque toujours un réglage qui a fonctionné hier et échoue ensuite.</li>
+  <li><strong>L'optimisation de la période.</strong> Chercher la « meilleure » période sur le passé (une EMA 163 jours, par exemple) trouve presque toujours un réglage qui a fonctionné hier et échoue ensuite. Dans nos propres tests, sur seize actifs et sur dix ans, remplacer les 200 jours par 160, 180, 220 ou 240 a laissé plus d'argent 130 fois et moins 107 fois (<%= link_to "voir chaque réglage", arena_indicator_settings_path %>).</li>
   <li><strong>Oublier la pente.</strong> Un cours au-dessus d'une MM200 descendante est un signal plus faible qu'au-dessus d'une MM200 montante.</li>
 </ul>
 
