@@ -430,6 +430,14 @@ RSpec.describe Assets::ChartWindow do
           expect(Indicators::ChartDatasetsService).to have_received(:call).once
         end
 
+        it "computes again once the code that draws indicators has changed" do
+          datasets
+          stub_const("Indicators::ChartDatasetsService::CODE", "after a deploy")
+          datasets
+
+          expect(Indicators::ChartDatasetsService).to have_received(:call).twice
+        end
+
         it "keeps the datasets of each indicator, period, setting, currency, start and end apart" do
           fx_pair = create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD")
           seed_asset_values(fx_pair, (1..history).map { |i| i.days.ago.to_date }) { { close: 2.0 } }

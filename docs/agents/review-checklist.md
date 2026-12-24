@@ -25,6 +25,9 @@ Check every item that touches the diff, and report a finding only when the diff 
   `cache_until_stock_sync` return a different value for the same key (a figure, a colour, a dataset
   option), it also moves the key: bump `CachedRead::CACHE_VERSION` or rename the block's namespace.
   Otherwise pages keep the old value until the next sync, for up to 25 hours, and no spec sees it.
+  The key of the indicators' charts moves alone when one of `Indicators::ChartDatasetsService::FILES`
+  changes. A change elsewhere that alters them (their bars, warmup or currency conversion) still needs
+  the bump, as do the other cached figures that a calculator works out.
   Adding, removing or renaming a member of a cached `Data` needs neither: an entry stored with the old
   members is read as a miss.
 - **Decisions.** If a change contradicts an ADR in `docs/adr/`, either the ADR is amended in the
