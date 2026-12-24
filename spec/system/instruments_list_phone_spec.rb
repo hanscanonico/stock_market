@@ -33,6 +33,14 @@ RSpec.describe "Instruments list on a phone", :js do
     JS
   end
 
+  # The arrow is a little higher than the figure, on the same line.
+  def broken_changes
+    page.evaluate_script(<<~JS)
+      [...document.querySelectorAll(".asset-table-change :is(.positive, .negative, .unchanged)")].filter((change) =>
+        change.offsetHeight > 2 * parseFloat(getComputedStyle(change).fontSize) + 6).map((change) => change.innerText)
+    JS
+  end
+
   def hidden_width
     page.evaluate_script("(e => e.scrollWidth - e.clientWidth)(document.querySelector('.assets-table-container'))")
   end
@@ -79,6 +87,20 @@ RSpec.describe "Instruments list on a phone", :js do
 
     expect(page).to have_css("td.asset-table-name", text: "Sui")
     expect(broken_words).to be_empty
+  end
+
+  it "keeps every change on one line on a phone held sideways, in the list and the watchlist", :aggregate_failures do
+    Asset.find_each { |asset| create(:watchlist_item, user: user, asset: asset) }
+    login_as(user, scope: :user)
+
+    [641, 700].product(%w[/instruments /fr/instruments /watchlist]).each do |width, path|
+      emulate_width(width)
+      visit path
+
+      expect(page).to have_css(".asset-table-change .positive", text: "+223.46%")
+      expect(broken_changes).to be_empty
+      expect(hidden_width).to eq(0)
+    end
   end
 
   it "keeps the category in a column of its own on a wide screen", :aggregate_failures do

@@ -2,7 +2,7 @@
   overflow-wrap: anywhere;
 }
 
-.stock-list .asset-table-change {
+:is(.stock-list, .instrument-list) .asset-table-change {
   white-space: nowrap;
 }
 
@@ -13,10 +13,6 @@
 @media (max-width: 640px) {
   .instrument-list .asset-table-symbol {
     overflow-wrap: anywhere;
-  }
-
-  .instrument-list .asset-table-change {
-    white-space: nowrap;
   }
 
   .instrument-list :is(td.asset-table-name, .asset-table-name-header, .asset-table-category),
@@ -36,6 +32,16 @@
   .asset-table-phone-category {
     font-size: var(--font-size-xs);
     color: var(--ink-faint);
+  }
+}
+
+@media (min-width: 641px) and (max-width: 768px) {
+  .instrument-list .assets-table :is(th, td) {
+    padding-inline: var(--space-2);
+  }
+
+  .instrument-list .assets-table th {
+    letter-spacing: normal;
   }
 }
 
