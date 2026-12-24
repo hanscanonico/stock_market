@@ -55,7 +55,7 @@ fr:
         all: "Les %{count} modèles"
         cases: "Cas"
         beat: "Mieux que le S&P 500"
-        note: "Un cas est un instrument acheté un jour donné. Il compte une seule fois, à la moyenne des achats de ce jour, même s'il a été acheté dans plusieurs manches. Un modèle qui le détenait déjà est compté comme d'accord. Un modèle dont toutes les places étaient prises le voulait peut-être aussi, mais il est compté comme ne le détenant pas. Les modèles choisissent dans une présélection presque identique : ils détiennent donc souvent les mêmes instruments. Les cas de jours proches se chevauchent : ce ne sont pas des résultats indépendants."
+        note: "Un cas est un instrument acheté un jour donné. Il compte une seule fois, à la moyenne des achats de ce jour, même s'il a été acheté dans plusieurs manches. Un modèle qui le détenait déjà est compté comme d'accord. Un modèle dont toutes les places étaient prises le voulait peut-être aussi, mais il n'est pas compté comme d'accord. Les modèles choisissent dans une présélection presque identique : ils détiennent donc souvent les mêmes instruments. Les cas de jours proches se chevauchent : ce ne sont pas des résultats indépendants."
       dataset:
         name: "Achats des modèles d'IA Claude dans l'Alpha Arena"
         description: "Tous les achats que des modèles Claude ont faits avec de l'argent fictif depuis le %{date} : le modèle, l'instrument, le jour, la raison donnée par le modèle, et la variation du cours ensuite, à côté de celle du S&P 500 sur la même période. Mis à jour chaque jour de bourse."

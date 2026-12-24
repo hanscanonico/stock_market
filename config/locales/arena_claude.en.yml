@@ -55,7 +55,7 @@ en:
         all: "All %{count} models"
         cases: "Cases"
         beat: "Beat the S&P 500"
-        note: "A case is one instrument bought on one day. It counts once, at the average of that day's purchases, even when it was bought in several rounds. A model that already held it counts as agreeing. A model whose places were all taken may have wanted it too, and counts as not holding it. The models choose from almost the same shortlist, so they often hold the same things. Cases from nearby days overlap, so they aren't independent results."
+        note: "A case is one instrument bought on one day. It counts once, at the average of that day's purchases, even when it was bought in several rounds. A model that already held it counts as agreeing. A model whose places were all taken may have wanted it too, but doesn't count as agreeing. The models choose from almost the same shortlist, so they often hold the same things. Cases from nearby days overlap, so they aren't independent results."
       dataset:
         name: "Purchases by Claude AI models in the Alpha Arena"
         description: "Every purchase that Claude models have made with fake money since %{date}: the model, the instrument, the day, the reason the model gave, and the change in price afterwards beside the S&P 500 over the same days. Updated every trading day."

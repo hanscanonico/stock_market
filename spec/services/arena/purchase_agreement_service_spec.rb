@@ -70,11 +70,20 @@ RSpec.describe Arena::PurchaseAgreementService do
     expect(rows.sole).to have_attributes(models: 1, cases: 1, change: be_within(0.01).of(-18.18))
   end
 
-  it "counts a model whose own purchase has no later close" do
+  it "counts a holder whose own purchase has no later close" do
+    rarely_priced = create(:stock, symbol: "NET")
+    close(rarely_priced, 0 => 10, 2 => 20)
+    buy(rarely_priced, by: :haiku)
+    buy(rarely_priced, by: :sonnet, sold: 1)
+
+    expect(rows.sole).to have_attributes(models: 2, cases: 1, change: 100)
+  end
+
+  it "does not count a model that sold on the day it bought" do
     buy(stock, by: :haiku)
     buy(stock, by: :sonnet, sold: 0)
 
-    expect(rows.sole).to have_attributes(models: 2, cases: 1, change: -10)
+    expect(rows.sole).to have_attributes(models: 1, cases: 1, change: -10)
   end
 
   it "leaves out a case without a later close" do
