@@ -9,7 +9,7 @@ module Arena
       return if @follows.empty? # stopped since the email was queued
 
       subject = @follows.many? ? t("arena.follow_mailer.moves.subject", count: @follows.size) : @follows.first.news
-      mail(to: user.email, subject: subject)
+      recurring_mail("arena_follows", user, subject: subject)
     end
   end
 end

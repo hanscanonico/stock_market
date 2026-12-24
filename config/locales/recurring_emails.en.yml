@@ -1,0 +1,20 @@
+en:
+  recurring_emails:
+    stop: "Stop these emails"
+    stopped: "Done. You won't get these emails anymore."
+    again: "Switch them on again"
+    indicator_alerts:
+      question: "Stop the emails about your alerts?"
+      what: "All your alerts will be paused. You keep them, and can switch each one on again."
+    saved_screeners:
+      question: "Stop the emails about your saved screens?"
+      what: "You keep your saved screens, without an email when they find new matches."
+    arena_follows:
+      question: "Stop the emails about the strategies you follow?"
+      what: "You will no longer follow any tested strategy. You can follow one again from its page."
+    arena_trades:
+      question: "Stop the emails about your agents' trades?"
+      what: "Your agents go on trading fake money, without an email when they buy or sell."
+    claude_trades:
+      question: "Stop the emails about what Claude buys and sells?"
+      what: "What Claude holds, and why, stays on its public page."

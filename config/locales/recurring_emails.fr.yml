@@ -1,0 +1,20 @@
+fr:
+  recurring_emails:
+    stop: "Arrêter ces e-mails"
+    stopped: "C'est fait. Vous ne recevrez plus ces e-mails."
+    again: "Les activer de nouveau"
+    indicator_alerts:
+      question: "Arrêter les e-mails de vos alertes ?"
+      what: "Toutes vos alertes seront mises en pause. Vous les gardez, et pouvez réactiver chacune d'elles."
+    saved_screeners:
+      question: "Arrêter les e-mails de vos screeners enregistrés ?"
+      what: "Vous gardez vos screeners enregistrés, sans e-mail quand ils trouvent de nouveaux résultats."
+    arena_follows:
+      question: "Arrêter les e-mails des stratégies que vous suivez ?"
+      what: "Vous ne suivrez plus aucune stratégie testée. Vous pourrez en suivre une de nouveau depuis sa page."
+    arena_trades:
+      question: "Arrêter les e-mails sur les transactions de vos agents ?"
+      what: "Vos agents continuent de jouer avec de l'argent fictif, sans e-mail quand ils achètent ou vendent."
+    claude_trades:
+      question: "Arrêter les e-mails sur ce que Claude achète et vend ?"
+      what: "Ce que Claude détient, et pourquoi, reste sur sa page publique."

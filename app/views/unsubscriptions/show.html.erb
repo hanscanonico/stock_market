@@ -1,0 +1,8 @@
+<% set_seo(title: t("recurring_emails.stop"), description: t("recurring_emails.#{@email.kind}.what"), noindex: true) %>
+
+<div class="container-narrow mt-6">
+  <h1 class="text-2xl font-semibold mb-3"><%= t("recurring_emails.#{@email.kind}.question") %></h1>
+  <p class="mb-4"><%= t("recurring_emails.#{@email.kind}.what") %></p>
+  <%= button_to t("recurring_emails.stop"), unsubscription_path(kind: params[:kind], token: params[:token]),
+                class: "btn btn-primary", data: { turbo: false } %>
+</div>

@@ -35,6 +35,18 @@ RSpec.describe ApplicationMailer do
     expect(html).to include('<html lang="fr">', "/fr/instruments/AAPL")
   end
 
+  it "gives the emails sent again and again a link and a header that stop them", :aggregate_failures do
+    stop = "http://example.com/unsubscribe/indicator_alerts/"
+    alert, screens, password = emails_to(create(:user, :pro)).values_at(0, 1, 3)
+
+    expect(alert["List-Unsubscribe"].decoded).to start_with("<#{stop}").and(end_with(">"))
+    expect(alert["List-Unsubscribe-Post"].decoded).to eq("List-Unsubscribe=One-Click")
+    expect([alert.html_part, alert.text_part].map(&:decoded)).to all(include(stop))
+    expect(screens["List-Unsubscribe"].decoded).to include("/unsubscribe/saved_screeners/")
+    expect(password["List-Unsubscribe"]).to be_nil
+    expect(password.body.decoded).not_to include("/unsubscribe/")
+  end
+
   it "lets an email take options by name" do
     mailer = Class.new(described_class) do
       def self.name = "ProbeMailer"

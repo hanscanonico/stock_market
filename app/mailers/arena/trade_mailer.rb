@@ -8,7 +8,7 @@ module Arena
       @email = TradeEmail.build(trade_ids: trade_ids)
       return if @email.agents.empty? # deleted since the email was queued
 
-      mail(to: user.email, subject: @email.subject)
+      recurring_mail("arena_trades", user, subject: @email.subject)
     end
   end
 end

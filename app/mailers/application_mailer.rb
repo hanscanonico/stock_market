@@ -12,4 +12,14 @@ class ApplicationMailer < ActionMailer::Base
   def default_url_options
     super.merge(LocalizedPath.url_options)
   end
+
+  private
+
+  # For an email sent again and again: a link that stops it without signing in, and the headers that give mail apps a
+  # button of their own (RFC 8058).
+  def recurring_mail(kind, user, subject:)
+    @stop_url = unsubscription_url(kind: kind, token: RecurringEmail.new(kind: kind, user: user).token)
+    headers("List-Unsubscribe" => "<#{@stop_url}>", "List-Unsubscribe-Post" => "List-Unsubscribe=One-Click")
+    mail(to: user.email, subject: subject)
+  end
 end

@@ -217,6 +217,8 @@ Rails.application.routes.draw do
 
   resources :consent_choices, only: :create
 
+  resource :unsubscription, path: "unsubscribe/:kind/:token", only: %i[show create]
+
   post "stripe/webhooks", to: "stripe_webhooks#create", as: :stripe_webhooks
 
   get "about", to: "pages#about", as: :about

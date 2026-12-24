@@ -15,7 +15,8 @@ RSpec.describe Arena::FollowMailer do
     expect(email.subject).to eq("“Golden cross” sold the Nasdaq-100 (QQQ)")
     [email.html_part, email.text_part].each do |part|
       expect(part.decoded).to include("“Golden cross” sold the Nasdaq-100 (QQQ)", "in cash since Apr 30, 2025",
-                                      "/alpha-arena/examples/golden-cross/qqq", "advice to buy or sell", "/indicator_alerts#follows")
+                                      "/alpha-arena/examples/golden-cross/qqq", "advice to buy or sell", "/indicator_alerts#follows",
+                                      "/unsubscribe/arena_follows/")
     end
   end
 
