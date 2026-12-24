@@ -1,12 +1,12 @@
 fr:
   arena:
     trade_record:
-      won: "Transactions gagnantes"
+      won: "Taux de réussite"
       won_of: "%{won} sur %{closed} positions revendues"
       few: "%{won} sur %{closed}"
       few_note:
-        one: "position revendue, trop peu pour un taux"
-        other: "positions revendues, trop peu pour un taux"
+        one: "position revendue, trop peu pour un pourcentage"
+        other: "positions revendues, trop peu pour un pourcentage"
       average_win: "Gain moyen"
       average_loss: "Perte moyenne"
       after_costs: "frais compris"

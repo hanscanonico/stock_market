@@ -14,20 +14,20 @@ fr:
         highest: "Plus de %{from}"
         tests: "Tests"
         beat: "Mieux que conserver"
-        kept: "Montant final / conservation"
+        kept: "Montant final / actif conservé"
         note: "Le montant final et le temps investi sont des médianes, la valeur du milieu de chaque groupe. Un montant final de 50 % signifie que la stratégie finit avec la moitié de ce que donnait la simple conservation."
       on_stocks:
         answer: "Sur %{stocks} actions américaines, les stratégies rapportent plus que la simple conservation dans %{often} des tests où elles gagnent plus d'une transaction sur deux, et dans %{seldom} des autres."
         scope: "%{strategies} stratégies connues, un actif à la fois\_: d'abord sur %{stocks} actions américaines, puis sur %{assets} actifs connus, comme le S&P 500, l'or et le bitcoin."
         lost: "%{often} des tests qui gagnent plus d'une transaction sur deux finissent en perte, contre %{seldom} des autres."
-        note: "La part de transactions gagnantes porte sur toutes les positions revendues sur ces actions. Le montant final typique est ce que sont devenus %{stake}\_: la moitié des actions finissent au-dessus, l'autre moitié en dessous."
+        note: "Le taux de réussite porte sur toutes les positions revendues sur ces actions. Le montant final typique est ce que sont devenus %{stake}\_: la moitié des actions finissent au-dessus, l'autre moitié en dessous."
         drops: "Pour la plus forte baisse, c'est une autre histoire\_: elle a été moins profonde qu'en conservant l'action dans %{calmer} des %{total} tests sur les actions américaines."
         closed: "Une position encore ouverte le dernier jour ne compte pas comme une transaction. Les tests qui ont revendu moins de %{count} positions sont laissés hors des groupes et des totaux, mais pas du tableau par stratégie."
       one_asset:
         heading: "Les taux de réussite sur le S&P 500"
       every_test:
         heading: "Le taux de réussite de chaque test"
-        legend: "La part de transactions gagnantes. En vert et en gras\_: le test fait aussi mieux que la simple conservation de l'actif. Sous %{count} positions revendues, le compte remplace le taux."
+        legend: "La part des positions revendues avec un gain. En vert et en gras\_: le test fait aussi mieux que la simple conservation de l'actif. Sous %{count} positions revendues, le compte remplace le taux."
         winner: "%{result}, et mieux que conserver"
       why:
         heading: "Pourquoi un taux de réussite élevé ne suffit pas"

@@ -11,21 +11,21 @@ fr:
       ranking:
         heading: "Le classement"
         place: "Place moyenne"
-        top: "Dans les %{count} premières"
-        annual: "Rendement annuel"
-        beat: "Mieux que la conservation"
-        note: "Le rendement annuel est la médiane, la valeur du milieu parmi les actifs, après frais de transaction."
+        top: "Dans le top %{count}"
+        annual: "Par an"
+        beat: "Mieux que conserver"
+        note: "Le rendement par an est la médiane, la valeur du milieu parmi les actifs, après frais de transaction."
       habits:
         heading: "Ce qui distingue les meilleures"
         answer: "Les %{count} premières étaient investies %{first} du temps. Pour les %{count} dernières, c'était %{last}."
         invested: "Temps investi"
-        won: "Transactions gagnantes"
+        won: "Taux de réussite"
         drop: "Plus forte baisse"
-        note: "Ces chiffres sont des médianes parmi les actifs, dans l'ordre du classement. Les transactions gagnantes laissent de côté les tests qui ont revendu moins de %{count} positions."
+        note: "Ces chiffres sont des médianes parmi les actifs, dans l'ordre du classement. Le taux de réussite laisse de côté les tests qui ont revendu moins de %{count} positions."
       winners:
         heading: "La meilleure stratégie sur chaque actif"
         best: "Meilleure stratégie"
-        note: "Le rendement annuel de la meilleure stratégie et de la simple conservation de l'actif. En vert et en gras\_: la stratégie a rapporté plus."
+        note: "Le rendement par an de la meilleure stratégie et de la simple conservation de l'actif. En vert et en gras\_: la stratégie a rapporté plus."
       why:
         heading: "Pourquoi elles finissent dans cet ordre"
         trend: "Une stratégie qui suit la tendance achète tard et vend tard, mais elle reste investie pendant que le prix monte. La plupart de ces actifs ont beaucoup monté sur la période\_: c'est donc le temps passé sur le marché qui a le plus compté."
@@ -41,4 +41,4 @@ fr:
       seo_title: "Meilleure stratégie de trading\_: %{strategies} stratégies classées sur %{assets} actifs"
       llms_txt:
         title: "Quelle est la meilleure stratégie de trading\_?"
-        description: "Des stratégies de trading connues, classées sur les mêmes actifs et les mêmes années\_: place moyenne, rendement annuel, temps investi, transactions gagnantes et plus forte baisse, à côté de la simple conservation, et la meilleure stratégie sur chaque actif."
+        description: "Des stratégies de trading connues, classées sur les mêmes actifs et les mêmes années\_: place moyenne, rendement annuel, temps investi, taux de réussite et plus forte baisse, à côté de la simple conservation, et la meilleure stratégie sur chaque actif."
