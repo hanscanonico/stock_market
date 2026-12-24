@@ -19,6 +19,7 @@ fr:
       gcf: "Or"
       eurusdx: "EUR/USD"
     list_note: "Les prix suivent les marchés pendant leur ouverture. Les autres sont des clôtures quotidiennes, avec leur date, ou le prix d'une transaction plus récente hors séance."
+    session_list_note: "Les prix suivent les marchés pendant leur ouverture. Les autres sont des clôtures quotidiennes, avec leur date."
     clock: "%H:%M"
     time: "%{date}, %{time} %{place}"
     place: "à %{city}"

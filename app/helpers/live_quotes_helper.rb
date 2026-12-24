@@ -25,8 +25,9 @@ module LiveQuotesHelper
   end
 
   def list_price_note(list)
-    followed = LiveQuotes::Board.enabled? && list.symbols.any?
-    followed ? t("live_quotes.list_note") : t("assets.index.price_note")
+    return t("assets.index.price_note") unless LiveQuotes::Board.enabled? && list.symbols.any?
+
+    list.extended_hours ? t("live_quotes.list_note") : t("live_quotes.session_list_note")
   end
 
   # In the width of a third of a phone.
