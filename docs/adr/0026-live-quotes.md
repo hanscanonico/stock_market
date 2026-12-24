@@ -47,6 +47,8 @@ many requests could get the server refused.
   of the title, fetched once a minute for an hour.
 - **On instrument pages, in the lists, beside alerts, on comparison pages, above the history of the indexes, in
   simulations that run up to today, and in the strip of main markets above the home page.** The strip's six markets take one request, whoever looks. Gold, coins and currencies keep it moving while stock markets are closed.
+- **French instrument pages give a dollar price in euros too**, at the rate they name: the current one of
+  `EURUSD=X`, asked for alone and shared by every page, or that of its last daily price.
 - **The import comes first.** Live requests stop while a bulk sync runs, for one minute after a failure and
   for 15 minutes once the source refuses us. There are never more than 30 a minute, and lists take 20 of
   them at most. A symbol left out of an answer is no failure: it is left alone for five

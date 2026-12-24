@@ -47,6 +47,12 @@ module LiveQuotes
     def closes_within?(time) = moving? && @quote.closes_at.between?(@now, @now + time)
     def date = quoted? ? local_time.to_date : asset.current_price_date
 
+    def in_euros
+      return @in_euros if defined?(@in_euros)
+
+      @in_euros = EuroPrice.for(self)
+    end
+
     def returns_strip
       @returns_strip ||= Assets::ReturnsStripService.call(asset: asset, newest: ([date, price] if ahead_of_closes?))
     end

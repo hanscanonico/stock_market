@@ -1,0 +1,4 @@
+<p class="asset-price-meta">
+  <span class="asset-price-local"><%= t("live_quotes.in_euros.price", price: format_asset_price(euros.amount, "EUR")) %></span>
+  <span class="asset-price-rate"><%= t("live_quotes.in_euros.rate", rate: pair_price(euros.dollars_per_euro, "USD")) %></span>
+</p>

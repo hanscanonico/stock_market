@@ -4,6 +4,7 @@
   <div>
     <% if live.quoted? %>
       <div class="asset-price"><%= instrument_price(asset, live.price) %></div>
+      <%= render "live_quotes/euro_price", euros: live.in_euros if euros_shown? && live.in_euros %>
       <p class="asset-price-meta">
         <span class="live-quote-status is-<%= shown_status(live.status) %>"><%= t("live_quotes.status.#{shown_status(live.status)}") %></span>
         · <%= live_quote_time(live.local_time) %>
@@ -27,6 +28,7 @@
     <% else %>
       <% if asset.current_price %>
         <div class="asset-price"><%= instrument_price(asset, live.price) %></div>
+        <%= render "live_quotes/euro_price", euros: live.in_euros if euros_shown? && live.in_euros %>
         <% if asset.current_price_date %>
           <p class="asset-price-meta"><%= t("assets.show.price_meta", date: l(asset.current_price_date, format: :session)) %></p>
         <% end %>

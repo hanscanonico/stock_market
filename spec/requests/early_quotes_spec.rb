@@ -26,6 +26,25 @@ RSpec.describe "Prices asked for as a page opens" do
     end
   end
 
+  it "asks for the rate of the euro too on a French page alone", :aggregate_failures do
+    create(:foreign_exchange, symbol: "EURUSD=X", currency: "USD", current_price: 1.07, current_price_date: 1.day.ago.to_date)
+    Asset.where(symbol: %w[AAPL MSFT]).find_each { |asset| asset.update!(currency: "USD") }
+    get "/instruments/MSFT", headers: opening
+    expect(asked).to eq([["RefreshLiveQuotesJob", %w[MSFT], true]])
+
+    clear_enqueued_jobs
+    get "/fr/instruments/AAPL", headers: opening
+    expect(asked).to eq([["RefreshLiveQuotesJob", %w[AAPL], true], ["RefreshLiveQuotesJob", %w[EURUSD=X], false]])
+
+    publish(live_quote("AAPL", points: [[1.minute.ago, 110.0]]))
+    get "/fr/instruments/AAPL/live-quote"
+    expect(response.headers["X-Next-Update"]).to eq("1")
+
+    publish(live_quote("EURUSD=X", price: 1.08))
+    get "/fr/instruments/AAPL/live-quote"
+    expect(response.headers["X-Next-Update"]).to eq("15")
+  end
+
   {
     "/instruments/AAPL" => [["RefreshLiveQuotesJob", %w[AAPL], true]],
     "/" => [["RefreshLiveQuotesJob", %w[AAPL MSFT ^GSPC], true]],

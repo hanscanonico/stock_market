@@ -64,6 +64,9 @@ module LiveQuotesHelper
     list.extended_hours ? t("live_quotes.list_note") : t("live_quotes.session_list_note")
   end
 
+  # Readers of the French pages mostly pay in euros.
+  def euros_shown? = I18n.locale == :fr
+
   # Sent by live_quotes_controller.js with each request of a page that its reader has paused.
   def prices_paused? = request.headers["X-Prices-Paused"].present?
 

@@ -27,6 +27,9 @@ fr:
     time: "%{date}, %{time} %{place}"
     place: "à %{city}"
     since: "depuis la clôture précédente"
+    in_euros:
+      price: "soit %{price}"
+      rate: "(€1 = %{rate})"
     largest:
       fall_so_far: "Si la journée s'arrêtait là, ce serait sa plus forte baisse en un jour depuis le %{since}."
       rise_so_far: "Si la journée s'arrêtait là, ce serait sa plus forte hausse en un jour depuis le %{since}."
