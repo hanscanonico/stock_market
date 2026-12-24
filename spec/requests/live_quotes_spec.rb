@@ -113,6 +113,79 @@ RSpec.describe "Live quotes" do
     end
   end
 
+  describe "a trade outside the session" do
+    let(:closing) { Time.utc(2026, 12, 23, 21) }
+
+    before { travel_to closing + 2.hours }
+
+    def publish_closed(session: nil, session_at: closing, **trade)
+      publish(live_quote("AAPL", price: 100.0, previous_close: 98.0, at: session_at, opens_at: closing - 6.5.hours, closes_at: closing,
+                                 extended: extended_hours(session, **trade)))
+    end
+
+    it "stands below the closing price, with its change since and its time", :aggregate_failures do
+      publish_closed(session: :after, price: 100.45, at: closing + 90.minutes)
+
+      expect(ask).to include("$100.00 Market closed · Dec 23, 2026, 4:00 PM in New York")
+      expect(ask).to include("since the previous close After hours $100.45 +0.45% from the close · Dec 23, 2026, 5:30 PM in New York")
+      expect(next_update).to eq(60)
+    end
+
+    it "speaks French", :aggregate_failures do
+      publish_closed(session: :after, price: 99.5, at: closing + 90.minutes)
+      expect(ask("/fr/instruments/AAPL/live-quote"))
+        .to include("Après la clôture $99.50 -0.50% depuis la clôture · 23 décembre 2026, 17:30 à New York")
+
+      publish_closed(session: :before, price: 101.0, at: closing + 13.hours)
+      expect(ask("/fr/instruments/AAPL/live-quote")).to include("Avant l'ouverture $101.00 +1.00%")
+    end
+
+    it "stays beside the daily close of its session, and leaves with the next one", :aggregate_failures do
+      publish_closed(session: :after, price: 100.45, at: closing + 90.minutes)
+      apple.update!(current_price_date: Date.new(2026, 12, 23))
+      expect(ask).to include("Daily close, Dec 23, 2026", "After hours $100.45")
+
+      apple.update!(current_price_date: Date.new(2026, 12, 24))
+      expect(ask).not_to include("After hours")
+    end
+
+    it "leaves the close and its change alone if the source starts its day over before the opening", :aggregate_failures do
+      apple.update!(current_price: 100, current_price_date: Date.new(2026, 12, 23), daily_change_percent: 2.04)
+      travel_to closing + 13.hours
+      publish(live_quote("AAPL", price: 100.0, previous_close: 100.0, at: closing, points: [],
+                                 opens_at: closing + 17.5.hours, closes_at: closing + 21.hours,
+                                 extended: extended_hours(:before, price: 101.0, at: closing + 13.hours - 1.minute)))
+
+      expect(ask).to start_with("$100.00 Daily close, Dec 23, 2026")
+      expect(ask).to include("+2.04% on Dec 23, 2026", "Pre-market $101.00 +1.00% from the close · Dec 24, 2026, 4:59 AM in New York")
+      expect(response.parsed_body.at_css(".day-chart")).to be_nil
+    end
+
+    it "leaves once the session has a price again" do
+      publish_closed(session: :before, price: 101.0, at: closing + 17.hours)
+      publish_closed(session_at: closing + 18.hours)
+
+      expect(ask).not_to include("Pre-market")
+    end
+
+    it "doesn't make the page late for the opening" do
+      travel_to closing + 17.5.hours - 45.seconds
+      hours = { opens_at: closing + 12.hours, closes_at: closing + 1.day }
+      publish(live_quote("AAPL", at: closing, opens_at: closing + 17.5.hours, closes_at: closing + 21.hours,
+                                 extended: extended_hours.with(**hours)))
+
+      ask
+      expect(next_update).to eq(45)
+    end
+
+    it "is absent while there is none, and the page still comes back for the first one", :aggregate_failures do
+      publish_closed
+
+      expect(ask).not_to include("After hours")
+      expect(next_update).to eq(60)
+    end
+  end
+
   it "speaks French at the French address" do
     publish(live_quote("AAPL", price: 97.0))
 

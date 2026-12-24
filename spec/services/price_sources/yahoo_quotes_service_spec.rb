@@ -117,6 +117,93 @@ RSpec.describe PriceSources::YahooQuotesService do
       expect(described_class.call(symbols: ["SHEL.L"], day: true, http: http).sole.points.map(&:last)).to eq([3.42, 3.43])
     end
 
+    describe "with trades outside the session" do
+      let(:closed) { 1_798_059_601 }
+      let(:pre) { { "start" => 1_798_016_400, "end" => 1_798_036_200 } }
+      let(:post) { { "start" => 1_798_059_600, "end" => 1_798_074_000 } }
+
+      before do
+        periods = { "currentTradingPeriod" => meta["currentTradingPeriod"].merge("pre" => pre, "post" => post),
+                    "tradingPeriods" => { "pre" => [[pre]], "post" => [[post]] } }
+        day["meta"] = day["meta"].merge("regularMarketTime" => closed, **periods)
+        travel_to Time.zone.at(closed + 3.hours)
+      end
+
+      def quote_after(*trades)
+        prices = { pre["start"] => 341.0, pre["end"] => 342.0, closed - 301 => 342.4, **trades.to_h }
+        day.merge!("timestamp" => prices.keys, "indicators" => { "quote" => [{ "close" => prices.values }] })
+        respond_with({ "spark" => { "result" => [{ "symbol" => "AAPL", "response" => [day] }] } }.to_json)
+        described_class.call(symbols: ["AAPL"], day: true, http: http).sole
+      end
+
+      it "keep them out of the session's prices" do
+        expect(quote_after([closed + 60, 343.5]).points.map(&:last)).to eq([342.0, 342.4])
+      end
+
+      it "give the last one, with its hours", :aggregate_failures do
+        after_hours = quote_after([closed + 60, 343.5], [closed + 7200, 342.65]).extended
+
+        expect(after_hours).to have_attributes(price: 342.65, at: Time.zone.at(closed + 7200), session: :after)
+        expect(after_hours).to have_attributes(opens_at: Time.utc(2026, 12, 23, 9), closes_at: Time.utc(2026, 12, 24, 1))
+      end
+
+      it "give the hours alone until the first one after the close" do
+        expect(quote_after.extended).to have_attributes(price: nil, at: nil, session: nil)
+      end
+
+      it "leave no price for the session if the answer has the morning alone", :aggregate_failures do
+        morning = pre.transform_values { |at| at + 1.day.to_i }
+        day["meta"]["tradingPeriods"] = { "pre" => [[morning]], "regular" => [[]], "post" => [[]] }
+        day.merge!("timestamp" => [morning["start"]], "indicators" => { "quote" => [{ "close" => [343.1] }] })
+        respond_with({ "spark" => { "result" => [{ "symbol" => "AAPL", "response" => [day] }] } }.to_json)
+        quote = described_class.call(symbols: ["AAPL"], day: true, http: http).sole
+
+        expect(quote).to have_attributes(price: 342.25, points: [], at: Time.zone.at(closed))
+        expect(quote.extended).to have_attributes(price: 343.1, session: :before)
+      end
+
+      context "with the current price alone, before the opening" do
+        let(:morning) { { "start" => 1_798_102_800, "end" => 1_798_122_600 } }
+
+        before { day["meta"]["currentTradingPeriod"]["pre"] = morning }
+
+        def before_the_opening(current, at: morning["start"] + 3.hours)
+          travel_to Time.zone.at(at)
+          day["meta"]["fulldayPrice"] = current
+          quote_after([closed + 7200, 342.6499939]).extended
+        end
+
+        it "give it, as of now" do
+          expect(before_the_opening(343.63)).to have_attributes(price: 343.63, at: Time.utc(2026, 12, 24, 12), session: :before)
+        end
+
+        it "give the last evening's trade until the morning's first one", :aggregate_failures do
+          [342.25, 342.65, nil].each do |repeated|
+            expect(before_the_opening(repeated)).to have_attributes(price: 342.6499939, at: Time.zone.at(closed + 7200), session: :after)
+          end
+        end
+
+        it "leave out the prices of the night and of the session", :aggregate_failures do
+          [morning["start"] - 1, morning["end"]].each do |at|
+            expect(before_the_opening(343.63, at: at)).to have_attributes(price: 342.6499939, session: :after)
+          end
+        end
+      end
+
+      it "are asked for with the day, and not for a list", :aggregate_failures do
+        expect(quote_after.extended).to be_present
+        expect(http).to have_received(:get).with(anything, hash_including(params: hash_including(includePrePost: true)))
+        expect(quotes("AAPL").sole.extended).to be_nil
+      end
+    end
+
+    it "have no trades outside the session for most symbols" do
+      day["meta"] = day["meta"].merge("tradingPeriods" => [[{ "start" => 1_798_036_200, "end" => 1_798_059_600 }]])
+      respond_with({ "spark" => { "result" => [{ "symbol" => "^GSPC", "response" => [day] }] } }.to_json)
+
+      expect(described_class.call(symbols: ["^GSPC"], day: true, http: http).sole.extended).to be_nil
+    end
+
     it "stay out of a list's quotes" do
       expect(quotes("AAPL").sole).to have_attributes(points: nil, drawn_at: nil, low: 340.4, high: 343.1)
     end

@@ -6,7 +6,7 @@ module LiveQuotes
     FEATURE = :live_quotes
     KEPT_FOR = 30.minutes
     ASKED_FOR = 10.seconds
-    UNKNOWN_FOR = 1.hour
+    UNKNOWN_FOR = 5.minutes
     REQUESTS_PER_MINUTE = 30
     # Lists cost the most requests, and must not use up those of the pages about one asset.
     LIST_REQUESTS_PER_MINUTE = 20
@@ -22,14 +22,9 @@ module LiveQuotes
         Rails.cache.read_multi(*symbols.map { |symbol| key(symbol) }).values.index_by(&:symbol)
       end
 
-      # The source answers from several caches, so a later answer can hold an older price.
       def write(quotes, asked:)
         kept = read(quotes.map(&:symbol))
-        newest = quotes.to_h do |quote|
-          known = [quote, kept[quote.symbol]].compact
-          [key(quote.symbol), known.max_by(&:at).with(fetched_at: quote.fetched_at, points: latest_points(known),
-                                                      drawn_at: known.filter_map(&:drawn_at).max)]
-        end
+        newest = quotes.to_h { |quote| [key(quote.symbol), quote.after(kept[quote.symbol])] }
         Rails.cache.write_multi(newest, expires_in: KEPT_FOR)
         settle(quotes.map(&:symbol), asked)
       end
@@ -65,8 +60,6 @@ module LiveQuotes
 
       private
 
-      def latest_points(quotes) = quotes.select(&:points).max_by(&:drawn_until)&.points
-
       # A symbol the source left out isn't asked for again at once.
       def settle(answered, asked)
         Rails.cache.delete_multi((asked & answered).map { |symbol| asked_key(symbol) })
@@ -88,7 +81,7 @@ module LiveQuotes
         Rails.cache.increment("live_quotes/#{counter}/#{minute}", 1, expires_in: 2.minutes).to_i.between?(1, most)
       end
 
-      def key(symbol) = "live_quotes/v2/#{symbol}"
+      def key(symbol) = "live_quotes/v3/#{symbol}"
       def asked_key(symbol) = "live_quotes/asked/#{symbol}"
     end
   end

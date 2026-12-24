@@ -352,6 +352,12 @@ button.category-pill {
   color: var(--ink-faint);
 }
 
+.extended-hours-price {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-semibold);
+  color: var(--ink);
+}
+
 .live-quote-status::before {
   content: "";
   display: inline-block;

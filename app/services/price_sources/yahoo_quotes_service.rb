@@ -9,6 +9,8 @@ module PriceSources
 
     SPARK_URL = "https://query2.finance.yahoo.com/v7/finance/spark"
     MAX_SYMBOLS = 20
+    PRICES = { interval: "1d" }.freeze
+    DAY = { interval: "5m", includePrePost: true }.freeze
 
     def initialize(symbols:, day: false, http: ImpersonatedHttpService.new)
       raise ArgumentError, "#{symbols.size} symbols, at most #{MAX_SYMBOLS}" if symbols.size > MAX_SYMBOLS
@@ -19,7 +21,7 @@ module PriceSources
     end
 
     def call
-      params = { symbols: @symbols.join(","), range: "1d", interval: @day ? "5m" : "1d" }
+      params = { symbols: @symbols.join(","), range: "1d", **(@day ? DAY : PRICES) }
       results(live_answer(SPARK_URL, params)).filter_map { |result| quote(result) }
     end
 

@@ -41,6 +41,30 @@ RSpec.describe LiveQuotes::Board do
     expect(described_class.read(%w[AAPL])["AAPL"].points.size).to eq(2)
   end
 
+  describe "a trade outside the session" do
+    let(:after_hours) { extended_hours(:after, price: 111.0, at: 1.minute.ago.round) }
+
+    before { publish(live_quote("AAPL", extended: after_hours)) }
+
+    def kept = described_class.read(%w[AAPL])["AAPL"].extended
+
+    it "stays after a quote for a list, and after an older answer", :aggregate_failures do
+      publish(live_quote("AAPL"))
+      expect(kept).to eq(after_hours)
+
+      publish(live_quote("AAPL", extended: extended_hours(:after, price: 112.0, at: 5.minutes.ago)))
+      expect(kept).to eq(after_hours)
+    end
+
+    it "stays until the first one of the next day, whose hours are already known" do
+      hours = { opens_at: after_hours.opens_at + 1.day, closes_at: after_hours.closes_at + 1.day }
+      publish(live_quote("AAPL", extended: extended_hours.with(**hours)))
+      publish(live_quote("AAPL", extended: after_hours))
+
+      expect(kept).to eq(after_hours.with(**hours))
+    end
+  end
+
   describe ".expected?" do
     before { freeze_time }
 
@@ -101,13 +125,14 @@ RSpec.describe LiveQuotes::Board do
       expect(asked.size).to eq(2)
     end
 
-    it "leaves a symbol the source doesn't know alone for an hour", :aggregate_failures do
-      publish(asked: %w[GONE])
-      described_class.ask_for(%w[GONE])
+    it "leaves a symbol without an answer alone for five minutes only, as it may come back", :aggregate_failures do
+      publish(live_quote("AAPL"))
+      publish(asked: %w[AAPL])
+      travel(4.minutes) { described_class.ask_for(%w[AAPL]) }
       expect(asked).to be_empty
 
-      travel(61.minutes) { described_class.ask_for(%w[GONE]) }
-      expect(asked).to eq([%w[GONE]])
+      travel(6.minutes) { described_class.ask_for(%w[AAPL]) }
+      expect(asked).to eq([%w[AAPL]])
     end
 
     it "asks for nothing during a pause", :aggregate_failures do

@@ -4,13 +4,30 @@ module LiveQuotes
   # An asset's price as its source last gave it, and the session it belongs to. +zone+ is the exchange's own.
   # +points+ are the session's prices, [seconds, price], as fetched at +drawn_at+, or nil if nobody asked for them.
   Quote = Data.define(:symbol, :price, :previous_close, :low, :high, :points, :drawn_at,
-                      :at, :zone, :opens_at, :closes_at, :fetched_at) do
-    def initialize(low: nil, high: nil, points: nil, drawn_at: nil, **) = super
+                      :at, :zone, :opens_at, :closes_at, :extended, :fetched_at) do
+    def initialize(low: nil, high: nil, points: nil, drawn_at: nil, extended: nil, **) = super
 
     def drawn_until = points&.last&.first.to_i
 
-    # A quote refreshed for a list keeps the points it had.
-    def undrawn?(now) = drawn_at.nil? || (trading?(now) && drawn_at < now - Quote::DRAWN_FOR)
+    # The source answers from several caches, so a later answer can hold an older price. One asked for a list has
+    # neither points nor a price outside the session, and those already known stay.
+    def after(kept)
+      known = [self, kept].compact
+      known.max_by(&:at).with(
+        fetched_at: fetched_at, drawn_at: known.filter_map(&:drawn_at).max,
+        points: known.select(&:points).max_by(&:drawn_until)&.points,
+        extended: ExtendedHours.latest(known.filter_map(&:extended))
+      )
+    end
+
+    def undrawn?(now)
+      return true if drawn_at.nil?
+      return drawn_at < now - Quote::EXTENDED_FRESH_FOR if extended_trading?(now)
+
+      trading?(now) && drawn_at < now - Quote::DRAWN_FOR
+    end
+
+    def extended_trading?(now) = extended.present? && extended.trading?(now) && !now.between?(opens_at, closes_at)
 
     def local_time = at.in_time_zone(zone)
 
@@ -39,5 +56,6 @@ module LiveQuotes
   Quote::SLOWEST_START = 45.minutes
   Quote::FRESH_FOR = 10.seconds
   Quote::DRAWN_FOR = 5.minutes
+  Quote::EXTENDED_FRESH_FOR = 50.seconds
   Quote::CLOSED_FRESH_FOR = 10.minutes
 end
