@@ -51,6 +51,18 @@ RSpec.describe IndicatorAlertMailer do
       end
     end
 
+    context "with an indicator that reads the day's high" do
+      let(:price) { super().merge(low: 1200.0, high: 1260.0) }
+      let(:alerts) do
+        [create(:indicator_alert, user: user, asset: apple, indicator_kind: "donchian_channels", period: 3, output: "upper",
+                                  last_triggered_bar_on: "2026-12-22")]
+      end
+
+      it "gives the value that high makes" do
+        expect(text.squish).to include("Upper band at 1,260")
+      end
+    end
+
     context "with a reader in French" do
       let(:locale) { "fr" }
 

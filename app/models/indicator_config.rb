@@ -18,7 +18,7 @@ IndicatorConfig = Struct.new(
   :lagging_outputs,
   :warmup_periods,
   :default_period,
-  :price_alone,
+  :day_so_far,
   keyword_init: true
 ) do
   def warmup_extra(resolved_params)
@@ -64,10 +64,12 @@ IndicatorConfig = Struct.new(
     2..[(bars / (1 + (self[:warmup_periods] || 0))).floor, IndicatorConfig::MAX_PERIOD].min
   end
 
-  # Whether a day in progress can be read from its price: the others need its open, high, low or volume.
-  def price_alone?
-    self[:price_alone] || false
-  end
+  # Whether a day in progress can be read: from its price, or from its high and low too (day_so_far: range). The others
+  # need its open or volume.
+  def reads_days_in_progress? = self[:day_so_far].present?
+
+  def needs_range? = self[:day_so_far] == "range"
+  def readable_from?(bar) = reads_days_in_progress? && (!needs_range? || [bar.high, bar.low].all?)
 
   def full_window?
     self[:full_window] || false
@@ -135,7 +137,7 @@ class << IndicatorConfig
   end
 
   VERBATIM_KEYS = %w[
-    abbr fixed_period full_window warmup_periods default_period periods paned pane price_alone
+    abbr fixed_period full_window warmup_periods default_period periods paned pane day_so_far
   ].freeze
 
   def build_config(kind, attrs)

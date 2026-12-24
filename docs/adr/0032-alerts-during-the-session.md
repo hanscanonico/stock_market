@@ -14,8 +14,10 @@ alerts page shows it (ADR 0030).
 - **The user asks for it, alert by alert** (`indicator_alerts.during_session`). A value read before the close can end
   the day on the other side, so the daily close stays the default. An alert checked during the session is still
   checked on the close.
-- **Only for indicators that need a price and nothing else** (`price_alone` in `config/indicators.yml`), on both sides
-  of the condition. The day's high, low and volume are not final before the close.
+- **Only for indicators that can read a day in progress** (`day_so_far` in `config/indicators.yml`), on both sides of the
+  condition. For 20 of the 48 the price is enough. 19 more need the day's high and low so far, which come with the price
+  of shares, ETFs, indexes and coins (ADR 0030), and wait for them in the first 10 minutes of a session. The other
+  nine need the day's volume or its open, and wait for the close.
 - **The current price stands for today's close**, after the stored closes. A crossing compares it with the last close.
   That takes the close of the day before, which the nightly sync brings: until then nothing is checked, nor shown on
   the alerts page. Coins wait from midnight to 04:15 UTC. After a holiday, shares and indexes count as complete if
@@ -35,8 +37,7 @@ alerts page shows it (ADR 0030).
   still change until then, and the email says so. `arena_follows.announced_on` keeps the day once
   the email has left, so the second run tries again one that failed. The email of 12:00 UTC (ADR 0021) then leaves
   out the trades already told, and says which ones didn't come. A follow that hasn't
-  had the news of the last close announces nothing, as it may hold the other position. Supertrend and Ichimoku need
-  the day's high and low, so their trades are only told at 12:00 UTC.
+  had the news of the last close announces nothing, as it may hold the other position.
 
 ## Consequences
 

@@ -210,13 +210,20 @@ RSpec.describe "Screens at current prices" do
       expect(update(address)).to include("value_now" => "Now 31.58, no longer a match")
     end
 
-    it "keeps to the closes for an indicator that needs more than a price", :aggregate_failures do
+    it "keeps to the closes for an indicator that needs the whole day", :aggregate_failures do
       publish(live_quote("DOWN", price: 60.39, previous_close: 61.0))
-      get "/screeners", params: { indicator_kind: "atr", period: 14, output: "value", comparator: "is_above", threshold: 0, category: "stock" }
+      get "/screeners", params: { indicator_kind: "mfi", period: 14, output: "value", comparator: "is_below", threshold: 50, category: "stock" }
 
       expect(response.body).to include("Matches and values are those of the daily closes, up to Dec 22, 2026.")
-      expect(rows.pluck(3)).to all(match(/\A[\d.]+\z/))
+      expect(rows.pluck(3)).to eq(["0.0"])
       expect(update(followed).keys).to eq(%w[live_price live_change value_now])
+    end
+
+    it "reads the day's high and low for an indicator that needs them", :aggregate_failures do
+      publish(live_quote("DOWN", price: 60.0, previous_close: 61.0, low: 59.0, high: 95.0))
+      get "/screeners", params: { indicator_kind: "williams_r", period: 14, output: "value", comparator: "is_below", threshold: -80, category: "stock" }
+
+      expect(update(followed)["value_now"]).to match(/\ANow -\d/)
     end
 
     it "only gives the values of a scan already run", :aggregate_failures do

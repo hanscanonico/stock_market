@@ -12,9 +12,9 @@ module Arena
     # Nil with current prices switched off.
     def self.build(positions) = (new(positions) if LiveQuotes::Board.enabled?)
 
-    # Nil for a list of assets, and for rules that wait for the close. +test+ is read with its last trade.
+    # Nil for a list of assets. +test+ is read with its last trade.
     def self.for_test(test)
-      return unless test.example_symbol && Rulebook.build(test.template.config).price_alone?
+      return unless test.example_symbol
 
       build([SignalsPage::Position.new(result: test, stance: Stance.after(test.last_trade))])
     end
@@ -36,9 +36,9 @@ module Arena
     def buying = trades.reject(&:held).group_by(&:example_symbol)
     def selling = trades.select(&:held).group_by(&:example_symbol)
 
-    # The strategies that need the whole day, not just its price.
+    # The strategies that need the day's high and low too, which come a little after its first prices.
     def waiting
-      @positions.reject { |position| rulebook(position).price_alone? || checked.include?(position) }
+      @positions.select { |position| days.key?(asset_of(position)) && checked.exclude?(position) }
                 .map { |position| template(position) }.uniq
     end
 
@@ -58,7 +58,7 @@ module Arena
 
     def new_price_for?(position)
       asset = asset_of(position)
-      next_closes.include?(asset) || (days.key?(asset) && rulebook(position).price_alone?)
+      next_closes.include?(asset) || (days.key?(asset) && rulebook(position).readable_from?(days[asset]))
     end
 
     # The assets whose next close is stored. After two, a test may have traded at the first.

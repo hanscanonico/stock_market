@@ -41,8 +41,11 @@ module Assets
 
     def self.bars = pluck(*Bar.members).map { |row| Bar.new(*row) }
 
-    # A day still in progress, as if it ended at +price+.
-    def self.bar_ending_at(price, on:) = Bar.new(date: on, close: type_for_attribute(:close).cast(price))
+    # A day still in progress, as if it ended at +price+. The source can send a price before the high or low it makes.
+    def self.bar_ending_at(price, on:, low: nil, high: nil)
+      close, low, high = [price, low, high].map { |value| type_for_attribute(:close).cast(value) }
+      Bar.new(date: on, close: close, low: (low if high)&.clamp(..close), high: (high if low)&.clamp(close..))
+    end
 
     # Only the columns indicators and the Arena read, and no records: a screen can read 750,000 bars.
     TrailingBar = Struct.new(:id, :asset_id, :date, :open, :high, :low, :close, :volume)

@@ -10,7 +10,8 @@ module IndicatorAlerts
                              .includes(:user, :asset).reject(&:in_cooldown?)
       prices = LiveQuotes::NewestPricesService.call(alerts.map(&:asset).uniq).select { |_, live| live.moving? }
       days = prices.transform_values(&:day_in_progress).compact
-      fired = FireService.call(alerts.select { |alert| days.key?(alert.asset_id) && alert.price_alone? }, newest: days)
+      readable = alerts.select { |alert| days[alert.asset_id]&.then { alert.readable_from?(it) } }
+      fired = FireService.call(readable, newest: days)
       fired.map { |alert| [alert, prices.fetch(alert.asset_id)] }
     end
   end

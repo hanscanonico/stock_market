@@ -8,7 +8,7 @@ module IndicatorAlerts
 
     def initialize(alerts, list)
       days = alerts.map(&:asset).uniq.to_h { |asset| [asset.id, list.price_of(asset)&.day_in_progress] }.compact
-      @alerts = alerts.select { |alert| days.key?(alert.asset_id) && alert.price_alone? }
+      @alerts = alerts.select { |alert| days[alert.asset_id]&.then { alert.readable_from?(it) } }
       @values = CurrentValues.build(alerts: @alerts, newest: days)
     end
 

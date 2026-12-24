@@ -7,7 +7,7 @@ en:
       description: "Email alerts on a stock's price or its RSI, checked every five minutes during the session, and on %{count} indicators after each close. One alert is free."
     llms_txt:
       title: "Stock alerts by email"
-      description: "Email alerts on a price to reach, checked every five minutes, and on technical indicators such as RSI, MACD and Bollinger Bands, checked after each daily close and, for some, during the session, with the US stocks that met four classic alerts at the last close."
+      description: "Email alerts on a price to reach, checked every five minutes, and on technical indicators such as RSI, MACD and Bollinger Bands, checked after each daily close and, for most, during the session, with the US stocks that met four classic alerts at the last close."
     title: "Stock alerts by email"
     intro: "Pick a stock and a price, such as $200, or a condition on a technical indicator, such as the RSI falling below 30. We email you when it is met, so you don't have to open the chart."
     create_price: "Set a price alert"
@@ -45,7 +45,7 @@ en:
     how_title: "How alerts work"
     how:
       price: "A price alert is checked every five minutes. The email says when the price was made, since some prices reach us 15 minutes late. The alert goes off once. A price reached only between two checks counts too for stocks, ETFs, indices and crypto, and can be missed for the others."
-      daily: "An indicator alert is checked on daily closing prices, once each close is in. The email leaves early the next morning, New York time. If you ask for it in the form, an alert on the RSI, the MACD or a moving average is also checked during the session, every five minutes."
+      daily: "An indicator alert is checked on daily closing prices, once each close is in. The email leaves early the next morning, New York time. If you ask for it in the form, it is also checked during the session, every five minutes. Indicators that use the day's volume wait for the close."
       once: "An indicator alert can stop after its first email or repeat. If it repeats, you choose how long it stays quiet between two emails, from 24 hours to 30 days."
       assets: "You can set one on any instrument we follow: stocks, ETFs, indices, crypto, currencies, commodities and interest rates."
       limits: "An alert tells you that a condition was met, not what the price will do next. It doesn't buy or sell anything."

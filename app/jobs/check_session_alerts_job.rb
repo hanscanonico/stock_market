@@ -7,7 +7,8 @@ class CheckSessionAlertsJob < ApplicationJob
   def perform
     IndicatorAlerts::SessionCheckService.call.group_by { |alert, _live| alert.user }.each do |user, fired|
       prices = fired.uniq { |alert, _live| alert.asset_id }.map do |alert, live|
-        { asset_id: alert.asset_id, price: live.price, at: live.local_time }
+        low, high = live.low_and_high
+        { asset_id: alert.asset_id, price: live.price, low: low, high: high, at: live.local_time }.compact
       end
       IndicatorAlertMailer.triggered(user, fired.map(&:first), prices).deliver_later
     end

@@ -39,9 +39,9 @@ module Indicators
       IndicatorConfig::REGISTRY[@kind.to_sym]&.rows_needed(period: @period, params: @params) || 0
     end
 
-    def price_alone?
-      @kind == "price" || (IndicatorConfig::REGISTRY[@kind.to_sym]&.price_alone? || false)
-    end
+    def reads_days_in_progress? = @kind == "price" || config&.reads_days_in_progress? || false
+    def needs_range? = config&.needs_range? || false
+    def readable_from?(bar) = @kind == "price" || config&.readable_from?(bar) || false
 
     def indicator_specs
       [self]
@@ -57,5 +57,9 @@ module Indicators
     alias == eql?
 
     delegate :hash, to: :spec_key
+
+    private
+
+    def config = IndicatorConfig::REGISTRY[@kind.to_sym]
   end
 end

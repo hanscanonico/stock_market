@@ -28,7 +28,7 @@ RSpec.describe "Arena signals at current prices" do
                           "Would sell", "S&P 500 (SPY): RSI 30 to 70"])
     expect(response.body).to include("3 tests have a new price. At that price, 3 would buy or sell.",
                                      "Some prices come 15 minutes late.")
-    expect(response.body).not_to include("Checked once a day only")
+    expect(response.body).not_to include("Not checked yet")
     expect(response.parsed_body.at_css("#live_signals")["data-live-quotes-url-value"]).to eq("/live-signals")
   end
 
@@ -38,7 +38,7 @@ RSpec.describe "Arena signals at current prices" do
     ask "/fr/live-signals"
 
     expect(traded).to eq(["Achats", "Aucun test", "Ventes", "Aucun test"])
-    expect(response.body).to include("2 tests ont un nouveau prix. À ce prix, aucun n&#39;achèterait", "Vérifiées une fois par jour seulement", "Supertrend")
+    expect(response.body).to include("2 tests ont un nouveau prix. À ce prix, aucun n&#39;achèterait", "Pas encore vérifiées, faute du plus haut et du plus bas du jour\u00a0: Supertrend.")
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
   end
 
@@ -107,14 +107,22 @@ RSpec.describe "Arena signals at current prices" do
       expect(followed.text.squish).to eq("At the close of Dec 23, 2026, $120.00, it would buy.")
     end
 
-    it "follows nothing for rules that wait for the close, nor for a list", :aggregate_failures do
-      store("supertrend", "SPY")
+    it "answers for Supertrend too, once the day's high and low are there", :aggregate_failures do
+      store("supertrend", "SPY", { "2026-12-01" => "buy" })
+      price_of("SPY", 50.0)
+      ask "/live-signals/spy/supertrend"
+      expect(response.body).not_to include("it would")
+
+      price_of("SPY", 50.0, low: 49.0, high: 101.0)
+      ask "/live-signals/spy/supertrend"
+      expect(response.body).to include("At the newer price of $50.00, it would sell.")
+    end
+
+    it "follows nothing for a list, nor for an unknown test", :aggregate_failures do
       create(:arena_backtest, :example, example_key: "breakout")
-      ["supertrend/spy", "breakout"].each do |test|
-        get "/alpha-arena/examples/#{test}"
-        expect(response).to have_http_status(:ok)
-        expect(followed).to be_nil
-      end
+      get "/alpha-arena/examples/breakout"
+      expect(response).to have_http_status(:ok)
+      expect(followed).to be_nil
 
       %w[spy/supertrend spy/unknown unknown/breakout].each do |test|
         ask "/live-signals/#{test}"

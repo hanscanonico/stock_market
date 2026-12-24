@@ -114,12 +114,12 @@ export default class extends Controller {
     this.#syncSession()
   }
 
-  // The check during the session is offered to indicators that can do with a price.
+  // The check during the session is offered to indicators that can read a day in progress.
   #syncSession() {
     if (!this.hasSessionFieldTarget) return
 
     const sides = [this.kindSelectTarget, this.compareKindSelectTarget].filter(select => select.value && !select.disabled)
-    const offered = sides.every(({ value }) => value === "price" || this.#registry()[value].price_alone)
+    const offered = sides.every(({ value }) => value === "price" || this.#registry()[value].reads_days_in_progress)
     this.#showSide(this.sessionFieldTarget, offered)
     this.closesOnlyTarget.hidden = offered
   }

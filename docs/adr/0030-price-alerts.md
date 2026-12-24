@@ -46,6 +46,6 @@ while an alert waits.
   nothing more. The current price still does.
 - A wrong high or low in the source's data sets an alert off.
 - Indicator alerts are checked on daily closes, and during the session on request (ADR 0032). The alerts page gives
-  the value that a close at the current price would give, for indicators that need nothing else (`price_alone`).
+  the value that a close at the current price would give, for indicators that can read a day in progress (ADR 0032).
 - With the `live_quotes` switch off, price alerts follow daily closes, whatever the texts say.
 - A split that the source leaves out of its bars sets the alert off wrongly.

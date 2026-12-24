@@ -11,7 +11,7 @@ fr:
     session:
       choice: "Vérifier aussi pendant la séance, toutes les cinq minutes"
       hint: "Au prix actuel, comme si la journée s'arrêtait là. Elle peut encore clôturer de l'autre côté."
-      closes_only: "Cet indicateur a besoin du plus haut, du plus bas ou du volume du jour\_: l'alerte est vérifiée une fois la journée terminée."
+      closes_only: "Cet indicateur a besoin de la journée entière, par exemple de son volume\_: l'alerte est vérifiée une fois la journée terminée."
       asked: "Vérifiée aussi pendant la séance"
       line: "À %{price} (%{time})\_: %{sides}"
   indicator_alert_mailer:
@@ -26,4 +26,5 @@ fr:
         indicator_alert:
           attributes:
             base:
-              needs_more_than_a_price: "Cet indicateur a besoin du plus haut, du plus bas ou du volume du jour\_: il ne peut pas être vérifié pendant la séance."
+              needs_the_whole_day: "Cet indicateur a besoin de la journée entière, par exemple de son volume\_: il ne peut pas être vérifié pendant la séance."
+              needs_the_range: "Cet indicateur a besoin du plus haut et du plus bas du jour, que nous n'avons pendant la séance que pour les actions, les ETF, les indices et la crypto."

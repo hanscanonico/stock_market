@@ -54,15 +54,15 @@ RSpec.describe "Indicator Alerts", :js do
   describe "the check during the session" do
     let(:choice) { "Also check during the session, every five minutes" }
 
-    it "is offered while the condition needs a price alone, and shows in the list", :aggregate_failures do
+    it "is offered while the indicators can read a day in progress, and shows in the list", :aggregate_failures do
       visit new_indicator_alert_path(asset_id: stock.id)
       expect(page).to have_css(".ts-control", text: "AAPL")
-      select I18n.t("assets.show.atr.title"), from: "indicator_alert[indicator_kind]"
+      select I18n.t("assets.show.mfi.title"), from: "indicator_alert[indicator_kind]"
       expect(page).to have_no_field(choice)
-      expect(page).to have_text("needs the day's high, low or volume")
+      expect(page).to have_text("needs the whole day, such as its volume")
 
       select I18n.t("assets.show.rsi.title"), from: "indicator_alert[indicator_kind]"
-      expect(page).to have_no_text("needs the day's high, low or volume")
+      expect(page).to have_no_text("needs the whole day, such as its volume")
       check choice
       select I18n.t("alerts.comparators.crosses_below"), from: "indicator_alert[comparator]"
       fill_in "indicator_alert[threshold]", with: "30"
