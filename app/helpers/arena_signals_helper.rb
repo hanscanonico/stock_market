@@ -11,21 +11,24 @@ module ArenaSignalsHelper
   end
 
   def arena_signals_now(now)
-    share = now.trades.empty? ? "none" : "some"
-    t(share, scope: "arena.signals.now.tally", count: now.trades.size, total: now.checked.size)
+    trades = now.trades.empty? ? "none" : "some"
+    [t("arena.signals.now.checked", count: now.checked.size),
+     t(trades, scope: "arena.signals.now.trades", count: now.trades.size)].join(" ")
   end
 
-  # +positions+ by the symbol of their asset, a line for each.
-  def arena_signals_by_asset(positions)
+  # +positions+ by the symbol of their asset, a line for each. The page of one asset doesn't name it again.
+  def arena_signals_by_asset(positions, named: true)
     return t("arena.signals.now.nothing") if positions.empty?
 
     safe_join(positions.map do |symbol, on_it|
-      tests = on_it.map do |position|
-        example = position.example
-        link_to(example.template.name, arena_example_path(**example.path_params), aria: { label: example.name })
-      end
-      tag.div(t("arena.signals.now.on_asset_html", asset: arena_asset_label(symbol), tests: safe_join(tests, ", ")))
+      tests = safe_join(on_it.map { |position| arena_test_link(position.example) }, ", ")
+      tag.div(named ? t("arena.signals.now.on_asset_html", asset: arena_asset_label(symbol), tests: tests) : tests)
     end)
+  end
+
+  def arena_test_now(now)
+    answer = now.answer or return
+    t(answer.doing, scope: "arena.signals.now.test", at: arena_answered_at(answer))
   end
 
   def arena_signals_now_note(now)
@@ -39,6 +42,17 @@ module ArenaSignalsHelper
     link_to state, arena_example_path(**position.example.path_params),
             class: ("font-semibold" if position.held),
             aria: { label: t("arena.signals.positions.label", state: state, test: position.example.name) }
+  end
+
+  def arena_answered_at(answer)
+    price = instrument_price(answer.asset, answer.price)
+    return t("arena.signals.now.at.price", price: price) unless answer.closed_on
+
+    t("arena.signals.now.at.close", date: arena_date(answer.closed_on), price: price)
+  end
+
+  def arena_test_link(example)
+    link_to example.template.name, arena_example_path(**example.path_params), aria: { label: example.name }
   end
 
   # The year only when it isn't the one of the prices.

@@ -18,6 +18,8 @@ module Arena
       all.find { |example| example.template.key == key && example.symbol == symbol }
     end
 
+    def self.find_by_path(params) = all.find { |example| example.path_params == params }
+
     def initialize(template:, symbol: nil)
       @template = template
       @symbol = symbol

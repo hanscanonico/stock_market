@@ -38,6 +38,14 @@ module Arena
       Stance.after(result.last_trade) if result.data_through == newest_days[result.example_symbol]
     end
 
+    # Without the tests that a failed renewal left behind.
+    def positions
+      rows.filter_map do |result|
+        stance = stance(result)
+        SignalsPage::Position.new(result: result, stance: stance) if stance
+      end
+    end
+
     # Nil while a failed refresh leaves the runs on different days, as no single figure is right for all.
     def holding(symbol)
       values = @stored.values.select { |result| result.example_symbol == symbol }.map(&:benchmark_value).uniq

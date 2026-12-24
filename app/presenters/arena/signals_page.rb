@@ -23,13 +23,7 @@ module Arena
       @singles = singles
     end
 
-    # Without the tests that a failed renewal left behind.
-    def positions
-      @positions ||= @singles.rows.filter_map do |result|
-        stance = @singles.stance(result)
-        Position.new(result: result, stance: stance) if stance
-      end
-    end
+    def positions = @positions ||= @singles.positions
 
     def symbols = @singles.symbols & positions.map(&:example_symbol)
     def templates = @singles.templates.select { |template| symbols.any? { |symbol| position(template, symbol) } }
@@ -50,8 +44,7 @@ module Arena
     def bought = changes.count(&:held)
     def sold = changes.size - bought
 
-    # Nil with current prices switched off.
-    def now = @now ||= (SignalsNow.new(positions) if LiveQuotes::Board.enabled?)
+    def now = @now ||= SignalsNow.build(positions)
 
     # Over their whole test, not these days.
     def won = positions.count { |position| position.result.beat_holding? }

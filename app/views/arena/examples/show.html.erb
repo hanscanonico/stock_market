@@ -14,6 +14,11 @@
     <% if @page.stance %>
       <p><%= arena_stance_sentence(@page.stance, on: result.data_through) %></p>
     <% end %>
+    <% if @page.now %>
+      <%= tag.p(**live_quotes_attributes("live_signal", live_test_signal_path(@page.symbol.downcase, @page.slug))) do %>
+        <%= arena_test_now(@page.now) %>
+      <% end %>
+    <% end %>
     <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
     <div class="flex flex-wrap items-center gap-2">
       <%= render "arena/follows/button", example: @page.example, follow: @page.follow if @page.stance %>

@@ -3,9 +3,9 @@
   <p><%= arena_signals_now(now) %></p>
   <dl class="arena-traded">
     <dt><%= t("arena.signals.now.would_buy") %></dt>
-    <dd><%= arena_signals_by_asset(now.buying) %></dd>
+    <dd><%= arena_signals_by_asset(now.buying, named: now.symbols.many?) %></dd>
     <dt><%= t("arena.signals.now.would_sell") %></dt>
-    <dd><%= arena_signals_by_asset(now.selling) %></dd>
+    <dd><%= arena_signals_by_asset(now.selling, named: now.symbols.many?) %></dd>
   </dl>
 <% else %>
   <p><%= t("arena.signals.now.no_price") %></p>

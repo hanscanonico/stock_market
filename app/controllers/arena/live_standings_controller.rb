@@ -40,6 +40,20 @@ module Arena
       answer_with(@page.now)
     end
 
+    def asset_signals
+      @page = AssetStrategiesPage.build(asset: params.expect(:asset))
+      answer_with(@page.now)
+    end
+
+    def test_signal
+      example = Example.find_by_path(slug: params.expect(:slug), asset: params.expect(:asset))
+      test = Backtest.asset_examples.without_series.with_last_trade.find_by(example.key) if example
+      @now = SignalsNow.for_test(test) if test
+      return head(:not_found) if @now.nil?
+
+      answer_with(@now)
+    end
+
     private
 
     def answer_with(live)

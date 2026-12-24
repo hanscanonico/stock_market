@@ -15,12 +15,23 @@ fr:
       not_advice: "Ce sont des tests, pas des conseils d'achat ou de vente."
       now:
         heading: "Aux derniers prix"
-        tally:
-          none: "Depuis la dernière mise à jour, %{total} tests ont un nouveau prix. À ce prix, aucun n'achèterait ni ne vendrait."
+        checked:
+          one: "Depuis la dernière mise à jour, %{count} test a un nouveau prix."
+          other: "Depuis la dernière mise à jour, %{count} tests ont un nouveau prix."
+        trades:
+          none: "À ce prix, aucun n'achèterait ni ne vendrait."
           some:
-            one: "Depuis la dernière mise à jour, %{total} tests ont un nouveau prix. À ce prix, %{count} achèterait ou vendrait."
-            other: "Depuis la dernière mise à jour, %{total} tests ont un nouveau prix. À ce prix, %{count} achèteraient ou vendraient."
-        no_price: "Il n'y a pas encore de nouveau prix à vérifier."
+            one: "À ce prix, %{count} achèterait ou vendrait."
+            other: "À ce prix, %{count} achèteraient ou vendraient."
+        at:
+          price: "Au prix plus récent de %{price}"
+          close: "À la clôture du %{date}, %{price}"
+        test:
+          buy: "%{at}, elle achèterait."
+          sell: "%{at}, elle vendrait."
+          keep: "%{at}, elle resterait investie."
+          wait: "%{at}, elle resterait en liquidités."
+        no_price: "Il n'y a rien de nouveau à vérifier pour l'instant."
         would_buy: "Achats"
         would_sell: "Ventes"
         nothing: "Aucun test"

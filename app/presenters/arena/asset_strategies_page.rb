@@ -23,6 +23,11 @@ module Arena
 
     delegate :rows, :holding, :starts_on, :ends_on, to: :tests
 
+    # What these strategies would do at the current price; nil with current prices switched off.
+    def now
+      @now ||= SignalsNow.build(@singles.positions.select { |position| position.example_symbol == symbol })
+    end
+
     def asset_in_text = best.example.asset_in_text
     def total = tests.ranked.size
 
