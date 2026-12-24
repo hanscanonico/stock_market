@@ -1,6 +1,6 @@
 # 0012 — Nightly sync schedule and the morning catch-up
 
-- Status: Accepted; the Arena moved after the catch-up on 2026-12-22
+- Status: Accepted; the Arena moved after the catch-up on 2026-12-22, alerts run again after it since 2026-12-24
 - Date: 2026-11-21
 
 ## Context
@@ -40,8 +40,10 @@ ETFs later: a few are still two sessions back at 05:00 UTC.
 
 ## Consequences
 
-- The 06:45–07:00 consumers read the previous session for nearly every asset; the few Yahoo publishes
-  later are fixed by 10:30 and reach them the next morning.
+- The 06:45–07:00 consumers read the previous session of the assets the nightly run brought. In three weeks
+  of December 2026, the catch-up brought nearly every crypto close and one stock or ETF close in eight.
+- **Alerts are evaluated again at 10:50 UTC**, for those. An alert fires once per bar, so the second run
+  repeats nothing. Saved screeners run once a day and read these closes the next morning.
 - **The Arena runs at 10:45 UTC, after the catch-up** (since 2026-12-22; it ran at 06:00). Yahoo publishes
   the previous day's crypto closes after the nightly run, so the 06:00 run traded crypto a day late.
 - **The Arena's health check, at 11:15, runs the day again when an active agent has no value for it.** The run

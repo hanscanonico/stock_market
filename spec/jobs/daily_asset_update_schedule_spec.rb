@@ -72,6 +72,13 @@ RSpec.describe "Daily asset update schedule" do
       expect(start_of(catch_up)).to be > Time.utc(2026, 11, 21, 10)
     end
 
+    it "checks the alerts again once the catch-up has brought the last closes" do
+      catch_up, again = schedule.values_at(:catch_up_asset_update, :evaluate_indicator_alerts_after_catch_up)
+
+      expect(again[:class]).to eq("EvaluateIndicatorAlertsJob")
+      expect(start_of(again)).to be_between(start_of(catch_up) + 15.minutes, Time.utc(2026, 11, 21, 13))
+    end
+
     it "runs the Arena once the catch-up has brought the last closes, then checks it" do
       catch_up, arena, health_check = schedule.values_at(:catch_up_asset_update, :alpha_arena_daily, :alpha_arena_health_check)
                                               .map { |options| start_of(options) }

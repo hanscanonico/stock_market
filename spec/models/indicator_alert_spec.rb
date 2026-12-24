@@ -243,6 +243,14 @@ RSpec.describe IndicatorAlert do
         expect(alert.reload.last_value).to eq(72.5)
       end
 
+      it "refuses a later bar the same day, as one run may have read the prices before the other" do
+        alert = create(:indicator_alert, user: user, asset: asset, repeat: true, cooldown_hours: 1)
+        stale = described_class.find(alert.id)
+        alert.claim_trigger!(answer(72.5, bar_date: Date.new(2026, 12, 17)))
+
+        expect(stale.claim_trigger!(answer(73.0, bar_date: Date.new(2026, 12, 18)))).to be(false)
+      end
+
       it "does not re-fire a one-shot alert the concurrent run deactivated" do
         alert = create(:indicator_alert, user: user, asset: asset, repeat: false)
         stale = described_class.find(alert.id)
