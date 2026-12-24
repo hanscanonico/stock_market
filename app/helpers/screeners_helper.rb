@@ -9,7 +9,33 @@ module ScreenersHelper
             data: { turbo_frame: "screener_results" }
   end
 
-  def ready_screens_note(session_date, list)
-    [t("ready_screens.session", date: l(session_date, format: :session)), list_price_note(list)].join(" ")
+  def ready_screens_note(session_date, list, values_now: nil)
+    [t("ready_screens.session", date: l(session_date, format: :session)), list_price_note(list),
+     (t("screen_values.rsi_note") if values_now&.followed?)].compact.join(" ")
+  end
+
+  def screen_results_note(results, list, values_now)
+    note = values_now.followed? ? "screen_values.note" : "screener.results.at_the_close"
+    [list_price_note(list), t(note, date: l(results.pluck(:bar_date).max, format: :session))].join(" ")
+  end
+
+  # The address that refreshes the matches of a screen: +asked+ is its slug or its criteria.
+  def live_screen_attributes(list, **asked)
+    live_list_attributes(list, url: path_with_criteria(live_screen_path, { symbols: list.symbols.join(","), **asked }))
+  end
+
+  # The route helpers would take an indicator's own settings, under :params, for parameters of the address.
+  def path_with_criteria(path, criteria) = "#{path}?#{criteria.to_query}"
+
+  # Kept empty until there is a value, for the refreshes to fill.
+  def screen_value_now_tag(asset, values_now)
+    tag.span(screen_value_now(values_now.for(asset)), id: dom_id(asset, :value_now), class: "asset-table-price-date")
+  end
+
+  def screen_value_now(now)
+    return if now.nil?
+
+    t(now.holds ? "screen_values.now" : "screen_values.no_longer",
+      value: number_with_precision(now.value, precision: now.digits))
   end
 end

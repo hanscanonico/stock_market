@@ -111,6 +111,16 @@ RSpec.describe "SavedScreeners" do
     end
   end
 
+  it "runs a screen with the settings saved for its indicator" do
+    sign_in pro_user
+    create(:saved_screener, user: pro_user, indicator_kind: "supertrend", period: nil, output: "value", comparator: "is_above",
+                            threshold: 0, params: { "atr_period" => 5, "multiplier" => 2 })
+    get saved_screeners_path
+    query = URI(response.parsed_body.at_xpath("//a[text()='Run now']")["href"]).query
+
+    expect(Rack::Utils.parse_nested_query(query)["params"]).to eq("atr_period" => "5", "multiplier" => "2")
+  end
+
   describe "a screen on two lines of one indicator" do
     let(:lines) { { indicator_kind: "macd", period: 26, output: "signal", comparator: "is_below", threshold: nil, compare_kind: "macd", compare_period: 26, compare_output: "macd" } }
     let(:dates) { Array.new(200) { |i| Date.current - 199 + i } }

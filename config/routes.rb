@@ -78,6 +78,7 @@ Rails.application.routes.draw do
     get "live-markets", to: "live_quotes#markets", as: :live_markets, defaults: { format: :turbo_stream }
     get "live-prices", to: "live_quotes#list", as: :live_prices, defaults: { format: :turbo_stream }
     get "live-alerts", to: "live_quotes#alerts", as: :live_alerts, defaults: { format: :turbo_stream }
+    get "live-screen", to: "live_quotes#screen", as: :live_screen, defaults: { format: :turbo_stream }
     get "live-indexes", to: "live_quotes#indexes", as: :live_indexes, defaults: { format: :turbo_stream }
     get "live-current-markets", to: "live_quotes#current_markets", as: :live_current_markets, defaults: { format: :turbo_stream }
     get "live-simulation", to: "live_quotes#simulation", as: :live_simulation, defaults: { format: :turbo_stream }

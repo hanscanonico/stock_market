@@ -18,6 +18,9 @@ class ScreenerCriteria
 
   validates :comparator, inclusion: { in: IndicatorAlert::COMPARATORS, allow_blank: true }
 
+  # The condition that a match of the last close still meets today, or no longer does.
+  def still_met = dup.tap { |criteria| criteria.comparator = Indicators::Comparator.level(comparator) }
+
   def threshold_before_type_cast = @attributes["threshold"].value_before_type_cast
 
   def params

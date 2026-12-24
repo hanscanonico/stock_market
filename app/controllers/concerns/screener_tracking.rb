@@ -22,6 +22,11 @@ module ScreenerTracking
       ScreenerUsage.recorded?(current_user, fingerprint)
   end
 
+  # A scan of today that already counts, or of a member who has no limit.
+  def screener_scan_counted?(fingerprint)
+    screener_scan_limit.nil? || ScreenerUsage.recorded?(current_user, fingerprint)
+  end
+
   def record_screener_scan(fingerprint)
     return unless current_user && screener_scan_limit
 

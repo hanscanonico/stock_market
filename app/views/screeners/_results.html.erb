@@ -15,8 +15,8 @@
 
     <%= render "save_form", screener: screener %>
 
-    <p class="text-muted text-sm mt-3 mb-3"><%= list_price_note(list) %> <%= t("screener.results.at_the_close") %></p>
-    <%= tag.div(class: "assets-table-container instrument-list", **live_list_attributes(list)) do %>
+    <p class="text-muted text-sm mt-3 mb-3"><%= screen_results_note(results, list, values_now) %></p>
+    <%= tag.div(class: "assets-table-container instrument-list", **live_screen_attributes(list, **screener.live_params)) do %>
       <table class="assets-table">
         <thead>
           <tr>
@@ -44,7 +44,7 @@
               <td class="asset-table-category">
                 <span class="badge badge-<%= match[:asset].category %>"><%= category_display_name(match[:asset].category) %></span>
               </td>
-              <td class="font-mono text-sm"><%= match[:value]&.round(4) %></td>
+              <td class="font-mono text-sm"><%= match[:value]&.round(4) %> <%= screen_value_now_tag(live.asset, values_now) %></td>
               <td class="asset-table-price" id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></td>
               <td class="asset-table-change" id="<%= dom_id(live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></td>
             </tr>

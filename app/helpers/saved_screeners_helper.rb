@@ -1,6 +1,10 @@
 # frozen_string_literal: true
 
 module SavedScreenersHelper
+  def saved_screener_run_path(saved_screener)
+    path_with_criteria(screeners_path, saved_screener_run_params(saved_screener))
+  end
+
   def saved_screener_run_params(saved_screener)
     {
       saved_screener_id: saved_screener.id,

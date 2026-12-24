@@ -1362,7 +1362,7 @@ fr:
         value: "Valeur"
         price: "Prix"
         change: "Variation"
-      at_the_close: "Les résultats et les valeurs sont ceux de la dernière clôture."
+      at_the_close: "Les résultats et les valeurs sont ceux des clôtures quotidiennes, jusqu'au %{date}."
       empty: "Aucun actif ne correspond aux critères."
       invalid: "Veuillez corriger les erreurs du formulaire avant de lancer le scan."
 

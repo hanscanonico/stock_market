@@ -295,7 +295,7 @@ RSpec.describe "Screeners" do
 
       [screeners_path, "/screeners/overbought-stocks", "/fr/screeners/overbought-stocks"].each do |path|
         get path
-        expect(response.body).to include(">70.001<")
+        expect(response.body).to include(">70.001 <")
       end
     end
 

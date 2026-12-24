@@ -31,6 +31,8 @@ module Screeners
 
     def list = @list ||= self.class.price_list(matches)
 
+    def values_now = @values_now ||= ValuesNow.build(criteria: screen.criteria, list: list)
+
     def self.price_list(matches)
       symbols = matches.map(&:symbol)
       LiveQuotes::PriceList.new(Asset.where(symbol: symbols).index_by(&:symbol).values_at(*symbols).compact)

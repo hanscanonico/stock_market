@@ -1,0 +1,6 @@
+en:
+  screen_values:
+    now: "Now %{value}"
+    no_longer: "Now %{value}, no longer a match"
+    note: "Matches are those of the daily closes, up to %{date}. During the session, the line under each value gives it at the current price."
+    rsi_note: "During the session, the line under each RSI gives it at the current price."

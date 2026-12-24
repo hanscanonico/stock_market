@@ -31,8 +31,6 @@ class ScreenersController < ApplicationController
   end
 
   def screener_params
-    params.permit(:category, :sort, :indicator_kind, :period, :output,
-                  :comparator, :threshold, :compare_kind, :compare_period,
-                  :compare_output, :saved_screener_id, params: {})
+    params.permit(:sort, :saved_screener_id, *Screeners::IndexPage::CRITERIA)
   end
 end
