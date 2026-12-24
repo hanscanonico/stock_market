@@ -6,7 +6,7 @@ module IndicatorAlertsHelper
     left = alert_left_label(alert)
     comparator = alert.comparator
     right = if alert.threshold.present?
-              number_with_precision(alert.threshold, precision: 4, strip_insignificant_zeros: true)
+              alert_number(alert.threshold)
             else
               alert_series_label(alert.compare_kind, alert.compare_period, alert.compare_output)
             end
@@ -20,7 +20,19 @@ module IndicatorAlertsHelper
 
   # Names the value an email gives, as the condition may start with the price instead.
   def alert_measure(alert, value)
-    t("alerts.measure", name: alert_left_label(alert), value: value&.round(4))
+    t("alerts.measure", name: alert_left_label(alert), value: alert_number(value))
+  end
+
+  def alert_email_subject(email)
+    first = email.items.first
+    t("indicator_alert_mailer.triggered.subject", count: email.count, symbols: email.symbols,
+                                                  condition: alert_condition_summary(first.alert))
+  end
+
+  def alert_number(value)
+    number_with_precision(value, precision: 4, strip_insignificant_zeros: true,
+                                 separator: t("articles.data.format.separator"),
+                                 delimiter: t("articles.data.format.delimiter"))
   end
 
   def alert_current_values(line)
@@ -78,6 +90,9 @@ module IndicatorAlertsHelper
 
   private
 
+  # Four decimals tell an RSI of 29.9991 from the 30 it fell below; they are noise on a price in thousands.
+  def alert_reading(value) = value&.abs.to_f >= 1000 ? value.round(2) : value
+
   # Only where an indicator draws several lines.
   def alert_output_name(config, output)
     t(config.outputs[output.to_s]) if config.outputs.size > 1 && config.outputs.key?(output.to_s)
@@ -87,7 +102,6 @@ module IndicatorAlertsHelper
     name = alert_series_label(side.kind, side.period, side.output)
     return t("alert_values.missing", name: name) if side.value.nil?
 
-    value = number_with_precision(side.value, precision: 4, strip_insignificant_zeros: true)
-    t("alert_values.side", name: name, value: value)
+    t("alert_values.side", name: name, value: alert_number(alert_reading(side.value)))
   end
 end

@@ -1459,15 +1459,12 @@ en:
   indicator_alert_mailer:
     triggered:
       subject:
-        one: "1 indicator alert triggered"
-        other: "%{count} indicator alerts triggered"
-      greeting: "Hello %{name},"
+        one: "%{symbols}: %{condition}"
+        other: "%{count} alerts went off: %{symbols}"
       intro:
-        one: "1 of your indicator alerts has been triggered:"
-        other: "%{count} of your indicator alerts have been triggered:"
-      col_asset: "Asset"
-      col_condition: "Condition"
-      col_value: "Value"
+        one: "One of your alerts went off:"
+        other: "%{count} of your alerts went off:"
+      paused: "This alert was set to go off once. It is now paused."
       manage_link: "Manage alerts"
 
   saved_screener_mailer:
@@ -1475,7 +1472,6 @@ en:
       subject:
         one: "1 new match on your saved screens"
         other: "%{count} new matches on your saved screens"
-      greeting: "Hello %{name},"
       intro: "Last night's scan found new matches on your saved screens:"
       section_title:
         one: "%{count} new match on “%{name}”"

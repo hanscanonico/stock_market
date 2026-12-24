@@ -175,7 +175,7 @@ RSpec.describe EvaluateIndicatorAlertsJob do
     it "doesn't fire it, and still emails the other alert's owner" do
       expect { described_class.perform_now }
         .to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
-        .with(other_user, [{ alert: good_alert, value: kind_of(Numeric) }])
+        .with(other_user, [good_alert])
 
       expect(bad_alert.reload.last_triggered_at).to be_nil
     end
@@ -237,12 +237,12 @@ RSpec.describe EvaluateIndicatorAlertsJob do
       end
     end
 
-    it "fires and emails both owners, with the real value in the email" do
+    it "fires and emails both owners" do
       expect { described_class.perform_now }
         .to have_enqueued_mail(IndicatorAlertMailer, :triggered)
-        .with(stock_owner, [{ alert: rsi_alert, value: kind_of(Numeric) }])
+        .with(stock_owner, [rsi_alert])
         .and have_enqueued_mail(IndicatorAlertMailer, :triggered)
-        .with(crypto_owner, [{ alert: force_alert, value: be < -1e12 }])
+        .with(crypto_owner, [force_alert])
     end
 
     it "marks the oversized alert as fired with no stored value" do
@@ -272,7 +272,7 @@ RSpec.describe EvaluateIndicatorAlertsJob do
     it "still fires and emails the other alerts" do
       expect { described_class.perform_now }
         .to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
-        .with(other_user, [{ alert: good_alert, value: kind_of(Numeric) }])
+        .with(other_user, [good_alert])
     end
 
     it "reports the error to Sentry" do

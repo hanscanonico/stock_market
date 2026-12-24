@@ -1,10 +1,13 @@
-<%= t("indicator_alert_mailer.triggered.greeting", name: @user.email) %>
+<%= t("indicator_alert_mailer.triggered.intro", count: @email.count) %>
 
-<%= t("indicator_alert_mailer.triggered.intro", count: @triggered_alerts.size) %>
-
-<% @triggered_alerts.each do |entry| %>
-<% alert = entry[:alert] %>
-- <%= alert.asset.symbol %> (<%= alert.asset.processed_name %>): <%= alert_condition_summary(alert) %> — <%= alert_measure(alert, entry[:value]) %>
+<% @email.items.each do |item| %>
+- <%= item.asset.processed_name %> (<%= item.asset.symbol %>)
+  <%= alert_condition_summary(item.alert) %>
+  <%= alert_current_values(item.values) %>
+<% if item.finished? %>
+  <%= t("indicator_alert_mailer.triggered.paused") %>
 <% end %>
+  <%= instrument_url(item.asset.symbol) %>
 
-<%= t("indicator_alert_mailer.triggered.manage_link") %>: <%= indicator_alerts_url %>
+<% end %>
+<%= t("indicator_alert_mailer.triggered.manage_link") %><%= t("arena.colon") %><%= indicator_alerts_url %>

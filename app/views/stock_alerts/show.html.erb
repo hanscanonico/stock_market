@@ -17,10 +17,10 @@
     </ul>
   </section>
 
-  <% if @page.fired_example %>
+  <% if @page.sample_email %>
     <section class="mt-6">
       <h2 class="text-xl font-semibold mb-3"><%= t("stock_alerts.email_title") %></h2>
-      <%= render "sample_email", example: @page.fired_example %>
+      <%= render "sample_email", email: @page.sample_email %>
     </section>
   <% end %>
 

@@ -4,18 +4,9 @@ class EvaluateIndicatorAlertsJob < ApplicationJob
   queue_as :notifications
 
   def perform
-    triggers_by_user = Hash.new { |h, k| h[k] = [] }
+    fired = answers.filter_map { |(alert, _asset), answer| alert if answer.holds? && claim(alert, answer) }
 
-    answers.each do |(alert, _asset), answer|
-      next unless answer.holds? && claim(alert, answer)
-
-      triggers_by_user[alert.user_id] << { alert: alert, value: answer.value }
-    end
-
-    triggers_by_user.each_value do |triggered_alerts|
-      user = triggered_alerts.first[:alert].user
-      IndicatorAlertMailer.triggered(user, triggered_alerts).deliver_later
-    end
+    fired.group_by(&:user).each { |user, alerts| IndicatorAlertMailer.triggered(user, alerts).deliver_later }
   end
 
   private

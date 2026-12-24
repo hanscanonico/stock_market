@@ -8,7 +8,7 @@ RSpec.describe ApplicationMailer do
   def emails_to(user)
     alert = create(:indicator_alert, user:, asset:)
     screener = create(:saved_screener, :notifying, user:)
-    [IndicatorAlertMailer.triggered(user, [{ alert:, value: 72.4 }]),
+    [IndicatorAlertMailer.triggered(user, [alert]),
      SavedScreenerMailer.new_matches(user, [{ screener:, matches: [{ asset:, value: 27.4 }] }]),
      Devise.mailer.confirmation_instructions(user, "token"),
      Devise.mailer.reset_password_instructions(user, "token"),

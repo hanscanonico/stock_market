@@ -77,7 +77,7 @@ RSpec.describe "IndicatorAlerts" do
                                compare_kind: "price", compare_output: "value")
       get indicator_alerts_path, headers: { "Accept-Language" => "fr" }
 
-      expect(lines).to eq(["Au 21 décembre 2026 : Prix (clôture) à 129, SMA (20) à 119.5"])
+      expect(lines).to eq(["Au 21 décembre 2026 : Prix (clôture) à 129, SMA (20) à 119,5"])
     end
 
     it "says so without enough prices, or without any", :aggregate_failures do

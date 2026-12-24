@@ -1,12 +1,11 @@
-<% match = example.matches.first %>
-<div class="sample-email">
-  <p class="font-semibold"><%= t("indicator_alert_mailer.triggered.subject", count: 1) %></p>
-  <dl class="sample-email-facts text-sm mt-3">
-    <dt><%= t("indicator_alert_mailer.triggered.col_asset") %></dt>
-    <dd><%= match.symbol %> — <%= match.name %></dd>
-    <dt><%= t("indicator_alert_mailer.triggered.col_condition") %></dt>
-    <dd><%= alert_condition_summary(example.condition) %></dd>
-    <dt><%= t("indicator_alert_mailer.triggered.col_value") %></dt>
-    <dd><%= alert_measure(example.condition, match.value) %></dd>
-  </dl>
-</div>
+<%# locals: (email:) %>
+<% email.items.each do |item| %>
+  <div class="sample-email">
+    <p class="font-semibold"><%= alert_email_subject(email) %></p>
+    <p class="text-sm mt-3">
+      <strong><%= item.asset.processed_name %> (<%= item.asset.symbol %>)</strong><br>
+      <%= alert_condition_summary(item.alert) %><br>
+      <span class="text-muted"><%= alert_current_values(item.values) %></span>
+    </p>
+  </div>
+<% end %>

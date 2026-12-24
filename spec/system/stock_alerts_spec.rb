@@ -25,8 +25,8 @@ RSpec.describe "The page about stock alerts" do
       expect(page).to have_text("at the close of Dec 18, 2026")
       expect(example("RSI falls below 30")).to have_text("1 stock met it:").and have_link("DROP", href: "/instruments/DROP")
       expect(example("RSI rises above 70")).to have_text("No stock we follow met it.")
-      expect(find(".sample-email")).to have_text("1 indicator alert triggered").and have_text("DROP — Drop Inc.")
-                                   .and have_text("RSI (14) crosses below 30").and have_text(/RSI \(14\): \d/)
+      expect(find(".sample-email")).to have_text("DROP: RSI (14) crosses below 30").and have_text("Drop Inc. (DROP)")
+                                   .and have_text(/On Dec 18, 2026: Price \(close\) at 86, RSI \(14\) at \d/)
       expect(page).to have_text("A free account has 1 active alert.")
 
       within("main") { click_link "Create a free account", match: :first }

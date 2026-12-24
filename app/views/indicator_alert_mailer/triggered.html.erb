@@ -1,25 +1,15 @@
-<h2><%= t("indicator_alert_mailer.triggered.greeting", name: @user.email) %></h2>
-<p><%= t("indicator_alert_mailer.triggered.intro", count: @triggered_alerts.size) %></p>
+<p><%= t("indicator_alert_mailer.triggered.intro", count: @email.count) %></p>
 
-<table style="border-collapse: collapse; width: 100%;">
-  <thead>
-    <tr>
-      <th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;"><%= t("indicator_alert_mailer.triggered.col_asset") %></th>
-      <th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;"><%= t("indicator_alert_mailer.triggered.col_condition") %></th>
-      <th style="text-align: right; padding: 8px; border-bottom: 1px solid #ddd;"><%= t("indicator_alert_mailer.triggered.col_value") %></th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @triggered_alerts.each do |entry| %>
-      <% alert = entry[:alert] %>
-      <tr>
-        <td style="padding: 8px; border-bottom: 1px solid #eee;"><%= alert.asset.symbol %> — <%= alert.asset.processed_name %></td>
-        <td style="padding: 8px; border-bottom: 1px solid #eee;"><%= alert_condition_summary(alert) %></td>
-        <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: right;"><%= alert_measure(alert, entry[:value]) %></td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+<ul style="padding-left: 20px;">
+  <% @email.items.each do |item| %>
+    <li style="margin-bottom: 16px;">
+      <strong><%= link_to "#{item.asset.processed_name} (#{item.asset.symbol})", instrument_url(item.asset.symbol) %></strong><br>
+      <%= alert_condition_summary(item.alert) %><br>
+      <span style="color: #5A5752; font-size: 14px;"><%= alert_current_values(item.values) %></span>
+      <% if item.finished? %><br><%= t("indicator_alert_mailer.triggered.paused") %><% end %>
+    </li>
+  <% end %>
+</ul>
 
 <p style="margin-top: 24px;">
   <%= link_to t("indicator_alert_mailer.triggered.manage_link"), indicator_alerts_url %>

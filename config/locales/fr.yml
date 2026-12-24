@@ -1441,7 +1441,7 @@ fr:
       save: "Enregistrer l'alerte"
       no_asset_selected: "Aucun actif sélectionné. Parcourez un actif et cliquez sur \"Ajouter une alerte\"."
       choose_asset: "Choisir un actif"
-    measure: "%{name} : %{value}"
+    measure: "%{name}\_: %{value}"
     comparators:
       crosses_above: "croise à la hausse"
       crosses_below: "croise à la baisse"
@@ -1504,15 +1504,12 @@ fr:
   indicator_alert_mailer:
     triggered:
       subject:
-        one: "1 alerte d'indicateur déclenchée"
-        other: "%{count} alertes d'indicateurs déclenchées"
-      greeting: "Bonjour %{name},"
+        one: "%{symbols}\_: %{condition}"
+        other: "%{count} alertes déclenchées\_: %{symbols}"
       intro:
-        one: "1 de vos alertes d'indicateur a été déclenchée :"
-        other: "%{count} de vos alertes d'indicateurs ont été déclenchées :"
-      col_asset: "Actif"
-      col_condition: "Condition"
-      col_value: "Valeur"
+        one: "L'une de vos alertes s'est déclenchée\_:"
+        other: "%{count} de vos alertes se sont déclenchées\_:"
+      paused: "Cette alerte ne devait se déclencher qu'une fois. Elle est maintenant en pause."
       manage_link: "Gérer les alertes"
 
   saved_screener_mailer:
@@ -1520,11 +1517,10 @@ fr:
       subject:
         one: "1 nouveau résultat sur vos screens sauvegardés"
         other: "%{count} nouveaux résultats sur vos screens sauvegardés"
-      greeting: "Bonjour %{name},"
-      intro: "Le scan de cette nuit a trouvé de nouveaux résultats sur vos screens sauvegardés :"
+      intro: "Le scan de cette nuit a trouvé de nouveaux résultats sur vos screens sauvegardés\_:"
       section_title:
-        one: "%{count} nouveau résultat sur « %{name} »"
-        other: "%{count} nouveaux résultats sur « %{name} »"
+        one: "%{count} nouveau résultat sur «\_%{name}\_»"
+        other: "%{count} nouveaux résultats sur «\_%{name}\_»"
       col_asset: "Actif"
       manage_link: "Gérer les screens sauvegardés"
 
