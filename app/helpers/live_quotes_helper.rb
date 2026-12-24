@@ -12,9 +12,14 @@ module LiveQuotesHelper
   def live_list_attributes(list, url: nil)
     return {} if list.symbols.empty?
 
-    options = { symbols: list.symbols.join(","), extended_hours: (false unless list.extended_hours),
-                drawn: (true if list.drawn) }.compact
-    live_quotes_attributes("live_list", url || live_prices_path(options))
+    live_quotes_attributes("live_list", url || live_prices_path(price_list_options(list)))
+  end
+
+  def price_list_options(list)
+    options = { symbols: list.symbols.join(",") }
+    options[:extended_hours] = false unless list.extended_hours
+    options[:drawn] = true if list.drawn
+    options
   end
 
   # With +drawn+, the day's small line beside the change.
