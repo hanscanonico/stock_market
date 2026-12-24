@@ -5,37 +5,38 @@ module Currencies
     # Each source is { currency:, asset_values: } over the chart range; a target must cover all of them.
     def self.with_coverage(sources:)
       reduce_sources(sources) do |source|
-        asset_dates = source[:asset_values].map(&:date)
+        asset_dates = source[:asset_values].map(&:date).sort
         pairs_by_target = Assets::ForeignExchange.pairs_by_counterpart(source[:currency])
         targets = ([source[:currency]] + pairs_by_target.keys).compact.uniq.sort
         next targets if asset_dates.empty?
 
-        window = ConverterService::FORWARD_FILL_WINDOW
-        fx_dates_by_asset_id = fx_dates_for(pairs_by_target.values, asset_dates.min - window, asset_dates.max)
+        covering_ids = covering_pair_ids(pairs_by_target.values.map { |pair| pair.asset.id }, asset_dates)
         targets.select do |target|
-          target == source[:currency] ||
-            covers?(
-              asset_dates: asset_dates,
-              fx_dates: fx_dates_by_asset_id[pairs_by_target[target].asset.id] || [],
-              window: window
-            )
+          target == source[:currency] || covering_ids.include?(pairs_by_target[target].asset.id)
         end
       end
     end
 
-    def self.fx_dates_for(pairs, min_date, max_date)
-      Assets::Value.where(asset_id: pairs.map { |p| p.asset.id }, date: min_date..max_date)
-                   .order(:date)
-                   .pluck(:asset_id, :date)
-                   .each_with_object({}) { |(asset_id, date), h| (h[asset_id] ||= []) << date }
+    # A pair covers the dates when each has a rate on it or at most FORWARD_FILL_WINDOW days before it.
+    def self.covering_pair_ids(pair_ids, dates)
+      window = ConverterService::FORWARD_FILL_WINDOW
+      earliest_rate_day = dates.first - window
+      started = Assets::Value.where(asset_id: pair_ids, date: earliest_rate_day..dates.first).distinct.pluck(:asset_id)
+      broken = holes(started, earliest_rate_day..dates.last).filter_map do |id, last_rate, next_rate|
+        uncovered = dates.bsearch { |date| date > last_rate + window }
+        id if uncovered && (next_rate.nil? || uncovered < next_rate)
+      end
+      started - broken
     end
 
-    def self.covers?(asset_dates:, fx_dates:, window:)
-      asset_dates.all? do |asset_date|
-        lower = asset_date - window
-        found = fx_dates.bsearch { |d| d >= lower }
-        found && found <= asset_date
-      end
+    # Found in SQL: the pairs of one currency hold about 100,000 rates, with a handful of holes.
+    def self.holes(pair_ids, range)
+      rates = Assets::Value.where(asset_id: pair_ids, date: range)
+                           .select(:asset_id, :date,
+                                   "LEAD(date) OVER (PARTITION BY asset_id ORDER BY date) AS next_date")
+      Assets::Value.from(rates, :asset_values)
+                   .where("next_date IS NULL OR next_date - date > ?", ConverterService::FORWARD_FILL_WINDOW + 1)
+                   .pluck(:asset_id, :date, :next_date)
     end
 
     def self.reduce_sources(sources, &)
@@ -45,6 +46,6 @@ module Currencies
       sets.reduce { |intersection, set| intersection & set }.sort
     end
 
-    private_class_method :fx_dates_for, :covers?, :reduce_sources
+    private_class_method :covering_pair_ids, :holes, :reduce_sources
   end
 end

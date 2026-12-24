@@ -101,6 +101,38 @@ RSpec.describe Currencies::AvailableTargetsService do
       end
     end
 
+    context "with a hole in the FX rates" do
+      def covered?(bars:, rates:)
+        first_day = Date.new(2026, 1, 1)
+        rates.each { |day| fx_value(asset: eur_fx, date: first_day + day) }
+        values = bars.map { |day| create(:stock_value, asset: stock, date: first_day + day) }
+
+        described_class.with_coverage(
+          sources: [{ currency: "USD", asset_values: values }]
+        ).include?("EUR")
+      end
+
+      it("carries a rate forward 14 days") { expect(covered?(bars: [0, 14], rates: [0, 30])).to be(true) }
+      it("carries it no further") { expect(covered?(bars: [0, 15, 16], rates: [0, 16])).to be(false) }
+      it("resumes on the next rate") { expect(covered?(bars: [0, 30, 44], rates: [0, 30])).to be(true) }
+      it("ends after the last rate") { expect(covered?(bars: [0, 30, 45], rates: [0, 30])).to be(false) }
+      it("starts from a rate before the first bar") { expect(covered?(bars: [0, 1], rates: [-14, 1])).to be(true) }
+      it("ends 14 days after that rate too") { expect(covered?(bars: [0, 5], rates: [-10, 20])).to be(false) }
+      it("needs one within 14 days of it") { expect(covered?(bars: [0, 1], rates: [-15, 1])).to be(false) }
+      it("reads the bars in any order") { expect(covered?(bars: [20, 0], rates: [-30, 20])).to be(false) }
+      it("ignores a hole without a bar in it") { expect(covered?(bars: [0, 14, 60], rates: [0, 60])).to be(true) }
+
+      it "checks every hole" do
+        expect(covered?(bars: [0, 30, 50, 90], rates: [0, 30, 60, 90])).to be(false)
+      end
+
+      it "leaves another pair's rates out of it" do
+        [1, 16].each { |day| fx_value(asset: gbp_fx, date: Date.new(2026, 1, day), close: 1.27) }
+
+        expect(covered?(bars: [0, 20], rates: [0, 30])).to be(false)
+      end
+    end
+
     context "when no FX pair exists for the target" do
       it "excludes the target currency" do
         result = described_class.with_coverage(
