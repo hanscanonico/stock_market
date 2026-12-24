@@ -33,9 +33,10 @@ many requests could get the server refused.
   it can't wait behind an import, and a job over 30 seconds old does nothing. At its limit it holds a bulk
   thread for a few seconds a minute.
 - **The page says how old a price is.** It shows the time of the price, in the city of its exchange, and
-  "Live" only for one under 2 minutes old. Others are "Delayed", or "Market closed". The last daily close
-  stays below, since the figures under it use it. Once the nightly sync has stored the session, the daily
-  close takes over again.
+  "Live" only for one under 2 minutes old. Others are "Delayed", or "Market closed". The source says that
+  futures and currencies trade until midnight on Fridays too: `PriceSources::YahooQuoteAnswer` ends their
+  week at 5:30 p.m. in New York. The last daily close stays below, since the figures under it use it. Once the
+  nightly sync has stored the session, the daily close takes over again.
 - **A price never goes back in time.** The source answers from several caches, each up to 5 minutes old, so
   a later answer can hold an older price. The newest one is kept, and is forgotten half an hour after the
   last request for it.
