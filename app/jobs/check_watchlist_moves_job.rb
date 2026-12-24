@@ -16,6 +16,7 @@ class CheckWatchlistMovesJob < ApplicationJob
       { asset_id: item.asset_id, price: live.price, change: live.change, at: live.local_time }
     end
     WatchlistMailer.moves(user, told).deliver_later
+    PushWatchlistMovesJob.perform_later(user, told)
     moves.each { |item, live| item.update_columns(moved_on: live.date, updated_at: Time.current) }
   end
 end

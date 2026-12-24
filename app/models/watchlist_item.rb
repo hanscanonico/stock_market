@@ -8,6 +8,15 @@ class WatchlistItem < ApplicationRecord
 
   scope :with_move_emails, -> { joins(:user).where.not(users: { watchlist_move_percent: nil }) }
 
+  # +moves+ as { asset_id:, price:, change:, at: }, each with its asset. None once the user has stopped the emails, nor
+  # of an asset taken off the list since.
+  def self.moves_to_tell(user, moves)
+    return [] if user.watchlist_move_percent.nil?
+
+    assets = user.watchlist_items.where(asset_id: moves.pluck(:asset_id)).includes(:asset).map(&:asset).index_by(&:id)
+    moves.filter_map { |move| move.merge(asset: assets[move[:asset_id]]) if assets[move[:asset_id]] }
+  end
+
   # Whether +live+, a LiveQuotes::InstrumentPrice, has a move to tell the user about. Rates move in points.
   def big_move?(live)
     return false if asset.rate? || !live.moving? || (moved_on && moved_on >= live.date)

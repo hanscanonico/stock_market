@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# What a device shows of the alerts that just went off. Its title is the subject of their email.
+# What a device shows of news that also leaves by email. Its title is the subject of that email.
 class AlertNotification
   # Phones cut what comes after.
   LINES = 3
@@ -22,7 +22,37 @@ class AlertNotification
                     outcomes: alerts.map { |alert| helpers.alert_condition_summary(alert) })
     end
 
+    # +moves+ are those of WatchlistItem.moves_to_tell.
+    def of_moves(moves)
+      return if moves.empty?
+
+      symbols = moves.map { |move| move[:asset].symbol }
+      changes = moves.map { |move| helpers.signed_change(move[:change]) }
+      { title: helpers.watchlist_moves_subject(moves), path: path_to(symbols, several: routes.watchlist_path),
+        body: moves.one? ? price(moves.first, moves.first[:asset]) : listed(symbols, changes) }
+    end
+
+    # +prices+ as { follow id => { price:, at: } }.
+    def of_upcoming_trades(follows, prices)
+      return if follows.empty?
+      return of_upcoming_trade(follows.first, prices) if follows.one?
+
+      { title: I18n.t("arena.follow_mailer.upcoming.subject", count: follows.size), path: routes.indicator_alerts_path,
+        body: follows.first(LINES).map(&:announcement).join("\n") }
+    end
+
     private
+
+    def of_upcoming_trade(follow, prices)
+      seen_at = price(prices[follow.id], Asset.find_by_symbol(follow.example.symbol))
+      { title: follow.announcement, body: "#{seen_at}\n#{I18n.t('arena.follow_mailer.footer.hypothetical')}",
+        path: routes.arena_example_path(**follow.example.path_params, **LocalizedPath.url_options) }
+    end
+
+    def price(news, asset)
+      I18n.t("push_notifications.price", price: helpers.instrument_price(asset, news[:price]),
+                                         time: helpers.live_quote_time(news[:at]))
+    end
 
     def build(alerts, title:, detail:, outcomes:)
       symbols = alerts.map { |alert| alert.asset.symbol }
@@ -33,8 +63,8 @@ class AlertNotification
       symbols.zip(outcomes).first(LINES).map { |line| line.join(I18n.t("arena.colon")) }.join("\n")
     end
 
-    def path_to(symbols)
-      return routes.indicator_alerts_path if symbols.many?
+    def path_to(symbols, several: routes.indicator_alerts_path)
+      return several if symbols.many?
 
       routes.instrument_path(symbol: symbols.first, **LocalizedPath.url_options)
     end

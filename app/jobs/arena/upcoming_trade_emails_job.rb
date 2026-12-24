@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # One email per user, with the followed strategies that would trade at a close coming soon.
+  # One email and one notification per user, with the followed strategies that would trade at a close coming soon.
   class UpcomingTradeEmailsJob < ApplicationJob
     queue_as :quotes
 
@@ -17,7 +17,10 @@ module Arena
 
     def email(user, trades)
       untold = Follow.active_for(user).filter_map { |follow| trade_of(follow, trades) }
-      FollowMailer.upcoming(user, untold).deliver_later if untold.any?
+      return if untold.empty?
+
+      FollowMailer.upcoming(user, untold).deliver_later
+      PushUpcomingTradesJob.perform_later(user, untold)
     rescue StandardError => e
       Rails.logger.error("Arena::UpcomingTradeEmailsJob: user #{user.id} failed: #{e.message}")
       Sentry.capture_exception(e, extra: { user_id: user.id }) if Sentry.initialized?
