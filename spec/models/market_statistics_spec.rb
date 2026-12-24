@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe MarketStatistics do
   # The public lists that are tools, not figures. A new page belongs here or in the list.
-  let(:other_pages) { %w[/instruments /articles /investment_simulations /screeners /compare /market-statistics] }
+  let(:other_pages) { %w[/instruments /articles /investment_simulations /screeners /compare /market-statistics /markets/day] }
 
   it "holds every public list of the app, except the tools and the Arena" do
     lists = Rails.application.routes.routes.filter_map do |route|

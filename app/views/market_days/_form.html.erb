@@ -3,7 +3,7 @@
   <%= form.label :date, t("market_days.form.label"), class: "form-label" %>
   <div class="flex flex-wrap gap-2">
     <%= form.date_field :date, value: day, min: Markets::TradingDays::FIRST, max: Date.current, required: true,
-                               class: "form-input date-input", aria: { describedby: "market_day_note" } %>
+                               class: "form-input", aria: { describedby: "market_day_note" } %>
     <%= form.submit t("market_days.form.submit"), name: nil, class: "btn btn-outline" %>
   </div>
   <p class="text-muted text-sm mt-2" id="market_day_note"><%= t("market_days.form.note", first: l(Markets::TradingDays::FIRST, format: :session)) %></p>
