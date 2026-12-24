@@ -6,7 +6,7 @@ fr:
       never: "Pas d'e-mail"
       choice: "%{percent} % ou plus dans la journée"
       save: "Enregistrer"
-      how: "Nous regardons les prix toutes les cinq minutes, et vous écrivons au plus une fois par jour pour chaque actif. Les taux d'intérêt ne sont pas concernés."
+      how: "Nous regardons les prix toutes les cinq minutes quand les marchés sont ouverts, et vous écrivons au plus une fois par jour pour chaque actif. Les taux d'intérêt ne sont pas concernés."
       started: "C'est fait. Nous vous écrirons quand un de vos favoris variera de %{percent} % ou plus dans la journée."
       stopped: "C'est fait. Aucun e-mail sur vos favoris."
   watchlist_mailer:

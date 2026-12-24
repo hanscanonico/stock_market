@@ -6,7 +6,7 @@ en:
       never: "No email"
       choice: "%{percent}% or more in a day"
       save: "Save"
-      how: "We look at the prices every five minutes, and email you at most once a day about each asset. Interest rates are left out."
+      how: "We look at the prices every five minutes while markets are open, and email you at most once a day about each asset. Interest rates are left out."
       started: "Done. We'll email you when an asset on your watchlist moves %{percent}% or more in a day."
       stopped: "Done. No emails about your watchlist."
   watchlist_mailer:

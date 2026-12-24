@@ -52,6 +52,15 @@ RSpec.describe Watchlists::BigMovesService do
     expect(described_class.call.keys).to eq([item])
   end
 
+  it "says nothing the next morning of a move that the nightly import missed" do
+    watch("AAPL")
+    travel_to(Time.utc(2026, 12, 24, 13))
+    publish(live_quote("AAPL", price: 107.5, at: Time.utc(2026, 12, 23, 21), opens_at: Time.utc(2026, 12, 24, 14, 30),
+                               closes_at: Time.utc(2026, 12, 24, 18)))
+
+    expect(described_class.call).to be_empty
+  end
+
   it "says nothing of a daily close, nor of a rate", :aggregate_failures do
     watch("AAPL")
     watch("^TNX", type: :interest_rate)
