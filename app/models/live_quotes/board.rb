@@ -6,7 +6,7 @@ module LiveQuotes
     FEATURE = :live_quotes
     KEPT_FOR = 30.minutes
     ASKED_FOR = 10.seconds
-    UNKNOWN_FOR = 1.hour
+    UNKNOWN_FOR = 5.minutes
     REQUESTS_PER_MINUTE = 30
     # Lists cost the most requests, and must not use up those of the pages about one asset.
     LIST_REQUESTS_PER_MINUTE = 20

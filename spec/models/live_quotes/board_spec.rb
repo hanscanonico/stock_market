@@ -125,13 +125,14 @@ RSpec.describe LiveQuotes::Board do
       expect(asked.size).to eq(2)
     end
 
-    it "leaves a symbol the source doesn't know alone for an hour", :aggregate_failures do
-      publish(asked: %w[GONE])
-      described_class.ask_for(%w[GONE])
+    it "leaves a symbol without an answer alone for five minutes only, as it may come back", :aggregate_failures do
+      publish(live_quote("AAPL"))
+      publish(asked: %w[AAPL])
+      travel(4.minutes) { described_class.ask_for(%w[AAPL]) }
       expect(asked).to be_empty
 
-      travel(61.minutes) { described_class.ask_for(%w[GONE]) }
-      expect(asked).to eq([%w[GONE]])
+      travel(6.minutes) { described_class.ask_for(%w[AAPL]) }
+      expect(asked).to eq([%w[AAPL]])
     end
 
     it "asks for nothing during a pause", :aggregate_failures do
