@@ -1,0 +1,28 @@
+<% set_seo(title: t("record_days.seo.title", **record_day_values(@page)),
+           description: t("record_days.seo.description", **record_day_values(@page)), canonical: record_day_path(@page.symbol)) %>
+
+<div class="container container-narrow mt-6">
+  <%= link_to t("record_days.back"), extremes_path, class: "asset-breadcrumb" %>
+  <h1 class="text-2xl font-bold mt-4"><%= t("record_days.title", **record_day_values(@page)) %></h1>
+  <p class="text-muted text-sm mt-1"><%= t("extremes.since", from: l(@page.first_date, format: :session), to: l(@page.last_date, format: :session)) %></p>
+  <p class="mt-4" id="record_days_summary"><%= record_day_summary(@page) %> <%= record_day_market_text(@page) %></p>
+  <% if @page.worst_day && @page.best_day %>
+    <p class="mt-2"><%= extreme_past_year_text(@page) %></p>
+  <% end %>
+  <p class="mt-2"><%= link_to t("record_days.instrument", **record_day_values(@page)), instrument_path(@page.symbol) %></p>
+
+  <%= render partial: "record_days/table", collection: @page.sides.to_a, as: :side, locals: { page: @page } %>
+
+  <h2 class="text-lg font-semibold mt-6"><%= t("extremes.reading.title") %></h2>
+  <% %w[closes after first].each do |note| %>
+    <p class="mt-2"><%= t("record_days.reading.#{note}", sessions: Assets::RecordDaysService::SESSIONS_AFTER) %></p>
+  <% end %>
+
+  <h2 class="text-lg font-semibold mt-6"><%= t("record_days.others") %></h2>
+  <%= render "record_days/stocks", stocks: @page.others %>
+  <ul class="mt-4">
+    <li class="mt-1"><%= link_to t("stock_moves.nav"), stock_moves_path %></li>
+    <li class="mt-1"><%= link_to t("volatilities.nav"), volatilities_path %></li>
+  </ul>
+  <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+</div>

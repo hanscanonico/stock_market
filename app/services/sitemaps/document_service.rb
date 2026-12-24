@@ -111,8 +111,8 @@ module Sitemaps
     end
 
     def add_index_history(builder)
-      HistoryPages::BY_PATH.each do |path, (page, changefreq)|
-        add_localized_urls(builder, path, priority: "0.8", changefreq: changefreq, lastmod: page.build.last_date)
+      HistoryPages.entries(newest_bar_dates).each do |path, options|
+        add_localized_urls(builder, path, **options)
       end
     end
 

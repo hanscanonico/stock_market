@@ -1,0 +1,24 @@
+<% key, days = side %>
+<h2 class="text-lg font-semibold mt-6" id="<%= key %>"><%= t("record_days.tables.#{key}", count: days.size) %></h2>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-labelledby="<%= key %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("record_days.columns.day") %></th>
+        <th scope="col"><%= page.symbol %></th>
+        <th scope="col"><%= page.market %></th>
+        <th scope="col"><span class="whitespace-normal"><%= t("record_days.columns.after") %></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% days.each do |day| %>
+        <tr>
+          <th scope="row"><%= record_day_date(page, day) %></th>
+          <% [day.change, day.market_change, day.change_after].each do |change| %>
+            <td class="<%= article_change_class(change) %>"><%= article_percent(change) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

@@ -33,6 +33,14 @@ RSpec.describe Sitemaps::DocumentService do
     expect(locs).to include("#{site}/", "#{site}/investment_simulations")
   end
 
+  it "lists the record days of the stocks that have prices", :aggregate_failures do
+    create(:stock_value, asset: Asset.find_by_symbol("AAPL"), date: Date.new(2026, 12, 23))
+
+    expect(doc.at_xpath("//s:url[s:loc='#{site}/best-and-worst-days/AAPL']/s:lastmod", ns).text).to eq("2026-12-23")
+    expect(alternates("#{site}/best-and-worst-days/AAPL")).to include("fr" => "#{site}/fr/best-and-worst-days/AAPL")
+    expect(locs).not_to include("#{site}/best-and-worst-days/MSFT")
+  end
+
   it "lists the about page" do
     expect(locs).to include("#{site}/about")
   end

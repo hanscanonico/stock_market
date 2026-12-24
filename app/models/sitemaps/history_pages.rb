@@ -37,5 +37,25 @@ module Sitemaps
       "/ecb-decision-days" => [EcbDecisions::IndexPage, "daily"],
       "/when-stocks-fall" => [StockFalls::IndexPage, "monthly"]
     }.freeze
+
+    class << self
+      # { path => what the sitemap says of it }
+      def entries(newest_bar_dates) = histories.merge(record_days(newest_bar_dates))
+
+      private
+
+      def histories
+        BY_PATH.transform_values do |(page, changefreq)|
+          { priority: "0.8", changefreq: changefreq, lastmod: page.build.last_date }
+        end
+      end
+
+      def record_days(newest_bar_dates)
+        dates = newest_bar_dates.slice(*RecordDays::Stock::ALL.map(&:symbol)).compact
+        dates.to_h do |symbol, date|
+          ["/best-and-worst-days/#{symbol}", { priority: "0.7", changefreq: "weekly", lastmod: date }]
+        end
+      end
+    end
   end
 end
