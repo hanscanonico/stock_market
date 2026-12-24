@@ -17,4 +17,11 @@ module LocaleHelper
 
     [LocalizedPath.for(request.path, alternate_locale), request.query_string.presence].compact.join("?")
   end
+
+  # The footer is drawn once, while a frame can change the address. A twin at another slug takes no query.
+  def alternate_locale_data
+    return {} if content_for?(:alternate_locale_path)
+
+    { controller: "language-link", action: "turbo:load@document->language-link#follow" }
+  end
 end
