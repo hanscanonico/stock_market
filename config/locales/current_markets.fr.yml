@@ -9,6 +9,23 @@ fr:
       description: "Où en sont les indices américains, les 11 secteurs du S&P 500, sept indices étrangers, les taux américains, les matières premières, les devises et les cryptomonnaies, avec la variation du jour."
     title: "Les marchés du jour"
     changes: "Chaque variation est calculée depuis la clôture précédente, la ligne en pointillés des petites courbes."
+    new_york:
+      day: "%A %-d %B"
+      closed: "La Bourse de New York est fermée le %{date} pour %{holiday}."
+      opens: "La prochaine séance normale à New York ouvre le %{date} à %{time}, heure de Paris."
+      closes_early: "Elle se termine plus tôt, à %{time}."
+      closes_early_today: "La Bourse de New York ferme plus tôt aujourd'hui, à %{time}, heure de Paris."
+      holidays:
+        new_year: "le jour de l'An"
+        martin_luther_king: "le Martin Luther King Day"
+        presidents: "le Presidents' Day"
+        good_friday: "le Vendredi saint"
+        memorial: "le Memorial Day"
+        juneteenth: "le Juneteenth"
+        independence: "la fête nationale américaine"
+        labor: "le Labor Day"
+        thanksgiving: "Thanksgiving"
+        christmas: "Noël"
     all: "Tous les marchés du jour"
     home_screen: "Pour garder ces prix sous la main, ajoutez ce site à votre écran d'accueil, depuis le menu de partage ou d'options du navigateur. Son icône ouvre cette page."
     groups:

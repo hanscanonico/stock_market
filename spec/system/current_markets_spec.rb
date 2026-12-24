@@ -28,6 +28,15 @@ RSpec.describe "Markets today", :js do
     expect(page).to have_css("#crypto tr", text: "$104,321.25\nClose")
   end
 
+  it "announces the next session in New York as soon as one is over", :aggregate_failures do
+    visit "/markets-today"
+    expect(page).to have_css("#new_york_hours", exact_text: "", visible: :all)
+
+    travel_to(Time.utc(2026, 12, 23, 21, 1))
+    page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
+    expect(page).to have_css("#new_york_hours", text: "The next regular session in New York opens on Thursday, December 24 at 9:30 AM. It ends early, at 1:00 PM.")
+  end
+
   it "puts the sectors in the day's order as the prices come, without losing the reader's place", :aggregate_failures do
     create(:etf, symbol: "XLE", currency: "USD", current_price: 95, daily_change_percent: -0.4, current_price_date: 2.days.ago.to_date)
     visit "/markets-today"

@@ -1,3 +1,4 @@
+<%= turbo_stream.update "new_york_hours", new_york_hours(@page.new_york) %>
 <% @page.known_groups.each do |group| %>
   <%= turbo_stream.update "#{group.key}_rows", method: :morph, partial: "current_markets/row", collection: group.prices, as: :live %>
 <% end %>

@@ -21,6 +21,8 @@ module CurrentMarkets
     # A single list, so that all its prices are asked for at once.
     def list = @list ||= LiveQuotes::PriceList.new(assets.values_at(*GROUPS.values.flatten).compact, drawn: true)
 
+    def new_york = @new_york ||= NewYorkSession.current_or_next
+
     def groups
       by_symbol = list.prices.index_by { |live| live.asset.symbol }
       GROUPS.filter_map do |key, symbols|
