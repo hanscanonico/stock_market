@@ -45,15 +45,16 @@ RSpec.describe Assets::CurrencyReturnsService do
   end
 
   it "keeps the stocks with the largest traded value of the last three months", :aggregate_failures do
-    stub_const("#{described_class}::MOST", 2)
+    stub_const("#{described_class}::MOST", 3)
     euro({ year_end => 1.0, session => 1.0 })
     asset_with(:stock, "SMALL", { year_end => 10.0, session => 10.0 }, volume: 1_000)
     asset_with(:stock, "LARGE", { year_end => 10.0, session => 10.0 }, volume: 9_000)
     asset_with(:stock, "COSTLY", { year_end => 500.0, session => 500.0 }, volume: 1_000)
-    asset_with(:stock, "ONCE", { Date.new(2026, 9, 1) => 900.0, session => 10.0 }, volume: 1_000)
+    asset_with(:stock, "ONCE", { Date.new(2026, 9, 17) => 900.0, session => 10.0 }, volume: 1_000)
+    asset_with(:stock, "EARLIER", { Date.new(2026, 9, 18) => 50.0, Date.new(2026, 9, 21) => 50.0, session => 10.0 }, volume: 1_000)
     create(:stock, symbol: "PARIS", currency: "EUR", current_price: 900, current_price_date: session)
 
-    expect(result.rows.map(&:symbol)).to eq(%w[COSTLY LARGE])
+    expect(result.rows.map(&:symbol)).to eq(%w[COSTLY EARLIER LARGE])
   end
 
   it "leaves out a period that starts before the stock's history" do
