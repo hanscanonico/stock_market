@@ -66,6 +66,16 @@ RSpec.describe "Alpha Arena on a phone", :js do
     expect(cut_off).to all(eq(0))
   end
 
+  # Under 16 pixels, an iPhone zooms in on the field that is tapped.
+  it "writes the fields of the rules large enough for a phone" do
+    emulate_width(390)
+    visit new_arena_backtest_path(template: "golden_cross")
+    expect(page).to have_css(".arena-rule .form-select")
+
+    sizes = page.evaluate_script("[...document.querySelectorAll('.arena-rule :is(input, select)')].map(e => parseFloat(getComputedStyle(e).fontSize))")
+    expect(sizes).to all(be >= 16)
+  end
+
   {
     nil => { gain: "$37,832.16", paid: /1,419.5931 at \$466.61/, trade: /Buy 1,419.5931 at \$466.61/ },
     "fr" => { gain: /37.832,16.\$/, paid: /1.419,5931 à 466,61.\$/, trade: /Achat de 1.419,5931 à 466,61.\$/ }
@@ -112,6 +122,44 @@ RSpec.describe "Alpha Arena on a phone", :js do
         expect(page).to have_css("h1", text: /20\d\d/)
         expect(cut_off).to eq([0])
         expect(columns_shown).to eq([[4]])
+      end
+    end
+
+    context "with a signed-in user who tested a strategy (#{locale || 'en'})" do
+      let(:user) { create(:user, locale: locale || "en") }
+      let(:backtest) { create(:arena_backtest, :own_rules, user: user, horizon: "month", benchmark_return_pct: 5348.38) }
+
+      before do
+        trade = { "executed_on" => "2025-03-04", "side" => "buy", "symbol" => "NVDA", "shares" => "41818.3444", "price" => "2.3901",
+                  "fee" => "49.98", "cash_delta" => "-100000.0" }
+        create(:arena_backtest, user: user, status: "running")
+        backtest.rounds.create!(position: 1, started_on: Date.new(2025, 3, 3), ends_on: Date.new(2025, 5, 31), status: "open",
+                                starting_cash: 100_000, final_value: 258_651.77, return_pct: 158.65, fees_paid: 1437.32, trades_count: 1, trades: [trade])
+        login_as user, scope: :user
+        emulate_width(360)
+      end
+
+      it "fits the user's tests, their rounds and their trades", :aggregate_failures do
+        visit arena_backtests_path
+        expect(page).to have_css("tbody tr:last-child .badge, tbody tr:first-child .badge", text: locale ? "EN COURS" : "RUNNING")
+        expect(page).to have_css("td", text: locale ? /Du 3 mars au 30 avril 2025\s*Manches.: 1 mois/ : /Mar 3 to Apr 30, 2025\s*Rounds: 1 Month/)
+        expect(cut_off).to eq([0])
+        expect(columns_shown).to eq([[3]])
+
+        visit arena_backtest_path(backtest)
+        expect(page).to have_css("#rounds td", text: locale ? "Du 3 mars au 30 avril 2025" : "Mar 3 to Apr 30, 2025")
+        expect(cut_off).to all(eq(0))
+
+        visit arena_backtest_round_path(backtest, 1)
+        expect(page).to have_css("td", text: locale ? /NVDA\s*Achat de 41.818,3444 à 2,3901/ : /NVDA\s*Buy 41,818.3444 at 2.3901/)
+        expect(cut_off).to eq([0])
+        expect(columns_shown).to eq([[3]])
+      end
+
+      it "keeps their headers in step with their rows on a phone and on a wide screen" do
+        paths = [arena_backtests_path, arena_backtest_path(backtest, anchor: "rounds"), arena_backtest_round_path(backtest, 1)]
+
+        expect(columns_by_width(paths).map { |tables| tables.map(&:last) }).to eq([[[3], [4], [3]], [[7], [5], [7]]])
       end
     end
 

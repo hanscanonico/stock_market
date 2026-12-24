@@ -8,6 +8,9 @@ module Arena
 
     enum :status, Round::STATUSES.index_with { |status| status }, prefix: true
 
+    # A test can stop before the planned end of its last round, which is valued on that day.
+    def closed_on = [ends_on, backtest.data_through].compact.min
+
     def to_param
       position.to_s
     end

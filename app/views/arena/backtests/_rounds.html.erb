@@ -5,25 +5,23 @@
     <thead>
       <tr>
         <th>#</th>
-        <th><%= t("arena.agent.started") %></th>
-        <th><%= t("arena.agent.ends") %></th>
+        <th><%= t("arena.backtests.index.window") %></th>
         <th class="text-right"><%= t("arena.backtests.rounds.final_value") %></th>
         <th class="text-right"><%= t("arena.backtests.rounds.return") %></th>
-        <th class="text-right"><%= t("arena.table.trades") %></th>
+        <th class="text-right hidden-mobile"><%= t("arena.table.trades") %></th>
       </tr>
     </thead>
     <tbody>
       <% page.rounds.each do |round| %>
         <tr class="asset-table-row">
           <td class="font-mono text-sm"><%= link_to round.position, arena_backtest_round_path(page.backtest, round) %></td>
-          <td class="font-mono text-sm"><%= l(round.started_on) %></td>
-          <td class="font-mono text-sm">
-            <%= round.ends_on ? l(round.ends_on) : "—" %>
+          <td class="text-sm">
+            <%= arena_period(round).upcase_first %>
             <% unless round.status_settled? %><span class="badge badge-warning"><%= t("arena.backtests.rounds.open") %></span><% end %>
           </td>
           <td class="font-mono text-sm text-right"><%= arena_money(round.final_value, precision: 2) %></td>
           <td class="font-mono text-sm text-right <%= arena_return_class(round.return_pct&.to_f) %>"><%= arena_pct(round.return_pct) %></td>
-          <td class="font-mono text-sm text-right"><%= arena_count(round.trades_count) %></td>
+          <td class="font-mono text-sm text-right hidden-mobile"><%= arena_count(round.trades_count) %></td>
         </tr>
       <% end %>
     </tbody>

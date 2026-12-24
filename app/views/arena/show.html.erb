@@ -131,7 +131,7 @@
             <tbody>
               <% @agent_page.transactions.each do |trade| %>
                 <tr class="asset-table-row">
-                  <td class="font-mono text-sm"><%= l(trade.executed_on, format: :session) %></td>
+                  <td class="font-mono text-sm"><%= arena_date(trade.executed_on) %></td>
                   <td class="hidden-mobile">
                     <span class="badge <%= trade.side_buy? ? "badge-success" : "badge-error" %>">
                       <%= t("arena.agent.#{trade.side}") %>

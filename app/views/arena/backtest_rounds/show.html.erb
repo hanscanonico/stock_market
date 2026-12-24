@@ -10,7 +10,7 @@
     <div>
       <h1 class="text-2xl font-bold"><%= t("arena.backtests.round.title", position: round.position) %></h1>
       <p class="text-muted mt-1">
-        <%= l(round.started_on) %> → <%= round.ends_on ? l(round.ends_on) : "—" %>
+        <%= arena_period(round).upcase_first %>
         <% unless round.status_settled? %><span class="badge badge-warning"><%= t("arena.backtests.rounds.open") %></span><% end %>
       </p>
     </div>
@@ -24,23 +24,12 @@
     </div>
   </div>
 
-  <div class="grid grid-4 gap-4 mb-6">
-    <div class="card">
-      <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.agent.starting_cash") %></div>
-      <div class="font-mono font-semibold"><%= arena_money(round.starting_cash, precision: 2) %></div>
-    </div>
-    <div class="card">
-      <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.backtests.rounds.final_value") %></div>
-      <div class="font-mono font-semibold"><%= arena_money(round.final_value, precision: 2) %></div>
-    </div>
-    <div class="card">
-      <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.backtests.rounds.return") %></div>
-      <div class="font-mono font-semibold <%= arena_return_class(round.return_pct&.to_f) %>"><%= arena_pct(round.return_pct) %></div>
-    </div>
-    <div class="card">
-      <div class="text-xs text-muted uppercase tracking-wide mb-1"><%= t("arena.table.fees") %></div>
-      <div class="font-mono font-semibold"><%= arena_money(round.fees_paid, precision: 2) %></div>
-    </div>
+  <div class="arena-stats">
+    <%= render "arena/stat", label: t("arena.agent.starting_cash"), value: arena_money(round.starting_cash, precision: 2) %>
+    <%= render "arena/stat", label: t("arena.backtests.rounds.final_value"), value: arena_money(round.final_value, precision: 2) %>
+    <%= render "arena/stat", label: t("arena.backtests.rounds.return"), value: arena_pct(round.return_pct),
+                             tone: arena_return_class(round.return_pct&.to_f) %>
+    <%= render "arena/stat", label: t("arena.table.fees"), value: arena_money(round.fees_paid, precision: 2) %>
   </div>
 
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.agent.transactions") %></h2>
@@ -53,22 +42,28 @@
           <tr>
             <th><%= t("arena.agent.date") %></th>
             <th><%= t("assets.index.table.symbol") %></th>
-            <th><%= t("arena.agent.side") %></th>
-            <th class="text-right"><%= t("arena.agent.quantity") %></th>
-            <th class="text-right"><%= t("arena.agent.price") %></th>
-            <th class="text-right"><%= t("arena.agent.fees") %></th>
+            <th class="hidden-mobile"><%= t("arena.agent.side") %></th>
+            <th class="text-right hidden-mobile"><%= t("arena.agent.quantity") %></th>
+            <th class="text-right hidden-mobile"><%= t("arena.agent.price") %></th>
+            <th class="text-right hidden-mobile"><%= t("arena.agent.fees") %></th>
             <th class="text-right"><%= t("arena.agent.cash_impact") %></th>
           </tr>
         </thead>
         <tbody>
           <% @page.trades.each do |trade| %>
             <tr class="asset-table-row">
-              <td class="font-mono text-sm"><%= l(trade.executed_on) %></td>
-              <td class="font-mono font-semibold"><%= link_to trade.symbol, instrument_path(symbol: trade.symbol) %></td>
-              <td><%= t("arena.agent.#{trade.side}") %></td>
-              <td class="font-mono text-sm text-right"><%= arena_quantity(trade.shares) %></td>
-              <td class="font-mono text-sm text-right"><%= arena_quantity(trade.price) %></td>
-              <td class="font-mono text-sm text-right"><%= arena_money(trade.fee, precision: 2) %></td>
+              <td class="font-mono text-sm"><%= arena_date(trade.executed_on) %></td>
+              <td class="font-mono font-semibold">
+                <%= link_to trade.symbol, instrument_path(symbol: trade.symbol) %>
+                <span class="hidden-desktop block text-xs text-muted font-sans font-normal">
+                  <%= t("arena.agent.trade_line", side: t("arena.agent.#{trade.side}"), quantity: arena_quantity(trade.shares),
+                                                  price: arena_quantity(trade.price)) %>
+                </span>
+              </td>
+              <td class="hidden-mobile"><%= t("arena.agent.#{trade.side}") %></td>
+              <td class="font-mono text-sm text-right hidden-mobile"><%= arena_quantity(trade.shares) %></td>
+              <td class="font-mono text-sm text-right hidden-mobile"><%= arena_quantity(trade.price) %></td>
+              <td class="font-mono text-sm text-right hidden-mobile"><%= arena_money(trade.fee, precision: 2) %></td>
               <td class="font-mono text-sm text-right <%= arena_return_class(trade.cash_delta.to_f) %>"><%= arena_money(trade.cash_delta, precision: 2) %></td>
             </tr>
           <% end %>
