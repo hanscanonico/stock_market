@@ -149,6 +149,18 @@ RSpec.describe "Live quotes" do
       expect(ask).not_to include("After hours")
     end
 
+    it "leaves the close and its change alone if the source starts its day over before the opening", :aggregate_failures do
+      apple.update!(current_price: 100, current_price_date: Date.new(2026, 12, 23), daily_change_percent: 2.04)
+      travel_to closing + 13.hours
+      publish(live_quote("AAPL", price: 100.0, previous_close: 100.0, at: closing, points: [],
+                                 opens_at: closing + 17.5.hours, closes_at: closing + 21.hours,
+                                 extended: extended_hours(:before, price: 101.0, at: closing + 13.hours - 1.minute)))
+
+      expect(ask).to start_with("$100.00 Daily close, Dec 23, 2026")
+      expect(ask).to include("+2.04% on Dec 23, 2026", "Pre-market $101.00 +1.00% from the close · Dec 24, 2026, 4:59 AM in New York")
+      expect(response.parsed_body.at_css(".day-chart")).to be_nil
+    end
+
     it "leaves once the session has a price again" do
       publish_closed(session: :before, price: 101.0, at: closing + 17.hours)
       publish_closed(session_at: closing + 18.hours)

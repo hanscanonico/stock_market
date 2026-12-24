@@ -151,6 +151,17 @@ RSpec.describe PriceSources::YahooQuotesService do
         expect(quote_after.extended).to have_attributes(price: nil, at: nil, session: nil)
       end
 
+      it "leave no price for the session if the answer has the morning alone", :aggregate_failures do
+        morning = pre.transform_values { |at| at + 1.day.to_i }
+        day["meta"]["tradingPeriods"] = { "pre" => [[morning]], "regular" => [[]], "post" => [[]] }
+        day.merge!("timestamp" => [morning["start"]], "indicators" => { "quote" => [{ "close" => [343.1] }] })
+        respond_with({ "spark" => { "result" => [{ "symbol" => "AAPL", "response" => [day] }] } }.to_json)
+        quote = described_class.call(symbols: ["AAPL"], day: true, http: http).sole
+
+        expect(quote).to have_attributes(price: 342.25, points: [], at: Time.zone.at(closed))
+        expect(quote.extended).to have_attributes(price: 343.1, session: :before)
+      end
+
       it "are asked for with the day, and not for a list", :aggregate_failures do
         expect(quote_after.extended).to be_present
         expect(http).to have_received(:get).with(anything, hash_including(params: hash_including(includePrePost: true)))
