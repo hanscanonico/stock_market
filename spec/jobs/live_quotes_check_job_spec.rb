@@ -59,6 +59,28 @@ RSpec.describe LiveQuotesCheckJob do
     expect_alert("BTC-USD, SPY", since: "2026-12-23T18:00:00Z")
   end
 
+  it "takes no price from before a refusal for an answer" do
+    check
+    refuse_everything
+    travel(15.minutes)
+    check(times: 3)
+
+    expect_alert("BTC-USD, SPY", since: "2026-12-23T18:15:00Z")
+  end
+
+  it "doesn't add up failures on both sides of an import" do
+    refuse_everything
+    check
+    travel(15.minutes)
+    create(:asset_sync_run, status: :running, created_at: 5.minutes.ago)
+    check
+    travel(15.minutes)
+    AssetSyncRun.sole.update!(status: :completed)
+    check
+
+    expect_silence
+  end
+
   it "counts again from the start after an answer" do
     last_trades["SPY"] = 1.hour.ago
     check(times: 2)
@@ -112,8 +134,18 @@ RSpec.describe LiveQuotesCheckJob do
     expect_silence
   end
 
+  it "draws no conclusion while pages use up all the requests", :aggregate_failures do
+    3.times do
+      LiveQuotes::Board::REQUESTS_PER_MINUTE.times { LiveQuotes::Board.request_allowed? }
+      check
+      travel(15.minutes)
+    end
+
+    expect_silence
+    expect(PriceSources::YahooQuotesService).not_to have_received(:call)
+  end
+
   it "asks although the lists have used up their requests" do
-    travel_to(Time.utc(2026, 12, 23, 18))
     LiveQuotes::Board::LIST_REQUESTS_PER_MINUTE.times { LiveQuotes::Board.request_allowed?(list: true) }
     check
 

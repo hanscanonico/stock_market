@@ -57,6 +57,9 @@ module LiveQuotes
         (!list || within?(LIST_REQUESTS_PER_MINUTE, "list_requests")) && within?(REQUESTS_PER_MINUTE, "requests")
       end
 
+      # Room for +requests+ more this minute, without taking it.
+      def full?(requests: 2) = Rails.cache.read(counter_key("requests")).to_i + requests > REQUESTS_PER_MINUTE
+
       private
 
       # A symbol the source left out isn't asked for again at once.
@@ -76,9 +79,10 @@ module LiveQuotes
       end
 
       def within?(most, counter)
-        minute = Time.current.to_i / 60
-        Rails.cache.increment("live_quotes/#{counter}/#{minute}", 1, expires_in: 2.minutes).to_i.between?(1, most)
+        Rails.cache.increment(counter_key(counter), 1, expires_in: 2.minutes).to_i.between?(1, most)
       end
+
+      def counter_key(counter) = "live_quotes/#{counter}/#{Time.current.to_i / 60}"
 
       def key(symbol) = "live_quotes/v4/#{symbol}"
       def asked_key(symbol) = "live_quotes/asked/#{symbol}"
