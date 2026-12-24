@@ -11,8 +11,8 @@ can show a site's notifications while none of its pages is open.
 
 ## Decision
 
-- **Web Push, with the `web-push` gem.** No app to install and no provider to sign up with: the server sends each message,
-  encrypted, to the push service of the browser's maker, which passes it on and can't read it.
+- **Web Push, with the `web-push` gem.** No app to install and no provider to sign up with: the server sends each
+  message, encrypted, to the push service of the browser's maker, which passes it on and can't read it.
 - **Beside the email, never instead of it.** A notification can be dropped by the service or the device without a word.
 - **Turned on for each device, from the page of the alerts.** The browser gives an address and two keys, kept in
   `push_subscriptions`. A first notification leaves at once, so the user sees that they arrive.
@@ -26,8 +26,8 @@ can show a site's notifications while none of its pages is open.
 
 ## Consequences
 
-- A device that the push service no longer knows is forgotten at the next notification. Its page then offers to turn them
-  on again. A user has 10 devices at most, the newest.
+- A device that the push service no longer knows is forgotten at the next notification. Its page then offers to turn
+  them on again. A user has 10 devices at most, the newest.
 - On an iPhone or iPad, only a site added to the home screen can show notifications. The page says so.
 - Signing out doesn't stop them, as sessions also end on their own. Turning them off does, or another account turning
   them on in the same browser.
