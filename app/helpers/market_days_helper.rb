@@ -10,7 +10,13 @@ module MarketDaysHelper
   def market_day_close(close)
     direction = { 1 => "rise", 0 => "flat", -1 => "fall" }.fetch(close.change <=> 0)
     change = article_gap(close.change.abs, signed: false, precision: 2)
-    t("market_days.closes.#{close.index}.#{direction}", change: change, level: article_number(close.level))
+    text = t("market_days.closes.#{close.index}.#{direction}", change: change, level: article_number(close.level))
+    close.since ? "#{text} #{t('market_days.closes.since', date: l(close.since, format: :session))}" : text
+  end
+
+  def market_day_description(page)
+    groups = page.groups.map { |group| t("markets.groups.#{group.key}.title") }.to_sentence
+    t("market_days.seo.description", summary: market_day_summary(page), groups: groups)
   end
 
   def market_day_summary(page) = page.indexes.map { |close| market_day_close(close) }.join(" ")

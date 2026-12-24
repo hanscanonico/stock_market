@@ -5,8 +5,9 @@ en:
     others: "Other sessions"
     seo:
       title: "Stock Market on %{date}: What the S&P 500 and Others Did"
-      description: "%{summary} What US stocks, sectors, bonds, commodities and bitcoin did on %{date}, where we have their prices."
+      description: "%{summary} See the day's changes: %{groups}."
     closes:
+      since: "That is since its close of %{date}."
       sp500:
         rise: "The S&P 500 rose %{change} to %{level} points."
         flat: "The S&P 500 closed unchanged, at %{level} points."

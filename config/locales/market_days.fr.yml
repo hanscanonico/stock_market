@@ -5,8 +5,9 @@ fr:
     others: "Autres séances"
     seo:
       title: "La bourse le %{date} : S&P 500 et autres marchés"
-      description: "%{summary} L'évolution des actions américaines, des secteurs, des obligations, des matières premières et du bitcoin le %{date}, quand nous avons leurs prix."
+      description: "%{summary} Les variations du jour : %{groups}."
     closes:
+      since: "C'est depuis sa clôture du %{date}."
       sp500:
         rise: "Le S&P 500 a gagné %{change}, à %{level} points."
         flat: "Le S&P 500 a terminé inchangé, à %{level} points."

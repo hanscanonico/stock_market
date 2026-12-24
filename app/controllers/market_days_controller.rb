@@ -31,7 +31,7 @@ class MarketDaysController < ApplicationController
 
   def asked_day
     Date.iso8601(params[:date].to_s)
-  rescue Date::Error
+  rescue ArgumentError
     nil
   end
 end

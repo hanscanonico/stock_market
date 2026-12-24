@@ -48,7 +48,7 @@ RSpec.describe "Pages of the days markets traded" do
 
   it "opens the first and the last session for a date outside of them, or for no date at all", :aggregate_failures do
     expect(address("/markets/day?date=1929-10-29")).to eq("/markets/1957/03/04")
-    ["", "?date=", "?date=abc", "?date[]=2025-01-02", "?date=2026-02-30"].each do |query|
+    ["", "?date=", "?date=abc", "?date[]=2025-01-02", "?date=2026-02-30", "?date=#{'9' * 129}"].each do |query|
       expect(address("/markets/day#{query}")).to eq("/markets/2026/11/10"), query
     end
   end
@@ -70,5 +70,17 @@ RSpec.describe "Pages of the days markets traded" do
     Asset.update_all(current_price_date: nil)
 
     expect(address("/markets/day")).to eq("/markets-today")
+  end
+
+  it "keeps a day that has only the S&P 500 out of search engines", :aggregate_failures do
+    get "/markets/1957/03/04"
+    expect(response.body).to include('<meta name="robots" content="noindex">')
+    expect(response.body).not_to include("That is since")
+
+    nasdaq = create(:index, symbol: "^IXIC")
+    seed_asset_values(nasdaq, sessions.last(3)) { |_date, i| { close: 200.0 + i } }
+    get "/markets/2026/11/09"
+    expect(response.body).not_to include("noindex")
+    expect(response.body).to include("See the day&#39;s changes: US stocks.")
   end
 end

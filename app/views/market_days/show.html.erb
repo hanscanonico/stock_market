@@ -1,6 +1,6 @@
 <% set_seo(title: t("market_days.seo.title", date: market_day_date(@page.day)),
-           description: t("market_days.seo.description", summary: market_day_summary(@page), date: market_day_date(@page.day)),
-           canonical: market_day_address(@page.day)) %>
+           description: market_day_description(@page),
+           canonical: market_day_address(@page.day), noindex: @page.index_alone?) %>
 
 <div class="container mt-6">
   <% if @page.month %>

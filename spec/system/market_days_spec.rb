@@ -54,13 +54,27 @@ RSpec.describe "How markets did on a day" do
   end
 
   it "leaves out the yields of a day the bond market was closed", :aggregate_failures do
-    seed_asset_values(Asset.find_by_symbol("^TNX"), [Date.new(2026, 11, 11)]) { { close: 4.1 } }
+    seed_asset_values(Asset.find_by_symbol("^TNX"), [Date.new(2026, 11, 11)]) { { close: 4.12 } }
     seed_asset_values(Asset.find_by_symbol("^GSPC"), [Date.new(2026, 11, 11)]) { { close: 6930.0 } }
+    seed_asset_values(Asset.find_by_symbol("AGG"), [Date.new(2026, 11, 11)]) { { close: 99.6 } }
     Asset.where(symbol: %w[KO PEP AGG GC=F]).update_all(current_price_date: Date.new(2026, 11, 11))
     visit "/markets/2026/11/11"
 
     expect(page).to have_css("#us_stocks")
-    expect(page).to have_no_css("#yields")
+    expect(page).to have_no_css("#yields").and have_no_text("In Paris")
+    expect(page).to have_no_css(".movers-lists")
+  end
+
+  it "says since which close Paris's change runs after a day off in New York alone", :aggregate_failures do
+    [["^GSPC", 7000.0], ["AGG", 99.0], ["GC=F", 4200.0]].each do |symbol, close|
+      seed_asset_values(Asset.find_by_symbol(symbol), [Date.new(2026, 11, 13)]) { { close: close } }
+    end
+    seed_asset_values(Asset.find_by_symbol("^FCHI"), [Date.new(2026, 11, 12), Date.new(2026, 11, 13)]) { |_date, i| { close: [8000.0, 8080.0][i] } }
+    travel_to(Time.utc(2026, 11, 14, 9))
+    Asset.where(symbol: %w[KO PEP AGG GC=F ^GSPC]).update_all(current_price_date: Date.new(2026, 11, 13))
+    visit "/markets/2026/11/13"
+
+    expect(page).to have_css("#market_headlines", text: "In Paris, the CAC 40 rose 1.00% to 8,080.00 points. That is since its close of Nov 12, 2026.")
   end
 
   it "leads to the sessions around it, over the weekend, and stops at the last one", :aggregate_failures do

@@ -6,7 +6,8 @@ module Markets
     RANKED_STOCKS = 5
     SMALLEST_MOVE = 0.1
 
-    Close = Data.define(:index, :level, :change)
+    # `since` names the close before, if it isn't the one of the other markets.
+    Close = Data.define(:index, :level, :change, :since)
 
     attr_reader :day, :trading_days
 
@@ -22,8 +23,11 @@ module Markets
     end
 
     # No currencies: the source's daily close of a pair repeats the open of the day.
-    def groups = @groups ||= closes.reject { |group| group.key == :currencies || bond_holiday?(group) }
+    def groups = @groups ||= closes.reject { |group| left_out.include?(group.key) }
     def precision = 2
+
+    # Before 1962 there is nothing beside the S&P 500.
+    def index_alone? = groups.sum { |group| group.rows.size } == 1
 
     # Paris can be closed on a day New York trades.
     def indexes = @indexes ||= INDEXES.filter_map { |index, symbol| close_of(index, symbol) }
@@ -38,15 +42,14 @@ module Markets
     def stock_moves
       return if day < Assets::PeriodPerformersService::FIRST_MONTH
 
-      Assets::OneDayMovesService.call(dates: day..day, limit: RANKED_STOCKS, min_percent: SMALLEST_MOVE)
+      moves = Assets::OneDayMovesService.call(dates: day..day, limit: RANKED_STOCKS, min_percent: SMALLEST_MOVE)
+      moves if moves.compared.positive?
     end
 
     private
 
     def period = day..day
-
-    # Bonds have holidays of their own, on which the source repeats the yields of the day before.
-    def bond_holiday?(group) = group.key == :yields && group.rows.all? { |row| row.change.zero? }
+    def left_out = BondHolidays.include?(day) ? %i[currencies yields] : %i[currencies]
 
     def close_of(index, symbol)
       bars = Assets::Value.where(asset_id: Asset.where(symbol: symbol).select(:id))
@@ -54,8 +57,8 @@ module Markets
                           .reorder(date: :desc).limit(2).pluck(:date, :close)
       return unless bars.size == 2 && bars.first.first == day
 
-      last, before = bars.map(&:last)
-      Close.new(index: index, level: last,
+      (_, last), (since, before) = bars
+      Close.new(index: index, level: last, since: (since if previous && since != previous),
                 change: PriceChange.new(first_price: before, last_price: last).percent_change)
     end
   end
