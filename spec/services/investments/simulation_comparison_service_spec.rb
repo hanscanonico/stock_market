@@ -139,13 +139,13 @@ RSpec.describe Investments::SimulationComparisonService do
         end
       end
 
-      it "draws the comparison portfolio's value on its own days and leaves the other empty" do
+      it "draws the comparison portfolio's value on its own days and joins them over the other" do
         chart_data = described_class.call(main_result: main_result, comparison_asset: comparison_stock, amount: amount,
                                           start_date: start_date, end_date: end_date, frequency: frequency)[:chart_data]
 
         expect(chart_data[:labels].size).to eq(3)
         expect(chart_data[:datasets].last).to include(
-          label: "Microsoft Corp. Portfolio Value", data: [100.0, nil, 120.0],
+          label: "Microsoft Corp. Portfolio Value", data: [100.0, nil, 120.0], spanGaps: true,
           borderColor: Charts::OptionsBuilderService::SLATE
         )
       end

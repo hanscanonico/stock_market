@@ -40,7 +40,7 @@ module Investments
         label: I18n.t("investment_simulations.chart.comparison_portfolio_value", name: name),
         data: data,
         border_color: Charts::OptionsBuilderService::SLATE
-      )
+      ).merge(spanGaps: true)
     end
   end
 end
