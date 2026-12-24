@@ -25,6 +25,7 @@ module LlmsTxt
       "/alpha-arena/examples" => "arena.examples.seo",
       "/alpha-arena/buy-and-hold" => "arena.buy_and_hold.llms_txt",
       "/alpha-arena/best-strategy" => "arena.best_strategy.llms_txt",
+      "/alpha-arena/skill-or-luck" => "arena.skill_or_luck.llms_txt",
       "/alpha-arena/win-rate" => "arena.win_rate.llms_txt",
       "/alpha-arena/signals" => "arena.signals.llms_txt",
       "/alpha-arena/trading-costs" => "arena.trading_costs.llms_txt",

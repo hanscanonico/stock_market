@@ -1,0 +1,26 @@
+<%# locals: (tests:) %>
+<div class="assets-table-container mb-3" role="region" tabindex="0" aria-label="<%= t("arena.skill_or_luck.rare.heading") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.skill_or_luck.rare.test") %></th>
+        <th scope="col" class="text-right"><%= t("arena.skill_or_luck.rare.beaten") %></th>
+        <th scope="col" class="text-right"><%= t("arena.backtests.summary.became", amount: arena_money(Arena::Backtest::STAKE)) %></th>
+        <th scope="col" class="text-right"><%= t("arena.skill_or_luck.rare.middle") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% tests.each do |test| %>
+        <tr class="asset-table-row">
+          <th scope="row">
+            <%= link_to test.example.name, arena_example_path(**test.example.path_params) %>
+            <span class="block text-xs text-muted font-normal"><%= arena_counted("arena.trade_record.closed", test.closed_trades_count) %></span>
+          </th>
+          <td class="font-mono text-right"><%= arena_random_share(test.random_beaten_pct) %></td>
+          <td class="font-mono text-right"><%= arena_money(test.final_value) %></td>
+          <td class="font-mono text-right"><%= arena_money(test.random_median_value) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

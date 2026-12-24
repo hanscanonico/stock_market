@@ -1,0 +1,23 @@
+<%# locals: (groups:, label:, first:) %>
+<div class="assets-table-container mb-3" role="region" tabindex="0" aria-label="<%= label %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= first %></th>
+        <th scope="col" class="text-right"><%= t("arena.skill_or_luck.groups.typical") %></th>
+        <th scope="col" class="text-right"><%= t("arena.skill_or_luck.groups.ahead") %></th>
+        <th scope="col" class="text-right"><%= t("arena.skill_or_luck.groups.rare") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% groups.each do |group| %>
+        <tr>
+          <th scope="row"><%= yield group.subject %></th>
+          <td class="font-mono text-right"><%= arena_random_share(group.typical_pct) %></td>
+          <td class="font-mono text-right nowrap"><%= arena_cases(group.ahead, group.total) %></td>
+          <td class="font-mono text-right nowrap"><%= arena_cases(group.rare, group.total) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

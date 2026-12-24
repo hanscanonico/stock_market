@@ -6,6 +6,7 @@ module Arena
     def self.pages(singles = SingleAssetResults.build)
       { "buy-and-hold" => BuyAndHoldPage.build,
         "best-strategy" => BestStrategyPage.build(singles),
+        "skill-or-luck" => SkillOrLuckPage.build(singles),
         "signals" => SignalsPage.build(singles),
         "win-rate" => WinRatePage.build(singles),
         "trading-costs" => TradingCostsPage.build(singles),

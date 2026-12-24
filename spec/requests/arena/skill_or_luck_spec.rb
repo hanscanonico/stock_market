@@ -1,0 +1,95 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Arena tests against random dates" do
+  let(:strategies) { %w[golden_cross rsi_30_70 breakout macd_crossover] }
+  let(:symbols) { %w[SPY QQQ GLD TLT BTC-USD] }
+
+  # Twenty tests, from the first strategy on the first asset to the last on the last.
+  def store(shares)
+    strategies.product(symbols).zip(shares) do |(key, symbol), share|
+      create(:arena_backtest, :example, :often_right, example_key: key, example_symbol: symbol, random_beaten_pct: share,
+                                                      random_median_value: 104_000)
+    end
+  end
+
+  def text(css) = response.parsed_body.at_css(css).text.squish.gsub(/[[:space:]]/, " ")
+
+  def rows(heading)
+    response.parsed_body.css("[aria-label='#{heading}'] tbody tr").map { |row| row.css("th, td").map { |cell| cell.text.squish } }
+  end
+
+  context "with about as many rare tests as luck gives" do
+    before { store([10, 20, 30, 40, 99.9, 60, 70, 80, 90, 50, 0, 10, 20, 30, 40, 45, 46, 47, 48, 49]) }
+
+    it "opens with the count beside what luck gives, for visitors and for search engines", :aggregate_failures do
+      get "/alpha-arena/skill-or-luck"
+
+      answer = "Of 20 tests on a single asset, 1 did better than 95% of the same trades made on random dates. Luck alone would " \
+               "give about 1. So, taken together, nothing shows that these strategies pick better days than chance."
+      expect(text(".arena-lead")).to eq(answer)
+      expect(response.parsed_body.at_css("meta[name=description]")["content"]).to eq(answer)
+      expect(text("title")).to start_with("Skill or Luck? 20 Backtests Against Random Dates")
+      expect(response.body).not_to include('content="noindex')
+    end
+
+    it "gives the rare tests, then each strategy and each asset from the highest typical share", :aggregate_failures do
+      get "/alpha-arena/skill-or-luck"
+
+      expect(rows("The tests that did better than 95% of random dates"))
+        .to eq([["Golden cross on Bitcoin 10 closed trades", "99%", "$112,000", "$104,000"]])
+      expect(rows("Strategy by strategy")).to eq([["RSI 30 to 70", "70%", "5 of 5", "0 of 5"], ["MACD crossover", "47%", "0 of 5", "0 of 5"],
+                                                  ["Golden cross", "30%", "1 of 5", "1 of 5"], ["Breakout", "20%", "0 of 5", "0 of 5"]])
+      expect(rows("Asset by asset").first).to eq(["Bitcoin", "49%", "2 of 4", "1 of 4"])
+      expect(response.body).to include("“RSI 30 to 70” comes first: its typical share is 70%, and 5 of its 5 tests")
+        .and include("But with 4 strategies compared")
+    end
+
+    it "gives the share of every test, and marks the rare ones in words too", :aggregate_failures do
+      create(:arena_backtest, :example, example_key: "rsi_2", example_symbol: "SPY")
+      get "/alpha-arena/skill-or-luck"
+
+      expect(rows("Every test against random dates").first).to eq(["S&P 500 (SPY)", "10%", "0%", "60%", "—", "45%"])
+      expect(response.parsed_body.css("a.arena-beat-holding").pluck("aria-label"))
+        .to eq(["Golden cross on Bitcoin: 99%, which chance rarely reaches"])
+    end
+
+    it "speaks French", :aggregate_failures do
+      get "/fr/alpha-arena/skill-or-luck"
+
+      expect(text(".arena-lead")).to end_with("La chance seule en donnerait environ 1. Dans l'ensemble, rien ne montre donc que ces " \
+                                              "stratégies choisissent mieux leurs jours que le hasard.")
+      expect(text("h1")).to eq("Les stratégies de trading choisissent-elles mieux leurs jours que le hasard ?")
+    end
+
+    it "puts the figures in the file of the tests" do
+      get "/alpha-arena/single-asset.csv"
+      line = CSV.parse(response.body, headers: true).find { |row| row.values_at("strategy", "symbol") == ["Golden cross", "BTC-USD"] }
+
+      expect(line.to_h).to include("random_dates_beaten_pct" => "99.9", "random_dates_middle_amount" => "104000.0")
+    end
+  end
+
+  context "with far more rare tests than luck gives" do
+    before { store([*Array.new(16, 40), 96, 97, 98, 99]) }
+
+    it "says so, and warns that several on one asset aren't separate proofs", :aggregate_failures do
+      get "/alpha-arena/skill-or-luck"
+      expect(text(".arena-lead")).to end_with("That's more than luck alone would explain.")
+      expect(response.body).not_to include("separate proofs")
+
+      Arena::Backtest.where(example_symbol: "GLD").update!(random_beaten_pct: 98)
+      get "/alpha-arena/skill-or-luck"
+      expect(response.body).to include("4 of these 7 tests are on one asset: Gold (GLD).")
+    end
+  end
+
+  it "waits for enough tests" do
+    store([97, 98, 99])
+    Arena::Backtest.where(example_key: "breakout").update!(random_beaten_pct: nil)
+
+    get "/alpha-arena/skill-or-luck"
+    expect(response).to redirect_to("/alpha-arena/examples")
+  end
+end

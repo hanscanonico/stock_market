@@ -2,9 +2,8 @@
 <section class="arena-panel" id="luck">
   <h2 class="arena-panel-title"><%= t("arena.random_dates.heading") %></h2>
   <p>
-    <%# Rounded down: 99.9% must not read as every case. %>
     <%= t("arena.random_dates.line", draws: arena_count(Arena::RandomDatesService::DRAWS),
-                                     share: arena_share(dates.random_beaten_pct.floor)) %>
+                                     share: arena_random_share(dates.random_beaten_pct)) %>
     <%= t(dates.verdict, scope: "arena.random_dates.verdict") %>
   </p>
   <p>

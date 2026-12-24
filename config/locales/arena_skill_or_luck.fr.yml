@@ -1,0 +1,41 @@
+fr:
+  arena:
+    skill_or_luck:
+      headline: "Les stratégies de trading choisissent-elles mieux leurs jours que le hasard\u00a0?"
+      seo_title: "Talent ou chance\u00a0? %{total} tests face à des dates au hasard"
+      tally: "Sur %{total} tests d'un seul actif, %{rare} ont fait mieux que 95\u00a0% des mêmes achats et ventes à des dates tirées au hasard. La chance seule en donnerait environ %{by_luck}."
+      within: "Dans l'ensemble, rien ne montre donc que ces stratégies choisissent mieux leurs jours que le hasard."
+      beyond: "C'est plus que ce que la chance seule expliquerait."
+      scope: "%{strategies} stratégies connues, sur %{assets} actifs pris un par un, du %{from} au %{to}. Les achats et les ventes de chaque test ont été rejoués %{draws} fois à des dates tirées au hasard\u00a0: autant de positions, gardées aussi longtemps, avec les mêmes frais."
+      rare:
+        heading: "Les tests qui ont fait mieux que 95\u00a0% des dates au hasard"
+        test: "Test"
+        beaten: "Dates au hasard battues"
+        middle: "Médiane au hasard"
+        same_asset: "%{count} de ces %{total} tests portent sur un seul actif\u00a0: %{asset}. Les stratégies détiennent souvent le même actif les mêmes jours\u00a0: quand l'une y a de la chance, d'autres en ont aussi. Ce ne sont donc pas %{count} preuves séparées."
+      by_strategy: "Stratégie par stratégie"
+      by_asset: "Actif par actif"
+      groups:
+        typical: "Part typique des dates au hasard battues"
+        ahead: "Mieux que la moitié d'entre elles"
+        rare: "Mieux que 95\u00a0%"
+        first: "La stratégie «\u00a0%{strategy}\u00a0» arrive en tête\u00a0: sa part typique est de %{share}, et %{ahead} de ses %{total} tests ont fait mieux que la moitié des dates au hasard. Mais parmi %{count} stratégies, il y en a toujours une en tête\u00a0: cela seul ne prouve rien."
+        note: "Avec la chance seule, la part typique serait d'environ 50\u00a0%, la moitié des tests ferait mieux que la moitié des dates au hasard, et un sur vingt mieux que 95\u00a0% d'entre elles. La part typique est une médiane, la valeur du milieu."
+      every_test:
+        heading: "Chaque test face aux dates au hasard"
+        legend: "La part des dates au hasard qui ont fait moins bien que la stratégie. En vert et en gras\u00a0: 95\u00a0% ou plus. Un tiret signale moins de %{count} positions revendues."
+        rare: "%{result}, ce que le hasard atteint rarement"
+      why:
+        heading: "Comment lire ces chiffres"
+        same: "Les dates au hasard gardent le même actif, le même nombre de positions, la durée de chacune et les frais. Seul le choix des jours change, et c'est justement à cela que servent les règles d'une stratégie."
+        many: "Plus on fait de tests, plus il y en a qui paraissent bons par chance. Prenez 100 stratégies qui achètent et vendent des jours tirés au hasard\u00a0: environ cinq d'entre elles feront mieux que 95\u00a0% des dates au hasard."
+        holding: "Bien choisir ses jours ne suffit pas pour battre l'actif. Une stratégie passe une partie de son temps en liquidités\u00a0: elle peut faire mieux que des dates au hasard et finir quand même derrière la simple conservation."
+      method:
+        dates: "Les positions sont remises dans un ordre au hasard, à des places au hasard dans la même période, avec au moins un jour en liquidités entre deux d'entre elles. Une position encore ouverte le dernier jour compte comme une position gardée jusque-là."
+        together: "Les tests ne sont pas indépendants\u00a0: les stratégies se ressemblent, et beaucoup d'actifs montent et baissent ensemble. Le nombre réel de tests chanceux peut donc s'éloigner davantage d'un sur vingt."
+      offer:
+        heading: "Vos règles ont-elles eu de la chance\u00a0?"
+        body: "Écrivez vos règles d'achat et de vente et choisissez un seul actif\u00a0: le résultat compare vos positions à des dates tirées au hasard."
+      llms_txt:
+        title: "Les stratégies de trading choisissent-elles mieux leurs jours que le hasard\u00a0?"
+        description: "Des stratégies de trading connues, testées sur un actif à la fois pendant dix ans au plus, comparées aux mêmes achats et ventes faits 1\u00a0000 fois à des dates tirées au hasard."
