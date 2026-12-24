@@ -222,7 +222,7 @@ golden-cross-death-cross:
   category: technical_analysis
   slugs: { en: golden-cross-death-cross, fr: golden-cross-et-death-cross }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-24
   related: [moving-averages-sma-vs-ema, macd-indicator, bull-vs-bear-market]
   instruments: ["^GSPC", "^NDX", BTC-USD]
 
@@ -230,7 +230,7 @@ bollinger-bands:
   category: technical_analysis
   slugs: { en: bollinger-bands, fr: bandes-de-bollinger }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-24
   related: [average-true-range-atr, rsi-indicator, moving-averages-sma-vs-ema, vix-volatility-index]
   instruments: [AAPL, TSLA, "^GSPC"]
 
@@ -326,7 +326,7 @@ stock-screener-guide:
   category: tools
   slugs: { en: stock-screener-guide, fr: guide-screener-actions }
   published_on: 2026-11-04
-  updated_on: 2026-12-22
+  updated_on: 2026-12-24
   related: [rsi-indicator, stock-alerts-technical-indicators, best-technical-indicators]
   instruments: []
 
@@ -334,7 +334,7 @@ stock-alerts-technical-indicators:
   category: tools
   slugs: { en: stock-alerts-technical-indicators, fr: alertes-bourse-indicateurs-techniques }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-24
   related: [stock-screener-guide, rsi-indicator, macd-indicator, golden-cross-death-cross, bollinger-bands]
   instruments: [AAPL, NVDA, "^GSPC"]
 

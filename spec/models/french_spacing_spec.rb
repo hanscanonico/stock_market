@@ -7,7 +7,7 @@ RSpec.describe FrenchSpacing do
 
   {
     "Quel impact ? Aucun ! Voici : un ; deux" => "Quel impact~? Aucun~! Voici~: un~; deux",
-    "réglée sur « croise à la baisse »" => "réglée sur «~croise à la baisse~»",
+    "réglée sur « passe en dessous de »" => "réglée sur «~passe en dessous de~»",
     "environ 14,5 % de 200 € ou 1 000 $" => "environ 14,5~% de 200~€ ou 1~000~$",
     "Équipondéré, en % par an" => "Équipondéré, en~% par an",
     "le %K passe 20 %, avec un %D en %K" => "le %K passe 20~%, avec un %D en %K",

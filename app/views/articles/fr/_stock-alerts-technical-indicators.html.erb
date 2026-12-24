@@ -15,7 +15,7 @@
 
 <h2>Qu'est-ce qu'une alerte sur indicateur ?</h2>
 
-<p>Toute alerte a les mêmes composants : un <strong>actif</strong>, une <strong>série</strong> à surveiller (un indicateur comme le RSI à 14 jours), une <strong>condition</strong> (croise à la hausse, croise à la baisse, est au-dessus, est en dessous) et une <strong>référence</strong>, soit un nombre fixe comme 30, soit une autre série comme la moyenne mobile à 200 jours ou le cours de clôture. Quand la condition devient vraie, vous êtes prévenu.</p>
+<p>Toute alerte a les mêmes composants : un <strong>actif</strong>, une <strong>série</strong> à surveiller (un indicateur comme le RSI à 14 jours), une <strong>condition</strong> (passe au-dessus, passe en dessous, est au-dessus, est en dessous) et une <strong>référence</strong>, soit un nombre fixe comme 30, soit une autre série comme la moyenne mobile à 200 jours ou le cours de clôture. Quand la condition devient vraie, vous êtes prévenu.</p>
 
 <p>Écrite en toutes lettres, une alerte se lit comme une phrase : « Préviens-moi quand le RSI(14) d'<%= link_to_instrument "AAPL", "Apple" %> passe sous 30. » Si vous savez écrire la phrase, vous savez régler l'alerte.</p>
 
@@ -43,43 +43,43 @@
       <tr>
         <th scope="row">Le RSI entre en survente</th>
         <td>RSI(14)</td>
-        <td>croise à la baisse</td>
+        <td>passe en dessous de</td>
         <td>30</td>
       </tr>
       <tr>
         <th scope="row">Le RSI entre en surachat</th>
         <td>RSI(14)</td>
-        <td>croise à la hausse</td>
+        <td>passe au-dessus de</td>
         <td>70</td>
       </tr>
       <tr>
         <th scope="row">Le cours clôture au-dessus de la SMA 200</th>
         <td>SMA(200)</td>
-        <td>croise à la baisse</td>
+        <td>passe en dessous de</td>
         <td>Prix (clôture)</td>
       </tr>
       <tr>
         <th scope="row">Golden cross</th>
         <td>SMA(50)</td>
-        <td>croise à la hausse</td>
+        <td>passe au-dessus de</td>
         <td>SMA(200)</td>
       </tr>
       <tr>
         <th scope="row">Croix de la mort</th>
         <td>SMA(50)</td>
-        <td>croise à la baisse</td>
+        <td>passe en dessous de</td>
         <td>SMA(200)</td>
       </tr>
       <tr>
         <th scope="row">Croisement haussier du MACD</th>
         <td>Ligne MACD</td>
-        <td>croise à la hausse</td>
+        <td>passe au-dessus de</td>
         <td>Signal du MACD</td>
       </tr>
       <tr>
         <th scope="row">Clôture au-dessus de la bande de Bollinger supérieure</th>
         <td>Bande supérieure de Bollinger (20)</td>
-        <td>croise à la baisse</td>
+        <td>passe en dessous de</td>
         <td>Prix (clôture)</td>
       </tr>
     </tbody>
@@ -113,7 +113,7 @@
 <p>C'est le réglage qui décide si une alerte reste utile.</p>
 
 <ul>
-  <li>Une condition de <strong>croisement</strong> (« croise à la baisse 30 ») n'est vraie que le jour où la série passe d'un côté à l'autre de la référence : la clôture précédente était à 30 ou au-dessus, la dernière est en dessous. Elle se déclenche quand quelque chose change.</li>
+  <li>Une condition de <strong>croisement</strong> (« passe en dessous de 30 ») n'est vraie que le jour où la série passe d'un côté à l'autre de la référence : la clôture précédente était à 30 ou au-dessus, la dernière est en dessous. Elle se déclenche quand quelque chose change.</li>
   <li>Une condition de <strong>niveau</strong> (« est en dessous de 30 ») est vraie chaque jour où la série reste de ce côté. Si le RSI passe trois semaines sous 30, l'alerte de niveau est remplie à chaque vérification pendant ces trois semaines.</li>
 </ul>
 
@@ -156,10 +156,10 @@
 <h2 id="faq">FAQ</h2>
 
 <h3>Comment être alerté quand une action franchit sa moyenne mobile à 200 jours ?</h3>
-<p>Créez une alerte sur cette action avec la SMA de période 200, réglée sur « croise à la baisse » Prix (clôture) pour un passage du cours au-dessus de la moyenne, ou « croise à la hausse » pour un passage en dessous. Elle est vérifiée à chaque clôture quotidienne.</p>
+<p>Créez une alerte sur cette action avec la SMA de période 200, réglée sur « passe en dessous de » Prix (clôture) pour un passage du cours au-dessus de la moyenne, ou « passe au-dessus de » pour un passage en dessous. Elle est vérifiée à chaque clôture quotidienne.</p>
 
 <h3>Quel niveau de RSI choisir pour une alerte ?</h3>
-<p>Les seuils classiques sont 30 pour la survente et 70 pour le surachat, sur un RSI à 14 jours. Choisissez « croise à la baisse 30 » ou « croise à la hausse 70 » pour être prévenu à l'entrée dans la zone plutôt que chaque jour où le RSI y reste.</p>
+<p>Les seuils classiques sont 30 pour la survente et 70 pour le surachat, sur un RSI à 14 jours. Choisissez « passe en dessous de 30 » ou « passe au-dessus de 70 » pour être prévenu à l'entrée dans la zone plutôt que chaque jour où le RSI y reste.</p>
 
 <h3>Les alertes sur indicateurs sont-elles en temps réel ?</h3>
 <p>Sur VantageLedger, non. Elles sont vérifiées une fois par jour sur les données de fin de journée et arrivent par e-mail, ce qui convient aux signaux de graphiques quotidiens comme les croisements de moyennes mobiles.</p>
