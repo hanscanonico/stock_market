@@ -43,6 +43,12 @@ RSpec.describe "Symbols that are no longer quoted" do
         .to have_css(".asset-fate", text: "The symbol AVB is no longer quoted. Its last price is from Aug 24, 2026.")
     end
 
+    it "keeps no room for a chart of the day" do
+      stopped("AVB", "AvalonBay Communities Inc.", on: "2026-08-24")
+
+      expect(page_of("/instruments/AVB")).to have_no_css(".day-chart")
+    end
+
     it "offers no alert, and asks for no current price", :aggregate_failures do
       stopped("AVB", "AvalonBay Communities Inc.", on: "2026-08-24")
       page = nil
