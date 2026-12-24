@@ -37,6 +37,15 @@ RSpec.describe "The site on a home screen" do
     end
   end
 
+  it "leaves a spec's sign-in to the next page", :aggregate_failures do
+    sign_in create(:user)
+
+    %w[/manifest.webmanifest /fr/manifest.webmanifest].each { |address| open_session.get(address) }
+    get "/watchlist"
+
+    expect(response).to have_http_status(:ok)
+  end
+
   it "keeps the page it opens on under its own address for search engines" do
     get "/markets-today?from=home-screen"
 

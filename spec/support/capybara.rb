@@ -60,6 +60,8 @@ RSpec.configure do |config|
   config.before(:suite) do
     Rails.application.routes.finalize!
     Warden.test_mode!
+    # Chrome asks for it a while after the page and without cookies: it would use up the next login_as or logout.
+    Warden.asset_paths.push(%r{/manifest\.webmanifest\z})
   end
 
   config.after(:each, type: :system) do
