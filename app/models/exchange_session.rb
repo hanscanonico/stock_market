@@ -5,10 +5,11 @@ class ExchangeSession
   attr_reader :date, :holiday
 
   class << self
-    # Nil if the closing days of the asset's market aren't known here. +zone+ is that of its quotes.
+    # By the zone of its quotes: the VIX is on Chicago's. Futures share New York's zone and not its hours.
     def exchange_of(asset, zone)
-      exchange = [NewYorkSession, ParisSession].find { |known| known.zone.tzinfo.name == zone }
-      exchange if exchange && (asset.traded_by_ticker? || exchange::INDEXES.include?(asset.symbol))
+      return if asset.retired? || !asset.traded_on_an_exchange?
+
+      [NewYorkSession, ParisSession].find { |exchange| exchange.zone.tzinfo.name == zone }
     end
 
     def zone = MarketCalendar::ZONES.fetch(self::CITY)

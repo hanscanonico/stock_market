@@ -223,7 +223,7 @@ RSpec.describe "Live quotes" do
     end
   end
 
-  describe "the next session in New York" do
+  describe "the next session" do
     let(:evening) { Time.utc(2026, 12, 24, 19, 30) }
     let(:reopening) { "The next regular session opens on Monday, December 28 at 9:30 AM." }
 
@@ -254,16 +254,23 @@ RSpec.describe "Live quotes" do
       expect(ask("/instruments/MC.PA/live-quote")).to include("The next regular session opens on Monday, December 28 at 9:00 AM in Paris.")
     end
 
-    it "covers the main US indexes, and no market with other hours or holidays", :aggregate_failures do
-      { "^GSPC" => :index, "^VIX" => :index, "^TNX" => :interest_rate, "GC=F" => :commodity }.each do |symbol, type|
+    it "covers the US indexes, and no market with other hours or holidays" do
+      markets = [["^GSPC", :index], ["^IXIC", :index], ["^VIX", :index, "America/Chicago"], ["^TNX", :interest_rate, "America/Chicago"],
+                 ["GC=F", :commodity], ["HSBA.L", :stock, "Europe/London"]]
+      markets.each do |symbol, type, zone|
         create(type, symbol: symbol, currency: "USD")
-        publish_closed(symbol)
+        publish_closed(symbol, zone: zone || "America/New_York")
       end
-      create(:stock, symbol: "HSBA.L", currency: "GBP")
-      publish_closed("HSBA.L", zone: "Europe/London")
 
-      announced = %w[^GSPC ^VIX ^TNX GC=F HSBA.L].select { |symbol| ask("/instruments/#{CGI.escape(symbol)}/live-quote").include?("regular session") }
-      expect(announced).to eq(%w[^GSPC])
+      announced = markets.map(&:first).select { |symbol| ask("/instruments/#{CGI.escape(symbol)}/live-quote").include?("regular session") }
+      expect(announced).to eq(%w[^GSPC ^IXIC])
+    end
+
+    it "is not awaited for a share that is no longer quoted" do
+      publish_closed("AAPL")
+      allow(AssetTakeover).to receive(:closed).with("AAPL", on: Date.current).and_return(instance_double(AssetTakeover))
+
+      expect(ask).not_to include("regular session")
     end
   end
 

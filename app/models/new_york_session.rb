@@ -3,7 +3,6 @@
 # From the calendar on nyse.com/trade/hours-calendars.
 class NewYorkSession < ExchangeSession
   CITY = :new_york
-  INDEXES = %w[^GSPC ^DJI ^IXIC ^RUT].freeze
   HOLIDAYS = by_date(
     new_year: %w[2027-01-01], martin_luther_king: %w[2027-01-18 2028-01-17], presidents: %w[2027-02-15 2028-02-21],
     good_friday: %w[2027-03-26 2028-04-14], memorial: %w[2027-05-31 2028-05-29], juneteenth: %w[2027-06-18 2028-06-19],

@@ -8,7 +8,7 @@ module ExchangeHoursHelper
     [exchange_holiday(session), next_session_hours(session, named: session.holiday.nil?)].compact_blank.join(" ")
   end
 
-  # Unless +named+, the city stands beside it.
+  # The city is left out unless +named+, for places that already say it.
   def next_session_hours(session, named: false)
     return if session.nil?
 
