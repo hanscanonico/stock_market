@@ -1561,6 +1561,7 @@ fr:
         compare_kind: "Indicateur de comparaison"
         compare_output: "Métrique de comparaison"
         cooldown_hours: "Délai de répétition"
+        repeat: "Répéter"
       saved_screener:
         name: "Nom"
         category: "Catégorie"

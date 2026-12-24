@@ -168,6 +168,14 @@ RSpec.describe "SavedScreeners" do
       end
     end
 
+    context "with a period too large to store on an indicator that takes none" do
+      it "goes back naming the period, saving nothing", :aggregate_failures do
+        expect { post_screen(indicator_kind: "macd", output: "macd", period: 2**31) }.not_to change(SavedScreener, :count)
+
+        expect(flash[:alert]).to eq("Period is invalid")
+      end
+    end
+
     context "with a comparator the form does not offer" do
       it "goes back with one error for it in English, saving nothing", :aggregate_failures do
         expect { post_screen(comparator: "bogus") }.not_to change(SavedScreener, :count)
@@ -242,6 +250,17 @@ RSpec.describe "SavedScreeners" do
 
       patch saved_screener_path(screener), params: { saved_screener: { active: false } }
       expect(screener.reload.active).to be false
+    end
+
+    it "leaves a switch sent blank as it was", :aggregate_failures do
+      screener = create(:saved_screener, user: pro_user)
+      sign_in pro_user
+
+      %i[active notify].each do |switch|
+        expect { patch saved_screener_path(screener), params: { saved_screener: { switch => "" } } }
+          .not_to(change { screener.reload.public_send(switch) })
+        expect(response).to redirect_to(saved_screeners_path)
+      end
     end
 
     it "404s on another user's screen" do

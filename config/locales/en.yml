@@ -1560,6 +1560,7 @@ en:
         compare_kind: "Comparison indicator"
         compare_output: "Comparison metric"
         cooldown_hours: "Cooldown"
+        repeat: "Repeat"
       saved_screener:
         name: "Name"
         category: "Category"
