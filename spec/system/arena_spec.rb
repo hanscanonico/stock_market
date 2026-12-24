@@ -7,6 +7,9 @@ RSpec.describe "Alpha Arena" do
     driven_by(example.metadata[:js] ? :selenium_chrome_headless : :rack_test)
   end
 
+  # The S&P 500's row has one blank cell for the columns every screen shows and one for the others.
+  def blank_benchmark_columns = page.all(".arena-benchmark-row td[colspan]").sum { |cell| cell[:colspan].to_i }
+
   it "shows the Alpha Arena link in the navbar" do
     visit root_path
 
@@ -60,7 +63,7 @@ RSpec.describe "Alpha Arena" do
     visit alpha_arena_path
 
     aggregate_failures do
-      expect(page).to have_text("Fees Paid counts commission plus slippage")
+      expect(page).to have_text("Returns are net of trading costs. These are commission plus slippage")
       expect(page).to have_css("tr", text: /S&P 500 \(SPY\).*\+2\.00%/m)
       expect(page).to have_css("tr", text: /Chaser.*\+5\.00%\s*\+3\.00 pts/m)
       expect(page).to have_css("td.text-success", text: "+3.00 pts")
@@ -78,14 +81,14 @@ RSpec.describe "Alpha Arena" do
 
     visit alpha_arena_path
     expect(page).to have_css("thead th", count: 8)
-    expect(page).to have_css(".arena-benchmark-row td[colspan='5']")
+    expect(blank_benchmark_columns).to eq(5)
     expect(page).to have_no_css("tr", text: "42.42%")
     expect(page).to have_no_text("Avg Return")
 
     create(:arena_round, :on_record, agent: veteran, day: Date.current - 35, rank: 1, return_pct: 42.42)
     visit alpha_arena_path
     expect(page).to have_css("thead th", count: 9)
-    expect(page).to have_css(".arena-benchmark-row td[colspan='6']")
+    expect(blank_benchmark_columns).to eq(6)
     expect(page).to have_css("tr", text: "42.42%", count: 1)
     expect(page).to have_text("Avg Return appears once an agent has finished 5 full rounds")
   end
@@ -266,7 +269,7 @@ RSpec.describe "Alpha Arena" do
 
     aggregate_failures do
       expect(page).to have_css(".assets-table thead th", count: 6)
-      expect(page).to have_css(".arena-benchmark-row td[colspan='3']")
+      expect(blank_benchmark_columns).to eq(3)
       expect(page).to have_no_text("Avg Return")
       expect(page).to have_css("tr", text: /Newcomer.*Joined on/m)
       expect(page).to have_no_css("tr", text: /Founder.*Joined on/m)

@@ -11,5 +11,5 @@ en:
       note: "The average gap is a strategy's return after trading costs minus the S&P 500's over the same days, held through SPY with dividends. Only rounds that a strategy played from their first day count, and it is listed once it has %{count} of them. A strategy that arrived later has played fewer rounds. Telling skill from luck takes years."
       answer: "So far, in one-week rounds, the strategies have beaten it %{share} of the time."
       see: "Each strategy's record"
-      whole_rounds: "An agent's record (Beat the S&P, Wins) appears after its first full round. It counts only rounds that the agent played from their first day."
+      whole_rounds: "An agent's record against the S&P 500 appears after its first full round. It counts only rounds that the agent played from their first day."
       partial: "Not a full round"
