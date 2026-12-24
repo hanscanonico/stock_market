@@ -455,6 +455,11 @@ button.category-pill {
   stroke: var(--negative);
 }
 
+.day-chart-line.is-unchanged,
+.day-chart.is-unchanged .day-chart-line {
+  stroke: var(--ink-muted);
+}
+
 .day-chart-day {
   stroke: var(--line);
   stroke-width: var(--border-width-1);
@@ -568,6 +573,11 @@ button.category-pill {
 .asset-delta.is-negative .asset-delta-pill {
   background: var(--negative-bg);
   color: var(--negative);
+}
+
+.asset-delta.is-unchanged .asset-delta-pill {
+  background: var(--paper-sunken);
+  color: var(--ink-muted);
 }
 
 .asset-hero-caption {
@@ -1162,8 +1172,14 @@ button.category-pill {
   color: var(--ink);
 }
 
-.asset-table-change .positive,
-.asset-table-change .negative {
+.unchanged {
+  color: var(--ink-muted);
+  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.asset-table-change :is(.positive, .negative, .unchanged) {
   display: inline-block;
   padding: 3px var(--space-3);
   font-family: var(--font-mono);
@@ -1182,6 +1198,10 @@ button.category-pill {
 .asset-table-change .negative {
   background: var(--negative-bg);
   color: var(--negative);
+}
+
+.asset-table-change .unchanged {
+  background: var(--paper-sunken);
 }
 
 /* No card accent bars — editorial uses hairlines, not colored top bars */

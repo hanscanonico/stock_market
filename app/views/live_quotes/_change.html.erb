@@ -1,6 +1,6 @@
-<div class="asset-delta <%= change.negative? ? "is-negative" : "is-positive" %>">
+<div class="asset-delta is-<%= change_direction(change) %>">
   <span class="asset-delta-pill">
-    <%= change.negative? ? "▼" : "▲" %> <%= signed_change(change, points: asset.rate?) %>
+    <%= change_arrow(change) %> <%= signed_change(change, points: asset.rate?) %>
   </span>
   <% if since %>
     <span class="asset-delta-meta"><%= since %></span>

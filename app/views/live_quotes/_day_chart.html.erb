@@ -1,6 +1,6 @@
 <% start, finish = [chart.starts_at, chart.ends_at].map { |at| l(at, format: t("live_quotes.#{chart.edges}")) } %>
 <% readings = chart_readings(asset, chart) %>
-<%= tag.figure class: ["day-chart", chart.falling? ? "is-negative" : "is-positive"],
+<%= tag.figure class: ["day-chart", "is-#{change_direction(chart.change)}"],
                data: { controller: "chart-reading", chart_reading_points_value: readings,
                        action: "turbo:morph-element->chart-reading#refresh:self pointerdown@window->chart-reading#pressElsewhere" } do %>
   <div class="day-chart-box" data-chart-reading-target="box"

@@ -28,6 +28,13 @@ module InstrumentPricesHelper
     points ? t("instrument_prices.points", value: written) : "#{written}%"
   end
 
+  # A change that rounds to zero has no direction.
+  def change_direction(change)
+    { 1 => "positive", 0 => "unchanged", -1 => "negative" }.fetch(change.round(2) <=> 0)
+  end
+
+  def change_arrow(change) = { "positive" => "▲", "negative" => "▼" }[change_direction(change)]
+
   def rate_change_since(change, date)
     t("instrument_prices.comparison.since", change: signed_change(change, points: true),
                                             date: l(date, format: :session))

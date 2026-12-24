@@ -3,7 +3,7 @@
 <% elsif (extended = live.extended_today) %>
   <span class="asset-table-price-date">
     <%= extended.futures? ? t("live_quotes.futures") : "#{t("live_quotes.extended.#{extended.session}")} #{instrument_price(live.asset, extended.price)}" %>
-    <span class="<%= live.extended_change.negative? ? "negative" : "positive" %>"><%= signed_change(live.extended_change) %></span>
+    <span class="<%= change_direction(live.extended_change) %>"><%= signed_change(live.extended_change) %></span>
   </span>
 <% elsif live.date %>
   <span class="asset-table-price-date"><%= t("assets.index.price_close", date: l(live.date, format: :session)) %></span>

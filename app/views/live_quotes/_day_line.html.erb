@@ -1,6 +1,6 @@
 <svg class="day-line" viewBox="0 0 <%= LiveQuotes::DayChart::WIDTH %> <%= LiveQuotes::DayChart::HEIGHT %>" preserveAspectRatio="none" aria-hidden="true">
   <% if chart %>
     <line class="day-chart-previous" x1="0" x2="<%= LiveQuotes::DayChart::WIDTH %>" y1="<%= chart.previous_close_height %>" y2="<%= chart.previous_close_height %>" />
-    <polyline class="day-chart-line <%= chart.falling? ? "is-negative" : "is-positive" %>" points="<%= chart.sketch %>" />
+    <polyline class="day-chart-line is-<%= change_direction(chart.change) %>" points="<%= chart.sketch %>" />
   <% end %>
 </svg>

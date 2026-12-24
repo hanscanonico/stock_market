@@ -61,7 +61,7 @@ RSpec.describe "Five days of prices" do
     LiveQuotes::WeekBoard.write(live_week("AAPL", points))
     ask(period: "week")
 
-    expect(html.at_css(".chart-periods .positive").text.squish).to eq("0.00% over 5 days")
+    expect(html.at_css(".chart-periods .unchanged").text.squish).to eq("0.00% over 5 days")
   end
 
   it "says so if there are too few to draw, and leaves the way back to the day", :aggregate_failures do
