@@ -167,6 +167,18 @@ RSpec.describe Assets::MoversService do
     end
   end
 
+  it "keeps the largest moves among the new highs and lows" do
+    year_old_stock("HIGH1", 90.0, 100.0, 101.0)
+    year_old_stock("HIGH3", 90.0, 100.0, 103.0)
+    year_old_stock("LOW1", 110.0, 100.0, 99.0)
+    year_old_stock("LOW3", 110.0, 100.0, 97.0)
+
+    aggregate_failures do
+      expect(symbols(:highs, limit: 1)).to eq(%w[HIGH3])
+      expect(symbols(:lows, limit: 1)).to eq(%w[LOW3])
+    end
+  end
+
   it "ignores a higher close from more than a year ago" do
     stock = year_old_stock("HIGH", 90.0, 100.0, 101.0)
     create(:stock_value, asset: stock, date: session - 366, close: 500.0)

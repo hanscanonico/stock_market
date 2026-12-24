@@ -235,6 +235,29 @@ RSpec.describe Assets::ChartWindow do
       expect(second).to eq(first)
     end
 
+    it "keeps a series for each currency, start and end", :aggregate_failures do
+      gbp_pair = create(:foreign_exchange, symbol: "GBPUSD=X", base_currency: "GBP", quote_currency: "USD")
+      seed_asset_values(gbp_pair, (1..5).map { |i| i.days.ago.to_date }) { { close: 4.0 } }
+      day = 3.days.ago.to_date
+      closes = ->(**params) { load(**params).converted_asset_values.to_h { |bar| [bar.date, bar.close.to_f] } }
+      in_euros = closes.call(display_currency: "EUR")
+
+      expect(in_euros.size).to eq(5)
+      expect(closes.call(display_currency: "GBP")).to eq(in_euros.transform_values { |close| close / 2 })
+      expect(closes.call(display_currency: "EUR", start_date: day.to_s)).to eq(in_euros.select { |date, _close| date >= day })
+      expect(closes.call(display_currency: "EUR", end_date: day.to_s)).to eq(in_euros.select { |date, _close| date <= day })
+    end
+
+    it "keeps the prices of the two assets of a comparison apart" do
+      other = create(:stock, symbol: "MSFT", currency: "USD")
+      seed_asset_values(other, (1..5).map { |i| i.days.ago.to_date }) { { close: 300.0 } }
+      other.update!(last_synced_at: Time.current)
+      window = load(compare_with: "MSFT", comparison_mode: "1", display_currency: "EUR")
+      window.converted_asset_values
+
+      expect(window.converted_comparison_values.map(&:close).uniq).to eq([150.0])
+    end
+
     context "after the asset is re-synced" do
       it "recomputes the conversion" do
         load(display_currency: "EUR").converted_asset_values
@@ -405,6 +428,21 @@ RSpec.describe Assets::ChartWindow do
 
           expect(datasets).to eq(first)
           expect(Indicators::ChartDatasetsService).to have_received(:call).once
+        end
+
+        it "keeps the datasets of each indicator, period, setting, currency, start and end apart" do
+          fx_pair = create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD")
+          seed_asset_values(fx_pair, (1..history).map { |i| i.days.ago.to_date }) { { close: 2.0 } }
+          read = lambda do |kind: :sma, periods: [20], settings: {}, **params|
+            config = IndicatorConfig::REGISTRY.fetch(kind)
+            load(start_date: 20.days.ago.to_date.to_s, **params)
+              .indicator_datasets(config, periods: periods, resolved_params: config.resolve_params(settings))
+          end
+          channels = { kind: :keltner_channels, periods: nil }
+          charts = [{}, { kind: :ema }, { periods: [50] }, { display_currency: "EUR" }, { start_date: 10.days.ago.to_date.to_s },
+                    { end_date: 5.days.ago.to_date.to_s }, channels, { **channels, settings: { "multiplier" => 3 } }]
+
+          expect(charts.map { |chart| read.call(**chart) }.uniq.size).to eq(charts.size)
         end
 
         it "skips the warmup query on a hit" do
