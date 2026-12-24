@@ -35,7 +35,8 @@ RSpec.describe "A part of the page whose request is sent elsewhere", :js do
   it "tells a member back after hours away that the session has expired", :aggregate_failures do
     login_as(create(:user), scope: :user)
     visit instrument_path("AAPL")
-    expect(page).to have_css(".watchlist-toggle")
+    # The chart's request, if it came after the three hours, would meet the expired session before the star does.
+    expect(page).to have_css(".chart-status", visible: :hidden)
     travel 3.hours
     find(".watchlist-toggle").click
 
