@@ -3,9 +3,12 @@
 require "rails_helper"
 
 RSpec.describe "Markets today", :js do
+  include ActiveSupport::Testing::TimeHelpers
+
   include_context "with live quotes"
 
   before do
+    travel_to(Time.utc(2026, 12, 23, 17))
     %w[^GSPC ^N225 ^GSPTSE].each { |symbol| create(:index, symbol: symbol, currency: "USD", current_price: 60_196.63, daily_change_percent: -10.42, current_price_date: 2.days.ago.to_date) }
     create(:etf, symbol: "XLC", currency: "USD", current_price: 116.62, daily_change_percent: 1.21, current_price_date: 2.days.ago.to_date)
     create(:crypto, symbol: "BTC-USD", currency: "USD", current_price: 104_321.25, daily_change_percent: 1.5, current_price_date: 2.days.ago.to_date)
@@ -35,6 +38,23 @@ RSpec.describe "Markets today", :js do
     page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
     expect(page).to have_css("#sectors tbody tr:first-child", text: /XLE.*\+3\.00%/m).and have_css("#sectors tbody tr:last-child", text: /XLC.*-2\.00%/m)
     expect(page.evaluate_script("document.activeElement.getAttribute('href')")).to eq("/instruments/XLE")
+  end
+
+  [["/", ".market-strip", 320], ["/", ".market-strip", 520], ["/", ".market-strip", 1280], ["/markets-today", "#us_indexes", 320], ["/markets-today", "#us_indexes", 1280]].each do |path, box, width|
+    it "draws the day of a market at #{path} and #{width} px without moving the page", :aggregate_failures do
+      emulate_width(width)
+      visit path
+      expect(page).to have_css("#{box} .day-line", minimum: 1, visible: :all).and have_no_css(".day-chart-line", visible: :all)
+      height = page.evaluate_script("document.querySelector('#{box}').offsetHeight")
+
+      points = Array.new(10) { |i| [(55 - (i * 5)).minutes.ago.to_i, 60_100.0 + i] }
+      publish(live_quote("^GSPC", price: 60_196.63, previous_close: 60_000.0, points: points))
+      page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
+      expect(page).to have_css("#{box} .day-chart-line.is-positive", count: 1)
+      expect(find("#{box} .day-line:has(.day-chart-line)").native.size.width).to be_between(70, 160)
+      expect(page.evaluate_script("document.querySelector('#{box}').offsetHeight")).to eq(height)
+      expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(width)
+    end
   end
 
   %w[/markets-today /fr/markets-today].each do |path|

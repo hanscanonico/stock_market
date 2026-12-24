@@ -21,6 +21,14 @@ RSpec.describe LiveQuotes::DayChart do
     expect([drawn.starts_at, drawn.ends_at].map(&:to_s)).to eq(["2026-12-23 09:30:00 -0500", "2026-12-23 16:00:00 -0500"])
   end
 
+  it "keeps the first price, the low and the high of every half-hour and the current price for a small chart", :aggregate_failures do
+    drawn = chart([103.0, 104.0, 90.0, 105.0, 120.0, 110.0, 111.0, 113.0, 109.0, 112.0], price: 111.5)
+
+    expect(drawn.sketch.split).to eq(drawn.line.split.values_at(0, 2, 4, 7, 8, 10))
+    first_minutes = chart([100.0, 98.0], price: 102.0)
+    expect(first_minutes.sketch).to eq(first_minutes.line)
+  end
+
   it "keeps the previous close in the box" do
     expect(chart([101.0, 103.0, 102.0], price: 105.0, previous_close: 110.0)).to have_attributes(previous_close_height: 0.0)
   end
@@ -48,8 +56,14 @@ RSpec.describe LiveQuotes::DayChart do
   describe "#drawable?" do
     it "needs a few prices", :aggregate_failures do
       expect(chart([100.0, 101.0, 102.0])).to be_drawable
-      expect(chart([100.0, 101.0])).not_to be_drawable
+      expect(chart([100.0])).not_to be_drawable
       expect(chart([])).not_to be_drawable
+    end
+
+    it "stays once shown, though the source's last point can be the price itself", :aggregate_failures do
+      expect(chart([100.0, 101.0, 102.0], at: opening + 9.minutes)).not_to be_drawable
+      expect(chart([100.0, 101.0, 102.0], at: opening + 10.minutes)).to be_drawable
+      expect(chart([100.0, 101.0, 102.0], at: opening + 11.minutes)).to be_drawable
     end
 
     it "is false for the prices of an earlier session" do

@@ -60,6 +60,10 @@ many requests could get the server refused.
 - **Five days on request.** The chart of an instrument page can show five days of trading, a price every 15
   minutes. One request brings one asset's, asked only by a page whose reader chose it, and
   `LiveQuotes::WeekBoard` asks for it again after 15 minutes at the earliest.
+- **The main markets show their day as a small line**, on the home page and on /markets-today. The day's prices come in
+  the same request as the current ones, for 20 symbols too, so they are asked for every 5 minutes at no request more.
+  The line keeps the low and the high of every half-hour, and shows once it covers 10 minutes: a rule on the number of
+  points would take it away again, because the source's last one can be the current price itself.
 - **The movers page adds the whole market's movers** from the opening until the nightly sync has stored the
   session. They come from the source's ready rankings, three requests at most once a minute, and most of
   the companies have no page here. `LiveQuotes::MoversBoard` keeps them.

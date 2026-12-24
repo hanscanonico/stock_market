@@ -13,7 +13,9 @@
 }
 
 .market-strip-item {
-  display: block;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-3);
   color: var(--ink-muted);
   font-size: var(--font-size-xs);
   line-height: var(--line-height-normal);
@@ -44,6 +46,18 @@
   color: var(--ink);
 }
 
+.market-strip .day-line {
+  grid-area: 1 / 2 / span 2;
+  justify-self: end;
+  align-self: center;
+  max-width: 96px;
+  height: 28px;
+}
+
+.market-strip-state {
+  grid-column: 1 / -1;
+}
+
 .market-strip-change {
   margin-right: var(--space-2);
   font-family: var(--font-mono);
@@ -62,6 +76,19 @@
 @media (max-width: 1024px) {
   .market-strip-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .market-strip-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .market-strip .day-line {
+    grid-area: auto;
+    max-width: none;
+    height: 20px;
+    margin-block: var(--space-1);
   }
 }
 

@@ -27,10 +27,10 @@ RSpec.describe "Prices asked for as a page opens" do
 
   {
     "/instruments/AAPL" => [["RefreshLiveQuotesJob", %w[AAPL], true]],
-    "/" => [["RefreshLiveQuotesJob", %w[AAPL MSFT ^GSPC], false]],
+    "/" => [["RefreshLiveQuotesJob", %w[AAPL MSFT ^GSPC], true]],
     "/instruments?category=stock" => [["RefreshLiveQuotesJob", %w[AAPL MSFT], false]],
     "/compare/aapl-vs-msft" => [["RefreshLiveQuotesJob", %w[AAPL MSFT], false]],
-    "/markets-today" => [["RefreshLiveQuotesJob", %w[^GSPC], false]],
+    "/markets-today" => [["RefreshLiveQuotesJob", %w[^GSPC], true]],
     "/movers" => [["RefreshMarketMoversJob", [], nil]],
     "/alpha-arena" => [["RefreshLiveQuotesJob", %w[AAPL], false]],
     "/alpha-arena/rider" => [["RefreshLiveQuotesJob", %w[AAPL], false]]
@@ -70,7 +70,7 @@ RSpec.describe "Prices asked for as a page opens" do
     stub_const("LiveQuotes::PriceList::MOST", 1)
     get "/", headers: opening
 
-    expect(asked).to eq([["RefreshLiveQuotesJob", %w[AAPL ^GSPC], false]])
+    expect(asked).to eq([["RefreshLiveQuotesJob", %w[AAPL ^GSPC], true]])
   end
 
   it "asks once, for the page's own request as well" do

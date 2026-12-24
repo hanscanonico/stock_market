@@ -8,7 +8,7 @@ fr:
       title: "Marchés du jour"
       description: "Où en sont les indices américains, les 11 secteurs du S&P 500, sept indices étrangers, les taux américains, les matières premières, les devises et les cryptomonnaies, avec la variation du jour."
     title: "Les marchés du jour"
-    changes: "Chaque variation est calculée depuis la clôture précédente."
+    changes: "Chaque variation est calculée depuis la clôture précédente, la ligne en pointillés des petites courbes."
     all: "Tous les marchés du jour"
     groups:
       us_indexes:

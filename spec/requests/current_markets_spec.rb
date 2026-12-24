@@ -97,7 +97,7 @@ RSpec.describe "Markets today" do
     get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
     expect(html.css("turbo-stream").pluck("target")).to be_present.and all(be_in(ids))
-    expect(RefreshLiveQuotesJob).to have_been_enqueued.with(match_array(symbols - %w[^GSPC BTC-USD]), day: false).once
+    expect(RefreshLiveQuotesJob).to have_been_enqueued.with(match_array(symbols - %w[^GSPC BTC-USD]), day: true).once
   end
 
   it "speaks French", :aggregate_failures do

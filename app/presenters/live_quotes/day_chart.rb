@@ -6,6 +6,9 @@ module LiveQuotes
     WIDTH = 300
     HEIGHT = 100
     FEWEST_POINTS = 3
+    SHORTEST = 10.minutes
+    # Small charts have room for the low and the high of every half-hour.
+    SKETCHED = 6
 
     delegate :previous_close, :price, to: :@quote
 
@@ -17,13 +20,21 @@ module LiveQuotes
     def edges = :clock
     def day_starts = []
 
-    # Points left from an earlier session say nothing of this price.
+    # Points left from an earlier session say nothing of this price. The source's last one can be the price itself, so
+    # their number goes up and down: a rule on it alone would show a chart, then take it away.
     def drawable?
-      prices.size > FEWEST_POINTS && at_exchange(@quote.drawn_until).to_date == @quote.local_time.to_date
+      prices.size >= FEWEST_POINTS && points.last.first - points.first.first >= SHORTEST &&
+        at_exchange(@quote.drawn_until).to_date == @quote.local_time.to_date
     end
 
     def prices = points.map(&:last)
-    def line = points.map { |at, price| "#{across(at)},#{height_of(price)}" }.join(" ")
+    def line = through(points)
+
+    def sketch
+      extremes = points.each_slice(SKETCHED).flat_map { |slice| slice.minmax_by(&:last).sort }
+      through([points.first, *extremes, points.last].uniq)
+    end
+
     def previous_close_height = height_of(previous_close)
     def first_price = prices.first
     def falling? = price < previous_close
@@ -32,6 +43,7 @@ module LiveQuotes
 
     private
 
+    def through(points) = points.map { |at, price| "#{across(at)},#{height_of(price)}" }.join(" ")
     def at_exchange(seconds) = Time.zone.at(seconds).in_time_zone(@quote.zone)
 
     def points

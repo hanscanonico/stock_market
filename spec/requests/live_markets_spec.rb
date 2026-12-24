@@ -40,7 +40,7 @@ RSpec.describe "Live markets" do
     publish(live_quote("^GSPC"))
     strip
 
-    expect(RefreshLiveQuotesJob).to have_been_enqueued.with(symbols - ["^GSPC"], day: false).once
+    expect(RefreshLiveQuotesJob).to have_been_enqueued.with(symbols - ["^GSPC"], day: true).once
     expect(response.headers).to include("X-Next-Update" => "1", "X-Robots-Tag" => "noindex")
   end
 
@@ -50,6 +50,32 @@ RSpec.describe "Live markets" do
 
     expect(RefreshLiveQuotesJob).not_to have_been_enqueued
     expect(response.headers["X-Next-Update"]).to eq("15")
+  end
+
+  describe "the line of the day" do
+    def lines = response.parsed_body.css(".market-strip-item").map { |item| item.at_css(".day-line polyline") }
+    def day(*prices) = prices.each_with_index.map { |price, i| [(55 - (i * 5)).minutes.ago.to_i, price] }
+
+    it "is beside each market whose prices are known, with the low and the high of every half-hour", :aggregate_failures do
+      publish(live_quote("^GSPC", price: 102.0, points: day(100.5, 101, 101.2, 99.0, 101, 101, 101, 103.0, 101)), live_quote("^IXIC", price: 98.0, points: day(*[99.0] * 9)))
+      strip
+
+      expect(lines.map { |line| line && line["class"].split.last }).to eq(["is-positive", "is-negative", nil, nil, nil, nil])
+      expect(lines.first["points"].split.map { it.split(",").last }).to eq(%w[62.5 45.0 100.0 50.0 0.0 25.0])
+    end
+
+    it "is asked for again after five minutes, with the prices", :aggregate_failures do
+      publish(*symbols.map { |symbol| live_quote(symbol, drawn_at: 6.minutes.ago) })
+      strip
+      expect(RefreshLiveQuotesJob).to have_been_enqueued.with(symbols, day: true).once
+    end
+
+    it "isn't asked for with prices that are the only ones to have aged" do
+      publish(*symbols.map { |symbol| live_quote(symbol).with(fetched_at: 20.seconds.ago) })
+      strip
+
+      expect(RefreshLiveQuotesJob).to have_been_enqueued.with(symbols, day: false).once
+    end
   end
 
   describe "on the home page" do

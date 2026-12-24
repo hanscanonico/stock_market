@@ -17,7 +17,10 @@ module QuoteRequests
     request.headers["Sec-Fetch-Dest"] == "document" && request.headers["Sec-Purpose"].blank?
   end
 
-  def ask_for_list(*lists) = LiveQuotes::Board.ask_for(lists.flat_map(&:stale_symbols).uniq)
+  # The day's prices come in the same request, and only make its answer heavier.
+  def ask_for_list(*lists)
+    LiveQuotes::Board.ask_for(lists.flat_map(&:stale_symbols).uniq, day: lists.any? { it.try(:undrawn?) })
+  end
 
   def ask_for_instrument(live)
     LiveQuotes::Board.ask_for([live.asset.symbol], day: true) if live.stale? || live.undrawn?
