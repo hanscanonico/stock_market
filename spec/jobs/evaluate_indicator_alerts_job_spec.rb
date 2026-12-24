@@ -310,7 +310,7 @@ RSpec.describe EvaluateIndicatorAlertsJob do
 
     before do
       create_values(asset)
-      skip_sentry_job_wrapper(described_class, EmailDeliveryJob)
+      skip_sentry_job_wrapper(described_class, EmailDeliveryJob, PushAlertsJob)
       allow(Sentry).to receive_messages(initialized?: true, capture_exception: nil)
       allow(Indicators::ConditionEvaluationService).to receive(:answers).and_wrap_original do |original, pairs|
         loaded = pairs.map(&:first).find { |alert| alert == bad_alert }
@@ -323,6 +323,7 @@ RSpec.describe EvaluateIndicatorAlertsJob do
       expect { described_class.perform_now }
         .to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
         .with(other_user, [good_alert.id])
+                                                                .and have_enqueued_job(PushAlertsJob).once.with(other_user, [good_alert.id], kind: "indicator")
     end
 
     it "reports the error to Sentry" do

@@ -1,0 +1,26 @@
+<%# locals: () %>
+<%= tag.div(class: "text-sm mt-2", **push_notifications_attributes) do %>
+  <div data-push-notifications-target="state" data-state="off" hidden>
+    <div class="flex flex-wrap items-center gap-2">
+      <p class="m-0"><%= t("push_notifications.is_off") %></p>
+      <button type="button" class="btn btn-outline btn-sm" data-push-notifications-target="turnOn" data-action="push-notifications#turnOn"><%= t("push_notifications.turn_on") %></button>
+    </div>
+    <p class="text-error mt-1" data-push-notifications-target="failure" hidden><%= t("push_notifications.failed") %></p>
+    <%= form_with url: push_subscription_path, scope: :push_subscription, data: { push_notifications_target: "subscribe", action: "turbo:submit-end->push-notifications#answered" } do |form| %>
+      <% %w[endpoint p256dh auth].each do |name| %>
+        <%= form.hidden_field name, data: { push_notifications_target: "field", name: name } %>
+      <% end %>
+    <% end %>
+  </div>
+  <div data-push-notifications-target="state" data-state="on" hidden>
+    <div class="flex flex-wrap items-center gap-2">
+      <p class="m-0"><%= t("push_notifications.is_on") %></p>
+      <button type="button" class="btn btn-outline btn-sm" data-action="push-notifications#turnOff"><%= t("push_notifications.turn_off") %></button>
+    </div>
+    <%= form_with url: push_subscription_path, method: :delete, data: { push_notifications_target: "unsubscribe" } do |form| %>
+      <%= form.hidden_field :endpoint, data: { push_notifications_target: "endpoint" } %>
+    <% end %>
+  </div>
+  <p class="text-muted m-0" data-push-notifications-target="state" data-state="blocked" hidden><%= t("push_notifications.blocked") %></p>
+  <p class="text-muted m-0" data-push-notifications-target="state" data-state="unsupported" hidden><%= t("push_notifications.unsupported") %></p>
+<% end %>

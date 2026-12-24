@@ -11,9 +11,10 @@ class CheckPriceAlertsJob < ApplicationJob
 
   private
 
-  # Marked afterwards: a run that dies in between sends the email twice rather than never.
+  # Marked afterwards: a run that dies in between sends the news twice rather than never.
   def announce(user, alerts)
     PriceAlertMailer.reached(user, alerts.map(&:id)).deliver_later
+    PushAlertsJob.perform_later(user, alerts.map(&:id), kind: "price")
     alerts.each { |alert| alert.update_columns(notified_at: Time.current) }
   end
 end

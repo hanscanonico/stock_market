@@ -119,7 +119,8 @@ RSpec.describe "Rack::Attack throttling" do
       "/users/sign_in" => [20, { user: { password: "wrong" } }],
       "/users" => [5, { user: { password: "password123" } }],
       "/users/password" => [5, { user: { email: "test@example.com" } }],
-      "/consent_choices" => [10, { choice: "accepted" }]
+      "/consent_choices" => [10, { choice: "accepted" }],
+      "/push_subscription" => [10, { push_subscription: { endpoint: "https://fcm.googleapis.com/a" } }]
     }.each do |path, (limit, params)|
       it "counts #{path} with and without a format" do
         limit.times { |n| post "#{path}#{endings[n % 3]}", params: params }

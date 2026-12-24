@@ -125,6 +125,9 @@ gem "flipper", "~> 1.5"
 gem "flipper-active_record", "~> 1.5"
 gem "flipper-ui", "~> 1.5"
 
+# Notifications on phones and computers, through the push service of each browser (ADR 0033)
+gem "web-push", "~> 3.1"
+
 # Google sign-in through Devise omniauthable; the csrf gem makes the POST request phase check the Rails token
 gem "omniauth-google-oauth2"
 gem "omniauth-rails_csrf_protection"

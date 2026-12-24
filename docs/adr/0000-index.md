@@ -38,3 +38,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0030](0030-price-alerts.md) | Price alerts are checked every five minutes and go off once | Accepted |
 | [0031](0031-watchlist-moves.md) | Big moves on a watchlist are emailed once a day | Accepted |
 | [0032](0032-alerts-during-the-session.md) | An indicator alert can also be checked during the session | Accepted |
+| [0033](0033-notifications-on-devices.md) | Alerts also reach phones and computers as notifications | Accepted |
